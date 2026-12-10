@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import type { AwaitedDominant, Condition, JointOffer, RuleFinding } from "../analysisDocument";
 import { offer, reading } from "../testing/documentBuilders";
 import { sentenceFaults } from "../testing/sentenceFaults";
-import { explanation } from "./explanation";
+import { developerExplanation } from "./explanation";
 import { awaitedSentence, goalSentences } from "./explanationGoal";
 import type { ExplanationInput } from "./explanationTypes";
 
@@ -132,7 +132,7 @@ test("a goal reached is cited from the memory of open items and from the rule th
 
 test("the key so far names the dominant awaited after the key held", () => {
   const offers = [heard(["C", "IV"], applied, [goalReached()])];
-  const section = explanation(inputOf(offers)).find((s) => s.title === "The key so far");
+  const section = developerExplanation(inputOf(offers)).find((s) => s.title === "The key so far");
   expect(section?.sentences.map((s) => s.text)[1]).toBe(
     "At m. 1, beat 4, it heard an applied chord, V⁴₂/IV, whose goal is this F chord.",
   );
@@ -161,7 +161,9 @@ test("the key a reading's goal is heard in favours it", () => {
     heard(["C", "I"], awaited("V7"), [goalReached()]),
     heard(["G", "IV"], awaited("V7"), [signature], "G"),
   ];
-  const section = explanation(inputOf(offers)).find((s) => s.title === "C major or G major?");
+  const section = developerExplanation(inputOf(offers)).find(
+    (s) => s.title === "C major or G major?",
+  );
   expect(section?.sentences.map((s) => s.text)).toContain(
     "In C, this chord is the goal of the dominant V⁷ at m. 1, beat 4.",
   );

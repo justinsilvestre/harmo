@@ -1,5 +1,7 @@
 import { listWords } from "./grammar";
+import { anotherHearingSection } from "./anotherHearing";
 import { chordSection } from "./explanationChord";
+import { guideChordSection } from "./guideChord";
 import { type Hindsight, hindsightSections } from "./explanationHindsight";
 import { figureWords, pitchName, readingName } from "./explanationNotes";
 import { goalSentences } from "./explanationGoal";
@@ -18,12 +20,45 @@ import type {
 } from "./explanationTypes";
 
 /**
- * Explains the readings offered for a chord as a teacher would: what sounds and which notes form the chord,
- * the key the listener holds as it arrives, then each question on which the readings disagree, with the evidence on each side and what would settle it,
- * then the readings as the answers to those questions. With hindsight, it adds how later music answers them.
+ * Guides a learner through the analysis of one reading at one place, as a textbook would: the chord, with its
+ * nonchord tones named by kind, the key the music is in so far, and at most one other way the passage could be
+ * heard, with the musical reasons against it. Every sentence is written from what the rules found.
+ */
+export function explanation(input: ExplanationInput): ExplanationSection[] {
+  const sections = [
+    guideChordSection(input),
+    memorySection(input, true),
+    anotherHearingSection(input),
+  ];
+  const kept = sections.filter((section): section is ExplanationSection => section !== null);
+  return withPrinciplesOnce(kept);
+}
+
+/** Gives each principle once, where it is first called on: a guide argues each point from its own principle. */
+function withPrinciplesOnce(sections: ExplanationSection[]): ExplanationSection[] {
+  const stated = new Set<string>();
+  return sections.map((section) => ({
+    ...section,
+    sentences: section.sentences.map((item) => {
+      if (!item.why) return item;
+      if (stated.has(item.why.text)) return { ...item, why: undefined };
+      stated.add(item.why.text);
+      return item;
+    }),
+  }));
+}
+
+/**
+ * Explains the readings offered for a chord for a developer, as the rules see them: what sounds and which
+ * notes form the chord, the key the listener holds as it arrives, then each question on which the readings
+ * disagree, with the evidence on each side and what would settle it, then the readings as the answers to those
+ * questions. With hindsight, it adds how later music answers them.
  * Every sentence is written from findings that the document records for these readings.
  */
-export function explanation(input: ExplanationInput, hindsight?: Hindsight): ExplanationSection[] {
+export function developerExplanation(
+  input: ExplanationInput,
+  hindsight?: Hindsight,
+): ExplanationSection[] {
   const questions = offerQuestions(input.offers, input.inspected);
   const asked = questions.flatMap((question) => {
     const section = withOtherRules(input, questions, question, questionSection(input, question));

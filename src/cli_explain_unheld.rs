@@ -3,7 +3,7 @@
 //! best it fell, by which rules, as a search that keeps it shows.
 
 use crate::bench::offer_pool::OfferPool;
-use crate::cli_explain_moment::{DroppedOutput, Moment, UnofferedOutput, best_holder};
+use crate::cli_explain_moment::{DroppedOutput, Moment, PlaceOutput, UnofferedOutput, best_holder};
 use crate::engine::history::segment_at;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::pruning::Pruned;
@@ -14,13 +14,6 @@ use crate::theory::chord::{Chord, QUALITIES};
 use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 use serde::Serialize;
-
-/// Where an interpretation last held the reading, or where the search proposed it, in quarter notes.
-#[derive(Serialize)]
-pub struct PlaceOutput {
-    pub time: f64,
-    pub measure: String,
-}
 
 /// How a reading proposed for the moment was pruned at once.
 #[derive(Serialize)]
@@ -214,6 +207,7 @@ impl Moment<'_> {
             measure,
             cause: pruned.cause.name(),
             score_gap: self.best_score(slice) - pruned.score,
+            pruned: None,
         }
     }
 }

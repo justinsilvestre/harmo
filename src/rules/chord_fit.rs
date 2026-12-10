@@ -1,7 +1,7 @@
 //! Scores how well the notes of a slice fit the chord of a reading.
 
 use super::chord_bass_arrival::is_arrival_figure;
-use super::chord_ornament_figure::{OrnamentFigure, ornament_figure};
+use super::chord_ornament_figure::{OrnamentFigure, approach_note, ornament_figure, resolution_note};
 use super::chord_pedal::PedalTest;
 use super::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 use crate::engine::chord_hooks::{ChordHook, ChordSliceContext};
@@ -135,13 +135,13 @@ pub const RULES: &[Rule] = &[
         principles: &[
             Principle {
                 about: "nonchord_tone",
-                text: "A note outside the chord is heard as decoration when it fits one of the usual figures, such as a passing note, a neighbour note or a suspension.",
+                text: "A nonchord tone is heard as decoration when it fits one of the usual figures, such as a passing tone, a neighbour tone or a suspension.",
                 citation: 1,
                 pages: "pp. 185–216",
             },
             Principle {
                 about: "nonchord_tone.followed_by_step",
-                text: "A note outside the chord that moves on by step, as passing and neighbour notes do, is easily heard as decoration.",
+                text: "A nonchord tone that moves on by step, as passing and neighbour tones do, is easily heard as decoration.",
                 citation: 0,
                 pages: "pp. 153–154",
             },
@@ -438,6 +438,12 @@ fn nonchord_finding(
         .condition_if(is_accented(note, context.slice), "accented", Bears::Against)
         .condition_if(is_strong_bass(note, context.slice, params), "strong_bass", Bears::Against)
         .condition_if(is_struck_chord(context, note), "struck_chord", Bears::Against);
+    if let Some((slice, index)) = approach_note(context.slices, context.index, note) {
+        finding = finding.note(slice, index, "comes_from");
+    }
+    if let Some((slice, index)) = resolution_note(context.slices, context.index, note) {
+        finding = finding.note(slice, index, "resolves_to");
+    }
     if let Some(step) = step_to {
         finding = finding.note(context.index + 1, step, "step_to");
     } else if let Some(next) = context.next_slice {

@@ -85,7 +85,7 @@ export function hindsightFor(moment: Moment): Hindsight {
 export function momentTexts(data: Record<string, unknown>): Record<string, string> {
   const { catalog, moments } = momentsOf(data);
   const text = (moment: Moment) =>
-    explanation(inputFor(moment, catalog), hindsightFor(moment))
+    explanation(inputFor(moment, catalog))
       .flatMap((section) => [
         section.title.toUpperCase(),
         ...section.sentences.map((s) => `${s.more ? "  - " : ""}${s.text}`),

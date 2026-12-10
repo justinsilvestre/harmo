@@ -60,6 +60,31 @@ pub fn resolution<'a>(
     Some((release, to))
 }
 
+/// Returns where a note is released and the note it moves to there, as slice and note indices: the nearest
+/// note a step away attacked where it is released, within `LOOK_AHEAD`, as `resolution` finds it.
+pub fn resolution_note(slices: &[Slice], index: usize, note: &SliceNote) -> Option<(usize, usize)> {
+    let (release, to) = resolution(slices, index, note)?;
+    let at = index + 1 + slices[index + 1..].iter().position(|s| std::ptr::eq(s, release))?;
+    Some((at, release.notes.iter().position(|n| std::ptr::eq(n, to))?))
+}
+
+/// Returns the note that a note comes from in its own part, as slice and note indices: the nearest note
+/// of the same part sounding just before its onset that does not sound on past it, or the same pitch
+/// struck again. Notes of the melody are preferred for a melody note, and other notes for the others.
+pub fn approach_note(slices: &[Slice], index: usize, note: &SliceNote) -> Option<(usize, usize)> {
+    let onset = onset_index(slices, index, note);
+    let before = onset.checked_sub(1)?;
+    let continues = |midi: i32| slices[onset].notes.iter().any(|n| n.midi == midi && !n.attacked);
+    let candidates = slices[before]
+        .notes
+        .iter()
+        .enumerate()
+        .filter(|(_, n)| n.part == note.part && (n.midi == note.midi || !continues(n.midi)));
+    let (position, _) =
+        candidates.min_by_key(|(_, n)| (n.melody != note.melody, (n.midi - note.midi).abs()))?;
+    Some((before, position))
+}
+
 /// Returns whether an upper note struck on a beat repeats a note struck on a weaker position just before,
 /// as a suspension struck again rather than tied to its preparation is.
 /// A chord tone repeated into the next chord looks the same, so the caller also asks that the note

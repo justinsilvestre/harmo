@@ -8,7 +8,7 @@ use crate::bench::runner::{EvalConfig, offered_holders};
 use crate::cli_analyze::ScoreSearch;
 use crate::cli_explain_merge::MergeOutput;
 use crate::cli_explain_unheld::NeverHeldOutput;
-use crate::engine::history::{ReadingHistory, rank_histories, reading_at, segment_at};
+use crate::engine::history::{ReadingHistory, rank_histories, segment_at};
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::path::SegmentReading;
 use crate::engine::search::KeptReading;
@@ -93,10 +93,21 @@ pub struct DroppedOutput {
     /// When it was pruned.
     pub time: f64,
     pub measure: String,
-    /// `beam_margin`, `beam_width` or `chord_hypothesis_width`.
+    /// `beam_margin`, `beam_width` or `chord_hypothesis_width`; or `beyond_margin` where it fell beyond the
+    /// beam's margin for good, and only interpretations kept as the best of their key held it from there.
     pub cause: &'static str,
     /// How far its best hypothesis fell below the best one competing for the beam where it was pruned.
     pub score_gap: f32,
+    /// For a reading that fell beyond the margin, where the last interpretation holding it was pruned.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pruned: Option<PlaceOutput>,
+}
+
+/// A place in the score, in quarter notes, with its measure.
+#[derive(Serialize)]
+pub struct PlaceOutput {
+    pub time: f64,
+    pub measure: String,
 }
 
 /// What reading the moment's readings are read from.
@@ -181,28 +192,66 @@ impl Moment<'_> {
         let is_wanted = |h: &&ReadingHistory| {
             segment_at(analysis, h.hypothesis, self.at).is_some_and(|s| wanted(&s.label()))
         };
-        let (history, change) = histories.iter().filter(is_wanted).find_map(|h| {
-            let change = h.changes.last().filter(|c| c.rank.is_none() && c.left_beam.is_some())?;
-            Some((h, change))
-        })?;
+        let change = histories
+            .iter()
+            .filter(is_wanted)
+            .find_map(|h| h.changes.last().filter(|c| c.rank.is_none() && c.left_beam.is_some()))?;
         let departure = change.left_beam.as_ref()?;
-        let heard = Heard::through(analysis, &self.search.slices, self.at, change.slice - 1);
-        let beam: Vec<KeyHypothesisId> = heard.latest_beam()?.iter().collect();
-        let holds = |n: KeyHypothesisId| reading_at(analysis, n, self.at) == Some(history.reading);
-        let (holder, rank) = best_holder(&heard, &beam, &holds)?;
-        let time = self.search.slices[change.slice].start;
-        let dropped = DroppedOutput {
-            time,
-            measure: self.measure_name(time),
-            cause: departure.cause,
-            score_gap: departure.score_gap,
+        // Held by its label, bass included, as `--path` and the held case match it: a reading alone leaves
+        // out the bass, and would count an interpretation hearing I6/4 as holding I.
+        let holds = |n: KeyHypothesisId| segment_at(analysis, n, self.at).is_some_and(|s| wanted(&s.label()));
+        let place = |slice: usize| {
+            let time = self.search.slices[slice].start;
+            PlaceOutput { time, measure: self.measure_name(time) }
         };
+        let (dropped_at, dropped) = match self.fell_beyond_margin(change.slice, &holds) {
+            Some((slice, score_gap)) => {
+                let PlaceOutput { time, measure } = place(slice);
+                let pruned = Some(place(change.slice));
+                (slice, DroppedOutput { time, measure, cause: "beyond_margin", score_gap, pruned })
+            }
+            None => {
+                let PlaceOutput { time, measure } = place(change.slice);
+                let (cause, score_gap) = (departure.cause, departure.score_gap);
+                (change.slice, DroppedOutput { time, measure, cause, score_gap, pruned: None })
+            }
+        };
+        let heard = Heard::through(analysis, &self.search.slices, self.at, dropped_at - 1);
+        let beam: Vec<KeyHypothesisId> = heard.latest_beam()?.iter().collect();
+        let (beam_holder, _) = best_holder(&heard, &beam, &holds)?;
+        let pool = OfferPool::heard(&heard)?;
+        let (holder, rank) = best_holder(&heard, &pool.hypotheses, &holds)?;
+        let merge = (dropped.pruned.is_none()).then(|| self.merge(change.slice, beam_holder)).flatten();
         Some(UnofferedOutput {
             status: "dropped",
             dropped: Some(dropped),
-            merge: self.merge(change.slice, holder),
-            ..self.compared(&heard, (beam[0], holder), rank)
+            merge,
+            ..self.compared(&heard, (pool.hypotheses[0], holder), rank)
         })
+    }
+
+    /// Returns the slice after which no interpretation within the beam's margin held the reading that `holds`
+    /// accepts, up to the slice `pruned` where the last one holding it was pruned, with its best holder's gap
+    /// there; or `None` if one within the margin held it until it was pruned. Beyond the margin the beam keeps
+    /// only the best interpretation of each key, whatever its score, so a reading held only by such a one
+    /// has already fallen out of reach.
+    fn fell_beyond_margin(
+        &self,
+        pruned: usize,
+        holds: &dyn Fn(KeyHypothesisId) -> bool,
+    ) -> Option<(usize, f32)> {
+        let (analysis, slices) = (&self.search.analysis, &self.search.slices);
+        let margin = self.search.config.engine.beam_margin;
+        let gap_after = |slice: usize| {
+            let heard = Heard::through(analysis, slices, self.at, slice);
+            let beam: Vec<KeyHypothesisId> = heard.latest_beam()?.iter().collect();
+            let (holder, _) = best_holder(&heard, &beam, holds)?;
+            Some(heard.score(beam[0]) - heard.score(holder))
+        };
+        let gaps: Vec<Option<f32>> = (self.at..pruned).map(gap_after).collect();
+        let last_within = gaps.iter().rposition(|gap| gap.is_some_and(|g| g <= margin))?;
+        let beyond = last_within + 1;
+        (beyond < gaps.len()).then(|| (self.at + beyond, gaps[beyond].unwrap_or(f32::INFINITY)))
     }
 
     /// Describes `holder`'s reading against the reading of `first`, the best hypothesis of the beam heard.

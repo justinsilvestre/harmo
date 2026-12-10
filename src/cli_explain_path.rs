@@ -45,7 +45,8 @@ impl Moment<'_> {
             let wanted =
                 |h: KeyHypothesisId| segment_at(analysis, h, self.at).is_some_and(|s| holds(&s.label()));
             let (holder, rank) = best_holder(&heard, &pool.hypotheses, &wanted)?;
-            Some((pool.hypotheses[0], holder, rank, pool.best - heard.score(holder)))
+            let first = pool.hypotheses[0];
+            Some((first, holder, rank, heard.score(first) - heard.score(holder)))
         };
         let last = (self.at..=until).rev().find(|&slice| holder_at(slice).is_some())?;
         let mut lines = vec![

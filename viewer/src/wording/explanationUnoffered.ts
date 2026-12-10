@@ -25,7 +25,17 @@ export interface Unoffered {
   /** Its place among the readings of that beam, the first being 1. */
   rank?: number;
   gap?: number;
-  dropped?: { time: number; measure: string; cause: string; score_gap: number };
+  /**
+   * Where it was dropped, or, with the cause `beyond_margin`, where it fell beyond the beam margin for good,
+   * with where the last interpretation holding it, kept only as the best of its key, was pruned.
+   */
+  dropped?: {
+    time: number;
+    measure: string;
+    cause: string;
+    score_gap: number;
+    pruned?: { time: number; measure: string };
+  };
   rules: RevisionRule[];
   /**
    * Where it was dropped, when a new chord began there after another interpretation than the one holding
@@ -118,6 +128,10 @@ function standingSentence(unoffered: Unoffered, context: UnofferedContext): Sent
     if (merge)
       return said(
         `The listener held ${name} for this moment until ${context.place(dropped.time, dropped.measure)}, where ${newChordWords(merge)}. Just before, it stood ${standing}. There it fell ${gapWords(dropped.score_gap)} below the best interpretation and was dropped: ${cause}. ${mergeWords(merge, name)}`,
+      );
+    if (dropped.pruned)
+      return said(
+        `The listener held ${name} for this moment within reach of the best interpretation until ${context.place(dropped.time, dropped.measure)}, where it fell ${gapWords(dropped.score_gap)} below it, beyond the beam margin. From there only interpretations that the beam keeps as the best of their key, whatever their score, held it, the last until ${context.place(dropped.pruned.time, dropped.pruned.measure)}. Just before, it stood ${standing}.`,
       );
     return said(
       `The listener held ${name} for this moment until ${context.place(dropped.time, dropped.measure)}, where it fell ${gapWords(dropped.score_gap)} below the best interpretation and was dropped: ${CAUSE_WORDS[dropped.cause] ?? dropped.cause}. Just before, it stood ${standing}.`,

@@ -11,9 +11,11 @@ import type {
   RuleFinding,
 } from "./analysisDocument";
 import { catalogOf } from "./catalog";
-import { explanation } from "./wording/explanation";
+import { developerExplanation, explanation } from "./wording/explanation";
 import { capitalized } from "./wording/grammar";
-import { isSameReading } from "./wording/readingWords";
+import { isSameReading, readingInKey } from "./wording/readingWords";
+import type { Rival } from "./wording/anotherHearing";
+import { readingDescription } from "./wording/readingDescription";
 import type { ExplanationSection, Sentence, Source } from "./wording/explanationTypes";
 import type { Merge } from "./wording/explanationMerge";
 import {
@@ -54,6 +56,8 @@ interface Request {
   lags: { offer: number; settled: number; early: number };
   /** The readings offered at the listener's own delay, where the readings explained are read later. */
   early: Reading[] | null;
+  /** For an offered reading, the other reading the explanation argues against, compared as one not offered. */
+  rival: { reading: Reading; why: Unoffered } | null;
 }
 
 function main(request: Request): string[] {
@@ -85,6 +89,12 @@ function main(request: Request): string[] {
     return at ? `m. ${at.measure}, beat ${Math.round(at.beat * 100) / 100}` : String(time);
   };
   const catalog = catalogOf(document);
+  const rivalWhy = request.rival?.why;
+  const rivalRules = rivalWhy?.merge?.rules ?? rivalWhy?.rules ?? [];
+  const rival: Rival | undefined =
+    rivalWhy?.offer && !unoffered
+      ? { offer: rivalWhy.offer, rules: rivalRules, first: rivalWhy.merge?.after ?? rivalWhy.first }
+      : undefined;
   const input = {
     offers,
     inspected,
@@ -92,6 +102,7 @@ function main(request: Request): string[] {
     measureOf: (slice: number) => document.slices?.[slice]?.measure,
     timeOf: (slice: number) => document.slices?.[slice]?.start,
     principle: (rule: string, about: string) => catalog.principle(rule, about),
+    rival,
   };
   const name = request.reading ?? `${segment.reading.figure} in ${segment.reading.key}`;
   const context = {
@@ -104,17 +115,23 @@ function main(request: Request): string[] {
   const inspectedOffer = offers[inspected];
   const why = unoffered
     ? unofferedSection(input, unoffered, context)
-    : request.merged && inspectedOffer
+    : request.merged && inspectedOffer && request.code
       ? mergedOfferSection(input, request.merged, inspectedOffer, context)
       : null;
-  const explained = offers[inspected]
-    ? explanation(input, { document, segment, place: (time) => place(time) })
-    : [offeredSection(offered)];
+  const hindsight = { document, segment, place: (time: number) => place(time) };
+  const explained = !inspectedOffer
+    ? [offeredSection(offered)]
+    : unoffered
+      ? developerExplanation(input, hindsight)
+      : explanation(input);
   const sections: ExplanationSection[] = why ? [why, ...explained] : explained;
-  const heading = unoffered
-    ? `${name} (not offered here)`
-    : `${offers[inspected]!.reading.figure} in ${offers[inspected]!.reading.key}`;
-  const lines = [`${heading}, ${place(moment.time)}`, delayLine(request, offered), ""];
+  const lines =
+    unoffered || !inspectedOffer
+      ? [`${name} (not offered here), ${place(moment.time)}`, delayLine(request, offered), ""]
+      : [
+          `${readingInKey(inspectedOffer.reading)}, ${place(moment.time)}: ${readingDescription(inspectedOffer.reading)}`,
+          "",
+        ];
   const stated = new Set<string>();
   const references = numberedReferences();
   const restated = restatements();
@@ -130,6 +147,7 @@ function main(request: Request): string[] {
     if (source.kind === "revision")
       return segment.revisions?.[source.revision]?.rules[source.rule]?.rule;
     if (source.kind === "unoffered") return unoffered?.rules[source.rule]?.rule;
+    if (source.kind === "rival") return rivalRules[source.rule]?.rule;
     if (source.kind === "merge")
       return (unoffered?.merge ?? request.merged ?? undefined)?.rules[source.rule]?.rule;
     if (source.kind === "memory") return source.memory;

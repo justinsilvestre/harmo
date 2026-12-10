@@ -29,8 +29,7 @@ export function explanationView(
     timeOf: (slice: number) => context.document.slices?.[slice]?.start,
     principle: (rule: string, about: string) => context.catalog.principle(rule, about),
   };
-  const place = (time: number, measure: string) => context.place({ time, measure });
-  const sections = explanation(input, hindsight && { ...hindsight, place });
+  const sections = explanation(input);
   const marks = new Map<string, number>();
   const sources: Source[][] = [];
   const markOf = (source: Source) => {
@@ -231,6 +230,7 @@ function sourceRow(
     ]);
   }
   if (source.kind === "unoffered") return row([el("b", "", "rule share of a reading not offered")]);
+  if (source.kind === "rival") return row([el("b", "", "rule share against another reading")]);
   if (source.kind === "merge")
     return row([el("b", "", "rule share of a lead-in into a new chord")]);
   const offer = offers[source.offer]!;

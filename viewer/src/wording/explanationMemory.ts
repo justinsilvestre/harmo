@@ -10,18 +10,22 @@ import { keyWords } from "./keyWords";
  * that is not what confirmed the key; then the dominant chord whose goal it awaits, if any, and whether this chord
  * is that goal.
  */
-export function memorySection(input: ExplanationInput): ExplanationSection | null {
+export function memorySection(input: ExplanationInput, guide = false): ExplanationSection | null {
   const remembered = input.offers[input.inspected]?.remembered;
   if (!remembered) return null;
-  const text = `Up to this chord, the listener has held ${heldWords(input, remembered)}, ${confirmationWords(input, remembered)}.`;
+  const confirmation = confirmationWords(input, remembered);
+  const unconfirmed = "though no cadence or phrase ending has yet confirmed it";
+  const text = guide
+    ? `The music has been in ${heldWords(input, remembered)}, ${confirmation === UNCONFIRMED ? unconfirmed : confirmation}.`
+    : `Up to this chord, the listener has held ${heldWords(input, remembered)}, ${confirmation}.`;
   const source = {
     kind: "memory" as const,
     offer: input.inspected,
     memory: "memory.key_held" as const,
   };
   const held = { text, sources: [source], notes: [] };
-  const cadence = cadenceSentence(input, remembered);
-  const awaited = awaitedSentence(input, input.inspected);
+  const cadence = cadenceSentence(input, remembered, guide);
+  const awaited = awaitedSentence(input, input.inspected, guide);
   const sentences = [held, cadence, awaited].filter((sentence) => sentence !== null);
   return { title: "The key so far", sentences };
 }
@@ -30,14 +34,14 @@ export function memorySection(input: ExplanationInput): ExplanationSection | nul
  * Names the last cadence heard, unless it is the cadence that confirmed the key held:
  * "The last cadence it heard was an authentic cadence in G major arriving on m. 26, beat 1."
  */
-function cadenceSentence(input: ExplanationInput, remembered: Remembered) {
+function cadenceSentence(input: ExplanationInput, remembered: Remembered, guide: boolean) {
   const cadence = remembered.last_cadence;
   if (!cadence || confirmedBy(remembered, cadence)) return null;
   const place = onsetsWords(input, [cadence.at], true);
   const kind =
     cadence.kind === "authentic_cadence" ? "an authentic cadence" : "a cadential six-four";
   const verb = cadence.kind === "authentic_cadence" ? "arriving on" : "that resolved to V on";
-  const text = `The last cadence it heard was ${kind} in ${keyWords(cadence.key)} ${verb} ${place}.`;
+  const text = `The last cadence ${guide ? "" : "it heard "}was ${kind} in ${keyWords(cadence.key)} ${verb} ${place}.`;
   const source = {
     kind: "memory" as const,
     offer: input.inspected,
@@ -65,10 +69,12 @@ function heldWords(input: ExplanationInput, remembered: Remembered): string {
   return `${since}, after ${keyWords(remembered.before)}${home}`;
 }
 
+const UNCONFIRMED = "not yet confirmed by a cadence or a phrase ending";
+
 /** Says what confirmed the key held: "confirmed by the authentic cadence arriving on m. 4, beat 1". */
 function confirmationWords(input: ExplanationInput, remembered: Remembered): string {
   const confirmation = remembered.confirmed_by;
-  if (!confirmation) return "not yet confirmed by a cadence or a phrase ending";
+  if (!confirmation) return UNCONFIRMED;
   const place = onsetsWords(input, [confirmation.at], true);
   if (confirmation.kind === "phrase_ending")
     return `confirmed by the phrase ending at the fermata on ${place}`;

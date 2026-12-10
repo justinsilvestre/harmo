@@ -1,6 +1,7 @@
 import type { AwaitedDominant } from "../analysisDocument";
 import { functionName } from "./explanationKey";
-import { figureWords, noteWords, onsetsWords, readingName } from "./explanationNotes";
+import { atWords, figureWords, noteWords, onsetsWords, readingName } from "./explanationNotes";
+import { capitalized } from "./grammar";
 import {
   type ExplanationInput,
   type Located,
@@ -25,12 +26,18 @@ interface Reached {
  * arrives, and where it was heard: "At m. 1, beat 4, it heard an applied chord, V⁴₂/IV, whose goal is this
  * F chord." Where the reading's chord is not that goal, it says only which chord the dominant points to.
  */
-export function awaitedSentence(input: ExplanationInput, offer: number): Sentence | null {
+export function awaitedSentence(
+  input: ExplanationInput,
+  offer: number,
+  guide = false,
+): Sentence | null {
   const remembered = input.offers[offer]?.remembered;
   const awaited = remembered?.awaited;
   if (!awaited) return null;
   const place = onsetsWords(input, [awaited.at], true);
-  const heard = `At ${place}, it heard ${dominantWords(awaited, remembered.key)}`;
+  const heard = guide
+    ? `${capitalized(atWords(input, [awaited.at]))} comes ${dominantWords(awaited, remembered.key)}`
+    : `At ${place}, it heard ${dominantWords(awaited, remembered.key)}`;
   const memory = { kind: "memory" as const, offer, memory: "memory.open_items" as const };
   const reached = reachedAt(input, offer);
   if (!reached)

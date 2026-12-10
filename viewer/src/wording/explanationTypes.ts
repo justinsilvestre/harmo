@@ -1,5 +1,6 @@
 import type { StatedPrinciple } from "../catalog";
 import type { Condition, FoundNote, JointOffer, Reading, RuleFinding } from "../analysisDocument";
+import type { Rival } from "./anotherHearing";
 
 /**
  * Where a sentence of an explanation comes from: a rule's finding in one offered reading (or in a segment
@@ -12,6 +13,7 @@ export type Source =
   | { kind: "revision"; revision: number; rule: number }
   | { kind: "unoffered"; rule: number }
   | { kind: "merge"; rule: number }
+  | { kind: "rival"; rule: number }
   | { kind: "keyChange"; index: number }
   | { kind: "cadence"; index: number }
   | { kind: "rank"; offer: number }
@@ -69,6 +71,8 @@ export interface ExplanationInput {
   timeOf?(slice: number): number | undefined;
   /** Gives the principle a rule states for a kind of finding, as "seventh.short", or for the kind alone. */
   principle?(rule: string, about: string): StatedPrinciple | undefined;
+  /** Another reading of the place, with each rule's share of the gap between it and the reading explained. */
+  rival?: Rival;
 }
 
 /** A finding together with where it sits in the input, so that a sentence can cite it. */

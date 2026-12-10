@@ -4,7 +4,7 @@ use super::sources::KOSTKA_PAYNE_ALMEN_2023;
 use crate::engine::key_contexts::KeyCloseContext;
 use crate::engine::key_hooks::KeyHook;
 use crate::engine::model::Category;
-use crate::engine::rule::{Citation, Hook, Rule, Topic};
+use crate::engine::rule::{Citation, Hook, Principle, Rule, Topic};
 use crate::theory::chord::Quality;
 use crate::theory::key::Mode;
 
@@ -39,7 +39,20 @@ pub const RULES: &[Rule] = &[Rule {
                       the leading tone among them, and its function is dominant)",
         },
     ],
-    principles: &[],
+    principles: &[
+        Principle {
+            about: "mediant.major",
+            text: "The triad on the third degree of a major key, iii, is the least often used of its triads.",
+            citation: 1,
+            pages: "p. 263",
+        },
+        Principle {
+            about: "mediant.augmented",
+            text: "The common triads of a minor key include the major triad III on its third degree, but no augmented triad.",
+            citation: 2,
+            pages: "p. 58",
+        },
+    ],
     explainers: &[],
     default_weight: 1.0,
     params: &[],

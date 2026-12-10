@@ -11,7 +11,7 @@ import {
   momentsOf,
 } from "../testing/explanationMoments";
 import { sentenceFaults } from "../testing/sentenceFaults";
-import { explanation } from "./explanation";
+import { developerExplanation } from "./explanation";
 import type { ExplanationInput, Sentence } from "./explanationTypes";
 
 /**
@@ -45,7 +45,7 @@ function withNotesMasked(text: string): string {
 }
 
 function sentencesOf(input: ExplanationInput, hindsight?: Hindsight): Sentence[] {
-  return explanation(input, hindsight).flatMap((section) => section.sentences);
+  return developerExplanation(input, hindsight).flatMap((section) => section.sentences);
 }
 
 /** Returns each offer without the findings of one rule. */
@@ -102,7 +102,7 @@ for (const [name, moment] of Object.entries(MOMENTS)) {
   });
 
   test(`every note the chord section about ${name} names is explained there`, () => {
-    const chord = explanation(input).find((section) => section.title === "The chord");
+    const chord = developerExplanation(input).find((section) => section.title === "The chord");
     const [sounding, ...rest] = [
       chord!.sentences.slice(0, 2).flatMap((s) => s.notes),
       ...chord!.sentences.slice(2).map((s) => s.notes),
@@ -118,7 +118,7 @@ for (const [name, moment] of Object.entries(MOMENTS)) {
   });
 
   test(`what later music did at ${name} is told only from what settles it or changed the hearing`, () => {
-    const later = explanation(input, whole).filter((section) =>
+    const later = developerExplanation(input, whole).filter((section) =>
       ["Why the hearing changed", "What later music settles"].includes(section.title),
     );
     const texts = later.flatMap((section) => section.sentences.map((s) => s.text));
@@ -126,7 +126,7 @@ for (const [name, moment] of Object.entries(MOMENTS)) {
   });
 
   test(`the change of hearing at ${name} is told as a story, not as a log`, () => {
-    const changed = explanation(input, whole).find(
+    const changed = developerExplanation(input, whole).find(
       (section) => section.title === "Why the hearing changed",
     );
     const texts = (changed?.sentences ?? []).map((s) => s.text);
@@ -134,7 +134,7 @@ for (const [name, moment] of Object.entries(MOMENTS)) {
   });
 
   test(`each principle about ${name} is given once, and each section gives at most one in its text`, () => {
-    const sections = explanation(input, whole);
+    const sections = developerExplanation(input, whole);
     const given = sections.flatMap((section) =>
       section.sentences.flatMap((s) => s.why?.text ?? []),
     );
@@ -146,7 +146,7 @@ for (const [name, moment] of Object.entries(MOMENTS)) {
   });
 
   test(`each question about ${name} keeps at most two reasons in its text`, () => {
-    const asked = explanation(input).filter((section) => section.title.endsWith("?"));
+    const asked = developerExplanation(input).filter((section) => section.title.endsWith("?"));
     const crowded = asked.filter(
       (section) => section.sentences.filter((s) => !s.more && s.argument).length > 2,
     );
@@ -212,7 +212,7 @@ test("each moment's questions are headed as a teacher would ask them", () => {
   const titles = Object.fromEntries(
     Object.entries(MOMENTS).map(([name, moment]) => [
       name,
-      explanation(inputFor(moment))
+      developerExplanation(inputFor(moment))
         .map((section) => section.title)
         .filter((title) => title.endsWith("?")),
     ]),
@@ -229,7 +229,9 @@ test("each moment's questions are headed as a teacher would ask them", () => {
 });
 
 test("the readings of K. 545/i, m. 15 are laid out as the answers to two questions", () => {
-  const table = explanation(inputFor(MOMENTS.k545!)).find((section) => section.table)?.table;
+  const table = developerExplanation(inputFor(MOMENTS.k545!)).find(
+    (section) => section.table,
+  )?.table;
   expect(table?.rows.map((row) => row.cells)).toEqual([
     ["V⁴₃/V", "V⁶₄/V"],
     ["V⁴₃", "V⁶₄"],
@@ -259,7 +261,7 @@ test("a seventh that sounds long enough is a reason for the seventh, and one nev
 });
 
 test("the change of hearing at K. 545/i, m. 17 is told as a story in musical order", () => {
-  const changed = explanation(inputFor(MOMENTS.k545!), hindsightFor(MOMENTS.k545!)).find(
+  const changed = developerExplanation(inputFor(MOMENTS.k545!), hindsightFor(MOMENTS.k545!)).find(
     (section) => section.title === "Why the hearing changed",
   );
   const texts = changed!.sentences.filter((s) => !s.more).map((s) => s.text);
@@ -274,7 +276,7 @@ test("the change of hearing at K. 545/i, m. 17 is told as a story in musical ord
 });
 
 test("the key section of K. 545/i, m. 15 keeps the strongest reason on each side in its text and folds the rest", () => {
-  const key = explanation(inputFor(MOMENTS.k545!)).find(
+  const key = developerExplanation(inputFor(MOMENTS.k545!)).find(
     (section) => section.title === "C major or G major?",
   );
   const texts = key!.sentences.filter((s) => !s.more).map((s) => s.text);
@@ -288,7 +290,7 @@ test("the key section of K. 545/i, m. 15 keeps the strongest reason on each side
 });
 
 test("without hindsight an explanation says nothing of what later music did", () => {
-  const titles = explanation(inputFor(MOMENTS.k545!)).map((section) => section.title);
+  const titles = developerExplanation(inputFor(MOMENTS.k545!)).map((section) => section.title);
   expect(titles).not.toContain("Why the hearing changed");
   expect(titles).not.toContain("What later music settles");
 });
@@ -297,7 +299,7 @@ test("the key so far names the key each moment's inspected reading holds, where 
   const texts = Object.fromEntries(
     Object.entries(MOMENTS).map(([name, moment]) => [
       name,
-      explanation(inputFor(moment)).find((section) => section.title === "The key so far")
+      developerExplanation(inputFor(moment)).find((section) => section.title === "The key so far")
         ?.sentences[0]?.text,
     ]),
   );
@@ -321,6 +323,6 @@ test("the key so far names the key each moment's inspected reading holds, where 
 test("the key so far is left out for the piece's first chord, which no memory precedes", () => {
   const moment = MOMENTS.k545!;
   const offers = moment.offers.map((offer) => ({ ...offer, remembered: undefined }));
-  const titles = explanation(inputFor(moment, offers)).map((section) => section.title);
+  const titles = developerExplanation(inputFor(moment, offers)).map((section) => section.title);
   expect(titles).not.toContain("The key so far");
 });

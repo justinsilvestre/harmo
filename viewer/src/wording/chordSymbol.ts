@@ -71,6 +71,14 @@ export function bassOf(reading: Reading): string | undefined {
   return noteNameOf(fifthsOf(reading.root) + interval);
 }
 
+/** Returns the names of a reading's chord members, root first, as its root and quality spell them. */
+export function chordMemberNames(reading: Reading): string[] {
+  const members = (QUALITIES[reading.quality ?? ""] ?? AUGMENTED_SIXTHS[reading.quality ?? ""])
+    ?.members;
+  if (reading.root === undefined || !members) return [];
+  return members.map((interval) => noteNameOf(fifthsOf(reading.root!) + interval));
+}
+
 /**
  * Names the chord of a reading as a chord symbol, whatever key it is read in: "G7", "C/E", "F#ø7".
  * The root is spelled as the reading spells it, and a chord that is not in root position names its bass.

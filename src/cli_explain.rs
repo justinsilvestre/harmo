@@ -7,6 +7,7 @@ use crate::cli_analyze::{ScoreSearch, search_score, search_score_with};
 use crate::cli_args::Args;
 use crate::cli_explain_merge::MergeOutput;
 use crate::cli_explain_moment::{Moment, MomentOutput, UnofferedOutput};
+use crate::engine::model::Category;
 use crate::engine::near_copies::NEAR_COPIES_CODE;
 use crate::engine::parents::PARENTS_CODE;
 use crate::engine::path::settled_segments;
@@ -15,6 +16,9 @@ use crate::engine::search::KeptReading;
 use crate::output::analysis::{AnalysisOutput, SegmentOutput};
 use crate::output::analysis::{ReadingOutput, reading_output};
 use crate::score::musicxml::read_score;
+use crate::theory::chord::{Chord, QUALITIES};
+use crate::theory::diatonic::is_diatonic;
+use crate::theory::key::{Degree, Key, Mode};
 use crate::theory::label::Label;
 use serde::Serialize;
 use std::cell::RefCell;
@@ -41,9 +45,20 @@ struct Request<'a> {
     lags: Lags,
     /// The readings offered at the listener's own delay, where the readings explained are read later.
     early: Option<Vec<ReadingOutput>>,
+    /// For an offered reading, the other reading offered at the moment that the explanation argues against:
+    /// the next one offered, or else the first one offered at the listener's own delay.
+    rival: Option<RivalOutput>,
     sources: bool,
     code: bool,
     decisions: Vec<Decision>,
+}
+
+/// Another reading of the moment, with how it compares with the reading ranked first, as for a reading
+/// that is not offered.
+#[derive(Serialize)]
+struct RivalOutput {
+    reading: ReadingOutput,
+    why: UnofferedOutput,
 }
 
 #[derive(Serialize)]
@@ -83,9 +98,13 @@ pub fn run(args: &Args) -> Result<(), String> {
         .iter()
         .position(|s| s.slices.0 <= at && at < s.slices.1)
         .ok_or_else(|| format!("no reading covers {place}: the score sounds no notes there"))?;
-    let reading = args.value("reading");
+    let keyed = args.value("reading").map(|name| match name.contains(" in ") {
+        true => name.to_string(),
+        false => with_key(name, &settled[segment].label),
+    });
+    let reading = keyed.as_deref();
     let wanted = |label: &Label| match reading {
-        Some(name) => is_named(&reading_output(label, crate::engine::model::Category::Diatonic), name),
+        Some(name) => is_named(&reading_output(label, Category::Diatonic), name),
         None => *label == settled[segment].label,
     };
     let moment = Moment { search: &search, score: &score, at };
@@ -107,6 +126,18 @@ pub fn run(args: &Args) -> Result<(), String> {
         Some(name) => is_named(&offer.reading, name),
         None => offer.reading == *heard_first,
     });
+    let early = (early_lag != search.config.offer_lag).then(|| moment.offered_after(early_lag));
+    let is_explained = |offered: &ReadingOutput| match reading {
+        Some(name) => is_named(offered, name),
+        None => offered == heard_first,
+    };
+    let rival = is_offered.then(|| {
+        let offered = moment_output.offered.joint.iter().map(|offer| &offer.reading);
+        let other = offered.chain(early.iter().flatten()).find(|r| !is_explained(r))?.clone();
+        let name = format!("{} in {}", other.figure, other.key);
+        let is_rival = |label: &Label| is_named(&reading_output(label, Category::Diatonic), &name);
+        Some(RivalOutput { reading: other, why: moment.unoffered(&is_rival, &|_| None) })
+    });
     let request = Request {
         document: &document,
         segment,
@@ -115,7 +146,8 @@ pub fn run(args: &Args) -> Result<(), String> {
         unoffered: (!is_offered).then(|| moment.unoffered(&wanted, &forced)),
         merged: is_offered.then(|| moment.merged_offer(&wanted)).flatten(),
         lags: Lags { offer: search.config.offer_lag, settled: search.config.settled_lag, early: early_lag },
-        early: (early_lag != search.config.offer_lag).then(|| moment.offered_after(early_lag)),
+        early,
+        rival: rival.flatten(),
         sources: args.has("sources"),
         code: args.has("code"),
         decisions: decisions(&document.segments[segment], &search.config),
@@ -155,6 +187,27 @@ pub fn run(args: &Args) -> Result<(), String> {
 /// Reports whether a reading is the one named by its figure, or as `FIGURE in KEY`.
 fn is_named(reading: &ReadingOutput, name: &str) -> bool {
     reading.figure == name || format!("{} in {}", reading.figure, reading.key) == name
+}
+
+/// Names a reading given by its figure alone in the key of the reading ranked first, or in the parallel key
+/// where only that key has the figure's chord as one of its own: beside i64 in d, I64 is I64 in D.
+fn with_key(figure: &str, first: &Label) -> String {
+    let key = first.key;
+    let mode = if key.mode == Mode::Major { Mode::Minor } else { Mode::Major };
+    let parallel = Key::new(key.tonic, mode);
+    let has_own = |key: Key| own_figures(key).any(|own| own == figure);
+    let chosen = if !has_own(key) && has_own(parallel) { parallel } else { key };
+    format!("{figure} in {}", chosen.name())
+}
+
+/// The figures of the chords that belong to a key, in every position.
+fn own_figures(key: Key) -> impl Iterator<Item = String> {
+    let roots = (1..=7u8)
+        .flat_map(move |number| (-1..=1).map(move |alteration| key.tpc_of(Degree { number, alteration })));
+    let chords = roots.flat_map(|root| QUALITIES.iter().map(move |&quality| Chord::new(root, quality)));
+    chords.filter(move |&chord| is_diatonic(chord, key)).flat_map(move |chord| {
+        chord.members().map(move |bass| Label::new(key, None, chord, bass).figure()).collect::<Vec<_>>()
+    })
 }
 
 /// Reads a place written as MEASURE.BEAT, beats counted in quarter notes from 1, as the start time it names.
@@ -224,4 +277,24 @@ fn decisions(segment: &SegmentOutput, config: &EvalConfig) -> Vec<Decision> {
         });
     }
     list
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::theory::chord::Quality;
+
+    fn d_minor_tonic() -> Label {
+        Label::new(Key::parse("D", "minor").unwrap(), None, Chord::new(2, Quality::Minor), 2)
+    }
+
+    #[test]
+    fn a_figure_named_alone_is_read_in_the_key_of_the_reading_ranked_first() {
+        assert_eq!(with_key("iv", &d_minor_tonic()), "iv in d");
+    }
+
+    #[test]
+    fn a_figure_only_the_parallel_key_has_as_its_own_is_read_in_that_key() {
+        assert_eq!(with_key("I64", &d_minor_tonic()), "I64 in D");
+    }
 }

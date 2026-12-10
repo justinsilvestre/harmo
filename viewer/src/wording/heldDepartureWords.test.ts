@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import type { Condition, JointOffer, RuleFinding } from "../analysisDocument";
 import { offer, reading } from "../testing/documentBuilders";
 import { sentenceFaults } from "../testing/sentenceFaults";
-import { explanation } from "./explanation";
+import { developerExplanation } from "./explanation";
 import type { ExplanationInput } from "./explanationTypes";
 import { heldDepartureWords } from "./heldDepartureWords";
 
@@ -123,7 +123,9 @@ test("the key section says that a change at a chord of the key left favours stay
       findings: [charged],
     }),
   ];
-  const section = explanation(inputOf(offers)).find((s) => s.title === "C major or G major?");
+  const section = developerExplanation(inputOf(offers)).find(
+    (s) => s.title === "C major or G major?",
+  );
   expect(section?.sentences.map((s) => s.text)).toContain(
     "Hearing G major here means leaving C major at the G major triad, which still belongs to C major; nothing in G major has borne the change out yet.",
   );
