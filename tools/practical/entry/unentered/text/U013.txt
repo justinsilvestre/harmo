@@ -1,0 +1,40 @@
+U013: orchestral-haydn-franz-joseph-symphony-104-1, measure 221, time 881 (quarter notes from the start)
+judging point: time 889 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+chord to judge: V+ in D (D major), as a Roman numeral
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 881
+--- expert (main)
+m220      876.00   D: ii7 [Emm7]
+m221      880.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m219 873: F#3 D4 D5 A5
+  m219 874: E3 D4 D5 G5
+  m219 875: D3 D4 D5 F#5
+  m220 876: E3 B3 D4 G4 G5
+  m220 876.5: D5 [E3 B3 D4]
+  m220 877: E3 B4 [B3 D4]
+  m220 877.5: D5 [E3 B3 D4]
+  m220 878: E3 B3 D4 G5
+  m220 878.5: D5 [E3 B3 D4]
+  m220 879: E3 B3 D4 G5
+  m220 879.5: D5 [E3 B3 D4]
+  m221 880: A3 C#4 G4 G5
+  m221 880.5: E5 [A3 C#4]
+  m221 881: A3 C#5 [C#4]   <== the moment
+  m221 881.5: E5 [A3 C#4]
+  m221 882: A3 C#4 G5
+  m221 882.5: E5 [A3 C#4]
+  m221 883: A3 C#4 G5
+  m221 883.5: E5 [A3 C#4]
+  m222 884: D3 A3 C#4 F#4 F#5
+  m222 884.5: C#5 [D3 A3 C#4]
+  m222 885: D3 A4 [A3 C#4]
+  m222 885.5: C#5 [D3 A3 C#4]
+  m222 886: D3 A3 C#4 F#5
+  m222 886.5: C#5 [D3 A3 C#4]
+  m222 887: D3 A3 C#4 F#5
+  m222 887.5: C#5 [D3 A3 C#4]
+  m223 888: G3 B3 F#4 F#5
+  m223 888.5: D5 [G3 B3]
+  m223 889: G3 B4 [B3]   (last onset heard by the judging point)

@@ -1,0 +1,26 @@
+U016: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung, measure 52, time 179 (quarter notes from the start)
+judging point: time 187 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+chord to judge: i in A (A major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung around 179
+--- expert (main)
+m51       172.00   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m51 172: E3 A3 C4 [A1 A2]
+  m51 173: A1 A2 [E3 A3 C4]
+  m51 174: A1 A2 E3 A3 C4
+  m51 175: A1 A2 C5 [E3 A3 C4]
+  m52 176: A1 A2 E3 A3 C4 C5
+  m52 177: A1 A2 C5 [E3 A3 C4]
+  m52 178: A1 A2 E3 A3 C4 C5
+  m52 179: A1 A2 C5 [E3 A3 C4]   <== the moment
+  m53 180: Ab1 Ab2 F3 Ab3 C4 C5
+  m53 181.5: Ab1 Ab2 Ab4 [F3 Ab3 C4]
+  m53 182: Ab1 Ab2 F3 Ab3 C4 F4
+  m54 184: F3 Ab3 C4 [Ab1 Ab2 F4]
+  m54 184.333: F3 C4 F4 [Ab1 Ab2 F4]
+  m54 184.667: F3 C4 F4 [Ab1 Ab2 F3 C4 F4]
+  m54 185: Ab1 Ab2 F3 C4 F4
+  m54 186: Ab1 Ab2 F3 C4 F4
+  m54 187: A1 A2 C4 Eb4 F4 C5   (last onset heard by the judging point)

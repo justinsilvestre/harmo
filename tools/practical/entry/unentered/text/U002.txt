@@ -1,0 +1,14 @@
+U002: early-choral-monteverdi-claudio-madrigals-book-4-20, measure 2, time 4 (quarter notes from the start)
+judging point: time 12 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: I
+chord to judge: IV in F# (F-sharp major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-20 around 4
+--- expert (main)
+m1          0.00   g: i [Gm]
+m2          4.00   g: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Bb3
+  m2 4: B3   <== the moment
+  m3 8: C4
+  m4 12: C#4   (last onset heard by the judging point)

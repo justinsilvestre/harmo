@@ -1,0 +1,120 @@
+U003: piano-sonatas-mozart-wolfgang-amadeus-k330-1, measure 98, time 195 (quarter notes from the start)
+judging point: time 203 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7 | C: V
+chord to judge: ii in C (C major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k330-1 around 195
+--- expert (main)
+m94       187.00   C: V7 [GMm7]
+m95       188.00   C: I [CM]
+m96       190.00   C: IV64 [FM]
+m97       192.00   C: I [CM]
+m98       194.00   C: I64 [CM]
+m98       195.00   C: V7 [GMm7]
+--- expert (DT)
+m94       187.00   C: V [GM]
+m94       187.50   C: V7 [GMm7]
+m95       188.00   C: I [CM]
+m96       190.00   C: IV [FM]
+m97       192.00   C: I [CM]
+m98       194.00   C: I64 [CM]
+m98       195.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m94 187: B3 D4 [G5]
+  m94 187.25: G3 [D4 G5]
+  m94 187.5: B3 D4 F5
+  m94 187.75: G3 E5 [D4]
+  m94 187.875: F5 [G3 D4]
+  m95 188: C4 D#5
+  m95 188.25: C3 [D#5]
+  m95 188.5: E3 E5
+  m95 188.75: G3 [E5]
+  m95 189: C4
+  m95 189.25: E4
+  m95 189.5: G4
+  m95 189.75: E4
+  m96 190: F4 A4
+  m96 190.125: C5 [F4]
+  m96 190.25: C4 D5
+  m96 190.375: E5 [C4]
+  m96 190.5: F4 F5
+  m96 190.625: G5 [F4]
+  m96 190.75: C4 A5
+  m96 190.875: B5 [C4]
+  m96 191: F4 C6
+  m96 191.25: C4 [C6]
+  m96 191.5: F4
+  m96 191.75: C4
+  m97 192: E4 G4
+  m97 192.125: C5 [E4]
+  m97 192.25: C4 D5
+  m97 192.375: E5 [C4]
+  m97 192.5: E4 F5
+  m97 192.625: G5 [E4]
+  m97 192.75: C4 A5
+  m97 192.875: B5 [C4]
+  m97 193: E4 C6
+  m97 193.25: C4 [C6]
+  m97 193.5: E4
+  m97 193.75: C4
+  m98 194: C4 E4 A5
+  m98 194.25: G3 G5 [E4]
+  m98 194.5: C4 E4 F5
+  m98 194.75: G3 E5 [E4]
+  m98 195: D4 F4 E5   <== the moment
+  m98 195.25: G3 D5 [F4]
+  m98 195.5: D4 F4 C5
+  m98 195.75: G3 B4 [F4]
+  m99 196: C4 E4 C5
+  m99 196.125: G4 [C4 E4]
+  m99 196.25: A4 [C4 E4]
+  m99 196.375: B4 [C4 E4]
+  m99 196.5: C5 [C4 E4]
+  m99 196.625: D5 [C4 E4]
+  m99 196.75: E5 [C4 E4]
+  m99 196.875: F5 [C4 E4]
+  m99 197: G5
+  m99 197.125: A5
+  m99 197.25: B5
+  m99 197.375: C6
+  m99 197.5: G5
+  m99 197.75: G5
+  m100 198: G3 E4
+  m100 198.125: G5 [G3 E4]
+  m100 198.25: A5 [G3 E4]
+  m100 198.375: G5 [G3 E4]
+  m100 198.5: G3 D4
+  m100 198.625: F5 [G3 D4]
+  m100 198.75: G5 [G3 D4]
+  m100 198.875: F5 [G3 D4]
+  m100 199: G3 C4
+  m100 199.125: E5 [G3 C4]
+  m100 199.25: F5 [G3 C4]
+  m100 199.375: E5 [G3 C4]
+  m100 199.5: G3 B3
+  m100 199.625: D5 [G3 B3]
+  m100 199.75: E5 [G3 B3]
+  m100 199.875: D5 [G3 B3]
+  m101 200: C4 C5
+  m101 200.125: G4 [C4]
+  m101 200.25: A4 [C4]
+  m101 200.375: B4 [C4]
+  m101 200.5: C5 [C4]
+  m101 200.625: D5 [C4]
+  m101 200.75: E5 [C4]
+  m101 200.875: F5 [C4]
+  m101 201: G5
+  m101 201.125: A5
+  m101 201.25: B5
+  m101 201.375: C6
+  m101 201.5: G5
+  m101 201.75: G5
+  m102 202: G3 E4
+  m102 202.125: G5 [G3 E4]
+  m102 202.25: A5 [G3 E4]
+  m102 202.375: G5 [G3 E4]
+  m102 202.5: G3 D4
+  m102 202.625: F5 [G3 D4]
+  m102 202.75: G5 [G3 D4]
+  m102 202.875: F5 [G3 D4]
+  m102 203: G3 C4   (last onset heard by the judging point)

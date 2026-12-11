@@ -1,0 +1,180 @@
+[
+ {
+  "name": "U001",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 572.625,
+  "measure": "191",
+  "judging_point": 580.625,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "IV in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "U002",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-20",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "g: I"
+  ],
+  "chord": "IV in F# (F-sharp major), as a Roman numeral"
+ },
+ {
+  "name": "U003",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-1",
+  "time": 195.0,
+  "measure": "98",
+  "judging_point": 203.0,
+  "experts": [
+   "C: V7",
+   "C: V"
+  ],
+  "chord": "ii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "U004",
+  "piece": "early-choral-bach-johann-sebastian-chorales-129",
+  "time": 13.0,
+  "measure": "4",
+  "judging_point": 21.0,
+  "experts": [
+   "e: V"
+  ],
+  "chord": "V/ii in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "U005",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 798.125,
+  "measure": "267",
+  "judging_point": 806.125,
+  "experts": [
+   "F: I64"
+  ],
+  "chord": "V64 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "U006",
+  "piece": "textbooks-reger-max-modulation-38",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "I in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "U007",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-1",
+  "time": 492.5,
+  "measure": "247",
+  "judging_point": 500.5,
+  "experts": [
+   "g: viio7/V"
+  ],
+  "chord": "viio7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "U008",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+  "time": 259.0,
+  "measure": "87",
+  "judging_point": 267.0,
+  "experts": [
+   "D: V65",
+   "D: V65"
+  ],
+  "chord": "V65/V in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "U009",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-09",
+  "time": 51.0,
+  "measure": "9",
+  "judging_point": 59.0,
+  "experts": [
+   "f#: V65"
+  ],
+  "chord": "V65/vi in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "U010",
+  "piece": "quartets-beethoven-ludwig-van-op127-3",
+  "time": 193.75,
+  "measure": "64",
+  "judging_point": 201.75,
+  "experts": [
+   "Gb: i"
+  ],
+  "chord": "i in F# (F-sharp major), as a Roman numeral"
+ },
+ {
+  "name": "U011",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-09",
+  "time": 52.0,
+  "measure": "9",
+  "judging_point": 60.0,
+  "experts": [
+   "f#: V65"
+  ],
+  "chord": "V65/V in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "U012",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+  "time": 809.5,
+  "measure": "270",
+  "judging_point": 817.5,
+  "experts": [
+   "D: V"
+  ],
+  "chord": "V/V in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "U013",
+  "piece": "orchestral-haydn-franz-joseph-symphony-104-1",
+  "time": 881.0,
+  "measure": "221",
+  "judging_point": 889.0,
+  "experts": [
+   "D: V7"
+  ],
+  "chord": "V+ in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "U014",
+  "piece": "early-choral-bach-johann-sebastian-chorales-354",
+  "time": 31.0,
+  "measure": "9",
+  "judging_point": 39.0,
+  "experts": [
+   "a: V"
+  ],
+  "chord": "I in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "U015",
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-08-nachtzauber",
+  "time": 33.0,
+  "measure": "12",
+  "judging_point": 41.0,
+  "experts": [
+   "B: IV"
+  ],
+  "chord": "IV in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "U016",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung",
+  "time": 179.0,
+  "measure": "52",
+  "judging_point": 187.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "i in A (A major), as a Roman numeral"
+ }
+]

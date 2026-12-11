@@ -1,0 +1,13 @@
+U006: textbooks-reger-max-modulation-38, measure 1, time 1 (quarter notes from the start)
+judging point: time 9 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: I in c (C minor), as a Roman numeral
+
+=== textbooks-reger-max-modulation-38 around 1
+--- expert (main)
+m1          1.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 1: C3 G3 E4 C5   <== the moment
+  m1 2: F3 Ab3 F4 Db5
+  m1 3: G3 Bb3 Eb4 [Db5]
+  m2 4: Ab3 Cb5 [Eb4]   (last onset heard by the judging point)

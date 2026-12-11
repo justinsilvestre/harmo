@@ -1,0 +1,45 @@
+U007: quartets-haydn-franz-joseph-op20-no3-1, measure 247, time 492.5 (quarter notes from the start)
+judging point: time 500.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: viio7/V
+chord to judge: viio7 in D (D major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no3-1 around 492.5
+--- expert (main)
+m243      484.50   g: iv [Cm]
+m244      486.50   g: bII6 [AbM]
+m247      492.50   g: viio7/V [C#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m243 484.5: C3 C4 D4 D5
+  m243 485: Eb4 Eb5 [C3 C4]
+  m243 485.5: B3 B4
+  m243 486: C4 C5
+  m244 486.5: C2 Ab3 C4 Ab4
+  m244 486.75: Eb4 [C2 C4 Ab4]
+  m244 487: C2 Ab3 C4 [Ab4]
+  m244 487.25: Eb4 [C2 C4 Ab4]
+  m244 487.5: C2 Ab3 C4 [Ab4]
+  m244 487.75: Eb4 [C2 C4 Ab4]
+  m244 488: C2 Ab3 C4 C5
+  m244 488.25: Eb4 Ab4 [C2 C4]
+  m245 488.5: C2 Ab3 C4 Eb4
+  m245 488.75: Eb4 [C2 C4 Eb4]
+  m245 489: C2 Ab3 C4 [Eb4]
+  m245 489.25: Eb4 Ab4 [C2 C4]
+  m245 489.375: Eb4 [C2 C4 Eb4]
+  m245 489.5: C2 Ab3 C4
+  m245 489.75: Eb4 [C2 C4]
+  m245 490: C2 Ab3 C4 [C4]
+  m245 490.25: Eb4 [C2 C4]
+  m245 490.375: C4 [C2 C4 Eb4]
+  m246 490.5: C2 Ab3 C4
+  m247 492.5: C#2 Bb3 E4 G4   <== the moment
+  m247 494: D4
+  m248 494.5: Eb4
+  m248 495: E4
+  m248 495.5: F4
+  m248 496: F#4
+  m249 496.5: D2 D3 Bb3 G4
+  m250 498.5: A3 C4 [D2 G4]
+  m250 499.5: F#3 A4 [D2 C4]
+  m250 500.25: G4 [D2 F#3 C4]
+  m251 500.5: G2 G3 Bb3 G4   (last onset heard by the judging point)
