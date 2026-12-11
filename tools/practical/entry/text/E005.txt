@@ -1,0 +1,31 @@
+E005: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 250, time 501.5 (quarter notes from the start)
+judging point: time 509.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V43 | a: V43
+chord to judge: V43 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 501.5
+--- expert (main)
+m246      493.50   a: V7/v [BMm7]
+m248      497.50   a: V [EM]
+m249      499.50   a: iv [Dm]
+m250      501.50   a: V43 [EMm7]
+--- expert (B)
+m246      493.50   a: V7/v [BMm7]
+m248      497.50   a: i/V [Em]
+m249      499.50   a: iv [Dm]
+m250      501.50   a: V43 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m246 493.5: B2 D#4
+  m246 494.5: F#3 A3 [B2 D#4]
+  m248 497.5: E3 E4
+  m249 499.5: D3 A3 F4
+  m250 501.5: B2 E3 G#3 D4   <== the moment
+  m251 503.5: A2 E3 A3 [D4]
+  m251 504.5: C4 [A2 E3 A3]
+  m252 505.5: E2 D3 G#3 [C4]
+  m252 506.5: B3 [E2 D3 G#3]
+  m253 507.5: A2 E3 A3
+  m253 508: C3 C4 [E3]
+  m253 508.5: A2 E4 [E3]
+  m253 509: C3 F4 [E3]
+  m254 509.5: G#2 E3 [F4]   (last onset heard by the judging point)

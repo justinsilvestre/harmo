@@ -37,6 +37,7 @@ pub fn default_rules() -> Vec<Rule> {
         key::signature::RULES,
         key::modulation::RULES,
         key::held::departure::RULES,
+        key::entry::RULES,
         key::nested_return::RULES,
         key::pivot::RULES,
         key::cadence::RULES,

@@ -1,0 +1,65 @@
+E022: early-choral-bach-johann-sebastian-chorales-241, measure 16, time 64 (quarter notes from the start)
+judging point: time 72 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: vi
+chord to judge: ii in C (C major), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-241 around 64
+--- expert (main)
+m14        56.00   C: IV [FM]
+m15        58.00   C: viio6 [Bd]
+m15        58.50   C: V [GM]
+m15        59.00   C: I6 [CM]
+m15        59.50   C: IV6 [FM]
+m15        60.00   C: IV [FM]
+m16        61.00   a: iiø65 [Bdm7]
+m16        61.50   a: iiø7 [Bdm7]
+m16        62.00   a: V [EM]
+m16        62.75   a: V7 [EMm7]
+m16        63.00   a: I [AM]
+m16        64.00   F: vi [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m14 56: F3 C4 A4
+  m14 56.5: G3 [F3 C4 A4]
+  m15 57: F3 A3 C4 A4
+  m15 57.5: E3 B3 D4 [A4]
+  m15 57.75: C4 E4 [E3 A4]
+  m15 58: D3 D4 F4 B4
+  m15 58.5: G3 B3 E4 [B4]
+  m15 58.75: D4 [G3 B3 B4]
+  m15 59: E3 G3 G4 C5
+  m15 59.5: A3 C4 F4 [C5]
+  m15 59.75: G3 B3 G4 [C5]
+  m15 60: F3 A3 A4 C5
+  m15 60.5: E3 C4 [A4 C5]
+  m16 61: D3 F4 A4 B4
+  m16 61.5: B2 D4 G#4 [B4]
+  m16 61.75: F#4 [B2 D4 B4]
+  m16 62: E3 B3 G#4 [B4]
+  m16 62.5: E4 [E3 G#4 B4]
+  m16 62.75: D4 [E3 G#4 B4]
+  m16 63: A2 C#4 E4 A4
+  m16 64: D3 D4 F4 A4   <== the moment
+  m16 64.5: C3 [D4 F4 A4]
+  m17 65: B2 D4 F4 G4
+  m17 65.5: G2 C4 [F4 G4]
+  m17 65.75: B3 [G2 F4 G4]
+  m17 66: C3 C4 F4 G4
+  m17 66.5: Bb2 E4 [C4 G4]
+  m17 66.75: D4 [Bb2 C4 G4]
+  m17 67: A2 C4 E4 C5
+  m17 67.5: G2 [C4 E4 C5]
+  m17 68: F2 C4 F4 A4
+  m17 68.5: D4 [F2 F4 A4]
+  m17 68.75: C4 [F2 F4 A4]
+  m18 69: G2 Bb3 F4 Bb4
+  m18 69.25: E4 [G2 Bb3 Bb4]
+  m18 69.5: A2 C4 F4 A4
+  m18 69.75: Bb2 [C4 F4 A4]
+  m18 70: C3 C4 E4 G4
+  m18 70.25: Bb3 [C3 E4 G4]
+  m18 70.5: D3 A3 F4
+  m18 71: Bb2 G3 F4 G4
+  m18 71.25: A3 [Bb2 F4 G4]
+  m18 71.5: G2 Bb3 E4 [G4]
+  m18 71.75: D4 [G2 Bb3 G4]
+  m18 72: C3 E4 [Bb3 G4]   (last onset heard by the judging point)

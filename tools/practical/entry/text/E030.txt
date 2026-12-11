@@ -1,0 +1,42 @@
+E030: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 168, time 668 (quarter notes from the start)
+judging point: time 676 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7
+chord to judge: V7/vi in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 668
+--- expert (main)
+m166      660.00   c: viio7/V [F#dd7]
+m167      664.00   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m166 660.498: Eb4 [F#1 F#2]
+  m166 660.998: D3
+  m166 661.498: D4
+  m166 661.998: D3
+  m166 662.498: D4
+  m166 662.998: C3
+  m166 663.498: C4
+  m167 663.998: G1 B2 B3
+  m167 664.498: G2 [B2 B3]
+  m167 664.998: G1
+  m167 665.498: G2
+  m167 665.998: G1 C#3
+  m167 666.498: G2 Ab3
+  m167 666.998: G1 E3
+  m167 667.498: G2 C#3
+  m168 667.998: G1 D3
+  m168 668.498: G2 Ab3   <== the moment
+  m168 668.998: G1 F3
+  m168 669.498: G2 D3
+  m168 669.998: G1 C3
+  m168 670.498: G2 Ab3
+  m168 670.998: G1 Eb3
+  m168 671.498: G2 C3
+  m169 671.998: G1 B2
+  m169 672.498: G2 G3
+  m169 672.998: G1 D3
+  m169 673.498: G2 B2
+  m169 673.998: G1 C#3
+  m169 674.498: G2 Ab3
+  m169 674.998: G1 E3
+  m169 675.498: G2 C#3
+  m170 675.998: G1 D3   (last onset heard by the judging point)

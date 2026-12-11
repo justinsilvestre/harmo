@@ -1,0 +1,47 @@
+E011: openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-5-bergeslust, measure 38, time 110 (quarter notes from the start)
+judging point: time 118 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: vi
+chord to judge: i64 in a (A minor), as a Roman numeral
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-5-bergeslust around 110
+--- expert (main)
+m36       102.50   C: V+6/vi [Ea]
+m36       104.00   C: vi [Am]
+m37       105.50   C: viiø7/V [F#dm7]
+m37       107.00   C: I64 [CM]
+m38       108.50   C: V+6/vi [Ea]
+m38       110.00   C: vi [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m35 102: E4 C5 [G2 G3]
+  m36 102.5: G#2 G#3 E5
+  m36 103: C4 [G#2 G#3 E5]
+  m36 103.5: E4 [G#2 G#3 E5]
+  m36 104: A2 A3 C5
+  m36 104.5: C4 [A2 A3 C5]
+  m36 105: E4 A4 [A2 A3]
+  m37 105.5: F#2 F#3 C5
+  m37 106: C4 [F#2 F#3 C5]
+  m37 106.5: E4 C5 [F#2 F#3]
+  m37 107: G2 G3 B4
+  m37 107.5: C4 [G2 G3 B4]
+  m37 108: E4 C5 [G2 G3]
+  m38 108.5: G#2 G#3 E5
+  m38 109: C4 [G#2 G#3 E5]
+  m38 109.5: E4 C5 [G#2 G#3 E5]
+  m38 110: A2 A3   <== the moment
+  m38 110.5: C4 [A2 A3]
+  m38 111: E4 C5 E5 [A2 A3]
+  m39 111.5: E2 E5
+  m39 112: E3 A#3 [E5]
+  m39 112.5: G3 C#4 [E5]
+  m39 113: C#4 E4 A#4
+  m39 113.5: G3 C#4 [A#4]
+  m39 114: E3 A#3 [A#4]
+  m40 114.5: E2 A#4
+  m40 115: E3 A#3 [A#4]
+  m40 115.5: G3 C#4 [A#4]
+  m40 116: C#4 E4 A#4
+  m40 116.5: G3 E4 [A#4]
+  m40 117: E3 C#4 [A#4]
+  m41 117.5: D2 D3 F#4 B4 F#5
+  m41 118: B3 [D2 D3 F#5]   (last onset heard by the judging point)

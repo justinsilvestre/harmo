@@ -15,7 +15,7 @@ use crate::engine::search::continuations::{continuations, extend_chord_hypothese
 use crate::engine::search::exits::{ChordExits, Exits, Predecessor};
 use crate::engine::search::near_copies::Recent;
 use crate::engine::search::pending::Pending;
-use crate::engine::search::proposals::{Opening, Proposals, propose, propose_chords};
+use crate::engine::search::proposals::{Opening, Proposals, ProposedChord, propose, propose_chords};
 use crate::engine::search::segment_extension::held_bass_after;
 use crate::engine::search::timing::{SearchPart, Stopwatch};
 use std::collections::HashMap;
@@ -41,9 +41,12 @@ impl Search<'_> {
         beam: &[KeyHypothesisId],
         detail: &[KeyHypothesisId],
     ) -> (Pending, Option<CandidateCut>) {
-        let mut proposals = self.propose(moment);
+        let chords = propose_chords(moment, self.rules);
+        self.stopwatch.lap(SearchPart::Chord);
         let held: Vec<KeyHypothesisId> = beam.iter().chain(detail).copied().collect();
-        let mut exits = self.exits(moment, &held, &proposals);
+        let mut exits = self.exits(moment, &held, &chords);
+        let mut proposals = propose(chords, moment, self.rules, self.config, &exits.held_keys());
+        self.stopwatch.lap(SearchPart::Key);
         exits.detail_start = exits.keys.len() - detail.len();
         if self.config.history_parent_margin > 0.0 || self.config.merged_margin > 0.0 {
             let recent = Recent {
@@ -83,16 +86,8 @@ impl Search<'_> {
         (pending, proposals.cut.take())
     }
 
-    fn propose(&mut self, moment: &Moment) -> Proposals {
-        let chords = propose_chords(moment, self.rules);
-        self.stopwatch.lap(SearchPart::Chord);
-        let proposals = propose(chords, moment, self.rules, self.config);
-        self.stopwatch.lap(SearchPart::Key);
-        proposals
-    }
-
-    fn exits(&mut self, moment: &Moment, beam: &[KeyHypothesisId], proposals: &Proposals) -> Exits {
-        let chord_exits = ChordExits::of(moment, beam, &proposals.chords, self.rules);
+    fn exits(&mut self, moment: &Moment, beam: &[KeyHypothesisId], chords: &[ProposedChord]) -> Exits {
+        let chord_exits = ChordExits::of(moment, beam, chords, self.rules);
         self.stopwatch.lap(SearchPart::Chord);
         let exits = chord_exits.with_keys(moment, beam, self.rules);
         self.stopwatch.lap(SearchPart::Key);

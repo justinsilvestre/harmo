@@ -1,0 +1,43 @@
+E020: piano-sonatas-beethoven-ludwig-van-op002-no3-1, measure 51, time 201.5 (quarter notes from the start)
+judging point: time 209.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I6
+chord to judge: IV6 in D (D major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no3-1 around 201.5
+--- expert (main)
+m50       196.00   G: V43 [DMm7]
+m51       200.00   G: I6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m49 193.5: D4 [C3 C4]
+  m49 194: A3 F#4 [C3]
+  m49 194.5: D4 [C3 A3]
+  m49 195: F#3 A4 [C3]
+  m49 195.5: D4 [C3 F#3]
+  m50 196: A2 C5
+  m50 196.5: D3 [A2 C5]
+  m50 197: C#3 [A2 C5]
+  m50 197.5: D3 [A2 C5]
+  m50 198: F#3 A4 [A2]
+  m50 198.5: D3 [A2 A4]
+  m50 199: A3 F#4 [A2]
+  m50 199.5: D3 [A2 F#4]
+  m51 200: B2 B3 G4
+  m51 200.5: D4 [B2 B3]
+  m51 201: C#4 [B2 B3]
+  m51 201.5: D4 [B2 B3]   <== the moment
+  m51 202: G4 [B2 B3]
+  m51 202.5: D4 [B2 B3]
+  m51 203: B4 [B2 B3]
+  m51 203.5: G4 [B2 B3]
+  m52 204: G2 D3 E3 G3 D5
+  m52 204.5: B4 [G2 D3 E3 G3]
+  m52 205: G5 [G2 D3 E3 G3]
+  m52 205.5: D5 [G2 D3 E3 G3]
+  m52 206: B5 [G2 D3 E3 G3]
+  m52 206.5: A5 [G2 D3 E3 G3]
+  m52 207: G5 [G2 D3 E3 G3]
+  m52 207.5: F#5 [G2 D3 E3 G3]
+  m53 208: A2 C#3 E3 G3 E5
+  m53 208.5: D5 [A2 C#3 E3 G3]
+  m53 209: C#5 [A2 C#3 E3 G3]
+  m53 209.5: B4 [A2 C#3 E3 G3]   (last onset heard by the judging point)

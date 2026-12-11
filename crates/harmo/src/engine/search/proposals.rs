@@ -9,6 +9,7 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::candidate_cut::CandidateCut;
 use crate::engine::search::segment_extension::open_segment;
+use crate::engine::key::hooks::HeldKey;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
@@ -62,11 +63,20 @@ pub fn propose_chords(moment: &Moment, rules: &RuleSet) -> Vec<ProposedChord> {
 }
 
 /// Proposes new readings of the proposed chords for a segment opening on the moment's slice,
+/// those that the admission hooks let open after some interpretation holding one of `held`,
 /// and keeps the `Config::candidate_limit` that fit it best,
 /// with the rival candidates that rules name for them.
-pub fn propose(chords: Vec<ProposedChord>, moment: &Moment, rules: &RuleSet, config: &Config) -> Proposals {
+pub fn propose(
+    chords: Vec<ProposedChord>,
+    moment: &Moment,
+    rules: &RuleSet,
+    config: &Config,
+    held: &[Option<HeldKey>],
+) -> Proposals {
     let fit = |reading: Reading| fit_opening(reading, &chords, moment, rules);
-    let mut openings: Vec<Opening> = readings(&chords, moment.slice(), rules).into_iter().map(fit).collect();
+    let admitted = |reading: &Reading| held.iter().any(|&key| rules.key.admits(key, reading));
+    let all = readings(&chords, moment.slice(), rules);
+    let mut openings: Vec<Opening> = all.into_iter().filter(admitted).map(fit).collect();
     openings.sort_by(|a, b| b.fit.total().total_cmp(&a.fit.total()));
     let rest = openings.split_off(config.candidate_limit.min(openings.len()));
     let rivals = rival_candidates(&openings, moment.slice(), rules);

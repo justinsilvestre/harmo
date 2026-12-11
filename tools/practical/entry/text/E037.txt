@@ -1,0 +1,32 @@
+E037: openscore-liedercorpus-chaminade-cecile-sur-la-plage, measure 15, time 42 (quarter notes from the start)
+judging point: time 50 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: viio43
+chord to judge: viio43/ii in F (F major), as a Roman numeral
+
+=== openscore-liedercorpus-chaminade-cecile-sur-la-plage around 42
+--- expert (main)
+m13        36.00   g: IV64 [CM]
+m14        39.00   g: viio7 [F#dd7]
+m15        42.00   g: viio43 [F#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 34: Ab3 Db4 Ab4 B4 F5 B5 [Db2 Db3 F5]
+  m12 34.5: F4 [Db2 Db3 Ab3 Db4 Ab4 B4 F5 B5]
+  m12 35: F4 [Db2 Db3 Ab3 Db4 Ab4 B4 F5 B5]
+  m12 35.5: F4 [Db2 Db3 Ab3 Db4 Ab4 B4 F5 B5]
+  m13 36: G1 G2 C4 E4 C5
+  m13 37: G3 C4 E4 G4 C5 E5 C6 [G1 G2 E4]
+  m13 38: Eb4 [G1 G2 G3 C4 E4 G4 C5 E5 C6]
+  m14 39: G1 G2 A3 C4 Eb4 F#4 Eb5
+  m14 40: G3 C4 Eb4 F#4 A4 C5 Eb5 F#5 [G1 G2]
+  m14 41: Eb4 [G1 G2 G3 C4 Eb4 F#4 A4 C5 Eb5 F#5]
+  m14 41.5: Eb4 [G1 G2 G3 C4 Eb4 F#4 A4 C5 Eb5 F#5]
+  m15 42: C2 C3 A3 Eb4 F#4   <== the moment
+  m15 43: Bb1 Bb2 G3 D4 G4
+  m15 44: Eb2 Eb3 G3 A3 C4
+  m16 45: D2 D3 G3 Bb3 D4
+  m16 46: D4 G4 Bb4 D5 E5 Bb5 D6 E6 [D2 D3]
+  m16 47: Bb3 [D2 D3 D4 G4 Bb4 D5 E5 Bb5 D6 E6]
+  m16 47.5: C4 [D2 D3 D4 G4 Bb4 D5 E5 Bb5 D6 E6]
+  m17 48: D1 D2 F#3 A3 C4 D4 F#4
+  m17 49: D4 A4 D5 F#5 C6 D6 F#6 [D1 D2]
+  m17 50: A3 [D1 D2 D4 A4 D5 F#5 C6 D6 F#6]   (last onset heard by the judging point)

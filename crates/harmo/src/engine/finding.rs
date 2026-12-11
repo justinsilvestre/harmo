@@ -7,6 +7,7 @@
 
 use super::chord::hooks::{ChordCloseContext, ChordSliceContext};
 use super::key::contexts::{KeyCloseContext, KeyDepartureContext, KeySliceContext, KeyTransitionContext};
+use super::key::hooks::KeyAdmitContext;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
@@ -146,6 +147,8 @@ pub enum Explainer {
     KeyTransition(fn(&KeyTransitionContext, &[f64], &mut Vec<Finding>) -> f32),
     KeyDeparture(fn(&KeyDepartureContext, &[f64], &mut Vec<Finding>) -> f32),
     KeyClose(fn(&KeyCloseContext, &[f64], &mut Vec<Finding>) -> f32),
+    /// An admission hook run with a recorder: it returns whether the hook admits the reading.
+    KeyAdmit(fn(&KeyAdmitContext, &[f64], &mut Vec<Finding>) -> bool),
 }
 
 impl Explainer {
@@ -158,6 +161,7 @@ impl Explainer {
             Explainer::KeyTransition(_) => "key_transition",
             Explainer::KeyDeparture(_) => "key_departure",
             Explainer::KeyClose(_) => "key_close",
+            Explainer::KeyAdmit(_) => "key_admit",
         }
     }
 }

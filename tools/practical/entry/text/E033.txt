@@ -1,0 +1,24 @@
+E033: early-choral-monteverdi-claudio-madrigals-book-4-16, measure 7, time 24 (quarter notes from the start)
+judging point: time 32 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio6/V
+chord to judge: iio6 in e (E minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-16 around 24
+--- expert (main)
+m5         16.00   A: V7 [EMm7]
+m5         17.00   A: I64 [AM]
+m5         18.00   A: V [EM]
+m6         20.00   A: I [AM]
+m7         24.00   C: viio6/V [F#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m5 16: E2 E3 G#3 B3 D4
+  m5 17: A3 C#4 [E2 E3]
+  m5 18: B3 E4 [E2 E3 A3]
+  m5 19: G#3 [E2 E3 B3 E4]
+  m6 20: A2 E3 A3 C#4
+  m7 24: A2 A3 C4 F#4   <== the moment
+  m7 26: C4 [A2 A3 C4 F#4]
+  m8 28: G2 B3 D4 G4
+  m8 30: F2 A3 C4 A4
+  m8 31: A3 [F2 A3 C4 A4]
+  m9 32: G2 G3 B3 D4   (last onset heard by the judging point)

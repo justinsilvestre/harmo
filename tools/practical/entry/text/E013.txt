@@ -1,0 +1,71 @@
+E013: variations-and-grounds-mozart-wolfgang-amadeus-k398, measure 62, time 184 (quarter notes from the start)
+judging point: time 192 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V6 | F: V6
+chord to judge: V in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k398 around 184
+--- expert (main)
+m60       177.00   F: I6 [FM]
+m61       180.00   F: V [CM]
+m61       181.00   F: V6 [CM]
+m61       182.00   F: V7/V [GMm7]
+m62       183.00   F: V [CM]
+m62       184.00   F: V6 [CM]
+--- expert (B)
+m60       177.00   F: IV [BbM]
+m60       178.00   F: I6 [FM]
+m61       180.00   F: V [CM]
+m62       184.00   F: V6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m59 176: D4 F5
+  m59 176.333: C#4 E5
+  m59 176.667: Bb3 D5 [C#4 E5]
+  m60 177: Bb3 D5
+  m60 177.333: A3 C5
+  m60 177.667: G#3 B4 [A3 C5]
+  m60 178: A3 C5
+  m61 180: C2 E4 G4 C5
+  m61 180.333: B2 [E4 G4 C5]
+  m61 180.667: C3 [B2 E4 G4 C5]
+  m61 180.75: E5 [C3 E4 G4]
+  m61 181: E2 G4
+  m61 181.333: D#3 [G4]
+  m61 181.5: G4 [D#3]
+  m61 181.667: E3 [D#3 G4]
+  m61 182: G2
+  m61 182.333: F#3
+  m61 182.5: F4 B4 [F#3]
+  m61 182.667: G3 [F#3 F4 B4]
+  m62 183: C3 E4 G4 C5
+  m62 183.333: B3 [E4 G4 C5]
+  m62 183.667: C4 [B3 E4 G4 C5]
+  m62 183.75: E5 [C4 E4 G4]
+  m62 184: E3 G4   <== the moment
+  m62 184.333: D#4 [G4]
+  m62 184.5: G4 [D#4]
+  m62 184.667: E4 [D#4 G4]
+  m62 185: G2
+  m62 185.333: F#3
+  m62 185.5: F4 B4 [F#3]
+  m62 185.667: G3 [F#3 F4 B4]
+  m63 186: C3 E4 C5
+  m63 186.333: B3 [E4 C5]
+  m63 186.667: C4 [B3 E4 C5]
+  m63 186.75: E5 [C4 E4]
+  m63 187: E2 G5
+  m63 187.333: D#3 [G5]
+  m63 187.5: G5 [D#3]
+  m63 187.667: E3 [D#3 G5]
+  m63 188: G2
+  m63 188.333: F#3
+  m63 188.5: F4 B4 [F#3]
+  m63 188.667: G3 [F#3 F4 B4]
+  m64 189: C2 C3 E4 G4 C5
+  m64 190.25: C#5
+  m64 190.5: A3 C#6
+  m64 190.75: C#5 [A3]
+  m64 191: Bb3 D6
+  m64 191.25: D5 [Bb3]
+  m64 191.5: A3 C6
+  m64 191.75: C5 [A3]
+  m65 192: C3 G3 Bb5   (last onset heard by the judging point)

@@ -1,0 +1,20 @@
+E036: textbooks-reger-max-modulation-62, measure 2, time 4 (quarter notes from the start)
+judging point: time 12 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: db: i
+chord to judge: iii in Bbb (B-flat-flat major), as a Roman numeral
+
+=== textbooks-reger-max-modulation-62 around 4
+--- expert (main)
+m1          0.00   a: i [Am]
+m1          1.00   Ab: V6/V [BbM]
+m1          2.00   Ab: V7 [EbMm7]
+m1          3.00   db: V [AbM]
+m1          3.50   db: V7 [AbMm7]
+m2          4.00   db: i [Dbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: A3 E4 A4 C5
+  m1 1: D3 D4 F4 Bb4
+  m1 2: Eb3 Db4 G4 [Bb4]
+  m1 3: Ab3 C4 Ab4
+  m1 3.5: Gb4 [Ab3 C4 Ab4]
+  m2 4: Db3 Db4 Fb4 [Ab4]   <== the moment

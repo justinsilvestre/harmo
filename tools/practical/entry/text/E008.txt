@@ -1,0 +1,27 @@
+E008: quartets-haydn-franz-joseph-op20-no4-4, measure 70, time 277.5 (quarter notes from the start)
+judging point: time 285.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: b: viio43
+chord to judge: viio64 in b (B minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-4 around 277.5
+--- expert (main)
+m68       271.50   b: viio43 [A#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m68 269.5: F#3 C#4 A#4 F#5
+  m68 270.25: F#3 C#4 A#4 F#5
+  m68 270.5: F#3 C#4 A#4 F#5
+  m68 271.5: E3 C#4 A#4 G5
+  m68 272.25: E3 C#4 A#4 G5
+  m69 272.5: E3 C#4 A#4 G5
+  m69 275.5: E3 C#4 G4 A#4
+  m69 276.25: E3 C#4 G4 A#4
+  m70 276.5: E3 C#4 G4 A#4
+  m71 281.5: D3 B4   <== the moment
+  m71 282: B3 D4 B4
+  m71 282.5: E3 C#5
+  m71 283: B3 E4 C#5
+  m71 283.5: F#3 F#4
+  m71 284: A#3 F#4
+  m72 284.5: G3 B4 B5
+  m72 285: B3 G4 B4
+  m72 285.5: D3 B4   (last onset heard by the judging point)

@@ -88,6 +88,18 @@ test("a reading the limit on new readings left out says so", () => {
   );
 });
 
+test("a reading that the interpretation ranked first may not open says which key it holds", () => {
+  const ruled_out = { rule: "key.entry", kind: "not_entered", key: "E", held: "C", by_all: false };
+  expect(texts(neverHeld({ ruled_out }))[0]).toContain(
+    "The interpretation ranked first just before it holds C major, and may not hear the chord in E major",
+  );
+});
+
+test("a reading that no interpretation may open is not said to be left unproposed", () => {
+  const ruled_out = { rule: "key.entry", kind: "not_entered", key: "E", held: "C", by_all: true };
+  expect(texts(neverHeld({ ruled_out }))[0]).not.toContain("never proposed");
+});
+
 test("a reading dropped as it was proposed gives its rank, gap and why", () => {
   const proposed = { time: 8, measure: "3", cause: "beam_width", rank: 41, gap: 1.45 };
   expect(texts(neverHeld({ proposed }))[0]).toContain(

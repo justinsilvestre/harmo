@@ -11,6 +11,7 @@ use crate::engine::parents::hearing::Hearing;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::proposals::{LayerScores, Opening, ProposedChord};
 use crate::memory::key::KeyMemory;
+use crate::engine::key::hooks::HeldKey;
 use std::collections::HashMap;
 
 /// What leaving a chord hypothesis on the moment's slice scores in the chord layer.
@@ -47,6 +48,9 @@ pub struct KeyExit {
     /// What the hypothesis remembers once its last segment closes, or `None` at the start of the piece.
     /// Every reading opened after the hypothesis shares it.
     pub memory: Option<KeyMemory>,
+    /// The key the hypothesis holds once its last segment closes, as admission hooks read it,
+    /// or `None` at the start of the piece.
+    pub held: Option<HeldKey>,
 }
 
 /// The exits of every hypothesis held, and one exit for each chord hypothesis that they interpret.
@@ -156,6 +160,7 @@ fn key_exit_from_start() -> KeyExit {
         close: 0.0,
         departures,
         memory: None,
+        held: None,
     }
 }
 
@@ -195,12 +200,25 @@ impl Exits {
         ChordExits::of(moment, beam, proposed, rules).with_keys(moment, beam, rules)
     }
 
+    /// Returns the keys that the exits' hypotheses hold, as admission hooks read them, without repeats:
+    /// `None` alone at the start of the piece.
+    pub fn held_keys(&self) -> Vec<Option<HeldKey>> {
+        let mut keys: Vec<Option<HeldKey>> = Vec::new();
+        for exit in &self.keys {
+            if !keys.contains(&exit.held) {
+                keys.push(exit.held);
+            }
+        }
+        keys
+    }
+
     /// Returns the rival groups of the last segment of the chord hypothesis that a hypothesis reads.
     pub(in crate::engine) fn rivals_of(&self, position: usize) -> &[Option<Rival>] {
         &self.chords[self.keys[position].chord_exit].rivals
     }
 
-    /// Scores opening a new reading after the hypothesis of one exit.
+    /// Scores opening a new reading after the hypothesis of one exit, or scores it at minus infinity
+    /// where the admission hooks do not let the reading open after it.
     pub fn lead_in(
         &self,
         position: usize,
@@ -209,6 +227,10 @@ impl Exits {
         rules: &RuleSet,
     ) -> Predecessor {
         let exit = &self.keys[position];
+        if !rules.key.admits(exit.held, &opening.reading) {
+            let barred = LayerScores { chord: f32::NEG_INFINITY, key: f32::NEG_INFINITY };
+            return Predecessor { exit: position, score: barred, level: Level::Beam };
+        }
         let chord_exit = &self.chords[exit.chord_exit];
         let chord_transition = chord_exit.transitions[opening.chord_index];
         let (slice, history) = (moment.slice(), moment.history(exit.hypothesis));
@@ -284,7 +306,13 @@ fn key_exit(moment: &Moment, hypothesis: KeyHypothesisId, chord_exit: usize, rul
         close: key_close(moment.history(hypothesis), &segment, moment.index, rules),
         departures: rules.key.score_departures(&departure),
         memory: departure.memory,
+        held: departure.memory.map(held_key),
     }
+}
+
+/// Returns the key held in what a hypothesis remembers, as admission hooks read it.
+fn held_key(memory: KeyMemory) -> HeldKey {
+    HeldKey { key: memory.held.key, diatonic_heard: memory.held.diatonic_heard }
 }
 
 /// Returns the chord close rules' score of a segment whose last slice is the one before `end`,

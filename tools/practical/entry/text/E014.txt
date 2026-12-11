@@ -1,0 +1,77 @@
+E014: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-11, measure 12, time 71.5 (quarter notes from the start)
+judging point: time 79.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: v7/ii
+chord to judge: i in g (G minor), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-11 around 71.5
+--- expert (main)
+m11        64.50   Bb: IV7 [EbMM7]
+m12        66.00   Bb: viio6/vi [F#d]
+m12        67.50   Bb: V7/vi [DMm7]
+m12        69.00   Bb: v7/ii [Gmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m11 63.5: D4 G4
+  m11 63.75: F#4 [D4]
+  m11 64: Bb3 G4
+  m11 64.25: Bb4 [Bb3]
+  m11 64.5: G3 Eb4
+  m11 64.75: G4 [G3]
+  m11 65: Eb3 Bb4
+  m11 65.25: D5 [Eb3]
+  m11 65.5: G3 C5
+  m11 65.75: Bb4 [G3]
+  m12 66: A3 C5
+  m12 66.25: A4 [A3]
+  m12 66.5: C4 F#4
+  m12 66.75: E4 [C4]
+  m12 67: A3 F#4
+  m12 67.25: A4 [A3]
+  m12 67.5: F#3 D4
+  m12 67.75: F#4 [F#3]
+  m12 68: D3 A4
+  m12 68.25: C5 [D3]
+  m12 68.5: F#3 Bb4
+  m12 68.75: A4 [F#3]
+  m12 69: G3 Bb4
+  m12 69.25: D3 [Bb4]
+  m12 69.5: Bb2 [Bb4]
+  m12 69.75: A2 [Bb4]
+  m12 70: Bb2 [Bb4]
+  m12 70.25: D3 [Bb4]
+  m12 70.5: G2 [Bb4]
+  m12 70.75: Bb2 [Bb4]
+  m12 71: D3 [Bb4]
+  m12 71.25: F3 [Bb4]
+  m12 71.5: E3 [Bb4]   <== the moment
+  m12 71.75: D3 [Bb4]
+  m13 72: C3 E4 [Bb4]
+  m13 72.25: G2 [E4 Bb4]
+  m13 72.5: E2 [E4 Bb4]
+  m13 72.75: D2 [E4 Bb4]
+  m13 73: E2 [E4 Bb4]
+  m13 73.25: G2 [E4 Bb4]
+  m13 73.5: C2 [E4 Bb4]
+  m13 73.75: G2 [E4 Bb4]
+  m13 74: C3 [E4 Bb4]
+  m13 74.25: E3 [E4 Bb4]
+  m13 74.5: D3 [E4 Bb4]
+  m13 74.75: C3 [E4 Bb4]
+  m13 75: F3 Eb4 A4
+  m13 75.25: C3 [Eb4 A4]
+  m13 75.5: A2 [Eb4 A4]
+  m13 75.75: G2 [Eb4 A4]
+  m13 76: A2 [Eb4 A4]
+  m13 76.25: C3 [Eb4 A4]
+  m13 76.5: F2 [Eb4 A4]
+  m13 76.75: C3 [Eb4 A4]
+  m13 77: F3 [Eb4 A4]
+  m13 77.25: A3 [Eb4 A4]
+  m13 77.5: G3 [Eb4 A4]
+  m13 77.75: F3 [Eb4 A4]
+  m14 78: Bb3 D4 [A4]
+  m14 78.25: A4 [Bb3 D4]
+  m14 78.5: F4 [Bb3]
+  m14 78.75: E4 [Bb3]
+  m14 79: F4 [Bb3]
+  m14 79.25: A4 [Bb3]
+  m14 79.5: D4 [Bb3]   (last onset heard by the judging point)

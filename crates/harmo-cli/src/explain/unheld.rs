@@ -3,13 +3,16 @@
 //! best it fell, by which rules, as a search that keeps it shows.
 
 use crate::explain::moment::{DroppedOutput, Moment, UnofferedOutput, best_holder};
+use harmo::engine::finding::Explainer;
 use harmo::engine::history::segment_at;
-use harmo::engine::model::{KeyHypothesisId, KeySegment};
+use harmo::engine::key::hooks::{HeldKey, KeyAdmitContext};
+use harmo::engine::model::{KeyHypothesisId, KeySegment, Reading};
 use harmo::engine::search::pruning::Pruned;
 use harmo::engine::search::{Analysis, KeptReading};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::output::analysis::{ReadingOutput, reading_output};
+use harmo::rules::function::vocabulary::interpret;
 use harmo::theory::chord::{Chord, QUALITIES};
 use harmo::theory::key::{Key, Mode};
 use harmo::theory::label::Label;
@@ -57,6 +60,25 @@ pub struct NeverHeldOutput {
     /// The reading as held by a search that keeps the best interpretation holding it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub forced: Option<Box<UnofferedOutput>>,
+    /// The rule that does not let the interpretation ranked first before the moment open the reading there,
+    /// when one does not.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ruled_out: Option<RuledOutOutput>,
+}
+
+/// What a rule found against opening a reading of the moment that the name accepts, after the interpretation
+/// ranked first just before it.
+#[derive(Serialize)]
+pub struct RuledOutOutput {
+    pub rule: &'static str,
+    /// The kind of the rule's finding against the reading, as its principles name it.
+    pub kind: &'static str,
+    /// The key of the reading ruled out.
+    pub key: String,
+    /// The key that the interpretation ranked first holds.
+    pub held: String,
+    /// Whether the rules let no interpretation held just before the moment open the reading.
+    pub by_all: bool,
 }
 
 impl Moment<'_> {
@@ -104,6 +126,7 @@ impl Moment<'_> {
         } else if let Some((slice, pruned)) =
             (self.at..=until).find_map(|s| Some((s, self.pruned_holder(s, named)?)))
         {
+            never.ruled_out = self.ruled_out(named);
             let label = self.pruned_label(&pruned).expect("the pruned hypothesis reads the moment");
             never.proposed = Some(ProposalOutput {
                 cause: pruned.cause.name(),
@@ -113,11 +136,70 @@ impl Moment<'_> {
             });
             never.forced = forced(KeptReading { slice: self.at, label }).map(Box::new);
         } else {
-            never.cut_at_proposal = (self.at..=until).any(|s| self.is_cut(s, named));
+            never.ruled_out = self.ruled_out(named);
+            never.cut_at_proposal =
+                never.ruled_out.is_none() && (self.at..=until).any(|s| self.is_cut(s, named));
         }
         never.chord_keys = self.chord_keys(until, named);
         output.never_held = Some(never);
         output
+    }
+
+    /// What the rules found against opening a reading of the moment's slice that `named` accepts after the
+    /// hypothesis ranked first before the slice, if they do not let it open there.
+    fn ruled_out(&self, named: &dyn Fn(&Label) -> bool) -> Option<RuledOutOutput> {
+        let rules = &self.search.rules;
+        let held = self.held_before()?;
+        let near = |key: &HeldKey| {
+            let tonics = key.key.tonic - 7..=key.key.tonic + 7;
+            tonics.flat_map(|tonic| [Mode::Major, Mode::Minor].map(|mode| Key::new(tonic, mode)))
+        };
+        let keys: Vec<Key> = held.iter().flat_map(near).collect();
+        let readings: Vec<Reading> = named_labels(&keys, named).iter().filter_map(reading_of).collect();
+        let admitted_after = |key: HeldKey| move |reading: &Reading| rules.key.admits(Some(key), reading);
+        if readings.is_empty() || readings.iter().any(admitted_after(held[0])) {
+            return None;
+        }
+        let by_all = !held.iter().any(|&key| readings.iter().any(admitted_after(key)));
+        let (rule, kind) = self.finding_against(held[0], &readings[0])?;
+        let (key, held) = (readings[0].function.key.name(), held[0].key.name());
+        Some(RuledOutOutput { rule, kind, key, held, by_all })
+    }
+
+    /// The keys that the hypotheses held after the slice before the moment's hold, as admission hooks read them,
+    /// the beam's first, ranked first, leading.
+    fn held_before(&self) -> Option<Vec<HeldKey>> {
+        let (analysis, slices) = (&self.search.analysis, &self.search.slices);
+        let before = self.at.checked_sub(1)?;
+        let heard = Heard::through(analysis, slices, before, before);
+        let detail = heard.detail(before);
+        let held = heard.latest_beam()?.iter().chain(detail.iter().flat_map(|d| d.iter()));
+        let key_of = |hypothesis: KeyHypothesisId| {
+            let segment = analysis.layers.segment(hypothesis);
+            let held = analysis.layers.key_memory.get(hypothesis).after(&segment, slices).held;
+            HeldKey { key: held.key, diatonic_heard: held.diatonic_heard }
+        };
+        Some(held.map(key_of).collect())
+    }
+
+    /// The first rule, with the kind of its finding, that records a finding against opening the reading after
+    /// an interpretation holding `held`.
+    fn finding_against(&self, held: HeldKey, reading: &Reading) -> Option<(&'static str, &'static str)> {
+        let rules = &self.search.rules;
+        let context = KeyAdmitContext { held: Some(held), next: reading };
+        let on = rules.rules.iter().zip(&rules.params).zip(&rules.weights).filter(|(_, w)| **w != 0.0);
+        let mut found = Vec::new();
+        for ((rule, params), _) in on {
+            for explainer in rule.explainers {
+                if let Explainer::KeyAdmit(assess) = explainer {
+                    assess(&context, params, &mut found);
+                }
+            }
+            if let Some(finding) = found.first() {
+                return Some((rule.id, finding.kind));
+            }
+        }
+        None
     }
 
     /// The hypotheses held after slice `slice` (in the beam or beside it) that `holds` accepts, if any.
@@ -216,6 +298,13 @@ impl Moment<'_> {
             score_gap: self.best_score(slice) - pruned.score,
         }
     }
+}
+
+/// The reading that a label names, with the function the vocabulary gives it, if the vocabulary reads it.
+fn reading_of(label: &Label) -> Option<Reading> {
+    let chord = Chord::new(label.root, label.quality);
+    let function = interpret(label.key, chord).into_iter().find(|f| f.tonicized == label.tonicized)?;
+    Some(Reading { chord, function })
 }
 
 /// The segment that a pruned hypothesis gives slice `at`: its last segment, or one on its path before it.

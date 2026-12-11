@@ -4,6 +4,7 @@ pub mod absent_tonic;
 pub mod cadence;
 pub mod confirmation;
 pub mod context;
+pub mod entry;
 pub mod held;
 #[cfg(test)]
 mod melody_scale;

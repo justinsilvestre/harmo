@@ -64,7 +64,9 @@ impl<'a> KeyTrace<'a> {
                 let history = KeyHistory::new(self.layers, self.slices, self.last);
                 f(&KeyCloseContext { segment: &self.segment, slices, next_slice, history }, params)
             }
-            KeyHook::Propose(_) | KeyHook::Interpret(_) | KeyHook::RivalCandidate(_) => return None,
+            KeyHook::Propose(_) | KeyHook::Interpret(_) | KeyHook::RivalCandidate(_) | KeyHook::Admit(_) => {
+                return None;
+            }
         })
     }
 

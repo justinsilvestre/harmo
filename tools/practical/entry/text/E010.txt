@@ -1,0 +1,118 @@
+E010: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-06, measure 13, time 49.5 (quarter notes from the start)
+judging point: time 57.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i43
+chord to judge: vi in F (F major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-06 around 49.5
+--- expert (main)
+m11        41.50   Bb: viio6 [Ad]
+m11        42.00   Bb: I [BbM]
+m11        43.00   g: IV2 [CMm7]
+m11        43.50   g: viio6 [F#d]
+m12        44.00   g: i [Gm]
+m12        45.00   g: VI6 [EbM]
+m12        45.50   g: i6 [Gm]
+m12        46.00   d: V7 [AMm7]
+m12        46.50   d: viio43 [C#dd7]
+m12        47.00   d: III? [Fother]
+m12        47.50   d: viio6 [C#d]
+m13        48.00   d: i [Dm]
+m13        49.00   d: IV7 [GMm7]
+m13        49.50   d: i43 [Dmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m11 41.6667: A4 [C3]
+  m11 41.8333: Eb5 [C3]
+  m11 42: Bb2 D5
+  m11 42.1667: Bb4 [Bb2]
+  m11 42.3333: D5 [Bb2]
+  m11 42.5: Bb3 F4
+  m11 42.6667: D4 [Bb3]
+  m11 42.8333: D5 [Bb3]
+  m11 43: Bb3 G4
+  m11 43.1667: E4 [Bb3]
+  m11 43.3333: C5 [Bb3]
+  m11 43.5: A3 A4
+  m11 43.6667: F#4 [A3]
+  m11 43.8333: C5 [A3]
+  m12 44: G3 Bb4 [A3]
+  m12 44.1667: G4 [G3]
+  m12 44.3333: D5 [G3]
+  m12 44.5: Bb4 [G3]
+  m12 44.6667: G4 [G3]
+  m12 44.8333: G5 [G3]
+  m12 45: Eb5
+  m12 45.1667: G4
+  m12 45.3333: G5
+  m12 45.5: Bb3 D5
+  m12 45.6667: G4 [Bb3]
+  m12 45.8333: G5 [Bb3]
+  m12 46: A3 C#5
+  m12 46.1667: A4 [A3]
+  m12 46.3333: G5 [A3]
+  m12 46.5: G3 E5
+  m12 46.6667: C#5 [G3]
+  m12 46.8333: Bb5 [G3]
+  m12 47: F3 E5
+  m12 47.1667: C#5 [F3]
+  m12 47.3333: A5 [F3]
+  m12 47.5: E3 E5
+  m12 47.6667: C#5 [E3]
+  m12 47.8333: G5 [E3]
+  m13 48: D3 F5
+  m13 48.1667: D5 [D3]
+  m13 48.3333: A4 [D3]
+  m13 48.5: F3 F4
+  m13 48.6667: D4 [F3]
+  m13 48.8333: A4 [F3]
+  m13 49: G3 F4
+  m13 49.1667: D4 [G3]
+  m13 49.3333: B4 [G3]
+  m13 49.5: A3 F4   <== the moment
+  m13 49.6667: D4 [A3]
+  m13 49.8333: C#5 [A3]
+  m13 50: Bb3 F4
+  m13 50.1667: D4 [Bb3]
+  m13 50.3333: D5 [Bb3]
+  m13 50.5: F3 F4
+  m13 50.6667: D4 [F3]
+  m13 50.8333: A4 [F3]
+  m13 51: G3 F4
+  m13 51.1667: D4 [G3]
+  m13 51.3333: Bb4 [G3]
+  m13 51.5: A3 E4
+  m13 51.6667: C#4 [A3]
+  m13 51.8333: A4 [A3]
+  m14 52: Bb2 E4
+  m14 52.1667: C#4 [Bb2]
+  m14 52.3333: G4 [Bb2]
+  m14 52.5: F2 D4
+  m14 52.6667: A3 [F2]
+  m14 52.8333: F4 [F2]
+  m14 53: G2 D4
+  m14 53.1667: Bb3 [G2]
+  m14 53.3333: E4 [G2]
+  m14 53.5: A2 C4
+  m14 53.6667: F3 [A2]
+  m14 53.8333: Eb4 [A2]
+  m14 54: Bb2 Bb3
+  m14 54.1667: F3 [Bb2]
+  m14 54.3333: D4 [Bb2]
+  m14 54.5: F2 A3
+  m14 54.6667: F3 [F2]
+  m14 54.8333: D4 [F2]
+  m14 55: G2 Bb3
+  m14 55.1667: E3 [G2]
+  m14 55.3333: D4 [G2]
+  m14 55.5: A2 A3
+  m14 55.6667: E3 [A2]
+  m14 55.8333: C#4 [A2]
+  m15 56: D2 A3
+  m15 56.1667: F#3 [D2]
+  m15 56.3333: A3 [D2]
+  m15 56.5: C4 [D2]
+  m15 56.6667: A3 [D2]
+  m15 56.8333: C4 [D2]
+  m15 57: Eb4 [D2]
+  m15 57.1667: C4 [D2]
+  m15 57.3333: Eb4 [D2]
+  m15 57.5: F#4 [D2]   (last onset heard by the judging point)

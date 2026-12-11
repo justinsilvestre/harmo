@@ -1,0 +1,33 @@
+E021: quartets-haydn-franz-joseph-op20-no5-2, measure 83, time 246 (quarter notes from the start)
+judging point: time 254 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: I+ in F (F major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no5-2 around 246
+--- expert (main)
+m81       240.00   F: I [FM]
+m81       242.00   F: IV64 [BbM]
+m82       243.00   F: I [FM]
+m82       245.00   F: viio [Ed]
+m83       246.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m80 238: F2 [Bb3 E4]
+  m80 239: F2 D4 [Bb3]
+  m81 240: F2 A3 C4
+  m81 241: F2 [A3 C4]
+  m81 242: F2 Bb3 D4
+  m82 243: F2 C3 A3 C4
+  m82 244: D3 [F2 A3 C4]
+  m82 245: E3 G3 Bb3 [F2]
+  m83 246: F3 A3 [F2]   <== the moment
+  m83 248: D5
+  m83 248.5: Eb5
+  m84 249: E5
+  m84 249.5: F5
+  m84 250: G5
+  m84 250.5: F5
+  m84 251: E5
+  m84 251.5: F5
+  m85 252: Bb3 F4 D5
+  m85 253: Bb3 F4 D5
+  m85 254: D5   (last onset heard by the judging point)

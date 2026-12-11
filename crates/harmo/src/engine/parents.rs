@@ -41,6 +41,8 @@ impl Exits {
     ///
     /// With `Config::hearing_parent_margin`, each level also gains the parents that `HearingParents::add` finds.
     ///
+    /// Only hypotheses after which the admission hooks let the reading open are parents.
+    ///
     /// A new segment opened after a rival of the `Detail` kind or after the parent in another key
     /// is held at another level of detail, unless no hypotheses are held there
     /// (`DetailConfig::width` of zero), when it joins the beam.
@@ -88,7 +90,10 @@ impl Exits {
             let score = LayerScores { chord: score.chord - parent.cost, ..score };
             Predecessor { score, level: parent.level, ..scored[parent.position] }
         };
-        found.into_iter().map(charged).zip(merged).collect()
+        // A parent that does not admit the reading leads into it at minus infinity, and is found only
+        // where no hypothesis at its level admits it.
+        let admitted = |(parent, _): &(Predecessor, Vec<Merged>)| parent.score.total().is_finite();
+        found.into_iter().map(charged).zip(merged).filter(admitted).collect()
     }
 
     /// Returns the hearings merged into the new segment opened after the first of `parents`, among the exits

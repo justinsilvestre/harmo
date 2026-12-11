@@ -1,0 +1,17 @@
+E031: textbooks-reger-max-modulation-30, measure 1, time 2 (quarter notes from the start)
+judging point: time 10 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e#: bII6
+chord to judge: IV6 in C# (C-sharp major), as a Roman numeral
+
+=== textbooks-reger-max-modulation-30 around 2
+--- expert (main)
+m1          0.00   C: I [CM]
+m1          1.00   B: bII6 [CM]
+m1          2.00   e#: bII6 [F#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C3 E4 G4 C5
+  m1 1: E3 [E4 G4 C5]
+  m1 2: F#3 C#4 F#4 A#4   <== the moment
+  m1 2.5: A#2 [C#4 F#4 A#4]
+  m1 3: B#2 B#3 D##4 F##4
+  m2 4: E#3 E#4 G#4 [B#3]   (last onset heard by the judging point)

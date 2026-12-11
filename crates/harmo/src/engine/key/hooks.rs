@@ -17,6 +17,24 @@ pub type KeyDepartureFn = fn(&KeyDepartureContext, &[f64]) -> f32;
 pub type KeyCloseFn = fn(&KeyCloseContext, &[f64]) -> f32;
 /// Returns a rival reading of a slice for a candidate reading of it, or `None`.
 pub type RivalCandidateFn = fn(&Reading, &Slice, &[f64]) -> Option<RivalCandidate>;
+/// Reports whether a reading may open a new segment after an interpretation (a hard constraint).
+pub type AdmitFn = fn(&KeyAdmitContext, &[f64]) -> bool;
+
+/// What a rule that admits readings knows of the interpretation before a new segment:
+/// the key it holds once its last segment closes, and whether a chord whose notes all lie in that key's scale
+/// has sounded in the key's area.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HeldKey {
+    pub key: Key,
+    pub diatonic_heard: bool,
+}
+
+/// What an admission hook receives: the key held before a new segment, `None` at the start of the piece,
+/// and the reading proposed for the segment.
+pub struct KeyAdmitContext<'a> {
+    pub held: Option<HeldKey>,
+    pub next: &'a Reading,
+}
 
 /// A rival reading that a rule names for a candidate reading.
 #[derive(Clone, Copy, Debug)]
@@ -48,6 +66,10 @@ pub enum KeyHook {
     /// but its fit to the slice falls below the candidate limit, it is kept as a candidate as well,
     /// scored below its fit by the rival's cost.
     RivalCandidate(RivalCandidateFn),
+    /// Decides whether a reading may open a new segment after an interpretation, from the key it holds.
+    /// A reading that no interpretation held admits is not proposed, and a reading opens only after
+    /// the interpretations that admit it.
+    Admit(AdmitFn),
 }
 
 impl KeyHook {
@@ -60,6 +82,7 @@ impl KeyHook {
             KeyHook::Departure(_) => "key_departure",
             KeyHook::Close(_) => "key_close",
             KeyHook::RivalCandidate(_) => "key_rival_candidate",
+            KeyHook::Admit(_) => "key_admit",
         }
     }
 }

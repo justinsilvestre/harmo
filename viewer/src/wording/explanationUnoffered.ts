@@ -55,6 +55,21 @@ export interface NeverHeld {
   chord_keys: string[];
   /** The reading as held by a search that keeps the best interpretation holding it. */
   forced?: Unoffered;
+  /** What a rule found against opening the reading after the interpretation ranked first just before it. */
+  ruled_out?: RuledOut;
+}
+
+/** A rule's finding against opening a reading after the interpretation ranked first just before the moment. */
+export interface RuledOut {
+  rule: string;
+  /** The kind of the finding, as the rule's principles name it. */
+  kind: string;
+  /** The key of the reading. */
+  key: string;
+  /** The key that the interpretation ranked first holds. */
+  held: string;
+  /** Whether no interpretation held just before the moment may open the reading. */
+  by_all: boolean;
 }
 
 /**
@@ -103,17 +118,25 @@ export function unofferedSection(
           },
         )
       : reasonSentences(input, unoffered, context);
-  const sentences = [standingSentence(unoffered, context), ...reasons];
+  const sentences = [standingSentence(input, unoffered, context), ...reasons];
   return { title: "Why this reading is not offered", sentences };
 }
 
 /** Says where the reading stood, or where the search let it go. */
-function standingSentence(unoffered: Unoffered, context: UnofferedContext): Sentence {
+function standingSentence(
+  input: ExplanationInput,
+  unoffered: Unoffered,
+  context: UnofferedContext,
+): Sentence {
   const said = (text: string): Sentence => ({ text, sources: [], notes: [] });
+  const ruled = unoffered.never_held?.ruled_out;
+  const stated = ruled && input.principle?.(ruled.rule, ruled.kind);
+  const principle = ruled && stated ? { why: { ...stated, rule: ruled.rule } } : {};
   const { name, margin, count } = context;
   const first = unoffered.first ? readingName(unoffered.first) : "the reading ranked first";
   const standing = `${ordinal(unoffered.rank ?? 0)} among the readings held, ${gapWords(unoffered.gap ?? 0)} below ${first}`;
-  if (unoffered.status === "never_held") return said(neverHeldWords(unoffered, context, standing));
+  if (unoffered.status === "never_held")
+    return { ...said(neverHeldWords(unoffered, context, standing)), ...principle };
   if (unoffered.status === "dropped") {
     const dropped = unoffered.dropped!;
     const merge = unoffered.merge;
@@ -148,6 +171,8 @@ function neverHeldWords(unoffered: Unoffered, context: UnofferedContext, standin
   const none = `No interpretation the listener holds when the readings are offered hears the chord as ${name}.`;
   if (!never) return none;
   const chord = chordKeysWords(never.chord_keys);
+  const ruled = never.ruled_out ? ruledOutWords(never.ruled_out) : "";
+  if (never.ruled_out?.by_all) return `${none}${ruled}${chord}`;
   if (never.last_held) {
     const held = `The listener held ${name} for this moment until ${context.place(never.last_held.time, never.last_held.measure)}, where it stood ${standing}.`;
     const dropped = unoffered.dropped;
@@ -180,11 +205,22 @@ function neverHeldWords(unoffered: Unoffered, context: UnofferedContext, standin
     const kept = forced
       ? ` A search that keeps the best interpretation hearing it finds it ${ordinal(forced.rank ?? 0)} among the readings held when the readings are offered, ${gapWords(forced.gap ?? 0)} below ${forced.first ? readingName(forced.first) : "the reading ranked first"}, for these reasons.`
       : "";
-    return `${none} ${dropped}${kept}`;
+    return `${none}${ruled} ${dropped}${kept}`;
   }
   if (never.cut_at_proposal)
-    return `${none} The search proposed it, but more new readings were proposed at once than it considers, and only those that fit the notes best were kept.${chord}`;
-  return `${none} The search never proposed it here.${chord}`;
+    return `${none}${ruled} The search proposed it, but more new readings were proposed at once than it considers, and only those that fit the notes best were kept.${chord}`;
+  const unopened = ruled
+    ? " The search did not open it after any other interpretation either."
+    : " The search never proposed it here.";
+  return `${none}${ruled}${unopened}${chord}`;
+}
+
+/** Says why a reading may not open after the interpretation ranked first just before the moment, or after any. */
+function ruledOutWords(ruled: RuledOut): string {
+  const [key, held] = [keyWords(ruled.key), keyWords(ruled.held)];
+  if (ruled.by_all)
+    return ` No interpretation held just before it may hear the chord in ${key}: the chord's notes do not all lie in that key's scale, and it is a chord of none of the keys they hold, so the music cannot enter ${key} at this chord.`;
+  return ` The interpretation ranked first just before it holds ${held}, and may not hear the chord in ${key}: the chord's notes do not all lie in that key's scale, and it is not a chord of ${held}, so the music cannot enter ${key} from there at this chord.`;
 }
 
 function chordKeysWords(keys: string[]): string {

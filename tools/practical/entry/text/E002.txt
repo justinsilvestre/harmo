@@ -1,0 +1,74 @@
+E002: piano-sonatas-beethoven-ludwig-van-op078-1, measure 45, time 170.125 (quarter notes from the start)
+judging point: time 178.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d#: viio7
+chord to judge: V65/vi in F# (F-sharp major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op078-1 around 170.125
+--- expert (main)
+m44       164.00   g#: i [G#m]
+m45       168.00   d#: viio7 [C##dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m43 162.25: D#5 [D#3]
+  m43 162.5: B4 [D#3]
+  m43 162.75: D#5 [D#3]
+  m43 163: G#2 B4 B5
+  m43 163.25: D#5 [G#2 B5]
+  m43 163.5: B4 [G#2 B5]
+  m43 163.75: C#6 [G#2]
+  m44 164: G#3 B3 D#5 D#6
+  m44 164.25: D#4 [D#5 D#6]
+  m44 164.5: G#3 B3 [D#5 D#6]
+  m44 164.75: D#4 [D#5 D#6]
+  m44 165: G#3 B3 G#4 G#5
+  m44 165.25: D#4 [G#4 G#5]
+  m44 165.5: G#3 B3 [G#4 G#5]
+  m44 165.75: D#4 [G#4 G#5]
+  m44 166: G#3 B3 F##4 F##5
+  m44 166.25: D#4 [F##4 F##5]
+  m44 166.5: G#3 B3 [F##4 F##5]
+  m44 166.75: D#4 [F##4 F##5]
+  m44 167: G#3 B3 G#4 G#5
+  m44 167.25: D#4 [G#4 G#5]
+  m44 167.5: G#3 B3 [G#4 G#5]
+  m44 167.75: D#4 [G#4 G#5]
+  m45 168: C##4 E#4 G#5
+  m45 168.25: B5 [C##4 E#4]
+  m45 168.5: A#5 [C##4 E#4]
+  m45 168.75: G#5 [C##4 E#4]
+  m45 169: G#5
+  m45 169.25: B5
+  m45 169.5: A#5
+  m45 169.75: G#5
+  m45 170: G#5
+  m45 170.25: B5   <== the moment
+  m45 170.5: A#5
+  m45 170.75: G#5
+  m45 171: C##4 E#4 G#5
+  m45 171.25: B5 [C##4 E#4]
+  m45 171.5: A#5 [C##4 E#4]
+  m45 171.75: F#4 G#5 [C##4]
+  m46 172: C##4 E#4 G#4 G#5
+  m46 172.25: B5 [C##4 E#4 G#4]
+  m46 172.5: A#5 [C##4 E#4 G#4]
+  m46 172.75: G#5 [C##4 E#4 G#4]
+  m46 173: B5
+  m46 173.25: G#5
+  m46 173.5: F#5
+  m46 173.75: E#5
+  m46 174: B5
+  m46 174.25: G#5
+  m46 174.5: F#5
+  m46 174.75: E#5
+  m46 175: C##4 E#4 A#5
+  m46 175.25: G#5 [C##4 E#4]
+  m46 175.5: F#5 [C##4 E#4]
+  m46 175.75: A#4 E#5
+  m47 176: D#4 F#4 F#5
+  m47 176.25: A#5 [D#4 F#4]
+  m47 176.5: G#5
+  m47 176.75: F#5
+  m47 177: D#3 F#3 G#5
+  m47 177.25: F#5 [D#3 F#3]
+  m47 177.5: E#5 [D#3 F#3]
+  m47 177.75: A#3 D#5
+  m47 178: E#3 G#3 C##5   (last onset heard by the judging point)

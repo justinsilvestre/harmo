@@ -1,0 +1,22 @@
+Judging a whole reading for a moment heard in retrospect: instructions for a judge
+
+Each place proposes a whole reading for one moment: a Roman numeral in a key, such as "V65/V in G (G major),
+as a Roman numeral". Judge it twice, from the notes:
+
+- "verdict": the chord it names (its root, quality, bass and any seventh), by the instructions of
+  tools/practical/r66/judging_chords.txt, which you should read first. The Roman numeral in its key names the
+  chord: V65/V in G is A-C#-E-G with C# in the bass.
+- "key_verdict": the key it names, by the instructions of tools/practical/r65/judging_keys.txt, which you should
+  read too. An applied chord's key is the key written after "in", not the key it tonicizes.
+
+The places are listed in PLACES.json (the file named in your brief), and each place's notes are in
+text/NAME.txt beside it. Write your answers as a JSON list, one object per place, in the order given:
+
+  {"name": "E001", "verdict": "plausible" | "doubtful" | "wrong",
+   "relation": "...",
+   "confidence": "high" | "medium" | "low",
+   "key_verdict": "plausible" | "doubtful" | "wrong",
+   "reason": "one or two sentences naming the notes that decided each verdict"}
+
+Judge every place, one at a time: read the text file first, then decide. Do not look at any other file of
+the repository, run any program, or read another judge's verdicts.

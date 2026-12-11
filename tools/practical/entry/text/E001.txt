@@ -1,0 +1,67 @@
+E001: piano-sonatas-mozart-wolfgang-amadeus-k280-3, measure 87, time 130.5 (quarter notes from the start)
+judging point: time 138.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: iio | F: iv
+chord to judge: V2 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k280-3 around 130.5
+--- expert (main)
+m83       123.50   g: i [Gm]
+m84       125.00   g: iiø65 [Adm7]
+m84       126.00   g: V [DM]
+m85       126.50   g: i [Gm]
+m87       129.50   F: iio [Gd]
+--- expert (DT)
+m83       123.50   g: i [Gm]
+m84       125.00   g: iiø65 [Adm7]
+m84       126.00   g: V [DM]
+m85       126.50   g: i [Gm]
+m86       128.00   F: iv [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m82 122.5: E2 [A5 C6]
+  m82 122.75: E3 [A5 C6]
+  m82 123: F#2 [A5 C6]
+  m82 123.25: F#3 [A5 C6]
+  m83 123.5: G2 G5 Bb5
+  m83 123.75: G3 [G5 Bb5]
+  m83 124: A2 [G5 Bb5]
+  m83 124.25: A3 [G5 Bb5]
+  m83 124.5: Bb2 [G5 Bb5]
+  m83 124.75: Bb3 [G5 Bb5]
+  m84 125: C3 A5 [G5]
+  m84 125.25: C4 [G5 A5]
+  m84 125.5: A2 [G5 A5]
+  m84 125.75: A3 [G5 A5]
+  m84 126: D3 F#5 [A5]
+  m84 126.25: D4 [F#5 A5]
+  m85 126.5: G3 Bb3 G5
+  m86 128: Bb4
+  m86 128.75: Bb4
+  m86 129: Bb4
+  m87 129.5: Db5
+  m87 130.25: C5
+  m87 130.5: Bb4   <== the moment
+  m88 131: Bb4
+  m88 131.75: Bb4
+  m88 132: Bb4
+  m89 132.5: Db5
+  m89 133.25: C5
+  m89 133.5: Bb4
+  m90 134: G3 Bb3 C4
+  m90 134.25: C5 [G3 Bb3]
+  m90 134.5: D4 [G3 Bb3]
+  m90 134.75: D5 [G3 Bb3]
+  m90 135: E4 [G3 Bb3]
+  m90 135.25: E5 [G3 Bb3]
+  m91 135.5: F3 A3 F4
+  m91 135.75: F5 [F3 A3]
+  m91 136: G4 [F3 A3]
+  m91 136.25: G5 [F3 A3]
+  m91 136.5: A4 [F3 A3]
+  m91 136.75: A5 [F3 A3]
+  m92 137: C2 G5 Bb5
+  m92 137.25: C3 [G5 Bb5]
+  m92 137.5: D2 [G5 Bb5]
+  m92 137.75: D3 [G5 Bb5]
+  m92 138: E2 [G5 Bb5]
+  m92 138.25: E3 [G5 Bb5]
+  m93 138.5: F2 F5 A5   (last onset heard by the judging point)

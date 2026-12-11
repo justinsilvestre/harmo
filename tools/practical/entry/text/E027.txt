@@ -1,0 +1,45 @@
+E027: openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake, measure 27, time 79.5 (quarter notes from the start)
+judging point: time 87.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V2
+chord to judge: V43/IV in G (G major), as a Roman numeral
+
+=== openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake around 79.5
+--- expert (main)
+m25        72.00   C: I64 [CM]
+m26        75.00   C: viiø7/V [F#dm7]
+m27        78.00   C: V2 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 71.5: F#5 [Ab3 C5]
+  m25 72: G3 E5 G5
+  m25 72.5: C4 [E5 G5]
+  m25 73: E4 [E5 G5]
+  m25 73.5: G4 C5 [G5]
+  m25 74: B4 C5 [G5]
+  m25 74.5: A4 E5 [G5]
+  m26 75: F#3 C5 A5
+  m26 75.5: C4 [C5 A5]
+  m26 76: E4 A4 [A5]
+  m26 76.5: A4 [A4 A5]
+  m26 77: C5 [A4 A5]
+  m26 77.5: E4 G5
+  m26 77.75: A4 F#5
+  m27 78: F3 G4 G5
+  m27 78.5: B3 [G4 G5]
+  m27 79: D4 [G4 G5]
+  m27 79.5: G4 [G4 G5]   <== the moment
+  m27 80: B4 [G4 G5]
+  m27 80.5: D5 [G4 G5]
+  m28 81: D3 F5 [G4]
+  m28 81.5: G3 [G4 F5]
+  m28 82: B3 [G4 F5]
+  m28 82.5: F4 [G4 F5]
+  m28 83: B4 [F5]
+  m28 83.5: D5 [F5]
+  m29 84: C3 C5 E5
+  m29 84.5: G3 [C3 C5 E5]
+  m29 85: C4 [C5 E5]
+  m29 85.5: E4 B4 [E5]
+  m29 86: G4 A4 [E5]
+  m29 86.5: E4 C5 [E5]
+  m30 87: B2 G4 F5
+  m30 87.5: G3 [B2 G4 F5]   (last onset heard by the judging point)

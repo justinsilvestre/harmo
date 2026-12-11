@@ -1,0 +1,79 @@
+E040: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05, measure 31, time 122 (quarter notes from the start)
+judging point: time 130 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V6/v
+chord to judge: viio7/V in d (D minor), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05 around 122
+--- expert (main)
+m29       114.00   d: i64 [Dm]
+m29       115.00   d: V7 [AMm7]
+m30       116.00   d: VI6 [BbM]
+m30       117.00   d: i43 [Dmm7]
+m30       118.00   d: viio7/v [G#dd7]
+m31       122.00   d: V6/v [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m29 114: D3 F4 [A2]
+  m29 114.25: F3 D5 [A2]
+  m29 114.5: G3 E5 [A2]
+  m29 114.75: A3 F5 [A2]
+  m29 115: E3 C#5 [A2]
+  m29 115.25: G3 E5 [A2]
+  m29 115.5: F3 D5 [A2]
+  m29 115.75: E3 C#5 [A2]
+  m30 116: F3 D5
+  m30 116.25: D3 Bb5
+  m30 116.5: E3 A5
+  m30 116.75: F3 G5
+  m30 117: A2 F5
+  m30 117.25: C3 E5
+  m30 117.5: Bb2 D5
+  m30 117.75: A2 C#5
+  m30 118: G#2 D5
+  m30 118.25: F5 [G#2]
+  m30 118.5: E5 [G#2]
+  m30 118.75: D5 [G#2]
+  m30 119: B5 [G#2]
+  m30 119.25: G#5 [G#2]
+  m30 119.5: A5 [G#2]
+  m30 119.75: B5 [G#2]
+  m31 120: F5 [G#2]
+  m31 120.25: D5 [G#2]
+  m31 120.5: E5 [G#2]
+  m31 120.75: F5 [G#2]
+  m31 121: B4 [G#2]
+  m31 121.25: G#4 [G#2]
+  m31 121.5: A4 [G#2]
+  m31 121.75: B4 [G#2]
+  m31 122: E4 [G#2]   <== the moment
+  m31 122.25: F#4 [G#2]
+  m31 122.5: G#4 [G#2]
+  m31 122.75: A4 [G#2]
+  m31 123: B4 [G#2]
+  m31 123.25: C#5 [G#2]
+  m31 123.5: D5 [G#2]
+  m31 123.75: E5 [G#2]
+  m32 124: A2 F5
+  m32 124.25: C#5 [A2 F5]
+  m32 124.5: A3 D5 [A2 F5]
+  m32 124.75: A4 [A2 A3 F5]
+  m32 125: G3 Bb4 [A2 F5]
+  m32 125.25: G4 [A2 G3 F5]
+  m32 125.5: C#3 E5 [A2]
+  m32 125.75: G4 [A2 C#3 E5]
+  m32 126: F3 A4 [A2 E5]
+  m32 126.25: F4 [A2 F3 E5]
+  m32 126.5: D3 D5 [A2]
+  m32 126.75: F4 [A2 D3 D5]
+  m32 127: E3 G4 [A2 D5]
+  m32 127.25: E4 [A2 E3 D5]
+  m32 127.5: G3 C#5 [A2]
+  m32 127.75: E4 [A2 G3 C#5]
+  m33 128: A2 D3 G#3 B3 D4 F4 G#4 B4 D5
+  m33 129.125: C#5
+  m33 129.25: B4
+  m33 129.375: A4
+  m33 129.5: G#4
+  m33 129.625: F#4
+  m33 129.75: E4
+  m33 129.875: F#4
+  m33 130: G#4   (last onset heard by the judging point)

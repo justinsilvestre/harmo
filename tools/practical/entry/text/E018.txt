@@ -1,0 +1,47 @@
+E018: quartets-beethoven-ludwig-van-op018-no3-1, measure 44, time 175.5 (quarter notes from the start)
+judging point: time 183.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V
+chord to judge: V in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no3-1 around 175.5
+--- expert (main)
+m43       168.00   D: vi [Bm]
+m43       171.00   a: i6 [Am]
+m44       172.00   a: iv [Dm]
+m44       173.00   a: iiø65 [Bdm7]
+m44       174.00   a: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m42 167.5: F#5 [A#3 C#4]
+  m43 168: B2 E5
+  m43 169: B3 D4 D5
+  m43 170: E4
+  m43 170.5: F#4
+  m43 171: C3 A3 C4 G#4
+  m43 171.5: A4 [C3 A3 C4]
+  m44 172: D3 E4
+  m44 172.5: F4 [D3]
+  m44 173: A3 B3
+  m44 173.5: F4 [A3 B3]
+  m44 174: E3 G#3
+  m44 174.5: E4 [E3]
+  m44 175: G#3 B3
+  m44 175.5: E4 [G#3 B3]   <== the moment
+  m45 176: A2 D4
+  m45 177: A3 C4
+  m45 178: F3 D#4 C5
+  m45 178.333: A4 [F3 D#4]
+  m45 178.667: B4 [F3 D#4 A4]
+  m45 179: F4 C5 D#5
+  m45 179.333: B4 [F4 D#5]
+  m45 179.667: A4 [F4 B4 D#5]
+  m46 180: C5
+  m46 180.333: A4
+  m46 180.667: B4 [A4]
+  m46 181: F4 C5 D#5
+  m46 181.333: B4 [F4 D#5]
+  m46 181.667: A4 [F4 B4 D#5]
+  m46 182: C5
+  m46 182.333: A4
+  m46 182.667: B4 [A4]
+  m46 183: F4 C5 D#5
+  m46 183.333: B4 [F4 D#5]   (last onset heard by the judging point)
