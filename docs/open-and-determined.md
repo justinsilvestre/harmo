@@ -190,7 +190,6 @@ These are places in the code where a question is treated as open or as settled w
 
 ### Contrary to the cited source
 
-- **`chord.seventh_delay`** says itself that its limit follows the annotators rather than the book it cites.
 - **`crates/harmo/src/offers/offer/filter.rs`** cites Kostka, Payne and Almén 2023, p. 219, for naming a seventh chord only where its seventh sounds; the page says a partial seventh may be read either way.
 
 

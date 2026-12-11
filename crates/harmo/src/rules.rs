@@ -27,7 +27,6 @@ pub fn default_rules() -> Vec<Rule> {
         chord::bass::rivals::RULES,
         chord::seventh::sonority::RULES,
         key::proposal::RULES,
-        chord::seventh::delay::RULES,
         chord::seventh::rival::RULES,
         chord::added_sixth_rival::RULES,
         chord::segmentation_rival::RULES,
