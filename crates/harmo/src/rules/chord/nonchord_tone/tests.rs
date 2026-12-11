@@ -171,7 +171,57 @@ fn a_minor_third_is_a_leap() {
 }
 
 #[test]
-fn a_struck_note_held_from_the_same_pitch_dates_from_the_first_strike() {
+fn a_pedal_struck_again_dates_from_its_first_strike() {
     let slices = line(&[E4, C4, C4, Some(("C~", 60))]);
-    assert_eq!(NoteLine::of(&slices, 3, &slices[3].notes[0]).tone_onset, 1);
+    assert_eq!(NoteLine::of(&slices, 3, &slices[3].notes[0]).pedal_onset, 1);
+}
+
+const C3: Option<(&str, i32)> = Some(("C", 48));
+
+#[test]
+fn a_pedal_struck_again_an_octave_away_dates_from_its_first_strike() {
+    let slices = line(&[E4, C4, C3, C4, C3]);
+    assert_eq!(NoteLine::of(&slices, 4, &slices[4].notes[0]).pedal_onset, 1);
+}
+
+#[test]
+fn a_pedal_across_a_short_rest_dates_from_before_the_rest() {
+    let slices = line(&[E4, C4, None, C4]);
+    assert_eq!(NoteLine::of(&slices, 3, &slices[3].notes[0]).pedal_onset, 1);
+}
+
+#[test]
+fn a_note_after_a_long_rest_begins_its_own_pedal() {
+    let slices = line(&[C4, None, None, None, C4]);
+    assert_eq!(NoteLine::of(&slices, 4, &slices[4].notes[0]).pedal_onset, 4);
+}
+
+#[test]
+fn a_note_struck_an_octave_from_a_pedal_that_began_as_a_chord_tone_is_a_pedal_point() {
+    assert_eq!(struck_kind_over_pedal(&[A3, C4, C3, C4, A3, A3, A3, A3], 2), Some(NonchordKind::PedalPoint));
+}
+
+#[test]
+fn a_note_struck_after_a_short_rest_from_a_pedal_that_began_as_a_chord_tone_is_a_pedal_point() {
+    assert_eq!(
+        struck_kind_over_pedal(&[A3, C4, None, C4, A3, A3, A3, A3], 3),
+        Some(NonchordKind::PedalPoint)
+    );
+}
+
+#[test]
+fn a_note_after_a_rest_where_the_line_sounded_another_pitch_class_is_no_pedal_point() {
+    assert_eq!(struck_kind_over_pedal(&[C4, D4, None, C4, A3, A3, A3, A3], 3), None);
+}
+
+#[test]
+fn an_octave_is_a_leap_for_any_kind_but_the_pedal_point() {
+    let slices = line(&[C3, C4]);
+    assert_eq!(NoteLine::of(&slices, 1, &slices[1].notes[0]).approach(), Motion::Leap(1));
+}
+
+/// Returns the kind of the note at slice `index`, struck there, whose pitch began as a chord tone.
+fn struck_kind_over_pedal(names: &[Option<(&str, i32)>], index: usize) -> Option<NonchordKind> {
+    let slices = line(names);
+    NoteLine::of(&slices, index, &slices[index].notes[0]).kind(false, true)
 }

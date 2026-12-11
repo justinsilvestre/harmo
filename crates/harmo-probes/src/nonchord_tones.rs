@@ -146,7 +146,7 @@ fn judged(
         }
         let line = &lines[slice][index];
         let held_into_chord = slice == opening && !note.attacked;
-        let began = analysis.label_at(piece.slices[line.tone_onset].start);
+        let began = analysis.label_at(piece.slices[line.pedal_onset].start);
         let began_as_chord_tone =
             began.is_some_and(|b| b.chord().member_index_enharmonic(note.tpc).is_some());
         match line.kind(held_into_chord, began_as_chord_tone) {

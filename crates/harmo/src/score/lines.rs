@@ -47,6 +47,24 @@ pub fn previous_in_line(slices: &[Slice], index: usize, note: &SliceNote) -> Adj
     nearest(candidates, note).map_or(Adjacent::Silence, |index| Adjacent::Note { slice: before, index })
 }
 
+/// Returns the note of `note`'s line before it as `previous_in_line` does, or, where the line rests just before
+/// it, the note nearest in pitch among the last the line sounded, if the rest lasts at most `max_rest`.
+pub fn previous_across_rest(slices: &[Slice], index: usize, note: &SliceNote, max_rest: Offset) -> Adjacent {
+    let previous = previous_in_line(slices, index, note);
+    if previous != Adjacent::Silence {
+        return previous;
+    }
+    let onset = onset_index(slices, index, note);
+    let start = slices[onset].start;
+    let is_near = |i: &usize| start - (slices[*i].start + slices[*i].duration) <= max_rest + 1e-6;
+    let mut earlier = (0..onset).rev().take_while(is_near);
+    let Some(before) = earlier.find(|&i| slices[i].notes.iter().any(|n| is_same_line(n, note))) else {
+        return Adjacent::Silence;
+    };
+    let candidates = slices[before].notes.iter().enumerate().filter(|(_, n)| is_same_line(n, note));
+    nearest(candidates, note).map_or(Adjacent::Silence, |index| Adjacent::Note { slice: before, index })
+}
+
 /// Returns the note of `note`'s line just after it: among the line's notes struck as it stops, the one nearest
 /// in pitch, or `Beyond` where it stops after `until`.
 pub fn next_in_line(slices: &[Slice], index: usize, note: &SliceNote, until: Offset) -> Adjacent {
