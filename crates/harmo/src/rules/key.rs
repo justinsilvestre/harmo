@@ -21,4 +21,3 @@ pub mod segment_profile;
 pub mod signature;
 pub mod six_four_tonicization;
 pub mod tonic_rival;
-pub mod unentered_area;

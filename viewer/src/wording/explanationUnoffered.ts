@@ -218,8 +218,6 @@ function neverHeldWords(unoffered: Unoffered, context: UnofferedContext, standin
 /** Says why a reading may not open after the interpretation ranked first just before the moment, or after any. */
 function ruledOutWords(ruled: RuledOut): string {
   const [key, held] = [keyWords(ruled.key), keyWords(ruled.held)];
-  if (ruled.kind === "unentered")
-    return ` The interpretation ranked first just before it holds ${held}, but has heard no chord of that key's scale there yet, so it may not leave ${held} for ${key} at this chord.`;
   if (ruled.by_all)
     return ` No interpretation held just before it may hear the chord in ${key}: the chord's notes do not all lie in that key's scale, and it is a chord of none of the keys they hold, so the music cannot enter ${key} at this chord.`;
   return ` The interpretation ranked first just before it holds ${held}, and may not hear the chord in ${key}: the chord's notes do not all lie in that key's scale, and it is not a chord of ${held}, so the music cannot enter ${key} from there at this chord.`;

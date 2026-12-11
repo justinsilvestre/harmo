@@ -38,7 +38,6 @@ pub fn default_rules() -> Vec<Rule> {
         key::modulation::RULES,
         key::held::departure::RULES,
         key::entry::RULES,
-        key::unentered_area::RULES,
         key::nested_return::RULES,
         key::pivot::RULES,
         key::cadence::RULES,
