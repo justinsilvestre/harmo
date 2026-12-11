@@ -21,7 +21,7 @@ At each of those places the expert's reading falls 2.6 to 40 points below the fi
 
 ## Changes tried
 
-**`chord.added_sixth_rival` at weight 1.** The rule keeps a triad and the seventh chord a third below it, such as IV and ii⁶₅, as rival chords. Round 33 rejected it, and it is rejected again: the experts' shared reading changes by −0.01 [−0.04, +0.02] on `agreement-tune`, and no other check moves beyond its tolerance. Keeping ii⁶₅ alive does not bring it within the offer margin.
+**Keeping IV and ii⁶₅ as rivals.** A rule at weight 1 kept a triad and the seventh chord a third below it as rival chords. Round 33 rejected it, and it is rejected again: the experts' shared reading changes by −0.01 [−0.04, +0.02] on `agreement-tune`, and no other check moves beyond its tolerance. Keeping ii⁶₅ alive does not bring it within the offer margin.
 
 **`chord.ornamental_dissonance` made weaker or stronger.** If that rule outweighed the rest of the model in busy textures, lowering it or limiting the cost of one slice should offer the experts' reading more often. Both were tried: the weight at 1.5, 1.875, 2.25 and 3.0 against 2.625, and a limit on the mean cost per note of a slice's nonchord tones at 0.5, 0.75 and 1.0, with no limit otherwise.
 

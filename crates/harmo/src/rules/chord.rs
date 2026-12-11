@@ -1,7 +1,5 @@
 //! The rules of the chord layer: which notes make a chord, and where chords change.
 
-pub mod added_sixth_rival;
-pub mod attack;
 pub mod augmented_sixth;
 pub mod bass;
 pub mod cadential;
@@ -17,4 +15,3 @@ pub mod segmentation_rival;
 pub mod seventh;
 pub mod six_four;
 pub mod struck_triad;
-pub mod unheard_member;

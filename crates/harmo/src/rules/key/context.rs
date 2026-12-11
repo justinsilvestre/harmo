@@ -6,11 +6,11 @@ use crate::engine::key::hooks::KeyHook;
 use crate::engine::rule::{Citation, Hook, Param, Principle, Rule, Topic};
 use crate::pitch::pitch_class;
 use crate::rules::key::modal_minor::is_modal_minor;
-use crate::rules::key::profile::{natural_minor_logs, profile_logs};
 use crate::rules::sources::{
     BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023, SCHULTZ_ET_AL_2018, TEMPERLEY_2001, TEMPERLEY_2007,
 };
 use crate::theory::key::Mode;
+use crate::theory::key_profile::{natural_minor_logs, profile_logs};
 
 pub const RULES: &[Rule] = &[Rule {
     id: "key.context_profile",

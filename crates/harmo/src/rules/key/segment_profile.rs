@@ -5,11 +5,11 @@ use crate::engine::key::contexts::KeySliceContext;
 use crate::engine::key::hooks::KeyHook;
 use crate::engine::rule::{Citation, Hook, Param, Principle, Rule, Topic};
 use crate::pitch::{pitch_class, tpc_name};
-use crate::rules::key::profile::profile_proportions;
 use crate::rules::sources::{CAPLIN_2024, TEMPERLEY_2001, TEMPERLEY_2007};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Key, Mode};
+use crate::theory::key_profile::profile_proportions;
 use std::cell::Cell;
 
 pub const RULES: &[Rule] = &[Rule {

@@ -73,7 +73,7 @@ pub const RULES: &[Rule] = &[Rule {
 }];
 
 /// The weakest metric level on which a cadential tonic may arrive (3 = mid-measure in duple meters).
-pub(crate) const STRONG_BEAT: Param = Param {
+const STRONG_BEAT: Param = Param {
     index: 0,
     name: "strong_beat",
     default: 3.0,
