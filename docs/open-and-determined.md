@@ -86,7 +86,7 @@ Each question below is one the sources leave to the analyst. For each, the page 
 - **The readings:** I64–V, or V64–53, the dominant delayed by its sixth and fourth.
 - **What must hold:** the tonic six-four over the dominant in the bass, followed by the dominant. Its function is not open: it is dominant either way (see [What the sources fix](#what-the-sources-fix)).
 - **The sources:** the matter "has led to much debate over the years as to what symbols to use", and "your instructor may prefer" V64–53 (Kostka, Payne and Almén 2023, p. 135); it is "sometimes called either a I 6/4 or a V 6/4, to reflect these two interpretations" (Temperley 2001, p. 221).
-- **In the engine:** both are kept as rival candidates wherever a slice sounds only a six-four over the fifth degree (`function.cadential_rival`). The two labels count as one reading written differently (the relation `SixFour`).
+- **In the engine:** the two labels count as one reading written differently (the relation `SixFour`).
 
 ### Which note is the bass
 
@@ -94,7 +94,7 @@ Each question below is one the sources leave to the analyst. For each, the page 
 - **The readings:** I or I6, where C and E both take turns as the lowest note under one C major chord.
 - **What must hold:** each candidate sounds as the lowest note under the chord, with other notes above it. Metric placement, duration and register favour one or the other.
 - **The sources:** "your analysis of the 'real' bass note will depend on the context, taking into account such factors as metric placement, duration, and register" (Kostka, Payne and Almén 2023, p. 134). Caplin describes one bass as an arpeggiated embellishment of the real bass and then gives the other perspective (2024, p. 60). The line between this question and the fact that the bass names the inversion is discussed [below](#where-the-line-is-unclear).
-- **In the engine:** the note struck with the chord is kept as a rival bass (`chord.bass_rivals`), and the chord as heard at the beat, over the bass sounding at the moment, over the other note of an arpeggiated bass, or over a bass the listener remembers, is offered beside the first reading. The other answer is defensible where the bass it names is the lowest note sounding under another (the relations `Inversion`, `Bass` and `Arpeggio` on the whole label, and the chord relation `Bass`).
+- **In the engine:** the chord as heard at the beat, over the bass sounding at the moment, over the other note of an arpeggiated bass, or over a bass the listener remembers, is offered beside the first reading. The other answer is defensible where the bass it names is the lowest note sounding under another (the relations `Inversion`, `Bass` and `Arpeggio` on the whole label, and the chord relation `Bass`).
 
 ### Chords over a pedal point
 
@@ -183,7 +183,7 @@ These are places in the code where a question is treated as open or as settled w
 - **A tonic six-four is excluded** from the relations `Bass` and `Detail` on the reasoning that it may be cadential, without a page.
 - **`chord.seventh_rival` is narrower than its source:** it covers only major triads and dominant sevenths, while Kostka, Payne and Almén speak of seventh chords of all types (2023, p. 247).
 - **The cadences offered are judged against one label of one type** (`crates/harmo-bench/src/cadence/labels.rs`, `crates/harmo-bench/src/cadence/offered.rs`), so a cadence offered that answers one of the cadence questions above otherwise than the label counts as unexplained. Crediting the reinterpreted half cadence (Caplin 2024, pp. 121–122) wherever the analyst's next label returns to the home key was judged wrong at most places it touched: what tells the short turn to the dominant at the end of a unit from the close of a whole section in the dominant is form, which the bench does not read. The half cadence held inside an authentic cadence is offered only where the reading ends a phrase on its dominant (`crates/harmo/src/offers/offered/closure.rs`); offered wherever the detector holds it, it was mostly where no analyst marks a cadence.
-- **Chorale conventions applied to all music:** a fermata ends a phrase in `key.phrase_close`, `function.picardy_third` and `memory.pitch` (Condit-Schultz et al. 2018, p. 69, on chorales).
+- **Chorale conventions applied to all music:** a fermata ends a phrase in `key.phrase_close` and `memory.pitch` (Condit-Schultz et al. 2018, p. 69, on chorales).
 - **A borrowed chord, for a key judged alone** (`borrows_from_minor`, `crates/harmo-bench/src/practical/key.rs`), is one holding the minor third or minor sixth above the tonic. Chords that hold only the minor seventh of the parallel minor, such as v and ♭VII, are left out without a source, because a chord applied to IV holds the minor seventh too; the parallel minor against them is unexplained rather than against a tendency.
 - **`key.opening_tonic`** favours only the tonic, where its source allows "a tonic or a dominant triad", and that page is a guideline for writing, not for analysis (Kostka, Payne and Almén 2023, p. 180).
 - **`key.signature`**: "a major-mode piece seldom turns to its relative minor" has no source.

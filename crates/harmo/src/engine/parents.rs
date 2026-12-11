@@ -134,10 +134,8 @@ impl Exits {
         level: Level,
         config: &Config,
     ) -> Vec<Parent> {
-        let follows = |p: &Predecessor| self.chords[self.keys[p.exit].chord_exit].follows_bass;
-        let best_in = |filter: &dyn Fn(&usize) -> bool| {
-            best_of(scored, &mut positions.clone().filter(filter), &follows)
-        };
+        let best_in =
+            |filter: &dyn Fn(&usize) -> bool| best_of(scored, &mut positions.clone().filter(filter));
         let Some(best) = best_in(&|_| true) else {
             return vec![];
         };
@@ -177,11 +175,10 @@ impl Exits {
         let Some(level) = rival_level(RivalKind::Detail, found[0].level, &config.detail) else {
             return;
         };
-        let follows = |p: &Predecessor| self.chords[self.keys[p.exit].chord_exit].follows_bass;
         let key_of = |i: usize| self.keys[scored[i].exit].segment.as_ref().map(|s| s.function.key);
         let best_key = key_of(found[0].position);
         let in_new_key = |i: &usize| key_of(*i) != best_key;
-        let Some(parent) = best_of(scored, &mut positions.clone().filter(in_new_key), &follows) else {
+        let Some(parent) = best_of(scored, &mut positions.clone().filter(in_new_key)) else {
             return;
         };
         let is_found = |p: &Parent| p.position == parent && p.level == level;

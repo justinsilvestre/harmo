@@ -15,7 +15,6 @@ const STILL_COMPUTING: &[&str] = &[
     "key/opening_tonic.rs",
     "key/raised_fourth.rs",
     "key/signature.rs",
-    "key/six_four_tonicization.rs",
 ];
 
 /// Code that reads earlier music:

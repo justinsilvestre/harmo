@@ -37,11 +37,6 @@ pub enum ChordHook {
     /// Decides a segment's bass note, and so its inversion, as the segment hears each chord tone.
     /// Bass hooks run in rule order, each on the evidence the previous one returned.
     Bass(BassFn),
-    /// Hears rival bass notes for a segment, after the bass hooks have heard the same chord tone.
-    /// The engine opens a rival as its own chord hypothesis once it differs from the bass,
-    /// scored below the one that follows the bass by the hook's weight.
-    /// The hypotheses that read the rival are held at the level its kind gives (`Bass::rival_kind`).
-    BassRival(BassFn),
     /// Names rival chords for the same music.
     /// When the hook puts the last segment of the hypothesis that a new segment opens after in a group,
     /// the new segment also opens after the best hypothesis whose chord hypothesis's last segment
@@ -58,7 +53,6 @@ impl ChordHook {
             ChordHook::Transition(_) => "chord_transition",
             ChordHook::Close(_) => "chord_close",
             ChordHook::Bass(_) => "chord_bass",
-            ChordHook::BassRival(_) => "chord_bass_rival",
             ChordHook::Rival(_) => "chord_rival",
         }
     }

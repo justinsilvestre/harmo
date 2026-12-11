@@ -93,7 +93,6 @@ impl Exits {
         let (Some(level), true) = (level, margin > 0.0) else { return };
         let hearing_of = |i: usize| self.seventh_hearings.get(scored[i].exit);
         let Some(best) = hearing_of(found[0].position).copied() else { return };
-        let follows = |p: &Predecessor| self.chords[self.keys[p.exit].chord_exit].follows_bass;
         let floor = scored[found[0].position].score.total() - margin;
         let same_triads = |h: &&SeventhHearing| h.triads == best.triads;
         let mut heard: Vec<u32> = found
@@ -106,7 +105,7 @@ impl Exits {
             let is_new = |i: &usize| {
                 hearing_of(*i).is_some_and(|h| h.adds_heard_sevenths(&best) && !heard.contains(&h.sevenths))
             };
-            let Some(parent) = best_of(scored, &mut positions.clone().filter(is_new), &follows) else {
+            let Some(parent) = best_of(scored, &mut positions.clone().filter(is_new)) else {
                 break;
             };
             if scored[parent].score.total() < floor {

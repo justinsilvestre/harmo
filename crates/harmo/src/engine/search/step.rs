@@ -1,6 +1,5 @@
 //! One slice of the search: the hypotheses it proposes before pruning, timed layer by layer.
 
-use crate::engine::bass::Bass;
 use crate::engine::hypothesis::Hypothesis;
 use crate::engine::merged::merge_key;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
@@ -13,12 +12,11 @@ use crate::engine::search::candidate_cut::CandidateCut;
 use crate::engine::search::continuations::{continuations, extend_chord_hypotheses};
 use crate::engine::search::exits::{ChordExits, Exits, Predecessor};
 use crate::engine::search::near_copies::Recent;
-use crate::engine::search::pending::Pending;
+use crate::engine::search::pending::{Pending, PendingChordHypothesisId};
 use crate::engine::search::proposals::{Opening, Proposals, ProposedChord, propose, propose_chords};
 use crate::engine::search::segment_extension::held_bass_after;
 use crate::engine::search::timing::{SearchPart, Stopwatch};
 use std::collections::HashMap;
-use std::ops::Range;
 
 /// The search's rules and settings, and the time it has spent on each part so far.
 pub struct Search<'a> {
@@ -81,7 +79,7 @@ impl Search<'_> {
 
     /// Extends the held hypotheses, each held at the level given with it.
     fn extend(&mut self, moment: &Moment, held: &[(KeyHypothesisId, Level)]) -> Pending {
-        let chords = extend_chord_hypotheses(moment, held, self.rules, &self.config.detail);
+        let chords = extend_chord_hypotheses(moment, held, self.rules);
         self.stopwatch.lap(SearchPart::Chord);
         let pending = continuations(moment, held, chords, self.rules);
         self.stopwatch.lap(SearchPart::Key);
@@ -107,18 +105,17 @@ impl Search<'_> {
         }
         self.stopwatch.lap(SearchPart::Key);
         let mut opened = Opened { proposals, exits, moment, chord_hypotheses: HashMap::new() };
-        let reads: Vec<Range<u32>> = leads
+        let reads: Vec<PendingChordHypothesisId> = leads
             .iter()
             .map(|(opening, predecessor)| opened.chord_hypothesis(pending, opening, predecessor))
             .collect();
         self.stopwatch.lap(SearchPart::Chord);
-        for ((opening, predecessor), all_reads) in leads.into_iter().zip(reads) {
+        for ((opening, predecessor), reads) in leads.into_iter().zip(reads) {
             let parent = exits.keys[predecessor.exit].hypothesis;
             let (unit, score) = (opening.reading.function, predecessor.score.key + opening.fit.key);
             let admitted = opening.admitted;
-            for (reads, level) in pending.chord.levels_of(all_reads, predecessor.level, &self.config.detail) {
-                pending.at(level).add(Hypothesis { parent, previous: parent, reads, unit, score, admitted });
-            }
+            let hypothesis = Hypothesis { parent, previous: parent, reads, unit, score, admitted };
+            pending.at(predecessor.level).add(hypothesis);
         }
         self.stopwatch.lap(SearchPart::Key);
     }
@@ -132,7 +129,7 @@ struct Opened<'a> {
     moment: &'a Moment<'a>,
     /// The new chord hypothesis for each chord hypothesis left, each proposed chord, by its index,
     /// and each level of detail.
-    chord_hypotheses: HashMap<(ChordHypothesisId, usize, Level), Range<u32>>,
+    chord_hypotheses: HashMap<(ChordHypothesisId, usize, Level), PendingChordHypothesisId>,
 }
 
 impl Opened<'_> {
@@ -142,7 +139,7 @@ impl Opened<'_> {
         pending: &mut Pending,
         opening: &Opening,
         predecessor: &Predecessor,
-    ) -> Range<u32> {
+    ) -> PendingChordHypothesisId {
         let chord_exit = &self.exits.chords[self.exits.keys[predecessor.exit].chord_exit];
         let mut unit = self.proposals.chords[opening.chord_index].segment;
         let parent = chord_exit.chord_hypothesis;
@@ -151,14 +148,14 @@ impl Opened<'_> {
                 held_bass_after(&self.moment.layers.chord.get(parent).unit, unit.chord, self.moment);
         }
         let reads = self.moment.index as u32;
-        self.chord_hypotheses
+        *self
+            .chord_hypotheses
             .entry((chord_exit.chord_hypothesis, opening.chord_index, predecessor.level))
             .or_insert_with(|| {
                 let score = predecessor.score.chord + opening.fit.chord;
                 let parent = chord_exit.chord_hypothesis;
                 let hypothesis = Hypothesis { parent, previous: parent, reads, unit, score, admitted: None };
-                pending.chord.add_with_rivals(hypothesis, &Bass::default())
+                pending.chord.add(hypothesis)
             })
-            .clone()
     }
 }

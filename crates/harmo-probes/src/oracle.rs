@@ -10,7 +10,7 @@ use harmo::engine::key::contexts::{KeyCloseContext, KeySliceContext};
 use harmo::engine::key::hooks::KeyHook;
 use harmo::engine::model::Reading;
 use harmo::engine::rule::{Hook, Rule, Topic};
-use harmo::rules::chord::cadential::dominant::six_four_bass;
+use harmo::pitch::Tpc;
 use harmo::score::frames::FRAME;
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
@@ -153,6 +153,20 @@ fn cadential_six_fours(piece: &BenchPiece) -> Vec<Option<Mark>> {
         is_cadential.then_some(Mark { truth, may_be_half: false })
     };
     piece.slices.iter().map(mark).collect()
+}
+
+/// A perfect fourth above a pitch, on the line of fifths.
+const FOURTH: Tpc = -1;
+/// A major and a minor sixth above a pitch, on the line of fifths.
+const SIXTHS: [Tpc; 2] = [3, -4];
+
+/// Returns the slice's bass if the slice sounds only that bass, a perfect fourth above it,
+/// and perhaps a sixth above it.
+fn six_four_bass(slice: &Slice) -> Option<Tpc> {
+    let bass = slice.bass()?.tpc;
+    let fits = |tpc: Tpc| tpc == bass || tpc == bass + FOURTH || SIXTHS.iter().any(|&s| tpc == bass + s);
+    let has_fourth = slice.notes.iter().any(|note| note.tpc == bass + FOURTH);
+    (has_fourth && slice.notes.iter().all(|note| fits(note.tpc))).then_some(bass)
 }
 
 /// Returns the mark of slice `index` of `slices`, a span of the piece installed on this thread.

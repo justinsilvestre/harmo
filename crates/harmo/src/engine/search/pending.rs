@@ -1,12 +1,10 @@
 //! What the search proposes at one slice before pruning,
 //! and how the hypotheses that pruning keeps are stored.
 
-use crate::engine::bass::Bass;
 use crate::engine::hypothesis::{Hypothesis, HypothesisId};
 use crate::engine::layers::{Layers, Store};
 use crate::engine::model::{ChordSegment, Function, KeyHypothesisId, KeySegment};
-use crate::engine::parents::{Level, rival_level};
-use crate::engine::search::DetailConfig;
+use crate::engine::parents::Level;
 use std::marker::PhantomData;
 
 /// The index of a hypothesis of the layer whose unit is `U`
@@ -71,46 +69,6 @@ impl<U, R> Proposed<U, R> {
     pub fn add(&mut self, hypothesis: Hypothesis<U, R>) -> PendingId<U> {
         self.hypotheses.push(hypothesis);
         PendingId::new(self.hypotheses.len() as u32 - 1)
-    }
-}
-
-impl Proposed<ChordSegment, u32> {
-    /// Adds a chord hypothesis, followed by a copy for each rival bass that the bass rules
-    /// came to hear apart from the bass since the evidence `before`, and returns their indices.
-    /// Each copy scores the cost of following its rival below the hypothesis.
-    pub fn add_with_rivals(
-        &mut self,
-        hypothesis: Hypothesis<ChordSegment, u32>,
-        before: &Bass,
-    ) -> std::ops::Range<u32> {
-        let first = self.hypotheses.len() as u32;
-        let rivals = hypothesis.unit.bass.new_rivals(before);
-        self.hypotheses.push(hypothesis);
-        let follow = |bass: Bass| Hypothesis {
-            unit: ChordSegment { bass, ..hypothesis.unit },
-            score: hypothesis.score - bass.rival_cost,
-            ..hypothesis
-        };
-        self.hypotheses.extend(rivals.into_iter().map(follow));
-        first..self.hypotheses.len() as u32
-    }
-
-    /// Returns the chord hypotheses that `add_with_rivals` added, each with the level at which
-    /// a hypothesis that reads it is held, when the one it extends or opens after is held at `level`.
-    /// A copy that follows a rival bass is held at the level its rival's kind gives,
-    /// and left out when none may follow it from `level`.
-    pub fn levels_of(
-        &self,
-        added: std::ops::Range<u32>,
-        level: Level,
-        detail: &DetailConfig,
-    ) -> Vec<(PendingChordHypothesisId, Level)> {
-        let rival = |index: u32| {
-            let kind = self.hypotheses[index as usize].unit.bass.rival_kind;
-            rival_level(kind, level, detail).map(|level| (PendingId::new(index), level))
-        };
-        let first = (PendingId::new(added.start), level);
-        std::iter::once(first).chain((added.start + 1..added.end).filter_map(rival)).collect()
     }
 }
 
@@ -225,7 +183,6 @@ fn store_once<U: Copy, R: Copy, S>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::engine::chord::hooks::RivalKind;
     use crate::engine::model::{ChordHypothesis, Function};
     use crate::engine::test_layers::chord_segment;
     use crate::pitch::tpc_from_name;
@@ -299,30 +256,5 @@ mod tests {
             committed(&[0, 1, 2]),
             (vec!["C".into(), "C".into(), "F".into(), "G".into()], vec![1, 2, 3])
         );
-    }
-
-    /// Returns the levels of a chord hypothesis and a copy following a rival bass of the given kind,
-    /// read from a hypothesis held at `level`, with hypotheses held beside the beam.
-    fn levels(kind: RivalKind, level: Level) -> Vec<Level> {
-        let mut hypotheses = chord_hypotheses();
-        hypotheses[1].unit.bass = Bass { follows: 1, rival_kind: kind, ..Bass::default() };
-        let proposed = Proposed { hypotheses };
-        let detail = DetailConfig { width: 8, chord_width: 4 };
-        proposed.levels_of(0..2, level, &detail).into_iter().map(|(_, level)| level).collect()
-    }
-
-    #[test]
-    fn a_copy_following_a_rival_reading_stays_in_the_beam() {
-        assert_eq!(levels(RivalKind::Reading, Level::Beam), [Level::Beam, Level::Beam]);
-    }
-
-    #[test]
-    fn a_copy_following_a_rival_of_detail_is_held_beside_the_beam() {
-        assert_eq!(levels(RivalKind::Detail, Level::Beam), [Level::Beam, Level::Detail]);
-    }
-
-    #[test]
-    fn a_copy_following_a_rival_of_detail_from_beside_the_beam_is_left_out() {
-        assert_eq!(levels(RivalKind::Detail, Level::Detail), [Level::Detail]);
     }
 }

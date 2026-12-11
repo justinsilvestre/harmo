@@ -11,8 +11,6 @@ use crate::engine::rule::Rule;
 pub fn default_rules() -> Vec<Rule> {
     [
         chord::proposal::RULES,
-        chord::cadential::dominant::RULES,
-        function::cadential_rival::RULES,
         key::tonic_rival::RULES,
         chord::fit::RULES,
         chord::implied_harmony::RULES,
@@ -21,8 +19,6 @@ pub fn default_rules() -> Vec<Rule> {
         chord::struck_triad::RULES,
         chord::bass::RULES,
         chord::bass::note::RULES,
-        chord::bass::restruck::RULES,
-        chord::bass::rivals::RULES,
         chord::seventh::sonority::RULES,
         key::proposal::RULES,
         chord::seventh::rival::RULES,
@@ -34,7 +30,6 @@ pub fn default_rules() -> Vec<Rule> {
         key::held::departure::RULES,
         key::entry::RULES,
         key::cadence::RULES,
-        key::six_four_tonicization::RULES,
         key::raised_fourth::RULES,
         key::confirmation::RULES,
         key::absent_tonic::RULES,
@@ -44,7 +39,6 @@ pub fn default_rules() -> Vec<Rule> {
         function::progression::RULES,
         function::goal::RULES,
         chord::augmented_sixth::RULES,
-        function::picardy_third::RULES,
         function::seventh_style::RULES,
         function::rare_mediant::RULES,
         chord::six_four::RULES,

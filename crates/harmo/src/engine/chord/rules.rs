@@ -18,7 +18,6 @@ pub struct ChordRules {
     pub transition: Vec<Scorer<ChordTransitionFn>>,
     pub close: Vec<Scorer<ChordCloseFn>>,
     pub bass: Vec<(BassFn, Box<[f64]>)>,
-    pub bass_rival: Vec<Scorer<BassFn>>,
     pub rival: Vec<(ChordRivalFn, Box<[f64]>)>,
 }
 
@@ -31,7 +30,6 @@ impl ChordRules {
             ChordHook::Transition(f) => self.transition.push((f, weight, params)),
             ChordHook::Close(f) => self.close.push((f, weight, params)),
             ChordHook::Bass(f) => self.bass.push((f, params)),
-            ChordHook::BassRival(f) => self.bass_rival.push((f, weight, params)),
             ChordHook::Rival(f) => self.rival.push((f, params)),
         }
     }
@@ -69,13 +67,8 @@ impl ChordRules {
         self.rival.iter().map(|(f, params)| f(context, params)).collect()
     }
 
-    /// Returns a segment's bass evidence after the bass hooks, then the bass rival hooks,
-    /// hear one more chord tone. Following a rival costs the weight of the hook that heard it.
+    /// Returns a segment's bass evidence after the bass hooks hear one more chord tone.
     pub fn hear_bass(&self, bass: Bass, note: &BassNote) -> Bass {
-        let bass = self.bass.iter().fold(bass, |bass, (f, params)| f(bass, note, params));
-        self.bass_rival.iter().fold(bass, |bass, (f, weight, params)| {
-            let heard = f(bass, note, params);
-            if heard.rivals == bass.rivals { heard } else { Bass { rival_cost: *weight, ..heard } }
-        })
+        self.bass.iter().fold(bass, |bass, (f, params)| f(bass, note, params))
     }
 }

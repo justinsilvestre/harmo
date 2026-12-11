@@ -40,7 +40,6 @@ pub fn held_bass_after(previous: &ChordSegment, chord: Chord, moment: &Moment) -
 /// Returns a segment extended by one more slice.
 pub fn extend_segment(mut segment: ChordSegment, slice: &Slice, rules: &RuleSet) -> ChordSegment {
     let lowest = slice.bass().map(|n| n.midi);
-    let bass_part = slice.notes.iter().map(|n| n.part).max();
     let opens_segment = segment.duration == 0.0;
     segment.duration += slice.duration;
     for note in &slice.notes {
@@ -50,18 +49,8 @@ pub fn extend_segment(mut segment: ChordSegment, slice: &Slice, rules: &RuleSet)
         segment.members_heard |= 1 << member;
         let (midi, tpc, metric_level) = (note.midi, note.tpc, slice.metric_level);
         let is_slice_bass = lowest == Some(midi);
-        let is_bass_part = bass_part == Some(note.part);
         let attacked = note.attacked;
-        let heard = BassNote {
-            midi,
-            tpc,
-            member,
-            is_slice_bass,
-            attacked,
-            is_bass_part,
-            metric_level,
-            opens_segment,
-        };
+        let heard = BassNote { midi, tpc, member, is_slice_bass, attacked, metric_level, opens_segment };
         segment.bass = rules.chord.hear_bass(segment.bass, &heard);
     }
     segment

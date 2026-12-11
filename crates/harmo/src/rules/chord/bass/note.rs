@@ -117,7 +117,6 @@ mod tests {
             member,
             is_slice_bass: true,
             attacked: true,
-            is_bass_part: true,
             metric_level,
             opens_segment: false,
         }

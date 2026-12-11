@@ -26,8 +26,6 @@ pub struct ChordExit {
     pub transitions: Vec<f32>,
     /// The chord rival hooks' groups for the last segment, in rule order.
     pub rivals: Vec<Option<Rival>>,
-    /// Whether the last segment follows its bass rather than a rival bass.
-    pub follows_bass: bool,
 }
 
 /// What leaving a hypothesis on the moment's slice scores in the key layer.
@@ -141,7 +139,7 @@ fn chord_exit_from_start(moment: &Moment, proposed: &[ProposedChord], rules: &Ru
     let transitions = chord_transitions(moment, ChordHypothesisId::NONE, proposed, rules);
     let none = ChordHypothesisId::NONE;
     let rivals = Vec::new();
-    ChordExit { chord_hypothesis: none, score: 0.0, close: 0.0, transitions, rivals, follows_bass: true }
+    ChordExit { chord_hypothesis: none, score: 0.0, close: 0.0, transitions, rivals }
 }
 
 fn key_exit_from_start() -> KeyExit {
@@ -214,18 +212,11 @@ impl Exits {
 }
 
 /// Returns the best of the predecessors at the given positions, the last of any that tie.
-/// Of equally good predecessors, one that follows its segment's bass is kept over one that
-/// follows a rival bass, so that a rival leads only where some rule prefers it.
 pub(in crate::engine) fn best_of(
     scored: &[Predecessor],
     positions: &mut dyn Iterator<Item = usize>,
-    follows_bass: &dyn Fn(&Predecessor) -> bool,
 ) -> Option<usize> {
-    let order = |&a: &usize, &b: &usize| {
-        let (a, b) = (&scored[a], &scored[b]);
-        a.score.total().total_cmp(&b.score.total()).then(follows_bass(a).cmp(&follows_bass(b)))
-    };
-    positions.max_by(order)
+    positions.max_by(|&a, &b| scored[a].score.total().total_cmp(&scored[b].score.total()))
 }
 
 fn chord_exit(
@@ -244,8 +235,7 @@ fn chord_exit(
         previous_slice: start.checked_sub(1).map(|i| &moment.slices[i]),
     };
     let rivals = rules.chord.rival_groups(&rival);
-    let follows_bass = heard.unit.bass.follows == 0;
-    ChordExit { chord_hypothesis, score: heard.score, close, transitions, rivals, follows_bass }
+    ChordExit { chord_hypothesis, score: heard.score, close, transitions, rivals }
 }
 
 /// Scores, in the chord layer, opening each proposed chord after a chord hypothesis,
