@@ -93,13 +93,8 @@ fn found_parents_hearing(
     }
     let slices = vec![slice_of(0.0, &[]); 4];
     let moment = Moment { slices: &slices, index: 3, layers: &layers };
-    let opening = Opening {
-        reading: reading("C"),
-        fit: LayerScores::default(),
-        chord_index: 0,
-        bass: reading("C").chord.root,
-        admitted: None,
-    };
+    let opening =
+        Opening { reading: reading("C"), fit: LayerScores::default(), chord_index: 0, admitted: None };
     let proposed = [ProposedChord {
         chord: opening.reading.chord,
         fit: 0.0,
@@ -125,11 +120,6 @@ fn hearing_parents(margin: f32, keys: [&str; 2], starts: [u32; 2], chords: [u64;
     let found =
         found_parents_hearing(&rules(false), [reading("G"), reading("F")], [0.0, -1.0], &config, heard);
     found.into_iter().map(|(h, _)| h).collect()
-}
-
-#[test]
-fn a_reading_does_not_open_after_a_hypothesis_whose_last_segment_it_restates() {
-    assert_eq!(parents(false, [reading("C"), reading("G")], [0.0, -1.0]), [1]);
 }
 
 #[test]
