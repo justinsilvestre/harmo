@@ -1,9 +1,11 @@
 //! The rules of the key layer: what the music heard so far says about the key, and where it changes.
 
-pub mod area_evidence;
+pub mod absent_tonic;
 pub mod cadence;
+pub mod confirmation;
 pub mod context;
 pub mod entry;
+pub mod held;
 #[cfg(test)]
 mod melody_scale;
 pub mod modal_minor;

@@ -9,7 +9,7 @@ use crate::score::slicing::Slice;
 use serde::Serialize;
 
 /// The rule whose parameter sets how strong a beat a confirming authentic cadence needs.
-const CONFIRMING_RULE: (&str, &str) = ("key.area_evidence", "strong_beat");
+const CONFIRMING_RULE: (&str, &str) = ("key.unconfirmed_departure", "strong_beat");
 
 /// The key held in memory as a segment's chord arrived (the memory kind `memory.key_held`),
 /// the dominant chord whose goal was awaited then (the memory kind `memory.open_items`),

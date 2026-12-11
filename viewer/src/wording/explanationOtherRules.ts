@@ -18,7 +18,8 @@ const WORDED_RULES = new Set([
   "key.context_profile",
   "key.signature",
   "key.modulation",
-  "key.area_evidence",
+  "key.unconfirmed_departure",
+  "key.held_departure",
   "function.diatonic_preference",
   "function.goal_reached",
 ]);

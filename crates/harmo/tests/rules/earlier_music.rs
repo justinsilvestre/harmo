@@ -10,7 +10,6 @@ const STILL_COMPUTING: &[&str] = &[
     "chord/implied_harmony.rs",
     "chord/rhythm.rs",
     "function/progression.rs",
-    "key/area_evidence.rs",
     "key/cadence.rs",
     "key/modulation.rs",
     "key/opening_tonic.rs",

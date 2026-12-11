@@ -266,13 +266,11 @@ export function reasonClause(
     if (!won.some((f) => has(f, "names_key"))) return [];
     return reason(`the key signature names ${keyWords(winner.key)}`, "signature");
   }
-  if (rule === "key.area_evidence") {
-    if (won.some((f) => f.kind === "evidence_heard" && has(f, "new_cadence")))
-      return reason(`a cadence confirms ${keyWords(winner.key)}`, "evidence_heard");
-    const unconfirmed = (f: RuleFinding) =>
-      (f.kind === "area_entered" || f.kind === "area_left") && has(f, "no_cadence");
-    if (!lost.some(unconfirmed)) return [];
-    return reason(`no cadence has confirmed ${keyWords(loser.key)} yet`, "area_entered");
+  if (rule === "key.unconfirmed_departure") {
+    if (won.some((f) => f.kind === "area_confirmed"))
+      return reason(`a cadence confirms ${keyWords(winner.key)}`, "area_confirmed");
+    if (!lost.some((f) => f.kind === "unconfirmed_area")) return [];
+    return reason(`no cadence has confirmed ${keyWords(loser.key)} yet`, "unconfirmed_area");
   }
   if (rule === "key.context_profile") {
     const latest = won.at(-1);

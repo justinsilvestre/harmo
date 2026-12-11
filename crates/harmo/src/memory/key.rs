@@ -6,7 +6,7 @@
 //! such as its bass, goes into it.
 
 use super::kind::MemoryKind;
-use crate::engine::model::KeySegment;
+use crate::engine::model::{KeySegment, Reading};
 use crate::engine::rule::Citation;
 use crate::pitch::Tpc;
 use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023};
@@ -21,7 +21,9 @@ pub const KEY_HELD: MemoryKind = MemoryKind {
               whether its tonic chord has sounded, the cadences heard in it (a root-position V–I, \
               kept at the metric level of the tonic's arrival, or a cadential six-four resolving to \
               V), whether a chord that the key before lacks has sounded in it, whether a chord whose notes all lie in \
-              its scale has sounded in it, whether the area opened the piece, the key before it and the home key heard at the opening. It lasts until another key replaces it; the home key lasts the whole piece.",
+              its scale has sounded in it, the strongest beat on \
+              which its tonic arrived over its root straight after a root-position dominant, whether \
+              the area opened the piece, the key before it and the home key heard at the opening. It lasts until another key replaces it; the home key lasts the whole piece.",
     citations: &[
         Citation {
             source: CAPLIN_2024,
@@ -94,6 +96,9 @@ pub struct KeyHeld {
     pub own_chord_heard: bool,
     /// Whether a chord whose notes all lie in the key's scale sounded in the area.
     pub diatonic_heard: bool,
+    /// The strongest metric level at which the tonic chord arrived straight after a root-position dominant,
+    /// with the tonic lowest on the slice where it arrived, if it ever did.
+    pub tonic_arrival: Option<u8>,
     /// Whether the area began with the piece.
     pub opens_piece: bool,
     /// The key of the area before, if any.
@@ -180,6 +185,11 @@ impl KeyMemory {
         held.tonic_heard |= is_tonic(segment);
         held.own_chord_heard |= held.before.is_some_and(|before| !is_diatonic(segment.heard.chord, before));
         held.diatonic_heard |= is_diatonic(segment.heard.chord, held.key);
+        if let Some(level) =
+            slices.get(segment.heard.start as usize).and_then(|s| self.tonic_arrives(&segment.reading(), s))
+        {
+            held.tonic_arrival = held.tonic_arrival.max(Some(level));
+        }
         let completion = self.open.completed_by(segment, slices);
         let heard = completion.map(|completion| CadenceHeard { completion, key: held.key });
         match completion {
@@ -193,6 +203,16 @@ impl KeyMemory {
         }
         let cadence = heard.or(self.cadence);
         KeyMemory { held, open: OpenItems::left_by(segment, self.open.goal), cadence }
+    }
+
+    /// Returns the metric level of the slice on which a reading opens, if the reading is the tonic chord of the
+    /// key held arriving straight after a root-position dominant, with the tonic lowest on that slice.
+    pub fn tonic_arrives(&self, reading: &Reading, slice: &Slice) -> Option<u8> {
+        let (chord, function) = (reading.chord, reading.function);
+        let is_tonic =
+            function.key == self.held.key && function.tonicized.is_none() && chord.root == function.key.tonic;
+        let over_tonic = slice.bass().is_some_and(|note| note.tpc == function.key.tonic);
+        (self.open.dominant.is_some() && is_tonic && over_tonic).then_some(slice.metric_level)
     }
 
     /// Returns what is remembered as a segment in `key` opens on slice `start`, after this memory:
@@ -211,7 +231,7 @@ impl KeyHeld {
     fn begun(key: Key, start: u32, before: Option<Key>, home: Key) -> KeyHeld {
         let (heard, tonic_heard, cadence, six_four) = (0.0, false, None, None);
         let opens_piece = before.is_none();
-        let (own_chord_heard, diatonic_heard) = (false, false);
+        let (own_chord_heard, diatonic_heard, tonic_arrival) = (false, false, None);
         KeyHeld {
             key,
             start,
@@ -221,6 +241,7 @@ impl KeyHeld {
             six_four,
             own_chord_heard,
             diatonic_heard,
+            tonic_arrival,
             opens_piece,
             before,
             home,
