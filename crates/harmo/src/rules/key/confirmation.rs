@@ -6,7 +6,7 @@ use crate::engine::key::hooks::KeyHook;
 use crate::engine::provisional::{Provisional, share_param};
 use crate::engine::rule::{Citation, Hook, Param, Principle, Rule, Topic};
 use crate::memory::key::KeyMemory;
-use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
+use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 use crate::score::slicing::Slice;
 
 pub const RULES: &[Rule] = &[Rule {
@@ -43,13 +43,21 @@ pub const RULES: &[Rule] = &[Rule {
             source: TEMPERLEY_2001,
             locator: "pp. 205–206, 214 (at each moment the preferred analysis is the best analysis of what has been heard; provisional key sections may later be revised)",
         },
+        Citation {
+            source: BURSTEIN_STRAUS_2016,
+            locator: "p. 374 (a modulation is, most importantly, confirmed with a cadence; a brief change of key not confirmed with a cadence is regarded as a tonicization)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "pp. 588, 591 (a modulation's new tonic is confirmed by cadential function; a tonicized region does not receive cadential confirmation)",
+        },
     ],
     principles: &[
         Principle {
             about: "unconfirmed_area",
             text: "A new key is confirmed by a cadence in it; a brief turn to a key that no cadence confirms is better heard as a tonicization within the first key.",
-            citation: 1,
-            pages: "p. 315",
+            citation: 5,
+            pages: "p. 374",
         },
         Principle {
             about: "area_confirmed",

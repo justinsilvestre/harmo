@@ -8,7 +8,7 @@ use crate::engine::provisional::{Provisional, share_param};
 use crate::engine::rule::{Citation, Hook, Param, Principle, Rule, Topic};
 use crate::memory::key::{KeyHeld, KeyMemory};
 use crate::pitch::tpc_name;
-use crate::rules::sources::KOSTKA_PAYNE_ALMEN_2023;
+use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
@@ -25,11 +25,15 @@ pub const RULES: &[Rule] = &[Rule {
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
-            locator: "p. 299 (accidentals that distinguish the second key, and a cadence in it, as evidence of a modulation)",
+            locator: "p. 299 (the consistent use of accidentals that distinguish the second key, and a cadential I64–V in the new key, among the factors that may convince a listener of a modulation)",
         },
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
             locator: "pp. 304, 312 (the point of modulation is the first chord that functions more convincingly in the second key)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 588 (a modulation's new tonic is confirmed as such by cadential function)",
         },
     ],
     principles: &[
