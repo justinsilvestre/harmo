@@ -1,0 +1,77 @@
+C024: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-10, measure 37, time 144.5 (quarter notes from the start)
+judging point: time 152.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: viø2
+chord to judge: ii6 in e (E minor), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-10 around 144.5
+--- expert (main)
+m35       138.00   e: V7 [BMm7]
+m36       140.00   e: i64 [Em]
+m36       142.00   e: V7 [BMm7]
+m37       144.00   e: viø2 [C#dm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m35 136.5: A3 C5 [G4]
+  m35 136.75: B3 D5 [G4]
+  m35 137: A3 C5 [G4]
+  m35 137.25: B3 D5 [G4]
+  m35 137.5: A3 C5 [G4]
+  m35 137.75: G3 B4 [G4]
+  m35 138: B2 A4
+  m35 138.25: A3 F#4 [A4]
+  m35 138.5: B3 G4 [A4]
+  m35 138.75: C4 A4 [A4]
+  m35 139: B3 G4 [A4]
+  m35 139.25: C4 A4 [A4]
+  m35 139.5: B3 G4 [A4]
+  m35 139.75: A3 F#4 [A4]
+  m36 140: B2 E4
+  m36 140.25: B3 G4 [E4]
+  m36 140.5: C4 A4 [E4]
+  m36 140.75: D4 B4 [E4]
+  m36 141: C4 A4 [E4]
+  m36 141.25: D4 B4 [E4]
+  m36 141.5: C4 A4 [E4]
+  m36 141.75: B3 G4 [E4]
+  m36 142: B2 D#4
+  m36 142.25: A3 F#4 [D#4]
+  m36 142.5: B3 G4 [D#4]
+  m36 142.75: C4 A4 [D#4]
+  m36 143: B3 G4 [D#4]
+  m36 143.25: C4 A4 [D#4]
+  m36 143.5: B3 G4 [D#4]
+  m36 143.75: A3 F#4 [D#4]
+  m37 144: B2 C#4
+  m37 144.25: G3 E4 [C#4]
+  m37 144.5: A3 F#4 [C#4]   <== the moment
+  m37 144.75: B3 G4 [C#4]
+  m37 145: A3 F#4 [C#4]
+  m37 145.25: B3 G4 [C#4]
+  m37 145.5: A3 F#4 [C#4]
+  m37 145.75: G3 E4 [C#4]
+  m37 146: B2 D#4
+  m37 146.25: F#3 A3 [D#4]
+  m37 146.5: G3 B3 [D#4]
+  m37 146.75: A3 C4 [D#4]
+  m37 147: G3 B3 [D#4]
+  m37 147.25: A3 C4 [D#4]
+  m37 147.5: G3 B3 [D#4]
+  m37 147.75: F#3 A3 [D#4]
+  m38 148: G3 B3
+  m38 148.25: B3 C#4
+  m38 148.5: A3 D#4
+  m38 148.75: G3 E4
+  m38 149: F#3 F#4
+  m38 149.25: E3 G4
+  m38 149.5: D#3 A4
+  m38 149.75: F#3 B4
+  m38 150: B2 C5
+  m38 150.25: D#3 F#4 [B2 C5]
+  m38 150.5: E3 G4 [B2 C5]
+  m38 150.75: F#3 A4 [B2 C5]
+  m38 151: E3 G4 [B2 C5]
+  m38 151.25: F#3 A4 [B2 C5]
+  m38 151.5: E3 G4 [B2 C5]
+  m38 151.75: D#3 F#4 [B2 C5]
+  m39 152: B2 C#5
+  m39 152.25: E3 G4 [B2 C#5]
+  m39 152.5: F#3 A4 [B2 C#5]   (last onset heard by the judging point)

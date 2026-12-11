@@ -1,0 +1,26 @@
+C007: quartets-haydn-franz-joseph-op20-no4-1, measure 221, time 660 (quarter notes from the start)
+judging point: time 668 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+chord to judge: V in G (G major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-1 around 660
+--- expert (main)
+m219      654.00   D: V7 [AMm7]
+m220      657.00   D: I [DM]
+m220      658.00   D: IV64 [GM]
+m220      659.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m219 654: A3 C#4 G4 [D2]
+  m220 657: D4 F#4 [D2 A3]
+  m220 658: C#3 G4 B4 [D2]
+  m220 659: D3 F#4 A4 [D2]
+  m221 660: D2 D3 F#4 D5   <== the moment
+  m221 661: D2 D3 [F#4 D5]
+  m221 662: D2 D3 A4 C#5
+  m221 662.25: G4 B4 [D2 D3]
+  m221 662.5: F#4 A4 [D2 D3]
+  m221 662.75: G4 B4 [D2 D3]
+  m222 663: D2 D3 F#4 A4
+  m223 666: E2 E3 E4
+  m223 667: E2 E3 E4
+  m223 668: E2 E3 E4   (last onset heard by the judging point)

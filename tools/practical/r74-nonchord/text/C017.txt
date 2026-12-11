@@ -1,0 +1,29 @@
+C017: early-choral-monteverdi-claudio-madrigals-book-4-02, measure 21, time 82 (quarter notes from the start)
+judging point: time 90 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: bVII
+chord to judge: VI in a (A minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-02 around 82
+--- expert (main)
+m19        74.00   d: viio6 [C#d]
+m19        75.00   d: i [Dm]
+m20        76.00   G: V [DM]
+m21        81.00   G: I [GM]
+m21        82.00   G: bVII [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 74: E3 G3 C#4
+  m19 75: D3 A3 D4 A4
+  m19 75.5: A4 [D3 A3 D4]
+  m20 76: A4
+  m20 77: D3 D4 F#4 [A4]
+  m20 77.5: D3 D4 F#4 [A4]
+  m20 78: D3 D4 F#4 A4
+  m20 79: D3 D4 F#4 [A4]
+  m21 81: G3 D4 G4 B4
+  m21 82: F3 F4 A4 C5   <== the moment
+  m22 85: C3 G4 C5 E5
+  m22 86.5: G3 G4 B4 D5
+  m22 87: A3 E4 A4 C5
+  m23 88: E3 E4 G#4 B4
+  m23 89: A3 E4 A4
+  m23 90: A4   (last onset heard by the judging point)

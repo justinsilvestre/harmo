@@ -1,0 +1,72 @@
+C014: quartets-beethoven-ludwig-van-op059-no2-1, measure 116, time 346.25 (quarter notes from the start)
+judging point: time 354.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: III
+chord to judge: V7 in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-1 around 346.25
+--- expert (main)
+m114      339.00   a: V [EM]
+m114      340.50   a: i6 [Am]
+m115      342.00   a: i [Am]
+m115      343.50   a: V6 [EM]
+m116      345.00   a: III [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m113 338.25: A4 C5 F5 [E3]
+  m113 338.5: G#4 B4 E5
+  m113 338.75: A4 C5 F5
+  m114 339: G4 B4 E5
+  m114 339.25: F4 A4 D5
+  m114 339.5: E4 G4 C5
+  m114 339.75: F4 A4 D5
+  m114 340: E4 G4 C5
+  m114 340.25: D4 F4 B4
+  m114 340.5: C4 E4 A4
+  m114 340.75: D4 F4 B4
+  m114 341: C4 E4 A4
+  m114 341.25: B3 D4 G#4
+  m114 341.5: A3 C4 F#4
+  m114 341.75: B3 D4 G#4
+  m115 342: A3 C4 A4
+  m115 342.25: G#3 B3 [A3 A4]
+  m115 342.5: A3 C4 [A3 A4]
+  m115 342.75: C4 E4 [A3 A4]
+  m115 343: B3 D4
+  m115 343.25: A3 C4
+  m115 343.5: G#3 B3 E4 E5
+  m115 343.75: A3 C4 [E4 E5]
+  m115 344: G#3 B3 [E4 E5]
+  m115 344.25: F3 A3 [E4 E5]
+  m115 344.5: E3 G#3
+  m115 344.75: F3 A3
+  m116 345: E3 G3
+  m116 345.25: D3 F3
+  m116 345.5: C3 E3
+  m116 345.75: D3 F3
+  m116 346: C3 E3
+  m116 346.25: B2 D3   <== the moment
+  m116 346.5: A2 C3
+  m116 346.75: B2 D3
+  m116 347: C3 E3
+  m116 347.25: B2 D3
+  m116 347.5: A2 C3
+  m116 347.75: B2 D3
+  m117 348: A2 C3
+  m117 348.75: A4 [A2 C3]
+  m117 349: E4 C5 [A2 C3]
+  m117 349.25: A4 [A2 C3 E4]
+  m117 349.5: D3 F4 G#4 [A2]
+  m117 350.25: B3 [A2 D3 G#4]
+  m117 350.5: F3 D4 [A2 G#4]
+  m117 350.75: C4 [A2 F3 G#4]
+  m118 351: E3 C4 [A2 G#4]
+  m118 351.25: A4 [A2 E3 C4]
+  m118 351.5: B4 [A2 E3 C4]
+  m118 351.75: A4 [A2 E3 C4]
+  m118 352: C3 E4 C5 [A2]
+  m118 352.25: A4 [A2 C3 E4]
+  m118 352.5: D3 F4 G#4 [A2]
+  m118 353.25: B3 [A2 D3 G#4]
+  m118 353.5: F3 D4 [A2 G#4]
+  m118 353.75: E3 C4 [A2 G#4]
+  m119 354: A2 E3 C4 A4
+  m119 354.25: G#4 [A2 E3 C4]   (last onset heard by the judging point)

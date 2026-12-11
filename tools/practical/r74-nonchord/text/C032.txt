@@ -1,0 +1,20 @@
+C032: textbooks-reger-max-modulation-85, measure 1, time 3 (quarter notes from the start)
+judging point: time 11 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Fb: V/V
+chord to judge: V/V in Fb (F-flat major), as a Roman numeral
+
+=== textbooks-reger-max-modulation-85 around 3
+--- expert (main)
+m1          0.00   a: i [Am]
+m1          1.00   F: I6 [FM]
+m1          2.00   Fb: V6/V [GbM]
+m1          3.00   Fb: V/V [GbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: A3 E4 C5
+  m1 1: C4 F4 [A3 C5]
+  m1 2: Bb3 Db4 Gb4 Bb4
+  m1 3: Gb3 [Db4 Gb4 Bb4]   <== the moment
+  m1 3.5: Fb4 [Gb3 Db4 Bb4]
+  m2 4: Cb3 Cb4 Eb4 Cb5
+  m2 5.5: Bbb3 [Cb3 Eb4 Cb5]
+  m2 6: Fb3 Ab3 Fb4 [Cb5]   (last onset heard by the judging point)

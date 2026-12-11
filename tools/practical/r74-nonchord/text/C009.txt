@@ -1,0 +1,33 @@
+C009: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-12-am-meer, measure 44, time 172 (quarter notes from the start)
+judging point: time 180 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: Ger43
+chord to judge: viio2 in e (E minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-12-am-meer around 172
+--- expert (main)
+m42       164.00   C: viio7/ii [C#dd7]
+m42       165.00   C: ii6 [Dm]
+m42       166.00   C: viio7/ii [C#dd7]
+m42       167.00   C: ii6 [Dm]
+m43       168.00   C: I64 [CM]
+m43       169.00   C: V7 [GMm7]
+m43       170.00   C: I [CM]
+m44       172.00   C: Ger43 [F#Ger+6]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m42 164: F1 F2 Bb3 C#4 G4 E5
+  m42 165: A3 D4 F4 D5 [F1 F2]
+  m42 165.5: A4 [F1 F2 A3 D4 F4]
+  m42 166: F1 F2 Bb3 C#4 G4 E5
+  m42 167: A3 D4 F4 D5 [F1 F2]
+  m42 167.5: A4 [F1 F2 A3 D4 F4]
+  m43 168: G1 G2 G3 C4 E4 C5
+  m43 169: F3 G3 D4 B4 [G1 G2]
+  m43 169.375: C5 [G1 G2 F3 G3 D4]
+  m43 169.438: B4 [G1 G2 F3 G3 D4]
+  m43 169.5: A4 [G1 G2 F3 G3 D4]
+  m43 169.75: B4 [G1 G2 F3 G3 D4]
+  m43 170: C2 G2 C3 E3 G3 C4 C5
+  m44 172: C2 Ab2 C3 D#3 F#3 C4   <== the moment
+  m44 174: G2 E3 G3 [C2 C3 C4]
+  m45 176: C2 Ab2 C3 D#3 F#3 C4
+  m45 178: G2 E3 G3 [C2 C3 C4]   (last onset heard by the judging point)

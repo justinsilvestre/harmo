@@ -1,0 +1,40 @@
+C019: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 254, time 1015 (quarter notes from the start)
+judging point: time 1023 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: v in f (F minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 1015
+--- expert (main)
+m253     1008.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m253 1008: C3
+  m253 1008.5: G3 C4 [C3]
+  m253 1009: Eb3 Eb4 [C3]
+  m253 1009.5: G3 C4 [C3]
+  m253 1010: Eb3 C5 [C3]
+  m253 1010.5: G3 C4 [C3 C5]
+  m253 1011: Eb3 Eb4 [C3 C5]
+  m253 1011.5: G3 C4 [C3 C5]
+  m254 1012: Eb3 Eb4 [C3 C5]
+  m254 1012.5: G3 C4 [C3 C5]
+  m254 1013: Eb3 Eb4 [C3 C5]
+  m254 1013.5: G3 C4 [C3 C5]
+  m254 1014: C3 C5
+  m254 1014.5: G3 C4 [C3 C5]
+  m254 1015: Eb3 Eb4 [C3 C5]   <== the moment
+  m254 1015.5: G3 C4 [C3 C5]
+  m255 1016: Bb2
+  m255 1016.5: G3 Db4 [Bb2]
+  m255 1017: E3 E4 [Bb2]
+  m255 1017.5: G3 Db4 [Bb2]
+  m255 1018: E3 Db5 [Bb2]
+  m255 1018.5: G3 Db4 [Bb2 Db5]
+  m255 1019: E3 E4 [Bb2 Db5]
+  m255 1019.5: G3 Db4 [Bb2 Db5]
+  m256 1020: E3 E4 [Bb2 Db5]
+  m256 1020.5: G3 Db4 [Bb2 Db5]
+  m256 1021: E3 E4 [Bb2 Db5]
+  m256 1021.5: G3 Db4 [Bb2 Db5]
+  m256 1022: Bb2 Db5
+  m256 1022.5: G3 Db4 [Bb2 Db5]
+  m256 1023: E3 E4 [Bb2 Db5]   (last onset heard by the judging point)

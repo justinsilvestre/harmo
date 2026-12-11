@@ -1,0 +1,36 @@
+C028: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 36, time 107 (quarter notes from the start)
+judging point: time 115 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+chord to judge: V/V in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 107
+--- expert (main)
+m34       100.00   F: V [CM]
+m35       103.00   F: I [FM]
+m35       104.00   F: vi [Dm]
+m35       105.00   F: ii6 [Gm]
+m36       106.00   F: V [CM]
+--- expert (B)
+m34       100.00   F: V [CM]
+m35       103.00   F: I [FM]
+m35       104.00   F: vi [Dm]
+m35       105.00   F: ii6 [Gm]
+m36       106.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 99: F4
+  m34 100: C3 E4 G4
+  m34 101: C4 [C3]
+  m34 102: G4
+  m35 103: F3 A4
+  m35 104: D3 F4
+  m35 105: Bb2 G4 Bb4
+  m36 106: C3 F4 A4
+  m36 107: E4 G4 [C3]   <== the moment
+  m36 108: C5
+  m37 109: A3 F4 C5
+  m37 110: G3 E4 Bb4
+  m37 111: F3 F4 A4
+  m38 112: Bb3 F4 D5
+  m38 113: D4 Bb4
+  m38 114: Bb2 Bb3 G4
+  m39 115: C3 A3 F4   (last onset heard by the judging point)

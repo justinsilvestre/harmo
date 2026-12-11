@@ -1,0 +1,361 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k398",
+  "time": 51.75,
+  "measure": "18",
+  "judging_point": 59.75,
+  "experts": [
+   "F: V",
+   "F: V"
+  ],
+  "chord": "V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-3",
+  "time": 61.0,
+  "measure": "21",
+  "judging_point": 69.0,
+  "experts": [
+   "D: I6"
+  ],
+  "chord": "I6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-21",
+  "time": 69.375,
+  "measure": "18",
+  "judging_point": 77.375,
+  "experts": [
+   "Bb: V7/IV"
+  ],
+  "chord": "I in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-04",
+  "time": 318.0,
+  "measure": "80",
+  "judging_point": 326.0,
+  "experts": [
+   "D: i"
+  ],
+  "chord": "vi in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-5-unmindful-of-the-roses",
+  "time": 89.0,
+  "measure": "30",
+  "judging_point": 97.0,
+  "experts": [
+   "E: V7"
+  ],
+  "chord": "I7 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no2-1",
+  "time": 567.5,
+  "measure": "284",
+  "judging_point": 575.5,
+  "experts": [
+   "Eb: V65"
+  ],
+  "chord": "bVII6 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "quartets-haydn-franz-joseph-op20-no4-1",
+  "time": 660.0,
+  "measure": "221",
+  "judging_point": 668.0,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "V in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "textbooks-reger-max-modulation-65",
+  "time": 3.5,
+  "measure": "1",
+  "judging_point": 11.5,
+  "experts": [
+   "Cb: V7"
+  ],
+  "chord": "V7 in Cb (C-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-12-am-meer",
+  "time": 172.0,
+  "measure": "44",
+  "judging_point": 180.0,
+  "experts": [
+   "C: Ger43"
+  ],
+  "chord": "viio2 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "time": 489.0,
+  "measure": "164",
+  "judging_point": 497.0,
+  "experts": [
+   "Eb: V7"
+  ],
+  "chord": "V7 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-3-warum-sind-denn-die-rosen-so-blass",
+  "time": 89.75,
+  "measure": "30",
+  "judging_point": 97.75,
+  "experts": [
+   "F: V43"
+  ],
+  "chord": "V43 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-10-6-abschied",
+  "time": 31.0,
+  "measure": "16",
+  "judging_point": 39.0,
+  "experts": [
+   "Db: ii65"
+  ],
+  "chord": "IV in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "quartets-haydn-franz-joseph-op20-no5-1",
+  "time": 251.5,
+  "measure": "63",
+  "judging_point": 259.5,
+  "experts": [
+   "Db: V6/VI"
+  ],
+  "chord": "V65 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 346.25,
+  "measure": "116",
+  "judging_point": 354.25,
+  "experts": [
+   "a: III"
+  ],
+  "chord": "V7 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "openscore-liedercorpus-white-maude-valerie-3-little-songs-1-when-the-swallows-homeward-fly",
+  "time": 0.0,
+  "measure": "0",
+  "judging_point": 8.0,
+  "experts": [
+   "Bb: ii65"
+  ],
+  "chord": "iv65 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 277.0,
+  "measure": "139",
+  "judging_point": 285.0,
+  "experts": [
+   "C: ii",
+   "C: viio"
+  ],
+  "chord": "ii6 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-02",
+  "time": 82.0,
+  "measure": "21",
+  "judging_point": 90.0,
+  "experts": [
+   "G: bVII"
+  ],
+  "chord": "VI in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+  "time": 151.5,
+  "measure": "51",
+  "judging_point": 159.5,
+  "experts": [
+   "c: V6",
+   "c: V6"
+  ],
+  "chord": "V65 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 1015.0,
+  "measure": "254",
+  "judging_point": 1023.0,
+  "experts": [
+   "c: i"
+  ],
+  "chord": "v in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "textbooks-reger-max-modulation-85",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 10.0,
+  "experts": [
+   "Fb: V6/V"
+  ],
+  "chord": "bII in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-1",
+  "time": 495.5,
+  "measure": "248",
+  "judging_point": 503.5,
+  "experts": [
+   "g: viio7/V"
+  ],
+  "chord": "viio7/V in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-1",
+  "time": 281.0,
+  "measure": "71",
+  "judging_point": 289.0,
+  "experts": [
+   "D: V7",
+   "d: V"
+  ],
+  "chord": "V7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-4-der-jager",
+  "time": 20.0,
+  "measure": "5",
+  "judging_point": 28.0,
+  "experts": [
+   "a: iv"
+  ],
+  "chord": "ii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-10",
+  "time": 144.5,
+  "measure": "37",
+  "judging_point": 152.5,
+  "experts": [
+   "e: viø2"
+  ],
+  "chord": "ii6 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-03",
+  "time": 172.0,
+  "measure": "44",
+  "judging_point": 180.0,
+  "experts": [
+   "d: I"
+  ],
+  "chord": "V in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "textbooks-kostka-stefan-tonal-harmony-ex19-12",
+  "time": 20.0,
+  "measure": "6",
+  "judging_point": 28.0,
+  "experts": [
+   "B: V65"
+  ],
+  "chord": "V65/V in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-05",
+  "time": 18.0,
+  "measure": "5",
+  "judging_point": 26.0,
+  "experts": [
+   "G: I"
+  ],
+  "chord": "V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 107.0,
+  "measure": "36",
+  "judging_point": 115.0,
+  "experts": [
+   "F: V",
+   "F: V"
+  ],
+  "chord": "V/V in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "quartets-beethoven-ludwig-van-op130-4",
+  "time": 214.75,
+  "measure": "144",
+  "judging_point": 222.75,
+  "experts": [
+   "G: vi64"
+  ],
+  "chord": "I6 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "time": 583.5,
+  "measure": "146",
+  "judging_point": 591.5,
+  "experts": [
+   "D: vi",
+   "D: vi"
+  ],
+  "chord": "IV6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 274.0,
+  "measure": "137",
+  "judging_point": 282.0,
+  "experts": [
+   "A: I6",
+   "A: I6"
+  ],
+  "chord": "I64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "textbooks-reger-max-modulation-85",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "Fb: V/V"
+  ],
+  "chord": "V/V in Fb (F-flat major), as a Roman numeral"
+ }
+]

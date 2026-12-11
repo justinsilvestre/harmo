@@ -1,0 +1,16 @@
+C026: textbooks-kostka-stefan-tonal-harmony-ex19-12, measure 6, time 20 (quarter notes from the start)
+judging point: time 28 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: V65
+chord to judge: V65/V in E (E major), as a Roman numeral
+
+=== textbooks-kostka-stefan-tonal-harmony-ex19-12 around 20
+--- expert (main)
+m4         12.00   eb: I64 [EbM]
+m5         16.00   B: I [BM]
+m6         20.00   B: V65 [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 12: Bb2 Eb3 Gb3 Bb3
+  m5 16: B2 B3 D#4 F#4
+  m6 20: A#2 C#4 E4 [F#4]   <== the moment
+  m7 24: A2 G4 [C#4 E4]
+  m8 28: Ab2 C4 F4   (last onset heard by the judging point)

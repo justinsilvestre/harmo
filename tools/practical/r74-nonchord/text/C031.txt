@@ -1,0 +1,64 @@
+C031: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 137, time 274 (quarter notes from the start)
+judging point: time 282 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I6 | A: I6
+chord to judge: I64 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 274
+--- expert (main)
+m134      266.99   A: V6 [EM]
+m134      267.99   A: viio6/V [D#d]
+m135      268.99   A: V [EM]
+m135      269.99   A: I [AM]
+m135      270.49   A: vi6 [F#m]
+m136      270.99   A: I64/V [EM]
+m136      271.99   A: V7/V [BMm7]
+m137      272.99   A: V [EM]
+m137      273.99   A: I6 [AM]
+--- expert (B)
+m134      266.99   A: ii [Bm]
+m134      267.49   A: V6 [EM]
+m134      267.99   A: I [AM]
+m134      268.49   A: viio6/V [D#d]
+m135      268.99   A: V7 [EMm7]
+m135      269.99   A: I [AM]
+m135      270.49   A: vi [F#m]
+m136      270.99   A: V43 [EMm7]
+m136      271.99   A: V7/V [BMm7]
+m137      272.99   A: V [EM]
+m137      273.99   A: I6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  mX13 266.488: A4 F#5 [C#5]
+  m134 266.988: B4 [F#5]
+  m134 267.488: G#4 E5 [B4]
+  m134 267.988: A4 [E5]
+  m134 268.488: F#4 D#5 [A4]
+  m135 268.988: G#4 [D#5]
+  m135 269.488: E4 E5 [G#4]
+  m135 269.988: A3 C#4
+  m135 270.488: F#4 A4 A5 [A3]
+  m136 270.988: B3 [F#4]
+  m136 271.488: E4 B4 G#5 [B3]
+  m136 271.988: B3 [E4]
+  m136 272.488: D#4 A4 F#5 [B3]
+  m137 272.988: E3 [D#4]
+  m137 273.488: E4 G#4 E5
+  m137 273.988: C#6 [E4]
+  m137 274.488: C#5 E6 [E4]   <== the moment
+  m137 274.738: B4 [E4 E6]
+  m138 274.988: E4 A#4 F#5 [E6]
+  m138 275.488: B4 D6 [E4 F#5]
+  m138 275.738: A4 [E4 F#5 D6]
+  m138 275.988: G#4 E5 [E4 D6]
+  m138 276.488: A4 C#6 [E4 E5]
+  m138 276.738: G#4 [E4 E5 C#6]
+  m139 276.988: F#4 D5 [E4 C#6]
+  m139 277.488: G#4 B5 [E4 D5]
+  m139 277.988: B4 G#5 [E4 D5]
+  m139 278.488: G#4 D5 E5 [E4]
+  m140 278.988: A4 C#5 A5
+  m140 279.488: F#4 [A4 C#5 A5]
+  m140 279.988: C#4 [A4 C#5 A5]
+  m140 280.488: D#4 [A4 C#5 A5]
+  m141 280.988: E4 [C#5 A5]
+  m141 281.488: E3 A4 C#5 [E4]
+  m141 281.988: B4 D5 [E3 E4]   (last onset heard by the judging point)

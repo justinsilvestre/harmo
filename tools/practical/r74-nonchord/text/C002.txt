@@ -1,0 +1,24 @@
+C002: quartets-beethoven-ludwig-van-op018-no3-3, measure 21, time 61 (quarter notes from the start)
+judging point: time 69 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I6
+chord to judge: I6 in D (D major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no3-3 around 61
+--- expert (main)
+m18        53.00   G: V6 [DM]
+m18        54.00   D: V65 [AMm7]
+m19        55.00   D: I [DM]
+m19        57.00   D: ii7 [Emm7]
+m20        58.00   D: viio7/iii [E#dd7]
+m21        61.00   D: I6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 53: D5
+  m18 54: C#3 A3 E4 E5
+  m19 55: D3 A3 G4 G5
+  m19 56: F#4 F#5
+  m19 57: E3 G4 D5 G5
+  m20 58: E#3 D4 G#4 D5 G#5
+  m21 61: F#3 [D4 G#4 D5 G#5]   <== the moment
+  m22 64: A4 A5 [F#3 D4 D5]
+  m22 66: A#4 A#5
+  m23 67: A#4 A#5   (last onset heard by the judging point)
