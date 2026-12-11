@@ -1,7 +1,6 @@
 //! Parents kept apart because they hear a seventh that has sounded as a member of its chord
 //! (see `Config::seventh_parent_margin`).
 
-use crate::engine::chord::hooks::RivalKind;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::parents::Parent;
@@ -21,27 +20,14 @@ pub struct SeventhHearing {
     pub sevenths: u32,
     /// The same, set where that seventh has sounded in the segment.
     pub heard: u32,
-    /// The same, set where the seventh above the segment's root sounds in every slice of the segment so far.
-    pub throughout: u32,
-    /// The same, set where that seventh sounds in the segment's first slice.
-    pub at_onset: u32,
 }
 
 impl SeventhHearing {
     /// Reports whether this hearing hears the same triads as `best` and differs from it only by hearing,
     /// as chord members, sevenths that have sounded.
-    #[cfg(test)]
     fn adds_heard_sevenths(&self, best: &SeventhHearing) -> bool {
-        self.differs_in_heard_sevenths(best, false)
-    }
-
-    /// Reports whether this hearing hears the same triads as `best` and differs from it only by hearing,
-    /// as chord members, sevenths that have sounded, or, where `omits` is true, by leaving out sevenths that `best` hears.
-    fn differs_in_heard_sevenths(&self, best: &SeventhHearing, omits: bool) -> bool {
         let added = self.sevenths & !best.sevenths;
-        let left_out = best.sevenths & !self.sevenths;
-        let may_leave_out = omits && left_out & (best.throughout | best.at_onset) == 0;
-        self.triads == best.triads && (may_leave_out || left_out == 0) && added & !self.heard == 0
+        self.triads == best.triads && best.sevenths & !self.sevenths == 0 && added & !self.heard == 0
     }
 }
 
@@ -58,8 +44,8 @@ pub fn seventh_hearings(exits: &Exits, moment: &Moment, window: f64) -> Vec<Seve
 fn seventh_hearing(moment: &Moment, hypothesis: KeyHypothesisId, window: f64) -> SeventhHearing {
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     let since = moment.slice().start - window;
-    let mut hearing = SeventhHearing { triads: 0, sevenths: 0, heard: 0, throughout: 0, at_onset: 0 };
-    let (mut last, mut index, mut end) = (hypothesis, 0, moment.index + 1);
+    let mut hearing = SeventhHearing { triads: 0, sevenths: 0, heard: 0 };
+    let (mut last, mut index) = (hypothesis, 0);
     while last != KeyHypothesisId::NONE && index < u32::BITS {
         let segment = moment.layers.segment(last);
         let chord = segment.heard.chord;
@@ -73,22 +59,11 @@ fn seventh_hearing(moment: &Moment, hypothesis: KeyHypothesisId, window: f64) ->
             if segment.heard.has_heard_member(3) {
                 hearing.heard |= 1 << index;
             }
-            let seventh = crate::pitch::pitch_class(chord.root + template[3]);
-            let sounds = |slice: &crate::score::slicing::Slice| {
-                slice.notes.iter().any(|n| crate::pitch::pitch_class(n.tpc) == seventh)
-            };
-            if moment.slices[segment.heard.start as usize..end].iter().all(sounds) {
-                hearing.throughout |= 1 << index;
-            }
-            if sounds(&moment.slices[segment.heard.start as usize]) {
-                hearing.at_onset |= 1 << index;
-            }
         }
         if moment.slices[segment.heard.start as usize].start <= since {
             break;
         }
         segment.heard.start.hash(&mut hasher);
-        end = segment.heard.start as usize;
         last = moment.layers.key.get(last).previous;
         index += 1;
     }
@@ -129,9 +104,7 @@ impl Exits {
             .collect();
         loop {
             let is_new = |i: &usize| {
-                let differs =
-                    |h: &SeventhHearing| h.differs_in_heard_sevenths(&best, config.seventh_parent_omits > 0);
-                hearing_of(*i).is_some_and(|h| differs(h) && !heard.contains(&h.sevenths))
+                hearing_of(*i).is_some_and(|h| h.adds_heard_sevenths(&best) && !heard.contains(&h.sevenths))
             };
             let Some(parent) = best_of(scored, &mut positions.clone().filter(is_new), &follows) else {
                 break;
@@ -140,14 +113,6 @@ impl Exits {
                 break;
             }
             heard.extend(hearing_of(parent).map(|h| h.sevenths));
-            let omits = hearing_of(parent).is_some_and(|h| best.sevenths & !h.sevenths != 0);
-            let level = match (omits, config.seventh_parent_omits) {
-                (true, 2) => {
-                    crate::engine::parents::rival_level(RivalKind::Detail, found[0].level, &config.detail)
-                }
-                _ => Some(level),
-            };
-            let Some(level) = level else { continue };
             if !found.iter().any(|p| p.position == parent) {
                 found.push(Parent { position: parent, cost: 0.0, level });
             }
@@ -160,7 +125,7 @@ mod tests {
     use super::*;
 
     fn hearing(sevenths: u32, heard: u32) -> SeventhHearing {
-        SeventhHearing { triads: 1, sevenths, heard, throughout: 0, at_onset: 0 }
+        SeventhHearing { triads: 1, sevenths, heard }
     }
 
     #[test]

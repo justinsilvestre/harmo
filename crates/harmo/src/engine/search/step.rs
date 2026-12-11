@@ -6,7 +6,6 @@ use crate::engine::merged::merge_key;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
 use crate::engine::moment::Moment;
 use crate::engine::parents::Level;
-use crate::engine::parents::hearing::hearings;
 use crate::engine::parents::seventh::seventh_hearings;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
@@ -60,9 +59,6 @@ impl Search<'_> {
             if let Some(kin) = self.config.merged_kin {
                 exits.spans = exits.keys.iter().map(|exit| recent.spans_of(exit.hypothesis, kin)).collect();
             }
-        }
-        if self.config.hearing_parent_margin > 0.0 {
-            exits.hearings = hearings(&exits, moment, self.config.history_window);
         }
         if self.config.seventh_parent_margin > 0.0 {
             exits.seventh_hearings = seventh_hearings(&exits, moment, self.config.history_window);

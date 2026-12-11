@@ -8,7 +8,6 @@ use crate::engine::key::hooks::HeldKey;
 use crate::engine::model::{ChordHypothesisId, ChordSegment, KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::parents::Level;
-use crate::engine::parents::hearing::Hearing;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::proposals::{LayerScores, Opening, ProposedChord};
 use crate::memory::key::KeyMemory;
@@ -66,9 +65,6 @@ pub struct Exits {
     /// For each exit in `keys`, a fingerprint of where its hypothesis's segments begin over the recent music
     /// (see `Config::merged_spans`), or empty when merged hearings are not limited by it.
     pub spans: Vec<u64>,
-    /// For each exit in `keys`, what its hypothesis has heard once its last segment closes
-    /// (see `Config::hearing_parent_margin`), or empty when no parents are kept apart by it.
-    pub hearings: Vec<Hearing>,
     /// For each exit in `keys`, how its hypothesis hears the sevenths of the recent music
     /// (see `Config::seventh_parent_margin`), or empty when no parents are kept apart by it.
     pub seventh_hearings: Vec<crate::engine::parents::seventh::SeventhHearing>,
@@ -136,7 +132,6 @@ impl ChordExits {
             detail_start,
             histories: Vec::new(),
             spans: Vec::new(),
-            hearings: Vec::new(),
             seventh_hearings: Vec::new(),
         }
     }
@@ -162,27 +157,6 @@ fn key_exit_from_start() -> KeyExit {
         memory: None,
         held: None,
     }
-}
-
-/// Returns a fingerprint of how a hypothesis reads the music from `window` quarter notes before the moment's
-/// slice: where each of its segments that sounds in that span begins, and its chord and bass.
-pub fn history_print(moment: &Moment, hypothesis: KeyHypothesisId, window: f64) -> u64 {
-    use std::hash::{Hash, Hasher};
-    let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    let since = moment.slice().start - window;
-    let mut last = hypothesis;
-    while last != KeyHypothesisId::NONE {
-        let segment = moment.layers.segment(last);
-        let start = moment.slices[segment.heard.start as usize].start;
-        segment.heard.chord.hash(&mut hasher);
-        segment.heard.bass_tpc().hash(&mut hasher);
-        if start <= since {
-            break;
-        }
-        segment.heard.start.hash(&mut hasher);
-        last = moment.layers.key.get(last).previous;
-    }
-    hasher.finish()
 }
 
 impl Exits {

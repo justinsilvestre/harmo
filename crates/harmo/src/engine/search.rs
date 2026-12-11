@@ -66,14 +66,9 @@ pub struct Config {
     /// Keeps the hypotheses that pruning drops at every slice, with the reason,
     /// for explaining why readings leave the beam.
     pub record_pruning: bool,
-    /// How far back, in quarter notes, the hearing and seventh parents and the merged hearings compare
+    /// How far back, in quarter notes, the seventh parents and the merged hearings compare
     /// two hypotheses' readings of the recent music.
     pub history_window: f64,
-    /// Off at zero: a new reading also opens after the best hypothesis for each place where its key area
-    /// would have begun that its other parents do not hold, among those that hear the last `history_window`
-    /// quarter notes as the same chords as the best parent, while its lead-in falls no more than this margin
-    /// below the best parent's. Its new segment is held at the best parent's level.
-    pub hearing_parent_margin: f32,
     /// Off at zero: records, for each new segment, the hearings of the recent music merged into it there, each
     /// the best of its kind among those whose lead-in falls no more than this margin below the best parent's,
     /// so that readings offered later count them at their standing (see `merged`).
@@ -91,12 +86,6 @@ pub struct Config {
     /// Where a segment opened after such a parent is held: with `Reading`, at the level of the hypothesis it
     /// competes with; with `Detail`, beside the beam at another level of detail.
     pub seventh_parent_kind: RivalKind,
-    /// Also keeps, as seventh parents, hearings that leave out sevenths that the best parent hears as members,
-    /// where the seventh has not sounded since the segment's first slice: 0 never, 1 held as
-    /// `seventh_parent_kind` gives, 2 held beside the beam, at another level of detail. Round 50 (2): a
-    /// sounded seventh heard as decoration keeps the hearing of the triad open, which the cost of notes
-    /// struck together as a chord (`chord.ornamental_dissonance`) would otherwise close.
-    pub seventh_parent_omits: u8,
     /// How many hypotheses are held at another level of detail than the beam's.
     pub detail: DetailConfig,
     /// For explaining a reading that pruning drops: keeps, beside the hypotheses kept otherwise, the best
@@ -153,12 +142,10 @@ impl Default for Config {
             candidate_limit: 48,
             record_pruning: false,
             history_window: 8.0,
-            hearing_parent_margin: 0.25,
             merged_margin: 1.75,
             merged_kin: Some(4),
             seventh_parent_margin: 0.5,
             seventh_parent_kind: RivalKind::Reading,
-            seventh_parent_omits: 2,
             kept_reading: None,
             detail: DetailConfig { width: 64, chord_width: 32 },
         }
