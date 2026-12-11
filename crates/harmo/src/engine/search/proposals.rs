@@ -10,6 +10,7 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::candidate_cut::CandidateCut;
 use crate::engine::search::segment_extension::open_segment;
+use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
@@ -42,6 +43,8 @@ pub struct Opening {
     pub fit: LayerScores,
     /// The index of the reading's chord in `Proposals::chords`.
     pub chord_index: usize,
+    /// The bass of the reading's chord on the opening slice.
+    pub bass: Tpc,
     /// The rule that kept the reading past the limit on candidates, with its cost,
     /// which `fit.key` includes. `None` for a reading that the limit kept.
     pub admitted: Option<Admission>,
@@ -123,7 +126,8 @@ fn fit_opening(reading: Reading, chords: &[ProposedChord], moment: &Moment, rule
         chords.binary_search_by_key(&reading.chord, |c| c.chord).expect("a reading's chord was proposed");
     let context = KeySliceContext::at(moment.heard(), moment.index, &reading, true);
     let fit = LayerScores { chord: chords[chord_index].fit, key: rules.key.score_slice(&context) };
-    Opening { reading, fit, chord_index, admitted: None }
+    let bass = chords[chord_index].segment.bass_tpc();
+    Opening { reading, fit, chord_index, bass, admitted: None }
 }
 
 /// A rival reading named by a rule, with the rule's admission of it and the rule's weight.

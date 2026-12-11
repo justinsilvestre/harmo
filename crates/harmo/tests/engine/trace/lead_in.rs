@@ -26,8 +26,13 @@ fn shares_beside_lead_ins() -> Vec<(f32, f32)> {
         let chord = layers.chord_hypothesis_of(opened).unit;
         let proposed = [ProposedChord { chord: chord.chord, fit: 0.0, segment: chord }];
         let reading: Reading = layers.segment(opened).reading();
-        let opening =
-            Opening { reading, fit: LayerScores { chord: 0.0, key: 0.0 }, chord_index: 0, admitted: None };
+        let opening = Opening {
+            reading,
+            fit: LayerScores { chord: 0.0, key: 0.0 },
+            chord_index: 0,
+            bass: reading.chord.root,
+            admitted: None,
+        };
         for other in layers.key.ranking(slice - 1).unwrap().iter().filter(|&h| h != parent) {
             let exits = Exits::of(&moment, &[parent, other], &proposed, &rules);
             let lead_in = |position| exits.lead_in(position, &opening, &moment, &rules).score.total();
