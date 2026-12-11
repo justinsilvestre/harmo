@@ -243,7 +243,7 @@ impl Default for EvalConfig {
             offer_filter: OfferFilter::UnheardRootOrSeventhInPlace,
             related_key_offers: RelatedKeyOffers::Tonicization,
             recall_lag: None,
-            offer_rules: 0x3ff,
+            offer_rules: 0x1ff,
             merged_offers: Some(1),
         }
     }
@@ -648,7 +648,14 @@ pub fn offered_holders(
     let (merged_last, held): (Vec<_>, Vec<_>) = pool
         .within(heard, config.offer_margin)
         .partition(|&h| config.merged_offers.is_some() && pool.is_merged(h));
-    take_within(heard, config, &held, (&mut offered, &mut held_places), config.offer_count);
+    if super::offer_by_evidence::settings().on {
+        let chosen = super::offer_by_evidence::readings_by_evidence(heard, pool, config.offer_margin);
+        offered.extend(chosen.into_iter().take(config.offer_count));
+    }
+    // Where the notes support no reading held, as over a rest or a single line, the scores decide.
+    if offered.is_empty() {
+        take_within(heard, config, &held, (&mut offered, &mut held_places), config.offer_count);
+    }
     let rule = |bit: u8| config.offer_rules & (1 << bit) != 0;
     let related = related_key_reading(heard, pool, config, &offered, false).filter(|_| rule(0));
     let figure = || beat_figure_reading(heard, &offered).filter(|_| config.offer_count >= 2 && rule(1));

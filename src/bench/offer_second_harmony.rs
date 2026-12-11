@@ -18,7 +18,7 @@ use crate::theory::label::Label;
 use std::sync::OnceLock;
 
 /// The chord qualities a second harmony may take.
-const QUALITIES: [Quality; 9] = [
+pub(super) const QUALITIES: [Quality; 9] = [
     Quality::Major,
     Quality::Minor,
     Quality::Diminished,
@@ -72,6 +72,11 @@ pub fn second_harmony_reading(
         Window::Either => vec![Window::Moment, Window::Beat],
     };
     let chord = windows.into_iter().find_map(|window| best_other_chord(heard, window, offered))?;
+    if std::env::var_os("HARMO_SECOND_BEAT_TOO").is_some()
+        && !fits_beat_as_well(heard, chord, offered[0].1.chord())
+    {
+        return None;
+    }
     let bass = lowest_member(heard, chord)?;
     let is_held_key = std::env::var_os("HARMO_SECOND_HELD").is_some();
     let holder = is_held_key.then(|| held_reading(heard, pool, chord)).flatten();
@@ -94,15 +99,26 @@ fn best_other_chord(heard: &Heard, window: Window, offered: &[(KeyHypothesisId, 
     let sounds = |tpc: Tpc| weights[pitch_class(tpc) as usize] > 0.0;
     let candidates = spelled.iter().flat_map(|&root| QUALITIES.iter().map(move |&q| Chord::new(root, q)));
     candidates
-        .filter(|&chord| chord.members().take(2).all(sounds) && !is_offered(chord))
+        .filter(|&chord| chord.members().take(sounding_members()).all(sounds) && !is_offered(chord))
         .map(|chord| (chord, fit(set_of(chord), &weights)))
         .filter(|&(_, score)| score > first_fit + 1e-9)
         .max_by(|a, b| a.1.total_cmp(&b.1))
         .map(|(chord, _)| chord)
 }
 
+/// The chord members that must sound in the window: the root and third, or with `HARMO_SECOND_FULL` the whole triad.
+fn sounding_members() -> usize {
+    if std::env::var_os("HARMO_SECOND_FULL").is_some() { 3 } else { 2 }
+}
+
+/// Reports whether the chord fits the notes of the moment's beat at least as well as the first reading's chord.
+fn fits_beat_as_well(heard: &Heard, chord: Chord, first: Chord) -> bool {
+    let (weights, _) = window_notes(heard, Window::Beat);
+    fit(set_of(chord), &weights) >= fit(set_of(first), &weights) - 1e-9
+}
+
 /// Returns how long each pitch class sounds in the window, and the spellings sounding there.
-fn window_notes(heard: &Heard, window: Window) -> (PcWeights, Vec<Tpc>) {
+pub(super) fn window_notes(heard: &Heard, window: Window) -> (PcWeights, Vec<Tpc>) {
     let (slices, now) = (heard.slices(), heard.now());
     let range = match window {
         Window::Beat => {
@@ -132,7 +148,7 @@ fn window_notes(heard: &Heard, window: Window) -> (PcWeights, Vec<Tpc>) {
     (weights, spelled)
 }
 
-fn set_of(chord: Chord) -> PcSet {
+pub(super) fn set_of(chord: Chord) -> PcSet {
     chord.members().fold(0, |set, tpc| set | 1 << pitch_class(tpc))
 }
 
