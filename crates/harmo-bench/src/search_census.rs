@@ -10,6 +10,10 @@ use harmo::theory::key::{Key, Mode};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 
+pub mod repeats;
+
+use repeats::{Repeats, count_repeats};
+
 type KeyStore = Store<Function, ChordHypothesisId>;
 
 /// What the search held after each slice, summed over slices.
@@ -24,6 +28,12 @@ pub struct SearchCensus {
     pub keys: u64,
     pub chord_beam: u64,
     pub chord_beside: u64,
+    /// The key hypotheses in the beam that repeat the labels of another in the beam.
+    #[serde(default)]
+    pub repeats_in_beam: Repeats,
+    /// The key hypotheses in the beam or beside it that repeat the labels of another in either.
+    #[serde(default)]
+    pub repeats_held: Repeats,
 }
 
 /// One group of key hypotheses held after each slice, summed over slices.
@@ -51,6 +61,7 @@ pub fn take_census(layers: &Layers) -> SearchCensus {
         census.chord_beam += layers.chord.ranking(slice).map_or(0, |r| r.len()) as u64;
         census.chord_beside += layers.chord.detail(slice).map_or(0, |r| r.len()) as u64;
     }
+    (census.repeats_in_beam, census.repeats_held) = count_repeats(layers);
     census
 }
 
@@ -72,6 +83,8 @@ impl SearchCensus {
         self.keys += other.keys;
         self.chord_beam += other.chord_beam;
         self.chord_beside += other.chord_beside;
+        self.repeats_in_beam.sum(&other.repeats_in_beam);
+        self.repeats_held.sum(&other.repeats_held);
     }
 }
 
@@ -151,6 +164,15 @@ fn print_set(set: &str, census: &SearchCensus) {
         per_slice(beam.keys),
         per_slice(beside.keys),
         per_slice(census.keys)
+    );
+    let (in_beam, held) = (&census.repeats_in_beam, &census.repeats_held);
+    println!(
+        "  repeating another's label at every slice: {:.2} in the beam, {:.2} in the beam and beside it; \
+         of these, with the same segments: {:.2} and {:.2}",
+        per_slice(in_beam.same_labels),
+        per_slice(held.same_labels),
+        per_slice(in_beam.same_segments),
+        per_slice(held.same_segments)
     );
     println!("  not diatonic, in a key the segment before is not in (%): {}", share(|g| g.unprepared));
     println!("  in a key neither the best's, closely related nor parallel (%): {}", share(|g| g.remote));

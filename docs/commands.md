@@ -381,6 +381,7 @@ With `--detail`, it prints instead, for each set named, tune first:
 - **Last, the time taken and the size of the search,** for information: the CPU seconds of each part, and the hypotheses the search kept per slice. Then, for each set named, what the search holds after each slice, averaged over the set's slices, in the beam and beside it at another level of detail ([search.md](search.md)) separately:
   - the key hypotheses and the chord hypotheses held;
   - the distinct keys held, counted by spelling (C♯ major and D♭ major apart), in the beam, beside it and in both together;
+  - the key hypotheses that repeat the labels of another held at the same slice, in the beam and in the beam and beside it together: those whose label at every slice is another's, wherever their segments begin, and of these, those whose segments begin where the other's do. Two such hypotheses differ only in where a chord begins again with the label it already has, which no label shows;
   - the share of key hypotheses whose latest chord is heard as applied, borrowed from the parallel mode or chromatic in a key that the segment before it is not in, or that follows no segment: a key the interpretation has not yet heard;
   - the share whose key is neither the key of the hypothesis ranked first, a closely related key (one whose signature differs by one accidental at most) nor its parallel key;
   - the key hypotheses by how their latest chord is heard: diatonic, borrowed, chromatic or applied.

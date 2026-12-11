@@ -2,3 +2,4 @@
 
 mod arrival;
 mod goal;
+mod vocabulary;
