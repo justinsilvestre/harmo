@@ -1,7 +1,7 @@
 import type { Reading } from "../analysisDocument";
 import { listWords } from "./grammar";
 import { goalClause, reachedAt } from "./explanationGoal";
-import { heldDepartureWords } from "./heldDepartureWords";
+import { areaEvidenceWords } from "./areaEvidenceWords";
 import { keyWords } from "./keyWords";
 import { notesOutsideKey } from "./keyMembership";
 import { measuresWords } from "./measuresWords";
@@ -27,8 +27,7 @@ const KEY_RULES = [
   "key.context_profile",
   "key.signature",
   "key.modulation",
-  "key.unconfirmed_departure",
-  "key.held_departure",
+  "key.area_evidence",
   "function.goal_reached",
 ];
 
@@ -210,8 +209,8 @@ function favourSentence(
   const from = [...found[0]!, ...found[1]!];
   const keys = offers.map((offer) => input.offers[offer]!.reading.key);
   const worded =
-    rule === "key.held_departure"
-      ? heldDepartureWords(
+    rule === "key.area_evidence"
+      ? areaEvidenceWords(
           input.measureOf,
           found[side]!.map((l) => l.finding),
           found[1 - side]!.map((l) => l.finding),
@@ -230,7 +229,6 @@ const PRINCIPLE_OF: Record<string, string> = {
   "key.context_profile": "music_so_far",
   "key.signature": "signature",
   "key.modulation": "change_of_key",
-  "key.unconfirmed_departure": "unconfirmed_area",
   "function.goal_reached": "goal_reached",
 };
 
@@ -287,11 +285,6 @@ function favourWords(
     const change = values("change_of_key");
     return `Hearing ${keyWords(String(change.to))} means a change of key from ${keyWords(String(change.from))}.`;
   }
-  if (rule === "key.unconfirmed_departure") {
-    if (all.some((l) => l.finding.kind === "area_confirmed"))
-      return `A cadence in ${keyWords(favoured)} confirms it here.`;
-    return `No cadence in ${keyWords(other)} has confirmed it yet.`;
-  }
   if (rule === "function.goal_reached") {
     const source = all.find((l) => l.reading.key === favoured)?.source;
     const offer = source?.kind === "finding" ? source.offer : undefined;
@@ -317,12 +310,14 @@ function signatureWords(fifths: number): string {
   return `${number} ${sign}${count === 1 ? "" : "s"}`;
 }
 
-/** Says what would settle the key, from the finding that the new key is not yet confirmed. */
+/** Says what would settle the key, from the finding that the music turned to the new key before any cadence in it. */
 function settleSentence(input: ExplanationInput, away: number): Sentence | null {
-  const unconfirmed = findingsOf(input, away, "key.unconfirmed_departure", "unconfirmed_area")[0];
+  const unconfirmed = findingsOf(input, away, "key.area_evidence", "area_entered").find((l) =>
+    has(l.finding, "no_cadence"),
+  );
   if (!unconfirmed) return null;
   const to = keyWords(unconfirmed.reading.key);
-  const from = keyWords(unconfirmed.finding.values?.left as string);
+  const from = keyWords(unconfirmed.finding.values?.from as string);
   return sentence(
     `A cadence in ${to} would settle the key as ${to}. A return to ${from} before any cadence in ${to} would make the passage a brief turn toward ${to} within ${from}.`,
     [unconfirmed],
