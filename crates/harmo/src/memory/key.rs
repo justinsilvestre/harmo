@@ -31,7 +31,7 @@ pub const KEY_HELD: MemoryKind = MemoryKind {
         },
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
-            locator: "p. 299 (a cadential six-four or V in the new key, and the time spent in it, as evidence of a modulation)",
+            locator: "p. 299 (a cadential I64–V or V/V in the new key, the time spent in it and the consistent use of its accidentals, among the factors that may convince a listener of a modulation)",
         },
     ],
     params: &[],

@@ -1,7 +1,8 @@
 //! Offers the first reading's chord as the tonic of its own key where the first reading heard the chord before it
 //! as a dominant applied to it: the music has just tonicized the chord, and a listener may hear the same arrival as
-//! a change to the chord's key. The line between tonicization and modulation is not clearly defined and is left to
-//! the analyst, and a V in the new key is evidence of a modulation (Kostka, Payne and Almén 2023, pp. 298–299).
+//! a change to the chord's key. The line between tonicization and modulation is not clearly defined, and one
+//! listener may find a very short passage tonicizing a new key enough to make a convincing modulation (Kostka, Payne
+//! and Almén 2023, p. 298).
 
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
