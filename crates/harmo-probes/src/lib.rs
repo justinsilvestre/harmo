@@ -10,6 +10,7 @@ pub mod layer_offers;
 pub mod lone;
 pub mod lost;
 pub mod memory_facts;
+pub mod nonchord_tones;
 pub mod oracle;
 pub mod ranked_low;
 pub mod recovery;

@@ -6,6 +6,7 @@ pub mod cadences;
 pub mod fit;
 pub mod layer_offers;
 pub mod lost;
+pub mod nonchord_tones;
 pub mod ranked_low;
 pub mod recovery;
 

@@ -29,6 +29,7 @@ fn main() {
         Some("probe-both-keys") => probe::both::keys::run(&args),
         Some("probe-added-keys") => probe::added_keys::run(&args),
         Some("probe-layer-offers") => probe::layer_offers::run(&args),
+        Some("probe-nonchord-tones") => probe::nonchord_tones::run(&args),
         Some("probe-recovery") => probe::recovery::run(&args),
         Some("probe-ranked-low") => probe::ranked_low::run(&args),
         Some("results") => harmo_cli::results::run(&args),
