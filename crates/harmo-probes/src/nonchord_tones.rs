@@ -1,100 +1,302 @@
 //! A probe of how often the notes contradict the experts' chords: at each frame that the main expert labels,
-//! whether a note outside the expert's chord is left unexplained as decoration, and why.
+//! whether a note outside an expert's chord is left unexplained as decoration, and why.
 //! At a segment's first slice every sounding note is judged, and later only the notes struck.
+//!
+//! Two tests are measured. The trial's (`chord_fit::contradiction`) is the strictest test of the fit trial
+//! of f51986b. The test by kind takes a note outside the chord to contradict it unless it is a nonchord tone
+//! of a kind the sources name (`chord_nonchord_tone`).
 
 use harmo::engine::chord::hooks::ChordSliceContext;
 use harmo::rules::chord::fit::contradiction;
-use harmo::score::frames::frame_slices;
+use harmo::rules::chord::nonchord_tone::{Motion, NoteLine};
+use harmo::score::frames::{FRAME, frame_slices};
 use harmo::theory::label::Label;
 use harmo_bench::runner::BenchPiece;
 use rayon::prelude::*;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
+
+/// How often one test contradicts the experts' chords.
+#[derive(Default)]
+pub struct Verdicts {
+    /// Frames whose main expert's chord a note contradicts, and those where every expert's is.
+    pub contradicted: u64,
+    pub all_contradicted: u64,
+    /// Contradicted frames by how the first contradicting note is judged.
+    pub reasons: BTreeMap<String, u64>,
+    /// Contradicted frames by whether the first contradicting note is the bass or the melody.
+    pub roles: BTreeMap<String, u64>,
+    /// Contradicted frames whose first contradicting note fits a figure that no chord rule can name.
+    pub named: BTreeMap<String, u64>,
+}
 
 /// The tallies of one or more pieces.
 #[derive(Default)]
 pub struct Tallies {
     pub frames: u64,
-    /// Frames whose main expert's chord a note contradicts, and those where every expert's is.
-    pub contradicted: u64,
-    pub all_contradicted: u64,
-    /// Contradicted frames by the reason of the first contradicting note, and whether it is the melody's.
-    pub reasons: BTreeMap<String, u64>,
+    pub trial: Verdicts,
+    pub by_kind: Verdicts,
+    /// Judged notes outside the main expert's chord, counted once per frame, by the kind that explains them.
+    pub kinds: BTreeMap<String, u64>,
+    /// The places where the test by kind contradicts the main expert's chord, one per note and label.
+    pub places: Vec<Place>,
+}
+
+/// A note that contradicts the main expert's chord by the test by kind.
+#[derive(Clone, Copy)]
+pub struct Place {
+    pub piece: usize,
+    pub frame: usize,
+    pub slice: usize,
+    pub note: usize,
+    pub label: Label,
 }
 
 pub fn probe(pieces: &[BenchPiece]) -> Tallies {
-    let parts: Vec<Tallies> = pieces.par_iter().map(piece_tallies).collect();
+    let parts: Vec<Tallies> =
+        pieces.par_iter().enumerate().map(|(i, piece)| piece_tallies(i, piece)).collect();
     let mut sum = Tallies::default();
     for part in parts {
         sum.frames += part.frames;
-        sum.contradicted += part.contradicted;
-        sum.all_contradicted += part.all_contradicted;
-        for (reason, n) in part.reasons {
-            *sum.reasons.entry(reason).or_default() += n;
-        }
+        add(&mut sum.trial, part.trial);
+        add(&mut sum.by_kind, part.by_kind);
+        merge(&mut sum.kinds, part.kinds);
+        sum.places.extend(part.places);
     }
     sum
 }
 
-/// Returns why a note contradicts the label's chord at `frame`, if one does, with whether it is the melody's;
-/// `None` where the analysis does not label the frame.
-fn judged(
-    piece: &BenchPiece,
-    labels: &[Option<Label>],
-    at: &[usize],
-    frame: usize,
-) -> Option<Option<(&'static str, bool)>> {
-    let label = labels.get(frame).copied().flatten()?;
-    let mut first = frame;
-    while first > 0 && labels[first - 1] == Some(label) {
-        first -= 1;
-    }
-    let (slice, opening) = (at[frame], at[first]);
-    let context = ChordSliceContext::at(&piece.slices, slice, label.chord(), slice == opening);
-    let found = context.slice.notes.iter().find_map(|note| {
-        let is_judged = slice == opening || note.attacked;
-        if !is_judged {
-            return None;
-        }
-        contradiction(&context, note).map(|reason| (reason, note.melody))
-    });
-    Some(found)
+fn add(sum: &mut Verdicts, part: Verdicts) {
+    sum.contradicted += part.contradicted;
+    sum.all_contradicted += part.all_contradicted;
+    merge(&mut sum.reasons, part.reasons);
+    merge(&mut sum.roles, part.roles);
+    merge(&mut sum.named, part.named);
 }
 
-fn piece_tallies(piece: &BenchPiece) -> Tallies {
-    let analyses: Vec<&[Option<Label>]> =
-        piece.analyses.iter().map(|(_, labels)| labels.as_slice()).collect();
-    let count = analyses[0].len();
-    let at = frame_slices(&piece.slices, count);
-    let mut tallies = Tallies::default();
-    for frame in 0..count {
-        if analyses[0][frame].is_none() {
+fn merge(sum: &mut BTreeMap<String, u64>, part: BTreeMap<String, u64>) {
+    for (name, n) in part {
+        *sum.entry(name).or_default() += n;
+    }
+}
+
+/// One expert's labels, with where each frame's label began and the label that follows it.
+struct Analysis<'a> {
+    labels: &'a [Option<Label>],
+    run_starts: Vec<usize>,
+    next_labels: Vec<Option<Label>>,
+}
+
+impl<'a> Analysis<'a> {
+    fn new(labels: &'a [Option<Label>]) -> Analysis<'a> {
+        let mut run_starts = vec![0; labels.len()];
+        for frame in 1..labels.len() {
+            let goes_on = labels[frame].is_some() && labels[frame - 1] == labels[frame];
+            run_starts[frame] = if goes_on { run_starts[frame - 1] } else { frame };
+        }
+        let mut next_labels = vec![None; labels.len()];
+        for frame in (0..labels.len().saturating_sub(1)).rev() {
+            let differs = labels[frame + 1] != labels[frame];
+            next_labels[frame] = if differs { labels[frame + 1] } else { next_labels[frame + 1] };
+        }
+        Analysis { labels, run_starts, next_labels }
+    }
+
+    /// Returns the label in force at a time, if any.
+    fn label_at(&self, time: f64) -> Option<Label> {
+        self.labels.get((time / FRAME + 1e-6).floor() as usize).copied().flatten()
+    }
+}
+
+/// A note that the test by kind finds contradicting a label.
+struct Contradiction {
+    note: usize,
+    reason: String,
+    role: &'static str,
+    named: Option<&'static str>,
+}
+
+/// What one analysis's label at one frame meets: the trial's reason and the test by kind's contradiction,
+/// if any, and the kinds that explain the notes outside the chord.
+struct FrameVerdict {
+    trial: Option<(&'static str, bool)>,
+    by_kind: Option<Contradiction>,
+    kinds: Vec<&'static str>,
+}
+
+/// Judges the notes at `frame` against the label of `analysis` there; `None` where it labels no chord.
+fn judged(
+    piece: &BenchPiece,
+    lines: &[Vec<NoteLine>],
+    analysis: &Analysis,
+    at: &[usize],
+    frame: usize,
+) -> Option<FrameVerdict> {
+    let label = analysis.labels.get(frame).copied().flatten()?;
+    let (slice, opening) = (at[frame], at[analysis.run_starts[frame]]);
+    let context = ChordSliceContext::at(&piece.slices, slice, label.chord(), slice == opening);
+    let notes = context.slice.notes.iter().enumerate();
+    let judged_notes: Vec<_> = notes.filter(|(_, note)| slice == opening || note.attacked).collect();
+    let trial =
+        judged_notes.iter().find_map(|(_, note)| contradiction(&context, note).map(|r| (r, note.melody)));
+    let mut verdict = FrameVerdict { trial, by_kind: None, kinds: Vec::new() };
+    let chord = label.chord();
+    for &(index, note) in &judged_notes {
+        if chord.member_index_enharmonic(note.tpc).is_some() {
             continue;
         }
-        tallies.frames += 1;
-        let verdicts: Vec<Option<(&'static str, bool)>> =
-            analyses.iter().filter_map(|labels| judged(piece, labels, &at, frame)).collect();
-        if let Some(Some((reason, melody))) = verdicts.first() {
-            tallies.contradicted += 1;
-            let name = format!("{reason}{}", if *melody { " (melody)" } else { "" });
-            *tallies.reasons.entry(name).or_default() += 1;
+        let line = &lines[slice][index];
+        let held_into_chord = slice == opening && !note.attacked;
+        let began = analysis.label_at(piece.slices[line.tone_onset].start);
+        let began_as_chord_tone =
+            began.is_some_and(|b| b.chord().member_index_enharmonic(note.tpc).is_some());
+        match line.kind(held_into_chord, began_as_chord_tone) {
+            Some(kind) => verdict.kinds.push(kind_name(kind)),
+            None if verdict.by_kind.is_none() => {
+                let next = analysis.next_labels.get(frame).copied().flatten();
+                let in_next = next.is_some_and(|n| n.chord().member_index_enharmonic(note.tpc).is_some());
+                verdict.by_kind = Some(Contradiction {
+                    note: index,
+                    reason: motion_text(line, held_into_chord),
+                    role: role(index, note.melody),
+                    named: named_figure(line, held_into_chord, in_next),
+                });
+            }
+            None => {}
         }
-        if verdicts.iter().all(Option::is_some) {
-            tallies.all_contradicted += 1;
+    }
+    Some(verdict)
+}
+
+fn kind_name(kind: harmo::rules::chord::nonchord_tone::NonchordKind) -> &'static str {
+    use harmo::rules::chord::nonchord_tone::NonchordKind as K;
+    match kind {
+        K::PassingTone => "passing tone",
+        K::NeighboringTone => "neighboring tone",
+        K::Suspension => "suspension",
+        K::EmbellishedSuspension => "embellished suspension",
+        K::Retardation => "retardation",
+        K::Appoggiatura => "appoggiatura",
+        K::EscapeTone => "escape tone",
+        K::IncompleteNeighbor => "incomplete neighbor (step in, leap on)",
+        K::NeighborGroup => "neighbor group",
+        K::Anticipation => "anticipation",
+        K::PedalPoint => "pedal point",
+    }
+}
+
+/// Names a motion as the breakdown counts it.
+pub fn motion_name(motion: Motion) -> &'static str {
+    match motion {
+        Motion::Same => "same tone",
+        Motion::Step(_) => "step",
+        Motion::Leap(_) => "leap",
+        Motion::Silence => "silence",
+        Motion::Beyond => "beyond the look-ahead",
+    }
+}
+
+/// Writes how a note is approached and left, a note held into the chord being approached by itself.
+pub fn motion_text(line: &NoteLine, held_into_chord: bool) -> String {
+    let approach = if held_into_chord { "held" } else { motion_name(line.approach()) };
+    format!("{approach} in, {} out", motion_name(line.departure()))
+}
+
+fn role(index: usize, melody: bool) -> &'static str {
+    match (index == 0, melody) {
+        (true, true) => "bass and melody",
+        (true, false) => "bass",
+        (false, true) => "melody",
+        (false, false) => "inner voice",
+    }
+}
+
+/// Names the figures the sources describe but that a chord rule cannot tell: a note entering after silence in
+/// its line, and the free anticipation, approached and left by leap and belonging to the next chord
+/// (Kostka, Payne and Almén 2023, p. 209).
+fn named_figure(line: &NoteLine, held_into_chord: bool, in_next_chord: bool) -> Option<&'static str> {
+    let leaps = matches!((line.approach(), line.departure()), (Motion::Leap(_), Motion::Leap(_)));
+    match () {
+        _ if !held_into_chord && line.approach() == Motion::Silence => Some("after silence"),
+        _ if !held_into_chord && leaps && in_next_chord => {
+            Some("free anticipation (in the next label's chord)")
+        }
+        _ => None,
+    }
+}
+
+fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
+    let slices = &piece.slices;
+    let lines: Vec<Vec<NoteLine>> = (0..slices.len())
+        .map(|i| slices[i].notes.iter().map(|note| NoteLine::of(slices, i, note)).collect())
+        .collect();
+    let analyses: Vec<Analysis> = piece.analyses.iter().map(|(_, labels)| Analysis::new(labels)).collect();
+    let count = analyses[0].labels.len();
+    let at = frame_slices(slices, count);
+    let mut tallies = Tallies::default();
+    let mut seen = HashSet::new();
+    for frame in 0..count {
+        let Some(label) = analyses[0].labels[frame] else { continue };
+        tallies.frames += 1;
+        let verdicts: Vec<FrameVerdict> =
+            analyses.iter().filter_map(|analysis| judged(piece, &lines, analysis, &at, frame)).collect();
+        let main = &verdicts[0];
+        if let Some((reason, melody)) = main.trial {
+            let name = format!("{reason}{}", if melody { " (melody)" } else { "" });
+            count_one(&mut tallies.trial.reasons, name);
+            tallies.trial.contradicted += 1;
+        }
+        tallies.trial.all_contradicted += u64::from(verdicts.iter().all(|v| v.trial.is_some()));
+        tallies.by_kind.all_contradicted += u64::from(verdicts.iter().all(|v| v.by_kind.is_some()));
+        for kind in &main.kinds {
+            count_one(&mut tallies.kinds, kind.to_string());
+        }
+        let Some(found) = &main.by_kind else { continue };
+        tallies.by_kind.contradicted += 1;
+        count_one(&mut tallies.by_kind.reasons, found.reason.clone());
+        count_one(&mut tallies.by_kind.roles, found.role.to_string());
+        if let Some(name) = found.named {
+            count_one(&mut tallies.by_kind.named, name.to_string());
+        }
+        let slice = at[frame];
+        if seen.insert((slice, found.note, analyses[0].run_starts[frame])) {
+            tallies.places.push(Place { piece: piece_index, frame, slice, note: found.note, label });
         }
     }
     tallies
+}
+
+fn count_one(counts: &mut BTreeMap<String, u64>, name: String) {
+    *counts.entry(name).or_default() += 1;
 }
 
 /// Prints the tallies.
 pub fn print(tallies: &Tallies) {
     let share = |n: u64| 100.0 * n as f64 / tallies.frames.max(1) as f64;
     println!("labelled frames: {}", tallies.frames);
-    println!(
-        "main expert's chord contradicted: {:.2}%; every expert's: {:.2}%",
-        share(tallies.contradicted),
-        share(tallies.all_contradicted)
-    );
-    for (reason, n) in &tallies.reasons {
-        println!("  {reason}: {:.2}%", share(*n));
+    for (name, verdicts) in [("trial's test", &tallies.trial), ("test by kind", &tallies.by_kind)] {
+        println!(
+            "{name}: main expert's chord contradicted {:.2}%; every expert's {:.2}%",
+            share(verdicts.contradicted),
+            share(verdicts.all_contradicted)
+        );
+        for (title, counts) in
+            [("by motion", &verdicts.reasons), ("by voice", &verdicts.roles), ("named", &verdicts.named)]
+        {
+            if counts.is_empty() {
+                continue;
+            }
+            println!("  {title}:");
+            let mut sorted: Vec<_> = counts.iter().collect();
+            sorted.sort_by_key(|(_, n)| std::cmp::Reverse(**n));
+            for (reason, n) in sorted {
+                println!("    {reason}: {:.2}%", share(*n));
+            }
+        }
+    }
+    println!("notes outside the main expert's chord explained, per frame, by kind:");
+    for (kind, n) in &tallies.kinds {
+        println!("  {kind}: {:.2}%", share(*n));
     }
 }
+
+pub mod sample;
