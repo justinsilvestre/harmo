@@ -8,6 +8,7 @@ pub mod cadential;
 pub mod completeness;
 pub mod fit;
 pub mod implied_harmony;
+pub mod nonchord_tone;
 pub mod ornament_figure;
 pub mod pedal;
 pub mod proposal;

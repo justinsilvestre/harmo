@@ -1,0 +1,223 @@
+//! Classes a note outside a chord by how its own line approaches and leaves it, as the sources class
+//! nonchord tones (Kostka, Payne and Almén 2023, p. 186; Burstein and Straus 2016, p. 128).
+//!
+//! A note is a nonchord tone of a kind wherever any source's definition fits it. The sources' tendencies
+//! (that a kind is usually accented or unaccented, short, diatonic, or resolves to a chord tone) are not part
+//! of the definitions. The melodic part of the judgement names no chord, so it is formed once per note and
+//! slice (`NoteLine::of`); only whether the note is held into the chord and whether it began as a chord
+//! tone, which a pedal point asks, depend on the chord.
+
+use crate::pitch::letter_index;
+use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_in_line};
+use crate::score::slicing::{Slice, SliceNote};
+
+/// The kinds of nonchord tone the sources define.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum NonchordKind {
+    /// Approached by step and left by step in the same direction (Kostka, Payne and Almén 2023, pp. 186–187).
+    PassingTone,
+    /// Approached by step and left by step in the opposite direction (p. 186, p. 195).
+    NeighboringTone,
+    /// Approached by the same tone, held or struck again, and left by step down (pp. 186, 195).
+    Suspension,
+    /// A suspension whose resolution a step down comes after other tones (p. 197).
+    EmbellishedSuspension,
+    /// Approached by the same tone and left by step up (pp. 186, 198).
+    Retardation,
+    /// Approached by leap and left by step, in either direction (pp. 186, 205–206).
+    Appoggiatura,
+    /// Approached by step and left by leap in the opposite direction (pp. 186, 207).
+    EscapeTone,
+    /// Approached by step and left by leap in the same direction, which Burstein and Straus count as an
+    /// incomplete neighbor tone (2016, p. 133; glossary, p. 554).
+    IncompleteNeighbor,
+    /// An escape tone followed by an appoggiatura, the two round one tone (Kostka, Payne and Almén 2023, p. 207).
+    NeighborGroup,
+    /// Approached by step or leap and left by the same tone (pp. 186, 208–209).
+    Anticipation,
+    /// Held or struck again from a tone that began as a chord tone, while the harmony changes, in any voice
+    /// (p. 210; with rests, p. 211).
+    PedalPoint,
+}
+
+/// How a line moves into or out of a note.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Motion {
+    /// The same pitch, struck again.
+    Same,
+    /// A second, up (1) or down (-1): one or two semitones, or an augmented second.
+    Step(i8),
+    /// A larger interval, up (1) or down (-1).
+    Leap(i8),
+    /// The line is silent there.
+    Silence,
+    /// The note goes on past the look-ahead, so how it is left is not yet known.
+    Beyond,
+}
+
+/// The most notes after a note that its line is followed for, within the look-ahead.
+const MAX_FOLLOWING: usize = 8;
+
+/// A sounding note's place in its own line, as heard at one slice.
+#[derive(Clone, Debug)]
+pub struct NoteLine {
+    note: SliceNote,
+    /// Whether the note has sounded since an earlier slice.
+    pub held: bool,
+    /// The slice where the line began to sound this pitch, through any notes of the same pitch struck again.
+    pub tone_onset: usize,
+    previous: Option<SliceNote>,
+    before_previous: Option<SliceNote>,
+    /// The notes of the line after this one, in order, as far as the look-ahead reaches.
+    following: Vec<SliceNote>,
+    /// What ends `following`: silence, or the look-ahead.
+    end: Motion,
+}
+
+impl NoteLine {
+    /// Returns the line of note `note` of slice `index`, looking no further than `LOOK_AHEAD` past the slice's start.
+    pub fn of(slices: &[Slice], index: usize, note: &SliceNote) -> NoteLine {
+        let until = slices[index].start + LOOK_AHEAD;
+        let previous = adjacent_note(slices, previous_in_line(slices, index, note));
+        let before_previous =
+            previous.and_then(|(at, p)| adjacent_note(slices, previous_in_line(slices, at, &p)));
+        let (following, end) = following(slices, index, note, until);
+        NoteLine {
+            note: *note,
+            held: !note.attacked,
+            tone_onset: tone_onset(slices, index, note),
+            previous: previous.map(|(_, p)| p),
+            before_previous: before_previous.map(|(_, p)| p),
+            following,
+            end,
+        }
+    }
+
+    /// Returns how the line approaches the note, at its onset.
+    pub fn approach(&self) -> Motion {
+        self.previous.map_or(Motion::Silence, |previous| motion(&previous, &self.note))
+    }
+
+    /// Returns how the line leaves the note.
+    pub fn departure(&self) -> Motion {
+        self.following.first().map_or(self.end, |next| motion(&self.note, next))
+    }
+
+    /// Returns the kind of nonchord tone the note makes, if any. `held_into_chord` says whether the note is
+    /// held from before the chord began, which approaches it by the same tone, and `began_as_chord_tone`
+    /// whether its pitch was a member of the chord sounding at `tone_onset`, as a pedal point's is.
+    /// A note held into the chord may also make a figure by its own approach, since a tone can be a
+    /// nonchord tone for only a portion of its duration (Kostka, Payne and Almén 2023, p. 185).
+    pub fn kind(&self, held_into_chord: bool, began_as_chord_tone: bool) -> Option<NonchordKind> {
+        let is_held = held_into_chord || self.approach() == Motion::Same;
+        let from_same_tone = if is_held { self.same_tone_kind(began_as_chord_tone) } else { None };
+        from_same_tone.or_else(|| self.moving_kind())
+    }
+
+    /// Returns the kind of a note approached by the same tone.
+    fn same_tone_kind(&self, began_as_chord_tone: bool) -> Option<NonchordKind> {
+        match self.departure() {
+            Motion::Step(-1) => Some(NonchordKind::Suspension),
+            Motion::Step(_) => Some(NonchordKind::Retardation),
+            _ if self.resolves_down_later() => Some(NonchordKind::EmbellishedSuspension),
+            _ if began_as_chord_tone => Some(NonchordKind::PedalPoint),
+            _ => None,
+        }
+    }
+
+    /// Returns the kind of a note approached by step or leap.
+    fn moving_kind(&self) -> Option<NonchordKind> {
+        use Motion::{Leap, Same, Step};
+        match (self.approach(), self.departure()) {
+            (Step(into), Step(out)) if into == out => Some(NonchordKind::PassingTone),
+            (Step(_), Step(_)) => Some(NonchordKind::NeighboringTone),
+            (Step(_) | Leap(_), Same) => Some(NonchordKind::Anticipation),
+            (Step(_), Leap(_)) if self.opens_neighbor_group() => Some(NonchordKind::NeighborGroup),
+            (Step(into), Leap(out)) if into != out => Some(NonchordKind::EscapeTone),
+            (Step(_), Leap(_)) => Some(NonchordKind::IncompleteNeighbor),
+            (Leap(_), Step(_)) if self.closes_neighbor_group() => Some(NonchordKind::NeighborGroup),
+            (Leap(_), Step(_)) => Some(NonchordKind::Appoggiatura),
+            _ => None,
+        }
+    }
+
+    /// Returns whether a later note of the line within the look-ahead, after other tones, lies a step below.
+    fn resolves_down_later(&self) -> bool {
+        self.following.iter().skip(1).any(|later| motion(&self.note, later) == Motion::Step(-1))
+    }
+
+    /// Returns whether the note leaves a tone by step, leaps to a note that returns to that tone by step.
+    fn opens_neighbor_group(&self) -> bool {
+        let (Some(tone), [leap_to, back, ..]) = (self.previous, self.following.as_slice()) else {
+            return false;
+        };
+        back.midi == tone.midi && matches!(motion(&tone, leap_to), Motion::Step(_))
+    }
+
+    /// Returns whether the note, reached by leap from a note that left a tone by step, returns to that tone by step.
+    fn closes_neighbor_group(&self) -> bool {
+        let (Some(tone), Some(left), Some(next)) =
+            (self.before_previous, self.previous, self.following.first())
+        else {
+            return false;
+        };
+        next.midi == tone.midi && matches!(motion(&tone, &left), Motion::Step(_))
+    }
+}
+
+/// Returns the motion from one note to the next: an augmented second counts as a step, as its spelling says.
+fn motion(from: &SliceNote, to: &SliceNote) -> Motion {
+    let semitones = to.midi - from.midi;
+    let direction = semitones.signum() as i8;
+    let letters = (letter_index(to.tpc) - letter_index(from.tpc)).rem_euclid(7);
+    let is_adjacent_letter = letters == 1 || letters == 6;
+    match semitones.abs() {
+        0 => Motion::Same,
+        1 | 2 => Motion::Step(direction),
+        3 if is_adjacent_letter => Motion::Step(direction),
+        _ => Motion::Leap(direction),
+    }
+}
+
+/// Returns the note an `Adjacent` names, with its slice.
+fn adjacent_note(slices: &[Slice], adjacent: Adjacent) -> Option<(usize, SliceNote)> {
+    match adjacent {
+        Adjacent::Note { slice, index } => Some((slice, slices[slice].notes[index])),
+        Adjacent::Silence | Adjacent::Beyond => None,
+    }
+}
+
+/// Returns the notes of the line after the note, up to `until`, and what ends them.
+fn following(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> (Vec<SliceNote>, Motion) {
+    let mut notes = Vec::new();
+    let (mut at, mut current) = (index, *note);
+    while notes.len() < MAX_FOLLOWING {
+        match next_in_line(slices, at, &current, until) {
+            Adjacent::Note { slice, index } => {
+                (at, current) = (slice, slices[slice].notes[index]);
+                notes.push(current);
+            }
+            Adjacent::Silence => return (notes, Motion::Silence),
+            Adjacent::Beyond => return (notes, Motion::Beyond),
+        }
+    }
+    (notes, Motion::Beyond)
+}
+
+/// Returns the slice where the line began to sound the note's pitch, through notes of that pitch struck again.
+fn tone_onset(slices: &[Slice], index: usize, note: &SliceNote) -> usize {
+    let (mut at, mut current) = (index, *note);
+    loop {
+        let onset = onset_index(slices, at, &current);
+        match adjacent_note(slices, previous_in_line(slices, onset, &current)) {
+            Some((slice, previous)) if previous.midi == current.midi && slice < onset => {
+                (at, current) = (slice, previous)
+            }
+            _ => return onset,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;
