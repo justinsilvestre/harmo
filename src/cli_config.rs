@@ -76,6 +76,18 @@ pub fn eval_config(args: &Args) -> Result<EvalConfig, String> {
                 horizon: number("defer-change", 0.0)?,
                 departures: args.has("defer-departures"),
             },
+            fit: match number("fit", 0.0)? {
+                0.0 => None,
+                _ => Some(crate::engine::fit::FitConfig {
+                    key_margin: match number("fit-key-margin", 0.0)? {
+                        0.0 => f32::INFINITY,
+                        margin => margin as f32,
+                    },
+                    chord_test: number("fit-chord", 3.0)? as u8,
+                    merge_by_start: number("fit-merge-start", 0.0)? != 0.0,
+                    safety_limit: number("fit-safety", 20_000.0)? as usize,
+                }),
+            },
             ..defaults.engine
         },
         offer_count: number("offer-count", defaults.offer_count as f64)? as usize,

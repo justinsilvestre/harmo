@@ -86,6 +86,7 @@ pub mod probe_added_keys;
 pub mod probe_both_chords;
 pub mod probe_both_chords_bass;
 pub mod probe_both_keys;
+pub mod probe_fit_basis;
 pub mod probe_layer_offers;
 pub mod probe_lone;
 pub mod probe_lost;

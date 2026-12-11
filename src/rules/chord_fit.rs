@@ -1,7 +1,7 @@
 //! Scores how well the notes of a slice fit the chord of a reading.
 
 use super::chord_bass_arrival::is_arrival_figure;
-use super::chord_ornament_figure::{OrnamentFigure, ornament_figure};
+use super::chord_ornament_figure::{OrnamentFigure, is_approached_by_step, ornament_figure, resolution};
 use super::chord_pedal::PedalTest;
 use super::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 use crate::engine::chord_hooks::{ChordHook, ChordSliceContext};
@@ -449,6 +449,49 @@ fn nonchord_finding(
         }
     }
     finding
+}
+
+/// Returns why a sounding note contradicts the context's chord, if it does: it is not a member of the chord and is
+/// not heard as decoration of it. A note is decoration where it makes a passing, neighboring or suspended
+/// figure judged from its own line (`ornament_figure`), where it is followed by a step or resolves into the
+/// chord over an arriving bass, as `ornamental_dissonance` discounts it, or where it is a bass held on from
+/// before, as a pedal is. A bass struck on a strong beat, and an accented note struck with every other voice
+/// into a whole chord of its own, are heard as the harmony rather than as decoration (Burstein and Straus
+/// 2016, pp. 285, 289–290), so they contradict a chord they are not members of even where they move on by step.
+/// The parameters are `ornamental_dissonance`'s defaults.
+/// The reason is `strong_bass` or `struck_chord` for those notes, `resolves_later` for a note that moves by step
+/// only later within the look-ahead, `approached_by_step` for one approached by step and not left by step, and
+/// `unresolved` for the rest.
+pub fn contradiction(context: &ChordSliceContext, note: &SliceNote) -> Option<&'static str> {
+    if context.chord.member_index_enharmonic(note.tpc).is_some() {
+        return None;
+    }
+    let slice = context.slice;
+    let is_bass = slice.bass().is_some_and(|bass| std::ptr::eq(bass, note));
+    if is_bass && !note.attacked {
+        return None;
+    }
+    if ornament_figure(context.slices, context.index, note).is_some() {
+        return None;
+    }
+    let params = RULES[1].default_params();
+    if is_strong_bass(note, slice, &params) {
+        return Some("strong_bass");
+    }
+    if is_struck_chord(context, note) {
+        return Some("struck_chord");
+    }
+    if resolves(context, note, &params) {
+        return None;
+    }
+    let (slices, index) = (context.slices, context.index);
+    if resolution(slices, index, note).is_some() {
+        return Some("resolves_later");
+    }
+    if is_approached_by_step(slices, index, note) {
+        return Some("approached_by_step");
+    }
+    Some("unresolved")
 }
 
 /// Cost factor for a nonchord tone followed by a note a step away, as in passing and neighbor figures.

@@ -352,6 +352,69 @@ pub fn print_timing(results: &[PieceResult]) {
         hypotheses / slices,
         chord_hypotheses / slices
     );
+    print_fit(results);
+}
+
+/// Prints what the trial basis of keeping by fit did, where it was used.
+fn print_fit(results: &[PieceResult]) {
+    let fitted: Vec<(&PieceResult, crate::engine::fit::FitStats)> =
+        results.iter().filter_map(|r| r.timing.fit.map(|f| (r, f))).collect();
+    if fitted.is_empty() {
+        return;
+    }
+    let total =
+        |part: fn(&crate::engine::fit::FitStats) -> u64| fitted.iter().map(|(_, f)| part(f)).sum::<u64>();
+    let stopped: Vec<&(&PieceResult, crate::engine::fit::FitStats)> =
+        fitted.iter().filter(|(_, f)| f.stop.is_some()).collect();
+    let most = fitted.iter().map(|(_, f)| f.most_held).max().unwrap_or(0);
+    println!(
+        "kept by fit: dropped {} for the chord, {} for the key; merged {}; {} slices fitted by nothing; most held {}",
+        total(|f| f.chord_drops),
+        total(|f| f.key_drops),
+        total(|f| f.merged),
+        total(|f| f.unfitted_slices),
+        most
+    );
+    println!(
+        "safety stop reached in {} of {} pieces (analysed by score instead)",
+        stopped.len(),
+        fitted.len()
+    );
+    let mut census = crate::engine::fit_census::Census::default();
+    fitted.iter().filter(|(_, f)| f.stop.is_none()).for_each(|(_, f)| census.sum(&f.census));
+    let per = |n: u64| n as f64 / census.slices.max(1) as f64;
+    let shares = |counts: &[u64; 4], of: u64| {
+        let text: Vec<String> =
+            counts.iter().map(|&n| format!("{:.1}", 100.0 * n as f64 / of.max(1) as f64)).collect();
+        text.join("/")
+    };
+    println!(
+        "beam per slice: {:.1} hypotheses, {:.1} keys, {:.1} chords, {:.1} readings; {:.1} beyond the margin of 3.5",
+        per(census.held),
+        per(census.keys),
+        per(census.chords),
+        per(census.readings),
+        per(census.beyond)
+    );
+    println!(
+        "  by category, diatonic/mixture/chromatic/applied (%): all {}, beyond the margin {}",
+        shares(&census.by_category, census.held),
+        shares(&census.beyond_by_category, census.beyond)
+    );
+    println!(
+        "  by key, the best's/closely related/parallel/other (%): all {}, beyond the margin {}",
+        shares(&census.by_relation, census.held),
+        shares(&census.beyond_by_relation, census.beyond)
+    );
+    println!(
+        "  not diatonic, in a key the segment before is not in (%): all {:.1}, beyond the margin {:.1}",
+        100.0 * census.unprepared as f64 / census.held.max(1) as f64,
+        100.0 * census.beyond_unprepared as f64 / census.beyond.max(1) as f64
+    );
+    for (result, stats) in stopped {
+        let (slice, held) = stats.stop.unwrap_or_default();
+        println!("  stopped: {} at slice {} of {}, holding {}", result.id, slice, result.slices, held);
+    }
 }
 
 /// Prints, for each set, the share of the music where the reading ranked first at the end is written differently,

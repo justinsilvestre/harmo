@@ -73,7 +73,7 @@ fn is_restruck_suspension(slices: &[Slice], index: usize, note: &SliceNote) -> b
 }
 
 /// Returns whether the slice before the note's onset sounds a note a step away that stops at the onset.
-fn is_approached_by_step(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
+pub fn is_approached_by_step(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
     let onset = onset_index(slices, index, note);
     let Some(before) = onset.checked_sub(1).map(|i| &slices[i]) else { return false };
     let continues = |midi: i32| slices[onset].notes.iter().any(|n| n.midi == midi && !n.attacked);

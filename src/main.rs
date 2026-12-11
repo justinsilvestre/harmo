@@ -43,6 +43,7 @@ const USAGE: &str = "usage:
   harmo sweep <sweep.json> [--limit N]
   harmo inspect <piece-id> [--analyst NAME]
   harmo notes <score> <first-measure> [<last-measure>]
+  harmo probe-fit-basis [--set NAME]...
   harmo probe-fit [--set NAME]... [--oracle-weight X] [--cost X] [--regions]
   harmo probe-cadences [--set NAME]... [--lone]
   harmo probe-lost [--set NAME]... [--facts|--causes [--limit N]]
@@ -55,6 +56,7 @@ const USAGE: &str = "usage:
   harmo rules
 common options: --data DIR (default: data) --pieces FILE (only the pieces whose ids it lists, one to a line)
   --beam N --beam-margin X --each-key 0|1 --chord-hypotheses N --candidates N
+  --fit 1 [--fit-chord N] [--fit-key-margin X] [--fit-merge-start 1] [--fit-safety N] (trial: keep by fit)
   --offer-count N --offer-margin X --offer-lag QUARTERS
   --settled-lag QUARTERS (bench: how long after each moment the readings offered are judged for the
     figures that decide whether a change is kept, 8 by default)
@@ -103,6 +105,7 @@ fn main() {
         Some("probe-both-chords") => probe_both_chords(&args),
         Some("probe-both-keys") => probe_both_keys(&args),
         Some("probe-added-keys") => probe_added_keys(&args),
+        Some("probe-fit-basis") => probe_fit_basis(&args),
         Some("probe-layer-offers") => probe_layer_offers(&args),
         Some("probe-recovery") => probe_recovery(&args),
         Some("probe-ranked-low") => probe_ranked_low(&args),
@@ -309,6 +312,14 @@ fn probe_both_chords(args: &Args) -> Result<(), String> {
         return Ok(());
     }
     harmo::bench::probe_both_chords::print_summary(&missed);
+    Ok(())
+}
+
+fn probe_fit_basis(args: &Args) -> Result<(), String> {
+    let sets = expand_sets(&args.values("set"), &["tune"]);
+    let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
+    let pieces = load(args, &sets)?;
+    harmo::bench::probe_fit_basis::print(&mut harmo::bench::probe_fit_basis::probe(&pieces, &rules));
     Ok(())
 }
 
@@ -663,6 +674,23 @@ fn settings_of(config: &EvalConfig) -> std::collections::BTreeMap<String, f64> {
         ("defer_change", config.engine.deferred_charge.horizon),
     ]
     .into_iter()
+    .chain(
+        config
+            .engine
+            .fit
+            .map(|fit| {
+                let margin = if fit.key_margin.is_finite() { fit.key_margin as f64 } else { 0.0 };
+                [
+                    ("fit", 1.0),
+                    ("fit_key_margin", margin),
+                    ("fit_chord", f64::from(fit.chord_test)),
+                    ("fit_merge_start", fit.merge_by_start as u8 as f64),
+                    ("fit_safety", fit.safety_limit as f64),
+                ]
+            })
+            .into_iter()
+            .flatten(),
+    )
     .map(|(k, v)| (k.to_string(), v))
     .chain(without_equivalences(config))
     .collect()

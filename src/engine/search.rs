@@ -18,6 +18,7 @@ use super::candidate_cut::CandidateCut;
 use super::chord_hooks::{ChordHistory, RivalKind};
 use super::deferred_charge::{DeferredCharge, deferred_charges};
 use super::exits::{chord_close, key_close};
+use super::fit::{FitConfig, FitStats, KeyFits, keep_fitting};
 use super::key_contexts::KeyHistory;
 use super::layers::Layers;
 use super::model::KeyHypothesisId;
@@ -122,6 +123,10 @@ pub struct Config {
     /// For explaining a reading that pruning drops: keeps, beside the hypotheses kept otherwise, the best
     /// hypothesis that reads a slice with a label, at every slice from that one on. Off (`None`) in the bench.
     pub kept_reading: Option<KeptReading>,
+    /// A trial, off (`None`) by default: keeps hypotheses by whether the notes fit their readings, merging those
+    /// that hold the same reading, in place of the beam margin, the beam width, the limits on chord hypotheses and
+    /// candidates, the best hypothesis of each key and the quota at the other level of detail (see `fit`).
+    pub fit: Option<FitConfig>,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -191,6 +196,7 @@ impl Default for Config {
             deferred_charge: DeferredCharge::default(),
             kept_reading: None,
             detail: DetailConfig { width: 64, chord_width: 32 },
+            fit: None,
         }
     }
 }
@@ -211,6 +217,8 @@ pub struct Analysis {
     pub candidate_cuts: Vec<CandidateCut>,
     /// The time the search spent on each layer's work.
     pub timing: SearchTiming,
+    /// What the trial basis of `Config::fit` did, when it is set.
+    pub fit: Option<FitStats>,
 }
 
 impl Analysis {
@@ -225,11 +233,70 @@ impl Analysis {
             pruned: self.pruned.iter().take(last + 1).cloned().collect(),
             candidate_cuts: self.candidate_cuts.iter().take(last + 1).cloned().collect(),
             timing: self.timing,
+            fit: self.fit,
         }
     }
 }
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
+    let Some(fit) = config.fit else { return analyze_once(slices, rules, config) };
+    match analyze_by_fit(slices, rules, config, &fit) {
+        Ok(analysis) => analysis,
+        Err(stats) => {
+            let by_score = Config { fit: None, ..config.clone() };
+            Analysis { fit: Some(*stats), ..analyze_once(slices, rules, &by_score) }
+        }
+    }
+}
+
+/// Analyses with the trial basis of `Config::fit`, or returns what it did up to the slice where it reached the
+/// safety stop.
+fn analyze_by_fit(
+    slices: &[Slice],
+    rules: &RuleSet,
+    config: &Config,
+    fit: &FitConfig,
+) -> Result<Analysis, Box<FitStats>> {
+    let stretches = stretch_starts(slices);
+    let mut search = Search { rules, config, stopwatch: Stopwatch::start(), stretches: &stretches };
+    let mut layers = Layers::default();
+    let (mut beam, mut detail): (Vec<KeyHypothesisId>, Vec<KeyHypothesisId>) = (Vec::new(), Vec::new());
+    let pitch_params = rules.memory.of(&PITCH);
+    let bass_params = rules.memory.of(&BASS_HELD);
+    let mut stats = FitStats::default();
+    for index in 0..slices.len() {
+        layers.pitch.push(PitchMemory::after(layers.pitch.last(), slices, index, pitch_params));
+        layers.bass.push(BassMemory::after(layers.bass.last(), slices, index, bass_params));
+        let (pending, _) = search.step(&Moment { slices, index, layers: &layers }, &beam, &detail);
+        let key_fits = KeyFits::of(&layers.pitch[index]);
+        let keep = |hypotheses, must_keep, stats: &mut FitStats| {
+            keep_fitting(&pending, hypotheses, slices, index, &key_fits, fit, must_keep, stats)
+        };
+        let kept = keep(&pending.key.hypotheses, true, &mut stats);
+        let kept_detail = keep(&pending.detail.hypotheses, false, &mut stats);
+        stats.census.add(&pending, &kept, &layers);
+        let held = kept.len() + kept_detail.len();
+        stats.most_held = stats.most_held.max(held as u64);
+        if held > fit.safety_limit {
+            stats.stop = Some((index, held));
+            return Err(Box::new(stats));
+        }
+        (beam, detail) = commit(&mut layers, &pending.chord, kept, kept_detail);
+        if config.merged_margin > 0.0 {
+            let Layers { key, chord, merged, .. } = &mut layers;
+            merged.record((key, chord), &pending.merged, (&beam, &detail), config.merged_margin);
+        }
+        layers.remember(slices);
+        search.stopwatch.lap(SearchPart::Shared);
+    }
+    let ranking = rank_final(slices, &layers, &beam, rules);
+    search.stopwatch.lap(SearchPart::Shared);
+    let timing = search.stopwatch.timing();
+    let (pruned, candidate_cuts) = (Vec::new(), Vec::new());
+    Ok(Analysis { layers, settled: ranking, pruned, candidate_cuts, timing, fit: Some(stats) })
+}
+
+fn analyze_once(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let stretches = stretch_starts(slices);
     let mut search = Search { rules, config, stopwatch: Stopwatch::start(), stretches: &stretches };
     let mut layers = Layers::default();
@@ -273,7 +340,14 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     }
     let ranking = rank_final(slices, &layers, &beam, rules);
     search.stopwatch.lap(SearchPart::Shared);
-    Analysis { layers, settled: ranking, pruned, candidate_cuts, timing: search.stopwatch.timing() }
+    Analysis {
+        layers,
+        settled: ranking,
+        pruned,
+        candidate_cuts,
+        timing: search.stopwatch.timing(),
+        fit: None,
+    }
 }
 
 /// Ranks the hypotheses left at the end by their scores once their last segments are closed, best first.

@@ -9,6 +9,8 @@ pub mod continuations;
 pub mod deferred_charge;
 pub mod exits;
 pub mod finding;
+pub mod fit;
+pub mod fit_census;
 mod hearing_parents;
 pub mod history;
 pub mod hypothesis;

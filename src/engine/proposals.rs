@@ -2,6 +2,7 @@
 
 use super::candidate_cut::CandidateCut;
 use super::chord_hooks::ChordSliceContext;
+use super::fit::{KeyFits, chord_fits};
 use super::hypothesis::Admission;
 use super::key_contexts::KeySliceContext;
 use super::model::{ChordSegment, Reading};
@@ -11,6 +12,7 @@ use super::search::Config;
 use super::segment_extension::open_segment;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
+use std::collections::HashMap;
 
 /// A score made of a part from each layer's rules.
 #[derive(Clone, Copy, Default)]
@@ -66,9 +68,25 @@ pub fn propose_chords(moment: &Moment, rules: &RuleSet) -> Vec<ProposedChord> {
 /// with the rival candidates that rules name for them.
 pub fn propose(chords: Vec<ProposedChord>, moment: &Moment, rules: &RuleSet, config: &Config) -> Proposals {
     let fit = |reading: Reading| fit_opening(reading, &chords, moment, rules);
-    let mut openings: Vec<Opening> = readings(&chords, moment.slice(), rules).into_iter().map(fit).collect();
+    let mut proposed = readings(&chords, moment.slice(), rules);
+    let limit = match &config.fit {
+        Some(basis) => {
+            let key_fits = KeyFits::of(&moment.layers.pitch[moment.index]);
+            let mut chord_fit: HashMap<Chord, bool> = HashMap::new();
+            proposed.retain(|reading| {
+                key_fits.shortfall(reading.function.key) <= basis.key_margin
+                    && (basis.chord_test == 0
+                        || *chord_fit.entry(reading.chord).or_insert_with(|| {
+                            chord_fits(moment.slices, moment.index, reading.chord, true, basis.chord_test)
+                        }))
+            });
+            usize::MAX
+        }
+        None => config.candidate_limit,
+    };
+    let mut openings: Vec<Opening> = proposed.into_iter().map(fit).collect();
     openings.sort_by(|a, b| b.fit.total().total_cmp(&a.fit.total()));
-    let rest = openings.split_off(config.candidate_limit.min(openings.len()));
+    let rest = openings.split_off(limit.min(openings.len()));
     let rivals = rival_candidates(&openings, moment.slice(), rules);
     let (mut named, rest): (Vec<Opening>, Vec<Opening>) =
         rest.into_iter().partition(|opening| admission(&rivals, &opening.reading).is_some());

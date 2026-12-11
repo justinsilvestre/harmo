@@ -309,6 +309,8 @@ pub struct Timing {
     pub hypotheses: usize,
     /// The number of chord hypotheses that the search kept, over all slices.
     pub chord_hypotheses: usize,
+    /// What the trial basis of `Config::fit` did, when it is set.
+    pub fit: Option<crate::engine::fit::FitStats>,
 }
 
 /// Loads pieces in parallel, returning the loaded pieces and (piece id, error) pairs for failures.
@@ -395,6 +397,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         search_parts: analysis.timing,
         hypotheses: analysis.layers.key.hypotheses.len(),
         chord_hypotheses: analysis.layers.chord.hypotheses.len(),
+        fit: analysis.fit,
     };
     let offers = AgreementOffers { layers: &layers, settled: &settled_verdicts };
     let agreement = (piece.analyses.len() >= 2).then(|| agreement(piece, &offers, config.judging()));
