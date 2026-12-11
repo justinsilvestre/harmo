@@ -1,0 +1,228 @@
+//! Holding hypotheses by evidence rather than score: every hypothesis proposed is kept unless the notes
+//! contradict its chord, and a safety stop guards the running time.
+
+use crate::engine::chord::hooks::ChordSliceContext;
+use crate::engine::model::{ChordSegment, HeldBass};
+use crate::engine::moment::Moment;
+use crate::engine::search::Config;
+use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::rules::chord::fit::contradiction;
+use crate::rules::chord::nonchord_tone::{NoteLine, nonchord_kind};
+use crate::theory::chord::Chord;
+use std::collections::HashMap;
+
+/// How the notes are tested for contradicting a chord.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ContradictionTest {
+    /// Nothing contradicts a chord.
+    None,
+    /// A note outside the chord contradicts it unless it is a nonchord tone of a kind the sources name.
+    ByKind,
+    /// The strict test of the fit trial (`chord::fit::contradiction`).
+    Strict,
+}
+
+impl ContradictionTest {
+    pub fn from_setting(value: u8) -> ContradictionTest {
+        match value {
+            0 => ContradictionTest::None,
+            1 => ContradictionTest::ByKind,
+            _ => ContradictionTest::Strict,
+        }
+    }
+
+    pub fn setting(self) -> u8 {
+        match self {
+            ContradictionTest::None => 0,
+            ContradictionTest::ByKind => 1,
+            ContradictionTest::Strict => 2,
+        }
+    }
+}
+
+/// A time the safety stop cut what the search held after a slice.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SafetyStop {
+    pub slice: usize,
+    /// How many hypotheses the search would have held.
+    pub held: usize,
+}
+
+/// Keeps every pending hypothesis whose chord the slice's notes do not contradict. Where more remain than the
+/// safety stop allows, keeps the best-scoring up to it and returns the stop.
+pub fn hold_by_evidence(
+    pending: &Pending,
+    moment: &Moment,
+    config: &Config,
+) -> (Vec<PendingKeyHypothesis>, Option<SafetyStop>) {
+    let test = ContradictionTest::from_setting(config.contradiction_test);
+    let mut judged: HashMap<(Chord, Option<HeldBass>, bool), bool> = HashMap::new();
+    let mut lines: HashMap<usize, NoteLine> = HashMap::new();
+    let mut is_contradicted = |segment: &ChordSegment| {
+        let is_opening = segment.start as usize == moment.index;
+        *judged
+            .entry((segment.chord, segment.held_bass, is_opening))
+            .or_insert_with(|| contradicts(moment, segment, is_opening, test, &mut lines))
+    };
+    let mut kept: Vec<(f32, PendingKeyHypothesis)> = pending
+        .key
+        .hypotheses
+        .iter()
+        .filter(|h| test == ContradictionTest::None || !is_contradicted(&pending.chord.get(h.reads).unit))
+        .map(|h| (pending.score(h), *h))
+        .collect();
+    if std::env::var_os("HARMO_EVIDENCE_TRACE").is_some() {
+        let extended = pending.key.hypotheses.iter().filter(|h| h.parent != h.previous).count();
+        eprintln!(
+            "slice {} at {:.2}: proposed {} ({} extended, {} opened), {} chord hypotheses, kept {}",
+            moment.index,
+            moment.slice().start,
+            pending.key.hypotheses.len(),
+            extended,
+            pending.key.hypotheses.len() - extended,
+            pending.chord.hypotheses.len(),
+            kept.len()
+        );
+        let segment = |h: &PendingKeyHypothesis| pending.segment(h);
+        let count = |f: &dyn Fn(&crate::engine::model::KeySegment) -> u64| {
+            kept.iter().map(|(_, h)| f(&segment(h))).collect::<std::collections::HashSet<u64>>().len()
+        };
+        let hash = |v: &dyn std::fmt::Debug| {
+            use std::hash::{Hash, Hasher};
+            let mut hasher = std::collections::hash_map::DefaultHasher::new();
+            format!("{v:?}").hash(&mut hasher);
+            hasher.finish()
+        };
+        eprintln!(
+            "  composition: chords {}, chords with bass {}, keys {}, readings {}, segment starts {}, chord segments (chord, bass, start) {}, readings with start {}",
+            count(&|s| hash(&s.heard.chord)),
+            count(&|s| hash(&(s.heard.chord, s.heard.bass_tpc()))),
+            count(&|s| hash(&s.function.key)),
+            count(&|s| hash(&(s.heard.chord, s.heard.bass_tpc(), s.function))),
+            count(&|s| hash(&s.heard.start)),
+            count(&|s| hash(&(s.heard.chord, s.heard.bass_tpc(), s.heard.start))),
+            count(&|s| hash(&(s.heard.chord, s.heard.bass_tpc(), s.function, s.heard.start))),
+        );
+        trace_histories(pending, moment, &kept);
+    }
+    let stop = (config.safety_stop > 0 && kept.len() > config.safety_stop)
+        .then_some(SafetyStop { slice: moment.index, held: kept.len() });
+    kept.sort_by(|a, b| b.0.total_cmp(&a.0));
+    if stop.is_some() {
+        kept.truncate(config.safety_stop);
+    }
+    (kept.into_iter().map(|(_, h)| h).collect(), stop)
+}
+
+/// Reports whether a note judged at the moment's slice contradicts the segment's chord: every note sounding
+/// where the segment opens, and the notes struck later.
+fn contradicts(
+    moment: &Moment,
+    segment: &ChordSegment,
+    is_opening: bool,
+    test: ContradictionTest,
+    lines: &mut HashMap<usize, NoteLine>,
+) -> bool {
+    let context =
+        ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);
+    let notes = context.slice.notes.iter().enumerate();
+    let judged = notes.filter(|(_, note)| is_opening || note.attacked);
+    let outside = judged.filter(|(_, note)| segment.chord.member_index_enharmonic(note.tpc).is_none());
+    for (index, note) in outside {
+        let contradicted = match test {
+            ContradictionTest::None => false,
+            ContradictionTest::Strict => contradiction(&context, note).is_some(),
+            ContradictionTest::ByKind => {
+                let line =
+                    lines.entry(index).or_insert_with(|| NoteLine::of(moment.slices, moment.index, note));
+                nonchord_kind(&context, line).is_none()
+            }
+        };
+        if contradicted {
+            return true;
+        }
+    }
+    false
+}
+
+/// Prints, per reading held from a given start, how many distinct values each part of the key memory takes
+/// among the hypotheses that hold it.
+fn trace_histories(pending: &Pending, moment: &Moment, kept: &[(f32, PendingKeyHypothesis)]) {
+    use crate::engine::model::KeyHypothesisId;
+    use std::collections::HashSet;
+    let layers = moment.layers;
+    let memory_of = |h: &PendingKeyHypothesis| {
+        if h.parent == KeyHypothesisId::NONE {
+            return None;
+        }
+        let segment = pending.segment(h);
+        Some(if h.parent == h.previous {
+            let left = layers.segment(h.parent);
+            layers
+                .key_memory
+                .get(h.parent)
+                .after(&left, moment.slices)
+                .entering(h.unit.key, segment.heard.start)
+        } else {
+            *layers.key_memory.get(h.parent)
+        })
+    };
+    let mut groups: HashMap<String, Vec<[String; 6]>> = HashMap::new();
+    for (_, h) in kept {
+        let Some(memory) = memory_of(h) else { continue };
+        let segment = pending.segment(h);
+        let held = memory.held;
+        let borne =
+            held.own_chord_heard || held.tonic_arrival.is_some_and(|l| l >= 3) || held.six_four.is_some();
+        let parts = [
+            format!("{:?}", if borne { None } else { held.before }),
+            format!("{:?}", (held.heard.min(16.0) * 1e4).round()),
+            format!("{:?}", (memory.open.dominant.is_some(), memory.open.six_four.is_some())),
+            format!("{:?}", (held.tonic_heard, held.cadence.map(|c| c.level), borne, held.opens_piece)),
+            format!("{:?}", moment.slices[held.start as usize].phrase == moment.slice().phrase),
+            format!("{:?}", h.parent == h.previous),
+        ];
+        let key = format!(
+            "{:?}",
+            (
+                segment.heard.chord,
+                segment.heard.bass_tpc(),
+                segment.function,
+                segment.heard.start,
+                segment.heard.held_bass
+            )
+        );
+        groups.entry(key).or_default().push(parts);
+    }
+    if groups.is_empty() {
+        return;
+    }
+    let mut sums = [0usize; 7];
+    for members in groups.values() {
+        for part in 0..6 {
+            sums[part] += members.iter().map(|m| &m[part]).collect::<HashSet<_>>().len();
+        }
+        sums[6] += members.iter().map(|m| &m[..5]).collect::<HashSet<_>>().len();
+    }
+    let restating = kept
+        .iter()
+        .filter(|(_, h)| {
+            let previous = if h.parent == h.previous { h.parent } else { h.previous };
+            previous != KeyHypothesisId::NONE
+                && layers.segment(previous).label() == pending.segment(h).label()
+        })
+        .count();
+    eprintln!("  restating the label of the segment before: {restating} of {}", kept.len());
+    let n = groups.len() as f64;
+    eprintln!(
+        "  per reading held (incl. start and held bass), {:.0} groups, {:.1} hypotheses each: distinct key before {:.1}, area length {:.1}, open items {:.1}, tonic/cadence/borne {:.1}, phrase {:.1}; memory states {:.1}",
+        n,
+        kept.len() as f64 / n,
+        sums[0] as f64 / n,
+        sums[1] as f64 / n,
+        sums[2] as f64 / n,
+        sums[3] as f64 / n,
+        sums[4] as f64 / n,
+        sums[6] as f64 / n,
+    );
+}

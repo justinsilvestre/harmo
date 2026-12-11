@@ -16,12 +16,15 @@
 
 pub mod candidate_cut;
 pub mod continuations;
+pub mod evidence;
 pub mod exits;
 pub mod near_copies;
+pub mod onward;
 pub mod pending;
 pub mod proposals;
 pub mod pruning;
 pub mod segment_extension;
+pub mod state_census;
 pub mod step;
 pub mod timing;
 
@@ -102,6 +105,15 @@ pub struct Config {
     /// For explaining a reading that pruning drops: keeps, beside the hypotheses kept otherwise, the best
     /// hypothesis that reads a slice with a label, at every slice from that one on. Off (`None`) in the bench.
     pub kept_reading: Option<KeptReading>,
+    /// Holds hypotheses by evidence rather than score: every reading proposed opens after every history that
+    /// admits it, once for each state those histories leave for what follows (see `onward`), and every
+    /// hypothesis is kept unless the notes contradict its chord (see `evidence`). Score then only orders them.
+    pub hold_by_evidence: bool,
+    /// With `hold_by_evidence`, how the notes are tested for contradicting a chord (see `evidence::ContradictionTest`).
+    pub contradiction_test: u8,
+    /// With `hold_by_evidence`, the most hypotheses held after a slice, a guard on running time only:
+    /// where more remain, the best-scoring are kept and the stop is reported. Zero sets no limit.
+    pub safety_stop: usize,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -161,6 +173,9 @@ impl Default for Config {
             seventh_parent_omits: 2,
             kept_reading: None,
             detail: DetailConfig { width: 64, chord_width: 32 },
+            hold_by_evidence: false,
+            contradiction_test: 1,
+            safety_stop: 20000,
         }
     }
 }
@@ -181,6 +196,8 @@ pub struct Analysis {
     pub candidate_cuts: Vec<CandidateCut>,
     /// The time the search spent on each layer's work.
     pub timing: SearchTiming,
+    /// Each time the safety stop cut what the search held (see `Config::safety_stop`).
+    pub safety_stops: Vec<evidence::SafetyStop>,
 }
 
 impl Analysis {
@@ -195,6 +212,7 @@ impl Analysis {
             pruned: self.pruned.iter().take(last + 1).cloned().collect(),
             candidate_cuts: self.candidate_cuts.iter().take(last + 1).cloned().collect(),
             timing: self.timing,
+            safety_stops: self.safety_stops.iter().filter(|s| s.slice <= last).copied().collect(),
         }
     }
 }
@@ -205,6 +223,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let mut layers = Layers::default();
     let (mut beam, mut detail): (Vec<KeyHypothesisId>, Vec<KeyHypothesisId>) = (Vec::new(), Vec::new());
     let (mut pruned, mut candidate_cuts) = (Vec::new(), Vec::new());
+    let mut safety_stops = Vec::new();
     let pitch_params = rules.memory.of(&PITCH);
     let bass_params = rules.memory.of(&BASS_HELD);
     for index in 0..slices.len() {
@@ -221,8 +240,15 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             at: index,
             window: config.history_window,
         };
-        let (kept, dropped) = prune(&pending, config, Some(&recent));
-        let kept_detail = prune_detail(&pending, config);
+        let (kept, dropped, kept_detail) = if config.hold_by_evidence {
+            let moment = Moment { slices, index, layers: &layers };
+            let (kept, stop) = evidence::hold_by_evidence(&pending, &moment, config);
+            safety_stops.extend(stop);
+            (kept, Vec::new(), Vec::new())
+        } else {
+            let (kept, dropped) = prune(&pending, config, Some(&recent));
+            (kept, dropped, prune_detail(&pending, config))
+        };
         (beam, detail) = commit(&mut layers, &pending.chord, kept, kept_detail);
         if config.merged_margin > 0.0 {
             let Layers { key, chord, merged, .. } = &mut layers;
@@ -237,7 +263,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     }
     let ranking = rank_final(slices, &layers, &beam, rules);
     search.stopwatch.lap(SearchPart::Shared);
-    Analysis { layers, settled: ranking, pruned, candidate_cuts, timing: search.stopwatch.timing() }
+    let timing = search.stopwatch.timing();
+    Analysis { layers, settled: ranking, pruned, candidate_cuts, timing, safety_stops }
 }
 
 /// Ranks the hypotheses left at the end by their scores once their last segments are closed, best first.
