@@ -48,6 +48,10 @@ impl Search<'_> {
         let mut proposals = propose(chords, moment, self.rules, self.config, &exits.held_keys());
         self.stopwatch.lap(SearchPart::Key);
         exits.detail_start = exits.keys.len() - detail.len();
+        if crate::engine::search::state_census::is_on() {
+            crate::engine::search::state_census::take(moment, &exits, &proposals, self.rules);
+            crate::engine::search::state_census::take_held(moment, &held);
+        }
         if self.config.merged_margin > 0.0 {
             let recent = Recent {
                 layers: moment.layers,
@@ -61,10 +65,10 @@ impl Search<'_> {
                 exits.spans = exits.keys.iter().map(|exit| recent.spans_of(exit.hypothesis, kin)).collect();
             }
         }
-        if self.config.hearing_parent_margin > 0.0 {
+        if self.config.hearing_parent_margin > 0.0 && !self.config.hold_by_evidence {
             exits.hearings = hearings(&exits, moment, self.config.history_window);
         }
-        if self.config.seventh_parent_margin > 0.0 {
+        if self.config.seventh_parent_margin > 0.0 && !self.config.hold_by_evidence {
             exits.seventh_hearings = seventh_hearings(&exits, moment, self.config.history_window);
         }
         let at = |level: Level| move |&hypothesis: &KeyHypothesisId| (hypothesis, level);
@@ -94,8 +98,13 @@ impl Search<'_> {
 
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.
     fn open(&mut self, pending: &mut Pending, moment: &Moment, proposals: &Proposals, exits: &Exits) {
-        let predecessors =
-            |opening| exits.predecessors_merging(opening, moment, self.rules, self.config).into_iter();
+        let predecessors = |opening: &Opening| match self.config.hold_by_evidence {
+            true => {
+                let chord = proposals.chords[opening.chord_index].chord;
+                exits.parents_by_state(opening, chord, moment, self.rules).into_iter()
+            }
+            false => exits.predecessors_merging(opening, moment, self.rules, self.config).into_iter(),
+        };
         let mut leads: Vec<(&Opening, Predecessor)> = Vec::new();
         for opening in &proposals.openings {
             for (predecessor, merged) in predecessors(opening) {

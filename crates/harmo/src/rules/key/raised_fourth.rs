@@ -94,7 +94,7 @@ fn fourth_heard_after(context: &KeyCloseContext, params: &[f64]) -> f32 {
 
 /// Reports whether moving from the reading to the next, after the given slices, is charged:
 /// a dominant triad moving to its tonic, after the key's fourth degree was last heard raised.
-fn is_charged(dominant: &Reading, next: &Reading, before: &[Slice]) -> bool {
+pub fn is_charged(dominant: &Reading, next: &Reading, before: &[Slice]) -> bool {
     is_dominant_triad_to_tonic(dominant, next) && was_last_raised(before, dominant.function.key.tonic - 1)
 }
 
