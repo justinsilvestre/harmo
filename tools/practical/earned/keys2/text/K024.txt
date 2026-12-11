@@ -1,0 +1,44 @@
+K024: openscore-liedercorpus-lang-josephine-6-lieder-op-13-3-aus-der-ferne, measure 39, time 115.5 (quarter notes from the start)
+judging point: time 123.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: iiø65
+key to judge: d (D minor)
+
+=== openscore-liedercorpus-lang-josephine-6-lieder-op-13-3-aus-der-ferne around 115.5
+--- expert (main)
+m37       108.00   D: V7 [AMm7]
+m38       111.00   D: I [DM]
+m39       114.00   D: iiø65 [Edm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 107.5: C#4 G4 A4 [E2 A4]
+  m37 108: A2 B4
+  m37 108.5: C#4 G4 A4 [A2 B4]
+  m37 109: A2 [C#4 G4 A4 B4]
+  m37 109.5: C#4 G4 A4 [A2 B4]
+  m37 110: A1 C#5 [C#4 G4 A4]
+  m37 110.5: C#4 G4 A4 [A1 C#5]
+  m38 111: A2 E5
+  m38 111.5: D4 F#4 A4 [A2 E5]
+  m38 112: A2 [D4 F#4 A4 E5]
+  m38 112.5: D4 F#4 A4 [A2 E5]
+  m38 113: D2 D5 [D4 F#4 A4]
+  m38 113.5: D4 F#4 A4 [D2 D5]
+  m39 114: G2 G3 D5
+  m39 114.5: D4 E4 Bb4 [G2 G3 D5]
+  m39 115: G3 [G2 D4 E4 Bb4 D5]
+  m39 115.5: D4 E4 Bb4 [G2 G3 D5]   <== the moment
+  m39 116: D3 Bb4 [G2 D4 E4 Bb4]
+  m39 116.5: D4 E4 Bb4 [G2 D3 Bb4]
+  m40 117: G3 D5 [G2]
+  m40 117.5: D4 E4 Bb4 [G2 G3 D5]
+  m40 118: G3 [G2 D4 E4 Bb4 D5]
+  m40 118.5: D4 E4 Bb4 [G2 G3 D5]
+  m40 119: E3 [G2 D4 E4 Bb4]
+  m40 119.5: D4 E4 Bb4 B4 [G2 E3]
+  m41 120: A2 G3 A4
+  m41 120.5: C#4 E4 A4 [A2 G3 A4]
+  m41 121: G3 [A2 C#4 E4 A4]
+  m41 121.5: C#4 E4 A4 [A2 G3 A4]
+  m41 122: E3 E4 [A2 C#4 E4 A4]
+  m41 122.5: C#4 E4 A4 [A2 E3 E4]
+  m42 123: D2 D3 F#4
+  m42 123.5: D4 F#4 A4 [D2 D3 F#4]   (last onset heard by the judging point)

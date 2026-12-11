@@ -1,0 +1,535 @@
+[
+ {
+  "name": "V001",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-2",
+  "time": 47.0,
+  "measure": "32",
+  "judging_point": 55.0,
+  "experts": [
+   "Bb: I6",
+   "Bb: I6"
+  ],
+  "key": "Eb (E-flat major)"
+ },
+ {
+  "name": "V002",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 790.5,
+  "measure": "198",
+  "judging_point": 798.5,
+  "experts": [
+   "D: I"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "V003",
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-07-ich-grolle-nicht",
+  "time": 117.5,
+  "measure": "30",
+  "judging_point": 125.5,
+  "experts": [
+   "C: I"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "V004",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05",
+  "time": 54.0,
+  "measure": "14",
+  "judging_point": 62.0,
+  "experts": [
+   "A: ii6"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "V005",
+  "piece": "openscore-liedercorpus-brahms-johannes-7-lieder-op-48-3-liebesklage-des-madchens",
+  "time": 92.0,
+  "measure": "16",
+  "judging_point": 100.0,
+  "experts": [
+   "F#: V65"
+  ],
+  "key": "f# (F-sharp minor)"
+ },
+ {
+  "name": "V006",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no1-1",
+  "time": 305.25,
+  "measure": "153",
+  "judging_point": 313.25,
+  "experts": [
+   "d: V7"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "V007",
+  "piece": "quartets-beethoven-ludwig-van-op132-3",
+  "time": 72.0,
+  "measure": "18",
+  "judging_point": 80.0,
+  "experts": [
+   "C: I"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "V008",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+  "time": 565.5,
+  "measure": "189",
+  "judging_point": 573.5,
+  "experts": [
+   "a: V65"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "V009",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 663.0,
+  "measure": "166",
+  "judging_point": 671.0,
+  "experts": [
+   "G: V",
+   "G: V"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "V010",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-19-tauschung",
+  "time": 81.5,
+  "measure": "29",
+  "judging_point": 89.5,
+  "experts": [
+   "E: ii2"
+  ],
+  "key": "b (B minor)"
+ },
+ {
+  "name": "V011",
+  "piece": "openscore-liedercorpus-schumann-clara-6-lieder-op-13-3-liebeszauber",
+  "time": 109.833,
+  "measure": "28",
+  "judging_point": 117.833,
+  "experts": [
+   "Eb: V7/IV"
+  ],
+  "key": "ab (A-flat minor)"
+ },
+ {
+  "name": "V012",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 635.5,
+  "measure": "159",
+  "judging_point": 643.5,
+  "experts": [
+   "Bb: I64",
+   "Bb: I64"
+  ],
+  "key": "Eb (E-flat major)"
+ },
+ {
+  "name": "V013",
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "time": 1529.0,
+  "measure": "382",
+  "judging_point": 1537.0,
+  "experts": [
+   "C#: I"
+  ],
+  "key": "c# (C-sharp minor)"
+ },
+ {
+  "name": "V014",
+  "piece": "quartets-beethoven-ludwig-van-op131-1",
+  "time": 73.0,
+  "measure": "19",
+  "judging_point": 81.0,
+  "experts": [
+   "b: #io65"
+  ],
+  "key": "E (E major)"
+ },
+ {
+  "name": "V015",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 600.998,
+  "measure": "151",
+  "judging_point": 608.998,
+  "experts": [
+   "f: V7"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "V016",
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 695.333,
+  "measure": "348",
+  "judging_point": 703.333,
+  "experts": [
+   "F: V7"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "V017",
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+  "time": 217.5,
+  "measure": "73",
+  "judging_point": 225.5,
+  "experts": [
+   "E: I64"
+  ],
+  "key": "A (A major)"
+ },
+ {
+  "name": "V018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 197.125,
+  "measure": "50",
+  "judging_point": 205.125,
+  "experts": [
+   "Ab: V"
+  ],
+  "key": "ab (A-flat minor)"
+ },
+ {
+  "name": "V019",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt",
+  "time": 52.744,
+  "measure": "18",
+  "judging_point": 60.744,
+  "experts": [
+   "c: viio43/V"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "V020",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-2",
+  "time": 242.333,
+  "measure": "61",
+  "judging_point": 250.333,
+  "experts": [
+   "Bb: iii"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "V021",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-22-muth",
+  "time": 77.75,
+  "measure": "39",
+  "judging_point": 85.75,
+  "experts": [
+   "A: I64"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "V022",
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 79.0,
+  "measure": "40",
+  "judging_point": 87.0,
+  "experts": [
+   "F: V/iii"
+  ],
+  "key": "A (A major)"
+ },
+ {
+  "name": "V023",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-2",
+  "time": 107.5,
+  "measure": "36",
+  "judging_point": 115.5,
+  "experts": [
+   "f: V7",
+   "f: V7"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "V024",
+  "piece": "early-choral-bach-johann-sebastian-chorales-130",
+  "time": 50.0,
+  "measure": "10",
+  "judging_point": 58.0,
+  "experts": [
+   "e: i"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "V025",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 224.75,
+  "measure": "113",
+  "judging_point": 232.75,
+  "experts": [
+   "Bb: V7/V"
+  ],
+  "key": "bb (B-flat minor)"
+ },
+ {
+  "name": "V026",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-02",
+  "time": 276.0,
+  "measure": "70",
+  "judging_point": 284.0,
+  "experts": [
+   "d: V6"
+  ],
+  "key": "D (D major)"
+ },
+ {
+  "name": "V027",
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-4-oft-denk-ich-sie-sind-nur-ausgegangen",
+  "time": 17.0,
+  "measure": "5",
+  "judging_point": 25.0,
+  "experts": [
+   "Eb: V7"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "V028",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no3-1",
+  "time": 120.5,
+  "measure": "31",
+  "judging_point": 128.5,
+  "experts": [
+   "g: iv6"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "V029",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost",
+  "time": 156.5,
+  "measure": "40",
+  "judging_point": 164.5,
+  "experts": [
+   "Bb: V7"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "V030",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-3",
+  "time": 186.0,
+  "measure": "94",
+  "judging_point": 194.0,
+  "experts": [
+   "f: V43/V"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "V031",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05",
+  "time": 136.0,
+  "measure": "35",
+  "judging_point": 144.0,
+  "experts": [
+   "d: I"
+  ],
+  "key": "A (A major)"
+ },
+ {
+  "name": "V032",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-20",
+  "time": 143.5,
+  "measure": "36",
+  "judging_point": 151.5,
+  "experts": [
+   "Bb: vi6"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "V033",
+  "piece": "openscore-liedercorpus-paradis-maria-theresia-von-12-lieder-1786-05-die-tanne-sieh-doris-wie-vom-mond-bestrahlt",
+  "time": 24.5,
+  "measure": "17",
+  "judging_point": 32.5,
+  "experts": [
+   "G: I"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "V034",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-3",
+  "time": 35.0,
+  "measure": "12",
+  "judging_point": 43.0,
+  "experts": [
+   "f: viio43"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "V035",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-08",
+  "time": 40.5,
+  "measure": "11",
+  "judging_point": 48.5,
+  "experts": [
+   "F: vi6"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "V036",
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-3-marias-wallfahrt",
+  "time": 114.0,
+  "measure": "23",
+  "judging_point": 122.0,
+  "experts": [
+   "c: V7/iv"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "V037",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 125.0,
+  "measure": "42",
+  "judging_point": 133.0,
+  "experts": [
+   "F: ii6"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "V038",
+  "piece": "early-choral-bach-johann-sebastian-chorales-081",
+  "time": 30.0,
+  "measure": "8",
+  "judging_point": 38.0,
+  "experts": [
+   "d: V",
+   "d: V"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "V039",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 925.004,
+  "measure": "309",
+  "judging_point": 933.004,
+  "experts": [
+   "Eb: I"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "V040",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-07",
+  "time": 231.0,
+  "measure": "58",
+  "judging_point": 239.0,
+  "experts": [
+   "d: I"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "V041",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no2-1",
+  "time": 469.667,
+  "measure": "118",
+  "judging_point": 477.667,
+  "experts": [
+   "d: i"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "V042",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-2-vorwurf",
+  "time": 178.0,
+  "measure": "45",
+  "judging_point": 186.0,
+  "experts": [
+   "g#: IV"
+  ],
+  "key": "c# (C-sharp minor)"
+ },
+ {
+  "name": "V043",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op090-1",
+  "time": 377.75,
+  "measure": "126",
+  "judging_point": 385.75,
+  "experts": [
+   "e: V43"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "V044",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-2",
+  "time": 25.0,
+  "measure": "9",
+  "judging_point": 33.0,
+  "experts": [
+   "g: v"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "V045",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-14",
+  "time": 43.5,
+  "measure": "11",
+  "judging_point": 51.5,
+  "experts": [
+   "g: v"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "V046",
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-4",
+  "time": 821.0,
+  "measure": "206",
+  "judging_point": 829.0,
+  "experts": [
+   "A: I"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "V047",
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "time": 135.5,
+  "measure": "34",
+  "judging_point": 143.5,
+  "experts": [
+   "C: V2"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "V048",
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 450.0,
+  "measure": "113",
+  "judging_point": 458.0,
+  "experts": [
+   "C: iv64"
+  ],
+  "key": "f (F minor)"
+ }
+]

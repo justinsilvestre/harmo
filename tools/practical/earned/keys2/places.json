@@ -1,0 +1,672 @@
+[
+ {
+  "name": "K001",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 647.0,
+  "measure": "162",
+  "judging_point": 655.0,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "K002",
+  "piece": "openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-6-er-besucht-den-klostergarten-und-den-kirchoff-uber-den-letztern-findet-sich-folgendes-gedicht",
+  "time": 38.0,
+  "measure": "10",
+  "judging_point": 46.0,
+  "experts": [
+   "Bb: i"
+  ],
+  "key": "bb (B-flat minor)"
+ },
+ {
+  "name": "K003",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-oh-the-summer",
+  "time": 79.0,
+  "measure": "53",
+  "judging_point": 87.0,
+  "experts": [
+   "f: i"
+  ],
+  "key": "Ab (A-flat major)"
+ },
+ {
+  "name": "K004",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+  "time": 512.5,
+  "measure": "171",
+  "judging_point": 520.5,
+  "experts": [
+   "D: V",
+   "D: V"
+  ],
+  "key": "A (A major)"
+ },
+ {
+  "name": "K005",
+  "piece": "quartets-beethoven-ludwig-van-op131-1",
+  "time": 84.0,
+  "measure": "21",
+  "judging_point": 92.0,
+  "experts": [
+   "c#: I6"
+  ],
+  "key": "C# (C-sharp major)"
+ },
+ {
+  "name": "K006",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "time": 690.0,
+  "measure": "231",
+  "judging_point": 698.0,
+  "experts": [
+   "Eb: viiø7/V"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "K007",
+  "piece": "early-choral-bach-johann-sebastian-chorales-078",
+  "time": 30.0,
+  "measure": "8",
+  "judging_point": 38.0,
+  "experts": [
+   "D: V64/IV",
+   "D: V64/IV"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "K008",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 178.5,
+  "measure": "45",
+  "judging_point": 186.5,
+  "experts": [
+   "G: iio64"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "K009",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-06",
+  "time": 63.167,
+  "measure": "16",
+  "judging_point": 71.167,
+  "experts": [
+   "g: viio7/v"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K010",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 794.5,
+  "measure": "199",
+  "judging_point": 802.5,
+  "experts": [
+   "F: viio"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "K011",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-17-im-dorfe",
+  "time": 93.5,
+  "measure": "16",
+  "judging_point": 101.5,
+  "experts": [
+   "D: i64"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K012",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-12-3-abermals-am-see",
+  "time": 17.0,
+  "measure": "6",
+  "judging_point": 25.0,
+  "experts": [
+   "B: iv"
+  ],
+  "key": "b (B minor)"
+ },
+ {
+  "name": "K013",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-07",
+  "time": 138.25,
+  "measure": "35",
+  "judging_point": 146.25,
+  "experts": [
+   "f: IV"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "K014",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-1",
+  "time": 46.25,
+  "measure": "23",
+  "judging_point": 54.25,
+  "experts": [
+   "g: VII"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "K015",
+  "piece": "quartets-beethoven-ludwig-van-op131-5",
+  "time": 93.0,
+  "measure": "23",
+  "judging_point": 101.0,
+  "experts": [
+   "E: V6"
+  ],
+  "key": "B (B major)"
+ },
+ {
+  "name": "K016",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-5-unmindful-of-the-roses",
+  "time": 85.0,
+  "measure": "29",
+  "judging_point": 93.0,
+  "experts": [
+   "E: iiø7"
+  ],
+  "key": "e (E minor)"
+ },
+ {
+  "name": "K017",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-06",
+  "time": 218.0,
+  "measure": "55",
+  "judging_point": 226.0,
+  "experts": [
+   "b: i64"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K018",
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-04-das-standchen",
+  "time": 166.5,
+  "measure": "56",
+  "judging_point": 174.5,
+  "experts": [
+   "D: iiø2"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K019",
+  "piece": "variations-and-grounds-purcell-henry-sonata-z807",
+  "time": 63.5,
+  "measure": "22",
+  "judging_point": 71.5,
+  "experts": [
+   "g: vii7"
+  ],
+  "key": "Eb (E-flat major)"
+ },
+ {
+  "name": "K020",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-4",
+  "time": 252.0,
+  "measure": "126",
+  "judging_point": 260.0,
+  "experts": [
+   "Eb: viio65/V"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "K021",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1388.0,
+  "measure": "348",
+  "judging_point": 1396.0,
+  "experts": [
+   "e: bII6"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "K022",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-16",
+  "time": 78.0,
+  "measure": "20",
+  "judging_point": 86.0,
+  "experts": [
+   "d: i"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "K023",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no3-1",
+  "time": 875.0,
+  "measure": "219",
+  "judging_point": 883.0,
+  "experts": [
+   "C: bVI"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "K024",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-13-3-aus-der-ferne",
+  "time": 115.5,
+  "measure": "39",
+  "judging_point": 123.5,
+  "experts": [
+   "D: iiø65"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K025",
+  "piece": "openscore-liedercorpus-viardot-pauline-6-melodies-vwv-1133-11371176-4-serenade-a-rosine-vwv-1137",
+  "time": 174.5,
+  "measure": "88",
+  "judging_point": 182.5,
+  "experts": [
+   "F: viio65/V"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "K026",
+  "piece": "quartets-beethoven-ludwig-van-op074-2",
+  "time": 3.5,
+  "measure": "3",
+  "judging_point": 11.5,
+  "experts": [
+   "Ab: viio7"
+  ],
+  "key": "ab (A-flat minor)"
+ },
+ {
+  "name": "K027",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 159.0,
+  "measure": "80",
+  "judging_point": 167.0,
+  "experts": [
+   "a: iv6",
+   "a: iv6"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K028",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no2-1",
+  "time": 628.0,
+  "measure": "157",
+  "judging_point": 636.0,
+  "experts": [
+   "f: viio7"
+  ],
+  "key": "Db (D-flat major)"
+ },
+ {
+  "name": "K029",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op34",
+  "time": 47.25,
+  "measure": "25",
+  "judging_point": 55.25,
+  "experts": [
+   "D: viio7",
+   "D: viio7"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K030",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 417.0,
+  "measure": "105",
+  "judging_point": 425.0,
+  "experts": [
+   "G: i6"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "K031",
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-5-ruf-zur-maria",
+  "time": 41.0,
+  "measure": "7",
+  "judging_point": 49.0,
+  "experts": [
+   "F: iii"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "K032",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-10",
+  "time": 235.0,
+  "measure": "59",
+  "judging_point": 243.0,
+  "experts": [
+   "a: iv64"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K033",
+  "piece": "early-choral-bach-johann-sebastian-chorales-291",
+  "time": 34.5,
+  "measure": "9",
+  "judging_point": 42.5,
+  "experts": [
+   "D: I"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "K034",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-09-ihr-bild",
+  "time": 119.0,
+  "measure": "30",
+  "judging_point": 127.0,
+  "experts": [
+   "bb: V"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "K035",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 166.5,
+  "measure": "56",
+  "judging_point": 174.5,
+  "experts": [
+   "G: V6/V"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "K036",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 761.0,
+  "measure": "191",
+  "judging_point": 769.0,
+  "experts": [
+   "F: V"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "K037",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-08",
+  "time": 129.0,
+  "measure": "33",
+  "judging_point": 137.0,
+  "experts": [
+   "d: III"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "K038",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 906.0,
+  "measure": "226",
+  "judging_point": 914.0,
+  "experts": [
+   "bb: V2/iv"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "K039",
+  "piece": "early-choral-bach-johann-sebastian-chorales-332",
+  "time": 6.0,
+  "measure": "2",
+  "judging_point": 14.0,
+  "experts": [
+   "e: V6"
+  ],
+  "key": "E (E major)"
+ },
+ {
+  "name": "K040",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k354",
+  "time": 459.625,
+  "measure": "230",
+  "judging_point": 467.625,
+  "experts": [
+   "Eb: viio7/V",
+   "Eb: viio7/V"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "K041",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "time": 158.0,
+  "measure": "39",
+  "judging_point": 166.0,
+  "experts": [
+   "D: I",
+   "D: vi6"
+  ],
+  "key": "D (D major)"
+ },
+ {
+  "name": "K042",
+  "piece": "textbooks-reger-max-modulation-10",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 10.0,
+  "experts": [
+   "e: V"
+  ],
+  "key": "A# (A-sharp major)"
+ },
+ {
+  "name": "K043",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-2",
+  "time": 214.0,
+  "measure": "72",
+  "judging_point": 222.0,
+  "experts": [
+   "Eb: I",
+   "Eb: I"
+  ],
+  "key": "Ab (A-flat major)"
+ },
+ {
+  "name": "K044",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 106.0,
+  "measure": "36",
+  "judging_point": 114.0,
+  "experts": [
+   "Eb: viio65/V"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "K045",
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-3-marias-wallfahrt",
+  "time": 89.0,
+  "measure": "20",
+  "judging_point": 97.0,
+  "experts": [
+   "C: iv"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "K046",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-6-too-late-for-love",
+  "time": 27.5,
+  "measure": "8",
+  "judging_point": 35.5,
+  "experts": [
+   "Bb: V/iii"
+  ],
+  "key": "bb (B-flat minor)"
+ },
+ {
+  "name": "K047",
+  "piece": "quartets-haydn-franz-joseph-op20-no4-1",
+  "time": 323.5,
+  "measure": "108",
+  "judging_point": 331.5,
+  "experts": [
+   "A: I"
+  ],
+  "key": "D (D major)"
+ },
+ {
+  "name": "K048",
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-04-das-standchen",
+  "time": 84.0,
+  "measure": "29",
+  "judging_point": 92.0,
+  "experts": [
+   "F#: IV64"
+  ],
+  "key": "d# (D-sharp minor)"
+ },
+ {
+  "name": "K049",
+  "piece": "early-choral-bach-johann-sebastian-chorales-216",
+  "time": 20.0,
+  "measure": "6",
+  "judging_point": 28.0,
+  "experts": [
+   "E: I"
+  ],
+  "key": "e (E minor)"
+ },
+ {
+  "name": "K050",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+  "time": 968.5,
+  "measure": "323",
+  "judging_point": 976.5,
+  "experts": [
+   "D: V7/ii"
+  ],
+  "key": "f# (F-sharp minor)"
+ },
+ {
+  "name": "K051",
+  "piece": "openscore-liedercorpus-schubert-franz-4-lieder-op-96-1-die-sterne-d-939",
+  "time": 156.5,
+  "measure": "79",
+  "judging_point": 164.5,
+  "experts": [
+   "Cb: I"
+  ],
+  "key": "ab (A-flat minor)"
+ },
+ {
+  "name": "K052",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 391.5,
+  "measure": "98",
+  "judging_point": 399.5,
+  "experts": [
+   "f: i"
+  ],
+  "key": "Ab (A-flat major)"
+ },
+ {
+  "name": "K053",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-3",
+  "time": 184.0,
+  "measure": "93",
+  "judging_point": 192.0,
+  "experts": [
+   "f: V43/VI"
+  ],
+  "key": "Ab (A-flat major)"
+ },
+ {
+  "name": "K054",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-19-tauschung",
+  "time": 63.5,
+  "measure": "23",
+  "judging_point": 71.5,
+  "experts": [
+   "A: i"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "K055",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-1",
+  "time": 269.0,
+  "measure": "135",
+  "judging_point": 277.0,
+  "experts": [
+   "g: viio65/V"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "K056",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "time": 79.5,
+  "measure": "27",
+  "judging_point": 87.5,
+  "experts": [
+   "F: ii"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "K057",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+  "time": 435.0,
+  "measure": "145",
+  "judging_point": 443.0,
+  "experts": [
+   "d: i",
+   "d: i"
+  ],
+  "key": "D (D major)"
+ },
+ {
+  "name": "K058",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "time": 215.75,
+  "measure": "144",
+  "judging_point": 223.75,
+  "experts": [
+   "Bb: viio",
+   "Bb: viio6"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "K059",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post",
+  "time": 213.0,
+  "measure": "72",
+  "judging_point": 221.0,
+  "experts": [
+   "Eb: i"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "K060",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op078-1",
+  "time": 316.5,
+  "measure": "82",
+  "judging_point": 324.5,
+  "experts": [
+   "F#: viio43/vi"
+  ],
+  "key": "f# (F-sharp minor)"
+ }
+]

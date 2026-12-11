@@ -1,0 +1,145 @@
+K029: variations-and-grounds-beethoven-ludwig-van-op34, measure 25, time 47.25 (quarter notes from the start)
+judging point: time 55.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: viio7 | D: viio7
+key to judge: d (D minor)
+
+=== variations-and-grounds-beethoven-ludwig-van-op34 around 47.25
+--- expert (main)
+m21        39.50   F: I [FM]
+m22        40.50   F: V7 [CMm7]
+m23        42.50   F: I [FM]
+m23        44.00   D: I [DM]
+m24        45.50   D: IV64 [GM]
+m24        46.00   D: I [DM]
+m25        46.50   D: viio7 [C#dd7]
+--- expert (B)
+m21        39.50   F: I [FM]
+m22        40.50   F: V7 [CMm7]
+m23        42.50   F: I [FM]
+m23        44.00   D: I [DM]
+m24        45.50   D: IV64 [GM]
+m24        46.00   D: I [DM]
+m25        46.50   D: viio7 [C#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 39.5: F3 A3 C4 F4 A4 C5 F5
+  m21 40.25: F5
+  m22 40.5: C4 A4 F5
+  m22 40.875: C5 [C4]
+  m22 41: F4 A4 [C4]
+  m22 41.5: C3 [F4 A4]
+  m22 42: E4 Bb4 [C3]
+  m22 42.375: Bb3 G4 [C3]
+  m23 42.5: F2 F3 A3 F4
+  m23 43: F1 F2 A3 C4
+  m23 43.5: F1 F2 F3 A3
+  m23 44: G#4
+  m23 44.125: A4
+  m23 44.25: G#4
+  m23 44.375: A4
+  m24 44.5: D4 F#4 A4
+  m24 44.75: D4 F#4 [A4]
+  m24 45: D4 F#4 [A4]
+  m24 45.25: D4 F#4 D5
+  m24 45.375: C#5 [D4 F#4]
+  m24 45.5: D4 G4 A#4
+  m24 45.625: B4 [D4 G4]
+  m24 45.75: D4 G4 D5
+  m24 45.875: B4 [D4 G4]
+  m24 46: D4 F#4 G#4
+  m24 46.125: A4 [D4 F#4]
+  m24 46.25: D4 F#4 D5
+  m24 46.375: A4 [D4 F#4]
+  m25 46.5: D4 E4 G4
+  m25 46.625: Bb4 [D4 E4]
+  m25 46.75: D4 E4 G4 C#5
+  m25 46.875: E5 [D4 E4 G4]
+  m25 47: D4 E4 G4 Bb4 G5
+  m25 47.125: E5 [D4 E4 G4 Bb4]
+  m25 47.25: D4 E4 G4 Bb4 G5   <== the moment
+  m25 47.375: C#5 [D4 E4 G4 Bb4]
+  m25 47.5: D4 F#4 A4 E5
+  m25 47.625: D5 [D4 F#4 A4]
+  m25 47.75: D4 F#4 A4 F#5
+  m25 47.875: E5 [D4 F#4 A4]
+  m25 48: D4 F#4 D5
+  m25 48.125: C#5 [D4 F#4]
+  m25 48.25: D4 F#4 B4
+  m25 48.375: A4 [D4 F#4]
+  m26 48.5: D4 F#4 A4
+  m26 48.75: F#3 D4 [A4]
+  m26 49: F#3 D4 [A4]
+  m26 49.0625: B4 [F#3 D4]
+  m26 49.125: C#5 [F#3 D4]
+  m26 49.1875: D5 [F#3 D4]
+  m26 49.25: F#3 D4 E5
+  m26 49.3125: F#5 [F#3 D4]
+  m26 49.375: G5 [F#3 D4]
+  m26 49.4375: A5 [F#3 D4]
+  m26 49.5: G3 D4 A#5
+  m26 49.5625: B5 [G3 D4]
+  m26 49.625: C#6 [G3 D4]
+  m26 49.6875: B5 [G3 D4]
+  m26 49.75: F#3 D4 G#5
+  m26 49.8125: A5 [F#3 D4]
+  m26 49.875: B5 [F#3 D4]
+  m26 49.9375: A5 [F#3 D4]
+  m26 50: C#3 A3 F#5
+  m26 50.0625: G5 [C#3 A3]
+  m26 50.125: A5 [C#3 A3]
+  m26 50.1875: G5 [C#3 A3]
+  m26 50.25: D3 A3 E#5
+  m26 50.3125: F#5 [D3 A3]
+  m26 50.375: G5 [D3 A3]
+  m26 50.4375: F#5 [D3 A3]
+  m27 50.5: A2 A5
+  m27 50.75: A3 D4 [A5]
+  m27 51: A3 D4 [A5]
+  m27 51.125: G#5 [A3 D4]
+  m27 51.1875: A5 [A3 D4]
+  m27 51.25: A3 D4 B5
+  m27 51.3125: A5 [A3 D4]
+  m27 51.375: G5 [A3 D4]
+  m27 51.4375: F#5 [A3 D4]
+  m27 51.5: A3 C#4 E5
+  m27 51.625: D#4 [A3 C#4]
+  m27 51.6875: E4 [A3 C#4]
+  m27 51.75: D4
+  m27 51.875: E#4 [D4]
+  m27 51.9375: F#4 [D4]
+  m27 52: E4
+  m27 52.125: F#4 [E4]
+  m27 52.1875: G4 [E4]
+  m27 52.25: E#4
+  m27 52.375: G4 [E#4]
+  m27 52.4375: G#4 [E#4]
+  m28 52.5: D3 A4
+  m28 52.75: D4 F#4 [A4]
+  m28 53: D4 F#4 [A4]
+  m28 53.25: D4 F#4 D5
+  m28 53.375: C#5 [D4 F#4]
+  m28 53.5: D4 G4 A#4
+  m28 53.625: B4 [D4 G4]
+  m28 53.75: D4 G4 D5
+  m28 53.875: B4 [D4 G4]
+  m28 54: D4 F#4 G#4
+  m28 54.125: A4 [D4 F#4]
+  m28 54.25: D4 F#4 D5
+  m28 54.375: A4 [D4 F#4]
+  m29 54.5: D4 E4 G4
+  m29 54.55: A4 [D4 E4]
+  m29 54.6: G4 [D4 E4]
+  m29 54.65: F#4 [D4 E4]
+  m29 54.7: G4 [D4 E4]
+  m29 54.75: D4 E4 Bb4
+  m29 54.7917: C#5 [D4 E4]
+  m29 54.8333: Bb4 [D4 E4]
+  m29 54.875: G4 [D4 E4]
+  m29 54.9167: Bb4 [D4 E4]
+  m29 54.9583: C#5 [D4 E4]
+  m29 55: D4 E4 G4 E5
+  m29 55.0417: C#5 [D4 E4 G4]
+  m29 55.0833: Bb4 [D4 E4 G4]
+  m29 55.125: C#5 [D4 E4 G4]
+  m29 55.1667: E5 [D4 E4 G4]
+  m29 55.2083: G5 [D4 E4 G4]
+  m29 55.25: D4 E4 G4 Bb4 Bb5   (last onset heard by the judging point)

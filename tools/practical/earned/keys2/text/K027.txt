@@ -1,0 +1,69 @@
+K027: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 80, time 159 (quarter notes from the start)
+judging point: time 167 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: iv6 | a: iv6
+key to judge: d (D minor)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 159
+--- expert (main)
+mX7       152.00   a: V7/iv [AMm7]
+m77       153.00   a: iv [Dm]
+m78       155.00   a: iv6 [Dm]
+m78       155.50   a: V7/iv [AMm7]
+m79       157.00   a: iv [Dm]
+m80       159.00   a: iv6 [Dm]
+--- expert (B)
+mX7       152.00   a: V7/iv [AMm7]
+m77       153.00   a: iv [Dm]
+m78       155.00   a: iv6 [Dm]
+m78       155.50   a: V7/iv [AMm7]
+m79       157.00   a: iv [Dm]
+m80       159.00   a: iv6 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m76 151.5: C4 E4 A4
+  mX7 152: C#5 E5 G5
+  mX7 152.25: A5 [C#5 E5]
+  mX7 152.5: A1 A2 Bb5 [C#5 E5]
+  mX7 152.75: A5 [A1 A2 C#5 E5]
+  m77 153: D2 D3 D5 F5
+  m77 153.25: A5 [D2 D3 D5]
+  m77 153.5: F2 F3 Bb5 [D5]
+  m77 153.75: A5 [F2 F3 D5]
+  m77 154: A2 A3 D5 F5
+  m77 154.25: A5 [A2 A3 D5]
+  m77 154.5: D3 D4 Bb5 [D5]
+  m77 154.75: A5 [D3 D4 D5]
+  m78 155: F3 F4 D5 F5
+  m78 155.25: A5 [F3 F4 D5]
+  m78 155.5: A3 A4 C#5 E5
+  m78 155.75: A5 [A3 A4 C#5]
+  m78 156: C#5 E5 G5
+  m78 156.25: A5 [C#5 E5]
+  m78 156.5: A1 A2 Bb5 [C#5 E5]
+  m78 156.75: A5 [A1 A2 C#5 E5]
+  m79 157: D2 D3 D5 F5
+  m79 157.25: A5 [D2 D3 D5]
+  m79 157.5: F2 F3 Bb5 [D5]
+  m79 157.75: A5 [F2 F3 D5]
+  m79 158: A2 A3 D5 F5
+  m79 158.25: A5 [A2 A3 D5]
+  m79 158.5: D3 D4 Bb5 [D5]
+  m79 158.75: A5 [D3 D4 D5]
+  m80 159: F3 F4 D5 F5   <== the moment
+  m80 159.25: A5 [F3 F4 D5]
+  m80 159.5: A3 A4 C#5 E5
+  m80 159.75: A5 [A3 A4 C#5]
+  m80 160: E5 E6
+  m80 160.5: A4 C5 E5 E6
+  m81 161: G#4 D5 F5 F6
+  m81 161.5: A4 C5 E5 E6
+  m81 162: E4 B4 D5 D6
+  m81 162.5: F4 A4 C5 C6
+  m82 163: C#4 G4 Bb4 Bb5
+  m82 163.5: D4 F4 A4 A5
+  m82 164: B3 D4 F4 G#4 G#5
+  m82 164.5: C4 E4 A4 A5
+  m83 165: B3 D4 F4 G#4 G#5
+  m83 165.5: C4 E4 A4 A5
+  m83 166: D4 F4 G#4 B4 B5
+  m83 166.5: D#4 F#4 A4 C5 C6
+  m84 167: E4   (last onset heard by the judging point)

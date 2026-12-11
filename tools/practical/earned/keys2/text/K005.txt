@@ -1,0 +1,31 @@
+K005: quartets-beethoven-ludwig-van-op131-1, measure 21, time 84 (quarter notes from the start)
+judging point: time 92 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c#: I6
+key to judge: C# (C-sharp major)
+
+=== quartets-beethoven-ludwig-van-op131-1 around 84
+--- expert (main)
+m19        76.00   b: #vo7 [F##dd7]
+m20        77.00   c#: i64 [C#m]
+m20        78.00   c#: Ger65 [F##Ger+6]
+m20        79.00   c#: V [G#M]
+m20        80.00   c#: V2 [G#Mm7]
+m21        82.00   c#: I6 [C#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 76: F##3 C#4 A#4 E5
+  m20 77: G#3 G#4 [C#4 E5]
+  m20 78: A3 F##4 [C#4 E5]
+  m20 79: G#3 B#3 G#4 D#5
+  m20 80: F#3 D#5 G#5 [B#3]
+  m21 81: B#5 [F#3]
+  m21 82: E#3 G#3 [B#5]
+  m21 83: C#6 [G#3]
+  m21 84: C#2 E#3 [C#6]   <== the moment
+  m22 85: E#2 C#3 B5
+  m22 86: C#4 C#5 A5 [E#2]
+  m22 87: F#2 A3 [C#5]
+  m22 88: A#3 A#4 F#5 [F#2]
+  m23 89: E2 F#4 A#5
+  m23 90: D#2 F#3 F#4 [A#5]
+  m23 91: D4 B5 [F#3]
+  m23 92: B2 D#3 D#4 [B5]   (last onset heard by the judging point)

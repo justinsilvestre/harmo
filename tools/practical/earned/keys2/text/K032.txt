@@ -1,0 +1,25 @@
+K032: early-choral-monteverdi-claudio-madrigals-book-3-10, measure 59, time 235 (quarter notes from the start)
+judging point: time 243 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: iv64
+key to judge: d (D minor)
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-10 around 235
+--- expert (main)
+m58       228.00   a: I [AM]
+m59       234.00   a: iv64 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m57 227: G4 D5 F5
+  m58 228: A4 C#5 E5
+  m58 230: A4 A5 [E5]
+  m58 231: A4 [E5 A5]
+  m59 232: A4 C#5 E5
+  m59 233: A4 [C#5 E5]
+  m59 234: A4 D5 A5
+  m59 235: A4 [D5 A5]   <== the moment
+  m59 235.5: A4 [D5 A5]
+  m60 236: A4 C#5 E5
+  m60 237: G4 [A4 C#5 E5]
+  m60 238: F4 A4 D5 [A4]
+  m60 239: F4 [A4 D5]
+  m61 240: C#4 E4 A4 E5
+  m61 242: D4 A4 F5   (last onset heard by the judging point)

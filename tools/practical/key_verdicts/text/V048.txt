@@ -1,0 +1,75 @@
+V048: quartets-beethoven-ludwig-van-op074-1, measure 113, time 450 (quarter notes from the start)
+judging point: time 458 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: iv64
+key to judge: f (F minor)
+
+=== quartets-beethoven-ludwig-van-op074-1 around 450
+--- expert (main)
+m112      444.00   C: V7/IV [CMm7]
+m113      448.00   C: iv64 [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m111 442: G3 G4
+  m111 442.25: G4 [G3]
+  m111 442.5: E4 [G3]
+  m111 442.75: E4 [G3]
+  m111 443: G4 [G3]
+  m111 443.25: G4 [G3]
+  m111 443.5: G2 E4
+  m111 443.75: E4 [G2]
+  m112 444: Bb3 C6
+  m112 444.25: Bb3 [C6]
+  m112 444.5: G3 [C6]
+  m112 444.75: G3 [C6]
+  m112 445: Bb3 [C6]
+  m112 445.25: Bb3 [C6]
+  m112 445.5: G3 C5
+  m112 445.75: G3 [C5]
+  m112 446: C4 Bb4
+  m112 446.25: Bb4 [C4]
+  m112 446.5: G4 [C4]
+  m112 446.75: G4 [C4]
+  m112 447: Bb4 [C4]
+  m112 447.25: Bb4 [C4]
+  m112 447.5: C3 G4
+  m112 447.75: G4 [C3]
+  m113 448: Ab3 C5
+  m113 448.25: Ab3 [C5]
+  m113 448.5: F3 [C5]
+  m113 448.75: F3 [C5]
+  m113 449: Ab3 [C5]
+  m113 449.25: Ab3 [C5]
+  m113 449.5: F3 C4
+  m113 449.75: F3 [C4]
+  m113 450: C3 Ab4   <== the moment
+  m113 450.25: Ab4 [C3]
+  m113 450.5: F4 [C3]
+  m113 450.75: F4 [C3]
+  m113 451: Ab4 [C3]
+  m113 451.25: Ab4 [C3]
+  m113 451.5: C2 F4
+  m113 451.75: F4 [C2]
+  m114 452: Ab3 Cb5
+  m114 452.25: Ab3 [Cb5]
+  m114 452.5: F3 [Cb5]
+  m114 452.75: F3 [Cb5]
+  m114 453: Ab3 [Cb5]
+  m114 453.25: Ab3 [Cb5]
+  m114 453.5: F3 Cb4
+  m114 453.75: F3 [Cb4]
+  m114 454: D3 Ab4
+  m114 454.25: Ab4 [D3]
+  m114 454.5: F4 [D3]
+  m114 454.75: F4 [D3]
+  m114 455: Ab4 [D3]
+  m114 455.25: Ab4 [D3]
+  m114 455.5: D2 F4
+  m114 455.75: F4 [D2]
+  m115 456: Ab3 Bb4
+  m115 456.25: Ab3 [Bb4]
+  m115 456.5: F3 [Bb4]
+  m115 456.75: F3 [Bb4]
+  m115 457: Ab3 [Bb4]
+  m115 457.25: Ab3 [Bb4]
+  m115 457.5: F3 Bb3
+  m115 457.75: F3 [Bb3]
+  m115 458: D3 Ab4   (last onset heard by the judging point)

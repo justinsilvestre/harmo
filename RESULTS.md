@@ -28,7 +28,7 @@ These are the 975 pieces we develop on. On 60 pieces held back for testing, the 
 
 ## Where it is weak
 
-- **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** Two bars after a moment, none of its readings has an acceptable chord for 8.8% of the music, and none has an acceptable key for 1.5%.
+- **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** Two bars after a moment, none of its readings has an acceptable chord for 8.8% of the music, and none has an acceptable key for 1.9%.
 - **Some of the readings it offers are poor.** Of every reading it still offers two bars later, 28% are unexplained, which matters if a student is shown them as plausible.
 - **It drops most of its readings within two bars.** Two quarter notes after a moment, it offers about three readings of it; two bars later, 2.0 on average.
 - **Where two experts disagree, it often offers only one of their readings.** On the 150 pieces with two analyses, where the experts differ, it offers both their keys for 68% of the music, both their chords for 28%, and both whole labels for 27%.

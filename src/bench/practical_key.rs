@@ -89,11 +89,17 @@ pub fn key_verdict(view: &ExpertView, reading: &JudgedReading, frame: usize, rel
 }
 
 /// Returns how the key of the reading's label at the frame stands against the expert's, judged as `judged` says.
-/// A key judged alone is held whatever the chord, so it is defensible in fewer ways than a whole reading: the other
-/// mode counts only as the parallel minor of the expert's major key, since mixture borrows from the parallel minor
-/// into a major key (Kostka, Payne and Almén 2023, p. 357) and a passage stays mainly in its own mode (p. 381).
-/// A key offered with no reading of the moment's chord in it counts as a change of key placed at another chord, or as
-/// a tonicization, only from the labels up to the moment.
+/// A key judged alone is held whatever the chord, so it is defensible in fewer ways than a whole reading:
+/// - The other mode counts only as the parallel minor of the expert's major key, where the expert's chord borrows
+///   from it, since mixture borrows chords from the parallel minor into a major key (Kostka, Payne and Almén 2023,
+///   p. 357), the tendency of p. 362 concerns such borrowed chords, and a passage stays mainly in its own mode
+///   (p. 381).
+/// - A key whose reading only tonicizes the expert's key counts as a tonicization only where the expert's labels
+///   within the reach hold no authentic cadence in the expert's key: a modulation's new tonic is "confirmed as such
+///   by cadential function", and a tonicized region "does not receive cadential confirmation" (Caplin 2024, pp. 588,
+///   591); Burstein and Straus agree that a modulation is "most importantly" confirmed with a cadence (2016, p. 374).
+/// - A key offered with no reading of the moment's chord in it counts as a change of key placed at another chord, or
+///   as a tonicization, only from the labels up to the moment.
 pub fn key_relation(
     view: &ExpertView,
     reading: &JudgedReading,
@@ -116,6 +122,7 @@ pub fn key_relation(
         KeyVerdict::Placement
     } else if is_tonicized_near(view.labels, label.key, span)
         || is_tonicized_near(reading.labels, truth.key, span)
+            && (judged == Judged::Whole || !has_cadence_near(view.labels, truth.key, span, true))
     {
         KeyVerdict::Tonicization
     } else if related
@@ -123,7 +130,7 @@ pub fn key_relation(
         && is_confirmed_alone(view.labels, label.key, truth.key, span)
     {
         KeyVerdict::Relative
-    } else if is_other_mode(label.key, truth.key, judged) {
+    } else if is_other_mode(label.key, &truth, judged) {
         KeyVerdict::Parallel
     } else {
         KeyVerdict::Unexplained
@@ -162,11 +169,21 @@ pub fn key_category(
     })
 }
 
-/// Reports whether `label` is the expert's tonic in the other mode, as `judged` admits:
-/// for a key judged alone, only the parallel minor of a major key.
-fn is_other_mode(label: Key, expert: Key, judged: Judged) -> bool {
-    let is_borrowed = label.mode == Mode::Minor && expert.mode == Mode::Major;
+/// Reports whether `label` is the expert's tonic in the other mode, as `judged` admits: for a key judged alone, only
+/// the parallel minor of a major key, where the expert's chord borrows from it.
+fn is_other_mode(label: Key, truth: &Label, judged: Judged) -> bool {
+    let expert = truth.key;
+    let is_borrowed = label.mode == Mode::Minor && expert.mode == Mode::Major && borrows_from_minor(truth);
     label.tonic == expert.tonic && (judged == Judged::Whole || is_borrowed)
+}
+
+/// Reports whether the chord of a label in a major key borrows from its parallel minor: whether it holds the minor
+/// third or the minor sixth above the tonic, the notes that the minor mode lends to the chords of mixture, such as
+/// iv, ii°, ♭VI and vii°7 (Kostka, Payne and Almén 2023, p. 357). The minor seventh is left out, since a chord applied
+/// to IV holds it as well.
+fn borrows_from_minor(label: &Label) -> bool {
+    let lent = [label.key.tonic - 3, label.key.tonic - 4].map(pitch_class);
+    label.chord().members().any(|member| lent.contains(&pitch_class(member)))
 }
 
 /// Reports whether one key is the relative major or minor of the other.
@@ -181,25 +198,31 @@ fn is_relative(a: Key, b: Key) -> bool {
 /// Reports whether the labels within the span hold an authentic cadence in `key` and none in `other`, so that
 /// only `key` is confirmed nearby.
 fn is_confirmed_alone(labels: &[Option<Label>], key: Key, other: Key, span: (usize, usize, usize)) -> bool {
-    has_cadence_near(labels, key, span) && !has_cadence_near(labels, other, span)
+    has_cadence_near(labels, key, span, false) && !has_cadence_near(labels, other, span, false)
 }
 
 /// Reports whether the labels within the span hold an authentic cadence in `key`: a major triad or dominant
-/// seventh chord on its dominant, in any inversion, followed by its tonic triad, which in minor may be major, the
-/// Picardy third. Kostka, Payne and Almén admit inverted chords in an imperfect authentic cadence (2023, p. 146).
+/// seventh chord on its dominant followed by its tonic triad, which in minor may be major, the Picardy third.
+/// Kostka, Payne and Almén admit inverted chords in an imperfect authentic cadence (2023, p. 146); with
+/// `root_position`, both chords are in root position, as Caplin requires of the cadence that confirms a key: a tonic
+/// reached from an inverted dominant is not a cadence in its key (2024, pp. 23, 31; p. 121, note 198).
 fn has_cadence_near(
     labels: &[Option<Label>],
     key: Key,
     (frame, before, after): (usize, usize, usize),
+    root_position: bool,
 ) -> bool {
     let tonic = pitch_class(key.tonic);
+    let is_placed = |l: &Label| !root_position || l.inversion == 0;
     let is_dominant = |l: &Label| {
         pitch_class(l.root) == pitch_class(key.tonic + 1)
             && matches!(l.quality, Quality::Major | Quality::DominantSeventh)
+            && is_placed(l)
     };
     let is_tonic = |l: &Label| {
         pitch_class(l.root) == tonic
             && (l.quality == Quality::Major || key.mode == Mode::Minor && l.quality == Quality::Minor)
+            && is_placed(l)
     };
     let end = (frame + after + 1).min(labels.len());
     (frame.saturating_sub(before).max(1)..end)

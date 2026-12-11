@@ -1,0 +1,22 @@
+K028: piano-sonatas-beethoven-ludwig-van-op031-no2-1, measure 157, time 628 (quarter notes from the start)
+judging point: time 636 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: viio7
+key to judge: Db (D-flat major)
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no2-1 around 628
+--- expert (main)
+m156      620.00   f: viio7 [Edd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m156 620: C4
+  m156 621: Bb3
+  m156 622.5: G4
+  m156 623: G4
+  m156 623.5: Ab4
+  m157 624: Bb4
+  m157 625.5: Bb4
+  m157 626: Db5
+  m157 627: C5
+  m157 627.5: G4
+  m158 628: Ab4   <== the moment
+  m159 632: E#1 C#2 E#2 G#3 C#4 G#4
+  m159 634: E#1 C#2 E#2 G#3 C#4 G#4   (last onset heard by the judging point)

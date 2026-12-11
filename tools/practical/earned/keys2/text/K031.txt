@@ -1,0 +1,32 @@
+K031: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-5-ruf-zur-maria, measure 7, time 41 (quarter notes from the start)
+judging point: time 49 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: iii
+key to judge: a (A minor)
+
+=== openscore-liedercorpus-brahms-johannes-marienlieder-op-22-5-ruf-zur-maria around 41
+--- expert (main)
+m6         33.00   Bb: I64 [BbM]
+m6         34.00   Bb: V7 [FMm7]
+m6         36.00   Bb: I64 [BbM]
+m7         37.00   F: V43 [CMm7]
+m7         40.00   F: iii [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m6 33: F3 Bb3 F4 D5
+  m6 34: F3 C4 Eb4 C5
+  m6 35: G4 [F3 Eb4 C5]
+  m6 36: F3 D4 F4 Bb4
+  m7 37: G3 C4 E4 Bb4
+  m7 38: F4 [G3 C4 Bb4]
+  m7 38.5: C5 [G3 C4 F4]
+  m7 39: G3 E4 Bb4 C5
+  m7 40: A3 E4 A4 C5
+  m7 41: G4 [A3 A4 C5]   <== the moment
+  m7 42: A3 F4 A4 C5
+  m8 43: A3 F#4 C5 D5
+  m8 44: G4 [A3 C5 D5]
+  m8 44.5: Eb5 [A3 G4 C5]
+  m8 45: A3 F#4 C5 D5
+  m8 46: B3 F#4 B4 D5
+  m8 47: Ab4 [B3 B4 D5]
+  m8 48: C4 G4 Eb5
+  m9 49: D4 F4 Ab4 Bb4   (last onset heard by the judging point)

@@ -1,0 +1,21 @@
+V036: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-3-marias-wallfahrt, measure 23, time 114 (quarter notes from the start)
+judging point: time 122 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7/iv
+key to judge: C (C major)
+
+=== openscore-liedercorpus-brahms-johannes-marienlieder-op-22-3-marias-wallfahrt around 114
+--- expert (main)
+m22       107.00   C: V [GM]
+m23       110.00   c: iv64 [Fm]
+m23       113.00   c: I [CM]
+m23       114.00   c: V7/iv [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m22 107: G3 D4 G4 B4
+  m22 109: G3 G4 B4 D5
+  m23 110: C3 C4 Ab4 C5
+  m23 111: G4 Bb4 [C3 C4 C5]
+  m23 112: F4 Ab4 [C3 C4 C5]
+  m23 113: E4 G4 [C3 C4 C5]
+  m23 114: G4 Bb4 [C3 C4 C5]   <== the moment
+  m23 115: F4 Ab4 [C3 C4 C5]
+  m24 116: E4 G4 [C3 C4 C5]   (last onset heard by the judging point)

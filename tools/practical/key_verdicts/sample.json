@@ -1,0 +1,434 @@
+[
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-2",
+  "time": 46.999999999999986,
+  "frame": 376,
+  "layer": "key",
+  "judged": "Eb",
+  "group": "defensible>unexplained:cadence",
+  "name": "V001"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 790.5000000000007,
+  "frame": 6324,
+  "layer": "key",
+  "judged": "d",
+  "group": "tendency>unexplained:parallel",
+  "name": "V002"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-07-ich-grolle-nicht",
+  "time": 117.5,
+  "frame": 940,
+  "layer": "key",
+  "judged": "c",
+  "group": "tendency>unexplained:parallel",
+  "name": "V003"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05",
+  "time": 54.0,
+  "frame": 432,
+  "layer": "key",
+  "judged": "a",
+  "group": "tendency>unexplained:parallel",
+  "name": "V004"
+ },
+ {
+  "piece": "openscore-liedercorpus-brahms-johannes-7-lieder-op-48-3-liebesklage-des-madchens",
+  "time": 92.0,
+  "frame": 736,
+  "layer": "key",
+  "judged": "f#",
+  "group": "tendency>unexplained:parallel",
+  "name": "V005"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no1-1",
+  "time": 305.25,
+  "frame": 2442,
+  "layer": "key",
+  "judged": "g",
+  "group": "defensible>unexplained:cadence",
+  "name": "V006"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-3",
+  "time": 72.0,
+  "frame": 576,
+  "layer": "key",
+  "judged": "f",
+  "group": "defensible>unexplained:cadence",
+  "name": "V007"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+  "time": 565.5,
+  "frame": 4524,
+  "layer": "key",
+  "judged": "G",
+  "group": "defensible>unexplained:cadence",
+  "name": "V008"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 663.0000000000008,
+  "frame": 5304,
+  "layer": "key",
+  "judged": "g",
+  "group": "tendency>unexplained:parallel",
+  "name": "V009"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-19-tauschung",
+  "time": 81.5,
+  "frame": 652,
+  "layer": "key",
+  "judged": "b",
+  "group": "defensible>unexplained:mode",
+  "name": "V010"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-clara-6-lieder-op-13-3-liebeszauber",
+  "time": 109.8333333333337,
+  "frame": 879,
+  "layer": "key",
+  "judged": "ab",
+  "group": "defensible>unexplained:mode",
+  "name": "V011"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 635.5,
+  "frame": 5084,
+  "layer": "key",
+  "judged": "Eb",
+  "group": "defensible>unexplained:cadence",
+  "name": "V012"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "time": 1529.0,
+  "frame": 12232,
+  "layer": "key",
+  "judged": "c#",
+  "group": "tendency>unexplained:parallel",
+  "name": "V013"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-1",
+  "time": 73.0,
+  "frame": 584,
+  "layer": "key",
+  "judged": "E",
+  "group": "defensible>unexplained:mode",
+  "name": "V014"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 600.9979166666667,
+  "frame": 4808,
+  "layer": "key",
+  "judged": "g",
+  "group": "defensible>unexplained:cadence",
+  "name": "V015"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 695.333333333339,
+  "frame": 5563,
+  "layer": "key",
+  "judged": "f",
+  "group": "tendency>unexplained:parallel",
+  "name": "V016"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+  "time": 217.5,
+  "frame": 1740,
+  "layer": "key",
+  "judged": "A",
+  "group": "defensible>unexplained:cadence",
+  "name": "V017"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 197.12500000000006,
+  "frame": 1577,
+  "layer": "key",
+  "judged": "ab",
+  "group": "tendency>unexplained:parallel",
+  "name": "V018"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt",
+  "time": 52.74374999999999,
+  "frame": 422,
+  "layer": "key",
+  "judged": "g",
+  "group": "defensible>unexplained:mode",
+  "name": "V019"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-2",
+  "time": 242.333333333335,
+  "frame": 1939,
+  "layer": "key",
+  "judged": "d",
+  "group": "defensible>unexplained:cadence",
+  "name": "V020"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-22-muth",
+  "time": 77.75,
+  "frame": 622,
+  "layer": "key",
+  "judged": "a",
+  "group": "tendency>unexplained:parallel",
+  "name": "V021"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 79.00000000000006,
+  "frame": 632,
+  "layer": "key",
+  "judged": "A",
+  "group": "defensible>unexplained:mode",
+  "name": "V022"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-2",
+  "time": 107.5,
+  "frame": 860,
+  "layer": "key",
+  "judged": "c",
+  "group": "defensible>unexplained:cadence",
+  "name": "V023"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-130",
+  "time": 50.0,
+  "frame": 400,
+  "layer": "key",
+  "judged": "G",
+  "group": "defensible>unexplained:cadence",
+  "name": "V024"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 224.75,
+  "frame": 1798,
+  "layer": "key",
+  "judged": "bb",
+  "group": "tendency>unexplained:parallel",
+  "name": "V025"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-02",
+  "time": 276.0,
+  "frame": 2208,
+  "layer": "key",
+  "judged": "D",
+  "group": "defensible>unexplained:cadence",
+  "name": "V026"
+ },
+ {
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-4-oft-denk-ich-sie-sind-nur-ausgegangen",
+  "time": 17.0,
+  "frame": 136,
+  "layer": "key",
+  "judged": "eb",
+  "group": "tendency>unexplained:parallel",
+  "name": "V027"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no3-1",
+  "time": 120.49999999999997,
+  "frame": 964,
+  "layer": "key",
+  "judged": "C",
+  "group": "defensible>unexplained:mode",
+  "name": "V028"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost",
+  "time": 156.5,
+  "frame": 1252,
+  "layer": "key",
+  "judged": "g",
+  "group": "defensible>unexplained:cadence",
+  "name": "V029"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-3",
+  "time": 186.00000000000435,
+  "frame": 1488,
+  "layer": "key",
+  "judged": "c",
+  "group": "defensible>unexplained:mode",
+  "name": "V030"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05",
+  "time": 136.0,
+  "frame": 1088,
+  "layer": "key",
+  "judged": "A",
+  "group": "defensible>unexplained:mode",
+  "name": "V031"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-20",
+  "time": 143.5,
+  "frame": 1148,
+  "layer": "key",
+  "judged": "g",
+  "group": "defensible>unexplained:mode",
+  "name": "V032"
+ },
+ {
+  "piece": "openscore-liedercorpus-paradis-maria-theresia-von-12-lieder-1786-05-die-tanne-sieh-doris-wie-vom-mond-bestrahlt",
+  "time": 24.5,
+  "frame": 196,
+  "layer": "key",
+  "judged": "g",
+  "group": "tendency>unexplained:parallel",
+  "name": "V033"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-3",
+  "time": 35.0,
+  "frame": 280,
+  "layer": "key",
+  "judged": "c",
+  "group": "defensible>unexplained:cadence",
+  "name": "V034"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-08",
+  "time": 40.5,
+  "frame": 324,
+  "layer": "key",
+  "judged": "d",
+  "group": "defensible>unexplained:cadence",
+  "name": "V035"
+ },
+ {
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-3-marias-wallfahrt",
+  "time": 114.0,
+  "frame": 912,
+  "layer": "key",
+  "judged": "C",
+  "group": "defensible>unexplained:mode",
+  "name": "V036"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 125.00000000000028,
+  "frame": 1000,
+  "layer": "key",
+  "judged": "f",
+  "group": "tendency>unexplained:parallel",
+  "name": "V037"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-081",
+  "time": 30.0,
+  "frame": 240,
+  "layer": "key",
+  "judged": "a",
+  "group": "defensible>unexplained:mode",
+  "name": "V038"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 925.0041666666665,
+  "frame": 7401,
+  "layer": "key",
+  "judged": "eb",
+  "group": "tendency>unexplained:parallel",
+  "name": "V039"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-07",
+  "time": 231.0,
+  "frame": 1848,
+  "layer": "key",
+  "judged": "g",
+  "group": "defensible>unexplained:cadence",
+  "name": "V040"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no2-1",
+  "time": 469.6666666666629,
+  "frame": 3758,
+  "layer": "key",
+  "judged": "G",
+  "group": "defensible>unexplained:mode",
+  "name": "V041"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-2-vorwurf",
+  "time": 178.0,
+  "frame": 1424,
+  "layer": "key",
+  "judged": "c#",
+  "group": "defensible>unexplained:mode",
+  "name": "V042"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op090-1",
+  "time": 377.75000000000006,
+  "frame": 3022,
+  "layer": "key",
+  "judged": "a",
+  "group": "defensible>unexplained:mode",
+  "name": "V043"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no3-2",
+  "time": 25.0,
+  "frame": 200,
+  "layer": "key",
+  "judged": "d",
+  "group": "defensible>unexplained:mode",
+  "name": "V044"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-14",
+  "time": 43.5,
+  "frame": 348,
+  "layer": "key",
+  "judged": "F",
+  "group": "defensible>unexplained:cadence",
+  "name": "V045"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-4",
+  "time": 821.0,
+  "frame": 6568,
+  "layer": "key",
+  "judged": "a",
+  "group": "tendency>unexplained:parallel",
+  "name": "V046"
+ },
+ {
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "time": 135.5,
+  "frame": 1084,
+  "layer": "key",
+  "judged": "c",
+  "group": "tendency>unexplained:parallel",
+  "name": "V047"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 450.0,
+  "frame": 3600,
+  "layer": "key",
+  "judged": "f",
+  "group": "defensible>unexplained:mode",
+  "name": "V048"
+ }
+]

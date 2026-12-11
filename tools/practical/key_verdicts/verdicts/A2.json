@@ -1,0 +1,114 @@
+[
+ {
+  "name": "V001",
+  "verdict": "doubtful",
+  "relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "The Bb chord at the moment does move to an Eb chord at m33 like V6-I, but A naturals in the F7 chords at 44 and 50.75 and the return to Bb at m34-36 keep the passage in Bb; no Ab is heard, so Eb rests on that one chord."
+ },
+ {
+  "name": "V004",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "After the moment the E7 over D (G#, m15) resolves to an A minor chord with C natural (C4 at 57.5, C3 A3 C4 at 58), so the B-D-F# at the moment can be reheard as leading into A minor with a raised sixth."
+ },
+ {
+  "name": "V007",
+  "verdict": "wrong",
+  "relation": "unrelated (minor subdominant key)",
+  "confidence": "high",
+  "reason": "Every note from m16 to m20 is a white note: A, E and B naturals in the F, C and G chords contradict the Ab, Db, Eb and Bb of F minor, and nothing treats F as a minor tonic."
+ },
+ {
+  "name": "V010",
+  "verdict": "wrong",
+  "relation": "minor dominant key",
+  "confidence": "high",
+  "reason": "The E pedal with G#, D# before (B7 to E at m27-28) and E-G#-B after the moment gives no D or G natural; the G# and E major tonic contradict B minor's scale."
+ },
+ {
+  "name": "V013",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The chord sounding at the moment is an open C#-G# fifth, just after an F# minor chord with A natural (m381); the E# in the bass run reads as a major-third ending of a C-sharp minor passage."
+ },
+ {
+  "name": "V016",
+  "verdict": "wrong",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The run at the moment is D-C-Bb-A-G-F with A and D naturals resolving to F-A-C at m349-350; the only minor colouring is the Db in the diminished chord seven quarters earlier."
+ },
+ {
+  "name": "V019",
+  "verdict": "plausible",
+  "relation": "dominant key (key tonicized by the chord)",
+  "confidence": "medium",
+  "reason": "The C-Eb-F#-A chord is the leading-note seventh of G, and the voice line Eb-D-C-Bb-A lies in G harmonic minor; only the C pedal and lack of resolution argue against it."
+ },
+ {
+  "name": "V022",
+  "verdict": "doubtful",
+  "relation": "parallel of the key tonicized by the chord",
+  "confidence": "medium",
+  "reason": "The E major chord with G# is the dominant of A, but it resolves at m41 to A-C-E with C natural; C# appears only once (81.75) inside an A7 that leads on to D and G."
+ },
+ {
+  "name": "V025",
+  "verdict": "wrong",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "D naturals, G naturals and A naturals sound throughout m109-117 (D4 just before the moment, Bb-D-F chords after); no Db or Gb is heard anywhere."
+ },
+ {
+  "name": "V028",
+  "verdict": "wrong",
+  "relation": "parallel of the key tonicized by the chord",
+  "confidence": "medium",
+  "reason": "The chord at the moment is Eb3-G3 with C5 resolving the D, a C minor chord, after Ab5 and Eb5 in m30 and before Bb at 123; Eb in the bass contradicts C major."
+ },
+ {
+  "name": "V031",
+  "verdict": "doubtful",
+  "relation": "dominant key (key just left)",
+  "confidence": "low",
+  "reason": "The A pedal with G# scales in m33 points to A, but the G natural in the A7 at 135 resolving to the closing D-F#-A chord makes that chord a tonic arrival, hard to rehear as IV of A."
+ },
+ {
+  "name": "V034",
+  "verdict": "wrong",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "Over the C pedal the chord at the moment is Bb-Db-E, a dominant ninth of F, and it resolves three times to F-Ab-C (m13-15); Db and E natural contradict C minor."
+ },
+ {
+  "name": "V037",
+  "verdict": "doubtful",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "Ab, Db and Gb in m40-41 and the Ab3 at 131.5 bring F minor colour, but at the moment itself A5 is held over Bb-G and the run has D and E naturals, with F-A-C chords on either side."
+ },
+ {
+  "name": "V040",
+  "verdict": "plausible",
+  "relation": "subdominant key (key the moment leads into)",
+  "confidence": "low",
+  "reason": "The D major chord moves to a G chord at m59 and again as D7 (C4, F#4 at 236) to G with Bb at 238, so it can be reheard as the dominant of G; the B natural at 232 weakens the minor mode."
+ },
+ {
+  "name": "V043",
+  "verdict": "plausible",
+  "relation": "subdominant key (key just left)",
+  "confidence": "medium",
+  "reason": "The same B7 with D# led to A-C-E over E in m125, and A-C-E returns at m128; the B7 at the moment can still be heard as the dominant of the dominant of A minor although it resolves to E-G-B at m127."
+ },
+ {
+  "name": "V046",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "C natural and C# alternate around the moment: A-C chords at 814, 822 and C6 at 823.5, 825.5, 827.5 against C#6 at 820-821.5, so the B-D at the moment sits in a mixture of A major and A minor."
+ }
+]

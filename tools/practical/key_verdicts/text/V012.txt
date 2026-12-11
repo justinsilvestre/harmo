@@ -1,0 +1,81 @@
+V012: piano-sonatas-mozart-wolfgang-amadeus-k333-1, measure 159, time 635.5 (quarter notes from the start)
+judging point: time 643.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I64 | Bb: I64
+key to judge: Eb (E-flat major)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k333-1 around 635.5
+--- expert (main)
+m157      627.50   Bb: I6 [BbM]
+m157      628.00   Bb: IV [EbM]
+m157      628.50   Bb: viio6 [Ad]
+m158      629.00   Bb: I6 [BbM]
+m158      631.00   Bb: ii6 [Cm]
+m159      633.00   Bb: I64 [BbM]
+--- expert (DT)
+m157      627.50   Bb: I6 [BbM]
+m157      628.00   Bb: IV [EbM]
+m157      628.50   Bb: viio6 [Ad]
+m158      629.00   Bb: I6 [BbM]
+m158      631.00   Bb: IV [EbM]
+m159      633.00   Bb: I64 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m157 627.5: D4 F5
+  m157 627.75: Bb4 [D4]
+  m157 628: Eb4 G5
+  m157 628.25: Bb4 [Eb4]
+  m157 628.5: C4 A5
+  m157 628.75: Bb4 [C4]
+  m158 629: D3 D4 Bb5
+  m158 629.25: C6 [D3 D4]
+  m158 629.5: D6 [D3 D4]
+  m158 629.75: C6 [D3 D4]
+  m158 630: Bb5
+  m158 630.25: Ab5
+  m158 630.5: G5
+  m158 630.75: F#5
+  m158 631: Eb3 Eb4 G5
+  m158 631.25: F5 [Eb3 Eb4]
+  m158 631.5: Eb5 [Eb3 Eb4]
+  m158 631.75: D5 [Eb3 Eb4]
+  m158 632: C5
+  m158 632.25: Bb4
+  m158 632.5: A4
+  m158 632.75: G4
+  m159 633: F3 F4
+  m159 633.25: D4 [F4]
+  m159 633.5: Bb3 F6
+  m159 633.75: D4 [F6]
+  m159 634: F3 F6
+  m159 634.25: D4 [F6]
+  m159 634.5: Bb3 F6
+  m159 634.75: D4 [F6]
+  m159 635: F3 F6
+  m159 635.25: D4 D6
+  m159 635.5: Bb3 Bb5   <== the moment
+  m159 635.75: D4 F5
+  m159 636: F3 Bb5
+  m159 636.25: D4 F5
+  m159 636.5: Bb3 D5
+  m159 636.75: D4 Bb4
+  m160 637: F3 C5
+  m160 637.25: Eb4 [C5]
+  m160 637.5: A3 [C5]
+  m160 637.75: Eb4 [C5]
+  m160 638: F3 [C5]
+  m160 638.25: Eb4 [C5]
+  m160 638.5: A3 [C5]
+  m160 638.75: Eb4 [C5]
+  m160 639: F3 [C5]
+  m160 639.25: Eb4 [C5]
+  m160 639.5: A3 [C5]
+  m160 639.75: Eb4 [C5]
+  m160 640: F3 [C5]
+  m160 640.25: Eb4 [C5]
+  m160 640.5: A3 [C5]
+  m160 640.75: Eb4 [C5]
+  m161 641: Bb3 Bb4
+  m161 641.5: Bb4 Bb5
+  m161 642: A4
+  m161 642.5: Bb4 Bb5
+  m161 643: C5 A5
+  m161 643.5: Bb4 Bb5   (last onset heard by the judging point)

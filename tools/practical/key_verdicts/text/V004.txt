@@ -1,0 +1,82 @@
+V004: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05, measure 14, time 54 (quarter notes from the start)
+judging point: time 62 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: ii6
+key to judge: a (A minor)
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05 around 54
+--- expert (main)
+m12        46.00   D: V [AM]
+m12        47.00   D: V7 [AMm7]
+m13        48.00   D: I [DM]
+m13        49.00   G: V7 [DMm7]
+m13        50.00   G: I64 [GM]
+m13        51.00   G: viiø7/V [C#dm7]
+m14        52.00   G: V [DM]
+m14        53.00   G: V7 [DMm7]
+m14        54.00   A: ii6 [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 46: A2 C#5
+  m12 46.25: E5 [A2]
+  m12 46.5: F#5
+  m12 46.75: G5
+  m12 47: C#3 A4
+  m12 47.25: G5 [C#3]
+  m12 47.5: F#5
+  m12 47.75: E5
+  m13 48: D2 F#5
+  m13 48.25: D5 [D2]
+  m13 48.5: E5
+  m13 48.75: F#5
+  m13 49: D3 A4
+  m13 49.25: C5 [D3]
+  m13 49.5: B4
+  m13 49.75: A4
+  m13 50: D2 B4
+  m13 50.25: G4 [D2]
+  m13 50.5: A4
+  m13 50.75: B4
+  m13 51: D3 C#4
+  m13 51.25: B4 [D3]
+  m13 51.5: A4
+  m13 51.75: G4
+  m14 52: D2 F#4
+  m14 52.25: D4 [D2]
+  m14 52.5: E4
+  m14 52.75: F#4
+  m14 53: D3 A3
+  m14 53.25: C4 [D3]
+  m14 53.5: B3
+  m14 53.75: A3
+  m14 54: D2 B3   <== the moment
+  m14 54.25: D4 [D2]
+  m14 54.5: E4
+  m14 54.75: F#4
+  m14 55: D3 B3
+  m14 55.25: A4 [D3]
+  m14 55.5: G#4
+  m14 55.75: F#4
+  m15 56: D2 G#4
+  m15 56.25: E4 [D2]
+  m15 56.5: F#4
+  m15 56.75: G#4
+  m15 57: G#3 B3
+  m15 57.25: D4 [G#3]
+  m15 57.5: C4
+  m15 57.75: B3
+  m15 58: C3 A3
+  m15 58.25: C4 [C3]
+  m15 58.5: D4
+  m15 58.75: E4
+  m15 59: F#3 A3
+  m15 59.25: G4 [F#3]
+  m15 59.5: F#4
+  m15 59.75: E4
+  m16 60: B2 D#4
+  m16 60.25: A3 [B2]
+  m16 60.5: B3
+  m16 60.75: C4
+  m16 61: D#3 F#3
+  m16 61.25: C4 [D#3]
+  m16 61.5: B3
+  m16 61.75: A3
+  m16 62: E3 G3   (last onset heard by the judging point)

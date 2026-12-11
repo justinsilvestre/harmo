@@ -1,0 +1,30 @@
+V039: piano-sonatas-beethoven-ludwig-van-op007-1, measure 309, time 925.004 (quarter notes from the start)
+judging point: time 933.004 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I
+key to judge: eb (E-flat minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 925.004
+--- expert (main)
+m307      918.00   Eb: I [EbM]
+m308      922.00   Eb: V7 [BbMm7]
+m309      924.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m306 917.004: D5 [Eb2]
+  m306 917.254: Ab4 Cb5 [Eb2]
+  m306 917.504: D5 [Eb2]
+  m306 917.754: Ab4 Cb5 [Eb2]
+  m307 918.004: Eb3 G4 Bb4 Eb5 [Eb2]
+  m307 919.004: G3 G4
+  m307 920.504: Eb3 Eb4
+  m308 921.004: Bb2 Bb3
+  m308 922.004: Bb3 D4 Ab4 F5
+  m308 923.504: F4 D5 [Bb3 Ab4]
+  m309 924.004: Eb3 Eb4 Eb5
+  m309 925.004: G3 G4   <== the moment, at time 925.004, while these notes sound
+  m309 926.504: Eb3 Eb4
+  m310 927.004: Bb2 Bb3
+  m310 928.004: Bb3 F4 Ab4 Ab5
+  m310 929.504: D4 F5 [Bb3 Ab4]
+  m311 930.004: Eb3 Eb4 G5
+  m311 931.004: G3 G4
+  m311 932.504: Eb3 Eb4   (last onset heard by the judging point)

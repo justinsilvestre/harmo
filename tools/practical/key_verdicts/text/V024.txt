@@ -1,0 +1,18 @@
+V024: early-choral-bach-johann-sebastian-chorales-130, measure 10, time 50 (quarter notes from the start)
+judging point: time 58 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+key to judge: G (G major)
+
+=== early-choral-bach-johann-sebastian-chorales-130 around 50
+--- expert (main)
+m9         46.00   e: i64 [Em]
+m9         48.00   e: V [BM]
+m9         49.00   e: V7 [BMm7]
+m10        50.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m8a 42: D3 F#3 D4 A4
+  m9 46: B2 B3 E4 G4
+  m9 47: A2 [B3 E4 G4]
+  m9 48: B2 D#4 F#4 [B3]
+  m9 49: A3 [B2 D#4 F#4]
+  m10 50: E2 G3 B3 E4   <== the moment

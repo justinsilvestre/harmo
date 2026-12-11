@@ -1,0 +1,75 @@
+V016: quartets-beethoven-ludwig-van-op018-no1-4, measure 348, time 695.333 (quarter notes from the start)
+judging point: time 703.333 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7
+key to judge: f (F minor)
+
+=== quartets-beethoven-ludwig-van-op018-no1-4 around 695.333
+--- expert (main)
+m345      688.00   F: viio43 [Edd7]
+m345      689.00   F: V7 [CMm7]
+m346      690.00   F: I6 [FM]
+m347      692.00   F: viio [Ed]
+m348      694.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m344 687.5: E4 G4 Bb4 [Db4]
+  m345 688: E4 G4 Bb4 [Db4]
+  m345 688.5: Db4 E4 G4 Bb4
+  m345 689: Bb3 C4 G4 E5
+  m345 689.5: C3 C4 G4 E5
+  m346 690: A3 C4 F4 F5
+  m346 690.167: E4 [A3 C4 F5]
+  m346 690.333: F4 [A3 C4 F5]
+  m346 690.5: G4 [A3]
+  m346 690.667: F4 [A3]
+  m346 690.833: E4 [A3]
+  m346 691: D4 [A3]
+  m346 691.167: C4 [A3]
+  m346 691.333: Bb3 [A3]
+  m346 691.5: A3 [A3]
+  m346 691.667: G3 [A3]
+  m346 691.833: F3 [A3]
+  m347 692: E3 Bb3
+  m347 692.5: E3 [Bb3]
+  m347 693: G3 [Bb3]
+  m347 693.5: G3
+  m348 694: E3 G4
+  m348 694.167: F#4 [E3]
+  m348 694.333: G4 [E3]
+  m348 694.5: C3 A4
+  m348 694.667: G4 [C3]
+  m348 694.833: F4 [C3]
+  m348 695: C4 E4
+  m348 695.167: D4 [C4]
+  m348 695.333: C4 [C4]   <== the moment, at time 695.333, while these notes sound
+  m348 695.5: Bb3 [C4]
+  m348 695.667: A3 [C4]
+  m348 695.833: G3 [C4]
+  m349 696: F3 [C4]
+  m349 696.5: F3 A3
+  m349 697: A3 C4
+  m349 697.5: A3
+  m350 698: F3 A4 F5
+  m350 698.167: E5 [F3 A4]
+  m350 698.333: F5 [F3 A4]
+  m350 698.5: G5 [F3 A4]
+  m350 698.667: F5 [F3 A4]
+  m350 698.833: E5 [F3 A4]
+  m350 699: D5 [F3 A4]
+  m350 699.167: C5 [F3 A4]
+  m350 699.333: Bb4 [F3 A4]
+  m350 699.5: C3 A4 [A4]
+  m350 699.667: G4 [C3 A4]
+  m350 699.833: F4 [C3 A4]
+  m351 700: G3 E4 Bb4
+  m351 700.5: E4 [G3 Bb4]
+  m351 701: G4 [G3 Bb4]
+  m351 701.5: C3 G4
+  m352 702: Bb3 E4 G5
+  m352 702.167: F#5 [Bb3 E4]
+  m352 702.333: G5 [Bb3 E4]
+  m352 702.5: C4 A5 [Bb3]
+  m352 702.667: G5 [Bb3 C4]
+  m352 702.833: F5 [Bb3 C4]
+  m352 703: C5 E5 [Bb3]
+  m352 703.167: D5 [Bb3 C5]
+  m352 703.333: C5 [Bb3 C5]   (last onset heard by the judging point)

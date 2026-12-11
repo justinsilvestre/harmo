@@ -1,0 +1,31 @@
+K037: early-choral-monteverdi-claudio-madrigals-book-4-08, measure 33, time 129 (quarter notes from the start)
+judging point: time 137 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: III
+key to judge: C (C major)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-08 around 129
+--- expert (main)
+m31       122.00   a: I [AM]
+m32       124.00   d: v [Am]
+m32       127.00   d: ii6 [Em]
+m32       127.50   d: IV [GM]
+m33       128.00   d: III [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m31 121: E3 G#4 [E3 E4 B4]
+  m31 121.5: E3 E4 C#5 [E3 G#4]
+  m31 122: A2 A3 E4 A4
+  m32 125: A3 E4 A4 C5
+  m32 126: A3 E4 A4 C5
+  m32 127: G3 B4 [E4]
+  m32 127.5: D4 [G3 B4]
+  m33 128: F3 F4 A4 C5
+  m33 129: F3 F4 A4 C5   <== the moment
+  m33 130: F3 F4 A4 C5
+  m33 130.5: F3 F4 B4 D5
+  m33 131: E3 G4 C#5 E5
+  m34 132: E3 G4 C#5 E5
+  m34 132.5: E3 G4 C#5 [E5]
+  m34 133: D3 A4 D5 F5
+  m34 133.5: F5 [D3 A4 D5]
+  m34 134: A3 A4 C#5 E5
+  m35 136: A3 A4 C#5 E5   (last onset heard by the judging point)

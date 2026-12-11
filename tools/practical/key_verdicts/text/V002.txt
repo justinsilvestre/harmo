@@ -1,0 +1,25 @@
+V002: piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1, measure 198, time 790.5 (quarter notes from the start)
+judging point: time 798.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+key to judge: d (D minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1 around 790.5
+--- expert (main)
+m197      784.50   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m196 784: F#5 A5 D6
+  m197 784.5: D6 F#6 A6 D7
+  m197 786: D4 F#4 A4 D5 D6
+  m197 786.5: D4 F#4 A4 D5 D7
+  m197 788: D3 D4 D5
+  m198 788.5: D3 D4 D6
+  m198 790: D2 D3 D5
+  m198 790.5: D2 D3 D6   <== the moment
+  m198 792: D3 D5
+  m199 792.5: D2 D6
+  m199 794: D4 D5
+  m199 794.5: D3 D6
+  m199 796: D4 D5
+  m200 796.5: D3 D6
+  m200 798: D4 D5
+  m200 798.5: D3 D6   (last onset heard by the judging point)

@@ -1,0 +1,36 @@
+K051: openscore-liedercorpus-schubert-franz-4-lieder-op-96-1-die-sterne-d-939, measure 79, time 156.5 (quarter notes from the start)
+judging point: time 164.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Cb: I
+key to judge: ab (A-flat minor)
+
+=== openscore-liedercorpus-schubert-franz-4-lieder-op-96-1-die-sterne-d-939 around 156.5
+--- expert (main)
+m76       150.00   Eb: I [EbM]
+m76       151.50   Cb: I [CbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m75 149: Eb3 G3 Bb3 Eb4 G4
+  m75 149.5: Eb3 G3 Bb3 Eb4 G4
+  m76 150: Eb3 G3 Bb3 Eb4 G4
+  m76 151: Eb3 G3 Bb3 Eb4 G4
+  m76 151.5: Cb3 Gb3 Cb4 Eb4 Gb4 Eb5
+  m77 152: Cb3 Gb3 Cb4 Eb4 Gb4 Eb5
+  m77 153: Cb3 Gb3 Cb4 Eb4 Gb4 Db5
+  m77 153.5: Cb3 Gb3 Cb4 Eb4 Gb4 Cb5
+  m78 154: Cb3 Gb3 Cb4 Eb4 Gb4 Cb5
+  m78 155: Cb3 Gb3 Cb4 Eb4 Gb4 Bb4
+  m78 155.5: Cb3 Gb3 Cb4 Eb4 Gb4 Ab4
+  m79 156: Cb3 Gb3 Cb4 Eb4 Gb4
+  m79 156.5: Cb5 [Cb3 Gb3 Cb4 Eb4 Gb4]   <== the moment
+  m79 157: Cb3 Gb3 Cb4 Eb4 Gb4 Eb5
+  m79 157.5: Cb3 Gb3 Bb3 Db4 Gb4 Gb5
+  m80 158: Cb3 Gb3 Cb4 Eb4 Gb4 Eb5
+  m80 159: Cb3 Gb3 Cb4 Eb4 Gb4 [Eb5]
+  m80 159.5: Cb3 Gb3 Cb4 Eb4 Gb4 [Eb5]
+  m81 160: Cb3 Eb3 Gb3 Gb4 [Eb5]
+  m81 160.5: Cb4 [Cb3 Eb3 Gb4 Eb5]
+  m81 161: Cb3 Gb3 Eb4 Gb4
+  m81 161.5: Cb3 Gb3 Bb3 Db4 Gb4
+  m82 162: Cb3 Gb3 Cb4 Eb4 Gb4
+  m82 163: Cb3 Gb3 Cb4 Eb4 Gb4
+  m82 163.5: Cb3 Gb3 Cb4 Eb4 Gb4
+  m83 164: Cb3 Gb3 Cb4 Eb4 Gb4   (last onset heard by the judging point)

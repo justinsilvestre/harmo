@@ -1,0 +1,22 @@
+K006: piano-sonatas-beethoven-ludwig-van-op031-no3-1, measure 231, time 690 (quarter notes from the start)
+judging point: time 698 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viiø7/V
+key to judge: Bb (B-flat major)
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no3-1 around 690
+--- expert (main)
+m229      684.00   Eb: viio65/ii [Edd7]
+m230      687.00   Eb: ii6 [Fm]
+m231      690.00   Eb: viiø7/V [Adm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m228 683: Gb4 Bb4 Eb5
+  m229 684: G4 Bb4 Db5 E5
+  m229 686: G2 G3 Bb3 Db4 E4
+  m230 687: Ab2 Ab3 C4 F4
+  m230 688: Ab2 Ab3 C4 F4
+  m230 689: Ab2 Ab3 C4 F4
+  m231 690: A2 A3 C4 Eb4 Gb4   <== the moment
+  m232 693: A4 C5 Eb5 Gb5
+  m232 694: A4 C5 Eb5 Gb5
+  m232 695: A4 C5 Eb5 Gb5
+  m233 696: Bb4 Eb5 G5   (last onset heard by the judging point)

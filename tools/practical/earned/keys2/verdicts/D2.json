@@ -1,0 +1,107 @@
+[
+ {
+  "name": "K004",
+  "verdict": "doubtful",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "The A chord sits on an A pedal after E7 with G#3 (m169), which gives A some hold, but G natural has already sounded at 508.5 (A7) and returns in the A7 chord at 514.5, with D chords over the pedal either side: A is heard as the dominant of D."
+ },
+ {
+  "name": "K008",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The chord Eb5-A5-C6 takes Eb from G minor, Eb has been in the bass since 174.5, and Bb4 follows at 180 over the D dominant; no B natural asserts the major except as a passing neighbour."
+ },
+ {
+  "name": "K012",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "Two full bars of E minor (E-G-B, G natural) are the minor subdominant borrowed from B minor, and the F#-A#-C# dominant that follows serves either mode, though D# returns at 21."
+ },
+ {
+  "name": "K016",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The F#-A-C-E chord with C natural, after the A minor chord at 80.5, is the half-diminished supertonic of E minor leading to the B dominant; the G# of m30-31 makes the major outcome but the moment itself borrows from the minor."
+ },
+ {
+  "name": "K020",
+  "verdict": "doubtful",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "Only the Gb of the diminished seventh A-C-Eb-Gb points to the minor, and that chord is normal over V in the major; G natural sounds just before (249) and again at 260 over the F chord."
+ },
+ {
+  "name": "K024",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "G-Bb-D-E over a G bass through two bars is the minor subdominant with added sixth of D minor, resolving to the A7 dominant; F# returns only at the D major arrival at 123."
+ },
+ {
+  "name": "K028",
+  "verdict": "doubtful",
+  "relation": "submediant key, reached after the moment",
+  "confidence": "medium",
+  "reason": "The Ab can be reheard as fifth of the C#/Db major chord struck at 632, but the line before it has G natural twice (623, 627.5) and fits F minor, so Db rests on that one later chord."
+ },
+ {
+  "name": "K032",
+  "verdict": "plausible",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "A major chords with C# alternate with D chords (A-D-A at the moment, F-A-D at 238, D-A-F at 242): the A chords sound as dominant of D minor throughout."
+ },
+ {
+  "name": "K036",
+  "verdict": "plausible",
+  "relation": "dominant key",
+  "confidence": "high",
+  "reason": "From 756 on there are only B naturals, with F#-G and D#-E inflections and G7 to C alternating repeatedly through m190-193; no Bb is heard after 754.667."
+ },
+ {
+  "name": "K040",
+  "verdict": "doubtful",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "Only the Gb of A-C-Eb-Gb suggests the minor, inside a diminished seventh over V that is usual in the major; G naturals lie before (453.5-454) and after (462.5)."
+ },
+ {
+  "name": "K044",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "low",
+  "reason": "The diminished seventh C-Gb-Eb-A is held for all eight quarters with Gb prominent on top (Gb5 at 110-112, Gb4 at 114) and no G natural returns, so the minor colouring can be heard, though it rests on one chord after clear Eb major."
+ },
+ {
+  "name": "K048",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "C## is held through the bar as leading note to D#, with D#4 at 84.5, B-D#-F# shapes and F#-A#-D# at 88.5: the scale of D# minor fits, although F# stays in the bass and no cadence confirms it."
+ },
+ {
+  "name": "K052",
+  "verdict": "doubtful",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The Ab-C third fits A-flat major, but E natural and the C7 chord just before fix F minor, and what follows is Db major with Gb (394.5), where Ab is only the dominant; A-flat major itself is never set up."
+ },
+ {
+  "name": "K056",
+  "verdict": "doubtful",
+  "relation": "key just left (dominant key)",
+  "confidence": "medium",
+  "reason": "C major was cadenced at m24-26, but Bb4 sounds at 78.5 before the D and twice at 80, and the line is harmonised in F at 83; C survives only as the dominant of F."
+ },
+ {
+  "name": "K060",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "low",
+  "reason": "B-D-G#-E# is the diminished seventh of F# minor with D natural, recurring four times against C#7; but D# (311, 319) and the A#-C#-F# resolution at 321 show the major, so it is a borrowing only."
+ }
+]

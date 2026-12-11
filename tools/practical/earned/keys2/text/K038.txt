@@ -1,0 +1,27 @@
+K038: quartets-beethoven-ludwig-van-op018-no6-1, measure 226, time 906 (quarter notes from the start)
+judging point: time 914 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: V2/iv
+key to judge: eb (E-flat minor)
+
+=== quartets-beethoven-ludwig-van-op018-no6-1 around 906
+--- expert (main)
+m224      898.00   bb: viio6 [Ad]
+m224      899.50   bb: i [Bbm]
+m225      900.00   bb: V [FM]
+m225      902.00   bb: V7 [FMm7]
+m226      904.00   bb: i [Bbm]
+m226      906.00   bb: V2/iv [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m224 898: C5 Eb5 A5
+  m224 899.5: Bb4 Db5 Bb5
+  m225 900: F4 A4 C5 F5
+  m225 901: Gb4 [A4 C5 F5]
+  m225 902: F4 [A4 C5 F5]
+  m225 903: F3 Eb4 A4 [F5]
+  m226 904: Bb3 Db4 Bb4 F5
+  m226 906: Ab3 D4 Bb4 F5   <== the moment
+  m226 907.5: Ab3 D4 Bb4 F5
+  m227 908: Gb3 Eb4 Bb4 Bb5
+  m227 911.5: Eb4 Bb4 Gb5
+  m228 912: Ab4 Db5 F5
+  m228 914: Gb4 C5 Eb5   (last onset heard by the judging point)

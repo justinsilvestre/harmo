@@ -1,0 +1,107 @@
+[
+ {
+  "name": "K001",
+  "verdict": "wrong",
+  "relation": "minor subdominant key, unrelated",
+  "confidence": "high",
+  "reason": "The piece closes with F7 (A natural, Eb) to Bb major (D natural) and bare Bbs; no Gb, Db or Ab ever sounds, and A natural contradicts E-flat minor."
+ },
+ {
+  "name": "K005",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "G#7 with B# resolves to a C# major chord with E# in the bass, held four quarters around the moment; it is a major tonic arrival, though B natural at 85 soon turns it into the dominant of F# minor."
+ },
+ {
+  "name": "K009",
+  "verdict": "plausible",
+  "relation": "dominant key; key tonicized by the chord",
+  "confidence": "high",
+  "reason": "C#-E-G-Bb over a repeated D in the bass is viio7 of D minor over its tonic, just after an A major chord at 55.5; D then becomes D7 (F#, C, Eb) leading to G minor."
+ },
+ {
+  "name": "K013",
+  "verdict": "doubtful",
+  "relation": "key tonicized by the chord (subdominant of f, relative of g just left)",
+  "confidence": "medium",
+  "reason": "The Bb chord (Bb F D, Eb suspended) could be a tonic, but Ab sounds at 136.5-137 just before and E natural, Db and Ab follow at once; no A natural or F7 supports Bb major, which rests on this one chord."
+ },
+ {
+  "name": "K017",
+  "verdict": "doubtful",
+  "relation": "parallel of the key reached after the moment (relative major of b, in minor)",
+  "confidence": "medium",
+  "reason": "The moment's F#-D leads through A-D-E to C# and an open D, a clear cadence on D, and D-F natural sounded at 210-212; but F# at the moment and at 216 is the major third, so D minor fits the tonic and not the third heard."
+ },
+ {
+  "name": "K021",
+  "verdict": "plausible",
+  "relation": "key tonicized by the chord (Neapolitan)",
+  "confidence": "high",
+  "reason": "C7 (Bb in the bass) resolves to the F major chord at the moment, and F major with Bb in the melody runs for all eight quarters to another F chord at 1396."
+ },
+ {
+  "name": "K025",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The chord D-Ab-B-F is viio7 of C with Ab borrowed from F minor, resolving to C7 and F; but the F chords on both sides have A natural, so only the borrowing supports minor."
+ },
+ {
+  "name": "K029",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "Over the D pedal the moment sounds E-G-Bb-C#, viio7 of D with Bb taken from D minor, every note in the D minor scale; the D chords on both sides have F#, so it is a borrowing from the minor."
+ },
+ {
+  "name": "K033",
+  "verdict": "plausible",
+  "relation": "subdominant key; key reached after the moment",
+  "confidence": "medium",
+  "reason": "The D chord with passing G at the moment takes C natural at 36 and resolves to a long G major chord at 37, so looking back it is the dominant of G; before it A major with G# had cadenced, so the G hearing starts only around here."
+ },
+ {
+  "name": "K037",
+  "verdict": "doubtful",
+  "relation": "subtonic key (dominant of the relative F)",
+  "confidence": "medium",
+  "reason": "A minor, G and the F chord at the moment, then F-B-D, all lie in the C major scale as vi-V-IV-V2, but no C chord sounds and the bass F falls to E under C#, heading to D minor and A."
+ },
+ {
+  "name": "K041",
+  "verdict": "plausible",
+  "relation": "same key",
+  "confidence": "medium",
+  "reason": "D major has just cadenced (A7 to D at 154 and the run down from D), and G#3 under D6 begins an E7 that runs to 165: heard in D it is the dominant of the dominant, though the music is turning to A."
+ },
+ {
+  "name": "K045",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "F-Ab-C at the moment is iv, followed by G major with B natural and a C chord; G minor and E-flat major just before give the C minor scale, and only the C major chord at 95 has E natural."
+ },
+ {
+  "name": "K049",
+  "verdict": "wrong",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The moment is an E major chord with G#, reached from B7 with a passing G# at 19.25 and followed by A major with C#; the only G naturals are chromatic notes in A#dim7 at 17 and the chord at 25, so E minor's third clashes with what sounds."
+ },
+ {
+  "name": "K053",
+  "verdict": "plausible",
+  "relation": "relative key; key just left",
+  "confidence": "low",
+  "reason": "Eb-Gb-C-Ab is Ab7, which goes to Db and then an Ab chord over Eb at 185.5, readable as V7/IV, IV, I64 in A-flat major, tonicized at 177-180; but Gb is outside the scale and the music turns to G7 and C major at once."
+ },
+ {
+  "name": "K057",
+  "verdict": "wrong",
+  "relation": "parallel key; key just left",
+  "confidence": "high",
+  "reason": "F natural sounds at the moment in the melody and in every D-F-A chord from 433 to 441, with C# and E around it: the minor variation has begun and no F# is heard after 429.5."
+ }
+]

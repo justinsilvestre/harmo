@@ -1,0 +1,29 @@
+K002: openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-6-er-besucht-den-klostergarten-und-den-kirchoff-uber-den-letztern-findet-sich-folgendes-gedicht, measure 10, time 38 (quarter notes from the start)
+judging point: time 46 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: i
+key to judge: bb (B-flat minor)
+
+=== openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-6-er-besucht-den-klostergarten-und-den-kirchoff-uber-den-letztern-findet-sich-folgendes-gedicht around 38
+--- expert (main)
+m9         33.00   Bb: viio43 [Add7]
+m10        37.00   Bb: i [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m8 30: Bb2 D3 F3 Bb3 [Bb3]
+  m8 31: Bb2 D3 F3 Bb3 [Bb3]
+  m8 32: Bb2 D3 F3 Bb3 F4
+  m8 32.75: F4 [Bb2 D3 F3 Bb3]
+  m9 33: Bb2 Eb3 Gb3 A3 Gb4
+  m9 34: Bb2 Eb3 Gb3 A3
+  m9 35: Bb2 Eb3 Gb3 A3
+  m9 36: Bb2 Eb3 Gb3 A3
+  m10 37: Bb2 Db3 F3 Bb3 C4
+  m10 38: Bb2 Db3 F3 Bb3   <== the moment
+  m10 39: Bb2 Db3 F3 Bb3
+  m10 40: Bb2 Db3 F3 Bb3 F4
+  m10 40.75: F4 [Bb2 Db3 F3 Bb3]
+  m11 41: Bb2 Eb3 Gb3 A3 Gb4
+  m11 42: Bb2 Eb3 Gb3 A3
+  m11 43: Bb2 Eb3 Gb3 A3
+  m11 44: Bb2 Eb3 Gb3 A3
+  m12 45: Bb2 Db3 F3 Bb3 C4
+  m12 46: Bb2 Db3 F3 Bb3   (last onset heard by the judging point)

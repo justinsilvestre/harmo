@@ -1,0 +1,30 @@
+V013: quartets-beethoven-ludwig-van-op131-7, measure 382, time 1529 (quarter notes from the start)
+judging point: time 1537 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C#: I
+key to judge: c# (C-sharp minor)
+
+=== quartets-beethoven-ludwig-van-op131-7 around 1529
+--- expert (main)
+m381     1524.00   C#: iv [F#m]
+m382     1528.00   C#: I [C#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m380 1521: C#4 [C#2]
+  m380 1521.5: E#4 [C#2]
+  m380 1522: G#4 C#6 [C#2]
+  m380 1523: C#3 [C#2]
+  m380 1523.5: G#3 B5 [C#2]
+  m381 1524: F#2 A3 A5
+  m381 1525: F#4 [F#2]
+  m381 1525.5: B4 G#5 [F#2]
+  m381 1526: C#5 A5 [F#2]
+  m381 1527: C#3 [F#2]
+  m381 1527.5: A3 F#5 [F#2]
+  m382 1528: C#2 C#3 G#3 C#5 G#5   <== the moment, at time 1529, while these notes sound
+  m382 1529.5: B#2 [C#3 G#3 C#5 G#5]
+  m382 1530: C#3 [C#3 G#3 C#5 G#5]
+  m382 1531.5: D#3 [C#3 G#3 C#5 G#5]
+  m383 1532: E#3 [C#3 G#3 C#5 G#5]
+  m383 1533.5: F#3 [C#3 G#3 C#5 G#5]
+  m383 1534: G#3 [C#3 G#3 C#5 G#5]
+  m383 1535.5: B#3 [C#3 G#3 C#5 G#5]
+  m384 1536: C#4 E#4 [C#3 G#3 C#5 G#5]   (last onset heard by the judging point)

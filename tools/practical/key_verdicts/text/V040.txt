@@ -1,0 +1,22 @@
+V040: early-choral-monteverdi-claudio-madrigals-book-4-07, measure 58, time 231 (quarter notes from the start)
+judging point: time 239 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: I
+key to judge: g (G minor)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-07 around 231
+--- expert (main)
+m57       224.00   d: V7 [AMm7]
+m58       228.00   d: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m57 224: A3 E4 G4 D5
+  m57 226: C#5 [A3 E4 G4]
+  m58 228: D3 D4 F#4 D5
+  m58 229: A3 [D3 F#4 D5]
+  m58 230: F#3 [D5]
+  m58 231: D3 [F#3 D5]   <== the moment
+  m59 232: B2 G3 D5
+  m59 233: G4 [B2 G3 D5]
+  m59 234: C3 A3 E4
+  m59 235: C4 C5 [C3 A3 E4]
+  m60 236: D3 A3 C4 F#4 A4
+  m60 238: Bb3 G4 Bb4 [D3 A3]   (last onset heard by the judging point)

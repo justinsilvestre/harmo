@@ -1,0 +1,50 @@
+K003: openscore-liedercorpus-coleridge-taylor-samuel-oh-the-summer, measure 53, time 79 (quarter notes from the start)
+judging point: time 87 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: i
+key to judge: Ab (A-flat major)
+
+=== openscore-liedercorpus-coleridge-taylor-samuel-oh-the-summer around 79
+--- expert (main)
+m48        71.50   Ab: V7 [EbMm7]
+m49        72.00   Ab: I [AbM]
+m51        75.00   f: i [Fm]
+m52        76.50   f: viio65 [Edd7]
+m52        77.50   f: V7 [CMm7]
+m53        78.00   f: i [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m48 71: Ab3 [Ab2 Cb4 D4 F4]
+  m48 71.5: Eb3 Bb3 Db4 Eb4 [Ab2]
+  m49 72: Ab2 C4 Ab4
+  m49 72.5: Ab3 [Ab2 C4 Ab4]
+  m49 73: Eb3 Eb4 [Ab2 Ab4]
+  m50 73.5: Ab2 C4 Ab4 [Ab4]
+  m50 74: Ab3 [Ab2 C4 Ab4]
+  m50 74.5: Eb3 Eb4 [Ab2 Ab4]
+  m51 75: F2 C4 F4 Ab4
+  m51 75.5: F3 [F2 C4 F4 Ab4]
+  m51 76: C3 F4 Ab4 C5 [F2]
+  m52 76.5: F2 Db4 E4 Bb4
+  m52 77: G3 [F2 Db4 E4 Bb4]
+  m52 77.25: C4 Ab4 [F2 G3 E4]
+  m52 77.5: C3 Bb3 G4 [F2 E4]
+  m53 78: F2 C4 F4 Ab4
+  m53 78.5: F3 [F2 C4 F4 Ab4]
+  m53 79: C3 F4 Ab4 C5 [F2]   <== the moment
+  m54 79.5: F2 Db4 E4 Bb4
+  m54 80: G3 [F2 Db4 E4 Bb4]
+  m54 80.25: C4 Ab4 [F2 G3 E4]
+  m54 80.5: C3 Bb3 G4 [F2 E4]
+  m55 81: F2 C4 F4 Ab4
+  m55 81.5: F3 [F2 C4 F4 Ab4]
+  m55 82: C3 Ab3 C4 F4 [F2]
+  m56 82.5: Bb1 C4 F4 Ab4
+  m56 83: F3 [Bb1 C4 F4 Ab4]
+  m56 83.25: Bb4 [Bb1 F3 C4 F4]
+  m56 83.5: Bb2 D4 F4 Ab4 C5 [Bb1]
+  m57 84: Eb2 Eb4 G4 Eb5
+  m57 84.5: Eb3 [Eb2 Eb4 G4 Eb5]
+  m57 85: Bb2 Bb4 [Eb2 Eb4 Eb5]
+  m58 85.5: Eb2 Eb4 G4 Eb5
+  m58 86: Eb3 [Eb2 Eb4 G4 Eb5]
+  m58 86.5: Bb2 Bb4 [Eb2 Eb4 Eb5]
+  m59 87: Eb3 Gb4 Bb4 Eb5   (last onset heard by the judging point)

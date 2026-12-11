@@ -1,0 +1,36 @@
+K023: piano-sonatas-beethoven-ludwig-van-op002-no3-1, measure 219, time 875 (quarter notes from the start)
+judging point: time 883 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: bVI
+key to judge: c (C minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no3-1 around 875
+--- expert (main)
+m218      868.00   C: bVI [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m218 868: Ab1 C2 Eb2 Ab2 C5 Eb5 Ab5 C6
+  m218 870.5: C6 [Ab1 C2 Eb2 Ab2]
+  m218 871: Eb6 [Ab1 C2 Eb2 Ab2]
+  m218 871.5: C6 [Ab1 C2 Eb2 Ab2]
+  m219 872: Ab5 [Ab1 C2 Eb2 Ab2]
+  m219 872.5: C6 [Ab1 C2 Eb2 Ab2]
+  m219 873: Eb5 [Ab1 C2 Eb2 Ab2]
+  m219 873.5: Ab5 [Ab1 C2 Eb2 Ab2]
+  m219 874: C5 [Ab1 C2 Eb2 Ab2]
+  m219 874.5: Eb5 [Ab1 C2 Eb2 Ab2]
+  m219 875: Ab4 [Ab1 C2 Eb2 Ab2]   <== the moment
+  m219 875.5: C5 [Ab1 C2 Eb2 Ab2]
+  m220 876: Eb4 [Ab1 C2 Eb2 Ab2]
+  m220 876.5: Ab4 [Ab1 C2 Eb2 Ab2]
+  m220 877: C4 [Ab1 C2 Eb2 Ab2]
+  m220 877.5: Eb4 [Ab1 C2 Eb2 Ab2]
+  m220 878: Ab3 [Ab1 C2 Eb2 Ab2]
+  m220 878.5: C4 [Ab1 C2 Eb2 Ab2]
+  m220 879: Eb3 [Ab1 C2 Eb2 Ab2]
+  m220 879.5: Ab3 [Ab1 C2 Eb2 Ab2]
+  m221 880: C3 [Ab1 C2 Eb2 Ab2]
+  m221 880.5: Eb3 [Ab1 C2 Eb2 Ab2]
+  m221 881: Ab2
+  m221 881.5: C3
+  m221 882: Eb2
+  m221 882.5: Ab2
+  m221 883: C2   (last onset heard by the judging point)

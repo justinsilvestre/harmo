@@ -1,0 +1,32 @@
+K059: openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post, measure 72, time 213 (quarter notes from the start)
+judging point: time 221 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: i
+key to judge: eb (E-flat minor)
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post around 213
+--- expert (main)
+m69       205.50   Eb: I64 [EbM]
+m72       213.00   Eb: i [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m69 205: Eb3 G3 Bb3 Eb4 G4 [Eb5]
+  m69 205.5: Bb3 [Eb5]
+  m69 206.25: Bb3 [Eb5]
+  m69 206.5: Bb3 [Eb5]
+  m70 207: Eb3 G3 Bb3 Eb4 G4 [Eb5]
+  m70 207.75: Eb3 G3 Bb3 Eb4 G4 [Eb5]
+  m70 208: Eb3 G3 Bb3 Eb4 G4
+  m70 208.5: Bb3
+  m70 209.25: Bb3
+  m70 209.5: Bb3
+  m72 213: Eb3 Bb3 Eb4 Gb4   <== the moment
+  m72 214: Eb3 Bb3 Eb4 Gb4
+  m72 214.5: Eb3 Bb3 Eb4 Gb4
+  m72 215.5: Eb3 Bb3 Eb4 Gb4
+  m73 216: Eb3 Bb3 Eb4 Gb4
+  m73 217: Eb3 Bb3 Eb4 Gb4 [Gb4]
+  m73 217.5: Eb3 Bb3 Eb4 Gb4 [Gb4]
+  m73 218.5: Eb3 Bb3 Eb4 Gb4
+  m74 219: Eb3 Bb3 Eb4 Gb4
+  m74 220: Eb3 Bb3 Eb4 Gb4
+  m74 220.5: Eb3 Bb3 Eb4 Gb4
+  m74 221: Ab4 [Eb3 Bb3 Eb4 Gb4]   (last onset heard by the judging point)

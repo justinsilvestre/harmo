@@ -1,0 +1,61 @@
+V009: variations-and-grounds-mozart-wolfgang-amadeus-k455, measure 166, time 663 (quarter notes from the start)
+judging point: time 671 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V | G: V
+key to judge: g (G minor)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k455 around 663
+--- expert (main)
+m165      656.00   G: vi [Em]
+m165      658.00   G: ii7 [Amm7]
+m166      660.00   G: V [DM]
+--- expert (B)
+m165      656.00   G: vi [Em]
+m165      658.00   G: ii7 [Amm7]
+m166      660.00   G: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m164 655.75: E4 [F#2 F#3]
+  m164 655.875: F#4 [F#2 F#3]
+  m165 656: E2 E3 E4
+  m165 656.5: E6 [E2 E3]
+  m165 657.5: D6
+  m165 657.75: C#6
+  m165 658: A3 E4 G4 B5
+  m165 658.25: A5 [A3 E4 G4]
+  m165 658.5: G#5 [A3 E4 G4]
+  m165 658.75: A5 [A3 E4 G4]
+  m165 659: Bb5 [A3 E4 G4]
+  m165 659.25: B5 [A3 E4 G4]
+  m165 659.5: C6 [A3 E4 G4]
+  m165 659.75: C#6 [A3 E4 G4]
+  m166 660: D4 E4 G4 C#6
+  m166 661.5: E6 [D4 E4 G4]
+  m166 661.875: D6 [D4 E4 G4]
+  m166 662: F#4 D5 [D4]
+  m166 662.5: D4
+  m166 663: D3 F#3 [D4]   <== the moment
+  m166 663.5: D4
+  m167 664: E3 G3 [D4]
+  m167 664.25: C4 [E3 G3]
+  m167 664.5: E4 [E3 G3]
+  m167 664.75: G4 [E3 G3]
+  m167 665: C5 [E3 G3]
+  m167 665.25: E5 [E3 G3]
+  m167 665.5: G5 [E3 G3]
+  m167 665.75: C6 [E3 G3]
+  m167 666: F#3 A3 E6
+  m167 666.5: D6 [F#3 A3]
+  m167 667: D4 [F#3 D6]
+  m167 667.5: C6 [F#3 D4]
+  m168 668: G3 [C6]
+  m168 668.25: B5 [G3]
+  m168 668.5: D6
+  m168 668.75: F#5
+  m168 669: B3 A5
+  m168 669.25: G5 [B3]
+  m168 669.5: B5
+  m168 669.75: D#5
+  m168 670: C4 F#5
+  m168 670.25: E5 [C4]
+  m168 670.5: G5
+  m168 670.75: B4
+  m168 671: D5   (last onset heard by the judging point)

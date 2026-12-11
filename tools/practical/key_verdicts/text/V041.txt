@@ -1,0 +1,57 @@
+V041: piano-sonatas-beethoven-ludwig-van-op031-no2-1, measure 118, time 469.667 (quarter notes from the start)
+judging point: time 477.667 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+key to judge: G (G major)
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no2-1 around 469.667
+--- expert (main)
+m117      464.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m116 461.667: C#4 E4
+  m116 462: G3 A5
+  m116 462.333: C#4 E4 [A5]
+  m116 462.667: G3 [A5]
+  m116 463: C#4 E4
+  m116 463.333: G3
+  m116 463.667: C#4 E4
+  m117 464: D2 G3
+  m117 464.333: D4 F4 [D2]
+  m117 464.667: G3 [D2]
+  m117 465: D4 F4 [D2]
+  m117 465.333: G3 [D2]
+  m117 465.667: D4 F4 [D2]
+  m117 466: F2 G3
+  m117 466.333: D4 F4 [F2]
+  m117 466.667: G3 [F2]
+  m117 467: A2 D4 F4
+  m117 467.333: G3 [A2]
+  m117 467.667: D4 F4 [A2]
+  m118 468: D3 G3
+  m118 468.333: D4 F4 [D3]
+  m118 468.667: G3 [D3]
+  m118 469: D4 F4
+  m118 469.333: G3   <== the moment, at time 469.667, while these notes sound
+  m118 469.667: D4 F4
+  m118 470: G3 A5
+  m118 470.333: D4 F4 [A5]
+  m118 470.667: G3 [A5]
+  m118 471: D4 F4
+  m118 471.333: G3
+  m118 471.667: D4 F4
+  m119 472: B2
+  m119 472.333: D4
+  m119 472.667: B3
+  m119 473: D4
+  m119 473.333: B3
+  m119 473.667: D4
+  m119 474: B3 G#4 G#5
+  m119 474.333: D4 [G#4 G#5]
+  m119 474.667: B3 [G#4 G#5]
+  m119 475: D4
+  m119 475.333: B3
+  m119 475.667: D4
+  m120 476: Bb2
+  m120 476.333: D4
+  m120 476.667: Bb3
+  m120 477: D4
+  m120 477.333: Bb3   (last onset heard by the judging point)

@@ -1,0 +1,49 @@
+V018: piano-sonatas-beethoven-ludwig-van-op111-1, measure 50, time 197.125 (quarter notes from the start)
+judging point: time 205.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V
+key to judge: ab (A-flat minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 197.125
+--- expert (main)
+m49       192.13   Ab: viio7/V [Ddd7]
+m50       196.13   Ab: V [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m48 189.375: Ab3 [F6]
+  m48 189.625: Db3 F3 [F6]
+  m48 189.875: Ab3 [F6]
+  m48 190.125: Db2 Db3 F3
+  m48 190.375: Ab3 [Db2]
+  m48 190.625: Db3 F3 [Db2]
+  m48 190.875: Ab3 [Db2]
+  m48 191.125: Db3 F3 [Db2]
+  m48 191.375: Ab3 [Db2]
+  m48 191.625: Db3 F3 [Db2]
+  m48 191.875: Ab3 [Db2]
+  m49 192.125: D2 D3 F3 Ab3
+  m49 192.375: Cb4 [D2]
+  m49 192.625: D3 F3 Ab3 [D2]
+  m49 192.875: Cb4 [D2]
+  m49 193.125: D3 F3 Ab3 [D2]
+  m49 193.375: Cb4 [D2]
+  m49 193.625: D3 F3 Ab3 [D2]
+  m49 193.875: Cb4 [D2]
+  m49 194.125: D3 F3 Ab3 Cb7
+  m49 194.375: Cb4 [Cb7]
+  m49 194.625: D3 F3 Ab3 [Cb7]
+  m49 194.875: Cb4 [Cb7]
+  m49 195.125: D3 F3 Ab3 [Cb7]
+  m49 195.375: Cb4 [Cb7]
+  m49 195.625: D3 F3 Ab3 [Cb7]
+  m49 195.875: Cb4 [Cb7]
+  m50 196.125: Eb2 Eb3
+  m50 197.125: Eb6   <== the moment
+  m50 199.125: C6
+  m50 199.875: Eb3 C4 Eb4 Ab5
+  m51 200.125: Eb3 Bb3 Db4 Ab5
+  m51 201.125: G5 [Eb3 Bb3 Db4]
+  m51 201.875: Eb3 Ab3 C4 F5
+  m51 202.125: Eb3 Ab3 C4 F5
+  m51 203.125: Eb3 G3 Bb3 Eb5
+  m51 203.875: Eb3 G3 Bb3 Db5 G5 Db6
+  m52 204.125: Eb3 G3 Bb3 Db5 G5 Db6
+  m52 205.125: Eb3 Ab3 C4 C5 Ab5 C6   (last onset heard by the judging point)

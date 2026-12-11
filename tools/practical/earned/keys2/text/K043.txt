@@ -1,0 +1,34 @@
+K043: piano-sonatas-mozart-wolfgang-amadeus-k282-2, measure 72, time 214 (quarter notes from the start)
+judging point: time 222 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I | Eb: I
+key to judge: Ab (A-flat major)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k282-2 around 214
+--- expert (main)
+m70       208.00   Eb: I6 [EbM]
+m70       209.00   Eb: ii65 [Fmm7]
+m70       210.00   Eb: V65/V [FMm7]
+m71       211.00   Eb: I64 [EbM]
+m71       213.00   Eb: V7 [BbMm7]
+m72       214.00   Eb: I [EbM]
+--- expert (DT)
+m70       208.00   Eb: ii65 [Fmm7]
+m70       210.00   Eb: V65/V [FMm7]
+m71       211.00   Eb: I64 [EbM]
+m71       213.00   Eb: V7 [BbMm7]
+m72       214.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m69 207: G3 Eb4 Bb5
+  m69 207.5: Ab5 [G3 Eb4]
+  m69 207.75: G5 [G3 Eb4]
+  m70 208: F5
+  m70 209: Ab3 Eb4 F5
+  m70 210: A3 Eb4 F5
+  m71 211: Bb3 Eb4 G5
+  m71 211.125: F4 Ab5 [Bb3]
+  m71 211.25: G4 Bb5 [Bb3]
+  m71 213: Bb3 F4 Ab5
+  m71 213.5: Eb4 G5 [Bb3]
+  m71 213.75: D4 F5 [Bb3]
+  m72 214: Eb4 Eb5   <== the moment
+  m72 215: Eb3   (last onset heard by the judging point)

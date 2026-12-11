@@ -37,7 +37,7 @@ const LAYERS: &[&str] = &["whole", "key", "chord"];
 /// What a poor reading, key or chord offered (against a tendency or unexplained) costs, in acceptable ones offered
 /// (right, written differently or defensible), for each way of judging them: a change may raise the poor ones per
 /// moment where it adds at least this many acceptable ones for each. Each is measured from a blind sample of what is
-/// offered after the first on `tune` (`tools/practical/earned/`: whole readings, `keys/`, `chords/`), counting one
+/// offered after the first on `tune` (`tools/practical/earned/`: whole readings, `keys2/`, `chords/`), counting one
 /// judged plausible as +1, wrong as -1 and less usual or doubtful as 0, as the number of acceptable ones whose worth
 /// makes up for one poor one, and is the upper end of its 95% interval rounded up to a tenth, and no less than zero
 /// (docs/measures.md, "Keeping a change"). Keys and chords judged alone, in figures 2 and 2b, take the weight of the
@@ -52,9 +52,9 @@ pub fn poor_weight(layer: Layer) -> f64 {
 
 /// Whole readings: 0.22 (95% interval -0.38 to 0.83).
 const WHOLE_WEIGHT: f64 = 0.9;
-/// Keys: -0.57 (-1.37 to -0.15). The poor keys offered were judged plausible more often than wrong, as often as the
-/// acceptable ones, so a poor key costs nothing; a fall in acceptable keys still fails.
-const KEY_WEIGHT: f64 = 0.0;
+/// Keys: -0.38 (-0.99 to 0.11), measured under verdict scheme 4. The poor keys offered are still judged plausible
+/// more often than wrong, but less than half as often as the acceptable ones.
+const KEY_WEIGHT: f64 = 0.2;
 /// Chords: -0.05 (-0.85 to 0.73).
 const CHORD_WEIGHT: f64 = 0.8;
 

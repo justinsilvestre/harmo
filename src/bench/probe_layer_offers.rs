@@ -7,6 +7,7 @@ use super::frames::frame_slices;
 use super::layer_judged::{LayerKey, layer_key_verdicts, layer_readings};
 use super::layer_offers::ChordName;
 use super::offer_pool::OfferPool;
+use super::practical_key::{Judged, KeyVerdict};
 use super::practical_tally::{OfferedVerdict, PieceExperts};
 use super::runner::{BenchPiece, EvalConfig, offered_from, slice_values_by_frame, top_frames};
 use crate::compare_runs::position::place_at;
@@ -39,6 +40,12 @@ pub struct SliceOffers {
 pub struct Offered {
     pub name: String,
     pub verdict: &'static str,
+    /// For a key, the relation to an expert's key that the verdict rests on, as `KeyVerdict` names it, and how the
+    /// key is judged (`Judged`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub relation: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub judged: Option<String>,
 }
 
 pub fn probe(pieces: &[BenchPiece], rules: &RuleSet, config: &EvalConfig) -> Vec<SliceOffers> {
@@ -62,6 +69,15 @@ fn piece_offers(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec
     let experts = PieceExperts::new(piece, config);
     let (key_verdicts, chord_verdicts) =
         (layer_key_verdicts(&experts, &layer_keys), experts.offered_verdicts(&chords));
+    let ranks = keys.iter().map(Vec::len).max().unwrap_or(0);
+    let relations: Vec<Vec<Option<KeyVerdict>>> = (0..ranks)
+        .map(|rank| {
+            let judged =
+                |frame: usize| layer_keys[frame].get(rank).map_or(Judged::Alone, |(_, judged)| *judged);
+            experts
+                .key_relations_of(&keys.iter().map(|at| at.get(rank).copied()).collect::<Vec<_>>(), &judged)
+        })
+        .collect();
     let named = |readings: &[Label],
                  verdicts: &[OfferedVerdict],
                  name: &dyn Fn(&Label, &OfferedVerdict) -> Offered| {
@@ -89,13 +105,22 @@ fn piece_offers(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec
                 .map(|l| text(&l))
                 .collect(),
             first: by_frame[frame].2.as_ref().map(text).unwrap_or_default(),
-            keys: named(&keys[frame], &key_verdicts[frame], &|l, v| Offered {
-                name: l.key.name(),
-                verdict: v.key.name(),
-            }),
+            keys: layer_keys[frame]
+                .iter()
+                .zip(&key_verdicts[frame])
+                .enumerate()
+                .map(|(rank, ((l, judged), v))| Offered {
+                    name: l.key.name(),
+                    verdict: v.key.name(),
+                    relation: relations[rank][frame].map(|r| format!("{r:?}")),
+                    judged: Some(format!("{judged:?}")),
+                })
+                .collect(),
             chords: named(&chords[frame], &chord_verdicts[frame], &|l, v| Offered {
                 name: ChordName::of(l).name(),
                 verdict: v.chord.name(),
+                relation: None,
+                judged: None,
             }),
         });
     }

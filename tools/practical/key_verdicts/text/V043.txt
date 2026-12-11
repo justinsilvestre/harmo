@@ -1,0 +1,75 @@
+V043: piano-sonatas-beethoven-ludwig-van-op090-1, measure 126, time 377.75 (quarter notes from the start)
+judging point: time 385.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V43
+key to judge: a (A minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op090-1 around 377.75
+--- expert (main)
+m124      370.00   a: V65/V [BMm7]
+m125      373.00   a: i64 [Am]
+m126      376.00   e: V43 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m124 370: D#3 A5
+  m124 370.25: B4 [D#3]
+  m124 370.5: A5 [D#3]
+  m124 370.75: B5 [D#3]
+  m124 371: B3 A5
+  m124 371.25: B4 [B3]
+  m124 371.5: A5 [B3]
+  m124 371.75: B5 [B3]
+  m124 372: D#3 A5 [B3]
+  m124 372.25: B4 [D#3 B3]
+  m124 372.5: A5 [D#3 B3]
+  m124 372.75: B5 [D#3 B3]
+  m125 373: E3 A5
+  m125 373.25: B4 [E3]
+  m125 373.5: A5 [E3]
+  m125 373.75: B5 [E3]
+  m125 374: C4 A5
+  m125 374.25: B4 [C4]
+  m125 374.5: A5 [C4]
+  m125 374.75: B5 [C4]
+  m125 375: E3 A5 [C4]
+  m125 375.25: B4 [E3 C4]
+  m125 375.5: A5 [E3 C4]
+  m125 375.75: B5 [E3 C4]
+  m126 376: F#3 A5
+  m126 376.25: B4 [F#3]
+  m126 376.5: A5 [F#3]
+  m126 376.75: B5 [F#3]
+  m126 377: D#4 A5
+  m126 377.25: B4 [D#4]
+  m126 377.5: A5 [D#4]
+  m126 377.75: B5 [D#4]   <== the moment
+  m126 378: F#3 A5 [D#4]
+  m126 378.25: B4 [F#3 D#4]
+  m126 378.5: A5 [F#3 D#4]
+  m126 378.75: B5 [F#3 D#4]
+  m127 379: G3 G5
+  m127 379.25: B4 [G3]
+  m127 379.5: G5 [G3]
+  m127 379.75: B5 [G3]
+  m127 380: E4 G5
+  m127 380.25: B4 [E4]
+  m127 380.5: G5 [E4]
+  m127 380.75: B5 [E4]
+  m127 381: G3 B5 [E4]
+  m127 381.25: E5 [G3 E4]
+  m127 381.5: B5 [G3 E4]
+  m127 381.75: E6 [G3 E4]
+  m128 382: A3 C6
+  m128 382.25: E5 [A3]
+  m128 382.5: C6 [A3]
+  m128 382.75: E6 [A3]
+  m128 383: F#4 C6
+  m128 383.25: E5 [F#4]
+  m128 383.5: C6 [F#4]
+  m128 383.75: E6 [F#4]
+  m128 384: A3 C6 [F#4]
+  m128 384.25: E5 [A3 F#4]
+  m128 384.5: C6 [A3 F#4]
+  m128 384.75: E6 [A3 F#4]
+  m129 385: A#3 C#6
+  m129 385.25: G5 [A#3]
+  m129 385.5: C#6 [A#3]
+  m129 385.75: E6 [A#3]   (last onset heard by the judging point)

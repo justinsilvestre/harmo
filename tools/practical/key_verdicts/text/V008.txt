@@ -1,0 +1,47 @@
+V008: quartets-beethoven-ludwig-van-op018-no3-4, measure 189, time 565.5 (quarter notes from the start)
+judging point: time 573.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V65
+key to judge: G (G major)
+
+=== quartets-beethoven-ludwig-van-op018-no3-4 around 565.5
+--- expert (main)
+m186      557.50   a: i64 [Am]
+m187      559.00   a: V65 [EMm7]
+m187      560.50   a: V7 [EMm7]
+m188      562.00   a: i [Am]
+m188      563.50   a: i64 [Am]
+m189      565.00   a: V65 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m186 557.5: E2 A4 [E3]
+  m186 558: B4 [E2 E3]
+  m186 558.5: A2 C5 [E3]
+  m187 559: G#2 D5 [E3]
+  m187 559.5: C5 [G#2 E3]
+  m187 560: E2 B4 [E3]
+  m187 560.5: E2 B4 [E3]
+  m187 561: C5 [E2 E3]
+  m187 561.5: G#2 D5 [E3]
+  m188 562: A2 C5 [E3]
+  m188 562.5: B4 [A2 E3]
+  m188 563: E2 A4 [E3]
+  m188 563.5: E2 C5 A5 [E3]
+  m188 564: B4 B5 [E2 E3]
+  m188 564.5: A2 A4 C6 [E3]
+  m189 565: G#2 E4 D6 [E3]
+  m189 565.5: C6 [G#2 E3 E4]   <== the moment
+  m189 566: E2 B5 [E3]
+  m189 566.5: E2 D5 B5 [E3]
+  m189 567: C5 C6 [E2 E3]
+  m189 567.5: G#2 B4 D6 [E3]
+  m190 568: A2 E4 C6 [E3]
+  m190 568.5: B5 [A2 E3 E4]
+  m190 569: A5
+  m190 569.5: C5
+  m190 570: B4
+  m190 570.5: A4
+  m191 571: C#4 A4
+  m191 571.5: B3 G4
+  m191 572: A3 F#4
+  m191 572.5: D2 F#3 D4 C5
+  m191 573: E2 G3 D4 B4
+  m191 573.5: F#2 A3 D4 A4   (last onset heard by the judging point)

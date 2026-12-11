@@ -1,0 +1,32 @@
+V032: early-choral-monteverdi-claudio-madrigals-book-3-20, measure 36, time 143.5 (quarter notes from the start)
+judging point: time 151.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: vi6
+key to judge: g (G minor)
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-20 around 143.5
+--- expert (main)
+m35       136.00   C: V6 [GM]
+m35       137.00   C: I [CM]
+m35       139.00   C: v6 [Gm]
+m36       140.00   Bb: V6 [FM]
+m36       142.00   Bb: I [BbM]
+m36       143.00   Bb: vi6 [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m35 136: B2 A3 D4
+  m35 137: C3 G3 E4
+  m35 138: F#3 [C3 E4]
+  m35 139: Bb2 G3 D4
+  m36 140: A2 A3 C4
+  m36 141.5: G3 [A2 C4]
+  m36 142: Bb2 F3 Bb3 D5
+  m36 143: E3 G3 [Bb2 D5]
+  m36 143.5: D3 [Bb2 G3 D5]   <== the moment
+  m37 144: A2 G3 A3 C#5
+  m37 145: F#3 D5 [A2 A3]
+  m37 145.5: E3 [A2 A3 D5]
+  m37 146: F#3 [A2 A3 D5]
+  m37 147: C5 [A2 F#3 A3]
+  m38 148: G2 D3 G3 B4
+  m38 149: C5 [G2 D3 G3]
+  m38 150: G4 [G2 D3 C5]
+  m38 151: Bb4 [G2 D3 G4]   (last onset heard by the judging point)

@@ -1,0 +1,39 @@
+K019: variations-and-grounds-purcell-henry-sonata-z807, measure 22, time 63.5 (quarter notes from the start)
+judging point: time 71.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: vii7
+key to judge: Eb (E-flat major)
+
+=== variations-and-grounds-purcell-henry-sonata-z807 around 63.5
+--- expert (main)
+m19        55.50   g: V2 [DMm7]
+m19        56.00   g: i6 [Gm]
+m20        57.00   g: v2 [Dmm7]
+m20        58.00   g: v [Dm]
+m21        60.00   g: VI6 [EbM]
+m22        63.00   g: vii7 [Fmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 55.5: C3 F#4 [D5]
+  m19 56: Bb2 G4
+  m20 57: C3 A4
+  m20 58: D3 D5 [A4]
+  m20 58.75: E5 [D3 A4]
+  m20 59: D4 F5 [D3]
+  m21 60: G3 F5
+  m21 60.5: Eb5 [G3]
+  m21 61: G4 Eb5 [G3]
+  m21 61.75: A4 [G3 Eb5]
+  m21 62: Bb4 [G3 Eb5]
+  m21 62.5: Eb5 [G3 Bb4]
+  m22 63: F3 Bb4 Eb5
+  m22 63.5: Ab4 [F3 Eb5]   <== the moment
+  m22 64: Ab4 D5 [F3]
+  m22 65.5: Ab4 D5 [F3]
+  m23 66: Eb3 Ab4 D5
+  m23 66.5: C5 [Eb3 Ab4]
+  m23 67: G4 C5 [Eb3]
+  m23 68.5: G4 C5 [Eb3]
+  m24 69: D3 F4 C5
+  m24 70: Bb4 [D3 F4]
+  m24 70.5: C3 Eb4 [Bb4]
+  m24 71: Bb2 D4 [Bb4]
+  m24 71.5: Bb4 [Bb2 D4]   (last onset heard by the judging point)

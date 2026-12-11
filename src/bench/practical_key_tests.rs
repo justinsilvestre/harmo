@@ -176,10 +176,33 @@ fn a_key_alone_with_a_reading_that_the_expert_takes_after_the_moment_is_a_change
 }
 
 #[test]
-fn the_parallel_minor_of_the_experts_major_key_alone_is_parallel() {
+fn the_parallel_minor_alone_where_the_experts_chord_borrows_from_it_is_parallel() {
+    let verdict = judge(&[(minor_in("C", "F"), 8)], &[(minor_in("c", "F"), 8)], (0, Judged::Alone));
+    assert_eq!(verdict, KeyVerdict::Parallel);
+}
+
+#[test]
+fn the_parallel_minor_alone_where_the_experts_chord_borrows_nothing_is_unexplained() {
     let verdict =
         judge(&[(chord_in("C", None, "G"), 8)], &[(chord_in("c", None, "G"), 8)], (0, Judged::Alone));
-    assert_eq!(verdict, KeyVerdict::Parallel);
+    assert_eq!(verdict, KeyVerdict::Unexplained);
+}
+
+#[test]
+fn a_key_alone_that_the_reading_tonicizes_is_unexplained_where_a_cadence_confirms_it() {
+    let expert = [(chord_in("G", None, "D"), 2), (chord_in("G", None, "G"), 6)];
+    let reading = [(chord_in("C", Some("G"), "D"), 2), (chord_in("C", None, "G"), 6)];
+    assert_eq!(judge(&expert, &reading, (4, Judged::Alone)), KeyVerdict::Unexplained);
+    assert_eq!(judge(&expert, &reading, (4, Judged::Whole)), KeyVerdict::Tonicization);
+}
+
+#[test]
+fn a_tonic_reached_from_an_inverted_dominant_confirms_no_key() {
+    let d = tpc_from_name("D").unwrap();
+    let inverted = Label::new(key("G"), None, Chord::new(d, Quality::Major), tpc_from_name("F#").unwrap());
+    let expert = [(inverted, 2), (chord_in("G", None, "G"), 6)];
+    let reading = [(chord_in("C", Some("G"), "D"), 2), (chord_in("C", None, "G"), 6)];
+    assert_eq!(judge(&expert, &reading, (4, Judged::Alone)), KeyVerdict::Tonicization);
 }
 
 #[test]

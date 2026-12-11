@@ -1,0 +1,31 @@
+V044: quartets-haydn-franz-joseph-op20-no3-2, measure 9, time 25 (quarter notes from the start)
+judging point: time 33 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: v
+key to judge: d (D minor)
+
+=== quartets-haydn-franz-joseph-op20-no3-2 around 25
+--- expert (main)
+m6         17.00   g: iio [Ad]
+m6         18.00   g: i6 [Gm]
+m7         19.00   g: iv [Cm]
+m7         21.00   g: VII [FM]
+m8         22.00   g: III [BbM]
+m8         23.00   g: v64 [Dm]
+m8         24.00   g: viio7/ii [G#dd7]
+m9         25.00   g: v [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m6 17: A3 C4 A4
+  m6 18: Bb3 D4 G4
+  m7 19: C4 Eb4 G4
+  m7 20: G4 [C4 Eb4]
+  m7 21: F3 C4 A4 [Eb4]
+  m8 22: Bb3 D4 Bb4
+  m8 23: A3 F4 D5 [D4]
+  m8 24: G#3 B3 F4 D5
+  m9 25: A3 D5 F5   <== the moment
+  m9 27: G4 C#5 E5 [A3]
+  m10 28: D3 F4 D5
+  m10 30: D4
+  m11 31: Bb3 D4 D5
+  m11 32: C4 Eb4 A4 C5
+  m11 33: D4 F4 Bb4   (last onset heard by the judging point)

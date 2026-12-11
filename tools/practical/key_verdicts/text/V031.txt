@@ -1,0 +1,42 @@
+V031: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05, measure 35, time 136 (quarter notes from the start)
+judging point: time 144 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: I
+key to judge: A (A major)
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05 around 136
+--- expert (main)
+m33       128.00   d: viio43/v [G#dd7]
+m34       132.00   d: viio7 [C#dd7]
+m34       133.00   d: viio43/v [G#dd7]
+m34       134.00   d: V7 [AMm7]
+m35       136.00   d: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 128: A2 D3 G#3 B3 D4 F4 G#4 B4 D5
+  m33 129.125: C#5
+  m33 129.25: B4
+  m33 129.375: A4
+  m33 129.5: G#4
+  m33 129.625: F#4
+  m33 129.75: E4
+  m33 129.875: F#4
+  m33 130: G#4
+  m33 130.125: A4
+  m33 130.25: B4
+  m33 130.375: C#5
+  m33 130.5: D5
+  m33 130.625: E5
+  m33 130.75: F5
+  m33 130.875: E5
+  m33 131: D5
+  m33 131.125: C#5
+  m33 131.25: B4
+  m33 131.375: A4
+  m33 131.5: G#4
+  m33 131.625: F#4
+  m33 131.75: E4
+  m33 131.875: D4
+  m34 132: C#4 E4 G4 Bb4 C#5 E5 G5 Bb5
+  m34 133: D4 F4 G#4 B4 D5 F5 G#5 B5
+  m34 134: A2 E3 A3 E4 A4 D5
+  m34 135: G3 C#5 [A2 A3 E4 A4]
+  m35 136: D3 F#3 A3 F#4 A4 D5   <== the moment

@@ -1,0 +1,44 @@
+K055: quartets-beethoven-ludwig-van-op018-no2-1, measure 135, time 269 (quarter notes from the start)
+judging point: time 277 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: viio65/V
+key to judge: C (C major)
+
+=== quartets-beethoven-ludwig-van-op018-no2-1 around 269
+--- expert (main)
+m132      262.00   g: viio65/V [C#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m132 262: E4 G4 C#5 Bb5
+  m132 263.5: E4 G4 C#5 Bb5
+  m132 263.75: Bb4 G5 [E4 C#5]
+  m133 264: E4 A4 C#5 A5
+  m133 264.25: Bb4 G5 [E4 C#5]
+  m133 264.5: E4 G4 C#5 Bb5
+  m133 264.75: Bb4 G5 [E4 C#5]
+  m133 265: E4 A4 C#5 A5
+  m133 265.25: Bb4 G5 [E4 C#5]
+  m133 265.5: E4 G4 C#5 Bb5
+  m133 265.75: Bb4 G5 [E4 C#5]
+  m134 266: E4 A4 C#5 A5
+  m134 266.25: Bb4 G5 [E4 C#5]
+  m135 268: E3 G4 A#4 C#5
+  m135 269: E3 G4 A#4 C#5   <== the moment
+  m136 270: F#3 D4 A4 C5 A5
+  m136 271.5: F#4 C5 D5 C6
+  m136 271.75: A4 A5 [F#4 D5]
+  m137 272: F#4 G#4 D5 B5
+  m137 272.25: A4 A5 [F#4 D5]
+  m137 272.5: F#4 C5 D5 C6
+  m137 272.75: A4 A5 [F#4 D5]
+  m137 273: F#4 G#4 D5 B5
+  m137 273.25: A4 A5 [F#4 D5]
+  m137 273.5: F#4 C5 D5 C6
+  m137 273.75: A4 A5 [F#4 D5]
+  m138 274: F#4 G#4 D5 B5
+  m138 274.25: A4 A5 [F#4 D5]
+  m138 275.5: C6 E6
+  m138 275.75: A5 C6
+  m139 276: G#5 D6
+  m139 276.25: A5 C6
+  m139 276.5: C6 E6
+  m139 276.75: A5 C6
+  m139 277: G#5 D6   (last onset heard by the judging point)

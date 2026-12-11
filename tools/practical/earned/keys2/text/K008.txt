@@ -1,0 +1,36 @@
+K008: piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1, measure 45, time 178.5 (quarter notes from the start)
+judging point: time 186.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: iio64
+key to judge: g (G minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1 around 178.5
+--- expert (main)
+m44       172.50   G: V7 [DMm7]
+m45       178.50   G: iio64 [Ad]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m43 170.5: G2
+  m43 171.5: A5 C6 A6 [G2]
+  m43 172: D3 [A5 C6 A6]
+  m44 172.5: F#2
+  m44 173.5: C6 A6 C7 [F#2]
+  m44 174: D3 [C6 A6 C7]
+  m44 174.5: Eb2
+  m44 175.5: C6 F#6 A6 C7 [Eb2]
+  m44 176: D3 [C6 F#6 A6 C7]
+  m45 176.5: D2 D3 C6 F#6 A6 C7
+  m45 177.5: Eb5 A5 C6
+  m45 178: D5 G#5 B5
+  m45 178.5: Eb5 A5 C6   <== the moment
+  m45 179.5: F#4 A4 D5
+  m45 180: G4 Bb4 C#5
+  m46 180.5: F#4 A4 D5
+  m46 181.5: Eb4 A5 C6
+  m46 182: D4 G#5 B5
+  m46 182.5: Eb4 A5 C6
+  m46 183.5: D4 F#6
+  m46 184: C#4 A6
+  m47 184.5: D4 C7
+  m47 185: D7 [D4]
+  m47 185.5: C7
+  m47 186: D3 B6
+  m47 186.5: F#3 C7   (last onset heard by the judging point)

@@ -1,0 +1,107 @@
+[
+ {
+  "name": "K004",
+  "verdict": "doubtful",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "A major triad over an A pedal fits, but G natural sounds in the A7 chords two bars before (508.5) and right after (514.5), and the D chords alternate as the goal; A works as a dominant pedal of D, so A major as key strains."
+ },
+ {
+  "name": "K008",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The moment's chord Eb-A-C is the diminished ii of G minor, Eb is also in the bass at 174.5 and Bb sounds at 180; no B natural except as neighbour to C over the D dominant, so the minor mode is hearable."
+ },
+ {
+  "name": "K012",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "Two full bars of E minor (E-G-B) with G natural are the minor subdominant borrowed from B minor; the tonic B is shared, though D# and G# in the bars around keep the passage in B major."
+ },
+ {
+  "name": "K016",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "F#-A-C-E with D natural above is the half-diminished ii of E minor, and A minor (C natural) came at 80; the borrowing from E minor is audible though the cadence at 87-93 lands on E major with G#."
+ },
+ {
+  "name": "K020",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "low",
+  "reason": "After the Eb major chord, A-C-Eb-Gb is held for four bars (251-258) with Gb prominent in melody and inner voice, darkening the Eb tonic to minor; the F major chord at 259 only then leads away."
+ },
+ {
+  "name": "K024",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "G-Bb-D-E over G for two bars (114-119.5) is the minor subdominant with added sixth of D minor, Bb sounding throughout; it resolves via A7 to D major with F#, so it is a borrowing from D minor."
+ },
+ {
+  "name": "K028",
+  "verdict": "doubtful",
+  "relation": "key of the submediant (VI)",
+  "confidence": "medium",
+  "reason": "The moment's Ab and the following chord E#-C#-G# (enharmonically D-flat major) fit, but the unaccompanied line before has G natural three times (622.5, 623, 627.5) pointing to F minor; D-flat rests on the single chord after."
+ },
+ {
+  "name": "K032",
+  "verdict": "plausible",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "A major chords with C# alternate with D-A and F-A-D sonorities (234, 238, 242), reading naturally as V and i of D minor; the passage ends A major to D minor at 240-242."
+ },
+ {
+  "name": "K036",
+  "verdict": "plausible",
+  "relation": "dominant key",
+  "confidence": "high",
+  "reason": "From 756 on only C major and G7 chords alternate (G7 at 760, 764, 766, 768 resolving to C) with B naturals and no B-flat after 754.667; C is tonicized throughout."
+ },
+ {
+  "name": "K040",
+  "verdict": "doubtful",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The Gb belongs to the brief A-C-Eb-Gb chord (two quarters) on the way to Bb; G natural sounds in the Eb chords before (452-454) and again at 462.5, so E-flat minor rests on this one chromatic chord."
+ },
+ {
+  "name": "K044",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "low",
+  "reason": "After the Eb major chord the whole remaining stretch (106-114) is C-Eb-Gb-A with Gb sounding throughout and in the melody, on an Eb tonic; nothing restores G natural, so the minor mode can be heard."
+ },
+ {
+  "name": "K048",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "low",
+  "reason": "C## (leading tone of D# minor) persists from 81 through 89 and repeatedly resolves to D# (84.5, 86.5, 87.5, 88.5 with D#-F#-A#), and all notes fit the D# minor scale; yet the F# bass pedal keeps F# major primary."
+ },
+ {
+  "name": "K052",
+  "verdict": "doubtful",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The moment's F-Ab-C fits A-flat major, but E natural in the C7 at 386 fixes F minor before, and after it the music sits on D-flat with Ab7 including Gb (394.5); A-flat is never a tonic, only a dominant."
+ },
+ {
+  "name": "K056",
+  "verdict": "doubtful",
+  "relation": "key just left (dominant key)",
+  "confidence": "medium",
+  "reason": "C major closed at 73-76 just before, and the D fits, but the melody has Bb at 78.5 and 80 around the moment and F major chords follow at 83, with C turning into a dominant seventh (Bb at 87)."
+ },
+ {
+  "name": "K060",
+  "verdict": "doubtful",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The D natural of B-D-G#-E# recurs each bar and belongs to F# minor, but D# returns in the G# minor chords (311, 319) and the passage resolves to F# major with A# (321-323); the minor rests on one alternating chord."
+ }
+]

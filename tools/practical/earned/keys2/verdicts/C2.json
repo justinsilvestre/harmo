@@ -1,0 +1,107 @@
+[
+ {
+  "name": "K003",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "F minor chord heard as vi of A-flat: A-flat major was tonic through m49-50, and after the moment Bb7 (82.5-83.5) leads to a held E-flat chord, a II-V motion of A-flat; only the E natural over the F pedal speaks against."
+ },
+ {
+  "name": "K007",
+  "verdict": "plausible",
+  "relation": "key tonicized by the chord",
+  "confidence": "medium",
+  "reason": "The D chord with C natural struck just before (29.5) is the dominant seventh of G and resolves to the G chord at 31; the music then moves on to E minor and B minor, so G is brief but the moment takes part in it."
+ },
+ {
+  "name": "K011",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "F natural replaces F# from m16 on over the A pedal, then Bb neighbours A in m17 before the A major chord at 99: the D minor scale exactly."
+ },
+ {
+  "name": "K015",
+  "verdict": "doubtful",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "Only a B major triad sounds from m22 to the judging point, with no A# or E to confirm it as tonic, and the A major chord of m21 just before makes it sound as the dominant of E."
+ },
+ {
+  "name": "K019",
+  "verdict": "plausible",
+  "relation": "submediant key (key reached after the moment)",
+  "confidence": "medium",
+  "reason": "The A-flat at the moment over F with E-flat is ii7 of E-flat, following the E-flat chord of m21, and the bass descends F-Eb-D-C-Bb with Ab and D natural to a B-flat chord, the scale and dominant of E-flat."
+ },
+ {
+  "name": "K023",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "The long A-flat major arpeggio (Ab, C, Eb) is the sixth degree chord of C minor, borrowed from it; all its notes belong to the C minor scale."
+ },
+ {
+  "name": "K027",
+  "verdict": "plausible",
+  "relation": "key tonicized by the chord (subdominant key)",
+  "confidence": "high",
+  "reason": "A7 with C# and Bb resolves to D minor twice (152-153, 156-157) and again at 159.5 around the moment; the turn back to A minor with G# comes only from 161."
+ },
+ {
+  "name": "K031",
+  "verdict": "doubtful",
+  "relation": "relative minor of the dominant (key of the chord itself)",
+  "confidence": "medium",
+  "reason": "The A minor triad at 40-41 is the only support: no G# or E major chord, G natural passes at the moment, Bb sounded just before in the C7 and the music moves on at once to F/A and D7."
+ },
+ {
+  "name": "K035",
+  "verdict": "plausible",
+  "relation": "minor form of the dominant key, tonicized by the chord",
+  "confidence": "low",
+  "reason": "The A major chord follows E7 and the F natural held above through m55-56, so it can sound as dominant of D minor, and the D pedal with F natural at 169-171 returns to it; but F# and G arrive right after (167.5-168)."
+ },
+ {
+  "name": "K039",
+  "verdict": "doubtful",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The B major chord with A passing is the dominant of E in either mode, but it resolves at 7 to E minor with G natural, and G and C naturals surround it; no G# supports E major until the E chord at 12, which leads to A minor."
+ },
+ {
+  "name": "K043",
+  "verdict": "wrong",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "The moment is the arrival of a cadence in E-flat: A natural at 210, then the six-four, Bb7 with D natural at 213.75 and bare E-flats; no D-flat is heard and nothing follows to turn E-flat into a dominant."
+ },
+ {
+  "name": "K047",
+  "verdict": "plausible",
+  "relation": "subdominant key (key reached after the moment)",
+  "confidence": "low",
+  "reason": "Over the held A, G natural replaces G# from 326 and an A-C#-E-G sonority forms at 328-329 with D-F# neighbours, so the A chord can be reheard as dominant of D; but the cadence in A at 318 and G# at 320 precede and no D chord arrives."
+ },
+ {
+  "name": "K051",
+  "verdict": "doubtful",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The scale fits and the preceding E-flat major chord could be its dominant, but only a C-flat major chord with its own dominant (Bb-Db-Gb at 157.5, 161.5) over a C-flat pedal sounds; A-flat appears once in passing and never as a tonic."
+ },
+ {
+  "name": "K055",
+  "verdict": "wrong",
+  "relation": "unrelated (subdominant of the experts' key)",
+  "confidence": "high",
+  "reason": "The diminished seventh E-G-A#-C# at the moment has C# and A# against the C major scale and resolves to a D chord with F# at 270, then G# and A minor colouring; C major is nowhere supported."
+ },
+ {
+  "name": "K059",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "After the E-flat major chords and a silence, an E-flat minor triad with G-flat is repeated from the moment through the judging point."
+ }
+]

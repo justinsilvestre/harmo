@@ -1,0 +1,21 @@
+K045: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-3-marias-wallfahrt, measure 20, time 89 (quarter notes from the start)
+judging point: time 97 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: iv
+key to judge: c (C minor)
+
+=== openscore-liedercorpus-brahms-johannes-marienlieder-op-22-3-marias-wallfahrt around 89
+--- expert (main)
+m19        83.00   c: v [Gm]
+m19        85.00   Eb: IV [AbM]
+m19        86.00   Eb: V [BbM]
+m19        88.00   Eb: I [EbM]
+m20        89.00   C: iv [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 83: G3 Bb3 Bb4 D5
+  m19 85: Ab3 Eb4 Ab4 C5
+  m19 86: Bb3 D4 F4 Bb4
+  m19 88: Eb3 Eb4 G4
+  m20 89: F3 C4 F4 Ab4   <== the moment
+  m20 92: G3 B3 D4 G4
+  m21 95: C4 E4 G4
+  m21 97: A3 C4 F4 A4   (last onset heard by the judging point)

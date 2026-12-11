@@ -1,0 +1,56 @@
+K048: openscore-liedercorpus-wolf-hugo-eichendorff-lieder-04-das-standchen, measure 29, time 84 (quarter notes from the start)
+judging point: time 92 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F#: IV64
+key to judge: d# (D-sharp minor)
+
+=== openscore-liedercorpus-wolf-hugo-eichendorff-lieder-04-das-standchen around 84
+--- expert (main)
+m26        77.00   F#: V6 [C#M]
+m26        77.50   F#: V [C#M]
+m27        78.00   F#: I [F#M]
+m28        81.00   F#: I+ [F#a]
+m29        84.00   F#: IV64 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m26 76: B4 D5 [G#4]
+  m26 76.5: A#4 [G#4 D5]
+  m26 76.75: B4 [G#4 D5]
+  m26 77: E#4 G##4 [D5]
+  m26 77.5: C#4 C#5 [G##4]
+  m27 78: F#3 A#4
+  m27 78.5: C#4 [A#4]
+  m27 78.75: C#5 [C#4 A#4]
+  m27 79: A#4 A#5
+  m27 79.5: C#4 G#4 [A#5]
+  m27 79.75: A#4 [C#4 A#5]
+  m27 80: F#4 A#5 [C#4]
+  m27 80.5: C#4 [A#5]
+  m28 81: F#3 C##4 A#5
+  m28 81.5: C##4 [C##4 A#5]
+  m28 82: A#4 A#5 [C##4]
+  m28 82.5: C##4 G#4 [A#5]
+  m28 82.75: A#4 [C##4 A#5]
+  m28 83: C##4 F#4 A#5
+  m28 83.5: C##4 [C##4 A#5]
+  m29 84: F#3 A#5 [C##4]   <== the moment
+  m29 84.25: G#5 [F#3 C##4]
+  m29 84.5: D4 D#4 G#5
+  m29 84.75: F#5 [D4 D#4]
+  m29 85: F#4 B4 C##5
+  m29 85.5: A#4 [F#4 C##5]
+  m29 85.75: B4 [F#4 C##5]
+  m29 86: F#4 [F#4 C##5]
+  m29 86.5: D#4 [F#4 C##5]
+  m30 87: F#3 F#4 [C##5]
+  m30 87.5: D#4 [F#4 C##5]
+  m30 88: F#4 B4 [C##5]
+  m30 88.5: A#4 D#5 [F#4]
+  m30 88.75: B4 [F#4 D#5]
+  m30 89: F#4 G#4 F#5
+  m30 89.5: D#4 [G#4 F#5]
+  m31 90: F3 A#4 Gb5
+  m31 90.5: Bb3 Gb5 [A#4]
+  m31 90.75: F5 [Bb3 A#4]
+  m31 91: Gb4 A4 C#5
+  m31 91.5: F4 [A4 C#5]
+  m31 91.75: Gb4 [A4 C#5]
+  m31 92: F4 [A4 C#5]   (last onset heard by the judging point)

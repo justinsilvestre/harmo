@@ -1,0 +1,42 @@
+K020: quartets-haydn-franz-joseph-op20-no1-4, measure 126, time 252 (quarter notes from the start)
+judging point: time 260 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio65/V
+key to judge: eb (E-flat minor)
+
+=== quartets-haydn-franz-joseph-op20-no1-4 around 252
+--- expert (main)
+m123      244.50   Eb: ii6 [Fm]
+m123      245.50   Eb: V65/V [FMm7]
+m124      246.50   Eb: V [BbM]
+m124      248.00   Eb: V7 [BbMm7]
+m125      248.50   Eb: I [EbM]
+m126      250.50   Eb: viio65/V [Add7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m122 244: G3 Eb4 G4 [Eb3]
+  m123 244.5: Ab3 C4 C5
+  m123 245: F4 [Ab3 C4]
+  m123 245.5: A3 [C4 F4]
+  m123 246: Eb4 [A3 C4]
+  m124 246.5: Bb3 [Eb4]
+  m124 247: D4 F4 [Bb3]
+  m124 247.5: Bb2 Bb3 [D4 F4]
+  m124 248: D4 Ab4 [Bb2 Bb3]
+  m125 248.5: Eb3 Bb3 [D4 Ab4]
+  m125 249: Eb4 G4 [Eb3 Bb3]
+  m125 249.5: Eb2 [G4]
+  m125 250: Eb5 [Eb2]
+  m126 251: A4
+  m126 251.5: C3 Gb3 Eb4 [A4]
+  m126 252: Eb5 [C3 Gb3 Eb4]   <== the moment
+  m127 253: Gb4
+  m127 253.5: C3 A3 Eb4 [Gb4]
+  m127 254: Eb5 [C3 A3 Eb4]
+  m128 255: A4
+  m128 255.5: C3 Gb3 Eb4 [A4]
+  m128 256: Eb5 [C3 Gb3 Eb4]
+  m129 257: Gb4
+  m129 257.5: C3 A3 Eb4 [Gb4]
+  m129 258: Eb5 [C3 A3 Eb4]
+  m130 259: F4
+  m130 259.5: A2 F3 C4 [F4]
+  m130 260: G5 [A2 F3 C4]   (last onset heard by the judging point)

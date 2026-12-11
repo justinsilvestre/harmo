@@ -1,0 +1,44 @@
+K052: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied, measure 98, time 391.5 (quarter notes from the start)
+judging point: time 399.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: i
+key to judge: Ab (A-flat major)
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied around 391.5
+--- expert (main)
+m97       384.00   f: i [Fm]
+m97       386.00   f: V7 [CMm7]
+m98       388.00   f: i [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m96 383.5: Eb3 C4 C5
+  m97 384: F2 C5 Ab5
+  m97 384.5: C4 F4 [Ab5]
+  m97 385: F3 C5 F5
+  m97 385.5: C4 Ab4 F5
+  m97 386: C2 C5 E5
+  m97 386.5: C4 Bb4 [E5]
+  m97 387: C3 C5
+  m97 387.5: C4 G4 [C5]
+  m98 388: F2 C5 F5
+  m98 388.5: C4 Ab4 [F5]
+  m98 389: F3 C4 C5 F5
+  m98 389.5: F3 C4 Ab4 C5
+  m98 390: F3 C4 F4 Ab5
+  m98 390.5: Ab4 C5 [F4]
+  m98 391: Ab4 F5
+  m98 391.5: Ab4 C5   <== the moment
+  m99 392: Db2 Ab4 F5
+  m99 392.5: Ab3 Db4 [F5]
+  m99 393: Db3 Ab4 Db5
+  m99 393.5: Ab3 F4 Db5
+  m99 394: Ab1 Ab4 C5
+  m99 394.5: Ab3 Gb4 [C5]
+  m99 395: Ab2 Ab4
+  m99 395.5: Ab3 Eb4 [Ab4]
+  m100 396: Db2 Ab4 Db5
+  m100 396.5: Ab3 F4 [Db5]
+  m100 397: Db3 Ab3 Ab4 Db5
+  m100 397.5: Db3 Ab3 F4 Ab4
+  m100 398: Db3 Ab3 Db4 F5
+  m100 398.5: F4 Ab4 [Db3 Ab3 Db4]
+  m100 399: Db5
+  m100 399.5: F4 Ab4 Db5   (last onset heard by the judging point)

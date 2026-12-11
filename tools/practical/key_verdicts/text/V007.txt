@@ -1,0 +1,26 @@
+V007: quartets-beethoven-ludwig-van-op132-3, measure 18, time 72 (quarter notes from the start)
+judging point: time 80 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+key to judge: f (F minor)
+
+=== quartets-beethoven-ludwig-van-op132-3 around 72
+--- expert (main)
+m16        64.00   C: IV [FM]
+m17        66.00   C: viio6 [Bd]
+m17        68.00   C: I [CM]
+m18        70.00   C: V [GM]
+m18        72.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m16 64: F3 A3 C4 A4
+  m17 66: D3 F3 F4 B4
+  m17 68: C3 G3 C4 E4 G4 C5
+  m18 70: G2 G3 B3 D4 G4 D5
+  m18 72: G5   <== the moment
+  m18 73: C5
+  m19 74: G4 D5
+  m19 75: C4 G4 E5
+  m19 76: G3 B3 D4 F5
+  m19 77: C3 C4 E4 E5
+  m20 78: D3 F3 F4 B4
+  m20 79: E3 G3 C4 C5
+  m20 80: A2 F3 C4 C5   (last onset heard by the judging point)

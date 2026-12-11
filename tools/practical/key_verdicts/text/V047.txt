@@ -1,0 +1,39 @@
+V047: openscore-liedercorpus-bonis-mel-allons-prier, measure 34, time 135.5 (quarter notes from the start)
+judging point: time 143.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V2
+key to judge: c (C minor)
+
+=== openscore-liedercorpus-bonis-mel-allons-prier around 135.5
+--- expert (main)
+m33       128.00   C: #vo43 [G#dd7]
+m33       130.00   C: iv64 [Fm]
+m34       132.00   C: V65 [GMm7]
+m34       133.00   C: ii43 [Dmm7]
+m34       134.00   C: V [GM]
+m34       135.00   C: V2 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m32 127.5: C4 [D2 D3 A3 F4]
+  m33 128: D3 G#3 B3 F4
+  m33 129: F4 [D3 G#3 B3 F4]
+  m33 130: C3 Ab3 C4 [F4]
+  m33 131: F4 [C3 Ab3 C4 F4]
+  m33 131.5: F4 [C3 Ab3 C4 F4]
+  m34 132: B2 G3 D4 F4
+  m34 133: A2 D3 C4 [F4]
+  m34 133.5: F#4 [A2 D3 C4]
+  m34 134: G2 B3 G4 [D3]
+  m34 135: F3 B3 D4 [G4]
+  m34 135.5: G#4 [F3 B3 D4]   <== the moment
+  m35 136: E3 C#4 G4 A4
+  m36 138: A1 A2 C#4 G4 A4
+  m36 138.5: E5 [A1 A2 C#4 G4 A4]
+  m36 139: F#5 [A1 A2 C#4 G4 A4]
+  m36 139.5: E5 [A1 A2 C#4 G4 A4]
+  m36 140: G3 A3 E4 D5 [C#4 A4]
+  m36 140.5: C#5 [G3 A3 C#4 E4 A4]
+  m36 141: B4 [G3 A3 C#4 E4 A4]
+  m36 141.5: A4 [G3 A3 C#4 E4 A4]
+  m37 142: F#3 A3 D4 A4
+  m37 142.5: A5 [F#3 A3 D4 A4]
+  m37 143: B5 [F#3 A3 D4 A4]
+  m37 143.5: A5 [F#3 A3 D4 A4]   (last onset heard by the judging point)

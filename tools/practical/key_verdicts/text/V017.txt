@@ -1,0 +1,54 @@
+V017: quartets-beethoven-ludwig-van-op018-no5-1, measure 73, time 217.5 (quarter notes from the start)
+judging point: time 225.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: I64
+key to judge: A (A major)
+
+=== quartets-beethoven-ludwig-van-op018-no5-1 around 217.5
+--- expert (main)
+m71       210.00   E: I [EM]
+m72       213.00   E: V65/ii [C#Mm7]
+m73       216.00   E: ii [F#m]
+m73       217.00   E: ii6 [F#m]
+m73       217.50   E: I64 [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m70 209.5: E3 E4
+  m71 210: E3 E4
+  m71 211: E3 E4
+  m71 211.5: E3 E4
+  m71 212.5: E3 E4
+  m72 213: E#3 G#4 D5 D6
+  m72 215: E#3 G#4 C#5 C#6
+  m72 215.5: E#3 G#4 C#5 B5
+  m73 216: F#3 C#4 C#5 A5
+  m73 216.5: G#3 C#4 B4 G#5
+  m73 217: A3 C#4 A4 F#5
+  m73 217.5: B3 G#4 E5   <== the moment
+  m73 218: B3 A4 F#5
+  m73 218.5: B2 B3 A4 D#5
+  m74 219: E2 B3 G#4 E5
+  m74 219.25: G#5 [E2 B3 G#4]
+  m74 219.5: E3 G#3 B5 [E2]
+  m74 219.75: G#5 [E2 E3 G#3]
+  m74 220: G#3 B3 B5
+  m74 220.25: G#5 [G#3 B3]
+  m74 220.5: B2 A5
+  m74 220.75: F#5 [B2]
+  m74 221: F#3 A3 D#5 [B2]
+  m74 221.25: B4 [B2 F#3 A3]
+  m74 221.5: A3 B3 A4
+  m74 221.75: F#4 [A3 B3]
+  m75 222: E3 E4
+  m75 222.25: G#4 [E3]
+  m75 222.5: G#3 E4 B4 [E3]
+  m75 222.75: E5 [E3 G#3 E4]
+  m75 223: B3 G#4 G#5
+  m75 223.25: E5 [B3 G#4]
+  m75 223.5: B2 D#5
+  m75 223.75: F#5 [B2]
+  m75 224: A3 F#4 A5 [B2]
+  m75 224.25: F#5 [B2 A3 F#4]
+  m75 224.5: B3 A4 A5
+  m75 224.75: F#5 [B3 A4]
+  m76 225: E2 E5
+  m76 225.25: G#5 [E2]
+  m76 225.5: E3 G#3 B5 [E2]   (last onset heard by the judging point)

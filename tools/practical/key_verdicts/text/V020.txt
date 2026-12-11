@@ -1,0 +1,58 @@
+V020: quartets-beethoven-ludwig-van-op059-no2-2, measure 61, time 242.333 (quarter notes from the start)
+judging point: time 250.333 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: iii
+key to judge: d (D minor)
+
+=== quartets-beethoven-ludwig-van-op059-no2-2 around 242.333
+--- expert (main)
+m60       236.00   D: i [Dm]
+m61       240.00   Bb: iii [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m59 234.667: D2 [D2 D4]
+  m59 235: D2 [D4]
+  m59 235.333: F#4 [D2]
+  m59 235.667: D4 [F#4]
+  m60 236: D2 Bb3 G4
+  m60 236.333: D2 [Bb3 G4]
+  m60 236.667: D2 [D2 Bb3 G4]
+  m60 237: D2 [Bb3 G4]
+  m60 237.333: G5 [D2 Bb3]
+  m60 237.667: E5 [Bb3 G5]
+  m60 238: D2 A3 C#5
+  m60 238.333: D2 [A3 C#5]
+  m60 238.667: D2 [D2 A3 C#5]
+  m60 239: D2 C#4 [C#5]
+  m60 239.333: E5 [D2 C#4]
+  m60 239.667: G4 [C#4 E5]
+  m61 240: D2 D3 D4 F4
+  m61 240.333: D2 [D3 D4 F4]
+  m61 240.667: D2 [D2 D3 D4 F4]
+  m61 241: D2 [D3 D4 F4]
+  m61 241.333: A3 A4 [D2 D4]
+  m61 241.667: F3 F4 [A3 D4 A4]
+  m61 242: D2 D3 D4 A4 F5
+  m61 242.333: D2 [D3 D4 A4 F5]   <== the moment, at time 242.333, while these notes sound
+  m61 242.667: D2 [D2 D3 D4 A4 F5]
+  m61 243: D2 [D3 D4 A4 F5]
+  m61 243.333: F3 F4 [D2 A4 F5]
+  m61 243.667: D3 D4 [F3 F4 A4 F5]
+  m62 244: C2 Eb3 Eb4 A4 F5
+  m62 244.333: C2 [Eb3 Eb4 A4 F5]
+  m62 244.667: C2 [C2 Eb3 Eb4 A4 F5]
+  m62 245: C2 [Eb3 Eb4 A4 F5]
+  m62 245.333: A4 Eb6 [C2 Eb3]
+  m62 245.667: C5 C6 [Eb3 A4 Eb6]
+  m62 246: F2 Eb5 A5 [Eb3]
+  m62 246.333: F2 A4 [Eb3 A5]
+  m62 246.667: F2 C5 [F2 Eb3 A4 A5]
+  m62 247: F2 F4 [Eb3 A5]
+  m62 247.333: F5 C6 [F2 Eb3]
+  m62 247.667: A4 F6 [Eb3 F5 C6]
+  m63 248: Bb2 Bb4 Bb5 [Eb3]
+  m63 248.333: D3 [Bb2 Bb4 Bb5]
+  m63 248.667: D3 [Bb2 D3 Bb4 Bb5]
+  m63 249: D3 [Bb2]
+  m63 249.333: E3 D5 [Bb2]
+  m63 249.667: E3 D5 [Bb2 E3 D5]
+  m63 250: A2 E3 D5
+  m63 250.333: F3 C4 C5 [A2]   (last onset heard by the judging point)

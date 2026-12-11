@@ -1,0 +1,62 @@
+K004: piano-sonatas-mozart-wolfgang-amadeus-k311-3, measure 171, time 512.5 (quarter notes from the start)
+judging point: time 520.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V | D: V
+key to judge: A (A major)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k311-3 around 512.5
+--- expert (main)
+m169      505.50   D: V65/V [EMm7]
+m170      508.50   D: V7 [AMm7]
+m170      510.00   D: I6 [DM]
+m171      511.50   D: V [AM]
+--- expert (DT)
+m169      505.50   A: V7 [EMm7]
+m170      508.50   D: V7 [AMm7]
+m170      510.00   D: I64 [DM]
+m171      511.50   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m168 504.5: A2 A3 C#4
+  m168 504.75: E4 [A2 A3]
+  m168 505: A2 A3 A4
+  m168 505.25: E4 [A2 A3]
+  m169 505.5: A2 G#3 B4
+  m169 505.75: E4 [A2 G#3]
+  m169 506: A2 G#3 D4
+  m169 506.25: E4 [A2 G#3]
+  m169 506.5: A2 G#3 B4
+  m169 506.75: E4 [A2 G#3]
+  m169 507: A2 G#3 B4
+  m169 507.25: E4 [A2 G#3]
+  m169 507.5: A2 G#3 D4
+  m169 507.75: E4 [A2 G#3]
+  m169 508: A2 G#3 B4
+  m169 508.25: E4 [A2 G#3]
+  m170 508.5: A2 G3 C#5
+  m170 508.75: G4 [A2 G3]
+  m170 509: A2 G3 E4
+  m170 509.25: G4 [A2 G3]
+  m170 509.5: A2 G3 C#5
+  m170 509.75: E4 [A2 G3]
+  m170 510: A2 F#3 D5
+  m170 510.25: A4 [A2 F#3]
+  m170 510.5: A2 F#3 F#4
+  m170 510.75: A4 [A2 F#3]
+  m170 511: A2 F#3 D5
+  m170 511.25: A4 [A2 F#3]
+  m171 511.5: A2 E3 E5
+  m171 511.75: C#5 [A2 E3]
+  m171 512: A2 E3 A4
+  m171 512.25: C#5 [A2 E3]
+  m171 512.5: A2 E3 E5   <== the moment
+  m171 512.75: C#5 [A2 E3]
+  m171 513: A2 D3 F#5
+  m171 513.25: D5 [A2 D3]
+  m171 513.5: A2 D3 A4
+  m171 513.75: D5 [A2 D3]
+  m171 514: A2 D3 F#5
+  m171 514.25: D5 [A2 D3]
+  m172 514.5: A2 C#3 E3 A3 A4 C#5 E5 G5
+  m173 518.25: E5
+  m173 518.5: C#6
+  m173 519.25: G5
+  m173 519.5: E6   (last onset heard by the judging point)

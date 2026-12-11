@@ -1,0 +1,31 @@
+K022: early-choral-monteverdi-claudio-madrigals-book-4-16, measure 20, time 78 (quarter notes from the start)
+judging point: time 86 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+key to judge: C (C major)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-16 around 78
+--- expert (main)
+m19        72.00   d: VII [CM]
+m20        76.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 70: B3 [D4]
+  m18 70.5: B3 [B3 D4]
+  m18 71: B3 [B3 D4]
+  m18 71.5: B3 [B3 D4]
+  m19 72: C4 D4 E4
+  m19 74: C4 [E4]
+  m19 74.5: C4 [C4 E4]
+  m19 75: C4 [C4 E4]
+  m19 75.5: C4 [C4 E4]
+  m20 76: D4 E4 F4
+  m20 78: D4 [F4]   <== the moment
+  m20 78.5: D4 [D4 F4]
+  m20 79: D4 [D4 F4]
+  m20 79.5: D4 [D4 F4]
+  m21 80: E4 F4 G4
+  m21 82: E4 [G4]
+  m21 82.5: E4 [E4 G4]
+  m21 83: E4 [E4 G4]
+  m21 83.5: E4 [E4 G4]
+  m22 84: F4 G4 A4
+  m22 86: F4 [A4]   (last onset heard by the judging point)

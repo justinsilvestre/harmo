@@ -1,0 +1,26 @@
+K001: piano-sonatas-mozart-wolfgang-amadeus-k281-3, measure 162, time 647 (quarter notes from the start)
+judging point: time 655 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I | Bb: I
+key to judge: eb (E-flat minor)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k281-3 around 647
+--- expert (main)
+m160      641.00   Bb: V7 [FMm7]
+m161      642.00   Bb: I [BbM]
+m161      645.00   Bb: V [FM]
+m162      646.00   Bb: I [BbM]
+--- expert (DT)
+m160      641.00   Bb: V7 [FMm7]
+m161      642.00   Bb: I [BbM]
+m161      645.00   Bb: V [FM]
+m162      646.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m160 640: Bb5
+  m160 641: F3 Eb4 Eb5
+  m160 641.333: C5 [F3 Eb4]
+  m160 641.667: A4 [F3 Eb4 C5]
+  m161 642: Bb3 D4 Bb4
+  m161 643: F5
+  m161 644: Bb5
+  m161 645: F3 F4
+  m162 646: Bb3 Bb4   <== the moment, at time 647, while these notes sound

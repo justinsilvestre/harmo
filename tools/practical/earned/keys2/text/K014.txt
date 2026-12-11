@@ -1,0 +1,54 @@
+K014: quartets-haydn-franz-joseph-op20-no3-1, measure 23, time 46.25 (quarter notes from the start)
+judging point: time 54.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: VII
+key to judge: F (F major)
+
+=== quartets-haydn-franz-joseph-op20-no3-1 around 46.25
+--- expert (main)
+m20        38.50   g: VII [FM]
+m21        40.50   g: III64 [BbM]
+m22        42.50   g: VII [FM]
+m22        44.00   g: V7/VII [CMm7]
+m23        44.50   g: VII [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 38.25: E4 G4 [F3 Bb4]
+  m20 38.5: F2 F4 A4
+  m20 39: F3 C5 Eb5 [F4]
+  m20 39.5: F3 A4 D5 F5
+  m20 39.75: C5 Eb5 [F3 A4]
+  m20 40: F3 Bb4 D5 [A4]
+  m20 40.25: C5 Eb5 [F3 A4]
+  m21 40.5: F2 Bb4 D5
+  m21 41: F3 G4 Bb5 [Bb4]
+  m21 41.5: F3 A4 E5 C6
+  m21 41.75: G4 Bb5 [F3 E5]
+  m21 42: F3 F4 A5 [E5]
+  m21 42.25: G4 Bb5 [F3 E5]
+  m22 42.5: F2 F4 F5 A5
+  m22 43: F3 C4 A4 F5
+  m22 43.5: F3 C4 A4 F5
+  m22 44: C3 E4 Bb4 G5
+  m22 44.25: G4 E5 [C3 Bb4]
+  m23 44.5: F3 F4 A4 F5
+  m23 45: C3 E4 Bb4 G5
+  m23 45.25: G4 E5 [C3 Bb4]
+  m23 45.5: F3 F4 A4 F5
+  m23 46: C3 E4 Bb4 G5
+  m23 46.25: G4 E5 [C3 Bb4]   <== the moment
+  m24 46.5: F3 F4 A4 F5
+  m24 47.5: A3 A4
+  m24 47.75: Bb3 Bb4
+  m24 48: A3 A4
+  m24 48.25: Bb3 Bb4
+  m25 48.5: C4 C5
+  m25 49: C4 C5
+  m25 49.5: C4 C5
+  m25 49.75: Bb3 Bb4
+  m25 50: A3 A4
+  m25 50.25: G3 G4
+  m26 50.5: F3 F4
+  m26 52: F4
+  m27 52.5: Bb3 Bb4 D5
+  m27 53: Bb3 [Bb4 D5]
+  m27 53.5: Bb3 [Bb4 D5]
+  m27 54: Bb3 C5 Eb5   (last onset heard by the judging point)

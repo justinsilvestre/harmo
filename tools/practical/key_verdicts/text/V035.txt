@@ -1,0 +1,32 @@
+V035: early-choral-monteverdi-claudio-madrigals-book-5-08, measure 11, time 40.5 (quarter notes from the start)
+judging point: time 48.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: vi6
+key to judge: d (D minor)
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-08 around 40.5
+--- expert (main)
+m9         33.00   F: I [FM]
+m9         34.00   F: V6 [CM]
+m9         35.00   F: vi [Dm]
+m10        36.00   F: iii6 [Am]
+m10        37.00   F: IV [BbM]
+m10        38.00   F: I6 [FM]
+m10        39.00   F: ii [Gm]
+m11        40.00   F: vi6 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 33: F4 A4 D5 A5
+  m9 34: E4 C5 E5 G5
+  m9 35: D4 F4 A4 F5
+  m10 36: C4 A4 C5 E5
+  m10 37: Bb3 D4 F4 D5
+  m10 38: A3 F4 A4 D5
+  m10 39: G3 G4 Bb4 [D5]
+  m10 39.5: D5 [G3 G4 Bb4]
+  m11 40: F3 A4 D5
+  m11 40.5: Bb4 [F3 A4 D5]   <== the moment
+  m11 41: E3 G4 C5 [D5]
+  m11 41.5: D5 [E3 G4 C5]
+  m11 42: G3 G4 D5 [C5]
+  m11 43: B4 [G3 G4 D5]
+  m12 44: C4 G4 C5
+  m13 48: G3 D4 G4 B4   (last onset heard by the judging point)

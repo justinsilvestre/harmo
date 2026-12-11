@@ -1,0 +1,36 @@
+K010: quartets-beethoven-ludwig-van-op018-no3-1, measure 199, time 794.5 (quarter notes from the start)
+judging point: time 802.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio
+key to judge: C (C major)
+
+=== quartets-beethoven-ludwig-van-op018-no3-1 around 794.5
+--- expert (main)
+m198      788.00   F: viio [Ed]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m197 787: C5 [E4 G4]
+  m197 787.5: B4 [E4 G4]
+  m198 788: Bb4 [E4 G4]
+  m198 789: G5 [E4 G4]
+  m198 789.5: F5 [E4 G4]
+  m198 790: E5 [E4 G4]
+  m198 790.5: D5 [E4 G4]
+  m198 791: C5 [E4 G4]
+  m198 791.5: B4 [E4 G4]
+  m199 792: Bb4 [E4 G4]
+  m199 792.5: C5 [E4 G4]
+  m199 793: Bb4 [E4 G4]
+  m199 793.5: A4 [E4 G4]
+  m199 794: Bb4 [E4 G4]
+  m199 794.5: C5 [E4 G4]   <== the moment
+  m199 795: Bb4 [E4 G4]
+  m199 795.5: A4 [E4 G4]
+  m200 796: C4 Bb4 [E4 G4]
+  m200 796.5: C5 [C4 E4 G4]
+  m200 797: D5 [C4 E4 G4]
+  m200 797.5: C5 [C4 E4 G4]
+  m200 798: E5 [C4 E4 G4]
+  m200 798.5: D5 [C4 E4 G4]
+  m200 799: C5 [C4 E4 G4]
+  m200 799.5: Bb4 [C4 E4 G4]
+  m201 800: C4 F4 A4
+  m201 801: F3 C4 F4 A4   (last onset heard by the judging point)
