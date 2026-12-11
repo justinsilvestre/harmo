@@ -448,10 +448,6 @@ fn structural_weight(
     if passing == 0.0 && suspension == 0.0 && restruck == 0.0 {
         return 1.0;
     }
-    let line = NoteLine::of(context.slices, context.index, note);
-    if nonchord_kind(context, &line).is_none() {
-        return 1.0;
-    }
     match ornament_figure(context.slices, context.index, note) {
         Some(OrnamentFigure::Passing) => 1.0 - passing as f32,
         Some(OrnamentFigure::Suspension) => 1.0 - suspension as f32,
