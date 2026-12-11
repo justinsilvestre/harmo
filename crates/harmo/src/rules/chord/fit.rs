@@ -5,6 +5,7 @@ use crate::engine::finding::{Bears, Explainer, Finding, Recorder, Silent};
 use crate::engine::rule::{Citation, Hook, Param, Principle, Rule, Topic};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::bass::arrival::is_arrival_figure;
+use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine, nonchord_kind};
 use crate::rules::chord::ornament_figure::{
     OrnamentFigure, is_approached_by_step, ornament_figure, resolution,
 };
@@ -89,13 +90,20 @@ pub const RULES: &[Rule] = &[
         id: "chord.ornamental_dissonance",
         location: concat!(file!(), ":", line!()),
         topic: Topic::Chord,
-        summary: "Notes outside the chord cost less when a note a step away is attacked in the next \
-                  slice, and more when they are attacked on a beat or held into a stronger beat \
-                  (suspensions). A bass note outside the chord attacked on a strong beat costs more \
-                  still: there the arriving bass is heard as the new harmony and the upper voices as \
-                  its suspensions and appoggiaturas. So an upper note that has sounded since a strong beat \
-                  where the bass arrived as a member of the chord, and that moves by step to a member of \
-                  the chord within two quarter notes, costs as a note resolved in the next slice does. \
+        summary: "A note outside the chord is heard as decoration when its own line (its part and voice) \
+                  approaches and leaves it as one of the kinds of nonchord tone the sources define: a \
+                  passing tone, neighboring tone, suspension (also embellished), retardation, appoggiatura, \
+                  escape tone, incomplete neighbor, neighbor group, anticipation or pedal point, judged \
+                  within two quarter notes. Such a note costs less where a note a step away is attacked in \
+                  the next slice, as ornamental tones preferably are; a note that fits no kind costs in full \
+                  even then, and so counts against the chord. Notes outside the chord cost more when they \
+                  are attacked on a beat or held into a stronger beat (suspensions). A bass note outside \
+                  the chord attacked on a strong beat costs more still: there the arriving bass is heard as \
+                  the new harmony and the upper voices as its suspensions and appoggiaturas. So an upper \
+                  note that has sounded since a strong beat where the bass arrived as a member of the \
+                  chord, and that moves by step to a member of the chord within two quarter notes, costs as \
+                  a resolved nonchord tone does. A pedal point is recognised only in a bass that the \
+                  segment hears held from the chord before, where it began as a chord tone. \
                   An accented upper note struck together with every other voice, where the notes struck \
                   form a whole triad or seventh chord in root position or first inversion, keeps only part \
                   of the step's discount: struck so, it is as readily heard as a member of that chord.",
@@ -135,6 +143,25 @@ pub const RULES: &[Rule] = &[
                 locator: "p. 133 (a triad in second inversion is much less stable, and is not heard as a \
                           chord in its own right as root-position and first-inversion triads are)",
             },
+            Citation {
+                source: KOSTKA_PAYNE_ALMEN_2023,
+                locator: "p. 185 (a tone may be a nonchord tone for only a portion of its duration); p. 186 \
+                          (nonchord tones classed by how they are approached and left); p. 187 (a passing \
+                          tone fills the space between two other tones, which may themselves be nonchord \
+                          tones); p. 195 (neighboring tone; suspension, tied to its preparation or not); \
+                          p. 197 (an embellished suspension reaches its resolution after other tones); p. 198 \
+                          (retardation); pp. 205–206 (appoggiatura, approached by leap and left by step, from \
+                          either direction); p. 207 (escape tone; neighbor group); pp. 208–209 (anticipation, \
+                          approached by step or leap); pp. 210–211 (pedal point, which begins as a chord tone, \
+                          may lie in an upper voice and may be struck again or contain rests)",
+            },
+            Citation {
+                source: BURSTEIN_STRAUS_2016,
+                locator: "p. 127 (a voice doubled in octaves enriches the texture without adding a voice); \
+                          p. 128 (embellishing tones are classified by how they are approached and left); \
+                          p. 133 (the incomplete neighbor tone, approached by step and left by leap, or \
+                          approached by leap and left by step)",
+            },
         ],
         principles: &[
             Principle {
@@ -150,16 +177,88 @@ pub const RULES: &[Rule] = &[
                 pages: "pp. 153–154",
             },
             Principle {
-                about: "nonchord_tone.accented",
-                text: "Decorating notes usually fall between the beats; one that falls on the beat draws more attention to itself.",
+                about: "nonchord_tone.not_followed_by_step",
+                text: "Decorating notes are most readily heard as such when a note a step away follows them at once.",
                 citation: 0,
                 pages: "pp. 153–154",
             },
             Principle {
+                about: "nonchord_tone.no_kind",
+                text: "A note outside the chord is heard as decoration only when the way its own line comes to it and leaves it makes one of the kinds of nonchord tone; a note that makes none counts against the chord.",
+                citation: 7,
+                pages: "p. 186",
+            },
+            Principle {
+                about: "nonchord_tone.passing_tone",
+                text: "A passing tone is approached by step and left by step in the same direction, filling the space between two other tones.",
+                citation: 7,
+                pages: "pp. 186–187",
+            },
+            Principle {
+                about: "nonchord_tone.neighboring_tone",
+                text: "A neighboring tone steps away from a tone and steps back to it.",
+                citation: 7,
+                pages: "pp. 186, 195",
+            },
+            Principle {
                 about: "nonchord_tone.suspension",
-                text: "A suspension is held over from the chord before into an accented beat and then falls by step.",
-                citation: 3,
-                pages: "pp. 195–196",
+                text: "A suspension is held over, or struck again, from the tone before it and then falls by step.",
+                citation: 7,
+                pages: "pp. 186, 195",
+            },
+            Principle {
+                about: "nonchord_tone.embellished_suspension",
+                text: "A suspension may be embellished: other tones come between it and its resolution a step below.",
+                citation: 7,
+                pages: "p. 197",
+            },
+            Principle {
+                about: "nonchord_tone.retardation",
+                text: "A retardation is held over from the tone before it and then rises by step.",
+                citation: 7,
+                pages: "pp. 186, 198",
+            },
+            Principle {
+                about: "nonchord_tone.appoggiatura",
+                text: "An appoggiatura is reached by leap and left by step, from above or below.",
+                citation: 7,
+                pages: "pp. 205–206",
+            },
+            Principle {
+                about: "nonchord_tone.escape_tone",
+                text: "An escape tone is reached by step and left by leap in the other direction.",
+                citation: 7,
+                pages: "p. 207",
+            },
+            Principle {
+                about: "nonchord_tone.incomplete_neighbor",
+                text: "An incomplete neighbor is reached by step and left by leap, or reached by leap and left by step.",
+                citation: 8,
+                pages: "p. 133",
+            },
+            Principle {
+                about: "nonchord_tone.neighbor_group",
+                text: "A neighbor group decorates one tone with two notes, one on either side of it: the first steps away and leaps past the tone, and the second steps back to it.",
+                citation: 7,
+                pages: "p. 207",
+            },
+            Principle {
+                about: "nonchord_tone.anticipation",
+                text: "An anticipation, reached by step or by leap, sounds a note early and is then repeated.",
+                citation: 7,
+                pages: "pp. 208–209",
+            },
+            Principle {
+                about: "nonchord_tone.pedal_point",
+                text: "A pedal point begins as a chord tone and is held, or struck again, while the chords change around it.",
+                citation: 7,
+                pages: "p. 210",
+            },
+            Principle {
+                about: "nonchord_tone.accented",
+                text: "Decorating notes usually fall between the beats; one that falls on the beat draws more attention to itself.",
+                citation: 0,
+                pages: "pp. 153–154",
             },
             Principle {
                 about: "nonchord_tone.arrival_figure",
@@ -403,56 +502,85 @@ pub fn assess_dissonance<R: Recorder>(context: &ChordSliceContext, params: &[f64
     let heard: f32 = notes.iter().map(|n| pedal.weight(context, n)).sum();
     let count = f64::from(heard).max(MIN_NOTES.read(params));
     let scale = context.slice.duration as f32 / count as f32;
-    let note_cost = |n: &SliceNote| {
-        dissonance_cost(n, context.slice, resolves(context, n, params), params)
+    let note_cost = |n: &SliceNote, explanation: &Explanation| {
+        dissonance_cost(n, context.slice, explanation.is_discounted(), params)
             * struck_together(context, n, params)
             * pedal.weight(context, n)
     };
-    let cost: f32 = notes.iter().filter(is_ornamental).map(note_cost).sum();
-    if R::ON {
-        for (index, note) in notes.iter().enumerate().filter(|(_, n)| is_ornamental(n)) {
-            recorder.record(nonchord_finding(context, (index, note), params, -note_cost(note) * scale));
+    let mut cost = 0.0;
+    for (index, note) in notes.iter().enumerate().filter(|(_, n)| is_ornamental(n)) {
+        let explanation = explain(context, note, params, R::ON);
+        let amount = note_cost(note, &explanation);
+        cost += amount;
+        if R::ON {
+            recorder.record(nonchord_finding(context, (index, note), &explanation, params, -amount * scale));
         }
     }
     -cost / count as f32 * context.slice.duration as f32
 }
 
-/// Describes a nonchord tone as `assess_dissonance` judged it.
+/// How a nonchord tone is heard as decoration: the kind of nonchord tone its line makes, whether a note a step
+/// away follows it in the next slice, and whether it resolves into the chord over a bass that has just arrived.
+struct Explanation {
+    /// The note's line, where it was needed.
+    line: Option<NoteLine>,
+    kind: Option<NonchordKind>,
+    followed_by_step: bool,
+    arrival_figure: bool,
+}
+
+impl Explanation {
+    /// Returns whether the note's cost takes the discount of a resolved nonchord tone: where it is a nonchord
+    /// tone of a named kind closely followed by a step, or an upper note over an arriving bass that resolves by
+    /// step into the chord.
+    fn is_discounted(&self) -> bool {
+        self.arrival_figure || (self.kind.is_some() && self.followed_by_step)
+    }
+}
+
+/// Judges a nonchord tone. The note's line is followed only where the kind can change its cost, or where `full`
+/// asks for the whole judgement, as a finding does.
+fn explain(context: &ChordSliceContext, note: &SliceNote, params: &[f64], full: bool) -> Explanation {
+    let followed_by_step = is_followed_by_step(note, context.next_slice);
+    let level = BASS_LEVEL.read(params) as u8;
+    let arrival_figure = is_arrival_figure(context.slices, context.index, note, context.chord, level);
+    let needs_line = full || (followed_by_step && !arrival_figure);
+    let line = needs_line.then(|| NoteLine::of(context.slices, context.index, note));
+    let kind = line.as_ref().and_then(|line| nonchord_kind(context, line));
+    Explanation { line, kind, followed_by_step, arrival_figure }
+}
+
+/// Describes a nonchord tone as `assess_dissonance` judged it, with the note its line moves to next.
+/// The kind it makes is named where it makes one, and the arrival figure only where it makes none.
 fn nonchord_finding(
     context: &ChordSliceContext,
     (index, note): (usize, &SliceNote),
+    explanation: &Explanation,
     params: &[f64],
     amount: f32,
 ) -> Finding {
-    let level = BASS_LEVEL.read(params) as u8;
-    let step_to = context.next_slice.and_then(|next| {
-        let is_step = |other: &SliceNote| other.attacked && (1..=2).contains(&(other.midi - note.midi).abs());
-        next.notes.iter().position(is_step)
-    });
     let mut finding = Finding::new("nonchord_tone", amount)
         .at(context.index)
         .note(context.index, index, "nonchord")
-        .condition_if(note.attacked, "attacked", Bears::Neither)
-        .condition_if(step_to.is_some(), "followed_by_step", Bears::For)
-        .condition_if(
-            is_arrival_figure(context.slices, context.index, note, context.chord, level),
-            "arrival_figure",
-            Bears::For,
-        )
+        .condition_if(note.attacked, "attacked", Bears::Neither);
+    finding = match explanation.kind {
+        Some(kind) => finding.condition(kind.name(), Bears::For),
+        None if explanation.arrival_figure => finding.condition("arrival_figure", Bears::For),
+        None => finding.condition("no_kind", Bears::Against),
+    };
+    let unresolved = explanation.kind.is_some() && !explanation.is_discounted();
+    finding = finding
+        .condition_if(explanation.followed_by_step, "followed_by_step", Bears::For)
+        .condition_if(unresolved, "not_followed_by_step", Bears::Against)
         .condition_if(is_accented(note, context.slice), "accented", Bears::Against)
         .condition_if(is_strong_bass(note, context.slice, params), "strong_bass", Bears::Against)
         .condition_if(is_struck_chord(context, note), "struck_chord", Bears::Against);
-    if let Some(step) = step_to {
-        finding = finding.note(context.index + 1, step, "step_to");
-    } else if let Some(next) = context.next_slice {
-        let same_part = |(_, other): &(usize, &SliceNote)| other.attacked && other.part == note.part;
-        let nearest =
-            next.notes.iter().enumerate().filter(same_part).min_by_key(|(_, o)| (o.midi - note.midi).abs());
-        if let Some((index, _)) = nearest {
-            finding = finding.note(context.index + 1, index, "moves_to");
-        }
+    let Some(line) = &explanation.line else { return finding };
+    let is_step = matches!(line.departure(), Motion::Step(_));
+    match line.next_at {
+        Some((slice, next)) => finding.note(slice, next, if is_step { "step_to" } else { "moves_to" }),
+        None => finding,
     }
-    finding
 }
 
 /// Returns why a sounding note contradicts the context's chord, if it does: it is not a member of the chord and is
@@ -485,7 +613,7 @@ pub fn contradiction(context: &ChordSliceContext, note: &SliceNote) -> Option<&'
     if is_struck_chord(context, note) {
         return Some("struck_chord");
     }
-    if resolves(context, note, &params) {
+    if is_followed_or_arrives(context, note, &params) {
         return None;
     }
     let (slices, index) = (context.slices, context.index);
@@ -541,8 +669,8 @@ const BASS_LEVEL: Param = Param {
     provenance: "chosen: r14-downbeat, round 14 (half bar and downbeat: on other beats most moves of the bass the engine holds through are held through by the analysts too); measured: r14-downbeat, round 14 (at bass_accent 1.5, 2 / 4: tune full +0.06 / +0.05, chord +0.14 / +0.08, offered -0.10 / -0.03 against +0.07, +0.11, -0.03 at 3; 3 kept)",
 };
 
-fn dissonance_cost(note: &SliceNote, slice: &Slice, resolves: bool, params: &[f64]) -> f32 {
-    let resolution = if resolves { STEP_RESOLUTION.read(params) as f32 } else { 1.0 };
+fn dissonance_cost(note: &SliceNote, slice: &Slice, discounted: bool, params: &[f64]) -> f32 {
+    let resolution = if discounted { STEP_RESOLUTION.read(params) as f32 } else { 1.0 };
     let accent = if is_accented(note, slice) { ACCENT.read(params) as f32 } else { 1.0 };
     let bass = if is_strong_bass(note, slice, params) { BASS_ACCENT.read(params) as f32 } else { 1.0 };
     resolution * accent * bass
@@ -550,7 +678,8 @@ fn dissonance_cost(note: &SliceNote, slice: &Slice, resolves: bool, params: &[f6
 
 /// Returns whether a nonchord tone resolves by step: in the next slice, or, as a suspension or appoggiatura
 /// over a bass that has just arrived on a strong beat as a member of the chord, into the chord within the look-ahead.
-fn resolves(context: &ChordSliceContext, note: &SliceNote, params: &[f64]) -> bool {
+/// The fit trial's test (`contradiction`) judges decoration so.
+fn is_followed_or_arrives(context: &ChordSliceContext, note: &SliceNote, params: &[f64]) -> bool {
     let level = BASS_LEVEL.read(params) as u8;
     is_followed_by_step(note, context.next_slice)
         || is_arrival_figure(context.slices, context.index, note, context.chord, level)
@@ -705,5 +834,34 @@ mod tests {
     #[test]
     fn a_note_held_into_a_weaker_beat_is_unaccented() {
         assert!(!is_accented(&note(62, false, 4), &slice(vec![], 2)));
+    }
+
+    /// Returns three eighth-note slices over a held C in the bass: the upper voice sounds `first` (or rests),
+    /// then F, then G.
+    fn line_to_g(first: Option<(i32, i32)>) -> Vec<Slice> {
+        let upper = |midi: i32, tpc: i32| SliceNote { tpc, midi, voice: 1, ..note(midi, true, 1) };
+        let bass = |attacked: bool| SliceNote { voice: 2, ..note(48, attacked, 4) };
+        let at = |start: f64, notes: Vec<SliceNote>| Slice { start, duration: 0.5, ..slice(notes, 1) };
+        vec![
+            at(0.0, [bass(true)].into_iter().chain(first.map(|(midi, tpc)| upper(midi, tpc))).collect()),
+            at(0.5, vec![bass(false), upper(65, -1)]),
+            at(1.0, vec![bass(false), upper(67, 1)]),
+        ]
+    }
+
+    /// Returns whether F, in the second slice, takes the discount of a resolved nonchord tone against C major.
+    fn is_f_discounted(slices: &[Slice]) -> bool {
+        let context = ChordSliceContext::at(slices, 1, Chord::new(0, Quality::Major), false);
+        explain(&context, &slices[1].notes[1], &RULES[1].default_params(), false).is_discounted()
+    }
+
+    #[test]
+    fn a_passing_tone_followed_by_a_step_takes_the_discount() {
+        assert!(is_f_discounted(&line_to_g(Some((64, 4)))));
+    }
+
+    #[test]
+    fn a_note_after_silence_followed_by_a_step_makes_no_kind_and_takes_no_discount() {
+        assert!(!is_f_discounted(&line_to_g(None)));
     }
 }

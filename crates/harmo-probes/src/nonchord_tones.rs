@@ -8,7 +8,7 @@
 
 use harmo::engine::chord::hooks::ChordSliceContext;
 use harmo::rules::chord::fit::contradiction;
-use harmo::rules::chord::nonchord_tone::{Motion, NoteLine};
+use harmo::rules::chord::nonchord_tone::{Motion, NoteLine, pedal_onset};
 use harmo::score::frames::{FRAME, frame_slices};
 use harmo::theory::label::Label;
 use harmo_bench::runner::BenchPiece;
@@ -146,7 +146,7 @@ fn judged(
         }
         let line = &lines[slice][index];
         let held_into_chord = slice == opening && !note.attacked;
-        let began = analysis.label_at(piece.slices[line.pedal_onset].start);
+        let began = analysis.label_at(piece.slices[pedal_onset(&piece.slices, slice, note)].start);
         let began_as_chord_tone =
             began.is_some_and(|b| b.chord().member_index_enharmonic(note.tpc).is_some());
         match line.kind(held_into_chord, began_as_chord_tone) {

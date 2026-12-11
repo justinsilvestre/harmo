@@ -35,6 +35,25 @@ test("a figure whose target is not found names no target", () => {
   );
 });
 
+function namedFinding(notes: FoundNote[], condition: string): RuleFinding {
+  const bears = condition === "no_kind" ? ("against" as const) : ("for" as const);
+  return { ...finding(notes), conditions: [{ name: condition, bears }] };
+}
+
+test("a note the engine names as a passing note is described as one", () => {
+  const notes = [note("D4", 62, "nonchord"), note("E4", 64, "step_to")];
+  expect(noteFigure(namedFinding(notes, "passing_tone")).words).toBe(
+    "is a passing note, moving on by step in the same direction to E",
+  );
+});
+
+test("a note of no kind is said to be none of the usual decorating notes", () => {
+  const notes = [note("D4", 62, "nonchord"), note("A4", 69, "moves_to")];
+  expect(noteFigure(namedFinding(notes, "no_kind")).words).toBe(
+    "leaps up to A, which makes it none of the usual kinds of decorating note",
+  );
+});
+
 test("a note found in several slices keeps the finding that names its target", () => {
   const bare = located(finding([note("Eb4", 63, "nonchord")], 0));
   const aimed = located(finding([note("Eb4", 63, "nonchord"), note("D4", 62, "step_to")], 1));

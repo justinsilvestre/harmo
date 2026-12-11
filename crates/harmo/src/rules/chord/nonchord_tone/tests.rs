@@ -173,7 +173,7 @@ fn a_minor_third_is_a_leap() {
 #[test]
 fn a_pedal_struck_again_dates_from_its_first_strike() {
     let slices = line(&[E4, C4, C4, Some(("C~", 60))]);
-    assert_eq!(NoteLine::of(&slices, 3, &slices[3].notes[0]).pedal_onset, 1);
+    assert_eq!(pedal_onset(&slices, 3, &slices[3].notes[0]), 1);
 }
 
 const C3: Option<(&str, i32)> = Some(("C", 48));
@@ -181,19 +181,19 @@ const C3: Option<(&str, i32)> = Some(("C", 48));
 #[test]
 fn a_pedal_struck_again_an_octave_away_dates_from_its_first_strike() {
     let slices = line(&[E4, C4, C3, C4, C3]);
-    assert_eq!(NoteLine::of(&slices, 4, &slices[4].notes[0]).pedal_onset, 1);
+    assert_eq!(pedal_onset(&slices, 4, &slices[4].notes[0]), 1);
 }
 
 #[test]
 fn a_pedal_across_a_short_rest_dates_from_before_the_rest() {
     let slices = line(&[E4, C4, None, C4]);
-    assert_eq!(NoteLine::of(&slices, 3, &slices[3].notes[0]).pedal_onset, 1);
+    assert_eq!(pedal_onset(&slices, 3, &slices[3].notes[0]), 1);
 }
 
 #[test]
 fn a_note_after_a_long_rest_begins_its_own_pedal() {
     let slices = line(&[C4, None, None, None, C4]);
-    assert_eq!(NoteLine::of(&slices, 4, &slices[4].notes[0]).pedal_onset, 4);
+    assert_eq!(pedal_onset(&slices, 4, &slices[4].notes[0]), 4);
 }
 
 #[test]

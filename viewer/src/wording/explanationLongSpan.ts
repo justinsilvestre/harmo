@@ -69,8 +69,9 @@ export function manyNonchordSentences(
       ofPitch.map((h) => h.located),
       ofPitch.map((h) => h.note),
     );
-    const mostlyStep = ofPitch.filter((h) => movesByStep(h.located)).length * 2 >= ofPitch.length;
-    const about = mostlyStep ? "nonchord_tone.followed_by_step" : "nonchord_tone";
+    const mostlyDecoration =
+      ofPitch.filter((h) => isDecoration(h.located)).length * 2 >= ofPitch.length;
+    const about = mostlyDecoration ? "nonchord_tone" : "nonchord_tone.no_kind";
     return because(input, made, "chord.ornamental_dissonance", about);
   });
   const others = counted.slice(PITCHES_NAMED).map(([pitch]) => pitch);
@@ -99,19 +100,23 @@ function byCount(notes: FoundNote[]): [string, number][] {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]);
 }
 
-/** Reports whether a note outside the chord moves on by step, as a passing note, a suspension or an appoggiatura does. */
-function movesByStep(located: Located): boolean {
-  return noteFigure(located.finding).about !== "nonchord_tone";
+/** Reports whether a note outside the chord is one of the usual kinds of decorating note, such as a passing note. */
+function isDecoration(located: Located): boolean {
+  return noteFigure(located.finding).about !== "nonchord_tone.no_kind";
 }
 
-/** Says how often some notes move on by step: "21 times it moves on by step and 17 times it does not". */
+/**
+ * Says how often some notes are decorating notes of one of the usual kinds: "21 times it is one of the usual
+ * kinds of decorating note and 17 times it is not".
+ */
 function motionWords(heard: { located: Located }[]): string {
-  const stepping = heard.filter((h) => movesByStep(h.located)).length;
-  const others = heard.length - stepping;
+  const decorating = heard.filter((h) => isDecoration(h.located)).length;
+  const others = heard.length - decorating;
   const each = heard.length > 1 ? "each time it" : "it";
-  if (others === 0) return `${each} moves on by step`;
-  if (stepping === 0) return `${each} does not move on by step`;
-  return `${timesWords(stepping)} it moves on by step and ${timesWords(others)} it does not`;
+  const kinds = "one of the usual kinds of decorating note";
+  if (others === 0) return `${each} is ${kinds}`;
+  if (decorating === 0) return `${each} is none of the usual kinds of decorating note`;
+  return `${timesWords(decorating)} it is ${kinds} and ${timesWords(others)} it is not`;
 }
 
 function timesWords(count: number): string {

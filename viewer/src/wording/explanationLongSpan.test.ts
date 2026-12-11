@@ -15,7 +15,7 @@ function note(name: string, midi: number, onset: number, role = "root"): FoundNo
   return { slice: onset, name, midi, onset, part: 0, melody: false, role };
 }
 
-/** A note outside the chord at `onset` that steps up to the next note or leaps. */
+/** A note outside the chord at `onset`: a passing note that steps up to the next note, or a note of no kind that leaps. */
 function nonchord(name: string, midi: number, onset: number, stepped: boolean): Located {
   const to = note(stepped ? "D4" : "G4", stepped ? midi + 2 : midi + 7, onset + 1, "step_to");
   const finding: RuleFinding = {
@@ -23,7 +23,9 @@ function nonchord(name: string, midi: number, onset: number, stepped: boolean): 
     kind: "nonchord_tone",
     slice: onset,
     found_notes: [note(name, midi, onset, "nonchord"), to],
-    conditions: stepped ? [{ name: "followed_by_step", bears: "for" }] : [],
+    conditions: [
+      stepped ? { name: "passing_tone", bears: "for" } : { name: "no_kind", bears: "against" },
+    ],
     raw: 1,
     weighted: 1,
   };
@@ -54,12 +56,12 @@ test("leaves few notes outside the chord to be explained one by one", () => {
   expect(manyNonchordSentences(INPUT, found)).toBeNull();
 });
 
-test("sums up many notes outside the chord by pitch and by how often they move on by step", () => {
+test("sums up many notes outside the chord by pitch and by how often they are usual decorating notes", () => {
   const found = [0, 4, 8, 12, 16, 20, 24, 28, 32].map((onset, index) =>
     nonchord("C4", 60, onset, index < 6),
   );
   expect(manyNonchordSentences(INPUT, found)?.[0]?.text).toBe(
-    "The C is heard outside the chord 9 times, across mm. 1–9: 6 times it moves on by step and 3 times it does not.",
+    "The C is heard outside the chord 9 times, across mm. 1–9: 6 times it is one of the usual kinds of decorating note and 3 times it is not.",
   );
 });
 
@@ -70,6 +72,6 @@ test("counts a note found in several slices once", () => {
     finding: { ...located.finding, slice: (located.finding.slice ?? 0) + 1 },
   }));
   expect(manyNonchordSentences(INPUT, [...found, ...again])?.[0]?.text).toBe(
-    "The C is heard outside the chord 9 times, across mm. 1–9: each time it moves on by step.",
+    "The C is heard outside the chord 9 times, across mm. 1–9: each time it is one of the usual kinds of decorating note.",
   );
 });

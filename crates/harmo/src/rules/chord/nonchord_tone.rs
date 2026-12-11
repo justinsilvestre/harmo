@@ -7,6 +7,7 @@
 //! slice (`NoteLine::of`); only whether the note is held into the chord and whether it began as a chord
 //! tone, which a pedal point asks, depend on the chord.
 
+use crate::engine::chord::hooks::ChordSliceContext;
 use crate::pitch::letter_index;
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_across_rest, previous_in_line};
@@ -41,6 +42,38 @@ pub enum NonchordKind {
     PedalPoint,
 }
 
+impl NonchordKind {
+    /// Returns the kind's name as findings record it, such as `passing_tone`.
+    pub fn name(self) -> &'static str {
+        match self {
+            NonchordKind::PassingTone => "passing_tone",
+            NonchordKind::NeighboringTone => "neighboring_tone",
+            NonchordKind::Suspension => "suspension",
+            NonchordKind::EmbellishedSuspension => "embellished_suspension",
+            NonchordKind::Retardation => "retardation",
+            NonchordKind::Appoggiatura => "appoggiatura",
+            NonchordKind::EscapeTone => "escape_tone",
+            NonchordKind::IncompleteNeighbor => "incomplete_neighbor",
+            NonchordKind::NeighborGroup => "neighbor_group",
+            NonchordKind::Anticipation => "anticipation",
+            NonchordKind::PedalPoint => "pedal_point",
+        }
+    }
+}
+
+/// Returns the kind of nonchord tone a sounding note makes against the context's chord, if any.
+/// A note sounding on into the slice that opens the segment is held into the chord. The pedal point's
+/// first chord is known only where the segment hears the note as its held bass, which it does from its
+/// second slice on, so only a bass held so can be a pedal point.
+pub fn nonchord_kind(context: &ChordSliceContext, line: &NoteLine) -> Option<NonchordKind> {
+    let held_into_chord = context.is_opening && line.held;
+    let pitch_class = line.note.midi.rem_euclid(12);
+    let began_as_chord_tone = context
+        .held_bass
+        .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
+    line.kind(held_into_chord, began_as_chord_tone)
+}
+
 /// How a line moves into or out of a note.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Motion {
@@ -65,15 +98,14 @@ pub struct NoteLine {
     note: SliceNote,
     /// Whether the note has sounded since an earlier slice.
     pub held: bool,
-    /// The slice where the line began to sound this pitch class, through notes of it struck again, in any
-    /// octave and across short rests, as a pedal point may be.
-    pub pedal_onset: usize,
     /// Whether the line sounded the note's pitch class just before it, in any octave and across a short rest.
     continues_pitch_class: bool,
     previous: Option<SliceNote>,
     before_previous: Option<SliceNote>,
     /// The notes of the line after this one, in order, as far as the look-ahead reaches.
     following: Vec<SliceNote>,
+    /// Where the first of `following` is struck: its slice and its place among the slice's notes.
+    pub next_at: Option<(usize, usize)>,
     /// What ends `following`: silence, or the look-ahead.
     end: Motion,
 }
@@ -85,15 +117,16 @@ impl NoteLine {
         let previous = adjacent_note(slices, previous_in_line(slices, index, note));
         let before_previous =
             previous.and_then(|(at, p)| adjacent_note(slices, previous_in_line(slices, at, &p)));
-        let (following, end) = following(slices, index, note, until);
+        let (positions, end) = following(slices, index, note, until);
+        let following = positions.iter().map(|&(slice, index)| slices[slice].notes[index]).collect();
         NoteLine {
             note: *note,
             held: !note.attacked,
-            pedal_onset: pedal_onset(slices, index, note),
             continues_pitch_class: continues_pitch_class(slices, index, note),
             previous: previous.map(|(_, p)| p),
             before_previous: before_previous.map(|(_, p)| p),
             following,
+            next_at: positions.first().copied(),
             end,
         }
     }
@@ -110,13 +143,14 @@ impl NoteLine {
 
     /// Returns the kind of nonchord tone the note makes, if any. `held_into_chord` says whether the note is
     /// held from before the chord began, which approaches it by the same tone, and `began_as_chord_tone`
-    /// whether its pitch was a member of the chord sounding at `pedal_onset`, as a pedal point's is.
+    /// whether its pitch class was a member of the chord sounding where the line began to sound it
+    /// (`pedal_onset`), as a pedal point's is.
     /// A note held into the chord may also make a figure by its own approach, since a tone can be a
     /// nonchord tone for only a portion of its duration (Kostka, Payne and Almén 2023, p. 185).
     pub fn kind(&self, held_into_chord: bool, began_as_chord_tone: bool) -> Option<NonchordKind> {
         let is_held = held_into_chord || self.approach() == Motion::Same;
         let from_same_tone = if is_held { self.same_tone_kind() } else { None };
-        let is_pedal = began_as_chord_tone && (held_into_chord || self.continues_pitch_class);
+        let is_pedal = began_as_chord_tone && (held_into_chord || self.held || self.continues_pitch_class);
         from_same_tone.or_else(|| self.moving_kind()).or(is_pedal.then_some(NonchordKind::PedalPoint))
     }
 
@@ -192,15 +226,15 @@ fn adjacent_note(slices: &[Slice], adjacent: Adjacent) -> Option<(usize, SliceNo
     }
 }
 
-/// Returns the notes of the line after the note, up to `until`, and what ends them.
-fn following(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> (Vec<SliceNote>, Motion) {
+/// Returns where the notes of the line after the note are struck, up to `until`, and what ends them.
+fn following(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> (Vec<(usize, usize)>, Motion) {
     let mut notes = Vec::new();
     let (mut at, mut current) = (index, *note);
     while notes.len() < MAX_FOLLOWING {
         match next_in_line(slices, at, &current, until) {
             Adjacent::Note { slice, index } => {
                 (at, current) = (slice, slices[slice].notes[index]);
-                notes.push(current);
+                notes.push((slice, index));
             }
             Adjacent::Silence => return (notes, Motion::Silence),
             Adjacent::Beyond => return (notes, Motion::Beyond),
@@ -224,8 +258,8 @@ fn continues_pitch_class(slices: &[Slice], index: usize, note: &SliceNote) -> bo
 }
 
 /// Returns the slice where the line began to sound the note's pitch class, through notes of it struck again,
-/// in any octave and across short rests.
-fn pedal_onset(slices: &[Slice], index: usize, note: &SliceNote) -> usize {
+/// in any octave and across short rests, as a pedal point may be.
+pub fn pedal_onset(slices: &[Slice], index: usize, note: &SliceNote) -> usize {
     let (mut at, mut current) = (index, *note);
     loop {
         let onset = onset_index(slices, at, &current);
