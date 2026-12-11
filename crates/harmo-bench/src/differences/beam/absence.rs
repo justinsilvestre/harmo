@@ -47,9 +47,7 @@ pub fn find_pruning(
     let (slice, cause) = last?;
     let after = slices[slice].start - slices[at].start;
     Some(match cause {
-        PruneCause::Width { layer: Layer::Key } | PruneCause::NearCopy | PruneCause::Margin => {
-            Absence::Width { after }
-        }
+        PruneCause::Width { layer: Layer::Key } | PruneCause::Margin => Absence::Width { after },
         PruneCause::Width { layer: Layer::Chord } => Absence::ChordHypotheses { after },
     })
 }

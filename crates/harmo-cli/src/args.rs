@@ -10,7 +10,6 @@ const SWITCHES: &[&str] = &[
     "disagreements",
     "progressive",
     "offer-delays",
-    "defer-departures",
     "embellish",
     "substitute",
     "second",

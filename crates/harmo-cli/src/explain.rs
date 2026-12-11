@@ -11,7 +11,6 @@ use crate::args::Args;
 use harmo::engine::parents::PARENTS_CODE;
 use harmo::engine::path::settled_segments;
 use harmo::engine::search::KeptReading;
-use harmo::engine::search::near_copies::NEAR_COPIES_CODE;
 use harmo::engine::search::pruning::PRUNING_CODE;
 use harmo::offers::offer::filter::FILTER_CODE;
 use harmo::offers::offered::holders::OFFER_CODE;
@@ -213,15 +212,11 @@ fn decisions(segment: &SegmentOutput, config: &EvalConfig) -> Vec<Decision> {
             name: "parent choice",
             detail: format!(
                 "each new reading opens after the best parent, the best parent in another key, \
-                 and parents in up to {} chords and {} histories",
-                engine.chord_parents, engine.history_parents
+                 and the best parents that hear where the key area began otherwise, within {} of the best, \
+                 or hear sevenths otherwise, within {}",
+                engine.hearing_parent_margin, engine.seventh_parent_margin
             ),
             code: PARENTS_CODE,
-        },
-        Decision {
-            name: "near-copy collapsing",
-            detail: if engine.near_copies { "on".to_string() } else { "off".to_string() },
-            code: NEAR_COPIES_CODE,
         },
     ];
     for alternative in &segment.pruned_alternatives {

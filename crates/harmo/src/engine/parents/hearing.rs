@@ -84,7 +84,7 @@ pub fn hearings(exits: &Exits, moment: &Moment, window: f64) -> Vec<Hearing> {
     let hearing = |exit: &KeyExit| {
         let segment = exit.segment.as_ref()?;
         let memory = moment.layers.key_memory.get(exit.hypothesis).after(segment, moment.slices);
-        let chords = crate::engine::search::exits::history_print(moment, exit.hypothesis, window, false);
+        let chords = crate::engine::search::exits::history_print(moment, exit.hypothesis, window);
         Some(Hearing { key: memory.held.key, area_start: memory.held.start, chords })
     };
     exits.keys.iter().map_while(hearing).collect()

@@ -48,7 +48,7 @@ impl Search<'_> {
         let mut proposals = propose(chords, moment, self.rules, self.config, &exits.held_keys());
         self.stopwatch.lap(SearchPart::Key);
         exits.detail_start = exits.keys.len() - detail.len();
-        if self.config.history_parent_margin > 0.0 || self.config.merged_margin > 0.0 {
+        if self.config.merged_margin > 0.0 {
             let recent = Recent {
                 layers: moment.layers,
                 slices: moment.slices,
@@ -60,17 +60,6 @@ impl Search<'_> {
             if let Some(kin) = self.config.merged_kin {
                 exits.spans = exits.keys.iter().map(|exit| recent.spans_of(exit.hypothesis, kin)).collect();
             }
-        } else if self.config.history_parents > 1 {
-            let (window, function) = (self.config.history_window, self.config.history_function);
-            let print = |exit: &crate::engine::search::exits::KeyExit| {
-                let hypothesis = exit.hypothesis;
-                if hypothesis == KeyHypothesisId::NONE {
-                    0
-                } else {
-                    crate::engine::search::exits::history_print(moment, hypothesis, window, function)
-                }
-            };
-            exits.histories = exits.keys.iter().map(print).collect();
         }
         if self.config.hearing_parent_margin > 0.0 {
             exits.hearings = hearings(&exits, moment, self.config.history_window);

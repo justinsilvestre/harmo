@@ -39,39 +39,9 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.candidate_limit = v as usize,
     },
     Setting {
-        name: "chord_parents",
-        get: |c| c.engine.chord_parents as f64,
-        set: |c, v| c.engine.chord_parents = v as usize,
-    },
-    Setting {
-        name: "chord_parent_detail",
-        get: |c| is_detail(c.engine.chord_parent_kind),
-        set: |c, v| c.engine.chord_parent_kind = RivalKind::from_param(v),
-    },
-    Setting {
-        name: "history_parents",
-        get: |c| c.engine.history_parents as f64,
-        set: |c, v| c.engine.history_parents = v as usize,
-    },
-    Setting {
         name: "history_window",
         get: |c| c.engine.history_window,
         set: |c, v| c.engine.history_window = v,
-    },
-    Setting {
-        name: "history_function",
-        get: |c| switch(c.engine.history_function),
-        set: |c, v| c.engine.history_function = v != 0.0,
-    },
-    Setting {
-        name: "history_parent_detail",
-        get: |c| is_detail(c.engine.history_parent_kind),
-        set: |c, v| c.engine.history_parent_kind = RivalKind::from_param(v),
-    },
-    Setting {
-        name: "history_parent_margin",
-        get: |c| f64::from(c.engine.history_parent_margin),
-        set: |c, v| c.engine.history_parent_margin = v as f32,
     },
     Setting {
         name: "hearing_parent_margin",
@@ -103,31 +73,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         name: "seventh_parent_omits",
         get: |c| f64::from(c.engine.seventh_parent_omits),
         set: |c, v| c.engine.seventh_parent_omits = v as u8,
-    },
-    Setting {
-        name: "near_copies",
-        get: |c| switch(c.engine.near_copies),
-        set: |c, v| c.engine.near_copies = v != 0.0,
-    },
-    Setting {
-        name: "plausible_key_margin",
-        get: |c| f64::from(c.engine.plausible_key_margin),
-        set: |c, v| c.engine.plausible_key_margin = v as f32,
-    },
-    Setting {
-        name: "plausible_chord_margin",
-        get: |c| f64::from(c.engine.plausible_chord_margin),
-        set: |c, v| c.engine.plausible_chord_margin = v as f32,
-    },
-    Setting {
-        name: "defer_change",
-        get: |c| c.engine.deferred_charge.horizon,
-        set: |c, v| c.engine.deferred_charge.horizon = v,
-    },
-    Setting {
-        name: "defer_departures",
-        get: |c| switch(c.engine.deferred_charge.departures),
-        set: |c, v| c.engine.deferred_charge.departures = v != 0.0,
     },
     Setting { name: "offer_count", get: |c| c.offer_count as f64, set: |c, v| c.offer_count = v as usize },
     Setting {

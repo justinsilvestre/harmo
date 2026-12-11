@@ -61,7 +61,7 @@ pub struct Exits {
     /// than the beam's: those before it are the beam's.
     pub detail_start: usize,
     /// For each exit in `keys`, a fingerprint of how its hypothesis reads the recent music
-    /// (see `Config::history_parents`), or empty when no parents are found by history.
+    /// (see `Config::merged_margin`), or empty when no hearings are merged.
     pub histories: Vec<u64>,
     /// For each exit in `keys`, a fingerprint of where its hypothesis's segments begin over the recent music
     /// (see `Config::merged_spans`), or empty when merged hearings are not limited by it.
@@ -165,8 +165,8 @@ fn key_exit_from_start() -> KeyExit {
 }
 
 /// Returns a fingerprint of how a hypothesis reads the music from `window` quarter notes before the moment's
-/// slice: where each of its segments that sounds in that span begins, and its chord, bass and function.
-pub fn history_print(moment: &Moment, hypothesis: KeyHypothesisId, window: f64, function: bool) -> u64 {
+/// slice: where each of its segments that sounds in that span begins, and its chord and bass.
+pub fn history_print(moment: &Moment, hypothesis: KeyHypothesisId, window: f64) -> u64 {
     use std::hash::{Hash, Hasher};
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     let since = moment.slice().start - window;
@@ -176,9 +176,6 @@ pub fn history_print(moment: &Moment, hypothesis: KeyHypothesisId, window: f64, 
         let start = moment.slices[segment.heard.start as usize].start;
         segment.heard.chord.hash(&mut hasher);
         segment.heard.bass_tpc().hash(&mut hasher);
-        if function {
-            segment.function.hash(&mut hasher);
-        }
         if start <= since {
             break;
         }

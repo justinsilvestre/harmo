@@ -37,8 +37,6 @@ common options: --data DIR (default: data) --pieces FILE (only the pieces whose 
   --detail-limit QUARTERS (the longest brief chord that the level-of-detail equivalence credits)
   --pivot-limit QUARTERS (the farthest apart two readings may write one change of key for the pivot equivalence)
   --without-equivalence NAME (repeatable: leave one of the equivalences out, such as bass)
-  --defer-change QUARTERS [--defer-departures] (round 12 probe: pruning leaves out the charges
-    for a change of key until it has lasted that long)
   --weights FILE, --params FILE: JSON objects of rule weights by rule id and of rule
     parameters by <rule id>.<parameter name> (listed by harmo rules)
 set aliases: test (AugmentedNet test split), dev (AugmentedNet validation split),

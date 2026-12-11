@@ -54,13 +54,13 @@ fn fixture() -> Pending {
 
 /// Returns the scores of the hypotheses that pruning keeps, and the causes of those it drops.
 fn pruned(pending: Pending, config: &Config) -> (Vec<f32>, Vec<PruneCause>) {
-    let (kept, dropped) = prune(&pending, config);
+    let (kept, dropped) = prune(&pending, config, None);
     (kept.iter().map(|h| h.score).collect(), dropped.iter().map(|p| p.cause).collect())
 }
 
 /// Returns the start of the last segment of each hypothesis that pruning keeps.
 fn kept_starts(pending: Pending, config: &Config) -> Vec<u32> {
-    let (kept, _) = prune(&pending, config);
+    let (kept, _) = prune(&pending, config, None);
     kept.iter().map(|h| pending.chord.get(h.reads).unit.start).collect()
 }
 

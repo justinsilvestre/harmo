@@ -10,9 +10,6 @@ use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::score::slicing::Slice;
 use std::hash::{Hash, Hasher};
 
-/// Where near-copies are found and collapsed to one place in the beam.
-pub const NEAR_COPIES_CODE: &str = concat!(file!(), ":", line!());
-
 /// Returns, for each slice, the index of the first slice of its stretch of sounding notes:
 /// the longest run of slices ending with it in which every slice sounds the same set of pitch classes.
 pub fn stretch_starts(slices: &[Slice]) -> Vec<u32> {

@@ -16,7 +16,6 @@
 
 pub mod candidate_cut;
 pub mod continuations;
-pub mod deferred_charge;
 pub mod exits;
 pub mod near_copies;
 pub mod pending;
@@ -34,11 +33,10 @@ use super::moment::Moment;
 use super::rule::Layer;
 use super::ruleset::RuleSet;
 use crate::engine::search::candidate_cut::CandidateCut;
-use crate::engine::search::deferred_charge::{DeferredCharge, deferred_charges};
 use crate::engine::search::exits::{chord_close, key_close};
 use crate::engine::search::near_copies::{Recent, stretch_starts};
 use crate::engine::search::pending::commit;
-use crate::engine::search::pruning::{Pruned, prune_deferring, prune_detail};
+use crate::engine::search::pruning::{Pruned, prune, prune_detail};
 use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::memory::pitch::{PITCH, PitchMemory};
 use crate::score::slicing::Slice;
@@ -68,30 +66,9 @@ pub struct Config {
     /// Keeps the hypotheses that pruning drops at every slice, with the reason,
     /// for explaining why readings leave the beam.
     pub record_pruning: bool,
-    /// Number of chords among the hypotheses that each new reading opens after:
-    /// besides the parents found by the rules and by key, the best hypothesis whose last segment
-    /// holds each of up to `chord_parents - 1` other chords, counting its bass. One adds none.
-    pub chord_parents: usize,
-    /// Where a segment opened after a parent with another chord is held: with `Reading`, at the level of the
-    /// hypothesis it competes with; with `Detail`, beside the beam at another level of detail.
-    /// A segment opened after the best parent in another key is always held as with `Detail`
-    /// (see `parents`).
-    pub chord_parent_kind: RivalKind,
-    /// Number of histories among the hypotheses that each new reading opens after: besides the parents
-    /// found otherwise, the best hypothesis that reads the music of the last `history_window` quarter notes
-    /// otherwise than each of them, until `history_parents` such readings are represented. One adds none.
-    pub history_parents: usize,
-    /// How far back, in quarter notes, two hypotheses' readings are compared for `history_parents`.
+    /// How far back, in quarter notes, the hearing and seventh parents and the merged hearings compare
+    /// two hypotheses' readings of the recent music.
     pub history_window: f64,
-    /// Whether the readings compared for `history_parents` include each segment's key and function,
-    /// or only its chord and bass.
-    pub history_function: bool,
-    /// Where a segment opened after a parent with another history is held, as for `chord_parent_kind`.
-    pub history_parent_kind: RivalKind,
-    /// A round 35 probe, off at zero: instead of a fixed number of histories, each new reading also opens
-    /// after the best hypothesis of every other reading of the recent music (compared as near-copies are,
-    /// see `near_copies`) whose lead-in falls no more than this margin below the best parent's.
-    pub history_parent_margin: f32,
     /// Off at zero: a new reading also opens after the best hypothesis for each place where its key area
     /// would have begun that its other parents do not hold, among those that hear the last `history_window`
     /// quarter notes as the same chords as the best parent, while its lead-in falls no more than this margin
@@ -111,7 +88,8 @@ pub struct Config {
     /// while its lead-in falls no more than this margin below the best parent's.
     /// Its new segment is held as `seventh_parent_kind` gives.
     pub seventh_parent_margin: f32,
-    /// Where a segment opened after such a parent is held, as for `chord_parent_kind`.
+    /// Where a segment opened after such a parent is held: with `Reading`, at the level of the hypothesis it
+    /// competes with; with `Detail`, beside the beam at another level of detail.
     pub seventh_parent_kind: RivalKind,
     /// Also keeps, as seventh parents, hearings that leave out sevenths that the best parent hears as members,
     /// where the seventh has not sounded since the segment's first slice: 0 never, 1 held as
@@ -119,16 +97,6 @@ pub struct Config {
     /// sounded seventh heard as decoration keeps the hearing of the triad open, which the cost of notes
     /// struck together as a chord (`chord.ornamental_dissonance`) would otherwise close.
     pub seventh_parent_omits: u8,
-    /// A round 35 probe, off by default: near-copies (see `near_copies`) over the last `history_window`
-    /// quarter notes take one place in the beam, and one beside it: only the best of them is kept.
-    pub near_copies: bool,
-    /// A round 35 probe, off at zero: beyond the beam's width, the best hypothesis that reads each key
-    /// not yet kept is also kept if its score falls no more than this margin below the best.
-    pub plausible_key_margin: f32,
-    /// As `plausible_key_margin`, for each chord with its bass not yet kept.
-    pub plausible_chord_margin: f32,
-    /// A round 12 probe, off by default: charges for a change of key that pruning leaves out for a while.
-    pub deferred_charge: DeferredCharge,
     /// How many hypotheses are held at another level of detail than the beam's.
     pub detail: DetailConfig,
     /// For explaining a reading that pruning drops: keeps, beside the hypotheses kept otherwise, the best
@@ -184,23 +152,13 @@ impl Default for Config {
             chord_hypothesis_width: 40,
             candidate_limit: 48,
             record_pruning: false,
-            chord_parents: 1,
-            chord_parent_kind: RivalKind::Detail,
-            history_parents: 1,
             history_window: 8.0,
-            history_function: true,
-            history_parent_kind: RivalKind::Detail,
-            history_parent_margin: 0.0,
             hearing_parent_margin: 0.25,
             merged_margin: 1.75,
             merged_kin: Some(4),
             seventh_parent_margin: 0.5,
             seventh_parent_kind: RivalKind::Reading,
             seventh_parent_omits: 2,
-            near_copies: false,
-            plausible_key_margin: 0.0,
-            plausible_chord_margin: 0.0,
-            deferred_charge: DeferredCharge::default(),
             kept_reading: None,
             detail: DetailConfig { width: 64, chord_width: 32 },
         }
@@ -256,12 +214,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         if config.each_key && config.hearings_per_key > 1 {
             pending.remember_area_starts(&layers);
         }
-        let moment = Moment { slices, index, layers: &layers };
-        let deferred = if config.deferred_charge.horizon > 0.0 {
-            deferred_charges(&pending, &moment, rules, config.deferred_charge)
-        } else {
-            Vec::new()
-        };
         let recent = Recent {
             layers: &layers,
             slices,
@@ -269,8 +221,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             at: index,
             window: config.history_window,
         };
-        let (kept, dropped) = prune_deferring(&pending, config, &deferred, Some(&recent));
-        let kept_detail = prune_detail(&pending, config, Some(&recent), &kept);
+        let (kept, dropped) = prune(&pending, config, Some(&recent));
+        let kept_detail = prune_detail(&pending, config);
         (beam, detail) = commit(&mut layers, &pending.chord, kept, kept_detail);
         if config.merged_margin > 0.0 {
             let Layers { key, chord, merged, .. } = &mut layers;
