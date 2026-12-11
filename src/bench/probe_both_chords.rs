@@ -79,6 +79,10 @@ fn piece_missed(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec
             if ChordName::of(&a) == ChordName::of(&b) {
                 continue;
             }
+            if std::env::var_os("HARMO_BOTH_RATE").is_some() {
+                let both = [a, b].iter().all(|l| late[frame].offered.contains(&ChordName::of(l)));
+                eprintln!("BOTHRATE\t{}\t{}", kind(&a, &b), both as u8);
+            }
             for (missing, other, expert) in [(a, b, i), (b, a, j)] {
                 let chord = ChordName::of(&missing);
                 if late[frame].offered.contains(&chord) {

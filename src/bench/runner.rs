@@ -165,7 +165,7 @@ pub struct EvalConfig {
 pub const PIVOT_RULE: u8 = 2;
 
 /// The offer rules that `EvalConfig::offer_rules` switches, by bit.
-pub const OFFER_RULES: [&str; 9] = [
+pub const OFFER_RULES: [&str; 10] = [
     "related key",
     "figure at the beat",
     "key held near",
@@ -175,6 +175,7 @@ pub const OFFER_RULES: [&str; 9] = [
     "root remembered",
     "tonic arrival",
     "bass at the moment",
+    "second harmony",
 ];
 
 /// The default timing tolerance of the equivalents measure, an eighth note.
@@ -242,7 +243,7 @@ impl Default for EvalConfig {
             offer_filter: OfferFilter::UnheardRootOrSeventhInPlace,
             related_key_offers: RelatedKeyOffers::Tonicization,
             recall_lag: None,
-            offer_rules: 0x1ff,
+            offer_rules: 0x3ff,
             merged_offers: Some(1),
         }
     }
@@ -711,6 +712,18 @@ pub fn offered_holders(
     if let Some(count) = config.merged_offers {
         let limit = config.offer_count.min(offered.len() + held_places.len() + count);
         take_within(heard, config, &merged_last, (&mut offered, &mut held_places), limit);
+    }
+    // Trial: a second harmony that the notes at the moment spell better than the first reading's chord.
+    if rule(9)
+        && config.offer_count >= 2
+        && let Some(second) = super::offer_second_harmony::second_harmony_reading(heard, pool, &offered)
+    {
+        if super::offer_second_harmony::settings().1 {
+            offered.insert(1, second);
+            offered.truncate(config.offer_count);
+        } else if offered.len() < config.offer_count {
+            offered.push(second);
+        }
     }
     offered
 }
