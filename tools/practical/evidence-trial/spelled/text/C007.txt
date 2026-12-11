@@ -1,0 +1,57 @@
+C007: quartets-haydn-franz-joseph-op20-no1-3, measure 79, time 117.5 (quarter notes from the start)
+judging point: time 125.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: viio7
+chord to judge: viiø7 in Ab (A-flat major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no1-3 around 117.5
+--- expert (main)
+m74       109.50   bb: V2/VII [EbMm7]
+m74       110.00   bb: V/III [AbM]
+m75       111.00   bb: III [DbM]
+m75       112.00   bb: viio7/IV [Ddd7]
+m76       112.50   bb: V/VII [EbM]
+m76       113.00   bb: viio6/IV [Dd]
+m76       113.50   bb: V6/IV [BbM]
+m77       114.00   Ab: vi65 [Fmm7]
+m77       114.50   Ab: ii [Bbm]
+m77       115.00   Ab: ii2 [Bbmm7]
+m78       115.50   Ab: V65 [EbMm7]
+m78       116.00   Ab: I [AbM]
+m78       116.50   Ab: I2 [AbMM7]
+m79       117.00   Ab: vi7 [Fmm7]
+m79       117.50   Ab: viio7 [Gdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m74 109.5: G3 Bb3 Eb4 [Db3]
+  m74 110: C3 Ab3 C4 [Eb4]
+  m74 110.5: Ab2 C4 Eb4 C5
+  m75 111: Db2 Db4 F4 C5
+  m75 111.5: Bb4 [Db2 Db4 F4]
+  m75 112: D2 Cb4 Ab4 [F4]
+  m76 112.5: Eb2 Bb3 Eb4 G4
+  m76 113: F2 Ab3 D4 F4
+  m76 113.5: G2 Bb3 Eb4
+  m77 114: Ab2 C4 F4 [Eb4]
+  m77 114.5: Bb2 Bb3 Db4 [F4]
+  m77 115: Ab2 Bb3 Db4 [F4]
+  m78 115.5: G2 Eb3 Bb4 [Db4]
+  m78 116: Ab2 Ab3 C4 Eb4
+  m78 116.5: G2 Ab3 C4 Eb4
+  m79 117: F2 Eb3 Ab4 [C4]
+  m79 117.5: G2 F3 Bb3 Db4   <== the moment
+  m79 118: F2 Ab3 Bb3 Db4
+  m79 118.25: C4 [F2 Ab3 Db4]
+  m80 118.5: Eb2 G3 Db4 Bb4
+  m80 119: E2 G3 Bb3 Db4
+  m80 119.5: F2 Ab3 C4
+  m81 120: Db2 Db3 Db4 F4
+  m81 120.5: Eb2 Eb3 Ab3 C4
+  m81 121: Eb2 Db3 G3 Bb3
+  m82 121.5: C2 C3 Ab3 Eb4
+  m82 122: Ab3 C4 [Eb4]
+  m82 122.5: Gb3 Bb3 Db4 [Eb4]
+  m83 123: F3 A3 Eb4 C5
+  m83 123.5: Bb3 Db4 F4
+  m83 124: Ab3 Bb3 Db4 F4
+  m84 124.5: G3 Db4 Bb4 [Bb3]
+  m84 125: Ab3 Cb4 Eb4
+  m84 125.5: G3 Bb3 Eb4   (last onset heard by the judging point)

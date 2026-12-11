@@ -1,0 +1,56 @@
+C004: variations-and-grounds-mozart-wolfgang-amadeus-k354, measure 305, time 693 (quarter notes from the start)
+judging point: time 701 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio7/V | Eb: viio7/V
+chord to judge: viio/V in Eb (E-flat major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k354 around 693
+--- expert (main)
+m303      686.00   Eb: ii [Fm]
+m303      688.00   Eb: iv6 [Abm]
+m304      689.00   Eb: V [BbM]
+m304      690.00   Eb: viio7/V [Add7]
+--- expert (B)
+m303      686.00   Eb: ii [Fm]
+m303      688.00   Eb: iv6 [Abm]
+m304      689.00   Eb: V [BbM]
+m304      690.00   Eb: viio7/V [Add7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m302 685.496: Bb3 Bb4
+  m303 685.996: C4 C5
+  m303 686.496: E3 E4
+  m303 686.996: F3 F4
+  m303 687.496: G3 G4
+  m303 687.996: Ab3 Ab4
+  m303 688.496: Cb2 Cb3 Cb4
+  m304 688.996: Bb1 Bb2 Bb3
+  m304 689.996: A1 A2 A3
+  m305 691.996: A1 A2 A3
+  m305 692.246: C4 [A1 A2]
+  m305 692.496: Eb4 [A1 A2]
+  m305 692.746: Gb4 [A1 A2]
+  m305 692.996: A4 [A1 A2]
+  m305 693.246: C5 [A1 A2]   <== the moment
+  m305 693.496: Eb5 [A1 A2]
+  m305 693.746: Gb5 [A1 A2]
+  m305 693.996: A5 [A1 A2]
+  m305 694.246: C6 [A1 A2]
+  m305 694.496: Eb6 [A1 A2]
+  m305 694.746: C6 [A1 A2]
+  m305 694.996: A5 [A1 A2]
+  m305 695.246: Gb5 [A1 A2]
+  m305 695.496: Eb5 [A1 A2]
+  m305 695.746: C5 [A1 A2]
+  m306 695.996: A4 [A1 A2]
+  m306 696.246: Gb4 [A1 A2]
+  m306 696.496: Eb4 [A1 A2]
+  m306 696.746: C4 [A1 A2]
+  m306 696.996: A3
+  m306 697.246: Gb3
+  m306 697.496: Eb3
+  m306 697.746: C3
+  m306 697.996: A2
+  m306 698.246: Gb2
+  m306 698.496: Eb2
+  m306 698.746: C2
+  m306 698.996: A1
+  m307 699.996: Bb1   (last onset heard by the judging point)

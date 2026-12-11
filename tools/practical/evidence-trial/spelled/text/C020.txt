@@ -1,0 +1,70 @@
+C020: quartets-haydn-franz-joseph-op20-no6-1, measure 87, time 260.5 (quarter notes from the start)
+judging point: time 268.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f#: iv
+chord to judge: vi in A (A major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no6-1 around 260.5
+--- expert (main)
+m86       255.00   f#: III [AM]
+m87       258.00   f#: iv [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m85 252.5: G#5
+  m85 252.75: E5
+  m85 253: B4
+  m85 253.25: E5
+  m85 253.5: G#4
+  m85 254: G#3 B4 D5
+  m85 254.25: E5 [G#3 B4]
+  m85 254.5: G#3 B4 D5
+  m85 254.75: E5 [G#3 B4]
+  m86 255: A3 E4 C#5 C#6
+  m86 255.25: A5 [A3 E4 C#5]
+  m86 255.5: E5
+  m86 255.75: C#5
+  m86 256: A4
+  m86 256.25: C#5
+  m86 256.5: A4
+  m86 257: A3 E4 C#5 [A4]
+  m86 257.25: E5 [A3 E4 A4]
+  m86 257.5: G#3 E4 C#5
+  m86 257.75: E5 [G#3 E4]
+  m87 258: F#3 A4 D5 C#6
+  m87 258.25: A5 [F#3 A4 D5]
+  m87 258.5: F#5
+  m87 258.75: D5
+  m87 259: A4
+  m87 259.25: D5
+  m87 259.5: F#4
+  m87 260: F#3 A4 C#5 [F#4]
+  m87 260.25: D5 [F#3 F#4 A4]
+  m87 260.5: F#3 A4 C#5   <== the moment
+  m87 260.75: D5 [F#3 A4]
+  m88 261: G#3 D4 B4 B5
+  m88 261.25: G#5 [G#3 D4 B4]
+  m88 261.5: D5
+  m88 261.75: B4
+  m88 262: G#4
+  m88 262.25: B4
+  m88 262.5: G#4
+  m88 263: G#3 D4 B4 [G#4]
+  m88 263.25: D5 [G#3 D4 G#4]
+  m88 263.5: F#3 D4 B4
+  m88 263.75: D5 [F#3 D4]
+  m89 264: E#3 G#4 C#5 B5
+  m89 264.25: G#5 [E#3 G#4 C#5]
+  m89 264.5: E#5
+  m89 264.75: C#5
+  m89 265: G#4
+  m89 265.25: C#5
+  m89 265.5: E#4
+  m89 266: E#3 G#4 B4 [E#4]
+  m89 266.25: C#5 [E#3 E#4 G#4]
+  m89 266.5: E#3 G#4 B4
+  m89 266.75: C#5 [E#3 G#4]
+  m90 267: F#3 F#4 A4
+  m90 267.25: C#5 [F#3 A4]
+  m90 267.5: A4 [F#3 A4]
+  m90 267.75: C#5 [F#3 A4]
+  m90 268: F#4
+  m90 268.25: C#5
+  m90 268.5: E#3 G#4 B4 C#5   (last onset heard by the judging point)

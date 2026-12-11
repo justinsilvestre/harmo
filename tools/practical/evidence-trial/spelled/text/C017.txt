@@ -1,0 +1,44 @@
+C017: variations-and-grounds-beethoven-ludwig-van-woo-65, measure 161, time 320 (quarter notes from the start)
+judging point: time 328 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7 | D: V7
+chord to judge: iio in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-65 around 320
+--- expert (main)
+m157      312.00   D: I [DM]
+m160      318.00   D: V [AM]
+m161      320.00   D: V7 [AMm7]
+--- expert (B)
+m157      312.00   D: I [DM]
+m160      318.00   D: V [AM]
+m161      320.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m157 312: D3 F#3 D4 F#4
+  m157 313.25: E3 G3 E4 G4
+  m157 313.5: E#3 G#3 E#4 G#4
+  m157 313.75: F#3 A3 F#4 A4
+  m158 314: G3 Bb3 G4 Bb4
+  m158 314.25: G#3 B3 G#4 B4
+  m158 314.5: A3 C4 A4 C5
+  m158 314.75: A#3 C#4 A#4 C#5
+  m158 315: B3 D4 B4 D5
+  m158 315.25: C4 Eb4 C5 Eb5
+  m158 315.5: C#4 E4 C#5 E5
+  m158 315.75: D4 F4 D5 F5
+  m159 316: D4 F#4 D5 F#5
+  m159 317: D2 F#2 A2 D3 A4 D5 F#5 A5
+  m160 318: A2 C#3 E3 A3 E4 A4 C#5 E5
+  m161 320: E4 G4 E5 G5   <== the moment
+  m161 321.75: D#4 F#4 D#5 F#5
+  m162 322: D4 F4 D5 F5
+  m162 322.25: C#4 E4 C#5 E5
+  m162 322.5: C4 Eb4 C5 Eb5
+  m162 322.75: B3 D4 B4 D5
+  m162 323: A#3 C#4 A#4 C#5
+  m162 323.25: A3 C4 A4 C5
+  m162 323.5: G3 B3 G4 B4
+  m162 323.75: F#3 A3 F#4 A4
+  m163 324: E3 G3 E4 G4
+  m163 325: G1 G2 E4 A4 C#5 E5
+  m164 326: F#1 F#2 A4 D5 F#5 A5
+  m165 328: C#3 E3 C#4 E4   (last onset heard by the judging point)

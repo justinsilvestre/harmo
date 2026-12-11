@@ -1,0 +1,80 @@
+C011: variations-and-grounds-beethoven-ludwig-van-op76, measure 127, time 298.75 (quarter notes from the start)
+judging point: time 306.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: bII6/bIII | D: bII6/bIII
+chord to judge: IV in Db (D-flat major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-op76 around 298.75
+--- expert (main)
+m125      292.00   D: bVI/bIII [DbM]
+m126      295.00   D: iv/bIII [Bbm]
+m127      298.00   D: bII6/bIII [GbM]
+--- expert (B)
+m125      292.00   D: bVI/bIII [DbM]
+m126      295.00   D: iv/bIII [Bbm]
+m127      298.00   D: bII6/bIII [GbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m124 290.75: Ab3
+  m124 291: F3 F4
+  m124 291.25: Ab3 [F4]
+  m124 291.5: F3
+  m124 291.75: Ab3 G4
+  m125 292: Db3 Ab4
+  m125 292.25: F3 [Ab4]
+  m125 292.5: Db3 [Ab4]
+  m125 292.75: F3 [Ab4]
+  m125 293: Db3 F4
+  m125 293.25: F3 [F4]
+  m125 293.5: Db3 [F4]
+  m125 293.75: F3 [F4]
+  m125 294: Db3 Bb4
+  m125 294.25: F3 [Bb4]
+  m125 294.5: Db3
+  m125 294.75: F3 C5
+  m126 295: Bb2 Db5
+  m126 295.25: Db3 [Db5]
+  m126 295.5: Bb2 [Db5]
+  m126 295.75: Db3 [Db5]
+  m126 296: Bb2 Bb4
+  m126 296.25: Db3 [Bb4]
+  m126 296.5: Bb2 [Bb4]
+  m126 296.75: Db3 [Bb4]
+  m126 297: Bb2 Bb4
+  m126 297.25: Db3 [Bb4]
+  m126 297.5: Bb2
+  m126 297.75: Db3 Cb5
+  m127 298: Gb2 Db5
+  m127 298.25: Bb2 [Db5]
+  m127 298.5: Gb2 [Db5]
+  m127 298.75: Bb2 [Db5]   <== the moment
+  m127 299: Gb2 Bb4
+  m127 299.25: Bb2 [Bb4]
+  m127 299.5: Gb2 [Bb4]
+  m127 299.75: Bb2 [Bb4]
+  m127 300: F#2 B4
+  m127 300.25: A#2 [B4]
+  m127 300.5: F#2
+  m127 300.75: A#2 C#5
+  m128 301: B2 D5
+  m128 301.25: D3 [D5]
+  m128 301.5: B2 [D5]
+  m128 301.75: D3 [D5]
+  m128 302: B2 B4
+  m128 302.25: D3 [B4]
+  m128 302.5: B2 [B4]
+  m128 302.75: D3 [B4]
+  m128 303: B2 C#5
+  m128 303.25: D3 [C#5]
+  m128 303.5: B2
+  m128 303.75: D3 D5
+  m129 304: A2 E5
+  m129 304.25: C#3 [E5]
+  m129 304.5: A2 [E5]
+  m129 304.75: C#3 [E5]
+  m129 305: A2 C#5
+  m129 305.25: C#3 [C#5]
+  m129 305.5: A2 [C#5]
+  m129 305.75: C#3 [C#5]
+  m129 306: A2 E5
+  m129 306.25: C#3 [E5]
+  m129 306.5: A2
+  m129 306.75: C#3 F#5   (last onset heard by the judging point)

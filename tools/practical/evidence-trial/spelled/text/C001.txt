@@ -1,0 +1,77 @@
+C001: variations-and-grounds-mozart-wolfgang-amadeus-k179, measure 332, time 993.25 (quarter notes from the start)
+judging point: time 1001.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: iio in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k179 around 993.25
+--- expert (main)
+m330      987.00   C: I [CM]
+m331      990.00   C: V7 [GMm7]
+m332      993.00   C: I [CM]
+--- expert (B)
+m330      987.00   C: I [CM]
+m331      990.00   C: V [GM]
+m332      993.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m329 985.25: G3 [C5]
+  m329 985.5: B2 B4
+  m329 985.75: D3 [B4]
+  m329 986: G2 A4
+  m329 986.25: B2 [A4]
+  m329 986.5: D3 G4
+  m329 986.75: G3 [G4]
+  m330 987: C3 G5
+  m330 987.25: C4 [G5]
+  m330 987.5: E4 [G5]
+  m330 987.75: C4 [G5]
+  m330 988: G3 [G5]
+  m330 988.25: C4 [G5]
+  m330 988.5: E3 [G5]
+  m330 988.75: G3 [G5]
+  m330 989: C3 F5
+  m330 989.25: E3 E5
+  m330 989.5: G3 D5
+  m330 989.75: C4 C5
+  m331 990: G2 G5
+  m331 990.25: G3 [G5]
+  m331 990.5: B3 F5
+  m331 990.75: G3 [F5]
+  m331 991: D3 D5
+  m331 991.25: G3 [D5]
+  m331 991.5: B2 [D5]
+  m331 991.75: D3 [D5]
+  m331 992: G2 [D5]
+  m331 992.25: B2 [D5]
+  m331 992.5: D3 F5
+  m331 992.75: G3 [F5]
+  m332 993: C3 E5
+  m332 993.25: D3 F5   <== the moment
+  m332 993.5: E3 G5
+  m332 993.75: C3 A5
+  m332 994: F3 C5
+  m332 994.25: E3 [C5]
+  m332 994.5: F3 [C5]
+  m332 994.75: D3 [C5]
+  m332 995: G3 B4
+  m332 995.25: F3 [B4]
+  m332 995.5: G3 [B4]
+  m332 995.75: G2 [B4]
+  m333 996: C3 E4 G4 C5
+  m333 996.25: E3 [E4 G4 C5]
+  m333 996.5: C3 [E4 G4 C5]
+  m333 996.75: G2 [E4 G4 C5]
+  m333 997: E2 [E4 G4 C5]
+  m333 997.25: C3 [E4 G4 C5]
+  m333 997.5: G2 [E4 G4 C5]
+  m333 997.75: E2 [E4 G4 C5]
+  m333 998: C2
+  m334 999: G3 B3 D4
+  m334 999.25: D5 [G3 B3]
+  m334 999.5: C#5 [G3 B3]
+  m334 999.75: D5 [G3 B3]
+  m334 1000: B4
+  m334 1000.25: D5
+  m334 1000.5: G4
+  m334 1000.75: B4
+  m334 1001: G3 B3 D4
+  m334 1001.25: G4 [G3 B3]   (last onset heard by the judging point)

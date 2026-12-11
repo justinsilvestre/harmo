@@ -1,0 +1,31 @@
+C021: early-choral-monteverdi-claudio-madrigals-book-4-08, measure 81, time 322 (quarter notes from the start)
+judging point: time 330 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V6/IV
+chord to judge: IV in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-08 around 322
+--- expert (main)
+m79       314.00   C: V6 [GM]
+m80       316.00   C: V6/IV [CM]
+m80       317.00   C: IV [FM]
+m80       319.00   C: V6/IV [CM]
+m81       321.00   C: IV [FM]
+m81       322.00   C: V6/IV [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m79 314: D4 [C4 G4]
+  m79 315: B3 [D4 G4]
+  m80 316: E3 C4 G4
+  m80 317: F3 A4 [C4]
+  m80 318: C4 [F3 C4 A4]
+  m80 319: E3 G4 [C4]
+  m81 320: E3 G3 C4 G4
+  m81 321: F3 A4 [C4]
+  m81 322: G3 [F3 C4 A4]   <== the moment
+  m81 323: E3 G4 [G3 C4]
+  m82 324: F3 A4
+  m82 325: A4 [F3 A4]
+  m82 326: A3 [A4]
+  m82 327: E4 [A3]
+  m83 328: E3 E4 E5
+  m83 329: G#3 [E3 E4 E5]
+  m83 330: D3 A3 F4 [E5]   (last onset heard by the judging point)

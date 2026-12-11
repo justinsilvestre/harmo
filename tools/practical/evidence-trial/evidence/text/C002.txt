@@ -1,0 +1,57 @@
+C002: quartets-beethoven-ludwig-van-op132-3, measure 114, time 324 (quarter notes from the start)
+judging point: time 332 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+chord to judge: V in D (D major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-3 around 324
+--- expert (main)
+m112      316.50   C: IV [FM]
+m113      317.50   C: ii [Dm]
+m113      319.50   C: V [GM]
+m114      321.50   D: V [AM]
+m114      323.50   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m112 316: C4 [C4 E5 A5]
+  m112 316.5: F4 A4 F5 [A5]
+  m113 317.5: A3 D4 F5 [F5]
+  m113 318: D3 [A3 F5]
+  m113 318.5: D4 A4 D5 [F5]
+  m113 319.5: G3 B4 G5 [D5]
+  m113 320: G2 [B4 D5 G5]
+  m113 320.5: G3 D4 B4 [G5]
+  m114 321.5: A3 C#4 A4 E5
+  m114 322: A2 [C#4 A4 E5]
+  m114 322.5: A3 [C#4 A4 E5]
+  m114 323: E4 [A3 C#4 E5]
+  m114 323.5: E5 A5 [A3 C#4]
+  m114 324: C#4 [A3 E5 A5]   <== the moment
+  m114 324.5: E4 G5 [A3 A5]
+  m114 325: A2 [E4 G5 A5]
+  m115 325.5: D2 D3 D4 A4 F#5 D6
+  m115 326: D3 D4 F#4 F#5
+  m115 326.5: F#6
+  m116 327: C#3 E4 A4
+  m116 327.25: E6 [C#3 E4 A4]
+  m116 327.5: C#4 E5 A5
+  m116 327.625: A5 [C#4 E5 A5]
+  m116 327.75: D6 [C#4 E5 A5]
+  m116 327.875: C#6 [C#4 E5 A5]
+  m116 328: B5
+  m116 328.125: A5
+  m116 328.25: B5
+  m116 328.375: C#6
+  m117 328.5: B2 B3 D4 D6
+  m117 329: B3 D4 B4 D5 F#5
+  m117 329.5: D6
+  m118 330: A2 C#4 F#4
+  m118 330.25: C#6 [A2 C#4 F#4]
+  m118 330.5: A3 C#5 F#5
+  m118 330.625: F#5 [A3 C#5 F#5]
+  m118 330.75: B5 [A3 C#5 F#5]
+  m118 330.875: A5 [A3 C#5 F#5]
+  m118 331: G5
+  m118 331.125: F#5
+  m118 331.25: G5
+  m118 331.375: A5
+  m119 331.5: G2 G3 B3 B5
+  m119 332: G3 D4 G4 B4 D5   (last onset heard by the judging point)

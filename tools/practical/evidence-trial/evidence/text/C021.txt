@@ -1,0 +1,86 @@
+C021: piano-sonatas-mozart-wolfgang-amadeus-k332-3, measure 123, time 366 (quarter notes from the start)
+judging point: time 374 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: IV | Bb: IV
+chord to judge: IV2 in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k332-3 around 366
+--- expert (main)
+m120      358.50   Bb: V6 [FM]
+m121      360.00   Bb: IV6 [EbM]
+m121      362.50   Bb: III6 [DM]
+m122      363.00   Bb: IV6 [EbM]
+m122      364.50   Bb: iii6 [Dm]
+m123      366.00   Bb: IV [EbM]
+--- expert (DT)
+m120      358.50   Bb: V6 [FM]
+m121      360.00   Bb: IV6 [EbM]
+m121      362.50   Bb: V6/vi [DM]
+m122      363.00   Bb: IV6 [EbM]
+m122      364.50   Bb: iii6 [Dm]
+m123      366.00   Bb: IV [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m120 358: D5
+  m120 358.25: Bb4
+  m120 358.5: A2 A3 C5
+  m120 358.75: A4 [A2 A3]
+  m120 359: F4 [A2 A3]
+  m120 359.25: A4 [A2 A3]
+  m120 359.5: C5
+  m120 359.75: A4
+  m121 360: G2 G3 Eb5
+  m121 360.25: Bb4 [G2 G3]
+  m121 360.5: G4 [G2 G3]
+  m121 360.75: Bb4 [G2 G3]
+  m121 361: Eb5 [G2 G3]
+  m121 361.25: Bb4 [G2 G3]
+  m121 361.5: Eb5 [G2 G3]
+  m121 361.75: Bb4 [G2 G3]
+  m121 362: Eb5 [G2 G3]
+  m121 362.25: Bb4 [G2 G3]
+  m121 362.5: F#2 F#3 D5
+  m121 362.75: A4 [F#2 F#3]
+  m122 363: G2 G3 Eb5
+  m122 363.25: Bb4 [G2 G3]
+  m122 363.5: G4 [G2 G3]
+  m122 363.75: Bb4 [G2 G3]
+  m122 364: Eb5
+  m122 364.25: Bb4
+  m122 364.5: F2 F3 D5
+  m122 364.75: A4 [F2 F3]
+  m122 365: F4 [F2 F3]
+  m122 365.25: A4 [F2 F3]
+  m122 365.5: D5
+  m122 365.75: A4
+  m123 366: Eb2 Eb3 G5   <== the moment
+  m123 366.25: Bb4 [Eb2 Eb3]
+  m123 366.5: G4 [Eb2 Eb3]
+  m123 366.75: Bb4 [Eb2 Eb3]
+  m123 367: G5 [Eb2 Eb3]
+  m123 367.25: Bb4 [Eb2 Eb3]
+  m123 367.5: G5 [Eb2 Eb3]
+  m123 367.75: Bb4 [Eb2 Eb3]
+  m123 368: G5 [Eb2 Eb3]
+  m123 368.25: Bb4 [Eb2 Eb3]
+  m123 368.5: D2 D3 F5
+  m123 368.75: Bb4 [D2 D3]
+  m124 369: C3
+  m124 369.25: G3
+  m124 369.5: Bb3
+  m124 369.75: G4
+  m124 370: Bb4
+  m124 370.25: E5
+  m124 370.5: F#3
+  m124 370.75: A3
+  m124 371: C4
+  m124 371.25: A4
+  m124 371.5: C5
+  m124 371.75: Eb5
+  m125 372: G3
+  m125 372.25: Bb3
+  m125 372.5: D4
+  m125 372.75: G4
+  m125 373: Bb4
+  m125 373.25: D5
+  m125 373.5: Eb3
+  m125 373.75: G3
+  m125 374: C4   (last onset heard by the judging point)

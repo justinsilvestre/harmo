@@ -1,0 +1,43 @@
+C027: openscore-liedercorpus-schumann-robert-frauenliebe-und-leben-op-42-1-seit-ich-ihn-gesehen, measure 28, time 82.5 (quarter notes from the start)
+judging point: time 90.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: i in c (C minor), as a Roman numeral
+
+=== openscore-liedercorpus-schumann-robert-frauenliebe-und-leben-op-42-1-seit-ich-ihn-gesehen around 82.5
+--- expert (main)
+m25        74.75   Bb: I6 [BbM]
+m26        75.00   Bb: V43 [FMm7]
+m26        76.50   Bb: I [BbM]
+m26        77.00   Bb: V2 [FMm7]
+m26        77.75   c: V43 [GMm7]
+m27        79.00   c: i [Cm]
+m27        80.00   c: V65 [GMm7]
+m28        82.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m25 74.75: D3 F3 Bb3 D4 F4 Bb4
+  m26 75: C3 F3 A3 Eb4 F4 Eb5
+  m26 76.5: Bb2 F3 Bb3 D4 F4 D5
+  m26 77: Eb3 F3 A3 C4 F4 C5
+  m26 77.5: B4 [Eb3 F3 A3 C4 F4]
+  m26 77.75: D3 F3 G3 B3 F4 [B4]
+  m27 78: D3 F3 G3 B3 F4 B4
+  m27 79: C3 C4 C5 [F3 G3 F4]
+  m27 80: B2 D4 D5 [F3 G3 F4]
+  m27 80.5: D5 [B2 F3 G3 D4 F4]
+  m28 81: Eb4 D5 [B2 G3 D4]
+  m28 82: C3 [G3 D4 Eb4 D5]
+  m28 82.5: C4 Eb4 [C3 G3 Eb4]   <== the moment
+  m28 83: A2 C5 [G3 C4 Eb4]
+  m28 83.5: F3 C5 [A2 C4 Eb4]
+  m29 84: D4 C5 [A2 F3 C4]
+  m29 85: Bb2 Bb4 [F3 C4 D4]
+  m29 85.5: Bb3 [Bb2 F3 D4 Bb4]
+  m29 86: Eb2 Eb3 G3 [Bb3 D4]
+  m29 86.5: E2 E3 [G3 Bb3 D4]
+  m30 87: F2 F3 D4 F4 [Bb3]
+  m30 87.5: Bb3 Bb4 [F2 F3 Bb3 D4]
+  m30 88: Eb3 C4 C5 [F2 F3 Bb3]
+  m30 89: F2 A3 [Eb3 C4 C5]
+  m30 89.5: Bb4 [F2 Eb3 A3 C4]
+  m30 89.75: Bb3 [F2 Eb3 A3 Bb4]
+  m31 90: F#1 F#2 D3 Bb3 Bb4   (last onset heard by the judging point)

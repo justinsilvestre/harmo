@@ -1,0 +1,74 @@
+C019: quartets-haydn-franz-joseph-op20-no2-4, measure 143, time 428.75 (quarter notes from the start)
+judging point: time 436.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: viio in C (C major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no2-4 around 428.75
+--- expert (main)
+m141      421.50   C: vi [Am]
+m142      423.00   C: ii [Dm]
+m142      424.50   C: viio [Bd]
+m143      426.00   C: iii [Em]
+m143      427.50   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m141 420.75: D3 F4 [G3 E4]
+  m141 421: C3 E4
+  m141 421.25: B2 D4
+  m141 421.5: A2 A3 C4 C5
+  m141 421.75: B3 D5 [A2 C4]
+  m141 422: C4 E5 [A2 C4]
+  m141 422.25: B3 D5 [A2 C4]
+  m141 422.5: A3 C5
+  m141 422.75: G3 B4
+  m142 423: D3 F3 F4 A4
+  m142 423.25: E3 G4 [F3 A4]
+  m142 423.5: F3 A4 [F3 A4]
+  m142 423.75: E3 G4 [F3 A4]
+  m142 424: D3 F4
+  m142 424.25: C3 E4
+  m142 424.5: B2 B3 D4 D5
+  m142 424.75: C4 E5 [B2 D4]
+  m142 425: D4 F5 [B2 D4]
+  m142 425.25: C4 E5 [B2 D4]
+  m142 425.5: B3 D5
+  m142 425.75: A3 C5
+  m143 426: E3 G3 G4 B4
+  m143 426.25: F3 A4 [G3 B4]
+  m143 426.5: G3 B4 [G3 B4]
+  m143 426.75: F3 A4 [G3 B4]
+  m143 427: E3 G4
+  m143 427.25: D3 F4
+  m143 427.5: C3 C4 E4 E5
+  m143 427.75: D4 F5 [C3 E4]
+  m143 428: E4 G5 [C3 E4]
+  m143 428.25: D4 F5 [C3 E4]
+  m143 428.5: C4 E5
+  m143 428.75: B3 D5   <== the moment
+  m144 429: F3 A3 A4 C5
+  m144 429.25: G3 B4 [A3 C5]
+  m144 429.5: A3 C5 [A3 C5]
+  m144 429.75: G3 B4 [A3 C5]
+  m144 430: F3 A4
+  m144 430.25: E3 G4
+  m144 430.5: D3 D4 F4 F5
+  m144 430.75: E4 G5 [D3 F4]
+  m144 431: F4 A5 [D3 F4]
+  m144 431.25: E4 G5 [D3 F4]
+  m144 431.5: D4 F5
+  m144 431.75: C4 E5
+  m145 432: B3 D4 D5
+  m145 432.25: E4 E5 [B3]
+  m145 432.5: F4 F5 [B3]
+  m145 432.75: E4 E5 [B3]
+  m145 433: D4 D5
+  m145 433.25: C4 C5
+  m145 433.5: B3 B4
+  m145 433.75: C4 C5
+  m145 434: D4 D5
+  m145 434.25: C4 C5
+  m145 434.5: B3 B4
+  m145 434.75: A3 A4
+  m146 435: G2 G3 G4
+  m146 435.5: G5 [G2 G3 G4]
+  m146 436: G5 [G2 G3]
+  m146 436.5: G4 [G2 G3]   (last onset heard by the judging point)

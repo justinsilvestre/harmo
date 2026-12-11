@@ -1,0 +1,45 @@
+C006: piano-sonatas-beethoven-ludwig-van-op002-no2-1, measure 237, time 474 (quarter notes from the start)
+judging point: time 482 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V2
+chord to judge: viio64 in A (A major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no2-1 around 474
+--- expert (main)
+m234      466.50   A: I [AM]
+m235      468.50   A: V7 [EMm7]
+m236      470.50   A: I [AM]
+m237      472.50   A: V2 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m233 466: D5
+  m234 466.5: E5
+  m234 467: F#5
+  m234 467.5: G#5
+  m234 468: A5
+  m235 468.5: E5
+  m235 469: E3 G#4 [E5]
+  m235 469.5: F#3 A4 [E5]
+  m235 470: G#3 B4 D5
+  m236 470.5: A3 E4 C#5
+  m236 471: A2 [E4 C#5]
+  m236 471.5: C#3
+  m236 472: D3
+  m237 472.5: E3
+  m237 473: G#3 E4 [E3]
+  m237 473.5: A3 F#4 [E3]
+  m237 474: D3 B3 G#4   <== the moment
+  m238 474.5: C#3 C#4 A4
+  m238 475: E3 E4
+  m238 475.5: C#3 A4
+  m238 476: A2 C#5
+  m239 476.5: G#2 B4 E5
+  m239 477: E2 G#4 [E5]
+  m239 477.5: F#2 A4 [E5]
+  m239 478: G#2 B4 D5
+  m240 478.5: A2 E4 C#5
+  m240 479: G#2 B4 [E4]
+  m240 479.5: F#2 A4 [E4]
+  m240 480: B2 D#4 B4
+  m241 480.5: E2 E3 B3 G#4
+  m241 481: B2 E4 [E2 B3]
+  m241 481.5: F#3 A3 D#4 A4 [E2]
+  m241 482: B2 B4 [E2 A3 D#4]   (last onset heard by the judging point)

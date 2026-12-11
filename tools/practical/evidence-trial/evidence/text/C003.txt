@@ -1,0 +1,40 @@
+C003: quartets-beethoven-ludwig-van-op132-5, measure 204, time 610 (quarter notes from the start)
+judging point: time 618 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7
+chord to judge: V7 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-5 around 610
+--- expert (main)
+m201      602.00   a: V6 [EM]
+m203      606.00   a: i6 [Am]
+m203      606.50   a: vio6 [F#d]
+m203      607.00   a: V6 [EM]
+m203      607.50   a: i6 [Am]
+m203      608.50   a: bi7 [Abmm7]
+m204      609.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m201 602: G#2 B3 E6 [E3]
+  m201 602.5: G#2 E3 B3 E6
+  m202 603: G#3 B3 E4 E5 E6
+  m202 604.5: B3 B4 [G#3 B3 E6]
+  m202 605: D4 D5 [G#3 B3 E6]
+  m202 605.5: A3 C4 C5 [E6]
+  m203 606: A3 C4 C5 [E6]
+  m203 606.5: A3 C4 D#6
+  m203 607: G#3 B3 E6
+  m203 607.5: A3 C4 D#6
+  m203 608: C3 E6 [C4]
+  m203 608.5: Ab2 C3 C4 F#6
+  m204 609: G2 D3 B3 G6
+  m204 609.5: Ab2 C3 C4 [G6]
+  m204 610: G2 D3 B3 [G6]   <== the moment
+  m204 610.5: Ab2 C3 C4 D6
+  m204 611: G2 D3 B3 F6
+  m204 611.5: G2 C3 C4 E6
+  m205 612: C3 G3 E4 C6
+  m205 613: B2 G3 G5 D6
+  m205 614: C3 G3 E5 E6
+  m206 615: F2 A4 C5 F6
+  m206 616: G2 G4 C5 E6
+  m206 617: G2 B4 F5 D6
+  m207 618: C3 G4 E5 C6   (last onset heard by the judging point)

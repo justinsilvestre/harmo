@@ -1,0 +1,37 @@
+C014: openscore-liedercorpus-holmes-augusta-mary-anne-contes-divins-3-le-chemin-du-ciel, measure 31, time 122.5 (quarter notes from the start)
+judging point: time 130.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V43
+chord to judge: viiø65 in E (E major), as a Roman numeral
+
+=== openscore-liedercorpus-holmes-augusta-mary-anne-contes-divins-3-le-chemin-du-ciel around 122.5
+--- expert (main)
+m30       116.00   E: V7/V [F#Mm7]
+m30       118.00   E: V7 [BMm7]
+m31       120.00   E: I [EM]
+m31       122.00   E: V43 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m29 114.5: E4 E5 [A4 C#5]
+  m29 115: C#4 [E4 A4 C#5 E5]
+  m29 115.5: E4 [E4 A4 C#5 E5]
+  m30 116: F#2 F#3 E4 G#4 E5
+  m30 116.5: C#4 A#4 [E4 G#4]
+  m30 118: B2 F#3 D#4 F#4 A4 C#5
+  m30 118.5: B3 B4 [D#4 F#4 A4]
+  m30 119.5: B3 [B3 D#4 A4 B4]
+  m31 120: E2 E3 C#4 E4 G#4 C#5
+  m31 120.5: B3 E4 B4 [E4 G#4]
+  m31 121.5: E4 [B3 E4 G#4 B4]
+  m31 122: F#2 F#3 D#4 A4 C#5
+  m31 122.5: B3 F#4 B4 [D#4 A4]   <== the moment
+  m31 123.5: F#4 [B3 D#4 A4 B4]
+  m32 124: G#2 G#3 E4 G#4 C#5
+  m32 124.5: B3 G#4 B4 [E4 G#4]
+  m32 125.5: G#4 [B3 E4 G#4 B4]
+  m32 126: A2 A3 F#4 E5
+  m32 126.5: C#4 A4 C#5 [F#4]
+  m33 128: B2 B3 G#4 B4 E5 F#5
+  m33 128.5: E4 C#5 E5 [G#4 B4]
+  m33 129: B4 [E4 G#4 B4 E5]
+  m33 129.5: G#4 [E4 G#4 B4 E5]
+  m33 130: F#2 F#3 E4 G#4 A#4 E5 G#5
+  m33 130.5: C#4 F#4 F#5 [E4 A#4 E5]   (last onset heard by the judging point)

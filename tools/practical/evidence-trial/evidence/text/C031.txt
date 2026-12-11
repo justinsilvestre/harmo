@@ -1,0 +1,27 @@
+C031: textbooks-kostka-stefan-tonal-harmony-ex19-6, measure 12, time 47.5 (quarter notes from the start)
+judging point: time 55.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: vi64 in Bb (B-flat major), as a Roman numeral
+
+=== textbooks-kostka-stefan-tonal-harmony-ex19-6 around 47.5
+--- expert (main)
+m11        40.00   Bb: V7 [FMm7]
+m12        44.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 39.5: A5
+  m10 39.75: Bb5
+  m11 40: F1 F2 F3 A3 C4 Eb4 F4 A4 C5 Eb5 C6
+  m11 41.5: A5
+  m11 41.75: Bb5
+  m11 42: F1 F2 F3 A3 C4 Eb4 F4 A4 C5 Eb5 C6
+  m11 43.5: A5
+  m11 43.6667: Bb5
+  m11 43.8333: C6
+  m12 44: Bb1 Bb2 F3 Bb3 F4 Bb4 D5 D6
+  m12 44.5: D4 [Bb1 Bb2 F4 Bb4 D5]
+  m12 45: Bb2 F3 Bb3 Bb5
+  m12 45.5: D4
+  m12 46: Bb2 F3 Bb3 F5
+  m12 46.5: D4
+  m12 47: Bb2 F3 Bb3 Bb5
+  m12 47.5: D4   <== the moment

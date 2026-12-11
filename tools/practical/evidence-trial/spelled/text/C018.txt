@@ -1,0 +1,128 @@
+C018: quartets-beethoven-ludwig-van-op130-3, measure 52, time 204.375 (quarter notes from the start)
+judging point: time 212.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: ii
+chord to judge: iii in Db (D-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-3 around 204.375
+--- expert (main)
+m50       197.00   Db: I6 [DbM]
+m50       198.00   Db: IV [GbM]
+m50       198.50   Db: V [AbM]
+m50       199.00   Db: I6 [DbM]
+m50       199.50   Db: I64 [DbM]
+m51       200.00   Db: ii6 [Ebm]
+m51       200.50   Db: V65 [AbMm7]
+m51       201.00   Db: I [DbM]
+m51       201.50   Db: I6 [DbM]
+m51       202.00   Db: ii [Ebm]
+m51       202.50   Db: V6 [AbM]
+m51       203.00   Db: I [DbM]
+m51       203.50   Db: I64 [DbM]
+m52       204.00   Db: ii [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m50 196.5: Gb2 C4 [Bb5]
+  m50 196.625: Bb3 [Gb2 Bb5]
+  m50 196.75: A4 Eb6 [Gb2]
+  m50 196.875: Bb4 [Gb2 Eb6]
+  m50 197: Ab5 [Gb2]
+  m50 197.5: F2 Bb3 [Ab5]
+  m50 197.625: Ab3 [F2 Ab5]
+  m50 197.75: G4 Db6 [F2]
+  m50 197.875: Ab4 [F2 Db6]
+  m50 198: Gb2 Bb3
+  m50 198.083: Ab3 [Gb2]
+  m50 198.167: Bb3 [Gb2 Ab3]
+  m50 198.25: Ab3 [Gb2]
+  m50 198.333: Bb3 [Gb2]
+  m50 198.417: Ab3 [Gb2 Bb3]
+  m50 198.5: Ab2 Bb3 Eb4
+  m50 198.583: Ab3 [Ab2 Eb4]
+  m50 198.667: Bb3 [Ab2 Ab3 Eb4]
+  m50 198.75: Ab3 [Ab2 Eb4]
+  m50 198.833: G3 [Ab2 Eb4]
+  m50 198.917: Ab3 [Ab2 G3 Eb4]
+  m50 199: F2 Ab3 Eb4
+  m50 199.083: Db4 [F2 Ab3]
+  m50 199.167: Eb4 [F2 Ab3 Db4]
+  m50 199.25: Db4 Db5 [F2 Ab3]
+  m50 199.333: Eb4 [F2 Ab3 Db5]
+  m50 199.375: Eb5 [F2 Ab3 Eb4]
+  m50 199.417: Db4 [F2 Ab3 Eb4 Eb5]
+  m50 199.5: Ab2 Eb4 F4 F5
+  m50 199.583: Db4 [Ab2 F4 F5]
+  m50 199.667: Eb4 [Ab2 Db4 F4 F5]
+  m50 199.75: Db4 Db5 [Ab2 F4]
+  m50 199.833: C4 [Ab2 F4 Db5]
+  m50 199.917: Db4 [Ab2 C4 F4 Db5]
+  m51 200: Gb2 Eb4 Eb5
+  m51 200.25: Eb3 [Gb2 Eb5]
+  m51 200.375: F3 [Gb2 Eb5]
+  m51 200.5: C3 Gb3 Eb4 Ab4
+  m51 200.75: Eb3 [C3 Eb4 Ab4]
+  m51 201: Db3 F3 Ab3 Ab4
+  m51 201.5: F3 Db4 Ab5
+  m51 202: Eb3 Bb4 Gb5
+  m51 202.083: Ab4 [Eb3 Gb5]
+  m51 202.167: Bb4 [Eb3 Ab4 Gb5]
+  m51 202.25: C3 Ab4 [Gb5]
+  m51 202.333: Bb4 [C3 Gb5]
+  m51 202.375: Db3 [Bb4 Gb5]
+  m51 202.417: Ab4 [Db3 Bb4 Gb5]
+  m51 202.5: Eb3 Bb4 Ab5
+  m51 202.583: Ab4 [Eb3 Ab5]
+  m51 202.667: Bb4 [Eb3 Ab4 Ab5]
+  m51 202.75: C3 Ab4 [Ab5]
+  m51 202.833: G4 [C3 Ab5]
+  m51 202.917: Ab4 [C3 G4 Ab5]
+  m51 203: Db3 Bb3 Ab4 F5
+  m51 203.083: Ab3 [Db3 Ab4 F5]
+  m51 203.167: Bb3 [Db3 Ab3 Ab4 F5]
+  m51 203.25: Ab3 Db5 [Db3 F5]
+  m51 203.333: Bb3 [Db3 Db5 F5]
+  m51 203.375: Eb5 [Db3 Bb3 F5]
+  m51 203.417: Ab3 [Db3 Bb3 Eb5 F5]
+  m51 203.5: Ab2 Bb3 F5 Ab5
+  m51 203.583: Ab3 [Ab2 F5 Ab5]
+  m51 203.667: Bb3 [Ab2 Ab3 F5 Ab5]
+  m51 203.75: Ab3 Db5 [Ab2 Ab5]
+  m51 203.833: G3 [Ab2 Db5 Ab5]
+  m51 203.917: Ab3 [Ab2 G3 Db5 Ab5]
+  m52 204: Eb3 Ab4 C5 Gb5
+  m52 204.25: Eb4 [Ab4 C5 Gb5]
+  m52 204.375: F4 [Ab4 C5 Gb5]   <== the moment
+  m52 204.5: Eb4 Gb4 Ab4 C6
+  m52 204.75: Eb4 Gb4 [Ab4 C6]
+  m52 205: Db4 F4 Db6
+  m52 205.25: F4 [Db4 F4 Db6]
+  m52 205.5: A2 F3 F4 C5 F5 F6
+  m52 206.25: F6 [A2 F3 F4 C5 F5]
+  m52 206.5: C6 [A2 F3 F4 C5 F5]
+  m52 206.75: F5 [A2 F3 F4 C5]
+  m52 207: C5 [A2 F3 F4 C5]
+  m52 207.25: F4 C6 [A2 F3 C5]
+  m52 207.5: C4 [A2 F3]
+  m52 207.75: F3 A3 F4 C5 D6
+  m52 207.875: Eb6 [F3 A3 F4 C5]
+  m53 208: F2 F4 A4 C5 Eb6
+  m53 208.25: G3 Bb3 Eb4 F4 C5
+  m53 208.5: F3 A3 Eb4 F4 C5
+  m53 208.75: A3 C4 Eb4 F4 C5
+  m53 208.875: F4 [A3 C4 F4 C5]
+  m53 209: Bb3 D4 F4 Bb4 D5
+  m53 209.25: G3 F4 D5 F5 [D4]
+  m53 209.5: F3 F4 D5 F5
+  m53 209.75: B3 F4 D5 F5
+  m53 209.875: G5 [B3 F4 D5]
+  m53 210: C4 F4 A4 Eb5
+  m53 210.25: Eb2 A3 F5 C6
+  m53 210.375: D2 [A3 F5 C6]
+  m53 210.5: Eb2 F4 F5 C6
+  m53 210.75: F2 F4 A4 F5 C6
+  m53 210.875: D6 [F2 F4 A4 F5]
+  m53 211: D2 F4 Bb4 F5 Bb5
+  m53 211.25: G2 Bb3 Eb5 Eb6
+  m53 211.5: F2 C4 A5 Eb6
+  m53 211.75: A2 F4 C6 Eb6
+  m53 211.875: F6 [A2 F4 C6]
+  m54 212: Bb2 F4 F5 D6
+  m54 212.25: C3 Eb4 A4 C6   (last onset heard by the judging point)

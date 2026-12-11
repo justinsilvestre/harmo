@@ -1,0 +1,32 @@
+C007: early-choral-bach-johann-sebastian-chorales-234, measure 7, time 19 (quarter notes from the start)
+judging point: time 27 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: vi
+chord to judge: vi2 in F (F major), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-234 around 19
+--- expert (main)
+m4         11.00   F: IV [BbM]
+m5         12.00   F: viio6 [Ed]
+m5         13.00   F: ii [Gm]
+m5         14.00   F: V7 [CMm7]
+m6         15.00   F: I [FM]
+m7         18.00   F: vi [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 11: Bb3 F4 D5
+  m5 12: G3 Bb3 G4 E5
+  m5 12.5: C4 A4 [G3 E5]
+  m5 13: D4 Bb4 D5 [G3]
+  m5 14: C3 C4 E5 [Bb4]
+  m6 15: F3 C4 A4 F5
+  m6 17: F2 [C4 A4 F5]
+  m7 18: D3 D4 F4 A4
+  m7 19: C3 [D4 F4 A4]   <== the moment
+  m7 20: Bb2 D4 F4 Bb4
+  m8 21: A2 C4 F4 C5
+  m8 21.5: D4 [A2 C4 C5]
+  m8 22: G2 E4 Bb4 [C4]
+  m8 23: F2 C4 F4 A4
+  m9 24: C3 C4 E4 G4
+  m9 25: Bb2 [C4 E4 G4]
+  m9 26: A2 C4 F#4 A4
+  m10 27: G2 D4 G4 Bb4   (last onset heard by the judging point)

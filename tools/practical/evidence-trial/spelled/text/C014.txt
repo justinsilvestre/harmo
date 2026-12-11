@@ -1,0 +1,23 @@
+C014: textbooks-kostka-stefan-tonal-harmony-ex18-4, measure 3, time 4 (quarter notes from the start)
+judging point: time 12 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V2
+chord to judge: viio6/IV in C (C major), as a Roman numeral
+
+=== textbooks-kostka-stefan-tonal-harmony-ex18-4 around 4
+--- expert (main)
+m1          0.00   C: I [CM]
+m3          4.00   C: V2 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: G5
+  m2 1: C4 G4 F5
+  m2 2: E5 [C4 G4]
+  m2 3: F5 [C4 G4]
+  m3 4: F4 G4 E5   <== the moment
+  m3 5: D5 [F4 G4]
+  m3 6: B4 [F4 G4]
+  m4 7: E4 G4 C5
+  m4 8: D4 B4 F5
+  m4 9: C4 C5 E5
+  m5 10: G4 C5 E5
+  m5 11: B4 D5 [G4]
+  m5 12: B3 D5   (last onset heard by the judging point)

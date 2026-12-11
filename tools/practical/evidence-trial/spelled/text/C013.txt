@@ -1,0 +1,84 @@
+C013: quartets-beethoven-ludwig-van-op132-1, measure 55, time 219 (quarter notes from the start)
+judging point: time 227 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7
+chord to judge: ii6 in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-1 around 219
+--- expert (main)
+m54       212.00   F: IV [BbM]
+m55       216.00   F: V7 [CMm7]
+m55       217.50   F: I64 [FM]
+m55       218.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m53 211: F4 C#6 [F4]
+  m53 211.333: G3 [F4 C#6]
+  m53 211.667: F3 [G3 F4 C#6]
+  m54 212: Bb2 Bb3 Eb6
+  m54 212.333: C4 [Bb2 Bb3 Eb6]
+  m54 212.667: Bb3 [Bb2 Bb3 C4 Eb6]
+  m54 213: F4 D6 [Bb3]
+  m54 213.333: G3 [Bb3 F4 D6]
+  m54 213.5: C6 [G3 Bb3 F4]
+  m54 213.667: F3 [G3 Bb3 F4 C6]
+  m54 214: Bb2 D5 Bb5
+  m54 214.333: C4 [Bb2 D5 Bb5]
+  m54 214.667: Bb3 [Bb2 C4 D5 Bb5]
+  m54 215: F4 C6 [D5]
+  m54 215.333: G3 [F4 D5 C6]
+  m54 215.5: D6 [G3 F4 D5]
+  m54 215.667: F3 [G3 F4 D5 D6]
+  m55 216: C3 C6
+  m55 216.333: Bb3 [C3 C6]
+  m55 216.5: G4 [C3 Bb3 C6]
+  m55 216.667: A3 [C3 Bb3 G4 C6]
+  m55 216.75: F4 [C3 A3 C6]
+  m55 217: E4 F4 [C6]
+  m55 217.25: F4 [F4 C6]
+  m55 217.333: G3 [F4 C6]
+  m55 217.5: G4 A5 [G3 F4]
+  m55 217.667: F3 [G3 F4 G4 A5]
+  m55 217.75: F4 [F3 F4 A5]
+  m55 218: C3 Bb5
+  m55 218.333: C4 [C3 Bb5]
+  m55 218.5: F4 [C3 C4 Bb5]
+  m55 218.667: Bb3 [C3 C4 F4 Bb5]
+  m55 218.75: E4 [C3 Bb3 Bb5]
+  m55 219: Bb3 D4 G4 [Bb5]   <== the moment
+  m55 219.25: E4 [Bb3 G4 Bb5]
+  m55 219.333: A3 [Bb3 E4 G4 Bb5]
+  m55 219.5: F4 E5 [A3 Bb3 G4]
+  m55 219.667: G3 [A3 Bb3 F4 G4 E5]
+  m55 219.75: E4 [G3 Bb3 G4 E5]
+  m56 220: C3
+  m56 220.333: D5 [C3]
+  m56 220.5: G5 [C3 D5]
+  m56 220.667: C5 [C3 D5 G5]
+  m56 220.75: F5 [C3 C5]
+  m56 221: F4 E5 [C3]
+  m56 221.25: F5 [C3 F4]
+  m56 221.333: D4 [C3 F4 F5]
+  m56 221.5: A2 G5 [D4 F4]
+  m56 221.667: C4 [A2 D4 F4 G5]
+  m56 221.75: F5 [A2 C4 F4]
+  m56 222: Bb2 G3 E5
+  m56 222.25: G5 [Bb2 G3]
+  m56 222.333: D5 [Bb2 G3 G5]
+  m56 222.5: A5 [Bb2 G3 D5]
+  m56 222.667: C5 [Bb2 G3 D5 A5]
+  m56 222.75: Bb5 [Bb2 G3 C5]
+  m56 223: G4 C6 [Bb2]
+  m56 223.25: C#6 [Bb2 G4]
+  m56 223.333: D4 [Bb2 G4 C#6]
+  m56 223.5: E2 D6 [D4 G4]
+  m56 223.667: C4 [E2 D4 G4 D6]
+  m56 223.75: Bb5 [E2 C4 G4]
+  m57 224: F2 C4 A4 A5
+  m57 224.5: G2 [C4 A4 A5]
+  m57 224.75: F2 [C4 A4 A5]
+  m57 225: E2 Bb3 Bb4 G5
+  m57 225.5: F2 [Bb3 Bb4 G5]
+  m57 225.75: G2 [Bb3 Bb4 G5]
+  m57 226: A2 A3 C5 F5
+  m57 226.5: Bb2 [A3 C5 F5]
+  m57 226.75: A2 [A3 C5 F5]
+  m57 227: G2 E4 C5 E5   (last onset heard by the judging point)

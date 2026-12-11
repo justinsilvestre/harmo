@@ -1,0 +1,76 @@
+C022: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-07, measure 28, time 109 (quarter notes from the start)
+judging point: time 117 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: IV6
+chord to judge: ii in Eb (E-flat major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-07 around 109
+--- expert (main)
+m26       102.00   Eb: ii7 [Fmm7]
+m26       103.00   Eb: V64 [BbM]
+m27       104.00   Eb: I [EbM]
+m27       105.00   Eb: viiø65 [Ddm7]
+m27       106.00   Eb: I [EbM]
+m28       108.00   Eb: IV6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m26 101: Eb4 [G3]
+  m26 101.5: Eb4 [G3]
+  m26 102: F3 Eb4
+  m26 102.25: Ab4 [F3 Eb4]
+  m26 102.5: Bb4 [F3 Eb4]
+  m26 102.75: C5 [F3 Eb4]
+  m26 103: D4 Bb4 [F3]
+  m26 103.25: Ab4 [F3 D4]
+  m26 103.5: G4 [F3 D4]
+  m26 103.75: F4 [F3 D4]
+  m27 104: Eb3 Eb4 G4
+  m27 104.25: Eb5 [Eb3 Eb4]
+  m27 104.5: F5 [Eb3 Eb4]
+  m27 104.75: G5 [Eb3 Eb4]
+  m27 105: Ab3 F5 [Eb3]
+  m27 105.25: Eb5 [Eb3 Ab3]
+  m27 105.5: F3 D5 [Ab3]
+  m27 105.75: C5 [F3 Ab3]
+  m27 106: G3 Bb4 [Ab3]
+  m27 106.5: F3 C5 [Ab3]
+  m27 106.75: D5 [F3 Ab3]
+  m27 107: Eb3 G3 Eb5
+  m27 107.25: D5 [Eb3 G3]
+  m27 107.5: D3 C5 [G3]
+  m27 107.75: Bb4 [D3 G3]
+  m28 108: C3 C4 Ab4
+  m28 108.25: Eb3 G4 [C4]
+  m28 108.5: F3 F4 [C4]
+  m28 108.75: G3 Eb4 [C4]
+  m28 109: F3 Ab4 [C4]   <== the moment
+  m28 109.25: Eb3 [C4 Ab4]
+  m28 109.5: D3 Ab4 [C4]
+  m28 109.75: C3 [C4 Ab4]
+  m28 110: Eb3 Bb3 Ab4
+  m28 110.25: D3 [Bb3 Ab4]
+  m28 110.5: C3 [Bb3 Ab4]
+  m28 110.75: Bb2 [Bb3 Ab4]
+  m28 111: Eb3 G4 [Bb3]
+  m28 111.25: D4 [Eb3 G4]
+  m28 111.5: D3 Eb4 [G4]
+  m28 111.75: F4 [D3 G4]
+  m29 112: C3 Eb4 [G4]
+  m29 112.25: D4 [C3 G4]
+  m29 112.5: C4 [C3 G4]
+  m29 112.75: Bb3 [C3 G4]
+  m29 113: Eb4 A4 [C3]
+  m29 113.25: C3 [Eb4 A4]
+  m29 113.5: D3 C4 [A4]
+  m29 113.75: Eb3 [C4 A4]
+  m29 114: D3 F4 Bb4
+  m29 114.25: C3 [F4 Bb4]
+  m29 114.5: Bb2 C5 [F4]
+  m29 114.75: A2 [F4 C5]
+  m29 115: Bb2 D5 [F4]
+  m29 115.25: F4 [Bb2 D5]
+  m29 115.5: Bb3 G4 [D5]
+  m29 115.75: Ab4 [Bb3 D5]
+  m30 116: Eb3 Bb3 G4 [D5]
+  m30 116.25: F4 [Eb3 Bb3 D5]
+  m30 116.5: Eb4 [Eb3 Bb3 D5]
+  m30 116.75: D4 [Eb3 Bb3 D5]
+  m30 117: Eb4 G4 [Eb3 D5]   (last onset heard by the judging point)

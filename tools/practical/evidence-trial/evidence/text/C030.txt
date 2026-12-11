@@ -1,0 +1,40 @@
+C030: orchestral-haydn-franz-joseph-symphony-104-1, measure 138, time 550 (quarter notes from the start)
+judging point: time 558 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V
+chord to judge: V7 in e (E minor), as a Roman numeral
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 550
+--- expert (main)
+m137      544.00   e: V [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m136 542: A#2 A#3 E5 [C#6]
+  m136 543: A#2 A#3 [E5 C#6]
+  m137 544: B2 B3 D#5
+  m137 544.5: F#5 [B2 B3]
+  m137 545: B2 B3 B5
+  m137 545.5: F#5 [B2 B3]
+  m137 546: B2 B3 D#5
+  m137 546.5: F#5 [B2 B3]
+  m137 547: B2 B3 D#5
+  m137 547.5: F#5 [B2 B3]
+  m138 548: C3 C4 D#5
+  m138 548.5: F#5 [C3 C4]
+  m138 549: D#5 [C3 C4]
+  m138 549.5: F#5 [C3 C4]
+  m138 550: B2 B3 D#5   <== the moment
+  m138 550.5: F#5 [B2 B3]
+  m138 551: D#5 [B2 B3]
+  m138 551.5: F#5 [B2 B3]
+  m139 552: A4 D#5 B5
+  m139 552.5: F#5 [A4 B5]
+  m139 553: A4 B5
+  m139 553.5: F#5 [A4 B5]
+  m139 554: A4 D#5 [B5]
+  m139 554.5: F#5 [A4 B5]
+  m139 555: A4 D#5 B5
+  m139 555.5: F#5 [A4 B5]
+  m140 556: B4 D#5 [B5]
+  m140 556.5: F#5 [B4 B5]
+  m140 557: D#5 B5 [B4]
+  m140 557.5: F#5 [B4 B5]
+  m140 558: A4 D#5 [B5]   (last onset heard by the judging point)

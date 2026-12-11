@@ -1,0 +1,79 @@
+C023: openscore-liedercorpus-schubert-franz-winterreise-d-911-08-ruckblick, measure 38, time 112 (quarter notes from the start)
+judging point: time 120 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: IV
+chord to judge: IV+ in G (G major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-08-ruckblick around 112
+--- expert (main)
+m36       105.00   G: V7 [DMm7]
+m36       106.00   G: I [GM]
+m36       106.50   G: V7 [DMm7]
+m37       108.00   G: I [GM]
+m38       111.50   G: ii [Am]
+m38       112.00   G: IV [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m35 104: G3 D5
+  m35 104.25: D4 [G3]
+  m35 104.5: B3 G4 D5
+  m35 104.75: D4 [B3 G4]
+  m36 105: D3 A4 D5
+  m36 105.25: D4 [D3 A4]
+  m36 105.5: A3 C5 D5
+  m36 105.75: D4 [A3 C5]
+  m36 106: G3 B4 D5
+  m36 106.25: D4 [G3 B4]
+  m36 106.5: D3 A4 D5
+  m36 106.75: D4 [D3 A4]
+  m36 107: A3 C5 D5
+  m36 107.25: D4 [A3 C5]
+  m36 107.5: C4 F#4 D5 E5
+  m36 107.75: D4 [C4 E5]
+  m37 108: B3 G4 D5
+  m37 108.25: D4 [B3 D5]
+  m37 108.5: D5 [B3 D5]
+  m37 108.75: D4 [B3 D5]
+  m37 109: G3 B4 D5
+  m37 109.25: D4 [G3 B4]
+  m37 109.5: D5 [G3 B4]
+  m37 109.75: D4 [G3 B4]
+  m37 110: D5
+  m37 110.25: D4
+  m37 110.5: D3 A4 D5
+  m37 110.75: D4 [D3 A4]
+  m38 111: G3 B4 D5
+  m38 111.25: D4 [G3 B4]
+  m38 111.5: A3 C5 D5
+  m38 111.75: D4 [A3 C5]
+  m38 112: C4 D5 E5   <== the moment
+  m38 112.25: D4 [C4 E5]
+  m38 112.5: B3 D5
+  m38 112.75: D4 [B3 D5]
+  m38 113: A3 F#4 C5 D5
+  m38 113.25: D4 [A3 C5]
+  m38 113.5: G3 G4 B4 D5
+  m38 113.75: D4 [G3 B4]
+  m39 114: D3 F#4 A4 D5
+  m39 114.25: D4 [D3 A4]
+  m39 114.5: F#4 A4 D5 [D3 A4]
+  m39 114.75: D4 [D3 A4]
+  m39 115: F#4 A4 D5 [D3 A4]
+  m39 115.25: D4 [D3 A4]
+  m39 115.5: F#3 F#4 A4 D5 [A4]
+  m39 115.75: D4 [F#3 A4]
+  m39 116: A3 F#4 A4 D5
+  m39 116.25: D4 [A3]
+  m39 116.5: C4 F#4 A4 D5
+  m39 116.75: D4 [C4 D5]
+  m40 117: B3 F#4 D#5
+  m40 117.25: A4 D#5 [B3 F#4 D#5]
+  m40 117.5: B3 E4 E5
+  m40 117.75: A4 E5 [B3 E4 E5]
+  m40 118: B3 D#4 G5
+  m40 118.25: A4 G5 [B3 D#4 G5]
+  m40 118.5: B3 D#4 [G5]
+  m40 118.75: A4 F#5 [B3 D#4]
+  m40 119: B3 E4 E5
+  m40 119.25: A4 E5 [B3 E4 E5]
+  m40 119.5: B3 F#4 D#5
+  m40 119.75: A4 D#5 [B3 F#4 D#5]
+  m41 120: C4 D#4 F#5   (last onset heard by the judging point)

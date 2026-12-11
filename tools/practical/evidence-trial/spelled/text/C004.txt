@@ -1,0 +1,44 @@
+C004: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-04-standchen, measure 52, time 153 (quarter notes from the start)
+judging point: time 161 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+chord to judge: V+ in D (D major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-04-standchen around 153
+--- expert (main)
+m50       147.00   D: i [Dm]
+m51       150.00   D: iio6 [Ed]
+m52       153.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m49 145: F#3 A3 D4 [F#4 D5 F#5]
+  m49 145.5: D3 F#3 A3 [F#4 D5 F#5]
+  m49 146: F#3 A3 D4 [F#4 D5 F#5]
+  m49 146.5: D3 F#3 A3 [F#4 D5 F#5]
+  m50 147: D2 D3 F4 D5 F5
+  m50 147.5: D3 F3 A3 [F4 D5 F5]
+  m50 148: F3 A3 D4 [F4 F5]
+  m50 148.5: D3 F3 A3 [F4 F5]
+  m50 149: F3 A3 D4 D5 [F4 F5]
+  m50 149.5: D3 F3 A3 [F4 D5 F5]
+  m51 150: G1 G2 E4 Bb4 E5
+  m51 150.5: E3 G3 [E4 Bb4 E5]
+  m51 151: G3 Bb3 [E4 Bb4 E5]
+  m51 151.5: E3 G3 [E4 Bb4 E5]
+  m51 152: G3 Bb3 [E4 Bb4 E5]
+  m51 152.5: E3 G3 [E4 Bb4 E5]
+  m52 153: A1 A2 C#4 A4 C#5   <== the moment
+  m52 153.5: E3 G3 [C#4 A4 C#5]
+  m52 154: G3 A3 [C#4 A4 C#5]
+  m52 154.5: E3 G3 [C#4 A4 C#5]
+  m52 155: G3 A3 [C#4 A4 C#5]
+  m52 155.5: E3 G3 [C#4 A4 C#5]
+  m53 156: D2 D4 F#4 D5
+  m53 156.5: D3 F#3 [D4 F#4 D5]
+  m53 157: F#3 A3 [D4 F#4 D5]
+  m53 157.5: D3 F#3 [D4 F#4 D5]
+  m53 158: F#3 A3 F#4 A4 [F#4]
+  m53 158.5: D3 F#3 [F#4 A4]
+  m54 159: D2 G4 Bb4
+  m54 159.5: D3 G3 [G4 Bb4]
+  m54 160: G3 Bb3 [G4 Bb4]
+  m54 160.5: D3 G3 [G4 Bb4]
+  m54 161: G3 Bb3 Bb4 D5   (last onset heard by the judging point)

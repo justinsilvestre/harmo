@@ -1,0 +1,48 @@
+C016: openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-5-unmindful-of-the-roses, measure 12, time 35 (quarter notes from the start)
+judging point: time 43 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: viio2/V
+chord to judge: V/V in E (E major), as a Roman numeral
+
+=== openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-5-unmindful-of-the-roses around 35
+--- expert (main)
+m10        27.00   E: viiø2 [D#dm7]
+m10        28.00   E: viio2 [D#dd7]
+m10        29.00   E: V7 [BMm7]
+m11        30.00   E: viio7/V [A#dd7]
+m11        32.00   E: iv [Am]
+m12        33.00   E: I6 [EM]
+m12        35.00   E: viio2/V [A#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 27: C#2 C#3 D#5
+  m10 27.5: A3 D#4 F#4 A4 [C#2 C#3 D#5]
+  m10 28: C2 C3 A3 D#4 G#4 [D#5]
+  m10 28.5: A3 D#4 F#4 [C2 C3 D#5]
+  m10 29: B1 B2 A3 D#4 E#4 [D#5]
+  m10 29.5: A3 D#4 F#4 [B1 B2]
+  m11 30: A#1 A#2 E5
+  m11 30.5: G3 C#4 G4 [A#1 A#2 E5]
+  m11 31: G3 C#4 F#4 [A#1 A#2 E5]
+  m11 31.5: G3 C#4 E4 [A#1 A#2 E5]
+  m11 32: A1 A2 E4
+  m11 32.5: C4 E4 C5 [A1 A2 E4]
+  m12 33: G#1 G#2 B4
+  m12 33.5: B3 E4 B4 [G#1 G#2 B4]
+  m12 34: C#4 E4 B4 C#5 [G#1 G#2 B4]
+  m12 34.5: D#4 B4 D#5 [G#1 G#2 B4]
+  m12 35: G1 G2 F#4 A#4 C#5 F#5   <== the moment
+  m12 35.5: E4 A#4 C#5 E5 [G1 G2]
+  m13 36: F#1 F#2 A4
+  m13 36.5: E4 A4 C5 E5 [F#1 F#2 A4]
+  m13 37: E4 A4 D5 [F#1 F#2 A4]
+  m13 37.5: E4 A4 C5 [F#1 F#2 A4]
+  m13 38: C4 E4 B4 [F#1 F#2]
+  m13 38.5: C4 E4 A4 [F#1 F#2]
+  m14 39: B1 B2 G#4
+  m14 39.5: B3 D#4 G#4 B4 [B1 B2 G#4]
+  m14 40: B#3 D#4 G#4 B#4 [B1 B2 G#4]
+  m14 40.5: C#4 G#4 B4 C#5 [B1 B2 G#4]
+  m14 41: D4 G#4 B4 D5 [B1 B2 G#4]
+  m14 41.5: D#4 G#4 B4 D#5 [G#4]
+  m15 42: E2 B2 [G#4]
+  m15 42.5: E4 G#4 B4 E5 [E2 B2]
+  m15 43: D#4 G#4 B4 D#5 [E2 B2]   (last onset heard by the judging point)

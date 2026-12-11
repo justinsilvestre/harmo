@@ -1,0 +1,101 @@
+C009: piano-sonatas-mozart-wolfgang-amadeus-k576-3, measure 143, time 284.25 (quarter notes from the start)
+judging point: time 292.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V43 | D: V43
+chord to judge: viio6 in D (D major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k576-3 around 284.25
+--- expert (main)
+m139      276.50   D: vi [Bm]
+m139      277.00   D: V65/V [EMm7]
+m139      277.50   D: V2 [AMm7]
+m140      278.00   D: I6 [DM]
+m140      278.50   D: IV [GM]
+m140      279.00   D: I64 [DM]
+m140      279.50   D: V7 [AMm7]
+m141      280.00   D: I [DM]
+m141      281.50   D: viio6/vi [A#d]
+m142      282.00   D: vi [Bm]
+m142      282.50   D: iii6 [F#m]
+m142      283.00   D: IV [GM]
+m142      283.50   D: I6 [DM]
+m143      284.00   D: V43 [AMm7]
+--- expert (DT)
+m139      276.50   D: vi [Bm]
+m139      277.00   D: V65/V [EMm7]
+m139      277.50   D: V2 [AMm7]
+m140      278.00   D: I6 [DM]
+m140      278.50   D: IV [GM]
+m140      279.00   D: I64 [DM]
+m140      279.50   D: V7 [AMm7]
+m141      280.00   D: I [DM]
+m141      281.50   D: viio6/vi [A#d]
+m142      282.00   D: vi [Bm]
+m142      282.50   D: iii6 [F#m]
+m142      283.00   D: IV [GM]
+m142      283.50   D: I6 [DM]
+m143      284.00   D: V43 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m139 276.333: A#3 [C#4 F#4 E5]
+  m139 276.5: B3 D5 [F#4]
+  m139 276.667: D4 [F#4 D5]
+  m139 276.833: B3 [D4 F#4 D5]
+  m139 277: G#3 E4 [D5]
+  m139 277.167: B3 [E4 D5]
+  m139 277.333: G#3 [B3 E4 D5]
+  m139 277.5: G3 C#5 [E4]
+  m139 277.667: A3 [E4 C#5]
+  m139 277.833: G3 [A3 E4 C#5]
+  m140 278: F#3 D5
+  m140 278.167: D6 [F#3]
+  m140 278.333: A5 [F#3 D6]
+  m140 278.5: G3 B5
+  m140 278.667: D6 [G3]
+  m140 278.833: G5 [G3 D6]
+  m140 279: A3 F#5
+  m140 279.167: A5 [A3]
+  m140 279.333: D5 [A3 A5]
+  m140 279.5: A2 E5
+  m140 279.667: G5 [A2]
+  m140 279.833: C#5 [A2 G5]
+  m141 280: D3 D5
+  m141 281: D4 A4 F#5
+  m141 281.5: C#4 A#4 E5
+  m142 282: B3 B4 D5
+  m142 282.5: A3 F#4 C#5
+  m142 283: G3 G4 B4
+  m142 283.5: F#3 D4 A4
+  m143 284: E3 C#4 A4
+  m143 284.25: G4 [E3 C#4]   <== the moment
+  m143 284.5: D3 D4 F#4
+  m143 285: A4
+  m143 285.5: F#3 A3 [A4]
+  m144 286: B3 D4 [A4]
+  m144 286.25: G4 [B3 D4]
+  m144 286.5: A3 C#4 [G4]
+  m144 286.75: F#4 [A3 C#4]
+  m144 287: G3 B3 [F#4]
+  m144 287.25: E4 [G3 B3]
+  m144 287.5: G#3 B3 [E4]
+  m144 287.75: D4 [G#3 B3]
+  m145 288: A3 D4 F#4
+  m145 288.5: C#4 E4 [A3]
+  m145 289: D4 A4 F#5
+  m145 289.167: G5 [D4 A4]
+  m145 289.333: F#5 [D4 A4 G5]
+  m145 289.5: C#4 E5 [A4]
+  m145 289.667: G#5 [C#4 A4]
+  m145 289.833: A5 [C#4 A4 G#5]
+  m146 290: B3 F#4 D5
+  m146 290.167: E5 [B3 F#4]
+  m146 290.333: D5 [B3 F#4 E5]
+  m146 290.5: A3 C#5 [F#4]
+  m146 290.667: E#5 [A3 F#4]
+  m146 290.833: F#5 [A3 F#4 E#5]
+  m146 291: G3 D4 B4
+  m146 291.167: C5 [G3 D4]
+  m146 291.333: B4 [G3 D4 C5]
+  m146 291.5: F#3 A4 [D4]
+  m146 291.667: C#5 [F#3 D4]
+  m146 291.833: D5 [F#3 D4 C#5]
+  m147 292: E3 C#4 A4
+  m147 292.25: G4 [E3 C#4]   (last onset heard by the judging point)
