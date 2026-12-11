@@ -48,6 +48,7 @@ const USAGE: &str = "usage:
   harmo probe-lost [--set NAME]... [--facts|--causes [--limit N]]
   harmo probe-both-chords [--set NAME]... [--json]
   harmo probe-layer-offers [--set NAME]...
+  harmo probe-harmonies [--set NAME]...
   harmo probe-recovery [--set NAME]...
   harmo probe-ranked-low [--set NAME]... [--contrast [--form FILE]]
   harmo practical-sample [--set NAME]... [--count N] [--seed N] [--trials | --alternatives [--only RULE]] | --at PLACES.json
@@ -104,6 +105,7 @@ fn main() {
         Some("probe-both-keys") => probe_both_keys(&args),
         Some("probe-added-keys") => probe_added_keys(&args),
         Some("probe-layer-offers") => probe_layer_offers(&args),
+        Some("probe-harmonies") => probe_harmonies(&args),
         Some("probe-recovery") => probe_recovery(&args),
         Some("probe-ranked-low") => probe_ranked_low(&args),
         Some("results") => results(&args),
@@ -331,6 +333,15 @@ fn probe_layer_offers(args: &Args) -> Result<(), String> {
     for found in harmo::bench::probe_layer_offers::probe(&pieces, &rules, &config) {
         println!("{}", serde_json::to_string(&found).map_err(|e| e.to_string())?);
     }
+    Ok(())
+}
+
+fn probe_harmonies(args: &Args) -> Result<(), String> {
+    let sets = expand_sets(&args.values("set"), &["tune"]);
+    let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
+    let config = eval_config(args)?;
+    let pieces = load(args, &sets)?;
+    println!("{:#?}", harmo::bench::probe_harmonies::probe(&pieces, &rules, &config));
     Ok(())
 }
 
