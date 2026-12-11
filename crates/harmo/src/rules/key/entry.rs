@@ -1,11 +1,11 @@
 //! A rule about the keys in which a chord may be heard, given the key the music holds before it.
 
-use crate::rules::function::vocabulary::interpret;
-use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2007};
 use crate::engine::finding::{Bears, Explainer, Finding, Recorder, Silent};
 use crate::engine::key::hooks::{KeyAdmitContext, KeyHook};
 use crate::engine::rule::{Citation, Hook, Principle, Rule, Topic};
 use crate::pitch::{pitch_class, tpc_name};
+use crate::rules::function::vocabulary::interpret;
+use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2007};
 use crate::theory::chord::{Chord, QUALITIES};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};

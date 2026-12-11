@@ -3,13 +3,13 @@
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::hypothesis::Admission;
 use crate::engine::key::contexts::KeySliceContext;
+use crate::engine::key::hooks::HeldKey;
 use crate::engine::model::{ChordSegment, Reading};
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::candidate_cut::CandidateCut;
 use crate::engine::search::segment_extension::open_segment;
-use crate::engine::key::hooks::HeldKey;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 

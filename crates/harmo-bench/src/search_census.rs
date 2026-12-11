@@ -2,9 +2,9 @@
 //! and how their latest readings are heard.
 
 use super::runner::PieceResult;
+use harmo::engine::layers::ranking::Ranking;
 use harmo::engine::layers::{Layers, Store};
 use harmo::engine::model::{Category, ChordHypothesisId, Function, KeyHypothesisId};
-use harmo::engine::layers::ranking::Ranking;
 use harmo::pitch::pitch_class;
 use harmo::theory::key::{Key, Mode};
 use serde::{Deserialize, Serialize};

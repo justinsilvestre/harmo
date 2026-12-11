@@ -4,6 +4,7 @@ use crate::engine::chord::hooks::{
     ChordCloseContext, ChordHistory, ChordRivalContext, ChordTransitionContext, Rival,
 };
 use crate::engine::key::contexts::{KeyCloseContext, KeyDepartureContext, KeyHistory, KeyTransitionContext};
+use crate::engine::key::hooks::HeldKey;
 use crate::engine::model::{ChordHypothesisId, ChordSegment, KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::parents::Level;
@@ -11,7 +12,6 @@ use crate::engine::parents::hearing::Hearing;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::proposals::{LayerScores, Opening, ProposedChord};
 use crate::memory::key::KeyMemory;
-use crate::engine::key::hooks::HeldKey;
 use std::collections::HashMap;
 
 /// What leaving a chord hypothesis on the moment's slice scores in the chord layer.
