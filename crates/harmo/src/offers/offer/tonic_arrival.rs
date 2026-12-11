@@ -26,6 +26,17 @@ pub fn tonic_arrival_reading(
     if before.label.tonicized.is_none() || !is_dominant_of(&before.label, first.root) {
         return None;
     }
+    let earlier = heard.segment_covering(holder, before.slices.0.checked_sub(1)?)?;
+    let slice = heard.slices().get(segment.slices.0)?;
+    let cadence = before.label.inversion == 0
+        && matches!(before.label.quality, Quality::Major | Quality::DominantSeventh)
+        && first.inversion == 0
+        && slice.metric_level >= 3;
+    let six_four = earlier.label.root == first.root && earlier.label.inversion == 2;
+    let applied_to_dominant = is_dominant_of(&earlier.label, before.label.root);
+    if !(cadence || six_four || applied_to_dominant) {
+        return None;
+    }
     let is_arrival = |label: &Label| {
         label.key == key
             && label.tonicized.is_none()
