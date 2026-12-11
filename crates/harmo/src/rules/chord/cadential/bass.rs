@@ -43,7 +43,7 @@ pub const RULES: &[Rule] = &[Rule {
     ],
     principles: &[],
     explainers: &[],
-    default_weight: 1.0,
+    default_weight: 0.0,
     params: &[BEAT_LEVEL],
     hooks: &[Hook::Chord(ChordHook::Close(cadential_bass))],
 }];
