@@ -48,7 +48,7 @@ const USAGE: &str = "usage:
   harmo probe-lost [--set NAME]... [--facts|--causes [--limit N]]
   harmo probe-both-chords [--set NAME]... [--json]
   harmo probe-layer-offers [--set NAME]...
-  harmo probe-harmonies [--set NAME]...
+  harmo probe-harmonies [--set NAME]... [--figures]
   harmo probe-recovery [--set NAME]...
   harmo probe-ranked-low [--set NAME]... [--contrast [--form FILE]]
   harmo practical-sample [--set NAME]... [--count N] [--seed N] [--trials | --alternatives [--only RULE]] | --at PLACES.json
@@ -341,6 +341,10 @@ fn probe_harmonies(args: &Args) -> Result<(), String> {
     let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
     let config = eval_config(args)?;
     let pieces = load(args, &sets)?;
+    if args.has("figures") {
+        println!("{:#?}", harmo::bench::probe_harmonies::probe_figures(&pieces, &rules, &config));
+        return Ok(());
+    }
     println!("{:#?}", harmo::bench::probe_harmonies::probe(&pieces, &rules, &config));
     Ok(())
 }

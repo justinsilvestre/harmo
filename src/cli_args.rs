@@ -16,6 +16,7 @@ const SWITCHES: &[&str] = &[
     "second",
     "expert",
     "detail",
+    "figures",
     "trials",
     "alternatives",
     "sources",

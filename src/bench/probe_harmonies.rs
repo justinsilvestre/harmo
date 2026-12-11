@@ -131,3 +131,128 @@ fn slice_tally(heard: &Heard, config: &EvalConfig) -> Option<SliceTally> {
         offered: offered_from(heard, &pool, config).iter().map(harmony).collect(),
     })
 }
+
+/// Sums over the labelled frames where the first reading offered names the main expert's harmony: how often each
+/// way of naming the bass from the notes gives the expert's inversion.
+#[derive(Clone, Copy, Default, Debug)]
+pub struct FigureTally {
+    pub frames: f64,
+    /// The first reading's own inversion, decided over its segment by the bass rules.
+    pub segment: f64,
+    /// Some reading offered of the same harmony.
+    pub offered: f64,
+    /// The lowest chord member sounding at the moment.
+    pub sounding: f64,
+    /// The lowest chord member sounding at the onset of the moment's beat.
+    pub beat: f64,
+    /// The bass the listener holds at the moment (`memory.bass`).
+    pub held: f64,
+    /// Any of the three read from the notes.
+    pub any_of_three: f64,
+    /// How many distinct inversions the three name, summed.
+    pub named: f64,
+    /// How many distinct inversions the readings offered of that harmony name, summed.
+    pub offered_named: f64,
+}
+
+impl FigureTally {
+    fn add(mut self, other: FigureTally) -> FigureTally {
+        self.frames += other.frames;
+        self.segment += other.segment;
+        self.offered += other.offered;
+        self.sounding += other.sounding;
+        self.beat += other.beat;
+        self.held += other.held;
+        self.any_of_three += other.any_of_three;
+        self.named += other.named;
+        self.offered_named += other.offered_named;
+        self
+    }
+}
+
+pub fn probe_figures(pieces: &[BenchPiece], rules: &RuleSet, config: &EvalConfig) -> FigureTally {
+    pieces
+        .par_iter()
+        .map(|piece| piece_figures(piece, rules, config))
+        .reduce(FigureTally::default, FigureTally::add)
+}
+
+/// The inversions that the first reading's harmony is offered in, and that the notes name, at one slice.
+struct SliceFigures {
+    harmony: Harmony,
+    segment: u8,
+    offered: Vec<u8>,
+    /// From the notes sounding, the notes at the beat's onset and the bass held.
+    read: [Option<u8>; 3],
+}
+
+fn piece_figures(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> FigureTally {
+    let analysis = analyze(&piece.slices, rules, &config.engine);
+    let settled = config.settled();
+    let labels = &piece.analyses[0].1;
+    let frame_slice = frame_slices(&piece.slices, labels.len());
+    let per_slice: Vec<Option<SliceFigures>> = (0..piece.slices.len())
+        .map(|at| slice_figures(&Heard::at(&analysis, &piece.slices, at, settled.offer_lag), &settled))
+        .collect();
+    let mut tally = FigureTally::default();
+    for (frame, label) in labels.iter().enumerate() {
+        let (Some(label), Some(slice)) = (label, &per_slice[frame_slice[frame]]) else { continue };
+        if piece.thin[frame] || slice.harmony != harmony(label) {
+            continue;
+        }
+        let hit = |found: bool| if found { 1.0 } else { 0.0 };
+        let is = |read: Option<u8>| read == Some(label.inversion);
+        tally.frames += 1.0;
+        tally.segment += hit(slice.segment == label.inversion);
+        tally.offered += hit(slice.offered.contains(&label.inversion));
+        tally.sounding += hit(is(slice.read[0]));
+        tally.beat += hit(is(slice.read[1]));
+        tally.held += hit(is(slice.read[2]));
+        tally.any_of_three += hit(slice.read.iter().any(|&read| is(read)));
+        tally.named += slice.read.iter().flatten().collect::<HashSet<_>>().len() as f64;
+        tally.offered_named += slice.offered.iter().collect::<HashSet<_>>().len() as f64;
+    }
+    tally
+}
+
+fn slice_figures(heard: &Heard, config: &EvalConfig) -> Option<SliceFigures> {
+    let pool = OfferPool::heard(heard)?;
+    let offered = offered_from(heard, &pool, config);
+    let first = *offered.first()?;
+    let (slices, now) = (heard.slices(), heard.now());
+    let onset = (0..=now).rev().find(|&i| slices[i].metric_level >= 2).unwrap_or(now);
+    let lowest_member = |at: usize| {
+        let mut notes: Vec<_> = slices[at].notes.iter().map(|note| (note.midi, note.tpc)).collect();
+        notes.sort_by_key(|&(midi, _)| midi);
+        notes.into_iter().find_map(|(_, tpc)| member_of(harmony(&first), pitch_class(tpc)))
+    };
+    let held = heard.bass_memory(now).and_then(|memory| memory.held);
+    Some(SliceFigures {
+        harmony: harmony(&first),
+        segment: first.inversion,
+        offered: offered.iter().filter(|l| harmony(l) == harmony(&first)).map(|l| l.inversion).collect(),
+        read: [
+            lowest_member(now),
+            lowest_member(onset),
+            held.and_then(|bass| member_of(harmony(&first), pitch_class(bass.tpc))),
+        ],
+    })
+}
+
+/// Returns which member of a harmony, or of a seventh chord on it, a pitch class is: 0 the root, 1 the third,
+/// 2 the fifth, 3 a seventh.
+fn member_of((root, triad): Harmony, class: u8) -> Option<u8> {
+    let fifth = match triad {
+        Quality::Diminished => 6,
+        Quality::Augmented => 8,
+        _ => 7,
+    };
+    match (class + 12 - root) % 12 {
+        0 => Some(0),
+        3 | 4 => Some(1),
+        interval if interval == fifth => Some(2),
+        9 if triad == Quality::Diminished => Some(3),
+        10 | 11 => Some(3),
+        _ => None,
+    }
+}
