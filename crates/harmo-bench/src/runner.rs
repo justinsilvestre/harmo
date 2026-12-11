@@ -22,6 +22,7 @@ use super::phrase::matching::{HeardCadences, PiecePhrases, piece_phrases, second
 use super::practical::counts::PracticalCounts;
 use super::practical::tally::{OfferedVerdict, PieceExperts, practical_counts};
 use super::revision_window::revision_window;
+use super::search_census::{SearchCensus, take_census};
 use super::stability::{Stability, StabilitySources, stability};
 use super::surface::counts::AnalysisFrames;
 use super::surface::fit::SurfaceClass;
@@ -234,6 +235,8 @@ pub struct Timing {
     pub hypotheses: usize,
     /// The number of chord hypotheses that the search kept, over all slices.
     pub chord_hypotheses: usize,
+    /// What the search held after each slice.
+    pub census: SearchCensus,
 }
 
 /// Loads pieces in parallel, returning the loaded pieces and (piece id, error) pairs for failures.
@@ -321,6 +324,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         search_parts: analysis.timing,
         hypotheses: analysis.layers.key.hypotheses.len(),
         chord_hypotheses: analysis.layers.chord.hypotheses.len(),
+        census: take_census(&analysis.layers),
     };
     let offers = AgreementOffers { layers: &layers, settled: &settled_verdicts };
     let agreement = (piece.analyses.len() >= 2).then(|| agreement(piece, &offers, config.judging()));

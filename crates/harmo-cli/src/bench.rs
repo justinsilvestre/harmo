@@ -62,6 +62,9 @@ pub fn run(args: &Args) -> Result<(), String> {
         let slices: usize = results.iter().map(|r| r.slices).sum();
         println!("\nanalyzed {} pieces ({slices} slices) in {seconds:.2}s", results.len());
         report::print_timing(&results);
+        let named: Vec<String> =
+            headline_sets(&args.values("set"), &sets).into_iter().map(|(set, _)| set).collect();
+        harmo_bench::search_census::print_census(&results, &named);
     } else {
         println!("\n{DETAIL}");
     }

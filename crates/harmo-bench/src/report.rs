@@ -26,6 +26,7 @@ use super::practical::counts::PracticalCounts;
 use super::practice_explained::PracticeSummary;
 use super::quantiles::{Quantiles, quantiles};
 use super::runner::PieceResult;
+use super::search_census::SearchCensus;
 use super::shared_reading::SharedReading;
 use super::stability::Stability;
 use harmo::engine::search::timing::SearchTiming;
@@ -120,6 +121,9 @@ pub struct PieceRecord {
     /// The keys and chords offered by layer once settled, after the first of each, by verdict. Older runs lack them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub layer_alternatives: Option<LayerAlternatives>,
+    /// What the search held after each slice. Older runs lack it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub search_census: Option<SearchCensus>,
 }
 
 /// Counts behind how often both experts' readings are offered where they differ, in one piece.
@@ -220,6 +224,7 @@ pub fn piece_records(results: &[PieceResult]) -> Vec<PieceRecord> {
         offered: Some(r.offered.clone()),
         offered_lists: Some(r.offered_lists.clone()),
         layer_alternatives: Some(r.layer_alternatives.clone()),
+        search_census: Some(r.timing.census),
     };
     results.iter().map(record).collect()
 }
