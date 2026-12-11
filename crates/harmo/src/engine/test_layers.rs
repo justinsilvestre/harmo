@@ -112,6 +112,7 @@ pub fn slice_of(start: f64, notes: &[(&str, i32)]) -> Slice {
         attacked: true,
         onset_level: 4,
         part: 0,
+        voice: 1,
         melody: false,
     };
     let notes = notes.iter().map(note).collect();

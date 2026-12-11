@@ -2,7 +2,7 @@ use harmo::rules::chord::ornament_figure::*;
 use harmo::score::slicing::{Slice, SliceNote};
 
 fn note(midi: i32, attacked: bool, onset_level: u8) -> SliceNote {
-    SliceNote { tpc: 0, midi, attacked, part: 0, melody: false, onset_level }
+    SliceNote { voice: 1, tpc: 0, midi, attacked, part: 0, melody: false, onset_level }
 }
 
 fn slice(start: f64, notes: Vec<SliceNote>, metric_level: u8) -> Slice {

@@ -110,6 +110,7 @@ mod tests {
             attacked: true,
             onset_level: metric_level,
             part: 0,
+            voice: 1,
             melody: false,
         };
         Slice {

@@ -15,6 +15,7 @@ fn rules() -> RuleSet {
 
 fn slice(names: &[&str]) -> Slice {
     let note = |(i, name): (usize, &&str)| SliceNote {
+        voice: 1,
         tpc: tpc_from_name(name).unwrap(),
         midi: 60 + i as i32,
         attacked: true,

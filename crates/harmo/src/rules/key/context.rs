@@ -146,6 +146,7 @@ mod tests {
                 attacked: true,
                 onset_level: 0,
                 part: 0,
+                voice: 1,
                 melody: false,
             })
             .collect();

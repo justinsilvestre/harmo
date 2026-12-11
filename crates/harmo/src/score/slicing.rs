@@ -17,6 +17,9 @@ pub struct SliceNote {
     pub onset_level: u8,
     /// The index of the note's part in score order, counted from the top of the score.
     pub part: u16,
+    /// The note's voice within its part, as MusicXML numbers it (see `Note::voice`).
+    /// A part and a voice together make one line.
+    pub voice: u16,
     /// True when the note belongs to the score's melody voice (see `Score::melody_voice`).
     pub melody: bool,
 }
@@ -97,6 +100,7 @@ fn annotate_notes(score: &Score) -> Vec<SliceNote> {
         attacked: !n.tied_from_previous,
         onset_level: level_at(&score.measures, n.onset),
         part: n.part,
+        voice: n.voice,
         melody: n.part == 0 && Some(n.voice) == melody_voice,
     };
     score.notes.iter().map(annotate).collect()
@@ -164,6 +168,7 @@ mod tests {
             attacked: true,
             onset_level: 0,
             part: 0,
+            voice: 1,
             melody: false,
         };
         let notes = names.iter().map(note).collect();

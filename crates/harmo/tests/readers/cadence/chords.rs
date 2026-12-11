@@ -28,7 +28,7 @@ fn tonic() -> KeySegment {
 }
 
 fn note(name: &str, midi: i32, melody: bool) -> SliceNote {
-    SliceNote { tpc: tpc(name), midi, attacked: true, part: 0, melody, onset_level: 4 }
+    SliceNote { tpc: tpc(name), midi, attacked: true, part: 0, voice: 1, melody, onset_level: 4 }
 }
 
 /// Two half-beat slices: the accompaniment alone as the tonic arrives, then the accompaniment under the

@@ -9,7 +9,7 @@ fn tpc(name: &str) -> Tpc {
 }
 
 fn note(name: &str, midi: i32) -> SliceNote {
-    SliceNote { tpc: tpc(name), midi, attacked: true, onset_level: 2, part: 0, melody: false }
+    SliceNote { tpc: tpc(name), midi, attacked: true, onset_level: 2, part: 0, voice: 1, melody: false }
 }
 
 /// One slice per eighth note, with beats on the even slices, each sounding the given notes.

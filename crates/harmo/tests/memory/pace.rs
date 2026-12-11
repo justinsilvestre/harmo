@@ -6,6 +6,7 @@ use harmo::score::slicing::SliceNote;
 /// A slice of the named notes, lowest first, each attacked unless its name ends with `~`.
 fn slice(names: &[&str], start: f64, metric_level: u8) -> Slice {
     let note = |(i, name): (usize, &&str)| SliceNote {
+        voice: 1,
         tpc: tpc_from_name(name.trim_end_matches('~')).unwrap(),
         midi: 48 + 4 * i as i32,
         attacked: !name.ends_with('~'),

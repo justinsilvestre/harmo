@@ -89,6 +89,7 @@ mod tests {
             attacked,
             onset_level: 2,
             part: 0,
+            voice: 1,
             melody: false,
         };
         let notes = [("C", true), ("E", true), ("G", is_struck_together)];

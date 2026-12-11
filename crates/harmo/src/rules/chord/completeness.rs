@@ -231,6 +231,7 @@ mod tests {
             midi: 0,
             attacked,
             part: 0,
+            voice: 1,
             melody: false,
             onset_level: 0,
         }
@@ -282,6 +283,7 @@ mod tests {
             attacked,
             onset_level: 0,
             part: 0,
+            voice: 1,
             melody: false,
         };
         let slices = [

@@ -46,6 +46,7 @@ fn slices(levels: &[u8], soprano: &str) -> Vec<Slice> {
         midi,
         attacked: true,
         part: 0,
+        voice: 1,
         melody: false,
         onset_level: level,
     };
@@ -133,6 +134,7 @@ fn with_dominant_sounding(levels: &[u8], notes: &[(&str, i32)]) -> Vec<Slice> {
             midi,
             attacked: true,
             part: 0,
+            voice: 1,
             melody: false,
             onset_level: levels[1],
         })

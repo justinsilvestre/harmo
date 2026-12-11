@@ -92,6 +92,7 @@ mod tests {
             midi: 50,
             attacked: true,
             part: 0,
+            voice: 1,
             melody: false,
             onset_level: metric_level,
         };

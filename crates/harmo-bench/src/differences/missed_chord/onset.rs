@@ -130,6 +130,7 @@ mod tests {
             attacked: !name.ends_with('~'),
             onset_level: 4,
             part: 0,
+            voice: 1,
             melody: false,
         };
         Slice {

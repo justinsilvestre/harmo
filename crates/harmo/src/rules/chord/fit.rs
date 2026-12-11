@@ -5,7 +5,9 @@ use crate::engine::finding::{Bears, Explainer, Finding, Recorder, Silent};
 use crate::engine::rule::{Citation, Hook, Param, Principle, Rule, Topic};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::bass::arrival::is_arrival_figure;
-use crate::rules::chord::ornament_figure::{OrnamentFigure, is_approached_by_step, ornament_figure, resolution};
+use crate::rules::chord::ornament_figure::{
+    OrnamentFigure, is_approached_by_step, ornament_figure, resolution,
+};
 use crate::rules::chord::pedal::PedalTest;
 use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 use crate::score::slicing::{Slice, SliceNote};
@@ -630,7 +632,7 @@ mod tests {
     use super::*;
 
     fn note(midi: i32, attacked: bool, onset_level: u8) -> SliceNote {
-        SliceNote { tpc: 0, midi, attacked, part: 0, melody: false, onset_level }
+        SliceNote { tpc: 0, midi, attacked, part: 0, voice: 1, melody: false, onset_level }
     }
 
     fn slice(notes: Vec<SliceNote>, metric_level: u8) -> Slice {

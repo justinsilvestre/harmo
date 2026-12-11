@@ -10,6 +10,7 @@ fn slice_of(names: &[&str], held_bass: bool) -> Slice {
         .iter()
         .enumerate()
         .map(|(index, name)| SliceNote {
+            voice: 1,
             tpc: tpc_from_name(name).unwrap(),
             midi: 40 + 5 * index as i32,
             attacked: !(held_bass && index == 0),

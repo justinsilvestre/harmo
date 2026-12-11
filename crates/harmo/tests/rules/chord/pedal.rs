@@ -10,6 +10,7 @@ const TEST: PedalTest = PedalTest { discount: 1.0, from_chord_tone: true, root_t
 
 fn note(name: &str, midi: i32) -> SliceNote {
     SliceNote {
+        voice: 1,
         tpc: tpc_from_name(name).unwrap(),
         midi,
         attacked: true,

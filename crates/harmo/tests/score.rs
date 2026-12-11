@@ -1,6 +1,7 @@
 //! Tests of `harmo::score`.
 
 mod endings;
+mod lines;
 mod meter;
 mod model;
 mod musicxml;

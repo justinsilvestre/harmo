@@ -4,7 +4,15 @@ use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::Chord;
 
 fn note(name: &str, midi: i32, attacked: bool) -> SliceNote {
-    SliceNote { tpc: tpc_from_name(name).unwrap(), midi, attacked, part: 0, melody: false, onset_level: 0 }
+    SliceNote {
+        voice: 1,
+        tpc: tpc_from_name(name).unwrap(),
+        midi,
+        attacked,
+        part: 0,
+        melody: false,
+        onset_level: 0,
+    }
 }
 
 fn slice(start: f64, notes: Vec<SliceNote>, metric_level: u8) -> Slice {

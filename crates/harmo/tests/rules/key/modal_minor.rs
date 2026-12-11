@@ -13,6 +13,7 @@ fn slice(start: f64, names: &[&str]) -> Slice {
         .iter()
         .enumerate()
         .map(|(i, name)| SliceNote {
+            voice: 1,
             tpc: tpc_from_name(name).unwrap(),
             midi: 48 + 4 * i as i32,
             attacked: true,

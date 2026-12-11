@@ -1,7 +1,8 @@
-//! Score input: MusicXML reading, measures and salami slicing.
+//! Score input: MusicXML reading, measures, salami slicing and the lines that notes belong to.
 
 pub mod endings;
 pub mod frames;
+pub mod lines;
 pub mod meter;
 pub mod model;
 pub mod musicxml;

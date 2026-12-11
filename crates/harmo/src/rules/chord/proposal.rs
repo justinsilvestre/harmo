@@ -153,6 +153,7 @@ mod tests {
             midi,
             attacked,
             part: 0,
+            voice: 1,
             melody: false,
             onset_level: 0,
         }

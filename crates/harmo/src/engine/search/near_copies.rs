@@ -117,6 +117,7 @@ mod tests {
             attacked: true,
             onset_level: 2,
             part: 0,
+            voice: 1,
             melody: false,
         };
         let slice = |(index, notes): (usize, &&[i32])| Slice {

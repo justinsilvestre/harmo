@@ -12,7 +12,8 @@ use harmo::theory::chord::Quality;
 /// A slice of one bass note, attacked, at the given metric level.
 fn slice(midi: i32, name: &str, metric_level: u8) -> Slice {
     let tpc = tpc_from_name(name).unwrap();
-    let note = SliceNote { tpc, midi, attacked: true, part: 0, melody: false, onset_level: metric_level };
+    let note =
+        SliceNote { voice: 1, tpc, midi, attacked: true, part: 0, melody: false, onset_level: metric_level };
     Slice {
         start: 0.0,
         duration: 1.0,
