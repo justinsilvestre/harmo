@@ -3,15 +3,10 @@
 use crate::engine::chord::hooks::{ChordCloseContext, ChordHook};
 use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};
 use crate::pitch::pitch_class;
+use crate::rules::chord::cadential::dominant::CADENTIAL_SIX_FOUR;
 use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
-
-pub(crate) const CADENTIAL_SIX_FOUR: Citation = Citation {
-    source: KOSTKA_PAYNE_ALMEN_2023,
-    locator: "p. 135 (the cadential I64 does not represent a tonic triad, and some label it as the V it \
-              delays, V 6/4–5/3)",
-};
 
 pub const RULES: &[Rule] = &[Rule {
     id: "chord.cadential_bass",

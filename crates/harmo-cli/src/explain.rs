@@ -212,8 +212,9 @@ fn decisions(segment: &SegmentOutput, config: &EvalConfig) -> Vec<Decision> {
             name: "parent choice",
             detail: format!(
                 "each new reading opens after the best parent, the best parent in another key, \
-                 and the best parents that hear sevenths otherwise, within {} of the best",
-                engine.seventh_parent_margin
+                 and the best parents that hear where the key area began otherwise, within {} of the best, \
+                 or hear sevenths otherwise, within {}",
+                engine.hearing_parent_margin, engine.seventh_parent_margin
             ),
             code: PARENTS_CODE,
         },

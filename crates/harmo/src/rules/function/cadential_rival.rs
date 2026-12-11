@@ -5,8 +5,7 @@
 use crate::engine::key::hooks::{KeyHook, RivalCandidate};
 use crate::engine::model::Reading;
 use crate::engine::rule::{Hook, Rule, Topic};
-use crate::pitch::Tpc;
-use crate::rules::chord::cadential::bass::CADENTIAL_SIX_FOUR;
+use crate::rules::chord::cadential::dominant::{CADENTIAL_SIX_FOUR, six_four_bass};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Mode;
@@ -26,20 +25,6 @@ pub const RULES: &[Rule] = &[Rule {
     params: &[],
     hooks: &[Hook::Key(KeyHook::RivalCandidate(cadential_rival))],
 }];
-
-/// A perfect fourth above a pitch, on the line of fifths.
-const FOURTH: Tpc = -1;
-/// A major and a minor sixth above a pitch, on the line of fifths.
-const SIXTHS: [Tpc; 2] = [3, -4];
-
-/// Returns the slice's bass if the slice sounds only that bass, a perfect fourth above it,
-/// and perhaps a sixth above it.
-pub fn six_four_bass(slice: &Slice) -> Option<Tpc> {
-    let bass = slice.bass()?.tpc;
-    let fits = |tpc: Tpc| tpc == bass || tpc == bass + FOURTH || SIXTHS.iter().any(|&s| tpc == bass + s);
-    let has_fourth = slice.notes.iter().any(|note| note.tpc == bass + FOURTH);
-    (has_fourth && slice.notes.iter().all(|note| fits(note.tpc))).then_some(bass)
-}
 
 /// Returns the dominant on the bass for a tonic triad over a six-four in its key,
 /// and the tonic triad for that dominant. The tonic triad's quality follows the key's mode.

@@ -4,6 +4,7 @@ use harmo::engine::model::ChordHypothesisId;
 use harmo::engine::model::{Function, KeyHypothesisId, Reading};
 use harmo::engine::moment::Moment;
 use harmo::engine::parents::Level;
+use harmo::engine::parents::hearing::{Hearing, hearings};
 use harmo::engine::rule::{Hook, Rule, Topic};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::exits::*;
@@ -74,6 +75,18 @@ fn found_parents(
     scores: [f32; 2],
     config: &Config,
 ) -> Vec<(u32, Level)> {
+    found_parents_hearing(rules, readings, scores, config, None)
+}
+
+/// Returns the parents found as `found_parents` does, with what each hypothesis has heard
+/// given in place of what its layers hold, when `heard` is given.
+fn found_parents_hearing(
+    rules: &RuleSet,
+    readings: [Reading; 2],
+    scores: [f32; 2],
+    config: &Config,
+    heard: Option<[Hearing; 2]>,
+) -> Vec<(u32, Level)> {
     let mut layers = layers_of(&readings.map(key_segment), &[KeyHypothesisId::NONE; 2]);
     for (i, score) in scores.into_iter().enumerate() {
         (layers.key.hypotheses[i].score, layers.chord.hypotheses[i].reads) = (score, 2);
@@ -87,9 +100,56 @@ fn found_parents(
         fit: 0.0,
         segment: chord_segment(opening.reading.chord),
     }];
-    let exits = Exits::of(&moment, &[KeyHypothesisId::new(0), KeyHypothesisId::new(1)], &proposed, rules);
+    let mut exits = Exits::of(&moment, &[KeyHypothesisId::new(0), KeyHypothesisId::new(1)], &proposed, rules);
+    exits.hearings = heard.map_or_else(|| hearings(&exits, &moment, config.history_window), Vec::from);
     let found = exits.predecessors(&opening, &moment, rules, config);
     found.iter().map(|p| (exits.keys[p.exit].hypothesis.0, p.level)).collect()
+}
+
+/// Returns the parents of a new reading of C after a beam of G, then F one point below it,
+/// that have heard the given keys and key area starts and the recent chords as `chords` gives them,
+/// when parents heard from another place are kept within `margin`.
+fn hearing_parents(margin: f32, keys: [&str; 2], starts: [u32; 2], chords: [u64; 2]) -> Vec<u32> {
+    let config = Config { hearing_parent_margin: margin, ..Config::default() };
+    let hearing = |i: usize| Hearing {
+        key: Key::new(tpc_from_name(keys[i]).unwrap(), Mode::Major),
+        area_start: starts[i],
+        chords: chords[i],
+    };
+    let heard = Some([hearing(0), hearing(1)]);
+    let found =
+        found_parents_hearing(&rules(false), [reading("G"), reading("F")], [0.0, -1.0], &config, heard);
+    found.into_iter().map(|(h, _)| h).collect()
+}
+
+#[test]
+fn a_new_segment_also_opens_after_a_parent_whose_key_area_began_elsewhere_within_the_margin() {
+    assert_eq!(hearing_parents(2.0, ["C", "C"], [0, 1], [7, 7]), [0, 1]);
+}
+
+#[test]
+fn a_parent_whose_key_area_began_elsewhere_beyond_the_margin_is_merged() {
+    assert_eq!(hearing_parents(0.5, ["C", "C"], [0, 1], [7, 7]), [0]);
+}
+
+#[test]
+fn a_parent_whose_key_area_began_at_the_same_place_is_merged() {
+    assert_eq!(hearing_parents(2.0, ["C", "C"], [1, 1], [7, 7]), [0]);
+}
+
+#[test]
+fn a_parent_that_hears_other_recent_chords_is_merged() {
+    assert_eq!(hearing_parents(2.0, ["C", "C"], [0, 1], [7, 8]), [0]);
+}
+
+#[test]
+fn no_parent_is_kept_apart_when_the_best_parent_does_not_hold_the_key() {
+    assert_eq!(hearing_parents(2.0, ["G", "C"], [0, 1], [7, 7]), [0]);
+}
+
+#[test]
+fn a_reading_that_begins_a_key_area_is_not_kept_apart_by_where_the_last_one_began() {
+    assert_eq!(hearing_parents(2.0, ["G", "G"], [0, 1], [7, 7]), [0]);
 }
 
 /// Returns the parents found after the beam of `parents`, G then F, under a rival hook of levels of detail.

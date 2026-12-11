@@ -1,5 +1,6 @@
 //! Which hypotheses a new reading opens after, and at which level of detail the new segment is held.
 
+pub mod hearing;
 pub mod seventh;
 
 use super::chord::hooks::{Rival, RivalKind};
@@ -7,6 +8,7 @@ use super::merged::Merged;
 use super::moment::Moment;
 use super::ruleset::RuleSet;
 use super::search::{Config, DetailConfig};
+use crate::engine::parents::hearing::HearingParents;
 use crate::engine::search::exits::{Exits, Predecessor, best_of};
 use crate::engine::search::proposals::{LayerScores, Opening};
 use std::ops::Range;
@@ -37,6 +39,8 @@ impl Exits {
     /// - among the hypotheses held at another level of detail, the same, except that rivals of the `Detail` kind
     ///   and the parent in another key are left out.
     ///
+    /// With `Config::hearing_parent_margin`, each level also gains the parents that `HearingParents::add` finds.
+    ///
     /// Only hypotheses after which the admission hooks let the reading open are parents.
     ///
     /// A new segment opened after a rival of the `Detail` kind or after the parent in another key
@@ -65,9 +69,12 @@ impl Exits {
     ) -> Vec<(Predecessor, Vec<Merged>)> {
         let lead_in = |position: usize| self.lead_in(position, opening, moment, rules);
         let scored: Vec<Predecessor> = (0..self.keys.len()).map(lead_in).collect();
+        let hearing = HearingParents::of(self, opening, config);
         let (beam, detail) = (0..self.detail_start, self.detail_start..self.keys.len());
         let mut found = self.parents_among(&scored, beam.clone(), Level::Beam, config);
-        let beside = self.parents_among(&scored, detail.clone(), Level::Detail, config);
+        hearing.add(&scored, beam.clone(), &mut found);
+        let mut beside = self.parents_among(&scored, detail.clone(), Level::Detail, config);
+        hearing.add(&scored, detail.clone(), &mut beside);
         let merged_beam = self.merged_into(&scored, beam, &found, config.merged_margin);
         let merged_detail = self.merged_into(&scored, detail, &beside, config.merged_margin);
         let mut merged: Vec<Vec<Merged>> = vec![Vec::new(); found.len() + beside.len()];
@@ -134,8 +141,10 @@ impl Exits {
         level: Level,
         config: &Config,
     ) -> Vec<Parent> {
-        let best_in =
-            |filter: &dyn Fn(&usize) -> bool| best_of(scored, &mut positions.clone().filter(filter));
+        let follows = |p: &Predecessor| self.chords[self.keys[p.exit].chord_exit].follows_bass;
+        let best_in = |filter: &dyn Fn(&usize) -> bool| {
+            best_of(scored, &mut positions.clone().filter(filter), &follows)
+        };
         let Some(best) = best_in(&|_| true) else {
             return vec![];
         };
@@ -175,10 +184,11 @@ impl Exits {
         let Some(level) = rival_level(RivalKind::Detail, found[0].level, &config.detail) else {
             return;
         };
+        let follows = |p: &Predecessor| self.chords[self.keys[p.exit].chord_exit].follows_bass;
         let key_of = |i: usize| self.keys[scored[i].exit].segment.as_ref().map(|s| s.function.key);
         let best_key = key_of(found[0].position);
         let in_new_key = |i: &usize| key_of(*i) != best_key;
-        let Some(parent) = best_of(scored, &mut positions.clone().filter(in_new_key)) else {
+        let Some(parent) = best_of(scored, &mut positions.clone().filter(in_new_key), &follows) else {
             return;
         };
         let is_found = |p: &Parent| p.position == parent && p.level == level;

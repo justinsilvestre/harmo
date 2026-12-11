@@ -2,6 +2,8 @@
 
 pub mod arrival;
 pub mod note;
+pub mod restruck;
+pub mod rivals;
 
 use crate::engine::chord::hooks::{ChordCloseContext, ChordHook};
 use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};

@@ -213,9 +213,9 @@ So a pace that decides between levels of detail takes away the reading of the ex
 | The bar's pitch classes | `key.segment_profile` | the current bar | unchanged (the moment itself) |
 | Signature and opening | `key.signature`, `key.opening_tonic` | the whole piece | the key held (home key) |
 | The current key area | `key.area_duration`, `key.unconfirmed_departure`, `key.absent_tonic`, `key.modulation`, `key.raised_fourth` | back to where the key began, or the segment before | the key held |
-| The chord before | `function.applied_resolution`, `function.dominant_resolution`, `key.cadential_confirmation`, `function.diatonic_preference` | one or two segments | open items; cadences heard |
+| The chord before | `function.applied_resolution`, `function.dominant_resolution`, `key.cadential_confirmation`, `key.six_four_tonicization`, `function.diatonic_preference` | one or two segments | open items; cadences heard |
 | The chord layer's past | `chord.harmonic_variance`, `chord.implied_harmony`, `chord.six_four`, `chord.augmented_sixth_bass` | the chord before | the chord layer's own memory |
-| Phrase | `key.phrase_close` | printed fermatas only | cadences heard and place in the phrase |
+| Phrase | `key.phrase_close`, `function.picardy_third` | printed fermatas only | cadences heard and place in the phrase |
 | Metre | `chord.strong_beat`, `chord.thin_texture_rhythm` | the time signature; no memory of pace | metre and pace |
 | Notes around the moment | `chord.ornamental_dissonance`, `chord.compatibility`, `chord.seventh_evidence`, the bass rules | the slice before, and two quarter notes after | unchanged (the moment itself) |
 

@@ -64,6 +64,7 @@ impl<'a> ChordTrace<'a> {
                     (&self.slices[first..end], self.slices.get(end), self.history);
                 f(&ChordCloseContext { segment: self.segment, slices, next_slice, history }, params)
             }
+            ChordHook::BassRival(_) => -f32::from(self.segment.bass.follows > 0),
             ChordHook::Propose(_) | ChordHook::Keep(_) | ChordHook::Bass(_) | ChordHook::Rival(_) => {
                 return None;
             }

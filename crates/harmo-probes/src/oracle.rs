@@ -10,7 +10,7 @@ use harmo::engine::key::contexts::{KeyCloseContext, KeySliceContext};
 use harmo::engine::key::hooks::KeyHook;
 use harmo::engine::model::Reading;
 use harmo::engine::rule::{Hook, Rule, Topic};
-use harmo::rules::function::cadential_rival::six_four_bass;
+use harmo::rules::chord::cadential::dominant::six_four_bass;
 use harmo::score::frames::FRAME;
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;

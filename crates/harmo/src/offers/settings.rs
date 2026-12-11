@@ -44,6 +44,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.history_window = v,
     },
     Setting {
+        name: "hearing_parent_margin",
+        get: |c| f64::from(c.engine.hearing_parent_margin),
+        set: |c, v| c.engine.hearing_parent_margin = v as f32,
+    },
+    Setting {
         name: "merged_margin",
         get: |c| f64::from(c.engine.merged_margin),
         set: |c, v| c.engine.merged_margin = v as f32,
@@ -63,6 +68,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         name: "seventh_parent_detail",
         get: |c| is_detail(c.engine.seventh_parent_kind),
         set: |c, v| c.engine.seventh_parent_kind = RivalKind::from_param(v),
+    },
+    Setting {
+        name: "seventh_parent_omits",
+        get: |c| f64::from(c.engine.seventh_parent_omits),
+        set: |c, v| c.engine.seventh_parent_omits = v as u8,
     },
     Setting { name: "offer_count", get: |c| c.offer_count as f64, set: |c, v| c.offer_count = v as usize },
     Setting {
