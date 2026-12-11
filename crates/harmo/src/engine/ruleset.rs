@@ -1,0 +1,90 @@
+//! A set of rules with weights,
+//! split by layer and by hook so the engine can call each group directly.
+
+use super::chord::rules::ChordRules;
+use super::key::rules::KeyRules;
+use super::rule::{Hook, Rule};
+use crate::memory::MemoryParams;
+use std::collections::HashMap;
+
+/// Rule weights by rule id, and parameter values by `<rule id>.<parameter name>`
+/// or `<memory kind id>.<parameter name>`.
+pub type Weights = HashMap<String, f32>;
+
+/// A scoring hook with its rule's weight and the values of its rule's parameters.
+pub type Scorer<F> = (F, f32, Box<[f64]>);
+
+/// Rules grouped by layer and hook, with weights applied and zero-weight rules left out.
+pub struct RuleSet {
+    pub rules: Vec<Rule>,
+    pub weights: Vec<f32>,
+    /// The values of each rule's parameters, in rule order.
+    pub params: Vec<Vec<f64>>,
+    /// The values of the parameters of each kind of memory.
+    pub memory: MemoryParams,
+    pub chord: ChordRules,
+    pub key: KeyRules,
+}
+
+impl RuleSet {
+    /// Builds a rule set, overriding default weights by rule id
+    /// and default parameter values by `<rule id>.<parameter name>` or `<memory kind id>.<parameter name>`.
+    /// Keys in `overrides` that match no rule or parameter are returned as an error, to catch typos.
+    pub fn new(rules: Vec<Rule>, overrides: &Weights) -> Result<RuleSet, String> {
+        let mut weights: Vec<f32> = rules.iter().map(|r| r.default_weight).collect();
+        let mut params: Vec<Vec<f64>> = rules.iter().map(Rule::default_params).collect();
+        let mut memory = MemoryParams::default();
+        for (key, &value) in overrides {
+            if let Some(index) = rules.iter().position(|r| r.id == key.as_str()) {
+                weights[index] = value;
+            } else if let Some((index, param)) = find_param(&rules, key) {
+                params[index][param] = f64::from(value);
+            } else if !memory.set(key, f64::from(value)) {
+                return Err(format!("unknown rule id or parameter in weights: {key}"));
+            }
+        }
+        let (mut chord, mut key) = (ChordRules::default(), KeyRules::default());
+        for (index, ((rule, &weight), params)) in rules.iter().zip(&weights).zip(&params).enumerate() {
+            for hook in rule.hooks.iter().filter(|_| weight != 0.0) {
+                let params: Box<[f64]> = params.clone().into_boxed_slice();
+                match *hook {
+                    Hook::Chord(hook) => chord.add(hook, weight, params),
+                    Hook::Key(hook) => key.add(hook, (weight, index), params),
+                }
+            }
+        }
+        Ok(RuleSet { rules, weights, params, memory, chord, key })
+    }
+
+    pub fn weight_of(&self, id: &str) -> Option<f32> {
+        self.rules.iter().position(|r| r.id == id).map(|i| self.weights[i])
+    }
+
+    /// Returns the value of a rule's parameter, given the rule's id and the parameter's name.
+    pub fn param_of(&self, id: &str, name: &str) -> Option<f64> {
+        let (index, param) = find_param(&self.rules, &format!("{id}.{name}"))?;
+        Some(self.params[index][param])
+    }
+
+    /// Returns every parameter value that differs from its default,
+    /// keyed by `<rule id>.<name>` or `<memory kind id>.<name>`.
+    pub fn overridden_params(&self) -> Vec<(String, f64)> {
+        let rules = self.rules.iter().zip(&self.params);
+        let changed = |(rule, values): (&Rule, &Vec<f64>)| {
+            let pairs = rule.params.iter().zip(values.iter());
+            pairs
+                .filter(|(p, v)| p.default != **v)
+                .map(|(p, v)| (format!("{}.{}", rule.id, p.name), *v))
+                .collect::<Vec<_>>()
+        };
+        rules.flat_map(changed).chain(self.memory.overridden()).collect()
+    }
+}
+
+/// Finds the rule and parameter that a key `<rule id>.<parameter name>` names, as their indices.
+fn find_param(rules: &[Rule], key: &str) -> Option<(usize, usize)> {
+    let (id, name) = key.rsplit_once('.')?;
+    let index = rules.iter().position(|r| r.id == id)?;
+    let param = rules[index].params.iter().position(|p| p.name == name)?;
+    Some((index, param))
+}

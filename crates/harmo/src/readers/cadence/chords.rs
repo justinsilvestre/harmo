@@ -1,0 +1,97 @@
+//! What the cadence rules ask of single chords: whether a segment is a dominant, a tonic, a cadential
+//! six-four, and what the melody does over it.
+
+use crate::engine::model::KeySegment;
+use crate::pitch::Tpc;
+use crate::score::slicing::Slice;
+use crate::theory::chord::Quality;
+use crate::theory::key::{Degree, Key};
+
+/// Returns the key of which the segment is a cadential dominant: a root-position major triad or
+/// dominant seventh chord on the key's fifth degree, not heard as an applied chord.
+pub(super) fn cadential_dominant_key(segment: &KeySegment) -> Option<Key> {
+    let (chord, function) = (segment.heard.chord, segment.function);
+    let is_dominant = function.tonicized.is_none()
+        && chord.root == dominant(function.key)
+        && matches!(chord.quality, Quality::Major | Quality::DominantSeventh)
+        && segment.heard.bass_tpc() == chord.root;
+    is_dominant.then_some(function.key)
+}
+
+/// Returns whether the segment is a major or minor triad on `root`, in root position.
+pub(super) fn is_root_triad(segment: &KeySegment, root: Tpc) -> bool {
+    let chord = segment.heard.chord;
+    chord.root == root
+        && matches!(chord.quality, Quality::Major | Quality::Minor)
+        && segment.heard.bass_tpc() == root
+}
+
+/// Returns whether the segment is the key's tonic triad over its fifth, as a cadential six-four.
+pub(super) fn is_cadential_six_four(segment: &KeySegment, key: Key) -> bool {
+    let chord = segment.heard.chord;
+    segment.function.key == key
+        && chord.root == key.tonic
+        && matches!(chord.quality, Quality::Major | Quality::Minor)
+        && segment.heard.bass_tpc() == dominant(key)
+}
+
+/// How far past an arrival, in quarter notes, the listener hears what it brings: the melody's resolution onto
+/// the tonic triad, or the voices that sound with it. It is as far as the listener hears ahead of a moment.
+const HEARD_AHEAD: f64 = 2.0;
+
+/// Returns whether the melody closes on the key's tonic over the segment (see `closing_soprano`).
+pub fn is_perfect(slices: &[Slice], arrival: &KeySegment, key: Key) -> bool {
+    closing_soprano(slices, arrival, key) == Some(key.tonic)
+}
+
+/// Returns the melody's pitch over a tonic arrival: the upper voice's first pitch over the segment when it
+/// belongs to the tonic triad, or else, as with an appoggiatura or suspension in the melody, the first
+/// tonic-triad member that the upper voice reaches within the segment and the resolution window. The upper
+/// voice is the highest note sounding, except where the melody voice rests as the segment begins and enters
+/// within that window: the notes above it then accompany it, and the melody is read instead.
+pub(super) fn closing_soprano(slices: &[Slice], arrival: &KeySegment, key: Key) -> Option<Tpc> {
+    let onset = arrival.heard.start as usize;
+    let end = slices[onset].start + arrival.heard.duration.min(HEARD_AHEAD);
+    let window = || slices[onset..].iter().take_while(move |s| s.start < end - 1e-6);
+    let enters_late = melody(&slices[onset]).is_none() && window().any(|s| melody(s).is_some());
+    let voice: fn(&Slice) -> Option<Tpc> = if enters_late { melody } else { soprano };
+    let mut line = window().filter_map(voice);
+    let first = line.next()?;
+    let triad = [1, 3, 5].map(|number| key.tpc_of(Degree { number, alteration: 0 }));
+    if triad.contains(&first) {
+        return Some(first);
+    }
+    line.find(|tpc| triad.contains(tpc)).or(Some(first))
+}
+
+/// Returns the spelling of the highest note of the melody voice sounding in the slice.
+fn melody(slice: &Slice) -> Option<Tpc> {
+    slice.notes.iter().filter(|note| note.melody).max_by_key(|note| note.midi).map(|note| note.tpc)
+}
+
+/// Returns whether the segment sounds as a single voice, at most one note at a time, from its onset for as far
+/// as the listener hears ahead. Notes doubled in octaves count as more than one voice.
+pub(super) fn is_single_voice(slices: &[Slice], segment: &KeySegment) -> bool {
+    let onset = segment.heard.start as usize;
+    let end = slices[onset].start + segment.heard.duration.min(HEARD_AHEAD);
+    slices[onset..].iter().take_while(|s| s.start < end - 1e-6).all(|s| s.notes.len() <= 1)
+}
+
+/// Returns whether a chord that follows a dominant triad sounds only as a single voice, so that it begins
+/// the next group rather than completing a cadence (`cadence.lone_arrival`).
+pub(super) fn begins_alone(slices: &[Slice], dominant: &KeySegment, arrival: &KeySegment) -> bool {
+    dominant.heard.chord.quality == Quality::Major && is_single_voice(slices, arrival)
+}
+
+/// Returns the spelling of the highest note sounding in the slice.
+pub(super) fn soprano(slice: &Slice) -> Option<Tpc> {
+    slice.notes.iter().max_by_key(|note| note.midi).map(|note| note.tpc)
+}
+
+pub(super) fn dominant(key: Key) -> Tpc {
+    key.tonic + 1
+}
+
+pub(super) fn submediant(key: Key) -> Tpc {
+    key.tpc_of(Degree { number: 6, alteration: 0 })
+}

@@ -1,0 +1,279 @@
+//! The evidence that the notes heard by the report point give for a chord or a key at a moment, from which
+//! `offers::evidence` chooses the readings offered.
+
+use crate::engine::model::{KeyHypothesisId, KeySegment};
+use crate::heard::Heard;
+use crate::offers::added::figure::BEAT_LEVEL;
+use crate::pitch::{Tpc, pitch_class};
+use crate::score::slicing::Slice;
+use crate::score::thin_texture::{MOST_SOUNDING_TOGETHER, states_chord};
+use crate::theory::chord::{Chord, Quality};
+use crate::theory::key::{Key, all_keys};
+use crate::theory::label::Label;
+use crate::theory::pitch_class_fit::{PcSet, PcWeights, fit};
+
+/// How far below the best-fitting chord a chord with evidence may fit the notes, per unit of sounding duration.
+const FIT_TOLERANCE: f64 = 0.25;
+
+/// How far after the moment, in quarter notes, the notes of a reading's segment count as evidence for its chord:
+/// time for a suspension or appoggiatura on the beat to resolve, and the lag at which `analyze` and the viewer show
+/// the readings offered.
+const LOOK_AHEAD: f64 = 2.0;
+
+/// How many quarter notes before the moment the notes heard count as evidence for a key.
+const KEY_WINDOW: f64 = 8.0;
+
+/// The chord qualities against which a chord's fit is compared.
+const QUALITIES: [Quality; 9] = [
+    Quality::Major,
+    Quality::Minor,
+    Quality::Diminished,
+    Quality::Augmented,
+    Quality::DominantSeventh,
+    Quality::MinorSeventh,
+    Quality::MajorSeventh,
+    Quality::DiminishedSeventh,
+    Quality::HalfDiminishedSeventh,
+];
+
+/// How long each pitch class sounds in a stretch of music, and the spellings sounding there.
+type Window = (PcWeights, Vec<Tpc>);
+
+/// The notes of a moment: those of its slice and of its beat up to the report point, with the lowest notes since
+/// the beat began.
+pub struct MomentNotes {
+    windows: [Window; 2],
+    lowest: Vec<u8>,
+}
+
+impl MomentNotes {
+    pub fn of(heard: &Heard) -> MomentNotes {
+        let (slices, now) = (heard.slices(), heard.now());
+        let onset = beat_onset(slices, now);
+        let end = (now + 1..=heard.last())
+            .find(|&i| slices[i].metric_level >= BEAT_LEVEL)
+            .unwrap_or(heard.last() + 1);
+        let lowest = (onset..=now).filter_map(|i| slices[i].bass()).map(|n| pitch_class(n.tpc)).collect();
+        MomentNotes { windows: [span_notes(slices, now, now), span_notes(slices, onset, end - 1)], lowest }
+    }
+
+    /// Reports whether the notes of the moment's slice state the reading's chord as clearly as any chord: its root,
+    /// third and any seventh sound there spelled as the chord spells them, its bass is the lowest note sounding, and
+    /// no chord on a note sounding there fits the slice's notes better. A reading held far from the best score needs
+    /// this much, since the notes of a beat or a segment, with their passing notes and suspensions, support too many
+    /// chords.
+    pub fn states(&self, chord: Chord, bass: Tpc) -> bool {
+        let slice = &self.windows[0];
+        let is_spelled =
+            chord.members().enumerate().filter(|&(i, _)| i != 2).all(|(_, m)| slice.1.contains(&m));
+        self.lowest.last() == Some(&pitch_class(bass)) && is_spelled && fits_within(chord, slice, 0.0)
+    }
+
+    /// Reports whether the notes heard of a reading's chord support it: its root, third and any seventh sound, it
+    /// fits them nearly as well as the best chord on a note sounding there, and its bass sounds lowest. The notes are
+    /// those of the moment's slice, of its beat, or of the reading's segment from its start up to the report point,
+    /// at most `LOOK_AHEAD` after the moment, so that a suspension or appoggiatura at the moment is heard with its
+    /// resolution, as the bench's listener hears it; the bass counts as heard where it sounds lowest in any of them,
+    /// where it was struck as the lowest note when the segment began, or where it is remembered below the notes
+    /// sounding.
+    pub fn support_so_far(&self, heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
+        let Some(segment) = heard.segment_at(hypothesis, heard.now()) else { return false };
+        let (slices, now) = (heard.slices(), heard.now());
+        let start = (segment.heard.start as usize).min(now);
+        let end = segment_end(heard, &segment, now);
+        let class = pitch_class(label.bass());
+        let is_lowest = |i: usize| slices[i].bass().is_some_and(|b| pitch_class(b.tpc) == class);
+        let remembered = heard.bass_memory(now).and_then(|m| m.held).map(|b| pitch_class(b.tpc));
+        let is_bass_heard =
+            self.is_bass_lowest(label) || (start..=end).any(is_lowest) || remembered == Some(class);
+        let chord = label.chord();
+        is_bass_heard
+            && (self.windows.iter().any(|window| fits_nearly_best(chord, window))
+                || fits_nearly_best(chord, &span_notes(slices, start, end)))
+    }
+
+    /// Returns the chords on the notes sounding in the slice, each over the lowest of its members there, that
+    /// sound at least three members in the slice, fit nearly as well as the best chord in both windows, and that the
+    /// slice states (`states`).
+    pub fn spelled_chords(&self, heard: &Heard) -> Vec<(Chord, Tpc)> {
+        let slice = &heard.slices()[heard.now()];
+        let classes: PcSet = slice.notes.iter().fold(0, |set, n| set | 1 << pitch_class(n.tpc));
+        let members_sounding =
+            |chord: Chord| chord.members().filter(|&m| classes & (1 << pitch_class(m)) != 0).count();
+        let bass_of = |chord: Chord| {
+            let lowest = *self.lowest.last()?;
+            chord.members().find(|&m| pitch_class(m) == lowest)
+        };
+        chords_on(&self.windows[0].1)
+            .filter(|&chord| members_sounding(chord) >= 3)
+            .filter(|&chord| self.windows.iter().all(|window| fits_nearly_best(chord, window)))
+            .filter_map(|chord| Some((chord, bass_of(chord)?)))
+            .filter(|&(chord, bass)| self.states(chord, bass))
+            .collect()
+    }
+
+    fn is_bass_lowest(&self, label: &Label) -> bool {
+        self.lowest.contains(&pitch_class(label.bass()))
+    }
+}
+
+/// Reports whether the notes heard support the chord of a reading held at the moment: for a reading `near` the best
+/// score, from its segment so far (`support_so_far`); for one further from it, as the moment's slice states it.
+pub fn chord_has_evidence(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label, near: bool) -> bool {
+    let notes = MomentNotes::of(heard);
+    if near {
+        notes.support_so_far(heard, hypothesis, label)
+    } else {
+        notes.states(label.chord(), label.bass())
+    }
+}
+
+/// Reports whether, at some point of the moment's slice, the notes within a quarter note on either side, up to the
+/// report point, state no chord: at most two pitch classes sound together, and no three pitch classes of a triad,
+/// nor the root, third and seventh of a dominant seventh, sound among them. This is the test by which the bench
+/// sets such moments apart (`thin_texture`), applied to the notes heard by the report point.
+pub fn states_no_chord(heard: &Heard) -> bool {
+    let (slices, now) = (heard.slices(), heard.now());
+    let (start, end) = (slices[now].start, slices[now].start + slices[now].duration);
+    let near: Vec<(f64, f64, u16)> = slices[..=heard.last()]
+        .iter()
+        .filter(|s| s.start < end + 1.0 && s.start + s.duration > start - 1.0)
+        .map(|s| {
+            (s.start, s.start + s.duration, s.notes.iter().fold(0, |set, n| set | 1 << pitch_class(n.tpc)))
+        })
+        .collect();
+    let is_thin_at = |at: f64| {
+        let around = near.iter().filter(|(from, to, _)| *from < at + 1.0 && *to > at - 1.0);
+        let (all, together) =
+            around.fold((0u16, 0), |(all, most), (_, _, m)| (all | m, most.max(m.count_ones())));
+        all != 0 && together <= MOST_SOUNDING_TOGETHER && !states_chord(all)
+    };
+    let frames = ((end - start) / 0.125).ceil().max(1.0) as usize;
+    (0..frames).any(|frame| is_thin_at(start + frame as f64 * 0.125))
+}
+
+/// The notes heard over the 8 quarter notes before the moment, up to the report point, as evidence for keys.
+pub struct KeyEvidence {
+    notes: Vec<(Tpc, f64)>,
+    best: f64,
+}
+
+impl KeyEvidence {
+    pub fn of(heard: &Heard) -> KeyEvidence {
+        let slices = heard.slices();
+        let from = slices[heard.now()].start - KEY_WINDOW;
+        let notes = slices[..=heard.last()]
+            .iter()
+            .filter(|s| s.start + s.duration > from)
+            .flat_map(|s| s.notes.iter().map(move |n| (n.tpc, s.duration)))
+            .collect();
+        let mut evidence = KeyEvidence { notes, best: 0.0 };
+        evidence.best = all_keys().iter().map(|&key| evidence.share(key)).fold(0.0, f64::max);
+        evidence
+    }
+
+    /// Reports whether the notes lie in the key's scale as much as in any key's.
+    pub fn supports(&self, key: Key) -> bool {
+        self.share(key) >= self.best
+    }
+
+    /// Returns the share of the sounding duration taken by notes of the key's scale.
+    fn share(&self, key: Key) -> f64 {
+        let total: f64 = self.notes.iter().map(|n| n.1).sum();
+        let inside: f64 = self.notes.iter().filter(|n| key.is_scale_tone(n.0)).map(|n| n.1).sum();
+        if total > 0.0 { inside / total } else { 0.0 }
+    }
+}
+
+/// Returns the last slice of a segment heard by the report point, at most `LOOK_AHEAD` after the moment.
+fn segment_end(heard: &Heard, segment: &KeySegment, now: usize) -> usize {
+    let slices = heard.slices();
+    let start = segment.heard.start as usize;
+    let end_time = (slices[start].start + segment.heard.duration).min(slices[now].start + LOOK_AHEAD);
+    (now..=heard.last()).take_while(|&i| slices[i].start < end_time - 1e-9).last().unwrap_or(now)
+}
+
+fn beat_onset(slices: &[Slice], now: usize) -> usize {
+    (0..=now).rev().find(|&i| slices[i].metric_level >= BEAT_LEVEL).unwrap_or(now)
+}
+
+/// Returns how long each pitch class sounds from slice `start` to slice `end`, and the spellings sounding there.
+fn span_notes(slices: &[Slice], start: usize, end: usize) -> Window {
+    let mut weights = [0.0; 12];
+    let mut spelled = Vec::new();
+    for slice in &slices[start..=end] {
+        let mut seen: PcSet = 0;
+        for note in &slice.notes {
+            let class = pitch_class(note.tpc);
+            if seen & (1 << class) == 0 {
+                weights[class as usize] += slice.duration;
+                seen |= 1 << class;
+            }
+            if !spelled.contains(&note.tpc) {
+                spelled.push(note.tpc);
+            }
+        }
+    }
+    (weights, spelled)
+}
+
+fn chords_on(roots: &[Tpc]) -> impl Iterator<Item = Chord> + '_ {
+    roots.iter().flat_map(|&root| QUALITIES.iter().map(move |&q| Chord::new(root, q)))
+}
+
+fn set_of(chord: Chord) -> PcSet {
+    chord.members().fold(0, |set, tpc| set | 1 << pitch_class(tpc))
+}
+
+/// Reports whether the chord's root, third and any seventh sound in the window, and it fits the window's notes
+/// within `FIT_TOLERANCE` of the best chord on a note sounding there, per unit of sounding duration.
+fn fits_nearly_best(chord: Chord, window: &Window) -> bool {
+    fits_within(chord, window, FIT_TOLERANCE)
+}
+
+/// Reports whether the root, third and any seventh of a chord sound in a window, and it fits the window's notes
+/// within `tolerance` per unit of sounding duration of the best-fitting chord on a note sounding there.
+fn fits_within(chord: Chord, (weights, spelled): &Window, tolerance: f64) -> bool {
+    let total: f64 = weights.iter().sum();
+    let sounds = |tpc: Tpc| weights[pitch_class(tpc) as usize] > 0.0;
+    let mut defining = chord.members().enumerate().filter(|&(i, _)| i != 2).map(|(_, m)| m);
+    if total <= 0.0 || !defining.all(sounds) {
+        return false;
+    }
+    let best = chords_on(spelled).map(|c| fit(set_of(c), weights)).fold(f64::NEG_INFINITY, f64::max);
+    fit(set_of(chord), weights) / total >= best / total - tolerance - 1e-9
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::pitch::tpc_from_name;
+
+    fn window(names: &[&str]) -> Window {
+        let spelled: Vec<Tpc> = names.iter().map(|name| tpc_from_name(name).unwrap()).collect();
+        let mut weights = [0.0; 12];
+        for &tpc in &spelled {
+            weights[pitch_class(tpc) as usize] += 1.0;
+        }
+        (weights, spelled)
+    }
+
+    fn chord(root: &str, quality: Quality) -> Chord {
+        Chord::new(tpc_from_name(root).unwrap(), quality)
+    }
+
+    #[test]
+    fn a_triad_whose_notes_all_sound_has_evidence() {
+        assert!(fits_nearly_best(chord("G", Quality::Major), &window(&["G", "B", "D"])));
+    }
+
+    #[test]
+    fn a_seventh_chord_whose_seventh_is_silent_has_none() {
+        assert!(!fits_nearly_best(chord("G", Quality::DominantSeventh), &window(&["G", "B", "D"])));
+    }
+
+    #[test]
+    fn a_chord_without_its_root_has_none() {
+        assert!(!fits_nearly_best(chord("E", Quality::Minor), &window(&["G", "B", "D"])));
+    }
+}

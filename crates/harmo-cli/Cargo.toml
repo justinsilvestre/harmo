@@ -1,0 +1,27 @@
+[package]
+name = "harmo-cli"
+description = "The harmo command line."
+version.workspace = true
+edition.workspace = true
+autotests = false
+
+[lib]
+name = "harmo_cli"
+
+[[bin]]
+name = "harmo"
+path = "src/main.rs"
+
+[dependencies]
+harmo.workspace = true
+harmo-bench.workspace = true
+harmo-probes.workspace = true
+rayon.workspace = true
+roxmltree.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+# The tests are one target, whose modules mirror the source layout.
+[[test]]
+name = "tests"
+path = "tests/lib.rs"

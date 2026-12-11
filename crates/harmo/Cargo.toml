@@ -1,0 +1,24 @@
+[package]
+name = "harmo"
+description = "The harmo engine: rules-based, multi-interpretation harmonic analysis of MusicXML scores."
+version.workspace = true
+edition.workspace = true
+autotests = false
+
+[dependencies]
+roxmltree.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+harmo = { path = ".", features = ["test-support"] }
+
+[features]
+# Builders of engine state for tests.
+test-support = []
+
+# The tests are one target, whose modules mirror the source layout.
+[[test]]
+name = "tests"
+path = "tests/lib.rs"

@@ -1,9 +1,15 @@
-[package]
-name = "harmo"
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
+[workspace.dependencies]
+harmo = { path = "crates/harmo" }
+harmo-bench = { path = "crates/harmo-bench" }
+harmo-probes = { path = "crates/harmo-probes" }
 rayon = "1.12.0"
 roxmltree = { version = "0.21.2", default-features = false }
 serde = { version = "1.0.229", features = ["derive"] }

@@ -1,6 +1,6 @@
 """Writes the tolerances of the checks from runs of harmless changes, for `harmo bench` to read.
 
-usage: uv run tools/checks/tolerances.py CHANGES.json... [--out src/bench/tolerances.json]
+usage: uv run tools/checks/tolerances.py CHANGES.json... [--out crates/harmo-bench/src/tolerances.json]
 
 Each CHANGES.json is written by `harmo bench ... --compare BASE.json --checks-json CHANGES.json`, run once for
 each harmless change in tools/checks/harmless/ against a run of the engine without it. A figure's tolerance in a
@@ -14,7 +14,7 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).parent
-DEFAULT_OUT = HERE.parent.parent / "src" / "bench" / "tolerances.json"
+DEFAULT_OUT = HERE.parent.parent / "crates" / "harmo-bench" / "src" / "tolerances.json"
 PER_MOMENT = {"poor readings offered per moment", "poor layer offers per moment"}
 
 

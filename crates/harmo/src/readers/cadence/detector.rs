@@ -1,0 +1,175 @@
+//! Judges whether a key segment that opens completes a cadence, by the rules in `rules`.
+
+use super::CadenceKind;
+use super::chords::{
+    begins_alone, cadential_dominant_key, is_cadential_six_four, is_perfect, is_root_triad, submediant,
+};
+use super::half::{closing_dominant, half};
+use super::judgment::{Judgment, Role};
+use super::meter::authentic_meter;
+use super::reader::Arrival;
+use super::restatement::{begins_restatement, ends_under_fermata};
+use super::rules::{
+    APPROACH_IN_KEY, ARRIVAL_METER, AUTHENTIC_ARRIVAL, CADENTIAL_DOMINANT, LONE_ARRIVAL, PROLONGED_TONIC,
+    RESTATED_BEGINNING, STANDING_ON_DOMINANT,
+};
+use super::standing::stands_on_dominant;
+use super::trace::describe;
+use crate::engine::model::KeySegment;
+use crate::readers::Finding;
+use crate::score::slicing::Slice;
+use crate::theory::chord::Quality;
+use crate::theory::key::Key;
+
+/// How far past an arrival the listener hears a fermata end, in quarter notes.
+const HEARD_AHEAD: f64 = 2.0;
+
+/// What `cadence.lone_arrival` finds of a chord after a dominant triad that sounds as a single voice.
+pub(super) const LONE_BEGINNING: &str = "a single voice, one note at a time, which begins the next group";
+
+/// A moment at which a segment opens, in a reading's segments as heard by the time the reading is read.
+pub struct Moment<'a> {
+    /// The reading's segments in time order, ending with the latest it holds when it is read.
+    pub segments: &'a [KeySegment],
+    /// The index in `segments` of the segment that opens at the moment.
+    pub index: usize,
+    pub slices: &'a [Slice],
+    /// The time up to which the listener has heard the music when the moment is judged. The segments end
+    /// with what is heard ahead of the moment; a reading that later music may revise hears further.
+    pub heard_until: f64,
+    /// The reading's cadences as first heard, before `cadence.restated_beginning` applies, in order.
+    /// Music that returns from one of them restates an ending, not a beginning.
+    pub endings: &'a [Arrival],
+}
+
+/// Returns the judgment that the segment opening at the moment completes a cadence, if it does.
+pub fn detect(moment: &Moment) -> Option<Judgment> {
+    judge(moment).ok()
+}
+
+/// Returns the judgment that the segment opening at the moment completes a cadence, or else what the rule
+/// that rejected it found: for an arrival after a cadential dominant, why it is no authentic or deceptive
+/// cadence; for a dominant, why it is no half cadence; for any other chord, that neither applies.
+pub fn judge(moment: &Moment) -> Result<Judgment, Finding> {
+    let arrival = &moment.segments[moment.index];
+    let before = &moment.segments[..moment.index];
+    let authentic = authentic_or_deceptive(moment, arrival, before);
+    if let Ok(judgment) = authentic {
+        return Ok(judgment);
+    }
+    match (authentic, half(moment, arrival, before)) {
+        (_, Ok(judgment)) => Ok(judgment),
+        (Err(Some(why)), _) | (Err(None), Err(Some(why))) => Err(why),
+        _ => Err(no_candidate(before.last(), arrival)),
+    }
+}
+
+/// `cadence.cadential_dominant`, `cadence.prolonged_tonic`, `cadence.approach_in_key`,
+/// `cadence.lone_arrival`, `cadence.authentic_arrival`, `cadence.suspended_arrival`, `cadence.melodic_closure`,
+/// `cadence.deceptive_arrival` and `cadence.arrival_meter`. Fails with `None` when no cadential dominant
+/// precedes the arrival, and otherwise with what the rule that rejected it found.
+fn authentic_or_deceptive(
+    moment: &Moment,
+    arrival: &KeySegment,
+    before: &[KeySegment],
+) -> Result<Judgment, Option<Finding>> {
+    let (dominant, earlier) = before.split_last().ok_or(None)?;
+    let key = cadential_dominant_key(dominant).ok_or(None)?;
+    let reject = |rule: &'static str, found: String| Err(Some(Finding::new(rule, found)));
+    let prolongs = |s: &&KeySegment| s.function.key == key && is_root_triad(s, key.tonic);
+    if let Some(tonic) =
+        earlier.last().filter(prolongs).filter(|_| !closes_under_fermata(moment, arrival, key))
+    {
+        return reject(
+            PROLONGED_TONIC.id,
+            format!("{} before the dominant: the dominant prolongs it", describe(tonic)),
+        );
+    }
+    if authentic_meter(moment.slices, arrival, dominant).is_none() {
+        return reject(ARRIVAL_METER.id, "the arrival begins on a weaker beat than the dominant".into());
+    }
+    if arrival.function.key != key || arrival.function.tonicized.is_some() {
+        let found = format!("{}, not in {} as its dominant is", describe(arrival), key.name());
+        return reject(AUTHENTIC_ARRIVAL.id, found);
+    }
+    if begins_alone(moment.slices, dominant, arrival) {
+        let found = format!("{}, after a dominant triad: {LONE_BEGINNING}", describe(arrival));
+        return reject(LONE_ARRIVAL.id, found);
+    }
+    if stands_on_dominant(moment, moment.index - 1, key) {
+        let found = format!("{}: its dominant prolongs a half cadence heard before", describe(arrival));
+        return reject(STANDING_ON_DOMINANT.id, found);
+    }
+    let (preceding, six_four) = match earlier {
+        [.., preceding, six_four] if is_cadential_six_four(six_four, key) => {
+            (Some(preceding), Some(six_four))
+        }
+        [six_four] if is_cadential_six_four(six_four, key) => (None, Some(six_four)),
+        _ => (earlier.last(), None),
+    };
+    if let Some(approach) = preceding.filter(|s| s.function.key != key) {
+        return reject(APPROACH_IN_KEY.id, format!("the dominant approached from {}", describe(approach)));
+    }
+    let resolution = suspended_resolution(moment, arrival, key);
+    let read = [
+        (Role::Preceding, preceding),
+        (Role::CadentialSixFour, six_four),
+        (Role::Dominant, Some(dominant)),
+        (Role::Arrival, Some(arrival)),
+        (Role::Resolution, resolution),
+    ];
+    if is_root_triad(arrival, key.tonic) || resolution.is_some() {
+        if begins_after_triad(moment, dominant, arrival) {
+            let found =
+                format!("{}, after a dominant triad, restates music that began a phrase", describe(arrival));
+            return reject(RESTATED_BEGINNING.id, found);
+        }
+        let closing = resolution.unwrap_or(arrival);
+        let kind = if is_perfect(moment.slices, closing, key) { CadenceKind::Pac } else { CadenceKind::Iac };
+        let alternatives = closing_dominant(moment.slices, before, key).into_iter().collect();
+        return Ok(Judgment { alternatives, ..Judgment::new(kind, key, &read) });
+    }
+    if is_root_triad(arrival, submediant(key)) {
+        return Ok(Judgment::new(CadenceKind::Deceptive, key, &read));
+    }
+    let found = format!(
+        "{}, neither the tonic nor the submediant of {} in root position",
+        describe(arrival),
+        key.name()
+    );
+    reject(AUTHENTIC_ARRIVAL.id, found)
+}
+
+/// Returns the root-position tonic triad that follows the arrival within what is heard, when the arrival
+/// brings the tonic in the bass under other tones that resolve to it there.
+fn suspended_resolution<'a>(moment: &Moment<'a>, arrival: &KeySegment, key: Key) -> Option<&'a KeySegment> {
+    let resolution = moment.segments.get(moment.index + 1)?;
+    let is_suspended = arrival.heard.bass_tpc() == key.tonic && !is_root_triad(arrival, key.tonic);
+    (is_suspended && resolution.function.key == key && is_root_triad(resolution, key.tonic))
+        .then_some(resolution)
+}
+
+/// What `cadence.cadential_dominant` finds when neither branch has a candidate: no cadential dominant
+/// before the arrival, and no dominant on it.
+fn no_candidate(before: Option<&KeySegment>, arrival: &KeySegment) -> Finding {
+    let before = before.map_or("no chord heard".into(), describe);
+    let found = format!(
+        "before the arrival, {before}, no cadential dominant; the arrival, {}, no dominant",
+        describe(arrival)
+    );
+    Finding::new(CADENTIAL_DOMINANT.id, found)
+}
+
+/// Returns whether the arrival is the root-position tonic and a fermata ends within what the listener hears
+/// ahead of it: the arrival ends a phrase, so the dominant before it is cadential even after a root-position
+/// tonic (`cadence.prolonged_tonic`).
+fn closes_under_fermata(moment: &Moment, arrival: &KeySegment, key: Key) -> bool {
+    let at = arrival.heard.start as usize;
+    is_root_triad(arrival, key.tonic) && ends_under_fermata(moment.slices, at, HEARD_AHEAD)
+}
+
+/// Returns whether the arrival begins a restatement of earlier music after a dominant triad, which then
+/// ends the phrase before rather than resolving into the arrival (`cadence.restated_beginning`).
+fn begins_after_triad(moment: &Moment, dominant: &KeySegment, arrival: &KeySegment) -> bool {
+    dominant.heard.chord.quality == Quality::Major && begins_restatement(moment, arrival.heard.start as usize)
+}

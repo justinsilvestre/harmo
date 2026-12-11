@@ -3,5 +3,5 @@
 # Enable with: git config core.hooksPath .githooks
 set -e
 cargo fmt --check
-cargo clippy --all-targets --quiet -- -D warnings
-cargo test --quiet
+cargo clippy --workspace --all-targets --quiet -- -D warnings
+cargo test --workspace --quiet

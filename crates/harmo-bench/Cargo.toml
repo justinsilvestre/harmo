@@ -1,0 +1,20 @@
+[package]
+name = "harmo-bench"
+description = "Benchmarks the harmo engine against expert Roman numeral analyses."
+version.workspace = true
+edition.workspace = true
+autotests = false
+
+[dependencies]
+harmo.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+harmo = { workspace = true, features = ["test-support"] }
+
+# The tests are one target, whose modules mirror the source layout.
+[[test]]
+name = "tests"
+path = "tests/lib.rs"

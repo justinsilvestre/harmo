@@ -5,7 +5,7 @@ usage: uv run tools/chord_survey/pedal.py WORK_DIR
 A label lies over a pedal, as a listener could know it, when its lowest note is the lowest note of
 the label before it, with another root, and that note sounds through both, held or struck again. The
 first chord over the note is left alone, since the pedal is known only once a chord above it has
-changed. Each such label is scored by the surface split's fit (src/bench/surface_fit.rs) three ways: with
+changed. Each such label is scored by the surface split's fit (crates/harmo-bench/src/surface/fit.rs) three ways: with
 every note; with the pedal's notes in the bass register removed for every chord ("removed"); and with
 them removed only for chords that leave the pedal out ("neutral"), so that it still counts for the
 chords it belongs to. For the frames of chord error over these labels, it counts those where the

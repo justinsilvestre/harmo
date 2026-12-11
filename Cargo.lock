@@ -107,11 +107,44 @@ dependencies = [
 name = "harmo"
 version = "0.1.0"
 dependencies = [
- "rayon",
+ "harmo",
  "roxmltree",
  "serde",
  "serde_json",
  "zip",
+]
+
+[[package]]
+name = "harmo-bench"
+version = "0.1.0"
+dependencies = [
+ "harmo",
+ "rayon",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "harmo-cli"
+version = "0.1.0"
+dependencies = [
+ "harmo",
+ "harmo-bench",
+ "harmo-probes",
+ "rayon",
+ "roxmltree",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "harmo-probes"
+version = "0.1.0"
+dependencies = [
+ "harmo",
+ "harmo-bench",
+ "rayon",
+ "serde",
 ]
 
 [[package]]

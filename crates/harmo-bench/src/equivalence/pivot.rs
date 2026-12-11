@@ -1,0 +1,74 @@
+//! The pivot-placement equivalence: two readings make the same change of key at different chords,
+//! and between the two changes name chords common to both keys, each in its own key.
+//!
+//! A modulation usually passes through one or more chords common to both keys, which the analyst writes
+//! in both (Kostka, Payne and Almén 2023, pp. 302–304; Burstein and Straus 2016, pp. 371–372), and where
+//! the new key begins is "open to differing interpretations" (Kostka, Payne and Almén 2023, p. 304).
+//! A label names one key per frame, so two analysts may write the change at different common chords.
+
+use harmo::readers::tonicization::key_areas::{KeyArea, key_areas};
+use harmo::theory::key::Key;
+use harmo::theory::label::Label;
+use harmo::theory::pivot::can_pivot;
+
+/// A reading's key areas, with the area that each frame lies in.
+pub struct KeyChanges {
+    areas: Vec<KeyArea>,
+    /// For each frame, the index of its area, or `None` before the first label.
+    of: Vec<Option<usize>>,
+}
+
+impl KeyChanges {
+    pub fn new(labels: &[Option<Label>]) -> KeyChanges {
+        let areas = key_areas(labels);
+        let mut of = vec![None; labels.len()];
+        for (index, area) in areas.iter().enumerate() {
+            of[area.start..area.end].fill(Some(index));
+        }
+        KeyChanges { areas, of }
+    }
+}
+
+/// The frames between two readings' places for one change of key,
+/// where the reading that changes early is already in the new key and the other still in the old one.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct PivotGap {
+    pub from: Key,
+    pub to: Key,
+    pub start: usize,
+    pub end: usize,
+}
+
+impl PivotGap {
+    pub fn frames(self) -> usize {
+        self.end - self.start
+    }
+
+    /// Reports whether every chord that each reading names in the gap can serve as a pivot between the two keys.
+    pub fn is_common_run(self, readings: [&[Option<Label>]; 2]) -> bool {
+        let is_common = |label: &Label| can_pivot(label.chord(), self.from, self.to);
+        readings.iter().all(|labels| labels[self.start..self.end].iter().flatten().all(is_common))
+    }
+}
+
+/// Returns the gap that the frame lies in when the two readings make the same change of key,
+/// from the same key to the same key, one of them before the frame and the other after it,
+/// each holding its key across the other's change.
+pub fn shared_change(a: &KeyChanges, b: &KeyChanges, frame: usize) -> Option<PivotGap> {
+    early_and_late(a, b, frame).or_else(|| early_and_late(b, a, frame))
+}
+
+fn early_and_late(early: &KeyChanges, late: &KeyChanges, frame: usize) -> Option<PivotGap> {
+    let (early_index, late_index) = (early.of.get(frame).copied()??, late.of.get(frame).copied()??);
+    let (new, old) = (early.areas[early_index], late.areas[late_index]);
+    let entered_from = early.areas[early_index.checked_sub(1)?].key;
+    let left_for = late.areas.get(late_index + 1)?.key;
+    let is_same_change = entered_from == old.key && left_for == new.key;
+    let holds_across = old.start < new.start && new.end > old.end;
+    (is_same_change && holds_across).then_some(PivotGap {
+        from: old.key,
+        to: new.key,
+        start: new.start,
+        end: old.end,
+    })
+}

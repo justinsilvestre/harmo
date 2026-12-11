@@ -5,7 +5,7 @@ The input is two dumps of the verdicts on every reading offered on `tune`, one l
 reading keeps its rank, label and verdict: piece, first frame, frames, rank, label, category, kind, relation, tab
 separated. One was written by the bench before the change and one after, with the same engine, so that the labels
 offered are the same and only the verdicts differ. The dump was a temporary addition to the bench's tally
-(src/bench/practical_tally.rs), not kept; the sample it gave is in sample.json.
+(crates/harmo-bench/src/practical/tally.rs), not kept; the sample it gave is in sample.json.
 
 Each place is a frame whose verdict changed category, put in one of the groups below by its categories before and
 after. Within a group every frame has the same chance, each piece is drawn at most once, and the groups are then

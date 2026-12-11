@@ -51,8 +51,8 @@ whenever you come across a relatively straightforward or discrete subtask of imp
       - put parameters, declarations, import statements etc. from "generic" to "specific".
     - keep files organized.
       - use a logical folder structure, developed gradually as files are added and sensible groupings become clear.
-      - take advantage of *prefixing* to keep related files together in an alphabetical listing, and to avoid overly complicated nested folder structures. the prefixes you choose should produce names that still read as proper english.
-      - only add a prefix or a new folder when a folder's contents grow large enough to warrant it.
+      - group related files in a module folder, not by a shared prefix in their names: `rules/chord/bass.rs`, not `rules/chord_bass.rs`. don't repeat the folder's name in the names of the files inside it.
+      - declare a folder's modules in the file of the same name beside it (`chord.rs` beside `chord/`), not in a `mod.rs` inside it.
   - don't prematurely optimize
     - the most performant code can be hard to read/maintain, so make sure to verify bottlenecks first.
     - don't abstract too early: DRY up code only when the repetition is large or more than twice.
@@ -71,7 +71,7 @@ whenever you come across a relatively straightforward or discrete subtask of imp
   - specifics:
     - use one expectation per test case.
     - don't use shared state between tests unless this addresses a proven performance bottleneck. prefer repeated calls to setup functions.
-    - keep tests near to the relevant code. Where it's practical (e.g. for most unit tests), name the test file the same as the file with the tested code, but with `.test.ts` instead of `.ts`.
+    - put tests in the `tests` folder, laid out as the source they test: the tests of `src/cadence/detector.rs` go in `tests/cadence/detector.rs`. don't put a test file beside the file it tests. in Rust, a test that must reach private code may instead sit in a `#[cfg(test)] mod tests` block at the end of the file it tests.
 
 # code comments
 

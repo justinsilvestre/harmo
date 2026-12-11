@@ -32,7 +32,7 @@ from pathlib import Path
 
 HARMO = "./target/release/harmo"
 FOLDS = 5
-# the verdicts of a run's piece records: the categories of `Kind` in src/bench/practical.rs, by the kind's index
+# the verdicts of a run's piece records: the categories of `Kind` in crates/harmo-bench/src/practical.rs, by the kind's index
 KIND_CATEGORIES = [0, 0, 1, 1] + [2] * 10 + [3] * 4
 # the shares that `pool` compares, each read from a piece record as (part, whole)
 POOL_COLUMNS = {

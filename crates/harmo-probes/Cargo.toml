@@ -1,0 +1,20 @@
+[package]
+name = "harmo-probes"
+description = "Research probes into why the harmo engine reads a place as it does."
+version.workspace = true
+edition.workspace = true
+autotests = false
+
+[dependencies]
+harmo.workspace = true
+harmo-bench.workspace = true
+rayon.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+harmo = { workspace = true, features = ["test-support"] }
+
+# The tests are one target, whose modules mirror the source layout.
+[[test]]
+name = "tests"
+path = "tests/lib.rs"

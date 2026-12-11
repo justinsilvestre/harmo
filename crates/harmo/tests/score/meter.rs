@@ -1,0 +1,27 @@
+use harmo::score::meter::*;
+use harmo::score::model::Measure;
+
+fn measure(beats: u32, beat_type: u32, duration: f64) -> Measure {
+    Measure { number: "1".into(), start: 0.0, duration, beats, beat_type }
+}
+
+#[test]
+fn third_beat_of_common_time_is_stronger_than_second() {
+    let m = measure(4, 4, 4.0);
+    assert!(metric_level(&m, 2.0) > metric_level(&m, 1.0));
+}
+
+#[test]
+fn compound_meter_beats_are_dotted_quarters() {
+    assert_eq!(metric_level(&measure(6, 8, 3.0), 1.5), 2);
+}
+
+#[test]
+fn pickup_positions_are_measured_from_the_barline() {
+    assert_eq!(metric_level(&measure(3, 4, 1.0), 0.0), 2);
+}
+
+#[test]
+fn offbeat_eighth_is_a_subdivision() {
+    assert_eq!(metric_level(&measure(3, 4, 3.0), 0.5), 1);
+}
