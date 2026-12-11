@@ -11,6 +11,7 @@ use crate::engine::rule::Rule;
 pub fn default_rules() -> Vec<Rule> {
     [
         chord::proposal::RULES,
+        function::cadential_rival::RULES,
         key::tonic_rival::RULES,
         chord::fit::RULES,
         chord::implied_harmony::RULES,

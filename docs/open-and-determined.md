@@ -86,7 +86,7 @@ Each question below is one the sources leave to the analyst. For each, the page 
 - **The readings:** I64–V, or V64–53, the dominant delayed by its sixth and fourth.
 - **What must hold:** the tonic six-four over the dominant in the bass, followed by the dominant. Its function is not open: it is dominant either way (see [What the sources fix](#what-the-sources-fix)).
 - **The sources:** the matter "has led to much debate over the years as to what symbols to use", and "your instructor may prefer" V64–53 (Kostka, Payne and Almén 2023, p. 135); it is "sometimes called either a I 6/4 or a V 6/4, to reflect these two interpretations" (Temperley 2001, p. 221).
-- **In the engine:** the two labels count as one reading written differently (the relation `SixFour`).
+- **In the engine:** both are kept as rival candidates wherever a slice sounds only a six-four over the fifth degree (`function.cadential_rival`). The two labels count as one reading written differently (the relation `SixFour`).
 
 ### Which note is the bass
 

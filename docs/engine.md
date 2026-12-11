@@ -32,7 +32,7 @@ Rules hook into the engine at fifteen points, seven in the chord layer and eight
 | `Key(Transition)` | scores opening a new segment after the previous one | `key.modulation`, `function.goal_reached` |
 | `Key(Departure)` | scores leaving the previous segment's key, from the hypothesis alone (scored once per hypothesis, not per new reading) | `key.area_duration`, `key.unconfirmed_departure` |
 | `Key(Close)` | scores a segment once its extent is known, with the segments up to it (scored once per hypothesis, whatever follows) | `key.phrase_close`, `key.unconfirmed_departure` |
-| `Key(RivalCandidate)` | names a rival reading of a slice for a candidate reading of a segment opening there, which is then kept as a candidate whatever its fit, scored below its fit by the rival's cost where its fit alone would have left it out; the hypotheses that hold the rival record the rule and its cost, so that traces show it | `key.tonic_rival` |
+| `Key(RivalCandidate)` | names a rival reading of a slice for a candidate reading of a segment opening there, which is then kept as a candidate whatever its fit, scored below its fit by the rival's cost where its fit alone would have left it out; the hypotheses that hold the rival record the rule and its cost, so that traces show it | `function.cadential_rival`, `key.tonic_rival` |
 
 ## What the engine represents
 

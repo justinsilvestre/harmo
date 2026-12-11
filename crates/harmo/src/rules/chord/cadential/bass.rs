@@ -7,7 +7,7 @@ use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALME
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 
-const CADENTIAL_SIX_FOUR: Citation = Citation {
+pub(crate) const CADENTIAL_SIX_FOUR: Citation = Citation {
     source: KOSTKA_PAYNE_ALMEN_2023,
     locator: "p. 135 (the cadential I64 does not represent a tonic triad, and some label it as the V it \
               delays, V 6/4–5/3)",
