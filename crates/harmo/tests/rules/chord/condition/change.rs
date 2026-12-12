@@ -40,3 +40,30 @@ fn the_return_of_the_chord_settles_the_change() {
 fn a_bass_moving_on_under_another_chord_rules_the_chord_out() {
     assert_eq!(heard(&D_MINOR, &A_MINOR_OVER_E, 2), Err(Ruled::ChangeNotReturned));
 }
+
+/// C major over G: a cadential six-four, whose sixth and fourth delay the dominant over its bass.
+const SIX_FOUR: [Spec; 4] = [("G", 43, 1, true), ("C", 60, 2, true), ("E", 64, 3, true), ("G", 67, 4, true)];
+
+/// Hears G major from the six-four to the slice that follows it.
+fn heard_from_six_four(after: &[Spec]) -> Result<ChordListening, Ruled> {
+    let slices = slices(&[(0.0, &SIX_FOUR), (1.0, after)]);
+    hear_through(&slices, chord("G", Quality::Major), 0, 1)
+}
+
+#[test]
+fn another_chord_stated_at_the_first_slice_puts_a_change_in_play() {
+    let slices = slices(&[(0.0, &SIX_FOUR)]);
+    assert!(hear_through(&slices, chord("G", Quality::Major), 0, 0).unwrap().change.is_some());
+}
+
+#[test]
+fn embellishments_resolving_over_the_bass_settle_the_chord() {
+    let dominant = [("G", 43, 1, false), ("B", 59, 2, true), ("D", 62, 3, true), ("G", 67, 4, false)];
+    assert_eq!(heard_from_six_four(&dominant).unwrap().change, None);
+}
+
+#[test]
+fn a_bass_moving_before_the_embellishments_resolve_rules_the_chord_out() {
+    let passing = [("A", 45, 1, true), ("C", 60, 2, false), ("F", 65, 3, true), ("A", 69, 4, true)];
+    assert_eq!(heard_from_six_four(&passing), Err(Ruled::ChangeNotReturned));
+}
