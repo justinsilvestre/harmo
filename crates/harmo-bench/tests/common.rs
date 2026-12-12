@@ -1,5 +1,8 @@
 //! Setup shared by the tests that run the engine on pieces of the corpus.
 
+use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::search::Config;
+use harmo::offers::config::OfferConfig;
 use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
 use harmo_bench::manifest::Manifest;
@@ -29,4 +32,49 @@ pub fn corpus_manifest() -> Option<Manifest> {
 pub fn read_piece(manifest: &Manifest, id: &str) -> Score {
     let entry = manifest.pieces.iter().find(|p| p.id == id).expect("the piece is in the manifest");
     read_score(&manifest.root.join(&entry.score)).expect("the score reads")
+}
+
+/// Whether the tests of the search that holds hypotheses by evidence run: they are slow, so they run only with the
+/// environment variable `HARMO_EVIDENCE_TESTS` set.
+pub fn is_evidence_run(test: &str) -> bool {
+    let on = std::env::var_os("HARMO_EVIDENCE_TESTS").is_some();
+    if !on {
+        eprintln!("HARMO_EVIDENCE_TESTS not set: {test} not checked");
+    }
+    on
+}
+
+/// The settings of the round's combined build of the search that holds hypotheses by evidence.
+pub fn evidence_config() -> Config {
+    Config {
+        hold_by_evidence: true,
+        contradiction_test: 3,
+        chord_entry: true,
+        key_entry_sign: true,
+        cloud_keys: true,
+        cloud_chords: true,
+        cloud_members_held: false,
+        ..Config::default()
+    }
+}
+
+/// The rule weights and parameters of the combined build, with `overrides` added.
+pub fn evidence_rules(overrides: &[(String, f32)]) -> RuleSet {
+    let params = [("key.held_departure.at_next_chord", 1.0), ("key.area_duration.within_phrase", 1.0)];
+    let mut weights: Weights = params.iter().map(|(name, value)| (name.to_string(), *value)).collect();
+    weights.extend(overrides.iter().cloned());
+    RuleSet::new(harmo::rules::default_rules(), &weights).expect("the rules build")
+}
+
+/// Builds the rules and settings that a test runs the engine with.
+pub type Setup = fn() -> (RuleSet, OfferConfig);
+
+/// The default rules and settings.
+pub fn default_setup() -> (RuleSet, OfferConfig) {
+    (RuleSet::new(harmo::rules::default_rules(), &Weights::new()).unwrap(), OfferConfig::default())
+}
+
+/// The rules and settings of the combined build of the search that holds hypotheses by evidence.
+pub fn evidence_setup() -> (RuleSet, OfferConfig) {
+    (evidence_rules(&[]), OfferConfig { engine: evidence_config(), ..OfferConfig::default() })
 }

@@ -242,7 +242,7 @@ impl Exits {
 /// Reports whether a new reading would restate the last segment of the hypothesis it opens after:
 /// the same chord, over the same bass, in the same key and function.
 /// The two segments would be labelled as one, so the hypothesis carries the reading on instead.
-fn restates(last: Option<&KeySegment>, opening: &Opening) -> bool {
+pub(crate) fn restates(last: Option<&KeySegment>, opening: &Opening) -> bool {
     last.is_some_and(|last| last.reading() == opening.reading && last.heard.bass_tpc() == opening.bass)
 }
 

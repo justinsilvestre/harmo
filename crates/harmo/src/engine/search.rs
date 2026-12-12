@@ -14,6 +14,7 @@
 //! Hypotheses that open the same reading at the same slice after the same chord hypothesis are one,
 //! keeping the best history.
 
+pub mod audit;
 pub mod candidate_cut;
 pub mod cloud;
 pub mod continuations;
@@ -131,6 +132,8 @@ pub struct Config {
     /// With `cloud_keys` or `cloud_chords`, whether the members of a group that open nothing are held at all;
     /// where not, a group is held as its best member alone.
     pub cloud_members_held: bool,
+    /// With `hold_by_evidence`, records what became of everything proposed at each slice (see `audit`), for tests.
+    pub record_holding: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -199,6 +202,7 @@ impl Default for Config {
             cloud_chords: false,
             cloud_keys_own: true,
             cloud_members_held: true,
+            record_holding: false,
         }
     }
 }
@@ -221,6 +225,8 @@ pub struct Analysis {
     pub timing: SearchTiming,
     /// Each time the safety stop cut what the search held (see `Config::safety_stop`).
     pub safety_stops: Vec<evidence::SafetyStop>,
+    /// What became of everything proposed at each slice. Empty unless `Config::record_holding` is set.
+    pub holding: Vec<audit::SliceAudit>,
 }
 
 impl Analysis {
@@ -236,13 +242,16 @@ impl Analysis {
             candidate_cuts: self.candidate_cuts.iter().take(last + 1).cloned().collect(),
             timing: self.timing,
             safety_stops: self.safety_stops.iter().filter(|s| s.slice <= last).copied().collect(),
+            holding: self.holding.iter().take(last + 1).cloned().collect(),
         }
     }
 }
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let stretches = stretch_starts(slices);
-    let mut search = Search { rules, config, stopwatch: Stopwatch::start(), stretches: &stretches };
+    let stopwatch = Stopwatch::start();
+    let mut search = Search { rules, config, stopwatch, stretches: &stretches, audit: None };
+    let mut holding = Vec::new();
     let mut layers = Layers::default();
     let (mut beam, mut detail): (Vec<KeyHypothesisId>, Vec<KeyHypothesisId>) = (Vec::new(), Vec::new());
     let (mut pruned, mut candidate_cuts) = (Vec::new(), Vec::new());
@@ -268,7 +277,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let moment = Moment { slices, index, layers: &layers };
             let clouds = config.cloud_keys || config.cloud_chords;
             let unstopped = Config { safety_stop: 0, ..config.clone() };
-            let (mut kept, _) = evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules));
+            let (mut kept, _, ruled) = evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules));
+            let tested = kept.len();
             if clouds {
                 cloud_marks = cloud::marks(&pending, &moment, &kept, config);
                 if !config.cloud_members_held {
@@ -283,6 +293,11 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
                 cloud_marks.truncate(config.safety_stop);
             }
             safety_stops.extend(stop);
+            if let Some(mut audit) = search.audit.take() {
+                let counts = [(tested, held), (held, kept.len())];
+                audit::record_held(&mut audit, &pending, ruled, counts);
+                holding.push(audit);
+            }
             if std::env::var_os("HARMO_CLOUD_COUNT").is_some() {
                 cloud::count(&pending, &kept, &cloud_marks, Some(held));
             }
@@ -310,7 +325,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let ranking = rank_final(slices, &layers, &beam, rules);
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
-    Analysis { layers, settled: ranking, pruned, candidate_cuts, timing, safety_stops }
+    Analysis { layers, settled: ranking, pruned, candidate_cuts, timing, safety_stops, holding }
 }
 
 /// Ranks the hypotheses left at the end by their scores once their last segments are closed, best first.

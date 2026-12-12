@@ -61,13 +61,23 @@ pub struct SafetyStop {
     pub held: usize,
 }
 
+/// How many pending hypotheses each test ruled out at a slice.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct RuledOut {
+    /// Those whose chord the notes contradict.
+    pub contradicted: usize,
+    /// Those that open a new chord where the notes do not point away from the chord held (`Config::chord_entry`).
+    pub no_chord_entry: usize,
+}
+
 /// Keeps every pending hypothesis whose chord the slice's notes do not contradict. Where more remain than the
 /// safety stop allows, keeps the best-scoring up to it and returns the stop.
+/// Also returns how many each test ruled out.
 pub fn hold_by_evidence(
     pending: &Pending,
     moment: &Moment,
     (config, rules): (&Config, &RuleSet),
-) -> (Vec<PendingKeyHypothesis>, Option<SafetyStop>) {
+) -> (Vec<PendingKeyHypothesis>, Option<SafetyStop>, RuledOut) {
     let test = ContradictionTest::from_setting(config.contradiction_test);
     let mut judged: HashMap<(Chord, Option<HeldBass>, u32), bool> = HashMap::new();
     let mut lines: HashMap<usize, NoteLine> = HashMap::new();
@@ -86,14 +96,17 @@ pub fn hold_by_evidence(
         let before = moment.layers.segment(h.previous).heard.chord;
         *entries.entry(before).or_insert_with(|| points_to_new_chord(moment.slices, moment.index, before))
     };
-    let mut kept: Vec<(f32, PendingKeyHypothesis)> = pending
-        .key
-        .hypotheses
-        .iter()
-        .filter(|h| test == ContradictionTest::None || !is_contradicted(&pending.chord.get(h.reads).unit))
-        .filter(|h| !config.chord_entry || enters(h))
-        .map(|h| (pending.score(h), *h))
-        .collect();
+    let mut ruled = RuledOut::default();
+    let mut kept: Vec<(f32, PendingKeyHypothesis)> = Vec::new();
+    for h in &pending.key.hypotheses {
+        if test != ContradictionTest::None && is_contradicted(&pending.chord.get(h.reads).unit) {
+            ruled.contradicted += 1;
+        } else if config.chord_entry && !enters(h) {
+            ruled.no_chord_entry += 1;
+        } else {
+            kept.push((pending.score(h), *h));
+        }
+    }
     if std::env::var_os("HARMO_EVIDENCE_TRACE").is_some() {
         let extended = pending.key.hypotheses.iter().filter(|h| h.parent != h.previous).count();
         eprintln!(
@@ -147,7 +160,7 @@ pub fn hold_by_evidence(
     if stop.is_some() {
         kept.truncate(config.safety_stop);
     }
-    (kept.into_iter().map(|(_, h)| h).collect(), stop)
+    (kept.into_iter().map(|(_, h)| h).collect(), stop, ruled)
 }
 
 /// Reports whether a note judged at the moment's slice contradicts the segment's chord: every note sounding

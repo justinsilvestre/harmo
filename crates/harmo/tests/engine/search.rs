@@ -1,3 +1,4 @@
+mod audit;
 mod exits;
 mod pruning;
 
@@ -139,7 +140,8 @@ fn step_after(readings: &[Reading], rules: &RuleSet) -> Pending {
     let beam: Vec<KeyHypothesisId> = (0..readings.len() as u32).map(KeyHypothesisId::new).collect();
     let config = Config::default();
     let stretches = harmo::engine::search::near_copies::stretch_starts(&slices);
-    let mut search = Search { rules, config: &config, stopwatch: Stopwatch::start(), stretches: &stretches };
+    let stopwatch = Stopwatch::start();
+    let mut search = Search { rules, config: &config, stopwatch, stretches: &stretches, audit: None };
     search.step(&Moment { slices: &slices, index: 1, layers: &layers }, &beam, &[]).0
 }
 

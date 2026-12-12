@@ -67,7 +67,7 @@ impl Exits {
     }
 
     /// Reports whether a sign in the notes brings the opening's key into play after the history of one exit.
-    fn has_sign(&self, position: usize, opening: &Opening, moment: &Moment) -> bool {
+    pub(crate) fn has_sign(&self, position: usize, opening: &Opening, moment: &Moment) -> bool {
         let exit = &self.keys[position];
         let held = exit.memory.map(|memory| memory.held.key);
         if exit.memory.is_some_and(|memory| returns_to_key_before(&memory.held, &opening.reading)) {
@@ -83,7 +83,7 @@ impl Exits {
     }
 
     /// Returns the state that the history of one exit leaves once the opening's reading opens after it.
-    fn state_after(
+    pub(crate) fn state_after(
         &self,
         position: usize,
         opening: &Opening,

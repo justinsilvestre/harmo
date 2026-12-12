@@ -19,17 +19,20 @@
 //! slice taken away and the analysis cut to what the search had stored by then (`Analysis::heard_by`). The two must
 //! be the same, and reading from what has been heard must not panic.
 //!
+//! A second test checks the same with the settings of the search that holds hypotheses by evidence, as the round's
+//! combined build runs it; it is slow, so it runs only with `HARMO_EVIDENCE_TESTS` set.
+//!
 //! The pieces come from `data/`, which `tools/prepare_corpus.py` writes. Without it the test does nothing.
 
-use crate::common::{PIECES, corpus_manifest, read_piece};
-use harmo::engine::ruleset::{RuleSet, Weights};
+use crate::common::{
+    PIECES, Setup, corpus_manifest, default_setup, evidence_setup, is_evidence_run, read_piece,
+};
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::config::OfferConfig;
 use harmo::offers::layer::heard::layer_offers_heard;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::offered_from;
-use harmo::rules::default_rules;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo_bench::manifest::Manifest;
 use rayon::prelude::*;
@@ -43,23 +46,33 @@ const LISTED: usize = 3;
 
 #[test]
 fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice() {
+    assert_moment_causality(default_setup);
+}
+
+#[test]
+fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_held_by_evidence() {
+    if is_evidence_run("moment causality when held by evidence") {
+        assert_moment_causality(evidence_setup);
+    }
+}
+
+fn assert_moment_causality(setup: Setup) {
     let Some(manifest) = corpus_manifest() else {
         eprintln!("no data/: moment causality not checked");
         return;
     };
     let differences: Vec<String> =
-        PIECES.par_iter().flat_map(|id| piece_differences(&manifest, id)).collect();
+        PIECES.par_iter().flat_map(|id| piece_differences(&manifest, id, setup)).collect();
     assert!(differences.is_empty(), "offers read past their report slice:\n{}", differences.join("\n"));
 }
 
 /// Returns the first moments of the piece whose offers change when read from what has been heard by their
 /// report slice alone.
-fn piece_differences(manifest: &Manifest, id: &str) -> Vec<String> {
+fn piece_differences(manifest: &Manifest, id: &str, setup: Setup) -> Vec<String> {
     let score = read_piece(manifest, id);
     let end = score.measures.get(BARS).map_or(score.end(), |measure| measure.start);
     let slices = slice_score(&score.heard_until(end));
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
-    let config = OfferConfig::default();
+    let (rules, config) = setup();
     let analysis = analyze(&slices, &rules, &config.engine);
     let configs = [("at the time", config.clone()), ("settled", config.settled())];
     let reports = configs.each_ref().map(|(_, config)| report_slices(&slices, config.offer_lag));

@@ -8,6 +8,7 @@ mod common;
 mod compare_runs;
 mod differences;
 mod equivalence;
+mod evidence_properties;
 mod headline;
 mod labelfit;
 mod layer;

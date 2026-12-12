@@ -182,10 +182,14 @@ fn is_opening_chord(chord: Chord, key: Key) -> bool {
 /// (Kostka, Payne and Almén 2023, p. 304, Example 18-5).
 pub fn returns_to_key_before(held: &KeyHeld, next: &Reading) -> bool {
     let Some(before) = held.before else { return false };
-    let borne_out = held.own_chord_heard
-        || held.tonic_arrival.is_some_and(|l| l >= STRONG_BEAT)
-        || held.six_four.is_some();
-    next.function.key == held.key && !borne_out && goes_on_in(before, next)
+    next.function.key == held.key && !is_borne_out(held) && goes_on_in(before, next)
+}
+
+/// Reports whether the key held is borne out, so that a chord of the key before no longer returns to it: a chord
+/// the key before lacks has sounded, the tonic has arrived on a strong beat after its dominant, or a cadential
+/// six-four has resolved.
+pub fn is_borne_out(held: &KeyHeld) -> bool {
+    held.own_chord_heard || held.tonic_arrival.is_some_and(|l| l >= STRONG_BEAT) || held.six_four.is_some()
 }
 
 /// Reports whether a chord read in its key is a diatonic chord of `before` but not of its own key.
