@@ -64,3 +64,13 @@ fn an_augmented_triad_whose_fifth_sounds_is_held() {
     let slices = slices(&[(0.0, &[("Eb", 51, 1, true), ("G", 55, 2, true), ("B", 59, 3, true)])]);
     assert!(hear_through(&slices, chord("Eb", Quality::Augmented), 0, 0).is_ok());
 }
+
+#[test]
+fn a_chromatic_passing_tone_on_a_members_letter_leaves_the_chord_going_on() {
+    let slices = slices(&[
+        (0.0, &[("C", 48, 1, true), ("E", 64, 2, true), ("G", 67, 3, true)]),
+        (1.0, &[("C", 48, 1, false), ("E", 64, 2, false), ("G#", 68, 3, true)]),
+        (2.0, &[("C", 48, 1, false), ("E", 64, 2, false), ("A", 69, 3, true)]),
+    ]);
+    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 1).is_ok());
+}
