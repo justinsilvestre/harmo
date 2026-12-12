@@ -73,9 +73,11 @@ pub fn lead_of(chord: Chord, bass: Tpc, members: u8) -> Option<Lead> {
     shown.then_some(Lead { goal, root: chord.root, cadential, triad })
 }
 
-/// Returns the key that a sign brings into play beside `held` and `local`, if one does.
+/// Returns the key that a sign brings into play beside `held` and `local`, if one does. While a local key is in
+/// play, a sign of a key whose tonic triad that local key has is heard within it, as an applied chord within the key
+/// held is: only one local tonic is held beside the key held.
 pub fn new_key(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
-    let is_new = |key: Key| key.tonic != held.tonic && local.is_none_or(|local| local.tonic != key.tonic);
+    let is_new = |key: Key| key.tonic != held.tonic && local.is_none_or(|local| !is_degree_of(key, local));
     let signs = [
         applied_goal(held, local, heard),
         tonic_six_four(held, heard),
@@ -83,6 +85,12 @@ pub fn new_key(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard)
         direct(held, heard),
     ];
     signs.into_iter().flatten().find(|&key| is_new(key))
+}
+
+/// Reports whether the key's tonic is the root of a major or minor triad of `local`, its own tonic included.
+fn is_degree_of(key: Key, local: Key) -> bool {
+    let triad = |quality| is_diatonic(Chord::new(key.tonic, quality), local);
+    key.tonic == local.tonic || triad(Quality::Major) || triad(Quality::Minor)
 }
 
 /// Returns the key an applied chord tonicizes, where the key held reads the chord only as applied to that one key
