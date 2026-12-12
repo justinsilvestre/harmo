@@ -272,6 +272,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let mut search = Search { rules, config, stopwatch, stretches: &stretches, audit: None };
     let mut holding = Vec::new();
     let mut layers = Layers::default();
+    layers.merged.at_every_slice = config.listener_state;
     let (mut beam, mut detail): (Vec<KeyHypothesisId>, Vec<KeyHypothesisId>) = (Vec::new(), Vec::new());
     let (mut pruned, mut candidate_cuts) = (Vec::new(), Vec::new());
     let mut safety_stops = Vec::new();
@@ -402,6 +403,14 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             candidate_cuts.push(cut.unwrap_or_default());
         }
         search.stopwatch.lap(SearchPart::Shared);
+    }
+    if config.listener_state && std::env::var_os("HARMO_LISTENER_TRACE").is_some() {
+        let (entries, hearings, bytes) = layers.merged.size();
+        eprintln!(
+            "listener record slices={} hypotheses={} entries={entries} pasts={hearings} bytes={bytes}",
+            slices.len(),
+            layers.key.len()
+        );
     }
     let ranking = rank_final(slices, &layers, &beam, rules);
     search.stopwatch.lap(SearchPart::Shared);

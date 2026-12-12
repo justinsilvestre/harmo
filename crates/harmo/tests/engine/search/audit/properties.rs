@@ -67,7 +67,6 @@ fn found(check: impl Fn(&Analysis, &[Slice]) -> Vec<String>) -> Vec<String> {
 }
 
 #[test]
-#[ignore = "fails (property 1): the test by figure lets a chord enter where one of its members sounds altered, taken as a nonchord tone (G minor over G-B-D, and chords with F against F-sharp, in a tonicization of G)"]
 fn readings_enter_only_by_events() {
     let found = found(|analysis, slices| {
         let local = local_tonics_without_event(&analysis.holding);

@@ -26,13 +26,30 @@ pub fn open_segment(chord: Chord, moment: &Moment, rules: &RuleSet) -> ChordSegm
 /// Returns the lowest note of the moment's slice if it sounded on, held or struck again,
 /// as the lowest note of the slice before, under the previous segment of another chord.
 pub fn held_bass_after(previous: &ChordSegment, chord: Chord, moment: &Moment) -> Option<HeldBass> {
+    held_bass(previous, chord, moment, |midi| midi)
+}
+
+/// Returns the lowest note of the moment's slice as `held_bass_after` does, but where it has the pitch class of
+/// the lowest note of the slice before in any octave: a pedal point "may be struck again" (Kostka, Payne and
+/// Almén 2023, pp. 210–211), and is followed through octave restrikes of its pitch class. Used by the search
+/// that holds a listener state.
+pub fn held_bass_by_pitch_class(previous: &ChordSegment, chord: Chord, moment: &Moment) -> Option<HeldBass> {
+    held_bass(previous, chord, moment, |midi| midi.rem_euclid(12))
+}
+
+fn held_bass(
+    previous: &ChordSegment,
+    chord: Chord,
+    moment: &Moment,
+    sound: impl Fn(i32) -> i32,
+) -> Option<HeldBass> {
     let before = moment.slices.get(moment.index.checked_sub(1)?)?.bass()?;
     let now = moment.slice().bass()?;
-    if previous.chord == chord || before.midi != now.midi {
+    if previous.chord == chord || sound(before.midi) != sound(now.midi) {
         return None;
     }
     let began_as_chord_tone = match previous.held_bass {
-        Some(held) if held.midi == now.midi => held.began_as_chord_tone,
+        Some(held) if sound(held.midi) == sound(now.midi) => held.began_as_chord_tone,
         _ => previous.chord.member_index_enharmonic(now.tpc).is_some(),
     };
     Some(HeldBass { midi: now.midi, tpc: now.tpc, began_as_chord_tone })

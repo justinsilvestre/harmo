@@ -2,15 +2,14 @@
 //! as a hypothesis that follows the expert would hear it, slice by slice from where the label begins, and the
 //! frames from the first slice where the conditions rule its chord out to the label's end are counted, by why.
 //! Also counted are the frames of labels whose chord may not enter where they begin, by the listener's entry
-//! (`search::listener::chord`): where the notes state a chord, nothing points away from the chord before;
-//! where they state none, the chord before is not ruled out there.
+//! (`search::listener::chord`): nothing points away from the chord before, while the notes state a chord.
 
 use super::{Analysis, Place, count_one};
 use harmo::engine::chord::hooks::{ChordSliceContext, members_sounding};
 use harmo::engine::chord::listening::ChordListening;
 use harmo::engine::model::HeldBass;
 use harmo::rules::chord::condition::{Ruled, hear};
-use harmo::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
+use harmo::rules::chord::contradiction::points_to_new_chord;
 use harmo::score::frames::FRAME;
 use harmo::theory::chord::Chord;
 use harmo_bench::runner::BenchPiece;
@@ -120,7 +119,8 @@ pub(super) fn walk(
 }
 
 /// Returns the lowest note held or struck again at a slice from the slice before, under a change from the chord
-/// before to `chord`, as the search hears it (`search::segment_extension::held_bass_after`).
+/// before to `chord`, in any octave, as the listener state hears it
+/// (`search::segment_extension::held_bass_by_pitch_class`).
 fn held_bass(
     piece: &BenchPiece,
     slice: usize,
@@ -129,11 +129,11 @@ fn held_bass(
 ) -> Option<HeldBass> {
     let (before, held_before) = previous.filter(|(before, _)| *before != chord)?;
     let (then, now) = (piece.slices.get(slice.checked_sub(1)?)?.bass()?, piece.slices[slice].bass()?);
-    if then.midi != now.midi {
+    if then.midi.rem_euclid(12) != now.midi.rem_euclid(12) {
         return None;
     }
     let began_as_chord_tone = match held_before {
-        Some(held) if held.midi == now.midi => held.began_as_chord_tone,
+        Some(held) if held.midi.rem_euclid(12) == now.midi.rem_euclid(12) => held.began_as_chord_tone,
         _ => before.member_index_enharmonic(now.tpc).is_some(),
     };
     Some(HeldBass { midi: now.midi, tpc: now.tpc, began_as_chord_tone })
@@ -147,9 +147,6 @@ fn refusal(
     chord: Chord,
 ) -> Option<&'static str> {
     let before = before.filter(|before| before.chord != chord)?;
-    if !states_no_chord(&piece.slices, slice) {
-        let points = points_to_new_chord(&piece.slices, slice, before.chord);
-        return (!points).then_some("nothing points away from the chord before");
-    }
-    before.hear(piece, slice, false).is_ok().then_some("no chord stated, and the chord before not ruled out")
+    let points = points_to_new_chord(&piece.slices, slice, before.chord);
+    (!points).then_some("nothing points away from the chord before")
 }

@@ -39,7 +39,6 @@ const PIECES: [&str; 3] = [
 const LISTED: usize = 5;
 
 #[test]
-#[ignore = "fails (property 1): the test by figure lets a chord enter where one of its members sounds altered, taken as a nonchord tone (Rimsky-Korsakov 23a, slice 1: V+6 in A against a B)"]
 fn readings_enter_only_by_events() {
     assert_holds("readings enter only by events", |analysis, slices| {
         [readings_without_event(analysis, slices), local_tonics_without_event(&analysis.holding)].concat()

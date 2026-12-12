@@ -65,6 +65,12 @@ pub fn previous_across_rest(slices: &[Slice], index: usize, note: &SliceNote, ma
     nearest(candidates, note).map_or(Adjacent::Silence, |index| Adjacent::Note { slice: before, index })
 }
 
+/// Returns whether `note`, sounding in slice `index`, goes on to the end of the slices without being struck
+/// again: where the slices stop short of the piece, what follows it is not yet heard.
+pub fn sounds_to_end(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
+    slices[index + 1..].iter().all(|slice| sounds(slice, note) && !is_struck(slice, note))
+}
+
 /// Returns the note of `note`'s line just after it: among the line's notes struck as it stops, the one nearest
 /// in pitch, or `Beyond` where it stops after `until`.
 pub fn next_in_line(slices: &[Slice], index: usize, note: &SliceNote, until: Offset) -> Adjacent {

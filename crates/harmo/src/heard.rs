@@ -186,6 +186,13 @@ impl<'a> Heard<'a> {
     pub fn parent_of(&self, hypothesis: KeyHypothesisId) -> KeyHypothesisId {
         self.analysis.layers.key.get(self.stored(hypothesis)).parent
     }
+
+    /// The first key hypothesis stored after slice `at`.
+    pub fn first_stored_after(&self, at: usize) -> u32 {
+        let key = &self.analysis.layers.key;
+        key.slice_starts.get(at + 1).copied().unwrap_or(self.stored).min(self.stored)
+    }
+
     /// The score of the interpretation that ends in a hypothesis heard.
     pub fn score(&self, hypothesis: KeyHypothesisId) -> f32 {
         self.analysis.layers.score(self.stored(hypothesis))
