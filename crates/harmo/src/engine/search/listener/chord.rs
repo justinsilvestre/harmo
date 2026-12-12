@@ -62,9 +62,9 @@ fn hear_segment(
 
 impl ChordsHeard {
     /// Reports whether a new chord, `chord`, may open after the hypothesis's segment before: where the notes
-    /// point away from the chord held (`points_to_new_chord`), or, in a line, where a note outside it is
-    /// struck (`strikes_outside`). There the harmony a line implies is unsettled among the chords it fits
-    /// (decision 13 of docs/design/listener-state.md), so each may enter and is held until a note contradicts it.
+    /// point away from the chord held (`points_to_new_chord`), and wherever they state no chord. There the
+    /// harmony a line implies is unsettled among the chords it fits (decision 13 of
+    /// docs/design/listener-state.md), so each may enter and is held until a note contradicts it.
     pub fn enters(&self, moment: &Moment, hypothesis: &PendingKeyHypothesis, chord: Chord) -> bool {
         match entry_read(moment, hypothesis.previous) {
             EntryRead::Free => true,
@@ -95,28 +95,7 @@ pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
     if is_on(Alternative::ImpliedBefore) && states_no_chord(moment.slices, moment.index) {
         return EntryRead::Implied(before);
     }
-    let (slices, index) = (moment.slices, moment.index);
-    let points = match is_line(slices, index) {
-        true => strikes_outside(&slices[index], before),
-        false => points_to_new_chord(slices, index, before),
-    };
-    EntryRead::PointsAway(points)
-}
-
-/// Reports whether the notes at the slice are a line: they state no chord, or sound one pitch class, alone or
-/// doubled in octaves.
-fn is_line(slices: &[Slice], index: usize) -> bool {
-    let classes = slices[index].notes.iter().fold(0u16, |set, note| set | 1 << note.midi.rem_euclid(12));
-    classes.count_ones() <= 1 || states_no_chord(slices, index)
-}
-
-/// Reports whether a note outside `before` is struck at the slice. In a line, each note is its lowest, so a new
-/// lowest note points to no new chord: the notes of an arpeggio are heard "as if ... played at the same time"
-/// (Burstein and Straus 2016, p. 125), and notes outside a chord are classed against the chord already heard
-/// (Kostka, Payne and Almén 2023, p. 185). A new chord enters there where a note outside the chord held sounds,
-/// which may contradict it (decision 13 of docs/design/listener-state.md).
-fn strikes_outside(slice: &Slice, before: Chord) -> bool {
-    slice.notes.iter().any(|note| note.attacked && before.member_index_enharmonic(note.tpc).is_none())
+    EntryRead::PointsAway(points_to_new_chord(moment.slices, moment.index, before))
 }
 
 /// How far ahead the notes are read for the harmony a line implies, in quarter notes, as `chord.implied_harmony`
