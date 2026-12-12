@@ -2,9 +2,9 @@ use harmo::offers::config::OfferConfig;
 use harmo::offers::offer::OFFER_RULES;
 
 #[test]
-fn leaving_out_the_pivot_rules_switches_off_two_offer_rules() {
+fn leaving_out_the_pivot_rules_switches_off_three_offer_rules() {
     let config = OfferConfig::default().without_pivot_rules();
-    assert_eq!((0..OFFER_RULES.len()).filter(|&index| !config.offers_by(index)).count(), 2);
+    assert_eq!((0..OFFER_RULES.len()).filter(|&index| !config.offers_by(index)).count(), 3);
 }
 
 #[test]

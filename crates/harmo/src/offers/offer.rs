@@ -3,6 +3,7 @@
 //! stay the same.
 
 pub mod beat_figure;
+pub mod common_chord;
 pub mod filter;
 pub mod pool;
 pub mod recalled;
@@ -14,9 +15,10 @@ use crate::engine::rule::Citation;
 use crate::heard::Heard;
 use crate::offers::added::moment_bass::moment_bass_reading;
 use crate::offers::config::OfferConfig;
-use crate::rules::sources::{KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
+use crate::rules::sources::{BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 use crate::theory::label::Label;
 use beat_figure::{beat_figure_reading, struck_figure_reading};
+use common_chord::common_chord_reading;
 use pool::OfferPool;
 use recalled::chord::recalled_chord_reading;
 use recalled::key::recalled_key_reading;
@@ -66,6 +68,20 @@ pub const OFFER_RULES: &[OfferRule] = &[
         citations: &[Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 302–303" }],
         provenance: "measured: a key left before the moment was mostly judged wrong beside a lone reading (round 61)",
         add: key_reached_since,
+    },
+    OfferRule {
+        id: "offer.common_chord_before_sign",
+        summary: "In the search that holds a listener state, where the list has room, offers the first reading's \
+                  chord in the key its interpretation turns to after the moment, where the moment's chord and \
+                  every chord before the first chord heard in that key are diatonic in both keys: the change \
+                  of key placed at a common chord before its sign.",
+        citations: &[
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 304" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 371" },
+            Citation { source: TEMPERLEY_2001, locator: "p. 217" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 6",
+        add: common_chord_before_sign,
     },
     OfferRule {
         id: "offer.key_at_the_time",
@@ -123,7 +139,8 @@ pub const OFFER_RULES: &[OfferRule] = &[
 ];
 
 /// The offer rules that place a change of key at another chord, which the readings recalled from the time leave out.
-pub const PIVOT_RULES: [&str; 2] = ["offer.key_reached_since", "offer.key_held_near"];
+pub const PIVOT_RULES: [&str; 3] =
+    ["offer.key_reached_since", "offer.common_chord_before_sign", "offer.key_held_near"];
 
 fn related_key(heard: &Heard, pool: &OfferPool, config: &OfferConfig, offered: &Offered) -> Option<Added> {
     related_key_reading(heard, pool, config, offered, false)
@@ -140,6 +157,17 @@ fn key_reached_since(
     offered: &Offered,
 ) -> Option<Added> {
     related_key_reading(heard, pool, config, offered, true).filter(|_| offered.len() == 1)
+}
+
+fn common_chord_before_sign(
+    heard: &Heard,
+    _: &OfferPool,
+    config: &OfferConfig,
+    offered: &Offered,
+) -> Option<Added> {
+    let first = offered.first().filter(|_| config.engine.listener_state && has_room(config, offered))?;
+    let added = (first.0, common_chord_reading(heard, first)?);
+    Some(added).filter(|added| is_new(added, offered))
 }
 
 fn key_at_the_time(heard: &Heard, _: &OfferPool, config: &OfferConfig, offered: &Offered) -> Option<Added> {
