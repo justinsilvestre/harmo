@@ -1,0 +1,29 @@
+C013: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 3, time 5 (quarter notes from the start)
+judging point: time 13 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: IV | C: IV
+chord to judge: I64 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 5
+--- expert (main)
+m1          0.00   C: I [CM]
+m2          2.00   C: I6 [CM]
+m3          4.00   C: IV [FM]
+--- expert (B)
+m1          0.00   C: I [CM]
+m2          2.00   C: I6 [CM]
+m3          4.00   C: IV [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C3 C5
+  m1 1: C4 C5
+  m2 2: E4 G5
+  m2 3: C4 G5
+  m3 4: F4 A5
+  m3 5: C4 A5   <== the moment
+  m4 6: E4 G5
+  m4 7: C4 G5
+  m5 8: D4 F5
+  m5 9: B3 F5
+  m6 10: C4 E5
+  m6 11: A3 E5
+  m7 12: F3 D5
+  m7 13: G3 D5   (last onset heard by the judging point)

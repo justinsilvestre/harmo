@@ -1,0 +1,27 @@
+C017: quartets-beethoven-ludwig-van-op130-2, measure 26, time 118 (quarter notes from the start)
+judging point: time 126 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: V/V in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 118
+--- expert (main)
+m24       110.00   Bb: V43 [FMm7]
+m24       111.00   Bb: I [BbM]
+m25       115.00   Bb: V [FM]
+m26       118.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 110: C4 Eb4 F4
+  m24 111: Bb3 D4 F4
+  m25 112: Bb2 F4 D5 Bb6
+  m25 115: F3 F4 A4 C5
+  m25 116: F3 F4 A4 C5
+  m25 117: F3 F4 A4 C5
+  m26 118: C5   <== the moment
+  m26 119: F5
+  m26 120: A5
+  m26 121: F3 F4 A4 C5 A5
+  m26 122: F3 F4 A4 C5 G5
+  m26 123: F3 F4 A4 C5 A5
+  m27 124: C5
+  m27 125: E5
+  m27 126: G5   (last onset heard by the judging point)
