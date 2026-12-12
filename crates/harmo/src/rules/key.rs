@@ -10,6 +10,7 @@ pub mod held;
 mod melody_scale;
 pub mod modal_minor;
 pub mod modulation;
+pub mod opening;
 pub mod opening_tonic;
 pub mod phrase_close;
 pub mod proposal;

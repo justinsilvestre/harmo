@@ -162,7 +162,7 @@ impl View<'_> {
         if !self.rules.key.admits(exit.held, &opening.reading) {
             return Some(Outcome::NotAdmitted);
         }
-        if self.needs_sign && !self.exits.has_sign(p, opening, self.moment) {
+        if self.needs_sign && !self.exits.has_sign(p, opening, (self.moment, false)) {
             return Some(Outcome::NoSign);
         }
         if restates(exit.segment.as_ref(), opening) {

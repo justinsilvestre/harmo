@@ -49,6 +49,21 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         },
     },
     Setting {
+        name: "listener_state",
+        get: |c| switch(c.engine.listener_state),
+        set: |c, v| {
+            let on = v != 0.0;
+            c.engine.listener_state = on;
+            if on {
+                c.engine.hold_by_evidence = true;
+                c.engine.detail = crate::engine::search::DetailConfig::OFF;
+                c.engine.contradiction_test = 3;
+                c.engine.chord_entry = true;
+                c.engine.key_entry_sign = true;
+            }
+        },
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

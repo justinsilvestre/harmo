@@ -1,3 +1,5 @@
+mod play;
+
 use harmo::engine::bass::Bass;
 use harmo::engine::model::KeySegment;
 use harmo::engine::model::{ChordSegment, Function, Reading};

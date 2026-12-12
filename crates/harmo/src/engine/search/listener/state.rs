@@ -1,0 +1,104 @@
+//! What a listener holds at a moment (docs/design/listener-state.md, "What a listener state holds"): two
+//! hypotheses that leave the same state are one, whatever their pasts.
+//!
+//! The state holds what the design's conditions test: the chord with the members heard and its bass, with a
+//! bass held under it; how the chord functions, so that a span heard as a modulation and as a tonicization stay
+//! two hypotheses; the keys in play (`memory::key::play`), which name the key a return goes back to while
+//! another is in play; and the expectations the chord leaves open. It leaves out where the chord began, how long an area has lasted and the chord before.
+
+use crate::engine::layers::Layers;
+use crate::engine::model::{Function, HeldBass, KeyHypothesisId, KeySegment};
+use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::memory::key::play::KeyPlay;
+use crate::memory::key::{KeyMemory, OpenItems};
+use crate::pitch::Tpc;
+use crate::score::slicing::Slice;
+use crate::theory::chord::Chord;
+use crate::theory::key::Key;
+use std::collections::HashMap;
+
+/// A listener's state at a moment.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct ListenerState {
+    pub chord: Chord,
+    /// Bit i is set once chord member i has sounded.
+    pub members_heard: u8,
+    pub bass: Tpc,
+    pub held_bass: Option<HeldBass>,
+    pub function: Function,
+    pub play: KeyPlay,
+    pub expectations: Expectations,
+}
+
+/// What the chord leaves expected: a root-position dominant's tonic, a tonic six-four's dominant, and the key
+/// a dominant points to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Expectations {
+    pub tonic: bool,
+    pub dominant: bool,
+    pub goal: Option<Key>,
+}
+
+/// Returns the state of a listener who hears `segment` now and remembered `memory` as it began, with the keys
+/// in play before it.
+pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (ListenerState, KeyPlay) {
+    let play = memory.play.after(&memory.open, segment, slices);
+    let open = OpenItems::left_by(segment, None);
+    let expectations = Expectations {
+        tonic: open.dominant.is_some(),
+        dominant: open.six_four.is_some(),
+        goal: open.goal.map(|goal| goal.key),
+    };
+    let heard = segment.heard;
+    let state = ListenerState {
+        chord: heard.chord,
+        members_heard: heard.members_heard,
+        bass: heard.bass_tpc(),
+        held_bass: heard.held_bass,
+        function: segment.function,
+        play,
+        expectations,
+    };
+    (state, memory.play)
+}
+
+/// Forms what proposed hypotheses remembered as their last segment began, sharing the work among the
+/// hypotheses that open after the same one.
+pub struct Memories<'a> {
+    pub layers: &'a Layers,
+    pub slices: &'a [Slice],
+    closed: HashMap<KeyHypothesisId, KeyMemory>,
+}
+
+impl<'a> Memories<'a> {
+    pub fn new(layers: &'a Layers, slices: &'a [Slice]) -> Memories<'a> {
+        Memories { layers, slices, closed: HashMap::new() }
+    }
+
+    /// Returns the state of a proposed hypothesis, with the keys in play before its last segment.
+    pub fn state(
+        &mut self,
+        pending: &Pending,
+        hypothesis: &PendingKeyHypothesis,
+    ) -> (ListenerState, KeyPlay) {
+        let segment = pending.segment(hypothesis);
+        let memory = self.at_opening(hypothesis, &segment);
+        state_of(&segment, &memory, self.slices)
+    }
+
+    /// Returns what the hypothesis remembered as its last segment began.
+    fn at_opening(&mut self, hypothesis: &PendingKeyHypothesis, segment: &KeySegment) -> KeyMemory {
+        let (parent, layers, slices) = (hypothesis.parent, self.layers, self.slices);
+        if parent != hypothesis.previous {
+            return *layers.key_memory.get(parent);
+        }
+        if parent == KeyHypothesisId::NONE {
+            return KeyMemory::opening(segment);
+        }
+        let closed = self
+            .closed
+            .entry(parent)
+            .or_insert_with(|| layers.key_memory.get(parent).after(&layers.segment(parent), slices));
+        closed.entering(segment.function.key, segment.heard.start)
+    }
+}

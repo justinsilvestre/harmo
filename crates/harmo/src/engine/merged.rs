@@ -29,7 +29,8 @@ pub struct Merged {
 pub struct MergedHearings {
     /// The largest deficit recorded; zero when none are recorded.
     pub margin: f32,
-    /// For each stored hypothesis that opens a segment, the hearings merged into it there, best first.
+    /// For each stored hypothesis that opens a segment, the hearings merged into it there, best first; and, in the
+    /// search that holds a listener state, for any stored hypothesis, the pasts merged into it.
     pub by_opening: BTreeMap<u32, Vec<Merged>>,
     /// For each stored key hypothesis, the hypothesis that opened its last segment.
     pub opened_at: Vec<u32>,
@@ -110,6 +111,17 @@ impl MergedHearings {
                     self.by_opening.insert(id.0, merged.clone());
                 }
             }
+        }
+    }
+
+    /// Records the pasts merged into each hypothesis just stored because they left the same listener state
+    /// (see `search::listener`), beside any merged where its segment opened. Unlike those, they are recorded for
+    /// hypotheses that extend a segment as well.
+    pub fn record_pasts(&mut self, stored: &[KeyHypothesisId], pasts: Vec<Vec<Merged>>) {
+        for (id, pasts) in stored.iter().zip(pasts).filter(|(_, pasts)| !pasts.is_empty()) {
+            let record = self.by_opening.entry(id.0).or_default();
+            record.extend(pasts);
+            record.sort_by(|a, b| a.deficit.total_cmp(&b.deficit));
         }
     }
 }

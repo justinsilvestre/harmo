@@ -20,6 +20,7 @@ pub mod cloud;
 pub mod continuations;
 pub mod evidence;
 pub mod exits;
+pub mod listener;
 pub mod near_copies;
 pub mod onward;
 pub mod passengers;
@@ -144,6 +145,10 @@ pub struct Config {
     /// With grouping, carries the members of a group that open nothing without extending them, and brings each
     /// back once the notes tell it from its carrier (see `passengers`).
     pub cloud_carry: bool,
+    /// Holds one hypothesis per listener state after every slice, the others kept as its pasts, with the key at
+    /// the opening read from the notes' scale (see `listener`). The `listener_state` setting switches it on with
+    /// the evidence search's other settings.
+    pub listener_state: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -216,6 +221,7 @@ impl Default for Config {
             cloud_changes: false,
             cloud_keys_common: false,
             cloud_carry: false,
+            listener_state: false,
         }
     }
 }
@@ -269,6 +275,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let (mut beam, mut detail): (Vec<KeyHypothesisId>, Vec<KeyHypothesisId>) = (Vec::new(), Vec::new());
     let (mut pruned, mut candidate_cuts) = (Vec::new(), Vec::new());
     let mut safety_stops = Vec::new();
+    let mut settled_keys = Vec::new();
     let mut cloud_marks: Vec<u8> = Vec::new();
     let mut cloud_carriers: Vec<usize> = Vec::new();
     let mut passengers: Vec<passengers::Passenger> = Vec::new();
@@ -288,11 +295,15 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             at: index,
             window: config.history_window,
         };
+        let mut pasts: Vec<Vec<crate::engine::merged::Merged>> = Vec::new();
         let (kept, dropped, kept_detail) = if config.hold_by_evidence {
             let moment = Moment { slices, index, layers: &layers };
             let clouds = config.cloud_keys || config.cloud_chords || config.cloud_changes;
             let unstopped = Config { safety_stop: 0, ..config.clone() };
             let (mut kept, _, ruled) = evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules));
+            if config.listener_state {
+                (kept, pasts) = listener::hold(&pending, &moment, kept, &mut settled_keys);
+            }
             let tested = kept.len();
             if clouds {
                 (cloud_marks, cloud_carriers) = cloud::marks(&pending, &moment, &kept, config);
@@ -305,6 +316,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
                 .then_some(evidence::SafetyStop { slice: index, held });
             if stop.is_some() {
                 kept.truncate(config.safety_stop);
+                pasts.truncate(config.safety_stop);
                 cloud_marks.truncate(config.safety_stop);
                 cloud_carriers.truncate(config.safety_stop);
             }
@@ -373,6 +385,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let Layers { key, chord, merged, .. } = &mut layers;
             merged.record((key, chord), &pending.merged, (&beam, &detail), config.merged_margin);
         }
+        layers.merged.record_pasts(&beam, pasts);
         layers.remember(slices);
         if config.record_pruning {
             pruned.push(dropped);

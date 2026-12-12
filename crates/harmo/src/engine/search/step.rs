@@ -114,10 +114,8 @@ impl Search<'_> {
         let mut audit = self.audit.take();
         let predecessors = |opening: &Opening| match self.config.hold_by_evidence {
             true => {
-                let chord = proposals.chords[opening.chord_index].chord;
-                exits
-                    .parents_by_state(opening, chord, moment, (self.rules, self.config.key_entry_sign))
-                    .into_iter()
+                let opened = &proposals.chords[opening.chord_index].segment;
+                exits.parents_by_state(opening, opened, moment, (self.rules, self.config)).into_iter()
             }
             false => exits.predecessors_merging(opening, moment, self.rules, self.config).into_iter(),
         };

@@ -5,6 +5,8 @@
 //! so the slices that continue a segment share it. Only what is final once a segment closes,
 //! such as its bass, goes into it.
 
+pub mod play;
+
 use super::kind::MemoryKind;
 use crate::engine::model::{KeySegment, Reading};
 use crate::engine::rule::Citation;
@@ -14,6 +16,7 @@ use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
+use play::KeyPlay;
 
 pub const KEY_HELD: MemoryKind = MemoryKind {
     id: "memory.key_held",
@@ -140,6 +143,8 @@ pub struct Awaited {
     pub heard_in: Key,
     /// Whether the dominant was heard as applied to another degree.
     pub applied: bool,
+    /// Whether the last dominant of the run stood in root position.
+    pub in_root_position: bool,
 }
 
 /// How a key area was confirmed.
@@ -167,6 +172,8 @@ pub struct KeyMemory {
     pub open: OpenItems,
     /// The last cadence heard, in any key.
     pub cadence: Option<CadenceHeard>,
+    /// The keys in play once the segments before have closed, however their chords are named.
+    pub play: KeyPlay,
 }
 
 impl KeyMemory {
@@ -174,7 +181,7 @@ impl KeyMemory {
     pub fn opening(segment: &KeySegment) -> KeyMemory {
         let key = segment.function.key;
         let held = KeyHeld::begun(key, segment.heard.start, None, key);
-        KeyMemory { held, open: OpenItems::default(), cadence: None }
+        KeyMemory { held, open: OpenItems::default(), cadence: None, play: KeyPlay::opening(key) }
     }
 
     /// Returns what is remembered once a segment heard in the key held closes,
@@ -202,7 +209,8 @@ impl KeyMemory {
             None => {}
         }
         let cadence = heard.or(self.cadence);
-        KeyMemory { held, open: OpenItems::left_by(segment, self.open.goal), cadence }
+        let play = self.play.after(&self.open, segment, slices);
+        KeyMemory { held, open: OpenItems::left_by(segment, self.open.goal), cadence, play }
     }
 
     /// Returns the metric level of the slice on which a reading opens, if the reading is the tonic chord of the
@@ -223,7 +231,7 @@ impl KeyMemory {
         }
         let held = KeyHeld::begun(key, start, Some(self.held.key), self.held.home);
         let open = OpenItems { goal: self.open.goal, ..OpenItems::default() };
-        KeyMemory { held, open, cadence: self.cadence }
+        KeyMemory { held, open, cadence: self.cadence, play: self.play }
     }
 }
 
@@ -293,7 +301,7 @@ impl OpenItems {
     }
 
     /// Returns the items that a segment leaves open, given the goal awaited as it opened.
-    fn left_by(segment: &KeySegment, awaited: Option<Awaited>) -> OpenItems {
+    pub fn left_by(segment: &KeySegment, awaited: Option<Awaited>) -> OpenItems {
         let start = segment.heard.start;
         OpenItems {
             dominant: (is_dominant(segment) && is_in_root_position(segment)).then_some(start),
@@ -313,7 +321,8 @@ impl Awaited {
         let (root, key) = (segment.heard.chord.root, pointed_to(segment));
         let continued = awaited.filter(|a| a.root == root && a.key == key);
         let (at, heard_in) = (continued.map_or(segment.heard.start, |a| a.at), segment.function.key);
-        Some(Awaited { at, root, key, heard_in, applied: segment.function.tonicized.is_some() })
+        let applied = segment.function.tonicized.is_some();
+        Some(Awaited { at, root, key, heard_in, applied, in_root_position: is_in_root_position(segment) })
     }
 
     /// Reports whether a chord is the goal: a chord on the tonic of the key pointed to,
