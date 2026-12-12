@@ -153,6 +153,9 @@ pub struct Config {
     /// The alternatives to decisions of the listener state switched on for a trial, one bit for each
     /// (`listener::alternative`).
     pub listener_alternatives: u16,
+    /// Holds the local tonics possible as one set in a listener state, where histories leave the same state but
+    /// for their local tonic (`listener::merge`, docs/design/listener-state.md, decision 18).
+    pub listener_key_set: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -227,6 +230,7 @@ impl Default for Config {
             cloud_carry: false,
             listener_state: false,
             listener_alternatives: 0,
+            listener_key_set: false,
         }
     }
 }
@@ -276,6 +280,7 @@ impl Analysis {
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     listener::alternative::set(config.listener_alternatives);
+    listener::merge::set_key_set(config.listener_key_set);
     let stretches = stretch_starts(slices);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, stretches: &stretches, audit: None };

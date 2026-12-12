@@ -265,6 +265,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     },
     // A negative value leaves the setting unset.
     Setting {
+        name: "listener_key_set",
+        get: |c| switch(c.engine.listener_key_set),
+        set: |c, v| c.engine.listener_key_set = v != 0.0,
+    },
+    Setting {
         name: "offer_by_states",
         get: |c| switch(c.offer_by_states),
         set: |c, v| c.offer_by_states = v != 0.0,

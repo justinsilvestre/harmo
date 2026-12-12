@@ -46,7 +46,7 @@ fn local_tonic(heard: &Heard, holder: KeyHypothesisId, label: &Label) -> Option<
         return named_in(local, chord, bass, None);
     }
     let play = keys_at_moment(heard, holder)?;
-    let local = play.in_play.filter(|key| *key == label.key)?;
+    let local = play.locals.keys().find(|key| *key == label.key)?;
     named_in(play.established, chord, bass, Some(local))
 }
 

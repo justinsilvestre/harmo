@@ -1,0 +1,33 @@
+C023: quartets-beethoven-ludwig-van-op059-no2-4, measure 180, time 717 (quarter notes from the start)
+judging point: time 725 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V43
+chord to judge: V64/ii in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 717
+--- expert (main)
+m179      712.00   d: V [AM]
+m179      715.00   d: i [Dm]
+m180      716.00   d: i6 [Dm]
+m180      717.00   d: V43 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m178 709: G2 [A4]
+  m178 710: F2 [A4]
+  m178 711: E2 A3
+  m178 711.5: F2 [A3]
+  m179 712: G2 A4
+  m179 713: F2 [A4]
+  m179 714: E2 [A4]
+  m179 715: D2 A3
+  m179 715.5: E2 [A3]
+  m180 716: F2 A4 A5
+  m180 717: E2 G5 [A4]   <== the moment
+  m180 718: D2 F5 [A4]
+  m180 719: C#2 A3 E5
+  m180 719.5: D2 F5 [A3]
+  m181 720: E2 E4 A4 G5
+  m181 721: F2 A3 D4 F5
+  m181 722: G2 C#4 A4 E5
+  m181 723: A2 A3 B3 D5
+  m181 723.5: G2 C#4 E5 [A3]
+  m182 724: F2 D4 F5
+  m182 725: E5 [D4]   (last onset heard by the judging point)

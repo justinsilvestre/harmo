@@ -137,24 +137,24 @@ fn a_tonicization_and_a_modulation_hold_the_same_keys() {
 #[test]
 fn an_applied_chord_brings_its_goal_into_play() {
     let steps = &tonicized()[..2];
-    assert_eq!(play_through(major("C"), steps, 1).in_play, Some(major("G")));
+    assert_eq!(play_through(major("C"), steps, 1).in_play(), Some(major("G")));
 }
 
 #[test]
 fn a_chord_of_the_key_held_that_the_key_in_play_lacks_ends_its_span() {
     let steps = with(tonicized(), step("F", Quality::Major, diatonic(major("C"))));
-    assert_eq!(play_through(major("C"), &steps, 1).in_play, None);
+    assert_eq!(play_through(major("C"), &steps, 1).in_play(), None);
 }
 
 #[test]
 fn a_chord_after_the_applied_chords_goal_ends_its_local_tonic() {
     let steps = with(tonicized(), step("C", Quality::Major, diatonic(major("C"))));
-    assert_eq!(play_through(major("C"), &steps, 1).in_play, None);
+    assert_eq!(play_through(major("C"), &steps, 1).in_play(), None);
 }
 
 #[test]
 fn the_applied_chords_goal_leaves_its_local_tonic_in_play() {
-    assert_eq!(play_through(major("C"), &tonicized(), 1).in_play, Some(major("G")));
+    assert_eq!(play_through(major("C"), &tonicized(), 1).in_play(), Some(major("G")));
 }
 
 #[test]
@@ -205,7 +205,7 @@ fn a_cadence_whose_next_group_returns_at_once_to_the_key_held_confirms_nothing()
 fn a_return_to_the_key_held_before_a_new_group_begins_ends_the_key_in_play() {
     let steps = with(modulated(), step("F", Quality::Major, diatonic(major("C"))));
     let play = play_timed(major("C"), &steps, &[1.0, 1.0, 1.0, 3.0], &[1, 1, 3, 1]);
-    assert_eq!((play.established, play.in_play), (major("C"), None));
+    assert_eq!((play.established, play.in_play()), (major("C"), None));
 }
 
 /// G, then B7 as V7/vi in G, then E minor: E minor in play within G.
@@ -220,7 +220,7 @@ fn relative_minor() -> Vec<Step> {
 
 #[test]
 fn an_applied_chord_brings_in_its_goal_in_the_mode_heard() {
-    assert_eq!(play_through(major("G"), &relative_minor(), 1).in_play, Some(minor("E")));
+    assert_eq!(play_through(major("G"), &relative_minor(), 1).in_play(), Some(minor("E")));
 }
 
 #[test]
@@ -230,13 +230,13 @@ fn the_tonic_of_the_key_held_after_its_dominant_ends_the_relative_minor() {
         with(relative_minor(), step("D", Quality::Major, diatonic(g))),
         step("G", Quality::Major, diatonic(g)),
     );
-    assert_eq!(play_through(g, &steps, 1).in_play, None);
+    assert_eq!(play_through(g, &steps, 1).in_play(), None);
 }
 
 #[test]
 fn a_chord_shared_by_both_keys_after_the_goal_ends_the_relative_minor() {
     let steps = with(relative_minor(), step("C", Quality::Major, diatonic(major("G"))));
-    assert_eq!(play_through(major("G"), &steps, 1).in_play, None);
+    assert_eq!(play_through(major("G"), &steps, 1).in_play(), None);
 }
 
 #[test]
@@ -247,14 +247,14 @@ fn the_relative_major_comes_into_play_at_its_own_dominant_and_tonic() {
         step("G", Quality::Major, diatonic(a)),
         step("C", Quality::Major, diatonic(a)),
     ];
-    assert_eq!(play_through(a, &steps, 1).in_play, Some(major("C")));
+    assert_eq!(play_through(a, &steps, 1).in_play(), Some(major("C")));
 }
 
 #[test]
 fn the_subdominant_after_the_tonic_brings_no_key() {
     let c = major("C");
     let steps = vec![step("C", Quality::Major, diatonic(c)), step("F", Quality::Major, diatonic(c))];
-    assert_eq!(play_through(c, &steps, 1).in_play, None);
+    assert_eq!(play_through(c, &steps, 1).in_play(), None);
 }
 
 #[test]
@@ -262,5 +262,5 @@ fn a_chord_borrowed_from_the_parallel_minor_brings_no_key() {
     let c = major("C");
     let mixture = Function { key: c, tonicized: None, category: Category::Mixture };
     let steps = vec![step("C", Quality::Major, diatonic(c)), step("F", Quality::Minor, mixture)];
-    assert_eq!(play_through(c, &steps, 1).in_play, None);
+    assert_eq!(play_through(c, &steps, 1).in_play(), None);
 }

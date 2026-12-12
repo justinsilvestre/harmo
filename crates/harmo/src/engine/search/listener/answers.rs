@@ -14,7 +14,7 @@
 //! Where a hypothesis opens a new reading, the answers carried beside the history it opens after are also kept
 //! among its pasts, at their standing below it, as are the histories merged where it opens.
 
-use super::merge::{Held, opening_merged};
+use super::merge::{Held, identity, opening_merged};
 use super::opening::Stated;
 use super::state::ListenerState;
 use crate::engine::fast_hash::FastHashMap;
@@ -56,12 +56,13 @@ pub fn carried_pasts_of(
     if carried.is_empty() {
         return found;
     }
-    let scores: FastHashMap<ListenerState, f32> = held.iter().map(|h| (h.state, h.score)).collect();
+    let scores: FastHashMap<ListenerState, f32> =
+        held.iter().map(|h| (identity(&h.state), h.score)).collect();
     for (hypothesis, (state, _)) in stated {
-        let Some(&score) = scores.get(state) else { continue };
+        let Some(&score) = scores.get(&identity(state)) else { continue };
         let pasts = carried_pasts(pending, hypothesis, carried, score - pending.score(hypothesis));
         if !pasts.is_empty() {
-            found.entry(*state).or_default().extend(pasts);
+            found.entry(identity(state)).or_default().extend(pasts);
         }
     }
     found

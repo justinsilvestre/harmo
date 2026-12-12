@@ -1,0 +1,290 @@
+[
+ {
+  "name": "C001",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "The A minor triad A3 C4 E4 is right, but G4 sounds in every arpeggio of bar 9 as a held chord seventh that resolves to F# over D3 in bar 10, so leaving it out strains. The D7 to G that follows confirms G major."
+ },
+ {
+  "name": "C002",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The moment sounds D3 E3 G#3 B3, which is E7 over D. There is no A or C, so it cannot be an A minor 6/4, although A minor is clearly the key."
+ },
+ {
+  "name": "C003",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "E3 is held in the bass under G3 Bb4 Db5, which makes a diminished seventh on E resolving to F minor. A root-position G diminished triad would need G in the bass. The music stays in Ab, cadencing on Eb."
+ },
+ {
+  "name": "C004",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "D#3 and A3 over F#2 lead to E major; there is no C#, and D# clashes with an F# minor triad. The passage around it (A, D, A6/4, then E) is in A major, with nothing pointing to F# minor."
+ },
+ {
+  "name": "C005",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "B3 G#4 B4 E5 is E major in second inversion: it has E, not the D that a G#-diminished chord needs. Heard right after the A minor chord and followed by B-D#-A and then E, the passage can be heard as a half cadence in A minor."
+ },
+ {
+  "name": "C006",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "The moment is the octave A2-A3 inside a scale run (G# A B C E F G A), followed by figuration in C with F and C naturals. There is no G#, B and D chord here, and D major's F# and C# never sound."
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "medium",
+  "reason": "Only Gb5 sounds, continuing the Gb chord before it; there is no Cb or Eb to make a Cb chord. The F5 Eb5 Db5 C5 that follows contradicts Fb major."
+ },
+ {
+  "name": "C008",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "key_verdict": "plausible",
+  "key_relation": "subdominant key, tonicized",
+  "confidence": "medium",
+  "reason": "B2 stays in the bass under D4 G4 D5, with F4 entering at 22.5 and resolving to a C chord, so the G7 harmony sounds only in first inversion and never with G in the bass. The F natural moving to C supports a brief tonicization of C."
+ },
+ {
+  "name": "C009",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "key_verdict": "doubtful",
+  "key_relation": "key just left",
+  "confidence": "medium",
+  "reason": "The beat outlines Eb G Bb over Bb3; the Db4 just before the moment passes in an inner voice, so an Eb 6/4 reading holds. But that Db, followed by the Ab chord in bar 24 and the later Gb, shows the music leaving Eb for Ab."
+ },
+ {
+  "name": "C010",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key",
+  "confidence": "high",
+  "reason": "C#4 G4 over E3 fits the triad, but Bb3 is held through the beat as the chord's seventh. Bb and the F naturals around it (D minor chords) clash with D major."
+ },
+ {
+  "name": "C011",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "The moment is F#4 A4 C#6, an F# minor triad: it has C#, not D#. A and E naturals in the run that follows rule out C# major."
+ },
+ {
+  "name": "C012",
+  "verdict": "plausible",
+  "relation": "seventh added",
+  "key_verdict": "plausible",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "Ab5 over C4 Eb4 makes Ab major in first inversion, and Gb5 enters over the same C and Eb on the next beat, then goes on to Db-F, so it acts as an Ab7 leading to Db. The Gb and the Db and Eb7 chords that follow sit well in Ab."
+ },
+ {
+  "name": "C013",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "Over A2 E3 the melody sounds C#5 and E5 with a D#5 neighbour: an A major chord with no F#. The G# and D naturals of A major and the cadence to A rule out E minor."
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "F2 is a bass tone inside D minor in first inversion (D5 above, F E F G F below), and it moves on to G7 and C. There is no A or C over it, and B naturals and the cadence to C rule out G minor."
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "Db3 is a neighbour in a bass line moving C3-Db3-Bb2-Db3-C3 under an Ab chord over C; G never takes the bass, and the beat resolves to Ab over C. The passage stays in Ab."
+ },
+ {
+  "name": "C016",
+  "verdict": "doubtful",
+  "relation": "different chord (cadential 6/4 as dominant)",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "At the moment Bb4 and Eb5 sound with a passing A5: this is the cadential 6/4, which can be heard as a Bb dominant with suspensions. But D and F do not sound until 127.5, and Ab only passes. The cadence (6/4, then Bb7, then Eb) is in Eb, not C minor."
+ },
+ {
+  "name": "C017",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key",
+  "confidence": "high",
+  "reason": "Bb3 F5 D5 is the Bb triad, but Ab4 is held through the beat as a seventh and resolves to G over Eb at 118. That Ab and the resolution to Eb rule out Bb as the key."
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "Neapolitan key",
+  "confidence": "high",
+  "reason": "The line G-D-E-F and then B-C-D outlines G7, with B naturals. There is no C, Bb or E bass for a C7 chord in first inversion, and the B naturals clash with F major."
+ },
+ {
+  "name": "C019",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "F#3 and A4 sound over D3, D4 and D5 held from the beat before, so the chord is D major with D in the bass, not F# minor. The passage, with Am, D, E7 and Am chords in a modal setting, fits the E-minor reading reasonably."
+ },
+ {
+  "name": "C020",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "Only G#3 and B3 sound, and E2 enters under them on the next beat; no D sounds anywhere in the span. The harmony is E major, the dominant of A."
+ },
+ {
+  "name": "C021",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic minor key",
+  "confidence": "medium",
+  "reason": "Ab and C are held as an Ab chord over a descending scale in the bass; Eb2 arrives only as a passing scale step at 259.75, and G2 is in the bass at the moment. The G natural and the cadence to Ab major clash with Bb minor."
+ },
+ {
+  "name": "C022",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key, just left",
+  "confidence": "high",
+  "reason": "A#3 C#5 E5 over C#3 is a diminished chord on A# that resolves to B minor; A# clashes with A7. A# and the B-minor cadence that follows put the moment in B minor, not D."
+ },
+ {
+  "name": "C023",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "key_verdict": "wrong",
+  "key_relation": "key whose ii is the experts' key",
+  "confidence": "medium",
+  "reason": "E2 and A4 support an A chord over E, but G5 sounds on the beat (a passing seventh) and C# arrives only at 719. The C#s that follow and the D-minor surroundings give no support for C major as the key."
+ },
+ {
+  "name": "C024",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "At the moment the Bb major chord struck at 1004.5 (Bb D F) is sounding; there is no Eb or Gb. D and A naturals rule out Db major."
+ },
+ {
+  "name": "C025",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "doubtful",
+  "key_relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The moment is E7 over an A pedal (A2 D3 E3 G#3 B3 E4); there is no C#, so it cannot be a C# minor chord. Nothing at the moment contradicts A major, but the C3 A3 that follows and the C and F naturals around it are A minor."
+ },
+ {
+  "name": "C026",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "medium",
+  "reason": "E3 G4 C#5 is a diminished chord on C# that resolves to D A D; B does not sound. The resolution to D after G and C chords gives E minor no support."
+ },
+ {
+  "name": "C027",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "E2 E3 G#3 with C#4 resolving to B3 and D4 is E7, resolving to A. A major holds at the moment; the move to F# minor comes later."
+ },
+ {
+  "name": "C028",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "Eb3 and Eb4 are held in the bass under a melody of G Bb Ab F Eb, so the chord is Eb major. Bb is not in the bass and C minor 7th harmony is absent. The passage is in Eb."
+ },
+ {
+  "name": "C029",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "The moment arpeggiates C E G over a C-E-G accompaniment, a C major chord. The E naturals, the F#5 neighbour and the move to G major give no support to Db major."
+ },
+ {
+  "name": "C030",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key",
+  "confidence": "medium",
+  "reason": "F5 A5 over F2 F3 is F major in root position; C does not sound, so the 6/4 position is absent. F then goes to G then C, an IV-V-I cadence in C rather than a borrowed chord in G."
+ },
+ {
+  "name": "C031",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic minor key",
+  "confidence": "high",
+  "reason": "E3 E4 sound with A4 and C5 held over from before, then G#4 B4 follow: an E major chord with suspensions. D# and F# are absent, and E major's G# and B major's D# do not fit F# minor."
+ },
+ {
+  "name": "C032",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "key_verdict": "doubtful",
+  "key_relation": "relative key, reached after",
+  "confidence": "medium",
+  "reason": "An F major chord (F3 F4 A4 C5) sounds under an F5 E5 F5 G5 figure, and no Eb sounds until the D7 at 966.5. The D7 then resolves to G minor (G3 Bb3 D5), so G minor is beginning by the judging point, but the moment itself sits as the dominant of Bb."
+ }
+]

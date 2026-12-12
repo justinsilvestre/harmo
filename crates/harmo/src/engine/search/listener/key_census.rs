@@ -11,7 +11,7 @@ use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
-use crate::memory::key::play::KeysNow;
+use crate::memory::key::play::{KeysNow, Locals, Tonicized};
 use crate::rules::key::in_play::{Heard, Sign, sign_of_new_key};
 use crate::score::slicing::Slice;
 use std::cell::RefCell;
@@ -62,10 +62,15 @@ fn print(moment: &Moment, held: &[Held], entries: &[Entry]) {
     let mut ages: HashMap<String, Vec<f64>> = HashMap::new();
     let now = moment.slices[moment.index].start;
     for (i, s) in states.iter().enumerate() {
-        let Some(_) = s.play.in_play else { continue };
+        let Some(_) = s.play.in_play() else { continue };
         let (name, age) = match entries[i] {
             Some((at, sign)) => {
-                (sign.unwrap_or("other").to_string(), now - moment.slices.get(at).map_or(now, |s| s.start))
+                let lasting = match s.play.locals.each().next().map_or(Tonicized::No, |(_, t)| t) {
+                    Tonicized::No => "",
+                    _ => "-lapsing",
+                };
+                let name = format!("{}{lasting}", sign.unwrap_or("other"));
+                (name, now - moment.slices.get(at).map_or(now, |s| s.start))
             }
             None => ("unknown".to_string(), 0.0),
         };
@@ -81,8 +86,8 @@ fn print(moment: &Moment, held: &[Held], entries: &[Entry]) {
     let local_merged = |i: usize, s: &ListenerState| {
         let mut s = *s;
         if is_applied(i) {
-            let local = s.play.in_play.map(|k| k.tonic);
-            s.play.in_play = None;
+            let local = s.play.in_play().map(|k| k.tonic);
+            s.play.locals = Locals::none();
             s.play.cadence_open = false;
             if Some(s.function.key.tonic) == local {
                 s.function.key = s.play.established;
@@ -111,7 +116,7 @@ fn print(moment: &Moment, held: &[Held], entries: &[Entry]) {
         .collect();
     let established =
         states.iter().filter(|s| !s.play.opening).map(|s| s.play.established.tonic).collect::<HashSet<_>>();
-    let locals = states.iter().filter_map(|s| s.play.in_play.map(|k| k.tonic)).collect::<HashSet<_>>();
+    let locals = states.iter().flat_map(|s| s.play.locals.keys().map(|k| k.tonic)).collect::<HashSet<_>>();
     let named = states.iter().map(|s| s.function.key).collect::<HashSet<_>>();
     eprintln!(
         "keys slice={} held={} cores={} opening={} opening_keys={} established={} locals={} named={} \
@@ -154,12 +159,12 @@ fn print(moment: &Moment, held: &[Held], entries: &[Entry]) {
 
 /// Returns where the held hypothesis's local tonic came into play.
 fn entry_now(pending: &Pending, moment: &Moment, held: &Held, memo: &mut HashMap<u32, Entry>) -> Entry {
-    let local = held.state.play.in_play?;
+    let local = held.state.play.in_play()?;
     let parent = held.hypothesis.parent;
     let layers = moment.layers;
     if parent != KeyHypothesisId::NONE
         && let Some(before) = layers.key_memory.keys_now(parent)
-        && before.play.in_play.is_some_and(|k| k.tonic == local.tonic)
+        && before.play.in_play().is_some_and(|k| k.tonic == local.tonic)
     {
         return entry_of((layers, moment.slices), parent, moment.index - 1, memo);
     }
@@ -182,10 +187,10 @@ fn entry_of(
             break entry;
         }
         let now = layers.key_memory.keys_now(id);
-        let Some(local) = now.and_then(|n| n.play.in_play) else { break None };
+        let Some(local) = now.and_then(|n| n.play.in_play()) else { break None };
         let parent = layers.key.get(id).parent;
         let before = (parent != KeyHypothesisId::NONE).then(|| layers.key_memory.keys_now(parent)).flatten();
-        if at > 0 && before.is_some_and(|b| b.play.in_play.is_some_and(|k| k.tonic == local.tonic)) {
+        if at > 0 && before.is_some_and(|b| b.play.in_play().is_some_and(|k| k.tonic == local.tonic)) {
             chain.push(id);
             (id, at) = (parent, at - 1);
             continue;
@@ -219,7 +224,7 @@ fn sign_at(
         index: segment.heard.start as usize,
     };
     let play = before.play;
-    sign_of_new_key(play.established, play.in_play, now.awaited, &heard)
+    sign_of_new_key(play.established, play.in_play(), now.awaited, &heard)
         .filter(|(key, _)| key.tonic == tonic)
         .map(|(key, sign)| label(sign, key, play.established, now.awaited))
 }
@@ -259,9 +264,10 @@ fn label(
 /// Returns the state with its keys compared by tonic alone, the mode of each left out.
 fn by_tonic(state: &ListenerState) -> u64 {
     let play = state.play;
-    let tonics = (play.established.tonic, play.in_play.map(|key| key.tonic), play.opening, play.cadence_open);
+    let locals: Vec<_> = play.locals.each().map(|(key, t)| (key.map(|key| key.tonic), t)).collect();
+    let tonics = (play.established.tonic, locals, play.opening, play.cadence_open);
     let core = (state.chord, state.members_heard, state.bass, state.basses, state.held_bass, state.listening);
-    hash(&(core, state.expectations, tonics, play.lead, play.tonicized))
+    hash(&(core, state.expectations, tonics, play.lead))
 }
 
 /// Returns the state with its local tonics held as a set shared by the histories that otherwise hold the same
@@ -269,8 +275,7 @@ fn by_tonic(state: &ListenerState) -> u64 {
 /// kept. With it, the chord part of the state alone, for the count with the open answers held as a set too.
 fn local_set(state: &ListenerState) -> (u64, ListenerState) {
     let mut state = *state;
-    state.play.in_play = None;
-    state.play.tonicized = crate::memory::key::play::Tonicized::No;
+    state.play.locals = Locals::none();
     let core = (state.chord, state.members_heard, state.bass, state.basses, state.held_bass, state.listening);
     (hash(&(core, state.expectations)), state)
 }

@@ -65,6 +65,7 @@ fn is_in_play(
 /// the key held, not of the local tonic ("a chord K has and X lacks", docs/design/listener-state.md), so it is not
 /// named in the local key.
 fn ends_span(before: &KeyPlay, after: KeyPlay, key: Key) -> bool {
-    let was_local = before.in_play.is_some_and(|local| local.tonic == key.tonic);
-    was_local && after.in_play.is_none() && after.established.tonic == before.established.tonic
+    let was_local = before.locals.has_tonic(key.tonic);
+    let ended = after.locals.may_be_none() && !after.locals.has_tonic(key.tonic);
+    was_local && ended && after.established.tonic == before.established.tonic
 }

@@ -1,0 +1,79 @@
+C013: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 67, time 132 (quarter notes from the start)
+judging point: time 140 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I | A: I
+chord to judge: ii in e (E minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 132
+--- expert (main)
+m63       124.00   A: I6 [AM]
+m63       125.00   A: V7 [EMm7]
+m64       126.00   A: I [AM]
+m65       128.00   A: I6 [AM]
+m66       130.00   A: V43 [EMm7]
+m67       132.00   A: I [AM]
+--- expert (B)
+m63       124.00   A: I6 [AM]
+m63       125.00   A: V7 [EMm7]
+m64       126.00   A: I [AM]
+m64       127.50   A: V [EM]
+m65       128.00   A: I6 [AM]
+m66       130.00   A: V43 [EMm7]
+m67       132.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m63 124: C#3 E6
+  m63 124.5: D3 E6
+  m63 125: E3
+  m63 125.5: E2 D5 G#5
+  m64 126: A2 C#5 A5
+  m64 126.5: E3 [C#5 A5]
+  m64 127: A3
+  m64 127.5: E5
+  m65 128: C#3 E3 A3 D#6
+  m65 128.25: E6 [C#3 E3 A3]
+  m65 128.5: C#3 E3 A3 D#6
+  m65 128.75: E6 [C#3 E3 A3]
+  m65 129: C#3 E3 A3 D#6
+  m65 129.25: E6 [C#3 E3 A3]
+  m65 129.5: C#3 E3 A3 D#6
+  m65 129.75: E6 [C#3 E3 A3]
+  m66 130: B2 E3 G#3 D6
+  m66 130.25: C#6 [B2 E3 G#3]
+  m66 130.5: B5 [B2 E3 G#3]
+  m66 130.75: A5 [B2 E3 G#3]
+  m66 131: G#5
+  m66 131.25: F#5
+  m66 131.5: E5
+  m66 131.75: D5
+  m67 132: A2 E3 C#5   <== the moment
+  m67 132.25: E5 [A2 E3]
+  m67 132.5: A2 E3 D#5
+  m67 132.75: E5 [A2 E3]
+  m67 133: A2 E3 D#5
+  m67 133.25: E5 [A2 E3]
+  m67 133.5: A2 E3 D#5
+  m67 133.75: E5 [A2 E3]
+  m68 134: G#2 E3 D5
+  m68 134.25: C#5 [G#2 E3]
+  m68 134.5: B4 [G#2 E3]
+  m68 134.75: A4 [G#2 E3]
+  m68 135: G#4
+  m68 135.25: F#4
+  m68 135.5: E4
+  m68 135.75: D4
+  m69 136: A2 C#4
+  m69 136.25: D4 [A2]
+  m69 136.5: A3 E4
+  m69 136.75: F#4 [A3]
+  m69 137: G#4 [A3]
+  m69 137.25: A4 [A3]
+  m69 137.5: G#3 B4
+  m69 137.75: C#5 [G#3]
+  m70 138: D5 [G#3]
+  m70 138.25: E5 [G#3]
+  m70 138.5: F#3 F#5
+  m70 138.75: G#5 [F#3]
+  m70 139: E3 A5
+  m70 139.25: B5 [E3]
+  m70 139.5: D3 C#6
+  m70 139.75: D6 [D3]
+  m71 140: C#3 E6   (last onset heard by the judging point)

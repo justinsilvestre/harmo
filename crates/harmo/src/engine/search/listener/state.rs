@@ -20,7 +20,7 @@ use crate::engine::model::{ChordSegment, Function, HeldBass, KeyHypothesisId, Ke
 use crate::engine::search::listener::chord_kind::{ChordKind, kind_of};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::KeyMemory;
-use crate::memory::key::play::{KeyPlay, KeysNow};
+use crate::memory::key::play::{KeyPlay, KeysNow, Locals};
 use crate::pitch::Tpc;
 use crate::rules::key::in_play::{Lead, lead_of};
 use crate::score::slicing::Slice;
@@ -125,10 +125,17 @@ impl ListenerState {
     /// The chord a line implies is a third, where the notes state no chord (decision 13): the chords that hold the
     /// notes sounding are its answers. The state keeps the notes sounding and the keys in play; the chord, what
     /// is held of it and what it leaves expected are left out, as is what a dominant before it awaits of it.
+    /// With the local tonics held as one set (decision 18), the set is left out too: which local tonic, if any, is
+    /// held by the set within each answer, and answers whose sets differ are one state.
     pub fn without_answers(&self) -> ListenerState {
         let expectations = Expectations { tonic: false, dominant: false, ..self.expectations };
+        let play = match super::merge::is_key_set() {
+            true => KeyPlay { locals: Locals::none(), ..self.play },
+            false => self.play,
+        };
         let state = ListenerState {
             function: Function::diatonic(self.play.established),
+            play,
             bass: self.chord.root,
             basses: 0,
             expectations,

@@ -54,13 +54,13 @@ pub struct KeyExit {
     pub held: Option<HeldKey>,
     /// Other keys that admission hooks and the sign of a new key read as held: in the search that holds a
     /// listener state, the keys in play in the history's state (`Exits::read_keys_in_play`).
-    pub also_held: [Option<HeldKey>; 2],
+    pub also_held: Vec<HeldKey>,
 }
 
 impl KeyExit {
     /// The key the hypothesis holds, then each other key read as held.
     pub fn keys_read(&self) -> impl Iterator<Item = Option<HeldKey>> + '_ {
-        std::iter::once(self.held).chain(self.also_held.iter().flatten().map(|&key| Some(key)))
+        std::iter::once(self.held).chain(self.also_held.iter().map(|&key| Some(key)))
     }
 }
 
@@ -181,7 +181,7 @@ fn key_exit_from_start() -> KeyExit {
         departures,
         memory: None,
         held: None,
-        also_held: [None; 2],
+        also_held: Vec::new(),
     }
 }
 
@@ -233,14 +233,15 @@ impl Exits {
     }
 
     /// Has the tests of what may open after each exit read the keys in play in its history's state, the key
-    /// established and the key in play beside it, as held, beside the key its history names its last chord in.
+    /// established and the keys possibly in play beside it, as held, beside the key its history names its last chord in.
     /// In the search that holds a listener state, the key a chord is named in is an answer to an open question
     /// (`search::listener::answers`), and a new reading enters after every answer to it as after any.
     pub fn read_keys_in_play(&mut self) {
         for exit in &mut self.keys {
             let Some(memory) = exit.memory else { continue };
             let held_in = |key: Key| HeldKey { key, diatonic_heard: memory.held.diatonic_heard };
-            exit.also_held = [Some(held_in(memory.play.established)), memory.play.in_play.map(held_in)];
+            let locals = memory.play.locals.keys();
+            exit.also_held = std::iter::once(memory.play.established).chain(locals).map(held_in).collect();
         }
     }
 
@@ -351,7 +352,7 @@ fn key_exit(moment: &Moment, hypothesis: KeyHypothesisId, chord_exit: usize, rul
         departures: rules.key.score_departures(&departure),
         memory: departure.memory,
         held: departure.memory.map(held_key),
-        also_held: [None; 2],
+        also_held: Vec::new(),
     }
 }
 

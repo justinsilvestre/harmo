@@ -1,5 +1,7 @@
 //! One hypothesis per listener state: the best-scoring of those that leave a state is held, and the others are
-//! kept as its pasts (principle 5 of docs/design/listener-state.md).
+//! kept as its pasts (principle 5 of docs/design/listener-state.md). With `Config::listener_key_set`, hypotheses
+//! whose states differ only in their local tonic are one, and the state held holds the local tonics of all as one
+//! set (decision 18).
 
 use super::opening::Stated;
 use super::state::ListenerState;
@@ -7,6 +9,29 @@ use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::{Merged, merge_key};
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::memory::key::play::{KeyPlay, Locals};
+use std::sync::atomic::{AtomicBool, Ordering};
+
+static KEY_SET: AtomicBool = AtomicBool::new(false);
+
+/// Sets whether the local tonics are held as one set, for the whole process, as the search starts.
+pub fn set_key_set(on: bool) {
+    KEY_SET.store(on, Ordering::Relaxed);
+}
+
+/// Reports whether the local tonics are held as one set.
+pub fn is_key_set() -> bool {
+    KEY_SET.load(Ordering::Relaxed)
+}
+
+/// Returns what tells the state apart from others: all of it, or, with the local tonics held as one set, all but
+/// its local tonics.
+pub fn identity(state: &ListenerState) -> ListenerState {
+    match is_key_set() {
+        true => ListenerState { play: KeyPlay { locals: Locals::none(), ..state.play }, ..*state },
+        false => *state,
+    }
+}
 
 /// A hypothesis held for its state, with the pasts merged into it.
 pub struct Held {
@@ -28,13 +53,14 @@ pub fn by_state(pending: &Pending, stated: Vec<Stated>) -> Vec<Held> {
     let mut index: FastHashMap<ListenerState, usize> = FastHashMap::default();
     for (hypothesis, (state, _)) in stated {
         let score = pending.score(&hypothesis);
-        let Some(&at) = index.get(&state) else {
-            index.insert(state, held.len());
+        let Some(&at) = index.get(&identity(&state)) else {
+            index.insert(identity(&state), held.len());
             held.push(Held { hypothesis, state, score, pasts: Vec::new() });
             others.push(Vec::new());
             continue;
         };
         let best = &mut held[at];
+        best.state.play.locals = best.state.play.locals.union(state.play.locals);
         if score > best.score {
             others[at].push((best.score, best.hypothesis));
             (best.hypothesis, best.score) = (hypothesis, score);

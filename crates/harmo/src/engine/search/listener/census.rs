@@ -117,8 +117,7 @@ pub fn reading(state: &ListenerState) -> (Vec<u8>, u8, Option<impl Hash>) {
         .collect();
     heard.sort_unstable();
     heard.dedup();
-    let play = state.play;
-    let keys = (!play.opening).then_some((play.established, play.in_play));
+    let keys = (!state.play.opening).then_some((state.play.established, super::reading::local_of(state)));
     (heard, pitch_class(state.bass), keys)
 }
 
@@ -134,7 +133,9 @@ fn print_keys(states: &[&ListenerState]) {
     let mut counts: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
     for state in states {
         let play = state.play;
-        let local = play.in_play.map_or("-".to_string(), |key| key.name());
+        let locals: Vec<String> = play.locals.keys().map(|key| key.name()).collect();
+        let none = play.locals.may_be_none().then_some("-".to_string());
+        let local = locals.into_iter().chain(none).collect::<Vec<_>>().join("|");
         let name =
             format!("{}{}/{}", if play.opening { "open:" } else { "" }, play.established.name(), local);
         *counts.entry(name).or_default() += 1;
@@ -165,11 +166,12 @@ fn print_chords(states: &[&ListenerState]) {
 fn both_ways(states: &[&ListenerState]) -> (usize, usize) {
     let mut ways: std::collections::HashMap<(Key, Key), (bool, bool)> = std::collections::HashMap::new();
     for state in states.iter().filter(|s| !s.play.opening) {
-        let Some(local) = state.play.in_play else { continue };
-        let entry = ways.entry((state.play.established, local)).or_default();
-        let named = state.function.key.tonic;
-        entry.0 |= named == local.tonic;
-        entry.1 |= named == state.play.established.tonic;
+        for local in state.play.locals.keys() {
+            let entry = ways.entry((state.play.established, local)).or_default();
+            let named = state.function.key.tonic;
+            entry.0 |= named == local.tonic;
+            entry.1 |= named == state.play.established.tonic;
+        }
     }
     (ways.len(), ways.values().filter(|(modulated, tonicized)| *modulated && *tonicized).count())
 }
