@@ -4,6 +4,11 @@
 //! local key, a history that still names them in the key before leaves play. Keys with the same tonic count as one,
 //! since a parallel key is a change of mode (Kostka, Payne and Almén 2023, p. 300).
 //!
+//! Where every chord the notes leave is named only in a key out of play, as an augmented sixth chord of A minor
+//! is in E major, the test is set aside: a chord "very unlikely" in the key held is itself a sign of the key that
+//! names it (Kostka, Payne and Almén 2023, p. 371), as the elimination model of the key undoes a step that would
+//! eliminate every key (Temperley 2001, p. 169).
+//!
 //! A common chord may be named in the new key before its sign, where the sign is heard within the look-ahead
 //! (decision 6): the common chord "itself does not signal the modulation but just smooths it out" (p. 304).
 
@@ -13,7 +18,7 @@ use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use crate::score::slicing::Slice;
 
 /// Drops the hypotheses whose chord, opening on slice `index`, is named in a key that is in play neither before it
-/// nor after it, and returns how many were dropped. A chord is judged where it opens: the keys in play before an
+/// nor after it, and returns how many were dropped, unless that would drop every hypothesis. A chord is judged where it opens: the keys in play before an
 /// earlier opening differ between histories that hold the same state now.
 pub fn rule_out(
     pending: &Pending,
@@ -21,7 +26,12 @@ pub fn rule_out(
     (slices, index): (&[Slice], usize),
 ) -> (Vec<Stated>, usize) {
     let before = stated.len();
-    let kept: Vec<Stated> = stated.into_iter().filter(|s| is_in_play(pending, s, (slices, index))).collect();
+    let in_play: Vec<bool> = stated.iter().map(|s| is_in_play(pending, s, (slices, index))).collect();
+    if !in_play.contains(&true) {
+        return (stated, 0);
+    }
+    let kept: Vec<Stated> =
+        stated.into_iter().zip(in_play).filter_map(|(s, kept)| kept.then_some(s)).collect();
     let dropped = before - kept.len();
     (kept, dropped)
 }

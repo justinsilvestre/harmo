@@ -49,7 +49,17 @@ pub fn offered_holders(
     pool: &OfferPool,
     config: &OfferConfig,
 ) -> Vec<(KeyHypothesisId, Label)> {
+    offered_sourced(heard, pool, config).into_iter().map(|(h, label, _)| (h, label)).collect()
+}
+
+/// Returns what `offered_holders` returns, with the step of the offering that added each reading.
+pub fn offered_sourced(
+    heard: &Heard,
+    pool: &OfferPool,
+    config: &OfferConfig,
+) -> Vec<(KeyHypothesisId, Label, &'static str)> {
     let mut offered: Vec<(KeyHypothesisId, Label)> = Vec::new();
+    let mut sources: Vec<&'static str> = Vec::new();
     // Readings that the offer filter leaves out, which still take up a place in the list.
     let mut held_places: Vec<Label> = Vec::new();
     let (merged_last, held): (Vec<_>, Vec<_>) = pool
@@ -57,27 +67,41 @@ pub fn offered_holders(
         .partition(|&h| config.merged_offers.is_some() && pool.is_merged(h));
     let by_evidence =
         (!states_no_chord(heard)).then(|| readings_by_evidence(heard, pool, config.offer_margin));
-    let (near, further) = by_evidence.map_or((vec![], vec![]), |readings| (readings.near, readings.further));
+    let (near, further, evidence_sources) = by_evidence
+        .map_or((vec![], vec![], vec![]), |readings| (readings.near, readings.further, readings.sources));
+    let near_count = near.len();
     offered.extend(near.into_iter().take(config.offer_count));
+    sources.extend(evidence_sources.iter().take(offered.len()));
     if offered.is_empty() {
         take_within(heard, config, &held, (&mut offered, &mut held_places), config.offer_count);
+        let tag = if states_no_chord(heard) { "margin.no_chord_stated" } else { "margin.no_evidence" };
+        sources.resize(offered.len(), tag);
     }
     let mut further = Some(further);
     for (index, rule) in OFFER_RULES.iter().enumerate() {
         if rule.id == FURTHER_BEFORE {
-            add_new(&mut offered, further.take().unwrap_or_default(), config.offer_count);
+            let further = further.take().unwrap_or_default();
+            for (reading, source) in further.into_iter().zip(evidence_sources.iter().skip(near_count)) {
+                let before = offered.len();
+                add_new(&mut offered, vec![reading], config.offer_count);
+                if offered.len() > before {
+                    sources.push(source);
+                }
+            }
         }
         if config.offers_by(index)
             && let Some(added) = (rule.add)(heard, pool, config, &offered)
         {
             offered.push(added);
+            sources.push(rule.id);
         }
     }
     if let Some(count) = config.merged_offers {
         let limit = config.offer_count.min(offered.len() + held_places.len() + count);
         take_within(heard, config, &merged_last, (&mut offered, &mut held_places), limit);
+        sources.resize(offered.len(), "merged");
     }
-    offered
+    offered.into_iter().zip(sources).map(|((h, label), source)| (h, label, source)).collect()
 }
 
 /// Adds to `offered` those of `readings` it lacks, in order, while it holds fewer than `limit`.

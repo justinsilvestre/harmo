@@ -4,6 +4,8 @@ use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::model::{Function, KeyHypothesisId};
 use crate::heard::Heard;
+use crate::offers::evidence::notes::MomentNotes;
+use crate::theory::label::Label;
 use std::collections::BinaryHeap;
 
 /// The hypotheses from which readings are offered: a beam, best first,
@@ -37,6 +39,9 @@ impl OfferPool {
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
         pool.add_merged(heard);
+        if heard.merged().at_every_slice {
+            pool.leave_out_pasts_sharpened(heard);
+        }
         let score = |hypothesis: &KeyHypothesisId| pool.score(heard, *hypothesis);
         let mut scored: Vec<(KeyHypothesisId, f32)> =
             pool.hypotheses.iter().map(|&h| (h, score(&h))).collect();
@@ -65,6 +70,25 @@ impl OfferPool {
         let is_close =
             move |hypothesis: &KeyHypothesisId| self.best - self.score(heard, *hypothesis) <= margin;
         self.hypotheses.iter().copied().filter(is_close)
+    }
+
+    /// Leaves out the pasts whose reading of the moment the notes heard do not bear out (`bear_out_past`): in the
+    /// search that holds a listener state, a past faces the conditions any reading held there faces, not a margin
+    /// of score. A past whose chord, over the same bass, the reading ranked first names is borne out as that
+    /// reading is, and differs from it only in its key.
+    fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
+        let notes = MomentNotes::of(heard);
+        let reading = |h: KeyHypothesisId| heard.reading_at(h, heard.now());
+        let first = (self.hypotheses.iter().copied())
+            .find(|h| !self.merged.contains_key(h))
+            .and_then(reading)
+            .map(|label| (label.chord(), label.bass()));
+        let is_borne_out =
+            |label: Label| first == Some((label.chord(), label.bass())) || notes.bear_out_past(heard, &label);
+        let left_out: FastHashSet<KeyHypothesisId> =
+            self.merged.keys().copied().filter(|&h| !reading(h).is_some_and(is_borne_out)).collect();
+        self.hypotheses.retain(|h| !left_out.contains(h));
+        self.merged.retain(|h, _| !left_out.contains(h));
     }
 
     /// Adds the hearings of the moment that were merged into a hypothesis on the path of one in the pool after the

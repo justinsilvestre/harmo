@@ -11,7 +11,9 @@
 use super::related_keys::PIVOT_WINDOW;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::theory::chord::Chord;
+use crate::pitch::Tpc;
+use crate::score::slicing::Slice;
+use crate::theory::chord::{Chord, QUALITIES};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -19,12 +21,13 @@ use crate::theory::label::Label;
 /// Returns the first reading's chord named in the key that its interpretation turns to after the moment, by the
 /// music heard so far: where the first chord after the moment heard in another key, as the key of the passage or
 /// as the key an applied chord tonicizes, begins within `PIVOT_WINDOW` of the moment, and the moment's chord and
-/// every chord between are diatonic in both keys.
+/// every chord between are diatonic in both keys. A seventh that sounds with the moment's chord counts as part of
+/// it: over E♭–G–B♭ with D♭ sounding, the chord is the dominant seventh of A♭, which E♭ major lacks.
 pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, Label)) -> Option<Label> {
     if first.tonicized.is_some() {
         return None;
     }
-    let chord = Chord::new(first.root, first.quality);
+    let chord = with_seventh_sounding(Chord::new(first.root, first.quality), &heard.slices()[heard.now()]);
     let moment = heard.slices()[heard.now()].start;
     let mut between: Vec<Chord> = Vec::new();
     for segment in heard.segments_ending_after(*holder, moment).iter().filter(|s| s.start > moment + 1e-6) {
@@ -42,7 +45,53 @@ pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, L
     None
 }
 
+/// Returns the seventh chord on a triad whose seventh sounds in the slice, spelled as the chord spells it, or the
+/// chord itself.
+fn with_seventh_sounding(chord: Chord, slice: &Slice) -> Chord {
+    let is_sounding = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
+    let sevenths = QUALITIES.iter().filter(|quality| quality.triad() == Some(chord.quality));
+    let mut chords = sevenths.map(|&quality| Chord::new(chord.root, quality));
+    chords.find(|seventh| seventh.members().nth(3).is_some_and(is_sounding)).unwrap_or(chord)
+}
+
 /// Returns the label naming the same chord, over the same bass, as a diatonic chord of `key`.
 fn named_in(label: &Label, key: Key) -> Label {
     Label { key, tonicized: None, degree: key.degree_of(label.root), secondary: None, ..*label }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::pitch::tpc_from_name;
+    use crate::score::slicing::SliceNote;
+    use crate::theory::chord::Quality;
+
+    fn slice(names: &[&str]) -> Slice {
+        let note = |name: &&str| SliceNote {
+            tpc: tpc_from_name(name).unwrap(),
+            midi: 60,
+            attacked: true,
+            onset_level: 0,
+            part: 0,
+            voice: 1,
+            melody: false,
+        };
+        Slice {
+            start: 0.0,
+            duration: 1.0,
+            notes: names.iter().map(note).collect(),
+            measure: 0,
+            metric_level: 0,
+            phrase: 0,
+            key_signature: None,
+            replaces_ending: None,
+        }
+    }
+
+    #[test]
+    fn a_triad_whose_seventh_sounds_is_heard_as_its_seventh_chord() {
+        let triad = Chord::new(tpc_from_name("Eb").unwrap(), Quality::Major);
+        let heard = with_seventh_sounding(triad, &slice(&["Eb", "G", "Bb", "Db"]));
+        assert_eq!(heard.quality, Quality::DominantSeventh);
+    }
 }

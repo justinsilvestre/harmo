@@ -1,0 +1,75 @@
+C028: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 71, time 280.25 (quarter notes from the start)
+judging point: time 288.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: ii65
+chord to judge: VI in a (A minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 280.25
+--- expert (main)
+m70       276.00   C: vi64 [Am]
+m71       280.00   C: ii65 [Dmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m69 272.25: A3 [A4 A5]
+  m69 272.5: C4 [A4 A5]
+  m69 272.75: E4 [A4 A5]
+  m69 273: E3 [A4 A5]
+  m69 273.25: A3 [A4 A5]
+  m69 273.5: C4 [A4 A5]
+  m69 273.75: E4 [A4 A5]
+  m69 274: E3 [A4 A5]
+  m69 274.25: A3 [A4 A5]
+  m69 274.5: C4 E5 E6
+  m69 274.75: E4 [E5 E6]
+  m69 275: E3 D5 D6
+  m69 275.25: A3 [D5 D6]
+  m69 275.5: C4 C5 C6
+  m69 275.75: E4 [C5 C6]
+  m70 276: E3 B4 B5
+  m70 276.25: A3 [B4 B5]
+  m70 276.5: C4 A4 A5
+  m70 276.75: E4 [A4 A5]
+  m70 277: E3 G#4 G#5
+  m70 277.25: A3 [G#4 G#5]
+  m70 277.5: C4 A4 A5
+  m70 277.75: E4 [A4 A5]
+  m70 278: E3 G#4 G#5
+  m70 278.25: A3 [G#4 G#5]
+  m70 278.5: C4 A4 A5
+  m70 278.75: E4 [A4 A5]
+  m70 279: E3 B4 B5
+  m70 279.25: A3 [B4 B5]
+  m70 279.5: C4 A4 A5
+  m70 279.75: E4 [A4 A5]
+  m71 280: F3 A4 A5
+  m71 280.25: A3 [A4 A5]   <== the moment
+  m71 280.5: C4 [A4 A5]
+  m71 280.75: D4 [A4 A5]
+  m71 281: F3 [A4 A5]
+  m71 281.25: A3 [A4 A5]
+  m71 281.5: C4 [A4 A5]
+  m71 281.75: D4 [A4 A5]
+  m71 282: F3 [A4 A5]
+  m71 282.25: A3 [A4 A5]
+  m71 282.5: C4 [A4 A5]
+  m71 282.75: D4 [A4 A5]
+  m71 283: F3 G#4 G#5
+  m71 283.25: A3 [G#4 G#5]
+  m71 283.5: C4 A4 A5
+  m71 283.75: D4 [A4 A5]
+  m72 284: F#3 G#4 G#5
+  m72 284.25: A3 [G#4 G#5]
+  m72 284.5: C4 A4 A5
+  m72 284.75: D4 [A4 A5]
+  m72 285: F#3 B4 B5
+  m72 285.25: A3 [B4 B5]
+  m72 285.5: C4 A4 A5
+  m72 285.75: D4 [A4 A5]
+  m72 286: F#3 G#4 G#5
+  m72 286.25: A3 [G#4 G#5]
+  m72 286.5: C4 A4 A5
+  m72 286.75: D4 [A4 A5]
+  m72 287: F#3 B4 B5
+  m72 287.25: A3 [B4 B5]
+  m72 287.5: C4 C5 C6
+  m72 287.75: D4 [C5 C6]
+  m73 288: G3 C5 C6
+  m73 288.25: C4 [C5 C6]   (last onset heard by the judging point)

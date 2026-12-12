@@ -19,9 +19,10 @@ use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
+use crate::rules::chord::nonchord_tone::{Motion, NoteLine, pedal_onset};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
+use crate::score::slicing::{Slice, SliceNote};
 
 /// What a note outside the chord is, as far as its line has been heard.
 enum Verdict {
@@ -91,12 +92,15 @@ fn no_kind_rules_nothing() -> bool {
 /// Judges a note outside the context's chord, struck at slice `onset`, by its line as heard so far. The bass
 /// held under the chord, which began as a member of the chord before, is a pedal point however its line
 /// strikes it, since a pedal "may be struck again or broken by rests" (Kostka, Payne and Almén 2023,
-/// pp. 210–211).
+/// pp. 210–211). So is a note above it whose pitch class its line has sounded on, held or struck again, from a
+/// slice where the notes sounded a whole major or minor triad that has it as a member: pedal points "occasionally
+/// occur in parts other than the bass, in which case they are referred to as inverted pedal points" (p. 211).
 fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_into_chord: bool) -> Verdict {
     let pitch_class = line.note().midi.rem_euclid(12);
-    let began_as_chord_tone = context
-        .held_bass
-        .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
+    let began_as_chord_tone = is_upper_pedal(context.slices, onset, &line.note())
+        || context
+            .held_bass
+            .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
     let is_bass = context.slices[onset].bass().is_some_and(|bass| bass.midi == line.note().midi);
     if line.kind(held_into_chord, began_as_chord_tone).is_some() || (began_as_chord_tone && is_bass) {
         return Verdict::Explained;
@@ -111,4 +115,24 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
         (_, Motion::Beyond) => Verdict::NotYetShown,
         _ => Verdict::NoKind,
     }
+}
+
+/// Reports whether a note struck at slice `onset` goes on a pitch class that its line has sounded since an earlier
+/// slice, where it was a member of a major or minor triad whose three notes sounded: a pedal point that "begins as
+/// a chord tone" (Kostka, Payne and Almén 2023, p. 210), above the bass.
+fn is_upper_pedal(slices: &[Slice], onset: usize, note: &SliceNote) -> bool {
+    let start = pedal_onset(slices, onset, note);
+    let pitch_class = note.midi.rem_euclid(12);
+    (start..onset).any(|index| is_triad_member(&slices[index], pitch_class))
+}
+
+/// Reports whether a pitch class is a member of a major or minor triad whose three notes sound in the slice.
+fn is_triad_member(slice: &Slice, pitch_class: i32) -> bool {
+    let classes = slice.notes.iter().fold(0u16, |set, n| set | 1 << n.midi.rem_euclid(12));
+    let sounds = |pc: i32| classes & 1 << pc.rem_euclid(12) != 0;
+    let holds = |root: i32, triad: &[i32; 3]| {
+        triad.iter().all(|&interval| sounds(root + interval))
+            && triad.iter().any(|&interval| (root + interval).rem_euclid(12) == pitch_class)
+    };
+    (0..12).any(|root| [[0, 4, 7], [0, 3, 7]].iter().any(|triad| holds(root, triad)))
 }

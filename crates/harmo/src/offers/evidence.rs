@@ -28,6 +28,8 @@ pub struct EvidenceReadings {
     /// The chords held further from the best score that the moment's slice states, each once, in order of score,
     /// then those that the slice states and no hypothesis hears.
     pub further: Vec<(KeyHypothesisId, Label)>,
+    /// Which step chose each reading of `near` then `further`, for tracing where offers come from.
+    pub sources: Vec<&'static str>,
 }
 
 /// Returns the readings of the moment that the music heard supports.
@@ -47,12 +49,15 @@ pub fn readings_by_evidence(heard: &Heard, pool: &OfferPool, margin: f32) -> Evi
     let (near, further): (Vec<_>, Vec<_>) =
         held.filter_map(|&h| Some((h, heard.reading_at(h, heard.now())?))).partition(|&(h, _)| is_near(h));
     let mut chosen: Vec<(KeyHypothesisId, Label)> = Vec::new();
+    let mut sources: Vec<&'static str> = Vec::new();
     for (index, &(hypothesis, label)) in near.iter().enumerate() {
         if !is_chosen(&chosen, &label) && (index == 0 || notes.support_so_far(heard, hypothesis, &label)) {
             chosen.push((hypothesis, label));
+            sources.push(if index == 0 { "first" } else { "near.evidence" });
         }
     }
     add_keys_without_chords(&mut chosen, &near);
+    sources.resize(chosen.len(), "near.key");
     let near_count = chosen.len();
     let keys: Vec<Label> = chosen.iter().map(|(_, label)| *label).collect();
     let key_evidence = KeyEvidence::of(heard);
@@ -64,6 +69,7 @@ pub fn readings_by_evidence(heard: &Heard, pool: &OfferPool, margin: f32) -> Evi
         let named = in_chosen_key.or_else(|| key_evidence.supports(label.key).then_some(label));
         if let Some(named) = named.filter(|named| !is_chosen(&chosen, named)) {
             chosen.push((hypothesis, named));
+            sources.push(if in_chosen_key.is_some() { "further.in_chosen_key" } else { "further.own_key" });
         }
     }
     if let Some(&(first_holder, _)) = chosen.first() {
@@ -72,11 +78,12 @@ pub fn readings_by_evidence(heard: &Heard, pool: &OfferPool, margin: f32) -> Evi
             if let (false, Some(label)) = (is_heard, keys.iter().find_map(|key| named_in(*key, chord, bass)))
             {
                 chosen.push((first_holder, label));
+                sources.push("further.unheld");
             }
         }
     }
     let further = chosen.split_off(near_count);
-    EvidenceReadings { near: chosen, further }
+    EvidenceReadings { near: chosen, further, sources }
 }
 
 /// Adds, for each key of the readings within the margin that no reading chosen is heard in, the chord of the first

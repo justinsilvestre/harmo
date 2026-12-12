@@ -44,6 +44,9 @@ type Window = (PcWeights, Vec<Tpc>);
 pub struct MomentNotes {
     windows: [Window; 2],
     lowest: Vec<u8>,
+    /// Whether a chord that another fits as well is left unsettled rather than stated (`states`), as in the search
+    /// that holds a listener state.
+    leaves_ties_unsettled: bool,
 }
 
 impl MomentNotes {
@@ -54,19 +57,26 @@ impl MomentNotes {
             .find(|&i| slices[i].metric_level >= BEAT_LEVEL)
             .unwrap_or(heard.last() + 1);
         let lowest = (onset..=now).filter_map(|i| slices[i].bass()).map(|n| pitch_class(n.tpc)).collect();
-        MomentNotes { windows: [span_notes(slices, now, now), span_notes(slices, onset, end - 1)], lowest }
+        let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
+        MomentNotes { windows, lowest, leaves_ties_unsettled: heard.merged().at_every_slice }
     }
 
-    /// Reports whether the notes of the moment's slice state the reading's chord as clearly as any chord: its root,
-    /// third and any seventh sound there spelled as the chord spells them, its bass is the lowest note sounding, and
-    /// no chord on a note sounding there fits the slice's notes better. A reading held far from the best score needs
+    /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
+    /// sound there spelled as the chord spells them, its bass is the lowest note sounding, and it fits the slice's
+    /// notes better than any other chord on a note sounding there. A reading held far from the best score needs
     /// this much, since the notes of a beat or a segment, with their passing notes and suspensions, support too many
-    /// chords.
+    /// chords. In the search that holds a listener state, where another chord fits as well, as the major and the
+    /// augmented triad fit E♭ and G alike, the slice leaves the chord unsettled among them rather than stating it
+    /// (docs/design/listener-state.md, principle 2).
     pub fn states(&self, chord: Chord, bass: Tpc) -> bool {
         let slice = &self.windows[0];
         let is_spelled =
             chord.members().enumerate().filter(|&(i, _)| i != 2).all(|(_, m)| slice.1.contains(&m));
-        self.lowest.last() == Some(&pitch_class(bass)) && is_spelled && fits_within(chord, slice, 0.0)
+        let is_stated = match self.leaves_ties_unsettled {
+            true => settles(chord, slice),
+            false => fits_within(chord, slice, 0.0),
+        };
+        self.lowest.last() == Some(&pitch_class(bass)) && is_spelled && is_stated
     }
 
     /// Reports whether the notes heard of a reading's chord support it: its root, third and any seventh sound, it
@@ -110,6 +120,29 @@ impl MomentNotes {
             .filter_map(|chord| Some((chord, bass_of(chord)?)))
             .filter(|&(chord, bass)| self.states(chord, bass))
             .collect()
+    }
+
+    /// Reports whether the notes heard bear out a past's reading of the moment, as they bear out a reading the
+    /// listener holds there (docs/design/listener-state.md, "Which chord sounds"): its bass is the bass heard at
+    /// the moment, the lowest note sounding or the bass remembered below the notes sounding (`memory.bass`), and the
+    /// members that identify its chord sound in the moment's slice or beat, which it fits nearly as well as any
+    /// chord. A past that named the chord as it stood before its bass, third or seventh sounded, or with a member
+    /// that arrives only after the beat, names a reading that the notes have since sharpened past, and so has left
+    /// play (principle 4).
+    pub fn bear_out_past(&self, heard: &Heard, label: &Label) -> bool {
+        let class = pitch_class(label.bass());
+        let remembered =
+            heard.bass_memory(heard.now()).and_then(|m| m.remembered).map(|b| pitch_class(b.tpc));
+        let is_bass_heard = self.lowest.last() == Some(&class) || remembered == Some(class);
+        is_bass_heard && self.windows.iter().any(|window| identifies(label.chord(), window))
+    }
+
+    /// Reports whether the notes of the moment itself support the reading's chord: its bass is the lowest note
+    /// sounding at the moment, and it fits the notes of the moment's slice or beat nearly as well as any chord.
+    /// For diagnosis.
+    pub fn supports_at_moment(&self, label: &Label) -> bool {
+        self.lowest.last() == Some(&pitch_class(label.bass()))
+            && self.windows.iter().any(|window| fits_nearly_best(label.chord(), window))
     }
 
     fn is_bass_lowest(&self, label: &Label) -> bool {
@@ -225,6 +258,27 @@ fn set_of(chord: Chord) -> PcSet {
     chord.members().fold(0, |set, tpc| set | 1 << pitch_class(tpc))
 }
 
+/// Reports whether the members that identify a chord sound in the window, and it fits the window's notes within
+/// `FIT_TOLERANCE` of the best chord on a note sounding there. The fifth that may be left out is the perfect fifth
+/// (Kostka, Payne and Almén 2023, pp. 82, 121): an augmented triad without its raised fifth sounds as the major
+/// triad on its root.
+fn identifies(chord: Chord, window: &Window) -> bool {
+    let fifth = chord.members().nth(2);
+    let is_fifth_heard = || fifth.is_some_and(|tpc| window.0[pitch_class(tpc) as usize] > 0.0);
+    fits_nearly_best(chord, window) && (chord.quality != Quality::Augmented || is_fifth_heard())
+}
+
+/// Reports whether a chord fits the window's notes better than any chord of other pitch classes on a note sounding
+/// there, with its root, third and any seventh sounding.
+fn settles(chord: Chord, window: &Window) -> bool {
+    if !fits_within(chord, window, 0.0) {
+        return false;
+    }
+    let own = fit(set_of(chord), &window.0);
+    let others = chords_on(&window.1).filter(|other| set_of(*other) != set_of(chord));
+    others.map(|other| fit(set_of(other), &window.0)).all(|other| other < own - 1e-9)
+}
+
 /// Reports whether the chord's root, third and any seventh sound in the window, and it fits the window's notes
 /// within `FIT_TOLERANCE` of the best chord on a note sounding there, per unit of sounding duration.
 fn fits_nearly_best(chord: Chord, window: &Window) -> bool {
@@ -275,5 +329,20 @@ mod tests {
     #[test]
     fn a_chord_without_its_root_has_none() {
         assert!(!fits_nearly_best(chord("E", Quality::Minor), &window(&["G", "B", "D"])));
+    }
+
+    #[test]
+    fn a_slice_of_a_major_third_states_no_chord() {
+        assert!(!settles(chord("Eb", Quality::Major), &window(&["Eb", "G"])));
+    }
+
+    #[test]
+    fn a_slice_of_a_whole_triad_states_it() {
+        assert!(settles(chord("Eb", Quality::Major), &window(&["Eb", "G", "Bb"])));
+    }
+
+    #[test]
+    fn an_augmented_triad_without_its_fifth_is_not_identified() {
+        assert!(!identifies(chord("Eb", Quality::Augmented), &window(&["Eb", "G"])));
     }
 }
