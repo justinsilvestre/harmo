@@ -184,7 +184,7 @@ fn trace_histories(
             key_before_read(&memory, (segment.heard.start, segment.heard.chord), &readers.departure);
         let parts = [
             format!("{:?}", before),
-            format!("{:?}", area_length(&memory)),
+            format!("{:?}", readers.area_length.then(|| area_length(&memory))),
             format!("{:?}", (memory.open.dominant.is_some(), memory.open.six_four.is_some())),
             format!("{:?}", (held.tonic_heard, held.cadence.map(|c| c.level), borne, held.opens_piece)),
             format!("{:?}", moment.slices[held.start as usize].phrase == moment.slice().phrase),
