@@ -1,0 +1,32 @@
+C017: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 70, time 277 (quarter notes from the start)
+judging point: time 285 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: VII
+chord to judge: VII6 in a (A minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 277
+--- expert (main)
+m68       270.00   e: vi [C#m]
+m69       272.00   e: iv [Am]
+m69       274.00   e: VII [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m68 269: E4 [E3 E4 G#4]
+  m68 270: C#3 [E4 G#4]
+  m68 271: D4 E4 [E4 G#4]
+  m68 271.5: E4 [E4 G#4]
+  m69 272: A3 E4
+  m69 273: A3 D4 [A3]
+  m69 273.5: E4 [A3]
+  m69 274: F#3 A3 A4 [A3]
+  m69 275: G3 [F#3 A3 A4]
+  m69 275.5: A3 [F#3 A3 A4]
+  m70 276: D3 F#3 D4 A4
+  m70 277: E3 G4 D5 [D3 D4]   <== the moment
+  m70 277.5: F#3 A4 [D3 D4 D5]
+  m70 278: B2 G3 D4 [D5]
+  m70 279: C5 [B2 G3 D4]
+  m70 279.5: D5 [B2 G3 D4]
+  m71 280: E3 B3 D4 G#4
+  m71 282: C4 E4 [E3]
+  m71 283: A4 [E3 C4 E4]
+  m72 284: E3 B3 E4 A4
+  m72 285: G#4 [E3 B3 E4]   (last onset heard by the judging point)

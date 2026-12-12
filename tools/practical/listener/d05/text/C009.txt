@@ -1,0 +1,30 @@
+C009: quartets-haydn-franz-joseph-op20-no6-3, measure 34, time 101 (quarter notes from the start)
+judging point: time 109 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I
+chord to judge: IV in A (A major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no6-3 around 101
+--- expert (main)
+m32        93.00   A: V7 [EMm7]
+m33        96.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m32 93: E2 B3 D4
+  m33 96: A3
+  m33 97: C#4
+  m33 98: D4
+  m34 99: E4
+  m34 99.5: C#4
+  m34 100: D4
+  m34 100.5: E4
+  m34 101: F#4   <== the moment
+  m34 101.5: G#4
+  m35 102: A2 F#3 A4
+  m35 103: A2 E3 G#4
+  m35 104: A2 D3 F#4
+  m36 105: A2 C#3 E4
+  m36 106: D3 F#4
+  m36 106.5: E3 G#4
+  m36 107: F#3 A4
+  m36 107.5: G#3 B4
+  m37 108: A3 C#5
+  m37 109: G#3 B4   (last onset heard by the judging point)
