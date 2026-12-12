@@ -54,7 +54,7 @@ pub fn report(moment: &Moment, held: &[Held], (proposed, ruled): (usize, RuledOu
 
 /// Returns what makes a state's reading one: the pitch classes heard of its chord and its bass, and the keys in
 /// play, all opening keys alike.
-fn reading(state: &ListenerState) -> (Vec<u8>, u8, Option<impl Hash>) {
+pub fn reading(state: &ListenerState) -> (Vec<u8>, u8, Option<impl Hash>) {
     let mut heard: Vec<u8> = state
         .chord
         .members()

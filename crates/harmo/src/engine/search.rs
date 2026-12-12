@@ -302,7 +302,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let unstopped = Config { safety_stop: 0, ..config.clone() };
             let (mut kept, _, ruled) = evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules));
             if config.listener_state {
-                (kept, pasts) = listener::hold(&pending, &moment, kept, &mut settled_keys);
+                let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
+                (kept, pasts) = listener::hold(&pending, &moment, (kept, &mut settled_keys), record);
             }
             let tested = kept.len();
             if clouds {
@@ -384,6 +385,13 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         if config.merged_margin > 0.0 {
             let Layers { key, chord, merged, .. } = &mut layers;
             merged.record((key, chord), &pending.merged, (&beam, &detail), config.merged_margin);
+        }
+        if let Some(record) = holding
+            .last_mut()
+            .filter(|a: &&mut audit::SliceAudit| a.slice == index)
+            .and_then(|a| a.listener.as_mut())
+        {
+            record.stored = beam.clone();
         }
         layers.merged.record_pasts(&beam, pasts);
         layers.remember(slices);
