@@ -365,14 +365,6 @@ pub fn print_timing(results: &[PieceResult]) {
         hypotheses / slices,
         chord_hypotheses / slices
     );
-    let stops = results.iter().map(|r| r.timing.safety_stops).sum::<usize>();
-    let pieces = results.iter().filter(|r| r.timing.safety_stops > 0).count();
-    let most = results.iter().map(|r| r.timing.safety_most_held).max().unwrap_or(0);
-    println!(
-        "safety stop: fired at {stops} of {} slices, in {pieces} of {} pieces; most held before it {most}",
-        slices as usize,
-        results.len()
-    );
 }
 
 /// Prints, for each set, the share of the music where a relation on the whole label decides the verdict on the
