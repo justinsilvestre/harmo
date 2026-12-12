@@ -4,6 +4,7 @@ pub mod added_keys;
 pub mod both;
 pub mod cadences;
 pub mod fit;
+pub mod key_play;
 pub mod key_signs;
 pub mod layer_offers;
 pub mod lost;
