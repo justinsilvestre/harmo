@@ -1,0 +1,29 @@
+C030: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 29, time 112 (quarter notes from the start)
+judging point: time 120 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I6
+chord to judge: I+6 in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 112
+--- expert (main)
+m27       104.00   C: V [GM]
+m29       112.00   C: I6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 104: G2 D3 G3 B3 D4
+  m27 106: D3 G3 D4 [G2 B3]
+  m27 107: D4 [G2 D3 B3 D4]
+  m28 108: G2 B3 E4
+  m28 109: E4 [G2 B3]
+  m28 110: D4 [G2 B3]
+  m28 111: G3 D4 D5 [G2 B3]
+  m29 112: E3 C4 E5   <== the moment
+  m29 113: C3 E5 [C4]
+  m29 113.5: C4 [C3 E5]
+  m29 114: G3 B3 D5
+  m29 115: G3 D5 [B3]
+  m30 116: E3 G3 C4 C5 E5
+  m30 117: C3 G4 E5 [C4 C5]
+  m30 117.5: C4 C5 [C3 G4 E5]
+  m30 118: G3 B3 G4 D5
+  m30 119: G3 G4 D5 [B3 D5]
+  m30 119.5: B3 D5 [G3 G4 D5]
+  m31 120: C4 G4 C5 E5   (last onset heard by the judging point)

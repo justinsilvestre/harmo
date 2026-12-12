@@ -1,0 +1,50 @@
+C028: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 267, time 582.5 (quarter notes from the start)
+judging point: time 590.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I | A: I
+chord to judge: I2 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 582.5
+--- expert (main)
+m265      576.50   A: I [AM]
+m265      578.50   A: V2 [EMm7]
+m266      579.50   A: I6 [AM]
+m266      581.50   A: V65 [EMm7]
+m267      582.50   A: I [AM]
+--- expert (B)
+m265      576.50   A: I [AM]
+m265      578.50   A: V2 [EMm7]
+m266      579.50   A: I6 [AM]
+m266      581.50   A: V65 [EMm7]
+m267      582.50   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m264 574.5: C#5 [A5]
+  m264 574.75: A5 [A5]
+  m264 575: F#5 A5
+  m264 575.25: A5 [A5]
+  m264 575.5: C#5 G#5
+  m264 575.75: A5 B5
+  m264 576: G#5 B5
+  m264 576.25: G#5 B5
+  m265 576.5: F#5 A5
+  m265 577: C#6 [A5]
+  m265 577.5: C#6
+  m265 578: C#6
+  m265 578.5: G#4 B5
+  m265 578.75: A4 [B5]
+  m265 579: B4 C#6
+  m265 579.25: G#4 [C#6]
+  m266 579.5: A4 A5
+  m266 580: C#6 [A4]
+  m266 580.5: C#6
+  m266 581: C#6
+  m266 581.5: G#2 B5
+  m266 581.75: A2 [B5]
+  m266 582: B2 C#6
+  m266 582.25: G#2 [C#6]
+  m267 582.5: A2 A5   <== the moment
+  m267 583: C#6 [A2]
+  m267 583.5: A2 A5
+  m267 584: C#6 [A2]
+  m267 584.5: A2 A5
+  m267 585: C#6 [A2]
+  m268 585.5: A2 A5   (last onset heard by the judging point)
