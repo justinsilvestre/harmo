@@ -1,0 +1,268 @@
+//! What brings a key into play: the signs of a new key in the notes, on trial in the search that holds
+//! hypotheses by evidence (`--key-entry-sign 1`).
+//!
+//! A listener goes on hearing the key held until something in the notes points to another. A reading in
+//! another key than the one held opens only where one of these signs points to that key:
+//! - **the point of modulation**: the chord functions more naturally in the new key than in the old: it is a
+//!   diatonic chord of the new key, and the key held reads it only as applied to the new key's tonic, as F♯° is
+//!   vii°6 in G "but only as a secondary leading-tone chord in C" (Kostka, Payne and Almén 2023, p. 304) and A7 is
+//!   V7 in D and V7/V in G (p. 313), or only as borrowed from the new key where the two are parallel; or the
+//!   key held has no reading of it and it is the new key's tonic or dominant, as where a phrase begins directly
+//!   in a new key (pp. 322–323);
+//! - **the new key's tonic after its dominant**: the chord is the new key's tonic and follows a dominant of it,
+//!   heard as applied to it in the key held or standing on another root than the key held's tonic, as the
+//!   subtonic of a minor key stands as the dominant of its relative major (p. 305): the line between
+//!   tonicization and modulation "is not clearly defined", and a very short passage tonicizing a key can make a
+//!   convincing modulation (p. 298); a dominant followed by its tonic is the progression of a cadence, which
+//!   confirms a key (Caplin 2024, p. 588);
+//! - **the new key's cadential six-four**: the chord is the new key's tonic triad with its fifth in the bass,
+//!   which often marks the point of modulation (p. 304), and within the look-ahead the new key's leading tone
+//!   sounds over the same bass, as the six-four resolves to the dominant (p. 135; p. 299 names the cadential
+//!   I64–V in the new key among the signs of a modulation);
+//! - **a common chord before the point**: the chord is diatonic in both keys and, within the two quarter notes
+//!   a rule may hear ahead, a note sounds that the new key's scale has and the old key's lacks, the accidental
+//!   that often marks the point of modulation, one chord after the common chord (p. 304; p. 299 on accidentals).
+//!
+//! For every sign, the chord's notes foreign to the key held must sound by the look-ahead: the chord at the point
+//! of modulation "contains an accidental not found in the first key" (p. 304), heard and not only named.
+//!
+//! At the start of the piece, before any key is held, a chord brings into play the keys of which it is the tonic or
+//! the dominant (a guideline for beginning a piece, Kostka, Payne and Almén 2023, p. 180).
+//!
+//! One test takes a key out of play again, at a new chord heard in it: `returns_to_key_before`.
+
+use crate::engine::model::{Category, Reading};
+use crate::memory::key::KeyHeld;
+use crate::pitch::Tpc;
+use crate::rules::function::vocabulary::interpret;
+use crate::score::slicing::Slice;
+use crate::theory::chord::{Chord, Quality};
+use crate::theory::key::Key;
+
+/// How far past the slice it scores a rule may hear, in quarter notes.
+const LOOK_AHEAD: f64 = 2.0;
+/// The weakest metric level of a cadence's arrival that bears an area out, as `key.held_departure` hears one.
+const STRONG_BEAT: u8 = 3;
+
+/// Why a key is in play for a reading opening on a slice, or `None` where nothing points to it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Sign {
+    /// The key is the one held.
+    Held,
+    /// No key is held yet, and the chord is the key's tonic or dominant.
+    Opening,
+    /// The chord functions as a diatonic chord in the new key and not in the key held.
+    PointOfModulation,
+    /// The chord is the new key's tonic triad with its fifth in the bass, resolving over that bass to the dominant.
+    TonicSixFour,
+    /// The chord is the new key's tonic, after a dominant of it.
+    TonicAfterDominant,
+    /// A common chord, with a note of the new key foreign to the old within the look-ahead.
+    CommonChordBeforeAccidental,
+}
+
+/// Returns the sign that brings `next`'s key into play after a history holding `held` (none at the start of
+/// the piece) whose last segment is read as `previous`, over `bass`, on slice `index`.
+pub fn sign_of(
+    held: Option<Key>,
+    previous: Option<Reading>,
+    (next, bass): (&Reading, Tpc),
+    (slices, index): (&[Slice], usize),
+) -> Option<Sign> {
+    let (chord, key) = (next.chord, next.function.key);
+    let Some(held) = held else {
+        return is_opening_chord(chord, key).then_some(Sign::Opening);
+    };
+    if key == held {
+        return Some(Sign::Held);
+    }
+    let diatonic_new = is_diatonic_chord(chord, key);
+    let diatonic_old = is_diatonic_chord(chord, held);
+    if !sounds_foreign_members(chord, held, slices, index) {
+        return None;
+    }
+    if diatonic_new && points_from(chord, held, key) {
+        return Some(Sign::PointOfModulation);
+    }
+    let is_tonic = chord.root == key.tonic && next.function.tonicized.is_none() && diatonic_new;
+    let is_triad = matches!(chord.quality, Quality::Major | Quality::Minor);
+    if is_tonic && is_triad && bass == key.tonic + 1 && resolves_to_dominant(key, slices, index) {
+        return Some(Sign::TonicSixFour);
+    }
+    if is_tonic && previous.is_some_and(|p| tonicizes(p, key) || is_dominant_off_tonic(p.chord, held, key)) {
+        return Some(Sign::TonicAfterDominant);
+    }
+    (diatonic_new && diatonic_old && has_accidental_ahead(held, key, slices, index))
+        .then_some(Sign::CommonChordBeforeAccidental)
+}
+
+/// Reports whether a chord diatonic in the new key functions more naturally there than in the key held: the key
+/// held reads it only as applied to the new key's tonic, or only as borrowed from the new key where the two are
+/// parallel; or, where the key held has no reading of it at all, as in a direct modulation, the chord is the new
+/// key's tonic or dominant, as a phrase begins in a new key (Kostka, Payne and Almén 2023, pp. 322–323).
+fn points_from(chord: Chord, held: Key, new: Key) -> bool {
+    let readings = interpret(held, chord);
+    let toward = |function: &crate::engine::model::Function| match function.category {
+        Category::Diatonic => false,
+        Category::Applied => function.tonicized.is_some_and(|target| target.tonic == new.tonic),
+        Category::Mixture => held.tonic == new.tonic,
+        Category::Chromatic => false,
+    };
+    readings.is_empty() && is_opening_chord(chord, new)
+        || readings.iter().any(toward) && !readings.iter().any(|f| f.category == Category::Diatonic)
+}
+
+/// Reports whether the vocabulary reads the chord as a diatonic chord of the key.
+pub fn is_diatonic_chord(chord: Chord, key: Key) -> bool {
+    interpret(key, chord).iter().any(|function| function.category == Category::Diatonic)
+}
+
+/// Reports whether the segment was heard as a dominant applied to the key's tonic, in the key held then.
+fn tonicizes(reading: Reading, key: Key) -> bool {
+    let target = reading.function.tonicized.is_some_and(|target| target.tonic == key.tonic);
+    target && is_dominant_of(reading.chord, key)
+}
+
+/// Reports whether the chord is a dominant of the new key on another root than the key held's tonic, as the
+/// subtonic triad of a minor key is the dominant of its relative major; a tonic followed by its subdominant is no
+/// sign of the subdominant's key.
+fn is_dominant_off_tonic(chord: Chord, held: Key, key: Key) -> bool {
+    chord.root != held.tonic && is_dominant_of(chord, key)
+}
+
+/// Reports whether the chord is a dominant of the key: a major triad or dominant seventh on its fifth degree,
+/// or a diminished triad or seventh chord on its leading tone.
+fn is_dominant_of(chord: Chord, key: Key) -> bool {
+    match chord.quality {
+        Quality::Major | Quality::DominantSeventh => chord.root == key.tonic + 1,
+        Quality::Diminished | Quality::DiminishedSeventh | Quality::HalfDiminishedSeventh => {
+            chord.root == key.tonic + 5
+        }
+        _ => false,
+    }
+}
+
+/// Reports whether every member of the chord outside the key held's scale sounds from the slice up to the
+/// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord.
+fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: usize) -> bool {
+    let end = slices[index].start + LOOK_AHEAD;
+    let heard = slices[index..].iter().take_while(|slice| slice.start < end).flat_map(|slice| &slice.notes);
+    let heard: Vec<Tpc> = heard.map(|note| note.tpc).collect();
+    chord.members().filter(|&member| !held.is_scale_tone(member)).all(|member| heard.contains(&member))
+}
+
+/// Reports whether, within the look-ahead, the key's leading tone sounds over its fifth degree in the bass.
+fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
+    let end = slices[index].start + LOOK_AHEAD;
+    let over_dominant = |slice: &&Slice| slice.bass().is_some_and(|note| note.tpc == key.tonic + 1);
+    let leading_tone = |slice: &Slice| slice.notes.iter().any(|note| note.tpc == key.tonic + 5);
+    slices[index..].iter().take_while(|slice| slice.start < end).filter(over_dominant).any(leading_tone)
+}
+
+/// Reports whether a note in the new key's scale and outside the old key's sounds from the slice up to the
+/// look-ahead.
+fn has_accidental_ahead(old: Key, new: Key, slices: &[Slice], index: usize) -> bool {
+    let end = slices[index].start + LOOK_AHEAD;
+    slices[index..]
+        .iter()
+        .take_while(|slice| slice.start < end)
+        .flat_map(|slice| &slice.notes)
+        .any(|note| new.is_scale_tone(note.tpc) && !old.is_scale_tone(note.tpc))
+}
+
+/// Reports whether a piece may open on the chord in the key: as its tonic triad, or as its dominant.
+fn is_opening_chord(chord: Chord, key: Key) -> bool {
+    (chord.root == key.tonic || is_dominant_of(chord, key)) && is_diatonic_chord(chord, key)
+}
+
+/// Reports whether a chord heard in the key held shows that the music has gone on in the key before it: the area
+/// was entered from that key and nothing has yet borne it out (a chord the key before lacks, a cadence or a
+/// resolved six-four), and the chord is a diatonic chord of the key before but not of the key held. A common chord
+/// "does not signal the modulation but just smooths it out", and followed by the old key it was no modulation
+/// (Kostka, Payne and Almén 2023, p. 304, Example 18-5).
+pub fn returns_to_key_before(held: &KeyHeld, next: &Reading) -> bool {
+    let Some(before) = held.before else { return false };
+    let borne_out = held.own_chord_heard
+        || held.tonic_arrival.is_some_and(|l| l >= STRONG_BEAT)
+        || held.six_four.is_some();
+    next.function.key == held.key && !borne_out && goes_on_in(before, next)
+}
+
+/// Reports whether a chord read in its key is a diatonic chord of `before` but not of its own key.
+pub fn goes_on_in(before: Key, next: &Reading) -> bool {
+    is_diatonic_chord(next.chord, before) && !is_diatonic_chord(next.chord, next.function.key)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::model::Function;
+    use crate::engine::test_layers::slice_of;
+    use crate::pitch::tpc_from_name;
+
+    fn key(tonic: &str, mode: &str) -> Key {
+        Key::parse(tonic, mode).unwrap()
+    }
+
+    fn chord(root: &str, quality: Quality) -> Chord {
+        Chord::new(tpc_from_name(root).unwrap(), quality)
+    }
+
+    fn diatonic(chord: Chord, key: Key) -> Reading {
+        Reading { chord, function: Function::diatonic(key) }
+    }
+
+    /// The sign for a reading after a history holding C major whose last chord was `previous`, over the chord's
+    /// root, on a slice sounding `notes`.
+    fn sign_after_c(previous: Option<Reading>, next: Reading, notes: &[(&str, i32)]) -> Option<Sign> {
+        let slices = [slice_of(0.0, notes)];
+        sign_of(Some(key("C", "major")), previous, (&next, next.chord.root), (&slices, 0))
+    }
+
+    #[test]
+    fn a_secondary_leading_tone_chord_heard_as_vii_in_the_new_key_points_to_it() {
+        // F#° is vii° in G but only vii°/V in C (Kostka, Payne and Almén 2023, p. 304).
+        let reading = diatonic(chord("F#", Quality::Diminished), key("G", "major"));
+        let notes = [("F#", 54), ("A", 57), ("C", 60)];
+        assert_eq!(sign_after_c(None, reading, &notes), Some(Sign::PointOfModulation));
+    }
+
+    #[test]
+    fn a_common_chord_with_nothing_of_the_new_key_ahead_brings_no_key() {
+        let reading = diatonic(chord("A", Quality::Minor), key("G", "major"));
+        assert_eq!(sign_after_c(None, reading, &[("A", 57), ("C", 60), ("E", 64)]), None);
+    }
+
+    #[test]
+    fn a_common_chord_with_the_new_keys_accidental_ahead_brings_it() {
+        let reading = diatonic(chord("A", Quality::Minor), key("G", "major"));
+        let notes = [("A", 57), ("C", 60), ("E", 64), ("F#", 66)];
+        assert_eq!(sign_after_c(None, reading, &notes), Some(Sign::CommonChordBeforeAccidental));
+    }
+
+    #[test]
+    fn the_subdominant_after_the_tonic_brings_no_key() {
+        let previous = diatonic(chord("C", Quality::Major), key("C", "major"));
+        let reading = diatonic(chord("F", Quality::Major), key("F", "major"));
+        assert_eq!(sign_after_c(Some(previous), reading, &[("F", 53), ("A", 57), ("C", 60)]), None);
+    }
+
+    #[test]
+    fn a_tonic_after_its_applied_dominant_brings_its_key() {
+        let applied = Function {
+            key: key("C", "major"),
+            tonicized: Some(key("G", "major")),
+            category: Category::Applied,
+        };
+        let previous = Reading { chord: chord("D", Quality::DominantSeventh), function: applied };
+        let reading = diatonic(chord("G", Quality::Major), key("G", "major"));
+        let notes = [("G", 55), ("B", 59), ("D", 62)];
+        assert_eq!(sign_after_c(Some(previous), reading, &notes), Some(Sign::TonicAfterDominant));
+    }
+
+    #[test]
+    fn a_chord_named_with_an_accidental_that_does_not_sound_brings_no_key() {
+        let reading = diatonic(chord("F#", Quality::Diminished), key("G", "major"));
+        assert_eq!(sign_after_c(None, reading, &[("A", 57), ("C", 60)]), None);
+    }
+}

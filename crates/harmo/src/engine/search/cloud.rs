@@ -180,7 +180,12 @@ pub fn without_dormant(
 
 /// Prints how what a slice holds divides: distinct chord paths (chord hypotheses read), readings, and the
 /// histories of each reading with what tells them apart (see `evidence::trace_histories`).
-pub fn trace(pending: &Pending, moment: &Moment, held: &[PendingKeyHypothesis]) {
+pub fn trace(
+    pending: &Pending,
+    moment: &Moment,
+    held: &[PendingKeyHypothesis],
+    rules: &crate::engine::ruleset::RuleSet,
+) {
     let paths: std::collections::HashSet<u32> = held.iter().map(|h| h.reads.0).collect();
     let readings: std::collections::HashSet<_> = held.iter().map(|h| (h.reads.0, h.unit)).collect();
     eprintln!(
@@ -191,5 +196,10 @@ pub fn trace(pending: &Pending, moment: &Moment, held: &[PendingKeyHypothesis]) 
         readings.len()
     );
     let scored: Vec<(f32, PendingKeyHypothesis)> = held.iter().map(|h| (pending.score(h), *h)).collect();
-    crate::engine::search::evidence::trace_histories(pending, moment, &scored);
+    crate::engine::search::evidence::trace_histories(
+        pending,
+        moment,
+        &scored,
+        &crate::engine::search::onward::Readers::of(rules),
+    );
 }

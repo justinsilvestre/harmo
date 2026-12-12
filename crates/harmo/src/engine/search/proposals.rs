@@ -22,6 +22,9 @@ pub struct LayerScores {
 }
 
 impl LayerScores {
+    /// The scores of a reading that may not open after a history.
+    pub const BARRED: LayerScores = LayerScores { chord: f32::NEG_INFINITY, key: f32::NEG_INFINITY };
+
     pub fn total(self) -> f32 {
         self.chord + self.key
     }

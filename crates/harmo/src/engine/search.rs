@@ -112,9 +112,15 @@ pub struct Config {
     pub hold_by_evidence: bool,
     /// With `hold_by_evidence`, how the notes are tested for contradicting a chord (see `evidence::ContradictionTest`).
     pub contradiction_test: u8,
+    /// With `hold_by_evidence`, whether a new chord opens only where the notes point away from the chord held
+    /// before it (`chord::contradiction::points_to_new_chord`).
+    pub chord_entry: bool,
     /// With `hold_by_evidence`, the most hypotheses held after a slice, a guard on running time only:
     /// where more remain, the best-scoring are kept and the stop is reported. Zero sets no limit.
     pub safety_stop: usize,
+    /// With `hold_by_evidence`, opens a reading in another key than the one held only where a sign in the notes
+    /// points to that key (see `rules::key::sign`).
+    pub key_entry_sign: bool,
     /// With `hold_by_evidence`, holds hypotheses whose keys are unsettled as one group (see `cloud`).
     pub cloud_keys: bool,
     /// With `hold_by_evidence`, holds hypotheses whose chords the notes do not yet tell apart as one group
@@ -186,7 +192,9 @@ impl Default for Config {
             detail: DetailConfig { width: 64, chord_width: 32 },
             hold_by_evidence: false,
             contradiction_test: 1,
+            chord_entry: false,
             safety_stop: 20000,
+            key_entry_sign: false,
             cloud_keys: false,
             cloud_chords: false,
             cloud_keys_own: true,
@@ -260,7 +268,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let moment = Moment { slices, index, layers: &layers };
             let clouds = config.cloud_keys || config.cloud_chords;
             let unstopped = Config { safety_stop: 0, ..config.clone() };
-            let (mut kept, _) = evidence::hold_by_evidence(&pending, &moment, &unstopped);
+            let (mut kept, _) = evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules));
             if clouds {
                 cloud_marks = cloud::marks(&pending, &moment, &kept, config);
                 if !config.cloud_members_held {
@@ -279,7 +287,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
                 cloud::count(&pending, &kept, &cloud_marks, Some(held));
             }
             if std::env::var_os("HARMO_CLOUD_TRACE").is_some() {
-                cloud::trace(&pending, &moment, &kept);
+                cloud::trace(&pending, &moment, &kept, rules);
             }
             (kept, Vec::new(), Vec::new())
         } else {

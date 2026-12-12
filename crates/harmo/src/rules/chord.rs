@@ -4,6 +4,7 @@ pub mod augmented_sixth;
 pub mod bass;
 pub mod cadential;
 pub mod completeness;
+pub mod contradiction;
 pub mod fit;
 pub mod implied_harmony;
 pub mod nonchord_tone;

@@ -131,6 +131,11 @@ impl NoteLine {
         }
     }
 
+    /// Returns the note.
+    pub fn note(&self) -> SliceNote {
+        self.note
+    }
+
     /// Returns how the line approaches the note, at its onset.
     pub fn approach(&self) -> Motion {
         self.previous.map_or(Motion::Silence, |previous| motion(&previous, &self.note))

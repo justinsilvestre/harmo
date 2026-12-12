@@ -50,7 +50,7 @@ impl Search<'_> {
         exits.detail_start = exits.keys.len() - detail.len();
         if crate::engine::search::state_census::is_on() {
             crate::engine::search::state_census::take(moment, &exits, &proposals, self.rules);
-            crate::engine::search::state_census::take_held(moment, &held);
+            crate::engine::search::state_census::take_held(moment, &held, self.rules);
         }
         if self.config.merged_margin > 0.0 {
             let recent = Recent {
@@ -101,7 +101,9 @@ impl Search<'_> {
         let predecessors = |opening: &Opening| match self.config.hold_by_evidence {
             true => {
                 let chord = proposals.chords[opening.chord_index].chord;
-                exits.parents_by_state(opening, chord, moment, self.rules).into_iter()
+                exits
+                    .parents_by_state(opening, chord, moment, (self.rules, self.config.key_entry_sign))
+                    .into_iter()
             }
             false => exits.predecessors_merging(opening, moment, self.rules, self.config).into_iter(),
         };
