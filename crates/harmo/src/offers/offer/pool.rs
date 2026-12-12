@@ -8,7 +8,8 @@ use std::collections::BinaryHeap;
 
 /// The hypotheses from which readings are offered: a beam, best first,
 /// with the hypotheses held beside it at another level of detail merged in by score,
-/// and the hearings of the moment merged where a new segment began since, each at its standing.
+/// and the hearings of the moment merged where a new segment began since (or, in the search that holds a listener
+/// state, at any slice since), each at its standing.
 /// Gaps are measured from the beam's best hypothesis, so a reading held at another level of detail
 /// that scores above it does not push the beam's alternatives out of the margin.
 pub struct OfferPool {
@@ -17,8 +18,8 @@ pub struct OfferPool {
     /// The hypotheses, best first; ties keep the beam's first.
     pub hypotheses: Vec<KeyHypothesisId>,
     /// The standing of each merged hearing in `hypotheses`: the score of the hypothesis it was merged into,
-    /// less how much less well it led into the new segment, at each merge since the moment; with the
-    /// hypothesis that opened the new segment it was merged into.
+    /// less how far below that one it stood where merged, at each merge since the moment; with the hypothesis
+    /// it was merged into (the one that opened the new segment, where hearings are merged only there).
     merged: FastHashMap<KeyHypothesisId, (f32, KeyHypothesisId)>,
 }
 
@@ -49,7 +50,7 @@ impl OfferPool {
         self.merged.get(&hypothesis).map_or_else(|| heard.score(hypothesis), |&(standing, _)| standing)
     }
 
-    /// For a merged hearing of the pool, the hypothesis that opened the new segment it was merged into.
+    /// For a merged hearing of the pool, the hypothesis it was merged into.
     pub fn merged_at(&self, hypothesis: KeyHypothesisId) -> Option<KeyHypothesisId> {
         self.merged.get(&hypothesis).map(|&(_, opening)| opening)
     }
@@ -66,9 +67,10 @@ impl OfferPool {
         self.hypotheses.iter().copied().filter(is_close)
     }
 
-    /// Adds the hearings of the moment that were merged where a segment of a hypothesis in the pool began
-    /// after the moment, and those merged into them in turn, each at its standing, while that stays within
-    /// the margin at which the search recorded them.
+    /// Adds the hearings of the moment that were merged into a hypothesis on the path of one in the pool after the
+    /// moment (where a segment began, or at any slice in the search that holds a listener state),
+    /// and those merged into them in turn, each at its standing,
+    /// while that stays within the margin at which the search recorded them.
     fn add_merged(&mut self, heard: &Heard) {
         let merged = heard.merged();
         if merged.margin <= 0.0 {
@@ -84,24 +86,53 @@ impl OfferPool {
         }
         let mut visited: FastHashSet<KeyHypothesisId> = FastHashSet::default();
         while let Some(Standing { score, hypothesis }) = queue.pop() {
-            let mut last = hypothesis;
-            while let Some(opening) = merged.opening_of(last).filter(|&o| o != KeyHypothesisId::NONE) {
-                if heard.segment(opening).heard.start as usize <= heard.now() || !visited.insert(opening) {
-                    break;
-                }
-                for hearing in merged.into(opening) {
+            let points = if merged.at_every_slice {
+                merge_points_by_slice(heard, hypothesis)
+            } else {
+                merge_points_by_opening(heard, hypothesis)
+            };
+            for point in points.into_iter().take_while(|&point| visited.insert(point)) {
+                for hearing in merged.into(point) {
                     let standing = score - hearing.deficit;
                     let is_new = !self.merged.contains_key(&hearing.hypothesis);
                     if standing >= floor && is_new {
-                        self.merged.insert(hearing.hypothesis, (standing, opening));
+                        self.merged.insert(hearing.hypothesis, (standing, point));
                         self.hypotheses.push(hearing.hypothesis);
                         queue.push(Standing { score: standing, hypothesis: hearing.hypothesis });
                     }
                 }
-                last = heard.parent_of(opening);
             }
         }
     }
+}
+
+/// Returns the hypotheses on the path to `last`, latest first, that opened a segment after the moment: where the
+/// search records hearings merged only as a new segment opens.
+fn merge_points_by_opening(heard: &Heard, last: KeyHypothesisId) -> Vec<KeyHypothesisId> {
+    let merged = heard.merged();
+    let mut points = Vec::new();
+    let mut last = last;
+    while let Some(opening) = merged.opening_of(last).filter(|&o| o != KeyHypothesisId::NONE) {
+        if heard.segment(opening).heard.start as usize <= heard.now() {
+            break;
+        }
+        points.push(opening);
+        last = heard.parent_of(opening);
+    }
+    points
+}
+
+/// Returns the hypotheses on the path to `last`, latest first, stored after the moment's slice: where the search
+/// records pasts merged at every slice, as the search that holds a listener state does.
+fn merge_points_by_slice(heard: &Heard, last: KeyHypothesisId) -> Vec<KeyHypothesisId> {
+    let after = heard.first_stored_after(heard.now());
+    let mut points = Vec::new();
+    let mut last = last;
+    while last != KeyHypothesisId::NONE && last.0 >= after {
+        points.push(last);
+        last = heard.parent_of(last);
+    }
+    points
 }
 
 /// A hypothesis with its score, ordered by score.
