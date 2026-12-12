@@ -8,6 +8,7 @@ use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
 use crate::engine::moment::Moment;
 use crate::engine::parents::Level;
 use crate::engine::ruleset::RuleSet;
+use crate::engine::search::cloud::may_open;
 use crate::engine::search::exits::{Exits, Predecessor, best_of};
 use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::{LayerScores, Opening};
@@ -26,8 +27,13 @@ impl Exits {
         (rules, needs_sign): (&RuleSet, bool),
     ) -> Vec<(Predecessor, Vec<Merged>)> {
         let readers = Readers::of(rules);
+        let may_open = |p: usize| {
+            let exit = &self.keys[p];
+            let marks = moment.layers.cloud.get(exit.hypothesis.0 as usize).copied().unwrap_or(0);
+            may_open(marks, exit.segment.map(|s| s.function.key), opening.reading.function.key)
+        };
         let scored: Vec<Predecessor> = (0..self.keys.len())
-            .map(|p| match needs_sign && !self.has_sign(p, opening, moment) {
+            .map(|p| match !may_open(p) || (needs_sign && !self.has_sign(p, opening, moment)) {
                 true => Predecessor { exit: p, score: LayerScores::BARRED, level: Level::Beam },
                 false => self.lead_in(p, opening, moment, rules),
             })

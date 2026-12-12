@@ -15,6 +15,7 @@
 //! keeping the best history.
 
 pub mod candidate_cut;
+pub mod cloud;
 pub mod continuations;
 pub mod evidence;
 pub mod exits;
@@ -117,6 +118,16 @@ pub struct Config {
     /// With `hold_by_evidence`, opens a reading in another key than the one held only where a sign in the notes
     /// points to that key (see `rules::key::sign`).
     pub key_entry_sign: bool,
+    /// With `hold_by_evidence`, holds hypotheses whose keys are unsettled as one group (see `cloud`).
+    pub cloud_keys: bool,
+    /// With `hold_by_evidence`, holds hypotheses whose chords the notes do not yet tell apart as one group
+    /// (see `cloud`).
+    pub cloud_chords: bool,
+    /// With `cloud_keys`, whether the best member of a group in each of its keys opens new segments in its own key.
+    pub cloud_keys_own: bool,
+    /// With `cloud_keys` or `cloud_chords`, whether the members of a group that open nothing are held at all;
+    /// where not, a group is held as its best member alone.
+    pub cloud_members_held: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -180,6 +191,10 @@ impl Default for Config {
             contradiction_test: 1,
             safety_stop: 20000,
             key_entry_sign: false,
+            cloud_keys: false,
+            cloud_chords: false,
+            cloud_keys_own: true,
+            cloud_members_held: true,
         }
     }
 }
@@ -228,6 +243,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let (mut beam, mut detail): (Vec<KeyHypothesisId>, Vec<KeyHypothesisId>) = (Vec::new(), Vec::new());
     let (mut pruned, mut candidate_cuts) = (Vec::new(), Vec::new());
     let mut safety_stops = Vec::new();
+    let mut cloud_marks: Vec<u8> = Vec::new();
     let pitch_params = rules.memory.of(&PITCH);
     let bass_params = rules.memory.of(&BASS_HELD);
     for index in 0..slices.len() {
@@ -246,14 +262,36 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         };
         let (kept, dropped, kept_detail) = if config.hold_by_evidence {
             let moment = Moment { slices, index, layers: &layers };
-            let (kept, stop) = evidence::hold_by_evidence(&pending, &moment, (config, rules));
+            let clouds = config.cloud_keys || config.cloud_chords;
+            let unstopped = Config { safety_stop: 0, ..config.clone() };
+            let (mut kept, _) = evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules));
+            if clouds {
+                cloud_marks = cloud::marks(&pending, &moment, &kept, config);
+                if !config.cloud_members_held {
+                    (kept, cloud_marks) = cloud::without_dormant(kept, std::mem::take(&mut cloud_marks));
+                }
+            }
+            let held = kept.len();
+            let stop = (config.safety_stop > 0 && held > config.safety_stop)
+                .then_some(evidence::SafetyStop { slice: index, held });
+            if stop.is_some() {
+                kept.truncate(config.safety_stop);
+                cloud_marks.truncate(config.safety_stop);
+            }
             safety_stops.extend(stop);
+            if std::env::var_os("HARMO_CLOUD_COUNT").is_some() {
+                cloud::count(&pending, &kept, &cloud_marks, Some(held));
+            }
             (kept, Vec::new(), Vec::new())
         } else {
             let (kept, dropped) = prune(&pending, config, Some(&recent));
             (kept, dropped, prune_detail(&pending, config))
         };
         (beam, detail) = commit(&mut layers, &pending.chord, kept, kept_detail);
+        if !cloud_marks.is_empty() {
+            layers.cloud.resize(beam.first().map_or(layers.cloud.len(), |b| b.0 as usize), 0);
+            layers.cloud.append(&mut cloud_marks);
+        }
         if config.merged_margin > 0.0 {
             let Layers { key, chord, merged, .. } = &mut layers;
             merged.record((key, chord), &pending.merged, (&beam, &detail), config.merged_margin);

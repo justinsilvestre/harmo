@@ -24,6 +24,9 @@ pub struct Layers {
     pub key_memory: KeyMemories,
     /// The hearings merged at each new segment kept, when the search records them.
     pub merged: MergedHearings,
+    /// For each key hypothesis, its marks in the trial of unsettled readings (see `search::cloud`),
+    /// or nothing where the trial is off.
+    pub cloud: Vec<u8>,
 }
 
 /// Layers that hold nothing.
@@ -34,6 +37,7 @@ pub static NO_LAYERS: Layers = Layers {
     bass: Vec::new(),
     key_memory: KeyMemories::new(),
     merged: MergedHearings::new(),
+    cloud: Vec::new(),
 };
 
 /// The hypotheses of the layer whose unit is `U`, each reading an `R`,
@@ -154,6 +158,7 @@ impl Layers {
             bass: self.bass.iter().take(last + 1).cloned().collect(),
             key_memory: self.key_memory.of_first(key.len()),
             merged: self.merged.of_first(key.len()),
+            cloud: self.cloud.iter().take(key.len()).copied().collect(),
             key,
         }
     }
