@@ -21,6 +21,7 @@ use crate::engine::trace::difference::{RuleDifference, trace_difference};
 use crate::engine::trace::{Contribution, trace_findings, trace_segment};
 use crate::memory::bass::BassMemory;
 use crate::memory::key::KeyMemory;
+use crate::memory::key::play::KeysNow;
 use crate::readers::phrase::melody::MelodyNote;
 use crate::score::model::Measure;
 use crate::score::model::Offset;
@@ -185,6 +186,11 @@ impl<'a> Heard<'a> {
     /// The hypothesis that a hypothesis heard extends or opens after, or `KeyHypothesisId::NONE`.
     pub fn parent_of(&self, hypothesis: KeyHypothesisId) -> KeyHypothesisId {
         self.analysis.layers.key.get(self.stored(hypothesis)).parent
+    }
+
+    /// The keys in play at a hypothesis heard's slice, where the search that holds a listener state worked them out.
+    pub fn keys_in_play(&self, hypothesis: KeyHypothesisId) -> Option<KeysNow> {
+        self.analysis.layers.key_memory.keys_now(self.stored(hypothesis))
     }
 
     /// The first key hypothesis stored after slice `at`.

@@ -136,8 +136,8 @@ mod tests {
     }
 
     fn status(gap: Option<f32>) -> Option<KeyStatus> {
-        let rival = gap.map(|gap| KeyRival { hypothesis: KeyHypothesisId::new(1), gap });
-        Some(KeyStatus { leader: KeyHypothesisId::new(0), rival })
+        let rival = gap.map(|gap| KeyRival { hypothesis: KeyHypothesisId::new(1), gap, reading: None });
+        Some(KeyStatus { leader: KeyHypothesisId::new(0), rival, open_by_states: None })
     }
 
     /// Counts the settled changes of the keys held, each frame open when its name ends in `?`.

@@ -91,8 +91,8 @@ mod tests {
     }
 
     fn open() -> Option<KeyStatus> {
-        let rival = Some(KeyRival { hypothesis: KeyHypothesisId::new(1), gap: 0.5 });
-        Some(KeyStatus { leader: KeyHypothesisId::new(0), rival })
+        let rival = Some(KeyRival { hypothesis: KeyHypothesisId::new(1), gap: 0.5, reading: None });
+        Some(KeyStatus { leader: KeyHypothesisId::new(0), rival, open_by_states: None })
     }
 
     fn counts(first: Option<Label>, second: Option<Label>) -> AnalystKeyStatus {

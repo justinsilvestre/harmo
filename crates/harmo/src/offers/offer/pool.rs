@@ -94,13 +94,16 @@ impl OfferPool {
     /// Adds the hearings of the moment that were merged into a hypothesis on the path of one in the pool after the
     /// moment (where a segment began, or at any slice in the search that holds a listener state),
     /// and those merged into them in turn, each at its standing,
-    /// while that stays within the margin at which the search recorded them.
+    /// while that stays within the margin at which the search recorded them, outside the search that holds a
+    /// listener state.
     fn add_merged(&mut self, heard: &Heard) {
         let merged = heard.merged();
         if merged.margin <= 0.0 {
             return;
         }
-        let floor = self.best - merged.margin;
+        // In the search that holds a listener state, how far a past stands below the best decides nothing: it is
+        // kept whatever its standing, and the notes judge it (`leave_out_pasts_sharpened`).
+        let floor = if merged.at_every_slice { f32::NEG_INFINITY } else { self.best - merged.margin };
         let mut queue: BinaryHeap<Standing> = BinaryHeap::new();
         for &hypothesis in &self.hypotheses {
             let score = heard.score(hypothesis);

@@ -90,6 +90,20 @@ pub fn left_out_for(
     }
 }
 
+/// Reports whether a reading lacks a member without which its chord is not yet in play, whatever else is offered:
+/// a seventh chord whose segment has not heard its seventh, or one other than the dominant and diminished sevenths
+/// whose segment has not heard its root, since "neither root nor 7th can be omitted" (Kostka, Payne and Almén 2023,
+/// p. 224). The search that holds a listener state tests every reading so, the first as well, under either form of
+/// the filter.
+pub fn lacks_identifying_member(heard: &Heard, filter: OfferFilter, candidate: &Candidate) -> bool {
+    if filter == OfferFilter::Off || candidate.label.quality.triad().is_none() {
+        return false;
+    }
+    let unheard =
+        heard.segment_at(candidate.hypothesis, candidate.at).map_or(0, |s| unheard_members(&s.heard));
+    unheard & SEVENTH != 0 || (needs_root_and_seventh(candidate.label.quality) && unheard & ROOT != 0)
+}
+
 const ROOT: u8 = 0b0001;
 const SEVENTH: u8 = 0b1000;
 

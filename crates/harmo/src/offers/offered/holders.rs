@@ -11,6 +11,7 @@ use crate::offers::evidence::readings_by_evidence;
 use crate::offers::offer::OFFER_RULES;
 use crate::offers::offer::filter::{Candidate, is_left_out};
 use crate::offers::offer::pool::OfferPool;
+use crate::offers::offered::by_states::offered_by_states;
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
 
@@ -43,7 +44,8 @@ pub const FURTHER_BEFORE: &str = "offer.chord_at_the_time";
 /// The readings held are offered by their evidence in the music heard (`offers::evidence`), except where the notes
 /// near the moment state no chord, as in a single line or two voices: the notes then leave several chords open, and
 /// the readings within the offer margin are offered as the scores rank them. The same holds where no reading within
-/// the margin has evidence.
+/// the margin has evidence. In the search that holds a listener state, the readings are those the states and pasts
+/// give the moment, with no count or margin (`by_states`).
 pub fn offered_holders(
     heard: &Heard,
     pool: &OfferPool,
@@ -58,6 +60,9 @@ pub fn offered_sourced(
     pool: &OfferPool,
     config: &OfferConfig,
 ) -> Vec<(KeyHypothesisId, Label, &'static str)> {
+    if heard.merged().at_every_slice {
+        return offered_by_states(heard, pool, config);
+    }
     let mut offered: Vec<(KeyHypothesisId, Label)> = Vec::new();
     let mut sources: Vec<&'static str> = Vec::new();
     // Readings that the offer filter leaves out, which still take up a place in the list.

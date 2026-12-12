@@ -30,11 +30,17 @@ pub fn layer_offers_at(
 }
 
 /// Returns the keys, chords and numerals of the slice heard now offered one layer at a time
-/// from the latest beam heard.
+/// from the latest beam heard. In the search that holds a listener state, they are the keys, chords and numerals
+/// of the readings offered whole: a layer's shortfall is a score, and score decides nothing that is offered.
 pub fn layer_offers_heard(heard: &Heard, config: &OfferConfig) -> LayerOffers {
     let Some(pool) = OfferPool::heard(heard) else {
         return LayerOffers::default();
     };
+    if heard.merged().at_every_slice {
+        let mut offers = LayerOffers::default();
+        add_whole_readings(&mut offers, &offered_from(heard, &pool, config));
+        return offers;
+    }
     let mut offers = layer_offers_from(heard, &pool, config);
     add_figures(&mut offers, (heard, &pool), config);
     add_rootless(&mut offers, (heard, &pool), config);
@@ -86,6 +92,9 @@ pub fn layer_candidates(heard: &Heard, config: &OfferConfig) -> Option<(f32, Vec
 
 /// Returns the best score of `pool` and its hypotheses within the largest layer margin of the best.
 fn candidates_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> (f32, Vec<KeyHypothesisId>) {
+    if heard.merged().at_every_slice {
+        return (pool.best, pool.hypotheses.clone());
+    }
     let limits = config.layer_limits();
     let reach = limits.key_margin.max(limits.chord_margin).max(limits.numeral_margin);
     (pool.best, pool.within(heard, reach).collect())
@@ -103,7 +112,8 @@ type LayerStep<'a> = (&'static str, &'a dyn Fn(&mut LayerOffers));
 /// is a merged past, and whether the notes of the moment support the best holder's chord: for diagnosis.
 pub fn layer_chord_sources(heard: &Heard, config: &OfferConfig) -> Vec<LayerChordSource> {
     let Some(pool) = OfferPool::heard(heard) else { return vec![] };
-    let mut offers = layer_offers_from(heard, &pool, config);
+    let by_states = heard.merged().at_every_slice;
+    let mut offers = if by_states { LayerOffers::default() } else { layer_offers_from(heard, &pool, config) };
     let mut sources: Vec<&'static str> = vec!["margin"; offers.chords.len()];
     let steps: [LayerStep; 6] = [
         ("figure", &|o| add_figures(o, (heard, &pool), config)),
@@ -113,12 +123,14 @@ pub fn layer_chord_sources(heard: &Heard, config: &OfferConfig) -> Vec<LayerChor
         ("moment_bass", &|o| add_moment_bass(o, (heard, &pool), config)),
         ("sixth", &|o| add_sixth(o, (heard, &pool), config)),
     ];
-    for (name, step) in steps {
+    for (name, step) in steps.into_iter().filter(|_| !by_states) {
         step(&mut offers);
         sources.resize(offers.chords.len(), name);
     }
-    add_parallel_key(&mut offers, (heard, &pool));
-    add_tonicized_key(&mut offers, (heard, &pool));
+    if !by_states {
+        add_parallel_key(&mut offers, (heard, &pool));
+        add_tonicized_key(&mut offers, (heard, &pool));
+    }
     sources.resize(offers.chords.len(), "?");
     add_whole_readings(&mut offers, &offered_from(heard, &pool, config));
     sources.resize(offers.chords.len(), "whole");
