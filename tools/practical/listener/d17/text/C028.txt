@@ -1,0 +1,25 @@
+C028: quartets-beethoven-ludwig-van-op059-no2-4, measure 208, time 828 (quarter notes from the start)
+judging point: time 836 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V6
+chord to judge: V6/vi in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 828
+--- expert (main)
+m206      820.00   e: V43 [BMm7]
+m207      824.00   e: i [Em]
+m208      828.00   e: V6 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m206 820: F#3 F#4 A4 B4
+  m206 821: F#4 A4 B4 D#6
+  m206 822: F#4 A4 B4 D#6
+  m207 824: E3
+  m207 825: E4 G4 B4 E6
+  m207 826: E4 G4 B4 E6
+  m208 828: D#3   <== the moment
+  m208 829: D#4 F#4 B4 F#6
+  m208 830: D#4 F#4 B4 F#6
+  m209 832: E3 G6
+  m209 833: E4 B4 [G6]
+  m209 834: C3 A6
+  m209 835: C4 E4 E5 [A6]
+  m210 836: B3 F#4 D#5 B6   (last onset heard by the judging point)

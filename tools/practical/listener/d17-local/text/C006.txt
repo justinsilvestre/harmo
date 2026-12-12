@@ -1,0 +1,80 @@
+C006: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 68, time 135.5 (quarter notes from the start)
+judging point: time 143.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio7/ii | C: viio7/ii
+chord to judge: viio in D (D major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 135.5
+--- expert (main)
+m65       128.00   C: I [CM]
+m66       130.00   C: I6 [CM]
+m67       132.00   C: IV [FM]
+m68       134.00   C: I [CM]
+m68       135.00   C: viio7/ii [C#dd7]
+--- expert (B)
+m65       128.00   C: I [CM]
+m66       130.00   C: I6 [CM]
+m67       132.00   C: IV [FM]
+m68       134.00   C: I [CM]
+m68       135.00   C: viio7/ii [C#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m64 127.5: A#3 [G4 D5]
+  m64 127.75: B3 [G4 D5]
+  m65 128: C3 E4 G4 C5
+  m65 128.25: C4 [E4 G4 C5]
+  m65 128.5: B3 [E4 G4 C5]
+  m65 128.75: C4 [E4 G4 C5]
+  m65 129: D4 C5
+  m65 129.25: C4 [C5]
+  m65 129.5: B3 [C5]
+  m65 129.75: C4 B4
+  m65 129.875: C5 [C4]
+  m66 130: E3 G5
+  m66 130.25: C4 [G5]
+  m66 130.5: B3 [G5]
+  m66 130.75: C4 [G5]
+  m66 131: D4 C5 G5
+  m66 131.25: C4 [C5 G5]
+  m66 131.5: B3 [C5 G5]
+  m66 131.75: C4 [C5 G5]
+  m67 132: F3 A5 [C5 G5]
+  m67 132.25: C4 [C5 G5 A5]
+  m67 132.5: B3 [C5 G5 A5]
+  m67 132.75: C4 [C5 G5 A5]
+  m67 133: D4 C5 F5 A5
+  m67 133.25: C4 [C5 F5 A5]
+  m67 133.5: B3 [C5 F5 A5]
+  m67 133.75: C4 [C5 F5 A5]
+  m68 134: C3 G5 [C5 F5]
+  m68 134.25: C4 [C5 F5 G5]
+  m68 134.5: B3 [C5 F5 G5]
+  m68 134.75: C4 [C5 F5 G5]
+  m68 135: C#3 Bb4 E5 G5
+  m68 135.25: C#4 [Bb4 E5 G5]
+  m68 135.5: B#3 [Bb4 E5 G5]   <== the moment
+  m68 135.75: C#4 [Bb4 E5 G5]
+  m69 136: D3 A4 F#5 [E5]
+  m69 136.25: D4 [A4 E5 F#5]
+  m69 136.5: C#4 [A4 E5 F#5]
+  m69 136.75: D4 [A4 E5 F#5]
+  m69 137: B2 Ab4 D5 F5
+  m69 137.25: B3 [Ab4 D5 F5]
+  m69 137.5: A#3 [Ab4 D5 F5]
+  m69 137.75: B3 [Ab4 D5 F5]
+  m70 138: C3 G4 E5 [D5]
+  m70 138.25: C4 [G4 D5 E5]
+  m70 138.5: B3 [G4 D5 E5]
+  m70 138.75: C4 [G4 D5 E5]
+  m70 139: A2 A4 C5 E5
+  m70 139.25: A3 [A4 C5 E5]
+  m70 139.5: G#3 [A4 C5 E5]
+  m70 139.75: A3 [A4 C5 E5]
+  m71 140: F2 A4 C5 D5
+  m71 140.25: F3 [A4 C5 D5]
+  m71 140.5: E3 [A4 C5 D5]
+  m71 140.75: F3 [A4 C5 D5]
+  m71 141: G2 G4 B4 D5
+  m71 141.25: G3 [G4 B4 D5]
+  m71 141.5: F#3 [G4 B4 D5]
+  m71 141.75: G3 F4 [B4 D5]
+  m72 142: C2 E4 G4 C5
+  m72 143: C3   (last onset heard by the judging point)

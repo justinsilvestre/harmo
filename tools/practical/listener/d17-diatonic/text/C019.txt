@@ -1,0 +1,39 @@
+C019: quartets-beethoven-ludwig-van-op059-no2-4, measure 169, time 672 (quarter notes from the start)
+judging point: time 680 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V6
+chord to judge: V43/VII in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 672
+--- expert (main)
+m167      664.00   c: V6 [GM]
+m167      666.00   c: V2 [GMm7]
+m168      668.00   c: i6 [Cm]
+m168      670.00   Bb: iio [Cd]
+m169      672.00   Bb: V6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m167 664: B2 D3 G4
+  m167 665: B5 [B2 D3]
+  m167 665.5: C6 [B2 D3]
+  m167 666: F3 G3 D6
+  m167 666.5: B5 [F3 G3]
+  m167 667: C6 [F3 G3]
+  m167 667.5: D6 [F3 G3]
+  m168 668: Eb3 C6 [G3]
+  m168 669: Eb4 [Eb3 G3]
+  m168 669.5: F4 [Eb3 G3]
+  m168 670: C3 Eb3 Gb4
+  m168 670.5: Eb4 [C3 Eb3]
+  m168 671: F4 [C3 Eb3]
+  m168 671.5: Gb4 [C3 Eb3]
+  m169 672: A2 C3 F4   <== the moment
+  m169 673: A5 [A2 C3]
+  m169 673.5: Bb5 [A2 C3]
+  m169 674: F2 F3 Eb5 C6
+  m169 674.5: A5 [F2 F3 Eb5]
+  m169 675: Bb5 [F2 F3 Eb5]
+  m169 675.5: C6 [F2 F3 Eb5]
+  m170 676: Bb2 D5 Bb5 [F3]
+  m170 677: D4 [Bb2 F3 Bb5]
+  m170 679: Bb5 [Bb2 F3 D4]
+  m170 679.5: C6 [Bb2 F3 D4]
+  m171 680: D6 [Bb2 F3 D4]   (last onset heard by the judging point)

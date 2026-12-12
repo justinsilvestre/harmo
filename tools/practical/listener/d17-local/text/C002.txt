@@ -1,0 +1,68 @@
+C002: piano-sonatas-beethoven-ludwig-van-op110-1, measure 23, time 67 (quarter notes from the start)
+judging point: time 75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: ii
+chord to judge: viio in Ab (A-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 67
+--- expert (main)
+m20        59.00   Eb: ii [Fm]
+m21        60.00   Eb: I6 [EbM]
+m21        61.00   Eb: ii [Fm]
+m21        62.00   Eb: I6 [EbM]
+m22        63.00   Eb: IV [AbM]
+m22        64.00   Eb: I6 [EbM]
+m22        65.00   Eb: ii [Fm]
+m23        66.00   Eb: I6 [EbM]
+m23        67.00   Eb: ii [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m20 59: Ab6 [G4]
+  m20 59.25: F5 [Ab6]
+  m20 59.5: F4 [Ab6]
+  m20 59.75: A6 [F4]
+  m21 60: Bb6 [F4]
+  m21 60.25: G5 [Bb6]
+  m21 60.5: G4 [Bb6]
+  m21 60.75: Bb5 [G4]
+  m21 61: Ab6 [G4]
+  m21 61.25: F5 [Ab6]
+  m21 61.5: F4 [Ab6]
+  m21 61.75: Ab5 [F4]
+  m21 62: Eb5 G6
+  m21 62.25: Eb4 G5
+  m21 62.5: F4 Ab5
+  m21 62.75: G4 Bb5
+  m22 63: D6
+  m22 63.25: Bb4 C6
+  m22 63.5: Ab4 [C6]
+  m22 63.75: Ab3 C5
+  m22 64: C6
+  m22 64.25: Ab4 Bb5
+  m22 64.5: G4 [Bb5]
+  m22 64.75: G3 Bb4
+  m22 65: Bb5
+  m22 65.25: G4 Ab5
+  m22 65.5: F4 [Ab5]
+  m22 65.75: F#4 A5
+  m23 66: C6
+  m23 66.25: Ab4 Bb5
+  m23 66.5: G4 [Bb5]
+  m23 66.75: G3 Bb4
+  m23 67: Bb5   <== the moment
+  m23 67.25: G4 Ab5
+  m23 67.5: F4 [Ab5]
+  m23 67.75: F3 Ab4
+  m23 68: G3 Eb4 Bb4 G5
+  m23 68.25: Ab3 D4 F5 [Bb4]
+  m23 68.5: G3 Eb4 Bb4 G5
+  m23 68.75: Ab3 D4 F5 [Bb4]
+  m24 69: G3 Eb4 Bb4 G5
+  m24 70: Ab3 D4 Bb4 F5
+  m24 71: G3 Eb4 Bb4 Bb5
+  m24 71.25: F3 C4 Eb5 A5
+  m24 71.5: G3 Eb4 Bb4 Bb5
+  m24 71.75: F3 C4 Eb5 A5
+  m25 72: G3 Bb3 Eb4 Bb4 Eb5 Bb5
+  m25 73: F3 C6
+  m25 74: Eb3 [C6]
+  m25 74.5: C6 [Eb3]
+  m26 75: D3   (last onset heard by the judging point)
