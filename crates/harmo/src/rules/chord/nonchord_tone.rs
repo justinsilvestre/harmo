@@ -106,6 +106,8 @@ pub struct NoteLine {
     following: Vec<SliceNote>,
     /// Where the first of `following` is struck: its slice and its place among the slice's notes.
     pub next_at: Option<(usize, usize)>,
+    /// Where the second of `following` is struck.
+    pub after_next_at: Option<(usize, usize)>,
     /// What ends `following`: silence, or the look-ahead.
     end: Motion,
 }
@@ -132,6 +134,7 @@ impl NoteLine {
             before_previous: before_previous.map(|(_, p)| p),
             following,
             next_at: positions.first().copied(),
+            after_next_at: positions.get(1).copied(),
             end,
         }
     }
@@ -188,6 +191,17 @@ impl NoteLine {
             (Leap(_), Step(_)) => Some(NonchordKind::Appoggiatura),
             _ => None,
         }
+    }
+
+    /// Returns whether the line, after leaving the note, comes back on the note after to a note a step from it,
+    /// as a line leaping between the two voices of a compound melody does.
+    pub fn comes_back_by_step(&self) -> bool {
+        self.following.get(1).is_some_and(|later| matches!(motion(&self.note, later), Motion::Step(_)))
+    }
+
+    /// Returns whether the line goes on past the look-ahead after the notes followed.
+    pub fn goes_on_beyond(&self) -> bool {
+        self.end == Motion::Beyond
     }
 
     /// Returns whether a later note of the line within the look-ahead, after other tones, lies a step below.

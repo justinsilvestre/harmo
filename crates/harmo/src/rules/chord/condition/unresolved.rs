@@ -22,7 +22,7 @@ use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine, pedal_onset};
+use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine, motion, pedal_onset};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
 use crate::score::slicing::{Slice, SliceNote};
@@ -144,9 +144,18 @@ fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) 
     }
     let next = context.slices[slice].notes[index];
     let is_member = context.chord.member_index_enharmonic(next.tpc).is_some();
-    match is_member || is_embellishing(context.slices, slice, &next) {
-        true => Verdict::Explained,
-        false => Verdict::NoKind,
+    if !matches!(motion(&line.note(), &next), Motion::Leap(_)) {
+        return match is_member || is_embellishing(context.slices, slice, &next) {
+            true => Verdict::Explained,
+            false => Verdict::NoKind,
+        };
+    }
+    match (is_member, line.after_next_at) {
+        (true, _) => Verdict::Explained,
+        (false, Some((later, _))) if later > context.index => Verdict::NotYetShown,
+        (false, Some(_)) if line.comes_back_by_step() => Verdict::Explained,
+        (false, None) if line.goes_on_beyond() => Verdict::NotYetShown,
+        _ => Verdict::NoKind,
     }
 }
 
