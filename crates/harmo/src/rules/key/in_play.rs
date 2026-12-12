@@ -44,7 +44,22 @@ pub struct Lead {
     pub cadential: bool,
     /// Whether it is a major triad, which may also be heard as a tonic.
     pub triad: bool,
-    pub quality: Quality,
+    /// The dominant's quality, while it is the chord heard last; the dominant awaited keeps only `diatonic`.
+    pub quality: Option<Quality>,
+    /// Whether the dominant awaited is diatonic in the key established as its goal may begin.
+    pub diatonic: bool,
+}
+
+impl Lead {
+    /// Returns the dominant as a chord begins that may be its goal, with the keys in play `play`, keeping what the
+    /// events of the new chord read: the goal, the root, whether it is cadential, whether it is diatonic in the key
+    /// established, and whether it is a major triad while the opening reading is unsettled. Its quality and
+    /// inversion are read by no event once the chord is heard (principle 5, decision 2).
+    pub fn awaited(self, established: Key, opening: bool) -> Lead {
+        let diatonic =
+            self.quality.is_some_and(|quality| is_diatonic(Chord { root: self.root, quality }, established));
+        Lead { quality: None, diatonic, triad: self.triad && opening, ..self }
+    }
 }
 
 /// A chord heard from a slice, over a bass.
@@ -72,7 +87,14 @@ pub fn lead_of(chord: Chord, bass: Tpc, members: u8) -> Option<Lead> {
     };
     let fifth = matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
     let (cadential, triad) = (fifth && bass == chord.root, chord.quality == Quality::Major);
-    shown.then_some(Lead { goal, root: chord.root, cadential, triad, quality: chord.quality })
+    shown.then_some(Lead {
+        goal,
+        root: chord.root,
+        cadential,
+        triad,
+        quality: Some(chord.quality),
+        diatonic: false,
+    })
 }
 
 /// The sign by which a key comes into play.
@@ -142,8 +164,7 @@ fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
 fn tonic_after_dominant(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
     let (key, lead) = (tonic_triad_key(heard)?, lead?);
     let off_tonic = lead.root != held.tonic && local.is_none_or(|local| lead.root != local.tonic);
-    let dominant = Chord { root: lead.root, quality: lead.quality };
-    let diatonic = is_diatonic(dominant, held) && !is_on(Alternative::DiatonicDominantSign);
+    let diatonic = lead.diatonic && !is_on(Alternative::DiatonicDominantSign);
     let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
     (lead.goal == key.tonic && off_tonic && (relative || !diatonic)).then_some(key)
 }

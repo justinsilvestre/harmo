@@ -135,6 +135,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::DiatonicDominantSign, v != 0.0),
     },
     Setting {
+        name: "listener_alt_name_in_key_ended",
+        get: |c| alternative_switch(c, Alternative::NameInKeyEnded),
+        set: |c, v| set_alternative(c, Alternative::NameInKeyEnded, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_awaited_whole",
+        get: |c| alternative_switch(c, Alternative::AwaitedWhole),
+        set: |c, v| set_alternative(c, Alternative::AwaitedWhole, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

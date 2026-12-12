@@ -53,6 +53,8 @@ fn print(moment: &Moment, held: &[Held], entries: &[Entry]) {
         hash(&(s.chord, s.members_heard, s.bass, s.basses, s.held_bass, s.listening, s.expectations))
     };
     let is_applied = |i: usize| matches!(entries[i], Some((_, Some("Applied"))));
+    let is_tonicizing =
+        |i: usize| matches!(entries[i], Some((_, Some("Applied" | "DomTonicForeign" | "DomTonicDiatonic"))));
     let opening = states.iter().filter(|s| s.play.opening).count();
     let opening_keys =
         states.iter().filter(|s| s.play.opening).map(|s| s.play.established).collect::<HashSet<_>>();
@@ -114,7 +116,9 @@ fn print(moment: &Moment, held: &[Held], entries: &[Entry]) {
     eprintln!(
         "keys slice={} held={} cores={} opening={} opening_keys={} established={} locals={} named={} \
          cad_open={} by_sign={} merged_opening={} merged_applied={} merged_both={} \
-         without_keys={} without_function={} without_function_keys={}",
+         without_keys={} without_function={} without_function_keys={} \
+         without_awaited={} awaited_goal={} by_tonic={} established_modes={} awaited_kinds={} \
+         local_set={} local_set_answers={} tonicized_set={} tonicized_set_answers={}",
         moment.index,
         states.len(),
         distinct(&|_, s| core(s)),
@@ -131,6 +135,20 @@ fn print(moment: &Moment, held: &[Held], entries: &[Entry]) {
         distinct(&|_, s| hash(&(core(s), s.function, s.awaited))),
         distinct(&|_, s| hash(&(core(s), s.play, s.awaited))),
         distinct(&|_, s| hash(&(core(s), s.function.category))),
+        distinct(&|_, s| hash(&ListenerState { awaited: None, ..*s })),
+        distinct(&|_, s| {
+            hash(&(ListenerState { awaited: None, ..*s }, s.awaited.map(|lead| (lead.goal, lead.cadential))))
+        }),
+        distinct(&|_, s| hash(&(by_tonic(s), s.function, s.awaited))),
+        states.iter().filter(|s| !s.play.opening).map(|s| s.play.established).collect::<HashSet<_>>().len(),
+        states.iter().filter_map(|s| s.awaited).collect::<HashSet<_>>().len(),
+        distinct(&|_, s| hash(&local_set(s))),
+        distinct(&|_, s| hash(&(local_set(s).0, local_set(s).1.play, local_set(s).1.awaited))),
+        distinct(&|i, s| hash(&tonicized_set(s, is_tonicizing(i)))),
+        distinct(&|i, s| {
+            let (core, state) = tonicized_set(s, is_tonicizing(i));
+            hash(&(core, state.play, state.awaited))
+        }),
     );
 }
 
@@ -235,5 +253,34 @@ fn label(
                 (false, false) => "DomTonicForeign",
             }
         }
+    }
+}
+
+/// Returns the state with its keys compared by tonic alone, the mode of each left out.
+fn by_tonic(state: &ListenerState) -> u64 {
+    let play = state.play;
+    let tonics = (play.established.tonic, play.in_play.map(|key| key.tonic), play.opening, play.cadence_open);
+    let core = (state.chord, state.members_heard, state.bass, state.basses, state.held_bass, state.listening);
+    hash(&(core, state.expectations, tonics, play.lead, play.tonicized))
+}
+
+/// Returns the state with its local tonics held as a set shared by the histories that otherwise hold the same
+/// state: the local tonic and how far it has gone past its applied chord left out, the home key and an open cadence
+/// kept. With it, the chord part of the state alone, for the count with the open answers held as a set too.
+fn local_set(state: &ListenerState) -> (u64, ListenerState) {
+    let mut state = *state;
+    state.play.in_play = None;
+    state.play.tonicized = crate::memory::key::play::Tonicized::No;
+    let core = (state.chord, state.members_heard, state.bass, state.basses, state.held_bass, state.listening);
+    (hash(&(core, state.expectations)), state)
+}
+
+/// Returns `local_set` where the local tonic came in by tonicizing a chord (an applied chord, or a tonic after its
+/// dominant other than a minor key's relative major), and the state with its local tonic kept otherwise.
+fn tonicized_set(state: &ListenerState, tonicizing: bool) -> (u64, ListenerState) {
+    let (core, merged) = local_set(state);
+    match tonicizing {
+        true => (core, merged),
+        false => (core, *state),
     }
 }

@@ -9,13 +9,19 @@
 //! names it (Kostka, Payne and Almén 2023, p. 371), as the elimination model of the key undoes a step that would
 //! eliminate every key (Temperley 2001, p. 169).
 //!
+//! The chord at which the music goes on in the key held, ending the local tonic's span, is named in the key held,
+//! not in the local tonic it ends.
+//!
 //! A common chord may be named in the new key before its sign, where the sign is heard within the look-ahead
 //! (decision 6): the common chord "itself does not signal the modulation but just smooths it out" (p. 304).
 
 use super::opening::Stated;
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::Pending;
+use crate::memory::key::play::KeyPlay;
 use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use crate::score::slicing::Slice;
+use crate::theory::key::Key;
 
 /// Drops the hypotheses whose chord, opening on slice `index`, is named in a key that is in play neither before it
 /// nor after it, and returns how many were dropped, unless that would drop every hypothesis. A chord is judged where it opens: the keys in play before an
@@ -43,11 +49,22 @@ fn is_in_play(
 ) -> bool {
     let (key, after) = (state.function.key, state.play);
     let start = pending.segment(hypothesis).heard.start as usize;
-    if start != index || before.opening || after.opening || before.holds(key) || after.holds(key) {
+    let held_before =
+        before.holds(key) && !(ends_span(before, after, key) && !is_on(Alternative::NameInKeyEnded));
+    if start != index || before.opening || after.opening || held_before || after.holds(key) {
         return true;
     }
     let held = after.established;
     is_diatonic_chord(state.chord, key)
         && is_diatonic_chord(state.chord, held)
         && has_accidental_ahead(held, key, slices, start)
+}
+
+/// Reports whether the chord ends the span of the local tonic `key` with the music going on in the key held: the
+/// key in play before it is no longer in play after it, and no other key has replaced it. Such a chord is a chord of
+/// the key held, not of the local tonic ("a chord K has and X lacks", docs/design/listener-state.md), so it is not
+/// named in the local key.
+fn ends_span(before: &KeyPlay, after: KeyPlay, key: Key) -> bool {
+    let was_local = before.in_play.is_some_and(|local| local.tonic == key.tonic);
+    was_local && after.in_play.is_none() && after.established.tonic == before.established.tonic
 }

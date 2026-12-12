@@ -75,7 +75,13 @@ impl KeysNow {
     /// The keys in play as a chord opens after a chord heard with `play`: the dominant awaited is what that chord
     /// leads to, where the new chord may be its goal.
     pub fn opening(play: KeyPlay, chord: Chord) -> KeysNow {
-        KeysNow { play, awaited: play.lead.filter(|lead| may_be_goal(lead, chord)) }
+        let awaited = play.lead.filter(|lead| may_be_goal(lead, chord));
+        let keep_all = is_on(Alternative::AwaitedWhole);
+        let awaited = awaited.map(|lead| match keep_all {
+            true => Lead { diatonic: lead.awaited(play.established, play.opening).diatonic, ..lead },
+            false => lead.awaited(play.established, play.opening),
+        });
+        KeysNow { play, awaited }
     }
 
     /// Returns the keys in play once `segment` is heard as far as it has reached, after these at the slice before,

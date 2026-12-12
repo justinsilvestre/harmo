@@ -49,6 +49,11 @@ pub enum Alternative {
     /// Decision 17: a key's tonic after its dominant brings the key into play wherever the dominant's root is the
     /// tonic of neither key in play, the dominant diatonic in the key held or not.
     DiatonicDominantSign = 8192,
+    /// The chord that ends a local tonic's span, the music going on in the key held, may still be named in the
+    /// local tonic, as a key in play before it.
+    NameInKeyEnded = 16384,
+    /// The dominant awaited keeps its quality and whether it is a major triad, as the chord before was heard.
+    AwaitedWhole = 32768,
 }
 
 static ON: AtomicU16 = AtomicU16::new(0);
