@@ -1,0 +1,56 @@
+Judging a reading that leaves the chord open, for a moment heard in retrospect: instructions for a judge
+
+You are judging a reading of the harmony as an experienced musician and theory teacher would. Each place
+is one moment in a piece of music. A reading is proposed for that moment, beside the labels that one or
+two expert analysts wrote there. The reading does not name one chord. It names a key, says what the notes
+have shown of the chord (for instance "so far D and A have sounded over D in the bass: a chord on D"),
+and lists the chords it leaves open, each with its Roman numeral in the key. It is meant for a learner,
+as "a chord on D, its third not yet heard: D major or D minor".
+
+Decide, from the notes, whether a competent listener or theory teacher could accept this reading as an
+account of the harmony at the moment, once they have heard the music up to the judging point, 8 quarter
+notes after the moment. The music between the moment and the judging point counts as evidence. Nothing
+after the judging point does: you are not shown it, and you should not guess at it.
+
+What you are given for each place NAME:
+
+- PLACES.json: the piece, the measure, the time of the moment in quarter notes from the start of the
+  piece, the judging point, the experts' labels at the moment (two labels where the piece has two
+  experts) and the reading to judge ("reading"), with its key, what it says the notes have shown, and
+  the chords it leaves open, each named by its root, quality, position and notes. "M" is a major triad,
+  "m" minor, "d" diminished, "Mm7" a dominant seventh, and so on; lower-case key names are minor,
+  upper-case major.
+- text/NAME.txt: the same place as text. It lists each expert's Roman-numeral labels over the bars
+  before the moment, up to the moment, and at every onset the notes struck there and, in brackets, the
+  notes still sounding from before (each lowest first, with octaves). Read the notes here: they are
+  exact. The onset of the moment is marked "<== the moment". The notes run on to the judging point and
+  stop there. The experts' labels after the moment are not shown; read that music from the notes.
+
+Answer these questions for each place.
+
+1. "verdict": could a competent listener or theory teacher accept the reading, as written, as an
+   account of the harmony at the moment?
+   - "plausible": yes, at least reasonably, even if you or the experts would put it otherwise.
+   - "doubtful": it can be argued, but strains.
+   - "wrong": a competent musician would reject it.
+   Judge the reading as a whole, as it is written: what it says the notes have shown, and the chords it
+   leaves open. Do not defer to the experts. Decide the line between "plausible", "doubtful" and "wrong"
+   from the notes.
+
+2. "options": the numerals of the chords listed that you would each, on their own, call a plausible
+   hearing of the harmony at the moment, with its bass and with or without its seventh as named. An
+   empty list if none.
+
+3. "key_verdict": the key of the reading, "plausible", "doubtful" or "wrong", judged as in
+   judging_keys.txt.
+
+Write your answers as a JSON list, one object per place, in the order given:
+
+  {"name": "U001", "verdict": "plausible" | "doubtful" | "wrong",
+   "options": ["V7/V", ...],
+   "key_verdict": "plausible" | "doubtful" | "wrong",
+   "confidence": "high" | "medium" | "low",
+   "reason": "one or two sentences naming the notes that decided it"}
+
+Judge every place you are given. Work through them one at a time: read the text file first, then
+decide.

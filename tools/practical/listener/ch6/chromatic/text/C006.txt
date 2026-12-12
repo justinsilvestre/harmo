@@ -1,0 +1,70 @@
+C006: piano-sonatas-beethoven-ludwig-van-op110-1, measure 33, time 96 (quarter notes from the start)
+judging point: time 104 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: IV
+chord to judge: V7 in Db (D-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 96
+--- expert (main)
+m31        90.00   Eb: ii65 [Fmm7]
+m31        92.00   Eb: V [BbM]
+m32        93.00   Eb: V64/V [FM]
+m32        94.00   Eb: viiø7 [Ddm7]
+m32        95.00   Eb: I [EbM]
+m33        96.00   Eb: IV [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m30 88: D3 Eb3 G3
+  m30 88.25: C3 Eb3 G3
+  m30 88.5: C3 Eb3 G3
+  m30 88.75: Bb2 Eb3 G3 Eb6
+  m30 89: Bb2 Eb3 G3 F6
+  m30 89.25: Ab2 Eb3 G3 G6
+  m30 89.5: G2 Eb3 G3 Ab6
+  m30 89.75: G2 Eb3 G3 Bb6
+  m31 90: Ab2 Eb3 F3 C7
+  m31 91.75: A2 Eb3 F3 F4
+  m31 92: Bb2 D3 F3 F4 Bb4
+  m31 92.75: Bb2 D3 F4 Bb4
+  m32 93: C3 Eb3 F4 A4
+  m32 94: D3 Cb4 F4 Ab4
+  m32 95: Eb3 Bb3 G4
+  m32 95.25: Eb4 G4 Eb6
+  m32 95.5: F4 Ab4 D6
+  m32 95.75: G4 Bb4 Db6
+  m33 96: Ab4 C5 C6   <== the moment
+  m33 96.125: Bb5 [Ab4 C5]
+  m33 96.25: Ab5 [Ab4 C5]
+  m33 96.375: G5 [Ab4 C5]
+  m33 96.5: Gb5
+  m33 96.625: F5
+  m33 96.75: E5
+  m33 96.875: Eb5
+  m33 97: D5
+  m33 97.125: Db5
+  m33 97.25: C5
+  m33 97.375: Cb5
+  m33 97.5: Bb4
+  m33 97.625: Ab4
+  m33 97.75: A2 Eb3 F3 G4
+  m33 97.875: F4 [A2 Eb3 F3]
+  m33 98: Bb2 F3 D4 Bb4
+  m33 98.75: Bb2 Ab3 D4 Bb4
+  m34 99: Eb3 G3 Eb4 Bb4
+  m34 99.5: Ab3 C5 [Eb3 Eb4]
+  m34 99.75: G3 Bb4 [Eb3 Eb4]
+  m34 100: F3 Ab4 [Eb3 Eb4]
+  m34 100.25: Eb3 G4 [Eb4]
+  m34 100.5: D3 F4 [Eb4]
+  m34 100.75: Eb3 G4 [Eb4]
+  m34 101: Bb2 F3 Ab4 [Eb4]
+  m34 101.25: C4 [Bb2 F3 Ab4]
+  m34 101.5: Eb4 [Bb2 F3 Ab4]
+  m34 101.75: D4 [Bb2 F3 Ab4]
+  m35 102: Eb2 Eb3 Eb4 G4
+  m35 102.25: G2 Bb3 [Eb2]
+  m35 102.5: Ab2 C4 [Eb2]
+  m35 102.75: G2 Bb3 [Eb2]
+  m35 103: F2 Ab3 [Eb2]
+  m35 103.25: Eb2 G3
+  m35 103.5: D2 F3
+  m35 103.75: Eb2 G3
+  m35 104: Bb1 F2 Ab3 Eb4   (last onset heard by the judging point)

@@ -1,0 +1,41 @@
+C014: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 140, time 558 (quarter notes from the start)
+judging point: time 566 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: IV64
+chord to judge: bVI in G# (G-sharp major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 558
+--- expert (main)
+m138      550.00   E: IV64 [AM]
+m138      551.00   E: V7 [BMm7]
+m139      552.00   E: I [EM]
+m139      554.00   E: iv64 [Am]
+m139      555.00   E: V7 [BMm7]
+m140      556.00   E: I [EM]
+m140      558.00   E: IV64 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m138 550: A4 C#5 [E4]
+  m138 551: D#4 [A4 C#5]
+  m138 551.5: B1 [D#4 A4 C#5]
+  m138 551.667: C#2 [D#4 A4 C#5]
+  m138 551.833: D#2 [D#4 A4 C#5]
+  m139 552: E2 E4 [A4 C#5]
+  m139 553: G#4 B4 [E4]
+  m139 554: A4 C5 [E4]
+  m139 555: D#4 [A4 C5]
+  m139 555.5: B2 [D#4 A4 C5]
+  m139 555.667: C#3 [D#4 A4 C5]
+  m139 555.833: D#3 [D#4 A4 C5]
+  m140 556: E3 E4 [A4 C5]
+  m140 557: G#4 B4 [E4]
+  m140 558: A4 C#5 [E4]   <== the moment
+  m140 559: D#4 [A4 C#5]
+  m140 559.5: B1 [D#4 A4 C#5]
+  m140 559.667: C#2 [D#4 A4 C#5]
+  m140 559.833: D#2 [D#4 A4 C#5]
+  m141 560: E2 E4 [A4 C#5]
+  m141 561: E3 B3 G#4 B4
+  m141 562: F#3 B3 A4 D#5
+  m141 563: G#3 B3 B4 E5
+  m142 564: A3 C#4 F#4 A4 C#5 G#5
+  m142 565.5: F#5 [A3 C#4 F#4 A4 C#5]
+  m142 566: B3 G#4 B4 E5   (last onset heard by the judging point)

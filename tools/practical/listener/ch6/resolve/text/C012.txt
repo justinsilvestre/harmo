@@ -1,0 +1,46 @@
+C012: piano-sonatas-mozart-wolfgang-amadeus-k279-3, measure 137, time 272.5 (quarter notes from the start)
+judging point: time 280.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: vi | C: viio/V
+chord to judge: viio in G (G major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k279-3 around 272.5
+--- expert (main)
+m133      264.50   C: V [GM]
+m133      266.00   C: i64 [Cm]
+m134      266.50   C: V [GM]
+m137      272.50   C: vi [Am]
+--- expert (DT)
+m133      264.50   C: V [GM]
+m133      265.50   C: i64 [Cm]
+m134      266.50   C: V [GM]
+m137      272.50   C: viio/V [F#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m133 264.5: B4 D5
+  m133 265: F#3 [B4 D5]
+  m133 265.5: G3
+  m133 266: C4 Eb4 [G3]
+  m134 266.5: B3 D4
+  m134 267: F#2 [B3 D4]
+  m134 267.5: G2
+  m135 270: G5
+  m136 270.5: G5
+  m136 271: G5
+  m136 271.5: G5
+  m136 272: G5
+  m137 272.5: C6   <== the moment
+  m137 273: A5 [C6]
+  m137 273.5: F#5 [C6]
+  m137 274: G5 B5
+  m138 274.5: A5
+  m138 275: F5 [A5]
+  m138 275.5: D#5 [A5]
+  m138 276: E5 G5
+  m139 276.5: F5
+  m139 277: D5 [F5]
+  m139 277.5: B4 [F5]
+  m139 278: G2 G3 C5 E5
+  m140 278.5: G2 G3
+  m140 279: G2 G3
+  m140 279.5: G2 G3
+  m140 280: G2 G3
+  m141 280.5: C3 C4   (last onset heard by the judging point)

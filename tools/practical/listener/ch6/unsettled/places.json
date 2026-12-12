@@ -1,0 +1,182 @@
+[
+ {
+  "name": "U001",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 606.0,
+  "measure": "152",
+  "judging_point": 614.0,
+  "experts": [
+   "E: viio6"
+  ],
+  "reading": "In F-sharp minor (f#).\n\nSo far F-sharp has sounded over F-sharp in the bass: its root not yet clear. It could be any of these 2 chords:\n  - viio6/VII: D-sharp diminished triad, first inversion (D#-F#-A)\n  - V43/VII: B dominant seventh, second inversion (B-D#-F#-A)"
+ },
+ {
+  "name": "U002",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 449.0,
+  "measure": "113",
+  "judging_point": 457.0,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "reading": "In C major (C).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 9 chords:\n  - bVII: B-flat major triad, root position (Bb-D-F)\n  - bIII64: E-flat major triad, second inversion (Eb-G-Bb)\n  - viio64/IV: E diminished triad, second inversion (E-G-Bb)\n  - V2/IV: C dominant seventh, third inversion (C-E-G-Bb)\n  - v6: G minor triad, first inversion (G-Bb-D)\n  - IV: F major triad, root position (F-A-C)\n  - ii6: D minor triad, first inversion (D-F-A)\n  - ii2: D minor seventh, third inversion (D-F-A-C)\n  - i: C minor triad, root position (C-Eb-G)"
+ },
+ {
+  "name": "U003",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "time": 8.0,
+  "measure": "3",
+  "judging_point": 16.0,
+  "experts": [
+   "C: V7/III"
+  ],
+  "reading": "In A minor (a).\n\nSo far D-sharp, A and B have sounded over B in the bass: a chord on B, its quality not yet clear. It could be any of these 2 chords:\n  - V7/V: B dominant seventh, root position (B-D#-F#-A)\n  - Fr7: B French sixth, B in the bass (B-D#-F-A)"
+ },
+ {
+  "name": "U004",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "time": 6.0,
+  "measure": "3",
+  "judging_point": 14.0,
+  "experts": [
+   "A: iii6"
+  ],
+  "reading": "In A major (A).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 6 chords:\n  - V7: E dominant seventh, root position (E-G#-B-D)\n  - iii6: C-sharp minor triad, first inversion (C#-E-G#)\n  - viio6/IV: C-sharp diminished triad, first inversion (C#-E-G)\n  - V43/IV: A dominant seventh, second inversion (A-C#-E-G)\n  - I64: A major triad, second inversion (A-C#-E)\n  - I7: A major seventh, root position (A-C#-E-G#)"
+ },
+ {
+  "name": "U005",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 258.5,
+  "measure": "130",
+  "judging_point": 266.5,
+  "experts": [
+   "C: I6",
+   "C: I6"
+  ],
+  "reading": "In F minor (f).\n\nSo far E and G have sounded over E in the bass: its root not yet clear. It could be any of these 2 chords:\n  - V6: C major triad, first inversion (C-E-G)\n  - viio: E diminished triad, root position (E-G-Bb)"
+ },
+ {
+  "name": "U006",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 63.75,
+  "measure": "22",
+  "judging_point": 71.75,
+  "experts": [
+   "Eb: I"
+  ],
+  "reading": "In A-flat major (Ab).\n\nSo far E-flat, G and B-flat have sounded over E-flat in the bass: its root not yet clear. It could be any of these 3 chords:\n  - V: E-flat major triad, root position (Eb-G-Bb)\n  - V7: E-flat dominant seventh, root position (Eb-G-Bb-Db)\n  - iii65: C minor seventh, first inversion (C-Eb-G-Bb)"
+ },
+ {
+  "name": "U007",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1072.0,
+  "measure": "269",
+  "judging_point": 1080.0,
+  "experts": [
+   "C: ii6"
+  ],
+  "reading": "In B-flat major (Bb).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 15 chords:\n  - V64: F major triad, second inversion (F-A-C)\n  - iii6: D minor triad, first inversion (D-F-A)\n  - I64: B-flat major triad, second inversion (Bb-D-F)\n  - viio/IV: D diminished triad, root position (D-F-Ab)\n  - V65/IV: B-flat dominant seventh, first inversion (Bb-D-F-Ab)\n  - iii65: D minor seventh, first inversion (D-F-A-C)\n  - viiø65/IV: D half-diminished seventh, first inversion (D-F-Ab-C)\n  - viio64/ii: B diminished triad, second inversion (B-D-F)\n  - V2/ii: G dominant seventh, third inversion (G-B-D-F)\n  - viiø2/ii: B half-diminished seventh, third inversion (B-D-F-A)\n  - v64: F minor triad, second inversion (F-Ab-C)\n  - viiø7/V: E half-diminished seventh, root position (E-G-Bb-D)\n  - V/V: C major triad, root position (C-E-G)\n  - V6/ii: G major triad, first inversion (G-B-D)\n  - Fr7: C French sixth, C in the bass (C-E-Gb-Bb)"
+ },
+ {
+  "name": "U008",
+  "piece": "early-choral-bach-johann-sebastian-chorales-293",
+  "time": 22.5,
+  "measure": "7",
+  "judging_point": 30.5,
+  "experts": [
+   "G: V65/IV"
+  ],
+  "reading": "In C major (C).\n\nSo far D, F, G and B have sounded over B in the bass: its root not yet clear. It could be any of these 2 chords:\n  - V65: G dominant seventh, first inversion (G-B-D-F)\n  - viio: B diminished triad, root position (B-D-F)"
+ },
+ {
+  "name": "U009",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 180.0,
+  "measure": "46",
+  "judging_point": 188.0,
+  "experts": [
+   "a: III"
+  ],
+  "reading": "In A minor (a).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 6 chords:\n  - VI2: F major seventh, third inversion (F-A-C-E)\n  - V43: E dominant seventh, second inversion (E-G#-B-D)\n  - v2: E minor seventh, third inversion (E-G-B-D)\n  - III+: C augmented triad, root position (C-E-G#)\n  - V64: E major triad, second inversion (E-G#-B)\n  - iio6: B diminished triad, first inversion (B-D-F)"
+ },
+ {
+  "name": "U010",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "time": 26.0,
+  "measure": "18",
+  "judging_point": 34.0,
+  "experts": [
+   "e: V7"
+  ],
+  "reading": "In A minor (a).\n\nSo far D-sharp, F-sharp and B have sounded over B in the bass: a chord on B, triad or seventh not yet clear. It could be any of these 2 chords:\n  - V7/V: B dominant seventh, root position (B-D#-F#-A)\n  - V/V: B major triad, root position (B-D#-F#)"
+ },
+ {
+  "name": "U011",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 163.0,
+  "measure": "55",
+  "judging_point": 171.0,
+  "experts": [
+   "Ab: V65"
+  ],
+  "reading": "In E-flat major (Eb).\n\nSo far D-flat, G and B-flat have sounded over G in the bass: its root not yet clear. It could be any of these 2 chords:\n  - viio/IV: G diminished triad, root position (G-Bb-Db)\n  - V65/IV: E-flat dominant seventh, first inversion (Eb-G-Bb-Db)"
+ },
+ {
+  "name": "U012",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 416.5,
+  "measure": "209",
+  "judging_point": 424.5,
+  "experts": [
+   "c: i",
+   "c: i"
+  ],
+  "reading": "In A-flat major (Ab).\n\nSo far C has sounded over C in the bass: its root not yet clear. It could be any of these 4 chords:\n  - I6: A-flat major triad, first inversion (Ab-C-Eb)\n  - iii: C minor triad, root position (C-Eb-G)\n  - viio/IV: C diminished triad, root position (C-Eb-Gb)\n  - V65/IV: A-flat dominant seventh, first inversion (Ab-C-Eb-Gb)"
+ },
+ {
+  "name": "U013",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 141.0,
+  "measure": "47",
+  "judging_point": 149.0,
+  "experts": [
+   "Eb: viio/bVII"
+  ],
+  "reading": "In A-flat major (Ab).\n\nSo far C, E-flat and G-flat have sounded over C in the bass: its root not yet clear. It could be any of these 2 chords:\n  - viio/IV: C diminished triad, root position (C-Eb-Gb)\n  - V65/IV: A-flat dominant seventh, first inversion (Ab-C-Eb-Gb)"
+ },
+ {
+  "name": "U014",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 86.25,
+  "measure": "22",
+  "judging_point": 94.25,
+  "experts": [
+   "Eb: V2/IV",
+   "Eb: V2/IV"
+  ],
+  "reading": "In B-flat minor (bb).\n\nSo far D-flat and G have sounded over D-flat in the bass: its root not yet clear. It could be any of these 2 chords:\n  - IV2: E-flat dominant seventh, third inversion (Eb-G-Bb-Db)\n  - viio64/VII: G diminished triad, second inversion (G-Bb-Db)"
+ },
+ {
+  "name": "U015",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01",
+  "time": 44.75,
+  "measure": "12",
+  "judging_point": 52.75,
+  "experts": [
+   "d: viio43"
+  ],
+  "reading": "In C major (C).\n\nSo far E, G and B-flat have sounded over G in the bass: its root not yet clear. It could be any of these 3 chords:\n  - viio43/ii: C-sharp diminished seventh, second inversion (C#-E-G-Bb)\n  - viio6/IV: E diminished triad, first inversion (E-G-Bb)\n  - V43/IV: C dominant seventh, second inversion (C-E-G-Bb)"
+ },
+ {
+  "name": "U016",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 318.0,
+  "measure": "60",
+  "judging_point": 326.0,
+  "experts": [
+   "Bb: bVI"
+  ],
+  "reading": "In B-flat major (Bb).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 13 chords:\n  - iio6: C diminished triad, first inversion (C-Eb-Gb)\n  - V64: F major triad, second inversion (F-A-C)\n  - V2/IV: B-flat dominant seventh, third inversion (Bb-D-F-Ab)\n  - viio64/IV: D diminished triad, second inversion (D-F-Ab)\n  - iii64: D minor triad, second inversion (D-F-A)\n  - I: B-flat major triad, root position (Bb-D-F)\n  - viiø2/ii: B half-diminished seventh, third inversion (B-D-F-A)\n  - I2: B-flat major seventh, third inversion (Bb-D-F-A)\n  - v6: F minor triad, first inversion (F-Ab-C)\n  - viio/ii: B diminished triad, root position (B-D-F)\n  - V65/ii: G dominant seventh, first inversion (G-B-D-F)\n  - V65: F dominant seventh, first inversion (F-A-C-Eb)\n  - viio: A diminished triad, root position (A-C-Eb)"
+ }
+]

@@ -1,0 +1,24 @@
+C019: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 66, time 262 (quarter notes from the start)
+judging point: time 270 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: V64 in d (D minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 262
+--- expert (main)
+m65       256.00   e: iio [F#d]
+m66       262.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m64 254: G4 [E3 E4 B4]
+  m64 255: D4 [E3 G4 B4]
+  m64 255.5: E4 [E3 G4 B4]
+  m65 256: A3 G4 A4
+  m65 258: F#3 F#4 [A4]
+  m66 260: F#4 A4
+  m66 262: E4 G4   <== the moment
+  m67 264: B3 E4 F#4
+  m67 266: D#4 [B3 F#4]
+  m67 267: A3 [D#4 F#4]
+  m67 267.5: B3 [D#4 F#4]
+  m68 268: E3 E4 G#4
+  m68 269: E4 [E3 E4 G#4]
+  m68 270: C#3 [E4 G#4]   (last onset heard by the judging point)

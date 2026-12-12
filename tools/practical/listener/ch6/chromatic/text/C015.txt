@@ -1,0 +1,58 @@
+C015: quartets-beethoven-ludwig-van-op018-no2-2, measure 15, time 45 (quarter notes from the start)
+judging point: time 53 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V65
+chord to judge: I6 in g (G minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-2 around 45
+--- expert (main)
+m13        37.00   G: IV [CM]
+m13        37.50   G: ii6 [Am]
+m13        37.75   G: viio7/V [C#dd7]
+m13        38.00   G: V [DM]
+m13        39.00   G: V7 [DMm7]
+m14        40.00   G: I [GM]
+m14        42.00   G: I6 [GM]
+m15        43.00   C: V2 [GMm7]
+m15        44.50   C: I6 [CM]
+m15        45.00   C: V65 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m13 37: C3 G3 E4 F#5
+  m13 37.125: E5 [C3 G3 E4]
+  m13 37.25: Ab3 D5 [C3 E4]
+  m13 37.375: C5 [C3 Ab3 E4]
+  m13 37.5: A3 B4 [C3 E4]
+  m13 37.625: A4 [C3 A3 E4]
+  m13 37.75: C#3 Bb3 G4 E5
+  m13 37.875: E5 [C#3 Bb3 G4]
+  m13 38: D3 B3 G4 E5
+  m13 38.5: B3 D4 G4 [D3]
+  m13 39: D2 A3 C4 [G4]
+  m13 39.5: A3 C4 E5 [D2]
+  m13 39.875: F#4 [D2 A3 C4]
+  m14 40: G2 C4 A4
+  m14 40.5: F#3 [G2 C4 A4]
+  m14 40.75: D4 [G2 F#3 A4]
+  m14 40.875: C4 [G2 F#3 A4]
+  m14 41: G3 B3 G4 [G2]
+  m14 41.5: G3
+  m14 42: B3 G4
+  m14 42.5: D4 G4
+  m15 43: D4 F4 G4 B4
+  m15 44.5: C4 E4 G4 C5
+  m15 45: B3 F4 G4 D5   <== the moment
+  m15 45.5: C4 E4 G4 E5
+  m15 45.875: E4 G4 C5
+  m16 46: G4 C5 E5
+  m16 46.25: F#4 [G4 C5 E5]
+  m16 46.5: G3 G4 [C5 E5]
+  m16 46.75: F#4 [G3 C5 E5]
+  m16 47: G3 G4 B4 D5
+  m16 47.5: G2 G3
+  m16 48: B2 B3 G4 G5
+  m16 48.5: D3 D4 G4 G5
+  m17 49: F3 G3 G4 B4 B5
+  m17 50.5: E3 G3 G4 C5 C6
+  m17 51: B2 G3 F4 D5 D6
+  m17 51.5: C3 G3 E4 E5 E6
+  m17 51.875: C5 C6 [C3 G3 E4]
+  m18 52: G2 G3 D4 F5 F6   (last onset heard by the judging point)

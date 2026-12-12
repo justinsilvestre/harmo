@@ -1,0 +1,85 @@
+C022: piano-sonatas-beethoven-ludwig-van-op110-1, measure 112, time 334 (quarter notes from the start)
+judging point: time 342 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I6
+chord to judge: iiø7 in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 334
+--- expert (main)
+m109      326.00   Ab: I6 [AbM]
+m110      327.00   Ab: IV [DbM]
+m110      328.00   Ab: V43 [EbMm7]
+m110      329.00   Ab: I6 [AbM]
+m111      330.00   Ab: IV [DbM]
+m111      332.00   Ab: V [EbM]
+m112      333.00   Ab: I6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m109 326: C3 Ab3 C4 Eb5
+  m109 326.125: Eb6 [C3 Ab3 C4]
+  m109 326.25: Ab5 [C3 Ab3 C4]
+  m109 326.375: Eb6 [C3 Ab3 C4]
+  m109 326.5: C3 Ab3 C4 E5
+  m109 326.625: E6 [C3 Ab3 C4]
+  m109 326.75: Ab5 [C3 Ab3 C4]
+  m109 326.875: E6 [C3 Ab3 C4]
+  m110 327: Db3 Ab3 Db4 F5
+  m110 327.125: F6 [Db3 Ab3 Db4]
+  m110 327.25: F5 [Db3 Ab3 Db4]
+  m110 327.375: Ab5 [Db3 Ab3 Db4]
+  m110 327.5: F6
+  m110 327.625: Db6
+  m110 327.75: Ab5
+  m110 327.875: Db6
+  m110 328: Bb2 Eb3 Bb3 G5
+  m110 328.125: Eb6 [Bb2 Eb3 Bb3]
+  m110 328.25: Db6 [Bb2 Eb3 Bb3]
+  m110 328.375: Eb6 [Bb2 Eb3 Bb3]
+  m110 328.5: G6
+  m110 328.625: Eb6
+  m110 328.75: Db6
+  m110 328.875: Eb6
+  m110 329: C3 Eb3 C4 G5
+  m110 329.125: G6 [C3 Eb3 C4]
+  m110 329.25: C6 Eb6 [C3 Eb3 C4]
+  m110 329.375: G6 [C3 Eb3 C4]
+  m110 329.5: C3 Eb3 C4 Ab5
+  m110 329.625: Ab6 [C3 Eb3 C4]
+  m110 329.75: C6 Eb6 [C3 Eb3 C4]
+  m110 329.875: Ab6 [C3 Eb3 C4]
+  m111 330: Db3 Ab3 F5
+  m111 330.5: A3 [Db3 F5]
+  m111 331: Bb3 [Db3 F5]
+  m111 331.25: Bb4 [Db3 Bb3]
+  m111 331.5: C4 C5 [Db3]
+  m111 331.75: Db4 Db5 [Db3]
+  m111 332: Eb3 G3 Bb3 G4
+  m111 332.5: Eb5 [Eb3 G3 Bb3]
+  m112 333: C4 Eb4 [Eb5]
+  m112 333.25: Db5 [C4 Eb4]
+  m112 333.5: C5 [C4 Eb4]
+  m112 333.75: C6 [C4 Eb4]
+  m112 334: Bb5 [C4 Eb4]   <== the moment
+  m112 334.25: G5 [C4 Eb4]
+  m112 334.5: Ab3 C4 Bb5
+  m112 334.75: Ab5 [Ab3 C4]
+  m112 335: Ab3 C4 C6
+  m112 335.25: Ab5 [Ab3 C4]
+  m112 335.5: Eb5 [Ab3 C4]
+  m112 335.75: Ab3 C4 E5
+  m113 336: Db3 Ab3 C4 F5
+  m113 336.25: A3 [Db3 F5]
+  m113 336.5: Bb3 [Db3 F5]
+  m113 336.75: C4 [Db3 F5]
+  m113 337: Db4 [Db3 F5]
+  m113 337.25: Db3 Bb4
+  m113 337.5: Eb3 C5
+  m113 337.75: F3 Db5
+  m113 338: Eb3 G4
+  m113 338.25: Eb2 [G4]
+  m113 338.5: F2 Eb5
+  m113 338.75: G2 [Eb5]
+  m114 339: Ab1 Ab2 Eb4 Ab4 C5
+  m114 340: F2 Ab4 Db5 [Ab1]
+  m114 340.5: Db2 F4 [Ab1 Db5]
+  m114 341: G2 Bb4 [Ab1 Db5]
+  m114 341.5: Ab1 Bb2 Fb4 G4 Db5
+  m115 342: Ab1 Bb2 Fb4 G4 Db5   (last onset heard by the judging point)

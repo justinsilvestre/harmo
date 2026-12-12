@@ -1,0 +1,31 @@
+C027: quartets-haydn-franz-joseph-op20-no6-3, measure 27, time 79 (quarter notes from the start)
+judging point: time 87 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7
+chord to judge: V7/IV in E (E major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no6-3 around 79
+--- expert (main)
+m24        71.00   A: I+6 [Aa]
+m25        72.00   A: IV [DM]
+m25        74.00   A: I64 [AM]
+m26        75.00   A: IV6 [DM]
+m26        77.00   A: viio6/V [D#d]
+m27        78.00   A: V [EM]
+m27        79.00   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 71: C#2 A3 E#4
+  m25 72: D2 A3 F#4
+  m25 73: A4 [D2 A3]
+  m25 74: E2 C#4 [A3]
+  m26 75: F#2 D4 [A3]
+  m26 76: F#4 [F#2 A3]
+  m26 77: D#3 A3 [F#2]
+  m27 78: E2 E3 G#3
+  m27 78.5: G#3 B3 [E2]
+  m27 79: E2 B3 D4   <== the moment
+  m27 80: E2 A3 C#4
+  m28 81: E2 G#3 B3
+  m29 84: G#3 B3
+  m29 85: E2 [G#3 B3]
+  m29 86: E2 A3 C#4
+  m30 87: E2 B3 D4   (last onset heard by the judging point)

@@ -1,0 +1,80 @@
+C009: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 291, time 851.5 (quarter notes from the start)
+judging point: time 859.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I | Bb: I
+chord to judge: I64 in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 851.5
+--- expert (main)
+m287      844.50   Bb: V [FM]
+m289      847.50   Bb: V7 [FMm7]
+m291      850.50   Bb: I [BbM]
+--- expert (B)
+m287      844.50   Bb: V [FM]
+m289      847.50   Bb: V7 [FMm7]
+m291      850.50   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m286 843.5: F2 F4 Bb4 D5
+  m286 843.75: D2 [F4 Bb4 D5]
+  m286 844: Bb1 [F4 Bb4 D5]
+  m286 844.25: F2 [F4 Bb4 D5]
+  m287 844.5: F1 [F4 Bb4 D5]
+  m287 844.75: A1 [F4 Bb4 D5]
+  m287 845: C2 F4 A4 C5
+  m287 845.25: F2 [F4 A4 C5]
+  m287 845.5: A2 [F4 A4 C5]
+  m287 845.75: C3 [F4 A4 C5]
+  m288 846: E3 [F4 A4 C5]
+  m288 846.25: F3 [F4 A4 C5]
+  m288 846.5: E3 F4
+  m288 846.75: F3 [F4]
+  m288 847: E3 F4
+  m288 847.25: F3 [F4]
+  m289 847.5: F3 F4
+  m289 847.75: Eb4 [F4]
+  m289 848: C4 F4 A4 C5
+  m289 848.25: A3 [F4 A4 C5]
+  m289 848.5: F3 [F4 A4 C5]
+  m289 848.75: C4 [F4 A4 C5]
+  m290 849: A3 [F4 A4 C5]
+  m290 849.25: F3 [F4 A4 C5]
+  m290 849.5: Eb3 F4 A4 C5 F5
+  m290 849.75: C3 [F4 A4 C5 F5]
+  m290 850: A2 [F4 A4 C5 F5]
+  m290 850.25: F2 [F4 A4 C5 F5]
+  m291 850.5: Bb1 [F4 A4 C5 F5]
+  m291 850.75: D2 [F4 A4 C5 F5]
+  m291 851: F2 F4 Bb4 D5
+  m291 851.25: Bb2 [F4 Bb4 D5]
+  m291 851.5: D3 [F4 Bb4 D5]   <== the moment
+  m291 851.75: F3 [F4 Bb4 D5]
+  m292 852: A3 [F4 Bb4 D5]
+  m292 852.25: Bb3 [F4 Bb4 D5]
+  m292 852.5: A3 Bb4
+  m292 852.75: Bb3 [Bb4]
+  m292 853: A3 Bb4
+  m292 853.25: Bb3 [Bb4]
+  m293 853.5: Eb3 G4 Bb4
+  m293 853.75: Eb4 [G4 Bb4]
+  m293 854: Bb3 G4 Bb4 Eb5
+  m293 854.25: G3 [G4 Bb4 Eb5]
+  m293 854.5: Eb3 [G4 Bb4 Eb5]
+  m293 854.75: Bb3 [G4 Bb4 Eb5]
+  m294 855: G3 [G4 Bb4 Eb5]
+  m294 855.25: Eb3 [G4 Bb4 Eb5]
+  m294 855.5: Bb2 G4 Bb4 Eb5 G5
+  m294 855.75: G3 [G4 Bb4 Eb5 G5]
+  m294 856: Eb3 [G4 Bb4 Eb5 G5]
+  m294 856.25: Bb2 [G4 Bb4 Eb5 G5]
+  m295 856.5: Bb1 [G4 Bb4 Eb5 G5]
+  m295 856.75: Bb2 [G4 Bb4 Eb5 G5]
+  m295 857: D3 F4 Bb4 D5 F5
+  m295 857.25: F3 [F4 Bb4 D5 F5]
+  m295 857.5: Bb2 [F4 Bb4 D5 F5]
+  m295 857.75: D3 [F4 Bb4 D5 F5]
+  m296 858: F3 [F4 Bb4 D5 F5]
+  m296 858.25: Bb3 [F4 Bb4 D5 F5]
+  m296 858.5: Bb2 F4 Bb4 D5
+  m296 858.75: D3 [F4 Bb4 D5]
+  m296 859: F3 [F4 Bb4 D5]
+  m296 859.25: Bb3 [F4 Bb4 D5]
+  m297 859.5: Eb2 [F4 Bb4 D5]   (last onset heard by the judging point)

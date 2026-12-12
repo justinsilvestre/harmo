@@ -1,0 +1,34 @@
+C024: quartets-beethoven-ludwig-van-op059-no2-4, measure 257, time 1026 (quarter notes from the start)
+judging point: time 1034 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: VI6
+chord to judge: viio64/V in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1026
+--- expert (main)
+m255     1019.00   e: VI6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m255 1018: G5
+  m255 1019: E5
+  m255 1019.5: F5
+  m256 1020: G5
+  m256 1021: E5
+  m256 1021.5: F5
+  m256 1022: G5
+  m256 1023: E5
+  m256 1023.5: F5
+  m257 1024: G5
+  m257 1025: E4
+  m257 1025.5: F4
+  m257 1026: G4   <== the moment
+  m257 1027: E3
+  m257 1027.5: F3
+  m258 1028: G3
+  m258 1029: E3
+  m258 1029.5: F3
+  m258 1030: G3
+  m258 1031: E3
+  m258 1031.5: F3
+  m259 1032: G3
+  m259 1033: D4
+  m259 1033.5: E4
+  m259 1034: F4   (last onset heard by the judging point)

@@ -1,0 +1,31 @@
+C027: quartets-beethoven-ludwig-van-op059-no2-4, measure 311, time 1242 (quarter notes from the start)
+judging point: time 1250 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: IV43 in e (E minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1242
+--- expert (main)
+m309     1234.00   e: V64/iv [EM]
+m310     1236.00   e: iv [Am]
+m311     1240.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m309 1234: B2 B5
+  m309 1235.5: E3 E5
+  m310 1236: A2 E4 A4 C5 C6
+  m310 1237: B5
+  m310 1238: A5
+  m310 1239: G#5
+  m310 1239.5: A5
+  m311 1240: E3 E4 G4 B4 B5
+  m311 1241: A5
+  m311 1242: G5   <== the moment
+  m311 1243: F#5
+  m311 1243.5: G5
+  m312 1244: B2 B3 C5 A5
+  m312 1245: B4 G5
+  m312 1246: A4 F#5
+  m312 1247: G#4 E5
+  m312 1247.5: A4 F#5
+  m313 1248: E2 E3 B4 G5
+  m313 1249: A4 F#5
+  m313 1250: G4 E5   (last onset heard by the judging point)

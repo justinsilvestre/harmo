@@ -1,0 +1,77 @@
+C009: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17, measure 12, time 34.5 (quarter notes from the start)
+judging point: time 42.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I64
+chord to judge: iii64 in Ab (A-flat major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17 around 34.5
+--- expert (main)
+m10        27.00   Eb: iii64 [Gm]
+m10        29.00   Eb: vi6 [Cm]
+m11        30.00   Eb: ii64 [Fm]
+m11        32.00   Eb: V6 [BbM]
+m12        33.00   Eb: I64 [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 26.5: Ab3 D5
+  m9 26.75: F5 [Ab3]
+  m10 27: D3 Bb4
+  m10 27.5: G3 [Bb4]
+  m10 27.75: F3 [Bb4]
+  m10 28: G3 [Bb4]
+  m10 28.25: D5 [G3]
+  m10 28.5: Bb3 Eb5
+  m10 28.75: F5 [Bb3]
+  m10 29: Eb3 G5
+  m10 29.25: Eb5 [Eb3]
+  m10 29.5: G3 C5
+  m10 29.75: Eb5 [G3]
+  m11 30: C3 Ab4
+  m11 30.25: Bb4 [C3]
+  m11 30.5: F3 G4
+  m11 30.75: Eb3 Bb4
+  m11 31: F3 Ab4
+  m11 31.25: C5 [F3]
+  m11 31.5: Ab3 D5
+  m11 31.75: Eb5 [Ab3]
+  m11 32: D3 F5
+  m11 32.25: D5 [D3]
+  m11 32.5: F3 Bb4
+  m11 32.75: D5 [F3]
+  m12 33: Bb2 G4
+  m12 33.25: Ab4 [Bb2]
+  m12 33.5: Eb3 F4
+  m12 33.75: D3 Ab4
+  m12 34: Eb3 G4
+  m12 34.25: Bb4 [Eb3]
+  m12 34.5: G3 C5   <== the moment
+  m12 34.75: D5 [G3]
+  m12 35: C3 Eb5
+  m12 35.25: C5 [C3]
+  m12 35.5: Eb3 Ab4
+  m12 35.75: C5 [Eb3]
+  m13 36: Ab2 F4
+  m13 36.25: Eb5 [Ab2]
+  m13 36.5: F3 D5
+  m13 36.75: Eb3 Eb5
+  m13 37: F3 Ab4
+  m13 37.25: Eb5 [F3]
+  m13 37.5: Ab3 D5
+  m13 37.75: Eb5 [Ab3]
+  m13 38: D3 F4
+  m13 38.25: Eb5 [D3]
+  m13 38.5: F3 D5
+  m13 38.75: Eb5 [F3]
+  m14 39: Bb2 G4
+  m14 39.25: Eb5 [Bb2]
+  m14 39.5: G3 D5
+  m14 39.75: F3 Eb5
+  m14 40: G3 Bb4
+  m14 40.25: Eb5 [G3]
+  m14 40.5: Bb3 D5
+  m14 40.75: Eb5 [Bb3]
+  m14 41: Eb3 G4
+  m14 41.25: Eb5 [Eb3]
+  m14 41.5: G3 D5
+  m14 41.75: Eb5 [G3]
+  m15 42: C3 Ab4
+  m15 42.25: Eb5 [C3]
+  m15 42.5: Ab3 Db5   (last onset heard by the judging point)

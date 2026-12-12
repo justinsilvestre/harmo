@@ -1,0 +1,85 @@
+C017: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 152, time 303 (quarter notes from the start)
+judging point: time 311 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: i in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 303
+--- expert (main)
+m149      296.00   C: ii2 [Dmm7]
+m149      297.00   C: V65 [GMm7]
+m150      298.00   C: I [CM]
+m150      299.00   C: vi [Am]
+m151      300.00   C: ii6 [Dm]
+m151      301.00   C: V7 [GMm7]
+m152      302.00   C: I [CM]
+--- expert (B)
+m149      296.00   C: ii [Dm]
+m149      297.00   C: V7 [GMm7]
+m150      298.00   C: I [CM]
+m150      299.00   C: vi [Am]
+m151      300.00   C: ii [Dm]
+m151      301.00   C: V7 [GMm7]
+m152      302.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m148 295: C4 C5 E5 G5
+  m148 295.25: D4 [C5 E5 G5]
+  m148 295.5: E4
+  m148 295.75: C4
+  m149 296: D4 A4 E5 F5
+  m149 296.25: C#4 [A4 E5 F5]
+  m149 296.5: D4
+  m149 296.75: C4
+  m149 297: B3 G4 D5 F5
+  m149 297.25: A3 [G4 D5 F5]
+  m149 297.5: B3
+  m149 297.75: G3
+  m150 298: C4 G4 D5 E5
+  m150 298.25: B3 [G4 D5 E5]
+  m150 298.5: C4
+  m150 298.75: B3
+  m150 299: A3 A4 C5 E5
+  m150 299.25: G#3 [A4 C5 E5]
+  m150 299.5: A3
+  m150 299.75: G3
+  m151 300: F3 F4 A4 D5
+  m151 300.25: E3 [F4 A4 D5]
+  m151 300.5: F3
+  m151 300.75: D3
+  m151 301: G3 D4 F4 B4
+  m151 301.25: F#3 [D4 F4 B4]
+  m151 301.5: G3
+  m151 301.75: G2
+  m152 302: C3 E4 G4 C5
+  m152 302.25: G2 [E4 G4 C5]
+  m152 302.5: E2 [E4 G4 C5]
+  m152 302.75: G2 [E4 G4 C5]
+  m152 303: C2   <== the moment
+  m153 304: G2 E3 G3
+  m153 304.25: F#3 [G2 E3]
+  m153 304.5: G3 [G2 E3]
+  m153 304.75: F#3 [G2 E3]
+  m153 305: G2 E3 G3
+  m153 305.25: F#3 [G2 E3]
+  m153 305.5: G3 [G2 E3]
+  m153 305.75: F#3 [G2 E3]
+  m154 306: G2 D3 F3 G3
+  m154 306.25: F#3 [G2 D3 F3]
+  m154 306.5: G3 [G2 D3 F3]
+  m154 306.75: F#3 [G2 D3 F3]
+  m154 307: G2 D3 F3 G3
+  m154 307.25: A3 [G2 D3 F3]
+  m154 307.5: B3 [G2 D3 F3]
+  m154 307.75: G3 [G2 D3 F3]
+  m155 308: G2 C3 E3 C4
+  m155 308.25: B3 [G2 C3 E3]
+  m155 308.5: C4 [G2 C3 E3]
+  m155 308.75: D4 [G2 C3 E3]
+  m155 309: G2 C3 E3 E4
+  m155 309.25: D4 [G2 C3 E3]
+  m155 309.5: E4 [G2 C3 E3]
+  m155 309.75: F#4 [G2 C3 E3]
+  m156 310: G2 B2 D3 G4
+  m156 310.25: F#4 [G2 B2 D3]
+  m156 310.5: G4 [G2 B2 D3]
+  m156 310.75: F#4 [G2 B2 D3]
+  m156 311: G2 B2 D3 G4   (last onset heard by the judging point)
