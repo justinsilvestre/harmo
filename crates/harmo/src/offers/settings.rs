@@ -54,6 +54,26 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.contradiction_test = v as u8,
     },
     Setting {
+        name: "cloud_keys",
+        get: |c| switch(c.engine.cloud_keys),
+        set: |c, v| c.engine.cloud_keys = v != 0.0,
+    },
+    Setting {
+        name: "cloud_keys_own",
+        get: |c| switch(c.engine.cloud_keys_own),
+        set: |c, v| c.engine.cloud_keys_own = v != 0.0,
+    },
+    Setting {
+        name: "cloud_members_held",
+        get: |c| switch(c.engine.cloud_members_held),
+        set: |c, v| c.engine.cloud_members_held = v != 0.0,
+    },
+    Setting {
+        name: "cloud_chords",
+        get: |c| switch(c.engine.cloud_chords),
+        set: |c, v| c.engine.cloud_chords = v != 0.0,
+    },
+    Setting {
         name: "safety_stop",
         get: |c| c.engine.safety_stop as f64,
         set: |c, v| c.engine.safety_stop = v as usize,

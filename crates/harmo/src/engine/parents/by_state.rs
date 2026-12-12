@@ -8,6 +8,7 @@ use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
 use crate::engine::moment::Moment;
 use crate::engine::parents::Level;
 use crate::engine::ruleset::RuleSet;
+use crate::engine::search::cloud::may_open;
 use crate::engine::search::exits::{Exits, Predecessor, best_of};
 use crate::engine::search::onward::onward_state;
 use crate::engine::search::proposals::Opening;
@@ -24,8 +25,19 @@ impl Exits {
         moment: &Moment,
         rules: &RuleSet,
     ) -> Vec<(Predecessor, Vec<Merged>)> {
-        let scored: Vec<Predecessor> =
-            (0..self.keys.len()).map(|p| self.lead_in(p, opening, moment, rules)).collect();
+        let may_open = |p: usize| {
+            let exit = &self.keys[p];
+            let marks = moment.layers.cloud.get(exit.hypothesis.0 as usize).copied().unwrap_or(0);
+            may_open(marks, exit.segment.map(|s| s.function.key), opening.reading.function.key)
+        };
+        let closed = |p: usize| Predecessor {
+            exit: p,
+            score: crate::engine::search::proposals::LayerScores { chord: f32::NEG_INFINITY, key: 0.0 },
+            level: Level::Beam,
+        };
+        let scored: Vec<Predecessor> = (0..self.keys.len())
+            .map(|p| if may_open(p) { self.lead_in(p, opening, moment, rules) } else { closed(p) })
+            .collect();
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut index: HashMap<u64, usize> = HashMap::new();
         for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
