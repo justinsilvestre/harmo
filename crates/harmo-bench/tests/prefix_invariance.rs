@@ -79,7 +79,6 @@ fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_held_by_evidenc
 }
 
 #[test]
-#[ignore = "fails (property 6): in chorale 011 cut at 97, the last slice's B has no following note within the look-ahead, so the contradiction test by figure finds its leaving fits no kind under every chord and the beam after it is empty; reading the offers then panics (an offered key has a beam). The design reports such a note as of a kind not yet shown (decision 10)"]
 fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_holding_a_listener_state() {
     if is_evidence_run("prefix invariance when holding a listener state") {
         assert_prefix_invariance(listener_setup);

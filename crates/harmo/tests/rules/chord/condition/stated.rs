@@ -31,3 +31,23 @@ fn a_members_letter_sounding_altered_rules_the_chord_out() {
     let heard = hear_through(&slices, chord("D", Quality::Minor), 0, 0);
     assert_eq!(heard, Err(Ruled::Unstated(Missing::Altered)));
 }
+
+#[test]
+fn a_members_letter_sounding_altered_rules_the_chord_out_though_the_member_sounds_soon_after() {
+    let slices = slices(&[
+        (0.0, &[("D", 50, 1, true), ("F#", 54, 2, true), ("A", 57, 3, true)]),
+        (1.0, &[("D", 50, 1, false), ("F", 53, 2, true), ("A", 57, 3, false)]),
+    ]);
+    let heard = hear_through(&slices, chord("D", Quality::Minor), 0, 0);
+    assert_eq!(heard, Err(Ruled::Unstated(Missing::Altered)));
+}
+
+#[test]
+fn a_chromatic_tone_beside_a_member_sounding_with_it_leaves_the_chord_going_on() {
+    let slices = slices(&[
+        (0.0, &[("F#", 42, 1, true), ("A#", 58, 2, true), ("C#", 61, 3, true)]),
+        (1.0, &[("F#", 42, 1, false), ("A#", 58, 2, false), ("F", 65, 3, true)]),
+        (2.0, &[("F#", 42, 1, false), ("A#", 58, 2, false), ("F#", 66, 3, true)]),
+    ]);
+    assert!(hear_through(&slices, chord("F#", Quality::Major), 0, 1).is_ok());
+}

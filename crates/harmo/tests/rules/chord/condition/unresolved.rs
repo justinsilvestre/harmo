@@ -48,3 +48,22 @@ fn a_free_anticipation_whose_line_moves_on_while_the_chord_goes_on_rules_it_out(
     ]);
     assert_eq!(hear_through(&slices, chord("C", Quality::Major), 0, 2), Err(Ruled::UnansweredAnticipation));
 }
+
+#[test]
+fn a_note_that_sounds_to_the_last_slice_heard_is_held_as_of_a_kind_not_yet_shown() {
+    let slices =
+        slices(&[(0.0, &C_MAJOR), (1.0, &[held(&C_MAJOR).as_slice(), &[("F", 77, 4, true)]].concat())]);
+    let heard = hear_through(&slices, chord("C", Quality::Major), 0, 1).unwrap();
+    assert_eq!(heard.unresolved().count(), 1);
+}
+
+#[test]
+fn a_note_whose_line_stops_on_it_leaves_the_chord_in_play() {
+    let slices = slices(&[
+        (0.0, &[("G", 43, 1, true), ("B", 59, 2, true), ("D", 62, 3, true), ("F", 77, 4, true)]),
+        (1.0, &[C_MAJOR.as_slice(), &[("F", 77, 4, false)]].concat()),
+        (2.0, &held(&C_MAJOR)),
+        (3.0, &C_MAJOR),
+    ]);
+    assert!(hear_through(&slices, chord("C", Quality::Major), 1, 2).is_ok());
+}

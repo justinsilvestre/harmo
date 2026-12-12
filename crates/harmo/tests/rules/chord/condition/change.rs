@@ -8,8 +8,9 @@ const C_MAJOR: [Spec; 4] = [("C", 48, 1, true), ("E", 64, 2, true), ("G", 67, 3,
 /// D minor over a bass that steps up from C, its upper notes stepping up from C major.
 const D_MINOR: [Spec; 4] = [("D", 50, 1, true), ("F", 65, 2, true), ("A", 69, 3, true), ("D", 74, 4, true)];
 
-/// E major, each line stepping up from D minor.
-const E_MAJOR: [Spec; 4] = [("E", 52, 1, true), ("G#", 68, 2, true), ("B", 71, 3, true), ("E", 76, 4, true)];
+/// A minor over E, the bass stepping up from D minor.
+const A_MINOR_OVER_E: [Spec; 4] =
+    [("E", 52, 1, true), ("E", 64, 2, true), ("A", 69, 3, true), ("C", 72, 4, true)];
 
 /// Hears C major, then the second slice, then the third, up to and including slice `last`.
 fn heard(second: &[Spec], third: &[Spec], last: usize) -> Result<ChordListening, Ruled> {
@@ -26,7 +27,7 @@ fn another_chord_over_a_bass_that_leaps_rules_the_chord_out() {
 
 #[test]
 fn another_chord_over_a_bass_that_steps_puts_a_change_in_play() {
-    assert!(heard(&D_MINOR, &E_MAJOR, 1).unwrap().change.is_some());
+    assert!(heard(&D_MINOR, &A_MINOR_OVER_E, 1).unwrap().change.is_some());
 }
 
 #[test]
@@ -37,5 +38,5 @@ fn the_return_of_the_chord_settles_the_change() {
 
 #[test]
 fn a_bass_moving_on_under_another_chord_rules_the_chord_out() {
-    assert_eq!(heard(&D_MINOR, &E_MAJOR, 2), Err(Ruled::ChangeNotReturned));
+    assert_eq!(heard(&D_MINOR, &A_MINOR_OVER_E, 2), Err(Ruled::ChangeNotReturned));
 }

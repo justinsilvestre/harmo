@@ -4,15 +4,16 @@
 //! 224), and a triad whose root has not sounded is held as an unsettled reading of the members heard, since
 //! "either analysis is correct" for IV against ii6 without its root (p. 122). But "neither root nor 7th can be
 //! omitted without losing the flavor of the seventh chord" (p. 224), so a seventh chord is not in play until
-//! both have sounded. A member's letter sounding altered while the member itself has not sounded rules the
-//! chord out, as F♯ does D minor.
+//! both have sounded. A member's letter sounding altered rules the chord out, as F♯ does D minor: where the
+//! chord would enter, whether or not the member itself sounds; as the chord goes on, unless the member sounds
+//! with it, where the altered note is a chromatic tone beside the member, however spelled.
 //!
-//! The members heard are those of the state; the notes up to the look-ahead past the slice count too, since
-//! the look-ahead is the point at which a moment is reported, and a seventh that sounds by then is heard as
-//! part of the chord from its start (p. 219).
+//! For the root and seventh, the members heard are those of the state; the notes up to the look-ahead past
+//! the slice count too, since the look-ahead is the point at which a moment is reported, and a seventh that
+//! sounds by then is heard as part of the chord from its start (p. 219).
 
 use crate::engine::chord::hooks::ChordSliceContext;
-use crate::pitch::{Tpc, letter_index, pitch_class};
+use crate::pitch::{Tpc, letter_index};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::theory::chord::Quality;
 
@@ -21,7 +22,7 @@ use crate::theory::chord::Quality;
 pub enum Missing {
     Root,
     Seventh,
-    /// A member that has not sounded while its letter sounds altered.
+    /// A member whose letter sounds altered.
     Altered,
 }
 
@@ -46,19 +47,13 @@ pub fn missing(context: &ChordSliceContext) -> Option<Missing> {
             return Some(Missing::Seventh);
         }
     }
-    let is_sounded = |member: usize, tpc: Tpc| {
-        context.members_heard & 1 << member != 0 || ahead.iter().any(|&a| pitch_class(a) == pitch_class(tpc))
-    };
     let judged = context.slice.notes.iter().filter(|note| context.is_opening || note.attacked);
-    let mut altered =
-        judged.flat_map(|note| members.iter().enumerate().map(move |member| (note.tpc, member)));
-    altered
-        .any(|(heard, (member, &tpc))| {
-            letter_index(heard) == letter_index(tpc)
-                && pitch_class(heard) != pitch_class(tpc)
-                && !is_sounded(member, tpc)
-        })
-        .then_some(Missing::Altered)
+    let sounds = |tpc: Tpc| context.slice.notes.iter().any(|note| note.tpc == tpc);
+    let is_altered = |heard: Tpc| {
+        let against = |&tpc: &Tpc| letter_index(heard) == letter_index(tpc) && heard != tpc;
+        members.iter().filter(|&&tpc| context.is_opening || !sounds(tpc)).any(against)
+    };
+    judged.map(|note| note.tpc).any(is_altered).then_some(Missing::Altered)
 }
 
 fn is_seventh_chord(quality: Quality) -> bool {

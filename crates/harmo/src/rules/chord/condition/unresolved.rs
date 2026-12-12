@@ -2,10 +2,13 @@
 //! docs/design/listener-state.md): a note whose leaving fits no kind of nonchord tone is a chord tone, and a
 //! chord that lacks it is ruled out ("any note that fails any of these rules must be a chord tone",
 //! Condit-Schultz et al. 2018, p. 68). A note whose leaving lies past the look-ahead is held as of a kind not
-//! yet shown and judged once its leaving is heard.
+//! yet shown and judged once its leaving is heard, as is a note that sounds to the last slice heard, since the
+//! music after it is not yet heard.
 //!
 //! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering
-//! after silence and left by step is taken as an appoggiatura. A note approached and left by leap is a free
+//! after silence and left by step is taken as an appoggiatura. Nor do they name one for a line that stops on a
+//! note, as an inner voice of a keyboard texture does: such a note is not left at all, so its line shows no
+//! leaving that fits no kind, and it rules no chord out. A note approached and left by leap is a free
 //! anticipation only where it belongs to the next chord (Kostka, Payne and Almén 2023, pp. 186, 209): it is
 //! held until the chord changes, and rules the chord out if its line moves on first.
 //!
@@ -17,6 +20,7 @@ use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::score::lines::sounds_to_end;
 
 /// What a note outside the chord is, as far as its line has been heard.
 enum Verdict {
@@ -38,7 +42,7 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         let verdict = match unresolved.awaits_next_chord {
             true if moved_on => return Err(Ruled::UnansweredAnticipation),
             true => Verdict::AwaitsNextChord,
-            false => verdict(context, &line, unresolved.held_into_chord),
+            false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
         };
         match verdict {
             Verdict::NoKind => return Err(Ruled::NoKind),
@@ -63,7 +67,7 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
         let held_into_chord = context.is_opening && line.held;
         let unresolved =
             Unresolved { onset: context.index, note: index, held_into_chord, awaits_next_chord: false };
-        match verdict(context, &line, held_into_chord) {
+        match verdict(context, (context.index, &line), held_into_chord) {
             Verdict::NoKind => return Err(Ruled::NoKind),
             Verdict::Explained => {}
             Verdict::NotYetShown => kept.push(unresolved),
@@ -73,18 +77,26 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     Ok(kept)
 }
 
-/// Judges a note outside the context's chord by its line as heard so far.
-fn verdict(context: &ChordSliceContext, line: &NoteLine, held_into_chord: bool) -> Verdict {
+/// Judges a note outside the context's chord, struck at slice `onset`, by its line as heard so far. The bass
+/// held under the chord, which began as a member of the chord before, is a pedal point however its line
+/// strikes it, since a pedal "may be struck again or broken by rests" (Kostka, Payne and Almén 2023,
+/// pp. 210–211).
+fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_into_chord: bool) -> Verdict {
     let pitch_class = line.note().midi.rem_euclid(12);
     let began_as_chord_tone = context
         .held_bass
         .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
-    if line.kind(held_into_chord, began_as_chord_tone).is_some() {
+    let is_bass = context.slices[onset].bass().is_some_and(|bass| bass.midi == line.note().midi);
+    if line.kind(held_into_chord, began_as_chord_tone).is_some() || (began_as_chord_tone && is_bass) {
         return Verdict::Explained;
+    }
+    if sounds_to_end(context.slices, onset, &line.note()) {
+        return Verdict::NotYetShown;
     }
     match (line.approach(), line.departure()) {
         (Motion::Leap(_), Motion::Leap(_)) => Verdict::AwaitsNextChord,
         (Motion::Silence, Motion::Step(_)) => Verdict::Explained,
+        (_, Motion::Silence) => Verdict::Explained,
         (_, Motion::Beyond) => Verdict::NotYetShown,
         _ => Verdict::NoKind,
     }

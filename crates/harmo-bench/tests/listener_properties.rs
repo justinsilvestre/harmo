@@ -39,7 +39,7 @@ const PIECES: [&str; 3] = [
 const LISTED: usize = 5;
 
 #[test]
-#[ignore = "fails (property 1): the test by figure lets a chord enter where one of its members sounds altered, taken as a nonchord tone (G minor over G-B-D); and a chord read as applied brings its goal into play though all its notes belong to the key it is read in, counting both forms of a minor key's sixth and seventh degrees"]
+#[ignore = "fails (property 1): a chord read as applied brings its goal into play though all its notes belong to the key it is read in, counting both forms of a minor key's sixth and seventh degrees"]
 fn readings_enter_only_by_events() {
     assert_holds("readings enter only by events", |analysis, slices| {
         [readings_without_event(analysis, slices), local_tonics_without_event(&analysis.holding)].concat()
