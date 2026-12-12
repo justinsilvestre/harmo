@@ -5,6 +5,7 @@ use super::lists::{letter, reading_text};
 use crate::practical::tally::OfferedVerdict;
 use crate::runner::BenchPiece;
 use harmo::engine::search::Analysis;
+use harmo::engine::search::listener::chord_census::kind_heard;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::MomentNotes;
@@ -15,7 +16,7 @@ use std::fmt::Write as _;
 
 /// A reading offered, with the step that added it, its holder's gap, whether the holder is a merged past, and
 /// whether it passes the evidence tests: support so far, stated by the slice, and supported at the moment.
-type Traced = (String, &'static str, f32, bool, bool, bool, bool);
+type Traced = (String, &'static str, f32, bool, bool, bool, bool, String);
 
 /// Writes one line per reading offered at each labelled frame: the frame, its slice, the reading's place, the
 /// reading, the step that added it, its holder's gap below the best, whether its holder is a merged past, its
@@ -39,6 +40,9 @@ pub fn write_sources(
                     let support = notes.support_so_far(&heard, h, &label);
                     let states = notes.states(label.chord(), label.bass());
                     let moment = notes.supports_at_moment(&label);
+                    let kind = kind_heard(&heard, h).map_or("-".to_string(), |(kind, (members, bass))| {
+                        format!("{kind:?}:{members:x}:{bass}")
+                    });
                     (
                         reading_text(&label),
                         source,
@@ -47,6 +51,7 @@ pub fn write_sources(
                         support,
                         states,
                         moment,
+                        kind,
                     )
                 })
                 .collect()
@@ -58,13 +63,13 @@ pub fn write_sources(
             continue;
         }
         let offers = per_slice.get(slice).map_or(&[][..], |offers| &offers[..]);
-        for (place, ((reading, source, gap, merged, support, states, moment), verdict)) in
+        for (place, ((reading, source, gap, merged, support, states, moment, kind), verdict)) in
             offers.iter().zip(&verdicts[frame]).enumerate()
         {
             let [whole, key, chord] = [verdict.kind.category(), verdict.key, verdict.chord].map(letter);
             let _ = writeln!(
                 text,
-                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}"
+                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}\t{kind}"
             );
         }
     }
