@@ -8,7 +8,7 @@
 //!   altered (`stated`);
 //! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`);
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
-//!   pedal point (`change`).
+//!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`).
 
 pub mod change;
 pub mod stated;
@@ -62,7 +62,7 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
     };
     notes.extend(unresolved::struck(context)?);
     let change = match context.is_opening {
-        true => None,
+        true => change::enter(context),
         false => change::follow(context, before.change)?,
     };
     Ok(ChordListening { change, ..ChordListening::default() }.with_unresolved(&notes))

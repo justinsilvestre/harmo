@@ -44,6 +44,7 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
         }
         ruled.push(result.err());
     }
+    super::chord_census::note_ruled(pending, &ruled);
     ChordsHeard { ruled }
 }
 

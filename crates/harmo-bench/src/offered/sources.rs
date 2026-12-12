@@ -5,17 +5,19 @@ use super::lists::{letter, reading_text};
 use crate::practical::tally::OfferedVerdict;
 use crate::runner::BenchPiece;
 use harmo::engine::search::Analysis;
+use harmo::engine::search::listener::chord_kind::kind_heard;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::MomentNotes;
 use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offered::by_states::unsettled::unsettled_places;
 use harmo::offers::offered::holders::offered_sourced;
 use harmo::score::frames::frame_slices;
 use std::fmt::Write as _;
 
 /// A reading offered, with the step that added it, its holder's gap, whether the holder is a merged past, and
 /// whether it passes the evidence tests: support so far, stated by the slice, and supported at the moment.
-type Traced = (String, &'static str, f32, bool, bool, bool, bool);
+type Traced = (String, &'static str, f32, bool, bool, bool, bool, String);
 
 /// Writes one line per reading offered at each labelled frame: the frame, its slice, the reading's place, the
 /// reading, the step that added it, its holder's gap below the best, whether its holder is a merged past, its
@@ -33,12 +35,19 @@ pub fn write_sources(
             let heard = Heard::at(analysis, slices, at, config.offer_lag);
             let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
             let notes = MomentNotes::of(&heard);
-            offered_sourced(&heard, &pool, config)
+            let offered = offered_sourced(&heard, &pool, config);
+            let places = unsettled_places(&heard, &offered);
+            offered
                 .into_iter()
-                .map(|(h, label, source)| {
+                .zip(places)
+                .map(|((h, label, source), place)| {
                     let support = notes.support_so_far(&heard, h, &label);
                     let states = notes.states(label.chord(), label.bass());
                     let moment = notes.supports_at_moment(&label);
+                    let kind = kind_heard(&heard, h)
+                        .map_or(format!("-:0:0:{place}"), |(kind, (members, bass))| {
+                            format!("{kind:?}:{members:x}:{bass}:{place}")
+                        });
                     (
                         reading_text(&label),
                         source,
@@ -47,6 +56,7 @@ pub fn write_sources(
                         support,
                         states,
                         moment,
+                        kind,
                     )
                 })
                 .collect()
@@ -58,13 +68,13 @@ pub fn write_sources(
             continue;
         }
         let offers = per_slice.get(slice).map_or(&[][..], |offers| &offers[..]);
-        for (place, ((reading, source, gap, merged, support, states, moment), verdict)) in
+        for (place, ((reading, source, gap, merged, support, states, moment, kind), verdict)) in
             offers.iter().zip(&verdicts[frame]).enumerate()
         {
             let [whole, key, chord] = [verdict.kind.category(), verdict.key, verdict.chord].map(letter);
             let _ = writeln!(
                 text,
-                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}"
+                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}\t{kind}"
             );
         }
     }

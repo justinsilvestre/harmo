@@ -46,11 +46,16 @@ impl Unresolved {
 
 /// A chord stated by the notes while the chord before goes on over a bass that moved to it by step, or held:
 /// a passing or neighbor chord, or chords over a pedal point, until the bass or the return of the chord shows
-/// which (Burstein and Straus 2016, p. 330; Kostka, Payne and Almén 2023, pp. 137, 210).
+/// which (Burstein and Straus 2016, p. 330; Kostka, Payne and Almén 2023, pp. 137, 210). Or a chord stated by
+/// the notes at a chord's first slice, whose notes outside it delay the chord's arrival over its bass, as a
+/// cadential six-four delays the dominant's (Burstein and Straus 2016, p. 285; KPA p. 135).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct ChangeInPlay {
     /// The bass under the other chord, as a MIDI number.
     pub bass: i32,
+    /// Whether the other chord sounded from the chord's first slice, so that the chord has not yet been heard
+    /// without it.
+    pub from_start: bool,
 }
 
 impl ChordListening {

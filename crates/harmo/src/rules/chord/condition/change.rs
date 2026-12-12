@@ -5,6 +5,17 @@
 //! leap is neither. Where it came by step, or is held, a change is in play until the return of the chord
 //! before settles the other as embellishing it (KPA pp. 137, 140); a bass that moves on while the notes still
 //! state another chord shows that chord lies not between two statements of the chord before.
+//!
+//! The notes may also state another chord at a chord's first slice. The chord has then not been stated, so the
+//! other chord lies between no two statements of it; it may still be the chord heard, its arrival delayed by
+//! accented embellishing tones: "the complete harmony might appear only when the embellishment resolves to the
+//! chord tone" (B&S p. 285), as the cadential six-four's sixth and fourth resolve over the dominant's root
+//! (KPA p. 135), and at a cadence the new chord "begins as soon as the tonic note is reached in the bass", the
+//! notes above being suspensions or retardations (KPA pp. 198, 211). In each the embellishments resolve over the
+//! chord's own bass. So a change is in play from the first slice until the other chord is no longer stated,
+//! which settles the chord, and the bass moving first rules the chord out: it never arrived over its bass.
+//! Whether the other chord is still stated is read from the notes sounding, struck or held, since a chord held
+//! on has not given way to the one it embellished.
 
 use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
@@ -27,24 +38,33 @@ pub fn follow(
 ) -> Result<Option<ChangeInPlay>, Ruled> {
     let (slice, chord) = (context.slice, context.chord);
     let Some(bass) = slice.bass() else { return Ok(before) };
-    let states_other = states_another_chord(slice, chord);
     if let Some(change) = before {
-        return match (states_other, bass.midi == change.bass || !bass.attacked) {
-            (false, _) => Ok(None),
+        let sounds_other = sounds_another_chord(slice, chord);
+        let is_held = bass.midi == change.bass || !bass.attacked;
+        return match (sounds_other, is_held) {
+            (false, true) => Ok(None),
+            (false, false) if !change.from_start => Ok(None),
             (true, true) => Ok(Some(change)),
-            (true, false) => Err(Ruled::ChangeNotReturned),
+            _ => Err(Ruled::ChangeNotReturned),
         };
     }
-    if !states_other {
+    if !states_another_chord(slice, chord) {
         return Ok(None);
     }
     let previous = previous_bass(context.slices, context.index, bass);
     let is_step_or_held =
         previous.is_some_and(|previous| matches!(motion(&previous, bass), Motion::Same | Motion::Step(_)));
     match is_step_or_held || !bass.attacked {
-        true => Ok(Some(ChangeInPlay { bass: bass.midi })),
+        true => Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false })),
         false => Err(Ruled::ChangeByLeap),
     }
+}
+
+/// Returns the change in play at a chord's first slice: where the notes sounding there state another chord.
+pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
+    let bass = context.slice.bass()?;
+    let states_other = sounds_another_chord(context.slice, context.chord);
+    states_other.then_some(ChangeInPlay { bass: bass.midi, from_start: true })
 }
 
 /// Returns the note the bass came from: the note before it in its own line, or where its line enters after
@@ -62,6 +82,16 @@ fn previous_bass(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Sli
 /// changes no chord (Kostka, Payne and Almén 2023, p. 219), and the leading-tone triad it makes with the upper
 /// notes of a dominant is no change of chord either (p. 102; decision 11).
 pub fn states_another_chord(slice: &Slice, chord: Chord) -> bool {
+    holds_another_chord(slice, chord, true)
+}
+
+/// Returns whether the notes sounding in the slice, struck or held, hold a whole triad, as spelled, with a note
+/// outside `chord`, as `states_another_chord` reads them.
+fn sounds_another_chord(slice: &Slice, chord: Chord) -> bool {
+    holds_another_chord(slice, chord, false)
+}
+
+fn holds_another_chord(slice: &Slice, chord: Chord, needs_struck: bool) -> bool {
     let sevenths = [chord.root - 2, chord.root + 5].map(pitch_class);
     let is_seventh = |tpc: Tpc| sevenths.contains(&pitch_class(tpc));
     let is_outside = |tpc: Tpc| chord.member_index_enharmonic(tpc).is_none() && !is_seventh(tpc);
@@ -72,7 +102,7 @@ pub fn states_another_chord(slice: &Slice, chord: Chord) -> bool {
         is_outside(tpc) || (is_leading && chord.member_index_enharmonic(tpc).is_none())
     };
     let struck_outside = |tpc: Tpc| is_outside(tpc) || (leading_tone_triad && is_seventh(tpc));
-    if !slice.notes.iter().any(|note| note.attacked && struck_outside(note.tpc)) {
+    if !slice.notes.iter().any(|note| (note.attacked || !needs_struck) && struck_outside(note.tpc)) {
         return false;
     }
     let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);

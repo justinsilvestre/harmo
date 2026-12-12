@@ -6,7 +6,9 @@
 //! omitted without losing the flavor of the seventh chord" (p. 224), so a seventh chord is not in play until
 //! both have sounded. A member's letter sounding altered rules the chord out, as F♯ does D minor: where the
 //! chord would enter, whether or not the member itself sounds; as the chord goes on, unless the member sounds
-//! with it, where the altered note is a chromatic tone beside the member, however spelled.
+//! with it, where the altered note is a chromatic tone beside the member, however spelled, or unless its own
+//! line passes through it or turns on it by step, as a chromatic passing or neighbor tone does (G–G♯–A over C
+//! major; KPA p. 187): the note is then a nonchord tone, not the member altered.
 //!
 //! The fifth that may be left out is the perfect fifth. An augmented triad whose fifth has not sounded has the
 //! notes of the major triad on its root, which "E♭–G, fifth not heard" names as one unsettled reading
@@ -19,7 +21,9 @@
 
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::pitch::{Tpc, letter_index};
+use crate::rules::chord::nonchord_tone::{NonchordKind, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::score::slicing::SliceNote;
 use crate::theory::chord::Quality;
 
 /// The member whose absence rules a chord out.
@@ -57,7 +61,16 @@ pub fn missing(context: &ChordSliceContext) -> Option<Missing> {
     if chord.quality == Quality::Augmented && !is_spelled(2, members[2]) {
         return Some(Missing::Fifth);
     }
-    let judged = context.slice.notes.iter().filter(|note| context.is_opening || note.attacked);
+    let is_chromatic_tone = |note: &&SliceNote| {
+        let line = NoteLine::of(slices, context.index, note);
+        let kind = line.kind(false, false);
+        matches!(kind, Some(NonchordKind::PassingTone | NonchordKind::NeighboringTone))
+    };
+    let judged = context
+        .slice
+        .notes
+        .iter()
+        .filter(|note| context.is_opening || (note.attacked && !is_chromatic_tone(note)));
     let sounds = |tpc: Tpc| context.slice.notes.iter().any(|note| note.tpc == tpc);
     let is_altered = |heard: Tpc| {
         let against = |&tpc: &Tpc| letter_index(heard) == letter_index(tpc) && heard != tpc;
