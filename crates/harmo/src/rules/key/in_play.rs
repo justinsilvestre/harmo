@@ -167,6 +167,12 @@ fn tonic_triad_key(heard: &Heard) -> Option<Key> {
     (heard.members & 0b11 == 0b11).then_some(Key::new(heard.chord.root, mode))
 }
 
+/// Reports whether the chord is the tonic triad of `key` or of the key on the same tonic in the other mode, its
+/// root and third heard.
+pub fn is_local_tonic(heard: &Heard, key: Key) -> bool {
+    tonic_triad_key(heard).is_some_and(|triad| triad.tonic == key.tonic)
+}
+
 /// Reports whether the chord is `key`'s tonic triad, its root and third heard.
 pub fn is_tonic_triad(heard: &Heard, key: Key) -> bool {
     tonic_triad_key(heard) == Some(key)

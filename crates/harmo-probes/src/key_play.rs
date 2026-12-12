@@ -21,8 +21,12 @@ pub struct Tallies {
     /// Frames where the main expert's key is out of play, by what took it out.
     pub kinds: BTreeMap<String, u64>,
     /// The first frame of each stretch out of play, with its key, the label there and the kind.
-    pub places: Vec<(usize, usize, Key, Label, String)>,
+    pub places: Vec<Place>,
 }
+
+/// A stretch out of play: the piece, its first frame, the expert's key, the label there, the kind, and where a
+/// chord took the key out of play, that chord's frame and label.
+pub type Place = (usize, usize, Key, Label, String, Option<(usize, Label)>);
 
 pub fn probe(pieces: &[BenchPiece]) -> Tallies {
     let parts: Vec<Tallies> = pieces.par_iter().enumerate().map(|(i, p)| piece_tallies(i, p)).collect();
@@ -43,6 +47,7 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
     let mut tallies = Tallies::default();
     let (mut play, mut previous): (Option<KeyPlay>, Option<Label>) = (None, None);
     let mut reason = String::new();
+    let mut removed_at: Option<(usize, Label)> = None;
     let mut was_out = false;
     let mut area_start: Option<(Key, usize)> = None;
     for frame in 0..labels.len() {
@@ -57,8 +62,10 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
             let after = before.after(&segment_of(label, at[frame] as u32), &piece.slices);
             if before.holds(label.key) && !after.holds(label.key) {
                 reason = removal(&before, &after);
+                removed_at = Some((frame, label));
             } else if !after.holds(label.key) && !before.holds(label.key) && !was_out {
                 reason = format!("not brought into play: {}", kind_of(&before, &label));
+                removed_at = None;
             }
             play = Some(after);
         }
@@ -68,7 +75,7 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
             let when = if since < 64 { "within 8 qn of the expert's change" } else { "later in the area" };
             *tallies.kinds.entry(format!("{when}: {reason}")).or_default() += 1;
             if !was_out {
-                tallies.places.push((piece_index, frame, label.key, label, reason.clone()));
+                tallies.places.push((piece_index, frame, label.key, label, reason.clone(), removed_at));
             }
         }
         was_out = out;

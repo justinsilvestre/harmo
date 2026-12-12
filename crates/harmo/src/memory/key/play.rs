@@ -14,7 +14,7 @@
 
 use crate::engine::model::KeySegment;
 use crate::rules::key::in_play::{
-    Heard, Lead, cadence, goes_on_in, is_tonic_triad, lead_of, new_key, settle_mode,
+    Heard, Lead, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, new_key, settle_mode,
 };
 use crate::rules::key::opening::holds_notes_so_far;
 use crate::score::slicing::Slice;
@@ -72,6 +72,13 @@ impl KeyPlay {
     }
 
     /// Returns the keys in play once `segment` is heard.
+    ///
+    /// The tonic triad of the key in play, in either mode, keeps that key in play and settles its mode: a change
+    /// of mode "is no modulation" (Kostka, Payne and Almén 2023, p. 300). A cadence confirms the key in play only
+    /// where that key was in play before its tonic arrived: the cadential progression is one "in the key held"
+    /// (docs/design/listener-state.md, "A cadence under way"), and the applied dominant that brings a key in with
+    /// its tonic tonicizes it, and "a tonicized region does not receive cadential confirmation" (Caplin 2024,
+    /// p. 591).
     pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
         let (chord, bass, members) =
             (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
@@ -79,11 +86,12 @@ impl KeyPlay {
         let mut play = KeyPlay { lead: lead_of(chord, bass, members), ..self };
         play.opening &= !settles(self.lead, &heard, self.established);
         let (held, local) = (self.established, self.in_play);
-        let entered = new_key(held, local, self.lead, &heard);
-        let kept = local.filter(|&local| !goes_on_in(held, local, self.lead, &heard));
+        let own_tonic = local.is_some_and(|local| is_local_tonic(&heard, local));
+        let entered = new_key(held, local, self.lead, &heard).filter(|_| !own_tonic);
+        let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, self.lead, &heard));
         play.in_play = entered.or(kept).map(|local| settle_mode(local, &heard));
         match cadence(self.lead, &heard) {
-            Some(key) if play.in_play.is_some_and(|local| local.tonic == key.tonic) => {
+            Some(key) if local.is_some_and(|local| local.tonic == key.tonic) => {
                 KeyPlay { established: key, in_play: None, opening: false, ..play }
             }
             Some(key) if key.tonic == held.tonic => KeyPlay { in_play: None, opening: false, ..play },
