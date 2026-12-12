@@ -51,3 +51,16 @@ fn a_chromatic_tone_beside_a_member_sounding_with_it_leaves_the_chord_going_on()
     ]);
     assert!(hear_through(&slices, chord("F#", Quality::Major), 0, 1).is_ok());
 }
+
+#[test]
+fn an_augmented_triad_whose_fifth_has_not_sounded_is_ruled_out() {
+    let slices = slices(&[(0.0, &[("Eb", 51, 1, true), ("G", 55, 2, true)])]);
+    let heard = hear_through(&slices, chord("Eb", Quality::Augmented), 0, 0);
+    assert_eq!(heard, Err(Ruled::Unstated(Missing::Fifth)));
+}
+
+#[test]
+fn an_augmented_triad_whose_fifth_sounds_is_held() {
+    let slices = slices(&[(0.0, &[("Eb", 51, 1, true), ("G", 55, 2, true), ("B", 59, 3, true)])]);
+    assert!(hear_through(&slices, chord("Eb", Quality::Augmented), 0, 0).is_ok());
+}

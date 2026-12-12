@@ -66,10 +66,14 @@ fn add_whole_readings(offers: &mut LayerOffers, whole: &[Label]) {
 }
 
 /// Returns the keys, chords and numerals of the slice heard now that `pool` offers one layer at a time.
+/// In the search that holds a listener state, a past's key and chord are offered by layer only as part of a
+/// reading offered whole, where the notes heard judge it (`add_whole_readings`), not by its shortfall: its standing
+/// is a score, and the gap tells nothing about a past.
 pub fn layer_offers_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> LayerOffers {
     let (best, close) = candidates_from(heard, pool, config);
-    let readings =
-        close.into_iter().filter_map(|n| Some((pool.score(heard, n), heard.reading_at(n, heard.now())?)));
+    let pasts_by_shortfall = !heard.merged().at_every_slice;
+    let close = close.into_iter().filter(|&h| pasts_by_shortfall || !pool.is_merged(h));
+    let readings = close.filter_map(|n| Some((pool.score(heard, n), heard.reading_at(n, heard.now())?)));
     layer_offers(&readings.collect::<Vec<_>>(), best, &config.layer_limits())
 }
 

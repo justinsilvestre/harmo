@@ -67,3 +67,31 @@ fn a_note_whose_line_stops_on_it_leaves_the_chord_in_play() {
     ]);
     assert!(hear_through(&slices, chord("C", Quality::Major), 1, 2).is_ok());
 }
+
+/// The slices of a B struck again above the bass, a member of the E major triad where it began, under a chord that
+/// lacks it.
+fn struck_again_over_e_major() -> Vec<harmo::score::slicing::Slice> {
+    slices(&[
+        (0.0, &[("E", 40, 1, true), ("G#", 56, 2, true), ("B", 59, 3, true)]),
+        (1.0, &[("E", 40, 1, true), ("C#", 61, 2, true), ("A#", 70, 4, true), ("B", 59, 3, true)]),
+        (1.5, &[("E", 40, 1, false), ("C#", 61, 2, false), ("A#", 70, 4, false), ("B", 59, 3, true)]),
+        (2.0, &[("E", 40, 1, true), ("G#", 56, 2, true), ("B", 59, 3, true)]),
+    ])
+}
+
+#[test]
+fn a_note_struck_again_above_the_bass_from_a_triad_it_began_in_is_a_pedal_point() {
+    let slices = struck_again_over_e_major();
+    assert!(hear_through(&slices, chord("A#", Quality::Diminished), 1, 2).is_ok());
+}
+
+#[test]
+fn a_note_struck_again_that_began_outside_any_triad_rules_the_chord_out() {
+    let slices = slices(&[
+        (0.0, &[("E", 40, 1, true), ("B", 59, 3, true)]),
+        (1.0, &[("E", 40, 1, true), ("C#", 61, 2, true), ("A#", 70, 4, true), ("B", 59, 3, true)]),
+        (1.5, &[("E", 40, 1, false), ("C#", 61, 2, false), ("A#", 70, 4, false), ("B", 59, 3, true)]),
+        (2.0, &[("E", 40, 1, true), ("G#", 56, 2, true), ("B", 59, 3, true)]),
+    ]);
+    assert_eq!(hear_through(&slices, chord("A#", Quality::Diminished), 1, 2), Err(Ruled::NoKind));
+}

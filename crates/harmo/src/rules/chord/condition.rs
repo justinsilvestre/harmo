@@ -4,7 +4,7 @@
 //! play) and from the notes from the slice on, never from where the chord began.
 //!
 //! A chord is ruled out where:
-//! - a seventh chord's root or seventh has not sounded, or a member is missing while its letter sounds
+//! - a seventh chord's root or seventh, or an augmented triad's fifth, has not sounded, or a member is missing while its letter sounds
 //!   altered (`stated`);
 //! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`);
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
@@ -39,6 +39,7 @@ impl Ruled {
         match self {
             Ruled::Unstated(Missing::Root) => "seventh chord without its root",
             Ruled::Unstated(Missing::Seventh) => "seventh chord without its seventh",
+            Ruled::Unstated(Missing::Fifth) => "augmented triad without its fifth",
             Ruled::Unstated(Missing::Altered) => "member sounds altered",
             Ruled::NoKind => "no kind",
             Ruled::UnansweredAnticipation => "anticipates no chord",

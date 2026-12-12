@@ -8,7 +8,12 @@
 //! chord would enter, whether or not the member itself sounds; as the chord goes on, unless the member sounds
 //! with it, where the altered note is a chromatic tone beside the member, however spelled.
 //!
-//! For the root and seventh, the members heard are those of the state; the notes up to the look-ahead past
+//! The fifth that may be left out is the perfect fifth. An augmented triad whose fifth has not sounded has the
+//! notes of the major triad on its root, which "E♭–G, fifth not heard" names as one unsettled reading
+//! (docs/design/listener-state.md, principles 1 and 2): its raised fifth is the member that identifies it, so it is
+//! not in play until that member has sounded.
+//!
+//! For the root, seventh and raised fifth, the members heard are those of the state; the notes up to the look-ahead past
 //! the slice count too, since the look-ahead is the point at which a moment is reported, and a seventh that
 //! sounds by then is heard as part of the chord from its start (p. 219).
 
@@ -22,6 +27,8 @@ use crate::theory::chord::Quality;
 pub enum Missing {
     Root,
     Seventh,
+    /// The raised fifth of an augmented triad.
+    Fifth,
     /// A member whose letter sounds altered.
     Altered,
 }
@@ -46,6 +53,9 @@ pub fn missing(context: &ChordSliceContext) -> Option<Missing> {
         if !is_spelled(3, members[3]) {
             return Some(Missing::Seventh);
         }
+    }
+    if chord.quality == Quality::Augmented && !is_spelled(2, members[2]) {
+        return Some(Missing::Fifth);
     }
     let judged = context.slice.notes.iter().filter(|note| context.is_opening || note.attacked);
     let sounds = |tpc: Tpc| context.slice.notes.iter().any(|note| note.tpc == tpc);
