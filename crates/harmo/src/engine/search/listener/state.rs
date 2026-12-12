@@ -34,6 +34,7 @@ pub struct ListenerState {
     pub bass: Tpc,
     /// Bit i is set once chord member i may be the bass (`Bass::possible`).
     pub basses: u8,
+    /// The bass held under the chord, by pitch class, while the chord leaves it out (`pedal_of`).
     pub held_bass: Option<HeldBass>,
     /// The notes outside the chord whose kind is not yet shown, and a change of chord in play.
     pub listening: ChordListening,
@@ -73,7 +74,7 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         members_heard: heard.members_heard,
         bass: heard.bass_tpc(),
         basses: heard.bass.possible,
-        held_bass: heard.held_bass,
+        held_bass: pedal_of(heard.held_bass, heard.chord),
         listening: heard.listening,
         function: segment.function,
         play,
@@ -81,6 +82,16 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         expectations,
     };
     (state, memory.play)
+}
+
+/// Returns the held bass as the conditions read it: by pitch class (a pedal "may be struck again", Kostka, Payne
+/// and Almén 2023, pp. 210–211), and only while the chord leaves it out. Under a chord that has it as a member,
+/// the pedal has ended "as a chord tone" (p. 210): the conditions judge only notes outside the chord by it, and a
+/// note held on into the next chord begins as a chord tone of this one whatever came before
+/// (`held_bass_by_pitch_class`).
+fn pedal_of(held: Option<HeldBass>, chord: Chord) -> Option<HeldBass> {
+    let held = held.filter(|held| chord.member_index_enharmonic(held.tpc).is_none())?;
+    Some(HeldBass { midi: held.midi.rem_euclid(12), ..held })
 }
 
 /// Reports whether the chord may be the goal of the dominant before it: a major or minor triad on the tonic the

@@ -17,7 +17,7 @@ use crate::engine::search::listener::chord::{EntryRead, entry_read};
 use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::{LayerScores, Opening};
-use crate::engine::search::segment_extension::held_bass_after;
+use crate::engine::search::segment_extension::{held_bass_after, held_bass_by_pitch_class};
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::KeyPlay;
 use crate::rules::key::opening::holds_notes;
@@ -235,7 +235,8 @@ impl Exits {
         Some(state_of(&segment, &memory, moment.slices).0)
     }
 
-    /// Returns the bass held into the opened segment from the last chord of the history of one exit.
+    /// Returns the bass held into the opened segment from the last chord of the history of one exit, as the search
+    /// that holds a listener state holds it (`held_bass_by_pitch_class`).
     fn held_bass_after(
         &self,
         position: usize,
@@ -244,7 +245,13 @@ impl Exits {
     ) -> Option<HeldBass> {
         let chord_hypothesis = self.chords[self.keys[position].chord_exit].chord_hypothesis;
         (chord_hypothesis != ChordHypothesisId::NONE)
-            .then(|| held_bass_after(&moment.layers.chord.get(chord_hypothesis).unit, opened.chord, moment))
+            .then(|| {
+                held_bass_by_pitch_class(
+                    &moment.layers.chord.get(chord_hypothesis).unit,
+                    opened.chord,
+                    moment,
+                )
+            })
             .flatten()
     }
 
