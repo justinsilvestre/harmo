@@ -17,6 +17,15 @@ use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::theory::key::Key;
 use state::Memories;
 
+/// The rule weights and parameters that the search holding a listener state sets, unless they are given otherwise,
+/// where docs/design/listener-state.md finds a rule without a source or against its own:
+/// - `key.absent_tonic` is off: no page says an area whose tonic chord never sounds is a tonicization, and a modulating
+///   transition "ending on dominant harmony" of the new key (Caplin 2024, p. 588) suggests otherwise;
+/// - the natural minor profile of `key.context_profile` is off (see its `natural_minor` parameter);
+/// - `function.minor_scale` is on, adding the readings in minor that the vocabulary leaves out.
+pub const RULE_OVERRIDES: &[(&str, f32)] =
+    &[("key.absent_tonic", 0.0), ("key.context_profile.natural_minor", 0.0), ("function.minor_scale", 1.0)];
+
 /// Holds one of the hypotheses not ruled out for each listener state they leave, best-scoring first, each with
 /// the pasts merged into it, given the keys that signs have settled the opening reading on so far.
 pub fn hold(

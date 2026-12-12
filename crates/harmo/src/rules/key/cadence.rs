@@ -4,7 +4,7 @@ use crate::engine::key::contexts::KeyTransitionContext;
 use crate::engine::key::hooks::KeyHook;
 use crate::engine::model::KeySegment;
 use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};
-use crate::rules::sources::KOSTKA_PAYNE_ALMEN_2023;
+use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024};
 use crate::theory::chord::Quality;
 
 pub const RULES: &[Rule] = &[Rule {
@@ -14,10 +14,20 @@ pub const RULES: &[Rule] = &[Rule {
     summary: "Prefer keys confirmed by a perfect authentic cadence: a root-position V or V7 followed by \
               a root-position I on a strong beat. A cadence in a new key is what confirms a modulation, \
               while the same chords heard as applied chords of the old key earn nothing here.",
-    citations: &[Citation {
-        source: KOSTKA_PAYNE_ALMEN_2023,
-        locator: "pp. 298–299 (evidence that convinces the listener of a modulation)",
-    }],
+    citations: &[
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 23 (the role of a cadential progression is to confirm a tonal center)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 588 (a modulation's new tonic is confirmed as such by cadential function)",
+        },
+        Citation {
+            source: BURSTEIN_STRAUS_2016,
+            locator: "p. 374 (a modulation is, most importantly, confirmed with a cadence)",
+        },
+    ],
     principles: &[],
     explainers: &[],
     default_weight: 0.375,

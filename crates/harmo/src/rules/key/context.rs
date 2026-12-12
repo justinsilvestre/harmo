@@ -69,7 +69,7 @@ pub const RULES: &[Rule] = &[Rule {
     }],
     explainers: &[Explainer::KeySlice(assess_context_fit)],
     default_weight: 0.5,
-    params: &[MODAL_LOOK_BACK],
+    params: &[MODAL_LOOK_BACK, NATURAL_MINOR],
     hooks: &[Hook::Key(KeyHook::Slice(context_fit))],
 }];
 
@@ -80,6 +80,17 @@ const MODAL_LOOK_BACK: Param = Param {
     default: 64.0,
     unit: "quarter notes",
     provenance: "measured: 6083e2a, round 5 (32 / 48 / 64 / 96: tune full +0.03 / +0.04 / +0.03 / +0.03, both offered 21.02 / 21.07 / 21.10 / 21.09); measured: sweeps/round7-constants.json and round7-constants-refine.json, round 7 (8 / 16 / 24 / 32 / 48 / 96 / 128: tune full +0.07 / +0.07 / +0.05 / +0.03 / +0.01 / +0.01 / -0.00; 16 gives +0.07 [-0.03, +0.20] and tune both offered -0.15 [-0.29, -0.05]; kept)",
+};
+
+/// Whether a minor key is scored with the natural minor profile where `MODAL_LOOK_BACK` finds its leading tone
+/// absent. The search that holds a listener state switches it off: the raised seventh degree establishes a minor key
+/// (Burstein and Straus 2016, p. 300), and the natural minor profiles describe folk songs (Temperley 2007, p. 91).
+const NATURAL_MINOR: Param = Param {
+    index: 1,
+    name: "natural_minor",
+    default: 1.0,
+    unit: "switch",
+    provenance: "trial: listener-core step 3 (docs/design/listener-state.md finds the switch against its own sources)",
 };
 
 fn context_fit(context: &KeySliceContext, params: &[f64]) -> f32 {
@@ -100,7 +111,9 @@ pub fn assess_context_fit<R: Recorder>(context: &KeySliceContext, params: &[f64]
     let key = context.reading.function.key;
     let tonic = pitch_class(key.tonic) as usize;
     let look_back = MODAL_LOOK_BACK.read(params);
-    let is_modal = key.mode == Mode::Minor && is_modal_minor(context.pitch, context.slice, tonic, look_back);
+    let is_modal = NATURAL_MINOR.read(params) != 0.0
+        && key.mode == Mode::Minor
+        && is_modal_minor(context.pitch, context.slice, tonic, look_back);
     let logs = if is_modal { natural_minor_logs() } else { profile_logs(key.mode) };
     let fit: f32 = (0..12).map(|pc| weights[pc] * logs[(pc + 12 - tonic) % 12]).sum();
     let score = fit / total * context.slice.duration as f32;

@@ -41,6 +41,7 @@ pub fn default_rules() -> Vec<Rule> {
         key::phrase_close::RULES,
         key::opening_tonic::RULES,
         function::vocabulary::RULES,
+        function::minor_scale::RULES,
         function::progression::RULES,
         function::goal::RULES,
         chord::augmented_sixth::RULES,
