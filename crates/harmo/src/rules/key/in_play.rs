@@ -21,6 +21,7 @@
 //!   p. 121); at K's tonic after its dominant, the sign by which any key comes in; or at a cadence in K.
 
 use crate::engine::model::Category;
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::sign::{resolves_to_dominant, sounds_foreign_members};
@@ -81,6 +82,7 @@ pub fn new_key(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard)
         tonic_six_four(held, heard),
         tonic_after_dominant(held, local, lead, heard),
         direct(held, heard),
+        relative_dominant(held, heard),
     ];
     signs.into_iter().flatten().find(|&key| is_new(key))
 }
@@ -106,7 +108,7 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
 /// p. 304).
 fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
     let key = tonic_triad_key(heard)?;
-    let foreign_leading_tone = !held.is_scale_tone(key.tonic + 5);
+    let foreign_leading_tone = !held.is_scale_tone(key.tonic + 5) || relative_unmarked(held, key);
     let resolves = resolves_to_dominant(key, heard.slices, heard.index);
     (heard.bass == key.tonic + 1 && foreign_leading_tone && resolves).then_some(key)
 }
@@ -127,7 +129,27 @@ fn direct(held: Key, heard: &Heard) -> Option<Key> {
     let foreign = sounds_foreign_members(heard.chord, held, heard.slices, heard.index)
         && !is_diatonic(heard.chord, held);
     let key = tonic_triad_key(heard)?;
-    (starts_phrase && foreign && interpret(held, heard.chord).is_empty()).then_some(key)
+    let unmarked = relative_unmarked(held, key);
+    (starts_phrase && (unmarked || foreign && interpret(held, heard.chord).is_empty())).then_some(key)
+}
+
+/// Returns the relative major of a minor key held, where the trial of decision 8's alternative brings it in at its
+/// dominant, a major triad or dominant seventh on the subtonic, its root and third heard, as any key's applied
+/// dominant brings it in.
+fn relative_dominant(held: Key, heard: &Heard) -> Option<Key> {
+    let relative = Key::new(held.tonic - 3, Mode::Major);
+    let dominant = matches!(heard.chord.quality, Quality::Major | Quality::DominantSeventh)
+        && heard.chord.root == relative.tonic + 1
+        && heard.members & 0b11 == 0b11;
+    (dominant && relative_unmarked(held, relative)).then_some(relative)
+}
+
+/// Reports whether the trial of decision 8's alternative waives, for this key, the notes foreign to the key held
+/// that a sign of a key needs: the key is the relative major of the minor key held.
+fn relative_unmarked(held: Key, key: Key) -> bool {
+    is_on(Alternative::RelativeAnySign)
+        && held.mode == Mode::Minor
+        && key == Key::new(held.tonic - 3, Mode::Major)
 }
 
 /// Reports whether the music goes on in the key held, ending the span of the key in play: a chord the key held has

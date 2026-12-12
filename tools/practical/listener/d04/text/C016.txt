@@ -1,0 +1,30 @@
+C016: quartets-beethoven-ludwig-van-op130-2, measure 9, time 32 (quarter notes from the start)
+judging point: time 40 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: I6
+chord to judge: iii6 in Db (D-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 32
+--- expert (main)
+m7         24.00   bb: VI7 [GbMM7]
+m7         25.00   bb: iv65 [Ebmm7]
+m7         26.00   bb: V7 [FMm7]
+m7         27.00   bb: V [FM]
+m8         28.00   bb: i [Bbm]
+m9         32.00   Db: I6 [DbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 24: Gb2 Bb3 Db4 [F3]
+  m7 25: Gb2 Eb3 Bb3 C4
+  m7 25.5: Db4 [Gb2 Eb3 Bb3]
+  m7 26: F2 C3 A3 Eb4
+  m7 27: F2 F3 A3 C4
+  m8 28: Bb2 F3 Bb3
+  m9 32: Ab2 F4 Ab4 Db5   <== the moment
+  m9 33: Ab3 C5 [F4 Ab4]
+  m9 33.5: Db5 [Ab3 F4 Ab4]
+  m9 34: Gb4 Eb5 [Ab4]
+  m9 35: Ab3 Eb5
+  m10 36: Ab2 F4 Ab4 Db5
+  m10 37: Ab3 Ab5 [F4 Ab4]
+  m10 38: Eb4 Gb5 [Ab4]
+  m10 39: Ab3 Gb4 Eb5
+  m11 40: Ab2 F4 Ab4 Db5   (last onset heard by the judging point)

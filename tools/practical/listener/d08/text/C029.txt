@@ -1,0 +1,60 @@
+C029: openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-09-hier-liegt-ein-spielmann-begraben, measure 13, time 24 (quarter notes from the start)
+judging point: time 32 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+chord to judge: V7/III in b (B minor), as a Roman numeral
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-09-hier-liegt-ein-spielmann-begraben around 24
+--- expert (main)
+m9         16.00   D: V7 [AMm7]
+m10        18.00   D: I [DM]
+m11        20.00   D: V7 [AMm7]
+m12        22.00   D: I [DM]
+m13        24.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 16: D3 A3 E4 G4 C#5
+  m9 16.25: C#5 [D3 A3 C#5]
+  m9 16.5: D3 A3 E4 G4 D5
+  m9 16.75: C#5 [D3 A3 D5]
+  m9 17: D3 A3 E4 G4 E5
+  m9 17.25: C#5 [D3 A3 E5]
+  m9 17.5: D3 A3 E4 G4 C#5
+  m9 17.75: C#5 [D3 A3 C#5]
+  m10 18: D3 A3 F#4 A4 D5
+  m10 18.25: D5 [D3 A3 D5]
+  m10 18.5: D3 A3 F#4 A4
+  m10 18.75: D5 [D3 A3 A4]
+  m10 19: D3 A3 F#4 A4
+  m10 19.25: D5 [D3 A3 A4]
+  m10 19.5: D3 A3 F#4 A4
+  m10 19.75: D5 [D3 A3 A4]
+  m11 20: D3 A3 E4 G4 A4
+  m11 20.25: C#5 [D3 A3 A4]
+  m11 20.5: D3 A3 E4 G4 [A4]
+  m11 20.75: C#5 [D3 A3 A4]
+  m11 21: D3 A3 E4 G4
+  m11 21.25: C#5 [D3 A3 G4]
+  m11 21.5: D3 A3 E4 G4
+  m11 21.75: C#5 [D3 A3 E4]
+  m12 22: D3 A3 D4 F#4 A4
+  m12 22.25: D5 [D3 A3 D4]
+  m12 22.5: D3 A3 F#4 A4 [D4]
+  m12 22.75: D5 [D3 A3 D4]
+  m12 23: D3 A3 F#4 A4
+  m12 23.5: D3 A3 A4
+  m13 24: A3 E4 G4 C#5   <== the moment
+  m13 24.5: A3 E4 G4 E5
+  m13 25: A3 E4 G4 C#5
+  m13 25.5: A3 E4 G4 E5
+  m14 26: A3 D4 F#4 D5
+  m14 26.5: A3 D4 F#4 F#5
+  m14 27: A3 D4 F#4 D5
+  m14 27.5: A3 D4 F#4 A4
+  m15 28: A3 E4 G4
+  m15 28.5: A3 E4 G4 A4
+  m15 29: A3 E4 G4 B4
+  m15 29.5: A3 E4 G4 C#5
+  m16 30: A3 D4 F#4 D5
+  m16 30.5: A3 D4 F#4 F#5
+  m16 31: A3 D4 F#4 A5
+  m16 31.5: A3 D4 F#4 A4
+  m17 32: A3 E4 G4 C#5   (last onset heard by the judging point)

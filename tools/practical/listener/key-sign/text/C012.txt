@@ -1,0 +1,34 @@
+C012: quartets-haydn-franz-joseph-op20-no1-2, measure 26, time 76 (quarter notes from the start)
+judging point: time 84 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V43
+chord to judge: V43/IV in Bb (B-flat major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no1-2 around 76
+--- expert (main)
+m23        69.00   Bb: IV6 [EbM]
+m24        70.00   Bb: I [BbM]
+m25        73.00   Eb: I [EbM]
+m26        76.00   Eb: V43 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m23 68: F3 Ab3 F4 [Bb4]
+  m23 68.75: D4 [F3 Ab3 Bb4]
+  m23 69: G3 Eb4 [Bb4]
+  m23 69.75: Eb3 G4 [Bb4]
+  m24 70: Bb2 D3 F4 [Bb4]
+  m24 70.75: Bb3 [Bb2 D3 F4]
+  m24 71: C4
+  m24 71.75: D4
+  m24 72: Eb4
+  m24 72.75: G4
+  m25 73: Eb2 G3 Eb4 Bb4
+  m25 74: Bb4
+  m25 75: Eb4 G4 Bb4 Eb5
+  m26 76: F4 Ab4 D5 [Bb4]   <== the moment
+  m26 77: Bb4
+  m26 78: F4 Ab4 Bb4
+  m26 78.75: D5 [F4 Ab4 Bb4]
+  m27 79: Eb4 G4 Eb5 [Bb4]
+  m27 80: Eb5
+  m27 81: Eb4 G4 Bb4 G5
+  m28 82: D4 F4 Bb4 Ab5
+  m28 84: D2 D3 Ab3   (last onset heard by the judging point)

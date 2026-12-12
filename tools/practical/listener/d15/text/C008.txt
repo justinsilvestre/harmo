@@ -1,0 +1,25 @@
+C008: quartets-haydn-franz-joseph-op20-no1-2, measure 39, time 115 (quarter notes from the start)
+judging point: time 123 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I64
+chord to judge: V7 in Eb (E-flat major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no1-2 around 115
+--- expert (main)
+m37       109.00   Eb: viio65/V [Add7]
+m38       112.00   Eb: V7 [BbMm7]
+m39       115.00   Eb: I64 [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m37 110: Eb4 A4 Gb5 [C4]
+  m37 111: Eb4 A4 Gb5 [C4]
+  m38 112: Eb4 A4 Gb5 [C4]
+  m38 113: F4 F5 [C4 A4]
+  m38 114: Gb4 Eb5 [C4 A4]
+  m39 115: Bb3 G4 Bb4 Eb5   <== the moment
+  m39 117: Ab4 F5 [Bb3]
+  m39 117.5: F4 D5 [Bb3 Ab4]
+  m40 118: Eb3 Eb4 G4 Eb5
+  m40 120: G4 Bb4
+  m40 120.75: Eb4 G4
+  m41 121: Ab4 C5
+  m41 122: Ab4 C5
+  m41 123: F4 Ab4   (last onset heard by the judging point)

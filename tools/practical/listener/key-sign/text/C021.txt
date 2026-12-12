@@ -1,0 +1,78 @@
+C021: quartets-beethoven-ludwig-van-op018-no2-2, measure 38, time 101 (quarter notes from the start)
+judging point: time 109 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: ii6
+chord to judge: i in g (G minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-2 around 101
+--- expert (main)
+m34        93.00   C: I [CM]
+m34        94.00   C: ii6 [Dm]
+m35        95.00   C: I64 [CM]
+m35        96.00   C: V65 [GMm7]
+m35        96.50   C: V7 [GMm7]
+m36        97.00   C: I [CM]
+mX3        98.00   F: viio7/ii [F#dd7]
+m38       101.00   F: ii6 [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 93: C3 C4 E5
+  m34 93.25: C4 E5 [C3 C4]
+  m34 93.5: D4 D5
+  m34 93.75: E4 C5
+  m34 94: F3 A3 D4 F5
+  m34 94.25: F3 A3 D4 F5
+  m34 94.5: E3 G3 E4 G5
+  m34 94.75: D3 F3 F4 A5
+  m35 95: G3 C4 E4 G5
+  m35 95.25: C4 E4 G5 [G3]
+  m35 95.5: B3 D4 F5
+  m35 95.75: C4 E5
+  m35 96: B2 G3 F4 D5
+  m35 96.25: B2 G3 F4 D5
+  m35 96.5: A2 G3 F4 G5
+  m35 96.75: G2 G3 F4 B4
+  m36 97: C3 G3 E4 C5
+  mX3 98: Eb5
+  mX3 98.25: Eb5
+  mX3 98.5: D5
+  mX3 98.75: C5
+  m37 99: A4 C5
+  m37 99.25: A4 C5
+  m37 99.5: G4 Bb4
+  m37 99.75: F#4 A4
+  m37 100: Eb4 A4 C5 F#5
+  m37 100.25: Eb4 A4 C5 F#5
+  m37 100.5: D4 Bb4 G5
+  m37 100.75: C4 A4 C5 A5
+  m38 101: Bb3 D4 D5 Bb5   <== the moment
+  m38 101.25: Bb3 D4 Bb5 [D5]
+  m38 101.5: A3 C4 C6
+  m38 101.75: G3 Bb3 D6
+  m38 102: D5
+  m38 102.25: D5
+  m38 102.5: C5
+  m38 102.75: Bb4
+  m39 103: G4 Bb4
+  m39 103.25: G4 Bb4
+  m39 103.5: F4 A4
+  m39 103.75: E4 G4
+  m39 104: Db4 G4 Bb4 E5
+  m39 104.25: Db4 G4 Bb4 E5
+  m39 104.5: C4 A4 F5
+  m39 104.75: Bb3 G4 Bb4 G5
+  m40 105: A3 C4 C5 A5
+  m40 105.25: A3 C4 A5 [C5]
+  m40 105.5: G3 Bb3 Bb5
+  m40 105.75: F3 A3 C6
+  m40 106: C3 F3 A4 A5
+  m40 106.25: F3 A4 A5 [C3]
+  m40 106.5: G3 C4 G4 G5
+  m40 106.75: A3 F4 F5 [C4]
+  m41 107: C3 E3 Bb4 Bb5
+  m41 107.25: E3 Bb4 Bb5 [C3]
+  m41 107.5: F3 C4 A4 A5
+  m41 107.75: G3 G4 G5 [C4]
+  m41 108: C3 F3 A4 A5
+  m41 108.25: F3 A4 A5 [C3]
+  m41 108.5: G3 C4 G4 G5
+  m41 108.75: A3 F4 F5 [C4]
+  m42 109: C3 Bb3 E4 E5   (last onset heard by the judging point)

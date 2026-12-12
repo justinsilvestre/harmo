@@ -1,0 +1,27 @@
+C024: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 6, time 21 (quarter notes from the start)
+judging point: time 29 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: viio6
+chord to judge: viio6 in D (D major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 21
+--- expert (main)
+m4         14.00   a: III [CM]
+m5         16.00   a: VII [GM]
+m6         20.00   d: viio6 [C#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 14: C3 C5 E5
+  m4 15: C3 C5 E5
+  m5 16: G3 B4 D5
+  m5 17: G4 [G3 B4]
+  m5 17.5: A4 [G3 B4]
+  m5 18: G3 B4
+  m5 18.5: C5 [G3 B4]
+  m5 19: G3 B4 D5
+  m5 19.5: B4 [G3 B4]
+  m6 20: E3 G4 C#5
+  m6 21: D5 [E3 G4]   <== the moment
+  m6 22: C#5 [E3 G4]
+  m7 24: D3 A4 D5
+  m8 28: G3
+  m8 28.5: A3 [G3]
+  m8 29: B3 [G3]   (last onset heard by the judging point)

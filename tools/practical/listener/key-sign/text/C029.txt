@@ -1,0 +1,81 @@
+C029: piano-sonatas-mozart-wolfgang-amadeus-k282-1, measure 16, time 62.5 (quarter notes from the start)
+judging point: time 70.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7/ii | f: V7
+chord to judge: V7 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k282-1 around 62.5
+--- expert (main)
+m14        55.00   Bb: V7 [FMm7]
+m15        56.00   Bb: I [BbM]
+m15        57.00   Bb: V7 [FMm7]
+m15        58.00   Bb: I [BbM]
+m15        59.25   Eb: V7 [BbMm7]
+m16        60.00   Eb: viio2/ii [Edd7]
+m16        62.00   Eb: V7/ii [CMm7]
+--- expert (DT)
+m14        55.00   Bb: V7 [FMm7]
+m15        56.00   Bb: I [BbM]
+m15        57.00   Bb: V7 [FMm7]
+m15        58.00   Bb: I [BbM]
+m15        59.00   Bb: V7/IV [BbMm7]
+m16        60.00   f: viio2 [Edd7]
+m16        62.00   f: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m14 54.5: E5 [F4 Bb4]
+  m14 54.75: F5 [F4 Bb4]
+  m14 55: C5
+  m14 55.5: F3 A3 Eb4 [C5]
+  m14 55.75: Bb4 [F3 A3 Eb4]
+  m14 55.875: C5 [F3 A3 Eb4]
+  m15 56: Bb3 D4 Bb4
+  m15 56.25: D4 F4 [Bb4]
+  m15 56.5: C4 Eb4
+  m15 56.75: Bb3 D4
+  m15 57: Eb5
+  m15 57.25: A3 C4 [Eb5]
+  m15 57.5: G3 Bb3
+  m15 57.75: F3 A3
+  m15 58: Bb2 Bb3 D5
+  m15 58.25: Bb3 [Bb2 Bb3]
+  m15 58.375: D4 [Bb2 Bb3]
+  m15 58.5: C4 [Bb2 Bb3]
+  m15 58.625: Eb4 [Bb2 Bb3]
+  m15 58.75: D4 [Bb2 Bb3]
+  m15 58.875: F4 [Bb2 Bb3]
+  m15 59: Eb4
+  m15 59.125: G4
+  m15 59.25: F4
+  m15 59.375: Ab4
+  m15 59.5: G4
+  m15 59.625: Bb4
+  m15 59.75: Ab4
+  m15 59.875: C5
+  m16 60: Db4 E4 G4 Bb4
+  m16 60.375: C5 [Db4 E4 G4]
+  m16 60.5: Bb4 [Db4 E4 G4]
+  m16 61: Db4 E4 G4 [Bb4]
+  m16 61.5: Bb5 [Db4 E4 G4]
+  m16 62: C4 E4 G4 [Bb5]
+  m16 62.5: G5 [C4 E4 G4]   <== the moment
+  m16 63: C4 E4 G4 E5
+  m16 63.5: Bb4 [C4 E4 G4]
+  m17 64: C4 F4 Bb4
+  m17 64.25: A4 [C4 F4]
+  m17 64.5: A4 [C4 F4]
+  m17 65: C4 F4 [A4]
+  m17 65.5: Ab4 [C4 F4]
+  m17 66: C4 Eb4 [Ab4]
+  m17 66.5: Ab4 [C4 Eb4]
+  m17 67: Cb4 Eb4 [Ab4]
+  m17 67.5: Ab4 [Cb4 Eb4]
+  m18 68: Bb3 D4 [Ab4]
+  m18 68.25: Ab5 [Bb3 D4]
+  m18 68.5: G5 [Bb3 D4]
+  m18 68.75: Ab5 [Bb3 D4]
+  m18 69: Bb3 Ab4
+  m18 69.25: F5 [Bb3 Ab4]
+  m18 69.5: E5 [Bb3 Ab4]
+  m18 69.75: F5 [Bb3 Ab4]
+  m18 70: Bb3 F4
+  m18 70.25: D5 [Bb3 F4]
+  m18 70.5: C#5 [Bb3 F4]   (last onset heard by the judging point)

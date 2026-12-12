@@ -1,0 +1,28 @@
+C020: quartets-haydn-franz-joseph-op20-no1-2, measure 58, time 173 (quarter notes from the start)
+judging point: time 181 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V6
+chord to judge: V6/III in c (C minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no1-2 around 173
+--- expert (main)
+m56       166.00   Eb: IV6 [AbM]
+m57       169.00   Eb: viio43/V [Add7]
+m58       172.00   Eb: V6 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m55 165: G4 [Bb3 Db4]
+  m56 166: C4 Eb4 [G4]
+  m56 167: Ab4 [C4 Eb4]
+  m56 168: Ab4 [C4 Eb4]
+  m57 169: Eb4 Gb4
+  m57 170: A4 [Eb4 Gb4]
+  m57 171: A4 [Eb4 Gb4]
+  m58 172: D4 F4 [A4]
+  m58 173: Bb4 [D4 F4]   <== the moment
+  m58 174: Bb4 [D4 F4]
+  m59 175: F4 Ab4 [Bb4]
+  m59 176: B4 [F4 Ab4]
+  m59 177: B4 [F4 Ab4]
+  m60 178: E4 G4 [B4]
+  m60 179: C4 C5 [E4 G4]
+  m60 180: C4 C5 [E4 G4]
+  m61 181: C4 E4 G4 C5   (last onset heard by the judging point)

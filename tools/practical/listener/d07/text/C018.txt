@@ -1,0 +1,67 @@
+C018: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 111, time 220.75 (quarter notes from the start)
+judging point: time 228.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I64
+chord to judge: I+ in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 220.75
+--- expert (main)
+m108      214.00   C: V7 [GMm7]
+m109      216.00   C: I64 [CM]
+m110      218.00   C: V7 [GMm7]
+m111      220.00   C: I [CM]
+--- expert (B)
+m108      214.00   C: V [GM]
+m109      216.00   C: I64 [CM]
+m110      218.00   C: V7 [GMm7]
+m111      220.00   C: I64 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m107 213: C3 C5 [E5]
+  m107 213.333: E3 [C5 E5]
+  m107 213.667: F3 [E3 C5 E5]
+  m107 213.75: A5 [F3 C5]
+  m108 214: G3 C5 E5
+  m108 214.333: F#3 [C5 E5]
+  m108 214.667: G3 [F#3 C5 E5]
+  m108 215: G2 B4 D5
+  m108 215.333: E5 [G2 B4]
+  m108 215.667: F5 [G2 B4 E5]
+  m109 216: G2 E5 G5
+  m109 216.333: C3 [E5 G5]
+  m109 216.667: E3 [C3 E5 G5]
+  m109 217: G3 E5 G5
+  m109 217.333: C4 [E5 G5]
+  m109 217.667: E4 [C4 E5 G5]
+  m110 218: G4 E5 F5
+  m110 218.333: F#4 [E5 F5]
+  m110 218.667: G4 [F#4 E5 F5]
+  m110 219: G3 D5 [F5]
+  m110 219.333: A3 [D5 F5]
+  m110 219.667: B3 [A3 D5 F5]
+  m111 220: C4 D5 E5
+  m111 220.333: B3 [D5 E5]
+  m111 220.667: C4 [B3 D5 E5]
+  m111 221: C3 C5 [E5]   <== the moment
+  m111 221.333: E3 [C5 E5]
+  m111 221.667: F3 [E3 C5 E5]
+  m111 221.75: A5 [F3 C5]
+  m112 222: G3 C5 E5
+  m112 222.333: F#3 [C5 E5]
+  m112 222.667: G3 [F#3 C5 E5]
+  m112 223: G2 B4 D5
+  m112 223.333: F5 [G2 B4]
+  m112 223.667: D5 [G2 B4 F5]
+  m113 224: C2 E4 G4 C5
+  m113 224.333: E2 [E4 G4 C5]
+  m113 224.667: G2 [E2 E4 G4 C5]
+  m113 225: C3 C5
+  m113 225.333: E3 [C5]
+  m113 225.667: C3 [E3 C5]
+  m114 226: C2 C5 E5 G5
+  m114 226.333: E2 [C5 E5 G5]
+  m114 226.667: G2 [E2 C5 E5 G5]
+  m114 227: C3 G5
+  m114 227.333: E3 [G5]
+  m114 227.667: C3 [E3 G5]
+  m115 228: C2 C5 G5 A5
+  m115 228.333: F2 [C5 G5 A5]
+  m115 228.667: A2 [F2 C5 G5 A5]   (last onset heard by the judging point)

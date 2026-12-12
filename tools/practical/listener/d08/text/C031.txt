@@ -1,0 +1,34 @@
+C031: quartets-beethoven-ludwig-van-op130-2, measure 82, time 414 (quarter notes from the start)
+judging point: time 422 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: I6
+chord to judge: III64 in bb (B-flat minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 414
+--- expert (main)
+m80       406.00   bb: VI [GbM]
+m80       408.00   bb: V7 [FMm7]
+m80       409.00   bb: V [FM]
+m81       410.00   bb: i [Bbm]
+m82       414.00   Db: I6 [DbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m80 406: Gb3 Bb3 Db4 Bb4
+  m80 407: Gb2 Bb3 Bb4 [Db4]
+  m80 407.5: C4 [Gb2 Bb3 Bb4]
+  m80 407.75: Db4 [Gb2 Bb3 Bb4]
+  m80 408: F2 A3 Eb4 C5
+  m80 409: F2 A3 C4 A4
+  m81 410: Bb2 Bb3 Bb4
+  m81 411: Db3 Db4
+  m81 411.5: Eb3 Eb4
+  m81 412: F3 F4
+  m81 413: Db3 Db4
+  m82 414: Ab2 F4 Ab4 Db5   <== the moment
+  m82 415: Ab3 C5 [F4 Ab4]
+  m82 415.5: Db5 [Ab3 F4 Ab4]
+  m82 416: Gb4 Eb5 [Ab4]
+  m82 417: Ab3 Eb5
+  m83 418: Ab2 F4 Ab4 Db5
+  m83 419: Ab3 Ab5 [F4 Ab4]
+  m83 420: Eb4 Gb5 [Ab4]
+  m83 421: Ab3 Gb5
+  m84 422: Ab2 F4 Ab4 Db5   (last onset heard by the judging point)

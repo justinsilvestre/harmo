@@ -1,0 +1,386 @@
+[
+ {
+  "name": "C001",
+  "piece": "early-choral-bach-johann-sebastian-chorales-058",
+  "time": 68.5,
+  "measure": "18",
+  "judging_point": 76.5,
+  "experts": [
+   "D: V65/IV",
+   "D: V65/IV"
+  ],
+  "chord": "V65/VI in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "early-choral-bach-johann-sebastian-chorales-041",
+  "time": 32.5,
+  "measure": "9",
+  "judging_point": 40.5,
+  "experts": [
+   "a: viio7",
+   "a: viio7"
+  ],
+  "chord": "viio43/ii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "early-choral-bach-johann-sebastian-chorales-025",
+  "time": 39.0,
+  "measure": "10",
+  "judging_point": 47.0,
+  "experts": [
+   "Ab: V",
+   "Ab: V"
+  ],
+  "chord": "I6 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "early-choral-bach-johann-sebastian-chorales-014",
+  "time": 38.5,
+  "measure": "11",
+  "judging_point": 46.5,
+  "experts": [
+   "D: I6",
+   "D: I6"
+  ],
+  "chord": "V6 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "early-choral-bach-johann-sebastian-chorales-014",
+  "time": 38.5,
+  "measure": "11",
+  "judging_point": 46.5,
+  "experts": [
+   "D: I6",
+   "D: I6"
+  ],
+  "chord": "viio6 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "early-choral-bach-johann-sebastian-chorales-008",
+  "time": 30.0,
+  "measure": "8",
+  "judging_point": 38.0,
+  "experts": [
+   "Ab: I",
+   "Ab: I"
+  ],
+  "chord": "V in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "early-choral-bach-johann-sebastian-chorales-049",
+  "time": 6.5,
+  "measure": "2",
+  "judging_point": 14.5,
+  "experts": [
+   "a: V",
+   "a: V"
+  ],
+  "chord": "viio43 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "early-choral-bach-johann-sebastian-chorales-052",
+  "time": 32.0,
+  "measure": "8",
+  "judging_point": 40.0,
+  "experts": [
+   "f#: V6",
+   "f#: V65"
+  ],
+  "chord": "viio in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "early-choral-bach-johann-sebastian-chorales-002",
+  "time": 17.5,
+  "measure": "6",
+  "judging_point": 25.5,
+  "experts": [
+   "A: IV6",
+   "A: IV6"
+  ],
+  "chord": "vio in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "early-choral-bach-johann-sebastian-chorales-026",
+  "time": 32.0,
+  "measure": "9",
+  "judging_point": 40.0,
+  "experts": [
+   "F: I6",
+   "F: I6"
+  ],
+  "chord": "viio/IV in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "early-choral-bach-johann-sebastian-chorales-009",
+  "time": 36.0,
+  "measure": "10",
+  "judging_point": 44.0,
+  "experts": [
+   "G: I",
+   "G: I"
+  ],
+  "chord": "III in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "early-choral-bach-johann-sebastian-chorales-050",
+  "time": 29.0,
+  "measure": "8",
+  "judging_point": 37.0,
+  "experts": [
+   "g: i",
+   "g: i"
+  ],
+  "chord": "ii in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "early-choral-bach-johann-sebastian-chorales-058",
+  "time": 68.5,
+  "measure": "18",
+  "judging_point": 76.5,
+  "experts": [
+   "D: V65/IV",
+   "D: V65/IV"
+  ],
+  "chord": "V65 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "early-choral-bach-johann-sebastian-chorales-005",
+  "time": 1.5,
+  "measure": "1",
+  "judging_point": 9.5,
+  "experts": [
+   "G: IV",
+   "G: IV"
+  ],
+  "chord": "I in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "early-choral-bach-johann-sebastian-chorales-047",
+  "time": 38.0,
+  "measure": "10",
+  "judging_point": 46.0,
+  "experts": [
+   "F: V7",
+   "F: V7"
+  ],
+  "chord": "V7 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "early-choral-bach-johann-sebastian-chorales-008",
+  "time": 33.5,
+  "measure": "9",
+  "judging_point": 41.5,
+  "experts": [
+   "Ab: IV",
+   "Ab: IV6"
+  ],
+  "chord": "III in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "early-choral-bach-johann-sebastian-chorales-050",
+  "time": 30.0,
+  "measure": "8",
+  "judging_point": 38.0,
+  "experts": [
+   "g: i",
+   "g: i"
+  ],
+  "chord": "IV43 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "early-choral-bach-johann-sebastian-chorales-002",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 10.0,
+  "experts": [
+   "A: I6",
+   "A: I6"
+  ],
+  "chord": "V6/III in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "early-choral-bach-johann-sebastian-chorales-025",
+  "time": 40.5,
+  "measure": "10",
+  "judging_point": 48.5,
+  "experts": [
+   "f: iiø2",
+   "f: iiø2"
+  ],
+  "chord": "VII65 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "early-choral-bach-johann-sebastian-chorales-041",
+  "time": 35.5,
+  "measure": "10",
+  "judging_point": 43.5,
+  "experts": [
+   "a: i6",
+   "a: i6"
+  ],
+  "chord": "ii7 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "early-choral-bach-johann-sebastian-chorales-013",
+  "time": 51.0,
+  "measure": "14",
+  "judging_point": 59.0,
+  "experts": [
+   "C: I6",
+   "C: I6"
+  ],
+  "chord": "VII6 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "early-choral-bach-johann-sebastian-chorales-026",
+  "time": 29.5,
+  "measure": "9",
+  "judging_point": 37.5,
+  "experts": [
+   "g: V",
+   "g: V"
+  ],
+  "chord": "V7 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "early-choral-bach-johann-sebastian-chorales-005",
+  "time": 31.0,
+  "measure": "9",
+  "judging_point": 39.0,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "I in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "early-choral-bach-johann-sebastian-chorales-009",
+  "time": 29.0,
+  "measure": "9",
+  "judging_point": 37.0,
+  "experts": [
+   "e: V",
+   "e: i64"
+  ],
+  "chord": "V/vi in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "early-choral-bach-johann-sebastian-chorales-048",
+  "time": 11.0,
+  "measure": "3",
+  "judging_point": 19.0,
+  "experts": [
+   "a: i",
+   "a: i"
+  ],
+  "chord": "IV65 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "early-choral-bach-johann-sebastian-chorales-021",
+  "time": 45.0,
+  "measure": "13",
+  "judging_point": 53.0,
+  "experts": [
+   "a: V65",
+   "a: V65"
+  ],
+  "chord": "V65/vi in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "early-choral-bach-johann-sebastian-chorales-008",
+  "time": 73.0,
+  "measure": "19",
+  "judging_point": 81.0,
+  "experts": [
+   "Ab: vi",
+   "Ab: vi"
+  ],
+  "chord": "i6 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "early-choral-bach-johann-sebastian-chorales-002",
+  "time": 16.0,
+  "measure": "5",
+  "judging_point": 24.0,
+  "experts": [
+   "A: iii",
+   "A: iii"
+  ],
+  "chord": "v in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "early-choral-bach-johann-sebastian-chorales-048",
+  "time": 10.0,
+  "measure": "3",
+  "judging_point": 18.0,
+  "experts": [
+   "a: IV65",
+   "a: IV65"
+  ],
+  "chord": "III64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "early-choral-bach-johann-sebastian-chorales-013",
+  "time": 42.0,
+  "measure": "12",
+  "judging_point": 50.0,
+  "experts": [
+   "e: IV6",
+   "e: IV6"
+  ],
+  "chord": "V6/ii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "early-choral-bach-johann-sebastian-chorales-052",
+  "time": 42.5,
+  "measure": "11",
+  "judging_point": 50.5,
+  "experts": [
+   "E: ii",
+   "E: ii"
+  ],
+  "chord": "vi in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "early-choral-bach-johann-sebastian-chorales-047",
+  "time": 38.0,
+  "measure": "10",
+  "judging_point": 46.0,
+  "experts": [
+   "F: V7",
+   "F: V7"
+  ],
+  "chord": "V7/IV in C (C major), as a Roman numeral"
+ }
+]

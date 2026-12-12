@@ -3,11 +3,11 @@
 //! are reached without the search's configuration, so the search sets them for the whole process as it starts
 //! (`set`); every piece of a run is analysed with the same configuration.
 
-use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::atomic::{AtomicU16, Ordering};
 
 /// The alternative to a decision, as a bit of `Config::listener_alternatives`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[repr(u8)]
+#[repr(u16)]
 pub enum Alternative {
     /// Decision 9: the chord before stays held through another chord the notes state wherever that chord shares
     /// two notes with it.
@@ -26,16 +26,33 @@ pub enum Alternative {
     /// Decision 14: a tonic six-four is cadential only on a stronger beat, or a stronger part of the beat, than
     /// the dominant it resolves to.
     SixFourMetre = 32,
+    /// Decision 4: before any key is held, the first chord brings in the keys it is the tonic or dominant of,
+    /// in place of the keys whose scale holds the notes.
+    OpeningTonicDominant = 64,
+    /// Decision 5: a chord is named in the key in play beside the key held, as a modulation, only where a sign
+    /// of that key brings it in for the history, as for a key out of play.
+    LocalNeedsSign = 128,
+    /// Decision 7: a cadence that confirms the key in play leaves the key before held until the key in play's
+    /// span ends.
+    KeepKeyBefore = 256,
+    /// Decision 8: the relative major of a minor key enters at the signs of any other key, its notes foreign to
+    /// the key held not required: a tonic six-four resolving to its dominant, its dominant, or its tonic at the
+    /// start of a phrase.
+    RelativeAnySign = 512,
+    /// Decision 15: a cadence in the key in play confirms it at its arrival.
+    ConfirmAtArrival = 1024,
+    /// Decision 15: the onset after a fermata begins a group only where the gap rule finds one.
+    FermataNoGap = 2048,
 }
 
-static ON: AtomicU8 = AtomicU8::new(0);
+static ON: AtomicU16 = AtomicU16::new(0);
 
 /// Sets the alternatives switched on, one bit for each.
-pub fn set(bits: u8) {
+pub fn set(bits: u16) {
     ON.store(bits, Ordering::Relaxed);
 }
 
 /// Reports whether an alternative is switched on.
 pub fn is_on(alternative: Alternative) -> bool {
-    ON.load(Ordering::Relaxed) & alternative as u8 != 0
+    ON.load(Ordering::Relaxed) & alternative as u16 != 0
 }

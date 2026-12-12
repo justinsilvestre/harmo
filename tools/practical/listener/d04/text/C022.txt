@@ -1,0 +1,21 @@
+C022: quartets-beethoven-ludwig-van-op130-2, measure 61, time 326 (quarter notes from the start)
+judging point: time 334 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: bVI
+chord to judge: I+ in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 326
+--- expert (main)
+m60       318.00   Bb: bVI [GbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 318: Eb5
+  m61 325: D5
+  m61 326: C5   <== the moment
+  m61 326.5: Cb5
+  m61 327: Bb4
+  m61 327.5: A4
+  m61 328: Ab4
+  m61 328.5: G4
+  m61 329: Gb4
+  m62 330: F2 F3 F4
+  m62 331: F2 F3 F4
+  m62 332: Gb2 Gb3 Gb4   (last onset heard by the judging point)

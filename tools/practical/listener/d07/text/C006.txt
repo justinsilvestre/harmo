@@ -1,0 +1,56 @@
+C006: piano-sonatas-beethoven-ludwig-van-op110-1, measure 39, time 116.375 (quarter notes from the start)
+judging point: time 124.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: VI
+chord to judge: VI in f (F minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 116.375
+--- expert (main)
+m38       111.00   Eb: I [EbM]
+m39       114.00   f: VI [DbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m37 108.5: F5 [Eb2 G2 Bb2 Eb3]
+  m37 108.75: Eb5 [Eb2 G2 Bb2 Eb3]
+  m37 109: Eb3 G3 Bb3 Eb4 Ab5
+  m37 109.25: F5 [Eb3 G3 Bb3 Eb4]
+  m37 109.5: Ab5 [Eb3 G3 Bb3 Eb4]
+  m37 109.75: G5 [Eb3 G3 Bb3 Eb4]
+  m37 110: Eb3 G3 Bb3 Eb4 C6
+  m37 110.25: A5 [Eb3 G3 Bb3 Eb4]
+  m37 110.5: C6 [Eb3 G3 Bb3 Eb4]
+  m37 110.75: Bb5 [Eb3 G3 Bb3 Eb4]
+  m38 111: Eb3 G3 Bb3 Eb4 Eb6
+  m38 112: Eb2 [Eb6]
+  m38 113: Eb3 Eb5 [Eb2 Eb6]
+  m39 114: Db2 Db6
+  m39 115: Db3 [Db2 Db6]
+  m39 116: Db5 [Db2 Db3 Db6]
+  m40 117: C2 C3 C5 C6   <== the moment
+  m40 117.25: F3 Ab3 [C5 C6]
+  m40 117.5: F3 Ab3 [C5 C6]
+  m40 117.75: F3 Ab3 [C5 C6]
+  m40 118: C3 [C5 C6]
+  m40 118.25: F3 Ab3 [C5 C6]
+  m40 118.5: F3 Ab3 Ab5
+  m40 118.75: F3 Ab3 [Ab5]
+  m40 119: C3 Ab5
+  m40 119.25: F3 Ab3 [Ab5]
+  m40 119.5: F3 Ab3 [Ab5]
+  m40 119.75: F3 Ab3 Ab5
+  m41 120: C3 E5 G5 Bb5 Db6
+  m41 120.25: G3 Bb3 [E5 G5 Bb5 Db6]
+  m41 120.5: G3 Bb3 [E5 G5 Bb5 Db6]
+  m41 120.75: G3 Bb3 [E5 G5 Bb5 Db6]
+  m41 121: C3 E5 G5 Bb5
+  m41 121.25: G3 Bb3 [E5 G5 Bb5]
+  m41 121.5: G3 Bb3 [E5 G5 Bb5]
+  m41 121.75: G3 Bb3 [E5 G5 Bb5]
+  m41 122: C3 [E5 G5 Bb5]
+  m41 122.25: G3 Bb3 [E5 G5 Bb5]
+  m41 122.5: G3 Bb3 [E5 G5 Bb5]
+  m41 122.75: G3 Bb3 [E5 G5 Bb5]
+  m42 123: C3 E5 G5 Bb5
+  m42 123.25: E3 G3 [E5 G5 Bb5]
+  m42 123.5: E3 G3 [E5 G5 Bb5]
+  m42 123.75: E3 G3 [E5 G5 Bb5]
+  m42 124: C3 [E5 G5 Bb5]
+  m42 124.25: E3 G3 [E5 G5 Bb5]   (last onset heard by the judging point)

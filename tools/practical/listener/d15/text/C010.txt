@@ -1,0 +1,33 @@
+C010: quartets-haydn-franz-joseph-op20-no6-3, measure 40, time 118 (quarter notes from the start)
+judging point: time 126 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7
+chord to judge: V7/IV in E (E major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no6-3 around 118
+--- expert (main)
+m37       110.00   A: vi [F#m]
+m38       111.00   A: V [EM]
+m39       114.00   A: V7 [EMm7]
+m40       117.00   A: vii [G#m]
+m40       118.00   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m37 110: F#3 A4
+  m38 111: E2 E3 G#4
+  m38 111.5: F#3 A4 [E2]
+  m38 112: E3 G#4 [E2]
+  m38 112.5: F#3 A4 [E2]
+  m38 113: G#3 B4 [E2]
+  m38 113.5: A3 C#5 [E2]
+  m39 114: E2 B3 D5
+  m39 114.5: F#2 [B3 D5]
+  m39 115: E2 B3 D5
+  m39 115.5: F#2 [B3 D5]
+  m39 116: G#2 B3 D5
+  m39 116.5: A2 [B3 D5]
+  m40 117: G#2 B3 D5
+  m40 118: E2 [B3 D5]   <== the moment
+  m40 119: A2 A3 C#5
+  m41 120: D2 D4 B4
+  m41 121: E2 C#4 A4
+  m41 122: E2 B3 G#4
+  m42 123: A2 A3 A4   (last onset heard by the judging point)

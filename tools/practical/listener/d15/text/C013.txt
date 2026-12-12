@@ -1,0 +1,75 @@
+C013: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01, measure 24, time 92.25 (quarter notes from the start)
+judging point: time 100.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7
+chord to judge: V7/IV in G (G major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01 around 92.25
+--- expert (main)
+m23        88.00   C: viio2 [Bdd7]
+m24        92.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m22 84.25: C3 [F#2]
+  m22 84.5: A3 [F#2 C3]
+  m22 84.75: C4 [F#2 C3]
+  m22 85: Eb4 [F#2 C3]
+  m22 85.25: A3 [F#2 C3]
+  m22 85.5: C4 [F#2 C3]
+  m22 85.75: Eb4 [F#2 C3]
+  m22 86: F#2
+  m22 86.25: C3 [F#2]
+  m22 86.5: A3 [F#2 C3]
+  m22 86.75: C4 [F#2 C3]
+  m22 87: Eb4 [F#2 C3]
+  m22 87.25: A3 [F#2 C3]
+  m22 87.5: C4 [F#2 C3]
+  m22 87.75: Eb4 [F#2 C3]
+  m23 88: Ab2
+  m23 88.25: F3 [Ab2]
+  m23 88.5: B3 [Ab2 F3]
+  m23 88.75: C4 [Ab2 F3]
+  m23 89: D4 [Ab2 F3]
+  m23 89.25: B3 [Ab2 F3]
+  m23 89.5: C4 [Ab2 F3]
+  m23 89.75: D4 [Ab2 F3]
+  m23 90: Ab2
+  m23 90.25: F3 [Ab2]
+  m23 90.5: B3 [Ab2 F3]
+  m23 90.75: C4 [Ab2 F3]
+  m23 91: D4 [Ab2 F3]
+  m23 91.25: B3 [Ab2 F3]
+  m23 91.5: C4 [Ab2 F3]
+  m23 91.75: D4 [Ab2 F3]
+  m24 92: G2
+  m24 92.25: F3 [G2]   <== the moment
+  m24 92.5: G3 [G2 F3]
+  m24 92.75: B3 [G2 F3]
+  m24 93: D4 [G2 F3]
+  m24 93.25: G3 [G2 F3]
+  m24 93.5: B3 [G2 F3]
+  m24 93.75: D4 [G2 F3]
+  m24 94: G2
+  m24 94.25: F3 [G2]
+  m24 94.5: G3 [G2 F3]
+  m24 94.75: B3 [G2 F3]
+  m24 95: D4 [G2 F3]
+  m24 95.25: G3 [G2 F3]
+  m24 95.5: B3 [G2 F3]
+  m24 95.75: D4 [G2 F3]
+  m25 96: G2
+  m25 96.25: E3 [G2]
+  m25 96.5: G3 [G2 E3]
+  m25 96.75: C4 [G2 E3]
+  m25 97: E4 [G2 E3]
+  m25 97.25: G3 [G2 E3]
+  m25 97.5: C4 [G2 E3]
+  m25 97.75: E4 [G2 E3]
+  m25 98: G2
+  m25 98.25: E3 [G2]
+  m25 98.5: G3 [G2 E3]
+  m25 98.75: C4 [G2 E3]
+  m25 99: E4 [G2 E3]
+  m25 99.25: G3 [G2 E3]
+  m25 99.5: C4 [G2 E3]
+  m25 99.75: E4 [G2 E3]
+  m26 100: G2
+  m26 100.25: D3 [G2]   (last onset heard by the judging point)

@@ -1,0 +1,75 @@
+C022: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 92, time 183.5 (quarter notes from the start)
+judging point: time 191.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V43 | A: V43
+chord to judge: V43/IV in E (E major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 183.5
+--- expert (main)
+m89       176.00   A: I6 [AM]
+m90       178.00   A: V43 [EMm7]
+m90       179.00   A: V65 [EMm7]
+m91       180.00   A: I [AM]
+m92       182.00   A: V2 [EMm7]
+m92       183.00   A: V43 [EMm7]
+--- expert (B)
+m89       176.00   A: I6 [AM]
+m90       178.00   A: V65 [EMm7]
+m91       180.00   A: I [AM]
+m92       182.00   A: V43 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m88 175.5: E4
+  m89 176: C#3 E5
+  m89 176.167: E3 [E5]
+  m89 176.333: F#3 [E5]
+  m89 176.5: G#3 E4
+  m89 176.667: A3 [E4]
+  m89 176.833: B3 [E4]
+  m89 177: C#4 E5
+  m89 177.5: E4
+  m90 178: B3 D5
+  m90 178.5: E4 [B3]
+  m90 179: G#3 B4
+  m90 179.5: E4
+  m91 180: A2 C#5
+  m91 180.167: C#3 [C#5]
+  m91 180.333: D3 [C#5]
+  m91 180.5: E3 E4
+  m91 180.667: F#3 [E4]
+  m91 180.833: G#3 [E4]
+  m91 181: A3 C#5
+  m91 181.5: E4
+  m92 182: D4 B4
+  m92 182.5: E4 [D4]
+  m92 183: B3 G#4
+  m92 183.5: E4   <== the moment
+  m93 184: A2 C#5 E5
+  m93 184.167: C#3 [C#5 E5]
+  m93 184.333: D3 [C#5 E5]
+  m93 184.5: E3 E4
+  m93 184.667: F#3 [E4]
+  m93 184.833: G#3 [E4]
+  m93 185: A3 C#5 E5
+  m93 185.5: E4
+  m94 186: D2 C#5 E5
+  m94 186.167: F#2 [C#5 E5]
+  m94 186.333: G2 [C#5 E5]
+  m94 186.5: A2 F#4
+  m94 186.667: B2 [F#4]
+  m94 186.833: C#3 [F#4]
+  m94 187: D3 B4 D5
+  m94 187.5: F#4
+  m95 188: E2 A4 C#5
+  m95 188.167: A2 [A4 C#5]
+  m95 188.333: B2 [A4 C#5]
+  m95 188.5: C#3 E4
+  m95 188.667: D3 [E4]
+  m95 188.833: D#3 [E4]
+  m95 189: E3 G#4 B4
+  m95 189.5: D4 [E3]
+  m96 190: C#4 A4 [E3]
+  m96 190.167: F#3 [C#4 A4]
+  m96 190.333: E3 [C#4 A4]
+  m96 190.5: D3 [C#4 A4]
+  m96 190.667: C#3 [C#4 A4]
+  m96 190.833: B2 [C#4 A4]
+  m96 191: A2   (last onset heard by the judging point)

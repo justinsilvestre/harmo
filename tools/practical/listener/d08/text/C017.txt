@@ -1,0 +1,63 @@
+C017: openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth, measure 3, time 6 (quarter notes from the start)
+judging point: time 14 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7
+chord to judge: V7/III in d (D minor), as a Roman numeral
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth around 6
+--- expert (main)
+m1          0.00   ?
+m2          2.00   F: I [FM]
+m3          6.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0.5: A4
+  m1 1: A4
+  m1 1.5: Bb4
+  m2 2: F2 F3 C4 C5
+  m2 2.25: F4 [F2 F3 C5]
+  m2 2.5: A4 [F2 F3 C5]
+  m2 2.75: F4 [F2 F3 C5]
+  m2 3: C4 [F2 F3 C5]
+  m2 3.25: F4 [F2 F3 C5]
+  m2 3.5: A4 C5 [F2 F3]
+  m2 3.75: F4 [F2 F3 C5]
+  m2 4: F2 F3 C4 C5
+  m2 4.25: F4 [F2 F3 C5]
+  m2 4.5: A4 C5 [F2 F3]
+  m2 4.75: F4 [F2 F3 C5]
+  m2 5: C4 C5 [F2 F3]
+  m2 5.25: F4 [F2 F3 C5]
+  m2 5.5: A4 F5 [F2 F3]
+  m2 5.75: F4 [F2 F3 F5]
+  m3 6: C2 C3 C4 E5   <== the moment
+  m3 6.25: E4 [C2 C3 E5]
+  m3 6.5: Bb4 [C2 C3 E5]
+  m3 6.75: E4 [C2 C3 E5]
+  m3 7: C4 Bb4 [C2 C3]
+  m3 7.25: E4 [C2 C3 Bb4]
+  m3 7.5: Bb4 [C2 C3 Bb4]
+  m3 7.75: E4 [C2 C3 Bb4]
+  m3 8: C2 C3 C4
+  m3 8.25: E4 [C2 C3]
+  m3 8.5: Bb4 [C2 C3]
+  m3 8.75: E4 [C2 C3 Bb4]
+  m3 9: C4 A4 [C2 C3]
+  m3 9.25: E4 [C2 C3 A4]
+  m3 9.5: Bb4 [C2 C3]
+  m3 9.75: E4 [C2 C3 Bb4]
+  m4 10: F2 F3 C4 C5
+  m4 10.25: F4 [F2 F3 C5]
+  m4 10.5: A4 [F2 F3 C5]
+  m4 10.75: F4 [F2 F3 C5]
+  m4 11: C4 [F2 F3 C5]
+  m4 11.25: F4 [F2 F3 C5]
+  m4 11.5: A4 C5 [F2 F3]
+  m4 11.75: F4 [F2 F3 C5]
+  m4 12: F2 F3 C4 C5
+  m4 12.25: F4 [F2 F3 C5]
+  m4 12.5: A4 C5 [F2 F3]
+  m4 12.75: F4 [F2 F3 C5]
+  m4 13: C4 C5 [F2 F3]
+  m4 13.25: F4 [F2 F3 C5]
+  m4 13.5: A4 F5 [F2 F3]
+  m4 13.75: F4 [F2 F3 F5]
+  m5 14: C2 C3 C4 E5   (last onset heard by the judging point)

@@ -1,0 +1,290 @@
+[
+ {
+  "name": "C001",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "key just left, submediant of the experts' key",
+  "confidence": "medium",
+  "reason": "B2 pedal with D#4, F#3, A4 and B3 make a root-position B dominant seventh resolving to E minor at 27. C major was left some bars earlier for a long B pedal and an E minor cadence; only the C chord with Bb at 28 leading to F recalls it, so C strains."
+ },
+ {
+  "name": "C002",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "F# in the bass with A4 and C5 gives the diminished triad on F# in root position, though Eb5 at 509.5 is a real seventh the label leaves out. It resolves to G and then C, with C chords all around, so C major holds."
+ },
+ {
+  "name": "C003",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "C4 E4 G4 C5 over a C bass is a root-position C major triad, decorated by D#-F# neighbours. G to C at 13.5-15 and the C chords through bar 14 fix C major."
+ },
+ {
+  "name": "C004",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "G3 held with B4 and G4 is a root-position G major triad through the bar. The diatonic F, E minor, C and G chords fit A minor's natural scale, though C major would fit as well."
+ },
+ {
+  "name": "C005",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "low",
+  "reason": "At the marked onset G3 and G4 enter under the held Eb5, but F5 is struck with them and no C sounds, and Eb falls to D over B3: more a dominant seventh with a suspension than a tonic six-four; before that onset the lowest note is C5. F#, Ab, B natural and the close on C at 430 make C minor clear."
+ },
+ {
+  "name": "C006",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "E4 under G5 after the C octave is a C major chord on its third. F major rests only on the F-A chord at 4; the piece opens on C, B3 sounds at 9 and the phrase returns to C-E at 10."
+ },
+ {
+  "name": "C007",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated (experts' key is its mediant)",
+  "confidence": "low",
+  "reason": "A2 C#3 A3 G4, then C#5 and E5, give a root-position A dominant seventh. Everything heard is D minor chords and their dominant with C#; no B-flat or E-flat sounds, so B-flat major has no support."
+ },
+ {
+  "name": "C008",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "relative key, just left",
+  "confidence": "medium",
+  "reason": "A3 C#4 A4 E5 is a root-position A major triad. B minor was cadenced at 21-22 just before and returns with C#3 A#3 to B at 30-31, so the A chord can be heard as leading to its relative major within B minor."
+ },
+ {
+  "name": "C009",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "relative key",
+  "confidence": "low",
+  "reason": "G2 B3 D4 is a root-position G major triad. It closes eight bars of C major cadences; A minor rests only on the A4 E5 C6 chord at 219 and the E5s rising to A5 at 222.5, a change barely begun."
+ },
+ {
+  "name": "C010",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "relative key, just left",
+  "confidence": "medium",
+  "reason": "G3 passes in the bass under the held C#4 A4 E5, making the A seventh chord on its seventh, which resolves to F#3 under D. B minor was cadenced at 22 and returns at 30-31."
+ },
+ {
+  "name": "C011",
+  "verdict": "wrong",
+  "relation": "different chord (root left out)",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "B3 D4 and F5 do sound, but G4 is struck in every half bar as a member of the arpeggio, so the harmony is the G seventh chord on B, not a B diminished triad. D minor seventh, this dominant and the C chords at 12 fix C major."
+ },
+ {
+  "name": "C012",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The bass moves A3 to G3 and on to F#3; C#4 is an inner voice and is never the bass, so a first-inversion A chord is not there. A to D at 23-25 and the A-D cadence at 27-28 support D major."
+ },
+ {
+  "name": "C013",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "G3 in the bass with C5 E5 and G4 is a C major six-four; E natural sounds before Eb5 replaces it at 405. Ab, Eb, F# and the G pedal around it keep C minor."
+ },
+ {
+  "name": "C014",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "Bb4 sounds alone at the moment, but the bar's lowest note is F4 at 76 and 78 under Ab4 D5 Bb4, so the seventh chord stands on its fifth, not its root. The passage is E-flat chords and their dominant; no C minor chord or B natural is heard."
+ },
+ {
+  "name": "C015",
+  "verdict": "plausible",
+  "relation": "seventh added",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "F#3 A3 D#4 B4 D#5 F#5 B5 is a B seventh chord on its fifth; A3 really sounds. It resolves to E at 579 after a cadential six-four and dominant in E, and B with D# returns at 584-585; no A major chord or D natural is heard."
+ },
+ {
+  "name": "C016",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key, reached after the judging point",
+  "confidence": "medium",
+  "reason": "A2 A3 E4 C5 is a root-position A minor triad. D minor with F4 sounds just before and G with F4 then C major follow; the D#s are neighbour notes over A and C, and no E minor chord is heard by 20."
+ },
+ {
+  "name": "C017",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "high",
+  "reason": "C2 C3 C4 E5 with E4 and Bb4 is a root-position C dominant seventh. It stands between F major chords at 2 and 10 and nothing of D minor (no C#, no D chord) is heard."
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "F4 is struck as the lowest note at the moment under Ab4 Bb4 and D5, so the chord stands on its fifth, not in root position. It resolves to E-flat at 103 after E-flat chords; no C minor chord or B natural is heard."
+ },
+ {
+  "name": "C019",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "low",
+  "reason": "A3 C#4 G4 A4 at 157, then C#5 and E5, give a root-position A dominant seventh. Only D minor chords and this dominant with C# are heard, ending on D octaves; nothing points to F major."
+ },
+ {
+  "name": "C020",
+  "verdict": "plausible",
+  "relation": "related chord (root left out)",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "G2 G3 held under C#4 and E4 gives the diminished triad on C# over G; the A3 that would make it an A seventh is one sixteenth at 159.75. The sequence steps from E minor through D minor to a G seventh over F at 166.5, a tonicization of ii within C major."
+ },
+ {
+  "name": "C021",
+  "verdict": "plausible",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "Bb2 Bb3 D4 is literally a B-flat chord in root position, one step in a rising line of parallel tenths. The passage is E-flat: its dominant resolves to E-flat at 85 and again at 93-94, and D natural contradicts A-flat's scale."
+ },
+ {
+  "name": "C022",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "key tonicized by the chord",
+  "confidence": "medium",
+  "reason": "G1 G2 B4 D5 at 510 sets a root-position G chord and the run C B A G F E D passes over it. G is tonicized by the F# diminished seventh before, but F natural sounds at the moment itself and the run lands on C at 512."
+ },
+ {
+  "name": "C023",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "G#3 is a sixteenth-note lower neighbour between two A3s under the held A4 C5 E5: an A minor chord, not an augmented C chord on G#. Dm, G seventh and C at 300-302 fix C major."
+ },
+ {
+  "name": "C024",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "parallel key",
+  "confidence": "low",
+  "reason": "E3 G4 held with C#5 at 20 and 22, D5 between as a neighbour, is the diminished triad on C# over E. It resolves to an open D-A fifth with no third, so D major and D minor both fit; B natural at 29 does not contradict D major."
+ },
+ {
+  "name": "C025",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "relative key, just left",
+  "confidence": "medium",
+  "reason": "G3 in the bass under C#4 A4 E5 is the A seventh chord on its seventh, resolving to F#3 under D. B minor was cadenced at 22 and returns at 30-31, with D major as its relative between."
+ },
+ {
+  "name": "C026",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "G3 B4 D5 is a root-position G major triad, held through the bar. G, F, E minor, C and G are all diatonic to A minor's natural scale, though C major would fit as well."
+ },
+ {
+  "name": "C027",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "Db3 Gb3 Bb3 has Gb and no F, and Gb2 takes the bass at 487: a G-flat chord, not B-flat minor on Db. B-flat minor at 478, the falling sequence and the F major chord at 490 keep B-flat minor."
+ },
+ {
+  "name": "C028",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "relative key, just left",
+  "confidence": "medium",
+  "reason": "B2 D4 F#4 B4 is a root-position B minor triad. It is the goal of E3 C#4 G4 B4 and the F# seventh with A#4 and is confirmed by F#-A# again at 21; D major was left two beats before and comes back only at 23-25."
+ },
+ {
+  "name": "C029",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "high",
+  "reason": "A3 E4 G4 C#5 is a root-position A dominant seventh. It only alternates with D major chords from bar 9 to bar 17; no B minor chord or A# is heard."
+ },
+ {
+  "name": "C030",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated (key whose ii is the experts' tonic)",
+  "confidence": "medium",
+  "reason": "D2 D3 lies under G4 G5 and F5 at the moment, but the bass drops to G1 G2 at 415 within the same dominant before C at 416, so a root-position G chord can be heard over the bar. B natural, F#, Ab and the C minor cadence leave nothing of B-flat major."
+ },
+ {
+  "name": "C031",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "key_verdict": "plausible",
+  "key_relation": "relative key, just left",
+  "confidence": "medium",
+  "reason": "Ab2 under F4 Ab4 Db5 is a D-flat chord on its fifth, alternating with the A-flat seventh. B-flat minor cadenced at 408-410 just before and shares the scale, though the bars after sit on D-flat."
+ },
+ {
+  "name": "C032",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "G3 B4 D5 is a root-position G major triad, following the C chord at 14. The diatonic chords G, F, E minor, C, G fit A minor's natural scale, though C major would fit as well."
+ }
+]

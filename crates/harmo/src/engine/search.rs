@@ -151,7 +151,7 @@ pub struct Config {
     pub listener_state: bool,
     /// The alternatives to decisions of the listener state switched on for a trial, one bit for each
     /// (`listener::alternative`).
-    pub listener_alternatives: u8,
+    pub listener_alternatives: u16,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.

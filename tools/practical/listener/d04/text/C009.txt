@@ -1,0 +1,79 @@
+C009: piano-sonatas-mozart-wolfgang-amadeus-k282-1, measure 26, time 100.75 (quarter notes from the start)
+judging point: time 108.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V | Eb: i64
+chord to judge: V/III in c (C minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k282-1 around 100.75
+--- expert (main)
+m24        94.00   Eb: V2 [BbMm7]
+m25        96.00   Eb: I6 [EbM]
+m25        98.00   Eb: viio7/V [Add7]
+m26       100.00   Eb: V [BbM]
+--- expert (DT)
+m24        94.00   Eb: V2 [BbMm7]
+m25        96.00   Eb: I6 [EbM]
+m25        98.00   Eb: viio7/V [Add7]
+m26       100.00   Eb: V [BbM]
+m26       100.25   Eb: i64 [Ebm]
+m26       100.50   Eb: V [BbM]
+m26       100.75   Eb: i64 [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 92.75: Ab4 [C5]
+  m24 93: Ab3
+  m24 93.25: C4
+  m24 93.5: Eb4 C5
+  m24 93.75: Ab4 [C5]
+  m24 94: Ab3 Eb5
+  m24 94.25: Bb3 [Eb5]
+  m24 94.5: D4 D5
+  m24 94.75: F4 [D5]
+  m24 95: Ab3
+  m24 95.25: Bb3
+  m24 95.5: D4 Bb4
+  m24 95.75: F4 [Bb4]
+  m25 96: G3 F5
+  m25 96.25: Bb3 [F5]
+  m25 96.5: Eb4 Eb5
+  m25 96.75: G4 [Eb5]
+  m25 97: G3
+  m25 97.25: Bb3
+  m25 97.5: Eb4 Eb5
+  m25 97.75: G4 [Eb5]
+  m25 98: A3 F5
+  m25 98.25: C4 [F5]
+  m25 98.5: Eb4 Gb5
+  m25 98.75: Gb4 [Gb5]
+  m25 99: A3
+  m25 99.25: C4
+  m25 99.5: Eb4 Eb5
+  m25 99.75: Gb4 [Eb5]
+  m26 100: Bb3 F4 D5
+  m26 100.25: Gb4 Eb5 [Bb3]
+  m26 100.5: F4 D5 [Bb3]
+  m26 100.75: Eb4 Gb5 [Bb3]   <== the moment
+  m26 101: D4 F5 [Bb3]
+  m26 101.25: Gb4 Eb5 A5 [Bb3]
+  m26 101.5: F4 D5 Bb5 [Bb3]
+  m26 101.75: Eb4 A4 Gb5 [Bb3]
+  m26 102: Eb4 A4 Gb5 [Bb3]
+  m26 103: D4 Bb4 F5 [Bb3]
+  m27 104: Eb3
+  m27 104.25: G3 Bb3
+  m27 104.5: G3 Bb3
+  m27 104.75: G3 Bb3
+  m27 105: Eb3
+  m27 105.25: G3 Bb3 Eb4
+  m27 105.5: G3 Bb3 G4
+  m27 105.75: G3 Bb3 Bb4
+  m27 106: F3 Bb4
+  m27 106.25: Ab3 Bb3 Ab4
+  m27 106.5: Ab3 Bb3 F4
+  m27 106.75: Ab3 Bb3 D4
+  m27 107: F3
+  m27 107.25: Ab3 Bb3 D4
+  m27 107.5: Ab3 Bb3 F4
+  m27 107.75: Ab3 Bb3 Ab4
+  m28 108: Eb3 C5
+  m28 108.25: G3 Bb3 Bb4
+  m28 108.5: G3 Bb3 G4
+  m28 108.75: G3 Bb3 Eb4   (last onset heard by the judging point)

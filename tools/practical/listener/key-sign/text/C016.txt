@@ -1,0 +1,39 @@
+C016: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 21, time 41 (quarter notes from the start)
+judging point: time 49 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio | C: viio
+chord to judge: viio/V in f (F minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 41
+--- expert (main)
+m18        34.00   C: I6 [CM]
+m19        36.00   C: IV [FM]
+m20        38.00   C: I6 [CM]
+m21        40.00   C: ii [Dm]
+m21        41.00   C: viio [Bd]
+--- expert (B)
+m18        34.00   C: I6 [CM]
+m19        36.00   C: IV [FM]
+m20        38.00   C: I6 [CM]
+m21        40.00   C: ii [Dm]
+m21        41.00   C: viio [Bd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m17 33: C4 C5
+  m18 34: E4 G5
+  m18 35: C4 G5
+  m19 36: F4 A5
+  m19 37: C4 A5
+  m20 38: E4 G5
+  m20 39: C4 G5
+  m21 40: D4 F5
+  m21 41: B3 F5   <== the moment
+  m22 42: C4 E5
+  m22 43: A3 E5
+  m23 44: F3 D5
+  m23 45: G3 D5
+  m23 45.75: E5 [G3]
+  m24 46: C3 C5
+  m25 48: C3 D5
+  m25 48.25: C5 [C3]
+  m25 48.5: B4 [C3]
+  m25 48.75: C5 [C3]
+  m25 49: C4 B4   (last onset heard by the judging point)

@@ -13,6 +13,7 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::cloud::may_open;
 use crate::engine::search::exits::{Exits, KeyExit, Predecessor, best_of};
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::chord::{EntryRead, entry_read};
 use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::onward::{Readers, onward_state};
@@ -21,7 +22,7 @@ use crate::engine::search::segment_extension::{held_bass_after, held_bass_by_pit
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow};
 use crate::rules::key::opening::holds_notes;
-use crate::rules::key::sign::{is_borne_out, returns_to_key_before, sign_of};
+use crate::rules::key::sign::{is_borne_out, is_opening_chord, returns_to_key_before, sign_of};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
@@ -212,12 +213,18 @@ impl Exits {
         (moment, listener): (&Moment, bool),
     ) -> Option<bool> {
         let exit = &self.keys[position];
+        let key = opening.reading.function.key;
         if listener && exit.memory.is_none() {
-            return Some(holds_notes(opening.reading.function.key, moment.slice()));
+            if is_on(Alternative::OpeningTonicDominant) {
+                return Some(is_opening_chord(opening.reading.chord, key));
+            }
+            return Some(holds_notes(key, moment.slice()));
         }
-        if listener
-            && exit.memory.as_ref().is_some_and(|memory| memory.play.holds(opening.reading.function.key))
-        {
+        let holds = |memory: &KeyMemory| match is_on(Alternative::LocalNeedsSign) {
+            true => memory.play.established.tonic == key.tonic,
+            false => memory.play.holds(key),
+        };
+        if listener && exit.memory.as_ref().is_some_and(holds) {
             return Some(true);
         }
         let returns = |memory: &KeyMemory| returns_to_key_before(&memory.held, &opening.reading);

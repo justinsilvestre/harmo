@@ -1,0 +1,25 @@
+C021: quartets-beethoven-ludwig-van-op130-2, measure 103, time 498 (quarter notes from the start)
+judging point: time 506 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: V
+chord to judge: V/vi in Db (D-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 498
+--- expert (main)
+m101      490.00   bb: V [FM]
+m102      494.00   bb: VI [GbM]
+m102      496.00   bb: iio6 [Cd]
+m103      498.00   bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m101 490: F2 F3 A3 F4 C5
+  m102 494: Gb2 Db3 Bb3
+  m102 495: Gb2 C3 [Bb3]
+  m102 495.5: Db3 [Gb2 Bb3]
+  m102 496: Gb2 Eb3 Bb5 [Bb3]
+  m102 497: Gb2 Eb3 C4 Eb6
+  m103 498: F2 F3 A3 C6   <== the moment
+  m104 502: Gb3 Db5 Bb5
+  m104 503: Gb4 C5 [Bb5]
+  m104 503.5: Db5 [Gb4 Bb5]
+  m104 504: Gb4 Eb5 [Bb5]
+  m104 505: Gb4 Eb5 C6
+  m105 506: F4 A4 F5 A5   (last onset heard by the judging point)

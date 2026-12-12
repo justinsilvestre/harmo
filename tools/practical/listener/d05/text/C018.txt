@@ -1,0 +1,39 @@
+C018: piano-sonatas-beethoven-ludwig-van-op110-1, measure 101, time 301 (quarter notes from the start)
+judging point: time 309 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I6
+chord to judge: IV6 in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 301
+--- expert (main)
+m99       294.00   Ab: V43/V [BbMm7]
+m100      297.00   Ab: V [EbM]
+m100      298.00   Ab: V2 [EbMm7]
+m101      300.50   Ab: I6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m98 293: Eb3 G3 Bb3 Eb4 F6
+  m98 293.25: D6 [Eb3 G3 Bb3 Eb4]
+  m98 293.5: F6 [Eb3 G3 Bb3 Eb4]
+  m98 293.75: Eb6 [Eb3 G3 Bb3 Eb4]
+  m99 294: F3 Ab3 Bb3 D4 Eb6
+  m99 294.25: C6 [F3 Ab3 Bb3 D4]
+  m99 294.5: Eb6 [F3 Ab3 Bb3 D4]
+  m99 294.75: D6 [F3 Ab3 Bb3 D4]
+  m99 295: F3 Ab3 Bb3 D4 C7
+  m99 295.25: A6 [F3 Ab3 Bb3 D4]
+  m99 295.5: C7 [F3 Ab3 Bb3 D4]
+  m99 295.75: Bb6 [F3 Ab3 Bb3 D4]
+  m99 296: Eb6 [F3 Ab3 Bb3 D4]
+  m99 296.25: C6 [F3 Ab3 Bb3 D4]
+  m99 296.5: Eb6 [F3 Ab3 Bb3 D4]
+  m99 296.75: D6 [F3 Ab3 Bb3 D4]
+  m100 297: Eb3 G3 Bb3 Eb4 F6
+  m100 297.25: D6 [Eb3 G3 Bb3 Eb4]
+  m100 297.5: F6 [Eb3 G3 Bb3 Eb4]
+  m100 297.75: Eb6 [Eb3 G3 Bb3 Eb4]
+  m100 298: Db3 Bb3 G5 F6
+  m101 300.5: C3 C4 Ab5 Eb6
+  m101 301: C3 C4 Ab4 Eb5   <== the moment
+  m102 303.5: E3 G3 Bb4 Db5
+  m102 304: E3 G3 Bb4 Db5
+  m103 306.5: F3 Ab3 Ab4 C5
+  m103 307: F3 Ab3 Ab4 C5   (last onset heard by the judging point)

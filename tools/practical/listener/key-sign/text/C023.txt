@@ -1,0 +1,30 @@
+C023: quartets-beethoven-ludwig-van-op130-2, measure 2, time 4 (quarter notes from the start)
+judging point: time 12 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: VII
+chord to judge: I in Ab (A-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 4
+--- expert (main)
+m1          0.00   bb: i [Bbm]
+m1          2.00   bb: iv7 [Ebmm7]
+m2          4.00   bb: VII [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Bb2 Db4 F4
+  m1 1: Bb3 Eb4 [Db4]
+  m1 1.5: F4 [Bb3 Db4]
+  m1 2: Bb3 Gb4 [Db4]
+  m1 3: Eb2 Eb4 [Bb3]
+  m1 3.5: Db4 [Eb2 Bb3]
+  m2 4: Ab3 C4 Eb4 [Bb3]   <== the moment
+  m2 5: Ab2 Db4 [Bb3 C4]
+  m2 5.5: Eb4 [Ab2 Bb3 C4]
+  m2 6: Ab3 F4 [C4]
+  m2 7: Db2 Db4 [Ab3]
+  m2 7.5: C4 [Db2 Ab3]
+  m3 8: Gb2 Bb3 Db4 [Ab3]
+  m3 9: Gb3 C4 [Ab3 Bb3]
+  m3 9.5: Db4 [Gb3 Ab3 Bb3]
+  m3 10: Gb2 Gb3 Eb4 [Bb3]
+  m3 11: Gb2 Eb3 C4 Eb4
+  m3 11.5: Bb3 [Gb2 Eb3 Eb4]
+  m4 12: F2 C3 A3 F4   (last onset heard by the judging point)

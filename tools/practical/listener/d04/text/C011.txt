@@ -1,0 +1,26 @@
+C011: quartets-beethoven-ludwig-van-op130-2, measure 32, time 155.125 (quarter notes from the start)
+judging point: time 163.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i64
+chord to judge: vi in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 155.125
+--- expert (main)
+m31       148.00   d: i [Dm]
+m31       151.00   d: i64 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m31 148: A4
+  m31 149: D5
+  m31 150: F5
+  m31 151: A3 D4 A4 F5
+  m31 152: A3 D4 A4 E5
+  m31 153: A3 D4 A4 F5
+  m32 154: A3 D4 A4
+  m32 155: D5
+  m32 156: F5   <== the moment
+  m32 157: A3 C#4 G4 A4
+  m32 158: C#5
+  m32 159: E5
+  m33 160: F4
+  m33 161: A4
+  m33 162: D5
+  m33 163: D2 D3 D4 D5   (last onset heard by the judging point)
