@@ -337,7 +337,7 @@ fn projected_memory(
     let (borne_out, before) =
         crate::rules::key::held::departure::key_before_read(memory, opening, &readers.departure);
     vec![
-        format!("{:?}", crate::engine::search::onward::area_length(memory)),
+        format!("{:?}", readers.area_length.then(|| crate::engine::search::onward::area_length(memory))),
         format!("{:?}", (before, borne_out, held.opens_piece)),
         format!("{:?}", held.tonic_heard),
         format!("{:?}", (held.cadence.map(|c| c.level), held.six_four.is_some(), phrase)),
