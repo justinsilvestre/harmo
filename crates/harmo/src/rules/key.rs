@@ -15,6 +15,7 @@ pub mod phrase_close;
 pub mod proposal;
 pub mod raised_fourth;
 pub mod segment_profile;
+pub mod sign;
 pub mod signature;
 pub mod six_four_tonicization;
 pub mod tonic_rival;
