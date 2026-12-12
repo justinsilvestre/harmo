@@ -196,6 +196,7 @@ impl Exits {
             let exit = &self.keys[p];
             let marks = moment.layers.cloud.get(exit.hypothesis.0 as usize).copied().unwrap_or(0);
             may_open(marks, exit.segment.map(|s| s.function.key), opening.reading.function.key)
+                && !(listener && exit.segment.is_some_and(|s| s.heard.chord == opening.reading.chord))
         };
         let barred = |p: usize| Predecessor { exit: p, score: LayerScores::BARRED, level: Level::Beam };
         let mut scored: Vec<Predecessor> = (0..self.keys.len()).map(barred).collect();

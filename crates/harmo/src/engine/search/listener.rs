@@ -8,6 +8,7 @@
 pub mod alternative;
 pub mod answers;
 pub mod bass;
+pub mod begin_census;
 pub mod census;
 pub mod chord;
 pub mod chord_census;
@@ -79,6 +80,7 @@ pub fn hold(
         record.record_stated(pending, &stated, (proposed, ruled));
     }
     let held = merge::by_state(pending, stated.clone());
+    let again = begin_census::count_again(pending, moment, &stated, &held);
     if watched {
         watch_merge(pending, moment, &watched_states, &held);
     }
@@ -91,6 +93,7 @@ pub fn hold(
         record.record_answers(&carried);
     }
     census::report(pending, moment, &held, (proposed, ruled));
+    begin_census::report(pending, moment, &held, again);
     key_census::report(pending, moment, &held);
     chord_census::report(pending, moment, &held);
     let states = held.len();
