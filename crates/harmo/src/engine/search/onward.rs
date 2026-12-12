@@ -19,7 +19,6 @@ use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
 use crate::memory::key::KeyMemory;
 use crate::rules::key::held::departure::{RULES as HELD_DEPARTURE, key_before_read};
-use crate::rules::key::modulation::{RULES as MODULATION, reads_area_length};
 use crate::rules::key::raised_fourth::is_charged;
 use std::hash::{Hash, Hasher};
 
@@ -40,7 +39,7 @@ pub fn onward_state(
     hash_previous(moment, previous, next, &mut hasher);
     let memory = memory.entering(next.function.key, moment.index as u32);
     key_before_read(&memory, (moment.index as u32, next.chord), &readers.departure).hash(&mut hasher);
-    readers.area_length.then(|| area_length(&memory)).hash(&mut hasher);
+    area_length(&memory).hash(&mut hasher);
     hash_memory(moment, &memory, &mut hasher);
     hasher.finish()
 }
@@ -49,16 +48,11 @@ pub fn onward_state(
 pub struct Readers {
     /// The parameters of `key.held_departure`.
     pub departure: Vec<f64>,
-    /// Whether `key.area_duration` reads how long an area has lasted.
-    pub area_length: bool,
 }
 
 impl Readers {
     pub fn of(rules: &RuleSet) -> Readers {
-        Readers {
-            departure: rules.params_of(&HELD_DEPARTURE[0]),
-            area_length: reads_area_length(&rules.params_of(&MODULATION[1])),
-        }
+        Readers { departure: rules.params_of(&HELD_DEPARTURE[0]) }
     }
 }
 

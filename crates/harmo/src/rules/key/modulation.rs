@@ -4,7 +4,7 @@ use crate::engine::finding::{Explainer, Finding, Recorder, Silent};
 use crate::engine::key::contexts::{KeyDepartureContext, KeyTransitionContext};
 use crate::engine::key::hooks::KeyHook;
 use crate::engine::rule::{Citation, Hook, Param, Principle, Rule, Topic};
-use crate::rules::sources::{BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
+use crate::rules::sources::{KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 
 pub const RULES: &[Rule] = &[
     Rule {
@@ -34,20 +34,14 @@ pub const RULES: &[Rule] = &[
         summary: "Prefer key areas that last. Leaving a key that has lasted less than four quarter-note \
                   measures costs in proportion to the shortfall; briefer areas are better heard as \
                   tonicizations.",
-        citations: &[
-            Citation {
-                source: KOSTKA_PAYNE_ALMEN_2023,
-                locator: "p. 299 (the length of time spent in the new key area as evidence of modulation)",
-            },
-            Citation {
-                source: BURSTEIN_STRAUS_2016,
-                locator: "p. 374 (a few chords in a new key in mid-phrase are usually heard as a tonicization; a modulation tends to be long and substantial)",
-            },
-        ],
+        citations: &[Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 299 (the length of time spent in the new key area as evidence of modulation)",
+        }],
         principles: &[],
         explainers: &[],
         default_weight: 0.1875,
-        params: &[ESTABLISHED_AREA, WITHIN_PHRASE],
+        params: &[ESTABLISHED_AREA],
         hooks: &[Hook::Key(KeyHook::Departure(area_duration))],
     },
 ];
@@ -59,16 +53,6 @@ const ESTABLISHED_AREA: Param = Param {
     default: 16.0,
     unit: "quarter notes",
     provenance: "chosen: 4e0fbe2, round 1 (four measures of common time; Kostka, Payne and Almen 2023, p. 299, name the time spent in the new key as evidence but give no length); measured: sweeps/round7-constants.json, round 7 (4 / 8 / 12 / 24 / 32: tune full -0.03 / -0.03 / +0.01 / -0.00 / +0.02; kept)",
-};
-
-/// Whether an area is measured by the phrase it began in (1), costing in full when it ends in that phrase,
-/// rather than by its length in quarter notes (0).
-const WITHIN_PHRASE: Param = Param {
-    index: 1,
-    name: "within_phrase",
-    default: 0.0,
-    unit: "switch",
-    provenance: "cited: Burstein and Straus 2016, p. 374 (a few chords in a new key in mid-phrase are usually interpreted as a tonicization); off until measured",
 };
 
 fn modulation(context: &KeyTransitionContext, params: &[f64]) -> f32 {
@@ -92,19 +76,8 @@ pub fn assess_modulation<R: Recorder>(context: &KeyTransitionContext, _: &[f64],
 }
 
 fn area_duration(context: &KeyDepartureContext, params: &[f64]) -> f32 {
-    let held = context.remembered().held;
-    if WITHIN_PHRASE.read(params) != 0.0 {
-        let began = context.history.slices.get(held.start as usize);
-        return if began.is_some_and(|slice| slice.phrase == context.slice.phrase) { -1.0 } else { 0.0 };
-    }
     let established = ESTABLISHED_AREA.read(params);
-    -((1.0 - held.heard / established).max(0.0) as f32)
-}
-
-/// Reports whether `key.area_duration` reads how long an area has lasted, given its parameters; where it does
-/// not, it reads only whether the area began in the current phrase.
-pub fn reads_area_length(params: &[f64]) -> bool {
-    WITHIN_PHRASE.read(params) == 0.0
+    -((1.0 - context.remembered().held.heard / established).max(0.0) as f32)
 }
 
 #[cfg(test)]
@@ -138,39 +111,23 @@ mod tests {
         history_after(&path(segments), &[]).remembered().held.heard
     }
 
-    fn slice_in(phrase: usize) -> Slice {
-        Slice {
+    /// Scores leaving the key of the given segments.
+    fn leaving(segments: &[(&str, f64)]) -> f32 {
+        let path = path(segments);
+        let slice = Slice {
             start: 0.0,
             duration: 1.0,
             notes: vec![],
             measure: 0,
             metric_level: 0,
-            phrase,
+            phrase: 0,
             key_signature: None,
             replaces_ending: None,
-        }
-    }
-
-    /// Scores leaving the key of the given segments.
-    fn leaving(segments: &[(&str, f64)]) -> f32 {
-        let path = path(segments);
-        let slice = slice_in(0);
+        };
         let history = history_after(&path, &[]);
         let previous = path.segment(history.last);
         let context = KeyDepartureContext::new(&previous, &slice, history);
         area_duration(&context, &RULES[1].default_params())
-    }
-
-    /// Scores leaving the key of the given segments, measuring the area by phrase, where each segment opens on a
-    /// slice in the phrase given and the departure falls in phrase 1.
-    fn leaving_by_phrase(segments: &[(&str, usize)]) -> f32 {
-        let path = path(&segments.iter().map(|&(tonic, _)| (tonic, 1.0)).collect::<Vec<_>>());
-        let slices: Vec<Slice> = segments.iter().map(|&(_, phrase)| slice_in(phrase)).collect();
-        let slice = slice_in(1);
-        let history = history_after(&path, &slices);
-        let previous = path.segment(history.last);
-        let context = KeyDepartureContext::new(&previous, &slice, history);
-        area_duration(&context, &[16.0, 1.0])
     }
 
     #[test]
@@ -191,15 +148,5 @@ mod tests {
     #[test]
     fn leaving_an_established_area_costs_nothing() {
         assert_eq!(leaving(&[("C", 10.0), ("C", 10.0)]), 0.0);
-    }
-
-    #[test]
-    fn by_phrase_leaving_an_area_begun_in_the_phrase_costs_in_full() {
-        assert_eq!(leaving_by_phrase(&[("G", 0), ("C", 1), ("C", 1)]), -1.0);
-    }
-
-    #[test]
-    fn by_phrase_leaving_an_area_begun_in_an_earlier_phrase_costs_nothing() {
-        assert_eq!(leaving_by_phrase(&[("G", 0), ("C", 0), ("C", 1)]), 0.0);
     }
 }
