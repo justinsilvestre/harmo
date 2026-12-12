@@ -3,6 +3,7 @@
 //! the same state share the new segment: it opens after the one that leads into it best, and the others are kept
 //! as branches of its past (see `merged`), each with how much less well it led in.
 
+use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::Merged;
 use crate::engine::model::KeySegment;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
@@ -12,16 +13,15 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::cloud::may_open;
 use crate::engine::search::exits::{Exits, Predecessor, best_of};
-use crate::engine::search::listener::state::state_of;
+use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::{LayerScores, Opening};
 use crate::engine::search::segment_extension::held_bass_after;
 use crate::memory::key::KeyMemory;
 use crate::rules::key::opening::holds_notes;
-use crate::rules::key::sign::{returns_to_key_before, sign_of};
+use crate::rules::key::sign::{is_borne_out, returns_to_key_before, sign_of};
 use crate::theory::diatonic::is_diatonic;
 use std::collections::HashMap;
-use std::hash::{Hash, Hasher};
 
 /// Reports whether a reading goes back to the key before a key in play, in the search that holds a listener
 /// state: the history holds the key in play, unconfirmed, and the chord is one the key before has and the key
@@ -30,6 +30,40 @@ fn listener_returns(memory: &KeyMemory, next: &crate::engine::model::Reading) ->
     let (play, held) = (memory.play, memory.held.key);
     let is_back = play.in_play == Some(held) && next.function.key == play.established;
     is_back && is_diatonic(next.chord, play.established) && !is_diatonic(next.chord, held)
+}
+
+/// The exits grouped by all that `Exits::has_sign` reads of them, so that each test is made once for a group
+/// rather than once for each exit: first by the key held and the last reading, all that `sign_of` reads, then
+/// within those by what tells whether a chord goes back to the key before, and by the keys in play.
+pub struct SignClasses {
+    /// For each key held and last reading, the positions in `Exits::keys` of the exits in each finer group,
+    /// in order.
+    groups: Vec<Vec<Vec<usize>>>,
+}
+
+impl SignClasses {
+    fn of(exits: &Exits) -> SignClasses {
+        let mut groups: Vec<Vec<Vec<usize>>> = Vec::new();
+        let mut outer: HashMap<_, usize> = HashMap::new();
+        let mut inner: HashMap<_, (usize, usize)> = HashMap::new();
+        for (position, exit) in exits.keys.iter().enumerate() {
+            let read_by_sign = (exit.memory.map(|memory| memory.held.key), exit.segment.map(|s| s.reading()));
+            let read_before = exit.memory.map(|memory| {
+                let held = memory.held;
+                (held.before, is_borne_out(&held), memory.play.established, memory.play.in_play)
+            });
+            let (group, members) = *inner.entry((read_by_sign, read_before)).or_insert_with(|| {
+                let group = *outer.entry(read_by_sign).or_insert_with(|| {
+                    groups.push(Vec::new());
+                    groups.len() - 1
+                });
+                groups[group].push(Vec::new());
+                (group, groups[group].len() - 1)
+            });
+            groups[group][members].push(position);
+        }
+        SignClasses { groups }
+    }
 }
 
 impl Exits {
@@ -49,23 +83,40 @@ impl Exits {
             let marks = moment.layers.cloud.get(exit.hypothesis.0 as usize).copied().unwrap_or(0);
             may_open(marks, exit.segment.map(|s| s.function.key), opening.reading.function.key)
         };
-        let scored: Vec<Predecessor> = (0..self.keys.len())
-            .map(|p| match !may_open(p) || (needs_sign && !self.has_sign(p, opening, (moment, listener))) {
-                true => Predecessor { exit: p, score: LayerScores::BARRED, level: Level::Beam },
-                false => self.lead_in(p, opening, moment, rules),
-            })
-            .collect();
+        let barred = |p: usize| Predecessor { exit: p, score: LayerScores::BARRED, level: Level::Beam };
+        let mut scored: Vec<Predecessor> = (0..self.keys.len()).map(barred).collect();
+        let classes = self.sign_classes.get_or_init(|| SignClasses::of(self));
+        for group in &classes.groups {
+            let mut in_notes: Option<bool> = None;
+            for members in group {
+                let first = members[0];
+                let mut sign_in_notes =
+                    || *in_notes.get_or_insert_with(|| self.sign_in_notes(first, opening, moment));
+                let settled = || self.settled_sign(first, opening, (moment, listener));
+                if needs_sign && !settled().unwrap_or_else(&mut sign_in_notes) {
+                    continue;
+                }
+                for &p in members.iter().filter(|&&p| may_open(p)) {
+                    scored[p] = self.lead_in(p, opening, moment, rules);
+                }
+            }
+        }
         let mut groups: Vec<Vec<usize>> = Vec::new();
-        let mut index: HashMap<u64, usize> = HashMap::new();
+        let mut by_print: HashMap<u64, usize> = HashMap::new();
+        let mut by_state: FastHashMap<Option<ListenerState>, usize> = FastHashMap::default();
         for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
-            let state = match listener {
-                true => self.listener_state_after(position, opening, opened, moment),
-                false => self.state_after(position, opening, opened.chord, (moment, &readers)),
+            let fresh = groups.len();
+            let group = match listener {
+                true => *by_state
+                    .entry(self.listener_state_after(position, opening, opened, moment))
+                    .or_insert(fresh),
+                false => *by_print
+                    .entry(self.state_after(position, opening, opened.chord, (moment, &readers)))
+                    .or_insert(fresh),
             };
-            let group = *index.entry(state).or_insert_with(|| {
+            if group == fresh {
                 groups.push(Vec::new());
-                groups.len() - 1
-            });
+            }
             groups[group].push(position);
         }
         let follows = |p: &Predecessor| self.chords[self.keys[p.exit].chord_exit].follows_bass;
@@ -96,46 +147,56 @@ impl Exits {
         opening: &Opening,
         (moment, listener): (&Moment, bool),
     ) -> bool {
+        let settled = self.settled_sign(position, opening, (moment, listener));
+        settled.unwrap_or_else(|| self.sign_in_notes(position, opening, moment))
+    }
+
+    /// Reports what `has_sign` reports where the history alone settles it, or `None` where the notes must be
+    /// searched for a sign.
+    fn settled_sign(
+        &self,
+        position: usize,
+        opening: &Opening,
+        (moment, listener): (&Moment, bool),
+    ) -> Option<bool> {
         let exit = &self.keys[position];
-        let held = exit.memory.map(|memory| memory.held.key);
-        if listener && held.is_none() {
-            return holds_notes(opening.reading.function.key, moment.slice());
+        if listener && exit.memory.is_none() {
+            return Some(holds_notes(opening.reading.function.key, moment.slice()));
         }
-        if listener && exit.memory.is_some_and(|memory| listener_returns(&memory, &opening.reading)) {
-            return true;
+        if listener && exit.memory.as_ref().is_some_and(|memory| listener_returns(memory, &opening.reading)) {
+            return Some(true);
         }
-        if exit.memory.is_some_and(|memory| returns_to_key_before(&memory.held, &opening.reading)) {
-            return false;
+        if exit.memory.as_ref().is_some_and(|memory| returns_to_key_before(&memory.held, &opening.reading)) {
+            return Some(false);
         }
-        sign_of(
-            held,
-            exit.segment.map(|s| s.reading()),
-            (&opening.reading, opening.bass),
-            (moment.slices, moment.index),
-        )
-        .is_some()
+        None
+    }
+
+    /// Reports whether a sign in the notes brings the opening's key into play after the history of one exit.
+    fn sign_in_notes(&self, position: usize, opening: &Opening, moment: &Moment) -> bool {
+        let exit = &self.keys[position];
+        let (held, previous) = (exit.memory.map(|memory| memory.held.key), exit.segment.map(|s| s.reading()));
+        sign_of(held, previous, (&opening.reading, opening.bass), (moment.slices, moment.index)).is_some()
     }
 
     /// Returns the listener state that the history of one exit leaves once the opening's reading opens after it
-    /// (see `search::listener::state`).
+    /// (see `search::listener::state`), or `None` at the start of the piece.
     pub(crate) fn listener_state_after(
         &self,
         position: usize,
         opening: &Opening,
         opened: &crate::engine::model::ChordSegment,
         moment: &Moment,
-    ) -> u64 {
+    ) -> Option<ListenerState> {
         let exit = &self.keys[position];
-        let Some(memory) = exit.memory.as_ref() else { return 0 };
+        let memory = exit.memory.as_ref()?;
         let chord_hypothesis = self.chords[exit.chord_exit].chord_hypothesis;
         let mut segment = KeySegment { heard: *opened, function: opening.reading.function };
         segment.heard.held_bass = (chord_hypothesis != ChordHypothesisId::NONE)
             .then(|| held_bass_after(&moment.layers.chord.get(chord_hypothesis).unit, opened.chord, moment))
             .flatten();
         let memory = memory.entering(opening.reading.function.key, moment.index as u32);
-        let mut hasher = std::collections::hash_map::DefaultHasher::new();
-        state_of(&segment, &memory, moment.slices).0.hash(&mut hasher);
-        hasher.finish()
+        Some(state_of(&segment, &memory, moment.slices).0)
     }
 
     /// Returns the state that the history of one exit leaves once the opening's reading opens after it.

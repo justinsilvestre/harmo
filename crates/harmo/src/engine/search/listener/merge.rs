@@ -3,10 +3,10 @@
 
 use super::opening::Stated;
 use super::state::ListenerState;
+use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::Merged;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
-use std::collections::HashMap;
 
 /// A hypothesis held for its state, with the pasts merged into it.
 pub struct Held {
@@ -23,7 +23,7 @@ pub struct Held {
 pub fn by_state(pending: &Pending, stated: Vec<Stated>) -> Vec<Held> {
     let mut held: Vec<Held> = Vec::new();
     let mut others: Vec<Vec<(f32, KeyHypothesisId)>> = Vec::new();
-    let mut index: HashMap<ListenerState, usize> = HashMap::new();
+    let mut index: FastHashMap<ListenerState, usize> = FastHashMap::default();
     for (hypothesis, (state, _)) in stated {
         let score = pending.score(&hypothesis);
         let Some(&at) = index.get(&state) else {

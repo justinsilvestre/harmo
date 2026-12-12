@@ -2,6 +2,7 @@
 
 pub mod bass;
 pub mod chord;
+pub mod fast_hash;
 pub mod finding;
 pub mod history;
 pub mod hypothesis;

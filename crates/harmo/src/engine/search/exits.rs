@@ -72,6 +72,8 @@ pub struct Exits {
     /// For each exit in `keys`, how its hypothesis hears the sevenths of the recent music
     /// (see `Config::seventh_parent_margin`), or empty when no parents are kept apart by it.
     pub seventh_hearings: Vec<crate::engine::parents::seventh::SeventhHearing>,
+    /// The exits grouped by what tests whether a sign brings a reading's key into play, found once needed.
+    pub sign_classes: std::sync::OnceLock<crate::engine::parents::by_state::SignClasses>,
 }
 
 /// A hypothesis that a new reading opens after.
@@ -138,6 +140,7 @@ impl ChordExits {
             spans: Vec::new(),
             hearings: Vec::new(),
             seventh_hearings: Vec::new(),
+            sign_classes: std::sync::OnceLock::new(),
         }
     }
 }
