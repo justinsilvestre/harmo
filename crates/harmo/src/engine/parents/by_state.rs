@@ -5,8 +5,8 @@
 
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::Merged;
-use crate::engine::model::KeySegment;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
+use crate::engine::model::{ChordSegment, HeldBass, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::parents::Level;
 use crate::engine::ruleset::RuleSet;
@@ -18,6 +18,7 @@ use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::{LayerScores, Opening};
 use crate::engine::search::segment_extension::held_bass_after;
 use crate::memory::key::KeyMemory;
+use crate::memory::key::play::KeyPlay;
 use crate::rules::key::opening::holds_notes;
 use crate::rules::key::sign::{is_borne_out, returns_to_key_before, sign_of};
 use std::collections::HashMap;
@@ -53,6 +54,34 @@ impl SignClasses {
             groups[group][members].push(position);
         }
         SignClasses { groups }
+    }
+}
+
+/// The listener states that the exits leave once one opening's reading opens after them, each found once for
+/// the keys in play and the held bass that make it: within one opening, those are all that `state_of` reads that
+/// differ from one exit to another. Finding the keys in play after a chord searches the notes for signs and
+/// cadences, which would otherwise be done once for every exit.
+struct StatesAfter<'a> {
+    exits: &'a Exits,
+    opening: &'a Opening,
+    opened: &'a ChordSegment,
+    moment: &'a Moment<'a>,
+    found: FastHashMap<(KeyPlay, Option<HeldBass>), ListenerState>,
+}
+
+impl StatesAfter<'_> {
+    /// Returns the listener state that the history of one exit leaves, or `None` at the start of the piece.
+    fn of(&mut self, position: usize) -> Option<ListenerState> {
+        let (exits, opening, opened, moment) = (self.exits, self.opening, self.opened, self.moment);
+        let play = exits.keys[position].memory.as_ref()?.play;
+        let made_of = (play, exits.held_bass_after(position, opened, moment));
+        if let Some(&state) = self.found.get(&made_of) {
+            debug_assert_eq!(Some(state), exits.listener_state_after(position, opening, opened, moment));
+            return Some(state);
+        }
+        let state = exits.listener_state_after(position, opening, opened, moment)?;
+        self.found.insert(made_of, state);
+        Some(state)
     }
 }
 
@@ -94,12 +123,11 @@ impl Exits {
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut by_print: HashMap<u64, usize> = HashMap::new();
         let mut by_state: FastHashMap<Option<ListenerState>, usize> = FastHashMap::default();
+        let mut states = StatesAfter { exits: self, opening, opened, moment, found: FastHashMap::default() };
         for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
             let fresh = groups.len();
             let group = match listener {
-                true => *by_state
-                    .entry(self.listener_state_after(position, opening, opened, moment))
-                    .or_insert(fresh),
+                true => *by_state.entry(states.of(position)).or_insert(fresh),
                 false => *by_print
                     .entry(self.state_after(position, opening, opened.chord, (moment, &readers)))
                     .or_insert(fresh),
@@ -180,15 +208,24 @@ impl Exits {
         opened: &crate::engine::model::ChordSegment,
         moment: &Moment,
     ) -> Option<ListenerState> {
-        let exit = &self.keys[position];
-        let memory = exit.memory.as_ref()?;
-        let chord_hypothesis = self.chords[exit.chord_exit].chord_hypothesis;
+        let memory = self.keys[position].memory.as_ref()?;
         let mut segment = KeySegment { heard: *opened, function: opening.reading.function };
-        segment.heard.held_bass = (chord_hypothesis != ChordHypothesisId::NONE)
-            .then(|| held_bass_after(&moment.layers.chord.get(chord_hypothesis).unit, opened.chord, moment))
-            .flatten();
+        segment.heard.held_bass = self.held_bass_after(position, opened, moment);
         let memory = memory.entering(opening.reading.function.key, moment.index as u32);
         Some(state_of(&segment, &memory, moment.slices).0)
+    }
+
+    /// Returns the bass held into the opened segment from the last chord of the history of one exit.
+    fn held_bass_after(
+        &self,
+        position: usize,
+        opened: &crate::engine::model::ChordSegment,
+        moment: &Moment,
+    ) -> Option<HeldBass> {
+        let chord_hypothesis = self.chords[self.keys[position].chord_exit].chord_hypothesis;
+        (chord_hypothesis != ChordHypothesisId::NONE)
+            .then(|| held_bass_after(&moment.layers.chord.get(chord_hypothesis).unit, opened.chord, moment))
+            .flatten()
     }
 
     /// Returns the state that the history of one exit leaves once the opening's reading opens after it.
