@@ -18,6 +18,7 @@
 use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
@@ -40,12 +41,15 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         let line = NoteLine::heard_until(context.slices, unresolved.onset, &note, until);
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
         let verdict = match unresolved.awaits_next_chord {
-            true if moved_on => return Err(Ruled::UnansweredAnticipation),
+            true if moved_on => Verdict::NoKind,
             true => Verdict::AwaitsNextChord,
             false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
         };
         match verdict {
+            Verdict::NoKind if no_kind_rules_nothing() => {}
+            Verdict::NoKind if unresolved.awaits_next_chord => return Err(Ruled::UnansweredAnticipation),
             Verdict::NoKind => return Err(Ruled::NoKind),
+            Verdict::AwaitsNextChord if moved_on && no_kind_rules_nothing() => {}
             Verdict::AwaitsNextChord if moved_on => return Err(Ruled::UnansweredAnticipation),
             Verdict::Explained => {}
             Verdict::NotYetShown => kept.push(unresolved),
@@ -68,6 +72,7 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
         let unresolved =
             Unresolved { onset: context.index, note: index, held_into_chord, awaits_next_chord: false };
         match verdict(context, (context.index, &line), held_into_chord) {
+            Verdict::NoKind if no_kind_rules_nothing() => {}
             Verdict::NoKind => return Err(Ruled::NoKind),
             Verdict::Explained => {}
             Verdict::NotYetShown => kept.push(unresolved),
@@ -75,6 +80,12 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
         }
     }
     Ok(kept)
+}
+
+/// Reports whether the trial of decision 10's alternative is on, under which a note whose leaving fits no kind
+/// rules no chord out.
+fn no_kind_rules_nothing() -> bool {
+    is_on(Alternative::NoKindRulesNothing)
 }
 
 /// Judges a note outside the context's chord, struck at slice `onset`, by its line as heard so far. The bass

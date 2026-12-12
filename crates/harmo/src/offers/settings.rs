@@ -4,6 +4,7 @@
 use super::config::OfferConfig;
 use super::offer::OFFER_RULES;
 use crate::engine::chord::hooks::RivalKind;
+use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::setting::Setting;
 
 /// Every setting of the search and of the offers, in the order runs list them.
@@ -62,6 +63,36 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
                 c.engine.key_entry_sign = true;
             }
         },
+    },
+    Setting {
+        name: "listener_alt_change_shared",
+        get: |c| alternative_switch(c, Alternative::ChangeShared),
+        set: |c, v| set_alternative(c, Alternative::ChangeShared, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_no_kind",
+        get: |c| alternative_switch(c, Alternative::NoKindRulesNothing),
+        set: |c, v| set_alternative(c, Alternative::NoKindRulesNothing, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_figure_grounds",
+        get: |c| alternative_switch(c, Alternative::FigureGrounds),
+        set: |c, v| set_alternative(c, Alternative::FigureGrounds, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_dominant_change",
+        get: |c| alternative_switch(c, Alternative::DominantChange),
+        set: |c, v| set_alternative(c, Alternative::DominantChange, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_implied_before",
+        get: |c| alternative_switch(c, Alternative::ImpliedBefore),
+        set: |c, v| set_alternative(c, Alternative::ImpliedBefore, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_six_four_metre",
+        get: |c| alternative_switch(c, Alternative::SixFourMetre),
+        set: |c, v| set_alternative(c, Alternative::SixFourMetre, v != 0.0),
     },
     Setting {
         name: "chord_entry",
@@ -221,4 +252,13 @@ fn switch(on: bool) -> f64 {
 /// Returns 1 for the `Detail` kind and 0 for the `Reading` kind, as `RivalKind::from_param` reads them.
 fn is_detail(kind: RivalKind) -> f64 {
     switch(kind == RivalKind::Detail)
+}
+
+fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
+    switch(config.engine.listener_alternatives & alternative as u8 != 0)
+}
+
+fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
+    let bits = &mut config.engine.listener_alternatives;
+    *bits = if on { *bits | alternative as u8 } else { *bits & !(alternative as u8) };
 }

@@ -149,6 +149,9 @@ pub struct Config {
     /// the opening read from the notes' scale (see `listener`). The `listener_state` setting switches it on with
     /// the evidence search's other settings.
     pub listener_state: bool,
+    /// The alternatives to decisions of the listener state switched on for a trial, one bit for each
+    /// (`listener::alternative`).
+    pub listener_alternatives: u8,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -222,6 +225,7 @@ impl Default for Config {
             cloud_keys_common: false,
             cloud_carry: false,
             listener_state: false,
+            listener_alternatives: 0,
         }
     }
 }
@@ -267,6 +271,7 @@ impl Analysis {
 }
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
+    listener::alternative::set(config.listener_alternatives);
     let stretches = stretch_starts(slices);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, stretches: &stretches, audit: None };

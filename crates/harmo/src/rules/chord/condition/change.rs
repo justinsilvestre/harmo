@@ -9,6 +9,7 @@
 use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChangeInPlay;
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::nonchord_tone::{Motion, motion};
 use crate::score::lines::{Adjacent, previous_in_line};
@@ -62,16 +63,29 @@ fn previous_bass(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Sli
 /// notes of a dominant is no change of chord either (p. 102; decision 11).
 pub fn states_another_chord(slice: &Slice, chord: Chord) -> bool {
     let sevenths = [chord.root - 2, chord.root + 5].map(pitch_class);
-    let is_outside =
-        |tpc: Tpc| chord.member_index_enharmonic(tpc).is_none() && !sevenths.contains(&pitch_class(tpc));
-    if !slice.notes.iter().any(|note| note.attacked && is_outside(note.tpc)) {
+    let is_seventh = |tpc: Tpc| sevenths.contains(&pitch_class(tpc));
+    let is_outside = |tpc: Tpc| chord.member_index_enharmonic(tpc).is_none() && !is_seventh(tpc);
+    let is_dominant = matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
+    let leading_tone_triad = is_on(Alternative::DominantChange) && is_dominant;
+    let is_outside_triad = |root: Tpc, quality: Quality, tpc: Tpc| {
+        let is_leading = leading_tone_triad && quality == Quality::Diminished && root == chord.root + 4;
+        is_outside(tpc) || (is_leading && chord.member_index_enharmonic(tpc).is_none())
+    };
+    let struck_outside = |tpc: Tpc| is_outside(tpc) || (leading_tone_triad && is_seventh(tpc));
+    if !slice.notes.iter().any(|note| note.attacked && struck_outside(note.tpc)) {
         return false;
     }
     let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
+    let shares_two = |members: &mut dyn Iterator<Item = Tpc>| {
+        members.filter(|&tpc| chord.member_index_enharmonic(tpc).is_some()).count() >= 2
+    };
     slice.notes.iter().any(|root| {
-        TRIADS.iter().any(|quality| {
+        TRIADS.iter().any(|&quality| {
             let mut members = quality.template().iter().map(|interval| root.tpc + interval);
-            members.clone().all(sounds) && members.any(is_outside)
+            let is_held_through = is_on(Alternative::ChangeShared) && shares_two(&mut members.clone());
+            members.clone().all(sounds)
+                && members.any(|tpc| is_outside_triad(root.tpc, quality, tpc))
+                && !is_held_through
         })
     })
 }
