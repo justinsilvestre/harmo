@@ -1,0 +1,33 @@
+C012: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 31, time 120 (quarter notes from the start)
+judging point: time 128 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: I
+chord to judge: IV7 in c# (C-sharp minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 120
+--- expert (main)
+m29       112.00   B: V6 [F#M]
+m29       114.00   B: V65 [F#Mm7]
+m30       116.00   B: I [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m29 112: E#5
+  m29 113: F#5
+  m29 114: A#3 C#4 F#4 [F#5]
+  m29 115: E5 [A#3 C#4 F#4]
+  m30 116: B3 [F#4 E5]
+  m30 117: D#5 [B3 F#4]
+  m30 118: F#4
+  m30 118.5: E4
+  m30 119: D#4
+  m30 119.5: C#4
+  m31 120: B3   <== the moment
+  m31 122: F#3 B#3
+  m31 122.5: E3 [B#3]
+  m31 123: D#3 C#4
+  m31 123.5: C#3 [C#4]
+  m32 124: B#2 C##4
+  m32 125: D#4
+  m32 126: E4 F#5
+  m32 126.5: E5 [E4]
+  m32 127: F#4 D#5
+  m32 127.5: C#5 [F#4]
+  m33 128: G#3 F##4 B#4   (last onset heard by the judging point)

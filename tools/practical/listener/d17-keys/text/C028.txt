@@ -1,0 +1,75 @@
+C028: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01, measure 6, time 20.25 (quarter notes from the start)
+judging point: time 28.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V2
+chord to judge: viio64 in G (G major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01 around 20.25
+--- expert (main)
+m5         16.00   C: vi6 [Am]
+m6         20.00   G: V2 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 12.25: E4 [C4]
+  m4 12.5: G4 [C4 E4]
+  m4 12.75: C5 [C4 E4]
+  m4 13: E5 [C4 E4]
+  m4 13.25: G4 [C4 E4]
+  m4 13.5: C5 [C4 E4]
+  m4 13.75: E5 [C4 E4]
+  m4 14: C4
+  m4 14.25: E4 [C4]
+  m4 14.5: G4 [C4 E4]
+  m4 14.75: C5 [C4 E4]
+  m4 15: E5 [C4 E4]
+  m4 15.25: G4 [C4 E4]
+  m4 15.5: C5 [C4 E4]
+  m4 15.75: E5 [C4 E4]
+  m5 16: C4
+  m5 16.25: E4 [C4]
+  m5 16.5: A4 [C4 E4]
+  m5 16.75: E5 [C4 E4]
+  m5 17: A5 [C4 E4]
+  m5 17.25: A4 [C4 E4]
+  m5 17.5: E5 [C4 E4]
+  m5 17.75: A5 [C4 E4]
+  m5 18: C4
+  m5 18.25: E4 [C4]
+  m5 18.5: A4 [C4 E4]
+  m5 18.75: E5 [C4 E4]
+  m5 19: A5 [C4 E4]
+  m5 19.25: A4 [C4 E4]
+  m5 19.5: E5 [C4 E4]
+  m5 19.75: A5 [C4 E4]
+  m6 20: C4
+  m6 20.25: D4 [C4]   <== the moment
+  m6 20.5: F#4 [C4 D4]
+  m6 20.75: A4 [C4 D4]
+  m6 21: D5 [C4 D4]
+  m6 21.25: F#4 [C4 D4]
+  m6 21.5: A4 [C4 D4]
+  m6 21.75: D5 [C4 D4]
+  m6 22: C4
+  m6 22.25: D4 [C4]
+  m6 22.5: F#4 [C4 D4]
+  m6 22.75: A4 [C4 D4]
+  m6 23: D5 [C4 D4]
+  m6 23.25: F#4 [C4 D4]
+  m6 23.5: A4 [C4 D4]
+  m6 23.75: D5 [C4 D4]
+  m7 24: B3
+  m7 24.25: D4 [B3]
+  m7 24.5: G4 [B3 D4]
+  m7 24.75: D5 [B3 D4]
+  m7 25: G5 [B3 D4]
+  m7 25.25: G4 [B3 D4]
+  m7 25.5: D5 [B3 D4]
+  m7 25.75: G5 [B3 D4]
+  m7 26: B3
+  m7 26.25: D4 [B3]
+  m7 26.5: G4 [B3 D4]
+  m7 26.75: D5 [B3 D4]
+  m7 27: G5 [B3 D4]
+  m7 27.25: G4 [B3 D4]
+  m7 27.5: D5 [B3 D4]
+  m7 27.75: G5 [B3 D4]
+  m8 28: B3
+  m8 28.25: C4 [B3]   (last onset heard by the judging point)

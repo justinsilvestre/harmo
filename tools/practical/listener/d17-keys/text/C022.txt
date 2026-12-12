@@ -1,0 +1,67 @@
+C022: piano-sonatas-beethoven-ludwig-van-op110-1, measure 86, time 255 (quarter notes from the start)
+judging point: time 263 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V2
+chord to judge: VII64 in bb (B-flat minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 255
+--- expert (main)
+m83       247.00   Ab: V2 [EbMm7]
+m83       248.00   Ab: I6 [AbM]
+m83       248.25   Ab: V7/V [BbMm7]
+m83       248.50   Ab: I6 [AbM]
+m83       248.75   Ab: V7/V [BbMm7]
+m84       249.00   Ab: I6 [AbM]
+m84       250.00   Ab: V7/V [BbMm7]
+m84       251.00   Ab: V2/V [BbMm7]
+m85       252.00   Ab: V6 [EbM]
+m85       253.00   Ab: V43/V [BbMm7]
+m85       254.00   Ab: V [EbM]
+m86       255.00   Ab: V2 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m83 247: Db3 G3 Eb4 Bb4
+  m83 248: C3 Ab3 Eb4 Eb5
+  m83 248.25: Bb2 F3 Ab4 D5
+  m83 248.5: C3 Ab3 Eb4 Eb5
+  m83 248.75: Bb2 F3 Ab4 D5
+  m84 249: C3 Eb3 Ab3 Eb4 Ab4 Eb5
+  m84 250: Bb2 F5
+  m84 251: Ab2 [F5]
+  m84 251.5: F5 [Ab2]
+  m85 252: G2
+  m85 252.5: G5 [G2]
+  m85 253: F2
+  m85 253.5: Ab5 [F2]
+  m85 254: Eb2
+  m85 254.5: Bb5 [Eb2]
+  m86 255: Db2 [Bb5]   <== the moment
+  m86 255.5: C6 [Db2]
+  m86 256: Db6 [Db2]
+  m86 256.5: D6 [Db2]
+  m86 257: Db2 Eb6
+  m86 257.25: C2 [Eb6]
+  m86 257.375: Db2 [Eb6]
+  m86 257.5: Eb2 [Eb6]
+  m86 257.625: Db2 [Eb6]
+  m86 257.75: C2 [Eb6]
+  m86 257.875: Bb1 [Eb6]
+  m87 258: Ab1 [Eb6]
+  m87 258.25: Ab2 C3 [Eb6]
+  m87 258.5: Ab2 C3 C4
+  m87 258.75: G2 Ab2 C3 [C4]
+  m87 259: G2 Ab2 C3
+  m87 259.25: F2 Ab2 C3
+  m87 259.5: F2 Ab2 C3
+  m87 259.75: Eb2 Ab2 C3 C4
+  m87 260: Eb2 Ab2 C3 Db4
+  m87 260.25: Db2 Ab2 C3 Eb4
+  m87 260.5: C2 Ab2 C3 F4
+  m87 260.75: C2 Ab2 C3 G4
+  m88 261: C2 Ab4
+  m88 261.25: Ab2 C3 [Ab4]
+  m88 261.5: Ab2 C3 Eb4
+  m88 261.75: G2 Ab2 C3 [Eb4]
+  m88 262: G2 Ab2 C3
+  m88 262.25: F2 Ab2 C3
+  m88 262.5: F2 Ab2 C3
+  m88 262.75: Eb2 Ab2 C3 G4
+  m88 263: Eb2 Ab2 C3 Ab4   (last onset heard by the judging point)
