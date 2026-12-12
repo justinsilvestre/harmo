@@ -17,7 +17,8 @@ use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
-    Heard, Lead, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, new_key, settle_mode,
+    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, settle_mode,
+    sign_of_new_key,
 };
 use crate::rules::key::opening::holds_notes_so_far;
 use crate::rules::key::sign::has_accidental_ahead;
@@ -41,6 +42,24 @@ pub struct KeyPlay {
     /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
     /// listeners apart who hear the same chord.
     pub lead: Option<Lead>,
+    /// Where an applied chord brought the key in play in, how far the music has gone past it.
+    pub tonicized: Tonicized,
+}
+
+/// How far the music has gone past the applied chord that brought the key in play in. An applied chord
+/// tonicizes "the chord being tonicized" (Kostka, Payne and Almén 2023, p. 256), which is still "heard in relation
+/// to the home tonic" (Caplin 2024, p. 121, note 198): its local tonic lasts through the applied chord and the chord
+/// it resolves to, its goal or, in a deceptive resolution, a chord named in relation to the goal (KPA p. 286). A
+/// dominant foreign to the key held whose goal the key held does not name alone is an applied chord too, and its
+/// goal, heard after it, brings the goal's key in at its resolution.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Tonicized {
+    /// The key in play came in by another sign, or no key is in play.
+    No,
+    /// The applied chord still sounds.
+    AtApplied,
+    /// The chord after the applied chord sounds.
+    AtResolution,
 }
 
 /// The keys in play at a slice of a chord, with the dominant heard before the chord while the chord may still be
@@ -76,7 +95,14 @@ fn may_be_goal(lead: &Lead, chord: Chord) -> bool {
 impl KeyPlay {
     /// The keys in play before the first chord of a history whose opening reading is `key`.
     pub fn opening(key: Key) -> KeyPlay {
-        KeyPlay { established: key, in_play: None, opening: true, cadence_open: false, lead: None }
+        KeyPlay {
+            established: key,
+            in_play: None,
+            opening: true,
+            cadence_open: false,
+            lead: None,
+            tonicized: Tonicized::No,
+        }
     }
 
     /// Returns the keys in play once `segment` is heard.
@@ -97,14 +123,25 @@ impl KeyPlay {
         let (chord, bass, members) =
             (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
         let heard = Heard { chord, members, bass, slices, index: segment.heard.start as usize };
-        let before = self.settle(slices, slice_reached(segment, slices), heard.index);
+        let at = slice_reached(segment, slices);
+        let before = self.settle(slices, at, heard.index).past_applied(at == heard.index);
         let mut play = KeyPlay { lead: lead_of(chord, bass, members), ..before };
         play.opening &= !settles(before.lead, &heard, before.established);
         let (held, local) = (before.established, before.in_play);
         let own_tonic = local.is_some_and(|local| is_local_tonic(&heard, local));
-        let entered = new_key(held, local, before.lead, &heard).filter(|_| !own_tonic);
+        let sign = sign_of_new_key(held, local, before.lead, &heard).filter(|_| !own_tonic);
         let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
-        play.in_play = entered.or(kept).map(|local| settle_mode(local, &heard));
+        play.in_play = sign.map(|(key, _)| key).or(kept).map(|local| settle_mode(local, &heard));
+        let lapses = !is_on(Alternative::LocalUntilReturn);
+        play.tonicized = match sign {
+            Some((_, Sign::Applied)) if lapses => Tonicized::AtApplied,
+            Some((key, Sign::TonicAfterDominant)) if lapses && !is_relative_major(key, held) => {
+                Tonicized::AtResolution
+            }
+            Some(_) => Tonicized::No,
+            None if kept.is_some() => before.tonicized,
+            None => Tonicized::No,
+        };
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
         match cadence(before.lead, &heard) {
@@ -115,9 +152,13 @@ impl KeyPlay {
                     false => open,
                 }
             }
-            Some(key) if key.tonic == held.tonic => {
-                KeyPlay { in_play: None, cadence_open: false, opening: false, ..play }
-            }
+            Some(key) if key.tonic == held.tonic => KeyPlay {
+                in_play: None,
+                cadence_open: false,
+                opening: false,
+                tonicized: Tonicized::No,
+                ..play
+            },
             _ => play,
         }
     }
@@ -144,13 +185,31 @@ impl KeyPlay {
         }
     }
 
+    /// Returns the keys in play as a chord begins, where `begins`, after an applied chord: the chord after it is
+    /// its resolution, and the local tonic it brought in lapses as the chord after that begins, unless a cadence in
+    /// that key is open. A further sign of the key brings it in again (`rules::key::in_play`).
+    fn past_applied(self, begins: bool) -> KeyPlay {
+        if !begins || self.cadence_open {
+            return self;
+        }
+        match self.tonicized {
+            Tonicized::No => self,
+            Tonicized::AtApplied => KeyPlay { tonicized: Tonicized::AtResolution, ..self },
+            Tonicized::AtResolution => KeyPlay { in_play: None, tonicized: Tonicized::No, ..self },
+        }
+    }
+
     /// Returns the keys in play once a cadence confirms the key in play: the key before is dropped, unless the
     /// trial of decision 7's alternative keeps it until the key in play's span ends.
     fn confirmed(self) -> KeyPlay {
         match (self.in_play, is_on(Alternative::KeepKeyBefore)) {
-            (Some(local), false) => {
-                KeyPlay { established: local, in_play: None, cadence_open: false, ..self }
-            }
+            (Some(local), false) => KeyPlay {
+                established: local,
+                in_play: None,
+                cadence_open: false,
+                tonicized: Tonicized::No,
+                ..self
+            },
             _ => KeyPlay { cadence_open: false, ..self },
         }
     }
@@ -159,6 +218,12 @@ impl KeyPlay {
     pub fn holds(&self, key: Key) -> bool {
         self.established.tonic == key.tonic || self.in_play.is_some_and(|local| local.tonic == key.tonic)
     }
+}
+
+/// Reports whether the key is the relative major of the minor key held, which its dominant and tonic bring in as a
+/// key in play, not as a tonicized chord (decision 8).
+fn is_relative_major(key: Key, held: Key) -> bool {
+    held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major)
 }
 
 /// Returns the slice the segment has reached: the last slice that begins within it.

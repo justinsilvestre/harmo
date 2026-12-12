@@ -147,9 +147,14 @@ fn a_chord_of_the_key_held_that_the_key_in_play_lacks_ends_its_span() {
 }
 
 #[test]
-fn the_tonic_after_the_local_tonic_leaves_the_key_in_play() {
+fn a_chord_after_the_applied_chords_goal_ends_its_local_tonic() {
     let steps = with(tonicized(), step("C", Quality::Major, diatonic(major("C"))));
-    assert_eq!(play_through(major("C"), &steps, 1).in_play, Some(major("G")));
+    assert_eq!(play_through(major("C"), &steps, 1).in_play, None);
+}
+
+#[test]
+fn the_applied_chords_goal_leaves_its_local_tonic_in_play() {
+    assert_eq!(play_through(major("C"), &tonicized(), 1).in_play, Some(major("G")));
 }
 
 #[test]
@@ -229,9 +234,9 @@ fn the_tonic_of_the_key_held_after_its_dominant_ends_the_relative_minor() {
 }
 
 #[test]
-fn a_chord_shared_by_both_keys_leaves_the_relative_minor_in_play() {
+fn a_chord_shared_by_both_keys_after_the_goal_ends_the_relative_minor() {
     let steps = with(relative_minor(), step("C", Quality::Major, diatonic(major("G"))));
-    assert_eq!(play_through(major("G"), &steps, 1).in_play, Some(minor("E")));
+    assert_eq!(play_through(major("G"), &steps, 1).in_play, None);
 }
 
 #[test]

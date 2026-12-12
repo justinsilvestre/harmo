@@ -125,6 +125,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::FermataNoGap, v != 0.0),
     },
     Setting {
+        name: "listener_alt_local_return",
+        get: |c| alternative_switch(c, Alternative::LocalUntilReturn),
+        set: |c, v| set_alternative(c, Alternative::LocalUntilReturn, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_diatonic_dominant",
+        get: |c| alternative_switch(c, Alternative::DiatonicDominantSign),
+        set: |c, v| set_alternative(c, Alternative::DiatonicDominantSign, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

@@ -43,6 +43,12 @@ pub enum Alternative {
     ConfirmAtArrival = 1024,
     /// Decision 15: the onset after a fermata begins a group only where the gap rule finds one.
     FermataNoGap = 2048,
+    /// Decision 17: a local tonic brought in by an applied chord stays in play, as any key in play does, until the
+    /// music goes on in the key held, in place of lapsing once the chord after the applied chord has passed.
+    LocalUntilReturn = 4096,
+    /// Decision 17: a key's tonic after its dominant brings the key into play wherever the dominant's root is the
+    /// tonic of neither key in play, the dominant diatonic in the key held or not.
+    DiatonicDominantSign = 8192,
 }
 
 static ON: AtomicU16 = AtomicU16::new(0);

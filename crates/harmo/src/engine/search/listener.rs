@@ -8,6 +8,7 @@ pub mod alternative;
 pub mod bass;
 pub mod census;
 pub mod chord;
+pub mod key_census;
 pub mod keys;
 pub mod merge;
 pub mod opening;
@@ -62,6 +63,7 @@ pub fn hold(
         record.record_held(&held);
     }
     census::report(pending, moment, &held, (proposed, ruled));
+    key_census::report(pending, moment, &held);
     let keys = held.iter().map(|h| h.state.keys_now()).collect();
     let (kept, pasts) = held.into_iter().map(|h| (h.hypothesis, h.pasts)).unzip();
     (kept, pasts, keys)

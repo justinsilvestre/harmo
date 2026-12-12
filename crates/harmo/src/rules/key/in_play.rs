@@ -44,6 +44,7 @@ pub struct Lead {
     pub cadential: bool,
     /// Whether it is a major triad, which may also be heard as a tonic.
     pub triad: bool,
+    pub quality: Quality,
 }
 
 /// A chord heard from a slice, over a bass.
@@ -71,20 +72,40 @@ pub fn lead_of(chord: Chord, bass: Tpc, members: u8) -> Option<Lead> {
     };
     let fifth = matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
     let (cadential, triad) = (fifth && bass == chord.root, chord.quality == Quality::Major);
-    shown.then_some(Lead { goal, root: chord.root, cadential, triad })
+    shown.then_some(Lead { goal, root: chord.root, cadential, triad, quality: chord.quality })
+}
+
+/// The sign by which a key comes into play.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Sign {
+    Applied,
+    TonicSixFour,
+    TonicAfterDominant,
+    Direct,
+    RelativeDominant,
 }
 
 /// Returns the key that a sign brings into play beside `held` and `local`, if one does.
 pub fn new_key(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+    sign_of_new_key(held, local, lead, heard).map(|(key, _)| key)
+}
+
+/// Returns the key that a sign brings into play beside `held` and `local`, with the sign, if one does.
+pub fn sign_of_new_key(
+    held: Key,
+    local: Option<Key>,
+    lead: Option<Lead>,
+    heard: &Heard,
+) -> Option<(Key, Sign)> {
     let is_new = |key: Key| key.tonic != held.tonic && local.is_none_or(|local| local.tonic != key.tonic);
     let signs = [
-        applied_goal(held, local, heard),
-        tonic_six_four(held, heard),
-        tonic_after_dominant(held, local, lead, heard),
-        direct(held, heard),
-        relative_dominant(held, heard),
+        (applied_goal(held, local, heard), Sign::Applied),
+        (tonic_six_four(held, heard), Sign::TonicSixFour),
+        (tonic_after_dominant(held, local, lead, heard), Sign::TonicAfterDominant),
+        (direct(held, heard), Sign::Direct),
+        (relative_dominant(held, heard), Sign::RelativeDominant),
     ];
-    signs.into_iter().flatten().find(|&key| is_new(key))
+    signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
 }
 
 /// Returns the key an applied chord tonicizes, where the key held reads the chord only as applied to that one key
@@ -114,11 +135,17 @@ fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
 }
 
 /// Returns the key whose tonic triad the chord is, after a dominant of it whose root is the tonic of neither key in
-/// play: a tonic followed by its subdominant is no sign of the subdominant's key.
+/// play: a tonic followed by its subdominant is no sign of the subdominant's key. A dominant diatonic in the key
+/// held is a sign only of the relative major of a minor key held, whose subtonic is its dominant (decision 8):
+/// otherwise a chord of the key held that is identical to an applied chord "would usually be analyzed" as that
+/// chord, as V/VI in minor is III (Kostka, Payne and Almén 2023, p. 257).
 fn tonic_after_dominant(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
     let (key, lead) = (tonic_triad_key(heard)?, lead?);
     let off_tonic = lead.root != held.tonic && local.is_none_or(|local| lead.root != local.tonic);
-    (lead.goal == key.tonic && off_tonic).then_some(key)
+    let dominant = Chord { root: lead.root, quality: lead.quality };
+    let diatonic = is_diatonic(dominant, held) && !is_on(Alternative::DiatonicDominantSign);
+    let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
+    (lead.goal == key.tonic && off_tonic && (relative || !diatonic)).then_some(key)
 }
 
 /// Returns the key of a direct modulation: at the first slice of a phrase, the tonic triad of a key, its notes
