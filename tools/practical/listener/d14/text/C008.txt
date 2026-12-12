@@ -1,0 +1,86 @@
+C008: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 260, time 561.5 (quarter notes from the start)
+judging point: time 569.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V2 | A: V2
+chord to judge: iv64 in c# (C-sharp minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 561.5
+--- expert (main)
+m257      554.50   A: V7/V [BMm7]
+m258      555.50   A: V [EM]
+m258      557.50   A: V43/IV [AMm7]
+m259      558.50   A: IV [DM]
+m259      560.50   A: ii6 [Bm]
+m260      561.50   A: V2 [EMm7]
+--- expert (B)
+m257      554.50   A: V7/V [BMm7]
+m258      555.50   A: V [EM]
+m258      557.50   A: V43/IV [AMm7]
+m259      558.50   A: IV [DM]
+m259      560.50   A: ii6 [Bm]
+m260      561.50   A: V2 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m257 553.5: G#4 E5
+  m257 553.75: E5 [E5]
+  m257 554: C#5 E6
+  m257 554.25: E5 [E6]
+  m257 554.5: G#4 D#5
+  m257 554.75: E5 F#5
+  m257 555: D5 F#5
+  m257 555.25: D#5 F#5
+  m258 555.5: C#5 E5
+  m258 555.75: G#5 [E5]
+  m258 556: E5 E6
+  m258 556.25: G#5 [E6]
+  m258 556.5: C#5 E5
+  m258 556.75: G#5 [E5]
+  m258 557: E5 E6
+  m258 557.25: G#5 [E6]
+  m258 557.5: C#5 C#6
+  m258 557.75: F#5 D6
+  m258 558: E5 E6
+  m258 558.25: F#5 C#6
+  m259 558.5: B4 D5
+  m259 558.75: F#5 [D5]
+  m259 559: D5 D6
+  m259 559.25: F#5 [D6]
+  m259 559.5: B4 D5
+  m259 559.75: F#5 [D5]
+  m259 560: D5 D6
+  m259 560.25: F#5 [D6]
+  m259 560.5: B4 B5
+  m259 560.75: G#5 C#6
+  m259 561: D5 D6
+  m259 561.25: G#5 B5
+  m260 561.5: C#5 A5   <== the moment
+  m260 561.75: A5 [A5]
+  m260 562: F#5 A5
+  m260 562.25: A5 [A5]
+  m260 562.5: C#5 [A5]
+  m260 562.75: A5 [A5]
+  m260 563: F#5 A5
+  m260 563.25: A5 [A5]
+  m260 563.5: B4 G#5
+  m260 563.75: G#5 A5
+  m260 564: C#5 B5
+  m260 564.25: G#5
+  m261 564.5: A4 E6
+  m261 564.75: F#5 [E6]
+  m261 565: C#5 E6
+  m261 565.25: F#5 [E6]
+  m261 565.5: A4 [E6]
+  m261 565.75: F#5 [E6]
+  m261 566: C#5 E6
+  m261 566.25: F#5 [E6]
+  m261 566.5: B4 D6
+  m261 566.75: G#5 C#6
+  m261 567: D5 D6
+  m261 567.25: G#5 B5
+  m262 567.5: C#5 A5
+  m262 567.75: A5 [A5]
+  m262 568: F#5 A5
+  m262 568.25: A5 [A5]
+  m262 568.5: C#5 [A5]
+  m262 568.75: A5 [A5]
+  m262 569: F#5 A5
+  m262 569.25: A5 [A5]
+  m262 569.5: B4 G#5   (last onset heard by the judging point)
