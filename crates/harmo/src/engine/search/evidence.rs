@@ -119,8 +119,7 @@ pub fn hold_by_evidence(
     let mut enters = |h: &PendingKeyHypothesis| match heard {
         Some(heard) => {
             let segment = &pending.chord.get(h.reads).unit;
-            segment.start as usize != moment.index
-                || heard.enters(moment, h, segment.chord) && !repeats_reading(moment, h, segment.chord)
+            segment.start as usize != moment.index || heard.enters(moment, h, segment.chord)
         }
         None => enters(h),
     };
@@ -380,18 +379,4 @@ pub fn trace_histories(
         sums[6] as f64 / n,
         sums[7] as f64 / n,
     );
-}
-
-/// Reports whether a hypothesis that opens a segment opens it on the reading of the segment it opens after: the
-/// same chord named alike. Such a segment is no reading entering (principle 1 of docs/design/listener-state.md):
-/// the extension of the segment before holds the same reading, and what a new segment would begin, another
-/// member in the bass, is an answer held within it (`search::listener::bass`), as where the chord began is no
-/// part of the state. A chord that a contradiction rules out does not enter again by beginning anew.
-fn repeats_reading(moment: &Moment, h: &PendingKeyHypothesis, chord: Chord) -> bool {
-    use crate::engine::model::KeyHypothesisId;
-    if h.previous == KeyHypothesisId::NONE {
-        return false;
-    }
-    let before = moment.layers.segment(h.previous);
-    before.heard.chord == chord && before.function == h.unit
 }
