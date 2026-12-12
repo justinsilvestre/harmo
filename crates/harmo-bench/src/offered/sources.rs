@@ -5,11 +5,12 @@ use super::lists::{letter, reading_text};
 use crate::practical::tally::OfferedVerdict;
 use crate::runner::BenchPiece;
 use harmo::engine::search::Analysis;
-use harmo::engine::search::listener::chord_census::kind_heard;
+use harmo::engine::search::listener::chord_kind::kind_heard;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::MomentNotes;
 use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offered::by_states::unsettled::unsettled_places;
 use harmo::offers::offered::holders::offered_sourced;
 use harmo::score::frames::frame_slices;
 use std::fmt::Write as _;
@@ -34,15 +35,19 @@ pub fn write_sources(
             let heard = Heard::at(analysis, slices, at, config.offer_lag);
             let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
             let notes = MomentNotes::of(&heard);
-            offered_sourced(&heard, &pool, config)
+            let offered = offered_sourced(&heard, &pool, config);
+            let places = unsettled_places(&heard, &offered);
+            offered
                 .into_iter()
-                .map(|(h, label, source)| {
+                .zip(places)
+                .map(|((h, label, source), place)| {
                     let support = notes.support_so_far(&heard, h, &label);
                     let states = notes.states(label.chord(), label.bass());
                     let moment = notes.supports_at_moment(&label);
-                    let kind = kind_heard(&heard, h).map_or("-".to_string(), |(kind, (members, bass))| {
-                        format!("{kind:?}:{members:x}:{bass}")
-                    });
+                    let kind = kind_heard(&heard, h)
+                        .map_or(format!("-:0:0:{place}"), |(kind, (members, bass))| {
+                            format!("{kind:?}:{members:x}:{bass}:{place}")
+                        });
                     (
                         reading_text(&label),
                         source,

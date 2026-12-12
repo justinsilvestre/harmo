@@ -17,6 +17,7 @@ use super::metrics::Agreement;
 use super::offer::delay::{OfferDelays, offer_delays};
 use super::offered::counts::{OfferedCounts, offered_counts};
 use super::offered::lists::OfferedLists;
+use super::offered::readings::by_reading;
 use super::phrase::labels::{load_phrase_ends, load_second_phrase_ends};
 use super::phrase::matching::{HeardCadences, PiecePhrases, piece_phrases, second_analyst};
 use super::practical::counts::PracticalCounts;
@@ -37,7 +38,7 @@ use harmo::offers::config::OfferConfig;
 use harmo::offers::interpretive_spans::{InterpretiveSpans, interpretive_spans};
 use harmo::offers::layer::LayerOffers;
 use harmo::offers::offered::closure::hear_offered;
-use harmo::offers::offered::holders::offered_at;
+use harmo::offers::offered::holders::{offered_at, offered_readings_at};
 use harmo::readers::cadence::reader::cadences_top;
 use harmo::readers::phrase::Evidence;
 use harmo::readers::phrase::listener::{HeardNow, hear_now};
@@ -386,11 +387,11 @@ fn settled_counts(
     config: &EvalConfig,
 ) -> (OfferedCounts, OfferedLists, Vec<Vec<OfferedVerdict>>) {
     let settled = config.settled();
-    let offered = offered_frames(analysis, piece, count, &settled);
+    let (offered, places) = offered_reading_frames(analysis, piece, count, &settled);
     let experts = PieceExperts::new(piece, config);
     let verdicts = experts.offered_verdicts(&offered);
     let labelled: Vec<bool> = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
-    let counts = offered_counts(&experts, &verdicts, &piece.thin);
+    let counts = offered_counts(&experts, &by_reading(&verdicts, &places), &piece.thin);
     let lists = OfferedLists::new(&offered, &verdicts, &labelled);
     super::offered::sources::write_sources(analysis, piece, &settled.offers, (&verdicts, &labelled));
     (counts, lists, verdicts)
@@ -530,6 +531,22 @@ pub fn offered_frames(
     let per_slice: Vec<Vec<Label>> =
         (0..slices.len()).map(|i| offered_at(analysis, slices, i, &config.offers)).collect();
     slice_values_by_frame(slices, count, &per_slice)
+}
+
+/// Returns what `offered_frames` returns, with the place of the reading each label is an option of
+/// (`offered_readings_at`).
+fn offered_reading_frames(
+    analysis: &Analysis,
+    piece: &BenchPiece,
+    count: usize,
+    config: &EvalConfig,
+) -> (Vec<Vec<Label>>, Vec<Vec<usize>>) {
+    let slices = &piece.slices;
+    let per_slice: Vec<(Vec<Label>, Vec<usize>)> = (0..slices.len())
+        .map(|i| offered_readings_at(analysis, slices, i, &config.offers).into_iter().unzip())
+        .collect();
+    let (labels, places): (Vec<_>, Vec<_>) = per_slice.into_iter().unzip();
+    (slice_values_by_frame(slices, count, &labels), slice_values_by_frame(slices, count, &places))
 }
 
 /// Returns, for each frame, the reading of its slice held by the best hypothesis

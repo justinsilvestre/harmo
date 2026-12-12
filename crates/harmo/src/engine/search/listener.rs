@@ -9,6 +9,7 @@ pub mod bass;
 pub mod census;
 pub mod chord;
 pub mod chord_census;
+pub mod chord_kind;
 pub mod key_census;
 pub mod keys;
 pub mod merge;
