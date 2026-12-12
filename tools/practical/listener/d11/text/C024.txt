@@ -1,0 +1,77 @@
+C024: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 194, time 386.75 (quarter notes from the start)
+judging point: time 394.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7 | A: V65
+chord to judge: V2/IV in E (E major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 386.75
+--- expert (main)
+m191      380.00   A: V [EM]
+m192      382.00   A: I [AM]
+m194      386.00   A: V7 [EMm7]
+--- expert (B)
+m190      379.00   A: vi [F#m]
+m191      380.00   A: V [EM]
+m192      382.00   A: I [AM]
+m192      383.25   A: I6 [AM]
+m193      384.00   A: I [AM]
+m194      386.00   A: V65 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m190 378.75: A4
+  m190 379: F#3 A3
+  m190 379.5: C#5 [F#3 A3]
+  m191 380: D#5
+  m191 380.25: E5
+  m191 380.5: D#5
+  m191 380.75: E5
+  m191 381: E3 A3 C#4
+  m191 381.5: E3 G#3 B3 E5
+  m192 382: A3 A4
+  m192 382.5: E3 [A4]
+  m192 383: A2
+  m192 383.25: C#4
+  m192 383.5: D4
+  m192 383.75: E4
+  m193 384: F#4
+  m193 384.25: G#4
+  m193 384.5: A4
+  m193 384.75: B4
+  m193 385: C#5
+  m193 385.25: A2 [C#5]
+  m193 385.5: B2 E4 C#5
+  m193 385.75: C#3 [E4 C#5]
+  m194 386: D3 D4 B4
+  m194 386.25: E3 [D4 B4]
+  m194 386.5: F#3 [D4 B4]
+  m194 386.75: G#3 [D4 B4]   <== the moment
+  m194 387: A3 C#4 A4
+  m194 387.25: E4 [A3]
+  m194 387.5: F#4
+  m194 387.75: G#4
+  m195 388: A4
+  m195 388.25: B4
+  m195 388.5: C#5
+  m195 388.75: D5
+  m195 389: E5
+  m195 389.25: A2 [E5]
+  m195 389.5: B2 C#5 E5
+  m195 389.75: C#3 [C#5 E5]
+  m196 390: D3 B4 D5
+  m196 390.25: E3 [B4 D5]
+  m196 390.5: F#3 [B4 D5]
+  m196 390.75: G#3 [B4 D5]
+  m196 391: A3 A4 C#5
+  m196 391.25: E4 [A3]
+  m196 391.5: F#4
+  m196 391.75: G#4
+  m197 392: A4
+  m197 392.25: B4
+  m197 392.5: C#5
+  m197 392.75: D5
+  m197 393: C#4 E4 A4 E5
+  m197 393.25: E5 [C#4 E4 A4]
+  m197 393.5: F#5
+  m197 393.75: G#5
+  m198 394: A5
+  m198 394.25: B5
+  m198 394.5: C#6
+  m198 394.75: D#6   (last onset heard by the judging point)

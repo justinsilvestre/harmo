@@ -1,0 +1,61 @@
+C032: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 100, time 198.375 (quarter notes from the start)
+judging point: time 206.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: IV43 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 198.375
+--- expert (main)
+m97       192.00   C: I [CM]
+m99       196.00   C: IV64 [FM]
+m100      198.00   C: I [CM]
+--- expert (B)
+m97       192.00   C: I [CM]
+m99       196.00   C: IV [FM]
+m100      198.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m96 190.667: E3 [G3 C5]
+  m96 191: C3
+  m97 192: C2 E4 G4 C5
+  m97 192.333: E2 [E4 G4 C5]
+  m97 192.667: G2 [E2 E4 G4 C5]
+  m97 193: C3 C5
+  m97 193.333: E3 [C5]
+  m97 193.667: C3 [E3 C5]
+  m98 194: C2 C5 E5 G5
+  m98 194.333: E2 [C5 E5 G5]
+  m98 194.667: G2 [E2 C5 E5 G5]
+  m98 195: C3 G5
+  m98 195.333: E3 [G5]
+  m98 195.667: C3 [E3 G5]
+  m99 196: C2 C5 G5 A5
+  m99 196.333: F2 [C5 G5 A5]
+  m99 196.667: A2 [F2 C5 G5 A5]
+  m99 197: C3 F5 [C5 A5]
+  m99 197.333: F3 [C5 F5 A5]
+  m99 197.667: C3 [F3 C5 F5 A5]
+  m100 198: C2 C5 F5 G5
+  m100 198.333: E2 [C5 F5 G5]
+  m100 198.667: G2 [E2 C5 F5 G5]   <== the moment
+  m100 199: C3 E5 [C5 G5]
+  m100 199.333: E3 [C5 E5 G5]
+  m100 199.667: C3 [E3 C5 E5 G5]
+  m101 200: A1 C5 E5 F5
+  m101 200.333: G#2 [C5 E5 F5]
+  m101 200.667: A2 [G#2 C5 E5 F5]
+  m101 201: B1 G4 D5 F5
+  m101 201.333: A#2 [G4 D5 F5]
+  m101 201.667: B2 [A#2 G4 D5 F5]
+  m102 202: C2 G4 D5 E5
+  m102 202.333: B2 [G4 D5 E5]
+  m102 202.667: C3 [B2 G4 D5 E5]
+  m102 203: A1 A4 C5 E5
+  m102 203.333: G#2 [A4 C5 E5]
+  m102 203.667: A2 [G#2 A4 C5 E5]
+  m103 204: F1 A4 C5 D5
+  m103 204.333: E2 [A4 C5 D5]
+  m103 204.667: F2 [E2 A4 C5 D5]
+  m103 205: G1 F4 B4 D5
+  m103 205.333: F#2 [F4 B4 D5]
+  m103 205.667: G2 [F#2 F4 B4 D5]
+  m104 206: C2 E4 G4 C5
+  m104 206.333: E2 [E4 G4 C5]   (last onset heard by the judging point)

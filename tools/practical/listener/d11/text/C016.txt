@@ -1,0 +1,60 @@
+C016: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 90, time 359.5 (quarter notes from the start)
+judging point: time 367.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V7
+chord to judge: V7/V in A (A major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 359.5
+--- expert (main)
+m89       352.00   B: I [BM]
+m89       354.00   E: IV6 [AM]
+m90       356.00   E: I64 [EM]
+m90       358.00   E: V7 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m88 351.5: B3 C#4 E4 [A#4]
+  m89 352: B4
+  m89 352.5: B2 B3 D#4 [B4]
+  m89 353: B2 B3 D#4 [B4]
+  m89 353.5: B2 B3 D#4 [B4]
+  m89 354: A4
+  m89 354.5: B2 C#4 E4 [A4]
+  m89 355: B2 C#4 E4 [A4]
+  m89 355.5: B2 C#4 E4 [A4]
+  m90 356: G#4
+  m90 356.5: B1 B2 B3 E4 [G#4]
+  m90 357: B1 B2 B3 E4 [G#4]
+  m90 357.5: B1 B2 B3 E4 [G#4]
+  m90 358: F#4
+  m90 358.5: B1 B2 A3 D#4 [F#4]
+  m90 359: B1 B2 A3 D#4 [F#4]
+  m90 359.5: B1 B2 A3 D#4 [F#4]   <== the moment
+  m91 360: B3 E4 G#4 B4
+  m91 360.25: E2 [B3 E4 G#4 B4]
+  m91 360.5: F#2 [B3 E4 G#4 B4]
+  m91 360.75: G#2 [B3 E4 G#4 B4]
+  m91 361: A2 [B3 E4 G#4 B4]
+  m91 361.25: B2 [B3 E4 G#4 B4]
+  m91 361.5: C#3 [B3 E4 G#4 B4]
+  m91 361.75: D#3 [B3 E4 G#4 B4]
+  m91 362: E3 E4 G#4 B4 E5
+  m91 362.25: F#3 [E4 G#4 B4 E5]
+  m91 362.5: G#3 [E4 G#4 B4 E5]
+  m91 362.75: A3 [E4 G#4 B4 E5]
+  m91 363: B3 [E4 G#4 B4 E5]
+  m91 363.25: C#4 [E4 G#4 B4 E5]
+  m91 363.5: D#4 [E4 G#4 B4 E5]
+  m91 363.75: E4 [E4 G#4 B4 E5]
+  m92 364: A4 C#5
+  m92 364.25: E2 [A4 C#5]
+  m92 364.5: F#2 [A4 C#5]
+  m92 364.75: G#2 [A4 C#5]
+  m92 365: A2 [A4 C#5]
+  m92 365.25: B2 [A4 C#5]
+  m92 365.5: C#3 [A4 C#5]
+  m92 365.75: D#3 [A4 C#5]
+  m92 366: E3 A4 C#5 F#5
+  m92 366.25: F#3 [A4 C#5 F#5]
+  m92 366.5: G#3 [A4 C#5 F#5]
+  m92 366.75: A3 [A4 C#5 F#5]
+  m92 367: B3 [A4 C#5 F#5]
+  m92 367.25: C#4 [A4 C#5 F#5]
+  m92 367.5: D#4 [A4 C#5 F#5]   (last onset heard by the judging point)
