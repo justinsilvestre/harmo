@@ -10,11 +10,6 @@ use harmo_probes::key_signs::{print, probe};
 pub fn run(args: &Args) -> Result<(), String> {
     let sets = expand_sets(&args.values("set"), &["tune"]);
     let pieces = load(args, &sets)?;
-    if args.has("lapse") {
-        let (frames, out) = harmo_probes::key_signs::lapse::probe(&pieces);
-        harmo_probes::key_signs::lapse::print(frames, &out);
-        return Ok(());
-    }
     let tallies = probe(&pieces);
     print(&tallies);
     let Some(count) = args.number("sample")? else { return Ok(()) };

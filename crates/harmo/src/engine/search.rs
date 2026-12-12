@@ -117,9 +117,6 @@ pub struct Config {
     /// With `hold_by_evidence`, opens a reading in another key than the one held only where a sign in the notes
     /// points to that key (see `rules::key::sign`).
     pub key_entry_sign: bool,
-    /// With `key_entry_sign`, how long in quarter notes the key held stays in play while it hears a passage as a
-    /// tonicization of another degree with no other chord of its own (see `rules::key::sign::has_lapsed`); 0 for ever.
-    pub key_lapse: f64,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -183,7 +180,6 @@ impl Default for Config {
             contradiction_test: 1,
             safety_stop: 20000,
             key_entry_sign: false,
-            key_lapse: 0.0,
         }
     }
 }

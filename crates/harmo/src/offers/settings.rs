@@ -58,7 +58,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| switch(c.engine.key_entry_sign),
         set: |c, v| c.engine.key_entry_sign = v != 0.0,
     },
-    Setting { name: "key_lapse", get: |c| c.engine.key_lapse, set: |c, v| c.engine.key_lapse = v },
     Setting {
         name: "safety_stop",
         get: |c| c.engine.safety_stop as f64,

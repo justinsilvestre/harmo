@@ -193,16 +193,6 @@ pub fn goes_on_in(before: Key, next: &Reading) -> bool {
     is_diatonic_chord(next.chord, before) && !is_diatonic_chord(next.chord, next.function.key)
 }
 
-/// Reports whether the key held has lapsed for want of support at a new chord heard in it at `now`: the area has
-/// heard a passage as a tonicization of another degree for more than `limit` quarter notes, with no diatonic chord of
-/// its own since but the tonicized key's tonic. Were the music to continue in the tonicized key, the change would be
-/// a modulation (Kostka, Payne and Almén 2023, p. 256); a tonicization is a brief change of key, and a modulation a
-/// lengthier one (Burstein and Straus 2016, p. 368). The sources give no length, so `limit` is measured. The reading
-/// in the tonicized key, which the signs bring into play, holds the passage on.
-pub fn has_lapsed(held: &KeyHeld, now: f64, limit: f64) -> bool {
-    held.tonicization.is_some_and(|t| now - t.since > limit)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

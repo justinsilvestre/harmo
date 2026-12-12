@@ -102,12 +102,7 @@ impl Search<'_> {
             true => {
                 let chord = proposals.chords[opening.chord_index].chord;
                 exits
-                    .parents_by_state(
-                        opening,
-                        chord,
-                        moment,
-                        (self.rules, self.config.key_entry_sign.then_some(self.config.key_lapse)),
-                    )
+                    .parents_by_state(opening, chord, moment, (self.rules, self.config.key_entry_sign))
                     .into_iter()
             }
             false => exits.predecessors_merging(opening, moment, self.rules, self.config).into_iter(),
