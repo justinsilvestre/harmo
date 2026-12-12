@@ -84,6 +84,10 @@ impl Proposed<ChordSegment, u32> {
         before: &Bass,
     ) -> std::ops::Range<u32> {
         let first = self.hypotheses.len() as u32;
+        if hypothesis.unit.bass.follows_answer {
+            self.hypotheses.extend(crate::engine::search::listener::bass::answers(hypothesis, before));
+            return first..self.hypotheses.len() as u32;
+        }
         let rivals = hypothesis.unit.bass.new_rivals(before);
         self.hypotheses.push(hypothesis);
         let follow = |bass: Bass| Hypothesis {

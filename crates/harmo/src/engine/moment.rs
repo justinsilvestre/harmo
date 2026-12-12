@@ -3,6 +3,7 @@
 use super::hypothesis::HypothesisId;
 use super::layers::Layers;
 use crate::engine::layers::history::History;
+use crate::memory::bass::BassMemory;
 use crate::memory::pitch::PitchMemory;
 use crate::score::slicing::Slice;
 
@@ -23,6 +24,11 @@ impl<'a> Moment<'a> {
     /// Returns the score's slices with the pitch memory of each slice heard.
     pub fn heard(&self) -> (&'a [Slice], &'a [PitchMemory]) {
         (self.slices, &self.layers.pitch)
+    }
+
+    /// Returns the bass the listener holds at the slice, or none where it is not yet kept.
+    pub fn bass_memory(&self) -> BassMemory {
+        self.layers.bass.get(self.index).copied().unwrap_or_default()
     }
 
     /// Returns the history of a layer's segments up to and including the last segment of a hypothesis.

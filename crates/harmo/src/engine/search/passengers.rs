@@ -94,7 +94,7 @@ fn extend_stored(
         parent: key_hypothesis.reads,
         previous: chord_hypothesis.previous,
         reads: slice as u32,
-        unit: extend_segment(segment, &slices[slice], rules),
+        unit: extend_segment(segment, &slices[slice], &moment.bass_memory(), rules),
         score: chord_score,
         admitted: None,
     });

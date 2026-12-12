@@ -5,6 +5,7 @@ use crate::engine::bass::{Bass, BassNote};
 use crate::engine::model::{ChordSegment, HeldBass};
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
+use crate::memory::bass::BassMemory;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
@@ -20,7 +21,7 @@ pub fn open_segment(chord: Chord, moment: &Moment, rules: &RuleSet) -> ChordSegm
         held_bass: None,
         listening: Default::default(),
     };
-    extend_segment(empty, moment.slice(), rules)
+    extend_segment(empty, moment.slice(), &moment.bass_memory(), rules)
 }
 
 /// Returns the lowest note of the moment's slice if it sounded on, held or struck again,
@@ -55,8 +56,32 @@ fn held_bass(
     Some(HeldBass { midi: now.midi, tpc: now.tpc, began_as_chord_tone })
 }
 
-/// Returns a segment extended by one more slice.
-pub fn extend_segment(mut segment: ChordSegment, slice: &Slice, rules: &RuleSet) -> ChordSegment {
+/// Returns a segment extended by one more slice, given the bass the listener holds there.
+/// Where the segment follows an answer among the members that may be the bass, the rules hear on from the bass
+/// they decided, and the segment keeps its answer.
+pub fn extend_segment(
+    mut segment: ChordSegment,
+    slice: &Slice,
+    memory: &BassMemory,
+    rules: &RuleSet,
+) -> ChordSegment {
+    if !segment.bass.follows_answer {
+        return hear_slice(segment, slice, memory, rules);
+    }
+    let answer = segment.bass.note;
+    segment.bass.note = segment.bass.decided;
+    let mut segment = hear_slice(segment, slice, memory, rules);
+    (segment.bass.decided, segment.bass.note) = (segment.bass.note, answer);
+    segment
+}
+
+fn hear_slice(
+    mut segment: ChordSegment,
+    slice: &Slice,
+    memory: &BassMemory,
+    rules: &RuleSet,
+) -> ChordSegment {
+    let remembered = memory.remembered.is_some();
     let lowest = slice.bass().map(|n| n.midi);
     let bass_part = slice.notes.iter().map(|n| n.part).max();
     let opens_segment = segment.duration == 0.0;
@@ -80,7 +105,7 @@ pub fn extend_segment(mut segment: ChordSegment, slice: &Slice, rules: &RuleSet)
             metric_level,
             opens_segment,
         };
-        segment.bass = rules.chord.hear_bass(segment.bass, &heard);
+        segment.bass = rules.chord.hear_bass(segment.bass, &heard).hear_possible(&heard, remembered);
     }
     segment
 }

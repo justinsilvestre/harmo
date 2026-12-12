@@ -1,8 +1,9 @@
 //! What a listener holds at a moment (docs/design/listener-state.md, "What a listener state holds"): two
 //! hypotheses that leave the same state are one, whatever their pasts.
 //!
-//! The state holds what the design's conditions test: the chord with the members heard and its bass, with a
-//! bass held under it, the notes outside the chord whose kind is not yet shown, and a change of chord in play;
+//! The state holds what the design's conditions test: the chord with the members heard, the members that may be
+//! its bass and the one held as its bass (`search::listener::bass`), with a bass held under it, the notes outside
+//! the chord whose kind is not yet shown, and a change of chord in play;
 //! how the chord functions, so that a span heard as a modulation and as a tonicization stay two hypotheses;
 //! the keys in play (`memory::key::play`), which name the key a return goes back to while another is in play;
 //! the keys in play before the chord, which the events of the keys read at each slice of it, with the dominant
@@ -29,7 +30,10 @@ pub struct ListenerState {
     pub chord: Chord,
     /// Bit i is set once chord member i has sounded.
     pub members_heard: u8,
+    /// The bass held, one answer among the members that may be the bass.
     pub bass: Tpc,
+    /// Bit i is set once chord member i may be the bass (`Bass::possible`).
+    pub basses: u8,
     pub held_bass: Option<HeldBass>,
     /// The notes outside the chord whose kind is not yet shown, and a change of chord in play.
     pub listening: ChordListening,
@@ -68,6 +72,7 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         chord: heard.chord,
         members_heard: heard.members_heard,
         bass: heard.bass_tpc(),
+        basses: heard.bass.possible,
         held_bass: heard.held_bass,
         listening: heard.listening,
         function: segment.function,
