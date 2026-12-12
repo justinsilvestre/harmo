@@ -31,8 +31,8 @@ pub enum KeyVerdict {
     /// The relative key of the expert's, where the expert's labels within the reach hold an authentic cadence in
     /// it, the dominant followed by the tonic, and none in the expert's key. Relative keys share their signature (Kostka, Payne and Almén 2023,
     /// p. 11) and the chords of the natural minor, so the notes do not tell the two keys apart; a cadence is what
-    /// confirms a modulation (Burstein and Straus 2016, p. 374; Caplin 2024, p. 588; Kostka, Payne and Almén,
-    /// p. 299), and whether the music has modulated or only tonicized is "not clearly defined" (p. 298). Where the
+    /// confirms a modulation (Burstein and Straus 2016, p. 374; Caplin 2024, p. 588), and whether the music has
+    /// modulated or only tonicized is "not clearly defined" (Kostka, Payne and Almén, p. 298). Where the
     /// expert's key is confirmed nearby as well, the cadences do not leave the key open. Without such a cadence no
     /// source accounts for the other key: minor music's "decided tendency to drift" toward
     /// its relative major (p. 105) concerns where the music goes, not how a passage is labelled.
