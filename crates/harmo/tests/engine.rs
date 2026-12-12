@@ -4,6 +4,7 @@ mod bass;
 mod chord;
 mod history;
 mod layers;
+mod merged;
 mod path;
 mod ruleset;
 mod search;

@@ -2,12 +2,16 @@
 
 use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::layers::ranking::Ranking;
+use crate::engine::merged::Merged;
 use crate::engine::model::{Function, KeyHypothesisId};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::MomentNotes;
 use crate::theory::label::Label;
+use every_past::{every_past, pasts_into};
 use std::collections::BinaryHeap;
+
+mod every_past;
 
 /// The hypotheses from which readings are offered: a beam, best first,
 /// with the hypotheses held beside it at another level of detail merged in by score,
@@ -50,7 +54,10 @@ impl OfferPool {
         let mut pool = OfferPool::of_beam(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
-        pool.add_merged(heard, keeps_every_past);
+        match keeps_every_past && heard.merged().at_every_slice {
+            true => pool.add_every_past(heard),
+            false => pool.add_merged(heard, keeps_every_past),
+        }
         if heard.merged().at_every_slice {
             pool.leave_out_pasts_sharpened(heard);
         }
@@ -106,10 +113,22 @@ impl OfferPool {
             .map(|label| (label.chord(), label.bass()));
         let is_borne_out =
             |label: Label| first == Some((label.chord(), label.bass())) || notes.bear_out_past(heard, &label);
+        let mut judged: FastHashMap<Label, bool> = FastHashMap::default();
+        let mut is_kept = |h: KeyHypothesisId| {
+            reading(h).is_some_and(|label| *judged.entry(label).or_insert_with(|| is_borne_out(label)))
+        };
         let left_out: FastHashSet<KeyHypothesisId> =
-            self.merged.keys().copied().filter(|&h| !reading(h).is_some_and(is_borne_out)).collect();
+            self.merged.keys().copied().filter(|&h| !is_kept(h)).collect();
         self.hypotheses.retain(|h| !left_out.contains(h));
         self.merged.retain(|h, _| !left_out.contains(h));
+    }
+
+    /// Adds every past of the moment that the search holding a listener state kept (`every_past`).
+    fn add_every_past(&mut self, heard: &Heard) {
+        let held: Vec<(KeyHypothesisId, f32)> =
+            self.hypotheses.iter().map(|&h| (h, heard.score(h))).collect();
+        self.merged = every_past(heard, &held);
+        self.hypotheses.extend(self.merged.keys().copied());
     }
 
     /// Adds the hearings of the moment that were merged into a hypothesis on the path of one in the pool after the
@@ -137,7 +156,7 @@ impl OfferPool {
                 merge_points_by_opening(heard, hypothesis)
             };
             for point in points.into_iter().take_while(|&point| visited.insert(point)) {
-                for hearing in merged.into(point) {
+                for hearing in hearings_into(heard, point) {
                     let standing = score - hearing.deficit;
                     let is_new = !self.merged.contains_key(&hearing.hypothesis);
                     if standing >= floor && is_new {
@@ -148,6 +167,15 @@ impl OfferPool {
                 }
             }
         }
+    }
+}
+
+/// Returns the hearings merged into a hypothesis of a path: where hearings are merged only as a segment opens,
+/// as the search recorded them; in the search that holds a listener state, its pasts (`pasts_into`).
+fn hearings_into(heard: &Heard, point: KeyHypothesisId) -> Vec<Merged> {
+    match heard.merged().at_every_slice {
+        true => pasts_into(heard, point).collect(),
+        false => heard.merged().merged_into(point).to_vec(),
     }
 }
 
