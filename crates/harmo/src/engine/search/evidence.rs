@@ -219,7 +219,7 @@ fn contradicts(
 
 /// Prints, per reading held from a given start, how many distinct values each part of the key memory takes
 /// among the hypotheses that hold it.
-fn trace_histories(
+pub fn trace_histories(
     pending: &Pending,
     moment: &Moment,
     kept: &[(f32, PendingKeyHypothesis)],

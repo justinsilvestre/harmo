@@ -79,6 +79,21 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.cloud_members_held = v != 0.0,
     },
     Setting {
+        name: "cloud_changes",
+        get: |c| switch(c.engine.cloud_changes),
+        set: |c, v| c.engine.cloud_changes = v != 0.0,
+    },
+    Setting {
+        name: "cloud_keys_common",
+        get: |c| switch(c.engine.cloud_keys_common),
+        set: |c, v| c.engine.cloud_keys_common = v != 0.0,
+    },
+    Setting {
+        name: "cloud_carry",
+        get: |c| switch(c.engine.cloud_carry),
+        set: |c, v| c.engine.cloud_carry = v != 0.0,
+    },
+    Setting {
         name: "cloud_chords",
         get: |c| switch(c.engine.cloud_chords),
         set: |c, v| c.engine.cloud_chords = v != 0.0,
