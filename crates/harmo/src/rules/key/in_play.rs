@@ -1,0 +1,173 @@
+//! The events that bring another key into play beside the key held, confirm it, and end its span, in the search
+//! that holds a listener state (docs/design/listener-state.md, "Another key in play").
+//!
+//! Each event is read from the chords and notes alone, not from how a history names them, so that a history that
+//! hears a span as a modulation to X and one that hears it as a tonicization of X within K hold the same keys.
+//! Keys with the same tonic count as one key in play: a parallel key is a change of mode, not a modulation
+//! (Kostka, Payne and Almén 2023, p. 300).
+//!
+//! - **X comes into play** at a sign of it: an applied chord, which brings in "the chord being tonicized" as a
+//!   local tonic (p. 256), as F♯° "serves as a vii°6 in G but only as a secondary leading-tone chord in C" at the
+//!   point of modulation (p. 304); a tonic six-four in X resolving to X's dominant (pp. 299, 304); X's tonic after
+//!   its dominant where the key held has that dominant, as the subtonic of a minor key is the dominant of its
+//!   relative major, which has no accidental to mark it (Burstein and Straus 2016, p. 380); and a direct
+//!   modulation at the start of a phrase (Kostka, Payne and Almén 2023, pp. 322–323).
+//! - **A cadence in X confirms it**: a modulation's new tonic is "confirmed as such by cadential function"
+//!   (Caplin 2024, p. 588).
+//! - **X's span ends** where the music goes on in K: a passage that "continues ... in the key of D and ends with an
+//!   authentic cadence in that key" tonicized B minor (Kostka, Payne and Almén 2023, p. 256), and a common chord
+//!   followed "by a cadence in C" was no modulation (p. 304). The music goes on in K at a chord K has and X lacks,
+//!   its foreign notes heard, as "the seventh added to the B♭ harmony" signals the return to E♭ (Caplin 2024,
+//!   p. 121); at K's tonic after its dominant, the sign by which any key comes in; or at a cadence in K.
+
+use crate::engine::model::Category;
+use crate::pitch::Tpc;
+use crate::rules::function::vocabulary::interpret;
+use crate::rules::key::sign::{resolves_to_dominant, sounds_foreign_members};
+use crate::score::slicing::Slice;
+use crate::theory::chord::{Chord, Quality};
+use crate::theory::diatonic::is_diatonic;
+use crate::theory::key::{Key, Mode};
+
+/// The weakest metric level at which a cadence's tonic arrives, as `rules::key::sign` takes it.
+const STRONG_BEAT: u8 = 3;
+
+/// What a chord leads a listener to expect as a dominant: the tonic it points to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Lead {
+    pub goal: Tpc,
+    /// The dominant's root.
+    pub root: Tpc,
+    /// Whether it is a major triad or dominant seventh in root position, which a tonic in root position would
+    /// complete as an authentic cadence.
+    pub cadential: bool,
+    /// Whether it is a major triad, which may also be heard as a tonic.
+    pub triad: bool,
+}
+
+/// A chord heard from a slice, over a bass.
+#[derive(Clone, Copy)]
+pub struct Heard<'a> {
+    pub chord: Chord,
+    /// Bit i is set once chord member i (root, third, fifth, seventh) has sounded.
+    pub members: u8,
+    pub bass: Tpc,
+    pub slices: &'a [Slice],
+    /// The slice the chord begins on.
+    pub index: usize,
+}
+
+/// Returns what a chord leads to as a dominant, once the members that make it one have sounded: a major triad or
+/// dominant seventh, its root and third heard, leads to the tonic a fifth below; a diminished triad or seventh chord,
+/// its root, third and diminished fifth or seventh heard, to the tonic its root leads to.
+pub fn lead_of(chord: Chord, bass: Tpc, members: u8) -> Option<Lead> {
+    let heard = |index: usize| members & (1 << index) != 0;
+    let (goal, shown) = match chord.quality {
+        Quality::Major | Quality::DominantSeventh => (chord.root - 1, heard(0) && heard(1)),
+        Quality::Diminished | Quality::HalfDiminishedSeventh => (chord.root - 5, members & 0b111 == 0b111),
+        Quality::DiminishedSeventh => (chord.root - 5, heard(0) && heard(1) && (heard(2) || heard(3))),
+        _ => return None,
+    };
+    let fifth = matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
+    let (cadential, triad) = (fifth && bass == chord.root, chord.quality == Quality::Major);
+    shown.then_some(Lead { goal, root: chord.root, cadential, triad })
+}
+
+/// Returns the key that a sign brings into play beside `held` and `local`, if one does.
+pub fn new_key(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+    let is_new = |key: Key| key.tonic != held.tonic && local.is_none_or(|local| local.tonic != key.tonic);
+    let signs = [
+        applied_goal(held, local, heard),
+        tonic_six_four(held, heard),
+        tonic_after_dominant(held, local, lead, heard),
+        direct(held, heard),
+    ];
+    signs.into_iter().flatten().find(|&key| is_new(key))
+}
+
+/// Returns the key an applied chord tonicizes, where the key held reads the chord only as applied to that one key
+/// and its notes foreign to the key held sound. The mode is the key held's triad on that degree until the goal
+/// sounds (`settle_mode`).
+fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
+    let chord = heard.chord;
+    let of_local = local.is_some_and(|local| is_diatonic(chord, local));
+    if is_diatonic(chord, held) || of_local || !sounds_foreign_members(chord, held, heard.slices, heard.index)
+    {
+        return None;
+    }
+    let readings = interpret(held, chord);
+    let mut goals = readings.iter().filter(|f| f.category == Category::Applied).filter_map(|f| f.tonicized);
+    let goal = goals.next()?;
+    goals.all(|other| other.tonic == goal.tonic).then_some(goal)
+}
+
+/// Returns the key whose tonic triad the chord is, with its fifth in the bass, where the key's dominant follows
+/// over that bass within the look-ahead and the key held lacks its leading tone (Kostka, Payne and Almén 2023,
+/// p. 304).
+fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
+    let key = tonic_triad_key(heard)?;
+    let foreign_leading_tone = !held.is_scale_tone(key.tonic + 5);
+    let resolves = resolves_to_dominant(key, heard.slices, heard.index);
+    (heard.bass == key.tonic + 1 && foreign_leading_tone && resolves).then_some(key)
+}
+
+/// Returns the key whose tonic triad the chord is, after a dominant of it whose root is the tonic of neither key in
+/// play: a tonic followed by its subdominant is no sign of the subdominant's key.
+fn tonic_after_dominant(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+    let (key, lead) = (tonic_triad_key(heard)?, lead?);
+    let off_tonic = lead.root != held.tonic && local.is_none_or(|local| lead.root != local.tonic);
+    (lead.goal == key.tonic && off_tonic).then_some(key)
+}
+
+/// Returns the key of a direct modulation: at the first slice of a phrase, the tonic triad of a key, its notes
+/// foreign to the key held sounding, where the key held has no reading of the chord.
+fn direct(held: Key, heard: &Heard) -> Option<Key> {
+    let starts_phrase = heard.index > 0
+        && heard.slices.get(heard.index).is_some_and(|s| s.phrase != heard.slices[heard.index - 1].phrase);
+    let foreign = sounds_foreign_members(heard.chord, held, heard.slices, heard.index)
+        && !is_diatonic(heard.chord, held);
+    let key = tonic_triad_key(heard)?;
+    (starts_phrase && foreign && interpret(held, heard.chord).is_empty()).then_some(key)
+}
+
+/// Reports whether the music goes on in the key held, ending the span of the key in play: a chord the key held has
+/// and the key in play lacks, its notes foreign to the key in play sounding, or the key held's tonic after a
+/// dominant of it whose root is not the tonic of the key in play.
+pub fn goes_on_in(held: Key, local: Key, lead: Option<Lead>, heard: &Heard) -> bool {
+    let chord = heard.chord;
+    let heard_foreign = sounds_foreign_members(chord, local, heard.slices, heard.index);
+    let of_held_alone = is_diatonic(chord, held) && !is_diatonic(chord, local) && heard_foreign;
+    let is_tonic = tonic_triad_key(heard).is_some_and(|key| key.tonic == held.tonic);
+    let after_dominant = lead.is_some_and(|lead| lead.goal == held.tonic && lead.root != local.tonic);
+    of_held_alone || is_tonic && after_dominant
+}
+
+/// Returns the key of the authentic cadence that the chord completes: a root-position dominant, then its tonic
+/// triad in root position on a strong beat.
+pub fn cadence(lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+    let (key, lead) = (tonic_triad_key(heard)?, lead.filter(|lead| lead.cadential)?);
+    let level = heard.slices.get(heard.index).map_or(0, |slice| slice.metric_level);
+    (lead.goal == key.tonic && heard.bass == key.tonic && level >= STRONG_BEAT).then_some(key)
+}
+
+/// Returns the key in play with its mode as its tonic triad shows it, once that sounds: the goal heard settles an
+/// applied chord's reading.
+pub fn settle_mode(local: Key, heard: &Heard) -> Key {
+    tonic_triad_key(heard).filter(|key| key.tonic == local.tonic).unwrap_or(local)
+}
+
+/// Returns the key whose tonic triad the chord is, if it is a major or minor triad whose root and third have
+/// sounded.
+fn tonic_triad_key(heard: &Heard) -> Option<Key> {
+    let mode = match heard.chord.quality {
+        Quality::Major => Mode::Major,
+        Quality::Minor => Mode::Minor,
+        _ => return None,
+    };
+    (heard.members & 0b11 == 0b11).then_some(Key::new(heard.chord.root, mode))
+}
+
+/// Reports whether the chord is `key`'s tonic triad, its root and third heard.
+pub fn is_tonic_triad(heard: &Heard, key: Key) -> bool {
+    tonic_triad_key(heard) == Some(key)
+}

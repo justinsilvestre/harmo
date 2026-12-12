@@ -6,6 +6,7 @@
 
 pub mod census;
 pub mod chord;
+pub mod keys;
 pub mod merge;
 pub mod opening;
 pub mod reading;
@@ -37,7 +38,15 @@ pub fn hold(
     let mut memories = Memories::new(moment.layers, moment.slices);
     let proposed = kept.len();
     let stated: Vec<_> = kept.into_iter().map(|h| (h, memories.state(pending, &h))).collect();
-    let (stated, ruled) = opening::rule_out(stated, moment.slice(), settled);
+    let (stated, mut ruled) = opening::rule_out(stated, moment.slice(), settled);
+    let stated = match stated.is_empty() {
+        true => stated,
+        false => {
+            let (kept, by_key) = keys::rule_out(pending, stated, (moment.slices, moment.index));
+            ruled.by_key = by_key;
+            kept
+        }
+    };
     let held = merge::by_state(pending, stated);
     census::report(pending, moment, &held, (proposed, ruled));
     held.into_iter().map(|h| (h.hypothesis, h.pasts)).unzip()

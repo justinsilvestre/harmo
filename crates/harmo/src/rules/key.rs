@@ -6,6 +6,7 @@ pub mod confirmation;
 pub mod context;
 pub mod entry;
 pub mod held;
+pub mod in_play;
 #[cfg(test)]
 mod melody_scale;
 pub mod modal_minor;

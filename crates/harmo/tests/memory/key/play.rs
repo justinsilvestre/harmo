@@ -4,96 +4,188 @@ use harmo::engine::test_layers::key_segment;
 use harmo::memory::key::KeyMemory;
 use harmo::memory::key::play::KeyPlay;
 use harmo::pitch::tpc_from_name;
-use harmo::score::slicing::Slice;
+use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::{Key, Mode};
 
-fn key(tonic: &str) -> Key {
+fn major(tonic: &str) -> Key {
     Key::new(tpc_from_name(tonic).unwrap(), Mode::Major)
 }
 
-/// A root-position chord on `root`, heard with `function` from slice `start` for one quarter note.
-fn segment(root: &str, quality: Quality, function: Function, start: u32) -> KeySegment {
-    let chord = Chord::new(tpc_from_name(root).unwrap(), quality);
-    let segment = key_segment(Reading { chord, function });
+fn minor(tonic: &str) -> Key {
+    Key::new(tpc_from_name(tonic).unwrap(), Mode::Minor)
+}
+
+/// A chord in root position, its members all heard, read with `function`.
+struct Step {
+    root: &'static str,
+    quality: Quality,
+    function: Function,
+}
+
+fn step(root: &'static str, quality: Quality, function: Function) -> Step {
+    Step { root, quality, function }
+}
+
+fn diatonic(key: Key) -> Function {
+    Function::diatonic(key)
+}
+
+fn applied(key: Key, target: Key) -> Function {
+    Function { key, tonicized: Some(target), category: Category::Applied }
+}
+
+fn chord_of(step: &Step) -> Chord {
+    Chord::new(tpc_from_name(step.root).unwrap(), step.quality)
+}
+
+/// The segment of step `i`, heard from slice `i` for one quarter note.
+fn segment(step: &Step, i: usize) -> KeySegment {
+    let chord = chord_of(step);
+    let segment = key_segment(Reading { chord, function: step.function });
     let bass = Bass { note: Some((40, chord.root)), ..Bass::default() };
-    KeySegment { heard: ChordSegment { start, duration: 1.0, bass, ..segment.heard }, ..segment }
+    let heard = ChordSegment { start: i as u32, duration: 1.0, bass, members_heard: 0b1111, ..segment.heard };
+    KeySegment { heard, ..segment }
 }
 
-fn diatonic(tonic: &str) -> Function {
-    Function::diatonic(key(tonic))
-}
-
-fn applied(tonic: &str, target: &str) -> Function {
-    Function { key: key(tonic), tonicized: Some(key(target)), category: Category::Applied }
-}
-
-/// Slices on beats of metric level 2, so that no arrival confirms a key.
-fn slices(count: usize) -> Vec<Slice> {
-    let slice = |i: usize| Slice {
+/// A slice sounding the chord's members, on a beat of the metric level given.
+fn slice(step: &Step, i: usize, metric_level: u8) -> Slice {
+    let note =
+        |tpc| SliceNote { tpc, midi: 60, attacked: true, onset_level: 2, part: 0, voice: 1, melody: false };
+    Slice {
         start: i as f64,
         duration: 1.0,
-        notes: vec![],
+        notes: chord_of(step).members().map(note).collect(),
         measure: i,
-        metric_level: 2,
+        metric_level,
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
-    };
-    (0..count).map(slice).collect()
+    }
 }
 
-/// Returns the keys in play once the last of the segments is heard, each opening where the one before closes.
-fn play_through(segments: &[KeySegment]) -> KeyPlay {
-    let slices = slices(segments.len());
-    let mut memory = KeyMemory::opening(&segments[0]);
-    for (i, segment) in segments.iter().enumerate() {
+/// Returns the keys in play once the last step is heard, each opening where the one before closes, the last on a
+/// beat of `last_level` and the others on weak beats, after a history that has settled on `held`.
+fn play_through(held: Key, steps: &[Step], last_level: u8) -> KeyPlay {
+    let level = |i: usize| if i + 1 == steps.len() { last_level } else { 1 };
+    let slices: Vec<Slice> = steps.iter().enumerate().map(|(i, s)| slice(s, i, level(i))).collect();
+    let mut memory = KeyMemory::opening(&segment(&steps[0], 0));
+    memory.play = KeyPlay { opening: false, ..KeyPlay::opening(held) };
+    for (i, step) in steps.iter().enumerate() {
+        let segment = segment(step, i);
         if i > 0 {
             memory = memory.entering(segment.function.key, segment.heard.start);
         }
-        memory = memory.after(segment, &slices);
+        memory = memory.after(&segment, &slices);
     }
     memory.play
 }
 
 /// C, then D7 as V7/V in C, then G as V in C: G heard as a tonicization.
-fn tonicized() -> Vec<KeySegment> {
+fn tonicized() -> Vec<Step> {
+    let c = major("C");
     vec![
-        segment("C", Quality::Major, diatonic("C"), 0),
-        segment("D", Quality::DominantSeventh, applied("C", "G"), 1),
-        segment("G", Quality::Major, diatonic("C"), 2),
+        step("C", Quality::Major, diatonic(c)),
+        step("D", Quality::DominantSeventh, applied(c, major("G"))),
+        step("G", Quality::Major, diatonic(c)),
     ]
 }
 
 /// C, then D7 as V7 in G, then G as I in G: G heard as a modulation.
-fn modulated() -> Vec<KeySegment> {
+fn modulated() -> Vec<Step> {
     vec![
-        segment("C", Quality::Major, diatonic("C"), 0),
-        segment("D", Quality::DominantSeventh, diatonic("G"), 1),
-        segment("G", Quality::Major, diatonic("G"), 2),
+        step("C", Quality::Major, diatonic(major("C"))),
+        step("D", Quality::DominantSeventh, diatonic(major("G"))),
+        step("G", Quality::Major, diatonic(major("G"))),
     ]
+}
+
+fn with(mut steps: Vec<Step>, next: Step) -> Vec<Step> {
+    steps.push(next);
+    steps
 }
 
 #[test]
 fn a_tonicization_and_a_modulation_hold_the_same_keys() {
-    assert_eq!(play_through(&tonicized()), play_through(&modulated()));
+    assert_eq!(play_through(major("C"), &tonicized(), 1), play_through(major("C"), &modulated(), 1));
 }
 
 #[test]
-fn a_tonicization_holds_its_goal_in_play() {
-    assert_eq!(play_through(&tonicized()).in_play, Some(key("G")));
+fn an_applied_chord_brings_its_goal_into_play() {
+    let steps = &tonicized()[..2];
+    assert_eq!(play_through(major("C"), steps, 1).in_play, Some(major("G")));
 }
 
 #[test]
-fn a_chord_of_the_key_before_that_the_key_in_play_lacks_ends_its_span() {
-    let mut segments = tonicized();
-    segments.push(segment("F", Quality::Major, diatonic("C"), 3));
-    assert_eq!(play_through(&segments).in_play, None);
+fn a_chord_of_the_key_held_that_the_key_in_play_lacks_ends_its_span() {
+    let steps = with(tonicized(), step("F", Quality::Major, diatonic(major("C"))));
+    assert_eq!(play_through(major("C"), &steps, 1).in_play, None);
 }
 
 #[test]
-fn a_chord_both_keys_share_leaves_the_key_in_play() {
-    let mut segments = tonicized();
-    segments.push(segment("C", Quality::Major, diatonic("C"), 3));
-    assert_eq!(play_through(&segments).in_play, Some(key("G")));
+fn the_tonic_after_the_local_tonic_leaves_the_key_in_play() {
+    let steps = with(tonicized(), step("C", Quality::Major, diatonic(major("C"))));
+    assert_eq!(play_through(major("C"), &steps, 1).in_play, Some(major("G")));
+}
+
+#[test]
+fn a_cadence_in_the_key_in_play_confirms_it() {
+    assert_eq!(play_through(major("C"), &modulated(), 3).established, major("G"));
+}
+
+/// G, then B7 as V7/vi in G, then E minor: E minor in play within G.
+fn relative_minor() -> Vec<Step> {
+    let g = major("G");
+    vec![
+        step("G", Quality::Major, diatonic(g)),
+        step("B", Quality::DominantSeventh, applied(g, minor("E"))),
+        step("E", Quality::Minor, diatonic(g)),
+    ]
+}
+
+#[test]
+fn an_applied_chord_brings_in_its_goal_in_the_mode_heard() {
+    assert_eq!(play_through(major("G"), &relative_minor(), 1).in_play, Some(minor("E")));
+}
+
+#[test]
+fn the_tonic_of_the_key_held_after_its_dominant_ends_the_relative_minor() {
+    let g = major("G");
+    let steps = with(
+        with(relative_minor(), step("D", Quality::Major, diatonic(g))),
+        step("G", Quality::Major, diatonic(g)),
+    );
+    assert_eq!(play_through(g, &steps, 1).in_play, None);
+}
+
+#[test]
+fn a_chord_shared_by_both_keys_leaves_the_relative_minor_in_play() {
+    let steps = with(relative_minor(), step("C", Quality::Major, diatonic(major("G"))));
+    assert_eq!(play_through(major("G"), &steps, 1).in_play, Some(minor("E")));
+}
+
+#[test]
+fn the_relative_major_comes_into_play_at_its_own_dominant_and_tonic() {
+    let a = minor("A");
+    let steps = vec![
+        step("A", Quality::Minor, diatonic(a)),
+        step("G", Quality::Major, diatonic(a)),
+        step("C", Quality::Major, diatonic(a)),
+    ];
+    assert_eq!(play_through(a, &steps, 1).in_play, Some(major("C")));
+}
+
+#[test]
+fn the_subdominant_after_the_tonic_brings_no_key() {
+    let c = major("C");
+    let steps = vec![step("C", Quality::Major, diatonic(c)), step("F", Quality::Major, diatonic(c))];
+    assert_eq!(play_through(c, &steps, 1).in_play, None);
+}
+
+#[test]
+fn a_chord_borrowed_from_the_parallel_minor_brings_no_key() {
+    let c = major("C");
+    let mixture = Function { key: c, tonicized: None, category: Category::Mixture };
+    let steps = vec![step("C", Quality::Major, diatonic(c)), step("F", Quality::Minor, mixture)];
+    assert_eq!(play_through(c, &steps, 1).in_play, None);
 }
