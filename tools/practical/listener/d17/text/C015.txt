@@ -1,0 +1,68 @@
+C015: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 182, time 363 (quarter notes from the start)
+judging point: time 371 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: vi | A: vi
+chord to judge: viio6/V in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 363
+--- expert (main)
+m178      355.00   A: V65 [EMm7]
+m179      356.00   A: I [AM]
+m179      357.50   A: viio/ii [A#d]
+m180      358.00   A: ii [Bm]
+m180      359.00   A: V65 [EMm7]
+m181      360.00   A: I [AM]
+m182      362.00   A: vi [F#m]
+--- expert (B)
+m178      355.00   A: V6 [EM]
+m179      356.00   A: I [AM]
+m179      357.00   A: I6 [AM]
+m179      357.50   A: viio/ii [A#d]
+m180      358.00   A: ii [Bm]
+m180      359.00   A: V6 [EM]
+m181      360.00   A: V [EM]
+m181      361.00   A: I [AM]
+m182      363.00   A: vi [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m178 355: G#4 B5
+  m178 355.5: E5
+  m179 356: D#5
+  m179 356.25: E5
+  m179 356.5: A4 F#5
+  m179 356.75: E5 [A4]
+  m179 357: C#5 E6
+  m179 357.5: A#4 E6
+  m180 358: B4 [E6]
+  m180 358.5: D5 D6
+  m180 359: G#4 B5
+  m180 359.5: E5
+  m181 360: D#5
+  m181 360.25: E5
+  m181 360.5: F#5
+  m181 360.75: E5
+  m181 361: A4 C#5
+  m181 361.5: A5 [A4 C#5]
+  m182 362: G#5
+  m182 362.25: A5
+  m182 362.5: B5
+  m182 362.75: A5
+  m182 363: F#4 A4   <== the moment
+  m182 363.5: C#6 [F#4 A4]
+  m183 364: D#6
+  m183 364.25: E6
+  m183 364.5: D#6
+  m183 364.75: E6
+  m183 365: E4 A4 C#5
+  m183 365.5: E4 G#4 B4 E6
+  m184 366: A4 A5
+  m184 366.5: E4 [A5]
+  m184 367: A3
+  m184 367.5: E4
+  m185 368: D#4
+  m185 368.25: E4
+  m185 368.5: E3 F#4
+  m185 368.75: E4 [E3]
+  m185 369: C#4 E5
+  m185 369.5: A#3 E5
+  m186 370: B3 [E5]
+  m186 370.5: D4 D5
+  m186 371: G#3 B4   (last onset heard by the judging point)

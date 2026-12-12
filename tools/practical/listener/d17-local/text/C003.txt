@@ -1,0 +1,55 @@
+C003: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 371, time 997.25 (quarter notes from the start)
+judging point: time 1005.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V | Bb: V7
+chord to judge: V65/III in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 997.25
+--- expert (main)
+m370      991.50   Bb: I [BbM]
+m371      995.50   Bb: V [FM]
+--- expert (B)
+m370      991.50   Bb: I [BbM]
+m371      995.50   Bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m369 989.25: C2 [A4 Eb5 F5]
+  m369 989.5: Bb1 A4 Eb5 F5
+  m369 990.5: Bb1 A4 Eb5 F5
+  m369 990.75: A1 [A4 Eb5 F5]
+  m369 991: Bb1 [A4 Eb5 F5]
+  m369 991.25: C2 [A4 Eb5 F5]
+  m370 991.5: Bb1 Bb4 D5 F5
+  m370 992.5: Bb1 Bb5 [Bb4 D5]
+  m370 992.75: A1 [Bb4 D5 Bb5]
+  m370 993: Bb1 [Bb4 D5 Bb5]
+  m370 993.25: C2 [Bb4 D5 Bb5]
+  m370 993.5: Bb1
+  m370 994.5: Bb1
+  m370 994.75: A1
+  m370 995: Bb1
+  m370 995.25: C2
+  m371 995.5: Bb1 A3 Eb4 F4
+  m371 996.5: Bb1 A3 Eb4 F4
+  m371 996.75: A1 [A3 Eb4 F4]
+  m371 997: Bb1 [A3 Eb4 F4]
+  m371 997.25: C2 [A3 Eb4 F4]   <== the moment
+  m371 997.5: Bb1 A3 Eb4 F4
+  m371 998.5: Bb1 A3 Eb4 F4
+  m371 998.75: A1 [A3 Eb4 F4]
+  m371 999: Bb1 [A3 Eb4 F4]
+  m371 999.25: C2 [A3 Eb4 F4]
+  m372 999.5: Bb1 Bb3 D4 F4
+  m372 1000: C4 [Bb1]
+  m372 1000.25: D4 [Bb1]
+  m372 1000.5: Eb4
+  m372 1000.75: F4
+  m372 1001: G4
+  m372 1001.25: A4
+  m372 1001.5: Bb2 D3 F3 Bb3 Bb4
+  m372 1002: C5 [Bb2 D3 F3 Bb3]
+  m372 1002.25: D5 [Bb2 D3 F3 Bb3]
+  m372 1002.5: Eb5
+  m372 1002.75: F5
+  m372 1003: G5
+  m372 1003.25: A5
+  m373 1003.5: Bb1 Bb2 Bb5
+  m373 1004.5: Bb2 D3 F3 Bb3 D4 F4 Bb4   (last onset heard by the judging point)

@@ -1,0 +1,75 @@
+C008: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17, measure 32, time 93 (quarter notes from the start)
+judging point: time 101 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: ii65
+chord to judge: I in Db (D-flat major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17 around 93
+--- expert (main)
+m29        86.00   Ab: IV [DbM]
+m30        87.00   Ab: ii7 [Bbmm7]
+m31        90.00   Ab: I6 [AbM]
+m32        93.00   Ab: ii65 [Bbmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m29 85: C3 Ab4
+  m29 85.25: Eb3 [Ab4]
+  m29 85.5: F3 C5
+  m29 85.75: G3 [C5]
+  m29 86: Ab3 F4
+  m29 86.25: F3 [F4]
+  m29 86.5: Db3 Ab4
+  m29 86.75: F3 [Ab4]
+  m30 87: Bb2 Db4
+  m30 87.25: Ab3 [Db4]
+  m30 87.5: G3 Bb4
+  m30 87.75: Ab3 Ab4
+  m30 88: Db3 Bb4
+  m30 88.25: Ab3 [Bb4]
+  m30 88.5: G3 Db5
+  m30 88.75: Ab3 [Db5]
+  m30 89: Bb2 G4
+  m30 89.25: Ab3 [G4]
+  m30 89.5: G3 Bb4
+  m30 89.75: Ab3 [Bb4]
+  m31 90: C3 Eb4
+  m31 90.25: Ab3 [Eb4]
+  m31 90.5: G3 C5
+  m31 90.75: Ab3 Bb4
+  m31 91: Eb3 C5
+  m31 91.25: Ab3 [C5]
+  m31 91.5: G3 Eb5
+  m31 91.75: Ab3 [Eb5]
+  m31 92: C3 Ab4
+  m31 92.25: Ab3 [Ab4]
+  m31 92.5: G3 C5
+  m31 92.75: Ab3 [C5]
+  m32 93: Db3 F4   <== the moment
+  m32 93.25: Ab3 [F4]
+  m32 93.5: Gb3 Db5
+  m32 93.75: Ab3 C5
+  m32 94: F3 Db5
+  m32 94.25: Ab3 [Db5]
+  m32 94.5: Eb3 F5
+  m32 94.75: Ab3 [F5]
+  m32 95: Db3 Bb4
+  m32 95.25: Ab3 [Bb4]
+  m32 95.5: C3 Db5
+  m32 95.75: Ab3 [Db5]
+  m33 96: Bb2 G4
+  m33 96.25: Db3 [G4]
+  m33 96.5: C3 Bb4
+  m33 96.75: Eb3 [Bb4]
+  m33 97: Db3 Eb4
+  m33 97.25: F3 [Eb4]
+  m33 97.5: Eb3 G4
+  m33 97.75: Db3 [G4]
+  m33 98: C3 Ab4
+  m33 98.25: Eb3 [Ab4]
+  m33 98.5: Db3 [Ab4]
+  m33 98.75: F3 [Ab4]
+  m34 99: Eb3 [Ab4]
+  m34 99.25: G4 [Eb3]
+  m34 99.5: F3 Ab4
+  m34 99.75: Db3 Bb4
+  m34 100: Eb3 G4 Bb4
+  m34 100.5: Db3 [G4 Bb4]
+  m34 101: Eb3 [G4 Bb4]   (last onset heard by the judging point)

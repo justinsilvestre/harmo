@@ -1,0 +1,124 @@
+C014: piano-sonatas-beethoven-ludwig-van-op110-1, measure 18, time 53.125 (quarter notes from the start)
+judging point: time 61.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V2
+chord to judge: V2 in ab (A-flat minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 53.125
+--- expert (main)
+m17        48.00   Ab: V2/V [BbMm7]
+m17        50.00   Ab: V [EbM]
+m18        51.00   Ab: V65/V [BbMm7]
+m18        53.00   Ab: V2 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m16 45.125: Ab5 [Ab1 Eb2 Ab2]
+  m16 45.25: Eb5 [Ab1 Eb2 Ab2]
+  m16 45.375: Ab5 [Ab1 Eb2 Ab2]
+  m16 45.5: C6
+  m16 45.625: Ab5
+  m16 45.75: Eb5
+  m16 45.875: Ab5
+  m16 46: C5
+  m16 46.125: Ab4
+  m16 46.25: Eb4
+  m16 46.375: Ab4
+  m16 46.5: C4
+  m16 46.625: Ab3
+  m16 46.75: Eb3
+  m16 46.875: Ab3
+  m16 47: C3
+  m16 47.125: Ab3
+  m16 47.25: Eb3
+  m16 47.375: Ab3
+  m16 47.5: C4
+  m16 47.625: Ab3
+  m16 47.75: Eb3
+  m16 47.875: Ab3
+  m17 48: F1 F2 D3
+  m17 48.125: Bb3 [F1 F2]
+  m17 48.25: Ab3 [F1 F2]
+  m17 48.375: Bb3 [F1 F2]
+  m17 48.5: D4
+  m17 48.625: Bb3
+  m17 48.75: Ab3
+  m17 48.875: Bb3
+  m17 49: F2 Bb2 F3 D4
+  m17 49.125: Bb4 [F2 Bb2 F3]
+  m17 49.25: Ab4 [F2 Bb2 F3]
+  m17 49.375: Bb4 [F2 Bb2 F3]
+  m17 49.5: D5
+  m17 49.625: Bb4
+  m17 49.75: Ab4
+  m17 49.875: Bb4
+  m17 50: Eb2 Bb2 Eb3 Eb5
+  m17 50.125: Bb5 [Eb2 Bb2 Eb3]
+  m17 50.25: G5 [Eb2 Bb2 Eb3]
+  m17 50.375: Bb5 [Eb2 Bb2 Eb3]
+  m17 50.5: Eb6
+  m17 50.625: Bb5
+  m17 50.75: G5
+  m17 50.875: Bb5
+  m18 51: D2 Bb2 D3 F5
+  m18 51.125: Bb5 [D2 Bb2 D3]
+  m18 51.25: Ab5 [D2 Bb2 D3]
+  m18 51.375: Bb5 [D2 Bb2 D3]
+  m18 51.5: F6
+  m18 51.625: Bb5
+  m18 51.75: Ab5
+  m18 51.875: Bb5
+  m18 52: D3 Bb3 D4 F5
+  m18 52.125: Bb5 [D3 Bb3 D4]
+  m18 52.25: Ab5 [D3 Bb3 D4]
+  m18 52.375: Bb5 [D3 Bb3 D4]
+  m18 52.5: F6
+  m18 52.625: Bb5
+  m18 52.75: Ab5
+  m18 52.875: Bb5
+  m18 53: Db3 Eb3 Db4 G5
+  m18 53.125: Eb6 [Db3 Eb3 Db4]   <== the moment
+  m18 53.25: Bb5 [Db3 Eb3 Db4]
+  m18 53.375: Eb6 [Db3 Eb3 Db4]
+  m18 53.5: G6
+  m18 53.625: Eb6
+  m18 53.75: Bb5
+  m18 53.875: Eb6
+  m19 54: C3 Eb3 C4 Ab5
+  m19 54.125: Ab6 [C3 Eb3 C4]
+  m19 54.25: Eb6 [C3 Eb3 C4]
+  m19 54.375: Ab6 [C3 Eb3 C4]
+  m19 54.5: Cb3 Eb3 Cb4 A5
+  m19 54.625: A6 [Cb3 Eb3 Cb4]
+  m19 54.75: Eb6 [Cb3 Eb3 Cb4]
+  m19 54.875: A6 [Cb3 Eb3 Cb4]
+  m19 55: Cb4 Eb4 Cb5 A5
+  m19 55.125: A6 [Cb4 Eb4 Cb5]
+  m19 55.25: Eb6 [Cb4 Eb4 Cb5]
+  m19 55.375: A6 [Cb4 Eb4 Cb5]
+  m19 55.5: Bb3 Eb4 Bb4 Bb5
+  m19 55.625: Bb6 [Bb3 Eb4 Bb4]
+  m19 55.75: Eb6 [Bb3 Eb4 Bb4]
+  m19 55.875: Bb6 [Bb3 Eb4 Bb4]
+  m19 56: Ab3 Eb4 Ab4 Bb5
+  m19 56.125: Bb6 [Ab3 Eb4 Ab4]
+  m19 56.25: Eb6 [Ab3 Eb4 Ab4]
+  m19 56.375: Bb6 [Ab3 Eb4 Ab4]
+  m19 56.5: G3 Eb4 G4 B5
+  m19 56.625: B6 [G3 Eb4 G4]
+  m19 56.75: Eb6 [G3 Eb4 G4]
+  m19 56.875: B6 [G3 Eb4 G4]
+  m20 57: C7
+  m20 57.25: Ab5 [C7]
+  m20 57.5: Ab4 [C7]
+  m20 57.75: C6 [Ab4]
+  m20 58: Bb6 [Ab4]
+  m20 58.25: G5 [Bb6]
+  m20 58.5: G4 [Bb6]
+  m20 58.75: Bb5 [G4]
+  m20 59: Ab6 [G4]
+  m20 59.25: F5 [Ab6]
+  m20 59.5: F4 [Ab6]
+  m20 59.75: A6 [F4]
+  m21 60: Bb6 [F4]
+  m21 60.25: G5 [Bb6]
+  m21 60.5: G4 [Bb6]
+  m21 60.75: Bb5 [G4]
+  m21 61: Ab6 [G4]   (last onset heard by the judging point)
