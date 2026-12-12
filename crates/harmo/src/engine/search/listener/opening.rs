@@ -50,9 +50,7 @@ pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (
         } else {
             s.1.0.play.opening &= !is_settled;
             s.1.1.opening &= !settled.contains(&s.1.1.established);
-            if let Some(before) = s.1.0.before.as_mut() {
-                before.opening = s.1.1.opening;
-            }
+            s.1.0.before.opening = s.1.1.opening;
             kept.push(s);
         }
     }
