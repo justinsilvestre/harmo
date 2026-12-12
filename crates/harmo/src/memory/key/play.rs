@@ -14,7 +14,8 @@
 
 use crate::engine::model::KeySegment;
 use crate::rules::key::in_play::{
-    Heard, Lead, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, new_key, settle_mode,
+    Heard, Lead, cadence, ends_a_phrase, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, new_key,
+    settle_mode,
 };
 use crate::rules::key::opening::holds_notes_so_far;
 use crate::score::slicing::Slice;
@@ -90,7 +91,7 @@ impl KeyPlay {
         let entered = new_key(held, local, self.lead, &heard).filter(|_| !own_tonic);
         let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, self.lead, &heard));
         play.in_play = entered.or(kept).map(|local| settle_mode(local, &heard));
-        match cadence(self.lead, &heard) {
+        match cadence(self.lead, &heard).filter(|_| ends_a_phrase(&heard)) {
             Some(key) if local.is_some_and(|local| local.tonic == key.tonic) => {
                 KeyPlay { established: key, in_play: None, opening: false, ..play }
             }

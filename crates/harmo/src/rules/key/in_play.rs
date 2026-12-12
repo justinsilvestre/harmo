@@ -177,3 +177,10 @@ pub fn is_local_tonic(heard: &Heard, key: Key) -> bool {
 pub fn is_tonic_triad(heard: &Heard, key: Key) -> bool {
     tonic_triad_key(heard) == Some(key)
 }
+
+/// Reports whether a phrase ends at the chord: a fermata ends within the look-ahead of its onset.
+pub fn ends_a_phrase(heard: &Heard) -> bool {
+    let (slices, at) = (heard.slices, heard.index);
+    let end = slices[at].start + 2.0 + 1e-6;
+    slices[at..].iter().take_while(|s| s.start <= end).any(|s| s.phrase > slices[at].phrase)
+}
