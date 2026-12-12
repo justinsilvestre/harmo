@@ -234,3 +234,28 @@ fn pitch_classes(slice: &Slice, keep: impl Fn(Tpc) -> bool) -> u16 {
         .filter(|note| keep(note.tpc))
         .fold(0, |bits, note| bits | 1 << note.midi.rem_euclid(12))
 }
+
+/// Returns whether the notes at slice `index` point away from the chord `before` held up to it, so that a new
+/// chord may enter there: the lowest note is struck there on another pitch class than the lowest before it, or
+/// a note outside that chord is struck there or within a quarter note after it, as the next notes of an
+/// arpeggio or the resolution of an accented embellishment may first show the new chord. Where the notes
+/// state no chord, any chord may enter. Otherwise, where the notes struck all belong to the chord held and
+/// the bass stays, nothing in them asks for a new chord: arpeggiated or doubled notes of the chord held are
+/// heard as that chord (Burstein and Straus 2016, p. 125), and embellishing tones are classed against a chord
+/// already heard (Kostka, Payne and Almén 2023, p. 185). A new bass under the same notes may begin another
+/// inversion or another chord (KPA p. 134).
+pub fn points_to_new_chord(slices: &[Slice], index: usize, before: crate::theory::chord::Chord) -> bool {
+    if index == 0 || states_no_chord(slices, index) {
+        return true;
+    }
+    let slice = &slices[index];
+    let lowest = |slice: &Slice| slice.notes.first().map(|note| note.midi.rem_euclid(12));
+    let bass_struck = slice.notes.first().is_some_and(|note| note.attacked);
+    if bass_struck && lowest(slice) != lowest(&slices[index - 1]) {
+        return true;
+    }
+    let until = slice.start + BRIEF;
+    let soon = slices[index..].iter().take_while(|later| later.start < until);
+    let mut struck = soon.flat_map(|later| later.notes.iter().filter(|note| note.attacked));
+    struck.any(|note| before.member_index_enharmonic(note.tpc).is_none())
+}

@@ -112,6 +112,9 @@ pub struct Config {
     pub hold_by_evidence: bool,
     /// With `hold_by_evidence`, how the notes are tested for contradicting a chord (see `evidence::ContradictionTest`).
     pub contradiction_test: u8,
+    /// With `hold_by_evidence`, whether a new chord opens only where the notes point away from the chord held
+    /// before it (`chord::contradiction::points_to_new_chord`).
+    pub chord_entry: bool,
     /// With `hold_by_evidence`, the most hypotheses held after a slice, a guard on running time only:
     /// where more remain, the best-scoring are kept and the stop is reported. Zero sets no limit.
     pub safety_stop: usize,
@@ -189,6 +192,7 @@ impl Default for Config {
             detail: DetailConfig { width: 64, chord_width: 32 },
             hold_by_evidence: false,
             contradiction_test: 1,
+            chord_entry: false,
             safety_stop: 20000,
             key_entry_sign: false,
             cloud_keys: false,

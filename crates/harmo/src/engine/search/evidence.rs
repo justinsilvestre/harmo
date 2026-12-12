@@ -8,6 +8,7 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::onward::{Readers, area_length};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::rules::chord::contradiction::points_to_new_chord;
 use crate::rules::chord::contradiction::{
     contradiction as figure_contradiction, is_unstated, is_unsupported, leaves_unanswered_anticipation,
     states_no_chord, support_members,
@@ -76,11 +77,21 @@ pub fn hold_by_evidence(
             .entry((segment.chord, segment.held_bass, segment.start))
             .or_insert_with(|| contradicts(moment, segment, is_opening, test, &mut lines))
     };
+    let mut entries: HashMap<Chord, bool> = HashMap::new();
+    let mut enters = |h: &PendingKeyHypothesis| {
+        let opens = pending.chord.get(h.reads).unit.start as usize == moment.index;
+        if !opens || h.previous == crate::engine::model::KeyHypothesisId::NONE {
+            return true;
+        }
+        let before = moment.layers.segment(h.previous).heard.chord;
+        *entries.entry(before).or_insert_with(|| points_to_new_chord(moment.slices, moment.index, before))
+    };
     let mut kept: Vec<(f32, PendingKeyHypothesis)> = pending
         .key
         .hypotheses
         .iter()
         .filter(|h| test == ContradictionTest::None || !is_contradicted(&pending.chord.get(h.reads).unit))
+        .filter(|h| !config.chord_entry || enters(h))
         .map(|h| (pending.score(h), *h))
         .collect();
     if std::env::var_os("HARMO_EVIDENCE_TRACE").is_some() {

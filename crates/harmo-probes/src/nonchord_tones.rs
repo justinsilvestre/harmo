@@ -7,6 +7,7 @@
 //! of a kind the sources name (`chord_nonchord_tone`).
 
 use harmo::engine::chord::hooks::ChordSliceContext;
+use harmo::rules::chord::contradiction::points_to_new_chord;
 use harmo::rules::chord::contradiction::{
     contradiction as figure_contradiction, is_unstated, is_unsupported, leaves_unanswered_anticipation,
     states_no_chord, support_members,
@@ -45,6 +46,9 @@ pub struct Tallies {
     pub kinds: BTreeMap<String, u64>,
     /// The places where the test by kind contradicts the main expert's chord, one per note and label.
     pub places: Vec<Place>,
+    /// Frames whose main expert's chord would not enter where its label begins, by why
+    /// (`chord::contradiction::points_to_new_chord`, and the test by figure at the label's first frame).
+    pub not_entering: BTreeMap<String, u64>,
     /// The places where the test by figure contradicts the main expert's chord, one per note and label.
     pub figure_places: Vec<Place>,
 }
@@ -70,6 +74,7 @@ pub fn probe(pieces: &[BenchPiece]) -> Tallies {
         add(&mut sum.trial, part.trial);
         add(&mut sum.by_kind, part.by_kind);
         add(&mut sum.by_figure, part.by_figure);
+        merge(&mut sum.not_entering, part.not_entering);
         sum.figure_places.extend(part.figure_places);
         merge(&mut sum.kinds, part.kinds);
         sum.places.extend(part.places);
@@ -276,12 +281,20 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
     let mut tallies = Tallies::default();
     let mut seen = HashSet::new();
     let mut figure_seen = HashSet::new();
+    let mut entry: Option<&'static str> = None;
     for frame in 0..count {
         let Some(label) = analyses[0].labels[frame] else { continue };
         tallies.frames += 1;
         let verdicts: Vec<FrameVerdict> =
             analyses.iter().filter_map(|analysis| judged(piece, &lines, analysis, &at, frame)).collect();
         let main = &verdicts[0];
+        let start = analyses[0].run_starts[frame];
+        if frame == start {
+            entry = entry_failure(piece, &analyses[0], &at, start, main);
+        }
+        if let Some(why) = entry {
+            count_one(&mut tallies.not_entering, why.to_string());
+        }
         if let Some((reason, melody)) = main.trial {
             let name = format!("{reason}{}", if melody { " (melody)" } else { "" });
             count_one(&mut tallies.trial.reasons, name);
@@ -336,6 +349,49 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
     tallies
 }
 
+/// Returns why the main expert's chord would not enter at the label beginning at frame `start`, if it would not:
+/// the label begins while no note is struck, the notes struck there all belong to the chord of the label
+/// before and the bass stays, or the test by figure rules the chord out at once.
+fn entry_failure(
+    piece: &BenchPiece,
+    analysis: &Analysis,
+    at: &[usize],
+    start: usize,
+    verdict: &FrameVerdict,
+) -> Option<&'static str> {
+    let slice = at[start];
+    let previous = start.checked_sub(1).and_then(|f| analysis.labels[f]);
+    let label = analysis.labels[start]?;
+    let begins_between = (piece.slices[slice].start - start as f64 * FRAME).abs() > 1e-3;
+    if let Some(previous) = previous.filter(|p| p.chord() != label.chord()) {
+        if begins_between {
+            return Some("label begins between onsets");
+        }
+        if !points_to_new_chord(&piece.slices, slice, previous.chord()) {
+            if std::env::var_os("HARMO_ENTRY_PLACES").is_some() {
+                let place =
+                    harmo_bench::compare_runs::position::place_at(&piece.measures, start as f64 * FRAME);
+                eprintln!(
+                    "ENTRY\t{}\t{}\t{:?} -> {:?}",
+                    piece.id,
+                    place.unwrap_or_default(),
+                    previous.chord(),
+                    label.chord()
+                );
+            }
+            return Some("nothing struck points away from the chord before");
+        }
+    }
+    verdict.by_figure.as_ref().map(|found| match found.role {
+        "whole slice" => match found.reason.as_str() {
+            "unstated" => "ruled out at once: unstated",
+            "unsupported" => "ruled out at once: unsupported",
+            _ => "ruled out at once: unanswered anticipation",
+        },
+        _ => "ruled out at once: a note",
+    })
+}
+
 fn count_one(counts: &mut BTreeMap<String, u64>, name: String) {
     *counts.entry(name).or_default() += 1;
 }
@@ -368,6 +424,11 @@ pub fn print(tallies: &Tallies) {
                 println!("    {reason}: {:.2}%", share(*n));
             }
         }
+    }
+    let entering: u64 = tallies.not_entering.values().sum();
+    println!("main expert's chord would not enter where its label begins: {:.2}%", share(entering));
+    for (why, n) in &tallies.not_entering {
+        println!("    {why}: {:.2}%", share(*n));
     }
     println!("notes outside the main expert's chord explained, per frame, by kind:");
     for (kind, n) in &tallies.kinds {

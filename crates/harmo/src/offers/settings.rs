@@ -49,6 +49,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         },
     },
     Setting {
+        name: "chord_entry",
+        get: |c| switch(c.engine.chord_entry),
+        set: |c, v| c.engine.chord_entry = v != 0.0,
+    },
+    Setting {
         name: "contradiction_test",
         get: |c| f64::from(c.engine.contradiction_test),
         set: |c, v| c.engine.contradiction_test = v as u8,
