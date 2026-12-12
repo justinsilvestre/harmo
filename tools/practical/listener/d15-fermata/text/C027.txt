@@ -1,0 +1,52 @@
+C027: early-choral-bach-johann-sebastian-chorales-008, measure 19, time 73 (quarter notes from the start)
+judging point: time 81 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: vi | Ab: vi
+chord to judge: i6 in f (F minor), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-008 around 73
+--- expert (main)
+m17        66.00   Ab: ii [Bbm]
+m17        67.00   Ab: ii6 [Bbm]
+m17        67.50   Ab: ii [Bbm]
+m18        68.00   Ab: V [EbM]
+m18        69.50   Ab: V2 [EbMm7]
+m18        70.00   Ab: iii [Cm]
+m18        71.00   Ab: iii6 [Cm]
+m18        71.50   Ab: iii [Cm]
+m19        72.00   Ab: vi [Fm]
+--- expert (BCMH)
+m17        65.00   Ab: IV [DbM]
+m17        66.00   Ab: ii [Bbm]
+m17        67.00   Ab: ii6 [Bbm]
+m18        68.00   Ab: V [EbM]
+m18        69.00   Ab: V2 [EbMm7]
+m18        70.00   Ab: iii [Cm]
+m18        71.00   Ab: iii6 [Cm]
+m19        72.00   Ab: vi [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m17 65: Db3 Db4 F4 Ab4
+  m17 65.5: C3 [Db4 F4 Ab4]
+  m17 66: Bb2 F4 Bb4 Db5
+  m17 66.5: C3 [F4 Bb4 Db5]
+  m17 67: Db3 F4 Bb4 Db5
+  m17 67.5: Bb2 [F4 Bb4 Db5]
+  m18 68: Eb3 Eb4 G4 Bb4
+  m18 68.5: F3 [Eb4 G4 Bb4]
+  m18 69: Eb3 Eb4 G4 Bb4
+  m18 69.5: Db3 [Eb4 G4 Bb4]
+  m18 70: C3 G4 C5 Eb5
+  m18 70.5: Db3 [G4 C5 Eb5]
+  m18 71: Eb3 G4 C5 Eb5
+  m18 71.5: C3 [G4 C5 Eb5]
+  m19 72: F3 F4 Ab4 C5
+  m19 72.5: E3 G4 [F4 C5]
+  m19 73: F3 F4 Ab4 C5   <== the moment
+  m19 73.5: G3 Bb4 [F4 C5]
+  m19 74: Ab3 C4 C5 F5
+  m19 74.5: G3 [C4 C5 F5]
+  m19 75: F3 Ab3 Bb4 F5
+  m19 75.5: Bb3 Ab4 [F3 F5]
+  m20 76: C4 G4 E5
+  m20 77: C3 C4 G4 E5
+  m20 78: F3 C4 A4 F5
+  m20 79: F3 C4 A4 F5   (last onset heard by the judging point)

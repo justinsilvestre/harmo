@@ -1,0 +1,86 @@
+C011: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 257, time 513.75 (quarter notes from the start)
+judging point: time 521.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: I+6 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 513.75
+--- expert (main)
+m254      506.00   C: V/V [DM]
+m254      507.00   C: viio7 [Bdd7]
+m255      508.00   C: I [CM]
+m255      509.00   C: viio7/V [F#dd7]
+m256      510.00   C: V [GM]
+m257      512.00   C: I [CM]
+--- expert (B)
+m254      506.00   C: V/V [DM]
+m254      507.00   C: viio7 [Bdd7]
+m255      508.00   C: I [CM]
+m255      509.00   C: viio7/V [F#dd7]
+m256      510.00   C: V [GM]
+m257      512.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m253 505.75: G4 [Eb2 Eb3]
+  m254 506: D2 D3
+  m254 506.25: A4 [D2 D3]
+  m254 506.5: D5 F#5 [D2 D3]
+  m254 506.75: A4 [D2 D3]
+  m254 507: B1 B2
+  m254 507.25: Ab4 [B1 B2]
+  m254 507.5: D5 F5 [B1 B2]
+  m254 507.75: Ab4 [B1 B2]
+  m255 508: C2 C3
+  m255 508.25: G4 [C2 C3]
+  m255 508.5: C5 E5 [C2 C3]
+  m255 508.75: G4 [C2 C3]
+  m255 509: F#1 F#2
+  m255 509.25: A4 [F#1 F#2]
+  m255 509.5: C5 Eb5 [F#1 F#2]
+  m255 509.75: A4 [F#1 F#2]
+  m256 510: G1 G2 B4 D5
+  m256 510.25: C5 [G1 G2]
+  m256 510.5: B4 [G1 G2]
+  m256 510.75: A4 [G1 G2]
+  m256 511: G4
+  m256 511.25: F4
+  m256 511.5: E4
+  m256 511.75: D4
+  m257 512: C2 C3
+  m257 512.25: E4 [C2 C3]
+  m257 512.5: C5 [C2 C3]
+  m257 512.75: E4 [C2 C3]
+  m257 513: C5
+  m257 513.25: E4 [C5]
+  m257 513.5: G4 [C5]
+  m257 513.75: E4 [C5]   <== the moment
+  m258 514: G5
+  m258 514.25: E4 [G5]
+  m258 514.5: C5 [G5]
+  m258 514.75: E4 [G5]
+  m258 515: G5
+  m258 515.25: E4 [G5]
+  m258 515.5: C5 [G5]
+  m258 515.75: E4 [G5]
+  m259 516: A5
+  m259 516.25: F4 [A5]
+  m259 516.5: C5 [A5]
+  m259 516.75: F4 [A5]
+  m259 517: A5
+  m259 517.25: F4 [A5]
+  m259 517.5: C5 [A5]
+  m259 517.75: F4 [A5]
+  m260 518: G5
+  m260 518.25: E4 [G5]
+  m260 518.5: C5 [G5]
+  m260 518.75: E4 [G5]
+  m260 519: C#3 C#4
+  m260 519.25: Bb4 [C#3 C#4]
+  m260 519.5: E5 G5 [C#3 C#4]
+  m260 519.75: Bb4 [C#3 C#4]
+  m261 520: D3 D4
+  m261 520.25: A4 [D3 D4]
+  m261 520.5: D5 F#5 [D3 D4]
+  m261 520.75: A4 [D3 D4]
+  m261 521: B2 B3
+  m261 521.25: Ab4 [B2 B3]
+  m261 521.5: D5 F5 [B2 B3]
+  m261 521.75: Ab4 [B2 B3]   (last onset heard by the judging point)
