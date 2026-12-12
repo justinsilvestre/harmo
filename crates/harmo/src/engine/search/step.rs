@@ -115,6 +115,21 @@ impl Search<'_> {
         }
     }
 
+    /// Tells the probe's watch of a new reading proposed: after how many held hypotheses it opens, and what kept
+    /// it from opening after the others.
+    fn watch_opening(&self, moment: &Moment, opening: &Opening, exits: &Exits, parents: usize) {
+        let r = opening.reading;
+        let label =
+            crate::theory::label::Label::new(r.function.key, r.function.tonicized, r.chord, opening.bass);
+        let view = self.view(exits, moment);
+        let mut tested = std::collections::BTreeMap::new();
+        for p in 0..exits.keys.len() {
+            let name = view.tested(p, opening).map_or("open".to_string(), |o| format!("{o:?}"));
+            *tested.entry(name).or_insert(0) += 1;
+        }
+        crate::engine::search::listener::watch::opening(moment, &label, parents, &tested);
+    }
+
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.
     fn open(&mut self, pending: &mut Pending, moment: &Moment, proposals: &Proposals, exits: &Exits) {
         let mut audit = self.audit.take();
@@ -128,6 +143,18 @@ impl Search<'_> {
         let mut leads: Vec<(&Opening, Predecessor)> = Vec::new();
         for opening in &proposals.openings {
             let parents: Vec<_> = predecessors(opening).collect();
+            if crate::engine::search::listener::watch::is_on() {
+                self.watch_opening(moment, opening, exits, parents.len());
+                let merges: Vec<(KeyHypothesisId, Vec<(KeyHypothesisId, f32)>)> = (parents.iter())
+                    .map(|(p, merged)| {
+                        (
+                            exits.keys[p.exit].hypothesis,
+                            merged.iter().map(|m| (m.hypothesis, m.deficit)).collect(),
+                        )
+                    })
+                    .collect();
+                crate::engine::search::listener::watch::opening_merges(moment, &merges);
+            }
             if let Some(audit) = audit.as_mut() {
                 let opened = &proposals.chords[opening.chord_index].segment;
                 self.view(exits, moment).record_opening(audit, (opening, opened), &parents);
