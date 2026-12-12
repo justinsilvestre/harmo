@@ -7,8 +7,14 @@
 //! (Temperley 2007, pp. 116–118): a passage is clear in key when its most probable key is much
 //! more probable than the next.
 
+pub mod states;
+
 use crate::engine::model::{Category, KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
+use crate::offers::config::OfferConfig;
+use crate::theory::chord::Chord;
+use crate::theory::key::Key;
+use crate::theory::label::Label;
 use serde::Serialize;
 
 /// The best hypothesis of the beam a short time after a slice, and the best one holding another key.
@@ -16,6 +22,9 @@ use serde::Serialize;
 pub struct KeyStatus {
     pub leader: KeyHypothesisId,
     pub rival: Option<KeyRival>,
+    /// In the search that holds a listener state, whether the readings offered hold more than one key, which
+    /// decides whether the key is open in place of the rival's gap (`states`).
+    pub open_by_states: Option<bool>,
 }
 
 /// The best hypothesis that holds another key than the leader's for the slice.
@@ -24,12 +33,16 @@ pub struct KeyRival {
     pub hypothesis: KeyHypothesisId,
     /// The leader's score minus the rival's.
     pub gap: f32,
+    /// The reading offered in the rival key, where it may name another key than its hypothesis holds, as the other
+    /// answer to a local tonic held within a key does (`states`).
+    pub reading: Option<Label>,
 }
 
 impl KeyStatus {
-    /// Reports whether the rival key lies within `margin` of the leader.
+    /// Reports whether the rival key lies within `margin` of the leader, or, in the search that holds a listener
+    /// state, whether the readings offered hold another key, whatever the margin.
     pub fn is_open(&self, margin: f32) -> bool {
-        self.rival.is_some_and(|rival| rival.gap <= margin)
+        self.open_by_states.unwrap_or_else(|| self.rival.is_some_and(|rival| rival.gap <= margin))
     }
 }
 
@@ -60,6 +73,15 @@ impl KeyRivalry {
     }
 }
 
+/// Returns the key status of the slice heard now under `config`: where the listener states offer the readings, from
+/// the readings offered (`states`); otherwise from the latest beam heard (`key_status_at`).
+pub fn key_status_with(heard: &Heard, config: &OfferConfig) -> Option<KeyStatus> {
+    match config.offers_by_states(heard) {
+        true => states::key_status_by_states(heard, config),
+        false => key_status_at(heard),
+    }
+}
+
 /// Returns the key status of the slice heard now from the latest beam heard.
 pub fn key_status_at(heard: &Heard) -> Option<KeyStatus> {
     let (beam, at) = (heard.latest_beam()?, heard.now());
@@ -69,31 +91,44 @@ pub fn key_status_at(heard: &Heard) -> Option<KeyStatus> {
     let holds_other_key = |&hypothesis: &KeyHypothesisId| {
         heard.segment_at(hypothesis, at).is_some_and(|s| s.function.key != key)
     };
-    let rival = beam
-        .iter()
-        .find(holds_other_key)
-        .map(|hypothesis| KeyRival { hypothesis, gap: best - heard.score(hypothesis) });
-    Some(KeyStatus { leader, rival })
+    let rival = beam.iter().find(holds_other_key).map(|hypothesis| KeyRival {
+        hypothesis,
+        gap: best - heard.score(hypothesis),
+        reading: None,
+    });
+    Some(KeyStatus { leader, rival, open_by_states: None })
 }
 
 /// Relates two readings of one slice in different keys.
 pub fn key_rivalry(a: &KeySegment, b: &KeySegment) -> KeyRivalry {
-    if a.heard.chord != b.heard.chord {
+    let reading = |s: &KeySegment| {
+        let tonicized = s.function.tonicized.filter(|_| s.function.category == Category::Applied);
+        (s.heard.chord, s.function.key, tonicized)
+    };
+    rivalry(reading(a), reading(b))
+}
+
+/// Relates two readings offered for one slice in different keys, as `key_rivalry` relates two segments.
+pub fn label_rivalry(a: &Label, b: &Label) -> KeyRivalry {
+    rivalry((a.chord(), a.key, a.tonicized), (b.chord(), b.key, b.tonicized))
+}
+
+/// A reading's chord, its key, and the key it tonicizes where it is an applied chord.
+type Reading = (Chord, Key, Option<Key>);
+
+fn rivalry(a: Reading, b: Reading) -> KeyRivalry {
+    if a.0 != b.0 {
         KeyRivalry::DifferentChord
     } else if tonicizes(a, b) || tonicizes(b, a) {
         KeyRivalry::Scope
-    } else if !is_applied(a) && !is_applied(b) {
+    } else if a.2.is_none() && b.2.is_none() {
         KeyRivalry::CommonChord
     } else {
         KeyRivalry::SameChord
     }
 }
 
-fn is_applied(segment: &KeySegment) -> bool {
-    segment.function.category == Category::Applied
-}
-
 /// Reports whether `applied` tonicizes the tonic of the key that `local` is read in.
-fn tonicizes(applied: &KeySegment, local: &KeySegment) -> bool {
-    is_applied(applied) && applied.function.tonicized.is_some_and(|t| t.tonic == local.function.key.tonic)
+fn tonicizes(applied: Reading, local: Reading) -> bool {
+    applied.2.is_some_and(|t| t.tonic == local.1.tonic)
 }

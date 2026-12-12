@@ -1,0 +1,56 @@
+//! The readings offered for a moment in the search that holds a listener state (docs/design/listener-state.md).
+//!
+//! Every reading of the moment that a state held by the report point gives it, or that a past kept beside a state
+//! gives it where the notes heard bear it out (`OfferPool::heard`), is offered, each open question answered both
+//! ways (decision 1; `answers`). The search holds a reading only while the notes have not contradicted it, so
+//! an unsettled reading is offered as what it is: its options while the notes heard by the report point have not
+//! told them apart, and only what is left once they have. No count, margin or score gap decides what is offered;
+//! score only orders the list ("What the model leaves to score").
+
+pub mod answers;
+
+use crate::engine::model::KeyHypothesisId;
+use crate::heard::Heard;
+use crate::offers::config::OfferConfig;
+use crate::offers::offer::filter::{Candidate, lacks_identifying_member};
+use crate::offers::offer::pool::OfferPool;
+use crate::theory::label::Label;
+use answers::open_answers;
+
+/// A reading offered, with its holder and the step of the offering that added it.
+pub type Sourced = (KeyHypothesisId, Label, &'static str);
+
+/// Returns the readings that the states and pasts of `pool` give the moment heard, best first, each followed by
+/// the other answers to the open questions it holds.
+pub fn offered_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
+    let mut offered: Vec<Sourced> = Vec::new();
+    for (holder, label, source) in held_readings(heard, pool, config) {
+        if is_new(&offered, &label) {
+            offered.push((holder, label, source));
+        }
+        for (answer, source) in open_answers(heard, config, (holder, label)) {
+            if is_new(&offered, &answer) {
+                offered.push((holder, answer, source));
+            }
+        }
+    }
+    offered
+}
+
+/// Returns the distinct readings of the moment that the hypotheses of the pool hold, in order of score, leaving out
+/// a seventh chord not yet in play (`lacks_identifying_member`).
+fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
+    let mut held: Vec<Sourced> = Vec::new();
+    for &hypothesis in &pool.hypotheses {
+        let Some(label) = heard.reading_at(hypothesis, heard.now()) else { continue };
+        let candidate = Candidate { hypothesis, label: &label, at: heard.now() };
+        if is_new(&held, &label) && !lacks_identifying_member(heard, config.offer_filter, &candidate) {
+            held.push((hypothesis, label, if pool.is_merged(hypothesis) { "past" } else { "held" }));
+        }
+    }
+    held
+}
+
+fn is_new(offered: &[Sourced], label: &Label) -> bool {
+    !offered.iter().any(|(_, seen, _)| seen == label)
+}

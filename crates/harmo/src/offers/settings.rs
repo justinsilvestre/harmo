@@ -255,6 +255,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     },
     // A negative value leaves the setting unset.
     Setting {
+        name: "offer_by_states",
+        get: |c| switch(c.offer_by_states),
+        set: |c, v| c.offer_by_states = v != 0.0,
+    },
+    Setting {
         name: "merged_offers",
         get: |c| c.merged_offers.map_or(-1.0, |n| n as f64),
         set: |c, v| c.merged_offers = (v >= 0.0).then_some(v as usize),

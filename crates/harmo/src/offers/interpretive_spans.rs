@@ -2,7 +2,8 @@
 //! at several interpretive margins.
 //!
 //! A span is marked when the joint list of readings for its first slice,
-//! taken within the interpretive margin, holds a reading other than its own.
+//! taken within the interpretive margin, holds a reading other than its own. In the search that holds a listener
+//! state, it is marked where the readings offered for its first slice are more than one, at every margin.
 //! A reading here is the label with the category of the chord in its key.
 
 use super::offer::pool::OfferPool;
@@ -56,6 +57,9 @@ pub fn is_interpretive(
 ) -> bool {
     let at = segment.slices.0;
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
+    if config.offers_by_states(&heard) {
+        return holds_more_than_one_reading(&heard, config);
+    }
     let Some(pool) = heard.latest_beam().and_then(|beam| OfferPool::of_beam(&heard, beam)) else {
         return false;
     };
@@ -68,4 +72,11 @@ pub fn is_interpretive(
         ..config.clone()
     };
     offered_holders(&heard, &pool, &config).into_iter().map(reading).any(|offer| offer != own)
+}
+
+/// Reports whether the readings offered for the moment heard, in the search that holds a listener state, are more
+/// than one: an open question answered both ways, or readings held apart. What the states hold marks the span, not
+/// how close two readings score.
+fn holds_more_than_one_reading(heard: &Heard, config: &OfferConfig) -> bool {
+    OfferPool::for_offers(heard, config).is_some_and(|pool| offered_holders(heard, &pool, config).len() > 1)
 }

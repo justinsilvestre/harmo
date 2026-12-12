@@ -60,7 +60,7 @@ pub fn hear_offered<'a>(
 }
 
 fn hear_moment(heard: &Heard, config: &OfferConfig) -> Vec<OfferedHearing> {
-    let Some(pool) = OfferPool::heard(heard) else {
+    let Some(pool) = OfferPool::for_offers(heard, config) else {
         return vec![];
     };
     let offers = OfferConfig { recall_lag: config.recall_lag.or(Some(config.offer_lag)), ..config.clone() };

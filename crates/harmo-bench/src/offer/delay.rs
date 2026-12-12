@@ -168,7 +168,8 @@ impl DelaySearch<'_> {
         let (analysis, config, slices) = (self.analysis, self.config, self.slices);
         self.joint.entry((heard, at)).or_insert_with(|| {
             let heard = Heard::through(analysis, slices, at, heard);
-            OfferPool::heard(&heard).map_or(vec![], |pool| offered_from(&heard, &pool, &config.offers))
+            OfferPool::for_offers(&heard, &config.offers)
+                .map_or(vec![], |pool| offered_from(&heard, &pool, &config.offers))
         })
     }
 

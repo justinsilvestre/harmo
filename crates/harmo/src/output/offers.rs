@@ -221,7 +221,7 @@ pub fn offers_output(context: &OfferContext) -> OffersOutput {
 }
 
 fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
-    let Some(pool) = OfferPool::heard(context.heard) else {
+    let Some(pool) = OfferPool::for_offers(context.heard, context.config) else {
         return vec![];
     };
     // A recalled reading's holder belongs to the beam that offered it at the time, not to the pool.
@@ -242,7 +242,7 @@ fn recalled_offer(
     hypothesis: KeyHypothesisId,
     label: &Label,
 ) -> JointOfferOutput {
-    let best = OfferPool::heard(then).map_or(0.0, |pool| pool.best);
+    let best = OfferPool::for_offers(then, context.config).map_or(0.0, |pool| pool.best);
     let context = OfferContext { heard: then, ..*context };
     JointOfferOutput { recalled: true, ..labelled_offer(&context, (hypothesis, label), best) }
 }
@@ -268,7 +268,7 @@ fn labelled_offer(
         differs && (label.key != held.key || label.tonicized != held.tonicized || label.root != held.root);
     let bass_at_moment =
         differs && !named_by_evidence && moment_bass(heard, hypothesis) == Some(ChordName::of(label));
-    let pool = OfferPool::heard(heard);
+    let pool = OfferPool::for_offers(heard, context.config);
     JointOfferOutput {
         reading: reading_output(label, segment.reading.function.category),
         score_gap: best - pool.as_ref().map_or(heard.score(hypothesis), |p| p.score(heard, hypothesis)),
@@ -305,7 +305,7 @@ fn following(
 
 fn key_offers(context: &OfferContext) -> Vec<KeyOfferOutput> {
     let keys = layer_offers_heard(context.heard, context.config).keys;
-    let pool = OfferPool::heard(context.heard).expect("an offered key has a beam");
+    let pool = OfferPool::for_offers(context.heard, context.config).expect("an offered key has a beam");
     let parallel = parallel_key(context.heard, &pool);
     let applied = tonicized_key(context.heard, &pool);
     let offer = |key: Key| {
@@ -395,7 +395,7 @@ fn sixth_of(context: &OfferContext, label: &Label) -> Option<ChordName> {
 fn best_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Option<KeyHypothesisId> {
     let heard = context.heard;
     let (_, candidates) = layer_candidates(heard, context.config).expect("an offered reading has a beam");
-    let pool = OfferPool::heard(heard).expect("an offered reading has a beam");
+    let pool = OfferPool::for_offers(heard, context.config).expect("an offered reading has a beam");
     let score = |hypothesis: KeyHypothesisId| pool.score(heard, hypothesis);
     let is_holder = |&n: &KeyHypothesisId| heard.reading_at(n, heard.now()).is_some_and(|l| holds(&l));
     let best = candidates
@@ -408,7 +408,7 @@ fn best_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Option
 /// Returns the holder of the first reading offered whole that `holds` accepts, for a key or chord offered by layer
 /// because a reading offered whole names it.
 fn whole_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Option<KeyHypothesisId> {
-    let pool = OfferPool::heard(context.heard)?;
+    let pool = OfferPool::for_offers(context.heard, context.config)?;
     let offered = offered_holders(context.heard, &pool, context.config);
     offered.into_iter().find(|(_, label)| holds(label)).map(|(holder, _)| holder)
 }
@@ -417,7 +417,7 @@ fn whole_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Optio
 fn holder_output(context: &OfferContext, holder: KeyHypothesisId) -> HolderOutput {
     let heard = context.heard;
     let (best, _) = layer_candidates(heard, context.config).expect("an offered reading has a beam");
-    let pool = OfferPool::heard(heard).expect("an offered reading has a beam");
+    let pool = OfferPool::for_offers(heard, context.config).expect("an offered reading has a beam");
     let segment = covering(context, holder);
     HolderOutput {
         shortfall: best - pool.score(heard, holder),
