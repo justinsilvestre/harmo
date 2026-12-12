@@ -12,6 +12,7 @@ pub mod census;
 pub mod chord;
 pub mod chord_census;
 pub mod chord_kind;
+pub mod fires;
 pub mod holding;
 pub mod key_census;
 pub mod keys;
@@ -71,7 +72,10 @@ pub fn hold(
         watch::dropped(pending, moment, &after_opening, &ids(&stated), &|_| "key out of play".into());
     }
     let mut stated = stated;
+    fires::report_kept(pending, moment, &stated);
     ruled.named_anew = answers::name_in_keys_brought_in(pending, &mut memories, &mut stated);
+    fires::report_named_anew(pending, moment, &stated, ruled.named_anew);
+    fires::report_key_set(pending, moment, &stated);
     let watched_states: Vec<(PendingKeyHypothesis, state::ListenerState)> =
         if watched { stated.iter().map(|s| (s.0, s.1.0)).collect() } else { Vec::new() };
     let mut record = record;

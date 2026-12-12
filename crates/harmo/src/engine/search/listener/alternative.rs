@@ -66,6 +66,9 @@ pub enum Alternative {
     /// its scale rules it out, and a sign that settles another opening reading leaves it held, the other key coming
     /// in beside it as a local tonic.
     FirstChordKey = 262144,
+    /// Decision 5: a chord is not named anew in a key that comes into play while it sounds; it is named in that key
+    /// only where it begins again.
+    NoNameAnew = 524288,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
@@ -73,6 +76,11 @@ static ON: AtomicU32 = AtomicU32::new(0);
 /// Sets the alternatives switched on, one bit for each.
 pub fn set(bits: u32) {
     ON.store(bits, Ordering::Relaxed);
+}
+
+/// The alternatives switched on, one bit for each.
+pub fn bits() -> u32 {
+    ON.load(Ordering::Relaxed)
 }
 
 /// Reports whether an alternative is switched on.

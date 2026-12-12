@@ -55,9 +55,13 @@ fn is_in_play(
         return true;
     }
     let held = after.established;
-    is_diatonic_chord(state.chord, key)
+    let in_play = is_diatonic_chord(state.chord, key)
         && is_diatonic_chord(state.chord, held)
-        && has_accidental_ahead(held, key, slices, start)
+        && has_accidental_ahead(held, key, slices, start);
+    if !in_play && before.holds(key) && super::fires::is_on() {
+        super::fires::print("name_in_key_ended", slices[start].start, slices[index].start, Some(key));
+    }
+    in_play
 }
 
 /// Reports whether the chord ends the span of the local tonic `key` with the music going on in the key held: the
