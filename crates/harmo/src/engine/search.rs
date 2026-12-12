@@ -278,6 +278,9 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             if std::env::var_os("HARMO_CLOUD_COUNT").is_some() {
                 cloud::count(&pending, &kept, &cloud_marks, Some(held));
             }
+            if std::env::var_os("HARMO_CLOUD_TRACE").is_some() {
+                cloud::trace(&pending, &moment, &kept);
+            }
             (kept, Vec::new(), Vec::new())
         } else {
             let (kept, dropped) = prune(&pending, config, Some(&recent));

@@ -177,3 +177,19 @@ pub fn without_dormant(
     }
     held.into_iter().zip(marks).filter(|(_, m)| m & DORMANT == 0).unzip()
 }
+
+/// Prints how what a slice holds divides: distinct chord paths (chord hypotheses read), readings, and the
+/// histories of each reading with what tells them apart (see `evidence::trace_histories`).
+pub fn trace(pending: &Pending, moment: &Moment, held: &[PendingKeyHypothesis]) {
+    let paths: std::collections::HashSet<u32> = held.iter().map(|h| h.reads.0).collect();
+    let readings: std::collections::HashSet<_> = held.iter().map(|h| (h.reads.0, h.unit)).collect();
+    eprintln!(
+        "cloudtrace slice {} held {} chord_paths {} readings_on_paths {}",
+        moment.index,
+        held.len(),
+        paths.len(),
+        readings.len()
+    );
+    let scored: Vec<(f32, PendingKeyHypothesis)> = held.iter().map(|h| (pending.score(h), *h)).collect();
+    crate::engine::search::evidence::trace_histories(pending, moment, &scored);
+}
