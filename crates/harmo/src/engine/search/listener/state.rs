@@ -38,7 +38,7 @@ pub struct ListenerState {
     /// The keys in play before the chord began, with the dominant heard before it if the chord may be that
     /// dominant's goal. The events that bring keys into play and out are tested again at each slice of the chord,
     /// as its members and bass sound, and they read these.
-    pub before: KeyPlay,
+    pub before: Option<KeyPlay>,
     pub expectations: Expectations,
 }
 
@@ -62,8 +62,11 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         goal: open.goal.map(|goal| goal.key),
     };
     let heard = segment.heard;
-    let before =
-        KeyPlay { lead: memory.play.lead.filter(|lead| may_be_goal(lead, heard.chord)), ..memory.play };
+    let shown = is_shown(heard.chord, heard.members_heard);
+    let before = (!shown).then(|| KeyPlay {
+        lead: memory.play.lead.filter(|lead| may_be_goal(lead, heard.chord)),
+        ..memory.play
+    });
     let state = ListenerState {
         chord: heard.chord,
         members_heard: heard.members_heard,
@@ -76,6 +79,18 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         expectations,
     };
     (state, memory.play)
+}
+
+/// Reports whether the members that the events of the keys read have sounded: the root and third, and for a
+/// diminished chord the fifth or, in a diminished seventh chord, the fifth or seventh (`rules::key::in_play`).
+fn is_shown(chord: Chord, members: u8) -> bool {
+    let heard = |index: usize| members & (1 << index) != 0;
+    let fifth = match chord.quality {
+        Quality::Diminished | Quality::HalfDiminishedSeventh => heard(2),
+        Quality::DiminishedSeventh => heard(2) || heard(3),
+        _ => true,
+    };
+    heard(0) && heard(1) && fifth
 }
 
 /// Reports whether the chord may be the goal of the dominant before it: a major or minor triad on the tonic the
