@@ -135,11 +135,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::DiatonicDominantSign, v != 0.0),
     },
     Setting {
-        name: "listener_alt_lapse_any_chord",
-        get: |c| alternative_switch(c, Alternative::LapseAtAnyChord),
-        set: |c, v| set_alternative(c, Alternative::LapseAtAnyChord, v != 0.0),
-    },
-    Setting {
         name: "listener_alt_name_in_key_ended",
         get: |c| alternative_switch(c, Alternative::NameInKeyEnded),
         set: |c, v| set_alternative(c, Alternative::NameInKeyEnded, v != 0.0),
@@ -315,10 +310,10 @@ fn is_detail(kind: RivalKind) -> f64 {
 }
 
 fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
-    switch(config.engine.listener_alternatives & alternative as u32 != 0)
+    switch(config.engine.listener_alternatives & alternative as u16 != 0)
 }
 
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
-    *bits = if on { *bits | alternative as u32 } else { *bits & !(alternative as u32) };
+    *bits = if on { *bits | alternative as u16 } else { *bits & !(alternative as u16) };
 }
