@@ -1,0 +1,52 @@
+C002: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 103, time 410.5 (quarter notes from the start)
+judging point: time 418.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: bVI
+chord to judge: VI65 in e (E minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 410.5
+--- expert (main)
+m102      404.00   E: I64 [EM]
+m102      406.00   E: V7 [BMm7]
+m103      408.00   E: bVI [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m101 402.5: E4 [A2 C#4]
+  m101 403: A#2 D#4 [C#4]
+  m101 403.5: C#4 [A#2 C#4]
+  m102 404: B2 E3 G#3 B3
+  m102 405: G3 [B2 E3 B3]
+  m102 406: B1 F#3 [B2 E3 B3]
+  m102 407: D#3 [B1 B2 F#3 B3]
+  m103 408: E3 G3
+  m103 408.25: C2 [E3 G3]
+  m103 408.5: D2 [E3 G3]
+  m103 408.75: E2 [E3 G3]
+  m103 409: F2 [E3 G3]
+  m103 409.25: G2 [E3 G3]
+  m103 409.5: A2 [E3 G3]
+  m103 409.75: B2 [E3 G3]
+  m103 410: C3 E3 G3 C4
+  m103 410.5: C3 [E3 G3 C4]   <== the moment
+  m103 411: C3 [E3 G3 C4]
+  m103 411.5: C3 [E3 G3 C4]
+  m104 412: D#3 F3 B3
+  m104 412.25: C2 [D#3 F3 B3]
+  m104 412.5: D2 [D#3 F3 B3]
+  m104 412.75: E2 [D#3 F3 B3]
+  m104 413: F2 [D#3 F3 B3]
+  m104 413.25: G2 [D#3 F3 B3]
+  m104 413.5: A2 [D#3 F3 B3]
+  m104 413.75: B2 [D#3 F3 B3]
+  m104 414: C3 G3 B3 D4 F4
+  m104 414.5: C3 [G3 B3 D4 F4]
+  m104 415: C3 [G3 B3 D4 F4]
+  m104 415.5: C3 [G3 B3 D4 F4]
+  m105 416: C3 G3
+  m105 416.25: E4 [C3 G3]
+  m105 416.5: F4 [C3 G3]
+  m105 416.75: G4 [C3 G3]
+  m105 417: A4 [C3 G3]
+  m105 417.25: B4 [C3 G3]
+  m105 417.5: C5 [C3 G3]
+  m105 417.75: D5 [C3 G3]
+  m105 418: C4 E5 [C3]
+  m105 418.5: F5 [C3 C4]   (last onset heard by the judging point)

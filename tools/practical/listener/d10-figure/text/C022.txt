@@ -1,0 +1,111 @@
+C022: piano-sonatas-mozart-wolfgang-amadeus-k282-1, measure 14, time 54.5 (quarter notes from the start)
+judging point: time 62.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I64 | Bb: I64
+chord to judge: V/V in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k282-1 around 54.5
+--- expert (main)
+m12        47.00   Bb: V7 [FMm7]
+m13        48.00   Bb: vi [Gm]
+m13        50.00   Bb: I6 [BbM]
+m14        52.00   Bb: ii65 [Cmm7]
+m14        53.50   Bb: V65/V [CMm7]
+m14        54.00   Bb: I64 [BbM]
+--- expert (DT)
+m12        47.00   Bb: V7 [FMm7]
+m13        48.00   Bb: vi [Gm]
+m13        50.00   Bb: I6 [BbM]
+m14        52.00   Bb: ii6 [Cm]
+m14        53.50   Bb: viio7/V [Edd7]
+m14        54.00   Bb: I64 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 46.5: D4 [D5]
+  m12 46.625: Bb4 [D4]
+  m12 46.75: F4 D5
+  m12 46.875: Bb4 [F4]
+  m12 47: F3 Eb5
+  m12 47.25: A3 C5
+  m12 47.5: C4 [C5]
+  m12 47.625: A4 [C4]
+  m12 47.75: Eb4 C5
+  m12 47.875: A4 [Eb4]
+  m13 48: G3 D4 C5
+  m13 48.125: Bb4 [G3 D4]
+  m13 48.25: A4 [G3 D4]
+  m13 48.375: Bb4 [G3 D4]
+  m13 48.5: C5
+  m13 48.75: D5
+  m13 49: Eb5
+  m13 49.25: F5
+  m13 49.5: G5
+  m13 49.75: A5
+  m13 50: D4 Bb4 Bb5
+  m13 50.125: F5 [D4 Bb4]
+  m13 50.25: E5 [D4 Bb4]
+  m13 50.375: F5 [D4 Bb4]
+  m13 50.5: G5
+  m13 50.625: F5
+  m13 50.75: E5
+  m13 50.875: F5
+  m13 51: D4 Bb4
+  m13 51.125: F5 [D4 Bb4]
+  m13 51.25: E5 [D4 Bb4]
+  m13 51.375: F5 [D4 Bb4]
+  m13 51.5: D4 Bb4
+  m13 51.625: E5 [D4 Bb4]
+  m13 51.75: F5 [D4 Bb4]
+  m13 51.875: F#5 [D4 Bb4]
+  m14 52: Eb4 Bb4 G5
+  m14 52.125: C5 [Eb4 Bb4]
+  m14 52.25: B4 [Eb4 Bb4]
+  m14 52.375: C5 [Eb4 Bb4]
+  m14 52.5: D5
+  m14 52.625: C5
+  m14 52.75: B4
+  m14 52.875: C5
+  m14 53: Eb4 Bb4
+  m14 53.125: C5 [Eb4 Bb4]
+  m14 53.25: B4 [Eb4 Bb4]
+  m14 53.375: C5 [Eb4 Bb4]
+  m14 53.5: E4 Bb4
+  m14 53.625: B4 [E4 Bb4]
+  m14 53.75: C5 [E4 Bb4]
+  m14 53.875: Db5 [E4 Bb4]
+  m14 54: F4 Bb4 D5
+  m14 54.25: Eb5 [F4 Bb4]
+  m14 54.5: E5 [F4 Bb4]   <== the moment
+  m14 54.75: F5 [F4 Bb4]
+  m14 55: C5
+  m14 55.5: F3 A3 Eb4 [C5]
+  m14 55.75: Bb4 [F3 A3 Eb4]
+  m14 55.875: C5 [F3 A3 Eb4]
+  m15 56: Bb3 D4 Bb4
+  m15 56.25: D4 F4 [Bb4]
+  m15 56.5: C4 Eb4
+  m15 56.75: Bb3 D4
+  m15 57: Eb5
+  m15 57.25: A3 C4 [Eb5]
+  m15 57.5: G3 Bb3
+  m15 57.75: F3 A3
+  m15 58: Bb2 Bb3 D5
+  m15 58.25: Bb3 [Bb2 Bb3]
+  m15 58.375: D4 [Bb2 Bb3]
+  m15 58.5: C4 [Bb2 Bb3]
+  m15 58.625: Eb4 [Bb2 Bb3]
+  m15 58.75: D4 [Bb2 Bb3]
+  m15 58.875: F4 [Bb2 Bb3]
+  m15 59: Eb4
+  m15 59.125: G4
+  m15 59.25: F4
+  m15 59.375: Ab4
+  m15 59.5: G4
+  m15 59.625: Bb4
+  m15 59.75: Ab4
+  m15 59.875: C5
+  m16 60: Db4 E4 G4 Bb4
+  m16 60.375: C5 [Db4 E4 G4]
+  m16 60.5: Bb4 [Db4 E4 G4]
+  m16 61: Db4 E4 G4 [Bb4]
+  m16 61.5: Bb5 [Db4 E4 G4]
+  m16 62: C4 E4 G4 [Bb5]
+  m16 62.5: G5 [C4 E4 G4]   (last onset heard by the judging point)

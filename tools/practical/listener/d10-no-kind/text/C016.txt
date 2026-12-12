@@ -1,0 +1,73 @@
+C016: quartets-beethoven-ludwig-van-op018-no2-2, measure 7, time 21.5 (quarter notes from the start)
+judging point: time 29.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: I64 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-2 around 21.5
+--- expert (main)
+m5         14.00   C: ii [Dm]
+m5         15.00   C: V7 [GMm7]
+m6         16.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m5 14: D2 F3 A4 [A3]
+  m5 15: G2 F3 B3 [A4]
+  m5 15.25: G4 [G2 F3 B3]
+  m5 15.375: F4 [G2 F3 B3]
+  m5 15.5: E4 [G2 F3 B3]
+  m5 15.625: D4 [G2 F3 B3]
+  m5 15.75: C4 [G2 F3 B3]
+  m5 15.875: B3 [G2 F3 B3]
+  m6 16: C2 F3 B3 D4
+  m6 16.75: G3 [C2 B3 D4]
+  m6 16.875: F3 [C2 B3 D4]
+  m6 17: E3 G3 C4 [C2]
+  m6 18: C4
+  m6 18.25: E4
+  m6 18.5: G4
+  m6 18.75: C5
+  m7 19: C3 G3 C4 E4 E5
+  m7 20.125: D5 [C3 G3 C4 E4]
+  m7 20.25: C5 [C3 G3 C4 E4]
+  m7 20.375: B4 [C3 G3 C4 E4]
+  m7 20.5: C5
+  m7 20.625: D5
+  m7 20.75: E5
+  m7 20.875: F5
+  m7 21: G5
+  m7 21.125: F#5
+  m7 21.25: A5
+  m7 21.375: G5
+  m7 21.5: F5   <== the moment
+  m7 21.625: E5
+  m7 21.75: D5
+  m7 21.875: C5
+  m8 22: C3 G3 E4 E5
+  m8 22.5: E3 C4 G4 [E5]
+  m8 23: G3 B3 D4 D5
+  m8 24: C4
+  m8 24.25: E4
+  m8 24.5: G4
+  m8 24.75: C5
+  m9 25: C3 G3 C4 E4 E5
+  m9 26.125: C5 [C3 G3 C4 E4]
+  m9 26.25: G5 [C3 G3 C4 E4]
+  m9 26.375: F#5 [C3 G3 C4 E4]
+  m9 26.5: G5
+  m9 26.625: E5
+  m9 26.75: C6
+  m9 26.875: B5
+  m9 27: C6
+  m9 27.125: G5
+  m9 27.25: E6
+  m9 27.375: C6
+  m9 27.5: G5
+  m9 27.625: E5
+  m9 27.75: D5
+  m9 27.875: C5
+  m10 28: C3 G3 E4 E5
+  m10 28.5: E3 C4 G4 E5
+  m10 28.625: F5 [E3 C4 G4]
+  m10 28.75: F#5 [E3 C4 G4]
+  m10 28.875: G5 [E3 C4 G4]
+  m10 29: G3 B3 D4 D5
+  m10 29.5: D4 D5   (last onset heard by the judging point)

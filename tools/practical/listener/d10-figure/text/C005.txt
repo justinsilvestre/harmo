@@ -1,0 +1,63 @@
+C005: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 85, time 169.375 (quarter notes from the start)
+judging point: time 177.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I64 | C: V7/ii
+chord to judge: iii6 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 169.375
+--- expert (main)
+m82       162.00   C: V7 [GMm7]
+m83       164.00   C: I64 [CM]
+m84       166.00   C: V7 [GMm7]
+m85       168.00   C: I64 [CM]
+--- expert (B)
+m82       162.00   C: V7 [GMm7]
+m83       164.00   C: I64 [CM]
+m84       166.00   C: V7 [GMm7]
+m85       168.00   C: I64 [CM]
+m85       169.00   C: V7/ii [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m81 161.667: G5 [G3 C4 C6]
+  m82 162: G3 D4 G5
+  m82 162.333: E5 [G3 D4]
+  m82 162.667: F5 [G3 D4 E5]
+  m82 163: B3 D6 [G3]
+  m82 163.333: B5 [G3 B3]
+  m82 163.667: F5 [G3 B3 B5]
+  m83 164: G3 C4 F5
+  m83 164.333: D#5 [G3 C4]
+  m83 164.667: E5 [G3 C4 D#5]
+  m83 165: E4 C6 [G3]
+  m83 165.333: G5 [G3 E4]
+  m83 165.667: E5 [G3 E4 G5]
+  m84 166: G3 F4 E5
+  m84 166.333: C#5 [G3 F4]
+  m84 166.667: D5 [G3 F4 C#5]
+  m84 167: F5 [G3 F4]
+  m84 167.333: D5 [G3 F4]
+  m84 167.667: B4 [G3 F4 D5]
+  m85 168: G3 E4 G5
+  m85 168.333: F#5 [G3 E4]
+  m85 168.667: G5 [G3 E4 F#5]
+  m85 169: C#4 E6 [G3]
+  m85 169.333: A5 [G3 C#4]
+  m85 169.667: G5 [G3 C#4 A5]   <== the moment
+  m86 170: G3 D4 G5
+  m86 170.333: E5 [G3 D4]
+  m86 170.667: F5 [G3 D4 E5]
+  m86 171: B3 D6 [G3]
+  m86 171.333: G5 [G3 B3]
+  m86 171.667: F5 [G3 B3 G5]
+  m87 172: G3 C4 F5
+  m87 172.333: D#5 [G3 C4]
+  m87 172.667: E5 [G3 C4 D#5]
+  m87 173: F#3 A3 C4 C6
+  m87 173.333: A5 [F#3 A3 C4]
+  m87 173.667: E5 [F#3 A3 C4 A5]
+  m88 174: G3 E4 G5
+  m88 174.75: C4 E5 [G3]
+  m88 175: B3 D5 [G3]
+  m89 176: C2 C4
+  m89 176.333: E4 [C2]
+  m89 176.667: G4 [C2 E4]
+  m89 177: C3 C5
+  m89 177.333: E5 [C3]   (last onset heard by the judging point)

@@ -1,0 +1,40 @@
+C003: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 14, time 54 (quarter notes from the start)
+judging point: time 62 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: vi6
+chord to judge: I+ in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 54
+--- expert (main)
+m12        46.00   C: vi6 [Am]
+m13        48.00   C: V [GM]
+m13        50.00   C: vi6 [Am]
+m14        52.00   C: V [GM]
+m14        54.00   C: vi6 [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 46: C3 A3 C4 C5 E5
+  m12 46.5: B3 D5 [C3]
+  m12 47: A3 C4 C5 E5 [C3]
+  m12 47.5: A3 C4 C5 E5 [C3]
+  m13 48: G2 B3 D5
+  m13 48.5: A3 C4 C5 [G2 D5]
+  m13 49: G3 D4 B4 [G2 D5]
+  m13 49.5: B3 D5 [G2 D5]
+  m13 50: C3 A3 C4 C5 E5
+  m13 50.5: B3 B4 D5 [C3 C4]
+  m13 51: C4 A4 C5 [C3]
+  m13 51.5: A3 C5 E5 [C3 C4]
+  m14 52: G3 B3 D4 B4 D5
+  m14 52.5: C4 A4 C5 [G3 D4]
+  m14 53: D4 G4 B4 [G3 D4]
+  m14 53.5: B3 B4 D5 [G3 D4]
+  m14 54: C3 C4 E4 A4 C5   <== the moment
+  m14 54.5: B4 D5 [C3 C4 E4]
+  m14 55: C3 E4 C5 E5 [C4]
+  m14 55.5: A4 C5 [C3 C4 E4]
+  m15 56: G2 D4 G4 B4 D5
+  m15 56.5: C5 [G2 D4 G4 D5]
+  m15 57: D5 [G2 D4 G4 D5]
+  m15 57.5: B4 [G2 D4 G4 D5]
+  m15 58: C3 E4 C5 [G4]
+  m15 59: C5 [C3 E4 G4 C5]
+  m16 62: C3 G3 C4 E4 G4   (last onset heard by the judging point)

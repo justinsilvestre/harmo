@@ -1,0 +1,30 @@
+C004: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 147, time 585 (quarter notes from the start)
+judging point: time 593 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V7
+chord to judge: V7/III in c# (C-sharp minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 585
+--- expert (main)
+m145      578.00   E: V64 [BM]
+m145      579.00   E: I [EM]
+m146      580.00   E: ii6 [F#m]
+m147      584.00   E: V7 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m145 577: G#3 B3 E4 B4 E5 B5
+  m145 578: F#3 A3 D#4 B4 D#5 F#5 B5
+  m145 579: E3 G#3 B3 E4 B4 E5 G#5 B5
+  m146 580: A2 C#3 F#3 A3 B#4 B#5
+  m146 581: C#5 C#6
+  m147 584: B1 B2
+  m147 585: A3 D#4   <== the moment
+  m148 588: E2
+  m148 588.5: E3 G#3 E4 [E2]
+  m148 589: E3 G#3 E4 [E2]
+  m148 589.5: E3 G#3 E4 [E2]
+  m148 590: A2
+  m148 590.5: E3 C#4 E4 [A2]
+  m148 591: E3 C#4 E4 [A2]
+  m148 591.5: E3 C#4 E4 [A2]
+  m149 592: G#2
+  m149 592.5: E3 B3 E4 [G#2]
+  m149 593: E3 B3 E4 [G#2]   (last onset heard by the judging point)

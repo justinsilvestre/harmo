@@ -1,0 +1,71 @@
+C005: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 86, time 170.875 (quarter notes from the start)
+judging point: time 178.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: ii6 | A: IV7
+chord to judge: ii in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 170.875
+--- expert (main)
+m82       163.00   A: V65 [EMm7]
+m83       164.00   A: I [AM]
+m84       166.00   A: V2 [EMm7]
+m84       167.00   A: V43 [EMm7]
+m85       168.00   A: I [AM]
+m86       170.00   A: ii6 [Bm]
+--- expert (B)
+m83       164.00   A: I [AM]
+m84       166.00   A: V43 [EMm7]
+m85       168.00   A: I [AM]
+m86       170.00   A: IV7 [DMM7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m82 163: G#3 B4
+  m82 163.5: E4
+  m83 164: A2 C#5
+  m83 164.167: C#3 [C#5]
+  m83 164.333: D3 [C#5]
+  m83 164.5: E3 E4
+  m83 164.667: F#3 [E4]
+  m83 164.833: G#3 [E4]
+  m83 165: A3 C#5
+  m83 165.5: E4
+  m84 166: D4 B4
+  m84 166.5: E4 [D4]
+  m84 167: B3 G#4
+  m84 167.5: E4
+  m85 168: A2 C#5 E5
+  m85 168.167: C#3 [C#5 E5]
+  m85 168.333: D3 [C#5 E5]
+  m85 168.5: E3 E4
+  m85 168.667: F#3 [E4]
+  m85 168.833: G#3 [E4]
+  m85 169: A3 C#5 E5
+  m85 169.5: E4
+  m86 170: D2 C#5 E5
+  m86 170.167: F#2 [C#5 E5]
+  m86 170.333: G2 [C#5 E5]
+  m86 170.5: A2 F#4
+  m86 170.667: B2 [F#4]
+  m86 170.833: C#3 [F#4]
+  m86 171: D3 B4 D5   <== the moment
+  m86 171.5: F#4
+  m87 172: E2 A4 C#5
+  m87 172.167: A2 [A4 C#5]
+  m87 172.333: B2 [A4 C#5]
+  m87 172.5: C#3 E4
+  m87 172.667: D3 [E4]
+  m87 172.833: D#3 [E4]
+  m87 173: E3 G#4 B4
+  m87 173.5: D4
+  m88 174: A2 C#4 A4
+  m88 174.5: E4
+  m88 175: D#4
+  m88 175.5: E4
+  m89 176: C#3 E5
+  m89 176.167: E3 [E5]
+  m89 176.333: F#3 [E5]
+  m89 176.5: G#3 E4
+  m89 176.667: A3 [E4]
+  m89 176.833: B3 [E4]
+  m89 177: C#4 E5
+  m89 177.5: E4
+  m90 178: B3 D5
+  m90 178.5: E4 [B3]   (last onset heard by the judging point)

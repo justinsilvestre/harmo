@@ -1,0 +1,62 @@
+C008: openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne, measure 26, time 38.75 (quarter notes from the start)
+judging point: time 46.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V7
+chord to judge: V7/iii in F (F major), as a Roman numeral
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne around 38.75
+--- expert (main)
+m21        31.00   a: iio64 [Bd]
+m22        31.50   a: i64 [Am]
+m22        32.50   a: V [EM]
+m23        33.00   a: i [Am]
+m23        34.00   a: V [EM]
+m24        34.50   a: i [Am]
+m24        35.50   a: V [EM]
+m25        36.00   a: i [Am]
+m25        36.50   a: iv64 [Dm]
+m25        37.00   a: i [Am]
+m26        37.50   a: iv64 [Dm]
+m26        38.00   a: i [Am]
+m26        38.50   a: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 30.75: F4 [F3 C5]
+  m21 31: B3 D5 [F3]
+  m21 31.25: F4 [F3 D5]
+  m22 31.5: E2 C4 E5
+  m22 31.75: E4 [E2 E5]
+  m22 32: A4 [E2 E5]
+  m22 32.25: E4 [E2 E5]
+  m22 32.5: B3 G#4 [E2 E5]
+  m22 32.75: E4 [E2 E5]
+  m23 33: A2 C4 A4
+  m23 33.25: E4 [A2 A4]
+  m23 33.5: A4 [A2 A4]
+  m23 33.75: E4 [A2 A4]
+  m23 34: B3 G#4 [A2]
+  m23 34.25: E4 [A2]
+  m24 34.5: A2 C4
+  m24 34.75: E4 [A2]
+  m24 35: E3 A4 [A2]
+  m24 35.25: E4 [A2 E3]
+  m24 35.5: E3 G#4 B4 [A2]
+  m24 35.75: E4 [A2 E3]
+  m25 36: E3 C5 [A2]
+  m25 36.25: A4 [A2 E3]
+  m25 36.5: E3 D5 F5 [A2]
+  m25 36.75: A4 [A2 E3]
+  m25 37: E3 C5 E5 [A2]
+  m25 37.25: A4 [A2 E3]
+  m26 37.5: E3 F4 D5 [A2]
+  m26 37.75: A4 [A2 E3]
+  m26 38: E3 E4 C5 [A2]
+  m26 38.25: A4 [A2 E3]
+  m26 38.5: E3 D4 B4 [A2]
+  m26 38.75: G#4 [A2 E3]   <== the moment
+  m27 39: E3 C4 A4 [A2]
+  m27 39.5: D4 F4 [A2 E3 A4]
+  m27 40: C4 E4 [A2 E3 A4]
+  m28 40.5: E3 B3 D4 E4
+  m28 41: E3 A3 C4 [E4]
+  m28 41.5: D3 E3 G#3 B3 [E4]
+  m29 42: A2 D3 E3 G#3 B3 E4
+  m30 43.5: C3 A3 [A2 E3 E4]   (last onset heard by the judging point)

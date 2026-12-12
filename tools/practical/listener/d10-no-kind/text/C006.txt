@@ -1,0 +1,70 @@
+C006: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 178, time 354.75 (quarter notes from the start)
+judging point: time 362.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7 | C: V7
+chord to judge: V7/V in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 354.75
+--- expert (main)
+m174      347.00   C: vi [Am]
+m175      348.00   C: ii65 [Dmm7]
+m175      349.00   C: V [GM]
+m176      350.00   C: I [CM]
+m177      352.00   C: I64 [CM]
+m178      354.00   C: V7 [GMm7]
+--- expert (B)
+m174      347.00   C: vi [Am]
+m175      348.00   C: ii65 [Dmm7]
+m175      349.00   C: V [GM]
+m176      350.00   C: I [CM]
+m177      352.00   C: I64 [CM]
+m178      354.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m174 346.75: E5 [G#2 G#3]
+  m174 347: A2 A3
+  m174 347.25: E5 [A2 A3]
+  m174 347.5: C6 [A2 A3]
+  m174 347.75: E5 [A2 A3]
+  m175 348: F2 F3
+  m175 348.25: D5 [F2 F3]
+  m175 348.5: C6 [F2 F3]
+  m175 348.75: D5 [F2 F3]
+  m175 349: G2 G3
+  m175 349.25: D5 [G2 G3]
+  m175 349.5: B5 [G2 G3]
+  m175 349.75: D5 [G2 G3]
+  m176 350: C2 C3 E5 G5 C6
+  m177 352: G3 E4 G5
+  m177 352.25: C6 [G3 E4]
+  m177 352.5: E6 [G3 E4]
+  m177 352.75: D6 [G3 E4]
+  m177 353: C6 [G3 E4]
+  m177 353.25: B5 [G3 E4]
+  m177 353.5: A5 [G3 E4]
+  m177 353.75: G5 [G3 E4]
+  m178 354: G3 D4 F5
+  m178 354.25: E5 [G3 D4]
+  m178 354.5: D5 [G3 D4]
+  m178 354.75: C5 [G3 D4]   <== the moment
+  m178 355: B4 [G3 D4]
+  m178 355.25: A4 [G3 D4]
+  m178 355.5: G4 [G3 D4]
+  m178 355.75: F4 [G3 D4]
+  m179 356: G3 C4 E4
+  m179 356.5: E5 [G3 C4]
+  m179 357: F5 [G3 C4]
+  m179 357.5: F#5 [G3 C4]
+  m180 358: G3 B3 G5
+  m180 358.75: E5 [G3 B3]
+  m180 359: D5 [G3 B3]
+  m181 360: G3 E4 G5
+  m181 360.25: C6 [G3 E4]
+  m181 360.5: E6 [G3 E4]
+  m181 360.75: D6 [G3 E4]
+  m181 361: C6 [G3 E4]
+  m181 361.25: B5 [G3 E4]
+  m181 361.5: A5 [G3 E4]
+  m181 361.75: G5 [G3 E4]
+  m182 362: G3 D4 F5
+  m182 362.25: E5 [G3 D4]
+  m182 362.5: D5 [G3 D4]
+  m182 362.75: C5 [G3 D4]   (last onset heard by the judging point)

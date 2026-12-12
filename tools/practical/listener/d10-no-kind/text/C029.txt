@@ -1,0 +1,63 @@
+C029: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01, measure 33, time 131 (quarter notes from the start)
+judging point: time 139 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: ii2
+chord to judge: iiø2 in C (C major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01 around 131
+--- expert (main)
+m32       124.00   C: V7/IV [CMm7]
+m33       128.00   C: ii2 [Dmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m31 123: F4 [G2 D3]
+  m31 123.25: G3 [G2 D3]
+  m31 123.5: B3 [G2 D3]
+  m31 123.75: F4 [G2 D3]
+  m32 124: C2
+  m32 124.25: C3 [C2]
+  m32 124.5: G3 [C2 C3]
+  m32 124.75: Bb3 [C2 C3]
+  m32 125: E4 [C2 C3]
+  m32 125.25: G3 [C2 C3]
+  m32 125.5: Bb3 [C2 C3]
+  m32 125.75: E4 [C2 C3]
+  m32 126: C2
+  m32 126.25: C3 [C2]
+  m32 126.5: G3 [C2 C3]
+  m32 126.75: Bb3 [C2 C3]
+  m32 127: E4 [C2 C3]
+  m32 127.25: G3 [C2 C3]
+  m32 127.5: Bb3 [C2 C3]
+  m32 127.75: E4 [C2 C3]
+  m33 128: C2
+  m33 128.25: C3 [C2]
+  m33 128.5: F3 [C2 C3]
+  m33 128.75: A3 [C2 C3]
+  m33 129: C4 [C2 C3]
+  m33 129.25: F4 [C2 C3]
+  m33 129.5: C4 [C2 C3]
+  m33 129.75: A3 [C2 C3]
+  m33 130: C4 [C2 C3]
+  m33 130.25: A3 [C2 C3]
+  m33 130.5: F3 [C2 C3]
+  m33 130.75: A3 [C2 C3]
+  m33 131: F3 [C2 C3]   <== the moment
+  m33 131.25: D3 [C2 C3]
+  m33 131.5: F3 [C2 C3]
+  m33 131.75: D3 [C2 C3]
+  m34 132: C2
+  m34 132.25: B2 [C2]
+  m34 132.5: G4 [C2 B2]
+  m34 132.75: B4 [C2 B2]
+  m34 133: D5 [C2 B2]
+  m34 133.25: F5 [C2 B2]
+  m34 133.5: D5 [C2 B2]
+  m34 133.75: B4 [C2 B2]
+  m34 134: D5 [C2 B2]
+  m34 134.25: B4 [C2 B2]
+  m34 134.5: G4 [C2 B2]
+  m34 134.75: B4 [C2 B2]
+  m34 135: D4 [C2 B2]
+  m34 135.25: F4 [C2 B2]
+  m34 135.5: E4 [C2 B2]
+  m34 135.75: D4 [C2 B2]
+  m35 136: C2 C3 E4 G4 C5   (last onset heard by the judging point)
