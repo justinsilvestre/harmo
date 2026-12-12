@@ -116,11 +116,16 @@ impl MergedHearings {
 
     /// Records the pasts merged into each hypothesis just stored because they left the same listener state
     /// (see `search::listener`), beside any merged where its segment opened. Unlike those, they are recorded for
-    /// hypotheses that extend a segment as well.
+    /// hypotheses that extend a segment as well. A history recorded twice is kept once, at its best standing.
     pub fn record_pasts(&mut self, stored: &[KeyHypothesisId], pasts: Vec<Vec<Merged>>) {
         for (id, pasts) in stored.iter().zip(pasts).filter(|(_, pasts)| !pasts.is_empty()) {
             let record = self.by_opening.entry(id.0).or_default();
-            record.extend(pasts);
+            for past in pasts {
+                match record.iter_mut().find(|kept| kept.hypothesis == past.hypothesis) {
+                    Some(kept) => kept.deficit = kept.deficit.min(past.deficit),
+                    None => record.push(past),
+                }
+            }
             record.sort_by(|a, b| a.deficit.total_cmp(&b.deficit));
         }
     }

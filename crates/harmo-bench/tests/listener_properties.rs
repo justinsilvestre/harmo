@@ -22,7 +22,8 @@ use harmo::engine::rule::Hook;
 use harmo::engine::ruleset::{RuleSet, Weights};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, local_tonics_held_one_way, local_tonics_without_event,
-    opening_keys_missing, pasts_not_kept, readings_without_event, states_differ, states_held_twice,
+    opening_keys_missing, pasts_not_kept, pasts_shared, readings_without_event, states_differ,
+    states_held_twice,
 };
 use harmo::engine::search::{Analysis, analyze};
 use harmo::score::slicing::{Slice, slice_score};
@@ -51,9 +52,14 @@ fn no_two_hypotheses_held_leave_the_same_state() {
 }
 
 #[test]
-#[ignore = "fails (property 2, pasts): a hypothesis merged into another of its state takes with it the histories merged into it where its segment opened; `listener::merge::by_state` keeps only its parent as a past"]
 fn every_history_merged_is_kept_as_a_past_with_its_deficit() {
     assert_holds("pasts kept", |analysis, _| pasts_not_kept(&analysis.holding, &analysis.layers));
+}
+
+#[test]
+#[ignore = "fails (property 2, a shared past): on chorale 001 (1,008 cases, first at slice 13) a hypothesis that begins its chord again is merged into one that extends the same chord after the same hypothesis; a past is recorded by the hypothesis it grew from at the slice before (`merged::Merged`), which both share, so where the chord began again is lost"]
+fn a_merged_hypothesis_never_shares_its_past_with_the_one_held() {
+    assert_holds("no past shared", |analysis, _| pasts_shared(&analysis.holding));
 }
 
 #[test]

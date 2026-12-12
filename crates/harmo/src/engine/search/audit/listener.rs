@@ -3,8 +3,9 @@
 //! held and which were merged into one held for the same state. Tests read it with the stored layers to check
 //! the design's properties (see `properties`).
 
-use crate::engine::merged::{Merged, merge_key};
+use crate::engine::merged::Merged;
 use crate::engine::model::KeyHypothesisId;
+use crate::engine::search::listener::merge::opening_merged;
 use crate::engine::search::listener::opening::{RuledOut, Stated};
 use crate::engine::search::listener::state::ListenerState;
 use crate::engine::search::pending::Pending;
@@ -74,12 +75,7 @@ fn stated_record(
     (state, play_before): (ListenerState, KeyPlay),
 ) -> StatedRecord {
     let opens = hypothesis.parent == hypothesis.previous;
-    let chord = pending.chord.get(hypothesis.reads).unit.chord;
-    let key = merge_key(hypothesis.parent, false, &hypothesis.unit, &chord);
-    let opening_merged = match opens {
-        true => pending.merged.get(&key).cloned().unwrap_or_default(),
-        false => Vec::new(),
-    };
+    let opening_merged = opening_merged(pending, hypothesis).to_vec();
     let (score, parent) = (pending.score(hypothesis), hypothesis.parent);
     StatedRecord { state, play_before, score, parent, opens, opening_merged }
 }

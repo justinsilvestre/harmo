@@ -6,7 +6,8 @@ use harmo::engine::rule::Hook;
 use harmo::engine::ruleset::{RuleSet, Weights};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, local_tonics_held_one_way, local_tonics_without_event,
-    opening_keys_missing, pasts_not_kept, readings_without_event, states_differ, states_held_twice,
+    opening_keys_missing, pasts_not_kept, pasts_shared, readings_without_event, states_differ,
+    states_held_twice,
 };
 use harmo::engine::search::{Analysis, Config, analyze};
 use harmo::engine::test_layers::{i_v_i, slice_of};
@@ -82,10 +83,15 @@ fn no_two_hypotheses_held_leave_the_same_state() {
 }
 
 #[test]
-#[ignore = "fails (property 2, pasts): a hypothesis merged into another of its state takes with it the histories merged into it where its segment opened; `listener::merge::by_state` keeps only its parent as a past"]
 fn every_history_merged_is_kept_as_a_past_with_its_deficit() {
     let found = found(|analysis, _| pasts_not_kept(&analysis.holding, &analysis.layers));
     assert!(found.is_empty(), "pasts lost:\n{}", found.join("\n"));
+}
+
+#[test]
+fn a_merged_hypothesis_never_shares_its_past_with_the_one_held() {
+    let found = found(|analysis, _| pasts_shared(&analysis.holding));
+    assert!(found.is_empty(), "pasts shared:\n{}", found.join("\n"));
 }
 
 #[test]
