@@ -65,6 +65,7 @@ pub fn run(args: &Args) -> Result<(), String> {
         let named: Vec<String> =
             headline_sets(&args.values("set"), &sets).into_iter().map(|(set, _)| set).collect();
         harmo_bench::search_census::print_census(&results, &named);
+        harmo::engine::search::state_census::print();
     } else {
         println!("\n{DETAIL}");
     }

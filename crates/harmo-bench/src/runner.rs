@@ -237,6 +237,9 @@ pub struct Timing {
     pub chord_hypotheses: usize,
     /// What the search held after each slice.
     pub census: SearchCensus,
+    /// How many slices the safety stop cut what the search held at, and the most it would have held.
+    pub safety_stops: usize,
+    pub safety_most_held: usize,
 }
 
 /// Loads pieces in parallel, returning the loaded pieces and (piece id, error) pairs for failures.
@@ -325,7 +328,14 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         hypotheses: analysis.layers.key.hypotheses.len(),
         chord_hypotheses: analysis.layers.chord.hypotheses.len(),
         census: take_census(&analysis.layers),
+        safety_stops: analysis.safety_stops.len(),
+        safety_most_held: analysis.safety_stops.iter().map(|s| s.held).max().unwrap_or(0),
     };
+    if !analysis.safety_stops.is_empty() {
+        let stops: Vec<String> =
+            analysis.safety_stops.iter().map(|s| format!("{} ({} held)", s.slice, s.held)).collect();
+        eprintln!("safety stop: {} at slices {}", piece.id, stops.join(", "));
+    }
     let offers = AgreementOffers { layers: &layers, settled: &settled_verdicts };
     let agreement = (piece.analyses.len() >= 2).then(|| agreement(piece, &offers, config.judging()));
     let offer_delays = config.measure_offer_delays.then(|| offer_delays(&analysis, piece, config));

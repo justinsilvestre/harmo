@@ -39,6 +39,26 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.candidate_limit = v as usize,
     },
     Setting {
+        name: "hold_by_evidence",
+        get: |c| switch(c.engine.hold_by_evidence),
+        set: |c, v| {
+            c.engine.hold_by_evidence = v != 0.0;
+            if v != 0.0 {
+                c.engine.detail = crate::engine::search::DetailConfig::OFF;
+            }
+        },
+    },
+    Setting {
+        name: "contradiction_test",
+        get: |c| f64::from(c.engine.contradiction_test),
+        set: |c, v| c.engine.contradiction_test = v as u8,
+    },
+    Setting {
+        name: "safety_stop",
+        get: |c| c.engine.safety_stop as f64,
+        set: |c, v| c.engine.safety_stop = v as usize,
+    },
+    Setting {
         name: "history_window",
         get: |c| c.engine.history_window,
         set: |c, v| c.engine.history_window = v,

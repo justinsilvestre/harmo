@@ -1,5 +1,6 @@
 //! Which hypotheses a new reading opens after, and at which level of detail the new segment is held.
 
+pub mod by_state;
 pub mod hearing;
 pub mod seventh;
 
