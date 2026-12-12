@@ -1,0 +1,41 @@
+use super::{Spec, chord, hear_through, slices};
+use harmo::engine::chord::listening::ChordListening;
+use harmo::rules::chord::condition::Ruled;
+use harmo::theory::chord::Quality;
+
+const C_MAJOR: [Spec; 4] = [("C", 48, 1, true), ("E", 64, 2, true), ("G", 67, 3, true), ("C", 72, 4, true)];
+
+/// D minor over a bass that steps up from C, its upper notes stepping up from C major.
+const D_MINOR: [Spec; 4] = [("D", 50, 1, true), ("F", 65, 2, true), ("A", 69, 3, true), ("D", 74, 4, true)];
+
+/// E major, each line stepping up from D minor.
+const E_MAJOR: [Spec; 4] = [("E", 52, 1, true), ("G#", 68, 2, true), ("B", 71, 3, true), ("E", 76, 4, true)];
+
+/// Hears C major, then the second slice, then the third, up to and including slice `last`.
+fn heard(second: &[Spec], third: &[Spec], last: usize) -> Result<ChordListening, Ruled> {
+    let slices = slices(&[(0.0, &C_MAJOR), (1.0, second), (2.0, third)]);
+    hear_through(&slices, chord("C", Quality::Major), 0, last)
+}
+
+#[test]
+fn another_chord_over_a_bass_that_leaps_rules_the_chord_out() {
+    let a_minor = [("A", 45, 1, true), ("E", 64, 2, false), ("A", 69, 3, true), ("C", 72, 4, false)];
+    let after = [("G", 43, 1, true), ("E", 64, 2, false), ("G", 67, 3, true), ("C", 72, 4, false)];
+    assert_eq!(heard(&a_minor, &after, 1), Err(Ruled::ChangeByLeap));
+}
+
+#[test]
+fn another_chord_over_a_bass_that_steps_puts_a_change_in_play() {
+    assert!(heard(&D_MINOR, &E_MAJOR, 1).unwrap().change.is_some());
+}
+
+#[test]
+fn the_return_of_the_chord_settles_the_change() {
+    let c_over_e = [("E", 52, 1, true), ("G", 67, 2, true), ("C", 72, 3, true), ("E", 76, 4, true)];
+    assert_eq!(heard(&D_MINOR, &c_over_e, 2).unwrap().change, None);
+}
+
+#[test]
+fn a_bass_moving_on_under_another_chord_rules_the_chord_out() {
+    assert_eq!(heard(&D_MINOR, &E_MAJOR, 2), Err(Ruled::ChangeNotReturned));
+}

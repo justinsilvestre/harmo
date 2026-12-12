@@ -32,6 +32,7 @@ fn segment(start: u32, bars: f64, root: &str) -> KeySegment {
         members_heard: 0,
         bass: Bass { note: Some((36, root)), ..Bass::default() },
         held_bass: None,
+        listening: Default::default(),
     };
     KeySegment { heard, function: Function::diatonic(Key::new(tpc_from_name("C").unwrap(), Mode::Major)) }
 }

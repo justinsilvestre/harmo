@@ -113,7 +113,12 @@ pub struct NoteLine {
 impl NoteLine {
     /// Returns the line of note `note` of slice `index`, looking no further than `LOOK_AHEAD` past the slice's start.
     pub fn of(slices: &[Slice], index: usize, note: &SliceNote) -> NoteLine {
-        let until = slices[index].start + LOOK_AHEAD;
+        NoteLine::heard_until(slices, index, note, slices[index].start + LOOK_AHEAD)
+    }
+
+    /// Returns the line of note `note` of slice `index`, as heard by a later moment: following it no further
+    /// than `until`.
+    pub fn heard_until(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> NoteLine {
         let previous = adjacent_note(slices, previous_in_line(slices, index, note));
         let before_previous =
             previous.and_then(|(at, p)| adjacent_note(slices, previous_in_line(slices, at, &p)));
@@ -210,7 +215,7 @@ impl NoteLine {
 }
 
 /// Returns the motion from one note to the next: an augmented second counts as a step, as its spelling says.
-fn motion(from: &SliceNote, to: &SliceNote) -> Motion {
+pub fn motion(from: &SliceNote, to: &SliceNote) -> Motion {
     let semitones = to.midi - from.midi;
     let direction = semitones.signum() as i8;
     let letters = (letter_index(to.tpc) - letter_index(from.tpc)).rem_euclid(7);

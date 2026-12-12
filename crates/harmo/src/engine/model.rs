@@ -2,6 +2,7 @@
 //! and the key layer's segments and hypotheses.
 
 use super::bass::Bass;
+use super::chord::listening::ChordListening;
 use super::hypothesis::{Hypothesis, HypothesisId};
 use crate::pitch::Tpc;
 use crate::theory::chord::Chord;
@@ -78,6 +79,8 @@ pub struct ChordSegment {
     /// The lowest note that sounded on from the previous segment of the hypothesis while the chord
     /// above it changed, if any.
     pub held_bass: Option<HeldBass>,
+    /// What the listener state's chord conditions keep of the segment; left empty by the other searches.
+    pub listening: ChordListening,
 }
 
 /// A lowest note held or struck again across a change of chord above it.

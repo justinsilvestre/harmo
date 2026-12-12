@@ -15,6 +15,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     let seed = args.number("seed")?.unwrap_or(1.0) as u64;
     let places = match args.value("test") {
         Some("figure") => &tallies.figure_places,
+        Some("listener") => &tallies.listener.places,
         _ => &tallies.places,
     };
     for place in sample::draw(places, count as usize, seed) {

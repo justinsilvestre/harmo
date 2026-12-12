@@ -134,20 +134,8 @@ fn is_passing(slices: &[Slice], at: usize, note: &SliceNote, context: &ChordSlic
 }
 
 /// The fewest pitch classes of a chord that must sound for the notes to support it, where the texture states
-/// a chord at all (`is_unsupported`). Read from `HARMO_SUPPORT_MEMBERS` while on trial; 0 turns the test off.
-pub fn support_members() -> usize {
-    static MEMBERS: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-    *MEMBERS
-        .get_or_init(|| std::env::var("HARMO_SUPPORT_MEMBERS").ok().and_then(|v| v.parse().ok()).unwrap_or(2))
-}
-
-/// Whether support asks for the root or the third among the members sounding (on unless
-/// `HARMO_SUPPORT_ANCHOR=0`, while on trial): without its root the chord "might be heard" as another
-/// (Kostka, Payne and Almén 2023, p. 121), and without root and third its upper members state another triad.
-fn anchored() -> bool {
-    static ANCHORED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ANCHORED.get_or_init(|| !std::env::var("HARMO_SUPPORT_ANCHOR").is_ok_and(|v| v == "0"))
-}
+/// a chord at all (`is_unsupported`).
+pub const SUPPORT_MEMBERS: usize = 2;
 
 /// How soon, in quarter notes, the notes must support a chord after a slice that does not: a passing or
 /// neighbor chord may be left inside the chord around it (Burstein and Straus 2016, pp. 330–331), and the
@@ -156,7 +144,9 @@ const BRIEF: f64 = 1.0;
 
 /// Returns whether the notes leave the context's chord without support at its slice: once the notes outside
 /// it are set aside, what remains holds fewer than `members` of its pitch classes, or fewer than are set aside,
-/// at the slice and at every slice where a note is struck within a quarter note after it.
+/// at the slice and at every slice where a note is struck within a quarter note after it, or neither its root
+/// nor its third: without its root the chord "might be heard" as another (Kostka, Payne and Almén 2023,
+/// p. 121), and without root and third its upper members state another triad.
 /// Embellishing tones "may be ignored" in identifying the harmony (Burstein and Straus 2016, p. 128).
 /// Where an accented dissonance delays the harmony, "the complete harmony might appear only when the
 /// embellishment resolves" (p. 285), and a brief passing or neighbor chord may be heard inside the chord around it.
@@ -170,7 +160,7 @@ pub fn is_unsupported(context: &ChordSliceContext, members: usize) -> bool {
         let outside = (classes & !held).count_ones();
         let is_majority = held.count_ones() >= outside;
         let lower = context.chord.members().take(2).fold(0u16, |bits, tpc| bits | 1 << pitch_class(tpc));
-        let has_lower = !anchored() || held & lower != 0;
+        let has_lower = held & lower != 0;
         classes.count_ones() < 3 || (held.count_ones() as usize >= members && is_majority && has_lower)
     };
     if members == 0 || supports(&slices[index]) {
@@ -189,11 +179,8 @@ pub fn is_unsupported(context: &ChordSliceContext, members: usize) -> bool {
 /// without losing the flavor of the seventh chord" (p. 224), and an incomplete triad without its root "might be
 /// heard not as an inverted triad but as a root-position triad" (p. 121). Where no slice since the segment
 /// began sounds three pitch classes, the notes state no chord and leave several open (pp. 153, 213), so they
-/// leave every chord stated. While on trial, `HARMO_STATED` names the parts of the test that apply: `r` the
-/// root, `s` the seventh, `a` an altered member, `e` the root and seventh as spelled (all by default).
+/// leave every chord stated. The root and seventh must have sounded as spelled.
 pub fn is_unstated(context: &ChordSliceContext, segment_start: usize) -> bool {
-    static PARTS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    let parts = PARTS.get_or_init(|| std::env::var("HARMO_STATED").unwrap_or_else(|_| "rsae".to_string()));
     let slices = context.slices;
     let until = slices[context.index].start + LOOK_AHEAD;
     let heard = slices.iter().enumerate().skip(segment_start).take_while(|(_, slice)| slice.start <= until);
@@ -212,12 +199,12 @@ pub fn is_unstated(context: &ChordSliceContext, segment_start: usize) -> bool {
         letters.iter().any(|&heard| letter_index(heard) == letter_index(tpc) && !is_sounded_same(heard, tpc))
     };
     let missing = context.chord.members().enumerate().any(|(member, tpc)| {
-        let is_required = (member == 0 && parts.contains('r')) || (member == 3 && parts.contains('s'));
-        let is_absent = match parts.contains('e') && is_required {
+        let is_required = member == 0 || member == 3;
+        let is_absent = match is_required {
             true => !spelled.contains(&tpc),
             false => !is_sounded(tpc),
         };
-        is_absent && (is_required || (parts.contains('a') && is_altered(tpc)))
+        is_absent && (is_required || is_altered(tpc))
     });
     missing && !is_thin
 }

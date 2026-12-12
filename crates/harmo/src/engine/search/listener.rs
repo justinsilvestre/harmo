@@ -5,8 +5,10 @@
 //! notes heard, until a sign settles one.
 
 pub mod census;
+pub mod chord;
 pub mod merge;
 pub mod opening;
+pub mod reading;
 pub mod state;
 
 use crate::engine::merged::Merged;
@@ -28,6 +30,6 @@ pub fn hold(
     let stated: Vec<_> = kept.into_iter().map(|h| (h, memories.state(pending, &h))).collect();
     let (stated, ruled) = opening::rule_out(stated, moment.slice(), settled);
     let held = merge::by_state(pending, stated);
-    census::report(moment, &held, (proposed, ruled));
+    census::report(pending, moment, &held, (proposed, ruled));
     held.into_iter().map(|h| (h.hypothesis, h.pasts)).unzip()
 }

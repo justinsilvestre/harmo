@@ -2,10 +2,13 @@
 //! hypotheses that leave the same state are one, whatever their pasts.
 //!
 //! The state holds what the design's conditions test: the chord with the members heard and its bass, with a
-//! bass held under it; how the chord functions, so that a span heard as a modulation and as a tonicization stay
-//! two hypotheses; the keys in play (`memory::key::play`), which name the key a return goes back to while
-//! another is in play; and the expectations the chord leaves open. It leaves out where the chord began, how long an area has lasted and the chord before.
+//! bass held under it, the notes outside the chord whose kind is not yet shown, and a change of chord in play;
+//! how the chord functions, so that a span heard as a modulation and as a tonicization stay two hypotheses;
+//! the keys in play (`memory::key::play`), which name the key a return goes back to while another is in play;
+//! and the expectations the chord leaves open.
+//! It leaves out where the chord began, how long an area has lasted and the chord before.
 
+use crate::engine::chord::listening::ChordListening;
 use crate::engine::layers::Layers;
 use crate::engine::model::{Function, HeldBass, KeyHypothesisId, KeySegment};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
@@ -25,6 +28,8 @@ pub struct ListenerState {
     pub members_heard: u8,
     pub bass: Tpc,
     pub held_bass: Option<HeldBass>,
+    /// The notes outside the chord whose kind is not yet shown, and a change of chord in play.
+    pub listening: ChordListening,
     pub function: Function,
     pub play: KeyPlay,
     pub expectations: Expectations,
@@ -55,6 +60,7 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         members_heard: heard.members_heard,
         bass: heard.bass_tpc(),
         held_bass: heard.held_bass,
+        listening: heard.listening,
         function: segment.function,
         play,
         expectations,

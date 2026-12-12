@@ -2,19 +2,19 @@
 //! hypotheses, readings, chords, and how many states each part of the state keeps apart.
 //!
 //! Readings count as one the hypotheses that differ only in what the notes have not yet told apart or in the
-//! answers of an open question: chords with the same members heard, as pitch classes, over the same bass; the
-//! keys of the opening reading; a local tonic heard as modulated to or tonicized.
+//! answers of an open question (`reading`).
 
 use super::merge::Held;
 use super::opening::RuledOut;
+use super::reading::reading_of;
 use super::state::ListenerState;
 use crate::engine::moment::Moment;
-use crate::pitch::pitch_class;
+use crate::engine::search::pending::Pending;
 use std::collections::HashSet;
 use std::hash::Hash;
 
 /// Prints the count for the slice, given how many hypotheses came to be held and what the opening ruled out.
-pub fn report(moment: &Moment, held: &[Held], (proposed, ruled): (usize, RuledOut)) {
+pub fn report(pending: &Pending, moment: &Moment, held: &[Held], (proposed, ruled): (usize, RuledOut)) {
     if std::env::var_os("HARMO_LISTENER_TRACE").is_none() {
         return;
     }
@@ -22,18 +22,38 @@ pub fn report(moment: &Moment, held: &[Held], (proposed, ruled): (usize, RuledOu
     let distinct =
         |part: &dyn Fn(&ListenerState) -> u64| states.iter().map(|s| part(s)).collect::<HashSet<_>>().len();
     let chord_hypotheses = held.iter().map(|h| h.hypothesis.reads).collect::<HashSet<_>>().len();
+    let readings = held
+        .iter()
+        .filter_map(|h| reading_of(&h.state, &pending.segment(&h.hypothesis).heard))
+        .collect::<HashSet<_>>()
+        .len();
+    let chord_states = distinct(&|s| hash(&(s.chord, s.members_heard, s.bass, s.held_bass, s.listening)));
+    let unresolved = states.iter().filter(|s| s.listening.unresolved().next().is_some()).count();
+    let changes = states.iter().filter(|s| s.listening.change.is_some()).count();
     let pasts: usize = held.iter().map(|h| h.pasts.len()).sum();
+    let set_hash = |part: &dyn Fn(&ListenerState) -> u64| {
+        states.iter().map(|s| part(s)).collect::<HashSet<_>>().into_iter().fold(0u64, u64::wrapping_add)
+    };
+    let states_hash = set_hash(&|s| hash(s));
+    let chord_states_hash =
+        set_hash(&|s| hash(&(s.chord, s.members_heard, s.bass, s.held_bass, s.listening)));
     eprintln!(
-        "listener slice={} proposed={} held={} pasts={} readings={} chords={} chord_hypotheses={} \
+        "listener slice={} proposed={} held={} pasts={} readings={} chords={} chord_states={} unresolved={} \
+         changes={} chord_hypotheses={} states_hash={:x} chord_states_hash={:x} \
          by_scale={} by_sign={} undone={} distinct: bass={} function={} keys={} expect={} \
          without: chord={} bass={} function={} keys={} expect={}",
         moment.index,
         proposed,
         held.len(),
         pasts,
-        distinct(&|s| hash(&reading(s))),
+        readings,
         distinct(&|s| hash(&(s.chord, s.members_heard))),
+        chord_states,
+        unresolved,
+        changes,
         chord_hypotheses,
+        states_hash,
+        chord_states_hash,
         ruled.by_scale,
         ruled.by_sign,
         u8::from(ruled.undone),
@@ -50,23 +70,9 @@ pub fn report(moment: &Moment, held: &[Held], (proposed, ruled): (usize, RuledOu
     if std::env::var("HARMO_LISTENER_TRACE").is_ok_and(|v| v == "2") {
         print_keys(&states);
     }
-}
-
-/// Returns what makes a state's reading one: the pitch classes heard of its chord and its bass, and the keys in
-/// play, all opening keys alike.
-fn reading(state: &ListenerState) -> (Vec<u8>, u8, Option<impl Hash>) {
-    let mut heard: Vec<u8> = state
-        .chord
-        .members()
-        .enumerate()
-        .filter(|(i, _)| state.members_heard & (1 << i) != 0)
-        .map(|(_, member)| pitch_class(member))
-        .collect();
-    heard.sort_unstable();
-    heard.dedup();
-    let play = state.play;
-    let keys = (!play.opening).then_some((play.established, play.in_play));
-    (heard, pitch_class(state.bass), keys)
+    if std::env::var("HARMO_LISTENER_TRACE").is_ok_and(|v| v == "3") {
+        print_chords(&states);
+    }
 }
 
 fn hash(value: &impl Hash) -> u64 {
@@ -90,4 +96,19 @@ fn print_keys(states: &[&ListenerState]) {
     counts.sort_by_key(|count| std::cmp::Reverse(count.1));
     let text: Vec<String> = counts.iter().take(25).map(|(name, n)| format!("{name}:{n}")).collect();
     eprintln!("  keys in play: {}", text.join(" "));
+}
+
+/// Prints how many states hold each chord, with its change in play and notes not yet resolved, most first.
+fn print_chords(states: &[&ListenerState]) {
+    let mut counts: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    for state in states {
+        let change = state.listening.change.map_or(String::new(), |c| format!("~{}", c.bass));
+        let open = state.listening.unresolved().count();
+        let name = format!("{:?}{:?}{}+{}", state.chord.quality, state.chord.root, change, open);
+        *counts.entry(name).or_default() += 1;
+    }
+    let mut counts: Vec<_> = counts.into_iter().collect();
+    counts.sort_by_key(|count| std::cmp::Reverse(count.1));
+    let text: Vec<String> = counts.iter().take(25).map(|(name, n)| format!("{name}:{n}")).collect();
+    eprintln!("  chords: {}", text.join(" "));
 }

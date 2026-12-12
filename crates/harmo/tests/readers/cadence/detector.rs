@@ -35,6 +35,7 @@ fn segment(start: u32, root: &str, quality: Quality, bass: &str) -> KeySegment {
         members_heard: 0,
         bass,
         held_bass: None,
+        listening: Default::default(),
     };
     KeySegment { heard, function: Function::diatonic(c_major()) }
 }

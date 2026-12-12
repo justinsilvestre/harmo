@@ -6,12 +6,13 @@ use crate::engine::model::{ChordSegment, HeldBass};
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
+use crate::engine::search::listener::chord::ChordsHeard;
 use crate::engine::search::onward::{Readers, area_length};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::rules::chord::contradiction::points_to_new_chord;
 use crate::rules::chord::contradiction::{
-    contradiction as figure_contradiction, is_unstated, is_unsupported, leaves_unanswered_anticipation,
-    states_no_chord, support_members,
+    SUPPORT_MEMBERS, contradiction as figure_contradiction, is_unstated, is_unsupported,
+    leaves_unanswered_anticipation, states_no_chord,
 };
 use crate::rules::chord::fit::contradiction;
 use crate::rules::chord::nonchord_tone::{NoteLine, nonchord_kind};
@@ -73,10 +74,13 @@ pub struct RuledOut {
 /// Keeps every pending hypothesis whose chord the slice's notes do not contradict. Where more remain than the
 /// safety stop allows, keeps the best-scoring up to it and returns the stop.
 /// Also returns how many each test ruled out.
+/// With the listener state's chord conditions heard (`heard`), they take the place of the contradiction test
+/// and of chord entry.
 pub fn hold_by_evidence(
     pending: &Pending,
     moment: &Moment,
     (config, rules): (&Config, &RuleSet),
+    heard: Option<&ChordsHeard>,
 ) -> (Vec<PendingKeyHypothesis>, Option<SafetyStop>, RuledOut) {
     let test = ContradictionTest::from_setting(config.contradiction_test);
     let mut judged: HashMap<(Chord, Option<HeldBass>, u32), bool> = HashMap::new();
@@ -98,8 +102,18 @@ pub fn hold_by_evidence(
     };
     let mut ruled = RuledOut::default();
     let mut kept: Vec<(f32, PendingKeyHypothesis)> = Vec::new();
+    let mut is_ruled = |h: &PendingKeyHypothesis| match heard {
+        Some(heard) => heard.ruled[h.reads.0 as usize].is_some(),
+        None => test != ContradictionTest::None && is_contradicted(&pending.chord.get(h.reads).unit),
+    };
+    let mut enters = |h: &PendingKeyHypothesis| match heard {
+        Some(heard) => {
+            pending.chord.get(h.reads).unit.start as usize != moment.index || heard.enters(moment, h)
+        }
+        None => enters(h),
+    };
     for h in &pending.key.hypotheses {
-        if test != ContradictionTest::None && is_contradicted(&pending.chord.get(h.reads).unit) {
+        if is_ruled(h) {
             ruled.contradicted += 1;
         } else if config.chord_entry && !enters(h) {
             ruled.no_chord_entry += 1;
@@ -178,7 +192,7 @@ fn contradicts(
         return false;
     }
     if test == ContradictionTest::ByFigure
-        && (is_unsupported(&context, support_members()) || is_unstated(&context, segment.start as usize))
+        && (is_unsupported(&context, SUPPORT_MEMBERS) || is_unstated(&context, segment.start as usize))
     {
         return true;
     }

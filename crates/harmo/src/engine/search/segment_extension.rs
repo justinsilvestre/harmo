@@ -18,6 +18,7 @@ pub fn open_segment(chord: Chord, moment: &Moment, rules: &RuleSet) -> ChordSegm
         members_heard: 0,
         bass: Bass::default(),
         held_bass: None,
+        listening: Default::default(),
     };
     extend_segment(empty, moment.slice(), rules)
 }

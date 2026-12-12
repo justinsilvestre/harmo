@@ -9,7 +9,15 @@ use harmo_bench::search_census::repeats::{Repeats, count_repeats};
 
 fn segment(start: u32) -> ChordSegment {
     let chord = Chord::new(tpc_from_name("C").unwrap(), Quality::Major);
-    ChordSegment { chord, start, duration: 1.0, members_heard: 0b111, bass: Bass::default(), held_bass: None }
+    ChordSegment {
+        chord,
+        start,
+        duration: 1.0,
+        members_heard: 0b111,
+        bass: Bass::default(),
+        held_bass: None,
+        listening: Default::default(),
+    }
 }
 
 fn in_key(tonic: &str) -> Function {

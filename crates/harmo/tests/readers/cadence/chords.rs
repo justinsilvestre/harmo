@@ -23,7 +23,15 @@ fn c_major() -> Key {
 fn tonic() -> KeySegment {
     let bass = Bass { note: Some((36, tpc("C"))), ..Bass::default() };
     let chord = Chord::new(tpc("C"), Quality::Major);
-    let heard = ChordSegment { chord, start: 0, duration: 2.0, members_heard: 0, bass, held_bass: None };
+    let heard = ChordSegment {
+        chord,
+        start: 0,
+        duration: 2.0,
+        members_heard: 0,
+        bass,
+        held_bass: None,
+        listening: Default::default(),
+    };
     KeySegment { heard, function: Function::diatonic(c_major()) }
 }
 

@@ -300,7 +300,9 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let moment = Moment { slices, index, layers: &layers };
             let clouds = config.cloud_keys || config.cloud_chords || config.cloud_changes;
             let unstopped = Config { safety_stop: 0, ..config.clone() };
-            let (mut kept, _, ruled) = evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules));
+            let heard = config.listener_state.then(|| listener::chord::hear_all(&mut pending, &moment));
+            let (mut kept, _, ruled) =
+                evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules), heard.as_ref());
             if config.listener_state {
                 (kept, pasts) = listener::hold(&pending, &moment, kept, &mut settled_keys);
             }

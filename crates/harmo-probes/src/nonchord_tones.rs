@@ -9,8 +9,8 @@
 use harmo::engine::chord::hooks::ChordSliceContext;
 use harmo::rules::chord::contradiction::points_to_new_chord;
 use harmo::rules::chord::contradiction::{
-    contradiction as figure_contradiction, is_unstated, is_unsupported, leaves_unanswered_anticipation,
-    states_no_chord, support_members,
+    SUPPORT_MEMBERS, contradiction as figure_contradiction, is_unstated, is_unsupported,
+    leaves_unanswered_anticipation, states_no_chord,
 };
 use harmo::rules::chord::fit::contradiction;
 use harmo::rules::chord::nonchord_tone::{Motion, NoteLine, pedal_onset};
@@ -51,6 +51,8 @@ pub struct Tallies {
     pub not_entering: BTreeMap<String, u64>,
     /// The places where the test by figure contradicts the main expert's chord, one per note and label.
     pub figure_places: Vec<Place>,
+    /// The listener state's chord conditions on the main expert's chords (`listener`).
+    pub listener: listener::ListenerTallies,
 }
 
 /// A note that contradicts the main expert's chord by the test by kind.
@@ -78,6 +80,7 @@ pub fn probe(pieces: &[BenchPiece]) -> Tallies {
         sum.figure_places.extend(part.figure_places);
         merge(&mut sum.kinds, part.kinds);
         sum.places.extend(part.places);
+        sum.listener.add(part.listener);
     }
     sum
 }
@@ -158,7 +161,7 @@ fn judged(
         judged_notes.iter().find_map(|(_, note)| contradiction(&context, note).map(|r| (r, note.melody)));
     let whole = if states_no_chord(&piece.slices, slice) {
         None
-    } else if is_unsupported(&context, support_members()) {
+    } else if is_unsupported(&context, SUPPORT_MEMBERS) {
         Some("unsupported")
     } else if is_unstated(&context, opening) {
         Some("unstated")
@@ -282,6 +285,7 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
     let mut seen = HashSet::new();
     let mut figure_seen = HashSet::new();
     let mut entry: Option<&'static str> = None;
+    tallies.listener = listener::walk(piece_index, piece, &analyses[0], &at);
     for frame in 0..count {
         let Some(label) = analyses[0].labels[frame] else { continue };
         tallies.frames += 1;
@@ -430,10 +434,21 @@ pub fn print(tallies: &Tallies) {
     for (why, n) in &tallies.not_entering {
         println!("    {why}: {:.2}%", share(*n));
     }
+    let ruled: u64 = tallies.listener.ruled.values().sum();
+    println!("listener's chord conditions: main expert's chord ruled out {:.2}%", share(ruled));
+    for (why, n) in &tallies.listener.ruled {
+        println!("    {why}: {:.2}%", share(*n));
+    }
+    let refused: u64 = tallies.listener.refused.values().sum();
+    println!("  may not enter where its label begins: {:.2}%", share(refused));
+    for (why, n) in &tallies.listener.refused {
+        println!("    {why}: {:.2}%", share(*n));
+    }
     println!("notes outside the main expert's chord explained, per frame, by kind:");
     for (kind, n) in &tallies.kinds {
         println!("  {kind}: {:.2}%", share(*n));
     }
 }
 
+pub mod listener;
 pub mod sample;
