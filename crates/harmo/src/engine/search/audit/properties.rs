@@ -134,18 +134,17 @@ pub fn states_held_twice(holding: &[SliceAudit]) -> Vec<String> {
 /// segment opens, is recorded among the pasts of the hypothesis stored for it, with how far below it scored;
 /// so are the histories merged into it where its own segment opened, with that deficit added, and those merged
 /// where the segment of the one held opened. A history may stand higher than that, where it was merged in by
-/// another way as well. Only those within the margin at which the search records merged hearings are checked,
-/// since one further below can never be offered and is not recorded.
+/// another way as well.
 pub fn pasts_not_kept(holding: &[SliceAudit], layers: &Layers) -> Vec<String> {
     let mut found = Vec::new();
     for (slice, record) in records(holding) {
         let held: HashMap<&ListenerState, usize> =
             record.held.iter().enumerate().map(|(i, &at)| (&record.stated[at].state, i)).collect();
         for (i, &at) in record.held.iter().enumerate().take(record.stored.len()) {
-            let pasts = crate::engine::merged::MergedHearings::into(&layers.merged, record.stored[i]);
+            let pasts: Vec<_> = layers.merged.merged_into(record.stored[i]).collect();
             let own = &record.stated[at];
             for merged in &own.opening_merged {
-                if !has_past(pasts, merged.hypothesis, merged.deficit, layers.merged.margin) {
+                if !has_past(&pasts, merged.hypothesis, merged.deficit) {
                     found
                         .push(format!("slice {slice}: {:?} merged where the segment opened is lost", merged));
                 }
@@ -199,22 +198,17 @@ fn merge_kept(
 ) -> Vec<String> {
     let Some(&stored) = record.stored.get(i) else { return Vec::new() };
     let held = &record.stated[record.held[i]];
-    let pasts = crate::engine::merged::MergedHearings::into(&layers.merged, stored);
+    let pasts: Vec<_> = layers.merged.merged_into(stored).collect();
     let what = describe_stated(stated);
     let mut found = Vec::new();
     if stated.parent != KeyHypothesisId::NONE
         && stated.parent != held.parent
-        && !has_past(pasts, stated.parent, held.score - stated.score, layers.merged.margin)
+        && !has_past(&pasts, stated.parent, held.score - stated.score)
     {
         found.push(format!("slice {slice}: {what} is not among the pasts of hypothesis {}", stored.0));
     }
     for merged in &stated.opening_merged {
-        if !has_past(
-            pasts,
-            merged.hypothesis,
-            held.score - stated.score + merged.deficit,
-            layers.merged.margin,
-        ) {
+        if !has_past(&pasts, merged.hypothesis, held.score - stated.score + merged.deficit) {
             found.push(format!(
                 "slice {slice}: hypothesis {} merged where {what} opened is lost with it",
                 merged.hypothesis.0
@@ -224,16 +218,8 @@ fn merge_kept(
     found
 }
 
-fn has_past(
-    pasts: &[crate::engine::merged::Merged],
-    hypothesis: KeyHypothesisId,
-    deficit: f32,
-    margin: f32,
-) -> bool {
-    deficit > margin
-        || pasts
-            .iter()
-            .any(|past| past.hypothesis == hypothesis && past.deficit <= deficit + DEFICIT_TOLERANCE)
+fn has_past(pasts: &[crate::engine::merged::Merged], hypothesis: KeyHypothesisId, deficit: f32) -> bool {
+    pasts.iter().any(|past| past.hypothesis == hypothesis && past.deficit <= deficit + DEFICIT_TOLERANCE)
 }
 
 /// Property 3, a key in play: wherever a state held has a local tonic X in play within the key established K,
