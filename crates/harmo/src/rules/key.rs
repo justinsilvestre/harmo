@@ -5,6 +5,7 @@ pub mod cadence;
 pub mod confirmation;
 pub mod context;
 pub mod entry;
+pub mod group_boundary;
 pub mod held;
 pub mod in_play;
 #[cfg(test)]

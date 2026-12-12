@@ -81,6 +81,30 @@ fn play_through(held: Key, steps: &[Step], last_level: u8) -> KeyPlay {
     memory.play
 }
 
+/// Returns the keys in play once the last step is heard, as `play_through` does, step i lasting `lengths[i]`
+/// quarter notes on a beat of `levels[i]`.
+fn play_timed(held: Key, steps: &[Step], lengths: &[f64], levels: &[u8]) -> KeyPlay {
+    let starts: Vec<f64> =
+        lengths.iter().scan(0.0, |time, length| Some(std::mem::replace(time, *time + length))).collect();
+    let timed = |(i, step): (usize, &Step)| Slice {
+        start: starts[i],
+        duration: lengths[i],
+        ..slice(step, i, levels[i])
+    };
+    let slices: Vec<Slice> = steps.iter().enumerate().map(timed).collect();
+    let mut memory = KeyMemory::opening(&segment(&steps[0], 0));
+    memory.play = KeyPlay { opening: false, ..KeyPlay::opening(held) };
+    for (i, step) in steps.iter().enumerate() {
+        let mut segment = segment(step, i);
+        segment.heard.duration = lengths[i];
+        if i > 0 {
+            memory = memory.entering(segment.function.key, segment.heard.start);
+        }
+        memory = memory.after(&segment, &slices);
+    }
+    memory.play
+}
+
 /// C, then D7 as V7/V in C, then G as V in C: G heard as a tonicization.
 fn tonicized() -> Vec<Step> {
     let c = major("C");
@@ -129,8 +153,54 @@ fn the_tonic_after_the_local_tonic_leaves_the_key_in_play() {
 }
 
 #[test]
-fn a_cadence_in_the_key_in_play_confirms_it() {
-    assert_eq!(play_through(major("C"), &modulated(), 3).established, major("G"));
+fn a_cadence_in_the_key_in_play_leaves_the_key_held_while_no_group_has_ended() {
+    assert_eq!(play_through(major("C"), &modulated(), 3).established, major("C"));
+}
+
+#[test]
+fn a_cadence_in_the_key_in_play_is_held_open() {
+    assert!(play_through(major("C"), &modulated(), 3).cadence_open);
+}
+
+/// The modulation to G, its tonic on a downbeat lasting `tonic_length` quarter notes, then D and G a quarter note
+/// each.
+fn modulated_then_going_on(tonic_length: f64) -> KeyPlay {
+    let g = major("G");
+    let steps = with(
+        with(modulated(), step("D", Quality::Major, diatonic(g))),
+        step("G", Quality::Major, diatonic(g)),
+    );
+    let lengths = [1.0, 1.0, tonic_length, 1.0, 1.0];
+    let levels = [1, 1, 3, 1, 3];
+    play_timed(major("C"), &steps, &lengths, &levels)
+}
+
+#[test]
+fn a_cadence_in_the_key_in_play_confirms_it_once_a_new_group_begins() {
+    assert_eq!(modulated_then_going_on(3.0).established, major("G"));
+}
+
+#[test]
+fn a_cadence_whose_arrival_no_gap_follows_confirms_nothing() {
+    assert_eq!(modulated_then_going_on(1.0).established, major("C"));
+}
+
+#[test]
+fn a_cadence_whose_next_group_returns_at_once_to_the_key_held_confirms_nothing() {
+    let c = major("C");
+    let steps = with(
+        with(modulated(), step("G", Quality::DominantSeventh, diatonic(c))),
+        step("C", Quality::Major, diatonic(c)),
+    );
+    let play = play_timed(c, &steps, &[1.0, 1.0, 3.0, 1.0, 1.0], &[1, 1, 3, 1, 3]);
+    assert_eq!(play.established, c);
+}
+
+#[test]
+fn a_return_to_the_key_held_before_a_new_group_begins_ends_the_key_in_play() {
+    let steps = with(modulated(), step("F", Quality::Major, diatonic(major("C"))));
+    let play = play_timed(major("C"), &steps, &[1.0, 1.0, 1.0, 3.0], &[1, 1, 3, 1]);
+    assert_eq!((play.established, play.in_play), (major("C"), None));
 }
 
 /// G, then B7 as V7/vi in G, then E minor: E minor in play within G.

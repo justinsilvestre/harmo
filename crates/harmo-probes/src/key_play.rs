@@ -1,12 +1,14 @@
 //! A probe of how often the experts' own keys are out of play under the events of the listener-state search
 //! (`memory::key::play`): the main expert's labels are walked as a listener's hearing, one segment for each run of
-//! a label, and the keys in play are followed through them as the search follows them. A frame counts as out of
-//! play where the expert's key is neither the key held nor the local key in play beside it, by what took it out.
+//! a label, and the keys in play are followed through them as the search follows them, an open cadence settled at
+//! each slice within a run. A frame counts as out of play where the expert's key is neither the key held nor the
+//! local key in play beside it, by what took it out.
 
 use harmo::engine::bass::Bass;
 use harmo::engine::model::{Category, ChordSegment, Function, KeySegment};
 use harmo::memory::key::play::KeyPlay;
 use harmo::score::frames::frame_slices;
+use harmo::score::slicing::Slice;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 use harmo_bench::runner::BenchPiece;
@@ -49,6 +51,7 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
     let mut reason = String::new();
     let mut removed_at: Option<(usize, Label)> = None;
     let mut was_out = false;
+    let mut run_start = 0;
     let mut area_start: Option<(Key, usize)> = None;
     for frame in 0..labels.len() {
         let Some(label) = labels[frame] else { continue };
@@ -57,9 +60,15 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
             area_start = Some((label.key, frame));
         }
         let starts_run = previous != Some(label) || labels[frame - 1].is_none();
-        if starts_run {
+        let new_slice = !starts_run && at[frame] != at[frame - 1];
+        if starts_run || new_slice {
+            run_start = if starts_run { at[frame] } else { run_start };
             let before = play.unwrap_or_else(|| KeyPlay::opening(label.key));
-            let after = before.after(&segment_of(label, at[frame] as u32), &piece.slices);
+            let after = if starts_run {
+                before.after(&segment_of(label, run_start, &piece.slices), &piece.slices)
+            } else {
+                before.settle(&piece.slices, at[frame], run_start)
+            };
             if before.holds(label.key) && !after.holds(label.key) {
                 reason = removal(&before, &after);
                 removed_at = Some((frame, label));
@@ -84,15 +93,15 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
     tallies
 }
 
-/// The segment an expert's label gives, from slice `start`: its chord in root position or over its bass, every
+/// The segment an expert's label gives, heard on slice `start`: its chord in root position or over its bass, every
 /// member heard.
-fn segment_of(label: Label, start: u32) -> KeySegment {
+fn segment_of(label: Label, start: usize, slices: &[Slice]) -> KeySegment {
     let chord = label.chord();
     let bass = Bass { note: Some((40, label.bass())), ..Bass::default() };
     let heard = ChordSegment {
         chord,
-        start,
-        duration: 1.0,
+        start: start as u32,
+        duration: slices[start].duration,
         members_heard: 0b1111,
         bass,
         held_bass: None,

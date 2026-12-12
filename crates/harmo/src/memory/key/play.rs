@@ -6,17 +6,20 @@
 //! chords differently, but both hold "a local tonic X, heard within K" (Kostka, Payne and Almén 2023, p. 298:
 //! whether such a span modulates or tonicizes is left to the listener). So the keys in play are derived from the
 //! chords and notes alone, by the events of `rules::key::in_play`: a sign brings X in, a cadence in X confirms it
-//! and drops K, and X's span ends where the music goes on in K. A sign of a third key replaces X. Nothing else
-//! ends a key in play: no source gives a time after which it lapses (decision 3).
+//! and drops K once a new group is heard to begin after its arrival, and X's span ends where the music goes on in
+//! K. A sign of a third key replaces X. Nothing else ends a key in play: no source gives a time after which it
+//! lapses (decision 3).
 //!
 //! Before any key is established, the key a history holds is its opening reading, one of the keys whose scale holds
 //! the notes so far (Temperley 2001, pp. 169, 181), until a sign of it settles it: its tonic after its dominant.
 
 use crate::engine::model::KeySegment;
+use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, new_key, settle_mode,
 };
 use crate::rules::key::opening::holds_notes_so_far;
+use crate::rules::key::sign::has_accidental_ahead;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Key, Mode};
@@ -30,6 +33,10 @@ pub struct KeyPlay {
     pub in_play: Option<Key>,
     /// Whether the key established is still an opening reading that no sign has settled.
     pub opening: bool,
+    /// Whether a cadence in the key in play has arrived and whether it ends a group is not yet heard: the
+    /// question of "I–V–I as a cadence or a prolonged tonic" held open (docs/design/listener-state.md,
+    /// decision 15), with the key established still held as the key a return goes back to.
+    pub cadence_open: bool,
     /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
     /// listeners apart who hear the same chord.
     pub lead: Option<Lead>,
@@ -68,34 +75,67 @@ fn may_be_goal(lead: &Lead, chord: Chord) -> bool {
 impl KeyPlay {
     /// The keys in play before the first chord of a history whose opening reading is `key`.
     pub fn opening(key: Key) -> KeyPlay {
-        KeyPlay { established: key, in_play: None, opening: true, lead: None }
+        KeyPlay { established: key, in_play: None, opening: true, cadence_open: false, lead: None }
     }
 
     /// Returns the keys in play once `segment` is heard.
     ///
     /// The tonic triad of the key in play, in either mode, keeps that key in play and settles its mode: a change
-    /// of mode "is no modulation" (Kostka, Payne and Almén 2023, p. 300). A cadence confirms the key in play only
+    /// of mode "is no modulation" (Kostka, Payne and Almén 2023, p. 300). A cadence in the key in play counts only
     /// where that key was in play before its tonic arrived: the cadential progression is one "in the key held"
     /// (docs/design/listener-state.md, "A cadence under way"), and the applied dominant that brings a key in with
     /// its tonic tonicizes it, and "a tonicized region does not receive cadential confirmation" (Caplin 2024,
     /// p. 591).
+    ///
+    /// Such a cadence confirms the key in play only once a new group is heard to begin after its arrival, while
+    /// its tonic still sounds or as the next chord begins (`settle`): a cadence "would usually be the final event
+    /// in the group" (Caplin 2024, p. 16), and "subphrases frequently end with progressions that could be
+    /// cadences" (Kostka, Payne and Almén 2023, p. 151). Until then the key held stays, so that a return to it
+    /// may still be heard.
     pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
         let (chord, bass, members) =
             (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
         let heard = Heard { chord, members, bass, slices, index: segment.heard.start as usize };
-        let mut play = KeyPlay { lead: lead_of(chord, bass, members), ..self };
-        play.opening &= !settles(self.lead, &heard, self.established);
-        let (held, local) = (self.established, self.in_play);
+        let before = self.settle(slices, slice_reached(segment, slices), heard.index);
+        let mut play = KeyPlay { lead: lead_of(chord, bass, members), ..before };
+        play.opening &= !settles(before.lead, &heard, before.established);
+        let (held, local) = (before.established, before.in_play);
         let own_tonic = local.is_some_and(|local| is_local_tonic(&heard, local));
-        let entered = new_key(held, local, self.lead, &heard).filter(|_| !own_tonic);
-        let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, self.lead, &heard));
+        let entered = new_key(held, local, before.lead, &heard).filter(|_| !own_tonic);
+        let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
         play.in_play = entered.or(kept).map(|local| settle_mode(local, &heard));
-        match cadence(self.lead, &heard) {
+        play.cadence_open &=
+            play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
+        match cadence(before.lead, &heard) {
             Some(key) if local.is_some_and(|local| local.tonic == key.tonic) => {
-                KeyPlay { established: key, in_play: None, opening: false, ..play }
+                KeyPlay { in_play: Some(key), cadence_open: true, opening: false, ..play }
             }
-            Some(key) if key.tonic == held.tonic => KeyPlay { in_play: None, opening: false, ..play },
+            Some(key) if key.tonic == held.tonic => {
+                KeyPlay { in_play: None, cadence_open: false, opening: false, ..play }
+            }
             _ => play,
+        }
+    }
+
+    /// Returns the keys in play once slice `at` of the chord that begins on `chord_start` is heard, where a cadence
+    /// is open: the key in play confirmed where a new group begins at `at`, unless a note of the key held that the
+    /// key in play lacks sounds within the look-ahead; and the cadence no longer open where the next chord begins
+    /// without a new group, its arrival heard as no group's end.
+    ///
+    /// Upon hearing the immediate return to the home key after a cadence in the dominant's key, "we can readily
+    /// reinterpret" its tonic as the home key's dominant (Caplin 2024, p. 121), the return marked by "the seventh
+    /// added to the B♭ harmony": the cadence then confirms nothing, and the chord of the key held ends the span.
+    pub fn settle(self, slices: &[Slice], at: usize, chord_start: usize) -> KeyPlay {
+        match self.in_play {
+            Some(local) if self.cadence_open && begins_group(slices, at) => {
+                if has_accidental_ahead(local, self.established, slices, at) {
+                    KeyPlay { cadence_open: false, ..self }
+                } else {
+                    KeyPlay { established: local, in_play: None, cadence_open: false, ..self }
+                }
+            }
+            _ if at == chord_start => KeyPlay { cadence_open: false, ..self },
+            _ => self,
         }
     }
 
@@ -103,6 +143,15 @@ impl KeyPlay {
     pub fn holds(&self, key: Key) -> bool {
         self.established.tonic == key.tonic || self.in_play.is_some_and(|local| local.tonic == key.tonic)
     }
+}
+
+/// Returns the slice the segment has reached: the last slice that begins within it.
+fn slice_reached(segment: &KeySegment, slices: &[Slice]) -> usize {
+    let start = segment.heard.start as usize;
+    let Some(first) = slices.get(start) else { return start };
+    let end = first.start + segment.heard.duration;
+    let reached = slices[start..].partition_point(|slice| slice.start < end - 1e-6);
+    start + reached.saturating_sub(1)
 }
 
 /// Reports whether the chord settles the opening reading on `key`: its tonic triad after a dominant of it, where
