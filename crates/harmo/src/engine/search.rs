@@ -114,6 +114,9 @@ pub struct Config {
     /// With `hold_by_evidence`, the most hypotheses held after a slice, a guard on running time only:
     /// where more remain, the best-scoring are kept and the stop is reported. Zero sets no limit.
     pub safety_stop: usize,
+    /// With `hold_by_evidence`, opens a reading in another key than the one held only where a sign in the notes
+    /// points to that key (see `rules::key::sign`).
+    pub key_entry_sign: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -176,6 +179,7 @@ impl Default for Config {
             hold_by_evidence: false,
             contradiction_test: 1,
             safety_stop: 20000,
+            key_entry_sign: false,
         }
     }
 }

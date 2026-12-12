@@ -54,6 +54,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.contradiction_test = v as u8,
     },
     Setting {
+        name: "key_entry_sign",
+        get: |c| switch(c.engine.key_entry_sign),
+        set: |c, v| c.engine.key_entry_sign = v != 0.0,
+    },
+    Setting {
         name: "safety_stop",
         get: |c| c.engine.safety_stop as f64,
         set: |c, v| c.engine.safety_stop = v as usize,

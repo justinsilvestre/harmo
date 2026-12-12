@@ -10,8 +10,9 @@ use crate::engine::parents::Level;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::exits::{Exits, Predecessor, best_of};
 use crate::engine::search::onward::{Readers, onward_state};
-use crate::engine::search::proposals::Opening;
+use crate::engine::search::proposals::{LayerScores, Opening};
 use crate::engine::search::segment_extension::held_bass_after;
+use crate::rules::key::sign::{returns_to_key_before, sign_of};
 use std::collections::HashMap;
 
 impl Exits {
@@ -22,11 +23,15 @@ impl Exits {
         opening: &Opening,
         chord: crate::theory::chord::Chord,
         moment: &Moment,
-        rules: &RuleSet,
+        (rules, needs_sign): (&RuleSet, bool),
     ) -> Vec<(Predecessor, Vec<Merged>)> {
         let readers = Readers::of(rules);
-        let scored: Vec<Predecessor> =
-            (0..self.keys.len()).map(|p| self.lead_in(p, opening, moment, rules)).collect();
+        let scored: Vec<Predecessor> = (0..self.keys.len())
+            .map(|p| match needs_sign && !self.has_sign(p, opening, moment) {
+                true => Predecessor { exit: p, score: LayerScores::BARRED, level: Level::Beam },
+                false => self.lead_in(p, opening, moment, rules),
+            })
+            .collect();
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut index: HashMap<u64, usize> = HashMap::new();
         for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
@@ -53,6 +58,22 @@ impl Exits {
             (Predecessor { level: Level::Beam, ..scored[best] }, merged)
         };
         groups.into_iter().map(branches).collect()
+    }
+
+    /// Reports whether a sign in the notes brings the opening's key into play after the history of one exit.
+    fn has_sign(&self, position: usize, opening: &Opening, moment: &Moment) -> bool {
+        let exit = &self.keys[position];
+        let held = exit.memory.map(|memory| memory.held.key);
+        if exit.memory.is_some_and(|memory| returns_to_key_before(&memory.held, &opening.reading)) {
+            return false;
+        }
+        sign_of(
+            held,
+            exit.segment.map(|s| s.reading()),
+            (&opening.reading, opening.bass),
+            (moment.slices, moment.index),
+        )
+        .is_some()
     }
 
     /// Returns the state that the history of one exit leaves once the opening's reading opens after it.

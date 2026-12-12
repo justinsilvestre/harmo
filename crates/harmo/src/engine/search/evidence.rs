@@ -221,6 +221,32 @@ fn trace_histories(
         })
     };
     let mut groups: HashMap<String, Vec<[String; 6]>> = HashMap::new();
+    let mut status: HashMap<&str, (usize, HashSet<String>)> = HashMap::new();
+    for (_, h) in kept {
+        let Some(memory) = memory_of(h) else { continue };
+        let held = memory.held;
+        let borne =
+            held.own_chord_heard || held.tonic_arrival.is_some_and(|l| l >= 3) || held.six_four.is_some();
+        let name = match (held.before.is_some(), borne) {
+            (false, _) => "opening area",
+            (true, true) => "entered, borne out",
+            (true, false) => "entered, unborne",
+        };
+        let entry = status.entry(name).or_default();
+        entry.0 += 1;
+        entry.1.insert(held.key.name());
+    }
+    let mut names: Vec<_> = status.iter().collect();
+    names.sort_by_key(|(n, _)| **n);
+    let text: Vec<String> = names
+        .iter()
+        .map(|(n, (count, keys))| {
+            let mut keys: Vec<_> = keys.iter().cloned().collect();
+            keys.sort();
+            format!("{n}: {count} held, {} keys [{}]", keys.len(), keys.join(" "))
+        })
+        .collect();
+    eprintln!("  key status: {}", text.join("; "));
     for (_, h) in kept {
         let Some(memory) = memory_of(h) else { continue };
         let segment = pending.segment(h);
