@@ -1,0 +1,58 @@
+C001: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 97, time 386 (quarter notes from the start)
+judging point: time 394 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V7
+chord to judge: V7/IV in B (B major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 386
+--- expert (main)
+m96       380.00   E: I [EM]
+m97       384.00   E: I64 [EM]
+m97       386.00   E: V7 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m95 378: G#4 B5
+  m95 378.25: E4 [B5]
+  m95 378.5: A4 [B5]
+  m95 378.75: F#4 [B5]
+  m95 379: B4
+  m95 379.25: G#4
+  m95 379.5: C#5
+  m95 379.75: A4
+  m96 380: G#3 B4
+  m96 380.25: E3 [B4]
+  m96 380.5: A3 [B4]
+  m96 380.75: F#3 [B4]
+  m96 381: B3
+  m96 381.25: G#3
+  m96 381.5: C#4
+  m96 381.75: A3
+  m96 382: G#2 B3
+  m96 382.25: E2 [B3]
+  m96 382.5: A2 [B3]
+  m96 382.75: F#2 [B3]
+  m96 383: B2
+  m96 383.25: G#2
+  m96 383.5: C#3
+  m96 383.75: A#2
+  m97 384: B2
+  m97 384.5: B3 [B2]
+  m97 385: G#4 [B2 B3]
+  m97 385.5: G#3 E4 [B2 B3]
+  m97 386: D#3 A4 [B2 B3]   <== the moment
+  m97 386.5: F#3 F#4 [B2 B3]
+  m97 387: A3 D#4 [B2 B3]
+  m97 387.5: B4 [B2 A3 B3]
+  m98 388: B3 C#5
+  m98 388.167: B4 [B3]
+  m98 388.333: A#4 [B3 B4]
+  m98 388.5: B4 [B3]
+  m98 389: G#5 [B3 B4]
+  m98 389.5: G#4 E5 [B3 B4]
+  m98 390: D#4 A5 [B3 B4]
+  m98 390.5: F#4 F#5 [B3 B4]
+  m98 391: A4 D#5 [B3 B4]
+  m98 391.5: B5 [B3 A4 B4]
+  m99 392: E4 G#4 B4 [B5]
+  m99 393: G#3 [B4 B5]
+  m99 393.5: A5 [G#3 B4]
+  m99 393.75: G#5 [G#3 B4]
+  m99 394: A3 C#5 F#5   (last onset heard by the judging point)

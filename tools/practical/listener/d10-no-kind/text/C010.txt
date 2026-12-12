@@ -1,0 +1,77 @@
+C010: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 257, time 553 (quarter notes from the start)
+judging point: time 561 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I64/V | A: I64/V
+chord to judge: viio/IV in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 553
+--- expert (main)
+m255      546.50   A: I [AM]
+m256      549.50   A: viio [G#d]
+m256      550.50   A: I [AM]
+m257      552.50   A: I64/V [EM]
+--- expert (B)
+m255      546.50   A: I [AM]
+m257      552.50   A: I64/V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m254 545: B#4
+  m254 545.5: C#5
+  m254 546: B#4
+  m255 546.5: F#4 C#5
+  m255 546.75: F#5 [C#5]
+  m255 547: C#5 C#6
+  m255 547.25: F#5 [C#6]
+  m255 547.5: F#4 C#5
+  m255 547.75: F#5 [C#5]
+  m255 548: C#5 C#6
+  m255 548.25: F#5 [C#6]
+  m255 548.5: F#4 C#5
+  m255 548.75: F#5 [C#5]
+  m255 549: C#5 C#6
+  m255 549.25: F#5 [C#6]
+  m256 549.5: F#4 C#5 C#6
+  m256 549.75: E5 [C#5 C#6]
+  m256 550: B4 B5
+  m256 550.25: E5 [B4 B5]
+  m256 550.5: F#4 A4 A5
+  m256 550.75: F#5 [A4 A5]
+  m256 551: A4 [A4 A5]
+  m256 551.25: F#5 [A4 A5]
+  m256 551.5: F#4 A4
+  m256 551.75: F#5 [A4]
+  m256 552: A4 C#5
+  m256 552.25: F#5 [C#5]
+  m257 552.5: G#4 E5
+  m257 552.75: E5 [E5]
+  m257 553: C#5 E6   <== the moment
+  m257 553.25: E5 [E6]
+  m257 553.5: G#4 E5
+  m257 553.75: E5 [E5]
+  m257 554: C#5 E6
+  m257 554.25: E5 [E6]
+  m257 554.5: G#4 D#5
+  m257 554.75: E5 F#5
+  m257 555: D5 F#5
+  m257 555.25: D#5 F#5
+  m258 555.5: C#5 E5
+  m258 555.75: G#5 [E5]
+  m258 556: E5 E6
+  m258 556.25: G#5 [E6]
+  m258 556.5: C#5 E5
+  m258 556.75: G#5 [E5]
+  m258 557: E5 E6
+  m258 557.25: G#5 [E6]
+  m258 557.5: C#5 C#6
+  m258 557.75: F#5 D6
+  m258 558: E5 E6
+  m258 558.25: F#5 C#6
+  m259 558.5: B4 D5
+  m259 558.75: F#5 [D5]
+  m259 559: D5 D6
+  m259 559.25: F#5 [D6]
+  m259 559.5: B4 D5
+  m259 559.75: F#5 [D5]
+  m259 560: D5 D6
+  m259 560.25: F#5 [D6]
+  m259 560.5: B4 B5
+  m259 560.75: G#5 C#6
+  m259 561: D5 D6   (last onset heard by the judging point)

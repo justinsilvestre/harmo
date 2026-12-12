@@ -1,0 +1,87 @@
+C017: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 313, time 650.75 (quarter notes from the start)
+judging point: time 658.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio7 | C: viio7
+chord to judge: viio/V in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 650.75
+--- expert (main)
+m311      644.00   C: V [GM]
+m312      645.00   C: I6 [CM]
+m312      647.00   C: i6 [Cm]
+m313      648.00   C: V/V [DM]
+m313      650.00   C: viio7 [Bdd7]
+--- expert (B)
+m311      644.00   C: V7 [GMm7]
+m312      645.00   C: I6 [CM]
+m312      647.00   C: i6 [Cm]
+m313      648.00   C: V/V [DM]
+m313      650.00   C: viio7 [Bdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m311 642.75: F3 [D5]
+  m311 643: G3 F5
+  m311 643.25: F3 [F5]
+  m311 643.5: E3 [F5]
+  m311 643.75: F3 [F5]
+  m311 644: G2 D4 F4 B4
+  m311 644.25: G3 [D4 F4 B4]
+  m311 644.5: F#3 [D4 F4 B4]
+  m311 644.75: G3 [D4 F4 B4]
+  m312 645: E2 E4 G4 C5
+  m312 645.25: E3 [E4 G4 C5]
+  m312 645.5: D3 [E4 G4 C5]
+  m312 645.75: E3 [E4 G4 C5]
+  m312 646: F3
+  m312 646.25: E3
+  m312 646.5: D3
+  m312 646.75: E3
+  m312 647: Eb2 G5
+  m312 647.25: Eb3 [G5]
+  m312 647.5: D3 [G5]
+  m312 647.75: Eb3 F#5
+  m312 647.875: G5 [Eb3]
+  m313 648: D2 F#5
+  m313 648.25: D3 [F#5]
+  m313 648.5: C#3 [F#5]
+  m313 648.75: D3 [F#5]
+  m313 649: E3
+  m313 649.25: D3
+  m313 649.5: C#3
+  m313 649.75: D3
+  m313 650: B1 F5
+  m313 650.25: B2 [F5]
+  m313 650.5: A2 [F5]
+  m313 650.75: B2 E5   <== the moment
+  m313 650.875: F5 [B2]
+  m314 651: C2 E5
+  m314 651.25: C3 [E5]
+  m314 651.5: B2 [E5]
+  m314 651.75: C3 [E5]
+  m314 652: D3
+  m314 652.25: C3
+  m314 652.5: B2
+  m314 652.75: C3
+  m314 653: A1 C5
+  m314 653.25: A2 [C5]
+  m314 653.5: G#2 [C5]
+  m314 653.75: A2 B4
+  m314 653.875: C5 [A2]
+  m315 654: F1 D5
+  m315 654.25: F2 [D5]
+  m315 654.5: E2 [D5]
+  m315 654.75: F2 [D5]
+  m315 655: G2
+  m315 655.25: F2
+  m315 655.5: E2
+  m315 655.75: F2
+  m315 656: G1 D4 F4 B4
+  m315 656.25: G2 [D4 F4 B4]
+  m315 656.5: F#2 [D4 F4 B4]
+  m315 656.75: G2 [D4 F4 B4]
+  m316 657: C2 E2 C3 C5
+  m316 657.25: G4 [C2 E2 C3]
+  m316 657.5: A4 [C2 E2 C3]
+  m316 657.75: B4 [C2 E2 C3]
+  m316 658: C5
+  m316 658.25: D5
+  m316 658.5: E5
+  m316 658.75: F5   (last onset heard by the judging point)

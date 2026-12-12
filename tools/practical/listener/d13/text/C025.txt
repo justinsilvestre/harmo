@@ -1,0 +1,101 @@
+C025: piano-sonatas-beethoven-ludwig-van-op110-1, measure 69, time 204.5 (quarter notes from the start)
+judging point: time 212.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V65
+chord to judge: V65/iii in C (C major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 204.5
+--- expert (main)
+m67       198.00   E: vi6 [C#m]
+m68       201.00   E: V6 [BM]
+m69       204.00   E: V65 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m66 196.5: Ab4 Db5 [Db6]
+  m66 196.75: Ab4 Db5 [Db6]
+  m66 197: F4 [Db6]
+  m66 197.25: Ab4 Db5 [Db6]
+  m66 197.5: Ab4 Db5 Db6
+  m66 197.75: Ab4 Db5 [Db6]
+  m67 198: E4 C#6
+  m67 198.25: G#4 C#5 [C#6]
+  m67 198.5: G#4 C#5 [C#6]
+  m67 198.75: G#4 C#5 [C#6]
+  m67 199: E4 C#6
+  m67 199.25: G#4 C#5 [C#6]
+  m67 199.5: G#4 C#5 [C#6]
+  m67 199.75: G#4 C#5 [C#6]
+  m67 200: E4 [C#6]
+  m67 200.25: G#4 C#5 [C#6]
+  m67 200.5: G#4 C#5 C#6
+  m67 200.75: G#4 C#5 [C#6]
+  m68 201: D#4 C#6
+  m68 201.25: F#4 B4 [C#6]
+  m68 201.5: F#4 B4 [C#6]
+  m68 201.75: F#4 B4 [C#6]
+  m68 202: D#4 B5
+  m68 202.25: F#4 B4 [B5]
+  m68 202.5: F#4 B4 [B5]
+  m68 202.75: F#4 B4 [B5]
+  m68 203: D#4 [B5]
+  m68 203.25: F#4 B4 [B5]
+  m68 203.5: F#4 B4 B5
+  m68 203.75: F#4 B4 [B5]
+  m69 204: D#4 B5
+  m69 204.25: F#4 B4 [B5]
+  m69 204.5: F#4 B4 A5   <== the moment
+  m69 204.75: F#4 B4 [A5]
+  m69 205: D#4 [A5]
+  m69 205.125: B5 [D#4]
+  m69 205.25: F#4 B4 A5
+  m69 205.375: G#5 [F#4 B4]
+  m69 205.5: F#4 B4 A5
+  m69 205.75: F#4 B4 B5
+  m69 206: D#4 A5
+  m69 206.125: B5 [D#4]
+  m69 206.25: F#4 B4 C#6
+  m69 206.5: F#4 B4 B5
+  m69 206.75: F#4 B4 A5
+  m70 207: E4 G#4 B4 G#5
+  m70 207.125: E6 [E4 G#4 B4]
+  m70 207.25: B5 [E4 G#4 B4]
+  m70 207.375: E6 [E4 G#4 B4]
+  m70 207.5: G#6
+  m70 207.625: E6
+  m70 207.75: B5
+  m70 207.875: E6
+  m70 208: G#5
+  m70 208.125: E5
+  m70 208.25: B4
+  m70 208.375: E5
+  m70 208.5: G#4
+  m70 208.625: E4
+  m70 208.75: B3
+  m70 208.875: E4
+  m70 209: G#3
+  m70 209.125: E3
+  m70 209.25: B2
+  m70 209.375: E3
+  m70 209.5: E2 G#2
+  m70 209.625: E3 [E2]
+  m70 209.75: B2 [E2]
+  m70 209.875: E3 [E2]
+  m71 210: F#1 B1 D#2 F#2
+  m71 210.125: B2 [F#1 B1 F#2]
+  m71 210.25: A2 [F#1 B1 F#2]
+  m71 210.375: B2 [F#1 B1 F#2]
+  m71 210.5: D#3
+  m71 210.625: B2
+  m71 210.75: A2
+  m71 210.875: B2
+  m71 211: F#1 B1 F#2 D#3
+  m71 211.125: B3 [F#1 B1 F#2]
+  m71 211.25: A3 [F#1 B1 F#2]
+  m71 211.375: B3 [F#1 B1 F#2]
+  m71 211.5: D#4
+  m71 211.625: B3
+  m71 211.75: A3
+  m71 211.875: B3
+  m71 212: F#1 B1 F#2 D#4
+  m71 212.125: B4 [F#1 B1 F#2]
+  m71 212.25: A4 [F#1 B1 F#2]
+  m71 212.375: B4 [F#1 B1 F#2]
+  m71 212.5: D#5   (last onset heard by the judging point)

@@ -1,0 +1,76 @@
+C014: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17, measure 15, time 42.25 (quarter notes from the start)
+judging point: time 50.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: vi43/IV
+chord to judge: vi in Eb (E-flat major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17 around 42.25
+--- expert (main)
+m12        35.00   Eb: IV6 [AbM]
+m13        36.00   Eb: viio64 [Dd]
+m14        39.00   Eb: I64 [EbM]
+m15        42.00   Eb: vi43/IV [Fmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 34.25: Bb4 [Eb3]
+  m12 34.5: G3 C5
+  m12 34.75: D5 [G3]
+  m12 35: C3 Eb5
+  m12 35.25: C5 [C3]
+  m12 35.5: Eb3 Ab4
+  m12 35.75: C5 [Eb3]
+  m13 36: Ab2 F4
+  m13 36.25: Eb5 [Ab2]
+  m13 36.5: F3 D5
+  m13 36.75: Eb3 Eb5
+  m13 37: F3 Ab4
+  m13 37.25: Eb5 [F3]
+  m13 37.5: Ab3 D5
+  m13 37.75: Eb5 [Ab3]
+  m13 38: D3 F4
+  m13 38.25: Eb5 [D3]
+  m13 38.5: F3 D5
+  m13 38.75: Eb5 [F3]
+  m14 39: Bb2 G4
+  m14 39.25: Eb5 [Bb2]
+  m14 39.5: G3 D5
+  m14 39.75: F3 Eb5
+  m14 40: G3 Bb4
+  m14 40.25: Eb5 [G3]
+  m14 40.5: Bb3 D5
+  m14 40.75: Eb5 [Bb3]
+  m14 41: Eb3 G4
+  m14 41.25: Eb5 [Eb3]
+  m14 41.5: G3 D5
+  m14 41.75: Eb5 [G3]
+  m15 42: C3 Ab4
+  m15 42.25: Eb5 [C3]   <== the moment
+  m15 42.5: Ab3 Db5
+  m15 42.75: G3 Eb5
+  m15 43: Ab3 C5
+  m15 43.25: Eb5 [Ab3]
+  m15 43.5: C4 Bb4
+  m15 43.75: Eb5 [C4]
+  m15 44: F3 Ab4
+  m15 44.25: Eb5 [F3]
+  m15 44.5: Ab3 G4
+  m15 44.75: Eb5 [Ab3]
+  m16 45: D3 F4
+  m16 45.25: Eb5 [D3]
+  m16 45.5: F3 G4
+  m16 45.75: Eb5 [F3]
+  m16 46: Bb2 Ab4
+  m16 46.25: D5 [Bb2]
+  m16 46.5: D3 Eb5
+  m16 46.75: F5 [D3]
+  m16 47: Eb3 G4
+  m16 47.25: Bb4 [Eb3]
+  m16 47.5: C3 Ab4
+  m16 47.75: C5 [C3]
+  m17 48: G2 Bb4
+  m17 48.25: Eb5 [G2]
+  m17 48.5: F2 D5
+  m17 48.75: C5 [F2]
+  m17 49: G2 Bb4
+  m17 49.25: Ab4 [G2]
+  m17 49.5: Ab2 Bb4
+  m17 49.75: C5 [Ab2]
+  m17 50: Bb2 D4 F4   (last onset heard by the judging point)

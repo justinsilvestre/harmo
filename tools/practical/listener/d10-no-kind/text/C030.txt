@@ -1,0 +1,78 @@
+C030: piano-sonatas-beethoven-ludwig-van-op110-1, measure 65, time 193.5 (quarter notes from the start)
+judging point: time 201.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: V2
+chord to judge: V2/IV in Ab (A-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 193.5
+--- expert (main)
+m63       186.00   Db: I [DbM]
+m64       189.00   Db: V43 [AbMm7]
+m65       192.00   Db: V2 [AbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m62 185.5: C6 [C4 Eb4 Ab4]
+  m62 185.625: Bb5 [C4 Eb4 Ab4]
+  m62 185.75: Ab5 [C4 Eb4 Ab4]
+  m62 185.875: Gb5 [C4 Eb4 Ab4]
+  m63 186: Db4 F5
+  m63 186.25: F4 Ab4 [F5]
+  m63 186.5: F4 Ab4 [F5]
+  m63 186.75: F4 Ab4 [F5]
+  m63 187: Db4 [F5]
+  m63 187.25: F4 Ab4 [F5]
+  m63 187.5: F4 Ab4 Ab5
+  m63 187.75: F4 Ab4 [Ab5]
+  m63 188: Db4 [Ab5]
+  m63 188.25: F4 Ab4 [Ab5]
+  m63 188.5: F4 Ab4 Db6
+  m63 188.75: F4 Ab4 [Db6]
+  m64 189: Eb4 Db6
+  m64 189.25: Gb4 Ab4 [Db6]
+  m64 189.5: Gb4 Ab4 [Db6]
+  m64 189.75: Gb4 Ab4 [Db6]
+  m64 190: Eb4 C6
+  m64 190.25: Gb4 Ab4 [C6]
+  m64 190.5: Gb4 Ab4 [C6]
+  m64 190.75: Gb4 Ab4 [C6]
+  m64 191: Eb4 [C6]
+  m64 191.25: Gb4 Ab4 [C6]
+  m64 191.5: Gb4 Ab4 [C6]
+  m64 191.75: Gb4 Ab4 [C6]
+  m65 192: Gb4 Eb6
+  m65 192.25: Ab4 C5 Eb5 [Eb6]
+  m65 192.5: Ab4 C5 Eb5 [Eb6]
+  m65 192.75: Ab4 C5 Eb5 [Eb6]
+  m65 193: Gb4 [Eb6]
+  m65 193.25: Ab4 C5 Eb5 [Eb6]
+  m65 193.5: Ab4 C5 Eb5 C6   <== the moment
+  m65 193.75: Ab4 C5 Eb5 [C6]
+  m65 194: Gb4 [C6]
+  m65 194.25: Ab4 C5 Eb5 [C6]
+  m65 194.5: Ab4 C5 Eb5 Ab5
+  m65 194.75: Ab4 C5 Eb5 [Ab5]
+  m66 195: F4 Ab5
+  m66 195.25: Ab4 Db5 [Ab5]
+  m66 195.5: Ab4 Db5 [Ab5]
+  m66 195.75: Ab4 Db5 [Ab5]
+  m66 196: F4 Db6
+  m66 196.25: Ab4 Db5 [Db6]
+  m66 196.5: Ab4 Db5 [Db6]
+  m66 196.75: Ab4 Db5 [Db6]
+  m66 197: F4 [Db6]
+  m66 197.25: Ab4 Db5 [Db6]
+  m66 197.5: Ab4 Db5 Db6
+  m66 197.75: Ab4 Db5 [Db6]
+  m67 198: E4 C#6
+  m67 198.25: G#4 C#5 [C#6]
+  m67 198.5: G#4 C#5 [C#6]
+  m67 198.75: G#4 C#5 [C#6]
+  m67 199: E4 C#6
+  m67 199.25: G#4 C#5 [C#6]
+  m67 199.5: G#4 C#5 [C#6]
+  m67 199.75: G#4 C#5 [C#6]
+  m67 200: E4 [C#6]
+  m67 200.25: G#4 C#5 [C#6]
+  m67 200.5: G#4 C#5 C#6
+  m67 200.75: G#4 C#5 [C#6]
+  m68 201: D#4 C#6
+  m68 201.25: F#4 B4 [C#6]
+  m68 201.5: F#4 B4 [C#6]   (last onset heard by the judging point)

@@ -1,0 +1,290 @@
+[
+ {
+  "name": "C001",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "Bass is E2 throughout with B3 D5 above and G#2 following: an E dominant seventh, not B minor in root position; no B in the bass. A major is clear from the A-E-A cadence."
+ },
+ {
+  "name": "C002",
+  "verdict": "wrong",
+  "relation": "another inversion, seventh added",
+  "key_verdict": "plausible",
+  "key_relation": "parallel key",
+  "confidence": "high",
+  "reason": "C3 is the bass under E3 G3 C4 and no B belongs to the chord (B2 only passes in the scale run), so a first-inversion C major seventh is not there. C major and the earlier G natural come from E minor, so the parallel minor is hearable."
+ },
+ {
+  "name": "C003",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "Notes are C3 C4 E4 A4 C5: there is no G#, so no augmented C triad; A is the sixth above C. C major is confirmed by the G-C cadence at 56-62."
+ },
+ {
+  "name": "C004",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "dominant key",
+  "confidence": "medium",
+  "reason": "G4 B4 with D5 and F5 make a root-position G dominant seventh. G as key leans only on the F#-G decorations afterwards, which with C-Eb sound as a dominant of C rather than a tonic, and the F natural at the moment is outside G major."
+ },
+ {
+  "name": "C005",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "Over G3 sound C#4 E6 A5 G5: an A dominant seventh over the G pedal; C# and no B rule out E minor. C major is clear from the surrounding V7-I alternation and the close on C."
+ },
+ {
+  "name": "C006",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "C3 and E4 hold through the beat while G rises G-G#-A chromatically; the A at the moment is the end of that passing motion over a C major chord. G major is confirmed by D7-G at 181-183."
+ },
+ {
+  "name": "C007",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "key_verdict": "plausible",
+  "key_relation": "key tonicized by the chord",
+  "confidence": "medium",
+  "reason": "A1 A2 E4 C#5 make A major in root position, but G4 is struck on every other sixteenth as a real chord seventh, so leaving it out is imprecise. The chord resolves to D minor at 26 after a full bar of D minor before."
+ },
+ {
+  "name": "C008",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated (submediant key)",
+  "confidence": "medium",
+  "reason": "E3 D4 B4 G#4 above the A2 pedal make an E dominant seventh in root position. Everything from m22 to the judging point is A minor cadences over an A pedal; nothing supports F as tonic."
+ },
+ {
+  "name": "C009",
+  "verdict": "doubtful",
+  "relation": "root added to the experts' viio6",
+  "key_verdict": "plausible",
+  "key_relation": "key just left",
+  "confidence": "medium",
+  "reason": "F3 in the bass with Ab5 F5 D5 gives D-F-Ab; the Bb root that a dominant seventh on Bb needs is not sounded in the beat. A-flat major was tonic one beat earlier and the chord leads on towards E-flat, so A-flat still fits."
+ },
+ {
+  "name": "C010",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "key tonicized by the chord",
+  "confidence": "medium",
+  "reason": "F#2 C3 A3 C4 Eb4 is the diminished seventh on F# in root position. G rests on this one chord only: the Eb is not in G major and the G that arrives at 92 carries F natural as the dominant of C."
+ },
+ {
+  "name": "C011",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The bass is D3 under A3 D4 F4 and stays D3 at 24: root position, not a six-four on A. D minor is clear from the A major to D minor cadence."
+ },
+ {
+  "name": "C012",
+  "verdict": "plausible",
+  "relation": "different chord (experts: I64)",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "low",
+  "reason": "Bb2 in the bass with Ab4, then F4 and D3 in the same beat, can be heard as a dominant on Bb resolving to Eb3 G4 Bb4 at 34, though G4 and Eb3 also allow a six-four. E-flat major is clear from the sequence and the Bb-Eb bass."
+ },
+ {
+  "name": "C013",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "dominant key",
+  "confidence": "medium",
+  "reason": "E3 B3 E4 with A4 resolving to G#4 is E major in root position. It resolves as a plain dominant to A (A2 E3 C#4 E4 A4); E as tonic is supported only by the F#4 ornament and the E chord itself."
+ },
+ {
+  "name": "C014",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key, unrelated to the passage",
+  "confidence": "high",
+  "reason": "E2 E3 G#3 B3 B4 is E major in root position. It alternates with A minor chords carrying C natural, which clashes with D major, and no D harmony is heard."
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "B2 G3 D4 B4 is G major in first inversion, the resolution of the preceding D chord with C3 in the bass; no F# or A sounds. G major is confirmed by D-G at 37-39."
+ },
+ {
+  "name": "C016",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "The bar's chord is F4 Ab4 D5 Bb4 with F4 lowest (struck again at 6); only at the moment does Bb4 sound alone, so root position strains. Nothing points to C minor: E-flat chords open and close the phrase and no B natural or C harmony appears."
+ },
+ {
+  "name": "C017",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key as one expert",
+  "confidence": "medium",
+  "reason": "C#4 E4 C#5 with B#4 neighbours continue the C# minor chord whose G#4 sounded a beat earlier; no G natural is heard, so no diminished triad on C#. A major fits as the wider key, with the passage turning to F# minor."
+ },
+ {
+  "name": "C018",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "Eb3 G3 are repeated while the bass walks down G2-Eb-D-C-Bb-Ab-G; C3 at the moment is passing, and the harmony is E-flat major whose bass moves among chord tones. E-flat major is unchallenged in these bars."
+ },
+ {
+  "name": "C019",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key",
+  "confidence": "medium",
+  "reason": "G#3 E4 B4 E5 plus D5 is an E dominant seventh in first inversion resolving to A. The passage is plain A major with D naturals and A chords at every point of rest; E is never a tonic."
+ },
+ {
+  "name": "C020",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "E4 in the bass with A5-G5-E6-D6-C6: by the sequence (D minor at 88, C at 90) the A5 is an appoggiatura to G5 and the chord is C or E minor over E, so A minor six-four rests on the accented A alone. C major is clear."
+ },
+ {
+  "name": "C021",
+  "verdict": "plausible",
+  "relation": "same chord (over a C pedal)",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key",
+  "confidence": "medium",
+  "reason": "F3 A4 A5 over a held C3: F major, with C3 as a pedal under the alternating C7 and F chords, and F2 in the bass at 110. B-flats at 107, 109 and 111 and the constant return to F make the key F, not C."
+ },
+ {
+  "name": "C022",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "F4 is the bass under Bb4 D5 with Eb5-E5-F5 above: a six-four that moves to F3 A3 Eb4 and then Bb, not a root-position B-flat chord. E naturals and A naturals and the cadence on Bb at 56-58 place the moment in B-flat, not E-flat."
+ },
+ {
+  "name": "C023",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "E2 D3 E3 G#3 with C#5 falling to B4 is an E dominant seventh in root position, resolving to A at 37.5. F# minor chords with their C# dominant surround it on both sides (34.5, 39-39.5), so the relative minor is hearable."
+ },
+ {
+  "name": "C024",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "C#3 A3 E4 A4 is A major in first inversion. It resolves to D minor and the phrase ends on A as dominant of D; F is supported only by the passing C major to F chord at 25-26."
+ },
+ {
+  "name": "C025",
+  "verdict": "plausible",
+  "relation": "different chord sharing three notes",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "Ab2 F3 D4 are held chord tones with Ab in the bass, and B3-C4 between them can be heard either way, so D-F-Ab over Ab is one reasonable hearing of this ambiguous bar. It leads to G7 and C over G, clearly C."
+ },
+ {
+  "name": "C026",
+  "verdict": "doubtful",
+  "relation": "seventh added",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "C2 is the bass with Ab2 C3 Eb5 above, an A-flat chord in first inversion; G occurs only as G2 passing in the descending bass line at 264.75, not as a chord seventh. A-flat major is unchallenged."
+ },
+ {
+  "name": "C027",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "low",
+  "reason": "Ab3 F4 over the held C4: F and Ab fit a D-flat six-four, but C4 is still sounding and Db arrives only at 23, so the moment sounds as the A-flat harmony before its resolution. B-flat minor is confirmed by Gb, F7 and Bb at 24-28."
+ },
+ {
+  "name": "C028",
+  "verdict": "plausible",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "low",
+  "reason": "Ab3 C4 F4 are exactly F minor over Ab, and Eb4 was heard a half beat before within the same A-flat-based half bar, so F-Ab-C-Eb over Ab accounts for the notes. B-flat minor is confirmed by the cadence at 26-28."
+ },
+ {
+  "name": "C029",
+  "verdict": "plausible",
+  "relation": "chromatic alteration of the same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "Eb5 G5 B4 are arpeggiated at the moment, B natural leading up to C5 over Ab3 at 139: an augmented E-flat triad passing to the subdominant. E-flat major is confirmed by the cadence at 141.5-143."
+ },
+ {
+  "name": "C030",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "A1 A2 A4 C#5 with E4 are A major in root position, but G4 recurs on every other sixteenth as a real chord seventh, so the triad label is incomplete. D minor follows and the phrase reaches F at 32."
+ },
+ {
+  "name": "C031",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "key just left",
+  "confidence": "medium",
+  "reason": "E4 G4 C5 spell C over E, but C5 falls at once to B4, held with A#4 neighbours, as the same figure does over D4 F#4 at 31.5: an appoggiatura over E minor. F# and C# surround the moment and the music cadences towards G, so C major does not fit."
+ },
+ {
+  "name": "C032",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "Above the A2 pedal sound D3 E3 G#3 B3 E4, an E dominant seventh; G#, B and D are not A minor, which arrives only at 43.5 (C3 A3). A minor is the clear key."
+ }
+]

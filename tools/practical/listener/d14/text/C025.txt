@@ -1,0 +1,75 @@
+C025: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 263, time 573 (quarter notes from the start)
+judging point: time 581 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: ii6 | A: ii6
+chord to judge: iio64 in f# (F-sharp minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 573
+--- expert (main)
+m261      566.50   A: ii6 [Bm]
+m262      567.50   A: V2 [EMm7]
+m263      570.50   A: I6 [AM]
+m263      572.50   A: ii6 [Bm]
+--- expert (B)
+m261      566.50   A: ii6 [Bm]
+m262      567.50   A: V2 [EMm7]
+m263      570.50   A: I6 [AM]
+m263      572.50   A: ii6 [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m261 565: C#5 E6
+  m261 565.25: F#5 [E6]
+  m261 565.5: A4 [E6]
+  m261 565.75: F#5 [E6]
+  m261 566: C#5 E6
+  m261 566.25: F#5 [E6]
+  m261 566.5: B4 D6
+  m261 566.75: G#5 C#6
+  m261 567: D5 D6
+  m261 567.25: G#5 B5
+  m262 567.5: C#5 A5
+  m262 567.75: A5 [A5]
+  m262 568: F#5 A5
+  m262 568.25: A5 [A5]
+  m262 568.5: C#5 [A5]
+  m262 568.75: A5 [A5]
+  m262 569: F#5 A5
+  m262 569.25: A5 [A5]
+  m262 569.5: B4 G#5
+  m262 569.75: G#5 A5
+  m262 570: C#5 B5
+  m262 570.25: G#5
+  m263 570.5: A4 E6
+  m263 570.75: F#5 [E6]
+  m263 571: C#5 E6
+  m263 571.25: F#5 D#6
+  m263 571.5: A4 E6
+  m263 571.75: F#5 D#6
+  m263 572: C#5 E6
+  m263 572.25: F#5 D#6
+  m263 572.5: B4 D6
+  m263 572.75: G#5 C#6
+  m263 573: D5 D6   <== the moment
+  m263 573.25: G#5 B5
+  m264 573.5: C#5 A5
+  m264 573.75: A5 [A5]
+  m264 574: F#5 A5
+  m264 574.25: A5 [A5]
+  m264 574.5: C#5 [A5]
+  m264 574.75: A5 [A5]
+  m264 575: F#5 A5
+  m264 575.25: A5 [A5]
+  m264 575.5: C#5 G#5
+  m264 575.75: A5 B5
+  m264 576: G#5 B5
+  m264 576.25: G#5 B5
+  m265 576.5: F#5 A5
+  m265 577: C#6 [A5]
+  m265 577.5: C#6
+  m265 578: C#6
+  m265 578.5: G#4 B5
+  m265 578.75: A4 [B5]
+  m265 579: B4 C#6
+  m265 579.25: G#4 [C#6]
+  m266 579.5: A4 A5
+  m266 580: C#6 [A4]
+  m266 580.5: C#6
+  m266 581: C#6   (last onset heard by the judging point)

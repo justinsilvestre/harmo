@@ -1,0 +1,100 @@
+C009: quartets-beethoven-ludwig-van-op018-no2-2, measure 71, time 180.5 (quarter notes from the start)
+judging point: time 188.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V
+chord to judge: V64 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-2 around 180.5
+--- expert (main)
+m69       173.00   C: V2/V [DMm7]
+m69       174.00   C: V6 [GM]
+m70       176.00   G: V2 [DMm7]
+m70       177.00   G: I6 [GM]
+m70       178.50   G: V+6 [Da]
+m71       179.00   G: IV [CM]
+m71       179.75   G: viio7/V [C#dd7]
+m71       180.00   G: I64 [GM]
+m71       180.50   G: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m68 172.5: G3 D5
+  m68 172.625: D3 [D5]
+  m68 172.75: B2 [D5]
+  m68 172.875: G2 [D5]
+  m69 173: C3 A3 F#4 D5
+  m69 173.5: F#3 A4 [C3 D5]
+  m69 173.875: D3 F#4 [C3 D5]
+  m69 174: B2 G3 B4 [D5]
+  m69 174.5: E5 [B2 G3 B4]
+  m69 174.875: D5 [B2 G3 B4]
+  m69 175: G5 [B2]
+  m69 175.125: D3 [G5]
+  m69 175.25: C#3 [G5]
+  m69 175.375: D3 D5
+  m69 175.5: C3 B5
+  m69 175.625: B2 [B5]
+  m69 175.75: A2 [B5]
+  m69 175.875: G2 D5
+  m70 176: C3 A3 F#4 D5
+  m70 176.5: F#3 A4 [C3 D5]
+  m70 176.625: D3 F#4 [C3 D5]
+  m70 176.75: F#3 A4 [C3 D5]
+  m70 176.875: D3 F#4 [C3 D5]
+  m70 177: B2 G3 B4 [D5]
+  m70 177.125: D5 [B2 G3 B4]
+  m70 177.25: D5 [B2 G3 B4]
+  m70 177.375: D5 [B2 G3 B4]
+  m70 177.5: G3 D4 E5 [B2]
+  m70 177.625: D5 [B2 G3 D4]
+  m70 177.75: D5 [B2 G3 D4]
+  m70 177.875: D5 [B2 G3 D4]
+  m70 178: G5 [B2 G3 D4]
+  m70 178.125: D3 D5 [G3 D4]
+  m70 178.25: C#3 D5 [G3 D4]
+  m70 178.375: D3 D5 [G3 D4]
+  m70 178.5: C3 G3 D#4 B5
+  m70 178.625: B2 D#5 [G3 D#4]
+  m70 178.75: A2 D#5 [G3 D#4]
+  m70 178.875: G2 D#5 [G3 D#4]
+  m71 179: C3 G3 E4 F#5
+  m71 179.125: E5 [C3 G3 E4]
+  m71 179.25: G#3 D5 [C3 E4]
+  m71 179.375: C5 [C3 G#3 E4]
+  m71 179.5: A3 B4 [C3 E4]
+  m71 179.625: A4 [C3 A3 E4]
+  m71 179.75: C#3 Bb3 G4 E5
+  m71 179.875: E5 [C#3 Bb3 G4]
+  m71 180: D3 B3 G4 E5
+  m71 180.5: B3 D4 G4 [D3]   <== the moment
+  m71 181: D2 A3 C4 [G4]
+  m71 181.5: A3 C4 E5 [D2]
+  m71 181.875: F#4 [D2 A3 C4]
+  m72 182: G2 A4
+  m72 182.125: C4 [G2 A4]
+  m72 182.25: B3 [G2 A4]
+  m72 182.375: C4 [G2 A4]
+  m72 182.5: F#3 B3 [G2 A4]
+  m72 182.625: C4 [G2 F#3 A4]
+  m72 182.75: D4 [G2 F#3 A4]
+  m72 182.875: C4 [G2 F#3 A4]
+  m72 183: G3 B3 G4 [G2]
+  m72 183.125: G2 [G3 B3 G4]
+  m72 183.25: B2 [G3 B3 G4]
+  m72 183.375: D3 [G3 B3 G4]
+  m72 183.5: G3
+  m72 183.625: B2
+  m72 183.75: D3
+  m72 183.875: G3
+  m72 184: B3 G4
+  m72 184.125: D3 [G4]
+  m72 184.25: G3 [G4]
+  m72 184.375: B3 [G4]
+  m72 184.5: D4 G4
+  m72 184.625: G3 [G4]
+  m72 184.75: B3 [G4]
+  m72 184.875: D4 [G4]
+  m73 185: D4 F4 G4 B4
+  m73 186.5: C4 E4 G4 C5
+  m73 187: B3 F4 G4 D5
+  m73 187.5: C4 E4 G4 E5
+  m73 187.875: E4 G4 C5
+  m74 188: G4 C5 E5
+  m74 188.5: G3 [G4 C5 E5]   (last onset heard by the judging point)

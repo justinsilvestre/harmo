@@ -1,0 +1,41 @@
+C025: quartets-haydn-franz-joseph-op20-no1-2, measure 22, time 65 (quarter notes from the start)
+judging point: time 73 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: V/V in Ab (A-flat major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no1-2 around 65
+--- expert (main)
+m20        58.00   Bb: I [BbM]
+m21        61.00   Bb: V43/IV [BbMm7]
+m21        63.00   Bb: IV6 [EbM]
+m22        64.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 57: Eb4 C5 [F3]
+  m19 57.75: C4 A4 [F3 Eb4]
+  m20 58: Bb2 Bb3 D4 Bb4
+  m20 59: Bb3 [Bb4]
+  m20 59.75: Bb3 [Bb3 Bb4]
+  m20 60: Bb2 D4 [Bb4]
+  m20 60.75: D3 F4 [Bb4]
+  m21 61: D3 F3 Ab4 [Bb4]
+  m21 62: F3 Ab3 F4 [Bb4]
+  m21 62.75: D4 [F3 Ab3 Bb4]
+  m21 63: G3 Eb4 [Bb4]
+  m21 63.75: Eb3 G4 [Bb4]
+  m22 64: Bb2 D3 F4 [Bb4]
+  m22 65: Bb3 [Bb4]   <== the moment
+  m22 65.75: Bb3 [Bb3 Bb4]
+  m22 66: Bb2 D4 [Bb4]
+  m22 66.75: D3 F4 [Bb4]
+  m23 67: D3 F3 Ab4 [Bb4]
+  m23 68: F3 Ab3 F4 [Bb4]
+  m23 68.75: D4 [F3 Ab3 Bb4]
+  m23 69: G3 Eb4 [Bb4]
+  m23 69.75: Eb3 G4 [Bb4]
+  m24 70: Bb2 D3 F4 [Bb4]
+  m24 70.75: Bb3 [Bb2 D3 F4]
+  m24 71: C4
+  m24 71.75: D4
+  m24 72: Eb4
+  m24 72.75: G4
+  m25 73: Eb2 G3 Eb4 Bb4   (last onset heard by the judging point)

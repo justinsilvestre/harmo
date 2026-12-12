@@ -1,0 +1,72 @@
+C020: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 44, time 86.5 (quarter notes from the start)
+judging point: time 94.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I6
+chord to judge: vi64 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 86.5
+--- expert (main)
+m41        80.00   C: I [CM]
+m42        82.00   C: I6 [CM]
+m43        84.00   C: IV [FM]
+m44        86.00   C: I [CM]
+--- expert (B)
+m41        80.00   C: I [CM]
+m42        82.00   C: I6 [CM]
+m43        84.00   C: IV [FM]
+m44        86.00   C: I6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m40 78.75: C4 E5 [G3]
+  m40 79: B3 D5 [G3]
+  m41 80: C3 D5
+  m41 80.25: C5 [C3]
+  m41 80.5: B4 [C3]
+  m41 80.75: C5 [C3]
+  m41 81: C4 B4
+  m41 81.25: C5 [C4]
+  m41 81.5: B4 [C4]
+  m41 81.75: C5 [C4]
+  m42 82: E4 A5
+  m42 82.25: G5 [E4]
+  m42 82.5: F#5 [E4]
+  m42 82.75: G5 [E4]
+  m42 83: C4 F#5
+  m42 83.25: G5 [C4]
+  m42 83.5: F#5 [C4]
+  m42 83.75: G5 [C4]
+  m43 84: F4 G#5
+  m43 84.25: A5 [F4]
+  m43 84.5: C6 [F4]
+  m43 84.75: B5 [F4]
+  m43 85: C4 D6
+  m43 85.25: C6 [C4]
+  m43 85.5: B5 [C4]
+  m43 85.75: A5 [C4]
+  m44 86: E4 A5
+  m44 86.25: G5 [E4]
+  m44 86.5: E6 [E4]   <== the moment
+  m44 86.75: D6 [E4]
+  m44 87: C6
+  m44 87.25: B5
+  m44 87.5: A5
+  m44 87.75: C#4 G5
+  m45 88: D4 [G5]
+  m45 88.25: F5 [D4]
+  m45 88.5: D6 [D4]
+  m45 88.75: C6 [D4]
+  m45 89: B5
+  m45 89.25: A5
+  m45 89.5: G5
+  m45 89.75: B3 F5
+  m46 90: C4 [F5]
+  m46 90.25: E5 [C4]
+  m46 90.5: C6 [C4]
+  m46 90.75: B5 [C4]
+  m46 91: A5
+  m46 91.25: G5
+  m46 91.5: F5
+  m46 91.75: A3 E5
+  m47 92: F3 D5
+  m47 92.5: A5 [F3]
+  m47 93: G3 G5
+  m47 93.5: B4 [G3]
+  m48 94: C4 C5   (last onset heard by the judging point)

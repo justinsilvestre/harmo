@@ -5,10 +5,13 @@ use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChordListening;
 use crate::engine::model::{ChordHypothesisId, ChordSegment, HeldBass, KeyHypothesisId};
 use crate::engine::moment::Moment;
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
 use crate::rules::chord::condition::{Ruled, hear};
-use crate::rules::chord::contradiction::points_to_new_chord;
+use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
+use crate::score::slicing::Slice;
+use crate::score::thin_texture::MOST_SOUNDING_TOGETHER;
 use crate::theory::chord::Chord;
 use std::collections::HashMap;
 
@@ -57,14 +60,15 @@ fn hear_segment(
 }
 
 impl ChordsHeard {
-    /// Reports whether a new chord may open after the hypothesis's segment before: where the notes point away
-    /// from the chord held (`points_to_new_chord`), and wherever they state no chord. There the harmony a line
-    /// implies is unsettled among the chords it fits (decision 13 of docs/design/listener-state.md), so each
-    /// may enter and is held until a note contradicts it.
-    pub fn enters(&self, moment: &Moment, hypothesis: &PendingKeyHypothesis) -> bool {
+    /// Reports whether a new chord, `chord`, may open after the hypothesis's segment before: where the notes
+    /// point away from the chord held (`points_to_new_chord`), and wherever they state no chord. There the
+    /// harmony a line implies is unsettled among the chords it fits (decision 13 of
+    /// docs/design/listener-state.md), so each may enter and is held until a note contradicts it.
+    pub fn enters(&self, moment: &Moment, hypothesis: &PendingKeyHypothesis, chord: Chord) -> bool {
         match entry_read(moment, hypothesis.previous) {
             EntryRead::Free => true,
             EntryRead::PointsAway(points) => points,
+            EntryRead::Implied(before) => fits_better(moment.slices, moment.index, chord, before),
         }
     }
 }
@@ -76,6 +80,9 @@ pub enum EntryRead {
     Free,
     /// Whether the notes point away from the chord held.
     PointsAway(bool),
+    /// The chord held, where the notes state no chord and the trial of decision 13's alternative is on: a new
+    /// chord enters only where the notes fit it better than the chord held, as `chord.implied_harmony` decided.
+    Implied(Chord),
 }
 
 /// Returns what the test of a new chord's entry reads of the history whose last segment is `previous`.
@@ -84,5 +91,34 @@ pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
         return EntryRead::Free;
     }
     let before = moment.layers.segment(previous).heard.chord;
+    if is_on(Alternative::ImpliedBefore) && states_no_chord(moment.slices, moment.index) {
+        return EntryRead::Implied(before);
+    }
     EntryRead::PointsAway(points_to_new_chord(moment.slices, moment.index, before))
+}
+
+/// How far ahead the notes are read for the harmony a line implies, in quarter notes, as `chord.implied_harmony`
+/// reads them.
+const IMPLIED_SPAN: f64 = 2.0;
+
+/// Reports whether the notes from the slice over the next two quarter notes, while no more than two pitch
+/// classes sound together, fit `chord` better than `before`: the share of their sounding time that the chord's
+/// members take.
+fn fits_better(slices: &[Slice], index: usize, chord: Chord, before: Chord) -> bool {
+    let end = slices[index].start + IMPLIED_SPAN;
+    let classes =
+        |slice: &Slice| slice.notes.iter().fold(0u16, |set, note| set | 1 << note.midi.rem_euclid(12));
+    let is_thin = |slice: &Slice| classes(slice).count_ones() <= MOST_SOUNDING_TOGETHER;
+    let line = slices[index..].iter().take_while(|slice| slice.start < end && is_thin(slice));
+    let (mut fit, mut fit_before) = (0.0, 0.0);
+    for slice in line {
+        let time = (slice.start + slice.duration).min(end) - slice.start;
+        let share = |chord: Chord| {
+            let members = slice.notes.iter().filter(|note| chord.member_index_enharmonic(note.tpc).is_some());
+            members.count() as f64 / slice.notes.len().max(1) as f64
+        };
+        fit += time * share(chord);
+        fit_before += time * share(before);
+    }
+    fit > fit_before + 1e-9
 }

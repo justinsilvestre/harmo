@@ -1,0 +1,63 @@
+C002: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17, measure 21, time 61.5 (quarter notes from the start)
+judging point: time 69.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: V65 in Eb (E-flat major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17 around 61.5
+--- expert (main)
+m19        54.00   Eb: V7 [BbMm7]
+m20        57.00   Eb: I [EbM]
+m21        60.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 53.5: Eb3 G4 Bb4
+  m19 54: F4 Ab4
+  m19 54.5: F3 [F4 Ab4]
+  m19 54.75: Eb3 [F4 Ab4]
+  m19 55: F3 D5
+  m19 55.5: Ab3 [D5]
+  m19 56: Bb2
+  m19 56.5: F3 F4 Ab4 D5
+  m20 57: G3 Eb4 G4 Bb4 Eb5
+  m20 57.5: Eb4 [G3]
+  m20 57.75: D4 [G3]
+  m20 58: Eb4
+  m20 58.5: Eb3 G4
+  m20 58.75: F3 [G4]
+  m20 59: G3 Bb3
+  m20 59.25: F3 [Bb3]
+  m20 59.5: G3 Eb4
+  m20 59.75: Eb3 [Eb4]
+  m21 60: Bb3
+  m21 60.5: Bb2 F4
+  m21 60.75: Eb4 [Bb2]
+  m21 61: F4
+  m21 61.5: Bb2 Ab4   <== the moment
+  m21 61.75: C3 [Ab4]
+  m21 62: D3 Bb3
+  m21 62.25: C3 [Bb3]
+  m21 62.5: D3 F4
+  m21 62.75: Bb2 [F4]
+  m22 63: Eb3 G4
+  m22 63.5: Eb2 Bb4
+  m22 63.75: Ab4 [Eb2]
+  m22 64: Bb4
+  m22 64.5: Db4 Eb5
+  m22 64.75: C4 [Eb5]
+  m22 65: Bb3 G4
+  m22 65.25: C4 [G4]
+  m22 65.5: Ab3 Bb4
+  m22 65.75: Bb3 [Bb4]
+  m23 66: G3 Eb4
+  m23 66.25: Ab3 [Eb4]
+  m23 66.5: F3 G4
+  m23 66.75: G3 F4
+  m23 67: Eb3 G4
+  m23 67.25: F3 [G4]
+  m23 67.5: Db3 Bb4
+  m23 67.75: Eb3 [Bb4]
+  m23 68: C3 Eb4
+  m23 68.25: Db3 [Eb4]
+  m23 68.5: Bb2 G4
+  m23 68.75: C3 [G4]
+  m24 69: Ab2 C4
+  m24 69.5: Eb4   (last onset heard by the judging point)

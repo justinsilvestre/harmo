@@ -1,0 +1,69 @@
+C029: piano-sonatas-mozart-wolfgang-amadeus-k282-1, measure 35, time 138.5 (quarter notes from the start)
+judging point: time 146.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I | Eb: I
+chord to judge: I+ in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k282-1 around 138.5
+--- expert (main)
+m34       132.00   Eb: I [EbM]
+m34       134.00   Eb: V6 [BbM]
+m34       135.00   Eb: vi [Cm]
+m34       135.50   Eb: viio6/V [Ad]
+m35       136.00   Eb: V [BbM]
+m35       137.00   Eb: viiø7 [Ddm7]
+m35       138.00   Eb: I [EbM]
+--- expert (DT)
+m34       132.00   Eb: I [EbM]
+m34       134.00   Eb: V6 [BbM]
+m34       135.00   Eb: vi [Cm]
+m34       135.75   Eb: viio6/V [Ad]
+m35       136.00   Eb: I64 [EbM]
+m35       137.00   Eb: V65 [BbMm7]
+m35       138.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 130.5: Ab5 [Eb3 Eb4]
+  m33 130.625: F5 [Eb3 Eb4]
+  m33 130.75: Eb5 [Eb3 Eb4]
+  m33 130.875: G5 [Eb3 Eb4]
+  m33 131: F5
+  m33 131.125: D5
+  m33 131.25: C5
+  m33 131.375: Eb5
+  m33 131.5: D5
+  m33 131.625: Bb4
+  m33 131.75: Ab4
+  m33 131.875: C5
+  m34 132: Eb4 G4 Bb4
+  m34 132.75: C5 [Eb4 G4]
+  m34 133: Eb4 G4 Bb4
+  m34 133.5: Bb4 [Eb4 G4]
+  m34 134: D4 F4 [Bb4]
+  m34 134.25: B4 [D4 F4]
+  m34 134.5: C5 [D4 F4]
+  m34 134.75: D5 [D4 F4]
+  m34 135: C4 G4 Eb5
+  m34 135.25: F5 [C4 G4]
+  m34 135.5: G5 [C4 G4]
+  m34 135.75: A4 Eb5 [C4]
+  m35 136: Bb3 Bb4 Eb5
+  m35 136.5: D5 [Bb3 Bb4]
+  m35 137: D4 Ab4 [D5]
+  m35 137.5: C5 [D4 Ab4]
+  m35 138: Eb4 G4 [C5]
+  m35 138.167: Bb4 [Eb4 G4]
+  m35 138.333: D5 [Eb4 G4]
+  m35 138.5: Eb5   <== the moment
+  m35 138.667: G5
+  m35 138.833: B4
+  m35 139: Ab3 Ab4 C5
+  m35 139.167: Eb5 [Ab3 Ab4]
+  m35 139.333: G4 [Ab3 Ab4]
+  m35 139.5: Ab4
+  m35 139.667: C5
+  m35 139.833: F4
+  m36 140: Eb4
+  m36 140.5: Bb2 G3 [Eb4]
+  m36 141: Bb2 G3 [Eb4]
+  m36 141.5: Bb2 Ab3 D4 F4
+  m36 142: Eb3 Ab3 D4 F4
+  m36 143: Eb3 G3 Eb4   (last onset heard by the judging point)

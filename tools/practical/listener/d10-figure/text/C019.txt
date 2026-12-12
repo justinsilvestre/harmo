@@ -1,0 +1,48 @@
+C019: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 220, time 441.5 (quarter notes from the start)
+judging point: time 449.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V65 | A: V65
+chord to judge: V65/IV in E (E major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 441.5
+--- expert (main)
+m218      435.50   A: viio [G#d]
+m218      436.50   A: I [AM]
+m219      438.50   A: I6 [AM]
+m220      441.50   A: V65 [EMm7]
+--- expert (B)
+m218      435.50   A: V7 [EMm7]
+m218      436.50   A: I [AM]
+m219      438.50   A: I6 [AM]
+m220      441.50   A: V65 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m217 433.5: A2 A3 E4 C#5
+  m217 434.5: A2 A3 E4 C#5
+  m218 435.5: A2 G#3 D4 C#5
+  m218 436: B4 [A2 G#3 D4]
+  m218 436.5: A2 A3 C#4 A4
+  m218 437.5: A2
+  m218 437.625: C#3
+  m218 437.75: E3
+  m218 437.875: A3
+  m218 438: C#4
+  m218 438.125: E4
+  m218 438.25: A4
+  m218 438.375: C#5
+  m219 438.5: C#4 E5
+  m219 439.5: C#4 E4 A4 E5
+  m219 440.5: C#4 E4 A4 E5
+  m220 441.5: G#3 E4 B4 E5   <== the moment
+  m220 442: D5 [G#3 E4 B4]
+  m220 442.5: A3 E4 A4 C#5
+  m220 444: C#5
+  m221 444.5: D4 E4 G#4 B4
+  m221 445: E5 [D4 E4]
+  m221 445.5: C#4 E4 A4
+  m221 446: E5
+  m221 446.5: E5
+  m221 447: E5
+  m222 447.5: D4 E4 G#4 B4
+  m222 448: E5 [D4 E4]
+  m222 448.5: C#4 E4 A4
+  m222 449: E5
+  m222 449.5: E5   (last onset heard by the judging point)

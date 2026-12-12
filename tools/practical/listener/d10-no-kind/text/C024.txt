@@ -1,0 +1,21 @@
+C024: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 44, time 173.5 (quarter notes from the start)
+judging point: time 181.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V
+chord to judge: V/vi in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 173.5
+--- expert (main)
+m43       168.00   a: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m43 168: E3 E4 G#4 B4
+  m43 170: E4 [E3 G#4 B4]
+  m43 171: E4 [E3 G#4 B4]
+  m44 172: E3 E4 G#4 B4
+  m44 173: E4 [E3 G#4 B4]
+  m44 173.5: E4 [E3 G#4 B4]   <== the moment
+  m44 174: E4 [E3 G#4 B4]
+  m44 175: E4 [E3 G#4 B4]
+  m44 175.5: E4 [E3 G#4 B4]
+  m45 176: E4 F4
+  m45 178: D4 [F4]
+  m46 180: D4 E4   (last onset heard by the judging point)

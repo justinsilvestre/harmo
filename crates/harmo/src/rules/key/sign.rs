@@ -32,6 +32,7 @@
 //! One test takes a key out of play again, at a new chord heard in it: `returns_to_key_before`.
 
 use crate::engine::model::{Category, Reading};
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::memory::key::KeyHeld;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
@@ -158,8 +159,10 @@ pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: 
 pub fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
     let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
     let over_dominant = |slice: &&Slice| slice.bass().is_some_and(|note| note.tpc == key.tonic + 1);
-    let leading_tone = |slice: &Slice| slice.notes.iter().any(|note| note.tpc == key.tonic + 5);
-    slices[index..].iter().take_while(|slice| slice.start < end).filter(over_dominant).any(leading_tone)
+    let leading_tone = |slice: &&Slice| slice.notes.iter().any(|note| note.tpc == key.tonic + 5);
+    let ahead = slices[index..].iter().take_while(|slice| slice.start < end);
+    let Some(dominant) = ahead.filter(over_dominant).find(leading_tone) else { return false };
+    !is_on(Alternative::SixFourMetre) || slices[index].metric_level > dominant.metric_level
 }
 
 /// Reports whether a note in the new key's scale and outside the old key's sounds from the slice up to the
