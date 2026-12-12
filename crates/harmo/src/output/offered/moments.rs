@@ -54,7 +54,7 @@ pub fn offered_moments(context: &CadenceContext) -> Vec<OfferedMoment> {
 /// Returns what the readings offered at the moment of `heard` hear there, as they stand when `heard` ends.
 pub fn offered_moment(context: &CadenceContext, heard: &Heard) -> OfferedMoment {
     let hearings = hear_offered(std::iter::once(*heard), context.config).remove(0);
-    let best = |heard: &Heard| OfferPool::heard(heard).map_or(0.0, |pool| pool.best);
+    let best = |heard: &Heard| OfferPool::for_offers(heard, context.config).map_or(0.0, |pool| pool.best);
     let recall_lag = context.config.recall_lag.unwrap_or(context.config.offer_lag);
     let bests = (best(heard), best(&heard.earlier(recall_lag)));
     let readings = hearings
@@ -92,7 +92,7 @@ fn heard_there(
             key: hearing.label.key.name(),
             figure: hearing.label.figure(),
             score_gap: best
-                - OfferPool::heard(heard)
+                - OfferPool::for_offers(heard, context.config)
                     .map_or(heard.score(hearing.hypothesis), |pool| pool.score(heard, hearing.hypothesis)),
             recalled: hearing.recalled,
         },

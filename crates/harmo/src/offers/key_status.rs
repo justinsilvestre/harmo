@@ -73,12 +73,17 @@ impl KeyRivalry {
     }
 }
 
-/// Returns the key status of the slice heard now from the latest beam heard, or in the search that holds a listener
-/// state, from the readings offered with the default settings (`states`).
-pub fn key_status_at(heard: &Heard) -> Option<KeyStatus> {
-    if heard.merged().at_every_slice {
-        return states::key_status_by_states(heard, &OfferConfig::default());
+/// Returns the key status of the slice heard now under `config`: where the listener states offer the readings, from
+/// the readings offered (`states`); otherwise from the latest beam heard (`key_status_at`).
+pub fn key_status_with(heard: &Heard, config: &OfferConfig) -> Option<KeyStatus> {
+    match config.offers_by_states(heard) {
+        true => states::key_status_by_states(heard, config),
+        false => key_status_at(heard),
     }
+}
+
+/// Returns the key status of the slice heard now from the latest beam heard.
+pub fn key_status_at(heard: &Heard) -> Option<KeyStatus> {
     let (beam, at) = (heard.latest_beam()?, heard.now());
     let leader = beam.first()?;
     let key = heard.segment_at(leader, at)?.function.key;

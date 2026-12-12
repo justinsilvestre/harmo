@@ -12,7 +12,7 @@ use crate::offers::offered::holders::offered_holders;
 
 /// Returns the key status of the slice heard now from the readings offered for it under `config`.
 pub fn key_status_by_states(heard: &Heard, config: &OfferConfig) -> Option<KeyStatus> {
-    let pool = OfferPool::heard(heard)?;
+    let pool = OfferPool::for_offers(heard, config)?;
     let offered = offered_holders(heard, &pool, config);
     let &(leader, first) = offered.first()?;
     let rival =

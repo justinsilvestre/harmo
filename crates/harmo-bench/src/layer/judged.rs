@@ -106,7 +106,7 @@ pub fn layer_key_verdicts(experts: &PieceExperts, keys: &[Vec<LayerKey>]) -> Vec
 /// Returns the reading that stands for each key and each chord offered by layer for the slice heard now.
 pub fn layer_readings(heard: &Heard, config: &EvalConfig) -> (Vec<LayerKey>, Vec<Label>) {
     let (Some(pool), Some((_, candidates))) =
-        (OfferPool::heard(heard), layer_candidates(heard, &config.offers))
+        (OfferPool::for_offers(heard, &config.offers), layer_candidates(heard, &config.offers))
     else {
         return (vec![], vec![]);
     };

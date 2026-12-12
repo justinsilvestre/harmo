@@ -4,6 +4,7 @@ use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::model::{Function, KeyHypothesisId};
 use crate::heard::Heard;
+use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::MomentNotes;
 use crate::theory::label::Label;
 use std::collections::BinaryHeap;
@@ -35,10 +36,21 @@ impl OfferPool {
     /// Returns the pool of the beam after the last slice heard, the hypotheses held beside it,
     /// and the hearings merged since the moment, or `None` if that beam is empty or not stored.
     pub fn heard(heard: &Heard) -> Option<OfferPool> {
+        OfferPool::gathered(heard, false)
+    }
+
+    /// Returns the pool from which `config` offers the readings of the moment heard: where the listener states offer
+    /// them, with every past recorded, whatever its standing, since how far a past stands below the best decides
+    /// nothing there; otherwise the pool of `heard`.
+    pub fn for_offers(heard: &Heard, config: &OfferConfig) -> Option<OfferPool> {
+        OfferPool::gathered(heard, config.offers_by_states(heard))
+    }
+
+    fn gathered(heard: &Heard, keeps_every_past: bool) -> Option<OfferPool> {
         let mut pool = OfferPool::of_beam(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
-        pool.add_merged(heard);
+        pool.add_merged(heard, keeps_every_past);
         if heard.merged().at_every_slice {
             pool.leave_out_pasts_sharpened(heard);
         }
@@ -94,16 +106,13 @@ impl OfferPool {
     /// Adds the hearings of the moment that were merged into a hypothesis on the path of one in the pool after the
     /// moment (where a segment began, or at any slice in the search that holds a listener state),
     /// and those merged into them in turn, each at its standing,
-    /// while that stays within the margin at which the search recorded them, outside the search that holds a
-    /// listener state.
-    fn add_merged(&mut self, heard: &Heard) {
+    /// while that stays within the margin at which the search recorded them, unless `keeps_every_past`.
+    fn add_merged(&mut self, heard: &Heard, keeps_every_past: bool) {
         let merged = heard.merged();
         if merged.margin <= 0.0 {
             return;
         }
-        // In the search that holds a listener state, how far a past stands below the best decides nothing: it is
-        // kept whatever its standing, and the notes judge it (`leave_out_pasts_sharpened`).
-        let floor = if merged.at_every_slice { f32::NEG_INFINITY } else { self.best - merged.margin };
+        let floor = if keeps_every_past { f32::NEG_INFINITY } else { self.best - merged.margin };
         let mut queue: BinaryHeap<Standing> = BinaryHeap::new();
         for &hypothesis in &self.hypotheses {
             let score = heard.score(hypothesis);

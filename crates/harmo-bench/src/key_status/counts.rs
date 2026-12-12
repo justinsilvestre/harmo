@@ -8,7 +8,7 @@ use crate::runner::{BenchPiece, EvalConfig, slice_values_by_frame};
 use crate::stability::count_changes;
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
-use harmo::offers::key_status::{KeyStatus, key_status_at};
+use harmo::offers::key_status::{KeyStatus, key_status_with};
 use harmo::theory::label::Label;
 use serde::{Deserialize, Serialize};
 
@@ -69,7 +69,7 @@ pub fn key_status_frames(
 ) -> Vec<Option<KeyStatus>> {
     let slices = &piece.slices;
     let per_slice: Vec<Option<KeyStatus>> = Heard::moments(analysis, slices, config.offers.offer_lag)
-        .map(|heard| key_status_at(&heard))
+        .map(|heard| key_status_with(&heard, &config.offers))
         .collect();
     slice_values_by_frame(slices, count, &per_slice)
 }

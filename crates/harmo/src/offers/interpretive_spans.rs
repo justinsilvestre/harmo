@@ -57,7 +57,7 @@ pub fn is_interpretive(
 ) -> bool {
     let at = segment.slices.0;
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
-    if heard.merged().at_every_slice {
+    if config.offers_by_states(&heard) {
         return holds_more_than_one_reading(&heard, config);
     }
     let Some(pool) = heard.latest_beam().and_then(|beam| OfferPool::of_beam(&heard, beam)) else {
@@ -78,5 +78,5 @@ pub fn is_interpretive(
 /// than one: an open question answered both ways, or readings held apart. What the states hold marks the span, not
 /// how close two readings score.
 fn holds_more_than_one_reading(heard: &Heard, config: &OfferConfig) -> bool {
-    OfferPool::heard(heard).is_some_and(|pool| offered_holders(heard, &pool, config).len() > 1)
+    OfferPool::for_offers(heard, config).is_some_and(|pool| offered_holders(heard, &pool, config).len() > 1)
 }

@@ -22,7 +22,7 @@ pub fn lagged_beam(analysis: &Analysis, slices: &[Slice], at: usize, lag: f64) -
 
 pub fn offered_at(analysis: &Analysis, slices: &[Slice], at: usize, config: &OfferConfig) -> Vec<Label> {
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
-    OfferPool::heard(&heard).map_or(vec![], |pool| offered_from(&heard, &pool, config))
+    OfferPool::for_offers(&heard, config).map_or(vec![], |pool| offered_from(&heard, &pool, config))
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers under the offer count and margin.
@@ -60,7 +60,7 @@ pub fn offered_sourced(
     pool: &OfferPool,
     config: &OfferConfig,
 ) -> Vec<(KeyHypothesisId, Label, &'static str)> {
-    if heard.merged().at_every_slice {
+    if config.offers_by_states(heard) {
         return offered_by_states(heard, pool, config);
     }
     let mut offered: Vec<(KeyHypothesisId, Label)> = Vec::new();

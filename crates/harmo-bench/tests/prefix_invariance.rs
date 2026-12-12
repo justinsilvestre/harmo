@@ -18,7 +18,7 @@
 
 use crate::common::{
     PIECES, Setup, corpus_manifest, default_setup, evidence_setup, is_evidence_run, listener_setup,
-    read_piece,
+    listener_states_setup, read_piece,
 };
 use harmo::engine::history::ReadingHistory;
 use harmo::engine::ruleset::RuleSet;
@@ -82,6 +82,13 @@ fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_held_by_evidenc
 fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_holding_a_listener_state() {
     if is_evidence_run("prefix invariance when holding a listener state") {
         assert_prefix_invariance(listener_setup);
+    }
+}
+
+#[test]
+fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_offered_by_the_listener_states() {
+    if is_evidence_run("prefix invariance when offered by the listener states") {
+        assert_prefix_invariance(listener_states_setup);
     }
 }
 

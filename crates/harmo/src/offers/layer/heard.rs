@@ -33,10 +33,10 @@ pub fn layer_offers_at(
 /// from the latest beam heard. In the search that holds a listener state, they are the keys, chords and numerals
 /// of the readings offered whole: a layer's shortfall is a score, and score decides nothing that is offered.
 pub fn layer_offers_heard(heard: &Heard, config: &OfferConfig) -> LayerOffers {
-    let Some(pool) = OfferPool::heard(heard) else {
+    let Some(pool) = OfferPool::for_offers(heard, config) else {
         return LayerOffers::default();
     };
-    if heard.merged().at_every_slice {
+    if config.offers_by_states(heard) {
         let mut offers = LayerOffers::default();
         add_whole_readings(&mut offers, &offered_from(heard, &pool, config));
         return offers;
@@ -86,13 +86,13 @@ pub fn layer_offers_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) 
 /// Returns the best score of the latest beam heard and the hypotheses of that beam whose readings may be
 /// offered one layer at a time: those within the largest layer margin of the best, best first.
 pub fn layer_candidates(heard: &Heard, config: &OfferConfig) -> Option<(f32, Vec<KeyHypothesisId>)> {
-    let pool = OfferPool::heard(heard)?;
+    let pool = OfferPool::for_offers(heard, config)?;
     Some(candidates_from(heard, &pool, config))
 }
 
 /// Returns the best score of `pool` and its hypotheses within the largest layer margin of the best.
 fn candidates_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> (f32, Vec<KeyHypothesisId>) {
-    if heard.merged().at_every_slice {
+    if config.offers_by_states(heard) {
         return (pool.best, pool.hypotheses.clone());
     }
     let limits = config.layer_limits();
@@ -111,8 +111,8 @@ type LayerStep<'a> = (&'static str, &'a dyn Fn(&mut LayerOffers));
 /// of the best hypothesis holding it (infinite where none is held), whether every holder within the chord margin
 /// is a merged past, and whether the notes of the moment support the best holder's chord: for diagnosis.
 pub fn layer_chord_sources(heard: &Heard, config: &OfferConfig) -> Vec<LayerChordSource> {
-    let Some(pool) = OfferPool::heard(heard) else { return vec![] };
-    let by_states = heard.merged().at_every_slice;
+    let Some(pool) = OfferPool::for_offers(heard, config) else { return vec![] };
+    let by_states = config.offers_by_states(heard);
     let mut offers = if by_states { LayerOffers::default() } else { layer_offers_from(heard, &pool, config) };
     let mut sources: Vec<&'static str> = vec!["margin"; offers.chords.len()];
     let steps: [LayerStep; 6] = [

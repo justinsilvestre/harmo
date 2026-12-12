@@ -31,7 +31,7 @@ pub fn write_sources(
     let per_slice: Vec<Vec<Traced>> = (0..slices.len())
         .map(|at| {
             let heard = Heard::at(analysis, slices, at, config.offer_lag);
-            let Some(pool) = OfferPool::heard(&heard) else { return vec![] };
+            let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
             let notes = MomentNotes::of(&heard);
             offered_sourced(&heard, &pool, config)
                 .into_iter()

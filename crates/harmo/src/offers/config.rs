@@ -5,6 +5,7 @@ use super::offer::filter::OfferFilter;
 use super::offer::related_keys::RelatedKeyOffers;
 use super::offer::{OFFER_RULES, PIVOT_RULES};
 use crate::engine::search::Config;
+use crate::heard::Heard;
 
 #[derive(Clone, Debug)]
 pub struct OfferConfig {
@@ -43,6 +44,9 @@ pub struct OfferConfig {
     /// the readings held in the beam or beside it and those the offer rules add; where unset, they are ranked
     /// among the held readings by their standing.
     pub merged_offers: Option<usize>,
+    /// In the search that holds a listener state, whether what is offered, whether a span is marked open and whether
+    /// its key is open come from the states held rather than from score (see `offered::by_states`).
+    pub offer_by_states: bool,
 }
 
 /// The default delay, in quarter notes, at which the readings offered are judged once settled: two bars of 4/4.
@@ -77,6 +81,12 @@ impl OfferConfig {
         config
     }
 
+    /// Reports whether the readings of the moment heard are offered by the listener states: with `offer_by_states`
+    /// set, in the search that holds a listener state.
+    pub fn offers_by_states(&self, heard: &Heard) -> bool {
+        self.offer_by_states && heard.merged().at_every_slice
+    }
+
     pub fn layer_limits(&self) -> LayerLimits {
         LayerLimits {
             count: self.offer_count,
@@ -108,6 +118,7 @@ impl Default for OfferConfig {
             recall_lag: None,
             offer_rules_off: 0,
             merged_offers: Some(1),
+            offer_by_states: false,
         }
     }
 }

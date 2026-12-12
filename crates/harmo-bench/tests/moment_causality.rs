@@ -27,7 +27,7 @@
 
 use crate::common::{
     PIECES, Setup, corpus_manifest, default_setup, evidence_setup, is_evidence_run, listener_setup,
-    read_piece,
+    listener_states_setup, read_piece,
 };
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::{Heard, lagged_slice};
@@ -62,6 +62,13 @@ fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_held_b
 fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_holding_a_listener_state() {
     if is_evidence_run("moment causality when holding a listener state") {
         assert_moment_causality(listener_setup);
+    }
+}
+
+#[test]
+fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_offered_by_the_listener_states() {
+    if is_evidence_run("moment causality when offered by the listener states") {
+        assert_moment_causality(listener_states_setup);
     }
 }
 

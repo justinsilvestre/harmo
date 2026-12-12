@@ -4,8 +4,7 @@
 use crate::engine::model::Category;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::trace::difference::RuleDifference;
-use crate::offers::key_status::states::key_status_by_states;
-use crate::offers::key_status::{KeyRival, KeyRivalry, key_rivalry, key_status_at, label_rivalry};
+use crate::offers::key_status::{KeyRival, KeyRivalry, key_rivalry, key_status_with, label_rivalry};
 use crate::output::analysis::{ReadingOutput, reading_output};
 use crate::output::offers::OfferContext;
 use crate::score::slicing::measure_at;
@@ -48,10 +47,7 @@ pub struct RivalKeyOutput {
 
 /// Returns the key status of the context's slice, or `None` when the beam holds no reading of it.
 pub fn key_status_output(context: &OfferContext) -> Option<KeyStatusOutput> {
-    let status = match context.heard.merged().at_every_slice {
-        true => key_status_by_states(context.heard, context.config)?,
-        false => key_status_at(context.heard)?,
-    };
+    let status = key_status_with(context.heard, context.config)?;
     let leading_reading = held_reading(context, status.leader);
     let is_near =
         |rival: &KeyRival| status.open_by_states.is_some() || rival.gap <= context.config.key_offer_margin;
