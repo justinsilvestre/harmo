@@ -64,6 +64,6 @@ fn embellishments_resolving_over_the_bass_settle_the_chord() {
 
 #[test]
 fn a_bass_moving_before_the_embellishments_resolve_rules_the_chord_out() {
-    let passing = [("A", 45, 1, true), ("C", 60, 2, false), ("F", 65, 3, true), ("A", 69, 4, true)];
+    let passing = [("A", 45, 1, true), ("C", 60, 2, false), ("E", 64, 3, false), ("G", 67, 4, false)];
     assert_eq!(heard_from_six_four(&passing), Err(Ruled::ChangeNotReturned));
 }

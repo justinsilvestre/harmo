@@ -95,3 +95,26 @@ fn a_note_struck_again_that_began_outside_any_triad_rules_the_chord_out() {
     ]);
     assert_eq!(hear_through(&slices, chord("A#", Quality::Diminished), 1, 2), Err(Ruled::NoKind));
 }
+
+/// Hears C major over a line that moves from G by step to each of `line` in turn, a beat apart.
+fn heard_over_line(
+    line: &[(&'static str, i32)],
+) -> Result<harmo::engine::chord::listening::ChordListening, Ruled> {
+    let lower = [("C", 48, 1, false), ("E", 64, 2, false)];
+    let mut specs: Vec<(f64, Vec<Spec>)> = vec![(0.0, C_MAJOR.to_vec())];
+    for (beat, &(name, midi)) in line.iter().enumerate() {
+        specs.push(((beat + 1) as f64, [lower.as_slice(), &[(name, midi, 3, true)]].concat()));
+    }
+    let specs: Vec<(f64, &[Spec])> = specs.iter().map(|(at, notes)| (*at, notes.as_slice())).collect();
+    hear_through(&slices(&specs), chord("C", Quality::Major), 0, line.len())
+}
+
+#[test]
+fn two_passing_tones_filling_a_fourth_leave_the_chord_going_on() {
+    assert!(heard_over_line(&[("A", 69), ("B", 71), ("C", 72)]).is_ok());
+}
+
+#[test]
+fn a_passing_tone_that_resolves_to_a_neighbor_tone_rules_the_chord_out() {
+    assert_eq!(heard_over_line(&[("A", 69), ("Bb", 70), ("A", 69), ("G", 67)]), Err(Ruled::NoKind));
+}

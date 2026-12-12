@@ -12,14 +12,17 @@
 //! anticipation only where it belongs to the next chord (Kostka, Payne and Almén 2023, pp. 186, 209): it is
 //! held until the chord changes, and rules the chord out if its line moves on first.
 //!
-//! Whether the tones a passing tone connects may be nonchord tones themselves is open (KPA p. 187 against
-//! Burstein and Straus 2016, p. 129), so a note that follows another note outside the chord is judged as any other.
+//! A nonchord tone's resolution is judged too: while the chord goes on, the note a nonchord tone moves to must be
+//! a member of it, or, for a passing tone, another passing tone going on in the same direction (`resolution`).
+//! Whether the tone before a nonchord tone may be outside the chord is left open (Kostka, Payne and Almén 2023,
+//! pp. 187, 195, against Burstein and Straus 2016, p. 129), so a note that follows another note outside the chord
+//! is judged as any other.
 
 use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::rules::chord::nonchord_tone::{Motion, NoteLine, pedal_onset};
+use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine, pedal_onset};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
 use crate::score::slicing::{Slice, SliceNote};
@@ -102,19 +105,59 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
             .held_bass
             .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
     let is_bass = context.slices[onset].bass().is_some_and(|bass| bass.midi == line.note().midi);
-    if line.kind(held_into_chord, began_as_chord_tone).is_some() || (began_as_chord_tone && is_bass) {
+    if began_as_chord_tone && is_bass {
         return Verdict::Explained;
+    }
+    if let Some(kind) = line.kind(held_into_chord, began_as_chord_tone) {
+        return resolution(context, line, kind);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
         return Verdict::NotYetShown;
     }
     match (line.approach(), line.departure()) {
         (Motion::Leap(_), Motion::Leap(_)) => Verdict::AwaitsNextChord,
-        (Motion::Silence, Motion::Step(_)) => Verdict::Explained,
+        (Motion::Silence, Motion::Step(_)) => resolution(context, line, NonchordKind::Appoggiatura),
         (_, Motion::Silence) => Verdict::Explained,
         (_, Motion::Beyond) => Verdict::NotYetShown,
         _ => Verdict::NoKind,
     }
+}
+
+/// Judges a note outside the context's chord whose line makes a nonchord tone of `kind` by the note it resolves
+/// to. While the chord goes on, that note must be a member of it: an embellishing tone "resolves to the chord
+/// tone" (Burstein and Straus 2016, p. 285), a neighbor tone leaves a chord tone and returns to it and a passing
+/// tone fills the space between two chord tones (p. 129), and "the antecedent and consequent note of each
+/// nonchord tone must be consonant (chord tones)" (Condit-Schultz et al. 2018, p. 68, rule 1). Kostka, Payne and
+/// Almén let the tones a passing tone connects be nonchord tones themselves, as in two passing tones filling a
+/// fourth (2023, p. 187), as Condit-Schultz et al. do for a double passing tone (p. 68, rule 4g), so a passing
+/// tone may resolve to another passing tone in the same direction, which is judged in its turn. A note that
+/// resolves after the chord has changed is not judged by it, nor are the kinds whose resolution is no next note
+/// of the chord: the pedal point, the neighbor group, the anticipation and the embellished suspension.
+fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) -> Verdict {
+    use NonchordKind::{Anticipation, EmbellishedSuspension, NeighborGroup, PedalPoint};
+    if matches!(kind, PedalPoint | NeighborGroup | Anticipation | EmbellishedSuspension) {
+        return Verdict::Explained;
+    }
+    let Some((slice, index)) = line.next_at else { return Verdict::Explained };
+    if slice > context.index {
+        return Verdict::NotYetShown;
+    }
+    let next = context.slices[slice].notes[index];
+    let is_member = context.chord.member_index_enharmonic(next.tpc).is_some();
+    match is_member
+        || (kind == NonchordKind::PassingTone && continues_run(context.slices, slice, line, &next))
+    {
+        true => Verdict::Explained,
+        false => Verdict::NoKind,
+    }
+}
+
+/// Reports whether the note a passing tone resolves to, struck at slice `at`, is a passing tone itself, going on
+/// in the same direction.
+fn continues_run(slices: &[Slice], at: usize, line: &NoteLine, next: &SliceNote) -> bool {
+    let next_line = NoteLine::of(slices, at, next);
+    next_line.kind(false, false) == Some(NonchordKind::PassingTone)
+        && next_line.departure() == line.departure()
 }
 
 /// Reports whether a note struck at slice `onset` goes on a pitch class that its line has sounded since an earlier
