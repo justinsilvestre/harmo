@@ -1,0 +1,72 @@
+//! Traces which step of the offering added each reading offered at each labelled frame, for diagnosis.
+//! Writes nothing unless `HARMO_OFFER_SOURCES` names a directory.
+
+use super::lists::{letter, reading_text};
+use crate::practical::tally::OfferedVerdict;
+use crate::runner::BenchPiece;
+use harmo::engine::search::Analysis;
+use harmo::heard::Heard;
+use harmo::offers::config::OfferConfig;
+use harmo::offers::evidence::notes::MomentNotes;
+use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offered::holders::offered_sourced;
+use harmo::score::frames::frame_slices;
+use std::fmt::Write as _;
+
+/// A reading offered, with the step that added it, its holder's gap, whether the holder is a merged past, and
+/// whether it passes the evidence tests: support so far, stated by the slice, and supported at the moment.
+type Traced = (String, &'static str, f32, bool, bool, bool, bool);
+
+/// Writes one line per reading offered at each labelled frame: the frame, its slice, the reading's place, the
+/// reading, the step that added it, its holder's gap below the best, whether its holder is a merged past, its
+/// verdicts on the whole label, the key and the chord, and the three evidence tests.
+pub fn write_sources(
+    analysis: &Analysis,
+    piece: &BenchPiece,
+    config: &OfferConfig,
+    (verdicts, labelled): (&[Vec<OfferedVerdict>], &[bool]),
+) {
+    let Ok(dir) = std::env::var("HARMO_OFFER_SOURCES") else { return };
+    let slices = &piece.slices;
+    let per_slice: Vec<Vec<Traced>> = (0..slices.len())
+        .map(|at| {
+            let heard = Heard::at(analysis, slices, at, config.offer_lag);
+            let Some(pool) = OfferPool::heard(&heard) else { return vec![] };
+            let notes = MomentNotes::of(&heard);
+            offered_sourced(&heard, &pool, config)
+                .into_iter()
+                .map(|(h, label, source)| {
+                    let support = notes.support_so_far(&heard, h, &label);
+                    let states = notes.states(label.chord(), label.bass());
+                    let moment = notes.supports_at_moment(&label);
+                    (
+                        reading_text(&label),
+                        source,
+                        pool.best - pool.score(&heard, h),
+                        pool.is_merged(h),
+                        support,
+                        states,
+                        moment,
+                    )
+                })
+                .collect()
+        })
+        .collect();
+    let mut text = String::new();
+    for (frame, slice) in frame_slices(slices, verdicts.len()).into_iter().enumerate() {
+        if !labelled[frame] {
+            continue;
+        }
+        let offers = per_slice.get(slice).map_or(&[][..], |offers| &offers[..]);
+        for (place, ((reading, source, gap, merged, support, states, moment), verdict)) in
+            offers.iter().zip(&verdicts[frame]).enumerate()
+        {
+            let [whole, key, chord] = [verdict.kind.category(), verdict.key, verdict.chord].map(letter);
+            let _ = writeln!(
+                text,
+                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}"
+            );
+        }
+    }
+    let _ = std::fs::write(format!("{dir}/{}.tsv", piece.id), text);
+}

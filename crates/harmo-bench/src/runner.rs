@@ -392,6 +392,7 @@ fn settled_counts(
     let labelled: Vec<bool> = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
     let counts = offered_counts(&experts, &verdicts, &piece.thin);
     let lists = OfferedLists::new(&offered, &verdicts, &labelled);
+    super::offered::sources::write_sources(analysis, piece, &settled.offers, (&verdicts, &labelled));
     (counts, lists, verdicts)
 }
 

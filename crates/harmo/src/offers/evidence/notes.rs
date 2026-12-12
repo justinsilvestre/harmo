@@ -112,6 +112,14 @@ impl MomentNotes {
             .collect()
     }
 
+    /// Reports whether the notes of the moment itself support the reading's chord: its bass is the lowest note
+    /// sounding at the moment, and it fits the notes of the moment's slice or beat nearly as well as any chord.
+    /// For diagnosis.
+    pub fn supports_at_moment(&self, label: &Label) -> bool {
+        self.lowest.last() == Some(&pitch_class(label.bass()))
+            && self.windows.iter().any(|window| fits_nearly_best(label.chord(), window))
+    }
+
     fn is_bass_lowest(&self, label: &Label) -> bool {
         self.lowest.contains(&pitch_class(label.bass()))
     }

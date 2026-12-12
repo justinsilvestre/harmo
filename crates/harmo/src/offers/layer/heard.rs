@@ -86,3 +86,57 @@ fn candidates_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> (f3
     let reach = limits.key_margin.max(limits.chord_margin).max(limits.numeral_margin);
     (pool.best, pool.within(heard, reach).collect())
 }
+
+/// A chord offered by layer, with the step that added it, its shortfall, whether only merged pasts hold it within the
+/// chord margin, and whether the notes of the moment support it.
+pub type LayerChordSource = (ChordName, &'static str, f32, bool, bool);
+
+/// A step of `layer_offers_heard` that adds chords, by name.
+type LayerStep<'a> = (&'static str, &'a dyn Fn(&mut LayerOffers));
+
+/// Returns the chords that `layer_offers_heard` offers, in its order, each with the step that added it, the shortfall
+/// of the best hypothesis holding it (infinite where none is held), whether every holder within the chord margin
+/// is a merged past, and whether the notes of the moment support the best holder's chord: for diagnosis.
+pub fn layer_chord_sources(heard: &Heard, config: &OfferConfig) -> Vec<LayerChordSource> {
+    let Some(pool) = OfferPool::heard(heard) else { return vec![] };
+    let mut offers = layer_offers_from(heard, &pool, config);
+    let mut sources: Vec<&'static str> = vec!["margin"; offers.chords.len()];
+    let steps: [LayerStep; 6] = [
+        ("figure", &|o| add_figures(o, (heard, &pool), config)),
+        ("rootless", &|o| add_rootless(o, (heard, &pool), config)),
+        ("triad", &|o| add_triad(o, (heard, &pool), config)),
+        ("arpeggio", &|o| add_arpeggio(o, (heard, &pool), config)),
+        ("moment_bass", &|o| add_moment_bass(o, (heard, &pool), config)),
+        ("sixth", &|o| add_sixth(o, (heard, &pool), config)),
+    ];
+    for (name, step) in steps {
+        step(&mut offers);
+        sources.resize(offers.chords.len(), name);
+    }
+    add_parallel_key(&mut offers, (heard, &pool));
+    add_tonicized_key(&mut offers, (heard, &pool));
+    sources.resize(offers.chords.len(), "?");
+    add_whole_readings(&mut offers, &offered_from(heard, &pool, config));
+    sources.resize(offers.chords.len(), "whole");
+    let notes = crate::offers::evidence::notes::MomentNotes::of(heard);
+    let margin = config.layer_limits().chord_margin;
+    offers
+        .chords
+        .iter()
+        .zip(sources)
+        .map(|(&chord, source)| {
+            let holders: Vec<(KeyHypothesisId, f32, Label)> = pool
+                .hypotheses
+                .iter()
+                .filter_map(|&h| Some((h, pool.score(heard, h), heard.reading_at(h, heard.now())?)))
+                .filter(|(_, _, l)| ChordName::of(l) == chord)
+                .collect();
+            let best = holders.iter().max_by(|a, b| a.1.total_cmp(&b.1));
+            let shortfall = best.map_or(f32::INFINITY, |b| pool.best - b.1);
+            let within: Vec<_> = holders.iter().filter(|(_, s, _)| pool.best - s <= margin).collect();
+            let merged_only = !within.is_empty() && within.iter().all(|(h, _, _)| pool.is_merged(*h));
+            let support = best.is_some_and(|(_, _, l)| notes.supports_at_moment(l));
+            (chord, source, shortfall, merged_only, support)
+        })
+        .collect()
+}

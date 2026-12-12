@@ -79,6 +79,7 @@ pub fn layer_alternatives(
         slice_values_by_frame(slices, count, &per_slice).into_iter().unzip();
     let (key_verdicts, chord_verdicts) =
         (layer_key_verdicts(experts, &keys), experts.offered_verdicts(&chords));
+    write_layer_sources(analysis, piece, (count, config), &chord_verdicts, experts);
     let mut counts = LayerAlternatives::default();
     for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {
         counts.frames += 1;
@@ -135,4 +136,42 @@ pub fn layer_readings(heard: &Heard, config: &EvalConfig) -> (Vec<LayerKey>, Vec
             })
     };
     (keys, offers.chords.iter().filter_map(|&c| chord(c)).collect())
+}
+
+/// Writes, where `HARMO_OFFER_SOURCES` names a directory, one line per chord offered by layer at each labelled frame:
+/// the frame, its place, the chord, the step that added it, its shortfall, whether only merged pasts hold it within
+/// the margin, whether the notes of the moment support its best holder's chord, and its verdict on the chord alone.
+fn write_layer_sources(
+    analysis: &Analysis,
+    piece: &BenchPiece,
+    (count, config): (usize, &EvalConfig),
+    verdicts: &[Vec<OfferedVerdict>],
+    experts: &PieceExperts,
+) {
+    use std::fmt::Write as _;
+    let Ok(dir) = std::env::var("HARMO_OFFER_SOURCES") else { return };
+    let slices = &piece.slices;
+    let per_slice: Vec<Vec<harmo::offers::layer::heard::LayerChordSource>> = (0..slices.len())
+        .map(|at| {
+            harmo::offers::layer::heard::layer_chord_sources(
+                &Heard::at(analysis, slices, at, config.offers.offer_lag),
+                &config.offers,
+            )
+        })
+        .collect();
+    let by_frame = slice_values_by_frame(slices, count, &per_slice);
+    let mut text = String::new();
+    for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {
+        for (place, ((chord, source, shortfall, merged, support), verdict)) in
+            by_frame[frame].iter().zip(&verdicts[frame]).enumerate()
+        {
+            let letter = crate::offered::lists::letter(verdict.chord);
+            let _ = writeln!(
+                text,
+                "{frame}\t{place}\t{}\t{source}\t{shortfall:.3}\t{merged}\t{support}\t{letter}",
+                chord.name()
+            );
+        }
+    }
+    let _ = std::fs::write(format!("{dir}/{}.layer.tsv", piece.id), text);
 }
