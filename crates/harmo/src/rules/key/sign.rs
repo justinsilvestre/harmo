@@ -177,7 +177,7 @@ pub fn has_accidental_ahead(old: Key, new: Key, slices: &[Slice], index: usize) 
 }
 
 /// Reports whether a piece may open on the chord in the key: as its tonic triad, or as its dominant.
-fn is_opening_chord(chord: Chord, key: Key) -> bool {
+pub fn is_opening_chord(chord: Chord, key: Key) -> bool {
     (chord.root == key.tonic || is_dominant_of(chord, key)) && is_diatonic_chord(chord, key)
 }
 

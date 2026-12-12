@@ -14,6 +14,7 @@
 //! the notes so far (Temperley 2001, pp. 169, 181), until a sign of it settles it: its tonic after its dominant.
 
 use crate::engine::model::KeySegment;
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, new_key, settle_mode,
@@ -108,7 +109,11 @@ impl KeyPlay {
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
         match cadence(before.lead, &heard) {
             Some(key) if local.is_some_and(|local| local.tonic == key.tonic) => {
-                KeyPlay { in_play: Some(key), cadence_open: true, opening: false, ..play }
+                let open = KeyPlay { in_play: Some(key), cadence_open: true, opening: false, ..play };
+                match is_on(Alternative::ConfirmAtArrival) {
+                    true => open.confirmed(),
+                    false => open,
+                }
             }
             Some(key) if key.tonic == held.tonic => {
                 KeyPlay { in_play: None, cadence_open: false, opening: false, ..play }
@@ -131,11 +136,22 @@ impl KeyPlay {
                 if has_accidental_ahead(local, self.established, slices, at) {
                     KeyPlay { cadence_open: false, ..self }
                 } else {
-                    KeyPlay { established: local, in_play: None, cadence_open: false, ..self }
+                    self.confirmed()
                 }
             }
             _ if at == chord_start => KeyPlay { cadence_open: false, ..self },
             _ => self,
+        }
+    }
+
+    /// Returns the keys in play once a cadence confirms the key in play: the key before is dropped, unless the
+    /// trial of decision 7's alternative keeps it until the key in play's span ends.
+    fn confirmed(self) -> KeyPlay {
+        match (self.in_play, is_on(Alternative::KeepKeyBefore)) {
+            (Some(local), false) => {
+                KeyPlay { established: local, in_play: None, cadence_open: false, ..self }
+            }
+            _ => KeyPlay { cadence_open: false, ..self },
         }
     }
 
