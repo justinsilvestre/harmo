@@ -1,0 +1,57 @@
+U002: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 113, time 449 (quarter notes from the start)
+judging point: time 457 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I | Bb: I
+reading to judge:
+In C major (C).
+
+The notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 9 chords:
+  - bVII: B-flat major triad, root position (Bb-D-F)
+  - bIII64: E-flat major triad, second inversion (Eb-G-Bb)
+  - viio64/IV: E diminished triad, second inversion (E-G-Bb)
+  - V2/IV: C dominant seventh, third inversion (C-E-G-Bb)
+  - v6: G minor triad, first inversion (G-Bb-D)
+  - IV: F major triad, root position (F-A-C)
+  - ii6: D minor triad, first inversion (D-F-A)
+  - ii2: D minor seventh, third inversion (D-F-A-C)
+  - i: C minor triad, root position (C-Eb-G)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 449
+--- expert (main)
+m112      444.00   Bb: V [FM]
+m112      446.00   Bb: V7 [FMm7]
+m113      448.00   Bb: I [BbM]
+--- expert (B)
+m112      444.00   Bb: V [FM]
+m113      448.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m111 441: D5 F5
+  m111 442: F5 Bb5
+  m111 443: Bb5 D6
+  m112 444: F2 D6 F6
+  m112 445: B5 D6 [F2]
+  m112 445.5: F3 [B5 D6]
+  m112 446: F3 C6 Eb6
+  m112 446.5: F3 [C6 Eb6]
+  m112 447: F3 A5 C6
+  m112 447.5: F3 [A5 C6]
+  m113 448: Bb2 Bb5
+  m113 449: Bb4   <== the moment
+  m113 450: Bb1
+  m114 452: Bb1 Bb2
+  m114 452.5: C3 [Bb1]
+  m114 452.75: D3 [Bb1]
+  m114 453: Eb3
+  m114 453.25: F3
+  m114 453.5: G3
+  m114 453.75: A3
+  m114 454: Bb3
+  m114 454.25: C4
+  m114 454.5: D4
+  m114 454.75: Eb4
+  m114 455: F4
+  m114 455.25: G4
+  m114 455.5: A4
+  m114 455.75: Bb4
+  m115 456: C5
+  m115 456.5: D5
+  m115 457: Eb5   (last onset heard by the judging point)

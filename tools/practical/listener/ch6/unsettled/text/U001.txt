@@ -1,0 +1,51 @@
+U001: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 152, time 606 (quarter notes from the start)
+judging point: time 614 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: viio6
+reading to judge:
+In F-sharp minor (f#).
+
+So far F-sharp has sounded over F-sharp in the bass: its root not yet clear. It could be any of these 2 chords:
+  - viio6/VII: D-sharp diminished triad, first inversion (D#-F#-A)
+  - V43/VII: B dominant seventh, second inversion (B-D#-F#-A)
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 606
+--- expert (main)
+m150      598.00   E: IV [AM]
+m151      600.00   E: I6 [EM]
+m151      602.00   E: It6/iv [D#It+6]
+m152      604.00   E: I [EM]
+m152      606.00   E: viio6 [D#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m150 598: A2
+  m150 598.5: E3 A3 D#4 E4 [A2]
+  m150 599: E3 A3 D#4 E4 [A2]
+  m150 599.5: E3 A3 D#4 E4 [A2]
+  m151 600: G#2
+  m151 600.5: E3 G#3 E4 [G#2]
+  m151 601: E3 G#3 E4 [G#2]
+  m151 601.5: E3 G#3 E4 [G#2]
+  m151 602: F1 F2
+  m151 602.5: E3 A3 D#4 E4 [F1 F2]
+  m151 603: E3 A3 D#4 E4 [F1 F2]
+  m151 603.5: E3 A3 D#4 E4 [F1 F2]
+  m152 604: E2
+  m152 604.5: E3 G#3 E4 [E2]
+  m152 605: E3 G#3 E4 [E2]
+  m152 605.5: E3 G#3 E4 [E2]
+  m152 606: F#1 F#2   <== the moment
+  m152 606.5: E3 A3 D#4 E4 [F#1 F#2]
+  m152 607: E3 A3 D#4 E4 [F#1 F#2]
+  m152 607.5: E3 A3 D#4 E4 [F#1 F#2]
+  m153 608: E2
+  m153 608.5: E3 G#3 E4 [E2]
+  m153 609: E3 G#3 E4 [E2]
+  m153 609.5: E3 G#3 E4 [E2]
+  m153 610: F1 F2
+  m153 610.5: E3 A3 D#4 E4 [F1 F2]
+  m153 611: E3 A3 D#4 E4 [F1 F2]
+  m153 611.5: E3 A3 D#4 E4 [F1 F2]
+  m154 612: E2
+  m154 612.5: E3 G#3 E4 [E2]
+  m154 613: E3 G#3 E4 [E2]
+  m154 613.5: E3 G#3 E4 [E2]
+  m154 614: F#1 F#2   (last onset heard by the judging point)

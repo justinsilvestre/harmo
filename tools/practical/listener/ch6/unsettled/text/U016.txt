@@ -1,0 +1,32 @@
+U016: quartets-beethoven-ludwig-van-op130-2, measure 60, time 318 (quarter notes from the start)
+judging point: time 326 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: bVI
+reading to judge:
+In B-flat major (Bb).
+
+The notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 13 chords:
+  - iio6: C diminished triad, first inversion (C-Eb-Gb)
+  - V64: F major triad, second inversion (F-A-C)
+  - V2/IV: B-flat dominant seventh, third inversion (Bb-D-F-Ab)
+  - viio64/IV: D diminished triad, second inversion (D-F-Ab)
+  - iii64: D minor triad, second inversion (D-F-A)
+  - I: B-flat major triad, root position (Bb-D-F)
+  - viiø2/ii: B half-diminished seventh, third inversion (B-D-F-A)
+  - I2: B-flat major seventh, third inversion (Bb-D-F-A)
+  - v6: F minor triad, first inversion (F-Ab-C)
+  - viio/ii: B diminished triad, root position (B-D-F)
+  - V65/ii: G dominant seventh, first inversion (G-B-D-F)
+  - V65: F dominant seventh, first inversion (F-A-C-Eb)
+  - viio: A diminished triad, root position (A-C-Eb)
+
+=== quartets-beethoven-ludwig-van-op130-2 around 318
+--- expert (main)
+m58       310.00   Bb: V [FM]
+m58       312.00   Bb: bVI [GbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m58 310: F2 F3 F4
+  m58 311: F2 F3 F4
+  m58 312: Gb2 Gb3 Gb4
+  m60 318: Eb5   <== the moment
+  m61 325: D5
+  m61 326: C5   (last onset heard by the judging point)

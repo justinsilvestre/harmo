@@ -1,0 +1,167 @@
+[
+ {
+  "name": "U001",
+  "verdict": "doubtful",
+  "options": [
+   "viio6/VII"
+  ],
+  "key_verdict": "wrong",
+  "confidence": "medium",
+  "reason": "F# bass under A-D#-E alternating with E major chords (E-G#-E) is D# diminished over F# resolving to the tonic E; the chord is right but E major, not F-sharp minor, is plainly the key, and no F-sharp minor chord is ever heard."
+ },
+ {
+  "name": "U002",
+  "verdict": "wrong",
+  "options": [
+   "bVII"
+  ],
+  "key_verdict": "wrong",
+  "confidence": "high",
+  "reason": "A lone Bb right after F7 to Bb (A-C-Eb over F, then Bb2/Bb5) and a Bb scale with Eb: this is the tonic of B-flat major, not an open choice of nine chords in C major, several of which lack Bb."
+ },
+ {
+  "name": "U003",
+  "verdict": "plausible",
+  "options": [
+   "V7/V"
+  ],
+  "key_verdict": "plausible",
+  "confidence": "high",
+  "reason": "B-A-B-D# after A minor and E/B, resolving to E-G#-B-E: a B dominant seventh heard as V7 of V in A minor; no F natural supports the French sixth."
+ },
+ {
+  "name": "U004",
+  "verdict": "plausible",
+  "options": [
+   "I64",
+   "iii6"
+  ],
+  "key_verdict": "plausible",
+  "confidence": "high",
+  "reason": "C#-E over E in the bass, moving to E-B-D and then A: a cadential six-four in A major (or C-sharp minor sixth as the expert has it); the G-natural chords and the major seventh have no support."
+ },
+ {
+  "name": "U005",
+  "verdict": "doubtful",
+  "options": [
+   "V6"
+  ],
+  "key_verdict": "wrong",
+  "confidence": "high",
+  "reason": "E in the bass with G, C and B-C above, in a repeated C: I6-IV6 pattern with A naturals: a C major sixth chord is right, but nothing (no Ab, no F minor chord) supports F minor; E diminished is contradicted by the C."
+ },
+ {
+  "name": "U006",
+  "verdict": "plausible",
+  "options": [
+   "V",
+   "V7"
+  ],
+  "key_verdict": "plausible",
+  "confidence": "medium",
+  "reason": "Eb-G-Bb over Eb, with Db4 entering at 64.5 and the bass falling to Ab2-C4 at m24: the E-flat chord turns into the dominant of A-flat; the Ab at the moment is passing, not a C minor seventh."
+ },
+ {
+  "name": "U007",
+  "verdict": "doubtful",
+  "options": [
+   "iii6"
+  ],
+  "key_verdict": "wrong",
+  "confidence": "medium",
+  "reason": "Unison F-D-E-F with E natural every time implies D minor over F (or F major); the chord is truly open, but E natural contradicts B-flat major and most of the fifteen chords (Ab, B natural, Gb) have no footing."
+ },
+ {
+  "name": "U008",
+  "verdict": "plausible",
+  "options": [
+   "V65",
+   "viio"
+  ],
+  "key_verdict": "doubtful",
+  "confidence": "medium",
+  "reason": "B in the bass with D-F-D just after G4, resolving to C-C-E-G: a G seventh or B diminished leading to C; but C is only tonicized for this one chord inside G major (C#, F# on both sides)."
+ },
+ {
+  "name": "U009",
+  "verdict": "doubtful",
+  "options": [
+   "v2"
+  ],
+  "key_verdict": "plausible",
+  "confidence": "low",
+  "reason": "Two voices, D4 under E4 falling to C4-E4 in a chain of seconds and thirds after E major and D-F: D is a suspension over what becomes C-E (C major or A minor), which the list omits; only E minor seventh over D holds both notes with D resolving down."
+ },
+ {
+  "name": "U010",
+  "verdict": "plausible",
+  "options": [
+   "V7/V",
+   "V/V"
+  ],
+  "key_verdict": "doubtful",
+  "confidence": "medium",
+  "reason": "B pedal with F#, D# and then A at 26.5: a B dominant chord, triad then seventh. It resolves to E minor (E-G-B) after a long E minor passage, so A minor, reached only at m23 via F and E major, is a strained key for it."
+ },
+ {
+  "name": "U011",
+  "verdict": "plausible",
+  "options": [
+   "V65/IV"
+  ],
+  "key_verdict": "doubtful",
+  "confidence": "medium",
+  "reason": "G in the bass under Eb4-Bb4-Db5 (held from 162) resolving to Ab-C-Eb at m56: an E-flat dominant seventh, first inversion. Db is constant and Eb is never a tonic, so the key heard is A-flat, with E-flat only arguable."
+ },
+ {
+  "name": "U012",
+  "verdict": "doubtful",
+  "options": [
+   "iii"
+  ],
+  "key_verdict": "wrong",
+  "confidence": "high",
+  "reason": "C2-C3-C5 after G7 (D-G-F, G-Eb-D), then D-Eb-F-F#-G above: the C minor tonic. B naturals and F# all around make C minor the key; A-flat major is not heard."
+ },
+ {
+  "name": "U013",
+  "verdict": "plausible",
+  "options": [
+   "viio/IV",
+   "V65/IV"
+  ],
+  "key_verdict": "plausible",
+  "confidence": "high",
+  "reason": "C-Eb held with Ab5 falling to Gb5, resolving to Db-F: C diminished or A-flat seventh over C leading to D-flat, after a long A-flat chord and followed by Eb-G-Db; A-flat as key fits."
+ },
+ {
+  "name": "U014",
+  "verdict": "doubtful",
+  "options": [
+   "IV2"
+  ],
+  "key_verdict": "wrong",
+  "confidence": "high",
+  "reason": "Db in the bass under G-Bb-Eb after an E-flat tonic bar, resolving to C-Eb-Ab: an E-flat seventh in third inversion leading to A-flat, IV of E-flat. G and D naturals and no B-flat minor chord rule out B-flat minor."
+ },
+ {
+  "name": "U015",
+  "verdict": "plausible",
+  "options": [
+   "viio43/ii"
+  ],
+  "key_verdict": "plausible",
+  "confidence": "high",
+  "reason": "G-Bb-E-G with C#5 on the next sixteenth and through the bar, resolving to F-A-D: C-sharp diminished seventh over G leading to D minor, ii of C; C# excludes the C seventh and E diminished triad."
+ },
+ {
+  "name": "U016",
+  "verdict": "doubtful",
+  "options": [
+   "iio6"
+  ],
+  "key_verdict": "plausible",
+  "confidence": "low",
+  "reason": "A lone Eb5 after unison F and Gb, falling to D5 and C5: nothing settles the chord, but most of the thirteen chords do not contain Eb at all; with the Gb just heard, C-Eb-Gb (or a Gb/E-flat minor sound) is the nearest fit."
+ }
+]

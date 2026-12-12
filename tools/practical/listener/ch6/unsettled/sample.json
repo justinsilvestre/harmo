@@ -1,0 +1,547 @@
+[
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "first_frame": 4848,
+  "frames": 4,
+  "labels": [
+   "f#: viio6/VII|E D# d 1",
+   "f#: V43/VII|E B Mm7 2"
+  ],
+  "letters": [
+   "ddr",
+   "udd"
+  ],
+  "time": 606.0,
+  "judged": "In F-sharp minor (f#).\n\nSo far F-sharp has sounded over F-sharp in the bass: its root not yet clear. It could be any of these 2 chords:\n  - viio6/VII: D-sharp diminished triad, first inversion (D#-F#-A)\n  - V43/VII: B dominant seventh, second inversion (B-D#-F#-A)",
+  "verdict": "defensible",
+  "options": [
+   "f#: viio6/VII ddr",
+   "f#: V43/VII udd"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-bps",
+  "name": "U001",
+  "side": "grouped"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "first_frame": 3592,
+  "frames": 8,
+  "labels": [
+   "C: bVII|- Bb M 0",
+   "C: bIII64|- Eb M 2",
+   "C: viio64/IV|F E d 2",
+   "C: V2/IV|F C Mm7 3",
+   "C: v6|- G m 1",
+   "C: IV|- F M 0",
+   "C: ii6|- D m 1",
+   "C: ii2|- D mm7 3",
+   "C: i|- C m 0"
+  ],
+  "letters": [
+   "dur",
+   "uud",
+   "uuu",
+   "uuu",
+   "uud",
+   "uuu",
+   "uuu",
+   "uuu",
+   "uuu"
+  ],
+  "time": 449.0,
+  "judged": "In C major (C).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 9 chords:\n  - bVII: B-flat major triad, root position (Bb-D-F)\n  - bIII64: E-flat major triad, second inversion (Eb-G-Bb)\n  - viio64/IV: E diminished triad, second inversion (E-G-Bb)\n  - V2/IV: C dominant seventh, third inversion (C-E-G-Bb)\n  - v6: G minor triad, first inversion (G-Bb-D)\n  - IV: F major triad, root position (F-A-C)\n  - ii6: D minor triad, first inversion (D-F-A)\n  - ii2: D minor seventh, third inversion (D-F-A-C)\n  - i: C minor triad, root position (C-Eb-G)",
+  "verdict": "defensible",
+  "options": [
+   "C: bVII dur",
+   "C: bIII64 uud",
+   "C: viio64/IV uuu",
+   "C: V2/IV uuu",
+   "C: v6 uud",
+   "C: IV uuu",
+   "C: ii6 uuu",
+   "C: ii2 uuu",
+   "C: i uuu"
+  ],
+  "kind": "Implied",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-tavern",
+  "name": "U002",
+  "side": "grouped"
+ },
+ {
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "first_frame": 64,
+  "frames": 16,
+  "labels": [
+   "a: V7/V|E B Mm7 0",
+   "a: Fr7|- B Fr+6 0"
+  ],
+  "letters": [
+   "ddr",
+   "udu"
+  ],
+  "time": 8.0,
+  "judged": "In A minor (a).\n\nSo far D-sharp, A and B have sounded over B in the bass: a chord on B, its quality not yet clear. It could be any of these 2 chords:\n  - V7/V: B dominant seventh, root position (B-D#-F#-A)\n  - Fr7: B French sixth, B in the bass (B-D#-F-A)",
+  "verdict": "defensible",
+  "options": [
+   "a: V7/V ddr",
+   "a: Fr7 udu"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "name": "U003",
+  "side": "grouped"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "first_frame": 48,
+  "frames": 8,
+  "labels": [
+   "A: V7|- E Mm7 0",
+   "A: iii6|- C# m 1",
+   "A: viio6/IV|D C# d 1",
+   "A: V43/IV|D A Mm7 2",
+   "A: I64|- A M 2",
+   "A: I7|- A MM7 0"
+  ],
+  "letters": [
+   "uru",
+   "rrr",
+   "drd",
+   "uru",
+   "drd",
+   "uru"
+  ],
+  "time": 6.0,
+  "judged": "In A major (A).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 6 chords:\n  - V7: E dominant seventh, root position (E-G#-B-D)\n  - iii6: C-sharp minor triad, first inversion (C#-E-G#)\n  - viio6/IV: C-sharp diminished triad, first inversion (C#-E-G)\n  - V43/IV: A dominant seventh, second inversion (A-C#-E-G)\n  - I64: A major triad, second inversion (A-C#-E)\n  - I7: A major seventh, root position (A-C#-E-G#)",
+  "verdict": "right",
+  "options": [
+   "A: V7 uru",
+   "A: iii6 rrr",
+   "A: viio6/IV drd",
+   "A: V43/IV uru",
+   "A: I64 drd",
+   "A: I7 uru"
+  ],
+  "kind": "Implied",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "name": "U004",
+  "side": "grouped"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "first_frame": 2068,
+  "frames": 2,
+  "labels": [
+   "f: V6|- C M 1",
+   "f: viio|- E d 0"
+  ],
+  "letters": [
+   "dur",
+   "uuu"
+  ],
+  "time": 258.5,
+  "judged": "In F minor (f).\n\nSo far E and G have sounded over E in the bass: its root not yet clear. It could be any of these 2 chords:\n  - V6: C major triad, first inversion (C-E-G)\n  - viio: E diminished triad, root position (E-G-Bb)",
+  "verdict": "defensible",
+  "options": [
+   "f: V6 dur",
+   "f: viio uuu"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-mps",
+  "name": "U005",
+  "side": "grouped"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "first_frame": 510,
+  "frames": 2,
+  "labels": [
+   "Ab: V|- Eb M 0",
+   "Ab: V7|- Eb Mm7 0",
+   "Ab: iii65|- C mm7 1"
+  ],
+  "letters": [
+   "ddr",
+   "uuu",
+   "udu"
+  ],
+  "time": 63.75,
+  "judged": "In A-flat major (Ab).\n\nSo far E-flat, G and B-flat have sounded over E-flat in the bass: its root not yet clear. It could be any of these 3 chords:\n  - V: E-flat major triad, root position (Eb-G-Bb)\n  - V7: E-flat dominant seventh, root position (Eb-G-Bb-Db)\n  - iii65: C minor seventh, first inversion (C-Eb-G-Bb)",
+  "verdict": "defensible",
+  "options": [
+   "Ab: V ddr",
+   "Ab: V7 uuu",
+   "Ab: iii65 udu"
+  ],
+  "kind": "Carried",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "name": "U006",
+  "side": "grouped"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "first_frame": 8576,
+  "frames": 8,
+  "labels": [
+   "Bb: V64|- F M 2",
+   "Bb: iii6|- D m 1",
+   "Bb: I64|- Bb M 2",
+   "Bb: viio/IV|Eb D d 0",
+   "Bb: V65/IV|Eb Bb Mm7 1",
+   "Bb: iii65|- D mm7 1",
+   "Bb: viiø65/IV|Eb D dm7 1",
+   "Bb: viio64/ii|c B d 2",
+   "Bb: V2/ii|c G Mm7 3",
+   "Bb: viiø2/ii|c B dm7 3",
+   "Bb: v64|- F m 2",
+   "Bb: viiø7/V|F E dm7 0",
+   "Bb: V/V|F C M 0",
+   "Bb: V6/ii|c G M 1",
+   "Bb: Fr7|- C Fr+6 0"
+  ],
+  "letters": [
+   "udu",
+   "ddr",
+   "udd",
+   "udu",
+   "udu",
+   "udu",
+   "udu",
+   "udd",
+   "udu",
+   "udu",
+   "udu",
+   "udu",
+   "udu",
+   "udu",
+   "udu"
+  ],
+  "time": 1072.0,
+  "judged": "In B-flat major (Bb).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 15 chords:\n  - V64: F major triad, second inversion (F-A-C)\n  - iii6: D minor triad, first inversion (D-F-A)\n  - I64: B-flat major triad, second inversion (Bb-D-F)\n  - viio/IV: D diminished triad, root position (D-F-Ab)\n  - V65/IV: B-flat dominant seventh, first inversion (Bb-D-F-Ab)\n  - iii65: D minor seventh, first inversion (D-F-A-C)\n  - viiø65/IV: D half-diminished seventh, first inversion (D-F-Ab-C)\n  - viio64/ii: B diminished triad, second inversion (B-D-F)\n  - V2/ii: G dominant seventh, third inversion (G-B-D-F)\n  - viiø2/ii: B half-diminished seventh, third inversion (B-D-F-A)\n  - v64: F minor triad, second inversion (F-Ab-C)\n  - viiø7/V: E half-diminished seventh, root position (E-G-Bb-D)\n  - V/V: C major triad, root position (C-E-G)\n  - V6/ii: G major triad, first inversion (G-B-D)\n  - Fr7: C French sixth, C in the bass (C-E-Gb-Bb)",
+  "verdict": "defensible",
+  "options": [
+   "Bb: V64 udu",
+   "Bb: iii6 ddr",
+   "Bb: I64 udd",
+   "Bb: viio/IV udu",
+   "Bb: V65/IV udu",
+   "Bb: iii65 udu",
+   "Bb: viiø65/IV udu",
+   "Bb: viio64/ii udd",
+   "Bb: V2/ii udu",
+   "Bb: viiø2/ii udu",
+   "Bb: v64 udu",
+   "Bb: viiø7/V udu",
+   "Bb: V/V udu",
+   "Bb: V6/ii udu",
+   "Bb: Fr7 udu"
+  ],
+  "kind": "Implied",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "name": "U007",
+  "side": "grouped"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-293",
+  "first_frame": 180,
+  "frames": 4,
+  "labels": [
+   "C: V65|- G Mm7 1",
+   "C: viio|- B d 0"
+  ],
+  "letters": [
+   "ddr",
+   "udd"
+  ],
+  "time": 22.5,
+  "judged": "In C major (C).\n\nSo far D, F, G and B have sounded over B in the bass: its root not yet clear. It could be any of these 2 chords:\n  - V65: G dominant seventh, first inversion (G-B-D-F)\n  - viio: B diminished triad, root position (B-D-F)",
+  "verdict": "defensible",
+  "options": [
+   "C: V65 ddr",
+   "C: viio udd"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "name": "U008",
+  "side": "grouped"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "first_frame": 1440,
+  "frames": 16,
+  "labels": [
+   "a: VI2|- F MM7 3",
+   "a: V43|- E Mm7 2",
+   "a: v2|- E mm7 3",
+   "a: III+|- C a 0",
+   "a: V64|- E M 2",
+   "a: iio6|- B d 1"
+  ],
+  "letters": [
+   "uru",
+   "uru",
+   "uru",
+   "drd",
+   "uru",
+   "uru"
+  ],
+  "time": 180.0,
+  "judged": "In A minor (a).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 6 chords:\n  - VI2: F major seventh, third inversion (F-A-C-E)\n  - V43: E dominant seventh, second inversion (E-G#-B-D)\n  - v2: E minor seventh, third inversion (E-G-B-D)\n  - III+: C augmented triad, root position (C-E-G#)\n  - V64: E major triad, second inversion (E-G#-B)\n  - iio6: B diminished triad, first inversion (B-D-F)",
+  "verdict": "defensible",
+  "options": [
+   "a: VI2 uru",
+   "a: V43 uru",
+   "a: v2 uru",
+   "a: III+ drd",
+   "a: V64 uru",
+   "a: iio6 uru"
+  ],
+  "kind": "Implied",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-wir",
+  "name": "U009",
+  "side": "grouped"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "first_frame": 208,
+  "frames": 2,
+  "labels": [
+   "a: V7/V|E B Mm7 0",
+   "a: V/V|E B M 0"
+  ],
+  "letters": [
+   "dur",
+   "uud"
+  ],
+  "time": 26.0,
+  "judged": "In A minor (a).\n\nSo far D-sharp, F-sharp and B have sounded over B in the bass: a chord on B, triad or seventh not yet clear. It could be any of these 2 chords:\n  - V7/V: B dominant seventh, root position (B-D#-F#-A)\n  - V/V: B major triad, root position (B-D#-F#)",
+  "verdict": "defensible",
+  "options": [
+   "a: V7/V dur",
+   "a: V/V uud"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "name": "U010",
+  "side": "grouped"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "first_frame": 1304,
+  "frames": 2,
+  "labels": [
+   "Eb: viio/IV|Ab G d 0",
+   "Eb: V65/IV|Ab Eb Mm7 1"
+  ],
+  "letters": [
+   "udd",
+   "ddr"
+  ],
+  "time": 163.0,
+  "judged": "In E-flat major (Eb).\n\nSo far D-flat, G and B-flat have sounded over G in the bass: its root not yet clear. It could be any of these 2 chords:\n  - viio/IV: G diminished triad, root position (G-Bb-Db)\n  - V65/IV: E-flat dominant seventh, first inversion (Eb-G-Bb-Db)",
+  "verdict": "defensible",
+  "options": [
+   "Eb: viio/IV udd",
+   "Eb: V65/IV ddr"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-bps",
+  "name": "U011",
+  "side": "grouped"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "first_frame": 3332,
+  "frames": 4,
+  "labels": [
+   "Ab: I6|- Ab M 1",
+   "Ab: iii|- C m 0",
+   "Ab: viio/IV|Db C d 0",
+   "Ab: V65/IV|Db Ab Mm7 1"
+  ],
+  "letters": [
+   "uuu",
+   "dur",
+   "uuu",
+   "uuu"
+  ],
+  "time": 416.5,
+  "judged": "In A-flat major (Ab).\n\nSo far C has sounded over C in the bass: its root not yet clear. It could be any of these 4 chords:\n  - I6: A-flat major triad, first inversion (Ab-C-Eb)\n  - iii: C minor triad, root position (C-Eb-G)\n  - viio/IV: C diminished triad, root position (C-Eb-Gb)\n  - V65/IV: A-flat dominant seventh, first inversion (Ab-C-Eb-Gb)",
+  "verdict": "defensible",
+  "options": [
+   "Ab: I6 uuu",
+   "Ab: iii dur",
+   "Ab: viio/IV uuu",
+   "Ab: V65/IV uuu"
+  ],
+  "kind": "Carried",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-tavern",
+  "name": "U012",
+  "side": "grouped"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "first_frame": 1128,
+  "frames": 8,
+  "labels": [
+   "Ab: viio/IV|Db C d 0",
+   "Ab: V65/IV|Db Ab Mm7 1"
+  ],
+  "letters": [
+   "ddr",
+   "udd"
+  ],
+  "time": 141.0,
+  "judged": "In A-flat major (Ab).\n\nSo far C, E-flat and G-flat have sounded over C in the bass: its root not yet clear. It could be any of these 2 chords:\n  - viio/IV: C diminished triad, root position (C-Eb-Gb)\n  - V65/IV: A-flat dominant seventh, first inversion (Ab-C-Eb-Gb)",
+  "verdict": "defensible",
+  "options": [
+   "Ab: viio/IV ddr",
+   "Ab: V65/IV udd"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "name": "U013",
+  "side": "grouped"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "first_frame": 690,
+  "frames": 2,
+  "labels": [
+   "bb: IV2|- Eb Mm7 3",
+   "bb: viio64/VII|Ab G d 2"
+  ],
+  "letters": [
+   "ddr",
+   "udd"
+  ],
+  "time": 86.25,
+  "judged": "In B-flat minor (bb).\n\nSo far D-flat and G have sounded over D-flat in the bass: its root not yet clear. It could be any of these 2 chords:\n  - IV2: E-flat dominant seventh, third inversion (Eb-G-Bb-Db)\n  - viio64/VII: G diminished triad, second inversion (G-Bb-Db)",
+  "verdict": "defensible",
+  "options": [
+   "bb: IV2 ddr",
+   "bb: viio64/VII udd"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-mps",
+  "name": "U014",
+  "side": "grouped"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01",
+  "first_frame": 358,
+  "frames": 2,
+  "labels": [
+   "C: viio43/ii|d C# dd7 2",
+   "C: viio6/IV|F E d 1",
+   "C: V43/IV|F C Mm7 2"
+  ],
+  "letters": [
+   "ddr",
+   "udu",
+   "uuu"
+  ],
+  "time": 44.75,
+  "judged": "In C major (C).\n\nSo far E, G and B-flat have sounded over G in the bass: its root not yet clear. It could be any of these 3 chords:\n  - viio43/ii: C-sharp diminished seventh, second inversion (C#-E-G-Bb)\n  - viio6/IV: E diminished triad, first inversion (E-G-Bb)\n  - V43/IV: C dominant seventh, second inversion (C-E-G-Bb)",
+  "verdict": "defensible",
+  "options": [
+   "C: viio43/ii ddr",
+   "C: viio6/IV udu",
+   "C: V43/IV uuu"
+  ],
+  "kind": "Stated",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "name": "U015",
+  "side": "grouped"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "first_frame": 2544,
+  "frames": 48,
+  "labels": [
+   "Bb: iio6|- C d 1",
+   "Bb: V64|- F M 2",
+   "Bb: V2/IV|Eb Bb Mm7 3",
+   "Bb: viio64/IV|Eb D d 2",
+   "Bb: iii64|- D m 2",
+   "Bb: I|- Bb M 0",
+   "Bb: viiø2/ii|c B dm7 3",
+   "Bb: I2|- Bb MM7 3",
+   "Bb: v6|- F m 1",
+   "Bb: viio/ii|c B d 0",
+   "Bb: V65/ii|c G Mm7 1",
+   "Bb: V65|- F Mm7 1",
+   "Bb: viio|- A d 0"
+  ],
+  "letters": [
+   "drd",
+   "uru",
+   "uru",
+   "uru",
+   "uru",
+   "uru",
+   "uru",
+   "uru",
+   "uru",
+   "uru",
+   "uru",
+   "uru",
+   "uru"
+  ],
+  "time": 318.0,
+  "judged": "In B-flat major (Bb).\n\nThe notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 13 chords:\n  - iio6: C diminished triad, first inversion (C-Eb-Gb)\n  - V64: F major triad, second inversion (F-A-C)\n  - V2/IV: B-flat dominant seventh, third inversion (Bb-D-F-Ab)\n  - viio64/IV: D diminished triad, second inversion (D-F-Ab)\n  - iii64: D minor triad, second inversion (D-F-A)\n  - I: B-flat major triad, root position (Bb-D-F)\n  - viiø2/ii: B half-diminished seventh, third inversion (B-D-F-A)\n  - I2: B-flat major seventh, third inversion (Bb-D-F-A)\n  - v6: F minor triad, first inversion (F-Ab-C)\n  - viio/ii: B diminished triad, root position (B-D-F)\n  - V65/ii: G dominant seventh, first inversion (G-B-D-F)\n  - V65: F dominant seventh, first inversion (F-A-C-Eb)\n  - viio: A diminished triad, root position (A-C-Eb)",
+  "verdict": "defensible",
+  "options": [
+   "Bb: iio6 drd",
+   "Bb: V64 uru",
+   "Bb: V2/IV uru",
+   "Bb: viio64/IV uru",
+   "Bb: iii64 uru",
+   "Bb: I uru",
+   "Bb: viiø2/ii uru",
+   "Bb: I2 uru",
+   "Bb: v6 uru",
+   "Bb: viio/ii uru",
+   "Bb: V65/ii uru",
+   "Bb: V65 uru",
+   "Bb: viio uru"
+  ],
+  "kind": "Implied",
+  "layer": "unsettled",
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "name": "U016",
+  "side": "grouped"
+ }
+]

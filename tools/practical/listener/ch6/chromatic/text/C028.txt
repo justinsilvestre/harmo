@@ -1,0 +1,62 @@
+C028: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 298, time 862 (quarter notes from the start)
+judging point: time 870 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V | Bb: V7
+chord to judge: VII6 in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 862
+--- expert (main)
+m294      855.00   Bb: IV [EbM]
+m295      856.50   Bb: I [BbM]
+m297      859.50   Bb: IV [EbM]
+m298      861.00   Bb: V [FM]
+--- expert (B)
+m294      855.00   Bb: IV [EbM]
+m295      856.50   Bb: I [BbM]
+m297      859.50   Bb: IV [EbM]
+m298      861.00   Bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m293 854: Bb3 G4 Bb4 Eb5
+  m293 854.25: G3 [G4 Bb4 Eb5]
+  m293 854.5: Eb3 [G4 Bb4 Eb5]
+  m293 854.75: Bb3 [G4 Bb4 Eb5]
+  m294 855: G3 [G4 Bb4 Eb5]
+  m294 855.25: Eb3 [G4 Bb4 Eb5]
+  m294 855.5: Bb2 G4 Bb4 Eb5 G5
+  m294 855.75: G3 [G4 Bb4 Eb5 G5]
+  m294 856: Eb3 [G4 Bb4 Eb5 G5]
+  m294 856.25: Bb2 [G4 Bb4 Eb5 G5]
+  m295 856.5: Bb1 [G4 Bb4 Eb5 G5]
+  m295 856.75: Bb2 [G4 Bb4 Eb5 G5]
+  m295 857: D3 F4 Bb4 D5 F5
+  m295 857.25: F3 [F4 Bb4 D5 F5]
+  m295 857.5: Bb2 [F4 Bb4 D5 F5]
+  m295 857.75: D3 [F4 Bb4 D5 F5]
+  m296 858: F3 [F4 Bb4 D5 F5]
+  m296 858.25: Bb3 [F4 Bb4 D5 F5]
+  m296 858.5: Bb2 F4 Bb4 D5
+  m296 858.75: D3 [F4 Bb4 D5]
+  m296 859: F3 [F4 Bb4 D5]
+  m296 859.25: Bb3 [F4 Bb4 D5]
+  m297 859.5: Eb2 [F4 Bb4 D5]
+  m297 859.75: Eb3 [F4 Bb4 D5]
+  m297 860: D3 G4 C5 Eb5
+  m297 860.25: Eb3 [G4 C5 Eb5]
+  m297 860.5: Eb2 [G4 C5 Eb5]
+  m297 860.75: Eb3 [G4 C5 Eb5]
+  m298 861: F2 [G4 C5 Eb5]
+  m298 861.25: F3 [G4 C5 Eb5]
+  m298 861.5: E3 Eb4 A4 C5
+  m298 861.75: F3 [Eb4 A4 C5]
+  m298 862: F2 [Eb4 A4 C5]   <== the moment
+  m298 862.25: F3 [Eb4 A4 C5]
+  m299 862.5: Bb2 D4 Bb4
+  m299 863.5: Bb2 Bb3 D4 F4
+  m300 864: Bb2 Bb3 D4 F4
+  m300 865: Bb2 Bb3 D4 F4
+  m301 865.5: Bb2 Bb3 D4 F4
+  m301 866.5: Bb2 Bb3 D4 F4
+  m302 867: Bb2 Bb3 D4 F4
+  m302 868: Bb2 Bb3 D4 F4
+  m303 868.5: Bb2 Bb3 Eb4 Gb4
+  m303 869.5: Bb2 Bb3 Eb4 Gb4
+  m304 870: Bb2 Bb3 Eb4 Gb4   (last onset heard by the judging point)

@@ -1,0 +1,81 @@
+U015: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01, measure 12, time 44.75 (quarter notes from the start)
+judging point: time 52.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: viio43
+reading to judge:
+In C major (C).
+
+So far E, G and B-flat have sounded over G in the bass: its root not yet clear. It could be any of these 3 chords:
+  - viio43/ii: C-sharp diminished seventh, second inversion (C#-E-G-Bb)
+  - viio6/IV: E diminished triad, first inversion (E-G-Bb)
+  - V43/IV: C dominant seventh, second inversion (C-E-G-Bb)
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01 around 44.75
+--- expert (main)
+m11        40.00   G: I [GM]
+m12        44.00   d: viio43 [C#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 36.75: F#4 [D3 A3]
+  m10 37: C5 [D3 A3]
+  m10 37.25: D4 [D3 A3]
+  m10 37.5: F#4 [D3 A3]
+  m10 37.75: C5 [D3 A3]
+  m10 38: D3
+  m10 38.25: A3 [D3]
+  m10 38.5: D4 [D3 A3]
+  m10 38.75: F#4 [D3 A3]
+  m10 39: C5 [D3 A3]
+  m10 39.25: D4 [D3 A3]
+  m10 39.5: F#4 [D3 A3]
+  m10 39.75: C5 [D3 A3]
+  m11 40: G3
+  m11 40.25: B3 [G3]
+  m11 40.5: D4 [G3 B3]
+  m11 40.75: G4 [G3 B3]
+  m11 41: B4 [G3 B3]
+  m11 41.25: D4 [G3 B3]
+  m11 41.5: G4 [G3 B3]
+  m11 41.75: B4 [G3 B3]
+  m11 42: G3
+  m11 42.25: B3 [G3]
+  m11 42.5: D4 [G3 B3]
+  m11 42.75: G4 [G3 B3]
+  m11 43: B4 [G3 B3]
+  m11 43.25: D4 [G3 B3]
+  m11 43.5: G4 [G3 B3]
+  m11 43.75: B4 [G3 B3]
+  m12 44: G3
+  m12 44.25: Bb3 [G3]
+  m12 44.5: E4 [G3 Bb3]
+  m12 44.75: G4 [G3 Bb3]   <== the moment
+  m12 45: C#5 [G3 Bb3]
+  m12 45.25: E4 [G3 Bb3]
+  m12 45.5: G4 [G3 Bb3]
+  m12 45.75: C#5 [G3 Bb3]
+  m12 46: G3
+  m12 46.25: Bb3 [G3]
+  m12 46.5: E4 [G3 Bb3]
+  m12 46.75: G4 [G3 Bb3]
+  m12 47: C#5 [G3 Bb3]
+  m12 47.25: E4 [G3 Bb3]
+  m12 47.5: G4 [G3 Bb3]
+  m12 47.75: C#5 [G3 Bb3]
+  m13 48: F3
+  m13 48.25: A3 [F3]
+  m13 48.5: D4 [F3 A3]
+  m13 48.75: A4 [F3 A3]
+  m13 49: D5 [F3 A3]
+  m13 49.25: D4 [F3 A3]
+  m13 49.5: A4 [F3 A3]
+  m13 49.75: D5 [F3 A3]
+  m13 50: F3
+  m13 50.25: A3 [F3]
+  m13 50.5: D4 [F3 A3]
+  m13 50.75: A4 [F3 A3]
+  m13 51: D5 [F3 A3]
+  m13 51.25: D4 [F3 A3]
+  m13 51.5: A4 [F3 A3]
+  m13 51.75: D5 [F3 A3]
+  m14 52: F3
+  m14 52.25: Ab3 [F3]
+  m14 52.5: D4 [F3 Ab3]
+  m14 52.75: F4 [F3 Ab3]   (last onset heard by the judging point)

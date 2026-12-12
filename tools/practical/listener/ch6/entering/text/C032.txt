@@ -1,0 +1,92 @@
+C032: piano-sonatas-beethoven-ludwig-van-op110-1, measure 105, time 313.375 (quarter notes from the start)
+judging point: time 321.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I
+chord to judge: ii in bb (B-flat minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 313.375
+--- expert (main)
+m103      306.00   Ab: viio7/vi [Edd7]
+m103      306.50   Ab: vi [Fm]
+m104      309.50   Ab: V [EbM]
+m105      312.00   Ab: I [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m103 306.5: F3 Ab3 Ab4 C5
+  m103 307: F3 Ab3 Ab4 C5
+  m104 309.5: Eb3 Bb3 G4 Eb5
+  m104 310: Eb3 Bb3 G4 Eb5
+  m105 312: Ab3 C4 Ab4
+  m105 312.125: Eb5 [Ab3 C4]
+  m105 312.25: C5 [Ab3 C4]
+  m105 312.375: Eb5 [Ab3 C4]
+  m105 312.5: Ab5
+  m105 312.625: Eb5
+  m105 312.75: C5
+  m105 312.875: Eb5
+  m105 313: Ab4
+  m105 313.125: Eb4
+  m105 313.25: C4
+  m105 313.375: Eb4   <== the moment
+  m105 313.5: Ab3
+  m105 313.625: Eb3
+  m105 313.75: C3
+  m105 313.875: Eb3
+  m105 314: Ab2
+  m105 314.125: Eb2
+  m105 314.25: C2
+  m105 314.375: Eb2
+  m105 314.5: Ab1
+  m105 314.625: C2
+  m105 314.75: Eb2
+  m105 314.875: Ab2
+  m106 315: Bb1 Eb2 G2 Bb2
+  m106 315.125: Eb3 [Bb1 Eb2 Bb2]
+  m106 315.25: Db3 [Bb1 Eb2 Bb2]
+  m106 315.375: Eb3 [Bb1 Eb2 Bb2]
+  m106 315.5: G3
+  m106 315.625: Eb3
+  m106 315.75: Db3
+  m106 315.875: Eb3
+  m106 316: Bb1 Eb2 Bb2 G3
+  m106 316.125: Eb4 [Bb1 Eb2 Bb2]
+  m106 316.25: Db4 [Bb1 Eb2 Bb2]
+  m106 316.375: Eb4 [Bb1 Eb2 Bb2]
+  m106 316.5: G4
+  m106 316.625: Eb4
+  m106 316.75: Db4
+  m106 316.875: Eb4
+  m106 317: Bb1 Eb2 Bb2 G4
+  m106 317.125: Eb5 [Bb1 Eb2 Bb2]
+  m106 317.25: Db5 [Bb1 Eb2 Bb2]
+  m106 317.375: Eb5 [Bb1 Eb2 Bb2]
+  m106 317.5: G5
+  m106 317.625: Eb5
+  m106 317.75: Db5
+  m106 317.875: Eb5
+  m107 318: C2 Eb2 C3 Ab5
+  m107 318.125: Eb6 [C2 Eb2 C3]
+  m107 318.25: C6 [C2 Eb2 C3]
+  m107 318.375: Eb6 [C2 Eb2 C3]
+  m107 318.5: Ab6
+  m107 318.625: Eb6
+  m107 318.75: C6
+  m107 318.875: Eb6
+  m107 319: Ab5
+  m107 319.125: Eb5
+  m107 319.25: C5
+  m107 319.375: Eb5
+  m107 319.5: Ab4
+  m107 319.625: Eb4
+  m107 319.75: C4
+  m107 319.875: Eb4
+  m107 320: Ab3
+  m107 320.125: Eb3
+  m107 320.25: C3
+  m107 320.375: Eb3
+  m107 320.5: Ab2
+  m107 320.625: Eb3
+  m107 320.75: C3
+  m107 320.875: Eb3
+  m108 321: G1 Eb2 G2 Bb2
+  m108 321.125: Eb3 [G1 Eb2 G2]
+  m108 321.25: Db3 [G1 Eb2 G2]
+  m108 321.375: Eb3 [G1 Eb2 G2]   (last onset heard by the judging point)

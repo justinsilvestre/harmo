@@ -1,0 +1,77 @@
+C031: piano-sonatas-mozart-wolfgang-amadeus-k279-3, measure 152, time 303.5 (quarter notes from the start)
+judging point: time 311.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio | C: viio
+chord to judge: V65/V in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k279-3 around 303.5
+--- expert (main)
+m148      295.50   C: viio [Bd]
+m148      296.00   C: I [CM]
+m149      296.50   C: ii6 [Dm]
+m150      298.50   C: I64 [CM]
+m150      299.50   C: V [GM]
+m151      300.50   C: I [CM]
+m152      302.50   C: viio6/V [F#d]
+m152      303.50   C: viio [Bd]
+--- expert (DT)
+m148      295.50   C: viio [Bd]
+m148      296.00   C: I [CM]
+m149      296.50   C: ii6 [Dm]
+m150      298.50   C: I64 [CM]
+m150      299.50   C: V [GM]
+m151      300.50   C: I [CM]
+m152      302.50   C: viio6/V [F#d]
+m152      303.50   C: viio [Bd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m148 295.5: B4 D5 F5
+  m148 296: C5 E5
+  m149 296.5: F4 A4 D5
+  m149 297.5: F3 A4
+  m149 297.75: D4 F5
+  m149 298: C#4 E5
+  m149 298.25: D4 F5
+  m150 298.5: G3 G4
+  m150 298.75: C4 E5
+  m150 299: B3 D5
+  m150 299.25: C4 E5
+  m150 299.5: G3 G4
+  m150 299.75: B3 D5
+  m150 300: A3 C5
+  m150 300.25: B3 D5
+  m151 300.5: C3 C4 C5
+  m151 300.75: C5 [C3 C4]
+  m151 301: E5 [C3 C4]
+  m151 301.25: D5 [C3 C4]
+  m151 301.5: C5
+  m151 301.75: B4
+  m151 302: A4
+  m151 302.25: G4
+  m152 302.5: A3 C4 F#4
+  m152 303.5: B3 D4 F4   <== the moment
+  m152 304: C4 E4
+  m153 304.5: F3 A3 D4
+  m153 305.5: F2 A3
+  m153 305.75: D3 F4
+  m153 306: C#3 E4
+  m153 306.25: D3 F4
+  m154 306.5: G2 G3
+  m154 306.75: C3 E4
+  m154 307: B2 D4
+  m154 307.25: C3 E4
+  m154 307.5: G2 G3
+  m154 307.75: B2 D4
+  m154 308: A2 C4
+  m154 308.25: B2 D4
+  m155 308.5: C3 C4
+  m155 308.75: G3 [C3]
+  m155 309: C4 [C3]
+  m155 309.25: E4 [C3]
+  m155 309.5: G2 D3 G4
+  m155 309.75: F4 [G2 D3]
+  m155 310: D4 [G2 D3]
+  m155 310.25: B3 [G2 D3]
+  m156 310.5: C3 E3 C4
+  m156 310.75: G4 [C3 E3]
+  m156 311: C5 [C3 E3]
+  m156 311.25: E5 [C3 E3]
+  m156 311.5: G3 D4 G5   (last onset heard by the judging point)

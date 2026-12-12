@@ -1,0 +1,31 @@
+C020: quartets-beethoven-ludwig-van-op130-2, measure 92, time 457 (quarter notes from the start)
+judging point: time 465 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: viio
+chord to judge: vi6 in Gb (G-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 457
+--- expert (main)
+m91       450.00   Db: I [DbM]
+m91       452.00   Db: viio6 [Cd]
+m92       454.00   Db: I [DbM]
+m92       456.00   Db: viio [Cd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m90 449: Ab3 Gb4 Eb5 Eb6
+  m91 450: Ab2 Db4 F4 Db5
+  m91 451: Ab3 Ab5 [Db4 F4]
+  m91 452: Eb4 C5 Gb5
+  m91 453: Ab3 C5 Eb5 Gb6
+  m92 454: Ab2 Db4 F4 Db5
+  m92 455: Ab3 C5 [Db4 F4]
+  m92 455.5: Db5 [Ab3 Db4 F4]
+  m92 456: C4 Gb4 Eb5
+  m92 457: Ab3 Gb4 Eb5 Eb6   <== the moment
+  m93 458: Ab2 Db4 F4 Eb5
+  m93 459: Ab3 Ab5 [Db4 F4]
+  m93 460: Eb4 C5 Gb5
+  m93 461: Ab2 C5 Eb5 Gb6
+  m94 462: Bb2 Db4 F4 Bb4
+  m94 463: Bb3 A4 [Db4 F4]
+  m94 463.5: Bb4 [Bb3 Db4 F4]
+  m94 464: Eb4 Gb4 Cb5
+  m94 465: Bb3   (last onset heard by the judging point)

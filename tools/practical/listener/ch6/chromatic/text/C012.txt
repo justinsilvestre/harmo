@@ -1,0 +1,78 @@
+C012: quartets-beethoven-ludwig-van-op018-no2-2, measure 42, time 109.5 (quarter notes from the start)
+judging point: time 117.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio64
+chord to judge: V in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-2 around 109.5
+--- expert (main)
+m39       103.00   F: ii6 [Gm]
+m39       104.00   F: viio43 [Edd7]
+m40       105.00   F: I6 [FM]
+m40       105.50   F: viio6 [Ed]
+m40       105.75   F: I [FM]
+m41       107.00   F: viio [Ed]
+m41       108.00   F: I [FM]
+m42       109.00   F: viio64 [Ed]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m38 101.5: A3 C4 C6
+  m38 101.75: G3 Bb3 D6
+  m38 102: D5
+  m38 102.25: D5
+  m38 102.5: C5
+  m38 102.75: Bb4
+  m39 103: G4 Bb4
+  m39 103.25: G4 Bb4
+  m39 103.5: F4 A4
+  m39 103.75: E4 G4
+  m39 104: Db4 G4 Bb4 E5
+  m39 104.25: Db4 G4 Bb4 E5
+  m39 104.5: C4 A4 F5
+  m39 104.75: Bb3 G4 Bb4 G5
+  m40 105: A3 C4 C5 A5
+  m40 105.25: A3 C4 A5 [C5]
+  m40 105.5: G3 Bb3 Bb5
+  m40 105.75: F3 A3 C6
+  m40 106: C3 F3 A4 A5
+  m40 106.25: F3 A4 A5 [C3]
+  m40 106.5: G3 C4 G4 G5
+  m40 106.75: A3 F4 F5 [C4]
+  m41 107: C3 E3 Bb4 Bb5
+  m41 107.25: E3 Bb4 Bb5 [C3]
+  m41 107.5: F3 C4 A4 A5
+  m41 107.75: G3 G4 G5 [C4]
+  m41 108: C3 F3 A4 A5
+  m41 108.25: F3 A4 A5 [C3]
+  m41 108.5: G3 C4 G4 G5
+  m41 108.75: A3 F4 F5 [C4]
+  m42 109: C3 Bb3 E4 E5
+  m42 109.25: E4 E5 [C3 Bb3]
+  m42 109.5: C4 D4 D5 [Bb3]   <== the moment
+  m42 109.75: C4 C5 [Bb3 C4]
+  m42 110: F2 C3 A4 A5
+  m42 110.25: F2 A4 A5 [C3]
+  m42 110.5: G2 C4 G4 G5
+  m42 110.75: A2 F4 F5 [C4]
+  m43 111: E2 C3 Bb4 Bb5
+  m43 111.25: E2 Bb4 Bb5 [C3]
+  m43 111.5: F2 C4 A4 A5
+  m43 111.75: G2 G4 G5 [C4]
+  m43 112: F2 C3 A4 A5
+  m43 112.25: F2 A4 A5 [C3]
+  m43 112.5: E2 C4 G4 G5
+  m43 112.75: F2 F4 F5 [C4]
+  m44 113: C2 C3 C5 C6
+  m44 114: C4 C5 [C6]
+  m44 114.25: C5 [C4 C6]
+  m44 114.5: Bb4 [C4 C6]
+  m44 114.75: A4 [C4 C6]
+  m45 115: A4 [C4 C6]
+  m45 115.25: C4 A4 [C4 C6]
+  m45 115.5: Bb3 G4 [C4 C6]
+  m45 115.75: A3 F4 [C4 C6]
+  m45 116: A3 F4 [C4 C6]
+  m45 116.25: A3 F4 [C4 C6]
+  m45 116.5: G3 E4 [C4 C6]
+  m45 116.75: F3 F4 [C4 C6]
+  m46 117: E3 F#4 [C4 C6]
+  m46 117.25: G4 [E3 C4 C6]
+  m46 117.5: G4 [C4 C6]   (last onset heard by the judging point)

@@ -1,0 +1,34 @@
+U013: quartets-haydn-franz-joseph-op20-no1-2, measure 47, time 141 (quarter notes from the start)
+judging point: time 149 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio/bVII
+reading to judge:
+In A-flat major (Ab).
+
+So far C, E-flat and G-flat have sounded over C in the bass: its root not yet clear. It could be any of these 2 chords:
+  - viio/IV: C diminished triad, root position (C-Eb-Gb)
+  - V65/IV: A-flat dominant seventh, first inversion (Ab-C-Eb-Gb)
+
+=== quartets-haydn-franz-joseph-op20-no1-2 around 141
+--- expert (main)
+m45       133.00   Eb: IV [AbM]
+m46       138.00   Eb: viio6/IV [Gd]
+m47       140.00   Eb: IV6 [AbM]
+m47       141.00   Eb: viio/bVII [Cd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m45 133: Ab3 C4
+  m45 134: Eb5 [Ab3 C4]
+  m45 134.5: C6 [Ab3 C4]
+  m45 135: Bb5 [Ab3 C4]
+  m45 135.5: Ab5 [Ab3 C4]
+  m46 136: Bb3 Db4 Ab5
+  m46 138: G5 [Bb3 Db4]
+  m47 139: C4 Eb4 [G5]
+  m47 140: Ab5 [C4 Eb4]
+  m47 141: Gb5 [C4 Eb4]   <== the moment
+  m48 142: Db4 F4 [Gb5]
+  m48 143: F5 [Db4 F4]
+  m48 144: F5 [Db4 F4]
+  m49 145: Eb4 G4 [F5]
+  m49 146: Eb5 [Eb4 G4]
+  m49 147: Db5 [Eb4 G4]
+  m50 148: F4 Ab4 Db5   (last onset heard by the judging point)

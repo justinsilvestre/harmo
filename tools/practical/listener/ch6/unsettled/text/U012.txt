@@ -1,0 +1,62 @@
+U012: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 209, time 416.5 (quarter notes from the start)
+judging point: time 424.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i | c: i
+reading to judge:
+In A-flat major (Ab).
+
+So far C has sounded over C in the bass: its root not yet clear. It could be any of these 4 chords:
+  - I6: A-flat major triad, first inversion (Ab-C-Eb)
+  - iii: C minor triad, root position (C-Eb-G)
+  - viio/IV: C diminished triad, root position (C-Eb-Gb)
+  - V65/IV: A-flat dominant seventh, first inversion (Ab-C-Eb-Gb)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 416.5
+--- expert (main)
+m205      409.00   c: i64 [Cm]
+m206      410.00   c: viio/V [F#d]
+m206      411.00   c: viio43 [Bdd7]
+m207      412.00   c: I6 [CM]
+m207      413.00   c: i6 [Cm]
+m208      414.00   c: V64 [GM]
+m208      415.00   c: V [GM]
+m209      416.00   c: i [Cm]
+--- expert (B)
+m206      410.00   c: viio7/V [F#dd7]
+m206      411.00   c: viio43 [Bdd7]
+m207      412.00   c: I6 [CM]
+m207      413.00   c: i6 [Cm]
+m208      414.00   c: V43 [GMm7]
+m208      415.00   c: V7 [GMm7]
+m209      416.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m205 408.5: G2 G3 [E4 D5]
+  m205 409: Ab2 Ab3 Eb4 C5
+  m205 409.5: G2 G3 [Eb4 C5]
+  m206 410: F#2 F#3 A4 [Eb4 C5]
+  m206 411: F2 F3 Ab4 B4
+  m207 412: E2 E3 G4 C5
+  m207 412.5: D5 [E2 E3 G4]
+  m207 413: Eb2 Eb3 Eb5 [G4]
+  m207 413.5: F5 [Eb2 Eb3 G4]
+  m208 414: D2 D3 G4 G5
+  m208 414.5: F5 [D2 D3 G4]
+  m208 415: G1 G2 Eb5 [G4]
+  m208 415.5: D5 [G1 G2 G4]
+  m209 416: C2 C3 C5
+  m209 416.5: D5 [C2 C3]   <== the moment
+  m209 417: Eb5
+  m209 417.5: F5
+  m210 418: F#5
+  m210 418.5: G5
+  m210 419: F#5
+  m210 419.5: G5
+  m211 420: F4 G5 Ab5
+  m211 420.5: G4 [G5 Ab5]
+  m211 421: Ab4 F5 [Ab5]
+  m211 421.5: Bb4 [F5 Ab5]
+  m212 422: B4 G5 [F5]
+  m212 422.5: C5 [F5 G5]
+  m212 423: B4 Eb5 [G5]
+  m212 423.5: C5 [Eb5 G5]
+  m213 424: G3 G4 F5 [Eb5]
+  m213 424.5: A3 [G4 Eb5 F5]   (last onset heard by the judging point)

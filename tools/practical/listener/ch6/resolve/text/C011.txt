@@ -1,0 +1,35 @@
+C011: quartets-beethoven-ludwig-van-op059-no2-4, measure 189, time 755.5 (quarter notes from the start)
+judging point: time 763.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7
+chord to judge: V7/V in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 755.5
+--- expert (main)
+m188      748.00   c: i64 [Cm]
+m189      752.00   c: V7 [GMm7]
+m189      753.00   c: i64 [Cm]
+m189      754.00   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m187 747.5: D4 F5 [G2]
+  m188 748: G3 C4 Eb4 G5
+  m188 749: D4 F5 [G3]
+  m188 750: C4 Eb4 Eb5 [G3]
+  m188 751: G2 B3 F4 D5
+  m188 751.5: C4 Eb4 Eb5 [G2]
+  m189 752: G3 D4 F5
+  m189 753: G2 C4 Eb4 Eb5
+  m189 754: G3 B3 F4 D5
+  m189 755: G2 A3 G4 C5
+  m189 755.5: B3 F4 D5 [G2]   <== the moment
+  m190 756: C3 C4 E4 E5
+  m190 757: E5 [C3 C4 E4]
+  m190 757.5: F5 [C3 C4 E4]
+  m190 758: G5 [C3 C4 E4]
+  m190 759: A5 [C3 C4 E4]
+  m190 759.5: Bb5 [C3 C4 E4]
+  m191 760: C#3 A3 A5 [E4]
+  m191 761: E3 A3 C#4 [A5]
+  m191 761.5: D3 B3 D4 [A5]
+  m191 762: C#3 C#4 E4 [A5]
+  m191 763: B2 D4 F4 [A5]
+  m191 763.5: A2 E4 G4 [A5]   (last onset heard by the judging point)

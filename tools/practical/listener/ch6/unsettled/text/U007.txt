@@ -1,0 +1,52 @@
+U007: quartets-beethoven-ludwig-van-op059-no2-4, measure 269, time 1072 (quarter notes from the start)
+judging point: time 1080 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: ii6
+reading to judge:
+In B-flat major (Bb).
+
+The notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 15 chords:
+  - V64: F major triad, second inversion (F-A-C)
+  - iii6: D minor triad, first inversion (D-F-A)
+  - I64: B-flat major triad, second inversion (Bb-D-F)
+  - viio/IV: D diminished triad, root position (D-F-Ab)
+  - V65/IV: B-flat dominant seventh, first inversion (Bb-D-F-Ab)
+  - iii65: D minor seventh, first inversion (D-F-A-C)
+  - viiø65/IV: D half-diminished seventh, first inversion (D-F-Ab-C)
+  - viio64/ii: B diminished triad, second inversion (B-D-F)
+  - V2/ii: G dominant seventh, third inversion (G-B-D-F)
+  - viiø2/ii: B half-diminished seventh, third inversion (B-D-F-A)
+  - v64: F minor triad, second inversion (F-Ab-C)
+  - viiø7/V: E half-diminished seventh, root position (E-G-Bb-D)
+  - V/V: C major triad, root position (C-E-G)
+  - V6/ii: G major triad, first inversion (G-B-D)
+  - Fr7: C French sixth, C in the bass (C-E-Gb-Bb)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1072
+--- expert (main)
+m267     1064.00   C: ii6 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m267 1064: F3
+  m267 1065: D4
+  m267 1065.5: E4
+  m267 1066: F4
+  m267 1067: D2
+  m267 1067.5: E2
+  m268 1068: F2
+  m268 1069: D3
+  m268 1069.5: E3
+  m268 1070: F3
+  m268 1071: D2
+  m268 1071.5: E2
+  m269 1072: F2   <== the moment
+  m269 1073: D3
+  m269 1073.5: E3
+  m269 1074: F3
+  m269 1075: D2
+  m269 1075.5: E2
+  m270 1076: F2
+  m270 1077: D3 D4
+  m270 1077.5: E3 E4
+  m270 1078: F3 F4
+  m270 1079: D2
+  m270 1079.5: E2
+  m271 1080: F2   (last onset heard by the judging point)

@@ -1,0 +1,33 @@
+U009: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 46, time 180 (quarter notes from the start)
+judging point: time 188 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: III
+reading to judge:
+In A minor (a).
+
+The notes here state no full chord. The harmony they imply is not yet clear; it could be any of these 6 chords:
+  - VI2: F major seventh, third inversion (F-A-C-E)
+  - V43: E dominant seventh, second inversion (E-G#-B-D)
+  - v2: E minor seventh, third inversion (E-G-B-D)
+  - III+: C augmented triad, root position (C-E-G#)
+  - V64: E major triad, second inversion (E-G#-B)
+  - iio6: B diminished triad, first inversion (B-D-F)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 180
+--- expert (main)
+m44       172.00   a: V [EM]
+m45       176.00   a: iv [Dm]
+m46       180.00   a: III [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 172: E3 E4 G#4 B4
+  m44 173: E4 [E3 G#4 B4]
+  m44 173.5: E4 [E3 G#4 B4]
+  m44 174: E4 [E3 G#4 B4]
+  m44 175: E4 [E3 G#4 B4]
+  m44 175.5: E4 [E3 G#4 B4]
+  m45 176: E4 F4
+  m45 178: D4 [F4]
+  m46 180: D4 E4   <== the moment
+  m46 182: C4 [E4]
+  m47 184: C4 E4
+  m47 186: B3 D4
+  m48 188: B3 C4   (last onset heard by the judging point)
