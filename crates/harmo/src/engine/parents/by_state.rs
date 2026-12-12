@@ -9,7 +9,7 @@ use crate::engine::moment::Moment;
 use crate::engine::parents::Level;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::exits::{Exits, Predecessor, best_of};
-use crate::engine::search::onward::onward_state;
+use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::Opening;
 use crate::engine::search::segment_extension::held_bass_after;
 use std::collections::HashMap;
@@ -24,12 +24,13 @@ impl Exits {
         moment: &Moment,
         rules: &RuleSet,
     ) -> Vec<(Predecessor, Vec<Merged>)> {
+        let readers = Readers::of(rules);
         let scored: Vec<Predecessor> =
             (0..self.keys.len()).map(|p| self.lead_in(p, opening, moment, rules)).collect();
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut index: HashMap<u64, usize> = HashMap::new();
         for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
-            let state = self.state_after(position, opening, chord, moment);
+            let state = self.state_after(position, opening, chord, (moment, &readers));
             let group = *index.entry(state).or_insert_with(|| {
                 groups.push(Vec::new());
                 groups.len() - 1
@@ -60,7 +61,7 @@ impl Exits {
         position: usize,
         opening: &Opening,
         chord: crate::theory::chord::Chord,
-        moment: &Moment,
+        (moment, readers): (&Moment, &Readers),
     ) -> u64 {
         let exit = &self.keys[position];
         let (Some(segment), Some(memory)) = (exit.segment.as_ref(), exit.memory.as_ref()) else { return 0 };
@@ -68,6 +69,6 @@ impl Exits {
         let held_bass = (chord_hypothesis != ChordHypothesisId::NONE)
             .then(|| held_bass_after(&moment.layers.chord.get(chord_hypothesis).unit, chord, moment))
             .flatten();
-        onward_state(moment, (segment, memory), &opening.reading, held_bass)
+        onward_state((moment, readers), (segment, memory), &opening.reading, held_bass)
     }
 }

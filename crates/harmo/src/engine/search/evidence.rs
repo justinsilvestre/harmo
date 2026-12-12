@@ -4,7 +4,9 @@
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::model::{ChordSegment, HeldBass};
 use crate::engine::moment::Moment;
+use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
+use crate::engine::search::onward::{Readers, area_length};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::rules::chord::contradiction::{
     contradiction as figure_contradiction, is_unstated, is_unsupported, leaves_unanswered_anticipation,
@@ -12,6 +14,7 @@ use crate::rules::chord::contradiction::{
 };
 use crate::rules::chord::fit::contradiction;
 use crate::rules::chord::nonchord_tone::{NoteLine, nonchord_kind};
+use crate::rules::key::held::departure::key_before_read;
 use crate::theory::chord::Chord;
 use std::collections::HashMap;
 
@@ -62,7 +65,7 @@ pub struct SafetyStop {
 pub fn hold_by_evidence(
     pending: &Pending,
     moment: &Moment,
-    config: &Config,
+    (config, rules): (&Config, &RuleSet),
 ) -> (Vec<PendingKeyHypothesis>, Option<SafetyStop>) {
     let test = ContradictionTest::from_setting(config.contradiction_test);
     let mut judged: HashMap<(Chord, Option<HeldBass>, u32), bool> = HashMap::new();
@@ -112,7 +115,7 @@ pub fn hold_by_evidence(
             count(&|s| hash(&(s.heard.chord, s.heard.bass_tpc(), s.heard.start))),
             count(&|s| hash(&(s.heard.chord, s.heard.bass_tpc(), s.function, s.heard.start))),
         );
-        trace_histories(pending, moment, &kept);
+        trace_histories(pending, moment, &kept, &Readers::of(rules));
         if std::env::var("HARMO_EVIDENCE_TRACE").is_ok_and(|v| v == "2") {
             let mut segments: Vec<String> = kept
                 .iter()
@@ -192,7 +195,12 @@ fn contradicts(
 
 /// Prints, per reading held from a given start, how many distinct values each part of the key memory takes
 /// among the hypotheses that hold it.
-fn trace_histories(pending: &Pending, moment: &Moment, kept: &[(f32, PendingKeyHypothesis)]) {
+fn trace_histories(
+    pending: &Pending,
+    moment: &Moment,
+    kept: &[(f32, PendingKeyHypothesis)],
+    readers: &Readers,
+) {
     use crate::engine::model::KeyHypothesisId;
     use std::collections::HashSet;
     let layers = moment.layers;
@@ -217,11 +225,11 @@ fn trace_histories(pending: &Pending, moment: &Moment, kept: &[(f32, PendingKeyH
         let Some(memory) = memory_of(h) else { continue };
         let segment = pending.segment(h);
         let held = memory.held;
-        let borne =
-            held.own_chord_heard || held.tonic_arrival.is_some_and(|l| l >= 3) || held.six_four.is_some();
+        let (borne, before) =
+            key_before_read(&memory, (segment.heard.start, segment.heard.chord), &readers.departure);
         let parts = [
-            format!("{:?}", if borne { None } else { held.before }),
-            format!("{:?}", (held.heard.min(16.0) * 1e4).round()),
+            format!("{:?}", before),
+            format!("{:?}", area_length(&memory)),
             format!("{:?}", (memory.open.dominant.is_some(), memory.open.six_four.is_some())),
             format!("{:?}", (held.tonic_heard, held.cadence.map(|c| c.level), borne, held.opens_piece)),
             format!("{:?}", moment.slices[held.start as usize].phrase == moment.slice().phrase),
@@ -242,12 +250,14 @@ fn trace_histories(pending: &Pending, moment: &Moment, kept: &[(f32, PendingKeyH
     if groups.is_empty() {
         return;
     }
-    let mut sums = [0usize; 7];
+    let mut sums = [0usize; 8];
     for members in groups.values() {
         for part in 0..6 {
             sums[part] += members.iter().map(|m| &m[part]).collect::<HashSet<_>>().len();
         }
         sums[6] += members.iter().map(|m| &m[..5]).collect::<HashSet<_>>().len();
+        let without_length = |m: &[String; 6]| (m[0].clone(), m[2].clone(), m[3].clone(), m[4].clone());
+        sums[7] += members.iter().map(without_length).collect::<HashSet<_>>().len();
     }
     let restating = kept
         .iter()
@@ -260,7 +270,7 @@ fn trace_histories(pending: &Pending, moment: &Moment, kept: &[(f32, PendingKeyH
     eprintln!("  restating the label of the segment before: {restating} of {}", kept.len());
     let n = groups.len() as f64;
     eprintln!(
-        "  per reading held (incl. start and held bass), {:.0} groups, {:.1} hypotheses each: distinct key before {:.1}, area length {:.1}, open items {:.1}, tonic/cadence/borne {:.1}, phrase {:.1}; memory states {:.1}",
+        "  per reading held (incl. start and held bass), {:.0} groups, {:.1} hypotheses each: distinct key before {:.1}, area length {:.1}, open items {:.1}, tonic/cadence/borne {:.1}, phrase {:.1}; memory states {:.1}, without area length {:.1}",
         n,
         kept.len() as f64 / n,
         sums[0] as f64 / n,
@@ -269,5 +279,6 @@ fn trace_histories(pending: &Pending, moment: &Moment, kept: &[(f32, PendingKeyH
         sums[3] as f64 / n,
         sums[4] as f64 / n,
         sums[6] as f64 / n,
+        sums[7] as f64 / n,
     );
 }

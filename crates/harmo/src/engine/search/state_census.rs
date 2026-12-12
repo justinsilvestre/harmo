@@ -108,7 +108,8 @@ pub struct HeldTally {
 pub static HELD: Mutex<Option<HeldTally>> = Mutex::new(None);
 
 /// Counts the held hypotheses against their distinct current readings and distinct onward states.
-pub fn take_held(moment: &Moment, held: &[KeyHypothesisId]) {
+pub fn take_held(moment: &Moment, held: &[KeyHypothesisId], rules: &RuleSet) {
+    let readers = crate::engine::search::onward::Readers::of(rules);
     if held.is_empty() {
         return;
     }
@@ -134,7 +135,11 @@ pub fn take_held(moment: &Moment, held: &[KeyHypothesisId]) {
         let back = (previous != KeyHypothesisId::NONE).then(|| {
             projected_back(moment, &layers.segment(previous), &segment.reading(), unit.start as usize)
         });
-        states.insert(hash_of((cur, back, projected_memory(moment, &memory))));
+        states.insert(hash_of((
+            cur,
+            back,
+            projected_memory(moment, &memory, ((unit.start, unit.chord), &readers)),
+        )));
     }
     let mut tally = HELD.lock().unwrap();
     let tally = tally.get_or_insert_with(HeldTally::default);
@@ -173,6 +178,7 @@ pub fn take(moment: &Moment, exits: &Exits, proposals: &Proposals, rules: &RuleS
     tally.slices += 1;
     tally.held += n as u64;
     let detail_start = exits.detail_start;
+    let readers = crate::engine::search::onward::Readers::of(rules);
     for opening in &proposals.openings {
         for level in [0..detail_start, detail_start..n] {
             let admitted: Vec<usize> =
@@ -214,7 +220,7 @@ pub fn take(moment: &Moment, exits: &Exits, proposals: &Proposals, rules: &RuleS
                 ];
                 let parent_segment = exits.keys[i].segment.unwrap();
                 let back = projected_back(moment, &parent_segment, &opening.reading, moment.index);
-                let fields = projected_memory(moment, &memory);
+                let fields = projected_memory(moment, &memory, ((start, opening.reading.chord), &readers));
                 let without = |skip: usize| {
                     let mut f = fields.clone();
                     f[skip] = String::new();
@@ -318,21 +324,24 @@ fn projected_back(
 }
 
 /// The fields of the memory as the new segment opens that onward rules read, in groups.
-fn projected_memory(moment: &Moment, memory: &crate::memory::key::KeyMemory) -> Vec<String> {
+fn projected_memory(
+    moment: &Moment,
+    memory: &crate::memory::key::KeyMemory,
+    (opening, readers): ((u32, crate::theory::chord::Chord), &crate::engine::search::onward::Readers),
+) -> Vec<String> {
     let held = &memory.held;
     let phrase = moment.slices[held.start as usize].phrase == moment.slice().phrase;
     // The goal awaited as the segment opens is not read: the goal scored at the next transition is the one
     // that the segment itself leaves.
     let goal: Option<u8> = None;
-    let borne_out =
-        held.own_chord_heard || held.tonic_arrival.is_some_and(|l| l >= 3) || held.six_four.is_some();
-    let before = if borne_out { None } else { held.before };
+    let (borne_out, before) =
+        crate::rules::key::held::departure::key_before_read(memory, opening, &readers.departure);
     vec![
-        format!("{:?}", (held.heard.min(16.0) * 1e4).round()),
+        format!("{:?}", crate::engine::search::onward::area_length(memory)),
         format!("{:?}", (before, borne_out, held.opens_piece)),
         format!("{:?}", held.tonic_heard),
         format!("{:?}", (held.cadence.map(|c| c.level), held.six_four.is_some(), phrase)),
         format!("{:?}", (memory.open.dominant.is_some(), memory.open.six_four.is_some(), goal)),
-        format!("{:?}", (held.tonic_arrival, held.key)),
+        format!("{:?}", held.key),
     ]
 }

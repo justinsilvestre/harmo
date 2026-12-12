@@ -60,6 +60,12 @@ impl RuleSet {
         self.rules.iter().position(|r| r.id == id).map(|i| self.weights[i])
     }
 
+    /// Returns the values of a rule's parameters, given the rule's id, or its defaults where the set lacks it.
+    pub fn params_of(&self, rule: &Rule) -> Vec<f64> {
+        let index = self.rules.iter().position(|r| r.id == rule.id);
+        index.map_or_else(|| rule.default_params(), |i| self.params[i].clone())
+    }
+
     /// Returns the value of a rule's parameter, given the rule's id and the parameter's name.
     pub fn param_of(&self, id: &str, name: &str) -> Option<f64> {
         let (index, param) = find_param(&self.rules, &format!("{id}.{name}"))?;
