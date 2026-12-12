@@ -182,7 +182,7 @@ impl View<'_> {
 
     /// Returns the outcome of a named test or of an unsettled group's bar for the reading after an exit, or `None`
     /// where the reading may open after it.
-    fn tested(&self, p: usize, opening: &Opening) -> Option<Outcome> {
+    pub(crate) fn tested(&self, p: usize, opening: &Opening) -> Option<Outcome> {
         let exit = &self.exits.keys[p];
         if !self.rules.key.admits(exit.held, &opening.reading) {
             return Some(Outcome::NotAdmitted);

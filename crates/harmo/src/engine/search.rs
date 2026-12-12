@@ -310,6 +310,13 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let heard = config.listener_state.then(|| listener::chord::hear_all(&mut pending, &moment));
             let (mut kept, _, ruled) =
                 evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules), heard.as_ref());
+            if listener::watch::is_on() {
+                let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
+                    let reason = heard.as_ref().and_then(|heard| heard.ruled[h.reads.0 as usize]);
+                    reason.map_or("no chord entry".to_string(), |r| format!("ruled: {}", r.name()))
+                };
+                listener::watch::dropped(&pending, &moment, &pending.key.hypotheses, &kept, &fate);
+            }
             if config.listener_state {
                 let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
                 (kept, pasts, keys_now) =
@@ -327,6 +334,11 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let stop = (config.safety_stop > 0 && held > config.safety_stop)
                 .then_some(evidence::SafetyStop { slice: index, held });
             if stop.is_some() {
+                if listener::watch::is_on() {
+                    let moment = Moment { slices, index, layers: &layers };
+                    let (within, _) = kept.split_at(config.safety_stop);
+                    listener::watch::dropped(&pending, &moment, &kept, within, &|_| "safety stop".into());
+                }
                 kept.truncate(config.safety_stop);
                 pasts.truncate(config.safety_stop);
                 keys_now.truncate(config.safety_stop);
