@@ -1,9 +1,10 @@
 //! The hypotheses from which readings are offered for a moment.
 
+use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::model::{Function, KeyHypothesisId};
 use crate::heard::Heard;
-use std::collections::{BinaryHeap, HashMap, HashSet};
+use std::collections::BinaryHeap;
 
 /// The hypotheses from which readings are offered: a beam, best first,
 /// with the hypotheses held beside it at another level of detail merged in by score,
@@ -18,14 +19,14 @@ pub struct OfferPool {
     /// The standing of each merged hearing in `hypotheses`: the score of the hypothesis it was merged into,
     /// less how much less well it led into the new segment, at each merge since the moment; with the
     /// hypothesis that opened the new segment it was merged into.
-    merged: HashMap<KeyHypothesisId, (f32, KeyHypothesisId)>,
+    merged: FastHashMap<KeyHypothesisId, (f32, KeyHypothesisId)>,
 }
 
 impl OfferPool {
     /// Returns the pool of a beam heard alone, or `None` if the beam is empty.
     pub fn of_beam(heard: &Heard, beam: Ranking<Function>) -> Option<OfferPool> {
         let best = heard.score(beam.first()?);
-        Some(OfferPool { best, hypotheses: beam.iter().collect(), merged: HashMap::new() })
+        Some(OfferPool { best, hypotheses: beam.iter().collect(), merged: FastHashMap::default() })
     }
 
     /// Returns the pool of the beam after the last slice heard, the hypotheses held beside it,
@@ -81,7 +82,7 @@ impl OfferPool {
                 queue.push(Standing { score, hypothesis });
             }
         }
-        let mut visited: HashSet<KeyHypothesisId> = HashSet::new();
+        let mut visited: FastHashSet<KeyHypothesisId> = FastHashSet::default();
         while let Some(Standing { score, hypothesis }) = queue.pop() {
             let mut last = hypothesis;
             while let Some(opening) = merged.opening_of(last).filter(|&o| o != KeyHypothesisId::NONE) {

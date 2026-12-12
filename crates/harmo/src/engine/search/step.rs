@@ -56,7 +56,7 @@ impl Search<'_> {
             crate::engine::search::state_census::take(moment, &exits, &proposals, self.rules);
             crate::engine::search::state_census::take_held(moment, &held, self.rules);
         }
-        if self.config.merged_margin > 0.0 {
+        if self.config.merged_margin > 0.0 && !self.config.hold_by_evidence {
             let recent = Recent {
                 layers: moment.layers,
                 slices: moment.slices,

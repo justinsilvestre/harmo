@@ -2,11 +2,13 @@
 //! standard hasher's resistance to crafted keys costs much and buys nothing. Its mixing is that of the Rust
 //! compiler's own `FxHasher`.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::hash::{BuildHasherDefault, Hasher};
 
 /// A map keyed by values the engine builds itself.
 pub type FastHashMap<K, V> = HashMap<K, V, BuildHasherDefault<FastHasher>>;
+/// A set of values the engine builds itself.
+pub type FastHashSet<T> = HashSet<T, BuildHasherDefault<FastHasher>>;
 
 const SEED: u64 = 0x51_7c_c1_b7_27_22_0a_95;
 
