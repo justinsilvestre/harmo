@@ -15,6 +15,7 @@
 
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
+use crate::pitch::Tpc;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, settle_mode,
@@ -56,10 +57,10 @@ pub struct KeyPlay {
 pub enum Tonicized {
     /// The key in play came in by another sign, or no key is in play.
     No,
-    /// The applied chord still sounds.
-    AtApplied,
-    /// The chord after the applied chord sounds.
-    AtResolution,
+    /// The applied chord, on this root, still sounds.
+    AtApplied(Tpc),
+    /// The chord after the applied chord, on this root, sounds.
+    AtResolution(Tpc),
 }
 
 /// The keys in play at a slice of a chord, with the dominant heard before the chord while the chord may still be
@@ -130,7 +131,11 @@ impl KeyPlay {
             (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
         let heard = Heard { chord, members, bass, slices, index: segment.heard.start as usize };
         let at = slice_reached(segment, slices);
-        let before = self.settle(slices, at, heard.index).past_applied(at == heard.index);
+        let before = self.settle(slices, at, heard.index);
+        let before = match at == heard.index {
+            true => before.past_applied(chord, bass),
+            false => before,
+        };
         let mut play = KeyPlay { lead: lead_of(chord, bass, members), ..before };
         play.opening &= !settles(before.lead, &heard, before.established);
         let (held, local) = (before.established, before.in_play);
@@ -140,9 +145,9 @@ impl KeyPlay {
         play.in_play = sign.map(|(key, _)| key).or(kept).map(|local| settle_mode(local, &heard));
         let lapses = !is_on(Alternative::LocalUntilReturn);
         play.tonicized = match sign {
-            Some((_, Sign::Applied)) if lapses => Tonicized::AtApplied,
+            Some((_, Sign::Applied)) if lapses => Tonicized::AtApplied(chord.root),
             Some((key, Sign::TonicAfterDominant)) if lapses && !is_relative_major(key, held) => {
-                Tonicized::AtResolution
+                Tonicized::AtResolution(chord.root)
             }
             Some(_) => Tonicized::No,
             None if kept.is_some() => before.tonicized,
@@ -191,17 +196,39 @@ impl KeyPlay {
         }
     }
 
-    /// Returns the keys in play as a chord begins, where `begins`, after an applied chord: the chord after it is
-    /// its resolution, and the local tonic it brought in lapses as the chord after that begins, unless a cadence in
+    /// Returns the keys in play as `chord` begins over `bass` after an applied chord: the chord after it is its
+    /// resolution, and the local tonic it brought in lapses as the chord after that begins, unless a cadence in
     /// that key is open. A further sign of the key brings it in again (`rules::key::in_play`).
-    fn past_applied(self, begins: bool) -> KeyPlay {
-        if !begins || self.cadence_open {
+    ///
+    /// Only a change of root moves on: the same chord struck again, or heard again over another bass, is the same
+    /// harmony. A six-four over the root of the local tonic delays the resolution and does not stand for it: "the
+    /// cadential I64 stands for the V that it is delaying" (Kostka, Payne and Almén 2023, p. 286).
+    fn past_applied(self, chord: Chord, bass: Tpc) -> KeyPlay {
+        if self.cadence_open || is_on(Alternative::LapseAtAnyChord) && self.tonicized != Tonicized::No {
+            return self.past_applied_at_any_chord(chord);
+        }
+        let delays = self.in_play.is_some_and(|local| bass == local.tonic && bass == chord.root + 1);
+        match self.tonicized {
+            Tonicized::AtApplied(root) if root != chord.root && !delays => {
+                KeyPlay { tonicized: Tonicized::AtResolution(chord.root), ..self }
+            }
+            Tonicized::AtResolution(root) if root != chord.root => {
+                KeyPlay { in_play: None, tonicized: Tonicized::No, ..self }
+            }
+            _ => self,
+        }
+    }
+
+    /// Returns what `past_applied` returned before it read the chord: any chord that begins moves on, on the trial
+    /// of its alternative.
+    fn past_applied_at_any_chord(self, chord: Chord) -> KeyPlay {
+        if self.cadence_open {
             return self;
         }
         match self.tonicized {
             Tonicized::No => self,
-            Tonicized::AtApplied => KeyPlay { tonicized: Tonicized::AtResolution, ..self },
-            Tonicized::AtResolution => KeyPlay { in_play: None, tonicized: Tonicized::No, ..self },
+            Tonicized::AtApplied(_) => KeyPlay { tonicized: Tonicized::AtResolution(chord.root), ..self },
+            Tonicized::AtResolution(_) => KeyPlay { in_play: None, tonicized: Tonicized::No, ..self },
         }
     }
 
