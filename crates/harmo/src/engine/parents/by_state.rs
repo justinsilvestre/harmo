@@ -16,21 +16,10 @@ use crate::engine::search::listener::state::state_of;
 use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::{LayerScores, Opening};
 use crate::engine::search::segment_extension::held_bass_after;
-use crate::memory::key::KeyMemory;
 use crate::rules::key::opening::holds_notes;
 use crate::rules::key::sign::{returns_to_key_before, sign_of};
-use crate::theory::diatonic::is_diatonic;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
-
-/// Reports whether a reading goes back to the key before a key in play, in the search that holds a listener
-/// state: the history holds the key in play, unconfirmed, and the chord is one the key before has and the key
-/// in play lacks, which ends the key in play's span (Kostka, Payne and Almén 2023, pp. 256, 304).
-pub(crate) fn listener_returns(memory: &KeyMemory, next: &crate::engine::model::Reading) -> bool {
-    let (play, held) = (memory.play, memory.held.key);
-    let is_back = play.in_play == Some(held) && next.function.key == play.established;
-    is_back && is_diatonic(next.chord, play.established) && !is_diatonic(next.chord, held)
-}
 
 impl Exits {
     /// Finds the parents of a new reading, one for each state left by the histories that admit it,
@@ -88,8 +77,7 @@ impl Exits {
 
     /// Reports whether a sign in the notes brings the opening's key into play after the history of one exit.
     /// In the search that holds a listener state, before any key is held the keys whose scale holds the notes
-    /// are in play (`rules::key::opening`), and the key before a key in play comes back where the music goes on
-    /// in it (`listener_returns`).
+    /// are in play (`rules::key::opening`), and a key in play needs no sign (`memory::key::play`).
     pub(crate) fn has_sign(
         &self,
         position: usize,
@@ -101,10 +89,12 @@ impl Exits {
         if listener && held.is_none() {
             return holds_notes(opening.reading.function.key, moment.slice());
         }
-        if listener && exit.memory.is_some_and(|memory| listener_returns(&memory, &opening.reading)) {
+        if listener && exit.memory.is_some_and(|memory| memory.play.holds(opening.reading.function.key)) {
             return true;
         }
-        if exit.memory.is_some_and(|memory| returns_to_key_before(&memory.held, &opening.reading)) {
+        if !listener
+            && exit.memory.is_some_and(|memory| returns_to_key_before(&memory.held, &opening.reading))
+        {
             return false;
         }
         sign_of(

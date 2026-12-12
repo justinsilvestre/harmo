@@ -6,6 +6,7 @@ pub mod both;
 pub mod cadences;
 pub mod expert_context;
 pub mod fit_totals;
+pub mod key_play;
 pub mod key_signs;
 pub mod layer_offers;
 pub mod lone;

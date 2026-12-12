@@ -14,3 +14,8 @@ use crate::theory::key::Key;
 pub fn holds_notes(key: Key, slice: &Slice) -> bool {
     slice.notes.iter().all(|note| key.is_scale_tone(note.tpc))
 }
+
+/// Reports whether the key's scale holds every note sounding from the first slice up to slice `last`.
+pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
+    slices.iter().take(last + 1).all(|slice| holds_notes(key, slice))
+}

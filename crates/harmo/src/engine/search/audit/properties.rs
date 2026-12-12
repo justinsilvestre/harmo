@@ -7,7 +7,6 @@ use super::listener::{ListenerRecord, StatedRecord};
 use super::{Outcome, SliceAudit};
 use crate::engine::layers::Layers;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
-use crate::engine::parents::by_state::listener_returns;
 use crate::engine::search::Analysis;
 use crate::engine::search::listener::census::reading;
 use crate::engine::search::listener::state::ListenerState;
@@ -76,7 +75,7 @@ fn entry_without_event(
     let held = memory.held.key;
     let bass = segment.heard.bass_tpc();
     let signed = sign_of(Some(held), Some(before.reading()), (&reading, bass), (slices, slice)).is_some();
-    let entered = key == held || signed || listener_returns(&memory, &reading);
+    let entered = key == held || signed || memory.play.holds(key);
     (!entered)
         .then(|| format!("slice {slice}: {name} enters from {} with no sign of {}", held.name(), key.name()))
 }

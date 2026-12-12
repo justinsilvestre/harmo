@@ -47,7 +47,7 @@ pub struct Expectations {
 /// Returns the state of a listener who hears `segment` now and remembered `memory` as it began, with the keys
 /// in play before it.
 pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (ListenerState, KeyPlay) {
-    let play = memory.play.after(&memory.open, segment, slices);
+    let play = memory.play.after(segment, slices);
     let open = OpenItems::left_by(segment, None);
     let expectations = Expectations {
         tonic: open.dominant.is_some(),
