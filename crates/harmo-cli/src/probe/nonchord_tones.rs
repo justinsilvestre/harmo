@@ -13,7 +13,11 @@ pub fn run(args: &Args) -> Result<(), String> {
         return Ok(());
     };
     let seed = args.number("seed")?.unwrap_or(1.0) as u64;
-    for place in sample::draw(&tallies.places, count as usize, seed) {
+    let places = match args.value("test") {
+        Some("figure") => &tallies.figure_places,
+        _ => &tallies.places,
+    };
+    for place in sample::draw(places, count as usize, seed) {
         println!("{}", sample::describe(&pieces, &place));
     }
     Ok(())

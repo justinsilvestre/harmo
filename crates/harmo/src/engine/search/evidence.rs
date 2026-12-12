@@ -6,6 +6,10 @@ use crate::engine::model::{ChordSegment, HeldBass};
 use crate::engine::moment::Moment;
 use crate::engine::search::Config;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::rules::chord::contradiction::{
+    contradiction as figure_contradiction, is_unstated, is_unsupported, leaves_unanswered_anticipation,
+    states_no_chord, support_members,
+};
 use crate::rules::chord::fit::contradiction;
 use crate::rules::chord::nonchord_tone::{NoteLine, nonchord_kind};
 use crate::theory::chord::Chord;
@@ -20,6 +24,9 @@ pub enum ContradictionTest {
     ByKind,
     /// The strict test of the fit trial (`chord::fit::contradiction`).
     Strict,
+    /// The test by kind, judged as the segment goes on: a note outside the chord that follows another within
+    /// the segment contradicts it too (`chord::contradiction`).
+    ByFigure,
 }
 
 impl ContradictionTest {
@@ -27,6 +34,7 @@ impl ContradictionTest {
         match value {
             0 => ContradictionTest::None,
             1 => ContradictionTest::ByKind,
+            3 => ContradictionTest::ByFigure,
             _ => ContradictionTest::Strict,
         }
     }
@@ -36,6 +44,7 @@ impl ContradictionTest {
             ContradictionTest::None => 0,
             ContradictionTest::ByKind => 1,
             ContradictionTest::Strict => 2,
+            ContradictionTest::ByFigure => 3,
         }
     }
 }
@@ -56,12 +65,12 @@ pub fn hold_by_evidence(
     config: &Config,
 ) -> (Vec<PendingKeyHypothesis>, Option<SafetyStop>) {
     let test = ContradictionTest::from_setting(config.contradiction_test);
-    let mut judged: HashMap<(Chord, Option<HeldBass>, bool), bool> = HashMap::new();
+    let mut judged: HashMap<(Chord, Option<HeldBass>, u32), bool> = HashMap::new();
     let mut lines: HashMap<usize, NoteLine> = HashMap::new();
     let mut is_contradicted = |segment: &ChordSegment| {
         let is_opening = segment.start as usize == moment.index;
         *judged
-            .entry((segment.chord, segment.held_bass, is_opening))
+            .entry((segment.chord, segment.held_bass, segment.start))
             .or_insert_with(|| contradicts(moment, segment, is_opening, test, &mut lines))
     };
     let mut kept: Vec<(f32, PendingKeyHypothesis)> = pending
@@ -104,6 +113,19 @@ pub fn hold_by_evidence(
             count(&|s| hash(&(s.heard.chord, s.heard.bass_tpc(), s.function, s.heard.start))),
         );
         trace_histories(pending, moment, &kept);
+        if std::env::var("HARMO_EVIDENCE_TRACE").is_ok_and(|v| v == "2") {
+            let mut segments: Vec<String> = kept
+                .iter()
+                .map(|(_, h)| {
+                    let s = segment(h);
+                    format!("{:?}@{}", s.heard.chord, moment.slices[s.heard.start as usize].start)
+                })
+                .collect::<std::collections::BTreeSet<_>>()
+                .into_iter()
+                .collect();
+            segments.sort();
+            eprintln!("  segments held: {}", segments.join(" "));
+        }
     }
     let stop = (config.safety_stop > 0 && kept.len() > config.safety_stop)
         .then_some(SafetyStop { slice: moment.index, held: kept.len() });
@@ -125,6 +147,23 @@ fn contradicts(
 ) -> bool {
     let context =
         ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);
+    if test == ContradictionTest::ByFigure && states_no_chord(moment.slices, moment.index) {
+        return false;
+    }
+    if test == ContradictionTest::ByFigure
+        && (is_unsupported(&context, support_members()) || is_unstated(&context, segment.start as usize))
+    {
+        return true;
+    }
+    if test == ContradictionTest::ByFigure
+        && context
+            .slice
+            .notes
+            .iter()
+            .any(|note| leaves_unanswered_anticipation(&context, segment.start as usize, note))
+    {
+        return true;
+    }
     let notes = context.slice.notes.iter().enumerate();
     let judged = notes.filter(|(_, note)| is_opening || note.attacked);
     let outside = judged.filter(|(_, note)| segment.chord.member_index_enharmonic(note.tpc).is_none());
@@ -136,6 +175,12 @@ fn contradicts(
                 let line =
                     lines.entry(index).or_insert_with(|| NoteLine::of(moment.slices, moment.index, note));
                 nonchord_kind(&context, line).is_none()
+            }
+            ContradictionTest::ByFigure => {
+                let line =
+                    lines.entry(index).or_insert_with(|| NoteLine::of(moment.slices, moment.index, note));
+                figure_contradiction(&context, segment.start as usize, line, nonchord_kind(&context, line))
+                    .is_some()
             }
         };
         if contradicted {

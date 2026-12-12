@@ -24,6 +24,10 @@ pub fn draw(places: &[Place], count: usize, seed: u64) -> Vec<Place> {
 /// and left, and the notes before and after it in its line with where each begins.
 pub fn describe(pieces: &[BenchPiece], place: &Place) -> String {
     let piece = &pieces[place.piece];
+    if let Some(reason) = place.whole {
+        let at = place_at(&piece.measures, place.frame as f64 * super::FRAME).unwrap_or_default();
+        return format!("{}\t{}\t{}\t{reason}", piece.id, at, label_text(&place.label));
+    }
     let slices = &piece.slices;
     let note = slices[place.slice].notes[place.note];
     let at = |slice: usize| place_at(&piece.measures, slices[slice].start).unwrap_or_default();

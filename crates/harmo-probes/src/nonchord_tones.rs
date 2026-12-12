@@ -7,6 +7,10 @@
 //! of a kind the sources name (`chord_nonchord_tone`).
 
 use harmo::engine::chord::hooks::ChordSliceContext;
+use harmo::rules::chord::contradiction::{
+    contradiction as figure_contradiction, is_unstated, is_unsupported, leaves_unanswered_anticipation,
+    states_no_chord, support_members,
+};
 use harmo::rules::chord::fit::contradiction;
 use harmo::rules::chord::nonchord_tone::{Motion, NoteLine, pedal_onset};
 use harmo::score::frames::{FRAME, frame_slices};
@@ -35,10 +39,14 @@ pub struct Tallies {
     pub frames: u64,
     pub trial: Verdicts,
     pub by_kind: Verdicts,
+    /// The test by kind judged as the segment goes on (`chord::contradiction`).
+    pub by_figure: Verdicts,
     /// Judged notes outside the main expert's chord, counted once per frame, by the kind that explains them.
     pub kinds: BTreeMap<String, u64>,
     /// The places where the test by kind contradicts the main expert's chord, one per note and label.
     pub places: Vec<Place>,
+    /// The places where the test by figure contradicts the main expert's chord, one per note and label.
+    pub figure_places: Vec<Place>,
 }
 
 /// A note that contradicts the main expert's chord by the test by kind.
@@ -49,6 +57,8 @@ pub struct Place {
     pub slice: usize,
     pub note: usize,
     pub label: Label,
+    /// For the test by figure, the reason that judges the whole slice rather than a note, if any.
+    pub whole: Option<&'static str>,
 }
 
 pub fn probe(pieces: &[BenchPiece]) -> Tallies {
@@ -59,6 +69,8 @@ pub fn probe(pieces: &[BenchPiece]) -> Tallies {
         sum.frames += part.frames;
         add(&mut sum.trial, part.trial);
         add(&mut sum.by_kind, part.by_kind);
+        add(&mut sum.by_figure, part.by_figure);
+        sum.figure_places.extend(part.figure_places);
         merge(&mut sum.kinds, part.kinds);
         sum.places.extend(part.places);
     }
@@ -120,6 +132,7 @@ struct Contradiction {
 struct FrameVerdict {
     trial: Option<(&'static str, bool)>,
     by_kind: Option<Contradiction>,
+    by_figure: Option<Contradiction>,
     kinds: Vec<&'static str>,
 }
 
@@ -138,7 +151,24 @@ fn judged(
     let judged_notes: Vec<_> = notes.filter(|(_, note)| slice == opening || note.attacked).collect();
     let trial =
         judged_notes.iter().find_map(|(_, note)| contradiction(&context, note).map(|r| (r, note.melody)));
-    let mut verdict = FrameVerdict { trial, by_kind: None, kinds: Vec::new() };
+    let whole = if states_no_chord(&piece.slices, slice) {
+        None
+    } else if is_unsupported(&context, support_members()) {
+        Some("unsupported")
+    } else if is_unstated(&context, opening) {
+        Some("unstated")
+    } else if context.slice.notes.iter().any(|note| leaves_unanswered_anticipation(&context, opening, note)) {
+        Some("anticipates no chord")
+    } else {
+        None
+    };
+    let unsupported = whole.map(|reason| Contradiction {
+        note: 0,
+        reason: reason.to_string(),
+        role: "whole slice",
+        named: None,
+    });
+    let mut verdict = FrameVerdict { trial, by_kind: None, by_figure: unsupported, kinds: Vec::new() };
     let chord = label.chord();
     for &(index, note) in &judged_notes {
         if chord.member_index_enharmonic(note.tpc).is_some() {
@@ -149,7 +179,18 @@ fn judged(
         let began = analysis.label_at(piece.slices[pedal_onset(&piece.slices, slice, note)].start);
         let began_as_chord_tone =
             began.is_some_and(|b| b.chord().member_index_enharmonic(note.tpc).is_some());
-        match line.kind(held_into_chord, began_as_chord_tone) {
+        let kind = line.kind(held_into_chord, began_as_chord_tone);
+        let is_judged = verdict.by_figure.is_none() && !states_no_chord(&piece.slices, slice);
+        if let Some(found) = is_judged.then(|| figure_contradiction(&context, opening, line, kind)).flatten()
+        {
+            verdict.by_figure = Some(Contradiction {
+                note: index,
+                reason: format!("{}: {}", found.name(), motion_text(line, held_into_chord)),
+                role: role(index, note.melody),
+                named: None,
+            });
+        }
+        match kind {
             Some(kind) => verdict.kinds.push(kind_name(kind)),
             None if verdict.by_kind.is_none() => {
                 let next = analysis.next_labels.get(frame).copied().flatten();
@@ -234,6 +275,7 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
     let at = frame_slices(slices, count);
     let mut tallies = Tallies::default();
     let mut seen = HashSet::new();
+    let mut figure_seen = HashSet::new();
     for frame in 0..count {
         let Some(label) = analyses[0].labels[frame] else { continue };
         tallies.frames += 1;
@@ -247,6 +289,28 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
         }
         tallies.trial.all_contradicted += u64::from(verdicts.iter().all(|v| v.trial.is_some()));
         tallies.by_kind.all_contradicted += u64::from(verdicts.iter().all(|v| v.by_kind.is_some()));
+        tallies.by_figure.all_contradicted += u64::from(verdicts.iter().all(|v| v.by_figure.is_some()));
+        if let Some(found) = &main.by_figure {
+            tallies.by_figure.contradicted += 1;
+            count_one(&mut tallies.by_figure.reasons, found.reason.clone());
+            count_one(&mut tallies.by_figure.roles, found.role.to_string());
+            if figure_seen.insert((at[frame], found.note, analyses[0].run_starts[frame])) {
+                let whole = match found.role {
+                    "whole slice" => ["unstated", "unsupported", "anticipates no chord"]
+                        .into_iter()
+                        .find(|reason| found.reason == *reason),
+                    _ => None,
+                };
+                tallies.figure_places.push(Place {
+                    piece: piece_index,
+                    frame,
+                    slice: at[frame],
+                    note: found.note,
+                    label,
+                    whole,
+                });
+            }
+        }
         for kind in &main.kinds {
             count_one(&mut tallies.kinds, kind.to_string());
         }
@@ -259,7 +323,14 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
         }
         let slice = at[frame];
         if seen.insert((slice, found.note, analyses[0].run_starts[frame])) {
-            tallies.places.push(Place { piece: piece_index, frame, slice, note: found.note, label });
+            tallies.places.push(Place {
+                piece: piece_index,
+                frame,
+                slice,
+                note: found.note,
+                label,
+                whole: None,
+            });
         }
     }
     tallies
@@ -273,7 +344,12 @@ fn count_one(counts: &mut BTreeMap<String, u64>, name: String) {
 pub fn print(tallies: &Tallies) {
     let share = |n: u64| 100.0 * n as f64 / tallies.frames.max(1) as f64;
     println!("labelled frames: {}", tallies.frames);
-    for (name, verdicts) in [("trial's test", &tallies.trial), ("test by kind", &tallies.by_kind)] {
+    let tests = [
+        ("trial's test", &tallies.trial),
+        ("test by kind", &tallies.by_kind),
+        ("test by figure", &tallies.by_figure),
+    ];
+    for (name, verdicts) in tests {
         println!(
             "{name}: main expert's chord contradicted {:.2}%; every expert's {:.2}%",
             share(verdicts.contradicted),
