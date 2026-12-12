@@ -10,6 +10,7 @@ use super::reading::reading_of;
 use super::state::ListenerState;
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
+use crate::pitch::pitch_class;
 use std::collections::HashSet;
 use std::hash::Hash;
 
@@ -73,6 +74,23 @@ pub fn report(pending: &Pending, moment: &Moment, held: &[Held], (proposed, rule
     if std::env::var("HARMO_LISTENER_TRACE").is_ok_and(|v| v == "3") {
         print_chords(&states);
     }
+}
+
+/// Returns what makes a state's reading one: the pitch classes heard of its chord and its bass, and the keys in
+/// play, all opening keys alike.
+pub fn reading(state: &ListenerState) -> (Vec<u8>, u8, Option<impl Hash>) {
+    let mut heard: Vec<u8> = state
+        .chord
+        .members()
+        .enumerate()
+        .filter(|(i, _)| state.members_heard & (1 << i) != 0)
+        .map(|(_, member)| pitch_class(member))
+        .collect();
+    heard.sort_unstable();
+    heard.dedup();
+    let play = state.play;
+    let keys = (!play.opening).then_some((play.established, play.in_play));
+    (heard, pitch_class(state.bass), keys)
 }
 
 fn hash(value: &impl Hash) -> u64 {

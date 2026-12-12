@@ -26,7 +26,7 @@ use std::hash::{Hash, Hasher};
 /// Reports whether a reading goes back to the key before a key in play, in the search that holds a listener
 /// state: the history holds the key in play, unconfirmed, and the chord is one the key before has and the key
 /// in play lacks, which ends the key in play's span (Kostka, Payne and Almén 2023, pp. 256, 304).
-fn listener_returns(memory: &KeyMemory, next: &crate::engine::model::Reading) -> bool {
+pub(crate) fn listener_returns(memory: &KeyMemory, next: &crate::engine::model::Reading) -> bool {
     let (play, held) = (memory.play, memory.held.key);
     let is_back = play.in_play == Some(held) && next.function.key == play.established;
     is_back && is_diatonic(next.chord, play.established) && !is_diatonic(next.chord, held)

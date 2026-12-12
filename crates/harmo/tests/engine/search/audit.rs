@@ -2,6 +2,8 @@
 //! record of what it did with everything it proposed. The same checks on real pieces are in harmo-bench's
 //! `evidence_properties`.
 
+mod properties;
+
 use harmo::engine::ruleset::{RuleSet, Weights};
 use harmo::engine::search::audit::{Outcome, SliceAudit};
 use harmo::engine::search::{Config, analyze};
