@@ -81,8 +81,7 @@ pub fn propose(
     let all = readings(&chords, moment.slice(), rules);
     let mut openings: Vec<Opening> = all.into_iter().filter(admitted).map(fit).collect();
     openings.sort_by(|a, b| b.fit.total().total_cmp(&a.fit.total()));
-    let limit = if config.hold_by_evidence { openings.len() } else { config.candidate_limit };
-    let rest = openings.split_off(limit.min(openings.len()));
+    let rest = openings.split_off(config.candidate_limit.min(openings.len()));
     let rivals = rival_candidates(&openings, moment.slice(), rules);
     let (mut named, rest): (Vec<Opening>, Vec<Opening>) =
         rest.into_iter().partition(|opening| admission(&rivals, &opening.reading).is_some());
