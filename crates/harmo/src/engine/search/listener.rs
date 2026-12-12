@@ -4,6 +4,7 @@
 //! whether it is held. Before any key is held, the keys a history may hold are those whose scale holds the
 //! notes heard, until a sign settles one.
 
+pub mod bass;
 pub mod census;
 pub mod chord;
 pub mod keys;

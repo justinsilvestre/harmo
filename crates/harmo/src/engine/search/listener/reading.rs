@@ -7,7 +7,7 @@
 //! - a chord with a seventh heard for part of it, as a member or as a passing tone (KPA pp. 219, 247);
 //! - the dominant and the leading-tone chord of a key, in turn or without the dominant's root (decision 11;
 //!   Condit-Schultz et al. 2018, p. 67), and the cadential six-four, written I64 or V64 (KPA p. 135);
-//! - the bass among the notes the bass rules hear as rivals (KPA p. 134);
+//! - the bass among the members that may be the bass (KPA p. 134; `search::listener::bass`);
 //! - all keys of the opening reading, and a local tonic heard as modulated to or tonicized.
 //!
 //! A state that hears its chord going on through a change in play is counted with the reading of the other
@@ -15,7 +15,7 @@
 
 use super::state::ListenerState;
 use crate::engine::model::ChordSegment;
-use crate::pitch::pitch_class;
+use crate::pitch::{Tpc, pitch_class};
 use crate::theory::chord::Quality;
 use crate::theory::key::Key;
 
@@ -67,14 +67,15 @@ fn chord_reading(state: &ListenerState) -> ChordReading {
     ChordReading::Heard(heard)
 }
 
-/// Returns the bass part of a reading: the rival basses the rules hear, where they hear any, or the bass.
+/// Returns the bass part of a reading: the members that may be the bass, where any may, or the bass.
 fn bass_reading(state: &ListenerState, segment: &ChordSegment) -> Vec<u8> {
-    let mut rivals: Vec<u8> =
-        segment.bass.rivals.iter().flatten().map(|&(_, tpc)| pitch_class(tpc)).collect();
-    if rivals.is_empty() {
+    let is_possible = |&(index, _): &(usize, Tpc)| state.basses & (1 << index) != 0;
+    let mut basses: Vec<u8> =
+        segment.chord.members().enumerate().filter(is_possible).map(|(_, tpc)| pitch_class(tpc)).collect();
+    if basses.is_empty() {
         return vec![pitch_class(state.bass)];
     }
-    rivals.sort_unstable();
-    rivals.dedup();
-    rivals
+    basses.sort_unstable();
+    basses.dedup();
+    basses
 }

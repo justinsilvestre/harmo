@@ -1,8 +1,9 @@
 //! What a listener holds at a moment (docs/design/listener-state.md, "What a listener state holds"): two
 //! hypotheses that leave the same state are one, whatever their pasts.
 //!
-//! The state holds what the design's conditions test: the chord with the members heard and its bass, with a
-//! bass held under it, the notes outside the chord whose kind is not yet shown, and a change of chord in play;
+//! The state holds what the design's conditions test: the chord with the members heard, the members that may be
+//! its bass and the one held as its bass (`search::listener::bass`), with a bass held under it, the notes outside
+//! the chord whose kind is not yet shown, and a change of chord in play;
 //! how the chord functions, so that a span heard as a modulation and as a tonicization stay two hypotheses;
 //! the keys in play (`memory::key::play`), which name the key a return goes back to while another is in play;
 //! the dominant heard before the chord while the chord may be its goal (an expectation the design names: "a
@@ -29,7 +30,11 @@ pub struct ListenerState {
     pub chord: Chord,
     /// Bit i is set once chord member i has sounded.
     pub members_heard: u8,
+    /// The bass held, one answer among the members that may be the bass.
     pub bass: Tpc,
+    /// Bit i is set once chord member i may be the bass (`Bass::possible`).
+    pub basses: u8,
+    /// The bass held under the chord, by pitch class, while the chord leaves it out (`pedal_of`).
     pub held_bass: Option<HeldBass>,
     /// The notes outside the chord whose kind is not yet shown, and a change of chord in play.
     pub listening: ChordListening,
@@ -66,7 +71,8 @@ pub fn state_of(segment: &KeySegment, before: KeysNow, slices: &[Slice]) -> (Lis
         chord: heard.chord,
         members_heard: heard.members_heard,
         bass: heard.bass_tpc(),
-        held_bass: heard.held_bass,
+        basses: heard.bass.possible,
+        held_bass: pedal_of(heard.held_bass, heard.chord),
         listening: heard.listening,
         function: segment.function,
         play: now.play,
@@ -81,6 +87,16 @@ impl ListenerState {
     pub fn keys_now(&self) -> KeysNow {
         KeysNow { play: self.play, awaited: self.awaited }
     }
+}
+
+/// Returns the held bass as the conditions read it: by pitch class (a pedal "may be struck again", Kostka, Payne
+/// and Almén 2023, pp. 210–211), and only while the chord leaves it out. Under a chord that has it as a member,
+/// the pedal has ended "as a chord tone" (p. 210): the conditions judge only notes outside the chord by it, and a
+/// note held on into the next chord begins as a chord tone of this one whatever came before
+/// (`held_bass_by_pitch_class`).
+fn pedal_of(held: Option<HeldBass>, chord: Chord) -> Option<HeldBass> {
+    let held = held.filter(|held| chord.member_index_enharmonic(held.tpc).is_none())?;
+    Some(HeldBass { midi: held.midi.rem_euclid(12), ..held })
 }
 
 /// Forms what proposed hypotheses remembered as their last segment began, sharing the work among the

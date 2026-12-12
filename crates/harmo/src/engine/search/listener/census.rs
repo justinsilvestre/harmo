@@ -29,7 +29,8 @@ pub fn report(pending: &Pending, moment: &Moment, held: &[Held], (proposed, rule
         .filter_map(|h| reading_of(&h.state, &pending.segment(&h.hypothesis).heard))
         .collect::<HashSet<_>>()
         .len();
-    let chord_states = distinct(&|s| hash(&(s.chord, s.members_heard, s.bass, s.held_bass, s.listening)));
+    let chord_states =
+        distinct(&|s| hash(&(s.chord, s.members_heard, s.bass, s.basses, s.held_bass, s.listening)));
     let unresolved = states.iter().filter(|s| s.listening.unresolved().next().is_some()).count();
     let changes = states.iter().filter(|s| s.listening.change.is_some()).count();
     let pasts: usize = held.iter().map(|h| h.pasts.len()).sum();
@@ -38,7 +39,7 @@ pub fn report(pending: &Pending, moment: &Moment, held: &[Held], (proposed, rule
     };
     let states_hash = set_hash(&|s| hash(s));
     let chord_states_hash =
-        set_hash(&|s| hash(&(s.chord, s.members_heard, s.bass, s.held_bass, s.listening)));
+        set_hash(&|s| hash(&(s.chord, s.members_heard, s.bass, s.basses, s.held_bass, s.listening)));
     eprintln!(
         "listener slice={} proposed={} held={} pasts={} readings={} chords={} chord_states={} unresolved={} \
          changes={} chord_hypotheses={} states_hash={:x} chord_states_hash={:x} \
@@ -64,15 +65,31 @@ pub fn report(pending: &Pending, moment: &Moment, held: &[Held], (proposed, rule
         set_hash(&|s| hash(&(s.function, s.play))),
         both_ways(&states).0,
         both_ways(&states).1,
-        distinct(&|s| hash(&(s.bass, s.held_bass))),
+        distinct(&|s| hash(&(s.bass, s.basses, s.held_bass))),
         distinct(&|s| hash(&s.function)),
         distinct(&|s| hash(&s.play)),
         distinct(&|s| hash(&s.expectations)),
-        distinct(&|s| hash(&(s.bass, s.held_bass, s.function, s.play, s.expectations))),
+        distinct(&|s| hash(&(s.bass, s.basses, s.held_bass, s.function, s.play, s.expectations))),
         distinct(&|s| hash(&(s.chord, s.members_heard, s.function, s.play, s.expectations))),
-        distinct(&|s| hash(&(s.chord, s.members_heard, s.bass, s.held_bass, s.play, s.expectations))),
-        distinct(&|s| hash(&(s.chord, s.members_heard, s.bass, s.held_bass, s.function, s.expectations))),
-        distinct(&|s| hash(&(s.chord, s.members_heard, s.bass, s.held_bass, s.function, s.play))),
+        distinct(&|s| hash(&(
+            s.chord,
+            s.members_heard,
+            s.bass,
+            s.basses,
+            s.held_bass,
+            s.play,
+            s.expectations
+        ))),
+        distinct(&|s| hash(&(
+            s.chord,
+            s.members_heard,
+            s.bass,
+            s.basses,
+            s.held_bass,
+            s.function,
+            s.expectations
+        ))),
+        distinct(&|s| hash(&(s.chord, s.members_heard, s.bass, s.basses, s.held_bass, s.function, s.play))),
     );
     if std::env::var("HARMO_LISTENER_DUMP").is_ok_and(|v| v == moment.index.to_string()) {
         let mut lines: Vec<String> = states.iter().map(|s| format!("{s:?}")).collect();

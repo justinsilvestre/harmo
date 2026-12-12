@@ -108,7 +108,12 @@ impl Extension<'_> {
             parent: id,
             previous: chord_hypothesis.previous,
             reads: self.moment.index as u32,
-            unit: extend_segment(chord_hypothesis.unit, self.moment.slice(), self.rules),
+            unit: extend_segment(
+                chord_hypothesis.unit,
+                self.moment.slice(),
+                &self.moment.bass_memory(),
+                self.rules,
+            ),
             score: chord_hypothesis.score + chord_fit,
             admitted: None,
         };

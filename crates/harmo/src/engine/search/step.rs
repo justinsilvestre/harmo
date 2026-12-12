@@ -145,7 +145,9 @@ impl Search<'_> {
         }
         self.audit = audit;
         self.stopwatch.lap(SearchPart::Key);
-        let mut opened = Opened { proposals, exits, moment, chord_hypotheses: HashMap::new() };
+        let follows_answer = self.config.listener_state;
+        let mut opened =
+            Opened { proposals, exits, moment, follows_answer, chord_hypotheses: HashMap::new() };
         let reads: Vec<Range<u32>> = leads
             .iter()
             .map(|(opening, predecessor)| opened.chord_hypothesis(pending, opening, predecessor))
@@ -169,6 +171,9 @@ struct Opened<'a> {
     proposals: &'a Proposals,
     exits: &'a Exits,
     moment: &'a Moment<'a>,
+    /// Whether a new segment's bass is one answer among the members that may be the bass
+    /// (`search::listener::bass`).
+    follows_answer: bool,
     /// The new chord hypothesis for each chord hypothesis left, each proposed chord, by its index,
     /// and each level of detail.
     chord_hypotheses: HashMap<(ChordHypothesisId, usize, Level), Range<u32>>,
@@ -184,6 +189,9 @@ impl Opened<'_> {
     ) -> Range<u32> {
         let chord_exit = &self.exits.chords[self.exits.keys[predecessor.exit].chord_exit];
         let mut unit = self.proposals.chords[opening.chord_index].segment;
+        if self.follows_answer {
+            unit = crate::engine::search::listener::bass::opened(unit);
+        }
         let parent = chord_exit.chord_hypothesis;
         if parent != ChordHypothesisId::NONE {
             unit.held_bass =
