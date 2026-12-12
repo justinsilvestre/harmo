@@ -9,6 +9,7 @@
 //! still held at its standing (Temperley 2001, pp. 15–19: the best analysis ending in each state is kept, and
 //! every other analysis of the past differs from it by what it scored before that state).
 
+use super::fast_hash::FastHashMap;
 use super::layers::Store;
 use super::model::{ChordHypothesisId, ChordSegment, Function, KeyHypothesisId};
 use crate::theory::chord::Chord;
@@ -32,13 +33,22 @@ pub struct MergedHearings {
     /// For each stored hypothesis that opens a segment, the hearings merged into it there, best first; and, in the
     /// search that holds a listener state, for any stored hypothesis, the pasts merged into it.
     pub by_opening: BTreeMap<u32, Vec<Merged>>,
-    /// For each stored key hypothesis, the hypothesis that opened its last segment.
+    /// For each stored key hypothesis, the hypothesis that opened its last segment; not recorded where hearings are
+    /// merged at every slice, since the readings offered then read the pasts of every hypothesis on a path.
     pub opened_at: Vec<u32>,
+    /// Whether hearings are merged at every slice, as in the search that holds a listener state, rather than only
+    /// where a segment opens.
+    pub at_every_slice: bool,
 }
 
 impl MergedHearings {
     pub const fn new() -> MergedHearings {
-        MergedHearings { margin: 0.0, by_opening: BTreeMap::new(), opened_at: Vec::new() }
+        MergedHearings {
+            margin: 0.0,
+            by_opening: BTreeMap::new(),
+            opened_at: Vec::new(),
+            at_every_slice: false,
+        }
     }
 
     /// Returns the hearings recorded for the first `count` key hypotheses stored, and for no later one.
@@ -51,12 +61,25 @@ impl MergedHearings {
                 .map(|(&id, merged)| (id, merged.clone()))
                 .collect(),
             opened_at: self.opened_at.iter().take(count).copied().collect(),
+            at_every_slice: self.at_every_slice,
         }
     }
 
     /// Returns the hearings merged into the segment that `opening` opened.
     pub fn into(&self, opening: KeyHypothesisId) -> &[Merged] {
         self.by_opening.get(&opening.0).map_or(&[], Vec::as_slice)
+    }
+
+    /// Returns how many stored hypotheses have hearings recorded, how many hearings are recorded in all, and
+    /// about how many bytes the record takes up.
+    pub fn size(&self) -> (usize, usize, usize) {
+        let entries = self.by_opening.len();
+        let hearings: usize = self.by_opening.values().map(Vec::len).sum();
+        let capacity: usize = self.by_opening.values().map(Vec::capacity).sum();
+        let per_entry = size_of::<u32>() + size_of::<Vec<Merged>>() + 16;
+        let bytes =
+            entries * per_entry + capacity * size_of::<Merged>() + self.opened_at.len() * size_of::<u32>();
+        (entries, hearings, bytes)
     }
 
     /// Returns the hypothesis that opened the last segment of `hypothesis`, if recorded.
@@ -95,38 +118,72 @@ impl MergedHearings {
         for (id, beside) in stored {
             let hypothesis = key.get(id);
             let opens = hypothesis.parent == hypothesis.previous;
-            let opening = if opens {
-                id.0
-            } else {
-                self.opened_at.get(hypothesis.parent.0 as usize).copied().unwrap_or(u32::MAX)
-            };
-            if self.opened_at.len() <= id.0 as usize {
-                self.opened_at.resize(id.0 as usize + 1, u32::MAX);
+            if !self.at_every_slice {
+                self.record_opening(id, hypothesis.parent, opens);
             }
-            self.opened_at[id.0 as usize] = opening;
             if opens && hypothesis.parent != KeyHypothesisId::NONE {
                 let segment_chord = &chord.get(hypothesis.reads).unit.chord;
                 let merge = merge_key(hypothesis.parent, beside, &hypothesis.unit, segment_chord);
-                if let Some(merged) = pending.get(&merge) {
+                let Some(merged) = pending.get(&merge) else { continue };
+                if !self.at_every_slice {
                     self.by_opening.insert(id.0, merged.clone());
+                    continue;
+                }
+                let within = within_margin(merged.iter().copied(), margin);
+                if !within.is_empty() {
+                    self.by_opening.insert(id.0, within);
                 }
             }
         }
     }
 
+    /// Records the hypothesis that opened the last segment of `id`, which grew from `parent`.
+    fn record_opening(&mut self, id: KeyHypothesisId, parent: KeyHypothesisId, opens: bool) {
+        let opening = match opens {
+            true => id.0,
+            false => self.opened_at.get(parent.0 as usize).copied().unwrap_or(u32::MAX),
+        };
+        if self.opened_at.len() <= id.0 as usize {
+            self.opened_at.resize(id.0 as usize + 1, u32::MAX);
+        }
+        self.opened_at[id.0 as usize] = opening;
+    }
+
     /// Records the pasts merged into each hypothesis just stored because they left the same listener state
     /// (see `search::listener`), beside any merged where its segment opened. Unlike those, they are recorded for
     /// hypotheses that extend a segment as well. A history recorded twice is kept once, at its best standing.
+    /// Like those, a past is recorded only within the margin: one that fell further below the hypothesis it was
+    /// merged into can never be offered, since its standing stays that far below the best.
     pub fn record_pasts(&mut self, stored: &[KeyHypothesisId], pasts: Vec<Vec<Merged>>) {
         for (id, pasts) in stored.iter().zip(pasts).filter(|(_, pasts)| !pasts.is_empty()) {
-            let record = self.by_opening.entry(id.0).or_default();
-            for past in pasts {
-                match record.iter_mut().find(|kept| kept.hypothesis == past.hypothesis) {
-                    Some(kept) => kept.deficit = kept.deficit.min(past.deficit),
-                    None => record.push(past),
-                }
+            let before = self.by_opening.remove(&id.0).unwrap_or_default();
+            let record = within_margin(before.into_iter().chain(pasts), self.margin);
+            if !record.is_empty() {
+                self.by_opening.insert(id.0, record);
             }
-            record.sort_by(|a, b| a.deficit.total_cmp(&b.deficit));
         }
     }
+}
+
+/// How far beyond the margin a hearing is still recorded, so that rounding in the standing the readings offered
+/// compute from it never leaves out one they would have counted.
+const ROUNDING: f32 = 1e-3;
+
+/// Returns the hearings whose deficit is within `margin`, each history once at its best standing, best first; of
+/// equal deficits, the first given comes first.
+fn within_margin(hearings: impl Iterator<Item = Merged>, margin: f32) -> Vec<Merged> {
+    let mut kept: Vec<Merged> = Vec::new();
+    let mut index: FastHashMap<KeyHypothesisId, usize> = FastHashMap::default();
+    for hearing in hearings.filter(|hearing| hearing.deficit <= margin + ROUNDING) {
+        match index.get(&hearing.hypothesis) {
+            Some(&at) => kept[at].deficit = kept[at].deficit.min(hearing.deficit),
+            None => {
+                index.insert(hearing.hypothesis, kept.len());
+                kept.push(hearing);
+            }
+        }
+    }
+    kept.sort_by(|a, b| a.deficit.total_cmp(&b.deficit));
+    kept.shrink_to_fit();
+    kept
 }
