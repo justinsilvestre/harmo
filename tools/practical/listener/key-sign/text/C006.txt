@@ -1,0 +1,63 @@
+C006: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 182, time 362.25 (quarter notes from the start)
+judging point: time 370.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7 | C: V7
+chord to judge: V7/III in a (A minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 362.25
+--- expert (main)
+m179      356.00   C: I64 [CM]
+m180      358.00   C: V [GM]
+m181      360.00   C: I64 [CM]
+m182      362.00   C: V7 [GMm7]
+--- expert (B)
+m179      356.00   C: I64 [CM]
+m180      358.00   C: V [GM]
+m181      360.00   C: I64 [CM]
+m182      362.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m178 354.25: E5 [G3 D4]
+  m178 354.5: D5 [G3 D4]
+  m178 354.75: C5 [G3 D4]
+  m178 355: B4 [G3 D4]
+  m178 355.25: A4 [G3 D4]
+  m178 355.5: G4 [G3 D4]
+  m178 355.75: F4 [G3 D4]
+  m179 356: G3 C4 E4
+  m179 356.5: E5 [G3 C4]
+  m179 357: F5 [G3 C4]
+  m179 357.5: F#5 [G3 C4]
+  m180 358: G3 B3 G5
+  m180 358.75: E5 [G3 B3]
+  m180 359: D5 [G3 B3]
+  m181 360: G3 E4 G5
+  m181 360.25: C6 [G3 E4]
+  m181 360.5: E6 [G3 E4]
+  m181 360.75: D6 [G3 E4]
+  m181 361: C6 [G3 E4]
+  m181 361.25: B5 [G3 E4]
+  m181 361.5: A5 [G3 E4]
+  m181 361.75: G5 [G3 E4]
+  m182 362: G3 D4 F5
+  m182 362.25: E5 [G3 D4]   <== the moment
+  m182 362.5: D5 [G3 D4]
+  m182 362.75: C5 [G3 D4]
+  m182 363: B4 [G3 D4]
+  m182 363.25: A4 [G3 D4]
+  m182 363.5: G4 [G3 D4]
+  m182 363.75: F4 [G3 D4]
+  m183 364: G3 C4 E4
+  m183 364.5: E5 [G3 C4]
+  m183 365: F5 [G3 C4]
+  m183 365.5: F#5 [G3 C4]
+  m184 366: G3 B3 G5
+  m184 366.75: E5 [G3 B3]
+  m184 367: D5 [G3 B3]
+  m185 368: C2 C3 C4
+  m185 368.5: D4 [C2 C3]
+  m185 368.75: E4 [C2 C3]
+  m185 369: F4 [C2 C3]
+  m185 369.25: G4 [C2 C3]
+  m185 369.5: A4 [C2 C3]
+  m185 369.75: B4 [C2 C3]
+  m186 370: E3 C5
+  m186 370.25: D5 [E3]   (last onset heard by the judging point)

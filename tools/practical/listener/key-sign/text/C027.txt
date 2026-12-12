@@ -1,0 +1,29 @@
+C027: quartets-haydn-franz-joseph-op20-no1-2, measure 30, time 89 (quarter notes from the start)
+judging point: time 97 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: IV
+chord to judge: V/III in c (C minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no1-2 around 89
+--- expert (main)
+m28        82.00   Eb: V65 [BbMm7]
+m29        85.00   Eb: I [EbM]
+m30        88.00   Eb: IV [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 81: Eb4 G4 Bb4 G5
+  m28 82: D4 F4 Bb4 Ab5
+  m28 84: D2 D3 Ab3
+  m29 85: Eb2 Eb3 G3
+  m29 86: F2 F3 Ab3
+  m29 87: G2 G3 Bb3
+  m30 88: Ab2 Ab3 C4
+  m30 89: Bb2 Bb3 D4   <== the moment
+  m30 90: C3 C4 Eb4
+  m31 91: Ab2 Ab3 F4
+  m31 92: F2 F3 [F4]
+  m31 93: Bb2 Bb3 D4
+  m31 93.75: Bb3 [Bb2 Bb3]
+  m32 94: Eb2 Eb3 Eb4
+  m32 95: Eb3
+  m32 96: Eb4
+  m32 96.75: G4
+  m33 97: Eb3 G3 Eb4 Bb4   (last onset heard by the judging point)
