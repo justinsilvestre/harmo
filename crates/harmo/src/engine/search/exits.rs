@@ -224,7 +224,7 @@ impl Exits {
         rules: &RuleSet,
     ) -> Predecessor {
         let exit = &self.keys[position];
-        if !rules.key.admits(exit.held, &opening.reading) {
+        if !rules.key.admits(exit.held, &opening.reading) || restates(exit.segment.as_ref(), opening) {
             let barred = LayerScores { chord: f32::NEG_INFINITY, key: f32::NEG_INFINITY };
             return Predecessor { exit: position, score: barred, level: Level::Beam };
         }
@@ -237,6 +237,13 @@ impl Exits {
         let key = exit.score + exit.close + rules.key.score_transition(&context, &exit.departures);
         Predecessor { exit: position, score: LayerScores { chord, key }, level: Level::Beam }
     }
+}
+
+/// Reports whether a new reading would restate the last segment of the hypothesis it opens after:
+/// the same chord, over the same bass, in the same key and function.
+/// The two segments would be labelled as one, so the hypothesis carries the reading on instead.
+fn restates(last: Option<&KeySegment>, opening: &Opening) -> bool {
+    last.is_some_and(|last| last.reading() == opening.reading && last.heard.bass_tpc() == opening.bass)
 }
 
 /// Returns the best of the predecessors at the given positions, the last of any that tie.
