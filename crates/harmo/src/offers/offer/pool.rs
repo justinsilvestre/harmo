@@ -67,7 +67,7 @@ impl OfferPool {
         let mut pool = OfferPool::of_beam(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
-        pool.add_merged(heard);
+        pool.add_merged(heard, false);
         Some(pool)
     }
 
