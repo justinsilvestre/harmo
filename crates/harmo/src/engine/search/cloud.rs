@@ -17,7 +17,7 @@
 //! key it holds goes on; the others open none. A member sharpens out of the group as soon as the notes tell it
 //! apart: its key settles, or its chord hears another member.
 
-use crate::engine::model::{ChordSegment, KeyHypothesisId, KeySegment};
+use crate::engine::model::{ChordSegment, KeyHypothesisId, Reading};
 use crate::engine::moment::Moment;
 use crate::engine::search::Config;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
@@ -107,19 +107,23 @@ fn is_unsettled(pending: &Pending, moment: &Moment, h: &PendingKeyHypothesis) ->
     if h.parent != h.previous {
         return parent_unsettled;
     }
-    let before = layers.segment(h.parent);
-    let next = pending.segment(h);
-    if is_tonic_after_dominant(&before, &next) {
+    opens_unsettled(parent_unsettled, &layers.segment(h.parent).reading(), &pending.segment(h).reading())
+}
+
+/// Reports whether a new segment read as `next` after one read as `before` holds an unsettled key, given whether
+/// the key held before it was unsettled.
+pub fn opens_unsettled(parent_unsettled: bool, before: &Reading, next: &Reading) -> bool {
+    if is_tonic_after_dominant(before, next) {
         return false;
     }
     parent_unsettled || before.function.key != next.function.key
 }
 
-/// Reports whether a segment is its key's tonic after a dominant of that key.
-fn is_tonic_after_dominant(before: &KeySegment, next: &KeySegment) -> bool {
+/// Reports whether a reading is its key's tonic after a dominant of that key.
+fn is_tonic_after_dominant(before: &Reading, next: &Reading) -> bool {
     let key = next.function.key;
-    let is_tonic = next.heard.chord.root == key.tonic && next.function.tonicized.is_none();
-    is_tonic && is_dominant_of(before.heard.chord, key)
+    let is_tonic = next.chord.root == key.tonic && next.function.tonicized.is_none();
+    is_tonic && is_dominant_of(before.chord, key)
 }
 
 /// Reports whether the chord is a dominant of the key: a major triad or dominant seventh on its fifth degree, or a

@@ -10,6 +10,7 @@ use crate::engine::parents::hearing::hearings;
 use crate::engine::parents::seventh::seventh_hearings;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
+use crate::engine::search::audit::{SliceAudit, View};
 use crate::engine::search::candidate_cut::CandidateCut;
 use crate::engine::search::continuations::{continuations, extend_chord_hypotheses};
 use crate::engine::search::exits::{ChordExits, Exits, Predecessor};
@@ -28,6 +29,9 @@ pub struct Search<'a> {
     pub stopwatch: Stopwatch,
     /// The first slice of each slice's stretch of sounding notes (see `near_copies::stretch_starts`).
     pub stretches: &'a [u32],
+    /// What became of everything proposed at the slice being searched, when it is recorded
+    /// (`Config::record_holding`).
+    pub audit: Option<SliceAudit>,
 }
 
 impl Search<'_> {
@@ -74,6 +78,11 @@ impl Search<'_> {
         let at = |level: Level| move |&hypothesis: &KeyHypothesisId| (hypothesis, level);
         let levels: Vec<(KeyHypothesisId, Level)> =
             beam.iter().map(at(Level::Beam)).chain(detail.iter().map(at(Level::Detail))).collect();
+        if self.config.record_holding && self.config.hold_by_evidence {
+            let mut audit = SliceAudit::new(moment.index);
+            self.view(&exits, moment).record_hearings(&mut audit, &proposals);
+            self.audit = Some(audit);
+        }
         let mut pending = self.extend(moment, &levels);
         self.open(&mut pending, moment, &proposals, &exits);
         (pending, proposals.cut.take())
@@ -96,8 +105,13 @@ impl Search<'_> {
         pending
     }
 
+    fn view<'a>(&'a self, exits: &'a Exits, moment: &'a Moment<'a>) -> View<'a> {
+        View { exits, moment, rules: self.rules, needs_sign: self.config.key_entry_sign }
+    }
+
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.
     fn open(&mut self, pending: &mut Pending, moment: &Moment, proposals: &Proposals, exits: &Exits) {
+        let mut audit = self.audit.take();
         let predecessors = |opening: &Opening| match self.config.hold_by_evidence {
             true => {
                 let chord = proposals.chords[opening.chord_index].chord;
@@ -109,7 +123,12 @@ impl Search<'_> {
         };
         let mut leads: Vec<(&Opening, Predecessor)> = Vec::new();
         for opening in &proposals.openings {
-            for (predecessor, merged) in predecessors(opening) {
+            let parents: Vec<_> = predecessors(opening).collect();
+            if let Some(audit) = audit.as_mut() {
+                let chord = proposals.chords[opening.chord_index].chord;
+                self.view(exits, moment).record_opening(audit, opening, chord, &parents);
+            }
+            for (predecessor, merged) in parents {
                 if !merged.is_empty() {
                     let parent = exits.keys[predecessor.exit].hypothesis;
                     let chord = &proposals.chords[opening.chord_index].segment.chord;
@@ -120,6 +139,7 @@ impl Search<'_> {
                 leads.push((opening, predecessor));
             }
         }
+        self.audit = audit;
         self.stopwatch.lap(SearchPart::Key);
         let mut opened = Opened { proposals, exits, moment, chord_hypotheses: HashMap::new() };
         let reads: Vec<Range<u32>> = leads

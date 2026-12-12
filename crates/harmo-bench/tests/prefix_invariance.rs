@@ -10,11 +10,16 @@
 //! and the cadence readings the beam implies) is listed by the slice whose beam it is read from. Wherever that slice ends at least the offer lag before the cut, the
 //! two runs must list the same. A difference means some post-pass used music that had not been heard.
 //!
+//! A second test checks the same with the settings of the search that holds hypotheses by evidence, as the round's
+//! combined build runs it; it is slow, so it runs only with `HARMO_EVIDENCE_TESTS` set.
+//!
 //! The pieces come from `data/`, which `tools/prepare_corpus.py` writes. Without it the test does nothing.
 
-use crate::common::{PIECES, corpus_manifest, read_piece};
+use crate::common::{
+    PIECES, Setup, corpus_manifest, default_setup, evidence_setup, is_evidence_run, read_piece,
+};
 use harmo::engine::history::ReadingHistory;
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard as Moment;
 use harmo::heard::lagged_slice;
@@ -36,7 +41,6 @@ use harmo::readers::phrase::Evidence;
 use harmo::readers::phrase::held::ending_slices_held;
 use harmo::readers::phrase::listener::hear_now;
 use harmo::readers::phrase::melody::melody_of;
-use harmo::rules::default_rules;
 use harmo::score::model::{Offset, Score};
 use harmo::score::slicing::{Slice, slice_score};
 use harmo_bench::manifest::Manifest;
@@ -62,13 +66,24 @@ type Heard = BTreeMap<(usize, String), String>;
 
 #[test]
 fn what_is_heard_at_a_moment_does_not_depend_on_later_music() {
+    assert_prefix_invariance(default_setup);
+}
+
+#[test]
+fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_held_by_evidence() {
+    if is_evidence_run("prefix invariance when held by evidence") {
+        assert_prefix_invariance(evidence_setup);
+    }
+}
+
+fn assert_prefix_invariance(setup: Setup) {
     let Some(manifest) = corpus_manifest() else {
         eprintln!("no data/: prefix invariance not checked");
         return;
     };
     let (pieces, bars) = pieces_checked(&manifest);
     let differences: Vec<String> =
-        pieces.par_iter().flat_map(|id| piece_differences(&manifest, id, bars)).collect();
+        pieces.par_iter().flat_map(|id| piece_differences(&manifest, id, (bars, setup))).collect();
     assert!(differences.is_empty(), "heard reports depend on later music:\n{}", differences.join("\n"));
 }
 
@@ -84,14 +99,16 @@ fn pieces_checked(manifest: &Manifest) -> (Vec<String>, usize) {
 }
 
 /// Returns the first differences between the piece's run and each cut run, described.
-fn piece_differences(manifest: &Manifest, id: &str, bars: usize) -> Vec<String> {
+fn piece_differences(manifest: &Manifest, id: &str, (bars, setup): (usize, Setup)) -> Vec<String> {
     let score = read_piece(manifest, id);
     let bars = score.measures.len().min(bars);
     let whole = score.heard_until(barline(&score, bars));
-    let full = heard(&whole);
+    let full = heard(&whole, setup);
     let cuts = CUTS.iter().map(|&(share, within)| cut(&score, (share * bars as f64) as usize, within));
     cuts.flat_map(|time| {
-        differences(&full, &heard(&whole.heard_until(time)), time).into_iter().map(|d| format!("{id}: {d}"))
+        differences(&full, &heard(&whole.heard_until(time), setup), time)
+            .into_iter()
+            .map(|d| format!("{id}: {d}"))
     })
     .collect()
 }
@@ -137,10 +154,9 @@ struct Run {
     heard: Heard,
 }
 
-fn heard(score: &Score) -> Run {
+fn heard(score: &Score, setup: Setup) -> Run {
     let slices = slice_score(score);
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
-    let config = OfferConfig::default();
+    let (rules, config) = setup();
     let analysis = analyze(&slices, &rules, &config.engine);
     let mut heard = Heard::new();
     let run = Context { score, slices: &slices, analysis: &analysis, rules: &rules, config: &config };
