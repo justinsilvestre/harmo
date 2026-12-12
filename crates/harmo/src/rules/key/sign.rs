@@ -146,9 +146,12 @@ fn is_dominant_of(chord: Chord, key: Key) -> bool {
 /// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord.
 pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: usize) -> bool {
     let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
+    let mut foreign = chord.members().filter(|&member| !held.is_scale_tone(member)).peekable();
+    if foreign.peek().is_none() {
+        return true;
+    }
     let heard = slices[index..].iter().take_while(|slice| slice.start < end).flat_map(|slice| &slice.notes);
-    let heard: Vec<Tpc> = heard.map(|note| note.tpc).collect();
-    chord.members().filter(|&member| !held.is_scale_tone(member)).all(|member| heard.contains(&member))
+    foreign.all(|member| heard.clone().any(|note| note.tpc == member))
 }
 
 /// Reports whether, within the look-ahead, the key's leading tone sounds over its fifth degree in the bass.
