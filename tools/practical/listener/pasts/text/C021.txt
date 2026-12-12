@@ -1,0 +1,75 @@
+C021: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01, measure 17, time 64.5 (quarter notes from the start)
+judging point: time 72.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: ii7
+chord to judge: IV in C (C major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01 around 64.5
+--- expert (main)
+m16        60.00   C: IV2 [FMM7]
+m17        64.00   C: ii7 [Dmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m15 56.5: C4 [E3 G3]
+  m15 56.75: G4 [E3 G3]
+  m15 57: C5 [E3 G3]
+  m15 57.25: C4 [E3 G3]
+  m15 57.5: G4 [E3 G3]
+  m15 57.75: C5 [E3 G3]
+  m15 58: E3
+  m15 58.25: G3 [E3]
+  m15 58.5: C4 [E3 G3]
+  m15 58.75: G4 [E3 G3]
+  m15 59: C5 [E3 G3]
+  m15 59.25: C4 [E3 G3]
+  m15 59.5: G4 [E3 G3]
+  m15 59.75: C5 [E3 G3]
+  m16 60: E3
+  m16 60.25: F3 [E3]
+  m16 60.5: A3 [E3 F3]
+  m16 60.75: C4 [E3 F3]
+  m16 61: F4 [E3 F3]
+  m16 61.25: A3 [E3 F3]
+  m16 61.5: C4 [E3 F3]
+  m16 61.75: F4 [E3 F3]
+  m16 62: E3
+  m16 62.25: F3 [E3]
+  m16 62.5: A3 [E3 F3]
+  m16 62.75: C4 [E3 F3]
+  m16 63: F4 [E3 F3]
+  m16 63.25: A3 [E3 F3]
+  m16 63.5: C4 [E3 F3]
+  m16 63.75: F4 [E3 F3]
+  m17 64: D3
+  m17 64.25: F3 [D3]
+  m17 64.5: A3 [D3 F3]   <== the moment
+  m17 64.75: C4 [D3 F3]
+  m17 65: F4 [D3 F3]
+  m17 65.25: A3 [D3 F3]
+  m17 65.5: C4 [D3 F3]
+  m17 65.75: F4 [D3 F3]
+  m17 66: D3
+  m17 66.25: F3 [D3]
+  m17 66.5: A3 [D3 F3]
+  m17 66.75: C4 [D3 F3]
+  m17 67: F4 [D3 F3]
+  m17 67.25: A3 [D3 F3]
+  m17 67.5: C4 [D3 F3]
+  m17 67.75: F4 [D3 F3]
+  m18 68: G2
+  m18 68.25: D3 [G2]
+  m18 68.5: G3 [G2 D3]
+  m18 68.75: B3 [G2 D3]
+  m18 69: F4 [G2 D3]
+  m18 69.25: G3 [G2 D3]
+  m18 69.5: B3 [G2 D3]
+  m18 69.75: F4 [G2 D3]
+  m18 70: G2
+  m18 70.25: D3 [G2]
+  m18 70.5: G3 [G2 D3]
+  m18 70.75: B3 [G2 D3]
+  m18 71: F4 [G2 D3]
+  m18 71.25: G3 [G2 D3]
+  m18 71.5: B3 [G2 D3]
+  m18 71.75: F4 [G2 D3]
+  m19 72: C3
+  m19 72.25: E3 [C3]
+  m19 72.5: G3 [C3 E3]   (last onset heard by the judging point)

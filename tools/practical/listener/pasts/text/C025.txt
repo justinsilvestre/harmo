@@ -1,0 +1,78 @@
+C025: openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-09-hier-liegt-ein-spielmann-begraben, measure 6, time 10 (quarter notes from the start)
+judging point: time 18 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+chord to judge: V7 in D (D major), as a Roman numeral
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-09-hier-liegt-ein-spielmann-begraben around 10
+--- expert (main)
+m2          2.00   D: I [DM]
+m3          4.00   D: IV64 [GM]
+m4          6.00   D: I [DM]
+m5          8.00   D: V7 [AMm7]
+m6         10.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m2 2: D3 A3 F#4 A4 D5
+  m2 2.25: D5 [D3 A3 D5]
+  m2 2.5: D3 A3 F#4 A4 [D5]
+  m2 2.75: D5 [D3 A3 D5]
+  m2 3: D3 A3 F#4 A4
+  m2 3.25: D5 [D3 A3 A4]
+  m2 3.5: D3 A3 F#4 A4
+  m2 3.75: D5 [D3 A3 A4]
+  m3 4: D3 G3 G4 B4
+  m3 4.25: D5 [D3 G3 B4]
+  m3 4.5: D3 G3 G4 B4 D5
+  m3 4.75: D5 [D3 G3 D5]
+  m3 5: D3 G3 G4 B4
+  m3 5.25: D5 [D3 G3 B4]
+  m3 5.5: D3 G3 G4 B4 D5
+  m3 5.75: D5 [D3 G3 D5]
+  m4 6: D3 A3 F#4 A4
+  m4 6.25: D5 [D3 A3 A4]
+  m4 6.5: D3 A3 F#4 A4 [A4]
+  m4 6.75: D5 [D3 A3 A4]
+  m4 7: D3 A3 F#4 A4
+  m4 7.25: D5 [D3 A3]
+  m4 7.5: D3 A3 F#4 A4
+  m4 7.75: D5 [D3 A3 A4]
+  m5 8: D3 A3 E4 G4 A4
+  m5 8.25: C#5 [D3 A3 A4]
+  m5 8.5: D3 A3 E4 G4 [A4]
+  m5 8.75: C#5 [D3 A3 A4]
+  m5 9: D3 A3 E4 G4
+  m5 9.25: C#5 [D3 A3 G4]
+  m5 9.5: D3 A3 E4 G4 A4
+  m5 9.75: C#5 [D3 A3 A4]
+  m6 10: D3 A3 F#4 A4   <== the moment
+  m6 10.25: D5 [D3 A3 F#4]
+  m6 10.5: D3 A3 F#4 A4
+  m6 10.75: D5 [D3 A3 A4]
+  m6 11: D3 A3 F#4 A4
+  m6 11.25: D5 [D3 A3]
+  m6 11.5: D3 A3 F#4 A4
+  m6 11.75: D5 [D3 A3 A4]
+  m7 12: D3 A3 E4 G4 A4
+  m7 12.25: C#5 [D3 A3 A4]
+  m7 12.5: D3 A3 E4 G4 [A4]
+  m7 12.75: C#5 [D3 A3 A4]
+  m7 13: D3 A3 E4 G4
+  m7 13.25: C#5 [D3 A3 G4]
+  m7 13.5: D3 A3 E4 G4 A4
+  m7 13.75: C#5 [D3 A3 A4]
+  m8 14: D3 A3 F#4 A4
+  m8 14.25: D5 [D3 A3 F#4]
+  m8 14.5: D3 A3 F#4 A4
+  m8 14.75: D5 [D3 A3 A4]
+  m8 15: D3 A3 F#4 A4
+  m8 15.25: D5 [D3 A3 A4]
+  m8 15.5: D3 A3 F#4 A4
+  m8 15.75: D5 [D3 A3 A4]
+  m9 16: D3 A3 E4 G4 C#5
+  m9 16.25: C#5 [D3 A3 C#5]
+  m9 16.5: D3 A3 E4 G4 D5
+  m9 16.75: C#5 [D3 A3 D5]
+  m9 17: D3 A3 E4 G4 E5
+  m9 17.25: C#5 [D3 A3 E5]
+  m9 17.5: D3 A3 E4 G4 C#5
+  m9 17.75: C#5 [D3 A3 C#5]
+  m10 18: D3 A3 F#4 A4 D5   (last onset heard by the judging point)

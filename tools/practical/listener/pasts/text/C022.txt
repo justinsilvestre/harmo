@@ -1,0 +1,26 @@
+C022: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 50, time 198 (quarter notes from the start)
+judging point: time 206 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: iv64
+chord to judge: VI6 in a (A minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 198
+--- expert (main)
+m49       192.00   a: V6 [EM]
+m50       196.00   a: iv64 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m48 190: A3 E5 [C4]
+  m48 191: E5 [A3 C4]
+  m49 192: A3 B3 E5
+  m49 193: E5 [A3 B3]
+  m49 193.5: E5 [A3 B3]
+  m49 194: G#3 E5 [B3]
+  m49 195: E5 [G#3 B3]
+  m49 195.5: E5 [G#3 B3]
+  m50 196: A3 E5 F5
+  m50 198: D5 [A3 F5]   <== the moment
+  m51 200: A3 D5 E5
+  m51 202: C5 [A3 E5]
+  m51 203: G3 [C5 E5]
+  m51 203.5: A3 [C5 E5]
+  m52 204: D3 C5 E5
+  m52 206: B2 B4 D5   (last onset heard by the judging point)
