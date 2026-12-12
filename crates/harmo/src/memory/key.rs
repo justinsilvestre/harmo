@@ -187,6 +187,11 @@ impl KeyMemory {
     /// Returns what is remembered once a segment heard in the key held closes,
     /// given this memory as the segment opened.
     pub fn after(&self, segment: &KeySegment, slices: &[Slice]) -> KeyMemory {
+        self.closing(segment, slices, None)
+    }
+
+    /// Returns what `after` returns, with the keys in play given where they are already known.
+    pub fn closing(&self, segment: &KeySegment, slices: &[Slice], play: Option<KeyPlay>) -> KeyMemory {
         let mut held = self.held;
         held.heard += segment.heard.duration;
         held.tonic_heard |= is_tonic(segment);
@@ -209,7 +214,7 @@ impl KeyMemory {
             None => {}
         }
         let cadence = heard.or(self.cadence);
-        let play = self.play.after(segment, slices);
+        let play = play.unwrap_or_else(|| self.play.after(segment, slices));
         KeyMemory { held, open: OpenItems::left_by(segment, self.open.goal), cadence, play }
     }
 

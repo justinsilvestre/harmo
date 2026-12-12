@@ -3,6 +3,7 @@
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
 use crate::memory::key::KeyMemory;
+use crate::memory::key::play::KeysNow;
 use crate::score::slicing::Slice;
 
 /// The memory of every key hypothesis, stored once for each segment:
@@ -12,11 +13,14 @@ pub struct KeyMemories {
     /// The position in `items` of each key hypothesis's memory.
     of: Vec<u32>,
     items: Vec<KeyMemory>,
+    /// For each key hypothesis, the keys in play at its slice, where the search that holds a listener state
+    /// worked them out.
+    now: Vec<Option<KeysNow>>,
 }
 
 impl KeyMemories {
     pub const fn new() -> KeyMemories {
-        KeyMemories { of: Vec::new(), items: Vec::new() }
+        KeyMemories { of: Vec::new(), items: Vec::new(), now: Vec::new() }
     }
 
     /// Returns what a hypothesis remembers as its latest segment opened.
@@ -28,11 +32,31 @@ impl KeyMemories {
     pub fn of_first(&self, count: usize) -> KeyMemories {
         let of = self.of[..count.min(self.of.len())].to_vec();
         let items = of.iter().max().map_or(0, |&position| position as usize + 1);
-        KeyMemories { of, items: self.items[..items].to_vec() }
+        let now = self.now[..count.min(self.now.len())].to_vec();
+        KeyMemories { of, items: self.items[..items].to_vec(), now }
+    }
+
+    /// Returns the keys in play at a hypothesis's slice, where the search worked them out.
+    pub fn keys_now(&self, hypothesis: KeyHypothesisId) -> Option<KeysNow> {
+        self.now.get(hypothesis.0 as usize).copied().flatten()
+    }
+
+    /// Records the keys in play at the slice of the hypotheses stored from `first` on, in order.
+    pub fn record_keys_now(&mut self, first: KeyHypothesisId, keys: impl IntoIterator<Item = KeysNow>) {
+        self.now.resize(first.0 as usize, None);
+        self.now.extend(keys.into_iter().map(Some));
     }
 }
 
 impl Layers {
+    /// Returns what a hypothesis remembers once its last segment closes, as it is now. The keys in play are those
+    /// worked out at the hypothesis's slice, where the search worked them out.
+    pub fn closed_memory(&self, hypothesis: KeyHypothesisId, slices: &[Slice]) -> KeyMemory {
+        let segment = self.segment(hypothesis);
+        let play = self.key_memory.keys_now(hypothesis).map(|now| now.play);
+        self.key_memory.get(hypothesis).closing(&segment, slices, play)
+    }
+
     /// Forms the memory of each key hypothesis stored since the last one remembered.
     /// A hypothesis that continues its segment shares its parent's memory; one that opens a segment
     /// remembers what the hypothesis before it remembered once its last segment closed.
@@ -47,8 +71,7 @@ impl Layers {
                 let memory = if hypothesis.previous == KeyHypothesisId::NONE {
                     KeyMemory::opening(&opened)
                 } else {
-                    let left = self.segment(hypothesis.previous);
-                    let closed = memories.get(hypothesis.previous).after(&left, slices);
+                    let closed = self.closed_memory(hypothesis.previous, slices);
                     closed.entering(opened.function.key, opened.heard.start)
                 };
                 self.key_memory.items.push(memory);

@@ -19,10 +19,11 @@ use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::{LayerScores, Opening};
 use crate::engine::search::segment_extension::held_bass_after;
 use crate::memory::key::KeyMemory;
-use crate::memory::key::play::KeyPlay;
+use crate::memory::key::play::{KeyPlay, KeysNow};
 use crate::rules::key::opening::holds_notes;
 use crate::rules::key::sign::{is_borne_out, returns_to_key_before, sign_of};
 use crate::theory::chord::Chord;
+use crate::theory::key::Key;
 use std::collections::HashMap;
 
 /// The exits grouped by all that `Exits::has_sign` reads of them, so that each test is made once for a group
@@ -59,6 +60,11 @@ impl SignClasses {
         SignClasses { groups }
     }
 }
+
+/// What histories must share to be merged at an opening in the search that holds a listener state: the state
+/// they leave, what the test of a new chord's entry reads of them, and what the tests of keys read of the keys in
+/// play before the opening (`Exits::keys_before_read`).
+type MergedBy = (Option<ListenerState>, Option<EntryRead>, Option<(Option<Key>, bool)>);
 
 /// The listener states that the exits leave once one opening's reading opens after them, each found once for
 /// the keys in play and the held bass that make it: within one opening, those are all that `state_of` reads that
@@ -125,8 +131,7 @@ impl Exits {
         }
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut by_print: HashMap<u64, usize> = HashMap::new();
-        let mut by_state: FastHashMap<(Option<ListenerState>, Option<EntryRead>), usize> =
-            FastHashMap::default();
+        let mut by_state: FastHashMap<MergedBy, usize> = FastHashMap::default();
         let entries = (listener && config.chord_entry).then(|| self.entries_read(moment));
         let mut states = StatesAfter { exits: self, opening, opened, moment, found: FastHashMap::default() };
         for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
@@ -134,7 +139,8 @@ impl Exits {
             let group = match listener {
                 true => {
                     let entry = entries.map(|entries| entries[position]);
-                    *by_state.entry((states.of(position), entry)).or_insert(fresh)
+                    let read = self.keys_before_read(position, opening);
+                    *by_state.entry((states.of(position), entry, read)).or_insert(fresh)
                 }
                 false => *by_print
                     .entry(self.state_after(position, opening, opened.chord, (moment, &readers)))
@@ -161,6 +167,15 @@ impl Exits {
             (Predecessor { level: Level::Beam, ..scored[best] }, merged)
         };
         groups.into_iter().map(branches).collect()
+    }
+
+    /// Returns what the tests of a chord named in a key out of play and of the opening reading
+    /// (`search::listener::keys`, `search::listener::opening`) read of the keys in play before the opening, which
+    /// the state after it leaves out: the opening reading while no sign has settled it, and whether the reading's
+    /// key is in play. Histories that leave the same state are merged only where these read the same of them.
+    pub(crate) fn keys_before_read(&self, position: usize, opening: &Opening) -> Option<(Option<Key>, bool)> {
+        let play = self.keys[position].memory.as_ref()?.play;
+        Some((play.opening.then_some(play.established), play.holds(opening.reading.function.key)))
     }
 
     /// Returns, for each exit, what the test of a new chord's entry reads of its history. Histories that leave the
@@ -231,8 +246,8 @@ impl Exits {
         let memory = self.keys[position].memory.as_ref()?;
         let mut segment = KeySegment { heard: *opened, function: opening.reading.function };
         segment.heard.held_bass = self.held_bass_after(position, opened, moment);
-        let memory = memory.entering(opening.reading.function.key, moment.index as u32);
-        Some(state_of(&segment, &memory, moment.slices).0)
+        let before = KeysNow::opening(memory.play, opened.chord);
+        Some(state_of(&segment, before, moment.slices).0)
     }
 
     /// Returns the bass held into the opened segment from the last chord of the history of one exit.

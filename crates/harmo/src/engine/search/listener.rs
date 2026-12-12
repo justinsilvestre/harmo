@@ -16,6 +16,7 @@ use crate::engine::merged::Merged;
 use crate::engine::moment::Moment;
 use crate::engine::search::audit::listener::ListenerRecord;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::memory::key::play::KeysNow;
 use crate::theory::key::Key;
 use state::Memories;
 
@@ -29,14 +30,14 @@ pub const RULE_OVERRIDES: &[(&str, f32)] =
     &[("key.absent_tonic", 0.0), ("key.context_profile.natural_minor", 0.0), ("function.minor_scale", 1.0)];
 
 /// Holds one of the hypotheses not ruled out for each listener state they leave, best-scoring first, each with
-/// the pasts merged into it, given the keys that signs have settled the opening reading on so far. Writes what it
-/// did to `record`, where given.
+/// the pasts merged into it and the keys in play in its state, given the keys that signs have settled the opening
+/// reading on so far. Writes what it did to `record`, where given.
 pub fn hold(
     pending: &Pending,
     moment: &Moment,
     (kept, settled): (Vec<PendingKeyHypothesis>, &mut Vec<Key>),
     record: Option<&mut ListenerRecord>,
-) -> (Vec<PendingKeyHypothesis>, Vec<Vec<Merged>>) {
+) -> (Vec<PendingKeyHypothesis>, Vec<Vec<Merged>>, Vec<KeysNow>) {
     let mut memories = Memories::new(moment.layers, moment.slices);
     let proposed = kept.len();
     let stated: Vec<_> = kept.into_iter().map(|h| (h, memories.state(pending, &h))).collect();
@@ -59,5 +60,7 @@ pub fn hold(
         record.record_held(&held);
     }
     census::report(pending, moment, &held, (proposed, ruled));
-    held.into_iter().map(|h| (h.hypothesis, h.pasts)).unzip()
+    let keys = held.iter().map(|h| h.state.keys_now()).collect();
+    let (kept, pasts) = held.into_iter().map(|h| (h.hypothesis, h.pasts)).unzip();
+    (kept, pasts, keys)
 }

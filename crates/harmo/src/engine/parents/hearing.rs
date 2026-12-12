@@ -82,8 +82,8 @@ impl<'a> HearingParents<'a> {
 /// has heard nothing: it is the only exit there, and none is returned.
 pub fn hearings(exits: &Exits, moment: &Moment, window: f64) -> Vec<Hearing> {
     let hearing = |exit: &KeyExit| {
-        let segment = exit.segment.as_ref()?;
-        let memory = moment.layers.key_memory.get(exit.hypothesis).after(segment, moment.slices);
+        exit.segment.as_ref()?;
+        let memory = moment.layers.closed_memory(exit.hypothesis, moment.slices);
         let chords = crate::engine::search::exits::history_print(moment, exit.hypothesis, window);
         Some(Hearing { key: memory.held.key, area_start: memory.held.start, chords })
     };

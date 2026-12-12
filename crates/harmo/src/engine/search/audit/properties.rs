@@ -71,7 +71,7 @@ fn entry_without_event(
     if let Some(note) = altered_member(segment.heard.chord, &slices[slice]).filter(|_| is_new) {
         return Some(format!("slice {slice}: {name} enters where its member sounds altered, as {note}"));
     }
-    let memory = layers.key_memory.get(parent).after(&before, slices);
+    let memory = layers.closed_memory(parent, slices);
     let held = memory.held.key;
     let bass = segment.heard.bass_tpc();
     let signed = sign_of(Some(held), Some(before.reading()), (&reading, bass), (slices, slice)).is_some();

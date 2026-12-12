@@ -126,7 +126,7 @@ impl<'a> KeyHistory<'a> {
     /// Returns what the interpretation remembers once its most recent segment closes, as it is now.
     /// The history must hold a segment.
     pub fn remembered(self) -> KeyMemory {
-        self.remembered_before().after(&self.layers.segment(self.last), self.slices)
+        self.layers.closed_memory(self.last, self.slices)
     }
 
     /// Returns what the interpretation remembers once its most recent segment closes,

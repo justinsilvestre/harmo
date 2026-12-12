@@ -18,6 +18,7 @@ use crate::rules::key::in_play::{
 };
 use crate::rules::key::opening::holds_notes_so_far;
 use crate::score::slicing::Slice;
+use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Key, Mode};
 
 /// The keys in play for a listener at a moment.
@@ -32,6 +33,36 @@ pub struct KeyPlay {
     /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
     /// listeners apart who hear the same chord.
     pub lead: Option<Lead>,
+}
+
+/// The keys in play at a slice of a chord, with the dominant heard before the chord while the chord may still be
+/// its goal: an expectation open, "a dominant whose goal has not yet been heard" (docs/design/listener-state.md).
+/// The keys in play at the next slice of the same chord follow from these and the notes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct KeysNow {
+    pub play: KeyPlay,
+    pub awaited: Option<Lead>,
+}
+
+impl KeysNow {
+    /// The keys in play as a chord opens after a chord heard with `play`: the dominant awaited is what that chord
+    /// leads to, where the new chord may be its goal.
+    pub fn opening(play: KeyPlay, chord: Chord) -> KeysNow {
+        KeysNow { play, awaited: play.lead.filter(|lead| may_be_goal(lead, chord)) }
+    }
+
+    /// Returns the keys in play once `segment` is heard as far as it has reached, after these at the slice before,
+    /// within the same chord or as it opens.
+    pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeysNow {
+        let play = KeyPlay { lead: self.awaited, ..self.play }.after(segment, slices);
+        KeysNow { play, awaited: self.awaited }
+    }
+}
+
+/// Reports whether the chord may be the goal of the dominant before it: a major or minor triad on the tonic the
+/// dominant leads to. Only such a chord completes the events that read a dominant (`rules::key::in_play`).
+fn may_be_goal(lead: &Lead, chord: Chord) -> bool {
+    lead.goal == chord.root && matches!(chord.quality, Quality::Major | Quality::Minor)
 }
 
 impl KeyPlay {

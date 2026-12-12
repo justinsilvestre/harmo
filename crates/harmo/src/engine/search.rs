@@ -297,6 +297,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             window: config.history_window,
         };
         let mut pasts: Vec<Vec<crate::engine::merged::Merged>> = Vec::new();
+        let mut keys_now = Vec::new();
         let (kept, dropped, kept_detail) = if config.hold_by_evidence {
             let moment = Moment { slices, index, layers: &layers };
             let clouds = config.cloud_keys || config.cloud_chords || config.cloud_changes;
@@ -306,13 +307,15 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
                 evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules), heard.as_ref());
             if config.listener_state {
                 let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
-                (kept, pasts) = listener::hold(&pending, &moment, (kept, &mut settled_keys), record);
+                (kept, pasts, keys_now) =
+                    listener::hold(&pending, &moment, (kept, &mut settled_keys), record);
             }
             let tested = kept.len();
             if clouds {
                 (cloud_marks, cloud_carriers) = cloud::marks(&pending, &moment, &kept, config);
                 if !config.cloud_members_held && !config.cloud_carry {
                     (kept, cloud_marks) = cloud::without_dormant(kept, std::mem::take(&mut cloud_marks));
+                    keys_now.clear();
                 }
             }
             let held = kept.len();
@@ -321,6 +324,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             if stop.is_some() {
                 kept.truncate(config.safety_stop);
                 pasts.truncate(config.safety_stop);
+                keys_now.truncate(config.safety_stop);
                 cloud_marks.truncate(config.safety_stop);
                 cloud_carriers.truncate(config.safety_stop);
             }
@@ -344,6 +348,9 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let extended: Vec<Option<KeyHypothesisId>> =
             kept.iter().map(|h| (h.parent != h.previous).then_some(h.parent)).collect();
         (beam, detail) = commit(&mut layers, &pending.chord, kept, kept_detail);
+        if let Some(&first) = beam.first().filter(|_| !keys_now.is_empty()) {
+            layers.key_memory.record_keys_now(first, keys_now);
+        }
         let carry = config.cloud_carry && !cloud_marks.is_empty();
         let dormant: Vec<bool> = (cloud_marks.iter().zip(&cloud_carriers))
             .map(|(m, &c)| m & cloud::DORMANT != 0 && c < cloud_marks.len())

@@ -77,7 +77,7 @@ fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
 }
 
 #[test]
-#[ignore = "fails (property 5) on chorale 001: setting one of seven rules that only score to zero (chord.compatibility, chord.ornamental_dissonance, chord.strong_beat, chord.completeness, key.modulation, function.diatonic_preference, function.goal_reached) changes the states held, first at slice 33; in each of the four traced (key.modulation, function.goal_reached, chord.compatibility, chord.strong_beat) it is the bass of a chord extended over a new bass (D major over A, then over D), which the chord layer's bass rules decide from the history of the chord segment, which the state leaves out"]
+#[ignore = "fails (property 5) on chorale 001: setting one of eight rules that only score to zero (chord.compatibility, chord.ornamental_dissonance, chord.strong_beat, chord.completeness, chord.struck_triad, key.modulation, function.goal_reached, function.rare_seventh) changes the states held, first at slice 33; in each of the five traced (key.modulation, function.goal_reached, chord.compatibility, chord.strong_beat, chord.struck_triad) it is the bass of a chord extended over a new bass (D major over A, then over D), which the chord layer's bass rules decide from the history of the chord segment, which the state leaves out"]
 fn rule_weights_change_no_state_held() {
     if !is_evidence_run("rule weights change no state held") {
         return;

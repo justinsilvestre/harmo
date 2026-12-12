@@ -15,7 +15,7 @@ use crate::memory::key::play::KeyPlay;
 #[derive(Clone, Debug)]
 pub struct StatedRecord {
     pub state: ListenerState,
-    /// The keys in play before its last segment.
+    /// The keys in play at the slice before.
     pub play_before: KeyPlay,
     pub score: f32,
     /// The hypothesis it grew from at the slice before.

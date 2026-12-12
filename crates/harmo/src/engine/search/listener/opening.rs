@@ -9,7 +9,7 @@ use crate::rules::key::opening::holds_notes;
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
-/// A proposed hypothesis with its listener state and the keys in play before its last segment.
+/// A proposed hypothesis with its listener state and the keys in play at the slice before.
 pub type Stated = (PendingKeyHypothesis, (ListenerState, KeyPlay));
 
 /// How many opening readings were ruled out at a slice.
@@ -50,7 +50,6 @@ pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (
         } else {
             s.1.0.play.opening &= !is_settled;
             s.1.1.opening &= !settled.contains(&s.1.1.established);
-            s.1.0.before.opening = s.1.1.opening;
             kept.push(s);
         }
     }

@@ -5,21 +5,21 @@
 //! bass held under it, the notes outside the chord whose kind is not yet shown, and a change of chord in play;
 //! how the chord functions, so that a span heard as a modulation and as a tonicization stay two hypotheses;
 //! the keys in play (`memory::key::play`), which name the key a return goes back to while another is in play;
-//! the keys in play before the chord, which the events of the keys read at each slice of it, with the dominant
-//! before it if the chord may be its goal (an expectation the design names: "a dominant whose goal has not yet been
-//! heard"); and the expectations the chord leaves open.
+//! the dominant heard before the chord while the chord may be its goal (an expectation the design names: "a
+//! dominant whose goal has not yet been heard"); and the expectations the chord leaves open. The keys in play at
+//! each slice follow from those at the slice before and the notes, so how they came to be in play is no part of it.
 //! It leaves out where the chord began, how long an area has lasted and the chord before.
 
 use crate::engine::chord::listening::ChordListening;
 use crate::engine::layers::Layers;
 use crate::engine::model::{Function, HeldBass, KeyHypothesisId, KeySegment};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
-use crate::memory::key::play::KeyPlay;
+use crate::memory::key::play::{KeyPlay, KeysNow};
 use crate::memory::key::{KeyMemory, OpenItems};
 use crate::pitch::Tpc;
 use crate::rules::key::in_play::Lead;
 use crate::score::slicing::Slice;
-use crate::theory::chord::{Chord, Quality};
+use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
 
@@ -35,10 +35,10 @@ pub struct ListenerState {
     pub listening: ChordListening,
     pub function: Function,
     pub play: KeyPlay,
-    /// The keys in play before the chord began, with the dominant heard before it if the chord may be that
-    /// dominant's goal. The events that bring keys into play and out are tested again at each slice of the chord,
-    /// as its members and bass sound, and they read these.
-    pub before: KeyPlay,
+    /// What the dominant heard before the chord leads to, while the chord may be its goal. The events that bring
+    /// keys into play and out are tested again at each slice of the chord, as its members and bass sound, and
+    /// they read it.
+    pub awaited: Option<Lead>,
     pub expectations: Expectations,
 }
 
@@ -51,10 +51,10 @@ pub struct Expectations {
     pub goal: Option<Key>,
 }
 
-/// Returns the state of a listener who hears `segment` now and remembered `memory` as it began, with the keys
-/// in play before it.
-pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (ListenerState, KeyPlay) {
-    let play = memory.play.after(segment, slices);
+/// Returns the state of a listener who hears `segment` now, with the keys in play at the slice before, and those
+/// keys.
+pub fn state_of(segment: &KeySegment, before: KeysNow, slices: &[Slice]) -> (ListenerState, KeyPlay) {
+    let now = before.after(segment, slices);
     let open = OpenItems::left_by(segment, None);
     let expectations = Expectations {
         tonic: open.dominant.is_some(),
@@ -62,8 +62,6 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         goal: open.goal.map(|goal| goal.key),
     };
     let heard = segment.heard;
-    let before =
-        KeyPlay { lead: memory.play.lead.filter(|lead| may_be_goal(lead, heard.chord)), ..memory.play };
     let state = ListenerState {
         chord: heard.chord,
         members_heard: heard.members_heard,
@@ -71,17 +69,18 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         held_bass: heard.held_bass,
         listening: heard.listening,
         function: segment.function,
-        play,
-        before,
+        play: now.play,
+        awaited: now.awaited,
         expectations,
     };
-    (state, memory.play)
+    (state, before.play)
 }
 
-/// Reports whether the chord may be the goal of the dominant before it: a major or minor triad on the tonic the
-/// dominant leads to. Only such a chord completes the events that read a dominant (`rules::key::in_play`).
-fn may_be_goal(lead: &Lead, chord: Chord) -> bool {
-    lead.goal == chord.root && matches!(chord.quality, Quality::Major | Quality::Minor)
+impl ListenerState {
+    /// The keys in play in the state, which the next slice's keys follow from.
+    pub fn keys_now(&self) -> KeysNow {
+        KeysNow { play: self.play, awaited: self.awaited }
+    }
 }
 
 /// Forms what proposed hypotheses remembered as their last segment began, sharing the work among the
@@ -97,30 +96,34 @@ impl<'a> Memories<'a> {
         Memories { layers, slices, closed: HashMap::new() }
     }
 
-    /// Returns the state of a proposed hypothesis, with the keys in play before its last segment.
+    /// Returns the state of a proposed hypothesis, with the keys in play at the slice before.
     pub fn state(
         &mut self,
         pending: &Pending,
         hypothesis: &PendingKeyHypothesis,
     ) -> (ListenerState, KeyPlay) {
         let segment = pending.segment(hypothesis);
-        let memory = self.at_opening(hypothesis, &segment);
-        state_of(&segment, &memory, self.slices)
+        let before = self.keys_before(hypothesis, &segment);
+        state_of(&segment, before, self.slices)
     }
 
-    /// Returns what the hypothesis remembered as its last segment began.
-    fn at_opening(&mut self, hypothesis: &PendingKeyHypothesis, segment: &KeySegment) -> KeyMemory {
+    /// Returns the keys in play at the slice before the hypothesis's: those of the hypothesis it extends, or, where
+    /// its segment opens, those the hypothesis before it left.
+    fn keys_before(&mut self, hypothesis: &PendingKeyHypothesis, segment: &KeySegment) -> KeysNow {
         let (parent, layers, slices) = (hypothesis.parent, self.layers, self.slices);
-        if parent != hypothesis.previous {
-            return *layers.key_memory.get(parent);
-        }
         if parent == KeyHypothesisId::NONE {
-            return KeyMemory::opening(segment);
+            return KeysNow::opening(KeyMemory::opening(segment).play, segment.heard.chord);
         }
-        let closed = self
-            .closed
-            .entry(parent)
-            .or_insert_with(|| layers.key_memory.get(parent).after(&layers.segment(parent), slices));
-        closed.entering(segment.function.key, segment.heard.start)
+        if parent != hypothesis.previous
+            && let Some(now) = layers.key_memory.keys_now(parent)
+        {
+            return now;
+        }
+        if parent != hypothesis.previous {
+            let memory = layers.key_memory.get(parent);
+            return KeysNow::opening(memory.play, segment.heard.chord);
+        }
+        let closed = self.closed.entry(parent).or_insert_with(|| layers.closed_memory(parent, slices));
+        KeysNow::opening(closed.play, segment.heard.chord)
     }
 }
