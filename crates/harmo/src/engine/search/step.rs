@@ -50,7 +50,7 @@ impl Search<'_> {
         exits.detail_start = exits.keys.len() - detail.len();
         if crate::engine::search::state_census::is_on() {
             crate::engine::search::state_census::take(moment, &exits, &proposals, self.rules);
-            crate::engine::search::state_census::take_held(moment, &held);
+            crate::engine::search::state_census::take_held(moment, &held, self.rules);
         }
         if self.config.merged_margin > 0.0 {
             let recent = Recent {

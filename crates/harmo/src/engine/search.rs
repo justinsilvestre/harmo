@@ -242,7 +242,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         };
         let (kept, dropped, kept_detail) = if config.hold_by_evidence {
             let moment = Moment { slices, index, layers: &layers };
-            let (kept, stop) = evidence::hold_by_evidence(&pending, &moment, config);
+            let (kept, stop) = evidence::hold_by_evidence(&pending, &moment, (config, rules));
             safety_stops.extend(stop);
             (kept, Vec::new(), Vec::new())
         } else {
