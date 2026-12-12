@@ -137,7 +137,7 @@ impl OfferPool {
                 merge_points_by_opening(heard, hypothesis)
             };
             for point in points.into_iter().take_while(|&point| visited.insert(point)) {
-                for hearing in merged.merged_into(point) {
+                for hearing in merged.into(point) {
                     let standing = score - hearing.deficit;
                     let is_new = !self.merged.contains_key(&hearing.hypothesis);
                     if standing >= floor && is_new {
