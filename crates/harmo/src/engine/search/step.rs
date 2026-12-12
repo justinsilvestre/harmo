@@ -129,8 +129,8 @@ impl Search<'_> {
         for opening in &proposals.openings {
             let parents: Vec<_> = predecessors(opening).collect();
             if let Some(audit) = audit.as_mut() {
-                let chord = proposals.chords[opening.chord_index].chord;
-                self.view(exits, moment).record_opening(audit, opening, chord, &parents);
+                let opened = &proposals.chords[opening.chord_index].segment;
+                self.view(exits, moment).record_opening(audit, (opening, opened), &parents);
             }
             for (predecessor, merged) in parents {
                 if !merged.is_empty() {

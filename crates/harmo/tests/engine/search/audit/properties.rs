@@ -67,7 +67,7 @@ fn found(check: impl Fn(&Analysis, &[Slice]) -> Vec<String>) -> Vec<String> {
 }
 
 #[test]
-#[ignore = "fails (property 1): the test by figure lets a chord enter where one of its members sounds altered, taken as a nonchord tone (G minor over G-B-D); and a chord read as applied brings its goal into play though all its notes belong to the key it is read in, counting both forms of a minor key's sixth and seventh degrees"]
+#[ignore = "fails (property 1): the test by figure lets a chord enter where one of its members sounds altered, taken as a nonchord tone (G minor over G-B-D, and chords with F against F-sharp, in a tonicization of G)"]
 fn readings_enter_only_by_events() {
     let found = found(|analysis, slices| {
         let local = local_tonics_without_event(&analysis.holding);
@@ -95,7 +95,6 @@ fn a_merged_hypothesis_never_shares_its_past_with_the_one_held() {
 }
 
 #[test]
-#[ignore = "fails (property 3): an applied chord names its goal in the mode its function gives (V7/V in F: C major) while the modulating history holds the other mode (c minor), so the keys in play differ and the two answers are two readings; other cases follow from the failures of property 1"]
 fn a_local_tonic_is_held_both_modulated_to_and_tonicized_as_one_reading() {
     let found = found(|analysis, _| local_tonics_held_one_way(&analysis.holding));
     assert!(found.is_empty(), "local tonics held one way:\n{}", found.join("\n"));
@@ -108,7 +107,6 @@ fn the_opening_reading_is_held_in_every_key_whose_scale_holds_the_notes() {
 }
 
 #[test]
-#[ignore = "fails (property 4): the listener state leaves out the key before an area not yet borne out, but the sign test still reads it (`rules::key::sign::returns_to_key_before` in `Exits::has_sign`), so histories merged as one later admit different readings"]
 fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
     let found = found(|analysis, _| dropped_without_contradiction(analysis));
     assert!(found.is_empty(), "dropped otherwise:\n{}", found.join("\n"));
@@ -131,7 +129,6 @@ fn scaling_every_weight_changes_no_state_held() {
 /// admits, hears a bass or names a rival) is left out: its weight switches that hook on or off rather than
 /// changing a score.
 #[test]
-#[ignore = "fails after f202c1af: chord.completeness at zero changes one state of a tonicization of G (D minor over F, in g); a test reads what the state leaves out"]
 fn setting_any_one_rule_to_zero_changes_no_state_held() {
     let base = analyses(&Weights::new());
     let mut found = Vec::new();

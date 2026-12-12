@@ -39,7 +39,7 @@ const PIECES: [&str; 3] = [
 const LISTED: usize = 5;
 
 #[test]
-#[ignore = "fails (property 1): the test by figure lets a chord enter where one of its members sounds altered, taken as a nonchord tone (G minor over G-B-D); and a chord read as applied brings its goal into play though all its notes belong to the key it is read in, counting both forms of a minor key's sixth and seventh degrees"]
+#[ignore = "fails (property 1): the test by figure lets a chord enter where one of its members sounds altered, taken as a nonchord tone (Rimsky-Korsakov 23a, slice 1: V+6 in A against a B)"]
 fn readings_enter_only_by_events() {
     assert_holds("readings enter only by events", |analysis, slices| {
         [readings_without_event(analysis, slices), local_tonics_without_event(&analysis.holding)].concat()
@@ -57,13 +57,12 @@ fn every_history_merged_is_kept_as_a_past_with_its_deficit() {
 }
 
 #[test]
-#[ignore = "fails (property 2, a shared past): on chorale 001 (1,008 cases, first at slice 13) a hypothesis that begins its chord again is merged into one that extends the same chord after the same hypothesis; a past is recorded by the hypothesis it grew from at the slice before (`merged::Merged`), which both share, so where the chord began again is lost"]
+#[ignore = "fails (property 2, a shared past): on chorale 001 (21 cases, first at slice 22) a hypothesis that begins its chord again is merged into one that extends the same chord after the same hypothesis; a past is recorded by the hypothesis it grew from at the slice before (`merged::Merged`), which both share, so where the chord began again is lost"]
 fn a_merged_hypothesis_never_shares_its_past_with_the_one_held() {
     assert_holds("no past shared", |analysis, _| pasts_shared(&analysis.holding));
 }
 
 #[test]
-#[ignore = "fails (property 3): an applied chord names its goal in the mode its function gives (V7/V in F: C major) while the modulating history holds the other mode (c minor), so the keys in play differ and the two answers are two readings; other cases follow from the failures of property 1"]
 fn a_local_tonic_is_held_both_modulated_to_and_tonicized_as_one_reading() {
     assert_holds("local tonics held both ways", |analysis, _| local_tonics_held_one_way(&analysis.holding));
 }
@@ -74,13 +73,12 @@ fn the_opening_reading_is_held_in_every_key_whose_scale_holds_the_notes() {
 }
 
 #[test]
-#[ignore = "fails (property 4): the listener state leaves out the key before an area not yet borne out, but the sign test still reads it (`rules::key::sign::returns_to_key_before` in `Exits::has_sign`), so histories merged as one later admit different readings"]
 fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
     assert_holds("nothing dropped otherwise", |analysis, _| dropped_without_contradiction(analysis));
 }
 
 #[test]
-#[ignore = "fails (property 5) on chorale 001: setting one rule that only scores to zero (27 of them, of every layer) changes the states held, first at slice 10; the hypothesis kept for a state is the best-scoring, and its past differs in what the state leaves out but later tests read: the key held's `before`, `own_chord_heard` and `tonic_heard` (the sign test, `returns_to_key_before`) and where the chord began (the contradiction test by figure)"]
+#[ignore = "fails (property 5) on chorale 001: setting one of seven rules that only score to zero (chord.compatibility, chord.ornamental_dissonance, chord.strong_beat, chord.completeness, key.modulation, function.diatonic_preference, function.goal_reached) changes the states held, first at slice 33; in each of the four traced (key.modulation, function.goal_reached, chord.compatibility, chord.strong_beat) it is the bass of a chord extended over a new bass (D major over A, then over D), which the chord layer's bass rules decide from the history of the chord segment, which the state leaves out"]
 fn rule_weights_change_no_state_held() {
     if !is_evidence_run("rule weights change no state held") {
         return;

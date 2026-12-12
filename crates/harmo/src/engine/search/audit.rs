@@ -11,6 +11,7 @@ pub mod listener;
 pub mod properties;
 
 use crate::engine::merged::Merged;
+use crate::engine::model::ChordSegment;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
@@ -21,7 +22,6 @@ use crate::engine::search::onward::Readers;
 use crate::engine::search::pending::Pending;
 use crate::engine::search::proposals::{Opening, Proposals};
 use crate::rules::key::sign::is_borne_out;
-use crate::theory::chord::Chord;
 use crate::theory::diatonic::is_diatonic;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::hash::{Hash, Hasher};
@@ -74,6 +74,9 @@ pub enum Outcome {
     /// The hypothesis proposed leaves the state of another that is held, and is kept as one of its pasts
     /// (`Config::listener_state`).
     MergedState,
+    /// The hypothesis proposed names its chord, where it opens, in a key in play neither before it nor after it
+    /// (`Config::listener_state`, `search::listener::keys`).
+    KeyOutOfPlay,
     /// The counts of what became of the hypotheses proposed do not add up to how many were proposed: some left
     /// by no test the record knows.
     Unaccounted,
@@ -147,10 +150,10 @@ impl View<'_> {
     pub fn record_opening(
         &self,
         audit: &mut SliceAudit,
-        opening: &Opening,
-        chord: Chord,
+        (opening, opened): (&Opening, &ChordSegment),
         parents: &[(Predecessor, Vec<Merged>)],
     ) {
+        let chord = opened.chord;
         let readers = Readers::of(self.rules);
         let state = |p: usize| self.exits.state_after(p, opening, chord, (self.moment, &readers));
         let outcomes: Vec<Option<Outcome>> =
@@ -174,7 +177,7 @@ impl View<'_> {
         audit.add(Outcome::RecordDisagrees, usize::from(counted != open.len()), || {
             format!("{} parents and merged, {} exits open to {}", counted, open.len(), self.reading(opening))
         });
-        self.record_merged_apart(audit, opening, parents);
+        self.record_merged_apart(audit, (opening, opened), parents);
     }
 
     /// Returns the outcome of a named test or of an unsettled group's bar for the reading after an exit, or `None`
@@ -199,16 +202,16 @@ impl View<'_> {
     fn record_merged_apart(
         &self,
         audit: &mut SliceAudit,
-        opening: &Opening,
+        (opening, opened): (&Opening, &ChordSegment),
         parents: &[(Predecessor, Vec<Merged>)],
     ) {
         let positions: HashMap<KeyHypothesisId, usize> =
             self.exits.keys.iter().enumerate().map(|(p, exit)| (exit.hypothesis, p)).collect();
         for (parent, merged) in parents {
-            let tested = self.tested_state(parent.exit, opening);
+            let tested = self.tested_state(parent.exit, (opening, opened));
             for member in merged {
                 let p = positions[&member.hypothesis];
-                let state = self.tested_state(p, opening);
+                let state = self.tested_state(p, (opening, opened));
                 audit.add(Outcome::MergedApart, usize::from(state != tested), || {
                     format!(
                         "{} merged into {}, leaving {state:?} against {tested:?}",
@@ -221,23 +224,31 @@ impl View<'_> {
     }
 
     /// Returns what the search's own tests read later of the state an exit leaves once the reading opens after it
-    /// and is remembered: the key before it while the key held is not borne out (the sign of a new key), and
-    /// whether the key is unsettled (unsettled groups, which the listener-state search does not form). The
-    /// admission hooks read only the key held, which the reading's own key fixes.
-    fn tested_state(&self, p: usize, opening: &Opening) -> impl PartialEq + std::fmt::Debug {
+    /// and is remembered. In the search that holds a listener state, the tests of entry read the key held and the
+    /// keys in play (`Exits::has_sign`, `search::listener::keys`), and the test of a new chord's entry, made on the
+    /// history held for a state, reads the chord before (`search::listener::chord::entry_read`). Otherwise they read the key before while the
+    /// key held is not borne out (the sign of a new key), and whether the key is unsettled (unsettled groups).
+    /// The admission hooks read only the key held, which the reading's own key fixes.
+    fn tested_state(
+        &self,
+        p: usize,
+        (opening, opened): (&Opening, &ChordSegment),
+    ) -> impl PartialEq + std::fmt::Debug {
         let exit = &self.exits.keys[p];
         let next = &opening.reading;
+        if self.listener {
+            let state = self.exits.listener_state_after(p, opening, opened, self.moment);
+            let entry = self.exits.entries_read(self.moment)[p];
+            return (None, None, Some((state.map(|state| state.play), entry)));
+        }
         let marks = self.moment.layers.cloud.get(exit.hypothesis.0 as usize).copied().unwrap_or(0);
-        let unsettled = exit
-            .segment
-            .filter(|_| !self.listener)
-            .map(|s| opens_unsettled(marks & UNSETTLED != 0, &s.reading(), next));
+        let unsettled = exit.segment.map(|s| opens_unsettled(marks & UNSETTLED != 0, &s.reading(), next));
         let held = exit.memory.map(|m| m.entering(next.function.key, self.moment.index as u32).held);
         let read = held.map(|mut held| {
             held.own_chord_heard |= held.before.is_some_and(|before| !is_diatonic(next.chord, before));
             held.before.filter(|_| !is_borne_out(&held))
         });
-        (read, unsettled)
+        (read, unsettled, None)
     }
 
     /// Records a fingerprint of what each exit hears, sorted: its last segment and the state it leaves for each
@@ -330,6 +341,7 @@ pub fn record_held(
         audit.add(Outcome::OutsideOpeningScale, opening.by_scale, String::new);
         audit.add(Outcome::OpeningSharpened, opening.by_sign, String::new);
         audit.add(Outcome::MergedState, merged, String::new);
+        audit.add(Outcome::KeyOutOfPlay, opening.by_key, String::new);
     }
     let through = ruled.contradicted + ruled.no_chord_entry + listener.map_or(tested, |l| l.2);
     let proposed = pending.key.hypotheses.len();
@@ -337,7 +349,7 @@ pub fn record_held(
         format!("{proposed} proposed, {through} accounted for by the tests of evidence")
     });
     if let Some((opening, merged, from_evidence)) = listener {
-        let accounted = opening.by_scale + opening.by_sign + merged + tested;
+        let accounted = opening.by_scale + opening.by_sign + opening.by_key + merged + tested;
         audit.add(Outcome::Unaccounted, from_evidence.abs_diff(accounted), || {
             format!("{from_evidence} came to the listener state, {accounted} accounted for")
         });

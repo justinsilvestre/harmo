@@ -74,6 +74,8 @@ pub struct Exits {
     pub seventh_hearings: Vec<crate::engine::parents::seventh::SeventhHearing>,
     /// The exits grouped by what tests whether a sign brings a reading's key into play, found once needed.
     pub sign_classes: std::sync::OnceLock<crate::engine::parents::by_state::SignClasses>,
+    /// For each exit in `keys`, what the test of a new chord's entry reads of its history, found once needed.
+    pub entries: std::sync::OnceLock<Vec<crate::engine::search::listener::chord::EntryRead>>,
 }
 
 /// A hypothesis that a new reading opens after.
@@ -141,6 +143,7 @@ impl ChordExits {
             hearings: Vec::new(),
             seventh_hearings: Vec::new(),
             sign_classes: std::sync::OnceLock::new(),
+            entries: std::sync::OnceLock::new(),
         }
     }
 }

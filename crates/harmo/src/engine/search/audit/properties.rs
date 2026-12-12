@@ -87,8 +87,9 @@ fn altered_member(chord: crate::theory::chord::Chord, slice: &Slice) -> Option<S
     slice.notes.iter().find(|note| altered(note.tpc)).map(|note| crate::pitch::tpc_name(note.tpc))
 }
 
-/// Property 1, a key in play: a local tonic comes into play, in a state held, only by a chord read in it (whose
-/// entry `readings_without_event` checks) or by a chord applied to it with a note outside the key established,
+/// Property 1, a key in play: a local tonic comes into play, in a state held, only by a chord read in it, in either
+/// mode, or by its tonic triad, however read (whose signs `memory::key::play` tests), or by a chord with a note
+/// outside the key established,
 /// the accidental that "create[s] a leading tone to the root of the chord being tonicized" (Kostka, Payne and
 /// Almén 2023, p. 256).
 pub fn local_tonics_without_event(holding: &[SliceAudit]) -> Vec<String> {
@@ -96,14 +97,16 @@ pub fn local_tonics_without_event(holding: &[SliceAudit]) -> Vec<String> {
     for (slice, record) in records(holding) {
         for stated in record.held.iter().map(|&at| &record.stated[at]) {
             let (state, before) = (&stated.state, stated.play_before);
-            let Some(local) = state.play.in_play.filter(|&k| before.in_play != Some(k)) else { continue };
-            let applied = state.function.key != local;
-            if applied && is_diatonic(state.chord, state.function.key) {
+            let is_new = |local: &Key| before.in_play.is_none_or(|k| k.tonic != local.tonic);
+            let Some(local) = state.play.in_play.filter(is_new) else { continue };
+            let established = state.play.established;
+            let read_in_it = state.function.key.tonic == local.tonic || is_tonic_triad(state, local);
+            if !read_in_it && is_diatonic(state.chord, established) {
                 found.push(format!(
-                    "slice {slice}: {local} comes into play within {} by {}, applied with no note outside {}",
-                    state.play.established.name(),
+                    "slice {slice}: {local} comes into play within {} by {}, with no note outside {}",
+                    established.name(),
                     describe_state(state),
-                    state.function.key.name(),
+                    established.name(),
                     local = local.name(),
                 ));
             }
@@ -343,6 +346,12 @@ pub fn states_differ(base: &[SliceAudit], changed: &[SliceAudit]) -> Option<Stri
 
 fn records(holding: &[SliceAudit]) -> impl Iterator<Item = (usize, &ListenerRecord)> {
     holding.iter().filter_map(|audit| Some((audit.slice, audit.listener.as_ref()?)))
+}
+
+/// Reports whether the state's chord is the key's tonic triad, in either mode.
+fn is_tonic_triad(state: &ListenerState, key: Key) -> bool {
+    use crate::theory::chord::Quality;
+    state.chord.root == key.tonic && matches!(state.chord.quality, Quality::Major | Quality::Minor)
 }
 
 fn same_chord(a: &ListenerState, b: &ListenerState) -> bool {

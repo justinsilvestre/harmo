@@ -12,7 +12,8 @@ use crate::engine::parents::Level;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::cloud::may_open;
-use crate::engine::search::exits::{Exits, Predecessor, best_of};
+use crate::engine::search::exits::{Exits, KeyExit, Predecessor, best_of};
+use crate::engine::search::listener::chord::{EntryRead, entry_read};
 use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::{LayerScores, Opening};
@@ -21,11 +22,13 @@ use crate::memory::key::KeyMemory;
 use crate::memory::key::play::KeyPlay;
 use crate::rules::key::opening::holds_notes;
 use crate::rules::key::sign::{is_borne_out, returns_to_key_before, sign_of};
+use crate::theory::chord::Chord;
 use std::collections::HashMap;
 
 /// The exits grouped by all that `Exits::has_sign` reads of them, so that each test is made once for a group
 /// rather than once for each exit: first by the key held and the last reading, all that `sign_of` reads, then
-/// within those by the keys in play and what tells whether a chord goes back to the key before.
+/// within those by the keys in play and, outside the search that holds a listener state, what tells whether a
+/// chord goes back to the key before.
 pub struct SignClasses {
     /// For each key held and last reading, the positions in `Exits::keys` of the exits in each finer group,
     /// in order.
@@ -33,7 +36,7 @@ pub struct SignClasses {
 }
 
 impl SignClasses {
-    fn of(exits: &Exits) -> SignClasses {
+    fn of(exits: &Exits, listener: bool) -> SignClasses {
         let mut groups: Vec<Vec<Vec<usize>>> = Vec::new();
         let mut outer: HashMap<_, usize> = HashMap::new();
         let mut inner: HashMap<_, (usize, usize)> = HashMap::new();
@@ -41,7 +44,7 @@ impl SignClasses {
             let read_by_sign = (exit.memory.map(|memory| memory.held.key), exit.segment.map(|s| s.reading()));
             let read_before = exit.memory.map(|memory| {
                 let held = memory.held;
-                (memory.play, held.before, is_borne_out(&held))
+                (memory.play, (!listener).then(|| (held.before, is_borne_out(&held))))
             });
             let (group, members) = *inner.entry((read_by_sign, read_before)).or_insert_with(|| {
                 let group = *outer.entry(read_by_sign).or_insert_with(|| {
@@ -104,7 +107,7 @@ impl Exits {
         };
         let barred = |p: usize| Predecessor { exit: p, score: LayerScores::BARRED, level: Level::Beam };
         let mut scored: Vec<Predecessor> = (0..self.keys.len()).map(barred).collect();
-        let classes = self.sign_classes.get_or_init(|| SignClasses::of(self));
+        let classes = self.sign_classes.get_or_init(|| SignClasses::of(self, listener));
         for group in &classes.groups {
             let mut in_notes: Option<bool> = None;
             for members in group {
@@ -122,12 +125,17 @@ impl Exits {
         }
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut by_print: HashMap<u64, usize> = HashMap::new();
-        let mut by_state: FastHashMap<Option<ListenerState>, usize> = FastHashMap::default();
+        let mut by_state: FastHashMap<(Option<ListenerState>, Option<EntryRead>), usize> =
+            FastHashMap::default();
+        let entries = (listener && config.chord_entry).then(|| self.entries_read(moment));
         let mut states = StatesAfter { exits: self, opening, opened, moment, found: FastHashMap::default() };
         for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
             let fresh = groups.len();
             let group = match listener {
-                true => *by_state.entry(states.of(position)).or_insert(fresh),
+                true => {
+                    let entry = entries.map(|entries| entries[position]);
+                    *by_state.entry((states.of(position), entry)).or_insert(fresh)
+                }
                 false => *by_print
                     .entry(self.state_after(position, opening, opened.chord, (moment, &readers)))
                     .or_insert(fresh),
@@ -153,6 +161,19 @@ impl Exits {
             (Predecessor { level: Level::Beam, ..scored[best] }, merged)
         };
         groups.into_iter().map(branches).collect()
+    }
+
+    /// Returns, for each exit, what the test of a new chord's entry reads of its history. Histories that leave the
+    /// same state are merged only where this test reads the same of them, since it is made after the merge, on
+    /// the history held for the state.
+    pub(crate) fn entries_read(&self, moment: &Moment) -> &[EntryRead] {
+        let mut found: FastHashMap<(Option<Chord>, ChordHypothesisId), EntryRead> = FastHashMap::default();
+        let mut read = |exit: &KeyExit| {
+            let held = self.chords[exit.chord_exit].chord_hypothesis;
+            let chord = exit.segment.map(|segment| segment.heard.chord);
+            *found.entry((chord, held)).or_insert_with(|| entry_read(moment, exit.hypothesis))
+        };
+        self.entries.get_or_init(|| self.keys.iter().map(&mut read).collect())
     }
 
     /// Reports whether a sign in the notes brings the opening's key into play after the history of one exit.

@@ -5,7 +5,9 @@
 //! bass held under it, the notes outside the chord whose kind is not yet shown, and a change of chord in play;
 //! how the chord functions, so that a span heard as a modulation and as a tonicization stay two hypotheses;
 //! the keys in play (`memory::key::play`), which name the key a return goes back to while another is in play;
-//! and the expectations the chord leaves open.
+//! the keys in play before the chord, which the events of the keys read at each slice of it, with the dominant
+//! before it if the chord may be its goal (an expectation the design names: "a dominant whose goal has not yet been
+//! heard"); and the expectations the chord leaves open.
 //! It leaves out where the chord began, how long an area has lasted and the chord before.
 
 use crate::engine::chord::listening::ChordListening;
@@ -15,8 +17,9 @@ use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::KeyPlay;
 use crate::memory::key::{KeyMemory, OpenItems};
 use crate::pitch::Tpc;
+use crate::rules::key::in_play::Lead;
 use crate::score::slicing::Slice;
-use crate::theory::chord::Chord;
+use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
 use std::collections::HashMap;
 
@@ -32,6 +35,10 @@ pub struct ListenerState {
     pub listening: ChordListening,
     pub function: Function,
     pub play: KeyPlay,
+    /// The keys in play before the chord began, with the dominant heard before it if the chord may be that
+    /// dominant's goal. The events that bring keys into play and out are tested again at each slice of the chord,
+    /// as its members and bass sound, and they read these.
+    pub before: KeyPlay,
     pub expectations: Expectations,
 }
 
@@ -55,6 +62,8 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         goal: open.goal.map(|goal| goal.key),
     };
     let heard = segment.heard;
+    let before =
+        KeyPlay { lead: memory.play.lead.filter(|lead| may_be_goal(lead, heard.chord)), ..memory.play };
     let state = ListenerState {
         chord: heard.chord,
         members_heard: heard.members_heard,
@@ -63,9 +72,16 @@ pub fn state_of(segment: &KeySegment, memory: &KeyMemory, slices: &[Slice]) -> (
         listening: heard.listening,
         function: segment.function,
         play,
+        before,
         expectations,
     };
     (state, memory.play)
+}
+
+/// Reports whether the chord may be the goal of the dominant before it: a major or minor triad on the tonic the
+/// dominant leads to. Only such a chord completes the events that read a dominant (`rules::key::in_play`).
+fn may_be_goal(lead: &Lead, chord: Chord) -> bool {
+    lead.goal == chord.root && matches!(chord.quality, Quality::Major | Quality::Minor)
 }
 
 /// Forms what proposed hypotheses remembered as their last segment began, sharing the work among the

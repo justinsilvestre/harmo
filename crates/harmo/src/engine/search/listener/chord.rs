@@ -62,15 +62,34 @@ impl ChordsHeard {
     /// where they rule the chord held out, since the harmony a line implies stays unsettled until a note
     /// contradicts it (decision 13 of docs/design/listener-state.md).
     pub fn enters(&self, moment: &Moment, hypothesis: &PendingKeyHypothesis) -> bool {
-        if hypothesis.previous == KeyHypothesisId::NONE {
-            return true;
+        match entry_read(moment, hypothesis.previous) {
+            EntryRead::Free => true,
+            EntryRead::PointsAway(points) => points,
+            EntryRead::ExtensionsOf(held) => self.extensions_ruled.get(&held).copied().unwrap_or(true),
         }
-        let layers = moment.layers;
-        if !states_no_chord(moment.slices, moment.index) {
-            let before = layers.segment(hypothesis.previous).heard.chord;
-            return points_to_new_chord(moment.slices, moment.index, before);
-        }
-        let held = layers.key.get(hypothesis.previous).reads;
-        self.extensions_ruled.get(&held).copied().unwrap_or(true)
     }
+}
+
+/// What the test of a new chord's entry (`ChordsHeard::enters`) reads of the history the chord opens after.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum EntryRead {
+    /// Nothing: the chord opens the piece.
+    Free,
+    /// Whether the notes point away from the chord held.
+    PointsAway(bool),
+    /// Where the notes state no chord, the chord hypothesis held, whose extensions the notes may all rule out.
+    ExtensionsOf(ChordHypothesisId),
+}
+
+/// Returns what the test of a new chord's entry reads of the history whose last segment is `previous`.
+pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
+    if previous == KeyHypothesisId::NONE {
+        return EntryRead::Free;
+    }
+    let layers = moment.layers;
+    if states_no_chord(moment.slices, moment.index) {
+        return EntryRead::ExtensionsOf(layers.key.get(previous).reads);
+    }
+    let before = layers.segment(previous).heard.chord;
+    EntryRead::PointsAway(points_to_new_chord(moment.slices, moment.index, before))
 }

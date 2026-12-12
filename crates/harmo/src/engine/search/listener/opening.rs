@@ -49,6 +49,8 @@ pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (
             ruled.by_sign += 1;
         } else {
             s.1.0.play.opening &= !is_settled;
+            s.1.1.opening &= !settled.contains(&s.1.1.established);
+            s.1.0.before.opening = s.1.1.opening;
             kept.push(s);
         }
     }
