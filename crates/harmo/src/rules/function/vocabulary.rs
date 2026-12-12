@@ -152,10 +152,7 @@ const APPLIED: &[(i32, Quality)] =
     &[(1, Major), (1, DominantSeventh), (5, Diminished), (5, DiminishedSeventh), (5, HalfDiminishedSeventh)];
 
 pub fn interpret(key: Key, chord: Chord) -> Vec<Function> {
-    let (entries, targets) = match key.mode {
-        Mode::Major => (MAJOR, MAJOR_TARGETS),
-        Mode::Minor => (MINOR, MINOR_TARGETS),
-    };
+    let (entries, targets) = vocabulary_of(key);
     let root = chord.root - key.tonic;
     let local = entries
         .iter()
@@ -173,6 +170,23 @@ pub fn interpret(key: Key, chord: Chord) -> Vec<Function> {
         }
     }
     readings
+}
+
+/// Reports whether `interpret` reads the chord as a diatonic chord of the key, without collecting its readings.
+pub fn reads_as_diatonic(key: Key, chord: Chord) -> bool {
+    let root = chord.root - key.tonic;
+    vocabulary_of(key)
+        .0
+        .iter()
+        .any(|&(r, q, category)| r == root && q == chord.quality && category == Diatonic)
+}
+
+/// The chords of the vocabulary in the key's mode, and the degrees that may be tonicized.
+fn vocabulary_of(key: Key) -> (&'static [Entry], &'static [(i32, Mode)]) {
+    match key.mode {
+        Mode::Major => (MAJOR, MAJOR_TARGETS),
+        Mode::Minor => (MINOR, MINOR_TARGETS),
+    }
 }
 
 #[cfg(test)]
@@ -203,6 +217,18 @@ mod tests {
     #[test]
     fn a_minor_entry_is_diatonic_exactly_when_its_notes_lie_in_the_key() {
         assert_eq!(entries_disagreeing_with_the_scale("minor", MINOR), vec![]);
+    }
+
+    #[test]
+    fn reading_as_diatonic_agrees_with_the_readings_interpreted() {
+        let keys = ["major", "minor"].map(|mode| Key::parse("C", mode).unwrap());
+        let chords =
+            (-14..=14).flat_map(|root| QUALITIES.iter().map(move |&quality| Chord::new(root, quality)));
+        let all: Vec<(Key, Chord)> = chords.flat_map(|chord| keys.map(|key| (key, chord))).collect();
+        let interpreted =
+            |&(key, chord): &(Key, Chord)| interpret(key, chord).iter().any(|f| f.category == Diatonic);
+        let disagreeing = all.iter().filter(|each| reads_as_diatonic(each.0, each.1) != interpreted(each));
+        assert_eq!(disagreeing.count(), 0);
     }
 
     #[test]

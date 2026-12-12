@@ -37,7 +37,13 @@ pub fn held_bass_after(previous: &ChordSegment, chord: Chord, moment: &Moment) -
 /// was held under the chords before that one: a pedal "ends up as a chord tone when the harmony is once more in
 /// agreement with it" (p. 210), and held on from there it begins again.
 pub fn held_bass_by_pitch_class(previous: &ChordSegment, chord: Chord, moment: &Moment) -> Option<HeldBass> {
-    let held = held_bass(previous, chord, moment, |midi| midi.rem_euclid(12))?;
+    (previous.chord != chord).then(|| held_bass_into_another_chord(previous, moment)).flatten()
+}
+
+/// Returns what `held_bass_by_pitch_class` returns for any chord but the previous segment's: the chord that follows
+/// matters only in being another.
+pub fn held_bass_into_another_chord(previous: &ChordSegment, moment: &Moment) -> Option<HeldBass> {
+    let held = held_bass_on(previous, moment, |midi| midi.rem_euclid(12))?;
     let is_member = previous.chord.member_index_enharmonic(held.tpc).is_some();
     Some(HeldBass { began_as_chord_tone: held.began_as_chord_tone || is_member, ..held })
 }
@@ -48,9 +54,14 @@ fn held_bass(
     moment: &Moment,
     sound: impl Fn(i32) -> i32,
 ) -> Option<HeldBass> {
+    (previous.chord != chord).then(|| held_bass_on(previous, moment, sound)).flatten()
+}
+
+/// Returns the bass held from the previous segment into one of another chord.
+fn held_bass_on(previous: &ChordSegment, moment: &Moment, sound: impl Fn(i32) -> i32) -> Option<HeldBass> {
     let before = moment.slices.get(moment.index.checked_sub(1)?)?.bass()?;
     let now = moment.slice().bass()?;
-    if previous.chord == chord || sound(before.midi) != sound(now.midi) {
+    if sound(before.midi) != sound(now.midi) {
         return None;
     }
     let began_as_chord_tone = match previous.held_bass {

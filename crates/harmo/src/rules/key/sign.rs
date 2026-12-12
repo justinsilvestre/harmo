@@ -35,7 +35,7 @@ use crate::engine::model::{Category, Reading};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::memory::key::KeyHeld;
 use crate::pitch::Tpc;
-use crate::rules::function::vocabulary::interpret;
+use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
@@ -115,7 +115,7 @@ fn points_from(chord: Chord, held: Key, new: Key) -> bool {
 
 /// Reports whether the vocabulary reads the chord as a diatonic chord of the key.
 pub fn is_diatonic_chord(chord: Chord, key: Key) -> bool {
-    interpret(key, chord).iter().any(|function| function.category == Category::Diatonic)
+    reads_as_diatonic(key, chord)
 }
 
 /// Reports whether the segment was heard as a dominant applied to the key's tonic, in the key held then.
