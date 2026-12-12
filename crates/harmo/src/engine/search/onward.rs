@@ -71,4 +71,7 @@ fn hash_memory(moment: &Moment, memory: &KeyMemory, hasher: &mut impl Hasher) {
     (moment.slices[held.start as usize].phrase == moment.slice().phrase).hash(hasher);
     memory.open.dominant.is_some().hash(hasher);
     memory.open.six_four.is_some().hash(hasher);
+    let tonicized_for =
+        held.tonicization.map(|t| (t.target, ((moment.slice().start - t.since) * 1e4).round() as i64));
+    tonicized_for.hash(hasher);
 }

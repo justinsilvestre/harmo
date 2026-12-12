@@ -105,6 +105,34 @@ pub struct KeyHeld {
     pub before: Option<Key>,
     /// The key of the first area of the piece.
     pub home: Key,
+    /// The passage the area is hearing as a tonicization of another degree, if one is under way.
+    pub tonicization: Option<Tonicization>,
+}
+
+/// A passage heard as tonicizing another degree of the key held: the key it tonicizes, and when its first
+/// applied chord began, in quarter notes. It lasts until a diatonic chord of the key held other than the tonicized
+/// key's tonic, as the music goes on "in the key of D" after the Bm chord an F# chord tonicizes (Kostka, Payne and
+/// Almén 2023, p. 256).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Tonicization {
+    pub target: Key,
+    pub since: f64,
+}
+
+impl Tonicization {
+    /// Returns the tonicization under way once a chord heard as `reading`, beginning at `start`, has sounded in
+    /// the key held: a new one at an applied chord to another degree, none after a chord whose notes lie in the
+    /// key held's scale on another root than the tonicized key's tonic, and otherwise the one before.
+    pub fn after(before: Option<Tonicization>, reading: &Reading, start: f64) -> Option<Tonicization> {
+        let (chord, function) = (reading.chord, reading.function);
+        if let Some(target) = function.tonicized {
+            let goes_on = before.filter(|t| t.target == target);
+            return Some(goes_on.unwrap_or(Tonicization { target, since: start }));
+        }
+        let before = before?;
+        let supports = is_diatonic(chord, function.key) && chord.root != before.target.tonic;
+        (!supports).then_some(before)
+    }
 }
 
 /// Where a cadential chord arrived: its first slice and that slice's metric level.
@@ -185,6 +213,8 @@ impl KeyMemory {
         held.tonic_heard |= is_tonic(segment);
         held.own_chord_heard |= held.before.is_some_and(|before| !is_diatonic(segment.heard.chord, before));
         held.diatonic_heard |= is_diatonic(segment.heard.chord, held.key);
+        let start = slices.get(segment.heard.start as usize).map_or(0.0, |slice| slice.start);
+        held.tonicization = Tonicization::after(held.tonicization, &segment.reading(), start);
         if let Some(level) =
             slices.get(segment.heard.start as usize).and_then(|s| self.tonic_arrives(&segment.reading(), s))
         {
@@ -245,6 +275,7 @@ impl KeyHeld {
             opens_piece,
             before,
             home,
+            tonicization: None,
         }
     }
 
@@ -362,4 +393,38 @@ fn has_dominant_function(segment: &KeySegment) -> bool {
 
 fn is_in_root_position(segment: &KeySegment) -> bool {
     segment.heard.bass_tpc() == segment.heard.chord.root
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::model::{Category, Function};
+    use crate::pitch::tpc_from_name;
+
+    fn c_major() -> Key {
+        Key::parse("C", "major").unwrap()
+    }
+
+    fn g_major() -> Key {
+        Key::parse("G", "major").unwrap()
+    }
+
+    fn in_c(root: &str, quality: Quality, tonicized: Option<Key>) -> Reading {
+        let category = if tonicized.is_some() { Category::Applied } else { Category::Diatonic };
+        let chord = Chord::new(tpc_from_name(root).unwrap(), quality);
+        Reading { chord, function: Function { key: c_major(), tonicized, category } }
+    }
+
+    #[test]
+    fn an_applied_chord_begins_a_tonicization_that_its_tonic_keeps() {
+        let begun = Tonicization::after(None, &in_c("D", Quality::DominantSeventh, Some(g_major())), 2.0);
+        assert_eq!(begun, Some(Tonicization { target: g_major(), since: 2.0 }));
+        assert_eq!(Tonicization::after(begun, &in_c("G", Quality::Major, None), 3.0), begun);
+    }
+
+    #[test]
+    fn another_chord_of_the_key_held_ends_the_tonicization() {
+        let begun = Tonicization::after(None, &in_c("D", Quality::DominantSeventh, Some(g_major())), 2.0);
+        assert_eq!(Tonicization::after(begun, &in_c("C", Quality::Major, None), 3.0), None);
+    }
 }

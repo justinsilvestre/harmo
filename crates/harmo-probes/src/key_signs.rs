@@ -164,7 +164,7 @@ fn is_root_dominant(label: Label, key: Key) -> bool {
 }
 
 /// Returns the expert's label as a reading in its key, with the category the vocabulary gives it there.
-fn expert_reading(label: Label) -> Reading {
+pub(crate) fn expert_reading(label: Label) -> Reading {
     let chord = label.chord();
     let function = interpret(label.key, chord)
         .into_iter()
@@ -300,3 +300,5 @@ pub fn print(tallies: &Tallies) {
         }
     }
 }
+
+pub mod lapse;

@@ -17,7 +17,7 @@ pub const USAGE: &str = "usage:
   harmo probe-lost [--set NAME]... [--facts|--causes [--limit N]]
   harmo probe-both-chords [--set NAME]... [--json]
   harmo probe-layer-offers [--set NAME]...
-  harmo probe-key-signs [--set NAME]... [--sample N [--seed N]]
+  harmo probe-key-signs [--set NAME]... [--sample N [--seed N] | --lapse]
   harmo probe-nonchord-tones [--set NAME]... [--sample N [--seed N]]
   harmo probe-recovery [--set NAME]...
   harmo probe-ranked-low [--set NAME]... [--contrast [--form FILE]]

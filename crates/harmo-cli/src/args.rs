@@ -7,6 +7,7 @@ const SWITCHES: &[&str] = &[
     "json",
     "help",
     "cadences",
+    "lapse",
     "disagreements",
     "progressive",
     "offer-delays",
