@@ -17,7 +17,7 @@
 //! key it holds goes on; the others open none. A member sharpens out of the group as soon as the notes tell it
 //! apart: its key settles, or its chord hears another member.
 
-use crate::engine::model::{ChordSegment, KeyHypothesisId, KeySegment};
+use crate::engine::model::{Category, ChordSegment, KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::search::Config;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
@@ -35,21 +35,39 @@ pub const OWN_KEY: u8 = 2;
 pub const DORMANT: u8 = 4;
 
 /// Returns, for each held hypothesis in order, its marks: whether its key is unsettled and which new segments
-/// it may open.
-pub fn marks(pending: &Pending, moment: &Moment, held: &[PendingKeyHypothesis], config: &Config) -> Vec<u8> {
+/// it may open; and the position of the best member of its group, its own where it has none.
+pub fn marks(
+    pending: &Pending,
+    moment: &Moment,
+    held: &[PendingKeyHypothesis],
+    config: &Config,
+) -> (Vec<u8>, Vec<usize>) {
     let unsettled: Vec<bool> = held.iter().map(|h| is_unsettled(pending, moment, h)).collect();
-    let mut groups: HashMap<u64, Vec<usize>> = HashMap::new();
+    let mut joined = Joined::new(held.len());
+    let mut first_with: HashMap<u64, usize> = HashMap::new();
     for (index, h) in held.iter().enumerate() {
-        if let Some(group) = group_of(pending, h, unsettled[index] && config.cloud_keys, config.cloud_chords)
-        {
-            groups.entry(group).or_default().push(index);
+        let common = config.cloud_keys_common && h.unit.category == Category::Diatonic;
+        let key_open = (unsettled[index] || common) && config.cloud_keys;
+        let mut keys: Vec<u64> = group_of(pending, h, key_open, config.cloud_chords).into_iter().collect();
+        if config.cloud_changes {
+            keys.extend(change_groups(pending, moment, h, key_open));
+        }
+        for key in keys {
+            let first = *first_with.entry(key).or_insert(index);
+            joined.join(first, index);
         }
     }
-    let mut marks: Vec<u8> = unsettled.iter().map(|&u| if u { UNSETTLED } else { 0 }).collect();
-    for members in groups.values() {
-        mark_group(pending, held, members, &mut marks, config.cloud_keys_own);
+    let mut groups: HashMap<usize, Vec<usize>> = HashMap::new();
+    for index in 0..held.len() {
+        groups.entry(joined.root(index)).or_default().push(index);
     }
-    marks
+    let mut marks: Vec<u8> = unsettled.iter().map(|&u| if u { UNSETTLED } else { 0 }).collect();
+    let mut carriers: Vec<usize> = (0..held.len()).collect();
+    for members in groups.values().filter(|members| members.len() > 1) {
+        let best = mark_group(pending, held, members, &mut marks, config.cloud_keys_own);
+        members.iter().for_each(|&m| carriers[m] = best);
+    }
+    (marks, carriers)
 }
 
 /// Marks every member of a group but its best as opening in its own key only, if it is the best in its key, or
@@ -60,7 +78,7 @@ fn mark_group(
     members: &[usize],
     marks: &mut [u8],
     own_key: bool,
-) {
+) -> usize {
     let mut ranked = members.to_vec();
     ranked.sort_by(|&a, &b| pending.score(&held[b]).total_cmp(&pending.score(&held[a])));
     let mut keys_seen: Vec<Key> = Vec::new();
@@ -71,6 +89,7 @@ fn mark_group(
         }
         keys_seen.push(key);
     }
+    ranked[0]
 }
 
 /// Returns the group of a held hypothesis, or `None` where nothing about it is unsettled.
@@ -85,6 +104,84 @@ fn group_of(pending: &Pending, h: &PendingKeyHypothesis, key_open: bool, chord_o
         (false, true) => (2u8, h.previous, h.unit.key, heard_pitches(&segment)).hash(&mut hasher),
     }
     Some(hasher.finish())
+}
+
+/// Returns the group of a hypothesis whose last change of chord the notes have not yet shown: since its segment
+/// began, no note struck is a member of its chord and not of the chord before, or the reverse. It is grouped
+/// with the hypotheses that hear the chord before go on, and with the others that changed from it with notes as
+/// silent on the change, as a segment held longer and one that changes chord are two levels of detail of the
+/// same music until the notes tell them apart (Burstein and Straus 2016, pp. 330–331). A hypothesis whose
+/// segment no other could have changed from is grouped under its own segment.
+fn change_groups(pending: &Pending, moment: &Moment, h: &PendingKeyHypothesis, key_open: bool) -> Vec<u64> {
+    let chord_hypothesis = pending.chord.get(h.reads);
+    let segment = chord_hypothesis.unit;
+    let layers = moment.layers;
+    let own = KeySegment { heard: segment, function: h.unit };
+    let mut groups = vec![segment_group(&own, (h.previous, chord_hypothesis.previous), key_open)];
+    if h.previous != KeyHypothesisId::NONE {
+        let before = layers.segment(h.previous);
+        if is_change_unshown(moment, &before.heard, &segment) {
+            let histories =
+                (layers.key.get(h.previous).previous, layers.chord_hypothesis_of(h.previous).previous);
+            groups.push(segment_group(&before, histories, key_open));
+        }
+    }
+    groups
+}
+
+/// Returns the group of the hypotheses that hear a segment, from where it began, after the given histories in
+/// the key and chord layers; the key layer's is left out where the key is open.
+fn segment_group(
+    segment: &KeySegment,
+    (history, chord_history): (KeyHypothesisId, crate::engine::model::ChordHypothesisId),
+    key_open: bool,
+) -> u64 {
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    3u8.hash(&mut hasher);
+    (segment.heard.start, segment.heard.chord, pitch_class(segment.heard.bass_tpc())).hash(&mut hasher);
+    if key_open {
+        chord_history.hash(&mut hasher);
+    } else {
+        (history, segment.function).hash(&mut hasher);
+    }
+    hasher.finish()
+}
+
+/// Hypotheses joined into groups, each group named by one of its members.
+struct Joined {
+    parents: Vec<usize>,
+}
+
+impl Joined {
+    fn new(count: usize) -> Joined {
+        Joined { parents: (0..count).collect() }
+    }
+
+    fn root(&mut self, mut index: usize) -> usize {
+        while self.parents[index] != index {
+            self.parents[index] = self.parents[self.parents[index]];
+            index = self.parents[index];
+        }
+        index
+    }
+
+    fn join(&mut self, a: usize, b: usize) {
+        let (a, b) = (self.root(a), self.root(b));
+        self.parents[a] = b;
+    }
+}
+
+/// Reports whether no note struck since a segment began, up to the moment's slice, is a member of its chord and
+/// not of the chord before, or the reverse.
+fn is_change_unshown(moment: &Moment, before: &ChordSegment, segment: &ChordSegment) -> bool {
+    let start = segment.start as usize;
+    let slices = &moment.slices[start..=moment.index];
+    let struck = slices
+        .iter()
+        .enumerate()
+        .flat_map(|(i, slice)| slice.notes.iter().filter(move |note| i == 0 || note.attacked));
+    let is_member = |chord: Chord, tpc| chord.member_index_enharmonic(tpc).is_some();
+    struck.into_iter().all(|note| is_member(segment.chord, note.tpc) == is_member(before.chord, note.tpc))
 }
 
 /// Returns what the notes have shown of a segment's chord: where it began, its bass's pitch class and the
@@ -156,14 +253,15 @@ pub fn count(pending: &Pending, held: &[PendingKeyHypothesis], marks: &[u8], bef
         })
         .collect();
     eprintln!(
-        "cloudcount held {} before_stop {} own {} dormant {} unsettled {} keys {} readings {}",
+        "cloudcount held {} before_stop {} own {} dormant {} unsettled {} keys {} readings {} chord_paths {}",
         held.len(),
         before_stop.unwrap_or(held.len()),
         with(OWN_KEY),
         with(DORMANT),
         with(UNSETTLED),
         keys.len(),
-        readings.len()
+        readings.len(),
+        held.iter().map(|h| h.reads.0).collect::<std::collections::HashSet<u32>>().len()
     );
 }
 

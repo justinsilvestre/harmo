@@ -21,6 +21,7 @@ pub mod evidence;
 pub mod exits;
 pub mod near_copies;
 pub mod onward;
+pub mod passengers;
 pub mod pending;
 pub mod proposals;
 pub mod pruning;
@@ -131,6 +132,15 @@ pub struct Config {
     /// With `cloud_keys` or `cloud_chords`, whether the members of a group that open nothing are held at all;
     /// where not, a group is held as its best member alone.
     pub cloud_members_held: bool,
+    /// With `hold_by_evidence`, holds hypotheses whose last change of chord the notes have not yet shown as one
+    /// group with those that hear the chord before go on (see `cloud`).
+    pub cloud_changes: bool,
+    /// With `cloud_keys`, also groups a settled key with the others reading the same chords where it hears its
+    /// chord as diatonic.
+    pub cloud_keys_common: bool,
+    /// With grouping, carries the members of a group that open nothing without extending them, and brings each
+    /// back once the notes tell it from its carrier (see `passengers`).
+    pub cloud_carry: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -199,6 +209,9 @@ impl Default for Config {
             cloud_chords: false,
             cloud_keys_own: true,
             cloud_members_held: true,
+            cloud_changes: false,
+            cloud_keys_common: false,
+            cloud_carry: false,
         }
     }
 }
@@ -248,6 +261,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let (mut pruned, mut candidate_cuts) = (Vec::new(), Vec::new());
     let mut safety_stops = Vec::new();
     let mut cloud_marks: Vec<u8> = Vec::new();
+    let mut cloud_carriers: Vec<usize> = Vec::new();
+    let mut passengers: Vec<passengers::Passenger> = Vec::new();
     let pitch_params = rules.memory.of(&PITCH);
     let bass_params = rules.memory.of(&BASS_HELD);
     for index in 0..slices.len() {
@@ -266,12 +281,12 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         };
         let (kept, dropped, kept_detail) = if config.hold_by_evidence {
             let moment = Moment { slices, index, layers: &layers };
-            let clouds = config.cloud_keys || config.cloud_chords;
+            let clouds = config.cloud_keys || config.cloud_chords || config.cloud_changes;
             let unstopped = Config { safety_stop: 0, ..config.clone() };
             let (mut kept, _) = evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules));
             if clouds {
-                cloud_marks = cloud::marks(&pending, &moment, &kept, config);
-                if !config.cloud_members_held {
+                (cloud_marks, cloud_carriers) = cloud::marks(&pending, &moment, &kept, config);
+                if !config.cloud_members_held && !config.cloud_carry {
                     (kept, cloud_marks) = cloud::without_dormant(kept, std::mem::take(&mut cloud_marks));
                 }
             }
@@ -281,6 +296,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             if stop.is_some() {
                 kept.truncate(config.safety_stop);
                 cloud_marks.truncate(config.safety_stop);
+                cloud_carriers.truncate(config.safety_stop);
             }
             safety_stops.extend(stop);
             if std::env::var_os("HARMO_CLOUD_COUNT").is_some() {
@@ -294,10 +310,49 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let (kept, dropped) = prune(&pending, config, Some(&recent));
             (kept, dropped, prune_detail(&pending, config))
         };
+        let extended: Vec<Option<KeyHypothesisId>> =
+            kept.iter().map(|h| (h.parent != h.previous).then_some(h.parent)).collect();
         (beam, detail) = commit(&mut layers, &pending.chord, kept, kept_detail);
+        let carry = config.cloud_carry && !cloud_marks.is_empty();
+        let dormant: Vec<bool> = (cloud_marks.iter().zip(&cloud_carriers))
+            .map(|(m, &c)| m & cloud::DORMANT != 0 && c < cloud_marks.len())
+            .collect();
         if !cloud_marks.is_empty() {
             layers.cloud.resize(beam.first().map_or(layers.cloud.len(), |b| b.0 as usize), 0);
             layers.cloud.append(&mut cloud_marks);
+        }
+        if carry {
+            let mut extensions: std::collections::HashMap<KeyHypothesisId, KeyHypothesisId> =
+                std::collections::HashMap::new();
+            for (stored, parent) in beam.iter().zip(&extended) {
+                if let Some(parent) = parent {
+                    extensions.entry(*parent).or_insert(*stored);
+                }
+            }
+            let (mut carried, released) = passengers::carry(
+                std::mem::take(&mut passengers),
+                &extensions,
+                (&mut layers, slices, index),
+                rules,
+            );
+            layers.cloud.resize(layers.key.len(), 0);
+            let joining: Vec<passengers::Passenger> = (0..beam.len())
+                .filter(|&i| dormant[i])
+                .map(|i| passengers::Passenger { hypothesis: beam[i], carrier: beam[cloud_carriers[i]] })
+                .collect();
+            let carrier_of: std::collections::HashMap<KeyHypothesisId, KeyHypothesisId> =
+                joining.iter().map(|p| (p.hypothesis, p.carrier)).collect();
+            for passenger in &mut carried {
+                if let Some(&carrier) = carrier_of.get(&passenger.carrier) {
+                    passenger.carrier = carrier;
+                }
+            }
+            carried.extend(joining);
+            passengers = carried;
+            beam = beam.iter().zip(&dormant).filter(|(_, d)| !**d).map(|(b, _)| *b).chain(released).collect();
+            if std::env::var_os("HARMO_CLOUD_COUNT").is_some() {
+                eprintln!("cloudcarry carried {} held {}", passengers.len(), beam.len());
+            }
         }
         if config.merged_margin > 0.0 {
             let Layers { key, chord, merged, .. } = &mut layers;
