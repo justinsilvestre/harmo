@@ -62,6 +62,31 @@ impl SignClasses {
     }
 }
 
+/// The exits grouped by all that the merge at an opening reads of them in the search that holds a listener state:
+/// the keys in play, the chord hypothesis whose bass may be held into the new segment, and what the test of a new
+/// chord's entry reads (`MergedBy`). The exits of one class are merged alike after every opening, so the state
+/// they leave is looked up once for each class rather than once for each exit.
+pub struct MergeClasses {
+    /// For each exit, its class.
+    of: Vec<u32>,
+    count: usize,
+}
+
+impl MergeClasses {
+    fn of(exits: &Exits, entries: Option<&[EntryRead]>) -> MergeClasses {
+        let mut index: FastHashMap<(Option<KeyPlay>, u32, Option<EntryRead>), u32> = FastHashMap::default();
+        let mut class_of = |position: usize, exit: &KeyExit| {
+            let chord_hypothesis = exits.chords[exit.chord_exit].chord_hypothesis.0;
+            let read =
+                (exit.memory.map(|memory| memory.play), chord_hypothesis, entries.map(|e| e[position]));
+            let fresh = index.len() as u32;
+            *index.entry(read).or_insert(fresh)
+        };
+        let of: Vec<u32> = exits.keys.iter().enumerate().map(|(p, exit)| class_of(p, exit)).collect();
+        MergeClasses { of, count: index.len() }
+    }
+}
+
 /// What histories must share to be merged at an opening in the search that holds a listener state: the state
 /// they leave, what the test of a new chord's entry reads of them, and what the tests of keys read of the keys in
 /// play before the opening (`Exits::keys_before_read`).
@@ -135,15 +160,22 @@ impl Exits {
         let mut by_state: FastHashMap<MergedBy, usize> = FastHashMap::default();
         let entries = (listener && config.chord_entry).then(|| self.entries_read(moment));
         let mut states = StatesAfter { exits: self, opening, opened, moment, found: FastHashMap::default() };
+        let classes = listener.then(|| self.merge_classes.get_or_init(|| MergeClasses::of(self, entries)));
+        let mut group_of_class: Vec<usize> = vec![usize::MAX; classes.map_or(0, |c| c.count)];
         for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
             let fresh = groups.len();
-            let group = match listener {
-                true => {
-                    let entry = entries.map(|entries| entries[position]);
-                    let read = self.keys_before_read(position, opening);
-                    *by_state.entry((states.of(position), entry, read)).or_insert(fresh)
+            let group = match classes {
+                Some(classes) => {
+                    let class = classes.of[position] as usize;
+                    if group_of_class[class] == usize::MAX {
+                        let entry = entries.map(|entries| entries[position]);
+                        let read = self.keys_before_read(position, opening);
+                        group_of_class[class] =
+                            *by_state.entry((states.of(position), entry, read)).or_insert(fresh);
+                    }
+                    group_of_class[class]
                 }
-                false => *by_print
+                None => *by_print
                     .entry(self.state_after(position, opening, opened.chord, (moment, &readers)))
                     .or_insert(fresh),
             };
