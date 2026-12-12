@@ -1,0 +1,39 @@
+C002: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 160, time 639.5 (quarter notes from the start)
+judging point: time 647.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V2
+chord to judge: V2 in E (E major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 639.5
+--- expert (main)
+m159      632.00   E: I [EM]
+m159      634.00   E: V2 [BMm7]
+m160      636.00   E: I [EM]
+m160      638.00   E: V2 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m158 631.5: E2 A2 F#3 D#5 B5 [D#6]
+  m159 632: E6
+  m159 632.5: E2 G#2 E3 E5 B5 [E6]
+  m159 633: E2 G#2 E3 E5 B5 [E6]
+  m159 633.5: E2 G#2 E3 E5 B5 [E6]
+  m159 634: D#6
+  m159 634.5: E2 A2 F#3 D#5 B5 [D#6]
+  m159 635: E2 A2 F#3 D#5 B5 [D#6]
+  m159 635.5: E2 A2 F#3 D#5 B5 [D#6]
+  m160 636: E6
+  m160 636.5: E2 G#2 E3 E5 B5 [E6]
+  m160 637: E2 G#2 E3 E5 B5 [E6]
+  m160 637.5: E2 G#2 E3 E5 B5 [E6]
+  m160 638: D#6
+  m160 638.5: E2 A2 F#3 D#5 B5 [D#6]
+  m160 639: E2 A2 F#3 D#5 B5 [D#6]
+  m160 639.5: E2 A2 F#3 D#5 B5 [D#6]   <== the moment
+  m161 640: E6
+  m161 640.5: E2 G#2 B2 E3 E5 G#5 B5 [E6]
+  m161 641: E2 G#2 B2 E3 E5 G#5 B5 [E6]
+  m161 641.5: E2 G#2 B2 E3 E5 G#5 B5 [E6]
+  m161 642: E6
+  m161 642.5: E2 G#2 B2 E3 E5 G#5 B5 [E6]
+  m161 643: E2 G#2 B2 E3 E5 G#5 B5 [E6]
+  m161 643.5: E2 G#2 B2 E3 E5 G#5 B5 [E6]
+  m162 644: E6
+  m162 645: E2 G#2 B2 E3 E5 G#5 B5 [E6]   (last onset heard by the judging point)

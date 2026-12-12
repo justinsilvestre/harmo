@@ -1,0 +1,14 @@
+C019: quartets-beethoven-ludwig-van-op130-2, measure 54, time 289 (quarter notes from the start)
+judging point: time 297 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: viio/V in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 289
+--- expert (main)
+m54       286.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m53 283: F2 F3 F4
+  m54 286: G2 G3 G4
+  m54 289: A2 A3 A4   <== the moment
+  m55 292: Bb2 Bb3 Bb4
+  m55 295: C3 C4 C5   (last onset heard by the judging point)

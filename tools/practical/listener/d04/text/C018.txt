@@ -1,0 +1,27 @@
+C018: quartets-beethoven-ludwig-van-op130-2, measure 32, time 159 (quarter notes from the start)
+judging point: time 167 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V7
+chord to judge: viio6 in d (D minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 159
+--- expert (main)
+m31       151.00   d: i64 [Dm]
+m32       157.00   d: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m31 151: A3 D4 A4 F5
+  m31 152: A3 D4 A4 E5
+  m31 153: A3 D4 A4 F5
+  m32 154: A3 D4 A4
+  m32 155: D5
+  m32 156: F5
+  m32 157: A3 C#4 G4 A4
+  m32 158: C#5
+  m32 159: E5   <== the moment
+  m33 160: F4
+  m33 161: A4
+  m33 162: D5
+  m33 163: D2 D3 D4 D5
+  m33 164: D2 D3 D4 C#5
+  m33 165: D2 D3 D4 D5
+  m34 166: G4
+  m34 167: Bb4   (last onset heard by the judging point)
