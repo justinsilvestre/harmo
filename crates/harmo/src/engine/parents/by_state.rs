@@ -20,21 +20,11 @@ use crate::engine::search::segment_extension::held_bass_after;
 use crate::memory::key::KeyMemory;
 use crate::rules::key::opening::holds_notes;
 use crate::rules::key::sign::{is_borne_out, returns_to_key_before, sign_of};
-use crate::theory::diatonic::is_diatonic;
 use std::collections::HashMap;
-
-/// Reports whether a reading goes back to the key before a key in play, in the search that holds a listener
-/// state: the history holds the key in play, unconfirmed, and the chord is one the key before has and the key
-/// in play lacks, which ends the key in play's span (Kostka, Payne and Almén 2023, pp. 256, 304).
-fn listener_returns(memory: &KeyMemory, next: &crate::engine::model::Reading) -> bool {
-    let (play, held) = (memory.play, memory.held.key);
-    let is_back = play.in_play == Some(held) && next.function.key == play.established;
-    is_back && is_diatonic(next.chord, play.established) && !is_diatonic(next.chord, held)
-}
 
 /// The exits grouped by all that `Exits::has_sign` reads of them, so that each test is made once for a group
 /// rather than once for each exit: first by the key held and the last reading, all that `sign_of` reads, then
-/// within those by what tells whether a chord goes back to the key before, and by the keys in play.
+/// within those by the keys in play and what tells whether a chord goes back to the key before.
 pub struct SignClasses {
     /// For each key held and last reading, the positions in `Exits::keys` of the exits in each finer group,
     /// in order.
@@ -50,7 +40,7 @@ impl SignClasses {
             let read_by_sign = (exit.memory.map(|memory| memory.held.key), exit.segment.map(|s| s.reading()));
             let read_before = exit.memory.map(|memory| {
                 let held = memory.held;
-                (held.before, is_borne_out(&held), memory.play.established, memory.play.in_play)
+                (memory.play, held.before, is_borne_out(&held))
             });
             let (group, members) = *inner.entry((read_by_sign, read_before)).or_insert_with(|| {
                 let group = *outer.entry(read_by_sign).or_insert_with(|| {
@@ -139,8 +129,7 @@ impl Exits {
 
     /// Reports whether a sign in the notes brings the opening's key into play after the history of one exit.
     /// In the search that holds a listener state, before any key is held the keys whose scale holds the notes
-    /// are in play (`rules::key::opening`), and the key before a key in play comes back where the music goes on
-    /// in it (`listener_returns`).
+    /// are in play (`rules::key::opening`), and a key in play needs no sign (`memory::key::play`).
     pub(crate) fn has_sign(
         &self,
         position: usize,
@@ -163,10 +152,13 @@ impl Exits {
         if listener && exit.memory.is_none() {
             return Some(holds_notes(opening.reading.function.key, moment.slice()));
         }
-        if listener && exit.memory.as_ref().is_some_and(|memory| listener_returns(memory, &opening.reading)) {
+        if listener
+            && exit.memory.as_ref().is_some_and(|memory| memory.play.holds(opening.reading.function.key))
+        {
             return Some(true);
         }
-        if exit.memory.as_ref().is_some_and(|memory| returns_to_key_before(&memory.held, &opening.reading)) {
+        let returns = |memory: &KeyMemory| returns_to_key_before(&memory.held, &opening.reading);
+        if !listener && exit.memory.as_ref().is_some_and(returns) {
             return Some(false);
         }
         None

@@ -21,6 +21,8 @@ pub struct RuledOut {
     pub by_sign: usize,
     /// Whether the scale test was set aside because it would have ruled out every hypothesis.
     pub undone: bool,
+    /// By naming the chord in a key out of play (`keys`).
+    pub by_key: usize,
 }
 
 /// Drops the opening readings that the slice's notes or a sign of another key rule out, given the keys that signs

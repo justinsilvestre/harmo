@@ -1,32 +1,24 @@
-//! The keys a listener holds in play, told apart from how one interpretation names its chords: the key
-//! established, and another key in play as a local tonic while no cadence has confirmed it.
+//! The keys a listener holds in play, told apart from how one interpretation names its chords: the key held, and
+//! another key in play as a local tonic while no cadence has confirmed it (docs/design/listener-state.md, "Another
+//! key in play").
 //!
-//! A history that hears a span as a modulation to X and one that hears it as a tonicization of X within K
-//! name its chords differently, but both hold "a local tonic X, heard within K" (Kostka, Payne and Almén 2023,
-//! p. 298: whether such a span modulates or tonicizes is left to the listener). So the keys in play are
-//! derived from the chords each history hears, the same way for both:
-//! - **a key comes into play** where a chord is applied to it, whose accidentals "create a leading tone to the
-//!   root of the chord being tonicized" (p. 256), or where a chord outside the key established is heard in
-//!   another key; a chord of the key established points nowhere else (Temperley 2007, p. 83);
-//! - **a cadence in the key in play confirms it**, and the key before is dropped: a modulation's new tonic
-//!   is "confirmed as such by cadential function" (Caplin 2024, p. 588);
-//! - **its span ends** where a chord of the key established that the key in play lacks sounds, or a cadence
-//!   in the key established (Kostka, Payne and Almén 2023, pp. 256, 304); another key coming into play
-//!   replaces it.
+//! A history that hears a span as a modulation to X and one that hears it as a tonicization of X within K name its
+//! chords differently, but both hold "a local tonic X, heard within K" (Kostka, Payne and Almén 2023, p. 298:
+//! whether such a span modulates or tonicizes is left to the listener). So the keys in play are derived from the
+//! chords and notes alone, by the events of `rules::key::in_play`: a sign brings X in, a cadence in X confirms it
+//! and drops K, and X's span ends where the music goes on in K. A sign of a third key replaces X. Nothing else
+//! ends a key in play: no source gives a time after which it lapses (decision 3).
 //!
-//! Before any key is established, the key a history holds is its opening reading, one of the keys whose
-//! scale holds the notes so far (Temperley 2001, p. 169), until a sign of it settles it: its tonic after its
-//! dominant (Kostka, Payne and Almén 2023, p. 298; Caplin 2024, p. 588).
+//! Before any key is established, the key a history holds is its opening reading, one of the keys whose scale holds
+//! the notes so far (Temperley 2001, pp. 169, 181), until a sign of it settles it: its tonic after its dominant.
 
-use super::OpenItems;
-use crate::engine::model::{Category, KeySegment};
+use crate::engine::model::KeySegment;
+use crate::rules::key::in_play::{
+    Heard, Lead, cadence, goes_on_in, is_tonic_triad, lead_of, new_key, settle_mode,
+};
+use crate::rules::key::opening::holds_notes_so_far;
 use crate::score::slicing::Slice;
-use crate::theory::chord::{Chord, Quality};
-use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
-
-/// The weakest metric level at which a cadence's tonic arrival confirms a key, as `rules::key::sign` takes it.
-const STRONG_BEAT: u8 = 3;
 
 /// The keys in play for a listener at a moment.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -37,75 +29,51 @@ pub struct KeyPlay {
     pub in_play: Option<Key>,
     /// Whether the key established is still an opening reading that no sign has settled.
     pub opening: bool,
+    /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
+    /// listeners apart who hear the same chord.
+    pub lead: Option<Lead>,
 }
 
 impl KeyPlay {
     /// The keys in play before the first chord of a history whose opening reading is `key`.
     pub fn opening(key: Key) -> KeyPlay {
-        KeyPlay { established: key, in_play: None, opening: true }
+        KeyPlay { established: key, in_play: None, opening: true, lead: None }
     }
 
-    /// Returns the keys in play once `segment` is heard, given the items left open as it began.
-    pub fn after(self, open: &OpenItems, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
-        let mut play = self;
-        if play.opening && settles(open, segment, play.established) {
-            play.opening = false;
-        }
-        match cadence_in(open, segment, slices) {
-            Some(key) if Some(key) == play.in_play => {
-                play = KeyPlay { established: key, in_play: None, opening: false };
+    /// Returns the keys in play once `segment` is heard.
+    pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
+        let (chord, bass, members) =
+            (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
+        let heard = Heard { chord, members, bass, slices, index: segment.heard.start as usize };
+        let mut play = KeyPlay { lead: lead_of(chord, bass, members), ..self };
+        play.opening &= !settles(self.lead, &heard, self.established);
+        let (held, local) = (self.established, self.in_play);
+        let entered = new_key(held, local, self.lead, &heard);
+        let kept = local.filter(|&local| !goes_on_in(held, local, self.lead, &heard));
+        play.in_play = entered.or(kept).map(|local| settle_mode(local, &heard));
+        match cadence(self.lead, &heard) {
+            Some(key) if play.in_play.is_some_and(|local| local.tonic == key.tonic) => {
+                KeyPlay { established: key, in_play: None, opening: false, ..play }
             }
-            Some(key) if key == play.established => play.in_play = None,
-            _ => {}
+            Some(key) if key.tonic == held.tonic => KeyPlay { in_play: None, opening: false, ..play },
+            _ => play,
         }
-        play.pointed_by(segment)
     }
 
-    /// Returns the keys in play once a chord points to another key, or leaves the key in play.
-    fn pointed_by(self, segment: &KeySegment) -> KeyPlay {
-        let (chord, function) = (segment.heard.chord, segment.function);
-        let of_established = function.tonicized.is_none() && is_diatonic(chord, self.established);
-        if of_established {
-            let ends = self.in_play.is_some_and(|local| !is_diatonic(chord, local));
-            return KeyPlay { in_play: self.in_play.filter(|_| !ends), ..self };
-        }
-        let pointed = function.tonicized.unwrap_or(function.key);
-        if pointed == self.established {
-            return self;
-        }
-        KeyPlay { in_play: Some(pointed), ..self }
+    /// Reports whether the key's tonic is the tonic of a key in play.
+    pub fn holds(&self, key: Key) -> bool {
+        self.established.tonic == key.tonic || self.in_play.is_some_and(|local| local.tonic == key.tonic)
     }
 }
 
-/// Reports whether the segment settles the opening reading on `key`: its tonic after a dominant of it.
-fn settles(open: &OpenItems, segment: &KeySegment, key: Key) -> bool {
-    is_tonic_of(segment, key) && open.goal.is_some_and(|goal| goal.key == key)
-}
-
-/// Reports whether the segment is heard as the key's own tonic chord, neither applied nor borrowed.
-fn is_tonic_of(segment: &KeySegment, key: Key) -> bool {
-    let function = segment.function;
-    let is_own = function.tonicized.is_none() && function.category == Category::Diatonic;
-    is_own && segment.heard.chord.root == key.tonic
-}
-
-/// Returns the key of the authentic cadence that the segment completes, however its chords are named: a
-/// root-position dominant of the key, then its tonic in root position on a strong beat.
-fn cadence_in(open: &OpenItems, segment: &KeySegment, slices: &[Slice]) -> Option<Key> {
-    let goal = open.goal.filter(|goal| goal.in_root_position && goal.is_reached_by(segment.heard.chord))?;
-    let in_root_position = segment.heard.bass_tpc() == segment.heard.chord.root;
-    let level = slices.get(segment.heard.start as usize).map_or(0, |slice| slice.metric_level);
-    let own = is_tonic_of(segment, goal.key) || segment.function.key != goal.key;
-    let is_tonic = own && is_tonic_triad(segment.heard.chord, goal.key);
-    (is_tonic && segment.function.tonicized.is_none() && in_root_position && level >= STRONG_BEAT)
-        .then_some(goal.key)
-}
-
-/// Reports whether the chord is the key's tonic triad, major or minor as its mode is.
-fn is_tonic_triad(chord: Chord, key: Key) -> bool {
-    let quality = match key.mode {
-        Mode::Major => Quality::Major,
-        Mode::Minor => Quality::Minor,
-    };
-    chord.root == key.tonic && chord.quality == quality
+/// Reports whether the chord settles the opening reading on `key`: its tonic triad after a dominant of it, where
+/// the dominant is not a major triad whose own key's scale holds every note so far. A C major arpeggio "clearly
+/// implies C major, yet all of these pitches are also present in G major and F major" (Temperley 2001, p. 182),
+/// and a tonic followed by its subdominant is no sign of the subdominant's key, so G then C settles neither G nor C
+/// while both scales hold the notes.
+fn settles(lead: Option<Lead>, heard: &Heard, key: Key) -> bool {
+    let Some(lead) = lead.filter(|lead| lead.goal == key.tonic) else { return false };
+    let dominant_key = Key::new(lead.root, Mode::Major);
+    let is_ambiguous = lead.triad && holds_notes_so_far(dominant_key, heard.slices, heard.index);
+    is_tonic_triad(heard, key) && !is_ambiguous
 }

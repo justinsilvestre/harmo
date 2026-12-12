@@ -6,6 +6,7 @@
 
 pub mod census;
 pub mod chord;
+pub mod keys;
 pub mod merge;
 pub mod opening;
 pub mod reading;
@@ -13,23 +14,50 @@ pub mod state;
 
 use crate::engine::merged::Merged;
 use crate::engine::moment::Moment;
+use crate::engine::search::audit::listener::ListenerRecord;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::theory::key::Key;
 use state::Memories;
 
+/// The rule weights and parameters that the search holding a listener state sets, unless they are given otherwise,
+/// where docs/design/listener-state.md finds a rule without a source or against its own:
+/// - `key.absent_tonic` is off: no page says an area whose tonic chord never sounds is a tonicization, and a modulating
+///   transition "ending on dominant harmony" of the new key (Caplin 2024, p. 588) suggests otherwise;
+/// - the natural minor profile of `key.context_profile` is off (see its `natural_minor` parameter);
+/// - `function.minor_scale` is on, adding the readings in minor that the vocabulary leaves out.
+pub const RULE_OVERRIDES: &[(&str, f32)] =
+    &[("key.absent_tonic", 0.0), ("key.context_profile.natural_minor", 0.0), ("function.minor_scale", 1.0)];
+
 /// Holds one of the hypotheses not ruled out for each listener state they leave, best-scoring first, each with
-/// the pasts merged into it, given the keys that signs have settled the opening reading on so far.
+/// the pasts merged into it, given the keys that signs have settled the opening reading on so far. Writes what it
+/// did to `record`, where given.
 pub fn hold(
     pending: &Pending,
     moment: &Moment,
-    kept: Vec<PendingKeyHypothesis>,
-    settled: &mut Vec<Key>,
+    (kept, settled): (Vec<PendingKeyHypothesis>, &mut Vec<Key>),
+    record: Option<&mut ListenerRecord>,
 ) -> (Vec<PendingKeyHypothesis>, Vec<Vec<Merged>>) {
     let mut memories = Memories::new(moment.layers, moment.slices);
     let proposed = kept.len();
     let stated: Vec<_> = kept.into_iter().map(|h| (h, memories.state(pending, &h))).collect();
-    let (stated, ruled) = opening::rule_out(stated, moment.slice(), settled);
+    let (stated, mut ruled) = opening::rule_out(stated, moment.slice(), settled);
+    let stated = match stated.is_empty() {
+        true => stated,
+        false => {
+            let (kept, by_key) = keys::rule_out(pending, stated, (moment.slices, moment.index));
+            ruled.by_key = by_key;
+            kept
+        }
+    };
+    let mut record = record;
+    if let Some(record) = record.as_mut() {
+        record.record_stated(pending, &stated, (proposed, ruled));
+    }
     let held = merge::by_state(pending, stated);
+    if let Some(record) = record {
+        let held: Vec<_> = held.iter().map(|h| (h.hypothesis.parent, h.state, h.score)).collect();
+        record.record_held(&held);
+    }
     census::report(pending, moment, &held, (proposed, ruled));
     held.into_iter().map(|h| (h.hypothesis, h.pasts)).unzip()
 }

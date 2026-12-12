@@ -106,7 +106,13 @@ impl Search<'_> {
     }
 
     fn view<'a>(&'a self, exits: &'a Exits, moment: &'a Moment<'a>) -> View<'a> {
-        View { exits, moment, rules: self.rules, needs_sign: self.config.key_entry_sign }
+        View {
+            exits,
+            moment,
+            rules: self.rules,
+            needs_sign: self.config.key_entry_sign,
+            listener: self.config.listener_state,
+        }
     }
 
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.

@@ -144,16 +144,16 @@ fn is_dominant_of(chord: Chord, key: Key) -> bool {
 
 /// Reports whether every member of the chord outside the key held's scale sounds from the slice up to the
 /// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord.
-fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: usize) -> bool {
-    let end = slices[index].start + LOOK_AHEAD;
+pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: usize) -> bool {
+    let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
     let heard = slices[index..].iter().take_while(|slice| slice.start < end).flat_map(|slice| &slice.notes);
     let heard: Vec<Tpc> = heard.map(|note| note.tpc).collect();
     chord.members().filter(|&member| !held.is_scale_tone(member)).all(|member| heard.contains(&member))
 }
 
 /// Reports whether, within the look-ahead, the key's leading tone sounds over its fifth degree in the bass.
-fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
-    let end = slices[index].start + LOOK_AHEAD;
+pub fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
+    let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
     let over_dominant = |slice: &&Slice| slice.bass().is_some_and(|note| note.tpc == key.tonic + 1);
     let leading_tone = |slice: &Slice| slice.notes.iter().any(|note| note.tpc == key.tonic + 5);
     slices[index..].iter().take_while(|slice| slice.start < end).filter(over_dominant).any(leading_tone)
@@ -161,8 +161,8 @@ fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
 
 /// Reports whether a note in the new key's scale and outside the old key's sounds from the slice up to the
 /// look-ahead.
-fn has_accidental_ahead(old: Key, new: Key, slices: &[Slice], index: usize) -> bool {
-    let end = slices[index].start + LOOK_AHEAD;
+pub fn has_accidental_ahead(old: Key, new: Key, slices: &[Slice], index: usize) -> bool {
+    let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
     slices[index..]
         .iter()
         .take_while(|slice| slice.start < end)

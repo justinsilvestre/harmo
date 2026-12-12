@@ -7,6 +7,9 @@
 //! every hypothesis held after the slice before by what it hears: its last segment, and the state it leaves for
 //! each reading proposed at the slice. Two held hypotheses with one fingerprint are one hearing held twice.
 
+pub mod listener;
+pub mod properties;
+
 use crate::engine::merged::Merged;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
@@ -62,6 +65,18 @@ pub enum Outcome {
     Dormant,
     /// The safety stop left the hypothesis proposed out.
     SafetyStopped,
+    /// Before any key is settled, a note outside the scale of the hypothesis's opening key rules it out
+    /// (`Config::listener_state`).
+    OutsideOpeningScale,
+    /// A sign settled the opening reading on another key, so the hypothesis's opening key leaves play
+    /// (`Config::listener_state`).
+    OpeningSharpened,
+    /// The hypothesis proposed leaves the state of another that is held, and is kept as one of its pasts
+    /// (`Config::listener_state`).
+    MergedState,
+    /// The counts of what became of the hypotheses proposed do not add up to how many were proposed: some left
+    /// by no test the record knows.
+    Unaccounted,
     /// The record counts the parents of a new reading otherwise than the search chose them: the record is wrong.
     RecordDisagrees,
 }
@@ -70,7 +85,10 @@ impl Outcome {
     /// Reports whether the outcome drops a hearing other than by a named test or a merge into the same state.
     pub fn breaks_design(self) -> bool {
         use Outcome::*;
-        matches!(self, GroupBarred | MergedApart | BesideBeam | Dormant | SafetyStopped | RecordDisagrees)
+        matches!(
+            self,
+            GroupBarred | MergedApart | BesideBeam | Dormant | SafetyStopped | RecordDisagrees | Unaccounted
+        )
     }
 }
 
@@ -86,6 +104,8 @@ pub struct SliceAudit {
     pub hearings: Vec<u64>,
     /// The first few hypotheses held after the slice before that hear what an earlier one hears, described.
     pub described_twice: Vec<String>,
+    /// What the listener-state search did with the hypotheses that came through the tests of evidence.
+    pub listener: Option<listener::ListenerRecord>,
 }
 
 impl SliceAudit {
@@ -118,6 +138,8 @@ pub struct View<'a> {
     pub rules: &'a RuleSet,
     /// Whether a reading in another key needs a sign in the notes (`Config::key_entry_sign`).
     pub needs_sign: bool,
+    /// Whether the search holds a listener state (`Config::listener_state`), which changes what counts as a sign.
+    pub listener: bool,
 }
 
 impl View<'_> {
@@ -162,7 +184,7 @@ impl View<'_> {
         if !self.rules.key.admits(exit.held, &opening.reading) {
             return Some(Outcome::NotAdmitted);
         }
-        if self.needs_sign && !self.exits.has_sign(p, opening, (self.moment, false)) {
+        if self.needs_sign && !self.exits.has_sign(p, opening, (self.moment, self.listener)) {
             return Some(Outcome::NoSign);
         }
         if restates(exit.segment.as_ref(), opening) {
@@ -199,19 +221,21 @@ impl View<'_> {
     }
 
     /// Returns what the search's own tests read later of the state an exit leaves once the reading opens after it
-    /// and is remembered: whether the key held has had a diatonic chord (admission hooks), the key before it while
-    /// the key held is not borne out (the sign of a new key), and whether the key is unsettled (unsettled groups).
+    /// and is remembered: the key before it while the key held is not borne out (the sign of a new key), and
+    /// whether the key is unsettled (unsettled groups, which the listener-state search does not form). The
+    /// admission hooks read only the key held, which the reading's own key fixes.
     fn tested_state(&self, p: usize, opening: &Opening) -> impl PartialEq + std::fmt::Debug {
         let exit = &self.exits.keys[p];
         let next = &opening.reading;
         let marks = self.moment.layers.cloud.get(exit.hypothesis.0 as usize).copied().unwrap_or(0);
-        let unsettled = exit.segment.map(|s| opens_unsettled(marks & UNSETTLED != 0, &s.reading(), next));
+        let unsettled = exit
+            .segment
+            .filter(|_| !self.listener)
+            .map(|s| opens_unsettled(marks & UNSETTLED != 0, &s.reading(), next));
         let held = exit.memory.map(|m| m.entering(next.function.key, self.moment.index as u32).held);
         let read = held.map(|mut held| {
             held.own_chord_heard |= held.before.is_some_and(|before| !is_diatonic(next.chord, before));
-            held.diatonic_heard |= is_diatonic(next.chord, held.key);
-            let before = held.before.filter(|_| !is_borne_out(&held));
-            (held.diatonic_heard, before)
+            held.before.filter(|_| !is_borne_out(&held))
         });
         (read, unsettled)
     }
@@ -301,6 +325,23 @@ pub fn record_held(
     audit.add(Outcome::NoChordEntry, ruled.no_chord_entry, String::new);
     let beside = pending.detail.hypotheses.len();
     audit.add(Outcome::BesideBeam, beside, || format!("{beside} hypotheses held beside the beam"));
+    let listener = audit.listener.as_ref().map(|r| (r.ruled, r.merged(), r.proposed));
+    if let Some((opening, merged, _)) = listener {
+        audit.add(Outcome::OutsideOpeningScale, opening.by_scale, String::new);
+        audit.add(Outcome::OpeningSharpened, opening.by_sign, String::new);
+        audit.add(Outcome::MergedState, merged, String::new);
+    }
+    let through = ruled.contradicted + ruled.no_chord_entry + listener.map_or(tested, |l| l.2);
+    let proposed = pending.key.hypotheses.len();
+    audit.add(Outcome::Unaccounted, proposed.abs_diff(through), || {
+        format!("{proposed} proposed, {through} accounted for by the tests of evidence")
+    });
+    if let Some((opening, merged, from_evidence)) = listener {
+        let accounted = opening.by_scale + opening.by_sign + merged + tested;
+        audit.add(Outcome::Unaccounted, from_evidence.abs_diff(accounted), || {
+            format!("{from_evidence} came to the listener state, {accounted} accounted for")
+        });
+    }
     let dormant = tested - grouped;
     audit.add(Outcome::Dormant, dormant, || format!("{dormant} members of unsettled groups left out"));
     let stopped = before_stop - kept;

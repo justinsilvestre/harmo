@@ -209,7 +209,7 @@ impl KeyMemory {
             None => {}
         }
         let cadence = heard.or(self.cadence);
-        let play = self.play.after(&self.open, segment, slices);
+        let play = self.play.after(segment, slices);
         KeyMemory { held, open: OpenItems::left_by(segment, self.open.goal), cadence, play }
     }
 

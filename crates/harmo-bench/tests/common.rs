@@ -78,3 +78,11 @@ pub fn default_setup() -> (RuleSet, OfferConfig) {
 pub fn evidence_setup() -> (RuleSet, OfferConfig) {
     (evidence_rules(&[]), OfferConfig { engine: evidence_config(), ..OfferConfig::default() })
 }
+
+/// The default rules, and the settings of the search that holds a listener state as `--listener-state 1` sets
+/// them.
+pub fn listener_setup() -> (RuleSet, OfferConfig) {
+    let mut config = OfferConfig::default();
+    harmo::offers::settings::set_setting(&mut config, "listener_state", 1.0);
+    (RuleSet::new(harmo::rules::default_rules(), &Weights::new()).unwrap(), config)
+}
