@@ -25,6 +25,7 @@ fn main() {
         Some("probe-fit") => probe::fit::run(&args),
         Some("probe-cadences") => probe::cadences::run(&args),
         Some("probe-lost") => probe::lost::run(&args),
+        Some("probe-drops") => probe::drops::run(&args),
         Some("probe-both-chords") => probe::both::chords::run(&args),
         Some("probe-both-keys") => probe::both::keys::run(&args),
         Some("probe-added-keys") => probe::added_keys::run(&args),

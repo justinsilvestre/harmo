@@ -1,0 +1,32 @@
+C025: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 143, time 570 (quarter notes from the start)
+judging point: time 578 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V64
+chord to judge: V64/III in c# (C-sharp minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 570
+--- expert (main)
+m141      562.00   E: V43 [BMm7]
+m141      563.00   E: I6 [EM]
+m142      564.00   E: ii6 [F#m]
+m142      566.00   E: I64 [EM]
+m142      567.00   E: V [BM]
+m143      568.00   E: I6 [EM]
+m143      570.00   E: V64 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m141 562: F#3 B3 A4 D#5
+  m141 563: G#3 B3 B4 E5
+  m142 564: A3 C#4 F#4 A4 C#5 G#5
+  m142 565.5: F#5 [A3 C#4 F#4 A4 C#5]
+  m142 566: B3 G#4 B4 E5
+  m142 567: B3 F#4 B4 D#5
+  m143 568: B4
+  m143 569: G#3 B3 B4 E5
+  m143 570: F#3 D#4 B4 F#5   <== the moment
+  m143 571: E3 E4 B4 G#5
+  m144 572: A3 G#4 C#5 B5
+  m144 573.5: F#4 A5 [A3 C#5]
+  m144 574: B3 E4 B4 G#5
+  m144 575: B3 D#4 B4 F#5
+  m145 576: B4 B5
+  m145 577: G#3 B3 E4 B4 E5 B5
+  m145 578: F#3 A3 D#4 B4 D#5 F#5 B5   (last onset heard by the judging point)

@@ -1,0 +1,27 @@
+C008: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 29, time 112 (quarter notes from the start)
+judging point: time 120 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: V6
+chord to judge: viio in F# (F-sharp major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 112
+--- expert (main)
+m27       104.00   B: V6 [F#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 104: A#4
+  m27 106: B4
+  m27 107: B#4
+  m28 108: C#5
+  m28 109: C##5
+  m28 110: D#5
+  m28 111: E5
+  m29 112: E#5   <== the moment
+  m29 113: F#5
+  m29 114: A#3 C#4 F#4 [F#5]
+  m29 115: E5 [A#3 C#4 F#4]
+  m30 116: B3 [F#4 E5]
+  m30 117: D#5 [B3 F#4]
+  m30 118: F#4
+  m30 118.5: E4
+  m30 119: D#4
+  m30 119.5: C#4
+  m31 120: B3   (last onset heard by the judging point)

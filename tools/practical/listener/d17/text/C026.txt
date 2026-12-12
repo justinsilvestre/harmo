@@ -1,0 +1,36 @@
+C026: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 26, time 101 (quarter notes from the start)
+judging point: time 109 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V
+chord to judge: V7/VII in d (D minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 101
+--- expert (main)
+m25        96.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 93: G3 D4 G4 B4 [G2]
+  m24 93.5: C4 A4 C5 [G2 G3]
+  m24 94: G3 B3 B4 D5 [G2]
+  m24 94.5: A3 C5 [G2]
+  m24 95: G3 B3 B4 D5 [G2]
+  m24 95.5: A3 C4 A4 C5 [G2]
+  m25 96: G2 B3 D4 G4 B4
+  m25 96.5: C4 A4 [G2]
+  m25 97: B3 D4 G4 B4 [G2]
+  m25 97.5: A3 C4 A4 C5 [G2]
+  m25 98: G3 B3 B4 D5 [G2]
+  m25 98.5: A3 C5 [G2]
+  m25 99: G3 B3 B4 D5 [G2]
+  m25 99.5: A3 C4 A4 C5 [G2]
+  m26 100: G2 B3 D4 G4 B4
+  m26 100.5: C4 A4 [G2 D4 G4]
+  m26 101: D4 G4 [G2 D4 G4]   <== the moment
+  m26 101.5: F4 [G2 D4 G4]
+  m26 101.75: E4 [G2 D4 G4]
+  m26 102: G3 B3 D4 [G2 G4]
+  m26 103: D3 G3 F4 [G2 D4]
+  m26 103.5: C4 E4 [G2 D3 G3]
+  m27 104: G2 D3 G3 B3 D4
+  m27 106: D3 G3 D4 [G2 B3]
+  m27 107: D4 [G2 D3 B3 D4]
+  m28 108: G2 B3 E4
+  m28 109: E4 [G2 B3]   (last onset heard by the judging point)

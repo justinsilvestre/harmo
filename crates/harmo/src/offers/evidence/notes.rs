@@ -44,6 +44,9 @@ type Window = (PcWeights, Vec<Tpc>);
 pub struct MomentNotes {
     windows: [Window; 2],
     lowest: Vec<u8>,
+    /// Where nothing sounds from the beat's onset to the moment, the lowest note and the notes of the last slice
+    /// before that sounded: what is heard through the rest.
+    before_silence: Option<(u8, Window)>,
     /// Whether a chord that another fits as well is left unsettled rather than stated (`states`), as in the search
     /// that holds a listener state.
     leaves_ties_unsettled: bool,
@@ -56,9 +59,15 @@ impl MomentNotes {
         let end = (now + 1..=heard.last())
             .find(|&i| slices[i].metric_level >= BEAT_LEVEL)
             .unwrap_or(heard.last() + 1);
-        let lowest = (onset..=now).filter_map(|i| slices[i].bass()).map(|n| pitch_class(n.tpc)).collect();
+        let lowest: Vec<u8> =
+            (onset..=now).filter_map(|i| slices[i].bass()).map(|n| pitch_class(n.tpc)).collect();
+        let last_sounding =
+            (0..onset).rev().find(|&i| slices[i].bass().is_some()).filter(|_| lowest.is_empty());
+        let before_silence = last_sounding
+            .and_then(|i| slices[i].bass().map(|n| (pitch_class(n.tpc), span_notes(slices, i, i))));
         let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
-        MomentNotes { windows, lowest, leaves_ties_unsettled: heard.merged().at_every_slice }
+        let leaves_ties_unsettled = heard.merged().at_every_slice;
+        MomentNotes { windows, lowest, before_silence, leaves_ties_unsettled }
     }
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
@@ -126,15 +135,18 @@ impl MomentNotes {
     /// listener holds there (docs/design/listener-state.md, "Which chord sounds"): its bass is the bass heard at
     /// the moment, the lowest note sounding or the bass remembered below the notes sounding (`memory.bass`), and the
     /// members that identify its chord sound in the moment's slice or beat, which it fits nearly as well as any
-    /// chord. A past that named the chord as it stood before its bass, third or seventh sounded, or with a member
+    /// chord. Where the moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded
+    /// before it, with its lowest note as the bass, are what is heard there. A past that named the chord as it stood before its bass, third or seventh sounded, or with a member
     /// that arrives only after the beat, names a reading that the notes have since sharpened past, and so has left
     /// play (principle 4).
     pub fn bear_out_past(&self, heard: &Heard, label: &Label) -> bool {
         let class = pitch_class(label.bass());
         let remembered =
             heard.bass_memory(heard.now()).and_then(|m| m.remembered).map(|b| pitch_class(b.tpc));
-        let is_bass_heard = self.lowest.last() == Some(&class) || remembered == Some(class);
-        is_bass_heard && self.windows.iter().any(|window| identifies(label.chord(), window))
+        let lowest = self.lowest.last().copied().or(self.before_silence.as_ref().map(|(lowest, _)| *lowest));
+        let is_bass_heard = lowest == Some(class) || remembered == Some(class);
+        let mut windows = self.windows.iter().chain(self.before_silence.as_ref().map(|(_, window)| window));
+        is_bass_heard && windows.any(|window| identifies(label.chord(), window))
     }
 
     /// Reports whether the notes of the moment itself support the reading's chord: its bass is the lowest note

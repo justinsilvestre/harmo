@@ -1,0 +1,84 @@
+C014: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 230, time 471.5 (quarter notes from the start)
+judging point: time 479.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V2 | A: V2
+chord to judge: V2/V in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 471.5
+--- expert (main)
+m228      465.50   A: V7 [EMm7]
+m228      466.50   A: I [AM]
+m229      468.50   A: V2 [EMm7]
+m229      469.50   A: I6 [AM]
+m230      471.50   A: V2 [EMm7]
+--- expert (B)
+m228      465.50   A: V7 [EMm7]
+m228      466.50   A: I [AM]
+m229      468.50   A: V2 [EMm7]
+m229      469.50   A: I6 [AM]
+m230      471.50   A: V2 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m227 463.5: C#4 E4
+  m227 463.75: E5 [C#4 E4]
+  m227 464: D4 F#4
+  m227 464.25: E5 [D4 F#4]
+  m227 464.5: E4 G#4
+  m227 464.75: E5 [E4 G#4]
+  m227 465: F#4 A4
+  m227 465.25: E5 [F#4 A4]
+  m228 465.5: G#4 B4 E5
+  m228 465.75: D5 [G#4 B4]
+  m228 466: F#5 [G#4 B4]
+  m228 466.25: D5 [G#4 B4]
+  m228 466.5: A4 C#5
+  m228 466.75: D5 [A4]
+  m228 467: C#5
+  m228 467.25: B4
+  m228 467.5: C#5
+  m228 467.75: D5
+  m228 468: E5
+  m228 468.25: C#5
+  m229 468.5: D4 E4 B4
+  m229 468.75: A#4 [D4 E4]
+  m229 469: C#5 [D4 E4]
+  m229 469.25: B4 [D4 E4]
+  m229 469.5: C#4 E4 A4
+  m229 469.75: E5 [C#4 E4]
+  m229 470: D#5
+  m229 470.25: E5
+  m229 470.5: F#5
+  m229 470.75: E5
+  m229 471: D5
+  m229 471.25: C#5
+  m230 471.5: D4 E4 B4   <== the moment
+  m230 471.75: A#4 [D4 E4]
+  m230 472: C#5 [D4 E4]
+  m230 472.25: B4 [D4 E4]
+  m230 472.5: C#4 E4 A4
+  m230 472.75: E5 [C#4 E4]
+  m230 473: D#5
+  m230 473.25: E5
+  m230 473.5: F#5
+  m230 473.75: E5
+  m230 474: A3 D5
+  m230 474.25: C#5 [A3]
+  m231 474.5: G#3 B4
+  m231 474.75: E5 [G#3]
+  m231 475: A3 C#5
+  m231 475.25: E5 [A3]
+  m231 475.5: B3 G#4
+  m231 475.75: B4 [B3]
+  m231 476: B2 E4
+  m231 476.25: G#4 [B2]
+  m231 476.5: A3 F#4
+  m231 476.75: A4 [A3]
+  m231 477: B2 D#4
+  m231 477.25: F#4 [B2]
+  m232 477.5: E3 E4
+  m232 477.75: B3 [E3]
+  m232 478: G#3 [E3]
+  m232 478.25: B3 [E3]
+  m232 478.5: E3
+  m232 478.75: B2
+  m232 479: G#2
+  m232 479.25: B2
+  m232 479.5: E2   (last onset heard by the judging point)

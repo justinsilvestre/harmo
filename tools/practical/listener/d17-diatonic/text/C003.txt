@@ -1,0 +1,43 @@
+C003: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 62, time 247.5 (quarter notes from the start)
+judging point: time 255.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: IV6
+chord to judge: iiø65 in a (A minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 247.5
+--- expert (main)
+m61       240.00   E: I [EM]
+m62       244.00   C: IV6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 239.5: B2 D#3 A3 B3 [B1]
+  m61 240: E2 B4
+  m61 240.5: E3 G#3 B3 [B4]
+  m61 241: E3 G#3 B3 [B4]
+  m61 241.5: E3 G#3 B3 [B4]
+  m61 242: E4 E5
+  m61 242.5: E3 G#3 B3 [E4 E5]
+  m61 243: E3 G#3 B3 [E4 E5]
+  m61 243.5: E3 G#3 B3 [E4 E5]
+  m62 244: C5
+  m62 244.5: E3 A3 C4 [C5]
+  m62 245: E3 A3 C4 [C5]
+  m62 245.5: E3 A3 C4 [C5]
+  m62 246: F4 F5
+  m62 246.5: E3 A3 C4 [F4 F5]
+  m62 247: E3 A3 C4 [F4 F5]
+  m62 247.5: E3 A3 C4 [F4 F5]   <== the moment
+  m63 248: B4 [F5]
+  m63 248.5: D3 F3 A3 B3 [B4 F5]
+  m63 249: D3 F3 A3 B3 [B4 F5]
+  m63 249.5: D3 F3 A3 B3 [B4 F5]
+  m63 250: B4 B5
+  m63 250.5: D3 F3 A3 B3 [B4 B5]
+  m63 251: D3 F3 A3 B3 [B4 B5]
+  m63 251.5: D3 F3 A3 B3 [B4 B5]
+  m64 252: D5 D6
+  m64 252.5: D3 F3 G#3 B3 [D5 D6]
+  m64 253: D3 F3 G#3 B3 [D5 D6]
+  m64 253.5: D3 F3 G#3 B3 [D5 D6]
+  m64 254: F5 F6
+  m64 254.5: D3 F3 G#3 B3 [F5 F6]
+  m64 255: D3 F3 G#3 B3 [F5 F6]
+  m64 255.5: D3 F3 G#3 B3 [F5 F6]   (last onset heard by the judging point)
