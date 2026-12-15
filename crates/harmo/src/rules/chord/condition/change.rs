@@ -3,8 +3,11 @@
 //! neighbor chord, "that involve[s] a passing or neighbor tone in the bass" (Burstein and Straus 2016, p. 330),
 //! or lies over a pedal point (Kostka, Payne and Almén 2023, p. 210). A bass that comes to the other chord by
 //! leap is neither. Where it came by step, or is held, a change is in play until the return of the chord
-//! before settles the other as embellishing it (KPA pp. 137, 140); a bass that moves on while the notes still
-//! state another chord shows that chord lies not between two statements of the chord before.
+//! before settles the other as embellishing it (KPA pp. 137, 140); a bass that moves on before the chord
+//! returns shows the other chord lies not between two statements of the chord before. The other chord goes on
+//! until the chord before returns, not only while all its notes sound: its notes may go on one at a time, as
+//! "some (or all) of the chord tones may appear in succession" (B&S p. 125). The chord returns where no note of
+//! the other chord outside it still sounds and a member of its own that the other lacks sounds.
 //!
 //! The notes may also state another chord at a chord's first slice. The chord has then not been stated, so the
 //! other chord lies between no two statements of it; it may still be the chord heard, its arrival delayed by
@@ -12,8 +15,9 @@
 //! chord tone" (B&S p. 285), as the cadential six-four's sixth and fourth resolve over the dominant's root
 //! (KPA p. 135), and at a cadence the new chord "begins as soon as the tonic note is reached in the bass", the
 //! notes above being suspensions or retardations (KPA pp. 198, 211). In each the embellishments resolve over the
-//! chord's own bass. So a change is in play from the first slice until the other chord is no longer stated,
-//! which settles the chord, and the bass moving first rules the chord out: it never arrived over its bass.
+//! chord's own bass. So a change is in play from the first slice until the chord's own members sound without
+//! the other chord's, which settles the chord, and the bass moving first rules the chord out: it never arrived
+//! over its bass.
 //! Whether the other chord is still stated is read from the notes sounding, struck or held, since a chord held
 //! on has not given way to the one it embellished.
 

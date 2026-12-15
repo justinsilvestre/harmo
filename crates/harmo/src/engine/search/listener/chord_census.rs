@@ -179,39 +179,6 @@ fn report_carried(slices: &[Slice], index: usize, segments: &[ChordSegment], kin
     let mut counts: Vec<_> = counts.into_iter().map(|(k, n)| format!("{k}:{n}")).collect();
     counts.sort();
     eprintln!("carried slice={index} line={line} states={} {}", carried.len(), counts.join(" "));
-    if std::env::var_os("HARMO_CARRIED_EXAMPLES").is_some() {
-        use crate::pitch::tpc_name;
-        let mut seen = HashSet::new();
-        for segment in &carried {
-            if !seen.insert((segment.chord, segment.start)) {
-                continue;
-            }
-            let start = segment.start as usize;
-            let from = start.max(index.saturating_sub(12));
-            let notes: Vec<String> = (from..=index)
-                .map(|i| {
-                    let n: Vec<String> = slices[i]
-                        .notes
-                        .iter()
-                        .map(|n| {
-                            let out = if segment.chord.member_index_enharmonic(n.tpc).is_none() { "*" } else { "" };
-                            format!("{}{}{}{}", tpc_name(n.tpc), n.midi / 12 - 1, if n.attacked { "" } else { "~" }, out)
-                        })
-                        .collect();
-                    format!("[{}]", n.join(" "))
-                })
-                .collect();
-            eprintln!(
-                "example slice={index} m={} chord={}{:?} start={start} age={} pending={} {}",
-                slices[index].measure,
-                tpc_name(segment.chord.root),
-                segment.chord.quality,
-                index - start,
-                segment.listening.unresolved().count(),
-                notes.join(" ")
-            );
-        }
-    }
 }
 
 /// Prints the slice's notes and each chord held, with its members heard, where it began and its kind.
