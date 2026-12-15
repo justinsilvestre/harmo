@@ -22,7 +22,7 @@ use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine, pedal_onset};
+use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine, motion, pedal_onset};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
 use crate::score::slicing::{Slice, SliceNote};
@@ -130,7 +130,14 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
 /// Payne and Almén say the tones a passing tone connects "might be NCTs themselves" (2023, p. 187), and name
 /// figures of nonchord tones in succession, two passing tones filling a fourth (p. 187) and the neighbor group,
 /// "a combination of two NCTs in succession" (p. 207). So the note a nonchord tone moves to may be a nonchord tone of
-/// any kind its own line shows, which is judged in its turn; a note of no kind rules the chord out. A note that
+/// any kind its own line shows, which is judged in its turn; a note of no kind rules the chord out. Where the
+/// tone is left by leap, the note it leaps to must be a member: a leap within a chord is an arpeggiation, "a
+/// movement from one tone to another, with both tones belonging to the same chord" (KPA p. 189), or a chord skip,
+/// a leap "from one chord tone to another" (B&S pp. 99, 125), and the neighbor group (KPA p. 207) is the only
+/// figure that leaps from one nonchord tone to another. So a leap to a note outside the chord leaves the chord
+/// going on only where the line comes back by step on the note after, as the neighbor group does, and as a
+/// compound melody "leaping back and forth from one implied voice to the next" does (Caplin 2024, p. 26, note 86).
+/// A note that
 /// moves on after the chord has changed is not judged by it, nor are the kinds whose resolution is no next note
 /// of the chord: the pedal point, the neighbor group, the anticipation and the embellished suspension.
 fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) -> Verdict {
@@ -144,9 +151,18 @@ fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) 
     }
     let next = context.slices[slice].notes[index];
     let is_member = context.chord.member_index_enharmonic(next.tpc).is_some();
-    match is_member || is_embellishing(context.slices, slice, &next) {
-        true => Verdict::Explained,
-        false => Verdict::NoKind,
+    if !matches!(motion(&line.note(), &next), Motion::Leap(_)) {
+        return match is_member || is_embellishing(context.slices, slice, &next) {
+            true => Verdict::Explained,
+            false => Verdict::NoKind,
+        };
+    }
+    match (is_member, line.after_next_at) {
+        (true, _) => Verdict::Explained,
+        (false, Some((later, _))) if later > context.index => Verdict::NotYetShown,
+        (false, Some(_)) if line.comes_back_by_step() => Verdict::Explained,
+        (false, None) if line.goes_on_beyond() => Verdict::NotYetShown,
+        _ => Verdict::NoKind,
     }
 }
 

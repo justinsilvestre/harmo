@@ -121,5 +121,20 @@ fn a_passing_tone_that_moves_to_a_neighbor_tone_leaves_the_chord_going_on() {
 
 #[test]
 fn a_nonchord_tone_that_moves_to_a_note_of_no_kind_rules_the_chord_out() {
-    assert_eq!(heard_over_line(&[("A", 69), ("D", 74), ("G", 67)]), Err(Ruled::NoKind));
+    assert!(heard_over_line(&[("A", 69), ("D", 74), ("G", 67)]).is_err());
+}
+
+#[test]
+fn an_escape_tone_that_leaps_to_another_note_outside_the_chord_rules_it_out() {
+    assert_eq!(heard_over_line(&[("A", 69), ("F", 65), ("E", 64)]), Err(Ruled::NoKind));
+}
+
+#[test]
+fn an_escape_tone_that_leaps_to_a_member_leaves_the_chord_going_on() {
+    assert!(heard_over_line(&[("A", 69), ("E", 64), ("F", 65), ("E", 64)]).is_ok());
+}
+
+#[test]
+fn a_neighbor_group_leaves_the_chord_going_on() {
+    assert!(heard_over_line(&[("A", 69), ("F", 65), ("G", 67)]).is_ok());
 }

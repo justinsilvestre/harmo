@@ -1,0 +1,42 @@
+C031: piano-sonatas-beethoven-ludwig-van-op110-1, measure 115, time 342 (quarter notes from the start)
+judging point: time 350 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V7
+chord to judge: vi2 in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 342
+--- expert (main)
+m113      336.00   Ab: IV7 [DbMM7]
+m113      338.00   Ab: V [EbM]
+m114      339.00   Ab: I [AbM]
+m114      340.00   Ab: IV6 [DbM]
+m114      341.00   Ab: V7 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m112 334: Bb5 [C4 Eb4]
+  m112 334.25: G5 [C4 Eb4]
+  m112 334.5: Ab3 C4 Bb5
+  m112 334.75: Ab5 [Ab3 C4]
+  m112 335: Ab3 C4 C6
+  m112 335.25: Ab5 [Ab3 C4]
+  m112 335.5: Eb5 [Ab3 C4]
+  m112 335.75: Ab3 C4 E5
+  m113 336: Db3 Ab3 C4 F5
+  m113 336.25: A3 [Db3 F5]
+  m113 336.5: Bb3 [Db3 F5]
+  m113 336.75: C4 [Db3 F5]
+  m113 337: Db4 [Db3 F5]
+  m113 337.25: Db3 Bb4
+  m113 337.5: Eb3 C5
+  m113 337.75: F3 Db5
+  m113 338: Eb3 G4
+  m113 338.25: Eb2 [G4]
+  m113 338.5: F2 Eb5
+  m113 338.75: G2 [Eb5]
+  m114 339: Ab1 Ab2 Eb4 Ab4 C5
+  m114 340: F2 Ab4 Db5 [Ab1]
+  m114 340.5: Db2 F4 [Ab1 Db5]
+  m114 341: G2 Bb4 [Ab1 Db5]
+  m114 341.5: Ab1 Bb2 Fb4 G4 Db5
+  m115 342: Ab1 Bb2 Fb4 G4 Db5   <== the moment
+  m115 343: Eb4 [Ab1 Bb2 G4 Db5]
+  m115 344: Ab1 Ab2 Eb4 Ab4 C5
+  m116 345: Ab1 Ab2 Eb4 Ab4 C5   (last onset heard by the judging point)

@@ -1,0 +1,41 @@
+C028: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 152, time 607 (quarter notes from the start)
+judging point: time 615 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I | Bb: I
+chord to judge: v7 in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 607
+--- expert (main)
+m151      600.00   Bb: I [BbM]
+--- expert (B)
+m151      600.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m150 599.5: Eb5 C6 [F4 A5]
+  m151 600: Bb4 D5 Bb5
+  m151 601.5: Bb3
+  m151 602: Bb2
+  m152 604: Bb4
+  m152 604.25: Bb3 [Bb4]
+  m152 604.5: F3 [Bb4]
+  m152 604.75: D3 [Bb4]
+  m152 605: Bb2 D4 F4
+  m152 606: Bb4
+  m152 606.25: Bb3 [Bb4]
+  m152 606.5: F3 [Bb4]
+  m152 606.75: D3 [Bb4]
+  m152 607: Bb2 D4 F4   <== the moment
+  m153 608: C5
+  m153 608.25: F3 [C5]
+  m153 608.5: C3 [C5]
+  m153 608.75: A2 [C5]
+  m153 609: F2 Eb4 F4 A4
+  m153 610: F5
+  m154 612: C5
+  m154 612.25: F3 [C5]
+  m154 612.5: C3 [C5]
+  m154 612.75: A2 [C5]
+  m154 613: F2 Eb4 F4 A4
+  m154 614: C5
+  m154 614.25: F3 [C5]
+  m154 614.5: C3 [C5]
+  m154 614.75: A2 [C5]
+  m154 615: F2 Eb4 F4 A4   (last onset heard by the judging point)

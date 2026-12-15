@@ -1,0 +1,66 @@
+C013: piano-sonatas-beethoven-ludwig-van-op110-1, measure 89, time 266.5 (quarter notes from the start)
+judging point: time 274.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I6
+chord to judge: IV in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 266.5
+--- expert (main)
+m88       261.00   Ab: I6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m87 258.5: Ab2 C3 C4
+  m87 258.75: G2 Ab2 C3 [C4]
+  m87 259: G2 Ab2 C3
+  m87 259.25: F2 Ab2 C3
+  m87 259.5: F2 Ab2 C3
+  m87 259.75: Eb2 Ab2 C3 C4
+  m87 260: Eb2 Ab2 C3 Db4
+  m87 260.25: Db2 Ab2 C3 Eb4
+  m87 260.5: C2 Ab2 C3 F4
+  m87 260.75: C2 Ab2 C3 G4
+  m88 261: C2 Ab4
+  m88 261.25: Ab2 C3 [Ab4]
+  m88 261.5: Ab2 C3 Eb4
+  m88 261.75: G2 Ab2 C3 [Eb4]
+  m88 262: G2 Ab2 C3
+  m88 262.25: F2 Ab2 C3
+  m88 262.5: F2 Ab2 C3
+  m88 262.75: Eb2 Ab2 C3 G4
+  m88 263: Eb2 Ab2 C3 Ab4
+  m88 263.25: Db2 Ab2 C3 Bb4
+  m88 263.5: C2 Ab2 C3 C5
+  m88 263.75: C2 Ab2 C3 Db5
+  m89 264: C2 Eb5
+  m89 264.25: Ab2 C3 [Eb5]
+  m89 264.5: Ab2 C3 Ab4
+  m89 264.75: G2 Ab2 C3 [Ab4]
+  m89 265: G2 Ab2 C3
+  m89 265.25: F2 Ab2 C3
+  m89 265.5: F2 Ab2 C3
+  m89 265.75: Eb2 Ab2 C3 Ab5
+  m89 266: Eb2 Ab2 C3 Bb5
+  m89 266.25: Db2 Ab2 C3 C6
+  m89 266.5: C2 Ab2 C3 Db6   <== the moment
+  m89 266.75: C2 Ab2 C3 Eb6
+  m90 267: Db2 Ab2 Bb2 F6
+  m90 268.75: D3 Ab3 F4 Bb4
+  m90 269: Eb3 G3 G4 Eb5
+  m90 269.75: Eb3 Bb3 G4 Eb5
+  m91 270: F3 Ab3 Cb5 D5
+  m91 271: G3 Bb3 Fb4 Db5
+  m91 272: Ab3 C4 Eb4 C5
+  m91 272.25: Ab3 C4 Ab6
+  m91 272.5: Bb3 Db4 G6
+  m91 272.75: C4 Eb4 Gb6
+  m92 273: Db4 F4 F6
+  m92 273.125: Eb6 [Db4 F4]
+  m92 273.25: Db6 [Db4 F4]
+  m92 273.375: C6 [Db4 F4]
+  m92 273.5: Cb6
+  m92 273.625: Bb5
+  m92 273.75: A5
+  m92 273.875: Ab5
+  m92 274: G5
+  m92 274.125: Gb5
+  m92 274.25: F5
+  m92 274.375: E5
+  m92 274.5: Db3 F3 Ab3 Eb5   (last onset heard by the judging point)
