@@ -56,6 +56,9 @@ pub struct ChangeInPlay {
     /// Whether the other chord sounded from the chord's first slice, so that the chord has not yet been heard
     /// without it.
     pub from_start: bool,
+    /// The pitch classes of the members of the other chord, and of any chord the notes have stated since while
+    /// the change is in play, as a set of bits.
+    pub other: u16,
 }
 
 impl ChordListening {
