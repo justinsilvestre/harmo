@@ -1,0 +1,59 @@
+C016: piano-sonatas-mozart-wolfgang-amadeus-k279-3, measure 58, time 114.5 (quarter notes from the start)
+judging point: time 122.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I6 | G: I
+chord to judge: I6 in G (G major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k279-3 around 114.5
+--- expert (main)
+m54       106.50   G: I [GM]
+m54       107.50   G: V7 [DMm7]
+m55       108.50   G: I [GM]
+m55       109.50   G: V7 [DMm7]
+m56       110.50   G: I [GM]
+m58       114.50   G: I6 [GM]
+--- expert (DT)
+m54       106.50   G: I [GM]
+m54       107.50   G: V7 [DMm7]
+m55       108.50   G: I [GM]
+m55       109.50   G: V7 [DMm7]
+m56       110.50   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m54 106.5: G3 G4
+  m54 106.75: D4 [G3]
+  m54 107: G4 [G3]
+  m54 107.25: B4 [G3]
+  m54 107.5: D3 A3 D5
+  m54 107.75: C5 [D3 A3]
+  m54 108: A4 [D3 A3]
+  m54 108.25: F#4 [D3 A3]
+  m55 108.5: G3 B3 G4
+  m55 108.75: G5 [G3 B3]
+  m55 109: D5 [G3 B3]
+  m55 109.25: B4 [G3 B3]
+  m55 109.5: D3 A3 C4 D5
+  m55 109.75: C5 [D3 A3 C4]
+  m55 110: A4 [D3 A3 C4]
+  m55 110.25: F#4 [D3 A3 C4]
+  m56 110.5: G3 B3 G4
+  mX1 112: D5
+  m57 112.5: D5
+  m57 113: D5
+  m57 113.5: D5
+  m57 114: D5
+  m58 114.5: G5   <== the moment
+  m58 115: B3 D4 [G5]
+  m58 115.5: C#4 B4 [G5]
+  m58 116: D4 A4 F#5
+  m59 116.5: B4
+  m59 117: B4
+  m59 117.5: B4
+  m59 118: B4
+  m60 118.5: E5
+  m60 119: G3 B3 [E5]
+  m60 119.5: A#3 G4 [E5]
+  m60 120: B3 F#4 D5
+  m61 120.5: B3 F4 G4
+  m61 121: G4 [B3 F4]
+  m61 121.5: C4 E4 G4
+  m61 122: G4 [C4 E4]
+  m62 122.5: A3 C5   (last onset heard by the judging point)

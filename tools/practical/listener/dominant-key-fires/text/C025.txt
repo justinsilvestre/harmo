@@ -1,0 +1,84 @@
+C025: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 251, time 791.75 (quarter notes from the start)
+judging point: time 799.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V7 | Bb: V7
+chord to judge: ii65 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 791.75
+--- expert (main)
+m247      784.50   Bb: V7 [FMm7]
+--- expert (B)
+m247      784.50   Bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m246 783.75: Eb6
+  m246 784: C6
+  m246 784.25: A5
+  m247 784.5: Eb6
+  m247 784.75: C6
+  m247 785: A5
+  m247 785.25: Eb6
+  m247 785.5: C6
+  m247 785.75: A5
+  m248 786: Eb6
+  m248 786.25: C6
+  m248 786.5: A5
+  m248 786.75: Eb6
+  m248 787: C6
+  m248 787.25: A5
+  m249 787.5: Eb6
+  m249 787.75: D6
+  m249 788: F6
+  m249 788.25: Eb6
+  m249 788.5: D6
+  m249 788.75: C6
+  m250 789: Bb5
+  m250 789.25: A5
+  m250 789.5: C6
+  m250 789.75: Bb5
+  m250 790: A5
+  m250 790.083: Bb5
+  m250 790.167: B5 [Bb5]
+  m250 790.25: C6
+  m250 790.333: C#6
+  m250 790.417: D6 [C#6]
+  m251 790.5: Eb6
+  m251 790.75: D6
+  m251 791: F6
+  m251 791.25: Eb6
+  m251 791.5: D6
+  m251 791.75: C6   <== the moment
+  m252 792: Bb5
+  m252 792.25: A5
+  m252 792.5: C6
+  m252 792.75: Bb5
+  m252 793: A5
+  m252 793.083: Bb5
+  m252 793.167: B5 [Bb5]
+  m252 793.25: C6
+  m252 793.333: C#6
+  m252 793.417: D6 [C#6]
+  m253 793.5: Eb6
+  m253 793.75: D6
+  m253 794: F6
+  m253 794.25: Eb6
+  m253 794.5: D6
+  m253 794.75: C6
+  m254 795: Bb5
+  m254 795.25: A5
+  m254 795.5: C6
+  m254 795.75: B5
+  m254 796: D6
+  m254 796.25: C6
+  m255 796.5: Bb5
+  m255 796.75: A5
+  m255 797: G5
+  m255 797.25: F5
+  m255 797.5: E5
+  m255 797.75: F5
+  m256 798: G5
+  m256 798.25: F5
+  m256 798.5: Eb5
+  m256 798.75: D5
+  m256 799: F5
+  m256 799.25: Eb5
+  m257 799.5: D5
+  m257 799.75: C5   (last onset heard by the judging point)
