@@ -1,34 +1,53 @@
-C023: quartets-beethoven-ludwig-van-op130-2, measure 70, time 367 (quarter notes from the start)
-judging point: time 375 (8 quarter notes after the moment), where the notes stop
-expert label(s) at this moment: bb: i
-chord to judge: i64 in Bb (B-flat major), as a Roman numeral
+C023: piano-sonatas-mozart-wolfgang-amadeus-k279-3, measure 59, time 117.5 (quarter notes from the start)
+judging point: time 125.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: iii6 | G: iii
+chord to judge: iii64 in C (C major), as a Roman numeral
 
-=== quartets-beethoven-ludwig-van-op130-2 around 367
+=== piano-sonatas-mozart-wolfgang-amadeus-k279-3 around 117.5
 --- expert (main)
-m68       360.00   bb: iv6 [Ebm]
-m69       362.00   bb: V [FM]
-m69       364.00   bb: V7 [FMm7]
-m70       366.00   bb: i [Bbm]
+m55       109.50   G: V7 [DMm7]
+m56       110.50   G: I [GM]
+m58       114.50   G: I6 [GM]
+m58       115.50   G: viiø7/V [C#dm7]
+m58       116.00   G: V [DM]
+m59       116.50   G: iii6 [Bm]
+--- expert (DT)
+m55       109.50   G: V7 [DMm7]
+m56       110.50   G: I [GM]
+m58       115.50   G: viiø7/V [C#dm7]
+m58       116.00   G: V [DM]
+m59       116.50   G: iii [Bm]
 --- notes at each onset: the notes struck there, then in brackets those still sounding from before
-  m68 359: Gb2 Db3 Bb3 C4
-  m68 359.5: Db4 [Gb2 Db3 Bb3]
-  m68 360: Gb2 C3 Bb3 Eb4
-  m68 361: Gb2 C3 Bb3 Eb4
-  m69 362: F2 C3 A3 F4
-  m69 363: C4
-  m69 363.5: Db4
-  m69 364: Eb4
-  m69 365: C4
-  m70 366: F3 Bb3 Db4 F4
-  m70 367: Bb2 Eb4 [F3 Db4]   <== the moment
-  m70 367.5: F4 [Bb2 F3 Db4]
-  m70 368: Eb3 Gb4 [Db4]
-  m70 369: Eb2 [Eb3 Db4]
-  m71 370: Ab2 C4 Eb4 [Eb3]
-  m71 371: Ab3 Db4 [Eb3 C4]
-  m71 371.5: Eb4 [Eb3 Ab3 C4]
-  m71 372: Db3 F4 [C4]
-  m71 373: Db3 Db4 [Db3]
-  m71 373.5: C4 [Db3]
-  m72 374: Gb3 Bb3 Db4 [Db3]
-  m72 375: Gb2 Eb3 Bb3 C4   (last onset heard by the judging point)
+  m55 109.5: D3 A3 C4 D5
+  m55 109.75: C5 [D3 A3 C4]
+  m55 110: A4 [D3 A3 C4]
+  m55 110.25: F#4 [D3 A3 C4]
+  m56 110.5: G3 B3 G4
+  mX1 112: D5
+  m57 112.5: D5
+  m57 113: D5
+  m57 113.5: D5
+  m57 114: D5
+  m58 114.5: G5
+  m58 115: B3 D4 [G5]
+  m58 115.5: C#4 B4 [G5]
+  m58 116: D4 A4 F#5
+  m59 116.5: B4
+  m59 117: B4
+  m59 117.5: B4   <== the moment
+  m59 118: B4
+  m60 118.5: E5
+  m60 119: G3 B3 [E5]
+  m60 119.5: A#3 G4 [E5]
+  m60 120: B3 F#4 D5
+  m61 120.5: B3 F4 G4
+  m61 121: G4 [B3 F4]
+  m61 121.5: C4 E4 G4
+  m61 122: G4 [C4 E4]
+  m62 122.5: A3 C5
+  m62 123: E4 [A3 C5]
+  m62 123.5: A4 [C5]
+  m62 124: E4 G#4 B4
+  m63 124.5: E4
+  m63 125: E4
+  m63 125.5: E4   (last onset heard by the judging point)

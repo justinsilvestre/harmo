@@ -140,13 +140,19 @@ impl MomentNotes {
     /// that arrives only after the beat, names a reading that the notes have since sharpened past, and so has left
     /// play (principle 4).
     pub fn bear_out_past(&self, heard: &Heard, label: &Label) -> bool {
+        let mut windows = self.windows.iter().chain(self.before_silence.as_ref().map(|(_, window)| window));
+        self.is_bass_heard(heard, label) && windows.any(|window| identifies(label.chord(), window))
+    }
+
+    /// Reports whether a reading's bass is the bass heard at the moment: the lowest note sounding, or, in a rest,
+    /// the lowest note of the last slice that sounded, or the bass remembered below the notes sounding
+    /// (`memory.bass`).
+    pub fn is_bass_heard(&self, heard: &Heard, label: &Label) -> bool {
         let class = pitch_class(label.bass());
         let remembered =
             heard.bass_memory(heard.now()).and_then(|m| m.remembered).map(|b| pitch_class(b.tpc));
         let lowest = self.lowest.last().copied().or(self.before_silence.as_ref().map(|(lowest, _)| *lowest));
-        let is_bass_heard = lowest == Some(class) || remembered == Some(class);
-        let mut windows = self.windows.iter().chain(self.before_silence.as_ref().map(|(_, window)| window));
-        is_bass_heard && windows.any(|window| identifies(label.chord(), window))
+        lowest == Some(class) || remembered == Some(class)
     }
 
     /// Reports whether the notes of the moment itself support the reading's chord: its bass is the lowest note

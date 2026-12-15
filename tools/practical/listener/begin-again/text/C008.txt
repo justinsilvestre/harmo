@@ -1,75 +1,34 @@
-C008: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 319, time 668.75 (quarter notes from the start)
-judging point: time 676.75 (8 quarter notes after the moment), where the notes stop
-expert label(s) at this moment: C: V | C: V7
-chord to judge: VI in b (B minor), as a Roman numeral
+C008: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 125, time 496 (quarter notes from the start)
+judging point: time 504 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: ii
+chord to judge: VII64 in e (E minor), as a Roman numeral
 
-=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 668.75
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 496
 --- expert (main)
-m318      663.00   C: I [CM]
-m319      666.00   C: V [GM]
---- expert (B)
-m318      663.00   C: I [CM]
-m319      666.00   C: V7 [GMm7]
+m123      488.00   E: viio/ii [E#d]
+m124      492.00   E: v/ii [C#m]
+m124      494.00   E: V7/ii [C#Mm7]
+m125      496.00   E: ii [F#m]
 --- notes at each onset: the notes struck there, then in brackets those still sounding from before
-  m317 660.75: G5 [G3 D4]
-  m317 661: C4 E5 [G3]
-  m317 661.25: F5 [G3 C4]
-  m317 661.5: F4 D5 [G3]
-  m317 661.75: E5 [G3 F4]
-  m317 662: E4 C5 [G3]
-  m317 662.25: D5 [G3 E4]
-  m317 662.5: D4 B4 [G3]
-  m317 662.75: D5 [G3 D4]
-  m318 663: C4 E4 C5
-  m318 663.25: G4 [C4 E4]
-  m318 663.5: A4 [C4 E4]
-  m318 663.75: B4 [C4 E4]
-  m318 664: C5
-  m318 664.25: D5
-  m318 664.5: E5
-  m318 664.75: F5
-  m318 665: G5
-  m318 665.25: A5
-  m318 665.5: B5
-  m318 665.75: C6
-  m319 666: G3 E4 G5
-  m319 666.25: A5 [G3 E4]
-  m319 666.5: D4 F5 [G3]
-  m319 666.75: G5 [G3 D4]
-  m319 667: C4 E5 [G3]
-  m319 667.25: F5 [G3 C4]
-  m319 667.5: F4 D5 [G3]
-  m319 667.75: E5 [G3 F4]
-  m319 668: E4 C5 [G3]
-  m319 668.25: D5 [G3 E4]
-  m319 668.5: D4 B4 [G3]
-  m319 668.75: D5 [G3 D4]   <== the moment
-  m320 669: C4 E4 C5
-  m320 670: C2 C3
-  m320 670.25: C4 [C2 C3]
-  m320 670.5: B3 [C2 C3]
-  m320 670.75: C4 [C2 C3]
-  m320 671: E2 E3
-  m320 671.25: E4 [E2 E3]
-  m320 671.5: D#4 [E2 E3]
-  m320 671.75: E4 [E2 E3]
-  m321 672: G2 G3
-  m321 672.25: G4 [G2 G3]
-  m321 672.5: F#4 [G2 G3]
-  m321 672.75: G4 [G2 G3]
-  m321 673: E2 E3
-  m321 673.25: E4 [E2 E3]
-  m321 673.5: D#4 [E2 E3]
-  m321 673.75: E4 [E2 E3]
-  m321 674: G2 G3
-  m321 674.25: G4 [G2 G3]
-  m321 674.5: F#4 [G2 G3]
-  m321 674.75: G4 [G2 G3]
-  m322 675: C2 C3
-  m322 675.25: C5 [C2 C3]
-  m322 675.5: B4 [C2 C3]
-  m322 675.75: C5 [C2 C3]
-  m322 676: E2 E3
-  m322 676.25: E5 [E2 E3]
-  m322 676.5: D#5 [E2 E3]
-  m322 676.75: E5 [E2 E3]   (last onset heard by the judging point)
+  m123 488: E#3 A4
+  m123 489: A#4
+  m123 490: B4 B5
+  m123 490.5: A5 [B4]
+  m123 491: B#4 G#5
+  m123 491.5: F#5 [B#4]
+  m124 492: C#4 E#5 [B#4]
+  m124 493: C#5 [C#4 E#5]
+  m124 494: E#5 G#5 D6 [C#4 C#5]
+  m124 495: B4 [C#4 E#5 G#5 D6]
+  m125 496: F#4 [B4 E#5 G#5 D6]   <== the moment
+  m125 497: A4 F#5 A5 C#6 [F#4]
+  m125 498: A4
+  m125 498.5: G#4
+  m125 499: F#4
+  m125 499.5: E4
+  m126 500: D#4
+  m126 502: A3 E4
+  m126 502.5: G#3 [E4]
+  m126 503: F#3 F#4
+  m126 503.5: E3 [F#4]
+  m127 504: D#3 F##4   (last onset heard by the judging point)

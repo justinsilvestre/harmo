@@ -1,59 +1,82 @@
-C002: piano-sonatas-mozart-wolfgang-amadeus-k279-3, measure 58, time 114.5 (quarter notes from the start)
-judging point: time 122.5 (8 quarter notes after the moment), where the notes stop
-expert label(s) at this moment: G: I6 | G: I
-chord to judge: I6 in G (G major), as a Roman numeral
+C002: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 159, time 317.5 (quarter notes from the start)
+judging point: time 325.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I64 | C: I64
+chord to judge: V in F (F major), as a Roman numeral
 
-=== piano-sonatas-mozart-wolfgang-amadeus-k279-3 around 114.5
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 317.5
 --- expert (main)
-m54       106.50   G: I [GM]
-m54       107.50   G: V7 [DMm7]
-m55       108.50   G: I [GM]
-m55       109.50   G: V7 [DMm7]
-m56       110.50   G: I [GM]
-m58       114.50   G: I6 [GM]
---- expert (DT)
-m54       106.50   G: I [GM]
-m54       107.50   G: V7 [DMm7]
-m55       108.50   G: I [GM]
-m55       109.50   G: V7 [DMm7]
-m56       110.50   G: I [GM]
+m156      310.00   C: V [GM]
+m157      312.00   C: I64 [CM]
+m158      314.00   C: V7 [GMm7]
+m159      316.00   C: I64 [CM]
+--- expert (B)
+m156      310.00   C: V [GM]
+m157      312.00   C: I64 [CM]
+m158      314.00   C: V7 [GMm7]
+m159      316.00   C: I64 [CM]
 --- notes at each onset: the notes struck there, then in brackets those still sounding from before
-  m54 106.5: G3 G4
-  m54 106.75: D4 [G3]
-  m54 107: G4 [G3]
-  m54 107.25: B4 [G3]
-  m54 107.5: D3 A3 D5
-  m54 107.75: C5 [D3 A3]
-  m54 108: A4 [D3 A3]
-  m54 108.25: F#4 [D3 A3]
-  m55 108.5: G3 B3 G4
-  m55 108.75: G5 [G3 B3]
-  m55 109: D5 [G3 B3]
-  m55 109.25: B4 [G3 B3]
-  m55 109.5: D3 A3 C4 D5
-  m55 109.75: C5 [D3 A3 C4]
-  m55 110: A4 [D3 A3 C4]
-  m55 110.25: F#4 [D3 A3 C4]
-  m56 110.5: G3 B3 G4
-  mX1 112: D5
-  m57 112.5: D5
-  m57 113: D5
-  m57 113.5: D5
-  m57 114: D5
-  m58 114.5: G5   <== the moment
-  m58 115: B3 D4 [G5]
-  m58 115.5: C#4 B4 [G5]
-  m58 116: D4 A4 F#5
-  m59 116.5: B4
-  m59 117: B4
-  m59 117.5: B4
-  m59 118: B4
-  m60 118.5: E5
-  m60 119: G3 B3 [E5]
-  m60 119.5: A#3 G4 [E5]
-  m60 120: B3 F#4 D5
-  m61 120.5: B3 F4 G4
-  m61 121: G4 [B3 F4]
-  m61 121.5: C4 E4 G4
-  m61 122: G4 [C4 E4]
-  m62 122.5: A3 C5   (last onset heard by the judging point)
+  m155 309.5: E4 [G2 C3 E3]
+  m155 309.75: F#4 [G2 C3 E3]
+  m156 310: G2 B2 D3 G4
+  m156 310.25: F#4 [G2 B2 D3]
+  m156 310.5: G4 [G2 B2 D3]
+  m156 310.75: F#4 [G2 B2 D3]
+  m156 311: G2 B2 D3 G4
+  m156 311.25: F#4 [G2 B2 D3]
+  m156 311.5: G4 [G2 B2 D3]
+  m156 311.75: F#4 [G2 B2 D3]
+  m157 312: G2 E3 G3 G4
+  m157 312.25: F#4 [G2 E3 G3]
+  m157 312.5: G4 [G2 E3 G3]
+  m157 312.75: F#4 [G2 E3 G3]
+  m157 313: G2 E3 G3 G4
+  m157 313.25: F#4 [G2 E3 G3]
+  m157 313.5: G4 [G2 E3 G3]
+  m157 313.75: F#4 [G2 E3 G3]
+  m158 314: G2 D3 F3 G4
+  m158 314.25: F#4 [G2 D3 F3]
+  m158 314.5: G4 [G2 D3 F3]
+  m158 314.75: F#4 [G2 D3 F3]
+  m158 315: G2 D3 F3 G4
+  m158 315.25: A4 [G2 D3 F3]
+  m158 315.5: B4 [G2 D3 F3]
+  m158 315.75: G4 [G2 D3 F3]
+  m159 316: G2 C3 E3 C5
+  m159 316.25: B4 [G2 C3 E3]
+  m159 316.5: C5 [G2 C3 E3]
+  m159 316.75: D5 [G2 C3 E3]
+  m159 317: G2 C3 E3 E5
+  m159 317.25: D5 [G2 C3 E3]
+  m159 317.5: E5 [G2 C3 E3]   <== the moment
+  m159 317.75: F#5 [G2 C3 E3]
+  m160 318: G2 B2 D3 G5
+  m160 318.25: A5 [G2 B2 D3]
+  m160 318.5: F5 [G2 B2 D3]
+  m160 318.75: G5 [G2 B2 D3]
+  m160 319: E5
+  m160 319.25: F5
+  m160 319.5: D5
+  m160 319.75: E5
+  m161 320: C3 E4 G4 C5
+  m161 320.25: B2 [E4 G4 C5]
+  m161 320.5: C3
+  m161 320.75: B2
+  m161 321: C3 E4 G4 C5
+  m161 321.25: B2 [E4 G4 C5]
+  m161 321.5: C3
+  m161 321.75: B2
+  m162 322: C3 C5 E5 G5
+  m162 322.25: B2 [C5 E5 G5]
+  m162 322.5: C3
+  m162 322.75: B2
+  m162 323: C3 C5 E5 G5
+  m162 323.25: D3 [C5 E5 G5]
+  m162 323.5: E3
+  m162 323.75: C3
+  m163 324: F3 C5 G5 A5
+  m163 324.25: E3 [C5 G5 A5]
+  m163 324.5: F3
+  m163 324.75: E3
+  m163 325: F3 C5 F5 A5
+  m163 325.25: G3 [C5 F5 A5]
+  m163 325.5: A3   (last onset heard by the judging point)

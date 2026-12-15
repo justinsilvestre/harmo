@@ -1,59 +1,25 @@
-C020: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01, measure 2, time 4 (quarter notes from the start)
-judging point: time 12 (8 quarter notes after the moment), where the notes stop
-expert label(s) at this moment: C: ii2
-chord to judge: iiø2 in c (C minor), as a Roman numeral
+C020: quartets-haydn-franz-joseph-op20-no6-3, measure 30, time 88 (quarter notes from the start)
+judging point: time 96 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7
+chord to judge: V2 in a (A minor), as a Roman numeral
 
-=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01 around 4
+=== quartets-haydn-franz-joseph-op20-no6-3 around 88
 --- expert (main)
-m1          0.00   C: I [CM]
-m2          4.00   C: ii2 [Dmm7]
+m27        80.00   A: I64 [AM]
+m28        81.00   A: V [EM]
+m29        86.00   A: I64 [AM]
+m30        87.00   A: V7 [EMm7]
 --- notes at each onset: the notes struck there, then in brackets those still sounding from before
-  m1 0: C4
-  m1 0.25: E4 [C4]
-  m1 0.5: G4 [C4 E4]
-  m1 0.75: C5 [C4 E4]
-  m1 1: E5 [C4 E4]
-  m1 1.25: G4 [C4 E4]
-  m1 1.5: C5 [C4 E4]
-  m1 1.75: E5 [C4 E4]
-  m1 2: C4
-  m1 2.25: E4 [C4]
-  m1 2.5: G4 [C4 E4]
-  m1 2.75: C5 [C4 E4]
-  m1 3: E5 [C4 E4]
-  m1 3.25: G4 [C4 E4]
-  m1 3.5: C5 [C4 E4]
-  m1 3.75: E5 [C4 E4]
-  m2 4: C4   <== the moment
-  m2 4.25: D4 [C4]
-  m2 4.5: A4 [C4 D4]
-  m2 4.75: D5 [C4 D4]
-  m2 5: F5 [C4 D4]
-  m2 5.25: A4 [C4 D4]
-  m2 5.5: D5 [C4 D4]
-  m2 5.75: F5 [C4 D4]
-  m2 6: C4
-  m2 6.25: D4 [C4]
-  m2 6.5: A4 [C4 D4]
-  m2 6.75: D5 [C4 D4]
-  m2 7: F5 [C4 D4]
-  m2 7.25: A4 [C4 D4]
-  m2 7.5: D5 [C4 D4]
-  m2 7.75: F5 [C4 D4]
-  m3 8: B3
-  m3 8.25: D4 [B3]
-  m3 8.5: G4 [B3 D4]
-  m3 8.75: D5 [B3 D4]
-  m3 9: F5 [B3 D4]
-  m3 9.25: G4 [B3 D4]
-  m3 9.5: D5 [B3 D4]
-  m3 9.75: F5 [B3 D4]
-  m3 10: B3
-  m3 10.25: D4 [B3]
-  m3 10.5: G4 [B3 D4]
-  m3 10.75: D5 [B3 D4]
-  m3 11: F5 [B3 D4]
-  m3 11.25: G4 [B3 D4]
-  m3 11.5: D5 [B3 D4]
-  m3 11.75: F5 [B3 D4]
-  m4 12: C4   (last onset heard by the judging point)
+  m27 80: E2 A3 C#4
+  m28 81: E2 G#3 B3
+  m29 84: G#3 B3
+  m29 85: E2 [G#3 B3]
+  m29 86: E2 A3 C#4
+  m30 87: E2 B3 D4
+  m30 88: D3 G#3   <== the moment
+  m30 89: C#3 A3
+  m31 90: G#3 B3
+  m31 91: E2 G#3 B3
+  m31 92: E2 A3 C#4
+  m32 93: E2 B3 D4
+  m33 96: A3   (last onset heard by the judging point)
