@@ -445,7 +445,7 @@ fn begins_again_traced(
     listener: bool,
 ) -> bool {
     let again = begins_again(last, opening, listener);
-    if again && std::env::var_os("HARMO_LISTENER_FIRES").is_some() && !begins_again(last, opening, false) {
+    if again && crate::engine::search::listener::fires::is_on() && !begins_again(last, opening, false) {
         let start = last.map_or(0.0, |last| moment.slices[last.heard.start as usize].start);
         let key = opening.reading.function.key.name().replace(' ', "_");
         eprintln!("FIRE begin {start} {} {key}", moment.slice().start);
