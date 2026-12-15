@@ -1,0 +1,22 @@
+C022: piano-sonatas-beethoven-ludwig-van-op110-1, measure 1, time 1.5 (quarter notes from the start)
+judging point: time 9.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I
+chord to judge: I in Ab (A-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 1.5
+--- expert (main)
+m1          0.00   Ab: I [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Ab2 Eb3 Ab4 C5
+  m1 1.5: C3 Eb3 Eb4 Ab4   <== the moment
+  m1 2: C3 Eb3 Eb4 Ab4
+  m1 2.75: C3 Eb3 Eb4 Ab4
+  m2 3: Bb2 Eb3 G4 Db5
+  m2 4: Db3 Eb3 G4 Bb4
+  m3 6: C3 Eb3 Ab4 Eb5
+  m3 6.5: Ab3 [C3 Ab4 Eb5]
+  m3 7: C4 [C3 Ab4 Eb5]
+  m3 7.5: F3 Bb3 Ab4 Db5
+  m3 8: Eb3 C4 Ab4 Eb5
+  m3 8.5: Db3 Db4 Ab4 F5
+  m4 9: Eb3 Bb3 G4 Eb5   (last onset heard by the judging point)

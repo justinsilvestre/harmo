@@ -290,6 +290,16 @@ pub(crate) fn restates(last: Option<&KeySegment>, opening: &Opening) -> bool {
     last.is_some_and(|last| last.reading() == opening.reading && last.heard.bass_tpc() == opening.bass)
 }
 
+/// Reports whether a new reading would begin again the chord the hypothesis it opens after holds. In the search
+/// that holds a listener state a chord begins only where the chord changes: the chord held, restated, restruck,
+/// over a new bass or in another key, goes on, and the new bass and key are answers of the state that carries it
+/// (docs/design/listener-state.md, "Where the chord changes", decision 20). Otherwise only a restatement goes on
+/// (`restates`).
+pub(crate) fn begins_again(last: Option<&KeySegment>, opening: &Opening, listener: bool) -> bool {
+    restates(last, opening)
+        || (listener && last.is_some_and(|last| last.heard.chord == opening.reading.chord))
+}
+
 /// Returns the best of the predecessors at the given positions, the last of any that tie.
 /// Of equally good predecessors, one that follows its segment's bass is kept over one that
 /// follows a rival bass, so that a rival leads only where some rule prefers it.

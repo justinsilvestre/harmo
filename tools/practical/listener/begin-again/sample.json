@@ -1,0 +1,434 @@
+[
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "place": "2.3",
+  "time": 6.0,
+  "first_frame": 48,
+  "frames": 6,
+  "first": "Eb: V7",
+  "judged": "Ab: V7/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "side": "dropped",
+  "name": "C001"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "159.2.5",
+  "time": 317.5,
+  "first_frame": 2540,
+  "frames": 4,
+  "first": "C: I64",
+  "judged": "F: V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C002"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "place": "62.2",
+  "time": 185.0,
+  "first_frame": 1480,
+  "frames": 8,
+  "first": "f: i",
+  "judged": "c: iv64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "side": "added",
+  "name": "C003"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "47.2.25",
+  "time": 139.25,
+  "first_frame": 1114,
+  "frames": 2,
+  "first": "Db: viio64",
+  "judged": "Ab: viio64/IV",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C004"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "15.2",
+  "time": 29.0,
+  "first_frame": 232,
+  "frames": 6,
+  "first": "C: I64",
+  "judged": "F: V64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C005"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "345.3",
+  "time": 1378.0,
+  "first_frame": 11024,
+  "frames": 8,
+  "first": "e: i64",
+  "judged": "a: viio64/iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C006"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01",
+  "place": "11.3.5",
+  "time": 42.75,
+  "first_frame": 342,
+  "frames": 4,
+  "first": "C: V",
+  "judged": "D: IV",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "dropped",
+  "name": "C007"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "125.1",
+  "time": 496.0,
+  "first_frame": 3968,
+  "frames": 8,
+  "first": "E: ii",
+  "judged": "e: VII64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C008"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-180",
+  "place": "6.2",
+  "time": 22.0,
+  "first_frame": 176,
+  "frames": 4,
+  "first": "d: V6",
+  "judged": "d: i64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C009"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "place": "71.2.5",
+  "time": 142.0,
+  "first_frame": 1136,
+  "frames": 4,
+  "first": "a: Ger65",
+  "judged": "a: VI64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "dropped",
+  "name": "C010"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "22.4",
+  "time": 87.0,
+  "first_frame": 696,
+  "frames": 1,
+  "first": "B: V",
+  "judged": "b: viiø65/iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C011"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-062",
+  "place": "7.3.5",
+  "time": 24.5,
+  "first_frame": 196,
+  "frames": 4,
+  "first": "D: I6",
+  "judged": "D: I6",
+  "verdict": "right",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C012"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "place": "3.1",
+  "time": 6.0,
+  "first_frame": 48,
+  "frames": 4,
+  "first": "Ab: I64",
+  "judged": "db: V6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "place": "1.3.5",
+  "time": 2.5,
+  "first_frame": 20,
+  "frames": 4,
+  "first": "C: vi",
+  "judged": "c: V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C014"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "place": "22.2",
+  "time": 64.0,
+  "first_frame": 512,
+  "frames": 4,
+  "first": "Ab: V7",
+  "judged": "Ab: V64",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "dropped",
+  "name": "C015"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "11.2",
+  "time": 31.5,
+  "first_frame": 252,
+  "frames": 8,
+  "first": "A: vi",
+  "judged": "f#: III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C016"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-180",
+  "place": "8.1.5",
+  "time": 29.5,
+  "first_frame": 236,
+  "frames": 4,
+  "first": "d: V",
+  "judged": "d: i64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C017"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "place": "27.1",
+  "time": 39.0,
+  "first_frame": 312,
+  "frames": 4,
+  "first": "a: i",
+  "judged": "a: III6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "dropped",
+  "name": "C018"
+ },
+ {
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "place": "2.3",
+  "time": 6.0,
+  "first_frame": 48,
+  "frames": 16,
+  "first": "a: V64",
+  "judged": "A: V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C019"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "place": "30.2",
+  "time": 88.0,
+  "first_frame": 704,
+  "frames": 8,
+  "first": "A: V7",
+  "judged": "a: V2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "side": "added",
+  "name": "C020"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "91.4",
+  "time": 363.0,
+  "first_frame": 2904,
+  "frames": 4,
+  "first": "b: i",
+  "judged": "G: viio6/iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C021"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "1.2.5",
+  "time": 1.5,
+  "first_frame": 12,
+  "frames": 4,
+  "first": "Ab: I",
+  "judged": "Ab: I",
+  "verdict": "right",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C022"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "place": "59.2",
+  "time": 117.5,
+  "first_frame": 940,
+  "frames": 4,
+  "first": "G: vi",
+  "judged": "C: iii64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C023"
+ },
+ {
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "place": "2.4.25",
+  "time": 5.25,
+  "first_frame": 42,
+  "frames": 2,
+  "first": "F: I",
+  "judged": "bb: v",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "begin"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C024"
+ }
+]

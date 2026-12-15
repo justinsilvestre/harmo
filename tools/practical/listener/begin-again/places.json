@@ -1,0 +1,271 @@
+[
+ {
+  "name": "C001",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 6.0,
+  "measure": "2",
+  "judging_point": 14.0,
+  "experts": [
+   "Eb: V43"
+  ],
+  "chord": "V7/V in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 317.5,
+  "measure": "159",
+  "judging_point": 325.5,
+  "experts": [
+   "C: I64",
+   "C: I64"
+  ],
+  "chord": "V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 185.0,
+  "measure": "62",
+  "judging_point": 193.0,
+  "experts": [
+   "Eb: ii"
+  ],
+  "chord": "iv64 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 139.25,
+  "measure": "47",
+  "judging_point": 147.25,
+  "experts": [
+   "Db: V43"
+  ],
+  "chord": "viio64/IV in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 29.0,
+  "measure": "15",
+  "judging_point": 37.0,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "V64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1378.0,
+  "measure": "345",
+  "judging_point": 1386.0,
+  "experts": [
+   "e: i6"
+  ],
+  "chord": "viio64/iv in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01",
+  "time": 42.75,
+  "measure": "11",
+  "judging_point": 50.75,
+  "experts": [
+   "G: I"
+  ],
+  "chord": "IV in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 496.0,
+  "measure": "125",
+  "judging_point": 504.0,
+  "experts": [
+   "E: ii"
+  ],
+  "chord": "VII64 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "early-choral-bach-johann-sebastian-chorales-180",
+  "time": 22.0,
+  "measure": "6",
+  "judging_point": 30.0,
+  "experts": [
+   "d: V6"
+  ],
+  "chord": "i64 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 142.0,
+  "measure": "71",
+  "judging_point": 150.0,
+  "experts": [
+   "a: It6",
+   "a: Ger65"
+  ],
+  "chord": "VI64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 87.0,
+  "measure": "22",
+  "judging_point": 95.0,
+  "experts": [
+   "B: V"
+  ],
+  "chord": "viiø65/iv in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "early-choral-bach-johann-sebastian-chorales-062",
+  "time": 24.5,
+  "measure": "7",
+  "judging_point": 32.5,
+  "experts": [
+   "D: I6",
+   "D: I6"
+  ],
+  "chord": "I6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 6.0,
+  "measure": "3",
+  "judging_point": 14.0,
+  "experts": [
+   "Ab: I64"
+  ],
+  "chord": "V6 in db (D-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 2.5,
+  "measure": "1",
+  "judging_point": 10.5,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "V in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 64.0,
+  "measure": "22",
+  "judging_point": 72.0,
+  "experts": [
+   "Ab: V43"
+  ],
+  "chord": "V64 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 31.5,
+  "measure": "11",
+  "judging_point": 39.5,
+  "experts": [
+   "A: vi"
+  ],
+  "chord": "III in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "early-choral-bach-johann-sebastian-chorales-180",
+  "time": 29.5,
+  "measure": "8",
+  "judging_point": 37.5,
+  "experts": [
+   "d: V"
+  ],
+  "chord": "i64 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "time": 39.0,
+  "measure": "27",
+  "judging_point": 47.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "III6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "time": 6.0,
+  "measure": "2",
+  "judging_point": 14.0,
+  "experts": [
+   "C: I64/III"
+  ],
+  "chord": "V in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "time": 88.0,
+  "measure": "30",
+  "judging_point": 96.0,
+  "experts": [
+   "A: V7"
+  ],
+  "chord": "V2 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 363.0,
+  "measure": "91",
+  "judging_point": 371.0,
+  "experts": [
+   "b: i"
+  ],
+  "chord": "viio6/iii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 1.5,
+  "measure": "1",
+  "judging_point": 9.5,
+  "experts": [
+   "Ab: I"
+  ],
+  "chord": "I in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 117.5,
+  "measure": "59",
+  "judging_point": 125.5,
+  "experts": [
+   "G: iii6",
+   "G: iii"
+  ],
+  "chord": "iii64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "time": 5.25,
+  "measure": "2",
+  "judging_point": 13.25,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "v in bb (B-flat minor), as a Roman numeral"
+ }
+]
