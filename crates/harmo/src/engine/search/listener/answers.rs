@@ -14,6 +14,7 @@
 //! Where a hypothesis opens a new reading, the answers carried beside the history it opens after are also kept
 //! among its pasts, at their standing below it, as are the histories merged where it opens.
 
+use super::alternative::{Alternative, is_on};
 use super::merge::{Held, identity, opening_merged};
 use super::opening::Stated;
 use super::state::ListenerState;
@@ -110,6 +111,9 @@ pub fn name_in_keys_brought_in(
     memories: &mut Memories,
     stated: &mut Vec<Stated>,
 ) -> usize {
+    if is_on(Alternative::NoNameAnew) {
+        return 0;
+    }
     let mut named: FastHashSet<(KeyHypothesisId, u32, Function)> =
         stated.iter().map(|(h, _)| (h.parent, h.reads.0, h.unit)).collect();
     let mut added: Vec<Stated> = Vec::new();

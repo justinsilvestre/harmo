@@ -52,11 +52,15 @@ pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (
         } else if is_opening(&s) && !is_first(&s) && !settled.is_empty() && !is_settled {
             ruled.by_sign += 1;
         } else if is_first(&s) && !settled.is_empty() {
+            super::fires::print_first("first_chord_settled", slice, s.1.0.play.established);
             // The key of the first chord stays held once another opening reading is settled.
             s.1.0.play.opening = false;
             s.1.0.play.first = false;
             kept.push(s);
         } else {
+            if is_first(&s) && !undone && !holds_notes(s.1.0.play.established, slice) {
+                super::fires::print_first("first_chord_scale", slice, s.1.0.play.established);
+            }
             s.1.0.play.opening &= !is_settled;
             s.1.1.opening &= !settled.contains(&s.1.1.established);
             kept.push(s);

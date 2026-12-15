@@ -1,0 +1,84 @@
+C022: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 231, time 761.25 (quarter notes from the start)
+judging point: time 769.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V7/iii | Bb: V7/iii
+chord to judge: V in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 761.25
+--- expert (main)
+m227      754.50   Bb: i/iii [Dm]
+m230      759.00   Bb: V7/iii [AMm7]
+--- expert (B)
+m227      754.50   Bb: i/iii [Dm]
+m230      759.00   Bb: V43/iii [AMm7]
+m231      760.50   Bb: V7/iii [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m226 753.25: G4 [E5]
+  m226 753.375: E5 [G4]
+  m226 753.5: C#4 A5
+  m226 753.75: G4 [A5]
+  m226 754: A3 [A5]
+  m226 754.25: G4 [A5]
+  m227 754.5: D4 F4 D5
+  m227 754.75: Bb4 [D4 F4]
+  m227 755: A4 [D4 F4]
+  m227 755.25: G4 [D4 F4]
+  m227 755.5: F4
+  m227 755.75: E4
+  m228 756: D4
+  m228 756.25: Bb3
+  m228 756.5: A3
+  m228 756.75: G3
+  m228 757: A1 F3
+  m228 757.25: E3 [A1]
+  m229 757.5: D2 F3
+  m229 757.75: A3 [D2]
+  m229 758: D4 [D2]
+  m229 758.25: A3 [D2]
+  m229 758.5: D2 F3
+  m229 758.625: C#2 [F3]
+  m229 758.75: D2 A3
+  m229 758.875: E2 [A3]
+  m230 759: F2 D4
+  m230 759.25: A3 [F2]
+  m230 759.5: F3 [F2]
+  m230 759.75: A3 [F2]
+  m230 760: D2 D4
+  m230 760.25: A3 [D2]
+  m231 760.5: E2 G3
+  m231 760.75: A3 [E2]
+  m231 761: C#4 [E2]
+  m231 761.25: A3 [E2]   <== the moment
+  m231 761.5: G3 G#4
+  m231 761.75: A3 [G#4]
+  m232 762: C#4 A4
+  m232 762.25: A3 [A4]
+  m232 762.5: G3 [A4]
+  m232 762.75: A3 [A4]
+  m232 763: A1 C#4
+  m232 763.25: A3 [A1]
+  m233 763.5: E2 G3
+  m233 763.75: A3 [E2]
+  m233 764: C#4 [E2]
+  m233 764.25: A3 [E2]
+  m233 764.5: E2 G3
+  m233 764.625: D2 [G3]
+  m233 764.75: E2 A3
+  m233 764.875: F2 [A3]
+  m234 765: G2 C#4
+  m234 765.25: A3 [G2]
+  m234 765.5: G3 [G2]
+  m234 765.75: A3 [G2]
+  m234 766: E2 C#4
+  m234 766.25: A3 [E2]
+  m235 766.5: F2 D4
+  m235 766.75: A3 [F2]
+  m235 767: F3 [F2]
+  m235 767.25: A3 [F2]
+  m235 767.5: D4 C#5
+  m235 767.75: A3 [C#5]
+  m236 768: F3 D5
+  m236 768.25: A3 [D5]
+  m236 768.5: D4 [D5]
+  m236 768.75: A3 [D5]
+  m236 769: F3
+  m236 769.25: A3   (last onset heard by the judging point)

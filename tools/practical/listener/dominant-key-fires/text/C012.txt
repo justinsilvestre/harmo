@@ -1,0 +1,46 @@
+C012: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 238, time 475 (quarter notes from the start)
+judging point: time 483 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: vi6 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 475
+--- expert (main)
+m235      468.00   C: IV [FM]
+m236      470.00   C: I [CM]
+m237      472.00   C: V7 [GMm7]
+m238      474.00   C: I [CM]
+--- expert (B)
+m235      468.00   C: IV [FM]
+m236      470.00   C: I [CM]
+m237      472.00   C: V7 [GMm7]
+m238      474.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m234 467: G5
+  m235 468: F5 A5
+  m235 469: F5 A5
+  m236 470: C5 G5
+  m236 471: C5 E5
+  m236 471.75: G5 [C5]
+  m237 472: G4 B4 F5
+  m237 473: G4 B4 D5
+  m237 473.75: F5 [G4 B4]
+  m238 474: C4 C5 E5
+  m238 475: C4 E4 G4 C5   <== the moment
+  m239 476: G1 G2 D4 F4 C5
+  m239 476.5: B4 [G1 G2 D4 F4]
+  m239 477: G1 G2 A4 [D4 F4]
+  m239 477.5: B4 [G1 G2 D4 F4]
+  m240 478: C2 C3 E4 C5
+  m241 480: C2 C3
+  m241 480.25: E4 [C2 C3]
+  m241 480.5: C5 [C2 C3]
+  m241 480.75: E4 [C2 C3]
+  m241 481: C5
+  m241 481.25: E4 [C5]
+  m241 481.5: G4 [C5]
+  m241 481.75: E4 [C5]
+  m242 482: G5
+  m242 482.25: E4 [G5]
+  m242 482.5: C5 [G5]
+  m242 482.75: E4 [G5]
+  m242 483: G5   (last onset heard by the judging point)

@@ -1,0 +1,67 @@
+C004: piano-sonatas-beethoven-ludwig-van-op110-1, measure 25, time 74 (quarter notes from the start)
+judging point: time 82 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V2/V
+chord to judge: vi64 in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 74
+--- expert (main)
+m23        66.00   Eb: I6 [EbM]
+m23        67.00   Eb: ii [Fm]
+m23        68.00   Eb: I6 [EbM]
+m23        68.25   Eb: V2 [BbMm7]
+m23        68.50   Eb: I6 [EbM]
+m23        68.75   Eb: V2 [BbMm7]
+m24        69.00   Eb: I6 [EbM]
+m24        70.00   Eb: V2 [BbMm7]
+m24        71.00   Eb: I6 [EbM]
+m24        71.25   Eb: V7/V [FMm7]
+m24        71.50   Eb: I6 [EbM]
+m24        71.75   Eb: V7/V [FMm7]
+m25        72.00   Eb: I6 [EbM]
+m25        73.00   Eb: V7/V [FMm7]
+m25        74.00   Eb: V2/V [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m23 66: C6
+  m23 66.25: Ab4 Bb5
+  m23 66.5: G4 [Bb5]
+  m23 66.75: G3 Bb4
+  m23 67: Bb5
+  m23 67.25: G4 Ab5
+  m23 67.5: F4 [Ab5]
+  m23 67.75: F3 Ab4
+  m23 68: G3 Eb4 Bb4 G5
+  m23 68.25: Ab3 D4 F5 [Bb4]
+  m23 68.5: G3 Eb4 Bb4 G5
+  m23 68.75: Ab3 D4 F5 [Bb4]
+  m24 69: G3 Eb4 Bb4 G5
+  m24 70: Ab3 D4 Bb4 F5
+  m24 71: G3 Eb4 Bb4 Bb5
+  m24 71.25: F3 C4 Eb5 A5
+  m24 71.5: G3 Eb4 Bb4 Bb5
+  m24 71.75: F3 C4 Eb5 A5
+  m25 72: G3 Bb3 Eb4 Bb4 Eb5 Bb5
+  m25 73: F3 C6
+  m25 74: Eb3 [C6]   <== the moment
+  m25 74.5: C6 [Eb3]
+  m26 75: D3
+  m26 75.5: D6 [D3]
+  m26 76: C3
+  m26 76.5: Eb6 [C3]
+  m26 77: Bb2
+  m26 77.5: F6 [Bb2]
+  m27 78: Ab2 [F6]
+  m27 78.5: G6 [Ab2]
+  m27 79: Ab6 [Ab2]
+  m27 79.5: A6 [Ab2]
+  m27 80: Ab2 Bb6
+  m27 80.25: G2 [Bb6]
+  m27 80.375: Ab2 [Bb6]
+  m27 80.5: Bb2 [Bb6]
+  m27 80.625: Ab2 [Bb6]
+  m27 80.75: G2 [Bb6]
+  m27 80.875: F2 [Bb6]
+  m28 81: Eb2 [Bb6]
+  m28 81.25: Eb3 G3 [Bb6]
+  m28 81.5: Eb3 G3 G4
+  m28 81.75: D3 Eb3 G3 [G4]
+  m28 82: D3 Eb3 G3   (last onset heard by the judging point)
