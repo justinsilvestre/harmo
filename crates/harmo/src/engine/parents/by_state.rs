@@ -12,7 +12,7 @@ use crate::engine::parents::Level;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::cloud::may_open;
-use crate::engine::search::exits::{Exits, KeyExit, Predecessor, best_of};
+use crate::engine::search::exits::{Exits, KeyExit, Predecessor, begins_again, best_of};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::chord::{EntryRead, entry_read};
 use crate::engine::search::listener::state::{ListenerState, state_of};
@@ -196,7 +196,7 @@ impl Exits {
             let exit = &self.keys[p];
             let marks = moment.layers.cloud.get(exit.hypothesis.0 as usize).copied().unwrap_or(0);
             may_open(marks, exit.segment.map(|s| s.function.key), opening.reading.function.key)
-                && !(listener && exit.segment.is_some_and(|s| s.heard.chord == opening.reading.chord))
+                && !begins_again_traced(exit.segment.as_ref(), opening, moment, listener)
         };
         let barred = |p: usize| Predecessor { exit: p, score: LayerScores::BARRED, level: Level::Beam };
         let mut scored: Vec<Predecessor> = (0..self.keys.len()).map(barred).collect();
@@ -433,4 +433,22 @@ impl Exits {
             .flatten();
         onward_state((moment, readers), (segment, memory), &opening.reading, held_bass)
     }
+}
+
+/// Reports `begins_again`, and prints, with `HARMO_LISTENER_FIRES` set, each place where the chord held would
+/// otherwise have begun again and goes on instead, as `FIRE begin START AT KEY`: the chord began at START and would
+/// have begun again at AT, in quarter notes, in the key KEY.
+fn begins_again_traced(
+    last: Option<&KeySegment>,
+    opening: &Opening,
+    moment: &Moment,
+    listener: bool,
+) -> bool {
+    let again = begins_again(last, opening, listener);
+    if again && std::env::var_os("HARMO_LISTENER_FIRES").is_some() && !begins_again(last, opening, false) {
+        let start = last.map_or(0.0, |last| moment.slices[last.heard.start as usize].start);
+        let key = opening.reading.function.key.name().replace(' ', "_");
+        eprintln!("FIRE begin {start} {} {key}", moment.slice().start);
+    }
+    again
 }

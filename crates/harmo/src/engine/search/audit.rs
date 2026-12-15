@@ -17,7 +17,7 @@ use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::cloud::{UNSETTLED, may_open, opens_unsettled};
 use crate::engine::search::evidence::RuledOut;
-use crate::engine::search::exits::{Exits, Predecessor, restates};
+use crate::engine::search::exits::{Exits, Predecessor, begins_again};
 use crate::engine::search::onward::Readers;
 use crate::engine::search::pending::Pending;
 use crate::engine::search::proposals::{Opening, Proposals};
@@ -36,7 +36,8 @@ pub enum Outcome {
     Opened,
     /// The reading opens after another hypothesis that leaves the same state.
     Merged,
-    /// The reading would restate the hypothesis's last segment, which goes on instead.
+    /// The reading would restate the hypothesis's last segment, or, in the search that holds a listener state, begin
+    /// again the chord it holds (`exits::begins_again`); the segment goes on instead.
     Restated,
     /// An admission hook does not let the reading open after the key the hypothesis holds.
     NotAdmitted,
@@ -190,7 +191,7 @@ impl View<'_> {
         if self.needs_sign && !self.exits.has_sign(p, opening, (self.moment, self.listener)) {
             return Some(Outcome::NoSign);
         }
-        if restates(exit.segment.as_ref(), opening) {
+        if begins_again(exit.segment.as_ref(), opening, self.listener) {
             return Some(Outcome::Restated);
         }
         let marks = self.moment.layers.cloud.get(exit.hypothesis.0 as usize).copied().unwrap_or(0);
