@@ -1,0 +1,416 @@
+[
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "1.3.5",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "A: I",
+  "judged": "e: IV",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C001"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "f: V/iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C002"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "79.1.5",
+  "time": 234.5,
+  "first_frame": 1876,
+  "frames": 2,
+  "first": "Ab: IV",
+  "judged": "bb: i6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C003"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "3.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 8,
+  "first": "C: IV",
+  "judged": "C: IV65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C004"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "1.3.5",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "A: I",
+  "judged": "a: V/iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C005"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "2.3",
+  "time": 6.0,
+  "first_frame": 48,
+  "frames": 8,
+  "first": "C: IV64",
+  "judged": "e: VI",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C006"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "1.3.5",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "A: I",
+  "judged": "a: I",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C007"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "Bb: V7",
+  "judged": "a: VI",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C008"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01",
+  "place": "3.1",
+  "time": 8.0,
+  "first_frame": 64,
+  "frames": 2,
+  "first": "C: V65",
+  "judged": "f: viiø7/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "added",
+  "name": "C009"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "place": "1.3.5",
+  "time": 3.5,
+  "first_frame": 28,
+  "frames": 4,
+  "first": "C: I",
+  "judged": "Eb: V/ii",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C010"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "1.3.5",
+  "time": 2.5,
+  "first_frame": 20,
+  "frames": 8,
+  "first": "E: I",
+  "judged": "G: V/ii",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C011"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "1.4.5",
+  "time": 3.5,
+  "first_frame": 28,
+  "frames": 4,
+  "first": "Eb: vi",
+  "judged": "Eb: I6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C012"
+ },
+ {
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 16,
+  "first": "a: i",
+  "judged": "C: V43/vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 4,
+  "first": "a: i",
+  "judged": "A: v6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C014"
+ },
+ {
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "place": "1.2.5",
+  "time": 1.5,
+  "first_frame": 12,
+  "frames": 4,
+  "first": "F: I",
+  "judged": "A: bVI",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C015"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "3.1",
+  "time": 8.0,
+  "first_frame": 64,
+  "frames": 8,
+  "first": "C: I",
+  "judged": "C: V2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C016"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "place": "3.1",
+  "time": 4.5,
+  "first_frame": 36,
+  "frames": 2,
+  "first": "C: I",
+  "judged": "Eb: V/ii",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C017"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 2,
+  "first": "a: V64",
+  "judged": "F: V64/iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C018"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "place": "1.1",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "Eb: I",
+  "judged": "Cb: V/vi",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "side": "added",
+  "name": "C019"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "1.1",
+  "time": 0.5,
+  "first_frame": 4,
+  "frames": 6,
+  "first": "A: I",
+  "judged": "C: V/ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C020"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "f: I",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C021"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-180",
+  "place": "1.2",
+  "time": 2.0,
+  "first_frame": 16,
+  "frames": 4,
+  "first": "F: I",
+  "judged": "d: III7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C022"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-40",
+  "place": "1.3",
+  "time": 2.0,
+  "first_frame": 16,
+  "frames": 8,
+  "first": "f: i",
+  "judged": "F: i",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "first_chord_settled"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C023"
+ }
+]
