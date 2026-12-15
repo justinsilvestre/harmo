@@ -68,7 +68,7 @@ def places_of(path, kinds):
 
     The kind "six_four_lapse" is a lapse of a local tonic that a tonic six-four brought in: a "lapse" of a key within
     SIX_FOUR_SPAN quarter notes after a "six_four_sign" of the same key, the place where the six-four's stage differs
-    from what the alternative of decision 19 gives."""
+    from what the alternative of decision 19 gives. Such a lapse is not counted among decision 17's lapses."""
     places, signs = collections.defaultdict(set), collections.defaultdict(list)
     lines = [line.split() for line in pathlib.Path(path).read_text().splitlines()]
     for piece, _, kind, start, at, key in lines:
@@ -76,7 +76,7 @@ def places_of(path, kinds):
             signs[(piece, key)].append(float(at))
     for piece, _, kind, start, at, key in lines:
         if kind == "lapse" and any(0 < float(at) - t <= SIX_FOUR_SPAN for t in signs[(piece, key)]):
-            kind = "six_four_lapse" if "six_four_lapse" in kinds else kind
+            kind = "six_four_lapse"
         if kind in kinds and key != "-":
             first = float(start) if kind == "named_anew" else float(at)
             places[piece].add((first, float(at), key_of(key), kind))
@@ -107,7 +107,7 @@ def rows_of(compare, places):
                 moment = max(start, min(p[0] for p in hits))
                 frame = int(round(moment * 8))
                 out.append({"piece": row["piece"], "place": row["place"], "time": frame / 8, "first_frame": frame,
-                            "frames": row["first_frame"] + row["frames"] - frame, "first": labels[side][0][0],
+                            "frames": max(1, row["first_frame"] + row["frames"] - frame), "first": labels[side][0][0],
                             "judged": label, "verdict": VERDICTS[letters[0]], "layer": "chord",
                             "kinds": sorted({p[3] for p in hits})})
     return added, dropped, drawable
