@@ -1,0 +1,364 @@
+[
+ {
+  "name": "C001",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 104.0,
+  "measure": "27",
+  "judging_point": 112.0,
+  "experts": [
+   "B: V6"
+  ],
+  "chord": "v in G# (G-sharp major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "time": 118.0,
+  "measure": "40",
+  "judging_point": 126.0,
+  "experts": [
+   "A: V7"
+  ],
+  "chord": "bIII64 in F# (F-sharp major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "early-choral-bach-johann-sebastian-chorales-062",
+  "time": 35.5,
+  "measure": "10",
+  "judging_point": 43.5,
+  "experts": [
+   "b: V7",
+   "b: V7"
+  ],
+  "chord": "V64 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 490.5,
+  "measure": "123",
+  "judging_point": 498.5,
+  "experts": [
+   "E: viio/ii"
+  ],
+  "chord": "i64 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 276.5,
+  "measure": "139",
+  "judging_point": 284.5,
+  "experts": [
+   "C: ii",
+   "C: viio"
+  ],
+  "chord": "V43/VI in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 809.25,
+  "measure": "263",
+  "judging_point": 817.25,
+  "experts": [
+   "Bb: V7",
+   "Bb: V7"
+  ],
+  "chord": "viiø65/ii in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 127.5,
+  "measure": "32",
+  "judging_point": 135.5,
+  "experts": [
+   "Eb: V7",
+   "Eb: V7"
+  ],
+  "chord": "V7/vi in Gb (G-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 254.0,
+  "measure": "64",
+  "judging_point": 262.0,
+  "experts": [
+   "e: i"
+  ],
+  "chord": "V43/IV in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 125.375,
+  "measure": "32",
+  "judging_point": 133.375,
+  "experts": [
+   "Eb: ii65",
+   "Eb: ii65"
+  ],
+  "chord": "V7 in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 26.5,
+  "measure": "9",
+  "judging_point": 34.5,
+  "experts": [
+   "Eb: viio6"
+  ],
+  "chord": "V43/V in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 94.25,
+  "measure": "32",
+  "judging_point": 102.25,
+  "experts": [
+   "A: V7"
+  ],
+  "chord": "vi6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 120.75,
+  "measure": "41",
+  "judging_point": 128.75,
+  "experts": [
+   "f: V7"
+  ],
+  "chord": "iio in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "time": 18.5,
+  "measure": "6",
+  "judging_point": 26.5,
+  "experts": [
+   "F: vi"
+  ],
+  "chord": "i64 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "time": 185.0,
+  "measure": "73",
+  "judging_point": 193.0,
+  "experts": [
+   "C: V2"
+  ],
+  "chord": "V7/V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "time": 31.25,
+  "measure": "21",
+  "judging_point": 39.25,
+  "experts": [
+   "a: iio64"
+  ],
+  "chord": "vi6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 380.5,
+  "measure": "191",
+  "judging_point": 388.5,
+  "experts": [
+   "C: ii65",
+   "C: ii65"
+  ],
+  "chord": "viio6/IV in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 240.5,
+  "measure": "121",
+  "judging_point": 248.5,
+  "experts": [
+   "C: I6",
+   "C: I6"
+  ],
+  "chord": "ii43 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "time": 30.0,
+  "measure": "9",
+  "judging_point": 38.0,
+  "experts": [
+   "F: I64"
+  ],
+  "chord": "VII64 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 679.0,
+  "measure": "170",
+  "judging_point": 687.0,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "vio6 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 272.5,
+  "measure": "91",
+  "judging_point": 280.5,
+  "experts": [
+   "Ab: I"
+  ],
+  "chord": "viio6/V in db (D-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "time": 42.0,
+  "measure": "29",
+  "judging_point": 50.0,
+  "experts": [
+   "a: V"
+  ],
+  "chord": "viio6 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "early-choral-bach-johann-sebastian-chorales-062",
+  "time": 36.0,
+  "measure": "10",
+  "judging_point": 44.0,
+  "experts": [
+   "b: I",
+   "b: I"
+  ],
+  "chord": "viio6/vi in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 325.0,
+  "measure": "61",
+  "judging_point": 333.0,
+  "experts": [
+   "Bb: bVI"
+  ],
+  "chord": "viio6/VII in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "early-choral-bach-johann-sebastian-chorales-180",
+  "time": 19.0,
+  "measure": "5",
+  "judging_point": 27.0,
+  "experts": [
+   "d: IV6"
+  ],
+  "chord": "ii43 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 137.5,
+  "measure": "35",
+  "judging_point": 145.5,
+  "experts": [
+   "Bb: V7",
+   "Bb: V7"
+  ],
+  "chord": "III2 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "time": 96.0,
+  "measure": "33",
+  "judging_point": 104.0,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "VI64 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 67.25,
+  "measure": "23",
+  "judging_point": 75.25,
+  "experts": [
+   "a: V7"
+  ],
+  "chord": "I+6 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 85.5,
+  "measure": "29",
+  "judging_point": 93.5,
+  "experts": [
+   "Ab: I65"
+  ],
+  "chord": "vi64 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 273.5,
+  "measure": "69",
+  "judging_point": 281.5,
+  "experts": [
+   "e: iv"
+  ],
+  "chord": "I in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1179.0,
+  "measure": "295",
+  "judging_point": 1187.0,
+  "experts": [
+   "e: V7"
+  ],
+  "chord": "V7/ii in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 160.0,
+  "measure": "54",
+  "judging_point": 168.0,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "vi6 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 364.0,
+  "measure": "183",
+  "judging_point": 372.0,
+  "experts": [
+   "C: I64",
+   "C: I64"
+  ],
+  "chord": "ii in C (C major), as a Roman numeral"
+ }
+]

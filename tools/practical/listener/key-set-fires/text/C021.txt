@@ -1,0 +1,33 @@
+C021: quartets-beethoven-ludwig-van-op059-no2-4, measure 276, time 1101.5 (quarter notes from the start)
+judging point: time 1109.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: ii65 in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1101.5
+--- expert (main)
+m274     1094.00   C: V7 [GMm7]
+m275     1096.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m274 1093.5: F2 F3
+  m274 1094: G2 G3
+  m274 1094.5: F2 F3 G3
+  m274 1095: E2 E3 A3
+  m274 1095.5: D2 D3 B3
+  m275 1096: C2 C3 C4
+  m275 1097.5: C3 E3 G3 [C4]
+  m275 1098: C3 E3 G3 [C4]
+  m275 1099: C6
+  m275 1099.5: C3 E3 G3 D6
+  m276 1100: C3 E3 G3 E6
+  m276 1101.5: C3 E3 G3 D6   <== the moment
+  m276 1102: C3 F3 A3 C6
+  m276 1103.5: C3 F3 B3 A5
+  m277 1104: C3 E3 C4 G5
+  m277 1105.5: C4 E4 G4 [G5]
+  m277 1106: C4 E4 G4 [G5]
+  m277 1107: C6
+  m277 1107.5: C4 E4 G4 D6
+  m278 1108: C4 E4 G4 E6
+  m278 1108.5: D6 [C4 E4 G4]
+  m278 1109: C6
+  m278 1109.5: C4 E4 G4 B5   (last onset heard by the judging point)

@@ -1,0 +1,63 @@
+C012: piano-sonatas-beethoven-ludwig-van-op110-1, measure 41, time 120.75 (quarter notes from the start)
+judging point: time 128.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V7
+chord to judge: iio in F (F major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 120.75
+--- expert (main)
+m39       114.00   f: VI [DbM]
+m40       117.00   f: i [Fm]
+m41       120.00   f: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m38 113: Eb3 Eb5 [Eb2 Eb6]
+  m39 114: Db2 Db6
+  m39 115: Db3 [Db2 Db6]
+  m39 116: Db5 [Db2 Db3 Db6]
+  m40 117: C2 C3 C5 C6
+  m40 117.25: F3 Ab3 [C5 C6]
+  m40 117.5: F3 Ab3 [C5 C6]
+  m40 117.75: F3 Ab3 [C5 C6]
+  m40 118: C3 [C5 C6]
+  m40 118.25: F3 Ab3 [C5 C6]
+  m40 118.5: F3 Ab3 Ab5
+  m40 118.75: F3 Ab3 [Ab5]
+  m40 119: C3 Ab5
+  m40 119.25: F3 Ab3 [Ab5]
+  m40 119.5: F3 Ab3 [Ab5]
+  m40 119.75: F3 Ab3 Ab5
+  m41 120: C3 E5 G5 Bb5 Db6
+  m41 120.25: G3 Bb3 [E5 G5 Bb5 Db6]
+  m41 120.5: G3 Bb3 [E5 G5 Bb5 Db6]
+  m41 120.75: G3 Bb3 [E5 G5 Bb5 Db6]   <== the moment
+  m41 121: C3 E5 G5 Bb5
+  m41 121.25: G3 Bb3 [E5 G5 Bb5]
+  m41 121.5: G3 Bb3 [E5 G5 Bb5]
+  m41 121.75: G3 Bb3 [E5 G5 Bb5]
+  m41 122: C3 [E5 G5 Bb5]
+  m41 122.25: G3 Bb3 [E5 G5 Bb5]
+  m41 122.5: G3 Bb3 [E5 G5 Bb5]
+  m41 122.75: G3 Bb3 [E5 G5 Bb5]
+  m42 123: C3 E5 G5 Bb5
+  m42 123.25: E3 G3 [E5 G5 Bb5]
+  m42 123.5: E3 G3 [E5 G5 Bb5]
+  m42 123.75: E3 G3 [E5 G5 Bb5]
+  m42 124: C3 [E5 G5 Bb5]
+  m42 124.25: E3 G3 [E5 G5 Bb5]
+  m42 124.5: E3 G3 G5
+  m42 124.75: E3 G3 [G5]
+  m42 125: C3 G5
+  m42 125.25: E3 G3 [G5]
+  m42 125.5: E3 G3 [G5]
+  m42 125.75: E3 G3 G5
+  m43 126: C3 C5 F5 Ab5 C6
+  m43 126.25: F3 Ab3 [C5 F5 Ab5 C6]
+  m43 126.5: F3 Ab3 [C5 F5 Ab5 C6]
+  m43 126.75: F3 Ab3 [C5 F5 Ab5 C6]
+  m43 127: C3 C5 F5 Ab5
+  m43 127.25: F3 Ab3 [C5 F5 Ab5]
+  m43 127.5: F3 Ab3 [C5 F5 Ab5]
+  m43 127.75: F3 Ab3 [C5 F5 Ab5]
+  m43 128: C3 [C5 F5 Ab5]
+  m43 128.25: F3 Ab3 [C5 F5 Ab5]
+  m43 128.5: F3 Ab3 [C5 F5 Ab5]
+  m43 128.75: F3 Ab3 [C5 F5 Ab5]   (last onset heard by the judging point)
