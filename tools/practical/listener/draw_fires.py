@@ -36,7 +36,7 @@ ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7}
 TARGET = re.compile(r"^([b#]*)([IViv]+)")
 SIX_FOUR_SPAN = 12.0
 # The kinds that act on the chord in whatever key it is named: every reading added or dropped where they fire is drawn.
-KEYLESS = {"line_rest", "ninth"}
+KEYLESS = {"line_rest", "ninth", "altered"}
 
 
 def key_of(name):

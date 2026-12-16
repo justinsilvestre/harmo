@@ -1,0 +1,83 @@
+C025: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 295, time 596.5 (quarter notes from the start)
+judging point: time 604.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V | C: V7
+chord to judge: I2 in G (G major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 596.5
+--- expert (main)
+m293      590.00   C: viio7 [Bdd7]
+m294      591.00   C: I [CM]
+m294      593.00   C: vi [Am]
+m295      594.00   C: ii6 [Dm]
+m295      596.00   C: V [GM]
+--- expert (B)
+m293      590.00   C: viio [Bd]
+m294      591.00   C: I [CM]
+m294      593.00   C: vi [Am]
+m295      594.00   C: ii6 [Dm]
+m295      596.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m293 588.5: C#3 [F#5]
+  m293 588.75: D3 [F#5]
+  m293 589: E3
+  m293 589.25: D3
+  m293 589.5: C#3
+  m293 589.75: D3
+  m293 590: B1 F5
+  m293 590.25: B2 [F5]
+  m293 590.5: A2 [F5]
+  m293 590.75: B2 E5
+  m293 590.875: F5 [B2]
+  m294 591: C2 E5
+  m294 591.25: C3 [E5]
+  m294 591.5: B2 [E5]
+  m294 591.75: C3 [E5]
+  m294 592: D3
+  m294 592.25: C3
+  m294 592.5: B2
+  m294 592.75: C3
+  m294 593: A1 C5
+  m294 593.25: A2 [C5]
+  m294 593.5: G#2 [C5]
+  m294 593.75: A2 B4
+  m294 593.875: C5 [A2]
+  m295 594: F1 D5
+  m295 594.25: F2 [D5]
+  m295 594.5: E2 [D5]
+  m295 594.75: F2 [D5]
+  m295 595: G2 F5
+  m295 595.25: F2 [F5]
+  m295 595.5: E2 [F5]
+  m295 595.75: F2 [F5]
+  m295 596: G1 D4 F4 B4
+  m295 596.25: G2 [D4 F4 B4]
+  m295 596.5: F#2 [D4 F4 B4]   <== the moment
+  m295 596.75: G2 [D4 F4 B4]
+  m296 597: C2 E4 G4 C5
+  m296 597.25: D2 [E4 G4 C5]
+  m296 597.5: E2 [E4 G4 C5]
+  m296 597.75: F2 [E4 G4 C5]
+  m296 598: G2
+  m296 598.25: A2
+  m296 598.5: B2
+  m296 598.75: C3
+  m296 599: C2
+  m297 600: G3 A5
+  m297 600.25: E4 G5
+  m297 600.5: D#4 F#5
+  m297 600.75: E4 G5
+  m297 601: D#4 F#5
+  m297 601.25: E4 G5
+  m297 601.5: D#4 F#5
+  m297 601.75: E4 G5
+  m297 602: D#4 F#5
+  m297 602.25: E4 G5
+  m297 602.5: D#4 F#5
+  m297 602.75: E4 G5
+  m298 603: G3 G5
+  m298 603.25: D4 F5
+  m298 603.5: C#4 E5
+  m298 603.75: D4 F5
+  m298 604: C#4 E5
+  m298 604.25: D4 F5
+  m298 604.5: C#4 E5   (last onset heard by the judging point)

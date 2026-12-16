@@ -4,14 +4,17 @@
 //! 224), and a triad whose root has not sounded is held as an unsettled reading of the members heard, since
 //! "either analysis is correct" for IV against ii6 without its root (p. 122). But "neither root nor 7th can be
 //! omitted without losing the flavor of the seventh chord" (p. 224), so a seventh chord is not in play until
-//! both have sounded. A member's letter sounding altered rules the chord out, as F♯ does D minor: where the
-//! chord would enter, whether or not the member itself sounds; as the chord goes on, unless the member sounds
-//! with it, where the altered note is a chromatic tone beside the member, however spelled, or unless its own
-//! line passes through it or turns on it by step, as a chromatic passing or neighbor tone does (G–G♯–A over C
-//! major; KPA p. 187): the note is then a nonchord tone, not the member altered. Where the chord would enter,
-//! such a tone is a nonchord tone too if the member sounds with it, as D♯ passing from E to C♯ over D major's
-//! root, since an accented embellishment "appears at the very start of the chord" (Burstein and Straus 2016,
-//! p. 128); where the member does not sound, the chord the altered note would leave out is not stated.
+//! both have sounded. A member's letter sounding altered rules the chord out where the member itself does not
+//! sound with it, as F♯ does D minor: the altered note takes the member's place. Where the chord would enter, that
+//! holds whether or not the note is a nonchord tone of some kind, since the chord the altered note would leave out
+//! is not stated; as the chord goes on, a note whose own line passes through it or turns on it by step is a
+//! chromatic passing or neighbor tone (G–G♯–A over C major; KPA p. 187), not the member altered. Where the member
+//! sounds with it, the altered note is a note outside the chord like any other, judged by its kind
+//! (`unresolved`): a nonchord tone is "a tone, either diatonic or chromatic, that is not a member of the chord"
+//! (KPA p. 185), of any kind, and an accented one "appears at the very start of the chord" (Burstein
+//! and Straus 2016, p. 128), as D♯ passing from E to C♯ over D major's root. A note is read by its pitch here, as
+//! by the listener, who "is entirely unaware of the enharmonic spelling" (KPA p. 404): a note enharmonic with a
+//! member is that member, and a member sounds however it is spelled.
 //!
 //! The fifth that may be left out is the perfect fifth. An augmented triad whose fifth has not sounded has the
 //! notes of the major triad on its root, which "E♭–G, fifth not heard" names as one unsettled reading
@@ -23,7 +26,8 @@
 //! sounds by then is heard as part of the chord from its start (p. 219).
 
 use crate::engine::chord::hooks::ChordSliceContext;
-use crate::pitch::{Tpc, letter_index};
+use crate::engine::search::listener::fires;
+use crate::pitch::{Tpc, letter_index, pitch_class};
 use crate::rules::chord::nonchord_tone::{NonchordKind, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::slicing::SliceNote;
@@ -69,6 +73,30 @@ pub fn missing(context: &ChordSliceContext) -> Option<Missing> {
         let kind = line.kind(false, false);
         matches!(kind, Some(NonchordKind::PassingTone | NonchordKind::NeighboringTone))
     };
+    let sounds = |tpc: Tpc| context.slice.notes.iter().any(|note| pitch_class(note.tpc) == pitch_class(tpc));
+    let against = |heard: Tpc| move |&tpc: &Tpc| letter_index(heard) == letter_index(tpc) && heard != tpc;
+    let judged = context.slice.notes.iter().filter(|note| {
+        let is_member = chord.member_index_enharmonic(note.tpc).is_some();
+        let is_struck = context.is_opening || note.attacked;
+        is_struck && !is_member && (context.is_opening || !is_chromatic_tone(note))
+    });
+    let is_altered = |heard: Tpc| members.iter().filter(|&&tpc| !sounds(tpc)).any(against(heard));
+    let altered = judged.map(|note| note.tpc).any(is_altered);
+    if !altered && fires::is_on() && was_altered(context, &members) {
+        fires::print("altered", context.slice.start, context.slice.start, None);
+    }
+    altered.then_some(Missing::Altered)
+}
+
+/// Reports whether a member's letter sounded altered as the test read it before notes were judged by pitch and
+/// by kind beside a member sounding: at the chord's first slice, any note on a member's letter unless a chromatic
+/// passing or neighbor tone beside the member; as it goes on, a note struck on the letter of a member not
+/// sounding as spelled.
+fn was_altered(context: &ChordSliceContext, members: &[Tpc]) -> bool {
+    let is_chromatic_tone = |note: &&SliceNote| {
+        let kind = NoteLine::of(context.slices, context.index, note).kind(false, false);
+        matches!(kind, Some(NonchordKind::PassingTone | NonchordKind::NeighboringTone))
+    };
     let sounds = |tpc: Tpc| context.slice.notes.iter().any(|note| note.tpc == tpc);
     let against = |heard: Tpc| move |&tpc: &Tpc| letter_index(heard) == letter_index(tpc) && heard != tpc;
     let beside_member = |note: &&SliceNote| members.iter().filter(|&&tpc| sounds(tpc)).any(against(note.tpc));
@@ -78,7 +106,7 @@ pub fn missing(context: &ChordSliceContext) -> Option<Missing> {
     });
     let is_altered =
         |heard: Tpc| members.iter().filter(|&&tpc| context.is_opening || !sounds(tpc)).any(against(heard));
-    judged.map(|note| note.tpc).any(is_altered).then_some(Missing::Altered)
+    judged.map(|note| note.tpc).any(is_altered)
 }
 
 fn is_seventh_chord(quality: Quality) -> bool {
