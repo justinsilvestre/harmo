@@ -60,10 +60,33 @@ fn hear_segment(
     before: ChordListening,
 ) -> Result<ChordListening, Ruled> {
     let is_opening = segment.start as usize == moment.index;
-    let mut context =
-        ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);
+    let mut context = ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening)
+        .over(segment.held_bass)
+        .since(segment.start as usize);
     context.members_heard = segment.members_heard;
-    hear(&context, before)
+    let result = hear(&context, before);
+    if super::fires::is_on() {
+        report_change_beat(moment, segment, (&context, before), &result);
+    }
+    result
+}
+
+/// Prints where hearing the notes of the beat together in the test of a change (decision 9) rules a chord out
+/// that the test of one slice keeps, or the other way round.
+fn report_change_beat(
+    moment: &Moment,
+    segment: &ChordSegment,
+    (context, before): (&ChordSliceContext, ChordListening),
+    result: &Result<ChordListening, Ruled>,
+) {
+    let bits = super::alternative::bits();
+    super::alternative::set(bits ^ Alternative::ChangeOneSlice as u32);
+    let other = hear(context, before);
+    super::alternative::set(bits);
+    if other.is_ok() != result.is_ok() {
+        let start = moment.slices[segment.start as usize].start;
+        super::fires::print("change_beat", start, moment.slice().start, None);
+    }
 }
 
 impl ChordsHeard {

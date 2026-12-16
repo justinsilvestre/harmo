@@ -181,6 +181,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::PicardyMajor, v != 0.0),
     },
     Setting {
+        name: "listener_alt_change_one_slice",
+        get: |c| alternative_switch(c, Alternative::ChangeOneSlice),
+        set: |c, v| set_alternative(c, Alternative::ChangeOneSlice, v != 0.0),
+    },
+    Setting {
         name: "listener_alt_line_rests",
         get: |c| alternative_switch(c, Alternative::LineRests),
         set: |c, v| set_alternative(c, Alternative::LineRests, v != 0.0),

@@ -39,7 +39,7 @@ SIX_FOUR_SPAN = 12.0
 # The kinds whose effect runs on after the place: clearing the settled keys at a restart changes what the opening
 # reading admits from there on, so every reading added or dropped from the place to the piece's end is drawn.
 ONWARD = {"settled_cleared"}
-KEYLESS = {"line_rest", "unanswered", "ninth", "altered", "pedal_rest", "settled_cleared"}
+KEYLESS = {"line_rest", "unanswered", "ninth", "altered", "pedal_rest", "settled_cleared", "change_beat"}
 
 
 def key_of(name):
