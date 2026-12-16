@@ -1,0 +1,54 @@
+C079: quartets-beethoven-ludwig-van-op059-no2-2, measure 135, time 536.875 (quarter notes from the start)
+judging point: time 544.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: I
+chord to judge: IV2 in E (E major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-2 around 536.875
+--- expert (main)
+m133      530.00   E: V65 [BMm7]
+m134      532.00   E: I [EM]
+m134      534.00   E: viio [D#d]
+m135      536.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m133 529: E2 B4 G#5 [E3]
+  m133 529.333: D#3 [E2 B4 G#5]
+  m133 529.667: E3 [D#3 B4 G#5]
+  m133 530: E2 D#3 A4 [G#5]
+  m133 530.333: E2 [D#3 A4 G#5]
+  m133 530.667: E2 [E2 D#3 A4 G#5]
+  m133 531: E2 F#5 [D#3 A4]
+  m133 531.333: C#3 [E2 A4 F#5]
+  m133 531.667: D#3 [C#3 A4 F#5]
+  m134 532: E2 E3 G#4 E5
+  m134 532.333: E2 [E3 G#4 E5]
+  m134 532.667: E2 [E2 E3 G#4 E5]
+  m134 533: E2 B4 G#5 [E3]
+  m134 533.333: D#3 [E2 B4 G#5]
+  m134 533.667: E3 [D#3 B4 G#5]
+  m134 534: E2 D#3 A4 [G#5]
+  m134 534.333: E2 [D#3 A4 G#5]
+  m134 534.667: E2 [E2 D#3 A4 G#5]
+  m134 535: E2 F#5 [D#3 A4]
+  m134 535.333: C#3 [E2 A4 F#5]
+  m134 535.667: D#3 [C#3 A4 F#5]
+  m135 536: E2 E3 G#4 E5
+  m135 536.333: F#3 [E2 G#4 E5]
+  m135 536.667: G#3 [F#3 G#4 E5]   <== the moment, at time 536.875, while these notes sound
+  m135 537: A3 [G#4 E5]
+  m135 537.333: B3 [G#4 E5]
+  m135 537.667: C#4 [B3 G#4 E5]
+  m135 538: B3 E5 G#5
+  m135 538.333: A3 [B3 E5 G#5]
+  m135 538.667: G#3 [A3 B3 E5 G#5]
+  m135 539: F#3 [B3 E5 G#5]
+  m135 539.333: E3 [B3 E5 G#5]
+  m135 539.667: D#3 [E3 B3 E5 G#5]
+  m136 540: C#3 A3 A4 A5 C#6
+  m136 540.333: B2 [A3 A4 A5 C#6]
+  m136 540.667: A2 [B2 A3 A4 A5 C#6]
+  m136 541: G#2 C#4 [A4 A5 C#6]
+  m136 541.333: F#2 [C#4 A4 A5 C#6]
+  m136 541.667: E2 [F#2 C#4 A4 A5 C#6]
+  m136 542: D#2 F#3 [A4 A5 C#6]
+  m136 543: E2 G#3 G#4 B5
+  m137 544: F#2 A3 D#4 A5   (last onset heard by the judging point)

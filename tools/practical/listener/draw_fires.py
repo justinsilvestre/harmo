@@ -7,7 +7,8 @@ piece at a time, each line prefixed with the piece: `PIECE FIRE KIND START AT KE
 where it is offered at the moment the condition fired, AT (for a chord named anew, any moment from where the chord
 began, START, to AT), and is about the key the condition acted on: named in that key, or applied to it, as "C: V/V"
 is about G. A condition on the chord in whatever key it is named, such as "line_rest", prints no key (`-`), and every
-reading added or dropped at the moment it fired is drawn. The readings offered elsewhere, or about other keys, are
+reading added or dropped at the moment it fired is drawn. A condition that rules a chord out (`CHORDED`) names the
+chord in place of a key, and the readings drawn are tied to it (`ties`). The readings offered elsewhere, or about other keys, are
 knock-on effects of the states held earlier, and are left out.
 
 As tools/practical/listener/draw.py otherwise: the compare file is `harmo compare-runs ALTERNATIVE.json CHANGE.json
@@ -40,6 +41,12 @@ SIX_FOUR_SPAN = 12.0
 # reading admits from there on, so every reading added or dropped from the place to the piece's end is drawn.
 ONWARD = {"settled_cleared"}
 KEYLESS = {"line_rest", "unanswered", "ninth", "altered", "pedal_rest", "settled_cleared"}
+# The kinds that rule a chord out, whose places name the chord as the pitch classes of its root and third,
+# `ROOT:THIRD`, in place of a key. A reading dropped there is drawn where its root is the chord's root and it is a
+# seventh chord, the chord ruled out, in whatever key it is named; a reading added there, where its root is the
+# chord's root or third, the root of a triad the chord contains.
+CHORDED = {"seventh_stated"}
+SEVENTH = re.compile(r"(7|65|43|42|2)$")
 
 
 def key_of(name):
@@ -70,6 +77,35 @@ def keys_named(label):
     return keys
 
 
+def root_of(label):
+    """Returns the pitch class of the root a label such as "C: vi65" or "g: V7/IV" names, or None."""
+    name, numeral = label.split(": ", 1)
+    key = key_of(name)
+    parts = numeral.split("/")
+    for target in reversed(parts[1:]):
+        key = tonicized(key, target)
+        if key is None:
+            return None
+    match = TARGET.match(parts[0])
+    if not match or match.group(2).upper() not in ROMAN:
+        return None
+    degree = ROMAN[match.group(2).upper()]
+    shift = match.group(1).count("#") - match.group(1).count("b")
+    raised = key[1] == "minor" and degree == 7 and match.group(2).islower()
+    return (key[0] + SCALES[key[1]][degree - 1] + shift + raised) % 12
+
+
+def ties(place, label, side):
+    """Reports whether a reading added or dropped at a place is about what the condition acted on there."""
+    if place[3] not in CHORDED:
+        return place[2] is None or place[2] in keys_named(label)
+    root, third = place[2]
+    numeral = label.split(": ", 1)[1].split("/")[0]
+    if side == "dropped":
+        return root_of(label) == root and SEVENTH.search(numeral) is not None
+    return root_of(label) in (root, third)
+
+
 def places_of(path, kinds):
     """Returns, by piece, each place fired by one of the kinds: (first moment, last moment, key, kind).
 
@@ -87,7 +123,8 @@ def places_of(path, kinds):
         if kind in kinds and (key != "-" or kind in KEYLESS or kind.startswith("entry_")):
             first = float(start) if kind == "named_anew" else float(at)
             last = float("inf") if kind in ONWARD else float(at)
-            places[piece].add((first, last, None if key == "-" else key_of(key), kind))
+            about = tuple(map(int, key.split(":"))) if kind in CHORDED else None if key == "-" else key_of(key)
+            places[piece].add((first, last, about, kind))
     return places
 
 
@@ -106,9 +143,9 @@ def rows_of(compare, places):
             for label, letters in labels[side]:
                 if label in others:
                     continue
-                about = keys_named(label)
+                side_name = "added" if out is added else "dropped"
                 hits = [p for p in places.get(row["piece"], ())
-                        if p[0] < end and start <= p[1] and (p[2] is None or p[2] in about)]
+                        if p[0] < end and start <= p[1] and ties(p, label, side_name)]
                 if not hits:
                     continue
                 for place in hits:

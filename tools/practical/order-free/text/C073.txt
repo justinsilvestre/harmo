@@ -1,0 +1,42 @@
+C073: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied, measure 45, time 176.25 (quarter notes from the start)
+judging point: time 184.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V7
+chord to judge: I64 in Ab (A-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied around 176.25
+--- expert (main)
+m44       172.00   Ab: I [AbM]
+m45       176.00   Ab: V7 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m43 168.5: F3 Ab3 [Db5]
+  m43 169: Ab2 Db4 Ab4
+  m43 169.5: F3 Ab3 Ab4
+  m43 170: Ab1 F4
+  m43 170.5: F3 Ab3 Ab4
+  m43 171: Ab2 Db4 Db5
+  m43 171.5: F3 Ab3 F5
+  m44 172: Ab1 Eb4 Eb5
+  m44 172.5: Eb3 C4 [Eb5]
+  m44 173: Ab2 Eb4 C5
+  m44 173.5: Eb3 Ab3 C5
+  m44 174: Ab1 Eb4 Ab4
+  m44 174.5: Eb3 C4 [Ab4]
+  m44 175: Ab2 Eb4
+  m44 175.5: Eb3 Ab3 Ab4
+  m45 176: Eb2 Eb4 G4   <== the moment, at time 176.25, while these notes sound
+  m45 176.5: Eb3 Db4 [G4]
+  m45 177: Eb3 Eb4 Bb4
+  m45 177.5: Eb3 Bb3 Bb4
+  m45 178: Eb2 Eb4 G4
+  m45 178.5: Eb3 Db4 [G4]
+  m45 179: Eb3 Eb4
+  m45 179.5: Eb3 Bb3 Eb4
+  m46 180: Ab1 Eb4 Ab4
+  m46 180.5: Eb3 C4 [Ab4]
+  m46 181: Ab2 Eb4 C5
+  m46 181.5: Eb3 Ab3 Eb5
+  m46 182: Ab1 Eb4 C5
+  m46 182.5: Eb3 C4 [C5]
+  m46 183: Ab2 Eb4
+  m46 183.5: Eb3 Ab3 C5
+  m47 184: F2 C5 Ab5   (last onset heard by the judging point)

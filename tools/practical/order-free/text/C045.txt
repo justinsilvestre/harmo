@@ -1,0 +1,102 @@
+C045: quartets-beethoven-ludwig-van-op131-4, measure 242, time 956 (quarter notes from the start)
+judging point: time 964 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I
+chord to judge: I in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-4 around 956
+--- expert (main)
+m238      948.00   A: V [EM]
+m242      956.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m238 948: E5
+  m238 948.5: E5
+  m238 949.5: F5
+  m238 949.75: E5
+  m239 950: E5
+  m239 950.5: F5
+  m239 950.75: E5
+  m239 951: E5
+  m239 951.5: F#5
+  m239 951.75: E5
+  m240 952: E5
+  m240 952.167: F#5
+  m240 952.333: E5
+  m240 952.5: F#5
+  m240 952.667: E5
+  m240 952.833: F#5
+  m240 953: E5
+  m241 954: E5
+  m241 954.75: D#5
+  m241 955: D5
+  m241 955.25: E4
+  m241 955.75: E5
+  m242 956: A2 E3 A3 C#4 A4 C#5   <== the moment
+  m242 956.062: C#3 [E3 A3 C#4 A4 C#5]
+  m242 956.125: E3 [E3 A3 C#4 A4 C#5]
+  m242 956.5: A2 E3 A3 C#4 A4 [C#5]
+  m242 956.562: C#3 [E3 A3 C#4 A4 C#5]
+  m242 956.625: E3 [E3 A3 C#4 A4 C#5]
+  m242 956.75: B4 [E3 A3 C#4 A4]
+  m242 956.875: C#5 [E3 A3 C#4 A4]
+  m242 957: A2 C#6 [E3 A3 C#4 A4]
+  m242 957.062: C#3 [E3 A3 C#4 A4 C#6]
+  m242 957.125: E3 [E3 A3 C#4 A4 C#6]
+  m242 957.5: A2 E3 B3 B4 [C#6]
+  m242 957.562: C#3 [E3 B3 B4 C#6]
+  m242 957.625: E3 [E3 B3 B4 C#6]
+  m242 957.75: A3 A4 B5
+  m242 957.875: C#6 [A3 A4]
+  m243 958: B2 G#3 E4 G#4
+  m243 958.062: D3 [G#3 E4 G#4]
+  m243 958.125: E3 [G#3 E4 G#4]
+  m243 958.5: B2 G#3 G#4 [E4]
+  m243 958.562: D3 [G#3 E4 G#4]
+  m243 958.625: E3 [G#3 E4 G#4]
+  m243 958.75: D#4 [G#3 G#4]
+  m243 958.875: E4 [G#3 G#4]
+  m243 959: B2 D5 [G#3 G#4]
+  m243 959.062: D3 [G#3 G#4 D5]
+  m243 959.125: E3 [G#3 G#4 D5]
+  m243 959.5: B2 A3 A4 [D5]
+  m243 959.562: D3 [A3 A4 D5]
+  m243 959.625: E3 [A3 A4 D5]
+  m243 959.75: G#3 G#4 C5
+  m243 959.875: D5 [G#3 G#4]
+  m244 960: G#2 D4 E4 D5
+  m244 960.062: B2 [D4 E4 D5]
+  m244 960.125: E3 [D4 E4 D5]
+  m244 960.375: D#4 [D4 D5]
+  m244 960.438: E4 [D4 D5]
+  m244 960.5: G#2 E3 D4 B4 D5
+  m244 960.562: B2 [E3 D4 B4 D5]
+  m244 960.625: E3 [E3 D4 B4 D5]
+  m244 960.875: A#4 [E3 D4 D5]
+  m244 960.938: B4 [E3 D4 D5]
+  m244 961: G#2 B5 [E3 D4 D5]
+  m244 961.062: B2 [E3 D4 D5 B5]
+  m244 961.125: E3 [E3 D4 D5 B5]
+  m244 961.5: G#2 E4 E5 [B5]
+  m244 961.562: B2 [E4 E5 B5]
+  m244 961.625: E3 [E4 E5 B5]
+  m244 961.75: D4 D5 A#5
+  m244 961.875: B5 [D4 D5]
+  m245 962: A2 E3 C#4 E4 C#5
+  m245 962.062: C#3 [E3 C#4 E4 C#5]
+  m245 962.125: E3 [E3 C#4 E4 C#5]
+  m245 962.5: A2 E3 C#4 E4 C#5 [E4]
+  m245 962.562: C#3 [E3 C#4 E4 C#5]
+  m245 962.625: E3 [E3 C#4 E4 C#5]
+  m245 962.75: D#4 [E3 C#4 E4 C#5]
+  m245 962.875: E4 [E3 C#4 E4 C#5]
+  m245 963: A2 E5 [E3 C#4 E4 C#5]
+  m245 963.062: C#3 [E3 C#4 E4 C#5 E5]
+  m245 963.125: E3 [E3 C#4 E4 C#5 E5]
+  m245 963.375: D#5 [E3 C#4 E4 C#5]
+  m245 963.438: E5 [E3 C#4 E4 C#5]
+  m245 963.5: A2 D4 D5 A5
+  m245 963.562: C#3 [D4 D5 A5]
+  m245 963.625: E3 [D4 D5 A5]
+  m245 963.75: C#4 C#5 [A5]
+  m245 963.875: G#5 [C#4 C#5]
+  m245 963.938: A5 [C#4 C#5]
+  m246 964: C#2 E4 A4 A5   (last onset heard by the judging point)

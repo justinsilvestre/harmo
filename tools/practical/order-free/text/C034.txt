@@ -1,0 +1,67 @@
+C034: openscore-liedercorpus-wolf-hugo-eichendorff-lieder-15-unfall, measure 25, time 46.875 (quarter notes from the start)
+judging point: time 54.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: VI6
+chord to judge: bVII6 in F (F major), as a Roman numeral
+
+=== openscore-liedercorpus-wolf-hugo-eichendorff-lieder-15-unfall around 46.875
+--- expert (main)
+m22        40.50   bb: i [Bbm]
+m22        41.50   bb: VI7 [GbMM7]
+m23        42.50   bb: V [FM]
+m24        44.50   bb: I [BbM]
+m24        45.50   g: III? [Bbother]
+m25        46.50   g: VI6 [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 38.875: Db5 [E5 Gb5 A5 C6]
+  m21 39: Eb5
+  m21 39.375: Gb5
+  m21 39.5: C5 E5 Gb5 A5 F6
+  m21 39.6667: E5 Gb5 A5 E6 [C5]
+  m21 39.8333: E5 Gb5 A5 Eb6 [C5]
+  m21 40: E5 F5 A5 D6 [C5]
+  m21 40.1667: E5 F5 A5 Db6 [C5]
+  m21 40.3333: E5 F5 A5 C6 [C5]
+  m22 40.5: Bb4
+  m22 40.875: Db5 F5 Bb5 F6 [Bb4]
+  m22 41: Bb4 Db5 F5 Bb5 F6 Bb6
+  m22 41.375: Bb4
+  m22 41.5: Bb4
+  m22 41.875: Gb4 Bb4 C5 Bb5 F6
+  m22 42: Gb4 Bb4 Db5 Bb5 F6 Bb6
+  m22 42.375: Eb5
+  m23 42.5: F5
+  m23 42.875: F4 C5 A5 C6 [F5]
+  m23 43: F4 C5 A5 C6 F6
+  m23 43.375: C4 C5 G5 Bb5 E6 [F4]
+  m23 43.5: F4 C5 F5 A5 F6
+  m23 44: F4
+  m24 44.5: Bb3 D4 F4 Bb4
+  m24 45: D4 F4 Bb4 [Bb3]
+  m24 45.375: D4 F4 Bb4 [Bb3 Bb4]
+  m24 45.5: A3 D4 F#4 Bb4 D5
+  m24 46: D4 F#4 Bb4 D5 [A3]
+  m24 46.375: D4 F#4 Bb4 D5 [A3 Bb4]
+  m25 46.5: G3 Eb4 Bb4 Eb5 G5   <== the moment, at time 46.875, while these notes sound
+  m25 47: Eb4 Bb4 Eb5 G5 [G3 Bb4]
+  m25 47.25: Bb4 [G3]
+  m25 47.375: Eb4 Bb4 Eb5 G5 [G3 Bb4]
+  m25 47.5: D5
+  m25 48: F#3 Bb3 D4 D5 F#5 Bb5 D6 [D5]
+  m26 48.5: G2 D3 G3 Bb3 E4
+  m26 49: D5 [G2 D3 G3 Bb3 E4]
+  m26 49.5: E4 [G2 D3 G3 Bb3 E4]
+  m26 49.75: F4 [G2 D3 G3 Bb3 E4]
+  m26 50: G4 [G2 D3 G3 Bb3 E4]
+  m26 50.375: Bb4 [G2 D3 G3 Bb3 E4]
+  m27 50.5: G#2 D3 G#3 Bb3 F4
+  m27 51: A2 A3 D4 [D3 F4]
+  m27 51.5: A2 G#3 B3 D4 E4 [A2]
+  m27 52: G3 A3 C#4 [A2 E4]
+  m28 52.5: D2 D3 F3 D4
+  m28 52.875: D6 [D4]
+  m28 53: G4 Bb4 D5 E5
+  m28 54: A3 C#4 G4 A4 [E5]
+  m28 54.1667: F5 [A3 C#4 G4 A4]
+  m28 54.3333: E5 [A3 C#4 G4 A4]
+  m29 54.5: D4 F4 D5
+  m29 54.875: Bb5   (last onset heard by the judging point)

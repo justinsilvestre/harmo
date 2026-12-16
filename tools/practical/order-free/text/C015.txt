@@ -1,0 +1,71 @@
+C015: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 326, time 690.875 (quarter notes from the start)
+judging point: time 698.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V | A: V
+chord to judge: I64 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 690.875
+--- expert (main)
+m323      684.50   A: V65/ii [F#Mm7]
+m324      686.50   A: ii [Bm]
+m324      688.00   A: V65 [EMm7]
+m325      688.50   A: I [AM]
+m325      689.50   A: V65 [EMm7]
+m325      690.00   A: I [AM]
+m326      690.50   A: V [EM]
+--- expert (B)
+m323      684.50   A: V65/ii [F#Mm7]
+m324      686.50   A: ii [Bm]
+m324      688.00   A: V65 [EMm7]
+m325      688.50   A: I [AM]
+m325      689.50   A: V65 [EMm7]
+m325      690.00   A: I [AM]
+m326      690.50   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m322 683.5: D#5
+  m322 683.75: E5
+  m322 684: D#5
+  m322 684.25: E5
+  m323 684.5: A#3 F#4 C#5 F#5
+  m323 685.25: E#5 [A#3 F#4 C#5]
+  m323 685.5: E5 [A#3 F#4 C#5]
+  m323 686: A#3 F#4 C#5 E5
+  m324 686.5: B3 F#4 B4 E5
+  m324 687.25: D#5 [B3 F#4 B4]
+  m324 687.5: D5 [B3 F#4 B4]
+  m324 688: G#3 E4 B4 D5
+  m325 688.5: A3 E4 A4 C#5
+  m325 688.75: B4 [A3 E4 A4]
+  m325 689: C#5 [A3 E4 A4]
+  m325 689.25: E5 [A3 E4 A4]
+  m325 689.5: G#3 E4 B4 D5
+  m325 690: A3 E4 A4 C#5
+  m326 690.5: E3 E4 A4 C#5   <== the moment, at time 690.875, while these notes sound
+  m326 691: F#4 E5 [E3 E4]
+  m326 691.5: G#4 B4 [E3 E4]
+  m326 692: E4
+  m327 692.5: C#4 A4
+  m327 692.75: E4 [A4]
+  m327 693: E3 [A4]
+  m327 693.25: B4 [E3]
+  m327 693.5: A3 C#5
+  m327 693.75: C#4 [C#5]
+  m327 694: E3 [C#5]
+  m327 694.25: D5 [E3]
+  m328 694.5: B3 E5
+  m328 694.75: D4 [E5]
+  m328 695: E3 [E5]
+  m328 695.25: F#5 [E3]
+  m328 695.5: G#3 E5
+  m328 695.75: B3 [E5]
+  m328 696: E3 [E5]
+  m328 696.25: D5 [E3]
+  m329 696.5: A3 C#5
+  m329 696.75: C#4 [C#5]
+  m329 697: E3 [C#5]
+  m329 697.25: B4 [E3]
+  m329 697.5: C#4 C#5
+  m329 697.75: E4 [C#5]
+  m329 698: E3 [C#5]
+  m329 698.25: D5 [E3]
+  m330 698.5: B3 E5
+  m330 698.75: D4 [E5]   (last onset heard by the judging point)

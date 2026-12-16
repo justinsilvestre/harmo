@@ -1,0 +1,32 @@
+C059: quartets-beethoven-ludwig-van-op127-4, measure 115, time 457.125 (quarter notes from the start)
+judging point: time 465.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V
+chord to judge: i64 in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op127-4 around 457.125
+--- expert (main)
+m113      450.00   c: iv [Fm]
+m113      451.00   c: i6 [Cm]
+m114      453.00   c: i [Cm]
+m114      454.00   c: viio [Bd]
+m114      455.00   c: i [Cm]
+m115      456.00   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m113 450: F2 F3 C5 C6
+  m113 451: Eb2 Eb3 C5 C6
+  m114 452: D2 D3 C5 C6
+  m114 453: C2 C3 D5 D6
+  m114 453.5: Eb5 Eb6 [C2 C3]
+  m114 454: B2 D3 F5 F6
+  m114 455: C3 Eb3 Eb5 Eb6
+  m115 456: G2 G3 Eb5 Eb6
+  m115 457: G3 G4 D5 D6   <== the moment, at time 457.125, while these notes sound
+  m115 458: G2 G3 C5 C6
+  m115 459: G2 G3 B4 B5
+  m116 460: G2 G3 A4 A5
+  m116 461: A2 A3 G4 G5
+  m116 461.5: B2 B3 [G4 G5]
+  m116 462: C3 C4 F#4 F#5
+  m116 463: B2 B3 G4 G5
+  m117 464: Eb3 Eb4 G4 G5
+  m117 465: D3 D4 G4 G5   (last onset heard by the judging point)

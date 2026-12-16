@@ -1,0 +1,46 @@
+C022: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost, measure 83, time 330.125 (quarter notes from the start)
+judging point: time 338.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V
+chord to judge: I64 in G (G major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost around 330.125
+--- expert (main)
+m82       324.00   A: i6 [Am]
+m83       328.00   G: I [GM]
+m83       330.00   G: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m81 322.5: D4 [G#4 D5 E5 G#5]
+  m81 323: E3 G#3 [G#4 D5 E5 G#5]
+  m81 323.5: D4 F5 [G#4 D5 E5 G#5]
+  m82 324: C3 E5
+  m82 324.5: C4 A4 C5 E5 [E5]
+  m82 325: E3 A3 [A4 C5 E5]
+  m82 325.5: C4 A4 C5 E5 [E5]
+  m82 326: C3 A4 C5 E5 A5 [E5]
+  m82 326.5: C4 [A4 C5 E5 A5]
+  m82 327: E3 A3 D5 [A4 C5 E5 A5]
+  m82 327.5: C4 C5 [A4 C5 E5 A5]
+  m83 328: D3 C5
+  m83 328.5: D4 D5 G5 B5 [C5]
+  m83 329: G3 B3 [C5 D5 G5 B5]
+  m83 329.5: D4 B4 D5 G5 B5
+  m83 330: D3 G3 A3 D5 G5 A5 D6   <== the moment, at time 330.125, while these notes sound
+  m83 330.5: D4 [D5]
+  m83 331: D3 F#3 A3 D5 F#5 A5 D6
+  m83 331.5: D4 [D5]
+  m84 332: E3 B4 G5 B5
+  m84 332.5: B3 [B4 G5 B5]
+  m84 333: G3 [B4 G5 B5]
+  m84 333.5: B3 [B4 G5 B5]
+  m84 334: B2 G6
+  m84 334.5: B3 A6
+  m84 334.75: G6 [B3]
+  m84 335: D3 G3 G5 F#6
+  m84 335.25: E6 [D3 G3 G5]
+  m84 335.5: B3 D6 [G5]
+  m84 335.75: C6 [B3 G5]
+  m85 336: D3 G5 B5
+  m85 336.5: D4 D5 G5 B5 [G5]
+  m85 337: G3 B3 [D5 G5 B5]
+  m85 337.5: D4 B4 D5 G5 B5
+  m85 338: D3 G3 A3 D5 G5 A5 D6   (last onset heard by the judging point)

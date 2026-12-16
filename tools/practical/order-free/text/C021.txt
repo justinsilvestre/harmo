@@ -1,0 +1,70 @@
+C021: variations-and-grounds-mozart-wolfgang-amadeus-k573, measure 199, time 594.375 (quarter notes from the start)
+judging point: time 602.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7 | D: V7
+chord to judge: I64 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k573 around 594.375
+--- expert (main)
+m197      588.00   D: I [DM]
+m199      594.00   D: V7 [AMm7]
+--- expert (B)
+m197      588.00   D: I [DM]
+m199      594.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m196 586.375: C#5
+  m196 586.5: B4
+  m196 586.625: D5
+  m196 586.75: C#5
+  m196 586.875: E5
+  m196 587: D5
+  m196 587.125: F#5
+  m196 587.25: E5
+  m196 587.375: G5
+  m196 587.5: F#5
+  m196 587.625: A5
+  m196 587.75: G5
+  m196 587.875: B5
+  m197 588: A5
+  m197 588.5: D4 F#4 [A5]
+  m197 589: D4 F#4 [A5]
+  m197 589.25: B5 [D4 F#4]
+  m197 589.5: C#6
+  m197 589.75: D6
+  m197 590: E6
+  m197 590.25: D6
+  m197 590.5: C#6
+  m197 590.75: D6
+  m198 591: F#5
+  m198 591.5: D4 A4 [F#5]
+  m198 592: D4 A4 [F#5]
+  m198 592.25: G5 [D4 A4]
+  m198 592.5: G#5
+  m198 592.75: A5
+  m198 593: B5
+  m198 593.25: A5
+  m198 593.5: G#5
+  m198 593.75: A5
+  m199 594: A3 F#4 A5   <== the moment, at time 594.375, while these notes sound
+  m199 594.75: F#5 [A3 F#4]
+  m199 595: A3 F#4 D5
+  m199 595.5: F#4 D5 [A3]
+  m199 596: G4 E5 [A3]
+  m199 596.375: D5 [A3 G4]
+  m199 596.5: G4 E5 [A3]
+  m199 596.875: F#5 [A3 G4]
+  m200 597: D4 G4 E5
+  m200 598: F#4 D5 [D4]
+  m200 598.5: G#3
+  m200 598.75: A3
+  m200 599: E#3
+  m200 599.25: F#3
+  m200 599.5: C#3
+  m200 599.75: D3
+  m201 600: A2 E5
+  m201 600.5: A3 C#4 [E5]
+  m201 601: A3 C#4 [E5]
+  m201 601.25: E5 [A3 C#4]
+  m201 601.5: A3 C#4 G5
+  m201 601.75: F#5 [A3 C#4]
+  m201 602: A3 D4 F#5
+  m201 602.25: F#5 [A3 D4]   (last onset heard by the judging point)

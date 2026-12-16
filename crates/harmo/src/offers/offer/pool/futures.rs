@@ -3,7 +3,7 @@
 //! it came to the chord it holds. Histories that leave the same state are one (docs/design/listener-state.md,
 //! principle 5), so which of them the search stored as the one held for a state, and which as its pasts, decides
 //! nothing: where the chord of the moment began is read from every history that left the state, and what followed
-//! the moment from every state that followed it (decision 30). What a reading of the moment needs from what
+//! the moment from every state that followed it (decision 31). What a reading of the moment needs from what
 //! followed it, the span of its chord, the members heard in it and how it came to be named, the keys in play by the
 //! report point and the chords that followed (`offer::common_chord`), is read along each future alike.
 
