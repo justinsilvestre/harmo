@@ -9,7 +9,7 @@ use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::MomentNotes;
 use crate::theory::label::Label;
-use every_past::{every_past, pasts_into};
+use every_past::{chord_ends, every_past, pasts_into};
 pub use shared::SharedPools;
 use std::collections::BinaryHeap;
 use std::sync::Arc;
@@ -36,6 +36,9 @@ pub struct OfferPool {
     /// less how far below that one it stood where merged, at each merge since the moment; with the hypothesis
     /// it was merged into (the one that opened the new segment, where hearings are merged only there).
     merged: FastHashMap<KeyHypothesisId, (f32, KeyHypothesisId)>,
+    /// In the search that holds a listener state, the last slice up to which the chord each hypothesis of the pool
+    /// ends in goes on as heard (`chord_ends`).
+    ends: FastHashMap<KeyHypothesisId, usize>,
 }
 
 impl OfferPool {
@@ -50,7 +53,13 @@ impl OfferPool {
     fn unread(heard: &Heard, beam: Ranking<Function>) -> Option<OfferPool> {
         let best = heard.score(beam.first()?);
         let (hypotheses, readings) = (beam.iter().collect(), Vec::new());
-        Some(OfferPool { best, hypotheses, readings, merged: FastHashMap::default() })
+        Some(OfferPool {
+            best,
+            hypotheses,
+            readings,
+            merged: FastHashMap::default(),
+            ends: FastHashMap::default(),
+        })
     }
 
     /// Reads the reading that each hypothesis of the pool gives the moment.
@@ -115,8 +124,13 @@ impl OfferPool {
         let beam = heard.latest_beam()?;
         beam.first()?;
         let hypotheses = beam.iter().collect();
-        let mut pool =
-            OfferPool { best: 0.0, hypotheses, readings: Vec::new(), merged: FastHashMap::default() };
+        let mut pool = OfferPool {
+            best: 0.0,
+            hypotheses,
+            readings: Vec::new(),
+            merged: FastHashMap::default(),
+            ends: FastHashMap::default(),
+        };
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
         pool.add_every_past(heard);
@@ -155,6 +169,12 @@ impl OfferPool {
         self.merged.get(&hypothesis).map(|&(_, opening)| opening)
     }
 
+    /// In the search that holds a listener state, the last slice up to which the chord a hypothesis of the pool ends
+    /// in goes on as heard, in some history that grows from it, to the report point at most.
+    pub fn chord_end(&self, hypothesis: KeyHypothesisId) -> Option<usize> {
+        self.ends.get(&hypothesis).copied()
+    }
+
     /// Reports whether a hypothesis of the pool is a merged hearing.
     pub fn is_merged(&self, hypothesis: KeyHypothesisId) -> bool {
         self.merged.contains_key(&hypothesis)
@@ -179,10 +199,12 @@ impl OfferPool {
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
         let now = heard.now();
-        let mut judged: FastHashMap<(Option<u32>, Label), bool> = FastHashMap::default();
+        let mut judged: FastHashMap<(Option<u32>, Option<usize>, Label), bool> = FastHashMap::default();
+        let ends = &self.ends;
         let mut is_borne_out = |h: KeyHypothesisId, label: Label| {
             let start = heard.segment_at(h, now).map(|segment| segment.heard.start);
-            *judged.entry((start, label)).or_insert_with(|| notes.bear_out_past(heard, h, &label))
+            let end = ends.get(&h).copied();
+            *judged.entry((start, end, label)).or_insert_with(|| notes.bear_out_past(heard, (h, end), &label))
         };
         let borne_out: FastHashSet<KeyHypothesisId> = (self.read_hypotheses())
             .filter(|&(h, reading)| reading.is_some_and(|label| is_borne_out(h, label)))
@@ -209,6 +231,7 @@ impl OfferPool {
     fn add_every_past(&mut self, heard: &Heard) {
         let pasts = every_past(heard, &self.hypotheses);
         self.merged = pasts.into_iter().map(|(past, point)| (past, (0.0, point))).collect();
+        self.ends = chord_ends(heard, &self.hypotheses);
         let mut pasts: Vec<KeyHypothesisId> = self.merged.keys().copied().collect();
         pasts.sort_unstable_by_key(|past| past.0);
         self.hypotheses.extend(pasts);
