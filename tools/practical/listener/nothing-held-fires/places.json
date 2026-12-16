@@ -1,0 +1,191 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 331.25,
+  "measure": "138",
+  "judging_point": 339.25,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "iii in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 229.0,
+  "measure": "57",
+  "judging_point": 237.0,
+  "experts": [
+   "g: i64",
+   "g: i64"
+  ],
+  "chord": "III2 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 334.5,
+  "measure": "139",
+  "judging_point": 342.5,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "I64 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 331.25,
+  "measure": "138",
+  "judging_point": 339.25,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "V6 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 338.0,
+  "measure": "140",
+  "judging_point": 346.0,
+  "experts": [
+   "D: V6",
+   "D: V6"
+  ],
+  "chord": "viio6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 333.25,
+  "measure": "138",
+  "judging_point": 341.25,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "V/vi in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 332.75,
+  "measure": "138",
+  "judging_point": 340.75,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "I in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 218.625,
+  "measure": "73",
+  "judging_point": 226.625,
+  "experts": [
+   "E: V65"
+  ],
+  "chord": "viio in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii",
+  "time": 82.0,
+  "measure": "22",
+  "judging_point": 90.0,
+  "experts": [
+   "Db: ii"
+  ],
+  "chord": "bVI7 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 337.75,
+  "measure": "140",
+  "judging_point": 345.75,
+  "experts": [
+   "D: V6",
+   "D: V6"
+  ],
+  "chord": "I in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 334.25,
+  "measure": "139",
+  "judging_point": 342.25,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "I6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii",
+  "time": 80.5,
+  "measure": "22",
+  "judging_point": 88.5,
+  "experts": [
+   "Db: ii"
+  ],
+  "chord": "V/III in g# (G-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 337.0,
+  "measure": "140",
+  "judging_point": 345.0,
+  "experts": [
+   "D: V6",
+   "D: V6"
+  ],
+  "chord": "viio in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 332.25,
+  "measure": "138",
+  "judging_point": 340.25,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "V/iii in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 332.5,
+  "measure": "138",
+  "judging_point": 340.5,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "V/vi in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 330.5,
+  "measure": "137",
+  "judging_point": 338.5,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "I64 in D (D major), as a Roman numeral"
+ }
+]

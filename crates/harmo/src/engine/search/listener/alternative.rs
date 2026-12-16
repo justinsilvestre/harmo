@@ -87,6 +87,9 @@ pub enum Alternative {
     /// Decision 10: a note struck again at its own pitch is left there, so that a nonchord tone repeated fits no
     /// kind unless it is an anticipation, rather than being left only where its line moves to another pitch.
     RepetitionLeaves = 33554432,
+    /// Where the histories held leave nothing at a slice, the test of a new chord's key by its sign is not set
+    /// aside, and where nothing is held the keys settled at the opening stay settled as the search begins again.
+    NothingHeldKept = 67108864,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

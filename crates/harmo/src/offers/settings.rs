@@ -186,6 +186,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::RepetitionLeaves, v != 0.0),
     },
     Setting {
+        name: "listener_alt_nothing_held",
+        get: |c| alternative_switch(c, Alternative::NothingHeldKept),
+        set: |c, v| set_alternative(c, Alternative::NothingHeldKept, v != 0.0),
+    },
+    Setting {
         name: "listener_alt_line_rests",
         get: |c| alternative_switch(c, Alternative::LineRests),
         set: |c, v| set_alternative(c, Alternative::LineRests, v != 0.0),

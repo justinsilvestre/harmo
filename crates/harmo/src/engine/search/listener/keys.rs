@@ -31,6 +31,23 @@ use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
+/// Reports whether the test of a new chord's key by its sign is set aside at a slice: in the search that holds a
+/// listener state, where the histories held leave no hypothesis that the notes and the tests of entry let go on.
+/// There every chord the notes leave is named only in a key no sign has brought into play, and such a chord is
+/// itself a sign of the key that names it ("very unlikely" in the key held, Kostka, Payne and Almén 2023, p. 371),
+/// as the elimination model of the key undoes a step that would eliminate every key (Temperley 2001, p. 169).
+pub fn sets_aside_sign(
+    config: &crate::engine::search::Config,
+    nothing_kept: bool,
+    nothing_held: bool,
+) -> bool {
+    config.listener_state
+        && config.key_entry_sign
+        && nothing_kept
+        && !nothing_held
+        && !is_on(Alternative::NothingHeldKept)
+}
+
 /// Drops the hypotheses whose chord is named in a key out of play, and returns how many were dropped, unless that
 /// would drop every hypothesis. Where the chord opens on slice `index`, it may be named in a key in play before it
 /// or after it; at a later slice of the chord, only in a key in play now, since a history names its chords in a key

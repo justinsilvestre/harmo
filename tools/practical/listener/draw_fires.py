@@ -36,7 +36,10 @@ ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7}
 TARGET = re.compile(r"^([b#]*)([IViv]+)")
 SIX_FOUR_SPAN = 12.0
 # The kinds that act on the chord in whatever key it is named: every reading added or dropped where they fire is drawn.
-KEYLESS = {"line_rest", "repetition"}
+KEYLESS = {"line_rest", "repetition", "nothing_held"}
+# The kinds whose place begins at START rather than at AT: a chord named anew from where it began, and a slice where
+# nothing would be held, which changes the readings of every moment offered from it, two bars back.
+FROM_START = {"named_anew", "nothing_held"}
 
 
 def key_of(name):
@@ -82,7 +85,7 @@ def places_of(path, kinds):
         if kind == "lapse" and any(0 < float(at) - t <= SIX_FOUR_SPAN for t in signs[(piece, key)]):
             kind = "six_four_lapse"
         if kind in kinds and (key != "-" or kind in KEYLESS or kind.startswith("entry_")):
-            first = float(start) if kind == "named_anew" else float(at)
+            first = float(start) if kind in FROM_START else float(at)
             places[piece].add((first, float(at), None if key == "-" else key_of(key), kind))
     return places
 
