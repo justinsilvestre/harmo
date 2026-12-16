@@ -1,14 +1,10 @@
 //! The evidence that the notes heard by the report point give for a chord or a key at a moment, from which
 //! `offers::evidence` chooses the readings offered.
 
-use crate::engine::chord::hooks::ChordSliceContext;
-use crate::engine::chord::listening::ChordListening;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::condition;
 use crate::score::slicing::Slice;
 use crate::score::thin_texture::{MOST_SOUNDING_TOGETHER, states_chord};
 use crate::theory::chord::{Chord, Quality};
@@ -47,14 +43,10 @@ type Window = (PcWeights, Vec<Tpc>);
 /// the beat began.
 pub struct MomentNotes {
     windows: [Window; 2],
-    /// The first and last slice of each window: the moment's slice, and its beat up to the report point.
-    spans: [(usize, usize); 2],
     lowest: Vec<u8>,
     /// Where nothing sounds from the beat's onset to the moment, the lowest note and the notes of the last slice
     /// before that sounded: what is heard through the rest.
     before_silence: Option<(u8, Window)>,
-    /// The last slice that sounded before the rest, where `before_silence` is.
-    before_silence_at: Option<usize>,
     /// Whether a chord that another fits as well is left unsettled rather than stated (`states`), as in the search
     /// that holds a listener state.
     leaves_ties_unsettled: bool,
@@ -74,10 +66,8 @@ impl MomentNotes {
         let before_silence = last_sounding
             .and_then(|i| slices[i].bass().map(|n| (pitch_class(n.tpc), span_notes(slices, i, i))));
         let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
-        let spans = [(now, now), (onset, end - 1)];
         let leaves_ties_unsettled = heard.merged().at_every_slice;
-        let before_silence_at = last_sounding;
-        MomentNotes { windows, spans, lowest, before_silence, before_silence_at, leaves_ties_unsettled }
+        MomentNotes { windows, lowest, before_silence, leaves_ties_unsettled }
     }
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
@@ -142,70 +132,16 @@ impl MomentNotes {
     }
 
     /// Reports whether the notes heard bear out a past's reading of the moment, as they bear out a reading the
-    /// listener holds there (docs/design/listener-state.md, "Which chord sounds", "Notes outside the chord"): its
-    /// bass is the bass heard at the moment, the lowest note sounding or the bass remembered below the notes sounding
-    /// (`memory.bass`), and the notes of the moment's slice, or of its beat up to the report point, allow its chord
-    /// (`allows`). Where the moment falls in a rest, from the beat's onset on, the notes of the last slice that
-    /// sounded before it, with its lowest note as the bass, are what is heard there. A past that named the chord as
-    /// it stood before its bass, third or seventh sounded, or with a member that arrives only after the beat, names a
-    /// reading that the notes have since sharpened past, and so has left play (principle 4). That another chord fits
-    /// the notes better does not rule a past out, nor does one fitting nearly as well bear it out: the listener holds
-    /// every chord the notes allow, and which of them is likelier is a tendency (Temperley 2001, p. 153), left to
-    /// score.
-    pub fn bear_out_past(&self, heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
-        if is_on(Alternative::PastFit) {
-            let mut windows =
-                self.windows.iter().chain(self.before_silence.as_ref().map(|(_, window)| window));
-            return self.is_bass_heard(heard, label)
-                && windows.any(|window| identifies(label.chord(), window));
-        }
-        let slices = heard.slices();
-        let chord = label.chord();
-        let settles = |span: (usize, usize)| {
-            tells_apart(chord, classes_of(slices, span)) && allows(slices, chord, span)
-        };
-        self.is_bass_heard(heard, label)
-            && self.past_spans(heard, hypothesis).into_iter().flatten().any(settles)
-    }
-
-    /// The spans of slices whose notes may bear out a past's chord (`bear_out_past`): the moment's slice; its beat
-    /// up to the report point, from where the past's chord began if that is later, since the notes before belong to
-    /// the chord before; and in a rest, the last slice that sounded.
-    fn past_spans(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> [Option<(usize, usize)>; 3] {
-        let (onset, end) = self.spans[1];
-        let start = heard.segment_at(hypothesis, heard.now()).map_or(onset, |s| s.heard.start as usize);
-        let beat = (onset.max(start).min(self.spans[0].0), end);
-        [Some(self.spans[0]), Some(beat), self.before_silence_at.map(|at| (at, at))]
-    }
-
-    /// For diagnosis: for the moment's slice, its beat and the slice before a rest, whether the past's chord is
-    /// identified with no tolerance (`0`), only within `FIT_TOLERANCE` (`5`), or not (`-`); then whether the notes
-    /// there allow it (`a`) or not (`-`).
-    pub fn past_windows(&self, heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> String {
-        let chord = label.chord();
-        let mark = |window: Option<&Window>| match window {
-            None => 'x',
-            Some(w) if fits_within(chord, w, 0.0) && identifies(chord, w) => '0',
-            Some(w) if identifies(chord, w) => '5',
-            Some(_) => '-',
-        };
-        let fit: String =
-            [Some(&self.windows[0]), Some(&self.windows[1]), self.before_silence.as_ref().map(|(_, w)| w)]
-                .into_iter()
-                .map(mark)
-                .collect();
-        let slices = heard.slices();
-        let verdict = |span: Option<(usize, usize)>| match span {
-            None => 'x',
-            Some(span) => match (tells_apart(chord, classes_of(slices, span)), allows(slices, chord, span)) {
-                (true, true) => 'a',
-                (false, true) => 'u',
-                (true, false) => 'r',
-                (false, false) => '-',
-            },
-        };
-        let settled: String = self.past_spans(heard, hypothesis).into_iter().map(verdict).collect();
-        format!("{fit}{settled}")
+    /// listener holds there (docs/design/listener-state.md, "Which chord sounds"): its bass is the bass heard at
+    /// the moment, the lowest note sounding or the bass remembered below the notes sounding (`memory.bass`), and the
+    /// members that identify its chord sound in the moment's slice or beat, which it fits nearly as well as any
+    /// chord. Where the moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded
+    /// before it, with its lowest note as the bass, are what is heard there. A past that named the chord as it stood before its bass, third or seventh sounded, or with a member
+    /// that arrives only after the beat, names a reading that the notes have since sharpened past, and so has left
+    /// play (principle 4).
+    pub fn bear_out_past(&self, heard: &Heard, label: &Label) -> bool {
+        let mut windows = self.windows.iter().chain(self.before_silence.as_ref().map(|(_, window)| window));
+        self.is_bass_heard(heard, label) && windows.any(|window| identifies(label.chord(), window))
     }
 
     /// Reports whether a reading's bass is the bass heard at the moment: the lowest note sounding, or, in a rest,
@@ -350,78 +286,6 @@ fn identifies(chord: Chord, window: &Window) -> bool {
     fits_nearly_best(chord, window) && (chord.quality != Quality::Augmented || is_fifth_heard())
 }
 
-/// Reports whether the notes of slices `first` to `last` allow a chord, as the conditions of the search that holds a
-/// listener state allow a chord held over them (`condition::hear`, docs/design/listener-state.md, "Chords"): the
-/// members that identify it sound there, the root, third and any seventh, and the fifth unless it is the perfect
-/// fifth, the one member that may be left out (Kostka, Payne and Almén 2023, pp. 82, 121), so that E–G is no
-/// diminished triad; no member sounds altered; every note outside it is a nonchord tone of a kind its line shows
-/// by the report point, or of a kind not yet shown (decision 10); and the notes do not state another chord over it
-/// but as a passing or neighbor chord or over a pedal (decision 9). Where the notes state another chord from the
-/// first slice and the chord's own members have not yet sounded without it, the chord has not been stated there.
-fn allows(slices: &[Slice], chord: Chord, span: (usize, usize)) -> bool {
-    hearing(slices, chord, span)
-        .is_some_and(|listening| !listening.change.is_some_and(|change| change.from_start))
-}
-
-/// The pitch classes sounding from slice `first` to slice `last`.
-fn classes_of(slices: &[Slice], (first, last): (usize, usize)) -> PcSet {
-    slices[first..=last]
-        .iter()
-        .flat_map(|slice| slice.notes.iter())
-        .fold(0, |set, note| set | 1 << pitch_class(note.tpc))
-}
-
-/// Reports whether the members of a chord sounding among `classes` tell it apart from every other chord: no other
-/// triad holds them all, nor any seventh chord on another root whose root and seventh sound.
-fn tells_apart(chord: Chord, classes: PcSet) -> bool {
-    use crate::theory::pitch_class_fit::{TEMPLATES, transpose};
-    let own = set_of(chord);
-    let heard = own & classes;
-    let root = pitch_class(chord.root);
-    for template in TEMPLATES {
-        for other_root in 0..12u8 {
-            let other = transpose(template, other_root);
-            if other == own || other & heard != heard {
-                continue;
-            }
-            if template.len() == 3 {
-                return false;
-            }
-            let seventh = (other_root + template[3]) % 12;
-            if other_root != root && classes & (1 << other_root) != 0 && classes & (1 << seventh) != 0 {
-                return false;
-            }
-        }
-    }
-    true
-}
-
-/// Returns what the listener holds of a chord heard over slices `first` to `last` (`allows`), or `None` where its
-/// identifying members do not sound there or the notes rule it out.
-fn hearing(slices: &[Slice], chord: Chord, (first, last): (usize, usize)) -> Option<ChordListening> {
-    let classes: PcSet = slices[first..=last]
-        .iter()
-        .flat_map(|slice| slice.notes.iter())
-        .fold(0, |set, note| set | 1 << pitch_class(note.tpc));
-    let root = pitch_class(chord.root);
-    let is_perfect_fifth = |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
-    let mut members = chord.members().enumerate();
-    let is_identified = members
-        .all(|(i, member)| classes & 1 << pitch_class(member) != 0 || (i == 2 && is_perfect_fifth(member)));
-    if !is_identified {
-        return None;
-    }
-    let mut listening = ChordListening::default();
-    let mut members_heard = 0;
-    for index in first..=last {
-        let context =
-            ChordSliceContext::at(slices, index, chord, index == first).after_hearing(members_heard);
-        members_heard = context.members_heard;
-        listening = condition::hear(&context, listening).ok()?;
-    }
-    Some(listening)
-}
-
 /// Reports whether a chord fits the window's notes better than any chord of other pitch classes on a note sounding
 /// there, with its root, third and any seventh sounding.
 fn settles(chord: Chord, window: &Window) -> bool {
@@ -455,7 +319,6 @@ fn fits_within(chord: Chord, (weights, spelled): &Window, tolerance: f64) -> boo
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::engine::test_layers::slice_of;
     use crate::pitch::tpc_from_name;
 
     fn window(names: &[&str]) -> Window {
@@ -494,45 +357,6 @@ mod tests {
     #[test]
     fn a_slice_of_a_whole_triad_states_it() {
         assert!(settles(chord("Eb", Quality::Major), &window(&["Eb", "G", "Bb"])));
-    }
-
-    #[test]
-    fn a_third_allows_the_minor_triad_on_its_lower_note() {
-        let slices = [slice_of(0.0, &[("E", 52), ("G", 55)])];
-        assert!(allows(&slices, chord("E", Quality::Minor), (0, 0)));
-    }
-
-    #[test]
-    fn a_third_allows_no_diminished_triad_without_its_fifth() {
-        let slices = [slice_of(0.0, &[("E", 52), ("G", 55)])];
-        assert!(!allows(&slices, chord("E", Quality::Diminished), (0, 0)));
-    }
-
-    #[test]
-    fn a_chord_with_a_member_altered_is_not_allowed() {
-        let slices = [slice_of(0.0, &[("D", 50), ("F#", 54), ("A", 57)])];
-        assert!(!allows(&slices, chord("D", Quality::Minor), (0, 0)));
-    }
-
-    #[test]
-    fn a_note_outside_the_chord_left_by_leap_to_another_rules_it_out() {
-        let slices = [
-            slice_of(0.0, &[("C", 48), ("E", 64)]),
-            slice_of(1.0, &[("C", 48), ("F", 65)]),
-            slice_of(2.0, &[("C", 48), ("A", 69)]),
-            slice_of(3.0, &[("C", 48), ("C", 72)]),
-        ];
-        assert!(!allows(&slices, chord("C", Quality::Major), (0, 3)));
-    }
-
-    #[test]
-    fn a_passing_tone_leaves_the_chord_allowed() {
-        let slices = [
-            slice_of(0.0, &[("C", 48), ("E", 64)]),
-            slice_of(1.0, &[("C", 48), ("F", 65)]),
-            slice_of(2.0, &[("C", 48), ("G", 67)]),
-        ];
-        assert!(allows(&slices, chord("C", Quality::Major), (0, 2)));
     }
 
     #[test]
