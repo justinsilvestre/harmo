@@ -1,0 +1,57 @@
+P025: piano-sonatas-mozart-wolfgang-amadeus-k533-1, time 812.5000000000095 (quarter notes from the start)
+moment to judge: time 812.5000000000095; the music is heard to time 820.5000000000095
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-1 around 812.5
+--- expert (main)
+m201      801.00   F: V [CM]
+m201      803.00   F: V6 [CM]
+m202      805.00   F: I [FM]
+m202      806.00   F: I6 [FM]
+m202      807.00   F: ii6 [Gm]
+m202      808.00   F: viio7/vi [C#dd7]
+m203      809.00   F: vi [Dm]
+m203      810.00   F: V6 [CM]
+m204      813.00   F: I [FM]
+m204      814.00   F: I6 [FM]
+m204      815.00   F: ii6 [Gm]
+m204      816.00   F: viio7/vi [C#dd7]
+m205      817.00   F: vi [Dm]
+m205      818.00   F: V6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m200 800.75: B4 [C3 F3]
+  m201 801: E3 C5 [C3]
+  m201 802: C2
+  m201 803: D2 C5
+  m201 804: E2 [C5]
+  m202 805: F2 Bb4
+  m202 805.5: A4 [F2]
+  m202 806: A2 G4
+  m202 806.5: F4 [A2]
+  m202 807: Bb2 A4
+  m202 807.5: G4 [Bb2]
+  m202 808: C#3 Bb4
+  m202 808.5: E4 [C#3]
+  m203 809: D3 F4
+  m203 809.5: F3 [F4]
+  m203 810: E3 C4
+  m203 810.5: D3 [C4]
+  m203 811: E3 C6
+  m203 811.5: F3 [C6]
+  m203 812: D3 [C6]
+  m203 812.5: E3 [C6]
+  m204 813: F3 Bb5
+  m204 813.5: A5 [F3]
+  m204 814: A3 G5
+  m204 814.5: F5 [A3]
+  m204 815: Bb3 A5
+  m204 815.5: G5 [Bb3]
+  m204 816: C#4 Bb5
+  m204 816.5: E5 [C#4]
+  m205 817: D4 F5
+  m205 817.5: F4 [F5]
+  m205 818: E4 C5
+  m205 818.5: D4 [C5]
+  m205 819: E4 C6
+  m205 819.5: F4 [C6]
+  m205 820: D4 [C6]
+  m205 820.5: E4 [C6]

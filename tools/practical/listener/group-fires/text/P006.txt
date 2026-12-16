@@ -1,0 +1,132 @@
+P006: quartets-beethoven-ludwig-van-op018-no1-4, time 746.000000000006 (quarter notes from the start)
+moment to judge: time 746.000000000006; the music is heard to time 754.000000000006
+
+=== quartets-beethoven-ludwig-van-op018-no1-4 around 746
+--- expert (main)
+m368      735.00   F: V65 [CMm7]
+m369      736.00   F: I [FM]
+m369      736.50   F: V2/IV [FMm7]
+m369      737.00   F: IV6 [BbM]
+m369      737.50   F: IV [BbM]
+m370      738.00   F: V65/IV [FMm7]
+m370      739.00   F: IV [BbM]
+m371      740.00   F: V43 [CMm7]
+m371      740.50   F: V [CM]
+m371      741.00   F: I6 [FM]
+m371      741.50   F: I [FM]
+m372      742.00   F: V2 [CMm7]
+m372      742.50   F: I6 [FM]
+m372      743.00   F: ii65 [Gmm7]
+m372      743.50   F: viio/V [Bd]
+m373      744.00   F: I64 [FM]
+m373      745.00   F: V7 [CMm7]
+m374      746.00   F: I [FM]
+m374      746.50   F: I6 [FM]
+m374      747.00   F: V7 [CMm7]
+m375      748.00   F: I [FM]
+m375      748.50   F: I6 [FM]
+m375      749.00   F: V7 [CMm7]
+m376      750.00   F: I [FM]
+m376      750.50   F: I6 [FM]
+m376      751.00   F: V7 [CMm7]
+m377      752.00   F: I [FM]
+m377      752.50   F: I6 [FM]
+m377      753.00   F: V7 [CMm7]
+m378      754.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m368 734.25: F3 A3 [F3 A4]
+  m368 734.5: F2 A3 C4 F5
+  m368 734.75: A3 C4 [F2]
+  m368 735: F3 Bb3 C4 Bb4
+  m368 735.25: G3 Bb3 [F3 Bb4]
+  m368 735.5: E3 Bb3 C4 G5
+  m368 735.75: Bb3 C4 [E3]
+  m369 736: F3 A3 C4 C5
+  m369 736.25: F3 A3 [F3 C5]
+  m369 736.5: Eb3 C4 F4 A5
+  m369 736.75: C4 F4 [Eb3]
+  m369 737: D3 D4 F4 D5
+  m369 737.25: Bb3 D4 [D3 D5]
+  m369 737.5: Bb2 D4 F4 Bb5
+  m369 737.75: D4 F4 [Bb2]
+  m370 738: A2 Eb4 F4 F5
+  m370 738.25: C4 Eb4 [A2 F5]
+  m370 738.5: F2 Eb4 F4 C6
+  m370 738.75: Eb4 F4 [F2]
+  m370 739: Bb2 D4 F4 F5
+  m370 739.25: Bb3 D4 [Bb2 F5]
+  m370 739.5: A2 D4 F4 D6
+  m370 739.75: D4 F4 [A2]
+  m371 740: G2 E4 G4 G5
+  m371 740.25: Bb3 E4 [G2 G5]
+  m371 740.5: C3 E4 G4 E6
+  m371 740.75: E4 G4 [C3]
+  m371 741: A2 F4 A4 A5
+  m371 741.25: C4 F4 [A2 A5]
+  m371 741.5: F2 F4 A4 G6
+  m371 741.75: F4 A4 [F2]
+  m372 742: Bb2 F4 G4 G5
+  m372 742.25: D4 F4 [Bb2 G5]
+  m372 742.5: A2 F4 G4 F6
+  m372 742.75: F4 G4 [A2]
+  m372 743: Bb2 F4 G4 G5
+  m372 743.25: D4 F4 [Bb2 G5]
+  m372 743.5: B2 F4 G4 F6
+  m372 743.75: F4 G4 [B2]
+  m373 744: C3 F4 A4 A5
+  m373 744.25: C4 F4 [C3 A5]
+  m373 744.5: B2 F4 A4 F6
+  m373 744.75: F4 A4 [B2]
+  m373 745: C3 G4 Bb4 G5
+  m373 745.25: C4 G4 [C3 G5]
+  m373 745.5: C2 G4 Bb4 E6
+  m373 745.75: G4 Bb4 [C2]
+  m374 746: F2 F4 A4 A5
+  m374 746.167: A5 [F2 F4 A5]
+  m374 746.333: G5 [F2 F4 A5]
+  m374 746.5: A2 F5 F6
+  m374 746.667: E5 [A2 F6]
+  m374 746.833: D5 [A2]
+  m374 747: C3 C5 Bb5
+  m374 747.167: Bb4 [C3 Bb5]
+  m374 747.333: A4 [C3 Bb5]
+  m374 747.5: C2 G4 G6
+  m374 747.667: F4 [C2 G6]
+  m374 747.833: E4 [C2]
+  m375 748: F2 F3 F4 A5
+  m375 748.167: F4 [F2 F4 A5]
+  m375 748.333: E4 [F2 F4 A5]
+  m375 748.5: A2 D4 F6
+  m375 748.667: C4 [A2 F6]
+  m375 748.833: B3 [A2]
+  m375 749: C3 C4 G5
+  m375 749.167: D4 [C3 G5]
+  m375 749.333: C4 [C3 G5]
+  m375 749.5: C2 Bb3 E6
+  m375 749.667: A3 [C2 E6]
+  m375 749.833: G3 [C2]
+  m376 750: F2 F3 A4 A5
+  m376 750.167: A5 [F2 F3 A5]
+  m376 750.333: G5 [F2 F3 A5]
+  m376 750.5: A2 F5 F6
+  m376 750.667: E5 [A2 F6]
+  m376 750.833: D5 [A2]
+  m376 751: C3 C5 Bb5
+  m376 751.167: Bb4 [C3 Bb5]
+  m376 751.333: A4 [C3 Bb5]
+  m376 751.5: C2 G4 G6
+  m376 751.667: F4 [C2 G6]
+  m376 751.833: E4 [C2]
+  m377 752: F2 F3 F4 A5
+  m377 752.167: F4 [F2 F4 A5]
+  m377 752.333: E4 [F2 F4 A5]
+  m377 752.5: A2 D4 F6
+  m377 752.667: C4 [A2 F6]
+  m377 752.833: B3 [A2]
+  m377 753: C3 C4 G5
+  m377 753.167: D4 [C3 G5]
+  m377 753.333: C4 [C3 G5]
+  m377 753.5: C2 Bb3 E6
+  m377 753.667: A3 [C2 E6]
+  m377 753.833: G3 [C2]
+  m378 754: F2 F3 F4 A5

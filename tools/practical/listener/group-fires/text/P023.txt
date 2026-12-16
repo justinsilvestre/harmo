@@ -1,0 +1,106 @@
+P023: piano-sonatas-mozart-wolfgang-amadeus-k283-1, time 333.9999999999999 (quarter notes from the start)
+moment to judge: time 333.9999999999999; the music is heard to time 341.9999999999999
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k283-1 around 334
+--- expert (main)
+m108      322.00   G: I6 [GM]
+m109      325.00   G: ii6 [Am]
+m109      326.00   G: I64 [GM]
+m109      327.00   G: V7 [DMm7]
+m110      328.00   G: I [GM]
+m110      330.00   G: IV6 [CM]
+m110      330.50   G: viio [F#d]
+m111      331.00   G: I [GM]
+m111      333.00   G: IV6 [CM]
+m111      333.50   G: viio [F#d]
+m112      334.00   G: I [GM]
+m112      334.50   G: vi6 [Em]
+m112      335.00   G: V6 [DM]
+m112      336.00   G: IV6 [CM]
+m113      337.00   G: iii6 [Bm]
+m113      338.00   G: ii6 [Am]
+m113      339.00   G: I6 [GM]
+m114      340.00   G: ii6 [Am]
+m114      341.00   G: ii [Am]
+--- expert (DT)
+m108      322.00   G: I6 [GM]
+m109      325.00   G: ii6 [Am]
+m109      326.00   G: I64 [GM]
+m109      327.00   G: V7 [DMm7]
+m110      328.00   G: I [GM]
+m110      329.50   G: iii6 [Bm]
+m110      330.00   G: IV6 [CM]
+m110      330.50   G: V65 [DMm7]
+m111      331.00   G: I [GM]
+m111      332.50   G: iii6 [Bm]
+m111      333.00   G: IV6 [CM]
+m111      333.50   G: V65 [DMm7]
+m112      334.00   G: vi6 [Em]
+m112      335.00   G: V6 [DM]
+m112      336.00   G: IV6 [CM]
+m113      337.00   G: iii6 [Bm]
+m113      338.00   G: ii6 [Am]
+m113      339.00   G: I6 [GM]
+m114      340.00   G: ii6 [Am]
+m114      341.00   G: ii [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m108 322: B3 D4 G4 D6
+  m108 322.25: B5 [B3 D4 G4]
+  m108 322.5: G5 [B3 D4 G4]
+  m108 322.75: D5 [B3 D4 G4]
+  m108 323: C#5
+  m108 323.25: D5
+  m108 323.5: B3 D4 G4 E5
+  m108 323.75: D5 [B3 D4 G4]
+  m108 324: B3 D4 G4 D6
+  m108 324.25: B5 [B3 D4 G4]
+  m108 324.5: B3 D4 G4 G5
+  m108 324.75: D5 [B3 D4 G4]
+  m109 325: C4 E4 A4 E5
+  m109 325.25: A5 [C4 E4 A4]
+  m109 325.5: C6 [C4 E4 A4]
+  m109 325.75: E6 [C4 E4 A4]
+  m109 326: D4 G4 B4 D6
+  m109 326.5: C6 [D4 G4 B4]
+  m109 326.75: B5 [D4 G4 B4]
+  m109 327: A4 C5 A5 [D4]
+  m109 327.5: G5 [D4 A4 C5]
+  m109 327.75: F#5 [D4 A4 C5]
+  m110 328: G4 B4 G5
+  m110 328.5: G5 [G4 B4]
+  m110 328.75: B5 [G4 B4]
+  m110 329: A5
+  m110 329.25: C6
+  m110 329.5: D4 B5
+  m110 329.75: F#4 D6
+  m110 330: E4 C6
+  m110 330.25: G4 [C6]
+  m110 330.5: F#4 [C6]
+  m110 330.75: A4 [C6]
+  m111 331: G4 B5
+  m111 331.5: G4 [G4]
+  m111 331.75: B4 [G4]
+  m111 332: A4
+  m111 332.25: C5
+  m111 332.5: D3 B4
+  m111 332.75: F#3 D5
+  m111 333: E3 C5
+  m111 333.25: G3 [C5]
+  m111 333.5: F#3 [C5]
+  m111 333.75: A3 [C5]
+  m112 334: G3 B4
+  m112 334.5: E5 [G3 B4]
+  m112 335: F#3 A4 [E5]
+  m112 335.5: D5 [F#3 A4]
+  m112 336: E3 G4 [D5]
+  m112 336.5: C5 [E3 G4]
+  m113 337: D3 F#4 [C5]
+  m113 337.5: B4 [D3 F#4]
+  m113 338: C3 E4 [B4]
+  m113 338.5: A4 [C3 E4]
+  m113 339: B2 D4 [A4]
+  m113 339.5: G4 [B2 D4]
+  m114 340: C3 E4 G#4
+  m114 340.5: A4 [C3 E4]
+  m114 341: A2
+  m114 341.5: A4 C5 [A2]

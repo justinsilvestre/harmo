@@ -15,7 +15,7 @@ use crate::readers::cadence::Cadence;
 use crate::readers::cadence::judgment::Judgment;
 use crate::readers::cadence::reader::judgments_heard;
 use crate::readers::phrase::Evidence;
-use crate::readers::phrase::conditions::{HeardCadence, ends_at_cadence, ends_phrase_now};
+use crate::readers::phrase::conditions::{HeardCadence, ends_at_cadence, ends_phrase_now, heard_cadences};
 use crate::readers::phrase::listener::PhraseListener;
 use crate::readers::phrase::score::Weights;
 use crate::theory::label::Label;
@@ -98,6 +98,7 @@ fn hear_moment(heard: &Heard, config: &OfferConfig) -> Vec<OfferedHearing> {
         })
         .collect();
     if config.offers_by_states(heard) {
+        let _unscored = crate::engine::unscored::forbid(true);
         return hearings
             .into_iter()
             .map(|(hearing, cadences)| by_conditions(heard, hearing, &cadences))
@@ -115,17 +116,6 @@ fn hear_moment(heard: &Heard, config: &OfferConfig) -> Vec<OfferedHearing> {
             ..hearing
         })
         .collect()
-}
-
-/// The cadence of a judgment and the half cadence it may be heard to make in its place, each as the phrase endings
-/// read it.
-fn heard_cadences(judgment: &Judgment) -> impl Iterator<Item = HeardCadence> + '_ {
-    let cadence = judgment.cadence();
-    let alternatives = judgment
-        .alternatives
-        .iter()
-        .map(move |alternative| HeardCadence { cadence: alternative.cadence(), tonic: Some(cadence.slice) });
-    std::iter::once(HeardCadence { cadence, tonic: None }).chain(alternatives)
 }
 
 /// Marks whether the reading of a hearing ends a phrase at the moment, by the conditions alone, and keeps each half

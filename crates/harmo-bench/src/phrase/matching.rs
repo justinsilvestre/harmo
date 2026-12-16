@@ -6,7 +6,7 @@ use crate::cadence::matching::match_pairs;
 use crate::closure::counts::{Matches, SecondAnalyst};
 use harmo::readers::cadence::Cadence;
 use harmo::readers::phrase::Evidence;
-use harmo::readers::phrase::reader::{Music, ending_slices_top};
+use harmo::readers::phrase::reader::Music;
 
 /// The rows of the measure: the cadence arrivals, then the reader with each added kind of evidence.
 pub const PHRASE_ROWS: usize = 1 + Evidence::ADDED.len();
@@ -36,10 +36,13 @@ pub struct PiecePhrases {
     pub top: [PhraseCounts; PHRASE_ROWS],
 }
 
-/// The cadences heard at each moment and those of the reading ranked first at the end.
+/// The cadences heard at each moment and those of the reading ranked first at the end, with the phrase endings of each.
 pub struct HeardCadences<'a> {
     /// The slices of the phrase endings heard at each moment, for each kind of evidence of `Evidence::ADDED`.
     pub now_endings: &'a [Vec<usize>],
+    /// The slices of the phrase endings of the reading ranked first at the end, for each kind of evidence of
+    /// `Evidence::ADDED`.
+    pub top_endings: &'a [Vec<usize>],
     pub now: &'a [Cadence],
     pub top: &'a [Cadence],
 }
@@ -55,9 +58,9 @@ pub fn piece_phrases(music: &Music, labels: &[f64], cadences: &HeardCadences, ba
     let mut phrases = PiecePhrases { bars, ..PiecePhrases::default() };
     phrases.now[0] = count(arrivals(cadences.now));
     phrases.top[0] = count(arrivals(cadences.top));
-    for (row, (_, evidence)) in Evidence::ADDED.iter().enumerate() {
+    for row in 0..Evidence::ADDED.len() {
         phrases.now[row + 1] = count(cadences.now_endings[row].clone());
-        phrases.top[row + 1] = count(ending_slices_top(music, cadences.top, *evidence));
+        phrases.top[row + 1] = count(cadences.top_endings[row].clone());
     }
     phrases
 }
@@ -70,7 +73,8 @@ pub fn second_analyst(
     cadences: &HeardCadences,
 ) -> SecondAnalyst {
     let all = Evidence::ADDED.iter().position(|(_, evidence)| *evidence == Evidence::ALL);
-    let now = &cadences.now_endings[all.expect("all evidence is added")];
+    let all = all.expect("all evidence is added");
+    let now = &cadences.now_endings[all];
     let matches = |found: &[usize]| {
         let times: Vec<f64> = found.iter().map(|&slice| music.slices[slice].start).collect();
         Matches::of(&count_phrases(second, &times))
@@ -78,7 +82,7 @@ pub fn second_analyst(
     SecondAnalyst {
         analysts: Matches::of(&count_phrases(first, second)),
         now: matches(now),
-        top: matches(&ending_slices_top(music, cadences.top, Evidence::ALL)),
+        top: matches(&cadences.top_endings[all]),
     }
 }
 

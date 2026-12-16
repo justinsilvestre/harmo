@@ -1,0 +1,39 @@
+Judging a phrase ending: instructions for a judge
+
+You are judging as an experienced musician and theory teacher would. Each place is one moment in a piece of music.
+Decide, from the notes, whether a phrase or a subphrase ends at that moment, as a listener hears it once the music
+has gone on 8 quarter notes past it.
+
+A phrase ends at a moment when its last chord or last melody note begins there (within a quarter note), and the
+music after it is heard to begin a new group: a new phrase, a new subphrase or a new idea. A subphrase is a distinct
+portion of a phrase that is not a phrase itself, because it does not end with a cadence or seems too short to stand
+on its own (Kostka, Payne and Almén, Tonal Harmony, pp. 150-151). Listeners may disagree on whether a group is a
+phrase or a subphrase; count either as an ending.
+
+What you are given for each place NAME, in text/NAME.txt: the piece and the time of the moment, in quarter notes from
+the start of the piece; each expert's Roman-numeral labels around the moment; and, at every onset, the notes struck
+there and, in brackets, the notes still sounding from before (each lowest first, with octaves). Read the notes there:
+they are exact. A gap between onsets with no note in brackets is a rest. The expert labels show the harmony only;
+the experts' phrase markings are not shown.
+
+Answer for each place:
+
+1. "verdict", one of:
+   - "phrase ending": a phrase ends at this moment.
+   - "subphrase ending": a group shorter than a phrase ends here, such as the first half of a phrase, a motive
+     repeated in sequence, or the end of a cadence that a repetition extends.
+   - "doubtful": an ending here can be heard, but most musicians would not hear one, or would place it more than a
+     quarter note away.
+   - "no ending": the moment lies inside a group; the music runs on through it.
+
+2. "where": if you hear an ending near the moment but not at it, the time at which you would place it; otherwise
+   null.
+
+Write your answers as a JSON list, one object per place, in the order given:
+
+  {"name": "P001", "verdict": "phrase ending" | "subphrase ending" | "doubtful" | "no ending",
+   "where": null | TIME,
+   "confidence": "high" | "medium" | "low",
+   "reason": "one or two sentences naming the notes, rests or chords that decided it"}
+
+Judge every place you are given. Work through them one at a time: read the text file first, then decide.

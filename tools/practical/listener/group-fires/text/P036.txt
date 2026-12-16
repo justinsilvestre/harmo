@@ -1,0 +1,52 @@
+P036: piano-sonatas-beethoven-ludwig-van-op002-no3-1, time 189.49999999999997 (quarter notes from the start)
+moment to judge: time 189.49999999999997; the music is heard to time 197.49999999999997
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no3-1 around 189.5
+--- expert (main)
+m46       180.00   G: V [DM]
+m46       182.00   G: V7 [DMm7]
+m47       184.00   G: I [GM]
+m48       188.00   G: I6 [GM]
+m49       192.00   G: V2 [DMm7]
+m50       196.00   G: V43 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m45 177.5: E4
+  m45 178: F#4
+  m45 178.5: E4
+  m45 179: F#4
+  m45 179.5: G4
+  m46 180: A4
+  m46 180.5: G#4
+  m46 181: A4
+  m46 181.5: B4
+  m46 182: D5
+  m46 182.5: C5
+  m46 183: B4
+  m46 183.5: A4
+  m47 184: G2 D3 G4
+  m47 184.5: D4 [G2 D3]
+  m47 185: C#4 [G2 D3]
+  m47 185.5: D4 [G2 D3]
+  m47 186: G4 [G2 D3]
+  m47 186.5: D4 [G2 D3]
+  m47 187: B4 [G2 D3]
+  m47 187.5: D4 [G2 D3]
+  m48 188: B2 D5
+  m48 188.5: D3 [B2 D5]
+  m48 189: C#3 [B2 D5]
+  m48 189.5: D3 [B2 D5]
+  m48 190: G3 B4 [B2]
+  m48 190.5: D3 [B2 B4]
+  m48 191: B3 G4 [B2]
+  m48 191.5: D3 [B2 G4]
+  m49 192: C3 C4 F#4
+  m49 192.5: D4 [C3 C4]
+  m49 193: C#4 [C3 C4]
+  m49 193.5: D4 [C3 C4]
+  m49 194: A3 F#4 [C3]
+  m49 194.5: D4 [C3 A3]
+  m49 195: F#3 A4 [C3]
+  m49 195.5: D4 [C3 F#3]
+  m50 196: A2 C5
+  m50 196.5: D3 [A2 C5]
+  m50 197: C#3 [A2 C5]

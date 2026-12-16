@@ -1,0 +1,38 @@
+P007: quartets-beethoven-ludwig-van-op131-5, time 1248.0 (quarter notes from the start)
+moment to judge: time 1248.0; the music is heard to time 1256.0
+
+=== quartets-beethoven-ludwig-van-op131-5 around 1248
+--- expert (main)
+m309     1236.00   A: I64 [AM]
+m309     1238.00   A: I [AM]
+m310     1240.00   A: V7 [EMm7]
+m310     1242.00   A: V2 [EMm7]
+m311     1244.00   A: I64 [AM]
+m311     1246.00   A: I6 [AM]
+m312     1248.00   A: V7 [EMm7]
+m312     1250.00   A: V65 [EMm7]
+m313     1252.00   A: I64 [AM]
+m313     1254.00   A: I [AM]
+m314     1256.00   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m309 1236: E3 C#4 E6
+  m309 1237: F#4 C#6 [E3]
+  m309 1238: A3 E4 C#6
+  m309 1239: C#5 [A3 C#6]
+  m310 1240: E3 G#4 D6
+  m310 1241: F#5 B5 [E3]
+  m310 1242: D4 E5 B5
+  m310 1243: G#4 B5 [D4]
+  m311 1244: E3 C#4 E6
+  m311 1245: F#4 A6 [E3]
+  m311 1246: C#4 E4 A6
+  m311 1247: E5 [C#4 A6]
+  m312 1248: E3 G#4 D6
+  m312 1249: F#5 B5 [E3]
+  m312 1250: G#3 E5 B5
+  m312 1251: D4 [G#3 B5]
+  m313 1252: E3 C#4 E6
+  m313 1253: F#4 C#6 [E3]
+  m313 1254: A3 E4 C#6
+  m313 1255: C#5 [A3 C#6]
+  m314 1256: E3 G#4 D6
