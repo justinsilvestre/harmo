@@ -139,6 +139,13 @@ impl NoteLine {
         }
     }
 
+    /// Returns the line as the search that holds a listener state hears it, as `heard_until` does, but with a
+    /// pedal point heard to go on across a rest of any length in the line (`pedal_onset`).
+    pub fn heard_by_listener(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> NoteLine {
+        let continues = previous_of_pitch_class(slices, index, note, f64::INFINITY).is_some();
+        NoteLine { continues_pitch_class: continues, ..NoteLine::heard_until(slices, index, note, until) }
+    }
+
     /// Returns the note.
     pub fn note(&self) -> SliceNote {
         self.note
@@ -267,29 +274,50 @@ fn following(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> (V
     (notes, Motion::Beyond)
 }
 
-/// The longest rest, in quarter notes, across which a pedal point is heard to go on.
+/// The longest rest, in quarter notes, across which the scoring rules hear a pedal point go on.
 const PEDAL_REST: f64 = 1.0;
 
-/// Returns the note of the line before the note, across a rest of at most `PEDAL_REST`, if it has the
-/// note's pitch class, with its slice.
-fn previous_of_pitch_class(slices: &[Slice], index: usize, note: &SliceNote) -> Option<(usize, SliceNote)> {
-    let previous = adjacent_note(slices, previous_across_rest(slices, index, note, PEDAL_REST))?;
+/// Returns the note of the line before the note, across a rest of at most `max_rest`, if it has the note's pitch
+/// class, with its slice.
+fn previous_of_pitch_class(
+    slices: &[Slice],
+    index: usize,
+    note: &SliceNote,
+    max_rest: f64,
+) -> Option<(usize, SliceNote)> {
+    let previous = adjacent_note(slices, previous_across_rest(slices, index, note, max_rest))?;
     (previous.1.midi.rem_euclid(12) == note.midi.rem_euclid(12)).then_some(previous)
 }
 
 fn continues_pitch_class(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
-    previous_of_pitch_class(slices, index, note).is_some()
+    previous_of_pitch_class(slices, index, note, PEDAL_REST).is_some()
 }
 
 /// Returns the slice where the line began to sound the note's pitch class, through notes of it struck again,
-/// in any octave and across short rests, as a pedal point may be.
+/// in any octave and across rests of any length, as a pedal point "may also contain rests" (Kostka, Payne and
+/// Almén 2023, p. 211), with no length given (decision 3 of docs/design/listener-state.md).
 pub fn pedal_onset(slices: &[Slice], index: usize, note: &SliceNote) -> usize {
     let (mut at, mut current) = (index, *note);
     loop {
         let onset = onset_index(slices, at, &current);
-        match previous_of_pitch_class(slices, onset, &current) {
+        match previous_of_pitch_class(slices, onset, &current, f64::INFINITY) {
             Some((slice, previous)) if slice < onset => (at, current) = (slice, previous),
             _ => return onset,
+        }
+    }
+}
+
+/// Reports whether the line's pitch class, followed back as `pedal_onset` follows it, crosses a rest longer than
+/// the scoring rules' `PEDAL_REST`, for tracing where the listener's pedal points differ from theirs.
+pub fn crosses_long_rest(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
+    let (mut at, mut current) = (index, *note);
+    loop {
+        let onset = onset_index(slices, at, &current);
+        let near = previous_of_pitch_class(slices, onset, &current, PEDAL_REST);
+        match previous_of_pitch_class(slices, onset, &current, f64::INFINITY) {
+            Some((slice, previous)) if slice < onset && near.is_some() => (at, current) = (slice, previous),
+            Some((slice, _)) => return slice < onset,
+            None => return false,
         }
     }
 }

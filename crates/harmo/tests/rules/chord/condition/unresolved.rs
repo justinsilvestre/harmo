@@ -168,3 +168,14 @@ fn a_note_outside_the_chord_stopping_a_bare_line_at_a_rest_of_every_voice_rules_
     let slices = slices(&[(0.0, &[("C", 60, 1, true)]), (1.0, &[("D", 62, 1, true)]), (2.0, &[])]);
     assert_eq!(hear_through(&slices, chord("C", Quality::Major), 0, 1), Err(Ruled::NoKind));
 }
+
+#[test]
+fn the_ninth_of_a_dominant_seventh_struck_again_and_left_by_leap_leaves_the_chord_in_play() {
+    let a_seventh: [Spec; 3] = [("A", 45, 1, true), ("C#", 61, 2, true), ("G", 67, 3, true)];
+    let slices = slices(&[
+        (0.0, &[a_seventh.as_slice(), &[("B", 83, 4, true)]].concat()),
+        (1.0, &[held(&a_seventh).as_slice(), &[("B", 83, 4, true)]].concat()),
+        (2.0, &[held(&a_seventh).as_slice(), &[("E", 76, 4, true)]].concat()),
+    ]);
+    assert!(hear_through(&slices, chord("A", Quality::DominantSeventh), 0, 2).is_ok());
+}

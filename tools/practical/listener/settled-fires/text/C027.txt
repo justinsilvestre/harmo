@@ -1,0 +1,27 @@
+C027: openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden, measure 62, time 336 (quarter notes from the start)
+judging point: time 344 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: 
+chord to judge: I7 in E (E major), as a Roman numeral
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden around 336
+--- expert (main)
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 328: E4 B4 E5 [G#3 B3]
+  m60 328.5: E3 G#3
+  m60 329: B3 G#4 B4 [E3 G#3]
+  m60 329.5: B3 G#4 B4 [E3 G#3]
+  m61 330: B3 E4
+  m61 330.5: G#4 E5 G#5 [B3 E4]
+  m61 331: G#4 E5 G#5 [B3 E4]
+  m61 331.5: G#3 B3
+  m61 332: E4 B4 E5 [G#3 B3]
+  m61 332.5: E4 B4 E5 [G#3 B3]
+  m61 333: E3 G#3
+  m61 333.5: B3 G#4 B4 [E3 G#3]
+  m61 334: B3 G#4 B4 [E3 G#3]
+  m61 334.5: B2 E3
+  m61 335: G#3 E4 G#4 [B2 E3]
+  m61 335.5: G#3 E4 G#4 [B2 E3]
+  m62 336: E2 E3 G#3 B3 E4   <== the moment
+  m62 339: E4 G#4 B4 E5 B5 E6
+  m63 342: E2 E3 G#3 B3 E4   (last onset heard by the judging point)

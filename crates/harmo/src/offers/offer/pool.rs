@@ -182,6 +182,13 @@ impl OfferPool {
         self.merged.get(&hypothesis).map(|&(_, opening)| opening)
     }
 
+    /// Where the listener states offer, the last slice up to which the chord a hypothesis of the pool ends in goes
+    /// on, on any of its futures (`Futures::chord_ends`), to the report point at most.
+    pub fn chord_end(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> Option<usize> {
+        let ends = self.futures.as_ref()?.chord_ends(heard, hypothesis);
+        ends.iter().map(|end| end.end.max(heard.now())).max()
+    }
+
     /// Reports whether a hypothesis of the pool is a merged hearing.
     pub fn is_merged(&self, hypothesis: KeyHypothesisId) -> bool {
         self.merged.contains_key(&hypothesis)
@@ -200,7 +207,7 @@ impl OfferPool {
     /// listener states offer, each state held at the moment's slice gives the readings it holds along its futures
     /// (`readings_along`), and one is borne out where the notes bear it out over any span of its chord, from where
     /// any history that left the state began it to where it ended on any future: the histories that leave one state
-    /// are one, and which of them the search stored decides nothing (principle 5, decision 26). Elsewhere each
+    /// are one, and which of them the search stored decides nothing (principle 5, decision 30). Elsewhere each
     /// history of the pool gives its own reading. Each faces the conditions any reading held faces, not a margin of
     /// score. Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
     /// A reading whose key no history heard in play by the report point is a common chord named before a sign that
@@ -265,7 +272,7 @@ impl OfferPool {
         let now = heard.now();
         let own = |(hypothesis, reading): (KeyHypothesisId, Option<Label>)| {
             let (label, segment) = (reading?, heard.segment_at(hypothesis, now)?);
-            let (start, end) = chord_span(heard, hypothesis, &segment);
+            let (start, end) = chord_span(heard, (hypothesis, None), &segment);
             Some(Reading { hypothesis, label, spans: vec![(start, end, segment.heard.members_heard)] })
         };
         self.read_hypotheses().filter_map(own).collect()
@@ -282,7 +289,7 @@ impl OfferPool {
             let ends = match heard.segment(hypothesis).heard.start == segment.heard.start {
                 true => futures.chord_ends(heard, hypothesis),
                 false => {
-                    let end = chord_span(heard, hypothesis, &segment).1;
+                    let end = chord_span(heard, (hypothesis, None), &segment).1;
                     vec![ChordEnd { end, members: segment.heard.members_heard, label: own }]
                 }
             };

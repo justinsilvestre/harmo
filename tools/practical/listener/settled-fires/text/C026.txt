@@ -1,0 +1,78 @@
+C026: quartets-beethoven-ludwig-van-op018-no6-4, measure 89, time 220.625 (quarter notes from the start)
+judging point: time 228.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V6
+chord to judge: V43 in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-4 around 220.625
+--- expert (main)
+m84       213.00   Bb: viiø7 [Adm7]
+m84       213.50   Bb: viio/ii [Bd]
+m85       214.00   Bb: ii [Cm]
+m85       214.50   Bb: viio7/vi [F#dd7]
+m85       215.00   Bb: vi [Gm]
+m86       215.50   Bb: ii6 [Cm]
+m86       216.00   Bb: ii [Cm]
+m86       216.50   Bb: V7 [FMm7]
+m87       217.00   Bb: I [BbM]
+m87       218.00   f: i [Fm]
+m89       220.00   f: V6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m84 212.75: G5 [Eb3 Bb3 G4]
+  m84 213: A2 Eb4 G4 G5
+  m84 213.25: F#5 [A2 Eb4 G4]
+  m84 213.5: B2 D4 F4 G5
+  m84 213.75: F5 [B2 D4 F4]
+  m85 214: C3 F5 [D4 F4]
+  m85 214.25: Eb5 [C3 D4 F4]
+  m85 214.5: F#3 C4 Eb4 Eb5
+  m85 214.75: D5 [F#3 C4 Eb4]
+  m85 215: G3 Bb3 D4 Eb5
+  m85 215.25: D5 [G3 Bb3 D4]
+  m86 215.5: Eb3 G3 C4 C5
+  m86 215.75: G5 [Eb3 G3 C4]
+  m86 216: C3 G3 Eb4 F5
+  m86 216.25: Eb5 [C3 G3 Eb4]
+  m86 216.5: F3 A3 Eb4 D5
+  m86 216.75: C5 [F3 A3 Eb4]
+  m87 217: Bb2 Bb3 D4 Bb4
+  m87 217.75: Bb3
+  m87 218: Db4
+  m87 218.25: C4
+  m88 218.5: C4
+  m88 218.75: Bb3
+  m88 219: Bb3
+  m88 219.25: Ab3
+  m88 219.5: G3
+  m88 219.75: F3
+  m89 220: F3
+  m89 220.5: E3
+  m89 220.75: G4 [E3]   <== the moment
+  m89 221: G5
+  m89 221.25: F5
+  m90 221.5: C3 C4 E4 F5
+  m90 221.75: E5 [C3 C4 E4]
+  m90 222: E3 C4 G4 Db5
+  m90 222.25: C5 [E3 C4 G4]
+  m90 222.5: C3 C4 E4 Db5
+  m90 222.75: G4 [C3 C4 E4]
+  m91 223: F3 C4 F4 Bb4
+  m91 223.5: A4 [F3 C4 F4]
+  m91 223.75: C4 [F3 C4 A4]
+  m91 224: C5
+  m91 224.25: Bb4
+  m92 224.5: Bb4
+  m92 224.75: Ab4
+  m92 225: F3 Ab4
+  m92 225.25: G4 [F3]
+  m92 225.5: Ab3 F4
+  m92 225.75: Eb4 [Ab3]
+  m93 226: Bb3 Eb4
+  m93 226.5: D4 [Bb3]
+  m93 226.75: F5 [Bb3 D4]
+  m93 227: F6
+  m93 227.25: Eb6
+  m94 227.5: Bb2 D4 Bb4 Eb6
+  m94 227.75: D6 [Bb2 D4 Bb4]
+  m94 228: D3 F4 Bb4 C6
+  m94 228.25: Bb5 [D3 F4 Bb4]
+  m94 228.5: Bb2 D4 Bb4 C6   (last onset heard by the judging point)

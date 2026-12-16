@@ -1,0 +1,578 @@
+[
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "6.2",
+  "time": 16.5,
+  "first_frame": 132,
+  "frames": 12,
+  "first": "b: VII7",
+  "judged": "b: V/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C001"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "4.1.75",
+  "time": 10.25,
+  "first_frame": 82,
+  "frames": 2,
+  "first": "A: iii65",
+  "judged": "G: V7/ii",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C002"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-42b",
+  "place": "1.3",
+  "time": 2.0,
+  "first_frame": 16,
+  "frames": 8,
+  "first": "G: bII",
+  "judged": "Eb: ii6",
+  "verdict": "tendency",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C003"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "place": "2.1",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "a: viio6",
+  "judged": "a: viio6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "side": "dropped",
+  "name": "C004"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-98b",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "a: i",
+  "judged": "G: ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C005"
+ },
+ {
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-1-oh-what-comes-over-the-sea",
+  "place": "3.1",
+  "time": 9.0,
+  "first_frame": 72,
+  "frames": 2,
+  "first": "F: V6",
+  "judged": "C: iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "dropped",
+  "name": "C006"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-100a",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "a: i",
+  "judged": "G: ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C007"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-99a",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "a: i",
+  "judged": "G: ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C008"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-40",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 8,
+  "first": "Gb: V65",
+  "judged": "gb: III+64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C009"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-3",
+  "place": "0.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "d: III6",
+  "judged": "f: I6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C010"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-100b",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "a: i",
+  "judged": "G: ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C011"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "place": "7.1",
+  "time": 21.0,
+  "first_frame": 168,
+  "frames": 1,
+  "first": "Eb: V6/iii",
+  "judged": "D: IV7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C012"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "7.1",
+  "time": 18.5,
+  "first_frame": 148,
+  "frames": 6,
+  "first": "b: V7/VII",
+  "judged": "b: V7/VII",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "7.3.375",
+  "time": 21.0,
+  "first_frame": 168,
+  "frames": 4,
+  "first": "b: VII7",
+  "judged": "b: V/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C014"
+ },
+ {
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+  "place": "3.2",
+  "time": 9.375,
+  "first_frame": 75,
+  "frames": 1,
+  "first": "D: viio6/iii",
+  "judged": "D: I+",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "dropped",
+  "name": "C015"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-42a",
+  "place": "1.3",
+  "time": 2.0,
+  "first_frame": 16,
+  "frames": 8,
+  "first": "G: bII",
+  "judged": "c: iiø43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C016"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "place": "2.1",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "Gb: V6/ii",
+  "judged": "ab: viio",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "dropped",
+  "name": "C017"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-96b",
+  "place": "1.3",
+  "time": 2.0,
+  "first_frame": 16,
+  "frames": 8,
+  "first": "e: i",
+  "judged": "e: Ger43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C018"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-98a",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "a: i",
+  "judged": "G: ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C019"
+ },
+ {
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+  "place": "2.2.5",
+  "time": 5.5,
+  "first_frame": 44,
+  "frames": 4,
+  "first": "A: V6",
+  "judged": "b: viio6/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C020"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "place": "2.3",
+  "time": 6.0,
+  "first_frame": 48,
+  "frames": 6,
+  "first": "Ab: V64/V",
+  "judged": "Cb: V64/iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "side": "dropped",
+  "name": "C021"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "8.3",
+  "time": 23.5,
+  "first_frame": 188,
+  "frames": 4,
+  "first": "b: VII",
+  "judged": "b: V/III",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C022"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "C: vi",
+  "judged": "E: iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C023"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "5.2",
+  "time": 9.0,
+  "first_frame": 72,
+  "frames": 8,
+  "first": "C: vi6",
+  "judged": "e: bII64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C024"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "9.2",
+  "time": 25.5,
+  "first_frame": 204,
+  "frames": 12,
+  "first": "b: V/III",
+  "judged": "b: V/III",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C025"
+ },
+ {
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+  "place": "2.2.5",
+  "time": 5.5,
+  "first_frame": 44,
+  "frames": 4,
+  "first": "A: V6",
+  "judged": "b: V43/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C026"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-25",
+  "place": "1.3",
+  "time": 2.0,
+  "first_frame": 16,
+  "frames": 8,
+  "first": "G: I6",
+  "judged": "c#: iv64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C027"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "3.2.5",
+  "time": 9.5,
+  "first_frame": 76,
+  "frames": 2,
+  "first": "D: bIII",
+  "judged": "G: iio6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C028"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-99b",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "a: i",
+  "judged": "G: ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C029"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-1",
+  "place": "3.3.5",
+  "time": 10.5,
+  "first_frame": 84,
+  "frames": 4,
+  "first": "Eb: V/iii",
+  "judged": "B: ii2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "dropped",
+  "name": "C030"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "3.1.5",
+  "time": 8.5,
+  "first_frame": 68,
+  "frames": 8,
+  "first": "G: V6/vi",
+  "judged": "A: viio/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C031"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "place": "3.3",
+  "time": 10.0,
+  "first_frame": 80,
+  "frames": 16,
+  "first": "F: vi2",
+  "judged": "a: iv2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_out_of_scale"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C032"
+ }
+]

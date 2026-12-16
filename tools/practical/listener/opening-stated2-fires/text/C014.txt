@@ -1,0 +1,90 @@
+C014: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt, measure 15, time 43.5 (quarter notes from the start)
+judging point: time 51.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: i in c (C minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt around 43.5
+--- expert (main)
+m13        36.00   c: i64 [Cm]
+m13        38.00   c: V [GM]
+m14        39.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 35.75: C2 C3 G3 C4 C5
+  m13 36: G2 G3 C4 Eb4 Eb5
+  m13 36.75: Eb5 [G2 G3 C4 Eb4]
+  m13 37: Eb5 [G2 G3 C4 Eb4]
+  m13 38: G1 G2 G3 B3 D4 D5
+  m13 38.75: D5 [G1 G2 G3 B3 D4]
+  m14 39: C2 Eb3 G3 C4 C5
+  m14 39.125: C3 [Eb3 G3 C4 C5]
+  m14 39.25: C2 [Eb3 G3 C4 C5]
+  m14 39.375: C3 [Eb3 G3 C4 C5]
+  m14 39.5: C2 [Eb3 G3 C4 C5]
+  m14 39.625: C3 [Eb3 G3 C4 C5]
+  m14 39.75: C2 [Eb3 G3 C4 C5]
+  m14 39.875: C3 [Eb3 G3 C4 C5]
+  m14 40: C2 [Eb3 G3 C4 C5]
+  m14 41: C2
+  m15 42: C2
+  m15 42.125: C3
+  m15 42.25: C2
+  m15 42.375: C3
+  m15 42.5: C2
+  m15 42.625: C3
+  m15 42.75: C2
+  m15 42.875: C3
+  m15 43: C2
+  m15 44: C2   <== the moment
+  m16 44.9937: C2
+  m16 45: A4 [C2]
+  m16 45.1104: C5 [C2]
+  m16 45.1187: C3 [C5]
+  m16 45.2208: Eb5 [C3]
+  m16 45.2437: C2 [Eb5]
+  m16 45.3312: F#5 [C2]
+  m16 45.3687: C3 [F#5]
+  m16 45.4417: A5 [C3]
+  m16 45.4937: C2 [A5]
+  m16 45.5521: F#5 [C2]
+  m16 45.6187: C3 [F#5]
+  m16 45.6625: Eb5 [C3]
+  m16 45.7437: C2 [Eb5]
+  m16 45.7729: C5 [C2]
+  m16 45.8687: C3 [C5]
+  m16 45.8833: A4 [C3]
+  m16 45.9937: C2 C4 Eb4 F#4 A4
+  m16 46.4937: A3
+  m16 46.9937: C2 C3 Eb3 F#3 A3
+  m16 47.4937: A2
+  m17 47.9937: C2
+  m17 48: A4 [C2]
+  m17 48.1104: C5 [C2]
+  m17 48.1187: C3 [C5]
+  m17 48.2208: Eb5 [C3]
+  m17 48.2437: C2 [Eb5]
+  m17 48.3312: F#5 [C2]
+  m17 48.3687: C3 [F#5]
+  m17 48.4417: A5 [C3]
+  m17 48.4937: C2 [A5]
+  m17 48.5521: F#5 [C2]
+  m17 48.6187: C3 [F#5]
+  m17 48.6625: Eb5 [C3]
+  m17 48.7437: C2 [Eb5]
+  m17 48.7729: C5 [C2]
+  m17 48.8687: C3 [C5]
+  m17 48.8833: A4 [C3]
+  m17 48.9937: C2 C4 Eb4 F#4 A4
+  m17 49.4937: A3
+  m17 49.9937: C2 C3 Eb3 F#3 A3
+  m17 50.4937: A2
+  m17 50.5: C5 [A2]
+  m18 50.9937: C2 [C5]
+  m18 51: A4 C5 [C2]
+  m18 51.1104: C5 [C2 C5]
+  m18 51.1187: C3 [C5]
+  m18 51.2208: Eb5 [C3 C5]
+  m18 51.2437: C2 [C5 Eb5]
+  m18 51.3312: F#5 [C2 C5]
+  m18 51.3687: C3 [C5 F#5]
+  m18 51.4417: A5 [C3 C5]
+  m18 51.4937: C2 [C5 A5]   (last onset heard by the judging point)

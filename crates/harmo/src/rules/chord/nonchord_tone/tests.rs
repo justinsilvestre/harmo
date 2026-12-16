@@ -191,9 +191,9 @@ fn a_pedal_across_a_short_rest_dates_from_before_the_rest() {
 }
 
 #[test]
-fn a_note_after_a_long_rest_begins_its_own_pedal() {
-    let slices = line(&[C4, None, None, None, C4]);
-    assert_eq!(pedal_onset(&slices, 4, &slices[4].notes[0]), 4);
+fn a_pedal_across_a_long_rest_dates_from_before_the_rest() {
+    let slices = line(&[E4, C4, None, None, None, C4]);
+    assert_eq!(pedal_onset(&slices, 5, &slices[5].notes[0]), 1);
 }
 
 #[test]

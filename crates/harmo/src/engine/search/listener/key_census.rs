@@ -250,6 +250,7 @@ fn label(
         Sign::Direct => "Direct",
         Sign::RelativeDominant => "RelativeDominant",
         Sign::Subtonic => "Subtonic",
+        Sign::AugmentedSixth => "AugmentedSixth",
         Sign::TonicAfterDominant => {
             let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
             let diatonic = lead.is_some_and(|l| held.is_scale_tone(l.root) && held.is_scale_tone(l.goal + 5));

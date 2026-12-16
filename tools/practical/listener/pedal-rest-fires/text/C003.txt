@@ -1,0 +1,31 @@
+C003: quartets-beethoven-ludwig-van-op059-no2-4, measure 385, time 1536 (quarter notes from the start)
+judging point: time 1544 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: viio6/iv in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1536
+--- expert (main)
+m383     1528.00   e: iv [Am]
+m383     1529.50   e: iio6 [F#d]
+m383     1530.00   e: V7 [BMm7]
+m384     1532.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m383 1528: A2 C4 A4 C6
+  m383 1529: A5
+  m383 1529.5: A2 F#4 A4 F#5
+  m383 1530: B2 F#4 A4 D#5
+  m383 1531: B4
+  m383 1531.5: B2 F#4 A4 D#5
+  m384 1532: E2 E4 E5
+  m384 1533.5: E3 G3 D4
+  m384 1534: E3 A3 C4
+  m384 1535.5: E3 A3 C4 E4
+  m385 1536: E3 G3 B3 E5   <== the moment
+  m385 1537.5: D5
+  m385 1538: C5
+  m385 1539.5: A4
+  m386 1540: E2 G3 E4 G4
+  m386 1541.5: E3 G3 D4
+  m386 1542: E3 A3 C4
+  m386 1543.5: E3 A3 C4 E4
+  m387 1544: E3 G3 B3 E5   (last onset heard by the judging point)

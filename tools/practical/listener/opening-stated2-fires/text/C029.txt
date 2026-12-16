@@ -1,0 +1,17 @@
+C029: textbooks-reger-max-modulation-42a, measure 1, time 1.25 (quarter notes from the start)
+judging point: time 9.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V6/V
+chord to judge: It6 in f# (F-sharp minor), as a Roman numeral
+
+=== textbooks-reger-max-modulation-42a around 1.25
+--- expert (main)
+m1          0.00   C#: I [C#M]
+m1          1.00   c: V6/V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C#3 G#3 E#4 C#5
+  m1 1: F#3 A3 F#4 D5
+  m1 1.25: A4 [F#3 A3 D5]   <== the moment
+  m1 1.5: G3 B3 G4 [D5]
+  m1 2: Ab3 C4 F4 F5
+  m1 3: Bb3 D4 Bb4 [F4]
+  m2 4: Eb3 Eb4 G4 [Bb4]   (last onset heard by the judging point)

@@ -1,0 +1,113 @@
+P023: piano-sonatas-mozart-wolfgang-amadeus-k283-1, time 111.75 (quarter notes from the start)
+moment to judge: time 111.75; the music is heard to time 119.75
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k283-1 around 111.75
+--- expert (main)
+m34       100.00   D: viio/IV [F#d]
+m34       100.50   D: IV [GM]
+m34       101.00   D: viio43/V [G#dd7]
+m34       101.50   D: V6 [AM]
+m34       102.00   D: viio43/IV [F#dd7]
+m34       102.50   D: IV6 [GM]
+m35       103.00   D: V7 [AMm7]
+m35       105.00   D: V2 [AMm7]
+m36       106.00   D: I6 [DM]
+m37       109.00   D: ii6 [Em]
+m37       110.00   D: I64 [DM]
+m37       111.00   D: V7 [AMm7]
+m38       112.00   D: I [DM]
+m38       114.00   D: viio/V [G#d]
+m38       114.50   D: V [AM]
+m39       115.00   D: viio/IV [F#d]
+m39       115.50   D: IV [GM]
+m39       116.00   D: viio43/V [G#dd7]
+m39       116.50   D: V6 [AM]
+m39       117.00   D: viio43/IV [F#dd7]
+m39       117.50   D: IV6 [GM]
+m40       118.00   D: V7 [AMm7]
+--- expert (DT)
+m34       100.00   D: viio/IV [F#d]
+m34       100.50   D: IV [GM]
+m34       101.00   D: viio43/V [G#dd7]
+m34       101.50   D: V6 [AM]
+m34       102.00   D: viio43/IV [F#dd7]
+m34       102.50   D: IV6 [GM]
+m35       103.00   D: V7 [AMm7]
+m35       105.00   D: V2 [AMm7]
+m36       106.00   D: I6 [DM]
+m37       109.00   D: ii6 [Em]
+m37       110.00   D: I64 [DM]
+m37       111.00   D: V7 [AMm7]
+m38       112.00   D: I [DM]
+m38       114.00   D: viio/V [G#d]
+m38       114.50   D: V [AM]
+m39       115.00   D: viio/IV [F#d]
+m39       115.50   D: IV [GM]
+m39       116.00   D: viio43/V [G#dd7]
+m39       116.50   D: V6 [AM]
+m39       117.00   D: viio43/IV [F#dd7]
+m39       117.50   D: IV6 [GM]
+m40       118.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 100: F#4 A5 C6
+  m34 100.5: G4 G5 B5
+  m34 101: D4 F5 G#5
+  m34 101.5: C#4 E5 A5
+  m34 102: C4 Eb5 F#5
+  m34 102.5: B3 D5 G5
+  m35 103: A3 G5
+  m35 103.25: E5 [A3]
+  m35 103.5: C#5 [A3]
+  m35 103.75: A4 [A3]
+  m35 104: G#4
+  m35 104.25: A4
+  m35 104.5: B4
+  m35 104.75: A4
+  m35 105: G3 A3 E4 G5
+  m35 105.25: E5 [G3 A3 E4]
+  m35 105.5: C#5 [G3 A3 E4]
+  m35 105.75: A4 [G3 A3 E4]
+  m36 106: F#3 A3 D4 A5
+  m36 106.25: F#5 [F#3 A3 D4]
+  m36 106.5: D5 [F#3 A3 D4]
+  m36 106.75: A4 [F#3 A3 D4]
+  m36 107: G#4
+  m36 107.25: A4
+  m36 107.5: B4
+  m36 107.75: A4
+  m36 108: F#3 A3 D4 A5
+  m36 108.25: F#5 [F#3 A3 D4]
+  m36 108.5: D5 [F#3 A3 D4]
+  m36 108.75: A4 [F#3 A3 D4]
+  m37 109: G3 B3 E4 B4
+  m37 109.25: E5 [G3 B3 E4]
+  m37 109.5: G5 [G3 B3 E4]
+  m37 109.75: B5 [G3 B3 E4]
+  m37 110: A3 D4 F#4 B5
+  m37 110.25: A5 [A3 D4 F#4]
+  m37 110.5: G5 [A3 D4 F#4]
+  m37 110.75: F#5 [A3 D4 F#4]
+  m37 111: E4 G4 F#5 [A3]
+  m37 111.25: E5 [A3 E4 G4]
+  m37 111.5: D5 [A3 E4 G4]
+  m37 111.75: C#5 [A3 E4 G4]
+  m38 112: D4 F#4
+  m38 112.5: D5 [D4 F#4]
+  m38 113: C#5
+  m38 113.5: D5
+  m38 114: G#4 B5 D6
+  m38 114.5: A4 A5 C#6
+  m39 115: F#4 A5 C6
+  m39 115.5: G4 G5 B5
+  m39 116: D4 F5 G#5
+  m39 116.5: C#4 E5 A5
+  m39 117: C4 Eb5 F#5
+  m39 117.5: B3 D5 G5
+  m40 118: A3 G5
+  m40 118.25: E5 [A3]
+  m40 118.5: C#5 [A3]
+  m40 118.75: A4 [A3]
+  m40 119: G#4
+  m40 119.25: A4
+  m40 119.5: A3 C#4 E4 B4
+  m40 119.75: A4 [A3 C#4 E4]

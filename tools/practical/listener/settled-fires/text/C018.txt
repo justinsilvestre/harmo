@@ -1,0 +1,41 @@
+C018: openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden, measure 45, time 235.5 (quarter notes from the start)
+judging point: time 243.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: b: V7
+chord to judge: viio6 in G# (G-sharp major), as a Roman numeral
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden around 235.5
+--- expert (main)
+m44       228.00   A: V6 [EM]
+m44       232.50   b: iv6 [Em]
+m45       234.00   b: V7 [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m43 227.5: E4 [A2 A3 C#5]
+  m44 228: G#2 G#3 B3 B4
+  m44 228.5: G#3 B3 E4 [B4]
+  m44 229: G#3 B3 E4 G#4 [B4]
+  m44 229.5: G#3 B3 E4 B4
+  m44 230: G#3 B3 E4 E5
+  m44 230.5: G#3 B3 E4 G#5
+  m44 231: G#3 B3 E4 B5
+  m44 232.5: G2 G3 B3 E4 B4
+  m44 233.5: E5
+  m45 234: F#1 F#2 E5
+  m45 234.5: A#3 C#4 [F#1 F#2 E5]
+  m45 235: A#3 C#4 [E5]
+  m45 235.5: A#3 [E5]   <== the moment
+  m45 236: C#4 E4 [A#3 E5]
+  m45 236.5: C#4 E4 [A#3 E5]
+  m45 237: C#4 [E5]
+  m45 237.5: E4 A#4 [C#4 E5]
+  m45 238: E4 A#4 [C#4 E5]
+  m45 238.5: G4 C#5
+  m45 239: C#5 E5 [G4 C#5]
+  m45 239.5: C#5 E5 [G4 C#5]
+  m46 240: F#4 A#4
+  m46 240.5: A#4 C#5 [F#4 A#4]
+  m46 241: A#4 C#5 [F#4 A#4]
+  m46 241.5: C#4
+  m46 242: E4 G4 [C#4]
+  m46 242.5: E4 G4 [C#4]
+  m46 243: A#3
+  m46 243.5: C#4 F#4 [A#3]   (last onset heard by the judging point)

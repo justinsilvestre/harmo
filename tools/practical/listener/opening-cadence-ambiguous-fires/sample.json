@@ -1,0 +1,578 @@
+[
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "4.1",
+  "time": 6.0,
+  "first_frame": 48,
+  "frames": 8,
+  "first": "C: vi64",
+  "judged": "C: vi43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C001"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "5.1.125",
+  "time": 8.125,
+  "first_frame": 65,
+  "frames": 7,
+  "first": "C: vi6",
+  "judged": "a: iv7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C002"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "place": "2.1",
+  "time": 7.0,
+  "first_frame": 56,
+  "frames": 8,
+  "first": "g#: bII",
+  "judged": "c#: VI7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C003"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "277.1.25",
+  "time": 552.25,
+  "first_frame": 4418,
+  "frames": 4,
+  "first": "Bb: V",
+  "judged": "F: vi6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C004"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "5.1.125",
+  "time": 8.125,
+  "first_frame": 65,
+  "frames": 7,
+  "first": "C: vi6",
+  "judged": "C: IV64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C005"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "2.2",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 8,
+  "first": "c: V/iv",
+  "judged": "C: vi6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C006"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "41.2.75",
+  "time": 81.75,
+  "first_frame": 654,
+  "frames": 2,
+  "first": "G: V2",
+  "judged": "Db: V6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C007"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "33.2.75",
+  "time": 65.75,
+  "first_frame": 526,
+  "frames": 2,
+  "first": "F: V64",
+  "judged": "F: viio64/vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C008"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "place": "2.2.5",
+  "time": 8.5,
+  "first_frame": 68,
+  "frames": 4,
+  "first": "A: I64",
+  "judged": "f#: v65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C009"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "177.1.75",
+  "time": 352.75,
+  "first_frame": 2822,
+  "frames": 4,
+  "first": "C: I43",
+  "judged": "F: V/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C010"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "4.1",
+  "time": 6.0,
+  "first_frame": 48,
+  "frames": 8,
+  "first": "C: vi64",
+  "judged": "C: iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C011"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "86.2",
+  "time": 171.0,
+  "first_frame": 1368,
+  "frames": 3,
+  "first": "G: viiø43/V",
+  "judged": "C: i64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C012"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "4.2",
+  "time": 7.0,
+  "first_frame": 56,
+  "frames": 8,
+  "first": "C: vi6",
+  "judged": "C: ii2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "291.3.75",
+  "time": 584.75,
+  "first_frame": 4678,
+  "frames": 2,
+  "first": "a: i65",
+  "judged": "F: iii6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C014"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "143.2",
+  "time": 285.0,
+  "first_frame": 2280,
+  "frames": 4,
+  "first": "d: V7/VII",
+  "judged": "c: ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C015"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "6.1.125",
+  "time": 10.125,
+  "first_frame": 81,
+  "frames": 7,
+  "first": "C: vi65",
+  "judged": "C: ii2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C016"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "place": "4.2.5",
+  "time": 16.5,
+  "first_frame": 132,
+  "frames": 4,
+  "first": "E: I",
+  "judged": "A: iii65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C017"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "201.1.5",
+  "time": 400.5,
+  "first_frame": 3204,
+  "frames": 4,
+  "first": "Bb: viiø2",
+  "judged": "bb: V64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C018"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "193.2.125",
+  "time": 385.125,
+  "first_frame": 3081,
+  "frames": 3,
+  "first": "F: v",
+  "judged": "f: I64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C019"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "313.2.75",
+  "time": 649.75,
+  "first_frame": 5198,
+  "frames": 2,
+  "first": "Eb: I2",
+  "judged": "F: viiø65/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C020"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "183.1.5",
+  "time": 364.5,
+  "first_frame": 2916,
+  "frames": 4,
+  "first": "C: I43",
+  "judged": "a: III64",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C021"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "place": "2.3.75",
+  "time": 9.75,
+  "first_frame": 78,
+  "frames": 2,
+  "first": "A: I64",
+  "judged": "F#: IV64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C022"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "46.1",
+  "time": 90.0,
+  "first_frame": 720,
+  "frames": 2,
+  "first": "C: I",
+  "judged": "F: I43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C023"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "233.1",
+  "time": 464.0,
+  "first_frame": 3712,
+  "frames": 8,
+  "first": "C: vi43",
+  "judged": "F: I",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C024"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "place": "2.1",
+  "time": 7.0,
+  "first_frame": 56,
+  "frames": 8,
+  "first": "g#: bII",
+  "judged": "f#: III7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C025"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "193.2.5",
+  "time": 385.5,
+  "first_frame": 3084,
+  "frames": 4,
+  "first": "C: iiø65",
+  "judged": "f: V2/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C026"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "place": "1.1",
+  "time": 0.0,
+  "first_frame": 0,
+  "frames": 8,
+  "first": "f#: III64",
+  "judged": "b: VII64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C027"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "place": "2.3",
+  "time": 9.0,
+  "first_frame": 72,
+  "frames": 4,
+  "first": "A: I64",
+  "judged": "B: ii65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C028"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "259.1",
+  "time": 516.0,
+  "first_frame": 4128,
+  "frames": 2,
+  "first": "C: vi43",
+  "judged": "C: viio6/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C029"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "230.1",
+  "time": 458.0,
+  "first_frame": 3664,
+  "frames": 4,
+  "first": "C: I64",
+  "judged": "C: IV",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C030"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "296.3",
+  "time": 599.0,
+  "first_frame": 4792,
+  "frames": 8,
+  "first": "F: V",
+  "judged": "a: VI64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C031"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "302.2.5",
+  "time": 616.5,
+  "first_frame": 4932,
+  "frames": 2,
+  "first": "d: V43/VII",
+  "judged": "F: vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_ambiguous"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C032"
+ }
+]

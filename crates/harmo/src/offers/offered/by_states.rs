@@ -1,7 +1,7 @@
 //! The readings offered for a moment in the search that holds a listener state (docs/design/listener-state.md).
 //!
 //! Every reading of the moment that a state held at its slice gives it, on a way the music went on to a state held
-//! at the report point where the notes heard bear it out (`OfferPool::heard`, decision 26), is offered, each open
+//! at the report point where the notes heard bear it out (`OfferPool::heard`, decision 30), is offered, each open
 //! question answered both ways (decision 1; `answers`). The search holds a reading only while the notes have not contradicted it, so
 //! an unsettled reading is offered as what it is: its options while the notes heard by the report point have not
 //! told them apart, and only what is left once they have. No count, margin or score decides what is offered or its

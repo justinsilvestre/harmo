@@ -1,0 +1,43 @@
+C028: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung, measure 47, time 156 (quarter notes from the start)
+judging point: time 164 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f#: i6
+chord to judge: i6 in F# (F-sharp major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung around 156
+--- expert (main)
+m45       148.00   f#: i6 [F#m]
+m46       152.00   f#: V [C#M]
+m46       153.00   f#: V2 [C#Mm7]
+m46       154.00   f#: i6 [F#m]
+m46       155.00   f#: V64 [C#M]
+m47       156.00   f#: i6 [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m45 148: A1 A2 C#3 A3 C#4 F#4
+  m45 148.333: C#3 A3 C#4 [A1 A2 F#4]
+  m45 148.667: C#3 A3 C#4 [A1 A2 C#3 A3 C#4 F#4]
+  m45 149: C#3 A3 C#4 [A1 A2 F#4]
+  m45 149.333: C#3 A3 C#4 [A1 A2 F#4]
+  m45 149.5: F#4 [A1 A2 C#3 A3 C#4]
+  m45 149.667: C#3 A3 C#4 [A1 A2 C#3 A3 C#4 F#4]
+  m45 150: C#3 A3 C#4 F#4 [A1 A2]
+  m45 150.333: C#3 A3 C#4 [A1 A2 F#4]
+  m45 150.667: C#3 A3 C#4 [A1 A2 C#3 A3 C#4 F#4]
+  m45 151: A1 A2 C#3 A3 C#4 [F#4]
+  m45 151.333: C#3 A3 C#4 [A1 A2 F#4]
+  m45 151.667: C#3 B3 C#4 [A1 A2 C#3 A3 C#4 F#4]
+  m45 151.75: B1 B2 [C#3 B3 C#4 F#4]
+  m46 152: C#2 C#3 C#4
+  m46 153: B1 B2 C#3 B3 C#4 C#5
+  m46 154: A1 A2 C#3 A3 C#4 [C#5]
+  m46 155: G#1 G#2 C#3 G#3 C#4
+  m46 155.5: C#4 [G#1 G#2 C#3 G#3 C#4]
+  m47 156: A1 A2 C#3 A3 C#4 F#4   <== the moment
+  m47 157.5: F#4 [A1 A2 C#3 A3 C#4]
+  m47 158: C#3 A3 C#4 F#4 [A1 A2]
+  m48 160: C#3 A3 C#4 [A1 A2]
+  m48 160.333: F#3 A3 C#4 [A1 A2]
+  m48 160.667: F#3 A3 C#4 [A1 A2 F#3 A3 C#4]
+  m48 161: A1 A2 F#3 A3 C#4
+  m48 162: A1 A2 F#3 A3 C#4
+  m48 163: A1 A2 A4 [F#3 A3 C#4]
+  m49 164: A1 A2 F#3 A3 C#4 A4   (last onset heard by the judging point)

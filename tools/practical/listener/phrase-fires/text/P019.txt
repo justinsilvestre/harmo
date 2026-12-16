@@ -1,0 +1,54 @@
+P019: quartets-haydn-franz-joseph-op20-no4-4, time 92.50000000000001 (quarter notes from the start)
+moment to judge: time 92.50000000000001; the music is heard to time 100.50000000000001
+
+=== quartets-haydn-franz-joseph-op20-no4-4 around 92.5
+--- expert (main)
+m22        84.50   a: i [Am]
+m23        88.50   a: VI [FM]
+m24        93.50   a: V65/VI [CMm7]
+m25        99.50   a: VI [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 80.75: D5 [A2 C#4 E4]
+  m21 81: A2 C#5 E5
+  m21 81.25: C#5 [A2 C#5 E5]
+  m21 81.5: A2 A4 C#5 E5
+  m21 81.75: B4 [A2 C#5 E5]
+  m21 82: A2 C#5 E5
+  m21 82.25: A4 [A2 C#5 E5]
+  m21 82.5: A2 C#4 E4
+  m21 83: A2 C#5 E5 [E4]
+  m21 83.5: A2 C#5 E5
+  m21 84: A2 C#5 E5
+  m22 84.5: A2 C4 E4 C5
+  m22 84.75: D5 [A2 C4 E4]
+  m22 85: A2 C5 E5
+  m22 85.25: C5 [A2 C5 E5]
+  m22 85.5: A2 A4 C5 E5
+  m22 85.75: B4 [A2 C5 E5]
+  m22 86: A2 C5 E5
+  m22 86.25: A4 [A2 C5 E5]
+  m22 86.5: A2 C4 E4
+  m22 87: A2 C5 E5 [E4]
+  m22 87.5: A2 C5 E5
+  m22 88: A2 C5 E5
+  m23 88.5: F2 A4 C5 F5 A5
+  m23 88.75: G#5 [F2 A4 C5 F5]
+  m23 89: F2 A4 C5 F5 A5
+  m23 89.25: G#5 [F2 A4 C5 F5]
+  m23 89.5: F2 A4 C5 F5 A5
+  m23 89.75: G#5 [F2 A4 C5 F5]
+  m23 90: F2 A4 C5 F5 A5
+  m23 90.25: G#5 [F2 A4 C5 F5]
+  m23 90.5: F2 A4 C5 F5 A5
+  m23 91.5: F3 C4 F4 A4
+  m23 92.25: F3 C4 F4 A4
+  m24 92.5: F3 C4 F4 A4
+  m24 93.5: E3 C4 G4 C5 Bb5
+  m24 94.25: E3 C4 G4 C5 Bb5
+  m24 94.5: E3 C4 G4 C5 Bb5
+  m24 95.5: E3 C4 G4 Bb4
+  m24 96.25: E3 C4 G4 Bb4
+  m25 96.5: E3 C4 G4 Bb4
+  m25 99.5: F3 C4 F4 A4
+  m25 100.25: F3 C4 F4 A4
+  m26 100.5: F3 C4 F4 A4

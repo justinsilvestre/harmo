@@ -1,0 +1,20 @@
+C024: early-choral-monteverdi-claudio-madrigals-book-4-03, measure 48, time 190 (quarter notes from the start)
+judging point: time 198 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V6
+chord to judge: V6/vi in F (F major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-03 around 190
+--- expert (main)
+m47       184.00   d: i [Dm]
+m48       188.00   d: V6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m46 182: E4 [A2 C#4 E4 A4]
+  m47 184: E4 F4
+  m47 186: D4 [F4]
+  m48 188: D4 E4
+  m48 190: C#4 [E4]   <== the moment
+  m49 192: D4
+  m49 194: A4 [D4]
+  m49 195: D4 [D4 A4]
+  m50 196: G3 A4 Bb4
+  m50 198: G3 G4 [Bb4]   (last onset heard by the judging point)

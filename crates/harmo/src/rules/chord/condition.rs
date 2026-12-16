@@ -6,7 +6,8 @@
 //! A chord is ruled out where:
 //! - a seventh chord's root or seventh, or an augmented triad's fifth, has not sounded, or a member is missing while its letter sounds
 //!   altered (`stated`);
-//! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`);
+//! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`), the ninth above a
+//!   seventh chord's root aside (`is_ninth`);
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
 //!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`).
 
@@ -16,6 +17,8 @@ pub mod unresolved;
 
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChordListening;
+use crate::pitch::{Tpc, pitch_class};
+use crate::theory::chord::{Chord, Quality};
 use stated::Missing;
 
 /// Why the notes rule a chord out.
@@ -66,4 +69,20 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
         false => change::follow(context, before.change)?,
     };
     Ok(ChordListening { change, ..ChordListening::default() }.with_unresolved(&notes))
+}
+
+/// Reports whether a pitch lies a ninth above the root of a dominant seventh chord, major or minor, or a major
+/// ninth above the root of a minor seventh chord. Such a note is heard as a member or as a nonchord tone, both
+/// ways: "the 9th of the chord often can be analyzed as an NCT", and may be arpeggiated "down to the 7th or to
+/// some other chord member", while some ninth chords "maintain the quality of a ninth chord right up to the
+/// resolution" (Kostka, Payne and Almén 2023, pp. 426–427, where dominant ninths and a iv9 are the chords
+/// shown). So, like a seventh heard for part of the chord (p. 219), it is no note outside the chord, and its
+/// leaving rules nothing out.
+pub fn is_ninth(chord: Chord, tpc: Tpc) -> bool {
+    let interval = (pitch_class(tpc) as i32 - pitch_class(chord.root) as i32).rem_euclid(12);
+    match chord.quality {
+        Quality::DominantSeventh => interval == 1 || interval == 2,
+        Quality::MinorSeventh => interval == 2,
+        _ => false,
+    }
 }

@@ -229,6 +229,7 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         Some(Sign::Direct) => "direct",
         Some(Sign::RelativeDominant) => "relative_dominant",
         Some(Sign::Subtonic) => "subtonic",
+        Some(Sign::AugmentedSixth) => "augmented_sixth",
         None if before.play.opening => "from_opening",
         None => "unread",
     }
@@ -275,7 +276,11 @@ fn past_test(
     notes: &MomentNotes,
     (holder, label): (KeyHypothesisId, &Label),
 ) -> String {
-    let test = if notes.bear_out_past(heard, holder, label) { "notes" } else { "none" };
+    let test = if notes.bear_out_past(heard, (holder, pool.chord_end(heard, holder)), label) {
+        "notes"
+    } else {
+        "none"
+    };
     format!("{test}:{}", bear_out_parts(heard, pool, holder, label))
 }
 
@@ -302,10 +307,7 @@ pub fn bear_out_parts(heard: &Heard, pool: &OfferPool, h: KeyHypothesisId, label
         .then(|| (0..onset).rev().find(|&i| slices[i].bass().is_some()))
         .flatten();
     let own = heard.segment_at(h, now).map(|segment| {
-        let start = segment.heard.start;
-        let ends_after = |i: usize| heard.segment_at(h, i).is_none_or(|s| s.heard.start != start);
-        let next = (now + 1..=heard.last()).find(|&i| ends_after(i));
-        ((start as usize).min(now), next.map_or(heard.last(), |next| next - 1))
+        harmo::offers::evidence::notes::chord_span(heard, (h, pool.chord_end(heard, h)), &segment)
     });
     let classes = |(first, last): (usize, usize)| {
         slices[first..=last]

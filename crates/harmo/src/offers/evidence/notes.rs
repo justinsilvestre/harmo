@@ -152,9 +152,14 @@ impl MomentNotes {
     /// chord as it stood before its bass, third or seventh sounded names a reading that the notes have since
     /// sharpened past, and so has left play (principle 4). How well the chord fits the notes beside other chords decides nothing: which chord the notes
     /// identify is likelier is a tendency (Temperley 2001, p. 153).
-    pub fn bear_out_past(&self, heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
+    pub fn bear_out_past(
+        &self,
+        heard: &Heard,
+        (hypothesis, end): (KeyHypothesisId, Option<usize>),
+        label: &Label,
+    ) -> bool {
         let segment = heard.segment_at(hypothesis, heard.now());
-        let own = segment.map(|segment| chord_span(heard, hypothesis, &segment));
+        let own = segment.map(|segment| chord_span(heard, (hypothesis, end), &segment));
         let member = || member_bass::of(heard, hypothesis, *label);
         self.bear_out_within(heard, label, &member, own)
     }
@@ -335,10 +340,19 @@ fn classes_of(slices: &[Slice], (first, last): (usize, usize)) -> PcSet {
 }
 
 /// Returns the first and last slice of the chord that the history of `hypothesis` holds at the moment
-/// (`segment`), as that history heard it by its last slice: from where the chord began to the slice before its next
-/// chord began, or to the history's last slice.
-pub fn chord_span(heard: &Heard, hypothesis: KeyHypothesisId, segment: &KeySegment) -> (usize, usize) {
+/// (`segment`), as that history heard it: from where the chord began to the slice before its next chord began.
+/// Where the history still holds that chord at its last slice, the chord goes on as far as `end`, the last slice to
+/// which it goes on in some history that grows from it (`OfferPool::chord_end`): a past merged into a state before
+/// the report point goes on as that state does, not to the report point whatever the state hears after it.
+pub fn chord_span(
+    heard: &Heard,
+    (hypothesis, end): (KeyHypothesisId, Option<usize>),
+    segment: &KeySegment,
+) -> (usize, usize) {
     let (now, start) = (heard.now(), segment.heard.start);
+    if let Some(end) = end.filter(|_| heard.segment(hypothesis).heard.start == start) {
+        return ((start as usize).min(now), end.clamp(now, heard.last()));
+    }
     let ends_after = |i: usize| heard.segment_at(hypothesis, i).is_none_or(|s| s.heard.start != start);
     let next = (now + 1..=heard.last()).find(|&i| ends_after(i));
     ((start as usize).min(now), next.map_or(heard.last(), |next| next - 1))

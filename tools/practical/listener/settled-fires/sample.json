@@ -1,0 +1,578 @@
+[
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+  "place": "516.2.5",
+  "time": 1071.5,
+  "first_frame": 8572,
+  "frames": 4,
+  "first": "c#: iio64",
+  "judged": "g: V64",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C001"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "111.3",
+  "time": 332.0,
+  "first_frame": 2656,
+  "frames": 4,
+  "first": "bb: V7/VII",
+  "judged": "bb: IV7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C002"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+  "place": "131.1.5",
+  "time": 195.5,
+  "first_frame": 1564,
+  "frames": 12,
+  "first": "a: i64",
+  "judged": "C: vi64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C003"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "place": "277.1.012",
+  "time": 594.0,
+  "first_frame": 4752,
+  "frames": 8,
+  "first": "D: I65",
+  "judged": "A: viio6/IV",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C004"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "176.1.75",
+  "time": 423.75,
+  "first_frame": 3390,
+  "frames": 10,
+  "first": "D: I43",
+  "judged": "g: V6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C005"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "165.1",
+  "time": 401.0,
+  "first_frame": 3208,
+  "frames": 48,
+  "first": "D: I7",
+  "judged": "b: III7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C006"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op135-1",
+  "place": "68.1.375",
+  "time": 134.375,
+  "first_frame": 1075,
+  "frames": 1,
+  "first": "C: V2",
+  "judged": "G: V2/IV",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C007"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "place": "197.1",
+  "time": 388.0,
+  "first_frame": 3104,
+  "frames": 2,
+  "first": "eb: V",
+  "judged": "a: bII",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C008"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+  "place": "69.2",
+  "time": 205.0,
+  "first_frame": 1640,
+  "frames": 8,
+  "first": "E: viio6/IV",
+  "judged": "a: viio6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "dropped",
+  "name": "C009"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+  "place": "129.1.5",
+  "time": 192.5,
+  "first_frame": 1540,
+  "frames": 8,
+  "first": "F: vi64",
+  "judged": "g: VII65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C010"
+ },
+ {
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-25-4-lied-immer-sich-rein-kindlich-erfreun",
+  "place": "12.4",
+  "time": 47.0,
+  "first_frame": 376,
+  "frames": 3,
+  "first": "e#: V2/VI",
+  "judged": "a#: viio64/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C011"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "93.2.75",
+  "time": 277.75,
+  "first_frame": 2222,
+  "frames": 2,
+  "first": "Ab: I43",
+  "judged": "Ab: ii2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C012"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "place": "132.4",
+  "time": 529.0,
+  "first_frame": 4232,
+  "frames": 4,
+  "first": "Bb: V2",
+  "judged": "d: viiø7/VII",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op135-1",
+  "place": "152.2.25",
+  "time": 303.25,
+  "first_frame": 2426,
+  "frames": 2,
+  "first": "d: viio64/V",
+  "judged": "f: V2/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C014"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+  "place": "57.3.125",
+  "time": 170.125,
+  "first_frame": 1361,
+  "frames": 3,
+  "first": "g: viio/iv",
+  "judged": "f#: viio64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C015"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "place": "335.1",
+  "time": 501.0,
+  "first_frame": 4008,
+  "frames": 2,
+  "first": "g#: bII",
+  "judged": "a: I",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C016"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "place": "98.1",
+  "time": 390.0,
+  "first_frame": 3120,
+  "frames": 4,
+  "first": "Eb: IV64",
+  "judged": "c: III64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "dropped",
+  "name": "C017"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden",
+  "place": "45.2.5",
+  "time": 235.5,
+  "first_frame": 1884,
+  "frames": 4,
+  "first": "B: V2",
+  "judged": "G#: viio6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C018"
+ },
+ {
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-08-nachtzauber",
+  "place": "55.3.75",
+  "time": 164.75,
+  "first_frame": 1318,
+  "frames": 2,
+  "first": "g#: V7/III",
+  "judged": "g#: V/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C019"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "place": "129.2",
+  "time": 385.0,
+  "first_frame": 3080,
+  "frames": 2,
+  "first": "c: ii6",
+  "judged": "c: V/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C020"
+ },
+ {
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-2-nun-seh-ich-wohl-warum-so-dunkle-flammen",
+  "place": "35.1.5",
+  "time": 136.5,
+  "first_frame": 1092,
+  "frames": 12,
+  "first": "Bb: viio6",
+  "judged": "G: iio6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C021"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "place": "170.2",
+  "time": 508.0,
+  "first_frame": 4064,
+  "frames": 2,
+  "first": "B: viio64",
+  "judged": "B: I",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C022"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-clara-6-lieder-op-13-3-liebeszauber",
+  "place": "42.3",
+  "time": 166.5,
+  "first_frame": 1332,
+  "frames": 8,
+  "first": "Eb: V2",
+  "judged": "eb: V2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C023"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "place": "336.1.25",
+  "time": 502.75,
+  "first_frame": 4022,
+  "frames": 6,
+  "first": "F: V43/IV",
+  "judged": "Bb: V43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C024"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "place": "334.3.137",
+  "time": 767.125,
+  "first_frame": 6137,
+  "frames": 1,
+  "first": "a: Ger65",
+  "judged": "A: Ger65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C025"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "place": "89.1.625",
+  "time": 220.625,
+  "first_frame": 1765,
+  "frames": 1,
+  "first": "f: V6",
+  "judged": "F: V43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C026"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden",
+  "place": "62.1",
+  "time": 336.0,
+  "first_frame": 2688,
+  "frames": 96,
+  "first": "f#: VII2",
+  "judged": "E: I7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C027"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung",
+  "place": "47.1",
+  "time": 156.0,
+  "first_frame": 1248,
+  "frames": 3,
+  "first": "D: iii6",
+  "judged": "F#: i6",
+  "verdict": "tendency",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C028"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-03-fruhlingssehnsucht",
+  "place": "86.1.375",
+  "time": 170.375,
+  "first_frame": 1363,
+  "frames": 3,
+  "first": "Ab: I",
+  "judged": "Bb: ii64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C029"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum",
+  "place": "51.2",
+  "time": 151.0,
+  "first_frame": 1208,
+  "frames": 2,
+  "first": "a: Ger2",
+  "judged": "a: i6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C030"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+  "place": "520.2",
+  "time": 1079.0,
+  "first_frame": 8632,
+  "frames": 4,
+  "first": "D: I",
+  "judged": "D: I6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C031"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung",
+  "place": "66.3.25",
+  "time": 229.25,
+  "first_frame": 1834,
+  "frames": 2,
+  "first": "c: viio6",
+  "judged": "c: iio64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "settled_cleared"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C032"
+ }
+]
