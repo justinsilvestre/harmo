@@ -1,0 +1,64 @@
+P022: early-choral-bach-johann-sebastian-chorales-271, time 26.0 (quarter notes from the start)
+moment to judge: time 26.0; the music is heard to time 34.0
+
+=== early-choral-bach-johann-sebastian-chorales-271 around 26
+--- expert (main)
+m4         14.00   G: V2 [DMm7]
+m4         14.50   G: I6 [GM]
+m4         15.00   G: viio6 [F#d]
+m4         16.00   G: I [GM]
+m5         17.00   G: ii65 [Amm7]
+m5         18.00   G: V [DM]
+m5         18.50   G: V7 [DMm7]
+m5         19.00   G: I [GM]
+m7         21.00   G: V6 [DM]
+m7         21.50   G: V [DM]
+m7         22.00   G: I [GM]
+m7         22.50   G: viio64/V [C#d]
+m7         23.00   G: V [DM]
+m7         24.00   a: V2 [EMm7]
+m7         24.50   a: i6 [Am]
+m8         25.00   a: iiø7 [Bdm7]
+m8         26.00   a: V [EM]
+m8         27.00   a: i [Am]
+m9         30.00   e: iv [Am]
+m9         31.00   e: V [BM]
+m9         32.50   e: viio43 [D#dd7]
+m10        33.00   e: i6 [Em]
+m10        33.50   e: VII6 [DM]
+m10        34.00   e: VI6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 14: A3 F#4 D5 [C4]
+  m4 14.5: B3 G4 [D5]
+  m4 15: A3 C4 F#4
+  m4 15.5: C5 [A3 C4 F#4]
+  m4 16: G3 D4 G4 B4
+  m4 16.5: A4 [G3 D4 G4]
+  m5 17: C3 E4 G4 A4
+  m5 18: D3 D4 F#4 [A4]
+  m5 18.5: C4 [D3 F#4 A4]
+  m5 19: G2 B3 D4 G4
+  m6 20: G3 D4 G4 B4
+  m7 21: F#3 D4 A4
+  m7 21.5: D3 F#4 [D4 A4]
+  m7 22: G3 D4 G4 B4
+  m7 22.5: C#4 E4 G4 [G3]
+  m7 23: D3 D4 F#4 A4
+  m7 23.5: E3 [D4 F#4 A4]
+  m7 24: D3 G#3 E4 B4
+  m7 24.5: C3 A3 C5 [E4]
+  m8 25: B2 A3 D4 D5
+  m8 25.5: B3 [B2 D4 D5]
+  m8 26: E3 G#3 E4 C5
+  m8 26.5: B4 [E3 G#3 E4]
+  m8 27: A3 E4 C5
+  m8 27.5: B3 D4 B4 [A3]
+  m8 28: A2 C4 E4 A4
+  m9 30: A3 C4 E4 C5
+  m9 31: B3 D#4 F#4
+  m9 31.5: C4 E4 [B3 F#4]
+  m9 32: B3 F#4 E5 [B3]
+  m9 32.5: A3 C4 D#5 [F#4]
+  m10 33: G3 B3 E4 E5
+  m10 33.5: F#3 A3 F#4 D5
+  m10 34: E3 G3 G4 C5

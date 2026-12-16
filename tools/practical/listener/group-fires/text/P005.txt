@@ -1,0 +1,90 @@
+P005: variations-and-grounds-mozart-wolfgang-amadeus-k353, time 275.99999999999847 (quarter notes from the start)
+moment to judge: time 275.99999999999847; the music is heard to time 283.99999999999847
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k353 around 276
+--- expert (main)
+m88       264.00   Eb: V [BbM]
+m89       265.50   Eb: IV/V [EbM]
+m89       267.00   Eb: V7/V [FMm7]
+m90       268.50   Eb: vi/V [Gm]
+m90       270.00   Eb: I/V [BbM]
+m91       271.50   Eb: IV/V [EbM]
+m91       273.00   Eb: V/V [FM]
+m92       274.50   Eb: I/V [BbM]
+m92       276.00   Eb: I [EbM]
+m93       277.50   Eb: V7 [BbMm7]
+m94       280.50   Eb: I [EbM]
+m95       283.50   Eb: V7 [BbMm7]
+--- expert (B)
+m88       264.00   Eb: V [BbM]
+m89       265.50   Eb: I64 [EbM]
+m89       267.00   Eb: V7/V [FMm7]
+m90       268.50   Eb: V [BbM]
+m91       271.50   Eb: I64 [EbM]
+m91       273.00   Eb: V7/V [FMm7]
+m92       274.50   Eb: V [BbM]
+m92       276.00   Eb: I [EbM]
+m93       277.50   Eb: V7 [BbMm7]
+m94       280.50   Eb: I [EbM]
+m95       283.50   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m88 264: Bb3 F5
+  m88 264.5: D4 [F5]
+  m88 265: F4 [F5]
+  m89 265.5: Eb4 G4 [F5]
+  m89 265.75: D4 [G4 F5]
+  m89 266: C4 Eb5 [G4]
+  m89 266.25: Bb3 D5 [Eb5]
+  m89 266.5: A3 C5 G5
+  m89 266.75: G3 Bb4 [G5]
+  m89 267: F3 A4 [G5]
+  m89 267.5: A3 C5 F5
+  m89 268: C4 A4 Eb5
+  m90 268.5: Bb3 F4 [Eb5]
+  m90 268.75: G3 [F4 Eb5]
+  m90 269: F3 Bb4 D5
+  m90 269.25: Eb3 A4 C5
+  m90 269.5: D3 Bb4 D5
+  m90 269.75: C3 C5 Eb5
+  m90 270: Bb1 Bb2 D5 F5
+  m90 270.5: D2 D3 F6
+  m90 271: F2 F3 [F6]
+  m91 271.5: Eb2 Eb3 G5 [F6]
+  m91 271.75: D2 D3 F5 [F6]
+  m91 272: C2 C3 Eb5 Eb6
+  m91 272.25: Bb1 Bb2 D5 D6
+  m91 272.5: A1 A2 C5 C6
+  m91 272.75: G1 G2 Bb4 Bb5
+  m91 273: F1 F2 A4 A5
+  m91 273.25: G4 G5 [F1 F2]
+  m91 273.5: F4 F5 [F1 F2]
+  m91 273.75: Eb4 Eb5 [F1 F2]
+  m91 274: D4 D5 [F1 F2]
+  m91 274.25: C4 C5 [F1 F2]
+  m92 274.5: Bb2 Bb3 Bb4
+  m92 275: B2
+  m92 275.25: C3
+  m92 275.5: Db3
+  m92 275.75: D3
+  m92 276: Eb3 Eb5
+  m92 276.5: G3 G5
+  m92 277: Bb3 Bb5
+  m93 277.5: Ab5
+  m93 277.75: G5
+  m93 278: F5
+  m93 278.25: Eb5
+  m93 278.5: D5
+  m93 278.75: C5
+  m93 279: Bb3 D4 F4 Bb4
+  m93 279.5: Eb4 G4 Bb4 [Bb3]
+  m93 280: F4 Ab4 Bb4 [Bb3]
+  m94 280.5: Eb4 G4 Bb4
+  m94 281.25: C5 [Eb4 G4]
+  m94 281.333: Bb4 [Eb4 G4]
+  m94 281.417: Ab4 [Eb4 G4]
+  m94 281.5: G4
+  m94 282: Eb3 Eb5
+  m94 282.5: G3 G5
+  m94 283: Bb3 Bb5
+  m95 283.5: Ab5
+  m95 283.75: G5

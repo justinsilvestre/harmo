@@ -1,0 +1,85 @@
+P040: piano-sonatas-mozart-wolfgang-amadeus-k310-3, time 91.0 (quarter notes from the start)
+moment to judge: time 91.0; the music is heard to time 99.0
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k310-3 around 91
+--- expert (main)
+m40        79.50   C: viio6/ii [C#d]
+m41        80.00   C: ii6 [Dm]
+m41        81.00   C: V6/ii [AM]
+m42        82.00   C: ii [Dm]
+m42        83.50   C: ii6 [Dm]
+m43        84.00   C: I64 [CM]
+m43        85.00   C: V [GM]
+m44        86.00   C: I [CM]
+m45        88.00   C: I6 [CM]
+m45        89.50   C: viio6 [Bd]
+m46        90.00   C: vi6 [Am]
+m46        91.50   C: V6 [GM]
+m47        92.00   C: IV6 [FM]
+m47        93.50   C: iii6 [Em]
+m48        94.00   C: ii6 [Dm]
+m48        95.50   C: viio6/ii [C#d]
+m49        96.00   C: ii6 [Dm]
+m49        97.00   C: V6/ii [AM]
+m50        98.00   C: ii [Dm]
+--- expert (DT)
+m40        79.50   C: viio6/ii [C#d]
+m41        80.00   C: ii6 [Dm]
+m41        81.00   C: V6/ii [AM]
+m42        82.00   C: ii [Dm]
+m42        83.50   C: ii6 [Dm]
+m43        84.00   C: I64 [CM]
+m43        85.00   C: V [GM]
+m44        86.00   C: I [CM]
+m45        88.00   C: I6 [CM]
+m45        89.50   C: viio6 [Bd]
+m46        90.00   C: vi6 [Am]
+m46        91.50   C: V6 [GM]
+m47        92.00   C: IV6 [FM]
+m47        93.50   C: iii6 [Em]
+m48        94.00   C: ii6 [Dm]
+m48        95.50   C: viio6/ii [C#d]
+m49        96.00   C: ii6 [Dm]
+m49        97.00   C: V6/ii [AM]
+m50        98.00   C: ii [Dm]
+m50        99.00   C: ii6 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m40 79: A3 [A4 D5]
+  m40 79.5: E3 G4 C#5
+  m41 80: F3 D5
+  m41 80.5: A4 [F3]
+  m41 81: C#3 E5
+  m41 81.5: A4 [C#3]
+  m42 82: D3 F5
+  m42 82.5: A5 [D3]
+  m42 83: F5
+  m42 83.5: F3 D5
+  m43 84: G3 E4 G4 C5
+  m43 85: G2 G4 B4 D5
+  m44 86: C3 [D5]
+  m44 86.5: D#5 [C3]
+  m44 87: E5 [C3]
+  m44 87.5: G5 [C3]
+  m45 88: E3 G5 C6
+  m45 88.5: E4 [G5 C6]
+  m45 89: G4 [G5 C6]
+  m45 89.5: D4 F5 B5
+  m46 90: C3 E5 A5
+  m46 90.5: C4 [E5 A5]
+  m46 91: E4 [E5 A5]
+  m46 91.5: B3 D5 G5
+  m47 92: A2 C5 F5
+  m47 92.5: A3 [C5 F5]
+  m47 93: C4 [C5 F5]
+  m47 93.5: G3 B4 E5
+  m48 94: F2 A4 D5
+  m48 94.5: F3 [A4 D5]
+  m48 95: A3 [A4 D5]
+  m48 95.5: E3 G4 C#5
+  m49 96: F3 D5
+  m49 96.5: A4 [F3]
+  m49 97: C#3 E5
+  m49 97.5: A4 [C#3]
+  m50 98: D3 F5
+  m50 98.5: E3 G5
+  m50 99: F3 A5

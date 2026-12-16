@@ -1,0 +1,62 @@
+P026: openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-03-die-blume-der-blumen, time 31.0 (quarter notes from the start)
+moment to judge: time 31.0; the music is heard to time 39.0
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-03-die-blume-der-blumen around 31
+--- expert (main)
+m7         20.00   Ab: V43 [EbMm7]
+m8         21.50   Ab: I [AbM]
+m8         23.00   Ab: ii6 [Bbm]
+m9         24.50   Ab: I64 [AbM]
+m9         26.00   Ab: V7 [EbMm7]
+m10        27.50   Ab: I [AbM]
+m11        30.50   Ab: V64 [EbM]
+m11        32.00   Ab: V7/V [BbMm7]
+m12        33.50   Ab: V [EbM]
+m12        35.00   Ab: I [AbM]
+m13        36.50   Ab: V43 [EbMm7]
+m13        38.00   Ab: V7/V [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 19: Eb4 Ab4 Eb5 [C4 Eb5]
+  m7 19.5: Eb4 Ab4 Eb5 [C4]
+  m7 20: Bb3 D5
+  m7 20.25: Eb5 [Bb3]
+  m7 20.5: Eb4 G4 Db5 G5 [Bb3]
+  m7 20.75: F5 [Bb3 Eb4 G4 Db5]
+  m7 21: Eb4 G4 Db5 Eb5 [Bb3]
+  m7 21.25: Db5 [Bb3 Eb4 G4 Db5]
+  m8 21.5: Ab3 Db5
+  m8 22: Eb4 Ab4 C5 [Ab3 Db5]
+  m8 22.5: Eb4 Ab4 C5 [Ab3]
+  m8 23: Db3
+  m8 23.5: Db4 F4 Bb4 [Db3]
+  m8 24: Db4 F4 Bb4 [Db3]
+  m9 24.5: Eb3 Bb4
+  m9 25: C4 Eb4 Bb4 [Eb3 Bb4]
+  m9 25.5: C4 Eb4 Ab4 [Eb3]
+  m9 26: Eb3 Ab4
+  m9 26.5: Db4 Eb4 Ab4 [Eb3 Ab4]
+  m9 27: Db4 Eb4 G4 [Eb3]
+  m10 27.5: Ab2 Ab3 Ab4
+  m10 28: C4 Eb4 Ab4 [Ab2 Ab3 Ab4]
+  m10 28.5: C4 Eb4 Ab4 [Ab2 Ab3 Ab4]
+  m10 29: Ab2 Ab3
+  m10 29.5: C4 Eb4 Ab4 [Ab2 Ab3]
+  m10 30: C4 Eb4 Ab4 C5 [Ab2 Ab3]
+  m11 30.5: Bb2 Bb4
+  m11 31: Bb3 Eb4 G4 [Bb2 Bb4]
+  m11 31.5: Bb3 Eb4 G4 [Bb2]
+  m11 32: Bb2 Bb4
+  m11 32.5: Ab3 D4 F4 Ab4 [Bb2]
+  m11 33: Ab3 D4 F4 [Bb2]
+  m12 33.5: Eb2 Eb3 F4
+  m12 34: G3 Bb3 Eb4 [Eb2 Eb3 F4]
+  m12 34.5: G3 Bb3 Eb4 [Eb2 Eb3]
+  m12 35: Ab2 Ab3
+  m12 35.5: Eb4 Ab4 C5 [Ab2 Ab3]
+  m12 36: Eb4 Ab4 C5 [Ab2 Ab3]
+  m13 36.5: Bb2 Bb3 Bb4
+  m13 37: Eb4 G4 Bb4 [Bb2 Bb3 Bb4]
+  m13 37.5: Eb4 G4 Bb4 Eb5 [Bb2 Bb3]
+  m13 38: Bb2 Bb3 F5
+  m13 38.5: F4 Ab4 Bb4 Eb5 [Bb2 Bb3]
+  m13 39: F4 Ab4 Bb4 D5 [Bb2 Bb3]

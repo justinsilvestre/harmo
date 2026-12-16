@@ -1,0 +1,133 @@
+P016: variations-and-grounds-mozart-wolfgang-amadeus-k501, time 147.00000000000102 (quarter notes from the start)
+moment to judge: time 147.00000000000102; the music is heard to time 155.00000000000102
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k501 around 147
+--- expert (main)
+m69       136.50   G: I [GM]
+m69       137.50   G: V7 [DMm7]
+m70       138.50   G: I [GM]
+m70       139.50   G: V7 [DMm7]
+m71       140.50   G: I [GM]
+m72       144.00   g: i [Gm]
+m73       145.00   g: viio43 [F#dd7]
+m74       146.50   g: i [Gm]
+m75       148.50   g: v [Dm]
+m75       149.00   g: viio43/v [C#dd7]
+m76       150.50   g: v [Dm]
+m76       152.00   g: V6/iv [GM]
+m77       152.50   g: iv [Cm]
+m77       153.00   g: iio6/iv [Dd]
+m77       154.00   g: V/iv [GM]
+m78       154.50   g: iv6 [Cm]
+--- expert (B)
+m69       136.50   G: I [GM]
+m69       137.50   G: V7 [DMm7]
+m70       138.50   G: I [GM]
+m70       139.50   G: V7 [DMm7]
+m71       140.50   G: I [GM]
+m72       144.00   g: i [Gm]
+m73       145.00   g: viio43 [F#dd7]
+m74       146.50   g: i [Gm]
+m75       148.50   g: v [Dm]
+m75       149.00   g: viio43/v [C#dd7]
+m76       150.50   g: v [Dm]
+m76       152.00   g: V6/iv [GM]
+m77       152.50   g: iv [Cm]
+m77       153.00   g: iio6/iv [Dd]
+m77       154.00   g: V/iv [GM]
+m78       154.50   g: iv6 [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m68 135.125: D5 [C3 D4 F#5]
+  m68 135.25: B2 G#4 [D4 F#5]
+  m68 135.375: D5 [B2 D4 F#5]
+  m68 135.5: C3 A4 [D4 F#5]
+  m68 135.625: D5 [C3 D4 F#5]
+  m68 135.75: B2 G#4 [D4 F#5]
+  m68 135.875: D5 [B2 D4 F#5]
+  m68 136: C3 A4
+  m68 136.125: D5 [C3]
+  m68 136.25: A2 F#3 C5 A5
+  m68 136.375: D5 [A2 F#3 A5]
+  m69 136.5: G2 G3 B4 D6
+  m69 136.625: D5 [G2 G3 D6]
+  m69 136.75: A#4 C#6 [G2 G3]
+  m69 136.875: D5 [G2 G3 C#6]
+  m69 137: B4 D6
+  m69 137.125: D5 [D6]
+  m69 137.25: G#4 B5
+  m69 137.375: D5 [B5]
+  m69 137.5: D2 A4 C6
+  m69 137.625: D5 [D2 C6]
+  m69 137.75: G#4 B5 [D2]
+  m69 137.875: D5 [D2 B5]
+  m69 138: G3 A4 C6
+  m69 138.125: D5 [G3 C6]
+  m69 138.25: D3 F#4 A5
+  m69 138.375: D5 [D3 A5]
+  m70 138.5: G2 D4 G4 B5
+  m70 138.625: B4 [G2 D4 B5]
+  m70 138.75: C#4 D5 A#5 [G2]
+  m70 138.875: C#5 [G2 C#4 A#5]
+  m70 139: D4 D5 B5
+  m70 139.125: C#5 [D4 B5]
+  m70 139.25: B3 D5 G#5
+  m70 139.375: C#5 [B3 G#5]
+  m70 139.5: D3 C4 D5 A5
+  m70 139.625: C#5 [D3 C4 A5]
+  m70 139.75: B3 D5 G#5 [D3]
+  m70 139.875: C#5 [D3 B3 G#5]
+  m70 140: C4 D5 A5
+  m70 140.125: C#5 [C4 A5]
+  m70 140.25: D2 A3 D5 F#5
+  m70 140.375: C5 [D2 A3 F#5]
+  m71 140.5: G2 G3 B4 G5
+  m71 140.625: D5 [G2 G3 G5]
+  m71 140.75: D3 F#4 C5 A5
+  m71 140.875: D5 [D3 F#4 A5]
+  m71 141: G3 G4 B4 G5
+  m71 141.125: D5 [G3 G4 G5]
+  m71 141.25: D3 F#4 C5 A5
+  m71 141.375: D5 [D3 F#4 A5]
+  m71 141.5: G3 G4 B4 G5
+  m71 141.625: D5 [G3 G4 G5]
+  m71 141.75: D3 F#4 C5 A5
+  m71 141.875: D5 [D3 F#4 A5]
+  m71 142: G3 G4 B4 G5
+  m71 142.125: D5 [G3 G4 G5]
+  m71 142.25: D3 F#4 C5 A5
+  m71 142.375: D5 [D3 F#4 A5]
+  m72 142.5: G2 G4 B4 G5
+  m72 142.625: G4 [G2 G4 G5]
+  m72 142.75: G3 B3 D4 B4 B5
+  m72 142.875: D5 [G3 B3 D4 B5]
+  m72 143: B2 B3 D4 B4 D6
+  m72 143.125: G4 [B2 B3 D4 D6]
+  m72 143.25: D3 B3 D4 B4 B5
+  m72 143.375: D5 [D3 B3 D4 B5]
+  m72 143.5: G2 B3 D4 B4 G5
+  m72 144: D5
+  m73 144.5: Bb5
+  m73 145: A5
+  m73 145.5: Ab5
+  m73 146: C5 Eb5 F#5
+  m74 146.5: D5 G5 [C5]
+  m74 147: Bb4 [D5 G5]
+  m74 147.25: A5 [Bb4 D5]
+  m74 147.375: A4 [D5 A5]
+  m74 147.5: G4 Bb5 [D5]
+  m74 148: A3
+  m75 148.5: F4
+  m75 149: E4
+  m75 149.5: Eb4
+  m75 150: G3 Bb3 C#4
+  m76 150.5: A3 D4 [G3]
+  m76 151: F3 [A3 D4]
+  m76 151.25: E4 [F3 A3]
+  m76 151.375: E3 [A3 E4]
+  m76 151.5: D3 F4 [A3]
+  m76 152: B1 B2 D4 G4 G5
+  m77 152.5: C2 C3 G3 Eb5 Eb6
+  m77 153: F2 F3 Ab3 D5 D6
+  m77 153.5: Ab2 Ab3 F4 Db5 Db6
+  m77 154: G2 G3 D4 B4 B5
+  m78 154.5: Eb2 Eb3 G4 C5 C6
