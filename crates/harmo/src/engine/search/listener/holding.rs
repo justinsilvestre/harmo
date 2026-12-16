@@ -7,8 +7,9 @@ use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeysNow;
 
-/// The hypotheses kept after a slice: one for each listener state, best-scoring first, then the answers carried
-/// beside them, best first; each with the pasts merged into it and the keys in play in its state.
+/// The hypotheses kept after a slice: one for each listener state, in the order the states were first proposed,
+/// then the answers carried beside them, in the same order; each with the pasts merged into it and the keys in
+/// play in its state.
 #[derive(Default)]
 pub struct Holding {
     pub kept: Vec<PendingKeyHypothesis>,
@@ -24,27 +25,6 @@ pub struct Holding {
     /// For each answer carried, after those held for their states, the position of the one held for its state
     /// and how far below that one it scored.
     pub beside: Vec<(usize, f32)>,
-}
-
-impl Holding {
-    /// Keeps the first `limit` states and the answers carried beside them, as the safety stop does.
-    pub fn cut(&mut self, limit: usize) {
-        let states = self.states;
-        let is_kept: Vec<bool> = (0..self.kept.len())
-            .map(|i| if i < states { i < limit } else { self.beside[i - states].0 < limit })
-            .collect();
-        retain_kept(&mut self.kept, &is_kept);
-        retain_kept(&mut self.pasts, &is_kept);
-        retain_kept(&mut self.answers_before, &is_kept);
-        retain_kept(&mut self.keys, &is_kept);
-        self.beside.retain(|&(held, _)| held < limit);
-        self.states = states.min(limit);
-    }
-}
-
-fn retain_kept<T>(items: &mut Vec<T>, is_kept: &[bool]) {
-    let mut at = 0..;
-    items.retain(|_| at.next().is_some_and(|i| is_kept[i]));
 }
 
 /// Returns the answers carried beside each hypothesis held for its state, by its stored id, given the ids stored

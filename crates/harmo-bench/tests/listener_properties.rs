@@ -6,8 +6,8 @@
 //! 3. open questions are one state carrying their answers, each offered;
 //! 4. nothing is dropped except by a contradiction, a sharpening, a named test of entry or a merge, and the
 //!    safety stop never fires;
-//! 5. score decides no survival: scaling every weight, or setting any one rule that only scores to zero,
-//!    changes no set of states held.
+//! 5. no score is computed, and none decides anything: setting every rule that only scores to zero, or doubling
+//!    every weight, changes no set of states held and no set of readings offered.
 //!
 //! The causality of what is offered under these settings (property 6) is checked by `prefix_invariance` and
 //! `moment_causality`. The same checks on constructed progressions are in the harmo crate's tests.
@@ -17,16 +17,19 @@
 //! `HARMO_EVIDENCE_PIECES` names other pieces, separated by commas, and `HARMO_EVIDENCE_BARS` limits each piece to
 //! its first bars. The pieces come from `data/`, which `tools/prepare_corpus.py` writes.
 
-use crate::common::{corpus_manifest, is_evidence_run, listener_setup, read_piece};
+use crate::common::{corpus_manifest, is_evidence_run, listener_setup, listener_states_setup, read_piece};
 use harmo::engine::rule::Hook;
 use harmo::engine::ruleset::{RuleSet, Weights};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, implied_chords_apart, local_tonic_answers_missing,
     local_tonics_without_event, opening_keys_missing, pasts_not_kept, pasts_shared, readings_without_event,
-    states_differ, states_held_twice,
+    scores_computed, states_differ, states_held_twice,
 };
 use harmo::engine::search::{Analysis, analyze};
+use harmo::offers::offered::holders::offered_at;
 use harmo::score::slicing::{Slice, slice_score};
+use harmo::theory::label::Label;
+use std::collections::BTreeSet;
 
 /// Short pieces on which the search finishes without its safety stop.
 const PIECES: [&str; 3] = [
@@ -86,8 +89,13 @@ fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
 }
 
 #[test]
-fn rule_weights_change_no_state_held() {
-    if !is_evidence_run("rule weights change no state held") {
+fn no_score_is_computed() {
+    assert_holds("no score computed", |analysis, _| scores_computed(analysis));
+}
+
+#[test]
+fn rule_weights_change_nothing_held_or_offered() {
+    if !is_evidence_run("rule weights change nothing held or offered") {
         return;
     }
     let changes = weight_changes();
@@ -95,36 +103,51 @@ fn rule_weights_change_no_state_held() {
     for id in pieces() {
         let slices = slices_of(&id);
         let base = run(&slices, &Weights::new());
+        let offered = offered_sets(&base, &slices);
         for (name, weights) in &changes {
             let changed = run(&slices, weights);
             found
                 .extend(states_differ(&base.holding, &changed.holding).map(|d| format!("{id}, {name}: {d}")));
+            let differ = offers_differ(&offered, &offered_sets(&changed, &slices));
+            found.extend(differ.map(|d| format!("{id}, {name}: {d}")));
         }
     }
-    assert!(found.is_empty(), "rule weights change what is held:\n{}", found.join("\n"));
+    assert!(found.is_empty(), "rule weights change what is held or offered:\n{}", found.join("\n"));
 }
 
-/// The changes of weights tried, each named: every weight doubled, every weight halved, and each rule whose hooks
-/// only score set to zero in turn. A rule with another hook is left out, since its weight switches that hook on
-/// or off rather than changing a score.
+/// The changes of weights tried, each named: every rule whose hooks only score set to zero at once, and every
+/// weight doubled. A rule with another hook keeps its weight where scores are zeroed, since its weight switches
+/// that hook on or off rather than changing a score.
 fn weight_changes() -> Vec<(String, Weights)> {
     let rules = harmo::rules::default_rules();
-    let scaled = |factor: f32| rules.iter().map(|r| (r.id.to_string(), r.default_weight * factor)).collect();
-    let mut changes =
-        vec![("every weight doubled".to_string(), scaled(2.0)), ("every weight halved".into(), scaled(0.5))];
-    for rule in rules.iter().filter(|r| r.default_weight != 0.0 && only_scores(r.hooks)) {
-        changes
-            .push((format!("{} set to zero", rule.id), [(rule.id.to_string(), 0.0)].into_iter().collect()));
-    }
-    changes
+    let scoring = rules.iter().filter(|r| r.hooks.iter().all(Hook::only_scores));
+    let zeroed = scoring.map(|r| (r.id.to_string(), 0.0)).collect();
+    let doubled = rules.iter().map(|r| (r.id.to_string(), r.default_weight * 2.0)).collect();
+    vec![("every score set to zero".to_string(), zeroed), ("every weight doubled".to_string(), doubled)]
 }
 
-fn only_scores(hooks: &[Hook]) -> bool {
-    let scores = |hook: &Hook| {
-        let kind = hook.kind();
-        ["_slice", "_transition", "_departure", "_close"].iter().any(|end| kind.ends_with(end))
-    };
-    !hooks.is_empty() && hooks.iter().all(scores)
+/// The readings offered by the listener states at each slice, as a set.
+fn offered_sets(analysis: &Analysis, slices: &[Slice]) -> Vec<BTreeSet<String>> {
+    let (_, config) = listener_states_setup();
+    let label = |label: Label| format!("{} {} {:?}", label.key.name(), label.figure(), label.chord());
+    (0..slices.len())
+        .map(|at| offered_at(analysis, slices, at, &config).into_iter().map(label).collect())
+        .collect()
+}
+
+/// Describes where two runs first offer different sets of readings, and at how many slices they differ.
+fn offers_differ(base: &[BTreeSet<String>], changed: &[BTreeSet<String>]) -> Option<String> {
+    let slices: Vec<usize> =
+        (0..base.len().max(changed.len())).filter(|&s| base.get(s) != changed.get(s)).collect();
+    let first = *slices.first()?;
+    let (a, b) =
+        (base.get(first).cloned().unwrap_or_default(), changed.get(first).cloned().unwrap_or_default());
+    Some(format!(
+        "offers differ at {} slices, first {first}: only before {:?}; only after {:?}",
+        slices.len(),
+        a.difference(&b).collect::<Vec<_>>(),
+        b.difference(&a).collect::<Vec<_>>()
+    ))
 }
 
 /// Runs the search on each piece, checks it, and fails listing what the check finds, the first few per piece.

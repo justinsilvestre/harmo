@@ -403,6 +403,20 @@ pub fn dropped_without_contradiction(analysis: &Analysis) -> Vec<String> {
     found
 }
 
+/// Property 5, no score is computed: every chord and key hypothesis stored scores nothing, described by the slice
+/// at which it was stored.
+pub fn scores_computed(analysis: &Analysis) -> Vec<String> {
+    let layers = &analysis.layers;
+    let chords =
+        layers.chord.hypotheses.iter().filter(|h| h.score != 0.0).map(|h| (h.reads, "chord", h.score));
+    let keys = layers.key.hypotheses.iter().filter(|h| h.score != 0.0);
+    let keys = keys.map(|h| (layers.chord.get(h.reads).reads, "key", h.score));
+    chords
+        .chain(keys)
+        .map(|(slice, layer, score)| format!("a {layer} hypothesis at slice {slice} scores {score}"))
+        .collect()
+}
+
 /// Property 5: the states held after each slice, each with every answer carried for it, as sorted fingerprints,
 /// for comparing runs.
 pub fn states_held(holding: &[SliceAudit]) -> Vec<Vec<u64>> {

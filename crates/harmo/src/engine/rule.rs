@@ -142,6 +142,12 @@ impl Hook {
         }
     }
 
+    /// Reports whether the hook only scores: a slice, transition, departure or close hook, which adds to a
+    /// hypothesis's score and decides nothing else.
+    pub fn only_scores(&self) -> bool {
+        ["_slice", "_transition", "_departure", "_close"].iter().any(|end| self.kind().ends_with(end))
+    }
+
     /// Returns the name of the hook's kind, prefixed by its layer, such as `chord_slice`.
     pub fn kind(&self) -> &'static str {
         match self {
