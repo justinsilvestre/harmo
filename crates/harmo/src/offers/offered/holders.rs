@@ -12,6 +12,7 @@ use crate::offers::offer::OFFER_RULES;
 use crate::offers::offer::filter::{Candidate, is_left_out};
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::by_states::offered_by_states;
+use crate::offers::offered::by_states::one_reading::reading_places;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
@@ -43,6 +44,20 @@ pub fn offered_readings_at(
         false => (0..offered.len()).collect(),
     };
     offered.into_iter().zip(places).map(|((_, label, _), place)| (label, place)).collect()
+}
+
+/// Returns, for each reading of `offered`, the place of the reading it belongs to: in the search that holds a
+/// listener state, the options of an unsettled reading and the answers to the open questions of one reading share
+/// a place (`by_states::one_reading`); otherwise each reading has its own.
+pub fn places_of(
+    heard: &Heard,
+    config: &OfferConfig,
+    offered: &[(KeyHypothesisId, Label, &'static str)],
+) -> Vec<usize> {
+    match config.offers_by_states(heard) {
+        true => reading_places(heard, offered),
+        false => (0..offered.len()).collect(),
+    }
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers under the offer count and margin.

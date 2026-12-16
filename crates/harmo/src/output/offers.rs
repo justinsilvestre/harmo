@@ -25,7 +25,7 @@ use crate::offers::config::OfferConfig;
 use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::{layer_candidates, layer_offers_heard};
 use crate::offers::offer::pool::OfferPool;
-use crate::offers::offered::holders::offered_holders;
+use crate::offers::offered::holders::{offered_holders, offered_sourced, places_of};
 use crate::pitch::tpc_name;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
@@ -107,6 +107,12 @@ pub struct JointOfferOutput {
     /// new chord; its trace and findings are then those of the hearing as it stood when merged.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub merged: bool,
+    /// For a reading that is another option or another answer of a reading listed before it, the place of that
+    /// reading in the list: an option of an unsettled reading, such as D minor beside D major where the third has
+    /// not yet sounded, or another answer to an open question of the reading, such as V in G beside V/V in C
+    /// (docs/design/listener-state.md, principles 2 and 3).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub same_reading_as: Option<usize>,
     /// The rules behind the segment of that hypothesis that covers the slice.
     pub trace: Vec<Contribution>,
     /// Where that segment begins and ends as heard by then, in quarter notes.
@@ -232,7 +238,15 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
         }
         _ => labelled_offer(context, (hypothesis, &label), pool.best),
     };
-    offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect()
+    let offered = offered_sourced(context.heard, &pool, context.config);
+    let places = places_of(context.heard, context.config, &offered);
+    let first_of = |place: usize| places.iter().position(|&p| p == place);
+    let mut joint: Vec<JointOfferOutput> =
+        offered.into_iter().map(|(hypothesis, label, _)| offer((hypothesis, label))).collect();
+    for (index, offer) in joint.iter_mut().enumerate() {
+        offer.same_reading_as = first_of(places[index]).filter(|&first| first != index);
+    }
+    joint
 }
 
 /// Describes a reading recalled from the readings offered at the time, as it was offered then.
@@ -277,6 +291,7 @@ fn labelled_offer(
         bass_at_moment,
         recalled: false,
         merged: pool.is_some_and(|p| p.is_merged(hypothesis)),
+        same_reading_as: None,
         trace: heard.trace(context.rules, &segment),
         span: (segment.start, segment.end),
         findings: heard.findings(context.rules, &segment),

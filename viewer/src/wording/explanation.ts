@@ -112,7 +112,28 @@ function summarySection(
     ? `The two questions give ${countName(input.offers.length)} readings, one for each pair of answers: ${listWords(input.offers.map((_, offer) => name(offer)))}.`
     : `The ${countName(asked.length)} questions give ${countName(input.offers.length)} readings: ${listWords(input.offers.map((_, offer) => name(offer)))}.`;
   const table = counted ? readingTable(input, questions as [Question, Question]) : undefined;
-  return { title: "The readings", sentences: [{ text, sources, notes: [] }], table };
+  const grouped = groupedSentence(input);
+  const sentences = [{ text, sources, notes: [] }, ...(grouped ? [grouped] : [])];
+  return { title: "The readings", sentences, table };
+}
+
+/** Says which readings are one hearing named in more than one way, where an open question leaves the naming to the analyst. */
+function groupedSentence(input: ExplanationInput): Sentence | null {
+  const groups = new Map<number, number[]>();
+  input.offers.forEach((offer, index) => {
+    const first = offer.same_reading_as ?? index;
+    groups.set(first, [...(groups.get(first) ?? []), index]);
+  });
+  const named = [...groups.values()].filter((group) => group.length > 1);
+  if (named.length === 0) return null;
+  const words = named.map((group) =>
+    listWords(group.map((offer) => readingName(input.offers[offer]!.reading))),
+  );
+  return {
+    text: `Some of these are one way of hearing the chord, named in more than one way where the music leaves a question open: ${words.join("; ")}.`,
+    sources: [],
+    notes: [],
+  };
 }
 
 function countName(count: number): string {

@@ -8,6 +8,7 @@
 //! score only orders the list ("What the model leaves to score").
 
 pub mod answers;
+pub mod one_reading;
 pub mod unsettled;
 
 use crate::engine::model::KeyHypothesisId;

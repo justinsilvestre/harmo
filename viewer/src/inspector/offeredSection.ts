@@ -36,7 +36,7 @@ export function offeredSection(view: OfferedView): HTMLElement {
     const isTop = isSameReading(offer.reading, top);
     const choice = { offer: isTop ? null : index };
     const isSelected = "offer" in selected && selected.offer === choice.offer;
-    return offerRow(offer, isTop ? view.topTag : offerTag(offer), isSelected, () =>
+    return offerRow(offer, isTop ? view.topTag : offerTag(offer, offered.joint), isSelected, () =>
       view.choose(choice),
     );
   });
@@ -60,8 +60,13 @@ export function offeredSection(view: OfferedView): HTMLElement {
   );
 }
 
-/** Tags an offered reading that the list adds beyond those its score places there. */
-function offerTag(offer: JointOffer): string {
+/**
+ * Tags an offered reading that the list adds beyond those its score places there, or that is another answer of a
+ * reading listed before it: the same hearing with a question left open, such as the key the chord is named in.
+ */
+function offerTag(offer: JointOffer, joint: JointOffer[]): string {
+  const first = offer.same_reading_as === undefined ? undefined : joint[offer.same_reading_as];
+  if (first) return `one reading with ${readingInKey(first.reading)}, answered another way`;
   if (offer.recalled) return "as first heard";
   if (offer.merged) return "merged at a new chord";
   if (offer.named_by_evidence) return "as the notes spell it";
