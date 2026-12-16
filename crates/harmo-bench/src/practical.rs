@@ -155,7 +155,7 @@ pub fn kind_against(
 ) -> Option<Kind> {
     let frame = place.frame;
     let truth = expert.view.labels.get(frame).copied().flatten()?;
-    let Some(label) = judged.reading.labels[frame] else {
+    let Some(label) = judged.reading.label_at(frame) else {
         return Some(Kind::Unread);
     };
     let credited = expert.view.credit_in(judged.reading, frame).map(credited_kind);

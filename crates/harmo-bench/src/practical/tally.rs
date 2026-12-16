@@ -101,9 +101,9 @@ impl<'a> PieceExperts<'a> {
     }
 
     fn credit_at(&self, reading: &JudgedReading, frame: usize) -> Option<Credit> {
-        let label = reading.labels[frame].as_ref()?;
+        let label = reading.label_at(frame)?;
         let in_reading = self.views.iter().filter_map(|view| view.credit_in(reading, frame));
-        let alone = self.views.iter().filter_map(|view| view.credit(label, frame));
+        let alone = self.views.iter().filter_map(|view| view.credit(&label, frame));
         in_reading.chain(alone).filter(|credit| *credit != Credit::Exact).min_by_key(|credit| credit.nature())
     }
 

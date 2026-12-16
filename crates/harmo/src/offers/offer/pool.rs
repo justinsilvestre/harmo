@@ -91,7 +91,7 @@ impl OfferPool {
     /// Returns the pool of the beam after the last slice heard, the hypotheses held beside it,
     /// and the hearings merged since the moment, or `None` if that beam is empty or not stored.
     pub fn heard(heard: &Heard) -> Option<Arc<OfferPool>> {
-        OfferPool::shared(heard, false)
+        OfferPool::shared(heard, false, None)
     }
 
     /// Returns the pool from which `config` offers the readings of the moment heard: where the listener states offer
@@ -99,20 +99,24 @@ impl OfferPool {
     /// nothing there; otherwise the pool of `heard`.
     pub fn for_offers(heard: &Heard, config: &OfferConfig) -> Option<Arc<OfferPool>> {
         let _unscored = crate::engine::unscored::forbid(config.offers_by_states(heard));
-        OfferPool::shared(heard, config.offers_by_states(heard))
+        OfferPool::shared(heard, config.offers_by_states(heard), config.pool_order)
     }
 
     /// Returns the pool gathered for the music heard, built once for the readers of a moment that ask for it together.
-    fn shared(heard: &Heard, keeps_every_past: bool) -> Option<Arc<OfferPool>> {
+    fn shared(heard: &Heard, keeps_every_past: bool, order: Option<u64>) -> Option<Arc<OfferPool>> {
         let (slices, now, last) = heard.identity();
-        let key = (slices, now, last, keeps_every_past);
-        heard.shared_pools().get_or_build(key, || OfferPool::gathered(heard, keeps_every_past))
+        let key = (slices, now, last, keeps_every_past, order);
+        heard.shared_pools().get_or_build(key, || OfferPool::gathered(heard, keeps_every_past, order))
     }
 
-    fn gathered(heard: &Heard, keeps_every_past: bool) -> Option<OfferPool> {
+    fn gathered(heard: &Heard, keeps_every_past: bool, order: Option<u64>) -> Option<OfferPool> {
         let by_states = keeps_every_past && heard.merged().at_every_slice;
         if by_states {
-            return OfferPool::of_states(heard);
+            let mut pool = OfferPool::of_states(heard)?;
+            if let Some(seed) = order {
+                pool.permute(seed ^ heard.now() as u64);
+            }
+            return Some(pool);
         }
         let mut pool = OfferPool::unread(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
@@ -171,6 +175,21 @@ impl OfferPool {
         pool.add_merged(heard, false);
         pool.read(heard);
         Some(pool)
+    }
+
+    /// Puts the hypotheses and their readings in another order, the same for the same seed (`OfferConfig::pool_order`).
+    fn permute(&mut self, seed: u64) {
+        let mut state = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
+        for last in (1..self.hypotheses.len()).rev() {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            let other = (state % (last as u64 + 1)) as usize;
+            self.hypotheses.swap(last, other);
+            if self.readings.len() == self.hypotheses.len() {
+                self.readings.swap(last, other);
+            }
+        }
     }
 
     /// Returns each hypothesis of the pool, best first, with the reading it gives the moment.
