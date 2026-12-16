@@ -5,14 +5,14 @@
 //! yet shown and judged once its leaving is heard, as is a note that sounds to the last slice heard, since the
 //! music after it is not yet heard.
 //!
-//! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering
-//! after silence and left by step is taken as an appoggiatura, and one left by leap to the other neighbour of the
-//! note its line comes to next as the first tone of a neighbor group. Nor do they name one for a line that stops on a
-//! note, as an inner voice of a keyboard texture does: such a note is not left at all, so its line shows no
-//! leaving that fits no kind, and it rules no chord out. That holds while other voices sound on. Where the notes
-//! state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a note outside it that
-//! enters from that rest, or stops at it, has no chord tone beside it in its line to pass, neighbour or
-//! resolve to (Burstein and Straus 2016, pp. 125, 129), so it fits no kind and rules the chord out.
+//! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering after
+//! silence and left by step is taken as an appoggiatura, and one left by leap to the other neighbour of the chord
+//! tone its line sounded before the silence, and back to it, as the first tone of a neighbor group. Nor do they
+//! name one for a line that stops on a note, as an inner voice of a keyboard texture does: such a note is not left
+//! at all, so its line shows no leaving that fits no kind, and it rules no chord out. That holds while other voices
+//! sound on. Where the notes state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a
+//! note outside it that enters from that rest, or stops at it, has no chord tone beside it in its line to pass,
+//! neighbour or resolve to (Burstein and Straus 2016, pp. 125, 129), so it fits no kind and rules the chord out.
 //!
 //! A note approached and left by leap is a free anticipation only where it belongs to the next chord (Kostka, Payne and Almén 2023, pp. 186, 209): it is
 //! held until the chord changes, and rules the chord out if its line moves on first.
