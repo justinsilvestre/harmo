@@ -3,6 +3,7 @@
 //! Each answer names the same chord, or the same harmony, as the reading it answers, and is offered right after it.
 
 use crate::engine::model::{Category, KeyHypothesisId};
+use crate::engine::search::listener::alternative::{Alternative, is_on as is_alternative_on};
 use crate::heard::Heard;
 use crate::memory::key::play::KeyPlay;
 use crate::offers::added::rootless::rootless_spelling;
@@ -11,6 +12,7 @@ use crate::offers::offer::OFFER_RULES;
 use crate::offers::offer::common_chord::common_chord_reading;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
+use crate::rules::key::mode::holds_mode;
 use crate::theory::chord::Chord;
 use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
@@ -61,13 +63,17 @@ fn dominant_spelling(heard: &Heard, label: &Label) -> Option<Label> {
 
 /// A chord borrowed from the parallel minor, named again in that key: moving between parallel keys is "change of
 /// mode, or mode mixture" (Kostka, Payne and Almén 2023, p. 300), and the mode is a less settled part of the reading
-/// than the tonic.
+/// than the tonic. It is named so only where the minor mode has taken over (`rules::key::mode`, decision 22);
+/// otherwise it is mixture in the major key.
 fn parallel_mode(heard: &Heard, holder: KeyHypothesisId, label: &Label) -> Option<Label> {
     let category = heard.segment_at(holder, heard.now())?.function.category;
     if category != Category::Mixture || label.key.mode != Mode::Major || label.tonicized.is_some() {
         return None;
     }
-    named_in(Key::new(label.key.tonic, Mode::Minor), label.chord(), label.bass(), None)
+    let minor = Key::new(label.key.tonic, Mode::Minor);
+    let taken_over = is_alternative_on(Alternative::ModeByTonic)
+        || holds_mode(minor, label.key, heard.slices(), heard.now());
+    taken_over.then(|| named_in(minor, label.chord(), label.bass(), None)).flatten()
 }
 
 /// The keys in play for the holder's history at the moment: its own, or those of the hypothesis it grew from there.

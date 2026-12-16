@@ -1,8 +1,9 @@
 //! A chord named in a key out of play (docs/design/listener-state.md, "Another key in play"): a history names its
 //! chords in a key in play, either the key held or the local tonic beside it, so that once the music goes on in the
 //! key held, a history that still names its chords in the local key leaves play, and once a cadence confirms the
-//! local key, a history that still names them in the key before leaves play. Keys with the same tonic count as one,
-//! since a parallel key is a change of mode (Kostka, Payne and Almén 2023, p. 300).
+//! local key, a history that still names them in the key before leaves play. A parallel key is a change of mode,
+//! not a modulation (Kostka, Payne and Almén 2023, p. 300), so a key in play names chords in the other mode too,
+//! but only where that mode has taken over (`rules::key::mode`).
 //!
 //! Where every chord the notes leave is named only in a key out of play, as an augmented sixth chord of A minor
 //! is in E major, the test is set aside: a chord "very unlikely" in the key held is itself a sign of the key that
@@ -19,6 +20,7 @@ use super::opening::Stated;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::Pending;
 use crate::memory::key::play::KeyPlay;
+use crate::rules::key::mode::holds_mode;
 use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
@@ -52,7 +54,7 @@ fn is_in_play(
     let start = pending.segment(hypothesis).heard.start as usize;
     let opens = start == index;
     let judged_at_opening = is_on(Alternative::KeyJudgedAtOpening);
-    let names = |play: &KeyPlay| play.holds(key);
+    let names = |play: &KeyPlay| names_in_mode(play, key, (slices, index));
     let held_before = (opens || judged_at_opening)
         && names(before)
         && !(ends_span(before, after, key) && !is_on(Alternative::NameInKeyEnded));
@@ -65,6 +67,7 @@ fn is_in_play(
         && has_accidental_ahead(held, key, slices, index);
     if !in_play && super::fires::is_on() {
         let kind = match opens {
+            _ if before.holds(key) && !names(before) || after.holds(key) => Some("mode_not_in_play"),
             true if before.holds(key) => Some("name_in_key_ended"),
             false if before.holds(key) => Some("name_in_key_lapsed"),
             _ => None,
@@ -74,6 +77,16 @@ fn is_in_play(
         }
     }
     in_play
+}
+
+/// Reports whether a key in play names chords in `key`'s mode at slice `index`: its tonic is the tonic of a key in
+/// play, in that key's mode or in the other mode where that mode has taken over (`rules::key::mode`).
+fn names_in_mode(play: &KeyPlay, key: Key, (slices, index): (&[Slice], usize)) -> bool {
+    if is_on(Alternative::ModeByTonic) {
+        return play.holds(key);
+    }
+    let mut keys = std::iter::once(play.established).chain(play.locals.keys());
+    keys.any(|in_play| in_play.tonic == key.tonic && holds_mode(key, in_play, slices, index))
 }
 
 /// Reports whether the chord ends the span of the local tonic `key` with the music going on in the key held: the

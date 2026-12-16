@@ -72,6 +72,8 @@ pub enum Alternative {
     /// A chord named in a key is judged only where it opens, so that it may go on named in that key after the
     /// key has left play.
     KeyJudgedAtOpening = 1048576,
+    /// A key in play names chords in either mode, whichever mode's third was heard last.
+    ModeByTonic = 2097152,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
