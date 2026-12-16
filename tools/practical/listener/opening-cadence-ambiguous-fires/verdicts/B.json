@@ -1,0 +1,290 @@
+[
+ {
+  "name": "C001",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The moment is E4 then C4 under G5: a C major triad in first inversion. No A sounds, so an A minor chord over E is not there; the passage is plainly in C."
+ },
+ {
+  "name": "C002",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "The moment is B3 under F5, after D4 (a ii/viio6 shape), with no A or C. The passage cadences G3 to C3 at 14 with no G#, so it is in C, not A minor."
+ },
+ {
+  "name": "C003",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "A3 E4 A4 C#5 is a plain A triad; the G# at 8.5 sounds over the E3 E4 B4 chord that follows, not over A. The D# and B-to-E cadence at 10-11 set E major, not C# minor."
+ },
+ {
+  "name": "C004",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "high",
+  "reason": "Over the G3 bass, E4 G4 with G5 and C6 give a C chord in second inversion; there is no D, F, A chord. The F# at 551.75 and 556.5 rules out F major."
+ },
+ {
+  "name": "C005",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The moment is B3 under F5, after D4: no A and no C bass, so not F major over C. The passage is clearly in C."
+ },
+ {
+  "name": "C006",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "C4 under G5, after E4: a C major triad. No A sounds, so not A minor over C."
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "The moment is C5 over C4, a C chord; there is no Ab or Eb. C major is clear, with F# and G# as chromatic neighbors."
+ },
+ {
+  "name": "C008",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "Over the G3 bass, E4 and G5 sound with neighbors F#5 and A5. No C# sounds in the bar (it first comes at 70), so a C# diminished chord is not formed. F# and B rule out F major."
+ },
+ {
+  "name": "C009",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "G#4 over E3 E4 B4 is an E major triad; C# arrives only with the F#3 chord at 9. The D# and the cadence to E set E major, not F# minor."
+ },
+ {
+  "name": "C010",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "The C triad is right, but the bass is a G3 held all bar under E4 (a cadential 6-4); no C bass sounds. F#5 at 357.5 and the C-major context rule out F major."
+ },
+ {
+  "name": "C011",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "E4 and C4 under G5 make a C triad; there is no B, and C is present, so not E minor."
+ },
+ {
+  "name": "C012",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "B3 and D6 over G3 with F5 make G7; there is no C or Eb. The passage is in C major."
+ },
+ {
+  "name": "C013",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "C4 under G5, after E4: a C major triad. No D, F or A sounds, so not a D minor seventh."
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "C5 F5 A5 over F2 with a C3-B2 bass figure is F major (IV); there is no E for an A minor chord. The B natural in the bass and the move to C at 585 keep the key in C, not F."
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key",
+  "confidence": "high",
+  "reason": "G3 with F5 and D5 is a G7; there is no Ab, so not a D diminished chord. The passage uses E and A natural and cadences to C major, not C minor."
+ },
+ {
+  "name": "C016",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "A3 under E5, after C4: an A minor triad. No D or F sounds."
+ },
+ {
+  "name": "C017",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "At 16.5, E3 and G#4 hold an E chord with a passing D#4; no C# or B sounds. D#, A# and the move to B major rule out A major."
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "G2 G3 G4 G5 with an Ab5 neighbor is the dominant of C minor; there is no C, F or A chord. Nothing points to Bb minor."
+ },
+ {
+  "name": "C019",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "The moment is the bare scale C D Eb F, without an A natural or a C bass under F major. The D natural and Eb set C minor, not F minor, and the G3-A3-B3 bass at 392 returns to C."
+ },
+ {
+  "name": "C020",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "high",
+  "reason": "D3 with the C#3/E3 neighbors under F#5 is D major (V/V in C); F natural and A are absent at the moment. F# and C# rule out F major."
+ },
+ {
+  "name": "C021",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "G3 C4 with E5 is a C chord in second inversion, which is III64 in A minor. But the passage is a cadence in C (V to C2 at 368) with no G# until 372.5, so A minor is not the key of the moment."
+ },
+ {
+  "name": "C022",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "F#3 C#4 A4 with a passing E4 is F# minor; there is no B or D#, so not B major over F#. A natural and the E-major cadence rule out F# major."
+ },
+ {
+  "name": "C023",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "C4 under a held F5 that resolves to E5 at 90.25 is a C chord with a suspension; no A sounds on the beat. B3 and B5 keep the key C, not F."
+ },
+ {
+  "name": "C024",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "high",
+  "reason": "E2 C3 C6 is a C major chord in first inversion; there is no F or A. The B naturals in the V2 chords around it rule out F major."
+ },
+ {
+  "name": "C025",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "medium",
+  "reason": "A3 E4 A4 C#5 is a plain A triad; the G# at 8.5 belongs to the E chord that follows. D# and the B-to-E cadence set E major, not F# minor."
+ },
+ {
+  "name": "C026",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "high",
+  "reason": "The moment is a lone F5 in the scale C D Eb F, with no B natural or G. C minor is the key, and the D natural rules out F minor."
+ },
+ {
+  "name": "C027",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "The low E2 leads into E3 E4 G#4 and B; there is no A or C#, so not A major over E. G# and the E tonic rule out B minor."
+ },
+ {
+  "name": "C028",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key",
+  "confidence": "medium",
+  "reason": "The moment is F#3 C#4 A4 with G#4 above, F# minor over an F# bass; there is no E bass and no B. A natural clashes with B major, which is reached only as a half cadence."
+ },
+ {
+  "name": "C029",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "A5 with F4 and C5 is F major; the F is natural, not F#, so not an F# diminished chord. The passage is in C."
+ },
+ {
+  "name": "C030",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "F3 D4 G4 under C5, with B4 and A4 following, is G7 over F (V2); D, G and B rule out an F major triad. The key is C."
+ },
+ {
+  "name": "C031",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "The moment is the C2 that ends a rising scale onto the tonic, a C chord with no F or A. A minor gets no G#, so the passage stays in C."
+ },
+ {
+  "name": "C032",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "high",
+  "reason": "G3 with D4 F5 and the C#-E neighbors is G7; there is no A, and the bass is G. B natural at 623 and the C-major cadence at 624 rule out F major."
+ }
+]

@@ -393,6 +393,10 @@ impl One {
                     false => open,
                 }
             }
+            Some(key) if key.tonic == held.tonic && before.opening && is_ambiguous(before.lead, &heard) => {
+                print_ambiguous(key, (slices, start, at));
+                play
+            }
             Some(key) if key.tonic == held.tonic => {
                 One { in_play: None, cadence_open: false, opening: false, tonicized: Tonicized::No, ..play }
             }
@@ -528,12 +532,28 @@ fn slice_reached(segment: &KeySegment, slices: &[Slice]) -> usize {
 /// while both scales hold the notes.
 fn settles(lead: Option<Lead>, heard: &Heard, key: Key) -> bool {
     let Some(lead) = lead.filter(|lead| lead.goal == key.tonic) else { return false };
-    let dominant_key = Key::new(lead.root, Mode::Major);
-    let is_ambiguous = lead.triad && holds_notes_so_far(dominant_key, heard.slices, heard.index);
-    let sign = is_tonic_triad(heard, key) && !is_ambiguous;
+    let sign = is_tonic_triad(heard, key) && !is_ambiguous(Some(lead), heard);
     let stated = states_tonic(heard.chord, &heard.slices[heard.index], false);
     print_unstated(sign && !stated, key, (heard.slices, heard.index, heard.index));
     sign && stated
+}
+
+/// Whether the dominant `lead` names is a major triad whose own key's scale holds the notes so far, so that its
+/// going to the tonic is as well heard as a tonic going to its subdominant: of a C major arpeggio, "also present in G
+/// major and F major", the notes give "no basis for choosing between them" (Temperley 2001, p. 182). At the opening,
+/// neither the tonic after it nor a cadence on it settles the opening reading.
+fn is_ambiguous(lead: Option<Lead>, heard: &Heard) -> bool {
+    lead.is_some_and(|lead| {
+        lead.triad && holds_notes_so_far(Key::new(lead.root, Mode::Major), heard.slices, heard.index)
+    })
+}
+
+/// Prints where a cadence in the opening reading's key does not settle it, its dominant ambiguous (`is_ambiguous`).
+fn print_ambiguous(key: Key, (slices, start, at): (&[Slice], usize, usize)) {
+    use crate::engine::search::listener::fires;
+    if fires::is_on() {
+        fires::print("opening_cadence_ambiguous", slices[start].start, slices[at].start, Some(key));
+    }
 }
 
 /// Prints where a cadence in a local tonic settles the opening reading on that tonic, rather than on the opening
