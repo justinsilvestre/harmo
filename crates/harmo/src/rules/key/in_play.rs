@@ -135,27 +135,15 @@ pub fn sign_of_new_key(
 
 /// Returns the key an applied chord tonicizes, where the key held reads the chord only as applied to that one key
 /// and its notes foreign to the key held sound. The mode is the key held's triad on that degree until the goal
-/// sounds (`settle_mode`). Where the key held reads it as applied to no key, the local tonic in play reads it in
-/// its place, as it names the chords of its span: an applied chord's accidentals "create a leading tone to the root
-/// of the chord being tonicized" (Kostka, Payne and Almén 2023, p. 256) whichever key in play names it.
+/// sounds (`settle_mode`).
 fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
     let chord = heard.chord;
     let of_local = local.is_some_and(|local| is_diatonic(chord, local));
-    if is_diatonic(chord, held) || of_local {
+    if is_diatonic(chord, held) || of_local || !sounds_foreign_members(chord, held, heard.slices, heard.index)
+    {
         return None;
     }
-    let by_local =
-        || local.filter(|_| !is_on(Alternative::LocalAppliedNoSign)).and_then(|l| goal_in(l, heard));
-    goal_in(held, heard).or_else(by_local)
-}
-
-/// Returns the key the chord is applied to as `key` reads it, where `key` reads it only as applied to that one key
-/// and its notes foreign to `key` sound.
-fn goal_in(key: Key, heard: &Heard) -> Option<Key> {
-    if !sounds_foreign_members(heard.chord, key, heard.slices, heard.index) {
-        return None;
-    }
-    let readings = interpret(key, heard.chord);
+    let readings = interpret(held, chord);
     let mut goals = readings.iter().filter(|f| f.category == Category::Applied).filter_map(|f| f.tonicized);
     let goal = goals.next()?;
     goals.all(|other| other.tonic == goal.tonic).then_some(goal)

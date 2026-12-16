@@ -77,9 +77,6 @@ pub enum Alternative {
     /// Decision 10: where the notes state no chord, a note outside the chord that enters from a rest of every
     /// voice, or stops at one, is a line that starts or stops, as one is while other voices sound on.
     LineRests = 4194304,
-    /// Decision 17: an applied chord that the key held reads as applied to no key brings in no key, though the
-    /// local tonic in play reads it as applied.
-    LocalAppliedNoSign = 8388608,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
