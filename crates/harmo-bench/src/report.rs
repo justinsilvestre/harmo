@@ -412,8 +412,10 @@ pub fn save(record: &RunRecord, path: &Path) -> Result<(), String> {
 /// strictly: the parallel minor only where the expert's chord borrows from it, and a reading that only tonicizes the
 /// expert's key not where a cadence confirms that key. Scheme 5 judges the readings offered as a set, whatever
 /// their order (the whole-reading and layer checks; docs/measures.md). Scheme 6 judges each reading offered within
-/// the reading of the piece of the hypothesis it is offered from, not beside readings offered around it.
-pub const VERDICT_SCHEME: f64 = 6.0;
+/// the reading of the piece of the hypothesis it is offered from, not beside readings offered around it. Scheme 7
+/// judges it within the reading of every hypothesis it is offered from, the best verdict counting, so that no order
+/// of the hypotheses held decides which reading it is judged in.
+pub const VERDICT_SCHEME: f64 = 7.0;
 
 pub fn load(path: &Path) -> Result<RunRecord, String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;

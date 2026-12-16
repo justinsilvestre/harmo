@@ -23,26 +23,42 @@ use answers::open_answers;
 /// A reading offered, with its holder and the step of the offering that added it.
 pub type Sourced = (KeyHypothesisId, Label, &'static str);
 
+/// A reading offered, with every hypothesis it is offered from, in no order that decides anything, and the step of
+/// the offering that added it: for a reading held, each hypothesis that holds it; for another answer to an open
+/// question, each that holds a reading it answers.
+pub type Given = (Vec<KeyHypothesisId>, Label, &'static str);
+
 /// Returns the readings that the states and pasts of `pool` give the moment heard, in the pool's order, each
 /// followed by the other answers to the open questions it holds, in every history that holds it alike: which of the
 /// histories that leave one state is held for it decides nothing (principle 5). An answer that a state carries or
 /// a past gives is offered there instead, with its own holder (`search::listener::answers`).
 pub fn offered_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
-    let mut offered: Vec<Sourced> = Vec::new();
+    let given = given_by_states(heard, pool, config);
+    given.into_iter().map(|(givers, label, source)| (givers[0], label, source)).collect()
+}
+
+/// Returns what `offered_by_states` returns, each reading with every hypothesis it is offered from.
+pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
+    let mut offered: Vec<Given> = Vec::new();
     let held = held_readings(heard, pool, config);
     let mut holders: FastHashMap<Label, Vec<KeyHypothesisId>> = FastHashMap::default();
     for &(holder, label, _) in &held {
         holders.entry(label).or_default().push(holder);
     }
-    for &(holder, label, source) in &held {
+    for &(_, label, source) in &held {
         if !is_new(&offered, &label) {
             continue;
         }
-        offered.push((holder, label, source));
+        offered.push((holders[&label].clone(), label, source));
         for &holder in &holders[&label] {
             for (answer, source) in open_answers(heard, (config, pool), (holder, label)) {
-                if is_new(&offered, &answer) && is_new(&held, &answer) {
-                    offered.push((holder, answer, source));
+                if !is_new(&held, &answer) {
+                    continue;
+                }
+                match offered.iter_mut().find(|(_, seen, _)| *seen == answer) {
+                    Some((givers, _, _)) if !givers.contains(&holder) => givers.push(holder),
+                    Some(_) => {}
+                    None => offered.push((vec![holder], answer, source)),
                 }
             }
         }
@@ -71,6 +87,6 @@ fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<S
     held
 }
 
-fn is_new(offered: &[Sourced], label: &Label) -> bool {
+fn is_new<T>(offered: &[(T, Label, &'static str)], label: &Label) -> bool {
     !offered.iter().any(|(_, seen, _)| seen == label)
 }

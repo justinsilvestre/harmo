@@ -11,6 +11,9 @@ use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 use harmo::theory::pivot::can_pivot;
 
+/// The key area that a frame lies in, with the keys of the areas just before and after it (`KeyChanges::around`).
+pub type Around = Option<(KeyArea, Option<Key>, Option<Key>)>;
+
 /// A reading's key areas, with the area that each frame lies in.
 pub struct KeyChanges {
     areas: Vec<KeyArea>,
@@ -44,7 +47,7 @@ impl KeyChanges {
     }
 
     /// Returns the key area that the frame lies in, with the keys of the areas just before and after it.
-    pub fn around(&self, frame: usize) -> Option<(KeyArea, Option<Key>, Option<Key>)> {
+    pub fn around(&self, frame: usize) -> Around {
         let index = self.area_of(frame)?;
         let key_of =
             |index: Option<usize>| index.and_then(|index| self.areas.get(index)).map(|area| area.key);
@@ -77,7 +80,7 @@ impl PivotGap {
     }
 
     /// Reports whether every chord that each reading names in the gap can serve as a pivot between the two keys.
-    pub fn is_common_run(self, readings: [&[Option<Label>]; 2]) -> bool {
+    pub fn is_common_run<const N: usize>(self, readings: [&[Option<Label>]; N]) -> bool {
         let is_common = |label: &Label| can_pivot(label.chord(), self.from, self.to);
         readings.iter().all(|labels| labels[self.start..self.end].iter().flatten().all(is_common))
     }
@@ -87,14 +90,17 @@ impl PivotGap {
 /// from the same key to the same key, one of them before the frame and the other after it,
 /// each holding its key across the other's change.
 pub fn shared_change(a: &KeyChanges, b: &KeyChanges, frame: usize) -> Option<PivotGap> {
-    early_and_late(a, b, frame).or_else(|| early_and_late(b, a, frame))
+    shared_change_around(a.around(frame), b.around(frame))
 }
 
-fn early_and_late(early: &KeyChanges, late: &KeyChanges, frame: usize) -> Option<PivotGap> {
-    let (early_index, late_index) = (early.area_of(frame)?, late.area_of(frame)?);
-    let (new, old) = (early.areas[early_index], late.areas[late_index]);
-    let entered_from = early.areas[early_index.checked_sub(1)?].key;
-    let left_for = late.areas.get(late_index + 1)?.key;
+/// As `shared_change`, from the key areas that the frame lies in, in the two readings, and those around them.
+pub fn shared_change_around(a: Around, b: Around) -> Option<PivotGap> {
+    early_and_late(a, b).or_else(|| early_and_late(b, a))
+}
+
+fn early_and_late(early: Around, late: Around) -> Option<PivotGap> {
+    let ((new, entered_from, _), (old, _, left_for)) = (early?, late?);
+    let (entered_from, left_for) = (entered_from?, left_for?);
     let is_same_change = entered_from == old.key && left_for == new.key;
     let holds_across = old.start < new.start && new.end > old.end;
     (is_same_change && holds_across).then_some(PivotGap {
