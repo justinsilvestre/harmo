@@ -14,6 +14,7 @@ use std::collections::BinaryHeap;
 use std::sync::Arc;
 
 mod every_past;
+mod key_in_play;
 pub mod member_bass;
 mod shared;
 
@@ -145,7 +146,9 @@ impl OfferPool {
     /// a chord goes on over a new bass, in the key that reading names it in; the notes bear its chord out as they
     /// bear out that reading's. Where the lowest note is no member of that chord, the bass heard under it is the
     /// member last heard lowest since the chord began (`member_bass`; docs/design/listener-state.md, "Where the
-    /// chord changes", "The bass, and a pedal point"; decisions 20, 21).
+    /// chord changes", "The bass, and a pedal point"; decisions 20, 21). A past whose key its history has not heard
+    /// in play by the report point is a common chord named before a sign that has not come (`key_in_play`; decision
+    /// 6), and is left out as well.
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
         let first_read = (self.read_hypotheses()).find(|(h, _)| !self.merged.contains_key(h));
@@ -164,8 +167,15 @@ impl OfferPool {
         let mut is_kept = |reading: Option<Label>| {
             reading.is_some_and(|label| *judged.entry(label).or_insert_with(|| is_borne_out(label)))
         };
+        let is_key_heard = |h: KeyHypothesisId, label: Label| {
+            let point = self.merged.get(&h).map(|&(_, point)| point);
+            key_in_play::is_heard(heard, (h, point), label.key)
+        };
         let left_out: FastHashSet<KeyHypothesisId> = (self.read_hypotheses())
-            .filter(|&(h, reading)| self.merged.contains_key(&h) && !is_kept(reading))
+            .filter(|&(h, reading)| {
+                self.merged.contains_key(&h)
+                    && !(is_kept(reading) && reading.is_some_and(|label| is_key_heard(h, label)))
+            })
             .map(|(h, _)| h)
             .collect();
         let kept: (Vec<KeyHypothesisId>, Vec<Option<Label>>) =

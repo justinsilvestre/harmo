@@ -181,6 +181,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::LineRests, v != 0.0),
     },
     Setting {
+        name: "listener_alt_pivot_unborne",
+        get: |c| alternative_switch(c, Alternative::PivotUnborne),
+        set: |c, v| set_alternative(c, Alternative::PivotUnborne, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

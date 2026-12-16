@@ -15,6 +15,7 @@ use crate::engine::search::cloud::may_open;
 use crate::engine::search::exits::{Exits, KeyExit, Predecessor, begins_again, best_of};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::chord::{EntryRead, entry_read};
+use crate::engine::search::listener::keys::pivot_pending;
 use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::onward::{Readers, onward_state};
 use crate::engine::search::proposals::{LayerScores, Opening};
@@ -129,7 +130,8 @@ impl MergeClasses {
         };
         let mut class_of = |position: usize, exit: &KeyExit| {
             let bass = bass_of(exits.chords[exit.chord_exit].chord_hypothesis);
-            let read = (exit.memory.map(|memory| memory.play), bass, entries.map(|e| e[position]));
+            let pivot = pivot_pending(moment.layers, exit.hypothesis, (moment.slices, moment.index));
+            let read = (exit.memory.map(|memory| memory.play), bass, entries.map(|e| e[position]), pivot);
             *index.entry(read).or_insert_with(|| {
                 basses.push(bass);
                 basses.len() as u32 - 1
@@ -148,7 +150,7 @@ impl MergeClasses {
 /// What histories must share to be merged at an opening in the search that holds a listener state: the state
 /// they leave, what the test of a new chord's entry reads of them, and what the tests of keys read of the keys in
 /// play before the opening (`Exits::keys_before_read`).
-type MergedBy = (Option<ListenerState>, Option<EntryRead>, Option<(Option<Key>, bool)>);
+type MergedBy = (Option<ListenerState>, Option<EntryRead>, Option<(Option<Key>, bool, Option<Key>)>);
 
 /// The listener states that the exits leave once one opening's reading opens after them, each found once for
 /// the keys in play and the held bass that make it: within one opening, those are all that `state_of` reads that
@@ -231,7 +233,7 @@ impl Exits {
                     let class = classes.of[position] as usize;
                     if group_of_class[class] == usize::MAX {
                         let entry = entries.map(|entries| entries[position]);
-                        let read = self.keys_before_read(position, opening);
+                        let read = self.keys_before_read(position, opening, moment);
                         let state = states.of(position, classes.held_bass_into(class, opened.chord));
                         group_of_class[class] = *by_state.entry((state, entry, read)).or_insert(fresh);
                     }
@@ -268,9 +270,16 @@ impl Exits {
     /// (`search::listener::keys`, `search::listener::opening`) read of the keys in play before the opening, which
     /// the state after it leaves out: the opening reading while no sign has settled it, and whether the reading's
     /// key is in play. Histories that leave the same state are merged only where these read the same of them.
-    pub(crate) fn keys_before_read(&self, position: usize, opening: &Opening) -> Option<(Option<Key>, bool)> {
+    pub(crate) fn keys_before_read(
+        &self,
+        position: usize,
+        opening: &Opening,
+        moment: &Moment,
+    ) -> Option<(Option<Key>, bool, Option<Key>)> {
         let play = self.keys[position].memory.as_ref()?.play;
-        Some((play.opening.then_some(play.established), play.holds(opening.reading.function.key)))
+        let pivot =
+            pivot_pending(moment.layers, self.keys[position].hypothesis, (moment.slices, moment.index));
+        Some((play.opening.then_some(play.established), play.holds(opening.reading.function.key), pivot))
     }
 
     /// Returns, for each exit, what the test of a new chord's entry reads of its history. Histories that leave the
