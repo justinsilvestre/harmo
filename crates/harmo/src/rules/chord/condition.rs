@@ -4,8 +4,8 @@
 //! play) and from the notes from the slice on, never from where the chord began.
 //!
 //! A chord is ruled out where:
-//! - a seventh chord's root or seventh, or an augmented triad's fifth, has not sounded, or a member is missing while its letter sounds
-//!   altered (`stated`);
+//! - a seventh chord's root or seventh, or an augmented triad's fifth, has not sounded while the chord itself is stated,
+//!   or a member is missing while its letter sounds altered (`stated`);
 //! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`), the ninth above a
 //!   seventh chord's root aside (`is_ninth`);
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
@@ -56,7 +56,11 @@ impl Ruled {
 /// where the slice opens the segment), or why the notes rule the chord out. The context's members heard must
 /// include the slice's.
 pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, Ruled> {
-    if let Some(missing) = stated::missing(context) {
+    let change = match context.is_opening {
+        true => Ok(change::enter(context)),
+        false => change::follow(context, before.change),
+    };
+    if let Some(missing) = stated::missing(context, change.unwrap_or(None)) {
         return Err(Ruled::Unstated(missing));
     }
     let mut notes = match context.is_opening {
@@ -64,11 +68,7 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
         false => unresolved::carried(context, &before)?,
     };
     notes.extend(unresolved::struck(context)?);
-    let change = match context.is_opening {
-        true => change::enter(context),
-        false => change::follow(context, before.change)?,
-    };
-    Ok(ChordListening { change, ..ChordListening::default() }.with_unresolved(&notes))
+    Ok(ChordListening { change: change?, ..ChordListening::default() }.with_unresolved(&notes))
 }
 
 /// Reports whether a pitch lies a ninth above the root of a dominant seventh chord, major or minor, or a major
