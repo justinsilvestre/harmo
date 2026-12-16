@@ -1,0 +1,578 @@
+[
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "296.2",
+  "time": 598.0,
+  "first_frame": 4784,
+  "frames": 2,
+  "first": "C: I43",
+  "judged": "C: vi64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C001"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "48.2.25",
+  "time": 142.25,
+  "first_frame": 1138,
+  "frames": 2,
+  "first": "bb: III7",
+  "judged": "Ab: ii2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C002"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "147.1.5",
+  "time": 584.5,
+  "first_frame": 4676,
+  "frames": 4,
+  "first": "b: bII",
+  "judged": "b: V7/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C003"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "4.4.5",
+  "time": 15.5,
+  "first_frame": 124,
+  "frames": 2,
+  "first": "Bb: I",
+  "judged": "Eb: V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "dropped",
+  "name": "C004"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "13.2.25",
+  "time": 25.25,
+  "first_frame": 202,
+  "frames": 2,
+  "first": "A: I43",
+  "judged": "A: V43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C005"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "12.1",
+  "time": 22.0,
+  "first_frame": 176,
+  "frames": 4,
+  "first": "A: V43",
+  "judged": "A: v64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C006"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "4.3.5",
+  "time": 14.5,
+  "first_frame": 116,
+  "frames": 2,
+  "first": "Bb: IV",
+  "judged": "Eb: I",
+  "verdict": "right",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C007"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "78.3",
+  "time": 400.0,
+  "first_frame": 3200,
+  "frames": 8,
+  "first": "bb: VI65",
+  "judged": "bb: i",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C008"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "place": "50.1.5",
+  "time": 125.5,
+  "first_frame": 1004,
+  "frames": 2,
+  "first": "F: viio6/vi",
+  "judged": "C: V43/ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C009"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "41.2",
+  "time": 81.375,
+  "first_frame": 651,
+  "frames": 1,
+  "first": "E: viio6/V",
+  "judged": "E: V43/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C010"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "place": "32.1.75",
+  "time": 93.75,
+  "first_frame": 750,
+  "frames": 2,
+  "first": "Db: IV2",
+  "judged": "Db: IV7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "added",
+  "name": "C011"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "208.2.5",
+  "time": 415.75,
+  "first_frame": 3326,
+  "frames": 1,
+  "first": "A: V7",
+  "judged": "D: V7/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C012"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "58.2.5",
+  "time": 115.5,
+  "first_frame": 924,
+  "frames": 2,
+  "first": "C: viiø7/ii",
+  "judged": "C: viiø43/ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C013"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "place": "50.1.5",
+  "time": 125.5,
+  "first_frame": 1004,
+  "frames": 2,
+  "first": "c: IV",
+  "judged": "F: I",
+  "verdict": "right",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C014"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "4.4.25",
+  "time": 15.25,
+  "first_frame": 122,
+  "frames": 2,
+  "first": "Bb: vi7",
+  "judged": "Eb: iii7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "dropped",
+  "name": "C015"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "78.3",
+  "time": 400.0,
+  "first_frame": 3200,
+  "frames": 8,
+  "first": "bb: VI65",
+  "judged": "bb: III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C016"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "place": "32.1.75",
+  "time": 93.75,
+  "first_frame": 750,
+  "frames": 2,
+  "first": "Ab: IV6",
+  "judged": "Db: iii65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "dropped",
+  "name": "C017"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "120.3.75",
+  "time": 479.0,
+  "first_frame": 3832,
+  "frames": 1,
+  "first": "g: III7",
+  "judged": "g: III64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C018"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-180",
+  "place": "5.2.5",
+  "time": 18.5,
+  "first_frame": 148,
+  "frames": 4,
+  "first": "d: i7",
+  "judged": "a: iv",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C019"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "15.2",
+  "time": 57.0,
+  "first_frame": 456,
+  "frames": 2,
+  "first": "F: vi65",
+  "judged": "Eb: vi2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C020"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "11.2.5",
+  "time": 21.5,
+  "first_frame": 172,
+  "frames": 4,
+  "first": "A: I7",
+  "judged": "E: IV7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C021"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "209.1.25",
+  "time": 416.5,
+  "first_frame": 3332,
+  "frames": 1,
+  "first": "A: V7",
+  "judged": "e: v65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C022"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "208.2.5",
+  "time": 415.75,
+  "first_frame": 3326,
+  "frames": 1,
+  "first": "A: V7",
+  "judged": "e: v7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C023"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "place": "32.1.5",
+  "time": 93.5,
+  "first_frame": 748,
+  "frames": 2,
+  "first": "Db: IV2",
+  "judged": "Db: IV2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "added",
+  "name": "C024"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "20.1",
+  "time": 38.0,
+  "first_frame": 304,
+  "frames": 4,
+  "first": "A: v64",
+  "judged": "A: v64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C025"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "208.2.5",
+  "time": 415.75,
+  "first_frame": 3326,
+  "frames": 1,
+  "first": "A: V7",
+  "judged": "e: V43/iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C026"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "120.3.5",
+  "time": 478.75,
+  "first_frame": 3830,
+  "frames": 1,
+  "first": "Bb: vi2",
+  "judged": "g: i2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C027"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "209.1",
+  "time": 416.25,
+  "first_frame": 3330,
+  "frames": 1,
+  "first": "A: V7",
+  "judged": "e: V/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C028"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "57.2",
+  "time": 113.0,
+  "first_frame": 904,
+  "frames": 2,
+  "first": "G: IV7",
+  "judged": "f: V64",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms_other"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C029"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "5.1",
+  "time": 16.0,
+  "first_frame": 128,
+  "frames": 2,
+  "first": "Bb: viio6/IV",
+  "judged": "Eb: V43",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "dropped",
+  "name": "C030"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "208.2.75",
+  "time": 416.0,
+  "first_frame": 3328,
+  "frames": 1,
+  "first": "A: V7",
+  "judged": "A: V/iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C031"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "217.1",
+  "time": 864.0,
+  "first_frame": 6912,
+  "frames": 8,
+  "first": "e: i6",
+  "judged": "e: viio64/VII",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "cadence_confirms"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C032"
+ }
+]
