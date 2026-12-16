@@ -1,0 +1,38 @@
+G003: quartets-beethoven-ludwig-van-op059-no2-4, measure 269, time 1073.62 (quarter notes from the start)
+judging point: time 1081.62 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: ii6
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) iii2 in Bb (B-flat major)
+  b) viiø2/IV in Bb (B-flat major)
+  c) viiø2 in Eb (E-flat major)
+  d) iiø2 in c (C minor)
+  e) ii2 in c (C minor)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1073.62
+--- expert (main)
+m268     1068.00   C: ii6 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m267 1066: F4
+  m267 1067: D2
+  m267 1067.5: E2
+  m268 1068: F2
+  m268 1069: D3
+  m268 1069.5: E3
+  m268 1070: F3
+  m268 1071: D2
+  m268 1071.5: E2
+  m269 1072: F2
+  m269 1073: D3
+  m269 1073.5: E3
+  m269 1074: F3   <== the moment
+  m269 1075: D2
+  m269 1075.5: E2
+  m270 1076: F2
+  m270 1077: D3 D4
+  m270 1077.5: E3 E4
+  m270 1078: F3 F4
+  m270 1079: D2
+  m270 1079.5: E2
+  m271 1080: F2
+  m271 1081: D2 D3 D4
+  m271 1081.5: E2 E3 E4   (last onset heard by the judging point)

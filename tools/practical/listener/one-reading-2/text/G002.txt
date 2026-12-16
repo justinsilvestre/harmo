@@ -1,0 +1,29 @@
+G002: quartets-haydn-franz-joseph-op20-no1-2, measure 60, time 178.25 (quarter notes from the start)
+judging point: time 186.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V6/ii
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) V6/ii in Eb (E-flat major)
+  b) V6 in f (F minor)
+
+=== quartets-haydn-franz-joseph-op20-no1-2 around 178.25
+--- expert (main)
+m58       172.00   Eb: V6 [BbM]
+m59       175.00   Eb: viio43/VI [Bdd7]
+m60       178.00   Eb: V6/ii [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m57 171: A4 [Eb4 Gb4]
+  m58 172: D4 F4 [A4]
+  m58 173: Bb4 [D4 F4]
+  m58 174: Bb4 [D4 F4]
+  m59 175: F4 Ab4 [Bb4]
+  m59 176: B4 [F4 Ab4]
+  m59 177: B4 [F4 Ab4]
+  m60 178: E4 G4 [B4]
+  m60 179: C4 C5 [E4 G4]   <== the moment
+  m60 180: C4 C5 [E4 G4]
+  m61 181: C4 E4 G4 C5
+  m61 183: F4
+  m61 183.75: Ab4
+  m62 184: F3 Ab3 F4 C5
+  m62 185: C5
+  m62 186: F4 Ab4 C5 F5   (last onset heard by the judging point)

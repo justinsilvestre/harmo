@@ -1,0 +1,762 @@
+[
+ {
+  "name": "G001",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 279.75,
+  "first_frame": 2238,
+  "labels": [
+   {
+    "label": "Bb: viiø2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 37,
+    "hidden": false
+   },
+   {
+    "label": "bb: viiø2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 60,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G002",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 178.25,
+  "first_frame": 1426,
+  "labels": [
+   {
+    "label": "Eb: V6/ii",
+    "source": "held",
+    "verdict": "right",
+    "letters": "rrr",
+    "counted_before_at": 2,
+    "hidden": false
+   },
+   {
+    "label": "f: V6",
+    "source": "held",
+    "verdict": "defensible",
+    "letters": "ddr",
+    "counted_before_at": 3,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G003",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1073.625,
+  "first_frame": 8589,
+  "labels": [
+   {
+    "label": "Bb: iii2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 87,
+    "hidden": false
+   },
+   {
+    "label": "Bb: viiø2/IV",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 87,
+    "hidden": false
+   },
+   {
+    "label": "Eb: viiø2",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 92,
+    "hidden": true
+   },
+   {
+    "label": "c: iiø2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 94,
+    "hidden": true
+   },
+   {
+    "label": "c: ii2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 94,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G004",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 273.875,
+  "first_frame": 2191,
+  "labels": [
+   {
+    "label": "F: V",
+    "source": "held",
+    "verdict": "defensible",
+    "letters": "dur",
+    "counted_before_at": 3,
+    "hidden": false
+   },
+   {
+    "label": "f: V",
+    "source": "past",
+    "verdict": "defensible",
+    "letters": "dur",
+    "counted_before_at": 6,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G005",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 159.75,
+  "first_frame": 1278,
+  "labels": [
+   {
+    "label": "bb: i",
+    "source": "held",
+    "verdict": "defensible",
+    "letters": "ddr",
+    "counted_before_at": 0,
+    "hidden": true
+   },
+   {
+    "label": "Ab: ii",
+    "source": "past",
+    "verdict": "right",
+    "letters": "rrr",
+    "counted_before_at": 1,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "name": "G006",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1385.5,
+  "first_frame": 11084,
+  "labels": [
+   {
+    "label": "D: ii64",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uud",
+    "counted_before_at": 8,
+    "hidden": false
+   },
+   {
+    "label": "d: ii64",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uud",
+    "counted_before_at": 9,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G007",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 757.625,
+  "first_frame": 6061,
+  "labels": [
+   {
+    "label": "Bb: V64/V",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 3,
+    "hidden": false
+   },
+   {
+    "label": "F: V64",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 4,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G008",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 197.875,
+  "first_frame": 1583,
+  "labels": [
+   {
+    "label": "a: i",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 2,
+    "hidden": false
+   },
+   {
+    "label": "C: vi",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 3,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G009",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1212.375,
+  "first_frame": 9699,
+  "labels": [
+   {
+    "label": "a: v",
+    "source": "past",
+    "verdict": "defensible",
+    "letters": "dur",
+    "counted_before_at": 6,
+    "hidden": false
+   },
+   {
+    "label": "A: v",
+    "source": "past",
+    "verdict": "defensible",
+    "letters": "dur",
+    "counted_before_at": 7,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G010",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1047.875,
+  "first_frame": 8383,
+  "labels": [
+   {
+    "label": "C: V43",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 2,
+    "hidden": true
+   },
+   {
+    "label": "e: V43/VI",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 4,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "name": "G011",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 935.125,
+  "first_frame": 7481,
+  "labels": [
+   {
+    "label": "Bb: V2/ii",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 57,
+    "hidden": false
+   },
+   {
+    "label": "c: V2",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 58,
+    "hidden": true
+   },
+   {
+    "label": "Bb: vi2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 57,
+    "hidden": false
+   },
+   {
+    "label": "F: ii2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 97,
+    "hidden": true
+   },
+   {
+    "label": "Eb: V2/vi",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 107,
+    "hidden": true
+   },
+   {
+    "label": "Eb: iii2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 107,
+    "hidden": true
+   },
+   {
+    "label": "c: v2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 126,
+    "hidden": true
+   },
+   {
+    "label": "F: V2/V",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 97,
+    "hidden": true
+   },
+   {
+    "label": "C: V2",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 127,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G012",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1024.375,
+  "first_frame": 8195,
+  "labels": [
+   {
+    "label": "e: viio64/VII",
+    "source": "held",
+    "verdict": "defensible",
+    "letters": "drd",
+    "counted_before_at": 5,
+    "hidden": false
+   },
+   {
+    "label": "D: viio64",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "uud",
+    "counted_before_at": 6,
+    "hidden": true
+   },
+   {
+    "label": "e: V2/VII",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 5,
+    "hidden": false
+   },
+   {
+    "label": "D: V2",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 6,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G013",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 211.375,
+  "first_frame": 1691,
+  "labels": [
+   {
+    "label": "F: vi64",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 3,
+    "hidden": false
+   },
+   {
+    "label": "c: ii64",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 6,
+    "hidden": true
+   },
+   {
+    "label": "F: viiø2/V",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uud",
+    "counted_before_at": 3,
+    "hidden": false
+   },
+   {
+    "label": "g: v64",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 7,
+    "hidden": true
+   },
+   {
+    "label": "G: v64",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 8,
+    "hidden": true
+   },
+   {
+    "label": "f: viiø2/V",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uud",
+    "counted_before_at": 10,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G014",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 230.0,
+  "first_frame": 1840,
+  "labels": [
+   {
+    "label": "a: III2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 49,
+    "hidden": false
+   },
+   {
+    "label": "E: bVI2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 57,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G015",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 719.0,
+  "first_frame": 5752,
+  "labels": [
+   {
+    "label": "d: V2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 16,
+    "hidden": false
+   },
+   {
+    "label": "Bb: V2/iii",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 24,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G016",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1145.625,
+  "first_frame": 9165,
+  "labels": [
+   {
+    "label": "G: IV7",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uud",
+    "counted_before_at": 2,
+    "hidden": true
+   },
+   {
+    "label": "e: VI7",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "udd",
+    "counted_before_at": 5,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "name": "G017",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "time": 24.5,
+  "first_frame": 196,
+  "labels": [
+   {
+    "label": "e: VI2",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 1,
+    "hidden": false
+   },
+   {
+    "label": "a: III2",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 2,
+    "hidden": true
+   },
+   {
+    "label": "C: I2",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 5,
+    "hidden": true
+   },
+   {
+    "label": "E: bVI2",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 7,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 300.0,
+  "first_frame": 2400,
+  "labels": [
+   {
+    "label": "a: III43",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 5,
+    "hidden": false
+   },
+   {
+    "label": "A: bIII43",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 8,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G019",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 990.875,
+  "first_frame": 7927,
+  "labels": [
+   {
+    "label": "e: V",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 21,
+    "hidden": false
+   },
+   {
+    "label": "C: V/iii",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 22,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G020",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 125.125,
+  "first_frame": 1001,
+  "labels": [
+   {
+    "label": "Eb: V2",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 3,
+    "hidden": false
+   },
+   {
+    "label": "Bb: V2/IV",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 4,
+    "hidden": true
+   },
+   {
+    "label": "Eb: viio64",
+    "source": "open.dominant",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 3,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "name": "G021",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 149.375,
+  "first_frame": 1195,
+  "labels": [
+   {
+    "label": "a: V",
+    "source": "held",
+    "verdict": "right",
+    "letters": "rrr",
+    "counted_before_at": 0,
+    "hidden": false
+   },
+   {
+    "label": "C: V/vi",
+    "source": "past",
+    "verdict": "defensible",
+    "letters": "ddr",
+    "counted_before_at": 1,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G022",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 32.375,
+  "first_frame": 259,
+  "labels": [
+   {
+    "label": "b: v6",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 5,
+    "hidden": true
+   },
+   {
+    "label": "A: vi6",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 6,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "name": "G023",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 25.125,
+  "first_frame": 201,
+  "labels": [
+   {
+    "label": "bb: iiø43",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 2,
+    "hidden": false
+   },
+   {
+    "label": "Db: viiø43",
+    "source": "past",
+    "verdict": "unexplained",
+    "letters": "uuu",
+    "counted_before_at": 6,
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "name": "G024",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 123.5,
+  "first_frame": 988,
+  "labels": [
+   {
+    "label": "c#: i2",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 5,
+    "hidden": true
+   },
+   {
+    "label": "c#: i",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 5,
+    "hidden": true
+   },
+   {
+    "label": "B: ii",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 18,
+    "hidden": false
+   },
+   {
+    "label": "c#: I",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 5,
+    "hidden": true
+   },
+   {
+    "label": "B: V/V",
+    "source": "held",
+    "verdict": "unexplained",
+    "letters": "uru",
+    "counted_before_at": 18,
+    "hidden": false
+   },
+   {
+    "label": "F#: V",
+    "source": "open.local_tonic",
+    "verdict": "unexplained",
+    "letters": "udu",
+    "counted_before_at": 35,
+    "hidden": true
+   }
+  ]
+ }
+]
