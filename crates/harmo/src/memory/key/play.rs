@@ -365,17 +365,6 @@ impl One {
             stated
         });
         match cadence {
-            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) && before.opening => {
-                print_settled_on_local((held, local), (slices, start, at));
-                One {
-                    established: settle_mode(local, &heard),
-                    in_play: None,
-                    cadence_open: false,
-                    opening: false,
-                    tonicized: Tonicized::No,
-                    ..play
-                }
-            }
             Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => {
                 let open = One {
                     in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
@@ -531,16 +520,6 @@ fn settles(lead: Option<Lead>, heard: &Heard, key: Key) -> bool {
     let stated = states_tonic(heard.chord, &heard.slices[heard.index], false);
     print_unstated(sign && !stated, key, (heard.slices, heard.index, heard.index));
     sign && stated
-}
-
-/// Prints where a cadence in a local tonic settles the opening reading on that tonic, rather than on the opening
-/// reading `held` it was heard beside: both keys.
-fn print_settled_on_local((held, local): (Key, Key), (slices, start, at): (&[Slice], usize, usize)) {
-    use crate::engine::search::listener::fires;
-    if fires::is_on() {
-        fires::print("opening_cadence_local", slices[start].start, slices[at].start, Some(held));
-        fires::print("opening_cadence_local", slices[start].start, slices[at].start, Some(local));
-    }
 }
 
 /// Prints where a sign would settle the opening reading on `key` but the notes do not state its tonic
