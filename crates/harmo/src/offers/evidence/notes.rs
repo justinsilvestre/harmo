@@ -154,9 +154,7 @@ impl MomentNotes {
     /// identify is likelier is a tendency (Temperley 2001, p. 153).
     pub fn bear_out_past(&self, heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
         let segment = heard.segment_at(hypothesis, heard.now());
-        let own = segment
-            .map(|segment| chord_span(heard, hypothesis, &segment))
-            .map(|(first, last)| (first, last.min(self.spans[1].1)));
+        let own = segment.map(|segment| chord_span(heard, hypothesis, &segment));
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
         let member = || member_bass::of(heard, hypothesis, *label);
