@@ -24,6 +24,7 @@ use crate::engine::model::Category;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
+use crate::rules::key::mode::mode_heard_last;
 use crate::rules::key::sign::{resolves_to_dominant, sounds_foreign_members};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
@@ -262,9 +263,35 @@ pub fn cadence(lead: Option<Lead>, heard: &Heard) -> Option<Key> {
 }
 
 /// Returns the key in play with its mode as its tonic triad shows it, once that sounds: the goal heard settles an
-/// applied chord's reading.
+/// applied chord's reading. A major tonic triad leaves a minor key in play minor, as the Picardy third or V/iv
+/// (`picardy_over` says when the major has taken over instead).
 pub fn settle_mode(local: Key, heard: &Heard) -> Key {
-    tonic_triad_key(heard).filter(|key| key.tonic == local.tonic).unwrap_or(local)
+    let triad = tonic_triad_key(heard).filter(|key| key.tonic == local.tonic);
+    let picardy = local.mode == Mode::Minor && !is_on(Alternative::PicardyMajor);
+    triad.filter(|key| !(picardy && key.mode == Mode::Major)).unwrap_or(local)
+}
+
+/// Returns the key in play once the chord after a minor key's major tonic triad begins: still minor where that
+/// triad was the Picardy third or V/iv, and major where the major mode has taken over. The raised third in the tonic
+/// triad is "the Picardy third", and "the uppercase roman numeral I is enough to indicate the mode mixture" (Kostka,
+/// Payne and Almén 2023, p. 357); "the only case in which a chord is 'borrowed' from the major mode for use in minor
+/// is the Picardy third" (p. 381), which "is found at the end of a phase, rather than in its middle" (Burstein and
+/// Straus 2016, p. 399). The same triad going to the minor key's subdominant is V/iv, an applied chord named in the
+/// key of the passage (Kostka, Payne and Almén 2023, p. 256). So where the major third is the third of the tonic
+/// heard last as the chord after begins, the key stays minor only where a new group begins there, the triad having
+/// ended a phrase, where the chord's root is the subdominant, or where the tonic triad sounds again; otherwise the
+/// major mode has taken over.
+pub fn picardy_over(local: Key, heard: &Heard, group_begins: bool) -> Key {
+    let (slices, index) = (heard.slices, heard.index);
+    let pending = local.mode == Mode::Minor
+        && !is_on(Alternative::PicardyMajor)
+        && index > 0
+        && mode_heard_last(local.tonic, slices, index - 1) == Some(Mode::Major);
+    let stays = group_begins || heard.chord.root == local.tonic - 1 || is_local_tonic(heard, local);
+    match pending && !stays {
+        true => Key::new(local.tonic, Mode::Major),
+        false => local,
+    }
 }
 
 /// Returns the key whose tonic triad the chord is, if it is a major or minor triad whose root and third have
