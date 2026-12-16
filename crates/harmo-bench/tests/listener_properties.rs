@@ -7,9 +7,10 @@
 //! 4. nothing is dropped except by a contradiction, a sharpening, a named test of entry or a merge, and the
 //!    safety stop never fires;
 //! 5. no score is computed, and none decides anything: setting every rule that only scores to zero, or doubling
-//!    every weight, changes no set of states held and no set of readings offered; and with scores forbidden
-//!    (`harmo::engine::unscored`), any function that computes or compares a score or a fit fails, and what is held
-//!    and offered is as it is otherwise.
+//!    every weight, changes no set of states held and no set of readings offered; doing so with the phrase
+//!    reader's weights as well changes no cadence and no phrase ending that a reading offered hears; and with scores
+//!    forbidden (`harmo::engine::unscored`), any function that computes or compares a score or a fit fails, and what
+//!    is held and offered is as it is otherwise.
 //!
 //! The causality of what is offered under these settings (property 6) is checked by `prefix_invariance` and
 //! `moment_causality`. The same checks on constructed progressions are in the harmo crate's tests.
@@ -28,7 +29,13 @@ use harmo::engine::search::audit::properties::{
     scores_computed, states_differ, states_held_twice,
 };
 use harmo::engine::search::{Analysis, analyze};
+use harmo::heard::Heard;
+use harmo::offers::config::OfferConfig;
+use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
+use harmo::readers::phrase::melody::melody_of;
+use harmo::readers::phrase::score::{WEIGHTS, Weights as PhraseWeights};
+use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::label::Label;
 use std::collections::BTreeSet;
@@ -143,6 +150,67 @@ fn rule_weights_change_nothing_held_or_offered() {
     assert!(found.is_empty(), "rule weights change what is held or offered:\n{}", found.join("\n"));
 }
 
+#[test]
+fn rule_and_phrase_weights_change_no_cadence_or_phrase_ending_offered() {
+    if !is_evidence_run("rule and phrase weights change no cadence or phrase ending offered") {
+        return;
+    }
+    let phrase_changes = [phrase_weights_times(0.0), phrase_weights_times(2.0)];
+    let mut found = Vec::new();
+    for id in pieces() {
+        let score = score_of(&id);
+        let slices = slice_score(&score);
+        let base = heard_offered(&run(&slices, &Weights::new()), &slices, &score, WEIGHTS);
+        for ((name, weights), phrase_weights) in weight_changes().iter().zip(phrase_changes) {
+            let changed = heard_offered(&run(&slices, weights), &slices, &score, phrase_weights);
+            found.extend(offers_differ(&base, &changed).map(|d| format!("{id}, {name}: {d}")));
+        }
+    }
+    assert!(found.is_empty(), "weights change a cadence or phrase ending offered:\n{}", found.join("\n"));
+}
+
+/// The phrase reader's weights, each multiplied by `factor`.
+fn phrase_weights_times(factor: f32) -> PhraseWeights {
+    let w = WEIGHTS;
+    PhraseWeights {
+        cadence: w.cadence * factor,
+        deceptive: w.deceptive * factor,
+        fermata: w.fermata * factor,
+        gap: w.gap * factor,
+        gap_threshold: w.gap_threshold * factor,
+        length: w.length * factor,
+        typical_length: w.typical_length * factor,
+        parallelism: w.parallelism * factor,
+    }
+}
+
+/// What each reading offered at each slice hears there once settled, as `bench --cadences` judges it: the reading,
+/// the cadences arriving and whether it ends a phrase, as a set.
+fn heard_offered(
+    analysis: &Analysis,
+    slices: &[Slice],
+    score: &Score,
+    weights: PhraseWeights,
+) -> Vec<BTreeSet<String>> {
+    let (_, config) = listener_states_setup();
+    let config = OfferConfig { phrase_weights: weights, ..config };
+    let melody = melody_of(score);
+    let moments = Heard::moments(analysis, slices, config.settled_lag);
+    let moments = moments.map(|heard| heard.with_score(&melody, &score.measures));
+    let describe = |h: &harmo::offers::offered::closure::OfferedHearing| {
+        let label = &h.label;
+        let cadences: Vec<_> = h.cadences_now().map(|c| format!("{:?}", c.kind)).collect();
+        format!(
+            "{} {} {:?} {cadences:?} ends phrase {}",
+            label.key.name(),
+            label.figure(),
+            label.chord(),
+            h.ends_phrase
+        )
+    };
+    hear_offered(moments, &config).iter().map(|hearings| hearings.iter().map(describe).collect()).collect()
+}
+
 /// The changes of weights tried, each named: every rule whose hooks only score set to zero at once, and every
 /// weight doubled. A rule with another hook keeps its weight where scores are zeroed, since its weight switches
 /// that hook on or off rather than changing a score.
@@ -211,10 +279,15 @@ fn pieces() -> Vec<String> {
 }
 
 fn slices_of(id: &str) -> Vec<Slice> {
+    slice_score(&score_of(id))
+}
+
+/// The piece's score, up to the bar that `HARMO_EVIDENCE_BARS` names.
+fn score_of(id: &str) -> Score {
     let manifest = corpus_manifest().expect("data/ is present");
     let score = read_piece(&manifest, id);
     let bars = std::env::var("HARMO_EVIDENCE_BARS").ok().and_then(|bars| bars.parse().ok());
     let end =
         bars.and_then(|bars: usize| score.measures.get(bars)).map_or(score.end(), |measure| measure.start);
-    slice_score(&score.heard_until(end))
+    score.heard_until(end)
 }

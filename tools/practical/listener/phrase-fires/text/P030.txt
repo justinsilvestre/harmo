@@ -1,0 +1,54 @@
+P030: piano-sonatas-beethoven-ludwig-van-op053-1, time 646.0000000000059 (quarter notes from the start)
+moment to judge: time 646.0000000000059; the music is heard to time 654.0000000000059
+
+=== piano-sonatas-beethoven-ludwig-van-op053-1 around 646
+--- expert (main)
+m160      636.00   Bb: I [BbM]
+m161      643.00   F: V2 [CMm7]
+m162      644.00   F: I6 [FM]
+m163      648.00   F: i6 [Fm]
+m164      652.00   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m159 634.5: B1 G2 [G5]
+  m159 635: B1 G2
+  m159 635.5: B1 G2
+  m160 636: Bb1 F2 Bb2 D3
+  m160 636.5: Bb1 F2 Bb2 D3
+  m160 637: Bb1 F2 Bb2 D3
+  m160 637.5: Bb1 F2 Bb2 D3
+  m160 638: Bb1 F2 Bb2 D3
+  m160 638.5: Bb1 F2 Bb2 D3
+  m160 639: Bb1 F2 Bb2 D3
+  m160 639.5: Bb1 F2 Bb2 D3
+  m161 640: Bb1 F2 Bb2 D3
+  m161 640.5: Bb1 F2 Bb2 D3
+  m161 641: Bb1 F2 Bb2 D3
+  m161 641.5: Bb1 F2 Bb2 D3
+  m161 642: Bb1 F2 Bb2 D3
+  m161 642.5: Bb1 F2 Bb2 D3
+  m161 643: Bb1 G2 C3 E3
+  m161 643.5: Bb1 G2 C3 E3
+  m162 644: A1 F2 C3 F3
+  m162 644.5: A1 F2 [C3 F3]
+  m162 645: A1 F2 [C3 F3]
+  m162 645.5: A1 F2 A3
+  m162 645.75: G3 [A1 F2]
+  m162 646: A1 F2 F3
+  m162 646.5: A1 F2
+  m162 647: A1 F2
+  m162 647.5: A1 F2
+  m163 648: Ab1 F2 C6
+  m163 648.5: Ab1 F2 [C6]
+  m163 649: Ab1 F2 [C6]
+  m163 649.25: Bb5 [Ab1 F2]
+  m163 649.5: Ab1 F2 Ab5
+  m163 649.75: G5 [Ab1 F2]
+  m163 650: Ab1 F2 F5
+  m163 650.5: Ab1 F2 [F5]
+  m163 651: Ab1 F2
+  m163 651.5: Ab1 F2
+  m164 652: G1 F2 F6
+  m164 652.5: G1 F2 [F6]
+  m164 653: G1 F2 [F6]
+  m164 653.5: G1 F2 [F6]
+  m164 654: G1 F2 [F6]

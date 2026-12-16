@@ -1,0 +1,62 @@
+P009: variations-and-grounds-beethoven-ludwig-van-woo-66, time 1281.5000000000064 (quarter notes from the start)
+moment to judge: time 1281.5000000000064; the music is heard to time 1289.5000000000064
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 1281.5
+--- expert (main)
+m524     1272.50   A: I6 [AM]
+m525     1273.50   A: V65/ii [F#Mm7]
+m525     1275.50   A: V7/ii [F#Mm7]
+m526     1277.50   A: ii [Bm]
+m526     1279.50   A: V65 [EMm7]
+m527     1281.50   A: I [AM]
+m527     1282.50   A: I6 [AM]
+m527     1283.50   A: V43 [EMm7]
+m527     1284.50   A: I [AM]
+m528     1285.50   A: V [EM]
+m528     1288.50   A: I [AM]
+--- expert (B)
+m524     1272.50   A: V [EM]
+m525     1273.50   A: V7/ii [F#Mm7]
+m526     1277.50   A: ii [Bm]
+m526     1279.50   A: V65 [EMm7]
+m527     1281.50   A: I [AM]
+m527     1282.50   A: I6 [AM]
+m527     1283.50   A: V43 [EMm7]
+m527     1284.50   A: I [AM]
+m528     1285.50   A: V [EM]
+m529     1289.50   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m524 1270.5: E4
+  m524 1271.25: E4
+  m524 1271.5: E4
+  m524 1272.5: C#4 E5
+  m524 1273.25: C#4 E5
+  m525 1273.5: A#3 F#4 E5
+  m525 1274.25: B3 [F#4 E5]
+  m525 1274.5: C#4 [F#4 E5]
+  m525 1275.25: A#3 [F#4 E5]
+  m525 1275.5: F#3 F#4 F#5
+  m525 1276.5: F#4 A#4 C#5
+  m525 1277.25: F#4 A#4 C#5
+  m526 1277.5: B3 F#4 B4 D5
+  m526 1278.25: A#3 [F#4 B4 D5]
+  m526 1278.5: B3 [F#4 B4 D5]
+  m526 1279.25: D4 [F#4 B4 D5]
+  m526 1279.5: G#3 E4 B4 E5
+  m526 1280.5: E4 B4 D5
+  m526 1281.25: E4 B4 D5
+  m527 1281.5: A3 E4 A4 C#5
+  m527 1282.5: C#3 A3 E4 A4
+  m527 1283.25: C#3 A3 E4 A4
+  m527 1283.5: B2 G#3 E4 D5
+  m527 1284.5: A2 A3 E4 C#5
+  m527 1285.25: A2 A3 E4 C#5
+  m528 1285.5: E3 G#3 E4 B4
+  m528 1286.5: E3 B3 G#4 E5
+  m528 1287.25: E3 B3 G#4 G#5
+  m528 1287.5: E3 B3 G#4 E5
+  m528 1288.5: E3 E4
+  m528 1288.75: D3 [E4]
+  m528 1289: C#3 [E4]
+  m528 1289.25: B2 E4
+  m529 1289.5: A2 C#4 E4 A4

@@ -1,0 +1,49 @@
+P008: openscore-liedercorpus-schubert-franz-4-lieder-op-96-1-die-sterne-d-939, time 18.0 (quarter notes from the start)
+moment to judge: time 18.0; the music is heard to time 26.0
+
+=== openscore-liedercorpus-schubert-franz-4-lieder-op-96-1-die-sterne-d-939 around 18
+--- expert (main)
+m4          6.00   Eb: I [EbM]
+m5          8.00   Eb: V65 [BbMm7]
+m7         12.00   Eb: V43/vi [GMm7]
+m8         14.00   Eb: V65/vi [GMm7]
+m9         16.00   Eb: V7/II [CMm7]
+m11        20.00   Eb: V7/V [FMm7]
+m13        24.00   Eb: V [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 6: Eb3 Bb3 Eb4 G4
+  m4 7: Eb3 Ab3 Eb4 Ab4
+  m4 7.5: Eb3 G3 Eb4 Bb4
+  m5 8: D3 Ab3 Bb3 F4 Bb4
+  m5 9: D3 Ab3 Bb3 F4 Bb4
+  m5 9.5: D3 Ab3 Bb3 F4 Bb4
+  m6 10: D3 Ab3 Bb3 F4 Bb4
+  m6 11: D3 Ab3 Bb3 F4 Bb4
+  m6 11.5: D3 Ab3 Bb3 F4 Bb4
+  m7 12: D3 Ab3 F4 B4
+  m7 12.5: G3 [D3 F4 B4]
+  m7 13: D3 G3 F4 B4
+  m7 13.5: D3 G3 F4 B4
+  m8 14: D3 G3 F4 B4
+  m8 14.5: B2 D5 [G3 F4]
+  m8 15: C3 G3 F4 C5
+  m8 15.5: D3 G3 F4 B4
+  m9 16: C3 G3 F4 Bb4 C5
+  m9 16.5: E4 [C3 G3 Bb4 C5]
+  m9 17: C3 G3 E4 Bb4 C5
+  m9 17.5: C3 G3 E4 Bb4 C5
+  m10 18: C3 G3 E4 Bb4 C5
+  m10 19: C3 A3 E4 A4 C5
+  m10 19.5: C3 Bb3 E4 A4 C5
+  m11 20: F3 Eb4 F4 Bb4 C5
+  m11 20.5: A4 [F3 Eb4 F4 C5]
+  m11 21: F3 Eb4 F4 A4 C5
+  m11 21.5: F3 Eb4 F4 A4 C5
+  m12 22: F3 Eb4 F4 A4 C5
+  m12 22.5: D4 D5 [F3 F4 A4]
+  m12 23: F3 C4 F4 A4 Eb5
+  m12 23.5: F3 C4 F4 A4 F5
+  m13 24: Bb2 Bb3 F4 Ab4 Eb5
+  m13 25: Bb3 F4 Ab4 D5
+  m13 25.5: Bb3 F4 Ab4 D5
+  m14 26: Bb3 F4 Ab4 D5

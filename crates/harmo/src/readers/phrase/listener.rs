@@ -8,7 +8,7 @@ use super::candidates::{Candidate, Gap};
 use super::division::{Division, LONGEST, Phrasing, better, keep_first_best};
 use super::findings::findings;
 use super::repeats::FirstEnding;
-use super::score::{WEIGHTS, ending_score};
+use super::score::{WEIGHTS, Weights, ending_score};
 use super::{Evidence, LOOK_AHEAD, PhraseEnding};
 use crate::heard::Heard;
 use crate::readers::cadence::Cadence;
@@ -27,6 +27,7 @@ pub struct HeardEnding {
 /// best division ending at each, and the endings heard at the moment.
 pub struct PhraseListener {
     evidence: Evidence,
+    weights: Weights,
     candidates: Vec<Candidate>,
     endings: Vec<f32>,
     division: Division,
@@ -60,8 +61,14 @@ pub struct PhraseListener {
 impl PhraseListener {
     /// A listener that keeps the division held, without judging the endings heard at each moment.
     pub fn new(evidence: Evidence) -> PhraseListener {
+        PhraseListener::weighing(evidence, WEIGHTS)
+    }
+
+    /// A listener like `new` that weighs the rules by `weights`.
+    pub fn weighing(evidence: Evidence, weights: Weights) -> PhraseListener {
         PhraseListener {
             evidence,
+            weights,
             candidates: Vec::new(),
             endings: Vec::new(),
             division: Division { best: Vec::new(), previous: Vec::new() },
@@ -151,7 +158,7 @@ impl PhraseListener {
             candidates: &self.candidates,
             endings: &self.endings,
             evidence: self.evidence,
-            weights: &WEIGHTS,
+            weights: &self.weights,
             end: self.end,
             first_endings: &self.first_endings,
             last: self.last,
@@ -242,7 +249,7 @@ impl PhraseListener {
     }
 
     fn score_of(&self, index: usize) -> f32 {
-        ending_score(&self.candidates[index], self.last == Some(index), self.evidence, &WEIGHTS)
+        ending_score(&self.candidates[index], self.last == Some(index), self.evidence, &self.weights)
     }
 
     /// Finds the best division whose last phrase ends at candidate `to`, as `Phrasing::divide` does.
