@@ -316,6 +316,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.listener_key_set = v != 0.0,
     },
     Setting {
+        name: "listener_order",
+        get: |c| c.engine.listener_order.setting(),
+        set: |c, v| c.engine.listener_order = crate::engine::search::listener::order::Order::from_setting(v),
+    },
+    Setting {
         name: "offer_by_states",
         get: |c| switch(c.offer_by_states),
         set: |c, v| c.offer_by_states = v != 0.0,

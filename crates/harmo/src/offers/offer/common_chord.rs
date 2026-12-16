@@ -11,6 +11,7 @@
 use super::related_keys::PIVOT_WINDOW;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
+use crate::offers::offer::pool::Futures;
 use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, QUALITIES};
@@ -43,6 +44,53 @@ pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, L
         between.push(segment.reading.chord);
     }
     None
+}
+
+/// Returns the readings `common_chord_reading` gives, where the listener states offer, along every future of the
+/// holder's history (`offer::pool::futures`): its own segments after the moment, then those of each state it goes
+/// on as, to the report point. Elsewhere it gives the one reading of the holder's own history.
+///
+/// Along the futures, the key turned to must be one that the future holds as a key area, not only as the goal of
+/// an applied chord: the common chord comes before "the point of modulation" (Kostka, Payne and Almén 2023,
+/// p. 304), while an applied chord tonicizes a chord, and "a change of tonic has not taken place" (p. 256). Read
+/// over every future, nearly every moment has one on which some later chord is applied to a chord of another key.
+pub fn common_chord_readings(
+    heard: &Heard,
+    futures: Option<&Futures>,
+    (holder, first): &(KeyHypothesisId, Label),
+) -> Vec<Label> {
+    let Some(futures) = futures else {
+        return common_chord_reading(heard, &(*holder, *first)).into_iter().collect();
+    };
+    if first.tonicized.is_some() {
+        return Vec::new();
+    }
+    let chord = with_seventh_sounding(Chord::new(first.root, first.quality), &heard.slices()[heard.now()]);
+    let moment = heard.slices()[heard.now()].start;
+    let until = moment + PIVOT_WINDOW;
+    let is_common = |chord: &Chord, key: Key| is_diatonic(*chord, key) && is_diatonic(*chord, first.key);
+    let mut between: Vec<Chord> = Vec::new();
+    for segment in heard.segments_ending_after(*holder, moment).iter().filter(|s| s.start > moment + 1e-6) {
+        if segment.start >= until {
+            return Vec::new();
+        }
+        let label = segment.label;
+        if let Some(key) = [Some(label.key), label.tonicized].into_iter().flatten().find(|k| *k != first.key)
+        {
+            let common = is_common(&chord, key) && between.iter().all(|c| is_common(c, key));
+            return if common { vec![named_in(first, key)] } else { Vec::new() };
+        }
+        between.push(segment.reading.chord);
+    }
+    let mut found: Vec<Label> = Vec::new();
+    for key in futures.turns(heard, *holder, first.key, until) {
+        let common = is_common(&chord, key) && between.iter().all(|c| is_common(c, key));
+        let reading = named_in(first, key);
+        if common && !found.contains(&reading) {
+            found.push(reading);
+        }
+    }
+    found
 }
 
 /// Returns the seventh chord on a triad whose seventh sounds in the slice, spelled as the chord spells it, or the

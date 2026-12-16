@@ -6,6 +6,8 @@
 //! thousands of hypotheses for every slice and every lag at once.
 
 use super::OfferPool;
+use crate::engine::fast_hash::FastHashMap;
+use crate::engine::model::KeyHypothesisId;
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex};
 
@@ -20,6 +22,10 @@ const KEPT: usize = 8;
 #[derive(Default)]
 pub struct SharedPools {
     pools: Mutex<VecDeque<(PoolKey, Option<Arc<OfferPool>>)>>,
+    /// The earliest slice at which the chord each hypothesis holds began in any history that came to it
+    /// (`Futures::earliest_start`), found once for the analysis: it depends on nothing heard after the hypothesis,
+    /// so not on the moment or the report point of the pool that asks.
+    starts: Mutex<FastHashMap<KeyHypothesisId, u32>>,
 }
 
 impl SharedPools {
@@ -42,6 +48,18 @@ impl SharedPools {
             pools.push_back((key, pool.clone()));
         }
         pool
+    }
+
+    /// The earliest start found for a hypothesis, if any.
+    pub(super) fn start_of(&self, hypothesis: KeyHypothesisId) -> Option<usize> {
+        let starts = self.starts.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        starts.get(&hypothesis).map(|&start| start as usize)
+    }
+
+    /// Keeps the earliest start found for a hypothesis.
+    pub(super) fn keep_start(&self, hypothesis: KeyHypothesisId, start: usize) {
+        let mut starts = self.starts.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        starts.insert(hypothesis, start as u32);
     }
 
     fn lock(&self) -> std::sync::MutexGuard<'_, VecDeque<(PoolKey, Option<Arc<OfferPool>>)>> {

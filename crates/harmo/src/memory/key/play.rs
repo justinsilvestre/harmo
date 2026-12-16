@@ -79,6 +79,15 @@ fn key_of(index: u32) -> Key {
     Key::new(index as i32 / 2 + LOWEST_TONIC, mode)
 }
 
+/// The indices of the bits set in a mask, lowest first.
+fn set_bits(mut mask: u128) -> impl Iterator<Item = u32> {
+    std::iter::from_fn(move || {
+        let index = (mask != 0).then(|| mask.trailing_zeros())?;
+        mask &= mask - 1;
+        Some(index)
+    })
+}
+
 impl Locals {
     /// No local tonic.
     pub fn none() -> Locals {
@@ -98,7 +107,7 @@ impl Locals {
         let none = self.none.then_some((None, Tonicized::No));
         let keys = STAGES.into_iter().flat_map(move |stage| {
             let mask = self.keys[stage as usize];
-            (0..128).filter(move |i| mask & (1 << i) != 0).map(move |i| (Some(key_of(i)), stage))
+            set_bits(mask).map(move |i| (Some(key_of(i)), stage))
         });
         none.into_iter().chain(keys)
     }
@@ -106,7 +115,7 @@ impl Locals {
     /// The keys possible, each once.
     pub fn keys(self) -> impl Iterator<Item = Key> {
         let mask = self.keys.iter().fold(0, |mask, keys| mask | keys);
-        (0..128).filter(move |i| mask & (1 << i) != 0).map(key_of)
+        set_bits(mask).map(key_of)
     }
 
     /// The possibilities of either.

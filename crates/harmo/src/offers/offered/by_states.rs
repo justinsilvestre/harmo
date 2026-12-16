@@ -1,12 +1,12 @@
 //! The readings offered for a moment in the search that holds a listener state (docs/design/listener-state.md).
 //!
-//! Every reading of the moment that a state held by the report point gives it, or that a past kept beside a state
-//! gives it where the notes heard bear it out (`OfferPool::heard`), is offered, each open question answered both
-//! ways (decision 1; `answers`). The search holds a reading only while the notes have not contradicted it, so
+//! Every reading of the moment that a state held at its slice gives it, on a way the music went on to a state held
+//! at the report point where the notes heard bear it out (`OfferPool::heard`, decision 31), is offered, each open
+//! question answered both ways (decision 1; `answers`). The search holds a reading only while the notes have not contradicted it, so
 //! an unsettled reading is offered as what it is: its options while the notes heard by the report point have not
 //! told them apart, and only what is left once they have. No count, margin or score decides what is offered or its
-//! order: the list follows the fixed order of the pool, states first in the order they were proposed, then pasts in
-//! the order they were stored ("What the model leaves to score").
+//! order: the list follows the fixed order of the pool, the states held at the moment's slice in the order they
+//! were stored ("What the model leaves to score").
 
 pub mod answers;
 pub mod unsettled;
@@ -15,7 +15,7 @@ use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::filter::{Candidate, lacks_identifying_member};
+use crate::offers::offer::filter::{Candidate, lacks_identifying_member, lacks_identifying_member_heard};
 use crate::offers::offer::pool::OfferPool;
 use crate::theory::label::Label;
 use answers::open_answers;
@@ -24,25 +24,26 @@ use answers::open_answers;
 pub type Sourced = (KeyHypothesisId, Label, &'static str);
 
 /// Returns the readings that the states and pasts of `pool` give the moment heard, in the pool's order, each
-/// followed by the other answers to the open questions it holds. The questions are those of a state that holds the
-/// reading, where one does. An answer that a state carries or a past gives is offered there instead, with its own
-/// holder (`search::listener::answers`).
+/// followed by the other answers to the open questions it holds, in every history that holds it alike: which of the
+/// histories that leave one state is held for it decides nothing (principle 5). An answer that a state carries or
+/// a past gives is offered there instead, with its own holder (`search::listener::answers`).
 pub fn offered_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
     let mut offered: Vec<Sourced> = Vec::new();
     let held = held_readings(heard, pool, config);
-    let mut answering: FastHashMap<Label, KeyHypothesisId> = FastHashMap::default();
-    for &(holder, label, _) in held.iter().filter(|(_, _, source)| *source == "held") {
-        answering.entry(label).or_insert(holder);
+    let mut holders: FastHashMap<Label, Vec<KeyHypothesisId>> = FastHashMap::default();
+    for &(holder, label, _) in &held {
+        holders.entry(label).or_default().push(holder);
     }
     for &(holder, label, source) in &held {
         if !is_new(&offered, &label) {
             continue;
         }
         offered.push((holder, label, source));
-        let holder = answering.get(&label).copied().unwrap_or(holder);
-        for (answer, source) in open_answers(heard, config, (holder, label)) {
-            if is_new(&offered, &answer) && is_new(&held, &answer) {
-                offered.push((holder, answer, source));
+        for &holder in &holders[&label] {
+            for (answer, source) in open_answers(heard, (config, pool), (holder, label)) {
+                if is_new(&offered, &answer) && is_new(&held, &answer) {
+                    offered.push((holder, answer, source));
+                }
             }
         }
     }
@@ -56,7 +57,14 @@ fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<S
     for (hypothesis, label) in pool.read_hypotheses() {
         let Some(label) = label else { continue };
         let candidate = Candidate { hypothesis, label: &label, at: heard.now() };
-        if !lacks_identifying_member(heard, config.offer_filter, &candidate) {
+        let lacks = match pool.members_heard(hypothesis, label) {
+            Some(along) => {
+                !along.is_empty()
+                    && along.iter().all(|&m| lacks_identifying_member_heard(config.offer_filter, &label, m))
+            }
+            None => lacks_identifying_member(heard, config.offer_filter, &candidate),
+        };
+        if !lacks {
             held.push((hypothesis, label, if pool.is_merged(hypothesis) { "past" } else { "held" }));
         }
     }

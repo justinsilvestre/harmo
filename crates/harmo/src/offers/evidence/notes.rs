@@ -160,9 +160,27 @@ impl MomentNotes {
     ) -> bool {
         let segment = heard.segment_at(hypothesis, heard.now());
         let own = segment.map(|segment| chord_span(heard, (hypothesis, end), &segment));
+        let member = || member_bass::of(heard, hypothesis, *label);
+        self.bear_out_within(heard, label, &member, own)
+    }
+
+    /// Reports whether the notes heard bear out a history's reading of the moment as `bear_out_past` does, with the
+    /// span of its chord given: where the chord began in that history, to where it ended on one of its futures or
+    /// the report point (`offer::pool::futures`).
+    pub fn bear_out_over(&self, heard: &Heard, label: &Label, own: (usize, usize)) -> bool {
+        let member = || member_bass::since(heard, *label, own.0);
+        self.bear_out_within(heard, label, &member, Some(own))
+    }
+
+    fn bear_out_within(
+        &self,
+        heard: &Heard,
+        label: &Label,
+        member: &dyn Fn() -> Option<Tpc>,
+        own: Option<(usize, usize)>,
+    ) -> bool {
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
-        let member = || member_bass::of(heard, hypothesis, *label);
         let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
         (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))

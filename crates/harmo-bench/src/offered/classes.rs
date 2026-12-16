@@ -276,8 +276,11 @@ fn past_test(
     notes: &MomentNotes,
     (holder, label): (KeyHypothesisId, &Label),
 ) -> String {
-    let test =
-        if notes.bear_out_past(heard, (holder, pool.chord_end(holder)), label) { "notes" } else { "none" };
+    let test = if notes.bear_out_past(heard, (holder, pool.chord_end(heard, holder)), label) {
+        "notes"
+    } else {
+        "none"
+    };
     format!("{test}:{}", bear_out_parts(heard, pool, holder, label))
 }
 
@@ -303,9 +306,9 @@ pub fn bear_out_parts(heard: &Heard, pool: &OfferPool, h: KeyHypothesisId, label
         .all(|i| slices[i].bass().is_none())
         .then(|| (0..onset).rev().find(|&i| slices[i].bass().is_some()))
         .flatten();
-    let own = heard
-        .segment_at(h, now)
-        .map(|segment| harmo::offers::evidence::notes::chord_span(heard, (h, pool.chord_end(h)), &segment));
+    let own = heard.segment_at(h, now).map(|segment| {
+        harmo::offers::evidence::notes::chord_span(heard, (h, pool.chord_end(heard, h)), &segment)
+    });
     let classes = |(first, last): (usize, usize)| {
         slices[first..=last]
             .iter()
