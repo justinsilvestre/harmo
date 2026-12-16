@@ -101,6 +101,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::DominantKeyStays, v != 0.0),
     },
     Setting {
+        name: "listener_alt_accidentals_key",
+        get: |c| alternative_switch(c, Alternative::AccidentalsKeepKey),
+        set: |c, v| set_alternative(c, Alternative::AccidentalsKeepKey, v != 0.0),
+    },
+    Setting {
         name: "listener_alt_first_chord",
         get: |c| alternative_switch(c, Alternative::FirstChordKey),
         set: |c, v| set_alternative(c, Alternative::FirstChordKey, v != 0.0),

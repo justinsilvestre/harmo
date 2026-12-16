@@ -74,6 +74,12 @@ pub enum Alternative {
     KeyJudgedAtOpening = 1048576,
     /// A key in play names chords in either mode, whichever mode's third was heard last.
     ModeByTonic = 2097152,
+    /// Decision 17, proposed revision ("The dominant key over the home key", taken to any key): a local tonic
+    /// brought in by an applied chord, a tonic six-four or its tonic after its dominant stays in play, rather than
+    /// lapsing, while the last note heard that one of the two keys' scales holds and the other lacks is one of the
+    /// local tonic's, a minor key's scale read as its natural form with its leading tone; and an applied chord to its
+    /// own dominant keeps it in play.
+    AccidentalsKeepKey = 4194304,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

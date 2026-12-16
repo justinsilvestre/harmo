@@ -16,6 +16,7 @@
 
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
+use crate::pitch::Tpc;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, settle_mode,
@@ -407,8 +408,7 @@ impl One {
             return self;
         }
         let stays = self.tonicized == Tonicized::AtResolution
-            && self.in_play.is_some_and(|local| is_dominant_key(local, self.established))
-            && raised_fourth_last(self.established, slices, at);
+            && self.in_play.is_some_and(|local| keeps_by_accidentals(local, self.established, slices, at));
         if stays {
             return self;
         }
@@ -440,7 +440,32 @@ impl One {
 /// its dominant: "a cadential I64–V or V/V in the new key" is among the signs of a modulation (Kostka, Payne and
 /// Almén 2023, p. 299), so V/V in the dominant's key keeps that key in play, not only its dominant chord.
 fn keeps_dominant_key(held: Key, local: Key, goal: Key) -> bool {
-    is_on(Alternative::DominantKeyStays) && is_dominant_key(local, held) && goal.tonic == local.tonic + 1
+    let trial = is_dominant_key(local, held) || is_on(Alternative::AccidentalsKeepKey);
+    trial && goal.tonic == local.tonic + 1
+}
+
+/// Reports whether, on trial, the local tonic stays in play past the chord after its applied chord: the dominant's
+/// key while the raised fourth is the last form of that degree heard (`Alternative::DominantKeyStays`), or any key
+/// while the last note heard that tells its scale from the key held's is its own (`Alternative::AccidentalsKeepKey`).
+fn keeps_by_accidentals(local: Key, held: Key, slices: &[Slice], at: usize) -> bool {
+    let dominant = is_dominant_key(local, held) && raised_fourth_last(held, slices, at);
+    dominant || is_on(Alternative::AccidentalsKeepKey) && own_note_last(local, held, slices, at)
+}
+
+/// Reports whether, up to slice `at`, the last slice that sounds a note one of the two keys' scales holds and the
+/// other lacks sounds only such notes of `local`'s: "the consistent use of accidentals that distinguish the second
+/// key from the first key" (Kostka, Payne and Almén 2023, p. 299). A minor key's scale is read here as its natural
+/// form, "in minor, use the natural minor scale in determining the closely related keys" (p. 300), with its leading
+/// tone, since "raised 7̂ is so important in establishing a minor key" (Burstein and Straus 2016, p. 300).
+fn own_note_last(local: Key, held: Key, slices: &[Slice], at: usize) -> bool {
+    let last = slices[..=at.min(slices.len().saturating_sub(1))].iter().rev().find_map(|slice| {
+        let has = |key: Key, other: Key| {
+            slice.notes.iter().any(|note| is_own_tone(key, note.tpc) && !is_own_tone(other, note.tpc))
+        };
+        let (own, held_own) = (has(local, held), has(held, local));
+        (own || held_own).then_some(own && !held_own)
+    });
+    last == Some(true)
 }
 
 /// Reports whether, on trial, the key is the dominant's key of the key held.
@@ -461,6 +486,12 @@ fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
         }
     });
     form == Some(true)
+}
+
+/// Reports whether the note belongs to the key's scale, a minor key's read as its natural form with its leading tone.
+fn is_own_tone(key: Key, tpc: Tpc) -> bool {
+    let degree = key.degree_of(tpc);
+    degree.alteration == 0 || key.mode == Mode::Minor && degree.alteration == 1 && degree.number == 7
 }
 
 /// Reports whether the key is the relative major of the minor key held, which its dominant and tonic bring in as a
