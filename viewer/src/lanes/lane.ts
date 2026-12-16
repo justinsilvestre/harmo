@@ -32,6 +32,8 @@ export interface LaneBox {
   selection?: Selection;
   /** The reading that a box of the Roman numerals shows. */
   reading?: Reading;
+  /** The keys that a box of the Key lane names as heard or possible over its stretch. */
+  keys?: string[];
   /**
    * What a box of an expert lane shows, or that the box marks a pivot chord, a tonicization
    * nested in the band of its key, the figure heard at the beat, or what the readings offered hear beyond the reading shown,

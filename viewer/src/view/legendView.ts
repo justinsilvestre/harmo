@@ -16,6 +16,10 @@ export function legendView(hasPlayhead: boolean, hasExpert = false): HTMLElement
     el("span", "", [el("span", "q-tab q-tab-legend", "?"), " open to interpretation"]),
     el("span", "", [el("i", "swatch swatch-hatched"), " key open between two keys"]),
     el("span", "", [
+      el("i", "swatch swatch-dashed", "also e"),
+      " another key in which some readings shown there are written",
+    ]),
+    el("span", "", [
       el("i", "swatch swatch-nested", "→ V"),
       " a brief turn toward another key (a tonicization), inside the key around it",
     ]),
