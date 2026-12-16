@@ -22,17 +22,16 @@ pub struct Holding {
     pub keys: Vec<KeysNow>,
     /// How many of the hypotheses kept, from the first, are held for their states.
     pub states: usize,
-    /// For each answer carried, after those held for their states, the position of the one held for its state
-    /// and how far below that one it scored.
-    pub beside: Vec<(usize, f32)>,
+    /// For each answer carried, after those held for their states, the position of the one held for its state.
+    pub beside: Vec<usize>,
 }
 
 /// Returns the answers carried beside each hypothesis held for its state, by its stored id, given the ids stored
 /// for the hypotheses kept, in order, how many of them are held for their states, and `Holding::beside`.
-pub fn carried(stored: &[KeyHypothesisId], states: usize, beside: &[(usize, f32)]) -> Carried {
+pub fn carried(stored: &[KeyHypothesisId], states: usize, beside: &[usize]) -> Carried {
     let mut carried = Carried::default();
-    for (i, &(held, deficit)) in beside.iter().enumerate() {
-        let answer = Merged { hypothesis: stored[states + i], deficit };
+    for (i, &held) in beside.iter().enumerate() {
+        let answer = Merged::unscored(stored[states + i]);
         carried.entry(stored[held]).or_default().push(answer);
     }
     carried

@@ -1,0 +1,25 @@
+C011: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 18, time 71 (quarter notes from the start)
+judging point: time 79 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: ii in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 71
+--- expert (main)
+m17        64.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m17 64: C3 G3 C4 E4 G4
+  m17 65: D4 F4 [C3 G3]
+  m17 66: E4 G4 [C3 G3]
+  m17 67: D4 F4 [C3 G3]
+  m18 68: C3 G3 C4 E4 G4
+  m18 69: D4 F4 [C3 G3]
+  m18 70: E4 G4 [C3 G3]
+  m18 71: D4 F4 [C3 G3]   <== the moment
+  m19 72: C3 G3 C4 E4 G4
+  m19 73: D4 F4 [C3 G3]
+  m19 74: C4 E4 [C3 G3]
+  m19 75: D4 F4 [C3 G3]
+  m20 76: C3 G3 C4 E4 G4
+  m20 77: D4 F4 [C3 G3]
+  m20 78: G3 C4 E4 [C3]
+  m20 79: D4 F4 [C3 G3]   (last onset heard by the judging point)

@@ -5,10 +5,12 @@
 //! melody, the cited rules in `rules` (a cadence, a fermata, a gap after the note, and the lengths and
 //! metrical placement of the phrases this would make), and finds the best division of the music into
 //! phrases left to right. `reader` applies it to the readings held at each moment and to the reading ranked first at the end,
-//! and `held` finds the division held after each slice.
+//! and `held` finds the division held after each slice. In the search that holds a listener state, the readings
+//! offered end phrases by the conditions of `conditions` instead, which weigh nothing.
 
 pub mod alternatives;
 pub mod candidates;
+pub mod conditions;
 pub mod division;
 pub mod findings;
 pub mod held;

@@ -1,0 +1,35 @@
+P003: quartets-beethoven-ludwig-van-op127-1, time 394.00000000000006 (quarter notes from the start)
+moment to judge: time 394.00000000000006; the music is heard to time 402.00000000000006
+
+=== quartets-beethoven-ludwig-van-op127-1 around 394
+--- expert (main)
+m133      384.00   f: V [CM]
+m134      389.00   f: V6 [CM]
+m135      390.00   C: I [CM]
+m136      392.50   C: V43 [GMm7]
+m137      394.00   C: I [CM]
+m138      396.50   C: V2 [GMm7]
+m139      398.00   C: I6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m132 382.5: F4 B4 F5 [Ab2 Ab3]
+  m132 383: F2 Ab3 F4 B4 F5
+  m132 383.5: F4 B4 [F2 Ab3 F5]
+  m133 384: C2 C3 C4 C6
+  m133 384.5: E5 [C2 C3 C4]
+  m133 385: C3 C4 C5 E5
+  m133 385.5: C4 [C3 C4 C5]
+  m133 386: G2 G3 G4 C5
+  m134 387: C2 C3 C4
+  m134 387.5: E6 [C2 C3 C4]
+  m134 388: G3 G4 G5 E6
+  m134 388.5: C5 [G3 G4 G5]
+  m134 389: E3 E4 E5 C6
+  m135 390: C2 G2 C3 G3 C5 E5 C6
+  m136 392: C2 G2 C3 G3 C4 E4 G4 C5 E5 C6
+  m136 392.5: D2 G2 D3 G3 F4 B4 G5
+  m136 393.5: D2 G2 D3 G3 F4 B4 G5
+  m137 394: C2 G2 C3 G3 E4 E5 E6
+  m138 396: C2 G2 C3 G3 C5 E5 E6
+  m138 396.5: F2 G2 D3 B3 B4 G5 D6
+  m138 397.5: F2 G2 D3 B3 B4 G5 D6
+  m139 398: E2 G2 C3 G3 C5 G5 G6

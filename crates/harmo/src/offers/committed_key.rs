@@ -105,7 +105,9 @@ pub fn held_keys(heard: &Heard, belief: KeyBelief) -> Vec<HeldKey> {
 }
 
 /// Groups scored hypotheses, given best first, by key and returns each key's belief, best first.
+#[track_caller]
 pub fn beliefs(scored: impl Iterator<Item = (Key, KeyHypothesisId, f32)>, belief: KeyBelief) -> Vec<HeldKey> {
+    crate::engine::unscored::touched("key beliefs");
     let mut groups: Vec<(HeldKey, Vec<f32>)> = Vec::new();
     for (key, hypothesis, score) in scored {
         match groups.iter_mut().find(|(held, _)| held.key == key) {

@@ -80,6 +80,7 @@ fn mark_group(
     own_key: bool,
 ) -> usize {
     let mut ranked = members.to_vec();
+    crate::engine::unscored::touched("cloud group ranked by score");
     ranked.sort_by(|&a, &b| pending.score(&held[b]).total_cmp(&pending.score(&held[a])));
     let mut keys_seen: Vec<Key> = Vec::new();
     for (rank, &index) in ranked.iter().enumerate() {
@@ -297,11 +298,10 @@ pub fn trace(
         paths.len(),
         readings.len()
     );
-    let scored: Vec<(f32, PendingKeyHypothesis)> = held.iter().map(|h| (pending.score(h), *h)).collect();
     crate::engine::search::evidence::trace_histories(
         pending,
         moment,
-        &scored,
+        held,
         &crate::engine::search::onward::Readers::of(rules),
     );
 }

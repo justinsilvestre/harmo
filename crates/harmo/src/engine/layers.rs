@@ -165,7 +165,9 @@ impl Layers {
 
     /// Returns the score of the complete interpretation that ends in a hypothesis:
     /// its chord hypothesis's score plus its own.
+    #[track_caller]
     pub fn score(&self, hypothesis: KeyHypothesisId) -> f32 {
+        crate::engine::unscored::touched("history score");
         let key_hypothesis = self.key.get(hypothesis);
         self.chord.get(key_hypothesis.reads).score + key_hypothesis.score
     }

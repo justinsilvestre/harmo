@@ -1,7 +1,8 @@
 //! Parents chosen by the state each history leaves for what follows (see `search::onward`), with no score cut:
 //! a new reading opens after every history that admits it, once for each state they leave. Histories that leave
 //! the same state share the new segment: it opens after the one that leads into it best, and the others are kept
-//! as branches of its past (see `merged`), each with how much less well it led in.
+//! as branches of its past (see `merged`), each with how much less well it led in. In the search that holds a
+//! listener state, which computes no score, it opens after the first proposed (`Exits::first_of`).
 
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::Merged;
@@ -202,6 +203,7 @@ impl Exits {
         };
         let barred = |p: usize| Predecessor { exit: p, score: LayerScores::BARRED, level: Level::Beam };
         let mut scored: Vec<Predecessor> = (0..self.keys.len()).map(barred).collect();
+        let mut admitted: Vec<bool> = vec![false; self.keys.len()];
         let classes = self.sign_classes.get_or_init(|| SignClasses::of(self, listener));
         for group in &classes.groups {
             let mut in_notes: Option<bool> = None;
@@ -214,7 +216,13 @@ impl Exits {
                     continue;
                 }
                 for &p in members.iter().filter(|&&p| may_open(p)) {
-                    scored[p] = self.lead_in(p, opening, moment, rules);
+                    match listener {
+                        true => admitted[p] = self.leads_in(p, opening, rules),
+                        false => {
+                            scored[p] = self.lead_in(p, opening, moment, rules);
+                            admitted[p] = scored[p].score.total().is_finite();
+                        }
+                    }
                 }
             }
         }
@@ -226,7 +234,7 @@ impl Exits {
         let classes =
             listener.then(|| self.merge_classes.get_or_init(|| MergeClasses::of(self, entries, moment)));
         let mut group_of_class: Vec<usize> = vec![usize::MAX; classes.map_or(0, |c| c.basses.len())];
-        for position in (0..self.keys.len()).filter(|&p| scored[p].score.total().is_finite()) {
+        for position in (0..self.keys.len()).filter(|&p| admitted[p]) {
             let fresh = groups.len();
             let group = match classes {
                 Some(classes) => {
@@ -248,6 +256,9 @@ impl Exits {
             }
             groups[group].push(position);
         }
+        if listener {
+            return groups.into_iter().map(|group| self.first_of(group)).collect();
+        }
         let follows = |p: &Predecessor| self.chords[self.keys[p.exit].chord_exit].follows_bass;
         let branches = |group: Vec<usize>| {
             let best = best_of(&scored, &mut group.iter().copied(), &follows).expect("a group has members");
@@ -264,6 +275,21 @@ impl Exits {
             (Predecessor { level: Level::Beam, ..scored[best] }, merged)
         };
         groups.into_iter().map(branches).collect()
+    }
+
+    /// Returns the parent of a new reading among the histories that leave one state, in the search that holds a
+    /// listener state, with the others as its pasts in the order they were proposed: the first proposed that
+    /// follows its segment's bass, or the first where none does. No score tells them apart
+    /// (docs/design/listener-state.md, "What the model leaves to score").
+    fn first_of(&self, group: Vec<usize>) -> (Predecessor, Vec<Merged>) {
+        let follows = |p: usize| self.chords[self.keys[p].chord_exit].follows_bass;
+        let first = group.iter().copied().find(|&p| follows(p)).unwrap_or(group[0]);
+        let merged = group
+            .into_iter()
+            .filter(|&p| p != first && self.keys[p].hypothesis != KeyHypothesisId::NONE)
+            .map(|p| Merged::unscored(self.keys[p].hypothesis))
+            .collect();
+        (Predecessor { exit: first, score: LayerScores::default(), level: Level::Beam }, merged)
     }
 
     /// Returns what the tests of a chord named in a key out of play and of the opening reading

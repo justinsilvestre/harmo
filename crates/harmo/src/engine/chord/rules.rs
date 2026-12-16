@@ -20,6 +20,9 @@ pub struct ChordRules {
     pub bass: Vec<(BassFn, Box<[f64]>)>,
     pub bass_rival: Vec<Scorer<BassFn>>,
     pub rival: Vec<(ChordRivalFn, Box<[f64]>)>,
+    /// Whether the set computes no score, as in the search that holds a listener state: a rival bass then costs
+    /// nothing.
+    pub unscored: bool,
 }
 
 impl ChordRules {
@@ -48,34 +51,49 @@ impl ChordRules {
 
     /// Returns the chords that keep-hooks name for a segment opening on slice `index`,
     /// each with how many of its best-fitting readings stay candidates.
+    #[track_caller]
     pub fn kept(&self, slices: &[Slice], index: usize) -> Vec<(Chord, usize)> {
+        crate::engine::unscored::touched_by(&self.keepers, "readings kept beyond the candidate limit");
         self.keepers.iter().flat_map(|(keep, params)| keep(slices, index, params)).collect()
     }
 
+    #[track_caller]
     pub fn score_slice(&self, context: &ChordSliceContext) -> f32 {
+        crate::engine::unscored::touched_by(&self.slice, "chord slice score");
         self.slice.iter().map(|(f, w, params)| w * f(context, params)).sum()
     }
 
+    #[track_caller]
     pub fn score_transition(&self, context: &ChordTransitionContext) -> f32 {
+        crate::engine::unscored::touched_by(&self.transition, "chord transition score");
         self.transition.iter().map(|(f, w, params)| w * f(context, params)).sum()
     }
 
+    #[track_caller]
     pub fn score_close(&self, context: &ChordCloseContext) -> f32 {
+        crate::engine::unscored::touched_by(&self.close, "chord close score");
         self.close.iter().map(|(f, w, params)| w * f(context, params)).sum()
     }
 
     /// Returns each rival hook's group for a segment, in rule order.
+    #[track_caller]
     pub fn rival_groups(&self, context: &ChordRivalContext) -> Vec<Option<Rival>> {
+        crate::engine::unscored::touched_by(&self.rival, "chord rival cost");
         self.rival.iter().map(|(f, params)| f(context, params)).collect()
     }
 
     /// Returns a segment's bass evidence after the bass hooks, then the bass rival hooks,
-    /// hear one more chord tone. Following a rival costs the weight of the hook that heard it.
+    /// hear one more chord tone. Following a rival costs the weight of the hook that heard it, where the set
+    /// scores.
     pub fn hear_bass(&self, bass: Bass, note: &BassNote) -> Bass {
         let bass = self.bass.iter().fold(bass, |bass, (f, params)| f(bass, note, params));
         self.bass_rival.iter().fold(bass, |bass, (f, weight, params)| {
             let heard = f(bass, note, params);
-            if heard.rivals == bass.rivals { heard } else { Bass { rival_cost: *weight, ..heard } }
+            if self.unscored || heard.rivals == bass.rivals {
+                return heard;
+            }
+            crate::engine::unscored::touched("bass rival cost");
+            Bass { rival_cost: *weight, ..heard }
         })
     }
 }

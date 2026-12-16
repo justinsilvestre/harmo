@@ -9,7 +9,7 @@ use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::MomentNotes;
 use crate::theory::label::Label;
-use every_past::{every_past, pasts_into};
+use every_past::{chord_ends, every_past, pasts_into};
 pub use shared::SharedPools;
 use std::collections::BinaryHeap;
 use std::sync::Arc;
@@ -36,6 +36,9 @@ pub struct OfferPool {
     /// less how far below that one it stood where merged, at each merge since the moment; with the hypothesis
     /// it was merged into (the one that opened the new segment, where hearings are merged only there).
     merged: FastHashMap<KeyHypothesisId, (f32, KeyHypothesisId)>,
+    /// In the search that holds a listener state, the last slice up to which the chord each hypothesis of the pool
+    /// ends in goes on as heard (`chord_ends`).
+    ends: FastHashMap<KeyHypothesisId, usize>,
 }
 
 impl OfferPool {
@@ -50,7 +53,13 @@ impl OfferPool {
     fn unread(heard: &Heard, beam: Ranking<Function>) -> Option<OfferPool> {
         let best = heard.score(beam.first()?);
         let (hypotheses, readings) = (beam.iter().collect(), Vec::new());
-        Some(OfferPool { best, hypotheses, readings, merged: FastHashMap::default() })
+        Some(OfferPool {
+            best,
+            hypotheses,
+            readings,
+            merged: FastHashMap::default(),
+            ends: FastHashMap::default(),
+        })
     }
 
     /// Reads the reading that each hypothesis of the pool gives the moment.
@@ -68,6 +77,7 @@ impl OfferPool {
     /// them, with every past recorded, whatever its standing, since how far a past stands below the best decides
     /// nothing there; otherwise the pool of `heard`.
     pub fn for_offers(heard: &Heard, config: &OfferConfig) -> Option<Arc<OfferPool>> {
+        let _unscored = crate::engine::unscored::forbid(config.offers_by_states(heard));
         OfferPool::shared(heard, config.offers_by_states(heard))
     }
 
@@ -79,13 +89,14 @@ impl OfferPool {
     }
 
     fn gathered(heard: &Heard, keeps_every_past: bool) -> Option<OfferPool> {
+        let by_states = keeps_every_past && heard.merged().at_every_slice;
+        if by_states {
+            return OfferPool::of_states(heard);
+        }
         let mut pool = OfferPool::unread(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
-        match keeps_every_past && heard.merged().at_every_slice {
-            true => pool.add_every_past(heard),
-            false => pool.add_merged(heard, keeps_every_past),
-        }
+        pool.add_merged(heard, keeps_every_past);
         pool.read(heard);
         if heard.merged().at_every_slice {
             pool.leave_out_pasts_sharpened(heard);
@@ -98,16 +109,45 @@ impl OfferPool {
         Some(pool)
     }
 
+    /// Returns the pool from which the listener states offer: the states held after the last slice heard, in their
+    /// order, then every past of the moment they kept, in the order they were stored, less the pasts the notes do not
+    /// bear out.
+    fn of_states(heard: &Heard) -> Option<OfferPool> {
+        let mut pool = OfferPool::states_with_every_past(heard)?;
+        pool.leave_out_pasts_sharpened(heard);
+        Some(pool)
+    }
+
+    /// Returns the states held after the last slice heard, in their order, then every past of the moment they kept,
+    /// in the order they were stored. It computes no score: its best and each past's standing are nothing.
+    fn states_with_every_past(heard: &Heard) -> Option<OfferPool> {
+        let beam = heard.latest_beam()?;
+        beam.first()?;
+        let hypotheses = beam.iter().collect();
+        let mut pool = OfferPool {
+            best: 0.0,
+            hypotheses,
+            readings: Vec::new(),
+            merged: FastHashMap::default(),
+            ends: FastHashMap::default(),
+        };
+        let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
+        pool.hypotheses.extend(detail.iter());
+        pool.add_every_past(heard);
+        pool.read(heard);
+        Some(pool)
+    }
+
     /// Returns the pool from which `config` offers, but keeping the pasts that the notes do not bear out: for
     /// diagnosis.
     pub fn with_every_past(heard: &Heard, config: &OfferConfig) -> Option<OfferPool> {
+        if config.offers_by_states(heard) {
+            return OfferPool::states_with_every_past(heard);
+        }
         let mut pool = OfferPool::unread(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
-        match config.offers_by_states(heard) {
-            true => pool.add_every_past(heard),
-            false => pool.add_merged(heard, false),
-        }
+        pool.add_merged(heard, false);
         pool.read(heard);
         Some(pool)
     }
@@ -118,7 +158,9 @@ impl OfferPool {
     }
 
     /// The score of a hypothesis in the pool: its own, or for a merged hearing, its standing.
+    #[track_caller]
     pub fn score(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> f32 {
+        crate::engine::unscored::touched("offer pool score");
         self.merged.get(&hypothesis).map_or_else(|| heard.score(hypothesis), |&(standing, _)| standing)
     }
 
@@ -127,58 +169,57 @@ impl OfferPool {
         self.merged.get(&hypothesis).map(|&(_, opening)| opening)
     }
 
+    /// In the search that holds a listener state, the last slice up to which the chord a hypothesis of the pool ends
+    /// in goes on as heard, in some history that grows from it, to the report point at most.
+    pub fn chord_end(&self, hypothesis: KeyHypothesisId) -> Option<usize> {
+        self.ends.get(&hypothesis).copied()
+    }
+
     /// Reports whether a hypothesis of the pool is a merged hearing.
     pub fn is_merged(&self, hypothesis: KeyHypothesisId) -> bool {
         self.merged.contains_key(&hypothesis)
     }
 
     /// Returns each hypothesis whose score falls no more than `margin` below the beam's best, best first.
+    #[track_caller]
     pub fn within<'a>(&'a self, heard: &'a Heard, margin: f32) -> impl Iterator<Item = KeyHypothesisId> + 'a {
+        crate::engine::unscored::touched("offer pool margin");
         let is_close =
             move |hypothesis: &KeyHypothesisId| self.best - self.score(heard, *hypothesis) <= margin;
         self.hypotheses.iter().copied().filter(is_close)
     }
 
-    /// Leaves out the pasts whose reading of the moment the notes heard do not bear out (`bear_out_past`): in the
-    /// search that holds a listener state, a past faces the conditions any reading held there faces, not a margin
-    /// of score. A past whose chord, over the same bass, the reading ranked first names is borne out as that
-    /// reading is, and differs from it only in its key. So is a past that is the reading ranked first over another
-    /// bass, the bass heard at the moment: an answer of the bass question of the chord that reading holds, as where
-    /// a chord goes on over a new bass, in the key that reading names it in; the notes bear its chord out as they
-    /// bear out that reading's. Where the lowest note is no member of that chord, the bass heard under it is the
-    /// member last heard lowest since the chord began (`member_bass`; docs/design/listener-state.md, "Where the
-    /// chord changes", "The bass, and a pedal point"; decisions 20, 21). A past whose key its history has not heard
-    /// in play by the report point is a common chord named before a sign that has not come (`key_in_play`; decision
-    /// 6), and is left out as well.
+    /// Leaves out the readings of the moment that the notes heard do not bear out (`bear_out_past`), from the
+    /// histories held for the states and the pasts kept beside them alike: the histories that leave one state
+    /// differ only in their pasts, and which of them is held for it decides nothing (principle 5). Each faces the
+    /// conditions any reading held faces, not a margin of score. Where the notes bear out no reading of the moment,
+    /// they tell none apart, and none is left out by them. A reading whose key its history has not heard in play by
+    /// the report point is a common chord named before a sign that has not come (`key_in_play`; decision 6), and is
+    /// left out as well.
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
-        let first_read = (self.read_hypotheses()).find(|(h, _)| !self.merged.contains_key(h));
-        let first = first_read.and_then(|(_, label)| label);
-        let member_bass = first_read.and_then(|(h, label)| member_bass::of(heard, h, label?));
-        let names_first = |label: &Label| {
-            first.is_some_and(|first| {
-                first.chord() == label.chord()
-                    && (first.bass() == label.bass()
-                        || (Label { inversion: first.inversion, ..*label } == first
-                            && (notes.is_bass_heard(heard, label) || member_bass == Some(label.bass()))))
-            })
+        let now = heard.now();
+        let mut judged: FastHashMap<(Option<u32>, Option<usize>, Label), bool> = FastHashMap::default();
+        let ends = &self.ends;
+        let mut is_borne_out = |h: KeyHypothesisId, label: Label| {
+            let start = heard.segment_at(h, now).map(|segment| segment.heard.start);
+            let end = ends.get(&h).copied();
+            *judged.entry((start, end, label)).or_insert_with(|| notes.bear_out_past(heard, (h, end), &label))
         };
-        let is_borne_out = |label: Label| names_first(&label) || notes.bear_out_past(heard, &label);
-        let mut judged: FastHashMap<Label, bool> = FastHashMap::default();
-        let mut is_kept = |reading: Option<Label>| {
-            reading.is_some_and(|label| *judged.entry(label).or_insert_with(|| is_borne_out(label)))
-        };
+        let borne_out: FastHashSet<KeyHypothesisId> = (self.read_hypotheses())
+            .filter(|&(h, reading)| reading.is_some_and(|label| is_borne_out(h, label)))
+            .map(|(h, _)| h)
+            .collect();
         let is_key_heard = |h: KeyHypothesisId, label: Label| {
             let point = self.merged.get(&h).map(|&(_, point)| point);
             is_on(Alternative::PivotUnborne) || key_in_play::is_heard(heard, (h, point), label.key)
         };
-        let left_out: FastHashSet<KeyHypothesisId> = (self.read_hypotheses())
-            .filter(|&(h, reading)| {
-                self.merged.contains_key(&h)
-                    && !(is_kept(reading) && reading.is_some_and(|label| is_key_heard(h, label)))
-            })
-            .map(|(h, _)| h)
-            .collect();
+        let is_kept = |h: KeyHypothesisId, reading: Option<Label>| {
+            reading.is_some_and(|label| is_key_heard(h, label))
+                && (borne_out.is_empty() || borne_out.contains(&h))
+        };
+        let left_out: FastHashSet<KeyHypothesisId> =
+            (self.read_hypotheses()).filter(|&(h, reading)| !is_kept(h, reading)).map(|(h, _)| h).collect();
         let kept: (Vec<KeyHypothesisId>, Vec<Option<Label>>) =
             self.read_hypotheses().filter(|(h, _)| !left_out.contains(h)).unzip();
         (self.hypotheses, self.readings) = kept;
@@ -188,9 +229,9 @@ impl OfferPool {
     /// Adds every past of the moment that the search holding a listener state kept (`every_past`), in the order
     /// they were stored.
     fn add_every_past(&mut self, heard: &Heard) {
-        let held: Vec<(KeyHypothesisId, f32)> =
-            self.hypotheses.iter().map(|&h| (h, heard.score(h))).collect();
-        self.merged = every_past(heard, &held);
+        let pasts = every_past(heard, &self.hypotheses);
+        self.merged = pasts.into_iter().map(|(past, point)| (past, (0.0, point))).collect();
+        self.ends = chord_ends(heard, &self.hypotheses);
         let mut pasts: Vec<KeyHypothesisId> = self.merged.keys().copied().collect();
         pasts.sort_unstable_by_key(|past| past.0);
         self.hypotheses.extend(pasts);
@@ -280,7 +321,9 @@ struct Standing {
 }
 
 impl PartialEq for Standing {
+    #[track_caller]
     fn eq(&self, other: &Standing) -> bool {
+        crate::engine::unscored::touched("standing compared");
         self.score.total_cmp(&other.score).is_eq()
     }
 }
@@ -294,7 +337,9 @@ impl PartialOrd for Standing {
 }
 
 impl Ord for Standing {
+    #[track_caller]
     fn cmp(&self, other: &Standing) -> std::cmp::Ordering {
+        crate::engine::unscored::touched("standing compared");
         self.score.total_cmp(&other.score)
     }
 }

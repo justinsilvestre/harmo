@@ -4,6 +4,7 @@
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
 use crate::score::slicing::Slice;
 use crate::score::thin_texture::{MOST_SOUNDING_TOGETHER, states_chord};
@@ -43,10 +44,14 @@ type Window = (PcWeights, Vec<Tpc>);
 /// the beat began.
 pub struct MomentNotes {
     windows: [Window; 2],
+    /// The first and last slice of each window: the moment's slice, and its beat up to the report point.
+    spans: [(usize, usize); 2],
     lowest: Vec<u8>,
     /// Where nothing sounds from the beat's onset to the moment, the lowest note and the notes of the last slice
     /// before that sounded: what is heard through the rest.
     before_silence: Option<(u8, Window)>,
+    /// The last slice that sounded before the rest, where `before_silence` is.
+    before_silence_at: Option<usize>,
     /// Whether a chord that another fits as well is left unsettled rather than stated (`states`), as in the search
     /// that holds a listener state.
     leaves_ties_unsettled: bool,
@@ -67,7 +72,9 @@ impl MomentNotes {
             .and_then(|i| slices[i].bass().map(|n| (pitch_class(n.tpc), span_notes(slices, i, i))));
         let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
         let leaves_ties_unsettled = heard.merged().at_every_slice;
-        MomentNotes { windows, lowest, before_silence, leaves_ties_unsettled }
+        let spans = [(now, now), (onset, end - 1)];
+        let before_silence_at = last_sounding;
+        MomentNotes { windows, spans, lowest, before_silence, before_silence_at, leaves_ties_unsettled }
     }
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
@@ -131,17 +138,35 @@ impl MomentNotes {
             .collect()
     }
 
-    /// Reports whether the notes heard bear out a past's reading of the moment, as they bear out a reading the
-    /// listener holds there (docs/design/listener-state.md, "Which chord sounds"): its bass is the bass heard at
-    /// the moment, the lowest note sounding or the bass remembered below the notes sounding (`memory.bass`), and the
-    /// members that identify its chord sound in the moment's slice or beat, which it fits nearly as well as any
-    /// chord. Where the moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded
-    /// before it, with its lowest note as the bass, are what is heard there. A past that named the chord as it stood before its bass, third or seventh sounded, or with a member
-    /// that arrives only after the beat, names a reading that the notes have since sharpened past, and so has left
-    /// play (principle 4).
-    pub fn bear_out_past(&self, heard: &Heard, label: &Label) -> bool {
-        let mut windows = self.windows.iter().chain(self.before_silence.as_ref().map(|(_, window)| window));
-        self.is_bass_heard(heard, label) && windows.any(|window| identifies(label.chord(), window))
+    /// Reports whether the notes heard bear out a history's reading of the moment (`hypothesis`, reading `label`),
+    /// as they bear out a reading the listener holds there (docs/design/listener-state.md, "Which chord sounds"):
+    /// its bass is the bass heard at the moment (`is_bass_heard`), or, where the lowest note is no member of its
+    /// chord, the member of it last heard lowest since the chord began (`member_bass`; decision 21); and the members
+    /// that identify its chord sound in the moment's slice, in its beat up to the report point, or over the span of
+    /// the chord as that history heard it, from where the chord began to where it ended or the report point, since
+    /// "some (or all) of the chord tones may appear in succession" (Burstein and Straus 2014, p. 125). Where the
+    /// moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded before it, with
+    /// its lowest note as the bass, are what is heard there. The bass of an accompaniment figure over the chord, the
+    /// member of it lowest in register among the notes sounding lowest in the moment's beat, is heard as its bass
+    /// throughout the beat (`member_bass::lowest_in_span`; decision 25). A reading that named the
+    /// chord as it stood before its bass, third or seventh sounded names a reading that the notes have since
+    /// sharpened past, and so has left play (principle 4). How well the chord fits the notes beside other chords decides nothing: which chord the notes
+    /// identify is likelier is a tendency (Temperley 2001, p. 153).
+    pub fn bear_out_past(
+        &self,
+        heard: &Heard,
+        (hypothesis, end): (KeyHypothesisId, Option<usize>),
+        label: &Label,
+    ) -> bool {
+        let segment = heard.segment_at(hypothesis, heard.now());
+        let own = segment.map(|segment| chord_span(heard, (hypothesis, end), &segment));
+        let spans =
+            [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
+        let member = || member_bass::of(heard, hypothesis, *label);
+        let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
+        let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
+        (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))
+            && spans.into_iter().flatten().any(is_identified)
     }
 
     /// Reports whether a reading's bass is the bass heard at the moment: the lowest note sounding, or, in a rest,
@@ -230,6 +255,7 @@ impl KeyEvidence {
 
     /// Returns the share of the sounding duration taken by notes of the key's scale.
     fn share(&self, key: Key) -> f64 {
+        crate::engine::unscored::touched("key scale share");
         let total: f64 = self.notes.iter().map(|n| n.1).sum();
         let inside: f64 = self.notes.iter().filter(|n| key.is_scale_tone(n.0)).map(|n| n.1).sum();
         if total > 0.0 { inside / total } else { 0.0 }
@@ -276,22 +302,48 @@ fn set_of(chord: Chord) -> PcSet {
     chord.members().fold(0, |set, tpc| set | 1 << pitch_class(tpc))
 }
 
-/// Reports whether the members that identify a chord sound in the window, and it fits the window's notes within
-/// `FIT_TOLERANCE` of the best chord on a note sounding there. The fifth that may be left out is the perfect fifth
-/// (Kostka, Payne and Almén 2023, pp. 82, 121): an augmented triad without its raised fifth sounds as the major
-/// triad on its root, and a diminished triad without its diminished fifth as the minor triad, so that E–G is no
-/// diminished triad on E.
-fn identifies(chord: Chord, window: &Window) -> bool {
+/// Reports whether the members that identify a chord sound among `classes`: its root, third and any seventh, and
+/// its fifth unless that is the perfect fifth, the one member that may be left out (Kostka, Payne and Almén 2023,
+/// pp. 82, 121). An augmented triad without its raised fifth sounds as the major triad on its root, and a
+/// diminished triad without its diminished fifth as the minor triad, so that E–G is no diminished triad on E.
+fn identifying_members_sound(chord: Chord, classes: PcSet) -> bool {
     let root = pitch_class(chord.root);
-    let fifth = chord.members().nth(2);
-    let is_perfect = |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
-    let is_fifth_heard = |tpc: Tpc| window.0[pitch_class(tpc) as usize] > 0.0;
-    fits_nearly_best(chord, window) && fifth.is_none_or(|tpc| is_perfect(tpc) || is_fifth_heard(tpc))
+    let is_perfect_fifth = |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
+    let sounds = |tpc: Tpc| classes & 1 << pitch_class(tpc) != 0;
+    chord.members().enumerate().all(|(i, member)| sounds(member) || (i == 2 && is_perfect_fifth(member)))
+}
+
+/// The pitch classes sounding from slice `first` to slice `last`.
+fn classes_of(slices: &[Slice], (first, last): (usize, usize)) -> PcSet {
+    slices[first..=last]
+        .iter()
+        .flat_map(|slice| slice.notes.iter())
+        .fold(0, |set, note| set | 1 << pitch_class(note.tpc))
+}
+
+/// Returns the first and last slice of the chord that the history of `hypothesis` holds at the moment
+/// (`segment`), as that history heard it: from where the chord began to the slice before its next chord began.
+/// Where the history still holds that chord at its last slice, the chord goes on as far as `end`, the last slice to
+/// which it goes on in some history that grows from it (`OfferPool::chord_end`): a past merged into a state before
+/// the report point goes on as that state does, not to the report point whatever the state hears after it.
+pub fn chord_span(
+    heard: &Heard,
+    (hypothesis, end): (KeyHypothesisId, Option<usize>),
+    segment: &KeySegment,
+) -> (usize, usize) {
+    let (now, start) = (heard.now(), segment.heard.start);
+    if let Some(end) = end.filter(|_| heard.segment(hypothesis).heard.start == start) {
+        return ((start as usize).min(now), end.clamp(now, heard.last()));
+    }
+    let ends_after = |i: usize| heard.segment_at(hypothesis, i).is_none_or(|s| s.heard.start != start);
+    let next = (now + 1..=heard.last()).find(|&i| ends_after(i));
+    ((start as usize).min(now), next.map_or(heard.last(), |next| next - 1))
 }
 
 /// Reports whether a chord fits the window's notes better than any chord of other pitch classes on a note sounding
 /// there, with its root, third and any seventh sounding.
 fn settles(chord: Chord, window: &Window) -> bool {
+    crate::engine::unscored::touched("chord fit compared");
     if !fits_within(chord, window, 0.0) {
         return false;
     }
@@ -303,12 +355,14 @@ fn settles(chord: Chord, window: &Window) -> bool {
 /// Reports whether the chord's root, third and any seventh sound in the window, and it fits the window's notes
 /// within `FIT_TOLERANCE` of the best chord on a note sounding there, per unit of sounding duration.
 fn fits_nearly_best(chord: Chord, window: &Window) -> bool {
+    crate::engine::unscored::touched("chord fit compared");
     fits_within(chord, window, FIT_TOLERANCE)
 }
 
 /// Reports whether the root, third and any seventh of a chord sound in a window, and it fits the window's notes
 /// within `tolerance` per unit of sounding duration of the best-fitting chord on a note sounding there.
 fn fits_within(chord: Chord, (weights, spelled): &Window, tolerance: f64) -> bool {
+    crate::engine::unscored::touched("chord fit compared");
     let total: f64 = weights.iter().sum();
     let sounds = |tpc: Tpc| weights[pitch_class(tpc) as usize] > 0.0;
     let mut defining = chord.members().enumerate().filter(|&(i, _)| i != 2).map(|(_, m)| m);
@@ -362,18 +416,27 @@ mod tests {
         assert!(settles(chord("Eb", Quality::Major), &window(&["Eb", "G", "Bb"])));
     }
 
+    fn classes(names: &[&str]) -> PcSet {
+        names.iter().fold(0, |set, name| set | 1 << pitch_class(tpc_from_name(name).unwrap()))
+    }
+
     #[test]
     fn a_diminished_triad_without_its_fifth_is_not_identified() {
-        assert!(!identifies(chord("E", Quality::Diminished), &window(&["E", "G"])));
+        assert!(!identifying_members_sound(chord("E", Quality::Diminished), classes(&["E", "G"])));
     }
 
     #[test]
     fn a_minor_triad_without_its_fifth_is_identified() {
-        assert!(identifies(chord("E", Quality::Minor), &window(&["E", "G"])));
+        assert!(identifying_members_sound(chord("E", Quality::Minor), classes(&["E", "G"])));
     }
 
     #[test]
     fn an_augmented_triad_without_its_fifth_is_not_identified() {
-        assert!(!identifies(chord("Eb", Quality::Augmented), &window(&["Eb", "G"])));
+        assert!(!identifying_members_sound(chord("Eb", Quality::Augmented), classes(&["Eb", "G"])));
+    }
+
+    #[test]
+    fn a_seventh_chord_without_its_seventh_is_not_identified() {
+        assert!(!identifying_members_sound(chord("G", Quality::DominantSeventh), classes(&["G", "B", "D"])));
     }
 }

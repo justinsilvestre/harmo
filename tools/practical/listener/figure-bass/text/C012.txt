@@ -1,0 +1,27 @@
+C012: quartets-beethoven-ludwig-van-op059-no2-4, measure 82, time 325 (quarter notes from the start)
+judging point: time 333 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: b: bII6
+chord to judge: I in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 325
+--- expert (main)
+m81       320.00   b: bII [CM]
+m82       324.00   b: bII6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m80 317: D4 F#4
+  m80 318: D5 F#5
+  m80 319: D4 F#4 B4 D5
+  m81 320: C4 E4
+  m81 321: E4 G4
+  m81 322: C5 E5
+  m81 323: E4 G4 C5
+  m82 324: E3 G3
+  m82 325: G3 C4   <== the moment
+  m82 326: C4 E4 E5 G5
+  m82 327: E4 G4 C5 E5
+  m83 328: D4 F#4
+  m83 329: B3 D4
+  m83 330: B4 D5
+  m83 331: B3 D4 D5 F#5
+  m84 332: C#4 E4
+  m84 333: F#3 C#4   (last onset heard by the judging point)

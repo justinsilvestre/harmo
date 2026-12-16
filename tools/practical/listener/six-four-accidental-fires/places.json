@@ -1,0 +1,360 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 295.25,
+  "measure": "148",
+  "judging_point": 303.25,
+  "experts": [
+   "A: I6",
+   "A: I6"
+  ],
+  "chord": "iii43 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 143.75,
+  "measure": "48",
+  "judging_point": 151.75,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "iii7 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 143.75,
+  "measure": "48",
+  "judging_point": 151.75,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "V7/VII in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 575.5,
+  "measure": "144",
+  "judging_point": 583.5,
+  "experts": [
+   "C: ii6"
+  ],
+  "chord": "I64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 447.5,
+  "measure": "90",
+  "judging_point": 455.5,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "i6 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 474.5,
+  "measure": "119",
+  "judging_point": 482.5,
+  "experts": [
+   "C: ii6"
+  ],
+  "chord": "IV7 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 446.0,
+  "measure": "90",
+  "judging_point": 454.0,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "V/III in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 446.0,
+  "measure": "90",
+  "judging_point": 454.0,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "V in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 93.5,
+  "measure": "32",
+  "judging_point": 101.5,
+  "experts": [
+   "Ab: ii65"
+  ],
+  "chord": "I6 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 631.5,
+  "measure": "307",
+  "judging_point": 639.5,
+  "experts": [
+   "C: IV",
+   "C: IV"
+  ],
+  "chord": "I64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 83.25,
+  "measure": "21",
+  "judging_point": 91.25,
+  "experts": [
+   "Eb: V",
+   "Eb: V"
+  ],
+  "chord": "I64 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 447.0,
+  "measure": "90",
+  "judging_point": 455.0,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "I in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 439.5,
+  "measure": "110",
+  "judging_point": 447.5,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "viio64/V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 526.5,
+  "measure": "132",
+  "judging_point": 534.5,
+  "experts": [
+   "C: ii6"
+  ],
+  "chord": "IV in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 438.5,
+  "measure": "110",
+  "judging_point": 446.5,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "V64/III in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 95.5,
+  "measure": "24",
+  "judging_point": 103.5,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "I64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 154.5,
+  "measure": "39",
+  "judging_point": 162.5,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "IV7 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 417.0,
+  "measure": "105",
+  "judging_point": 425.0,
+  "experts": [
+   "E: bVI"
+  ],
+  "chord": "I64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 153.0,
+  "measure": "51",
+  "judging_point": 161.0,
+  "experts": [
+   "Eb: ii"
+  ],
+  "chord": "viio6/V in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 527.5,
+  "measure": "132",
+  "judging_point": 535.5,
+  "experts": [
+   "C: viiø43"
+  ],
+  "chord": "V2/V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 411.5,
+  "measure": "103",
+  "judging_point": 419.5,
+  "experts": [
+   "E: bVI"
+  ],
+  "chord": "I64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 750.0,
+  "measure": "188",
+  "judging_point": 758.0,
+  "experts": [
+   "c: i64"
+  ],
+  "chord": "v in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 856.5,
+  "measure": "295",
+  "judging_point": 864.5,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "I in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 438.5,
+  "measure": "110",
+  "judging_point": 446.5,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "IV64 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 391.0,
+  "measure": "196",
+  "judging_point": 399.0,
+  "experts": [
+   "A: I",
+   "A: I"
+  ],
+  "chord": "iii43 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 438.5,
+  "measure": "110",
+  "judging_point": 446.5,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "V64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 571.5,
+  "measure": "143",
+  "judging_point": 579.5,
+  "experts": [
+   "C: ii6"
+  ],
+  "chord": "bVII64 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 155.5,
+  "measure": "39",
+  "judging_point": 163.5,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "I64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 703.25,
+  "measure": "192",
+  "judging_point": 711.25,
+  "experts": [
+   "Bb: IV64",
+   "Bb: IV64"
+  ],
+  "chord": "iii6 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 446.0,
+  "measure": "90",
+  "judging_point": 454.0,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "I in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 143.75,
+  "measure": "48",
+  "judging_point": 151.75,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "V43/VII in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 93.5,
+  "measure": "32",
+  "judging_point": 101.5,
+  "experts": [
+   "Ab: ii65"
+  ],
+  "chord": "I64 in Db (D-flat major), as a Roman numeral"
+ }
+]

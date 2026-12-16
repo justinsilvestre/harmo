@@ -245,7 +245,8 @@ pub struct Analysis {
     pub layers: Layers,
     /// The settled reading: the hypotheses left at the end, best first, each with its score once its last segment
     /// is closed. They are ranked after the whole piece has been heard, so only reports that may use
-    /// hindsight read them; what is heard at a moment is read through `Heard`.
+    /// hindsight read them; what is heard at a moment is read through `Heard`. In the search that holds a listener
+    /// state, which computes no score, they are the states held at the end in their order, each scoring nothing.
     pub settled: Vec<(KeyHypothesisId, f32)>,
     /// The hypotheses dropped at each slice, best first. Empty unless `Config::record_pruning` is set.
     pub pruned: Vec<Vec<Pruned>>,
@@ -282,6 +283,7 @@ impl Analysis {
 }
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
+    let _unscored = crate::engine::unscored::forbid(config.listener_state);
     let unscored;
     let rules = match config.listener_state {
         true => {
@@ -483,7 +485,10 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             layers.key.len()
         );
     }
-    let ranking = rank_final(slices, &layers, &beam, rules);
+    let ranking = match config.listener_state {
+        true => beam.iter().map(|&hypothesis| (hypothesis, 0.0)).collect(),
+        false => rank_final(slices, &layers, &beam, rules),
+    };
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
@@ -501,6 +506,7 @@ fn rank_final(
     let finish = |hypothesis: KeyHypothesisId| {
         let (segment, key_hypothesis) = (layers.segment(hypothesis), layers.key.get(hypothesis));
         let chord_history = ChordHistory::new(layers, slices, key_hypothesis.reads);
+        crate::engine::unscored::touched("settled ranking");
         let chord = layers.chord.get(key_hypothesis.reads).score
             + chord_close(chord_history, &segment.heard, end, rules);
         let history = KeyHistory::new(layers, slices, hypothesis);

@@ -1,0 +1,385 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 6.0,
+  "measure": "4",
+  "judging_point": 14.0,
+  "experts": [
+   "C: I6",
+   "C: I6"
+  ],
+  "chord": "vi43 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 8.125,
+  "measure": "5",
+  "judging_point": 16.125,
+  "experts": [
+   "C: ii",
+   "C: ii"
+  ],
+  "chord": "iv7 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "time": 7.0,
+  "measure": "2",
+  "judging_point": 15.0,
+  "experts": [
+   "E: IV",
+   "E: IV"
+  ],
+  "chord": "VI7 in c# (C-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 552.25,
+  "measure": "277",
+  "judging_point": 560.25,
+  "experts": [
+   "C: I64",
+   "C: I64"
+  ],
+  "chord": "vi6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 8.125,
+  "measure": "5",
+  "judging_point": 16.125,
+  "experts": [
+   "C: ii",
+   "C: ii"
+  ],
+  "chord": "IV64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 3.0,
+  "measure": "2",
+  "judging_point": 11.0,
+  "experts": [
+   "C: I6",
+   "C: I6"
+  ],
+  "chord": "vi6 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 81.75,
+  "measure": "41",
+  "judging_point": 89.75,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "V6 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 65.75,
+  "measure": "33",
+  "judging_point": 73.75,
+  "experts": [
+   "C: I64",
+   "C: I64"
+  ],
+  "chord": "viio64/vi in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "time": 8.5,
+  "measure": "2",
+  "judging_point": 16.5,
+  "experts": [
+   "E: I",
+   "E: I"
+  ],
+  "chord": "v65 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 352.75,
+  "measure": "177",
+  "judging_point": 360.75,
+  "experts": [
+   "C: I64",
+   "C: I64"
+  ],
+  "chord": "V/V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 6.0,
+  "measure": "4",
+  "judging_point": 14.0,
+  "experts": [
+   "C: I6",
+   "C: I6"
+  ],
+  "chord": "iii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 171.0,
+  "measure": "86",
+  "judging_point": 179.0,
+  "experts": [
+   "C: V7",
+   "C: V7"
+  ],
+  "chord": "i64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 7.0,
+  "measure": "4",
+  "judging_point": 15.0,
+  "experts": [
+   "C: I6",
+   "C: I6"
+  ],
+  "chord": "ii2 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 584.75,
+  "measure": "291",
+  "judging_point": 592.75,
+  "experts": [
+   "C: IV",
+   "C: IV"
+  ],
+  "chord": "iii6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 285.0,
+  "measure": "143",
+  "judging_point": 293.0,
+  "experts": [
+   "C: V7",
+   "C: V7"
+  ],
+  "chord": "ii in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 10.125,
+  "measure": "6",
+  "judging_point": 18.125,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "ii2 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "time": 16.5,
+  "measure": "4",
+  "judging_point": 24.5,
+  "experts": [
+   "B: ii6",
+   "B: ii6"
+  ],
+  "chord": "iii65 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 400.5,
+  "measure": "201",
+  "judging_point": 408.5,
+  "experts": [
+   "c: V",
+   "c: V"
+  ],
+  "chord": "V64 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 385.125,
+  "measure": "193",
+  "judging_point": 393.125,
+  "experts": [
+   "c: i",
+   "c: i"
+  ],
+  "chord": "I64 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 649.75,
+  "measure": "313",
+  "judging_point": 657.75,
+  "experts": [
+   "C: V/V",
+   "C: V/V"
+  ],
+  "chord": "viiø65/V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 364.5,
+  "measure": "183",
+  "judging_point": 372.5,
+  "experts": [
+   "C: I64",
+   "C: I64"
+  ],
+  "chord": "III64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "time": 9.75,
+  "measure": "2",
+  "judging_point": 17.75,
+  "experts": [
+   "E: ii",
+   "E: ii"
+  ],
+  "chord": "IV64 in F# (F-sharp major), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 90.0,
+  "measure": "46",
+  "judging_point": 98.0,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "I43 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 464.0,
+  "measure": "233",
+  "judging_point": 472.0,
+  "experts": [
+   "C: I",
+   "C: I6"
+  ],
+  "chord": "I in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "time": 7.0,
+  "measure": "2",
+  "judging_point": 15.0,
+  "experts": [
+   "E: IV",
+   "E: IV"
+  ],
+  "chord": "III7 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 385.5,
+  "measure": "193",
+  "judging_point": 393.5,
+  "experts": [
+   "c: i",
+   "c: i"
+  ],
+  "chord": "V2/V in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "time": 0.0,
+  "measure": "1",
+  "judging_point": 8.0,
+  "experts": [
+   "E: I"
+  ],
+  "chord": "VII64 in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "early-choral-bach-johann-sebastian-chorales-043",
+  "time": 9.0,
+  "measure": "2",
+  "judging_point": 17.0,
+  "experts": [
+   "E: ii",
+   "E: ii"
+  ],
+  "chord": "ii65 in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 516.0,
+  "measure": "259",
+  "judging_point": 524.0,
+  "experts": [
+   "C: IV",
+   "C: IV"
+  ],
+  "chord": "viio6/V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 458.0,
+  "measure": "230",
+  "judging_point": 466.0,
+  "experts": [
+   "C: V2",
+   "C: V2"
+  ],
+  "chord": "IV in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 599.0,
+  "measure": "296",
+  "judging_point": 607.0,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "VI64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 616.5,
+  "measure": "302",
+  "judging_point": 624.5,
+  "experts": [
+   "C: V7",
+   "C: V7"
+  ],
+  "chord": "vi in F (F major), as a Roman numeral"
+ }
+]

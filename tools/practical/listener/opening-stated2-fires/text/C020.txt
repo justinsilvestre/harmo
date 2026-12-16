@@ -1,0 +1,28 @@
+C020: quartets-beethoven-ludwig-van-op131-2, measure 1, time 6 (quarter notes from the start)
+judging point: time 14 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: IV
+chord to judge: It6 in b (B minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-2 around 6
+--- expert (main)
+m0          0.00   D: I [DM]
+m1          4.50   D: IV [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: D2 D3 D4
+  m0 1.5: D3 D4 D5
+  m0 3: D3 F#3 D4 D5
+  m0 4: C#5 [D3 F#3 D4]
+  m1 4.5: D3 G3 D4 C#5
+  m1 5.5: A#4 [D3 G3 D4]
+  m1 6: D3 G3 D4 B4   <== the moment
+  m1 7: C#5 [D3 G3 D4]
+  m2 7.5: D3 G3 D4 D5
+  m2 8.5: C#5 [D3 G3 D4]
+  m2 9: D3 G3 D4 E5
+  m2 9.5: D5 [D3 G3 D4]
+  m2 10: B4 [D3 G3 D4]
+  m3 10.5: D3 G3 D4 B4
+  m3 11.5: A4 [D3 G3 D4]
+  m3 12: D3 F#3 D4 D5
+  m3 13: E5 [D3 F#3 D4]
+  m4 13.5: D3 F#3 D4 F#5   (last onset heard by the judging point)

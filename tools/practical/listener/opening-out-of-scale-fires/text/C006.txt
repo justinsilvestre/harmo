@@ -1,0 +1,39 @@
+C006: openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-1-oh-what-comes-over-the-sea, measure 3, time 9 (quarter notes from the start)
+judging point: time 17 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V6
+chord to judge: iii in C (C major), as a Roman numeral
+
+=== openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-1-oh-what-comes-over-the-sea around 9
+--- expert (main)
+m2          4.50   e: i [Em]
+m2          6.00   e: viio6 [D#d]
+m2          7.50   e: VI6 [CM]
+m3          9.00   e: V6 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 1.5: G4 [E1 E2]
+  m1 2.25: B4 [E1 E2]
+  m1 3: G4 E5 [E1 E2]
+  m1 3.75: B4 [E1 E2 E5]
+  m2 4.5: G4 E5
+  m2 5.25: B4 [E5]
+  m2 5.5: D#5 [B4]
+  m2 6: F#4 D#5
+  m2 6.75: A4 D#5
+  m2 7: A4 [A4]
+  m2 7.5: E4 C5
+  m2 8.25: G4 [C5]
+  m3 9: E1 E2 D#4 C5   <== the moment
+  m3 9.75: F#4 [E1 E2 C5]
+  m3 10: B4 [E1 E2 F#4]
+  m3 10.5: D4 B4 [E1 E2]
+  m3 11.25: F4 [E1 E2]
+  m3 12: C#4 A4 [E1 E2]
+  m3 12.75: E4 [E1 E2 A4]
+  m3 13: A4 [E4]
+  m4 13.5: C4 A4
+  m4 14.25: E4 [A4]
+  m4 14.5: G4 [E4]
+  m4 15: B3 G4
+  m4 15.75: D#4 [G4]
+  m4 16: D#4 [D#4]
+  m4 16.5: A3 F#4   (last onset heard by the judging point)

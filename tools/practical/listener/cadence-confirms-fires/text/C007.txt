@@ -1,0 +1,79 @@
+C007: piano-sonatas-mozart-wolfgang-amadeus-k282-1, measure 4, time 14.5 (quarter notes from the start)
+judging point: time 22.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I | Eb: I
+chord to judge: I in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k282-1 around 14.5
+--- expert (main)
+m2          7.00   Eb: ii6 [Fm]
+m3          8.00   Eb: V2 [BbMm7]
+m3          9.00   Eb: I6 [EbM]
+m3         10.00   Eb: ii7 [Fmm7]
+m3         11.00   Eb: V7 [BbMm7]
+m4         12.00   Eb: I [EbM]
+--- expert (DT)
+m2          7.00   Eb: ii6 [Fm]
+m3          8.00   Eb: V2 [BbMm7]
+m3          9.00   Eb: I6 [EbM]
+m3         10.00   Eb: V64 [BbM]
+m3         11.00   Eb: V [BbM]
+m4         12.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m2 6.5: C5 [Bb3 E4]
+  m2 7: Ab3 F4 [C5]
+  m2 7.5: F5 [Ab3 F4]
+  m2 7.75: D5 [Ab3 F4]
+  m3 8: D4 C5 [Ab3]
+  m3 8.25: Bb4 [Ab3 D4]
+  m3 8.5: Bb4 [Ab3 D4]
+  m3 9: G3 Eb4 [Bb4]
+  m3 9.5: Eb5 [G3 Eb4]
+  m3 9.75: Bb4 [G3 Eb4]
+  m3 10: F3 Bb4 [Eb4]
+  m3 11: Bb3 D4 [Bb4]
+  m3 11.5: Ab4 [Bb3 D4]
+  m4 12: Eb3 G4
+  m4 12.25: G3 [G4]
+  m4 12.5: Bb3
+  m4 12.75: Eb4
+  m4 13: Eb3 Bb4
+  m4 13.25: G3 [Bb4]
+  m4 13.5: Bb3
+  m4 13.75: Eb4
+  m4 14: Eb3
+  m4 14.25: G3
+  m4 14.5: Bb3 G5   <== the moment
+  m4 14.75: Eb4 [G5]
+  m4 15: Eb3 F5
+  m4 15.25: G3 [F5]
+  m4 15.5: Bb3 Eb5
+  m4 15.75: Eb4 [Eb5]
+  m5 16: F3 Eb5
+  m5 16.25: Ab3 [Eb5]
+  m5 16.5: D4 [Eb5]
+  m5 16.75: F4 D5
+  m5 16.875: Eb5 [F4]
+  m5 17: F3 D5
+  m5 17.25: Ab3 [D5]
+  m5 17.5: D4 [D5]
+  m5 17.75: F4 [D5]
+  m5 18: F3
+  m5 18.25: Ab3
+  m5 18.5: D4 Ab5
+  m5 18.75: F4 [Ab5]
+  m5 19: F3 G5
+  m5 19.25: Ab3 [G5]
+  m5 19.5: D4 F5
+  m5 19.75: F4 [F5]
+  m6 20: G3 F5
+  m6 20.25: Bb3 [F5]
+  m6 20.5: Eb4 [F5]
+  m6 20.75: G4 Eb5
+  m6 20.875: F5 [G4]
+  m6 21: G3 Eb5
+  m6 21.25: Bb3 [Eb5]
+  m6 21.5: Eb4 [Eb5]
+  m6 21.75: G4 [Eb5]
+  m6 22: Gb3
+  m6 22.25: Bb3
+  m6 22.5: Eb4 Eb5   (last onset heard by the judging point)

@@ -1,0 +1,50 @@
+P032: piano-sonatas-beethoven-ludwig-van-op007-1, time 531.0020833333335 (quarter notes from the start)
+moment to judge: time 531.0020833333335; the music is heard to time 539.0020833333335
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 531.002
+--- expert (main)
+m175      522.00   a: i [Am]
+m176      525.00   a: V43 [EMm7]
+m177      528.00   d: i64 [Dm]
+m179      534.00   d: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m174 519.502: E3 [B2 E4 E5]
+  m174 520.002: E3 D4 D5 [B2]
+  m174 520.502: G#2 C4 C5
+  m174 521.002: E3 [G#2 C4 C5]
+  m174 521.502: E3 B3 B4 [G#2]
+  m175 522.002: A2 C4 C5
+  m175 522.502: E3 [A2 C4 C5]
+  m175 523.002: E3 [A2 C4 C5]
+  m175 523.502: A2 C3 [C4 C5]
+  m175 524.002: E3 [A2 C4 C5]
+  m175 524.502: E3 E4 E5 [A2]
+  m176 525.002: B2 E4 E5
+  m176 525.502: E3 [B2 E4 E5]
+  m176 526.002: E3 D4 D5 [B2]
+  m176 526.502: G#2 C4 C5
+  m176 527.002: E3 [G#2 C4 C5]
+  m176 527.502: E3 B3 B4 [G#2]
+  m177 528.002: A2 F4 A4 D5 F5
+  m177 528.502: A3 [F4 A4 D5 F5]
+  m177 529.002: A3 [F4 A4 D5 F5]
+  m177 529.502: A3 [F4 A4 D5 F5]
+  m177 530.002: A3 [F4 A4 D5 F5]
+  m177 530.502: A3 [F4 A4 D5 F5]
+  m178 531.002: A3 D5 [F4 A4]
+  m178 531.502: A3 [F4 A4 D5]
+  m178 532.002: A3
+  m178 532.502: A3
+  m178 533.002: A3
+  m178 533.502: A3
+  m179 534.002: A2 G4 A4 C#5 E5 G5
+  m179 534.502: A3 [G4 A4 C#5 E5 G5]
+  m179 535.002: A3 [G4 A4 C#5 E5 G5]
+  m179 535.502: A3 [G4 A4 C#5 E5 G5]
+  m179 536.002: A3 [G4 A4 C#5 E5 G5]
+  m179 536.502: A3 [G4 A4 C#5 E5 G5]
+  m180 537.002: A3 C#5 [G4 A4]
+  m180 537.502: A3 [G4 A4 C#5]
+  m180 538.002: A3
+  m180 538.502: A3
+  m180 539.002: A3
