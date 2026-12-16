@@ -4,8 +4,9 @@
 //! gives it where the notes heard bear it out (`OfferPool::heard`), is offered, each open question answered both
 //! ways (decision 1; `answers`). The search holds a reading only while the notes have not contradicted it, so
 //! an unsettled reading is offered as what it is: its options while the notes heard by the report point have not
-//! told them apart, and only what is left once they have. No count, margin or score gap decides what is offered;
-//! score only orders the list ("What the model leaves to score").
+//! told them apart, and only what is left once they have. No count, margin or score decides what is offered or its
+//! order: the list follows the fixed order of the pool, states first in the order they were proposed, then pasts in
+//! the order they were stored ("What the model leaves to score").
 
 pub mod answers;
 pub mod unsettled;
@@ -22,11 +23,10 @@ use answers::open_answers;
 /// A reading offered, with its holder and the step of the offering that added it.
 pub type Sourced = (KeyHypothesisId, Label, &'static str);
 
-/// Returns the readings that the states and pasts of `pool` give the moment heard, best first, each followed by
-/// the other answers to the open questions it holds. The questions are those of a state that holds the reading,
-/// where one does, whatever the score of a past that gives it too: score only orders the list. An answer that a
-/// state carries or a past gives is offered there instead, at its own score and with its own holder
-/// (`search::listener::answers`).
+/// Returns the readings that the states and pasts of `pool` give the moment heard, in the pool's order, each
+/// followed by the other answers to the open questions it holds. The questions are those of a state that holds the
+/// reading, where one does. An answer that a state carries or a past gives is offered there instead, with its own
+/// holder (`search::listener::answers`).
 pub fn offered_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
     let mut offered: Vec<Sourced> = Vec::new();
     let held = held_readings(heard, pool, config);
@@ -49,7 +49,7 @@ pub fn offered_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) 
     offered
 }
 
-/// Returns the readings of the moment that the hypotheses of the pool hold, in order of score, once for each
+/// Returns the readings of the moment that the hypotheses of the pool hold, in the pool's order, once for each
 /// hypothesis that holds it, leaving out a seventh chord not yet in play (`lacks_identifying_member`).
 fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
     let mut held: Vec<Sourced> = Vec::new();

@@ -1,7 +1,7 @@
 //! The search that holds a listener state (`Config::listener_state`, docs/design/listener-state.md): after every
-//! slice, the hypotheses that leave the same listener state are one. The best-scoring is held and the others are
-//! kept as its pasts, each with how far below it it scored, so score picks which past a state follows but never
-//! whether it is held. Hypotheses that differ only in their answers to the state's open questions leave one
+//! slice, the hypotheses that leave the same listener state are one. The first proposed is held and the others are
+//! kept as its pasts. The search computes no score (`RuleSet::unscored`): what is held, merged and offered, and the
+//! order of each, follow from the conditions and the order in which the hypotheses were proposed. Hypotheses that differ only in their answers to the state's open questions leave one
 //! state, and each answer is carried beside the one held (`answers`). Before any key is held, the keys a history
 //! may hold are those whose scale holds the notes heard, until a sign settles one.
 
@@ -41,9 +41,9 @@ use state::Memories;
 pub const RULE_OVERRIDES: &[(&str, f32)] =
     &[("key.absent_tonic", 0.0), ("key.context_profile.natural_minor", 0.0), ("function.minor_scale", 1.0)];
 
-/// Holds one of the hypotheses not ruled out for each listener state they leave, best-scoring first, each with
-/// the pasts merged into it and the keys in play in its state, and carries beside it the best-scoring hypothesis
-/// of each other answer to the state's open questions (`answers`), given the keys that signs have settled the
+/// Holds one of the hypotheses not ruled out for each listener state they leave, in the order the states were first
+/// proposed, each with the pasts merged into it and the keys in play in its state, and carries beside it the first
+/// proposed hypothesis of each other answer to the state's open questions (`answers`), given the keys that signs have settled the
 /// opening reading on so far and the answers carried at the slice before. Writes what it did to `record`, where
 /// given.
 pub fn hold(

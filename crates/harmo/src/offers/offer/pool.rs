@@ -185,12 +185,15 @@ impl OfferPool {
         self.merged.retain(|h, _| !left_out.contains(h));
     }
 
-    /// Adds every past of the moment that the search holding a listener state kept (`every_past`).
+    /// Adds every past of the moment that the search holding a listener state kept (`every_past`), in the order
+    /// they were stored.
     fn add_every_past(&mut self, heard: &Heard) {
         let held: Vec<(KeyHypothesisId, f32)> =
             self.hypotheses.iter().map(|&h| (h, heard.score(h))).collect();
         self.merged = every_past(heard, &held);
-        self.hypotheses.extend(self.merged.keys().copied());
+        let mut pasts: Vec<KeyHypothesisId> = self.merged.keys().copied().collect();
+        pasts.sort_unstable_by_key(|past| past.0);
+        self.hypotheses.extend(pasts);
     }
 
     /// Adds the hearings of the moment that were merged into a hypothesis on the path of one in the pool after the

@@ -1,5 +1,6 @@
-//! One hypothesis per listener state: the best-scoring of those that leave a state is held, and the others are
-//! kept as its pasts (principle 5 of docs/design/listener-state.md). With `Config::listener_key_set`, hypotheses
+//! One hypothesis per listener state: the first proposed of those that leave a state is held, and the others are
+//! kept as its pasts (principle 5 of docs/design/listener-state.md). No score decides which: the search that holds a
+//! listener state computes none ("What the model leaves to score"). With `Config::listener_key_set`, hypotheses
 //! whose states differ only in their local tonic are one, and the state held holds the local tonics of all as one
 //! set (decision 18).
 
@@ -43,10 +44,10 @@ pub struct Held {
     pub pasts: Vec<Merged>,
 }
 
-/// Groups the hypotheses by state and returns one for each, best-scoring first; of equal scores, the first
-/// proposed is held. A hypothesis merged away brings its own past and the histories merged into it where its
-/// segment opened, each at its standing below the one held: how far it scored below that one, plus how far below
-/// it each history merged into it led in.
+/// Groups the hypotheses by state and returns one for each, in the order the states were first proposed; the first
+/// proposed of each is held. A hypothesis merged away brings its own past and the histories merged into it where
+/// its segment opened. Each keeps the standing the search records for a past, how far it scored below the one
+/// held, which is nothing where no score is computed.
 pub fn by_state(pending: &Pending, stated: Vec<Stated>) -> Vec<Held> {
     let mut held: Vec<Held> = Vec::new();
     let mut others: Vec<Vec<(f32, PendingKeyHypothesis)>> = Vec::new();
@@ -59,24 +60,18 @@ pub fn by_state(pending: &Pending, stated: Vec<Stated>) -> Vec<Held> {
             others.push(Vec::new());
             continue;
         };
-        let best = &mut held[at];
-        best.state.play.locals = best.state.play.locals.union(state.play.locals);
-        if score > best.score {
-            others[at].push((best.score, best.hypothesis));
-            (best.hypothesis, best.score) = (hypothesis, score);
-        } else {
-            others[at].push((score, hypothesis));
-        }
+        let first = &mut held[at];
+        first.state.play.locals = first.state.play.locals.union(state.play.locals);
+        others[at].push((score, hypothesis));
     }
     for (h, lost) in held.iter_mut().zip(others) {
         h.pasts = pasts_of(pending, h.score, &lost);
     }
-    held.sort_by(|a, b| b.score.total_cmp(&a.score));
     held
 }
 
 /// Returns the pasts that the hypotheses merged into one scoring `score` bring to it, each history once at its
-/// best standing, best first.
+/// best standing, best first, and of equal standing in the order they were stored.
 fn pasts_of(pending: &Pending, score: f32, lost: &[(f32, PendingKeyHypothesis)]) -> Vec<Merged> {
     let mut best: FastHashMap<KeyHypothesisId, f32> = FastHashMap::default();
     let mut add = |hypothesis: KeyHypothesisId, deficit: f32| {
