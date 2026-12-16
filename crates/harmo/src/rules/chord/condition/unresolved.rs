@@ -71,31 +71,6 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
     Ok(kept)
 }
 
-/// Returns the pitch classes of the notes outside the context's chord, held as free anticipations of the next
-/// chord, whose line moves on by the context's slice while the chord goes on: each is shown to anticipate
-/// nothing (`carried` rules the chord out by it). A note "approached and left by leap" in a broken chord is an
-/// arpeggiation, "a movement from one tone to another, with both tones belonging to the same chord" (Kostka,
-/// Payne and Almén 2023, p. 189), and "must be a chord tone" once no kind is left to it (Condit-Schultz et al.
-/// 2018, p. 68): it belongs to the chord the notes go on to state, which may enter here.
-pub fn anticipations_unanswered(context: &ChordSliceContext, before: &ChordListening) -> u16 {
-    let until = context.slice.start + LOOK_AHEAD;
-    let mut found = 0u16;
-    for unresolved in before.unresolved() {
-        let note = context.slices[unresolved.onset].notes[unresolved.note];
-        let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
-        let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
-        let awaits = unresolved.awaits_next_chord
-            || matches!(
-                verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
-                Verdict::AwaitsNextChord
-            );
-        if awaits && moved_on {
-            found |= 1 << note.midi.rem_euclid(12);
-        }
-    }
-    found
-}
-
 /// Judges the notes outside the context's chord that its slice brings: every note sounding where the segment
 /// opens, and the notes struck later. Returns those whose kind is not yet shown.
 pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {

@@ -4,7 +4,6 @@
 //! as branches of its past (see `merged`), each with how much less well it led in. In the search that holds a
 //! listener state, which computes no score, it opens after the first proposed (`Exits::first_of`).
 
-use crate::engine::chord::listening::ChordListening;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::Merged;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId, Reading};
@@ -313,9 +312,9 @@ impl Exits {
     /// same state are merged only where this test reads the same of them, since it is made after the merge, on
     /// the history held for the state.
     pub(crate) fn entries_read(&self, moment: &Moment) -> &[EntryRead] {
-        let mut found: FastHashMap<Option<(Chord, ChordListening)>, EntryRead> = FastHashMap::default();
+        let mut found: FastHashMap<Option<Chord>, EntryRead> = FastHashMap::default();
         let mut read = |exit: &KeyExit| {
-            let chord = exit.segment.map(|segment| (segment.heard.chord, segment.heard.listening));
+            let chord = exit.segment.map(|segment| segment.heard.chord);
             *found.entry(chord).or_insert_with(|| entry_read(moment, exit.hypothesis))
         };
         self.entries.get_or_init(|| self.keys.iter().map(&mut read).collect())
