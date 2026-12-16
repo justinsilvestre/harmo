@@ -9,7 +9,8 @@
 
 use std::sync::Arc;
 
-use crate::equivalence::detail::JudgedReading;
+use crate::equivalence::detail::{Answer, JudgedReading};
+use harmo::engine::fast_hash::FastHashMap;
 use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
@@ -46,11 +47,15 @@ impl Path {
 }
 
 /// A reading offered at a moment: its label, and the readings of the piece it is judged within, the best verdict
-/// counting: the reading of the hypothesis it is offered from.
+/// counting: the reading of each hypothesis held that gives it the moment.
 #[derive(Clone, Debug)]
 pub struct Offer {
     pub label: Label,
     pub paths: Vec<Arc<Path>>,
+    /// Where set, the frames of the moment: the label stands in each path in place of the path's own over the run
+    /// the moment's first frame lies in, or over the moment's frames where the path gives none there (`with_label`).
+    /// The paths of a moment are so shared by the labels offered there.
+    pub moment: Option<(usize, usize)>,
 }
 
 impl Offer {
@@ -69,7 +74,7 @@ impl Offer {
                         Arc::new(Path { runs: vec![(frame, end.unwrap_or(offered.len()), label)] })
                     }
                 };
-                at.push(Offer { label, paths: vec![path] });
+                at.push(Offer { label, paths: vec![path], moment: None });
             }
             paths.push(at);
         }
@@ -81,7 +86,9 @@ impl Offer {
         let path = Arc::new(Path::of_sequence(labels));
         labels
             .iter()
-            .map(|label| label.iter().map(|&label| Offer { label, paths: vec![path.clone()] }).collect())
+            .map(|label| {
+                label.iter().map(|&label| Offer { label, paths: vec![path.clone()], moment: None }).collect()
+            })
             .collect()
     }
 }
@@ -94,7 +101,9 @@ pub struct HeldPaths<'a> {
     first_frames: &'a [usize],
     /// How many frames before the moment the rules that look at a label's neighbours look.
     reach: usize,
-    found: Vec<(KeyHypothesisId, Path)>,
+    /// The path of each hypothesis met so far, equal paths shared.
+    found: FastHashMap<KeyHypothesisId, Arc<Path>>,
+    distinct: Vec<Arc<Path>>,
 }
 
 impl<'a> HeldPaths<'a> {
@@ -103,41 +112,55 @@ impl<'a> HeldPaths<'a> {
         analysis: &'a Analysis,
         (first_frames, reach): (&'a [usize], usize),
     ) -> Self {
-        HeldPaths { heard, analysis, first_frames, reach, found: Vec::new() }
+        HeldPaths {
+            heard,
+            analysis,
+            first_frames,
+            reach,
+            found: FastHashMap::default(),
+            distinct: Vec::new(),
+        }
     }
 
-    /// Returns the paths of `holders`, each with `label` in place of its own over the chord the moment lies in, each
-    /// distinct path once. Where no holder gives the moment a chord, the label stands alone over the moment.
-    pub fn giving(
-        &mut self,
-        holders: impl IntoIterator<Item = KeyHypothesisId>,
-        label: Label,
-    ) -> Vec<Arc<Path>> {
+    /// Returns `label` offered at the moment, judged within the path of each of `holders`, with `label` in place of
+    /// its own over the chord the moment lies in, each distinct path once. Where no holder gives the moment a chord,
+    /// the label stands alone over the moment.
+    pub fn offer(&mut self, holders: impl IntoIterator<Item = KeyHypothesisId>, label: Label) -> Offer {
         let now = self.heard.now();
         let moment = (self.first_frames[now], self.first_frames[now + 1]);
         let mut paths: Vec<Arc<Path>> = Vec::new();
         for hypothesis in holders {
-            let path = with_label(self.path_of(hypothesis), label, moment);
-            if !paths.iter().any(|seen| **seen == path) {
-                paths.push(Arc::new(path));
+            let path = self.path_of(hypothesis);
+            if !paths.iter().any(|seen| Arc::ptr_eq(seen, &path)) {
+                paths.push(path);
             }
         }
         if paths.is_empty() {
-            paths.push(Arc::new(Path { runs: vec![(moment.0, moment.1, label)] }));
+            paths.push(Arc::new(Path { runs: Vec::new() }));
         }
-        paths
+        Offer { label, paths, moment: Some(moment) }
     }
 
-    fn path_of(&mut self, hypothesis: KeyHypothesisId) -> &Path {
-        let index = match self.found.iter().position(|(h, _)| *h == hypothesis) {
-            Some(index) => index,
+    /// The music heard at the judging point.
+    pub fn heard(&self) -> &Heard<'a> {
+        &self.heard
+    }
+
+    fn path_of(&mut self, hypothesis: KeyHypothesisId) -> Arc<Path> {
+        if let Some(path) = self.found.get(&hypothesis) {
+            return path.clone();
+        }
+        let path = path_back(&self.heard, self.analysis, hypothesis, (self.first_frames, self.reach));
+        let path = match self.distinct.iter().find(|seen| ***seen == path) {
+            Some(seen) => seen.clone(),
             None => {
-                let path = path_back(&self.heard, self.analysis, hypothesis, (self.first_frames, self.reach));
-                self.found.push((hypothesis, path));
-                self.found.len() - 1
+                let path = Arc::new(path);
+                self.distinct.push(path.clone());
+                path
             }
         };
-        &self.found[index].1
+        self.found.insert(hypothesis, path.clone());
+        path
     }
 }
 
@@ -171,19 +194,24 @@ fn path_back(
     Path { runs }
 }
 
-/// Returns the path with `label` over the run that the moment's first frame lies in, or over the moment's frames
-/// where the path gives none there.
-fn with_label(path: &Path, label: Label, (start, end): (usize, usize)) -> Path {
-    let mut path = path.clone();
-    match path.runs.iter_mut().find(|(first, past, _)| (*first..*past).contains(&start)) {
-        Some(run) => run.2 = label,
+/// Puts `label` over the run of `path` that the moment's first frame lies in, or over the moment's frames where
+/// the path gives none there, in `buffer`, which holds the path's labels; returns the frames it covers.
+fn with_label(
+    buffer: &mut [Option<Label>],
+    path: &Path,
+    label: Label,
+    (start, end): (usize, usize),
+) -> (usize, usize) {
+    let (first, past) = match path.runs.iter().find(|(first, past, _)| (*first..*past).contains(&start)) {
+        Some(&(first, past, _)) => (first, past),
         None => {
             let at = path.runs.partition_point(|run| run.0 < start);
-            let end = path.runs.get(at).map_or(end, |next| end.min(next.0));
-            path.runs.insert(at, (start, end, label));
+            (start, path.runs.get(at).map_or(end, |next| end.min(next.0)))
         }
-    }
-    path
+    };
+    let count = buffer.len();
+    buffer[first.min(count)..past.min(count)].fill(Some(label));
+    (first, past)
 }
 
 /// Returns the first frame of each slice, and past the last slice, `count`: the frames a slice covers as
@@ -200,8 +228,13 @@ pub fn first_frames(slices: &[Slice], count: usize) -> Vec<usize> {
 
 /// Judges each label offered at each frame within the readings it is judged within (`Offer::paths`), and keeps the
 /// best verdict by `best`, so that the verdict does not depend on the order in which the labels or the readings are
-/// listed. `judge(reading, frame, index)` judges `offered[frame][index]` within one reading. A frame that
-/// `judge` leaves without a verdict has `None`.
+/// listed. `judge(reading, frame, index)` judges `offered[frame][index]` within one reading, reading it only
+/// through the methods of `JudgedReading`. A frame that `judge` leaves without a verdict has `None`.
+///
+/// A label is judged once for each distinct context it stands in: where a reading answers every question that the
+/// judging of the label at the frame put to another reading as that one did (`JudgedReading::answers_alike`), the
+/// judging would go the same way and reach the same verdict, so it is not judged again. `best` must keep a verdict
+/// met twice.
 pub fn judge_in_contexts<T: Copy>(
     offered: &[Vec<Offer>],
     judge: &dyn Fn(&JudgedReading, usize, usize) -> Option<T>,
@@ -210,31 +243,57 @@ pub fn judge_in_contexts<T: Copy>(
     let count = offered.len();
     let mut verdicts: Vec<Vec<Option<T>>> = offered.iter().map(|at| vec![None; at.len()]).collect();
     let mut buffer: Vec<Option<Label>> = vec![None; count];
-    let holds = |offer: &Offer, label: Label, path: &Arc<Path>| {
-        offer.label == label && offer.paths.iter().any(|p| Arc::ptr_eq(p, path))
+    let holds = |offer: &Offer, (label, moment): (Label, Option<(usize, usize)>), path: &Arc<Path>| {
+        offer.label == label && offer.moment == moment && offer.paths.iter().any(|p| Arc::ptr_eq(p, path))
     };
+    // For each frame from the one being judged on, and each label offered there, the answers that the judging of
+    // the label read from each distinct context met so far.
+    let mut contexts: std::collections::VecDeque<Vec<Vec<Vec<Answer>>>> = std::collections::VecDeque::new();
     for frame in 0..count {
+        if frame > 0 {
+            contexts.pop_front();
+        }
         for offer in &offered[frame] {
             for path in &offer.paths {
                 let before = frame.checked_sub(1).map(|f| &offered[f]);
-                if before.is_some_and(|at| at.iter().any(|o| holds(o, offer.label, path))) {
+                if before.is_some_and(|at| at.iter().any(|o| holds(o, (offer.label, offer.moment), path))) {
                     continue;
                 }
                 // The frames from here on at which this label is offered from this reading held.
                 let mut end = frame + 1;
-                while end < count && offered[end].iter().any(|o| holds(o, offer.label, path)) {
+                while end < count && offered[end].iter().any(|o| holds(o, (offer.label, offer.moment), path))
+                {
                     end += 1;
                 }
-                let (low, high) = path.bounds();
-                let (low, high) = (low.min(count), high.min(count));
+                let (mut low, mut high) = path.bounds();
                 for &(start, stop, label) in &path.runs {
                     buffer[start.min(count)..stop.min(count)].fill(Some(label));
                 }
+                if let Some(moment) = offer.moment {
+                    let (first, past) = with_label(&mut buffer, path, offer.label, moment);
+                    (low, high) =
+                        if path.runs.is_empty() { (first, past) } else { (low.min(first), high.max(past)) };
+                }
+                let (low, high) = (low.min(count), high.min(count));
                 let reading = JudgedReading::within(&buffer, (low, high));
+                while contexts.len() < end - frame {
+                    let at = frame + contexts.len();
+                    contexts.push_back(vec![Vec::new(); offered[at].len()]);
+                }
                 for at in frame..end {
-                    for (i, _) in offered[at].iter().enumerate().filter(|(_, o)| holds(o, offer.label, path))
+                    for (i, _) in offered[at]
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, o)| holds(o, (offer.label, offer.moment), path))
                     {
-                        if let Some(verdict) = judge(&reading, at, i) {
+                        let met = &mut contexts[at - frame][i];
+                        if met.iter().any(|answers| reading.answers_alike(answers)) {
+                            continue;
+                        }
+                        reading.record();
+                        let verdict = judge(&reading, at, i);
+                        met.push(reading.recorded());
+                        if let Some(verdict) = verdict {
                             verdicts[at][i] = Some(verdicts[at][i].map_or(verdict, |old| best(old, verdict)));
                         }
                     }
@@ -267,14 +326,14 @@ mod tests {
         let other = Arc::new(Path { runs: vec![(0, 2, f), (2, 3, g)] });
         let offered = vec![
             vec![
-                Offer { label: c, paths: vec![one.clone()] },
-                Offer { label: f, paths: vec![other.clone()] },
+                Offer { label: c, paths: vec![one.clone()], moment: None },
+                Offer { label: f, paths: vec![other.clone()], moment: None },
             ],
             vec![
-                Offer { label: g, paths: vec![one.clone()] },
-                Offer { label: f, paths: vec![other.clone()] },
+                Offer { label: g, paths: vec![one.clone()], moment: None },
+                Offer { label: f, paths: vec![other.clone()], moment: None },
             ],
-            vec![Offer { label: g, paths: vec![one.clone(), other.clone()] }],
+            vec![Offer { label: g, paths: vec![one.clone(), other.clone()], moment: None }],
         ];
         let judge = |reading: &JudgedReading, frame: usize, _: usize| Some(reading.span_at(frame));
         let first = |a: (usize, usize), _| a;

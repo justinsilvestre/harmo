@@ -11,8 +11,8 @@ use crate::offers::evidence::readings_by_evidence;
 use crate::offers::offer::OFFER_RULES;
 use crate::offers::offer::filter::{Candidate, is_left_out};
 use crate::offers::offer::pool::OfferPool;
-use crate::offers::offered::by_states::offered_by_states;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
+use crate::offers::offered::by_states::{Given, given_by_states, offered_by_states};
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
 
@@ -51,14 +51,42 @@ pub fn offered_held_at(
     at: usize,
     config: &OfferConfig,
 ) -> Vec<OfferedHeld> {
+    let given = offered_given_at(analysis, slices, at, config);
+    given.into_iter().map(|(givers, label, place)| (givers[0], label, place)).collect()
+}
+
+/// A reading offered with every hypothesis it is offered from (`by_states::Given`) and the place of the reading
+/// it is an option of.
+pub type OfferedGiven = (Vec<KeyHypothesisId>, Label, usize);
+
+/// Returns what `offered_readings_at` returns, each reading with every hypothesis it is offered from: in the search
+/// that holds a listener state, each that holds it, or for another answer to an open question, each that holds a
+/// reading it answers; otherwise the one it is offered from.
+pub fn offered_given_at(
+    analysis: &Analysis,
+    slices: &[Slice],
+    at: usize,
+    config: &OfferConfig,
+) -> Vec<OfferedGiven> {
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
     let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
-    let offered = offered_sourced(&heard, &pool, config);
+    let offered = offered_given(&heard, &pool, config);
     let places = match config.offers_by_states(&heard) {
         true => unsettled_places(&heard, &offered),
         false => (0..offered.len()).collect(),
     };
-    offered.into_iter().zip(places).map(|((holder, label, _), place)| (holder, label, place)).collect()
+    offered.into_iter().zip(places).map(|((givers, label, _), place)| (givers, label, place)).collect()
+}
+
+/// Returns what `offered_sourced` returns, each reading with every hypothesis it is offered from
+/// (`offered_given_at`).
+pub fn offered_given(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
+    if config.offers_by_states(heard) {
+        let _unscored = crate::engine::unscored::forbid(true);
+        return given_by_states(heard, pool, config);
+    }
+    let offered = offered_sourced(heard, pool, config);
+    offered.into_iter().map(|(holder, label, source)| (vec![holder], label, source)).collect()
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers under the offer count and margin.

@@ -55,7 +55,7 @@ impl PieceExperts<'_> {
     /// Returns the verdict on the reading's label at the frame, its key alone judged as `judged` says, or `None`
     /// where the main expert gives no label.
     fn verdict_in(&self, reading: &JudgedReading, frame: usize, judged: Judged) -> Option<OfferedVerdict> {
-        let label = reading.labels[frame]?;
+        let label = reading.label_at(frame)?;
         let in_reading = ReadingRuns { reading };
         let kinds = self.kinds_at(&in_reading, frame)?;
         let key = self.key_category_at(reading, frame, judged)?;

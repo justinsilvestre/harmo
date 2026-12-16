@@ -11,9 +11,9 @@ use crate::engine::model::KeyHypothesisId;
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex};
 
-/// What decides a pool: the slices read (by address), the moment, the last slice heard, and whether every past is
-/// kept.
-type PoolKey = (usize, usize, usize, bool);
+/// What decides a pool: the slices read (by address), the moment, the last slice heard, whether every past is
+/// kept, and the order its hypotheses are put in (`OfferConfig::pool_order`).
+type PoolKey = (usize, usize, usize, bool, Option<u64>);
 
 /// How many of the pools built last are kept.
 const KEPT: usize = 8;
