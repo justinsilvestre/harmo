@@ -1,0 +1,290 @@
+[
+ {
+  "piece": "textbooks-reger-max-modulation-04",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 32,
+  "first": "a: III+6",
+  "judged": "E: I7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C001"
+ },
+ {
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+  "place": "4.4.75",
+  "time": 16.0,
+  "first_frame": 128,
+  "frames": 1,
+  "first": "F: V/iii",
+  "judged": "A: I43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "dropped",
+  "name": "C002"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt",
+  "place": "14.1",
+  "time": 39.0,
+  "first_frame": 312,
+  "frames": 48,
+  "first": "c: i",
+  "judged": "c: i7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C003"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-232",
+  "place": "3.3",
+  "time": 11.0,
+  "first_frame": 88,
+  "frames": 8,
+  "first": "D: V",
+  "judged": "d: V",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C004"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "place": "9.1",
+  "time": 32.0,
+  "first_frame": 256,
+  "frames": 4,
+  "first": "Bb: iii43",
+  "judged": "Bb: V6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C005"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "place": "4.3",
+  "time": 14.0,
+  "first_frame": 112,
+  "frames": 8,
+  "first": "C: IV64",
+  "judged": "a: v7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C006"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-69",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 8,
+  "first": "A: iii65",
+  "judged": "d: V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C007"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "4.1",
+  "time": 12.0,
+  "first_frame": 96,
+  "frames": 8,
+  "first": "g: III",
+  "judged": "g: v65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C008"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-24",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 32,
+  "first": "G: iii",
+  "judged": "e: v",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C009"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "place": "7.3",
+  "time": 23.0,
+  "first_frame": 184,
+  "frames": 8,
+  "first": "D: I",
+  "judged": "a: ii6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C010"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-13",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 8,
+  "first": "d: III",
+  "judged": "d: V2/VII",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C011"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-25",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 32,
+  "first": "E: ii",
+  "judged": "e: ii",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C012"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "6.1",
+  "time": 15.5,
+  "first_frame": 124,
+  "frames": 6,
+  "first": "b: III",
+  "judged": "D: I7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C013"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-10-rast-spatere-fassung",
+  "place": "7.1",
+  "time": 12.0,
+  "first_frame": 96,
+  "frames": 4,
+  "first": "c: VI6",
+  "judged": "g: iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C014"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-3",
+  "place": "2.3",
+  "time": 8.0,
+  "first_frame": 64,
+  "frames": 16,
+  "first": "F: vi6",
+  "judged": "d: III7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C015"
+ },
+ {
+  "piece": "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-173a",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 32,
+  "first": "Db: V7",
+  "judged": "f: VI",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_cadence_local"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C016"
+ }
+]

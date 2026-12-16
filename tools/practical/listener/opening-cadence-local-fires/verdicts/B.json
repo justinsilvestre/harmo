@@ -1,0 +1,245 @@
+[
+ {
+  "name": "C001",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "supertonic key of C, relative of F",
+  "confidence": "medium",
+  "reason": "F2 C3 A3 C4 F4 is an F major triad in root position. D minor rests only on the D-F-A chord at 14; the passage alternates C and F chords with no other sign of d."
+ },
+ {
+  "name": "C002",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "A2 A3 C#4 A4 is A major in root position. F major clashes with the C# and G# of the cadence E7 to A."
+ },
+ {
+  "name": "C003",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The bass is B2 under D#4 B4 F#4, so B major in root position, not with F# in the bass. B major is the key confirmed by the F#-A# to B cadence."
+ },
+ {
+  "name": "C004",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "B2 D#4 B4 F#4 is B major in root position. D major clashes with the D# and A# of the cadence in B."
+ },
+ {
+  "name": "C005",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "E3 G#3 E4 B4 is E major in root position. G major clashes with the G# and D# of the cadence in E."
+ },
+ {
+  "name": "C006",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The moment is A2 C#4 E4, an A major triad with no G#; there is no C# minor harmony and no E bass. A major is confirmed by the E7 to A cadence."
+ },
+ {
+  "name": "C007",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "D2 F#3 A3 D4 is D major in root position. B minor finds no support; the passage cadences E7 to A repeatedly with G# and C#."
+ },
+ {
+  "name": "C008",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "At time 4 F3 C4 F4 A4 sounds, F major in root position. D minor rests on the single D minor chord at 7; the passage cadences in A minor through E-G#-B to A."
+ },
+ {
+  "name": "C009",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The moment is Bb3 D4 D6 with F4, a B-flat major triad with no G. B-flat major is confirmed by the F7 to Bb cadences."
+ },
+ {
+  "name": "C010",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "parallel key",
+  "confidence": "low",
+  "reason": "E3 G#3 E4 B4 is E major in root position. E minor fits the A minor iv and the C chord, but the G# in the cadential 6/4 and the tonic chord contradict it."
+ },
+ {
+  "name": "C011",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "B2 B3 D#4 F#4 is B major in root position. G major clashes with the D# and A# of the cadence in B."
+ },
+ {
+  "name": "C012",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "B2 D4 B4 F#4 is a B minor triad, not G major over B. A minor clashes with the A# and F# of the cadence in B minor."
+ },
+ {
+  "name": "C013",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "B2 B3 D#4 F#4 is B major in root position. D major clashes with the D# and A# of the cadence in B."
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "wrong",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "The bass is Bb2 under Bb3 Bb4 D5, so B-flat major in root position, not over F. G minor has no F# anywhere; the passage is F to Bb in B-flat major."
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "high",
+  "reason": "The moment is A2 A3 C#4 A4, A major; there is no B or D or F#. A major is confirmed by the E7 to A cadence."
+ },
+ {
+  "name": "C016",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "parallel key, key just left",
+  "confidence": "medium",
+  "reason": "A2 A3 C#4 A4 is A major in root position. A minor opens the passage (A C E, then D F), but the C# in the 6/4 and tonic chords goes against it; at most a Picardy ending."
+ },
+ {
+  "name": "C017",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key",
+  "confidence": "high",
+  "reason": "C3 Eb3 G4 is C minor in root position. G minor clashes with the Ab and B natural around the moment; the passage cadences G to C minor."
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic key",
+  "confidence": "medium",
+  "reason": "The moment is D3 D4 F#4 A4, a D major half cadence; there is no B or F. A minor finds no G# and the F# at the moment clashes; the music after only touches C with F naturals before D7 to G."
+ },
+ {
+  "name": "C019",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "relative key of the opening a minor",
+  "confidence": "high",
+  "reason": "A2 A3 C#4 A4 is A major in root position. C major clashes with the C# and G# of the E7 to A cadence."
+ },
+ {
+  "name": "C020",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "key_verdict": "plausible",
+  "key_relation": "key reached after the moment",
+  "confidence": "high",
+  "reason": "The bass is A2 under C#4 E4 A4, so A major in root position, not D major over A. D minor follows at once (F D A, Bb, C# A E to D), so A is heard back as its dominant."
+ },
+ {
+  "name": "C021",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "plausible",
+  "key_relation": "same key",
+  "confidence": "medium",
+  "reason": "C3 C5 E5 is C major in root position. The passage moves G, F, E minor, C, G, then E G C#, which fits a modal A minor."
+ },
+ {
+  "name": "C022",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "doubtful",
+  "key_relation": "relative key",
+  "confidence": "medium",
+  "reason": "The moment is Db3 F4 Db5, D-flat major; there is no B natural for an Italian sixth. F minor fits C and Db, but the Gb in Ab7 resolves to F and makes Db the key."
+ },
+ {
+  "name": "C023",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "parallel key",
+  "confidence": "low",
+  "reason": "B2 D#4 B4 F#4 is B major in root position. B minor fits the E minor iv, but the D# in the 6/4 and the tonic chord contradict it."
+ },
+ {
+  "name": "C024",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "doubtful",
+  "key_relation": "parallel key",
+  "confidence": "low",
+  "reason": "B2 B3 D#4 F#4 is B major in root position. B minor fits the E minor iv, but the D# in the 6/4 and the tonic chord contradict it."
+ },
+ {
+  "name": "C025",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key",
+  "confidence": "medium",
+  "reason": "C2 Eb3 G3 C4 C5 is C minor in root position. G minor clashes with the Ab and B natural of the cadence to C minor; the C pedal after holds C."
+ },
+ {
+  "name": "C026",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "B2 D#4 B4 F#4 is B major in root position. G major clashes with the D# and A# of the cadence in B."
+ },
+ {
+  "name": "C027",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated",
+  "confidence": "high",
+  "reason": "F#3 A3 C#4 F#4 is F# minor, not D major over F#. E minor clashes with the E# and G# of the C#7 to F# minor cadence."
+ }
+]

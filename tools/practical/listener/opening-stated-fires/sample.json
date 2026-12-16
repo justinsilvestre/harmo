@@ -1,0 +1,578 @@
+[
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "place": "55.4.5",
+  "time": 188.5,
+  "first_frame": 1508,
+  "frames": 4,
+  "first": "a: v2",
+  "judged": "a: VI64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C001"
+ },
+ {
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-10a",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 16,
+  "first": "F: I43",
+  "judged": "F: I65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C002"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-43b",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 2,
+  "first": "a: ii64",
+  "judged": "f#: iv43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C003"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-44b",
+  "place": "1.2.25",
+  "time": 1.25,
+  "first_frame": 10,
+  "frames": 2,
+  "first": "f#: It6",
+  "judged": "f#: iv43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C004"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "place": "34.1.5",
+  "time": 109.5,
+  "first_frame": 876,
+  "frames": 4,
+  "first": "F: V65",
+  "judged": "C: viio/IV",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C005"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-232",
+  "place": "8.2.5",
+  "time": 30.5,
+  "first_frame": 244,
+  "frames": 4,
+  "first": "F: IV65",
+  "judged": "d: i2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C006"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "place": "63.1",
+  "time": 248.0,
+  "first_frame": 1984,
+  "frames": 16,
+  "first": "C: iii64",
+  "judged": "e: Ger43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C007"
+ },
+ {
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-10a",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 16,
+  "first": "F: I43",
+  "judged": "F: iii64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C008"
+ },
+ {
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "place": "4.3",
+  "time": 14.0,
+  "first_frame": 112,
+  "frames": 4,
+  "first": "C: ii6",
+  "judged": "C: V43/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "dropped",
+  "name": "C009"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "place": "8.1",
+  "time": 28.0,
+  "first_frame": 224,
+  "frames": 4,
+  "first": "g: v2",
+  "judged": "Bb: iii7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C010"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-2",
+  "place": "2.3",
+  "time": 9.5,
+  "first_frame": 76,
+  "frames": 4,
+  "first": "b: i6",
+  "judged": "b: V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C011"
+ },
+ {
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-10a",
+  "place": "2.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 16,
+  "first": "F: I43",
+  "judged": "F: viio/iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C012"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "4.1",
+  "time": 9.5,
+  "first_frame": 76,
+  "frames": 6,
+  "first": "A: IV7",
+  "judged": "A: IV7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C013"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-40",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 8,
+  "first": "f: VI6",
+  "judged": "f: VI6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "dropped",
+  "name": "C014"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-232",
+  "place": "1.3",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 8,
+  "first": "F: viio6/V",
+  "judged": "F: vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C015"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "place": "50.3",
+  "time": 198.0,
+  "first_frame": 1584,
+  "frames": 16,
+  "first": "a: V6",
+  "judged": "a: V/iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C016"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-43a",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 2,
+  "first": "b: v",
+  "judged": "f#: Ger43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C017"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "1.3.5",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 4,
+  "first": "g#: bII",
+  "judged": "A: V7/IV",
+  "verdict": "right",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C018"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "place": "34.3",
+  "time": 111.0,
+  "first_frame": 888,
+  "frames": 4,
+  "first": "e: VI",
+  "judged": "C: I",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C019"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "place": "5.1",
+  "time": 16.0,
+  "first_frame": 128,
+  "frames": 24,
+  "first": "c: viio",
+  "judged": "F: I6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C020"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-42b",
+  "place": "1.2.25",
+  "time": 1.25,
+  "first_frame": 10,
+  "frames": 2,
+  "first": "f#: It6",
+  "judged": "f#: It6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C021"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-40",
+  "place": "1.4",
+  "time": 3.0,
+  "first_frame": 24,
+  "frames": 8,
+  "first": "Gb: V65",
+  "judged": "f: It6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C022"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-19",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "f: Ger43",
+  "judged": "f: Ger43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C023"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "place": "48.3",
+  "time": 190.0,
+  "first_frame": 1520,
+  "frames": 16,
+  "first": "F: IV6",
+  "judged": "F: V6/vi",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C024"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-334",
+  "place": "13.2",
+  "time": 38.0,
+  "first_frame": 304,
+  "frames": 8,
+  "first": "D: I6",
+  "judged": "D: I6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C025"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-42a",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 2,
+  "first": "f#: Ger43",
+  "judged": "f#: iv43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C026"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "place": "8.1",
+  "time": 28.0,
+  "first_frame": 224,
+  "frames": 4,
+  "first": "a: iv64",
+  "judged": "eb: viio/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C027"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-44a",
+  "place": "1.2.25",
+  "time": 1.25,
+  "first_frame": 10,
+  "frames": 2,
+  "first": "f#: It6",
+  "judged": "f#: iv43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C028"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-334",
+  "place": "10.3",
+  "time": 30.0,
+  "first_frame": 240,
+  "frames": 8,
+  "first": "D: V7",
+  "judged": "D: V7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "added",
+  "name": "C029"
+ },
+ {
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "place": "3.1",
+  "time": 8.0,
+  "first_frame": 64,
+  "frames": 8,
+  "first": "Eb: viiø2/vi",
+  "judged": "F: viiø2/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C030"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "place": "37.3",
+  "time": 146.0,
+  "first_frame": 1168,
+  "frames": 16,
+  "first": "C: iii65",
+  "judged": "G: I64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-early_choral",
+  "side": "dropped",
+  "name": "C031"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt",
+  "place": "13.1",
+  "time": 36.0,
+  "first_frame": 288,
+  "frames": 6,
+  "first": "c: i65",
+  "judged": "c: i43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_unstated"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C032"
+ }
+]
