@@ -7,17 +7,27 @@ use crate::engine::model::{Function, KeyHypothesisId};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::evidence::notes::MomentNotes;
+use crate::offers::evidence::notes::{MomentNotes, chord_span};
 use crate::theory::label::Label;
-use every_past::{every_past, pasts_into};
+use every_past::pasts_into;
+pub use futures::{ChordEnd, Futures};
 pub use shared::SharedPools;
 use std::collections::BinaryHeap;
 use std::sync::Arc;
 
 mod every_past;
+pub mod futures;
 mod key_in_play;
 pub mod member_bass;
 mod shared;
+
+/// A reading a history of the pool gives the moment, with the spans of its chord there, from where it began to
+/// where it ended, each with the members heard in it.
+struct Reading {
+    hypothesis: KeyHypothesisId,
+    label: Label,
+    spans: Vec<(usize, usize, u8)>,
+}
 
 /// The hypotheses from which readings are offered: a beam, best first,
 /// with the hypotheses held beside it at another level of detail merged in by score,
@@ -36,6 +46,11 @@ pub struct OfferPool {
     /// less how far below that one it stood where merged, at each merge since the moment; with the hypothesis
     /// it was merged into (the one that opened the new segment, where hearings are merged only there).
     merged: FastHashMap<KeyHypothesisId, (f32, KeyHypothesisId)>,
+    /// Where the listener states offer: the futures of every history of the pool (`futures`).
+    futures: Option<Futures>,
+    /// Where the listener states offer: for each history of the pool, the members of its chord at the moment heard
+    /// along each future that the notes bear out (`leave_out_pasts_sharpened`).
+    members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>>,
 }
 
 impl OfferPool {
@@ -50,7 +65,14 @@ impl OfferPool {
     fn unread(heard: &Heard, beam: Ranking<Function>) -> Option<OfferPool> {
         let best = heard.score(beam.first()?);
         let (hypotheses, readings) = (beam.iter().collect(), Vec::new());
-        Some(OfferPool { best, hypotheses, readings, merged: FastHashMap::default() })
+        Some(OfferPool {
+            best,
+            hypotheses,
+            readings,
+            merged: FastHashMap::default(),
+            futures: None,
+            members: FastHashMap::default(),
+        })
     }
 
     /// Reads the reading that each hypothesis of the pool gives the moment.
@@ -100,26 +122,31 @@ impl OfferPool {
         Some(pool)
     }
 
-    /// Returns the pool from which the listener states offer: the states held after the last slice heard, in their
-    /// order, then every past of the moment they kept, in the order they were stored, less the pasts the notes do not
-    /// bear out.
+    /// Returns the pool from which the listener states offer: the states held at the moment's slice that lead to a
+    /// state held after the last slice heard, in the order they were stored, each with every way the music went on
+    /// from it (`futures`), less the readings the notes do not bear out.
     fn of_states(heard: &Heard) -> Option<OfferPool> {
-        let mut pool = OfferPool::states_with_every_past(heard)?;
+        let mut pool = OfferPool::states_at_moment(heard)?;
         pool.leave_out_pasts_sharpened(heard);
         Some(pool)
     }
 
-    /// Returns the states held after the last slice heard, in their order, then every past of the moment they kept,
-    /// in the order they were stored. It computes no score: its best and each past's standing are nothing.
-    fn states_with_every_past(heard: &Heard) -> Option<OfferPool> {
+    /// Returns the states held at the moment's slice that lead to a state held after the last slice heard, in the
+    /// order they were stored, with their futures. It computes no score: its best and each standing are nothing.
+    fn states_at_moment(heard: &Heard) -> Option<OfferPool> {
         let beam = heard.latest_beam()?;
         beam.first()?;
-        let hypotheses = beam.iter().collect();
-        let mut pool =
-            OfferPool { best: 0.0, hypotheses, readings: Vec::new(), merged: FastHashMap::default() };
-        let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
-        pool.hypotheses.extend(detail.iter());
-        pool.add_every_past(heard);
+        let mut held: Vec<KeyHypothesisId> = beam.iter().collect();
+        held.extend(heard.detail(heard.last()).unwrap_or(Ranking::EMPTY).iter());
+        let (hypotheses, futures) = Futures::of(heard, &held);
+        let mut pool = OfferPool {
+            best: 0.0,
+            hypotheses,
+            readings: Vec::new(),
+            merged: FastHashMap::default(),
+            futures: Some(futures),
+            members: FastHashMap::default(),
+        };
         pool.read(heard);
         Some(pool)
     }
@@ -128,7 +155,7 @@ impl OfferPool {
     /// diagnosis.
     pub fn with_every_past(heard: &Heard, config: &OfferConfig) -> Option<OfferPool> {
         if config.offers_by_states(heard) {
-            return OfferPool::states_with_every_past(heard);
+            return OfferPool::states_at_moment(heard);
         }
         let mut pool = OfferPool::unread(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
@@ -169,49 +196,122 @@ impl OfferPool {
         self.hypotheses.iter().copied().filter(is_close)
     }
 
-    /// Leaves out the readings of the moment that the notes heard do not bear out (`bear_out_past`), from the
-    /// histories held for the states and the pasts kept beside them alike: the histories that leave one state
-    /// differ only in their pasts, and which of them is held for it decides nothing (principle 5). Each faces the
-    /// conditions any reading held faces, not a margin of score. Where the notes bear out no reading of the moment,
-    /// they tell none apart, and none is left out by them. A reading whose key its history has not heard in play by
-    /// the report point is a common chord named before a sign that has not come (`key_in_play`; decision 6), and is
-    /// left out as well.
+    /// Leaves out the readings of the moment that the notes heard do not bear out (`bear_out_over`). Where the
+    /// listener states offer, each state held at the moment's slice gives the readings it holds along its futures
+    /// (`readings_along`), and one is borne out where the notes bear it out over any span of its chord, from where
+    /// any history that left the state began it to where it ended on any future: the histories that leave one state
+    /// are one, and which of them the search stored decides nothing (principle 5, decision 26). Elsewhere each
+    /// history of the pool gives its own reading. Each faces the conditions any reading held faces, not a margin of
+    /// score. Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
+    /// A reading whose key no history heard in play by the report point is a common chord named before a sign that
+    /// has not come (`key_in_play`; decision 6), and is left out as well.
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
-        let now = heard.now();
-        let mut judged: FastHashMap<(Option<u32>, Label), bool> = FastHashMap::default();
-        let mut is_borne_out = |h: KeyHypothesisId, label: Label| {
-            let start = heard.segment_at(h, now).map(|segment| segment.heard.start);
-            *judged.entry((start, label)).or_insert_with(|| notes.bear_out_past(heard, h, &label))
+        let entries = match self.futures.as_ref() {
+            Some(futures) => self.readings_along(heard, futures),
+            None => self.own_readings(heard),
         };
-        let borne_out: FastHashSet<KeyHypothesisId> = (self.read_hypotheses())
-            .filter(|&(h, reading)| reading.is_some_and(|label| is_borne_out(h, label)))
-            .map(|(h, _)| h)
+        let mut judged: FastHashMap<(usize, usize, Label), bool> = FastHashMap::default();
+        let mut is_borne_out = |label: Label, (start, end): (usize, usize)| {
+            *judged
+                .entry((start, end, label))
+                .or_insert_with(|| notes.bear_out_over(heard, &label, (start, end)))
+        };
+        let borne: Vec<Vec<u8>> = (entries.iter())
+            .map(|entry| {
+                let spans = entry.spans.iter();
+                spans
+                    .filter(|&&(start, end, _)| is_borne_out(entry.label, (start, end)))
+                    .map(|s| s.2)
+                    .collect()
+            })
             .collect();
-        let is_key_heard = |h: KeyHypothesisId, label: Label| {
-            let point = self.merged.get(&h).map(|&(_, point)| point);
-            is_on(Alternative::PivotUnborne) || key_in_play::is_heard(heard, (h, point), label.key)
+        let any_borne_out = borne.iter().any(|members| !members.is_empty());
+        let futures = self.futures.as_ref();
+        let is_key_heard = |entry: &Reading| {
+            let point = match futures {
+                Some(_) => None,
+                None => self.merged.get(&entry.hypothesis).map(|&(_, point)| point),
+            };
+            let key = entry.label.key;
+            is_on(Alternative::PivotUnborne)
+                || key_in_play::is_heard(heard, (entry.hypothesis, point), key)
+                || futures.is_some_and(|futures| futures.key_ahead(heard, entry.hypothesis, key))
         };
-        let is_kept = |h: KeyHypothesisId, reading: Option<Label>| {
-            reading.is_some_and(|label| is_key_heard(h, label))
-                && (borne_out.is_empty() || borne_out.contains(&h))
-        };
-        let left_out: FastHashSet<KeyHypothesisId> =
-            (self.read_hypotheses()).filter(|&(h, reading)| !is_kept(h, reading)).map(|(h, _)| h).collect();
-        let kept: (Vec<KeyHypothesisId>, Vec<Option<Label>>) =
-            self.read_hypotheses().filter(|(h, _)| !left_out.contains(h)).unzip();
-        (self.hypotheses, self.readings) = kept;
-        self.merged.retain(|h, _| !left_out.contains(h));
+        let mut kept: Vec<(KeyHypothesisId, Option<Label>)> = Vec::new();
+        let mut members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>> = FastHashMap::default();
+        for (entry, borne) in entries.iter().zip(borne) {
+            if (any_borne_out && borne.is_empty()) || !is_key_heard(entry) {
+                continue;
+            }
+            kept.push((entry.hypothesis, Some(entry.label)));
+            let heard_along = match any_borne_out {
+                true => borne,
+                false => entry.spans.iter().map(|s| s.2).collect(),
+            };
+            members.insert((entry.hypothesis, entry.label), heard_along);
+        }
+        let remaining: FastHashSet<KeyHypothesisId> = kept.iter().map(|(h, _)| *h).collect();
+        (self.hypotheses, self.readings) = kept.into_iter().unzip();
+        self.merged.retain(|h, _| remaining.contains(h));
+        if self.futures.is_some() {
+            self.members = members;
+        }
     }
 
-    /// Adds every past of the moment that the search holding a listener state kept (`every_past`), in the order
-    /// they were stored.
-    fn add_every_past(&mut self, heard: &Heard) {
-        let pasts = every_past(heard, &self.hypotheses);
-        self.merged = pasts.into_iter().map(|(past, point)| (past, (0.0, point))).collect();
-        let mut pasts: Vec<KeyHypothesisId> = self.merged.keys().copied().collect();
-        pasts.sort_unstable_by_key(|past| past.0);
-        self.hypotheses.extend(pasts);
+    /// Returns the reading each hypothesis of the pool gives the moment in its own history, with the span of its
+    /// chord there and the members heard in it.
+    fn own_readings(&self, heard: &Heard) -> Vec<Reading> {
+        let now = heard.now();
+        let own = |(hypothesis, reading): (KeyHypothesisId, Option<Label>)| {
+            let (label, segment) = (reading?, heard.segment_at(hypothesis, now)?);
+            let (start, end) = chord_span(heard, hypothesis, &segment);
+            Some(Reading { hypothesis, label, spans: vec![(start, end, segment.heard.members_heard)] })
+        };
+        self.read_hypotheses().filter_map(own).collect()
+    }
+
+    /// Returns the readings each state of the pool gives the moment along its futures (`futures`): its chord, from
+    /// the earliest slice at which a history that came to the state began it, to where it ends on each future, named
+    /// as it is named there.
+    fn readings_along(&self, heard: &Heard, futures: &Futures) -> Vec<Reading> {
+        let now = heard.now();
+        let mut readings: Vec<Reading> = Vec::new();
+        for (hypothesis, reading) in self.read_hypotheses() {
+            let (Some(own), Some(segment)) = (reading, heard.segment_at(hypothesis, now)) else { continue };
+            let ends = match heard.segment(hypothesis).heard.start == segment.heard.start {
+                true => futures.chord_ends(heard, hypothesis),
+                false => {
+                    let end = chord_span(heard, hypothesis, &segment).1;
+                    vec![ChordEnd { end, members: segment.heard.members_heard, label: own }]
+                }
+            };
+            let start = futures.earliest_start(heard, hypothesis);
+            let mut labels: Vec<Label> = Vec::new();
+            for end in &ends {
+                if !labels.contains(&end.label) {
+                    labels.push(end.label);
+                }
+            }
+            for label in labels {
+                let ends = ends.iter().filter(|end| end.label == label);
+                let spans = ends.map(|end| (start, end.end.max(now), end.members)).collect();
+                readings.push(Reading { hypothesis, label, spans });
+            }
+        }
+        readings
+    }
+
+    /// Where the listener states offer, the members of the chord that a history of the pool gives the moment with
+    /// a reading, heard by the report point along each of its futures that the notes bear out.
+    pub fn members_heard(&self, hypothesis: KeyHypothesisId, label: Label) -> Option<&[u8]> {
+        self.futures.as_ref()?;
+        self.members.get(&(hypothesis, label)).map(Vec::as_slice)
+    }
+
+    /// Where the listener states offer, the futures of the histories of the pool.
+    pub fn futures(&self) -> Option<&Futures> {
+        self.futures.as_ref()
     }
 
     /// Adds the hearings of the moment that were merged into a hypothesis on the path of one in the pool after the

@@ -101,7 +101,21 @@ pub fn lacks_identifying_member(heard: &Heard, filter: OfferFilter, candidate: &
     }
     let unheard =
         heard.segment_at(candidate.hypothesis, candidate.at).map_or(0, |s| unheard_members(&s.heard));
-    unheard & SEVENTH != 0 || (needs_root_and_seventh(candidate.label.quality) && unheard & ROOT != 0)
+    lacks(candidate.label, unheard)
+}
+
+/// Reports whether a reading lacks a member without which its chord is not yet in play, as
+/// `lacks_identifying_member` does, given the members of its chord heard (one bit each from the root).
+pub fn lacks_identifying_member_heard(filter: OfferFilter, label: &Label, members_heard: u8) -> bool {
+    if filter == OfferFilter::Off || label.quality.triad().is_none() {
+        return false;
+    }
+    let members = label.chord().members().count() as u32;
+    lacks(label, !members_heard & ((1u16 << members) - 1) as u8)
+}
+
+fn lacks(label: &Label, unheard: u8) -> bool {
+    unheard & SEVENTH != 0 || (needs_root_and_seventh(label.quality) && unheard & ROOT != 0)
 }
 
 const ROOT: u8 = 0b0001;

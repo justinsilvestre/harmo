@@ -284,12 +284,10 @@ impl Exits {
     }
 
     /// Returns the parent of a new reading among the histories that leave one state, in the search that holds a
-    /// listener state, with the others as its pasts in the order they were proposed: the first proposed that
-    /// follows its segment's bass, or the first where none does. No score tells them apart
-    /// (docs/design/listener-state.md, "What the model leaves to score").
+    /// listener state, with the others as its pasts in the order they were proposed: the first proposed. Which one
+    /// it is decides nothing held or offered (docs/design/listener-state.md, "What the model leaves to score").
     fn first_of(&self, group: Vec<usize>) -> (Predecessor, Vec<Merged>) {
-        let follows = |p: usize| self.chords[self.keys[p].chord_exit].follows_bass;
-        let first = group.iter().copied().find(|&p| follows(p)).unwrap_or(group[0]);
+        let first = group[0];
         let merged = group
             .into_iter()
             .filter(|&p| p != first && self.keys[p].hypothesis != KeyHypothesisId::NONE)

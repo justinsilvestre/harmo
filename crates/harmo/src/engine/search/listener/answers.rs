@@ -10,25 +10,21 @@
 //! Where a later event bears on the answers differently, the extension of an answer leaves another state than
 //! that of the hypothesis held, and it is held for that state: the question splits there.
 //!
-//! Where a hypothesis opens a new reading, the answers carried beside the history it opens after are also kept
-//! among its pasts, at their standing below it, as are the histories merged where it opens.
+//! An answer carried beside a history is no past of what opens after that history: it opens its own new readings,
+//! and where it leads into the same state, it is merged there as any history is. A past is only a history that
+//! left the state (principle 5).
 
 use super::alternative::{Alternative, is_on};
-use super::merge::{Held, identity, opening_merged};
+use super::merge::Held;
 use super::opening::Stated;
 use super::state::ListenerState;
 use super::state::Memories;
 use crate::engine::fast_hash::{FastHashMap, FastHashSet};
-use crate::engine::merged::Merged;
 use crate::engine::model::Function;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::rules::function::vocabulary::interpret;
 use crate::theory::key::Key;
-
-/// The answers carried beside each hypothesis stored at the slice before, by its id: each answer's stored
-/// hypothesis, with how far below the one held it scored.
-pub type Carried = FastHashMap<KeyHypothesisId, Vec<Merged>>;
 
 /// Splits the hypotheses held, one for each state with its answer, in order, into those held for their states and
 /// the answers carried beside them, both in the same order, each with the position of the one held
@@ -46,47 +42,6 @@ pub fn carry(held: Vec<Held>) -> (Vec<Held>, Vec<(usize, Held)>) {
         }
     }
     (kept, beside)
-}
-
-/// Returns, for each hypothesis held, by its state with its answer, the answers carried beside the histories that
-/// it and the hypotheses merged into it open after, and beside those merged into them where they open.
-pub fn carried_pasts_of(
-    pending: &Pending,
-    stated: &[Stated],
-    (held, carried): (&[Held], &Carried),
-) -> FastHashMap<ListenerState, Vec<Merged>> {
-    let mut found: FastHashMap<ListenerState, Vec<Merged>> = FastHashMap::default();
-    if carried.is_empty() {
-        return found;
-    }
-    let states: FastHashSet<ListenerState> = held.iter().map(|h| identity(&h.state)).collect();
-    for (hypothesis, (state, _)) in stated {
-        if !states.contains(&identity(state)) {
-            continue;
-        }
-        let pasts = carried_pasts(pending, hypothesis, carried);
-        if !pasts.is_empty() {
-            found.entry(identity(state)).or_default().extend(pasts);
-        }
-    }
-    found
-}
-
-/// Returns the answers carried beside the history a hypothesis opens after, and beside those merged into it
-/// where it opens.
-fn carried_pasts(pending: &Pending, hypothesis: &PendingKeyHypothesis, carried: &Carried) -> Vec<Merged> {
-    if hypothesis.parent != hypothesis.previous {
-        return Vec::new();
-    }
-    let beside = |history: KeyHypothesisId| {
-        let answers = carried.get(&history).map_or(&[][..], Vec::as_slice);
-        answers.iter().map(|a| Merged::unscored(a.hypothesis))
-    };
-    let mut found: Vec<Merged> = beside(hypothesis.parent).collect();
-    for history in opening_merged(pending, hypothesis) {
-        found.extend(beside(history.hypothesis));
-    }
-    found
 }
 
 /// Adds, for each hypothesis after the first slice that leaves a state with a local tonic not in play at the slice
