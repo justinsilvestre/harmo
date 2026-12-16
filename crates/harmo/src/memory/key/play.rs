@@ -21,7 +21,7 @@ use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
     settle_mode, sign_of_new_key, triad_mode,
 };
-use crate::rules::key::opening::holds_notes_so_far;
+use crate::rules::key::opening::{holds_notes_so_far, states_tonic};
 use crate::rules::key::sign::has_accidental_ahead;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
@@ -359,7 +359,12 @@ impl One {
         };
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
-        match cadence(before.lead, &heard) {
+        let cadence = cadence(before.lead, &heard).filter(|&key| {
+            let stated = !before.opening || states_tonic(chord, &slices[at], true);
+            print_unstated(!stated, key, (slices, start, at));
+            stated
+        });
+        match cadence {
             Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => {
                 let open = One {
                     in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
@@ -511,5 +516,17 @@ fn settles(lead: Option<Lead>, heard: &Heard, key: Key) -> bool {
     let Some(lead) = lead.filter(|lead| lead.goal == key.tonic) else { return false };
     let dominant_key = Key::new(lead.root, Mode::Major);
     let is_ambiguous = lead.triad && holds_notes_so_far(dominant_key, heard.slices, heard.index);
-    is_tonic_triad(heard, key) && !is_ambiguous
+    let sign = is_tonic_triad(heard, key) && !is_ambiguous;
+    let stated = states_tonic(heard.chord, &heard.slices[heard.index], false);
+    print_unstated(sign && !stated, key, (heard.slices, heard.index, heard.index));
+    sign && stated
+}
+
+/// Prints where a sign would settle the opening reading on `key` but the notes do not state its tonic
+/// (`rules::key::opening::states_tonic`).
+fn print_unstated(fired: bool, key: Key, (slices, start, at): (&[Slice], usize, usize)) {
+    use crate::engine::search::listener::fires;
+    if fired && fires::is_on() {
+        fires::print("opening_unstated", slices[start].start, slices[at].start, Some(key));
+    }
 }

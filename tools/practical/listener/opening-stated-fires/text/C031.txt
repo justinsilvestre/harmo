@@ -1,0 +1,28 @@
+C031: early-choral-monteverdi-claudio-madrigals-book-4-03, measure 37, time 146 (quarter notes from the start)
+judging point: time 154 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: v
+chord to judge: I64 in G (G major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-03 around 146
+--- expert (main)
+m36       140.00   G: I [GM]
+m37       145.00   G: IV6 [CM]
+m37       146.00   G: v [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m35 138.5: G3 [G2 B3 G4]
+  m35 139: G3 [G2 B3 G4]
+  m36 140: G2 G3 B3
+  m36 141.5: G3 [G2 B3]
+  m36 142: G3 [G2 B3]
+  m36 142.5: G3 [G2 B3]
+  m36 143: G3 B3 D4 [G2 B3]
+  m37 144: G3 B3 D4
+  m37 145: E3 C4 E4
+  m37 146: D3 D4 F4   <== the moment
+  m38 148: D3 D4 F4
+  m38 149: E4 G4 [D3]
+  m38 150: F4 A4
+  m38 151: D4 [F4 A4]
+  m39 152: D4
+  m39 153: B3 G4 B4
+  m39 154: A3 A4 C5   (last onset heard by the judging point)
