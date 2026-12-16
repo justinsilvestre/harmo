@@ -1,0 +1,322 @@
+[
+ {
+  "name": "P001",
+  "side": "added",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k353",
+  "time": 507.5000000000027,
+  "cadences": "[]",
+  "near": "Some(4.0)"
+ },
+ {
+  "name": "P002",
+  "side": "added",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+  "time": 859.5749999999924,
+  "cadences": "[]",
+  "near": "Some(40.49999999999932)"
+ },
+ {
+  "name": "P003",
+  "side": "dropped",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "time": 882.0000000000003,
+  "cadences": "[\"PAC\"]",
+  "near": "Some(0.0)"
+ },
+ {
+  "name": "P004",
+  "side": "added",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op010-no1-1",
+  "time": 445.0000000000001,
+  "cadences": "[]",
+  "near": "Some(2.0)"
+ },
+ {
+  "name": "P005",
+  "side": "dropped",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k353",
+  "time": 275.99999999999847,
+  "cadences": "[\"HC\"]",
+  "near": "Some(1.5)"
+ },
+ {
+  "name": "P006",
+  "side": "dropped",
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 746.000000000006,
+  "cadences": "[\"IAC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P007",
+  "side": "dropped",
+  "piece": "quartets-beethoven-ludwig-van-op131-5",
+  "time": 1248.0,
+  "cadences": "[\"HC\", \"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P008",
+  "side": "dropped",
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 162.0,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P009",
+  "side": "dropped",
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "time": 510.0,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P010",
+  "side": "dropped",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-25-4-lied-immer-sich-rein-kindlich-erfreun",
+  "time": 16.0,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P011",
+  "side": "added",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-1",
+  "time": 432.750000000001,
+  "cadences": "[]",
+  "near": "None"
+ },
+ {
+  "name": "P012",
+  "side": "dropped",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost",
+  "time": 115.0,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P013",
+  "side": "added",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-12-einsamkeit-urspruengliche-fassung",
+  "time": 49.0,
+  "cadences": "[]",
+  "near": "None"
+ },
+ {
+  "name": "P014",
+  "side": "added",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+  "time": 246.99999999999963,
+  "cadences": "[]",
+  "near": "Some(17.99999999999966)"
+ },
+ {
+  "name": "P015",
+  "side": "dropped",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "time": 295.0000000000024,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P016",
+  "side": "added",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k501",
+  "time": 147.00000000000102,
+  "cadences": "[]",
+  "near": "Some(3.5)"
+ },
+ {
+  "name": "P017",
+  "side": "dropped",
+  "piece": "early-choral-bach-johann-sebastian-chorales-123",
+  "time": 12.0,
+  "cadences": "[\"HC\"]",
+  "near": "Some(1.0)"
+ },
+ {
+  "name": "P018",
+  "side": "added",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 777.500000000003,
+  "cadences": "[]",
+  "near": "Some(5.5)"
+ },
+ {
+  "name": "P019",
+  "side": "dropped",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-07",
+  "time": 138.0,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P020",
+  "side": "added",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "time": 430.9999999999999,
+  "cadences": "[]",
+  "near": "Some(7.0)"
+ },
+ {
+  "name": "P021",
+  "side": "dropped",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-04",
+  "time": 226.0,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P022",
+  "side": "dropped",
+  "piece": "early-choral-bach-johann-sebastian-chorales-271",
+  "time": 26.0,
+  "cadences": "[\"HC\", \"HC\"]",
+  "near": "Some(2.0)"
+ },
+ {
+  "name": "P023",
+  "side": "added",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-1",
+  "time": 333.9999999999999,
+  "cadences": "[]",
+  "near": "Some(6.0)"
+ },
+ {
+  "name": "P024",
+  "side": "dropped",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-08",
+  "time": 78.0,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P025",
+  "side": "added",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 812.5000000000095,
+  "cadences": "[]",
+  "near": "Some(11.5)"
+ },
+ {
+  "name": "P026",
+  "side": "added",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-03-die-blume-der-blumen",
+  "time": 31.0,
+  "cadences": "[]",
+  "near": "None"
+ },
+ {
+  "name": "P027",
+  "side": "dropped",
+  "piece": "early-choral-bach-johann-sebastian-chorales-046",
+  "time": 21.0,
+  "cadences": "[\"DC\"]",
+  "near": "Some(2.0)"
+ },
+ {
+  "name": "P028",
+  "side": "dropped",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 423.9999999999971,
+  "cadences": "[\"HC\", \"HC\"]",
+  "near": "Some(8.999999999999716)"
+ },
+ {
+  "name": "P029",
+  "side": "dropped",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-2",
+  "time": 141.0,
+  "cadences": "[\"HC\"]",
+  "near": "Some(15.0)"
+ },
+ {
+  "name": "P030",
+  "side": "added",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+  "time": 233.5,
+  "cadences": "[]",
+  "near": "Some(4.5)"
+ },
+ {
+  "name": "P031",
+  "side": "added",
+  "piece": "openscore-liedercorpus-chaminade-cecile-amoroso",
+  "time": 121.5,
+  "cadences": "[]",
+  "near": "None"
+ },
+ {
+  "name": "P032",
+  "side": "dropped",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-3",
+  "time": 247.00000000000628,
+  "cadences": "[\"DC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P033",
+  "side": "added",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k398",
+  "time": 307.0000000000008,
+  "cadences": "[]",
+  "near": "Some(8.0)"
+ },
+ {
+  "name": "P034",
+  "side": "added",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op010-no2-1",
+  "time": 187.9999999999983,
+  "cadences": "[]",
+  "near": "Some(37.499999999997954)"
+ },
+ {
+  "name": "P035",
+  "side": "dropped",
+  "piece": "openscore-liedercorpus-viardot-pauline-6-melodies-vwv-1133-11371176-4-serenade-a-rosine-vwv-1137",
+  "time": 24.0,
+  "cadences": "[\"IAC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P036",
+  "side": "added",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no3-1",
+  "time": 189.49999999999997,
+  "cadences": "[]",
+  "near": "Some(13.5)"
+ },
+ {
+  "name": "P037",
+  "side": "added",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 471.5000000000009,
+  "cadences": "[]",
+  "near": "Some(4.5)"
+ },
+ {
+  "name": "P038",
+  "side": "added",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-2",
+  "time": 146.0,
+  "cadences": "[]",
+  "near": "None"
+ },
+ {
+  "name": "P039",
+  "side": "dropped",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 65.0,
+  "cadences": "[\"HC\"]",
+  "near": "None"
+ },
+ {
+  "name": "P040",
+  "side": "added",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k310-3",
+  "time": 91.0,
+  "cadences": "[]",
+  "near": "Some(5.0)"
+ }
+]

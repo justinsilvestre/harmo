@@ -1,0 +1,87 @@
+P035: openscore-liedercorpus-viardot-pauline-6-melodies-vwv-1133-11371176-4-serenade-a-rosine-vwv-1137, time 24.0 (quarter notes from the start)
+moment to judge: time 24.0; the music is heard to time 32.0
+
+=== openscore-liedercorpus-viardot-pauline-6-melodies-vwv-1133-11371176-4-serenade-a-rosine-vwv-1137 around 24
+--- expert (main)
+m7         12.00   F: I [FM]
+m7         13.50   F: V7 [CMm7]
+m8         14.00   F: I [FM]
+m8         15.50   F: V7 [CMm7]
+m9         16.00   F: I [FM]
+m9         17.50   F: V7/V [GMm7]
+m10        18.00   F: V [CM]
+m10        19.50   F: V7 [CMm7]
+m11        20.00   F: I [FM]
+m11        21.50   F: V7 [CMm7]
+m12        22.00   F: I [FM]
+m12        23.50   F: V7 [CMm7]
+m13        24.00   F: I [FM]
+m13        25.50   F: I6 [FM]
+m14        26.00   F: V7 [CMm7]
+m15        28.00   F: I [FM]
+m15        29.50   F: V7 [CMm7]
+m16        30.00   F: I [FM]
+m16        31.50   F: V7 [CMm7]
+m17        32.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 12: F3 C5
+  m7 12.25: C4 [F3 C5]
+  m7 12.5: F4 [F3 C5]
+  m7 12.75: A4 [F3]
+  m7 13: Bb4 C5
+  m7 13.5: C3 C4 E4 G4 Bb4 C5
+  m8 14: F3 F4
+  m8 14.25: C4 [F3 F4]
+  m8 14.5: F4 [F3 F4]
+  m8 14.75: A4 [F3 F4]
+  m8 15: G4 C5
+  m8 15.5: C3 C4 E4 Bb4 C5 [G4]
+  m9 16: F3 A4
+  m9 16.25: C4 [F3 A4]
+  m9 16.5: F4 G#4 [F3]
+  m9 16.75: A4 [F3]
+  m9 17: E5
+  m9 17.5: G3 B3 F4 G4 D5
+  m10 18: C3 C5
+  m10 18.25: C4 [C3 C5]
+  m10 18.5: E4 [C3 C5]
+  m10 18.75: G4 [C3 C5]
+  m10 19: C5 [C5]
+  m10 19.5: C4 E4 Bb4 C5 [C5]
+  m11 20: F2 C5 C6
+  m11 20.25: C3 [C5 C6]
+  m11 20.5: F3 [C5 C6]
+  m11 20.75: A3 A5
+  m11 21: C4 Bb4 Bb5
+  m11 21.5: C3 Bb3 C4 G4 G5
+  m12 22: F2 F4 F5
+  m12 22.25: C3 [F4 F5]
+  m12 22.5: F3 [F4 F5]
+  m12 22.75: A3 [F4 F5]
+  m12 23: C4 G4 G5
+  m12 23.5: C3 E3 Bb3 C4 [G4 G5]
+  m13 24: F3 A4
+  m13 24.25: C4 [F3 A4]
+  m13 24.5: F4 G4 [F3]
+  m13 24.75: A4 [F3]
+  m13 25: D5
+  m13 25.5: A3 F4 C5
+  m14 26: C4 C5
+  m14 26.25: C4 [C4 C5]
+  m14 26.5: E4 [C5]
+  m14 26.75: Bb4 [C5]
+  m14 27: G4 C5
+  m14 27.5: C3 E4 Bb4 C5 [G4]
+  m15 28: F2 C5 C6
+  m15 28.25: C3 [C5 C6]
+  m15 28.5: F3 [C5 C6]
+  m15 28.75: A3 A5
+  m15 29: C4 Bb4 Bb5
+  m15 29.5: C3 Bb3 C4 G4 G5
+  m16 30: F2 F4 F5
+  m16 30.25: C3 [F4 F5]
+  m16 30.5: F3 [F4 F5]
+  m16 30.75: A3 [F4 F5]
+  m16 31: C4 G4 G5
+  m16 31.5: C3 Bb3 C4 [G4 G5]
+  m17 32: F3 A4

@@ -27,6 +27,19 @@ impl KeyChanges {
         }
         KeyChanges { areas, of }
     }
+
+    /// Returns the key area that the frame lies in, with the keys of the areas just before and after it.
+    pub fn around(&self, frame: usize) -> Option<(KeyArea, Option<Key>, Option<Key>)> {
+        let index = self.area_of(frame)?;
+        let key_of =
+            |index: Option<usize>| index.and_then(|index| self.areas.get(index)).map(|area| area.key);
+        Some((self.areas[index], key_of(index.checked_sub(1)), key_of(Some(index + 1))))
+    }
+
+    /// Returns the index of the area that the frame lies in, if any.
+    fn area_of(&self, frame: usize) -> Option<usize> {
+        self.of.get(frame).copied().flatten()
+    }
 }
 
 /// The frames between two readings' places for one change of key,
@@ -59,7 +72,7 @@ pub fn shared_change(a: &KeyChanges, b: &KeyChanges, frame: usize) -> Option<Piv
 }
 
 fn early_and_late(early: &KeyChanges, late: &KeyChanges, frame: usize) -> Option<PivotGap> {
-    let (early_index, late_index) = (early.of.get(frame).copied()??, late.of.get(frame).copied()??);
+    let (early_index, late_index) = (early.area_of(frame)?, late.area_of(frame)?);
     let (new, old) = (early.areas[early_index], late.areas[late_index]);
     let entered_from = early.areas[early_index.checked_sub(1)?].key;
     let left_for = late.areas.get(late_index + 1)?.key;

@@ -1,0 +1,107 @@
+P029: piano-sonatas-mozart-wolfgang-amadeus-k280-2, time 141.0 (quarter notes from the start)
+moment to judge: time 141.0; the music is heard to time 149.0
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k280-2 around 141
+--- expert (main)
+m44       129.00   f: iv6 [Bbm]
+m44       131.50   f: i64 [Fm]
+m45       132.00   f: bII6 [GbM]
+m45       134.50   f: viio7/V [Bdd7]
+m46       135.00   f: i64 [Fm]
+m46       136.50   f: V [CM]
+m47       138.00   f: Ger65 [BGer+6]
+m48       141.00   f: V [CM]
+m49       144.00   f: viio7/V [Bdd7]
+m50       147.00   f: viio43 [Edd7]
+--- expert (DT)
+m44       129.00   f: iv6 [Bbm]
+m45       132.00   f: bII6 [GbM]
+m45       134.50   f: viio7/V [Bdd7]
+m46       135.00   f: i64 [Fm]
+m46       136.50   f: V [CM]
+m47       138.00   f: Ger65 [BGer+6]
+m48       141.00   f: V [CM]
+m49       144.00   f: viio7/V [Bdd7]
+m50       147.00   f: viio43 [Edd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 129: Db3 C5
+  m44 129.25: F3 [C5]
+  m44 129.5: A3 [C5]
+  m44 129.75: F3 [C5]
+  m44 130: Db3 [C5]
+  m44 130.25: F3 [C5]
+  m44 130.5: Db3 Bb4
+  m44 130.75: F3 [Bb4]
+  m44 131: Bb3
+  m44 131.25: F3
+  m44 131.5: C3 Ab4
+  m44 131.75: F3 [Ab4]
+  m45 132: Bb2 Gb4
+  m45 132.25: Db3 [Gb4]
+  m45 132.5: Bb3
+  m45 132.75: Db3
+  m45 133: Bb2 Bb4
+  m45 133.25: Db3 [Bb4]
+  m45 133.5: Bb2 Gb4
+  m45 133.75: Db3 [Gb4]
+  m45 134: Bb3
+  m45 134.25: Db3
+  m45 134.5: B2 F4
+  m45 134.75: Ab3 [F4]
+  m46 135: C3 F4
+  m46 135.25: F3 [F4]
+  m46 135.5: Ab3 [F4]
+  m46 135.75: F3 [F4]
+  m46 136: C3 [F4]
+  m46 136.25: F3 [F4]
+  m46 136.5: C3 E4
+  m46 136.75: E3 [E4]
+  m46 137: G3
+  m46 137.25: E3
+  m46 137.5: C3 C5
+  m46 137.75: E3 [C5]
+  m47 138: Db3 B4
+  m47 138.25: F3 [B4]
+  m47 138.5: Ab3 [B4]
+  m47 138.75: F3 [B4]
+  m47 139: Db3 [B4]
+  m47 139.25: F3 [B4]
+  m47 139.5: Db3 F5
+  m47 139.75: F3 [F5]
+  m47 140: Ab3
+  m47 140.25: F3
+  m47 140.5: Db3
+  m47 140.75: F3
+  m48 141: C3 E5
+  m48 141.25: E3 [E5]
+  m48 141.5: G3 [E5]
+  m48 141.75: E3 [E5]
+  m48 142: C3 [E5]
+  m48 142.25: E3 [E5]
+  m48 142.5: C3 G5
+  m48 142.75: E3 [G5]
+  m48 143: G3
+  m48 143.25: E3
+  m48 143.5: C4
+  m48 143.75: G3
+  m49 144: B3 Ab5
+  m49 144.25: D4 [Ab5]
+  m49 144.5: F4 [Ab5]
+  m49 144.75: D4 [Ab5]
+  m49 145: B3 [Ab5]
+  m49 145.25: D4 [Ab5]
+  m49 145.5: B3 F5
+  m49 145.75: D4 [F5]
+  m49 146: Ab4
+  m49 146.25: D4
+  m49 146.5: B3
+  m49 146.75: D4
+  m50 147: Bb3 Db6
+  m50 147.25: E4 [Db6]
+  m50 147.5: G4 [Db6]
+  m50 147.75: E4 [Db6]
+  m50 148: Bb3 [Db6]
+  m50 148.25: G4 [Db6]
+  m50 148.5: Bb3 E5
+  m50 148.75: Db4 [E5]
+  m50 149: G4

@@ -1,0 +1,73 @@
+P001: variations-and-grounds-mozart-wolfgang-amadeus-k353, time 507.5000000000027 (quarter notes from the start)
+moment to judge: time 507.5000000000027; the music is heard to time 515.5000000000027
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k353 around 507.5
+--- expert (main)
+m175      496.00   Eb: V7 [BbMm7]
+m176      497.50   Eb: I [EbM]
+m177      500.50   Eb: ii6 [Fm]
+m177      502.00   Eb: V7 [BbMm7]
+m178      503.50   Eb: I [EbM]
+m178      505.00   Eb: V7/IV [EbMm7]
+m179      506.50   Eb: IV64 [AbM]
+m179      508.00   Eb: V7 [BbMm7]
+m180      509.50   Eb: I [EbM]
+m180      511.00   Eb: V7/IV [EbMm7]
+m181      512.50   Eb: IV64 [AbM]
+m181      514.00   Eb: V7 [BbMm7]
+m182      515.50   Eb: I [EbM]
+--- expert (B)
+m175      496.00   Eb: V7 [BbMm7]
+m176      497.50   Eb: I [EbM]
+m177      500.50   Eb: ii6 [Fm]
+m177      502.00   Eb: V7 [BbMm7]
+m178      503.50   Eb: I [EbM]
+m178      505.00   Eb: V7/IV [EbMm7]
+m179      506.50   Eb: IV64 [AbM]
+m179      508.00   Eb: V7 [BbMm7]
+m180      509.50   Eb: I [EbM]
+m180      511.00   Eb: V7/IV [EbMm7]
+m181      512.50   Eb: IV64 [AbM]
+m181      514.00   Eb: V7 [BbMm7]
+m182      515.50   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m175 496: Bb2 D4 F4
+  m175 496.5: F3 Eb4 G4
+  m175 497: Bb3 F4 Ab4
+  m176 497.5: Eb3 Eb4 G4
+  m176 498: G3 [Eb4 G4]
+  m176 498.5: Bb3 Eb4 G4
+  m176 499: Eb3 G4 Bb4
+  m176 499.5: G3 [G4 Bb4]
+  m176 500: Bb3 Eb4 G4
+  m177 500.5: Ab2 F4 Ab4
+  m177 501: C3 [F4 Ab4]
+  m177 501.5: F3 [F4 Ab4]
+  m177 502: Bb2 Ab3 F4
+  m177 502.5: D3 Bb3 G4
+  m177 503: F3 Ab3 F4
+  m178 503.5: Eb2 G3 Eb4
+  m178 504: Bb2 [G3 Eb4]
+  m178 504.5: Eb3 [G3 Eb4]
+  m178 505: Eb2 Bb3 G4
+  m178 505.5: Db3 [Bb3 G4]
+  m178 506: Eb3 Bb3 G4
+  m179 506.5: Eb2 C4 Ab4
+  m179 507: C3 [C4 Ab4]
+  m179 507.5: Eb3 [C4 Ab4]
+  m179 508: Eb2 Ab3 F4
+  m179 508.5: Bb2 Bb3 G4
+  m179 509: D3 Ab3 F4
+  m180 509.5: Eb2 G3 Eb4
+  m180 510: Bb2 [G3 Eb4]
+  m180 510.5: Eb3 [G3 Eb4]
+  m180 511: Eb2 Bb3 G4
+  m180 511.5: Db3 [Bb3 G4]
+  m180 512: Eb3 Bb3 G4
+  m181 512.5: Eb2 C4 Ab4
+  m181 513: C3 [C4 Ab4]
+  m181 513.5: Eb3 [C4 Ab4]
+  m181 514: Eb2 Ab3 F4
+  m181 514.5: Bb2 Bb3 G4
+  m181 515: D3 Ab3 F4
+  m182 515.5: Eb2 G3 Eb4

@@ -41,9 +41,10 @@ use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
 use harmo::readers::cadence::reader::cadences_top;
 use harmo::readers::phrase::Evidence;
+use harmo::readers::phrase::conditions;
 use harmo::readers::phrase::listener::{HeardNow, hear_now};
 use harmo::readers::phrase::melody::{MelodyNote, melody_of};
-use harmo::readers::phrase::reader::Music;
+use harmo::readers::phrase::reader::{Music, ending_slices_top};
 use harmo::score::frames::{FRAME, frame_labels, frame_slices};
 use harmo::score::model::Measure;
 use harmo::score::musicxml::read_score;
@@ -122,6 +123,10 @@ pub struct EvalConfig {
     pub measure_cadences: bool,
     /// What to do to each piece before it is analyzed, such as giving a probe rule its expert labels.
     pub before_piece: Option<fn(&BenchPiece)>,
+    /// Lists the readings offered once settled, and those that stand for each key and chord offered by layer, in
+    /// another order at each moment, given by this seed, so that a test can show that the checks do not depend on
+    /// the order (docs/measures.md, "Keeping a change"). `None` keeps the order in which they are offered.
+    pub offer_order: Option<u64>,
 }
 
 /// The default timing tolerance of the equivalents measure, an eighth note.
@@ -171,6 +176,7 @@ impl Default for EvalConfig {
             measure_calibration: false,
             measure_cadences: false,
             before_piece: None,
+            offer_order: None,
         }
     }
 }
@@ -418,13 +424,34 @@ fn piece_cadences(
     let labels = piece.cadence_labels.as_ref();
     let count =
         |cadences: &[harmo::readers::cadence::Cadence]| count_cadences(labels, cadences, &piece.slices);
-    let moments = Heard::moments(analysis, &piece.slices, config.offers.offer_lag);
+    let lag = config.offers.offer_lag;
+    let moments = Heard::moments(analysis, &piece.slices, lag);
     let moments = moments.map(|heard| heard.with_score(&piece.melody, &piece.measures));
+    let top = cadences_top(analysis, &piece.slices, lag);
+    let music = Music { slices: &piece.slices, melody: &piece.melody };
+    // Where the listener states offer the readings, the phrase endings come from the conditions, which read no
+    // weights and have no kinds of evidence to add: every row holds them. Those heard at the time are judged once
+    // settled, as the readings offered are.
+    let by_conditions = !piece.slices.is_empty()
+        && config.offers.offers_by_states(&Heard::at(analysis, &piece.slices, 0, 0.0));
     let evidences: Vec<Evidence> = Evidence::ADDED.iter().map(|&(_, evidence)| evidence).collect();
-    let HeardNow { cadences: now, endings } = hear_now(moments, config.offers.offer_lag, &evidences);
-    let now_endings: Vec<Vec<usize>> =
-        endings.iter().map(|heard| heard.iter().map(|ending| ending.slice).collect()).collect();
-    let top = cadences_top(analysis, &piece.slices, config.offers.offer_lag);
+    let rows = evidences.len();
+    let (now, now_endings, top_endings) = if by_conditions {
+        let _unscored = harmo::engine::unscored::forbid(true);
+        let settled_lag = config.offers.settled_lag;
+        let HeardNow { cadences: now, .. } = hear_now(moments, lag, &[]);
+        let now_endings =
+            conditions::ending_slices_now(Heard::moments(analysis, &piece.slices, settled_lag), lag);
+        let top_endings = conditions::ending_slices_top(analysis, &piece.slices, lag);
+        (now, vec![now_endings; rows], vec![top_endings; rows])
+    } else {
+        let HeardNow { cadences: now, endings } = hear_now(moments, lag, &evidences);
+        let now_endings: Vec<Vec<usize>> =
+            endings.iter().map(|heard| heard.iter().map(|ending| ending.slice).collect()).collect();
+        let top_endings =
+            evidences.iter().map(|&evidence| ending_slices_top(&music, &top, evidence)).collect();
+        (now, now_endings, top_endings)
+    };
     let bars = piece.measures.len() as u64;
     let settled = Heard::moments(analysis, &piece.slices, config.offers.settled_lag);
     let hearings =
@@ -432,8 +459,7 @@ fn piece_cadences(
     let offered = count_offered(&hearings, &piece.slices, labels, piece.phrase_ends.as_deref());
     let cadences =
         PieceCadences { bars, source: labels.map(|l| l.source), now: count(&now), top: count(&top), offered };
-    let heard = HeardCadences { now_endings: &now_endings, now: &now, top: &top };
-    let music = Music { slices: &piece.slices, melody: &piece.melody };
+    let heard = HeardCadences { now_endings: &now_endings, top_endings: &top_endings, now: &now, top: &top };
     let phrases = piece.phrase_ends.as_ref().map(|ends| piece_phrases(&music, ends, &heard, bars));
     let second = piece
         .phrase_ends

@@ -1,0 +1,77 @@
+P033: variations-and-grounds-mozart-wolfgang-amadeus-k398, time 307.0000000000008 (quarter notes from the start)
+moment to judge: time 307.0000000000008; the music is heard to time 315.0000000000008
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k398 around 307
+--- expert (main)
+m99       296.00   f: V7 [CMm7]
+m100      297.00   f: i [Fm]
+m100      299.00   f: V2/iv [FMm7]
+m101      300.00   f: iv64 [Bbm]
+m101      301.00   f: viio7 [Edd7]
+m102      303.00   f: i [Fm]
+m103      306.00   Ab: IV6 [DbM]
+m103      308.00   Ab: V65 [EbMm7]
+m104      309.00   Ab: I [AbM]
+m104      311.00   Ab: V65/IV [AbMm7]
+m105      312.00   Ab: IV [DbM]
+m105      314.00   Ab: ii6 [Bbm]
+m106      315.00   Ab: I64 [AbM]
+--- expert (B)
+m99       296.00   f: V7 [CMm7]
+m100      297.00   f: i [Fm]
+m100      299.00   f: V2/iv [FMm7]
+m101      300.00   f: iv64 [Bbm]
+m102      303.00   f: i [Fm]
+m103      306.00   f: VI6 [DbM]
+m103      308.00   f: iio [Gd]
+m104      309.00   f: V/VI [AbM]
+m104      311.00   f: V65/VI [AbMm7]
+m105      312.00   f: VI [DbM]
+m106      315.00   Ab: I64 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m99 295.5: Db5 [Bb2]
+  m99 296: C3 Bb3 C5
+  m99 296.5: E4 [C3 Bb3]
+  m100 297: F3 Ab3 G4
+  m100 297.5: F4 [F3 Ab3]
+  m100 298: F2
+  m100 298.5: F4 [F2]
+  m100 299: F3 Eb4 G4
+  m100 299.5: A4 [F3 Eb4]
+  m101 300: F3 Db4 C5
+  m101 300.5: Bb4 [F3 Db4]
+  m101 301: F3 E4 [Bb4]
+  m101 301.5: Db5 [F3 E4]
+  m101 302: C5 [F3 E4]
+  m101 302.5: Bb4 [F3 E4]
+  m102 303: F3 F4 G4
+  m102 303.5: Ab4 [F3 F4]
+  m102 304: F3 [Ab4]
+  m102 304.5: Ab4 [F3]
+  m102 305: Bb4
+  m102 305.5: C5
+  m103 306: Eb5
+  m103 306.5: Db5
+  m103 307: F3 Ab3 [Db5]
+  m103 307.5: F5 [F3 Ab3]
+  m103 308: G3 Bb3 Eb5
+  m103 308.5: Db5 [G3 Bb3]
+  m104 309: B4
+  m104 309.5: C5
+  m104 310: Ab3 Eb4 [C5]
+  m104 310.5: Ab5 [Ab3 Eb4]
+  m104 311: C3 Ab3 G5
+  m104 311.5: Gb5 [C3 Ab3]
+  m105 312: Db3 Ab3 E5
+  m105 312.25: F5 [Db3 Ab3]
+  m105 312.5: Gb5 [Db3 Ab3]
+  m105 312.75: F5 [Db3 Ab3]
+  m105 313: F3 Eb5 [Db3]
+  m105 313.25: Db5 [Db3 F3]
+  m105 313.5: C5 [Db3 F3]
+  m105 313.75: Bb4 [Db3 F3]
+  m105 314: Db4 A4 [Db3]
+  m105 314.25: Bb4 [Db3 Db4]
+  m105 314.5: Db5 [Db3 Db4]
+  m105 314.75: F5 [Db3 Db4]
+  m106 315: Eb3 C4 Ab4

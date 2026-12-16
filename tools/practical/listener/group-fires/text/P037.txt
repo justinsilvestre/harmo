@@ -1,0 +1,62 @@
+P037: variations-and-grounds-mozart-wolfgang-amadeus-k455, time 471.5000000000009 (quarter notes from the start)
+moment to judge: time 471.5000000000009; the music is heard to time 479.5000000000009
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k455 around 471.5
+--- expert (main)
+m116      460.00   G: ii65 [Amm7]
+m116      461.00   G: V7 [DMm7]
+m116      462.00   G: I [GM]
+m117      464.00   G: vi [Em]
+m118      468.00   G: V/ii [EM]
+m118      470.00   G: ii [Am]
+m119      472.00   G: V65 [DMm7]
+m119      474.00   G: I [GM]
+m120      476.00   G: V [DM]
+m120      478.00   G: I [GM]
+--- expert (B)
+m116      460.00   G: ii65 [Amm7]
+m116      461.00   G: V7 [DMm7]
+m116      462.00   G: I [GM]
+m117      464.00   G: vi [Em]
+m118      468.00   G: V/ii [EM]
+m118      470.00   G: ii [Am]
+m119      472.00   G: V65 [DMm7]
+m119      474.00   G: I [GM]
+m120      476.00   G: V [DM]
+m120      478.00   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m116 460: C3 E5 [G5]
+  m116 460.5: A4 [C3 G5]
+  m116 461: D3 C4 F#5
+  m116 461.5: D5 [D3 C4 F#5]
+  m116 462: G3 B3 D5 G5
+  m116 462.5: G4 [G3 B3 G5]
+  m116 463: G2
+  m117 464: E5
+  m117 465: E5
+  m117 465.5: D5
+  m117 466: D5
+  m117 466.5: C5
+  m117 467: B4
+  m117 467.5: A4
+  m118 468: E4 G#4
+  m118 469: E4 G#5
+  m118 469.5: D4 [G#5]
+  m118 470: D4 A5
+  m118 470.5: C4 [A5]
+  m118 471: B3
+  m118 471.5: A3
+  m119 472: F#3 D5
+  m119 473: F#4 D5
+  m119 473.5: C5 [F#4]
+  m119 474: G4 C5
+  m119 474.5: B4 [G4]
+  m119 475: A4
+  m119 475.5: G4
+  m120 476: D4 F#4
+  m120 477: D4 F#5
+  m120 477.5: C4 [F#5]
+  m120 478: C4 G5
+  m120 478.5: B3 [G5]
+  m120 479: A3
+  m120 479.5: G3

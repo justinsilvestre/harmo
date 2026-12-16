@@ -1,0 +1,57 @@
+P012: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost, time 115.0 (quarter notes from the start)
+moment to judge: time 115.0; the music is heard to time 123.0
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost around 115
+--- expert (main)
+m27       104.00   G: I [GM]
+m27       106.00   G: IV64 [CM]
+m27       106.50   G: I [GM]
+m27       107.00   G: V7 [DMm7]
+m27       107.50   G: I [GM]
+m28       108.00   G: ii65 [Amm7]
+m28       110.00   G: V [DM]
+m29       112.00   G: I [GM]
+m30       116.00   G: V [DM]
+m31       120.00   G: i64 [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m26 103: A3 C4 F#4 C5 D5
+  m26 103.5: D4 [F#4 C5 D5]
+  m27 104: G2 G4 B4 D5
+  m27 104.5: D4 [G4 B4 D5]
+  m27 105: G3 B3 [G4 B4 D5]
+  m27 105.5: D4 [G4 B4 D5]
+  m27 106: G2 E4 G4 C5
+  m27 106.5: G3 D4 G4 B4
+  m27 107: D3 C4 D4 A4
+  m27 107.5: G3 B3 D4 G4
+  m28 108: C2 C4 E4 G4
+  m28 108.5: E3 [C4 E4 G4]
+  m28 109: C3 A4 [C4 E4]
+  m28 109.5: E3 C4 E4 A4
+  m28 110: D2 D4 F#4 A4
+  m28 110.5: F#3 [D4 F#4 A4]
+  m28 111: D3 B4 [D4 F#4]
+  m28 111.5: F#3 D4 F#4 B4
+  m29 112: G2 D4 G4 B4
+  m29 112.5: B3 [D4 G4 B4]
+  m29 113: D3 G3 [D4 G4 B4]
+  m29 113.5: B3 [D4 G4 B4]
+  m29 114: G2 [D4 G4 B4]
+  m29 114.5: B3 [D4 G4 B4]
+  m29 115: D3 G3 B4
+  m29 115.5: B3 [B4]
+  m30 116: D3 A4
+  m30 116.5: D4 F#4 A4 [A4]
+  m30 117: F#3 A3 A4 [F#4 A4]
+  m30 117.5: D4 F#4 A4
+  m30 118: D3 F#4 A4 D5
+  m30 118.5: D4 [F#4 A4 D5]
+  m30 119: F#3 A3 [F#4 A4 D5]
+  m30 119.5: D4 D5 [F#4 A4 D5]
+  m31 120: D3 Bb4
+  m31 120.5: D4 G4 A4 Bb4
+  m31 121: G3 Bb3 Bb4 [G4 Bb4]
+  m31 121.5: D4 G4 Bb4 C5
+  m31 122: D3 G4 Bb4 D5
+  m31 122.5: D4 [G4 Bb4 D5]
+  m31 123: G3 Bb3 [G4 Bb4 D5]

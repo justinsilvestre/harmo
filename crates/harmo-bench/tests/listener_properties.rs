@@ -35,6 +35,7 @@ use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
+use harmo::readers::phrase::conditions::{ending_slices_now, ending_slices_top};
 use harmo::readers::phrase::melody::melody_of;
 use harmo::readers::phrase::score::{WEIGHTS, Weights as PhraseWeights};
 use harmo::score::model::Score;
@@ -176,6 +177,34 @@ fn rule_weights_change_nothing_held_or_offered() {
         }
     }
     assert!(found.is_empty(), "rule weights change what is held or offered:\n{}", found.join("\n"));
+}
+
+#[test]
+fn no_phrase_ending_needs_a_score() {
+    if !is_evidence_run("no phrase ending needs a score") {
+        return;
+    }
+    let mut found = Vec::new();
+    for id in pieces() {
+        let score = score_of(&id);
+        let slices = slice_score(&score);
+        let analysis = run(&slices, &Weights::new());
+        let (_, config) = listener_states_setup();
+        let heard = std::panic::catch_unwind(|| {
+            let _forbidden = harmo::engine::unscored::forbid(true);
+            let offered = heard_offered(&analysis, &slices, &score, WEIGHTS);
+            let now = Heard::moments(&analysis, &slices, config.settled_lag);
+            (
+                offered,
+                ending_slices_now(now, config.offer_lag),
+                ending_slices_top(&analysis, &slices, config.offer_lag),
+            )
+        });
+        if heard.is_err() {
+            found.push(format!("{id}: a score is computed"));
+        }
+    }
+    assert!(found.is_empty(), "phrase endings with scores forbidden:\n{}", found.join("\n"));
 }
 
 #[test]

@@ -1,0 +1,81 @@
+P013: openscore-liedercorpus-schubert-franz-winterreise-d-911-12-einsamkeit-urspruengliche-fassung, time 49.0 (quarter notes from the start)
+moment to judge: time 49.0; the music is heard to time 57.0
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-12-einsamkeit-urspruengliche-fassung around 49
+--- expert (main)
+m20        38.00   b: VI6 [GM]
+m20        38.50   b: i [Bm]
+m20        39.00   b: viio2/v [E#dd7]
+m20        39.50   b: i6 [Bm]
+m21        40.00   b: iv [Em]
+m21        41.50   b: viio/v [E#d]
+m22        42.00   b: V7 [F#Mm7]
+m24        46.00   a: viio7 [G#dd7]
+m25        48.00   a: I [AM]
+m26        50.00   a: viio7 [G#dd7]
+m27        52.00   a: I [AM]
+m28        54.50   a: V65 [EMm7]
+m28        55.00   a: V2/IV [AMm7]
+m28        55.50   a: V7/ii [F#Mm7]
+m29        56.00   c: V [GM]
+m29        57.00   c: i64 [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 37: E4 F#4 D5
+  m19 37.25: A#4 [E4 F#4 D5]
+  m19 37.5: E4 F#4 C#5
+  m19 37.75: E5 [E4 F#4 C#5]
+  m20 38: B2 G3 D5
+  m20 38.5: B2 F#3 [D5]
+  m20 38.75: C#5 [B2 F#3]
+  m20 39: D4 E#4 B4
+  m20 39.5: D4 F#4 A#4 B4
+  m20 39.75: B4 [D4 F#4 B4]
+  m21 40: G3 G4
+  m21 40.5: F#4 G4 [G3]
+  m21 40.75: G4 [G3 G4]
+  m21 41: E3 E4
+  m21 41.5: E#3 E#4
+  m22 42: F#3 F#4
+  m22 42.5: F#2 F#3 [F#4]
+  m22 43: G2 G3
+  m22 43.5: A#2 A#3
+  m23 44: C#3 C#4
+  m23 44.5: E3 E4
+  m23 45: G3 G4
+  m23 45.5: G2 C#3 C#4 A#4
+  m24 46: G#2 D4 B4
+  m24 46.75: B4 [G#2 D4]
+  m24 47: F3 B4
+  m24 47.5: C#5 [F3 B4]
+  m24 47.75: B4 [F3 B4]
+  m25 48: A2 E3 C#4 A4
+  m25 48.5: A4
+  m25 49: F4 F5
+  m25 49.5: E4 C#5 E5
+  m26 50: G#2 D4 B4
+  m26 50.75: B4 [G#2 D4]
+  m26 51: F3 B4
+  m26 51.5: C#5 [F3 B4]
+  m26 51.75: B4 [F3 B4]
+  m27 52: A2 E3 C#4 A4
+  m27 53: F4 F5
+  m27 53.5: E4 E5
+  m28 54: A2 C#3 E3
+  m28 54.1667: A2 C#3 E3
+  m28 54.3333: A2 C#3 E3
+  m28 54.5: G#2 D3 E3
+  m28 54.6667: G#2 D3 E3
+  m28 54.8333: G#2 D3 E3
+  m28 55: G2 C#3 E3 A3
+  m28 55.1667: G2 C#3 E3 A3
+  m28 55.3333: G2 C#3 E3 A3
+  m28 55.5: F#2 C#3 E3 A#3 A#4
+  m28 55.6667: F#2 C#3 E3 A#3 [A#4]
+  m28 55.8333: F#2 C#3 E3 A#3 [A#4]
+  m29 56: G1 G2 B2 D3 B3 B4
+  m29 56.1667: G1 G2 B2 D3 B3 [B4]
+  m29 56.3333: G1 G2 B2 D3 B3 [B4]
+  m29 56.5: G1 G2 D3 G3 B3 D4 D5
+  m29 56.6667: G1 G2 D3 G3 B3 D4 [D5]
+  m29 56.8333: G1 G2 D3 G3 B3 D4 [D5]
+  m29 57: G1 G2 Eb3 G3 C4 Eb4 Eb5

@@ -1,0 +1,67 @@
+P030: variations-and-grounds-beethoven-ludwig-van-woo-65, time 233.5 (quarter notes from the start)
+moment to judge: time 233.5; the music is heard to time 241.5
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-65 around 233.5
+--- expert (main)
+m112      222.00   D: I [DM]
+m113      224.00   D: V7 [AMm7]
+m114      226.00   D: I6 [DM]
+m115      228.00   D: V7 [AMm7]
+m116      230.00   D: I6 [DM]
+m117      232.00   D: V7 [AMm7]
+m118      234.00   D: I6 [DM]
+m119      237.00   D: V7 [AMm7]
+m120      238.00   D: I [DM]
+m121      241.00   D: viio/vi [A#d]
+--- expert (B)
+m112      222.00   D: I [DM]
+m113      224.00   D: V [AM]
+m113      224.50   D: I [DM]
+m113      225.50   D: V43 [AMm7]
+m114      226.00   D: I [DM]
+m115      228.00   D: V43 [AMm7]
+m115      228.50   D: I [DM]
+m115      229.50   D: V [AM]
+m116      230.00   D: I6 [DM]
+m116      230.50   D: V64 [AM]
+m116      231.50   D: I [DM]
+m117      232.00   D: V [AM]
+m117      232.50   D: I [DM]
+m117      233.50   D: V43 [AMm7]
+m118      234.00   D: I6 [DM]
+m119      236.50   D: ii [Em]
+m119      237.00   D: V7 [AMm7]
+m120      238.00   D: I [DM]
+m121      241.00   D: viio/vi [A#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m111 221.5: C#6 [E5 G5]
+  m112 222: D2 D5 F#5 D6
+  m112 223: D5
+  m113 224: A3 E4
+  m113 224.5: D4 F#4
+  m113 225.5: E4 G4
+  m114 226: F#4 A4 F#5 A5
+  m114 226.5: C#5 E5 [F#4 A4]
+  m114 227: C#5 E5
+  m114 227.5: D5 F#5
+  m115 228: E4 G4 A4 E5
+  m115 228.5: D4 F#4 [A4 E5]
+  m115 229.5: A3 E4
+  m116 230: F#3 D4 F#4 D5
+  m116 230.5: E4 A4 [F#3 D4]
+  m116 231: E4 A4
+  m116 231.5: D4 F#4
+  m117 232: A2 E3 A3 E4
+  m117 232.5: D3 F#3 [A3 E4]
+  m117 233.5: E3 G3
+  m118 234: F#3 A3 D5 F#5
+  m118 234.5: E5 G5 [F#3 A3]
+  m118 235.5: E#5 G#5
+  m119 236: F#5 A5
+  m119 236.5: E5 G5 B5
+  m119 237: A2 [E5 G5 B5]
+  m119 237.5: E5 G5 C#6 [A2]
+  m120 238: D5 F#5 D6 [A2]
+  m120 238.5: D2 [D5 F#5 D6]
+  m121 240: D3
+  m121 241: A#2
