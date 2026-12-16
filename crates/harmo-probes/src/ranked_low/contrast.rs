@@ -82,7 +82,7 @@ fn probe_piece(
     let labels: Vec<Vec<Label>> = held.iter().map(|h| h.iter().map(|r| r.label).collect()).collect();
     let by_frame = slice_values_by_frame(slices, count, &labels);
     let experts = PieceExperts::new(piece, config);
-    let kinds = experts.offered_kinds(&by_frame);
+    let kinds = experts.offered_kinds(&harmo_bench::offered::contexts::Offer::alone(&by_frame));
     let firsts: Vec<Vec<Label>> = (0..slices.len())
         .map(|at| {
             let heard = Heard::at(&analysis, slices, at, config.offers.offer_lag);
@@ -90,7 +90,9 @@ fn probe_piece(
             first.and_then(|f| heard.reading_at(f, at)).into_iter().collect()
         })
         .collect();
-    let first_kinds = experts.offered_kinds(&slice_values_by_frame(slices, count, &firsts));
+    let first_kinds = experts.offered_kinds(&harmo_bench::offered::contexts::Offer::alone(
+        &slice_values_by_frame(slices, count, &firsts),
+    ));
     let frame_slices = harmo::score::frames::frame_slices(slices, count);
     let mut frames = vec![0u64; slices.len()];
     let mut first_frame = vec![usize::MAX; slices.len()];
