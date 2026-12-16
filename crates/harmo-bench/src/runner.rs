@@ -122,6 +122,10 @@ pub struct EvalConfig {
     pub measure_cadences: bool,
     /// What to do to each piece before it is analyzed, such as giving a probe rule its expert labels.
     pub before_piece: Option<fn(&BenchPiece)>,
+    /// Lists the readings offered once settled, and those that stand for each key and chord offered by layer, in
+    /// another order at each moment, given by this seed, so that a test can show that the checks do not depend on
+    /// the order (docs/measures.md, "Keeping a change"). `None` keeps the order in which they are offered.
+    pub offer_order: Option<u64>,
 }
 
 /// The default timing tolerance of the equivalents measure, an eighth note.
@@ -171,6 +175,7 @@ impl Default for EvalConfig {
             measure_calibration: false,
             measure_cadences: false,
             before_piece: None,
+            offer_order: None,
         }
     }
 }

@@ -17,7 +17,7 @@ use harmo::offers::offered::holders::offered_from;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 use harmo_bench::compare_runs::position::place_of;
-use harmo_bench::layer::judged::{LayerKey, layer_key_verdicts};
+use harmo_bench::layer::judged::{LayerItem, LayerKey, layer_verdicts};
 use harmo_bench::practical::key::{Judged, KeyVerdict};
 use harmo_bench::practical::tally::PieceExperts;
 use harmo_bench::runner::{BenchPiece, EvalConfig, slice_values_by_frame, top_frames};
@@ -62,7 +62,8 @@ fn piece_added(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
     let keys: Vec<Vec<LayerKey>> = frames.iter().map(|f| f.iter().map(|(k, _)| *k).collect()).collect();
     let labels: Vec<Vec<Label>> = keys.iter().map(|at| at.iter().map(|(l, _)| *l).collect()).collect();
     let experts = PieceExperts::new(piece, &settled);
-    let verdicts = layer_key_verdicts(&experts, &keys);
+    let items: Vec<Vec<LayerItem>> = keys.iter().map(|at| at.iter().map(|k| vec![*k]).collect()).collect();
+    let verdicts = layer_verdicts(&experts, &items);
     let ranks = labels.iter().map(Vec::len).max().unwrap_or(0);
     let relations: Vec<Vec<Option<KeyVerdict>>> = (0..ranks)
         .map(|rank| {

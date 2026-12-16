@@ -2,6 +2,7 @@
 
 use crate::equivalence::detail::JudgedReading;
 use crate::equivalence::{Credit, ExpertView, Judging};
+use crate::offered::contexts::judge_in_contexts;
 use crate::practical::chord::ChordPlace;
 use crate::practical::counts::{DELAYS, FrameKinds, PracticalCounts};
 use crate::practical::key::{Judged, KeyVerdict, key_category, key_relation};
@@ -38,8 +39,8 @@ impl<'a> PieceExperts<'a> {
 
     /// Returns the verdicts on the reading at each frame, or `None` where the main expert gives no label.
     pub fn kinds_of(&self, labels: &[Option<Label>]) -> Vec<Option<FrameKinds>> {
-        let (reading, runs) = (JudgedReading::new(labels), LabelRuns::new(labels));
-        let judged = ReadingRuns { reading: &reading, runs: &runs };
+        let reading = JudgedReading::new(labels);
+        let judged = ReadingRuns { reading: &reading };
         (0..labels.len()).map(|frame| self.kinds_at(&judged, frame)).collect()
     }
 
@@ -54,8 +55,8 @@ impl<'a> PieceExperts<'a> {
     /// Returns the verdict on the reading at each frame against one expert alone, given by its index among the
     /// piece's analyses, or `None` where that expert gives no label.
     pub fn kinds_against(&self, index: usize, labels: &[Option<Label>]) -> Vec<Option<Kind>> {
-        let (reading, runs) = (JudgedReading::new(labels), LabelRuns::new(labels));
-        let judged = ReadingRuns { reading: &reading, runs: &runs };
+        let reading = JudgedReading::new(labels);
+        let judged = ReadingRuns { reading: &reading };
         (0..labels.len()).map(|frame| self.kind_against(index, &judged, frame)).collect()
     }
 
@@ -76,57 +77,42 @@ impl<'a> PieceExperts<'a> {
         (0..labels.len()).map(credit).collect()
     }
 
-    /// Returns the verdict on each reading offered at each frame, the first reading first,
+    /// Returns the verdict on each reading offered at each frame, in the order they are offered,
     /// or nothing where the main expert gives no label.
     ///
-    /// The readings of one rank are judged together as a reading of the piece, so that the rules
-    /// that look at a label's neighbours see the labels offered beside it at the same rank.
-    /// A label also counts as right or written differently wherever it is credited on its own.
+    /// Each reading is judged within the readings of the piece that it can stand in (`judge_in_contexts`), so that
+    /// the rules that look at a label's neighbours see the readings offered around it, whatever the order in which
+    /// they are listed, and the best verdict counts. A label also counts as right or written differently wherever it
+    /// is credited on its own.
     pub fn offered_kinds(&self, offered: &[Vec<Label>]) -> Vec<Vec<Kind>> {
-        let ranks = offered.iter().map(Vec::len).max().unwrap_or(0);
-        let mut kinds: Vec<Vec<Kind>> = vec![Vec::new(); offered.len()];
-        for rank in 0..ranks {
-            let labels: Vec<Option<Label>> = offered.iter().map(|at| at.get(rank).copied()).collect();
-            let judged = self.kinds_of(&labels);
-            for (frame, label) in labels.iter().enumerate() {
-                if let (Some(label), Some(in_reading)) = (label, judged[frame]) {
-                    kinds[frame].push(self.better(in_reading.any, label, frame));
-                }
-            }
-        }
-        kinds
+        let judge = |reading: &JudgedReading, frame: usize, index: usize| {
+            let kinds = self.kinds_at(&ReadingRuns { reading }, frame)?;
+            Some(self.better(kinds.any, &offered[frame][index], frame))
+        };
+        let verdicts = judge_in_contexts(offered, &judge);
+        verdicts.into_iter().map(|at| at.into_iter().flatten().collect()).collect()
     }
 
     /// Returns the relation on the whole label that credits the reading at each frame, against any expert, the best
     /// by its nature, or `None` where none does. A label credited on its own counts, as in `offered_kinds`.
     pub fn credits_of(&self, labels: &[Option<Label>]) -> Vec<Option<Credit>> {
         let reading = JudgedReading::new(labels);
-        let credit = |(frame, label): (usize, &Option<Label>)| {
-            let label = label.as_ref()?;
-            let in_reading = self.views.iter().filter_map(|view| view.credit_in(&reading, frame));
-            let alone = self.views.iter().filter_map(|view| view.credit(label, frame));
-            in_reading
-                .chain(alone)
-                .filter(|credit| *credit != Credit::Exact)
-                .min_by_key(|credit| credit.nature())
-        };
-        labels.iter().enumerate().map(credit).collect()
+        (0..labels.len()).map(|frame| self.credit_at(&reading, frame)).collect()
     }
 
-    /// Returns the equivalence that credits each reading offered at each frame, the first reading first,
+    fn credit_at(&self, reading: &JudgedReading, frame: usize) -> Option<Credit> {
+        let label = reading.labels[frame].as_ref()?;
+        let in_reading = self.views.iter().filter_map(|view| view.credit_in(reading, frame));
+        let alone = self.views.iter().filter_map(|view| view.credit(label, frame));
+        in_reading.chain(alone).filter(|credit| *credit != Credit::Exact).min_by_key(|credit| credit.nature())
+    }
+
+    /// Returns the equivalence that credits each reading offered at each frame, in the order they are offered,
     /// judged as `offered_kinds` judges it, or `None` for a reading that no equivalence credits.
     pub fn offered_credits(&self, offered: &[Vec<Label>]) -> Vec<Vec<Option<Credit>>> {
-        let ranks = offered.iter().map(Vec::len).max().unwrap_or(0);
-        let mut credits: Vec<Vec<Option<Credit>>> = vec![Vec::new(); offered.len()];
-        for rank in 0..ranks {
-            let labels: Vec<Option<Label>> = offered.iter().map(|at| at.get(rank).copied()).collect();
-            for (frame, credit) in self.credits_of(&labels).into_iter().enumerate() {
-                if labels[frame].is_some() {
-                    credits[frame].push(credit);
-                }
-            }
-        }
-        credits
+        let judge = |reading: &JudgedReading, frame: usize, _: usize| Some(self.credit_at(reading, frame));
+        let credits = judge_in_contexts(offered, &judge);
+        credits.into_iter().map(|at| at.into_iter().map(Option::flatten).collect()).collect()
     }
 
     /// Returns the verdict of a label that is credited on its own at the frame, where that is better.
@@ -144,13 +130,15 @@ impl<'a> PieceExperts<'a> {
         judged: &dyn Fn(usize) -> Judged,
     ) -> Vec<Option<Category>> {
         let reading = JudgedReading::new(labels);
-        let related = self.refinements.related_keys;
-        let at = |frame: usize| {
-            let judging = (related, judged(frame));
-            key_category(&self.views[0], &reading, frame, judging)?;
-            self.views.iter().filter_map(|view| key_category(view, &reading, frame, judging)).min()
-        };
-        (0..labels.len()).map(at).collect()
+        (0..labels.len()).map(|frame| self.key_category_at(&reading, frame, judged(frame))).collect()
+    }
+
+    /// Returns the category of the key alone of the reading at the frame, judged as `judged` says, the best against
+    /// any expert, or `None` where the main expert gives no label.
+    pub fn key_category_at(&self, reading: &JudgedReading, frame: usize, judged: Judged) -> Option<Category> {
+        let judging = (self.refinements.related_keys, judged);
+        key_category(&self.views[0], reading, frame, judging)?;
+        self.views.iter().filter_map(|view| key_category(view, reading, frame, judging)).min()
     }
 
     /// Returns how the key of the reading at each frame stands against the experts' keys: the relation that its
@@ -189,6 +177,12 @@ impl<'a> PieceExperts<'a> {
     pub fn is_offered(&self, offered: &[Label], frame: usize) -> bool {
         self.views.iter().any(|view| offered.iter().any(|label| view.credit(label, frame).is_some()))
     }
+}
+
+/// Returns the better of two verdicts on a reading: the better category, and between kinds of one category the one
+/// listed first, so that the verdict does not depend on the order in which they come.
+pub fn better_kind(a: Kind, b: Kind) -> Kind {
+    if (b.category(), b.index()) < (a.category(), a.index()) { b } else { a }
 }
 
 /// Returns how the practical verdicts judge a label: with the equivalences as configured, except that the inversion

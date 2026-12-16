@@ -18,7 +18,7 @@ pub struct OfferedLists {
     /// such as `C: V65/V|G D Mm7 1`: the label as a musician reads it, then what the figure leaves out.
     pub readings: Vec<String>,
     /// Each run written `FIRST+LENGTH OFFER,OFFER`: its first frame, its length in frames, and the readings
-    /// offered, best first, each as its index in `readings` followed by the letters of its verdicts on the whole
+    /// offered, in the order offered, each as its index in `readings` followed by the letters of its verdicts on the whole
     /// label, the key alone and the chord alone (`r` right, `w` written differently, `d` defensible,
     /// `u` unexplained). A run where nothing is offered lists `-`.
     pub runs: Vec<String>,
