@@ -339,11 +339,13 @@ const MEMBER_NAMES: [&str; 4] = ["root", "third", "fifth", "seventh"];
 
 /// Scores a slice as `compatibility` does, and records each note as the chord member it counts as,
 /// or as a nonchord tone, with the ornamental figure that lowers its weight.
+#[track_caller]
 pub fn assess_compatibility<R: Recorder>(
     context: &ChordSliceContext,
     params: &[f64],
     recorder: &mut R,
 ) -> f32 {
+    crate::engine::unscored::touched("chord compatibility score");
     let notes = &context.slice.notes;
     if notes.is_empty() {
         return 0.0;
@@ -491,7 +493,9 @@ fn ornamental_dissonance(context: &ChordSliceContext, params: &[f64]) -> f32 {
 
 /// Scores a slice as `ornamental_dissonance` does, and records each nonchord tone with the conditions
 /// that set its cost and the note a step away that follows it, if any.
+#[track_caller]
 pub fn assess_dissonance<R: Recorder>(context: &ChordSliceContext, params: &[f64], recorder: &mut R) -> f32 {
+    crate::engine::unscored::touched("chord dissonance score");
     let notes = &context.slice.notes;
     if notes.is_empty() {
         return 0.0;

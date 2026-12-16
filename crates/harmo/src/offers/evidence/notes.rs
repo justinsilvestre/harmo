@@ -250,6 +250,7 @@ impl KeyEvidence {
 
     /// Returns the share of the sounding duration taken by notes of the key's scale.
     fn share(&self, key: Key) -> f64 {
+        crate::engine::unscored::touched("key scale share");
         let total: f64 = self.notes.iter().map(|n| n.1).sum();
         let inside: f64 = self.notes.iter().filter(|n| key.is_scale_tone(n.0)).map(|n| n.1).sum();
         if total > 0.0 { inside / total } else { 0.0 }
@@ -328,6 +329,7 @@ fn chord_span(heard: &Heard, hypothesis: KeyHypothesisId, segment: &KeySegment) 
 /// Reports whether a chord fits the window's notes better than any chord of other pitch classes on a note sounding
 /// there, with its root, third and any seventh sounding.
 fn settles(chord: Chord, window: &Window) -> bool {
+    crate::engine::unscored::touched("chord fit compared");
     if !fits_within(chord, window, 0.0) {
         return false;
     }
@@ -339,12 +341,14 @@ fn settles(chord: Chord, window: &Window) -> bool {
 /// Reports whether the chord's root, third and any seventh sound in the window, and it fits the window's notes
 /// within `FIT_TOLERANCE` of the best chord on a note sounding there, per unit of sounding duration.
 fn fits_nearly_best(chord: Chord, window: &Window) -> bool {
+    crate::engine::unscored::touched("chord fit compared");
     fits_within(chord, window, FIT_TOLERANCE)
 }
 
 /// Reports whether the root, third and any seventh of a chord sound in a window, and it fits the window's notes
 /// within `tolerance` per unit of sounding duration of the best-fitting chord on a note sounding there.
 fn fits_within(chord: Chord, (weights, spelled): &Window, tolerance: f64) -> bool {
+    crate::engine::unscored::touched("chord fit compared");
     let total: f64 = weights.iter().sum();
     let sounds = |tpc: Tpc| weights[pitch_class(tpc) as usize] > 0.0;
     let mut defining = chord.members().enumerate().filter(|&(i, _)| i != 2).map(|(_, m)| m);

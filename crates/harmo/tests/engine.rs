@@ -9,6 +9,7 @@ mod path;
 mod ruleset;
 mod search;
 mod trace;
+mod unscored;
 
 use crate::common::fixture_path;
 use harmo::engine::path::settled_segments;

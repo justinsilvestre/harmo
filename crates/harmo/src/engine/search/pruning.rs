@@ -78,11 +78,13 @@ pub const PRUNING_CODE: &str = concat!(file!(), ":", line!());
 /// the beam's margin and width, whatever its score; with `Config::kept_reading` and `recent`, so is the best
 /// hypothesis that reads the slice with the label wanted.
 /// Also returns the dropped hypotheses when `Config::record_pruning` is set.
+#[track_caller]
 pub fn prune(
     pending: &Pending,
     config: &Config,
     recent: Option<&Recent>,
 ) -> (Vec<PendingKeyHypothesis>, Vec<Pruned>) {
+    crate::engine::unscored::touched("beam pruned by score");
     let ranked =
         |(i, h): (usize, &PendingKeyHypothesis)| (pending.score(h), *h, pending.area_starts.get(i).copied());
     let mut ranked: Vec<(f32, PendingKeyHypothesis, Option<u32>)> =
@@ -122,7 +124,9 @@ pub fn prune(
 
 /// Keeps the best of the pending hypotheses at another level of detail than the beam's,
 /// as `prune` keeps the beam's, within the limits of `DetailConfig`.
+#[track_caller]
 pub fn prune_detail(pending: &Pending, config: &Config) -> Vec<PendingKeyHypothesis> {
+    crate::engine::unscored::touched("detail pruned by score");
     let mut ranked: Vec<(f32, PendingKeyHypothesis)> =
         pending.detail.hypotheses.iter().map(|h| (pending.score(h), *h)).collect();
     ranked.sort_by(|a, b| b.0.total_cmp(&a.0));

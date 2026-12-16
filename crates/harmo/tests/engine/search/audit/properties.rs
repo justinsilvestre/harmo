@@ -87,7 +87,7 @@ fn no_two_hypotheses_held_leave_the_same_state() {
 }
 
 #[test]
-fn every_history_merged_is_kept_as_a_past_with_its_deficit() {
+fn every_history_merged_is_kept_as_a_past() {
     let found = found(|analysis, _| pasts_not_kept(&analysis.holding, &analysis.layers));
     assert!(found.is_empty(), "pasts lost:\n{}", found.join("\n"));
 }
@@ -151,6 +151,33 @@ fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
 fn no_score_is_computed() {
     let found = found(|analysis, _| scores_computed(analysis));
     assert!(found.is_empty(), "scores computed:\n{}", found.join("\n"));
+}
+
+/// Runs the search and the offers by states at every slice of each progression with scores forbidden throughout, so
+/// that any function computing or comparing a score or a fit fails (`harmo::engine::unscored`), and compares what
+/// is held and offered with the run as it is made otherwise.
+#[test]
+fn nothing_held_or_offered_needs_a_score() {
+    let base = analyses(&Weights::new());
+    let mut found = Vec::new();
+    for (name, slices) in progressions() {
+        let run = std::panic::catch_unwind(|| {
+            let _forbidden = harmo::engine::unscored::forbid(true);
+            let analysis = analyze(&slices, &rules(&Weights::new()), &config());
+            let offered = offered_sets(&analysis, &slices);
+            (analysis, offered)
+        });
+        let Ok((analysis, offered)) = run else {
+            found.push(format!("{name}: a score is computed"));
+            continue;
+        };
+        let (_, before, _) = base.iter().find(|(n, ..)| *n == name).expect("the progression was run");
+        found.extend(states_differ(&before.holding, &analysis.holding).map(|d| format!("{name}: {d}")));
+        if offered_sets(before, &slices) != offered {
+            found.push(format!("{name}: the readings offered differ"));
+        }
+    }
+    assert!(found.is_empty(), "scores forbidden:\n{}", found.join("\n"));
 }
 
 /// Sets every rule whose hooks only score to zero at once, and doubles every weight. A rule with another hook

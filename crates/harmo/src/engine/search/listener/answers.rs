@@ -49,8 +49,7 @@ pub fn carry(held: Vec<Held>) -> (Vec<Held>, Vec<(usize, Held)>) {
 }
 
 /// Returns, for each hypothesis held, by its state with its answer, the answers carried beside the histories that
-/// it and the hypotheses merged into it open after, and beside those merged into them where they open, each at
-/// its standing below the one held.
+/// it and the hypotheses merged into it open after, and beside those merged into them where they open.
 pub fn carried_pasts_of(
     pending: &Pending,
     stated: &[Stated],
@@ -60,11 +59,12 @@ pub fn carried_pasts_of(
     if carried.is_empty() {
         return found;
     }
-    let scores: FastHashMap<ListenerState, f32> =
-        held.iter().map(|h| (identity(&h.state), h.score)).collect();
+    let states: FastHashSet<ListenerState> = held.iter().map(|h| identity(&h.state)).collect();
     for (hypothesis, (state, _)) in stated {
-        let Some(&score) = scores.get(&identity(state)) else { continue };
-        let pasts = carried_pasts(pending, hypothesis, carried, score - pending.score(hypothesis));
+        if !states.contains(&identity(state)) {
+            continue;
+        }
+        let pasts = carried_pasts(pending, hypothesis, carried);
         if !pasts.is_empty() {
             found.entry(identity(state)).or_default().extend(pasts);
         }
@@ -73,24 +73,18 @@ pub fn carried_pasts_of(
 }
 
 /// Returns the answers carried beside the history a hypothesis opens after, and beside those merged into it
-/// where it opens, each at its standing below the hypothesis held for its state, given that it scored `below`
-/// that one.
-fn carried_pasts(
-    pending: &Pending,
-    hypothesis: &PendingKeyHypothesis,
-    carried: &Carried,
-    below: f32,
-) -> Vec<Merged> {
+/// where it opens.
+fn carried_pasts(pending: &Pending, hypothesis: &PendingKeyHypothesis, carried: &Carried) -> Vec<Merged> {
     if hypothesis.parent != hypothesis.previous {
         return Vec::new();
     }
-    let beside = |history: KeyHypothesisId, deficit: f32| {
+    let beside = |history: KeyHypothesisId| {
         let answers = carried.get(&history).map_or(&[][..], Vec::as_slice);
-        answers.iter().map(move |a| Merged { hypothesis: a.hypothesis, deficit: deficit + a.deficit })
+        answers.iter().map(|a| Merged::unscored(a.hypothesis))
     };
-    let mut found: Vec<Merged> = beside(hypothesis.parent, below).collect();
+    let mut found: Vec<Merged> = beside(hypothesis.parent).collect();
     for history in opening_merged(pending, hypothesis) {
-        found.extend(beside(history.hypothesis, below + history.deficit));
+        found.extend(beside(history.hypothesis));
     }
     found
 }

@@ -74,12 +74,16 @@ impl KeyRules {
         self.admit.iter().all(|(f, params)| f(&context, params))
     }
 
+    #[track_caller]
     pub fn score_slice(&self, context: &KeySliceContext) -> f32 {
+        crate::engine::unscored::touched_by(&self.slice, "key slice score");
         self.slice.iter().map(|(f, w, params)| w * f(context, params)).sum()
     }
 
     /// Returns the weighted score of each departure hook, in rule order, for `score_transition`.
+    #[track_caller]
     pub fn score_departures(&self, context: &KeyDepartureContext) -> Vec<f32> {
+        crate::engine::unscored::touched_by(&self.transition, "key departure score");
         let score = |(scorer, w, params): &Scorer<TransitionScorer>| match scorer {
             TransitionScorer::Departure(f) => Some(w * f(context, params)),
             TransitionScorer::Each(_) => None,
@@ -89,7 +93,9 @@ impl KeyRules {
 
     /// Scores a transition, given the departure scores of its hypothesis from `score_departures`.
     /// They count only if the transition changes key; at the start of the piece there are none.
+    #[track_caller]
     pub fn score_transition(&self, context: &KeyTransitionContext, departures: &[f32]) -> f32 {
+        crate::engine::unscored::touched_by(&self.transition, "key transition score");
         let changes_key = context.departure().is_some();
         let mut departures = departures.iter();
         let score = |(scorer, w, params): &Scorer<TransitionScorer>| match scorer {
@@ -99,7 +105,9 @@ impl KeyRules {
         self.transition.iter().map(score).sum()
     }
 
+    #[track_caller]
     pub fn score_close(&self, context: &KeyCloseContext) -> f32 {
+        crate::engine::unscored::touched_by(&self.close, "key close score");
         self.close.iter().map(|(f, w, params)| w * f(context, params)).sum()
     }
 }

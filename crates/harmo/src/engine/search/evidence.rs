@@ -102,7 +102,7 @@ pub fn hold_by_evidence(
         *entries.entry(before).or_insert_with(|| points_to_new_chord(moment.slices, moment.index, before))
     };
     let mut ruled = RuledOut::default();
-    let mut kept: Vec<(f32, PendingKeyHypothesis)> = Vec::new();
+    let mut kept: Vec<PendingKeyHypothesis> = Vec::new();
     let figure_grounds = heard.is_some() && is_on(Alternative::FigureGrounds);
     let mut by_figure: HashMap<(Chord, Option<HeldBass>, u32), bool> = HashMap::new();
     let mut is_ruled = |h: &PendingKeyHypothesis| match heard {
@@ -129,7 +129,7 @@ pub fn hold_by_evidence(
         } else if config.chord_entry && !enters(h) {
             ruled.no_chord_entry += 1;
         } else {
-            kept.push((pending.score(h), *h));
+            kept.push(*h);
         }
     }
     if std::env::var_os("HARMO_EVIDENCE_TRACE").is_some() {
@@ -146,7 +146,7 @@ pub fn hold_by_evidence(
         );
         let segment = |h: &PendingKeyHypothesis| pending.segment(h);
         let count = |f: &dyn Fn(&crate::engine::model::KeySegment) -> u64| {
-            kept.iter().map(|(_, h)| f(&segment(h))).collect::<std::collections::HashSet<u64>>().len()
+            kept.iter().map(|h| f(&segment(h))).collect::<std::collections::HashSet<u64>>().len()
         };
         let hash = |v: &dyn std::fmt::Debug| {
             use std::hash::{Hash, Hasher};
@@ -168,7 +168,7 @@ pub fn hold_by_evidence(
         if std::env::var("HARMO_EVIDENCE_TRACE").is_ok_and(|v| v == "2") {
             let mut segments: Vec<String> = kept
                 .iter()
-                .map(|(_, h)| {
+                .map(|h| {
                     let s = segment(h);
                     format!("{:?}@{}", s.heard.chord, moment.slices[s.heard.start as usize].start)
                 })
@@ -181,11 +181,22 @@ pub fn hold_by_evidence(
     }
     let stop = (config.safety_stop > 0 && kept.len() > config.safety_stop)
         .then_some(SafetyStop { slice: moment.index, held: kept.len() });
-    kept.sort_by(|a, b| b.0.total_cmp(&a.0));
+    if !config.listener_state {
+        kept = best_first(pending, kept);
+    }
     if stop.is_some() {
         kept.truncate(config.safety_stop);
     }
-    (kept.into_iter().map(|(_, h)| h).collect(), stop, ruled)
+    (kept, stop, ruled)
+}
+
+/// Returns the hypotheses kept, best-scoring first, of equal scores in the order given.
+fn best_first(pending: &Pending, kept: Vec<PendingKeyHypothesis>) -> Vec<PendingKeyHypothesis> {
+    crate::engine::unscored::touched("evidence kept ordered by score");
+    let mut scored: Vec<(f32, PendingKeyHypothesis)> =
+        kept.into_iter().map(|h| (pending.score(&h), h)).collect();
+    scored.sort_by(|a, b| b.0.total_cmp(&a.0));
+    scored.into_iter().map(|(_, h)| h).collect()
 }
 
 /// Reports whether the test by figure rules the segment's chord out on a ground the listener state's conditions
@@ -267,12 +278,7 @@ fn contradicts(
 
 /// Prints, per reading held from a given start, how many distinct values each part of the key memory takes
 /// among the hypotheses that hold it.
-pub fn trace_histories(
-    pending: &Pending,
-    moment: &Moment,
-    kept: &[(f32, PendingKeyHypothesis)],
-    readers: &Readers,
-) {
+pub fn trace_histories(pending: &Pending, moment: &Moment, kept: &[PendingKeyHypothesis], readers: &Readers) {
     use crate::engine::model::KeyHypothesisId;
     use std::collections::HashSet;
     let layers = moment.layers;
@@ -294,7 +300,7 @@ pub fn trace_histories(
     };
     let mut groups: HashMap<String, Vec<[String; 6]>> = HashMap::new();
     let mut status: HashMap<&str, (usize, HashSet<String>)> = HashMap::new();
-    for (_, h) in kept {
+    for h in kept {
         let Some(memory) = memory_of(h) else { continue };
         let held = memory.held;
         let borne =
@@ -319,7 +325,7 @@ pub fn trace_histories(
         })
         .collect();
     eprintln!("  key status: {}", text.join("; "));
-    for (_, h) in kept {
+    for h in kept {
         let Some(memory) = memory_of(h) else { continue };
         let segment = pending.segment(h);
         let held = memory.held;
@@ -359,7 +365,7 @@ pub fn trace_histories(
     }
     let restating = kept
         .iter()
-        .filter(|(_, h)| {
+        .filter(|h| {
             let previous = if h.parent == h.previous { h.parent } else { h.previous };
             previous != KeyHypothesisId::NONE
                 && layers.segment(previous).label() == pending.segment(h).label()

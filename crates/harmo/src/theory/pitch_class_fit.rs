@@ -31,7 +31,9 @@ pub type PcWeights = [f64; 12];
 /// Returns how well a pitch-class set fits the sounding notes: the duration of sounding tones
 /// in the set, less the duration of those outside it, less the charges for missing tones
 /// and for a four-note set.
+#[track_caller]
 pub fn fit(set: PcSet, weights: &PcWeights) -> f64 {
+    crate::engine::unscored::touched("pitch-class set fit");
     let total: f64 = weights.iter().sum();
     let (mut inside, mut missing) = (0.0, 0);
     for pc in members(set) {

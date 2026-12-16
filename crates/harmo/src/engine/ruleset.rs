@@ -49,8 +49,9 @@ impl RuleSet {
 
     /// Returns the rule set without its scores, for the search that holds a listener state, in which no score
     /// decides anything (docs/design/listener-state.md, "What the model leaves to score"): the hooks that only
-    /// score are left out, and the hooks that cost a weight where they name a rival (a rival bass, a rival
-    /// candidate) cost nothing. Every other hook stays, switched on or off by its rule's weight as before.
+    /// score are left out, and so are those that only keep a rival or a candidate from a score cut, which that
+    /// search never makes. A rival bass costs nothing. Every other hook stays, switched on or off by its rule's
+    /// weight as before.
     pub fn unscored(&self) -> RuleSet {
         let (chord, key) = hooks_of(&self.rules, &self.weights, &self.params, false);
         RuleSet {
@@ -95,11 +96,12 @@ impl RuleSet {
 }
 
 /// Groups the hooks of the rules with a weight other than zero by layer and kind, each with its weight, or, where
-/// not `scored`, without the hooks that only score and with a weight of zero on the others.
+/// not `scored`, without the hooks that only score or serve a score cut and with a weight of zero on the others.
 fn hooks_of(rules: &[Rule], weights: &[f32], params: &[Vec<f64>], scored: bool) -> (ChordRules, KeyRules) {
     let (mut chord, mut key) = (ChordRules::default(), KeyRules::default());
     for (index, ((rule, &weight), params)) in rules.iter().zip(weights).zip(params).enumerate() {
-        let kept = |hook: &&Hook| weight != 0.0 && (scored || !hook.only_scores());
+        let kept =
+            |hook: &&Hook| weight != 0.0 && (scored || !hook.only_scores() && !hook.serves_score_cut());
         let cost = if scored { weight } else { 0.0 };
         for hook in rule.hooks.iter().filter(kept) {
             let params: Box<[f64]> = params.clone().into_boxed_slice();
@@ -109,6 +111,7 @@ fn hooks_of(rules: &[Rule], weights: &[f32], params: &[Vec<f64>], scored: bool) 
             }
         }
     }
+    chord.unscored = !scored;
     (chord, key)
 }
 

@@ -25,16 +25,22 @@ fn centered_logs(profile: &[f32; 12]) -> [f32; 12] {
 }
 
 /// Returns the proportion of segments containing each scale degree in a mode, by semitones above the tonic.
+#[track_caller]
 pub fn profile_proportions(mode: Mode) -> &'static [f32; 12] {
+    crate::engine::unscored::touched("key profile");
     if mode == Mode::Major { &MAJOR_PROFILE } else { &MINOR_PROFILE }
 }
 
 /// Returns the log key profile of a mode, centered on its mean, by semitones above the tonic.
+#[track_caller]
 pub fn profile_logs(mode: Mode) -> &'static [f32; 12] {
+    crate::engine::unscored::touched("key profile");
     &CENTERED_LOGS[if mode == Mode::Major { 0 } else { 1 }]
 }
 
 /// Returns the log natural minor profile, centered on its mean, by semitones above the tonic.
+#[track_caller]
 pub fn natural_minor_logs() -> &'static [f32; 12] {
+    crate::engine::unscored::touched("key profile");
     &CENTERED_LOGS[2]
 }

@@ -151,12 +151,9 @@ impl Search<'_> {
             let parents: Vec<_> = predecessors(opening).collect();
             if crate::engine::search::listener::watch::is_on() {
                 self.watch_opening(moment, opening, exits, parents.len());
-                let merges: Vec<(KeyHypothesisId, Vec<(KeyHypothesisId, f32)>)> = (parents.iter())
+                let merges: Vec<(KeyHypothesisId, Vec<KeyHypothesisId>)> = (parents.iter())
                     .map(|(p, merged)| {
-                        (
-                            exits.keys[p.exit].hypothesis,
-                            merged.iter().map(|m| (m.hypothesis, m.deficit)).collect(),
-                        )
+                        (exits.keys[p.exit].hypothesis, merged.iter().map(|m| m.hypothesis).collect())
                     })
                     .collect();
                 crate::engine::search::listener::watch::opening_merges(moment, &merges);

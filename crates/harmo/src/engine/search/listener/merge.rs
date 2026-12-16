@@ -38,57 +38,48 @@ pub fn identity(state: &ListenerState) -> ListenerState {
 pub struct Held {
     pub hypothesis: PendingKeyHypothesis,
     pub state: ListenerState,
-    pub score: f32,
-    /// The other hypotheses that left the state, each as the hypothesis it grew from at the slice before,
-    /// with how far below the one held it scored, best first.
+    /// Its position among the hypotheses stated.
+    pub stated: usize,
+    /// The other hypotheses that left the state, each as the hypothesis it grew from at the slice before, in the
+    /// order they were stored. A past has no deficit: no score tells it from the one held.
     pub pasts: Vec<Merged>,
 }
 
 /// Groups the hypotheses by state and returns one for each, in the order the states were first proposed; the first
 /// proposed of each is held. A hypothesis merged away brings its own past and the histories merged into it where
-/// its segment opened. Each keeps the standing the search records for a past, how far it scored below the one
-/// held, which is nothing where no score is computed.
+/// its segment opened.
 pub fn by_state(pending: &Pending, stated: Vec<Stated>) -> Vec<Held> {
     let mut held: Vec<Held> = Vec::new();
-    let mut others: Vec<Vec<(f32, PendingKeyHypothesis)>> = Vec::new();
+    let mut others: Vec<Vec<PendingKeyHypothesis>> = Vec::new();
     let mut index: FastHashMap<ListenerState, usize> = FastHashMap::default();
-    for (hypothesis, (state, _)) in stated {
-        let score = pending.score(&hypothesis);
+    for (position, (hypothesis, (state, _))) in stated.into_iter().enumerate() {
         let Some(&at) = index.get(&identity(&state)) else {
             index.insert(identity(&state), held.len());
-            held.push(Held { hypothesis, state, score, pasts: Vec::new() });
+            held.push(Held { hypothesis, state, stated: position, pasts: Vec::new() });
             others.push(Vec::new());
             continue;
         };
         let first = &mut held[at];
         first.state.play.locals = first.state.play.locals.union(state.play.locals);
-        others[at].push((score, hypothesis));
+        others[at].push(hypothesis);
     }
     for (h, lost) in held.iter_mut().zip(others) {
-        h.pasts = pasts_of(pending, h.score, &lost);
+        h.pasts = pasts_of(pending, &lost);
     }
     held
 }
 
-/// Returns the pasts that the hypotheses merged into one scoring `score` bring to it, each history once at its
-/// best standing, best first, and of equal standing in the order they were stored.
-fn pasts_of(pending: &Pending, score: f32, lost: &[(f32, PendingKeyHypothesis)]) -> Vec<Merged> {
-    let mut best: FastHashMap<KeyHypothesisId, f32> = FastHashMap::default();
-    let mut add = |hypothesis: KeyHypothesisId, deficit: f32| {
-        let standing = best.entry(hypothesis).or_insert(deficit);
-        *standing = standing.min(deficit);
-    };
-    for (lost_score, hypothesis) in lost.iter().filter(|(_, h)| h.parent != KeyHypothesisId::NONE) {
-        let below = score - lost_score;
-        add(hypothesis.parent, below);
-        for merged in opening_merged(pending, hypothesis) {
-            add(merged.hypothesis, below + merged.deficit);
-        }
+/// Returns the pasts that the hypotheses merged into one bring to it: the history each grew from and those merged
+/// into it where its segment opened, each history once, in the order they were stored.
+fn pasts_of(pending: &Pending, lost: &[PendingKeyHypothesis]) -> Vec<Merged> {
+    let mut pasts: Vec<KeyHypothesisId> = Vec::new();
+    for hypothesis in lost.iter().filter(|h| h.parent != KeyHypothesisId::NONE) {
+        pasts.push(hypothesis.parent);
+        pasts.extend(opening_merged(pending, hypothesis).iter().map(|merged| merged.hypothesis));
     }
-    let mut pasts: Vec<Merged> =
-        best.into_iter().map(|(hypothesis, deficit)| Merged { hypothesis, deficit }).collect();
-    pasts.sort_by(|a, b| a.deficit.total_cmp(&b.deficit).then(a.hypothesis.0.cmp(&b.hypothesis.0)));
-    pasts
+    pasts.sort_unstable_by_key(|past| past.0);
+    pasts.dedup();
+    pasts.into_iter().map(Merged::unscored).collect()
 }
 
 /// Returns the histories merged into a proposed hypothesis where its segment opens at the slice, if it opens one.

@@ -21,3 +21,4 @@ pub mod setting;
 #[cfg(any(test, feature = "test-support"))]
 pub mod test_layers;
 pub mod trace;
+pub mod unscored;

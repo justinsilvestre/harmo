@@ -211,7 +211,9 @@ impl<'a> Heard<'a> {
     }
 
     /// The score of the interpretation that ends in a hypothesis heard.
+    #[track_caller]
     pub fn score(&self, hypothesis: KeyHypothesisId) -> f32 {
+        crate::engine::unscored::touched("history score");
         self.analysis.layers.score(self.stored(hypothesis))
     }
 
