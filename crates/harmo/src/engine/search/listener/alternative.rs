@@ -69,6 +69,9 @@ pub enum Alternative {
     /// Decision 5: a chord is not named anew in a key that comes into play while it sounds; it is named in that key
     /// only where it begins again.
     NoNameAnew = 524288,
+    /// A chord named in a key is judged only where it opens, so that it may go on named in that key after the
+    /// key has left play.
+    KeyJudgedAtOpening = 1048576,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

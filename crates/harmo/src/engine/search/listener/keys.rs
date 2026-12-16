@@ -23,9 +23,10 @@ use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
-/// Drops the hypotheses whose chord, opening on slice `index`, is named in a key that is in play neither before it
-/// nor after it, and returns how many were dropped, unless that would drop every hypothesis. A chord is judged where it opens: the keys in play before an
-/// earlier opening differ between histories that hold the same state now.
+/// Drops the hypotheses whose chord is named in a key out of play, and returns how many were dropped, unless that
+/// would drop every hypothesis. Where the chord opens on slice `index`, it may be named in a key in play before it
+/// or after it; at a later slice of the chord, only in a key in play now, since a history names its chords in a key
+/// in play, and once that key's span has ended, a history that still names the chord in it leaves play.
 pub fn rule_out(
     pending: &Pending,
     stated: Vec<Stated>,
@@ -49,17 +50,28 @@ fn is_in_play(
 ) -> bool {
     let (key, after) = (state.function.key, state.play);
     let start = pending.segment(hypothesis).heard.start as usize;
-    let held_before =
-        before.holds(key) && !(ends_span(before, after, key) && !is_on(Alternative::NameInKeyEnded));
-    if start != index || before.opening || after.opening || held_before || after.holds(key) {
+    let opens = start == index;
+    let judged_at_opening = is_on(Alternative::KeyJudgedAtOpening);
+    let names = |play: &KeyPlay| play.holds(key);
+    let held_before = (opens || judged_at_opening)
+        && names(before)
+        && !(ends_span(before, after, key) && !is_on(Alternative::NameInKeyEnded));
+    if (!opens && judged_at_opening) || before.opening || after.opening || held_before || names(&after) {
         return true;
     }
     let held = after.established;
     let in_play = is_diatonic_chord(state.chord, key)
         && is_diatonic_chord(state.chord, held)
-        && has_accidental_ahead(held, key, slices, start);
-    if !in_play && before.holds(key) && super::fires::is_on() {
-        super::fires::print("name_in_key_ended", slices[start].start, slices[index].start, Some(key));
+        && has_accidental_ahead(held, key, slices, index);
+    if !in_play && super::fires::is_on() {
+        let kind = match opens {
+            true if before.holds(key) => Some("name_in_key_ended"),
+            false if before.holds(key) => Some("name_in_key_lapsed"),
+            _ => None,
+        };
+        if let Some(kind) = kind {
+            super::fires::print(kind, slices[start].start, slices[index].start, Some(key));
+        }
     }
     in_play
 }

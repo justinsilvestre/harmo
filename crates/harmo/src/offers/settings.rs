@@ -166,6 +166,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::NoNameAnew, v != 0.0),
     },
     Setting {
+        name: "listener_alt_key_at_opening",
+        get: |c| alternative_switch(c, Alternative::KeyJudgedAtOpening),
+        set: |c, v| set_alternative(c, Alternative::KeyJudgedAtOpening, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,
