@@ -1,5 +1,6 @@
 //! Scores phrase endings and the phrases they close. Scores are in units of the length rule's penalty:
-//! a phrase half or twice the typical length costs one.
+//! a phrase half or twice the typical length costs one. Each score marks the score guard
+//! (`engine::unscored`), so that the listener path fails if it reads these weights.
 
 use super::Evidence;
 use super::candidates::Candidate;
@@ -51,6 +52,7 @@ pub fn ending_scores(candidates: &[Candidate], evidence: Evidence, weights: &Wei
 
 /// The score of ending a phrase at one candidate, which ends the piece when `is_last`.
 pub fn ending_score(candidate: &Candidate, is_last: bool, evidence: Evidence, weights: &Weights) -> f32 {
+    crate::engine::unscored::touched("phrase ending score");
     let cadence = cadence_score(candidate, evidence, weights);
     let fermata = if evidence.fermatas && candidate.fermata_end.is_some() { weights.fermata } else { 0.0 };
     let piece_end = if is_last { PIECE_END } else { 0.0 };
@@ -59,6 +61,7 @@ pub fn ending_score(candidate: &Candidate, is_last: bool, evidence: Evidence, we
 
 /// `phrase.cadence`: the score of the cadence that arrives at the candidate, if any.
 pub fn cadence_score(candidate: &Candidate, evidence: Evidence, weights: &Weights) -> f32 {
+    crate::engine::unscored::touched("phrase cadence score");
     candidate.cadence.filter(|_| evidence.cadences).map_or(0.0, |c| match c.kind {
         CadenceKind::Deceptive => weights.deceptive,
         _ => weights.cadence,
@@ -68,6 +71,7 @@ pub fn cadence_score(candidate: &Candidate, evidence: Evidence, weights: &Weight
 /// `phrase.gap`: positive for a gap larger than the threshold, negative for a smaller one.
 /// A candidate where no melody note begins counts as no gap.
 pub fn gap_score(candidate: &Candidate, evidence: Evidence, weights: &Weights) -> f32 {
+    crate::engine::unscored::touched("phrase gap score");
     if !evidence.gaps {
         return 0.0;
     }
@@ -77,12 +81,14 @@ pub fn gap_score(candidate: &Candidate, evidence: Evidence, weights: &Weights) -
 
 /// `phrase.length`: the penalty, as a negative score, for a phrase of `length` quarter notes.
 pub fn length_score(length: f64, weights: &Weights) -> f32 {
+    crate::engine::unscored::touched("phrase length score");
     let ratio = (length as f32).max(SHORTEST) / weights.typical_length;
     -weights.length * ratio.log2().abs()
 }
 
 /// `phrase.length` for a phrase not yet ended: the penalty only for having grown longer than typical.
 pub fn open_length_score(length: f64, weights: &Weights) -> f32 {
+    crate::engine::unscored::touched("phrase length score");
     let ratio = (length as f32).max(SHORTEST) / weights.typical_length;
     -weights.length * ratio.log2().max(0.0)
 }
@@ -90,6 +96,7 @@ pub fn open_length_score(length: f64, weights: &Weights) -> f32 {
 /// `phrase.parallelism`: the penalty, as a negative score, when two successive phrases begin at different
 /// distances before the next barline.
 pub fn parallelism_score(start: &Candidate, previous_start: &Candidate, weights: &Weights) -> f32 {
+    crate::engine::unscored::touched("phrase parallelism score");
     let is_parallel = (start.before_barline - previous_start.before_barline).abs() < 1e-6;
     if is_parallel { 0.0 } else { -weights.parallelism }
 }
