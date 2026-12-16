@@ -1,0 +1,32 @@
+C005: quartets-beethoven-ludwig-van-op130-2, measure 96, time 470 (quarter notes from the start)
+judging point: time 478 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: i6
+chord to judge: bVII6 in Ab (A-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 470
+--- expert (main)
+m94       462.00   bb: i6 [Bbm]
+m94       464.00   bb: bII6 [CbM]
+m95       466.00   bb: i6 [Bbm]
+m95       468.00   bb: iio6 [Cd]
+m96       470.00   bb: i6 [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m94 462: Bb2 Db4 F4 Bb4
+  m94 463: Bb3 A4 [Db4 F4]
+  m94 463.5: Bb4 [Bb3 Db4 F4]
+  m94 464: Eb4 Gb4 Cb5
+  m94 465: Bb3
+  m95 466: Bb2 Db4 F4 C5
+  m95 467: Bb3 A4 [Db4 F4]
+  m95 467.5: Bb4 [Bb3 Db4 F4]
+  m95 468: Eb4 Gb4 C5
+  m95 469: Bb3
+  m96 470: Bb2 Db4 F4 C5   <== the moment
+  m96 471: Bb3 A4 [Db4 F4]
+  m96 471.5: Bb4 [Bb3 Db4 F4]
+  m96 472: Eb3 Gb3 Gb4 Cb5
+  m96 473: Eb3 Gb3 Eb4 Cb5
+  m97 474: F3 Db4 Bb4
+  m97 475: F3 C4 F4 A4
+  m97 476: Bb2 Db4 F4 Bb4
+  m98 478: F3 Bb3 Db4   (last onset heard by the judging point)

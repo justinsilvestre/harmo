@@ -60,6 +60,9 @@ pub enum Sign {
     TonicAfterDominant,
     /// A common chord, with a note of the new key foreign to the old within the look-ahead.
     CommonChordBeforeAccidental,
+    /// The chord is an augmented sixth chord of the new key, its augmented sixth sounding (decision 29 of
+    /// docs/design/listener-state.md, `in_play::augmented_sixth`).
+    AugmentedSixth,
 }
 
 /// Returns the sign that brings `next`'s key into play after a history holding `held` (none at the start of
@@ -84,6 +87,13 @@ pub fn sign_of(
     }
     if diatonic_new && points_from(chord, held, key) {
         return Some(Sign::PointOfModulation);
+    }
+    if augmented_sixth_of(held, chord, (slices, index)).is_some_and(|of| of.tonic == key.tonic) {
+        if crate::engine::search::listener::fires::is_on() {
+            let at = slices[index].start;
+            crate::engine::search::listener::fires::print("aug_sixth_open", at, at, Some(key));
+        }
+        return Some(Sign::AugmentedSixth);
     }
     let is_tonic = chord.root == key.tonic && next.function.tonicized.is_none() && diatonic_new;
     let is_triad = matches!(chord.quality, Quality::Major | Quality::Minor);
@@ -111,6 +121,19 @@ fn points_from(chord: Chord, held: Key, new: Key) -> bool {
     };
     readings.is_empty() && is_opening_chord(chord, new)
         || readings.iter().any(toward) && !readings.iter().any(|f| f.category == Category::Diatonic)
+}
+
+/// Returns the key an augmented sixth chord brings in where it opens on the slice, from the members sounding there
+/// (`in_play::augmented_sixth`): the chord is named only in the key whose dominant it approaches, chromatic there,
+/// and it is itself the sign of that key, so it opens in that key as the chord at the point of modulation does,
+/// "the first chord that seems to be functioning more naturally in the second key than in the first one" (Kostka,
+/// Payne and Almén 2023, p. 304). It opens in either mode of that key: "the +6 originated in the minor mode, but it
+/// was soon found to be equally useful in major keys" (p. 383).
+fn augmented_sixth_of(held: Key, chord: Chord, (slices, index): (&[Slice], usize)) -> Option<Key> {
+    let members = crate::engine::chord::hooks::members_sounding(chord, &slices[index]);
+    let bass = slices[index].bass().map_or(chord.root, |bass| bass.tpc);
+    let heard = crate::rules::key::in_play::Heard { chord, members, bass, slices, index };
+    crate::rules::key::in_play::augmented_sixth(held, &heard)
 }
 
 /// Reports whether the vocabulary reads the chord as a diatonic chord of the key.

@@ -82,7 +82,10 @@ pub fn propose(
     held: &[Option<HeldKey>],
 ) -> Proposals {
     let fit = |reading: Reading| fit_opening(reading, &chords, moment, rules);
-    let admitted = |reading: &Reading| held.iter().any(|&key| rules.key.admits(key, reading));
+    let own_sign =
+        |reading: &Reading| config.listener_state && crate::rules::key::entry::is_own_sign(reading);
+    let admitted =
+        |reading: &Reading| own_sign(reading) || held.iter().any(|&key| rules.key.admits(key, reading));
     let all = readings(&chords, moment.slice(), rules);
     let mut openings: Vec<Opening> = all.into_iter().filter(admitted).map(fit).collect();
     if !config.listener_state {
