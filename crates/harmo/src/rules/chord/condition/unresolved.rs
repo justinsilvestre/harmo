@@ -71,6 +71,17 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     let judged = notes.filter(|(_, note)| context.is_opening || note.attacked);
     let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
     for (index, note) in outside {
+        let in_line = super::trial(32)
+            && crate::rules::chord::contradiction::states_no_chord(context.slices, context.index);
+        if (super::trial(1) || in_line)
+            && !context.is_opening
+            && follows_general_rest(context.slices, context.index)
+        {
+            if no_kind_rules_nothing() {
+                continue;
+            }
+            return Err(Ruled::NoKind);
+        }
         let line = NoteLine::of(context.slices, context.index, note);
         let held_into_chord = context.is_opening && line.held;
         let unresolved =
@@ -117,6 +128,14 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
     match (line.approach(), line.departure()) {
         (Motion::Leap(_), Motion::Leap(_)) => Verdict::AwaitsNextChord,
         (Motion::Silence, Motion::Step(_)) => resolution(context, line, NonchordKind::Appoggiatura),
+        (_, Motion::Silence)
+            if (super::trial(1)
+                || (super::trial(32)
+                    && crate::rules::chord::contradiction::states_no_chord(context.slices, onset)))
+                && ends_in_general_rest(context.slices, onset, &line.note()) =>
+        {
+            Verdict::NoKind
+        }
         (_, Motion::Silence) => Verdict::Explained,
         (_, Motion::Beyond) => Verdict::NotYetShown,
         _ => Verdict::NoKind,
@@ -190,4 +209,17 @@ fn is_triad_member(slice: &Slice, pitch_class: i32) -> bool {
             && triad.iter().any(|&interval| (root + interval).rem_euclid(12) == pitch_class)
     };
     (0..12).any(|root| [[0, 4, 7], [0, 3, 7]].iter().any(|triad| holds(root, triad)))
+}
+
+/// Reports whether nothing sounds in the slice before slice `index`: every voice rests.
+fn follows_general_rest(slices: &[Slice], index: usize) -> bool {
+    index.checked_sub(1).is_some_and(|before| slices[before].notes.is_empty())
+}
+
+/// Reports whether nothing sounds in the slice where the note struck at slice `onset` stops: every voice rests.
+fn ends_in_general_rest(slices: &[Slice], onset: usize, note: &SliceNote) -> bool {
+    let same = |n: &SliceNote| crate::score::lines::is_same_line(n, note) && n.midi == note.midi;
+    let goes_on = |slice: &Slice| slice.notes.iter().any(|n| same(n) && !n.attacked);
+    let release = (onset + 1..slices.len()).find(|&i| !goes_on(&slices[i]));
+    release.is_some_and(|i| slices[i].notes.is_empty())
 }

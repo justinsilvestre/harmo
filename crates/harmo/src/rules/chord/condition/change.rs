@@ -56,6 +56,12 @@ pub fn follow(
     let previous = previous_bass(context.slices, context.index, bass);
     let is_step_or_held =
         previous.is_some_and(|previous| matches!(motion(&previous, bass), Motion::Same | Motion::Step(_)));
+    let is_held = !bass.attacked || previous.is_some_and(|previous| motion(&previous, bass) == Motion::Same);
+    let lies_over_it =
+        context.held_bass.is_some_and(|held| held.midi.rem_euclid(12) == bass.midi.rem_euclid(12));
+    if super::trial(2) && is_held && lies_over_it {
+        return Err(Ruled::ChangeOverHeldBass);
+    }
     match is_step_or_held || !bass.attacked {
         true => Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other })),
         false => Err(Ruled::ChangeByLeap),
@@ -63,10 +69,16 @@ pub fn follow(
 }
 
 /// Returns the change in play at a chord's first slice: where the notes sounding there state another chord.
-pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
-    let bass = context.slice.bass()?;
-    let other = another_chord(context.slice, context.chord, false)?;
-    Some(ChangeInPlay { bass: bass.midi, from_start: true, other })
+pub fn enter(context: &ChordSliceContext) -> Result<Option<ChangeInPlay>, Ruled> {
+    let Some(bass) = context.slice.bass() else { return Ok(None) };
+    let Some(other) = another_chord(context.slice, context.chord, false) else { return Ok(None) };
+    if super::trial(4) && pitch_class(bass.tpc) != pitch_class(context.chord.root) {
+        return Err(Ruled::ChangeAtStart);
+    }
+    if super::trial(16) && context.chord.member_index_enharmonic(bass.tpc).is_none() {
+        return Err(Ruled::ChangeAtStart);
+    }
+    Ok(Some(ChangeInPlay { bass: bass.midi, from_start: true, other }))
 }
 
 /// Returns whether the notes of the slice bring `chord` back after the other chord, whose members' pitch
@@ -120,6 +132,11 @@ fn another_chord(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<u16>
     if !slice.notes.iter().any(|note| (note.attacked || !needs_struck) && struck_outside(note.tpc)) {
         return None;
     }
+    if super::trial(8)
+        && let Some(dyad) = outside_dyad(slice, &is_outside)
+    {
+        return Some(dyad);
+    }
     let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
     let shares_two = |members: &mut dyn Iterator<Item = Tpc>| {
         members.filter(|&tpc| chord.member_index_enharmonic(tpc).is_some()).count() >= 2
@@ -143,4 +160,21 @@ fn another_chord(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<u16>
 /// Returns whether a pitch lies a minor or major seventh above the chord's root.
 fn is_seventh_of(chord: Chord, tpc: Tpc) -> bool {
     [chord.root - 2, chord.root + 5].map(pitch_class).contains(&pitch_class(tpc))
+}
+
+/// Returns the pitch classes sounding in the slice where every note sounding lies outside the chord and they are
+/// two, a consonant interval: a dyadic subset of a major or minor triad (Condit-Schultz et al. 2018, p. 68).
+fn outside_dyad(slice: &Slice, is_outside: &dyn Fn(Tpc) -> bool) -> Option<u16> {
+    if !slice.notes.iter().all(|note| is_outside(note.tpc)) {
+        return None;
+    }
+    let classes = slice.notes.iter().fold(0u16, |set, note| set | 1 << pitch_class(note.tpc));
+    if classes.count_ones() != 2 {
+        return None;
+    }
+    let holds = |root: u16, triad: [u16; 3]| {
+        let members = triad.iter().fold(0u16, |set, interval| set | 1 << ((root + interval) % 12));
+        classes & !members == 0
+    };
+    (0..12).any(|root| holds(root, [0, 4, 7]) || holds(root, [0, 3, 7])).then_some(classes)
 }
