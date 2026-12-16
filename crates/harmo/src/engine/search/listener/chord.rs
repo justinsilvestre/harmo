@@ -9,7 +9,7 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
 use crate::rules::chord::condition::{Ruled, hear};
-use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
+use crate::rules::chord::contradiction::{notes_pointing_away, points_to_new_chord, states_no_chord};
 use crate::rules::chord::line::{line_heard, may_imply};
 use crate::score::slicing::Slice;
 use crate::score::thin_texture::MOST_SOUNDING_TOGETHER;
@@ -76,7 +76,9 @@ impl ChordsHeard {
     pub fn enters(&self, moment: &Moment, hypothesis: &PendingKeyHypothesis, chord: Chord) -> bool {
         let enters = match entry_read(moment, hypothesis.previous) {
             EntryRead::Free => true,
-            EntryRead::PointsAway(points) => points && self.line.is_none_or(|line| may_imply(chord, line)),
+            EntryRead::PointsAway(pointing) => {
+                holds_any(chord, pointing) && self.line.is_none_or(|line| may_imply(chord, line))
+            }
             EntryRead::Implied(before) => fits_better(moment.slices, moment.index, chord, before),
         };
         if !enters && super::fires::is_on() {
@@ -114,8 +116,8 @@ fn bass_moves(slices: &[Slice], index: usize) -> bool {
 pub enum EntryRead {
     /// Nothing: the chord opens the piece.
     Free,
-    /// Whether the notes point away from the chord held.
-    PointsAway(bool),
+    /// The pitch classes of the notes that point away from the chord held, one bit each.
+    PointsAway(u16),
     /// The chord held, where the notes state no chord and the trial of decision 13's alternative is on: a new
     /// chord enters only where the notes fit it better than the chord held, as `chord.implied_harmony` decided.
     Implied(Chord),
@@ -132,15 +134,23 @@ pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
     }
     let (slices, index) = (moment.slices, moment.index);
     if states_no_chord(slices, index) {
-        return EntryRead::PointsAway(strikes_outside(&slices[index], before));
+        return EntryRead::PointsAway(struck_outside(&slices[index], before));
     }
-    EntryRead::PointsAway(points_to_new_chord(slices, index, before))
+    match points_to_new_chord(slices, index, before) {
+        true => EntryRead::PointsAway(notes_pointing_away(slices, index, before)),
+        false => EntryRead::PointsAway(0),
+    }
 }
 
-/// Reports whether a note struck at the slice lies outside the chord: where the notes state no chord, the note of
-/// the line that a chord held lacks is what points away from it.
-fn strikes_outside(slice: &Slice, chord: Chord) -> bool {
-    slice.notes.iter().any(|note| note.attacked && chord.member_index_enharmonic(note.tpc).is_none())
+/// Returns the pitch classes of the notes struck at the slice outside the chord, one bit each.
+fn struck_outside(slice: &Slice, chord: Chord) -> u16 {
+    let outside = slice.notes.iter().filter(|n| n.attacked && chord.member_index_enharmonic(n.tpc).is_none());
+    outside.fold(0, |bits, note| bits | 1 << note.midi.rem_euclid(12))
+}
+
+/// Reports whether the chord holds one of the pitch classes of the set.
+fn holds_any(chord: Chord, classes: u16) -> bool {
+    chord.members().any(|tpc| classes & 1 << crate::pitch::pitch_class(tpc) != 0)
 }
 
 /// How far ahead the notes are read for the harmony a line implies, in quarter notes, as `chord.implied_harmony`
