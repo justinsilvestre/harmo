@@ -241,8 +241,6 @@ export interface JointOffer {
   recalled?: boolean;
   /** True for a reading whose hearing a new chord merged away since the moment, offered at its standing. */
   merged?: boolean;
-  /** For another option or answer of a reading listed before it, that reading's place in the list. */
-  same_reading_as?: number;
   trace: TraceEntry[];
   /** Where the segment of the offering hypothesis begins and ends as heard by then. */
   span?: [number, number];

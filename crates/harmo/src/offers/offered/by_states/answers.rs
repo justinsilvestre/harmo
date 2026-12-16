@@ -77,7 +77,7 @@ fn parallel_mode(heard: &Heard, holder: KeyHypothesisId, label: &Label) -> Optio
 }
 
 /// The keys in play for the holder's history at the moment: its own, or those of the hypothesis it grew from there.
-pub fn keys_at_moment(heard: &Heard, holder: KeyHypothesisId) -> Option<KeyPlay> {
+fn keys_at_moment(heard: &Heard, holder: KeyHypothesisId) -> Option<KeyPlay> {
     let after = heard.first_stored_after(heard.now());
     let mut hypothesis = holder;
     while hypothesis != KeyHypothesisId::NONE && hypothesis.0 >= after {

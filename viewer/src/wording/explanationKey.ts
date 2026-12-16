@@ -60,20 +60,7 @@ export function keySection(input: ExplanationInput, question: Question): Explana
     );
   const settle = settleSentence(input, away);
   if (settle) sentences.push(settle);
-  if (isOneReading(input, [home, away]))
-    sentences.push(
-      sentence(
-        `Both name the chord as it is heard, so either is a correct analysis: whether the music turns to ${keyWords(keys[1]!)} or is heard within ${keyWords(keys[0]!)} is a matter of hearing.`,
-        [],
-      ),
-    );
   return { title: `${keyWords(keys[0]!)} or ${keyWords(keys[1]!)}?`, sentences };
-}
-
-/** Whether two readings offered are answers of one reading to the question of which key names the chord. */
-function isOneReading(input: ExplanationInput, [a, b]: [number, number]): boolean {
-  const reading = (offer: number) => input.offers[offer]!.same_reading_as ?? offer;
-  return reading(a) === reading(b);
 }
 
 /** Sets "On the other side," before a sentence that answers the one before it. */
