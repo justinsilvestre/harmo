@@ -1,0 +1,42 @@
+C005: quartets-beethoven-ludwig-van-op059-no2-4, measure 55, time 217.5 (quarter notes from the start)
+judging point: time 225.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V7
+chord to judge: V43/V in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 217.5
+--- expert (main)
+m54       212.00   e: i [Em]
+m54       213.50   e: V64 [BM]
+m54       214.00   e: i [Em]
+m55       216.00   e: V7 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m53 209.5: G4 C#5
+  m53 210: F#4 D#5
+  m53 210.5: F#5 [F#4]
+  m53 211: E5
+  m53 211.5: B3 D#5
+  m54 212: E3 B3 G4 E5
+  m54 212.5: F#5 [E3 B3 G4]
+  m54 213: E5
+  m54 213.5: F#4 D#5
+  m54 214: E4 E5
+  m54 214.5: G5 [E4]
+  m54 215: F#5
+  m54 215.5: B3 E5
+  m55 216: B2 F#3 B3 A4 D#5
+  m55 216.5: E5 [B2 F#3 B3 A4]
+  m55 217: F#5
+  m55 217.5: G4 G5   <== the moment
+  m55 218: F#4 A5
+  m55 218.5: B5 [F#4]
+  m55 219: C#6
+  m55 219.5: B3 D#6
+  m56 220: E3 G3 G4 E6
+  m56 221: E3 G3
+  m56 221.5: F#3 A3
+  m56 222: G3 B3
+  m56 223: A3 C4
+  m56 223.5: B3 D4
+  m57 224: C4 E4
+  m57 225: C4 E4
+  m57 225.5: D4 F#4   (last onset heard by the judging point)

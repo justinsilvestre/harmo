@@ -1,0 +1,134 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 934.25,
+  "first_frame": 7474,
+  "frames": 1,
+  "judged": "f: VII",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C002",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1392.25,
+  "first_frame": 11138,
+  "frames": 1,
+  "judged": "f: iio",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C003",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 139.25,
+  "first_frame": 1114,
+  "frames": 1,
+  "judged": "b: i64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C004",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 262.125,
+  "first_frame": 2097,
+  "frames": 1,
+  "judged": "e: iv6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C005",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1041.75,
+  "first_frame": 8334,
+  "frames": 1,
+  "judged": "g: VII64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 449.125,
+  "first_frame": 3593,
+  "frames": 1,
+  "judged": "bb: i64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C007",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1036.0,
+  "first_frame": 8288,
+  "frames": 1,
+  "judged": "bb: v",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C008",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 108.875,
+  "first_frame": 871,
+  "frames": 1,
+  "judged": "ab: iio",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C009",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 808.875,
+  "first_frame": 6471,
+  "frames": 1,
+  "judged": "bb: ii\u00f82",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C010",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 399.5,
+  "first_frame": 3196,
+  "frames": 1,
+  "judged": "g: VII",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C011",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1103.125,
+  "first_frame": 8825,
+  "frames": 1,
+  "judged": "g: VII64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ },
+ {
+  "name": "C012",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 382.125,
+  "first_frame": 3057,
+  "frames": 1,
+  "judged": "f: VI65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "side": "dropped"
+ }
+]
