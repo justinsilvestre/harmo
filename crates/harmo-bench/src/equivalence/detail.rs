@@ -7,7 +7,7 @@
 //! no Roman numeral, and Schultz et al. (2018, pp. 67–68) find analysts of the same chorale
 //! differing in this way.
 
-use crate::equivalence::pivot::{KeyChanges, shared_change};
+use crate::equivalence::pivot::{Around, KeyChanges, shared_change_around};
 use crate::equivalence::six_four::cadential_resolutions;
 use harmo::pitch::pitch_class;
 use harmo::readers::tonicization::tonicized_keys::tonicized_keys;
@@ -15,9 +15,10 @@ use harmo::score::frames::LabelRuns;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 use harmo::theory::label::equivalence::{is_same_but_inversion, is_tonic_six_four};
+use std::cell::RefCell;
 
 /// A brief run of labels between two statements of another chord.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Embellishment {
     pub start: usize,
     pub end: usize,
@@ -78,7 +79,7 @@ fn embellishment(labels: &[Option<Label>], runs: &LabelRuns, index: usize) -> Op
 /// runs and cadential six-fours found once.
 pub struct JudgedReading<'a> {
     /// The labels at each frame of the piece.
-    pub labels: &'a [Option<Label>],
+    labels: &'a [Option<Label>],
     /// The first frame of the frames the reading is read over; it gives no label outside them.
     offset: usize,
     runs: LabelRuns,
@@ -86,7 +87,27 @@ pub struct JudgedReading<'a> {
     resolutions: Vec<Option<usize>>,
     tonicized: Vec<Option<Key>>,
     key_changes: KeyChanges,
+    /// Where set, the answers that the reading has given since recording began, in order (`Answer`).
+    answers: RefCell<Option<Vec<Answer>>>,
 }
+
+/// One thing a verdict reads from a reading, with what the reading answered: each method of `JudgedReading` that
+/// tells something of the reading at a frame records one. A verdict on a label at a frame depends on the reading
+/// only through these answers, so another reading that gives the same answers to the same questions gets the same
+/// verdict (`JudgedReading::answers_alike`).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Answer {
+    Label(usize, Option<Label>),
+    Span(usize, (usize, usize)),
+    Tonicized(usize, Option<Key>),
+    Resolution(usize, Option<usize>),
+    Embellishment(usize, Option<Embellishment>),
+    TonicizedNear(Key, (usize, usize, usize), bool),
+    KeyAreas(usize, Around),
+    CommonRun(PivotGap, bool),
+}
+
+use crate::equivalence::pivot::PivotGap;
 
 impl<'a> JudgedReading<'a> {
     pub fn new(labels: &'a [Option<Label>]) -> JudgedReading<'a> {
@@ -104,7 +125,75 @@ impl<'a> JudgedReading<'a> {
             cadential_resolutions(part, &runs).into_iter().map(|r| r.map(|r| r + low)).collect();
         let tonicized = tonicized_keys(part, &runs);
         let key_changes = KeyChanges::within(part, (low, labels.len()));
-        JudgedReading { labels, offset: low, runs, embellishments, resolutions, tonicized, key_changes }
+        let answers = RefCell::new(None);
+        JudgedReading {
+            labels,
+            offset: low,
+            runs,
+            embellishments,
+            resolutions,
+            tonicized,
+            key_changes,
+            answers,
+        }
+    }
+
+    /// Records each answer the reading gives from now on, forgetting those recorded before.
+    pub fn record(&self) {
+        *self.answers.borrow_mut() = Some(Vec::new());
+    }
+
+    /// Returns the answers recorded since `record`, and records no more.
+    pub fn recorded(&self) -> Vec<Answer> {
+        self.answers.borrow_mut().take().unwrap_or_default()
+    }
+
+    /// Reports whether the reading gives each of `answers` as it was given: then whatever read them, and nothing else
+    /// of a reading, reads the same from this one.
+    pub fn answers_alike(&self, answers: &[Answer]) -> bool {
+        // The answers that read a stretch of labels are checked last, as they take longest.
+        let is_long = |answer: &&Answer| matches!(answer, Answer::TonicizedNear(..) | Answer::CommonRun(..));
+        let (long, short): (Vec<&Answer>, Vec<&Answer>) = answers.iter().partition(is_long);
+        short.into_iter().chain(long).all(|answer| {
+            *answer
+                == match *answer {
+                    Answer::Label(frame, _) => {
+                        Answer::Label(frame, self.labels.get(frame).copied().flatten())
+                    }
+                    Answer::Span(frame, _) => Answer::Span(frame, self.span_of(frame)),
+                    Answer::Tonicized(frame, _) => {
+                        Answer::Tonicized(frame, self.tonicized[self.run_of(frame)])
+                    }
+                    Answer::Resolution(frame, _) => {
+                        Answer::Resolution(frame, self.resolutions[self.run_of(frame)])
+                    }
+                    Answer::Embellishment(frame, _) => {
+                        Answer::Embellishment(frame, self.embellishments[self.run_of(frame)])
+                    }
+                    Answer::TonicizedNear(key, span, _) => {
+                        Answer::TonicizedNear(key, span, is_tonicized_near(self.labels, key, span))
+                    }
+                    Answer::KeyAreas(frame, _) => Answer::KeyAreas(frame, self.key_changes.around(frame)),
+                    Answer::CommonRun(gap, _) => Answer::CommonRun(gap, gap.is_common_run([self.labels])),
+                }
+        })
+    }
+
+    fn answer<T>(&self, value: T, answer: impl FnOnce(&T) -> Answer) -> T {
+        if let Some(answers) = self.answers.borrow_mut().as_mut() {
+            answers.push(answer(&value));
+        }
+        value
+    }
+
+    /// Returns the reading's label at the frame, if it gives one.
+    pub fn label_at(&self, frame: usize) -> Option<Label> {
+        self.answer(self.labels.get(frame).copied().flatten(), |&label| Answer::Label(frame, label))
+    }
+
+    fn span_of(&self, frame: usize) -> (usize, usize) {
+        let (start, end) = self.runs.spans[self.run_of(frame)];
+        (start + self.offset, end + self.offset)
     }
 
     /// The index of the run that the frame lies in.
@@ -114,40 +203,46 @@ impl<'a> JudgedReading<'a> {
 
     /// Returns the run of equal labels that the frame lies in, as (first frame, one past the last).
     pub fn span_at(&self, frame: usize) -> (usize, usize) {
-        let (start, end) = self.runs.spans[self.run_of(frame)];
-        (start + self.offset, end + self.offset)
+        self.answer(self.span_of(frame), |&span| Answer::Span(frame, span))
     }
 
     /// Reports whether the reading's label at the frame is written relative to `key` while the reading stays in
     /// its own key (see `tonicized_keys`).
     pub fn tonicizes_at(&self, frame: usize, key: Key) -> bool {
-        self.tonicized[self.run_of(frame)] == Some(key)
+        let tonicized = self.tonicized[self.run_of(frame)];
+        self.answer(tonicized, |&tonicized| Answer::Tonicized(frame, tonicized)) == Some(key)
     }
 
     /// Returns the frame where the cadential six-four that the frame lies in resolves to the dominant,
     /// if the frame lies in one.
     pub fn cadential_resolution_at(&self, frame: usize) -> Option<usize> {
-        self.resolutions[self.run_of(frame)]
+        self.answer(self.resolutions[self.run_of(frame)], |&resolution| Answer::Resolution(frame, resolution))
     }
 
     /// Returns the embellishing run that the frame lies in, if it lasts at most `limit` frames.
     pub fn embellishments_at(&self, frame: usize, limit: usize) -> Vec<Embellishment> {
         let found = self.embellishments[self.run_of(frame)];
+        let found = self.answer(found, |&found| Answer::Embellishment(frame, found));
         found.into_iter().filter(|e| e.end - e.start <= limit).collect()
     }
 
     /// Reports whether some label of the reading from `before` frames before the frame to `after` frames after it,
     /// read in another key, applies its chord to the tonic of `key`.
     pub fn tonicizes_near(&self, key: Key, span: (usize, usize, usize)) -> bool {
-        is_tonicized_near(self.labels, key, span)
+        self.answer(is_tonicized_near(self.labels, key, span), |&near| Answer::TonicizedNear(key, span, near))
     }
 
     /// Returns whether the reading and the expert make the same change of key, one before the frame and the other
     /// after it, at most `limit` frames apart, with only chords common to both keys between the two changes in
     /// both (`shared_change`).
     pub fn shares_change(&self, expert: (&KeyChanges, &[Option<Label>]), frame: usize, limit: usize) -> bool {
-        let gap = shared_change(expert.0, &self.key_changes, frame);
-        gap.is_some_and(|g| g.frames() <= limit && g.is_common_run([expert.1, self.labels]))
+        let around = self.answer(self.key_changes.around(frame), |&around| Answer::KeyAreas(frame, around));
+        let gap = shared_change_around(expert.0.around(frame), around);
+        let is_common = |g: PivotGap| {
+            let common = g.is_common_run([self.labels]);
+            g.is_common_run([expert.1]) && self.answer(common, |&common| Answer::CommonRun(g, common))
+        };
+        gap.is_some_and(|g| g.frames() <= limit && is_common(g))
     }
 }
 

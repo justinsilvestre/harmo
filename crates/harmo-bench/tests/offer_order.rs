@@ -2,7 +2,10 @@
 //! (docs/measures.md, "Keeping a change"). Each piece below is benched with the readings offered at each moment, and
 //! the readings that stand for each key and chord offered by layer, listed in other orders
 //! (`EvalConfig::offer_order`); every figure of the checks, the earned figures, and the verdicts on each reading in
-//! the offered lists must stay the same.
+//! the offered lists must stay the same. So must they where the pool that the readings are offered from holds its
+//! hypotheses in another order (`OfferConfig::pool_order`): in the search that holds a listener state, its states
+//! and pasts in any order, since that order carries no preference; in the default engine, the hypotheses that score
+//! alike in another order among themselves.
 //!
 //! Where one reading is offered at each moment, all from one reading of the piece, a reading judged as offered
 //! (`offered::contexts`) must get the verdicts it gets as a sequence of labels judged as one reading of the piece;
@@ -13,6 +16,7 @@
 
 use crate::common::{Setup, corpus_manifest, default_setup, is_evidence_run, listener_states_setup};
 use harmo::engine::search::analyze;
+use harmo::offers::config::OfferConfig;
 use harmo_bench::checks::CHECKS;
 use harmo_bench::headline::figures::{Figure, PieceCounts, Ratio};
 use harmo_bench::offered::contexts::Offer;
@@ -49,6 +53,18 @@ fn no_check_of_the_default_engine_depends_on_the_order_of_the_readings_offered()
 fn no_check_of_the_listener_states_depends_on_the_order_of_the_readings_offered() {
     if is_evidence_run("no_check_of_the_listener_states_depends_on_the_order_of_the_readings_offered") {
         assert_order_free(listener_states_setup);
+    }
+}
+
+#[test]
+fn no_check_of_the_default_engine_depends_on_the_order_of_the_pool() {
+    assert_pool_order_free(default_setup);
+}
+
+#[test]
+fn no_check_of_the_listener_states_depends_on_the_order_of_the_pool() {
+    if is_evidence_run("no_check_of_the_listener_states_depends_on_the_order_of_the_pool") {
+        assert_pool_order_free(listener_states_setup);
     }
 }
 
@@ -105,6 +121,35 @@ fn assert_order_free(setup: Setup) {
         }
     }
     assert!(differences.is_empty(), "the order of the readings offered changes:\n{}", differences.join("\n"));
+}
+
+fn assert_pool_order_free(setup: Setup) {
+    let Some(manifest) = corpus_manifest() else {
+        eprintln!("no corpus in data/: the order of the pool not checked");
+        return;
+    };
+    let entries: Vec<_> = manifest.pieces.iter().filter(|p| PIECES.contains(&p.id.as_str())).collect();
+    let (pieces, errors) = load_pieces(&manifest, &entries);
+    assert!(errors.is_empty(), "pieces failed to load: {errors:?}");
+    let (rules, offers) = setup();
+    let mut differences = Vec::new();
+    for piece in &pieces {
+        let config = |pool_order| EvalConfig {
+            offers: OfferConfig { pool_order, ..offers.clone() },
+            ..EvalConfig::default()
+        };
+        let offered = evaluate_piece(piece, &rules, &config(None));
+        for seed in SEEDS {
+            let reordered = evaluate_piece(piece, &rules, &config(Some(seed)));
+            differences
+                .extend(figures_differing(&offered, &reordered).map(|d| format!("{} {seed}: {d}", piece.id)));
+            if let Some(frame) = list_differing(&offered.offered_lists, &reordered.offered_lists) {
+                differences
+                    .push(format!("{} {seed}: the verdicts offered at frame {frame} differ", piece.id));
+            }
+        }
+    }
+    assert!(differences.is_empty(), "the order of the pool changes:\n{}", differences.join("\n"));
 }
 
 /// The figures that the checks judge, with the earned figures and the readings offered per moment.

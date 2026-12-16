@@ -106,7 +106,7 @@ pub fn key_relation(
     frame: usize,
     (related, judged): (bool, Judged),
 ) -> KeyVerdict {
-    let (Some(label), Some(truth)) = (reading.labels[frame], view.labels[frame]) else {
+    let (Some(label), Some(truth)) = (reading.label_at(frame), view.labels[frame]) else {
         return KeyVerdict::Unexplained;
     };
     let reach = view.judging.pivot_frames;
@@ -157,7 +157,7 @@ pub fn key_category(
     judging: (bool, Judged),
 ) -> Option<Category> {
     let truth = view.labels.get(frame).copied().flatten()?;
-    let Some(label) = reading.labels[frame] else {
+    let Some(label) = reading.label_at(frame) else {
         return Some(Category::Unexplained);
     };
     if label.key == truth.key {
