@@ -289,25 +289,12 @@ impl Futures {
 impl Futures {
     /// The keys that a hypothesis, or a state that follows it by the report point, holds as a key area and not only
     /// as the goal of an applied chord (decision 17): the key established, a local tonic that came in by a sign
-    /// other than an applied chord, one in which a cadence is open, or one that an applied chord brought in and that
-    /// stays in play as a further chord begins after the chord the applied chord resolves to.
+    /// other than an applied chord, or one in which a cadence is open.
     fn areas_through(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> Keys {
         let find = || {
-            let chord = heard.segment(hypothesis).heard.chord;
-            let resolved = Keys::at_resolution(heard, hypothesis);
             let each = self.next_of(hypothesis).iter();
-            each.fold(Keys::areas_of(heard, hypothesis), |found, &(next, link)| {
-                let begins = match link {
-                    Link::Extends => false,
-                    Link::Opens => true,
-                    Link::Merged => heard.segment(next).heard.chord != chord,
-                };
-                let stays = match begins {
-                    true => Keys(resolved.0 & Keys::at_resolution(heard, next).0),
-                    false => Keys::default(),
-                };
-                found.with(stays).with(self.areas_through(heard, next))
-            })
+            let own = Keys::areas_of(heard, hypothesis);
+            each.fold(own, |found, &(next, _)| found.with(self.areas_through(heard, next)))
         };
         match self.index(hypothesis) {
             Some(at) => *self.areas[at].get_or_init(find),
@@ -335,13 +322,6 @@ impl Keys {
 
     fn holds(self, key: Key) -> bool {
         self.0 & Keys::of(key).0 != 0
-    }
-
-    /// The local tonics a hypothesis holds while the chord an applied chord resolves to sounds.
-    fn at_resolution(heard: &Heard, hypothesis: KeyHypothesisId) -> Keys {
-        let Some(keys) = heard.keys_in_play(hypothesis) else { return Keys::default() };
-        let locals = keys.play.locals.each().filter(|&(_, stage)| stage == Tonicized::AtResolution);
-        locals.filter_map(|(local, _)| local).fold(Keys::default(), |found, key| found.with(Keys::of(key)))
     }
 
     /// The keys a hypothesis holds as a key area in itself (`Futures::areas_through`).
