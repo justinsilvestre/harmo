@@ -104,11 +104,6 @@ impl<'a> Heard<'a> {
         start < self.end - 1e-6
     }
 
-    /// How many melody notes have begun so far.
-    pub fn melody_count(&self) -> usize {
-        self.melody.len()
-    }
-
     /// The melody notes begun so far, in order. A note still sounding is cut off at the end of the music heard.
     pub fn melody_note(&self, index: usize) -> Option<MelodyNote> {
         let note = *self.melody.get(index)?;
