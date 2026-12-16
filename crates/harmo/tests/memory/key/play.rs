@@ -162,6 +162,31 @@ fn a_chord_after_the_applied_chords_goal_ends_its_local_tonic() {
     assert_eq!(play_through(major("C"), &steps, 1).in_play(), None);
 }
 
+/// C, then A7 as V7/ii in C, then D minor as ii in C: D minor heard as a tonicization.
+fn supertonic_tonicized() -> Vec<Step> {
+    let c = major("C");
+    vec![
+        step("C", Quality::Major, diatonic(c)),
+        step("A", Quality::DominantSeventh, applied(c, minor("D"))),
+        step("D", Quality::Minor, diatonic(c)),
+    ]
+}
+
+#[test]
+fn a_chord_of_the_local_key_alone_after_its_goal_keeps_it_in_play() {
+    let steps = with(supertonic_tonicized(), step("G", Quality::Minor, diatonic(minor("D"))));
+    assert_eq!(play_through(major("C"), &steps, 1).in_play(), Some(minor("D")));
+}
+
+#[test]
+fn a_local_key_kept_by_a_chord_of_its_own_lasts_through_a_common_chord() {
+    let steps = with(
+        with(supertonic_tonicized(), step("G", Quality::Minor, diatonic(minor("D")))),
+        step("C", Quality::Major, diatonic(minor("D"))),
+    );
+    assert_eq!(play_through(major("C"), &steps, 1).in_play(), Some(minor("D")));
+}
+
 #[test]
 fn the_dominant_key_stays_in_play_while_its_raised_fourth_is_heard_last() {
     let steps = with(tonicized(), step("C", Quality::Major, diatonic(major("C"))));

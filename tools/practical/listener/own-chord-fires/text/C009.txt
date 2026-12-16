@@ -1,0 +1,26 @@
+C009: quartets-beethoven-ludwig-van-op059-no2-4, measure 173, time 690 (quarter notes from the start)
+judging point: time 698 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: V2 in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 690
+--- expert (main)
+m172      684.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m171 682: Bb5 [Bb2 F3 D4]
+  m171 683.5: G5 [Bb2 F3 D4]
+  m172 684: F5 [Bb2 F3 D4]
+  m172 685.5: Eb5 [Bb2 F3 D4]
+  m172 686: D5 [Bb2 F3 D4]
+  m172 687.5: C5 [Bb2 F3 D4]
+  m173 688: Bb4 [Bb2 F3 D4]
+  m173 689.5: A4 [Bb2 F3 D4]
+  m173 690: Bb4 [Bb2 F3 D4]   <== the moment
+  m173 691: G3 Eb4 [Bb2]
+  m173 691.5: A3 G4 [Bb2 Eb4]
+  m174 692: Bb3 D4 F4 [Bb2]
+  m174 695: Bb4 [Bb2 Bb3 D4]
+  m174 695.5: C5 [Bb2 Bb3 D4]
+  m175 696: D5 [Bb2 Bb3 D4]
+  m175 697.5: C5 [Bb2 Bb3 D4]
+  m175 698: Bb4 [Bb2 Bb3 D4]   (last onset heard by the judging point)

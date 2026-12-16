@@ -1,0 +1,26 @@
+C017: quartets-beethoven-ludwig-van-op130-2, measure 42, time 219 (quarter notes from the start)
+judging point: time 227 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V
+chord to judge: III in d (D minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 219
+--- expert (main)
+m42       214.00   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m41 211: Bb2 D4 F4 Bb5
+  m41 212: Bb2 D4 F4 A5
+  m41 213: Bb2 D4 F4 Bb5
+  m42 214: F5
+  m42 215: A5
+  m42 216: C6
+  m42 217: F2 A3 F4 C6
+  m42 218: F2 A3 F4 B5
+  m42 219: F2 A3 F4 C6   <== the moment
+  m43 220: F5
+  m43 221: Bb5
+  m43 222: D6
+  m43 223: Bb3 D4 F4 D6
+  m43 224: Bb3 D4 F4 C6
+  m43 225: Bb3 D4 F4 D6
+  m44 226: A5
+  m44 227: C6   (last onset heard by the judging point)

@@ -18,8 +18,8 @@ use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
-    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, settle_mode,
-    sign_of_new_key,
+    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_own_chord, is_tonic_triad, lead_of,
+    settle_mode, sign_of_new_key,
 };
 use crate::rules::key::opening::holds_notes_so_far;
 use crate::rules::key::sign::has_accidental_ahead;
@@ -322,7 +322,7 @@ impl One {
             (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
         let (start, at) = (segment.heard.start as usize, slice_reached(segment, slices));
         let heard = Heard { chord, members, bass, slices, index: at };
-        let before = self.settle(slices, at, start).past_applied(at == start, slices, at);
+        let before = self.settle(slices, at, start).past_applied(at == start, &heard);
         let mut play = One { lead: lead_of(chord, bass, members), ..before };
         play.opening &= !settles(before.lead, &heard, before.established);
         let (held, local) = (before.established, before.in_play);
@@ -402,15 +402,25 @@ impl One {
     /// the raised one: "the consistent use of accidentals that distinguish the second key from the first key" is
     /// among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299). The trial of
     /// decision 17's alternative (`Alternative::DominantKeyLapses`) lets it lapse as any local tonic does.
-    fn past_applied(self, begins: bool, slices: &[Slice], at: usize) -> One {
+    ///
+    /// Where the chord that begins is the local key's own and not the key held's (`is_own_chord`), that is a
+    /// further sign of the local key, and it stays in play as a key brought in by any other sign does.
+    fn past_applied(self, begins: bool, heard: &Heard) -> One {
         if !begins || self.cadence_open {
             return self;
         }
+        let (slices, at) = (heard.slices, heard.index);
         let stays = self.tonicized == Tonicized::AtResolution
             && self.in_play.is_some_and(|local| is_dominant_key(local, self.established))
             && raised_fourth_last(self.established, slices, at);
         if stays {
             return self;
+        }
+        let own = self.tonicized == Tonicized::AtResolution
+            && !is_on(Alternative::LapseAtOwnChord)
+            && self.in_play.is_some_and(|local| is_own_chord(local, self.established, heard));
+        if own {
+            return One { tonicized: Tonicized::AtApplied, ..self };
         }
         match self.tonicized {
             Tonicized::No => self,

@@ -181,6 +181,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::LineRests, v != 0.0),
     },
     Setting {
+        name: "listener_alt_subtonic_neighbour",
+        get: |c| alternative_switch(c, Alternative::SubtonicNeighbour),
+        set: |c, v| set_alternative(c, Alternative::SubtonicNeighbour, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_lapse_at_own_chord",
+        get: |c| alternative_switch(c, Alternative::LapseAtOwnChord),
+        set: |c, v| set_alternative(c, Alternative::LapseAtOwnChord, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

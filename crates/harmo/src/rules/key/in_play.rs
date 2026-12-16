@@ -25,7 +25,8 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::sign::{resolves_to_dominant, sounds_foreign_members};
-use crate::score::slicing::Slice;
+use crate::score::lines::{Adjacent, previous_in_line};
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
@@ -217,7 +218,10 @@ pub fn raised_sixth_rises(minor: Key, slices: &[Slice], index: usize) -> bool {
     minor.mode == Mode::Minor && raised_sixth_rises_to(minor.tonic + 3, minor.tonic - 2, slices, index)
 }
 
-/// Reports whether a note `to` struck on slice `index` follows `from` a semitone below in its own line.
+/// Reports whether a note `to` struck on slice `index` follows `from` a semitone below in its own line, where `from`
+/// is no lower neighbour of `to`. A neighbour "is used to embellish a single tone, which is heard both before and
+/// after the neighbor", and a chromatic lower neighbour "acts as a leading tone to the tone it ornaments" (Kostka,
+/// Payne and Almén 2023, p. 196): it leads to that tone, not to a key whose leading tone it is.
 fn raised_sixth_rises_to(from: Tpc, to: Tpc, slices: &[Slice], index: usize) -> bool {
     let (Some(slice), Some(before)) = (slices.get(index), index.checked_sub(1).and_then(|i| slices.get(i)))
     else {
@@ -229,8 +233,19 @@ fn raised_sixth_rises_to(from: Tpc, to: Tpc, slices: &[Slice], index: usize) -> 
                 && prior.voice == note.voice
                 && prior.tpc == from
                 && prior.midi + 1 == note.midi
+                && (is_on(Alternative::SubtonicNeighbour)
+                    || !is_lower_neighbour(prior, note, (slices, index - 1)))
         })
     })
+}
+
+/// Reports whether `prior`, sounding on slice `at`, comes after `note`'s own pitch in its line, so that it is a
+/// lower neighbour of `note`.
+fn is_lower_neighbour(prior: &SliceNote, note: &SliceNote, (slices, at): (&[Slice], usize)) -> bool {
+    match previous_in_line(slices, at, prior) {
+        Adjacent::Note { slice, index } => slices[slice].notes[index].midi == note.midi,
+        Adjacent::Silence | Adjacent::Beyond => false,
+    }
 }
 
 /// Reports whether the trial of decision 8's alternative waives, for this key, the notes foreign to the key held
@@ -251,6 +266,18 @@ pub fn goes_on_in(held: Key, local: Key, lead: Option<Lead>, heard: &Heard) -> b
     let is_tonic = tonic_triad_key(heard).is_some_and(|key| key.tonic == held.tonic);
     let after_dominant = lead.is_some_and(|lead| lead.goal == held.tonic && lead.root != local.tonic);
     of_held_alone || is_tonic && after_dominant
+}
+
+/// Reports whether the chord is the local key's own and not the key held's, its notes foreign to the key held
+/// sounding: the music goes on in the local key, as a chord the key held has and the local key lacks shows it
+/// going on in the key held (`goes_on_in`). It is the sign of a key at "the point of modulation", which "often
+/// ... contains an accidental not found in the first key", in a chord that functions "more naturally in the
+/// second key than in the first one" (Kostka, Payne and Almén 2023, p. 304).
+pub fn is_own_chord(local: Key, held: Key, heard: &Heard) -> bool {
+    let chord = heard.chord;
+    is_diatonic(chord, local)
+        && !is_diatonic(chord, held)
+        && sounds_foreign_members(chord, held, heard.slices, heard.index)
 }
 
 /// Returns the key of the authentic cadence that the chord completes: a root-position dominant, then its tonic
