@@ -1,0 +1,290 @@
+[
+ {
+  "name": "C001",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "F#5 is a passing tone in the A melodic-minor scale run (E F# G# A) over A minor (A C E at 804 and 811); no F# diminished harmony forms.",
+  "key_verdict": "plausible",
+  "key_relation": "key reached just after the moment"
+ },
+ {
+  "name": "C002",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only the Bb1 bass with A and C neighbours sounds, then A Eb F over the Bb pedal and Bb D F; no G is ever heard, so a G minor seventh is not there.",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key"
+ },
+ {
+  "name": "C003",
+  "verdict": "doubtful",
+  "relation": "another inversion, diminished in place of minor",
+  "confidence": "low",
+  "reason": "The bare line B C# D has no F at all, and F# sounded in m88; a B diminished chord is unsupported in quality, and the moment itself is B, the lowest note of its group, not D.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated (minor third above)"
+ },
+ {
+  "name": "C004",
+  "verdict": "doubtful",
+  "relation": "diminished in place of minor",
+  "confidence": "low",
+  "reason": "Only B, C#/C and D sound in a bare line; B is the root-like lowest note, but the F that would make it diminished never sounds and F# was heard just before.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated (minor third above)"
+ },
+ {
+  "name": "C005",
+  "verdict": "doubtful",
+  "relation": "another inversion, diminished in place of minor",
+  "confidence": "low",
+  "reason": "The moment is B3, the low note of a B C# D figure; D as bass and F as fifth are both unsupported, F never sounding.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated (minor third above)"
+ },
+ {
+  "name": "C006",
+  "verdict": "doubtful",
+  "relation": "diminished in place of minor",
+  "confidence": "low",
+  "reason": "The bare line B C# D, then B C D, gives only a B-D third; no F sounds to make it B diminished.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated (minor third above)"
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only D, E and F naturals sound in the bare line; no C, E and A# (the Italian sixth of E) are there.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C008",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "medium",
+  "reason": "The C minor chord at 416 is prolonged by the line C D Eb F F# G; F#5 at the moment is a chromatic neighbour to G within that span.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C009",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The line D5, then D E F with F on the strong beats, contains no C, E and G together; F natural and D are not a C major chord.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C010",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The line D E F gives D and F; a C major chord over E is not formed, E being only a passing note.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C011",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "confidence": "low",
+  "reason": "F falls on the downbeats of the D E F figure, so an F-based sonority is arguable, but no A or C sounds to make it an F major triad.",
+  "key_verdict": "doubtful",
+  "key_relation": "relative key"
+ },
+ {
+  "name": "C012",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#5 is a chromatic neighbour to G in a C minor span; no A or C-with-F# diminished triad forms.",
+  "key_verdict": "wrong",
+  "key_relation": "subtonic key"
+ },
+ {
+  "name": "C013",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The moment is E5 in an A melodic-minor run over A minor; E natural excludes A diminished (A C Eb).",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F2 is the bass of the F major chord at 1364 (A F C); A natural and the absence of Bb and Ab rule out a Bb seventh over F.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#6 is a melody note over E minor (E G B at 1212); no A# or C# sounds, so there is no F# dominant seventh.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C016",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#4 is a neighbour between E minor (1572) and E4, followed by B7; no D, A and C form a D seventh.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C017",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The harmony is E Bb C (C7 over E) with G5 as melody; E natural in the bass excludes G minor over Bb.",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic key"
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Gb octaves sound at the moment; no Db, F or Ab is heard.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C019",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Gb octaves sound after F octaves; Gb is not in Bb minor's triad (Bb Db F).",
+  "key_verdict": "plausible",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C020",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The bare line B C# D lacks G and E#; D natural is not part of a French sixth in B.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C021",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "At the moment E minor (1212) still holds and F#6 is a passing note; the B7 (D# B F# A) arrives only at 1216.",
+  "key_verdict": "doubtful",
+  "key_relation": "relative key"
+ },
+ {
+  "name": "C022",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Gb octaves sound; no F, Ab or Cb forms a diminished chord.",
+  "key_verdict": "doubtful",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C023",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "A minor is right (A C E at 804 and 811), but its bass is A3; E5 at the moment is a melody note in the run, not a bass.",
+  "key_verdict": "wrong",
+  "key_relation": "subtonic key"
+ },
+ {
+  "name": "C024",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Gb octaves sound; no F, Ab and C form F minor over C.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C025",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "B octaves in the bass, then A and D# form B7; no C#, E and G# sound at the moment.",
+  "key_verdict": "doubtful",
+  "key_relation": "relative key"
+ },
+ {
+  "name": "C026",
+  "verdict": "doubtful",
+  "relation": "diminished in place of minor",
+  "confidence": "low",
+  "reason": "Only a B-D third with C#/C passing sounds; no F is ever heard to make B diminished, and F# sounded earlier.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated (minor third above)"
+ },
+ {
+  "name": "C027",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "C5 is a step in the A melodic-minor run over A minor (A C E at 804); no G sounds for a C major chord.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C028",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The harmony is E minor over G (G3 B4 B5 E4 at 812); B natural excludes E diminished (E G Bb).",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C029",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F2 is the bass of the F major chord just struck; no D or A-bass D minor chord sounds.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C030",
+  "verdict": "doubtful",
+  "relation": "diminished in place of minor",
+  "confidence": "low",
+  "reason": "The bare line B C# D, then B C D, gives only a B-D third; F never sounds to make B diminished.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated (minor third above)"
+ },
+ {
+  "name": "C031",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Eb5 sounds at the moment, then D and C; Eb is not in Bb minor's triad and no F bass sounds.",
+  "key_verdict": "plausible",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C032",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "A3 C4 is the A minor chord of the bar (A C E at 240 to 242); G major over B is not formed, B D being passing.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ }
+]

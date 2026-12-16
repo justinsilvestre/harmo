@@ -1,0 +1,29 @@
+C016: quartets-beethoven-ludwig-van-op059-no2-4, measure 394, time 1573.5 (quarter notes from the start)
+judging point: time 1581.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: V65/V in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1573.5
+--- expert (main)
+m392     1567.50   e: V7 [BMm7]
+m393     1568.00   e: i [Em]
+m393     1571.50   e: V7 [BMm7]
+m394     1572.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m392 1565.5: A5
+  m392 1566: G5
+  m392 1567.5: B2 D#4 A4 F#5
+  m393 1568: E3 E4 G4 E5
+  m393 1569.5: C5
+  m393 1570: B4
+  m393 1571.5: B2 F#3 D#4 A4
+  m394 1572: E3 G3 E4 G4
+  m394 1573.5: F#4   <== the moment
+  m394 1574: E4
+  m394 1575.5: B2 F#3 A3 D#4
+  m395 1576: E3 G3 B3 E4
+  m395 1577.5: D#4
+  m395 1578: E4
+  m395 1579.5: C3 G3 Bb3 E4
+  m396 1580: F3 A3 C4 F4
+  m396 1581.5: E4   (last onset heard by the judging point)

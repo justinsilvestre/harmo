@@ -1,0 +1,290 @@
+[
+ {
+  "name": "C001",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#5 is a passing note in the bare line E-F#-G#-A that leads to the A minor chord (A3 E4 C5) at 811; no A or C sounds with it, so F#-A-C is not the harmony.",
+  "key_verdict": "plausible",
+  "key_relation": "key reached just after the moment"
+ },
+ {
+  "name": "C002",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Bar 368 is the Bb bass alone (Bb1 with neighbours A1, C2) resolving the F7 of bar 367; no G sounds, so G-Bb-D-F is not the harmony.",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key"
+ },
+ {
+  "name": "C003",
+  "verdict": "doubtful",
+  "relation": "different chord quality and position",
+  "confidence": "low",
+  "reason": "The bare line B-C#-D shares B and D with B-D-F, but no F sounds and the B minor chord with F# just before makes the diminished quality strained; B, not D, starts the figure.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C004",
+  "verdict": "doubtful",
+  "relation": "different chord quality",
+  "confidence": "low",
+  "reason": "Only B and D sound in the B-C#-D / B-C-D line; F never sounds, so a diminished triad on B is arguable only from the C natural that appears at 371.5.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C005",
+  "verdict": "doubtful",
+  "relation": "different chord quality and position",
+  "confidence": "low",
+  "reason": "The line B3-C#4-D4 gives only B and D; no F sounds and the moment is B on its beat, so a diminished first inversion strains.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C006",
+  "verdict": "doubtful",
+  "relation": "different chord quality",
+  "confidence": "low",
+  "reason": "The line D5-B4-C5-D5 now has C natural, which weakens B minor, but no F sounds; B-D-F rests on a dyad.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only D, E, F sound in the repeated line; none of C, E with A# of an Italian sixth in E is present beyond E as a passing note.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C008",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "medium",
+  "reason": "After the cadence to C (C2 C3 C5 at 416) the line C-D-Eb-F-F#-G prolongs C minor; F#5 is a neighbour to G.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C009",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The line has D, E, F (and B, C before); no G sounds and the D-F motif does not form C-E-G.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C010",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only D, E, F sound; C major over E is not formed, and F natural with D contradicts any C-E-G reading.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C011",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "confidence": "low",
+  "reason": "F falls on each downbeat of the D-E-F figure, but D on the beats and no A or C make D minor or a bare line likelier than F major.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C012",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#5 is a neighbour to G in a line over the C minor tonic; no A or C sounds with it to form F#-A-C.",
+  "key_verdict": "wrong",
+  "key_relation": "relative major"
+ },
+ {
+  "name": "C013",
+  "verdict": "plausible",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "The bar's line E-F#-G#-A lies between two A minor chords (A3 C4 E4 at 804, A3 E4 C5 at 811); E5 belongs to A-C-E.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F2 ends the bass descent A-G-F under the F major chord (A2 F3 C4 A4 F5 C7); no Ab, Bb or D sound.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#6 is a passing note in the melody over the E minor chord (E3 B3 E4 G4 B4) at 1212; no A# or C# sounds.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C016",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#4 is a passing note between the E minor chord and the B7 chord (B2 F#3 A3 D#4); no D, A or C forms D7.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C017",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "G5 is the turn note over the C7 chord in first inversion (E3 Bb3 C4); no D sounds and E natural contradicts G minor.",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic key"
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Gb octaves sound, after F octaves; Gb is not in Db-F-Ab.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C019",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The moment is bare Gb octaves after F octaves; Gb is not in Bb-Db-F.",
+  "key_verdict": "plausible",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C020",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only B, C#, D sound in the line; none of G or E# of a French sixth in B is present.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C021",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#6 is a passing note over the E minor chord at 1212; no A# or C# sounds.",
+  "key_verdict": "wrong",
+  "key_relation": "relative major"
+ },
+ {
+  "name": "C022",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Gb octaves sound; Gb is not in F-Ab-Cb.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C023",
+  "verdict": "doubtful",
+  "relation": "another inversion of the sounding chord",
+  "confidence": "low",
+  "reason": "E5 belongs to A minor framed by A-C-E chords at 804 and 811, but the A3 bass of those chords makes a 64 position strained.",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key"
+ },
+ {
+  "name": "C024",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Gb octaves sound; Gb is not in F-Ab-C.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C025",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "B1 B2 with A3 D#4 make B7 resolving to E; no C# or G# forms C# minor.",
+  "key_verdict": "wrong",
+  "key_relation": "relative minor"
+ },
+ {
+  "name": "C026",
+  "verdict": "doubtful",
+  "relation": "different chord quality",
+  "confidence": "low",
+  "reason": "Only B and D sound in the line; F never sounds, so B-D-F is arguable only from the C natural that follows at 371.5.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C027",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "C5 lies in the line after the A minor chord (A3 C4 E4) at 804; no G sounds to make C major.",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key"
+ },
+ {
+  "name": "C028",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "medium",
+  "reason": "The moment's G5 sits over the G3 B4 E4 chord of 812, E minor in first inversion, which is E-G-B with G in the bass.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C029",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F2 ends the bass descent under the F major chord (A natural, C); no D sounds and F, not A, is the bass.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C030",
+  "verdict": "doubtful",
+  "relation": "different chord quality",
+  "confidence": "low",
+  "reason": "D3 on the downbeat and B3 after give only B and D; no F sounds, and C# in the line still points to B minor.",
+  "key_verdict": "doubtful",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C031",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "The moment is a lone Eb5, then D5 and C5; Eb is not in F-Bb-Db and nothing supports an F bass.",
+  "key_verdict": "plausible",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C032",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "A3 C4 at the moment, then B3 D4 and C4 E4 A4, prolong A minor; G major over B is not formed.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ }
+]

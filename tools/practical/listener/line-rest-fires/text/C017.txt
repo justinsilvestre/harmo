@@ -1,0 +1,41 @@
+C017: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 365, time 973.5 (quarter notes from the start)
+judging point: time 981.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V65/V | Bb: V65/V
+chord to judge: v6 in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 973.5
+--- expert (main)
+m363      966.50   Bb: viio7/vi [F#dd7]
+m364      967.50   Bb: vi [Gm]
+m365      971.50   Bb: V65/V [CMm7]
+--- expert (B)
+m363      966.50   Bb: viio/vi [F#d]
+m364      967.50   Bb: vi [Gm]
+m365      971.50   Bb: V65/V [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m363 965.5: A4
+  m363 966.5: F#3 C4 A4 Eb5
+  m364 967.5: G3 Bb3 Bb4 D5
+  m364 968.5: Bb5
+  m364 968.75: A5
+  m364 969: Bb5
+  m364 969.25: C6
+  m364 969.5: Bb5
+  m365 971.5: E3 Bb3 C4
+  m365 972.5: G5
+  m365 972.75: F#5
+  m365 973: G5
+  m365 973.25: A5
+  m365 973.5: G5   <== the moment
+  m366 975.5: F3 Bb3 D4
+  m366 976.5: F5
+  m366 976.75: E5
+  m366 977: F5
+  m366 977.25: G5
+  m366 977.5: F5
+  m367 979.5: F2 C3 Eb3
+  m367 980.5: F4
+  m367 980.75: E4
+  m367 981: F4
+  m367 981.25: G4
+  m367 981.5: F4   (last onset heard by the judging point)
