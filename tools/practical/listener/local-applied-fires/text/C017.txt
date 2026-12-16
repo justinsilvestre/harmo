@@ -1,0 +1,33 @@
+C017: quartets-beethoven-ludwig-van-op059-no2-4, measure 211, time 841.5 (quarter notes from the start)
+judging point: time 849.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: V43/vi in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 841.5
+--- expert (main)
+m209      834.00   e: iv6 [Am]
+m210      836.00   e: V [BM]
+m210      839.00   e: viio64 [D#d]
+m211      840.00   e: V43 [BMm7]
+m211      841.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m209 834: C3 A6
+  m209 835: C4 E4 E5 [A6]
+  m210 836: B3 F#4 D#5 B6
+  m210 837: D#4 F#4 [B6]
+  m210 837.5: E4 G4 [B6]
+  m210 838: F#4 A4 [B6]
+  m210 839: C7 [F#4 A4]
+  m211 840: B6 [F#4 A4]
+  m211 841: E4 G4 E5 [B6]
+  m211 841.5: D#4 F#4 F#5 [B6]   <== the moment
+  m211 842: E4 G4 G5 [B6]
+  m211 843: C4 E4 E5 A#6
+  m212 844: B3 D#4 F#5 B6
+  m212 845: B3 D#4 F#4 B5
+  m212 845.5: E4 G4 [B3 B5]
+  m212 846: B3 F#4 A4 [B5]
+  m212 847: B3 C6 [F#4 A4]
+  m213 848: B3 B5 [F#4 A4]
+  m213 849: B3 E4 G4 [B5]
+  m213 849.5: D#4 F#4 [B3 B5]   (last onset heard by the judging point)
