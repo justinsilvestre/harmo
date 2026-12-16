@@ -1,0 +1,35 @@
+G012: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 118, time 469 (quarter notes from the start)
+judging point: time 477 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V6
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) V2/ii in A (A major)
+  b) V2 in b (B minor)
+  c) viio64/ii in A (A major)
+  d) vi2 in A (A major)
+  e) viiø2/IV in D (D major)
+  f) iii2 in D (D major)
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 469
+--- expert (main)
+m116      462.00   E: V65/ii [C#Mm7]
+m117      464.00   E: ii [F#m]
+m118      468.00   E: V6 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m116 461: C#6
+  m116 462: E#4 G#4 C#5 [C#6]
+  m116 463: B5 [E#4 G#4 C#5]
+  m117 464: F#4 A4 [C#5 B5]
+  m117 465: A5 [F#4 A4 C#5]
+  m117 466: A5
+  m117 466.5: G#5
+  m117 467: F#5
+  m117 467.5: E5
+  m118 468: D#5
+  m118 470: E5   <== the moment
+  m118 471: E#5
+  m119 472: F#5
+  m119 473: F##5
+  m119 474: G#5
+  m119 475: A5
+  m120 476: A#5
+  m120 477: B5   (last onset heard by the judging point)

@@ -1,0 +1,54 @@
+Judging a reading offered with its open question: instructions for a judge
+
+You are judging, as an experienced musician and theory teacher would, a reading of one moment in a piece
+of music. A reading names how the harmony at the moment is heard. Some questions about a harmony have more
+than one correct answer, for instance whether a short turn to another key is a brief tonicization within
+the main key or a modulation, so that a chord can be named as V/V in C or as V in G; or whether a chord
+whose third has not yet sounded is major or minor. Such a reading is offered once, with the answers it
+holds open, each written as a Roman numeral in a key. Decide whether the reading is one a listener could
+hold, and whether each of its answers is.
+
+Judge the moment as a listener could hear it once they have heard the music up to the judging point, 8
+quarter notes after the moment, looking back. The music between the moment and the judging point counts as
+evidence. Nothing after the judging point does: you are not shown it, and you should not guess at it.
+
+What you are given for each place NAME:
+
+- PLACES.json: the piece, the measure, the time of the moment in quarter notes from the start of the
+  piece, the judging point, the experts' labels at the moment (two labels where the piece has two
+  experts), and the reading's answers ("answers"), each named by a letter, such as
+  "a": "V6/III in c (C minor)".
+- text/NAME.txt: the same place as text. It lists the answers, then each expert's Roman-numeral labels over
+  the bars before the moment, up to the moment, and at every onset the notes struck there and, in
+  brackets, the notes still sounding from before (each lowest first, with octaves). Read the notes here:
+  they are exact. The onset of the moment is marked "<== the moment". The notes run on to the judging
+  point and stop there. The experts' labels after the moment are not shown; read that music from the notes.
+
+Answer three questions for each place.
+
+1. "answers": for each answer, by its letter, could a competent listener or theory teacher hear the
+   moment so, chord and key together?
+   - "plausible": yes, even if you or the experts would name it otherwise: the chord, its bass and its
+     seventh fit the harmony at the moment, and the key is one the music is in, turns to, or borrows from
+     there.
+   - "doubtful": it can be argued, but strains.
+   - "wrong": a competent musician would reject it: the notes do not form this chord, or the key is one
+     the music gives no reason to hear at the moment.
+2. "reading": taken as a whole, is the reading one a listener could hold: "acceptable" where at least one
+   answer is plausible and the answers together name one way of hearing the harmony, differing only on a
+   question a musician could leave open; "doubtful"; or "wrong" where no answer is plausible.
+3. "one_question": do the answers differ only on a question that musicians leave open, so that offering
+   them as one reading is fair ("yes"), or do some of them hear the moment in ways that are different
+   readings, one better than another ("no")?
+
+Do not defer to the experts. Decide from the notes.
+
+Write your answers as a JSON list, one object per place, in the order given:
+
+  {"name": "G001", "answers": {"a": "plausible", "b": "wrong", ...},
+   "reading": "acceptable" | "doubtful" | "wrong",
+   "one_question": "yes" | "no",
+   "confidence": "high" | "medium" | "low",
+   "reason": "one or two sentences naming the notes that decided it"}
+
+Judge every place you are given. Work through them one at a time: read the text file first, then decide.

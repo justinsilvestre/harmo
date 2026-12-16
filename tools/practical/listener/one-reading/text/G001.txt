@@ -1,0 +1,31 @@
+G001: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 26, time 102.625 (quarter notes from the start)
+judging point: time 110.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: ii
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) i in c# (C-sharp minor)
+  b) vi in E (E major)
+  c) i in C# (C-sharp major)
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 102.625
+--- expert (main)
+m25        96.00   B: I [BM]
+m25        98.00   B: V65/ii [G#Mm7]
+m26       100.00   B: ii [C#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 95: F#5
+  m25 96: F##5
+  m25 97: G#5
+  m25 98: B#3 D#4 G#4 [G#5]
+  m25 99: F#5 [B#3 D#4 G#4]
+  m26 100: C#4 E4 [G#4 F#5]
+  m26 101: E5 [C#4 E4 G#4]
+  m26 102: E5
+  m26 102.5: D#5
+  m26 103: C#5   <== the moment
+  m26 103.5: B4
+  m27 104: A#4
+  m27 106: B4
+  m27 107: B#4
+  m28 108: C#5
+  m28 109: C##5
+  m28 110: D#5   (last onset heard by the judging point)

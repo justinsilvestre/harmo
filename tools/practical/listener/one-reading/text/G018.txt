@@ -1,0 +1,63 @@
+G018: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 80, time 319 (quarter notes from the start)
+judging point: time 327 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: viio7
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) IV65 in c# (C-sharp minor)
+  b) IV6 in c# (C-sharp minor)
+  c) IV6 in C# (C-sharp major)
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 319
+--- expert (main)
+m79       312.00   B: viio7 [A#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m78 311: B2 F#4 F#5
+  m78 311.25: E3 [F#4 F#5]
+  m78 311.5: G3 E4 E5
+  m78 311.75: B3 [E4 E5]
+  m79 312: A#2 E4 E5
+  m79 312.25: E3 [E4 E5]
+  m79 312.5: G3 [E4 E5]
+  m79 312.75: C#4 [E4 E5]
+  m79 313: A#2 [E4 E5]
+  m79 313.25: E3 [E4 E5]
+  m79 313.5: G3 [E4 E5]
+  m79 313.75: C#4 [E4 E5]
+  m79 314: A#2 [E4 E5]
+  m79 314.25: E3 [E4 E5]
+  m79 314.5: G3 [E4 E5]
+  m79 314.75: C#4 [E4 E5]
+  m79 315: A#2 E5 E6
+  m79 315.25: E3 [E5 E6]
+  m79 315.5: G3 [E5 E6]
+  m79 315.75: C#4 [E5 E6]
+  m80 316: A#2 E5 E6
+  m80 316.25: E3 [E5 E6]
+  m80 316.5: G3 [E5 E6]
+  m80 316.75: C#4 [E5 E6]
+  m80 317: A#2 [E5 E6]
+  m80 317.25: E3 [E5 E6]
+  m80 317.5: G3 [E5 E6]
+  m80 317.75: C#4 [E5 E6]
+  m80 318: A#2 [E5 E6]
+  m80 318.25: E3 [E5 E6]
+  m80 318.5: G3 G4 G5
+  m80 318.75: C#4 [G4 G5]
+  m80 319: A#2 F#4 F#5   <== the moment
+  m80 319.25: E3 [F#4 F#5]
+  m80 319.5: G3 E4 E5
+  m80 319.75: C#4 [E4 E5]
+  m81 320: B2 D#4 D#5
+  m81 320.5: B3 D#4 B4 [B2]
+  m81 321: B3 D#4 B4 [B2]
+  m81 321.5: B3 D#4 B4 [B2]
+  m81 322: E3 [B2]
+  m81 322.5: B3 G4 B4 [B2 E3]
+  m81 323: B3 G4 B4 [B2 E3]
+  m81 323.5: B3 G4 B4 [B2 E3]
+  m82 324: D#3 [B2]
+  m82 324.5: B3 F#4 B4 [B2 D#3]
+  m82 325: B3 F#4 B4 [B2 D#3]
+  m82 325.5: B3 F#4 B4 [B2 D#3]
+  m82 326: G3 [B2]
+  m82 326.5: B3 E4 B4 [B2 G3]
+  m82 327: B3 E4 B4 [B2 G3]   (last onset heard by the judging point)

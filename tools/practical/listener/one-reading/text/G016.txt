@@ -1,0 +1,147 @@
+G016: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 346, time 933.5 (quarter notes from the start)
+judging point: time 941.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V7 | Bb: V
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) IV in Bb (B-flat major)
+  b) I in Eb (E-flat major)
+  c) III in c (C minor)
+  d) IV in bb (B-flat minor)
+  e) bVII in F (F major)
+  f) I in eb (E-flat minor)
+  g) VII in f (F minor)
+  h) bIII in C (C major)
+  i) bII in d (D minor)
+  j) bII in D (D major)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 933.5
+--- expert (main)
+m341      925.50   Bb: V7 [FMm7]
+--- expert (B)
+m341      925.50   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m341 925.5: B4
+  m341 925.667: C5
+  m341 925.833: C#5
+  m341 926: D5
+  m341 926.167: Eb5
+  m341 926.333: E5
+  m341 926.5: F5
+  m341 926.667: F#5
+  m341 926.833: G5
+  m342 927: Ab5
+  m342 927.167: A5
+  m342 927.333: Bb5
+  m342 927.5: B5
+  m342 927.667: C6
+  m342 927.833: C#6
+  m342 928: D6
+  m342 928.083: Eb6
+  m342 928.167: E6 [Eb6]
+  m342 928.25: F6
+  m342 928.333: D6
+  m342 928.417: Bb5 [D6]
+  m343 928.5: C6
+  m343 928.625: D6
+  m343 928.75: C6
+  m343 928.875: D6
+  m343 929: C6
+  m343 929.125: D6
+  m343 929.25: C6
+  m343 929.375: D6
+  m343 929.5: C6
+  m343 929.625: D6
+  m343 929.75: C6
+  m343 929.875: D6
+  m344 930: C6
+  m344 930.125: D6
+  m344 930.25: C6
+  m344 930.375: D6
+  m344 930.5: C6
+  m344 930.625: D6
+  m344 930.75: C6
+  m344 930.875: D6
+  m344 931: F4 C6
+  m344 931.125: E4 D6
+  m344 931.25: F4 C6
+  m344 931.375: G4 D6
+  m345 931.5: F4 C6
+  m345 931.625: D6 [F4]
+  m345 931.75: C6 [F4]
+  m345 931.875: D6 [F4]
+  m345 932: C6
+  m345 932.125: D6
+  m345 932.25: C6
+  m345 932.375: D6
+  m345 932.5: F5 C6
+  m345 932.625: E5 D6
+  m345 932.75: F5 C6
+  m345 932.875: G5 D6
+  m346 933: F5 C6
+  m346 933.125: D6 [F5]
+  m346 933.25: C6 [F5]
+  m346 933.375: D6 [F5]
+  m346 933.5: C6   <== the moment
+  m346 933.625: D6
+  m346 933.75: C6
+  m346 933.875: D6
+  m346 934: F5 C6
+  m346 934.125: E5 D6
+  m346 934.25: F5 C6
+  m346 934.375: G5 D6
+  m347 934.5: F5 C6
+  m347 934.625: D6 [F5]
+  m347 934.75: C6 [F5]
+  m347 934.875: D6 [F5]
+  m347 935: C6 [F5]
+  m347 935.125: D6 [F5]
+  m347 935.25: C6 [F5]
+  m347 935.375: D6 [F5]
+  m347 935.5: C6
+  m347 935.625: D6
+  m347 935.75: C6
+  m347 935.875: D6
+  m348 936: C6
+  m348 936.125: D6
+  m348 936.25: C6
+  m348 936.375: D6
+  m348 936.5: C6
+  m348 936.625: D6
+  m348 936.75: C6
+  m348 936.875: D6
+  m348 937: Eb4 C6
+  m348 937.125: D4 D6
+  m348 937.25: Eb4 C6
+  m348 937.375: F4 D6
+  m349 937.5: Eb4 C6
+  m349 937.625: D6 [Eb4]
+  m349 937.75: C6 [Eb4]
+  m349 937.875: D6 [Eb4]
+  m349 938: C6
+  m349 938.125: D6
+  m349 938.25: C6
+  m349 938.375: D6
+  m349 938.5: Eb5 C6
+  m349 938.625: D5 D6
+  m349 938.75: Eb5 C6
+  m349 938.875: F5 D6
+  m350 939: Eb5 C6
+  m350 939.125: D6 [Eb5]
+  m350 939.25: C6 [Eb5]
+  m350 939.375: D6 [Eb5]
+  m350 939.5: C6
+  m350 939.625: D6
+  m350 939.75: C6
+  m350 939.875: D6
+  m350 940: Eb5 C6
+  m350 940.125: D5 D6
+  m350 940.25: Eb5 C6
+  m350 940.375: F5 D6
+  m351 940.5: Eb5 C6
+  m351 940.625: D6 [Eb5]
+  m351 940.75: C6 [Eb5]
+  m351 940.875: D6 [Eb5]
+  m351 941: C6 [Eb5]
+  m351 941.125: D6 [Eb5]
+  m351 941.25: C6 [Eb5]
+  m351 941.375: D6 [Eb5]
+  m351 941.5: C6   (last onset heard by the judging point)

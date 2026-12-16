@@ -1,0 +1,365 @@
+[
+ {
+  "name": "G001",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 279.75,
+  "measure": "52",
+  "judging_point": 287.75,
+  "experts": [
+   "Bb: I"
+  ],
+  "answers": {
+   "a": "viiø2 in Bb (B-flat major)",
+   "b": "viiø2 in bb (B-flat minor)"
+  }
+ },
+ {
+  "name": "G002",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 178.25,
+  "measure": "60",
+  "judging_point": 186.25,
+  "experts": [
+   "Eb: V6/ii"
+  ],
+  "answers": {
+   "a": "V6/ii in Eb (E-flat major)",
+   "b": "V6 in f (F minor)"
+  }
+ },
+ {
+  "name": "G003",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1073.625,
+  "measure": "269",
+  "judging_point": 1081.625,
+  "experts": [
+   "C: ii6"
+  ],
+  "answers": {
+   "a": "iii2 in Bb (B-flat major)",
+   "b": "viiø2/IV in Bb (B-flat major)",
+   "c": "viiø2 in Eb (E-flat major)",
+   "d": "iiø2 in c (C minor)",
+   "e": "ii2 in c (C minor)"
+  }
+ },
+ {
+  "name": "G004",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 273.875,
+  "measure": "137",
+  "judging_point": 281.875,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "answers": {
+   "a": "V in F (F major)",
+   "b": "V in f (F minor)"
+  }
+ },
+ {
+  "name": "G005",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 159.75,
+  "measure": "54",
+  "judging_point": 167.75,
+  "experts": [
+   "Ab: ii"
+  ],
+  "answers": {
+   "a": "i in bb (B-flat minor)",
+   "b": "ii in Ab (A-flat major)"
+  }
+ },
+ {
+  "name": "G006",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1385.5,
+  "measure": "347",
+  "judging_point": 1393.5,
+  "experts": [
+   "e: i6"
+  ],
+  "answers": {
+   "a": "ii64 in D (D major)",
+   "b": "ii64 in d (D minor)"
+  }
+ },
+ {
+  "name": "G007",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 757.625,
+  "measure": "190",
+  "judging_point": 765.625,
+  "experts": [
+   "C: I"
+  ],
+  "answers": {
+   "a": "V64/V in Bb (B-flat major)",
+   "b": "V64 in F (F major)"
+  }
+ },
+ {
+  "name": "G008",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 197.875,
+  "measure": "50",
+  "judging_point": 205.875,
+  "experts": [
+   "a: iv64"
+  ],
+  "answers": {
+   "a": "i in a (A minor)",
+   "b": "vi in C (C major)"
+  }
+ },
+ {
+  "name": "G009",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1212.375,
+  "measure": "304",
+  "judging_point": 1220.375,
+  "experts": [
+   "e: i"
+  ],
+  "answers": {
+   "a": "v in a (A minor)",
+   "b": "v in A (A major)"
+  }
+ },
+ {
+  "name": "G010",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1047.875,
+  "measure": "262",
+  "judging_point": 1055.875,
+  "experts": [
+   "e: V7/VI"
+  ],
+  "answers": {
+   "a": "V43 in C (C major)",
+   "b": "V43/VI in e (E minor)"
+  }
+ },
+ {
+  "name": "G011",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 935.125,
+  "measure": "347",
+  "judging_point": 943.125,
+  "experts": [
+   "Bb: V7",
+   "Bb: V2"
+  ],
+  "answers": {
+   "a": "V2/ii in Bb (B-flat major)",
+   "b": "V2 in c (C minor)",
+   "c": "vi2 in Bb (B-flat major)",
+   "d": "ii2 in F (F major)",
+   "e": "V2/vi in Eb (E-flat major)",
+   "f": "iii2 in Eb (E-flat major)",
+   "g": "v2 in c (C minor)",
+   "h": "V2/V in F (F major)",
+   "i": "V2 in C (C major)"
+  }
+ },
+ {
+  "name": "G012",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1024.375,
+  "measure": "257",
+  "judging_point": 1032.375,
+  "experts": [
+   "e: VI6"
+  ],
+  "answers": {
+   "a": "viio64/VII in e (E minor)",
+   "b": "viio64 in D (D major)",
+   "c": "V2/VII in e (E minor)",
+   "d": "V2 in D (D major)"
+  }
+ },
+ {
+  "name": "G013",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 211.375,
+  "measure": "106",
+  "judging_point": 219.375,
+  "experts": [
+   "C: V7",
+   "C: V7"
+  ],
+  "answers": {
+   "a": "vi64 in F (F major)",
+   "b": "ii64 in c (C minor)",
+   "c": "viiø2/V in F (F major)",
+   "d": "v64 in g (G minor)",
+   "e": "v64 in G (G major)",
+   "f": "viiø2/V in f (F minor)"
+  }
+ },
+ {
+  "name": "G014",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 230.0,
+  "measure": "58",
+  "judging_point": 238.0,
+  "experts": [
+   "e: iv64"
+  ],
+  "answers": {
+   "a": "III2 in a (A minor)",
+   "b": "bVI2 in E (E major)"
+  }
+ },
+ {
+  "name": "G015",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 719.0,
+  "measure": "180",
+  "judging_point": 727.0,
+  "experts": [
+   "d: V6"
+  ],
+  "answers": {
+   "a": "V2 in d (D minor)",
+   "b": "V2/iii in Bb (B-flat major)"
+  }
+ },
+ {
+  "name": "G016",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1145.625,
+  "measure": "287",
+  "judging_point": 1153.625,
+  "experts": [
+   "C: I6"
+  ],
+  "answers": {
+   "a": "IV7 in G (G major)",
+   "b": "VI7 in e (E minor)"
+  }
+ },
+ {
+  "name": "G017",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne",
+  "time": 24.5,
+  "measure": "17",
+  "judging_point": 32.5,
+  "experts": [
+   "e: V?"
+  ],
+  "answers": {
+   "a": "VI2 in e (E minor)",
+   "b": "III2 in a (A minor)",
+   "c": "I2 in C (C major)",
+   "d": "bVI2 in E (E major)"
+  }
+ },
+ {
+  "name": "G018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 300.0,
+  "measure": "76",
+  "judging_point": 308.0,
+  "experts": [
+   "C: I"
+  ],
+  "answers": {
+   "a": "III43 in a (A minor)",
+   "b": "bIII43 in A (A major)"
+  }
+ },
+ {
+  "name": "G019",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 990.875,
+  "measure": "248",
+  "judging_point": 998.875,
+  "experts": [
+   "e: viio2"
+  ],
+  "answers": {
+   "a": "V in e (E minor)",
+   "b": "V/iii in C (C major)"
+  }
+ },
+ {
+  "name": "G020",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 125.125,
+  "measure": "32",
+  "judging_point": 133.125,
+  "experts": [
+   "Eb: ii65",
+   "Eb: ii65"
+  ],
+  "answers": {
+   "a": "V2 in Eb (E-flat major)",
+   "b": "V2/IV in Bb (B-flat major)",
+   "c": "viio64 in Eb (E-flat major)"
+  }
+ },
+ {
+  "name": "G021",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 149.375,
+  "measure": "38",
+  "judging_point": 157.375,
+  "experts": [
+   "a: V"
+  ],
+  "answers": {
+   "a": "V in a (A minor)",
+   "b": "V/vi in C (C major)"
+  }
+ },
+ {
+  "name": "G022",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 32.375,
+  "measure": "11",
+  "judging_point": 40.375,
+  "experts": [
+   "A: vi"
+  ],
+  "answers": {
+   "a": "v6 in b (B minor)",
+   "b": "vi6 in A (A major)"
+  }
+ },
+ {
+  "name": "G023",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 25.125,
+  "measure": "7",
+  "judging_point": 33.125,
+  "experts": [
+   "bb: iv65"
+  ],
+  "answers": {
+   "a": "iiø43 in bb (B-flat minor)",
+   "b": "viiø43 in Db (D-flat major)"
+  }
+ },
+ {
+  "name": "G024",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 123.5,
+  "measure": "31",
+  "judging_point": 131.5,
+  "experts": [
+   "B: I"
+  ],
+  "answers": {
+   "a": "i2 in c# (C-sharp minor)",
+   "b": "i in c# (C-sharp minor)",
+   "c": "ii in B (B major)",
+   "d": "I in c# (C-sharp minor)",
+   "e": "V/V in B (B major)",
+   "f": "V in F# (F-sharp major)"
+  }
+ }
+]

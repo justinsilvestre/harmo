@@ -1,0 +1,35 @@
+G010: quartets-beethoven-ludwig-van-op059-no2-4, measure 262, time 1047.88 (quarter notes from the start)
+judging point: time 1055.88 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V7/VI
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) V43 in C (C major)
+  b) V43/VI in e (E minor)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1047.88
+--- expert (main)
+m261     1040.00   e: V7/VI [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m261 1040: D3
+  m261 1041: B3
+  m261 1041.5: C4
+  m261 1042: D4
+  m261 1043: B3
+  m261 1043.5: C4
+  m262 1044: D4
+  m262 1045: B4
+  m262 1045.5: C5
+  m262 1046: D5
+  m262 1047: G2
+  m262 1047.5: A2
+  m263 1048: B2   <== the moment
+  m263 1049: G3
+  m263 1049.5: A3
+  m263 1050: B3
+  m263 1051: A2
+  m263 1051.5: B2
+  m264 1052: C3
+  m264 1053: A3
+  m264 1053.5: B3
+  m264 1054: C4
+  m264 1055: B2
+  m264 1055.5: C3   (last onset heard by the judging point)

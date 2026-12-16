@@ -1,0 +1,28 @@
+G006: quartets-beethoven-ludwig-van-op059-no2-4, measure 347, time 1385.5 (quarter notes from the start)
+judging point: time 1393.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i6
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) ii64 in D (D major)
+  b) ii64 in d (D minor)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1385.5
+--- expert (main)
+m346     1380.00   e: i6 [Em]
+m346     1382.00   e: V64 [BM]
+m347     1384.00   e: i6 [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m345 1378: G4 [B2 G3 E4]
+  m345 1379: A4 [B2 G3 E4]
+  m346 1380: B4 [B2 G3 E4]
+  m346 1382: F#3 D#4 [B2 B4]
+  m347 1384: B2 G3 E4 [B4]
+  m347 1386: Bb2 G3 E4 C5   <== the moment
+  m347 1387: F5 [Bb2 G3 E4]
+  m347 1387.5: G5 [Bb2 G3 E4]
+  m348 1388: A2 F3 A3 C4 F4 A5
+  m348 1389.5: G5
+  m348 1390: F5
+  m348 1391: F5 A5
+  m348 1391.5: G5 Bb5
+  m349 1392: A5 C6
+  m349 1393.5: G5 Bb5   (last onset heard by the judging point)

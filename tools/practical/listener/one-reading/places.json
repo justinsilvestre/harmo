@@ -1,0 +1,398 @@
+[
+ {
+  "name": "G001",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 102.625,
+  "measure": "26",
+  "judging_point": 110.625,
+  "experts": [
+   "B: ii"
+  ],
+  "answers": {
+   "a": "i in c# (C-sharp minor)",
+   "b": "vi in E (E major)",
+   "c": "i in C# (C-sharp major)"
+  }
+ },
+ {
+  "name": "G002",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 226.125,
+  "measure": "57",
+  "judging_point": 234.125,
+  "experts": [
+   "e: V"
+  ],
+  "answers": {
+   "a": "III6 in e (E minor)",
+   "b": "bIII6 in E (E major)"
+  }
+ },
+ {
+  "name": "G003",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 595.625,
+  "measure": "149",
+  "judging_point": 603.625,
+  "experts": [
+   "C: V43"
+  ],
+  "answers": {
+   "a": "III7 in d (D minor)",
+   "b": "bIII7 in D (D major)"
+  }
+ },
+ {
+  "name": "G004",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 248.75,
+  "measure": "63",
+  "judging_point": 256.75,
+  "experts": [
+   "e: III6"
+  ],
+  "answers": {
+   "a": "V in C (C major)",
+   "b": "V in c (C minor)"
+  }
+ },
+ {
+  "name": "G005",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 384.75,
+  "measure": "97",
+  "judging_point": 392.75,
+  "experts": [
+   "bb: V",
+   "bb: V"
+  ],
+  "answers": {
+   "a": "V7 in bb (B-flat minor)",
+   "b": "V in bb (B-flat minor)",
+   "c": "V in Bb (B-flat major)",
+   "d": "I in F (F major)",
+   "e": "V/iv in f (F minor)",
+   "f": "V7/IV in F (F major)",
+   "g": "V7 in Bb (B-flat major)",
+   "h": "V7/iv in f (F minor)"
+  }
+ },
+ {
+  "name": "G006",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 337.875,
+  "measure": "62",
+  "judging_point": 345.875,
+  "experts": [
+   "Bb: bVI"
+  ],
+  "answers": {
+   "a": "viio7/IV in Bb (B-flat major)",
+   "b": "viio7/iv in bb (B-flat minor)",
+   "c": "viio7 in eb (E-flat minor)",
+   "d": "viio7 in Eb (E-flat major)"
+  }
+ },
+ {
+  "name": "G007",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 591.5,
+  "measure": "294",
+  "judging_point": 599.5,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "answers": {
+   "a": "IV2 in G (G major)",
+   "b": "I2 in C (C major)",
+   "c": "VII2 in d (D minor)"
+  }
+ },
+ {
+  "name": "G008",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 932.5,
+  "measure": "345",
+  "judging_point": 940.5,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "answers": {
+   "a": "V/III in c (C minor)",
+   "b": "I in bb (B-flat minor)"
+  }
+ },
+ {
+  "name": "G009",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 569.125,
+  "measure": "262",
+  "judging_point": 577.125,
+  "experts": [
+   "A: V2",
+   "A: V2"
+  ],
+  "answers": {
+   "a": "ii64 in E (E major)",
+   "b": "ii64 in e (E minor)"
+  }
+ },
+ {
+  "name": "G010",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 103.75,
+  "measure": "26",
+  "judging_point": 111.75,
+  "experts": [
+   "B: ii"
+  ],
+  "answers": {
+   "a": "IV6 in E (E major)",
+   "b": "IV6 in e (E minor)"
+  }
+ },
+ {
+  "name": "G011",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 430.375,
+  "measure": "108",
+  "judging_point": 438.375,
+  "experts": [
+   "C: I"
+  ],
+  "answers": {
+   "a": "VI6 in e (E minor)",
+   "b": "bVI6 in E (E major)"
+  }
+ },
+ {
+  "name": "G012",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 469.0,
+  "measure": "118",
+  "judging_point": 477.0,
+  "experts": [
+   "E: V6"
+  ],
+  "answers": {
+   "a": "V2/ii in A (A major)",
+   "b": "V2 in b (B minor)",
+   "c": "viio64/ii in A (A major)",
+   "d": "vi2 in A (A major)",
+   "e": "viiø2/IV in D (D major)",
+   "f": "iii2 in D (D major)"
+  }
+ },
+ {
+  "name": "G013",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 283.0,
+  "measure": "53",
+  "judging_point": 291.0,
+  "experts": [
+   "Bb: I"
+  ],
+  "answers": {
+   "a": "IV in Bb (B-flat major)",
+   "b": "ii6 in Bb (B-flat major)",
+   "c": "IV in bb (B-flat minor)",
+   "d": "I in Eb (E-flat major)",
+   "e": "ii6 in bb (B-flat minor)",
+   "f": "vi6 in Eb (E-flat major)",
+   "g": "V/iv in eb (E-flat minor)",
+   "h": "V in ab (A-flat minor)"
+  }
+ },
+ {
+  "name": "G014",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 883.0,
+  "measure": "221",
+  "judging_point": 891.0,
+  "experts": [
+   "e: i"
+  ],
+  "answers": {
+   "a": "v64 in a (A minor)",
+   "b": "v64 in A (A major)"
+  }
+ },
+ {
+  "name": "G015",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 155.125,
+  "measure": "39",
+  "judging_point": 163.125,
+  "experts": [
+   "C: I"
+  ],
+  "answers": {
+   "a": "ii2 in C (C major)",
+   "b": "ii2 in c (C minor)"
+  }
+ },
+ {
+  "name": "G016",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 933.5,
+  "measure": "346",
+  "judging_point": 941.5,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "answers": {
+   "a": "IV in Bb (B-flat major)",
+   "b": "I in Eb (E-flat major)",
+   "c": "III in c (C minor)",
+   "d": "IV in bb (B-flat minor)",
+   "e": "bVII in F (F major)",
+   "f": "I in eb (E-flat minor)",
+   "g": "VII in f (F minor)",
+   "h": "bIII in C (C major)",
+   "i": "bII in d (D minor)",
+   "j": "bII in D (D major)"
+  }
+ },
+ {
+  "name": "G017",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 489.375,
+  "measure": "100",
+  "judging_point": 497.375,
+  "experts": [
+   "bb: iio64"
+  ],
+  "answers": {
+   "a": "i6 in eb (E-flat minor)",
+   "b": "i6 in Eb (E-flat major)"
+  }
+ },
+ {
+  "name": "G018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 319.0,
+  "measure": "80",
+  "judging_point": 327.0,
+  "experts": [
+   "B: viio7"
+  ],
+  "answers": {
+   "a": "IV65 in c# (C-sharp minor)",
+   "b": "IV6 in c# (C-sharp minor)",
+   "c": "IV6 in C# (C-sharp major)"
+  }
+ },
+ {
+  "name": "G019",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1029.5,
+  "measure": "258",
+  "judging_point": 1037.5,
+  "experts": [
+   "e: VI6"
+  ],
+  "answers": {
+   "a": "V43/vi in F (F major)",
+   "b": "iii43 in F (F major)",
+   "c": "V43/iii in Bb (B-flat major)"
+  }
+ },
+ {
+  "name": "G020",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 201.875,
+  "measure": "39",
+  "judging_point": 209.875,
+  "experts": [
+   "C: I"
+  ],
+  "answers": {
+   "a": "I in C (C major)",
+   "b": "V/V in Bb (B-flat major)",
+   "c": "IV in g (G minor)",
+   "d": "V in f (F minor)",
+   "e": "V/V in bb (B-flat minor)"
+  }
+ },
+ {
+  "name": "G021",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 95.625,
+  "measure": "24",
+  "judging_point": 103.625,
+  "experts": [
+   "B: I"
+  ],
+  "answers": {
+   "a": "V in g# (G-sharp minor)",
+   "b": "V/vi in B (B major)"
+  }
+ },
+ {
+  "name": "G022",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 604.0,
+  "measure": "152",
+  "judging_point": 612.0,
+  "experts": [
+   "C: ii"
+  ],
+  "answers": {
+   "a": "vi in F (F major)",
+   "b": "viiø65/V in F (F major)",
+   "c": "viio6/V in F (F major)",
+   "d": "V43/V in F (F major)",
+   "e": "vio in f (F minor)",
+   "f": "viio/VII in f (F minor)",
+   "g": "V65/VII in f (F minor)",
+   "h": "viio6/V in f (F minor)",
+   "i": "V43/V in f (F minor)",
+   "j": "viiø65/V in f (F minor)"
+  }
+ },
+ {
+  "name": "G023",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 920.375,
+  "measure": "231",
+  "judging_point": 928.375,
+  "experts": [
+   "e: i"
+  ],
+  "answers": {
+   "a": "i in e (E minor)",
+   "b": "iii in C (C major)",
+   "c": "i in E (E major)",
+   "d": "viio/IV in C (C major)",
+   "e": "viio/iv in c (C minor)",
+   "f": "V65/iv in c (C minor)",
+   "g": "V65/IV in C (C major)"
+  }
+ },
+ {
+  "name": "G024",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 999.5,
+  "measure": "250",
+  "judging_point": 1007.5,
+  "experts": [
+   "e: viio2"
+  ],
+  "answers": {
+   "a": "iv64 in e (E minor)",
+   "b": "IV43 in e (E minor)",
+   "c": "iv43 in e (E minor)",
+   "d": "ii64 in G (G major)",
+   "e": "ii64 in g (G minor)",
+   "f": "iv64 in E (E major)",
+   "g": "ii43 in G (G major)",
+   "h": "ii43 in g (G minor)",
+   "i": "iv43 in E (E major)",
+   "j": "V43/V in G (G major)",
+   "k": "V43/V in g (G minor)"
+  }
+ }
+]

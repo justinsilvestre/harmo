@@ -1,0 +1,289 @@
+[
+ {
+  "name": "G001",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "The moment is a bare Eb in octaves, part of a unison Bb-major scale (A Bb C D Eb F G). Nothing sounds the A-C-Eb-G(b) chord with its seventh in the bass, and the G natural at 286 rules out B-flat minor."
+ },
+ {
+  "name": "G002",
+  "answers": {
+   "a": "plausible",
+   "b": "plausible"
+  },
+  "reading": "acceptable",
+  "one_question": "yes",
+  "confidence": "medium",
+  "reason": "C-E-G (E4 G4 held, C4 C5 struck) arrives after the B diminished seventh and goes to F minor (F Ab C at 184 and 186). V/ii in Eb versus V in f is the usual tonicization-or-modulation question. The bass at the moment is C4 rather than E, so the 6 is loose."
+ },
+ {
+  "name": "G003",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong",
+   "e": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "Only the figure D-E-F is heard, in octaves, landing on F3. No C sounds as a seventh in the bass, and the E natural contradicts the Bb, Eb and c-minor keys. The answers are spread over four keys."
+ },
+ {
+  "name": "G004",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "The C-E-G arpeggio is the tonic that the V7-I cadence in C (m136-137) arrives on. The F-A-C bar that follows returns to C and then to G7 (D B F), so it is IV, not a turn to F. The A natural rules out f minor."
+ },
+ {
+  "name": "G005",
+  "answers": {
+   "a": "plausible",
+   "b": "plausible"
+  },
+  "reading": "acceptable",
+  "one_question": "yes",
+  "confidence": "high",
+  "reason": "Bb-Db-F follows its own F7 (i in bb), then goes to Eb7 (G Db Eb Bb, m55) and Ab-C-Eb (m56). It is a pivot chord, i in bb and ii in Ab, and the question is the usual one of where the modulation begins."
+ },
+ {
+  "name": "G006",
+  "answers": {
+   "a": "wrong",
+   "b": "doubtful"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "Bb2 G3 E4 C5 is C7 over Bb and resolves to F/A at 1388, a V42-I6 in F. The Bb contradicts ii in D major outright. E-G-Bb as iio64 in d, with C as an added note, is only arguable."
+ },
+ {
+  "name": "G007",
+  "answers": {
+   "a": "wrong",
+   "b": "doubtful"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "C3 C4 E4 is held in root position under a run E-F-G-A-Bb, so a 64 with G in the bass does not fit. The Bb hints at C as V of F, but the music goes to A major (C# E A), heading for d, not F. B-flat major has no support."
+ },
+ {
+  "name": "G008",
+  "answers": {
+   "a": "doubtful",
+   "b": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "The sound is A3 D5 F5, a D-minor 64 over an A pedal (iv64 in a), which resolves through A-D-E to A-C-E. Calling the moment i only works as a neighbour figure over the tonic pedal. The G# in m49 puts the music in a, not C."
+ },
+ {
+  "name": "G009",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "E3 B3 E4 G4 B4 is the tonic just reached by a V7-i cadence in e (B D# F# A to E G B), and it is confirmed again at m305-306. Nothing points to A, and the G natural rules out A major in any case."
+ },
+ {
+  "name": "G010",
+  "answers": {
+   "a": "doubtful",
+   "b": "doubtful"
+  },
+  "reading": "doubtful",
+  "one_question": "yes",
+  "confidence": "low",
+  "reason": "The single line outlines G major (D-B-C-D, G-A-B) on B2 and moves up toward C. G as V in C or as V/VI in e is a fair open question. However, no F is heard to make a seventh, and the bass is B rather than D, so the 43 is not supported."
+ },
+ {
+  "name": "G011",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong",
+   "e": "wrong",
+   "f": "wrong",
+   "g": "wrong",
+   "h": "wrong",
+   "i": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "The moment is a C6-D6 trill over F5 (with E5 and G5 neighbours), an F-major sonority (V in Bb), and the Eb only enters at 937. No G and no B or Bb sounds as a chord tone, and the nine answers are spread over six keys."
+ },
+ {
+  "name": "G012",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "Only the line E-F-G is heard, in descending octaves, starting on E4 at the moment. The F natural contradicts C# E G and A C# E G and the key of D, and G is never the bass at the moment."
+ },
+ {
+  "name": "G013",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong",
+   "e": "wrong",
+   "f": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "A3 under D5 F5 is a passing bass (G3-A3-B3-C4) inside a G7 that resolves to C at 212; nothing points to F, c, g or G as a key, and B is not sounding for the viiø2 answers."
+ },
+ {
+  "name": "G014",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "yes",
+  "confidence": "high",
+  "reason": "At 230 the sounding notes are E3 A3 C4 E4, an A minor triad over E (iv64 in e); there is no G and no B, so no C-major seventh chord with B in the bass."
+ },
+ {
+  "name": "G015",
+  "answers": {
+   "a": "doubtful",
+   "b": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "C#2 A3 E5 is an A major triad with C# in the bass (V6 in d); there is no G, so V2 strains, and B-flat major is not the key around this d minor cadence."
+ },
+ {
+  "name": "G016",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "C3 E3 G4 with B5 is a C chord with a neighbour B (C-B-D-C in the top line); the F naturals at 1147.5 and 1151.5 keep it in C, so neither G major nor E minor is in play."
+ },
+ {
+  "name": "G017",
+  "answers": {
+   "a": "doubtful",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "Over the B1 pedal the notes are A3 C5 E4, an A minor sonority on the dominant pedal moving to B7 (D# F# A) at 25.5; there is no G for a C-major seventh, and the answers name four different keys (e, a, C, E), of which only e is in play."
+ },
+ {
+  "name": "G018",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "yes",
+  "confidence": "high",
+  "reason": "The bass arpeggiates C3 E3 G3 C4 under an F-E-D#-E neighbour figure, so this is a C major tonic with an upper neighbour; there is no B and G is not the bass."
+ },
+ {
+  "name": "G019",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "yes",
+  "confidence": "high",
+  "reason": "Over the E2 pedal the notes are C4 A4 D#6, moving to an E minor chord (B3 G4 E6) at 991; there is no B-D#-F# chord with B in the bass."
+ },
+ {
+  "name": "G020",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "yes",
+  "confidence": "high",
+  "reason": "Ab4 Eb5 F5 (with C6 just before) form F-Ab-C-Eb, ii65 in Eb; there is no D and no Bb, and the held Eb rules out V7 and viio."
+ },
+ {
+  "name": "G021",
+  "answers": {
+   "a": "plausible",
+   "b": "plausible"
+  },
+  "reading": "acceptable",
+  "one_question": "yes",
+  "confidence": "medium",
+  "reason": "At this time E3 E4 G#4 B4 sounds as an E major chord that goes to A minor at 150 and back. Coming just after C (G major in m36), it can be heard as V in a or as V/vi in C, and whether it tonicizes vi or changes key is a question musicians leave open."
+ },
+ {
+  "name": "G022",
+  "answers": {
+   "a": "wrong",
+   "b": "doubtful"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "F#2 F#3 A3 C#4 is F# minor in root position (vi in A), not first inversion; B minor's dominant here is F# major (A#3 at 30), so a minor v in b has no support."
+ },
+ {
+  "name": "G023",
+  "answers": {
+   "a": "plausible",
+   "b": "doubtful"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "Gb2 Eb3 Bb3 C4 is C-Eb-Gb-Bb over Gb, iiø43 in bb, going to F7 with A natural at 26 and to Bb at 28; D-flat major has no hold here, so the Db answer is a weaker, different reading."
+ },
+ {
+  "name": "G024",
+  "answers": {
+   "a": "wrong",
+   "b": "plausible",
+   "c": "doubtful",
+   "d": "wrong",
+   "e": "wrong",
+   "f": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "low",
+  "reason": "Only C#3 and C#4 sound, in a unison line with E3 just before and B#, F## and a G#7 after, which points toward c# minor. E natural rules out a C# major chord (I, V/V, V in F#), and 'i2' is impossible because B is not in the bass."
+ }
+]

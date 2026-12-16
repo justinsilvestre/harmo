@@ -1,0 +1,82 @@
+G009: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 262, time 569.125 (quarter notes from the start)
+judging point: time 577.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V2 | A: V2
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) ii64 in E (E major)
+  b) ii64 in e (E minor)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 569.125
+--- expert (main)
+m260      561.50   A: V2 [EMm7]
+m261      564.50   A: I6 [AM]
+m261      566.50   A: ii6 [Bm]
+m262      567.50   A: V2 [EMm7]
+--- expert (B)
+m260      561.50   A: V2 [EMm7]
+m261      564.50   A: I6 [AM]
+m261      566.50   A: ii6 [Bm]
+m262      567.50   A: V2 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m259 561.25: G#5 B5
+  m260 561.5: C#5 A5
+  m260 561.75: A5 [A5]
+  m260 562: F#5 A5
+  m260 562.25: A5 [A5]
+  m260 562.5: C#5 [A5]
+  m260 562.75: A5 [A5]
+  m260 563: F#5 A5
+  m260 563.25: A5 [A5]
+  m260 563.5: B4 G#5
+  m260 563.75: G#5 A5
+  m260 564: C#5 B5
+  m260 564.25: G#5
+  m261 564.5: A4 E6
+  m261 564.75: F#5 [E6]
+  m261 565: C#5 E6
+  m261 565.25: F#5 [E6]
+  m261 565.5: A4 [E6]
+  m261 565.75: F#5 [E6]
+  m261 566: C#5 E6
+  m261 566.25: F#5 [E6]
+  m261 566.5: B4 D6
+  m261 566.75: G#5 C#6
+  m261 567: D5 D6
+  m261 567.25: G#5 B5
+  m262 567.5: C#5 A5
+  m262 567.75: A5 [A5]
+  m262 568: F#5 A5
+  m262 568.25: A5 [A5]
+  m262 568.5: C#5 [A5]
+  m262 568.75: A5 [A5]
+  m262 569: F#5 A5
+  m262 569.25: A5 [A5]   <== the moment
+  m262 569.5: B4 G#5
+  m262 569.75: G#5 A5
+  m262 570: C#5 B5
+  m262 570.25: G#5
+  m263 570.5: A4 E6
+  m263 570.75: F#5 [E6]
+  m263 571: C#5 E6
+  m263 571.25: F#5 D#6
+  m263 571.5: A4 E6
+  m263 571.75: F#5 D#6
+  m263 572: C#5 E6
+  m263 572.25: F#5 D#6
+  m263 572.5: B4 D6
+  m263 572.75: G#5 C#6
+  m263 573: D5 D6
+  m263 573.25: G#5 B5
+  m264 573.5: C#5 A5
+  m264 573.75: A5 [A5]
+  m264 574: F#5 A5
+  m264 574.25: A5 [A5]
+  m264 574.5: C#5 [A5]
+  m264 574.75: A5 [A5]
+  m264 575: F#5 A5
+  m264 575.25: A5 [A5]
+  m264 575.5: C#5 G#5
+  m264 575.75: A5 B5
+  m264 576: G#5 B5
+  m264 576.25: G#5 B5
+  m265 576.5: F#5 A5
+  m265 577: C#6 [A5]   (last onset heard by the judging point)

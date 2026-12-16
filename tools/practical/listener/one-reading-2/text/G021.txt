@@ -1,0 +1,21 @@
+G021: early-choral-monteverdi-claudio-madrigals-book-4-11, measure 38, time 149.375 (quarter notes from the start)
+judging point: time 157.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) V in a (A minor)
+  b) V/vi in C (C major)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-11 around 149.375
+--- expert (main)
+m36       142.00   C: V [GM]
+m37       144.00   a: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 142: G3 G4 B4 D5
+  m37 144: E3 G#4 B4
+  m37 146: E4 [E3 G#4 B4]
+  m38 148: E3 E4 G#4 B4
+  m38 150: A2 E4 A4 C5   <== the moment
+  m39 152: E3 E4 G#4 B4
+  m39 154: B4 [E3 E4 G#4]
+  m40 156: E3 E4 G#4 B4
+  m40 157: B4 [E3 E4 G#4]   (last onset heard by the judging point)

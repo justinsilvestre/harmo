@@ -1,0 +1,64 @@
+G004: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 137, time 273.875 (quarter notes from the start)
+judging point: time 281.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) V in F (F major)
+  b) V in f (F minor)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 273.875
+--- expert (main)
+m134      266.00   C: V7 [GMm7]
+m135      268.00   C: I64 [CM]
+m136      270.00   C: V [GM]
+m137      272.00   C: I [CM]
+--- expert (B)
+m134      266.00   C: V7 [GMm7]
+m135      268.00   C: i64 [Cm]
+m136      270.00   C: V7 [GMm7]
+m137      272.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m134 266: F5
+  m134 266.5: D4 [F5]
+  m134 267: G3 [F5]
+  m134 267.5: F5 [G3]
+  m134 267.75: E5 [G3]
+  m135 268: Eb5
+  m135 268.5: C4 [Eb5]
+  m135 269: G3 [Eb5]
+  m135 269.5: F#5 [G3]
+  m135 269.75: G5 [G3]
+  m136 270: D5
+  m136 270.5: B3 [D5]
+  m136 271: G3 [D5]
+  m136 271.5: F5 [G3]
+  m136 271.75: D5 [G3]
+  m137 272: C5
+  m137 272.5: C3 [C5]
+  m137 272.75: E3 [C5]
+  m137 273: G3 [C5]
+  m137 273.5: C5 [G3]
+  m137 273.75: E5 [G3]
+  m138 274: G5   <== the moment
+  m138 274.5: C4 [G5]
+  m138 274.75: E4 [G5]
+  m138 275: G4 [G5]
+  m138 275.5: G5 [G4]
+  m138 275.75: E5 [G4]
+  m139 276: A5
+  m139 276.5: F4 [A5]
+  m139 276.75: A4 [A5]
+  m139 277: C4 [A5]
+  m139 277.5: A5 [C4]
+  m139 277.75: C6 [C4]
+  m140 278: G5
+  m140 278.5: E4 [G5]
+  m140 278.75: G4 [G5]
+  m140 279: C4 [G5]
+  m140 279.5: E5 [C4]
+  m140 279.75: G5 [C4]
+  m141 280: D4
+  m141 280.5: G5
+  m141 280.75: F#5
+  m141 281: B3
+  m141 281.5: D5
+  m141 281.75: F5   (last onset heard by the judging point)

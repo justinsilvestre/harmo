@@ -1,0 +1,72 @@
+G013: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 106, time 211.375 (quarter notes from the start)
+judging point: time 219.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7 | C: V7
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) vi64 in F (F major)
+  b) ii64 in c (C minor)
+  c) viiø2/V in F (F major)
+  d) v64 in g (G minor)
+  e) v64 in G (G major)
+  f) viiø2/V in f (F minor)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 211.375
+--- expert (main)
+m103      204.00   C: ii6 [Dm]
+m103      205.00   C: V7 [GMm7]
+m104      206.00   C: I [CM]
+m105      208.00   C: I64 [CM]
+m106      210.00   C: V7 [GMm7]
+--- expert (B)
+m103      204.00   C: ii6 [Dm]
+m103      205.00   C: V7 [GMm7]
+m104      206.00   C: I [CM]
+m105      208.00   C: I64 [CM]
+m106      210.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m102 203.667: A2 [G#2 A4 C5 E5]
+  m103 204: F1 A4 C5 D5
+  m103 204.333: E2 [A4 C5 D5]
+  m103 204.667: F2 [E2 A4 C5 D5]
+  m103 205: G1 F4 B4 D5
+  m103 205.333: F#2 [F4 B4 D5]
+  m103 205.667: G2 [F#2 F4 B4 D5]
+  m104 206: C2 E4 G4 C5
+  m104 206.333: E2 [E4 G4 C5]
+  m104 206.667: G2 [E2 E4 G4 C5]
+  m104 207: C3
+  m105 208: G2 E5 G5
+  m105 208.333: C3 [E5 G5]
+  m105 208.667: E3 [C3 E5 G5]
+  m105 209: G3 E5 G5
+  m105 209.333: C4 [E5 G5]
+  m105 209.667: E4 [C4 E5 G5]
+  m106 210: G4 E5 F5
+  m106 210.333: F#4 [E5 F5]
+  m106 210.667: G4 [F#4 E5 F5]
+  m106 211: G3 D5 [F5]
+  m106 211.333: A3 [D5 F5]
+  m106 211.667: B3 [A3 D5 F5]   <== the moment
+  m107 212: C4 D5 E5
+  m107 212.333: B3 [D5 E5]
+  m107 212.667: C4 [B3 D5 E5]
+  m107 213: C3 C5 [E5]
+  m107 213.333: E3 [C5 E5]
+  m107 213.667: F3 [E3 C5 E5]
+  m107 213.75: A5 [F3 C5]
+  m108 214: G3 C5 E5
+  m108 214.333: F#3 [C5 E5]
+  m108 214.667: G3 [F#3 C5 E5]
+  m108 215: G2 B4 D5
+  m108 215.333: E5 [G2 B4]
+  m108 215.667: F5 [G2 B4 E5]
+  m109 216: G2 E5 G5
+  m109 216.333: C3 [E5 G5]
+  m109 216.667: E3 [C3 E5 G5]
+  m109 217: G3 E5 G5
+  m109 217.333: C4 [E5 G5]
+  m109 217.667: E4 [C4 E5 G5]
+  m110 218: G4 E5 F5
+  m110 218.333: F#4 [E5 F5]
+  m110 218.667: G4 [F#4 E5 F5]
+  m110 219: G3 D5 [F5]
+  m110 219.333: A3 [D5 F5]   (last onset heard by the judging point)
