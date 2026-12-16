@@ -6,8 +6,9 @@
 //! music after it is not yet heard.
 //!
 //! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering after
-//! silence and left by step is taken as an appoggiatura, and one left by leap to the other neighbour of a chord
-//! tone sounding as it enters, and on to that tone, as the first tone of a neighbor group. Nor do they
+//! silence and left by step is taken as an appoggiatura, and, where `Alternative::GroupAfterRest` is on, one left by
+//! leap to the other neighbour of a chord tone sounding as it enters, and on to that tone, as the first tone of a
+//! neighbor group. Nor do they
 //! name one for a line that stops on a note, as an inner voice of a keyboard texture does: such a note is not left
 //! at all, so its line shows no leaving that fits no kind, and it rules no chord out. That holds while other voices
 //! sound on. Where the notes state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a
@@ -157,7 +158,9 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
         }
         (_, Motion::Silence) => Verdict::Explained,
         (_, Motion::Beyond) => Verdict::NotYetShown,
-        (Motion::Silence, Motion::Leap(_)) => left_by_leap_after_silence(context, (onset, line)),
+        (Motion::Silence, Motion::Leap(_)) if is_on(Alternative::GroupAfterRest) => {
+            left_by_leap_after_silence(context, (onset, line))
+        }
         _ => Verdict::NoKind,
     }
 }

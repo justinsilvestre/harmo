@@ -90,7 +90,9 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
 /// docs/design/listener-state.md). It opens there only where that sign is heard (`rules::key::sign`).
 pub fn is_own_sign(reading: &Reading) -> bool {
     use crate::theory::chord::Quality::{FrenchSixth, GermanSixth, ItalianSixth};
-    matches!(reading.chord.quality, ItalianSixth | GermanSixth | FrenchSixth)
+    crate::engine::search::listener::alternative::is_on(
+        crate::engine::search::listener::alternative::Alternative::AugmentedSixthOpens,
+    ) && matches!(reading.chord.quality, ItalianSixth | GermanSixth | FrenchSixth)
 }
 
 /// Reports whether the chord's pitch classes are those of a chord that the vocabulary reads in the key,

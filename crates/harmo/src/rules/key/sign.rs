@@ -88,7 +88,10 @@ pub fn sign_of(
     if diatonic_new && points_from(chord, held, key) {
         return Some(Sign::PointOfModulation);
     }
-    if augmented_sixth_of(held, chord, (slices, index)).is_some_and(|of| of.tonic == key.tonic) {
+    if crate::engine::search::listener::alternative::is_on(
+        crate::engine::search::listener::alternative::Alternative::AugmentedSixthOpens,
+    ) && augmented_sixth_of(held, chord, (slices, index)).is_some_and(|of| of.tonic == key.tonic)
+    {
         if crate::engine::search::listener::fires::is_on() {
             let at = slices[index].start;
             crate::engine::search::listener::fires::print("aug_sixth_open", at, at, Some(key));
