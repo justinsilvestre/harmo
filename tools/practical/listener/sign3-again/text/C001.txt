@@ -1,0 +1,82 @@
+C001: openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne, measure 14, time 20 (quarter notes from the start)
+judging point: time 28 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: VI
+chord to judge: bVI in E (E major), as a Roman numeral
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-3-die-nonne around 20
+--- expert (main)
+m9         12.00   a: i [Am]
+m10        13.50   C: V [GM]
+m11        15.00   C: I [CM]
+m11        16.00   C: #iio2 [D#dd7]
+m12        16.50   C: I [CM]
+m12        17.50   C: #iio2 [D#dd7]
+m13        18.00   e: VI [CM]
+m13        19.00   e: viio2 [D#dd7]
+m14        19.50   e: VI [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 12: A2 A3 E4 C5
+  m9 12.25: A4 [A2 A3 C5]
+  m9 12.5: C5 [A2 A3 C5]
+  m9 12.75: A4 [A2 A3 C5]
+  m9 13: E4 C5 [A2 A3]
+  m9 13.25: A4 [A2 A3 C5]
+  m10 13.5: G2 E4 C5
+  m10 13.75: G4 [G2 C5]
+  m10 14: B4 D5 [G2]
+  m10 14.25: G4 [G2 D5]
+  m10 14.5: F4 B4 [G2]
+  m10 14.75: G4 [G2 B4]
+  m11 15: C3 E4 C5
+  m11 15.25: G4 [C3 C5]
+  m11 15.5: C5 [C3 C5]
+  m11 15.75: G4 [C3 C5]
+  m11 16: D#4 [C3]
+  m11 16.25: F#4 [C3]
+  m12 16.5: C4 E4
+  m12 16.75: G4 [C4]
+  m12 17: C5 [C4]
+  m12 17.25: G4 [C4]
+  m12 17.5: D#4 C5 [C4]
+  m12 17.75: F#4 [C4 C5]
+  m13 18: C3 G4 E5
+  m13 18.25: C5 [C3 E5]
+  m13 18.5: E5 [C3 E5]
+  m13 18.75: C5 [C3 E5]
+  m13 19: F#4 D#5 [C3]
+  m13 19.25: C5 [C3 D#5]
+  m14 19.5: C4 G4 E5
+  m14 19.75: C5 [C4 E5]
+  m14 20: E5 [C4 E5]   <== the moment
+  m14 20.25: C5 [C4 E5]
+  m14 20.5: F#4 D#5 [C4]
+  m14 20.75: C5 [C4 D#5]
+  m15 21: B3 G4 E5
+  m15 21.25: E5 [B3 E5]
+  m15 21.5: B4 [B3 E5]
+  m15 21.75: G4 [B3 E5]
+  m15 22: E4 [B3 E5]
+  m15 22.25: B3 [B3 E5]
+  m16 22.5: B2 G3 B4
+  m16 22.75: B3 [B2 B4]
+  m16 23: E4 [B2]
+  m16 23.25: B3 [B2]
+  m16 23.5: G3 B4 [B2]
+  m16 23.75: B3 [B2 B4]
+  m17 24: B1 A3 C5
+  m17 24.25: B3 [B1 C5]
+  m17 24.5: E4 [B1 C5]
+  m17 24.75: B3 [B1 C5]
+  m17 25: A3 C5 [B1]
+  m17 25.25: B3 [B1 C5]
+  m18 25.5: B2 F#3 C5
+  m18 25.75: B3 [B2 C5]
+  m18 26: D#4 B4 [B2]
+  m18 26.25: B3 [B2 B4]
+  m18 26.5: F#3 A4 [B2]
+  m18 26.75: B3 [B2 A4]
+  m19 27: E3 G3 G4
+  m19 27.25: B3 [E3 G4]
+  m19 27.5: E4 [E3 G4]
+  m19 27.75: B3 [E3 G4]
+  m19 28: C3 E4 G4   (last onset heard by the judging point)

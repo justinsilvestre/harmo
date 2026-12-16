@@ -146,10 +146,26 @@ fn a_chord_of_the_key_held_that_the_key_in_play_lacks_ends_its_span() {
     assert_eq!(play_through(major("C"), &steps, 1).in_play(), None);
 }
 
+/// C, then C7 as V7/IV in C, then F as IV in C: F heard as a tonicization.
+fn subdominant_tonicized() -> Vec<Step> {
+    let c = major("C");
+    vec![
+        step("C", Quality::Major, diatonic(c)),
+        step("C", Quality::DominantSeventh, applied(c, major("F"))),
+        step("F", Quality::Major, diatonic(c)),
+    ]
+}
+
 #[test]
 fn a_chord_after_the_applied_chords_goal_ends_its_local_tonic() {
-    let steps = with(tonicized(), step("C", Quality::Major, diatonic(major("C"))));
+    let steps = with(subdominant_tonicized(), step("A", Quality::Minor, diatonic(major("C"))));
     assert_eq!(play_through(major("C"), &steps, 1).in_play(), None);
+}
+
+#[test]
+fn the_dominant_key_stays_in_play_while_its_raised_fourth_is_heard_last() {
+    let steps = with(tonicized(), step("C", Quality::Major, diatonic(major("C"))));
+    assert_eq!(play_through(major("C"), &steps, 1).in_play(), Some(major("G")));
 }
 
 #[test]

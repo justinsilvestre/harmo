@@ -398,10 +398,10 @@ impl One {
     /// that key is open. After a tonic six-four the chord after it is the dominant it delays, heard as the applied
     /// chord. A further sign of the key brings it in again (`rules::key::in_play`).
     ///
-    /// On trial (`Alternative::DominantKeyStays`), the dominant's key stays in play past that point while the last
-    /// form of the key held's fourth degree heard is the raised one: "the consistent use of accidentals that
-    /// distinguish the second key from the first key" is among what may convince a listener of a modulation (Kostka,
-    /// Payne and Almén 2023, p. 299).
+    /// The dominant's key stays in play past that point while the last form of the key held's fourth degree heard is
+    /// the raised one: "the consistent use of accidentals that distinguish the second key from the first key" is
+    /// among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299). The trial of
+    /// decision 17's alternative (`Alternative::DominantKeyLapses`) lets it lapse as any local tonic does.
     fn past_applied(self, begins: bool, slices: &[Slice], at: usize) -> One {
         if !begins || self.cadence_open {
             return self;
@@ -436,16 +436,17 @@ impl One {
     }
 }
 
-/// Reports whether, on trial, the key in play is the dominant's key of the key held and an applied chord's goal is
-/// its dominant: "a cadential I64–V or V/V in the new key" is among the signs of a modulation (Kostka, Payne and
+/// Reports whether the key in play is the dominant's key of the key held and an applied chord's goal is its
+/// dominant: "a cadential I64–V or V/V in the new key" is among the signs of a modulation (Kostka, Payne and
 /// Almén 2023, p. 299), so V/V in the dominant's key keeps that key in play, not only its dominant chord.
 fn keeps_dominant_key(held: Key, local: Key, goal: Key) -> bool {
-    is_on(Alternative::DominantKeyStays) && is_dominant_key(local, held) && goal.tonic == local.tonic + 1
+    is_dominant_key(local, held) && goal.tonic == local.tonic + 1
 }
 
-/// Reports whether, on trial, the key is the dominant's key of the key held.
+/// Reports whether the key is the dominant's key of the key held, unless the trial of decision 17's alternative
+/// lets the dominant's key lapse as any local tonic does.
 fn is_dominant_key(key: Key, held: Key) -> bool {
-    is_on(Alternative::DominantKeyStays) && key.tonic == held.tonic + 1
+    !is_on(Alternative::DominantKeyLapses) && key.tonic == held.tonic + 1
 }
 
 /// Reports whether the last form of the key's fourth degree heard up to slice `at` is the raised one, the

@@ -58,7 +58,7 @@ pub fn print_entry(kind: &str, at: f64) {
 const SWITCHED: [(&str, Alternative); 3] = [
     ("diatonic_dominant", Alternative::DiatonicDominantSign),
     ("six_four_sign", Alternative::SixFourLasts),
-    ("dominant_key", Alternative::DominantKeyStays),
+    ("dominant_key", Alternative::DominantKeyLapses),
 ];
 
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
