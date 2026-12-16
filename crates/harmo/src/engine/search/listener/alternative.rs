@@ -81,6 +81,10 @@ pub enum Alternative {
     /// key, may begin its next chord in another key with that key still out of play, and its past is offered
     /// whether or not its history heard that key in play by the report point.
     PivotUnborne = 8388608,
+    /// A past is borne out by the notes where its chord fits the notes of the moment's slice or beat nearly as well
+    /// as the best chord on a note sounding there, in place of where they allow it as the chord conditions allow a
+    /// chord held.
+    PastFit = 16777216,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

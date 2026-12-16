@@ -286,7 +286,7 @@ fn past_test(
     let same_bass = first.is_some_and(|first| first.bass() == label.bass());
     let other_bass = first.is_some_and(|first| Label { inversion: first.inversion, ..*label } == first);
     let tests = [
-        (notes.bear_out_past(heard, label), "notes"),
+        (notes.bear_out_past(heard, holder, label), "notes"),
         (same_chord && same_bass, "first"),
         (
             other_bass && !same_bass && (notes.is_bass_heard(heard, label) || member == Some(label.bass())),
@@ -294,5 +294,6 @@ fn past_test(
         ),
     ];
     let held: Vec<&str> = tests.iter().filter(|(holds, _)| *holds).map(|(_, name)| *name).collect();
-    if held.is_empty() { "none".to_string() } else { held.join("+") }
+    let held = if held.is_empty() { "none".to_string() } else { held.join("+") };
+    format!("{held}|{}", notes.past_windows(heard, holder, label))
 }

@@ -163,10 +163,14 @@ impl OfferPool {
                             && (notes.is_bass_heard(heard, label) || member_bass == Some(label.bass()))))
             })
         };
-        let is_borne_out = |label: Label| names_first(&label) || notes.bear_out_past(heard, &label);
-        let mut judged: FastHashMap<Label, bool> = FastHashMap::default();
-        let mut is_kept = |reading: Option<Label>| {
-            reading.is_some_and(|label| *judged.entry(label).or_insert_with(|| is_borne_out(label)))
+        let is_borne_out =
+            |h: KeyHypothesisId, label: Label| names_first(&label) || notes.bear_out_past(heard, h, &label);
+        let chord_start = |h: KeyHypothesisId| heard.segment_at(h, heard.now()).map(|s| s.heard.start);
+        let mut judged: FastHashMap<(Label, Option<u32>), bool> = FastHashMap::default();
+        let mut is_kept = |h: KeyHypothesisId, reading: Option<Label>| {
+            reading.is_some_and(|label| {
+                *judged.entry((label, chord_start(h))).or_insert_with(|| is_borne_out(h, label))
+            })
         };
         let is_key_heard = |h: KeyHypothesisId, label: Label| {
             let point = self.merged.get(&h).map(|&(_, point)| point);
@@ -175,7 +179,7 @@ impl OfferPool {
         let left_out: FastHashSet<KeyHypothesisId> = (self.read_hypotheses())
             .filter(|&(h, reading)| {
                 self.merged.contains_key(&h)
-                    && !(is_kept(reading) && reading.is_some_and(|label| is_key_heard(h, label)))
+                    && !(is_kept(h, reading) && reading.is_some_and(|label| is_key_heard(h, label)))
             })
             .map(|(h, _)| h)
             .collect();
