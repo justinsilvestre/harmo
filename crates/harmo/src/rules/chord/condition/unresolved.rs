@@ -6,8 +6,8 @@
 //! music after it is not yet heard.
 //!
 //! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering after
-//! silence and left by step is taken as an appoggiatura, and one left by leap to the other neighbour of the chord
-//! tone its line sounded before the silence, and back to it, as the first tone of a neighbor group. Nor do they
+//! silence and left by step is taken as an appoggiatura, and one left by leap to the other neighbour of a chord
+//! tone sounding as it enters, and on to that tone, as the first tone of a neighbor group. Nor do they
 //! name one for a line that stops on a note, as an inner voice of a keyboard texture does: such a note is not left
 //! at all, so its line shows no leaving that fits no kind, and it rules no chord out. That holds while other voices
 //! sound on. Where the notes state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a
@@ -33,7 +33,7 @@ use crate::rules::chord::nonchord_tone::{
     Motion, NonchordKind, NoteLine, crosses_long_rest, motion, pedal_onset,
 };
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
-use crate::score::lines::{Adjacent, previous_across_rest, sounds_to_end};
+use crate::score::lines::sounds_to_end;
 use crate::score::slicing::{Slice, SliceNote};
 
 /// What a note outside the chord is, as far as its line has been heard.
@@ -165,29 +165,29 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
 /// Judges a note outside the chord that enters after silence in its line and is left by leap. Its approach is not
 /// heard, so it is judged by its leaving, as a note entering after silence and left by step is taken as an
 /// appoggiatura. The neighbor group "embellishes a single pitch by sounding its upper and lower neighbors in
-/// succession" (Kostka, Payne and Almén 2023, pp. 207, 217): where the line's last note before the silence is a
-/// member of the chord, and the note and the note it leaps to are its two neighbours, the note is the first tone of
-/// a group about that pitch, once the line comes back to it. The other neighbour must not be a member, so that a
-/// line arpeggiating the chord makes no group. Until the line's note after the leap is heard, or where it lies past
-/// the look-ahead, the note's kind is not yet shown.
+/// succession" (Kostka, Payne and Almén 2023, pp. 207, 217): where the note and the note it leaps to are the two
+/// neighbours of a member of the chord sounding in another voice as the note enters, the other neighbour no member,
+/// the note is the first tone of a group about that pitch, once the line comes to it. Until the line's note after
+/// the leap is heard, or where it lies past the look-ahead, the note's kind is not yet shown.
 fn left_by_leap_after_silence(context: &ChordSliceContext, (onset, line): (usize, &NoteLine)) -> Verdict {
     let note = |(slice, index): (usize, usize)| context.slices[slice].notes[index];
     let is_member = |note: SliceNote| context.chord.member_index_enharmonic(note.tpc).is_some();
-    let pitch = match previous_across_rest(context.slices, onset, &line.note(), f64::INFINITY) {
-        Adjacent::Note { slice, index } => Some(note((slice, index))),
-        Adjacent::Silence | Adjacent::Beyond => None,
+    let struck = line.note();
+    let between = |member: &SliceNote| {
+        let above = (member.midi - struck.midi).rem_euclid(12);
+        let midi = struck.midi + if above <= 6 { above } else { above - 12 };
+        SliceNote { midi, ..*member }
     };
+    let sounding =
+        context.slices[onset].notes.iter().filter(|other| is_member(**other) && other.midi != struck.midi);
+    let pitch = sounding.map(between).find(|pitch| line.neighbours(pitch));
     let verdict = match (pitch, line.next_at, line.after_next_at) {
-        (Some(pitch), Some(other), next)
-            if is_member(pitch) && !is_member(note(other)) && line.neighbours(&pitch) =>
-        {
-            match next {
-                None if line.goes_on_beyond() => Verdict::NotYetShown,
-                Some((slice, _)) if slice > context.index => Verdict::NotYetShown,
-                Some(next) if note(next).midi == pitch.midi => Verdict::Explained,
-                _ => Verdict::NoKind,
-            }
-        }
+        (Some(pitch), Some(other), next) if !is_member(note(other)) => match next {
+            None if line.goes_on_beyond() => Verdict::NotYetShown,
+            Some((slice, _)) if slice > context.index => Verdict::NotYetShown,
+            Some(next) if note(next).midi == pitch.midi => Verdict::Explained,
+            _ => Verdict::NoKind,
+        },
         _ => Verdict::NoKind,
     };
     if fires::is_on() && !matches!(verdict, Verdict::NoKind) {
