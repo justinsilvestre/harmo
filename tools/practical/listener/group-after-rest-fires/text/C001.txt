@@ -1,0 +1,70 @@
+C001: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 94, time 186.125 (quarter notes from the start)
+judging point: time 194.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: ii6 | A: IV7
+chord to judge: V43 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 186.125
+--- expert (main)
+m90       179.00   A: V65 [EMm7]
+m91       180.00   A: I [AM]
+m92       182.00   A: V2 [EMm7]
+m92       183.00   A: V43 [EMm7]
+m93       184.00   A: I [AM]
+m94       186.00   A: ii6 [Bm]
+--- expert (B)
+m91       180.00   A: I [AM]
+m92       182.00   A: V43 [EMm7]
+m93       184.00   A: I [AM]
+m94       186.00   A: IV7 [DMM7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m90 178.5: E4 [B3]
+  m90 179: G#3 B4
+  m90 179.5: E4
+  m91 180: A2 C#5
+  m91 180.167: C#3 [C#5]
+  m91 180.333: D3 [C#5]
+  m91 180.5: E3 E4
+  m91 180.667: F#3 [E4]
+  m91 180.833: G#3 [E4]
+  m91 181: A3 C#5
+  m91 181.5: E4
+  m92 182: D4 B4
+  m92 182.5: E4 [D4]
+  m92 183: B3 G#4
+  m92 183.5: E4
+  m93 184: A2 C#5 E5
+  m93 184.167: C#3 [C#5 E5]
+  m93 184.333: D3 [C#5 E5]
+  m93 184.5: E3 E4
+  m93 184.667: F#3 [E4]
+  m93 184.833: G#3 [E4]
+  m93 185: A3 C#5 E5
+  m93 185.5: E4
+  m94 186: D2 C#5 E5
+  m94 186.167: F#2 [C#5 E5]   <== the moment
+  m94 186.333: G2 [C#5 E5]
+  m94 186.5: A2 F#4
+  m94 186.667: B2 [F#4]
+  m94 186.833: C#3 [F#4]
+  m94 187: D3 B4 D5
+  m94 187.5: F#4
+  m95 188: E2 A4 C#5
+  m95 188.167: A2 [A4 C#5]
+  m95 188.333: B2 [A4 C#5]
+  m95 188.5: C#3 E4
+  m95 188.667: D3 [E4]
+  m95 188.833: D#3 [E4]
+  m95 189: E3 G#4 B4
+  m95 189.5: D4 [E3]
+  m96 190: C#4 A4 [E3]
+  m96 190.167: F#3 [C#4 A4]
+  m96 190.333: E3 [C#4 A4]
+  m96 190.5: D3 [C#4 A4]
+  m96 190.667: C#3 [C#4 A4]
+  m96 190.833: B2 [C#4 A4]
+  m96 191: A2
+  m97 192: A2 C4 C5
+  m97 192.5: A3 [A2 C4 C5]
+  m97 193: E3 C4 C5 [A2]
+  m97 193.5: A3 C4 C5 [A2]
+  m98 194: A2 D3 C4 C5   (last onset heard by the judging point)

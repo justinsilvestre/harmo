@@ -185,7 +185,11 @@ impl View<'_> {
     /// where the reading may open after it.
     pub(crate) fn tested(&self, p: usize, opening: &Opening) -> Option<Outcome> {
         let exit = &self.exits.keys[p];
-        if !self.exits.admits(p, &opening.reading, self.rules) {
+        let admitted = match self.listener {
+            true => self.exits.admits_listening(p, &opening.reading, self.rules),
+            false => self.exits.admits(p, &opening.reading, self.rules),
+        };
+        if !admitted {
             return Some(Outcome::NotAdmitted);
         }
         if self.needs_sign && !self.exits.has_sign(p, opening, (self.moment, self.listener)) {

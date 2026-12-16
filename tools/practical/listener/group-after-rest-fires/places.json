@@ -1,0 +1,182 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 186.125,
+  "measure": "94",
+  "judging_point": 194.125,
+  "experts": [
+   "A: ii6",
+   "A: IV7"
+  ],
+  "chord": "V43 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 466.0,
+  "measure": "95",
+  "judging_point": 474.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "bVI6 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 470.0,
+  "measure": "96",
+  "judging_point": 478.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "IV6 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 170.125,
+  "measure": "86",
+  "judging_point": 178.125,
+  "experts": [
+   "A: ii6",
+   "A: IV7"
+  ],
+  "chord": "V43/IV in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 470.0,
+  "measure": "96",
+  "judging_point": 478.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "bVII6 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 170.125,
+  "measure": "86",
+  "judging_point": 178.125,
+  "experts": [
+   "A: ii6",
+   "A: IV7"
+  ],
+  "chord": "iii6 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 466.0,
+  "measure": "95",
+  "judging_point": 474.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "VI6 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 467.0,
+  "measure": "95",
+  "judging_point": 475.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "v in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 467.0,
+  "measure": "95",
+  "judging_point": 475.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "III6 in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 466.0,
+  "measure": "95",
+  "judging_point": 474.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "i in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 470.0,
+  "measure": "96",
+  "judging_point": 478.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "v in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 470.0,
+  "measure": "96",
+  "judging_point": 478.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "bVI6 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 466.0,
+  "measure": "95",
+  "judging_point": 474.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "IV6 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 470.0,
+  "measure": "96",
+  "judging_point": 478.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "v in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 471.0,
+  "measure": "96",
+  "judging_point": 479.0,
+  "experts": [
+   "bb: i6"
+  ],
+  "chord": "i7 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 186.125,
+  "measure": "94",
+  "judging_point": 194.125,
+  "experts": [
+   "A: ii6",
+   "A: IV7"
+  ],
+  "chord": "IV7 in E (E major), as a Roman numeral"
+ }
+]

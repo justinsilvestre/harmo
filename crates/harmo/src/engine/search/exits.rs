@@ -286,9 +286,16 @@ impl Exits {
 impl Exits {
     /// Reports whether a new reading may open after the hypothesis of one exit, as `lead_in` does without scoring
     /// it: in the search that holds a listener state, which computes no score.
+    /// A reading whose chord is itself a sign of its key is admitted after any key (`entry::is_own_sign`).
     pub fn leads_in(&self, position: usize, opening: &Opening, rules: &RuleSet) -> bool {
-        self.admits(position, &opening.reading, rules)
+        self.admits_listening(position, &opening.reading, rules)
             && !restates(self.keys[position].segment.as_ref(), opening)
+    }
+
+    /// Reports whether a reading may open after an exit in the search that holds a listener state: where the
+    /// admission hooks let it, or where its chord is itself a sign of its key (`entry::is_own_sign`).
+    pub fn admits_listening(&self, position: usize, reading: &Reading, rules: &RuleSet) -> bool {
+        crate::rules::key::entry::is_own_sign(reading) || self.admits(position, reading, rules)
     }
 }
 
