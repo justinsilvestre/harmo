@@ -1,0 +1,74 @@
+C081: quartets-beethoven-ludwig-van-op059-no1-2, measure 328, time 490.625 (quarter notes from the start)
+judging point: time 498.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I
+chord to judge: I in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no1-2 around 490.625
+--- expert (main)
+m323      483.00   E: V7 [BMm7]
+m325      486.00   E: V7/v [F#Mm7]
+m326      487.50   E: V/v [F#M]
+m327      489.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m323 483: C5
+  m323 483.25: B4
+  m323 483.5: A4
+  m323 483.75: G4
+  m323 484: F#4
+  m323 484.25: A4
+  m324 484.5: D#4
+  m324 484.75: F#4
+  m324 485: C4
+  m324 485.25: B3
+  m324 485.5: F5 F6
+  m324 485.75: E5 E6
+  m325 486: D5 D6
+  m325 486.25: C5 C6
+  m325 486.5: B4 B5
+  m325 486.75: A4 A5
+  m325 487: G#3 G#4 G#5
+  m325 487.25: B3 B4 B5
+  m326 487.5: F3 F4 F5
+  m326 487.75: E3 E4 E5
+  m326 488: F2 F3 F4
+  m326 488.25: E2 E3 E4
+  m326 488.5: F2 F3 F4
+  m326 488.75: E2 E3 E4
+  m327 489: A2 A3 C#4 E4 A4
+  m327 489.25: A2 A3 C#4 E4 A4 [A3 A4]
+  m327 489.5: A3 A4 C#5 E5
+  m327 489.75: C#5 E5 [A3 A4]
+  m327 490: A2 A3 C#4 E4 A4
+  m327 490.25: A2 C#4 E4 [A3 A4]
+  m328 490.5: A3 A4 C#5 E5   <== the moment, at time 490.625, while these notes sound
+  m328 490.75: A3 A4 C#5 E5
+  m328 491: G2 A3 C#4 E4 A4
+  m328 491.25: G2 C#4 E4 C#5 E5 [A3 A4]
+  m328 491.5: A3 A4 C#5 E5
+  m329 492: F2 A3 D4 F4 A4
+  m329 492.25: F2 A3 D4 F4 A4
+  m329 492.5: A3 A4 D5 F5
+  m329 492.75: D5 F5 [A3 A4]
+  m329 493: F2 A3 D4 F4 A4
+  m329 493.25: F2 D4 F4 [A3 A4]
+  m330 493.5: D2 A2 A3 B3 G#4 D5 F5
+  m330 493.75: D2 A2 A3 B3 G#4 D5 F5
+  m330 494: D2 A2 A3 B3 G#4 D5 F5
+  m330 494.25: D2 A2 A3 B3 G#4 D5 F5
+  m330 494.5: D2 A2 A3 B3 G#4 D5 F5
+  m330 494.75: D2 A2 A3 B3 G#4 D5 F5
+  m331 495: A2 A3 C#4 A4 C#5 E5
+  m331 495.25: A4 C#5 E5 A5 [A2 C#4]
+  m331 495.5: A2 C#4 E4 A4 A5
+  m331 495.75: A2 C#4 E4 [A4 A5]
+  m331 496: A4 C#5 E5 A5
+  m331 496.25: C#5 E5 [A4 A5]
+  m332 496.5: G2 C#4 E4 A4 A5
+  m332 496.75: G2 C#4 E4 A4 A5
+  m332 497: A4 C#5 E5 A5
+  m332 497.25: C#5 E5 [A4 A5]
+  m332 497.5: G2 C#4 E4 A4 A5
+  m332 497.75: G2 C#4 E4 [A4 A5]
+  m333 498: A4 D5 F5 A5
+  m333 498.25: A4 D5 F5 A5
+  m333 498.5: F2 D4 F4 A4 A5   (last onset heard by the judging point)

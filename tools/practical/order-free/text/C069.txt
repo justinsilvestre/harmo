@@ -1,0 +1,46 @@
+C069: piano-sonatas-mozart-wolfgang-amadeus-k533-1, measure 207, time 825 (quarter notes from the start)
+judging point: time 833 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V
+chord to judge: I64 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-1 around 825
+--- expert (main)
+m205      817.00   F: vi [Dm]
+m205      818.00   F: V6 [CM]
+m206      821.00   F: I [FM]
+m206      822.00   F: vi [Dm]
+m206      823.00   F: I6 [FM]
+m206      824.00   F: viio/V [Bd]
+m207      825.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m205 817: D4 F5
+  m205 817.5: F4 [F5]
+  m205 818: E4 C5
+  m205 818.5: D4 [C5]
+  m205 819: E4 C6
+  m205 819.5: F4 [C6]
+  m205 820: D4 [C6]
+  m205 820.5: E4 [C6]
+  m206 821: F4 Bb5
+  m206 821.5: A5 [F4]
+  m206 822: D4 G5
+  m206 822.5: F5 [D4]
+  m206 823: A3 F6
+  m206 824: B3 [F6]
+  m207 825: C4 [F6]   <== the moment
+  m207 825.5: D#6 [C4]
+  m207 826: E6 [C4]
+  m207 826.5: A4 [C4 E6]
+  m207 827: Bb4 [C4 E6]
+  m207 827.5: C#6 [C4 Bb4]
+  m207 828: D6 [C4 Bb4]
+  m207 828.5: G#4 [C4 D6]
+  m208 829: A4 [C4 D6]
+  m208 829.5: B5 [C4 A4]
+  m208 830: C6 [C4 A4]
+  m208 830.5: F#4 [C4 C6]
+  m208 831: G4 [C4 C6]
+  m208 831.5: A5 [C4 G4]
+  m208 832: Bb5 [C4 G4]
+  m208 832.5: C#4 Bb5 [G4]
+  m209 833: D4 Bb5 [G4]   (last onset heard by the judging point)

@@ -1,0 +1,64 @@
+C095: piano-sonatas-mozart-wolfgang-amadeus-k283-1, measure 53, time 158.375 (quarter notes from the start)
+judging point: time 166.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: V7 in G (G major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k283-1 around 158.375
+--- expert (main)
+m51       151.00   D: I [DM]
+m51       152.50   D: V7/IV [DMm7]
+m51       153.00   D: IV64 [GM]
+m51       153.50   D: viio6 [C#d]
+m52       154.00   D: I [DM]
+m52       155.50   D: V7/IV [DMm7]
+m52       156.00   D: IV64 [GM]
+m52       156.50   D: viio6 [C#d]
+m53       157.00   D: I [DM]
+--- expert (DT)
+m51       151.00   D: I [DM]
+m51       152.50   D: V7/IV [DMm7]
+m51       153.00   D: IV [GM]
+m51       153.50   D: viio [C#d]
+m52       154.00   D: I [DM]
+m52       155.50   D: V7/IV [DMm7]
+m52       156.00   D: IV [GM]
+m52       156.50   D: viio [C#d]
+m53       157.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m50 150.5: C#5 [A2]
+  m50 150.75: E5 [A2]
+  m51 151: D3 D5
+  m51 151.25: D4 [D5]
+  m51 151.5: C#4 [D5]
+  m51 151.75: D4 [D5]
+  m51 152: D3
+  m51 152.25: D4
+  m51 152.5: C#4 F#4 A4 C5
+  m51 152.75: D4 [F#4 A4 C5]
+  m51 153: D3 D4 G4 B4
+  m51 153.25: D4 [D4 G4 B4]
+  m51 153.5: C#4 E4 G4 C#5
+  m51 153.75: D4 [E4 G4 C#5]
+  m52 154: D3 F#4 A4 D5
+  m52 154.25: D4 [F#4 A4 D5]
+  m52 154.5: C#4 [F#4 A4 D5]
+  m52 154.75: D4 [F#4 A4 D5]
+  m52 155: D3
+  m52 155.25: D4
+  m52 155.5: C#4 F#5 A5 C6
+  m52 155.75: D4 [F#5 A5 C6]
+  m52 156: D3 D5 G5 B5
+  m52 156.25: D4 [D5 G5 B5]
+  m52 156.5: C#4 E5 G5 C#6
+  m52 156.75: D4 [E5 G5 C#6]
+  m53 157: D3 F#5 A5 D6   <== the moment, at time 158.375, while these notes sound
+  m54 160: A5
+  m54 161: D4 F#4
+  m54 162: D4 F#4
+  m55 163: G5
+  m55 163.25: F#5
+  m55 163.5: E5
+  m55 163.75: D5
+  m55 164: E4 G4 C#5
+  m55 165: E4 G4
+  m56 166: D6   (last onset heard by the judging point)

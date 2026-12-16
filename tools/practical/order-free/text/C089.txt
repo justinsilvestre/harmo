@@ -1,0 +1,74 @@
+C089: piano-sonatas-beethoven-ludwig-van-op053-1, measure 152, time 606.625 (quarter notes from the start)
+judging point: time 614.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7
+chord to judge: V7 in C (C major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op053-1 around 606.625
+--- expert (main)
+m151      600.00   c: V [GM]
+m152      604.00   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m150 598.75: A1 [G5]
+  m150 599: G1
+  m150 599.25: C2
+  m150 599.5: B1 G5
+  m150 599.75: A1 A5
+  m151 600: G1 B5
+  m151 600.25: C2 [B5]
+  m151 600.5: B1 [B5]
+  m151 600.75: A1 [B5]
+  m151 601: G1
+  m151 601.25: C2
+  m151 601.5: B1 G5
+  m151 601.75: A1 A5
+  m151 602: G1 B5
+  m151 602.25: C2 [B5]
+  m151 602.5: B1 B5
+  m151 602.75: A1 C6
+  m151 603: G1 D6
+  m151 603.25: C2 [D6]
+  m151 603.5: B1 D6
+  m151 603.75: A1 E6
+  m152 604: G1 F6
+  m152 604.25: C2 [F6]
+  m152 604.5: B1 [F6]
+  m152 604.75: A1 [F6]
+  m152 605: G1
+  m152 605.25: C2
+  m152 605.5: B1 D6
+  m152 605.75: A1 E6
+  m152 606: G1 F6
+  m152 606.25: C#2 [F6]
+  m152 606.5: B1 [F6]   <== the moment, at time 606.625, while these notes sound
+  m152 606.75: A1 [F6]
+  m152 607: G1
+  m152 607.25: C#2
+  m152 607.5: B1 D6
+  m152 607.75: A1 E6
+  m153 608: G1 F6
+  m153 608.25: D2 [F6]
+  m153 608.5: B1 D6
+  m153 608.75: A1 E6
+  m153 609: G1 F6
+  m153 609.25: D2 [F6]
+  m153 609.5: B1 D6
+  m153 609.75: A1 E6
+  m153 610: G1 F6
+  m153 610.25: D2 [F6]
+  m153 610.5: B1 D6
+  m153 610.75: A1 E6
+  m153 611: G1 F6
+  m153 611.25: D2 [F6]
+  m153 611.5: B1 D6
+  m153 611.75: A1 E6
+  m154 612: G1 F6
+  m154 612.25: A1 E6
+  m154 612.5: B1 D6
+  m154 612.75: C2 C6
+  m154 613: D2 B5
+  m154 613.25: C2 C6
+  m154 613.5: B1 D6
+  m154 613.75: A1 E6
+  m154 614: G1 F6
+  m154 614.25: A1 E6
+  m154 614.5: B1 D6   (last onset heard by the judging point)

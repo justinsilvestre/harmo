@@ -1,0 +1,29 @@
+C044: piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1, measure 38, time 151 (quarter notes from the start)
+judging point: time 159 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V
+chord to judge: V in g (G minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1 around 151
+--- expert (main)
+m37       144.50   Bb: I [BbM]
+m37       147.50   G: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 144: Bb1
+  m37 144.5: D3 F3 Bb3 D4
+  m37 146: D3 F3 Bb3 D4 D5 F5 Bb5 D6
+  m37 146.5: D3 D4 D5 D6
+  m37 147.5: D3 F#3 A3 D4 D5 F#5 A5 D6
+  m37 148: D3 F#3 A3 D4 D5 F#5 A5 D6
+  m38 148.5: D3 F#3 A3 D4 D5 F#5 A5 D6
+  m38 149.5: D3 F#3 A3 D4 D5 F#5 A5 D6   <== the moment, at time 151, while these notes sound
+  m38 152: D3
+  m39 152.5: D4
+  m39 153.5: F#4 A4 D5 [D4]
+  m39 154: D3 [F#4 A4 D5]
+  m39 154.5: D4
+  m39 155.5: F#4 A4 D5 [D4]
+  m39 156: D3 [F#4 A4 D5]
+  m40 156.5: D4
+  m40 157.5: F#4 A4 D5 [D4]
+  m40 158: D3 [F#4 A4 D5]
+  m40 158.5: D4   (last onset heard by the judging point)

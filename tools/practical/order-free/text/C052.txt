@@ -1,0 +1,57 @@
+C052: variations-and-grounds-mozart-wolfgang-amadeus-k455, measure 169, time 674 (quarter notes from the start)
+judging point: time 682 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V | G: V
+chord to judge: I64 in G (G major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k455 around 674
+--- expert (main)
+m167      666.00   G: V65 [DMm7]
+m168      668.00   G: I [GM]
+m168      670.00   G: IV [CM]
+m169      672.00   G: V [DM]
+--- expert (B)
+m167      666.00   G: V65 [DMm7]
+m168      668.00   G: I [GM]
+m168      670.00   G: IV [CM]
+m169      672.00   G: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m167 666: F#3 A3 E6
+  m167 666.5: D6 [F#3 A3]
+  m167 667: D4 [F#3 D6]
+  m167 667.5: C6 [F#3 D4]
+  m168 668: G3 [C6]
+  m168 668.25: B5 [G3]
+  m168 668.5: D6
+  m168 668.75: F#5
+  m168 669: B3 A5
+  m168 669.25: G5 [B3]
+  m168 669.5: B5
+  m168 669.75: D#5
+  m168 670: C4 F#5
+  m168 670.25: E5 [C4]
+  m168 670.5: G5
+  m168 670.75: B4
+  m168 671: D5
+  m168 671.25: C5
+  m168 671.5: B4
+  m168 671.75: A4
+  m169 672: D3 B3 D5
+  m169 673.25: D#5 [D3 B3]
+  m169 673.5: E5 [D3 B3]
+  m169 673.667: C5 [D3 B3]
+  m169 673.833: A4 [D3 B3]
+  m169 674: G4 [D3 B3]   <== the moment
+  m169 675: D3 A3 F#4
+  m170 676: G3 C4 D4 F#4 A4
+  m170 677: D3 [C4 D4 F#4 A4]
+  m170 678: G2 B3 G4 [D4]
+  m171 680: G4
+  m171 680.002: G2 G3 [G4]
+  m171 681.144: A4 [G2 G3]
+  m171 681.288: B4 [G2 G3]
+  m171 681.431: C5 [G2 G3]
+  m171 681.575: D5 [G2 G3]
+  m171 681.719: E5 [G2 G3]
+  m171 681.79: F#5 [G2 G3]
+  m171 681.86: G5 [G2 G3]
+  m171 681.931: A5 [G2 G3]   (last onset heard by the judging point)

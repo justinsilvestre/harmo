@@ -1,0 +1,67 @@
+C072: piano-sonatas-mozart-wolfgang-amadeus-k457-1, measure 178, time 711.125 (quarter notes from the start)
+judging point: time 719.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V | c: V
+chord to judge: i64 in c (C minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k457-1 around 711.125
+--- expert (main)
+m177      704.00   c: VI [AbM]
+m177      705.00   c: III6 [EbM]
+m177      706.00   c: VI [AbM]
+m177      707.00   c: III [EbM]
+m178      708.00   c: iv [Fm]
+m178      709.00   c: viio/V [F#d]
+m178      710.00   c: V [GM]
+--- expert (DT)
+m177      704.00   c: VI [AbM]
+m178      708.00   c: iv [Fm]
+m178      710.00   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m176 703.333: G4 [G3]
+  m176 703.667: G5 [G3 G4]
+  m177 704: Ab3
+  m177 704.333: Ab4 [Ab3]
+  m177 704.667: Ab5 [Ab3 Ab4]
+  m177 705: G3
+  m177 705.333: G4 [G3]
+  m177 705.667: G5 [G3 G4]
+  m177 706: Ab3
+  m177 706.333: Ab4 [Ab3]
+  m177 706.667: Ab5 [Ab3 Ab4]
+  m177 707: Eb3
+  m177 707.333: Eb4 [Eb3]
+  m177 707.667: Eb5 [Eb3 Eb4]
+  m178 708: F3
+  m178 708.333: F4 [F3]
+  m178 708.667: F5 [F3 F4]
+  m178 709: F#3
+  m178 709.333: F#4 [F#3]
+  m178 709.667: F#5 [F#3 F#4]
+  m178 710: G3
+  m178 710.333: G4 [G3]
+  m178 710.667: G5 [G3 G4]
+  m178 711: G2   <== the moment, at time 711.125, while these notes sound
+  m178 711.333: G2 [G2]
+  m178 711.667: G4 [G2]
+  m179 712: C3
+  m179 712.333: C4 [C3]
+  m179 712.667: C5 [C3 C4]
+  m179 713: B2
+  m179 713.333: B3 [B2]
+  m179 713.667: B4 [B2 B3]
+  m179 714: C3
+  m179 714.333: C4 [C3]
+  m179 714.667: C5 [C3 C4]
+  m179 715: G2
+  m179 715.333: G3 [G2]
+  m179 715.667: G4 [G2 G3]
+  m180 716: Ab2
+  m180 716.333: Ab3 [Ab2]
+  m180 716.667: Ab4 [Ab2 Ab3]
+  m180 717: G2
+  m180 717.333: G3 [G2]
+  m180 717.667: G4 [G2 G3]
+  m180 718: Ab2
+  m180 718.333: Ab3 [Ab2]
+  m180 718.667: Ab4 [Ab2 Ab3]
+  m180 719: Eb2   (last onset heard by the judging point)

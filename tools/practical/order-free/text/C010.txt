@@ -1,0 +1,24 @@
+C010: keyboard-other-chopin-frederic-preludes-op-28-20, measure 1, time 2.25 (quarter notes from the start)
+judging point: time 10.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7
+chord to judge: i64 in c (C minor), as a Roman numeral
+
+=== keyboard-other-chopin-frederic-preludes-op-28-20 around 2.25
+--- expert (main)
+m1          0.00   c: i [Cm]
+m1          1.00   c: iv7 [Fmm7]
+m1          2.00   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C2 C3 G3 C4 Eb4 G4
+  m1 1: F1 F2 Ab3 C4 Eb4 Ab4
+  m1 2: G1 G2 G3 B3 Eb4 G4   <== the moment, at time 2.25, while these notes sound
+  m1 2.75: D4 F4 [G1 G2 G3 B3]
+  m1 3: C2 G2 C3 Eb3 G3 C4 Eb4
+  m2 4: Ab1 Ab2 Eb3 Ab3 C4 Eb4
+  m2 5: Db1 Db2 F3 Ab3 Db4 F4
+  m2 6: Eb1 Eb2 Db3 Eb3 G3 C4 Eb4
+  m2 6.75: Bb3 Db4 [Eb1 Eb2 Db3 Eb3 G3]
+  m2 7: Ab1 Ab2 C3 Eb3 Ab3 C4
+  m3 8: G1 G2 D3 F3 B3 D4
+  m3 9: C1 C2 E3 G3 Bb3 C4 E4
+  m3 10: F1 F2 Ab3 C4 G4   (last onset heard by the judging point)

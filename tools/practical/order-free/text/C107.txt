@@ -1,0 +1,84 @@
+C107: variations-and-grounds-beethoven-ludwig-van-op34, measure 133, time 350.5 (quarter notes from the start)
+judging point: time 358.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i | c: i
+chord to judge: i64 in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-op34 around 350.5
+--- expert (main)
+m129      342.50   c: V [GM]
+m129      343.00   c: i [Cm]
+m131      346.50   c: viio7 [Bdd7]
+m131      347.50   c: i [Cm]
+m132      348.50   c: V7 [GMm7]
+m133      350.50   c: i [Cm]
+--- expert (B)
+m129      342.50   c: V [GM]
+m129      343.00   c: I [CM]
+m130      344.50   c: i [Cm]
+m130      346.00   c: viio7 [Bdd7]
+m130      346.38   c: i [Cm]
+m131      346.50   c: viio7 [Bdd7]
+m131      347.50   c: I [CM]
+m132      348.50   c: V7 [GMm7]
+m133      350.50   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m129 342.5: G2 A3 C4 Eb4
+  m129 342.625: F#3 [G2 A3 C4 Eb4]
+  m129 342.75: G3 [G2 A3 C4 Eb4]
+  m129 342.875: F#3 [G2 A3 C4 Eb4]
+  m129 343: G3 [G2 A3 C4 Eb4]
+  m129 343.125: F#3 [G2 A3 C4 Eb4]
+  m129 343.25: G3 [G2 A3 C4 Eb4]
+  m129 343.375: F#3 [G2 A3 C4 Eb4]
+  m129 343.5: G3 B3 D4 [G2]
+  m129 343.75: G1 G2 G4 G5
+  m129 344: C3 E3 G3
+  m129 344.375: C3 E3 G3
+  m130 344.5: C3 E3 G3
+  m130 345: C2 [C3 E3 G3]
+  m130 345.375: C2 [C3 E3 G3]
+  m130 345.5: C2 [C3 E3 G3]
+  m130 346: B2 D3 F3 Ab3
+  m130 346.375: C3 E3 G3
+  m131 346.5: D3 F3 Ab3 B3
+  m131 347: C2 [D3 F3 Ab3 B3]
+  m131 347.375: C2 [D3 F3 Ab3 B3]
+  m131 347.5: C2 E3 G3 C4
+  m131 348: Ab1 Ab2 C3 Eb3 F#3 C4
+  m132 348.5: G1 G2 C3 Eb3 G3 C4
+  m132 348.75: G4 G5
+  m132 348.875: Eb4 Eb5
+  m132 349: C4 C5
+  m132 349.125: Eb4 Eb5
+  m132 349.25: G3 G4
+  m132 349.375: C4 C5
+  m132 349.5: Eb3 Eb4
+  m132 349.625: G3 G4
+  m132 349.75: C3 C4
+  m132 349.875: Eb3 Eb4
+  m132 350: G2 G3
+  m132 350.25: G2 B2 D3 G3 B4 D5 F5 G5 B5
+  m133 350.5: C3 Eb3 G3 C4 C5 Eb5 G5 C6   <== the moment
+  m133 351: C2 Eb2 G2 C3 C4 Eb4 G4 C5
+  m133 351.5: C2 C3
+  m133 352: C4
+  m133 352.375: C4
+  m134 352.5: C4
+  m134 353: E4 [C4]
+  m134 353.375: E4 [C4]
+  m134 353.5: E4 [C4]
+  m134 354: C4 [E4]
+  m134 354.375: C4 [E4]
+  m135 354.5: C4 [E4]
+  m135 355: E4 G4 [C4]
+  m135 355.375: E4 G4 [C4]
+  m135 355.5: E4 G4 [C4]
+  m135 356: C4 [E4 G4]
+  m135 356.375: C4 [E4 G4]
+  m136 356.5: C4 [E4 G4]
+  m136 357: C4 E4 G4 C5
+  m136 357.375: C4 E4 G4 C5
+  m136 357.5: C4 E4 G4 C5
+  m136 358: C4 E4 G4 C5 E5
+  m136 358.375: C4 E4 G4 C5 E5
+  m137 358.5: C4 E4 G4 C5 E5   (last onset heard by the judging point)

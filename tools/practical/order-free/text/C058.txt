@@ -1,0 +1,25 @@
+C058: piano-sonatas-beethoven-ludwig-van-op007-1, measure 342, time 1025.38 (quarter notes from the start)
+judging point: time 1033.38 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: V7 in eb (E-flat minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 1025.38
+--- expert (main)
+m341     1020.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m340 1018: Cb4 Ab4 Ab5 [Bb2]
+  m340 1019.5: Ab3 F4 F5 [Bb2]
+  m341 1020: F3 D4 D5 [Bb2]
+  m341 1021: Ab4 [Bb2]
+  m341 1022.5: F4 [Bb2]
+  m342 1023: D4 [Bb2]
+  m342 1024: Ab3 Cb5 Cb6 [Bb2]   <== the moment, at time 1025.38, while these notes sound
+  m342 1025.5: F3 Ab4 Ab5 [Bb2]
+  m343 1026: D3 F4 F5 [Bb2]
+  m343 1027: Cb5
+  m343 1028.5: Ab4
+  m344 1029: F4
+  m344 1030: Cb5
+  m344 1031.5: Ab4
+  m345 1032: F4
+  m345 1033: Cb5   (last onset heard by the judging point)
