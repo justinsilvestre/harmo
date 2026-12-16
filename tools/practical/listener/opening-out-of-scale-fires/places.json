@@ -1,0 +1,357 @@
+[
+ {
+  "name": "C001",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 16.5,
+  "measure": "6",
+  "judging_point": 24.5,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V/III in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 10.25,
+  "measure": "4",
+  "judging_point": 18.25,
+  "experts": [
+   "A: V7"
+  ],
+  "chord": "V7/ii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "textbooks-reger-max-modulation-42b",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 10.0,
+  "experts": [
+   "eb: ii6"
+  ],
+  "chord": "ii6 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "time": 3.0,
+  "measure": "2",
+  "judging_point": 11.0,
+  "experts": [
+   "A: V43"
+  ],
+  "chord": "viio6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "textbooks-reger-max-modulation-98b",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "ii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-1-oh-what-comes-over-the-sea",
+  "time": 9.0,
+  "measure": "3",
+  "judging_point": 17.0,
+  "experts": [
+   "e: V6"
+  ],
+  "chord": "iii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "textbooks-reger-max-modulation-100a",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "ii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "textbooks-reger-max-modulation-99a",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "ii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "textbooks-reger-max-modulation-40",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "gb: V65"
+  ],
+  "chord": "III+64 in gb (G-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "quartets-beethoven-ludwig-van-op132-3",
+  "time": 1.0,
+  "measure": "0",
+  "judging_point": 9.0,
+  "experts": [
+   "C: IV64"
+  ],
+  "chord": "I6 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "textbooks-reger-max-modulation-100b",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "ii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "time": 21.0,
+  "measure": "7",
+  "judging_point": 29.0,
+  "experts": [
+   "G: I"
+  ],
+  "chord": "IV7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 18.5,
+  "measure": "7",
+  "judging_point": 26.5,
+  "experts": [
+   "A: V7"
+  ],
+  "chord": "V7/VII in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 21.0,
+  "measure": "7",
+  "judging_point": 29.0,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V/III in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+  "time": 9.375,
+  "measure": "3",
+  "judging_point": 17.375,
+  "experts": [
+   "A: ii6"
+  ],
+  "chord": "I+ in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "textbooks-reger-max-modulation-42a",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 10.0,
+  "experts": [
+   "Eb: ii6"
+  ],
+  "chord": "iiø43 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 3.0,
+  "measure": "2",
+  "judging_point": 11.0,
+  "experts": [
+   "Ab: V65"
+  ],
+  "chord": "viio in ab (A-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "textbooks-reger-max-modulation-96b",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 10.0,
+  "experts": [
+   "e: i"
+  ],
+  "chord": "Ger43 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "textbooks-reger-max-modulation-98a",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "ii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+  "time": 5.5,
+  "measure": "2",
+  "judging_point": 13.5,
+  "experts": [
+   "A: V6"
+  ],
+  "chord": "viio6/V in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 6.0,
+  "measure": "2",
+  "judging_point": 14.0,
+  "experts": [
+   "Eb: V43"
+  ],
+  "chord": "V64/iii in Cb (C-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 23.5,
+  "measure": "8",
+  "judging_point": 31.5,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V/III in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "iv in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 9.0,
+  "measure": "5",
+  "judging_point": 17.0,
+  "experts": [
+   "C: viio",
+   "C: viio"
+  ],
+  "chord": "bII64 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 25.5,
+  "measure": "9",
+  "judging_point": 33.5,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V/III in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+  "time": 5.5,
+  "measure": "2",
+  "judging_point": 13.5,
+  "experts": [
+   "A: V6"
+  ],
+  "chord": "V43/V in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "textbooks-reger-max-modulation-25",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 10.0,
+  "experts": [
+   "f#: i64"
+  ],
+  "chord": "iv64 in c# (C-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 9.5,
+  "measure": "3",
+  "judging_point": 17.5,
+  "experts": [
+   "Bb: V",
+   "Bb: V"
+  ],
+  "chord": "iio6 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "textbooks-reger-max-modulation-99b",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "ii in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-1",
+  "time": 10.5,
+  "measure": "3",
+  "judging_point": 18.5,
+  "experts": [
+   "D: vi",
+   "D: I"
+  ],
+  "chord": "ii2 in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 8.5,
+  "measure": "3",
+  "judging_point": 16.5,
+  "experts": [
+   "E: V43"
+  ],
+  "chord": "viio/V in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "time": 10.0,
+  "measure": "3",
+  "judging_point": 18.0,
+  "experts": [
+   "d: V/III"
+  ],
+  "chord": "iv2 in a (A minor), as a Roman numeral"
+ }
+]

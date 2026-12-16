@@ -1,0 +1,37 @@
+C002: openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen, measure 4, time 10.25 (quarter notes from the start)
+judging point: time 18.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7
+chord to judge: V7/ii in G (G major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen around 10.25
+--- expert (main)
+m1          3.00   A: V7/IV [AMm7]
+m2          3.50   A: IV [DM]
+m2          4.25   A: I [AM]
+m3          6.50   A: V7 [EMm7]
+m3          7.50   A: I [AM]
+m4          9.50   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 3: A2 G3 A3 C#4
+  m2 3.5: D2 F#3 A3 D4
+  m2 4.25: A2 E3 A3 C#4
+  m2 4.5: A2 E3 A3 C#4
+  m2 6: A2 E3 A3 C#4
+  m3 6.5: E2 D3 E3 G#3 C#4
+  m3 7.25: B3 [E2 D3 E3 G#3]
+  m3 7.5: A2 C#3 E3 A3
+  m3 9: A2 E3 A3 B3
+  m3 9.25: C#4 [A2 E3 A3]
+  m4 9.5: E2 D3 E3 G#3 C#4
+  m4 10.25: B3 [E2 D3 E3 G#3]   <== the moment
+  m4 10.5: A2 C#3 E3 A3
+  m4 12: A2 E3 A3 C#4 C#5
+  m5 12.5: A2 E3 A3 C#4 C#5
+  m5 13.25: E2 G#3 B3 B4 [E3]
+  m5 13.5: E2 E3 G#3 B3 B4
+  m5 14.5: B4 [E2 E3 G#3 B3]
+  m5 15: A2 G3 A3 C#4 C#5
+  m6 15.5: D2 F#3 A3 D4 D5
+  m6 16.25: A2 E3 A3 C#4 C#5
+  m6 16.5: A2 E3 A3 C#4 C#5
+  m6 18: A2 E3 A3 C#4 C#5   (last onset heard by the judging point)
