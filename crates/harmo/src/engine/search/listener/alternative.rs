@@ -81,13 +81,6 @@ pub enum Alternative {
     /// key, may begin its next chord in another key with that key still out of play, and its past is offered
     /// whether or not its history heard that key in play by the report point.
     PivotUnborne = 8388608,
-    /// On trial, rejected (decisions 7 and 15): an authentic cadence after a cadential progression, as the notes
-    /// give it, is heard at its arrival unless a new group begins there; it brings its key in and confirms it as the
-    /// next chord begins (`rules::key::cadential`).
-    CadentialCadence = 16777216,
-    /// On trial, rejected (decision 4): before any key is held, only a member of the chord heard outside a key's
-    /// scale rules it out of the opening reading.
-    OpeningChordTones = 33554432,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

@@ -126,16 +126,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::RelativeAnySign, v != 0.0),
     },
     Setting {
-        name: "listener_alt_cadential_cadence",
-        get: |c| alternative_switch(c, Alternative::CadentialCadence),
-        set: |c, v| set_alternative(c, Alternative::CadentialCadence, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_opening_chord_tones",
-        get: |c| alternative_switch(c, Alternative::OpeningChordTones),
-        set: |c, v| set_alternative(c, Alternative::OpeningChordTones, v != 0.0),
-    },
-    Setting {
         name: "listener_alt_at_arrival",
         get: |c| alternative_switch(c, Alternative::ConfirmAtArrival),
         set: |c, v| set_alternative(c, Alternative::ConfirmAtArrival, v != 0.0),

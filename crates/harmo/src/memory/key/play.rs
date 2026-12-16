@@ -16,7 +16,6 @@
 
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::rules::key::cadential::cadence_heard;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, settle_mode,
@@ -43,8 +42,6 @@ pub struct KeyPlay {
     /// decision 15), with the key established still held as the key a return goes back to. Only one local tonic
     /// is held while it is open.
     pub cadence_open: bool,
-    /// Whether the cadence held open ends a cadential progression as the notes give it (`rules::key::cadential`).
-    pub cadential: bool,
     /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
     /// listeners apart who hear the same chord.
     pub lead: Option<Lead>,
@@ -150,8 +147,6 @@ struct One {
     /// question of "I–V–I as a cadence or a prolonged tonic" held open (docs/design/listener-state.md,
     /// decision 15), with the key established still held as the key a return goes back to.
     cadence_open: bool,
-    /// Whether the cadence held open ends a cadential progression.
-    cadential: bool,
     /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
     /// listeners apart who hear the same chord.
     lead: Option<Lead>,
@@ -223,7 +218,6 @@ impl KeyPlay {
             locals: Locals::none(),
             opening: true,
             cadence_open: false,
-            cadential: false,
             lead: None,
             first: false,
         }
@@ -253,10 +247,9 @@ impl KeyPlay {
     /// another, the cadence in a third key ends the other's span (docs/design/listener-state.md, "Another key in
     /// play").
     pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
-        let KeyPlay { established, opening, cadence_open, cadential, lead, first, .. } = self;
+        let KeyPlay { established, opening, cadence_open, lead, first, .. } = self;
         let one = |(in_play, tonicized)| {
-            One { established, in_play, opening, cadence_open, cadential, lead, tonicized }
-                .after(segment, slices)
+            One { established, in_play, opening, cadence_open, lead, tonicized }.after(segment, slices)
         };
         let after: Vec<One> = self.locals.each().map(one).collect();
         let settles = |one: &&One| (one.cadence_open && !cadence_open) || one.established != established;
@@ -268,7 +261,6 @@ impl KeyPlay {
             play.locals = play.locals.union(one.play().locals);
             play.opening &= one.opening;
             play.cadence_open &= one.cadence_open;
-            play.cadential &= one.cadential;
         }
         KeyPlay { first: first && play.opening, ..play }
     }
@@ -276,9 +268,9 @@ impl KeyPlay {
     /// Returns the keys in play once slice `at` of the chord that begins on `chord_start` is heard, for each
     /// possibility (`One::settle`).
     pub fn settle(self, slices: &[Slice], at: usize, chord_start: usize) -> KeyPlay {
-        let KeyPlay { established, opening, cadence_open, cadential, lead, first, .. } = self;
+        let KeyPlay { established, opening, cadence_open, lead, first, .. } = self;
         let settled = |(in_play, tonicized)| {
-            let one = One { established, in_play, opening, cadence_open, cadential, lead, tonicized };
+            let one = One { established, in_play, opening, cadence_open, lead, tonicized };
             KeyPlay { first, ..one.settle(slices, at, chord_start).play() }
         };
         let mut each = self.locals.each().map(settled);
@@ -294,13 +286,12 @@ impl KeyPlay {
 
 impl One {
     fn play(&self) -> KeyPlay {
-        let One { established, in_play, opening, cadence_open, cadential, lead, tonicized } = *self;
+        let One { established, in_play, opening, cadence_open, lead, tonicized } = *self;
         KeyPlay {
             established,
             locals: Locals::one(in_play, tonicized),
             opening,
             cadence_open,
-            cadential,
             lead,
             first: false,
         }
@@ -322,11 +313,6 @@ impl One {
     /// in the group" (Caplin 2024, p. 16), and "subphrases frequently end with progressions that could be
     /// cadences" (Kostka, Payne and Almén 2023, p. 151). Until then the key held stays, so that a return to it
     /// may still be heard.
-    ///
-    /// On trial (`Alternative::CadentialCadence`), an authentic cadence that ends a cadential progression, as the
-    /// notes give it (`rules::key::cadential`), is heard alike by every listener, whatever chords each has named: in the key held it ends any key in play; in
-    /// another key it brings that key in, or keeps it, with the cadence open, and confirms it as the next chord
-    /// begins (`settle`), since "a modulation to any key requires a cadence" (Burstein and Straus 2016, p. 380).
     ///
     /// The events are tested at the slice heard now, with the members of the chord heard so far: where the chord
     /// began is no part of the state (docs/design/listener-state.md, "What a state needs to hold"), so two
@@ -370,20 +356,6 @@ impl One {
         };
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
-        play.cadential &= play.cadence_open;
-        let closed = One { cadence_open: false, cadential: false, opening: false, ..play };
-        if let Some(key) = cadential_cadence(slices, at).filter(|_| !before.opening) {
-            return match key.tonic == held.tonic {
-                true => One { in_play: None, tonicized: Tonicized::No, ..closed },
-                false => One {
-                    in_play: Some(key),
-                    cadence_open: true,
-                    cadential: true,
-                    tonicized: Tonicized::No,
-                    ..closed
-                },
-            };
-        }
         match cadence(before.lead, &heard) {
             Some(key) if local.is_some_and(|local| local.tonic == key.tonic) => {
                 let open = One { in_play: Some(key), cadence_open: true, opening: false, ..play };
@@ -392,32 +364,31 @@ impl One {
                     false => open,
                 }
             }
-            Some(key) if key.tonic == held.tonic => One { in_play: None, tonicized: Tonicized::No, ..closed },
+            Some(key) if key.tonic == held.tonic => {
+                One { in_play: None, cadence_open: false, opening: false, tonicized: Tonicized::No, ..play }
+            }
             _ => play,
         }
     }
 
     /// Returns the keys in play once slice `at` of the chord that begins on `chord_start` is heard, where a cadence
-    /// is open: the key in play confirmed where a new group begins at `at`, or, where the cadence ends a cadential
-    /// progression, as the next chord begins, unless a note of the key held that the key in play lacks sounds within
-    /// the look-ahead; and the cadence no longer open where the next chord begins without a new group, its arrival
-    /// heard as no group's end. Where cadential function announced the cadence, "a significant grouping
-    /// discontinuity must be manifest for us not to hear a PAC" (Caplin 2024, p. 211): no new group need follow.
+    /// is open: the key in play confirmed where a new group begins at `at`, unless a note of the key held that the
+    /// key in play lacks sounds within the look-ahead; and the cadence no longer open where the next chord begins
+    /// without a new group, its arrival heard as no group's end.
     ///
     /// Upon hearing the immediate return to the home key after a cadence in the dominant's key, "we can readily
     /// reinterpret" its tonic as the home key's dominant (Caplin 2024, p. 121), the return marked by "the seventh
     /// added to the B♭ harmony": the cadence then confirms nothing, and the chord of the key held ends the span.
     fn settle(self, slices: &[Slice], at: usize, chord_start: usize) -> One {
-        let ends = begins_group(slices, at) || self.cadential && at == chord_start;
         match self.in_play {
-            Some(local) if self.cadence_open && ends => {
+            Some(local) if self.cadence_open && begins_group(slices, at) => {
                 if has_accidental_ahead(local, self.established, slices, at) {
-                    One { cadence_open: false, cadential: false, ..self }
+                    One { cadence_open: false, ..self }
                 } else {
                     self.confirmed()
                 }
             }
-            _ if at == chord_start => One { cadence_open: false, cadential: false, ..self },
+            _ if at == chord_start => One { cadence_open: false, ..self },
             _ => self,
         }
     }
@@ -457,22 +428,12 @@ impl One {
                 established: local,
                 in_play: None,
                 cadence_open: false,
-                cadential: false,
                 tonicized: Tonicized::No,
                 ..self
             },
-            _ => One { cadence_open: false, cadential: false, ..self },
+            _ => One { cadence_open: false, ..self },
         }
     }
-}
-
-/// Returns the key of the authentic cadence that ends a cadential progression at slice `at`, as the notes give it
-/// (`rules::key::cadential`), where no new group begins at its tonic: "a significant grouping discontinuity must be
-/// manifest for us not to hear a PAC" (Caplin 2024, p. 211), and where one begins there the cadence is evaded. On
-/// trial (`Alternative::CadentialCadence`); without it every cadence asks a new group after its arrival.
-fn cadential_cadence(slices: &[Slice], at: usize) -> Option<Key> {
-    let evaded = begins_group(slices, at);
-    cadence_heard(slices, at).filter(|_| !evaded && is_on(Alternative::CadentialCadence))
 }
 
 /// Reports whether the key in play is the dominant's key of the key held and an applied chord's goal is its

@@ -24,7 +24,7 @@ use crate::engine::search::segment_extension::{
 };
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow};
-use crate::rules::key::opening::fits_opening;
+use crate::rules::key::opening::holds_notes;
 use crate::rules::key::sign::{is_borne_out, is_opening_chord, returns_to_key_before, sign_of};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
@@ -70,11 +70,11 @@ impl SignClasses {
 /// What `Exits::settled_sign` reads of an opening for one exit (`SettledSigns`).
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 enum SettledRead {
-    /// The opening's key: in the search that holds a listener state, after a history with keys in play.
+    /// The opening's key: in the search that holds a listener state, after a history with keys in play, or at the
+    /// start of the piece, where the moment's slice is read as well and is the same for every opening.
     Key(Key),
-    /// The opening's key and chord: at the start of the piece, where the chord's members are what the key's scale
-    /// must hold (`rules::key::opening`), or the alternative that admits only a tonic or dominant opening chord is
-    /// on.
+    /// The opening's key and chord: at the start of the piece, where the alternative that admits only a tonic or
+    /// dominant opening chord is on.
     KeyAndChord(Key, Chord),
     /// The whole reading: outside the search that holds a listener state.
     Reading(Reading),
@@ -329,7 +329,9 @@ impl Exits {
         let (reading, key) = (opening.reading, opening.reading.function.key);
         match (listener, self.keys[position].memory.is_none()) {
             (false, _) => SettledRead::Reading(reading),
-            (true, true) => SettledRead::KeyAndChord(key, reading.chord),
+            (true, true) if is_on(Alternative::OpeningTonicDominant) => {
+                SettledRead::KeyAndChord(key, reading.chord)
+            }
             (true, _) => SettledRead::Key(key),
         }
     }
@@ -348,7 +350,7 @@ impl Exits {
             if is_on(Alternative::OpeningTonicDominant) {
                 return Some(is_opening_chord(opening.reading.chord, key));
             }
-            return Some(fits_opening(key, opening.reading.chord, moment.slice()));
+            return Some(holds_notes(key, moment.slice()));
         }
         let holds = |memory: &KeyMemory| match is_on(Alternative::LocalNeedsSign) {
             true => memory.play.established.tonic == key.tonic,

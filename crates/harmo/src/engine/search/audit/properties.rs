@@ -13,9 +13,8 @@ use crate::engine::search::listener::state::ListenerState;
 use crate::memory::key::play::{KeyPlay, Locals};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::function::vocabulary::interpret;
-use crate::rules::key::cadential::cadence_heard;
 use crate::rules::key::in_play::raised_sixth_rises;
-use crate::rules::key::opening::{fits_opening, holds_notes};
+use crate::rules::key::opening::holds_notes;
 use crate::rules::key::sign::sign_of;
 use crate::score::slicing::Slice;
 use crate::theory::diatonic::is_diatonic;
@@ -59,10 +58,9 @@ fn entry_without_event(
     let reading = segment.reading();
     let (key, name) = (reading.function.key, describe(&segment));
     if parent == KeyHypothesisId::NONE {
-        let fits = undone || fits_opening(key, segment.heard.chord, &slices[slice]);
-        return (!fits).then(|| {
-            format!("slice {slice}: {name} opens the piece in a key whose scale lacks a note of its chord")
-        });
+        let fits = undone || holds_notes(key, &slices[slice]);
+        return (!fits)
+            .then(|| format!("slice {slice}: {name} opens the piece in a key whose scale lacks a note"));
     }
     let before = layers.segment(parent);
     let is_new = before.heard.chord != segment.heard.chord;
@@ -134,8 +132,7 @@ fn altered_member(chord: crate::theory::chord::Chord, slices: &[Slice], index: u
 /// outside the key established,
 /// the accidental that "create[s] a leading tone to the root of the chord being tonicized" (Kostka, Payne and
 /// Almén 2023, p. 256), or, as the key on a minor key's lowered seventh, by that minor key's raised sixth moving up
-/// to the lowered seventh (docs/design/listener-state.md, "A minor key's scale, as the signs read it"), or by an
-/// authentic cadence in it that ends a cadential progression, as the notes give it (`rules::key::cadential`).
+/// to the lowered seventh (docs/design/listener-state.md, "A minor key's scale, as the signs read it").
 pub fn local_tonics_without_event(holding: &[SliceAudit], slices: &[Slice]) -> Vec<String> {
     let mut found = Vec::new();
     for (slice, record) in records(holding) {
@@ -149,8 +146,7 @@ pub fn local_tonics_without_event(holding: &[SliceAudit], slices: &[Slice]) -> V
             let stepped = minors
                 .filter(|minor| minor.tonic - 2 == local.tonic)
                 .any(|minor| raised_sixth_rises(minor, slices, slice));
-            let cadence = cadence_heard(slices, slice).is_some_and(|key| key.tonic == local.tonic);
-            if !read_in_it && !stepped && !cadence && is_diatonic(state.chord, established) {
+            if !read_in_it && !stepped && is_diatonic(state.chord, established) {
                 found.push(format!(
                     "slice {slice}: {local} comes into play within {} by {}, with no note outside {}",
                     established.name(),
