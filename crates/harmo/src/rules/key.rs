@@ -2,6 +2,7 @@
 
 pub mod absent_tonic;
 pub mod cadence;
+pub mod cadential;
 pub mod confirmation;
 pub mod context;
 pub mod entry;
