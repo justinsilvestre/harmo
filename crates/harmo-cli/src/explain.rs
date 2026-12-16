@@ -88,7 +88,8 @@ pub fn run(args: &Args) -> Result<(), String> {
         .iter()
         .position(|s| s.slices.0 <= at && at < s.slices.1)
         .ok_or_else(|| format!("no reading covers {place}: the score sounds no notes there"))?;
-    let reading = args.value("reading");
+    let named = args.value("reading").map(as_figure_in_key);
+    let reading = named.as_deref();
     let wanted = |label: &Label| match reading {
         Some(name) => is_named(&reading_output(label, harmo::engine::model::Category::Diatonic), name),
         None => *label == settled[segment].label,
@@ -159,6 +160,15 @@ pub fn run(args: &Args) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// Returns a reading named as the bench and its samples write it, `KEY: FIGURE`, as `FIGURE in KEY`; any other
+/// name as it is.
+fn as_figure_in_key(name: &str) -> String {
+    match name.split_once(": ") {
+        Some((key, figure)) => format!("{figure} in {key}"),
+        None => name.to_string(),
+    }
 }
 
 /// Reports whether a reading is the one named by its figure, or as `FIGURE in KEY`.
