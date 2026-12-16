@@ -1,0 +1,138 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 934.25,
+  "measure": "346",
+  "judging_point": 942.25,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "chord": "VII in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1392.25,
+  "measure": "349",
+  "judging_point": 1400.25,
+  "experts": [
+   "e: bII6"
+  ],
+  "chord": "iio in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 139.25,
+  "measure": "35",
+  "judging_point": 147.25,
+  "experts": [
+   "B: V6"
+  ],
+  "chord": "i64 in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 262.125,
+  "measure": "66",
+  "judging_point": 270.125,
+  "experts": [
+   "C: vi6"
+  ],
+  "chord": "iv6 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1041.75,
+  "measure": "261",
+  "judging_point": 1049.75,
+  "experts": [
+   "e: V7/VI"
+  ],
+  "chord": "VII64 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 449.125,
+  "measure": "113",
+  "judging_point": 457.125,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "i64 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1036.0,
+  "measure": "260",
+  "judging_point": 1044.0,
+  "experts": [
+   "e: V7/VI"
+  ],
+  "chord": "v in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 108.875,
+  "measure": "37",
+  "judging_point": 116.875,
+  "experts": [
+   "Ab: ii7"
+  ],
+  "chord": "iio in ab (A-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 808.875,
+  "measure": "263",
+  "judging_point": 816.875,
+  "experts": [
+   "Bb: V7",
+   "Bb: V7"
+  ],
+  "chord": "iiø2 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 399.5,
+  "measure": "100",
+  "judging_point": 407.5,
+  "experts": [
+   "C: V6"
+  ],
+  "chord": "VII in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1103.125,
+  "measure": "276",
+  "judging_point": 1111.125,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "VII64 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 382.125,
+  "measure": "96",
+  "judging_point": 390.125,
+  "experts": [
+   "bb: I",
+   "bb: i"
+  ],
+  "chord": "VI65 in f (F minor), as a Roman numeral"
+ }
+]

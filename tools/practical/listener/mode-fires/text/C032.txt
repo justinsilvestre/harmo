@@ -1,0 +1,31 @@
+C032: quartets-beethoven-ludwig-van-op059-no2-4, measure 375, time 1499.5 (quarter notes from the start)
+judging point: time 1507.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: iv65 in E (E major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1499.5
+--- expert (main)
+m374     1492.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m373 1491.5: C2 C3 F3 C4 A4 A5
+  m374 1492: C2 C3 E3 C4 G4 G5
+  m374 1493.5: C2 C3 E3 C4 G4 [G5]
+  m374 1494: C2 C3 E3 C4 G4 [G5]
+  m374 1495: C6
+  m374 1495.5: C2 C3 E3 C4 G4 D6
+  m375 1496: C2 C3 E3 C4 G4 E6
+  m375 1496.5: D6 [C2 C3 E3 C4 G4]
+  m375 1497: C6
+  m375 1497.5: C2 C3 E3 C4 G4 B5
+  m375 1498: C2 C3 F3 C4 A4 D6
+  m375 1498.5: C6 [C2 C3 F3 C4 A4]
+  m375 1499: B5
+  m375 1499.5: C2 C3 F3 C4 A4 A5   <== the moment
+  m376 1500: C2 C3 E3 C4 G4 G5
+  m376 1501.5: C2 C3 E3 C4 G4 [G5]
+  m376 1502: C2 C3 E3 C4 G4 [G5]
+  m376 1503.5: C2 C3 D3 C4 F4 F5
+  m377 1504: C2 C3 C4 E4 E5
+  m377 1505.5: C2 C3 D3 C4 F4 D5
+  m377 1506: C2 C3 E3 C4 G4 C5
+  m377 1507.5: C2 C3 E3 E4 B4   (last onset heard by the judging point)

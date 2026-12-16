@@ -1,0 +1,36 @@
+C021: quartets-beethoven-ludwig-van-op059-no2-4, measure 304, time 1214 (quarter notes from the start)
+judging point: time 1222 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: V7/iii in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1214
+--- expert (main)
+m302     1206.00   e: i [Em]
+m303     1208.00   e: V7 [BMm7]
+m303     1209.50   e: i64 [Em]
+m303     1210.00   e: V7 [BMm7]
+m304     1212.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m302 1206: E4 E5
+  m302 1206.5: G5 [E4]
+  m302 1207: F#5
+  m302 1207.5: B3 E5
+  m303 1208: B2 B3 F#4 A4 D#5
+  m303 1208.5: E5 [B2 B3 F#4 A4]
+  m303 1209: F#5
+  m303 1209.5: G4 G5
+  m303 1210: F#4 A5
+  m303 1210.5: B5 [F#4]
+  m303 1211: C#6
+  m303 1211.5: B3 D#6
+  m304 1212: E3 B3 E4 G4 B4 E6
+  m304 1213.5: G6
+  m304 1214: F#6   <== the moment
+  m304 1215.5: E6
+  m305 1216: D#3 B3 F#4 B4 A6
+  m305 1217.5: E3 G6
+  m305 1218: F#3 F#6
+  m305 1219.5: B3 B5
+  m306 1220: E3 B3 G4 B4 G6
+  m306 1221.5: F#6
+  m306 1222: E6   (last onset heard by the judging point)

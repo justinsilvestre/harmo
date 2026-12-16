@@ -11,6 +11,7 @@ pub mod answers;
 pub mod one_reading;
 pub mod unsettled;
 
+use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
@@ -23,15 +24,23 @@ use answers::open_answers;
 pub type Sourced = (KeyHypothesisId, Label, &'static str);
 
 /// Returns the readings that the states and pasts of `pool` give the moment heard, best first, each followed by
-/// the other answers to the open questions it holds. An answer that a state carries or a past gives is offered
-/// there instead, at its own score and with its own holder (`search::listener::answers`).
+/// the other answers to the open questions it holds. The questions are those of a state that holds the reading,
+/// where one does, whatever the score of a past that gives it too: score only orders the list. An answer that a
+/// state carries or a past gives is offered there instead, at its own score and with its own holder
+/// (`search::listener::answers`).
 pub fn offered_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
     let mut offered: Vec<Sourced> = Vec::new();
     let held = held_readings(heard, pool, config);
+    let mut answering: FastHashMap<Label, KeyHypothesisId> = FastHashMap::default();
+    for &(holder, label, _) in held.iter().filter(|(_, _, source)| *source == "held") {
+        answering.entry(label).or_insert(holder);
+    }
     for &(holder, label, source) in &held {
-        if is_new(&offered, &label) {
-            offered.push((holder, label, source));
+        if !is_new(&offered, &label) {
+            continue;
         }
+        offered.push((holder, label, source));
+        let holder = answering.get(&label).copied().unwrap_or(holder);
         for (answer, source) in open_answers(heard, config, (holder, label)) {
             if is_new(&offered, &answer) && is_new(&held, &answer) {
                 offered.push((holder, answer, source));
@@ -41,14 +50,14 @@ pub fn offered_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) 
     offered
 }
 
-/// Returns the distinct readings of the moment that the hypotheses of the pool hold, in order of score, leaving out
-/// a seventh chord not yet in play (`lacks_identifying_member`).
+/// Returns the readings of the moment that the hypotheses of the pool hold, in order of score, once for each
+/// hypothesis that holds it, leaving out a seventh chord not yet in play (`lacks_identifying_member`).
 fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
     let mut held: Vec<Sourced> = Vec::new();
     for (hypothesis, label) in pool.read_hypotheses() {
         let Some(label) = label else { continue };
         let candidate = Candidate { hypothesis, label: &label, at: heard.now() };
-        if is_new(&held, &label) && !lacks_identifying_member(heard, config.offer_filter, &candidate) {
+        if !lacks_identifying_member(heard, config.offer_filter, &candidate) {
             held.push((hypothesis, label, if pool.is_merged(hypothesis) { "past" } else { "held" }));
         }
     }

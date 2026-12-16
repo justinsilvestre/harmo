@@ -1,0 +1,41 @@
+C020: quartets-beethoven-ludwig-van-op018-no2-2, measure 25, time 75 (quarter notes from the start)
+judging point: time 83 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: V in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-2 around 75
+--- expert (main)
+m23        67.00   C: I [CM]
+m23        69.00   C: V2 [GMm7]
+m24        70.00   C: I6 [CM]
+m24        72.00   C: V65 [GMm7]
+m25        73.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m23 67: C3 E3 C4 C5
+  m23 69: F3 G3 D4 B4
+  m23 69.25: F3 G3 D4 B4
+  m23 69.5: F3 G3 C4 A4
+  m23 69.75: F3 G3 B3 G4
+  m24 70: E3 G3 C4 C5
+  m24 72: B2 G3 D4 F4 G4
+  m24 72.25: B2 G3 D4 F4 G4
+  m24 72.5: A2 G3 C4 F4 G4
+  m24 72.75: G2 G3 B3 F4 G4
+  m25 73: C3 G3 C4 E4 G4
+  m25 75: C2 G3 C4 E4   <== the moment
+  m26 76: C2 E3 G3 C4
+  mX1 78: C5
+  mX1 78.25: C5
+  mX1 78.5: Bb4
+  mX1 78.75: A4
+  m27 79: D5
+  m27 80: Bb4
+  m27 80.25: Bb4
+  m27 80.5: A4
+  m27 80.75: G4
+  m28 81: C5
+  mX2 82: C5
+  mX2 82.25: C5
+  mX2 82.5: Bb4
+  mX2 82.75: A4
+  m29 83: F3 C4 A4   (last onset heard by the judging point)
