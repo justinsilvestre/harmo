@@ -8,9 +8,11 @@ use super::{Outcome, SliceAudit};
 use crate::engine::layers::Layers;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::search::Analysis;
+use crate::engine::search::listener::chord::unanswered;
 use crate::engine::search::listener::merge::identity;
 use crate::engine::search::listener::state::ListenerState;
 use crate::memory::key::play::{KeyPlay, Locals};
+use crate::pitch::pitch_class;
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::in_play::raised_sixth_rises;
@@ -64,7 +66,10 @@ fn entry_without_event(
     }
     let before = layers.segment(parent);
     let is_new = before.heard.chord != segment.heard.chord;
-    if is_new && !points_to_new_chord(slices, slice, before.heard.chord) {
+    let left = unanswered(slices, slice, &before.heard);
+    let answers = left != 0
+        && segment.heard.chord.members().fold(0u16, |set, tpc| set | 1 << pitch_class(tpc)) & left == left;
+    if is_new && !points_to_new_chord(slices, slice, before.heard.chord) && !answers {
         return Some(format!(
             "slice {slice}: {name} enters after {} with nothing pointing away",
             describe(&before)

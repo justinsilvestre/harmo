@@ -1,0 +1,80 @@
+C001: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 329, time 908.5 (quarter notes from the start)
+judging point: time 916.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I64 | Bb: I64
+chord to judge: vi6 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 908.5
+--- expert (main)
+m325      901.50   Bb: i [Bbm]
+m326      903.00   Bb: Ger65 [EGer+6]
+m327      904.50   Bb: I64 [BbM]
+--- expert (B)
+m325      901.50   Bb: i [Bbm]
+m326      903.00   Bb: Ger65 [EGer+6]
+m327      904.50   Bb: I64 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m324 900.5: Db5 [A2 Db3 F3]
+  m324 900.75: Db6 [A2 Db3 F3]
+  m324 901: A2 Db3 F3 F5
+  m324 901.25: Db5 [A2 Db3 F3]
+  m325 901.5: Bb2 Db3 F3 Db6
+  m325 901.75: F5 [Bb2 Db3 F3]
+  m325 902: Db5 [Bb2 Db3 F3]
+  m325 902.25: Db6 [Bb2 Db3 F3]
+  m325 902.5: Bb2 Db3 F3 F5
+  m325 902.75: Db5 [Bb2 Db3 F3]
+  m326 903: Gb2 Bb2 Db3 E3 E6
+  m326 903.25: Bb5 [Gb2 Bb2 Db3 E3]
+  m326 903.5: E5 [Gb2 Bb2 Db3 E3]
+  m326 903.75: E6 [Gb2 Bb2 Db3 E3]
+  m326 904: Gb2 Bb2 Db3 E3 Bb5
+  m326 904.25: E5 [Gb2 Bb2 Db3 E3]
+  m327 904.5: F2 Bb2 D3 F3 F6
+  m327 904.75: D6 [F2 Bb2 D3 F3]
+  m327 905: Bb5 [F2 Bb2 D3 F3]
+  m327 905.25: D6 [F2 Bb2 D3 F3]
+  m327 905.5: Bb5 [F2 Bb2 D3 F3]
+  m327 905.75: F5 [F2 Bb2 D3 F3]
+  m328 906: Bb5 [F2 Bb2 D3 F3]
+  m328 906.25: F5 [F2 Bb2 D3 F3]
+  m328 906.5: D5 [F2 Bb2 D3 F3]
+  m328 906.75: F5 [F2 Bb2 D3 F3]
+  m328 907: D5 [F2 Bb2 D3 F3]
+  m328 907.25: Bb4 [F2 Bb2 D3 F3]
+  m329 907.5: D5 [F2 Bb2 D3 F3]
+  m329 907.75: Bb4 [F2 Bb2 D3 F3]
+  m329 908: F4 [F2 Bb2 D3 F3]
+  m329 908.25: Bb4 [F2 Bb2 D3 F3]
+  m329 908.5: F4 [F2 Bb2 D3 F3]   <== the moment
+  m329 908.75: D4 [F2 Bb2 D3 F3]
+  m330 909: F4 [F2 Bb2 D3 F3]
+  m330 909.25: D4 [F2 Bb2 D3 F3]
+  m330 909.5: Bb3 [F2 Bb2 D3 F3]
+  m330 909.75: D4 [F2 Bb2 D3 F3]
+  m330 910: Bb3 [F2 Bb2 D3 F3]
+  m330 910.25: F3 [F2 Bb2 D3 F3]
+  m331 910.5: D3 [F2]
+  m331 910.75: Bb3 [F2]
+  m331 911: A3 [F2]
+  m331 911.25: Bb3 [F2]
+  m331 911.5: D2 D3
+  m331 911.75: Bb2 Bb3
+  m332 912: Eb2 Eb3
+  m332 912.25: Bb2 Bb3
+  m332 912.5: E2 E3
+  m332 912.75: Bb2 Bb3
+  m332 913: F2 F3
+  m332 913.25: Bb2 Bb3
+  m333 913.5: F#2 F#3
+  m333 913.75: Bb2 Bb3
+  m333 914: G2 G3
+  m333 914.25: Bb2 Bb3
+  m333 914.5: D2 D3
+  m333 914.75: Bb2 Bb3
+  m334 915: Eb2 Eb3
+  m334 915.25: Bb2 Bb3
+  m334 915.5: E2 E3
+  m334 915.75: Bb2 Bb3
+  m334 916: F2 F3
+  m334 916.25: Bb2 Bb3
+  m335 916.5: F#2 F#3   (last onset heard by the judging point)

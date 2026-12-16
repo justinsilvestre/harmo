@@ -1,0 +1,188 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 908.5,
+  "measure": "329",
+  "judging_point": 916.5,
+  "experts": [
+   "Bb: I64",
+   "Bb: I64"
+  ],
+  "chord": "vi6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 208.0,
+  "measure": "41",
+  "judging_point": 216.0,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "V7/vi in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 208.0,
+  "measure": "41",
+  "judging_point": 216.0,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "V7 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 717.25,
+  "measure": "202",
+  "judging_point": 725.25,
+  "experts": [
+   "Bb: I",
+   "Bb: I6"
+  ],
+  "chord": "iii65 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 449.0,
+  "measure": "222",
+  "judging_point": 457.0,
+  "experts": [
+   "A: I6",
+   "A: I6"
+  ],
+  "chord": "vi in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 908.5,
+  "measure": "329",
+  "judging_point": 916.5,
+  "experts": [
+   "Bb: I64",
+   "Bb: I64"
+  ],
+  "chord": "iii6 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 926.0,
+  "measure": "232",
+  "judging_point": 934.0,
+  "experts": [
+   "e: bII6"
+  ],
+  "chord": "VI65 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 146.5,
+  "measure": "74",
+  "judging_point": 154.5,
+  "experts": [
+   "A: V2",
+   "A: V7"
+  ],
+  "chord": "I64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 208.0,
+  "measure": "41",
+  "judging_point": 216.0,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "V/vi in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 585.75,
+  "measure": "147",
+  "judging_point": 593.75,
+  "experts": [
+   "Bb: I6",
+   "Bb: I6"
+  ],
+  "chord": "v7 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 522.25,
+  "measure": "246",
+  "judging_point": 530.25,
+  "experts": [
+   "A: I6",
+   "A: I"
+  ],
+  "chord": "iii65 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 958.0,
+  "measure": "240",
+  "judging_point": 966.0,
+  "experts": [
+   "e: bII6"
+  ],
+  "chord": "VI65 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 593.75,
+  "measure": "149",
+  "judging_point": 601.75,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "iii65 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 923.0,
+  "measure": "231",
+  "judging_point": 931.0,
+  "experts": [
+   "e: V7/bII"
+  ],
+  "chord": "It6 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 167.375,
+  "measure": "84",
+  "judging_point": 175.375,
+  "experts": [
+   "C: V7",
+   "C: V7"
+  ],
+  "chord": "iii65 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 593.75,
+  "measure": "149",
+  "judging_point": 601.75,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "iii6 in Bb (B-flat major), as a Roman numeral"
+ }
+]

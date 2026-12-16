@@ -8,6 +8,8 @@ use crate::engine::moment::Moment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
+use crate::pitch::pitch_class;
+use crate::rules::chord::condition::unresolved::anticipations_unanswered;
 use crate::rules::chord::condition::{Ruled, hear};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::chord::line::{line_heard, may_imply};
@@ -78,6 +80,14 @@ impl ChordsHeard {
             EntryRead::Free => true,
             EntryRead::PointsAway(points) => points && self.line.is_none_or(|line| may_imply(chord, line)),
             EntryRead::Implied(before) => fits_better(moment.slices, moment.index, chord, before),
+            EntryRead::Unanswered(left) => {
+                let holds =
+                    holds_pitch_classes(chord, left) && self.line.is_none_or(|line| may_imply(chord, line));
+                if holds && super::fires::is_on() {
+                    super::fires::print_entry("unanswered", moment.slices[moment.index].start);
+                }
+                holds
+            }
         };
         if !enters && super::fires::is_on() {
             self.report_kept_out(moment, hypothesis.previous);
@@ -119,6 +129,10 @@ pub enum EntryRead {
     /// The chord held, where the notes state no chord and the trial of decision 13's alternative is on: a new
     /// chord enters only where the notes fit it better than the chord held, as `chord.implied_harmony` decided.
     Implied(Chord),
+    /// The pitch classes of the notes the chord held took as free anticipations whose line moves on at the slice,
+    /// where nothing else points away from it (`unresolved::anticipations_unanswered`): a chord that holds them
+    /// enters.
+    Unanswered(u16),
 }
 
 /// Returns what the test of a new chord's entry reads of the history whose last segment is `previous`.
@@ -131,10 +145,31 @@ pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
         return EntryRead::Implied(before);
     }
     let (slices, index) = (moment.slices, moment.index);
-    if states_no_chord(slices, index) {
-        return EntryRead::PointsAway(strikes_outside(&slices[index], before));
+    let points = match states_no_chord(slices, index) {
+        true => strikes_outside(&slices[index], before),
+        false => points_to_new_chord(slices, index, before),
+    };
+    match unanswered(slices, index, &moment.layers.segment(previous).heard) {
+        left if !points && left != 0 => EntryRead::Unanswered(left),
+        _ => EntryRead::PointsAway(points),
     }
-    EntryRead::PointsAway(points_to_new_chord(slices, index, before))
+}
+
+/// Returns the pitch classes of the notes the segment's chord took as free anticipations whose line moves on at
+/// slice `index` (`unresolved::anticipations_unanswered`).
+pub fn unanswered(slices: &[Slice], index: usize, segment: &ChordSegment) -> u16 {
+    if segment.listening.unresolved().next().is_none() {
+        return 0;
+    }
+    let mut context = ChordSliceContext::at(slices, index, segment.chord, false).over(segment.held_bass);
+    context.members_heard = segment.members_heard;
+    anticipations_unanswered(&context, &segment.listening)
+}
+
+/// Reports whether every pitch class of the set is a member of the chord.
+fn holds_pitch_classes(chord: Chord, classes: u16) -> bool {
+    let members = chord.members().fold(0u16, |set, tpc| set | 1 << pitch_class(tpc));
+    classes & !members == 0
 }
 
 /// Reports whether a note struck at the slice lies outside the chord: where the notes state no chord, the note of

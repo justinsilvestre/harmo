@@ -179,3 +179,18 @@ fn the_ninth_of_a_dominant_seventh_struck_again_and_left_by_leap_leaves_the_chor
     ]);
     assert!(hear_through(&slices, chord("A", Quality::DominantSeventh), 0, 2).is_ok());
 }
+
+#[test]
+fn a_free_anticipation_whose_line_moves_on_is_left_to_the_chord_that_holds_it() {
+    use harmo::engine::chord::hooks::ChordSliceContext;
+    use harmo::rules::chord::condition::unresolved::anticipations_unanswered;
+    let slices = slices(&[
+        (0.0, &[C_MAJOR.as_slice(), &[("C", 72, 4, true)]].concat()),
+        (0.5, &[held(&C_MAJOR).as_slice(), &[("A", 81, 4, true)]].concat()),
+        (1.0, &[held(&C_MAJOR).as_slice(), &[("E", 76, 4, true)]].concat()),
+    ]);
+    let c_major = chord("C", Quality::Major);
+    let before = hear_through(&slices, c_major, 0, 1).unwrap();
+    let context = ChordSliceContext::at(&slices, 2, c_major, false);
+    assert_eq!(anticipations_unanswered(&context, &before), 1 << 9);
+}
