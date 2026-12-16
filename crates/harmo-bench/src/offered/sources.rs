@@ -1,5 +1,6 @@
 //! Traces which step of the offering added each reading offered at each labelled frame, for diagnosis.
-//! Writes nothing unless `HARMO_OFFER_SOURCES` names a directory.
+//! Writes nothing unless `HARMO_OFFER_SOURCES` names a directory; with `HARMO_OFFER_CLASSES` set as well, each line also
+//! gives the reading's classes (`classes`).
 
 use super::lists::{letter, reading_text};
 use crate::practical::tally::OfferedVerdict;
@@ -16,8 +17,9 @@ use harmo::score::frames::frame_slices;
 use std::fmt::Write as _;
 
 /// A reading offered, with the step that added it, its holder's gap, whether the holder is a merged past, and
-/// whether it passes the evidence tests: support so far, stated by the slice, and supported at the moment.
-type Traced = (String, &'static str, f32, bool, bool, bool, bool, String);
+/// whether it passes the evidence tests: support so far, stated by the slice, and supported at the moment, its chord's
+/// kind, and its classes (`classes`, empty unless `HARMO_OFFER_CLASSES` is set).
+type Traced = (String, &'static str, f32, bool, bool, bool, bool, String, String);
 
 /// Writes one line per reading offered at each labelled frame: the frame, its slice, the reading's place, the
 /// reading, the step that added it, its holder's gap below the best, whether its holder is a merged past, its
@@ -48,6 +50,10 @@ pub fn write_sources(
                         .map_or(format!("-:0:0:{place}"), |(kind, (members, bass))| {
                             format!("{kind:?}:{members:x}:{bass}:{place}")
                         });
+                    let classes = match super::classes::is_on() {
+                        true => format!("\t{}", super::classes::classes(&heard, &pool, &notes, (h, &label))),
+                        false => String::new(),
+                    };
                     (
                         reading_text(&label),
                         source,
@@ -57,6 +63,7 @@ pub fn write_sources(
                         states,
                         moment,
                         kind,
+                        classes,
                     )
                 })
                 .collect()
@@ -68,13 +75,13 @@ pub fn write_sources(
             continue;
         }
         let offers = per_slice.get(slice).map_or(&[][..], |offers| &offers[..]);
-        for (place, ((reading, source, gap, merged, support, states, moment, kind), verdict)) in
+        for (place, ((reading, source, gap, merged, support, states, moment, kind, classes), verdict)) in
             offers.iter().zip(&verdicts[frame]).enumerate()
         {
             let [whole, key, chord] = [verdict.kind.category(), verdict.key, verdict.chord].map(letter);
             let _ = writeln!(
                 text,
-                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}\t{kind}"
+                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}\t{kind}{classes}"
             );
         }
     }
