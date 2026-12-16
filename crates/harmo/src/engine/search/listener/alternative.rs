@@ -77,6 +77,10 @@ pub enum Alternative {
     /// Decision 10: where the notes state no chord, a note outside the chord that enters from a rest of every
     /// voice, or stops at one, is a line that starts or stops, as one is while other voices sound on.
     LineRests = 4194304,
+    /// Decision 6: a history that named a chord in a key out of play, as a common chord before the sign of that
+    /// key, may begin its next chord in another key with that key still out of play, and its past is offered
+    /// whether or not its history heard that key in play by the report point.
+    PivotUnborne = 8388608,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

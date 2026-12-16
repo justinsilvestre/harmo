@@ -64,7 +64,7 @@ pub fn hold(
     let stated = match stated.is_empty() {
         true => stated,
         false => {
-            let (kept, by_key) = keys::rule_out(pending, stated, (moment.slices, moment.index));
+            let (kept, by_key) = keys::rule_out(pending, stated, moment);
             ruled.by_key = by_key;
             kept
         }

@@ -14,11 +14,17 @@
 //! not in the local tonic it ends.
 //!
 //! A common chord may be named in the new key before its sign, where the sign is heard within the look-ahead
-//! (decision 6): the common chord "itself does not signal the modulation but just smooths it out" (p. 304).
+//! (decision 6): the common chord "itself does not signal the modulation but just smooths it out" (p. 304). The
+//! chords after it are named in the new key until the sign brings that key into play, since the change is placed
+//! "somewhere among the common chords before the sign": a history that begins a chord in another key while the new
+//! key is still out of play leaves play there, its sign not having come.
 
 use super::opening::Stated;
+use crate::engine::layers::Layers;
+use crate::engine::model::KeyHypothesisId;
+use crate::engine::moment::Moment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::engine::search::pending::Pending;
+use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::KeyPlay;
 use crate::rules::key::mode::holds_mode;
 use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
@@ -28,14 +34,16 @@ use crate::theory::key::Key;
 /// Drops the hypotheses whose chord is named in a key out of play, and returns how many were dropped, unless that
 /// would drop every hypothesis. Where the chord opens on slice `index`, it may be named in a key in play before it
 /// or after it; at a later slice of the chord, only in a key in play now, since a history names its chords in a key
-/// in play, and once that key's span has ended, a history that still names the chord in it leaves play.
-pub fn rule_out(
-    pending: &Pending,
-    stated: Vec<Stated>,
-    (slices, index): (&[Slice], usize),
-) -> (Vec<Stated>, usize) {
+/// in play, and once that key's span has ended, a history that still names the chord in it leaves play. A history
+/// whose chord before was named in a key out of play, as a common chord before the sign of that key, leaves play
+/// where it begins a chord in another key with that key still out of play (`leaves_pivot_unborne`).
+pub fn rule_out(pending: &Pending, stated: Vec<Stated>, moment: &Moment) -> (Vec<Stated>, usize) {
+    let (slices, index) = (moment.slices, moment.index);
     let before = stated.len();
-    let in_play: Vec<bool> = stated.iter().map(|s| is_in_play(pending, s, (slices, index))).collect();
+    let in_play: Vec<bool> = stated
+        .iter()
+        .map(|s| is_in_play(pending, s, (slices, index)) && !leaves_pivot_unborne(moment, s))
+        .collect();
     if !in_play.contains(&true) {
         return (stated, 0);
     }
@@ -77,6 +85,48 @@ fn is_in_play(
         }
     }
     in_play
+}
+
+/// Reports whether a hypothesis begins a chord in another key than the chord before it, where that chord was named
+/// in a key out of play (`pivot_pending`) that is still out of play: the common chord named before the sign of a key
+/// that the sign has not brought in (decision 6).
+fn leaves_pivot_unborne(moment: &Moment, (hypothesis, (state, _)): &Stated) -> bool {
+    if !opens_after(hypothesis) || state.play.opening {
+        return false;
+    }
+    let at = (moment.slices, moment.index);
+    let Some(named) = pivot_pending(moment.layers, hypothesis.parent, at) else { return false };
+    let unborne = named != state.function.key && !names_in_mode(&state.play, named, at);
+    if unborne && super::fires::is_on() {
+        let start = moment.slices[moment.layers.segment(hypothesis.parent).heard.start as usize].start;
+        super::fires::print("pivot_unborne", start, moment.slices[moment.index].start, Some(named));
+    }
+    unborne
+}
+
+/// Returns the key that the chord of a hypothesis stored at the slice before `at` is named in, where that key is
+/// out of play there and the chord was not begun there in a key in play before it: a chord named in a key that only
+/// the sign of that key ahead keeps it named in, as a common chord before the sign (decision 6), which the chord
+/// after it must bear out. `None` for a chord named in a key in play, or while no key is held.
+pub fn pivot_pending(layers: &Layers, last: KeyHypothesisId, at: (&[Slice], usize)) -> Option<Key> {
+    if last == KeyHypothesisId::NONE || is_on(Alternative::PivotUnborne) {
+        return None;
+    }
+    let segment = layers.segment(last);
+    let named = segment.function.key;
+    let is_out = |hypothesis: KeyHypothesisId| {
+        let keys =
+            (hypothesis != KeyHypothesisId::NONE).then(|| layers.key_memory.keys_now(hypothesis)).flatten();
+        keys.is_some_and(|keys| !keys.play.opening && !names_in_mode(&keys.play, named, at))
+    };
+    let opened_there = segment.heard.start as usize + 1 >= at.1;
+    let kept_by_sign_ahead = !opened_there || is_out(layers.key.get(last).previous);
+    (is_out(last) && kept_by_sign_ahead).then_some(named)
+}
+
+/// Reports whether a hypothesis begins a chord after its parent.
+fn opens_after(hypothesis: &PendingKeyHypothesis) -> bool {
+    hypothesis.parent != KeyHypothesisId::NONE && hypothesis.parent == hypothesis.previous
 }
 
 /// Reports whether a key in play names chords in `key`'s mode at slice `index`: its tonic is the tonic of a key in
