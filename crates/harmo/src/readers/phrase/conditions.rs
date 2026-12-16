@@ -122,7 +122,34 @@ fn group_heard_to_begin(heard: &Heard, at: usize) -> bool {
     let slices = heard.slices();
     let is_judged =
         heard.is_over() || slices.get(at).is_some_and(|s| s.start + LOOK_AHEAD <= heard.end() + EPSILON);
-    is_judged && begins_group(slices, at)
+    is_judged && (begins_group(slices, at) || begins_group_in_melody(heard, at))
+}
+
+/// Reports whether a new group begins at `at` in the melody alone, the accompaniment going on: a melody note begins
+/// there after a gap in the melody larger than the gap before it and the gap after this note, heard as far as the
+/// look-ahead. "A phrase ending is marked only by a gap in one voice (normally the melody), while the
+/// accompaniment continues" (Temperley 2001, p. 75); the gap is measured as `begins_group` measures it (p. 67).
+fn begins_group_in_melody(heard: &Heard, at: usize) -> bool {
+    let start = heard.slices()[at].start;
+    let count = heard.melody_count();
+    let onset_at = |i: usize| heard.melody_note(i).map_or(f64::INFINITY, |note| note.onset);
+    let (mut low, mut high) = (0, count);
+    while low < high {
+        let middle = (low + high) / 2;
+        if onset_at(middle) < start - EPSILON { low = middle + 1 } else { high = middle }
+    }
+    let index = low;
+    if index < 2 || index >= count || (onset_at(index) - start).abs() > EPSILON {
+        return false;
+    }
+    let gap_after = |i: usize, next: f64| {
+        let note = heard.melody_note(i).expect("begun");
+        (next - note.onset) + (next - (note.onset + note.duration).min(next))
+    };
+    let heard_until = start + LOOK_AHEAD;
+    let next = onset_at(index + 1).min(heard_until);
+    let gap = gap_after(index - 1, start);
+    gap > gap_after(index - 2, onset_at(index - 1)) + EPSILON && gap > gap_after(index, next) + EPSILON
 }
 
 fn has_onset(heard: &Heard, at: usize) -> bool {
