@@ -91,7 +91,7 @@ fn is_in_play(
 /// in a key out of play (`pivot_pending`) that is still out of play: the common chord named before the sign of a key
 /// that the sign has not brought in (decision 6).
 fn leaves_pivot_unborne(moment: &Moment, (hypothesis, (state, _)): &Stated) -> bool {
-    if is_on(Alternative::PivotUnborne) || !opens_after(hypothesis) || state.play.opening {
+    if !opens_after(hypothesis) || state.play.opening {
         return false;
     }
     let at = (moment.slices, moment.index);
@@ -109,7 +109,7 @@ fn leaves_pivot_unborne(moment: &Moment, (hypothesis, (state, _)): &Stated) -> b
 /// the sign of that key ahead keeps it named in, as a common chord before the sign (decision 6), which the chord
 /// after it must bear out. `None` for a chord named in a key in play, or while no key is held.
 pub fn pivot_pending(layers: &Layers, last: KeyHypothesisId, at: (&[Slice], usize)) -> Option<Key> {
-    if last == KeyHypothesisId::NONE {
+    if last == KeyHypothesisId::NONE || is_on(Alternative::PivotUnborne) {
         return None;
     }
     let segment = layers.segment(last);

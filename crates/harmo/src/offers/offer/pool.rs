@@ -4,6 +4,7 @@ use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::merged::Merged;
 use crate::engine::model::{Function, KeyHypothesisId};
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::MomentNotes;
@@ -169,7 +170,7 @@ impl OfferPool {
         };
         let is_key_heard = |h: KeyHypothesisId, label: Label| {
             let point = self.merged.get(&h).map(|&(_, point)| point);
-            key_in_play::is_heard(heard, (h, point), label.key)
+            is_on(Alternative::PivotUnborne) || key_in_play::is_heard(heard, (h, point), label.key)
         };
         let left_out: FastHashSet<KeyHypothesisId> = (self.read_hypotheses())
             .filter(|&(h, reading)| {
