@@ -1,0 +1,254 @@
+[
+ {
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "place": "1.2.5",
+  "time": 1.5,
+  "first_frame": 12,
+  "frames": 4,
+  "first": "F: I",
+  "judged": "a: VI",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C001"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "F: I64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C002"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "F: vi65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C003"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "F: IV43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C004"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "F: vi6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C005"
+ },
+ {
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "place": "1.2.5",
+  "time": 1.5,
+  "first_frame": 12,
+  "frames": 4,
+  "first": "F: I",
+  "judged": "a: i",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C006"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "3.1",
+  "time": 4.0,
+  "first_frame": 32,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "f: V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C007"
+ },
+ {
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "place": "1.2.5",
+  "time": 1.5,
+  "first_frame": 12,
+  "frames": 4,
+  "first": "F: I",
+  "judged": "C: IV",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C008"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "1.2.25",
+  "time": 1.25,
+  "first_frame": 10,
+  "frames": 2,
+  "first": "Bb: I",
+  "judged": "Eb: V",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C009"
+ },
+ {
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "place": "1.2.5",
+  "time": 1.5,
+  "first_frame": 12,
+  "frames": 4,
+  "first": "F: I",
+  "judged": "C: vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-openscore-liedercorpus",
+  "side": "added",
+  "name": "C010"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "F: IV",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C011"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "F: IV7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C012"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "1.2.25",
+  "time": 1.25,
+  "first_frame": 10,
+  "frames": 2,
+  "first": "Bb: I",
+  "judged": "c: V/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-14",
+  "place": "1.2",
+  "time": 1.0,
+  "first_frame": 8,
+  "frames": 8,
+  "first": "F: I",
+  "judged": "F: IV64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "opening_chord_tones"
+  ],
+  "group": "whole",
+  "collection": "tune-textbooks",
+  "side": "added",
+  "name": "C014"
+ }
+]
