@@ -110,23 +110,7 @@ pub fn hold(
         holding.answers_before.push(carried_pasts.remove(&merge::identity(&h.state)).unwrap_or_default());
         holding.pasts.push(h.pasts);
     }
-    if holding.kept.is_empty() && !settled.is_empty() {
-        begin_again(moment, settled);
-    }
     holding
-}
-
-/// Clears the keys that signs settled the opening reading on, where every history has left: the search then begins
-/// again as at the opening, and the opening reading it begins with has heard no sign. A sign settles the opening
-/// reading for every history because "a sign is heard in the notes" (docs/design/listener-state.md, "The key at
-/// the opening"); the histories that heard it have all left, and Temperley's elimination model "undoes" a step that
-/// would eliminate every key (2001, p. 169), so the keys it settled do not rule the new opening readings out.
-fn begin_again(moment: &Moment, settled: &mut Vec<Key>) {
-    if fires::is_on() {
-        let at = moment.slice().start;
-        fires::print("settled_cleared", at, at, None);
-    }
-    settled.clear();
 }
 
 /// Tells the probe's watch what merging by state did with each hypothesis stated.
