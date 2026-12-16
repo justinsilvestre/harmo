@@ -18,8 +18,8 @@ use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
-    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
-    settle_mode, sign_of_new_key,
+    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, settle_mode,
+    sign_of_new_key,
 };
 use crate::rules::key::opening::holds_notes_so_far;
 use crate::rules::key::sign::has_accidental_ahead;
@@ -339,10 +339,6 @@ impl One {
             _ => sign,
         };
         let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
-        let kept = kept.map(|local| match at == start {
-            true => picardy_over(local, &heard, begins_group(slices, at)),
-            false => local,
-        });
         play.in_play = sign.map(|(key, _)| key).or(kept).map(|local| settle_mode(local, &heard));
         let lapses = !is_on(Alternative::LocalUntilReturn);
         play.tonicized = match sign {
@@ -361,13 +357,8 @@ impl One {
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
         match cadence(before.lead, &heard) {
-            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => {
-                let open = One {
-                    in_play: Some(settle_mode(local, &heard)),
-                    cadence_open: true,
-                    opening: false,
-                    ..play
-                };
+            Some(key) if local.is_some_and(|local| local.tonic == key.tonic) => {
+                let open = One { in_play: Some(key), cadence_open: true, opening: false, ..play };
                 match is_on(Alternative::ConfirmAtArrival) {
                     true => open.confirmed(),
                     false => open,
