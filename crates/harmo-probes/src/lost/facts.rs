@@ -83,7 +83,9 @@ fn piece_pairs(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
     }
     let count = piece.analyses[0].1.len();
     let experts = harmo_bench::practical::tally::PieceExperts::new(piece, config);
-    let kinds = experts.offered_kinds(&slice_values_by_frame(slices, count, &per_slice));
+    let kinds = experts.offered_kinds(&harmo_bench::offered::contexts::Offer::alone(&slice_values_by_frame(
+        slices, count, &per_slice,
+    )));
     let mut taken = vec![0usize; slices.len()];
     let mut pairs = Vec::new();
     for (holding, item) in holders.into_iter().zip(&lost) {
@@ -130,7 +132,7 @@ fn lost_readings(analysis: &Analysis, piece: &BenchPiece, config: &EvalConfig) -
     let late = offered_frames(analysis, piece, count, &settled);
     let held = offered_frames(analysis, piece, count, &held);
     let experts = harmo_bench::practical::tally::PieceExperts::new(piece, config);
-    let early_verdicts = experts.offered_verdicts(&early);
+    let early_verdicts = experts.offered_verdicts(&harmo_bench::offered::contexts::Offer::alone(&early));
     let frame_slices = harmo::score::frames::frame_slices(&piece.slices, count);
     let mut lost: Vec<Lost> = Vec::new();
     for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {

@@ -1,0 +1,112 @@
+C001	a: V64/iv	tendency	key: the other mode of the same tonic
+C002	d: I	tendency	key: the other mode of the same tonic
+C003	C: I64	written differently	the main expert's label in another notation
+C004	A: I64	unexplained	chord
+C005	E: I64	unexplained	chord
+C006	D: I64	defensible	chord: another implied harmony where the notes state no chord
+C007	A: I64	unexplained	a relation on the whole label without a source
+C008	c: i64	written differently	the main expert's label in another notation
+C009	g: i64	defensible	an open question, on the whole label
+C010	c: i64	unexplained	chord
+C011	C: I64	defensible	chord: another implied harmony where the notes state no chord
+C012	d: V	tendency	key: the other mode of the same tonic
+C013	F#: I	unexplained	key
+C014	C: V2	unexplained	chord
+C015	A: I64	written differently	another expert's label in another notation
+C016	a: i64	unexplained	chord
+C017	A: I64	written differently	the main expert's label in another notation
+C018	e: V7	tendency	key: the other mode of the same tonic
+C019	A: I	tendency	key: the other mode of the same tonic
+C020	Eb: ii6	unexplained	chord: another chord that fits the notes as well, without a source
+C021	D: I64	written differently	the main expert's label in another notation
+C022	G: I64	written differently	the main expert's label in another notation
+C023	g: i64	defensible	chord: another implied harmony where the notes state no chord
+C024	G: I	tendency	key: the other mode of the same tonic
+C025	e: Fr43	unexplained	key
+C026	c: i64	written differently	the main expert's label in another notation
+C027	G: I64	defensible	chord: another implied harmony where the notes state no chord
+C028	d: i64	written differently	the main expert's label in another notation
+C029	f: i6	defensible	chord: the lowest note sounding as the bass
+C030	Ab: I64	written differently	the main expert's label in another notation
+C031	G: I64	defensible	chord: another implied harmony where the notes state no chord
+C032	c: V2	tendency	key: the other mode of the same tonic
+C033	Bb: V7	tendency	key: the other mode of the same tonic
+C034	F: bVII6	defensible	key: tonicization against modulation
+C035	D: I64	defensible	chord: another implied harmony where the notes state no chord
+C036	Bb: I64	unexplained	chord
+C037	cb: V	defensible	key: tonicization against modulation
+C038	a: V7	tendency	key: the other mode of the same tonic
+C039	Eb: ii7	defensible	an open question, on the whole label
+C040	E: i	defensible	key: tonicization against modulation
+C041	D: V	tendency	key: the other mode of the same tonic
+C042	A: V	tendency	key: the other mode of the same tonic
+C043	Bb: IV7	unexplained	key
+C044	g: V	tendency	key: the other mode of the same tonic
+C045	a: I	tendency	key: the other mode of the same tonic
+C046	C: V65	defensible	chord: the lowest note sounding as the bass
+C047	G: I6	tendency	key: the other mode of the same tonic
+C048	Eb: ii	defensible	an open question, on the whole label
+C049	Bb: I64	defensible	chord: another implied harmony where the notes state no chord
+C050	C: ii43	unexplained	chord
+C051	Ab: I64	written differently	the main expert's label in another notation
+C052	G: I64	written differently	the main expert's label in another notation
+C053	C: I64	defensible	chord: another implied harmony where the notes state no chord
+C054	G: IV7	unexplained	key
+C055	F: I64	written differently	the main expert's label in another notation
+C056	D: iii	unexplained	key
+C057	G: I	tendency	key: the other mode of the same tonic
+C058	eb: V7	tendency	key: the other mode of the same tonic
+C059	c: i64	written differently	the main expert's label in another notation
+C060	Ab: I64	defensible	chord: another implied harmony where the notes state no chord
+C061	f: V7	tendency	key: the other mode of the same tonic
+C062	C: I64	unexplained	chord
+C063	G: I64	unexplained	chord
+C064	F#: V7	tendency	key: the other mode of the same tonic
+C065	C: I64	defensible	chord: another implied harmony where the notes state no chord
+C066	d: V7	tendency	key: the other mode of the same tonic
+C067	F: I64	written differently	the main expert's label in another notation
+C068	G: V7	tendency	key: the other mode of the same tonic
+C069	F: I64	written differently	the main expert's label in another notation
+C070	D: V	tendency	key: the other mode of the same tonic
+C071	C: I64	written differently	the main expert's label in another notation
+C072	c: i64	defensible	chord: another implied harmony where the notes state no chord
+C073	Ab: I64	written differently	the main expert's label in another notation
+C074	bb: V7	tendency	key: the other mode of the same tonic
+C075	a: i64	written differently	the main expert's label in another notation
+C076	C: I64	defensible	chord: the lowest note sounding as the bass
+C077	C: I64	defensible	chord: the lowest note sounding as the bass
+C078	G: V	tendency	key: the other mode of the same tonic
+C079	E: IV2	unexplained	chord
+C080	a: V65	defensible	chord: with or without the seventh
+C081	a: I	tendency	key: the other mode of the same tonic
+C082	d: i64	unexplained	chord
+C083	D: V	tendency	key: the other mode of the same tonic
+C084	eb: V	tendency	key: the other mode of the same tonic
+C085	a: i64	unexplained	chord
+C086	A: V	tendency	key: the other mode of the same tonic
+C087	Bb: I64	unexplained	a relation on the whole label without a source
+C088	c: viio6	unexplained	chord
+C089	C: V7	tendency	key: the other mode of the same tonic
+C090	C: I64	unexplained	chord: another chord that fits the notes as well, without a source
+C091	a: i64	unexplained	chord
+C092	F: V7	unexplained	a relation on the whole label without a source
+C093	G: I7	defensible	chord: with or without the seventh
+C094	D: viio6/IV	unexplained	chord
+C095	G: V7	unexplained	key and chord, each by another relation
+C096	D: I	defensible	chord: the lowest note sounding as the bass
+C097	Eb: I64	written differently	the main expert's label in another notation
+C098	Ab: I6	unexplained	key
+C099	F: I64	defensible	chord: the lowest note sounding as the bass
+C100	F: I64	written differently	the main expert's label in another notation
+C101	g: V43/VII	unexplained	key
+C102	G: V	tendency	key: the other mode of the same tonic
+C103	C: vi6	defensible	an open question, on the whole label
+C104	D: I64	unexplained	chord
+C105	g: i64	written differently	the main expert's label in another notation
+C106	Bb: V2	defensible	chord: the lowest note sounding as the bass
+C107	c: i64	unexplained	chord
+C108	A: I64	defensible	chord: another implied harmony where the notes state no chord
+C109	D: V65	tendency	key: the other mode of the same tonic
+C110	g: V7	tendency	key: the other mode of the same tonic
+C111	Bb: IV2	unexplained	chord
+C112	C: IV	defensible	key: tonicization against modulation

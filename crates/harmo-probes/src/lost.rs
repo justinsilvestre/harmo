@@ -67,7 +67,10 @@ fn piece_counts(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Los
     let late = offered_frames(&analysis, piece, count, &settled);
     let held = offered_frames(&analysis, piece, count, &held);
     let experts = PieceExperts::new(piece, config);
-    let (early_verdicts, held_verdicts) = (experts.offered_verdicts(&early), experts.offered_verdicts(&held));
+    let (early_verdicts, held_verdicts) = (
+        experts.offered_verdicts(&harmo_bench::offered::contexts::Offer::alone(&early)),
+        experts.offered_verdicts(&harmo_bench::offered::contexts::Offer::alone(&held)),
+    );
     let mut counts = LostCounts::default();
     for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {
         counts.frames += 1;

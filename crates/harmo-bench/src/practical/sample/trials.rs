@@ -4,7 +4,7 @@ use super::{Candidate, PieceCandidates, id_hash, mix, rule_of};
 use crate::differences::piece::errors::describe;
 use crate::practical::tally::PieceExperts;
 use crate::practical::{Kind, Refinements};
-use crate::runner::{BenchPiece, EvalConfig, offered_frames};
+use crate::runner::{BenchPiece, EvalConfig};
 use harmo::engine::search::Analysis;
 
 /// Returns what a piece contributes to a draw of trials: for each refinement in `Refinements::TRIED`, every
@@ -16,7 +16,7 @@ pub(crate) fn trials(
     (analysis, frames): (&Analysis, usize),
     (config, seed): (&EvalConfig, u64),
 ) -> PieceCandidates {
-    let offered = offered_frames(analysis, piece, frames, config);
+    let offered = crate::slice_offers::offers_by_frame(analysis, &piece.slices, frames, config);
     let kinds_by = |refinements| PieceExperts::new(piece, config).with(refinements).offered_kinds(&offered);
     let before = kinds_by(Refinements::NONE);
     let experts = PieceExperts::new(piece, config);
@@ -32,7 +32,7 @@ pub(crate) fn trials(
             if found.best[group].as_ref().is_none_or(|b| rank_hash < b.rank) {
                 let kind = before[frame][rank];
                 let rule = rule_of(kind, credits[frame].get(rank).copied().flatten());
-                let engine = describe(Some(&offered[frame][rank]));
+                let engine = describe(Some(&offered[frame][rank].label));
                 found.best[group] =
                     Some(Candidate { rank: rank_hash, piece: index, frame, kind, rule, engine });
             }
