@@ -262,15 +262,9 @@ pub fn cadence(lead: Option<Lead>, heard: &Heard) -> Option<Key> {
 }
 
 /// Returns the key in play with its mode as its tonic triad shows it, once that sounds: the goal heard settles an
-/// applied chord's reading. A major tonic triad leaves a minor key in play minor: "the raised 3̂ in the tonic triad
-/// is called the Picardy third", and "the uppercase roman numeral I is enough to indicate the mode mixture"
-/// (Kostka, Payne and Almén 2023, p. 357); "the only case in which a chord is 'borrowed' from the major mode for use
-/// in minor is the Picardy third" (p. 381). Heard as V/iv, the same triad is an applied chord named in the minor key
-/// (p. 256).
+/// applied chord's reading.
 pub fn settle_mode(local: Key, heard: &Heard) -> Key {
-    let triad = tonic_triad_key(heard).filter(|key| key.tonic == local.tonic);
-    let picardy = local.mode == Mode::Minor && !is_on(Alternative::PicardyMajor);
-    triad.filter(|key| !(picardy && key.mode == Mode::Major)).unwrap_or(local)
+    tonic_triad_key(heard).filter(|key| key.tonic == local.tonic).unwrap_or(local)
 }
 
 /// Returns the key whose tonic triad the chord is, if it is a major or minor triad whose root and third have
