@@ -1,0 +1,35 @@
+C007: quartets-beethoven-ludwig-van-op059-no2-4, measure 315, time 1258 (quarter notes from the start)
+judging point: time 1266 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i64/iv
+chord to judge: V43/VII in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1258
+--- expert (main)
+m314     1252.00   e: V7/iv [EMm7]
+m315     1256.00   e: i64/iv [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m313 1250: G4 E5
+  m313 1251: F#4 D#5
+  m313 1251.5: E4 E5
+  m314 1252: E4 D5
+  m314 1253: F#4 [D5]
+  m314 1253.5: G#4 [D5]
+  m314 1254: A4 [D5]
+  m314 1255: B4 [D5]
+  m314 1255.5: G#4 [D5]
+  m315 1256: E2 A4 C5
+  m315 1257: F#2 [A4 C5]
+  m315 1257.5: G#2 [A4 C5]
+  m315 1258: A2 [A4 C5]   <== the moment
+  m315 1259: B2 [A4 C5]
+  m315 1259.5: G#2 [A4 C5]
+  m316 1260: A2 E3 [A4 C5]
+  m316 1261: F#3 [A2 A4 C5]
+  m316 1261.5: G#3 [A2 A4 C5]
+  m316 1262: A3 [A2 A4 C5]
+  m316 1263: F3 [A2 A4 C5]
+  m316 1263.5: E3 [A2 A4 C5]
+  m317 1264: B2 D#3 A4 B4
+  m317 1265: F#3 C#5 [B2 A4]
+  m317 1265.5: D#5 [B2 F#3 A4]
+  m317 1266: E2 E3 G#4 E5   (last onset heard by the judging point)
