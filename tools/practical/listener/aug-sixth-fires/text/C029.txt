@@ -1,0 +1,45 @@
+C029: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 153, time 610.5 (quarter notes from the start)
+judging point: time 618.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: It6/iv
+chord to judge: Fr43 in a (A minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 610.5
+--- expert (main)
+m152      604.00   E: I [EM]
+m152      606.00   E: viio6 [D#d]
+m153      608.00   E: I [EM]
+m153      610.00   E: It6/iv [D#It+6]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m151 602.5: E3 A3 D#4 E4 [F1 F2]
+  m151 603: E3 A3 D#4 E4 [F1 F2]
+  m151 603.5: E3 A3 D#4 E4 [F1 F2]
+  m152 604: E2
+  m152 604.5: E3 G#3 E4 [E2]
+  m152 605: E3 G#3 E4 [E2]
+  m152 605.5: E3 G#3 E4 [E2]
+  m152 606: F#1 F#2
+  m152 606.5: E3 A3 D#4 E4 [F#1 F#2]
+  m152 607: E3 A3 D#4 E4 [F#1 F#2]
+  m152 607.5: E3 A3 D#4 E4 [F#1 F#2]
+  m153 608: E2
+  m153 608.5: E3 G#3 E4 [E2]
+  m153 609: E3 G#3 E4 [E2]
+  m153 609.5: E3 G#3 E4 [E2]
+  m153 610: F1 F2
+  m153 610.5: E3 A3 D#4 E4 [F1 F2]   <== the moment
+  m153 611: E3 A3 D#4 E4 [F1 F2]
+  m153 611.5: E3 A3 D#4 E4 [F1 F2]
+  m154 612: E2
+  m154 612.5: E3 G#3 E4 [E2]
+  m154 613: E3 G#3 E4 [E2]
+  m154 613.5: E3 G#3 E4 [E2]
+  m154 614: F#1 F#2
+  m154 614.5: E3 A3 D#4 E4 [F#1 F#2]
+  m154 615: E3 A3 D#4 E4 [F#1 F#2]
+  m154 615.5: E3 A3 D#4 E4 [F#1 F#2]
+  m155 616: E4
+  m155 616.5: E2 G#3 B3 [E4]
+  m155 617: E2 G#3 B3 [E4]
+  m155 617.5: E2 G#3 B3 [E4]
+  m155 618: A4
+  m155 618.5: E2 D#3 B3 F#4 [A4]   (last onset heard by the judging point)

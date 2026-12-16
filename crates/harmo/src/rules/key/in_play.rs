@@ -108,6 +108,8 @@ pub enum Sign {
     RelativeDominant,
     /// The major key on a minor key's lowered seventh, at its leading tone, the minor key's raised sixth.
     Subtonic,
+    /// The key whose dominant an augmented sixth chord leads to.
+    AugmentedSixth,
 }
 
 /// Returns the key that a sign brings into play beside `held` and `local`, if one does.
@@ -130,6 +132,7 @@ pub fn sign_of_new_key(
         (direct(held, heard), Sign::Direct),
         (relative_dominant(held, heard), Sign::RelativeDominant),
         (subtonic(held, local, lead, heard), Sign::Subtonic),
+        (augmented_sixth(held, heard), Sign::AugmentedSixth),
     ];
     signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
 }
@@ -148,6 +151,31 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
     let mut goals = readings.iter().filter(|f| f.category == Category::Applied).filter_map(|f| f.tonicized);
     let goal = goals.next()?;
     goals.all(|other| other.tonic == goal.tonic).then_some(goal)
+}
+
+/// Returns the key whose dominant an augmented sixth chord leads to, where the augmented sixth itself, the raised
+/// fourth and the lowered sixth, has sounded and the chord's notes foreign to the key held sound.
+/// The chord's two tones a half step from the dominant, the minor sixth degree and the raised fourth, approach it
+/// from above and below: "the chord being approached is the V chord" (Kostka, Payne and Almén 2023, p. 382), as an
+/// applied chord's leading tone leads to its goal (p. 256), and the chord "is frequently used just after a
+/// modulation to make it clear to the listener that a modulation has, in fact, occurred" (p. 383); an apparent
+/// French sixth "seems to suggest the key of A" (p. 451). Its key is taken as minor, where the sixth degree it
+/// holds belongs ("the +6 originated in the minor mode", p. 383), until the key's tonic triad settles its mode
+/// (`settle_mode`).
+fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
+    let chord = heard.chord;
+    let (raised_fourth, lowered_sixth) = match chord.quality {
+        Quality::ItalianSixth | Quality::GermanSixth => (0, 1),
+        Quality::FrenchSixth => (1, 2),
+        _ => return None,
+    };
+    let interval_heard =
+        heard.members & (1 << raised_fourth | 1 << lowered_sixth) == 1 << raised_fourth | 1 << lowered_sixth;
+    if !interval_heard || !sounds_foreign_members(chord, held, heard.slices, heard.index) {
+        return None;
+    }
+    let raised_fourth = chord.members().nth(raised_fourth)?;
+    Some(Key::new(raised_fourth - 6, Mode::Minor))
 }
 
 /// Returns the key whose tonic triad the chord is, with its fifth in the bass, where the key's dominant follows

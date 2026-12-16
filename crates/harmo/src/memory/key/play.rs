@@ -338,6 +338,16 @@ impl One {
             }
             _ => sign,
         };
+        if let Some((key, Sign::AugmentedSixth)) = sign
+            && crate::engine::search::listener::fires::is_on()
+        {
+            crate::engine::search::listener::fires::print(
+                "aug_sixth",
+                slices[start].start,
+                slices[at].start,
+                Some(key),
+            );
+        }
         let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
         let local_now = sign.map(|(key, _)| key).or(kept);
         play.in_play = local_now.map(|local| picardy_over(settle_mode(local, &heard), &heard));
@@ -353,6 +363,7 @@ impl One {
                 Tonicized::AtResolution
             }
             Some((_, Sign::Subtonic)) if lapses => Tonicized::AtResolution,
+            Some((_, Sign::AugmentedSixth)) if lapses => Tonicized::AtApplied,
             Some(_) => Tonicized::No,
             None if kept.is_some() => before.tonicized,
             None => Tonicized::No,

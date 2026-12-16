@@ -1,0 +1,258 @@
+[
+ {
+  "name": "C001",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Db-F-Ab is not what sounds: woo73 m326: Gb2 Bb2 Db3 E3 with E/Bb figuration resolving to Bb/F (F2 Bb2 D3 F3); no F or Ab. Key bb: B-flat minor tonic (Bb Db F) just before, and the chord resolves to Bb over F; bb fits Gb and Db at the moment."
+ },
+ {
+  "name": "C002",
+  "verdict": "wrong",
+  "relation": "augmented sixth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "Gb-Bb-Db leaves out the E3 that is held through the beat and repeated as E5/E6 (woo73 m326: Gb2 Bb2 Db3 E3 with E/Bb figuration resolving to Bb/F (F2 Bb2 D3 F3)); that E is a chord member. Key bb: B-flat minor tonic (Bb Db F) just before, and the chord resolves to Bb over F; bb fits Gb and Db at the moment."
+ },
+ {
+  "name": "C003",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "wrong",
+  "reason": "The C#3 is a chromatic passing note in the bass run B2-C3-C#3-D3 to F7 (F2 A2 C3 Eb3) under the C6-D6 trill; no B-D-F chord sounds. Key g: the passage prolongs F7 and resolves to Bb; no G minor."
+ },
+ {
+  "name": "C004",
+  "verdict": "wrong",
+  "relation": "augmented sixth heard as a major seventh",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "VI7 needs B natural, but the note is A#3, which resolves up to B; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C005",
+  "verdict": "wrong",
+  "relation": "augmented sixth heard as a major seventh",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "VI7 needs B natural, but the note is A#3 held under E4/D#4; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C006",
+  "verdict": "wrong",
+  "relation": "fifth added that does not sound",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "Ger65 in a needs C, and no C sounds: the chord is F-A-D# with E; op14/1 m151: F1 F2 under A3 D#4 with E3/E4 held as a pedal, alternating with E major (E G# E). Key a: the F-A-D# chord points to a, but the passage stays on E major with an E pedal and the chord just neighbours it, so a rests on that one chord."
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "The moment is a note (D5) of a one-voice chromatic scale from F2 up through B4 C5 C#5 D5 Eb5, prolonging F7 and arriving on the C6-D6 trill over F; no F#-A-C-E chord with C bass. Key Bb: the dominant of Bb continues."
+ },
+ {
+  "name": "C008",
+  "verdict": "doubtful",
+  "relation": "fifth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "The notes are Ab2 F#3 C4/C5 with Eb5/Eb6 held: the Eb is a full chord member, so It6 strains against a German sixth; it resolves to C/G (G2 G3 C4 E5). Key c: the Ab and Eb are borrowed from C minor while the chord leads to C64-V7-I."
+ },
+ {
+  "name": "C009",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "F2 A3 D#4 form the Italian sixth of a, with E3/E4 held over as a pedal; op14/1 m151: F1 F2 under A3 D#4 with E3/E4 held as a pedal, alternating with E major (E G# E). Key a: the F-A-D# chord points to a, but the passage stays on E major with an E pedal and the chord just neighbours it, so a rests on that one chord."
+ },
+ {
+  "name": "C010",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Only G3 B3 E#5 sound at the moment (It6 of b), resolving to F#3 A#3 F#5; no D or F# for i64. Key b: F# major then B minor (B4 D5 over F#4)."
+ },
+ {
+  "name": "C011",
+  "verdict": "wrong",
+  "relation": "fifth added that does not sound",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "Ger65 in a needs C, absent: F-A-D# with E held; op14/1 m151: F1 F2 under A3 D#4 with E3/E4 held as a pedal, alternating with E major (E G# E). Key a: the F-A-D# chord points to a, but the passage stays on E major with an E pedal and the chord just neighbours it, so a rests on that one chord."
+ },
+ {
+  "name": "C012",
+  "verdict": "wrong",
+  "relation": "augmented sixth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "At 421 only C3, A#3 and D#5/E5 sound; G arrives only at 423.5, and the A# held through the bar is not part of a C-E-G triad; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C013",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Cb4 Eb4 Cb5 with A5/A6: Cb-Eb-A, the Italian sixth, resolving to Bb (Bb3 Eb4 Bb4). Key eb: the Cb and the augmented sixth are borrowed from E-flat minor, and the chord leads to Bb, which belongs to that key as V, though the passage around is major."
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "augmented sixth heard as a major seventh",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "VI7 needs B natural; the note is A#3, which resolves to B; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "augmented sixth heard as a major seventh",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "C3 restruck with D#4 under A#3: no B natural for the seventh; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C016",
+  "verdict": "wrong",
+  "relation": "augmented sixth heard as a major seventh",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "VI7 needs B natural; A#3 is held and rises to B; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C017",
+  "verdict": "wrong",
+  "relation": "added sixth that does not sound",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "Eb2 Eb3 G4 C#5 G5: Eb-G-C#, an Italian sixth; Fr43 needs A, which does not sound. Key g: the chord points to g and goes to D, but D goes at once to B-D-F-Ab and C, so g rests on one chord in C."
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "augmented sixth heard as a major seventh",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "VI7 needs B natural; the note is A#3 under E4 and G4; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C019",
+  "verdict": "wrong",
+  "relation": "augmented sixth heard as a major seventh",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "VI7 needs B natural; A#3 over C3 with E6 resolves to B; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C020",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "F1 F2 under A3 D#4, with E held as a pedal: the Italian sixth of a; op14/1 m151: F1 F2 under A3 D#4 with E3/E4 held as a pedal, alternating with E major (E G# E). Key a: the F-A-D# chord points to a, but the passage stays on E major with an E pedal and the chord just neighbours it, so a rests on that one chord."
+ },
+ {
+  "name": "C021",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Eb4 A4 over Cb4 (Bb3 a lower neighbour) form Cb-Eb-A, resolving to Bb3 D4. Key eb: the Cb and the augmented sixth are borrowed from E-flat minor, and the chord leads to Bb, which belongs to that key as V, though the passage around is major."
+ },
+ {
+  "name": "C022",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Gb-Bb-Db-E is the German sixth of B-flat; woo73 m326: Gb2 Bb2 Db3 E3 with E/Bb figuration resolving to Bb/F (F2 Bb2 D3 F3). Key bb: B-flat minor tonic (Bb Db F) just before, and the chord resolves to Bb over F; bb fits Gb and Db at the moment."
+ },
+ {
+  "name": "C023",
+  "verdict": "wrong",
+  "relation": "augmented sixth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "The A#3 held through the bar is not part of a C-E-G triad; op14/1 m106: C3 bass under A#3 with E (D# neighbours) and G4 later in the bar, resolving to B major (B2 B3 D#4) at 424. Key e: after G7-C (bVI) the augmented sixth C-E-G-A# leads to B major, heard as V of e, with A# C# G over B then B major."
+ },
+ {
+  "name": "C024",
+  "verdict": "wrong",
+  "relation": "added sixth that does not sound",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Only G3 B3 E#5 sound (It6); Fr43 needs C#, absent. Key b: resolves to F# and then B minor (B4 D5 over F#4)."
+ },
+ {
+  "name": "C025",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "wrong",
+  "reason": "The C#3 is a chromatic passing note in the bass B2-C3-C#3-D3 leading to F7 and Bb; no G-B-D-F chord with F bass. Key g: the passage is the dominant of Bb resolving to Bb."
+ },
+ {
+  "name": "C026",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "wrong",
+  "reason": "The moment (F#5) is a note in a one-voice chromatic scale prolonging F7 of Bb; no F#-A-C-E chord with E bass. Key g: G minor was touched in m337-338 but the music has left it for V7 of Bb with E and F naturals (F4 E4 F4 G4 over the trill)."
+ },
+ {
+  "name": "C027",
+  "verdict": "wrong",
+  "relation": "seventh added that does not sound",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Ger65 in eb needs Gb, absent: only Cb4 (Bb3) Eb4 A4 sound. Key eb: the Cb and the augmented sixth are borrowed from E-flat minor, and the chord leads to Bb, which belongs to that key as V, though the passage around is major."
+ },
+ {
+  "name": "C028",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "G3 B3 E#5 sound, not B-D-F#; it is an augmented sixth resolving to F#. Key b: F# major then B minor (B4 D5 over F#4)."
+ },
+ {
+  "name": "C029",
+  "verdict": "wrong",
+  "relation": "added sixth that does not sound",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "Fr43 in a needs B, absent: F1 F2 A3 D#4 with E held; op14/1 m151: F1 F2 under A3 D#4 with E3/E4 held as a pedal, alternating with E major (E G# E). Key a: the F-A-D# chord points to a, but the passage stays on E major with an E pedal and the chord just neighbours it, so a rests on that one chord."
+ },
+ {
+  "name": "C030",
+  "verdict": "doubtful",
+  "relation": "fifth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "It6 leaves out the Db3 that is held through the beat; the sound is the full German sixth Gb-Bb-Db-E; woo73 m326: Gb2 Bb2 Db3 E3 with E/Bb figuration resolving to Bb/F (F2 Bb2 D3 F3). Key bb: B-flat minor tonic (Bb Db F) just before, and the chord resolves to Bb over F; bb fits Gb and Db at the moment."
+ },
+ {
+  "name": "C031",
+  "verdict": "wrong",
+  "relation": "added sixth that does not sound",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Fr43 in eb needs F, absent: Cb4 Eb4 Cb5 A5 form an Italian sixth. Key eb: the Cb and the augmented sixth are borrowed from E-flat minor, and the chord leads to Bb, which belongs to that key as V, though the passage around is major."
+ },
+ {
+  "name": "C032",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Eb4 A4 over Cb4 (Bb3 a lower neighbour) form Cb-Eb-A, resolving to Bb3 D4. Key eb: the Cb and the augmented sixth are borrowed from E-flat minor, and the chord leads to Bb, which belongs to that key as V, though the passage around is major."
+ }
+]
