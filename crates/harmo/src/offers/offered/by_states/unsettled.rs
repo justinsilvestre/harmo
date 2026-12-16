@@ -33,45 +33,51 @@ type Unsettled = (Options, usize);
 type Options = (Key, Option<(u16, u8)>);
 
 /// Returns, for each reading offered, the place of the unsettled reading it is an option of; a reading that is no
-/// option of another has a place of its own. The members heard of a reading's chord are those heard in any history
-/// it is offered from, so that which of them is listed first decides nothing (principle 5). Where one unsettled
-/// reading names a chord more than once, the labels of that chord are told apart in a fixed order of labels, the
-/// first of each chord sharing a place, then the second, and so on, whatever order the states are held in.
+/// option of another has a place of its own. A reading offered from several histories is an option of an unsettled
+/// reading where, in any of them, the notes have not told it apart from the other options: two readings share a
+/// place where some history of each holds the same members heard over the same bass, so that which history is
+/// listed first decides nothing (principle 5). Where one unsettled reading names a chord more than once, the labels
+/// of that chord are told apart in a fixed order of labels, the first of each chord sharing a place, then the
+/// second, and so on, whatever order the states are held in.
 pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
-    let options: Vec<Option<Options>> =
-        offered.iter().map(|(givers, label, _)| options_given(heard, givers, label)).collect();
-    let mut readings: Vec<Option<Unsettled>> = vec![None; offered.len()];
     let mut by_chord: HashMap<(Options, Chord), Vec<usize>> = HashMap::new();
-    for (index, options) in options.iter().enumerate() {
-        if let Some(options) = options {
-            by_chord.entry((*options, offered[index].1.chord())).or_default().push(index);
+    for (index, (givers, label, _)) in offered.iter().enumerate() {
+        let mut each: Vec<Options> = givers.iter().filter_map(|&h| options_of(heard, h, label)).collect();
+        each.sort_unstable();
+        each.dedup();
+        for options in each {
+            by_chord.entry((options, label.chord())).or_default().push(index);
         }
     }
+    // Readings joined by an unsettled reading they are options of, as a forest of parents.
+    let mut parent: Vec<usize> = (0..offered.len()).collect();
+    fn root(parent: &mut [usize], mut index: usize) -> usize {
+        while parent[index] != index {
+            parent[index] = parent[parent[index]];
+            index = parent[index];
+        }
+        index
+    }
+    let mut first_of: HashMap<Unsettled, usize> = HashMap::new();
     for ((options, _), mut indices) in by_chord {
         indices.sort_by_cached_key(|&index| format!("{:?}", offered[index].1));
         for (count, index) in indices.into_iter().enumerate() {
-            readings[index] = Some((options, count));
+            let first = *first_of.entry((options, count)).or_insert(index);
+            let (a, b) = (root(&mut parent, first), root(&mut parent, index));
+            parent[a.max(b)] = a.min(b);
         }
     }
-    let mut seen: Vec<Option<Unsettled>> = Vec::new();
+    let mut seen: Vec<usize> = Vec::new();
     let mut places = Vec::with_capacity(offered.len());
-    for reading in readings {
-        let known = reading.and_then(|reading| seen.iter().position(|seen| *seen == Some(reading)));
+    for index in 0..offered.len() {
+        let group = root(&mut parent, index);
+        let known = seen.iter().position(|&seen| seen == group);
         places.push(known.unwrap_or(seen.len()));
         if known.is_none() {
-            seen.push(reading);
+            seen.push(group);
         }
     }
     places
-}
-
-/// Returns the key of a reading offered from `givers`, with the members heard of its chord in any of their
-/// histories and the bass named, or none for the members where the notes state no chord in any of them.
-fn options_given(heard: &Heard, givers: &[KeyHypothesisId], label: &Label) -> Option<Options> {
-    let each: Vec<Options> = givers.iter().filter_map(|&holder| options_of(heard, holder, label)).collect();
-    let stated = each.iter().filter_map(|(_, members)| *members);
-    let members = stated.reduce(|(a, bass), (b, _)| (a | b, bass));
-    each.first().map(|&(key, _)| (key, members))
 }
 
 /// Returns the key of a reading held by `holder`, with the members heard and bass named of its chord, or none for
