@@ -39,7 +39,7 @@ use harmo::theory::label::equivalence::{
 };
 use harmo::theory::label::matching::is_exact_match;
 use pedal::{Pedal, find_pedals};
-use pivot::{KeyChanges, shared_change};
+use pivot::KeyChanges;
 use serde::Serialize;
 use six_four::{cadential_resolutions, is_dominant_of, is_over_dominant};
 
@@ -403,10 +403,11 @@ impl ExpertView<'_> {
             return false;
         };
         let is_near_common_run = || {
-            let gap = shared_change(&self.equivalents.key_changes, reading.key_changes(), frame);
-            gap.is_some_and(|g| {
-                g.frames() <= self.judging.pivot_frames && g.is_common_run([self.labels, reading.labels])
-            })
+            reading.shares_change(
+                (&self.equivalents.key_changes, self.labels),
+                frame,
+                self.judging.pivot_frames,
+            )
         };
         self.applies(Credit::Pivot)
             && label.key != truth.key
@@ -450,7 +451,7 @@ impl ExpertView<'_> {
         let is_named = |key: Key| !same_chord || is_same_chord_in(&truth, key, &label);
         self.applies(Credit::Tonicization)
             && self.equivalents.brief_homes[frame] == Some(label.key)
-            && reading.tonicized_at(frame) == Some(truth.key)
+            && reading.tonicizes_at(frame, truth.key)
             && is_named(truth.key)
     }
 
@@ -474,16 +475,15 @@ impl ExpertView<'_> {
     /// that lies inside the expert's label of the chord it embellishes,
     /// where the notes belong to the brief chord at least as much as to the expert's.
     fn is_finer_detail(&self, reading: &JudgedReading, frame: usize) -> bool {
-        let found = reading.embellishment_at(frame, self.judging.detail_frames);
-        let Some(Embellishment { start, end, inner, around: [before, _] }) = found else {
-            return false;
-        };
-        let states = |at: usize| {
-            self.labels.get(at).copied().flatten().is_some_and(|l| is_same_but_inversion(&l, &before))
+        let is_detail = |Embellishment { start, end, inner, around: [before, _] }: Embellishment| {
+            let states = |at: usize| {
+                self.labels.get(at).copied().flatten().is_some_and(|l| is_same_but_inversion(&l, &before))
+            };
+            [frame, start - 1, end].into_iter().all(states)
+                && is_supported(&inner, &before, &self.sounds.sounding[start..end])
         };
         self.applies(Credit::Detail)
-            && [frame, start - 1, end].into_iter().all(states)
-            && is_supported(&inner, &before, &self.sounds.sounding[start..end])
+            && reading.embellishments_at(frame, self.judging.detail_frames).into_iter().any(is_detail)
     }
 
     /// Reports whether the pitch class is the lowest note sounding, under another pitch class, at some frame

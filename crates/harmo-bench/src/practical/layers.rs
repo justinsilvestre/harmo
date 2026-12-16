@@ -20,7 +20,7 @@ pub fn chord_category(expert: &ExpertRuns, judged: &ReadingRuns, place: &ChordPl
         return Some(Category::Right);
     }
     let credited = expert.view.credit_in(judged.reading, frame).map(|credit| credit.nature().category());
-    let spans = [judged.runs.span_at(frame), expert.runs.span_at(frame)];
+    let spans = [judged.reading.span_at(frame), expert.runs.span_at(frame)];
     let related = match chord_verdict(&truth, &label, place, spans) {
         ChordVerdict::Same => Category::Right,
         ChordVerdict::Respelled => Category::Rewritten,

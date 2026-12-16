@@ -6,13 +6,14 @@ use crate::practical::tally::OfferedVerdict;
 
 /// Returns the verdicts at each frame with the options of each reading taken together, given the place of the
 /// reading each label offered is an option of. A reading takes the verdict of the option judged best as a whole
-/// label, and of those, the best on the chord and then on the key; readings keep the order of their first option.
+/// label, and of those, the best on the chord, then on the key, then the kind listed first, so that the verdict does
+/// not depend on the order of the options; readings keep the order of their first option.
 pub fn by_reading(verdicts: &[Vec<OfferedVerdict>], places: &[Vec<usize>]) -> Vec<Vec<OfferedVerdict>> {
     verdicts.iter().zip(places).map(|(verdicts, places)| frame_by_reading(verdicts, places)).collect()
 }
 
 fn frame_by_reading(verdicts: &[OfferedVerdict], places: &[usize]) -> Vec<OfferedVerdict> {
-    let rank = |v: &OfferedVerdict| (v.kind.category(), v.chord, v.key);
+    let rank = |v: &OfferedVerdict| (v.kind.category(), v.chord, v.key, v.kind.index());
     let mut readings: Vec<(usize, OfferedVerdict)> = Vec::new();
     for (verdict, &place) in verdicts.iter().zip(places) {
         match readings.iter_mut().find(|(seen, _)| *seen == place) {

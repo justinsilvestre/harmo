@@ -49,11 +49,11 @@ fn category_in(expert: Label, reading: Label, thin: bool) -> Option<Category> {
     let view = ExpertView { labels: &labels, equivalents: &equivalents, sounds: &sounds, judging };
     let expert_runs = LabelRuns::new(&labels);
     let reading_labels = vec![Some(reading); 4];
-    let (reading, runs) = (JudgedReading::new(&reading_labels), LabelRuns::new(&reading_labels));
+    let reading = JudgedReading::new(&reading_labels);
     let place = ChordPlace { sounds: &sounds, frame: 0, fit_at_frame: true, thin };
     chord_category(
         &ExpertRuns { view: &view, runs: &expert_runs },
-        &ReadingRuns { reading: &reading, runs: &runs },
+        &ReadingRuns { reading: &reading },
         &place,
     )
 }
