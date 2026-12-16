@@ -159,6 +159,9 @@ pub struct Config {
     /// Holds the local tonics possible as one set in a listener state, where histories leave the same state but
     /// for their local tonic (`listener::merge`, docs/design/listener-state.md, decision 18).
     pub listener_key_set: bool,
+    /// The order in which the search that holds a listener state takes the histories proposed at a slice, merges
+    /// them and stores their pasts, for the tests that show it decides nothing (`listener::order`).
+    pub listener_order: listener::order::Order,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -234,6 +237,7 @@ impl Default for Config {
             listener_state: false,
             listener_alternatives: 0,
             listener_key_set: false,
+            listener_order: listener::order::Order::Proposed,
         }
     }
 }
@@ -350,8 +354,13 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             }
             if config.listener_state {
                 let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
-                let holding =
-                    listener::hold(&pending, &moment, (kept, &mut settled_keys, &carried_answers), record);
+                config.listener_order.apply(&mut kept, index);
+                let holding = listener::hold(
+                    &pending,
+                    &moment,
+                    (kept, &mut settled_keys, &carried_answers),
+                    (record, config.listener_order),
+                );
                 assert!(
                     config.safety_stop == 0 || holding.states <= config.safety_stop,
                     "the search holding a listener state aborts: {} states held after slice {index}, above the \

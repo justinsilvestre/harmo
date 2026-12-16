@@ -19,6 +19,7 @@ pub mod key_census;
 pub mod keys;
 pub mod merge;
 pub mod opening;
+pub mod order;
 pub mod reading;
 pub mod state;
 pub mod watch;
@@ -49,7 +50,7 @@ pub fn hold(
     pending: &Pending,
     moment: &Moment,
     (kept, settled, carried): (Vec<PendingKeyHypothesis>, &mut Vec<Key>, &Carried),
-    record: Option<&mut ListenerRecord>,
+    (record, order): (Option<&mut ListenerRecord>, order::Order),
 ) -> Holding {
     let mut memories = Memories::new(moment.layers, moment.slices);
     let proposed = kept.len();
@@ -82,7 +83,7 @@ pub fn hold(
     if let Some(record) = record.as_mut() {
         record.record_stated(pending, &stated, (proposed, ruled));
     }
-    let held = merge::by_state(pending, stated.clone());
+    let held = merge::by_state(pending, stated.clone(), (order, moment.index));
     let again = begin_census::count_again(pending, moment, &stated, &held);
     if watched {
         watch_merge(pending, moment, &watched_states, &held);

@@ -257,7 +257,13 @@ impl Exits {
             groups[group].push(position);
         }
         if listener {
-            return groups.into_iter().map(|group| self.first_of(group)).collect();
+            return groups
+                .into_iter()
+                .map(|mut group| {
+                    config.listener_order.apply(&mut group, moment.index);
+                    self.first_of(group)
+                })
+                .collect();
         }
         let follows = |p: &Predecessor| self.chords[self.keys[p.exit].chord_exit].follows_bass;
         let branches = |group: Vec<usize>| {
