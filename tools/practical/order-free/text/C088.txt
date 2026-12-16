@@ -1,0 +1,58 @@
+C088: openscore-liedercorpus-schubert-franz-winterreise-d-911-04-erstarrung, measure 101, time 401.75 (quarter notes from the start)
+judging point: time 409.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio2
+chord to judge: viio6 in c (C minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-04-erstarrung around 401.75
+--- expert (main)
+m100      396.00   c: V7 [GMm7]
+m101      400.00   c: viio2 [Bdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m99 394: G2 [G4]
+  m99 394.333: C3 [G4]
+  m99 394.667: G3 [G4]
+  m99 395: G2 Eb3 Eb4 G4
+  m99 395.333: C3 [Eb3 Eb4 G4]
+  m99 395.667: G3 [Eb3 Eb4 G4]
+  m100 396: G2 Ab3 Ab4 B4
+  m100 396.333: D3 [Ab3 Ab4 B4]
+  m100 396.667: F3 [Ab3 Ab4 B4]
+  m100 397: G2 G3 G4 [B4]
+  m100 397.333: D3 [G3 G4 B4]
+  m100 397.667: F3 [G3 G4 B4]
+  m100 398: G2 [B4]
+  m100 398.333: D3 [B4]
+  m100 398.667: F3 [B4]
+  m100 399: G2 G3 G4 B4
+  m100 399.333: D3 [G3 G4 B4]
+  m100 399.667: F3 [G3 G4 B4]
+  m101 400: Ab2 B3 B4 D5
+  m101 400.333: D3 [B3 B4 D5]
+  m101 400.667: F3 [B3 B4 D5]
+  m101 401: Ab2 [B3 B4 D5]
+  m101 401.333: D3 [B3 B4 D5]
+  m101 401.667: F3 [B3 B4 D5]   <== the moment, at time 401.75, while these notes sound
+  m101 402: Ab2 D4 D5 [D5]
+  m101 402.333: D3 [D4 D5]
+  m101 402.667: F3 [D4 D5]
+  m101 403: Ab2 [D4 D5]
+  m101 403.333: D3 [D4 D5]
+  m101 403.5: Eb4 Eb5 [D3 D5]
+  m101 403.667: F3 [Eb4 D5 Eb5]
+  m102 404: G2 F4 F5 [D5]
+  m102 404.333: D3 [F4 D5 F5]
+  m102 404.667: F3 [F4 D5 F5]
+  m102 405: G2 Ab4 F5 Ab5
+  m102 405.333: F3 [Ab4 F5 Ab5]
+  m102 405.667: Ab3 [Ab4 F5 Ab5]
+  m102 406: G2 G4 Eb5 G5
+  m102 406.333: Eb3 [G4 Eb5 G5]
+  m102 406.667: G3 [G4 Eb5 G5]
+  m102 407: G2 B4 B5 [Eb5]
+  m102 407.333: D3 [B4 Eb5 B5]
+  m102 407.5: D5 [D3 B4 B5]
+  m102 407.667: F3 [B4 D5 B5]
+  m103 408: C3 C5 C6
+  m103 409: B2 Eb4 [C5]
+  m103 409.333: G4 [B2 C5]
+  m103 409.667: G3 [B2 C5]   (last onset heard by the judging point)

@@ -1,0 +1,72 @@
+P028: piano-sonatas-mozart-wolfgang-amadeus-k533-1, time 423.9999999999971 (quarter notes from the start)
+moment to judge: time 423.9999999999971; the music is heard to time 431.9999999999971
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-1 around 424
+--- expert (main)
+m104      413.00   c: i [Cm]
+m105      417.00   c: V7 [GMm7]
+m105      418.00   c: i [Cm]
+m106      421.00   c: V7 [GMm7]
+m106      422.00   c: i [Cm]
+m107      428.00   g: iv7 [Cmm7]
+m108      429.00   g: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m103 412: F5
+  m103 412.5: B4
+  m104 413: C2 C5
+  m104 413.333: Eb2 [C5]
+  m104 413.667: G2 [C5]
+  m104 414: C3 G4
+  m104 414.333: G2 [G4]
+  m104 414.667: Eb2 [G4]
+  m104 415: C2
+  m104 415.333: Eb2
+  m104 415.667: G2
+  m104 416: C3 G4 Eb5
+  m104 416.333: G2 [G4 Eb5]
+  m104 416.667: Eb2 [G4 Eb5]
+  m105 417: C2 F4 D5
+  m105 417.333: Eb2 [F4 D5]
+  m105 417.667: G2 [F4 D5]
+  m105 418: C3 Eb4 C5
+  m105 418.333: Eb3 [Eb4 C5]
+  m105 418.667: G3 [Eb4 C5]
+  m105 419: C4
+  m105 419.333: G3
+  m105 419.667: Eb3
+  m105 420: C3 Eb5 G5
+  m105 420.333: Eb3 [Eb5 G5]
+  m105 420.667: G3 [Eb5 G5]
+  m106 421: C3 D5 F5
+  m106 421.333: Eb3 [D5 F5]
+  m106 421.667: G3 [D5 F5]
+  m106 422: C4 C5 Eb5
+  m106 422.333: Eb4 [C5 Eb5]
+  m106 422.667: G4 [C5 Eb5]
+  m106 423: C5
+  m106 423.333: G4
+  m106 423.667: Eb4
+  m106 424: C4 G5
+  m106 424.333: Eb4 [G5]
+  m106 424.667: G4 [G5]
+  m107 425: C5 Eb6
+  m107 425.333: F6 [C5]
+  m107 425.667: Eb6 [C5]
+  m107 426: D6 [C5]
+  m107 426.333: C6 [C5]
+  m107 426.667: B5 [C5]
+  m107 427: C6
+  m107 427.333: D6
+  m107 427.667: C6
+  m107 428: C4 Bb5
+  m107 428.333: A5 [C4]
+  m107 428.667: G5 [C4]
+  m108 429: D4 F#5
+  m108 429.333: G5 [D4]
+  m108 429.667: A5 [D4]
+  m108 430: G5 [D4]
+  m108 430.333: F#5 [D4]
+  m108 430.667: E5 [D4]
+  m108 431: D5
+  m108 431.333: C5
+  m108 431.667: Bb4

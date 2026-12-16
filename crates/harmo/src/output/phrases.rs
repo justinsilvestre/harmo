@@ -1,6 +1,13 @@
 //! The phrase endings of the analysis document: those of the reading ranked first at the end, with their traces and the
 //! other placements that score nearly as well, the endings that later music revised,
 //! and the endings held after each slice.
+//!
+//! Where the listener states offer the readings, every ending comes from the conditions of
+//! `readers::phrase::conditions`, and the phrase reader's weights are not read (docs/design/listener-state.md, "What
+//! the model leaves to score"): "the reading ranked first" and "the reading held" are the first in the order the
+//! states keep, which names no preference; no other placement scores, so none is listed and no rule weighs an ending;
+//! an ending is heard at the time once settled, as the readings offered are; and once heard, it is held from then on, since a phrase's completeness "cannot be revoked by the addition
+//! of new material" (Rothstein, p. 96).
 
 pub mod held;
 
@@ -12,6 +19,7 @@ use super::offered::moments::{HeardThere, OfferedMoment};
 use crate::heard::Heard;
 use crate::readers::cadence::Cadence;
 use crate::readers::cadence::reader::cadences_top;
+use crate::readers::phrase::conditions;
 use crate::readers::phrase::listener::hear_now;
 use crate::readers::phrase::melody::melody_of;
 use crate::readers::phrase::reader::{Music, phrases_top};
@@ -73,6 +81,11 @@ pub fn phrases_output(
     offered: &[OfferedMoment],
 ) -> PhrasesOutput {
     let CadenceContext { score, slices, analysis, config } = *context;
+    let by_conditions = !slices.is_empty() && config.offers_by_states(&Heard::at(analysis, slices, 0, 0.0));
+    let _unscored = crate::engine::unscored::forbid(by_conditions);
+    if by_conditions {
+        return phrases_by_conditions(context, offered);
+    }
     let place = |slice: usize| place(score, slices, slice);
     let cadences = cadences_top(analysis, slices, config.offer_lag);
     let melody = melody_of(score);
@@ -109,6 +122,46 @@ pub fn phrases_output(
         only_held_at_moment: missing_from(&now, &top),
         only_in_top: missing_from(&top, &now),
         held: held_endings(moments(0.0), cadences_held, place),
+    }
+}
+
+/// Describes the phrase endings as `phrases_output` does, by the conditions alone, where the listener states offer
+/// the readings.
+fn phrases_by_conditions(context: &CadenceContext, offered: &[OfferedMoment]) -> PhrasesOutput {
+    let CadenceContext { score, slices, analysis, config } = *context;
+    let place = |slice: usize| place(score, slices, slice);
+    let cadences = cadences_top(analysis, slices, config.offer_lag);
+    let top = conditions::ending_slices_top(analysis, slices, config.offer_lag);
+    let now =
+        conditions::ending_slices_now(Heard::moments(analysis, slices, config.settled_lag), config.offer_lag);
+    let missing_from = |endings: &[usize], from: &[usize]| -> Vec<PlaceOutput> {
+        endings.iter().filter(|slice| !from.contains(slice)).map(|&slice| place(slice)).collect()
+    };
+    let ending = |&slice: &usize| PhraseEndingOutput {
+        place: place(slice),
+        status: Status::Determined,
+        cadence: cadences.iter().find(|c| c.slice == slice).map(CadenceReading::of),
+        trace: vec![],
+        alternatives: vec![],
+    };
+    let heard_there = |moment: &OfferedMoment, reading: &HeardThere| {
+        if reading.ends_phrase { vec![moment.at.clone()] } else { vec![] }
+    };
+    let is_top = |place: &PlaceOutput| top.contains(&place.slice);
+    let last = slices.len() - 1;
+    let judged_at = |slice: usize| {
+        let heard = Heard::at(analysis, slices, slice, config.settled_lag);
+        heard.last().min(last)
+    };
+    PhrasesOutput {
+        offered: offered_events(offered, heard_there, is_top, |a, b| a == b),
+        top: top.iter().map(ending).collect(),
+        only_held_at_moment: missing_from(&now, &top),
+        only_in_top: missing_from(&top, &now),
+        held: now
+            .iter()
+            .map(|&slice| HeldEndingOutput { place: place(slice), moments: vec![(judged_at(slice), last)] })
+            .collect(),
     }
 }
 

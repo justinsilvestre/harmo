@@ -20,6 +20,33 @@ fn a_seventh_that_sounds_by_the_look_ahead_is_heard_from_the_chords_start() {
 }
 
 #[test]
+fn a_root_heard_only_in_a_neighbor_chord_over_a_pedal_does_not_bring_the_seventh_chord_in() {
+    let slices = slices(&[
+        (0.0, &[("C", 48, 1, true), ("E", 52, 2, true), ("G", 55, 3, true)]),
+        (1.0, &[("C", 48, 1, false), ("F", 53, 2, true), ("A", 57, 3, true)]),
+    ]);
+    let heard = hear_through(&slices, chord("A", Quality::MinorSeventh), 0, 0);
+    assert_eq!(heard, Err(Ruled::Unstated(Missing::Root)));
+}
+
+#[test]
+fn a_root_and_seventh_sounding_only_while_another_chord_is_stated_leave_the_seventh_chord_out() {
+    let slices =
+        slices(&[(0.0, &[("C", 48, 1, true), ("E", 52, 2, true), ("G", 55, 3, true), ("D", 74, 4, true)])]);
+    let heard = hear_through(&slices, chord("D", Quality::MinorSeventh), 0, 0);
+    assert_eq!(heard, Err(Ruled::Unstated(Missing::Root)));
+}
+
+#[test]
+fn a_seventh_chord_delayed_by_another_chord_comes_in_where_its_own_notes_sound_by_the_look_ahead() {
+    let slices = slices(&[
+        (0.0, &[("C", 48, 1, true), ("E", 52, 2, true), ("G", 55, 3, true), ("D", 74, 4, true)]),
+        (1.0, &[("C", 48, 1, false), ("F", 53, 2, true), ("A", 57, 3, true), ("D", 74, 4, false)]),
+    ]);
+    assert!(hear_through(&slices, chord("D", Quality::MinorSeventh), 0, 0).is_ok());
+}
+
+#[test]
 fn a_triad_whose_root_has_not_sounded_is_held() {
     let slices = slices(&[(0.0, &[("E", 52, 1, true), ("G", 55, 2, true)])]);
     assert!(hear_through(&slices, chord("C", Quality::Major), 0, 0).is_ok());
@@ -83,4 +110,13 @@ fn a_chromatic_passing_tone_on_a_members_letter_at_the_chords_first_slice_leaves
         (2.0, &[("G", 55, 1, true), ("C#", 73, 3, true), ("Bb", 82, 4, true)]),
     ]);
     assert!(hear_through(&slices, chord("D", Quality::Major), 1, 1).is_ok());
+}
+
+#[test]
+fn a_chromatic_appoggiatura_on_a_members_letter_sounding_with_the_member_leaves_the_chord_entering() {
+    let slices = slices(&[
+        (0.0, &[("C", 48, 1, true), ("E", 64, 2, true), ("G", 67, 3, true), ("Eb", 75, 4, true)]),
+        (1.0, &[("C", 48, 1, false), ("E", 64, 2, false), ("G", 67, 3, false), ("E", 76, 4, true)]),
+    ]);
+    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 1).is_ok());
 }

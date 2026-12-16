@@ -23,8 +23,17 @@ use std::hash::{Hash, Hasher};
 pub struct Merged {
     /// The hypothesis left, whose last slice is the one before the new segment.
     pub hypothesis: KeyHypothesisId,
-    /// How much less well it led into the new segment than the hypothesis it opened after.
+    /// How much less well it led into the new segment than the hypothesis it opened after: nothing in the search
+    /// that holds a listener state, which computes no score.
     pub deficit: f32,
+}
+
+impl Merged {
+    /// Returns a hypothesis merged in the search that holds a listener state, where no score tells it from the one
+    /// it was merged into.
+    pub fn unscored(hypothesis: KeyHypothesisId) -> Merged {
+        Merged { hypothesis, deficit: 0.0 }
+    }
 }
 
 /// The hearings merged at each new segment kept by the search.

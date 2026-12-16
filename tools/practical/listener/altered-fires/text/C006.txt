@@ -1,0 +1,44 @@
+C006: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 86, time 343.5 (quarter notes from the start)
+judging point: time 351.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: V7 | bb: V7
+chord to judge: V2 in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 343.5
+--- expert (main)
+m85       336.00   bb: V7 [FMm7]
+--- expert (B)
+m85       336.00   bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m84 335.5: F3 Bb4 [Bb2 Db4 F4]
+  m85 336: Bb2 Eb3 A3 Eb4 Gb4 A4 C5
+  m85 336.5: F3 [Bb2 A3 Eb4 Gb4 A4 C5]
+  m85 337: Eb3 [Bb2 A3 Eb4 Gb4 A4 C5]
+  m85 337.5: F3 Db5 [Bb2 A3 Eb4 Gb4 A4]
+  m85 338: Eb3 Eb5 [Bb2 A3 Eb4 Gb4 A4]
+  m85 338.5: F3 [Bb2 A3 Eb4 Gb4 A4 Eb5]
+  m85 339: Eb3 [Bb2 A3 Eb4 Gb4 A4]
+  m85 339.5: F3 [Bb2 A3 Eb4 Gb4 A4]
+  m86 340: Bb2 Eb3 A3 Eb4 Gb4 A4 C5
+  m86 340.5: F3 [Bb2 A3 Eb4 Gb4 A4 C5]
+  m86 341: Eb3 [Bb2 A3 Eb4 Gb4 A4 C5]
+  m86 341.5: F3 Db5 [Bb2 A3 Eb4 Gb4 A4]
+  m86 342: Eb3 Eb4 Gb4 A4 Eb5 [Bb2 A3]
+  m86 342.5: F3 [Bb2 A3 Eb4 Gb4 A4 Eb5]
+  m86 343: Eb3 [Bb2 A3 Eb4 Gb4 A4 Eb5]
+  m86 343.5: F3 C5 [Bb2 A3 Eb4 Gb4 A4]   <== the moment
+  m87 344: Bb2 Db3 Bb3 F4 Bb4 Db5
+  m87 344.5: F3 [Bb2 Bb3 F4 Bb4 Db5]
+  m87 345: Db3 [Bb2 Bb3 F4 Bb4 Db5]
+  m87 345.5: F3 Eb5 [Bb2 Bb3 F4 Bb4]
+  m87 346: Db3 F5 [Bb2 Bb3 F4 Bb4]
+  m87 346.5: F3 [Bb2 Bb3 F4 Bb4 F5]
+  m87 347: Db3 [Bb2 Bb3]
+  m87 347.5: F3 F5 [Bb2 Bb3]
+  m88 348: Bb2 Eb3 Bb3 Gb4 Gb5
+  m88 348.5: Gb3 [Bb2 Bb3 Gb4 Gb5]
+  m88 349: Eb3 [Bb2 Bb3 Gb4 Gb5]
+  m88 349.5: Gb3 Cb5 [Bb2 Bb3 Gb4]
+  m88 350: Eb3 Bb4 [Bb2 Bb3 Gb4]
+  m88 350.5: Gb3 [Bb2 Bb3 Gb4 Bb4]
+  m88 351: Eb3 [Bb2 Bb3 Gb4 Bb4]
+  m88 351.5: Gb3 Gb4 Gb5 [Bb2 Bb3]   (last onset heard by the judging point)

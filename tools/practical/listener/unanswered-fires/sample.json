@@ -1,0 +1,290 @@
+[
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "329.1.75",
+  "time": 908.5,
+  "first_frame": 7268,
+  "frames": 1,
+  "first": "Bb: I64",
+  "judged": "F: vi6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C001"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "41.1",
+  "time": 208.0,
+  "first_frame": 1664,
+  "frames": 8,
+  "first": "Bb: iii6",
+  "judged": "Db: V7/vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C002"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "41.1",
+  "time": 208.0,
+  "first_frame": 1664,
+  "frames": 8,
+  "first": "Bb: iii6",
+  "judged": "bb: V7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C003"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "202.1",
+  "time": 717.25,
+  "first_frame": 5738,
+  "frames": 1,
+  "first": "Eb: V7/V",
+  "judged": "Bb: iii65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C004"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "222.2",
+  "time": 449.0,
+  "first_frame": 3592,
+  "frames": 1,
+  "first": "A: I6",
+  "judged": "E: vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C005"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "329.1.75",
+  "time": 908.5,
+  "first_frame": 7268,
+  "frames": 1,
+  "first": "Bb: I64",
+  "judged": "Bb: iii6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C006"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "232.3",
+  "time": 926.0,
+  "first_frame": 7408,
+  "frames": 8,
+  "first": "F: I6",
+  "judged": "a: VI65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C007"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "74.1",
+  "time": 146.5,
+  "first_frame": 1172,
+  "frames": 1,
+  "first": "A: I64",
+  "judged": "A: I64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C008"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "41.1",
+  "time": 208.0,
+  "first_frame": 1664,
+  "frames": 8,
+  "first": "Bb: iii6",
+  "judged": "Db: V/vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C009"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "147.2",
+  "time": 585.75,
+  "first_frame": 4686,
+  "frames": 1,
+  "first": "Eb: V6",
+  "judged": "g: v7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C010"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "246.3.5",
+  "time": 522.25,
+  "first_frame": 4178,
+  "frames": 1,
+  "first": "A: I43",
+  "judged": "A: iii65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C011"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "240.3",
+  "time": 958.0,
+  "first_frame": 7664,
+  "frames": 8,
+  "first": "F: I6",
+  "judged": "a: VI65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C012"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "149.2",
+  "time": 593.75,
+  "first_frame": 4750,
+  "frames": 1,
+  "first": "Eb: iii2",
+  "judged": "Bb: iii65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "231.4",
+  "time": 923.0,
+  "first_frame": 7384,
+  "frames": 8,
+  "first": "F: I43",
+  "judged": "e: It6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C014"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "place": "84.2",
+  "time": 167.375,
+  "first_frame": 1339,
+  "frames": 1,
+  "first": "C: iii6",
+  "judged": "C: iii65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C015"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "149.2",
+  "time": 593.75,
+  "first_frame": 4750,
+  "frames": 1,
+  "first": "Eb: iii2",
+  "judged": "Bb: iii6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "unanswered"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C016"
+ }
+]

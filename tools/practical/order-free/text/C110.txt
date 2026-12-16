@@ -1,0 +1,37 @@
+C110: openscore-liedercorpus-kinkel-johanna-6-lieder-op-15-2-du-nahst, measure 20, time 80.875 (quarter notes from the start)
+judging point: time 88.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V7
+chord to judge: V7 in g (G minor), as a Roman numeral
+
+=== openscore-liedercorpus-kinkel-johanna-6-lieder-op-15-2-du-nahst around 80.875
+--- expert (main)
+m19        73.00   G: i [Gm]
+m20        77.00   G: V7 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 73: G2 D3 Bb3 G4
+  m19 75: Bb3 G4
+  m19 76: G3 [Bb3 G4]
+  m20 77: D3 C4 A4 [G3]
+  m20 78: F#3 [D3 C4 A4]
+  m20 78.75: Eb3 [D3 C4 A4]
+  m20 79: D3 C4 A4
+  m20 79.5: C4 A4 [D3]
+  m20 80: C4 D4 A4
+  m20 80.5: D4 A4 [C4]   <== the moment, at time 80.875, while these notes sound
+  m21 81: G3 D4 A4 [C4]
+  m21 81.5: A4 [G3 C4 D4]
+  m21 82: Bb3 G4 [G3 D4]
+  m21 82.75: A3 F#4 [G3 D4]
+  m21 83: Bb3 D4 G4 [G3]
+  m21 83.5: D4 [G3 Bb3 G4]
+  m21 84: C3 C4 Eb4 A4
+  m21 84.5: Eb4 [C3 C4 A4]
+  m22 85: D3 D4
+  m22 85.5: G3 Bb3 [D3 D4]
+  m22 86: G3 Bb3 G4 [D3]
+  m22 86.5: G3 Bb3 [D3 G4]
+  m22 87: D3 [G4]
+  m22 87.5: A3 C4 F#4 [D3]
+  m22 88: C4 F#4 Bb4 [D3]
+  m22 88.5: C4 [D3 F#4 Bb4]
+  m22 88.75: A4 [D3 C4 F#4]   (last onset heard by the judging point)

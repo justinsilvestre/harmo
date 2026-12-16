@@ -1,0 +1,66 @@
+C087: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-03-fruhlingssehnsucht, measure 24, time 46.5 (quarter notes from the start)
+judging point: time 54.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V
+chord to judge: I64 in Bb (B-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-03-fruhlingssehnsucht around 46.5
+--- expert (main)
+m20        39.00   Bb: viio6/V [Ed]
+m21        40.00   Bb: I6 [BbM]
+m21        41.00   Bb: V [FM]
+m22        42.00   Bb: I [BbM]
+m23        44.00   Bb: V [FM]
+m23        45.00   Bb: I64 [BbM]
+m24        46.00   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m20 38.6667: F4 [Bb3 D4 Bb4 D5]
+  m20 39: G3 Bb3
+  m20 39.3333: Bb4 [G3 Bb3]
+  m20 39.6667: E4 [G3 Bb3 Bb4]
+  m21 40: D3 Bb3
+  m21 40.3333: Bb4 [D3 Bb3]
+  m21 40.6667: F4 [D3 Bb3 Bb4]
+  m21 41: F3 C4
+  m21 41.3333: A4 C5 [F3 C4]
+  m21 41.6667: F4 [F3 C4 A4 C5]
+  m22 42: Bb3 D4
+  m22 42.3333: Bb4 D5 [Bb3 D4]
+  m22 42.6667: F4 [Bb3 D4 Bb4 D5]
+  m22 43: Bb3 D4
+  m22 43.3333: Bb4 D5 [Bb3 D4]
+  m22 43.6667: F4 [Bb3 D4 Bb4 D5]
+  m23 44: F2 F3 G3 C5
+  m23 44.3333: F4 C5 [F2 F3 G3 C5]
+  m23 44.6667: C4 [F2 F3 G3 F4 C5]
+  m23 45: F2 D3 F3 Bb4
+  m23 45.3333: F4 Bb4 [F2 D3 F3 Bb4]
+  m23 45.5: Bb4 [F2 D3 F3 F4 Bb4]
+  m23 45.6667: Bb3 [F2 D3 F3 F4 Bb4]
+  m24 46: F2 C3 F3 F4
+  m24 46.3333: F4 A4 [F2 C3 F3 F4]   <== the moment, at time 46.5, while these notes sound
+  m24 46.6667: A3 [F2 C3 F3 F4 A4]
+  m24 47: F2 D3 F3 Bb4
+  m24 47.3333: F4 Bb4 [F2 D3 F3 Bb4]
+  m24 47.6667: Bb3 [F2 D3 F3 F4 Bb4]
+  m25 48: F2 C3 G3 Eb5
+  m25 48.3333: G4 Eb5 [F2 C3 G3 Eb5]
+  m25 48.6667: Eb4 [F2 C3 G3 G4 Eb5]
+  m25 49: F2 F3 Eb5
+  m25 49.3333: A4 Eb5 [F2 F3 Eb5]
+  m25 49.5: Eb5 [F2 F3 A4 Eb5]
+  m25 49.6667: Eb4 [F2 F3 A4 Eb5]
+  m26 50: F2 Bb2 F3 Eb5
+  m26 50.3333: Bb4 Eb5 [F2 Bb2 F3 Eb5]
+  m26 50.6667: Eb4 [F2 Bb2 F3 Bb4 Eb5]
+  m26 51: F2 F3 D5
+  m26 51.3333: Bb4 D5 [F2 F3 D5]
+  m26 51.6667: D4 [F2 F3 Bb4 D5]
+  m27 52: F2 F3 G3 C5
+  m27 52.3333: F4 C5 [F2 F3 G3 C5]
+  m27 52.6667: C4 [F2 F3 G3 F4 C5]
+  m27 53: F2 D3 F3 Bb4
+  m27 53.3333: F4 Bb4 [F2 D3 F3 Bb4]
+  m27 53.5: Bb4 [F2 D3 F3 F4 Bb4]
+  m27 53.6667: Bb3 [F2 D3 F3 F4 Bb4]
+  m28 54: F2 C3 F3 F4
+  m28 54.3333: F4 A4 [F2 C3 F3 F4]   (last onset heard by the judging point)

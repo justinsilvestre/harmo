@@ -9,7 +9,8 @@ use crate::memory::key::play::KeyPlay;
 use crate::offers::added::rootless::rootless_spelling;
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::OFFER_RULES;
-use crate::offers::offer::common_chord::common_chord_reading;
+use crate::offers::offer::common_chord::common_chord_readings;
+use crate::offers::offer::pool::OfferPool;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::mode::holds_mode;
@@ -21,21 +22,20 @@ use crate::theory::label::Label;
 /// with the step that names it.
 pub fn open_answers(
     heard: &Heard,
-    config: &OfferConfig,
+    (config, pool): (&OfferConfig, &OfferPool),
     (holder, label): (KeyHypothesisId, Label),
 ) -> Vec<(Label, &'static str)> {
-    let pivot = is_on(config, "offer.common_chord_before_sign")
-        .then(|| common_chord_reading(heard, &(holder, label)))
-        .flatten();
-    [
+    let pivots = match is_on(config, "offer.common_chord_before_sign") {
+        true => common_chord_readings(heard, pool.futures(), &(holder, label)),
+        false => Vec::new(),
+    };
+    let answers = [
         (local_tonic(heard, holder, &label), "open.local_tonic"),
         (dominant_spelling(heard, &label), "open.dominant"),
         (parallel_mode(heard, holder, &label), "open.parallel_mode"),
-        (pivot, "offer.common_chord_before_sign"),
-    ]
-    .into_iter()
-    .filter_map(|(answer, source)| Some((answer?, source)))
-    .collect()
+    ];
+    let pivots = pivots.into_iter().map(|pivot| (Some(pivot), "offer.common_chord_before_sign"));
+    answers.into_iter().chain(pivots).filter_map(|(answer, source)| Some((answer?, source))).collect()
 }
 
 /// A local tonic X heard within K, answered both ways (decision 5): an applied chord named in K is named again in

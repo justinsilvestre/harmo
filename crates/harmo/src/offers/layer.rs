@@ -59,7 +59,9 @@ pub struct LayerOffers {
 /// pp. 54, 65).
 /// Numerals are ranked by the sum of their key's and chord's shortfalls.
 /// A numeral takes the tonicization of the best hypothesis holding its key and chord, if any.
+#[track_caller]
 pub fn layer_offers(held: &[(f32, Label)], best: f32, limits: &LayerLimits) -> LayerOffers {
+    crate::engine::unscored::touched("layer offers by shortfall");
     let keys = by_shortfall(held.iter().map(|(v, l)| (*v, l.key)), best, limits.key_margin, limits.count);
     let chords = by_shortfall(
         held.iter().map(|(v, l)| (*v, ChordName::of(l))),
@@ -88,12 +90,14 @@ pub fn layer_offers(held: &[(f32, Label)], best: f32, limits: &LayerLimits) -> L
 /// with that shortfall, smallest first and at most `count` of them.
 /// A value held at negative infinity has no shortfall and is never offered.
 /// Equal shortfalls keep the order of first appearance.
+#[track_caller]
 pub fn by_shortfall<T: PartialEq>(
     held: impl Iterator<Item = (f32, T)>,
     best: f32,
     margin: f32,
     count: usize,
 ) -> Vec<(T, f32)> {
+    crate::engine::unscored::touched("offers by shortfall");
     let mut distinct: Vec<(T, f32)> = Vec::new();
     for (value, item) in held {
         match distinct.iter_mut().find(|(seen, _)| *seen == item) {

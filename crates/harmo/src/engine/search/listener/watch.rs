@@ -39,11 +39,6 @@ pub struct SliceSeen {
     pub exact: BTreeMap<String, usize>,
     /// Fates of hypotheses reading the moment with the wanted key and chord in another inversion, by name.
     pub loose: BTreeMap<String, usize>,
-    /// The least deficit at which a hypothesis reading the moment exactly as wanted merged into another state.
-    pub merged_deficit: Option<f32>,
-    /// The least deficit at which a held history reading the moment exactly as wanted was merged away where a new
-    /// reading opened after another history.
-    pub opening_merged_deficit: Option<f32>,
     /// The best place among those held of a hypothesis reading the moment exactly as wanted.
     pub held_rank: Option<usize>,
     /// How many were held at the slice.
@@ -179,7 +174,6 @@ pub fn merged(
     pending: &Pending,
     moment: &Moment,
     stated: &[(PendingKeyHypothesis, usize, bool)],
-    held_scores: &[f32],
     held_reads: &[PendingKeyHypothesis],
 ) {
     if !is_on() {
@@ -195,8 +189,8 @@ pub fn merged(
                     .find(|(t, _)| *t == target)
                     .is_some_and(|(_, m)| m[rank] == Some(Match::Exact))
             };
-            w.slice(target, moment.index).held = held_scores.len();
-            for ((h, rank, is_held), m) in stated.iter().zip(matches) {
+            w.slice(target, moment.index).held = held_reads.len();
+            for ((_, rank, is_held), m) in stated.iter().zip(matches) {
                 let Some(m) = m else { continue };
                 if *is_held {
                     w.count(target, moment.index, m, "held");
@@ -208,11 +202,6 @@ pub fn merged(
                     w.count(target, moment.index, m, "merged into a holder of the reading");
                 } else {
                     w.count(target, moment.index, m, "merged into another state");
-                    if m == Match::Exact {
-                        let deficit = held_scores[*rank] - pending.score(h);
-                        let s = w.slice(target, moment.index);
-                        s.merged_deficit = Some(s.merged_deficit.map_or(deficit, |d| d.min(deficit)));
-                    }
                 }
             }
         }
@@ -231,8 +220,8 @@ fn stored_label(moment: &Moment, last: KeyHypothesisId, at: usize) -> Option<Lab
 }
 
 /// Counts the held histories merged away where a new reading opens after another that leaves the same state: for
-/// each parent, the held histories merged into it, with how far below it each led in.
-pub fn opening_merges(moment: &Moment, merges: &[(KeyHypothesisId, Vec<(KeyHypothesisId, f32)>)]) {
+/// each parent, the held histories merged into it.
+pub fn opening_merges(moment: &Moment, merges: &[(KeyHypothesisId, Vec<KeyHypothesisId>)]) {
     if !is_on() || merges.iter().all(|(_, m)| m.is_empty()) {
         return;
     }
@@ -245,25 +234,16 @@ pub fn opening_merges(moment: &Moment, merges: &[(KeyHypothesisId, Vec<(KeyHypot
             }
             let exact =
                 |h: KeyHypothesisId| stored_label(moment, h, at).is_some_and(|l| (w.targets[t].exact)(&l));
-            let mut found: Vec<(&str, f32)> = Vec::new();
+            let mut found: Vec<&str> = Vec::new();
             for (parent, merged) in merges.iter().filter(|(_, m)| !m.is_empty()) {
-                let parent_exact = exact(*parent);
-                for &(_, deficit) in merged.iter().filter(|(h, _)| exact(*h)) {
-                    let fate = if parent_exact {
-                        "opening-merged into a holder"
-                    } else {
-                        "opening-merged into another"
-                    };
-                    found.push((fate, deficit));
-                }
+                let fate = match exact(*parent) {
+                    true => "opening-merged into a holder",
+                    false => "opening-merged into another",
+                };
+                found.extend(merged.iter().filter(|&&h| exact(h)).map(|_| fate));
             }
-            for (fate, deficit) in found {
+            for fate in found {
                 w.count(t, index, Match::Exact, fate);
-                if fate == "opening-merged into another" {
-                    let s = w.slice(t, index);
-                    s.opening_merged_deficit =
-                        Some(s.opening_merged_deficit.map_or(deficit, |d| d.min(deficit)));
-                }
             }
         }
     });

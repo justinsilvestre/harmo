@@ -1,0 +1,41 @@
+C091: quartets-beethoven-ludwig-van-op132-5, measure 33, time 96.5 (quarter notes from the start)
+judging point: time 104.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V
+chord to judge: i64 in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-5 around 96.5
+--- expert (main)
+m30        89.50   a: viio43 [G#dd7]
+m31        90.00   a: i6 [Am]
+m32        93.00   a: V6 [EM]
+m32        95.00   a: i [Am]
+m33        96.00   a: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m30 89: F#4 F#5 [D#3 B5]
+  m30 89.5: D3 G#4 F5 [B5]
+  m31 90: C3 A4 E5
+  m31 90.5: F5 [C3 A4]
+  m31 91: A4 E5 A5 [C3]
+  m31 92: C5 C6 [C3 E5]
+  m31 92.5: A2 [C5 E5 C6]
+  m32 93: G#2 E5 E6
+  m32 93.5: F4 [G#2 E5 E6]
+  m32 94: B3 E4 [G#2 E5 E6]
+  m32 95: C4 E5 E6 [G#2 E4]
+  m32 95.5: A2 [C4 E4 E5 E6]
+  m33 96: E2 E5 E6
+  m33 96.5: A4 [E2 E5 E6]   <== the moment
+  m33 97: B3 G#4 [E2 E5 E6]
+  m33 97.5: B4 B5 [E2 B3 G#4]
+  m33 98: D5 D6 [E2 B3 G#4]
+  m33 98.5: E3 C5 C6 [B3 G#4]
+  m34 99: A2 C4 A4 A5
+  m34 99.5: D#3 D#4 [A2 A5]
+  m34 100: E3 E4
+  m34 100.5: D#3 D#4
+  m34 101: E3 E4
+  m34 101.5: E3 E4
+  m35 102: A2 E3 E4 F6
+  m35 103.5: C6 [A2 E3 E4]
+  m35 104: E6 [A2 E3 E4]
+  m35 104.5: E3 D6 [E3 E4]   (last onset heard by the judging point)

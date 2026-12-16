@@ -1,0 +1,94 @@
+C025: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 359, time 953.5 (quarter notes from the start)
+judging point: time 961.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V7 | Bb: V
+chord to judge: V2/iv in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 953.5
+--- expert (main)
+m355      946.50   Bb: V7 [FMm7]
+--- expert (B)
+m355      946.50   Bb: V2 [FMm7]
+m357      949.50   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m354 945.5: C6
+  m354 945.625: D6
+  m354 945.75: C6
+  m354 945.875: D6
+  m354 946: Eb5 C6
+  m354 946.125: D5 D6
+  m354 946.25: Eb5 C6
+  m354 946.375: F5 D6
+  m355 946.5: Eb5 C6
+  m355 946.625: D6 [Eb5]
+  m355 946.75: D5 C6
+  m355 946.875: D6 [D5]
+  m355 947: C5 C6
+  m355 947.125: D6 [C5]
+  m355 947.25: Bb4 C6
+  m355 947.375: D6 [Bb4]
+  m355 947.5: A4 C6
+  m355 947.625: D6 [A4]
+  m355 947.75: G4 C6
+  m355 947.875: D6 [G4]
+  m356 948: F4 C6
+  m356 948.125: D6 [F4]
+  m356 948.25: Eb4 C6
+  m356 948.375: D6 [Eb4]
+  m356 948.5: D4 C6
+  m356 948.625: D6 [D4]
+  m356 948.75: C4 C6
+  m356 948.875: D6 [C4]
+  m356 949: Bb3 C6
+  m356 949.125: D6 [Bb3]
+  m356 949.25: A3 C6
+  m356 949.375: D6 [A3]
+  m357 949.5: G3 C6
+  m357 949.625: D6 [G3]
+  m357 949.75: F3 C6
+  m357 949.875: D6 [F3]
+  m357 950: Eb3 C6
+  m357 950.125: D6 [Eb3]
+  m357 950.25: D3 C6
+  m357 950.375: D6 [D3]
+  m357 950.5: C3 C6
+  m357 950.625: D6 [C3]
+  m357 950.75: Bb2 C6
+  m357 950.875: D6 [Bb2]
+  m358 951: A2 C6
+  m358 951.125: D6 [A2]
+  m358 951.25: G2 C6
+  m358 951.375: D6 [G2]
+  m358 951.5: F2 C6
+  m358 951.625: D6 [F2]
+  m358 951.75: E2 C6
+  m358 951.875: D6 [E2]
+  m358 952: F2 C6
+  m358 952.125: D6 [F2]
+  m358 952.25: G2 C6
+  m358 952.375: D6 [G2]
+  m359 952.5: A2 C6
+  m359 952.625: D6 [A2]
+  m359 952.75: Bb2 C6
+  m359 952.875: D6 [Bb2]
+  m359 953: B2 C6
+  m359 953.125: D6 [B2]
+  m359 953.25: C3 C6
+  m359 953.375: D6 [C3]
+  m359 953.5: C#3 C6   <== the moment
+  m359 953.625: D6 [C#3]
+  m359 953.75: D3 C6
+  m359 953.875: D6 [D3]
+  m360 954: F2 A2 C3 Eb3 C6
+  m361 955.5: Bb2 D3 F3 Bb3 Bb5
+  m361 956.5: Bb4
+  m361 956.75: A4
+  m361 957: Bb4
+  m361 957.25: C5
+  m361 957.5: Bb4
+  m361 958.5: Bb3 F4 Bb4 D5
+  m362 959.5: F3 F4 A4 C5
+  m362 960.5: F5
+  m362 960.75: E5
+  m362 961: F5
+  m362 961.25: G5
+  m362 961.5: F5   (last onset heard by the judging point)

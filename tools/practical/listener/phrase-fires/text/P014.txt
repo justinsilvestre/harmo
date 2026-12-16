@@ -1,0 +1,101 @@
+P014: openscore-liedercorpus-schubert-franz-die-schone-mullerin-d-795-18-trockne-blumen, time 61.0 (quarter notes from the start)
+moment to judge: time 61.0; the music is heard to time 69.0
+
+=== openscore-liedercorpus-schubert-franz-die-schone-mullerin-d-795-18-trockne-blumen around 61
+--- expert (main)
+m25        49.00   e: i [Em]
+m26        50.00   G: V [DM]
+m26        51.00   G: I [GM]
+m27        52.00   e: V [BM]
+m27        53.00   e: i [Em]
+m28        54.00   e: It6 [A#It+6]
+m28        55.00   e: V [BM]
+m29        56.00   e: It6 [A#It+6]
+m29        57.00   e: V [BM]
+m30        58.00   E: V [BM]
+m30        58.75   E: V2 [BMm7]
+m30        59.00   E: I6 [EM]
+m31        60.00   E: V [BM]
+m31        60.75   E: V2 [BMm7]
+m31        61.00   E: I6 [EM]
+m32        62.00   E: V [BM]
+m32        62.75   E: V2 [BMm7]
+m32        63.00   E: I6 [EM]
+m33        64.00   E: V/vi [G#M]
+m33        64.50   E: V2/vi [G#Mm7]
+m33        65.00   E: vi6 [C#m]
+m34        66.00   E: V/vi [G#M]
+m34        66.50   E: V2/vi [G#Mm7]
+m34        67.00   E: vi6 [C#m]
+m35        68.00   E: viio7/V [A#dd7]
+m35        69.00   E: I64 [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m25 49: E3 B3 E4 G4 B4
+  m25 49.25: G4 [E3 B3 E4 G4]
+  m25 49.5: G4
+  m25 49.75: E3 B3 E4 G4 B4
+  m26 50: D3 D4 F#4 A4 D5
+  m26 50.5: E5
+  m26 50.75: D3 D4 F#4 A4 C5
+  m26 51: G3 D4 G4 B4
+  m26 51.75: B4
+  m27 52: B2 B3 D#4 F#4 B4
+  m27 52.25: F#4 [B2 B3 D#4 F#4]
+  m27 52.5: F#4
+  m27 52.75: B2 B3 D#4 F#4 B4
+  m27 53: E3 B3 E4 G4 B4
+  m27 53.25: G4 [E3 B3 E4 G4]
+  m27 53.5: G4
+  m27 53.75: E3 B3 E4 G4 B4
+  m28 54: C3 A3 E4 A4 F#5
+  m28 54.75: E5 [C3 A3 E4 A4]
+  m28 55: B2 B3 D#4 B4 D#5
+  m29 56: C3 E4 A#4 F#5
+  m29 56.75: E5 [C3 E4 A#4]
+  m29 57: B2 F#4 B4 D#5
+  m29 57.75: B3 [F#4 B4 D#5]
+  m30 58: B3 D#4 F#4 B4
+  m30 58.375: C#4 [D#4 F#4 B4]
+  m30 58.5: B3
+  m30 58.75: A3 D#4 F#4 B4
+  m30 59: G#3 E4 G#4 B4
+  m30 59.375: F#3 [E4 G#4 B4]
+  m30 59.5: E3
+  m30 59.75: G#3 E4 G#4 B4
+  m31 60: B3 D#4 F#4 B4
+  m31 60.375: C#4 [D#4 F#4 B4]
+  m31 60.5: B3 [B4]
+  m31 60.75: A3 D#4 F#4 B4 C#5
+  m31 61: G#3 E4 G#4 B4
+  m31 61.375: F#3 A4 [E4 G#4 B4]
+  m31 61.5: E3 G#4
+  m31 61.75: G#3 E4 G#4 B4
+  m32 62: B3 D#4 F#4 B4
+  m32 62.375: C#4 [D#4 F#4 B4]
+  m32 62.5: B3 B4
+  m32 62.75: A3 D#4 F#4 B4 C#5
+  m32 63: G#3 E4 G#4 B4
+  m32 63.375: F#3 [E4 G#4 B4]
+  m32 63.5: E3 [B4]
+  m32 63.75: G#3 E4 G#4 B4
+  m33 64: G#3 D#4 G#4 B#4
+  m33 64.375: A3 [D#4 G#4 B#4]
+  m33 64.5: G#3 [B#4]
+  m33 64.75: F#3 D#4 G#4 B#4
+  m33 65: E3 E4 G#4 C#5
+  m33 65.375: D#3 [E4 G#4 C#5]
+  m33 65.5: C#3 C#5
+  m33 65.75: G#2 E4 G#4 C#5 E5
+  m34 66: G#3 D#4 G#4 B#4
+  m34 66.375: A3 [D#4 G#4 B#4]
+  m34 66.5: G#3 [B#4]
+  m34 66.75: F#3 D#4 G#4 B#4
+  m34 67: E3 E4 G#4 C#5
+  m34 67.375: D#3 [E4 G#4 C#5]
+  m34 67.5: C#3 [C#5]
+  m34 67.75: G#2 E4 G#4 C#5
+  m35 68: A#2 E3 G4 C#5
+  m35 68.375: F#3 F#4 [A#2 C#5]
+  m35 68.5: G3 E4 [A#2 C#5]
+  m35 68.75: A#2 E3 A4 C#5
+  m35 69: B2 E3 G#4 B4 E5

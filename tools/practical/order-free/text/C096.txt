@@ -1,0 +1,51 @@
+C096: openscore-liedercorpus-schubert-franz-winterreise-d-911-17-im-dorfe, measure 7, time 39 (quarter notes from the start)
+judging point: time 47 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I6
+chord to judge: I in D (D major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-17-im-dorfe around 39
+--- expert (main)
+m6         33.00   D: V [AM]
+m7         36.00   D: I [DM]
+m7         39.00   D: I6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m6 31: A2 A3 D4 E4
+  m6 31.25: G#2 [A3 D4 E4]
+  m6 31.5: A2 A3 D4 E4
+  m6 31.75: G#2 [A3 D4 E4]
+  m6 32: A2 A3 D4 E4
+  m6 32.25: G#2 [A3 D4 E4]
+  m6 32.5: A2 A3 D4 E4 A4
+  m6 32.75: G#2 [A3 D4 E4 A4]
+  m6 33: A2 A3 C#4 A4
+  m6 34.5: A4
+  m6 35.5: A4
+  m7 36: D3 A3 D4 F#4
+  m7 36.25: C#3 [A3 D4 F#4]
+  m7 36.5: D3 A3 D4 F#4 [F#4]
+  m7 36.75: C#3 [A3 D4 F#4]
+  m7 37: D3 A3 D4 F#4 [F#4]
+  m7 37.25: C#3 [A3 D4 F#4]
+  m7 37.5: D3 A3 D4 F#4
+  m7 37.75: C#3 [A3 D4 F#4]
+  m7 38: D3 A3 D4 F#4 [F#4]
+  m7 38.25: C#3 [A3 D4 F#4]
+  m7 38.5: D3 A3 D4 F#4
+  m7 38.75: C#3 [A3 D4 F#4]
+  m7 39: F#3 A3 D4 A4   <== the moment
+  m7 40.5: A4
+  m7 41.5: A4
+  m8 42: D3 A3 D4 F#4
+  m8 42.25: C#3 [A3 D4 F#4]
+  m8 42.5: D3 A3 D4 F#4 [F#4]
+  m8 42.75: C#3 [A3 D4 F#4]
+  m8 43: D3 A3 D4 F#4 [F#4]
+  m8 43.25: C#3 [A3 D4 F#4]
+  m8 43.5: D3 A3 D4 F#4
+  m8 43.75: C#3 [A3 D4 F#4]
+  m8 44: D3 A3 D4 F#4 [F#4]
+  m8 44.25: C#3 [A3 D4 F#4]
+  m8 44.5: D3 A3 D4 F#4
+  m8 44.75: C#3 [A3 D4 F#4]
+  m8 45: F#3 A3 D4 A4 D5
+  m8 46.5: D5   (last onset heard by the judging point)

@@ -1,0 +1,26 @@
+C023: quartets-beethoven-ludwig-van-op059-no2-4, measure 389, time 1552 (quarter notes from the start)
+judging point: time 1560 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: III6 in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1552
+--- expert (main)
+m387     1544.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m387 1544: E3 G3 B3 E5
+  m387 1545.5: D5
+  m387 1546: C5
+  m387 1547.5: A4
+  m388 1548: E2 G3 B3 G4
+  m388 1549.5: E3 G3 B3 F#4
+  m388 1550: E3 G3 B3 E4
+  m388 1551.5: E3 A3 C4 G4
+  m389 1552: E3 G3 B3 G5   <== the moment
+  m389 1553.5: F#5
+  m389 1554: E5
+  m389 1555.5: C5
+  m390 1556: E2 G3 B3 G4 B4
+  m390 1557.5: E3 G3 B3 F#4
+  m390 1558: E3 G3 B3 E4
+  m390 1559.5: E3 A3 C4 G5
+  m391 1560: E3 G3 B3 G6   (last onset heard by the judging point)

@@ -1,0 +1,27 @@
+C030: openscore-liedercorpus-schubert-franz-das-rosenband-d-280, measure 13, time 46.5 (quarter notes from the start)
+judging point: time 54.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V
+chord to judge: I64 in Ab (A-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-das-rosenband-d-280 around 46.5
+--- expert (main)
+m11        39.00   Ab: V43 [EbMm7]
+m11        40.00   Ab: I [AbM]
+m12        41.00   Ab: ii6 [Bbm]
+m12        42.00   Ab: It6/vi [BIt+6]
+m12        43.00   Ab: viiø7/V [Ddm7]
+m13        45.00   Ab: V [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m11 39: Bb2 Eb4 G4 Db5
+  m11 40: Ab2 Eb4 Ab4 C5
+  m12 41: Db3 F4 Bb4
+  m12 42: B4 [Db3 F4]
+  m12 43: D3 F4 Ab4 C5
+  m12 44.5: Ab4 [D3 F4 Ab4 C5]
+  m13 45: Eb3 Eb4 C5 [Ab4 C5]
+  m13 46: F#4 A4 [Eb3 Eb4 C5]   <== the moment, at time 46.5, while these notes sound
+  m13 47: G4 Bb4 [Eb3 Eb4]
+  m13 48: Ab3 Eb4 C5
+  m14 49: C4 Eb5 [Eb4]
+  m14 51: Eb4 Gb4 A4
+  m15 53: Eb4 F4 Bb4   (last onset heard by the judging point)

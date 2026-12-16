@@ -1,0 +1,48 @@
+C008: piano-sonatas-beethoven-ludwig-van-op014-no1-1, measure 44, time 174 (quarter notes from the start)
+judging point: time 182 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: I6
+chord to judge: V6 in e (E minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op014-no1-1 around 174
+--- expert (main)
+m42       167.00   B: I6 [BM]
+m43       168.00   B: V2 [F#Mm7]
+m43       170.00   B: I6 [BM]
+m44       172.00   B: V2 [F#Mm7]
+m44       174.00   B: I6 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m42 166: B3 D#5 D#6 [B2]
+  m42 166.5: F#3 [B2 D#5 D#6]
+  m42 167: D#3 B3 B4 F#5
+  m42 167.5: F#3 [B3 B4 F#5]
+  m43 168: E3 C#4 A#4 F#5
+  m43 168.5: F#3 G#5 [C#4 A#4 F#5]
+  m43 168.667: F#5 [F#3 C#4 A#4 F#5]
+  m43 168.833: E#5 [F#3 C#4 A#4 F#5]
+  m43 169: E3 F#5 [C#4 A#4 F#5]
+  m43 169.5: F#3 A#5 [C#4 A#4]
+  m43 170: D#3 B3 B4 B5
+  m43 170.5: F#3 [B3 B4 B5]
+  m43 171: D#3 B3 B4 F#5
+  m43 171.5: F#3 [B3 B4 F#5]
+  m44 172: E3 C#4 A#4 F#5
+  m44 172.5: F#3 G#5 [C#4 A#4 F#5]
+  m44 172.667: F#5 [F#3 C#4 A#4 F#5]
+  m44 172.833: E#5 [F#3 C#4 A#4 F#5]
+  m44 173: E3 F#5 [C#4 A#4 F#5]
+  m44 173.5: F#3 A#5 [C#4 A#4]
+  m44 174: D#3 B3 B4 B5   <== the moment
+  m44 174.5: F#3 [B3 B4 B5]
+  m44 175: D#3 A3 B#4 B#5
+  m44 175.5: F#3 [A3 B#4 B#5]
+  m45 176: E3 G#3 C#5 C#6
+  m45 176.5: C#4 [E3 C#5 C#6]
+  m45 177: E3 G#3 D#5 D#6
+  m45 177.5: C#4 [E3 D#5 D#6]
+  m45 178: F#3 C#4 E5 E6
+  m45 178.5: E4 [F#3 E5 E6]
+  m45 179: F#3 C#4 A#4 A#5
+  m45 179.5: E4 [F#3 A#4 A#5]
+  m46 180: B2 B3 B4 B5
+  m46 181: B3 D#4 F#4
+  m46 182: E4 G4 [B3]   (last onset heard by the judging point)

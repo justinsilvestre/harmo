@@ -12,7 +12,7 @@
 //! note tells the options apart, their holders hold different members, or all but one have been ruled out, and
 //! the reading has sharpened.
 
-use super::Sourced;
+use super::Given;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::listener::chord_kind::{ChordKind, kind_heard};
 use crate::heard::Heard;
@@ -32,22 +32,49 @@ type Unsettled = (Options, usize);
 /// The key of a reading, with the members heard and the bass named of its chord where the notes state one.
 type Options = (Key, Option<(u16, u8)>);
 
-/// Returns, for each reading offered, the place of the unsettled reading it is an option of, in the order the
-/// readings first appear; a reading that is no option of another has a place of its own.
-pub fn unsettled_places(heard: &Heard, offered: &[Sourced]) -> Vec<usize> {
-    let mut seen: Vec<Option<Unsettled>> = Vec::new();
-    let mut labels_of: HashMap<(Options, Chord), usize> = HashMap::new();
+/// Returns, for each reading offered, the place of the unsettled reading it is an option of; a reading that is no
+/// option of another has a place of its own. A reading offered from several histories is an option of an unsettled
+/// reading where, in any of them, the notes have not told it apart from the other options: two readings share a
+/// place where some history of each holds the same members heard over the same bass, so that which history is
+/// listed first decides nothing (principle 5). Where one unsettled reading names a chord more than once, the labels
+/// of that chord are told apart in a fixed order of labels, the first of each chord sharing a place, then the
+/// second, and so on, whatever order the states are held in.
+pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
+    let mut by_chord: HashMap<(Options, Chord), Vec<usize>> = HashMap::new();
+    for (index, (givers, label, _)) in offered.iter().enumerate() {
+        let mut each: Vec<Options> = givers.iter().filter_map(|&h| options_of(heard, h, label)).collect();
+        each.sort_unstable();
+        each.dedup();
+        for options in each {
+            by_chord.entry((options, label.chord())).or_default().push(index);
+        }
+    }
+    // Readings joined by an unsettled reading they are options of, as a forest of parents.
+    let mut parent: Vec<usize> = (0..offered.len()).collect();
+    fn root(parent: &mut [usize], mut index: usize) -> usize {
+        while parent[index] != index {
+            parent[index] = parent[parent[index]];
+            index = parent[index];
+        }
+        index
+    }
+    let mut first_of: HashMap<Unsettled, usize> = HashMap::new();
+    for ((options, _), mut indices) in by_chord {
+        indices.sort_by_cached_key(|&index| format!("{:?}", offered[index].1));
+        for (count, index) in indices.into_iter().enumerate() {
+            let first = *first_of.entry((options, count)).or_insert(index);
+            let (a, b) = (root(&mut parent, first), root(&mut parent, index));
+            parent[a.max(b)] = a.min(b);
+        }
+    }
+    let mut seen: Vec<usize> = Vec::new();
     let mut places = Vec::with_capacity(offered.len());
-    for (holder, label, _) in offered {
-        let reading = options_of(heard, *holder, label).map(|options| {
-            let count = labels_of.entry((options, label.chord())).or_default();
-            *count += 1;
-            (options, *count - 1)
-        });
-        let known = reading.and_then(|reading| seen.iter().position(|seen| *seen == Some(reading)));
+    for index in 0..offered.len() {
+        let group = root(&mut parent, index);
+        let known = seen.iter().position(|&seen| seen == group);
         places.push(known.unwrap_or(seen.len()));
         if known.is_none() {
-            seen.push(reading);
+            seen.push(group);
         }
     }
     places

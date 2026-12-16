@@ -37,6 +37,14 @@ pub fn print(kind: &str, start: f64, at: f64, key: Option<Key>) {
     eprintln!("FIRE {kind} {start} {at} {key}");
 }
 
+/// Prints one place where a condition on a chord fired, naming the chord by the pitch classes of its root and third
+/// in place of a key, as `ROOT:THIRD`.
+pub fn print_chord(kind: &str, at: f64, chord: crate::theory::chord::Chord) {
+    let mut members = chord.members().map(crate::pitch::pitch_class);
+    let (root, third) = (members.next().unwrap_or(0), members.next().unwrap_or(0));
+    eprintln!("FIRE {kind} {at} {at} {root}:{third}");
+}
+
 /// Prints where the trial of decision 4's revision keeps the key of the first chord held at the slice (`opening`).
 pub fn print_first(kind: &str, slice: &Slice, key: Key) {
     if is_on() {

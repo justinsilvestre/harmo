@@ -6,6 +6,7 @@ use super::offer::related_keys::RelatedKeyOffers;
 use super::offer::{OFFER_RULES, PIVOT_RULES};
 use crate::engine::search::Config;
 use crate::heard::Heard;
+use crate::readers::phrase::score::{WEIGHTS, Weights};
 
 #[derive(Clone, Debug)]
 pub struct OfferConfig {
@@ -47,6 +48,17 @@ pub struct OfferConfig {
     /// In the search that holds a listener state, whether what is offered, whether a span is marked open and whether
     /// its key is open come from the states held rather than from score (see `offered::by_states`).
     pub offer_by_states: bool,
+    /// The weights by which the phrase reader divides the readings offered into phrases, where the listener states do
+    /// not offer them (see `offered::closure`).
+    pub phrase_weights: Weights,
+    /// In the search that holds a listener state, puts the states and pasts of each offering pool in another order,
+    /// given by this seed, before anything is offered from it; in either search, the checks take the hypotheses held
+    /// in another order (`slice_offers` in harmo-bench). A test of the checks offers so, to show that no figure or
+    /// verdict depends on the order in which the pool holds its hypotheses, which in that search carries no
+    /// preference (docs/measures.md, "Keeping a change"). The default engine's pool is ranked by score, and the
+    /// order of the hypotheses that score alike decides what it offers; it is left as it is. `None` keeps the
+    /// pool's own order.
+    pub pool_order: Option<u64>,
 }
 
 /// The default delay, in quarter notes, at which the readings offered are judged once settled: two bars of 4/4.
@@ -119,6 +131,8 @@ impl Default for OfferConfig {
             offer_rules_off: 0,
             merged_offers: Some(1),
             offer_by_states: false,
+            phrase_weights: WEIGHTS,
+            pool_order: None,
         }
     }
 }

@@ -1,0 +1,2242 @@
+[
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-4",
+  "time": 638.0,
+  "frame": 5104,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "a: V64/iv",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C001"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-17",
+  "time": 91.0,
+  "frame": 728,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "d: I",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C002"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 61.25,
+  "frame": 490,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C003"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 409.375,
+  "frame": 3275,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "A: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C004"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum",
+  "time": 237.0,
+  "frame": 1896,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "E: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C005"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k025",
+  "time": 144.25,
+  "frame": 1154,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "D: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C006"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-2",
+  "time": 617.0,
+  "frame": 4936,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "A: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C007"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-4",
+  "time": 772.125,
+  "frame": 6177,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "c: i64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C008"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-clara-6-lieder-op-13-2-sie-liebten-sich-beide",
+  "time": 23.375,
+  "frame": 187,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "g: i64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C009"
+ },
+ {
+  "piece": "keyboard-other-chopin-frederic-preludes-op-28-20",
+  "time": 2.25,
+  "frame": 18,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "c: i64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C010"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "time": 1105.5,
+  "frame": 8844,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C011"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-clara-die-gute-nacht",
+  "time": 120.0,
+  "frame": 960,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "d: V",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C012"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne",
+  "time": 120.25,
+  "frame": 962,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "F#: I",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "key",
+   "-"
+  ],
+  "name": "C013"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 325.375,
+  "frame": 2603,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "C: V2",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: with or without the seventh",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C014"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 690.875,
+  "frame": 5527,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "A: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "another expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "name": "C015"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-1",
+  "time": 201.875,
+  "frame": 1615,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "a: i64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C016"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 530.125,
+  "frame": 4241,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "A: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "name": "C017"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no1-1",
+  "time": 440.125,
+  "frame": 3521,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "e: V7",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C018"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-08",
+  "time": 122.5,
+  "frame": 980,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "A: I",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C019"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "time": 626.0,
+  "frame": 5008,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "Eb: ii6",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "name": "C020"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+  "time": 594.375,
+  "frame": 4755,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "D: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "name": "C021"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost",
+  "time": 330.125,
+  "frame": 2641,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "G: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C022"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-07",
+  "time": 8.25,
+  "frame": 66,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "g: i64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C023"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "time": 207.625,
+  "frame": 1661,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "G: I",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C024"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-13-der-doppelganger",
+  "time": 93.5,
+  "frame": 748,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "e: Fr43",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "key",
+   "-"
+  ],
+  "name": "C025"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op34",
+  "time": 348.625,
+  "frame": 2789,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "c: i64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "name": "C026"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+  "time": 459.375,
+  "frame": 3675,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "G: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C027"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op010-no2-1",
+  "time": 228.875,
+  "frame": 1831,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "d: i64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C028"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 894.5,
+  "frame": 7156,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "f: i6",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C029"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-das-rosenband-d-280",
+  "time": 46.5,
+  "frame": 372,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "Ab: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C030"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-1",
+  "time": 64.125,
+  "frame": 513,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "G: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C031"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op010-no2-1",
+  "time": 92.625,
+  "frame": 741,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "c: V2",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C032"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-369",
+  "time": 45.75,
+  "frame": 366,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "Bb: V7",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C033"
+ },
+ {
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-15-unfall",
+  "time": 46.875,
+  "frame": 375,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "F: bVII6",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "key",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C034"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no4-4",
+  "time": 345.25,
+  "frame": 2762,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "D: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C035"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op022-1",
+  "time": 539.375,
+  "frame": 4315,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "Bb: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C036"
+ },
+ {
+  "piece": "openscore-liedercorpus-chaminade-cecile-amoroso",
+  "time": 114.125,
+  "frame": 913,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "cb: V",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "key",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C037"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-1",
+  "time": 918.5,
+  "frame": 7348,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "a: V7",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C038"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-5",
+  "time": 193.25,
+  "frame": 1546,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "Eb: ii7",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "name": "C039"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-076",
+  "time": 44.75,
+  "frame": 358,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "E: i",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C040"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-227",
+  "time": 71.875,
+  "frame": 575,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "D: V",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C041"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-09",
+  "time": 75.875,
+  "frame": 607,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "A: V",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C042"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k501",
+  "time": 258.5,
+  "frame": 2068,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "Bb: IV7",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "key and chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "name": "C043"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 151.0,
+  "frame": 1208,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "g: V",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C044"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-4",
+  "time": 956.0,
+  "frame": 7648,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "a: I",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C045"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-3",
+  "time": 240.375,
+  "frame": 1923,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "C: V65",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C046"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-20",
+  "time": 313.0,
+  "frame": 2504,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "G: I6",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C047"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k353",
+  "time": 482.25,
+  "frame": 3858,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "Eb: ii",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "name": "C048"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op022-1",
+  "time": 41.75,
+  "frame": 334,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "Bb: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C049"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "time": 1099.0,
+  "frame": 8792,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "C: ii43",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C050"
+ },
+ {
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-3-wenn-der-abendstern-die-rosen",
+  "time": 27.125,
+  "frame": 217,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "Ab: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C051"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 674.0,
+  "frame": 5392,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "G: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "name": "C052"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+  "time": 281.625,
+  "frame": 2253,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C053"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1145.25,
+  "frame": 9162,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "G: IV7",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "key and chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "name": "C054"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-64",
+  "time": 50.25,
+  "frame": 402,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "F: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C055"
+ },
+ {
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23f",
+  "time": 9.625,
+  "frame": 77,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "D: iii",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "key",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C056"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-155",
+  "time": 69.875,
+  "frame": 559,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "G: I",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C057"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 1025.375,
+  "frame": 8203,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "eb: V7",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C058"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-4",
+  "time": 457.125,
+  "frame": 3657,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "c: i64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C059"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 197.875,
+  "frame": 1583,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "Ab: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C060"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 577.375,
+  "frame": 4619,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "f: V7",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C061"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-63",
+  "time": 591.875,
+  "frame": 4735,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C062"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-3",
+  "time": 115.25,
+  "frame": 922,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "G: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C063"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no3-1",
+  "time": 415.375,
+  "frame": 3323,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "F#: V7",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C064"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "time": 426.5,
+  "frame": 3412,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C065"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 31.5,
+  "frame": 252,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "d: V7",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C066"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 599.125,
+  "frame": 4793,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "F: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C067"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-07",
+  "time": 241.125,
+  "frame": 1929,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "G: V7",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C068"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 825.0,
+  "frame": 6600,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "F: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C069"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-04",
+  "time": 92.5,
+  "frame": 740,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "D: V",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C070"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 919.875,
+  "frame": 7359,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "name": "C071"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k457-1",
+  "time": 711.125,
+  "frame": 5689,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "c: i64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C072"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 176.25,
+  "frame": 1410,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "Ab: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C073"
+ },
+ {
+  "piece": "textbooks-kostka-stefan-tonal-harmony-ex19-6",
+  "time": 17.25,
+  "frame": 138,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "bb: V7",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C074"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no4-1",
+  "time": 121.5,
+  "frame": 972,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "a: i64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C075"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 97.625,
+  "frame": 781,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "name": "C076"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 759.375,
+  "frame": 6075,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "another expert's label in another notation",
+   "-"
+  ],
+  "name": "C077"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-203",
+  "time": 41.125,
+  "frame": 329,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "G: V",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C078"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-2",
+  "time": 536.875,
+  "frame": 4295,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "E: IV2",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C079"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "time": 601.125,
+  "frame": 4809,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "a: V65",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "chord: with or without the seventh",
+   "-"
+  ],
+  "name": "C080"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "time": 490.625,
+  "frame": 3925,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "a: I",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C081"
+ },
+ {
+  "piece": "openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake",
+  "time": 37.625,
+  "frame": 301,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "d: i64",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "name": "C082"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-19",
+  "time": 336.25,
+  "frame": 2690,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "D: V",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C083"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-2",
+  "time": 165.625,
+  "frame": 1325,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "eb: V",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C084"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 756.125,
+  "frame": 6049,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "a: i64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C085"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-18",
+  "time": 31.625,
+  "frame": 253,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "A: V",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C086"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-03-fruhlingssehnsucht",
+  "time": 46.5,
+  "frame": 372,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "Bb: I64",
+  "group": "unexplained to notation",
+  "before": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C087"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-04-erstarrung",
+  "time": 401.75,
+  "frame": 3214,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "c: viio6",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "chord: with or without the seventh",
+   "-"
+  ],
+  "name": "C088"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "time": 606.625,
+  "frame": 4853,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "C: V7",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C089"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "time": 155.0,
+  "frame": 1240,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "name": "C090"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "time": 96.5,
+  "frame": 772,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "a: i64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C091"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 49.375,
+  "frame": 395,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "F: V7",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "name": "C092"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-die-schone-mullerin-d-795-02-wohin",
+  "time": 108.0,
+  "frame": 864,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "G: I7",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "chord: with or without the seventh",
+   "-"
+  ],
+  "name": "C093"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op095-2",
+  "time": 159.5,
+  "frame": 1276,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "D: viio6/IV",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: V against vii",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C094"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-1",
+  "time": 158.375,
+  "frame": 1267,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "G: V7",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "name": "C095"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-17-im-dorfe",
+  "time": 39.0,
+  "frame": 312,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "D: I",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "a relation on the whole label without a source",
+   "-"
+  ],
+  "name": "C096"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op027-no1-1",
+  "time": 267.25,
+  "frame": 2138,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "Eb: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C097"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 409.875,
+  "frame": 3279,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "Ab: I6",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "key",
+   "-"
+  ],
+  "name": "C098"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+  "time": 482.875,
+  "frame": 3863,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "F: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C099"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 1074.625,
+  "frame": 8597,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "F: I64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord: another chord that fits the notes as well, without a source",
+   "-"
+  ],
+  "name": "C100"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 440.375,
+  "frame": 3523,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "g: V43/VII",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "key and chord, each by another relation",
+   "-"
+  ],
+  "name": "C101"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-20",
+  "time": 65.25,
+  "frame": 522,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "G: V",
+  "group": "open question to tendency",
+  "before": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "after": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "name": "C102"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-08",
+  "time": 193.375,
+  "frame": 1547,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "C: vi6",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "an open question, on the whole label",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C103"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-080",
+  "time": 46.625,
+  "frame": 373,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "D: I64",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C104"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k501",
+  "time": 177.0,
+  "frame": 1416,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "g: i64",
+  "group": "notation to no source",
+  "before": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C105"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-1",
+  "time": 169.625,
+  "frame": 1357,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "Bb: V2",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C106"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op34",
+  "time": 350.5,
+  "frame": 2804,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "c: i64",
+  "group": "open question to unexplained",
+  "before": [
+   "defensible",
+   "chord: the lowest note sounding as the bass",
+   "-"
+  ],
+  "after": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "name": "C107"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "time": 1044.5,
+  "frame": 8356,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "A: I64",
+  "group": "open question to notation",
+  "before": [
+   "defensible",
+   "chord: another implied harmony where the notes state no chord",
+   "-"
+  ],
+  "after": [
+   "written differently",
+   "the main expert's label in another notation",
+   "-"
+  ],
+  "name": "C108"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "time": 69.625,
+  "frame": 557,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "D: V65",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C109"
+ },
+ {
+  "piece": "openscore-liedercorpus-kinkel-johanna-6-lieder-op-15-2-du-nahst",
+  "time": 80.875,
+  "frame": 647,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "g: V7",
+  "group": "tendency to open question",
+  "before": [
+   "tendency",
+   "key: the other mode of the same tonic",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C110"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 627.625,
+  "frame": 5021,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "Bb: IV2",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "chord",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "chord: with or without the seventh",
+   "-"
+  ],
+  "name": "C111"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+  "time": 475.0,
+  "frame": 3800,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "C: IV",
+  "group": "unexplained to open question",
+  "before": [
+   "unexplained",
+   "key",
+   "-"
+  ],
+  "after": [
+   "defensible",
+   "key: tonicization against modulation",
+   "-"
+  ],
+  "name": "C112"
+ }
+]

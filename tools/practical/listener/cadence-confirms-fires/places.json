@@ -1,0 +1,375 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 598.0,
+  "measure": "296",
+  "judging_point": 606.0,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "vi64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 142.25,
+  "measure": "48",
+  "judging_point": 150.25,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "ii2 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 584.5,
+  "measure": "147",
+  "judging_point": 592.5,
+  "experts": [
+   "C: IV"
+  ],
+  "chord": "V7/III in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 15.5,
+  "measure": "4",
+  "judging_point": 23.5,
+  "experts": [
+   "Eb: I",
+   "Eb: I"
+  ],
+  "chord": "V in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 25.25,
+  "measure": "13",
+  "judging_point": 33.25,
+  "experts": [
+   "A: I",
+   "A: I"
+  ],
+  "chord": "V43 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 22.0,
+  "measure": "12",
+  "judging_point": 30.0,
+  "experts": [
+   "A: V7",
+   "A: V7"
+  ],
+  "chord": "v64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 14.5,
+  "measure": "4",
+  "judging_point": 22.5,
+  "experts": [
+   "Eb: I",
+   "Eb: I"
+  ],
+  "chord": "I in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 400.0,
+  "measure": "78",
+  "judging_point": 408.0,
+  "experts": [
+   "bb: iv"
+  ],
+  "chord": "i in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "time": 125.5,
+  "measure": "50",
+  "judging_point": 133.5,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "V43/ii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 81.375,
+  "measure": "41",
+  "judging_point": 89.375,
+  "experts": [
+   "A: I6",
+   "A: I6"
+  ],
+  "chord": "V43/V in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 93.75,
+  "measure": "32",
+  "judging_point": 101.75,
+  "experts": [
+   "Ab: ii65"
+  ],
+  "chord": "IV7 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 415.75,
+  "measure": "208",
+  "judging_point": 423.75,
+  "experts": [
+   "A: I",
+   "A: V"
+  ],
+  "chord": "V7/V in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 115.5,
+  "measure": "58",
+  "judging_point": 123.5,
+  "experts": [
+   "C: V7",
+   "C: V7"
+  ],
+  "chord": "viiø43/ii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "time": 125.5,
+  "measure": "50",
+  "judging_point": 133.5,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "I in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 15.25,
+  "measure": "4",
+  "judging_point": 23.25,
+  "experts": [
+   "Eb: I",
+   "Eb: I"
+  ],
+  "chord": "iii7 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 400.0,
+  "measure": "78",
+  "judging_point": 408.0,
+  "experts": [
+   "bb: iv"
+  ],
+  "chord": "III in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 93.75,
+  "measure": "32",
+  "judging_point": 101.75,
+  "experts": [
+   "Ab: ii65"
+  ],
+  "chord": "iii65 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 479.0,
+  "measure": "120",
+  "judging_point": 487.0,
+  "experts": [
+   "Bb: V",
+   "Bb: I"
+  ],
+  "chord": "III64 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "early-choral-bach-johann-sebastian-chorales-180",
+  "time": 18.5,
+  "measure": "5",
+  "judging_point": 26.5,
+  "experts": [
+   "d: i"
+  ],
+  "chord": "iv in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 57.0,
+  "measure": "15",
+  "judging_point": 65.0,
+  "experts": [
+   "Bb: V7",
+   "Bb: V7"
+  ],
+  "chord": "vi2 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 21.5,
+  "measure": "11",
+  "judging_point": 29.5,
+  "experts": [
+   "A: I64",
+   "A: I"
+  ],
+  "chord": "IV7 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 416.5,
+  "measure": "209",
+  "judging_point": 424.5,
+  "experts": [
+   "A: I",
+   "A: I"
+  ],
+  "chord": "v65 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 415.75,
+  "measure": "208",
+  "judging_point": 423.75,
+  "experts": [
+   "A: I",
+   "A: V"
+  ],
+  "chord": "v7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 93.5,
+  "measure": "32",
+  "judging_point": 101.5,
+  "experts": [
+   "Ab: ii65"
+  ],
+  "chord": "IV2 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 38.0,
+  "measure": "20",
+  "judging_point": 46.0,
+  "experts": [
+   "A: V7",
+   "A: V7"
+  ],
+  "chord": "v64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 415.75,
+  "measure": "208",
+  "judging_point": 423.75,
+  "experts": [
+   "A: I",
+   "A: V"
+  ],
+  "chord": "V43/iv in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 478.75,
+  "measure": "120",
+  "judging_point": 486.75,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "i2 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 416.25,
+  "measure": "209",
+  "judging_point": 424.25,
+  "experts": [
+   "A: I",
+   "A: I"
+  ],
+  "chord": "V/III in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 113.0,
+  "measure": "57",
+  "judging_point": 121.0,
+  "experts": [
+   "C: I64",
+   "C: I64"
+  ],
+  "chord": "V64 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 16.0,
+  "measure": "5",
+  "judging_point": 24.0,
+  "experts": [
+   "Eb: viio6",
+   "Eb: viio6"
+  ],
+  "chord": "V43 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 416.0,
+  "measure": "209",
+  "judging_point": 424.0,
+  "experts": [
+   "A: I",
+   "A: I"
+  ],
+  "chord": "V/iii in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 864.0,
+  "measure": "217",
+  "judging_point": 872.0,
+  "experts": [
+   "e: V"
+  ],
+  "chord": "viio64/VII in e (E minor), as a Roman numeral"
+ }
+]

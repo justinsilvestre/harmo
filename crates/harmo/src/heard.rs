@@ -199,6 +199,17 @@ impl<'a> Heard<'a> {
         self.analysis.layers.key.get(self.stored(hypothesis)).parent
     }
 
+    /// The last hypothesis of the segment before a hypothesis heard's, or `NONE`: its parent where it opens a segment.
+    pub fn previous_of(&self, hypothesis: KeyHypothesisId) -> KeyHypothesisId {
+        self.analysis.layers.key.get(self.stored(hypothesis)).previous
+    }
+
+    /// The slice at which a hypothesis heard was stored.
+    pub fn slice_of(&self, hypothesis: KeyHypothesisId) -> usize {
+        let starts = &self.analysis.layers.key.slice_starts;
+        starts.partition_point(|&start| start <= self.stored(hypothesis).0).saturating_sub(1)
+    }
+
     /// The keys in play at a hypothesis heard's slice, where the search that holds a listener state worked them out.
     pub fn keys_in_play(&self, hypothesis: KeyHypothesisId) -> Option<KeysNow> {
         self.analysis.layers.key_memory.keys_now(self.stored(hypothesis))
@@ -211,7 +222,9 @@ impl<'a> Heard<'a> {
     }
 
     /// The score of the interpretation that ends in a hypothesis heard.
+    #[track_caller]
     pub fn score(&self, hypothesis: KeyHypothesisId) -> f32 {
+        crate::engine::unscored::touched("history score");
         self.analysis.layers.score(self.stored(hypothesis))
     }
 

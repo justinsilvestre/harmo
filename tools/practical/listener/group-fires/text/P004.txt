@@ -1,0 +1,35 @@
+P004: piano-sonatas-beethoven-ludwig-van-op010-no1-1, time 445.0000000000001 (quarter notes from the start)
+moment to judge: time 445.0000000000001; the music is heard to time 453.0000000000001
+
+=== piano-sonatas-beethoven-ludwig-van-op010-no1-1 around 445
+--- expert (main)
+m146      435.00   f: i [Fm]
+m146      437.00   c: iv2 [Fmm7]
+m147      438.00   c: iio [Dd]
+m147      440.00   c: iiø2 [Ddm7]
+m148      441.00   c: V65 [GMm7]
+m149      444.00   c: V7 [GMm7]
+m150      447.00   c: i [Cm]
+m151      450.00   c: VI [AbM]
+m152      453.00   c: iv [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m145 434: E3 G4 Bb4
+  m146 435: F3 F4 Ab4
+  m146 436: Ab3 [F4 Ab4]
+  m146 437: Eb3 [F4 Ab4]
+  m147 438: D3 F5 Ab5
+  m147 439: F3 [F5 Ab5]
+  m147 440: C3 F5 Ab5
+  m148 441: B2 F5 G5
+  m148 442: D3 [F5 G5]
+  m148 443: A2 [F5 G5]
+  m149 444: G2 [F5 G5]
+  m149 445: A2 [F5 G5]
+  m149 446: B2 D4 F4
+  m150 447: C3 C4 Eb4
+  m150 448: Eb3
+  m150 449: Bb2
+  m151 450: Ab2 C5 Eb5 C6
+  m151 451: C3 [C5 Eb5 C6]
+  m151 452: G2 C5 Eb5 C6
+  m152 453: F2 C5 Ab5 C6

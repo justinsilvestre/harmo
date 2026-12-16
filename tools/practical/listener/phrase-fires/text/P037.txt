@@ -1,0 +1,20 @@
+P037: quartets-beethoven-ludwig-van-op131-5, time 1634.0 (quarter notes from the start)
+moment to judge: time 1634.0; the music is heard to time 1642.0
+
+=== quartets-beethoven-ludwig-van-op131-5 around 1634
+--- expert (main)
+m406     1624.00   E: V [BM]
+m410     1640.00   E: i6 [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m405 1622: D#4 F#4 B5
+  m405 1623: B3 D#4 F#4 [B5]
+  m406 1625: F#5
+  m406 1626: B5
+  m407 1629: F#4
+  m407 1630: B4
+  m408 1633: F#3
+  m408 1634: B3
+  m409 1637: F#2
+  m409 1638: B2
+  m410 1641: G5
+  m410 1642: B5

@@ -142,6 +142,18 @@ impl Hook {
         }
     }
 
+    /// Reports whether the hook only scores: a slice, transition, departure or close hook, which adds to a
+    /// hypothesis's score and decides nothing else.
+    pub fn only_scores(&self) -> bool {
+        ["_slice", "_transition", "_departure", "_close"].iter().any(|end| self.kind().ends_with(end))
+    }
+
+    /// Reports whether the hook serves only a search that cuts by score: it names a rival chord or reading, or
+    /// readings kept beyond the limit on candidates, so that a score cut does not drop them.
+    pub fn serves_score_cut(&self) -> bool {
+        ["chord_rival", "chord_keep", "key_rival_candidate"].contains(&self.kind())
+    }
+
     /// Returns the name of the hook's kind, prefixed by its layer, such as `chord_slice`.
     pub fn kind(&self) -> &'static str {
         match self {

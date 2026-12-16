@@ -7,7 +7,7 @@ use harmo::engine::search::listener::chord_kind::{ChordKind, kind_of};
 use harmo::heard::Heard;
 use harmo::memory::key::play::Tonicized;
 use harmo::offers::evidence::notes::MomentNotes;
-use harmo::offers::offer::pool::{OfferPool, member_bass};
+use harmo::offers::offer::pool::OfferPool;
 use harmo::rules::chord::condition::change::{sounds_another_chord, states_another_chord};
 use harmo::rules::chord::contradiction::states_no_chord;
 use harmo::rules::key::in_play::{self, Sign, sign_of_new_key};
@@ -229,6 +229,7 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         Some(Sign::Direct) => "direct",
         Some(Sign::RelativeDominant) => "relative_dominant",
         Some(Sign::Subtonic) => "subtonic",
+        Some(Sign::AugmentedSixth) => "augmented_sixth",
         None if before.play.opening => "from_opening",
         None => "unread",
     }
@@ -267,32 +268,87 @@ fn carried_class(heard: &Heard, segment: &KeySegment) -> String {
     format!("{why}:{}", if states_no_chord(slices, index) { "line" } else { "chord" })
 }
 
-/// For a past, which test bears it out: `notes` (its bass heard and its chord identified), `first` (the chord and
-/// bass of the reading ranked first), `bassfix` (the reading ranked first over the bass heard, in
-/// its key, or over the member of its chord last heard lowest where the lowest note is none: decisions 20, 21), each marked where it holds; `-` for a reading held.
+/// For a reading, whether the notes bear it out (`notes`) or not (`none`), with `past` for a past and `held` for the
+/// history held for a state.
 fn past_test(
     heard: &Heard,
     pool: &OfferPool,
     notes: &MomentNotes,
     (holder, label): (KeyHypothesisId, &Label),
 ) -> String {
-    if !pool.is_merged(holder) {
-        return "-".to_string();
-    }
-    let first_read = (pool.read_hypotheses()).find(|(h, _)| !pool.is_merged(*h));
-    let first = first_read.and_then(|(_, label)| label);
-    let member = first_read.and_then(|(h, first)| member_bass::of(heard, h, first?));
-    let same_chord = first.is_some_and(|first| first.chord() == label.chord());
-    let same_bass = first.is_some_and(|first| first.bass() == label.bass());
-    let other_bass = first.is_some_and(|first| Label { inversion: first.inversion, ..*label } == first);
-    let tests = [
-        (notes.bear_out_past(heard, label), "notes"),
-        (same_chord && same_bass, "first"),
-        (
-            other_bass && !same_bass && (notes.is_bass_heard(heard, label) || member == Some(label.bass())),
-            "bassfix",
-        ),
+    let test = if notes.bear_out_past(heard, (holder, pool.chord_end(heard, holder)), label) {
+        "notes"
+    } else {
+        "none"
+    };
+    format!("{test}:{}", bear_out_parts(heard, pool, holder, label))
+}
+
+/// Writes which parts of the bear-out test (`MomentNotes::bear_out_past`) a history's reading of the moment meets:
+/// `held` or `past`; the bass heard (`bass`), the member of its chord last heard lowest (`member`) or neither (`-`);
+/// the windows in which the members that identify its chord sound (`slice`, `beat`, `rest`, `own`, or `-`), with the
+/// first and last slice of its own chord span; and whether its history heard its key in play by the report point.
+pub fn bear_out_parts(heard: &Heard, pool: &OfferPool, h: KeyHypothesisId, label: &Label) -> String {
+    use harmo::offers::offer::pool::member_bass;
+    use harmo::pitch::pitch_class;
+    let (slices, now) = (heard.slices(), heard.now());
+    let notes = MomentNotes::of(heard);
+    let bass = if notes.is_bass_heard(heard, label) {
+        "bass"
+    } else if member_bass::of(heard, h, *label) == Some(label.bass()) {
+        "member"
+    } else {
+        "-"
+    };
+    let onset = (0..=now).rev().find(|&i| slices[i].metric_level >= 2).unwrap_or(now);
+    let end = (now + 1..=heard.last()).find(|&i| slices[i].metric_level >= 2).unwrap_or(heard.last() + 1) - 1;
+    let rest = (onset..=now)
+        .all(|i| slices[i].bass().is_none())
+        .then(|| (0..onset).rev().find(|&i| slices[i].bass().is_some()))
+        .flatten();
+    let own = heard.segment_at(h, now).map(|segment| {
+        harmo::offers::evidence::notes::chord_span(heard, (h, pool.chord_end(heard, h)), &segment)
+    });
+    let classes = |(first, last): (usize, usize)| {
+        slices[first..=last]
+            .iter()
+            .flat_map(|s| s.notes.iter())
+            .fold(0u16, |set, n| set | 1 << pitch_class(n.tpc))
+    };
+    let chord = label.chord();
+    let root = pitch_class(chord.root);
+    let identified = |span: (usize, usize)| {
+        let set = classes(span);
+        chord.members().enumerate().all(|(i, m)| {
+            set & 1 << pitch_class(m) != 0 || (i == 2 && (pitch_class(m) + 12 - root) % 12 == 7)
+        })
+    };
+    let windows = [
+        ("slice", Some((now, now))),
+        ("beat", Some((onset, end))),
+        ("rest", rest.map(|r| (r, r))),
+        ("own", own),
     ];
-    let held: Vec<&str> = tests.iter().filter(|(holds, _)| *holds).map(|(_, name)| *name).collect();
-    if held.is_empty() { "none".to_string() } else { held.join("+") }
+    let met: Vec<&str> =
+        windows.iter().filter(|(_, span)| span.is_some_and(identified)).map(|(name, _)| *name).collect();
+    let after = heard.first_stored_after(now);
+    let holds = |x: KeyHypothesisId| {
+        heard.keys_in_play(x).is_none_or(|keys| keys.play.opening || keys.play.holds(label.key))
+    };
+    let mut key_heard = pool.merged_at(h).is_some_and(holds);
+    let mut at = h;
+    while !key_heard && at != KeyHypothesisId::NONE {
+        key_heard = holds(at);
+        if at.0 < after {
+            break;
+        }
+        at = heard.parent_of(at);
+    }
+    format!(
+        "{}:{bass}:{}:own={:?}:key={}",
+        if pool.is_merged(h) { "past" } else { "held" },
+        if met.is_empty() { "-".to_string() } else { met.join(",") },
+        own,
+        if key_heard { "y" } else { "n" },
+    )
 }

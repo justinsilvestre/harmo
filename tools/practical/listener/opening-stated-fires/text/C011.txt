@@ -1,0 +1,31 @@
+C011: quartets-beethoven-ludwig-van-op131-2, measure 2, time 9.5 (quarter notes from the start)
+judging point: time 17.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: IV
+chord to judge: V in b (B minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-2 around 9.5
+--- expert (main)
+m1          4.50   D: IV [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 1.5: D3 D4 D5
+  m0 3: D3 F#3 D4 D5
+  m0 4: C#5 [D3 F#3 D4]
+  m1 4.5: D3 G3 D4 C#5
+  m1 5.5: A#4 [D3 G3 D4]
+  m1 6: D3 G3 D4 B4
+  m1 7: C#5 [D3 G3 D4]
+  m2 7.5: D3 G3 D4 D5
+  m2 8.5: C#5 [D3 G3 D4]
+  m2 9: D3 G3 D4 E5
+  m2 9.5: D5 [D3 G3 D4]   <== the moment
+  m2 10: B4 [D3 G3 D4]
+  m3 10.5: D3 G3 D4 B4
+  m3 11.5: A4 [D3 G3 D4]
+  m3 12: D3 F#3 D4 D5
+  m3 13: E5 [D3 F#3 D4]
+  m4 13.5: D3 F#3 D4 F#5
+  m4 14.5: E5 [D3 F#3 D4]
+  m4 15: D3 F#3 D4 D5
+  m4 16: C#5 [D3 F#3 D4]
+  m5 16.5: D3 G3 D4 C#5
+  m5 17.5: A#4 [D3 G3 D4]   (last onset heard by the judging point)

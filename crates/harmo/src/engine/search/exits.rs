@@ -283,6 +283,22 @@ impl Exits {
     }
 }
 
+impl Exits {
+    /// Reports whether a new reading may open after the hypothesis of one exit, as `lead_in` does without scoring
+    /// it: in the search that holds a listener state, which computes no score.
+    /// A reading whose chord is itself a sign of its key is admitted after any key (`entry::is_own_sign`).
+    pub fn leads_in(&self, position: usize, opening: &Opening, rules: &RuleSet) -> bool {
+        self.admits_listening(position, &opening.reading, rules)
+            && !restates(self.keys[position].segment.as_ref(), opening)
+    }
+
+    /// Reports whether a reading may open after an exit in the search that holds a listener state: where the
+    /// admission hooks let it, or where its chord is itself a sign of its key (`entry::is_own_sign`).
+    pub fn admits_listening(&self, position: usize, reading: &Reading, rules: &RuleSet) -> bool {
+        crate::rules::key::entry::is_own_sign(reading) || self.admits(position, reading, rules)
+    }
+}
+
 /// Reports whether a new reading would restate the last segment of the hypothesis it opens after:
 /// the same chord, over the same bass, in the same key and function.
 /// The two segments would be labelled as one, so the hypothesis carries the reading on instead.
@@ -303,11 +319,13 @@ pub(crate) fn begins_again(last: Option<&KeySegment>, opening: &Opening, listene
 /// Returns the best of the predecessors at the given positions, the last of any that tie.
 /// Of equally good predecessors, one that follows its segment's bass is kept over one that
 /// follows a rival bass, so that a rival leads only where some rule prefers it.
+#[track_caller]
 pub(in crate::engine) fn best_of(
     scored: &[Predecessor],
     positions: &mut dyn Iterator<Item = usize>,
     follows_bass: &dyn Fn(&Predecessor) -> bool,
 ) -> Option<usize> {
+    crate::engine::unscored::touched("best predecessor by score");
     let order = |&a: &usize, &b: &usize| {
         let (a, b) = (&scored[a], &scored[b]);
         a.score.total().total_cmp(&b.score.total()).then(follows_bass(a).cmp(&follows_bass(b)))

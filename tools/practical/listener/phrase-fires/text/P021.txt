@@ -1,0 +1,79 @@
+P021: quartets-beethoven-ludwig-van-op059-no1-2, time 128.0 (quarter notes from the start)
+moment to judge: time 128.0; the music is heard to time 136.0
+
+=== quartets-beethoven-ludwig-van-op059-no1-2 around 128
+--- expert (main)
+m79       117.00   Bb: V/iii [AM]
+m83       123.00   A: I [AM]
+m83       124.00   A: V [EM]
+m84       124.50   A: I [AM]
+m85       126.00   A: IV [DM]
+m85       127.00   A: V [EM]
+m86       127.50   A: I [AM]
+m87       129.00   d: i [Dm]
+m87       130.00   d: V7/V [EMm7]
+m88       131.50   d: V7 [AMm7]
+m91       135.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m78 116: G3 D4 F4 Bb4
+  m78 116.25: G3 D4 F4 C5
+  m78 116.5: G3 D4 F4 Bb4
+  m79 117: A3 C#4 E4 A4
+  m79 117.25: A3 [C#4 E4 A4]
+  m79 117.5: A3 [C#4 E4 A4]
+  m79 118: A3 [C#4 E4 A4]
+  m80 118.5: A3 [C#4 E4 A4]
+  m80 118.75: A3 [C#4 E4 A4]
+  m80 119: A3 [C#4 E4 A4]
+  m80 119.5: A3 [C#4 E4 A4]
+  m81 120: A3 [C#4 E4 A4]
+  m81 120.25: A3 [C#4 E4 A4]
+  m81 120.5: A3 [C#4 E4 A4]
+  m81 120.75: A3 [C#4 E4 A4]
+  m81 121: A3 [C#4 E4 A4]
+  m81 121.25: A3 [C#4 E4 A4]
+  m82 121.5: A3 [C#4 E4 A4]
+  m83 123: E5
+  m83 123.25: A5
+  m83 123.5: C#6
+  m83 123.75: A5
+  m83 124: B5
+  m83 124.25: G#5
+  m84 124.5: A5
+  m84 125: E5
+  m85 126: F#5
+  m85 126.25: E5
+  m85 126.5: D5
+  m85 126.75: C#5
+  m85 127: B4
+  m85 127.25: E5
+  m86 127.5: C#5
+  m86 128: A4
+  m87 129: F6
+  m87 129.25: E6
+  m87 129.5: D6
+  m87 129.75: C6
+  m87 130: B5
+  m87 130.25: D6
+  m88 130.5: G#5
+  m88 130.75: B5
+  m88 131: F5
+  m88 131.25: E5
+  m88 131.5: Bb4 Bb5
+  m88 131.75: A4 A5
+  m89 132: G4 G5
+  m89 132.25: F4 F5
+  m89 132.5: E4 E5
+  m89 132.75: D4 D5
+  m89 133: C#4 C#5
+  m89 133.25: E4 E5
+  m90 133.5: Bb3 Bb4
+  m90 133.75: A3 A4
+  m90 134: Bb2 Bb3
+  m90 134.25: A2 A3
+  m90 134.5: Bb2 Bb3
+  m90 134.75: A2 A3
+  m91 135: D3 D4
+  m91 135.25: D3 D4
+  m91 135.5: D3 D4
+  m91 136: D4

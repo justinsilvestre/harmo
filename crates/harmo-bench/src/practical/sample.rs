@@ -8,7 +8,7 @@ use crate::differences::piece::errors::describe;
 use crate::equivalence::Credit;
 use crate::practical::tally::PieceExperts;
 use crate::practical::{Category, Kind, Refinements};
-use crate::runner::{BenchPiece, EvalConfig, offered_frames, top_frames};
+use crate::runner::{BenchPiece, EvalConfig, top_frames};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::score::frames::FRAME;
@@ -291,8 +291,8 @@ fn alternatives(
     (config, seed): (&EvalConfig, u64),
     only: Option<&str>,
 ) -> PieceCandidates {
-    let offered = offered_frames(analysis, piece, frames, config);
     let experts = PieceExperts::new(piece, config);
+    let offered = crate::slice_offers::offers_by_frame(analysis, &piece.slices, frames, config);
     let credits = experts.offered_credits(&offered);
     let groups = ALTERNATIVES.len();
     let mut found = PieceCandidates { frames: 0, in_group: vec![0; groups], best: vec![None; groups] };
@@ -310,7 +310,7 @@ fn alternatives(
             found.in_group[group] += 1;
             let rank_hash = mix(seed, id_hash(&piece.id), (frame * 8 + rank) as u64);
             if found.best[group].as_ref().is_none_or(|b| rank_hash < b.rank) {
-                let engine = describe(Some(&offered[frame][rank]));
+                let engine = describe(Some(&offered[frame][rank].label));
                 found.best[group] =
                     Some(Candidate { rank: rank_hash, piece: index, frame, kind: *kind, rule, engine });
             }

@@ -1,0 +1,26 @@
+C032: quartets-beethoven-ludwig-van-op059-no2-4, measure 209, time 833 (quarter notes from the start)
+judging point: time 841 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: i64 in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 833
+--- expert (main)
+m208      828.00   e: V6 [BM]
+m209      832.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m207 825: E4 G4 B4 E6
+  m207 826: E4 G4 B4 E6
+  m208 828: D#3
+  m208 829: D#4 F#4 B4 F#6
+  m208 830: D#4 F#4 B4 F#6
+  m209 832: E3 G6
+  m209 833: E4 B4 [G6]   <== the moment
+  m209 834: C3 A6
+  m209 835: C4 E4 E5 [A6]
+  m210 836: B3 F#4 D#5 B6
+  m210 837: D#4 F#4 [B6]
+  m210 837.5: E4 G4 [B6]
+  m210 838: F#4 A4 [B6]
+  m210 839: C7 [F#4 A4]
+  m211 840: B6 [F#4 A4]
+  m211 841: E4 G4 E5 [B6]   (last onset heard by the judging point)

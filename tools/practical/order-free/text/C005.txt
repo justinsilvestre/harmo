@@ -1,0 +1,90 @@
+C005: openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum, measure 80, time 237 (quarter notes from the start)
+judging point: time 245 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V
+chord to judge: I64 in E (E major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum around 237
+--- expert (main)
+m77       229.00   E: I [EM]
+m77       230.00   E: V7 [BMm7]
+m77       230.50   E: I [EM]
+m78       231.00   E: V [BM]
+m79       234.00   E: I [EM]
+m79       234.50   E: V [BM]
+m79       235.00   E: I [EM]
+m79       236.00   E: V7 [BMm7]
+m79       236.50   E: I [EM]
+m80       237.00   E: V [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m77 229: G#3 [E2 B2]
+  m77 229.167: E4 [E2 B2]
+  m77 229.333: G#3 [E2 B2]
+  m77 229.5: B3 [E2 B2]
+  m77 229.667: G#4 [E2 B2]
+  m77 229.833: B3 [E2 B2]
+  m77 230: A3 [E2 B2]
+  m77 230.167: F#4 [E2 B2]
+  m77 230.333: A3 [E2 B2]
+  m77 230.5: G#3 [E2 B2]
+  m77 230.667: E4 [E2 B2]
+  m77 230.833: G#3 [E2 B2]
+  m78 231: B1 F#3 B3 [B2]
+  m78 231.75: C#5
+  m78 232: B4
+  m79 234: E3 B3 G#4
+  m79 234.167: E5 [E3 B3]
+  m79 234.333: G#4 [E3 B3]
+  m79 234.5: F#4 [E3 B3]
+  m79 234.667: D#5 [E3 B3]
+  m79 234.833: F#4 [E3 B3]
+  m79 235: G#4 [E3 B3]
+  m79 235.167: E5 [E3 B3]
+  m79 235.333: G#4 [E3 B3]
+  m79 235.5: B4 [E3 B3]
+  m79 235.667: G#5 [E3 B3]
+  m79 235.833: B4 [E3 B3]
+  m79 236: A4 [E3 B3]
+  m79 236.167: F#5 [E3 B3]
+  m79 236.333: A4 [E3 B3]
+  m79 236.5: G#4 [E3 B3]
+  m79 236.667: E5 [E3 B3]
+  m79 236.833: G#4 [E3 B3]
+  m80 237: B2 F#4 [B3]   <== the moment
+  m80 237.167: D#5 [B2 B3]
+  m80 237.333: F#4 [B2 B3]
+  m80 237.5: E4 [B2 B3]
+  m80 237.667: C#5 [B2 B3]
+  m80 237.75: C#3 [C#5]
+  m80 237.833: E4 [C#3]
+  m80 238: B2 D#4
+  m80 238.167: B4 [B2]
+  m80 238.333: D#4 [B2]
+  m80 238.5: C#4 [B2]
+  m80 238.667: A4 [B2]
+  m80 238.833: C#4 [B2]
+  m80 239: B3 [B2]
+  m80 239.167: G#4 [B2]
+  m80 239.333: B3 [B2]
+  m80 239.5: B#2 A3
+  m80 239.667: F#4 [B#2]
+  m80 239.833: A3 [B#2]
+  m81 240: C#3 G#3
+  m81 240.167: E4 [C#3]
+  m81 240.333: G#3 [C#3]
+  m81 240.5: B#2 A3
+  m81 240.667: F#4 [B#2]
+  m81 240.833: A3 [B#2]
+  m81 241: C#3 G#3
+  m81 241.167: E4 [C#3]
+  m81 241.333: G#3 [C#3]
+  m81 241.5: B2 D#4 F#4
+  m81 241.667: B3 [B2]
+  m81 241.833: D#4 F#4 [B2]
+  m81 242: G#2 E4 G#4
+  m81 242.167: B3 [G#2]
+  m81 242.333: E4 G#4 [G#2]
+  m81 242.5: B2 D#4 F#4
+  m81 242.667: A3 [B2]
+  m81 242.833: D#4 F#4 [B2]
+  m82 243: B2 A3 D#4 F#4
+  m82 244: E3 G#3 B3 E4   (last onset heard by the judging point)

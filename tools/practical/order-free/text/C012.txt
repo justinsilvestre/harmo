@@ -1,0 +1,46 @@
+C012: openscore-liedercorpus-schumann-clara-die-gute-nacht, measure 40, time 120 (quarter notes from the start)
+judging point: time 128 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V
+chord to judge: V in d (D minor), as a Roman numeral
+
+=== openscore-liedercorpus-schumann-clara-die-gute-nacht around 120
+--- expert (main)
+m38       112.00   Bb: I [BbM]
+m38       113.00   D: iv6 [Gm]
+m38       114.00   D: iiø43 [Edm7]
+m39       115.00   D: I64 [DM]
+m40       118.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m38 112: Bb2 D3 A3 D4
+  m38 112.5: Bb2 D3 A3 D4
+  m38 113: Bb2 D3 G3 D4
+  m38 113.5: Bb2 D3 G3 D4
+  m38 114: Bb2 D3 G3 D4 E4
+  m38 114.5: Bb2 D3 G3 D4 E4
+  m39 115: D4 F#4
+  m39 115.5: A2 [D4 F#4]
+  m39 116: D3 D4 F#4
+  m39 116.5: E3 [D4 F#4]
+  m39 117: F#3 D4 F#4
+  m39 117.5: G#3 [D4 F#4]
+  m40 118: E3 A3 C#4 E4
+  m40 118.5: A1 [E3 A3 C#4 E4]
+  m40 119: E2 [E3 A3 C#4 E4]
+  m40 119.5: A2 [E3 A3 C#4 E4]
+  m40 120: C#3 E4 [E3 A3 C#4 E4]   <== the moment
+  m40 120.5: E3 [E3 A3 C#4 E4]
+  m41 121: B1 G3 D4 G4
+  m41 121.5: G2 [G3 D4 G4]
+  m41 122: B2 [G3 D4 G4]
+  m41 122.5: D3 A3 [D4 G4]
+  m41 123: G3 B3 B4 [D4 G4]
+  m41 123.5: B3 C#4 D5 [D4 G4]
+  m42 124: A3 D4 F#4 D5
+  m42 124.5: A1 [A3 D4 F#4 D5]
+  m42 125: D2 D4 [A3 D4 F#4]
+  m42 125.5: F#2 [A3 D4 F#4]
+  m42 126: A2 [A3 D4 F#4]
+  m42 126.5: D3 [A3 D4 F#4]
+  m43 127: B3 G4 B4
+  m43 127.5: G1 [B3 G4 B4]
+  m43 128: D2 [B3 G4 B4]   (last onset heard by the judging point)

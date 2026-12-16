@@ -14,7 +14,7 @@ use harmo_bench::groundtruth::load_labels;
 use harmo_bench::manifest::Manifest;
 use harmo_bench::practical::Category;
 use harmo_bench::practical::tally::{OfferedVerdict, PieceExperts};
-use harmo_bench::runner::{EvalConfig, load_pieces, offered_frames, top_frames};
+use harmo_bench::runner::{EvalConfig, load_pieces, top_frames};
 use std::path::Path;
 
 /// Prints, for each label of the chosen analysis, the reading ranked first at the end, marked `≠` where it is not
@@ -35,8 +35,9 @@ pub fn run(args: &Args, weights: &Weights, config: &EvalConfig) -> Result<(), St
     let ranked_first = settled_segments(&analysis, &piece.slices);
     let frames = top_frames(&analysis, &piece).len();
     let settled = config.settled();
-    let offered = offered_frames(&analysis, &piece, frames, &settled);
-    let verdicts = PieceExperts::new(&piece, config).offered_verdicts(&offered);
+    let offers = harmo_bench::slice_offers::offers_by_frame(&analysis, &piece.slices, frames, &settled);
+    let verdicts = PieceExperts::new(&piece, config).offered_verdicts(&offers);
+    let offered: Vec<Vec<_>> = offers.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
     println!(
         "{} ({analyst} vs the reading ranked first at the end | the readings offered two bars on)",
         entry.id

@@ -1,0 +1,24 @@
+C005: textbooks-reger-max-modulation-98b, measure 1, time 3 (quarter notes from the start)
+judging point: time 11 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+chord to judge: ii in G (G major), as a Roman numeral
+
+=== textbooks-reger-max-modulation-98b around 3
+--- expert (main)
+m1          0.00   a#: i [A#m]
+m1          1.00   E: V6 [BM]
+m1          2.00   E: I6 [EM]
+m1          3.00   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: A#3 C#4 E#4 A#4
+  m1 1: D#3 D#4 F#4 B4
+  m1 2: G#3 B3 E4 G#4
+  m1 2.5: B4 [G#3 B3 E4]
+  m1 3: A3 C5 [E4]   <== the moment
+  m1 3.5: C4 [A3 E4 C5]
+  m2 4: D3 D4 F4 Bb4
+  m2 4.5: F4 [D3 F4 Bb4]
+  m2 5: Eb3 Eb4 G4 [Bb4]
+  m2 6: Ab3 C4 Ab4
+  m2 6.5: Gb4 [Ab3 C4 Ab4]
+  m2 7: Db3 Db4 Fb4 [Ab4]   (last onset heard by the judging point)

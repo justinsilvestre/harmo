@@ -1,0 +1,100 @@
+C046: piano-sonatas-mozart-wolfgang-amadeus-k330-3, measure 121, time 240.375 (quarter notes from the start)
+judging point: time 248.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V43 | C: V43
+chord to judge: V65 in C (C major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k330-3 around 240.375
+--- expert (main)
+m117      232.50   C: V2 [GMm7]
+m117      233.00   C: I6 [CM]
+m117      233.50   C: V6 [GM]
+m118      235.00   C: I [CM]
+m118      235.50   C: V43 [GMm7]
+m119      236.00   C: I [CM]
+m119      237.00   C: V6 [GM]
+m120      238.00   C: V65 [GMm7]
+m120      239.50   C: I [CM]
+m121      240.00   C: V43 [GMm7]
+--- expert (DT)
+m117      232.50   C: V2 [GMm7]
+m117      233.00   C: I6 [CM]
+m117      233.50   C: #vio7 [A#dd7]
+m118      234.00   C: V6 [GM]
+m118      234.50   C: V+6 [Ga]
+m118      235.00   C: I [CM]
+m118      235.50   C: V43 [GMm7]
+m119      236.00   C: I [CM]
+m119      237.00   C: V65 [GMm7]
+m120      239.50   C: I [CM]
+m121      240.00   C: V43 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m117 232.5: F4 C5
+  m117 232.75: G4 B4
+  m117 233: E4 C5
+  m117 233.25: G4 [C5]
+  m117 233.5: A#3 C#5
+  m117 233.75: G4 [C#5]
+  m118 234: B3 D5
+  m118 234.25: G4 [D5]
+  m118 234.5: B3 D#5
+  m118 234.75: G4 [D#5]
+  m118 235: C4 E5
+  m118 235.25: G4 [E5]
+  m118 235.5: D4 G5
+  m118 235.75: G4 F5
+  m119 236: C4 E5
+  m119 236.25: G4 [E5]
+  m119 236.5: F#4 [E5]
+  m119 236.75: G4 F5
+  m119 236.875: E5 [G4]
+  m119 237: B3 D5
+  m119 237.25: G4 [D5]
+  m119 237.5: F#4
+  m119 237.75: G4
+  m120 238: B3 F5
+  m120 238.25: G4 [F5]
+  m120 238.5: F#4 [F5]
+  m120 238.75: G4 [F5]
+  m120 239: B3 [F5]
+  m120 239.25: G4 [F5]
+  m120 239.5: C4 A5
+  m120 239.75: G4 G5
+  m121 240: D4 F5
+  m121 240.25: G4 E5   <== the moment, at time 240.375, while these notes sound
+  m121 240.5: E4 D5
+  m121 240.75: G4 C5
+  m121 241: F4 B4
+  m121 241.25: G4 C5
+  m121 241.5: D4 D5
+  m121 241.75: G4 E5
+  m122 242: B3 F5
+  m122 242.25: G4 G5
+  m122 242.5: D4 A5
+  m122 242.75: G4 B5
+  m122 243: B3 C6
+  m122 243.25: G4 D6
+  m122 243.5: G3 E6
+  m122 243.75: G4 F6
+  m123 244: C4 D#6
+  m123 244.25: G4 [D#6]
+  m123 244.5: F4 [D#6]
+  m123 244.75: G4 [D#6]
+  m123 245: C4 E6
+  m123 245.25: G4 [E6]
+  m123 245.5: E4
+  m123 245.75: G4
+  m124 246: C3 Bb4
+  m124 246.167: E3 [Bb4]
+  m124 246.333: G3 [Bb4]
+  m124 246.5: C4 [Bb4]
+  m124 246.667: E5 [C4]
+  m124 246.833: G5 [C4]
+  m124 247: Bb5
+  m124 247.167: G5
+  m124 247.333: E5
+  m124 247.5: G5
+  m124 247.667: E5
+  m124 247.833: Bb4
+  m125 248: F2 A4
+  m125 248.167: A2 [A4]
+  m125 248.333: C3 [A4]   (last onset heard by the judging point)

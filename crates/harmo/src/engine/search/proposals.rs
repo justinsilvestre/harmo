@@ -25,7 +25,9 @@ impl LayerScores {
     /// The scores of a reading that may not open after a history.
     pub const BARRED: LayerScores = LayerScores { chord: f32::NEG_INFINITY, key: f32::NEG_INFINITY };
 
+    #[track_caller]
     pub fn total(self) -> f32 {
+        crate::engine::unscored::touched("layer scores total");
         self.chord + self.key
     }
 }
@@ -80,12 +82,22 @@ pub fn propose(
     held: &[Option<HeldKey>],
 ) -> Proposals {
     let fit = |reading: Reading| fit_opening(reading, &chords, moment, rules);
-    let admitted = |reading: &Reading| held.iter().any(|&key| rules.key.admits(key, reading));
+    let own_sign =
+        |reading: &Reading| config.listener_state && crate::rules::key::entry::is_own_sign(reading);
+    let admitted =
+        |reading: &Reading| own_sign(reading) || held.iter().any(|&key| rules.key.admits(key, reading));
     let all = readings(&chords, moment.slice(), rules);
     let mut openings: Vec<Opening> = all.into_iter().filter(admitted).map(fit).collect();
-    openings.sort_by(|a, b| b.fit.total().total_cmp(&a.fit.total()));
+    if !config.listener_state {
+        crate::engine::unscored::touched("openings ordered by fit");
+        openings.sort_by(|a, b| b.fit.total().total_cmp(&a.fit.total()));
+    }
     let limit = if config.hold_by_evidence { openings.len() } else { config.candidate_limit };
     let rest = openings.split_off(limit.min(openings.len()));
+    if rest.is_empty() {
+        let cut = config.record_pruning.then(|| CandidateCut::of(&openings, &[]));
+        return Proposals { chords, openings, cut };
+    }
     let rivals = rival_candidates(&openings, moment.slice(), rules);
     let (mut named, rest): (Vec<Opening>, Vec<Opening>) =
         rest.into_iter().partition(|opening| admission(&rivals, &opening.reading).is_some());
@@ -169,6 +181,7 @@ fn rival_candidates(openings: &[Opening], slice: &Slice, rules: &RuleSet) -> Vec
         let rules = rules.key.rival_candidate.iter();
         let named = |scorer: &crate::engine::key::rules::RivalScorer| {
             let rival = (scorer.rival_of)(&opening.reading, slice, &scorer.params)?;
+            crate::engine::unscored::touched("rival candidate cost");
             Some((rival.reading, Admission { rule: scorer.rule, raw: -rival.cost }, scorer.weight))
         };
         rules.filter_map(named).collect::<Vec<_>>()
@@ -178,7 +191,9 @@ fn rival_candidates(openings: &[Opening], slice: &Slice, rules: &RuleSet) -> Vec
 
 /// Returns the cheapest admission by which a reading is named as a rival, whatever its category,
 /// with the weight of the rule that names it, or `None` if it is not named.
+#[track_caller]
 fn admission(named: &[Named], reading: &Reading) -> Option<(Admission, f32)> {
+    crate::engine::unscored::touched("rival candidate cost");
     let is_it = |r: &Reading| {
         r.function.key == reading.function.key
             && r.chord == reading.chord

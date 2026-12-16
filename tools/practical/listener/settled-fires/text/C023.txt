@@ -1,0 +1,65 @@
+C023: openscore-liedercorpus-schumann-clara-6-lieder-op-13-3-liebeszauber, measure 42, time 166.5 (quarter notes from the start)
+judging point: time 174.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: iiø2
+chord to judge: V2 in eb (E-flat minor), as a Roman numeral
+
+=== openscore-liedercorpus-schumann-clara-6-lieder-op-13-3-liebeszauber around 166.5
+--- expert (main)
+m41       160.50   Eb: I [EbM]
+m41       161.50   Eb: V7/iv [EbMm7]
+m41       162.50   Eb: iv64 [Abm]
+m41       163.50   Eb: I [EbM]
+m42       164.50   Eb: iiø2 [Fdm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m40 158.5: Bb2 F3 Bb3 Eb4 [Eb2]
+  m40 158.833: Bb2 F3 Bb3 Eb4 [Eb2]
+  m40 159.167: Bb2 F3 Bb3 Eb4 [Eb2 Bb2 F3 Bb3 Eb4]
+  m40 159.5: Cb3 F3 Ab3 Eb4 [Eb2]
+  m40 159.833: Cb3 F3 Ab3 Eb4 [Eb2]
+  m40 160.167: Cb3 F3 Ab3 Eb4 [Eb2 Cb3 F3 Ab3 Eb4]
+  m41 160.5: Eb2
+  m41 160.833: Bb2 G3 Eb4 [Eb2]
+  m41 161.167: Bb2 G3 Eb4 [Eb2 Bb2 G3 Eb4]
+  m41 161.5: Bb2 G3 Eb4 [Eb2]
+  m41 161.833: Db3 Bb3 Eb4 [Eb2]
+  m41 162.167: Db3 Bb3 Eb4 [Eb2 Db3 Bb3 Eb4]
+  m41 162.5: Db3 Bb3 Eb4 [Eb2]
+  m41 162.833: Cb3 Ab3 Eb4 [Eb2]
+  m41 163.167: Cb3 Ab3 Eb4 [Eb2 Cb3 Ab3 Eb4]
+  m41 163.5: Cb3 Ab3 Eb4 [Eb2]
+  m41 163.833: Bb2 G3 Eb4 [Eb2 Eb4]
+  m41 164.167: Bb2 G3 Eb4 [Eb2 Bb2 G3 Eb4]
+  m42 164.5: Eb2 Eb4
+  m42 164.833: Ab2 F3 Cb4 Eb4 [Eb2 Eb4]
+  m42 165.167: Ab2 F3 Cb4 Eb4 [Eb2 Ab2 F3 Cb4 Eb4]
+  m42 165.5: Ab2 F3 Cb4 Eb4 [Eb2 Eb4]
+  m42 165.833: Ab2 F3 Cb4 Eb4 [Eb2 Eb4]
+  m42 166: Eb4 [Eb2 Ab2 F3 Cb4 Eb4]
+  m42 166.167: Ab2 F3 Cb4 Eb4 [Eb2 Ab2 F3 Cb4 Eb4]
+  m42 166.5: Bb2 F3 Bb3 Eb4 [Eb2]   <== the moment
+  m42 166.833: Bb2 F3 Bb3 Eb4 [Eb2 Eb4]
+  m42 167.167: Bb2 F3 Bb3 Eb4 [Eb2 Bb2 F3 Bb3 Eb4]
+  m42 167.5: Cb3 F3 Ab3 Eb4 Ab4 [Eb2]
+  m42 167.833: Cb3 F3 Ab3 Eb4 [Eb2 Ab4]
+  m42 168.167: Cb3 F3 Ab3 Eb4 [Eb2 Cb3 F3 Ab3 Eb4 Ab4]
+  m43 168.5: Eb2 G4
+  m43 168.833: Bb2 G3 Bb3 Eb4 [Eb2 G4]
+  m43 169.167: Bb2 G3 Bb3 Eb4 [Eb2 Bb2 G3 Bb3 Eb4 G4]
+  m43 169.5: Bb2 G3 Bb3 Eb4 [Eb2 G4]
+  m43 169.833: Bb2 G3 Bb3 Eb4 [Eb2 G4]
+  m43 170: Eb4 [Eb2 Bb2 G3 Bb3 Eb4]
+  m43 170.167: Bb2 G3 Bb3 Eb4 [Eb2 Bb2 G3 Bb3 Eb4]
+  m43 170.5: Bb2 G3 Bb3 Eb4 [Eb2]
+  m43 170.833: Bb2 G3 Bb3 Eb4 [Eb2 Eb4]
+  m43 171.167: Bb2 G3 Bb3 Eb4 [Eb2 Bb2 G3 Bb3 Eb4]
+  m43 171.5: Bb2 G3 Bb3 Eb4 [Eb2]
+  m43 171.833: Bb2 G3 Bb3 Eb4 [Eb2 Eb4]
+  m43 172.167: Bb2 G3 Bb3 Eb4 [Eb2 Bb2 G3 Bb3 Eb4]
+  m44 172.5: Eb2 Eb4
+  m44 172.833: Ab2 F3 Cb4 Eb4 [Eb2 Eb4]
+  m44 173.167: Ab2 F3 Cb4 Eb4 [Eb2 Ab2 F3 Cb4 Eb4]
+  m44 173.5: Ab2 F3 Cb4 Eb4 [Eb2 Eb4]
+  m44 173.833: Ab2 F3 Cb4 Eb4 [Eb2 Eb4]
+  m44 174: Eb4 [Eb2 Ab2 F3 Cb4 Eb4]
+  m44 174.167: Ab2 F3 Cb4 Eb4 [Eb2 Ab2 F3 Cb4 Eb4]
+  m44 174.5: Bb2 F3 Bb3 Eb4 [Eb2]   (last onset heard by the judging point)

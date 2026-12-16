@@ -86,7 +86,7 @@ fn piece_losses(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> (u6
     let early = offered_frames(&analysis, piece, count, config);
     let late = offered_frames(&analysis, piece, count, &settled);
     let experts = PieceExperts::new(piece, config);
-    let verdicts = experts.offered_verdicts(&early);
+    let verdicts = experts.offered_verdicts(&harmo_bench::offered::contexts::Offer::alone(&early));
     let slice_of = frame_slices(&piece.slices, count);
     let mut lost: HashMap<(usize, Label), Loss> = HashMap::new();
     let mut labelled = 0;

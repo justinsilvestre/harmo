@@ -1,7 +1,7 @@
 //! The practical verdict on a label's key where no relation on the whole label makes it right or written
 //! differently.
 
-use crate::equivalence::detail::JudgedReading;
+use crate::equivalence::detail::{JudgedReading, is_tonicized_near};
 use crate::equivalence::{Credit, ExpertView};
 use crate::practical::{Category, Kind, Nature};
 use harmo::pitch::pitch_class;
@@ -106,7 +106,7 @@ pub fn key_relation(
     frame: usize,
     (related, judged): (bool, Judged),
 ) -> KeyVerdict {
-    let (Some(label), Some(truth)) = (reading.labels[frame], view.labels[frame]) else {
+    let (Some(label), Some(truth)) = (reading.label_at(frame), view.labels[frame]) else {
         return KeyVerdict::Unexplained;
     };
     let reach = view.judging.pivot_frames;
@@ -121,7 +121,7 @@ pub fn key_relation(
     } else if is_placed_elsewhere(view.labels, &label, truth.key, span) {
         KeyVerdict::Placement
     } else if is_tonicized_near(view.labels, label.key, span)
-        || is_tonicized_near(reading.labels, truth.key, span)
+        || reading.tonicizes_near(truth.key, span)
             && (judged == Judged::Whole || !has_cadence_near(view.labels, truth.key, span, true))
     {
         KeyVerdict::Tonicization
@@ -157,7 +157,7 @@ pub fn key_category(
     judging: (bool, Judged),
 ) -> Option<Category> {
     let truth = view.labels.get(frame).copied().flatten()?;
-    let Some(label) = reading.labels[frame] else {
+    let Some(label) = reading.label_at(frame) else {
         return Some(Category::Unexplained);
     };
     if label.key == truth.key {
@@ -250,18 +250,4 @@ fn is_placed_elsewhere(
     let between = |at: usize| if at > frame { frame..at } else { at + 1..frame + 1 };
     let is_common_run = |at: usize| labels[between(at)].iter().flatten().all(is_common);
     is_common(label) && [earlier, later].into_iter().flatten().any(is_common_run)
-}
-
-/// Reports whether some label within the span, read in another key, applies its chord to the tonic of `key`.
-fn is_tonicized_near(labels: &[Option<Label>], key: Key, span: (usize, usize, usize)) -> bool {
-    near(labels, span).any(|l| l.key != key && l.tonicized.is_some_and(|t| t.tonic == key.tonic))
-}
-
-/// Returns the labels from `before` frames before the frame to `after` frames after it.
-fn near(
-    labels: &[Option<Label>],
-    (frame, before, after): (usize, usize, usize),
-) -> impl Iterator<Item = &Label> {
-    let end = (frame + after + 1).min(labels.len());
-    labels[frame.saturating_sub(before)..end].iter().flatten()
 }

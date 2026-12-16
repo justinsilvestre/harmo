@@ -1,0 +1,56 @@
+C048: variations-and-grounds-mozart-wolfgang-amadeus-k353, measure 169, time 482.25 (quarter notes from the start)
+judging point: time 490.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I | Eb: I
+chord to judge: ii in Eb (E-flat major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k353 around 482.25
+--- expert (main)
+m166      475.50   Eb: I [EbM]
+m167      477.50   Eb: V65 [BbMm7]
+m168      479.50   Eb: V7 [BbMm7]
+m169      481.50   Eb: I [EbM]
+--- expert (B)
+m166      475.50   Eb: I [EbM]
+m167      477.50   Eb: V65 [BbMm7]
+m168      479.50   Eb: V7 [BbMm7]
+m169      481.50   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m166 475.5: Eb3 G3 Bb3 G4 Bb4
+  m166 476.25: C5 [Eb3 G3 Bb3]
+  m166 476.375: Bb4 [Eb3 G3 Bb3]
+  m166 476.5: Ab4 [Eb3 G3 Bb3]
+  m166 477: G4 [Eb3 G3 Bb3]
+  m167 477.5: D3 F3 Bb3 F4 Ab4
+  m167 478: F4 Ab4 [D3 F3 Bb3]
+  m167 478.5: F4 Ab4 [D3 F3 Bb3]
+  m167 479: F5 [D3 F3 Bb3]
+  m167 479.25: G5 [D3 F3 Bb3]
+  m168 479.5: Bb2 D3 Ab5
+  m168 479.75: G5 [Bb2 D3]
+  m168 480: Bb2 D3 F5
+  m168 480.25: Eb5 [Bb2 D3]
+  m168 480.5: Bb2 D3 D5
+  m168 480.75: C5 [Bb2 D3]
+  m168 481: Bb2 D3 Bb4
+  m168 481.25: Ab4 [Bb2 D3]
+  m169 481.5: Eb3 G3 G4
+  m169 482: F3 Ab3 Ab4   <== the moment, at time 482.25, while these notes sound
+  m169 482.5: G3 Bb3 Bb4
+  m170 483.5: Eb3 G3 G4 Bb4
+  m170 484.25: C5 [Eb3 G3]
+  m170 484.375: Bb4 [Eb3 G3]
+  m170 484.5: Ab4 [Eb3 G3]
+  m170 485: G4 [Eb3 G3]
+  m171 485.5: Ab2 Eb3 F3 C5
+  m171 486: C5 [Ab2 Eb3 F3]
+  m171 486.5: C5 [Ab2 Eb3 F3]
+  m171 487: Eb5 [Ab2 Eb3 F3]
+  m171 487.25: D5 [Ab2 Eb3 F3]
+  m172 487.5: C5
+  m172 487.75: Bb4
+  m172 488: Ab4
+  m172 488.25: G4
+  m172 488.5: Bb2 D3 Ab3 F4
+  m172 489: Bb4 [Bb2 D3 Ab3]
+  m173 489.5: Eb3 G3 Eb4
+  m173 490: Bb2 [Eb4]   (last onset heard by the judging point)

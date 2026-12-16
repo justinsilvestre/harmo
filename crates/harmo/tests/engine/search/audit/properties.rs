@@ -7,16 +7,19 @@ use harmo::engine::ruleset::{RuleSet, Weights};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, implied_chords_apart, local_tonic_answers_missing,
     local_tonics_without_event, opening_keys_missing, pasts_not_kept, pasts_shared, readings_without_event,
-    states_differ, states_held_twice,
+    scores_computed, states_differ, states_held_twice,
 };
+use harmo::engine::search::listener::order::Order;
 use harmo::engine::search::{Analysis, Config, analyze};
 use harmo::engine::test_layers::{i_v_i, slice_of};
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_sourced;
+use harmo::offers::offered::holders::{offered_at, offered_sourced};
 use harmo::offers::settings::set_setting;
 use harmo::score::slicing::Slice;
+use harmo::theory::label::Label;
+use std::collections::BTreeSet;
 
 /// The settings of `--listener-state 1`, with the record on and the safety stop as it is.
 fn config() -> Config {
@@ -54,7 +57,13 @@ fn progressions() -> Vec<(&'static str, Vec<Slice>)> {
 type Run = (&'static str, Analysis, Vec<Slice>);
 
 fn analyses(weights: &Weights) -> Vec<Run> {
-    let (rules, config) = (rules(weights), config());
+    analyses_in(weights, Order::Proposed)
+}
+
+/// Runs the search on each progression, taking the histories at each slice in the order given
+/// (`search::listener::order`).
+fn analyses_in(weights: &Weights, order: Order) -> Vec<Run> {
+    let (rules, config) = (rules(weights), Config { listener_order: order, ..config() });
     progressions()
         .into_iter()
         .map(|(name, slices)| (name, analyze(&slices, &rules, &config), slices))
@@ -85,7 +94,7 @@ fn no_two_hypotheses_held_leave_the_same_state() {
 }
 
 #[test]
-fn every_history_merged_is_kept_as_a_past_with_its_deficit() {
+fn every_history_merged_is_kept_as_a_past() {
     let found = found(|analysis, _| pasts_not_kept(&analysis.holding, &analysis.layers));
     assert!(found.is_empty(), "pasts lost:\n{}", found.join("\n"));
 }
@@ -146,45 +155,87 @@ fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
 }
 
 #[test]
-fn scaling_every_weight_changes_no_state_held() {
-    let base = analyses(&Weights::new());
-    let defaults = harmo::rules::default_rules();
-    let mut found = Vec::new();
-    for factor in [2.0, 0.5] {
-        let weights: Weights =
-            defaults.iter().map(|r| (r.id.to_string(), r.default_weight * factor)).collect();
-        found.extend(differences(&base, &analyses(&weights), &format!("every weight times {factor}")));
-    }
-    assert!(found.is_empty(), "scaled weights change what is held:\n{}", found.join("\n"));
+fn no_score_is_computed() {
+    let found = found(|analysis, _| scores_computed(analysis));
+    assert!(found.is_empty(), "scores computed:\n{}", found.join("\n"));
 }
 
-/// Sets to zero, in turn, each rule whose hooks only score. A rule with another hook (one that proposes,
-/// admits, hears a bass or names a rival) is left out: its weight switches that hook on or off rather than
-/// changing a score.
+/// Runs the search and the offers by states at every slice of each progression with scores forbidden throughout, so
+/// that any function computing or comparing a score or a fit fails (`harmo::engine::unscored`), and compares what
+/// is held and offered with the run as it is made otherwise.
 #[test]
-fn setting_any_one_rule_to_zero_changes_no_state_held() {
+fn nothing_held_or_offered_needs_a_score() {
     let base = analyses(&Weights::new());
     let mut found = Vec::new();
-    let rules = harmo::rules::default_rules();
-    for rule in rules.iter().filter(|r| r.default_weight != 0.0 && only_scores(r.hooks)) {
-        let weights: Weights = [(rule.id.to_string(), 0.0)].into_iter().collect();
-        found.extend(differences(&base, &analyses(&weights), &format!("{} set to zero", rule.id)));
+    for (name, slices) in progressions() {
+        let run = std::panic::catch_unwind(|| {
+            let _forbidden = harmo::engine::unscored::forbid(true);
+            let analysis = analyze(&slices, &rules(&Weights::new()), &config());
+            let offered = offered_sets(&analysis, &slices);
+            (analysis, offered)
+        });
+        let Ok((analysis, offered)) = run else {
+            found.push(format!("{name}: a score is computed"));
+            continue;
+        };
+        let (_, before, _) = base.iter().find(|(n, ..)| *n == name).expect("the progression was run");
+        found.extend(states_differ(&before.holding, &analysis.holding).map(|d| format!("{name}: {d}")));
+        if offered_sets(before, &slices) != offered {
+            found.push(format!("{name}: the readings offered differ"));
+        }
     }
-    assert!(found.is_empty(), "a rule set to zero changes what is held:\n{}", found.join("\n"));
+    assert!(found.is_empty(), "scores forbidden:\n{}", found.join("\n"));
 }
 
-/// Reports whether a rule has hooks and all of them only score.
-pub fn only_scores(hooks: &[Hook]) -> bool {
-    let scores = |hook: &Hook| {
-        let kind = hook.kind();
-        ["_slice", "_transition", "_departure", "_close"].iter().any(|end| kind.ends_with(end))
-    };
-    !hooks.is_empty() && hooks.iter().all(scores)
+/// Sets every rule whose hooks only score to zero at once, and doubles every weight. A rule with another hook
+/// (one that proposes, admits, hears a bass or names a rival) keeps its weight where scores are zeroed: its weight
+/// switches that hook on or off rather than changing a score.
+#[test]
+fn rule_weights_change_nothing_held_or_offered() {
+    let base = analyses(&Weights::new());
+    let rules = harmo::rules::default_rules();
+    let zeroed: Weights = (rules.iter().filter(|r| r.hooks.iter().all(Hook::only_scores)))
+        .map(|r| (r.id.to_string(), 0.0))
+        .collect();
+    let doubled: Weights = rules.iter().map(|r| (r.id.to_string(), r.default_weight * 2.0)).collect();
+    let mut found = Vec::new();
+    for (change, weights) in [("every score set to zero", zeroed), ("every weight doubled", doubled)] {
+        found.extend(differences(&base, &analyses(&weights), change));
+    }
+    assert!(found.is_empty(), "rule weights change what is held or offered:\n{}", found.join("\n"));
+}
+
+#[test]
+fn the_order_of_histories_changes_nothing_held_or_offered() {
+    let base = analyses(&Weights::new());
+    let mut found = Vec::new();
+    for (change, order) in [("reversed", Order::Reversed), ("shuffled", Order::Shuffled(7919))] {
+        found.extend(differences(&base, &analyses_in(&Weights::new(), order), change));
+    }
+    assert!(
+        found.is_empty(),
+        "the order of histories changes what is held or offered:\n{}",
+        found.join("\n")
+    );
 }
 
 fn differences(base: &[Run], changed: &[Run], change: &str) -> Vec<String> {
-    let differ = |((name, a, _), (_, b, _)): (&Run, &Run)| {
-        states_differ(&a.holding, &b.holding).map(|d| format!("{name}, {change}: {d}"))
+    let differ = |((name, a, slices), (_, b, _)): (&Run, &Run)| {
+        let held = states_differ(&a.holding, &b.holding);
+        let offered = (offered_sets(a, slices) != offered_sets(b, slices))
+            .then(|| "the readings offered differ".into());
+        held.or(offered).map(|d| format!("{name}, {change}: {d}"))
     };
     base.iter().zip(changed).filter_map(differ).collect()
+}
+
+/// The readings offered by the listener states at each slice of a progression, as sets.
+fn offered_sets(analysis: &Analysis, slices: &[Slice]) -> Vec<BTreeSet<String>> {
+    let mut offers = OfferConfig::default();
+    set_setting(&mut offers, "listener_state", 1.0);
+    set_setting(&mut offers, "offer_by_states", 1.0);
+    let label = |label: Label| format!("{}: {}", label.key.name(), label.figure());
+    (0..slices.len())
+        .map(|at| offered_at(analysis, slices, at, &offers).into_iter().map(label).collect())
+        .collect()
 }

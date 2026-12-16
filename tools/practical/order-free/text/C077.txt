@@ -1,0 +1,44 @@
+C077: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 253, time 759.375 (quarter notes from the start)
+judging point: time 767.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: V
+chord to judge: I64 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 759.375
+--- expert (main)
+m252      754.00   C: I [CM]
+m253      757.00   C: V65 [GMm7]
+m253      759.00   C: I [CM]
+--- expert (B)
+m252      754.00   C: I6 [CM]
+m253      757.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m251 751.5: B4 [G3 C4 E4]
+  m251 752: C5 [G3 C4 E4]
+  m251 752.5: C5 [G3 C4 E4]
+  m251 753: F3 G3 D4 C5
+  m251 753.5: C5 [F3 G3 D4]
+  m252 754: E3 G3 C4
+  m252 754.5: B5 [E3 G3 C4]
+  m252 755: C6
+  m252 755.5: C6
+  m252 756: E3 G3 C4 C6
+  m252 756.5: C6 [E3 G3 C4]
+  m253 757: G3 B3 D4
+  m253 757.5: F#5 [G3 B3 D4]
+  m253 758: G5 [G3 B3 D4]
+  m253 758.5: G5 [G3 B3 D4]
+  m253 759: G3 C4 E4 G5   <== the moment, at time 759.375, while these notes sound
+  m253 759.5: G5 [G3 C4 E4]
+  m254 760: G3 D4 F4
+  m254 760.5: F#4 [G3 D4 F4]
+  m254 761: G4 [G3 D4 F4]
+  m254 761.5: G4 [G3 D4 F4]
+  m254 762: F3 B3 G4
+  m254 762.5: G4 [F3 B3]
+  m255 763: F3 B3 D4
+  m255 763.5: F#2 [F3 B3 D4]
+  m255 764: G2 [F3 B3 D4]
+  m255 764.5: G2 [F3 B3 D4]
+  m255 765: G2 [F3 B3 D4]
+  m255 765.5: G2 [F3 B3 D4]
+  m256 766: C2 C3 E3 G3 C4   (last onset heard by the judging point)

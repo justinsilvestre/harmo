@@ -39,7 +39,7 @@ use harmo::theory::label::equivalence::{
 };
 use harmo::theory::label::matching::is_exact_match;
 use pedal::{Pedal, find_pedals};
-use pivot::{KeyChanges, shared_change};
+use pivot::KeyChanges;
 use serde::Serialize;
 use six_four::{cadential_resolutions, is_dominant_of, is_over_dominant};
 
@@ -366,7 +366,7 @@ impl ExpertView<'_> {
     /// Besides what `credit` accepts, the reading may label a brief chord
     /// that the expert leaves inside the chord it embellishes.
     pub fn credit_in(&self, reading: &JudgedReading, frame: usize) -> Option<Credit> {
-        let label = reading.labels.get(frame).copied().flatten()?;
+        let label = reading.label_at(frame)?;
         let truth = self.labels.get(frame).copied().flatten()?;
         if is_exact_match(&label, &truth) {
             return Some(Credit::Exact);
@@ -399,14 +399,15 @@ impl ExpertView<'_> {
     /// Reports whether the reading names the expert's chord at the frame in the other key of a change of key
     /// that both make nearby, with only chords common to both keys between the two changes.
     fn is_pivot_placement(&self, reading: &JudgedReading, frame: usize) -> bool {
-        let (Some(label), Some(truth)) = (reading.labels[frame], self.labels[frame]) else {
+        let (Some(label), Some(truth)) = (reading.label_at(frame), self.labels[frame]) else {
             return false;
         };
         let is_near_common_run = || {
-            let gap = shared_change(&self.equivalents.key_changes, reading.key_changes(), frame);
-            gap.is_some_and(|g| {
-                g.frames() <= self.judging.pivot_frames && g.is_common_run([self.labels, reading.labels])
-            })
+            reading.shares_change(
+                (&self.equivalents.key_changes, self.labels),
+                frame,
+                self.judging.pivot_frames,
+            )
         };
         self.applies(Credit::Pivot)
             && label.key != truth.key
@@ -419,7 +420,7 @@ impl ExpertView<'_> {
     /// or a tonicization and a short modulation that the tonicization relation allows, whatever chords they name.
     /// A relation that no source supports does not count.
     pub fn key_credit_in(&self, reading: &JudgedReading, frame: usize) -> Option<Credit> {
-        let (Some(label), Some(truth)) = (reading.labels[frame], self.labels[frame]) else {
+        let (Some(label), Some(truth)) = (reading.label_at(frame), self.labels[frame]) else {
             return None;
         };
         let run = self.equivalents.runs.of[frame] as usize;
@@ -434,7 +435,7 @@ impl ExpertView<'_> {
     /// label, or as another answer to an open question about it: it is the same key, or `key_credit_in` names a
     /// relation.
     pub fn is_key_credited_in(&self, reading: &JudgedReading, frame: usize) -> bool {
-        let (Some(label), Some(truth)) = (reading.labels[frame], self.labels[frame]) else {
+        let (Some(label), Some(truth)) = (reading.label_at(frame), self.labels[frame]) else {
             return false;
         };
         label.key == truth.key || self.key_credit_in(reading, frame).is_some()
@@ -444,13 +445,13 @@ impl ExpertView<'_> {
     /// confirm by a cadence, and the reading stays in the key around it, writing its label at the frame
     /// relative to the expert's key, naming the expert's chord if `same_chord`.
     fn is_tonicized_brief_area(&self, reading: &JudgedReading, frame: usize, same_chord: bool) -> bool {
-        let (Some(label), Some(truth)) = (reading.labels[frame], self.labels[frame]) else {
+        let (Some(label), Some(truth)) = (reading.label_at(frame), self.labels[frame]) else {
             return false;
         };
         let is_named = |key: Key| !same_chord || is_same_chord_in(&truth, key, &label);
         self.applies(Credit::Tonicization)
             && self.equivalents.brief_homes[frame] == Some(label.key)
-            && reading.tonicized_at(frame) == Some(truth.key)
+            && reading.tonicizes_at(frame, truth.key)
             && is_named(truth.key)
     }
 
@@ -458,7 +459,7 @@ impl ExpertView<'_> {
     /// where the expert labels the dominant it resolves to, both at the frame and at the resolution.
     fn is_cadential_six_four(&self, reading: &JudgedReading, frame: usize) -> bool {
         let (Some(six_four), Some(resolution)) =
-            (reading.labels[frame], reading.cadential_resolution_at(frame))
+            (reading.label_at(frame), reading.cadential_resolution_at(frame))
         else {
             return false;
         };
@@ -474,16 +475,15 @@ impl ExpertView<'_> {
     /// that lies inside the expert's label of the chord it embellishes,
     /// where the notes belong to the brief chord at least as much as to the expert's.
     fn is_finer_detail(&self, reading: &JudgedReading, frame: usize) -> bool {
-        let found = reading.embellishment_at(frame, self.judging.detail_frames);
-        let Some(Embellishment { start, end, inner, around: [before, _] }) = found else {
-            return false;
-        };
-        let states = |at: usize| {
-            self.labels.get(at).copied().flatten().is_some_and(|l| is_same_but_inversion(&l, &before))
+        let is_detail = |Embellishment { start, end, inner, around: [before, _] }: Embellishment| {
+            let states = |at: usize| {
+                self.labels.get(at).copied().flatten().is_some_and(|l| is_same_but_inversion(&l, &before))
+            };
+            [frame, start - 1, end].into_iter().all(states)
+                && is_supported(&inner, &before, &self.sounds.sounding[start..end])
         };
         self.applies(Credit::Detail)
-            && [frame, start - 1, end].into_iter().all(states)
-            && is_supported(&inner, &before, &self.sounds.sounding[start..end])
+            && reading.embellishments_at(frame, self.judging.detail_frames).into_iter().any(is_detail)
     }
 
     /// Reports whether the pitch class is the lowest note sounding, under another pitch class, at some frame

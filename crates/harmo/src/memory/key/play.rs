@@ -21,7 +21,7 @@ use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
     settle_mode, sign_of_new_key, triad_mode,
 };
-use crate::rules::key::opening::holds_notes_so_far;
+use crate::rules::key::opening::{holds_notes_so_far, states_tonic};
 use crate::rules::key::sign::has_accidental_ahead;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
@@ -79,6 +79,15 @@ fn key_of(index: u32) -> Key {
     Key::new(index as i32 / 2 + LOWEST_TONIC, mode)
 }
 
+/// The indices of the bits set in a mask, lowest first.
+fn set_bits(mut mask: u128) -> impl Iterator<Item = u32> {
+    std::iter::from_fn(move || {
+        let index = (mask != 0).then(|| mask.trailing_zeros())?;
+        mask &= mask - 1;
+        Some(index)
+    })
+}
+
 impl Locals {
     /// No local tonic.
     pub fn none() -> Locals {
@@ -98,7 +107,7 @@ impl Locals {
         let none = self.none.then_some((None, Tonicized::No));
         let keys = STAGES.into_iter().flat_map(move |stage| {
             let mask = self.keys[stage as usize];
-            (0..128).filter(move |i| mask & (1 << i) != 0).map(move |i| (Some(key_of(i)), stage))
+            set_bits(mask).map(move |i| (Some(key_of(i)), stage))
         });
         none.into_iter().chain(keys)
     }
@@ -106,7 +115,7 @@ impl Locals {
     /// The keys possible, each once.
     pub fn keys(self) -> impl Iterator<Item = Key> {
         let mask = self.keys.iter().fold(0, |mask, keys| mask | keys);
-        (0..128).filter(move |i| mask & (1 << i) != 0).map(key_of)
+        set_bits(mask).map(key_of)
     }
 
     /// The possibilities of either.
@@ -338,6 +347,16 @@ impl One {
             }
             _ => sign,
         };
+        if let Some((key, Sign::AugmentedSixth)) = sign
+            && crate::engine::search::listener::fires::is_on()
+        {
+            crate::engine::search::listener::fires::print(
+                "aug_sixth",
+                slices[start].start,
+                slices[at].start,
+                Some(key),
+            );
+        }
         let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
         let local_now = sign.map(|(key, _)| key).or(kept);
         play.in_play = local_now.map(|local| picardy_over(settle_mode(local, &heard), &heard));
@@ -353,13 +372,33 @@ impl One {
                 Tonicized::AtResolution
             }
             Some((_, Sign::Subtonic)) if lapses => Tonicized::AtResolution,
+            Some((_, Sign::AugmentedSixth)) if lapses => Tonicized::AtApplied,
             Some(_) => Tonicized::No,
             None if kept.is_some() => before.tonicized,
             None => Tonicized::No,
         };
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
-        match cadence(before.lead, &heard) {
+        let cadence = cadence(before.lead, &heard).filter(|&key| {
+            let stated = !before.opening || states_tonic(chord, &slices[at], true);
+            print_unstated(!stated, key, (slices, start, at));
+            stated
+        });
+        match cadence {
+            Some(key)
+                if let Some(local) = local.filter(|local| local.tonic == key.tonic)
+                    && before.opening =>
+            {
+                print_settled_on_local((held, local), (slices, start, at));
+                One {
+                    established: settle_mode(local, &heard),
+                    in_play: None,
+                    cadence_open: false,
+                    opening: false,
+                    tonicized: Tonicized::No,
+                    ..play
+                }
+            }
             Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => {
                 let open = One {
                     in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
@@ -373,6 +412,10 @@ impl One {
                     true => open.confirmed(),
                     false => open,
                 }
+            }
+            Some(key) if key.tonic == held.tonic && before.opening && is_ambiguous(before.lead, &heard) => {
+                print_ambiguous(key, (slices, start, at));
+                play
             }
             Some(key) if key.tonic == held.tonic => {
                 One { in_play: None, cadence_open: false, opening: false, tonicized: Tonicized::No, ..play }
@@ -509,7 +552,45 @@ fn slice_reached(segment: &KeySegment, slices: &[Slice]) -> usize {
 /// while both scales hold the notes.
 fn settles(lead: Option<Lead>, heard: &Heard, key: Key) -> bool {
     let Some(lead) = lead.filter(|lead| lead.goal == key.tonic) else { return false };
-    let dominant_key = Key::new(lead.root, Mode::Major);
-    let is_ambiguous = lead.triad && holds_notes_so_far(dominant_key, heard.slices, heard.index);
-    is_tonic_triad(heard, key) && !is_ambiguous
+    let sign = is_tonic_triad(heard, key) && !is_ambiguous(Some(lead), heard);
+    let stated = states_tonic(heard.chord, &heard.slices[heard.index], false);
+    print_unstated(sign && !stated, key, (heard.slices, heard.index, heard.index));
+    sign && stated
+}
+
+/// Whether the dominant `lead` names is a major triad whose own key's scale holds the notes so far, so that its
+/// going to the tonic is as well heard as a tonic going to its subdominant: of a C major arpeggio, "also present in G
+/// major and F major", the notes give "no basis for choosing between them" (Temperley 2001, p. 182). At the opening,
+/// neither the tonic after it nor a cadence on it settles the opening reading.
+fn is_ambiguous(lead: Option<Lead>, heard: &Heard) -> bool {
+    lead.is_some_and(|lead| {
+        lead.triad && holds_notes_so_far(Key::new(lead.root, Mode::Major), heard.slices, heard.index)
+    })
+}
+
+/// Prints where a cadence in the opening reading's key does not settle it, its dominant ambiguous (`is_ambiguous`).
+fn print_ambiguous(key: Key, (slices, start, at): (&[Slice], usize, usize)) {
+    use crate::engine::search::listener::fires;
+    if fires::is_on() {
+        fires::print("opening_cadence_ambiguous", slices[start].start, slices[at].start, Some(key));
+    }
+}
+
+/// Prints where a cadence in a local tonic settles the opening reading on that tonic, rather than on the opening
+/// reading `held` it was heard beside: both keys.
+fn print_settled_on_local((held, local): (Key, Key), (slices, start, at): (&[Slice], usize, usize)) {
+    use crate::engine::search::listener::fires;
+    if fires::is_on() {
+        fires::print("opening_cadence_local", slices[start].start, slices[at].start, Some(held));
+        fires::print("opening_cadence_local", slices[start].start, slices[at].start, Some(local));
+    }
+}
+
+/// Prints where a sign would settle the opening reading on `key` but the notes do not state its tonic
+/// (`rules::key::opening::states_tonic`).
+fn print_unstated(fired: bool, key: Key, (slices, start, at): (&[Slice], usize, usize)) {
+    use crate::engine::search::listener::fires;
+    if fired && fires::is_on() {
+        fires::print("opening_unstated", slices[start].start, slices[at].start, Some(key));
+    }
 }

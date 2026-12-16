@@ -1,7 +1,7 @@
 //! The search that holds a listener state (`Config::listener_state`, docs/design/listener-state.md): after every
-//! slice, the hypotheses that leave the same listener state are one. The best-scoring is held and the others are
-//! kept as its pasts, each with how far below it it scored, so score picks which past a state follows but never
-//! whether it is held. Hypotheses that differ only in their answers to the state's open questions leave one
+//! slice, the hypotheses that leave the same listener state are one. The first proposed is held and the others are
+//! kept as its pasts. The search computes no score (`RuleSet::unscored`): what is held, merged and offered, and the
+//! order of each, follow from the conditions and the order in which the hypotheses were proposed. Hypotheses that differ only in their answers to the state's open questions leave one
 //! state, and each answer is carried beside the one held (`answers`). Before any key is held, the keys a history
 //! may hold are those whose scale holds the notes heard, until a sign settles one.
 
@@ -19,6 +19,7 @@ pub mod key_census;
 pub mod keys;
 pub mod merge;
 pub mod opening;
+pub mod order;
 pub mod reading;
 pub mod state;
 pub mod watch;
@@ -27,9 +28,7 @@ use crate::engine::moment::Moment;
 use crate::engine::search::audit::listener::ListenerRecord;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::theory::key::Key;
-use answers::Carried;
 use holding::Holding;
-use merge::Held;
 use state::Memories;
 
 /// The rule weights and parameters that the search holding a listener state sets, unless they are given otherwise,
@@ -41,16 +40,16 @@ use state::Memories;
 pub const RULE_OVERRIDES: &[(&str, f32)] =
     &[("key.absent_tonic", 0.0), ("key.context_profile.natural_minor", 0.0), ("function.minor_scale", 1.0)];
 
-/// Holds one of the hypotheses not ruled out for each listener state they leave, best-scoring first, each with
-/// the pasts merged into it and the keys in play in its state, and carries beside it the best-scoring hypothesis
-/// of each other answer to the state's open questions (`answers`), given the keys that signs have settled the
-/// opening reading on so far and the answers carried at the slice before. Writes what it did to `record`, where
-/// given.
+/// Holds one of the hypotheses not ruled out for each listener state they leave, in the order the states were first
+/// proposed, each with the pasts merged into it and the keys in play in its state, and carries beside it the first
+/// proposed hypothesis of each other answer to the state's open questions (`answers`), given the keys that signs
+/// have settled the opening reading on so far and the order in which to take the hypotheses (`order`), which decides
+/// nothing held or offered. Writes what it did to `record`, where given.
 pub fn hold(
     pending: &Pending,
     moment: &Moment,
-    (kept, settled, carried): (Vec<PendingKeyHypothesis>, &mut Vec<Key>, &Carried),
-    record: Option<&mut ListenerRecord>,
+    (kept, settled): (Vec<PendingKeyHypothesis>, &mut Vec<Key>),
+    (record, order): (Option<&mut ListenerRecord>, order::Order),
 ) -> Holding {
     let mut memories = Memories::new(moment.layers, moment.slices);
     let proposed = kept.len();
@@ -83,17 +82,15 @@ pub fn hold(
     if let Some(record) = record.as_mut() {
         record.record_stated(pending, &stated, (proposed, ruled));
     }
-    let held = merge::by_state(pending, stated.clone());
+    let held = merge::by_state(pending, stated.clone(), (order, moment.index));
     let again = begin_census::count_again(pending, moment, &stated, &held);
     if watched {
         watch_merge(pending, moment, &watched_states, &held);
     }
-    let mut carried_pasts = answers::carried_pasts_of(pending, &stated, (&held, carried));
     let (held, beside) = answers::carry(held);
     if let Some(record) = record {
-        let as_record = |h: &Held| (h.hypothesis.parent, h.state, h.score);
-        record.record_held(&held.iter().map(as_record).collect::<Vec<_>>());
-        let carried: Vec<_> = beside.iter().map(|(at, h)| (as_record(h), *at)).collect();
+        record.record_held(&held.iter().map(|h| h.stated).collect::<Vec<_>>());
+        let carried: Vec<_> = beside.iter().map(|(at, h)| (h.stated, *at)).collect();
         record.record_answers(&carried);
     }
     census::report(pending, moment, &held, (proposed, ruled));
@@ -101,13 +98,10 @@ pub fn hold(
     key_census::report(pending, moment, &held);
     chord_census::report(pending, moment, &held);
     let states = held.len();
-    let scores: Vec<f32> = held.iter().map(|h| h.score).collect();
-    let below = beside.iter().map(|(at, h)| (*at, scores[*at] - h.score)).collect();
-    let mut holding = Holding { states, beside: below, ..Holding::default() };
+    let mut holding = Holding { states, ..Holding::default() };
     for h in held.into_iter().chain(beside.into_iter().map(|(_, h)| h)) {
         holding.keys.push(h.state.keys_now());
         holding.kept.push(h.hypothesis);
-        holding.answers_before.push(carried_pasts.remove(&merge::identity(&h.state)).unwrap_or_default());
         holding.pasts.push(h.pasts);
     }
     holding
@@ -130,7 +124,6 @@ fn watch_merge(
             (*h, r, id(&held[r].hypothesis) == id(h))
         })
         .collect();
-    let scores: Vec<f32> = held.iter().map(|h| h.score).collect();
     let reads: Vec<PendingKeyHypothesis> = held.iter().map(|h| h.hypothesis).collect();
-    watch::merged(pending, moment, &marked, &scores, &reads);
+    watch::merged(pending, moment, &marked, &reads);
 }

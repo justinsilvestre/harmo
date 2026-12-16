@@ -1,0 +1,214 @@
+[
+ {
+  "name": "C001",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 412.75,
+  "measure": "104",
+  "judging_point": 420.75,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "iio6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.0,
+  "measure": "104",
+  "judging_point": 421.0,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "V2/III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.75,
+  "measure": "104",
+  "judging_point": 421.75,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "Fr7 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.0,
+  "measure": "104",
+  "judging_point": 421.0,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "V64/III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.75,
+  "measure": "104",
+  "judging_point": 421.75,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "V2/III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.0,
+  "measure": "104",
+  "judging_point": 421.0,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "viio64/III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 75.25,
+  "measure": "19",
+  "judging_point": 83.25,
+  "experts": [
+   "Eb: It6",
+   "Eb: It6"
+  ],
+  "chord": "It6 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 54.5,
+  "measure": "19",
+  "judging_point": 62.5,
+  "experts": [
+   "Eb: It6"
+  ],
+  "chord": "It6 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 412.5,
+  "measure": "104",
+  "judging_point": 420.5,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "Fr65 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.0,
+  "measure": "104",
+  "judging_point": 421.0,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "VII64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 412.5,
+  "measure": "104",
+  "judging_point": 420.5,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "viio6/III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.5,
+  "measure": "104",
+  "judging_point": 421.5,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "It6 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.25,
+  "measure": "104",
+  "judging_point": 421.25,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "iio64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 412.5,
+  "measure": "104",
+  "judging_point": 420.5,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "III7 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 166.75,
+  "measure": "42",
+  "judging_point": 174.75,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "III in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 412.75,
+  "measure": "104",
+  "judging_point": 420.75,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "V43/III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 75.75,
+  "measure": "19",
+  "judging_point": 83.75,
+  "experts": [
+   "Eb: It6",
+   "Eb: It6"
+  ],
+  "chord": "bVI7 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.5,
+  "measure": "104",
+  "judging_point": 421.5,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "V2/III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 413.5,
+  "measure": "104",
+  "judging_point": 421.5,
+  "experts": [
+   "E: V7/bVI"
+  ],
+  "chord": "Fr2 in A (A major), as a Roman numeral"
+ }
+]

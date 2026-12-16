@@ -1,0 +1,29 @@
+C033: early-choral-bach-johann-sebastian-chorales-369, measure 12, time 45.75 (quarter notes from the start)
+judging point: time 53.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: V7
+chord to judge: V7 in Bb (B-flat major), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-369 around 45.75
+--- expert (main)
+m10        38.00   bb: V [FM]
+m11        40.00   bb: i6 [Bbm]
+m11        41.00   bb: V6 [FM]
+m11        42.00   bb: i [Bbm]
+m11        43.00   bb: iv6 [Ebm]
+m12        44.00   bb: iiø65 [Cdm7]
+m12        45.00   bb: V [FM]
+m12        45.50   bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 38: F3 F4 A4 C5
+  m11 40: Db4 F4 Bb4
+  m11 40.5: C4 [F4 Bb4]
+  m11 41: Bb3 F4 C5
+  m11 41.5: A3 [F4 C5]
+  m11 42: Bb3 F4 Db5
+  m11 42.5: Ab3 [Bb3 F4 Db5]
+  m11 43: Gb3 Bb3 Eb4 Eb5
+  m11 43.5: F3 F4 Db5 [Bb3]
+  m12 44: Eb3 Bb3 Gb4 C5
+  m12 45: F3 A3 F4 [C5]
+  m12 45.5: Eb4 C5 [F3 A3]   <== the moment, at time 45.75, while these notes sound
+  m12 46: Bb2 F3 D4 Bb4   (last onset heard by the judging point)

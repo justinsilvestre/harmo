@@ -1,0 +1,67 @@
+P004: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, time 543.4979166666667 (quarter notes from the start)
+moment to judge: time 543.4979166666667; the music is heard to time 551.4979166666667
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 543.498
+--- expert (main)
+m134      532.00   g: viio2 [F#dd7]
+m134      533.50   g: V [DM]
+m134      533.87   g: viio43 [F#dd7]
+m134      535.00   g: i6 [Gm]
+m135      536.00   g: viio2 [F#dd7]
+m135      537.50   g: V [DM]
+m135      537.87   g: viio43 [F#dd7]
+m135      538.00   e: viio2 [D#dd7]
+m135      539.00   e: i64 [Em]
+m136      540.00   e: V7 [BMm7]
+m136      541.00   e: i64 [Em]
+m136      542.00   e: viio43 [D#dd7]
+m136      543.00   e: V7 [BMm7]
+m137      544.00   e: i [Em]
+m137      545.00   e: viio64 [D#d]
+m137      546.00   e: i6 [Em]
+m137      547.00   e: viio64 [D#d]
+m138      548.00   e: i [Em]
+m138      549.00   e: viio [D#d]
+m138      550.00   e: i [Em]
+m138      551.00   e: viio64 [D#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m133 531.873: Eb3
+  m134 531.998: Eb4 F#4 A4 C5
+  m134 533.373: Eb4 F#4 A4 C5
+  m134 533.498: D4 F#4 A4 D5
+  m134 533.873: C4 F#4 A4 Eb5
+  m134 533.998: Bb3 F#4 A4 Eb5
+  m134 534.998: G4 Bb4 D5 [Bb3]
+  m134 535.873: Eb3
+  m135 535.998: Eb4 F#4 A4 C5
+  m135 537.373: Eb4 F#4 A4 C5
+  m135 537.498: D4 F#4 A4 D5
+  m135 537.873: C4 F#4 A4 D#5
+  m135 537.998: C4 F#4 A4 D#5
+  m135 538.498: B3 [F#4 A4 D#5]
+  m135 538.998: E4 G4 E5 [B3]
+  m135 539.498: B3 [E4 G4 E5]
+  m136 539.998: D#4 F#4 A4 [B3]
+  m136 540.498: B2 [D#4 F#4 A4]
+  m136 540.998: B3 E4 G4 [B2]
+  m136 541.498: B2 [B3 E4 G4]
+  m136 541.998: A3 C4 D#4 F#4 [B2]
+  m136 542.498: B1 [A3 C4 D#4 F#4]
+  m136 542.998: F#3 A3 D#4 [B1]
+  m136 543.498: B1 [F#3 A3 D#4]
+  m137 543.998: E2 E4
+  m137 544.498: E3 [E4]
+  m137 544.998: E2 A4
+  m137 545.498: E3 [A4]
+  m137 545.998: E2 G4
+  m137 546.498: E3 [G4]
+  m137 546.998: E2 A4 D#5
+  m137 547.498: E3 [A4 D#5]
+  m138 547.998: E2 G4 E5
+  m138 548.498: E3 [G4 E5]
+  m138 548.998: E2 D#5 A5
+  m138 549.498: E3 [D#5 A5]
+  m138 549.998: E2 E5 G5
+  m138 550.498: E3 [E5 G5]
+  m138 550.998: E2 A5 D#6
+  m138 551.498: E3 [A5 D#6]

@@ -13,14 +13,14 @@ use crate::practical::{Category, ExpertRuns, Nature, ReadingRuns};
 pub fn chord_category(expert: &ExpertRuns, judged: &ReadingRuns, place: &ChordPlace) -> Option<Category> {
     let frame = place.frame;
     let truth = expert.view.labels.get(frame).copied().flatten()?;
-    let Some(label) = judged.reading.labels[frame] else {
+    let Some(label) = judged.reading.label_at(frame) else {
         return Some(Category::Unexplained);
     };
     if is_identical_chord(&label, &truth) {
         return Some(Category::Right);
     }
     let credited = expert.view.credit_in(judged.reading, frame).map(|credit| credit.nature().category());
-    let spans = [judged.runs.span_at(frame), expert.runs.span_at(frame)];
+    let spans = [judged.reading.span_at(frame), expert.runs.span_at(frame)];
     let related = match chord_verdict(&truth, &label, place, spans) {
         ChordVerdict::Same => Category::Right,
         ChordVerdict::Respelled => Category::Rewritten,

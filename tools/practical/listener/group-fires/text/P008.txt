@@ -1,0 +1,54 @@
+P008: quartets-beethoven-ludwig-van-op074-1, time 162.0 (quarter notes from the start)
+moment to judge: time 162.0; the music is heard to time 170.0
+
+=== quartets-beethoven-ludwig-van-op074-1 around 162
+--- expert (main)
+m38       150.00   Eb: V7 [BbMm7]
+m39       152.00   Eb: I [EbM]
+m40       156.00   Eb: iv6/ii [Bbm]
+m40       158.00   Eb: ii64 [Fm]
+m41       160.00   Eb: vi [Cm]
+m41       162.00   Eb: ii6 [Fm]
+m42       164.00   Eb: I6 [EbM]
+m42       166.00   Bb: iv6 [Ebm]
+m43       168.00   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m38 150: Bb3 Bb4 D5 F5 Ab5
+  m38 150.5: Bb4 D5 F5 Ab5 [Bb3]
+  m38 151: Bb2 Bb4 D5 F5 Ab5
+  m38 151.5: Bb4 D5 F5 Ab5 [Bb2]
+  m39 152: Eb2 Eb3 Bb4 Eb5 G5
+  m39 152.5: Eb4 G4 [Eb2 Bb4 G5]
+  m39 153: Eb4 G4
+  m39 153.5: Eb4 G4
+  m39 154: Eb4 G4 Eb5
+  m39 154.5: Eb4 G4 [Eb5]
+  m39 155: Eb4 G4 G5
+  m39 155.5: Eb4 G4 [G5]
+  m40 156: Db4 F4 Bb4
+  m40 156.5: Db4 F4 [Bb4]
+  m40 157: Db4 F4 Db5
+  m40 157.5: Db4 F4 [Db5]
+  m40 158: C4 F4 Ab4 F5
+  m40 158.5: C4 F4 Ab4 [F5]
+  m40 159: C4 F4 Ab4 Ab5
+  m40 159.5: C4 F4 Ab4 [Ab5]
+  m41 160: C4 Eb4 G4 C5
+  m41 160.5: C4 Eb4 G4 [C5]
+  m41 161: C4 Eb4 G4 Eb5
+  m41 161.5: C4 Eb4 G4 [Eb5]
+  m41 162: Ab3 C4 F4 Ab5
+  m41 162.5: Ab3 C4 F4 [Ab5]
+  m41 163: Ab3 C4 F4 C6
+  m41 163.5: Ab3 C4 F4 [C6]
+  m42 164: G3 Bb3 Eb4 Eb6
+  m42 164.5: G3 Bb3 Eb4 [Eb6]
+  m42 165: G3 Bb3 Eb4 Eb5
+  m42 165.5: G3 Bb3 Eb4 [Eb5]
+  m42 166: Gb3 Bb3 Eb4 Bb5
+  m42 166.5: Gb3 Bb3 Eb4 [Bb5]
+  m42 167: Gb3 Bb3 Eb4 Bb4
+  m42 167.5: Gb3 Bb3 Eb4 [Bb4]
+  m43 168: F2 A3 F4 F5 F6
+  m43 169: A4 F5
+  m43 170: Gb4

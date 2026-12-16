@@ -1,0 +1,73 @@
+P018: variations-and-grounds-beethoven-ludwig-van-woo-72, time 777.500000000003 (quarter notes from the start)
+moment to judge: time 777.500000000003; the music is heard to time 785.500000000003
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 777.5
+--- expert (main)
+m256      766.00   C: I [CM]
+m258      771.00   C: IV64 [FM]
+m258      772.50   C: I [CM]
+m259      774.00   C: ii2 [Dmm7]
+m260      775.00   C: I [CM]
+m261      777.00   C: V [GM]
+m261      778.00   C: I64 [CM]
+m262      779.00   C: IV6 [FM]
+m262      780.00   C: I64 [CM]
+m263      781.00   C: ii65 [Dmm7]
+m263      782.00   C: V65/V [DMm7]
+m264      783.00   C: V [GM]
+m264      784.50   C: I/V [GM]
+--- expert (B)
+m256      766.00   C: I [CM]
+m258      771.00   C: IV64 [FM]
+m258      772.50   C: I [CM]
+m261      777.00   C: V [GM]
+m261      778.00   C: I64 [CM]
+m262      779.00   C: IV6 [FM]
+m262      780.00   C: I64 [CM]
+m263      781.00   C: ii6 [Dm]
+m263      782.00   C: V65/V [DMm7]
+m264      783.00   C: V [GM]
+m264      784.50   C: V6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m256 766: C2 C3 E3 G3 C4
+  m256 768.5: G4 E5
+  m257 769: C3 G4 E5
+  m257 769.5: C4 [G4 E5]
+  m257 770: C4
+  m257 770.5: C4 E4 C5
+  m258 771: C3 A4 F5
+  m258 771.5: C4 [A4 F5]
+  m258 772: C4
+  m258 772.5: C4 G4 E5
+  m259 773: G4 E5
+  m259 773.5: C4 [E5]
+  m259 774: F4 D5
+  m259 774.5: C4 [D5]
+  m259 774.75: C5 [C4]
+  m259 774.875: D5 [C4]
+  m260 775: E4 C5
+  m260 775.5: C4 [C5]
+  m260 776: C4
+  m260 776.5: C4 C5
+  m261 777: B3 D5
+  m261 777.5: G3
+  m261 778: C4 E5
+  m261 778.5: G3 [E5]
+  m261 778.75: D5 [G3]
+  m261 778.875: E5 [G3]
+  m262 779: A3 F5
+  m262 779.5: C4
+  m262 780: G3 E5
+  m262 780.5: C4 [E5]
+  m262 780.75: D5 [C4]
+  m262 780.875: E5 [C4]
+  m263 781: F3 D5
+  m263 781.5: C4
+  m263 782: F#3 D5
+  m263 782.5: C4
+  m264 783: G3 D5
+  m264 783.5: B3 [D5]
+  m264 784: D4
+  m264 784.5: G4 D5 D6
+  m265 785: C#5 C#6
+  m265 785.5: D5 D6

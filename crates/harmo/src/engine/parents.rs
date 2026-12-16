@@ -92,6 +92,7 @@ impl Exits {
         found.extend(beside);
         let charged = |parent: Parent| {
             let score = scored[parent.position].score;
+            crate::engine::unscored::touched("rival chord cost");
             let score = LayerScores { chord: score.chord - parent.cost, ..score };
             Predecessor { score, level: parent.level, ..scored[parent.position] }
         };
@@ -115,6 +116,7 @@ impl Exits {
         if margin <= 0.0 || self.histories.is_empty() {
             return vec![];
         }
+        crate::engine::unscored::touched("merged within margin");
         let best = scored[first.position].score.total();
         let mut prints: Vec<u64> = parents.iter().map(|p| self.histories[scored[p.position].exit]).collect();
         let spans = self.spans.get(scored[first.position].exit).copied();
@@ -168,6 +170,7 @@ impl Exits {
             let is_rival = |i: &usize| rival(*i).is_some_and(|r| r.is_rival_of(best_rival));
             let is_new = |i: &usize| !found.iter().any(|p| p.position == *i);
             if let Some(position) = best_in(&is_rival).filter(is_new) {
+                crate::engine::unscored::touched("rival chord cost");
                 let cost = rival(position).map_or(0.0, |r| r.cost);
                 found.push(Parent { position, cost, level: rival_level });
             }

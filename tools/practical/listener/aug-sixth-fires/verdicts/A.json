@@ -1,0 +1,258 @@
+[
+ {
+  "name": "C001",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "The moment sounds Gb2 Bb2 Db3 E3, a German sixth on Gb; III in bb (Db F Ab) has no Ab or F here and the wrong bass. Key: the bars before are in B-flat minor (Db, Gb in the i and V chords) and the German sixth belongs to that mode before the music turns to B-flat major."
+ },
+ {
+  "name": "C002",
+  "verdict": "doubtful",
+  "relation": "augmented sixth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "Gb Bb Db fit VI, but E3 (Fb) is held through the whole beat as a chord member and resolves outward to F, so a plain Gb triad strains. Key: the bars before are in B-flat minor (Db, Gb in the i and V chords) and the German sixth belongs to that mode before the music turns to B-flat major."
+ },
+ {
+  "name": "C003",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "wrong",
+  "reason": "The moment is a single chromatic bass note C#3 under the C6/D6 trill, in a run prolonging F7, not B D F over F. The passage is a dominant prolongation resolving to Bb major (F A C Eb to Bb D F), not G minor."
+ },
+ {
+  "name": "C004",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "The harmony is C3 A#3 with E and D#/E neighbours (G at 423.5); B natural never sounds, A# stands in its place, so VI7 (C E G B) is not the chord. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C005",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Over C3 A#3 the upper notes are E4/D#4; there is no B, and the A# is the augmented sixth resolving to B, so VI7 does not fit. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C006",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "key_verdict": "doubtful",
+  "reason": "Over F1 F2 the chord is A3 D#4 with E3/E4 held as pedal; no C sounds, so a German sixth is not formed. A minor rests on this one chord: the E major chord it resolves to is heard as the tonic of the surrounding E major passage."
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "The moment is D5 in a single-line chromatic run up from F2 over the dominant of Bb; no F# A C E chord sounds. Bb major is the key of the passage, the run leading back to F and Bb."
+ },
+ {
+  "name": "C008",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "Ab2 C F#3 sound with Eb5 Eb6 held through the beat, a full German sixth; the It6 omits the sustained Eb. The passage is in C, and the augmented sixth borrows from C minor before the C major I64 (G C E)."
+ },
+ {
+  "name": "C009",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "Over F1 F2 the chord is A3 D#4 (E3/E4 as pedal), an Italian sixth on F resolving to E. A minor rests on this one chord; the E chord it resolves to is the tonic of the surrounding E major passage."
+ },
+ {
+  "name": "C010",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "The moment sounds G3 B3 E#5, an augmented sixth over G; no F# bass or D. B minor is clear: it resolves to F# A# (V) and then B D over F#, F# C# E, all in B minor."
+ },
+ {
+  "name": "C011",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "key_verdict": "doubtful",
+  "reason": "F A D# with E pedal sound; no C, so not a German sixth. A minor rests on this one chord within an E major passage whose E chord is heard as tonic."
+ },
+ {
+  "name": "C012",
+  "verdict": "doubtful",
+  "relation": "augmented sixth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "Over C3 the held A#3 is a defining chord member (with E/D# above and G only later), so a plain C major triad ignores the sustained augmented sixth. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C013",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Cb4 Eb4 Cb5 A5/A6 form Cb Eb A, the Italian sixth in E-flat, moving to Bb. E-flat minor supplies the Cb; the passage cadences in E-flat with only this borrowing, so the minor key is a key it borrows from."
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "C3 A#3 with D#5/E5: no B natural sounds, the A# replaces it, so VI7 is not the chord. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "C3 A#3 D#4 (E4 next): no B natural, A# is the augmented sixth, so VI7 does not fit. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C016",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "C3 A#3 with D#5/E5: no B natural sounds, so VI7 (C E G B) is not the chord. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C017",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "Eb2 Eb3 G4 C#5 G5 form an Italian sixth; no A sounds (A4 arrives with the D chord), so Fr43 is not the chord. G minor rests on this chord and the D major that follows; the music then returns to C (B dim7 to C, F#dim7 to G to C)."
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "C3 A#3 E4 (G4 nearby): no B natural, A# is the augmented sixth resolving to B, so VI7 does not fit. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C019",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "A#3 E6 over C3: the A# stands where VI7 needs B, and B never sounds in the bar. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C020",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "doubtful",
+  "reason": "F1 F2 with A3 D#4 (E pedal) is the Italian sixth on F resolving to E. A minor rests on this one chord; E reads as tonic of the E major passage."
+ },
+ {
+  "name": "C021",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Cb4 Eb4 A4 alternating with Bb3 form the Italian sixth Cb Eb A, resolving to the Bb chord. E-flat minor supplies the Cb in an E-flat passage; it is the key borrowed from."
+ },
+ {
+  "name": "C022",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Gb2 Bb2 Db3 E3 is the German sixth on Gb resolving to the Bb cadential 64 over F. Key: the bars before are in B-flat minor (Db, Gb in the i and V chords) and the German sixth belongs to that mode before the music turns to B-flat major."
+ },
+ {
+  "name": "C023",
+  "verdict": "doubtful",
+  "relation": "augmented sixth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "C E G sound (G4 at 423.5) but the held A#3 is a chord member throughout, so a plain C triad strains. Key: C E G A# resolving to a B major chord is the German sixth of E minor going to V, and the preceding E major passage already borrowed bVI (C)."
+ },
+ {
+  "name": "C024",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "Only G3 B3 E#5 sound; the C# that Fr43 needs is absent. B minor: the chord resolves to F# A# and B D over F#, all B minor."
+ },
+ {
+  "name": "C025",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "wrong",
+  "reason": "A single chromatic bass note C#3 under C6/D6 in a run over the dominant of Bb; no G B D F chord. The passage resolves F7 to Bb major, not G minor."
+ },
+ {
+  "name": "C026",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "wrong",
+  "reason": "The moment is F#5 in a single-line chromatic run over the dominant of Bb; no F# A C E chord with E in the bass. The run prolongs F leading to Bb; G minor is not the key."
+ },
+ {
+  "name": "C027",
+  "verdict": "wrong",
+  "relation": "fifth added",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "Only Cb Eb A (with Bb neighbour) sound; no Gb, so a German sixth is not formed. E-flat minor supplies the Cb in an E-flat passage, the key borrowed from."
+ },
+ {
+  "name": "C028",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "G3 B3 E#5 is an augmented sixth over G, not B D F#. B minor is the key: it resolves to F# A# then B D over F#."
+ },
+ {
+  "name": "C029",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "key_verdict": "doubtful",
+  "reason": "F A D# with E pedal sound; no B, so not a French sixth. A minor rests on this one chord; E major is confirmed as tonic by the cadence to E G# B."
+ },
+ {
+  "name": "C030",
+  "verdict": "doubtful",
+  "relation": "fifth left out",
+  "confidence": "medium",
+  "key_verdict": "plausible",
+  "reason": "Gb2 Bb2 E3 fit an Italian sixth, but Db3 is held through the beat, making a full German sixth. Key: the bars before are in B-flat minor (Db, Gb in the i and V chords) and the German sixth belongs to that mode before the music turns to B-flat major."
+ },
+ {
+  "name": "C031",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Cb4 Eb4 Cb5 A5 sound; no F, so Fr43 is not formed. E-flat minor supplies the Cb in an E-flat passage, the key borrowed from."
+ },
+ {
+  "name": "C032",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "key_verdict": "plausible",
+  "reason": "Cb4 Eb4 A4 alternating with Bb3 form the Italian sixth resolving to Bb. E-flat minor supplies the Cb, the key borrowed from."
+ }
+]

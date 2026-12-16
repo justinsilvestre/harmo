@@ -3,7 +3,8 @@
 //!
 //! Each reading offered at a moment comes from the best hypothesis holding it (see `offered::holders`). That
 //! hypothesis's reading has its own cadences, found by the cadence detector on its segments as heard by then,
-//! and its own phrase endings, found by the phrase reader from those cadences and the score.
+//! and its own phrase endings, found by the phrase reader from those cadences and the score, or where the listener
+//! states offer the readings, by the conditions of `readers::phrase::conditions`.
 
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
@@ -14,7 +15,9 @@ use crate::readers::cadence::Cadence;
 use crate::readers::cadence::judgment::Judgment;
 use crate::readers::cadence::reader::judgments_heard;
 use crate::readers::phrase::Evidence;
+use crate::readers::phrase::conditions::{HeardCadence, ends_at_cadence, ends_phrase_now, heard_cadences};
 use crate::readers::phrase::listener::PhraseListener;
+use crate::readers::phrase::score::Weights;
 use crate::theory::label::Label;
 
 /// What the hypothesis behind one reading offered at a moment hears at that moment.
@@ -69,7 +72,7 @@ fn hear_moment(heard: &Heard, config: &OfferConfig) -> Vec<OfferedHearing> {
     let judged = |judgment: &&Judgment| {
         heard.is_over() || heard.end() > heard.slices()[judgment.cadence().slice].start + lag + 1e-6
     };
-    let hearings: Vec<OfferedHearing> = holders
+    let hearings: Vec<(OfferedHearing, Vec<HeardCadence>)> = holders
         .into_iter()
         .map(|(hypothesis, label)| {
             let judgments = judgments_heard(heard, hypothesis, lag);
@@ -82,7 +85,7 @@ fn hear_moment(heard: &Heard, config: &OfferConfig) -> Vec<OfferedHearing> {
                 .filter(|c| c.slice == heard.now())
                 .collect();
             let recalled = !pool.hypotheses.contains(&hypothesis);
-            OfferedHearing {
+            let hearing = OfferedHearing {
                 hypothesis,
                 label,
                 recalled,
@@ -90,11 +93,20 @@ fn hear_moment(heard: &Heard, config: &OfferConfig) -> Vec<OfferedHearing> {
                 alternatives,
                 ends_phrase: false,
                 cadences,
-            }
+            };
+            (hearing, judgments.iter().flat_map(|j| heard_cadences(j)).collect::<Vec<_>>())
         })
         .collect();
+    if config.offers_by_states(heard) {
+        let _unscored = crate::engine::unscored::forbid(true);
+        return hearings
+            .into_iter()
+            .map(|(hearing, cadences)| by_conditions(heard, hearing, &cadences))
+            .collect();
+    }
+    let hearings: Vec<OfferedHearing> = hearings.into_iter().map(|(hearing, _)| hearing).collect();
     let lists: Vec<&[Cadence]> = hearings.iter().map(|h| h.cadences.as_slice()).collect();
-    let endings = ends_phrase(heard, &lists);
+    let endings = ends_phrase(heard, &lists, &config.phrase_weights);
     hearings
         .into_iter()
         .zip(endings)
@@ -106,14 +118,26 @@ fn hear_moment(heard: &Heard, config: &OfferConfig) -> Vec<OfferedHearing> {
         .collect()
 }
 
+/// Marks whether the reading of a hearing ends a phrase at the moment, by the conditions alone, and keeps each half
+/// cadence heard in place of an authentic cadence only where it ends a phrase.
+fn by_conditions(heard: &Heard, hearing: OfferedHearing, cadences: &[HeardCadence]) -> OfferedHearing {
+    let ends_phrase = ends_phrase_now(heard, hearing.hypothesis, cadences);
+    let is_heard = |alternative: &Cadence| {
+        let mut heard_as = cadences.iter().filter(|c| c.tonic.is_some() && c.cadence == *alternative);
+        heard_as.any(|c| ends_at_cadence(heard, c))
+    };
+    let alternatives = hearing.alternatives.iter().filter(|a| is_heard(a)).copied().collect();
+    OfferedHearing { ends_phrase, alternatives, ..hearing }
+}
+
 /// Returns, for each list of cadences, whether the phrase reader, hearing the music heard so far with those
 /// cadences from the start, holds a division that ends a phrase at the moment. Readings that hear the same
 /// cadences share one reader.
-fn ends_phrase(heard: &Heard, lists: &[&[Cadence]]) -> Vec<bool> {
+fn ends_phrase(heard: &Heard, lists: &[&[Cadence]], weights: &Weights) -> Vec<bool> {
     let mut found: Vec<(&[Cadence], bool)> = Vec::new();
     for list in lists {
         if !found.iter().any(|(seen, _)| seen == list) {
-            let mut listener = PhraseListener::new(Evidence::ALL);
+            let mut listener = PhraseListener::weighing(Evidence::ALL, *weights);
             listener.hear(heard, list, heard.last());
             found.push((list, listener.endings_held(heard).contains(&heard.now())));
         }

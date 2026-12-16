@@ -1,0 +1,79 @@
+C067: quartets-beethoven-ludwig-van-op018-no1-4, measure 300, time 599.125 (quarter notes from the start)
+judging point: time 607.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7
+chord to judge: I64 in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no1-4 around 599.125
+--- expert (main)
+m296      591.50   F: V65/vi [AMm7]
+m297      592.00   F: vi [Dm]
+m297      593.50   F: V65/IV [FMm7]
+m298      594.00   F: IV [BbM]
+m299      597.50   F: ii6 [Gm]
+m300      598.00   F: I64 [FM]
+m300      599.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m296 591.25: A5
+  m296 591.5: C#4 A4 G5
+  m296 591.75: E5 [C#4 A4]
+  m297 592: D4 G5 [A4]
+  m297 592.25: F5 [D4 A4]
+  m297 592.5: D5 E5
+  m297 592.75: F5 [D5]
+  m297 593: G5
+  m297 593.25: F5
+  m297 593.5: A3 F4 Eb5
+  m297 593.75: C5 [A3 F4]
+  m298 594: Bb3 C#5 [F4]
+  m298 594.25: D5 [Bb3 F4]
+  m298 594.5: Eb5
+  m298 594.75: E5
+  m298 595: F5
+  m298 595.25: F#5
+  m298 595.5: G5
+  m298 595.75: Ab5
+  m299 596: Bb3 A5
+  m299 596.25: Bb5 [Bb3]
+  m299 596.5: F4 D5 B5
+  m299 596.75: C6 [F4 D5]
+  m299 597: Bb3 C#6
+  m299 597.25: D6 [Bb3]
+  m299 597.5: Bb4 D5 Bb5
+  m299 597.75: G5 [Bb4 D5]
+  m300 598: C4 G5
+  m300 598.25: F5 [C4]
+  m300 598.5: A4 C5 F5
+  m300 598.75: F5 [A4 C5]
+  m300 599: C3 F5   <== the moment, at time 599.125, while these notes sound
+  m300 599.25: E5 [C3]
+  m300 599.5: G4 Bb4 E5
+  m300 599.75: E5 [G4 Bb4]
+  m301 600: D5
+  m301 600.25: C5
+  m301 600.5: B4
+  m301 600.75: C5
+  m301 601: D5
+  m301 601.25: C5
+  m301 601.5: E3 Bb4 C6
+  m301 601.75: G4 [E3 C6]
+  m302 602: F3 Bb4 [C6]
+  m302 602.25: A4 [F3 C6]
+  m302 602.5: C4 G#4 F6
+  m302 602.75: A4 [C4 F6]
+  m302 603: F4 Bb4
+  m302 603.25: A4 [F4]
+  m302 603.5: C#3 G4 A5
+  m302 603.75: E4 [C#3 A5]
+  m303 604: D3 F4 G6
+  m303 604.25: F6 [D3 F4]
+  m303 604.5: A3 E6 [F4]
+  m303 604.75: F6 [A3 F4]
+  m303 605: D4 G6
+  m303 605.25: F6 [D4]
+  m303 605.5: A2 F4 E6
+  m303 605.75: C6 [A2 F4]
+  m304 606: Bb2 Eb6 [F4]
+  m304 606.25: D6 [Bb2 F4]
+  m304 606.5: F3 Bb4 C#6
+  m304 606.75: D6 [F3 Bb4]
+  m304 607: Bb3 Eb6   (last onset heard by the judging point)

@@ -1,15 +1,21 @@
 //! Judges the keys and chords offered by layer once settled, as the readings offered whole are judged, so that a
-//! change to what is offered by layer alone can fail the checks. Each key is judged as the reading of the best
-//! hypothesis that holds it, or for a key that no hypothesis offered holds, the first reading's chord in that key, by
-//! its key alone, as offered with no reading of the moment's chord in it (`Judged::Bare`); each chord as the reading that holds it, or for a figure heard at the
-//! beat its holder's reading with that figure, or for a chord that no hypothesis offered holds, the first reading's
-//! key and function with that chord, by its chord alone. The first of each layer is counted apart from the others,
-//! so that the keys and chords offered can be judged whatever their rank.
+//! change to what is offered by layer alone can fail the checks. Each key is judged as each reading held or offered
+//! that holds it, or for a key that no reading held or offered holds, as each such reading's chord in that key, by
+//! its key alone, as offered with no reading of the moment's chord in it (`Judged::Bare`); each chord as each reading
+//! that holds it, or for a figure heard at the beat each holder's reading with that figure, or for a chord that no
+//! reading holds, each reading's key and function with that chord, by its chord alone. The best verdict of each
+//! counts, as where a piece has two experts, so that no verdict depends on the order in which the readings are held
+//! or offered. Each reading is judged within the reading of the piece of the hypothesis it is drawn from: the one it
+//! is offered whole from, or else the first held that gives the moment it (`offered::contexts`). The first of each
+//! layer is counted apart from the others, for information.
 
+use crate::offered::contexts::Offer;
 use crate::practical::counts::CategoryCounts;
 use crate::practical::key::Judged;
-use crate::practical::tally::{OfferedVerdict, PieceExperts};
+use crate::practical::tally::{OfferedVerdict, PieceExperts, better_verdict};
+
 use crate::runner::{BenchPiece, EvalConfig, slice_values_by_frame};
+use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
 use harmo::offers::beat_figure::triad_of;
@@ -65,17 +71,17 @@ impl LayerAlternatives {
 }
 
 /// Counts the keys and chords offered by layer at each labelled frame, `config.offer_lag` after it, by verdict,
-/// from the reading that stands for each of them at each frame (`layer_readings`).
+/// from the readings that stand for each of them at each frame (`layer_readings`).
 pub fn layer_alternatives(
     analysis: &Analysis,
     piece: &BenchPiece,
-    readings: Vec<(Vec<LayerKey>, Vec<Label>)>,
+    readings: Vec<(Vec<HeldItem>, Vec<HeldItem>)>,
     (config, experts): (&EvalConfig, &PieceExperts),
 ) -> LayerAlternatives {
     let count = readings.len();
-    let (keys, chords): (Vec<Vec<LayerKey>>, Vec<Vec<Label>>) = readings.into_iter().unzip();
+    let (keys, chords): (Vec<Vec<HeldItem>>, Vec<Vec<HeldItem>>) = readings.into_iter().unzip();
     let (key_verdicts, chord_verdicts) =
-        (layer_key_verdicts(experts, &keys), experts.offered_verdicts(&chords));
+        (layer_verdicts_held(experts, &keys), layer_verdicts_held(experts, &chords));
     write_layer_sources(analysis, piece, (count, config), &chord_verdicts, experts);
     let mut counts = LayerAlternatives::default();
     for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {
@@ -88,20 +94,60 @@ pub fn layer_alternatives(
     counts
 }
 
-/// A key offered by layer: the reading that stands for it, and how its key is judged alone.
+/// A reading that stands for a key or chord offered by layer, and how its key is judged alone.
 pub type LayerKey = (Label, Judged);
 
-/// Returns the verdicts on the keys offered by layer at each frame, each key judged alone as it was offered.
-pub fn layer_key_verdicts(experts: &PieceExperts, keys: &[Vec<LayerKey>]) -> Vec<Vec<OfferedVerdict>> {
+/// A key or chord offered by layer: every reading that stands for it.
+pub type LayerItem = Vec<LayerKey>;
+
+/// A reading that stands for a key or chord offered by layer, with the readings held that give it the moment, and
+/// how its key is judged alone.
+pub type HeldKey = (Offer, Judged);
+
+/// A key or chord offered by layer: every reading that stands for it, with the readings held that give it.
+pub type HeldItem = Vec<HeldKey>;
+
+/// Returns the verdicts on the keys or chords offered by layer at each frame, as `layer_verdicts_held` does, each
+/// reading that stands for one judged alone over the frames where it stands for one (`Offer::alone`).
+pub fn layer_verdicts(experts: &PieceExperts, items: &[Vec<LayerItem>]) -> Vec<Vec<OfferedVerdict>> {
     let labels: Vec<Vec<Label>> =
-        keys.iter().map(|at| at.iter().map(|(label, _)| *label).collect()).collect();
-    let judged =
-        |frame: usize, rank: usize| keys[frame].get(rank).map_or(Judged::Alone, |(_, judged)| *judged);
-    experts.offered_verdicts_as(&labels, &judged)
+        items.iter().map(|at| at.iter().flatten().map(|(label, _)| *label).collect()).collect();
+    let mut offers = Offer::alone(&labels).into_iter().map(Vec::into_iter);
+    let held: Vec<Vec<HeldItem>> = items
+        .iter()
+        .map(|at| {
+            let mut offers = offers.next().into_iter().flatten();
+            let item =
+                |item: &LayerItem| item.iter().map(|(_, judged)| (offers.next().unwrap(), *judged)).collect();
+            at.iter().map(item).collect()
+        })
+        .collect();
+    layer_verdicts_held(experts, &held)
 }
 
-/// Returns the reading that stands for each key and each chord offered by layer for the slice heard now.
-pub fn layer_readings(heard: &Heard, config: &EvalConfig) -> (Vec<LayerKey>, Vec<Label>) {
+/// Returns the verdicts on the keys or chords offered by layer at each frame, one for each: each reading that stands
+/// for it judged as offered, its key judged alone as it was offered, and the best verdict on each layer counting.
+pub fn layer_verdicts_held(experts: &PieceExperts, items: &[Vec<HeldItem>]) -> Vec<Vec<OfferedVerdict>> {
+    let mut offers: Vec<Vec<Offer>> = Vec::with_capacity(items.len());
+    let mut judged: Vec<Vec<Judged>> = Vec::with_capacity(items.len());
+    for at in items {
+        let readings = at.iter().flatten();
+        offers.push(readings.clone().map(|(offer, _)| offer.clone()).collect());
+        judged.push(readings.map(|(_, judged)| *judged).collect());
+    }
+    let verdicts = experts.offered_verdicts_as(&offers, &|frame, index| judged[frame][index]);
+    // Where the main expert gives no label, nothing is judged at the frame.
+    let frame_verdicts = |(at, verdicts): (&Vec<HeldItem>, Vec<OfferedVerdict>)| {
+        let mut verdicts = verdicts.into_iter();
+        at.iter()
+            .filter_map(|item| verdicts.by_ref().take(item.len()).reduce(better_verdict))
+            .collect::<Vec<_>>()
+    };
+    items.iter().zip(verdicts).map(frame_verdicts).collect()
+}
+
+/// Returns the readings that stand for each key and each chord offered by layer for the slice heard now.
+pub fn layer_readings(heard: &Heard, config: &EvalConfig) -> (Vec<LayerItem>, Vec<LayerItem>) {
     let Some(pool) = OfferPool::for_offers(heard, &config.offers) else {
         return (vec![], vec![]);
     };
@@ -115,39 +161,90 @@ pub fn layer_readings_of(
     heard: &Heard,
     config: &EvalConfig,
     (whole, offers): (&[Label], &LayerOffers),
-) -> (Vec<LayerKey>, Vec<Label>) {
+) -> (Vec<LayerItem>, Vec<LayerItem>) {
+    let (keys, chords, _) = layer_readings_sourced(heard, config, (whole, offers));
+    let drop = |items: Vec<SourcedItem>| -> Vec<LayerItem> {
+        items
+            .into_iter()
+            .map(|item| item.into_iter().map(|(label, judged, _)| (label, judged)).collect())
+            .collect()
+    };
+    (drop(keys), drop(chords))
+}
+
+/// A reading that stands for a key or chord offered by layer, how its key is judged alone, and the reading held or
+/// offered whole that it is drawn from.
+pub type SourcedKey = (Label, Judged, Label);
+
+/// A key or chord offered by layer: every reading that stands for it, each with the reading it is drawn from.
+pub type SourcedItem = Vec<SourcedKey>;
+
+/// The hypotheses held, each with its reading of the moment.
+pub type HeldReadings = Vec<(KeyHypothesisId, Option<Label>)>;
+
+/// Returns what `layer_readings_of` returns, each reading with the reading held or offered whole that it is drawn
+/// from, and the hypotheses held that the readings held are read from, each with its reading of the moment.
+pub fn layer_readings_sourced(
+    heard: &Heard,
+    config: &EvalConfig,
+    (whole, offers): (&[Label], &LayerOffers),
+) -> (Vec<SourcedItem>, Vec<SourcedItem>, HeldReadings) {
     let (Some(pool), Some((_, candidates))) =
         (OfferPool::for_offers(heard, &config.offers), layer_candidates(heard, &config.offers))
     else {
-        return (vec![], vec![]);
+        return (vec![], vec![], vec![]);
     };
-    let held: Vec<Label> = match config.offers.offers_by_states(heard) {
-        true => pool.readings.iter().flatten().copied().collect(),
-        false => candidates.into_iter().filter_map(|n| heard.reading_at(n, heard.now())).collect(),
+    let holders: Vec<(KeyHypothesisId, Option<Label>)> = match config.offers.offers_by_states(heard) {
+        true => pool.read_hypotheses().collect(),
+        false => candidates.into_iter().map(|n| (n, heard.reading_at(n, heard.now()))).collect(),
     };
-    let find = |holds: &dyn Fn(&Label) -> bool| held.iter().chain(whole).find(|l| holds(l)).copied();
-    let in_key = |key: Key| {
-        let first = held.first().or(whole.first())?;
-        Some((Label::new(key, None, first.chord(), first.bass()), Judged::Bare))
+    let held: Vec<Label> = holders.iter().filter_map(|(_, label)| *label).collect();
+    let mut readings: Vec<Label> = Vec::new();
+    for &label in held.iter().chain(whole) {
+        if !readings.contains(&label) {
+            readings.push(label);
+        }
+    }
+    let every = |holds: &dyn Fn(&Label) -> bool| -> Vec<(Label, Label)> {
+        readings.iter().filter(|l| holds(l)).map(|&l| (l, l)).collect()
     };
-    let keys = offers
-        .keys
-        .iter()
-        .filter_map(|&key| find(&|l| l.key == key).map(|l| (l, Judged::Alone)).or_else(|| in_key(key)))
-        .collect();
+    let as_judged = |labels: Vec<(Label, Label)>, judged: Judged| -> SourcedItem {
+        let mut item: SourcedItem = Vec::new();
+        for (label, source) in labels {
+            if !item.iter().any(|(l, _, s)| *l == label && *s == source) {
+                item.push((label, judged, source));
+            }
+        }
+        item
+    };
+    let key = |key: Key| {
+        let holders = every(&|l| l.key == key);
+        match holders.is_empty() {
+            false => as_judged(holders, Judged::Alone),
+            true => {
+                let in_key = readings.iter().map(|l| (Label::new(key, None, l.chord(), l.bass()), *l));
+                as_judged(in_key.collect(), Judged::Bare)
+            }
+        }
+    };
     let chord = |chord: ChordName| {
         let in_harmony = |l: &Label| l.root == chord.root && triad_of(l.quality) == triad_of(chord.quality);
-        find(&|l| ChordName::of(l) == chord)
-            .or_else(|| {
-                find(&in_harmony).map(|l| Label { quality: chord.quality, inversion: chord.inversion, ..l })
-            })
-            .or_else(|| {
-                let named = Chord::new(chord.root, chord.quality);
-                let bass = named.members().nth(chord.inversion as usize).unwrap_or(chord.root);
-                held.first().or(whole.first()).map(|l| Label::new(l.key, l.tonicized, named, bass))
-            })
+        let named = every(&|l| ChordName::of(l) == chord);
+        let labels = if !named.is_empty() {
+            named
+        } else if readings.iter().any(in_harmony) {
+            let refigured = |l: &Label| Label { quality: chord.quality, inversion: chord.inversion, ..*l };
+            readings.iter().filter(|l| in_harmony(l)).map(|l| (refigured(l), *l)).collect()
+        } else {
+            let named = Chord::new(chord.root, chord.quality);
+            let bass = named.members().nth(chord.inversion as usize).unwrap_or(chord.root);
+            readings.iter().map(|l| (Label::new(l.key, l.tonicized, named, bass), *l)).collect()
+        };
+        as_judged(labels, Judged::Alone)
     };
-    (keys, offers.chords.iter().filter_map(|&c| chord(c)).collect())
+    let keys = offers.keys.iter().map(|&k| key(k)).filter(|item| !item.is_empty()).collect();
+    let chords = offers.chords.iter().map(|&c| chord(c)).filter(|item| !item.is_empty()).collect();
+    (keys, chords, holders)
 }
 
 /// Writes, where `HARMO_OFFER_SOURCES` names a directory, one line per chord offered by layer at each labelled frame:

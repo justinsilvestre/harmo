@@ -88,10 +88,9 @@ impl Nature {
     }
 }
 
-/// A reading with the runs of its equal labels.
+/// A reading judged against an expert's, its runs of equal labels found with it (`JudgedReading::span_at`).
 pub struct ReadingRuns<'a> {
     pub reading: &'a JudgedReading<'a>,
-    pub runs: &'a LabelRuns,
 }
 
 /// An expert's analysis with the runs of its equal labels.
@@ -156,7 +155,7 @@ pub fn kind_against(
 ) -> Option<Kind> {
     let frame = place.frame;
     let truth = expert.view.labels.get(frame).copied().flatten()?;
-    let Some(label) = judged.reading.labels[frame] else {
+    let Some(label) = judged.reading.label_at(frame) else {
         return Some(Kind::Unread);
     };
     let credited = expert.view.credit_in(judged.reading, frame).map(credited_kind);
@@ -167,7 +166,7 @@ pub fn kind_against(
     let layered = if key == KeyVerdict::Respelled && label.figure() == truth.figure() {
         Kind::KeyRespelled
     } else {
-        let spans = [judged.runs.span_at(frame), expert.runs.span_at(frame)];
+        let spans = [judged.reading.span_at(frame), expert.runs.span_at(frame)];
         combine(key, chord_verdict(&truth, &label, place, spans), refinements.joint_unexplained)
     };
     Some(credited.filter(|kind| kind.category() <= layered.category()).unwrap_or(layered))

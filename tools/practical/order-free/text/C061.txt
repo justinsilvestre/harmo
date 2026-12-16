@@ -1,0 +1,26 @@
+C061: quartets-beethoven-ludwig-van-op018-no6-1, measure 144, time 577.375 (quarter notes from the start)
+judging point: time 585.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7
+chord to judge: V7 in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-1 around 577.375
+--- expert (main)
+m143      572.00   F: I [FM]
+m144      576.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m142 570: G4 Bb4
+  m142 571: C4 G4
+  m143 572: F3 A4 C5
+  m143 573: C3 F4 [C5]
+  m143 574: F3 A3 A4 [C5]
+  m143 575: C3 F3 F4 [C5]
+  m144 576: G3 Bb4 [C5]
+  m144 577: C3 E4 [C5]   <== the moment, at time 577.375, while these notes sound
+  m144 578: G3 Bb3 Bb4 [C5]
+  m144 579: C3 G3 E4 [C5]
+  m145 580: A3 C5 [C5]
+  m145 581: F3 F4 [C5]
+  m145 582: A3 C4 C5 F5
+  m145 583: F3 A3 F4 [F5]
+  m146 584: Bb3 Db4 Db5 [F5]
+  m146 585: F3 Bb3 F4 [F5]   (last onset heard by the judging point)

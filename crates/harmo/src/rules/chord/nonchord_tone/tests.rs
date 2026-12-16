@@ -191,9 +191,9 @@ fn a_pedal_across_a_short_rest_dates_from_before_the_rest() {
 }
 
 #[test]
-fn a_note_after_a_long_rest_begins_its_own_pedal() {
-    let slices = line(&[C4, None, None, None, C4]);
-    assert_eq!(pedal_onset(&slices, 4, &slices[4].notes[0]), 4);
+fn a_pedal_across_a_long_rest_dates_from_before_the_rest() {
+    let slices = line(&[E4, C4, None, None, None, C4]);
+    assert_eq!(pedal_onset(&slices, 5, &slices[5].notes[0]), 1);
 }
 
 #[test]
@@ -224,4 +224,21 @@ fn an_octave_is_a_leap_for_any_kind_but_the_pedal_point() {
 fn struck_kind_over_pedal(names: &[Option<(&str, i32)>], index: usize) -> Option<NonchordKind> {
     let slices = line(names);
     NoteLine::of(&slices, index, &slices[index].notes[0]).kind(false, true)
+}
+
+/// Returns whether the note at slice `index` of the line and the note it leaps to neighbour the note after them.
+fn neighbours_next_pitch(names: &[Option<(&str, i32)>], index: usize) -> bool {
+    let slices = line(names);
+    let pitch = slices[index + 2].notes[0];
+    NoteLine::of(&slices, index, &slices[index].notes[0]).neighbours(&pitch)
+}
+
+#[test]
+fn a_note_after_a_rest_leaping_to_the_other_neighbour_of_the_next_note_neighbours_it() {
+    assert!(neighbours_next_pitch(&[None, D4, B3, C4], 1));
+}
+
+#[test]
+fn a_note_after_a_rest_whose_line_comes_to_a_third_away_does_not_neighbour_it() {
+    assert!(!neighbours_next_pitch(&[None, D4, A3, B3], 1));
 }

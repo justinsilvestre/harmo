@@ -1,0 +1,354 @@
+[
+ {
+  "name": "C001",
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "time": 188.5,
+  "measure": "55",
+  "judging_point": 196.5,
+  "experts": [
+   "a: i6"
+  ],
+  "chord": "VI64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-10a",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "C: V/vi"
+  ],
+  "chord": "I65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "textbooks-reger-max-modulation-43b",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "c: V6/V"
+  ],
+  "chord": "iv43 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "textbooks-reger-max-modulation-44b",
+  "time": 1.25,
+  "measure": "1",
+  "judging_point": 9.25,
+  "experts": [
+   "c: V6/V"
+  ],
+  "chord": "iv43 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "time": 109.5,
+  "measure": "34",
+  "judging_point": 117.5,
+  "experts": [
+   "C: I6"
+  ],
+  "chord": "viio/IV in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "early-choral-bach-johann-sebastian-chorales-232",
+  "time": 30.5,
+  "measure": "8",
+  "judging_point": 38.5,
+  "experts": [
+   "F: I6"
+  ],
+  "chord": "i2 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 248.0,
+  "measure": "63",
+  "judging_point": 256.0,
+  "experts": [
+   "e: iv64"
+  ],
+  "chord": "Ger43 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-10a",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "C: V/vi"
+  ],
+  "chord": "iii64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "time": 14.0,
+  "measure": "4",
+  "judging_point": 22.0,
+  "experts": [
+   "a: i64"
+  ],
+  "chord": "V43/V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 28.0,
+  "measure": "8",
+  "judging_point": 36.0,
+  "experts": [
+   "Bb: V65"
+  ],
+  "chord": "iii7 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "quartets-beethoven-ludwig-van-op131-2",
+  "time": 9.5,
+  "measure": "2",
+  "judging_point": 17.5,
+  "experts": [
+   "D: IV"
+  ],
+  "chord": "V in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-10a",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "C: V/vi"
+  ],
+  "chord": "viio/iii in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 9.5,
+  "measure": "4",
+  "judging_point": 17.5,
+  "experts": [
+   "A: V7"
+  ],
+  "chord": "IV7 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "textbooks-reger-max-modulation-40",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "gb: V65"
+  ],
+  "chord": "VI6 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "early-choral-bach-johann-sebastian-chorales-232",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "d: i"
+  ],
+  "chord": "vi in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 198.0,
+  "measure": "50",
+  "judging_point": 206.0,
+  "experts": [
+   "a: iv64"
+  ],
+  "chord": "V/iv in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "textbooks-reger-max-modulation-43a",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "c: V6/V"
+  ],
+  "chord": "Ger43 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "A: V7/IV"
+  ],
+  "chord": "V7/IV in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "time": 111.0,
+  "measure": "34",
+  "judging_point": 119.0,
+  "experts": [
+   "F: I7"
+  ],
+  "chord": "I in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "time": 16.0,
+  "measure": "5",
+  "judging_point": 24.0,
+  "experts": [
+   "d: V/VII"
+  ],
+  "chord": "I6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "textbooks-reger-max-modulation-42b",
+  "time": 1.25,
+  "measure": "1",
+  "judging_point": 9.25,
+  "experts": [
+   "c: V6/V"
+  ],
+  "chord": "It6 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "textbooks-reger-max-modulation-40",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 11.0,
+  "experts": [
+   "gb: V65"
+  ],
+  "chord": "It6 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "textbooks-reger-max-modulation-19",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "Cb: V6/V"
+  ],
+  "chord": "Ger43 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "time": 190.0,
+  "measure": "48",
+  "judging_point": 198.0,
+  "experts": [
+   "d: V6"
+  ],
+  "chord": "V6/vi in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "early-choral-bach-johann-sebastian-chorales-334",
+  "time": 38.0,
+  "measure": "13",
+  "judging_point": 46.0,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "I6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "textbooks-reger-max-modulation-42a",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "c: V6/V"
+  ],
+  "chord": "iv43 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 28.0,
+  "measure": "8",
+  "judging_point": 36.0,
+  "experts": [
+   "Bb: V65"
+  ],
+  "chord": "viio/V in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "textbooks-reger-max-modulation-44a",
+  "time": 1.25,
+  "measure": "1",
+  "judging_point": 9.25,
+  "experts": [
+   "c: V6/V"
+  ],
+  "chord": "iv43 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "early-choral-bach-johann-sebastian-chorales-334",
+  "time": 30.0,
+  "measure": "10",
+  "judging_point": 38.0,
+  "experts": [
+   "D: vi"
+  ],
+  "chord": "V7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "time": 8.0,
+  "measure": "3",
+  "judging_point": 16.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "viiø2/V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-03",
+  "time": 146.0,
+  "measure": "37",
+  "judging_point": 154.0,
+  "experts": [
+   "G: v"
+  ],
+  "chord": "I64 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt",
+  "time": 36.0,
+  "measure": "13",
+  "judging_point": 44.0,
+  "experts": [
+   "c: i64"
+  ],
+  "chord": "i43 in c (C minor), as a Roman numeral"
+ }
+]

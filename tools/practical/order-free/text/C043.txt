@@ -1,0 +1,69 @@
+C043: variations-and-grounds-mozart-wolfgang-amadeus-k501, measure 130, time 258.5 (quarter notes from the start)
+judging point: time 266.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: bVI | G: bVI
+chord to judge: IV7 in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k501 around 258.5
+--- expert (main)
+m126      250.50   G: I [GM]
+m126      251.75   G: i [Gm]
+m128      254.50   G: bVI [EbM]
+--- expert (B)
+m126      250.50   G: I [GM]
+m126      251.75   G: i [Gm]
+m128      254.50   G: bVI [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m126 250.5: G2 D4 G4 B4 G5
+  m126 250.625: D5 [G2 D4 G4 B4]
+  m126 250.75: G5 [G2 D4 G4 B4]
+  m126 250.875: B5 [G2 D4 G4 B4]
+  m126 251: D6 [G2 D4 G4 B4]
+  m126 251.125: B5 [G2 D4 G4 B4]
+  m126 251.25: D6 [G2 D4 G4 B4]
+  m126 251.375: B5 [G2 D4 G4 B4]
+  m126 251.5: G5
+  m126 251.75: G3 D4 G4 B4 [G5]
+  m126 252: G3 D4 G4 B4
+  m126 252.25: G3 D4 G4 B4
+  m127 252.5: G3 D4 G4 Bb4 G5
+  m127 252.625: D5 [G3 D4 G4 Bb4]
+  m127 252.75: G5 [G3 D4 G4 Bb4]
+  m127 252.875: Bb5 [G3 D4 G4 Bb4]
+  m127 253: D6 [G3 D4 G4 Bb4]
+  m127 253.125: Bb5 [G3 D4 G4 Bb4]
+  m127 253.25: D6 [G3 D4 G4 Bb4]
+  m127 253.375: Bb5 [G3 D4 G4 Bb4]
+  m127 253.5: G5
+  m127 253.75: G3 D4 G4 Bb4 [G5]
+  m127 254: G3 D4 G4 Bb4
+  m127 254.25: G3 D4 G4 Bb4
+  m128 254.5: Eb2 G3 Eb4 G4 Bb4
+  m128 255.5: G2 [G3]
+  m128 256: Bb2 [G3]
+  m129 256.5: Eb2 Eb3 G3 Bb3 Eb4
+  m129 257.5: G4 [Eb2 Eb3 G3 Bb3]
+  m129 258: Bb4 [Eb2 Eb3 G3 Bb3]
+  m130 258.5: Eb4 G4 Eb5 [Eb2 Eb3 G3 Bb3]   <== the moment
+  m130 259: G5 [Eb2 Eb3 G3 Bb3 Eb4 G4]
+  m130 259.5: Bb5 [Eb2 Eb3 G3 Bb3 Eb4 G4]
+  m130 259.875: A5 [Eb2 Eb3 G3 Bb3 Eb4 G4]
+  m130 260: G5 [Eb2 Eb3 G3 Bb3 Eb4 G4]
+  m130 260.125: F5 [Eb2 Eb3 G3 Bb3 Eb4 G4]
+  m130 260.25: Eb5 [Eb2 Eb3 G3 Bb3 Eb4 G4]
+  m130 260.375: D5 [Eb2 Eb3 G3 Bb3 Eb4 G4]
+  m131 260.5: Eb4 C#5
+  m131 261: Bb4 C#5 [Eb4]
+  m131 261.5: A4 C#5 [Eb4]
+  m131 262: G4 C#5 [Eb4]
+  m132 262.5: D3 D4 F#4 D5
+  m132 263: C3 D4 [F#4]
+  m132 263.25: D5 [C3 D4 F#4]
+  m132 263.5: B2 G4 Eb5 [D4]
+  m132 263.75: E5 [B2 D4 G4]
+  m132 264: A2 D4 C5 F5
+  m132 264.25: F#5 [A2 D4 C5]
+  m133 264.5: G2 D4 B4 G5
+  m133 265: B5
+  m133 265.5: D3 D4 F#4 C5 D5 A5
+  m133 266: F#5
+  m134 266.5: G3 D4 G4 B4 D5 D6   (last onset heard by the judging point)
