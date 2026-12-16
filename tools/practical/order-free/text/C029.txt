@@ -1,0 +1,25 @@
+C029: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 224, time 894.5 (quarter notes from the start)
+judging point: time 902.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: i
+chord to judge: i6 in f (F minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 894.5
+--- expert (main)
+m223      888.00   f: i [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m222 886.998: F4 Ab4 G5 [C4]
+  m223 887.998: C4 Ab5
+  m223 888.998: F4 Ab4 [C4 Ab5]
+  m223 889.998: F4 Ab4 [C4 Ab5]
+  m223 890.998: F4 Ab4 F5 [C4]
+  m224 891.998: C4 Ab5
+  m224 892.998: F4 Ab4 [C4 Ab5]
+  m224 893.998: F4 Ab4 [C4 Ab5]   <== the moment, at time 894.5, while these notes sound
+  m224 894.998: F4 Ab4 F5 [C4]
+  m225 895.998: C4 E5
+  m225 896.998: C3 G4 Bb4 [C4]
+  m225 897.998: G3 G4 Bb4 [C4]
+  m225 898.998: Ab3 G4 Bb4 [C4]
+  m226 899.998: Bb3 C4
+  m226 900.998: G4 Bb4 C5 [C4]
+  m226 901.998: G4 Bb4 Bb5 [C4]   (last onset heard by the judging point)

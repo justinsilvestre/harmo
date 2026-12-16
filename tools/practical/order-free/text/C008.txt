@@ -1,0 +1,29 @@
+C008: quartets-beethoven-ludwig-van-op018-no4-4, measure 191, time 772.125 (quarter notes from the start)
+judging point: time 780.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V
+chord to judge: i64 in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-4 around 772.125
+--- expert (main)
+m190      767.50   c: i64 [Cm]
+m191      771.50   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m189 764.5: Eb4 C5 [F#4]
+  m189 765: D4 D5 [F#4]
+  m189 765.5: C4 Eb5 [F#4]
+  m189 766.5: C4 Eb5 [F#4]
+  m190 767.5: G2 G4
+  m190 768.5: Eb4 C5 [G4]
+  m190 769: D4 D5 [G4]
+  m190 769.5: C4 Eb5 [G4]
+  m190 770.5: C4 Eb5 [G4]
+  m191 771.5: G2 G3   <== the moment, at time 772.125, while these notes sound
+  m191 772.5: D4 B4 [G3]
+  m191 773: C4 C5 [G3]
+  m191 773.5: B3 D5 [G3]
+  m191 774.5: B3 D5 [G3]
+  m192 775.5: C3 C4 C5
+  m192 776.5: Eb5
+  m192 777.5: G3 Eb4 [Eb5]
+  m192 778.5: G2 C5 [G3 Eb4]
+  m193 779.5: D3 F4 B4 [G3]   (last onset heard by the judging point)

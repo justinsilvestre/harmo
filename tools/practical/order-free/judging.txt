@@ -1,0 +1,52 @@
+Judging how a reading differs from an expert's: instructions for a judge
+
+You are judging as an experienced musician and theory teacher would. Each place is one moment in a piece of
+music. A reading is proposed for that moment: a chord in a key, written as a Roman numeral in that key, such as
+"V65 in G (G major)". Beside it are the labels that one or two expert analysts wrote there. Decide, from the notes,
+how the proposed reading stands against the expert's, once a listener has heard the music up to the judging point,
+8 quarter notes after the moment.
+
+A listener does not settle how they hear a moment as it sounds. They make sense of it from what follows, so the
+music between the moment and the judging point counts as evidence. Nothing after the judging point does: you are
+not shown it, and you should not guess at it.
+
+What you are given for each place NAME:
+
+- PLACES.json: the piece, the measure, the time of the moment in quarter notes from the start of the piece, the
+  judging point, the experts' labels at the moment (two labels where the piece has two experts) and the reading to
+  judge ("chord").
+- text/NAME.txt: the same place as text. It lists each expert's Roman-numeral labels over the bars before the
+  moment, up to the moment, and at every onset the notes struck there and, in brackets, the notes still sounding
+  from before (each lowest first, with octaves). Read the notes here: they are exact. The onset whose notes sound at
+  the moment, the last at or before it, is marked "<== the moment"; where the moment falls after that onset,
+  the mark gives the moment's time, and what sounds at the moment is the notes struck there with those in
+  brackets. The notes run on to the judging point and stop there. The experts' labels after the
+  moment are not shown; read that music from the notes.
+
+Answer for each place:
+
+1. "verdict", one of:
+   - "same": the reading says the same thing about the harmony as the expert's label, only written another way. A
+     musician who holds one would accept the other as a different way of writing their own hearing, not as a
+     different hearing.
+   - "another hearing": the reading hears the moment differently from the expert, in its key, its chord, its bass,
+     or how much it labels, and a competent musician could hold it from these notes as well as the expert's. The
+     two are different answers to a question that the notes leave open.
+   - "less usual": the reading can be held, but most musicians and textbooks would prefer the expert's here; it
+     goes against the usual practice rather than against the notes.
+   - "wrong": a competent musician would reject it from the notes: its chord, its bass or its key does not fit
+     what sounds at the moment and around it.
+   - "expert questionable": the expert's label itself seems wrong here, so that the comparison says little.
+   Decide from the notes and from your own knowledge of harmony. Do not defer to the experts.
+
+2. "difference": in a few words, how the reading differs from the expert's label, such as "another inversion",
+   "seventh added", "another key", "another chord", "same chord, another numeral".
+
+Write your answers as a JSON list, one object per place, in the order given:
+
+  {"name": "C001", "verdict": "same" | "another hearing" | "less usual" | "wrong" | "expert questionable",
+   "difference": "...",
+   "confidence": "high" | "medium" | "low",
+   "reason": "one or two sentences naming the notes that decided it"}
+
+Judge every place you are given. Work through them one at a time: read the text file first, then decide.

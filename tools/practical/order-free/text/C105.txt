@@ -1,0 +1,81 @@
+C105: variations-and-grounds-mozart-wolfgang-amadeus-k501, measure 89, time 177 (quarter notes from the start)
+judging point: time 185 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V | g: V
+chord to judge: i64 in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k501 around 177
+--- expert (main)
+m85       169.50   g: V [DM]
+m86       170.50   g: iv [Cm]
+m86       171.50   g: V [DM]
+m86       172.00   g: i [Gm]
+m87       173.00   g: V7 [DMm7]
+m88       174.50   g: V2/iv [GMm7]
+m88       175.00   g: IV6 [CM]
+m88       175.50   g: iv65 [Cmm7]
+m88       176.00   g: viio7/V [C#dd7]
+m89       176.50   g: V [DM]
+--- expert (B)
+m85       169.50   g: V [DM]
+m86       170.50   g: iv [Cm]
+m86       171.50   g: V [DM]
+m86       172.00   g: i [Gm]
+m87       173.00   g: V7 [DMm7]
+m88       174.50   g: V2/iv [GMm7]
+m88       175.00   g: IV6 [CM]
+m88       176.00   g: viio7/V [C#dd7]
+m89       176.50   g: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m85 169.5: D4 F#4 A4 D5
+  m85 170: D4 F#4 A4 D5
+  m86 170.5: C4 G4 C5 F5
+  m86 171: Eb5 [C4 G4 C5]
+  m86 171.5: D4 F#4 A4 D5
+  m86 172: D5
+  m87 172.5: Bb5
+  m87 173: C4 Eb4 A5
+  m87 173.5: C5 Eb5 Ab5
+  m87 174: D2 A4 D5 F#5 [C5]
+  m88 174.5: F3 G4 B4 G5 [D5]
+  m88 175: E3 C5 [G4 G5]
+  m88 175.25: A5 [E3 G4 C5]
+  m88 175.5: Eb3 Bb5 [G4]
+  m88 176: C#3 Bb4 E5 G5 Bb5
+  m88 176.375: G4 [C#3 E5 G5 Bb5]
+  m89 176.5: D3 D4 D5 G5 Bb5
+  m89 177: Bb4 D5 [D3 D4 Bb5]   <== the moment
+  m89 177.25: C6 [D3 D4 Bb4 D5]
+  m89 177.5: G4 Bb4 D6
+  m89 178: D3 C4 F#4 A4 D6
+  m90 178.5: G3 Bb3 G4 G5
+  m90 179: D3
+  m90 179.5: G2
+  m90 180: B4
+  m91 180.5: G2 D3 G3 B3 D4 G4 B4 D5 G5 B5 D6
+  m91 180.667: B2 [D3 G3 B3 D4 G4 B4 D5 G5 B5 D6]
+  m91 180.833: A2 [D3 G3 B3 D4 G4 B4 D5 G5 B5 D6]
+  m91 181: B2
+  m91 181.167: A2
+  m91 181.333: G2
+  m91 181.5: A2 D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5
+  m91 181.667: C3 [D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5]
+  m91 181.833: B2 [D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5]
+  m91 182: C3
+  m91 182.167: B2
+  m91 182.333: A2
+  m92 182.5: B2 D3 G3 B3 D4 G4 B4 D5 G5
+  m92 182.667: D3 [D3 G3 B3 D4 G4 B4 D5 G5]
+  m92 182.833: C3 [D3 G3 B3 D4 G4 B4 D5 G5]
+  m92 183: B2 [D3 G3 B3 D4 G4 B4 D5 G5]
+  m92 183.167: C3 [D3 G3 B3 D4 G4 B4 D5 G5]
+  m92 183.333: A2 [D3 G3 B3 D4 G4 B4 D5 G5]
+  m92 183.5: G2
+  m92 183.667: D3
+  m92 183.833: C3
+  m92 184: B2 D3 G3 B3 D4 G4 B4 D5 G5 B5
+  m92 184.167: A2 [D3 G3 B3 D4 G4 B4 D5 G5 B5]
+  m92 184.333: G2 [D3 G3 B3 D4 G4 B4 D5 G5 B5]
+  m93 184.5: D2 D3 F#3 A3 D4 F#4 A4 D5 F#5 A5 D6
+  m93 184.667: F#2 [D3 F#3 A3 D4 F#4 A4 D5 F#5 A5 D6]
+  m93 184.833: E2 [D3 F#3 A3 D4 F#4 A4 D5 F#5 A5 D6]
+  m93 185: F#2   (last onset heard by the judging point)

@@ -1,0 +1,117 @@
+C100: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 356, time 1074.62 (quarter notes from the start)
+judging point: time 1082.62 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7 | F: V7
+chord to judge: I64 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 1074.62
+--- expert (main)
+m354     1068.50   F: V [CM]
+m355     1071.50   F: I [FM]
+m355     1072.50   F: vi [Dm]
+m355     1073.50   F: ii6 [Gm]
+m356     1074.50   F: V7 [CMm7]
+--- expert (B)
+m354     1068.50   F: V [CM]
+m355     1071.50   F: I [FM]
+m355     1072.50   F: vi [Dm]
+m355     1073.50   F: ii6 [Gm]
+m356     1074.50   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m353 1067.25: G2
+  m353 1067.31: A2
+  m353 1067.38: Bb2
+  m353 1067.41: C3
+  m353 1067.44: D3
+  m353 1067.47: E3
+  m353 1067.5: F3
+  m353 1067.58: A3 [F3]
+  m353 1067.67: C4 [F3]
+  m353 1067.75: F4 [F3]
+  m353 1067.83: C4 [F3]
+  m353 1067.92: A4 [F3]
+  m353 1068: F4
+  m353 1068.08: C5
+  m353 1068.17: A4
+  m353 1068.25: F5
+  m353 1068.33: C5
+  m353 1068.42: A4
+  m354 1068.5: G4
+  m354 1069.5: C2
+  m354 1070.25: D2
+  m354 1070.31: E2
+  m354 1070.38: F2
+  m354 1070.41: G2
+  m354 1070.44: A2
+  m354 1070.47: B2
+  m354 1070.5: C3
+  m354 1070.58: C4 [C3]
+  m354 1070.67: E4 [C3]
+  m354 1070.75: G4 [C3]
+  m354 1070.83: E4 [C3]
+  m354 1070.92: Bb4 [C3]
+  m354 1071: G4
+  m354 1071.08: E5
+  m354 1071.17: Bb4
+  m354 1071.25: G5
+  m354 1071.33: E5
+  m354 1071.42: Bb4
+  m355 1071.5: F3 Bb4
+  m355 1071.75: A4 [F3]
+  m355 1072: C5 [F3]
+  m355 1072.25: C#3 E4
+  m355 1072.5: D3 G4
+  m355 1072.75: F4 [D3]
+  m355 1073: A4 [D3]
+  m355 1073.25: A2 C#4
+  m355 1073.5: Bb2 E4
+  m355 1073.62: D4 [Bb2]
+  m355 1073.75: F#4 [Bb2]
+  m355 1073.88: G4 [Bb2]
+  m355 1074: G3 A4 [Bb2]
+  m355 1074.12: Bb4 [Bb2 G3]
+  m355 1074.25: C#5 [Bb2 G3]
+  m355 1074.38: D5 [Bb2 G3]
+  m356 1074.5: C3 F3 A4   <== the moment, at time 1074.62, while these notes sound
+  m356 1075.25: Bb4 [C3 F3]
+  m356 1075.38: A4 [C3 F3]
+  m356 1075.5: E3 G4 [C3]
+  m356 1075.75: F#4 [C3 E3]
+  m356 1076: G4
+  m356 1076.25: A4
+  m356 1076.5: Bb4
+  m356 1076.75: B4
+  m356 1077: D5
+  m356 1077.25: C5
+  m357 1077.5: C5
+  m357 1077.75: A3 [C5]
+  m357 1078: C4
+  m357 1078.25: F4 D5
+  m357 1078.38: C5 [F4]
+  m357 1078.5: Bb4
+  m357 1078.75: G3 [Bb4]
+  m357 1079: C4
+  m357 1079.25: E4 C5
+  m357 1079.38: Bb4 [E4]
+  m357 1079.5: A4
+  m357 1079.75: F3 [A4]
+  m357 1080: C4
+  m357 1080.25: F4 Bb4
+  m357 1080.38: A4 [F4]
+  m358 1080.5: Bb3 D4 G4
+  m358 1080.62: D5 [Bb3 D4]
+  m358 1080.75: C#5 [Bb3 D4]
+  m358 1080.88: D5 [Bb3 D4]
+  m358 1081: C5 [Bb3 D4]
+  m358 1081.12: D5 [Bb3 D4]
+  m358 1081.25: B4 [Bb3 D4]
+  m358 1081.38: D5 [Bb3 D4]
+  m358 1081.5: Bb4 [Bb3 D4]
+  m358 1081.62: D5 [Bb3 D4]
+  m358 1081.75: A4 [Bb3 D4]
+  m358 1081.88: D5 [Bb3 D4]
+  m358 1082: Ab4 [Bb3 D4]
+  m358 1082.12: D5 [Bb3 D4]
+  m358 1082.25: G4 [Bb3 D4]
+  m358 1082.38: D5 [Bb3 D4]
+  m358 1082.5: F#4 [Bb3 D4]
+  m358 1082.62: G4 [Bb3 D4]   (last onset heard by the judging point)
