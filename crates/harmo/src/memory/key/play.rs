@@ -357,8 +357,13 @@ impl One {
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
         match cadence(before.lead, &heard) {
-            Some(key) if local.is_some_and(|local| local.tonic == key.tonic) => {
-                let open = One { in_play: Some(key), cadence_open: true, opening: false, ..play };
+            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => {
+                let open = One {
+                    in_play: Some(settle_mode(local, &heard)),
+                    cadence_open: true,
+                    opening: false,
+                    ..play
+                };
                 match is_on(Alternative::ConfirmAtArrival) {
                     true => open.confirmed(),
                     false => open,
