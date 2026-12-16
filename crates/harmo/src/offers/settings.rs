@@ -96,9 +96,9 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::SixFourMetre, v != 0.0),
     },
     Setting {
-        name: "listener_alt_dominant_key",
-        get: |c| alternative_switch(c, Alternative::DominantKeyStays),
-        set: |c, v| set_alternative(c, Alternative::DominantKeyStays, v != 0.0),
+        name: "listener_alt_dominant_key_lapses",
+        get: |c| alternative_switch(c, Alternative::DominantKeyLapses),
+        set: |c, v| set_alternative(c, Alternative::DominantKeyLapses, v != 0.0),
     },
     Setting {
         name: "listener_alt_first_chord",
