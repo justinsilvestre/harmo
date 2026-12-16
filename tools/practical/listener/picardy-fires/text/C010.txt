@@ -1,0 +1,71 @@
+C010: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 181, time 360 (quarter notes from the start)
+judging point: time 368 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I | A: V
+chord to judge: IV65 in b (B minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 360
+--- expert (main)
+m177      352.00   A: I64 [AM]
+m177      353.50   A: viio/ii [A#d]
+m178      354.00   A: ii [Bm]
+m178      355.00   A: V65 [EMm7]
+m179      356.00   A: I [AM]
+m179      357.50   A: viio/ii [A#d]
+m180      358.00   A: ii [Bm]
+m180      359.00   A: V65 [EMm7]
+m181      360.00   A: I [AM]
+--- expert (B)
+m177      352.00   A: V [EM]
+m177      353.00   A: viio/ii [A#d]
+m178      354.00   A: ii [Bm]
+m178      355.00   A: V6 [EM]
+m179      356.00   A: I [AM]
+m179      357.00   A: I6 [AM]
+m179      357.50   A: viio/ii [A#d]
+m180      358.00   A: ii [Bm]
+m180      359.00   A: V6 [EM]
+m181      360.00   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m177 352: D#5
+  m177 352.25: E5
+  m177 352.5: E4 F#5
+  m177 352.75: E5 [E4]
+  m177 353: C#5 E6
+  m177 353.5: A#4 E6
+  m178 354: B4 [E6]
+  m178 354.5: D5 D6
+  m178 355: G#4 B5
+  m178 355.5: E5
+  m179 356: D#5
+  m179 356.25: E5
+  m179 356.5: A4 F#5
+  m179 356.75: E5 [A4]
+  m179 357: C#5 E6
+  m179 357.5: A#4 E6
+  m180 358: B4 [E6]
+  m180 358.5: D5 D6
+  m180 359: G#4 B5
+  m180 359.5: E5
+  m181 360: D#5   <== the moment
+  m181 360.25: E5
+  m181 360.5: F#5
+  m181 360.75: E5
+  m181 361: A4 C#5
+  m181 361.5: A5 [A4 C#5]
+  m182 362: G#5
+  m182 362.25: A5
+  m182 362.5: B5
+  m182 362.75: A5
+  m182 363: F#4 A4
+  m182 363.5: C#6 [F#4 A4]
+  m183 364: D#6
+  m183 364.25: E6
+  m183 364.5: D#6
+  m183 364.75: E6
+  m183 365: E4 A4 C#5
+  m183 365.5: E4 G#4 B4 E6
+  m184 366: A4 A5
+  m184 366.5: E4 [A5]
+  m184 367: A3
+  m184 367.5: E4
+  m185 368: D#4   (last onset heard by the judging point)

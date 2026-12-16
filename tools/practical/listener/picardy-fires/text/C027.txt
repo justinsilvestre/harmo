@@ -1,0 +1,75 @@
+C027: piano-sonatas-beethoven-ludwig-van-op110-1, measure 81, time 242 (quarter notes from the start)
+judging point: time 250 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: viio6/ii
+chord to judge: iiø7 in bb (B-flat minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op110-1 around 242
+--- expert (main)
+m79       234.00   Ab: IV [DbM]
+m79       235.00   Ab: I6 [AbM]
+m79       236.00   Ab: ii [Bbm]
+m80       237.00   Ab: I6 [AbM]
+m80       238.00   Ab: ii [Bbm]
+m80       239.00   Ab: I [AbM]
+m81       240.00   Ab: V6/vi [CM]
+m81       240.50   Ab: IV [DbM]
+m81       241.00   Ab: viio6/iii [Bd]
+m81       241.50   Ab: iii [Cm]
+m81       242.00   Ab: viio6/ii [Ad]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m79 234: F6
+  m79 234.25: Db5 [F6]
+  m79 234.5: Db4 [F6]
+  m79 234.75: F5 [Db4]
+  m79 235: Eb6 [Db4]
+  m79 235.25: C5 [Eb6]
+  m79 235.5: C4 [Eb6]
+  m79 235.75: Eb5 [C4]
+  m79 236: Db6 [C4]
+  m79 236.25: Bb4 [Db6]
+  m79 236.5: Bb3 [Db6]
+  m79 236.75: D6 [Bb3]
+  m80 237: Eb6 [Bb3]
+  m80 237.25: C5 [Eb6]
+  m80 237.5: C4 [Eb6]
+  m80 237.75: Eb5 [C4]
+  m80 238: Db6 [C4]
+  m80 238.25: Bb4 [Db6]
+  m80 238.5: Bb3 [Db6]
+  m80 238.75: Db5 [Bb3]
+  m80 239: Ab4 C6
+  m80 239.25: Ab3 C5
+  m80 239.5: Bb3 Db5
+  m80 239.75: C4 Eb5
+  m81 240: Eb4 G5
+  m81 240.25: C4 E5
+  m81 240.5: Db4 F5
+  m81 240.75: Db3 F4
+  m81 241: Db4 F5
+  m81 241.25: B3 D5
+  m81 241.5: C4 Eb5
+  m81 241.75: C3 Eb4
+  m81 242: C4 Eb5   <== the moment
+  m81 242.25: A3 C5
+  m81 242.5: Bb3 Db5
+  m81 242.75: Bb2 Db4
+  m82 243: Db4 F5
+  m82 243.25: B3 D5
+  m82 243.5: C4 Eb5
+  m82 243.75: C3 Eb4
+  m82 244: C4 Eb5
+  m82 244.25: A3 C5
+  m82 244.5: Bb3 Db5
+  m82 244.75: Bb2 Db4
+  m82 245: C3 Ab3 Eb4 C5
+  m82 245.25: Db3 G3 Bb4 [Eb4]
+  m82 245.5: C3 Ab3 Eb4 C5
+  m82 245.75: Db3 G3 Bb4 [Eb4]
+  m83 246: C3 Ab3 Eb4 C5
+  m83 247: Db3 G3 Eb4 Bb4
+  m83 248: C3 Ab3 Eb4 Eb5
+  m83 248.25: Bb2 F3 Ab4 D5
+  m83 248.5: C3 Ab3 Eb4 Eb5
+  m83 248.75: Bb2 F3 Ab4 D5
+  m84 249: C3 Eb3 Ab3 Eb4 Ab4 Eb5
+  m84 250: Bb2 F5   (last onset heard by the judging point)

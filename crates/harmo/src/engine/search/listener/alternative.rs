@@ -81,6 +81,9 @@ pub enum Alternative {
     /// key, may begin its next chord in another key with that key still out of play, and its past is offered
     /// whether or not its history heard that key in play by the report point.
     PivotUnborne = 8388608,
+    /// The major tonic triad of a minor key in play settles that key's mode as major, and its third, heard there,
+    /// lets the major mode take over, rather than being the Picardy third, mixture in the minor key.
+    PicardyMajor = 16777216,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

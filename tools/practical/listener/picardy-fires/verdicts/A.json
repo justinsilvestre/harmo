@@ -1,0 +1,290 @@
+[
+ {
+  "name": "C001",
+  "verdict": "plausible",
+  "relation": "different chord (IV for ii6), same bass Eb",
+  "confidence": "high",
+  "reason": "Beats 52-53 sound Eb3, Bb3, G4/G5, Eb4/5: an Eb major triad in root position; C enters only at 54.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C002",
+  "verdict": "plausible",
+  "relation": "same root as V7, seventh left out; F#-A heard as appoggiaturas",
+  "confidence": "medium",
+  "reason": "Over the G2/G3 pedal, A-F# at 402 moves to B-F at 403: a G dominant harmony (G-B, F passing as seventh) resolving to C at 404.",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key of the experts' c"
+ },
+ {
+  "name": "C003",
+  "verdict": "wrong",
+  "relation": "different chord (D7 vs A minor)",
+  "confidence": "medium",
+  "reason": "At 1193 A2, A4, C5, A5 sound with F#5 only off the beat; no D sounds, and the F# belongs to the C-A-F#-D# line of the dim7 over B at 1194.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated (c vs e)"
+ },
+ {
+  "name": "C004",
+  "verdict": "wrong",
+  "relation": "different chord (C#\u00f87 vs F# minor)",
+  "confidence": "high",
+  "reason": "F#4, A4, C#5 with B5 form F# minor (B as a seventh or upper note); E and G of C#\u00f87 are absent.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated (C vs E)"
+ },
+ {
+  "name": "C005",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "reason": "A2, C#4, E4, A4: A major in root position.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C006",
+  "verdict": "plausible",
+  "relation": "same chord (V7 heard as V7/V)",
+  "confidence": "high",
+  "reason": "E2, D3, E3, G#3 with C#4 resolving to B3: E dominant seventh in root position.",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "relation": "different chord (F#\u00f87 vs E7)",
+  "confidence": "high",
+  "reason": "Over D5, the line E-F#-G#-A-B outlines E-G#-B-D; A, C, F# do not form the harmony (F#, A pass).",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C008",
+  "verdict": "doubtful",
+  "relation": "same chord (C#m)",
+  "confidence": "medium",
+  "reason": "C#3 at 270 has stopped by 271, where D4 sounds against E4 and G#4, leaning toward E7 to A; C# minor holds only from the previous beat.",
+  "key_verdict": "plausible",
+  "key_relation": "subdominant key; key the moment leads into"
+ },
+ {
+  "name": "C009",
+  "verdict": "plausible",
+  "relation": "different chord (E vs C# minor)",
+  "confidence": "low",
+  "reason": "D4, E4, G#4 at the moment form E (with D as seventh) resolving to A at 272; the named root position strains since D is the lowest note.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C010",
+  "verdict": "wrong",
+  "relation": "different chord (E7/G# vs A or E)",
+  "confidence": "high",
+  "reason": "Only the melodic D#5-E-F#-E sounds, then A-C# at 361; D natural and a G# bass are absent, and D# contradicts IV65 in b.",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic key"
+ },
+ {
+  "name": "C011",
+  "verdict": "wrong",
+  "relation": "different chord (C minor vs F7)",
+  "confidence": "high",
+  "reason": "F2, Eb4, C5, A5: an F dominant seventh with F bass; no G, and the bass is not Eb.",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C012",
+  "verdict": "plausible",
+  "relation": "same chord (I6 heard as VII6)",
+  "confidence": "high",
+  "reason": "D4, Bb4, F5 with E5 neighbors: a B-flat triad over D.",
+  "key_verdict": "doubtful",
+  "key_relation": "supertonic key"
+ },
+ {
+  "name": "C013",
+  "verdict": "plausible",
+  "relation": "same chord (I64 heard as V64/iv)",
+  "confidence": "high",
+  "reason": "F2, Bb2, D3, F3 under Bb-D-F figuration: a B-flat major six-four.",
+  "key_verdict": "doubtful",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "different chord (F# vs B)",
+  "confidence": "medium",
+  "reason": "The descending F#-E-D#-C# line lands on B4 on the downbeat, held two beats: a tonic arrival, not a note of F# major.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "different chord (E dim triad vs C# dim7)",
+  "confidence": "medium",
+  "reason": "G3, Bb3, E4, G4 with C#5 repeated every half beat: C# is a structural member of C#o7, not a nonchord tone.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C016",
+  "verdict": "wrong",
+  "relation": "different chord (C major vs E minor)",
+  "confidence": "high",
+  "reason": "D#4 rises to E under held E4, G4, B5: E minor with a passing D#; no C sounds.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C017",
+  "verdict": "wrong",
+  "relation": "different chord (D7 vs A minor 6)",
+  "confidence": "medium",
+  "reason": "C3/C4 with A4 and E5 at the moment: A minor over C; D never sounds and E clashes with D7, F# arriving only half a beat later.",
+  "key_verdict": "plausible",
+  "key_relation": "dominant key; key tonicized next"
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "different chord (A\u00f87 vs F# dim)",
+  "confidence": "high",
+  "reason": "C, A, F# sound; no Eb or G, and F# contradicts ii7 in g.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel of the dominant key"
+ },
+ {
+  "name": "C019",
+  "verdict": "wrong",
+  "relation": "different chord (Bb7 vs F/V7)",
+  "confidence": "medium",
+  "reason": "Ab5 is one note of a chromatic scale over the F2 bass, leading to a C-D trill over F with E naturals; Bb and Ab are only passing.",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic key"
+ },
+ {
+  "name": "C020",
+  "verdict": "plausible",
+  "relation": "same chord, root position rather than I64",
+  "confidence": "high",
+  "reason": "C3, G3, G4, E5: a C major triad with C lowest.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C021",
+  "verdict": "plausible",
+  "relation": "same chord (V of d heard as V/iv in a)",
+  "confidence": "high",
+  "reason": "A2, A3, C#4, E4: A major in root position, going to D minor at 17.",
+  "key_verdict": "plausible",
+  "key_relation": "dominant key of the experts' d; key just left"
+ },
+ {
+  "name": "C022",
+  "verdict": "wrong",
+  "relation": "different chord (D dim vs Bb)",
+  "confidence": "high",
+  "reason": "Bb3, D4 with G5 (anticipating the Eb chord): no F or Ab sounds.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C023",
+  "verdict": "wrong",
+  "relation": "different chord (A major vs G)",
+  "confidence": "high",
+  "reason": "D3, D5 with held G3, D4: G major over D; the C#3 is a passing neighbor, and no A or E sounds.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C024",
+  "verdict": "doubtful",
+  "relation": "different chord (F7/C vs C minor)",
+  "confidence": "low",
+  "reason": "C-Eb at the moment follows B-D, so it resolves as C minor; F never sounds, and A only at 242.25 as a neighbor to Bb.",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic key"
+ },
+ {
+  "name": "C025",
+  "verdict": "wrong",
+  "relation": "different chord (A\u00f87 vs G)",
+  "confidence": "high",
+  "reason": "Over the G2 pedal, A4, C4, F#3, B3, D4 sound: D7 over G resolving to G; Eb never sounds and F#, B clash.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C026",
+  "verdict": "doubtful",
+  "relation": "another inversion (C major over E)",
+  "confidence": "medium",
+  "reason": "E5 sounds alone and the bass C4 enters at 57, so the harmony is C major with C in the bass; E is only the melody's first note.",
+  "key_verdict": "plausible",
+  "key_relation": "key reached right after the moment"
+ },
+ {
+  "name": "C027",
+  "verdict": "wrong",
+  "relation": "different chord (C\u00f87 vs A dim)",
+  "confidence": "medium",
+  "reason": "C-Eb, then A natural and Bb-Db: no Gb sounds, and A contradicts C\u00f87.",
+  "key_verdict": "plausible",
+  "key_relation": "key tonicized by the chord (ii of Ab)"
+ },
+ {
+  "name": "C028",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "reason": "C4, F4, A4: F major six-four over C.",
+  "key_verdict": "plausible",
+  "key_relation": "same key (one expert); supertonic of the other's Eb"
+ },
+ {
+  "name": "C029",
+  "verdict": "wrong",
+  "relation": "different chord (F7/C vs F)",
+  "confidence": "high",
+  "reason": "Alberti F4-C5 under A5: an F major triad over F; no Eb, and the bass is not C.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C030",
+  "verdict": "plausible",
+  "relation": "same chord (I heard as V)",
+  "confidence": "high",
+  "reason": "D5-F5-Bb5 over a Bb2-D4-F4 chord: a B-flat triad in root position.",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C031",
+  "verdict": "wrong",
+  "relation": "different chord (D#\u00f87 vs A major)",
+  "confidence": "high",
+  "reason": "E4, A4, C#5: A major over an E pedal; F# is absent and D# enters only at 551.",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C032",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "reason": "C3, E4, C5: C major in root position.",
+  "key_verdict": "doubtful",
+  "key_relation": "parallel key"
+ }
+]
