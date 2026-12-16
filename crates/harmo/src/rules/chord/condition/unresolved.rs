@@ -22,7 +22,7 @@
 //! pp. 187, 195, against Burstein and Straus 2016, p. 129), so a note that follows another note outside the chord
 //! is judged as any other.
 
-use super::Ruled;
+use super::{Ruled, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
@@ -77,6 +77,10 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     let judged = notes.filter(|(_, note)| context.is_opening || note.attacked);
     let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
     for (index, note) in outside {
+        if is_ninth(context.chord, note.tpc) {
+            fired_at_ninth(context, note);
+            continue;
+        }
         if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
             if no_kind_rules_nothing() {
                 continue;
@@ -167,9 +171,28 @@ fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) 
         return Verdict::NotYetShown;
     }
     let next = context.slices[slice].notes[index];
-    let is_member = context.chord.member_index_enharmonic(next.tpc).is_some();
+    let is_ninth = is_ninth(context.chord, next.tpc);
+    let verdict = moved_to(context, line, (slice, &next), is_ninth);
+    if is_ninth
+        && fires::is_on()
+        && !matches!(moved_to(context, line, (slice, &next), false), Verdict::Explained)
+    {
+        fires::print("ninth", context.slice.start, context.slice.start, None);
+    }
+    verdict
+}
+
+/// Judges a nonchord tone by the note it moves to, struck at slice `slice`, which is a member of the chord or
+/// its ninth where `is_ninth`, or else a member or outside it.
+fn moved_to(
+    context: &ChordSliceContext,
+    line: &NoteLine,
+    (slice, next): (usize, &SliceNote),
+    is_ninth: bool,
+) -> Verdict {
+    let is_member = is_ninth || context.chord.member_index_enharmonic(next.tpc).is_some();
     if !matches!(motion(&line.note(), &next), Motion::Leap(_)) {
-        return match is_member || is_embellishing(context.slices, slice, &next) {
+        return match is_member || is_embellishing(context.slices, slice, next) {
             true => Verdict::Explained,
             false => Verdict::NoKind,
         };
@@ -180,6 +203,19 @@ fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) 
         (false, Some(_)) if line.comes_back_by_step() => Verdict::Explained,
         (false, None) if line.goes_on_beyond() => Verdict::NotYetShown,
         _ => Verdict::NoKind,
+    }
+}
+
+/// Prints where a seventh chord's ninth (`is_ninth`) is taken as no note outside the chord though its line shows no
+/// kind of nonchord tone for it, with `HARMO_LISTENER_FIRES` set.
+fn fired_at_ninth(context: &ChordSliceContext, note: &SliceNote) {
+    if !fires::is_on() {
+        return;
+    }
+    let line = NoteLine::of(context.slices, context.index, note);
+    let held_into_chord = context.is_opening && line.held;
+    if !matches!(verdict(context, (context.index, &line), held_into_chord), Verdict::Explained) {
+        fires::print("ninth", context.slice.start, context.slice.start, None);
     }
 }
 

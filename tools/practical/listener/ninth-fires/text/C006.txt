@@ -1,0 +1,79 @@
+C006: quartets-beethoven-ludwig-van-op018-no2-2, measure 64, time 158 (quarter notes from the start)
+judging point: time 166 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: i2 in d (D minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-2 around 158
+--- expert (main)
+m61       150.00   C: V43 [GMm7]
+m62       152.00   C: viio43 [Bdd7]
+m62       153.50   C: V43 [GMm7]
+m62       154.00   C: V65 [GMm7]
+m62       154.75   C: I [CM]
+m63       155.00   C: ii6 [Dm]
+m63       156.00   C: ii [Dm]
+m63       157.00   C: V7 [GMm7]
+m64       158.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m61 150: D3 B3 F4 [G4]
+  m61 150.5: G3
+  m61 151: B3
+  m61 151.5: D3 D4
+  m62 152: F3 F4
+  m62 152.5: B4 [F3 F4]
+  m62 153: Ab5 [F3 F4]
+  m62 153.5: D3 B3 F4 G5
+  m62 154: B2 D4 [F4 G5]
+  m62 154.5: C3 C4 E4 [G5]
+  m62 154.75: F5 [C3 C4 E4]
+  m62 154.875: E5 [C3 C4 E4]
+  m63 155: F2 F3 A4 E5
+  m63 155.5: D5 [F2 F3 A4]
+  m63 156: D3 F4 F5 A5
+  m63 156.5: A5 [D3 F4 A5]
+  m63 157: G3 B3 [A5]
+  m63 157.25: G5 [G3 B3 A5]
+  m63 157.375: F5 [G3 B3 A5]
+  m63 157.5: F4 B4 E5 [G3]
+  m63 157.625: D5 [G3 F4 B4]
+  m63 157.75: C5 [G3 F4 B4]
+  m63 157.875: B4 [G3 F4 B4]
+  m64 158: C3 F4 D5 [B4]   <== the moment
+  m64 158.125: C5 [C3 F4 D5]
+  m64 158.25: D5 [C3 F4 D5]
+  m64 158.375: E5 [C3 F4 D5]
+  m64 158.5: F5 [C3 F4 D5]
+  m64 158.625: G4 [C3 F4 D5]
+  m64 158.75: A4 [C3 F4 D5]
+  m64 158.875: B4 [C3 F4 D5]
+  m64 159: E4 C5 [C3]
+  m64 160: C4
+  m64 160.25: E4
+  m64 160.5: G4
+  m64 160.75: C5
+  m65 161: C2 G3 C4 E4 E5
+  m65 161.25: C3 [G3 C4 E4 E5]
+  m65 161.5: E3 [G3 C4 E4 E5]
+  m65 161.75: G3 [G3 C4 E4 E5]
+  m65 162: C4 [G3 C4 E4 E5]
+  m65 162.125: D5 [G3 C4 E4]
+  m65 162.25: C5 [G3 C4 E4]
+  m65 162.375: B4 [G3 C4 E4]
+  m65 162.5: C5 [C4]
+  m65 162.625: D5 [C4]
+  m65 162.75: E5 [C4]
+  m65 162.875: F5 [C4]
+  m65 163: G5
+  m65 163.125: F#5
+  m65 163.25: A5
+  m65 163.375: G5
+  m65 163.5: F5
+  m65 163.625: E5
+  m65 163.75: D5
+  m65 163.875: C5
+  m66 164: C3 G3 E4 E5
+  m66 164.5: E3 C4 G4 [E5]
+  m66 164.75: F5 [E3 C4 G4]
+  m66 164.875: E5 [E3 C4 G4]
+  m66 165: G3 B3 D4 D5
+  m66 166: G3   (last onset heard by the judging point)
