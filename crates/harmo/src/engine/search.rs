@@ -121,7 +121,9 @@ pub struct Config {
     /// before it (`chord::contradiction::points_to_new_chord`).
     pub chord_entry: bool,
     /// With `hold_by_evidence`, the most hypotheses held after a slice, a guard on running time only:
-    /// where more remain, the best-scoring are kept and the stop is reported. Zero sets no limit.
+    /// where more remain, the best-scoring are kept and the stop is reported. In the search that holds a listener
+    /// state, where no score decides what is held, it is the most states held, and where more remain the search
+    /// aborts with a report rather than cut them. Zero sets no limit.
     pub safety_stop: usize,
     /// With `hold_by_evidence`, opens a reading in another key than the one held only where a sign in the notes
     /// points to that key (see `rules::key::sign`).
@@ -280,6 +282,14 @@ impl Analysis {
 }
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
+    let unscored;
+    let rules = match config.listener_state {
+        true => {
+            unscored = rules.unscored();
+            &unscored
+        }
+        false => rules,
+    };
     listener::alternative::set(config.listener_alternatives);
     // Only the search that holds a listener state reads the key set: leaving it alone elsewhere keeps runs of
     // other searches in the same process from changing it under one that does.
@@ -329,7 +339,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let heard = config.listener_state.then(|| listener::chord::hear_all(&mut pending, &moment));
             let (mut kept, _, ruled) =
                 evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules), heard.as_ref());
-            let mut listener_stop = None;
             if listener::watch::is_on() {
                 let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
                     let reason = heard.as_ref().and_then(|heard| heard.ruled[h.reads.0 as usize]);
@@ -339,18 +348,15 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             }
             if config.listener_state {
                 let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
-                let mut holding =
+                let holding =
                     listener::hold(&pending, &moment, (kept, &mut settled_keys, &carried_answers), record);
-                if config.safety_stop > 0 && holding.states > config.safety_stop {
-                    listener_stop = Some(evidence::SafetyStop { slice: index, held: holding.states });
-                    let before = listener::watch::is_on().then(|| holding.kept.clone());
-                    holding.cut(config.safety_stop);
-                    if let Some(before) = before {
-                        let moment = Moment { slices, index, layers: &layers };
-                        let stopped = |_: &_| "safety stop".to_string();
-                        listener::watch::dropped(&pending, &moment, &before, &holding.kept, &stopped);
-                    }
-                }
+                assert!(
+                    config.safety_stop == 0 || holding.states <= config.safety_stop,
+                    "the search holding a listener state aborts: {} states held after slice {index}, above the \
+                     safety stop of {}",
+                    holding.states,
+                    config.safety_stop
+                );
                 (kept, pasts, keys_now) = (holding.kept, holding.pasts, holding.keys);
                 answers_before = holding.answers_before;
                 (states_held, beside) = (holding.states, holding.beside);
@@ -378,7 +384,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
                 cloud_marks.truncate(config.safety_stop);
                 cloud_carriers.truncate(config.safety_stop);
             }
-            let stop = stop.or(listener_stop);
             safety_stops.extend(stop);
             if let Some(mut audit) = search.audit.take() {
                 let counts = [(tested, held), (held, kept.len())];

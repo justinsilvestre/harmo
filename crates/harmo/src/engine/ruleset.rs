@@ -43,17 +43,24 @@ impl RuleSet {
                 return Err(format!("unknown rule id or parameter in weights: {key}"));
             }
         }
-        let (mut chord, mut key) = (ChordRules::default(), KeyRules::default());
-        for (index, ((rule, &weight), params)) in rules.iter().zip(&weights).zip(&params).enumerate() {
-            for hook in rule.hooks.iter().filter(|_| weight != 0.0) {
-                let params: Box<[f64]> = params.clone().into_boxed_slice();
-                match *hook {
-                    Hook::Chord(hook) => chord.add(hook, weight, params),
-                    Hook::Key(hook) => key.add(hook, (weight, index), params),
-                }
-            }
-        }
+        let (chord, key) = hooks_of(&rules, &weights, &params, true);
         Ok(RuleSet { rules, weights, params, memory, chord, key })
+    }
+
+    /// Returns the rule set without its scores, for the search that holds a listener state, in which no score
+    /// decides anything (docs/design/listener-state.md, "What the model leaves to score"): the hooks that only
+    /// score are left out, and the hooks that cost a weight where they name a rival (a rival bass, a rival
+    /// candidate) cost nothing. Every other hook stays, switched on or off by its rule's weight as before.
+    pub fn unscored(&self) -> RuleSet {
+        let (chord, key) = hooks_of(&self.rules, &self.weights, &self.params, false);
+        RuleSet {
+            rules: self.rules.clone(),
+            weights: self.weights.clone(),
+            params: self.params.clone(),
+            memory: self.memory.clone(),
+            chord,
+            key,
+        }
     }
 
     pub fn weight_of(&self, id: &str) -> Option<f32> {
@@ -85,6 +92,24 @@ impl RuleSet {
         };
         rules.flat_map(changed).chain(self.memory.overridden()).collect()
     }
+}
+
+/// Groups the hooks of the rules with a weight other than zero by layer and kind, each with its weight, or, where
+/// not `scored`, without the hooks that only score and with a weight of zero on the others.
+fn hooks_of(rules: &[Rule], weights: &[f32], params: &[Vec<f64>], scored: bool) -> (ChordRules, KeyRules) {
+    let (mut chord, mut key) = (ChordRules::default(), KeyRules::default());
+    for (index, ((rule, &weight), params)) in rules.iter().zip(weights).zip(params).enumerate() {
+        let kept = |hook: &&Hook| weight != 0.0 && (scored || !hook.only_scores());
+        let cost = if scored { weight } else { 0.0 };
+        for hook in rule.hooks.iter().filter(kept) {
+            let params: Box<[f64]> = params.clone().into_boxed_slice();
+            match *hook {
+                Hook::Chord(hook) => chord.add(hook, cost, params),
+                Hook::Key(hook) => key.add(hook, (cost, index), params),
+            }
+        }
+    }
+    (chord, key)
 }
 
 /// Finds the rule and parameter that a key `<rule id>.<parameter name>` names, as their indices.

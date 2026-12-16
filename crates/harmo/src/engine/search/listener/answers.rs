@@ -1,10 +1,9 @@
 //! The answers to a state's open questions, held as a set (docs/design/listener-state.md, principle 3 and
 //! decision 1). Hypotheses that leave the same state and differ only in their answers
-//! (`ListenerState::without_answers`) are one state, counted once against the safety stop. The best-scoring of
-//! them stands for the state; the best-scoring hypothesis of each other answer is carried beside it, with the
+//! (`ListenerState::without_answers`) are one state, counted once against the safety stop. The first proposed of
+//! them stands for the state; the first proposed hypothesis of each other answer is carried beside it, with the
 //! pasts of the hypotheses merged into it. Each answer is stored, extended at each slice and opens new readings
-//! as any hypothesis held does, so that it keeps its own score, to order the readings offered, its own past, to
-//! trace them, and its own future: score decides only their order. The tests of entry read every key in play
+//! as any hypothesis held does, so that it keeps its own past, to trace them, and its own future. The tests of entry read every key in play
 //! rather than the key a chord is named in (`search::exits`), so that a new reading enters alike after every
 //! answer to that question.
 //!
@@ -25,13 +24,14 @@ use crate::engine::model::Function;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::rules::function::vocabulary::interpret;
+use crate::theory::key::Key;
 
 /// The answers carried beside each hypothesis stored at the slice before, by its id: each answer's stored
 /// hypothesis, with how far below the one held it scored.
 pub type Carried = FastHashMap<KeyHypothesisId, Vec<Merged>>;
 
-/// Splits the hypotheses held, one for each state with its answer, best first, into those held for their
-/// states, best first, and the answers carried beside them, best first, each with the position of the one held
+/// Splits the hypotheses held, one for each state with its answer, in order, into those held for their states and
+/// the answers carried beside them, both in the same order, each with the position of the one held
 /// for its state.
 pub fn carry(held: Vec<Held>) -> (Vec<Held>, Vec<(usize, Held)>) {
     let mut states: FastHashMap<ListenerState, usize> = FastHashMap::default();
@@ -96,15 +96,16 @@ fn carried_pasts(
 }
 
 /// Adds, for each hypothesis after the first slice that leaves a state with a local tonic not in play at the slice
-/// before, each answer that names its segment's chord in that key, as another hypothesis of the same segment: the same
+/// before, or in play there only in its other mode, each answer that names its segment's chord in that key, as another hypothesis of the same segment: the same
 /// chord from where it began, with its bass held and the notes outside it, only named in the key that has come into
 /// play. A sign may bring a key into play while a chord sounds, within the look-ahead of a later slice of the chord, or
 /// the chord itself may bring it in without being a sign that the chord be read in that key (an applied chord, a
 /// leading-tone seventh borrowed from minor), and "the chords in X's span are named both ways"
-/// (docs/design/listener-state.md, decision 5): the listener renames the chord held without hearing it begin again. The
+/// (docs/design/listener-state.md, decision 5): the listener renames the chord held without hearing it begin again. So
+/// does the other mode of a local tonic where it takes over (decision 23), which leaves the chord's naming in the mode
+/// before out of play. The
 /// first slice needs none: every key is proposed there. The answer's state is the hypothesis's but for the key it names
-/// the chord in, and what that leaves expected, so that it differs from it only in its answers. The answer scores as
-/// the hypothesis it names anew, so that score orders it beside that one only.
+/// the chord in, and what that leaves expected, so that it differs from it only in its answers.
 /// Returns how many answers it added.
 pub fn name_in_keys_brought_in(
     pending: &Pending,
@@ -118,7 +119,9 @@ pub fn name_in_keys_brought_in(
         stated.iter().map(|(h, _)| (h.parent, h.reads.0, h.unit)).collect();
     let mut added: Vec<Stated> = Vec::new();
     for (hypothesis, (state, before)) in stated.iter().filter(|(h, _)| h.parent != KeyHypothesisId::NONE) {
-        for key in state.play.locals.keys().filter(|&key| !before.holds(key) && key != hypothesis.unit.key) {
+        let held_before =
+            |key: Key| before.established == key || before.locals.keys().any(|local| local == key);
+        for key in state.play.locals.keys().filter(|&key| !held_before(key) && key != hypothesis.unit.key) {
             for function in interpret(key, state.chord) {
                 if !named.insert((hypothesis.parent, hypothesis.reads.0, function)) {
                     continue;
