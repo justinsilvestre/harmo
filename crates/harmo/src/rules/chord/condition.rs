@@ -16,7 +16,6 @@ pub mod unresolved;
 
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChordListening;
-use crate::rules::chord::contradiction::states_no_chord;
 use stated::Missing;
 
 /// Why the notes rule a chord out.
@@ -33,8 +32,6 @@ pub enum Ruled {
     /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
     /// not return.
     ChangeNotReturned,
-    /// The chord is held as the harmony a line implies, and the line sounds a note it lacks.
-    LineLeaves,
 }
 
 impl Ruled {
@@ -48,7 +45,6 @@ impl Ruled {
             Ruled::UnansweredAnticipation => "anticipates no chord",
             Ruled::ChangeByLeap => "another chord over a leaping bass",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
-            Ruled::LineLeaves => "the line it implies sounds a note it lacks",
         }
     }
 }
@@ -60,13 +56,6 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
     if let Some(missing) = stated::missing(context) {
         return Err(Ruled::Unstated(missing));
     }
-    let states_none = states_no_chord(context.slices, context.index);
-    let is_member = |tpc| context.chord.member_index_enharmonic(tpc).is_some();
-    let holds_all = context.slice.notes.iter().all(|note| is_member(note.tpc));
-    if before.implied && states_none && !holds_all {
-        return Err(Ruled::LineLeaves);
-    }
-    let implied = states_none && holds_all && (context.is_opening || before.implied);
     let mut notes = match context.is_opening {
         true => Vec::new(),
         false => unresolved::carried(context, &before)?,
@@ -76,5 +65,5 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
         true => change::enter(context),
         false => change::follow(context, before.change)?,
     };
-    Ok(ChordListening { change, implied, ..ChordListening::default() }.with_unresolved(&notes))
+    Ok(ChordListening { change, ..ChordListening::default() }.with_unresolved(&notes))
 }

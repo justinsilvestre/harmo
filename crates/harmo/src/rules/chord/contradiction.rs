@@ -223,19 +223,6 @@ fn pitch_classes(slice: &Slice, keep: impl Fn(Tpc) -> bool) -> u16 {
         .fold(0, |bits, note| bits | 1 << note.midi.rem_euclid(12))
 }
 
-/// Returns the pitch classes of the notes that point away from the chord `before` at slice `index`, one bit
-/// each: the notes outside it sounding there, or struck within a quarter note after it. A new chord enters by
-/// its own notes (Burstein and Straus 2016, p. 125), so it must hold one of these.
-pub fn notes_pointing_away(slices: &[Slice], index: usize, before: crate::theory::chord::Chord) -> u16 {
-    let slice = &slices[index];
-    let until = slice.start + BRIEF;
-    let later = slices[index + 1..].iter().take_while(|later| later.start < until);
-    let struck_later = later.flat_map(|later| later.notes.iter().filter(|note| note.attacked));
-    let notes = slice.notes.iter().chain(struck_later);
-    let outside = notes.filter(|note| before.member_index_enharmonic(note.tpc).is_none());
-    outside.fold(0, |bits, note| bits | 1 << note.midi.rem_euclid(12))
-}
-
 /// Returns whether the notes at slice `index` point away from the chord `before` held up to it, so that a new
 /// chord may enter there: a note outside that chord is struck there or within a quarter note after it, as the
 /// next notes of an arpeggio or the resolution of an accented embellishment may first show the new chord, or

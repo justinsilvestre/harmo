@@ -217,6 +217,5 @@ fn short(ruled: Ruled) -> &'static str {
         Ruled::UnansweredAnticipation => "anticipation",
         Ruled::ChangeByLeap => "leap",
         Ruled::ChangeNotReturned => "notreturned",
-        Ruled::LineLeaves => "lineleaves",
     }
 }
