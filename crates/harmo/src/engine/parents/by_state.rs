@@ -2,7 +2,7 @@
 //! a new reading opens after every history that admits it, once for each state they leave. Histories that leave
 //! the same state share the new segment: it opens after the one that leads into it best, and the others are kept
 //! as branches of its past (see `merged`), each with how much less well it led in. In the search that holds a
-//! listener state, which computes no score, it opens after one chosen by the order proposed (`Exits::first_of`).
+//! listener state, which computes no score, it opens after the first proposed (`Exits::first_of`).
 
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::Merged;
@@ -278,12 +278,12 @@ impl Exits {
     }
 
     /// Returns the parent of a new reading among the histories that leave one state, in the search that holds a
-    /// listener state, with the others as its pasts in the order they were proposed: the last proposed that
-    /// follows its segment's bass, or the last where none does, as the equal scores chose before. No score tells
-    /// them apart (docs/design/listener-state.md, "What the model leaves to score").
+    /// listener state, with the others as its pasts in the order they were proposed: the first proposed that
+    /// follows its segment's bass, or the first where none does. No score tells them apart
+    /// (docs/design/listener-state.md, "What the model leaves to score").
     fn first_of(&self, group: Vec<usize>) -> (Predecessor, Vec<Merged>) {
         let follows = |p: usize| self.chords[self.keys[p].chord_exit].follows_bass;
-        let first = group.iter().copied().rfind(|&p| follows(p)).unwrap_or(group[group.len() - 1]);
+        let first = group.iter().copied().find(|&p| follows(p)).unwrap_or(group[0]);
         let merged = group
             .into_iter()
             .filter(|&p| p != first && self.keys[p].hypothesis != KeyHypothesisId::NONE)
