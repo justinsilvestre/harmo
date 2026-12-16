@@ -175,13 +175,10 @@ fn left_by_leap_after_silence(context: &ChordSliceContext, line: &NoteLine) -> V
     };
     let verdict = match (line.next_at, line.after_next_at) {
         (Some(other), _) if is_member(other) => Verdict::NoKind,
-        (_, Some((slice, _))) if slice > context.index => Verdict::NotYetShown,
-        (Some(other), Some(pitch))
-            if line.neighbours_next_pitch() && is_member(pitch) && !is_member(other) =>
-        {
-            Verdict::Explained
-        }
         (_, None) if line.goes_on_beyond() => Verdict::NotYetShown,
+        (_, Some(_)) if !line.neighbours_next_pitch() => Verdict::NoKind,
+        (_, Some((slice, _))) if slice > context.index => Verdict::NotYetShown,
+        (_, Some(pitch)) if is_member(pitch) => Verdict::Explained,
         _ => Verdict::NoKind,
     };
     if fires::is_on() && !matches!(verdict, Verdict::NoKind) {
