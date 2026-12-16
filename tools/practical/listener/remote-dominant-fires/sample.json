@@ -1,0 +1,578 @@
+[
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "163.3.5",
+  "time": 650.5,
+  "first_frame": 5204,
+  "frames": 4,
+  "first": "Eb: V6",
+  "judged": "Eb: I2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C001"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "341.2.375",
+  "time": 927.0,
+  "first_frame": 7416,
+  "frames": 1,
+  "first": "Bb: V2/iii",
+  "judged": "Eb: viiø7/iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C002"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "72.1",
+  "time": 284.0,
+  "first_frame": 2272,
+  "frames": 2,
+  "first": "a: i7",
+  "judged": "G: V65",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C003"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "22.3",
+  "time": 86.0,
+  "first_frame": 688,
+  "frames": 2,
+  "first": "Bb: IV",
+  "judged": "Ab: iii65",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C004"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "106.1.5",
+  "time": 211.0,
+  "first_frame": 1688,
+  "frames": 1,
+  "first": "A: bVII",
+  "judged": "d: V43/VII",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C005"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "69.1.5",
+  "time": 204.5,
+  "first_frame": 1636,
+  "frames": 2,
+  "first": "E: V64",
+  "judged": "E: iii43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C006"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "104.3.5",
+  "time": 414.5,
+  "first_frame": 3316,
+  "frames": 8,
+  "first": "C: IV64",
+  "judged": "C: IV64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C007"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "72.3",
+  "time": 286.0,
+  "first_frame": 2288,
+  "frames": 2,
+  "first": "E: bVII6",
+  "judged": "G: V65",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C008"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "169.3",
+  "time": 674.0,
+  "first_frame": 5392,
+  "frames": 4,
+  "first": "Eb: V7/V",
+  "judged": "Eb: V/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C009"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "341.2.25",
+  "time": 926.875,
+  "first_frame": 7415,
+  "frames": 1,
+  "first": "Bb: V2/iii",
+  "judged": "G: viiø43/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C010"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "73.1.25",
+  "time": 216.25,
+  "first_frame": 1730,
+  "frames": 1,
+  "first": "E: V6",
+  "judged": "E: V6",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C011"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "322.1.5",
+  "time": 897.75,
+  "first_frame": 7182,
+  "frames": 1,
+  "first": "Db: V7",
+  "judged": "bb: V/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C012"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "397.4.5",
+  "time": 1587.5,
+  "first_frame": 12700,
+  "frames": 4,
+  "first": "G: V/iii",
+  "judged": "A: V7/ii",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "106.1.5",
+  "time": 211.0,
+  "first_frame": 1688,
+  "frames": 1,
+  "first": "A: bVII",
+  "judged": "d: V7/VII",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C014"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "72.4",
+  "time": 287.0,
+  "first_frame": 2296,
+  "frames": 2,
+  "first": "E: bVII6",
+  "judged": "G: V65",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C015"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "299.3",
+  "time": 1194.0,
+  "first_frame": 9552,
+  "frames": 4,
+  "first": "Eb: viio6/iii",
+  "judged": "A: viio64/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C016"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "73.1.25",
+  "time": 216.25,
+  "first_frame": 1730,
+  "frames": 1,
+  "first": "E: V6",
+  "judged": "E: viio",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C017"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "108.1.5",
+  "time": 215.0,
+  "first_frame": 1720,
+  "frames": 1,
+  "first": "A: bVII",
+  "judged": "d: V43/VII",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C018"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "73.3.25",
+  "time": 218.25,
+  "first_frame": 1746,
+  "frames": 1,
+  "first": "E: V6",
+  "judged": "c#: V6/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C019"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "341.1.25",
+  "time": 925.875,
+  "first_frame": 7407,
+  "frames": 1,
+  "first": "Eb: viio64/ii",
+  "judged": "G: V7/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C020"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "399.4.5",
+  "time": 1595.5,
+  "first_frame": 12764,
+  "frames": 4,
+  "first": "C: V7/iii",
+  "judged": "a: V/V",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C021"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "69.1.5",
+  "time": 204.5,
+  "first_frame": 1636,
+  "frames": 2,
+  "first": "E: V64",
+  "judged": "E: iii2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C022"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "place": "24.2.5",
+  "time": 70.5,
+  "first_frame": 564,
+  "frames": 2,
+  "first": "Db: V",
+  "judged": "Db: iii6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-wirwtc",
+  "side": "added",
+  "name": "C023"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "92.1.5",
+  "time": 273.5,
+  "first_frame": 2188,
+  "frames": 1,
+  "first": "Db: V",
+  "judged": "Gb: iii6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C024"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "313.2",
+  "time": 885.0,
+  "first_frame": 7080,
+  "frames": 4,
+  "first": "F: V64/iii",
+  "judged": "B: iio6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C025"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "72.2",
+  "time": 285.0,
+  "first_frame": 2280,
+  "frames": 2,
+  "first": "E: bVII6",
+  "judged": "G: V65",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C026"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "73.3.25",
+  "time": 218.25,
+  "first_frame": 1746,
+  "frames": 1,
+  "first": "E: V6",
+  "judged": "c#: V65/III",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C027"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "69.1.5",
+  "time": 204.5,
+  "first_frame": 1636,
+  "frames": 2,
+  "first": "E: V64",
+  "judged": "E: V64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C028"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "20.3.5",
+  "time": 60.0,
+  "first_frame": 480,
+  "frames": 4,
+  "first": "A: bIII64",
+  "judged": "d: V7/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C029"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "341.1.375",
+  "time": 926.0,
+  "first_frame": 7408,
+  "frames": 1,
+  "first": "Eb: viio64/ii",
+  "judged": "Eb: viio64/ii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C030"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "69.1.5",
+  "time": 204.5,
+  "first_frame": 1636,
+  "frames": 2,
+  "first": "E: V64",
+  "judged": "E: V6",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C031"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "20.3.5",
+  "time": 60.0,
+  "first_frame": 480,
+  "frames": 4,
+  "first": "A: bIII64",
+  "judged": "f: V7",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "remote_dominant"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C032"
+ }
+]
