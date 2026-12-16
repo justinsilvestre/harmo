@@ -36,7 +36,10 @@ ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7}
 TARGET = re.compile(r"^([b#]*)([IViv]+)")
 SIX_FOUR_SPAN = 12.0
 # The kinds that act on the chord in whatever key it is named: every reading added or dropped where they fire is drawn.
-KEYLESS = {"line_rest", "ninth", "altered", "pedal_rest"}
+# The kinds whose effect runs on after the place: clearing the settled keys at a restart changes what the opening
+# reading admits from there on, so every reading added or dropped from the place to the piece's end is drawn.
+ONWARD = {"settled_cleared"}
+KEYLESS = {"line_rest", "ninth", "altered", "pedal_rest", "settled_cleared"}
 
 
 def key_of(name):
@@ -83,7 +86,8 @@ def places_of(path, kinds):
             kind = "six_four_lapse"
         if kind in kinds and (key != "-" or kind in KEYLESS or kind.startswith("entry_")):
             first = float(start) if kind == "named_anew" else float(at)
-            places[piece].add((first, float(at), None if key == "-" else key_of(key), kind))
+            last = float("inf") if kind in ONWARD else float(at)
+            places[piece].add((first, last, None if key == "-" else key_of(key), kind))
     return places
 
 

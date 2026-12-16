@@ -1,0 +1,60 @@
+C011: openscore-liedercorpus-lang-josephine-6-lieder-op-25-4-lied-immer-sich-rein-kindlich-erfreun, measure 12, time 47 (quarter notes from the start)
+judging point: time 55 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: V43
+chord to judge: viio64/III in a# (A-sharp minor), as a Roman numeral
+
+=== openscore-liedercorpus-lang-josephine-6-lieder-op-25-4-lied-immer-sich-rein-kindlich-erfreun around 47
+--- expert (main)
+m11        40.00   B: V [F#M]
+m12        44.00   B: I [BM]
+m12        45.00   B: V43 [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 39: B3
+  m10 39.3333: F#4 B4 D#5 [B3]
+  m10 39.6667: F#4 B4 D#5 [B3 F#4 B4 D#5]
+  m11 40: F#1 F#2 F#4
+  m11 40.3333: A#3 E4 F#4 [F#1 F#2 F#4]
+  m11 40.6667: A#3 E4 F#4 [F#1 F#2 A#3 E4 F#4]
+  m11 41: G#1 G#2 [F#4]
+  m11 41.3333: B3 E4 F#4 [G#1 G#2 F#4]
+  m11 41.6667: B3 E4 F#4 [G#1 G#2 B3 E4 F#4]
+  m11 42: G##1 G##2 F#4
+  m11 42.3333: B#3 E4 F#4 [G##1 G##2 F#4]
+  m11 42.6667: B#3 E4 F#4 [G##1 G##2 B#3 E4 F#4]
+  m11 43: A#1 A#2 F#4
+  m11 43.3333: A#3 E4 F#4 [A#1 A#2 F#4]
+  m11 43.6667: A#3 E4 F#4 [A#1 A#2 A#3 E4 F#4]
+  m12 44: B1 B2 G#4
+  m12 44.3333: B3 E4 F#4 [B1 B2 G#4]
+  m12 44.6667: B3 E4 F#4 [B1 B2 B3 E4 F#4 G#4]
+  m12 45: C#2 C#3 [G#4]
+  m12 45.3333: A#3 E4 F#4 [C#2 C#3 G#4]
+  m12 45.6667: A#3 E4 F#4 [C#2 C#3 A#3 E4 F#4 G#4]
+  m12 46: C#2 C#3 F#4
+  m12 46.3333: A#3 E4 F#4 [C#2 C#3 F#4]
+  m12 46.6667: A#3 E4 F#4 [C#2 C#3 A#3 E4 F#4]
+  m12 47: C#2 C#3   <== the moment
+  m12 47.3333: A#3 E4 F#4 [C#2 C#3]
+  m12 47.6667: A#3 E4 F#4 [C#2 C#3 A#3 E4 F#4]
+  m13 48: F#2 E5
+  m13 48.3333: A#3 E4 F#4 [F#2 E5]
+  m13 48.6667: A#3 E4 F#4 [F#2 A#3 E4 F#4 E5]
+  m13 49: F#2 [E5]
+  m13 49.3333: A#3 E4 F#4 [F#2 E5]
+  m13 49.6667: A#3 E4 F#4 [F#2 A#3 E4 F#4 E5]
+  m13 50: G#2 D#5
+  m13 50.3333: B3 E4 F#4 [G#2 D#5]
+  m13 50.6667: B3 E4 F#4 [G#2 B3 E4 F#4 D#5]
+  m13 51: A#2 C#5
+  m13 51.3333: C#4 E4 F#4 [A#2 C#5]
+  m13 51.6667: C#4 E4 F#4 [A#2 C#4 E4 F#4 C#5]
+  m14 52: B2 D#5
+  m14 52.3333: B3 D#4 F#4 [B2 D#5]
+  m14 52.6667: B3 D#4 F#4 [B2 B3 D#4 F#4 D#5]
+  m14 53: C#3 A#4
+  m14 53.3333: A#3 C#4 E4 F#4 [C#3 A#4]
+  m14 53.6667: A#3 C#4 E4 F#4 [C#3 A#3 C#4 E4 F#4 A#4]
+  m14 54: D#3 B4
+  m14 54.3333: B3 F#4 [D#3 B4]
+  m14 54.6667: B3 F#4 [D#3 B3 F#4 B4]
+  m14 55: F#3   (last onset heard by the judging point)

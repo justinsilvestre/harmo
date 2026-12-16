@@ -1,0 +1,68 @@
+C009: piano-sonatas-mozart-wolfgang-amadeus-k284-2, measure 69, time 205 (quarter notes from the start)
+judging point: time 213 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V | A: V
+chord to judge: viio6 in a (A minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k284-2 around 205
+--- expert (main)
+m67       198.00   A: viio6/V [D#d]
+m67       199.00   A: V65 [EMm7]
+m68       201.00   A: i [Am]
+m68       202.00   A: bVI [FM]
+m68       202.50   A: viio7/V [D#dd7]
+m69       204.00   A: V [EM]
+--- expert (DT)
+m67       198.00   A: viio6/V [D#d]
+m67       199.00   A: V65 [EMm7]
+m68       201.00   A: i [Am]
+m68       202.00   A: Ger65 [D#Ger+6]
+m68       203.00   A: Ger7 [D#Ger+6]
+m69       204.00   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m67 198: F#4 A4 F#5
+  m67 198.25: E5 [F#4 A4]
+  m67 198.5: E5 [F#4 A4]
+  m67 198.75: D#5 [F#4 A4]
+  m67 199: G#4 B4 F#5
+  m67 199.25: E5 [G#4 B4]
+  m67 199.5: E5 [G#4 B4]
+  m67 199.75: D5 [G#4 B4]
+  m68 201: A3 A4 C5 A5
+  m68 201.25: G3 G4 [C5 A5]
+  m68 201.5: G3 G4 [C5 A5]
+  m68 201.75: F3 F4 [C5 A5]
+  m68 202: F3 F4 A5 C6
+  m68 202.25: E3 E4 [A5 C6]
+  m68 202.5: E3 E4 [A5 C6]
+  m68 202.75: D#3 D#4 [A5 C6]
+  m69 204: E3 C4 A4 D#5
+  m69 205: B3 G#4 E5 [E3]   <== the moment
+  m70 207: A3 A4
+  m70 207.25: E4 [A4]
+  m70 207.5: C#4 [A4]
+  m70 207.75: E4 [A4]
+  m70 208: A3 [A4]
+  m70 208.25: E4 [A4]
+  m70 208.5: C#4 [A4]
+  m70 208.75: E4 [A4]
+  m70 209: E3 G#4
+  m70 209.125: E4 [E3]
+  m70 209.25: D4 B4
+  m70 209.375: G#4 [D4]
+  m70 209.5: B3 D5
+  m70 209.625: B4 [B3]
+  m70 209.75: D4 A4
+  m70 209.875: G#4 [D4]
+  m71 210: A3 C#4 A4
+  m71 210.25: C#4 E4
+  m71 210.5: B#3 D#4
+  m71 210.75: C#4 E4
+  m71 211: D4 F#4
+  m71 211.25: C#4 E4
+  m71 211.5: B#3 D#4
+  m71 211.75: C#4 E4
+  m71 212: B3 D4
+  m71 212.25: A3 C#4
+  m71 212.5: G#3 B#3
+  m71 212.75: A3 C#4
+  m72 213: E3 B4   (last onset heard by the judging point)
