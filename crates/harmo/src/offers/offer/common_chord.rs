@@ -49,6 +49,11 @@ pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, L
 /// Returns the readings `common_chord_reading` gives, where the listener states offer, along every future of the
 /// holder's history (`offer::pool::futures`): its own segments after the moment, then those of each state it goes
 /// on as, to the report point. Elsewhere it gives the one reading of the holder's own history.
+///
+/// Along the futures, the key turned to must be one that the future holds as a key area, not only as the goal of
+/// an applied chord: the common chord comes before "the point of modulation" (Kostka, Payne and Almén 2023,
+/// p. 304), while an applied chord tonicizes a chord, and "a change of tonic has not taken place" (p. 256). Read
+/// over every future, nearly every moment has one on which some later chord is applied to a chord of another key.
 pub fn common_chord_readings(
     heard: &Heard,
     futures: Option<&Futures>,

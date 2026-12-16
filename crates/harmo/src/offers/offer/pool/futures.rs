@@ -10,6 +10,7 @@
 use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
+use crate::memory::key::play::Tonicized;
 use crate::pitch::Tpc;
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
@@ -51,6 +52,7 @@ pub struct Futures {
     next: Vec<(KeyHypothesisId, Link)>,
     ends: Vec<OnceLock<Vec<ChordEnd>>>,
     keys: Vec<OnceLock<Tonics>>,
+    areas: Vec<OnceLock<Keys>>,
     starts: Mutex<FastHashMap<KeyHypothesisId, usize>>,
     turns: Mutex<FastHashMap<(KeyHypothesisId, Key), Keys>>,
 }
@@ -119,6 +121,7 @@ impl Futures {
             next,
             ends: (0..count).map(|_| OnceLock::new()).collect(),
             keys: (0..count).map(|_| OnceLock::new()).collect(),
+            areas: (0..count).map(|_| OnceLock::new()).collect(),
             starts: Mutex::default(),
             turns: Mutex::default(),
         };
@@ -237,7 +240,8 @@ impl Futures {
 
     /// Returns the keys other than `key` that the futures of a hypothesis turn to by a segment that begins after the
     /// hypothesis's slice and before `until` (a time), where every chord of the segments between is diatonic in both
-    /// keys (`offer::common_chord`).
+    /// keys and the future holds the key it turns to as a key area, not only as an applied chord's goal
+    /// (`areas_through`; `offer::common_chord`).
     pub fn turns(&self, heard: &Heard, hypothesis: KeyHypothesisId, key: Key, until: f64) -> Vec<Key> {
         self.turns_from(heard, hypothesis, key, until).keys().collect()
     }
@@ -266,7 +270,8 @@ impl Futures {
                 continue;
             }
             match other_key(&segment, key) {
-                Some(other) => found = found.with(Keys::of(other)),
+                Some(other) if self.areas_through(heard, next).holds(other) => found = found.with(Keys::of(other)),
+                Some(_) => {}
                 None => {
                     let between = segment.reading().chord;
                     let ahead = self.turns_from(heard, next, key, until);
@@ -278,6 +283,23 @@ impl Futures {
         }
         lock(&self.turns).insert((hypothesis, key), found);
         found
+    }
+}
+
+impl Futures {
+    /// The keys that a hypothesis, or a state that follows it by the report point, holds as a key area and not only
+    /// as the goal of an applied chord (decision 17): the key established, a local tonic that came in by a sign
+    /// other than an applied chord, or one in which a cadence is open.
+    fn areas_through(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> Keys {
+        let find = || {
+            let each = self.next_of(hypothesis).iter();
+            let own = Keys::areas_of(heard, hypothesis);
+            each.fold(own, |found, &(next, _)| found.with(self.areas_through(heard, next)))
+        };
+        match self.index(hypothesis) {
+            Some(at) => *self.areas[at].get_or_init(find),
+            None => find(),
+        }
     }
 }
 
@@ -296,6 +318,22 @@ impl Keys {
 
     fn with(self, other: Keys) -> Keys {
         Keys(self.0 | other.0)
+    }
+
+    fn holds(self, key: Key) -> bool {
+        self.0 & Keys::of(key).0 != 0
+    }
+
+    /// The keys a hypothesis holds as a key area in itself (`Futures::areas_through`).
+    fn areas_of(heard: &Heard, hypothesis: KeyHypothesisId) -> Keys {
+        let Some(keys) = heard.keys_in_play(hypothesis) else { return Keys::default() };
+        let play = keys.play;
+        let established = (!play.opening).then(|| Keys::of(play.established)).unwrap_or_default();
+        let locals = play.locals.each().filter_map(|(local, stage)| {
+            let is_area = stage == Tonicized::No || play.cadence_open;
+            local.filter(|_| is_area)
+        });
+        locals.fold(established, |found, key| found.with(Keys::of(key)))
     }
 
     fn keys(self) -> impl Iterator<Item = Key> {
