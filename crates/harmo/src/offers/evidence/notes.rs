@@ -146,9 +146,11 @@ impl MomentNotes {
     /// the chord as that history heard it, from where the chord began to where it ended or the report point, since
     /// "some (or all) of the chord tones may appear in succession" (Burstein and Straus 2014, p. 125). Where the
     /// moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded before it, with
-    /// its lowest note as the bass, are what is heard there. A reading that named the chord as it stood before its
-    /// bass, third or seventh sounded names a reading that the notes have since sharpened past, and so has left play
-    /// (principle 4). How well the chord fits the notes beside other chords decides nothing: which chord the notes
+    /// its lowest note as the bass, are what is heard there. The bass of an accompaniment figure over the chord, the
+    /// member of it lowest in register among the notes sounding lowest in the moment's beat, is heard as its bass
+    /// throughout the beat (`member_bass::lowest_in_span`; decision 25). A reading that named the
+    /// chord as it stood before its bass, third or seventh sounded names a reading that the notes have since
+    /// sharpened past, and so has left play (principle 4). How well the chord fits the notes beside other chords decides nothing: which chord the notes
     /// identify is likelier is a tendency (Temperley 2001, p. 153).
     pub fn bear_out_past(&self, heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
         let segment = heard.segment_at(hypothesis, heard.now());
@@ -156,8 +158,9 @@ impl MomentNotes {
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
         let member = || member_bass::of(heard, hypothesis, *label);
+        let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
-        (self.is_bass_heard(heard, label) || member() == Some(label.bass()))
+        (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))
             && spans.into_iter().flatten().any(is_identified)
     }
 
