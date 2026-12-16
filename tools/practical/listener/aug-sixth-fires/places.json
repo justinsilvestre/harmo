@@ -1,0 +1,366 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 903.0,
+  "measure": "326",
+  "judging_point": 911.0,
+  "experts": [
+   "Bb: Ger65",
+   "Bb: Ger65"
+  ],
+  "chord": "III in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 904.0,
+  "measure": "326",
+  "judging_point": 912.0,
+  "experts": [
+   "Bb: Ger65",
+   "Bb: Ger65"
+  ],
+  "chord": "VI in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 953.5,
+  "measure": "359",
+  "judging_point": 961.5,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "chord": "viio64/iv in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 421.25,
+  "measure": "106",
+  "judging_point": 429.25,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 422.75,
+  "measure": "106",
+  "judging_point": 430.75,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 603.0,
+  "measure": "151",
+  "judging_point": 611.0,
+  "experts": [
+   "E: It6/iv"
+  ],
+  "chord": "Ger65 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 925.875,
+  "measure": "341",
+  "judging_point": 933.875,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "chord": "viiø43/vi in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "time": 205.5,
+  "measure": "79",
+  "judging_point": 213.5,
+  "experts": [
+   "C: Ger65"
+  ],
+  "chord": "It6 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 603.0,
+  "measure": "151",
+  "judging_point": 611.0,
+  "experts": [
+   "E: It6/iv"
+  ],
+  "chord": "It6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 259.0,
+  "measure": "65",
+  "judging_point": 267.0,
+  "experts": [
+   "b: Ger65"
+  ],
+  "chord": "i64 in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 603.5,
+  "measure": "151",
+  "judging_point": 611.5,
+  "experts": [
+   "E: It6/iv"
+  ],
+  "chord": "Ger65 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 421.0,
+  "measure": "106",
+  "judging_point": 429.0,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 55.125,
+  "measure": "19",
+  "judging_point": 63.125,
+  "experts": [
+   "Eb: It6"
+  ],
+  "chord": "It6 in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 421.5,
+  "measure": "106",
+  "judging_point": 429.5,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 422.0,
+  "measure": "106",
+  "judging_point": 430.0,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 421.0,
+  "measure": "106",
+  "judging_point": 429.0,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 505.5,
+  "measure": "253",
+  "judging_point": 513.5,
+  "experts": [
+   "C: It6/v",
+   "C: It6/v"
+  ],
+  "chord": "Fr43 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 423.25,
+  "measure": "106",
+  "judging_point": 431.25,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 420.0,
+  "measure": "106",
+  "judging_point": 428.0,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 602.5,
+  "measure": "151",
+  "judging_point": 610.5,
+  "experts": [
+   "E: It6/iv"
+  ],
+  "chord": "It6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 75.75,
+  "measure": "19",
+  "judging_point": 83.75,
+  "experts": [
+   "Eb: It6",
+   "Eb: It6"
+  ],
+  "chord": "It6 in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 903.0,
+  "measure": "326",
+  "judging_point": 911.0,
+  "experts": [
+   "Bb: Ger65",
+   "Bb: Ger65"
+  ],
+  "chord": "Ger65 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 423.25,
+  "measure": "106",
+  "judging_point": 431.25,
+  "experts": [
+   "B: Ger65/iv"
+  ],
+  "chord": "VI in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 259.0,
+  "measure": "65",
+  "judging_point": 267.0,
+  "experts": [
+   "b: Ger65"
+  ],
+  "chord": "Fr43 in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 953.5,
+  "measure": "359",
+  "judging_point": 961.5,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "chord": "V2/iv in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 926.625,
+  "measure": "341",
+  "judging_point": 934.625,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "chord": "viiø2 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 75.75,
+  "measure": "19",
+  "judging_point": 83.75,
+  "experts": [
+   "Eb: It6",
+   "Eb: It6"
+  ],
+  "chord": "Ger65 in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 259.0,
+  "measure": "65",
+  "judging_point": 267.0,
+  "experts": [
+   "b: Ger65"
+  ],
+  "chord": "i in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 610.5,
+  "measure": "153",
+  "judging_point": 618.5,
+  "experts": [
+   "E: It6/iv"
+  ],
+  "chord": "Fr43 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 903.25,
+  "measure": "326",
+  "judging_point": 911.25,
+  "experts": [
+   "Bb: Ger65",
+   "Bb: Ger65"
+  ],
+  "chord": "It6 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 55.0,
+  "measure": "19",
+  "judging_point": 63.0,
+  "experts": [
+   "Eb: It6"
+  ],
+  "chord": "Fr43 in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 75.75,
+  "measure": "19",
+  "judging_point": 83.75,
+  "experts": [
+   "Eb: It6",
+   "Eb: It6"
+  ],
+  "chord": "It6 in eb (E-flat minor), as a Roman numeral"
+ }
+]

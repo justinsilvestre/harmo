@@ -1,0 +1,74 @@
+C008: quartets-beethoven-ludwig-van-op018-no6-4, measure 197, time 388 (quarter notes from the start)
+judging point: time 396 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I6
+chord to judge: bII in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-4 around 388
+--- expert (main)
+m191      380.00   Bb: V7 [FMm7]
+m192      380.50   Bb: I [BbM]
+m194      383.50   Bb: viio6 [Ad]
+m196      386.50   Bb: I6 [BbM]
+m196      387.50   Bb: I [BbM]
+m197      388.00   Bb: I6 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m191 380: F2 A3 Eb4 D5
+  m191 380.25: C5 [F2 A3 Eb4]
+  m192 380.5: Bb2 Bb3 D4 Bb4
+  m192 381: D3
+  m192 381.25: D3 [D3]
+  m192 381.5: F3 D4
+  m192 381.75: C4 [F3]
+  m193 382: Bb3 C4
+  m193 382.25: Bb3 [Bb3]
+  m193 382.5: Bb3
+  m193 382.75: A3
+  m193 383: Bb2 G3 D5
+  m193 383.25: F3 [Bb2 D5]
+  m194 383.5: C3 Eb3 Eb5
+  m194 384: Eb3 A5
+  m194 384.25: Eb4 [Eb3 A5]
+  m194 384.5: A3 Eb5 C6
+  m194 384.75: D5 [A3 C6]
+  m195 385: C4 D5 Eb6
+  m195 385.25: C5 [C4 Eb6]
+  m195 385.5: C5
+  m195 385.75: Bb4
+  m195 386: C3 A4 Eb5
+  m195 386.25: G4 [C3 Eb5]
+  m196 386.5: D3 F4 F5
+  m196 387: F3 Bb5
+  m196 387.25: F3 [F3 Bb5]
+  m196 387.5: Bb3 F4 D6
+  m196 387.75: Eb4 [Bb3 D6]
+  m197 388: D4 Eb4 F6   <== the moment
+  m197 388.25: D4 [D4 F6]
+  m197 388.5: D4
+  m197 388.75: C4
+  m197 389: D3 Bb3 F5
+  m197 389.25: A3 [D3 F5]
+  m198 389.5: Eb3 G3 G5
+  m198 390: C4 G4 [Eb3]
+  m198 390.25: C5 [Eb3 C4 G4]
+  m198 390.5: E3 C4 G4 C6
+  m198 390.75: Bb5 [E3 C4 G4]
+  m199 391: F3 C4 A4 Bb5
+  m199 391.25: A5 [F3 C4 A4]
+  m199 391.5: A5 [F3 C4 A4]
+  m199 391.75: G5 [F3 C4 A4]
+  m199 392: F#3 C4 Eb4 F5
+  m199 392.25: Eb5 [F#3 C4 Eb4]
+  m200 392.5: G3 Bb3 D4 Eb5
+  m200 392.75: D5 [G3 Bb3 D4]
+  m200 393: D5 [G3 Bb3 D4]
+  m200 393.25: C5 [G3 Bb3 D4]
+  m200 393.5: D3 Bb3 F4 Bb4
+  m200 393.75: Ab4 [D3 Bb3 F4]
+  m201 394: Eb3 Bb3 G4
+  m201 394.25: E3 Bb3 C4 G5
+  m201 394.5: F3 Bb3 D4 Bb4
+  m201 394.75: E3 [Bb3 D4 Bb4]
+  m201 395: F3 A3 Eb4 D5
+  m201 395.25: F2 C5 [A3 Eb4]
+  m202 395.5: Bb2 Bb3 D4 Bb4
+  m202 396: D5   (last onset heard by the judging point)

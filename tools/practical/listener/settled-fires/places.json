@@ -1,0 +1,362 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+  "time": 1071.5,
+  "measure": "516",
+  "judging_point": 1079.5,
+  "experts": [
+   "D: I64",
+   "D: I64"
+  ],
+  "chord": "V64 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 332.0,
+  "measure": "111",
+  "judging_point": 340.0,
+  "experts": [
+   "Ab: V"
+  ],
+  "chord": "IV7 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+  "time": 195.5,
+  "measure": "131",
+  "judging_point": 203.5,
+  "experts": [
+   "a: V"
+  ],
+  "chord": "vi64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 594.0,
+  "measure": "277",
+  "judging_point": 602.0,
+  "experts": [
+   "A: I/IV",
+   "A: I/IV"
+  ],
+  "chord": "viio6/IV in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 423.75,
+  "measure": "176",
+  "judging_point": 431.75,
+  "experts": [
+   "D: V7",
+   "D: V7"
+  ],
+  "chord": "V6 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 401.0,
+  "measure": "165",
+  "judging_point": 409.0,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "III7 in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "quartets-beethoven-ludwig-van-op135-1",
+  "time": 134.375,
+  "measure": "68",
+  "judging_point": 142.375,
+  "experts": [
+   "C: V"
+  ],
+  "chord": "V2/IV in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "time": 388.0,
+  "measure": "197",
+  "judging_point": 396.0,
+  "experts": [
+   "Bb: I6"
+  ],
+  "chord": "bII in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+  "time": 205.0,
+  "measure": "69",
+  "judging_point": 213.0,
+  "experts": [
+   "A: V",
+   "A: V"
+  ],
+  "chord": "viio6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+  "time": 192.5,
+  "measure": "129",
+  "judging_point": 200.5,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "VII65 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-25-4-lied-immer-sich-rein-kindlich-erfreun",
+  "time": 47.0,
+  "measure": "12",
+  "judging_point": 55.0,
+  "experts": [
+   "B: V43"
+  ],
+  "chord": "viio64/III in a# (A-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 277.75,
+  "measure": "93",
+  "judging_point": 285.75,
+  "experts": [
+   "Ab: I"
+  ],
+  "chord": "ii2 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 529.0,
+  "measure": "132",
+  "judging_point": 537.0,
+  "experts": [
+   "Bb: ii6",
+   "Bb: ii6"
+  ],
+  "chord": "viiø7/VII in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "quartets-beethoven-ludwig-van-op135-1",
+  "time": 303.25,
+  "measure": "152",
+  "judging_point": 311.25,
+  "experts": [
+   "F: viio6/V"
+  ],
+  "chord": "V2/V in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+  "time": 170.125,
+  "measure": "57",
+  "judging_point": 178.125,
+  "experts": [
+   "D: I",
+   "D: vi65"
+  ],
+  "chord": "viio64 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "time": 501.0,
+  "measure": "335",
+  "judging_point": 509.0,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "I in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 390.0,
+  "measure": "98",
+  "judging_point": 398.0,
+  "experts": [
+   "Eb: I",
+   "Eb: I"
+  ],
+  "chord": "III64 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden",
+  "time": 235.5,
+  "measure": "45",
+  "judging_point": 243.5,
+  "experts": [
+   "b: V7"
+  ],
+  "chord": "viio6 in G# (G-sharp major), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-08-nachtzauber",
+  "time": 164.75,
+  "measure": "55",
+  "judging_point": 172.75,
+  "experts": [
+   "B: V7"
+  ],
+  "chord": "V/III in g# (G-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 385.0,
+  "measure": "129",
+  "judging_point": 393.0,
+  "experts": [
+   "C: V7/bIII"
+  ],
+  "chord": "V/III in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-2-nun-seh-ich-wohl-warum-so-dunkle-flammen",
+  "time": 136.5,
+  "measure": "35",
+  "judging_point": 144.5,
+  "experts": [
+   "C: viio7/v"
+  ],
+  "chord": "iio6 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 508.0,
+  "measure": "170",
+  "judging_point": 516.0,
+  "experts": [
+   "e: V"
+  ],
+  "chord": "I in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "openscore-liedercorpus-schumann-clara-6-lieder-op-13-3-liebeszauber",
+  "time": 166.5,
+  "measure": "42",
+  "judging_point": 174.5,
+  "experts": [
+   "Eb: iiø2"
+  ],
+  "chord": "V2 in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "time": 502.75,
+  "measure": "336",
+  "judging_point": 510.75,
+  "experts": [
+   "Bb: V/V"
+  ],
+  "chord": "V43 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 767.125,
+  "measure": "334",
+  "judging_point": 775.125,
+  "experts": [
+   "a: V",
+   "a: V"
+  ],
+  "chord": "Ger65 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "time": 220.625,
+  "measure": "89",
+  "judging_point": 228.625,
+  "experts": [
+   "f: V6"
+  ],
+  "chord": "V43 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden",
+  "time": 336.0,
+  "measure": "62",
+  "judging_point": 344.0,
+  "experts": [],
+  "chord": "I7 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung",
+  "time": 156.0,
+  "measure": "47",
+  "judging_point": 164.0,
+  "experts": [
+   "f#: i6"
+  ],
+  "chord": "i6 in F# (F-sharp major), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-03-fruhlingssehnsucht",
+  "time": 170.375,
+  "measure": "86",
+  "judging_point": 178.375,
+  "experts": [
+   "Ab: I"
+  ],
+  "chord": "ii64 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum",
+  "time": 151.0,
+  "measure": "51",
+  "judging_point": 159.0,
+  "experts": [
+   "e: iio64"
+  ],
+  "chord": "i6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+  "time": 1079.0,
+  "measure": "520",
+  "judging_point": 1087.0,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "I6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung",
+  "time": 229.25,
+  "measure": "66",
+  "judging_point": 237.25,
+  "experts": [
+   "c: viio2"
+  ],
+  "chord": "iio64 in c (C minor), as a Roman numeral"
+ }
+]

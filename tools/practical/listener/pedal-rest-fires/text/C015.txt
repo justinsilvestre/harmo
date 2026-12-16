@@ -1,0 +1,27 @@
+C015: quartets-beethoven-ludwig-van-op059-no2-4, measure 364, time 1455 (quarter notes from the start)
+judging point: time 1463 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: bVI6 in E (E major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1455
+--- expert (main)
+m363     1448.00   e: V [BM]
+m364     1452.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m362 1447: C4 F#4 E5
+  m363 1448: B2
+  m363 1449: B2
+  m363 1450: B3 F#4 D#5
+  m363 1451: B3 F#4 D#5
+  m364 1452: E2
+  m364 1452.5: E2
+  m364 1453: E2
+  m364 1453.5: E2
+  m364 1454: B3 E4 G5
+  m364 1454.5: B3 E4 G5
+  m364 1455: B3 E4 G5   <== the moment
+  m364 1455.5: B3 E4 G5
+  m365 1456: C3
+  m365 1458: C4 E4 G5
+  m366 1460: A2
+  m366 1462: C4 E4 F#5   (last onset heard by the judging point)

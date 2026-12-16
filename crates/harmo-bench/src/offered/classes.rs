@@ -229,6 +229,7 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         Some(Sign::Direct) => "direct",
         Some(Sign::RelativeDominant) => "relative_dominant",
         Some(Sign::Subtonic) => "subtonic",
+        Some(Sign::AugmentedSixth) => "augmented_sixth",
         None if before.play.opening => "from_opening",
         None => "unread",
     }

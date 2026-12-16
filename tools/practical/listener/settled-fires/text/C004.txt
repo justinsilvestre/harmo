@@ -1,0 +1,64 @@
+C004: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 277, time 594 (quarter notes from the start)
+judging point: time 602 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I/IV | A: I/IV
+chord to judge: viio6/IV in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 594
+--- expert (main)
+m274      586.49   A: V43/vi [C#Mm7]
+m275      587.99   A: i/vi [F#m]
+m275      589.49   A: V2/IV [AMm7]
+m276      590.99   A: I6/IV [DM]
+m276      592.49   A: V43/IV [AMm7]
+m277      593.99   A: I/IV [DM]
+--- expert (B)
+m274      586.49   A: V43/vi [C#Mm7]
+m275      587.99   A: i/vi [F#m]
+m275      589.49   A: V2/IV [AMm7]
+m276      590.99   A: I6/IV [DM]
+m276      592.49   A: V43/IV [AMm7]
+m277      593.99   A: I/IV [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m274 586.487: G#4 C#5 E#5
+  m274 586.987: B4 [G#4 E#5]
+  m274 587.237: A#4 [G#4 E#5]
+  m274 587.487: G#4 B4
+  m275 587.987: F#4 A4 F#5
+  m275 588.487: A4 [A4 F#5]
+  m275 588.987: A4 A5
+  m275 589.487: A4 E5
+  m275 589.987: G4 [E5]
+  m275 590.237: F#4 [E5]
+  m275 590.487: G4 A5
+  m276 590.987: F#4 D5
+  m276 591.487: A4 [F#4 D5]
+  m276 591.987: F#4 A4
+  m276 592.487: E4 A4 C#5
+  m276 592.987: G4 [E4 C#5]
+  m276 593.237: F#4 [E4 C#5]
+  m276 593.487: E4 G4
+  m277 593.987: D4 F#4 D5
+  m277 594.987: A3   <== the moment
+  m277 595.487: G3 A4
+  m277 595.737: G#4 [G3]
+  m277 595.987: A4 [G3]
+  m277 596.237: B4 [G3]
+  m277 596.487: A3 C#5
+  m277 596.737: A4 [A3]
+  m278 596.987: F#3 D5
+  m278 597.237: C#5 [F#3]
+  m278 597.487: D5 [F#3]
+  m278 597.737: E5 [F#3]
+  m278 597.987: A3 F#5
+  m278 598.237: D5 [A3]
+  m278 598.487: E3 G5
+  m278 598.737: F#5 [E3]
+  m278 598.987: G5 [E3]
+  m278 599.237: A5 [E3]
+  m278 599.487: A3 B5
+  m278 599.737: C#6 [A3]
+  m279 599.987: D3 D6
+  m279 600.987: A4 A5
+  m279 601.487: A2 G4 G5
+  m279 601.737: G#2 [G4 G5]
+  m279 601.987: A2 [G4 G5]   (last onset heard by the judging point)

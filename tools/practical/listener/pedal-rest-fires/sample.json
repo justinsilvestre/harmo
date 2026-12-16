@@ -1,0 +1,578 @@
+[
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "158.3",
+  "time": 630.0,
+  "first_frame": 5040,
+  "frames": 4,
+  "first": "C: ii43",
+  "judged": "a: Ger43",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C001"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "place": "31.2",
+  "time": 91.0,
+  "first_frame": 728,
+  "frames": 8,
+  "first": "A: I64",
+  "judged": "A: I6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "side": "dropped",
+  "name": "C002"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "385.1",
+  "time": 1536.0,
+  "first_frame": 12288,
+  "frames": 12,
+  "first": "F: V6",
+  "judged": "a: viio6/iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C003"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "38.1.75",
+  "time": 75.0,
+  "first_frame": 600,
+  "frames": 1,
+  "first": "A: V2",
+  "judged": "E: I",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C004"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "place": "85.3",
+  "time": 223.0,
+  "first_frame": 1784,
+  "frames": 24,
+  "first": "f: III+",
+  "judged": "f: III+",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C005"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "place": "4.1",
+  "time": 10.0,
+  "first_frame": 80,
+  "frames": 12,
+  "first": "C: viio",
+  "judged": "C: viio",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C006"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "26.3",
+  "time": 102.0,
+  "first_frame": 816,
+  "frames": 4,
+  "first": "Bb: V65",
+  "judged": "F: viio/IV",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C007"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "20.2",
+  "time": 77.0,
+  "first_frame": 616,
+  "frames": 1,
+  "first": "Bb: viiø7/IV",
+  "judged": "Bb: I",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C008"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "47.5",
+  "time": 248.0,
+  "first_frame": 1984,
+  "frames": 8,
+  "first": "Bb: viiø65",
+  "judged": "Db: viiø65/vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C009"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "107.3",
+  "time": 426.5,
+  "first_frame": 3412,
+  "frames": 5,
+  "first": "Bb: I64",
+  "judged": "g: V2/iv",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C010"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "place": "31.2",
+  "time": 91.0,
+  "first_frame": 728,
+  "frames": 8,
+  "first": "A: I64",
+  "judged": "A: viio",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-haydnsun",
+  "side": "added",
+  "name": "C011"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "361.3.75",
+  "time": 958.5,
+  "first_frame": 7668,
+  "frames": 1,
+  "first": "Bb: I",
+  "judged": "Bb: viio64/vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C012"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "364.4",
+  "time": 1455.0,
+  "first_frame": 11640,
+  "frames": 4,
+  "first": "Bb: V6/V",
+  "judged": "C: V6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C013"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "place": "85.3",
+  "time": 223.0,
+  "first_frame": 1784,
+  "frames": 24,
+  "first": "f: III+",
+  "judged": "f: viio",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C014"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "364.4",
+  "time": 1455.0,
+  "first_frame": 11640,
+  "frames": 4,
+  "first": "Bb: V6/V",
+  "judged": "E: bVI6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C015"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "388.4.5",
+  "time": 1551.5,
+  "first_frame": 12412,
+  "frames": 4,
+  "first": "G: viiø2",
+  "judged": "Bb: viiø2/vi",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C016"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "42.6",
+  "time": 219.0,
+  "first_frame": 1752,
+  "frames": 8,
+  "first": "bb: V64",
+  "judged": "Bb: V64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C017"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "31.5",
+  "time": 152.0,
+  "first_frame": 1216,
+  "frames": 8,
+  "first": "F: viiø2",
+  "judged": "f: viiø2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C018"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "29.1",
+  "time": 84.5,
+  "first_frame": 676,
+  "frames": 6,
+  "first": "f#: III",
+  "judged": "b: viio64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C019"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "17.1.5",
+  "time": 64.5,
+  "first_frame": 516,
+  "frames": 4,
+  "first": "g: V65/III",
+  "judged": "d: viø2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C020"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "158.3",
+  "time": 630.0,
+  "first_frame": 5040,
+  "frames": 4,
+  "first": "C: ii64",
+  "judged": "G: v6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "added",
+  "name": "C021"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "place": "29.1",
+  "time": 84.5,
+  "first_frame": 676,
+  "frames": 6,
+  "first": "f#: i2",
+  "judged": "d: Fr7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "dropped",
+  "name": "C022"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "389.1",
+  "time": 1552.0,
+  "first_frame": 12416,
+  "frames": 8,
+  "first": "c: V6/iv",
+  "judged": "a: III6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C023"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "20.1",
+  "time": 76.0,
+  "first_frame": 608,
+  "frames": 2,
+  "first": "Bb: vi6",
+  "judged": "Bb: vi6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "dropped",
+  "name": "C024"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "place": "45.5",
+  "time": 236.0,
+  "first_frame": 1888,
+  "frames": 8,
+  "first": "Bb: vi6",
+  "judged": "Eb: iii6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C025"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "83.3",
+  "time": 248.0,
+  "first_frame": 1984,
+  "frames": 2,
+  "first": "Ab: vi43",
+  "judged": "Eb: ii64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C026"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "place": "19.4",
+  "time": 75.0,
+  "first_frame": 600,
+  "frames": 4,
+  "first": "F: IV7",
+  "judged": "g: III7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C027"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "place": "155.2",
+  "time": 617.0,
+  "first_frame": 4936,
+  "frames": 8,
+  "first": "E: I",
+  "judged": "E: vi6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "dropped",
+  "name": "C028"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "place": "229.3.75",
+  "time": 471.5,
+  "first_frame": 3772,
+  "frames": 1,
+  "first": "B: V43",
+  "judged": "A: V7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C029"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "place": "20.1.75",
+  "time": 76.75,
+  "first_frame": 614,
+  "frames": 1,
+  "first": "Bb: viiø7/IV",
+  "judged": "Bb: viio64",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C030"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "place": "362.4",
+  "time": 1447.0,
+  "first_frame": 11576,
+  "frames": 8,
+  "first": "G: viiø43",
+  "judged": "F: viiø65/ii",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C031"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "place": "4.1",
+  "time": 10.0,
+  "first_frame": 80,
+  "frames": 12,
+  "first": "C: V2",
+  "judged": "C: V2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "pedal_rest"
+  ],
+  "group": "whole",
+  "collection": "tune-abc_dcml",
+  "side": "dropped",
+  "name": "C032"
+ }
+]

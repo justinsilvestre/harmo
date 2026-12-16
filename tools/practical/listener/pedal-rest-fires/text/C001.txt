@@ -1,0 +1,45 @@
+C001: quartets-beethoven-ludwig-van-op059-no2-4, measure 158, time 630 (quarter notes from the start)
+judging point: time 638 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: vi
+chord to judge: Ger43 in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 630
+--- expert (main)
+m156      622.00   C: viio/vi [G#d]
+m157      624.00   C: V7/vi [EMm7]
+m157      626.00   C: viio6/vi [G#d]
+m158      628.00   C: vi [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m156 622: G#3 B3 D5
+  m156 622.5: C5 [G#3 B3]
+  m156 623: B4 [G#3 B3]
+  m156 623.5: A4 [G#3 B3]
+  m157 624: E3 G#3 G#4
+  m157 624.5: A4 [E3 G#3]
+  m157 625: B4 [E3 G#3]
+  m157 625.5: A4 [E3 G#3]
+  m157 626: B3 D4 G#4
+  m157 626.5: E4 [B3 D4]
+  m157 627: F#4 [B3 D4]
+  m157 627.5: G#4 [B3 D4]
+  m158 628: A3 C4 A4 C5
+  m158 628.5: G3 [C4 A4 C5]
+  m158 629: F3 [A4 C5]
+  m158 629.5: E3 [A4 C5]
+  m158 630: A3 C4 [A4 C5]   <== the moment
+  m158 630.5: G3 [A3 C4 A4 C5]
+  m158 631: F3 [A3 C4 A4 C5]
+  m158 631.5: E3 [A3 C4 A4 C5]
+  m159 632: F3 D4 F4 F5
+  m159 632.5: E3 [D4 F4 F5]
+  m159 633: D3 [D4 F4 F5]
+  m159 633.5: C3 [D4 F4 F5]
+  m159 634: D3 [D4 F4 F5]
+  m159 634.5: C3 [D4 F4 F5]
+  m159 635: Bb2 [D4 F4 F5]
+  m159 635.5: A2 [D4 F4 F5]
+  m160 636: Bb2 D5 [D4 F4]
+  m160 636.5: A2 [D4 F4 D5]
+  m160 637: G2 [D4 F4 D5]
+  m160 637.5: F2 [D4 F4 D5]
+  m160 638: G2 G4 Bb4 Bb5   (last onset heard by the judging point)

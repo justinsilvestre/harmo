@@ -1,0 +1,75 @@
+C020: quartets-beethoven-ludwig-van-op059-no2-1, measure 129, time 385 (quarter notes from the start)
+judging point: time 393 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7/bIII
+chord to judge: V/III in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-1 around 385
+--- expert (main)
+m127      378.00   a: bII [BbM]
+m129      384.00   C: V7/bIII [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m126 377: Bb2 Bb3 Bb4
+  m126 377.25: F2 F3 F4 F5
+  m126 377.5: G2 G3 G4 G5
+  m126 377.75: A2 A3 A4 A5
+  m127 378: Bb2 Bb3 Bb4 Bb5
+  m127 378.25: F2 F3 F4 F5
+  m127 378.5: G2 G3 G4 G5
+  m127 378.75: A2 A3 A4 A5
+  m127 379: Bb2 Bb3 Bb4 Bb5
+  m127 379.25: F2 F3 F4 F5
+  m127 379.5: G2 G3 G4 G5
+  m127 379.75: A2 A3 A4 A5
+  m127 380: Bb2 Bb3 Bb4 Bb5
+  m127 380.25: F2 F3 F4 F5
+  m127 380.5: G2 G3 G4 G5
+  m127 380.75: A2 A3 A4 A5
+  m128 381: Bb2 Bb3 Bb4 Bb5
+  m128 381.25: F2 F3 F4 F5
+  m128 381.5: G2 G3 G4 G5
+  m128 381.75: A2 A3 A4 A5
+  m128 382: Bb2 Bb3 Bb4 Bb5
+  m128 382.25: F2 F3 F4 F5
+  m128 382.5: G2 G3 G4 G5
+  m128 382.75: A2 A3 A4 A5
+  m128 383: Bb2 Bb3 Bb4 Bb5
+  m128 383.25: F2 F3 F4 F5
+  m128 383.5: G2 G3 G4 G5
+  m128 383.75: A2 A3 A4 A5
+  m129 384: Bb2 Bb3 Bb4 Bb5
+  m129 384.25: Bb2 F3 D4 [Bb5]
+  m129 384.5: Bb2 F3 D4 [Bb5]
+  m129 384.75: Bb2 F3 D4 [Bb5]
+  m129 385: Bb2 F3 D4 [Bb5]   <== the moment
+  m129 385.25: Bb2 F3 D4 [Bb5]
+  m129 385.5: Bb2 F3 D4 [Bb5]
+  m129 385.75: Bb2 F3 D4 [Bb5]
+  m129 386: Bb2 F3 D4 [Bb5]
+  m129 386.25: Bb2 F3 D4 [Bb5]
+  m129 386.5: Bb2 F3 Ab3 D4
+  m129 386.75: Bb2 F3 D4 [Ab3]
+  m130 387: B2 G3 D5 F5
+  m130 387.25: B3 [B2 D5 F5]
+  m130 387.5: D4 [B2 D5 F5]
+  m130 387.75: B3 [B2 D5 F5]
+  m130 388: G4 [D5 F5]
+  m130 388.25: D4 [D5 F5]
+  m130 388.5: B4 [D5 F5]
+  m130 388.75: G4 [D5 F5]
+  m130 389: D5 [D5 F5]
+  m130 389.25: B4 [D5 F5]
+  m130 389.5: G2 D4 F4 G5
+  m130 389.75: G2 G5 [D4 F4]
+  m131 390: C2 C4 E4 C6
+  m131 390.25: C3 E3 G3 E4 [C6]
+  m131 390.5: C3 E3 G3 E4 [C6]
+  m131 390.75: C3 E3 G3 E4 [C6]
+  m131 391: C3 E3 G3 E4 [C6]
+  m131 391.25: C3 E3 G3 E4 [C6]
+  m131 391.5: C3 E3 G3 E4 [C6]
+  m131 391.75: C3 E3 G3 E4 [C6]
+  m131 392: C3 E3 G3 E4 [C6]
+  m131 392.25: C3 E3 G3 E4 [C6]
+  m131 392.5: C3 E3 G3 Bb3 E4
+  m131 392.75: C3 E3 G3 E4 [Bb3]
+  m132 393: C#3 A3 E5 G5   (last onset heard by the judging point)

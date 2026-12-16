@@ -1,0 +1,83 @@
+C014: quartets-beethoven-ludwig-van-op135-1, measure 152, time 303.25 (quarter notes from the start)
+judging point: time 311.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio6/V
+chord to judge: V2/V in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op135-1 around 303.25
+--- expert (main)
+m148      295.50   F: viio6 [Ed]
+m149      296.00   F: I [FM]
+m149      296.50   F: V43/vi [AMm7]
+m149      297.50   F: vi [Dm]
+m150      298.00   F: V6/vi [AM]
+m150      298.50   F: V7/vi [AMm7]
+m150      299.00   F: vi [Dm]
+m150      299.50   F: viio7/iii [G#dd7]
+m151      300.00   F: V7/vi [AMm7]
+m151      301.00   F: V2 [CMm7]
+m152      302.00   F: I6 [FM]
+m152      302.25   F: I [FM]
+m152      303.25   F: viio6/V [Bd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m148 295.25: C4 [Bb2 Bb3 C5]
+  m148 295.5: G2 G3 D4 D5
+  m148 295.75: E4 E5 [G2 G3]
+  m149 296: F2 F3 F4 F5
+  m149 296.5: E3 C#4 E4 G5
+  m149 297: G3 G4 C#5 A5
+  m149 297.5: D3 D4 F5 A5
+  m150 298: C#3 C#4 E5 A5
+  m150 298.5: A3 E4 C#5 G5
+  m150 299: D4 F4 A4 F5
+  m150 299.5: G#3 F4 B4 D5
+  m151 300: A3 F4 A4 D5
+  m151 300.25: E4 A4 C#5 [A3]
+  m151 300.5: A3 E4 G4 C#5
+  m151 300.75: E4 G4 D5 [A3]
+  m151 301: Bb3 E4 G4 D5
+  m151 301.25: E4 G4 C5 [Bb3]
+  m151 301.5: Bb3 E4 G4 C5
+  m151 301.75: E4 G4 C5 [Bb3]
+  m152 302: A3 C4 F4 C5
+  m152 302.25: F3 F4 A4 [C4]
+  m152 302.5: F3 C4 F4 A4
+  m152 302.75: F3 F4 Bb4 [C4]
+  m152 303: F3 D4 F4 Bb4
+  m152 303.25: F3 F4 B4 [D4]   <== the moment
+  m152 303.5: F3 D4 F4 B4
+  m152 303.75: F4 A4 C5 [D4]
+  m153 304: A4 C5 F5
+  m153 304.167: A4 C#5 F5
+  m153 304.333: A4 C#5 F5 [A4 C#5 F5]
+  m153 304.5: F4 A4 C#5 F5
+  m153 304.667: F4 A4 D5 F5
+  m153 304.833: F4 A4 F5 D6 [F4 A4 D5 F5]
+  m153 305: F4 Bb4 F5 D6
+  m153 305.167: F4 Bb4 F5 C#6
+  m153 305.333: F4 Bb4 F5 C#6 [F4 Bb4 F5 C#6]
+  m153 305.5: Bb3 F4 Bb4 F5 C#6
+  m153 305.667: Bb3 F4 Bb4 F5 C6
+  m153 305.833: Bb3 F4 Bb4 F5 C6 [Bb3 F4 Bb4 F5 C6]
+  m154 306: F4 A4 F5 C6
+  m154 306.167: F4 A4 F5 A5
+  m154 306.333: F4 A4 F5 Bb5 [F4 A4 F5 A5]
+  m154 306.5: C4 F4 A4 F5 Bb5
+  m154 306.667: C4 F4 A4 F5 B5
+  m154 306.833: C4 F4 A4 F5 C6 [C4 F4 A4 F5 B5]
+  m154 307: D4 F4 Bb4 F5 C6
+  m154 307.167: D4 F4 Bb4 F5 D6
+  m154 307.333: D4 F4 Bb4 F5 C6 [D4 F4 Bb4 F5 D6]
+  m154 307.5: E4 G4 Bb4 C5 Bb5
+  m154 307.667: E4 G4 Bb4 C5 A5
+  m154 307.833: E4 G4 Bb4 C5 G5 [E4 G4 Bb4 C5 A5]
+  m155 308: F3 A3 C5 F5
+  m155 309: G3 Bb3 E5 [C5]
+  m155 309.167: D6 [G3 Bb3 C5]
+  m155 309.333: C6 [G3 Bb3 C5 D6]
+  m155 309.5: Bb5 [G3 Bb3 C5]
+  m155 309.667: A5 [G3 Bb3 C5]
+  m155 309.833: G5 [G3 Bb3 C5 A5]
+  m156 310: A3 C4 F5 [C5]
+  m156 310.5: Bb3 D4 G4 G5
+  m156 311: G3 C4 E4 C5
+  m156 311.167: D3 F4 [E4 C5]   (last onset heard by the judging point)

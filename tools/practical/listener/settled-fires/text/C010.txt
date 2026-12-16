@@ -1,0 +1,48 @@
+C010: quartets-beethoven-ludwig-van-op018-no4-2, measure 129, time 192.5 (quarter notes from the start)
+judging point: time 200.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+chord to judge: VII65 in g (G minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-2 around 192.5
+--- expert (main)
+m124      184.50   a: i [Am]
+m124      185.00   a: viio43/V [D#dd7]
+m125      186.00   a: V [EM]
+m126      187.50   a: i [Am]
+m126      188.00   a: viio2/V [D#dd7]
+m127      189.00   a: V [EM]
+m128      190.50   a: i [Am]
+m129      192.00   a: V [EM]
+m129      192.50   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m124 184.5: A3
+  m124 185: E4 A4 C5 F5 [A3]
+  m124 185.5: E4 A4 C5 F5 [A3]
+  m125 186: E3 E4 G#4 B4 E5
+  m125 186.5: E2
+  m125 187: E2
+  m126 187.5: A2
+  m126 188: E3 C4 F#4 D#5 [A2]
+  m126 188.5: E3 C4 F#4 D#5 [A2]
+  m127 189: E2 E3 B3 G#4 E5
+  m127 189.5: E2
+  m127 190: E2
+  m128 190.5: A2
+  m128 191: E3 C4 A4 F5 [A2]
+  m128 191.5: E3 C4 A4 F5 [A2]
+  m129 192: E2 E3 B3 G#4 E5
+  m129 192.5: A2 E3 C4 A4 F5   <== the moment
+  m130 193.5: E2 E3 B3 G#4 E5
+  m130 194: A2 E3 C4 A4 F5
+  m131 195: E2 E3 B3 G#4 E5
+  m131 195.5: E3
+  m131 196: E3
+  m132 196.5: E3
+  m132 197: G#3 [E3]
+  m132 197.5: G#3 [E3]
+  m133 198: G#3 [E3]
+  m133 198.5: B3 [E3 G#3]
+  m133 199: B3 [E3 G#3]
+  m134 199.5: B3 [E3 G#3]
+  m134 200: E4 [E3 G#3 B3]
+  m134 200.5: E4 [E3 G#3 B3]   (last onset heard by the judging point)

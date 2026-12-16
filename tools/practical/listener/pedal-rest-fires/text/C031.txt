@@ -1,0 +1,30 @@
+C031: quartets-beethoven-ludwig-van-op059-no2-4, measure 362, time 1447 (quarter notes from the start)
+judging point: time 1455 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: iiø65
+chord to judge: viiø65/ii in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1447
+--- expert (main)
+m361     1440.00   e: VI [CM]
+m362     1444.00   e: iiø65 [F#dm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m360 1439: B3 G4 E5
+  m361 1440: C3
+  m361 1441: C3
+  m361 1442: C4 G4 E5
+  m361 1443: C4 G4 E5
+  m362 1444: A2
+  m362 1445: A2
+  m362 1446: C4 F#4 E5
+  m362 1447: C4 F#4 E5   <== the moment
+  m363 1448: B2
+  m363 1449: B2
+  m363 1450: B3 F#4 D#5
+  m363 1451: B3 F#4 D#5
+  m364 1452: E2
+  m364 1452.5: E2
+  m364 1453: E2
+  m364 1453.5: E2
+  m364 1454: B3 E4 G5
+  m364 1454.5: B3 E4 G5
+  m364 1455: B3 E4 G5   (last onset heard by the judging point)
