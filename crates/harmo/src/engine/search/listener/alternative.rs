@@ -84,9 +84,6 @@ pub enum Alternative {
     /// The major tonic triad of a minor key in play settles that key's mode as major, and its third, heard there,
     /// lets the major mode take over, rather than being the Picardy third, mixture in the minor key.
     PicardyMajor = 16777216,
-    /// A tonic six-four brings its key in only where the key held lacks that key's leading tone, not where the
-    /// six-four itself sounds a note foreign to the key held.
-    SixFourLeadingTone = 33554432,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
