@@ -1,0 +1,218 @@
+[
+ {
+  "name": "C001",
+  "verdict": "plausible",
+  "relation": "same chord",
+  "confidence": "high",
+  "reason": "G#4 B4 over the held F2 F3 bass, with D5 following in the same span, form G#-B-D-F over F, a diminished seventh in third inversion resolving to A minor.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C002",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Bb5 over F3 D4 is a Bb 6-4 moving to F-C-Eb-A (V7 of Bb); there is no Ab and no D-F-Ab-C harmony.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated (parallel minor of the dominant)"
+ },
+ {
+  "name": "C003",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "confidence": "low",
+  "reason": "Only a single voice sounds, G4 then Bb4, after the Ab chord of the bar; Db is absent and Bb is a melodic note, not a bass, so G-Bb-Db over Bb is a strained reading of a passing figure.",
+  "key_verdict": "wrong",
+  "key_relation": "dominant key"
+ },
+ {
+  "name": "C004",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "E3 is a passing bass between F#3 and D3 under D4 A4 F#5; no C sounds, so there is no F#-A-C-E chord.",
+  "key_verdict": "doubtful",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C005",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "B3 G#4 E4 E5 give an E triad over B with no D; the D# that follows at 301.25 contradicts the named seventh D.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C006",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "E3 E4 B5 D6 is E7 without its third; C#6 is a neighbour and no G natural sounds, so C#-E-G-B is not present.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Over C2 C3 the bar sounds E4 and Bb4 (C7); A4 is a neighbour, and no F or Eb sounds, so F-A-C-Eb over C is not the harmony.",
+  "key_verdict": "wrong",
+  "key_relation": "parallel key"
+ },
+ {
+  "name": "C008",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "E2 D3 E3 G#3 C#4 C#5 is E7 with a C# appoggiatura resolving to B; there is no Bb, so no French sixth on Bb.",
+  "key_verdict": "doubtful",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C009",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "G4 Bb4 restrike the Eb-G-Bb tonic of beat 1 (Eb3 bass); no Db sounds, so there is no G-Bb-Db chord.",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C010",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Bb3 G4 over C3 C4 is C7; neither A nor Eb sounds, so A-C-Eb-G over C is not supported.",
+  "key_verdict": "wrong",
+  "key_relation": "supertonic key"
+ },
+ {
+  "name": "C011",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "B2 D4 with A3 A4 held is a neighbour-note bass within the A major (V6) span; F is absent, so B-D-F-A rests on a brief neighbour.",
+  "key_verdict": "wrong",
+  "key_relation": "relative major of the key"
+ },
+ {
+  "name": "C012",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "E3 E4 G4 E5 is the E minor resolution of B7; no C or Bb sounds, so C-E-G-Bb over E is not present.",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C013",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "G#3 E4 E5 B5 is E major in first inversion; no F#-A-C-E sounds.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C014",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "D3 A3 E4 G4 with C#5 is A7 over a tonic pedal; B is absent and A and C# are not in E-G-B-D.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "B3 D4 G4 is a G triad over B with no F; F#3 and F#4 sound around it, contradicting the named seventh.",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant key"
+ },
+ {
+  "name": "C016",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "confidence": "low",
+  "reason": "C5 Eb5 over the held Bb2 are passing thirds in a walking pattern within Bb; no Gb sounds (G natural is heard nearby), so the half-diminished quality has no support.",
+  "key_verdict": "plausible",
+  "key_relation": "same key"
+ },
+ {
+  "name": "C017",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "A3 A4 C5 is A minor (E5 just before); no Eb or G, so A-C-Eb-G is not present.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "B2 F#4 A4 then D#3 B3 is B7; no C sounds and the bass is B, not F#.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C019",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "C4 Eb4 under Db5-C5 is Ab major in first inversion with a neighbour Db; no Gb sounds.",
+  "key_verdict": "wrong",
+  "key_relation": "relative minor of the supertonic"
+ },
+ {
+  "name": "C020",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "G4 Bb4 with Eb5 just struck and Bb5-A5 ornament is Eb major in first inversion; no Db sounds.",
+  "key_verdict": "doubtful",
+  "key_relation": "relative minor"
+ },
+ {
+  "name": "C021",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "A#3 C#4 E4 F#5 form F#7 over A#/C#; A# contradicts the A of an A dominant seventh and no G sounds.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C022",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Eb2 Bb3 Db4 after Gb4 is Eb minor seventh (iv7 in Bb minor), moving to Ab-C-Eb; no G natural sounds and it does not lead to D.",
+  "key_verdict": "wrong",
+  "key_relation": "unrelated"
+ },
+ {
+  "name": "C023",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "E3 under G5 with F#5 neighbour, then C3, is C major in first inversion; no Bb sounds and F# and B naturals contradict F minor's dominant seventh.",
+  "key_verdict": "wrong",
+  "key_relation": "subdominant minor"
+ },
+ {
+  "name": "C024",
+  "verdict": "wrong",
+  "relation": "root changed (G omitted)",
+  "confidence": "medium",
+  "reason": "The bar sounds B3 D4 G4 D5 F5 throughout; G is a full chord member, so this is G7 over B, not a B diminished triad.",
+  "key_verdict": "doubtful",
+  "key_relation": "relative minor"
+ }
+]
