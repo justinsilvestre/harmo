@@ -18,8 +18,8 @@ use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
-    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
-    settle_mode, sign_of_new_key, triad_mode,
+    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, settle_mode,
+    sign_of_new_key,
 };
 use crate::rules::key::opening::holds_notes_so_far;
 use crate::rules::key::sign::has_accidental_ahead;
@@ -339,10 +339,7 @@ impl One {
             _ => sign,
         };
         let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
-        let local_now = sign.map(|(key, _)| key).or(kept);
-        play.in_play = local_now.map(|local| picardy_over(settle_mode(local, &heard), &heard));
-        let fired = local_now.map(|local| triad_mode(local, &heard)).filter(|&old| Some(old) != play.in_play);
-        print_picardy(fired, play.in_play, (slices, start, at));
+        play.in_play = sign.map(|(key, _)| key).or(kept).map(|local| settle_mode(local, &heard));
         let lapses = !is_on(Alternative::LocalUntilReturn);
         play.tonicized = match sign {
             Some((_, Sign::Applied)) if lapses => Tonicized::AtApplied,
@@ -360,15 +357,8 @@ impl One {
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
         match cadence(before.lead, &heard) {
-            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => {
-                let open = One {
-                    in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
-                        print_picardy(Some(key).filter(|&old| old != now), Some(now), (slices, start, at))
-                    }),
-                    cadence_open: true,
-                    opening: false,
-                    ..play
-                };
+            Some(key) if local.is_some_and(|local| local.tonic == key.tonic) => {
+                let open = One { in_play: Some(key), cadence_open: true, opening: false, ..play };
                 match is_on(Alternative::ConfirmAtArrival) {
                     true => open.confirmed(),
                     false => open,
@@ -443,19 +433,6 @@ impl One {
             },
             _ => One { cadence_open: false, ..self },
         }
-    }
-}
-
-/// Prints where a minor key in play is kept minor at its major tonic triad, or turned major after it
-/// (`rules::key::in_play::picardy_over`), against the mode its tonic triad alone would settle: both keys, the one
-/// the alternative holds and the one held now (`engine::search::listener::fires`).
-fn print_picardy(old: Option<Key>, now: Option<Key>, (slices, start, at): (&[Slice], usize, usize)) {
-    use crate::engine::search::listener::fires;
-    let (Some(old), Some(now)) = (old, now) else { return };
-    if fires::is_on() {
-        let (start, at) = (slices[start].start, slices[at].start);
-        fires::print("picardy", start, at, Some(old));
-        fires::print("picardy", start, at, Some(now));
     }
 }
 
