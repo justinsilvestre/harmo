@@ -347,11 +347,11 @@ impl One {
             }
             _ => sign,
         };
-        if let Some((key, kind @ (Sign::AugmentedSixth | Sign::RemoteDominant))) = sign
+        if let Some((key, Sign::AugmentedSixth)) = sign
             && crate::engine::search::listener::fires::is_on()
         {
             crate::engine::search::listener::fires::print(
-                if kind == Sign::AugmentedSixth { "aug_sixth" } else { "remote_dominant" },
+                "aug_sixth",
                 slices[start].start,
                 slices[at].start,
                 Some(key),
@@ -372,7 +372,7 @@ impl One {
                 Tonicized::AtResolution
             }
             Some((_, Sign::Subtonic)) if lapses => Tonicized::AtResolution,
-            Some((_, Sign::AugmentedSixth | Sign::RemoteDominant)) if lapses => Tonicized::AtApplied,
+            Some((_, Sign::AugmentedSixth)) if lapses => Tonicized::AtApplied,
             Some(_) => Tonicized::No,
             None if kept.is_some() => before.tonicized,
             None => Tonicized::No,
