@@ -1,5 +1,6 @@
 """Draws a blind sample of the readings that one change to the listener-state search adds and drops, from the places
-where its condition fires alone (docs/measures.md, "Samples of a change").
+where its condition fires alone (docs/measures.md, "Samples of a change"). A condition on which chords enter
+(`entry_*`) acts on no key, so its readings are drawn whatever key they are named in.
 
 The places come from a run with `HARMO_LISTENER_FIRES` set (crates/harmo/src/engine/search/listener/fires.rs), one
 piece at a time, each line prefixed with the piece: `PIECE FIRE KIND START AT KEY`. A reading is drawn from a place
@@ -77,9 +78,9 @@ def places_of(path, kinds):
     for piece, _, kind, start, at, key in lines:
         if kind == "lapse" and any(0 < float(at) - t <= SIX_FOUR_SPAN for t in signs[(piece, key)]):
             kind = "six_four_lapse"
-        if kind in kinds and key != "-":
+        if kind in kinds and (key != "-" or kind.startswith("entry_")):
             first = float(start) if kind == "named_anew" else float(at)
-            places[piece].add((first, float(at), key_of(key), kind))
+            places[piece].add((first, float(at), None if key == "-" else key_of(key), kind))
     return places
 
 
@@ -99,7 +100,8 @@ def rows_of(compare, places):
                 if label in others:
                     continue
                 about = keys_named(label)
-                hits = [p for p in places.get(row["piece"], ()) if p[0] < end and start <= p[1] and p[2] in about]
+                hits = [p for p in places.get(row["piece"], ())
+                        if p[0] < end and start <= p[1] and (p[2] is None or p[2] in about)]
                 if not hits:
                     continue
                 for place in hits:

@@ -10,6 +10,7 @@ use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
 use crate::rules::chord::condition::{Ruled, hear};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
+use crate::rules::chord::line::{line_heard, may_imply};
 use crate::score::slicing::Slice;
 use crate::score::thin_texture::MOST_SOUNDING_TOGETHER;
 use crate::theory::chord::Chord;
@@ -19,6 +20,11 @@ use std::collections::HashMap;
 pub struct ChordsHeard {
     /// For each chord hypothesis proposed, why the notes rule it out, if they do.
     pub ruled: Vec<Option<Ruled>>,
+    /// Where the notes state no chord, the pitch classes of the line since its implied harmony came into play
+    /// (`line_heard`).
+    pub line: Option<u16>,
+    /// The kinds of entry test that have kept a chord out at the slice, one bit each, for `fires`.
+    fired: std::cell::Cell<u8>,
 }
 
 type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool);
@@ -45,7 +51,7 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
         ruled.push(result.err());
     }
     super::chord_census::note_ruled(pending, &ruled);
-    ChordsHeard { ruled }
+    ChordsHeard { ruled, line: line_heard(moment.slices, moment.index), fired: Default::default() }
 }
 
 fn hear_segment(
@@ -62,16 +68,45 @@ fn hear_segment(
 
 impl ChordsHeard {
     /// Reports whether a new chord, `chord`, may open after the hypothesis's segment before: where the notes
-    /// point away from the chord held (`points_to_new_chord`), and wherever they state no chord. There the
-    /// harmony a line implies is unsettled among the chords it fits (decision 13 of
-    /// docs/design/listener-state.md), so each may enter and is held until a note contradicts it.
+    /// point away from the chord held (`points_to_new_chord`). Where they state no chord, the harmony a line
+    /// implies is unsettled among the chords that hold its notes (decision 13 of docs/design/listener-state.md):
+    /// a new chord enters where a note struck lies outside the chord held, and only as one that holds every note
+    /// of the line since its implied harmony came into play (`line_heard`), so that the options narrow as the line
+    /// goes on and widen again only where it leaves no triad holding them all.
     pub fn enters(&self, moment: &Moment, hypothesis: &PendingKeyHypothesis, chord: Chord) -> bool {
-        match entry_read(moment, hypothesis.previous) {
+        let enters = match entry_read(moment, hypothesis.previous) {
             EntryRead::Free => true,
-            EntryRead::PointsAway(points) => points,
+            EntryRead::PointsAway(points) => points && self.line.is_none_or(|line| may_imply(chord, line)),
             EntryRead::Implied(before) => fits_better(moment.slices, moment.index, chord, before),
+        };
+        if !enters && super::fires::is_on() {
+            self.report_kept_out(moment, hypothesis.previous);
+        }
+        enters
+    }
+
+    /// Prints, once a slice for each kind, where a chord is kept from entering that the test of entry let in before
+    /// its two conditions: any chord where the notes state no chord, and a new bass alone elsewhere.
+    fn report_kept_out(&self, moment: &Moment, previous: KeyHypothesisId) {
+        let (slices, index) = (moment.slices, moment.index);
+        let before = moment.layers.segment(previous).heard.chord;
+        let kind = match states_no_chord(slices, index) {
+            true => 0,
+            false if !points_to_new_chord(slices, index, before) && bass_moves(slices, index) => 1,
+            false => return,
+        };
+        if self.fired.get() & 1 << kind == 0 {
+            self.fired.set(self.fired.get() | 1 << kind);
+            super::fires::print_entry(["entry_line", "entry_restated"][kind], slices[index].start);
         }
     }
+}
+
+/// Reports whether the lowest note is struck at the slice on another pitch class than the lowest before it.
+fn bass_moves(slices: &[Slice], index: usize) -> bool {
+    let lowest = |slice: &Slice| slice.notes.first().map(|note| note.midi.rem_euclid(12));
+    let struck = slices[index].notes.first().is_some_and(|note| note.attacked);
+    index > 0 && struck && lowest(&slices[index]) != lowest(&slices[index - 1])
 }
 
 /// What the test of a new chord's entry (`ChordsHeard::enters`) reads of the history the chord opens after.
@@ -95,7 +130,17 @@ pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
     if is_on(Alternative::ImpliedBefore) && states_no_chord(moment.slices, moment.index) {
         return EntryRead::Implied(before);
     }
-    EntryRead::PointsAway(points_to_new_chord(moment.slices, moment.index, before))
+    let (slices, index) = (moment.slices, moment.index);
+    if states_no_chord(slices, index) {
+        return EntryRead::PointsAway(strikes_outside(&slices[index], before));
+    }
+    EntryRead::PointsAway(points_to_new_chord(slices, index, before))
+}
+
+/// Reports whether a note struck at the slice lies outside the chord: where the notes state no chord, the note of
+/// the line that a chord held lacks is what points away from it.
+fn strikes_outside(slice: &Slice, chord: Chord) -> bool {
+    slice.notes.iter().any(|note| note.attacked && chord.member_index_enharmonic(note.tpc).is_none())
 }
 
 /// How far ahead the notes are read for the harmony a line implies, in quarter notes, as `chord.implied_harmony`
