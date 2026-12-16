@@ -1,0 +1,202 @@
+[
+ {
+  "name": "P001",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no1-1",
+  "time": 339.25
+ },
+ {
+  "name": "P002",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 73.5
+ },
+ {
+  "name": "P003",
+  "piece": "quartets-beethoven-ludwig-van-op127-1",
+  "time": 394.00000000000006
+ },
+ {
+  "name": "P004",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 543.4979166666667
+ },
+ {
+  "name": "P005",
+  "piece": "quartets-beethoven-ludwig-van-op127-1",
+  "time": 33.0
+ },
+ {
+  "name": "P006",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-16",
+  "time": 68.0
+ },
+ {
+  "name": "P007",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-1",
+  "time": 428.5000000000009
+ },
+ {
+  "name": "P008",
+  "piece": "openscore-liedercorpus-schubert-franz-4-lieder-op-96-1-die-sterne-d-939",
+  "time": 18.0
+ },
+ {
+  "name": "P009",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 1281.5000000000064
+ },
+ {
+  "name": "P010",
+  "piece": "quartets-beethoven-ludwig-van-op132-3",
+  "time": 321.5
+ },
+ {
+  "name": "P011",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-02-der-sanger-geht",
+  "time": 44.0
+ },
+ {
+  "name": "P012",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-15-die-kraehe",
+  "time": 44.500000000000085
+ },
+ {
+  "name": "P013",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "time": 802.499999999998
+ },
+ {
+  "name": "P014",
+  "piece": "openscore-liedercorpus-schubert-franz-die-schone-mullerin-d-795-18-trockne-blumen",
+  "time": 61.0
+ },
+ {
+  "name": "P015",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 1061.0020833333306
+ },
+ {
+  "name": "P016",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt",
+  "time": 75.0
+ },
+ {
+  "name": "P017",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k310-2",
+  "time": 124.50000000000043
+ },
+ {
+  "name": "P018",
+  "piece": "quartets-beethoven-ludwig-van-op130-5",
+  "time": 45.0
+ },
+ {
+  "name": "P019",
+  "piece": "quartets-haydn-franz-joseph-op20-no4-4",
+  "time": 92.50000000000001
+ },
+ {
+  "name": "P020",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-1",
+  "time": 120.00000000000041
+ },
+ {
+  "name": "P021",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "time": 128.0
+ },
+ {
+  "name": "P022",
+  "piece": "quartets-beethoven-ludwig-van-op127-3",
+  "time": 634.0
+ },
+ {
+  "name": "P023",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-1",
+  "time": 111.75
+ },
+ {
+  "name": "P024",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no1-1",
+  "time": 30.0
+ },
+ {
+  "name": "P025",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "time": 394.0000000000001
+ },
+ {
+  "name": "P026",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op049-no2-1",
+  "time": 278.00000000000176
+ },
+ {
+  "name": "P027",
+  "piece": "early-choral-bach-johann-sebastian-chorales-007",
+  "time": 103.0
+ },
+ {
+  "name": "P028",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 145.0
+ },
+ {
+  "name": "P029",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne",
+  "time": 5.999999999999998
+ },
+ {
+  "name": "P030",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "time": 646.0000000000059
+ },
+ {
+  "name": "P031",
+  "piece": "quartets-beethoven-ludwig-van-op095-4",
+  "time": 20.75
+ },
+ {
+  "name": "P032",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 531.0020833333335
+ },
+ {
+  "name": "P033",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-1",
+  "time": 186.0
+ },
+ {
+  "name": "P034",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-01",
+  "time": 240.0
+ },
+ {
+  "name": "P035",
+  "piece": "quartets-beethoven-ludwig-van-op132-1",
+  "time": 115.0
+ },
+ {
+  "name": "P036",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 106.99999999999984
+ },
+ {
+  "name": "P037",
+  "piece": "quartets-beethoven-ludwig-van-op131-5",
+  "time": 1634.0
+ },
+ {
+  "name": "P038",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-17",
+  "time": 114.0
+ },
+ {
+  "name": "P039",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k353",
+  "time": 58.5
+ },
+ {
+  "name": "P040",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 345.99999999999727
+ }
+]

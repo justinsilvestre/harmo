@@ -6,6 +6,7 @@ use super::offer::related_keys::RelatedKeyOffers;
 use super::offer::{OFFER_RULES, PIVOT_RULES};
 use crate::engine::search::Config;
 use crate::heard::Heard;
+use crate::readers::phrase::score::{WEIGHTS, Weights};
 
 #[derive(Clone, Debug)]
 pub struct OfferConfig {
@@ -47,6 +48,9 @@ pub struct OfferConfig {
     /// In the search that holds a listener state, whether what is offered, whether a span is marked open and whether
     /// its key is open come from the states held rather than from score (see `offered::by_states`).
     pub offer_by_states: bool,
+    /// The weights by which the phrase reader divides the readings offered into phrases, where the listener states do
+    /// not offer them (see `offered::closure`).
+    pub phrase_weights: Weights,
 }
 
 /// The default delay, in quarter notes, at which the readings offered are judged once settled: two bars of 4/4.
@@ -119,6 +123,7 @@ impl Default for OfferConfig {
             offer_rules_off: 0,
             merged_offers: Some(1),
             offer_by_states: false,
+            phrase_weights: WEIGHTS,
         }
     }
 }

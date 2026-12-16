@@ -1,0 +1,85 @@
+P036: piano-sonatas-mozart-wolfgang-amadeus-k281-3, time 106.99999999999984 (quarter notes from the start)
+moment to judge: time 106.99999999999984; the music is heard to time 114.99999999999984
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k281-3 around 107
+--- expert (main)
+m24        95.00   F: viio [Ed]
+m24        96.00   F: I [FM]
+m24        97.00   F: I6 [FM]
+m25        98.00   F: viio64 [Ed]
+m25        99.00   F: viio6 [Ed]
+m25       100.00   F: I6 [FM]
+m26       102.00   F: ii6 [Gm]
+m27       106.00   F: I64 [FM]
+m27       107.00   F: V [CM]
+m28       110.00   F: I [FM]
+m28       112.00   F: V65 [CMm7]
+m29       114.00   F: V43 [CMm7]
+--- expert (DT)
+m24        96.00   F: I [FM]
+m25        98.00   F: V43 [CMm7]
+m25       100.00   F: I6 [FM]
+m26       102.00   F: ii6 [Gm]
+m27       106.00   F: I64 [FM]
+m27       107.00   F: V [CM]
+m28       110.00   F: I [FM]
+m28       112.00   F: V65 [CMm7]
+m29       114.00   F: V43 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 95: E3
+  m24 95.3333: A4 [E3]
+  m24 95.6667: G4 [E3]
+  m24 96: F3
+  m24 96.3333: Bb4 [F3]
+  m24 96.6667: A4 [F3]
+  m24 97: A3
+  m24 97.3333: G4 [A3]
+  m24 97.6667: F4 [A3]
+  m25 98: Bb3
+  m25 98.3333: A4 [Bb3]
+  m25 98.6667: G4 [Bb3]
+  m25 99: G3
+  m25 99.3333: F4 [G3]
+  m25 99.6667: E4 [G3]
+  m25 100: A3
+  m25 100.333: F4 [A3]
+  m25 100.667: A4 [A3]
+  m25 101: C5
+  m25 101.333: F5
+  m25 101.667: A5
+  m26 102: Bb2 Bb3 D5
+  m26 102.333: G5 [Bb2 Bb3]
+  m26 102.667: F#5 [Bb2 Bb3]
+  m26 103: G5 [Bb2 Bb3]
+  m26 103.333: Bb5 [Bb2 Bb3]
+  m26 103.667: A5 [Bb2 Bb3]
+  m26 104: Bb5
+  m26 104.333: D6
+  m26 104.667: C#6
+  m26 105: Bb3 G4 D6
+  m26 105.333: Bb5 [Bb3 G4]
+  m26 105.667: G5 [Bb3 G4]
+  m27 106: C4 A4 F5
+  m27 107: G4 E5 [C4]
+  m27 108: C4
+  m27 108.333: D4
+  m27 108.667: C4
+  m27 109: Bb3
+  m27 109.333: A3
+  m27 109.667: G3
+  m28 110: F3 C5
+  m28 110.333: A3 [C5]
+  m28 110.667: C4 [C5]
+  m28 111: F3 F5
+  m28 111.333: A3 [F5]
+  m28 111.667: C4 [F5]
+  m28 111.75: A4 [C4]
+  m28 112: E3 Bb4
+  m28 112.333: G3 [Bb4]
+  m28 112.667: C4 [Bb4]
+  m28 113: E3 G4
+  m28 113.333: G3 [G4]
+  m28 113.667: C4 [G4]
+  m29 114: G3 Bb5
+  m29 114.333: Bb3 [Bb5]
+  m29 114.667: C4 [Bb5]

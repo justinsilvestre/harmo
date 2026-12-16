@@ -1,0 +1,40 @@
+P034: early-choral-monteverdi-claudio-madrigals-book-5-01, time 240.0 (quarter notes from the start)
+moment to judge: time 240.0; the music is heard to time 248.0
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-01 around 240
+--- expert (main)
+m58       228.00   G: I [GM]
+m58       230.00   C: V [GM]
+m60       236.00   C: IV6 [FM]
+m60       237.00   C: viio [Bd]
+m60       238.00   C: I [CM]
+m61       242.00   C: V [GM]
+m61       243.00   C: I64 [CM]
+m62       245.00   C: viio6 [Bd]
+m62       246.00   C: I6 [CM]
+m63       248.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m58 228: G3 G4 B4
+  m58 229: D4 [G3 G4 B4]
+  m58 230: E4 G4 [G4 B4]
+  m58 231: F4 A4 [G4 B4]
+  m59 232: G4 B4
+  m59 233: F4 C5 [G4 B4]
+  m59 233.5: E4 [G4 B4 C5]
+  m59 234: D4 D5 [B4]
+  m59 235: G3 E4 [B4 D5]
+  m60 236: A3 F4 C5
+  m60 237: B3 D4 [F4 C5]
+  m60 238: C4 E4 G5 [C5]
+  m60 239: F4 B4 [C4 E4 G5]
+  m60 239.5: A4 [C4 E4 F4 G5]
+  m61 240: C4 E4 G4 G5
+  m61 241: A4 F5 [C4 E4 G4]
+  m61 241.5: E5 [C4 E4 G4 A4]
+  m61 242: G4 B4 D5 [G4]
+  m61 243: C5 E5 [G4]
+  m62 244: C5 F5
+  m62 245: D3 B4 [F5]
+  m62 246: E3 C5 E5
+  m62 247: F3 A3 C4 [C5 E5]
+  m63 248: G3 B3

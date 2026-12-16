@@ -1,0 +1,85 @@
+P015: variations-and-grounds-mozart-wolfgang-amadeus-k455, time 1061.0020833333306 (quarter notes from the start)
+moment to judge: time 1061.0020833333306; the music is heard to time 1069.0020833333306
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k455 around 1061
+--- expert (main)
+m330     1051.00   G: viio [F#d]
+m330     1053.00   G: I [GM]
+m331     1055.00   G: IV64 [CM]
+m331     1057.00   G: I [GM]
+m332     1059.00   G: viio [F#d]
+m332     1061.00   G: I [GM]
+m333     1063.00   G: IV64 [CM]
+m333     1065.00   G: I [GM]
+m334     1067.00   G: viio [F#d]
+m334     1069.00   G: I [GM]
+--- expert (B)
+m330     1051.00   G: viio [F#d]
+m330     1053.00   G: I [GM]
+m331     1055.00   G: IV64 [CM]
+m331     1057.00   G: I [GM]
+m332     1059.00   G: viio [F#d]
+m332     1061.00   G: I [GM]
+m333     1063.00   G: IV64 [CM]
+m333     1065.00   G: I [GM]
+m334     1067.00   G: viio [F#d]
+m334     1069.00   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m329 1049: G3 D5 B5
+  m329 1049.5: G4 [D5 B5]
+  m329 1050: G3 D5 B5
+  m329 1050.5: G4 [D5 B5]
+  m330 1051: G3 C5 A5
+  m330 1051.5: G4 [C5 A5]
+  m330 1052: G3 C5 A5
+  m330 1052.5: G4 [C5 A5]
+  m330 1053: G3 B4
+  m330 1053.25: D5 [G3]
+  m330 1053.5: G4 G5
+  m330 1053.75: B5 [G4]
+  m330 1054: G3 D6
+  m330 1054.5: G4
+  m331 1055: G3 E5 C6
+  m331 1055.5: G4 [E5 C6]
+  m331 1056: G3 E5 C6
+  m331 1056.5: G4 [E5 C6]
+  m331 1057: G3 D5 B5
+  m331 1057.5: G4 [D5 B5]
+  m331 1058: G3 D5 B5
+  m331 1058.5: G4 [D5 B5]
+  m332 1059: G3 C5 A5
+  m332 1059.5: G4 G5 [C5]
+  m332 1060: G3 A5 [C5]
+  m332 1060.5: G4 B5 [C5]
+  m332 1061: G2 B4 G5
+  m332 1061.25: G3 [B4 G5]
+  m332 1061.5: F#3 [B4 G5]
+  m332 1061.75: G3 [B4 G5]
+  m332 1062: G2
+  m332 1062.25: G3
+  m332 1062.5: F#3
+  m332 1062.75: G3
+  m333 1063: G2 E4 C5
+  m333 1063.25: G3 [E4 C5]
+  m333 1063.5: F#3 [E4 C5]
+  m333 1063.75: G3 [E4 C5]
+  m333 1064: G2 E4 C5
+  m333 1064.25: G3 [E4 C5]
+  m333 1064.5: F#3 [E4 C5]
+  m333 1064.75: G3 [E4 C5]
+  m333 1065: G2 D4 B4
+  m333 1065.25: G3 [D4 B4]
+  m333 1065.5: F#3 [D4 B4]
+  m333 1065.75: G3 [D4 B4]
+  m333 1066: G2 D4 B4
+  m333 1066.25: G3 [D4 B4]
+  m333 1066.5: F#3 [D4 B4]
+  m333 1066.75: G3 [D4 B4]
+  m334 1067: G2 C4 A4
+  m334 1067.25: G3 [C4 A4]
+  m334 1067.5: F#3 [C4 A4]
+  m334 1067.75: G3 [C4 A4]
+  m334 1068: G2 C4 A4
+  m334 1068.25: G3 [C4 A4]
+  m334 1068.5: F#3 [C4 A4]
+  m334 1068.75: G3 [C4 A4]

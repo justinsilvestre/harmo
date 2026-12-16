@@ -1,0 +1,52 @@
+P011: openscore-liedercorpus-reichardt-louise-zwolf-gesange-02-der-sanger-geht, time 44.0 (quarter notes from the start)
+moment to judge: time 44.0; the music is heard to time 52.0
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-gesange-02-der-sanger-geht around 44
+--- expert (main)
+m9         32.00   E: I64 [EM]
+m9         34.00   E: V [BM]
+m9         35.00   E: V7 [BMm7]
+m10        36.00   E: I [EM]
+m10        38.00   E: V7 [BMm7]
+m10        39.00   E: I [EM]
+m11        40.00   E: V7 [BMm7]
+m12        44.00   E: i [Em]
+m13        48.00   E: V7 [BMm7]
+m14        52.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 32: B1 B2 B3 E4 G#4 B4
+  m9 33: B1 B2 B3 E4 G#4
+  m9 34: B1 B2 B3 D#4 F#4
+  m9 35: B1 B2 B3 D#4 F#4 A4
+  m10 36: E3 B3 E4 G#4
+  m10 37: E3 [B3 E4 G#4]
+  m10 38: E3 D#4 F#4 A4
+  m10 38.75: B4 [E3]
+  m10 39: E3 E4 G#4 B4
+  m10 39.25: E5 [E3]
+  m10 39.5: D#5 [E3]
+  m10 39.75: E5 [E3]
+  m11 40: B2 D#3 A4 B4 F#5
+  m11 41: B2 D#3 F#3 [F#5]
+  m11 41.25: E5 [B2 D#3 F#3]
+  m11 41.5: D#5 [B2 D#3 F#3]
+  m11 41.75: C#5 [B2 D#3 F#3]
+  m11 42: B2 D#3 F#3 B4
+  m11 42.5: B4 [B2 D#3 F#3]
+  m11 43: B2 D#3 F#3 F#4 A4 B4
+  m11 43.5: B4 [B2 D#3 F#3]
+  m12 44: E3 E4 G4 B4
+  m12 45: E3 E4 G4 B4
+  m12 45.5: B4 [E3 E4 G4 B4]
+  m12 46: E3 E4 G4 A4 B4
+  m12 46.5: G4 [E3 E4 G4 B4]
+  m12 47: E3 E4 F#4 G4 B4
+  m12 47.5: E4 [E3 E4 G4 B4]
+  m13 48: B2 D#4 E4 F#4 A4 B4
+  m13 48.5: D#4 [B2 D#4 F#4 A4 B4]
+  m13 49: B2 D#4 F#4 A4 B4
+  m13 50: B2 D#4 F#4 A4 B4
+  m13 50.5: B4 [B2 D#4 F#4 A4 B4]
+  m13 51: B2 D#4 F#4 A4 B4 C5
+  m13 51.5: B4 [B2 D#4 F#4 A4 B4]
+  m14 52: E3 E4 G4 B4

@@ -1,0 +1,81 @@
+P031: quartets-beethoven-ludwig-van-op095-4, time 20.75 (quarter notes from the start)
+moment to judge: time 20.75; the music is heard to time 28.75
+
+=== quartets-beethoven-ludwig-van-op095-4 around 20.75
+--- expert (main)
+m5          9.00   f: V6 [CM]
+m5          9.50   f: VI6 [DbM]
+m5         10.00   f: V7 [CMm7]
+m6         10.50   f: V43 [CMm7]
+m6         11.00   f: V6 [CM]
+m6         11.50   f: VI6 [DbM]
+m6         12.00   f: V7 [CMm7]
+m7         12.50   f: V43 [CMm7]
+m9         19.50   f: i [Fm]
+m9         20.00   f: V6 [CM]
+m10        20.50   f: i [Fm]
+m12        26.50   f: iv [Bbm]
+m12        28.00   f: i [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m5 8.75: C3 C4
+  m5 9: E2 C3 C5
+  m5 9.375: C4 [E2 C5]
+  m5 9.5: F2 Ab3 Db4 [C5]
+  m5 9.75: Db5 [F2 Ab3 Db4]
+  m5 9.875: Db5 [F2 Ab3 Db5]
+  m5 10: G2 C3 Bb3 Db5
+  m5 10.375: Db6 [G2 C3 Bb3 Db5]
+  m6 10.5: B4 B5 [G2 C3 Bb3]
+  m6 10.75: C5 C6 [G2 C3 Bb3]
+  m6 11: E2 C3 C5
+  m6 11.375: C4 [E2 C5]
+  m6 11.5: F2 Ab3 Db4 [C5]
+  m6 11.75: Db5 [F2 Ab3 Db4]
+  m6 11.875: Db5 [F2 Ab3 Db5]
+  m6 12: G2 C3 Bb3 Db5
+  m6 12.375: Db6 [G2 C3 Bb3 Db5]
+  m7 12.5: B4 B5 [G2 C3 Bb3]
+  m7 12.75: C5 C6 [G2 C3 Bb3]
+  m7 13: G2 C3 Bb3
+  m7 13.5: B4 B5 [G2 C3 Bb3]
+  m7 13.75: C5 C6 [G2 C3 Bb3]
+  m7 14: G2 C3 Bb3
+  m8 14.5: B4 B5 [G2 C3 Bb3]
+  m8 15: C5 C6 [G2 C3 Bb3]
+  m8 15.5: G2 C3 Bb3
+  m8 16: B4 B5
+  m8 16.5: C5 C6
+  m8 17: G2 C3 Bb3
+  m9 17.5: B4 B5
+  m9 17.75: C5 C6
+  m9 18: G2 C3 Bb3 B4 B5
+  m9 18.25: C5 C6 [G2 C3 Bb3]
+  m9 18.5: G2 C3 Bb3 B4 B5
+  m9 18.75: C5 C6 [G2 C3 Bb3]
+  m9 19: G2 C3 Bb3 B4 B5
+  m9 19.25: C5 C6 [G2 C3 Bb3]
+  m9 19.5: F2 C3 Ab3 B4 B5
+  m9 19.75: C5 C6 [F2 C3 Ab3]
+  m9 20: E2 C3 G3 B4 B5
+  m9 20.25: C5 C6 [E2 C3 G3]
+  m10 20.5: F2 C3 Ab3 C5 C6
+  m10 20.75: Ab4 Ab5 [F2 C3 Ab3]
+  m10 21: F3 Ab3
+  m10 21.5: Ab3 C4
+  m10 22: Ab4 Ab5
+  m10 22.25: F4 F5
+  m10 22.5: F3 Ab3
+  m10 23: Ab3 C4
+  m11 23.5: C5 C6
+  m11 23.75: Ab4 Ab5
+  m11 24: F3 Ab3
+  m11 24.5: Ab3 C4
+  m11 25: Ab4 Ab5
+  m11 25.25: F4 F5
+  m11 25.5: F3 Ab3
+  m11 26: Ab3 C4 F4 F5
+  m12 26.5: Bb4 Bb5
+  m12 27: F3 Bb3 C5 C6
+  m12 27.5: Bb3 Db4 Db5 Db6
+  m12 28: C5 C6
+  m12 28.5: F3 Ab3 [C5 C6]
