@@ -77,12 +77,6 @@ pub enum Alternative {
     /// Decision 10: where the notes state no chord, a note outside the chord that enters from a rest of every
     /// voice, or stops at one, is a line that starts or stops, as one is while other voices sound on.
     LineRests = 4194304,
-    /// Decision 17: a minor key's raised sixth that moves up to the lowered seventh brings in the key on the lowered
-    /// seventh even where it is a lower neighbour, the lowered seventh heard just before it in its line.
-    SubtonicNeighbour = 8388608,
-    /// Decision 17: the local tonic of an applied chord lapses as the chord after its goal begins even where that
-    /// chord is the local key's own, its notes foreign to the key held sounding.
-    LapseAtOwnChord = 16777216,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
