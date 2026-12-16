@@ -63,7 +63,7 @@ fn dominant_spelling(heard: &Heard, label: &Label) -> Option<Label> {
 
 /// A chord borrowed from the parallel minor, named again in that key: moving between parallel keys is "change of
 /// mode, or mode mixture" (Kostka, Payne and Almén 2023, p. 300), and the mode is a less settled part of the reading
-/// than the tonic. It is named so only where the minor mode has taken over (`rules::key::mode`, decision 22);
+/// than the tonic. It is named so only where the minor mode has taken over (`rules::key::mode`, decision 23);
 /// otherwise it is mixture in the major key.
 fn parallel_mode(heard: &Heard, holder: KeyHypothesisId, label: &Label) -> Option<Label> {
     let category = heard.segment_at(holder, heard.now())?.function.category;

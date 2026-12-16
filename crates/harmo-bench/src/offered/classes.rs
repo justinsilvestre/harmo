@@ -7,7 +7,7 @@ use harmo::engine::search::listener::chord_kind::{ChordKind, kind_of};
 use harmo::heard::Heard;
 use harmo::memory::key::play::Tonicized;
 use harmo::offers::evidence::notes::MomentNotes;
-use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offer::pool::{OfferPool, member_bass};
 use harmo::rules::chord::condition::change::{sounds_another_chord, states_another_chord};
 use harmo::rules::chord::contradiction::states_no_chord;
 use harmo::rules::key::in_play::{self, Sign, sign_of_new_key};
@@ -202,8 +202,8 @@ fn carried_class(heard: &Heard, segment: &KeySegment) -> String {
 }
 
 /// For a past, which test bears it out: `notes` (its bass heard and its chord identified), `first` (the chord and
-/// bass of the reading ranked first), `bassfix` (the chord of the reading ranked first over the bass heard, decision
-/// 20), each marked where it holds; `-` for a reading held.
+/// bass of the reading ranked first), `bassfix` (the reading ranked first over the bass heard, in
+/// its key, or over the member of its chord last heard lowest where the lowest note is none: decisions 20, 21), each marked where it holds; `-` for a reading held.
 fn past_test(
     heard: &Heard,
     pool: &OfferPool,
@@ -213,13 +213,19 @@ fn past_test(
     if !pool.is_merged(holder) {
         return "-".to_string();
     }
-    let first = (pool.read_hypotheses()).find(|(h, _)| !pool.is_merged(*h)).and_then(|(_, label)| label);
+    let first_read = (pool.read_hypotheses()).find(|(h, _)| !pool.is_merged(*h));
+    let first = first_read.and_then(|(_, label)| label);
+    let member = first_read.and_then(|(h, first)| member_bass::of(heard, h, first?));
     let same_chord = first.is_some_and(|first| first.chord() == label.chord());
     let same_bass = first.is_some_and(|first| first.bass() == label.bass());
+    let other_bass = first.is_some_and(|first| Label { inversion: first.inversion, ..*label } == first);
     let tests = [
         (notes.bear_out_past(heard, label), "notes"),
         (same_chord && same_bass, "first"),
-        (same_chord && !same_bass && notes.is_bass_heard(heard, label), "bassfix"),
+        (
+            other_bass && !same_bass && (notes.is_bass_heard(heard, label) || member == Some(label.bass())),
+            "bassfix",
+        ),
     ];
     let held: Vec<&str> = tests.iter().filter(|(holds, _)| *holds).map(|(_, name)| *name).collect();
     if held.is_empty() { "none".to_string() } else { held.join("+") }

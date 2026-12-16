@@ -1,0 +1,274 @@
+[
+ {
+  "name": "C001",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 802.0,
+  "measure": "258",
+  "judging_point": 810.0,
+  "experts": [
+   "Bb: V7",
+   "Bb: V7"
+  ],
+  "chord": "V43 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 363.5,
+  "measure": "69",
+  "judging_point": 371.5,
+  "experts": [
+   "bb: V"
+  ],
+  "chord": "viio6 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 59.5,
+  "measure": "30",
+  "judging_point": 67.5,
+  "experts": [
+   "C: vi",
+   "C: vi"
+  ],
+  "chord": "iii in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 925.625,
+  "measure": "341",
+  "judging_point": 933.625,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "chord": "V64 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 252.0,
+  "measure": "126",
+  "judging_point": 260.0,
+  "experts": [
+   "C: IV6",
+   "C: IV6"
+  ],
+  "chord": "IV64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 1247.0,
+  "measure": "312",
+  "judging_point": 1255.0,
+  "experts": [
+   "e: V7"
+  ],
+  "chord": "V2 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 88.5,
+  "measure": "30",
+  "judging_point": 96.5,
+  "experts": [
+   "Eb: I6"
+  ],
+  "chord": "I in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 745.25,
+  "measure": "220",
+  "judging_point": 753.25,
+  "experts": [
+   "Bb: i/vi",
+   "Bb: i/vi"
+  ],
+  "chord": "vi64 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 250.25,
+  "measure": "125",
+  "judging_point": 258.25,
+  "experts": [
+   "C: ii65",
+   "C: V2"
+  ],
+  "chord": "viio in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 79.0,
+  "measure": "40",
+  "judging_point": 87.0,
+  "experts": [
+   "G: I6",
+   "G: I6"
+  ],
+  "chord": "I in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 23.25,
+  "measure": "6",
+  "judging_point": 31.25,
+  "experts": [
+   "E: I"
+  ],
+  "chord": "V in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 516.0,
+  "measure": "130",
+  "judging_point": 524.0,
+  "experts": [
+   "E: V2"
+  ],
+  "chord": "iii6 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 47.875,
+  "measure": "16",
+  "judging_point": 55.875,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "i6 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-69",
+  "time": 465.0,
+  "measure": "227",
+  "judging_point": 473.0,
+  "experts": [
+   "A: I",
+   "A: I"
+  ],
+  "chord": "I64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "time": 1.5,
+  "measure": "1",
+  "judging_point": 9.5,
+  "experts": [],
+  "chord": "I6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 125.5,
+  "measure": "32",
+  "judging_point": 133.5,
+  "experts": [
+   "Eb: V65/V",
+   "Eb: viio7/V"
+  ],
+  "chord": "viio64 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 97.25,
+  "measure": "33",
+  "judging_point": 105.25,
+  "experts": [
+   "Ab: V64"
+  ],
+  "chord": "V2 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 142.0,
+  "measure": "48",
+  "judging_point": 150.0,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "IV6 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "early-choral-bach-johann-sebastian-chorales-062",
+  "time": 24.5,
+  "measure": "7",
+  "judging_point": 32.5,
+  "experts": [
+   "D: I6",
+   "D: I6"
+  ],
+  "chord": "III6 in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "time": 178.25,
+  "measure": "70",
+  "judging_point": 186.25,
+  "experts": [
+   "G: I6"
+  ],
+  "chord": "I64 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 364.75,
+  "measure": "92",
+  "judging_point": 372.75,
+  "experts": [
+   "E: ii6"
+  ],
+  "chord": "ii7 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "time": 134.5,
+  "measure": "45",
+  "judging_point": 142.5,
+  "experts": [
+   "f: V7"
+  ],
+  "chord": "V2 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 409.0,
+  "measure": "103",
+  "judging_point": 417.0,
+  "experts": [
+   "E: bVI"
+  ],
+  "chord": "VI6 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "time": 99.5,
+  "measure": "34",
+  "judging_point": 107.5,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V7 in A (A major), as a Roman numeral"
+ }
+]

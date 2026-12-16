@@ -44,6 +44,15 @@ pub fn print_first(kind: &str, slice: &Slice, key: Key) {
     }
 }
 
+/// Prints where the test of a new chord's entry keeps a chord from entering that it let in before this round's two
+/// conditions (`listener::chord`): `entry_restated`, where every note sounding belongs to the chord held and only the
+/// bass moved among its members; `entry_line`, where the notes state no chord and the chord would not hold the line.
+pub fn print_entry(kind: &str, at: f64) {
+    if is_on() {
+        print(kind, at, at, None);
+    }
+}
+
 /// The trial settings whose conditions can be traced by working each state out again with the setting switched:
 /// where the run has the setting on, it is switched off, and the other way round.
 const SWITCHED: [(&str, Alternative); 3] = [
