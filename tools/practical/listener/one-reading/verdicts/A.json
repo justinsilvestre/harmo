@@ -1,0 +1,321 @@
+[
+ {
+  "name": "G001",
+  "answers": {
+   "a": "plausible",
+   "b": "doubtful",
+   "c": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "C#4 E4 G#4 is a C-sharp minor triad reached from its own dominant (B#3 D#4 G#4 F#5), so a brief i in c# works; the A# and the rising line back toward B and D# give no reason for E major, and a minor tonic in C-sharp major contradicts the E natural."
+ },
+ {
+  "name": "G002",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "At the moment B3 D#4 F#4 sound, which is a B major triad (V in e) that resolves to E at m58. There is no G, so it cannot be a G-major III6."
+ },
+ {
+  "name": "G003",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "C4 E4 C5 E5 over a C bass after G7 (D4 F4 B4 with G) is a C major tonic, and the bass then descends B A G. There is no F, so the chord is not F A C E, and nothing points to a key of D."
+ },
+ {
+  "name": "G004",
+  "answers": {
+   "a": "doubtful",
+   "b": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "Around the moment, D, E5, C4, F#5 and G5 over B3/D4 outline G major approached through D7, inside an E-minor passage (A#3 C#4 F#5 follows). A G chord as V in C strains because there is no F natural. C minor is unsupported: there is no Eb or Ab, and B and F# are natural."
+ },
+ {
+  "name": "G005",
+  "answers": {
+   "a": "plausible",
+   "b": "plausible",
+   "c": "doubtful",
+   "d": "wrong",
+   "e": "doubtful",
+   "f": "doubtful",
+   "g": "doubtful",
+   "h": "doubtful"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "F2 A2 C3 with F5 is an F major chord. It gains Eb3 at once and resolves to Bb2 Db3 (B-flat minor), as in the previous bar, so V or V7 in bb is right. The Db readings make B-flat major, F major and the f-minor secondary readings strained or contradicted, and they are separate hearings, not one open question."
+ },
+ {
+  "name": "G006",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "Only Gb sounds (Gb5, continuing the Gb octaves after the F octaves), as a bVI arrival, and it falls F Eb Db. Every answer names D F Ab Cb, and none of those notes sounds."
+ },
+ {
+  "name": "G007",
+  "answers": {
+   "a": "doubtful",
+   "b": "doubtful",
+   "c": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "B2 is a lower neighbour in the C-B-C-D bass figure under E5, over a C major tonic that has just resolved from B diminished, so reading it as the bass of a seventh chord strains. G major has no support, because F5 and F naturals are prominent. VII2 in d needs Bb, not B."
+ },
+ {
+  "name": "G008",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "F5 with a C6/D6 trill and E5/G5 neighbours over the held F prolongs an F major dominant in Bb. No Bb or Db sounds, so neither a Bb major chord (V/III in c) nor a Bb minor tonic fits."
+ },
+ {
+  "name": "G009",
+  "answers": {
+   "a": "doubtful",
+   "b": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "low",
+  "reason": "The figuration C#5, F#5, A5 forms an F-sharp minor triad over C#, so the chord of ii64 fits. However, the D5/D6 naturals and the cadence on A keep the key A major (D# is only a neighbour), so E major strains. In e minor, ii would need C# and an F-sharp minor triad, which the key does not give."
+ },
+ {
+  "name": "G010",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "The moment is A#4 in a chromatic rise (A# B B# C# C## D# E) inside B major after C-sharp minor. A# cannot belong to an A major or A minor triad."
+ },
+ {
+  "name": "G011",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "high",
+  "reason": "C3 F3 B3 A5 is a neighbour chord over a C tonic pedal that returns to C3 E3 C4 G5. There is no E in the bass and no G, so it is not a C triad in first inversion, and nothing suggests a key of e or E."
+ },
+ {
+  "name": "G012",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong",
+   "e": "wrong",
+   "f": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "E5 is a single passing tone in the chromatic rise E E# F# F## G# A A# B, which follows the B major V6 (D#5) in E. No F#, A or C# chord sounds to make an F#-based seventh in E-bass position, and the D# just heard rules out the A, D and b keys."
+ },
+ {
+  "name": "G013",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong",
+   "e": "wrong",
+   "f": "wrong",
+   "g": "wrong",
+   "h": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "The moment is a bare F octave (F2 F3 F4) in a unison scale D-Eb-F-G-A rising in B-flat; no answer's chord contains F, and nothing sounds an Eb-major or C-minor chord here."
+ },
+ {
+  "name": "G014",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "yes",
+  "confidence": "high",
+  "reason": "E3 B3 B4 G6 is an E-minor tonic after the F-major Neapolitan, followed by B7 (B D# F# A) back to E; the key is E minor, and nothing points to A."
+ },
+ {
+  "name": "G015",
+  "answers": {
+   "a": "plausible",
+   "b": "wrong"
+  },
+  "reading": "acceptable",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "F3 D5 A5 over the C2 C3 pedal gives D-F-A over C, a ii42 neighbor chord in C major. The A natural, with E and B all round it, rules out C minor."
+ },
+ {
+  "name": "G016",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong",
+   "e": "wrong",
+   "f": "wrong",
+   "g": "wrong",
+   "h": "wrong",
+   "i": "wrong",
+   "j": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "At the moment, only the C6-D6 trill sounds, over the F5/F4 figures (F E F G): this is the dominant F harmony in B-flat. Eb enters only at 937, so there is no E-flat chord at the moment."
+ },
+ {
+  "name": "G017",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "yes",
+  "confidence": "medium",
+  "reason": "The chord struck is F2 F3 A3 F4 C5, an F-major triad, the dominant of B-flat minor. The Eb-minor first inversion (Gb Eb Bb) is the chord before, not this one."
+ },
+ {
+  "name": "G018",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "The repeated arpeggio A#2 E3 G3 C#4 is A#-C#-E-G, viio7 of B, and it resolves to the B pedal with D#. The F#5 is a melodic appoggiatura over it, and the G natural and the B arrival rule out C-sharp."
+ },
+ {
+  "name": "G019",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "low",
+  "reason": "The texture is a single line repeating E-F-G and then D-E-F. The moment's note is F, which none of the offered chords contain, and nothing sounds the C# that V/vi in F or V/iii in B-flat would need."
+ },
+ {
+  "name": "G020",
+  "answers": {
+   "a": "plausible",
+   "b": "plausible",
+   "c": "doubtful",
+   "d": "doubtful",
+   "e": "doubtful"
+  },
+  "reading": "acceptable",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "C5 E5 G5 arpeggiate C major, which moves at once to F2 Eb4 C5 A5 (F7) and then D5 F5. That is C as V/V in B-flat major, or a local C major. G minor, F minor and B-flat minor all strain against the A natural and the D natural."
+ },
+ {
+  "name": "G021",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "yes",
+  "confidence": "medium",
+  "reason": "F##5 is a chromatic passing note in the rising line B to G#, which lands on B#3 D#4 G#4 plus F#5 (G#7) and resolves to C# E G#. Neither D# nor A# sounds, so there is no D#-major chord."
+ },
+ {
+  "name": "G022",
+  "answers": {
+   "a": "doubtful",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong",
+   "e": "wrong",
+   "f": "wrong",
+   "g": "wrong",
+   "h": "wrong",
+   "i": "wrong",
+   "j": "wrong"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "D3 D4 F4 F5 over a falling bass is a D-minor chord in the sequence C, F, d, B-dim, E, then A minor at 612. As vi in F it is arguable, but the other answers need G, Bb or Ab, and none of these sound."
+ },
+ {
+  "name": "G023",
+  "answers": {
+   "a": "plausible",
+   "b": "doubtful",
+   "c": "wrong",
+   "d": "doubtful",
+   "e": "doubtful",
+   "f": "doubtful",
+   "g": "doubtful"
+  },
+  "reading": "doubtful",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "E4 G5 continue the E-minor tonic struck at 920 (E G E). The Bb and C bass that make C7 toward F arrive only on the next beat, so the C-key answers hear a different chord."
+ },
+ {
+  "name": "G024",
+  "answers": {
+   "a": "wrong",
+   "b": "wrong",
+   "c": "wrong",
+   "d": "wrong",
+   "e": "wrong",
+   "f": "wrong",
+   "g": "wrong",
+   "h": "wrong",
+   "i": "wrong",
+   "j": "wrong",
+   "k": "wrong"
+  },
+  "reading": "wrong",
+  "one_question": "no",
+  "confidence": "medium",
+  "reason": "A3 F#4 D#6 over the E2 pedal form D#-F#-A, a leading-tone chord over the tonic pedal, which returns to E minor at 1000. No C, C#, E-above-A or D natural sounds, so no A-based chord and no V/V of G fits."
+ }
+]

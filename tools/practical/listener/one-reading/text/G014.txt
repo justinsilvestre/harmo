@@ -1,0 +1,29 @@
+G014: quartets-beethoven-ludwig-van-op059-no2-4, measure 221, time 883 (quarter notes from the start)
+judging point: time 891 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) v64 in a (A minor)
+  b) v64 in A (A major)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 883
+--- expert (main)
+m220      876.00   e: bII6 [FM]
+m221      880.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m219 875: A3 A4 C5 A6
+  m220 876: C6
+  m220 877: F6
+  m220 878: A2 C4 F4 A6
+  m220 879: F2 F4 A4 C7
+  m221 880: B6
+  m221 881: G6
+  m221 882: B2 E4 G4
+  m221 883: E3 B3 B4 G6   <== the moment
+  m222 884: A6
+  m222 885: F#6
+  m222 886: B2 F#4 A4
+  m222 887: D#3 B3 B4 F#6
+  m223 888: E3 G6
+  m223 889: G3 E6
+  m223 890: B3
+  m223 891: E4 E6   (last onset heard by the judging point)

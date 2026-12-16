@@ -1,0 +1,51 @@
+G005: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 97, time 384.75 (quarter notes from the start)
+judging point: time 392.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: V | bb: V
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) V7 in bb (B-flat minor)
+  b) V in bb (B-flat minor)
+  c) V in Bb (B-flat major)
+  d) I in F (F major)
+  e) V/iv in f (F minor)
+  f) V7/IV in F (F major)
+  g) V7 in Bb (B-flat major)
+  h) V7/iv in f (F minor)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 384.75
+--- expert (main)
+m95       378.00   bb: V7 [FMm7]
+m96       380.00   bb: I [BbM]
+m97       384.00   bb: V [FM]
+--- expert (B)
+m95       378.00   bb: V7 [FMm7]
+m96       380.00   bb: i [Bbm]
+m97       384.00   bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m95 377: A2 C3 [F2 F4 F5]
+  m95 377.5: F3 E4 E5 [F2]
+  m95 378: C3 Eb3 F4 F5 [F2]
+  m95 378.5: F3 [F2 F4 F5]
+  m95 379: C3 Eb3 [F2 F4 F5]
+  m95 379.5: F3 F4 F5 [F2]
+  m96 380: Bb2 Db3 Bb4 Bb5
+  m96 380.5: F3 [Bb2 Bb4 Bb5]
+  m96 381: Db3 [Bb2 Bb4 Bb5]
+  m96 381.5: F3 C5 C6 [Bb2]
+  m96 382: Db3 Db5 Db6 [Bb2]
+  m96 382.5: F3 [Bb2 Db5 Db6]
+  m96 383: Db3 [Bb2 Db5 Db6]
+  m96 383.5: F3 E5 E6 [Bb2]
+  m97 384: F2 A2 C3 F5 F6
+  m97 384.5: F3 [F2 F5 F6]
+  m97 385: A2 C3 [F2 F5 F6]   <== the moment
+  m97 385.5: F3 E5 E6 [F2]
+  m97 386: C3 Eb3 F5 F6 [F2]
+  m97 386.5: F3 [F2 F5 F6]
+  m97 387: C3 Eb3 [F2 F5 F6]
+  m97 387.5: F3 F5 F6 [F2]
+  m98 388: Bb2 Db3 Bb4 Bb5
+  m98 388.5: F3 [Bb2 Bb4 Bb5]
+  m98 389: Db3 [Bb2]
+  m98 389.5: F3 [Bb2]
+  m98 390: Bb2
+  m99 392: Bb2   (last onset heard by the judging point)

@@ -1,0 +1,33 @@
+G017: quartets-beethoven-ludwig-van-op130-2, measure 100, time 489.375 (quarter notes from the start)
+judging point: time 497.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: iio64
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) i6 in eb (E-flat minor)
+  b) i6 in Eb (E-flat major)
+
+=== quartets-beethoven-ludwig-van-op130-2 around 489.375
+--- expert (main)
+m99       482.00   bb: VII [AbM]
+m99       485.00   bb: III [DbM]
+m100      486.00   bb: VI [GbM]
+m100      488.00   bb: iio6 [Cd]
+m100      489.00   bb: iio64 [Cd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m98 481.5: Db4 [Eb2 Gb4 Eb5]
+  m99 482: Ab2 Eb3 C4
+  m99 483: Db3 Ab3 [C4]
+  m99 483.5: Eb3 [Ab3 C4]
+  m99 484: F3 F4 [C4]
+  m99 485: Db3 Db4 F4 Db5
+  m99 485.5: C4 [Db3 F4 Db5]
+  m100 486: Db3 Gb3 Bb3
+  m100 487: Gb2 C3 [Bb3]
+  m100 487.5: Db3 [Gb2 Bb3]
+  m100 488: Gb2 Eb3 Bb4 [Bb3]
+  m100 489: Gb2 Eb3 C4 Eb5
+  m101 490: F2 F3 A3 F4 C5   <== the moment
+  m102 494: Gb2 Db3 Bb3
+  m102 495: Gb2 C3 [Bb3]
+  m102 495.5: Db3 [Gb2 Bb3]
+  m102 496: Gb2 Eb3 Bb5 [Bb3]
+  m102 497: Gb2 Eb3 C4 Eb6   (last onset heard by the judging point)

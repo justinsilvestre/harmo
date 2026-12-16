@@ -1,0 +1,37 @@
+G019: quartets-beethoven-ludwig-van-op059-no2-4, measure 258, time 1029.5 (quarter notes from the start)
+judging point: time 1037.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: VI6
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) V43/vi in F (F major)
+  b) iii43 in F (F major)
+  c) V43/iii in Bb (B-flat major)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1029.5
+--- expert (main)
+m257     1024.00   e: VI6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m256 1021.5: F5
+  m256 1022: G5
+  m256 1023: E5
+  m256 1023.5: F5
+  m257 1024: G5
+  m257 1025: E4
+  m257 1025.5: F4
+  m257 1026: G4
+  m257 1027: E3
+  m257 1027.5: F3
+  m258 1028: G3
+  m258 1029: E3
+  m258 1029.5: F3   <== the moment
+  m258 1030: G3
+  m258 1031: E3
+  m258 1031.5: F3
+  m259 1032: G3
+  m259 1033: D4
+  m259 1033.5: E4
+  m259 1034: F4
+  m259 1035: D4
+  m259 1035.5: E4
+  m260 1036: F4
+  m260 1037: D5
+  m260 1037.5: E5   (last onset heard by the judging point)

@@ -1,0 +1,46 @@
+G003: quartets-beethoven-ludwig-van-op059-no2-4, measure 149, time 595.625 (quarter notes from the start)
+judging point: time 603.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V43
+reading to judge: one reading, offered with the answers below to the question it leaves open
+  a) III7 in d (D minor)
+  b) bIII7 in D (D major)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 595.625
+--- expert (main)
+m148      588.00   C: viio6 [Bd]
+m148      590.00   C: viio [Bd]
+m149      592.00   C: V7 [GMm7]
+m149      594.00   C: V43 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m148 588: D3 F3 B4
+  m148 588.5: C5 [D3 F3]
+  m148 589: D5 [D3 F3]
+  m148 589.5: E5 [D3 F3]
+  m148 590: B3 D4 F5
+  m148 590.5: E5 [B3 D4]
+  m148 591: D5 [B3 D4]
+  m148 591.5: C5 [B3 D4]
+  m149 592: G3 B3 B4
+  m149 592.5: C5 [G3 B3]
+  m149 593: D5 [G3 B3]
+  m149 593.5: C5 [G3 B3]
+  m149 594: D4 F4 B4
+  m149 594.5: G4 [D4 F4]
+  m149 595: A4 [D4 F4]
+  m149 595.5: B4 [D4 F4]
+  m150 596: C4 E4 C5 E5   <== the moment
+  m150 596.5: B3 [E4 C5 E5]
+  m150 597: A3 [C5 E5]
+  m150 597.5: G3 [C5 E5]
+  m150 598: A3 C4 E4 [C5 E5]
+  m150 598.5: G3 [C4 E4 C5 E5]
+  m150 599: F3 [C4 E4 C5 E5]
+  m150 599.5: E3 [C4 E4 C5 E5]
+  m151 600: F3 F4 A4 A5
+  m151 600.5: E3 [F4 A4 A5]
+  m151 601: D3 [F4 A4 A5]
+  m151 601.5: C3 [F4 A4 A5]
+  m151 602: F3 [F4 A4 A5]
+  m151 602.5: E3 [F4 A4 A5]
+  m151 603: D3 [F4 A4 A5]
+  m151 603.5: C3 [F4 A4 A5]   (last onset heard by the judging point)
