@@ -31,6 +31,10 @@ use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
+/// The chord at which a sign settles the opening reading is named in the key it settles on, the key that sign is of
+/// ("the first sign settles the opening reading on its key", docs/design/listener-state.md, "The key at the
+/// opening"), not in the opening readings it leaves behind.
+///
 /// Drops the hypotheses whose chord is named in a key out of play, and returns how many were dropped, unless that
 /// would drop every hypothesis. Where the chord opens on slice `index`, it may be named in a key in play before it
 /// or after it; at a later slice of the chord, only in a key in play now, since a history names its chords in a key
@@ -66,6 +70,9 @@ fn is_in_play(
     let held_before = (opens || judged_at_opening)
         && names(before)
         && !(ends_span(before, after, key) && !is_on(Alternative::NameInKeyEnded));
+    if before.opening && !after.opening {
+        return names(&after);
+    }
     if (!opens && judged_at_opening) || before.opening || after.opening || held_before || names(&after) {
         return true;
     }

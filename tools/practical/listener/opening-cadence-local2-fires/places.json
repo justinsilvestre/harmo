@@ -1,0 +1,179 @@
+[
+ {
+  "name": "C001",
+  "piece": "textbooks-reger-max-modulation-04",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "E: I"
+  ],
+  "chord": "I7 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+  "time": 16.0,
+  "measure": "5",
+  "judging_point": 24.0,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "I43 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt",
+  "time": 39.0,
+  "measure": "14",
+  "judging_point": 47.0,
+  "experts": [
+   "c: i"
+  ],
+  "chord": "i7 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "early-choral-bach-johann-sebastian-chorales-232",
+  "time": 11.0,
+  "measure": "3",
+  "judging_point": 19.0,
+  "experts": [
+   "a: I"
+  ],
+  "chord": "V in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 32.0,
+  "measure": "9",
+  "judging_point": 40.0,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "V6 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+  "time": 14.0,
+  "measure": "4",
+  "judging_point": 22.0,
+  "experts": [
+   "a: III"
+  ],
+  "chord": "v7 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "textbooks-reger-max-modulation-69",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 12.0,
+  "measure": "4",
+  "judging_point": 20.0,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "v65 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "textbooks-reger-max-modulation-24",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "b: i"
+  ],
+  "chord": "v in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "early-choral-bach-johann-sebastian-chorales-205",
+  "time": 23.0,
+  "measure": "7",
+  "judging_point": 31.0,
+  "experts": [
+   "G: V"
+  ],
+  "chord": "ii6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-13",
+  "time": 4.0,
+  "measure": "1",
+  "judging_point": 12.0,
+  "experts": [
+   "a: VI"
+  ],
+  "chord": "V2/VII in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "textbooks-reger-max-modulation-25",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "f#: i"
+  ],
+  "chord": "ii in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 15.5,
+  "measure": "6",
+  "judging_point": 23.5,
+  "experts": [
+   "A: IV"
+  ],
+  "chord": "I7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-10-rast-spatere-fassung",
+  "time": 12.0,
+  "measure": "7",
+  "judging_point": 20.0,
+  "experts": [
+   "c: i"
+  ],
+  "chord": "iv in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "quartets-beethoven-ludwig-van-op132-3",
+  "time": 8.0,
+  "measure": "2",
+  "judging_point": 16.0,
+  "experts": [
+   "C: IV"
+  ],
+  "chord": "III7 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-173a",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 12.0,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "VI in f (F minor), as a Roman numeral"
+ }
+]
