@@ -16,13 +16,14 @@
 
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
+use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
     settle_mode, sign_of_new_key, triad_mode,
 };
 use crate::rules::key::opening::{holds_notes_so_far, states_tonic};
-use crate::rules::key::sign::has_accidental_ahead;
+use crate::rules::key::sign::{has_accidental_ahead, sounds_foreign_members};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Key, Mode};
@@ -331,7 +332,7 @@ impl One {
             (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
         let (start, at) = (segment.heard.start as usize, slice_reached(segment, slices));
         let heard = Heard { chord, members, bass, slices, index: at };
-        let before = self.settle(slices, at, start).past_applied(at == start, slices, at);
+        let before = self.settle(slices, at, start).past_applied(at == start, chord, slices, at);
         let mut play = One { lead: lead_of(chord, bass, members), ..before };
         play.opening &= !settles(before.lead, &heard, before.established);
         let (held, local) = (before.established, before.in_play);
@@ -347,11 +348,11 @@ impl One {
             }
             _ => sign,
         };
-        if let Some((key, Sign::AugmentedSixth)) = sign
+        if let Some((key, kind @ (Sign::AugmentedSixth | Sign::RemoteDominant))) = sign
             && crate::engine::search::listener::fires::is_on()
         {
             crate::engine::search::listener::fires::print(
-                "aug_sixth",
+                if kind == Sign::AugmentedSixth { "aug_sixth" } else { "remote_dominant" },
                 slices[start].start,
                 slices[at].start,
                 Some(key),
@@ -372,7 +373,7 @@ impl One {
                 Tonicized::AtResolution
             }
             Some((_, Sign::Subtonic)) if lapses => Tonicized::AtResolution,
-            Some((_, Sign::AugmentedSixth)) if lapses => Tonicized::AtApplied,
+            Some((_, Sign::AugmentedSixth | Sign::RemoteDominant)) if lapses => Tonicized::AtApplied,
             Some(_) => Tonicized::No,
             None if kept.is_some() => before.tonicized,
             None => Tonicized::No,
@@ -455,14 +456,23 @@ impl One {
     /// the raised one: "the consistent use of accidentals that distinguish the second key from the first key" is
     /// among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299). The trial of
     /// decision 17's alternative (`Alternative::DominantKeyLapses`) lets it lapse as any local tonic does.
-    fn past_applied(self, begins: bool, slices: &[Slice], at: usize) -> One {
+    ///
+    /// Nor does the local tonic lapse at a chord that it names and the key held cannot name at all, its notes
+    /// foreign to the key held sounding (`stays_unnamed`).
+    fn past_applied(self, begins: bool, chord: Chord, slices: &[Slice], at: usize) -> One {
         if !begins || self.cadence_open {
             return self;
         }
-        let stays = self.tonicized == Tonicized::AtResolution
-            && self.in_play.is_some_and(|local| is_dominant_key(local, self.established))
+        let at_resolution = self.tonicized == Tonicized::AtResolution;
+        let dominant_key = self.in_play.is_some_and(|local| is_dominant_key(local, self.established))
             && raised_fourth_last(self.established, slices, at);
-        if stays {
+        let unnamed =
+            self.in_play.is_some_and(|local| stays_unnamed(self.established, local, chord, (slices, at)));
+        if at_resolution && unnamed && !dominant_key && crate::engine::search::listener::fires::is_on() {
+            let at_start = slices[at].start;
+            crate::engine::search::listener::fires::print("unnamed_stays", at_start, at_start, self.in_play);
+        }
+        if at_resolution && (dominant_key || unnamed) {
             return self;
         }
         match self.tonicized {
@@ -528,6 +538,29 @@ fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
         }
     });
     form == Some(true)
+}
+
+/// Reports whether a chord beginning after an applied chord's resolution keeps its local tonic in play: the local key
+/// names it and the key held has no reading of it at all, its notes foreign to the key held sounding. The local
+/// tonic lapses there because a closely related key shares most of its chords with the key held, so that no chord
+/// short of the key held's dominant and tonic shows the music going on in it (decision 17); a chord the key held
+/// cannot name is no chord of the key held, and is "very unlikely" in it (Kostka, Payne and Almén 2023, p. 371).
+///
+/// Only a key foreign to the key held stays so: "any pair of closely related keys will have at least one diatonic
+/// triad in common, this is not always the case with foreign key relationships" (p. 302), and two keys are closely
+/// related "if there is a difference of no more than one sharp or flat in their key signatures" (p. 300).
+fn stays_unnamed(held: Key, local: Key, chord: Chord, (slices, at): (&[Slice], usize)) -> bool {
+    let named = |key: Key| !interpret(key, chord).is_empty();
+    let foreign = (signature(held) - signature(local)).abs() > 1;
+    foreign && named(local) && !named(held) && sounds_foreign_members(chord, held, slices, at)
+}
+
+/// Returns the key's signature as a place on the line of fifths: the tonic of the major key that shares it.
+fn signature(key: Key) -> i32 {
+    match key.mode {
+        Mode::Major => key.tonic,
+        Mode::Minor => key.tonic - 3,
+    }
 }
 
 /// Reports whether the key is the relative major of the minor key held, which its dominant and tonic bring in as a

@@ -110,6 +110,8 @@ pub enum Sign {
     Subtonic,
     /// The key whose dominant an augmented sixth chord leads to.
     AugmentedSixth,
+    /// The goal of a dominant seventh chord that no key in play names.
+    RemoteDominant,
 }
 
 /// Returns the key that a sign brings into play beside `held` and `local`, if one does.
@@ -133,6 +135,7 @@ pub fn sign_of_new_key(
         (relative_dominant(held, heard), Sign::RelativeDominant),
         (subtonic(held, local, lead, heard), Sign::Subtonic),
         (augmented_sixth(held, heard), Sign::AugmentedSixth),
+        (remote_dominant(held, local, heard), Sign::RemoteDominant),
     ];
     signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
 }
@@ -151,6 +154,24 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
     let mut goals = readings.iter().filter(|f| f.category == Category::Applied).filter_map(|f| f.tonicized);
     let goal = goals.next()?;
     goals.all(|other| other.tonic == goal.tonic).then_some(goal)
+}
+
+/// Returns the key a dominant seventh chord leads to, where no key in play has any reading of the chord, its root,
+/// third and seventh have sounded, and its notes foreign to the key held sound. A chord "very unlikely" in the key
+/// held is a sign of a key that names it (Kostka, Payne and Almén 2023, p. 371), and a dominant seventh is "more
+/// directly related" to the key it is the dominant of (p. 313): its leading tone leads to that key's tonic, as an
+/// applied chord's does (p. 256). Without it, B–D♯–F♯–A heard in A♭ brought nothing in, and every history that
+/// named it in E left play. Its key takes the mode of the key held until the key's tonic triad settles it
+/// (`settle_mode`).
+fn remote_dominant(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
+    let chord = heard.chord;
+    let shown = heard.members & 0b1011 == 0b1011;
+    let named = |key: Key| !interpret(key, chord).is_empty();
+    if chord.quality != Quality::DominantSeventh || !shown || named(held) || local.is_some_and(named) {
+        return None;
+    }
+    sounds_foreign_members(chord, held, heard.slices, heard.index)
+        .then(|| Key::new(chord.root - 1, held.mode))
 }
 
 /// Returns the key whose dominant an augmented sixth chord leads to, where the augmented sixth itself, the raised
