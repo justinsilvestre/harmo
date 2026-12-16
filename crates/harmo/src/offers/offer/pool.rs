@@ -14,7 +14,7 @@ use std::collections::BinaryHeap;
 use std::sync::Arc;
 
 mod every_past;
-mod member_bass;
+pub mod member_bass;
 mod shared;
 
 /// The hypotheses from which readings are offered: a beam, best first,
@@ -143,8 +143,9 @@ impl OfferPool {
     /// reading is, and differs from it only in its key. So is a past that is the reading ranked first over another
     /// bass, the bass heard at the moment: an answer of the bass question of the chord that reading holds, as where
     /// a chord goes on over a new bass, in the key that reading names it in; the notes bear its chord out as they
-    /// bear out that reading's (docs/design/listener-state.md, "Where the chord changes", "The bass, and a pedal
-    /// point"; decision 20).
+    /// bear out that reading's. Where the lowest note is no member of that chord, the bass heard under it is the
+    /// member last heard lowest since the chord began (`member_bass`; docs/design/listener-state.md, "Where the
+    /// chord changes", "The bass, and a pedal point"; decisions 20, 21).
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
         let first_read = (self.read_hypotheses()).find(|(h, _)| !self.merged.contains_key(h));
@@ -155,8 +156,7 @@ impl OfferPool {
                 first.chord() == label.chord()
                     && (first.bass() == label.bass()
                         || (Label { inversion: first.inversion, ..*label } == first
-                            && (notes.is_bass_heard(heard, label)
-                                || member_bass::bears_out(heard, member_bass, label))))
+                            && (notes.is_bass_heard(heard, label) || member_bass == Some(label.bass()))))
             })
         };
         let is_borne_out = |label: Label| names_first(&label) || notes.bear_out_past(heard, &label);
