@@ -4,9 +4,9 @@
 //! (`EvalConfig::offer_order`); every figure of the checks, the earned figures, and the verdicts on each reading in
 //! the offered lists must stay the same.
 //!
-//! Where one reading is offered at each moment, a reading judged as offered (`offered::contexts`) must get the
-//! verdicts it gets as a sequence of labels judged as one reading of the piece; `HARMO_ORDER_PIECES` names other
-//! pieces for this check, separated by commas.
+//! Where one reading is offered at each moment, all from one reading of the piece, a reading judged as offered
+//! (`offered::contexts`) must get the verdicts it gets as a sequence of labels judged as one reading of the piece;
+//! `HARMO_ORDER_PIECES` names other pieces for this check, separated by commas.
 //!
 //! The default engine is checked whenever the corpus is in `data/`; the search that holds a listener state, which
 //! offers many more readings, only with `HARMO_EVIDENCE_TESTS` set, since it is slow.
@@ -15,6 +15,7 @@ use crate::common::{Setup, corpus_manifest, default_setup, is_evidence_run, list
 use harmo::engine::search::analyze;
 use harmo_bench::checks::CHECKS;
 use harmo_bench::headline::figures::{Figure, PieceCounts, Ratio};
+use harmo_bench::offered::contexts::Offer;
 use harmo_bench::offered::lists::OfferedLists;
 use harmo_bench::practical::tally::PieceExperts;
 use harmo_bench::runner::{EvalConfig, PieceResult, evaluate_piece, load_pieces, top_frames};
@@ -68,8 +69,7 @@ fn one_reading_offered_at_each_moment_is_judged_as_the_sequence_of_them() {
     for piece in &pieces {
         let top = top_frames(&analyze(&piece.slices, &rules, &config.offers.engine), piece);
         let experts = PieceExperts::new(piece, &config);
-        let alone: Vec<Vec<_>> = top.iter().map(|label| label.iter().copied().collect()).collect();
-        let offered = experts.offered_verdicts(&alone);
+        let offered = experts.offered_verdicts(&Offer::sequence(&top));
         let sequence = experts.sequence_verdicts(&top);
         for (frame, (offered, sequence)) in offered.iter().zip(&sequence).enumerate() {
             if offered.first() != sequence.as_ref() {

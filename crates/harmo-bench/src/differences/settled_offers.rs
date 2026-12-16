@@ -23,7 +23,13 @@ impl SettledOffers {
         let settled = config.settled();
         let offered = offered_frames(&context.analysis, context.piece, context.top.len(), &settled);
         let experts = PieceExperts::new(context.piece, config);
-        let verdicts = experts.offered_verdicts(&offered);
+        let offers = crate::slice_offers::offers_by_frame(
+            &context.analysis,
+            &context.piece.slices,
+            offered.len(),
+            &settled,
+        );
+        let verdicts = experts.offered_verdicts(&offers);
         let labelled = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
         SettledOffers { offered, verdicts, labelled }
     }

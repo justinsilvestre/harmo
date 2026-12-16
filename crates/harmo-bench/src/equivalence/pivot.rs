@@ -14,18 +14,33 @@ use harmo::theory::pivot::can_pivot;
 /// A reading's key areas, with the area that each frame lies in.
 pub struct KeyChanges {
     areas: Vec<KeyArea>,
-    /// For each frame, the index of its area, or `None` before the first label.
+    /// For each frame from `offset` on, the index of its area, or `None` before the first label.
     of: Vec<Option<usize>>,
+    /// The first frame that `of` covers; frames before it lie in no area.
+    offset: usize,
+    /// The number of frames in the piece: frames after those that `of` covers lie in the last area.
+    count: usize,
 }
 
 impl KeyChanges {
     pub fn new(labels: &[Option<Label>]) -> KeyChanges {
-        let areas = key_areas(labels);
-        let mut of = vec![None; labels.len()];
-        for (index, area) in areas.iter().enumerate() {
+        KeyChanges::within(labels, (0, labels.len()))
+    }
+
+    /// Returns the key areas of a reading that gives `part` from frame `offset` on and no label elsewhere, in a
+    /// piece of `count` frames. As in `key_areas`, the frames after the last label belong to the last area.
+    pub fn within(part: &[Option<Label>], (offset, count): (usize, usize)) -> KeyChanges {
+        let mut areas = key_areas(part);
+        let mut of = vec![None; part.len()];
+        for (index, area) in areas.iter_mut().enumerate() {
             of[area.start..area.end].fill(Some(index));
+            area.start += offset;
+            area.end += offset;
         }
-        KeyChanges { areas, of }
+        if let Some(last) = areas.last_mut() {
+            last.end = count;
+        }
+        KeyChanges { areas, of, offset, count }
     }
 
     /// Returns the key area that the frame lies in, with the keys of the areas just before and after it.
@@ -38,7 +53,11 @@ impl KeyChanges {
 
     /// Returns the index of the area that the frame lies in, if any.
     fn area_of(&self, frame: usize) -> Option<usize> {
-        self.of.get(frame).copied().flatten()
+        let index = frame.checked_sub(self.offset)?;
+        match self.of.get(index) {
+            Some(area) => *area,
+            None => (frame < self.count).then(|| self.areas.len().checked_sub(1)).flatten(),
+        }
     }
 }
 

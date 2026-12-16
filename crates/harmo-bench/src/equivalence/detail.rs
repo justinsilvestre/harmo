@@ -7,10 +7,6 @@
 //! no Roman numeral, and Schultz et al. (2018, pp. 67–68) find analysts of the same chorale
 //! differing in this way.
 
-pub mod offered;
-
-pub use offered::OfferedReading;
-
 use crate::equivalence::pivot::{KeyChanges, shared_change};
 use crate::equivalence::six_four::cadential_resolutions;
 use harmo::pitch::pitch_class;
@@ -77,23 +73,14 @@ fn embellishment(labels: &[Option<Label>], runs: &LabelRuns, index: usize) -> Op
     })
 }
 
-/// A sequence of labels judged against an expert's, such as the engine's first-ranked reading
-/// or another analyst's labels, with its embellishing runs and cadential six-fours found once;
-/// or a reading offered at a moment, judged within every reading of the piece that it can stand in (`OfferedReading`).
+/// A sequence of labels judged against an expert's, such as the engine's first-ranked reading, another analyst's
+/// labels, or a reading held that gives the moment a reading offered (`offered::contexts`), with its embellishing
+/// runs and cadential six-fours found once.
 pub struct JudgedReading<'a> {
-    /// The labels at each frame. For a reading offered at a moment, only its own label over its stretch: the rest
-    /// of the reading is in its shape.
+    /// The labels at each frame of the piece.
     pub labels: &'a [Option<Label>],
-    shape: Shape<'a>,
-}
-
-enum Shape<'a> {
-    Sequence(Sequence),
-    Offered(OfferedReading<'a>),
-}
-
-/// What is found once in a sequence of labels.
-struct Sequence {
+    /// The first frame of the frames the reading is read over; it gives no label outside them.
+    offset: usize,
     runs: LabelRuns,
     embellishments: Vec<Option<Embellishment>>,
     resolutions: Vec<Option<usize>>,
@@ -103,77 +90,64 @@ struct Sequence {
 
 impl<'a> JudgedReading<'a> {
     pub fn new(labels: &'a [Option<Label>]) -> JudgedReading<'a> {
-        let runs = LabelRuns::new(labels);
-        let embellishments = embellishments(labels, &runs);
-        let resolutions = cadential_resolutions(labels, &runs);
-        let tonicized = tonicized_keys(labels, &runs);
-        let key_changes = KeyChanges::new(labels);
-        let sequence = Sequence { runs, embellishments, resolutions, tonicized, key_changes };
-        JudgedReading { labels, shape: Shape::Sequence(sequence) }
+        JudgedReading::within(labels, (0, labels.len()))
     }
 
-    /// Returns a reading offered at a moment, judged within every reading of the piece that it can stand in.
-    /// `labels` holds its label over its stretch, and nothing elsewhere.
-    pub fn offered(labels: &'a [Option<Label>], reading: OfferedReading<'a>) -> JudgedReading<'a> {
-        JudgedReading { labels, shape: Shape::Offered(reading) }
+    /// Returns the reading that gives `labels` from frame `low` up to `high`, and none elsewhere: only the frames
+    /// it covers are read, so that a reading of a few bars is judged in time whatever the length of the piece.
+    pub fn within(labels: &'a [Option<Label>], (low, high): (usize, usize)) -> JudgedReading<'a> {
+        let part = &labels[low..high];
+        let runs = LabelRuns::new(part);
+        let shift = |e: Embellishment| Embellishment { start: e.start + low, end: e.end + low, ..e };
+        let embellishments = embellishments(part, &runs).into_iter().map(|e| e.map(shift)).collect();
+        let resolutions =
+            cadential_resolutions(part, &runs).into_iter().map(|r| r.map(|r| r + low)).collect();
+        let tonicized = tonicized_keys(part, &runs);
+        let key_changes = KeyChanges::within(part, (low, labels.len()));
+        JudgedReading { labels, offset: low, runs, embellishments, resolutions, tonicized, key_changes }
+    }
+
+    /// The index of the run that the frame lies in.
+    fn run_of(&self, frame: usize) -> usize {
+        self.runs.of[frame - self.offset] as usize
     }
 
     /// Returns the run of equal labels that the frame lies in, as (first frame, one past the last).
     pub fn span_at(&self, frame: usize) -> (usize, usize) {
-        match &self.shape {
-            Shape::Sequence(sequence) => sequence.runs.span_at(frame),
-            Shape::Offered(offered) => offered.stretch(),
-        }
+        let (start, end) = self.runs.spans[self.run_of(frame)];
+        (start + self.offset, end + self.offset)
     }
 
     /// Reports whether the reading's label at the frame is written relative to `key` while the reading stays in
     /// its own key (see `tonicized_keys`).
     pub fn tonicizes_at(&self, frame: usize, key: Key) -> bool {
-        match &self.shape {
-            Shape::Sequence(s) => s.tonicized[s.runs.of[frame] as usize] == Some(key),
-            Shape::Offered(offered) => offered.tonicizes(key),
-        }
+        self.tonicized[self.run_of(frame)] == Some(key)
     }
 
     /// Returns the frame where the cadential six-four that the frame lies in resolves to the dominant,
     /// if the frame lies in one.
     pub fn cadential_resolution_at(&self, frame: usize) -> Option<usize> {
-        match &self.shape {
-            Shape::Sequence(s) => s.resolutions[s.runs.of[frame] as usize],
-            Shape::Offered(offered) => offered.cadential_resolution(),
-        }
+        self.resolutions[self.run_of(frame)]
     }
 
-    /// Returns the embellishing runs that the frame lies in, each lasting at most `limit` frames: one at most for
-    /// a sequence, and one for each label that an offered reading may come from.
+    /// Returns the embellishing run that the frame lies in, if it lasts at most `limit` frames.
     pub fn embellishments_at(&self, frame: usize, limit: usize) -> Vec<Embellishment> {
-        let found = match &self.shape {
-            Shape::Sequence(s) => s.embellishments[s.runs.of[frame] as usize].into_iter().collect(),
-            Shape::Offered(offered) => offered.embellishments(),
-        };
+        let found = self.embellishments[self.run_of(frame)];
         found.into_iter().filter(|e| e.end - e.start <= limit).collect()
     }
 
     /// Reports whether some label of the reading from `before` frames before the frame to `after` frames after it,
     /// read in another key, applies its chord to the tonic of `key`.
     pub fn tonicizes_near(&self, key: Key, span: (usize, usize, usize)) -> bool {
-        match &self.shape {
-            Shape::Sequence(_) => is_tonicized_near(self.labels, key, span),
-            Shape::Offered(offered) => offered.labels_near(span).iter().any(|l| applies_to(l, key)),
-        }
+        is_tonicized_near(self.labels, key, span)
     }
 
     /// Returns whether the reading and the expert make the same change of key, one before the frame and the other
     /// after it, at most `limit` frames apart, with only chords common to both keys between the two changes in
     /// both (`shared_change`).
     pub fn shares_change(&self, expert: (&KeyChanges, &[Option<Label>]), frame: usize, limit: usize) -> bool {
-        match &self.shape {
-            Shape::Sequence(s) => {
-                let gap = shared_change(expert.0, &s.key_changes, frame);
-                gap.is_some_and(|g| g.frames() <= limit && g.is_common_run([expert.1, self.labels]))
-            }
-            Shape::Offered(offered) => offered.shares_change(expert, frame, limit),
-        }
+        let gap = shared_change(expert.0, &self.key_changes, frame);
+        gap.is_some_and(|g| g.frames() <= limit && g.is_common_run([expert.1, self.labels]))
     }
 }
 

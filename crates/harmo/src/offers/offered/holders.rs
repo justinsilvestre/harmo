@@ -35,6 +35,22 @@ pub fn offered_readings_at(
     at: usize,
     config: &OfferConfig,
 ) -> Vec<(Label, usize)> {
+    offered_held_at(analysis, slices, at, config)
+        .into_iter()
+        .map(|(_, label, place)| (label, place))
+        .collect()
+}
+
+/// A reading offered with the hypothesis it is offered from and the place of the reading it is an option of.
+pub type OfferedHeld = (KeyHypothesisId, Label, usize);
+
+/// Returns what `offered_readings_at` returns, each reading with the hypothesis it is offered from.
+pub fn offered_held_at(
+    analysis: &Analysis,
+    slices: &[Slice],
+    at: usize,
+    config: &OfferConfig,
+) -> Vec<OfferedHeld> {
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
     let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
     let offered = offered_sourced(&heard, &pool, config);
@@ -42,7 +58,7 @@ pub fn offered_readings_at(
         true => unsettled_places(&heard, &offered),
         false => (0..offered.len()).collect(),
     };
-    offered.into_iter().zip(places).map(|((_, label, _), place)| (label, place)).collect()
+    offered.into_iter().zip(places).map(|((holder, label, _), place)| (holder, label, place)).collect()
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers under the offer count and margin.

@@ -320,7 +320,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
     let now = now_frames(&analysis, piece, top.len(), config);
     let offering_started = Instant::now();
     let settled = config.settled();
-    let slice_offers = SliceOffers::read(&analysis, &piece.slices, (config, &settled));
+    let slice_offers = SliceOffers::read(&analysis, &piece.slices, (config, &settled), top.len());
     let (slices, count) = (&piece.slices, top.len());
     let offered = slice_values_by_frame(slices, count, &slice_offers.offered);
     let layers = slice_values_by_frame(slices, count, &slice_offers.layers);
@@ -400,12 +400,13 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
 fn settled_counts(
     analysis: &Analysis,
     piece: &BenchPiece,
-    (offered, places): (Vec<Vec<Label>>, Vec<Vec<usize>>),
+    (offers, places): (Vec<Vec<crate::offered::contexts::Offer>>, Vec<Vec<usize>>),
     config: &EvalConfig,
 ) -> (OfferedCounts, OfferedLists, Vec<Vec<OfferedVerdict>>) {
     let settled = config.settled();
     let experts = PieceExperts::new(piece, config);
-    let verdicts = experts.offered_verdicts(&offered);
+    let verdicts = experts.offered_verdicts(&offers);
+    let offered: Vec<Vec<Label>> = offers.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
     let labelled: Vec<bool> = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
     let counts = offered_counts(&experts, &by_reading(&verdicts, &places), &piece.thin);
     let lists = OfferedLists::new(&offered, &verdicts, &labelled);

@@ -69,7 +69,7 @@ fn probe_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
         .collect();
     let offered = slice_values_by_frame(slices, count, &offered_per_slice);
     let experts = PieceExperts::new(piece, config);
-    let kinds = experts.offered_kinds(&offered);
+    let kinds = experts.offered_kinds(&harmo_bench::offered::contexts::Offer::alone(&offered));
     let frame_slices = harmo::score::frames::frame_slices(slices, count);
     // (slice, expert, label) -> (frames, the best verdict among the readings offered at its first frame)
     let mut tally: Vec<(Place, (u64, Category))> = Vec::new();

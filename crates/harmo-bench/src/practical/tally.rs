@@ -2,7 +2,7 @@
 
 use crate::equivalence::detail::JudgedReading;
 use crate::equivalence::{Credit, ExpertView, Judging};
-use crate::offered::contexts::judge_in_contexts;
+use crate::offered::contexts::{Offer, judge_in_contexts};
 use crate::practical::chord::ChordPlace;
 use crate::practical::counts::{DELAYS, FrameKinds, PracticalCounts};
 use crate::practical::key::{Judged, KeyVerdict, key_category, key_relation};
@@ -80,16 +80,16 @@ impl<'a> PieceExperts<'a> {
     /// Returns the verdict on each reading offered at each frame, in the order they are offered,
     /// or nothing where the main expert gives no label.
     ///
-    /// Each reading is judged within the readings of the piece that it can stand in (`judge_in_contexts`), so that
-    /// the rules that look at a label's neighbours see the readings offered around it, whatever the order in which
-    /// they are listed, and the best verdict counts. A label also counts as right or written differently wherever it
-    /// is credited on its own.
-    pub fn offered_kinds(&self, offered: &[Vec<Label>]) -> Vec<Vec<Kind>> {
+    /// Each reading is judged within the reading of the piece it is offered from (`judge_in_contexts`), so that the
+    /// rules that look at a label's neighbours see that reading's own labels around it, whatever the order in which
+    /// the readings are listed. A label also counts as right or written
+    /// differently wherever it is credited on its own.
+    pub fn offered_kinds(&self, offered: &[Vec<Offer>]) -> Vec<Vec<Kind>> {
         let judge = |reading: &JudgedReading, frame: usize, index: usize| {
             let kinds = self.kinds_at(&ReadingRuns { reading }, frame)?;
-            Some(self.better(kinds.any, &offered[frame][index], frame))
+            Some(self.better(kinds.any, &offered[frame][index].label, frame))
         };
-        let verdicts = judge_in_contexts(offered, &judge);
+        let verdicts = judge_in_contexts(offered, &judge, &better_kind);
         verdicts.into_iter().map(|at| at.into_iter().flatten().collect()).collect()
     }
 
@@ -109,9 +109,13 @@ impl<'a> PieceExperts<'a> {
 
     /// Returns the equivalence that credits each reading offered at each frame, in the order they are offered,
     /// judged as `offered_kinds` judges it, or `None` for a reading that no equivalence credits.
-    pub fn offered_credits(&self, offered: &[Vec<Label>]) -> Vec<Vec<Option<Credit>>> {
+    pub fn offered_credits(&self, offered: &[Vec<Offer>]) -> Vec<Vec<Option<Credit>>> {
         let judge = |reading: &JudgedReading, frame: usize, _: usize| Some(self.credit_at(reading, frame));
-        let credits = judge_in_contexts(offered, &judge);
+        let best = |a: Option<Credit>, b: Option<Credit>| match (a, b) {
+            (Some(a), Some(b)) => Some(if (b.nature(), b as u8) < (a.nature(), a as u8) { b } else { a }),
+            (a, b) => a.or(b),
+        };
+        let credits = judge_in_contexts(offered, &judge, &best);
         credits.into_iter().map(|at| at.into_iter().map(Option::flatten).collect()).collect()
     }
 
@@ -197,7 +201,7 @@ fn practical_judging(config: &EvalConfig) -> Judging {
 pub fn practical_counts(
     analysis: &Analysis,
     piece: &BenchPiece,
-    (top, offered): (&[Option<Label>], &[Vec<Label>]),
+    (top, offered): (&[Option<Label>], &[Vec<Offer>]),
     config: &EvalConfig,
 ) -> PracticalCounts {
     let experts = PieceExperts::new(piece, config);
@@ -205,7 +209,10 @@ pub fn practical_counts(
     let credits = experts.credits_of(top);
     for (frame, kinds) in experts.kinds_of(top).into_iter().enumerate() {
         if let Some(kinds) = kinds {
-            counts.add_final(kinds, experts.is_offered(&offered[frame], frame));
+            counts.add_final(
+                kinds,
+                experts.is_offered(&offered[frame].iter().map(|o| o.label).collect::<Vec<_>>(), frame),
+            );
             if let Some(credit) = credits[frame].filter(|_| kinds.any.is_credited()) {
                 counts.add_credited(credit.name());
             }
@@ -239,4 +246,4 @@ pub fn practical_counts(
 }
 
 mod layers;
-pub use layers::OfferedVerdict;
+pub use layers::{OfferedVerdict, better_verdict};
