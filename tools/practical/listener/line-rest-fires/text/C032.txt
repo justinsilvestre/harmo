@@ -1,0 +1,32 @@
+C032: quartets-beethoven-ludwig-van-op059-no2-4, measure 61, time 241 (quarter notes from the start)
+judging point: time 249 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: iv
+chord to judge: bVII6 in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 241
+--- expert (main)
+m60       236.00   e: iv6 [Am]
+m61       240.00   e: iv [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m59 233: G5
+  m59 233.5: E4 A5
+  m59 234: D4 B5
+  m59 235.5: B3 [B5]
+  m60 236: C3 E3 A5
+  m60 237: C3 E3
+  m60 237.5: D3 F#3
+  m60 238: E3 G3
+  m60 239: F#3 A3
+  m60 239.5: G3 B3
+  m61 240: A3 C4
+  m61 241: A3 C4   <== the moment
+  m61 241.5: B3 D4
+  m61 242: C4 E4 A4
+  m62 244: B3 D4 G4 D5
+  m62 245: G4
+  m62 245.5: A4 C5
+  m62 246: B4
+  m62 247: B4
+  m62 247.5: G4 C5
+  m63 248: D4 D5
+  m63 249: E5   (last onset heard by the judging point)
