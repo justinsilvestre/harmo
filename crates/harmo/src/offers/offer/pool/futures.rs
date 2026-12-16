@@ -27,13 +27,16 @@ enum Link {
     Merged,
 }
 
-/// Where a chord ends on a future of a history, the members of it heard by then (one bit each from the root), and
-/// how it is named there.
+/// Where a chord ends on a future of a history, the members of it heard by then (one bit each from the root), how
+/// it is named there, and the tonics of the keys in play on that future, up to the chord's end and on any way on
+/// from there: the notes bear a chord out or not by where it ends, whatever follows, so a reading is borne out with
+/// its key in play on one future where both hold for one of its ends.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ChordEnd {
     pub end: usize,
     pub members: u8,
     pub label: Label,
+    pub tonics: Tonics,
 }
 
 /// The stored hypotheses from the moment's slice on the way to a state held at the report point, each with those
@@ -155,7 +158,8 @@ impl Futures {
     fn find_chord_ends(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> Vec<ChordEnd> {
         let segment = heard.segment(hypothesis);
         let members = segment.heard.members_heard;
-        let own = ChordEnd { end: self.slice_of(heard, hypothesis), members, label: segment.label() };
+        let (end, label) = (self.slice_of(heard, hypothesis), segment.label());
+        let own = ChordEnd { end, members, label, tonics: self.tonics_through(heard, hypothesis) };
         let mut found: Vec<ChordEnd> = Vec::new();
         let mut seen: FastHashSet<ChordEnd> = FastHashSet::default();
         let mut add = |end: ChordEnd| {
@@ -174,7 +178,8 @@ impl Futures {
                     let at = self.index(next).expect("a hypothesis that follows is stored after the moment");
                     let ends = self.ends[at].get_or_init(|| self.find_chord_ends(heard, next));
                     for end in ends {
-                        add(ChordEnd { members: end.members | members, ..*end });
+                        let tonics = end.tonics.with(Tonics::in_play(heard, hypothesis));
+                        add(ChordEnd { members: end.members | members, tonics, ..*end });
                     }
                 }
                 false => add(own),
@@ -211,10 +216,9 @@ impl Futures {
         found
     }
 
-    /// Reports whether a state that follows the hypothesis by the report point, on any of its futures, holds the
-    /// key in play, or holds the opening reading, or worked out no keys in play.
-    pub fn key_ahead(&self, heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> bool {
-        self.tonics_ahead(heard, hypothesis).holds(key.tonic)
+    /// The tonics of the keys in play at the hypothesis and in the states that follow it by the report point.
+    pub fn tonics_through(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> Tonics {
+        Tonics::in_play(heard, hypothesis).with(self.tonics_ahead(heard, hypothesis))
     }
 
     /// The tonics of the keys in play in the states that follow the hypothesis by the report point.
@@ -309,9 +313,10 @@ impl Keys {
     }
 }
 
-/// A set of tonics, one bit for each on the line of fifths, or every tonic.
-#[derive(Clone, Copy, Default)]
-struct Tonics(u128);
+/// A set of tonics, one bit for each on the line of fifths, or every tonic: those of the keys in play, every tonic
+/// where the opening reading is held or no keys in play were worked out.
+#[derive(Clone, Copy, Default, PartialEq, Eq, Hash, Debug)]
+pub struct Tonics(u128);
 
 impl Tonics {
     const EVERY: Tonics = Tonics(u128::MAX);
@@ -336,7 +341,8 @@ impl Tonics {
         Tonics(self.0 | other.0)
     }
 
-    fn holds(self, tonic: Tpc) -> bool {
+    /// Reports whether a key with the tonic is in play.
+    pub fn holds(self, tonic: Tpc) -> bool {
         self.0 == Tonics::EVERY.0 || self.0 & Tonics::bit(tonic) != 0
     }
 }

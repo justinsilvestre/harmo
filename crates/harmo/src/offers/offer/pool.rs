@@ -10,7 +10,7 @@ use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::{MomentNotes, chord_span};
 use crate::theory::label::Label;
 use every_past::pasts_into;
-pub use futures::{ChordEnd, Futures};
+pub use futures::{ChordEnd, Futures, Tonics};
 pub use shared::SharedPools;
 use std::collections::BinaryHeap;
 use std::sync::Arc;
@@ -22,11 +22,19 @@ pub mod member_bass;
 mod shared;
 
 /// A reading a history of the pool gives the moment, with the spans of its chord there, from where it began to
-/// where it ended, each with the members heard in it.
+/// where it ended, each with the members heard in it and, where the listener states offer, the tonics of the keys
+/// in play on the futures along which it ends there.
 struct Reading {
     hypothesis: KeyHypothesisId,
     label: Label,
-    spans: Vec<(usize, usize, u8)>,
+    spans: Vec<Span>,
+}
+
+struct Span {
+    start: usize,
+    end: usize,
+    members: u8,
+    tonics: Option<Tonics>,
 }
 
 /// The hypotheses from which readings are offered: a beam, best first,
@@ -210,8 +218,9 @@ impl OfferPool {
     /// are one, and which of them the search stored decides nothing (principle 5, decision 30). Elsewhere each
     /// history of the pool gives its own reading. Each faces the conditions any reading held faces, not a margin of
     /// score. Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
-    /// A reading whose key no history heard in play by the report point is a common chord named before a sign that
-    /// has not come (`key_in_play`; decision 6), and is left out as well.
+    /// A reading whose key is not in play by the report point is a common chord named before a sign that has not come
+    /// (`key_in_play`; decision 6), and is left out as well; where the listener states offer, the key must be in play
+    /// on a future along which the chord is borne out, not on another.
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
         let entries = match self.futures.as_ref() {
@@ -224,39 +233,46 @@ impl OfferPool {
                 .entry((start, end, label))
                 .or_insert_with(|| notes.bear_out_over(heard, &label, (start, end)))
         };
-        let borne: Vec<Vec<u8>> = (entries.iter())
-            .map(|entry| {
-                let spans = entry.spans.iter();
+        let is_key_heard = |entry: &Reading, span: &Span| {
+            let key = entry.label.key;
+            let point = self.merged.get(&entry.hypothesis).map(|&(_, point)| point);
+            is_on(Alternative::PivotUnborne)
+                || match span.tonics {
+                    Some(tonics) => tonics.holds(key.tonic),
+                    None => key_in_play::is_heard(heard, (entry.hypothesis, point), key),
+                }
+        };
+        let in_play: Vec<Vec<bool>> = (entries.iter())
+            .map(|entry| entry.spans.iter().map(|span| is_key_heard(entry, span)).collect())
+            .collect();
+        let borne: Vec<Vec<bool>> = (entries.iter().zip(&in_play))
+            .map(|(entry, in_play)| {
+                let spans = entry.spans.iter().zip(in_play);
                 spans
-                    .filter(|&&(start, end, _)| is_borne_out(entry.label, (start, end)))
-                    .map(|s| s.2)
+                    .map(|(span, &in_play)| in_play && is_borne_out(entry.label, (span.start, span.end)))
                     .collect()
             })
             .collect();
-        let any_borne_out = borne.iter().any(|members| !members.is_empty());
-        let futures = self.futures.as_ref();
-        let is_key_heard = |entry: &Reading| {
-            let point = match futures {
-                Some(_) => None,
-                None => self.merged.get(&entry.hypothesis).map(|&(_, point)| point),
-            };
-            let key = entry.label.key;
-            is_on(Alternative::PivotUnborne)
-                || key_in_play::is_heard(heard, (entry.hypothesis, point), key)
-                || futures.is_some_and(|futures| futures.key_ahead(heard, entry.hypothesis, key))
-        };
+        let any_borne_out = borne.iter().flatten().any(|&borne| borne);
         let mut kept: Vec<(KeyHypothesisId, Option<Label>)> = Vec::new();
         let mut members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>> = FastHashMap::default();
-        for (entry, borne) in entries.iter().zip(borne) {
-            if (any_borne_out && borne.is_empty()) || !is_key_heard(entry) {
+        for ((entry, borne), in_play) in entries.iter().zip(borne).zip(in_play) {
+            let passes = match any_borne_out {
+                true => borne,
+                false => in_play,
+            };
+            let along: Vec<u8> = entry
+                .spans
+                .iter()
+                .zip(passes)
+                .filter(|(_, passes)| *passes)
+                .map(|(span, _)| span.members)
+                .collect();
+            if along.is_empty() {
                 continue;
             }
             kept.push((entry.hypothesis, Some(entry.label)));
-            let heard_along = match any_borne_out {
-                true => borne,
-                false => entry.spans.iter().map(|s| s.2).collect(),
-            };
-            members.insert((entry.hypothesis, entry.label), heard_along);
+            members.insert((entry.hypothesis, entry.label), along);
         }
         let remaining: FastHashSet<KeyHypothesisId> = kept.iter().map(|(h, _)| *h).collect();
         (self.hypotheses, self.readings) = kept.into_iter().unzip();
@@ -273,7 +289,8 @@ impl OfferPool {
         let own = |(hypothesis, reading): (KeyHypothesisId, Option<Label>)| {
             let (label, segment) = (reading?, heard.segment_at(hypothesis, now)?);
             let (start, end) = chord_span(heard, (hypothesis, None), &segment);
-            Some(Reading { hypothesis, label, spans: vec![(start, end, segment.heard.members_heard)] })
+            let span = Span { start, end, members: segment.heard.members_heard, tonics: None };
+            Some(Reading { hypothesis, label, spans: vec![span] })
         };
         self.read_hypotheses().filter_map(own).collect()
     }
@@ -290,7 +307,9 @@ impl OfferPool {
                 true => futures.chord_ends(heard, hypothesis),
                 false => {
                     let end = chord_span(heard, (hypothesis, None), &segment).1;
-                    vec![ChordEnd { end, members: segment.heard.members_heard, label: own }]
+                    let (members, tonics) =
+                        (segment.heard.members_heard, futures.tonics_through(heard, hypothesis));
+                    vec![ChordEnd { end, members, label: own, tonics }]
                 }
             };
             let start = futures.earliest_start(heard, hypothesis);
@@ -302,7 +321,13 @@ impl OfferPool {
             }
             for label in labels {
                 let ends = ends.iter().filter(|end| end.label == label);
-                let spans = ends.map(|end| (start, end.end.max(now), end.members)).collect();
+                let span = |end: &ChordEnd| Span {
+                    start,
+                    end: end.end.max(now),
+                    members: end.members,
+                    tonics: Some(end.tonics),
+                };
+                let spans = ends.map(span).collect();
                 readings.push(Reading { hypothesis, label, spans });
             }
         }
