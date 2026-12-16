@@ -307,13 +307,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         layers.pitch.push(PitchMemory::after(layers.pitch.last(), slices, index, pitch_params));
         layers.bass.push(BassMemory::after(layers.bass.last(), slices, index, bass_params));
         let (held, carried_beside) = beam.split_at(states_held);
-        if beam.is_empty()
-            && !listener::alternative::is_on(listener::alternative::Alternative::NothingHeldKept)
-        {
-            // Where no history is held, the search begins again as at the opening: the keys that signs settled
-            // the opening reading on belong to histories that have all left play.
-            settled_keys.clear();
-        }
         let (mut pending, cut) =
             search.step(&Moment { slices, index, layers: &layers }, (held, &detail, carried_beside));
         if config.each_key && config.hearings_per_key > 1 {
@@ -333,28 +326,9 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let moment = Moment { slices, index, layers: &layers };
             let clouds = config.cloud_keys || config.cloud_chords || config.cloud_changes;
             let unstopped = Config { safety_stop: 0, ..config.clone() };
-            let mut heard = config.listener_state.then(|| listener::chord::hear_all(&mut pending, &moment));
-            let (mut kept, _, mut ruled) =
+            let heard = config.listener_state.then(|| listener::chord::hear_all(&mut pending, &moment));
+            let (mut kept, _, ruled) =
                 evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules), heard.as_ref());
-            if listener::keys::sets_aside_sign(config, kept.is_empty(), held.is_empty()) {
-                let unsigned = Config { key_entry_sign: false, ..config.clone() };
-                let mut again = Search {
-                    rules,
-                    config: &unsigned,
-                    stopwatch: Stopwatch::start(),
-                    stretches: &stretches,
-                    audit: None,
-                };
-                (pending, _) = again.step(&moment, (held, &detail, carried_beside));
-                heard = Some(listener::chord::hear_all(&mut pending, &moment));
-                (kept, _, ruled) =
-                    evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules), heard.as_ref());
-                if listener::fires::is_on() && !kept.is_empty() {
-                    // Every moment whose readings are offered from this slice on, two bars before it, is changed.
-                    let at = moment.slice().start;
-                    listener::fires::print("nothing_held", (at - 8.0).max(0.0), at, None);
-                }
-            }
             let mut listener_stop = None;
             if listener::watch::is_on() {
                 let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
