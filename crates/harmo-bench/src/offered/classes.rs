@@ -267,26 +267,27 @@ fn carried_class(heard: &Heard, segment: &KeySegment) -> String {
     format!("{why}:{}", if states_no_chord(slices, index) { "line" } else { "chord" })
 }
 
-/// For a past, which test bears it out: `notes` (its bass heard and its chord stated by the notes), `state` (the
-/// chord and bass of the reading of the state it was kept beside), `bassfix` (that reading over the bass heard, in
-/// its key, or over the member of its chord last heard lowest where the lowest note is none: decisions 20, 21), each
-/// marked where it holds; `-` for a reading held.
+/// For a past, which test bears it out: `notes` (its bass heard and its chord identified), `first` (the chord and
+/// bass of the reading ranked first), `bassfix` (the reading ranked first over the bass heard, in
+/// its key, or over the member of its chord last heard lowest where the lowest note is none: decisions 20, 21), each marked where it holds; `-` for a reading held.
 fn past_test(
     heard: &Heard,
     pool: &OfferPool,
     notes: &MomentNotes,
     (holder, label): (KeyHypothesisId, &Label),
 ) -> String {
-    let Some(state) = pool.merged_at(holder) else { return "-".to_string() };
-    let reading = heard.reading_at(state, heard.now());
-    let member = reading.and_then(|reading| member_bass::of(heard, state, reading));
-    let same_chord = reading.is_some_and(|reading| reading.chord() == label.chord());
-    let same_bass = reading.is_some_and(|reading| reading.bass() == label.bass());
-    let other_bass =
-        reading.is_some_and(|reading| Label { inversion: reading.inversion, ..*label } == reading);
+    if !pool.is_merged(holder) {
+        return "-".to_string();
+    }
+    let first_read = (pool.read_hypotheses()).find(|(h, _)| !pool.is_merged(*h));
+    let first = first_read.and_then(|(_, label)| label);
+    let member = first_read.and_then(|(h, first)| member_bass::of(heard, h, first?));
+    let same_chord = first.is_some_and(|first| first.chord() == label.chord());
+    let same_bass = first.is_some_and(|first| first.bass() == label.bass());
+    let other_bass = first.is_some_and(|first| Label { inversion: first.inversion, ..*label } == first);
     let tests = [
         (notes.bear_out_past(heard, label), "notes"),
-        (same_chord && same_bass, "state"),
+        (same_chord && same_bass, "first"),
         (
             other_bass && !same_bass && (notes.is_bass_heard(heard, label) || member == Some(label.bass())),
             "bassfix",
