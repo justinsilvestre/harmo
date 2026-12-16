@@ -172,12 +172,10 @@ impl OfferPool {
             let point = self.merged.get(&h).map(|&(_, point)| point);
             is_on(Alternative::PivotUnborne) || key_in_play::is_heard(heard, (h, point), label.key)
         };
-        let is_past = |h: KeyHypothesisId| {
-            self.merged.contains_key(&h) || (heard.segment(h).heard.start as usize) > heard.now()
-        };
         let left_out: FastHashSet<KeyHypothesisId> = (self.read_hypotheses())
             .filter(|&(h, reading)| {
-                is_past(h) && !(is_kept(reading) && reading.is_some_and(|label| is_key_heard(h, label)))
+                self.merged.contains_key(&h)
+                    && !(is_kept(reading) && reading.is_some_and(|label| is_key_heard(h, label)))
             })
             .map(|(h, _)| h)
             .collect();
