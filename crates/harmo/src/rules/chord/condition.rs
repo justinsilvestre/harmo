@@ -8,10 +8,12 @@
 //!   altered (`stated`);
 //! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`);
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
-//!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`).
+//!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`);
+//! - it is a dominant and the bass moves from its root to its tonic (`tonic_reached`).
 
 pub mod change;
 pub mod stated;
+pub mod tonic_reached;
 pub mod unresolved;
 
 use crate::engine::chord::hooks::ChordSliceContext;
@@ -32,6 +34,8 @@ pub enum Ruled {
     /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
     /// not return.
     ChangeNotReturned,
+    /// The bass reaches the tonic of the dominant held, from its root.
+    TonicReached,
 }
 
 impl Ruled {
@@ -45,6 +49,7 @@ impl Ruled {
             Ruled::UnansweredAnticipation => "anticipates no chord",
             Ruled::ChangeByLeap => "another chord over a leaping bass",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
+            Ruled::TonicReached => "the bass reaches the dominant's tonic",
         }
     }
 }
@@ -55,6 +60,9 @@ impl Ruled {
 pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, Ruled> {
     if let Some(missing) = stated::missing(context) {
         return Err(Ruled::Unstated(missing));
+    }
+    if tonic_reached::reaches_tonic(context) {
+        return Err(Ruled::TonicReached);
     }
     let mut notes = match context.is_opening {
         true => Vec::new(),
