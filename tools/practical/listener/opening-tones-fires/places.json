@@ -1,0 +1,151 @@
+[
+ {
+  "name": "C001",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "time": 1.5,
+  "measure": "1",
+  "judging_point": 9.5,
+  "experts": [],
+  "chord": "VI in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "textbooks-reger-max-modulation-14",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "I64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "textbooks-reger-max-modulation-14",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "vi65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "textbooks-reger-max-modulation-14",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "IV43 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "textbooks-reger-max-modulation-14",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "vi6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "time": 1.5,
+  "measure": "1",
+  "judging_point": 9.5,
+  "experts": [],
+  "chord": "i in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k265",
+  "time": 4.0,
+  "measure": "3",
+  "judging_point": 12.0,
+  "experts": [
+   "C: IV",
+   "C: IV"
+  ],
+  "chord": "V in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "time": 1.5,
+  "measure": "1",
+  "judging_point": 9.5,
+  "experts": [],
+  "chord": "IV in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 1.25,
+  "measure": "1",
+  "judging_point": 9.25,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "V in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-08-ein-recht-gemuth",
+  "time": 1.5,
+  "measure": "1",
+  "judging_point": 9.5,
+  "experts": [],
+  "chord": "vi in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "textbooks-reger-max-modulation-14",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "IV in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "textbooks-reger-max-modulation-14",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "IV7 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 1.25,
+  "measure": "1",
+  "judging_point": 9.25,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "V/III in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "textbooks-reger-max-modulation-14",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "IV64 in F (F major), as a Roman numeral"
+ }
+]
