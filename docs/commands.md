@@ -301,7 +301,7 @@ Other tools can embed the viewer: the bundle defines `HarmoViewer.mount(containe
 ./target/release/harmo explain score.mxl 15.2 --reading "ii6 in G" --path   # and where its gap below the first opens
 ```
 
-Prints the explanation that the whole-piece inspector gives for a reading at the place (MEASURE.BEAT, beats counted in quarter notes from 1, such as `15.2.5` for the half beat after beat 2), written by the viewer's own wording code (`viewer/src/explainCli.ts`, bundled into `viewer/dist/harmo-explain.cjs`, run with Node.js, which must be on the path). By default it explains the reading of the span ranked first at the end; `--reading` names another, by its figure or as `FIGURE in KEY`.
+Prints the explanation that the whole-piece inspector gives for a reading at the place (MEASURE.BEAT, beats counted in quarter notes from 1, such as `15.2.5` for the half beat after beat 2), written by the viewer's own wording code (`viewer/src/explainCli.ts`, bundled into `viewer/dist/harmo-explain.cjs`, run with Node.js, which must be on the path). By default it explains the reading of the span ranked first at the end; `--reading` names another, by its figure, as `FIGURE in KEY` or as `KEY: FIGURE`.
 
 It compares the readings offered at the moment **as `bench` judges them**: from the beam two bars (`--settled-lag`, 8 quarter notes) after the slice that holds the moment. The line under the heading lists them, then those offered two quarter notes after the moment, as the listener first hears them (the delay of `analyze` and the viewer). `--offer-lag N` reads the beam N quarter notes after instead, and the line then names both delays. It also tells how the hearing of that slice changed later.
 
