@@ -1,0 +1,84 @@
+C001: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 148, time 295.25 (quarter notes from the start)
+judging point: time 303.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I6 | A: I6
+chord to judge: iii43 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-69 around 295.25
+--- expert (main)
+m144      287.50   A: I [AM]
+m146      290.00   A: V [EM]
+m146      291.00   A: I [AM]
+m147      292.00   A: I64 [AM]
+m148      294.00   A: viio64 [G#d]
+m148      295.00   A: I6 [AM]
+--- expert (B)
+m144      287.50   A: V [EM]
+m145      288.00   A: I6 [AM]
+m146      290.00   A: V43 [EMm7]
+m146      291.00   A: I [AM]
+m147      292.00   A: I64 [AM]
+m148      294.00   A: V2 [EMm7]
+m148      295.00   A: I6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m144 287.5: E3
+  m145 288: C#4
+  m145 288.25: D4
+  m145 288.5: C#4
+  m145 288.75: D4
+  m145 289: C#4
+  m145 289.25: D4
+  m145 289.5: C#4
+  m145 289.75: D4
+  m146 290: B3
+  m146 290.25: C#4
+  m146 290.5: B3
+  m146 290.75: C#4
+  m146 291: A3
+  m146 291.25: B3
+  m146 291.5: C#4
+  m146 291.75: D4
+  m147 292: E4 C#5
+  m147 292.25: F#4 D5
+  m147 292.5: E4 C#5
+  m147 292.75: F#4 D5
+  m147 293: E4 C#5
+  m147 293.25: F#4 D5
+  m147 293.5: E4 C#5
+  m147 293.75: F#4 D5
+  m148 294: D4 B4
+  m148 294.25: E4 C#5
+  m148 294.5: D4 B4
+  m148 294.75: E4 C#5
+  m148 295: C#4 A4
+  m148 295.25: D4 F#5   <== the moment
+  m148 295.5: C#4 E5
+  m148 295.75: D4 F#5
+  m149 296: B3 D5
+  m149 296.25: C#4 E5
+  m149 296.5: B3 D5
+  m149 296.75: C#4 E5
+  m149 297: A3 C#5
+  m149 297.25: F#4 D5
+  m149 297.5: E4 C#5
+  m149 297.75: F#4 D5
+  m150 298: D4 B4
+  m150 298.25: E4 C#5
+  m150 298.5: D4 B4
+  m150 298.75: E4 C#5
+  m150 299: C#4 A4
+  m150 299.25: E4 E5
+  m150 299.5: C#4 A4
+  m150 299.75: E4 E5
+  m151 300: B3 G#4
+  m151 300.25: E4 E5
+  m151 300.5: B3 G#4
+  m151 300.75: E4 E5
+  m151 301: B3 A4
+  m151 301.25: F#4 D#5
+  m151 301.5: B3 A4
+  m151 301.75: F#4 D#5
+  m152 302: E4 G#4 E5
+  m152 302.25: B4 [E4]
+  m152 302.5: G#4 [E4]
+  m152 302.75: B4 [E4]
+  m152 303: E4   (last onset heard by the judging point)

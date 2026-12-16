@@ -125,7 +125,7 @@ pub fn sign_of_new_key(
     let is_new = |key: Key| key.tonic != held.tonic && local.is_none_or(|local| local.tonic != key.tonic);
     let signs = [
         (applied_goal(held, local, heard), Sign::Applied),
-        (tonic_six_four(held, heard), Sign::TonicSixFour),
+        (tonic_six_four(held, local, heard), Sign::TonicSixFour),
         (tonic_after_dominant(held, local, lead, heard), Sign::TonicAfterDominant),
         (direct(held, heard), Sign::Direct),
         (relative_dominant(held, heard), Sign::RelativeDominant),
@@ -151,13 +151,28 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
 }
 
 /// Returns the key whose tonic triad the chord is, with its fifth in the bass, where the key's dominant follows
-/// over that bass within the look-ahead and the key held lacks its leading tone (Kostka, Payne and Almén 2023,
-/// p. 304).
-fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
+/// over that bass within the look-ahead and the turn sounds a note foreign to the key held: the key held lacks the
+/// new key's leading tone, or the six-four itself sounds a note the key held lacks. The point of modulation "often
+/// ... contains an accidental not found in the first key or is a tonic six-four chord (I64 or i64) in the second
+/// key" (Kostka, Payne and Almén 2023, p. 304).
+fn tonic_six_four(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
     let key = tonic_triad_key(heard)?;
     let foreign_leading_tone = !held.is_scale_tone(key.tonic + 5) || relative_unmarked(held, key);
+    let turns = foreign_leading_tone || sounds_accidental(held, local, key, heard);
     let resolves = resolves_to_dominant(key, heard.slices, heard.index);
-    (heard.bass == key.tonic + 1 && foreign_leading_tone && resolves).then_some(key)
+    (heard.bass == key.tonic + 1 && turns && resolves).then_some(key)
+}
+
+/// Reports whether a tonic six-four sounds a note foreign to the key held, where the dominant it resolves to is the
+/// tonic of neither key in play: a six-four over the tonic held going to that tonic, as F–A♭–C over C going to C in
+/// C major, is the pedal six-four of "a I–(IV64)–I progression" (Kostka, Payne and Almén 2023, p. 140), not a tonic
+/// six-four in F minor.
+fn sounds_accidental(held: Key, local: Option<Key>, key: Key, heard: &Heard) -> bool {
+    let dominant = key.tonic + 1;
+    let off_tonic = dominant != held.tonic && local.is_none_or(|local| local.tonic != dominant);
+    let foreign = !is_diatonic(heard.chord, held)
+        && sounds_foreign_members(heard.chord, held, heard.slices, heard.index);
+    off_tonic && foreign && !is_on(Alternative::SixFourLeadingTone)
 }
 
 /// Returns the key whose tonic triad the chord is, after a dominant of it whose root is the tonic of neither key in

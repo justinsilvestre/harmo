@@ -1,0 +1,30 @@
+C026: quartets-beethoven-ludwig-van-op059-no2-4, measure 110, time 438.5 (quarter notes from the start)
+judging point: time 446.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: V64 in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 438.5
+--- expert (main)
+m109      432.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m108 431.5: C3 F3 B3 A5
+  m109 432: C3 E3 C4 G5
+  m109 433.5: C3 E3 G3 [G5]
+  m109 434: C3 E3 G3 [G5]
+  m109 435: C6
+  m109 435.5: C3 E3 G3 D6
+  m110 436: C3 E3 G3 E6
+  m110 436.5: D6 [C3 E3 G3]
+  m110 437: C6
+  m110 437.5: C3 E3 G3 B5
+  m110 438: C3 F3 A3 D6
+  m110 438.5: C6 [C3 F3 A3]   <== the moment
+  m110 439: B5
+  m110 439.5: C3 F3 B3 A5
+  m111 440: C3 E3 C4 G5
+  m111 441.5: C3 E3 G3 [G5]
+  m111 442: C3 E3 G3 [G5]
+  m111 443.5: C3 E3 G3 F5
+  m112 444: C3 E3 G3 E5
+  m112 445.5: C3 E3 G3 D5
+  m112 446: C3 E3 G3 C5   (last onset heard by the judging point)

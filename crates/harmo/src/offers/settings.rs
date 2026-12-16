@@ -181,6 +181,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::PicardyMajor, v != 0.0),
     },
     Setting {
+        name: "listener_alt_six_four_leading_tone",
+        get: |c| alternative_switch(c, Alternative::SixFourLeadingTone),
+        set: |c, v| set_alternative(c, Alternative::SixFourLeadingTone, v != 0.0),
+    },
+    Setting {
         name: "listener_alt_line_rests",
         get: |c| alternative_switch(c, Alternative::LineRests),
         set: |c, v| set_alternative(c, Alternative::LineRests, v != 0.0),
