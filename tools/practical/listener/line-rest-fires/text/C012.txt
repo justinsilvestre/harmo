@@ -1,0 +1,53 @@
+C012: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 210, time 419 (quarter notes from the start)
+judging point: time 427 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i | c: i
+chord to judge: viio/vi in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 419
+--- expert (main)
+m206      411.00   c: viio43 [Bdd7]
+m207      412.00   c: I6 [CM]
+m207      413.00   c: i6 [Cm]
+m208      414.00   c: V64 [GM]
+m208      415.00   c: V [GM]
+m209      416.00   c: i [Cm]
+--- expert (B)
+m206      411.00   c: viio43 [Bdd7]
+m207      412.00   c: I6 [CM]
+m207      413.00   c: i6 [Cm]
+m208      414.00   c: V43 [GMm7]
+m208      415.00   c: V7 [GMm7]
+m209      416.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m206 411: F2 F3 Ab4 B4
+  m207 412: E2 E3 G4 C5
+  m207 412.5: D5 [E2 E3 G4]
+  m207 413: Eb2 Eb3 Eb5 [G4]
+  m207 413.5: F5 [Eb2 Eb3 G4]
+  m208 414: D2 D3 G4 G5
+  m208 414.5: F5 [D2 D3 G4]
+  m208 415: G1 G2 Eb5 [G4]
+  m208 415.5: D5 [G1 G2 G4]
+  m209 416: C2 C3 C5
+  m209 416.5: D5 [C2 C3]
+  m209 417: Eb5
+  m209 417.5: F5
+  m210 418: F#5
+  m210 418.5: G5
+  m210 419: F#5   <== the moment
+  m210 419.5: G5
+  m211 420: F4 G5 Ab5
+  m211 420.5: G4 [G5 Ab5]
+  m211 421: Ab4 F5 [Ab5]
+  m211 421.5: Bb4 [F5 Ab5]
+  m212 422: B4 G5 [F5]
+  m212 422.5: C5 [F5 G5]
+  m212 423: B4 Eb5 [G5]
+  m212 423.5: C5 [Eb5 G5]
+  m213 424: G3 G4 F5 [Eb5]
+  m213 424.5: A3 [G4 Eb5 F5]
+  m213 425: B3 D5 [G4 F5]
+  m213 425.5: G3 [G4 D5 F5]
+  m214 426: C4 Eb5 [G4 D5]
+  m214 426.5: G3 [G4 D5 Eb5]
+  m214 427: Ab3 C5 [Eb5]   (last onset heard by the judging point)

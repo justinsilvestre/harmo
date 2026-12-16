@@ -74,6 +74,9 @@ pub enum Alternative {
     KeyJudgedAtOpening = 1048576,
     /// A key in play names chords in either mode, whichever mode's third was heard last.
     ModeByTonic = 2097152,
+    /// Decision 10: where the notes state no chord, a note outside the chord that enters from a rest of every
+    /// voice, or stops at one, is a line that starts or stops, as one is while other voices sound on.
+    LineRests = 4194304,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

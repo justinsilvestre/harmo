@@ -138,3 +138,33 @@ fn an_escape_tone_that_leaps_to_a_member_leaves_the_chord_going_on() {
 fn a_neighbor_group_leaves_the_chord_going_on() {
     assert!(heard_over_line(&[("A", 69), ("F", 65), ("G", 67)]).is_ok());
 }
+
+#[test]
+fn a_note_outside_the_chord_entering_a_bare_line_from_a_rest_of_every_voice_rules_it_out() {
+    let slices = slices(&[
+        (0.0, &[("C", 60, 1, true)]),
+        (1.0, &[("E", 64, 1, true)]),
+        (2.0, &[]),
+        (3.0, &[("F", 65, 1, true)]),
+        (4.0, &[("E", 64, 1, true)]),
+    ]);
+    assert_eq!(hear_through(&slices, chord("C", Quality::Major), 0, 3), Err(Ruled::NoKind));
+}
+
+#[test]
+fn a_note_outside_the_chord_entering_a_line_while_another_voice_sounds_on_is_an_appoggiatura() {
+    let slices = slices(&[
+        (0.0, &[("C", 48, 2, true), ("C", 60, 1, true)]),
+        (1.0, &[("C", 48, 2, false), ("E", 64, 1, true)]),
+        (2.0, &[("C", 48, 2, false)]),
+        (3.0, &[("C", 48, 2, false), ("F", 65, 1, true)]),
+        (4.0, &[("C", 48, 2, false), ("E", 64, 1, true)]),
+    ]);
+    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 4).is_ok());
+}
+
+#[test]
+fn a_note_outside_the_chord_stopping_a_bare_line_at_a_rest_of_every_voice_rules_it_out() {
+    let slices = slices(&[(0.0, &[("C", 60, 1, true)]), (1.0, &[("D", 62, 1, true)]), (2.0, &[])]);
+    assert_eq!(hear_through(&slices, chord("C", Quality::Major), 0, 1), Err(Ruled::NoKind));
+}
