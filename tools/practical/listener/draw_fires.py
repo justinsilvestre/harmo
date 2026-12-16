@@ -5,8 +5,9 @@ The places come from a run with `HARMO_LISTENER_FIRES` set (crates/harmo/src/eng
 piece at a time, each line prefixed with the piece: `PIECE FIRE KIND START AT KEY`. A reading is drawn from a place
 where it is offered at the moment the condition fired, AT (for a chord named anew, any moment from where the chord
 began, START, to AT), and is about the key the condition acted on: named in that key, or applied to it, as "C: V/V"
-is about G. The readings offered elsewhere, or about other keys, are knock-on effects of the states held earlier, and
-are left out.
+is about G. A condition on the chord in whatever key it is named, such as "line_rest", prints no key (`-`), and every
+reading added or dropped at the moment it fired is drawn. The readings offered elsewhere, or about other keys, are
+knock-on effects of the states held earlier, and are left out.
 
 As tools/practical/listener/draw.py otherwise: the compare file is `harmo compare-runs ALTERNATIVE.json CHANGE.json
 --json`; "added" are the readings offered with the change and not with its alternative, "dropped" the other way
@@ -33,6 +34,8 @@ SCALES = {"major": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10]}
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7}
 TARGET = re.compile(r"^([b#]*)([IViv]+)")
 SIX_FOUR_SPAN = 12.0
+# The kinds that act on the chord in whatever key it is named: every reading added or dropped where they fire is drawn.
+KEYLESS = {"line_rest"}
 
 
 def key_of(name):
@@ -77,9 +80,9 @@ def places_of(path, kinds):
     for piece, _, kind, start, at, key in lines:
         if kind == "lapse" and any(0 < float(at) - t <= SIX_FOUR_SPAN for t in signs[(piece, key)]):
             kind = "six_four_lapse"
-        if kind in kinds and key != "-":
+        if kind in kinds and (key != "-" or kind in KEYLESS):
             first = float(start) if kind == "named_anew" else float(at)
-            places[piece].add((first, float(at), key_of(key), kind))
+            places[piece].add((first, float(at), key_of(key) if key != "-" else None, kind))
     return places
 
 
@@ -99,7 +102,7 @@ def rows_of(compare, places):
                 if label in others:
                     continue
                 about = keys_named(label)
-                hits = [p for p in places.get(row["piece"], ()) if p[0] < end and start <= p[1] and p[2] in about]
+                hits = [p for p in places.get(row["piece"], ()) if p[0] < end and start <= p[1] and p[2] in about + [None]]
                 if not hits:
                     continue
                 for place in hits:

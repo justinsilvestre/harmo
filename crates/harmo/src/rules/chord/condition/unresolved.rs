@@ -8,8 +8,12 @@
 //! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering
 //! after silence and left by step is taken as an appoggiatura. Nor do they name one for a line that stops on a
 //! note, as an inner voice of a keyboard texture does: such a note is not left at all, so its line shows no
-//! leaving that fits no kind, and it rules no chord out. A note approached and left by leap is a free
-//! anticipation only where it belongs to the next chord (Kostka, Payne and Almén 2023, pp. 186, 209): it is
+//! leaving that fits no kind, and it rules no chord out. That holds while other voices sound on. Where the notes
+//! state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a note outside it that
+//! enters from that rest, or stops at it, has no chord tone beside it in its line to pass, neighbour or
+//! resolve to (Burstein and Straus 2016, pp. 125, 129), so it fits no kind and rules the chord out.
+//!
+//! A note approached and left by leap is a free anticipation only where it belongs to the next chord (Kostka, Payne and Almén 2023, pp. 186, 209): it is
 //! held until the chord changes, and rules the chord out if its line moves on first.
 //!
 //! A nonchord tone's resolution is judged too: while the chord goes on, the note a nonchord tone moves to must be
@@ -22,6 +26,8 @@ use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
+use crate::engine::search::listener::fires;
+use crate::rules::chord::contradiction::states_no_chord;
 use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine, motion, pedal_onset};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
@@ -71,6 +77,13 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     let judged = notes.filter(|(_, note)| context.is_opening || note.attacked);
     let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
     for (index, note) in outside {
+        if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
+            if no_kind_rules_nothing() {
+                continue;
+            }
+            fired_at_rest(context);
+            return Err(Ruled::NoKind);
+        }
         let line = NoteLine::of(context.slices, context.index, note);
         let held_into_chord = context.is_opening && line.held;
         let unresolved =
@@ -117,6 +130,10 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
     match (line.approach(), line.departure()) {
         (Motion::Leap(_), Motion::Leap(_)) => Verdict::AwaitsNextChord,
         (Motion::Silence, Motion::Step(_)) => resolution(context, line, NonchordKind::Appoggiatura),
+        (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
+            fired_at_rest(context);
+            Verdict::NoKind
+        }
         (_, Motion::Silence) => Verdict::Explained,
         (_, Motion::Beyond) => Verdict::NotYetShown,
         _ => Verdict::NoKind,
@@ -190,4 +207,31 @@ fn is_triad_member(slice: &Slice, pitch_class: i32) -> bool {
             && triad.iter().any(|&interval| (root + interval).rem_euclid(12) == pitch_class)
     };
     (0..12).any(|root| [[0, 4, 7], [0, 3, 7]].iter().any(|triad| holds(root, triad)))
+}
+
+/// Prints where a rest of every voice in a bare line rules the chord out, with `HARMO_LISTENER_FIRES` set.
+fn fired_at_rest(context: &ChordSliceContext) {
+    if fires::is_on() {
+        fires::print("line_rest", context.slice.start, context.slice.start, None);
+    }
+}
+
+/// Reports whether the notes struck at slice `index` follow a rest of every voice, in notes that state no chord.
+fn enters_from_general_rest(slices: &[Slice], index: usize) -> bool {
+    let after_rest = index.checked_sub(1).is_some_and(|before| slices[before].notes.is_empty());
+    after_rest && in_line(slices, index)
+}
+
+/// Reports whether the note struck at slice `onset` stops where every voice rests, in notes that state no chord.
+fn stops_at_general_rest(slices: &[Slice], onset: usize, note: &SliceNote) -> bool {
+    let same = |n: &SliceNote| crate::score::lines::is_same_line(n, note) && n.midi == note.midi;
+    let goes_on = |slice: &Slice| slice.notes.iter().any(|n| same(n) && !n.attacked);
+    let release = (onset + 1..slices.len()).find(|&i| !goes_on(&slices[i]));
+    release.is_some_and(|i| slices[i].notes.is_empty()) && in_line(slices, onset)
+}
+
+/// Reports whether the notes about slice `index` state no chord (`states_no_chord`), unless the alternative to
+/// decision 10 that lets a bare line rest is on.
+fn in_line(slices: &[Slice], index: usize) -> bool {
+    !is_on(Alternative::LineRests) && states_no_chord(slices, index)
 }

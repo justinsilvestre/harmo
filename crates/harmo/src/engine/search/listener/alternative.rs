@@ -69,6 +69,9 @@ pub enum Alternative {
     /// Decision 5: a chord is not named anew in a key that comes into play while it sounds; it is named in that key
     /// only where it begins again.
     NoNameAnew = 524288,
+    /// Decision 10: where the notes state no chord, a note outside the chord that enters from a rest of every
+    /// voice, or stops at one, is a line that starts or stops, as one is while other voices sound on.
+    LineRests = 1048576,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
