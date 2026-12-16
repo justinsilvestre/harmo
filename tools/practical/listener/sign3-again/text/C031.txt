@@ -1,0 +1,90 @@
+C031: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 280, time 558 (quarter notes from the start)
+judging point: time 566 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V | C: V
+chord to judge: vi6 in G (G major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 558
+--- expert (main)
+m276      550.00   C: V [GM]
+m277      552.00   C: I64 [CM]
+m278      554.00   C: V7 [GMm7]
+m278      555.00   C: V [GM]
+m279      556.00   C: I [CM]
+m279      556.50   C: viio65/V [F#dd7]
+m280      558.00   C: V [GM]
+--- expert (B)
+m276      550.00   C: V [GM]
+m277      552.00   C: I64 [CM]
+m278      554.00   C: V7 [GMm7]
+m279      556.00   C: I [CM]
+m279      556.50   C: viiø65/V [F#dm7]
+m280      558.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m276 550: G3 C4 E5
+  m276 550.75: F5 [G3 C4]
+  m276 550.875: E5 [G3 C4]
+  m276 551: G3 B3 D5
+  m276 551.25: E5 [G3 B3]
+  m276 551.5: F5
+  m276 551.75: F#5
+  m277 552: G3 G5
+  m277 552.25: E4 G4 [G5]
+  m277 552.5: E4 G4 [G5]
+  m277 552.75: E4 G4 A5
+  m277 552.875: B5 [E4 G4]
+  m277 553: G3 C6
+  m277 553.125: D6 [G3]
+  m277 553.25: E4 G4 E6
+  m277 553.375: D6 [E4 G4]
+  m277 553.5: E4 G4 C6
+  m277 553.625: B5 [E4 G4]
+  m277 553.75: E4 G4 A5
+  m277 553.875: G5 [E4 G4]
+  m278 554: G3 G5
+  m278 554.125: F5 [G3]
+  m278 554.25: D4 F4 F6
+  m278 554.375: E6 [D4 F4]
+  m278 554.5: D4 F4 E6
+  m278 554.625: D6 [D4 F4]
+  m278 554.75: D4 F4 D6
+  m278 554.875: C6 [D4 F4]
+  m278 555: G3 C6
+  m278 555.125: B5 [G3]
+  m278 555.25: B3 D4 B5
+  m278 555.375: A5 [B3 D4]
+  m278 555.5: B3 D4 A5
+  m278 555.625: G5 [B3 D4]
+  m278 555.75: B3 D4 G5
+  m278 555.875: F5 [B3 D4]
+  m279 556: C4 E4 E5
+  m279 556.375: C6 [C4 E4]
+  m279 556.5: A3 C4 F#4 C6
+  m279 557.125: D6 [A3 C4 F#4]
+  m279 557.25: E6 [A3 C4 F#4]
+  m279 557.375: D6 [A3 C4 F#4]
+  m279 557.5: C6
+  m279 557.875: F#5
+  m280 558: G3 C4 A5   <== the moment
+  m280 559: G3 B3 G5
+  m280 559.583: A5
+  m280 559.667: G5 [A5]
+  m280 559.75: F5
+  m280 559.833: E5
+  m280 559.917: D5 [E5]
+  m281 560: C5
+  m281 560.75: G4
+  m281 561: E5
+  m281 561.75: C5
+  m282 562: C4 G5
+  m282 562.5: G5 [C4]
+  m282 562.75: G3 [G5]
+  m282 563: E4 [G5]
+  m282 563.5: G5 [E4]
+  m282 563.75: C4 [G5]
+  m283 564: F3 C5 G5 A5
+  m283 564.5: C5 F5 A5 [F3]
+  m283 564.75: C3 [C5 F5 A5]
+  m283 565: A3 [C5 F5 A5]
+  m283 565.5: C5 F5 A5 [A3]
+  m283 565.75: F3 [C5 F5 A5]
+  m284 566: C3 C5 F5 G5   (last onset heard by the judging point)

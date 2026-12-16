@@ -57,10 +57,10 @@ pub enum Alternative {
     /// Decision 18: the local tonic a tonic six-four brings in stays in play until the music goes on in the key held,
     /// a cadence in it, or a sign of a third key, as before decision 18.
     SixFourLasts = 65536,
-    /// Decision 17, proposed revision ("The dominant key over the home key"): the dominant's key, brought in by an
-    /// applied chord, stays in play while the last form of the key held's fourth degree heard is the raised one,
-    /// and an applied chord to its own dominant keeps it in play.
-    DominantKeyStays = 131072,
+    /// Decision 17: the dominant's key, brought in by an applied chord, lapses as any local tonic does, in place of
+    /// staying in play while the last form of the key held's fourth degree heard is the raised one; and an applied
+    /// chord to its own dominant brings that dominant's key in, not the dominant's key again.
+    DominantKeyLapses = 131072,
     /// Decision 4, proposed revision ("The key of the first chord"): where the first chord is the tonic triad of the
     /// opening reading's key, that reading is held beside the other opening readings as a key held: no note outside
     /// its scale rules it out, and a sign that settles another opening reading leaves it held, the other key coming

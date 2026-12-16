@@ -1,0 +1,33 @@
+C006: quartets-beethoven-ludwig-van-op059-no2-4, measure 124, time 495.5 (quarter notes from the start)
+judging point: time 503.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: viio6 in d (D minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 495.5
+--- expert (main)
+m123      488.00   e: V7 [BMm7]
+m124      492.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m122 487.5: B3 E4 G4 [B4]
+  m123 488: B3 F#4 A4 [B4]
+  m123 489: C#5
+  m123 489.5: B3 F#4 A4 D#5
+  m123 490: B3 F#4 A4 E5
+  m123 491: F#5
+  m123 491.5: B3 F#4 A4 D#5
+  m124 492: B3 E4 G4 E5
+  m124 493.5: E3 B3 E4 [E5]
+  m124 494: E3 B3 E4 G5
+  m124 495.5: E3 B3 E4 [G5]   <== the moment
+  m125 496: F#3 A#3 C#4 F#5
+  m125 497.5: F#3 A#3 C#4 [F#5]
+  m125 498: F#3 A#3 C#4 [F#5]
+  m125 499: C#6
+  m125 499.5: F#3 A#3 C#4 [C#6]
+  m126 500: F#3 A#3 C#4 C#6
+  m126 500.5: A#5 [F#3 A#3 C#4]
+  m126 501: F#5
+  m126 501.5: F#3 A#3 C#4 [F#5]
+  m126 502: F#3 A#3 C#4 F#5
+  m126 503: F#5
+  m126 503.5: F#3 A#3 C#4 [F#5]   (last onset heard by the judging point)
