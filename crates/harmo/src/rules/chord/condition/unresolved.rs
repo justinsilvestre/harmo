@@ -207,7 +207,7 @@ fn moved_to(
     is_ninth: bool,
 ) -> Verdict {
     let is_member = is_ninth || context.chord.member_index_enharmonic(next.tpc).is_some();
-    if !matches!(motion(&line.note(), &next), Motion::Leap(_)) {
+    if !matches!(motion(&line.note(), next), Motion::Leap(_)) {
         return match is_member || is_embellishing(context.slices, slice, next) {
             true => Verdict::Explained,
             false => Verdict::NoKind,
