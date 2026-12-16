@@ -1,0 +1,24 @@
+C009: early-choral-monteverdi-claudio-madrigals-book-4-04, measure 58, time 229 (quarter notes from the start)
+judging point: time 237 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: vi6
+chord to judge: V/iv in c (C minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-04 around 229
+--- expert (main)
+m56       222.00   F: I6 [FM]
+m57       224.00   F: V [CM]
+m58       228.00   F: vi6 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m56 222: A2 C4 F4
+  m57 224: C3 C4 E4 G4
+  m57 225: G4 [C3 E4 G4]
+  m57 226: C4
+  m57 227: C4 G4 C5 [C4]
+  m58 228: F3 C4 G4 D5
+  m58 229: E5 [F3 C4 G4]   <== the moment
+  m58 230: E3 C4 F5
+  m58 231: G5 [E3 C4]
+  m59 232: G3 B3 D4 D5
+  m59 235: G3 D4 G4 [D5]
+  m60 236: C3 E4 A4 C5
+  m60 237: F4 B4 [C3 C5]   (last onset heard by the judging point)

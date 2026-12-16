@@ -1,0 +1,45 @@
+C030: quartets-beethoven-ludwig-van-op018-no4-1, measure 87, time 351.5 (quarter notes from the start)
+judging point: time 359.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: viio6
+chord to judge: V43/vi in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-1 around 351.5
+--- expert (main)
+m86       345.00   g: V7 [DMm7]
+m86       345.50   g: viio43 [F#dd7]
+m86       348.00   g: i6 [Gm]
+m87       349.00   g: viio6 [F#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m85 343.5: D4 D5 [Bb5]
+  m85 344: Bb3 Bb4
+  m85 344.5: G3 G4 G5
+  m86 345: D3 D4 F#5
+  m86 345.5: C4 F#4 A4 Eb6
+  m86 346: C4 F#4 A4 Eb6
+  m86 346.5: C4 F#4 A4 [Eb6]
+  m86 347: C4 F#4 A4 [Eb6]
+  m86 347.5: C4 F#4 A4 [Eb6]
+  m86 348: Bb3 G4 Bb4 D6
+  m86 348.5: Bb3 G4 Bb4 [D6]
+  m87 349: C6
+  m87 349.5: A3 D4 C5 [C6]
+  m87 350: A3 D4 C5 F#6
+  m87 350.5: A3 D4 C5 [F#6]
+  m87 351: A3 D4 C5 [F#6]
+  m87 351.5: A3 D4 C5 [F#6]   <== the moment
+  m87 352: G3 D4 Bb4 G6
+  m87 352.5: G3 D4 Bb4 [G6]
+  m88 353: A3
+  m88 353.5: C3 G3 Eb5 [A3]
+  m88 354: C3 G3 Eb5 [A3]
+  m88 354.5: C3 G3 Eb5 [A3]
+  m88 355: Eb3 G3 C5 [A3]
+  m88 355.5: Eb3 G3 C5 [A3]
+  m88 356: C3 G3 A4 Eb5
+  m88 356.5: C3 G3 A4 [Eb5]
+  m89 357: D2 G3 Bb4 Eb5
+  m89 357.5: D3 G3 Bb3 [Eb5]
+  m89 358: D3 G3 Bb3 D5
+  m89 358.5: D3 G3 Bb3 [D5]
+  m89 359: D2 A3 C4 [D5]
+  m89 359.5: D3 A3 C4 [D5]   (last onset heard by the judging point)

@@ -85,15 +85,27 @@ fn a_note_struck_again_above_the_bass_from_a_triad_it_began_in_is_a_pedal_point(
     assert!(hear_through(&slices, chord("A#", Quality::Diminished), 1, 2).is_ok());
 }
 
-#[test]
-fn a_note_struck_again_that_began_outside_any_triad_rules_the_chord_out() {
-    let slices = slices(&[
+/// The slices of a B struck again above the bass, outside any triad where it began, under a chord that lacks it,
+/// its line then moving to `last`.
+fn struck_again_outside_a_triad(last: (&'static str, i32)) -> Vec<harmo::score::slicing::Slice> {
+    slices(&[
         (0.0, &[("E", 40, 1, true), ("B", 59, 3, true)]),
         (1.0, &[("E", 40, 1, true), ("C#", 61, 2, true), ("A#", 70, 4, true), ("B", 59, 3, true)]),
         (1.5, &[("E", 40, 1, false), ("C#", 61, 2, false), ("A#", 70, 4, false), ("B", 59, 3, true)]),
-        (2.0, &[("E", 40, 1, true), ("G#", 56, 2, true), ("B", 59, 3, true)]),
-    ]);
+        (2.0, &[("E", 40, 1, false), ("C#", 61, 2, false), ("A#", 70, 4, false), (last.0, last.1, 3, true)]),
+    ])
+}
+
+#[test]
+fn a_note_struck_again_that_began_outside_any_triad_and_leaps_off_rules_the_chord_out() {
+    let slices = struck_again_outside_a_triad(("F#", 54));
     assert_eq!(hear_through(&slices, chord("A#", Quality::Diminished), 1, 2), Err(Ruled::NoKind));
+}
+
+#[test]
+fn a_note_struck_again_is_left_where_its_line_moves_to_another_pitch() {
+    let slices = struck_again_outside_a_triad(("C#", 61));
+    assert!(hear_through(&slices, chord("A#", Quality::Diminished), 1, 2).is_ok());
 }
 
 /// Hears C major over a line that moves from G by step to each of `line` in turn, a beat apart.

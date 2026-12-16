@@ -1,0 +1,35 @@
+C016: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 154, time 460 (quarter notes from the start)
+judging point: time 468 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: iv64 | c: iv64
+chord to judge: I6 in Ab (A-flat major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 460
+--- expert (main)
+m151      452.00   c: iio6 [Dd]
+m151      453.00   c: viio7/V [F#dd7]
+m152      454.00   c: V [GM]
+m152      456.00   c: i [Cm]
+m154      460.00   c: iv64 [Fm]
+--- expert (B)
+m151      452.00   c: iio6 [Dd]
+m151      453.00   c: viio7/V [F#dd7]
+m152      454.00   c: V [GM]
+m152      456.00   c: i [Cm]
+m154      460.00   c: iv64 [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m151 452: F2 F4 Ab4 D5
+  m151 453: F#2 Eb4 A4 C5
+  m152 454: G2 D4 G4 B4
+  m152 456: G4
+  m153 457: C4 Eb4 G4
+  m153 458: Eb5 [C4 Eb4]
+  m153 459: C5 [C4 Eb4]
+  m154 460: C4 F4 Ab4 C5   <== the moment
+  m154 461: F5 [C4 F4 Ab4]
+  m154 462: Eb5 [C4 F4 Ab4]
+  m155 463: C4 D4 F4 Ab4 D5
+  m155 464: C5 [C4 D4 F4 Ab4]
+  m155 465: B4 [C4 D4 F4 Ab4]
+  m156 466: C4 Eb4 G4 D5
+  m156 467: C5 [C4 Eb4 G4]
+  m156 468: Eb4 G4 C5   (last onset heard by the judging point)

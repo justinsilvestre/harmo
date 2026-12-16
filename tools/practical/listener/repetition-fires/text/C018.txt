@@ -1,0 +1,55 @@
+C018: piano-sonatas-beethoven-ludwig-van-op111-1, measure 150, time 598.375 (quarter notes from the start)
+judging point: time 606.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: iv
+chord to judge: v in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 598.375
+--- expert (main)
+m148      591.12   c: viio7/iv [Edd7]
+m149      593.12   c: IV64 [FM]
+m150      596.12   c: i [Cm]
+m150      598.12   c: iv [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m148 591.119: C2 C3 E4 G4 Bb4 Db5
+  m149 593.119: C2 C3 C4 F4 A4
+  m149 595.119: C2 C3 F4 A4 C5
+  m150 596.619: C3
+  m150 596.869: Db3
+  m150 597.119: C3
+  m150 597.369: Bb2
+  m150 597.619: Ab2
+  m150 597.869: G2
+  m150 598.119: F2 F4 Ab4 C5
+  m150 598.369: C3 [F4 Ab4 C5]
+  m150 598.619: Db3 [F4 Ab4 C5]   <== the moment
+  m150 598.869: C3 [F4 Ab4 C5]
+  m150 599.119: Bb2 [F4 Ab4 C5]
+  m150 599.369: Ab2 [F4 Ab4 C5]
+  m150 599.619: G2 [F4 Ab4 C5]
+  m150 599.869: F2 [F4 Ab4 C5]
+  m151 600.119: E2 C5
+  m151 600.369: C3 [C5]
+  m151 600.619: Db3 [C5]
+  m151 600.869: C3 [C5]
+  m151 601.119: Bb2 [C5]
+  m151 601.369: G2 [C5]
+  m151 601.619: E2 [C5]
+  m151 601.869: C3 [C5]
+  m151 602.119: F2 F4 Ab4 C5
+  m151 602.369: C3 [F4 Ab4 C5]
+  m151 602.619: Db3 [F4 Ab4 C5]
+  m151 602.869: C3 [F4 Ab4 C5]
+  m151 603.119: Bb2 [F4 Ab4 C5]
+  m151 603.369: Ab2 [F4 Ab4 C5]
+  m151 603.619: G2 B4 D5 [F4 Ab4]
+  m151 603.869: F2 [F4 Ab4 B4 D5]
+  m152 604.119: C2 E5
+  m152 604.369: D2 [E5]
+  m152 604.619: E2 [E5]
+  m152 604.869: F2 [E5]
+  m152 605.119: G2 E4 C5
+  m152 605.369: C2 [E4 C5]
+  m152 605.619: D2 F4 [C5]
+  m152 605.869: E2 G4 [C5]
+  m152 606.119: F2 F4 Ab4 C5
+  m152 606.369: C3 [F4 Ab4 C5]   (last onset heard by the judging point)

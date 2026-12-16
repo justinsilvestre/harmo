@@ -16,6 +16,12 @@
 //! A note approached and left by leap is a free anticipation only where it belongs to the next chord (Kostka, Payne and Almén 2023, pp. 186, 209): it is
 //! held until the chord changes, and rules the chord out if its line moves on first.
 //!
+//! A note struck again at its own pitch is the same tone, as a suspension "may or may not be tied to its preparation"
+//! (Kostka, Payne and Almén 2023, p. 196), a pedal point may be "rearticulated" (p. 211), and a repeated seventh's
+//! "resolution is momentarily delayed until a new harmony enters" (Burstein and Straus 2016, p. 105). Where no kind
+//! fits a note left by the same pitch, its line leaves it where it moves to another pitch, and the note is judged by
+//! that leaving.
+//!
 //! A nonchord tone's resolution is judged too: while the chord goes on, the note a nonchord tone moves to must be
 //! a member of it, or a nonchord tone itself of a kind its own line shows, judged in its turn (`resolution`).
 //! Whether the tone before a nonchord tone may be outside the chord is left open (Kostka, Payne and Almén 2023,
@@ -126,6 +132,13 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
         return Verdict::NotYetShown;
+    }
+    if let Some(past) = line.past_repetitions().filter(|_| !is_on(Alternative::RepetitionLeaves)) {
+        let verdict = verdict(context, (onset, &past), held_into_chord);
+        if fires::is_on() && !matches!(verdict, Verdict::NoKind) {
+            fires::print("repetition", context.slices[onset].start, context.slice.start, None);
+        }
+        return verdict;
     }
     match (line.approach(), line.departure()) {
         (Motion::Leap(_), Motion::Leap(_)) => Verdict::AwaitsNextChord,

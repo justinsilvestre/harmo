@@ -1,0 +1,31 @@
+C013: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 235, time 936 (quarter notes from the start)
+judging point: time 944 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7
+chord to judge: V43/vi in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 936
+--- expert (main)
+m233      928.00   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m233 928.998: G2 D4 F4 [G3]
+  m233 929.998: D3 D4 F4 [G3]
+  m233 930.998: Eb3 D4 F4 [G3]
+  m234 931.998: F3 G3
+  m234 932.998: D4 F4 G4 [G3]
+  m234 933.998: D4 F4 F5 [G3]
+  m234 934.998: D4 F4 Eb5 [G3]
+  m235 935.998: G3 Eb5
+  m235 936.248: F5 [G3 Eb5]   <== the moment
+  m235 936.498: Eb5 [G3 Eb5]
+  m235 936.998: D4 F4 D5 [G3]
+  m235 937.998: D4 F4 D5 [G3]
+  m235 938.248: Eb5 [G3 D4 F4 D5]
+  m235 938.498: D5 [G3 D4 F4 D5]
+  m235 938.998: D4 F4 C5 [G3]
+  m236 939.998: G3 C5
+  m236 940.248: D5 [G3 C5]
+  m236 940.498: C5 [G3 C5]
+  m236 940.998: D4 F4 B4 [G3]
+  m236 941.998: D4 F4 A4 [G3]
+  m236 942.998: D4 F4 B4 [G3]
+  m237 943.998: G3 C5   (last onset heard by the judging point)

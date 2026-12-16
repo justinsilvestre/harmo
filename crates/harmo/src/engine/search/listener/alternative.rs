@@ -84,6 +84,9 @@ pub enum Alternative {
     /// The major tonic triad of a minor key in play settles that key's mode as major, and its third, heard there,
     /// lets the major mode take over, rather than being the Picardy third, mixture in the minor key.
     PicardyMajor = 16777216,
+    /// Decision 10: a note struck again at its own pitch is left there, so that a nonchord tone repeated fits no
+    /// kind unless it is an anticipation, rather than being left only where its line moves to another pitch.
+    RepetitionLeaves = 33554432,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

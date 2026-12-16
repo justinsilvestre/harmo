@@ -1,0 +1,42 @@
+C019: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 460, time 1299 (quarter notes from the start)
+judging point: time 1307 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V43/ii | F: V43/ii
+chord to judge: V2/V in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 1299
+--- expert (main)
+m459     1293.50   F: ii6 [Gm]
+m460     1296.50   F: V43/ii [DMm7]
+--- expert (B)
+m459     1293.50   F: ii6 [Gm]
+m460     1296.50   F: V43/ii [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m458 1291.5: G5 [Bb4 D5]
+  m458 1292.5: D4
+  m459 1293.5: C#4
+  m459 1294: D4
+  m459 1294.5: Eb4
+  m459 1295: D4
+  m459 1295.5: C4
+  m459 1296: Bb3
+  m460 1296.5: A3
+  m460 1297: G3
+  m460 1297.5: F#3
+  m460 1298: Eb3
+  m460 1298.5: D3 D5
+  m460 1299: C3 F#5 [D5]   <== the moment
+  m461 1299.5: Bb2 D5 G5
+  m461 1300.5: Bb4 D5 G5
+  m461 1301: F#5 [Bb4 D5]
+  m461 1301.5: G4 Bb4 G5
+  m461 1302: Bb5 [G4 Bb4]
+  m462 1302.5: E4 G4 D6
+  m462 1303.5: C6 [E4 G4]
+  m462 1304.5: F4 C5 Bb5
+  m462 1305: A5 [F4 C5]
+  m463 1305.5: Bb3 D4 G5
+  m463 1306: A5 [Bb3 D4]
+  m463 1306.12: G5 [Bb3 D4]
+  m463 1306.25: F#5 [Bb3 D4]
+  m463 1306.38: G5 [Bb3 D4]
+  m463 1306.5: Bb5   (last onset heard by the judging point)

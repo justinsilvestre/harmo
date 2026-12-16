@@ -104,6 +104,8 @@ pub struct NoteLine {
     before_previous: Option<SliceNote>,
     /// The notes of the line after this one, in order, as far as the look-ahead reaches.
     following: Vec<SliceNote>,
+    /// Where each of `following` is struck: its slice and its place among the slice's notes.
+    positions: Vec<(usize, usize)>,
     /// Where the first of `following` is struck: its slice and its place among the slice's notes.
     pub next_at: Option<(usize, usize)>,
     /// Where the second of `following` is struck.
@@ -135,8 +137,25 @@ impl NoteLine {
             following,
             next_at: positions.first().copied(),
             after_next_at: positions.get(1).copied(),
+            positions,
             end,
         }
+    }
+
+    /// Returns the line as left past the notes that strike the note's pitch again right after it, where any do:
+    /// a tone struck again is the same tone, as a suspension "may or may not be tied to its preparation" (Kostka,
+    /// Payne and Almén 2023, p. 196), so its line leaves it only where it moves to another pitch.
+    pub fn past_repetitions(&self) -> Option<NoteLine> {
+        let repeated = self.following.iter().take_while(|next| next.midi == self.note.midi).count();
+        if repeated == 0 {
+            return None;
+        }
+        let mut line = self.clone();
+        line.following.drain(..repeated);
+        line.positions.drain(..repeated);
+        line.next_at = line.positions.first().copied();
+        line.after_next_at = line.positions.get(1).copied();
+        Some(line)
     }
 
     /// Returns the note.
