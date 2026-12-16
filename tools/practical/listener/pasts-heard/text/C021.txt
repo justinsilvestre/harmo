@@ -1,0 +1,74 @@
+C021: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 50, time 98.75 (quarter notes from the start)
+judging point: time 106.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I6 | C: I6
+chord to judge: IV in G (G major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 98.75
+--- expert (main)
+m46        91.00   C: vi [Am]
+m47        92.00   C: ii6 [Dm]
+m47        93.00   C: V [GM]
+m48        94.00   C: I [CM]
+m50        98.00   C: I6 [CM]
+--- expert (B)
+m46        91.50   C: vi [Am]
+m47        92.00   C: ii6 [Dm]
+m47        93.00   C: V [GM]
+m48        94.00   C: I [CM]
+m50        98.00   C: I6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m46 90.75: B5 [C4]
+  m46 91: A5
+  m46 91.25: G5
+  m46 91.5: F5
+  m46 91.75: A3 E5
+  m47 92: F3 D5
+  m47 92.5: A5 [F3]
+  m47 93: G3 G5
+  m47 93.5: B4 [G3]
+  m48 94: C4 C5
+  m48 95: C3
+  m49 96: C3 C5
+  m49 96.25: C4 [C5]
+  m49 96.5: B3 [C5]
+  m49 96.75: C4 [C5]
+  m49 97: D4 C5
+  m49 97.25: C4 [C5]
+  m49 97.5: B3 [C5]
+  m49 97.75: C4 [C5]
+  m50 98: E3 C5 G5
+  m50 98.25: C4 [C5 G5]
+  m50 98.5: B3 [C5 G5]
+  m50 98.75: C4 [C5 G5]   <== the moment
+  m50 99: D4 C5 G5
+  m50 99.25: C4 [C5 G5]
+  m50 99.5: B3 [C5 G5]
+  m50 99.75: C4 [C5 G5]
+  m51 100: F3 A5 [C5 G5]
+  m51 100.25: C4 [C5 G5 A5]
+  m51 100.5: B3 [C5 G5 A5]
+  m51 100.75: C4 [C5 G5 A5]
+  m51 101: D4 F5 [C5 A5]
+  m51 101.25: C4 [C5 F5 A5]
+  m51 101.5: B3 [C5 F5 A5]
+  m51 101.75: C4 [C5 F5 A5]
+  m52 102: C3 G5 [C5 F5]
+  m52 102.25: C4 [C5 F5 G5]
+  m52 102.5: B3 [C5 F5 G5]
+  m52 102.75: C4 [C5 F5 G5]
+  m52 103: D4 E5 [C5 G5]
+  m52 103.25: C4 [C5 E5 G5]
+  m52 103.5: B3 [C5 E5 G5]
+  m52 103.75: C4 [C5 E5 G5]
+  m53 104: A2 F5 [C5 E5]
+  m53 104.25: A3 [C5 E5 F5]
+  m53 104.5: G#3 [C5 E5 F5]
+  m53 104.75: A3 [C5 E5 F5]
+  m53 105: B2 G4 D5 F5
+  m53 105.25: B3 [G4 D5 F5]
+  m53 105.5: A#3 [G4 D5 F5]
+  m53 105.75: B3 [G4 D5 F5]
+  m54 106: C3 G4 D5 E5
+  m54 106.25: C4 [G4 D5 E5]
+  m54 106.5: B3 [G4 D5 E5]
+  m54 106.75: C4 [G4 D5 E5]   (last onset heard by the judging point)

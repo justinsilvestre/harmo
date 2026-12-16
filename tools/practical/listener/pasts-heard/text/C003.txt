@@ -1,0 +1,30 @@
+C003: quartets-beethoven-ludwig-van-op130-2, measure 18, time 73 (quarter notes from the start)
+judging point: time 81 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V6
+chord to judge: V/V in eb (E-flat minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-2 around 73
+--- expert (main)
+m17        67.00   Bb: I6 [BbM]
+m17        68.00   Bb: V43 [FMm7]
+m17        69.00   Bb: I [BbM]
+m18        70.00   Bb: V [FM]
+m18        73.00   Bb: V6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m17 65: F4
+  m17 66: Bb4
+  m17 67: D4 F4 Bb4
+  m17 68: C4 Eb4 F4 A4
+  m17 69: Bb3 D4 F4 Bb4
+  m18 70: F4
+  m18 71: A4
+  m18 72: C5
+  m18 73: F3 A3 F4 C5   <== the moment
+  m18 74: F3 G3 F4 B4
+  m18 75: F3 A3 F4 C5
+  m19 76: F4
+  m19 77: Bb4
+  m19 78: D5
+  m19 79: Bb2 F3 D4 D5
+  m19 80: A2 F3 C4 C5
+  m19 81: G2 F3 Bb3 D5   (last onset heard by the judging point)
