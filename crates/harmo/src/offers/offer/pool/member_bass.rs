@@ -11,13 +11,18 @@ use crate::theory::label::Label;
 /// Returns the member of the chord of a history's reading (`hypothesis`, reading `label`) last heard lowest since
 /// that chord began, where the lowest note at the moment is no member of it; otherwise `None`.
 pub fn of(heard: &Heard, hypothesis: KeyHypothesisId, label: Label) -> Option<Tpc> {
+    let start = heard.segment_at(hypothesis, heard.now())?.heard.start as usize;
+    since(heard, label, start)
+}
+
+/// Returns what `of` returns for a reading whose chord began at slice `start`.
+pub fn since(heard: &Heard, label: Label, start: usize) -> Option<Tpc> {
     let (slices, now) = (heard.slices(), heard.now());
     let chord = label.chord();
     let member_of = |tpc: Tpc| chord.members().find(|&m| pitch_class(m) == pitch_class(tpc));
     if member_of(slices[now].bass()?.tpc).is_some() {
         return None;
     }
-    let start = heard.segment_at(hypothesis, now)?.heard.start as usize;
     let mut basses = (start..=now).rev().filter_map(|i| slices[i].bass());
     basses.find_map(|note| member_of(note.tpc))
 }

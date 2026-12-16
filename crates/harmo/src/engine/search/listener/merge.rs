@@ -5,6 +5,7 @@
 //! set (decision 18).
 
 use super::opening::Stated;
+use super::order::Order;
 use super::state::ListenerState;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::{Merged, merge_key};
@@ -48,7 +49,7 @@ pub struct Held {
 /// Groups the hypotheses by state and returns one for each, in the order the states were first proposed; the first
 /// proposed of each is held. A hypothesis merged away brings its own past and the histories merged into it where
 /// its segment opened.
-pub fn by_state(pending: &Pending, stated: Vec<Stated>) -> Vec<Held> {
+pub fn by_state(pending: &Pending, stated: Vec<Stated>, (order, slice): (Order, usize)) -> Vec<Held> {
     let mut held: Vec<Held> = Vec::new();
     let mut others: Vec<Vec<PendingKeyHypothesis>> = Vec::new();
     let mut index: FastHashMap<ListenerState, usize> = FastHashMap::default();
@@ -65,6 +66,7 @@ pub fn by_state(pending: &Pending, stated: Vec<Stated>) -> Vec<Held> {
     }
     for (h, lost) in held.iter_mut().zip(others) {
         h.pasts = pasts_of(pending, &lost);
+        order.apply(&mut h.pasts, slice);
     }
     held
 }

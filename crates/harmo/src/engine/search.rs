@@ -159,6 +159,9 @@ pub struct Config {
     /// Holds the local tonics possible as one set in a listener state, where histories leave the same state but
     /// for their local tonic (`listener::merge`, docs/design/listener-state.md, decision 18).
     pub listener_key_set: bool,
+    /// The order in which the search that holds a listener state takes the histories proposed at a slice, merges
+    /// them and stores their pasts, for the tests that show it decides nothing (`listener::order`).
+    pub listener_order: listener::order::Order,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -234,6 +237,7 @@ impl Default for Config {
             listener_state: false,
             listener_alternatives: 0,
             listener_key_set: false,
+            listener_order: listener::order::Order::Proposed,
         }
     }
 }
@@ -311,8 +315,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let mut cloud_marks: Vec<u8> = Vec::new();
     let mut cloud_carriers: Vec<usize> = Vec::new();
     let mut passengers: Vec<passengers::Passenger> = Vec::new();
-    let (mut states_held, mut beside, mut carried_answers) =
-        (0, Vec::new(), listener::answers::Carried::default());
+    let mut states_held = 0;
     let pitch_params = rules.memory.of(&PITCH);
     let bass_params = rules.memory.of(&BASS_HELD);
     for index in 0..slices.len() {
@@ -333,7 +336,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         };
         let mut pasts: Vec<Vec<crate::engine::merged::Merged>> = Vec::new();
         let mut keys_now = Vec::new();
-        let mut answers_before = Vec::new();
         let (kept, dropped, kept_detail) = if config.hold_by_evidence {
             let moment = Moment { slices, index, layers: &layers };
             let clouds = config.cloud_keys || config.cloud_chords || config.cloud_changes;
@@ -350,8 +352,13 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             }
             if config.listener_state {
                 let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
-                let holding =
-                    listener::hold(&pending, &moment, (kept, &mut settled_keys, &carried_answers), record);
+                config.listener_order.apply(&mut kept, index);
+                let holding = listener::hold(
+                    &pending,
+                    &moment,
+                    (kept, &mut settled_keys),
+                    (record, config.listener_order),
+                );
                 assert!(
                     config.safety_stop == 0 || holding.states <= config.safety_stop,
                     "the search holding a listener state aborts: {} states held after slice {index}, above the \
@@ -360,8 +367,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
                     config.safety_stop
                 );
                 (kept, pasts, keys_now) = (holding.kept, holding.pasts, holding.keys);
-                answers_before = holding.answers_before;
-                (states_held, beside) = (holding.states, holding.beside);
+                states_held = holding.states;
             }
             let tested = kept.len();
             if clouds {
@@ -409,7 +415,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         if !config.listener_state {
             states_held = beam.len();
         }
-        carried_answers = listener::holding::carried(&beam, states_held, &beside);
         if let Some(&first) = beam.first().filter(|_| !keys_now.is_empty()) {
             layers.key_memory.record_keys_now(first, keys_now);
         }
@@ -450,7 +455,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             carried.extend(joining);
             passengers = carried;
             beam = beam.iter().zip(&dormant).filter(|(_, d)| !**d).map(|(b, _)| *b).chain(released).collect();
-            (states_held, carried_answers) = (beam.len(), Default::default());
+            states_held = beam.len();
             if std::env::var_os("HARMO_CLOUD_COUNT").is_some() {
                 eprintln!("cloudcarry carried {} held {}", passengers.len(), beam.len());
             }
@@ -465,9 +470,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             .and_then(|a| a.listener.as_mut())
         {
             record.stored = beam.clone();
-        }
-        for (pasts, answers) in pasts.iter_mut().zip(answers_before) {
-            pasts.extend(answers);
         }
         layers.merged.record_pasts(&beam, pasts);
         layers.remember(slices);

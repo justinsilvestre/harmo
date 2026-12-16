@@ -10,7 +10,8 @@
 //!    every weight, changes no set of states held and no set of readings offered; doing so with the phrase
 //!    reader's weights as well changes no cadence and no phrase ending that a reading offered hears; and with scores
 //!    forbidden (`harmo::engine::unscored`), any function that computes or compares a score or a fit fails, and what
-//!    is held and offered is as it is otherwise.
+//!    is held and offered is as it is otherwise; reversing or shuffling the order in which the histories at each
+//!    slice are proposed, merged and stored changes no set of states held and no set of readings offered.
 //!
 //! The causality of what is offered under these settings (property 6) is checked by `prefix_invariance` and
 //! `moment_causality`. The same checks on constructed progressions are in the harmo crate's tests.
@@ -28,6 +29,7 @@ use harmo::engine::search::audit::properties::{
     local_tonics_without_event, opening_keys_missing, pasts_not_kept, pasts_shared, readings_without_event,
     scores_computed, states_differ, states_held_twice,
 };
+use harmo::engine::search::listener::order::Order;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
@@ -127,6 +129,32 @@ fn nothing_held_or_offered_needs_a_score() {
         found.extend(differ.map(|d| format!("{id}: {d}")));
     }
     assert!(found.is_empty(), "with scores forbidden:\n{}", found.join("\n"));
+}
+
+#[test]
+fn the_order_of_histories_changes_nothing_held_or_offered() {
+    if !is_evidence_run("the order of histories changes nothing held or offered") {
+        return;
+    }
+    let orders = [("reversed", Order::Reversed), ("shuffled", Order::Shuffled(7919))];
+    let mut found = Vec::new();
+    for id in pieces() {
+        let slices = slices_of(&id);
+        let base = run(&slices, &Weights::new());
+        let offered = offered_sets(&base, &slices);
+        for (name, order) in orders {
+            let changed = run_in_order(&slices, &Weights::new(), order);
+            found
+                .extend(states_differ(&base.holding, &changed.holding).map(|d| format!("{id}, {name}: {d}")));
+            let differ = offers_differ(&offered, &offered_sets(&changed, &slices));
+            found.extend(differ.map(|d| format!("{id}, {name}: {d}")));
+        }
+    }
+    assert!(
+        found.is_empty(),
+        "the order of histories changes what is held or offered:\n{}",
+        found.join("\n")
+    );
 }
 
 #[test]
@@ -293,9 +321,15 @@ fn assert_holds(property: &str, check: impl Fn(&Analysis, &[Slice]) -> Vec<Strin
 }
 
 fn run(slices: &[Slice], weights: &Weights) -> Analysis {
+    run_in_order(slices, weights, Order::Proposed)
+}
+
+/// Runs the search taking the histories at each slice in the order given (`search::listener::order`).
+fn run_in_order(slices: &[Slice], weights: &Weights, order: Order) -> Analysis {
     let (_, config) = listener_setup();
     let rules = RuleSet::new(harmo::rules::default_rules(), weights).expect("the rules build");
-    let config = harmo::engine::search::Config { record_holding: true, ..config.engine };
+    let config =
+        harmo::engine::search::Config { record_holding: true, listener_order: order, ..config.engine };
     analyze(slices, &rules, &config)
 }
 

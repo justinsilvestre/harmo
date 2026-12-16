@@ -9,6 +9,7 @@ use harmo::engine::search::audit::properties::{
     local_tonics_without_event, opening_keys_missing, pasts_not_kept, pasts_shared, readings_without_event,
     scores_computed, states_differ, states_held_twice,
 };
+use harmo::engine::search::listener::order::Order;
 use harmo::engine::search::{Analysis, Config, analyze};
 use harmo::engine::test_layers::{i_v_i, slice_of};
 use harmo::heard::Heard;
@@ -56,7 +57,13 @@ fn progressions() -> Vec<(&'static str, Vec<Slice>)> {
 type Run = (&'static str, Analysis, Vec<Slice>);
 
 fn analyses(weights: &Weights) -> Vec<Run> {
-    let (rules, config) = (rules(weights), config());
+    analyses_in(weights, Order::Proposed)
+}
+
+/// Runs the search on each progression, taking the histories at each slice in the order given
+/// (`search::listener::order`).
+fn analyses_in(weights: &Weights, order: Order) -> Vec<Run> {
+    let (rules, config) = (rules(weights), Config { listener_order: order, ..config() });
     progressions()
         .into_iter()
         .map(|(name, slices)| (name, analyze(&slices, &rules, &config), slices))
@@ -196,6 +203,20 @@ fn rule_weights_change_nothing_held_or_offered() {
         found.extend(differences(&base, &analyses(&weights), change));
     }
     assert!(found.is_empty(), "rule weights change what is held or offered:\n{}", found.join("\n"));
+}
+
+#[test]
+fn the_order_of_histories_changes_nothing_held_or_offered() {
+    let base = analyses(&Weights::new());
+    let mut found = Vec::new();
+    for (change, order) in [("reversed", Order::Reversed), ("shuffled", Order::Shuffled(7919))] {
+        found.extend(differences(&base, &analyses_in(&Weights::new(), order), change));
+    }
+    assert!(
+        found.is_empty(),
+        "the order of histories changes what is held or offered:\n{}",
+        found.join("\n")
+    );
 }
 
 fn differences(base: &[Run], changed: &[Run], change: &str) -> Vec<String> {
