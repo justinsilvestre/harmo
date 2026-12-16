@@ -140,21 +140,23 @@ impl OfferPool {
     /// Leaves out the pasts whose reading of the moment the notes heard do not bear out (`bear_out_past`): in the
     /// search that holds a listener state, a past faces the conditions any reading held there faces, not a margin
     /// of score. A past whose chord, over the same bass, the reading ranked first names is borne out as that
-    /// reading is, and differs from it only in its key. So is a past whose chord the reading ranked first names
-    /// over the bass heard at the moment: the notes bear its chord out as they bear out that reading's, and it
-    /// answers the bass question with the bass the listener hears there, as where a chord goes on over a new bass
-    /// (docs/design/listener-state.md, "The bass, and a pedal point"; decision 20).
+    /// reading is, and differs from it only in its key. So is a past that is the reading ranked first over another
+    /// bass, the bass heard at the moment: an answer of the bass question of the chord that reading holds, as where
+    /// a chord goes on over a new bass, in the key that reading names it in; the notes bear its chord out as they
+    /// bear out that reading's (docs/design/listener-state.md, "Where the chord changes", "The bass, and a pedal
+    /// point"; decision 20).
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
         let first_read = (self.read_hypotheses()).find(|(h, _)| !self.merged.contains_key(h));
-        let first = first_read.and_then(|(_, label)| label).map(|label| (label.chord(), label.bass()));
+        let first = first_read.and_then(|(_, label)| label);
         let member_bass = first_read.and_then(|(h, label)| member_bass::of(heard, h, label?));
         let names_first = |label: &Label| {
-            first.is_some_and(|(chord, bass)| {
-                chord == label.chord()
-                    && (bass == label.bass()
-                        || notes.is_bass_heard(heard, label)
-                        || member_bass::bears_out(heard, member_bass, label))
+            first.is_some_and(|first| {
+                first.chord() == label.chord()
+                    && (first.bass() == label.bass()
+                        || (Label { inversion: first.inversion, ..*label } == first
+                            && (notes.is_bass_heard(heard, label)
+                                || member_bass::bears_out(heard, member_bass, label))))
             })
         };
         let is_borne_out = |label: Label| names_first(&label) || notes.bear_out_past(heard, &label);

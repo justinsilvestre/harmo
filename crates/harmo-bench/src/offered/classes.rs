@@ -202,8 +202,8 @@ fn carried_class(heard: &Heard, segment: &KeySegment) -> String {
 }
 
 /// For a past, which test bears it out: `notes` (its bass heard and its chord identified), `first` (the chord and
-/// bass of the reading ranked first), `bassfix` (the chord of the reading ranked first over the bass heard, decision
-/// 20), each marked where it holds; `-` for a reading held.
+/// bass of the reading ranked first), `bassfix` (the reading ranked first over the bass heard, in
+/// its key, decision 20), each marked where it holds; `-` for a reading held.
 fn past_test(
     heard: &Heard,
     pool: &OfferPool,
@@ -216,10 +216,11 @@ fn past_test(
     let first = (pool.read_hypotheses()).find(|(h, _)| !pool.is_merged(*h)).and_then(|(_, label)| label);
     let same_chord = first.is_some_and(|first| first.chord() == label.chord());
     let same_bass = first.is_some_and(|first| first.bass() == label.bass());
+    let other_bass = first.is_some_and(|first| Label { inversion: first.inversion, ..*label } == first);
     let tests = [
         (notes.bear_out_past(heard, label), "notes"),
         (same_chord && same_bass, "first"),
-        (same_chord && !same_bass && notes.is_bass_heard(heard, label), "bassfix"),
+        (other_bass && !same_bass && notes.is_bass_heard(heard, label), "bassfix"),
     ];
     let held: Vec<&str> = tests.iter().filter(|(holds, _)| *holds).map(|(_, name)| *name).collect();
     if held.is_empty() { "none".to_string() } else { held.join("+") }
