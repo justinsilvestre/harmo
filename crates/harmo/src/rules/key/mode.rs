@@ -8,6 +8,7 @@
 //! "because B♭ is the tonal center throughout, this is not a modulation" (p. 362).
 
 use crate::pitch::Tpc;
+use crate::rules::key::group_boundary::begins_group;
 use crate::score::slicing::Slice;
 use crate::theory::key::{Key, Mode};
 use std::cell::RefCell;
@@ -16,8 +17,12 @@ use std::collections::HashMap;
 /// The mode whose third was heard last, by the tonic and the slice, for the slices of one identity.
 type Memo = ((usize, usize), HashMap<(Tpc, usize), Option<Mode>>);
 
+/// Whether a minor key's major third is pending, by the tonic and the slice, for the slices of one identity.
+type PendingMemo = ((usize, usize), HashMap<(Tpc, usize), bool>);
+
 thread_local! {
     static HEARD: RefCell<Memo> = RefCell::new(((0, 0), HashMap::new()));
+    static PENDING: RefCell<PendingMemo> = RefCell::new(((0, 0), HashMap::new()));
 }
 
 /// Reports whether the notes up to slice `index` hold `key`'s mode in play beside `in_play`, the key in play on the
@@ -61,6 +66,44 @@ pub fn mode_heard_last(tonic: Tpc, slices: &[Slice], index: usize) -> Option<Mod
 fn third_sounding(tonic: Tpc, slice: &Slice) -> Option<Mode> {
     let has = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
     match (has(tonic + 4), has(tonic - 3)) {
+        (true, false) => Some(Mode::Major),
+        (false, true) => Some(Mode::Minor),
+        _ => None,
+    }
+}
+
+/// Reports whether, up to slice `index`, the minor key on `tonic` has heard its major third with nothing since to
+/// show the minor mode going on: neither its own third nor its sixth has sounded after it, and no new group has begun
+/// after it. Its major tonic triad so heard is the Picardy third or V/iv (`rules::key::in_play::picardy_over`) until
+/// a chord off the tonic shows otherwise.
+pub fn major_third_pending(tonic: Tpc, slices: &[Slice], index: usize) -> bool {
+    let identity = (slices.as_ptr() as usize, slices.len());
+    PENDING.with(|pending| {
+        let mut pending = pending.borrow_mut();
+        if pending.0 != identity {
+            *pending = (identity, HashMap::new());
+        }
+        let memo = &mut pending.1;
+        let last = index.min(slices.len().saturating_sub(1));
+        let known = (0..=last).rev().find(|at| memo.contains_key(&(tonic, *at)));
+        let mut now = known.is_some_and(|at| memo[&(tonic, at)]);
+        for at in known.map_or(0, |at| at + 1)..=last {
+            now = match marks(tonic, &slices[at]) {
+                Some(Mode::Major) => true,
+                Some(Mode::Minor) => false,
+                None => now && !begins_group(slices, at),
+            };
+            memo.insert((tonic, at), now);
+        }
+        now
+    })
+}
+
+/// Returns the mode a slice marks for a minor key on `tonic`: major where its major third sounds without its minor
+/// third, minor where its minor third or minor sixth sounds without the major third.
+fn marks(tonic: Tpc, slice: &Slice) -> Option<Mode> {
+    let has = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
+    match (has(tonic + 4), has(tonic - 3) || has(tonic - 4)) {
         (true, false) => Some(Mode::Major),
         (false, true) => Some(Mode::Minor),
         _ => None,
