@@ -159,10 +159,13 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
 /// from above and below: "the chord being approached is the V chord" (Kostka, Payne and Almén 2023, p. 382), as an
 /// applied chord's leading tone leads to its goal (p. 256), and the chord "is frequently used just after a
 /// modulation to make it clear to the listener that a modulation has, in fact, occurred" (p. 383); an apparent
-/// French sixth "seems to suggest the key of A" (p. 451). Its key is taken as minor, where the sixth degree it
-/// holds belongs ("the +6 originated in the minor mode", p. 383), until the key's tonic triad settles its mode
-/// (`settle_mode`).
-fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
+/// French sixth "seems to suggest the key of A" (p. 451). The chord does not tell the key's mode: "the +6
+/// originated in the minor mode, but it was soon found to be equally useful in major keys" (p. 383), its lowered
+/// sixth "chromatically lowered if in a major key" (p. 382). So the key takes the mode of the key held's own triad
+/// on its tonic, as the keys closely related to a key are read from its triads, "in minor ... the natural minor
+/// scale" (p. 300), minor where the key held has no major or minor triad there, until the key's tonic triad
+/// settles its mode (`settle_mode`).
+pub fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
     let chord = heard.chord;
     let (raised_fourth, lowered_sixth) = match chord.quality {
         Quality::ItalianSixth | Quality::GermanSixth => (0, 1),
@@ -174,8 +177,24 @@ fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
     if !interval_heard || !sounds_foreign_members(chord, held, heard.slices, heard.index) {
         return None;
     }
-    let raised_fourth = chord.members().nth(raised_fourth)?;
-    Some(Key::new(raised_fourth - 6, Mode::Minor))
+    let tonic = chord.members().nth(raised_fourth)? - 6;
+    let key = Key::new(tonic, triad_mode_in(held, tonic).unwrap_or(Mode::Minor));
+    if key.mode == Mode::Major && crate::engine::search::listener::fires::is_on() {
+        let at = heard.slices[heard.index].start;
+        crate::engine::search::listener::fires::print("aug_sixth_mode", at, at, Some(key));
+    }
+    Some(key)
+}
+
+/// Returns the mode of the triad that the key's natural scale builds on `tonic`, or `None` where `tonic` lies
+/// outside that scale or the triad is diminished.
+pub fn triad_mode_in(key: Key, tonic: Tpc) -> Option<Mode> {
+    let natural = |tpc: Tpc| key.degree_of(tpc).alteration == 0;
+    match (natural(tonic), natural(tonic + 4), natural(tonic - 3)) {
+        (true, true, _) => Some(Mode::Major),
+        (true, _, true) => Some(Mode::Minor),
+        _ => None,
+    }
 }
 
 /// Returns the key whose tonic triad the chord is, with its fifth in the bass, where the key's dominant follows

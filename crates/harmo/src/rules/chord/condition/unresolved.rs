@@ -6,7 +6,8 @@
 //! music after it is not yet heard.
 //!
 //! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering
-//! after silence and left by step is taken as an appoggiatura. Nor do they name one for a line that stops on a
+//! after silence and left by step is taken as an appoggiatura, and one left by leap to the other neighbour of the
+//! note its line comes to next as the first tone of a neighbor group. Nor do they name one for a line that stops on a
 //! note, as an inner voice of a keyboard texture does: such a note is not left at all, so its line shows no
 //! leaving that fits no kind, and it rules no chord out. That holds while other voices sound on. Where the notes
 //! state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a note outside it that
@@ -156,8 +157,37 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
         }
         (_, Motion::Silence) => Verdict::Explained,
         (_, Motion::Beyond) => Verdict::NotYetShown,
+        (Motion::Silence, Motion::Leap(_)) => left_by_leap_after_silence(context, line),
         _ => Verdict::NoKind,
     }
+}
+
+/// Judges a note outside the chord that enters after silence in its line and is left by leap. Its approach is not
+/// heard, so it is judged by its leaving, as a note entering after silence and left by step is taken as an
+/// appoggiatura. Leaping to the other neighbour of the note its line comes to next, it is the first tone of a
+/// neighbor group, which "embellishes a single pitch by sounding its upper and lower neighbors in succession"
+/// (Kostka, Payne and Almén 2023, pp. 207, 217): the pitch embellished is a member of the chord and the other
+/// neighbour is not, so that a line arpeggiating another chord makes no group. Until the pitch embellished is
+/// heard, or where it lies past the look-ahead, the note's kind is not yet shown.
+fn left_by_leap_after_silence(context: &ChordSliceContext, line: &NoteLine) -> Verdict {
+    let is_member = |(slice, index): (usize, usize)| {
+        context.chord.member_index_enharmonic(context.slices[slice].notes[index].tpc).is_some()
+    };
+    let verdict = match (line.next_at, line.after_next_at) {
+        (Some(other), _) if is_member(other) => Verdict::NoKind,
+        (_, Some((slice, _))) if slice > context.index => Verdict::NotYetShown,
+        (Some(other), Some(pitch))
+            if line.neighbours_next_pitch() && is_member(pitch) && !is_member(other) =>
+        {
+            Verdict::Explained
+        }
+        (_, None) if line.goes_on_beyond() => Verdict::NotYetShown,
+        _ => Verdict::NoKind,
+    };
+    if fires::is_on() && !matches!(verdict, Verdict::NoKind) {
+        fires::print("group_after_rest", context.slice.start, context.slice.start, None);
+    }
+    verdict
 }
 
 /// Judges a note outside the context's chord whose line makes a nonchord tone of `kind` by the note it moves to.

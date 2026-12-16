@@ -206,6 +206,17 @@ impl NoteLine {
         self.following.get(1).is_some_and(|later| matches!(motion(&self.note, later), Motion::Step(_)))
     }
 
+    /// Returns whether the note and the note its line leaps to next are the two neighbours, one above and one
+    /// below, of the note after them: the neighbor group, which "embellishes a single pitch by sounding its upper
+    /// and lower neighbors in succession (in either order)" (Kostka, Payne and Almén 2023, p. 217), whatever comes
+    /// before the note.
+    pub fn neighbours_next_pitch(&self) -> bool {
+        let [leap_to, pitch, ..] = self.following.as_slice() else { return false };
+        let steps = (motion(&self.note, pitch), motion(leap_to, pitch));
+        matches!(motion(&self.note, leap_to), Motion::Leap(_))
+            && matches!(steps, (Motion::Step(from_note), Motion::Step(from_leap)) if from_note != from_leap)
+    }
+
     /// Returns whether the line goes on past the look-ahead after the notes followed.
     pub fn goes_on_beyond(&self) -> bool {
         self.end == Motion::Beyond
