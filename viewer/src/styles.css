@@ -1266,6 +1266,17 @@ body:has(> #harmo-viewer) {
   font-style: normal;
   vertical-align: 0;
 }
+.harmo-viewer .swatch-dashed {
+  width: auto;
+  height: auto;
+  padding: 0 4px;
+  background: var(--box);
+  border: 1px dashed var(--mut);
+  color: var(--ink);
+  font-size: 11px;
+  font-style: normal;
+  vertical-align: 0;
+}
 /* What the legend says of hindsight is shown only while the Whole piece switch is on. */
 .harmo-viewer:not(.final-view) .legend-final {
   display: none;

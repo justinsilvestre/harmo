@@ -1,32 +1,52 @@
-import type { AnalysisDocument, HeldSegment, KeyStatus, Segment } from "../analysisDocument";
+import type {
+  AnalysisDocument,
+  HeldSegment,
+  KeyStatus,
+  Reading,
+  Segment,
+} from "../analysisDocument";
 import { offeredBy } from "../listening/listening";
 import {
   committedKeyHint,
   keyOpenHint,
   leadingKeyHint,
+  otherKeyHint,
+  otherKeyLabel,
   rivalKeyLabel,
 } from "../wording/committedKeyWords";
 import { keyWords } from "../wording/keyWords";
+import { readingInKey } from "../wording/readingWords";
 import type { Heard } from "./heard";
 import { type HeldKeys, type KeyBand, heldKeysAt } from "./heldKeys";
 import { type Lane, type LaneBox, mergeAdjacent, packRows } from "./lane";
 import { type NestedKey, homeKeyOf, nestedKeyBoxes, nestedKeysAt } from "./nestedKeys";
+import { numeralStacks } from "./numeralLane";
 import { offeredBoxes } from "./offeredBoxes";
 import { pivotBoxes } from "./pivotBoxes";
 
 /**
  * Builds the key lane: a band per stretch in one key, inside the bands the tonicizations,
  * which turn toward another key without leaving the key around them, in a third row the rival key
- * wherever another key is close, in a fourth row the pivot chords of the key changes, and below them the key changes
+ * wherever another key is close, in a fourth row the pivot chords of the key changes, then every other key
+ * in which a Roman numeral shown is written, and below them the key changes
  * and tonicizations that the readings offered hear and the reading shown does not.
  * For the reading ranked first at the end the bands are its keys.
  * For the listener at a moment the bands are the committed key, which changes only when another key
  * leads it clearly, and the rival is the key that leads at the time or the one that keeps the key open.
+ * The other keys come from the stacks of Roman numerals that the page shows from the same point of view,
+ * so that every key a Roman numeral is written in is shown as possible over its chord.
  */
-export function keyLane(document: AnalysisDocument, heard: Heard): Lane {
+export function keyLane(
+  document: AnalysisDocument,
+  heard: Heard,
+  stacks: LaneBox[][] = numeralStacks(document, heard),
+): Lane {
   const offered = offeredBoxes(document, heard).keys;
+  const shown = heard ? heldRows(document, heard) : finalRows(document);
+  const others = otherKeyBoxes(stacks, [...shown.flat(), ...offered]);
   const rows = [
-    ...(heard ? heldRows(document, heard) : finalRows(document)),
+    ...shown,
+    ...(others.length > 0 ? packRows(others) : []),
     ...(offered.length > 0 ? packRows(offered) : []),
   ];
   return {
@@ -92,6 +112,7 @@ function committedBand(band: KeyBand): LaneBox {
     uncertain: false,
     texture: "plain",
     selection: { kind: "heldKey", slice: band.stretches[0]!.slice },
+    keys: [band.key],
   };
 }
 
@@ -108,6 +129,7 @@ function leadingKeyBoxes(bands: KeyBand[]): LaneBox[] {
         uncertain: false,
         texture: "hatched" as const,
         selection: { kind: "heldKey", slice: band.stretches[0]!.slice } as const,
+        keys: [stretch.leading],
       })),
   );
 }
@@ -143,6 +165,7 @@ function keyBand(segment: HeldSegment, nested: NestedKey[]): LaneBox {
     hint: label,
     uncertain: false,
     texture: "plain",
+    keys: [homeKeyOf(segment, nested)],
   };
 }
 
@@ -167,6 +190,41 @@ function openKeyBox(
       uncertain: selection.kind === "reading",
       texture: "hatched",
       selection,
+      keys: [rival],
     },
   ];
+}
+
+/**
+ * Builds a box for each key in which a Roman numeral shown over a chord is written, where no other box
+ * of the Key lane names that key over the chord. Neighbouring chords that share such a key share one box.
+ */
+function otherKeyBoxes(stacks: LaneBox[][], shown: LaneBox[]): LaneBox[] {
+  const boxes = stacks.flatMap((stack) => {
+    const first = stack[0];
+    if (!first) return [];
+    const { start, end } = first;
+    const named = new Set(
+      shown.filter((box) => box.start < end && start < box.end).flatMap((box) => box.keys ?? []),
+    );
+    const readings = new Map<string, Reading>();
+    for (const { reading } of stack)
+      if (reading && !named.has(reading.key) && !readings.has(reading.key))
+        readings.set(reading.key, reading);
+    return [...readings].map(([key, reading]) => ({
+      start,
+      end,
+      label: otherKeyLabel(key, false),
+      longLabel: otherKeyLabel(key, true),
+      keepsWidth: true,
+      hint: otherKeyHint(key, readingInKey(reading)),
+      uncertain: false,
+      texture: "dashed" as const,
+      keys: [key],
+    }));
+  });
+  const byKey = [...boxes].sort(
+    (a, b) => a.keys[0]!.localeCompare(b.keys[0]!) || a.start - b.start,
+  );
+  return mergeAdjacent(byKey);
 }

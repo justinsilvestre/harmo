@@ -54,6 +54,7 @@ export function nestedKeyBoxes(nested: NestedKey[]): LaneBox[] {
     texture: "plain",
     look: "nested",
     selection,
+    keys: [turn.key, turn.home],
   }));
 }
 
