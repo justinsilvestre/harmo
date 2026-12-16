@@ -279,11 +279,14 @@ fn set_of(chord: Chord) -> PcSet {
 /// Reports whether the members that identify a chord sound in the window, and it fits the window's notes within
 /// `FIT_TOLERANCE` of the best chord on a note sounding there. The fifth that may be left out is the perfect fifth
 /// (Kostka, Payne and Almén 2023, pp. 82, 121): an augmented triad without its raised fifth sounds as the major
-/// triad on its root.
+/// triad on its root, and a diminished triad without its diminished fifth as the minor triad, so that E–G is no
+/// diminished triad on E.
 fn identifies(chord: Chord, window: &Window) -> bool {
+    let root = pitch_class(chord.root);
     let fifth = chord.members().nth(2);
-    let is_fifth_heard = || fifth.is_some_and(|tpc| window.0[pitch_class(tpc) as usize] > 0.0);
-    fits_nearly_best(chord, window) && (chord.quality != Quality::Augmented || is_fifth_heard())
+    let is_perfect = |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
+    let is_fifth_heard = |tpc: Tpc| window.0[pitch_class(tpc) as usize] > 0.0;
+    fits_nearly_best(chord, window) && fifth.is_none_or(|tpc| is_perfect(tpc) || is_fifth_heard(tpc))
 }
 
 /// Reports whether a chord fits the window's notes better than any chord of other pitch classes on a note sounding
@@ -357,6 +360,16 @@ mod tests {
     #[test]
     fn a_slice_of_a_whole_triad_states_it() {
         assert!(settles(chord("Eb", Quality::Major), &window(&["Eb", "G", "Bb"])));
+    }
+
+    #[test]
+    fn a_diminished_triad_without_its_fifth_is_not_identified() {
+        assert!(!identifies(chord("E", Quality::Diminished), &window(&["E", "G"])));
+    }
+
+    #[test]
+    fn a_minor_triad_without_its_fifth_is_identified() {
+        assert!(identifies(chord("E", Quality::Minor), &window(&["E", "G"])));
     }
 
     #[test]
