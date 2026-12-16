@@ -1,0 +1,78 @@
+C013: variations-and-grounds-beethoven-ludwig-van-op76, measure 140, time 337 (quarter notes from the start)
+judging point: time 345 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V6 | D: V6
+chord to judge: viio in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-op76 around 337
+--- expert (main)
+m138      331.00   D: I [DM]
+m140      337.00   D: V6 [AM]
+--- expert (B)
+m138      331.00   D: I [DM]
+m140      337.00   D: V6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m137 329: D3 F#5 A5
+  m137 329.25: F#3 [F#5 A5]
+  m137 329.5: A3 D5 F#5 D6
+  m137 329.75: D4 [D5 F#5 D6]
+  m137 330: D3 D5 F#5 D6
+  m137 330.25: F#3 [D5 F#5 D6]
+  m137 330.5: A3 E5 G5 E6
+  m137 330.75: D4 [E5 G5 E6]
+  m138 331: D3 F#5 A5 F#6
+  m138 331.25: F#3 [F#5 A5 F#6]
+  m138 331.5: A3 D5 F#5 D6
+  m138 331.75: D4 [D5 F#5 D6]
+  m138 332: D3 D5 F#5 D6
+  m138 332.25: F#3 [D5 F#5 D6]
+  m138 332.5: A3 D5 F#5 D6
+  m138 332.75: D4 [D5 F#5 D6]
+  m138 333: D3 D5 F#5
+  m138 333.25: F#3 [D5 F#5]
+  m138 333.5: A3
+  m138 333.75: D4 E5 G5
+  m139 334: D3 F#5 A5
+  m139 334.25: F#3 [F#5 A5]
+  m139 334.5: A3 D5 F#5
+  m139 334.75: D4 [D5 F#5]
+  m139 335: D3 D5 F#5
+  m139 335.25: F#3 [D5 F#5]
+  m139 335.5: A3 D5 F#5
+  m139 335.75: D4 [D5 F#5]
+  m139 336: D3 D5 F#5 D6
+  m139 336.25: D4 [D5 F#5 D6]
+  m139 336.5: D3 F#5 F#6
+  m139 336.75: D4 [F#5 F#6]
+  m140 337: C#3 E5 E6   <== the moment
+  m140 337.25: C#4 [E5 E6]
+  m140 337.5: D3 D5 D6
+  m140 337.75: D4 [D5 D6]
+  m140 338: E3 C#5 C#6
+  m140 338.25: E4 [C#5 C#6]
+  m140 338.5: E#3 B4 B5
+  m140 338.75: E#4 [B4 B5]
+  m140 339: F#3 F#4 F#5
+  m140 339.25: F#4 [F#4 F#5]
+  m140 339.5: F#2 A#4 C#5 E5 A#5
+  m140 339.75: F#3 [A#4 C#5 E5 A#5]
+  m141 340: B2 B4 D5 B5
+  m141 340.25: B3 [B4 D5 B5]
+  m141 340.5: F#2 A#4 C#5 A#5
+  m141 340.75: F#3 [A#4 C#5 A#5]
+  m141 341: B2 B4 D5 B5
+  m141 341.25: D3 [B4 D5 B5]
+  m141 341.5: F#3 [B4 D5 B5]
+  m141 341.75: B3 [B4 D5 B5]
+  m141 342: B2 B4 D5 B5
+  m141 342.25: D3 [B4 D5 B5]
+  m141 342.5: F#3 C#5 E5 C#6
+  m141 342.75: B3 [C#5 E5 C#6]
+  m142 343: B2 D5 F#5 D6
+  m142 343.25: D3 [D5 F#5 D6]
+  m142 343.5: F#3 C#5 E5 C#6
+  m142 343.75: B3 [C#5 E5 C#6]
+  m142 344: B2 D5 F#5 D6
+  m142 344.25: D3 [D5 F#5 D6]
+  m142 344.5: F#3 B4 D5 B5
+  m142 344.75: B3 [B4 D5 B5]
+  m142 345: A2 C#5 E5 C#6   (last onset heard by the judging point)

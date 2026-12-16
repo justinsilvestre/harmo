@@ -1,0 +1,62 @@
+C028: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 296, time 848.5 (quarter notes from the start)
+judging point: time 856.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: I64 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 848.5
+--- expert (main)
+m293      841.00   C: IV [FM]
+m293      842.00   C: viio6 [Bd]
+m293      842.50   C: I [CM]
+m294      843.00   C: viio [Bd]
+m294      844.00   C: V7 [GMm7]
+m294      844.50   C: viio [Bd]
+m295      845.00   C: I [CM]
+m295      845.50   C: V43 [GMm7]
+m295      846.00   C: I6 [CM]
+m295      846.50   C: I [CM]
+m296      847.00   C: V [GM]
+m296      848.50   C: I [CM]
+--- expert (B)
+m293      841.00   C: IV [FM]
+m293      842.00   C: viio6 [Bd]
+m294      843.00   C: V7 [GMm7]
+m295      845.00   C: I [CM]
+m296      847.00   C: V [GM]
+m296      848.50   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m292 840.5: G4 F5
+  m293 841: F4 F5
+  m293 841.5: E4 A4 F5
+  m293 842: D4 B4 F5
+  m293 842.5: C4 C5 F5
+  m294 843: B3 D5 F5
+  m294 843.5: A3 [D5 F5]
+  m294 844: G3
+  m294 844.5: B3 D5 F5
+  m295 845: C4 C5 E5
+  m295 845.5: D4 B4 D5
+  m295 846: E4 G4 C5
+  m295 846.5: C4 C5 E5
+  m296 847: G3 B4 D5
+  m296 847.5: F#4 [B4 D5]
+  m296 848: G4
+  m296 848.5: G4 E5   <== the moment
+  m297 849: C3 G4 E5
+  m297 849.5: C4 [G4 E5]
+  m297 850: C4
+  m297 850.5: C4 E4 C5
+  m298 851: C3 A4 F5
+  m298 851.5: C4 [A4 F5]
+  m298 852: C4
+  m298 852.5: C4 G4 E5
+  m299 853: G4 E5
+  m299 853.5: C4 [E5]
+  m299 854: F4 D5
+  m299 854.5: C4 [D5]
+  m299 854.75: C5 [C4]
+  m299 854.875: D5 [C4]
+  m300 855: E4 C5
+  m300 855.5: C4 [C5]
+  m300 856: C4
+  m300 856.5: C4 C5   (last onset heard by the judging point)

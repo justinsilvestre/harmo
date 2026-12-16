@@ -1,0 +1,362 @@
+[
+ {
+  "name": "C001",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-2-when-i-am-dead-my-dearest",
+  "time": 64.5,
+  "measure": "22",
+  "judging_point": 72.5,
+  "experts": [
+   "g: iiø2"
+  ],
+  "chord": "i43 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C002",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-15",
+  "time": 6.0,
+  "measure": "2",
+  "judging_point": 14.0,
+  "experts": [
+   "d: I"
+  ],
+  "chord": "iii in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "C003",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-3",
+  "time": 282.5,
+  "measure": "189",
+  "judging_point": 290.5,
+  "experts": [
+   "F: I",
+   "F: I"
+  ],
+  "chord": "v in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C004",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+  "time": 210.0,
+  "measure": "141",
+  "judging_point": 218.0,
+  "experts": [
+   "C: V43"
+  ],
+  "chord": "iio6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "C005",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-2",
+  "time": 220.5,
+  "measure": "84",
+  "judging_point": 228.5,
+  "experts": [
+   "C: iv6"
+  ],
+  "chord": "V2 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "C006",
+  "piece": "openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii",
+  "time": 148.5,
+  "measure": "39",
+  "judging_point": 156.5,
+  "experts": [
+   "B: V7/IV"
+  ],
+  "chord": "I in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "C007",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 226.25,
+  "measure": "57",
+  "judging_point": 234.25,
+  "experts": [
+   "eb: V7"
+  ],
+  "chord": "V7/III in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C008",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-1",
+  "time": 188.5,
+  "measure": "63",
+  "judging_point": 196.5,
+  "experts": [
+   "C: bIII7",
+   "Eb: I7"
+  ],
+  "chord": "I7 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C009",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-04",
+  "time": 229.0,
+  "measure": "58",
+  "judging_point": 237.0,
+  "experts": [
+   "F: vi6"
+  ],
+  "chord": "V/iv in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C010",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-10",
+  "time": 13.0,
+  "measure": "4",
+  "judging_point": 21.0,
+  "experts": [
+   "a: v"
+  ],
+  "chord": "ii in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C011",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 9.0,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C012",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 224.5,
+  "measure": "57",
+  "judging_point": 232.5,
+  "experts": [
+   "B: I"
+  ],
+  "chord": "VII6 in c# (C-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "C013",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 936.0,
+  "measure": "235",
+  "judging_point": 944.0,
+  "experts": [
+   "c: V7"
+  ],
+  "chord": "V43/vi in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C014",
+  "piece": "keyboard-other-chopin-frederic-etudes-op-10-12",
+  "time": 239.875,
+  "measure": "60",
+  "judging_point": 247.875,
+  "experts": [
+   "c: i"
+  ],
+  "chord": "V in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "C015",
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "time": 177.0,
+  "measure": "45",
+  "judging_point": 185.0,
+  "experts": [
+   "a: viø7"
+  ],
+  "chord": "IV2 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C016",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 460.0,
+  "measure": "154",
+  "judging_point": 468.0,
+  "experts": [
+   "c: iv64",
+   "c: iv64"
+  ],
+  "chord": "I6 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C017",
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "time": 197.0,
+  "measure": "50",
+  "judging_point": 205.0,
+  "experts": [
+   "a: iv6"
+  ],
+  "chord": "iv in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "C018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 598.375,
+  "measure": "150",
+  "judging_point": 606.375,
+  "experts": [
+   "c: iv"
+  ],
+  "chord": "v in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C019",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 1299.0,
+  "measure": "460",
+  "judging_point": 1307.0,
+  "experts": [
+   "F: V43/ii",
+   "F: V43/ii"
+  ],
+  "chord": "V2/V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C020",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 673.25,
+  "measure": "225",
+  "judging_point": 681.25,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "V2 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "C021",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-3",
+  "time": 767.5,
+  "measure": "192",
+  "judging_point": 775.5,
+  "experts": [
+   "Bb: vi2",
+   "Bb: vi2"
+  ],
+  "chord": "i in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C022",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 176.0,
+  "measure": "35",
+  "judging_point": 184.0,
+  "experts": [
+   "d: i6"
+  ],
+  "chord": "V/vi in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C023",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 472.5,
+  "measure": "118",
+  "judging_point": 480.5,
+  "experts": [
+   "Bb: V",
+   "Bb: V"
+  ],
+  "chord": "V/ii in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C024",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-3",
+  "time": 91.0,
+  "measure": "31",
+  "judging_point": 99.0,
+  "experts": [
+   "A: V"
+  ],
+  "chord": "I64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "C025",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-20",
+  "time": 262.0,
+  "measure": "66",
+  "judging_point": 270.0,
+  "experts": [
+   "g: I"
+  ],
+  "chord": "viio6/iv in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "C026",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-04",
+  "time": 204.0,
+  "measure": "52",
+  "judging_point": 212.0,
+  "experts": [
+   "g: IV"
+  ],
+  "chord": "V64/ii in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C027",
+  "piece": "keyboard-other-chopin-frederic-etudes-op-10-12",
+  "time": 247.875,
+  "measure": "62",
+  "judging_point": 255.875,
+  "experts": [
+   "c: i"
+  ],
+  "chord": "vi in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C028",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 848.5,
+  "measure": "296",
+  "judging_point": 856.5,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "I64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "C029",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-18",
+  "time": 143.0,
+  "measure": "36",
+  "judging_point": 151.0,
+  "experts": [
+   "g: V/III"
+  ],
+  "chord": "i65 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "C030",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-1",
+  "time": 351.5,
+  "measure": "87",
+  "judging_point": 359.5,
+  "experts": [
+   "g: viio6"
+  ],
+  "chord": "V43/vi in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C031",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 166.0,
+  "measure": "56",
+  "judging_point": 174.0,
+  "experts": [
+   "Eb: IV6"
+  ],
+  "chord": "V43 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "C032",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-12-3-abermals-am-see",
+  "time": 343.0,
+  "measure": "115",
+  "judging_point": 351.0,
+  "experts": [
+   "B: V43"
+  ],
+  "chord": "I64 in B (B major), as a Roman numeral"
+ }
+]

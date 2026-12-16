@@ -1,0 +1,25 @@
+C025: early-choral-monteverdi-claudio-madrigals-book-3-20, measure 66, time 262 (quarter notes from the start)
+judging point: time 270 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: I
+chord to judge: viio6/iv in g (G minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-20 around 262
+--- expert (main)
+m65       256.00   g: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m64 255: G2 [G4]
+  m65 256: G2
+  m65 257: D3 B3 D4 [G2]
+  m65 258: D3 B3 D4 [G2]
+  m65 259: G3 [G2 D3 B3 D4]
+  m65 259.5: D3 [G2 G3 B3 D4]
+  m66 260: G2 D3 G3 B3 D4
+  m66 261: D3 [G2 G3 B3 D4]
+  m66 262: D3 B3 D4 [G2 G3]   <== the moment
+  m67 264: G2 D3 G3 B3 D4
+  m67 265: G2 D3 B3 D4 [G3]
+  m67 266: G2 G3 B3 D4 [D3]
+  m67 267: G3 [G2 B3 D4]
+  m68 268: G2 D3 G3 Bb3 D4
+  m68 269: G2 [D3 G3 Bb3 D4]
+  m68 270: G2 D3 B3 D4 [G3]   (last onset heard by the judging point)

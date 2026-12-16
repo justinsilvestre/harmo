@@ -1,0 +1,42 @@
+C006: openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii, measure 39, time 148.5 (quarter notes from the start)
+judging point: time 156.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: V7/IV
+chord to judge: I in B (B major), as a Roman numeral
+
+=== openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii around 148.5
+--- expert (main)
+m37       140.50   B: I6 [BM]
+m37       142.50   B: V7/IV [BMm7]
+m38       144.50   B: ii [C#m]
+m38       146.50   B: I64 [BM]
+m38       147.50   B: V [F#M]
+m39       148.50   B: V7/IV [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m37 140.5: D#4 C#5
+  m37 141.5: F#4 B4
+  m37 142: D#5 [F#4]
+  m37 142.5: B2 A3 D#4 C#5
+  m37 143.5: F#4 B4 [B2 A3]
+  m37 144: A4 [B2 A3 F#4]
+  m38 144.5: C#3 G#3 D#4 G#4
+  m38 145: E4 [C#3 G#3 G#4]
+  m38 145.5: C#4 C#5 [C#3 G#3]
+  m38 146: E4 [C#3 G#3 C#5]
+  m38 146.5: F#2 F#3 B3 B4
+  m38 147: D#4 [F#2 F#3 B4]
+  m38 147.5: A#3 A#4 [F#2 F#3]
+  m38 148: C#4 [F#2 F#3]
+  m39 148.5: B1 B2 A3 D#4 F#4   <== the moment
+  m39 149.5: B3 F#4 [B1 B2 D#4 F#4]
+  m39 150: G#4 [B1 B2 B3 D#4 F#4]
+  m39 150.5: A3 A4 [B1 B2 D#4 F#4]
+  m39 151.5: B3 [B1 B2 D#4 F#4 A4]
+  m39 152: B4 [B1 B2 B3 D#4 F#4]
+  m40 152.5: B1 B2 A3 D#4 F#4 C#5
+  m40 153: D#5 [B1 B2 A3 D#4 F#4]
+  m40 153.5: B3 E5 [B1 B2 D#4 F#4]
+  m40 154.25: E#5 [B1 B2 B3 D#4 F#4]
+  m40 154.5: E2 B2 D3 E3 G#3 D4 G#4 E#5
+  m40 155.5: B3 F#5 [E2 B2 D3 E3 D4 G#4]
+  m40 156: D#5 [B3 D4 G#4]
+  m41 156.5: G#3 C#5 [D4 G#4]   (last onset heard by the judging point)

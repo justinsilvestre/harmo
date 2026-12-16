@@ -1,0 +1,290 @@
+[
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "138.1.25",
+  "time": 331.25,
+  "first_frame": 2650,
+  "frames": 2,
+  "first": "D: I",
+  "judged": "D: iii",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C001"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "place": "57.4",
+  "time": 229.0,
+  "first_frame": 1832,
+  "frames": 4,
+  "first": "c: III2",
+  "judged": "c: III2",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-mps",
+  "side": "added",
+  "name": "C002"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "139.1.5",
+  "time": 334.5,
+  "first_frame": 2676,
+  "frames": 2,
+  "first": "D: I",
+  "judged": "D: I64",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C003"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "138.1.25",
+  "time": 331.25,
+  "first_frame": 2650,
+  "frames": 2,
+  "first": "Bb: V/vi",
+  "judged": "g: V6",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C004"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "140.2",
+  "time": 338.0,
+  "first_frame": 2704,
+  "frames": 2,
+  "first": "D: viio6",
+  "judged": "D: viio6",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C005"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "138.3.25",
+  "time": 333.25,
+  "first_frame": 2666,
+  "frames": 2,
+  "first": "Bb: V/vi",
+  "judged": "Bb: V/vi",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C006"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "138.2.75",
+  "time": 332.75,
+  "first_frame": 2662,
+  "frames": 4,
+  "first": "D: I",
+  "judged": "D: I",
+  "verdict": "right",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C007"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op110-1",
+  "place": "73.3.625",
+  "time": 218.625,
+  "first_frame": 1749,
+  "frames": 3,
+  "first": "Ab: viio/iii",
+  "judged": "c: viio",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-bps",
+  "side": "added",
+  "name": "C008"
+ },
+ {
+  "piece": "openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii",
+  "place": "22.2.5",
+  "time": 82.0,
+  "first_frame": 656,
+  "frames": 4,
+  "first": "Db: IV2",
+  "judged": "Bb: bVI7",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C009"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "140.1.75",
+  "time": 337.75,
+  "first_frame": 2702,
+  "frames": 2,
+  "first": "D: I",
+  "judged": "D: I",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C010"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "139.1.25",
+  "time": 334.25,
+  "first_frame": 2674,
+  "frames": 2,
+  "first": "D: I",
+  "judged": "D: I6",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C011"
+ },
+ {
+  "piece": "openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii",
+  "place": "22.1",
+  "time": 80.5,
+  "first_frame": 644,
+  "frames": 12,
+  "first": "b: V",
+  "judged": "g#: V/III",
+  "verdict": "unexplained",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-wir",
+  "side": "added",
+  "name": "C012"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "140.1",
+  "time": 337.0,
+  "first_frame": 2696,
+  "frames": 4,
+  "first": "D: viio",
+  "judged": "D: viio",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C013"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "138.2.25",
+  "time": 332.25,
+  "first_frame": 2658,
+  "frames": 2,
+  "first": "Bb: V/vi",
+  "judged": "Eb: V/iii",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C014"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "138.2.5",
+  "time": 332.5,
+  "first_frame": 2660,
+  "frames": 2,
+  "first": "Bb: V/vi",
+  "judged": "Bb: V/vi",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "added",
+  "name": "C015"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "place": "137.3.5",
+  "time": 330.5,
+  "first_frame": 2644,
+  "frames": 2,
+  "first": "D: V7",
+  "judged": "D: I64",
+  "verdict": "defensible",
+  "layer": "chord",
+  "kinds": [
+   "nothing_held"
+  ],
+  "group": "whole",
+  "collection": "tune-tavern",
+  "side": "dropped",
+  "name": "C016"
+ }
+]
