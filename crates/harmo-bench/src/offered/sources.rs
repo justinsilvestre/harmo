@@ -11,7 +11,7 @@ use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::MomentNotes;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::by_states::one_reading::reading_places;
+use harmo::offers::offered::by_states::unsettled::unsettled_places;
 use harmo::offers::offered::holders::offered_sourced;
 use harmo::score::frames::frame_slices;
 use std::fmt::Write as _;
@@ -38,7 +38,7 @@ pub fn write_sources(
             let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
             let notes = MomentNotes::of(&heard);
             let offered = offered_sourced(&heard, &pool, config);
-            let places = reading_places(&heard, &offered);
+            let places = unsettled_places(&heard, &offered);
             offered
                 .into_iter()
                 .zip(places)

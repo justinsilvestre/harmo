@@ -13,6 +13,7 @@ use crate::offers::offer::filter::{Candidate, is_left_out};
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::by_states::offered_by_states;
 use crate::offers::offered::by_states::one_reading::reading_places;
+use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
 
@@ -27,7 +28,8 @@ pub fn offered_at(analysis: &Analysis, slices: &[Slice], at: usize, config: &Off
 }
 
 /// Returns the readings offered at slice `at`, as `offered_at` does, each with the place of the reading it is an
-/// option or an answer of (`places_of`).
+/// option of: in the search that holds a listener state, the options of one unsettled reading share a place
+/// (`by_states::unsettled`); otherwise each reading has its own.
 pub fn offered_readings_at(
     analysis: &Analysis,
     slices: &[Slice],
@@ -37,7 +39,10 @@ pub fn offered_readings_at(
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
     let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
     let offered = offered_sourced(&heard, &pool, config);
-    let places = places_of(&heard, config, &offered);
+    let places = match config.offers_by_states(&heard) {
+        true => unsettled_places(&heard, &offered),
+        false => (0..offered.len()).collect(),
+    };
     offered.into_iter().zip(places).map(|((_, label, _), place)| (label, place)).collect()
 }
 
