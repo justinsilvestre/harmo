@@ -77,8 +77,6 @@ pub enum Alternative {
     /// Decision 10: where the notes state no chord, a note outside the chord that enters from a rest of every
     /// voice, or stops at one, is a line that starts or stops, as one is while other voices sound on.
     LineRests = 4194304,
-    /// A dominant held as the bass reaches its tonic is not ruled out: the bass may be a nonchord tone under it.
-    DominantOverTonic = 8388608,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
