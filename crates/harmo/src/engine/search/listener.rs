@@ -29,7 +29,6 @@ use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::theory::key::Key;
 use answers::Carried;
 use holding::Holding;
-use merge::Held;
 use state::Memories;
 
 /// The rule weights and parameters that the search holding a listener state sets, unless they are given otherwise,
@@ -91,9 +90,8 @@ pub fn hold(
     let mut carried_pasts = answers::carried_pasts_of(pending, &stated, (&held, carried));
     let (held, beside) = answers::carry(held);
     if let Some(record) = record {
-        let as_record = |h: &Held| (h.hypothesis.parent, h.state, h.score);
-        record.record_held(&held.iter().map(as_record).collect::<Vec<_>>());
-        let carried: Vec<_> = beside.iter().map(|(at, h)| (as_record(h), *at)).collect();
+        record.record_held(&held.iter().map(|h| h.stated).collect::<Vec<_>>());
+        let carried: Vec<_> = beside.iter().map(|(at, h)| (h.stated, *at)).collect();
         record.record_answers(&carried);
     }
     census::report(pending, moment, &held, (proposed, ruled));
@@ -101,9 +99,8 @@ pub fn hold(
     key_census::report(pending, moment, &held);
     chord_census::report(pending, moment, &held);
     let states = held.len();
-    let scores: Vec<f32> = held.iter().map(|h| h.score).collect();
-    let below = beside.iter().map(|(at, h)| (*at, scores[*at] - h.score)).collect();
-    let mut holding = Holding { states, beside: below, ..Holding::default() };
+    let carriers = beside.iter().map(|(at, _)| *at).collect();
+    let mut holding = Holding { states, beside: carriers, ..Holding::default() };
     for h in held.into_iter().chain(beside.into_iter().map(|(_, h)| h)) {
         holding.keys.push(h.state.keys_now());
         holding.kept.push(h.hypothesis);
@@ -130,7 +127,6 @@ fn watch_merge(
             (*h, r, id(&held[r].hypothesis) == id(h))
         })
         .collect();
-    let scores: Vec<f32> = held.iter().map(|h| h.score).collect();
     let reads: Vec<PendingKeyHypothesis> = held.iter().map(|h| h.hypothesis).collect();
-    watch::merged(pending, moment, &marked, &scores, &reads);
+    watch::merged(pending, moment, &marked, &reads);
 }

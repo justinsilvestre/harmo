@@ -81,6 +81,7 @@ pub fn offered_sourced(
     config: &OfferConfig,
 ) -> Vec<(KeyHypothesisId, Label, &'static str)> {
     if config.offers_by_states(heard) {
+        let _unscored = crate::engine::unscored::forbid(true);
         return offered_by_states(heard, pool, config);
     }
     let mut offered: Vec<(KeyHypothesisId, Label)> = Vec::new();

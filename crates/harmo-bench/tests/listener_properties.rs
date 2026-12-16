@@ -7,7 +7,9 @@
 //! 4. nothing is dropped except by a contradiction, a sharpening, a named test of entry or a merge, and the
 //!    safety stop never fires;
 //! 5. no score is computed, and none decides anything: setting every rule that only scores to zero, or doubling
-//!    every weight, changes no set of states held and no set of readings offered.
+//!    every weight, changes no set of states held and no set of readings offered; and with scores forbidden
+//!    (`harmo::engine::unscored`), any function that computes or compares a score or a fit fails, and what is held
+//!    and offered is as it is otherwise.
 //!
 //! The causality of what is offered under these settings (property 6) is checked by `prefix_invariance` and
 //! `moment_causality`. The same checks on constructed progressions are in the harmo crate's tests.
@@ -55,7 +57,7 @@ fn no_two_hypotheses_held_leave_the_same_state() {
 }
 
 #[test]
-fn every_history_merged_is_kept_as_a_past_with_its_deficit() {
+fn every_history_merged_is_kept_as_a_past() {
     assert_holds("pasts kept", |analysis, _| pasts_not_kept(&analysis.holding, &analysis.layers));
 }
 
@@ -91,6 +93,32 @@ fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
 #[test]
 fn no_score_is_computed() {
     assert_holds("no score computed", |analysis, _| scores_computed(analysis));
+}
+
+#[test]
+fn nothing_held_or_offered_needs_a_score() {
+    if !is_evidence_run("nothing held or offered needs a score") {
+        return;
+    }
+    let mut found = Vec::new();
+    for id in pieces() {
+        let slices = slices_of(&id);
+        let base = run(&slices, &Weights::new());
+        let forbidden = std::panic::catch_unwind(|| {
+            let _forbidden = harmo::engine::unscored::forbid(true);
+            let analysis = run(&slices, &Weights::new());
+            let offered = offered_sets(&analysis, &slices);
+            (analysis, offered)
+        });
+        let Ok((analysis, offered)) = forbidden else {
+            found.push(format!("{id}: a score is computed"));
+            continue;
+        };
+        found.extend(states_differ(&base.holding, &analysis.holding).map(|d| format!("{id}: {d}")));
+        let differ = offers_differ(&offered_sets(&base, &slices), &offered);
+        found.extend(differ.map(|d| format!("{id}: {d}")));
+    }
+    assert!(found.is_empty(), "with scores forbidden:\n{}", found.join("\n"));
 }
 
 #[test]

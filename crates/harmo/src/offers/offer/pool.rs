@@ -68,6 +68,7 @@ impl OfferPool {
     /// them, with every past recorded, whatever its standing, since how far a past stands below the best decides
     /// nothing there; otherwise the pool of `heard`.
     pub fn for_offers(heard: &Heard, config: &OfferConfig) -> Option<Arc<OfferPool>> {
+        let _unscored = crate::engine::unscored::forbid(config.offers_by_states(heard));
         OfferPool::shared(heard, config.offers_by_states(heard))
     }
 
@@ -79,13 +80,14 @@ impl OfferPool {
     }
 
     fn gathered(heard: &Heard, keeps_every_past: bool) -> Option<OfferPool> {
+        let by_states = keeps_every_past && heard.merged().at_every_slice;
+        if by_states {
+            return OfferPool::of_states(heard);
+        }
         let mut pool = OfferPool::unread(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
-        match keeps_every_past && heard.merged().at_every_slice {
-            true => pool.add_every_past(heard),
-            false => pool.add_merged(heard, keeps_every_past),
-        }
+        pool.add_merged(heard, keeps_every_past);
         pool.read(heard);
         if heard.merged().at_every_slice {
             pool.leave_out_pasts_sharpened(heard);
@@ -98,16 +100,40 @@ impl OfferPool {
         Some(pool)
     }
 
+    /// Returns the pool from which the listener states offer: the states held after the last slice heard, in their
+    /// order, then every past of the moment they kept, in the order they were stored, less the pasts the notes do not
+    /// bear out.
+    fn of_states(heard: &Heard) -> Option<OfferPool> {
+        let mut pool = OfferPool::states_with_every_past(heard)?;
+        pool.leave_out_pasts_sharpened(heard);
+        Some(pool)
+    }
+
+    /// Returns the states held after the last slice heard, in their order, then every past of the moment they kept,
+    /// in the order they were stored. It computes no score: its best and each past's standing are nothing.
+    fn states_with_every_past(heard: &Heard) -> Option<OfferPool> {
+        let beam = heard.latest_beam()?;
+        beam.first()?;
+        let hypotheses = beam.iter().collect();
+        let mut pool =
+            OfferPool { best: 0.0, hypotheses, readings: Vec::new(), merged: FastHashMap::default() };
+        let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
+        pool.hypotheses.extend(detail.iter());
+        pool.add_every_past(heard);
+        pool.read(heard);
+        Some(pool)
+    }
+
     /// Returns the pool from which `config` offers, but keeping the pasts that the notes do not bear out: for
     /// diagnosis.
     pub fn with_every_past(heard: &Heard, config: &OfferConfig) -> Option<OfferPool> {
+        if config.offers_by_states(heard) {
+            return OfferPool::states_with_every_past(heard);
+        }
         let mut pool = OfferPool::unread(heard, heard.latest_beam()?)?;
         let detail = heard.detail(heard.last()).unwrap_or(Ranking::EMPTY);
         pool.hypotheses.extend(detail.iter());
-        match config.offers_by_states(heard) {
-            true => pool.add_every_past(heard),
-            false => pool.add_merged(heard, false),
-        }
+        pool.add_merged(heard, false);
         pool.read(heard);
         Some(pool)
     }
@@ -118,7 +144,9 @@ impl OfferPool {
     }
 
     /// The score of a hypothesis in the pool: its own, or for a merged hearing, its standing.
+    #[track_caller]
     pub fn score(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> f32 {
+        crate::engine::unscored::touched("offer pool score");
         self.merged.get(&hypothesis).map_or_else(|| heard.score(hypothesis), |&(standing, _)| standing)
     }
 
@@ -133,7 +161,9 @@ impl OfferPool {
     }
 
     /// Returns each hypothesis whose score falls no more than `margin` below the beam's best, best first.
+    #[track_caller]
     pub fn within<'a>(&'a self, heard: &'a Heard, margin: f32) -> impl Iterator<Item = KeyHypothesisId> + 'a {
+        crate::engine::unscored::touched("offer pool margin");
         let is_close =
             move |hypothesis: &KeyHypothesisId| self.best - self.score(heard, *hypothesis) <= margin;
         self.hypotheses.iter().copied().filter(is_close)
@@ -177,9 +207,8 @@ impl OfferPool {
     /// Adds every past of the moment that the search holding a listener state kept (`every_past`), in the order
     /// they were stored.
     fn add_every_past(&mut self, heard: &Heard) {
-        let held: Vec<(KeyHypothesisId, f32)> =
-            self.hypotheses.iter().map(|&h| (h, heard.score(h))).collect();
-        self.merged = every_past(heard, &held);
+        let pasts = every_past(heard, &self.hypotheses);
+        self.merged = pasts.into_iter().map(|(past, point)| (past, (0.0, point))).collect();
         let mut pasts: Vec<KeyHypothesisId> = self.merged.keys().copied().collect();
         pasts.sort_unstable_by_key(|past| past.0);
         self.hypotheses.extend(pasts);
@@ -269,7 +298,9 @@ struct Standing {
 }
 
 impl PartialEq for Standing {
+    #[track_caller]
     fn eq(&self, other: &Standing) -> bool {
+        crate::engine::unscored::touched("standing compared");
         self.score.total_cmp(&other.score).is_eq()
     }
 }
@@ -283,7 +314,9 @@ impl PartialOrd for Standing {
 }
 
 impl Ord for Standing {
+    #[track_caller]
     fn cmp(&self, other: &Standing) -> std::cmp::Ordering {
+        crate::engine::unscored::touched("standing compared");
         self.score.total_cmp(&other.score)
     }
 }

@@ -90,10 +90,13 @@ impl Proposed<ChordSegment, u32> {
         }
         let rivals = hypothesis.unit.bass.new_rivals(before);
         self.hypotheses.push(hypothesis);
-        let follow = |bass: Bass| Hypothesis {
-            unit: ChordSegment { bass, ..hypothesis.unit },
-            score: hypothesis.score - bass.rival_cost,
-            ..hypothesis
+        let follow = |bass: Bass| {
+            crate::engine::unscored::touched("bass rival cost");
+            Hypothesis {
+                unit: ChordSegment { bass, ..hypothesis.unit },
+                score: hypothesis.score - bass.rival_cost,
+                ..hypothesis
+            }
         };
         self.hypotheses.extend(rivals.into_iter().map(follow));
         first..self.hypotheses.len() as u32
@@ -144,7 +147,9 @@ impl Pending {
 
     /// Returns the score of the complete interpretation that a proposed hypothesis ends:
     /// its chord hypothesis's score plus its own.
+    #[track_caller]
     pub fn score(&self, hypothesis: &PendingKeyHypothesis) -> f32 {
+        crate::engine::unscored::touched("pending hypothesis score");
         self.chord.get(hypothesis.reads).score + hypothesis.score
     }
 
