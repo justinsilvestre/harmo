@@ -10,7 +10,7 @@ use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::{MomentNotes, chord_span};
 use crate::theory::label::Label;
 use every_past::pasts_into;
-pub use futures::{ChordEnd, Futures, Tonics};
+pub use futures::{ChordEnd, Futures};
 pub use shared::SharedPools;
 use std::collections::BinaryHeap;
 use std::sync::Arc;
@@ -22,8 +22,8 @@ pub mod member_bass;
 mod shared;
 
 /// A reading a history of the pool gives the moment, with the spans of its chord there, from where it began to
-/// where it ended, each with the members heard in it and, where the listener states offer, the tonics of the keys
-/// in play on the futures along which it ends there.
+/// where it ended, each with the members heard in it and, where the listener states offer, whether its key is in
+/// play on a future along which it ends there.
 struct Reading {
     hypothesis: KeyHypothesisId,
     label: Label,
@@ -34,7 +34,7 @@ struct Span {
     start: usize,
     end: usize,
     members: u8,
-    tonics: Option<Tonics>,
+    key_in_play: Option<bool>,
 }
 
 /// The hypotheses from which readings are offered: a beam, best first,
@@ -237,8 +237,8 @@ impl OfferPool {
             let key = entry.label.key;
             let point = self.merged.get(&entry.hypothesis).map(|&(_, point)| point);
             is_on(Alternative::PivotUnborne)
-                || match span.tonics {
-                    Some(tonics) => tonics.holds(key.tonic),
+                || match span.key_in_play {
+                    Some(key_in_play) => key_in_play,
                     None => key_in_play::is_heard(heard, (entry.hypothesis, point), key),
                 }
         };
@@ -289,7 +289,7 @@ impl OfferPool {
         let own = |(hypothesis, reading): (KeyHypothesisId, Option<Label>)| {
             let (label, segment) = (reading?, heard.segment_at(hypothesis, now)?);
             let (start, end) = chord_span(heard, (hypothesis, None), &segment);
-            let span = Span { start, end, members: segment.heard.members_heard, tonics: None };
+            let span = Span { start, end, members: segment.heard.members_heard, key_in_play: None };
             Some(Reading { hypothesis, label, spans: vec![span] })
         };
         self.read_hypotheses().filter_map(own).collect()
@@ -307,9 +307,9 @@ impl OfferPool {
                 true => futures.chord_ends(heard, hypothesis),
                 false => {
                     let end = chord_span(heard, (hypothesis, None), &segment).1;
-                    let (members, tonics) =
-                        (segment.heard.members_heard, futures.tonics_through(heard, hypothesis));
-                    vec![ChordEnd { end, members, label: own, tonics }]
+                    let members = segment.heard.members_heard;
+                    let key_in_play = futures.tonics_through(heard, hypothesis).holds(own.key.tonic);
+                    vec![ChordEnd { end, members, label: own, key_in_play }]
                 }
             };
             let start = futures.earliest_start(heard, hypothesis);
@@ -325,7 +325,7 @@ impl OfferPool {
                     start,
                     end: end.end.max(now),
                     members: end.members,
-                    tonics: Some(end.tonics),
+                    key_in_play: Some(end.key_in_play),
                 };
                 let spans = ends.map(span).collect();
                 readings.push(Reading { hypothesis, label, spans });
