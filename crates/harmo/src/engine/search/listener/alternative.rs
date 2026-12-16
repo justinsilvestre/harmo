@@ -84,9 +84,6 @@ pub enum Alternative {
     /// The major tonic triad of a minor key in play settles that key's mode as major, and its third, heard there,
     /// lets the major mode take over, rather than being the Picardy third, mixture in the minor key.
     PicardyMajor = 16777216,
-    /// Decision 9: the notes state another chord only where they hold it in one slice, a note outside the chord
-    /// struck there, and a bass not struck there is held, in place of hearing the notes of the beat so far together.
-    ChangeOneSlice = 33554432,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

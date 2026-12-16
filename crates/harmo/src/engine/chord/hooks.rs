@@ -80,8 +80,6 @@ pub struct ChordSliceContext<'a> {
     /// The chord members the segment has heard up to and including this slice,
     /// one bit for each member in the order root, third, fifth, seventh.
     pub members_heard: u8,
-    /// The index of the slice where the segment began.
-    pub segment_start: usize,
 }
 
 impl<'a> ChordSliceContext<'a> {
@@ -99,13 +97,7 @@ impl<'a> ChordSliceContext<'a> {
             is_opening,
             held_bass: None,
             members_heard,
-            segment_start: index,
         }
-    }
-
-    /// Returns the context for a slice of a segment that began at slice `segment_start`.
-    pub fn since(self, segment_start: usize) -> ChordSliceContext<'a> {
-        ChordSliceContext { segment_start, ..self }
     }
 
     /// Returns the context for a slice of a segment that heard the given members before it.
