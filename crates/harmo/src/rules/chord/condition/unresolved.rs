@@ -28,7 +28,9 @@ use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::fires;
 use crate::rules::chord::contradiction::states_no_chord;
-use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine, motion, pedal_onset};
+use crate::rules::chord::nonchord_tone::{
+    Motion, NonchordKind, NoteLine, crosses_long_rest, motion, pedal_onset,
+};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
 use crate::score::slicing::{Slice, SliceNote};
@@ -48,7 +50,7 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
     let mut kept = Vec::new();
     for unresolved in before.unresolved() {
         let note = context.slices[unresolved.onset].notes[unresolved.note];
-        let line = NoteLine::heard_until(context.slices, unresolved.onset, &note, until);
+        let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
         let verdict = match unresolved.awaits_next_chord {
             true if moved_on => Verdict::NoKind,
@@ -88,7 +90,7 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
             fired_at_rest(context);
             return Err(Ruled::NoKind);
         }
-        let line = NoteLine::of(context.slices, context.index, note);
+        let line = heard(context, note);
         let held_into_chord = context.is_opening && line.held;
         let unresolved =
             Unresolved { onset: context.index, note: index, held_into_chord, awaits_next_chord: false };
@@ -103,6 +105,11 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     Ok(kept)
 }
 
+/// Returns the line of a note struck at the context's slice, as far as the look-ahead (`NoteLine::heard_by_listener`).
+fn heard(context: &ChordSliceContext, note: &SliceNote) -> NoteLine {
+    NoteLine::heard_by_listener(context.slices, context.index, note, context.slice.start + LOOK_AHEAD)
+}
+
 /// Reports whether the trial of decision 10's alternative is on, under which a note whose leaving fits no kind
 /// rules no chord out.
 fn no_kind_rules_nothing() -> bool {
@@ -111,8 +118,8 @@ fn no_kind_rules_nothing() -> bool {
 
 /// Judges a note outside the context's chord, struck at slice `onset`, by its line as heard so far. The bass
 /// held under the chord, which began as a member of the chord before, is a pedal point however its line
-/// strikes it, since a pedal "may be struck again or broken by rests" (Kostka, Payne and Almén 2023,
-/// pp. 210–211). So is a note above it whose pitch class its line has sounded on, held or struck again, from a
+/// strikes it, since a pedal "may be struck again" and "may also contain rests" (Kostka, Payne and Almén
+/// 2023, pp. 210–211), of any length. So is a note above it whose pitch class its line has sounded on, held or struck again, from a
 /// slice where the notes sounded a whole major or minor triad that has it as a member: pedal points "occasionally
 /// occur in parts other than the bass, in which case they are referred to as inverted pedal points" (p. 211).
 fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_into_chord: bool) -> Verdict {
@@ -123,9 +130,18 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
             .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
     let is_bass = context.slices[onset].bass().is_some_and(|bass| bass.midi == line.note().midi);
     if began_as_chord_tone && is_bass {
+        if fires::is_on() && crosses_long_rest(context.slices, onset, &line.note()) {
+            fires::print("pedal_rest", context.slice.start, context.slice.start, None);
+        }
         return Verdict::Explained;
     }
     if let Some(kind) = line.kind(held_into_chord, began_as_chord_tone) {
+        if kind == NonchordKind::PedalPoint
+            && fires::is_on()
+            && crosses_long_rest(context.slices, onset, &line.note())
+        {
+            fires::print("pedal_rest", context.slice.start, context.slice.start, None);
+        }
         return resolution(context, line, kind);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
@@ -212,7 +228,7 @@ fn fired_at_ninth(context: &ChordSliceContext, note: &SliceNote) {
     if !fires::is_on() {
         return;
     }
-    let line = NoteLine::of(context.slices, context.index, note);
+    let line = heard(context, note);
     let held_into_chord = context.is_opening && line.held;
     if !matches!(verdict(context, (context.index, &line), held_into_chord), Verdict::Explained) {
         fires::print("ninth", context.slice.start, context.slice.start, None);
