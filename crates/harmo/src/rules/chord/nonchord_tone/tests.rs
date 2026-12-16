@@ -229,7 +229,8 @@ fn struck_kind_over_pedal(names: &[Option<(&str, i32)>], index: usize) -> Option
 /// Returns whether the note at slice `index` of the line and the note it leaps to neighbour the note after them.
 fn neighbours_next_pitch(names: &[Option<(&str, i32)>], index: usize) -> bool {
     let slices = line(names);
-    NoteLine::of(&slices, index, &slices[index].notes[0]).neighbours_next_pitch()
+    let pitch = slices[index + 2].notes[0];
+    NoteLine::of(&slices, index, &slices[index].notes[0]).neighbours(&pitch)
 }
 
 #[test]

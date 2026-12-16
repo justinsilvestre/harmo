@@ -207,11 +207,10 @@ impl NoteLine {
     }
 
     /// Returns whether the note and the note its line leaps to next are the two neighbours, one above and one
-    /// below, of the note after them: the neighbor group, which "embellishes a single pitch by sounding its upper
-    /// and lower neighbors in succession (in either order)" (Kostka, Payne and Almén 2023, p. 217), whatever comes
-    /// before the note.
-    pub fn neighbours_next_pitch(&self) -> bool {
-        let [leap_to, pitch, ..] = self.following.as_slice() else { return false };
+    /// below, of `pitch`: the neighbor group, which "embellishes a single pitch by sounding its upper and lower
+    /// neighbors in succession (in either order)" (Kostka, Payne and Almén 2023, p. 217).
+    pub fn neighbours(&self, pitch: &SliceNote) -> bool {
+        let Some(leap_to) = self.following.first() else { return false };
         let steps = (motion(&self.note, pitch), motion(leap_to, pitch));
         matches!(motion(&self.note, leap_to), Motion::Leap(_))
             && matches!(steps, (Motion::Step(from_note), Motion::Step(from_leap)) if from_note != from_leap)

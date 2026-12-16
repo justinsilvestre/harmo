@@ -33,7 +33,7 @@ use crate::rules::chord::nonchord_tone::{
     Motion, NonchordKind, NoteLine, crosses_long_rest, motion, pedal_onset,
 };
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
-use crate::score::lines::sounds_to_end;
+use crate::score::lines::{Adjacent, previous_across_rest, sounds_to_end};
 use crate::score::slicing::{Slice, SliceNote};
 
 /// What a note outside the chord is, as far as its line has been heard.
@@ -157,28 +157,37 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
         }
         (_, Motion::Silence) => Verdict::Explained,
         (_, Motion::Beyond) => Verdict::NotYetShown,
-        (Motion::Silence, Motion::Leap(_)) => left_by_leap_after_silence(context, line),
+        (Motion::Silence, Motion::Leap(_)) => left_by_leap_after_silence(context, (onset, line)),
         _ => Verdict::NoKind,
     }
 }
 
 /// Judges a note outside the chord that enters after silence in its line and is left by leap. Its approach is not
 /// heard, so it is judged by its leaving, as a note entering after silence and left by step is taken as an
-/// appoggiatura. Leaping to the other neighbour of the note its line comes to next, it is the first tone of a
-/// neighbor group, which "embellishes a single pitch by sounding its upper and lower neighbors in succession"
-/// (Kostka, Payne and Almén 2023, pp. 207, 217): the pitch embellished is a member of the chord and the other
-/// neighbour is not, so that a line arpeggiating another chord makes no group. Until the pitch embellished is
-/// heard, or where it lies past the look-ahead, the note's kind is not yet shown.
-fn left_by_leap_after_silence(context: &ChordSliceContext, line: &NoteLine) -> Verdict {
-    let is_member = |(slice, index): (usize, usize)| {
-        context.chord.member_index_enharmonic(context.slices[slice].notes[index].tpc).is_some()
+/// appoggiatura. The neighbor group "embellishes a single pitch by sounding its upper and lower neighbors in
+/// succession" (Kostka, Payne and Almén 2023, pp. 207, 217): where the line's last note before the silence is a
+/// member of the chord, and the note and the note it leaps to are its two neighbours, the note is the first tone of
+/// a group about that pitch, once the line comes back to it. The other neighbour must not be a member, so that a
+/// line arpeggiating the chord makes no group. Until the line's note after the leap is heard, or where it lies past
+/// the look-ahead, the note's kind is not yet shown.
+fn left_by_leap_after_silence(context: &ChordSliceContext, (onset, line): (usize, &NoteLine)) -> Verdict {
+    let note = |(slice, index): (usize, usize)| context.slices[slice].notes[index];
+    let is_member = |note: SliceNote| context.chord.member_index_enharmonic(note.tpc).is_some();
+    let pitch = match previous_across_rest(context.slices, onset, &line.note(), f64::INFINITY) {
+        Adjacent::Note { slice, index } => Some(note((slice, index))),
+        Adjacent::Silence | Adjacent::Beyond => None,
     };
-    let verdict = match (line.next_at, line.after_next_at) {
-        (Some(other), _) if is_member(other) => Verdict::NoKind,
-        (_, None) if line.goes_on_beyond() => Verdict::NotYetShown,
-        (_, Some(_)) if !line.neighbours_next_pitch() => Verdict::NoKind,
-        (_, Some((slice, _))) if slice > context.index => Verdict::NotYetShown,
-        (_, Some(pitch)) if is_member(pitch) => Verdict::Explained,
+    let verdict = match (pitch, line.next_at, line.after_next_at) {
+        (Some(pitch), Some(other), next)
+            if is_member(pitch) && !is_member(note(other)) && line.neighbours(&pitch) =>
+        {
+            match next {
+                None if line.goes_on_beyond() => Verdict::NotYetShown,
+                Some((slice, _)) if slice > context.index => Verdict::NotYetShown,
+                Some(next) if note(next).midi == pitch.midi => Verdict::Explained,
+                _ => Verdict::NoKind,
+            }
+        }
         _ => Verdict::NoKind,
     };
     if fires::is_on() && !matches!(verdict, Verdict::NoKind) {

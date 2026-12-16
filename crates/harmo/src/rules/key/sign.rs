@@ -88,7 +88,7 @@ pub fn sign_of(
     if diatonic_new && points_from(chord, held, key) {
         return Some(Sign::PointOfModulation);
     }
-    if augmented_sixth_of(held, chord, (slices, index)) == Some(key) {
+    if augmented_sixth_of(held, chord, (slices, index)).is_some_and(|of| of.tonic == key.tonic) {
         if crate::engine::search::listener::fires::is_on() {
             let at = slices[index].start;
             crate::engine::search::listener::fires::print("aug_sixth_open", at, at, Some(key));
@@ -127,7 +127,8 @@ fn points_from(chord: Chord, held: Key, new: Key) -> bool {
 /// (`in_play::augmented_sixth`): the chord is named only in the key whose dominant it approaches, chromatic there,
 /// and it is itself the sign of that key, so it opens in that key as the chord at the point of modulation does,
 /// "the first chord that seems to be functioning more naturally in the second key than in the first one" (Kostka,
-/// Payne and Almén 2023, p. 304).
+/// Payne and Almén 2023, p. 304). It opens in either mode of that key: "the +6 originated in the minor mode, but it
+/// was soon found to be equally useful in major keys" (p. 383).
 fn augmented_sixth_of(held: Key, chord: Chord, (slices, index): (&[Slice], usize)) -> Option<Key> {
     let members = crate::engine::chord::hooks::members_sounding(chord, &slices[index]);
     let bass = slices[index].bass().map_or(chord.root, |bass| bass.tpc);
