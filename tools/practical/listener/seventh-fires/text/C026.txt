@@ -1,0 +1,77 @@
+C026: piano-sonatas-mozart-wolfgang-amadeus-k279-3, measure 100, time 199 (quarter notes from the start)
+judging point: time 207 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: viio64/ii in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k279-3 around 199
+--- expert (main)
+m97       192.50   C: V7/IV [CMm7]
+m98       194.50   C: IV [FM]
+m100      198.50   C: I [CM]
+--- expert (DT)
+m97       192.50   C: V7/IV [CMm7]
+m98       194.50   C: IV64 [FM]
+m100      198.50   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m96 191: G2 [C4]
+  m96 191.5: C2
+  m96 192: C5 [C2]
+  m97 192.5: C4 G4 Bb4 E5
+  m97 192.75: C5 [C4 G4 Bb4]
+  m97 193: G5 [C4 G4 Bb4]
+  m97 193.25: E5 [C4 G4 Bb4]
+  m97 193.5: Bb5
+  m97 193.75: A5
+  m97 194: Bb5
+  m97 194.25: G5
+  m98 194.5: C4 F4 A4 G5
+  m98 194.75: F5 [C4 F4 A4]
+  m98 195: E5 [C4 F4 A4]
+  m98 195.25: F5 [C4 F4 A4]
+  m98 195.5: E5
+  m98 195.75: F5
+  m98 196: E5
+  m98 196.25: F5
+  m99 196.5: C4 F4 A4 F5
+  m99 196.75: C5 [C4 F4 A4]
+  m99 197: A5 [C4 F4 A4]
+  m99 197.25: F5 [C4 F4 A4]
+  m99 197.5: C6
+  m99 197.75: B5
+  m99 198: C6
+  m99 198.25: A5
+  m100 198.5: C4 E4 G4 A5
+  m100 198.75: G5 [C4 E4 G4]
+  m100 199: F#5 [C4 E4 G4]   <== the moment
+  m100 199.25: G5 [C4 E4 G4]
+  m100 199.5: F#5
+  m100 199.75: G5
+  m100 200: F#5
+  m100 200.25: G5
+  m101 200.5: E4 G4 C6
+  m101 200.75: B5 [E4 G4]
+  m101 201: A5 [E4 G4]
+  m101 201.25: G5 [E4 G4]
+  m101 201.5: F5
+  m101 201.75: E5
+  m101 202: D5
+  m101 202.25: C5
+  m102 202.5: F4 A4 E5
+  m102 202.75: D5 [F4 A4]
+  m102 203: C#5 [F4 A4]
+  m102 203.25: D5 [F4 A4]
+  m102 203.5: E5
+  m102 203.75: D5
+  m102 204: C#5
+  m102 204.25: D5
+  m103 204.5: F4 A4 D5
+  m103 204.75: F5 [F4 A4]
+  m103 205: A5 [F4 A4]
+  m103 205.25: G5 [F4 A4]
+  m103 205.5: F5 [F4 A4]
+  m103 205.75: E5 [F4 A4]
+  m103 206: F#4 A4 D5
+  m103 206.25: C5 [F#4 A4]
+  m104 206.5: G3 B4
+  m104 206.75: G4 [B4]
+  m104 207: F#4   (last onset heard by the judging point)
