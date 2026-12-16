@@ -193,18 +193,12 @@ fn print_chords(slices: &[Slice], index: usize, segments: &[ChordSegment], kinds
     let mut counts: HashMap<String, usize> = HashMap::new();
     for (segment, kind) in segments.iter().zip(kinds) {
         let line = format!(
-            "{}{:?} heard={:04b} bass={} from={} {kind:?}{}",
+            "{}{:?} heard={:04b} bass={} from={} {kind:?}",
             tpc_name(segment.chord.root),
             segment.chord.quality,
             segment.members_heard,
             tpc_name(segment.bass_tpc()),
-            segment.start,
-            match segment.listening.change {
-                Some(change) if change.from_start => ":start",
-                Some(_) if segment.held_bass.is_some() => ":overheld",
-                Some(_) => ":own",
-                None => "",
-            }
+            segment.start
         );
         *counts.entry(line).or_default() += 1;
     }
@@ -223,7 +217,5 @@ fn short(ruled: Ruled) -> &'static str {
         Ruled::UnansweredAnticipation => "anticipation",
         Ruled::ChangeByLeap => "leap",
         Ruled::ChangeNotReturned => "notreturned",
-        Ruled::ChangeOverHeldBass => "overheld",
-        Ruled::ChangeAtStart => "atstart",
     }
 }

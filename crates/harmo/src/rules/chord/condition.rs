@@ -32,19 +32,6 @@ pub enum Ruled {
     /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
     /// not return.
     ChangeNotReturned,
-    /// The notes state another chord over the held bass that the chord itself came in over.
-    ChangeOverHeldBass,
-    /// The notes state another chord at the chord's first slice, over a bass that is not the chord's root.
-    ChangeAtStart,
-}
-
-/// Trial switches of this round, read once from `HARMO_CARRIED_TRIAL` (bits): 1 silence, 2 pedal's own chord,
-/// 4 delayed arrival over the root.
-pub fn trial(bit: u32) -> bool {
-    static BITS: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
-    *BITS.get_or_init(|| std::env::var("HARMO_CARRIED_TRIAL").ok().and_then(|v| v.parse().ok()).unwrap_or(0))
-        & bit
-        != 0
 }
 
 impl Ruled {
@@ -58,10 +45,6 @@ impl Ruled {
             Ruled::UnansweredAnticipation => "anticipates no chord",
             Ruled::ChangeByLeap => "another chord over a leaping bass",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
-            Ruled::ChangeOverHeldBass => "another chord over the held bass the chord came in over",
-            Ruled::ChangeAtStart => {
-                "another chord stated where the chord would begin, its root not in the bass"
-            }
         }
     }
 }
@@ -79,7 +62,7 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
     };
     notes.extend(unresolved::struck(context)?);
     let change = match context.is_opening {
-        true => change::enter(context)?,
+        true => change::enter(context),
         false => change::follow(context, before.change)?,
     };
     Ok(ChordListening { change, ..ChordListening::default() }.with_unresolved(&notes))

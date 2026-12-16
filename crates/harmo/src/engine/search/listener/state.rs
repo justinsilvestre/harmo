@@ -39,9 +39,6 @@ pub struct ListenerState {
     pub basses: u8,
     /// The bass held under the chord, by pitch class, while the chord leaves it out (`pedal_of`).
     pub held_bass: Option<HeldBass>,
-    /// The pitch class of the bass the chord came in over, held from the chord before, whether or not the chord
-    /// has it as a member: only the chord a pedal began under is kept through the chords over it (decision 9).
-    pub came_over_bass: Option<i32>,
     /// The notes outside the chord whose kind is not yet shown, and a change of chord in play.
     pub listening: ChordListening,
     pub function: Function,
@@ -86,7 +83,6 @@ pub fn state_of(segment: &KeySegment, before: KeysNow, slices: &[Slice]) -> (Lis
         bass: heard.bass_tpc(),
         basses: heard.bass.possible,
         held_bass: pedal_of(heard.held_bass, heard.chord),
-        came_over_bass: came_over_bass(heard.held_bass),
         listening: heard.listening,
         function: segment.function,
         play: now.play,
@@ -151,7 +147,6 @@ impl ListenerState {
                 members_heard: 0,
                 bass: 0,
                 held_bass: None,
-                came_over_bass: None,
                 listening: ChordListening::default(),
                 awaited: None,
                 expectations: Expectations { tonic: false, dominant: false, goal: None },
@@ -172,13 +167,6 @@ impl ListenerState {
 /// the pedal has ended "as a chord tone" (p. 210): the conditions judge only notes outside the chord by it, and a
 /// note held on into the next chord begins as a chord tone of this one whatever came before
 /// (`held_bass_by_pitch_class`).
-fn came_over_bass(held: Option<HeldBass>) -> Option<i32> {
-    match crate::rules::chord::condition::trial(2) {
-        true => held.map(|held| held.midi.rem_euclid(12)),
-        false => None,
-    }
-}
-
 fn pedal_of(held: Option<HeldBass>, chord: Chord) -> Option<HeldBass> {
     let held = held.filter(|held| chord.member_index_enharmonic(held.tpc).is_none())?;
     Some(HeldBass { midi: held.midi.rem_euclid(12), ..held })
