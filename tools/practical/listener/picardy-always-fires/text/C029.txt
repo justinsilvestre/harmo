@@ -1,0 +1,71 @@
+C029: variations-and-grounds-mozart-wolfgang-amadeus-k265, measure 190, time 379.5 (quarter notes from the start)
+judging point: time 387.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: vi | C: vi
+chord to judge: V65 in bb (B-flat minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k265 around 379.5
+--- expert (main)
+m187      372.00   C: IV [FM]
+m188      374.00   C: I6 [CM]
+m188      375.00   C: I [CM]
+m189      376.00   C: IV6 [FM]
+m189      377.00   C: viio [Bd]
+m190      378.00   C: V65/vi [EMm7]
+m190      379.00   C: vi [Am]
+--- expert (B)
+m187      372.00   C: IV [FM]
+m188      374.00   C: I [CM]
+m189      376.00   C: IV65 [FMM7]
+m189      377.00   C: viio [Bd]
+m190      378.00   C: V65/vi [EMm7]
+m190      379.00   C: vi [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m186 371.5: B5 [C3]
+  m186 371.75: C6 [C3]
+  m187 372: F3 B5
+  m187 372.25: A5 [F3]
+  m187 372.5: G#5 [F3]
+  m187 372.75: A5 [F3]
+  m187 373: C3 D6
+  m187 373.25: C6 [C3]
+  m187 373.5: B5 [C3]
+  m187 373.75: A5 [C3]
+  m188 374: E3 A5
+  m188 374.25: G5 [E3]
+  m188 374.5: F#5 [E3]
+  m188 374.75: G5 [E3]
+  m188 375: C3 C4
+  m188 375.25: G5 [C3 C4]
+  m188 375.5: E6 [C3 C4]
+  m188 375.75: G5 [C3 C4]
+  m189 376: A2 A3
+  m189 376.25: F5 [A2 A3]
+  m189 376.5: E6 [A2 A3]
+  m189 376.75: F5 [A2 A3]
+  m189 377: B2 B3
+  m189 377.25: F5 [B2 B3]
+  m189 377.5: D6 [B2 B3]
+  m189 377.75: F5 [B2 B3]
+  m190 378: G#2 G#3
+  m190 378.25: E5 [G#2 G#3]
+  m190 378.5: D6 [G#2 G#3]
+  m190 378.75: E5 [G#2 G#3]
+  m190 379: A2 A3
+  m190 379.25: E5 [A2 A3]
+  m190 379.5: C6 [A2 A3]   <== the moment
+  m190 379.75: E5 [A2 A3]
+  m191 380: F2 F3
+  m191 380.25: D5 [F2 F3]
+  m191 380.5: C6 [F2 F3]
+  m191 380.75: D5 [F2 F3]
+  m191 381: G2 G3
+  m191 381.25: D5 [G2 G3]
+  m191 381.5: B5 [G2 G3]
+  m191 381.75: D5 [G2 G3]
+  m192 382: C2 C3 E5 G5 C6
+  m193 384: C5
+  m193 384.5: D5
+  m193 385: Eb5
+  m193 385.5: F5
+  m194 386: G5
+  m194 387: G5   (last onset heard by the judging point)
