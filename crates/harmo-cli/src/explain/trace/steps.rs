@@ -1252,13 +1252,32 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
         );
         return (sentence, c::KEY_HEARD);
     }
-    if !spans.is_empty() && !spans.iter().any(|s| s.2 && s.3) {
+    // Where the notes bear out no reading of the moment at all, the offering asks only that the key be heard.
+    let borne_asked = record.any_borne_out == Some(true);
+    if borne_asked && !spans.is_empty() && !spans.iter().any(|s| s.2 && s.3) {
         let span = spans.iter().find(|s| s.2).copied().unwrap_or(spans[0]);
-        let sentence = format!(
-            "over its chord's span, from {} to {}, its bass and the notes that identify its chord have not all sounded",
-            music.place(span.0),
-            music.place(span.1)
-        );
+        let over = match span.0 == span.1 {
+            true => format!("at {}", music.place(span.0)),
+            false => format!("from {} to {}", music.place(span.0), music.place(span.1)),
+        };
+        let sounding: Vec<String> = (span.0..=span.1)
+            .flat_map(|i| music.slices[i].notes.iter().map(|n| n.tpc))
+            .map(words::pitch)
+            .collect();
+        let missing: Vec<String> =
+            identifying_notes(&target.reading).into_iter().filter(|note| !sounding.contains(note)).collect();
+        let sentence = match missing.as_slice() {
+            [] => format!(
+                "the notes of its slice, its beat and its chord, {over}, do not give its bass as the bass heard \
+                 with its identifying notes"
+            ),
+            notes => format!(
+                "{} of its chord {} not sound over the chord, {over}, and its beat does not hold its bass and \
+                 identifying notes either",
+                listed(notes),
+                if notes.len() == 1 { "does" } else { "do" }
+            ),
+        };
         return (sentence, c::BORNE_OUT);
     }
     if exact.iter().any(|e| e.lacks_member == Some(true)) {

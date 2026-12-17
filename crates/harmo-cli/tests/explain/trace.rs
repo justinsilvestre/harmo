@@ -292,3 +292,35 @@ fn the_trace_lists_each_reading_offered_and_with_all_gives_each_its_steps() {
     assert!(shown.clone().all(|line| !line.contains(" · ")), "{}", all.join("\n"));
     assert!(shown.clone().all(|line| !line.contains("decision ")), "{}", all.join("\n"));
 }
+
+#[test]
+fn a_reading_followed_but_not_offered_is_left_out_by_what_the_offering_recorded() {
+    let mut checked = 0;
+    for (record, lines) in all_traced() {
+        let Some(summary) = lines.get(1).filter(|line| line.starts_with("- Summary: heard so until")) else {
+            continue;
+        };
+        checked += 1;
+        let target = record.target;
+        let exact: Vec<_> = record.offer_entries.iter().filter(|e| e.label == target.reading).collect();
+        assert!(!record.offer_entries.is_empty(), "the offering recorded nothing: {summary}");
+        let spans: Vec<_> = exact.iter().flat_map(|e| e.spans.iter().copied()).collect();
+        let code = if exact.is_empty() {
+            match record.offer_entries.is_empty() {
+                true => "offered::by_states",
+                false => "listener::bass",
+            }
+        } else if !spans.is_empty() && spans.iter().all(|s| !s.2) {
+            "offer::pool::key_in_play"
+        } else if record.any_borne_out == Some(true) && !spans.is_empty() && !spans.iter().any(|s| s.2 && s.3)
+        {
+            "offer::pool::leave_out_pasts_sharpened"
+        } else if exact.iter().any(|e| e.lacks_member == Some(true)) {
+            "offer::filter::lacks_identifying_member"
+        } else {
+            "offered::by_states"
+        };
+        assert!(summary.ends_with(code), "{code} expected: {summary}");
+    }
+    assert!(checked > 0, "some reading traced is followed to the report point and not offered");
+}

@@ -98,7 +98,8 @@ pub fn traced(
         })
         .collect();
     trace::start(&[asked.clone(), first.clone()].concat());
-    let again = search_score(args, score);
+    // The offering runs with the record still on, so that what it found of each reading traced is recorded.
+    let offered_again = search_score(args, score).map(|again| offered_in(&again));
     let mut records = trace::finish().into_iter();
     let mut asked: Vec<Record> = records.by_ref().take(asked.len()).collect();
     let mut by_reading: Vec<(Label, Record)> = first.iter().map(|t| t.reading).zip(records).collect();
@@ -106,7 +107,7 @@ pub fn traced(
         return Err("the trace recorded nothing".to_string());
     }
     let record = asked.remove(0);
-    let offered = offered_in(&again?).into_iter().map(|(label, step)| {
+    let offered = offered_again?.into_iter().map(|(label, step)| {
         let at = by_reading.iter().position(|(l, _)| *l == label);
         (label, step, at.map(|at| by_reading.remove(at).1))
     });
