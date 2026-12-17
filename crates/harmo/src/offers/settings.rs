@@ -336,9 +336,9 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.texture_hearing = v != 0.0,
     },
     Setting {
-        name: "texture_alt_rise_ends_turn",
-        get: |c| switch(c.engine.texture_rise_ends_turn),
-        set: |c, v| c.engine.texture_rise_ends_turn = v != 0.0,
+        name: "texture_alt_moves_alone",
+        get: |c| f64::from(c.engine.texture_moves_alone),
+        set: |c, v| c.engine.texture_moves_alone = v as u8,
     },
     Setting {
         name: "offer_by_states",

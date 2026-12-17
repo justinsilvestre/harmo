@@ -48,7 +48,7 @@ use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::memory::pitch::{PITCH, PitchMemory};
 use crate::offers::offer::pool::SharedPools;
 use crate::score::slicing::Slice;
-use crate::score::texture::{Hearing, Variant};
+use crate::score::texture::{AloneTest, Hearing};
 use std::sync::Arc;
 use step::Search;
 use timing::{SearchPart, SearchTiming, Stopwatch};
@@ -167,8 +167,8 @@ pub struct Config {
     /// Reads the texture of the piece, the voices the notes are heard in, before the search
     /// (docs/design/listener-state.md, "Texture"). No condition reads it yet; `harmo explain` reports it.
     pub texture_hearing: bool,
-    /// With `texture_hearing`, reads the open point of where a turn of a figure ends by `Variant::RiseEndsTurn`.
-    pub texture_rise_ends_turn: bool,
+    /// With `texture_hearing`, how the test that a line moves on its own is read, by `AloneTest::from_setting`.
+    pub texture_moves_alone: u8,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -246,7 +246,7 @@ impl Default for Config {
             listener_key_set: false,
             listener_order: listener::order::Order::Proposed,
             texture_hearing: false,
-            texture_rise_ends_turn: false,
+            texture_moves_alone: 0,
         }
     }
 }
@@ -507,7 +507,9 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
-    let hearing = config.texture_hearing.then(|| Arc::new(Hearing::new(slices, texture_variant(config))));
+    let hearing = config
+        .texture_hearing
+        .then(|| Arc::new(Hearing::new(slices, AloneTest::from_setting(config.texture_moves_alone))));
     Analysis {
         layers,
         settled: ranking,
@@ -518,13 +520,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         holding,
         offer_pools,
         hearing,
-    }
-}
-
-fn texture_variant(config: &Config) -> Variant {
-    match config.texture_rise_ends_turn {
-        true => Variant::RiseEndsTurn,
-        false => Variant::ReturnOrLower,
     }
 }
 

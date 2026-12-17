@@ -7,7 +7,7 @@ use harmo::heard::lagged_slice;
 use harmo::pitch::pitch_class;
 use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, slice_score};
-use harmo::score::texture::{HeardNote, Hearing, Variant, Why};
+use harmo::score::texture::{AloneTest, HeardNote, Hearing, Why};
 
 const WTC_1: &str = "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01";
 const OP_14_1: &str = "piano-sonatas-beethoven-ludwig-van-op014-no1-1";
@@ -18,7 +18,8 @@ const MONTEVERDI: &str = "early-choral-monteverdi-claudio-madrigals-book-4-11";
 /// The report point the listener offers its readings at, two quarter notes after the slice.
 const LAG: f64 = 2.0;
 
-const VARIANTS: [Variant; 2] = [Variant::ReturnOrLower, Variant::RiseEndsTurn];
+/// The readings of the test that a line moves on its own checked: (a) and (b) together.
+const OPTIONS: [u8; 1] = [3];
 
 #[test]
 fn f_a_and_c_are_heard_over_f2_at_the_fourth_and_fifth_sixteenths_of_each_half_bar_of_wtc_i_1_m21() {
@@ -49,6 +50,29 @@ fn no_d_is_heard_with_the_g3_of_k_284_iii_m189() {
             let heard = piece.heard(hearing, slice);
             !(heard.iter().any(|h| h.note.midi == 55) && has_pitch_class(&heard, 2))
         })
+    });
+    assert_eq!(checked, Some(true));
+}
+
+#[test]
+fn d4_is_heard_through_f_sharp_4_a4_f_sharp_4_in_k_284_iii_m188() {
+    let checked = for_each_variant(K_284_3, |piece, hearing| {
+        [1.25, 1.5, 1.75]
+            .iter()
+            .all(|&beat| piece.heard(hearing, piece.slice_at("188", beat)).iter().any(|h| h.note.midi == 62))
+    });
+    assert_eq!(checked, Some(true));
+}
+
+#[test]
+fn the_g3_of_k_279_i_m4_is_not_heard_in_m8() {
+    let checked = for_each_variant(K_279_1, |piece, hearing| {
+        let struck_in_m4 = piece.bar_start("4")..piece.bar_start("5");
+        let is_g3 = |h: &HeardNote| {
+            matches!(h.why, Why::ImpliedVoice { struck, .. } if struck_in_m4.contains(&struck))
+                && h.note.midi == 55
+        };
+        piece.slices_of("8").all(|slice| !piece.heard(hearing, slice).iter().any(is_g3))
     });
     assert_eq!(checked, Some(true));
 }
@@ -104,7 +128,7 @@ struct Piece {
 /// The hearing of a piece under one variant.
 struct VariantHearing {
     hearing: Hearing,
-    variant: Variant,
+    variant: AloneTest,
 }
 
 impl Piece {
@@ -150,10 +174,16 @@ fn for_each_variant(id: &str, check: impl Fn(&Piece, &VariantHearing) -> bool) -
     let score = read_piece(&manifest, id);
     let slices = slice_score(&score);
     let piece = Piece { score, slices };
-    Some(VARIANTS.iter().all(|&variant| {
-        let hearing = VariantHearing { hearing: Hearing::new(&piece.slices, variant), variant };
-        check(&piece, &hearing)
-    }))
+    let failing: Vec<u8> = OPTIONS
+        .iter()
+        .copied()
+        .filter(|&bits| {
+            let variant = AloneTest::from_setting(bits);
+            let hearing = VariantHearing { hearing: Hearing::new(&piece.slices, variant), variant };
+            !check(&piece, &hearing)
+        })
+        .collect();
+    Some(failing.is_empty())
 }
 
 fn has_pitch_class(heard: &[HeardNote], pc: u8) -> bool {

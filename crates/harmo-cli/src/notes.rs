@@ -8,14 +8,14 @@ use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
 use harmo::score::slicing::{Slice, SliceNote, slice_score};
 use harmo::score::texture::hearing::StopReason;
-use harmo::score::texture::{Hearing, Variant, Why};
+use harmo::score::texture::{AloneTest, Hearing, Why};
 use std::path::Path;
 
 /// Prints each slice from the first measure named to the last, with its place, metric level and notes.
 /// A note struck with the slice is marked `*`; one held from before is not. With `--hearing`, each slice is followed
 /// by the notes the texture hears there besides those sounding, and those a turn's end stops, as heard once the
-/// readings of the slice are offered (`--offer-lag`, two quarter notes by default); `--rise-ends-turn` reads turns
-/// by `Variant::RiseEndsTurn`.
+/// readings of the slice are offered (`--offer-lag`, two quarter notes by default); `--moves-alone N` reads the
+/// test that a line moves on its own by `AloneTest::from_setting`.
 pub fn run(args: &Args) -> Result<(), String> {
     let path = args.positional(0).ok_or("notes needs a score and a first and last measure")?;
     let first = args.positional(1).ok_or("notes needs a first measure")?;
@@ -29,8 +29,8 @@ pub fn run(args: &Args) -> Result<(), String> {
     };
     let from = index_of(first).ok_or("no such first measure")?;
     let to = index_of(last).ok_or("no such last measure")?;
-    let variant = if args.has("rise-ends-turn") { Variant::RiseEndsTurn } else { Variant::ReturnOrLower };
-    let hearing = args.has("hearing").then(|| Hearing::new(&slices, variant));
+    let test = AloneTest::from_setting(args.number("moves-alone")?.unwrap_or(0.0) as u8);
+    let hearing = args.has("hearing").then(|| Hearing::new(&slices, test));
     let lag = args.number("offer-lag")?.unwrap_or(2.0);
     for (index, slice) in slices.iter().enumerate().filter(|(_, s)| (from..=to).contains(&s.measure)) {
         println!("{}", slice_line(&score, slice));

@@ -1,21 +1,10 @@
 //! The notes heard at each slice: those sounding, and those an implied voice holds after they stop, up to the
 //! line's return to them or the end of their turn (docs/design/listener-state.md, decisions 34 and 35).
 
-use super::figure::{Ending, Figures, Return, Turn, figures};
+use super::figure::{AloneTest, Ending, Figures, Return, Turn, figures};
 use super::line_notes::{LineNote, LineNotes, line_notes, line_of};
 use crate::score::slicing::{Slice, SliceNote};
 use std::collections::HashMap;
-
-/// The open point of "Where a turn of a figure ends": whether a turn heard to begin above the turn before it, the
-/// figure's bass leaping up, ends the turn before at its first note.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Variant {
-    /// The turn before ends only at a return or at a lower note.
-    #[default]
-    ReturnOrLower,
-    /// A turn heard, once it comes back, also ends at its first note every note of the line struck before it.
-    RiseEndsTurn,
-}
 
 /// What is heard of the texture of a stretch of slices, the same for every history.
 #[derive(Clone, Debug, Default)]
@@ -31,6 +20,7 @@ pub struct Hearing {
 struct ImpliedVoice {
     note: usize,
     returns: usize,
+    shown_at: usize,
     stops: Vec<Stop>,
 }
 
@@ -49,7 +39,8 @@ pub enum StopReason {
     Return { turn_began: usize },
     /// The line struck a note below the turn's first note.
     Lower { turn_began: usize },
-    /// A turn heard to begin above the one before began here (`Variant::RiseEndsTurn`).
+    /// A turn begun above the note, before the line struck below it, came back to its first note: the figure's bass
+    /// leapt up.
     NextTurn { turn_began: usize },
 }
 
@@ -79,10 +70,10 @@ pub struct StoppedNote {
 
 impl Hearing {
     /// Reads the texture of `slices`.
-    pub fn new(slices: &[Slice], variant: Variant) -> Hearing {
+    pub fn new(slices: &[Slice], test: AloneTest) -> Hearing {
         let lines = line_notes(slices);
-        let figures = figures(slices, &lines);
-        let voices = implied_voices(&lines, &figures, variant);
+        let figures = figures(slices, &lines, test);
+        let voices = implied_voices(&lines, &figures);
         let mut covering = vec![Vec::new(); slices.len()];
         for (index, voice) in voices.iter().enumerate() {
             for list in &mut covering[lines.notes[voice.note].release..voice.returns] {
@@ -121,7 +112,7 @@ impl Hearing {
     /// heard by then that falls at or before `at`.
     fn voices_at(&self, at: usize, report: usize) -> impl Iterator<Item = (&ImpliedVoice, Option<Stop>)> {
         let covering = self.covering.get(at).map_or(&[][..], |c| &c[..]);
-        covering.iter().map(|&i| &self.voices[i as usize]).filter(move |v| v.returns <= report).map(
+        covering.iter().map(|&i| &self.voices[i as usize]).filter(move |v| v.shown_at <= report).map(
             move |voice| {
                 let stop =
                     voice.stops.iter().filter(|s| s.at <= at && s.heard_at <= report).min_by_key(|s| s.at);
@@ -132,7 +123,7 @@ impl Hearing {
 }
 
 /// Returns the implied voices of the figures, each with the ends of turns that stop it.
-fn implied_voices(lines: &LineNotes, figures: &Figures, variant: Variant) -> Vec<ImpliedVoice> {
+fn implied_voices(lines: &LineNotes, figures: &Figures) -> Vec<ImpliedVoice> {
     let ending_turn: HashMap<usize, &Turn> = figures.turns.iter().map(|t| (t.end, t)).collect();
     let turn_heard: HashMap<usize, usize> = figures
         .turns
@@ -151,16 +142,27 @@ fn implied_voices(lines: &LineNotes, figures: &Figures, variant: Variant) -> Vec
                 .iter()
                 .filter_map(|&n| turn_stop(lines, r.note, ending_turn.get(&n).copied()))
                 .collect();
-            if variant == Variant::RiseEndsTurn {
-                stops.extend(between.iter().filter_map(|n| {
-                    let heard_at = *turn_heard.get(n)?;
-                    let at = lines.notes[*n].onset;
-                    Some(Stop { at, heard_at, why: StopReason::NextTurn { turn_began: at } })
-                }));
-            }
-            ImpliedVoice { note: r.note, returns: lines.notes[r.by].onset, stops }
+            stops.extend(higher_turns(lines, r.note, &between).filter_map(|n| {
+                let heard_at = *turn_heard.get(&n)?;
+                let at = lines.notes[n].onset;
+                Some(Stop { at, heard_at, why: StopReason::NextTurn { turn_began: at } })
+            }));
+            ImpliedVoice { note: r.note, returns: lines.notes[r.by].onset, shown_at: r.shown_at, stops }
         })
         .collect()
+}
+
+/// Returns the notes of `between`, those of `note`'s line struck after it and before its return, that may begin a
+/// turn ending it: where the line strikes a note below `note` before the return, those struck before that lower
+/// note; where it does not, the turns lie inside `note`'s own turn and end nothing.
+fn higher_turns<'a>(
+    lines: &'a LineNotes,
+    note: usize,
+    between: &'a [usize],
+) -> impl Iterator<Item = usize> + 'a {
+    let pitch = lines.notes[note].note.midi;
+    let lower = between.iter().position(|&n| lines.notes[n].note.midi < pitch);
+    between[..lower.unwrap_or(0)].iter().copied()
 }
 
 /// Returns the notes of `note`'s line struck after it and before slice `until`.

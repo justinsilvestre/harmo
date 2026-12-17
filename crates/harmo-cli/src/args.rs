@@ -28,7 +28,6 @@ const SWITCHES: &[&str] = &[
     "regions",
     "ranked-first",
     "hearing",
-    "rise-ends-turn",
     "per-piece",
 ];
 
