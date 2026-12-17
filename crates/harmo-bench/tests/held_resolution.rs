@@ -33,8 +33,17 @@ const CHORALE_343: Place = Place {
     offered: (33.0, "G", "vi"),
 };
 
+/// Bach's chorale 081, m. 8, beat 2: D and F over G♯ move to C♯ and E, and E major, which lacks the C♯, came in
+/// there; at m. 8, beat 3 it was offered as V6/iii in F.
+const CHORALE_081: Place = Place {
+    piece: "early-choral-bach-johann-sebastian-chorales-081",
+    beat: 29.0,
+    chord: ("E", Quality::Major),
+    offered: (30.0, "F", "V6/iii"),
+};
+
 /// The places checked.
-const PLACES: &[Place] = &[CHORALE_343];
+const PLACES: &[Place] = &[CHORALE_343, CHORALE_081];
 
 #[test]
 fn a_chord_that_lacks_a_note_the_voices_move_to_is_not_proposed_on_the_beat() {
