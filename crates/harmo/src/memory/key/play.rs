@@ -382,6 +382,9 @@ impl One {
             }
             Some((_, Sign::Subtonic)) if lapses => Tonicized::AtResolution,
             Some((_, Sign::AugmentedSixth)) if lapses => Tonicized::AtApplied,
+            Some((_, Sign::LoweredSeventh)) if lapses && is_on(Alternative::LoweredSeventhChordOnly) => {
+                Tonicized::AtResolution
+            }
             Some((_, Sign::LoweredSeventh)) if lapses => Tonicized::AtApplied,
             Some(_) => Tonicized::No,
             None if kept.is_some() => before.tonicized,

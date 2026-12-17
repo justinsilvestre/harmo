@@ -93,6 +93,9 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 134217728,
+    /// With `LoweredSeventhPoints`, the subdominant key it brings in stays in play only while the chord that brought
+    /// it in sounds, lapsing as the next chord begins.
+    LoweredSeventhChordOnly = 268435456,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
