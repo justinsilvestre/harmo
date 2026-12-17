@@ -143,6 +143,11 @@ impl<'a> Heard<'a> {
     }
 
     /// The last slice heard.
+    /// Returns the texture the chord conditions read, where `Config::texture_entry` is set.
+    pub fn texture(&self) -> Option<&'a crate::score::texture::TextureAnalysis> {
+        self.analysis.layers.texture.as_deref()
+    }
+
     pub fn last(&self) -> usize {
         self.slices.len() - 1
     }

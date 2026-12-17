@@ -64,6 +64,7 @@ impl ChordHook {
     }
 }
 
+#[derive(Clone, Copy)]
 pub struct ChordSliceContext<'a> {
     pub slice: &'a Slice,
     /// The slice after this one in the score, if any.
@@ -80,6 +81,16 @@ pub struct ChordSliceContext<'a> {
     /// The chord members the segment has heard up to and including this slice,
     /// one bit for each member in the order root, third, fifth, seventh.
     pub members_heard: u8,
+    /// The texture the chord conditions read, where `Config::texture_entry` is set.
+    pub texture: Option<SegmentTexture<'a>>,
+}
+
+/// The texture the chord conditions read (docs/design/listener-state.md, decision 37), with the slice where the
+/// chord's segment began.
+#[derive(Clone, Copy)]
+pub struct SegmentTexture<'a> {
+    pub analysis: &'a crate::score::texture::TextureAnalysis,
+    pub segment_start: usize,
 }
 
 impl<'a> ChordSliceContext<'a> {
@@ -97,6 +108,7 @@ impl<'a> ChordSliceContext<'a> {
             is_opening,
             held_bass: None,
             members_heard,
+            texture: None,
         }
     }
 
@@ -108,6 +120,11 @@ impl<'a> ChordSliceContext<'a> {
     /// Returns the context for a slice of a segment that a held bass lies under.
     pub fn over(self, held_bass: Option<HeldBass>) -> ChordSliceContext<'a> {
         ChordSliceContext { held_bass, ..self }
+    }
+
+    /// Returns the context for a slice of a segment whose conditions read the texture.
+    pub fn in_texture(self, texture: Option<SegmentTexture<'a>>) -> ChordSliceContext<'a> {
+        ChordSliceContext { texture, ..self }
     }
 }
 

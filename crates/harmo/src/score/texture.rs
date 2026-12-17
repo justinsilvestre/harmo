@@ -4,6 +4,7 @@
 //! report point.
 
 pub mod analysis;
+pub mod classes;
 pub mod figure;
 pub mod line_notes;
 

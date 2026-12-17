@@ -167,6 +167,9 @@ pub struct Config {
     /// Reads the texture of the piece, the voices a passage implies, before the search
     /// (docs/design/listener-state.md, "Texture"). No condition reads it yet; `harmo explain` reports it.
     pub texture_analysis: bool,
+    /// The chord conditions read the notes the texture analysis finds, implied voices among them, for a chord's
+    /// entry, the members heard and the harmony a line implies (docs/design/listener-state.md, decision 37).
+    pub texture_entry: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -244,6 +247,7 @@ impl Default for Config {
             listener_key_set: false,
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
+            texture_entry: false,
         }
     }
 }
@@ -312,12 +316,15 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     if config.listener_state {
         listener::merge::set_key_set(config.listener_key_set);
     }
+    let texture =
+        (config.texture_analysis || config.texture_entry).then(|| Arc::new(TextureAnalysis::new(slices)));
     let stretches = stretch_starts(slices);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, stretches: &stretches, audit: None };
     let mut holding = Vec::new();
     let mut layers = Layers::default();
     layers.merged.at_every_slice = config.listener_state;
+    layers.texture = texture.clone().filter(|_| config.texture_entry);
     let (mut beam, mut detail): (Vec<KeyHypothesisId>, Vec<KeyHypothesisId>) = (Vec::new(), Vec::new());
     let (mut pruned, mut candidate_cuts) = (Vec::new(), Vec::new());
     let mut safety_stops = Vec::new();
@@ -504,7 +511,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
-    let texture = config.texture_analysis.then(|| Arc::new(TextureAnalysis::new(slices)));
+    let texture = texture.filter(|_| config.texture_analysis);
     Analysis {
         layers,
         settled: ranking,
