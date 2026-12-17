@@ -67,23 +67,20 @@ pub fn follow(
 pub enum AfterRest {
     /// The lowest note of the slice before, whatever line sounds it.
     SliceBefore,
-    /// The line's last note before the rest where the bass is struck again at its pitch, as a pedal point "may
-    /// also contain rests" (KPA p. 211); otherwise no note, since a note entering after silence is approached by
-    /// none, and a passing or neighbor tone is approached by step or from the same tone (B&S p. 129).
-    SamePitch,
-    /// The line's last note before the rest, however long the rest.
-    LineBefore,
-    /// No note: a note entering after silence is approached by none.
+    /// No note: a note entering after silence is approached by none, and a passing or neighbor tone is
+    /// approached by step or from the same tone (B&S p. 129).
     NoNote,
+    /// The line's last note before the rest where the bass is struck again at its pitch, as a pedal point "may
+    /// also contain rests" (KPA p. 211); otherwise no note.
+    SamePitch,
 }
 
 impl AfterRest {
     /// The reading that the trial settings choose.
     pub fn chosen() -> AfterRest {
-        match (is_on(Alternative::BassAcrossRest), is_on(Alternative::BassAfterRest)) {
-            (true, true) => AfterRest::NoNote,
-            (true, false) => AfterRest::LineBefore,
-            (false, true) => AfterRest::SamePitch,
+        match (is_on(Alternative::BassPedalRest), is_on(Alternative::BassAfterRest)) {
+            (true, _) => AfterRest::SamePitch,
+            (false, true) => AfterRest::NoNote,
             (false, false) => AfterRest::SliceBefore,
         }
     }
@@ -100,11 +97,10 @@ pub fn bass_before(
     match (previous_in_line(slices, index, bass), after_rest) {
         (Adjacent::Note { slice, index }, _) => Some(slices[slice].notes[index]),
         (_, AfterRest::SliceBefore) => index.checked_sub(1).and_then(|i| slices[i].bass()).copied(),
+        (_, AfterRest::NoNote) => None,
         (_, AfterRest::SamePitch) => {
             line_before(slices, index, bass).filter(|before| before.midi == bass.midi)
         }
-        (_, AfterRest::LineBefore) => line_before(slices, index, bass),
-        (_, AfterRest::NoNote) => None,
     }
 }
 
@@ -126,7 +122,7 @@ fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<(), Ruled> 
         fires::print_chord(kind, context.slice.start, context.chord);
     }
     let rests = !matches!(previous_in_line(slices, index, bass), Adjacent::Note { .. });
-    match (is_kept, rests && matches!(after_rest, AfterRest::SamePitch | AfterRest::NoNote)) {
+    match (is_kept, rests && after_rest != AfterRest::SliceBefore) {
         (true, _) => Ok(()),
         (false, true) => Err(Ruled::ChangeAfterRest),
         (false, false) => Err(Ruled::ChangeByLeap),
