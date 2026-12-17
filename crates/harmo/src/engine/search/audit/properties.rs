@@ -12,6 +12,7 @@ use crate::engine::search::listener::merge::identity;
 use crate::engine::search::listener::state::ListenerState;
 use crate::memory::key::play::{KeyPlay, Locals};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
+use crate::rules::chord::in_texture::{PointsAway, points_away_in_texture, states_no_chord_in_texture};
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::in_play::raised_sixth_rises;
 use crate::rules::key::opening::holds_notes;
@@ -64,7 +65,17 @@ fn entry_without_event(
     }
     let before = layers.segment(parent);
     let is_new = before.heard.chord != segment.heard.chord;
-    if is_new && !points_to_new_chord(slices, slice, before.heard.chord) {
+    let points_away = match layers.texture.as_deref() {
+        Some(analysis) => {
+            states_no_chord_in_texture(slices, slice, analysis)
+                || !matches!(
+                    points_away_in_texture(slices, slice, before.heard.chord, analysis),
+                    PointsAway::No
+                )
+        }
+        None => points_to_new_chord(slices, slice, before.heard.chord),
+    };
+    if is_new && !points_away {
         return Some(format!(
             "slice {slice}: {name} enters after {} with nothing pointing away",
             describe(&before)

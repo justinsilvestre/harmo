@@ -27,6 +27,10 @@ pub struct Layers {
     /// For each key hypothesis, its marks in the trial of unsettled readings (see `search::cloud`),
     /// or nothing where the trial is off.
     pub cloud: Vec<u8>,
+    /// The texture of the whole piece that the chord conditions read, where `Config::texture_entry` is set
+    /// (docs/design/listener-state.md, decision 37). What it hears at a slice reads no note after the report point
+    /// it is asked at.
+    pub texture: Option<std::sync::Arc<crate::score::texture::TextureAnalysis>>,
 }
 
 /// Layers that hold nothing.
@@ -38,6 +42,7 @@ pub static NO_LAYERS: Layers = Layers {
     key_memory: KeyMemories::new(),
     merged: MergedHearings::new(),
     cloud: Vec::new(),
+    texture: None,
 };
 
 /// The hypotheses of the layer whose unit is `U`, each reading an `R`,
@@ -159,6 +164,7 @@ impl Layers {
             key_memory: self.key_memory.of_first(key.len()),
             merged: self.merged.of_first(key.len()),
             cloud: self.cloud.iter().take(key.len()).copied().collect(),
+            texture: self.texture.clone(),
             key,
         }
     }

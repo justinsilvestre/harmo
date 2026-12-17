@@ -90,6 +90,10 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
+    /// With `texture_entry`, a seventh chord's root and seventh count wherever each is heard, as decision 30 has
+    /// it, not only where they are heard together (decision 39 set aside), so that the rest of the step is measured
+    /// apart.
+    SeventhApart = 134217728,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

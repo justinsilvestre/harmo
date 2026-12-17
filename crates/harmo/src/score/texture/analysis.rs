@@ -13,6 +13,18 @@ pub struct TextureAnalysis {
     voices: Vec<ImpliedVoice>,
     /// For each slice, the implied voices that may be found there, by their index.
     covering: Vec<Vec<u32>>,
+    pub(super) turns: Vec<TurnNotes>,
+    /// For each slice, the turns that strike a note at it or before it and end after it, by their index.
+    pub(super) turns_covering: Vec<Vec<u32>>,
+}
+
+/// The notes a turn of a figure strikes, from its first note to the note that ends it.
+#[derive(Clone, Debug)]
+pub(super) struct TurnNotes {
+    /// The slice where the note that ends the turn is struck, from which the turn is heard.
+    pub ends: usize,
+    /// The notes struck in the turn, each with its onset, in order of time.
+    pub notes: Vec<(usize, SliceNote)>,
 }
 
 /// A note found after it stops, from its release to its line's return to it, unless a turn's end stops it first.
@@ -80,7 +92,14 @@ impl TextureAnalysis {
                 list.push(index as u32);
             }
         }
-        TextureAnalysis { notes: lines.notes, voices, covering }
+        let turns = turn_notes(&lines, &figures);
+        let mut turns_covering = vec![Vec::new(); slices.len()];
+        for (index, turn) in turns.iter().enumerate() {
+            for list in &mut turns_covering[turn.notes[0].0..turn.ends] {
+                list.push(index as u32);
+            }
+        }
+        TextureAnalysis { notes: lines.notes, voices, covering, turns, turns_covering }
     }
 
     /// Returns the notes found at slice `at` once slice `report` has sounded: those sounding, lowest first, then
@@ -150,6 +169,17 @@ fn implied_voices(lines: &LineNotes, figures: &Figures) -> Vec<ImpliedVoice> {
             ImpliedVoice { note: r.note, returns: lines.notes[r.by].onset, shown_at: r.shown_at, stops }
         })
         .collect()
+}
+
+/// Returns the notes each turn of the figures strikes.
+fn turn_notes(lines: &LineNotes, figures: &Figures) -> Vec<TurnNotes> {
+    let with_onset = |n: usize| (lines.notes[n].onset, lines.notes[n].note);
+    let notes_of = |turn: &Turn| {
+        let ends = lines.notes[turn.end].onset;
+        let between = notes_between(lines, turn.first, ends);
+        TurnNotes { ends, notes: std::iter::once(turn.first).chain(between).map(with_onset).collect() }
+    };
+    figures.turns.iter().map(notes_of).collect()
 }
 
 /// Returns the notes of `between`, those of `note`'s line struck after it and before its return, that may begin a
