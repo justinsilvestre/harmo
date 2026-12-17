@@ -182,7 +182,7 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
     let chord = words::chord(wanted.chord());
     let Some(proposal) = record.proposals.iter().filter(|p| p.chord).max_by_key(|p| p.slice) else {
         return with_cite(
-            &format!("{chord} is never considered from {} to the moment", music.place(target.from)),
+            &format!("the notes do not suggest {chord} from {} to the moment", music.place(target.from)),
             &c::CHORD_PROPOSED,
         );
     };
@@ -259,7 +259,7 @@ fn held_path(record: &Record, music: Music) -> Vec<String> {
             0 => "",
             _ => ", though some interpretations hearing it so were ruled out on the way",
         };
-        steps.push(format!("Held from {} to the moment{on_the_way}.", music.place(start)));
+        steps.push(format!("Heard so from {} to the moment{on_the_way}.", music.place(start)));
     }
     steps.extend(sharpened(record, music, start));
     steps.push(at_moment(record, music));
@@ -364,7 +364,7 @@ fn never_entered(record: &Record, music: Music) -> Vec<String> {
     let proposed = record.proposals.iter().filter(|p| p.chord).max_by_key(|p| p.slice);
     let Some(proposal) = proposed else {
         let sentence = format!(
-            "From {} to the moment, the notes never propose {chord}, so the reading never enters; at the moment, \
+            "From {} to the moment, the notes never suggest {chord}, so the reading never begins; at the moment, \
              at {}",
             music.place(target.from),
             music.where_sounding(target.at)
@@ -375,20 +375,19 @@ fn never_entered(record: &Record, music: Music) -> Vec<String> {
     let mut steps = Vec::new();
     if proposal.slice < target.at {
         let sentence = format!(
-            "At the moment, at {}, the notes do not propose {chord}",
+            "At the moment, at {}, the notes do not suggest {chord}",
             music.where_sounding(target.at)
         );
         steps.push(line(&sentence, &c::CHORD_PROPOSED));
     }
     if !proposal.named {
-        let sentence =
-            format!("{at}: the notes propose {chord}, but no reading of it is {}", reading(&wanted));
+        let sentence = format!("{at}: the notes suggest {chord}, but it is never named {}", reading(&wanted));
         steps.push(line(&sentence, &c::VOCABULARY));
         return steps;
     }
     if !proposal.admitted {
         let sentence = format!(
-            "{at}: {} is considered, but the music does not enter its key there from the keys of any interpretation",
+            "{at}: the notes suggest {}, but the music does not enter its key there from the keys of any interpretation",
             reading(&wanted)
         );
         steps.push(line(&sentence, &c::of_outcome(Some(harmo::engine::search::audit::Outcome::NotAdmitted))));
@@ -396,8 +395,10 @@ fn never_entered(record: &Record, music: Music) -> Vec<String> {
     }
     match record.openings.iter().filter(|o| o.slice == proposal.slice).max_by_key(|o| o.parents) {
         Some(opening) => steps.extend(opening_steps(record, opening, music)),
-        None => steps
-            .push(format!("{at}: {} is proposed, but the trace records no opening of it.", reading(&wanted))),
+        None => steps.push(format!(
+            "{at}: the notes suggest {}, but the trace records no beginning of it.",
+            reading(&wanted)
+        )),
     }
     steps
 }
@@ -435,7 +436,7 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         _ => format!("Some interpretations so far hear a new chord begin here as {as_reading}"),
     };
     let sentence = format!(
-        "{}: {chord} is considered here, as {}. {can}",
+        "{}: the notes suggest {chord}, as {}. {can}",
         music.where_sounding(opening.slice),
         reading_over_bass(&opening.reading)
     );
@@ -465,7 +466,7 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
             ),
         };
         let sentence = format!(
-            "{}: {chord} is considered here, as {} {}. {none}.{}{}",
+            "{}: the notes suggest {chord}, as {} {}. {none}.{}{}",
             music.where_sounding(opening.slice),
             reading_over_bass(&opening.reading),
             cited(&c::CHORD_PROPOSED),
@@ -781,7 +782,7 @@ fn signs_missing(opening: &Opening, tried: &[&&(Tried, usize)], music: Music) ->
                         format!("BEFORE{}", usize::from(relative))
                     }
                     SignTest::CommonChordBeforeAccidental if relative => format!(
-                        "{name} and its relative minor, {}, share one scale, so no note can mark the change",
+                        "{name} and its relative minor, {}, share one scale, so no note marks the change",
                         words::key(*held)
                     ),
                     SignTest::CommonChordBeforeAccidental
@@ -1061,27 +1062,33 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
     let target = record.target;
     let until = music.place(target.until);
     if let Some((_, step, _)) = traced.offered.iter().find(|(label, _, _)| *label == target.reading) {
-        let (clause, condition) = offer_clause(step, &until);
-        return vec![line(&format!("Offered at {until}: {clause}"), &condition)];
+        let at = music.place(target.at);
+        let (clause, condition) = offer_clause(step, &target.reading, (&at, &until));
+        return vec![line(&format!("Offered because {clause}"), &condition)];
     }
     debug_assert!(!is_offered);
     Vec::new()
 }
 
-/// Why the offering at the report point `until` gave a reading, by the step of the offering that added it, as a
-/// clause with its condition.
-fn offer_clause(step: &str, until: &str) -> (String, Condition) {
+/// Why the offering at the report point gave the reading of the moment `target.at`, by the step of the offering that
+/// added it, as a clause with its condition: "an interpretation still followed at m. 21, beat 1 includes this reading of
+/// m. 19, beat 1, and the chord's bass and identifying notes, B♭ and D, sound at m. 19, beat 1, in its beat or over
+/// the chord".
+fn offer_clause(step: &str, label: &Label, (at, until): (&str, &str)) -> (String, Condition) {
+    let notes = identifying_notes(label);
+    let sound = format!(
+        "the chord's bass and identifying notes, {}, sound at {at}, in its beat or over the chord",
+        listed(&notes)
+    );
     match step {
         "held" => (
-            format!(
-                "an interpretation that hears it so continues to {until}, and its bass and the notes that identify its chord have sounded"
-            ),
+            format!("an interpretation still followed at {until} includes this reading of {at}, and {sound}"),
             c::BORNE_OUT,
         ),
         "past" => (
             format!(
-                "an interpretation that heard it so was combined into another that continues to {until}, and its \
-                 bass and the notes that identify its chord have sounded"
+                "an interpretation still followed at {until} was combined with one that heard {at} this way, and \
+                 kept that reading; and {sound}"
             ),
             c::BORNE_OUT,
         ),
@@ -1091,12 +1098,30 @@ fn offer_clause(step: &str, until: &str) -> (String, Condition) {
     }
 }
 
+/// The notes the offering needs to have sounded for a reading: its bass, then the members that identify its chord,
+/// its root, third and any seventh, and its fifth unless that is a perfect fifth (as `offers::evidence::notes` tests).
+fn identifying_notes(label: &Label) -> Vec<String> {
+    let chord = label.chord();
+    let mut notes = vec![words::pitch(label.bass())];
+    let root = chord.root;
+    for (i, member) in chord.members().enumerate() {
+        let perfect_fifth = i == 2 && (member - root) == 1;
+        let name = words::pitch(member);
+        if !perfect_fifth && !notes.contains(&name) {
+            notes.push(name);
+        }
+    }
+    notes
+}
+
 /// The readings offered for the moment: the history of each key once, then under it each reading offered in that key,
 /// with its chord's notes, where the chord began and why the reading is still offered at the report point.
 fn offered_lines(traced: &Traced, music: Music) -> Vec<String> {
     let target = traced.record.target;
     let mut lines = vec![format!(
-        "Readings offered for {} (judged {} quarter notes later, at {}, where each one's bass and the notes that identify its chord have sounded):",
+        "Readings offered for {} (judged {} quarter notes later, at {}: each is offered because an interpretation \
+         still followed there includes it, and its chord's bass and identifying notes sound at the moment, in its beat \
+         or over the chord):",
         music.place(target.at),
         traced.lag,
         music.place(target.until)
