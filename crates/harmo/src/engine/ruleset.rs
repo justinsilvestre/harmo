@@ -106,7 +106,7 @@ fn hooks_of(rules: &[Rule], weights: &[f32], params: &[Vec<f64>], scored: bool) 
         for hook in rule.hooks.iter().filter(kept) {
             let params: Box<[f64]> = params.clone().into_boxed_slice();
             match *hook {
-                Hook::Chord(hook) => chord.add(hook, cost, params),
+                Hook::Chord(hook) => chord.add((hook, rule.id), cost, params),
                 Hook::Key(hook) => key.add(hook, (cost, index), params),
             }
         }

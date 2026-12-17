@@ -89,7 +89,8 @@ pub fn propose(
     let all = readings(&chords, moment.slice(), rules);
     if crate::engine::search::listener::trace::is_on() {
         let proposed: Vec<Chord> = chords.iter().map(|c| c.chord).collect();
-        crate::engine::search::listener::trace::proposed(moment, &proposed, &all, &admitted);
+        let by = |chord: Chord| rules.chord.proposers_of(moment.slices, moment.index, chord);
+        crate::engine::search::listener::trace::proposed(moment, &proposed, &all, (&admitted, &by));
     }
     let mut openings: Vec<Opening> = all.into_iter().filter(admitted).map(fit).collect();
     if !config.listener_state {

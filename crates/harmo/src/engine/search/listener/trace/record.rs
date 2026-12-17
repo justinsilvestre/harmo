@@ -97,7 +97,7 @@ impl PartialEq for Culprit {
 }
 
 /// Whether the reading's chord could be proposed at a slice up to the moment.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Proposal {
     pub slice: usize,
     /// Whether the notes proposed the reading's chord.
@@ -106,6 +106,8 @@ pub struct Proposal {
     pub named: bool,
     /// Whether the key held of some interpretation admits that reading there.
     pub admitted: bool,
+    /// The ids of the rules that proposed the reading's chord there.
+    pub by: Vec<&'static str>,
 }
 
 /// A new reading of the reading's chord in its key, proposed at a slice up to the moment.

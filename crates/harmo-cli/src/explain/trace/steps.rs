@@ -435,8 +435,12 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         }
         _ => format!("Some interpretations so far hear a new chord begin here as {as_reading}"),
     };
+    let by: Vec<&str> =
+        (record.proposals.iter()).find(|p| p.slice == opening.slice).map_or_else(Vec::new, |p| p.by.clone());
+    let suggest = suggested(&by);
+    let proposed_code = proposers_code(&by);
     let sentence = format!(
-        "{}: the notes suggest {chord}, as {}. {can}",
+        "{}: {suggest} {chord}, as {}. {can}",
         music.where_sounding(opening.slice),
         reading_over_bass(&opening.reading)
     );
@@ -466,11 +470,10 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
             ),
         };
         let sentence = format!(
-            "{}: the notes suggest {chord}, as {} {}. {none}.{}{}",
+            "{}: {suggest} {chord}, as {} {}. {none}.{proposed_code}{}",
             music.where_sounding(opening.slice),
             reading_over_bass(&opening.reading),
             cited(&c::CHORD_PROPOSED),
-            code(&c::CHORD_PROPOSED),
             code(&condition).replacen(" · principle 1", "", 1)
         );
         let mut steps = vec![sentence];
@@ -482,7 +485,8 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         );
         return steps;
     }
-    let mut steps = vec![line(&sentence, &c::CHORD_PROPOSED)];
+    let mut steps =
+        vec![format!("{} {}.{proposed_code}", sentence.trim_end_matches('.'), cited(&c::CHORD_PROPOSED))];
     for (outcome, count) in kept {
         match outcome {
             None if count > opening.parents => {
@@ -503,6 +507,21 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         }
     }
     steps
+}
+
+/// Says what suggested a chord, by the rules that proposed it: the notes sounding, or, where only the resolution
+/// proposer did, the notes the beat's suspensions or appoggiaturas resolve into.
+fn suggested(by: &[&str]) -> &'static str {
+    match by {
+        ["chord.propose_resolution"] => "the notes this beat resolves into suggest",
+        _ => "the notes suggest",
+    }
+}
+
+/// The code suffix of a chord's proposal: its principle and the rules that proposed it.
+fn proposers_code(by: &[&str]) -> String {
+    let by = if by.is_empty() { vec![c::CHORD_PROPOSED.code] } else { by.to_vec() };
+    format!(" · principle 1 · {}", by.join(" · "))
 }
 
 /// Names the interpretations a test applies to: "For every interpretation so far", "For other interpretations".

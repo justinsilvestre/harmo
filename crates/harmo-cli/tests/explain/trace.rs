@@ -324,3 +324,38 @@ fn a_reading_followed_but_not_offered_is_left_out_by_what_the_offering_recorded(
     }
     assert!(checked > 0, "some reading traced is followed to the report point and not offered");
 }
+
+#[test]
+fn the_rules_a_trace_names_as_proposing_a_chord_propose_it_there() {
+    use harmo::engine::chord::hooks::ChordHook;
+    use harmo::engine::rule::Hook;
+    let rules = harmo::rules::default_rules();
+    let proposer = |id: &str| {
+        let rule = rules.iter().find(|rule| rule.id == id).expect("a rule of that id");
+        rule.hooks.iter().find_map(|hook| match hook {
+            Hook::Chord(ChordHook::Propose(f)) => Some(*f),
+            _ => None,
+        })
+    };
+    let mut checked = 0;
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        for (at, label) in cases(&search) {
+            let record = traced(&listener_args(), (&score, &search), at, &[label]).unwrap().record;
+            for proposal in record.proposals.iter().filter(|p| p.chord) {
+                assert!(!proposal.by.is_empty(), "a chord proposed by no rule at slice {}", proposal.slice);
+                for id in &proposal.by {
+                    let propose = proposer(id).expect("a proposing rule");
+                    let chords = propose(&search.slices, proposal.slice);
+                    assert!(
+                        chords.contains(&label.chord()),
+                        "{id} does not propose it at slice {}",
+                        proposal.slice
+                    );
+                    checked += 1;
+                }
+            }
+        }
+    }
+    assert!(checked > 0);
+}

@@ -110,6 +110,9 @@ fn segment_at(moment: &Moment, h: &PendingKeyHypothesis, own: &KeySegment, at: u
     path.as_mut()?.map(|last| layers.segment(last)).find(|s| s.heard.start as usize <= at)
 }
 
+/// Gives the ids of the rules that propose a chord at the slice.
+pub type ProposersOf<'a> = dyn Fn(Chord) -> Vec<&'static str> + 'a;
+
 /// Names the fate of a hypothesis a test drops.
 pub type FateOf<'a> = dyn Fn(&PendingKeyHypothesis) -> Fate + 'a;
 
@@ -255,7 +258,7 @@ pub fn proposed(
     moment: &Moment,
     chords: &[Chord],
     readings: &[Reading],
-    admitted: &dyn Fn(&Reading) -> bool,
+    (admitted, by): (&dyn Fn(&Reading) -> bool, &ProposersOf<'_>),
 ) {
     with_record(|record| {
         let (index, target) = (moment.index, record.target);
@@ -274,6 +277,7 @@ pub fn proposed(
             chord: chords.contains(&wanted.chord()),
             named: !named.is_empty(),
             admitted: named.iter().any(|r| admitted(r)),
+            by: by(wanted.chord()),
         };
         record.proposals.push(proposal);
     });

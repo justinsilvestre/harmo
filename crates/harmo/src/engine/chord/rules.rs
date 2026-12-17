@@ -13,6 +13,8 @@ use crate::theory::chord::Chord;
 #[derive(Default)]
 pub struct ChordRules {
     pub proposers: Vec<ProposeChordsFn>,
+    /// The id of the rule of each proposer, in the same order.
+    pub proposer_ids: Vec<&'static str>,
     pub keepers: Vec<(KeepChordsFn, Box<[f64]>)>,
     pub slice: Vec<Scorer<ChordSliceFn>>,
     pub transition: Vec<Scorer<ChordTransitionFn>>,
@@ -26,9 +28,12 @@ pub struct ChordRules {
 }
 
 impl ChordRules {
-    pub fn add(&mut self, hook: ChordHook, weight: f32, params: Box<[f64]>) {
+    pub fn add(&mut self, (hook, id): (ChordHook, &'static str), weight: f32, params: Box<[f64]>) {
         match hook {
-            ChordHook::Propose(f) => self.proposers.push(f),
+            ChordHook::Propose(f) => {
+                self.proposers.push(f);
+                self.proposer_ids.push(id);
+            }
             ChordHook::Keep(f) => self.keepers.push((f, params)),
             ChordHook::Slice(f) => self.slice.push((f, weight, params)),
             ChordHook::Transition(f) => self.transition.push((f, weight, params)),
@@ -37,6 +42,13 @@ impl ChordRules {
             ChordHook::BassRival(f) => self.bass_rival.push((f, weight, params)),
             ChordHook::Rival(f) => self.rival.push((f, params)),
         }
+    }
+
+    /// Returns the ids of the rules whose proposers offer `chord` for a segment opening on slice `index`, for the
+    /// trace.
+    pub fn proposers_of(&self, slices: &[Slice], index: usize, chord: Chord) -> Vec<&'static str> {
+        let offers = |propose: &&ProposeChordsFn| propose(slices, index).contains(&chord);
+        self.proposers.iter().zip(&self.proposer_ids).filter(|(f, _)| offers(f)).map(|(_, &id)| id).collect()
     }
 
     /// Returns every chord that some proposer offers for a segment opening on slice `index`,
