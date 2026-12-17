@@ -276,8 +276,12 @@ fn the_trace_lists_each_reading_offered_and_with_all_gives_each_its_steps() {
     let mut asked = vec![label];
     asked.extend(traced.offered.iter().map(|(label, _, _)| *label).filter(|offered| *offered != label));
     assert_eq!(headings, asked.len(), "{}", all.join("\n"));
-    let listed = all.iter().skip(1).take_while(|line| line.starts_with("- ")).count();
-    assert_eq!(listed, traced.offered.len().max(1), "{}", all.join("\n"));
+    let section = all
+        .iter()
+        .skip(1)
+        .take_while(|line| !line.starts_with("Reading: ") && !line.starts_with("Shared by "));
+    let listed = section.filter(|line| line.starts_with("  ")).count();
+    assert_eq!(listed, traced.offered.len(), "{}", all.join("\n"));
     let headed = all.iter().position(|line| line.starts_with("Reading: ")).unwrap_or(all.len());
     let shared: Vec<&String> = all[..headed].iter().filter(|line| !line.starts_with("Shared by ")).collect();
     let after = &all[headed..];

@@ -60,7 +60,8 @@ pub fn print(
             let music = Music { score, slices: &search.slices };
             let code = args.has("code");
             let lines = steps::lines(&traced, music, args.has("all"));
-            lines.iter().for_each(|line| println!("{}", words::show_code(line, code)));
+            let shown = lines.iter().map(|line| words::show_code(line, code));
+            shown.filter(|line| !line.trim().is_empty()).for_each(|line| println!("{line}"));
         }
         Err(error) => println!("The search for the trace failed: {error}"),
     }

@@ -58,7 +58,9 @@ const fn unnumbered(
 pub const fn rule_name(basis: Basis) -> &'static str {
     match basis {
         Basis::Principle(1) => "the rule that a reading enters only by an event in the notes",
-        Basis::Principle(5) => "the rule that interpretations leaving the same state are one",
+        Basis::Principle(5) => {
+            "the rule that ways of hearing the music that agree from here on are kept as one"
+        }
         Basis::Decision(1) => "the rule that an open question is one reading",
         Basis::Decision(2) => "the merging rule",
         Basis::Decision(3) => "the rule that the key held stays held",
@@ -77,7 +79,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(28) => "the altered-member rule",
         Basis::Decision(29) => "the augmented-sixth rule",
         Basis::Decision(30) => "the seventh-chord rule",
-        Basis::Decision(31) => "the rule that readings are offered from every state that leads on",
+        Basis::Decision(31) => "the rule that readings are offered from every way of hearing that leads on",
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -95,21 +97,21 @@ pub fn of_fate(fate: Fate) -> Condition {
     use Basis::{Decision, Principle};
     match fate {
         Fate::Held => condition(
-            "it is held for its listener state",
+            "it is kept as one way of hearing the music",
             Principle(5),
             Some("Temperley 2001, p. 189"),
             "listener::merge",
         ),
         Fate::Answer => condition(
-            "it differs from the interpretation held for its state only in its answer to an open question, and is \
+            "it differs from another way of hearing the music only in its answer to an open question, and is \
              carried beside it",
             Decision(1),
             None,
             "listener::answers",
         ),
         Fate::Merged => condition(
-            "it hears the same from here on as another interpretation held, and is merged into that one (kept as one \
-             of its pasts)",
+            "it hears the same from here on as another way of hearing the music, and is merged into that one (kept \
+             within it as an earlier hearing)",
             Decision(2),
             Some("Temperley 2001, p. 189"),
             "listener::merge",
@@ -225,18 +227,18 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
         None => unnumbered("no test", "no test kept it from opening there", None, "exits::parents_by_state"),
         Some(Outcome::NotAdmitted) => unnumbered(
             KEY_ENTRY_NAME,
-            "the key that interpretation holds does not let the music enter the reading's key at this chord",
+            "the key followed does not let the music enter the reading's key at this chord",
             Some("KPA pp. 302–304"),
             "key.entry",
         ),
         Some(Outcome::NoSign) => condition(
-            "no sign in the notes puts the reading's key in play after that interpretation",
+            "no sign in the notes puts the reading's key in play from the keys followed",
             Basis::Principle(1),
             Some("Temperley 2007, p. 83"),
             "exits::has_sign",
         ),
         Some(Outcome::Restated) => condition(
-            "the chord that interpretation holds goes on, and the reading would begin it again",
+            "the chord already heard goes on, and the reading would begin it again",
             Basis::Decision(20),
             Some("Temperley 2001, p. 149"),
             "exits::begins_again",
@@ -465,7 +467,7 @@ pub const IDENTIFYING_MEMBER: Condition = condition(
 
 /// The readings of a moment are offered from each state held at its slice that leads on to the report point.
 pub const OFFERED_FROM_STATES: Condition = condition(
-    "the readings of a moment are offered from each state held at its slice that leads on to the report point",
+    "the readings of a moment are offered from each way of hearing the music at the moment that leads on to the report point",
     Basis::Decision(31),
     Some("Temperley 2001, p. 189"),
     "offered::by_states",

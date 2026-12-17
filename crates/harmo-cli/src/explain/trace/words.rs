@@ -167,6 +167,12 @@ pub fn show_code(line: &str, code: bool) -> &str {
     }
 }
 
+/// Writes a sentence whose condition a reader does not need, the condition's citation going with its decision and code,
+/// shown only under `--code`.
+pub fn quiet(sentence: &str, condition: &Condition) -> String {
+    format!("{}. · {}{}", sentence.trim_end_matches('.'), cited(condition), code(condition))
+}
+
 /// Writes a sentence with its condition: the sentence and the condition's citation, then its decision and code.
 pub fn line(sentence: &str, condition: &Condition) -> String {
     format!("{} {}.{}", sentence.trim_end_matches('.'), cited(condition), code(condition))
