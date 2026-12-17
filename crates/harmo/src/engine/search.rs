@@ -48,6 +48,8 @@ use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::memory::pitch::{PITCH, PitchMemory};
 use crate::offers::offer::pool::SharedPools;
 use crate::score::slicing::Slice;
+use crate::score::texture::TextureAnalysis;
+use std::sync::Arc;
 use step::Search;
 use timing::{SearchPart, SearchTiming, Stopwatch};
 
@@ -162,6 +164,9 @@ pub struct Config {
     /// The order in which the search that holds a listener state takes the histories proposed at a slice, merges
     /// them and stores their pasts, for the tests that show it decides nothing (`listener::order`).
     pub listener_order: listener::order::Order,
+    /// Reads the texture of the piece, the voices a passage implies, before the search
+    /// (docs/design/listener-state.md, "Texture"). No condition reads it yet; `harmo explain` reports it.
+    pub texture_analysis: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -238,6 +243,7 @@ impl Default for Config {
             listener_alternatives: 0,
             listener_key_set: false,
             listener_order: listener::order::Order::Proposed,
+            texture_analysis: false,
         }
     }
 }
@@ -265,6 +271,9 @@ pub struct Analysis {
     pub holding: Vec<audit::SliceAudit>,
     /// The pools from which readings were offered last, shared by the readers of a moment (`OfferPool::for_offers`).
     pub offer_pools: SharedPools,
+    /// The texture of the whole piece, where `Config::texture_analysis` is set. What it finds at a slice reads no
+    /// note after the report point it is asked at.
+    pub texture: Option<Arc<TextureAnalysis>>,
 }
 
 impl Analysis {
@@ -282,6 +291,7 @@ impl Analysis {
             safety_stops: self.safety_stops.iter().filter(|s| s.slice <= last).copied().collect(),
             holding: self.holding.iter().take(last + 1).cloned().collect(),
             offer_pools: SharedPools::default(),
+            texture: self.texture.clone(),
         }
     }
 }
@@ -509,7 +519,18 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
-    Analysis { layers, settled: ranking, pruned, candidate_cuts, timing, safety_stops, holding, offer_pools }
+    let texture = config.texture_analysis.then(|| Arc::new(TextureAnalysis::new(slices)));
+    Analysis {
+        layers,
+        settled: ranking,
+        pruned,
+        candidate_cuts,
+        timing,
+        safety_stops,
+        holding,
+        offer_pools,
+        texture,
+    }
 }
 
 /// Ranks the hypotheses left at the end by their scores once their last segments are closed, best first.

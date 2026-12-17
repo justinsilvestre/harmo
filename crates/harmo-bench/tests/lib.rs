@@ -30,3 +30,4 @@ mod settings;
 mod shared_reading;
 mod surface;
 mod sweep;
+mod texture_analysis_properties;

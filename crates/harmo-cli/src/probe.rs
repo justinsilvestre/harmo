@@ -12,6 +12,7 @@ pub mod lost;
 pub mod nonchord_tones;
 pub mod ranked_low;
 pub mod recovery;
+pub mod texture;
 
 use crate::args::Args;
 use crate::config::eval_config;

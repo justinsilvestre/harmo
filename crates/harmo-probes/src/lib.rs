@@ -16,3 +16,4 @@ pub mod nonchord_tones;
 pub mod oracle;
 pub mod ranked_low;
 pub mod recovery;
+pub mod texture_analysis;

@@ -6,4 +6,5 @@ mod meter;
 mod model;
 mod musicxml;
 mod numbering;
+mod texture;
 mod thin_texture;
