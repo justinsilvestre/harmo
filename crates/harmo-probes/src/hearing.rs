@@ -1,7 +1,7 @@
 //! A probe of the texture's hearing (`harmo::score::texture`) against the main expert's chords, before any chord
 //! condition reads it (docs/design/listener-state.md, build order step 1). At each slice the expert labels with a
 //! triad or seventh chord, and over each of the expert's chords as a whole, it counts, for the notes sounding and
-//! for the notes heard under each reading of the test that a line moves on its own: how often the expert's triad is whole, how often a
+//! for the notes heard: how often the expert's triad is whole, how often a
 //! triad outside the expert's chord is whole, how often the lowest note is the expert's bass, and how often a note
 //! struck before the expert's chord began is still sounding or heard, in all and among notes outside the chord.
 
@@ -10,7 +10,7 @@ use harmo::pitch::pitch_class;
 use harmo::score::frames::FRAME;
 use harmo::score::lines::onset_index;
 use harmo::score::slicing::Slice;
-use harmo::score::texture::{AloneTest, HeardNote, Hearing, Why};
+use harmo::score::texture::{HeardNote, Hearing, Why};
 use harmo::theory::chord::Quality;
 use harmo::theory::label::Label;
 use harmo_bench::runner::BenchPiece;
@@ -20,13 +20,16 @@ use rayon::prelude::*;
 pub const MEASURES: [&str; 5] =
     ["expert triad whole", "other triad whole", "expert bass lowest", "note carried", "outside note carried"];
 
-/// The counts of one piece: slices, spans, then for each condition, the notes sounding and then the hearing under
-/// each test given, the counts of `MEASURES` per slice and then per span.
+/// The ways of hearing compared: the notes sounding alone, then the hearing.
+pub const CONDITIONS: [&str; 2] = ["sounding", "heard"];
+
+/// The counts of one piece: slices, spans, then for each condition the counts of `MEASURES` per slice and then per
+/// span.
 #[derive(Clone, Debug)]
 pub struct PieceCounts {
     pub id: String,
     pub counts: Vec<f64>,
-    /// Places where the hearing under the first test differs from the notes sounding in a way the measures count
+    /// Places where the hearing differs from the notes sounding in a way the measures count
     /// against it: the slice's place, the expert's label, the measure, and the notes heard.
     pub places: Vec<(String, String, &'static str, String)>,
 }
@@ -36,9 +39,9 @@ pub fn column(condition: usize, measure: usize, per_span: bool) -> usize {
     2 + condition * 2 * MEASURES.len() + usize::from(per_span) * MEASURES.len() + measure
 }
 
-/// Counts every piece under each test, the report point `lag` quarter notes after each slice.
-pub fn probe(pieces: &[BenchPiece], lag: f64, tests: &[AloneTest]) -> Vec<PieceCounts> {
-    pieces.par_iter().map(|piece| piece_counts(piece, lag, tests)).collect()
+/// Counts every piece, the report point `lag` quarter notes after each slice.
+pub fn probe(pieces: &[BenchPiece], lag: f64) -> Vec<PieceCounts> {
+    pieces.par_iter().map(|piece| piece_counts(piece, lag)).collect()
 }
 
 /// The expert's chord at a slice: its triad's pitch classes, all its pitch classes, and its bass's.
@@ -60,10 +63,10 @@ fn expert_at(labels: &[Option<Label>], slice: &Slice) -> Option<Expert> {
     has_triad.then(|| Expert { label, triad: members[..3].to_vec(), members, bass })
 }
 
-fn piece_counts(piece: &BenchPiece, lag: f64, tests: &[AloneTest]) -> PieceCounts {
+fn piece_counts(piece: &BenchPiece, lag: f64) -> PieceCounts {
     let slices = &piece.slices;
-    let hearings: Vec<Hearing> = tests.iter().map(|&test| Hearing::new(slices, test)).collect();
-    let conditions = 1 + tests.len();
+    let hearing = Hearing::new(slices);
+    let conditions = CONDITIONS.len();
     let labels = &piece.analyses[0].1;
     let mut counts = vec![0.0; column(conditions, 0, false)];
     let mut places = Vec::new();
@@ -87,7 +90,7 @@ fn piece_counts(piece: &BenchPiece, lag: f64, tests: &[AloneTest]) -> PieceCount
         for condition in 0..conditions {
             let heard = match condition {
                 0 => sounding(slices, index),
-                _ => hearings[condition - 1].heard_at(slices, index, report),
+                _ => hearing.heard_at(slices, index, report),
             };
             let measured = measure(&expert, &heard, (slices, index, start));
             for (m, &is) in measured.iter().enumerate() {
@@ -103,7 +106,7 @@ fn piece_counts(piece: &BenchPiece, lag: f64, tests: &[AloneTest]) -> PieceCount
         }
         let worse = [(1, true), (2, false), (4, true)];
         for (m, worse_when) in worse {
-            if found.len() > 1 && found[1].0[m] == worse_when && found[0].0[m] != worse_when {
+            if found[1].0[m] == worse_when && found[0].0[m] != worse_when {
                 let place = harmo_bench::compare_runs::position::place_at(&piece.measures, slice.start);
                 let label = harmo_bench::offered::lists::label_text(&expert.label);
                 places.push((place.unwrap_or_default(), label, MEASURES[m], notes_text(&found[1].1)));

@@ -1,7 +1,7 @@
 //! The notes heard at each slice: those sounding, and those an implied voice holds after they stop, up to the
 //! line's return to them or the end of their turn (docs/design/listener-state.md, decisions 34 and 35).
 
-use super::figure::{AloneTest, Ending, Figures, Return, Turn, figures};
+use super::figure::{Ending, Figures, Return, Turn, figures};
 use super::line_notes::{LineNote, LineNotes, line_notes, line_of};
 use crate::score::slicing::{Slice, SliceNote};
 use std::collections::HashMap;
@@ -70,9 +70,9 @@ pub struct StoppedNote {
 
 impl Hearing {
     /// Reads the texture of `slices`.
-    pub fn new(slices: &[Slice], test: AloneTest) -> Hearing {
+    pub fn new(slices: &[Slice]) -> Hearing {
         let lines = line_notes(slices);
-        let figures = figures(slices, &lines, test);
+        let figures = figures(slices, &lines);
         let voices = implied_voices(&lines, &figures);
         let mut covering = vec![Vec::new(); slices.len()];
         for (index, voice) in voices.iter().enumerate() {
@@ -84,7 +84,7 @@ impl Hearing {
     }
 
     /// Returns the notes heard at slice `at` once slice `report` has sounded: those sounding, lowest first, then
-    /// the implied voices whose return has sounded by `report` and whose turn has not ended by then.
+    /// the implied voices shown by `report` and whose turn has not ended by then.
     pub fn heard_at(&self, slices: &[Slice], at: usize, report: usize) -> Vec<HeardNote> {
         let sounding = slices[at].notes.iter().map(|&note| HeardNote { note, why: Why::Sounding });
         let implied = self.voices_at(at, report).filter(|(_, stop)| stop.is_none()).map(|(voice, _)| {
@@ -97,7 +97,7 @@ impl Hearing {
         sounding.chain(implied).collect()
     }
 
-    /// Returns the implied voices whose return has sounded by `report` but which a turn's end heard by then stops
+    /// Returns the implied voices shown by `report` but which a turn's end heard by then stops
     /// before slice `at`.
     pub fn stopped_at(&self, at: usize, report: usize) -> Vec<StoppedNote> {
         self.voices_at(at, report)
@@ -108,7 +108,7 @@ impl Hearing {
             .collect()
     }
 
-    /// Returns the implied voices over slice `at` whose return has sounded by `report`, each with the first stop
+    /// Returns the implied voices over slice `at` shown by `report`, each with the first stop
     /// heard by then that falls at or before `at`.
     fn voices_at(&self, at: usize, report: usize) -> impl Iterator<Item = (&ImpliedVoice, Option<Stop>)> {
         let covering = self.covering.get(at).map_or(&[][..], |c| &c[..]);

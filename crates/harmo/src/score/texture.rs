@@ -7,5 +7,4 @@ pub mod figure;
 pub mod hearing;
 pub mod line_notes;
 
-pub use figure::AloneTest;
 pub use hearing::{HeardNote, Hearing, Why};

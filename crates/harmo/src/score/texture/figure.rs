@@ -21,34 +21,12 @@ pub struct Return {
     pub note: usize,
     /// The note that comes back to it.
     pub by: usize,
-    /// Whether the line moved on its own between them, so that the note is heard sounding to its return.
+    /// Whether every note after the note, up to the return, was struck alone, and the pattern of leaps between
+    /// them came round again, so that the note is heard sounding to its return.
     pub is_implied_voice: bool,
-    /// The slice from which the implied voice is shown: the return's, or, where `AloneTest::repetition` asks for
-    /// the pattern to come round again, the slice where it does.
+    /// The slice from which the implied voice is shown: the return's, or the one after it where the pattern comes
+    /// round again.
     pub shown_at: usize,
-}
-
-/// How decision 34's test that a line moves on its own is read, held open by `texture_alt_moves_alone`: each field
-/// is one bit of the setting.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct AloneTest {
-    /// (a) The pattern of leaps from the note to its return has come round again: the line leapt the same way to
-    /// the note as from it, or leaps from the return as it leapt from the note (Temperley 2001, p. 91).
-    pub repetition: bool,
-    /// (b) Every note after the note, up to its return, is struck alone, not only one of them.
-    pub every_note: bool,
-}
-
-impl AloneTest {
-    pub fn from_setting(bits: u8) -> AloneTest {
-        AloneTest { repetition: bits & 1 != 0, every_note: bits & 2 != 0 }
-    }
-
-    /// Reads whether the notes struck after the note, up to the return, pass, given whether any and whether all of
-    /// them were struck alone.
-    fn passes(&self, (any, all): (bool, bool)) -> bool {
-        if self.every_note { all } else { any }
-    }
 }
 
 /// A turn of a figure: from its first note to the note that ends it.
@@ -71,11 +49,11 @@ pub enum Ending {
 }
 
 /// Returns the figures of every line.
-pub fn figures(slices: &[Slice], lines: &LineNotes, test: AloneTest) -> Figures {
+pub fn figures(slices: &[Slice], lines: &LineNotes) -> Figures {
     let mut figures = Figures::default();
     for (line, strikes) in &lines.strikes {
         let mut begins_turn = vec![false; strikes.len()];
-        let figure = Figure { slices, lines, line: *line, strikes, test };
+        let figure = Figure { slices, lines, line: *line, strikes };
         for start in 0..strikes.len() {
             figure.scan(start, &mut begins_turn, &mut figures);
         }
@@ -89,7 +67,6 @@ struct Figure<'a> {
     lines: &'a LineNotes,
     line: Line,
     strikes: &'a [Strike],
-    test: AloneTest,
 }
 
 impl Figure<'_> {
@@ -98,15 +75,13 @@ impl Figure<'_> {
     fn scan(&self, start: usize, begins_turn: &mut [bool], figures: &mut Figures) {
         let Some(first) = single_note(&self.strikes[start]) else { return };
         let notes = &self.lines.notes;
-        let (mut alone, mut nothing_lower, mut previous) = ((false, true), true, first);
+        let (mut all_alone, mut nothing_lower, mut previous) = (true, true, first);
         for at in start + 1..self.strikes.len() {
             let Some(next) = self.leap_to(previous, at) else { return };
-            let is_alone = self.is_struck_alone(notes[next].onset);
-            alone = (alone.0 || is_alone, alone.1 && is_alone);
+            all_alone &= self.is_struck_alone(notes[next].onset);
             if matches!(motion(&notes[first].note, &notes[next].note), Motion::Same | Motion::Step(_)) {
-                let shown_at =
-                    if self.test.repetition { self.repeated(start, at) } else { Some(notes[next].onset) };
-                let is_implied_voice = self.test.passes(alone) && shown_at.is_some();
+                let shown_at = self.repeated(start, at);
+                let is_implied_voice = all_alone && shown_at.is_some();
                 let shown_at = shown_at.unwrap_or(notes[next].onset);
                 figures.returns.push(Return { note: first, by: next, is_implied_voice, shown_at });
                 if nothing_lower {
