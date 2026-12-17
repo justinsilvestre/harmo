@@ -83,7 +83,7 @@ impl ChordRules {
 
     /// Prints each chord that the resolution proposer's test of the pitches held (`chord.propose_resolution.holds`)
     /// keeps from being proposed at the slice, which no proposer proposes there now but the test of any two pitches
-    /// would.
+    /// would, as `FIRE resolution_held AT AT ROOT:THIRD:QUALITY` (`fires::print_chord`, with the chord's quality).
     fn report_held_resolutions(&self, slices: &[Slice], index: usize, chords: &[Chord]) {
         let proposers = self.proposers.iter().zip(&self.proposer_ids);
         let loose = |(&(propose, ref params), &id): (&(ProposeChordsFn, Box<[f64]>), &&str)| match id {
@@ -94,11 +94,10 @@ impl ChordRules {
         before.sort();
         before.dedup();
         for chord in before.into_iter().filter(|chord| !chords.contains(chord)) {
-            crate::engine::search::listener::fires::print_chord(
-                "resolution_held",
-                slices[index].start,
-                chord,
-            );
+            let mut members = chord.members().map(crate::pitch::pitch_class);
+            let (root, third) = (members.next().unwrap_or(0), members.next().unwrap_or(0));
+            let at = slices[index].start;
+            eprintln!("FIRE resolution_held {at} {at} {root}:{third}:{:?}", chord.quality);
         }
     }
 
