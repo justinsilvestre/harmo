@@ -2,14 +2,11 @@
 //! `offers::evidence` chooses the readings offered.
 
 use crate::engine::model::{KeyHypothesisId, KeySegment};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::engine::search::listener::fires;
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
 use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
-use crate::score::slicing::{Slice, SliceNote};
-use crate::score::texture::TextureAnalysis;
+use crate::score::slicing::Slice;
 use crate::score::thin_texture::{MOST_SOUNDING_TOGETHER, states_chord};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Key, all_keys};
@@ -185,19 +182,9 @@ impl MomentNotes {
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
         let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
-        let untextured = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
-        let is_identified = |span| match heard.texture() {
-            Some(analysis) => identified_in_texture(heard, analysis, label.chord(), span),
-            None => untextured(span),
-        };
-        let is_bass = || {
-            self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass())
-        };
-        let borne = is_bass() && spans.into_iter().flatten().any(is_identified);
-        if heard.texture().is_some() && fires::is_on() && is_bass() {
-            report_bearing(heard, label, borne, spans.into_iter().flatten().any(untextured));
-        }
-        borne
+        let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
+        (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))
+            && spans.into_iter().flatten().any(is_identified)
     }
 
     /// Reports whether a reading's bass is the bass heard at the moment: the lowest note sounding, or, in a rest,
@@ -342,43 +329,6 @@ fn identifying_members_sound(chord: Chord, classes: PcSet) -> bool {
     let is_perfect_fifth = |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
     let sounds = |tpc: Tpc| classes & 1 << pitch_class(tpc) != 0;
     chord.members().enumerate().all(|(i, member)| sounds(member) || (i == 2 && is_perfect_fifth(member)))
-}
-
-/// Prints where reading the texture bears out a reading the notes sounding do not (`bearout_admits`), or the other
-/// way (`bearout_drops`), with `HARMO_LISTENER_FIRES` set: `FIRE KIND AT AT KEY:FIGURE`.
-fn report_bearing(heard: &Heard, label: &Label, borne: bool, untextured: bool) {
-    if borne == untextured {
-        return;
-    }
-    let kind = if borne { "bearout_admits" } else { "bearout_drops" };
-    let at = heard.slices()[heard.now()].start;
-    eprintln!("FIRE {kind} {at} {at} {}:{}", label.key.name().replace(' ', "_"), label.figure());
-}
-
-/// Reports whether the members that identify the chord are heard from slice `first` to slice `last`, as
-/// `identifying_members_sound` reads the notes sounding, reading instead the notes heard in the texture by the report
-/// point, implied voices among them (decision 37); and, for a seventh chord, whether its root and seventh are heard
-/// together at one slice of the span or within one turn of a figure there (`TextureAnalysis::together_at`; decision 39).
-fn identified_in_texture(
-    heard: &Heard,
-    analysis: &TextureAnalysis,
-    chord: Chord,
-    (first, last): (usize, usize),
-) -> bool {
-    let (slices, report) = (heard.slices(), heard.last());
-    let classes = (first..=last).fold(0, |set, at| set | analysis.classes_at(slices, at, report));
-    if !identifying_members_sound(chord, classes) {
-        return false;
-    }
-    let Some(seventh) = chord.members().nth(3).filter(|_| !is_on(Alternative::SeventhApart)) else {
-        return true;
-    };
-    let (root, seventh) = (pitch_class(chord.root), pitch_class(seventh));
-    let has = |group: &[SliceNote], class: u8| group.iter().any(|note| pitch_class(note.tpc) == class);
-    (first..=last).any(|at| {
-        let groups = analysis.together_at(slices, at, report);
-        groups.iter().any(|group| has(group, root) && has(group, seventh))
-    })
 }
 
 /// The pitch classes sounding from slice `first` to slice `last`.

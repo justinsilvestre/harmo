@@ -8,9 +8,7 @@
 //! its implied harmony came into play.
 
 use crate::rules::chord::contradiction::states_no_chord;
-use crate::rules::chord::in_texture::states_no_chord_in_texture;
 use crate::score::slicing::Slice;
-use crate::score::texture::TextureAnalysis;
 use crate::theory::chord::{Chord, Quality};
 
 /// The triads that may hold the notes of a line from the start: a seventh chord is not in play until its root and
@@ -32,26 +30,6 @@ pub fn line_heard(slices: &[Slice], index: usize) -> Option<u16> {
     let mut heard = 0u16;
     for slice in &slices[start..=index] {
         let classes = pitch_classes(slice);
-        heard = if is_held_by_a_triad(heard | classes) { heard | classes } else { classes };
-    }
-    Some(heard)
-}
-
-/// Returns the pitch classes of the line as `line_heard` does, reading the notes heard at each slice, with the
-/// implied voices heard by the report point of slice `index` (decision 13: the notes sounding include the line's
-/// implied voices), and the run of slices where they state no chord (`states_no_chord_in_texture`).
-pub fn line_in_texture(slices: &[Slice], index: usize, analysis: &TextureAnalysis) -> Option<u16> {
-    if !states_no_chord_in_texture(slices, index, analysis) {
-        return None;
-    }
-    let report = crate::heard::lagged_slice(slices, index, crate::rules::chord::ornament_figure::LOOK_AHEAD);
-    let mut start = index;
-    while start > 0 && states_no_chord_in_texture(slices, start - 1, analysis) {
-        start -= 1;
-    }
-    let mut heard = 0u16;
-    for at in start..=index {
-        let classes = analysis.classes_at(slices, at, report);
         heard = if is_held_by_a_triad(heard | classes) { heard | classes } else { classes };
     }
     Some(heard)

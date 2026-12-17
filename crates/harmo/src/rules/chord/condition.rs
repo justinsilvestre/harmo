@@ -44,7 +44,6 @@ impl Ruled {
             Ruled::Unstated(Missing::Seventh) => "seventh chord without its seventh",
             Ruled::Unstated(Missing::Fifth) => "augmented triad without its fifth",
             Ruled::Unstated(Missing::Altered) => "member sounds altered",
-            Ruled::Unstated(Missing::Apart) => "seventh chord whose root and seventh are not heard together",
             Ruled::NoKind => "no kind",
             Ruled::UnansweredAnticipation => "anticipates no chord",
             Ruled::ChangeByLeap => "another chord over a leaping bass",
