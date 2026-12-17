@@ -83,7 +83,7 @@ fn returns(slice: &Slice, chord: Chord, other: u16) -> bool {
 
 /// Returns the note the bass came from: the note before it in its own line, or where its line enters after
 /// silence, the lowest note of the slice before.
-pub(super) fn previous_bass(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<SliceNote> {
+fn previous_bass(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<SliceNote> {
     match previous_in_line(slices, index, bass) {
         Adjacent::Note { slice, index } => Some(slices[slice].notes[index]),
         _ => index.checked_sub(1).and_then(|i| slices[i].bass()).copied(),

@@ -17,10 +17,12 @@ use harmo_bench::manifest::Manifest;
 use std::path::Path;
 
 const K_333_2: &str = "piano-sonatas-mozart-wolfgang-amadeus-k333-2";
+const K_279_1: &str = "piano-sonatas-mozart-wolfgang-amadeus-k279-1";
 
 /// Line-of-fifths spellings of the roots checked.
 const C: i32 = 0;
 const F: i32 = -1;
+const G: i32 = 1;
 
 #[test]
 fn no_c_chord_is_heard_over_the_f_bass_of_k_333_ii_m35() {
@@ -34,6 +36,21 @@ fn f_minor_is_still_heard_over_the_f_bass_of_k_333_ii_m35() {
     let offered = offered_with_setting(K_333_2, "38", ("35", 1.0));
     let tonic =
         offered.map(|labels| labels.iter().any(|label| label.chord() == Chord::new(F, Quality::Minor)));
+    assert_eq!(tonic, Some(true));
+}
+
+#[test]
+fn no_g_chord_is_heard_over_the_c_bass_of_k_279_i_m15() {
+    let offered = offered_with_setting(K_279_1, "17", ("15", 1.0));
+    let dominant = offered.map(|labels| labels.iter().any(|label| is_dominant_on(label, G)));
+    assert_eq!(dominant, Some(false));
+}
+
+#[test]
+fn c_major_is_still_heard_over_the_c_bass_of_k_279_i_m15() {
+    let offered = offered_with_setting(K_279_1, "17", ("15", 1.0));
+    let tonic =
+        offered.map(|labels| labels.iter().any(|label| label.chord() == Chord::new(C, Quality::Major)));
     assert_eq!(tonic, Some(true));
 }
 
