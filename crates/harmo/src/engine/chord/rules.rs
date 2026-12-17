@@ -64,7 +64,7 @@ impl ChordRules {
         chord: Chord,
     ) -> Vec<(&'static str, Vec<Unproposed>)> {
         let resolution = self.proposer_ids.iter().position(|&id| id == "chord.propose_resolution");
-        let params = resolution.map_or(&[0.0][..], |at| &self.proposers[at].1[..]);
+        let params = resolution.map_or(&[0.0, 0.0][..], |at| &self.proposers[at].1[..]);
         crate::rules::chord::proposal::unproposed(slices, index, chord, params)
     }
 
@@ -87,7 +87,7 @@ impl ChordRules {
     fn report_held_resolutions(&self, slices: &[Slice], index: usize, chords: &[Chord]) {
         let proposers = self.proposers.iter().zip(&self.proposer_ids);
         let loose = |(&(propose, ref params), &id): (&(ProposeChordsFn, Box<[f64]>), &&str)| match id {
-            "chord.propose_resolution" => propose(slices, index, &[0.0]),
+            "chord.propose_resolution" => propose(slices, index, &[0.0, 0.0]),
             _ => propose(slices, index, params),
         };
         let mut before: Vec<Chord> = proposers.flat_map(loose).collect();

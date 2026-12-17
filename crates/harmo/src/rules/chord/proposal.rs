@@ -43,7 +43,7 @@ pub const RULES: &[Rule] = &[
         principles: &[],
         explainers: &[],
         default_weight: 1.0,
-        params: &[HELD_RESOLUTIONS],
+        params: &[HELD_RESOLUTIONS, DISSONANT_ONLY],
         hooks: &[Hook::Chord(ChordHook::Propose(propose_resolutions))],
     },
     Rule {
@@ -92,11 +92,22 @@ const HELD_RESOLUTIONS: Param = Param {
                  both measured; 0 is the test before either, kept as the default",
 };
 
+/// Whether only the upper notes dissonant with the bass count as resolving, 1, or every upper note that moves by step,
+/// 0.
+const DISSONANT_ONLY: Param = Param {
+    index: 1,
+    name: "dissonant",
+    default: 0.0,
+    unit: "switch",
+    provenance: "cited: KPA p. 195 (the suspension is the primary source of dissonance on the accented beat) for 1; \
+                 0 is the test before it, kept as the default",
+};
+
 /// Names, on a beat, the chords that hold the bass and every pitch the upper notes resolve into,
 /// each with `KEPT_READINGS` readings to keep.
 fn keep_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<(Chord, usize)> {
     let Some(bass) = beat_bass(&slices[index]) else { return vec![] };
-    let resolved = upper_resolutions(slices, index, bass);
+    let resolved = upper_resolutions(slices, index, bass, false);
     if resolved.iter().all(|(_, to)| to.is_none()) {
         return vec![];
     }
@@ -118,7 +129,7 @@ const RESOLUTION_LEVEL: u8 = 2;
 /// and that hold the pitches `HELD_RESOLUTIONS` asks for.
 fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
     let Some(bass) = beat_bass(&slices[index]) else { return vec![] };
-    let resolved = upper_resolutions(slices, index, bass);
+    let resolved = upper_resolutions(slices, index, bass, DISSONANT_ONLY.read(params) != 0.0);
     if resolved.iter().all(|(_, to)| to.is_none()) {
         return vec![];
     }
@@ -131,10 +142,25 @@ fn beat_bass(slice: &Slice) -> Option<&SliceNote> {
     slice.bass().filter(|_| is_beat)
 }
 
-/// Returns each upper note's pitch with the pitch it moves to by step within the look-ahead, if it does.
-fn upper_resolutions(slices: &[Slice], index: usize, bass: &SliceNote) -> Vec<(Tpc, Option<Tpc>)> {
+/// Returns each upper note's pitch with the pitch it moves to by step within the look-ahead, if it does and, with
+/// `dissonant_only`, it is dissonant with the bass.
+fn upper_resolutions(
+    slices: &[Slice],
+    index: usize,
+    bass: &SliceNote,
+    dissonant_only: bool,
+) -> Vec<(Tpc, Option<Tpc>)> {
     let upper = slices[index].notes.iter().filter(|n| n.midi != bass.midi);
-    upper.map(|n| (n.tpc, resolution(slices, index, n).map(|(_, to)| to.tpc))).collect()
+    let counts = |note: &SliceNote| !dissonant_only || is_dissonant(note, bass);
+    let moved =
+        |note: &SliceNote| resolution(slices, index, note).map(|(_, to)| to.tpc).filter(|_| counts(note));
+    upper.map(|n| (n.tpc, moved(n))).collect()
+}
+
+/// Reports whether an upper note is dissonant with the bass: a second, fourth, tritone or seventh above it, compounds
+/// included.
+fn is_dissonant(note: &SliceNote, bass: &SliceNote) -> bool {
+    [1, 2, 5, 6, 10, 11].contains(&(note.midi - bass.midi).rem_euclid(12))
 }
 
 /// Returns the chords that hold the bass, at least two of the pitches sounding once each note that moves has
@@ -198,7 +224,7 @@ pub fn unproposed(
             tests.push(Unproposed::SingleLine);
         }
         if let Some(bass) = slice.bass() {
-            let resolved = upper_resolutions(slices, index, bass);
+            let resolved = upper_resolutions(slices, index, bass, DISSONANT_ONLY.read(params) != 0.0);
             if resolved.iter().all(|(_, to)| to.is_none()) {
                 let upper = slice.notes.iter().filter(|n| n.midi != bass.midi);
                 let at_edge = upper.into_iter().any(|n| resolves_at_edge(slices, index, n));
@@ -290,7 +316,7 @@ mod tests {
             ),
         ];
         let tonic = Chord::new(tpc_from_name("Eb").unwrap(), Quality::Major);
-        assert!(propose_resolutions(&slices, 0, &[0.0]).contains(&tonic));
+        assert!(propose_resolutions(&slices, 0, &[0.0, 0.0]).contains(&tonic));
     }
 
     /// F, B♭, E and G on a weak slice, the B♭ and G moving by step to A and F at a slice that starts a hair past two
@@ -308,8 +334,8 @@ mod tests {
         slices[0].duration = 2.0 + 1e-9;
         let f_major = Chord::new(tpc_from_name("F").unwrap(), Quality::Major);
         assert!(!propose_templates(&slices, 0, &[]).contains(&f_major));
-        assert!(!propose_resolutions(&slices, 0, &[0.0]).contains(&f_major));
-        let misses = unproposed(&slices, 0, f_major, &[0.0]);
+        assert!(!propose_resolutions(&slices, 0, &[0.0, 0.0]).contains(&f_major));
+        let misses = unproposed(&slices, 0, f_major, &[0.0, 0.0]);
         assert_eq!(
             misses,
             vec![
@@ -366,7 +392,7 @@ mod tests {
     fn a_chord_that_lacks_a_note_the_voices_move_to_is_proposed_only_by_the_looser_test() {
         let e_minor = Chord::new(tpc_from_name("E").unwrap(), Quality::Minor);
         let slices = moving_off_a_dominant();
-        let proposed = |holds: f64| propose_resolutions(&slices, 0, &[holds]).contains(&e_minor);
+        let proposed = |holds: f64| propose_resolutions(&slices, 0, &[holds, 0.0]).contains(&e_minor);
         assert_eq!([proposed(0.0), proposed(1.0), proposed(2.0)], [true, false, false]);
     }
 
@@ -378,7 +404,35 @@ mod tests {
         slices[1].notes =
             vec![note("B", 47, false), note("B", 59, false), note("C#", 61, true), note("F#", 66, false)];
         let half_diminished = Chord::new(tpc_from_name("C#").unwrap(), Quality::HalfDiminishedSeventh);
-        let proposed = |holds: f64| propose_resolutions(&slices, 0, &[holds]).contains(&half_diminished);
+        let proposed = |holds: f64| propose_resolutions(&slices, 0, &[holds, 0.0]).contains(&half_diminished);
         assert_eq!([proposed(1.0), proposed(2.0)], [true, false]);
+    }
+
+    /// The same beat: none of B, D♯ and F♯ is dissonant with the B below, so with only dissonant notes counted nothing
+    /// resolves there.
+    #[test]
+    fn a_beat_whose_moving_notes_are_consonant_with_the_bass_proposes_nothing_when_only_dissonances_resolve()
+    {
+        let slices = moving_off_a_dominant();
+        assert!(propose_resolutions(&slices, 0, &[0.0, 1.0]).is_empty());
+    }
+
+    /// The beat of K. 333/ii, m. 75: A♭ and D over E♭ are dissonant with it, so E♭ major is still proposed.
+    #[test]
+    fn a_beat_whose_dissonances_resolve_proposes_their_chord_when_only_dissonances_resolve() {
+        let slices = vec![
+            slice(
+                0.0,
+                vec![note("Eb", 51, true), note("Ab", 68, true), note("D", 74, true), note("F", 77, true)],
+                4,
+            ),
+            slice(
+                1.0,
+                vec![note("Eb", 51, false), note("G", 67, true), note("Eb", 75, true), note("G", 79, true)],
+                2,
+            ),
+        ];
+        let tonic = Chord::new(tpc_from_name("Eb").unwrap(), Quality::Major);
+        assert!(propose_resolutions(&slices, 0, &[1.0, 1.0]).contains(&tonic));
     }
 }
