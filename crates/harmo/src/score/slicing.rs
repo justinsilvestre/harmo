@@ -1,6 +1,6 @@
 //! Cuts a score into "salami slices": maximal spans during which no note starts or stops.
 
-use super::meter::metric_level;
+use super::meter::{ShortMeasures, metric_level_among};
 use super::model::{KeySignature, Measure, Note, Offset, Score};
 use crate::pitch::Tpc;
 use serde::Serialize;
@@ -11,9 +11,12 @@ const EPSILON: f64 = 1e-6;
 /// enough that a time moves far less than `EPSILON`.
 const GRID: f64 = (1u64 << 24) as f64;
 
-/// How the slicing reckons the score's time. The default reckons it as the score's reader gives it.
+/// How the slicing reckons the score's time and metre. The default reckons them as `metric_level` and the score's
+/// reader give them.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Reckoning {
+    /// Which short measures are measured from their end, as upbeats.
+    pub short_measures: ShortMeasures,
     /// Places every slice time on a fixed fine grid. The score's reader sums written durations as floating-point
     /// numbers, so that the same written distance between two times can come out a little more or less than
     /// written (two quarter notes as 2.00000000000003, after triplets), and a comparison with a written distance
@@ -79,10 +82,10 @@ pub fn slice_score(score: &Score) -> Vec<Slice> {
     slice_score_with(score, Reckoning::default())
 }
 
-/// Slices the score as `slice_score` does, reckoning its time as `reckoning` says.
+/// Slices the score as `slice_score` does, reckoning its time and metre as `reckoning` says.
 pub fn slice_score_with(score: &Score, reckoning: Reckoning) -> Vec<Slice> {
     let times = breakpoints(score, reckoning.grid_times);
-    let level_at = |time: Offset| level_at(&score.measures, time);
+    let level_at = |time: Offset| level_at(&score.measures, time, reckoning.short_measures);
     let mut order: Vec<usize> = (0..score.notes.len()).collect();
     order.sort_by(|&a, &b| score.notes[a].onset.total_cmp(&score.notes[b].onset));
     let mut next = 0;
@@ -169,9 +172,9 @@ fn mark_later_endings(slices: &mut [Slice], score: &Score) {
     }
 }
 
-fn level_at(measures: &[Measure], time: Offset) -> u8 {
-    let measure = measure_at(measures, time);
-    measures.get(measure).map_or(0, |m| metric_level(m, time - m.start))
+fn level_at(measures: &[Measure], time: Offset, short: ShortMeasures) -> u8 {
+    let index = measure_at(measures, time);
+    measures.get(index).map_or(0, |m| metric_level_among(measures, index, time - m.start, short))
 }
 
 /// Returns the index of the measure containing a time.

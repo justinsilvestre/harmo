@@ -18,7 +18,7 @@ const PIECE: &str = "quartets-beethoven-ludwig-van-op095-1";
 fn the_dominant_seventh_under_an_appoggiatura_is_offered_in_op_95_i() {
     let Some(manifest) = corpus_manifest().filter(|_| is_evidence_run(PIECE)) else { return };
     let score = read_piece(&manifest, PIECE);
-    let slices = slice_score_with(&score, Reckoning { grid_times: true });
+    let slices = slice_score_with(&score, Reckoning { grid_times: true, ..Reckoning::default() });
     let measure = score.measures.iter().position(|m| m.number == "96").expect("the measure is there");
     let at = slices.iter().position(|s| s.measure == measure).expect("the measure sounds");
     let (rules, config) = listener_states_setup();

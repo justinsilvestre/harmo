@@ -12,7 +12,7 @@ use harmo::score::texture::{TextureAnalysis, Why};
 use std::path::Path;
 
 /// Prints each slice from the first measure named to the last, with its place, metric level and notes, the score
-/// sliced as the settings given say (`--grid-times`).
+/// sliced as the settings given say (`--short-measures`, `--grid-times`).
 /// A note struck with the slice is marked `*`; one held from before is not. With `--texture`, each slice is followed
 /// by the notes the implied voices found there besides the notes sounding, and those a turn's end stops, as found once the
 /// readings of the slice are offered (`--offer-lag`, two quarter notes by default).

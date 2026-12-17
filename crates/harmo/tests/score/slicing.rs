@@ -33,7 +33,7 @@ fn as_read_two_slices_two_quarter_notes_apart_can_be_reckoned_further_apart() {
 
 #[test]
 fn on_the_grid_two_slices_two_quarter_notes_apart_are_exactly_that_far_apart() {
-    let slices = slice_score_with(&drifted_score(), Reckoning { grid_times: true });
+    let slices = slice_score_with(&drifted_score(), Reckoning { grid_times: true, ..Reckoning::default() });
     let starts: Vec<f64> = slices.iter().filter(|s| !s.notes.is_empty()).map(|s| s.start).collect();
     assert!(starts[0] + 2.0 <= starts[1]);
 }
