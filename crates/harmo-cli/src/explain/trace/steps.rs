@@ -103,8 +103,13 @@ pub fn chain(traced: &Traced, record: &Record, music: Music) -> Vec<String> {
         reading_over_bass(&target.reading),
         music.place(target.at),
     )];
+    let unsuggested = unsuggested(record, music);
     if !is_offered {
-        lines.push(format!("- {}", ending(record, music)));
+        let summary = match &unsuggested {
+            Some(clause) => format!("Summary: {clause}"),
+            None => ending(record, music),
+        };
+        lines.push(format!("- {summary}"));
     }
     let first_held = record.onward.iter().find(|o| o.states > 0).map(|o| o.slice);
     let steps = match first_held {
@@ -115,12 +120,80 @@ pub fn chain(traced: &Traced, record: &Record, music: Music) -> Vec<String> {
         }
         None => unheld_path(record, music),
     };
-    let steps = steps.into_iter().chain(offering(traced, record, music, is_offered));
+    let earlier = unsuggested.map(|_| format!("Earlier, before {}:", music.place(target.at)));
+    let steps = earlier.into_iter().chain(steps).chain(offering(traced, record, music, is_offered));
     lines.extend(steps.map(|step| match step.starts_with("  ") {
         true => step,
         false => format!("- {step}"),
     }));
     lines
+}
+
+/// Where no interpretation hears the reading at the moment and the notes there do not suggest its chord, says so, with
+/// the test each proposer failed there, as one clause with its citation.
+fn unsuggested(record: &Record, music: Music) -> Option<String> {
+    let target = record.target;
+    let held = record.onward.iter().any(|o| o.slice == target.at && o.states > 0);
+    let proposal = record.proposals.iter().find(|p| p.slice == target.at)?;
+    if held || proposal.chord {
+        return None;
+    }
+    let chord = target.reading.chord();
+    let misses = harmo::rules::chord::proposal::unproposed(music.slices, target.at, chord);
+    let sounding: Vec<i32> = music.slices[target.at].notes.iter().map(|n| n.tpc).collect();
+    let says = |&test| unproposed_says(test, (chord, &sounding), music.place(target.at));
+    let reasons: Vec<String> = misses.iter().flat_map(|(_, tests)| tests.iter().map(says)).collect();
+    let ids: Vec<&str> = misses.iter().map(|(id, _)| *id).collect();
+    let sentence = format!(
+        "at {}, the notes do not suggest {}, so no chord begins there as {}: {}",
+        music.where_sounding(target.at),
+        words::chord(chord),
+        reading(&target.reading),
+        reasons.join("; ")
+    );
+    Some(format!("{} {}.{}", sentence, cited(&c::CHORD_PROPOSED), proposers_code(&ids)))
+}
+
+/// Says a test by which the notes of a slice do not suggest a chord.
+fn unproposed_says(
+    test: harmo::rules::chord::proposal::Unproposed,
+    (chord, sounding): (harmo::theory::chord::Chord, &[i32]),
+    place: String,
+) -> String {
+    use harmo::rules::chord::proposal::Unproposed;
+    match test {
+        Unproposed::TooFewPitches { needed, .. } => {
+            let mut members: Vec<i32> =
+                sounding.iter().copied().filter(|&tpc| chord.member_index(tpc).is_some()).collect();
+            members.sort();
+            members.dedup();
+            let named: Vec<String> = members.into_iter().map(words::pitch).collect();
+            let needed = if needed == 1 { "one is" } else { "two are" };
+            match named.as_slice() {
+                [] => "none of its notes sounds there".to_string(),
+                [one] => format!("of its notes only {one} sounds there, where {needed} needed"),
+                notes => format!("of its notes only {} sound there, where {needed} needed", listed(notes)),
+            }
+        }
+        Unproposed::NotOnBeat { .. } => format!(
+            "{place} is not counted as a beat in the score's metre, so the chords its voices move into are not \
+             looked at"
+        ),
+        Unproposed::SingleLine => {
+            "a single line sounds there, so the chords its voices move into are not looked at".to_string()
+        }
+        Unproposed::NothingResolves { at_edge: false } => {
+            "and no upper voice moves by step within two quarter notes".to_string()
+        }
+        Unproposed::NothingResolves { at_edge: true } => {
+            "and the upper voices move by step exactly two quarter notes \
+            later, which the engine reckons as just past the two quarter notes it looks ahead"
+                .to_string()
+        }
+        Unproposed::ResolvesElsewhere => {
+            "and the notes its voices move into do not make this chord over its bass".to_string()
+        }
+    }
 }
 
 /// The summary of the trace of a reading not offered: where its path ended, and by which condition.

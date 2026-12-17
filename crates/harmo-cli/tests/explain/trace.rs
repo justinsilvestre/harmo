@@ -359,3 +359,40 @@ fn the_rules_a_trace_names_as_proposing_a_chord_propose_it_there() {
     }
     assert!(checked > 0);
 }
+
+#[test]
+fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first() {
+    let mut checked = 0;
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        let at = search.slices.len() / 2;
+        let other = offered(&search, at, EARLY_LAG)[0];
+        let rules =
+            harmo::engine::ruleset::RuleSet::new(harmo::rules::default_rules(), &Default::default()).unwrap();
+        let proposed = rules.chord.propose(&search.slices, at);
+        let shifts = [6, 3, -3, 4, -4, 2, -2];
+        let Some(chord) = (shifts.iter())
+            .map(|shift| harmo::theory::chord::Chord::new(other.chord().root + shift, other.chord().quality))
+            .find(|chord| !proposed.contains(chord))
+        else {
+            continue;
+        };
+        let key = harmo::theory::key::Key::new(chord.root, other.key.mode);
+        let label = Label::new(key, None, chord, chord.root);
+        let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
+        let lines = chain(&traced, &traced.record, Music { score: &score, slices: &search.slices });
+        let at_moment = traced.record.proposals.iter().find(|p| p.slice == at).expect("a proposal recorded");
+        assert!(!at_moment.chord, "the record has the chord proposed at the moment");
+        assert!(lines[1].contains("the notes do not suggest"), "not told first: {}", lines[1]);
+        assert_eq!(
+            lines[2],
+            format!("- Earlier, before {}:", Music { score: &score, slices: &search.slices }.place(at))
+        );
+        for (id, tests) in harmo::rules::chord::proposal::unproposed(&search.slices, at, chord) {
+            assert!(!tests.is_empty(), "{id} fails no test");
+            assert!(lines[1].contains(id), "{id} not named: {}", lines[1]);
+        }
+        checked += 1;
+    }
+    assert!(checked > 0);
+}

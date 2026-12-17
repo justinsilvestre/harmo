@@ -6,7 +6,7 @@ use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};
 use crate::pitch::Tpc;
 use crate::rules::chord::ornament_figure::resolution;
 use crate::rules::sources::KOSTKA_PAYNE_ALMEN_2023;
-use crate::score::slicing::Slice;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, QUALITIES};
 
 pub const RULES: &[Rule] = &[
@@ -120,6 +120,74 @@ fn propose_resolutions(slices: &[Slice], index: usize) -> Vec<Chord> {
     templates_of(pitches).into_iter().filter(|chord| chord.member_index(bass.tpc).is_some()).collect()
 }
 
+/// A test by which a proposer did not propose a chord at a slice, for the trace.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Unproposed {
+    /// `chord.propose_templates`: fewer of the slice's pitches belong to the chord than it needs (`needed`).
+    TooFewPitches { matched: usize, needed: usize },
+    /// `chord.propose_resolution`: the slice is weaker than a beat, at this metric level.
+    NotOnBeat { level: u8 },
+    /// `chord.propose_resolution`: the slice sounds one pitch alone.
+    SingleLine,
+    /// `chord.propose_resolution`: no upper note moves by step within the look-ahead. `at_edge` where one does at a
+    /// slice that starts at the look-ahead's end as written but falls just past it as reckoned.
+    NothingResolves { at_edge: bool },
+    /// `chord.propose_resolution`: the notes once resolved, with the bass, do not make the chord.
+    ResolvesElsewhere,
+}
+
+/// Returns, for each proposer that does not propose `chord` at slice `index`, its rule's id and the tests it fails,
+/// in the order it applies them; the resolution proposer's look-ahead is checked as well where the beat test fails.
+pub fn unproposed(slices: &[Slice], index: usize, chord: Chord) -> Vec<(&'static str, Vec<Unproposed>)> {
+    let mut misses = Vec::new();
+    if !propose_templates(slices, index).contains(&chord) {
+        let mut pitches: Vec<Tpc> = slices[index].notes.iter().map(|n| n.tpc).collect();
+        pitches.sort();
+        pitches.dedup();
+        let matched = pitches.iter().filter(|&&p| chord.member_index(p).is_some()).count();
+        let needed = pitches.len().min(2);
+        misses.push(("chord.propose_templates", vec![Unproposed::TooFewPitches { matched, needed }]));
+    }
+    if !propose_resolutions(slices, index).contains(&chord) {
+        let slice = &slices[index];
+        let mut tests = Vec::new();
+        if slice.metric_level < RESOLUTION_LEVEL {
+            tests.push(Unproposed::NotOnBeat { level: slice.metric_level });
+        }
+        if slice.is_single_line() {
+            tests.push(Unproposed::SingleLine);
+        }
+        if let Some(bass) = slice.bass() {
+            let upper: Vec<&SliceNote> = slice.notes.iter().filter(|n| n.midi != bass.midi).collect();
+            let resolved: Vec<(Tpc, Option<Tpc>)> =
+                upper.iter().map(|n| (n.tpc, resolution(slices, index, n).map(|(_, to)| to.tpc))).collect();
+            if resolved.iter().all(|(_, to)| to.is_none()) {
+                let at_edge = upper.iter().any(|n| resolves_at_edge(slices, index, n));
+                tests.push(Unproposed::NothingResolves { at_edge });
+            } else {
+                let pitches = resolved.iter().map(|&(tpc, to)| to.unwrap_or(tpc)).chain([bass.tpc]).collect();
+                let holds_bass = chord.member_index(bass.tpc).is_some();
+                if !holds_bass || !templates_of(pitches).contains(&chord) {
+                    tests.push(Unproposed::ResolvesElsewhere);
+                }
+            }
+        }
+        misses.push(("chord.propose_resolution", tests));
+    }
+    misses
+}
+
+/// Returns whether the note moves by step at a slice that starts at the end of the look-ahead as written, to the
+/// nearest hundredth of a quarter note, but past it as reckoned.
+fn resolves_at_edge(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
+    let limit = slices[index].start + crate::rules::chord::ornament_figure::LOOK_AHEAD;
+    let holds = |s: &Slice| s.notes.iter().any(|n| n.midi == note.midi && !n.attacked);
+    let mut after = slices[index + 1..].iter().skip_while(|s| s.start <= limit && holds(s));
+    let Some(edge) = after.next().filter(|s| s.start > limit && s.start - limit < 0.01) else { return false };
+    let released = !holds(edge);
+    released && edge.notes.iter().any(|n| n.attacked && (1..=2).contains(&(n.midi - note.midi).abs()))
+}
+
 /// Returns every chord template that contains at least two of the pitches, or the only pitch when there is one.
 fn templates_of(mut pitches: Vec<Tpc>) -> Vec<Chord> {
     pitches.sort();
@@ -144,7 +212,6 @@ fn templates_of(mut pitches: Vec<Tpc>) -> Vec<Chord> {
 mod tests {
     use super::*;
     use crate::pitch::tpc_from_name;
-    use crate::score::slicing::SliceNote;
     use crate::theory::chord::Quality;
 
     fn note(name: &str, midi: i32, attacked: bool) -> SliceNote {
@@ -189,6 +256,35 @@ mod tests {
         ];
         let tonic = Chord::new(tpc_from_name("Eb").unwrap(), Quality::Major);
         assert!(propose_resolutions(&slices, 0).contains(&tonic));
+    }
+
+    /// F, B♭, E and G on a weak slice, the B♭ and G moving by step to A and F at a slice that starts a hair past two
+    /// quarter notes later: neither proposer gives F major, and the trace is told each test that failed.
+    #[test]
+    fn a_chord_not_proposed_is_told_by_the_tests_each_proposer_failed() {
+        let mut slices = vec![
+            slice(
+                0.0,
+                vec![note("F", 41, true), note("Bb", 58, true), note("E", 64, true), note("G", 67, true)],
+                0,
+            ),
+            slice(2.0 + 1e-9, vec![note("F", 41, false), note("A", 57, true), note("F", 65, true)], 0),
+        ];
+        slices[0].duration = 2.0 + 1e-9;
+        let f_major = Chord::new(tpc_from_name("F").unwrap(), Quality::Major);
+        assert!(!propose_templates(&slices, 0).contains(&f_major));
+        assert!(!propose_resolutions(&slices, 0).contains(&f_major));
+        let misses = unproposed(&slices, 0, f_major);
+        assert_eq!(
+            misses,
+            vec![
+                ("chord.propose_templates", vec![Unproposed::TooFewPitches { matched: 1, needed: 2 }]),
+                (
+                    "chord.propose_resolution",
+                    vec![Unproposed::NotOnBeat { level: 0 }, Unproposed::NothingResolves { at_edge: true }]
+                ),
+            ]
+        );
     }
 
     /// The same beat keeps the chord its dissonances resolve into, and no chord that lacks one of those pitches.
