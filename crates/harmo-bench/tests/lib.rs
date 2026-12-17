@@ -11,6 +11,7 @@ mod equivalence;
 mod evidence_properties;
 mod grid_times;
 mod headline;
+mod held_resolution;
 mod labelfit;
 mod layer;
 mod listener_properties;

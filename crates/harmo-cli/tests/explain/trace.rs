@@ -344,8 +344,9 @@ fn the_rules_a_trace_names_as_proposing_a_chord_propose_it_there() {
     let rules = harmo::rules::default_rules();
     let proposer = |id: &str| {
         let rule = rules.iter().find(|rule| rule.id == id).expect("a rule of that id");
+        let params: Vec<f64> = rule.params.iter().map(|param| param.default).collect();
         rule.hooks.iter().find_map(|hook| match hook {
-            Hook::Chord(ChordHook::Propose(f)) => Some(*f),
+            Hook::Chord(ChordHook::Propose(f)) => Some((*f, params.clone())),
             _ => None,
         })
     };
@@ -357,8 +358,8 @@ fn the_rules_a_trace_names_as_proposing_a_chord_propose_it_there() {
             for proposal in record.proposals.iter().filter(|p| p.chord) {
                 assert!(!proposal.by.is_empty(), "a chord proposed by no rule at slice {}", proposal.slice);
                 for id in &proposal.by {
-                    let propose = proposer(id).expect("a proposing rule");
-                    let chords = propose(&search.slices, proposal.slice);
+                    let (propose, params) = proposer(id).expect("a proposing rule");
+                    let chords = propose(&search.slices, proposal.slice, &params);
                     assert!(
                         chords.contains(&label.chord()),
                         "{id} does not propose it at slice {}",
@@ -407,7 +408,7 @@ fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first
                 Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] }.place(at)
             )
         );
-        for (id, tests) in harmo::rules::chord::proposal::unproposed(&search.slices, at, chord) {
+        for (id, tests) in rules.chord.unproposed(&search.slices, at, chord) {
             assert!(!tests.is_empty(), "{id} fails no test");
             assert!(lines[1].contains(id), "{id} not named: {}", lines[1]);
         }
