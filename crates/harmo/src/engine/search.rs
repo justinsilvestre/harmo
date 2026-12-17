@@ -156,7 +156,7 @@ pub struct Config {
     /// the opening read from the notes' scale (see `listener`). The `listener_state` setting switches it on with
     /// the evidence search's other settings.
     pub listener_state: bool,
-    /// How the score's time and metre are reckoned where it is sliced. The search reads slices already cut, so it
+    /// How the score's time is reckoned where it is sliced. The search reads slices already cut, so it
     /// is the callers that slice the score who apply it (`slice_score_with`).
     pub reckoning: Reckoning,
     /// The alternatives to decisions of the listener state switched on for a trial, one bit for each
