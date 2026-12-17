@@ -248,12 +248,15 @@ pub fn reading_over_bass(label: &Label) -> String {
     format!("{}, over {}", reading(label), pitch(label.bass()))
 }
 
-/// Writes a condition's rule and source in parentheses: "(the opening-key rule; Temperley 2001, p. 169)".
+/// Writes a condition's rule and source in parentheses: "(the opening-key rule; Temperley 2001, p. 169)", or, for a rule
+/// stated as a sentence, "(rule: “a cadence confirms a new key”; Caplin p. 62)".
 pub fn cited(condition: &Condition) -> String {
     let source = condition.source.unwrap_or("no page in the design");
-    match condition.name.is_empty() {
-        true => format!("({source})"),
-        false => format!("({}; {source})", condition.name),
+    // A rule stated as a sentence is quoted, so that it reads as the rule's name and not as part of the clause.
+    match condition.name.strip_prefix("the rule that ") {
+        _ if condition.name.is_empty() => format!("({source})"),
+        Some(rule) => format!("(rule: \u{201c}{rule}\u{201d}; {source})"),
+        None => format!("({}; {source})", condition.name),
     }
 }
 

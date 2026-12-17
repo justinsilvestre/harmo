@@ -1067,9 +1067,10 @@ fn signs_missing(
                         format!("BEFORE{}", usize::from(relative))
                     }
                     SignTest::CommonChordBeforeAccidental if relative => format!(
-                        "{name} is the relative major of {}: the two share one scale, so no note marks the change, \
-                         and {name} comes in only on its own dominant and tonic, or a cadence in it",
-                        words::key(*held)
+                        "{name} is the relative major of {held}. The two keys use the same notes, so no note can show a \
+                         move to {name}. The music moves to {name} only when {name}'s dominant chord leads to its \
+                         tonic chord, or when a cadence in {name} sounds",
+                        held = words::key(*held)
                     ),
                     SignTest::CommonChordBeforeAccidental
                         if !(is_diatonic_chord(chord, key) && is_diatonic_chord(chord, *held)) =>
@@ -1207,7 +1208,7 @@ fn signs_missing(
         steps.extend(rest.iter().map(|(said, condition)| line(&format!("{indent}{said}"), condition)));
         if let Some((_, condition)) = theirs.first() {
             let mut said: Vec<&String> = theirs.iter().map(|(said, _)| said).collect();
-            said.sort_by_key(|said| !said.contains("share one scale"));
+            said.sort_by_key(|said| !said.contains("use the same notes"));
             let said: Vec<String> = said.into_iter().cloned().collect();
             let said: Vec<String> = said
                 .iter()
