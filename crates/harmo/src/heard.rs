@@ -16,7 +16,7 @@ use crate::engine::merged::MergedHearings;
 use crate::engine::model::{Function, KeyHypothesisId, KeySegment};
 use crate::engine::path::{SegmentReading, segment_covering, segments_ending_after, segments_of};
 use crate::engine::ruleset::RuleSet;
-use crate::engine::search::Analysis;
+use crate::engine::search::{Analysis, TurnBass};
 use crate::engine::trace::difference::{RuleDifference, trace_difference};
 use crate::engine::trace::{Contribution, trace_findings, trace_segment};
 use crate::memory::bass::BassMemory;
@@ -26,7 +26,7 @@ use crate::offers::offer::pool::SharedPools;
 use crate::readers::phrase::melody::MelodyNote;
 use crate::score::model::Measure;
 use crate::score::model::Offset;
-use crate::score::slicing::Slice;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::label::Label;
 
 /// The music and analysis heard at the moment of slice `now`: the slices up to the last one that begins
@@ -170,6 +170,18 @@ impl<'a> Heard<'a> {
     /// Returns what the listener holds as the bass at slice `at`, which must have been heard.
     pub fn bass_memory(&self, at: usize) -> Option<BassMemory> {
         self.analysis.layers.bass.get(self.checked(at)).copied()
+    }
+
+    /// Returns the first note of the turn of a figure heard as the bass at the moment, and whether it is the only
+    /// bass heard there, where `Config::turn_bass` is set (docs/design/listener-state.md, decision 35).
+    pub fn turn_bass(&self) -> Option<(SliceNote, bool)> {
+        let is_alone = match self.analysis.turn_bass {
+            TurnBass::Off => return None,
+            TurnBass::BesideLowest => false,
+            TurnBass::Alone => true,
+        };
+        let texture = self.analysis.texture.as_ref()?;
+        Some((texture.turn_bass(self.slices, self.now, self.last())?, is_alone))
     }
 
     /// Returns the beam after the last slice heard.

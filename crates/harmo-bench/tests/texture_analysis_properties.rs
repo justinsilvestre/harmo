@@ -117,6 +117,73 @@ fn nothing_found_at_a_slice_depends_on_notes_after_its_report_point() {
     assert!(checked.collect::<Option<Vec<bool>>>().is_none_or(|all| all.iter().all(|&same| same)));
 }
 
+/// The right hand strikes with the left hand's notes in m. 76, so decision 34 hears no implied voice there; in the
+/// first half of m. 77 it holds, and the turns B2 to B2 are heard.
+#[test]
+fn the_bass_heard_through_the_first_half_of_op_14_no_1_i_m77_is_b2() {
+    let checked = checked_on(OP_14_1, |piece, analysis| {
+        let half = piece.slices[piece.bar_start("77")].start + 2.0;
+        let first_half = piece.slices_of("77").filter(|&slice| piece.slices[slice].start < half);
+        first_half.map(|slice| piece.turn_bass(analysis, slice)).all(|bass| bass == Some(47))
+    });
+    assert_eq!(checked, Some(true));
+}
+
+#[test]
+fn the_bass_heard_through_f_sharp_4_a4_f_sharp_4_of_k_284_iii_m188_is_d4() {
+    let checked = checked_on(K_284_3, |piece, analysis| {
+        [1.0, 1.25, 1.5, 1.75]
+            .iter()
+            .all(|&beat| piece.turn_bass(analysis, piece.slice_at("188", beat)) == Some(62))
+    });
+    assert_eq!(checked, Some(true));
+}
+
+#[test]
+fn no_turn_gives_the_bass_over_the_held_f2_of_wtc_i_1_m21() {
+    let checked = checked_on(WTC_1, |piece, analysis| {
+        piece.slices_of("21").all(|slice| piece.turn_bass(analysis, slice).is_none())
+    });
+    assert_eq!(checked, Some(true));
+}
+
+#[test]
+fn the_bass_heard_in_a_turn_is_its_first_note_and_no_note_found_lies_lower() {
+    let checked = [WTC_1, OP_14_1, K_279_1, K_284_3].iter().map(|id| {
+        checked_on(id, |piece, analysis| {
+            (0..piece.slices.len()).all(|at| {
+                let Some(bass) = piece.turn_bass(analysis, at) else { return true };
+                let found = piece.found(analysis, at);
+                let is_first_of_turn = found.iter().any(|h| {
+                    h.note.midi == bass
+                        && match h.why {
+                            Why::ImpliedVoice { struck, returns } => struck < at && at < returns,
+                            Why::Sounding => true,
+                        }
+                });
+                is_first_of_turn && found.iter().all(|h| h.note.midi >= bass)
+            })
+        })
+    });
+    assert!(checked.collect::<Option<Vec<bool>>>().is_none_or(|all| all.iter().all(|&holds| holds)));
+}
+
+#[test]
+fn the_bass_of_a_turn_at_a_slice_does_not_depend_on_notes_after_its_report_point() {
+    let checked = [WTC_1, OP_14_1, K_279_1, K_284_3].iter().map(|id| {
+        checked_on(id, |piece, analysis| {
+            let slices = &piece.slices[..piece.slices.len().min(600)];
+            (0..slices.len()).all(|at| {
+                let report = lagged_slice(slices, at, LAG);
+                let early =
+                    TextureAnalysis::new(&slices[..=report]).turn_bass(&slices[..=report], at, report);
+                early.map(|n| n.midi) == analysis.turn_bass(slices, at, report).map(|n| n.midi)
+            })
+        })
+    });
+    assert!(checked.collect::<Option<Vec<bool>>>().is_none_or(|all| all.iter().all(|&same| same)));
+}
+
 /// A piece of the corpus, sliced.
 struct Piece {
     score: Score,
@@ -126,6 +193,11 @@ struct Piece {
 impl Piece {
     fn found(&self, analysis: &TextureAnalysis, at: usize) -> Vec<TextureNote> {
         analysis.notes_at(&self.slices, at, lagged_slice(&self.slices, at, LAG))
+    }
+
+    /// Returns the pitch of the first note of the turn heard as the bass at slice `at`, if any.
+    fn turn_bass(&self, analysis: &TextureAnalysis, at: usize) -> Option<i32> {
+        analysis.turn_bass(&self.slices, at, lagged_slice(&self.slices, at, LAG)).map(|note| note.midi)
     }
 
     fn bar_start(&self, number: &str) -> usize {

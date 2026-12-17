@@ -4,6 +4,7 @@
 use super::config::OfferConfig;
 use super::offer::OFFER_RULES;
 use crate::engine::chord::hooks::RivalKind;
+use crate::engine::search::TurnBass;
 use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::setting::Setting;
 
@@ -334,6 +335,18 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         name: "texture_analysis",
         get: |c| switch(c.engine.texture_analysis),
         set: |c, v| c.engine.texture_analysis = v != 0.0,
+    },
+    // 1: the turn's first note beside the lowest note at the moment; 2: alone.
+    Setting {
+        name: "texture_turn_bass",
+        get: |c| c.engine.turn_bass as u8 as f64,
+        set: |c, v| {
+            c.engine.turn_bass = match v as u8 {
+                1 => TurnBass::BesideLowest,
+                2 => TurnBass::Alone,
+                _ => TurnBass::Off,
+            }
+        },
     },
     Setting {
         name: "offer_by_states",

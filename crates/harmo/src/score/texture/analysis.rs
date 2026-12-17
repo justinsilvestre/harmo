@@ -13,6 +13,9 @@ pub struct TextureAnalysis {
     voices: Vec<ImpliedVoice>,
     /// For each slice, the implied voices that may be found there, by their index.
     covering: Vec<Vec<u32>>,
+    /// For each slice, the implied voices whose note begins a turn of a figure that the slice lies in, from the
+    /// note's onset to its return, by their index.
+    turns: Vec<Vec<u32>>,
 }
 
 /// A note found after it stops, from its release to its line's return to it, unless a turn's end stops it first.
@@ -22,6 +25,8 @@ struct ImpliedVoice {
     returns: usize,
     shown_at: usize,
     stops: Vec<Stop>,
+    /// Whether the note begins a turn: no note of the line between it and its return lies lower.
+    begins_turn: bool,
 }
 
 /// Where a turn's end stops an implied voice, and from which slice on that end is found.
@@ -75,12 +80,30 @@ impl TextureAnalysis {
         let figures = figures(slices, &lines);
         let voices = implied_voices(&lines, &figures);
         let mut covering = vec![Vec::new(); slices.len()];
+        let mut turns = vec![Vec::new(); slices.len()];
         for (index, voice) in voices.iter().enumerate() {
             for list in &mut covering[lines.notes[voice.note].release..voice.returns] {
                 list.push(index as u32);
             }
+            for list in
+                turns[lines.notes[voice.note].onset..voice.returns].iter_mut().filter(|_| voice.begins_turn)
+            {
+                list.push(index as u32);
+            }
         }
-        TextureAnalysis { notes: lines.notes, voices, covering }
+        TextureAnalysis { notes: lines.notes, voices, covering, turns }
+    }
+
+    /// Returns the bass of the figure at slice `at` once slice `report` has sounded: the first note of a turn that
+    /// the slice lies in, where that note shows an implied voice by `report`, no turn's end found by then has
+    /// stopped it, and no note found at the slice lies lower (decision 35).
+    pub fn turn_bass(&self, slices: &[Slice], at: usize, report: usize) -> Option<SliceNote> {
+        let within = self.turns.get(at)?.iter().map(|&i| &self.voices[i as usize]);
+        let heard =
+            within.filter(|voice| voice.shown_at <= report && first_stop(voice, at, report).is_none());
+        let bass = heard.map(|voice| self.notes[voice.note].note).min_by_key(|note| note.midi)?;
+        let lowest = self.notes_at(slices, at, report).iter().map(|found| found.note.midi).min();
+        lowest.is_none_or(|midi| midi >= bass.midi).then_some(bass)
     }
 
     /// Returns the notes found at slice `at` once slice `report` has sounded: those sounding, lowest first, then
@@ -112,14 +135,17 @@ impl TextureAnalysis {
     /// found by then that falls at or before `at`.
     fn voices_at(&self, at: usize, report: usize) -> impl Iterator<Item = (&ImpliedVoice, Option<Stop>)> {
         let covering = self.covering.get(at).map_or(&[][..], |c| &c[..]);
-        covering.iter().map(|&i| &self.voices[i as usize]).filter(move |v| v.shown_at <= report).map(
-            move |voice| {
-                let stop =
-                    voice.stops.iter().filter(|s| s.at <= at && s.known_from <= report).min_by_key(|s| s.at);
-                (voice, stop.copied())
-            },
-        )
+        covering
+            .iter()
+            .map(|&i| &self.voices[i as usize])
+            .filter(move |v| v.shown_at <= report)
+            .map(move |voice| (voice, first_stop(voice, at, report)))
     }
+}
+
+/// Returns the first stop of `voice` found by slice `report` that falls at or before slice `at`.
+fn first_stop(voice: &ImpliedVoice, at: usize, report: usize) -> Option<Stop> {
+    voice.stops.iter().filter(|s| s.at <= at && s.known_from <= report).min_by_key(|s| s.at).copied()
 }
 
 /// Returns the implied voices of the figures, each with the ends of turns that stop it.
@@ -147,7 +173,9 @@ fn implied_voices(lines: &LineNotes, figures: &Figures) -> Vec<ImpliedVoice> {
                 let at = lines.notes[n].onset;
                 Some(Stop { at, known_from, why: StopReason::NextTurn { turn_began: at } })
             }));
-            ImpliedVoice { note: r.note, returns: lines.notes[r.by].onset, shown_at: r.shown_at, stops }
+            let begins_turn = turn_known.contains_key(&r.note);
+            let returns = lines.notes[r.by].onset;
+            ImpliedVoice { note: r.note, returns, shown_at: r.shown_at, stops, begins_turn }
         })
         .collect()
 }

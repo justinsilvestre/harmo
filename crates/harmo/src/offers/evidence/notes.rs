@@ -55,6 +55,9 @@ pub struct MomentNotes {
     /// Whether a chord that another fits as well is left unsettled rather than stated (`states`), as in the search
     /// that holds a listener state.
     leaves_ties_unsettled: bool,
+    /// The pitch class of the first note of the turn of a figure heard as the bass at the moment, and whether it
+    /// is the only bass heard there (`Heard::turn_bass`).
+    turn_bass: Option<(u8, bool)>,
 }
 
 impl MomentNotes {
@@ -74,7 +77,16 @@ impl MomentNotes {
         let leaves_ties_unsettled = heard.merged().at_every_slice;
         let spans = [(now, now), (onset, end - 1)];
         let before_silence_at = last_sounding;
-        MomentNotes { windows, spans, lowest, before_silence, before_silence_at, leaves_ties_unsettled }
+        let turn_bass = heard.turn_bass().map(|(note, is_alone)| (pitch_class(note.tpc), is_alone));
+        MomentNotes {
+            windows,
+            spans,
+            lowest,
+            before_silence,
+            before_silence_at,
+            leaves_ties_unsettled,
+            turn_bass,
+        }
     }
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
@@ -148,7 +160,8 @@ impl MomentNotes {
     /// moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded before it, with
     /// its lowest note as the bass, are what is heard there. The bass of an accompaniment figure over the chord, the
     /// member of it lowest in register among the notes sounding lowest in the moment's beat, is heard as its bass
-    /// throughout the beat (`member_bass::lowest_in_span`; decision 25). A reading that named the
+    /// throughout the beat (`member_bass::lowest_in_span`; decision 25); where a turn of a figure is heard, its first
+    /// note is that bass instead (`Heard::turn_bass`; decision 35). A reading that named the
     /// chord as it stood before its bass, third or seventh sounded names a reading that the notes have since
     /// sharpened past, and so has left play (principle 4). How well the chord fits the notes beside other chords decides nothing: which chord the notes
     /// identify is likelier is a tendency (Temperley 2001, p. 153).
@@ -181,21 +194,33 @@ impl MomentNotes {
     ) -> bool {
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
-        let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
-        (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))
-            && spans.into_iter().flatten().any(is_identified)
+        let is_heard = match self.turn_bass {
+            Some((turn, is_alone)) => {
+                let is_turn = turn == pitch_class(label.bass());
+                is_turn || (!is_alone && self.is_bass_heard(heard, label)) || self.is_remembered(heard, label)
+            }
+            None => {
+                let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
+                self.is_bass_heard(heard, label) || real() == Some(label.bass())
+            }
+        };
+        (is_heard || member() == Some(label.bass())) && spans.into_iter().flatten().any(is_identified)
+    }
+
+    /// Reports whether a reading's bass is the bass remembered below the notes sounding (`memory.bass`).
+    fn is_remembered(&self, heard: &Heard, label: &Label) -> bool {
+        let remembered =
+            heard.bass_memory(heard.now()).and_then(|m| m.remembered).map(|b| pitch_class(b.tpc));
+        remembered == Some(pitch_class(label.bass()))
     }
 
     /// Reports whether a reading's bass is the bass heard at the moment: the lowest note sounding, or, in a rest,
     /// the lowest note of the last slice that sounded, or the bass remembered below the notes sounding
     /// (`memory.bass`).
     pub fn is_bass_heard(&self, heard: &Heard, label: &Label) -> bool {
-        let class = pitch_class(label.bass());
-        let remembered =
-            heard.bass_memory(heard.now()).and_then(|m| m.remembered).map(|b| pitch_class(b.tpc));
         let lowest = self.lowest.last().copied().or(self.before_silence.as_ref().map(|(lowest, _)| *lowest));
-        lowest == Some(class) || remembered == Some(class)
+        lowest == Some(pitch_class(label.bass())) || self.is_remembered(heard, label)
     }
 
     /// Reports whether the notes of the moment itself support the reading's chord: its bass is the lowest note

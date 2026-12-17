@@ -167,6 +167,22 @@ pub struct Config {
     /// Reads the texture of the piece, the voices a passage implies, before the search
     /// (docs/design/listener-state.md, "Texture"). No condition reads it yet; `harmo explain` reports it.
     pub texture_analysis: bool,
+    /// Where a turn of a figure is heard, hears its first note as the bass the figure gives, in place of the
+    /// beat's lowest member (docs/design/listener-state.md, decision 35; build order step 5). Reads the texture
+    /// analysis, which it brings in.
+    pub turn_bass: TurnBass,
+}
+
+/// How the first note of a turn of a figure is heard as the bass (`Config::turn_bass`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TurnBass {
+    /// The beat's lowest member is the bass a figure gives (decision 25).
+    #[default]
+    Off,
+    /// The turn's first note is the bass a figure gives, beside the lowest note at the moment.
+    BesideLowest,
+    /// The turn's first note is the only bass heard at the moment.
+    Alone,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -244,6 +260,7 @@ impl Default for Config {
             listener_key_set: false,
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
+            turn_bass: TurnBass::Off,
         }
     }
 }
@@ -274,6 +291,8 @@ pub struct Analysis {
     /// The texture of the whole piece, where `Config::texture_analysis` is set. What it finds at a slice reads no
     /// note after the report point it is asked at.
     pub texture: Option<Arc<TextureAnalysis>>,
+    /// How the first note of a turn of a figure is heard as the bass (`Config::turn_bass`).
+    pub turn_bass: TurnBass,
 }
 
 impl Analysis {
@@ -292,6 +311,7 @@ impl Analysis {
             holding: self.holding.iter().take(last + 1).cloned().collect(),
             offer_pools: SharedPools::default(),
             texture: self.texture.clone(),
+            turn_bass: self.turn_bass,
         }
     }
 }
@@ -504,7 +524,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
-    let texture = config.texture_analysis.then(|| Arc::new(TextureAnalysis::new(slices)));
+    let is_texture_read = config.texture_analysis || config.turn_bass != TurnBass::Off;
+    let texture = is_texture_read.then(|| Arc::new(TextureAnalysis::new(slices)));
     Analysis {
         layers,
         settled: ranking,
@@ -515,6 +536,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         holding,
         offer_pools,
         texture,
+        turn_bass: config.turn_bass,
     }
 }
 
