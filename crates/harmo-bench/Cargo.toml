@@ -18,3 +18,8 @@ harmo = { workspace = true, features = ["test-support"] }
 [[test]]
 name = "tests"
 path = "tests/lib.rs"
+
+# Tests that switch a setting seen by the whole process, run apart so that no other test's search runs beside them.
+[[test]]
+name = "key_before"
+path = "tests/key_before.rs"
