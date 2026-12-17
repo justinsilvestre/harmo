@@ -5,7 +5,6 @@ pub mod both;
 pub mod cadences;
 pub mod drops;
 pub mod fit;
-pub mod hearing;
 pub mod key_play;
 pub mod key_signs;
 pub mod layer_offers;
@@ -13,6 +12,7 @@ pub mod lost;
 pub mod nonchord_tones;
 pub mod ranked_low;
 pub mod recovery;
+pub mod texture;
 
 use crate::args::Args;
 use crate::config::eval_config;

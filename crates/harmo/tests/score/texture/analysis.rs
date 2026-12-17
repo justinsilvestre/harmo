@@ -1,5 +1,5 @@
 use harmo::score::slicing::{Slice, SliceNote};
-use harmo::score::texture::{Hearing, Why};
+use harmo::score::texture::{TextureAnalysis, Why};
 
 /// The spelling of each white-key pitch class in C major, on the line of fifths.
 fn tpc_of(midi: i32) -> i32 {
@@ -25,11 +25,11 @@ fn line(pitches: &[i32]) -> Vec<Slice> {
     pitches.iter().enumerate().map(slice).collect()
 }
 
-/// Returns the pitches heard besides those sounding at slice `at`, once slice `report` has sounded.
+/// Returns the pitches found besides those sounding at slice `at`, once slice `report` has sounded.
 fn implied(slices: &[Slice], (at, report): (usize, usize)) -> Vec<i32> {
-    let hearing = Hearing::new(slices);
-    let heard = hearing.heard_at(slices, at, report);
-    heard.iter().filter(|h| matches!(h.why, Why::ImpliedVoice { .. })).map(|h| h.note.midi).collect()
+    let analysis = TextureAnalysis::new(slices);
+    let found = analysis.notes_at(slices, at, report);
+    found.iter().filter(|h| matches!(h.why, Why::ImpliedVoice { .. })).map(|h| h.note.midi).collect()
 }
 
 /// An Alberti bass, C G E G twice and C.
@@ -41,7 +41,7 @@ fn an_alberti_bass_holds_its_c_once_its_pattern_comes_round_again() {
 }
 
 #[test]
-fn a_note_is_not_heard_past_its_end_before_its_pattern_comes_round_again() {
+fn a_note_is_not_found_past_its_end_before_its_pattern_comes_round_again() {
     assert_eq!(implied(&line(&ALBERTI), (2, 4)), Vec::<i32>::new());
 }
 
