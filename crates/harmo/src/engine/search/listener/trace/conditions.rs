@@ -225,6 +225,13 @@ fn of_ruled(ruled: Ruled) -> Condition {
             Some("KPA pp. 137, 140"),
             code,
         ),
+        Ruled::TonicBass => condition(
+            "the bass leaves this dominant's root for the note a fifth below, where the tonic begins, so it is no \
+             note outside the chord",
+            Decision(10),
+            Some("KPA pp. 198, 211"),
+            code,
+        ),
     }
 }
 

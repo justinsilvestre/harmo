@@ -90,6 +90,9 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
+    /// Proposed rule: the bass leaving the root of a major triad or dominant seventh chord for the note a fifth
+    /// below it, the tonic of a cadence, rules the chord out there (Kostka, Payne and Almén 2023, pp. 198, 211).
+    TonicBass = 134217728,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
