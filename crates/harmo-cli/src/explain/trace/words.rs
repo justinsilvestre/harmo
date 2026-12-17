@@ -82,6 +82,17 @@ pub fn pitch(tpc: Tpc) -> String {
     format!("{letter}{}", accidentals.replace('#', "♯").replace('b', "♭"))
 }
 
+/// Names a note heard against a key whose scale lacks it, with its accidental in full: a natural where the key's
+/// scale has that letter flat or sharp, "E♮" against B♭ major.
+pub fn pitch_against(tpc: Tpc, key: Key) -> String {
+    let name = pitch(tpc);
+    let altered = [tpc - 7, tpc + 7].into_iter().any(|other| key.is_scale_tone(other));
+    match name.chars().count() == 1 && altered {
+        true => format!("{name}♮"),
+        false => name,
+    }
+}
+
 /// Names a key: "C major", "F♯ minor".
 pub fn key(key: Key) -> String {
     let mode = if key.mode == Mode::Major { "major" } else { "minor" };

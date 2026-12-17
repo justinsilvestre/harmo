@@ -59,13 +59,13 @@ pub const fn rule_name(basis: Basis) -> &'static str {
     match basis {
         Basis::Principle(1) => "the rule that a reading enters only by an event in the notes",
         Basis::Principle(5) => {
-            "the rule that ways of hearing the music that agree from here on are kept as one"
+            "the rule that interpretations that agree on everything from here on are combined into one"
         }
         Basis::Decision(1) => "the rule that an open question is one reading",
-        Basis::Decision(2) => "the merging rule",
-        Basis::Decision(3) => "the rule that the key held stays held",
+        Basis::Decision(2) => "the rule that interpretations agreeing from here on are combined",
+        Basis::Decision(3) => "the rule that the current key stays until a sign points elsewhere",
         Basis::Decision(4) => "the opening-key rule",
-        Basis::Decision(5) => "the local-tonic rule",
+        Basis::Decision(5) => "the local-key rule",
         Basis::Decision(6) => "the pivot-chord rule",
         Basis::Decision(7) => "the rule that a cadence confirms a new key",
         Basis::Decision(8) => "the rule that a relative major enters only on its own dominant and tonic",
@@ -73,13 +73,17 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(10) => "the nonchord-tone rule",
         Basis::Decision(13) => "the rule of a single line's harmony",
         Basis::Decision(20) => "the chord-change rule",
-        Basis::Decision(22) => "the rule that a chord is named only in a key in play",
+        Basis::Decision(22) => "the rule that a chord is named only in a key in force",
         Basis::Decision(23) => "the mixture rule",
-        Basis::Decision(24) => "the rule that the notes bear out a reading",
+        Basis::Decision(24) => {
+            "the rule that a chord's bass and the notes that identify it must have sounded"
+        }
         Basis::Decision(28) => "the altered-member rule",
         Basis::Decision(29) => "the augmented-sixth rule",
         Basis::Decision(30) => "the seventh-chord rule",
-        Basis::Decision(31) => "the rule that readings are offered from every way of hearing that leads on",
+        Basis::Decision(31) => {
+            "the rule that readings are offered from every interpretation that continues to the point of judgement"
+        }
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -97,21 +101,20 @@ pub fn of_fate(fate: Fate) -> Condition {
     use Basis::{Decision, Principle};
     match fate {
         Fate::Held => condition(
-            "it is kept as one way of hearing the music",
+            "it is kept as one interpretation",
             Principle(5),
             Some("Temperley 2001, p. 189"),
             "listener::merge",
         ),
         Fate::Answer => condition(
-            "it differs from another way of hearing the music only in its answer to an open question, and is \
-             carried beside it",
+            "it differs from another interpretation only in its answer to an open question, and is carried beside it",
             Decision(1),
             None,
             "listener::answers",
         ),
         Fate::Merged => condition(
-            "it hears the same from here on as another way of hearing the music, and is merged into that one (kept \
-             within it as an earlier hearing)",
+            "it hears the same from here on as another interpretation, and the two are combined, its reading of \
+             earlier moments kept as well",
             Decision(2),
             Some("Temperley 2001, p. 189"),
             "listener::merge",
@@ -137,7 +140,7 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::opening",
         ),
         Fate::OpeningSettled => condition(
-            "a sign settled the key on another of the keys still possible, so the others are no longer possible",
+            "a sign settled the key on another of the possible keys, so the others are no longer possible",
             Decision(4),
             Some("Caplin p. 62"),
             "listener::opening",
@@ -149,7 +152,7 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::keys",
         ),
         Fate::KeyOutOfPlay => condition(
-            "a chord is named only in a key in play, the key held or a local tonic, at every slice it sounds",
+            "a chord is named only in a key in force, the current key or a local key, at every slice it sounds",
             Decision(22),
             Some("Temperley 2001, p. 217"),
             "listener::keys",
@@ -200,14 +203,13 @@ fn of_ruled(ruled: Ruled) -> Condition {
             code,
         ),
         Ruled::UnansweredAnticipation => condition(
-            "a note taken as an anticipation moves on while the chord goes on, so it anticipated nothing",
+            "a note taken as an anticipation moves on while the chord continues, so it anticipated nothing",
             Decision(10),
             Some("KPA pp. 186, 209"),
             code,
         ),
         Ruled::ChangeByLeap => condition(
-            "the notes state another chord while this one goes on, over a bass that comes or leaves by leap, so \
-             it is no passing or neighbor chord",
+            "the notes state another chord while this one continues, over a bass that comes or leaves by leap, so it is no passing or neighbor chord",
             Decision(9),
             Some("B&S p. 330"),
             code,
@@ -227,24 +229,24 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
         None => unnumbered("no test", "no test kept it from opening there", None, "exits::parents_by_state"),
         Some(Outcome::NotAdmitted) => unnumbered(
             KEY_ENTRY_NAME,
-            "the key followed does not let the music enter the reading's key at this chord",
+            "the music does not enter the reading's key at this chord from the current key",
             Some("KPA pp. 302–304"),
             "key.entry",
         ),
         Some(Outcome::NoSign) => condition(
-            "no sign in the notes puts the reading's key in play from the keys followed",
+            "no sign in the notes brings in the reading's key from the current keys",
             Basis::Principle(1),
             Some("Temperley 2007, p. 83"),
             "exits::has_sign",
         ),
         Some(Outcome::Restated) => condition(
-            "the chord already heard goes on, and the reading would begin it again",
+            "the chord already heard continues, and the reading would begin it again",
             Basis::Decision(20),
             Some("Temperley 2001, p. 149"),
             "exits::begins_again",
         ),
         Some(_) => unnumbered(
-            "a test of the score-based search",
+            "a test of the search",
             "a test of the score-based search kept it out",
             None,
             "audit::Outcome",
@@ -259,44 +261,44 @@ pub fn of_sign(sign: Sign) -> Condition {
     match sign {
         Sign::Applied => unnumbered(
             "the applied-chord sign",
-            "is an applied chord, its notes foreign to the key held, which puts the key of the chord it tonicizes in \
-             play",
+            "is an applied chord, its notes foreign to the current key, which brings in the key of the chord it \
+             tonicizes",
             Some("KPA p. 256"),
             code,
         ),
         Sign::TonicSixFour => unnumbered(
             TONIC_SIX_FOUR,
-            "is the key's tonic six-four going to its dominant, which puts that key in play",
+            "is the key's tonic six-four going to its dominant, which brings in that key",
             Some("KPA pp. 299, 304"),
             code,
         ),
         Sign::TonicAfterDominant => unnumbered(
             TONIC_AFTER_DOMINANT,
-            "is the key's tonic after its dominant, which puts that key in play",
+            "is the key's tonic after its dominant, which brings in that key",
             Some("KPA pp. 298, 305"),
             code,
         ),
         Sign::Direct => unnumbered(
             "the direct-modulation sign",
-            "is the key's tonic, with notes foreign to the key held, at the start of a phrase: a direct modulation",
+            "is the key's tonic, with notes foreign to the current key, at the start of a phrase: a direct modulation",
             Some("KPA pp. 322–323"),
             code,
         ),
         Sign::RelativeDominant => condition(
-            "is the relative major's dominant, which puts that key in play",
+            "is the relative major's dominant, which brings in that key",
             Decision(8),
             Some("B&S p. 380"),
             code,
         ),
         Sign::Subtonic => unnumbered(
             "the subtonic sign",
-            "uses the minor key's raised sixth as the leading tone of the key on its lowered seventh, which puts that \
-             key in play",
+            "uses the minor key's raised sixth as the leading tone of the key on its lowered seventh, which brings in \
+             that key",
             Some("KPA pp. 55, 300"),
             code,
         ),
         Sign::AugmentedSixth => condition(
-            "is an augmented sixth chord leading to the key's dominant, which puts that key in play",
+            "is an augmented sixth chord leading to the key's dominant, which brings in that key",
             Decision(29),
             Some("KPA pp. 382–383"),
             code,
@@ -310,8 +312,7 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
     use Basis::Decision;
     let code = "rules::key::sign";
     let relative_major = condition(
-        "a minor key's relative major is put in play only by its own dominant and tonic, or a cadence in it, since \
-         no accidental marks it",
+        "a minor key's relative major is brought in only by its own dominant and tonic, or a cadence in it, since no accidental marks it",
         Decision(8),
         Some("B&S p. 380"),
         code,
@@ -319,42 +320,39 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
     match test {
         SignTest::Opening => unnumbered(
             "the opening-chord sign",
-            "before any key is held, a chord brings in the keys of which it is the tonic or the dominant",
+            "before any key is established, a chord brings in the keys of which it is the tonic or the dominant",
             Some("KPA p. 180"),
             code,
         ),
         SignTest::ForeignSounds => unnumbered(
             "the rule that a sign's foreign notes must sound",
-            "a sign of a new key needs the chord's notes foreign to the key held to sound, heard and not only \
-             named",
+            "a sign of a new key needs the chord's notes foreign to the current key to sound, heard and not only named",
             Some("KPA p. 304; B&S p. 380"),
             code,
         ),
         SignTest::PointOfModulation => unnumbered(
             "the point-of-modulation rule",
-            "a chord that functions more naturally in the new key than in the key held marks the point of \
-             modulation",
+            "a chord that functions more naturally in the new key than in the current key marks the point of modulation",
             Some("KPA p. 304"),
             code,
         ),
         SignTest::AugmentedSixth => of_sign(Sign::AugmentedSixth),
         SignTest::TonicSixFour => unnumbered(
             TONIC_SIX_FOUR,
-            "the new key's tonic six-four, going on over its bass to the dominant, puts the key in play",
+            "the new key's tonic six-four, continuing over its bass to the dominant, brings in the key",
             Some("KPA pp. 299, 304"),
             code,
         ),
         SignTest::TonicAfterDominant | SignTest::CommonChordBeforeAccidental if relative => relative_major,
         SignTest::TonicAfterDominant => unnumbered(
             TONIC_AFTER_DOMINANT,
-            "the new key's tonic after a dominant of it puts the key in play",
+            "the new key's tonic after a dominant of it brings in the key",
             Some("KPA pp. 298, 305"),
             code,
         ),
         SignTest::CommonChordBeforeAccidental => unnumbered(
             "the common-chord rule",
-            "a chord common to both keys puts the new key in play where a note of the new key's scale foreign to \
-             the old sounds at it or in the two quarter notes after it",
+            "a chord common to both keys brings in the new key where a note of the new key's scale foreign to the old sounds at it or in the two quarter notes after it",
             Some("KPA p. 304"),
             code,
         ),
@@ -364,8 +362,7 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
 /// A chord is heard in a key not held only where the music can enter that key at it.
 pub const KEY_ENTRY: Condition = unnumbered(
     KEY_ENTRY_NAME,
-    "a chord is heard in a key other than the one held only where its notes all lie in that key's scale or it is a \
-     chord of the key held too, a common chord",
+    "a chord is heard in a key other than the current one only where its notes all lie in that key's scale or it is a chord of the current key too, a common chord",
     Some("KPA pp. 302, 304"),
     "key.entry",
 );
@@ -373,19 +370,16 @@ pub const KEY_ENTRY: Condition = unnumbered(
 /// The condition behind a sign that settles the opening reading.
 pub fn of_settle(way: Option<Settle>) -> Condition {
     let says = match way {
-        Some(Settle::TonicAfterDominant) => {
-            "its tonic triad after its dominant, stated in the notes, settled it"
-        }
-        Some(Settle::CadenceInLocal) => "a cadence in it, heard beside the opening reading, settled it",
-        Some(Settle::Cadence) => "a cadence in it settled it",
-        None => "a sign of it settled it",
+        Some(Settle::TonicAfterDominant) => "the key's tonic triad after its dominant, stated in the notes",
+        Some(Settle::CadenceInLocal | Settle::Cadence) => "a cadence in the key",
+        None => "a sign of the key",
     };
     condition(says, Basis::Decision(4), Some("Caplin p. 62"), "memory::key::play")
 }
 
 /// Before any sign, the key is one of those whose scale holds the notes heard so far.
 pub const OPENING_READING: Condition = condition(
-    "until a sign settles the key, the keys still possible are those whose scale holds every note so far",
+    "until a sign settles the key, the possible keys are those whose scale holds every note so far",
     Basis::Decision(4),
     Some("Temperley 2001, pp. 169, 181"),
     "listener::opening",
@@ -393,7 +387,7 @@ pub const OPENING_READING: Condition = condition(
 
 /// The key held stays held with no further sign.
 pub const KEY_HELD: Condition = condition(
-    "the key held stays held with no further sign",
+    "the current key stays current until a sign points to another",
     Basis::Decision(3),
     Some("Temperley 2001, p. 188"),
     "memory::key::play",
@@ -401,7 +395,7 @@ pub const KEY_HELD: Condition = condition(
 
 /// A chord that sounds as a key comes into play is named in that key from where it began.
 pub const NAMED_ANEW: Condition = condition(
-    "a chord sounding as a key is put in play is named in that key as well, from where it began",
+    "a chord sounding as a key is brought in is named in that key as well, from where it began",
     Basis::Decision(5),
     Some("KPA p. 298"),
     "listener::answers::name_in_keys_brought_in",
@@ -409,7 +403,7 @@ pub const NAMED_ANEW: Condition = condition(
 
 /// A cadence confirms a key in play once a new group begins after it.
 pub const CONFIRMED: Condition = condition(
-    "a cadence in it, followed by a new group, confirmed it, and the key before was no longer held",
+    "a cadence in it, followed by a new group, confirmed it, and the key before was dropped",
     Basis::Decision(7),
     Some("Caplin p. 588"),
     "memory::key::play",
@@ -417,7 +411,7 @@ pub const CONFIRMED: Condition = condition(
 
 /// A chord enters only where notes it holds sound.
 pub const CHORD_PROPOSED: Condition = condition(
-    "a chord enters only where notes it holds sound",
+    "a chord begins only where notes of it sound",
     Basis::Principle(1),
     Some("B&S p. 125"),
     "chord.propose_templates",
@@ -442,8 +436,7 @@ pub const BORNE_OUT: Condition = condition(
 
 /// A reading names its bass: it is held over the bass heard, or the member heard under a nonchord tone in the bass.
 pub const BASS_HEARD: Condition = condition(
-    "the bass names the inversion: a reading of the moment is held over the bass heard there, or over its chord's \
-     member last heard lowest under a nonchord tone in the bass",
+    "the bass names the inversion: a reading of the moment is named over the bass heard there, or over its chord's member last heard lowest under a nonchord tone in the bass",
     Basis::Decision(20),
     Some("KPA p. 43"),
     "listener::bass",
@@ -451,7 +444,7 @@ pub const BASS_HEARD: Condition = condition(
 
 /// A reading is offered only where its key is in play by the report point.
 pub const KEY_HEARD: Condition = condition(
-    "a reading is offered only where its key is in play by the report point on a way the music went on",
+    "a reading is offered only where its key is in force by the point of judgement, in some interpretation that continues there",
     Basis::Decision(6),
     Some("KPA p. 304"),
     "offer::pool::key_in_play",
@@ -467,7 +460,7 @@ pub const IDENTIFYING_MEMBER: Condition = condition(
 
 /// The readings of a moment are offered from each state held at its slice that leads on to the report point.
 pub const OFFERED_FROM_STATES: Condition = condition(
-    "the readings of a moment are offered from each way of hearing the music at the moment that leads on to the report point",
+    "the readings of a moment are offered from each interpretation at the moment that continues to the point of judgement",
     Basis::Decision(31),
     Some("Temperley 2001, p. 189"),
     "offered::by_states",
@@ -478,7 +471,7 @@ pub fn of_offer_step(step: &str) -> Condition {
     let code = "offered::by_states";
     match step {
         "open.local_tonic" => condition(
-            "a chord in a span with a local tonic is named both in the key held and in the local key",
+            "a chord in a span with a local tonic is named both in the current key and in the local key",
             Basis::Decision(5),
             Some("KPA p. 298"),
             code,
