@@ -54,11 +54,16 @@ impl Ruled {
 
 /// Returns what the listener holds of the context's chord after its slice, given what it held before (empty
 /// where the slice opens the segment), or why the notes rule the chord out. The context's members heard must
-/// include the slice's.
-pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, Ruled> {
-    let change = match context.is_opening {
-        true => Ok(change::enter(context)),
-        false => change::follow(context, before.change),
+/// include the slice's. Where `texture` is given, the test of a change reads the notes heard (`change::heard`).
+pub fn hear(
+    context: &ChordSliceContext,
+    before: ChordListening,
+    texture: Option<&change::heard::Texture>,
+) -> Result<ChordListening, Ruled> {
+    let change = match (context.is_opening, texture) {
+        (true, _) => Ok(change::enter(context)),
+        (false, None) => change::follow(context, before.change),
+        (false, Some(texture)) => change::heard::follow(context, before.change, texture),
     };
     if let Some(missing) = stated::missing(context, change.unwrap_or(None)) {
         return Err(Ruled::Unstated(missing));

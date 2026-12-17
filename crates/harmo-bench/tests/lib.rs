@@ -3,6 +3,7 @@
 mod bootstrap;
 mod cadence;
 mod calibration;
+mod change_properties;
 mod closure;
 mod common;
 mod compare_runs;

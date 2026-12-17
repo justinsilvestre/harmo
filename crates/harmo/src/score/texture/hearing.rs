@@ -2,9 +2,9 @@
 //! line's return to them or the end of their turn (docs/design/listener-state.md, decisions 34 and 35).
 
 use super::figure::{Ending, Figures, Return, Turn, figures};
-use super::line_notes::{LineNote, LineNotes, line_notes, line_of};
+use super::line_notes::{Line, LineNote, LineNotes, line_notes, line_of};
 use crate::score::slicing::{Slice, SliceNote};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// What is heard of the texture of a stretch of slices, the same for every history.
 #[derive(Clone, Debug, Default)]
@@ -13,6 +13,8 @@ pub struct Hearing {
     voices: Vec<ImpliedVoice>,
     /// For each slice, the implied voices that may be heard there, by their index.
     covering: Vec<Vec<u32>>,
+    /// Each line's turns, by the slices of their first note and of the note that ends them.
+    turns: BTreeMap<Line, Vec<(usize, usize)>>,
 }
 
 /// A note heard after it stops, from its release to its line's return to it, unless a turn's end stops it first.
@@ -74,13 +76,26 @@ impl Hearing {
         let lines = line_notes(slices);
         let figures = figures(slices, &lines);
         let voices = implied_voices(&lines, &figures);
+        let mut turns: BTreeMap<Line, Vec<(usize, usize)>> = BTreeMap::new();
+        for turn in &figures.turns {
+            let (first, end) = (&lines.notes[turn.first], &lines.notes[turn.end]);
+            turns.entry(line_of(&first.note)).or_default().push((first.onset, end.onset));
+        }
         let mut covering = vec![Vec::new(); slices.len()];
         for (index, voice) in voices.iter().enumerate() {
             for list in &mut covering[lines.notes[voice.note].release..voice.returns] {
                 list.push(index as u32);
             }
         }
-        Hearing { notes: lines.notes, voices, covering }
+        Hearing { notes: lines.notes, voices, covering, turns }
+    }
+
+    /// Returns the slice where the first note of `line`'s turn that holds slice `at` was struck, among the turns
+    /// whose end has sounded by slice `report`: the earliest, where one lies inside another.
+    pub fn turn_began(&self, line: Line, at: usize, report: usize) -> Option<usize> {
+        let turns = self.turns.get(&line)?;
+        let holds = |&&(first, end): &&(usize, usize)| first <= at && at < end && end <= report;
+        turns.iter().filter(holds).map(|&(first, _)| first).min()
     }
 
     /// Returns the notes heard at slice `at` once slice `report` has sounded: those sounding, lowest first, then

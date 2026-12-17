@@ -8,10 +8,12 @@ use crate::engine::moment::Moment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
+use crate::rules::chord::condition::change::heard::{Ahead, Texture};
 use crate::rules::chord::condition::{Ruled, hear};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::chord::line::{line_heard, may_imply};
 use crate::score::slicing::Slice;
+use crate::score::texture::Hearing;
 use crate::score::thin_texture::MOST_SOUNDING_TOGETHER;
 use crate::theory::chord::Chord;
 use std::collections::HashMap;
@@ -27,12 +29,15 @@ pub struct ChordsHeard {
     fired: std::cell::Cell<u8>,
 }
 
-type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool);
+/// What a chord's hearing at a slice depends on: with the texture read, where the chord began as well.
+type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool, Option<u32>);
 
 /// Hears every chord hypothesis proposed at the moment's slice, storing in each segment what the listener
 /// holds of it after the slice, and returns why the notes rule out those they rule out. A segment that opens
-/// holds the bass held under it through octave restrikes (`held_bass_by_pitch_class`).
-pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
+/// holds the bass held under it through octave restrikes (`held_bass_by_pitch_class`). Where `texture` is given,
+/// the test of a change reads the notes it hears.
+pub fn hear_all(pending: &mut Pending, moment: &Moment, texture: Option<&Hearing>) -> ChordsHeard {
+    let ahead = texture.map(|hearing| (hearing, Ahead::at(hearing, moment.slices, moment.index)));
     let mut judged: HashMap<Heard, Result<ChordListening, Ruled>> = HashMap::new();
     let mut ruled = Vec::with_capacity(pending.chord.hypotheses.len());
     for hypothesis in &mut pending.chord.hypotheses {
@@ -43,8 +48,15 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
             segment.held_bass = held_bass_by_pitch_class(previous, segment.chord, moment);
         }
         let before = if is_opening { ChordListening::default() } else { segment.listening };
-        let key = (segment.chord, segment.held_bass, segment.members_heard, before, is_opening);
-        let result = *judged.entry(key).or_insert_with(|| hear_segment(moment, segment, before));
+        let began = ahead.as_ref().map(|_| segment.start);
+        let key = (segment.chord, segment.held_bass, segment.members_heard, before, is_opening, began);
+        let texture = ahead.as_ref().map(|(hearing, ahead)| Texture {
+            hearing,
+            ahead,
+            chord_began: segment.start as usize,
+        });
+        let result =
+            *judged.entry(key).or_insert_with(|| hear_segment(moment, segment, before, texture.as_ref()));
         if let Ok(listening) = result {
             segment.listening = listening;
         }
@@ -58,12 +70,32 @@ fn hear_segment(
     moment: &Moment,
     segment: &ChordSegment,
     before: ChordListening,
+    texture: Option<&Texture>,
 ) -> Result<ChordListening, Ruled> {
     let is_opening = segment.start as usize == moment.index;
     let mut context =
         ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);
     context.members_heard = segment.members_heard;
-    hear(&context, before)
+    let heard = hear(&context, before, texture);
+    if texture.is_some() && super::fires::is_on() {
+        report_change(&context, before, heard.is_ok(), segment.start);
+    }
+    heard
+}
+
+/// Prints where reading the test of a change from the notes heard keeps a chord that reading it from the notes
+/// sounding rules out (`change_keeps`), or rules out one it keeps (`change_rules`), with `HARMO_LISTENER_FIRES`
+/// set.
+fn report_change(context: &ChordSliceContext, before: ChordListening, kept: bool, start: u32) {
+    let kind = match (kept, hear(context, before, None).is_ok()) {
+        (true, false) => "change_keeps",
+        (false, true) => "change_rules",
+        _ => return,
+    };
+    let mut members = context.chord.members().map(crate::pitch::pitch_class);
+    let (root, third) = (members.next().unwrap_or(0), members.next().unwrap_or(0));
+    let begun = context.slices[start as usize].start;
+    eprintln!("FIRE {kind} {begun} {} {root}:{third}", context.slice.start);
 }
 
 impl ChordsHeard {

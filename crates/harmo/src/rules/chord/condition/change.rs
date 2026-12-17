@@ -19,7 +19,10 @@
 //! the other chord's, which settles the chord, and the bass moving first rules the chord out: it never arrived
 //! over its bass.
 //! Whether the other chord is still stated is read from the notes sounding, struck or held, since a chord held
-//! on has not given way to the one it embellished.
+//! on has not given way to the one it embellished. With the texture read (`heard`), each of these reads the notes
+//! heard in place of the notes sounding.
+
+pub mod heard;
 
 use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;

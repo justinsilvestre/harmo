@@ -336,6 +336,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.texture_hearing = v != 0.0,
     },
     Setting {
+        name: "texture_change",
+        get: |c| switch(c.engine.texture_change),
+        set: |c, v| c.engine.texture_change = v != 0.0,
+    },
+    Setting {
         name: "offer_by_states",
         get: |c| switch(c.offer_by_states),
         set: |c, v| c.offer_by_states = v != 0.0,
