@@ -6,13 +6,15 @@ use crate::engine::chord::hooks::{
     ChordSliceFn, ChordTransitionContext, ChordTransitionFn, KeepChordsFn, ProposeChordsFn, Rival,
 };
 use crate::engine::ruleset::Scorer;
+use crate::rules::chord::proposal::Unproposed;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
 /// The chord layer's hooks, grouped by kind, in rule order.
 #[derive(Default)]
 pub struct ChordRules {
-    pub proposers: Vec<ProposeChordsFn>,
+    /// Each proposer with the values of its rule's parameters.
+    pub proposers: Vec<(ProposeChordsFn, Box<[f64]>)>,
     /// The id of the rule of each proposer, in the same order.
     pub proposer_ids: Vec<&'static str>,
     pub keepers: Vec<(KeepChordsFn, Box<[f64]>)>,
@@ -31,7 +33,7 @@ impl ChordRules {
     pub fn add(&mut self, (hook, id): (ChordHook, &'static str), weight: f32, params: Box<[f64]>) {
         match hook {
             ChordHook::Propose(f) => {
-                self.proposers.push(f);
+                self.proposers.push((f, params));
                 self.proposer_ids.push(id);
             }
             ChordHook::Keep(f) => self.keepers.push((f, params)),
@@ -47,15 +49,30 @@ impl ChordRules {
     /// Returns the ids of the rules whose proposers offer `chord` for a segment opening on slice `index`, for the
     /// trace.
     pub fn proposers_of(&self, slices: &[Slice], index: usize, chord: Chord) -> Vec<&'static str> {
-        let offers = |propose: &&ProposeChordsFn| propose(slices, index).contains(&chord);
+        let offers = |(propose, params): &&(ProposeChordsFn, Box<[f64]>)| {
+            propose(slices, index, params).contains(&chord)
+        };
         self.proposers.iter().zip(&self.proposer_ids).filter(|(f, _)| offers(f)).map(|(_, &id)| id).collect()
+    }
+
+    /// Returns, for each proposer that does not offer `chord` at slice `index`, its rule's id and the tests it fails,
+    /// for the trace.
+    pub fn unproposed(
+        &self,
+        slices: &[Slice],
+        index: usize,
+        chord: Chord,
+    ) -> Vec<(&'static str, Vec<Unproposed>)> {
+        let resolution = self.proposer_ids.iter().position(|&id| id == "chord.propose_resolution");
+        let params = resolution.map_or(&[0.0][..], |at| &self.proposers[at].1[..]);
+        crate::rules::chord::proposal::unproposed(slices, index, chord, params)
     }
 
     /// Returns every chord that some proposer offers for a segment opening on slice `index`,
     /// in order and without repeats.
     pub fn propose(&self, slices: &[Slice], index: usize) -> Vec<Chord> {
         let mut chords: Vec<Chord> =
-            self.proposers.iter().flat_map(|propose| propose(slices, index)).collect();
+            self.proposers.iter().flat_map(|(propose, params)| propose(slices, index, params)).collect();
         chords.sort();
         chords.dedup();
         chords
