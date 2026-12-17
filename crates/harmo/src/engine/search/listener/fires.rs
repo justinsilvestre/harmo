@@ -63,16 +63,15 @@ pub fn print_entry(kind: &str, at: f64) {
 
 /// The trial settings whose conditions can be traced by working each state out again with the setting switched:
 /// where the run has the setting on, it is switched off, and the other way round.
-const SWITCHED: [(&str, Alternative); 4] = [
+const SWITCHED: [(&str, Alternative); 3] = [
     ("diatonic_dominant", Alternative::DiatonicDominantSign),
     ("six_four_sign", Alternative::SixFourLasts),
     ("dominant_key", Alternative::DominantKeyLapses),
-    ("keep_before", Alternative::KeepKeyBefore),
 ];
 
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
 /// six-four lapses (decisions 17 and 19), and where switching one of `SWITCHED` would leave another set of keys in
-/// play, or, for `keep_before`, another key established.
+/// play.
 pub fn report_kept(pending: &Pending, moment: &Moment, stated: &[Stated]) {
     if !is_on() {
         return;
@@ -93,9 +92,7 @@ pub fn report_kept(pending: &Pending, moment: &Moment, stated: &[Stated]) {
             alternative::set(bits ^ setting as u32);
             let (other, _) = memories.state(pending, hypothesis);
             alternative::set(bits);
-            if kind == "keep_before" && other.play.established != state.play.established {
-                print(kind, start, at, Some(state.play.established));
-            } else if other.play.locals != state.play.locals {
+            if other.play.locals != state.play.locals {
                 let mut changed = state.play.locals.keys().chain(other.play.locals.keys());
                 let key = changed.find(|&key| has(state.play.locals, key) != has(other.play.locals, key));
                 print(kind, start, at, key.or(state.play.locals.keys().next()));
