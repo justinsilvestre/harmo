@@ -211,11 +211,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::LoweredSeventhPoints, v != 0.0),
     },
     Setting {
-        name: "listener_alt_lowered_seventh_chord_only",
-        get: |c| alternative_switch(c, Alternative::LoweredSeventhChordOnly),
-        set: |c, v| set_alternative(c, Alternative::LoweredSeventhChordOnly, v != 0.0),
-    },
-    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,
