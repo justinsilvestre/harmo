@@ -23,6 +23,7 @@ const SWITCHES: &[&str] = &[
     "facts",
     "path",
     "trace",
+    "all",
     "causes",
     "calibration",
     "lone",

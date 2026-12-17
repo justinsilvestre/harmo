@@ -48,7 +48,11 @@ impl Music<'_> {
     pub fn where_sounding(&self, slice: usize) -> String {
         match self.slices[slice].notes.is_empty() {
             true => format!("{}, where nothing sounds", self.place(slice)),
-            false => format!("{}, where {} sound", self.place(slice), self.notes(slice)),
+            false => {
+                let notes = self.notes(slice);
+                let verb = if notes.contains(" and ") { "sound" } else { "sounds" };
+                format!("{}, where {notes} {verb}", self.place(slice))
+            }
         }
     }
 }
@@ -139,23 +143,33 @@ pub fn reading_over_bass(label: &Label) -> String {
     format!("{}, over {}", reading(label), pitch(label.bass()))
 }
 
-/// Writes a condition's basis and source in parentheses, saying so where the design gives none.
+/// Writes a condition's rule and source in parentheses: "(the opening-key rule; Temperley 2001, p. 169)".
 pub fn cited(condition: &Condition) -> String {
-    let basis = match condition.basis {
-        Basis::Decision(n) => format!("decision {n}"),
-        Basis::Principle(n) => format!("principle {n}"),
-        Basis::None => "not a numbered decision".to_string(),
-    };
     let source = condition.source.unwrap_or("no page in the design");
+    format!("({}; {source})", condition.name)
+}
+
+/// Writes where a condition stands in the design and the code, for the end of a line: " · decision 4 ·
+/// listener::opening". `show_code` keeps only this part of a line, and only under `--code`.
+pub fn code(condition: &Condition) -> String {
     match condition.basis {
-        Basis::None => format!("({source})"),
-        _ => format!("({basis}; {source})"),
+        Basis::Decision(n) => format!(" · decision {n} · {}", condition.code),
+        Basis::Principle(n) => format!(" · principle {n} · {}", condition.code),
+        Basis::None => format!(" · {}", condition.code),
     }
 }
 
-/// Writes a sentence with its condition: the sentence, the condition's citation, and the code's name last.
+/// A line as printed: with its decisions and code locations under `--code`, without them otherwise.
+pub fn show_code(line: &str, code: bool) -> &str {
+    match (code, line.find(" · ")) {
+        (false, Some(at)) => &line[..at],
+        _ => line,
+    }
+}
+
+/// Writes a sentence with its condition: the sentence and the condition's citation, then its decision and code.
 pub fn line(sentence: &str, condition: &Condition) -> String {
-    format!("{} {}. · {}", sentence.trim_end_matches('.'), cited(condition), condition.code)
+    format!("{} {}.{}", sentence.trim_end_matches('.'), cited(condition), code(condition))
 }
 
 /// Names how a line moves to or from a note: "by step up", "by leap down", "after a rest".

@@ -51,7 +51,7 @@ fn the_trace_holds_a_reading_at_the_report_point_where_the_watch_counts_it_held(
                 s.exact.get("held").copied().unwrap_or(0) + s.loose.get("held").copied().unwrap_or(0)
             };
             let watched = seen.iter().find(|s| s.index == until).is_some_and(|s| held(s) > 0);
-            let record = traced(&listener_args(), (&score, &search), at, reading).unwrap().record;
+            let record = traced(&listener_args(), (&score, &search), at, &[reading]).unwrap().record;
             let followed = record.onward.iter().find(|o| o.slice == until).is_some_and(|o| o.own > 0);
             assert_eq!(followed, watched, "{fixture} at slice {at}");
             checked += 1;

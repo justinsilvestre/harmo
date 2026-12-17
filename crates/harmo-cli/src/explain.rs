@@ -168,7 +168,12 @@ pub fn run(args: &Args) -> Result<(), String> {
         }
     }
     if args.has("trace") {
-        trace::print(args, (&score, &search), at, (reading, held.label));
+        let mut names: Vec<String> =
+            args.values("reading").iter().map(|name| as_figure_in_key(name)).collect();
+        if names.is_empty() {
+            names.extend(reading.map(String::from));
+        }
+        trace::print(args, (&score, &search), at, (&names, held.label));
     }
     Ok(())
 }

@@ -16,7 +16,7 @@ use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
 use harmo_cli::analyze::{ScoreSearch, search_score};
 use harmo_cli::args::Args;
-use harmo_cli::explain::trace::steps::lines;
+use harmo_cli::explain::trace::steps::chain;
 use harmo_cli::explain::trace::traced;
 use harmo_cli::explain::trace::words::Music;
 use std::path::Path;
@@ -70,9 +70,10 @@ fn the_trace_calls_a_reading_offered_exactly_where_it_is_offered() {
     for fixture in FIXTURES {
         let (score, search) = searched(fixture);
         for (at, label) in cases(&search) {
-            let traced = traced(&listener_args(), (&score, &search), at, label).unwrap();
+            let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
             let music = Music { score: &score, slices: &search.slices };
-            let says_offered = lines(&traced, music)[0].contains(": among the readings offered");
+            let says_offered =
+                chain(&traced, &traced.record, music)[0].contains(": among the readings offered");
             let is_offered = offered(&search, at, search.config.offers.offer_lag).contains(&label);
             assert_eq!(says_offered, is_offered, "{fixture} at slice {at}: {}", label.figure());
             if is_offered { kinds.0 += 1 } else { kinds.1 += 1 }
@@ -104,7 +105,7 @@ fn a_reading_the_trace_calls_ruled_out_after_the_moment_is_in_no_state_held_afte
     for fixture in FIXTURES {
         let (score, search) = searched(fixture);
         for (at, label) in cases(&search) {
-            let record = traced(&listener_args(), (&score, &search), at, label).unwrap().record;
+            let record = traced(&listener_args(), (&score, &search), at, &[label]).unwrap().record;
             if let Some(slice) = ruled_out_after(&record) {
                 assert!(!holds_after(&search, &record.target, slice), "{fixture} at slice {at}");
                 checked += 1;
@@ -119,7 +120,7 @@ fn a_reading_the_trace_follows_to_the_moment_is_held_there() {
     for fixture in FIXTURES {
         let (score, search) = searched(fixture);
         for (at, label) in cases(&search) {
-            let record = traced(&listener_args(), (&score, &search), at, label).unwrap().record;
+            let record = traced(&listener_args(), (&score, &search), at, &[label]).unwrap().record;
             let followed = record.onward.iter().find(|o| o.slice == at).is_some_and(|o| o.own > 0);
             assert_eq!(followed, holds_after(&search, &record.target, at), "{fixture} at slice {at}");
         }
@@ -133,7 +134,7 @@ fn recording_a_trace_changes_nothing_the_search_holds() {
         let (slices, rules, engine) = (&search.slices, &search.rules, &search.config.offers.engine);
         let reading = offered(&search, slices.len() / 2, EARLY_LAG)[0];
         let until = lagged_slice(slices, slices.len() / 2, search.config.offers.offer_lag);
-        trace::start(Target { reading, at: slices.len() / 2, from: 0, until });
+        trace::start(&[Target { reading, at: slices.len() / 2, from: 0, until }]);
         let recorded = analyze(slices, rules, engine);
         trace::finish();
         let rankings = |analysis: &harmo::engine::search::Analysis| -> Vec<Vec<_>> {
@@ -201,6 +202,9 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
             Basis::None => true,
         };
         assert!(cites, "{} cites {:?}", condition.code, condition.basis);
+        let named = condition.basis == Basis::None
+            || conditions::rule_name(condition.basis) != "a rule of the design";
+        assert!(named, "{:?} has no name of its own", condition.basis);
     }
 }
 
@@ -210,8 +214,8 @@ fn all_traced() -> Vec<(Record, Vec<String>)> {
     for fixture in FIXTURES {
         let (score, search) = searched(fixture);
         for (at, label) in cases(&search) {
-            let traced = traced(&listener_args(), (&score, &search), at, label).unwrap();
-            let lines = lines(&traced, Music { score: &score, slices: &search.slices });
+            let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
+            let lines = chain(&traced, &traced.record, Music { score: &score, slices: &search.slices });
             all.push((traced.record, lines));
         }
         let at = search.slices.len() / 2;
@@ -222,8 +226,8 @@ fn all_traced() -> Vec<(Record, Vec<String>)> {
             other.chord(),
             other.bass(),
         );
-        let traced = traced(&listener_args(), (&score, &search), at, unoffered).unwrap();
-        let lines = lines(&traced, Music { score: &score, slices: &search.slices });
+        let traced = traced(&listener_args(), (&score, &search), at, &[unoffered]).unwrap();
+        let lines = chain(&traced, &traced.record, Music { score: &score, slices: &search.slices });
         all.push((traced.record, lines));
     }
     all
@@ -259,4 +263,22 @@ fn the_trace_of_a_reading_not_offered_opens_with_a_summary() {
             assert!(lines[1].starts_with("- Summary: "), "{}", lines.join("\n"));
         }
     }
+}
+
+#[test]
+fn the_trace_lists_each_reading_offered_and_with_all_gives_each_its_steps() {
+    let (score, search) = searched(FIXTURES[1]);
+    let music = Music { score: &score, slices: &search.slices };
+    let (at, label) = cases(&search)[0];
+    let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
+    let all = harmo_cli::explain::trace::steps::lines(&traced, music, true);
+    let headings = all.iter().filter(|line| line.starts_with("Reading: ")).count();
+    let mut asked = vec![label];
+    asked.extend(traced.offered.iter().map(|(label, _, _)| *label).filter(|offered| *offered != label));
+    assert_eq!(headings, asked.len(), "{}", all.join("\n"));
+    let listed = all.iter().skip(1).take_while(|line| line.starts_with("- ")).count();
+    assert_eq!(listed, traced.offered.len().max(1), "{}", all.join("\n"));
+    let shown = all.iter().map(|line| harmo_cli::explain::trace::words::show_code(line, false));
+    assert!(shown.clone().all(|line| !line.contains(" · ")), "{}", all.join("\n"));
+    assert!(shown.clone().all(|line| !line.contains("decision ")), "{}", all.join("\n"));
 }

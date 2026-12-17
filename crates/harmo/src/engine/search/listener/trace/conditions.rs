@@ -1,5 +1,6 @@
-//! The conditions a trace names, each with its basis in docs/design/listener-state.md (a numbered decision or
-//! principle) and the source and page the design gives for it. Where a test in the code has no decision or no page
+//! The conditions a trace names, each with the name of its rule, its basis in docs/design/listener-state.md (a
+//! numbered decision or principle) and the source and page the design gives for it. A numbered rule has one name,
+//! given by its number (`rule_name`), wherever it is cited. Where a test in the code has no decision or no page
 //! in the design, the table says so (`Basis::None`, `source: None`) rather than lend it one.
 
 use super::record::{Fate, Settle};
@@ -23,6 +24,8 @@ pub enum Basis {
 /// A condition as the trace names it.
 #[derive(Clone, Copy, Debug)]
 pub struct Condition {
+    /// The rule's name in plain words: "the opening-key rule".
+    pub name: &'static str,
     /// What the condition says, as a plain clause.
     pub says: &'static str,
     pub basis: Basis,
@@ -38,8 +41,54 @@ const fn condition(
     source: Option<&'static str>,
     code: &'static str,
 ) -> Condition {
-    Condition { says, basis, source, code }
+    Condition { name: rule_name(basis), says, basis, source, code }
 }
+
+/// A condition the design gives no decision or principle, under its own name.
+const fn unnumbered(
+    name: &'static str,
+    says: &'static str,
+    source: Option<&'static str>,
+    code: &'static str,
+) -> Condition {
+    Condition { name, says, basis: Basis::None, source, code }
+}
+
+/// The name of a numbered rule of the design, the same wherever it is cited.
+pub const fn rule_name(basis: Basis) -> &'static str {
+    match basis {
+        Basis::Principle(1) => "the rule that a reading enters only by an event in the notes",
+        Basis::Principle(5) => "the rule that interpretations leaving the same state are one",
+        Basis::Decision(1) => "the rule that an open question is one reading",
+        Basis::Decision(2) => "the merging rule",
+        Basis::Decision(3) => "the rule that the key held stays held",
+        Basis::Decision(4) => "the opening-key rule",
+        Basis::Decision(5) => "the local-tonic rule",
+        Basis::Decision(6) => "the pivot-chord rule",
+        Basis::Decision(7) => "the rule that a cadence confirms a new key",
+        Basis::Decision(8) => "the rule that a relative major enters only on its own dominant and tonic",
+        Basis::Decision(9) => "the passing-chord rule",
+        Basis::Decision(10) => "the nonchord-tone rule",
+        Basis::Decision(13) => "the rule of a single line's harmony",
+        Basis::Decision(20) => "the chord-change rule",
+        Basis::Decision(22) => "the rule that a chord is named only in a key in play",
+        Basis::Decision(23) => "the mixture rule",
+        Basis::Decision(24) => "the rule that the notes bear out a reading",
+        Basis::Decision(28) => "the altered-member rule",
+        Basis::Decision(29) => "the augmented-sixth rule",
+        Basis::Decision(30) => "the seventh-chord rule",
+        Basis::Decision(31) => "the rule that readings are offered from every state that leads on",
+        Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
+        Basis::None => "no numbered rule",
+    }
+}
+
+/// The name of the rule that a key is entered only where the music can enter it.
+const KEY_ENTRY_NAME: &str = "the key-entry rule";
+/// The name of the sign of the key's tonic six-four.
+const TONIC_SIX_FOUR: &str = "the tonic six-four sign";
+/// The name of the sign of the key's tonic after its dominant.
+const TONIC_AFTER_DOMINANT: &str = "the tonic-after-dominant sign";
 
 /// The condition behind a fate.
 pub fn of_fate(fate: Fate) -> Condition {
@@ -173,10 +222,10 @@ fn of_ruled(ruled: Ruled) -> Condition {
 /// The condition behind the test that kept a new reading from opening after a held interpretation.
 pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
     match outcome {
-        None => condition("no test kept it from opening there", Basis::None, None, "exits::parents_by_state"),
-        Some(Outcome::NotAdmitted) => condition(
+        None => unnumbered("no test", "no test kept it from opening there", None, "exits::parents_by_state"),
+        Some(Outcome::NotAdmitted) => unnumbered(
+            KEY_ENTRY_NAME,
             "the key that interpretation holds does not let the music enter the reading's key at this chord",
-            Basis::None,
             Some("KPA pp. 302–304"),
             "key.entry",
         ),
@@ -192,9 +241,12 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
             Some("Temperley 2001, p. 149"),
             "exits::begins_again",
         ),
-        Some(_) => {
-            condition("a test of the score-based search kept it out", Basis::None, None, "audit::Outcome")
-        }
+        Some(_) => unnumbered(
+            "a test of the score-based search",
+            "a test of the score-based search kept it out",
+            None,
+            "audit::Outcome",
+        ),
     }
 }
 
@@ -203,28 +255,28 @@ pub fn of_sign(sign: Sign) -> Condition {
     use Basis::Decision;
     let code = "rules::key::in_play";
     match sign {
-        Sign::Applied => condition(
+        Sign::Applied => unnumbered(
+            "the applied-chord sign",
             "is an applied chord, its notes foreign to the key held, which puts the key of the chord it tonicizes in \
              play",
-            Basis::None,
             Some("KPA p. 256"),
             code,
         ),
-        Sign::TonicSixFour => condition(
+        Sign::TonicSixFour => unnumbered(
+            TONIC_SIX_FOUR,
             "is the key's tonic six-four going to its dominant, which puts that key in play",
-            Basis::None,
             Some("KPA pp. 299, 304"),
             code,
         ),
-        Sign::TonicAfterDominant => condition(
+        Sign::TonicAfterDominant => unnumbered(
+            TONIC_AFTER_DOMINANT,
             "is the key's tonic after its dominant, which puts that key in play",
-            Basis::None,
             Some("KPA pp. 298, 305"),
             code,
         ),
-        Sign::Direct => condition(
+        Sign::Direct => unnumbered(
+            "the direct-modulation sign",
             "is the key's tonic, with notes foreign to the key held, at the start of a phrase: a direct modulation",
-            Basis::None,
             Some("KPA pp. 322–323"),
             code,
         ),
@@ -234,10 +286,10 @@ pub fn of_sign(sign: Sign) -> Condition {
             Some("B&S p. 380"),
             code,
         ),
-        Sign::Subtonic => condition(
+        Sign::Subtonic => unnumbered(
+            "the subtonic sign",
             "uses the minor key's raised sixth as the leading tone of the key on its lowered seventh, which puts that \
              key in play",
-            Basis::None,
             Some("KPA pp. 55, 300"),
             code,
         ),
@@ -263,44 +315,44 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
         code,
     );
     match test {
-        SignTest::Opening => condition(
+        SignTest::Opening => unnumbered(
+            "the opening-chord sign",
             "before any key is held, a chord brings in the keys of which it is the tonic or the dominant",
-            Basis::None,
             Some("KPA p. 180"),
             code,
         ),
-        SignTest::ForeignSounds => condition(
+        SignTest::ForeignSounds => unnumbered(
+            "the rule that a sign's foreign notes must sound",
             "a sign of a new key needs the chord's notes foreign to the key held to sound, heard and not only \
              named",
-            Basis::None,
             Some("KPA p. 304; B&S p. 380"),
             code,
         ),
-        SignTest::PointOfModulation => condition(
+        SignTest::PointOfModulation => unnumbered(
+            "the point-of-modulation rule",
             "a chord that functions more naturally in the new key than in the key held marks the point of \
              modulation",
-            Basis::None,
             Some("KPA p. 304"),
             code,
         ),
         SignTest::AugmentedSixth => of_sign(Sign::AugmentedSixth),
-        SignTest::TonicSixFour => condition(
+        SignTest::TonicSixFour => unnumbered(
+            TONIC_SIX_FOUR,
             "the new key's tonic six-four, going on over its bass to the dominant, puts the key in play",
-            Basis::None,
             Some("KPA pp. 299, 304"),
             code,
         ),
         SignTest::TonicAfterDominant | SignTest::CommonChordBeforeAccidental if relative => relative_major,
-        SignTest::TonicAfterDominant => condition(
+        SignTest::TonicAfterDominant => unnumbered(
+            TONIC_AFTER_DOMINANT,
             "the new key's tonic after a dominant of it puts the key in play",
-            Basis::None,
             Some("KPA pp. 298, 305"),
             code,
         ),
-        SignTest::CommonChordBeforeAccidental => condition(
+        SignTest::CommonChordBeforeAccidental => unnumbered(
+            "the common-chord rule",
             "a chord common to both keys puts the new key in play where a note of the new key's scale foreign to \
              the old sounds at it or in the two quarter notes after it",
-            Basis::None,
             Some("KPA p. 304"),
             code,
         ),
@@ -308,10 +360,10 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
 }
 
 /// A chord is heard in a key not held only where the music can enter that key at it.
-pub const KEY_ENTRY: Condition = condition(
+pub const KEY_ENTRY: Condition = unnumbered(
+    KEY_ENTRY_NAME,
     "a chord is heard in a key other than the one held only where its notes all lie in that key's scale or it is a \
      chord of the key held too, a common chord",
-    Basis::None,
     Some("KPA pp. 302, 304"),
     "key.entry",
 );
@@ -370,9 +422,9 @@ pub const CHORD_PROPOSED: Condition = condition(
 );
 
 /// The vocabulary names a chord in a key.
-pub const VOCABULARY: Condition = condition(
+pub const VOCABULARY: Condition = unnumbered(
+    "the chord vocabulary",
     "the vocabulary names each chord in a key only as the readings it lists",
-    Basis::None,
     Some("KPA pp. 54–62, 256–260"),
     "function.vocabulary",
 );
@@ -429,9 +481,9 @@ pub fn of_offer_step(step: &str) -> Condition {
             Some("KPA p. 298"),
             code,
         ),
-        "open.dominant" => condition(
+        "open.dominant" => unnumbered(
+            "the rule that a dominant with a silent root is both V and vii°",
             "a dominant whose root is silent is named both as V and as vii°",
-            Basis::None,
             Some("Condit-Schultz et al. 2018, p. 67"),
             code,
         ),

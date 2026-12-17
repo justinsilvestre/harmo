@@ -1,5 +1,5 @@
-//! A record of what the search that holds a listener state did with one reading of one moment, kept as the search
-//! runs, for `harmo explain --trace`. It is off unless a trace is started, and changes nothing the search does: each
+//! A record of what the search that holds a listener state did with a reading of one moment, kept as the search
+//! runs, one record for each reading traced in the same search, for `harmo explain --trace`. It is off unless a trace is started, and changes nothing the search does: each
 //! hook returns at once while it is off, and only reads what the search has computed while it is on.
 //!
 //! The record follows the reading from the measure before the moment to the report point:
@@ -36,7 +36,7 @@ use std::cell::{Cell, RefCell};
 
 thread_local! {
     static ON: Cell<bool> = const { Cell::new(false) };
-    static RECORD: RefCell<Option<Record>> = const { RefCell::new(None) };
+    static RECORDS: RefCell<Vec<Record>> = const { RefCell::new(Vec::new()) };
     static CULPRIT: Cell<Option<Culprit>> = const { Cell::new(None) };
 }
 
@@ -50,16 +50,16 @@ pub fn take_culprit() -> Option<Culprit> {
     CULPRIT.with(Cell::take)
 }
 
-/// Starts a trace of the target, forgetting any trace before, on this thread.
-pub fn start(target: Target) {
-    RECORD.with(|r| *r.borrow_mut() = Some(Record::new(target)));
+/// Starts a trace of each target in one search, forgetting any trace before, on this thread.
+pub fn start(targets: &[Target]) {
+    RECORDS.with(|r| *r.borrow_mut() = targets.iter().map(|&target| Record::new(target)).collect());
     ON.with(|on| on.set(true));
 }
 
-/// Stops the trace and returns what it recorded.
-pub fn finish() -> Option<Record> {
+/// Stops the trace and returns what it recorded, a record for each target in the order given.
+pub fn finish() -> Vec<Record> {
     ON.with(|on| on.set(false));
-    RECORD.with(|r| r.borrow_mut().take())
+    RECORDS.with(|r| std::mem::take(&mut *r.borrow_mut()))
 }
 
 /// Reports whether a trace is being recorded on this thread.
@@ -67,9 +67,10 @@ pub fn is_on() -> bool {
     ON.with(Cell::get)
 }
 
-fn with_record(f: impl FnOnce(&mut Record)) {
+/// Runs `f` on the record of each target.
+fn with_record(mut f: impl FnMut(&mut Record)) {
     if is_on() {
-        RECORD.with(|r| r.borrow_mut().as_mut().map(f));
+        RECORDS.with(|r| r.borrow_mut().iter_mut().for_each(&mut f));
     }
 }
 
@@ -282,7 +283,7 @@ pub fn proposed(
 /// a slice from the measure before the moment up to it.
 pub fn follows_opening(moment: &Moment, reading: &Label) -> bool {
     let mut follows = false;
-    with_record(|record| follows = follows_opening_in(record, moment, reading));
+    with_record(|record| follows |= follows_opening_in(record, moment, reading));
     follows
 }
 
@@ -294,7 +295,7 @@ pub fn opening(moment: &Moment, reading: Label, parents: usize, tried: Vec<Tried
             return;
         }
         let mut grouped: Vec<(Tried, usize)> = Vec::new();
-        for one in tried {
+        for one in tried.iter().cloned() {
             match grouped.iter_mut().find(|(t, _)| *t == one) {
                 Some(entry) => entry.1 += 1,
                 None => grouped.push((one, 1)),
@@ -378,7 +379,7 @@ pub fn offer_entry(now: usize, label: Label, spans: Vec<(usize, usize, bool, boo
     with_record(|record| {
         if now == record.target.at && record.target.holds_chord(&label) {
             record.any_borne_out = Some(any_borne_out);
-            record.offer_entries.push(OfferEntry { label, spans, lacks_member: None });
+            record.offer_entries.push(OfferEntry { label, spans: spans.clone(), lacks_member: None });
         }
     });
 }
