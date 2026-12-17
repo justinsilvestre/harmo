@@ -71,7 +71,7 @@ fn the_trace_calls_a_reading_offered_exactly_where_it_is_offered() {
         let (score, search) = searched(fixture);
         for (at, label) in cases(&search) {
             let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
-            let music = Music { score: &score, slices: &search.slices, offered: &[] };
+            let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
             let says_offered =
                 chain(&traced, &traced.record, music)[0].contains(": among the readings offered");
             let is_offered = offered(&search, at, search.config.offers.offer_lag).contains(&label);
@@ -217,8 +217,11 @@ fn all_traced() -> Vec<(Record, Vec<String>)> {
         let (score, search) = searched(fixture);
         for (at, label) in cases(&search) {
             let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
-            let lines =
-                chain(&traced, &traced.record, Music { score: &score, slices: &search.slices, offered: &[] });
+            let lines = chain(
+                &traced,
+                &traced.record,
+                Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] },
+            );
             all.push((traced.record, lines));
         }
         let at = search.slices.len() / 2;
@@ -230,8 +233,11 @@ fn all_traced() -> Vec<(Record, Vec<String>)> {
             other.bass(),
         );
         let traced = traced(&listener_args(), (&score, &search), at, &[unoffered]).unwrap();
-        let lines =
-            chain(&traced, &traced.record, Music { score: &score, slices: &search.slices, offered: &[] });
+        let lines = chain(
+            &traced,
+            &traced.record,
+            Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] },
+        );
         all.push((traced.record, lines));
     }
     all
@@ -272,7 +278,7 @@ fn the_trace_of_a_reading_not_offered_opens_with_a_summary() {
 #[test]
 fn the_trace_lists_each_reading_offered_and_with_all_gives_each_its_steps() {
     let (score, search) = searched(FIXTURES[1]);
-    let music = Music { score: &score, slices: &search.slices, offered: &[] };
+    let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
     let (at, label) = cases(&search)[0];
     let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
     let all = harmo_cli::explain::trace::steps::lines(&traced, music, true);
@@ -384,8 +390,11 @@ fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first
         let key = harmo::theory::key::Key::new(chord.root, other.key.mode);
         let label = Label::new(key, None, chord, chord.root);
         let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
-        let lines =
-            chain(&traced, &traced.record, Music { score: &score, slices: &search.slices, offered: &[] });
+        let lines = chain(
+            &traced,
+            &traced.record,
+            Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] },
+        );
         let at_moment = traced.record.proposals.iter().find(|p| p.slice == at).expect("a proposal recorded");
         assert!(!at_moment.chord, "the record has the chord proposed at the moment");
         assert!(lines[1].contains("the notes do not suggest"), "not told first: {}", lines[1]);
@@ -393,7 +402,7 @@ fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first
             lines[2],
             format!(
                 "- Earlier, before {}:",
-                Music { score: &score, slices: &search.slices, offered: &[] }.place(at)
+                Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] }.place(at)
             )
         );
         for (id, tests) in harmo::rules::chord::proposal::unproposed(&search.slices, at, chord) {
@@ -411,7 +420,7 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
     let (mut checked, mut locals) = (0, 0);
     for fixture in FIXTURES {
         let (score, search) = searched(fixture);
-        let music = Music { score: &score, slices: &search.slices, offered: &[] };
+        let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
         for at in (search.slices.len() / 2..search.slices.len()).step_by(3) {
             let Some(&sounding) = offered(&search, at, EARLY_LAG).first() else { continue };
             for (tonic, mode) in (-6..=6).flat_map(|t| [(t, Mode::Major), (t, Mode::Minor)]) {
@@ -449,13 +458,28 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
 #[test]
 fn beats_are_written_as_musicians_count_them() {
     use harmo_cli::explain::trace::words::beat;
-    assert_eq!(beat(1.0), "beat 1");
-    assert_eq!(beat(1.5), "the second half of beat 1");
-    assert_eq!(beat(2.25), "the second sixteenth of beat 2");
-    assert_eq!(beat(4.75), "the last sixteenth of beat 4");
-    assert_eq!(beat(2.0 + 1.0 / 3.0), "the second triplet eighth of beat 2");
-    assert_eq!(beat(1.999_999_9), "beat 2");
-    assert_eq!(beat(1.1), "beat 1.1");
+    // 4/4 and 3/4: quarter-note beats.
+    assert_eq!(beat(0.0, 1.0), "beat 1");
+    assert_eq!(beat(0.5, 1.0), "the second half of beat 1");
+    assert_eq!(beat(1.25, 1.0), "the second sixteenth of beat 2");
+    assert_eq!(beat(3.75, 1.0), "the last sixteenth of beat 4");
+    assert_eq!(beat(1.0 + 1.0 / 3.0, 1.0), "the second triplet eighth of beat 2");
+    assert_eq!(beat(2.5, 1.0), "the second half of beat 3");
+    assert_eq!(beat(0.999_999_9, 1.0), "beat 2");
+    assert_eq!(beat(0.1, 1.0), "beat 1.1");
+    // 2/2: half-note beats.
+    assert_eq!(beat(2.0, 2.0), "beat 2");
+    assert_eq!(beat(1.0, 2.0), "the second half of beat 1");
+    assert_eq!(beat(3.5, 2.0), "the last eighth of beat 2");
+    assert_eq!(beat(2.5, 2.0), "the second eighth of beat 2");
+    assert_eq!(beat(2.0 + 2.0 / 3.0, 2.0), "the second triplet quarter of beat 2");
+    // 6/8: dotted-quarter beats of three eighths.
+    assert_eq!(beat(1.5, 1.5), "beat 2");
+    assert_eq!(beat(0.5, 1.5), "the second eighth of beat 1");
+    assert_eq!(beat(2.5, 1.5), "the last eighth of beat 2");
+    assert_eq!(beat(0.25, 1.5), "the second sixteenth of beat 1");
+    // 3/8: eighth-note beats.
+    assert_eq!(beat(1.25, 0.5), "the second half of beat 3");
 }
 
 #[test]

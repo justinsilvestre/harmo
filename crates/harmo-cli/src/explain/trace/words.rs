@@ -1,8 +1,8 @@
 //! How the trace writes places, notes, chords, keys, readings and the conditions it cites.
 
 use harmo::engine::model::Category;
-use harmo::engine::search::listener::trace::Culprit;
 use harmo::engine::search::listener::trace::conditions::{Basis, Condition};
+use harmo::engine::search::listener::trace::{Culprit, Record};
 use harmo::output::analysis::reading_output;
 use harmo::pitch::{Tpc, tpc_name};
 use harmo::rules::chord::condition::unresolved::NoKind;
@@ -20,14 +20,21 @@ pub struct Music<'a> {
     pub slices: &'a [Slice],
     /// The readings offered for the moment traced, where the trace has them.
     pub offered: &'a [Label],
+    /// The records of the reading's chord in other keys, where the trace has them.
+    pub elsewhere: &'a [Record],
 }
 
 impl Music<'_> {
-    /// Names the place of a slice as "m. 15, beat 2", beats counted in quarter notes from 1.
+    /// Names the place of a slice in the beats of the measure's time signature, counted from 1: "m. 15, beat 2", or
+    /// within a beat "the second half of beat 1 in m. 18".
     pub fn place(&self, slice: usize) -> String {
         let at = &self.slices[slice];
         let measure = &self.score.measures[at.measure];
-        format!("m. {}, {}", measure.number, beat(at.start - measure.start + 1.0))
+        let beat = beat(at.start - measure.start, harmo::score::meter::beat_length(measure));
+        match beat.starts_with("beat ") {
+            true => format!("m. {}, {beat}", measure.number),
+            false => format!("{beat} in m. {}", measure.number),
+        }
     }
 
     /// Names the pitches sounding at a slice, lowest first, each once: "G, B, D and F".
@@ -58,31 +65,75 @@ impl Music<'_> {
     }
 }
 
-/// Writes a beat counted in quarter notes as a musician would: "beat 2", "the second half of beat 4", "the last
-/// sixteenth of beat 1", "the second triplet eighth of beat 3"; where no plain wording fits, the beat stays a decimal.
-pub fn beat(beat: f64) -> String {
-    const PARTS: [(f64, &str); 11] = [
-        (1.0 / 8.0, "the second thirty-second of"),
-        (1.0 / 6.0, "the second triplet sixteenth of"),
-        (1.0 / 4.0, "the second sixteenth of"),
-        (1.0 / 3.0, "the second triplet eighth of"),
-        (3.0 / 8.0, "the fourth thirty-second of"),
-        (1.0 / 2.0, "the second half of"),
-        (5.0 / 8.0, "the sixth thirty-second of"),
-        (2.0 / 3.0, "the third triplet eighth of"),
-        (3.0 / 4.0, "the last sixteenth of"),
-        (5.0 / 6.0, "the last triplet sixteenth of"),
-        (7.0 / 8.0, "the last thirty-second of"),
-    ];
-    let whole = (beat + 0.005).floor();
-    let part = beat - whole;
-    if part.abs() < 0.005 {
-        return format!("beat {whole}");
+/// Writes a position in a measure, `offset` quarter notes from its start, as a musician counts it in beats of
+/// `length` quarter notes (a half note in 2/2, a dotted quarter in 6/8): "beat 2", "the second half of beat 1", "the
+/// last eighth of beat 2", "the third eighth of beat 1", "the second triplet eighth of beat 3". Where no plain wording
+/// fits, the beat is a decimal.
+pub fn beat(offset: f64, length: f64) -> String {
+    const CLOSE: f64 = 1e-3;
+    let index = ((offset + CLOSE) / length).floor();
+    let number = index as i64 + 1;
+    let within = offset - index * length;
+    if within.abs() < CLOSE {
+        return format!("beat {number}");
     }
-    match PARTS.iter().find(|(f, _)| (part - f).abs() < 0.005) {
-        Some((_, words)) => format!("{words} beat {whole}"),
-        None => format!("beat {}", (beat * 100.0).round() / 100.0),
+    // A simple beat divides in two, a compound beat (three of its note value) in three; each then in two again,
+    // and a simple beat also into triplets.
+    let compound = ((length / 1.5).log2() - (length / 1.5).log2().round()).abs() < CLOSE;
+    let parts: &[(f64, bool)] = match compound {
+        true => &[(3.0, false), (6.0, false), (12.0, false)],
+        false => &[(2.0, false), (4.0, false), (3.0, true), (8.0, false), (6.0, true), (16.0, false)],
+    };
+    for &(count, triplet) in parts {
+        let unit = length / count;
+        let n = within / unit;
+        if (n - n.round()).abs() > CLOSE || unit < 0.125 - CLOSE {
+            continue;
+        }
+        let n = n.round() as usize + 1;
+        if count == 2.0 {
+            return format!("the second half of beat {number}");
+        }
+        let Some(value) = note_value(if triplet { unit * 1.5 } else { unit }) else { continue };
+        let value = if triplet { format!("triplet {value}") } else { value.to_string() };
+        let place = if n == count as usize { "last" } else { ORDINALS[n - 1] };
+        return format!("the {place} {value} of beat {number}");
     }
+    format!("beat {}", ((number as f64 + within / length) * 100.0).round() / 100.0)
+}
+
+const ORDINALS: [&str; 16] = [
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
+    "eighth",
+    "ninth",
+    "tenth",
+    "eleventh",
+    "twelfth",
+    "thirteenth",
+    "fourteenth",
+    "fifteenth",
+    "sixteenth",
+];
+
+/// Names an undotted note value given in quarter notes.
+fn note_value(quarters: f64) -> Option<&'static str> {
+    [
+        (4.0, "whole note"),
+        (2.0, "half note"),
+        (1.0, "quarter"),
+        (0.5, "eighth"),
+        (0.25, "sixteenth"),
+        (0.125, "thirty-second"),
+    ]
+    .iter()
+    .find(|(q, _)| (quarters - q).abs() < 1e-3)
+    .map(|(_, name)| *name)
 }
 
 /// Joins names as "A", "A and B" or "A, B and C".

@@ -24,6 +24,9 @@ pub struct Traced {
     pub record: Record,
     pub others: Vec<Record>,
     pub offered: Vec<(Label, &'static str, Option<Record>)>,
+    /// The records of the first reading's chord in each other key that names it, to tell why its readings there are
+    /// not offered.
+    pub elsewhere: Vec<Record>,
     /// How many quarter notes after the moment its readings are taken.
     pub lag: f64,
 }
@@ -57,7 +60,7 @@ pub fn print(
     }
     match traced(args, (score, search), at, &readings) {
         Ok(traced) => {
-            let music = Music { score, slices: &search.slices, offered: &[] };
+            let music = Music { score, slices: &search.slices, offered: &[], elsewhere: &traced.elsewhere };
             let code = args.has("code");
             let lines = steps::lines(&traced, music, args.has("all"));
             let shown: Vec<String> = (lines.iter().map(|line| words::show_code(line, code).to_string()))
@@ -102,12 +105,15 @@ pub fn traced(
             false => target(reading),
         })
         .collect();
-    trace::start(&[asked.clone(), first.clone()].concat());
+    let elsewhere: Vec<Target> = elsewhere(readings[0], search).into_iter().map(target).collect();
+    trace::start(&[asked.clone(), first.clone(), elsewhere.clone()].concat());
     // The offering runs with the record still on, so that what it found of each reading traced is recorded.
     let offered_again = search_score(args, score).map(|again| offered_in(&again));
     let mut records = trace::finish().into_iter();
     let mut asked: Vec<Record> = records.by_ref().take(asked.len()).collect();
-    let mut by_reading: Vec<(Label, Record)> = first.iter().map(|t| t.reading).zip(records).collect();
+    let mut by_reading: Vec<(Label, Record)> =
+        first.iter().map(|t| t.reading).zip(records.by_ref().take(first.len())).collect();
+    let elsewhere: Vec<Record> = records.collect();
     if asked.is_empty() {
         return Err("the trace recorded nothing".to_string());
     }
@@ -116,7 +122,25 @@ pub fn traced(
         let at = by_reading.iter().position(|(l, _)| *l == label);
         (label, step, at.map(|at| by_reading.remove(at).1))
     });
-    Ok(Traced { record, others: asked, offered: offered.collect(), lag: offers.offer_lag })
+    Ok(Traced { record, others: asked, offered: offered.collect(), elsewhere, lag: offers.offer_lag })
+}
+
+/// The reading's chord, over its root, in each other key whose vocabulary names it there without a tonicization.
+fn elsewhere(reading: Label, search: &ScoreSearch) -> Vec<Label> {
+    use harmo::theory::key::{Key, Mode};
+    let chord = reading.chord();
+    let interpreters = &search.rules.key.interpreters;
+    let keys = (reading.key.tonic - 7..=reading.key.tonic + 7)
+        .flat_map(|tonic| [Key::new(tonic, Mode::Major), Key::new(tonic, Mode::Minor)])
+        .filter(|&key| key != reading.key);
+    keys.filter(|&key| {
+        interpreters
+            .iter()
+            .flat_map(|interpret| interpret(key, chord))
+            .any(|f| f.key == key && f.tonicized.is_none())
+    })
+    .map(|key| Label::new(key, None, chord, chord.root))
+    .collect()
 }
 
 /// Returns the reading named, as `FIGURE in KEY` or by its figure alone in the key of `default`, by the readings the
