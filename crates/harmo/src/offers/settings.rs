@@ -336,21 +336,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.texture_analysis = v != 0.0,
     },
     Setting {
-        name: "texture_change",
-        get: |c| switch(c.engine.texture_change),
-        set: |c, v| c.engine.texture_change = v != 0.0,
-    },
-    Setting {
-        name: "texture_alt_octave_held",
-        get: |c| alternative_switch(c, Alternative::ChangeOctaveHeld),
-        set: |c, v| set_alternative(c, Alternative::ChangeOctaveHeld, v != 0.0),
-    },
-    Setting {
-        name: "texture_alt_figure_place",
-        get: |c| alternative_switch(c, Alternative::ChangePlacedByFigures),
-        set: |c, v| set_alternative(c, Alternative::ChangePlacedByFigures, v != 0.0),
-    },
-    Setting {
         name: "offer_by_states",
         get: |c| switch(c.offer_by_states),
         set: |c, v| c.offer_by_states = v != 0.0,

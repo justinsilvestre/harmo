@@ -90,12 +90,6 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
-    /// Decision 38: in the test of a change read from the notes heard, a bass struck again an octave away has gone
-    /// on at its pitch, as one struck again at the same pitch has; off, it was struck at a new pitch.
-    ChangeOctaveHeld = 536870912,
-    /// Decision 38: a change is placed at the first note of the turn in which its triad becomes whole only where
-    /// that note is shown to begin an implied voice, a turn of a figure; off, at the first note of any turn.
-    ChangePlacedByFigures = 1073741824,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
