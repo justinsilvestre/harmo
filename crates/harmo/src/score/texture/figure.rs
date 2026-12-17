@@ -8,9 +8,9 @@ use crate::score::slicing::Slice;
 /// What a line's figures show: the implied voices and the ends of turns.
 #[derive(Clone, Debug, Default)]
 pub struct Figures {
-    /// The notes heard sounding to the line's return to them.
+    /// The notes found sounding to the line's return to them.
     pub returns: Vec<Return>,
-    /// The turns whose end has been heard.
+    /// The turns whose end has been found.
     pub turns: Vec<Turn>,
 }
 
@@ -22,7 +22,7 @@ pub struct Return {
     /// The note that comes back to it.
     pub by: usize,
     /// Whether every note after the note, up to the return, was struck alone, and the pattern of leaps between
-    /// them came round again, so that the note is heard sounding to its return.
+    /// them came round again, so that the note is found sounding to its return.
     pub is_implied_voice: bool,
     /// The slice from which the implied voice is shown: the return's, or the one after it where the pattern comes
     /// round again.
@@ -44,7 +44,7 @@ pub struct Turn {
 pub enum Ending {
     /// The line comes back to the first note, or to a step from it, with no note between lower.
     Return,
-    /// The line strikes a note below the first note, which began a turn already heard.
+    /// The line strikes a note below the first note, which began a turn already found.
     Lower,
 }
 
@@ -71,7 +71,7 @@ struct Figure<'a> {
 
 impl Figure<'_> {
     /// Follows the line from the strike at `start` until it comes back to its note, steps, strikes a note again,
-    /// rests, sounds more than one note, or, where the note began a turn already heard, strikes below it.
+    /// rests, sounds more than one note, or, where the note began a turn already found, strikes below it.
     fn scan(&self, start: usize, begins_turn: &mut [bool], figures: &mut Figures) {
         let Some(first) = single_note(&self.strikes[start]) else { return };
         let notes = &self.lines.notes;
@@ -117,7 +117,7 @@ impl Figure<'_> {
         self.lines.new_pitches[slice].iter().all(|other| *other == self.line)
     }
 
-    /// Returns the slice where the pattern of leaps from the strike at `start` to its return at `end` is heard to
+    /// Returns the slice where the pattern of leaps from the strike at `start` to its return at `end` is found to
     /// come round again: at the return, where the line came to `start` by the same leaps, or at the strike after
     /// the return, where the line leaps from the return as it leapt from `start`.
     fn repeated(&self, start: usize, end: usize) -> Option<usize> {

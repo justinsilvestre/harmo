@@ -13,7 +13,7 @@ use crate::rules::chord::condition::{Ruled, hear};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::chord::line::{line_heard, may_imply};
 use crate::score::slicing::Slice;
-use crate::score::texture::Hearing;
+use crate::score::texture::TextureAnalysis;
 use crate::score::thin_texture::MOST_SOUNDING_TOGETHER;
 use crate::theory::chord::Chord;
 use std::collections::HashMap;
@@ -36,8 +36,8 @@ type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool, Option<u32>);
 /// holds of it after the slice, and returns why the notes rule out those they rule out. A segment that opens
 /// holds the bass held under it through octave restrikes (`held_bass_by_pitch_class`). Where `texture` is given,
 /// the test of a change reads the notes it hears.
-pub fn hear_all(pending: &mut Pending, moment: &Moment, texture: Option<&Hearing>) -> ChordsHeard {
-    let ahead = texture.map(|hearing| (hearing, Ahead::at(hearing, moment.slices, moment.index)));
+pub fn hear_all(pending: &mut Pending, moment: &Moment, texture: Option<&TextureAnalysis>) -> ChordsHeard {
+    let ahead = texture.map(|analysis| (analysis, Ahead::at(analysis, moment.slices, moment.index)));
     let mut judged: HashMap<Heard, Result<ChordListening, Ruled>> = HashMap::new();
     let mut ruled = Vec::with_capacity(pending.chord.hypotheses.len());
     for hypothesis in &mut pending.chord.hypotheses {
@@ -50,8 +50,8 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment, texture: Option<&Hearing
         let before = if is_opening { ChordListening::default() } else { segment.listening };
         let began = ahead.as_ref().map(|_| segment.start);
         let key = (segment.chord, segment.held_bass, segment.members_heard, before, is_opening, began);
-        let texture = ahead.as_ref().map(|(hearing, ahead)| Texture {
-            hearing,
+        let texture = ahead.as_ref().map(|(analysis, ahead)| Texture {
+            analysis,
             ahead,
             chord_began: segment.start as usize,
         });

@@ -331,9 +331,9 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.listener_order = crate::engine::search::listener::order::Order::from_setting(v),
     },
     Setting {
-        name: "texture_hearing",
-        get: |c| switch(c.engine.texture_hearing),
-        set: |c, v| c.engine.texture_hearing = v != 0.0,
+        name: "texture_analysis",
+        get: |c| switch(c.engine.texture_analysis),
+        set: |c, v| c.engine.texture_analysis = v != 0.0,
     },
     Setting {
         name: "texture_change",

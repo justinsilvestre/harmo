@@ -1,4 +1,4 @@
-//! The notes heard at each slice: those sounding, and those an implied voice holds after they stop, up to the
+//! The notes found at each slice: those sounding, and those an implied voice holds after they stop, up to the
 //! line's return to them or the end of their turn (docs/design/listener-state.md, decisions 34 and 35).
 
 use super::figure::{Ending, Figures, Return, Turn, figures};
@@ -6,18 +6,18 @@ use super::line_notes::{Line, LineNote, LineNotes, line_notes, line_of};
 use crate::score::slicing::{Slice, SliceNote};
 use std::collections::{BTreeMap, HashMap};
 
-/// What is heard of the texture of a stretch of slices, the same for every history.
+/// The texture analysis of a stretch of slices, the same for every history.
 #[derive(Clone, Debug, Default)]
-pub struct Hearing {
+pub struct TextureAnalysis {
     notes: Vec<LineNote>,
     voices: Vec<ImpliedVoice>,
-    /// For each slice, the implied voices that may be heard there, by their index.
+    /// For each slice, the implied voices that may be found there, by their index.
     covering: Vec<Vec<u32>>,
     /// Each line's turns, by the slices of their first note and of the note that ends them.
     turns: BTreeMap<Line, Vec<(usize, usize)>>,
 }
 
-/// A note heard after it stops, from its release to its line's return to it, unless a turn's end stops it first.
+/// A note found after it stops, from its release to its line's return to it, unless a turn's end stops it first.
 #[derive(Clone, Debug)]
 struct ImpliedVoice {
     note: usize,
@@ -26,11 +26,11 @@ struct ImpliedVoice {
     stops: Vec<Stop>,
 }
 
-/// Where a turn's end stops an implied voice, and from which slice on that end is heard.
+/// Where a turn's end stops an implied voice, and from which slice on that end is found.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Stop {
     pub at: usize,
-    pub heard_at: usize,
+    pub known_from: usize,
     pub why: StopReason,
 }
 
@@ -46,9 +46,9 @@ pub enum StopReason {
     NextTurn { turn_began: usize },
 }
 
-/// A note heard at a slice, and why.
+/// A note found at a slice, and why.
 #[derive(Clone, Copy, Debug)]
-pub struct HeardNote {
+pub struct TextureNote {
     pub note: SliceNote,
     pub why: Why,
 }
@@ -58,11 +58,11 @@ pub enum Why {
     /// The note sounds in the slice.
     Sounding,
     /// The note stopped, and its line left it by leap and came back to it at slice `returns`, having moved on its
-    /// own between: it is heard as an implied voice, sounding from its onset at slice `struck`.
+    /// own between: it sounds as an implied voice, sounding from its onset at slice `struck`.
     ImpliedVoice { struck: usize, returns: usize },
 }
 
-/// A note whose implied voice a turn's end stops at a slice, so that it is not heard there.
+/// A note whose implied voice a turn's end stops at a slice, so that it is not found there.
 #[derive(Clone, Copy, Debug)]
 pub struct StoppedNote {
     pub note: SliceNote,
@@ -70,9 +70,9 @@ pub struct StoppedNote {
     pub stop: Stop,
 }
 
-impl Hearing {
+impl TextureAnalysis {
     /// Reads the texture of `slices`.
-    pub fn new(slices: &[Slice]) -> Hearing {
+    pub fn new(slices: &[Slice]) -> TextureAnalysis {
         let lines = line_notes(slices);
         let figures = figures(slices, &lines);
         let voices = implied_voices(&lines, &figures);
@@ -87,7 +87,7 @@ impl Hearing {
                 list.push(index as u32);
             }
         }
-        Hearing { notes: lines.notes, voices, covering, turns }
+        TextureAnalysis { notes: lines.notes, voices, covering, turns }
     }
 
     /// Returns the slice where the first note of `line`'s turn that holds slice `at` was struck, among the turns
@@ -98,13 +98,13 @@ impl Hearing {
         turns.iter().filter(holds).map(|&(first, _)| first).min()
     }
 
-    /// Returns the notes heard at slice `at` once slice `report` has sounded: those sounding, lowest first, then
+    /// Returns the notes found at slice `at` once slice `report` has sounded: those sounding, lowest first, then
     /// the implied voices shown by `report` and whose turn has not ended by then.
-    pub fn heard_at(&self, slices: &[Slice], at: usize, report: usize) -> Vec<HeardNote> {
-        let sounding = slices[at].notes.iter().map(|&note| HeardNote { note, why: Why::Sounding });
+    pub fn notes_at(&self, slices: &[Slice], at: usize, report: usize) -> Vec<TextureNote> {
+        let sounding = slices[at].notes.iter().map(|&note| TextureNote { note, why: Why::Sounding });
         let implied = self.voices_at(at, report).filter(|(_, stop)| stop.is_none()).map(|(voice, _)| {
             let struck = self.notes[voice.note].onset;
-            HeardNote {
+            TextureNote {
                 note: self.notes[voice.note].note,
                 why: Why::ImpliedVoice { struck, returns: voice.returns },
             }
@@ -112,7 +112,7 @@ impl Hearing {
         sounding.chain(implied).collect()
     }
 
-    /// Returns the implied voices shown by `report` but which a turn's end heard by then stops
+    /// Returns the implied voices shown by `report` but which a turn's end found by then stops
     /// before slice `at`.
     pub fn stopped_at(&self, at: usize, report: usize) -> Vec<StoppedNote> {
         self.voices_at(at, report)
@@ -124,13 +124,13 @@ impl Hearing {
     }
 
     /// Returns the implied voices over slice `at` shown by `report`, each with the first stop
-    /// heard by then that falls at or before `at`.
+    /// found by then that falls at or before `at`.
     fn voices_at(&self, at: usize, report: usize) -> impl Iterator<Item = (&ImpliedVoice, Option<Stop>)> {
         let covering = self.covering.get(at).map_or(&[][..], |c| &c[..]);
         covering.iter().map(|&i| &self.voices[i as usize]).filter(move |v| v.shown_at <= report).map(
             move |voice| {
                 let stop =
-                    voice.stops.iter().filter(|s| s.at <= at && s.heard_at <= report).min_by_key(|s| s.at);
+                    voice.stops.iter().filter(|s| s.at <= at && s.known_from <= report).min_by_key(|s| s.at);
                 (voice, stop.copied())
             },
         )
@@ -140,7 +140,7 @@ impl Hearing {
 /// Returns the implied voices of the figures, each with the ends of turns that stop it.
 fn implied_voices(lines: &LineNotes, figures: &Figures) -> Vec<ImpliedVoice> {
     let ending_turn: HashMap<usize, &Turn> = figures.turns.iter().map(|t| (t.end, t)).collect();
-    let turn_heard: HashMap<usize, usize> = figures
+    let turn_known: HashMap<usize, usize> = figures
         .turns
         .iter()
         .filter(|t| t.ending == Ending::Return)
@@ -158,9 +158,9 @@ fn implied_voices(lines: &LineNotes, figures: &Figures) -> Vec<ImpliedVoice> {
                 .filter_map(|&n| turn_stop(lines, r.note, ending_turn.get(&n).copied()))
                 .collect();
             stops.extend(higher_turns(lines, r.note, &between).filter_map(|n| {
-                let heard_at = *turn_heard.get(&n)?;
+                let known_from = *turn_known.get(&n)?;
                 let at = lines.notes[n].onset;
-                Some(Stop { at, heard_at, why: StopReason::NextTurn { turn_began: at } })
+                Some(Stop { at, known_from, why: StopReason::NextTurn { turn_began: at } })
             }));
             ImpliedVoice { note: r.note, returns: lines.notes[r.by].onset, shown_at: r.shown_at, stops }
         })
@@ -200,5 +200,5 @@ fn turn_stop(lines: &LineNotes, note: usize, turn: Option<&Turn>) -> Option<Stop
         Ending::Return => StopReason::Return { turn_began: began },
         Ending::Lower => StopReason::Lower { turn_began: began },
     };
-    is_in_turn.then_some(Stop { at, heard_at: at, why })
+    is_in_turn.then_some(Stop { at, known_from: at, why })
 }

@@ -27,7 +27,7 @@ const SWITCHES: &[&str] = &[
     "lone",
     "regions",
     "ranked-first",
-    "hearing",
+    "texture",
     "per-piece",
 ];
 

@@ -17,7 +17,7 @@ use crate::rules::chord::nonchord_tone::{Motion, motion};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::score::texture::line_notes::line_of;
-use crate::score::texture::{Hearing, Why};
+use crate::score::texture::{TextureAnalysis, Why};
 use crate::theory::chord::Chord;
 
 /// What the notes heard give the test of a change at one slice, the same for every history.
@@ -38,7 +38,7 @@ struct HeardSlice {
 
 /// The texture as one history reads it for the test of a change.
 pub struct Texture<'h> {
-    pub hearing: &'h Hearing,
+    pub analysis: &'h TextureAnalysis,
     pub ahead: &'h Ahead,
     /// The first slice of the chord the history holds.
     pub chord_began: usize,
@@ -46,9 +46,9 @@ pub struct Texture<'h> {
 
 impl Ahead {
     /// Reads the notes heard from slice `index` up to its report point.
-    pub fn at(hearing: &Hearing, slices: &[Slice], index: usize) -> Ahead {
+    pub fn at(analysis: &TextureAnalysis, slices: &[Slice], index: usize) -> Ahead {
         let report = lagged_slice(slices, index, LOOK_AHEAD);
-        let heard = (index..=report).map(|at| heard_slice(hearing, slices, at, report)).collect();
+        let heard = (index..=report).map(|at| heard_slice(analysis, slices, at, report)).collect();
         Ahead { index, heard }
     }
 
@@ -99,7 +99,8 @@ pub fn follow(
 fn place(texture: &Texture, heard: &HeardSlice, chord: Chord, other: u16) -> usize {
     let report = texture.ahead.report();
     let struck = heard.slice.notes.iter().filter(|note| note.attacked);
-    let turn = struck.filter_map(|note| texture.hearing.turn_began(line_of(note), heard.index, report)).min();
+    let turn =
+        struck.filter_map(|note| texture.analysis.turn_began(line_of(note), heard.index, report)).min();
     let is_outside = |note: &SliceNote| {
         chord.member_index_enharmonic(note.tpc).is_none()
             && !is_seventh_of(chord, note.tpc)
@@ -125,9 +126,9 @@ fn approach(slices: &[Slice], texture: &Texture, heard: &HeardSlice) -> Option<M
 }
 
 /// Returns the notes heard at slice `at` once slice `report` has sounded.
-fn heard_slice(hearing: &Hearing, slices: &[Slice], at: usize, report: usize) -> HeardSlice {
-    let mut heard: Vec<(SliceNote, usize)> = hearing
-        .heard_at(slices, at, report)
+fn heard_slice(analysis: &TextureAnalysis, slices: &[Slice], at: usize, report: usize) -> HeardSlice {
+    let mut heard: Vec<(SliceNote, usize)> = analysis
+        .notes_at(slices, at, report)
         .into_iter()
         .map(|heard| match heard.why {
             Why::Sounding => (heard.note, onset_of(slices, at, &heard.note)),
