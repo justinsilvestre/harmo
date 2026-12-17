@@ -29,6 +29,7 @@ const SWITCHES: &[&str] = &[
     "ranked-first",
     "hearing",
     "rise-ends-turn",
+    "per-piece",
 ];
 
 pub struct Args {

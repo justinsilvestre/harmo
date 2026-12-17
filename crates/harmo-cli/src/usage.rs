@@ -18,7 +18,7 @@ pub const USAGE: &str = "usage:
   harmo probe-both-chords [--set NAME]... [--json]
   harmo probe-layer-offers [--set NAME]...
   harmo probe-key-play [--set NAME]... [--sample N]
-  harmo probe-hearing [--set NAME]... [--sample N] [--offer-lag QUARTERS]
+  harmo probe-hearing [--set NAME]... [--sample N] [--per-piece] [--offer-lag QUARTERS]
   harmo probe-key-signs [--set NAME]... [--sample N [--seed N]]
   harmo probe-nonchord-tones [--set NAME]... [--sample N [--seed N]]
   harmo probe-recovery [--set NAME]...

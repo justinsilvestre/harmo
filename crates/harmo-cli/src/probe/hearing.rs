@@ -7,7 +7,7 @@ use harmo_probes::hearing::{CONDITIONS, MEASURES, PieceCounts, column, probe};
 
 /// Prints, over the pieces, each measure's share under each condition and the changes between them, with 95%
 /// intervals from resampling the pieces; the pieces where the hearing lowers the share of the expert's bass; and,
-/// with `--sample N`, up to N places of each piece where the hearing counts against it.
+/// with `--per-piece`, each piece's shares; with `--sample N`, up to N places of each piece where the hearing counts against it.
 pub fn run(args: &Args) -> Result<(), String> {
     let sets = expand_sets(&args.values("set"), &["tune"]);
     let pieces = load(args, &sets)?;
@@ -23,6 +23,9 @@ pub fn run(args: &Args) -> Result<(), String> {
         print_table(&counts, per_span);
     }
     print_bass_falls(&counts);
+    if args.has("per-piece") {
+        print_per_piece(&counts);
+    }
     let sample = args.number("sample")?.unwrap_or(0.0) as usize;
     for piece in counts.iter().filter(|_| sample > 0) {
         let step = (piece.places.len() / sample).max(1);
@@ -69,6 +72,18 @@ fn print_table(counts: &[PieceCounts], per_span: bool) {
 
 fn cell(interval: &Interval) -> String {
     format!("{:>22}", format!("{:.2} [{:.2}, {:.2}]", interval.change, interval.low, interval.high))
+}
+
+/// Prints each piece's share of slices for each measure under each condition, separated by tabs.
+fn print_per_piece(counts: &[PieceCounts]) {
+    let heads = MEASURES.iter().flat_map(|m| ["S", "A", "B"].map(|c| format!("{m} {c}")));
+    println!("\npiece\tslices\t{}", heads.collect::<Vec<_>>().join("\t"));
+    for piece in counts {
+        let share = |c: usize, m: usize| 100.0 * piece.counts[column(c, m, false)] / piece.counts[0].max(1.0);
+        let cells = (0..MEASURES.len()).flat_map(|m| (0..CONDITIONS.len()).map(move |c| (c, m)));
+        let cells: Vec<String> = cells.map(|(c, m)| format!("{:.2}", share(c, m))).collect();
+        println!("{}\t{}\t{}", piece.id, piece.counts[0], cells.join("\t"));
+    }
 }
 
 /// Prints the pieces where either variant makes the lowest note heard the expert's bass at fewer slices.
