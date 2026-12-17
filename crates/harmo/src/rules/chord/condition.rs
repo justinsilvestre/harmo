@@ -65,10 +65,13 @@ impl Ruled {
 /// include the slice's.
 pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, Ruled> {
     let heard = hear_by_notes(context, before)?;
-    match is_on(Alternative::TonicBass) && arrival::reaches_tonic(context) {
+    let wide = is_on(Alternative::TonicBassEntry);
+    match is_on(Alternative::TonicBass) && arrival::reaches_tonic(context, wide) {
         true => {
             if fires::is_on() {
-                fires::print_chord("tonic_bass", context.slice.start, context.chord);
+                let kind =
+                    if arrival::reaches_tonic(context, false) { "tonic_bass" } else { "tonic_bass_entry" };
+                fires::print_chord(kind, context.slice.start, context.chord);
             }
             Err(Ruled::TonicBass)
         }

@@ -13,24 +13,38 @@
 //! seventh is the dominant of the key a fifth below whatever key names it.
 
 use crate::engine::chord::hooks::ChordSliceContext;
-use crate::pitch::pitch_class;
+use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::theory::chord::Quality;
 
 /// Reports whether the bass struck at the context's slice, under other notes, leaves the root of the context's
 /// chord, a major triad or dominant seventh chord, sounded as the bass, for the note a fifth below it, and does not
-/// move on by step within the look-ahead.
-pub fn reaches_tonic(context: &ChordSliceContext) -> bool {
+/// move on by step within the look-ahead. With `wide` (`Alternative::TonicBassEntry`), the chord may also begin at
+/// the slice, and a leading-tone chord of the same tonic (a diminished triad, diminished or half-diminished seventh
+/// chord on the note a semitone below it) is ruled out alike, as KPA p. 198 names "a vii° or V7" together.
+pub fn reaches_tonic(context: &ChordSliceContext, wide: bool) -> bool {
     let (slice, chord) = (context.slice, context.chord);
-    let is_dominant = matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
+    let Some(tonic) = tonic_of(chord.root, chord.quality, wide) else { return false };
     let Some(bass) = slice.bass().filter(|bass| bass.attacked) else { return false };
-    let is_tonic = pitch_class(bass.tpc) == pitch_class(chord.root - 1);
-    if context.is_opening || !is_dominant || !is_tonic || slice.is_single_line() {
+    let is_tonic = pitch_class(bass.tpc) == pitch_class(tonic);
+    if (context.is_opening && !wide) || !is_tonic || slice.is_single_line() {
         return false;
     }
     let before = context.index.checked_sub(1).and_then(|before| context.slices[before].bass());
-    let from_root = before.is_some_and(|before| pitch_class(before.tpc) == pitch_class(chord.root));
+    let from_dominant = before.is_some_and(|before| pitch_class(before.tpc) == pitch_class(tonic + 1));
     let line = NoteLine::heard_by_listener(context.slices, context.index, bass, slice.start + LOOK_AHEAD);
-    from_root && !matches!(line.departure(), Motion::Step(_))
+    from_dominant && !matches!(line.departure(), Motion::Step(_))
+}
+
+/// Returns the tonic a chord is the dominant of, on the line of fifths: a fifth below the root of a major triad or
+/// dominant seventh chord, and with `wide`, a semitone above the root of a leading-tone chord.
+fn tonic_of(root: Tpc, quality: Quality, wide: bool) -> Option<Tpc> {
+    match quality {
+        Quality::Major | Quality::DominantSeventh => Some(root - 1),
+        Quality::Diminished | Quality::DiminishedSeventh | Quality::HalfDiminishedSeventh if wide => {
+            Some(root - 5)
+        }
+        _ => None,
+    }
 }
