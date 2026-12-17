@@ -416,8 +416,7 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
                 let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
                 let lines = chain(&traced, &traced.record, music);
                 let Some(summary) = lines.get(1) else { continue };
-                let told =
-                    ["was last possible as a local key", "was dropped as a possible key", "stopped being"];
+                let told = ["was last possible as a local key", "was ruled out as a key", "stopped being"];
                 if !told.iter().any(|t| summary.contains(t)) {
                     continue;
                 }

@@ -57,7 +57,9 @@ const fn unnumbered(
 /// The name of a numbered rule of the design, the same wherever it is cited.
 pub const fn rule_name(basis: Basis) -> &'static str {
     match basis {
-        Basis::Principle(1) => "the rule that a reading enters only by an event in the notes",
+        Basis::Principle(1) => {
+            "the rule that a new chord or key begins only where something in the notes shows it"
+        }
         Basis::Principle(5) => {
             "the rule that interpretations that agree on everything from here on are combined into one"
         }
