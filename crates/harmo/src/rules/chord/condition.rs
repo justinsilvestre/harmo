@@ -32,8 +32,8 @@ pub enum Ruled {
     UnansweredAnticipation,
     /// The notes state another chord while the chord goes on, over a bass that came or left by leap.
     ChangeByLeap,
-    /// The notes state another chord while the chord goes on, over a bass that enters after a rest in its line at
-    /// a pitch other than the one its line rested on, so that no note approaches it.
+    /// The notes state another chord while the chord goes on, over a bass that enters after a rest in its line, so
+    /// that no note approaches it.
     ChangeAfterRest,
     /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
     /// not return.

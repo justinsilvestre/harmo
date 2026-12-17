@@ -73,13 +73,16 @@ pub enum AfterRest {
     SamePitch,
     /// The line's last note before the rest, however long the rest.
     LineBefore,
+    /// No note: a note entering after silence is approached by none.
+    NoNote,
 }
 
 impl AfterRest {
     /// The reading that the trial settings choose.
     pub fn chosen() -> AfterRest {
         match (is_on(Alternative::BassAcrossRest), is_on(Alternative::BassAfterRest)) {
-            (true, _) => AfterRest::LineBefore,
+            (true, true) => AfterRest::NoNote,
+            (true, false) => AfterRest::LineBefore,
             (false, true) => AfterRest::SamePitch,
             (false, false) => AfterRest::SliceBefore,
         }
@@ -101,6 +104,7 @@ pub fn bass_before(
             line_before(slices, index, bass).filter(|before| before.midi == bass.midi)
         }
         (_, AfterRest::LineBefore) => line_before(slices, index, bass),
+        (_, AfterRest::NoNote) => None,
     }
 }
 
@@ -118,10 +122,11 @@ fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<(), Ruled> 
         && after_rest != AfterRest::SliceBefore
         && is_kept != is_step_or_held(AfterRest::SliceBefore)
     {
-        fires::print_chord("bass_after_rest", context.slice.start, context.chord);
+        let kind = if is_kept { "bass_after_rest_keeps" } else { "bass_after_rest_rules" };
+        fires::print_chord(kind, context.slice.start, context.chord);
     }
     let rests = !matches!(previous_in_line(slices, index, bass), Adjacent::Note { .. });
-    match (is_kept, rests && after_rest == AfterRest::SamePitch) {
+    match (is_kept, rests && matches!(after_rest, AfterRest::SamePitch | AfterRest::NoNote)) {
         (true, _) => Ok(()),
         (false, true) => Err(Ruled::ChangeAfterRest),
         (false, false) => Err(Ruled::ChangeByLeap),

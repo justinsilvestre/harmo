@@ -220,7 +220,7 @@ fn of_ruled(ruled: Ruled) -> Condition {
             code,
         ),
         Ruled::ChangeAfterRest => condition(
-            "the notes state another chord while this one continues, over a bass that enters after a rest at a new pitch, so it is no passing or neighbor chord and lies over no pedal",
+            "the notes state another chord while this one continues, over a bass that enters after a rest, so that no note leads to it, and it is no passing or neighbor chord",
             Decision(9),
             Some("B&S p. 129; KPA p. 211"),
             code,
