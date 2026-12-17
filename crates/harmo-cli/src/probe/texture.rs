@@ -1,14 +1,14 @@
-//! `harmo probe-hearing`.
+//! `harmo probe-texture`.
 
 use crate::args::Args;
 use crate::corpus::{expand_sets, load};
 use harmo_bench::bootstrap::{Interval, RESAMPLES, SEED, bootstrap_statistic};
-use harmo_probes::hearing::{CONDITIONS, MEASURES, PieceCounts, column, probe};
+use harmo_probes::texture_analysis::{CONDITIONS, MEASURES, PieceCounts, column, probe};
 
-/// Prints, over the pieces, each measure's share for the notes sounding and its change under the hearing, with 95%
-/// intervals from resampling the pieces; the number of pieces where the hearing lowers the share of the expert's
+/// Prints, over the pieces, each measure's share for the notes sounding and its change under the analysis, with 95%
+/// intervals from resampling the pieces; the number of pieces where the analysis lowers the share of the expert's
 /// bass, per slice and per span; with `--per-piece`, those pieces and each piece's shares; with `--sample N`, up to N
-/// places of each piece where the hearing counts against it.
+/// places of each piece where the analysis counts against it.
 pub fn run(args: &Args) -> Result<(), String> {
     let sets = expand_sets(&args.values("set"), &["tune"]);
     let pieces = load(args, &sets)?;
@@ -41,7 +41,7 @@ fn total(counts: &[PieceCounts], index: usize) -> f64 {
     counts.iter().map(|p| p.counts[index]).sum()
 }
 
-/// The share of the notes sounding, then the change from it under the hearing.
+/// The share of the notes sounding, then the change from it under the analysis.
 fn print_table(counts: &[PieceCounts], per_span: bool) {
     let rows: Vec<Vec<f64>> = counts.iter().map(|p| p.counts.clone()).collect();
     let conditions = CONDITIONS.len();
@@ -60,7 +60,7 @@ fn print_table(counts: &[PieceCounts], per_span: bool) {
 {}",
         if per_span { "per span" } else { "per slice" }
     );
-    println!("{:<22}{:>22}{:>22}", "", "sounding", "heard-sounding");
+    println!("{:<22}{:>22}{:>22}", "", "sounding", "texture analysis");
     for (m, name) in MEASURES.iter().enumerate() {
         let cells: Vec<String> = intervals[m * conditions..(m + 1) * conditions].iter().map(cell).collect();
         println!("{name:<22}{}", cells.join(""));
@@ -80,7 +80,7 @@ fn share(piece: &PieceCounts, (c, m): (usize, usize), per_span: bool) -> f64 {
 /// span, and with `list` the pieces where it falls per span.
 fn print_bass_falls(counts: &[PieceCounts], list: bool) {
     println!(
-        "\npieces where the share of the expert's bass as the lowest note heard falls (per slice, per span):"
+        "\npieces where the share of the expert's bass as the lowest note found falls (per slice, per span):"
     );
     let falls = |per_span: bool| -> Vec<&PieceCounts> {
         let falls = |p: &&PieceCounts| share(p, (1, 2), per_span) < share(p, (0, 2), per_span) - 1e-9;
