@@ -356,7 +356,11 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
                     let ruled = heard.as_ref().and_then(|heard| heard.ruled[h.reads.0 as usize]);
                     listener::trace::chord_fate(ruled, line)
                 };
-                listener::trace::dropped(&pending, &moment, (&pending.key.hypotheses, &kept), &fate);
+                let culprit = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
+                    heard.as_ref().and_then(|heard| heard.culprits.get(h.reads.0 as usize).copied().flatten())
+                };
+                let all = (&pending.key.hypotheses[..], &kept[..]);
+                listener::trace::dropped(&pending, &moment, all, (&fate, &culprit));
             }
             if config.listener_state {
                 let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));

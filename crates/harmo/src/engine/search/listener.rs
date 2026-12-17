@@ -64,7 +64,12 @@ pub fn hold(
     let (stated, mut ruled) = opening::rule_out(stated, moment.slice(), settled);
     let after_opening = if watched { ids(&stated) } else { Vec::new() };
     watch::dropped(pending, moment, &before_opening, &after_opening, &|_| "opening key".into());
-    trace::dropped(pending, moment, (&before_opening, &after_opening), &|_| trace::Fate::OpeningScale);
+    trace::dropped(
+        pending,
+        moment,
+        (&before_opening, &after_opening),
+        (&|_| trace::Fate::OpeningScale, &|_| None),
+    );
     trace::opening_settled(moment.index, settled);
     let stated = match stated.is_empty() {
         true => stated,
@@ -76,7 +81,12 @@ pub fn hold(
     };
     if watched {
         watch::dropped(pending, moment, &after_opening, &ids(&stated), &|_| "key out of play".into());
-        trace::dropped(pending, moment, (&after_opening, &ids(&stated)), &|_| trace::Fate::KeyOutOfPlay);
+        trace::dropped(
+            pending,
+            moment,
+            (&after_opening, &ids(&stated)),
+            (&|_| trace::Fate::KeyOutOfPlay, &|_| None),
+        );
     }
     let mut stated = stated;
     fires::report_kept(pending, moment, &stated);

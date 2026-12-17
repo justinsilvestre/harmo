@@ -20,6 +20,9 @@ use std::collections::HashMap;
 pub struct ChordsHeard {
     /// For each chord hypothesis proposed, why the notes rule it out, if they do.
     pub ruled: Vec<Option<Ruled>>,
+    /// For each chord hypothesis proposed, the note outside it that rules it out, where one does; empty unless a
+    /// trace is recorded (`listener::trace`).
+    pub culprits: Vec<Option<super::trace::Culprit>>,
     /// Where the notes state no chord, the pitch classes of the line since its implied harmony came into play
     /// (`line_heard`).
     pub line: Option<u16>,
@@ -35,6 +38,9 @@ type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool);
 pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
     let mut judged: HashMap<Heard, Result<ChordListening, Ruled>> = HashMap::new();
     let mut ruled = Vec::with_capacity(pending.chord.hypotheses.len());
+    let traced = super::trace::is_on();
+    let mut culprits_by: HashMap<Heard, Option<super::trace::Culprit>> = HashMap::new();
+    let mut culprits = Vec::new();
     for hypothesis in &mut pending.chord.hypotheses {
         let segment = &mut hypothesis.unit;
         let is_opening = segment.start as usize == moment.index;
@@ -44,14 +50,27 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
         }
         let before = if is_opening { ChordListening::default() } else { segment.listening };
         let key = (segment.chord, segment.held_bass, segment.members_heard, before, is_opening);
-        let result = *judged.entry(key).or_insert_with(|| hear_segment(moment, segment, before));
+        let result = *judged.entry(key).or_insert_with(|| {
+            if traced {
+                super::trace::take_culprit();
+            }
+            let result = hear_segment(moment, segment, before);
+            if traced {
+                culprits_by.insert(key, super::trace::take_culprit().filter(|_| result.is_err()));
+            }
+            result
+        });
         if let Ok(listening) = result {
             segment.listening = listening;
         }
         ruled.push(result.err());
+        if traced {
+            culprits.push(culprits_by.get(&key).copied().flatten());
+        }
     }
     super::chord_census::note_ruled(pending, &ruled);
-    ChordsHeard { ruled, line: line_heard(moment.slices, moment.index), fired: Default::default() }
+    let line = line_heard(moment.slices, moment.index);
+    ChordsHeard { ruled, culprits, line, fired: Default::default() }
 }
 
 fn hear_segment(

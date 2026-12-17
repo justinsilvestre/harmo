@@ -3,9 +3,13 @@
 
 use super::Traced;
 use super::words::{self, Music, cited, line, listed, reading, reading_over_bass};
+use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
-use harmo::engine::search::listener::trace::{Fate, FateCount, KeyAtEntry, Opening, Record};
-use harmo::theory::key::Key;
+use harmo::engine::search::listener::trace::{Fate, FateCount, KeyAtEntry, KeysHeld, Opening, Record, Tried};
+use harmo::rules::chord::condition::Ruled;
+use harmo::rules::chord::condition::stated::Missing;
+use harmo::rules::key::sign::{SignTest, is_diatonic_chord};
+use harmo::theory::key::{Key, Mode};
 
 /// Returns the lines of the trace.
 pub fn lines(traced: &Traced, music: Music) -> Vec<String> {
@@ -28,13 +32,115 @@ pub fn lines(traced: &Traced, music: Music) -> Vec<String> {
         }
         None => unheld_path(record, music),
     };
-    let held_at_moment = first_held.is_some();
-    let steps = steps.into_iter().chain(offering(traced, music, held_at_moment));
+    let steps = steps.into_iter().chain(offering(traced, music));
     lines.extend(steps.map(|step| match step.starts_with("  ") {
         true => step,
         false => format!("- {step}"),
     }));
     lines
+}
+
+/// The last line of the trace of a reading not offered: where its path ended, and by which condition.
+fn ending(traced: &Traced, music: Music) -> String {
+    let record = &traced.record;
+    let target = record.target;
+    let after = record.onward.iter().filter(|o| o.slice >= target.at);
+    let held = after.clone().position(|o| o.states > 0);
+    let lost = held.and_then(|first| after.clone().skip(first).find(|o| o.states == 0));
+    if let Some(lost) = lost {
+        return format!(
+            "Where its path ended: ruled out at {}, {}",
+            music.place(lost.slice),
+            first_drop(record, lost.slice)
+        );
+    }
+    if held.is_some() {
+        let (sentence, condition) = left_out(record, music);
+        return format!(
+            "Where its path ended: held to the report point, but not offered: {}",
+            with_cite(&sentence, &condition)
+        );
+    }
+    let last = record.fates.iter().filter(|f| f.slice <= target.at && is_drop(f.fate)).map(|f| f.slice).max();
+    if let Some(last) = last {
+        return format!(
+            "Where its path ended: ruled out at {}, before the moment, {}",
+            music.place(last),
+            first_drop(record, last)
+        );
+    }
+    format!("Where its path ended: it never entered: {}", never_entered_reason(record, music))
+}
+
+/// The first condition that dropped interpretations at a slice, as a clause with its citation.
+fn first_drop(record: &Record, slice: usize) -> String {
+    let drops = distinct_fates(record.fates_at(slice).filter(|f| is_drop(f.fate)).map(|f| f.fate));
+    let count =
+        |fate: Fate| record.fates_at(slice).filter(|f| f.fate == fate).map(|f| f.count).sum::<usize>();
+    match drops.into_iter().max_by_key(|&fate| count(fate)) {
+        Some(fate) => {
+            let condition = c::of_fate(fate);
+            with_cite(&format!("as {}", condition.says), &condition)
+        }
+        None => "by a test the trace does not record.".to_string(),
+    }
+}
+
+/// Writes a clause with its condition's citation and code's name, ending the line.
+fn with_cite(clause: &str, condition: &Condition) -> String {
+    format!("{} {}. · {}", clause.trim_end_matches('.'), cited(condition), condition.code)
+}
+
+/// Why a reading never entered, as one clause with its citation.
+fn never_entered_reason(record: &Record, music: Music) -> String {
+    let target = record.target;
+    let wanted = target.reading;
+    let name = words::key(wanted.key);
+    let chord = words::chord(wanted.chord());
+    let Some(proposal) = record.proposals.iter().filter(|p| p.chord).max_by_key(|p| p.slice) else {
+        return with_cite(
+            &format!("the notes never propose {chord} from {} to the moment", music.place(target.from)),
+            &c::CHORD_PROPOSED,
+        );
+    };
+    let at = music.place(proposal.slice);
+    if !proposal.named {
+        return with_cite(&format!("at {at} no reading of {chord} is {}", reading(&wanted)), &c::VOCABULARY);
+    }
+    let opening = record.openings.iter().filter(|o| o.slice == proposal.slice).max_by_key(|o| o.parents);
+    let Some(opening) = opening else {
+        return with_cite(&format!("at {at} no interpretation held admits it"), &c::KEY_ENTRY);
+    };
+    let kept = opening.kept_from();
+    let Some(&(Some(outcome), _)) = kept.iter().filter(|(o, _)| o.is_some()).max_by_key(|(_, n)| *n) else {
+        return format!("at {at} it opened after no interpretation, for a reason the trace does not record.");
+    };
+    let clause = match outcome {
+        Outcome::NoSign => format!("at {at} no sign brought {name} into play after any interpretation held"),
+        Outcome::NotAdmitted => format!("at {at} the keys held did not let the music enter {name}"),
+        Outcome::Restated => format!("at {at} the chord held went on, so the reading did not begin anew"),
+        _ => format!("at {at} a test kept it out"),
+    };
+    let condition = match outcome {
+        Outcome::NotAdmitted => c::KEY_ENTRY,
+        Outcome::NoSign => match why_key_absent_condition(record, wanted.key, proposal.slice) {
+            Some(condition) => {
+                return format!("{clause}, as {name} {}", with_cite(&condition.1, &condition.0));
+            }
+            None => c::of_outcome(Some(outcome)),
+        },
+        _ => c::of_outcome(Some(outcome)),
+    };
+    with_cite(&clause, &condition)
+}
+
+/// Where the reading's key left the opening keys before slice `at`, as a condition and a clause.
+fn why_key_absent_condition(record: &Record, key: Key, at: usize) -> Option<(Condition, String)> {
+    let left =
+        record.opening_out.iter().filter(|(slice, k, _)| *k == key && *slice <= at).max_by_key(|o| o.0)?;
+    let notes: Vec<String> = left.2.iter().map(|&n| words::pitch(n)).collect();
+    let clause = format!("had left the opening keys when {} sounded outside its scale", listed(&notes));
+    Some((c::of_fate(Fate::OpeningScale), clause))
 }
 
 /// The steps of a reading held at the moment: the key it is named in, where its chord entered, how long it was held
@@ -92,7 +198,7 @@ fn after_moment(record: &Record, music: Music) -> Vec<String> {
             "{}: the last interpretations that held it were ruled out, as follows.",
             music.where_sounding(lost.slice)
         )];
-        steps.extend(dropped(record, lost.slice));
+        steps.extend(dropped(record, lost.slice, music));
         return steps;
     }
     let Some(last) = after.last() else { return Vec::new() };
@@ -144,7 +250,7 @@ fn unheld_path(record: &Record, music: Music) -> Vec<String> {
         music.where_sounding(last),
         words::key(target.reading.key)
     ));
-    steps.extend(dropped(record, last));
+    steps.extend(dropped(record, last, music));
     steps
 }
 
@@ -186,7 +292,7 @@ fn never_entered(record: &Record, music: Music) -> Vec<String> {
         return steps;
     }
     match record.openings.iter().filter(|o| o.slice == proposal.slice).max_by_key(|o| o.parents) {
-        Some(opening) => steps.extend(opening_steps(opening, music)),
+        Some(opening) => steps.extend(opening_steps(record, opening, music)),
         None => steps
             .push(format!("{at}: {} is proposed, but the trace records no opening of it.", reading(&wanted))),
     }
@@ -197,7 +303,7 @@ fn never_entered(record: &Record, music: Music) -> Vec<String> {
 /// kept it from opening after the others.
 fn entry_steps(record: &Record, music: Music, start: usize) -> Vec<String> {
     match record.openings.iter().filter(|o| o.slice == start).max_by_key(|o| o.parents) {
-        Some(opening) => opening_steps(opening, music),
+        Some(opening) => opening_steps(record, opening, music),
         None if start < record.target.from => {
             vec![format!("Its chord began at {}, before the span the trace records.", music.place(start))]
         }
@@ -213,80 +319,443 @@ fn entry_steps(record: &Record, music: Music, start: usize) -> Vec<String> {
     }
 }
 
-/// The step of one opening, with a sub-step for each test that kept it from opening after a held interpretation.
-fn opening_steps(opening: &Opening, music: Music) -> Vec<String> {
-    let total: usize = opening.kept_from.iter().map(|(_, n)| n).sum();
+/// The step of one opening, with a sub-step for each test that kept it from opening after held interpretations.
+fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String> {
+    let total: usize = opening.tried.iter().map(|(_, n)| n).sum();
     let chord = words::chord(opening.reading.chord());
+    let after = match opening.parents {
+        0 => format!("none of the {total} interpretations held there"),
+        n => format!("{n} of the {total} interpretations held there"),
+    };
     let sentence = format!(
-        "{}: {chord} is proposed as {}, and opens after {} of the {total} interpretations held",
+        "{}: the notes propose {chord}, as {}. It can open after {after}",
         music.where_sounding(opening.slice),
-        reading_over_bass(&opening.reading),
-        opening.parents
+        reading_over_bass(&opening.reading)
     );
     let mut steps = vec![line(&sentence, &c::CHORD_PROPOSED)];
-    for &(outcome, count) in &opening.kept_from {
+    for (outcome, count) in opening.kept_from() {
+        let who = after_whom(count, total, opening.parents);
         match outcome {
-            Some(_) => steps.push(format!("  not after {count}: {}", words_with(&c::of_outcome(outcome)))),
             None if count > opening.parents => {
                 let merged = c::of_fate(Fate::Merged);
-                let those = match opening.parents {
-                    1 => "that one".to_string(),
-                    n => format!("one of those {n}"),
+                let first = match opening.parents {
+                    1 => "the first".to_string(),
+                    n => format!("one of the first {n}"),
                 };
                 let sentence = format!(
-                    "  after {} more, it leaves the same state as after {those} and is kept as its past {}. · {}",
-                    count - opening.parents,
+                    "  {} it opens too, but hears the same from here on as after {first}, and is merged into that \
+                     interpretation (kept as one of its pasts) {}. · {}",
+                    after_whom(count - opening.parents, total, opening.parents),
                     cited(&merged),
                     merged.code
                 );
                 steps.push(sentence);
             }
             None => {}
+            Some(outcome) => steps.extend(kept_out(record, opening, (outcome, &who), music)),
         }
     }
     steps
 }
 
+/// Writes whom a reading was tried after: "After all 117", "After 33 others", "After 5 of them".
+fn after_whom(count: usize, total: usize, parents: usize) -> String {
+    match (count, parents) {
+        (1, _) if total == 1 => "After the one interpretation held".to_string(),
+        (n, _) if n == total => format!("After all {n}"),
+        (1, 0) => "After one of them".to_string(),
+        (1, _) => "After one other".to_string(),
+        (n, 0) => format!("After {n} of them"),
+        (n, _) => format!("After {n} others"),
+    }
+}
+
+/// The most groups of keys held named under a test that kept a reading out.
+const KEY_GROUPS_NAMED: usize = 4;
+
+/// The sub-steps of the interpretations after which a test kept the reading from opening: the keys they hold and
+/// since where, and what the test found.
+fn kept_out(
+    record: &Record,
+    opening: &Opening,
+    (outcome, who): (Outcome, &str),
+    music: Music,
+) -> Vec<String> {
+    let target_key = opening.reading.key;
+    let name = words::key(target_key);
+    let chord = words::chord(opening.reading.chord());
+    let tried: Vec<&(Tried, usize)> =
+        opening.tried.iter().filter(|(t, _)| t.outcome == Some(outcome)).collect();
+    if outcome == Outcome::Restated {
+        let held: Vec<String> = distinct(tried.iter().filter_map(|(t, _)| t.previous.map(|p| reading(&p))));
+        let condition = c::of_outcome(Some(outcome));
+        let sentence = format!(
+            "  {who} it does not begin anew: the chord they hold ({}) goes on, so a new chord does not begin here {}. · {}",
+            listed(&held),
+            cited(&condition),
+            condition.code
+        );
+        return vec![sentence];
+    }
+    if !matches!(outcome, Outcome::NoSign | Outcome::NotAdmitted) {
+        return vec![format!("  {who} it cannot open: {}", words_with(&c::of_outcome(Some(outcome))))];
+    }
+    let mut steps = vec![match outcome {
+        Outcome::NoSign => {
+            format!("  {who} it cannot open: no sign brings {name} into play after them. · exits::has_sign")
+        }
+        _ => format!(
+            "  {who} it cannot open in {name}: the keys they hold do not let the music enter it here. · key.entry"
+        ),
+    }];
+    let mut groups: Vec<(&Option<KeysHeld>, usize)> = Vec::new();
+    for (t, n) in &tried {
+        match groups.iter_mut().find(|(k, _)| *k == &t.keys) {
+            Some(group) => group.1 += n,
+            None => groups.push((&t.keys, *n)),
+        }
+    }
+    let total: usize = groups.iter().map(|(_, n)| n).sum();
+    let holds_key = |k: &KeysHeld| keys_read(k).iter().any(|held| held.tonic == target_key.tonic);
+    if !opening.tried.iter().any(|(t, _)| t.keys.as_ref().is_some_and(holds_key)) {
+        steps.extend(why_key_absent(record, target_key, opening.slice, music));
+    }
+    for &(keys, count) in groups.iter().take(KEY_GROUPS_NAMED) {
+        let of_group: Vec<&&(Tried, usize)> = tried.iter().filter(|(t, _)| &t.keys == keys).collect();
+        let how_many = match count == total {
+            true if count == 1 => "It".to_string(),
+            true => format!("All {count}"),
+            false => format!("{count}"),
+        };
+        let verb = if count == 1 { "holds" } else { "hold" };
+        let Some(keys) = keys else {
+            let sentence = format!(
+                "    {how_many} {verb} no key yet, and the notes at {} do not all lie in {name}'s scale",
+                music.place(opening.slice)
+            );
+            steps.push(line(&sentence, &c::OPENING_READING));
+            continue;
+        };
+        let mut also: Vec<Key> = Vec::new();
+        for t in of_group.iter().flat_map(|t| t.0.signs.iter().map(|(k, _)| *k)) {
+            if !keys_read(keys).contains(&t) && !also.contains(&t) {
+                also.push(t);
+            }
+        }
+        let also = match also.is_empty() {
+            true => String::new(),
+            false => {
+                let names: Vec<String> = also.into_iter().map(words::key).collect();
+                match names.len() {
+                    1 => {
+                        format!("; the key their last chords are named in, {}, is read as held too", names[0])
+                    }
+                    _ => format!(
+                        "; the keys their last chords are named in, {}, are read as held too",
+                        listed(&names)
+                    ),
+                }
+            }
+        };
+        steps.push(format!("    {how_many} {verb} {}{also}.", keys_held(record, keys, music)));
+        if outcome == Outcome::NotAdmitted {
+            let held: Vec<String> = keys_read(keys).into_iter().map(words::key).collect();
+            let sentence = format!(
+                "    {chord} does not lie wholly in {name}'s scale, and is no chord of {}",
+                words::listed_or(&held)
+            );
+            steps.push(line(&sentence, &c::KEY_ENTRY));
+            continue;
+        }
+    }
+    if groups.len() > KEY_GROUPS_NAMED {
+        let rest: usize = groups[KEY_GROUPS_NAMED..].iter().map(|(_, n)| n).sum();
+        steps.push(format!("    {rest} more hold other keys."));
+    }
+    if outcome == Outcome::NoSign {
+        steps.extend(signs_missing(opening, &tried.iter().collect::<Vec<_>>(), music));
+    }
+    steps
+}
+
+/// The sub-step that says why no interpretation tried holds the reading's key: where it left the opening reading,
+/// if it did before slice `at`.
+fn why_key_absent(record: &Record, key: Key, at: usize, music: Music) -> Option<String> {
+    let name = words::key(key);
+    let left =
+        record.opening_out.iter().filter(|(slice, k, _)| *k == key && *slice <= at).max_by_key(|o| o.0);
+    let Some((slice, _, notes)) = left else {
+        return Some(format!(
+            "    None of them holds {name}, and the trace records no place where it left play."
+        ));
+    };
+    let notes: Vec<String> = notes.iter().map(|&n| words::pitch(n)).collect();
+    let sentence = format!(
+        "    None of them holds {name}: it left the opening keys at {}, where {} sounded outside its scale",
+        music.place(*slice),
+        listed(&notes)
+    );
+    Some(line(&sentence, &c::of_fate(Fate::OpeningScale)))
+}
+
+/// The keys an interpretation reads as held: the key established, then its local tonics.
+fn keys_read(keys: &KeysHeld) -> Vec<Key> {
+    std::iter::once(keys.established).chain(keys.locals.iter().map(|(k, _)| *k)).collect()
+}
+
+/// Describes the keys an interpretation holds and how each came into play: "G minor, on which a sign settled the
+/// opening reading at m. 2, beat 1 (its tonic triad after its dominant), with no other key in play".
+fn keys_held(record: &Record, keys: &KeysHeld, music: Music) -> String {
+    let key = keys.established;
+    let name = words::key(key);
+    let since = keys.since;
+    let established = if keys.opening {
+        format!("{name}, one of the opening keys, which no sign has settled (decision 4)")
+    } else if keys.settled_at_since {
+        let way = (record.settle_ways.iter()).filter(|w| w.1 == key && w.0 <= since + 1).max_by_key(|w| w.0);
+        let condition = c::of_settle(way.map(|w| w.2));
+        format!(
+            "{name}, on which a sign settled the opening reading at {}: {} {}",
+            music.where_sounding(way.map_or(since, |w| w.0)),
+            condition.says,
+            cited(&condition)
+        )
+    } else if let Some(&(at, _)) =
+        record.confirmed.iter().filter(|s| s.1 == key && s.0 <= since + 1).max_by_key(|s| s.0)
+    {
+        format!(
+            "{name}, the key held since {}, where {} {}",
+            music.place(at),
+            c::CONFIRMED.says,
+            cited(&c::CONFIRMED)
+        )
+    } else {
+        format!("{name}, the key held since {}", music.place(since))
+    };
+    let locals: Vec<String> =
+        keys.locals.iter().map(|&(local, since)| local_key(record, (local, since), music)).collect();
+    match locals.is_empty() {
+        true => format!("{established}, with no other key in play"),
+        false => format!("{established}, with {}", listed(&locals)),
+    }
+}
+
+/// Describes a local tonic in play and the sign that brought it in.
+fn local_key(record: &Record, (key, since): (Key, usize), music: Music) -> String {
+    let name = words::key(key);
+    let sign = (record.signs.iter())
+        .filter(|s| s.key.tonic == key.tonic && s.slice <= since + 1)
+        .max_by_key(|s| s.slice);
+    match sign {
+        Some(sign) => {
+            let condition = c::of_sign(sign.sign);
+            format!(
+                "{name} in play as a local tonic since {}, where {} {} {}",
+                music.place(sign.slice),
+                words::chord(sign.chord),
+                condition.says,
+                cited(&condition)
+            )
+        }
+        None => format!("{name} in play as a local tonic since {}", music.place(since)),
+    }
+}
+
+/// The most chords before the reading named where they are no dominant of its key.
+const BEFORE_NAMED: usize = 6;
+
+/// The sub-steps that say which signs of the reading's key the code looked for from the keys held and did not find,
+/// one for each test, naming the keys it was made from.
+fn signs_missing(opening: &Opening, tried: &[&&(Tried, usize)], music: Music) -> Vec<String> {
+    let target = opening.reading;
+    let key = target.key;
+    let name = words::key(key);
+    let chord = target.chord();
+    let chord_name = words::chord(chord);
+    let is_tonic = chord.root == key.tonic && target.tonicized.is_none() && is_diatonic_chord(chord, key);
+    let mut befores: [Vec<String>; 2] = [Vec::new(), Vec::new()];
+    let mut found: Vec<(String, Condition, Vec<Key>)> = Vec::new();
+    for t in tried.iter().map(|t| &t.0) {
+        for (held, tests) in &t.signs {
+            let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
+            for &(test, _) in tests.iter().filter(|(_, passed)| !passed) {
+                let said = match test {
+                    SignTest::ForeignSounds => {
+                        let foreign: Vec<String> =
+                            chord.members().filter(|&m| !held.is_scale_tone(m)).map(words::pitch).collect();
+                        format!(
+                            "{chord_name}'s notes outside the key held ({}) do not all sound within two quarter notes",
+                            listed(&foreign)
+                        )
+                    }
+                    SignTest::PointOfModulation if is_diatonic_chord(chord, key) => format!(
+                        "{chord_name} is a chord of the key held as well, so it marks no point of modulation to {name}"
+                    ),
+                    SignTest::PointOfModulation => {
+                        format!("{chord_name} is not a chord of {name}'s own scale")
+                    }
+                    SignTest::AugmentedSixth => {
+                        format!("{chord_name} is no augmented sixth chord leading to {name}'s dominant")
+                    }
+                    SignTest::TonicSixFour if !is_tonic => continue,
+                    SignTest::TonicSixFour => format!(
+                        "it is not {name}'s cadential six-four: that needs {name}'s fifth in the bass and its dominant \
+                         over that bass within two quarter notes"
+                    ),
+                    SignTest::TonicAfterDominant if !is_tonic => {
+                        format!(
+                            "{chord_name} is not {name}'s tonic triad, so it is not its tonic after its dominant"
+                        )
+                    }
+                    SignTest::TonicAfterDominant => {
+                        let befores = &mut befores[usize::from(relative)];
+                        if let Some(before) = t.previous.map(|p| reading(&p))
+                            && !befores.contains(&before)
+                        {
+                            befores.push(before);
+                        }
+                        format!("BEFORE{}", usize::from(relative))
+                    }
+                    SignTest::CommonChordBeforeAccidental if relative => {
+                        format!(
+                            "{name} and its relative minor share one scale, so no note can mark the change"
+                        )
+                    }
+                    SignTest::CommonChordBeforeAccidental
+                        if !(is_diatonic_chord(chord, key) && is_diatonic_chord(chord, *held)) =>
+                    {
+                        format!("{chord_name} is not a chord of both keys, so it is no common chord")
+                    }
+                    SignTest::CommonChordBeforeAccidental => format!(
+                        "no note of {name}'s scale outside the key held sounds within two quarter notes"
+                    ),
+                    SignTest::Opening => format!("{chord_name} is neither {name}'s tonic nor its dominant"),
+                };
+                let condition = c::of_sign_test(test, relative);
+                match found.iter_mut().find(|(s, c, _)| *s == said && c.basis == condition.basis) {
+                    Some((_, _, keys)) if keys.contains(held) => {}
+                    Some((_, _, keys)) => keys.push(*held),
+                    None => found.push((said, condition, vec![*held])),
+                }
+            }
+        }
+    }
+    let before = |befores: &[String]| match befores.len() {
+        0 => "nothing".to_string(),
+        n if n > BEFORE_NAMED => {
+            format!("{} and {} others", befores[..BEFORE_NAMED].join(", "), n - BEFORE_NAMED)
+        }
+        _ => listed(befores),
+    };
+    let mut steps = Vec::new();
+    for (said, condition, keys) in found {
+        let said = match said.strip_prefix("BEFORE") {
+            Some(i) => {
+                let befores = &befores[usize::from(i == "1")];
+                format!("the chord before it ({}) is not a dominant of {name}", before(befores))
+            }
+            None => said,
+        };
+        let from: Vec<String> = keys.into_iter().map(words::key).collect();
+        steps.push(line(&format!("    Read from {}: {said}", words::listed_or(&from)), &condition));
+    }
+    if steps.is_empty() {
+        let place = music.place(opening.slice);
+        steps.push(format!(
+            "    The trace records no test of a sign made from the keys they hold, at {place}."
+        ));
+    }
+    steps
+}
+
+/// The names, each once, in order.
+fn distinct(names: impl Iterator<Item = String>) -> Vec<String> {
+    let mut seen: Vec<String> = Vec::new();
+    for name in names {
+        if !seen.contains(&name) {
+            seen.push(name);
+        }
+    }
+    seen
+}
+
+/// The most notes, or chords lacking a member, named for the interpretations a condition dropped at a slice.
+const NOTES_NAMED: usize = 2;
+
 /// The most chords named for the interpretations a condition dropped at a slice.
 const CHORDS_NAMED: usize = 4;
 
-/// The sub-steps of the interpretations dropped at a slice, one for each condition: how many, and the chords they
-/// held then where those are no longer the moment's.
-fn dropped(record: &Record, slice: usize) -> Vec<String> {
+/// The sub-steps of the interpretations dropped at a slice, one for each condition: how many, the chords they held
+/// then where those are no longer the moment's, and the note that ruled them out.
+fn dropped(record: &Record, slice: usize, music: Music) -> Vec<String> {
     let drops: Vec<&FateCount> = record.fates_at(slice).filter(|f| is_drop(f.fate)).collect();
     if drops.is_empty() {
         return vec!["  (the trace records no test that dropped them)".to_string()];
     }
-    let mut fates: Vec<Fate> = Vec::new();
-    for f in &drops {
-        if !fates.contains(&f.fate) {
-            fates.push(f.fate);
-        }
-    }
+    let fates = distinct_fates(drops.iter().map(|f| f.fate));
     let step = |fate: Fate| {
         let of_fate: Vec<&&FateCount> = drops.iter().filter(|f| f.fate == fate).collect();
         let count: usize = of_fate.iter().map(|f| f.count).sum();
-        let mut held: Vec<String> = Vec::new();
-        for f in of_fate.iter().filter(|f| f.now != f.reading) {
-            let name = reading(&f.now);
-            if !held.contains(&name) {
-                held.push(name);
-            }
-        }
+        let held = distinct(of_fate.iter().filter(|f| f.now != f.reading).map(|f| reading(&f.now)));
         let then = match held.len() {
             0 => String::new(),
             n if n > CHORDS_NAMED => {
                 format!(
-                    " (holding by then {} and {} more)",
+                    ", holding by then {} and {} more,",
                     held[..CHORDS_NAMED].join(", "),
                     n - CHORDS_NAMED
                 )
             }
-            _ => format!(" (holding by then {})", listed(&held)),
+            _ => format!(", holding by then {},", listed(&held)),
         };
-        format!("  {count}{then}: {}", words_with(&c::of_fate(fate)))
+        let which = match count {
+            1 => format!("One interpretation{then} is ruled out"),
+            n => format!("{n} interpretations{then} are ruled out"),
+        };
+        let culprits = distinct(of_fate.iter().filter_map(|f| f.culprit.as_ref()).map(|c| music.culprit(c)));
+        let missing = distinct(of_fate.iter().filter_map(|f| missing_member(fate, f)));
+        let detail = match (culprits.as_slice(), missing.as_slice()) {
+            ([], []) => String::new(),
+            ([], members) if members.len() > NOTES_NAMED => {
+                format!("; here, for one, {}, and {} other chords lack theirs", members[0], members.len() - 1)
+            }
+            ([], members) => format!("; here {}", words::listed_or(members)),
+            ([one], _) => format!("; the note: {one}"),
+            (notes, _) if notes.len() > NOTES_NAMED => format!(
+                "; the notes: {}; and {} more",
+                notes[..NOTES_NAMED].join("; "),
+                notes.len() - NOTES_NAMED
+            ),
+            (notes, _) => format!("; the notes: {}", notes.join("; ")),
+        };
+        let condition = c::of_fate(fate);
+        format!("  {which}: {}{detail} {}. · {}", condition.says, cited(&condition), condition.code)
     };
     fates.into_iter().map(step).collect()
+}
+
+/// The member that a chord ruled out as unstated lacks: "its seventh, C, has not sounded".
+fn missing_member(fate: Fate, f: &FateCount) -> Option<String> {
+    let chord = f.now.chord();
+    let (name, index) = match fate {
+        Fate::Ruled(Ruled::Unstated(Missing::Root)) => ("root", 0),
+        Fate::Ruled(Ruled::Unstated(Missing::Fifth)) => ("raised fifth", 2),
+        Fate::Ruled(Ruled::Unstated(Missing::Seventh)) => ("seventh", 3),
+        _ => return None,
+    };
+    let member = chord.members().nth(index)?;
+    Some(format!("the {name} of {}, {}, has not sounded", words::chord(chord), words::pitch(member)))
+}
+
+/// The fates, each once, in order.
+fn distinct_fates(fates: impl Iterator<Item = Fate>) -> Vec<Fate> {
+    let mut seen: Vec<Fate> = Vec::new();
+    for fate in fates {
+        if !seen.contains(&fate) {
+            seen.push(fate);
+        }
+    }
+    seen
 }
 
 /// Writes a condition's clause with its citation and code's name.
@@ -395,8 +864,8 @@ fn sharpened(record: &Record, music: Music, start: usize) -> Option<String> {
     Some(line(&sentence, &condition))
 }
 
-/// The steps of the offering at the report point: offered and by which step, or left out and why.
-fn offering(traced: &Traced, music: Music, held_at_moment: bool) -> Vec<String> {
+/// The steps of the offering at the report point: offered and by which step, or where the path ended.
+fn offering(traced: &Traced, music: Music) -> Vec<String> {
     let record = &traced.record;
     let target = record.target;
     let until = music.place(target.until);
@@ -415,14 +884,11 @@ fn offering(traced: &Traced, music: Music, held_at_moment: bool) -> Vec<String> 
         };
         return vec![line(&sentence, &condition)];
     }
-    if !held_at_moment {
-        return vec![format!("Not offered at {until}: no interpretation held at the moment gives it.")];
-    }
-    vec![left_out(record, music)]
+    vec![ending(traced, music)]
 }
 
 /// The step that says why the offering left out a reading held at the moment.
-fn left_out(record: &Record, music: Music) -> String {
+fn left_out(record: &Record, music: Music) -> (String, Condition) {
     let target = record.target;
     let until = music.place(target.until);
     let exact: Vec<_> = record.offer_entries.iter().filter(|e| e.label == target.reading).collect();
@@ -437,39 +903,33 @@ fn left_out(record: &Record, music: Music) -> String {
             },
         );
         let sentence = match others.is_empty() {
-            true => {
-                format!("Not offered at {until}: no state held at the moment that leads on there gives it")
+            true => format!("no state held at the moment that leads on to {until} gives it"),
+            false => {
+                format!("the states that lead on to {until} give this chord only as {}", listed(&others))
             }
-            false => format!(
-                "Not offered at {until}: the states that lead on there give this chord only as {}",
-                listed(&others)
-            ),
         };
         let condition = if others.is_empty() { c::OFFERED_FROM_STATES } else { c::BASS_HEARD };
-        return line(&sentence, &condition);
+        return (sentence, condition);
     }
     let spans: Vec<_> = exact.iter().flat_map(|e| e.spans.iter().copied()).collect();
     if !spans.is_empty() && spans.iter().all(|s| !s.2) {
         let sentence = format!(
-            "Not offered at {until}: {} is not in play there on any way the music went on",
+            "{} is not in play at {until} on any way the music went on",
             words::key(target.reading.key)
         );
-        return line(&sentence, &c::KEY_HEARD);
+        return (sentence, c::KEY_HEARD);
     }
     if !spans.is_empty() && !spans.iter().any(|s| s.2 && s.3) {
         let span = spans.iter().find(|s| s.2).copied().unwrap_or(spans[0]);
         let sentence = format!(
-            "Not offered at {until}: over its chord's span, from {} to {}, the notes do not bear it out",
+            "over its chord's span, from {} to {}, the notes do not bear it out",
             music.place(span.0),
             music.place(span.1)
         );
-        return line(&sentence, &c::BORNE_OUT);
+        return (sentence, c::BORNE_OUT);
     }
     if exact.iter().any(|e| e.lacks_member == Some(true)) {
-        return line(
-            &format!("Not offered at {until}: its root or seventh has not sounded"),
-            &c::IDENTIFYING_MEMBER,
-        );
+        return ("its root or seventh has not sounded".to_string(), c::IDENTIFYING_MEMBER);
     }
-    format!("Not offered at {until}, though the offering's tests the trace records passed it.")
+    ("the offering's tests the trace records passed it".to_string(), c::OFFERED_FROM_STATES)
 }

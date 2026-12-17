@@ -2,6 +2,7 @@
 //! held and offered, on the test fixtures, and that recording it changes nothing the search does.
 
 use harmo::engine::search::analyze;
+use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self, Basis};
 use harmo::engine::search::listener::trace::{self, Fate, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
@@ -200,5 +201,62 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
             Basis::None => true,
         };
         assert!(cites, "{} cites {:?}", condition.code, condition.basis);
+    }
+}
+
+/// Every reading traced on the fixtures at their moments, with its record and lines.
+fn all_traced() -> Vec<(Record, Vec<String>)> {
+    let mut all = Vec::new();
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        for (at, label) in cases(&search) {
+            let traced = traced(&listener_args(), (&score, &search), at, label).unwrap();
+            let lines = lines(&traced, Music { score: &score, slices: &search.slices });
+            all.push((traced.record, lines));
+        }
+        let at = search.slices.len() / 2;
+        let other = offered(&search, at, EARLY_LAG)[0];
+        let unoffered = harmo::theory::label::Label::new(
+            harmo::theory::key::Key::new(other.key.tonic + 6, other.key.mode),
+            None,
+            other.chord(),
+            other.bass(),
+        );
+        let traced = traced(&listener_args(), (&score, &search), at, unoffered).unwrap();
+        let lines = lines(&traced, Music { score: &score, slices: &search.slices });
+        all.push((traced.record, lines));
+    }
+    all
+}
+
+#[test]
+fn a_note_named_as_ruling_a_chord_out_lies_outside_that_chord() {
+    let mut named = 0;
+    for (record, _) in all_traced() {
+        for fate in record.fates.iter().filter(|f| f.culprit.is_some()) {
+            let note = fate.culprit.unwrap().note;
+            assert!(fate.now.chord().member_index_enharmonic(note.tpc).is_none());
+            named += 1;
+        }
+    }
+    assert!(named > 0, "some chord traced is ruled out by a note");
+}
+
+#[test]
+fn where_no_sign_lets_a_reading_open_every_key_held_was_tried_and_gave_none() {
+    for (record, _) in all_traced() {
+        let tried = record.openings.iter().flat_map(|o| &o.tried);
+        for (t, _) in tried.filter(|(t, _)| t.outcome == Some(Outcome::NoSign) && t.keys.is_some()) {
+            assert!(!t.signs.is_empty() && t.signs.iter().all(|(_, tests)| tests.iter().any(|(_, p)| !p)));
+        }
+    }
+}
+
+#[test]
+fn the_trace_of_a_reading_not_offered_ends_where_its_path_ended() {
+    for (_, lines) in all_traced() {
+        if lines[0].contains(": not offered when") {
+            assert!(lines.last().unwrap().starts_with("- Where its path ended: "), "{}", lines.join("\n"));
+        }
     }
 }

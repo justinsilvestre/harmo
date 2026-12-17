@@ -7,6 +7,7 @@ use crate::engine::search::audit::Outcome;
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::stated::Missing;
 use crate::rules::key::in_play::Sign;
+use crate::rules::key::sign::SignTest;
 
 /// Where the design makes a test a condition.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -58,7 +59,8 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::answers",
         ),
         Fate::Merged => condition(
-            "interpretations that leave the same state are one, and it is kept as a past of the one held",
+            "it hears the same from here on as another interpretation held, and is merged into that one (kept as one \
+             of its pasts)",
             Decision(31),
             Some("Temperley 2001, p. 189"),
             "listener::merge",
@@ -248,6 +250,72 @@ pub fn of_sign(sign: Sign) -> Condition {
         ),
     }
 }
+
+/// The condition behind a test of a sign of a new key (`rules::key::sign::sign_found`), where `relative` says that the
+/// new key is the relative major of the minor key held.
+pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
+    use Basis::Decision;
+    let code = "rules::key::sign";
+    let relative_major = condition(
+        "a minor key's relative major enters only on its own dominant and tonic, or a cadence in it, since no \
+         accidental marks it",
+        Decision(8),
+        Some("B&S p. 382"),
+        code,
+    );
+    match test {
+        SignTest::Opening => condition(
+            "before any key is held, a chord brings in the keys of which it is the tonic or the dominant",
+            Basis::None,
+            Some("KPA p. 180"),
+            code,
+        ),
+        SignTest::ForeignSounds => condition(
+            "a sign of a new key needs the chord's notes foreign to the key held to sound, heard and not only \
+             named",
+            Basis::None,
+            Some("KPA p. 304"),
+            code,
+        ),
+        SignTest::PointOfModulation => condition(
+            "a chord that functions more naturally in the new key than in the key held marks the point of \
+             modulation",
+            Basis::None,
+            Some("KPA p. 304"),
+            code,
+        ),
+        SignTest::AugmentedSixth => of_sign(Sign::AugmentedSixth),
+        SignTest::TonicSixFour => condition(
+            "the new key's tonic six-four, going on over its bass to the dominant, brings the key in",
+            Decision(19),
+            Some("KPA p. 304"),
+            code,
+        ),
+        SignTest::TonicAfterDominant | SignTest::CommonChordBeforeAccidental if relative => relative_major,
+        SignTest::TonicAfterDominant => condition(
+            "the new key's tonic after a dominant of it brings the key in",
+            Decision(17),
+            Some("B&S p. 380"),
+            code,
+        ),
+        SignTest::CommonChordBeforeAccidental => condition(
+            "a chord common to both keys brings the new key in where a note of the new key's scale foreign to the \
+             old sounds within the look-ahead",
+            Decision(6),
+            Some("KPA p. 304"),
+            code,
+        ),
+    }
+}
+
+/// A chord is heard in a key not held only where the music can enter that key at it.
+pub const KEY_ENTRY: Condition = condition(
+    "a chord is heard in a key other than the one held only where its notes all lie in that key's scale or it is a \
+     chord of the key held too, a common chord",
+    Basis::None,
+    Some("KPA pp. 302, 304"),
+    "key.entry",
+);
 
 /// The condition behind a sign that settles the opening reading.
 pub fn of_settle(way: Option<Settle>) -> Condition {

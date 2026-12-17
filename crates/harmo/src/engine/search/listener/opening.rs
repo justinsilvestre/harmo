@@ -50,6 +50,7 @@ pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (
         if !undone && !fits(&s) {
             ruled.by_scale += 1;
             super::trace::note(&s.0, super::trace::Fate::OpeningScale);
+            super::trace::opening_out(s.1.0.play.established, slice);
         } else if is_opening(&s) && !is_first(&s) && !settled.is_empty() && !is_settled {
             ruled.by_sign += 1;
             super::trace::note(&s.0, super::trace::Fate::OpeningSettled);

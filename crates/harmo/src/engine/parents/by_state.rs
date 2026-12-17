@@ -26,7 +26,9 @@ use crate::engine::search::segment_extension::{
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow};
 use crate::rules::key::opening::holds_notes;
-use crate::rules::key::sign::{is_borne_out, is_opening_chord, returns_to_key_before, sign_of};
+use crate::rules::key::sign::{
+    SignTest, is_borne_out, is_opening_chord, returns_to_key_before, sign_found, sign_of,
+};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
@@ -405,6 +407,29 @@ impl Exits {
             sign_of(held, previous, (&opening.reading, opening.bass), (moment.slices, moment.index)).is_some()
         };
         exit.keys_read().any(|held| signed(held.map(|held| held.key)))
+    }
+
+    /// Returns, for each key that the history of one exit holds or reads as held, the tests that `sign_in_notes` makes
+    /// for a sign of the opening's key from it, each with whether it passed, for the trace of `harmo explain`.
+    pub(crate) fn sign_tests(
+        &self,
+        position: usize,
+        opening: &Opening,
+        moment: &Moment,
+    ) -> Vec<(Key, Vec<(SignTest, bool)>)> {
+        let exit = &self.keys[position];
+        let previous = exit.segment.map(|s| s.reading());
+        let mut tests: Vec<(Key, Vec<(SignTest, bool)>)> = Vec::new();
+        for held in exit.keys_read().flatten().map(|held| held.key) {
+            if tests.iter().any(|(key, _)| *key == held) {
+                continue;
+            }
+            let mut checks = Vec::new();
+            let next = (&opening.reading, opening.bass);
+            sign_found(Some(held), previous, next, (moment.slices, moment.index), &mut checks);
+            tests.push((held, checks));
+        }
+        tests
     }
 
     /// Returns the listener state that the history of one exit leaves once the opening's reading opens after it

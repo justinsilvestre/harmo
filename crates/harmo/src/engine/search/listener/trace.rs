@@ -21,21 +21,33 @@ use super::opening::Stated;
 use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
-use crate::engine::search::audit::Outcome;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::memory::key::play::KeyPlay;
 use crate::rules::chord::condition::Ruled;
 use crate::rules::key::in_play::Sign;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 pub use record::{
-    Fate, FateCount, KeyAtEntry, OfferEntry, Onward, Opening, Proposal, Record, Settle, SignHeard, Target,
+    Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, OfferEntry, Onward, Opening, Proposal, Record, Settle,
+    SignHeard, Target, Tried,
 };
 use std::cell::{Cell, RefCell};
 
 thread_local! {
     static ON: Cell<bool> = const { Cell::new(false) };
     static RECORD: RefCell<Option<Record>> = const { RefCell::new(None) };
+    static CULPRIT: Cell<Option<Culprit>> = const { Cell::new(None) };
+}
+
+/// Notes the note that rules out the chord the chord conditions are judging, for `take_culprit`.
+pub fn culprit(culprit: Culprit) {
+    CULPRIT.with(|c| c.set(Some(culprit)));
+}
+
+/// Returns the note that ruled out the chord last judged, where one did, and forgets it.
+pub fn take_culprit() -> Option<Culprit> {
+    CULPRIT.with(Cell::take)
 }
 
 /// Starts a trace of the target, forgetting any trace before, on this thread.
@@ -97,12 +109,19 @@ fn segment_at(moment: &Moment, h: &PendingKeyHypothesis, own: &KeySegment, at: u
     path.as_mut()?.map(|last| layers.segment(last)).find(|s| s.heard.start as usize <= at)
 }
 
-/// Records the fate of each hypothesis of `all` that is not in `kept`, as `fate` names it.
+/// Names the fate of a hypothesis a test drops.
+pub type FateOf<'a> = dyn Fn(&PendingKeyHypothesis) -> Fate + 'a;
+
+/// Gives the note that ruled out a dropped hypothesis's chord, where one did.
+pub type CulpritOf<'a> = dyn Fn(&PendingKeyHypothesis) -> Option<Culprit> + 'a;
+
+/// Records the fate of each hypothesis of `all` that is not in `kept`, as `fate` names it, with the note that ruled
+/// its chord out where `culprit` gives one.
 pub fn dropped(
     pending: &Pending,
     moment: &Moment,
     (all, kept): (&[PendingKeyHypothesis], &[PendingKeyHypothesis]),
-    fate: &dyn Fn(&PendingKeyHypothesis) -> Fate,
+    (fate, culprit): (&FateOf<'_>, &CulpritOf<'_>),
 ) {
     with_record(|record| {
         let id = |h: &PendingKeyHypothesis| (h.parent, h.previous, h.reads, h.unit);
@@ -110,10 +129,29 @@ pub fn dropped(
         for h in all.iter().filter(|h| !kept.contains(&id(h))) {
             if let Some((reading, now)) = followed(record, pending, moment, h) {
                 let fate = record.noted.iter().find(|(n, _)| id(n) == id(h)).map_or_else(|| fate(h), |n| n.1);
-                record.count(moment.index, (fate, reading, now));
+                record.count(moment.index, (fate, reading, now), culprit(h));
             }
         }
         record.noted.clear();
+        let out = std::mem::take(&mut record.pending_opening_out);
+        record.opening_out.extend(out.into_iter().map(|(key, notes)| (moment.index, key, notes)));
+    });
+}
+
+/// Notes that an opening reading of `key` leaves play because notes of the slice lie outside its scale, for the next
+/// call of `dropped`.
+pub fn opening_out(key: Key, slice: &crate::score::slicing::Slice) {
+    with_record(|record| {
+        if record.pending_opening_out.iter().any(|(k, _)| *k == key) {
+            return;
+        }
+        let mut outside: Vec<crate::pitch::Tpc> = Vec::new();
+        for note in slice.notes.iter().filter(|n| !key.is_scale_tone(n.tpc)) {
+            if !outside.contains(&note.tpc) {
+                outside.push(note.tpc);
+            }
+        }
+        record.pending_opening_out.push((key, outside));
     });
 }
 
@@ -150,7 +188,7 @@ pub fn held(
         };
         for (i, (h, (state, before))) in stated.iter().enumerate() {
             let Some((reading, now)) = followed(record, pending, moment, h) else { continue };
-            record.count(index, (fate_of(i), reading, now));
+            record.count(index, (fate_of(i), reading, now), None);
             let opens = pending.segment(h).heard.start as usize == index;
             if opens && index <= record.target.at {
                 record.keys.push(KeyAtEntry { slice: index, before: *before, after: state.play, reading });
@@ -240,23 +278,58 @@ pub fn proposed(
     });
 }
 
+/// Reports whether the trace follows a new reading proposed at the moment's slice: the reading's chord in its key, at
+/// a slice from the measure before the moment up to it.
+pub fn follows_opening(moment: &Moment, reading: &Label) -> bool {
+    let mut follows = false;
+    with_record(|record| follows = follows_opening_in(record, moment, reading));
+    follows
+}
+
 /// Records a new reading of the reading's chord in its key proposed at a slice up to the moment: after how many held
-/// interpretations it opens, and for each held interpretation, the test that kept it from opening there, if any.
-pub fn opening(moment: &Moment, reading: Label, parents: usize, tested: Vec<Option<Outcome>>) {
+/// interpretations it opens, and what became of it after each held interpretation.
+pub fn opening(moment: &Moment, reading: Label, parents: usize, tried: Vec<Tried>) {
     with_record(|record| {
-        let (index, target) = (moment.index, record.target);
-        if index < target.from || index > target.at || !target.holds_chord(&reading) {
+        if !follows_opening_in(record, moment, &reading) {
             return;
         }
-        let mut kept_from: Vec<(Option<Outcome>, usize)> = Vec::new();
-        for outcome in tested {
-            match kept_from.iter_mut().find(|(o, _)| *o == outcome) {
+        let mut grouped: Vec<(Tried, usize)> = Vec::new();
+        for one in tried {
+            match grouped.iter_mut().find(|(t, _)| *t == one) {
                 Some(entry) => entry.1 += 1,
-                None => kept_from.push((outcome, 1)),
+                None => grouped.push((one, 1)),
             }
         }
-        record.openings.push(Opening { slice: index, reading, parents, kept_from });
+        record.openings.push(Opening { slice: moment.index, reading, parents, tried: grouped });
     });
+}
+
+fn follows_opening_in(record: &Record, moment: &Moment, reading: &Label) -> bool {
+    let (index, target) = (moment.index, record.target);
+    index >= target.from && index <= target.at && target.holds_chord(reading)
+}
+
+/// Returns the keys that the history ending in `hypothesis`, stored at the slice before `index`, holds once its last
+/// segment closes (`play`), with the first slice since which it has held each, as its own history shows: the keys in
+/// play stored at each slice of it (`KeyMemories::keys_now`).
+pub fn keys_held(moment: &Moment, hypothesis: KeyHypothesisId, play: KeyPlay) -> KeysHeld {
+    let layers = moment.layers;
+    let chain = std::iter::successors((hypothesis != KeyHypothesisId::NONE).then_some(hypothesis), |&h| {
+        Some(layers.key.get(h).parent).filter(|&p| p != KeyHypothesisId::NONE)
+    });
+    let plays: Vec<KeyPlay> =
+        chain.map_while(|h| layers.key_memory.keys_now(h).map(|now| now.play)).collect();
+    let slice_of = |steps: usize| (moment.index - 1).saturating_sub(steps);
+    let same = |p: &KeyPlay| p.established == play.established && p.opening == play.opening;
+    let run = plays.iter().take_while(|p| same(p)).count().max(1);
+    let since = slice_of(run - 1);
+    let settled_at_since = !play.opening && plays.get(run).is_some_and(|p| p.opening);
+    let local_since = |key: Key| {
+        let run = plays.iter().take_while(|p| p.locals.has_tonic(key.tonic)).count().max(1);
+        (key, slice_of(run - 1))
+    };
+    let locals = play.locals.keys().map(local_since).collect();
+    KeysHeld { established: play.established, opening: play.opening, since, settled_at_since, locals }
 }
 
 /// Records a sign that brings `key` into play at slice `at`, heard in `chord`, which began at slice `start`.

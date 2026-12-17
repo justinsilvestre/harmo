@@ -135,7 +135,33 @@ impl Search<'_> {
             *tested.entry(name).or_insert(0) += 1;
         }
         crate::engine::search::listener::watch::opening(moment, &label, parents, &tested);
-        crate::engine::search::listener::trace::opening(moment, label, parents, outcomes);
+        if crate::engine::search::listener::trace::follows_opening(moment, &label) {
+            let tried = outcomes
+                .iter()
+                .enumerate()
+                .map(|(p, &outcome)| self.tried(moment, exits, (p, opening), outcome));
+            crate::engine::search::listener::trace::opening(moment, label, parents, tried.collect());
+        }
+    }
+
+    /// Returns, for the trace, what became of a new reading after the hypothesis of one exit: the test that kept it
+    /// out, the keys the hypothesis holds and since where, and, where no sign was heard, the tests of a sign made.
+    fn tried(
+        &self,
+        moment: &Moment,
+        exits: &Exits,
+        (p, opening): (usize, &Opening),
+        outcome: Option<crate::engine::search::audit::Outcome>,
+    ) -> crate::engine::search::listener::trace::Tried {
+        use crate::engine::search::audit::Outcome;
+        use crate::engine::search::listener::trace;
+        let exit = &exits.keys[p];
+        let keys = exit.memory.map(|memory| trace::keys_held(moment, exit.hypothesis, memory.play));
+        let signs = match outcome {
+            Some(Outcome::NoSign | Outcome::NotAdmitted) => exits.sign_tests(p, opening, moment),
+            _ => Vec::new(),
+        };
+        trace::Tried { outcome, keys, previous: exit.segment.map(|s| s.label()), signs }
     }
 
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.

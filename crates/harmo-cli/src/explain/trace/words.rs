@@ -1,11 +1,14 @@
 //! How the trace writes places, notes, chords, keys, readings and the conditions it cites.
 
 use harmo::engine::model::Category;
+use harmo::engine::search::listener::trace::Culprit;
 use harmo::engine::search::listener::trace::conditions::{Basis, Condition};
 use harmo::output::analysis::reading_output;
 use harmo::pitch::{Tpc, tpc_name};
+use harmo::rules::chord::condition::unresolved::NoKind;
+use harmo::rules::chord::nonchord_tone::{Motion, NonchordKind};
 use harmo::score::model::Score;
-use harmo::score::slicing::Slice;
+use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::{Key, Mode};
 use harmo::theory::label::Label;
@@ -56,6 +59,15 @@ pub fn listed(names: &[String]) -> String {
         [] => String::new(),
         [only] => only.clone(),
         [rest @ .., last] => format!("{} and {last}", rest.join(", ")),
+    }
+}
+
+/// Joins names as "A", "A or B" or "A, B or C".
+pub fn listed_or(names: &[String]) -> String {
+    match names {
+        [] => String::new(),
+        [only] => only.clone(),
+        [rest @ .., last] => format!("{} or {last}", rest.join(", ")),
     }
 }
 
@@ -118,4 +130,96 @@ pub fn cited(condition: &Condition) -> String {
 /// Writes a sentence with its condition: the sentence, the condition's citation, and the code's name last.
 pub fn line(sentence: &str, condition: &Condition) -> String {
     format!("{} {}. · {}", sentence.trim_end_matches('.'), cited(condition), condition.code)
+}
+
+/// Names how a line moves to or from a note: "by step up", "by leap down", "after a rest".
+pub fn motion(motion: Motion, approach: bool) -> String {
+    let way = |n: i8| if n > 0 { "up" } else { "down" };
+    match motion {
+        Motion::Same => "by the same pitch".to_string(),
+        Motion::Step(n) => format!("by step {}", way(n)),
+        Motion::Leap(n) => format!("by leap {}", way(n)),
+        Motion::Silence if approach => "after a rest".to_string(),
+        Motion::Silence => "into a rest".to_string(),
+        Motion::Beyond => "not yet heard leaving".to_string(),
+    }
+}
+
+/// Names a kind of nonchord tone: "passing tone".
+pub fn nonchord_kind(kind: NonchordKind) -> &'static str {
+    match kind {
+        NonchordKind::PassingTone => "passing tone",
+        NonchordKind::NeighboringTone => "neighbor tone",
+        NonchordKind::Suspension => "suspension",
+        NonchordKind::EmbellishedSuspension => "embellished suspension",
+        NonchordKind::Retardation => "retardation",
+        NonchordKind::Appoggiatura => "appoggiatura",
+        NonchordKind::EscapeTone => "escape tone",
+        NonchordKind::IncompleteNeighbor => "incomplete neighbor",
+        NonchordKind::NeighborGroup => "neighbor group",
+        NonchordKind::Anticipation => "anticipation",
+        NonchordKind::PedalPoint => "pedal point",
+        #[allow(unreachable_patterns)]
+        _ => "nonchord tone",
+    }
+}
+
+impl Music<'_> {
+    /// Names where a note sounds in the texture of its slice: "in the bass", "in the top voice", or "in an inner
+    /// voice (the second part from the top)".
+    pub fn voice(&self, slice: usize, note: &SliceNote) -> String {
+        let notes = &self.slices[slice].notes;
+        let same = |n: &SliceNote| n.midi == note.midi && n.part == note.part && n.voice == note.voice;
+        let place = notes.iter().position(same);
+        let ordinal = ["first", "second", "third", "fourth", "fifth", "sixth"];
+        let part = match ordinal.get(note.part as usize) {
+            Some(nth) => format!("the {nth} part from the top"),
+            None => format!("part {} from the top", note.part + 1),
+        };
+        match place {
+            Some(0) if notes.len() > 1 => format!("in the bass ({part})"),
+            Some(i) if i + 1 == notes.len() && notes.len() > 1 => format!("in the top voice ({part})"),
+            Some(_) if notes.len() > 1 => format!("in an inner voice ({part})"),
+            _ => format!("in {part}"),
+        }
+    }
+
+    /// Describes the note that ruled a chord out: which note, where, how its line moves, and why that fits no kind.
+    pub fn culprit(&self, culprit: &Culprit) -> String {
+        let note = format!(
+            "the {} struck at {}, {}",
+            pitch(culprit.note.tpc),
+            self.place(culprit.onset),
+            self.voice(culprit.onset, &culprit.note)
+        );
+        let moves = format!(
+            "approached {} and left {}",
+            motion(culprit.approach, true),
+            motion(culprit.departure, false)
+        );
+        match culprit.why {
+            NoKind::Leaving => format!("{note}, {moves}: no kind of nonchord tone moves so"),
+            NoKind::Resolution(kind, (slice, index)) => {
+                let next = &self.slices[slice].notes[index];
+                format!(
+                    "{note}, {moves}, would be a {}, but the note it moves to, the {} at {}, is neither a member of \
+                     the chord nor a nonchord tone of its own",
+                    nonchord_kind(kind),
+                    pitch(next.tpc),
+                    self.place(slice)
+                )
+            }
+            NoKind::StopsAtRest => {
+                format!("{note}, stops where every voice rests, with no chord tone to move to")
+            }
+            NoKind::EntersFromRest => {
+                format!("{note}, enters after every voice has rested, with no chord tone before it")
+            }
+            NoKind::AnticipationMovedOn => {
+                format!(
+                    "{note}, {moves}, was taken as an anticipation, but moves on before the chord changes"
+                )
+            }
+        }
+    }
 }

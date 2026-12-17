@@ -2,3 +2,4 @@
 
 mod group_boundary;
 mod modal_minor;
+mod sign;

@@ -4,8 +4,13 @@ use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::audit::Outcome;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
+use crate::pitch::Tpc;
 use crate::rules::chord::condition::Ruled;
+use crate::rules::chord::condition::unresolved::NoKind;
+use crate::rules::chord::nonchord_tone::Motion;
 use crate::rules::key::in_play::Sign;
+use crate::rules::key::sign::SignTest;
+use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -60,14 +65,35 @@ pub enum Fate {
     PivotUnborne,
 }
 
-/// How many interpretations met a fate at a slice, by the reading they give the moment and the chord they hold now.
+/// How many interpretations met a fate at a slice, by the reading they give the moment, the chord they hold now and
+/// the note that ruled that chord out, where one did.
 #[derive(Clone, Debug)]
 pub struct FateCount {
     pub slice: usize,
     pub fate: Fate,
     pub reading: Label,
     pub now: Label,
+    pub culprit: Option<Culprit>,
     pub count: usize,
+}
+
+/// A note outside a chord whose line rules the chord out, as the chord conditions judged it.
+#[derive(Clone, Copy, Debug)]
+pub struct Culprit {
+    /// The slice where the note was struck.
+    pub onset: usize,
+    pub note: SliceNote,
+    /// How its line approaches it and leaves it, as far as the listener has heard.
+    pub approach: Motion,
+    pub departure: Motion,
+    pub why: NoKind,
+}
+
+impl PartialEq for Culprit {
+    fn eq(&self, other: &Culprit) -> bool {
+        let note = |c: &Culprit| (c.onset, c.note.midi, c.note.tpc, c.note.part, c.note.voice);
+        note(self) == note(other) && self.why == other.why
+    }
 }
 
 /// Whether the reading's chord could be proposed at a slice up to the moment.
@@ -89,8 +115,52 @@ pub struct Opening {
     pub reading: Label,
     /// After how many held interpretations it opens.
     pub parents: usize,
-    /// For the held interpretations, how many each test kept it from opening after (`None`: no test did).
-    pub kept_from: Vec<(Option<Outcome>, usize)>,
+    /// What became of it after the held interpretations, each kind with how many: whether a test kept it from
+    /// opening after them, the keys they held, and the tests of a sign made.
+    pub tried: Vec<(Tried, usize)>,
+}
+
+impl Opening {
+    /// How many held interpretations each test kept it from opening after (`None`: no test did).
+    pub fn kept_from(&self) -> Vec<(Option<Outcome>, usize)> {
+        let mut kept: Vec<(Option<Outcome>, usize)> = Vec::new();
+        for (tried, count) in &self.tried {
+            match kept.iter_mut().find(|(o, _)| *o == tried.outcome) {
+                Some(entry) => entry.1 += count,
+                None => kept.push((tried.outcome, *count)),
+            }
+        }
+        kept
+    }
+}
+
+/// A held interpretation that a new reading was tried after.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Tried {
+    /// The test that kept the reading from opening after it, or `None` where none did.
+    pub outcome: Option<Outcome>,
+    /// The keys it holds, or `None` at the start of the piece.
+    pub keys: Option<KeysHeld>,
+    /// The reading of its last segment.
+    pub previous: Option<Label>,
+    /// Where no sign was heard: for each key it holds, the tests of a sign of the reading's key made from it and
+    /// whether each passed (`rules::key::sign::sign_found`).
+    pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,
+}
+
+/// The keys an interpretation holds, and since where, as its own history shows.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct KeysHeld {
+    pub established: Key,
+    /// Whether the key established is still an unsettled opening reading.
+    pub opening: bool,
+    /// The first slice since which it has held the key established, as it holds it now.
+    pub since: usize,
+    /// Whether it held the same key just before `since` as an unsettled opening reading: the slice where that reading
+    /// was settled on it.
+    pub settled_at_since: bool,
+    /// The other keys in play as local tonics, each with the first slice since which it has been in play.
+    pub locals: Vec<(Key, usize)>,
 }
 
 /// The keys in play before and after an interpretation opens the reading's chord.
@@ -174,6 +244,11 @@ pub struct Record {
     pub(super) pending_carriers: Vec<bool>,
     /// The fates that the tests of the listener state noted for the hypotheses they drop at the slice.
     pub(super) noted: Vec<(PendingKeyHypothesis, Fate)>,
+    /// Each key that left the opening reading because a note sounded outside its scale, with the slice and those
+    /// notes, the first time at each slice.
+    pub opening_out: Vec<(usize, Key, Vec<Tpc>)>,
+    /// The keys that left the opening reading at the slice being recorded, with the notes outside their scale.
+    pub(super) pending_opening_out: Vec<(Key, Vec<Tpc>)>,
 }
 
 impl Record {
@@ -195,15 +270,23 @@ impl Record {
             carriers: HashSet::new(),
             pending_carriers: Vec::new(),
             noted: Vec::new(),
+            opening_out: Vec::new(),
+            pending_opening_out: Vec::new(),
         }
     }
 
-    pub(super) fn count(&mut self, slice: usize, (fate, reading, now): (Fate, Label, Label)) {
-        let same =
-            |f: &&mut FateCount| f.slice == slice && f.fate == fate && f.reading == reading && f.now == now;
+    pub(super) fn count(
+        &mut self,
+        slice: usize,
+        (fate, reading, now): (Fate, Label, Label),
+        culprit: Option<Culprit>,
+    ) {
+        let same = |f: &&mut FateCount| {
+            f.slice == slice && f.fate == fate && f.reading == reading && f.now == now && f.culprit == culprit
+        };
         match self.fates.iter_mut().rev().take_while(|f| f.slice == slice).find(same) {
             Some(found) => found.count += 1,
-            None => self.fates.push(FateCount { slice, fate, reading, now, count: 1 }),
+            None => self.fates.push(FateCount { slice, fate, reading, now, culprit, count: 1 }),
         }
     }
 

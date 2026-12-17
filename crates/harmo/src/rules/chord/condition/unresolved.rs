@@ -42,7 +42,39 @@ enum Verdict {
     Explained,
     NotYetShown,
     AwaitsNextChord,
-    NoKind,
+    NoKind(NoKind),
+}
+
+/// Why a note outside the chord fits no kind of nonchord tone, as `harmo explain --trace` tells it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NoKind {
+    /// Its line approaches and leaves it in a way no kind has.
+    Leaving,
+    /// It makes a nonchord tone of a kind, but the note it moves to, at the slice and note given, is neither a
+    /// member of the chord nor a nonchord tone of a kind its own line shows.
+    Resolution(NonchordKind, (usize, usize)),
+    /// It stops where every voice rests, in notes that state no chord.
+    StopsAtRest,
+    /// It enters after a rest of every voice, in notes that state no chord.
+    EntersFromRest,
+    /// It was taken as a free anticipation, and its line moved on before the chord changed.
+    AnticipationMovedOn,
+}
+
+/// Tells the trace of the note outside the chord, struck at slice `onset`, that rules the chord out, and why.
+fn ruled_by(context: &ChordSliceContext, (onset, note): (usize, SliceNote), why: NoKind) {
+    if crate::engine::search::listener::trace::is_on() {
+        let line =
+            NoteLine::heard_by_listener(context.slices, onset, &note, context.slice.start + LOOK_AHEAD);
+        let culprit = crate::engine::search::listener::trace::Culprit {
+            onset,
+            note,
+            approach: line.approach(),
+            departure: line.departure(),
+            why,
+        };
+        crate::engine::search::listener::trace::culprit(culprit);
+    }
 }
 
 /// Judges the notes outside the context's chord whose kind was not yet shown before its slice, and returns
@@ -55,16 +87,26 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
         let verdict = match unresolved.awaits_next_chord {
-            true if moved_on => Verdict::NoKind,
+            true if moved_on => Verdict::NoKind(NoKind::AnticipationMovedOn),
             true => Verdict::AwaitsNextChord,
             false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
         };
+        let culprit = (unresolved.onset, note);
         match verdict {
-            Verdict::NoKind if no_kind_rules_nothing() => {}
-            Verdict::NoKind if unresolved.awaits_next_chord => return Err(Ruled::UnansweredAnticipation),
-            Verdict::NoKind => return Err(Ruled::NoKind),
+            Verdict::NoKind(_) if no_kind_rules_nothing() => {}
+            Verdict::NoKind(why) if unresolved.awaits_next_chord => {
+                ruled_by(context, culprit, why);
+                return Err(Ruled::UnansweredAnticipation);
+            }
+            Verdict::NoKind(why) => {
+                ruled_by(context, culprit, why);
+                return Err(Ruled::NoKind);
+            }
             Verdict::AwaitsNextChord if moved_on && no_kind_rules_nothing() => {}
-            Verdict::AwaitsNextChord if moved_on => return Err(Ruled::UnansweredAnticipation),
+            Verdict::AwaitsNextChord if moved_on => {
+                ruled_by(context, culprit, NoKind::AnticipationMovedOn);
+                return Err(Ruled::UnansweredAnticipation);
+            }
             Verdict::Explained => {}
             Verdict::NotYetShown => kept.push(unresolved),
             Verdict::AwaitsNextChord => kept.push(Unresolved { awaits_next_chord: true, ..unresolved }),
@@ -90,6 +132,7 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
                 continue;
             }
             fired_at_rest(context);
+            ruled_by(context, (context.index, *note), NoKind::EntersFromRest);
             return Err(Ruled::NoKind);
         }
         let line = heard(context, note);
@@ -97,8 +140,11 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
         let unresolved =
             Unresolved { onset: context.index, note: index, held_into_chord, awaits_next_chord: false };
         match verdict(context, (context.index, &line), held_into_chord) {
-            Verdict::NoKind if no_kind_rules_nothing() => {}
-            Verdict::NoKind => return Err(Ruled::NoKind),
+            Verdict::NoKind(_) if no_kind_rules_nothing() => {}
+            Verdict::NoKind(why) => {
+                ruled_by(context, (context.index, *note), why);
+                return Err(Ruled::NoKind);
+            }
             Verdict::Explained => {}
             Verdict::NotYetShown => kept.push(unresolved),
             Verdict::AwaitsNextChord => kept.push(Unresolved { awaits_next_chord: true, ..unresolved }),
@@ -154,14 +200,14 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
         (Motion::Silence, Motion::Step(_)) => resolution(context, line, NonchordKind::Appoggiatura),
         (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
             fired_at_rest(context);
-            Verdict::NoKind
+            Verdict::NoKind(NoKind::StopsAtRest)
         }
         (_, Motion::Silence) => Verdict::Explained,
         (_, Motion::Beyond) => Verdict::NotYetShown,
         (Motion::Silence, Motion::Leap(_)) if is_on(Alternative::GroupAfterRest) => {
             left_by_leap_after_silence(context, (onset, line))
         }
-        _ => Verdict::NoKind,
+        _ => Verdict::NoKind(NoKind::Leaving),
     }
 }
 
@@ -189,11 +235,11 @@ fn left_by_leap_after_silence(context: &ChordSliceContext, (onset, line): (usize
             None if line.goes_on_beyond() => Verdict::NotYetShown,
             Some((slice, _)) if slice > context.index => Verdict::NotYetShown,
             Some(next) if note(next).midi == pitch.midi => Verdict::Explained,
-            _ => Verdict::NoKind,
+            _ => Verdict::NoKind(NoKind::Leaving),
         },
-        _ => Verdict::NoKind,
+        _ => Verdict::NoKind(NoKind::Leaving),
     };
-    if fires::is_on() && !matches!(verdict, Verdict::NoKind) {
+    if fires::is_on() && !matches!(verdict, Verdict::NoKind(_)) {
         fires::print("group_after_rest", context.slice.start, context.slice.start, None);
     }
     verdict
@@ -227,7 +273,10 @@ fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) 
     }
     let next = context.slices[slice].notes[index];
     let is_ninth = is_ninth(context.chord, next.tpc);
-    let verdict = moved_to(context, line, (slice, &next), is_ninth);
+    let verdict = match moved_to(context, line, (slice, &next), is_ninth) {
+        Verdict::NoKind(_) => Verdict::NoKind(NoKind::Resolution(kind, (slice, index))),
+        verdict => verdict,
+    };
     if is_ninth
         && fires::is_on()
         && !matches!(moved_to(context, line, (slice, &next), false), Verdict::Explained)
@@ -249,7 +298,7 @@ fn moved_to(
     if !matches!(motion(&line.note(), next), Motion::Leap(_)) {
         return match is_member || is_embellishing(context.slices, slice, next) {
             true => Verdict::Explained,
-            false => Verdict::NoKind,
+            false => Verdict::NoKind(NoKind::Leaving),
         };
     }
     match (is_member, line.after_next_at) {
@@ -257,7 +306,7 @@ fn moved_to(
         (false, Some((later, _))) if later > context.index => Verdict::NotYetShown,
         (false, Some(_)) if line.comes_back_by_step() => Verdict::Explained,
         (false, None) if line.goes_on_beyond() => Verdict::NotYetShown,
-        _ => Verdict::NoKind,
+        _ => Verdict::NoKind(NoKind::Leaving),
     }
 }
 

@@ -65,6 +65,49 @@ pub enum Sign {
     AugmentedSixth,
 }
 
+/// A test that `sign_of` makes for a sign of a new key, in the order it makes them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum SignTest {
+    /// No key is held yet: whether the chord is the key's tonic or dominant.
+    Opening,
+    /// Whether the chord's notes foreign to the key held all sound by the look-ahead.
+    ForeignSounds,
+    /// Whether the chord functions as a diatonic chord in the new key and not in the key held.
+    PointOfModulation,
+    /// Whether the chord is an augmented sixth chord of the new key, its augmented sixth sounding.
+    AugmentedSixth,
+    /// Whether the chord is the new key's tonic six-four, resolving over its bass to the dominant.
+    TonicSixFour,
+    /// Whether the chord is the new key's tonic after a dominant of it.
+    TonicAfterDominant,
+    /// Whether the chord is common to both keys, with a note of the new key foreign to the old within the
+    /// look-ahead.
+    CommonChordBeforeAccidental,
+}
+
+/// What hears the tests `sign_found` makes, each with whether it passed. `ON` is false where nothing hears them,
+/// so that `sign_of` makes no call.
+pub trait SignChecks {
+    const ON: bool;
+    fn checked(&mut self, test: SignTest, passed: bool);
+}
+
+/// Hears nothing: the tests of `sign_of`.
+pub struct Unheard;
+
+impl SignChecks for Unheard {
+    const ON: bool = false;
+    fn checked(&mut self, _: SignTest, _: bool) {}
+}
+
+/// Collects the tests made, in order, for the trace of `harmo explain --trace`.
+impl SignChecks for Vec<(SignTest, bool)> {
+    const ON: bool = true;
+    fn checked(&mut self, test: SignTest, passed: bool) {
+        self.push((test, passed));
+    }
+}
+
 /// Returns the sign that brings `next`'s key into play after a history holding `held` (none at the start of
 /// the piece) whose last segment is read as `previous`, over `bass`, on slice `index`.
 pub fn sign_of(
@@ -73,25 +116,44 @@ pub fn sign_of(
     (next, bass): (&Reading, Tpc),
     (slices, index): (&[Slice], usize),
 ) -> Option<Sign> {
+    sign_found(held, previous, (next, bass), (slices, index), &mut Unheard)
+}
+
+/// Returns what `sign_of` returns, telling `checks` each test it makes and whether it passed.
+pub fn sign_found<R: SignChecks>(
+    held: Option<Key>,
+    previous: Option<Reading>,
+    (next, bass): (&Reading, Tpc),
+    (slices, index): (&[Slice], usize),
+    checks: &mut R,
+) -> Option<Sign> {
+    let mut check = |test: SignTest, passed: bool| {
+        if R::ON {
+            checks.checked(test, passed);
+        }
+        passed
+    };
     let (chord, key) = (next.chord, next.function.key);
     let Some(held) = held else {
-        return is_opening_chord(chord, key).then_some(Sign::Opening);
+        return check(SignTest::Opening, is_opening_chord(chord, key)).then_some(Sign::Opening);
     };
     if key == held {
         return Some(Sign::Held);
     }
     let diatonic_new = is_diatonic_chord(chord, key);
     let diatonic_old = is_diatonic_chord(chord, held);
-    if !sounds_foreign_members(chord, held, slices, index) {
+    if !check(SignTest::ForeignSounds, sounds_foreign_members(chord, held, slices, index)) {
         return None;
     }
-    if diatonic_new && points_from(chord, held, key) {
+    if check(SignTest::PointOfModulation, diatonic_new && points_from(chord, held, key)) {
         return Some(Sign::PointOfModulation);
     }
     if crate::engine::search::listener::alternative::is_on(
         crate::engine::search::listener::alternative::Alternative::AugmentedSixthOpens,
-    ) && augmented_sixth_of(held, chord, (slices, index)).is_some_and(|of| of.tonic == key.tonic)
-    {
+    ) && check(
+        SignTest::AugmentedSixth,
+        augmented_sixth_of(held, chord, (slices, index)).is_some_and(|of| of.tonic == key.tonic),
+    ) {
         if crate::engine::search::listener::fires::is_on() {
             let at = slices[index].start;
             crate::engine::search::listener::fires::print("aug_sixth_open", at, at, Some(key));
@@ -100,14 +162,18 @@ pub fn sign_of(
     }
     let is_tonic = chord.root == key.tonic && next.function.tonicized.is_none() && diatonic_new;
     let is_triad = matches!(chord.quality, Quality::Major | Quality::Minor);
-    if is_tonic && is_triad && bass == key.tonic + 1 && resolves_to_dominant(key, slices, index) {
+    let six_four =
+        || is_tonic && is_triad && bass == key.tonic + 1 && resolves_to_dominant(key, slices, index);
+    if check(SignTest::TonicSixFour, six_four()) {
         return Some(Sign::TonicSixFour);
     }
-    if is_tonic && previous.is_some_and(|p| tonicizes(p, key) || is_dominant_off_tonic(p.chord, held, key)) {
+    let after_dominant =
+        is_tonic && previous.is_some_and(|p| tonicizes(p, key) || is_dominant_off_tonic(p.chord, held, key));
+    if check(SignTest::TonicAfterDominant, after_dominant) {
         return Some(Sign::TonicAfterDominant);
     }
-    (diatonic_new && diatonic_old && has_accidental_ahead(held, key, slices, index))
-        .then_some(Sign::CommonChordBeforeAccidental)
+    let common = diatonic_new && diatonic_old && has_accidental_ahead(held, key, slices, index);
+    check(SignTest::CommonChordBeforeAccidental, common).then_some(Sign::CommonChordBeforeAccidental)
 }
 
 /// Reports whether a chord diatonic in the new key functions more naturally there than in the key held: the key
