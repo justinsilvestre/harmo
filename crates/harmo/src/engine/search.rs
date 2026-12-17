@@ -171,6 +171,9 @@ pub struct Config {
     /// the bass was struck and its place where the notes that state it began (docs/design/listener-state.md,
     /// decision 38).
     pub texture_change: bool,
+    /// Reads the kinds of nonchord tone within the implied voices the texture finds, a note's approach and
+    /// leaving being the notes before and after it in its own voice (docs/design/listener-state.md, decision 37).
+    pub texture_kinds: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -249,6 +252,7 @@ impl Default for Config {
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
             texture_change: false,
+            texture_kinds: false,
         }
     }
 }
@@ -317,9 +321,10 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     if config.listener_state {
         listener::merge::set_key_set(config.listener_key_set);
     }
-    let texture =
-        (config.texture_analysis || config.texture_change).then(|| Arc::new(TextureAnalysis::new(slices)));
+    let texture = (config.texture_analysis || config.texture_change || config.texture_kinds)
+        .then(|| Arc::new(TextureAnalysis::new(slices)));
     let change_texture = texture.as_deref().filter(|_| config.texture_change);
+    let voices = texture.as_deref().filter(|_| config.texture_kinds);
     let stretches = stretch_starts(slices);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, stretches: &stretches, audit: None };
@@ -360,7 +365,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let unstopped = Config { safety_stop: 0, ..config.clone() };
             let heard = config
                 .listener_state
-                .then(|| listener::chord::hear_all(&mut pending, &moment, change_texture));
+                .then(|| listener::chord::hear_all(&mut pending, &moment, change_texture, voices));
             let (mut kept, _, ruled) =
                 evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules), heard.as_ref());
             if listener::watch::is_on() {

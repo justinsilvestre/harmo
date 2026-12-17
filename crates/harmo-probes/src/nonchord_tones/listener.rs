@@ -38,14 +38,14 @@ impl ListenerTallies {
 }
 
 /// A chord heard from where its label begins: what the listener holds of it after the last slice heard.
-struct Hearing {
+struct TextureAnalysis {
     chord: Chord,
     held_bass: Option<HeldBass>,
     members_heard: u8,
     listening: ChordListening,
 }
 
-impl Hearing {
+impl TextureAnalysis {
     /// Hears one more slice, or returns why the notes rule the chord out there.
     fn hear(&mut self, piece: &BenchPiece, slice: usize, is_opening: bool) -> Result<(), Ruled> {
         self.members_heard |= members_sounding(self.chord, &piece.slices[slice]);
@@ -53,7 +53,7 @@ impl Hearing {
             ChordSliceContext::at(&piece.slices, slice, self.chord, is_opening).over(self.held_bass);
         context.members_heard = self.members_heard;
         self.listening =
-            hear(&context, if is_opening { ChordListening::default() } else { self.listening }, None)?;
+            hear(&context, if is_opening { ChordListening::default() } else { self.listening }, None, None)?;
         Ok(())
     }
 }
@@ -66,7 +66,7 @@ pub(super) fn walk(
     at: &[usize],
 ) -> ListenerTallies {
     let mut tallies = ListenerTallies::default();
-    let mut before: Option<Hearing> = None;
+    let mut before: Option<TextureAnalysis> = None;
     let mut previous: Option<(Chord, Option<HeldBass>)> = None;
     let mut start = 0;
     while start < analysis.labels.len() {
@@ -89,7 +89,7 @@ pub(super) fn walk(
         let held_bass = held_bass(piece, at[start], previous, chord);
         previous = Some((chord, held_bass));
         let mut hearing =
-            Hearing { chord, held_bass, members_heard: 0, listening: ChordListening::default() };
+            TextureAnalysis { chord, held_bass, members_heard: 0, listening: ChordListening::default() };
         let mut ruled = None;
         for slice in slices {
             if let Err(why) = hearing.hear(piece, slice, slice == at[start]) {
@@ -144,7 +144,7 @@ fn held_bass(
 fn refusal(
     piece: &BenchPiece,
     slice: usize,
-    before: Option<&mut Hearing>,
+    before: Option<&mut TextureAnalysis>,
     chord: Chord,
 ) -> Option<&'static str> {
     let before = before.filter(|before| before.chord != chord)?;

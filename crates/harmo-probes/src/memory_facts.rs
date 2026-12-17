@@ -56,7 +56,10 @@ pub fn pair_facts(slices: &[Slice], paths: Pair, at: usize) -> Facts {
     if above < shared || below < shared {
         return Facts::new();
     }
-    let sides = [Hearing { path: paths[0], reading: above }, Hearing { path: paths[1], reading: below }];
+    let sides = [
+        TextureAnalysis { path: paths[0], reading: above },
+        TextureAnalysis { path: paths[1], reading: below },
+    ];
     let past = &paths[0][..shared];
     let moment = slices[at].start;
     let mut facts = Facts::new();
@@ -109,12 +112,12 @@ fn favoured([above, below]: [bool; 2]) -> Option<Side> {
 
 /// One interpretation so far and the index of its segment that covers the moment.
 #[derive(Clone, Copy)]
-struct Hearing<'a> {
+struct TextureAnalysis<'a> {
     path: &'a [SegmentReading],
     reading: usize,
 }
 
-impl Hearing<'_> {
+impl TextureAnalysis<'_> {
     fn label(&self) -> &Label {
         &self.path[self.reading].label
     }

@@ -35,8 +35,14 @@ type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool, Option<u32>);
 /// Hears every chord hypothesis proposed at the moment's slice, storing in each segment what the listener
 /// holds of it after the slice, and returns why the notes rule out those they rule out. A segment that opens
 /// holds the bass held under it through octave restrikes (`held_bass_by_pitch_class`). Where `texture` is given,
-/// the test of a change reads the notes it hears.
-pub fn hear_all(pending: &mut Pending, moment: &Moment, texture: Option<&TextureAnalysis>) -> ChordsHeard {
+/// the test of a change reads the notes it hears; where `voices` is given, the notes outside a chord are judged
+/// within the implied voices it finds.
+pub fn hear_all(
+    pending: &mut Pending,
+    moment: &Moment,
+    texture: Option<&TextureAnalysis>,
+    voices: Option<&TextureAnalysis>,
+) -> ChordsHeard {
     let ahead = texture.map(|analysis| (analysis, Ahead::at(analysis, moment.slices, moment.index)));
     let mut judged: HashMap<Heard, Result<ChordListening, Ruled>> = HashMap::new();
     let mut ruled = Vec::with_capacity(pending.chord.hypotheses.len());
@@ -55,8 +61,9 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment, texture: Option<&Texture
             ahead,
             chord_began: segment.start as usize,
         });
-        let result =
-            *judged.entry(key).or_insert_with(|| hear_segment(moment, segment, before, texture.as_ref()));
+        let result = *judged
+            .entry(key)
+            .or_insert_with(|| hear_segment(moment, segment, before, (texture.as_ref(), voices)));
         if let Ok(listening) = result {
             segment.listening = listening;
         }
@@ -70,24 +77,24 @@ fn hear_segment(
     moment: &Moment,
     segment: &ChordSegment,
     before: ChordListening,
-    texture: Option<&Texture>,
+    (texture, voices): (Option<&Texture>, Option<&TextureAnalysis>),
 ) -> Result<ChordListening, Ruled> {
     let is_opening = segment.start as usize == moment.index;
     let mut context =
         ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);
     context.members_heard = segment.members_heard;
-    let heard = hear(&context, before, texture);
-    if texture.is_some() && super::fires::is_on() {
+    let heard = hear(&context, before, voices, texture);
+    if (texture.is_some() || voices.is_some()) && super::fires::is_on() {
         report_change(&context, before, heard.is_ok(), segment.start);
     }
     heard
 }
 
-/// Prints where reading the test of a change from the notes heard keeps a chord that reading it from the notes
-/// sounding rules out (`change_keeps`), or rules out one it keeps (`change_rules`), with `HARMO_LISTENER_FIRES`
-/// set.
+/// Prints where the conditions reading the texture keep a chord that the conditions reading the notes sounding
+/// along the lines rule out (`change_keeps`), or rule out one they keep (`change_rules`), with
+/// `HARMO_LISTENER_FIRES` set.
 fn report_change(context: &ChordSliceContext, before: ChordListening, kept: bool, start: u32) {
-    let kind = match (kept, hear(context, before, None).is_ok()) {
+    let kind = match (kept, hear(context, before, None, None).is_ok()) {
         (true, false) => "change_keeps",
         (false, true) => "change_rules",
         _ => return,

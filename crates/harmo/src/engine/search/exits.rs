@@ -8,7 +8,7 @@ use crate::engine::key::hooks::HeldKey;
 use crate::engine::model::{ChordHypothesisId, ChordSegment, KeyHypothesisId, KeySegment, Reading};
 use crate::engine::moment::Moment;
 use crate::engine::parents::Level;
-use crate::engine::parents::hearing::Hearing;
+use crate::engine::parents::hearing::TextureAnalysis;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::proposals::{LayerScores, Opening, ProposedChord};
 use crate::memory::key::KeyMemory;
@@ -79,7 +79,7 @@ pub struct Exits {
     pub spans: Vec<u64>,
     /// For each exit in `keys`, what its hypothesis has heard once its last segment closes
     /// (see `Config::hearing_parent_margin`), or empty when no parents are kept apart by it.
-    pub hearings: Vec<Hearing>,
+    pub hearings: Vec<TextureAnalysis>,
     /// For each exit in `keys`, how its hypothesis hears the sevenths of the recent music
     /// (see `Config::seventh_parent_margin`), or empty when no parents are kept apart by it.
     pub seventh_hearings: Vec<crate::engine::parents::seventh::SeventhHearing>,

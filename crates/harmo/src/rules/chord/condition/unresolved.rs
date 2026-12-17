@@ -36,6 +36,7 @@ use crate::rules::chord::nonchord_tone::{
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
 use crate::score::slicing::{Slice, SliceNote};
+use crate::score::texture::TextureAnalysis;
 
 /// What a note outside the chord is, as far as its line has been heard.
 enum Verdict {
@@ -47,21 +48,33 @@ enum Verdict {
 
 /// Judges the notes outside the context's chord whose kind was not yet shown before its slice, and returns
 /// those still not shown.
-pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<Vec<Unresolved>, Ruled> {
+pub fn carried(
+    context: &ChordSliceContext,
+    before: &ChordListening,
+    voices: Option<&TextureAnalysis>,
+) -> Result<Vec<Unresolved>, Ruled> {
     let until = context.slice.start + LOOK_AHEAD;
     let mut kept = Vec::new();
     for unresolved in before.unresolved() {
         let note = context.slices[unresolved.onset].notes[unresolved.note];
-        let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
+        let line = in_voices(
+            NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until),
+            voices,
+            context.slices,
+            (unresolved.onset, until),
+        );
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
-        let verdict = match unresolved.awaits_next_chord {
+        // A note taken as a free anticipation is judged again where its implied voice, shown since, leaves it
+        // otherwise than by the leap it was taken by.
+        let awaits = unresolved.awaits_next_chord && matches!(line.departure(), Motion::Leap(_));
+        let verdict = match awaits {
             true if moved_on => Verdict::NoKind,
             true => Verdict::AwaitsNextChord,
-            false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
+            false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord, voices),
         };
         match verdict {
             Verdict::NoKind if no_kind_rules_nothing() => {}
-            Verdict::NoKind if unresolved.awaits_next_chord => return Err(Ruled::UnansweredAnticipation),
+            Verdict::NoKind if awaits => return Err(Ruled::UnansweredAnticipation),
             Verdict::NoKind => return Err(Ruled::NoKind),
             Verdict::AwaitsNextChord if moved_on && no_kind_rules_nothing() => {}
             Verdict::AwaitsNextChord if moved_on => return Err(Ruled::UnansweredAnticipation),
@@ -75,14 +88,17 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
 
 /// Judges the notes outside the context's chord that its slice brings: every note sounding where the segment
 /// opens, and the notes struck later. Returns those whose kind is not yet shown.
-pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
+pub fn struck(
+    context: &ChordSliceContext,
+    voices: Option<&TextureAnalysis>,
+) -> Result<Vec<Unresolved>, Ruled> {
     let mut kept = Vec::new();
     let notes = context.slice.notes.iter().enumerate();
     let judged = notes.filter(|(_, note)| context.is_opening || note.attacked);
     let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
     for (index, note) in outside {
         if is_ninth(context.chord, note.tpc) {
-            fired_at_ninth(context, note);
+            fired_at_ninth(context, note, voices);
             continue;
         }
         if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
@@ -92,11 +108,11 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
             fired_at_rest(context);
             return Err(Ruled::NoKind);
         }
-        let line = heard(context, note);
+        let line = heard(context, note, voices);
         let held_into_chord = context.is_opening && line.held;
         let unresolved =
             Unresolved { onset: context.index, note: index, held_into_chord, awaits_next_chord: false };
-        match verdict(context, (context.index, &line), held_into_chord) {
+        match verdict(context, (context.index, &line), held_into_chord, voices) {
             Verdict::NoKind if no_kind_rules_nothing() => {}
             Verdict::NoKind => return Err(Ruled::NoKind),
             Verdict::Explained => {}
@@ -107,9 +123,26 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     Ok(kept)
 }
 
-/// Returns the line of a note struck at the context's slice, as far as the look-ahead (`NoteLine::heard_by_listener`).
-fn heard(context: &ChordSliceContext, note: &SliceNote) -> NoteLine {
-    NoteLine::heard_by_listener(context.slices, context.index, note, context.slice.start + LOOK_AHEAD)
+/// Returns the line of a note struck at the context's slice, as far as the look-ahead (`NoteLine::heard_by_listener`),
+/// read within the implied voices where `voices` is given.
+fn heard(context: &ChordSliceContext, note: &SliceNote, voices: Option<&TextureAnalysis>) -> NoteLine {
+    let until = context.slice.start + LOOK_AHEAD;
+    let line = NoteLine::heard_by_listener(context.slices, context.index, note, until);
+    in_voices(line, voices, context.slices, (context.index, until))
+}
+
+/// Returns `line`, the line of a note sounding at a slice as heard until a time, read within the implied voices
+/// that `voices` hears, where it is given (decision 37).
+fn in_voices(
+    line: NoteLine,
+    voices: Option<&TextureAnalysis>,
+    slices: &[Slice],
+    heard: (usize, f64),
+) -> NoteLine {
+    match voices {
+        Some(hearing) => line.in_voices(hearing, slices, heard),
+        None => line,
+    }
 }
 
 /// Reports whether the trial of decision 10's alternative is on, under which a note whose leaving fits no kind
@@ -124,7 +157,12 @@ fn no_kind_rules_nothing() -> bool {
 /// 2023, pp. 210–211), of any length. So is a note above it whose pitch class its line has sounded on, held or struck again, from a
 /// slice where the notes sounded a whole major or minor triad that has it as a member: pedal points "occasionally
 /// occur in parts other than the bass, in which case they are referred to as inverted pedal points" (p. 211).
-fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_into_chord: bool) -> Verdict {
+fn verdict(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    held_into_chord: bool,
+    voices: Option<&TextureAnalysis>,
+) -> Verdict {
     let pitch_class = line.note().midi.rem_euclid(12);
     let began_as_chord_tone = is_upper_pedal(context.slices, onset, &line.note())
         || context
@@ -144,14 +182,14 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
         {
             fires::print("pedal_rest", context.slice.start, context.slice.start, None);
         }
-        return resolution(context, line, kind);
+        return resolution(context, line, kind, voices);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
         return Verdict::NotYetShown;
     }
     match (line.approach(), line.departure()) {
         (Motion::Leap(_), Motion::Leap(_)) => Verdict::AwaitsNextChord,
-        (Motion::Silence, Motion::Step(_)) => resolution(context, line, NonchordKind::Appoggiatura),
+        (Motion::Silence, Motion::Step(_)) => resolution(context, line, NonchordKind::Appoggiatura, voices),
         (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
             fired_at_rest(context);
             Verdict::NoKind
@@ -216,7 +254,12 @@ fn left_by_leap_after_silence(context: &ChordSliceContext, (onset, line): (usize
 /// A note that
 /// moves on after the chord has changed is not judged by it, nor are the kinds whose resolution is no next note
 /// of the chord: the pedal point, the neighbor group, the anticipation and the embellished suspension.
-fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) -> Verdict {
+fn resolution(
+    context: &ChordSliceContext,
+    line: &NoteLine,
+    kind: NonchordKind,
+    voices: Option<&TextureAnalysis>,
+) -> Verdict {
     use NonchordKind::{Anticipation, EmbellishedSuspension, NeighborGroup, PedalPoint};
     if matches!(kind, PedalPoint | NeighborGroup | Anticipation | EmbellishedSuspension) {
         return Verdict::Explained;
@@ -227,10 +270,10 @@ fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) 
     }
     let next = context.slices[slice].notes[index];
     let is_ninth = is_ninth(context.chord, next.tpc);
-    let verdict = moved_to(context, line, (slice, &next), is_ninth);
+    let verdict = moved_to(context, line, (slice, &next), (is_ninth, voices));
     if is_ninth
         && fires::is_on()
-        && !matches!(moved_to(context, line, (slice, &next), false), Verdict::Explained)
+        && !matches!(moved_to(context, line, (slice, &next), (false, voices)), Verdict::Explained)
     {
         fires::print("ninth", context.slice.start, context.slice.start, None);
     }
@@ -243,11 +286,11 @@ fn moved_to(
     context: &ChordSliceContext,
     line: &NoteLine,
     (slice, next): (usize, &SliceNote),
-    is_ninth: bool,
+    (is_ninth, voices): (bool, Option<&TextureAnalysis>),
 ) -> Verdict {
     let is_member = is_ninth || context.chord.member_index_enharmonic(next.tpc).is_some();
     if !matches!(motion(&line.note(), next), Motion::Leap(_)) {
-        return match is_member || is_embellishing(context.slices, slice, next) {
+        return match is_member || is_embellishing(context.slices, slice, next, voices) {
             true => Verdict::Explained,
             false => Verdict::NoKind,
         };
@@ -263,21 +306,22 @@ fn moved_to(
 
 /// Prints where a seventh chord's ninth (`is_ninth`) is taken as no note outside the chord though its line shows no
 /// kind of nonchord tone for it, with `HARMO_LISTENER_FIRES` set.
-fn fired_at_ninth(context: &ChordSliceContext, note: &SliceNote) {
+fn fired_at_ninth(context: &ChordSliceContext, note: &SliceNote, voices: Option<&TextureAnalysis>) {
     if !fires::is_on() {
         return;
     }
-    let line = heard(context, note);
+    let line = heard(context, note, voices);
     let held_into_chord = context.is_opening && line.held;
-    if !matches!(verdict(context, (context.index, &line), held_into_chord), Verdict::Explained) {
+    if !matches!(verdict(context, (context.index, &line), held_into_chord, voices), Verdict::Explained) {
         fires::print("ninth", context.slice.start, context.slice.start, None);
     }
 }
 
 /// Reports whether the note a nonchord tone moves to, struck at slice `at`, is a nonchord tone itself, of a kind
 /// its own line shows, which is judged in its turn.
-fn is_embellishing(slices: &[Slice], at: usize, next: &SliceNote) -> bool {
-    NoteLine::of(slices, at, next).kind(false, false).is_some()
+fn is_embellishing(slices: &[Slice], at: usize, next: &SliceNote, voices: Option<&TextureAnalysis>) -> bool {
+    let until = slices[at].start + LOOK_AHEAD;
+    in_voices(NoteLine::of(slices, at, next), voices, slices, (at, until)).kind(false, false).is_some()
 }
 
 /// Reports whether a note struck at slice `onset` goes on a pitch class that its line has sounded since an earlier

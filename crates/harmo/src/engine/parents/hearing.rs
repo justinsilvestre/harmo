@@ -13,7 +13,7 @@ use std::ops::Range;
 /// the key it holds once its last segment closes, where that key's area began,
 /// and a fingerprint of the chords it hears over the recent music, without their keys.
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Hearing {
+pub struct TextureAnalysis {
     pub key: Key,
     pub area_start: u32,
     pub chords: u64,
@@ -34,7 +34,7 @@ impl<'a> HearingParents<'a> {
     pub fn of(exits: &'a Exits, opening: &Opening, config: &Config) -> HearingParents<'a> {
         let margin = config.hearing_parent_margin;
         let key = opening.reading.function.key;
-        let start = |h: &Hearing| (h.key == key).then_some(h.area_start);
+        let start = |h: &TextureAnalysis| (h.key == key).then_some(h.area_start);
         let starts = match margin > 0.0 && exits.hearings.len() == exits.keys.len() {
             true => exits.hearings.iter().map(start).collect(),
             false => Vec::new(),
@@ -80,12 +80,12 @@ impl<'a> HearingParents<'a> {
 /// Returns what each exit's hypothesis has heard once its last segment closes on the moment's slice,
 /// with its chords over the last `window` quarter notes. The exit from the start of the piece
 /// has heard nothing: it is the only exit there, and none is returned.
-pub fn hearings(exits: &Exits, moment: &Moment, window: f64) -> Vec<Hearing> {
+pub fn hearings(exits: &Exits, moment: &Moment, window: f64) -> Vec<TextureAnalysis> {
     let hearing = |exit: &KeyExit| {
         exit.segment.as_ref()?;
         let memory = moment.layers.closed_memory(exit.hypothesis, moment.slices);
         let chords = crate::engine::search::exits::history_print(moment, exit.hypothesis, window);
-        Some(Hearing { key: memory.held.key, area_start: memory.held.start, chords })
+        Some(TextureAnalysis { key: memory.held.key, area_start: memory.held.start, chords })
     };
     exits.keys.iter().map_while(hearing).collect()
 }

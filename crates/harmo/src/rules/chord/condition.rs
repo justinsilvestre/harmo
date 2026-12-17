@@ -18,6 +18,7 @@ pub mod unresolved;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChordListening;
 use crate::pitch::{Tpc, pitch_class};
+use crate::score::texture::TextureAnalysis;
 use crate::theory::chord::{Chord, Quality};
 use stated::Missing;
 
@@ -54,10 +55,12 @@ impl Ruled {
 
 /// Returns what the listener holds of the context's chord after its slice, given what it held before (empty
 /// where the slice opens the segment), or why the notes rule the chord out. The context's members heard must
-/// include the slice's. Where `texture` is given, the test of a change reads the notes heard (`change::heard`).
+/// include the slice's. Where `voices` is given, notes outside the chord are judged within its implied voices;
+/// where `texture` is given, the test of a change reads the notes heard (`change::heard`).
 pub fn hear(
     context: &ChordSliceContext,
     before: ChordListening,
+    voices: Option<&TextureAnalysis>,
     texture: Option<&change::heard::Texture>,
 ) -> Result<ChordListening, Ruled> {
     let change = match (context.is_opening, texture) {
@@ -70,9 +73,9 @@ pub fn hear(
     }
     let mut notes = match context.is_opening {
         true => Vec::new(),
-        false => unresolved::carried(context, &before)?,
+        false => unresolved::carried(context, &before, voices)?,
     };
-    notes.extend(unresolved::struck(context)?);
+    notes.extend(unresolved::struck(context, voices)?);
     Ok(ChordListening { change: change?, ..ChordListening::default() }.with_unresolved(&notes))
 }
 

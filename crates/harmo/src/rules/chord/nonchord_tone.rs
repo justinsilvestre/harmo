@@ -332,5 +332,7 @@ pub fn crosses_long_rest(slices: &[Slice], index: usize, note: &SliceNote) -> bo
     }
 }
 
+pub mod in_voice;
+
 #[cfg(test)]
 mod tests;

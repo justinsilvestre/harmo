@@ -3,6 +3,7 @@
 
 use super::figure::{Ending, Figures, Return, Turn, figures};
 use super::line_notes::{Line, LineNote, LineNotes, line_notes, line_of};
+use super::voices::{VoiceNote, Voices};
 use crate::score::slicing::{Slice, SliceNote};
 use std::collections::{BTreeMap, HashMap};
 
@@ -15,6 +16,8 @@ pub struct TextureAnalysis {
     covering: Vec<Vec<u32>>,
     /// Each line's turns, by the slices of their first note and of the note that ends them.
     turns: BTreeMap<Line, Vec<(usize, usize)>>,
+    /// The notes next to each note in its implied voice.
+    neighbours: Voices,
 }
 
 /// A note found after it stops, from its release to its line's return to it, unless a turn's end stops it first.
@@ -81,13 +84,14 @@ impl TextureAnalysis {
             let (first, end) = (&lines.notes[turn.first], &lines.notes[turn.end]);
             turns.entry(line_of(&first.note)).or_default().push((first.onset, end.onset));
         }
+        let neighbours = Voices::new(&lines, &figures);
         let mut covering = vec![Vec::new(); slices.len()];
         for (index, voice) in voices.iter().enumerate() {
             for list in &mut covering[lines.notes[voice.note].release..voice.returns] {
                 list.push(index as u32);
             }
         }
-        TextureAnalysis { notes: lines.notes, voices, covering, turns }
+        TextureAnalysis { notes: lines.notes, voices, covering, turns, neighbours }
     }
 
     /// Returns the slice where the first note of `line`'s turn that holds slice `at` was struck, among the turns
@@ -110,6 +114,18 @@ impl TextureAnalysis {
             }
         });
         sounding.chain(implied).collect()
+    }
+
+    /// Returns the note after a note, given by the slice where it is struck, in its own implied voice, where that
+    /// voice is shown by slice `report`.
+    pub fn next_in_voice(&self, struck: (usize, &SliceNote), report: usize) -> Option<VoiceNote> {
+        self.neighbours.next(&self.notes, struck, report)
+    }
+
+    /// Returns the note before a note, given by the slice where it is struck, in its own implied voice, where that
+    /// voice is shown by slice `report`.
+    pub fn previous_in_voice(&self, struck: (usize, &SliceNote), report: usize) -> Option<VoiceNote> {
+        self.neighbours.previous(&self.notes, struck, report)
     }
 
     /// Returns the implied voices shown by `report` but which a turn's end found by then stops

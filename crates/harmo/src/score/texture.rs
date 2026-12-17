@@ -6,5 +6,6 @@
 pub mod analysis;
 pub mod figure;
 pub mod line_notes;
+pub mod voices;
 
 pub use analysis::{TextureAnalysis, TextureNote, Why};

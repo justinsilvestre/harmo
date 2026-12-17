@@ -4,7 +4,7 @@ use harmo::engine::model::ChordHypothesisId;
 use harmo::engine::model::{Function, KeyHypothesisId, Reading};
 use harmo::engine::moment::Moment;
 use harmo::engine::parents::Level;
-use harmo::engine::parents::hearing::{Hearing, hearings};
+use harmo::engine::parents::hearing::{TextureAnalysis, hearings};
 use harmo::engine::rule::{Hook, Rule, Topic};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::exits::*;
@@ -85,7 +85,7 @@ fn found_parents_hearing(
     readings: [Reading; 2],
     scores: [f32; 2],
     config: &Config,
-    heard: Option<[Hearing; 2]>,
+    heard: Option<[TextureAnalysis; 2]>,
 ) -> Vec<(u32, Level)> {
     let mut layers = layers_of(&readings.map(key_segment), &[KeyHypothesisId::NONE; 2]);
     for (i, score) in scores.into_iter().enumerate() {
@@ -116,7 +116,7 @@ fn found_parents_hearing(
 /// when parents heard from another place are kept within `margin`.
 fn hearing_parents(margin: f32, keys: [&str; 2], starts: [u32; 2], chords: [u64; 2]) -> Vec<u32> {
     let config = Config { hearing_parent_margin: margin, ..Config::default() };
-    let hearing = |i: usize| Hearing {
+    let hearing = |i: usize| TextureAnalysis {
         key: Key::new(tpc_from_name(keys[i]).unwrap(), Mode::Major),
         area_start: starts[i],
         chords: chords[i],

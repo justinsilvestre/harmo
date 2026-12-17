@@ -106,7 +106,7 @@ fn hear_through(
             ahead,
             chord_began: first,
         });
-        listening = hear(&context, listening, texture.as_ref())?;
+        listening = hear(&context, listening, None, texture.as_ref())?;
     }
     Ok(listening)
 }
