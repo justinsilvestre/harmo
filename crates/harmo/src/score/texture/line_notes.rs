@@ -34,8 +34,6 @@ pub struct LineNotes {
     pub strikes: BTreeMap<Line, Vec<Strike>>,
     /// For each slice, the lines that strike a pitch there that they did not sound just before.
     pub new_pitches: Vec<Vec<Line>>,
-    /// For each slice, the lines that strike a note there, a new pitch or one struck again.
-    pub striking: Vec<Vec<Line>>,
 }
 
 pub fn line_of(note: &SliceNote) -> Line {
@@ -60,8 +58,7 @@ pub fn line_notes(slices: &[Slice]) -> LineNotes {
         }
     }
     let new_pitches = (0..slices.len()).map(|i| lines_striking_new_pitch(slices, i)).collect();
-    let striking = slices.iter().map(lines_striking).collect();
-    LineNotes { notes, strikes, new_pitches, striking }
+    LineNotes { notes, strikes, new_pitches }
 }
 
 /// Returns every note struck in the slices, in order of onset and, within a slice, lowest first. A note sounding
@@ -96,14 +93,6 @@ fn lines_striking_new_pitch(slices: &[Slice], index: usize) -> Vec<Line> {
     let was_sounding = |n: &SliceNote| before.iter().any(|b| line_of(b) == line_of(n) && b.midi == n.midi);
     let mut lines: Vec<Line> =
         slices[index].notes.iter().filter(|n| n.attacked && !was_sounding(n)).map(line_of).collect();
-    lines.sort_unstable();
-    lines.dedup();
-    lines
-}
-
-/// Returns the lines that strike a note at `slice`.
-fn lines_striking(slice: &Slice) -> Vec<Line> {
-    let mut lines: Vec<Line> = slice.notes.iter().filter(|n| n.attacked).map(line_of).collect();
     lines.sort_unstable();
     lines.dedup();
     lines

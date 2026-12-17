@@ -37,20 +37,13 @@ pub struct AloneTest {
     pub repetition: bool,
     /// (b) Every note after the note, up to its return, is struck alone, not only one of them.
     pub every_note: bool,
-    /// (c) A note struck again in another line counts as that line striking with it.
-    pub restrike_counts: bool,
     /// With `repetition`, no note need be struck alone.
     pub without_alone: bool,
 }
 
 impl AloneTest {
     pub fn from_setting(bits: u8) -> AloneTest {
-        AloneTest {
-            repetition: bits & 1 != 0,
-            every_note: bits & 2 != 0,
-            restrike_counts: bits & 4 != 0,
-            without_alone: bits & 8 != 0,
-        }
+        AloneTest { repetition: bits & 1 != 0, every_note: bits & 2 != 0, without_alone: bits & 8 != 0 }
     }
 
     /// Reads whether the notes struck after the note, up to the return, pass, given whether any and whether all of
@@ -148,8 +141,7 @@ impl Figure<'_> {
     }
 
     fn is_struck_alone(&self, slice: usize) -> bool {
-        let striking = if self.test.restrike_counts { &self.lines.striking } else { &self.lines.new_pitches };
-        striking[slice].iter().all(|other| *other == self.line)
+        self.lines.new_pitches[slice].iter().all(|other| *other == self.line)
     }
 
     /// Returns the slice where the pattern of leaps from the strike at `start` to its return at `end` is heard to
