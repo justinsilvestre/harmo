@@ -290,7 +290,9 @@ fn the_trace_lists_each_reading_offered_and_with_all_gives_each_its_steps() {
         .iter()
         .skip(1)
         .take_while(|line| !line.starts_with("Reading: ") && !line.starts_with("Shared by "));
-    let listed = section.filter(|line| line.starts_with("  ")).count();
+    // A possible key that gives no reading offered has a line of its own under the keys, not a reading.
+    let listed =
+        section.filter(|line| line.starts_with("  ") && !line.contains(": no reading offered")).count();
     assert_eq!(listed, traced.offered.len(), "{}", all.join("\n"));
     let headed = all.iter().position(|line| line.starts_with("Reading: ")).unwrap_or(all.len());
     let shared: Vec<&String> = all[..headed].iter().filter(|line| !line.starts_with("Shared by ")).collect();

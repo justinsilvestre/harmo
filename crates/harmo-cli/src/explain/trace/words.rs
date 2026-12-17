@@ -331,7 +331,10 @@ impl Music<'_> {
         let same = |n: &SliceNote| n.midi == note.midi && n.part == note.part && n.voice == note.voice;
         let place = notes.iter().position(same);
         let ordinal = ["first", "second", "third", "fourth", "fifth", "sixth"];
+        let lowest = self.slices.iter().flat_map(|s| s.notes.iter().map(|n| n.part)).max();
         let part = match ordinal.get(note.part as usize) {
+            _ if note.part == 0 => "the top part".to_string(),
+            _ if Some(note.part) == lowest => "the lowest part".to_string(),
             Some(nth) => format!("the {nth} part from the top"),
             None => format!("part {} from the top", note.part + 1),
         };
@@ -360,16 +363,23 @@ impl Music<'_> {
             NoKind::Leaving => format!("{note}, {moves}: no kind of nonchord tone moves so"),
             NoKind::Resolution(kind, (slice, index)) => {
                 let next = &self.slices[slice].notes[index];
-                format!(
-                    "{note}, {moves}, would be {}, but the note it moves to, the {} at {}, is neither a member of \
-                     the chord nor a nonchord tone of its own",
-                    match nonchord_kind(kind) {
-                        kind if kind.starts_with(['a', 'e', 'i', 'o', 'u']) => format!("an {kind}"),
-                        kind => format!("a {kind}"),
-                    },
-                    pitch(next.tpc),
-                    self.place(slice)
-                )
+                let kind = match nonchord_kind(kind) {
+                    kind if kind.starts_with(['a', 'e', 'i', 'o', 'u']) => format!("an {kind}"),
+                    kind => format!("a {kind}"),
+                };
+                let (next, at) = (pitch(next.tpc), self.place(slice));
+                match culprit.departure {
+                    Motion::Leap(_) => format!(
+                        "{note}, {moves}, fits no kind of nonchord tone: it would be {kind}, but a nonchord tone left \
+                         by leap must land on a note of the chord, unless its line comes back by step on the note \
+                         after; the {next} it leaps to, at {at}, is not in the chord, and the note after it does not \
+                         come back by step"
+                    ),
+                    _ => format!(
+                        "{note}, {moves}, fits no kind of nonchord tone: it would be {kind}, but the note it moves \
+                         to, the {next} at {at}, is neither in the chord nor itself a nonchord tone of any kind"
+                    ),
+                }
             }
             NoKind::StopsAtRest => {
                 format!("{note}, stops where every voice rests, with no chord tone to move to")

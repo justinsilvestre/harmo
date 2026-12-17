@@ -268,7 +268,7 @@ pub fn of_sign(sign: Sign) -> Condition {
     let code = "rules::key::in_play";
     match sign {
         Sign::Applied => unnumbered(
-            "the rule that an applied chord points to the key of the chord it leads to",
+            "the rule that an applied chord brings in the key it would lead to",
             "is an applied chord, its notes foreign to the current key, which brings in the key of the chord it \
              tonicizes",
             Some("KPA p. 256"),
