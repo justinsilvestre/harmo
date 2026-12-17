@@ -141,6 +141,15 @@ pub fn run(args: &Args) -> Result<(), String> {
     if !status.success() {
         return Err("the explanation script failed".to_string());
     }
+    if let Some(hearing) = &search.analysis.hearing {
+        let report = harmo::heard::lagged_slice(&search.slices, at, early_lag);
+        println!("TEXTURE\nNotes heard at the moment besides those sounding, and notes a turn's end stops:");
+        let lines = crate::notes::hearing_lines(&score, (&search.slices, at), hearing, report);
+        lines.iter().for_each(|line| println!("{line}"));
+        if lines.is_empty() {
+            println!("none");
+        }
+    }
     if args.has("path") {
         let kept = forced_search.borrow();
         let report = moment.path_report(&wanted).map(|lines| (lines, false)).or_else(|| {

@@ -11,13 +11,14 @@ pub const USAGE: &str = "usage:
   harmo results [--out FILE] [--limit N]
   harmo sweep <sweep.json> [--limit N]
   harmo inspect <piece-id> [--analyst NAME]
-  harmo notes <score> <first-measure> [<last-measure>]
+  harmo notes <score> <first-measure> [<last-measure>] [--hearing [--rise-ends-turn] [--offer-lag QUARTERS]]
   harmo probe-fit [--set NAME]... [--oracle-weight X] [--cost X] [--regions]
   harmo probe-cadences [--set NAME]... [--lone]
   harmo probe-lost [--set NAME]... [--facts|--causes [--limit N]]
   harmo probe-both-chords [--set NAME]... [--json]
   harmo probe-layer-offers [--set NAME]...
   harmo probe-key-play [--set NAME]... [--sample N]
+  harmo probe-hearing [--set NAME]... [--sample N] [--offer-lag QUARTERS]
   harmo probe-key-signs [--set NAME]... [--sample N [--seed N]]
   harmo probe-nonchord-tones [--set NAME]... [--sample N [--seed N]]
   harmo probe-recovery [--set NAME]...

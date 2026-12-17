@@ -331,6 +331,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.listener_order = crate::engine::search::listener::order::Order::from_setting(v),
     },
     Setting {
+        name: "texture_hearing",
+        get: |c| switch(c.engine.texture_hearing),
+        set: |c, v| c.engine.texture_hearing = v != 0.0,
+    },
+    Setting {
+        name: "texture_alt_rise_ends_turn",
+        get: |c| switch(c.engine.texture_rise_ends_turn),
+        set: |c, v| c.engine.texture_rise_ends_turn = v != 0.0,
+    },
+    Setting {
         name: "offer_by_states",
         get: |c| switch(c.offer_by_states),
         set: |c, v| c.offer_by_states = v != 0.0,

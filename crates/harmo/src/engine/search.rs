@@ -48,6 +48,8 @@ use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::memory::pitch::{PITCH, PitchMemory};
 use crate::offers::offer::pool::SharedPools;
 use crate::score::slicing::Slice;
+use crate::score::texture::{Hearing, Variant};
+use std::sync::Arc;
 use step::Search;
 use timing::{SearchPart, SearchTiming, Stopwatch};
 
@@ -162,6 +164,11 @@ pub struct Config {
     /// The order in which the search that holds a listener state takes the histories proposed at a slice, merges
     /// them and stores their pasts, for the tests that show it decides nothing (`listener::order`).
     pub listener_order: listener::order::Order,
+    /// Reads the texture of the piece, the voices the notes are heard in, before the search
+    /// (docs/design/listener-state.md, "Texture"). No condition reads it yet; `harmo explain` reports it.
+    pub texture_hearing: bool,
+    /// With `texture_hearing`, reads the open point of where a turn of a figure ends by `Variant::RiseEndsTurn`.
+    pub texture_rise_ends_turn: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -238,6 +245,8 @@ impl Default for Config {
             listener_alternatives: 0,
             listener_key_set: false,
             listener_order: listener::order::Order::Proposed,
+            texture_hearing: false,
+            texture_rise_ends_turn: false,
         }
     }
 }
@@ -265,6 +274,9 @@ pub struct Analysis {
     pub holding: Vec<audit::SliceAudit>,
     /// The pools from which readings were offered last, shared by the readers of a moment (`OfferPool::for_offers`).
     pub offer_pools: SharedPools,
+    /// The texture of the whole piece, where `Config::texture_hearing` is set. What it hears at a slice reads no
+    /// note after the report point it is asked at.
+    pub hearing: Option<Arc<Hearing>>,
 }
 
 impl Analysis {
@@ -282,6 +294,7 @@ impl Analysis {
             safety_stops: self.safety_stops.iter().filter(|s| s.slice <= last).copied().collect(),
             holding: self.holding.iter().take(last + 1).cloned().collect(),
             offer_pools: SharedPools::default(),
+            hearing: self.hearing.clone(),
         }
     }
 }
@@ -494,7 +507,25 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
-    Analysis { layers, settled: ranking, pruned, candidate_cuts, timing, safety_stops, holding, offer_pools }
+    let hearing = config.texture_hearing.then(|| Arc::new(Hearing::new(slices, texture_variant(config))));
+    Analysis {
+        layers,
+        settled: ranking,
+        pruned,
+        candidate_cuts,
+        timing,
+        safety_stops,
+        holding,
+        offer_pools,
+        hearing,
+    }
+}
+
+fn texture_variant(config: &Config) -> Variant {
+    match config.texture_rise_ends_turn {
+        true => Variant::RiseEndsTurn,
+        false => Variant::ReturnOrLower,
+    }
 }
 
 /// Ranks the hypotheses left at the end by their scores once their last segments are closed, best first.

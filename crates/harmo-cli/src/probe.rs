@@ -5,6 +5,7 @@ pub mod both;
 pub mod cadences;
 pub mod drops;
 pub mod fit;
+pub mod hearing;
 pub mod key_play;
 pub mod key_signs;
 pub mod layer_offers;

@@ -8,4 +8,5 @@ pub mod model;
 pub mod musicxml;
 pub mod numbering;
 pub mod slicing;
+pub mod texture;
 pub mod thin_texture;
