@@ -8,3 +8,4 @@ pub mod figure;
 pub mod line_notes;
 
 pub use analysis::{TextureAnalysis, TextureNote, Why};
+pub use figure::StruckBetween;

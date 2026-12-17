@@ -1,9 +1,9 @@
 //! Reads each line for the figures it plays: where it leaps away from a note and comes back to it, which shows an
 //! implied voice (docs/design/listener-state.md, decision 34), and where a turn of the figure ends (decision 35).
 
-use super::line_notes::{Line, LineNotes, Strike};
+use super::line_notes::{Line, LineNotes, Strike, line_of};
 use crate::rules::chord::nonchord_tone::{Motion, motion};
-use crate::score::slicing::Slice;
+use crate::score::slicing::{Slice, SliceNote};
 
 /// What a line's figures show: the implied voices and the ends of turns.
 #[derive(Clone, Debug, Default)]
@@ -48,12 +48,45 @@ pub enum Ending {
     Lower,
 }
 
+/// Which notes of other lines, struck between each note of a figure and the next up to its return, tell that the
+/// line implies no voice: each note is heard with what follows it, as a bass with its chord struck after the beat
+/// (docs/design/listener-state.md, the open point on a bass leaping under chords struck after the beat).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum StruckBetween {
+    /// None: the notes struck between are not read.
+    #[default]
+    Ignored,
+    /// Any note struck in another line.
+    AnyNote,
+    /// Two or more pitch classes struck together in other lines at pitches those lines did not sound just before: a
+    /// melody doubled in octaves strikes one.
+    TwoNewPitches,
+}
+
+impl StruckBetween {
+    pub fn from_setting(value: f64) -> StruckBetween {
+        match value as i64 {
+            1 => StruckBetween::AnyNote,
+            2 => StruckBetween::TwoNewPitches,
+            _ => StruckBetween::Ignored,
+        }
+    }
+
+    pub fn setting(self) -> f64 {
+        match self {
+            StruckBetween::Ignored => 0.0,
+            StruckBetween::AnyNote => 1.0,
+            StruckBetween::TwoNewPitches => 2.0,
+        }
+    }
+}
+
 /// Returns the figures of every line.
-pub fn figures(slices: &[Slice], lines: &LineNotes) -> Figures {
+pub fn figures(slices: &[Slice], lines: &LineNotes, struck_between: StruckBetween) -> Figures {
     let mut figures = Figures::default();
     for (line, strikes) in &lines.strikes {
         let mut begins_turn = vec![false; strikes.len()];
-        let figure = Figure { slices, lines, line: *line, strikes };
+        let figure = Figure { slices, lines, line: *line, strikes, struck_between };
         for start in 0..strikes.len() {
             figure.scan(start, &mut begins_turn, &mut figures);
         }
@@ -67,6 +100,7 @@ struct Figure<'a> {
     lines: &'a LineNotes,
     line: Line,
     strikes: &'a [Strike],
+    struck_between: StruckBetween,
 }
 
 impl Figure<'_> {
@@ -76,12 +110,14 @@ impl Figure<'_> {
         let Some(first) = single_note(&self.strikes[start]) else { return };
         let notes = &self.lines.notes;
         let (mut all_alone, mut nothing_lower, mut previous) = (true, true, first);
+        let mut struck_between_each = self.struck_between != StruckBetween::Ignored;
         for at in start + 1..self.strikes.len() {
             let Some(next) = self.leap_to(previous, at) else { return };
             all_alone &= self.is_struck_alone(notes[next].onset);
+            struck_between_each &= self.is_struck_between(notes[previous].onset, notes[next].onset);
             if matches!(motion(&notes[first].note, &notes[next].note), Motion::Same | Motion::Step(_)) {
                 let shown_at = self.repeated(start, at);
-                let is_implied_voice = all_alone && shown_at.is_some();
+                let is_implied_voice = all_alone && !struck_between_each && shown_at.is_some();
                 let shown_at = shown_at.unwrap_or(notes[next].onset);
                 figures.returns.push(Return { note: first, by: next, is_implied_voice, shown_at });
                 if nothing_lower {
@@ -115,6 +151,28 @@ impl Figure<'_> {
 
     fn is_struck_alone(&self, slice: usize) -> bool {
         self.lines.new_pitches[slice].iter().all(|other| *other == self.line)
+    }
+
+    /// Reports whether other lines strike, after slice `from` and before slice `until`, the notes that
+    /// `struck_between` reads.
+    fn is_struck_between(&self, from: usize, until: usize) -> bool {
+        (from + 1..until).any(|at| {
+            let others = self.slices[at].notes.iter().filter(|n| n.attacked && line_of(n) != self.line);
+            match self.struck_between {
+                StruckBetween::Ignored => false,
+                StruckBetween::AnyNote => others.count() > 0,
+                StruckBetween::TwoNewPitches => {
+                    let before = &self.slices[at - 1].notes;
+                    let is_new =
+                        |n: &&SliceNote| !before.iter().any(|b| line_of(b) == line_of(n) && b.midi == n.midi);
+                    let mut pitch_classes: Vec<i32> =
+                        others.filter(is_new).map(|n| n.midi.rem_euclid(12)).collect();
+                    pitch_classes.sort_unstable();
+                    pitch_classes.dedup();
+                    pitch_classes.len() >= 2
+                }
+            }
+        })
     }
 
     /// Returns the slice where the pattern of leaps from the strike at `start` to its return at `end` is found to
