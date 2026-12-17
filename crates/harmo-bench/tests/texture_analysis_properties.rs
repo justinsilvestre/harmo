@@ -108,7 +108,7 @@ fn nothing_found_at_a_slice_depends_on_notes_after_its_report_point() {
             let slices = &piece.slices[..piece.slices.len().min(600)];
             (0..slices.len()).all(|at| {
                 let report = lagged_slice(slices, at, LAG);
-                let early_analysis = analysis_of(&slices[..=report]);
+                let early_analysis = TextureAnalysis::new(&slices[..=report]);
                 let early = early_analysis.notes_at(&slices[..=report], at, report);
                 summary(&early) == summary(&analysis.notes_at(slices, at, report))
             })
@@ -171,7 +171,7 @@ fn checked_on(id: &str, check: impl Fn(&Piece, &TextureAnalysis) -> bool) -> Opt
     let score = read_piece(&manifest, id);
     let slices = slice_score(&score);
     let piece = Piece { score, slices };
-    Some(check(&piece, &analysis_of(&piece.slices)))
+    Some(check(&piece, &TextureAnalysis::new(&piece.slices)))
 }
 
 fn has_pitch_class(found: &[TextureNote], pc: u8) -> bool {
@@ -184,14 +184,4 @@ fn summary(found: &[TextureNote]) -> Vec<(i32, u16, u16, String)> {
         found.iter().map(|h| (h.note.midi, h.note.part, h.note.voice, format!("{:?}", h.why))).collect();
     notes.sort();
     notes
-}
-
-/// The analysis under the variant `HARMO_TEXTURE_STRUCK_BETWEEN` names (the setting `texture_alt_struck_between`).
-fn analysis_of(slices: &[Slice]) -> TextureAnalysis {
-    let variant =
-        std::env::var("HARMO_TEXTURE_STRUCK_BETWEEN").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
-    TextureAnalysis::reading_struck_between(
-        slices,
-        harmo::score::texture::StruckBetween::from_setting(variant),
-    )
 }

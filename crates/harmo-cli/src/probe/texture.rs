@@ -2,7 +2,6 @@
 
 use crate::args::Args;
 use crate::corpus::{expand_sets, load};
-use harmo::score::texture::StruckBetween;
 use harmo_bench::bootstrap::{Interval, RESAMPLES, SEED, bootstrap_statistic};
 use harmo_probes::texture_analysis::{CONDITIONS, MEASURES, PieceCounts, column, probe};
 
@@ -14,8 +13,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     let sets = expand_sets(&args.values("set"), &["tune"]);
     let pieces = load(args, &sets)?;
     let lag = args.number("offer-lag")?.unwrap_or(2.0);
-    let variant = StruckBetween::from_setting(args.number("struck-between")?.unwrap_or(0.0));
-    let counts = probe(&pieces, lag, variant);
+    let counts = probe(&pieces, lag);
     println!(
         "{} pieces, {} slices, {} spans of the expert's chord",
         counts.len(),
@@ -46,12 +44,13 @@ fn total(counts: &[PieceCounts], index: usize) -> f64 {
 /// The share of the notes sounding, then the change from it under the analysis.
 fn print_table(counts: &[PieceCounts], per_span: bool) {
     let rows: Vec<Vec<f64>> = counts.iter().map(|p| p.counts.clone()).collect();
+    let conditions = CONDITIONS.len();
     let statistic = |sums: &[f64]| -> Vec<f64> {
         let whole = sums[usize::from(per_span)];
         (0..MEASURES.len())
             .flat_map(|m| {
                 let share = move |c: usize| 100.0 * sums[column(c, m, per_span)] / whole;
-                [share(0), share(1) - share(0), share(2) - share(0), share(2) - share(1)]
+                (0..conditions).map(move |c| if c == 0 { share(0) } else { share(c) - share(0) })
             })
             .collect()
     };
@@ -61,12 +60,9 @@ fn print_table(counts: &[PieceCounts], per_span: bool) {
 {}",
         if per_span { "per span" } else { "per slice" }
     );
-    println!(
-        "{:<22}{:>22}{:>22}{:>22}{:>22}",
-        "", "sounding", "texture analysis", "variant", "variant - texture"
-    );
+    println!("{:<22}{:>22}{:>22}", "", "sounding", "texture analysis");
     for (m, name) in MEASURES.iter().enumerate() {
-        let cells: Vec<String> = intervals[m * 4..(m + 1) * 4].iter().map(cell).collect();
+        let cells: Vec<String> = intervals[m * conditions..(m + 1) * conditions].iter().map(cell).collect();
         println!("{name:<22}{}", cells.join(""));
     }
 }
@@ -86,18 +82,13 @@ fn print_bass_falls(counts: &[PieceCounts], list: bool) {
     println!(
         "\npieces where the share of the expert's bass as the lowest note found falls (per slice, per span):"
     );
-    let falls = |(from, to): (usize, usize), per_span: bool| -> Vec<&PieceCounts> {
-        let falls = |p: &&PieceCounts| share(p, (to, 2), per_span) < share(p, (from, 2), per_span) - 1e-9;
+    let falls = |per_span: bool| -> Vec<&PieceCounts> {
+        let falls = |p: &&PieceCounts| share(p, (1, 2), per_span) < share(p, (0, 2), per_span) - 1e-9;
         counts.iter().filter(falls).collect()
     };
-    for (name, pair) in
-        [("texture analysis", (0, 1)), ("variant", (0, 2)), ("variant against texture", (1, 2))]
-    {
-        println!("  {name}: {}\t{}", falls(pair, false).len(), falls(pair, true).len());
-        for piece in falls(pair, true).iter().filter(|_| list) {
-            let shares = [0, 1, 2].map(|c| format!("{:.2}", share(piece, (c, 2), true)));
-            println!("    {}\t{}", piece.id, shares.join("\t"));
-        }
+    println!("  {}\t{}", falls(false).len(), falls(true).len());
+    for piece in falls(true).iter().filter(|_| list) {
+        println!("    {}\t{:.2}\t{:.2}", piece.id, share(piece, (0, 2), true), share(piece, (1, 2), true));
     }
 }
 

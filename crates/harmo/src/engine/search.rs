@@ -167,9 +167,6 @@ pub struct Config {
     /// Reads the texture of the piece, the voices a passage implies, before the search
     /// (docs/design/listener-state.md, "Texture"). No condition reads it yet; `harmo explain` reports it.
     pub texture_analysis: bool,
-    /// Which notes struck in other lines between each note of a figure and the next tell that it implies no voice
-    /// (`score::texture::StruckBetween`), a variant of the texture analysis.
-    pub texture_alt_struck_between: crate::score::texture::StruckBetween,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -247,7 +244,6 @@ impl Default for Config {
             listener_key_set: false,
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
-            texture_alt_struck_between: crate::score::texture::StruckBetween::Ignored,
         }
     }
 }
@@ -508,9 +504,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
-    let texture = config.texture_analysis.then(|| {
-        Arc::new(TextureAnalysis::reading_struck_between(slices, config.texture_alt_struck_between))
-    });
+    let texture = config.texture_analysis.then(|| Arc::new(TextureAnalysis::new(slices)));
     Analysis {
         layers,
         settled: ranking,

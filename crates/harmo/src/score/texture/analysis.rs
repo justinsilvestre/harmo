@@ -1,7 +1,7 @@
 //! The notes found at each slice: those sounding, and those an implied voice holds after they stop, up to the
 //! line's return to them or the end of their turn (docs/design/listener-state.md, decisions 34 and 35).
 
-use super::figure::{Ending, Figures, Return, StruckBetween, Turn, figures};
+use super::figure::{Ending, Figures, Return, Turn, figures};
 use super::line_notes::{LineNote, LineNotes, line_notes, line_of};
 use crate::score::slicing::{Slice, SliceNote};
 use std::collections::HashMap;
@@ -71,14 +71,8 @@ pub struct StoppedNote {
 impl TextureAnalysis {
     /// Reads the texture of `slices`.
     pub fn new(slices: &[Slice]) -> TextureAnalysis {
-        TextureAnalysis::reading_struck_between(slices, StruckBetween::default())
-    }
-
-    /// Reads the texture of `slices`, where a line implies no voice if other lines strike the notes that
-    /// `struck_between` reads between each of its notes and the next.
-    pub fn reading_struck_between(slices: &[Slice], struck_between: StruckBetween) -> TextureAnalysis {
         let lines = line_notes(slices);
-        let figures = figures(slices, &lines, struck_between);
+        let figures = figures(slices, &lines);
         let voices = implied_voices(&lines, &figures);
         let mut covering = vec![Vec::new(); slices.len()];
         for (index, voice) in voices.iter().enumerate() {

@@ -10,7 +10,7 @@ use harmo::pitch::pitch_class;
 use harmo::score::frames::FRAME;
 use harmo::score::lines::onset_index;
 use harmo::score::slicing::Slice;
-use harmo::score::texture::{StruckBetween, TextureAnalysis, TextureNote, Why};
+use harmo::score::texture::{TextureAnalysis, TextureNote, Why};
 use harmo::theory::chord::Quality;
 use harmo::theory::label::Label;
 use harmo_bench::runner::BenchPiece;
@@ -20,8 +20,8 @@ use rayon::prelude::*;
 pub const MEASURES: [&str; 5] =
     ["expert triad whole", "other triad whole", "expert bass lowest", "note carried", "outside note carried"];
 
-/// The ways of analysis compared: the notes sounding alone, the analysis, then the analysis under a variant.
-pub const CONDITIONS: [&str; 3] = ["sounding", "texture", "variant"];
+/// The ways of analysis compared: the notes sounding alone, then the analysis.
+pub const CONDITIONS: [&str; 2] = ["sounding", "texture"];
 
 /// The counts of one piece: slices, spans, then for each condition the counts of `MEASURES` per slice and then per
 /// span.
@@ -40,9 +40,8 @@ pub fn column(condition: usize, measure: usize, per_span: bool) -> usize {
 }
 
 /// Counts every piece, the report point `lag` quarter notes after each slice.
-/// The variant reads the notes struck between a figure's notes by `variant`.
-pub fn probe(pieces: &[BenchPiece], lag: f64, variant: StruckBetween) -> Vec<PieceCounts> {
-    pieces.par_iter().map(|piece| piece_counts(piece, lag, variant)).collect()
+pub fn probe(pieces: &[BenchPiece], lag: f64) -> Vec<PieceCounts> {
+    pieces.par_iter().map(|piece| piece_counts(piece, lag)).collect()
 }
 
 /// The expert's chord at a slice: its triad's pitch classes, all its pitch classes, and its bass's.
@@ -64,10 +63,9 @@ fn expert_at(labels: &[Option<Label>], slice: &Slice) -> Option<Expert> {
     has_triad.then(|| Expert { label, triad: members[..3].to_vec(), members, bass })
 }
 
-fn piece_counts(piece: &BenchPiece, lag: f64, variant: StruckBetween) -> PieceCounts {
+fn piece_counts(piece: &BenchPiece, lag: f64) -> PieceCounts {
     let slices = &piece.slices;
     let analysis = TextureAnalysis::new(slices);
-    let varied = TextureAnalysis::reading_struck_between(slices, variant);
     let conditions = CONDITIONS.len();
     let labels = &piece.analyses[0].1;
     let mut counts = vec![0.0; column(conditions, 0, false)];
@@ -92,8 +90,7 @@ fn piece_counts(piece: &BenchPiece, lag: f64, variant: StruckBetween) -> PieceCo
         for condition in 0..conditions {
             let notes = match condition {
                 0 => sounding(slices, index),
-                1 => analysis.notes_at(slices, index, report),
-                _ => varied.notes_at(slices, index, report),
+                _ => analysis.notes_at(slices, index, report),
             };
             let measured = measure(&expert, &notes, (slices, index, start));
             for (m, &is) in measured.iter().enumerate() {
@@ -109,10 +106,10 @@ fn piece_counts(piece: &BenchPiece, lag: f64, variant: StruckBetween) -> PieceCo
         }
         let worse = [(1, true), (2, false), (4, true)];
         for (m, worse_when) in worse {
-            if found[2].0[m] == worse_when && found[1].0[m] != worse_when {
+            if found[1].0[m] == worse_when && found[0].0[m] != worse_when {
                 let place = harmo_bench::compare_runs::position::place_at(&piece.measures, slice.start);
                 let label = harmo_bench::offered::lists::label_text(&expert.label);
-                places.push((place.unwrap_or_default(), label, MEASURES[m], notes_text(&found[2].1)));
+                places.push((place.unwrap_or_default(), label, MEASURES[m], notes_text(&found[1].1)));
             }
         }
     }

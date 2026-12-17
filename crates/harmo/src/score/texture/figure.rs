@@ -21,8 +21,9 @@ pub struct Return {
     pub note: usize,
     /// The note that comes back to it.
     pub by: usize,
-    /// Whether every note after the note, up to the return, was struck alone, and the pattern of leaps between
-    /// them came round again, so that the note is found sounding to its return.
+    /// Whether every note after the note, up to the return, was struck alone, other lines did not strike between
+    /// each note and the next, and the pattern of leaps between them came round again, so that the note is found
+    /// sounding to its return.
     pub is_implied_voice: bool,
     /// The slice from which the implied voice is shown: the return's, or the one after it where the pattern comes
     /// round again.
@@ -48,40 +49,12 @@ pub enum Ending {
     Lower,
 }
 
-/// Which notes of other lines, struck between each note of a figure and the next up to its return, tell that the
-/// line implies no voice: each note is heard with what follows it, as a bass with its chord struck after the beat
-/// (docs/design/listener-state.md, the open point on a bass leaping under chords struck after the beat).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum StruckBetween {
-    /// None: the notes struck between are not read.
-    #[default]
-    Ignored,
-    /// Any note struck in another line.
-    AnyNote,
-}
-
-impl StruckBetween {
-    pub fn from_setting(value: f64) -> StruckBetween {
-        match value as i64 {
-            1 => StruckBetween::AnyNote,
-            _ => StruckBetween::Ignored,
-        }
-    }
-
-    pub fn setting(self) -> f64 {
-        match self {
-            StruckBetween::Ignored => 0.0,
-            StruckBetween::AnyNote => 1.0,
-        }
-    }
-}
-
 /// Returns the figures of every line.
-pub fn figures(slices: &[Slice], lines: &LineNotes, struck_between: StruckBetween) -> Figures {
+pub fn figures(slices: &[Slice], lines: &LineNotes) -> Figures {
     let mut figures = Figures::default();
     for (line, strikes) in &lines.strikes {
         let mut begins_turn = vec![false; strikes.len()];
-        let figure = Figure { slices, lines, line: *line, strikes, struck_between };
+        let figure = Figure { slices, lines, line: *line, strikes };
         for start in 0..strikes.len() {
             figure.scan(start, &mut begins_turn, &mut figures);
         }
@@ -95,7 +68,6 @@ struct Figure<'a> {
     lines: &'a LineNotes,
     line: Line,
     strikes: &'a [Strike],
-    struck_between: StruckBetween,
 }
 
 impl Figure<'_> {
@@ -105,7 +77,7 @@ impl Figure<'_> {
         let Some(first) = single_note(&self.strikes[start]) else { return };
         let notes = &self.lines.notes;
         let (mut all_alone, mut nothing_lower, mut previous) = (true, true, first);
-        let mut struck_between_each = self.struck_between != StruckBetween::Ignored;
+        let mut struck_between_each = true;
         for at in start + 1..self.strikes.len() {
             let Some(next) = self.leap_to(previous, at) else { return };
             all_alone &= self.is_struck_alone(notes[next].onset);
@@ -148,16 +120,10 @@ impl Figure<'_> {
         self.lines.new_pitches[slice].iter().all(|other| *other == self.line)
     }
 
-    /// Reports whether other lines strike, after slice `from` and before slice `until`, the notes that
-    /// `struck_between` reads.
+    /// Reports whether another line strikes a note after slice `from` and before slice `until`.
     fn is_struck_between(&self, from: usize, until: usize) -> bool {
-        (from + 1..until).any(|at| {
-            let others = self.slices[at].notes.iter().filter(|n| n.attacked && line_of(n) != self.line);
-            match self.struck_between {
-                StruckBetween::Ignored => false,
-                StruckBetween::AnyNote => others.count() > 0,
-            }
-        })
+        (from + 1..until)
+            .any(|at| self.slices[at].notes.iter().any(|n| n.attacked && line_of(n) != self.line))
     }
 
     /// Returns the slice where the pattern of leaps from the strike at `start` to its return at `end` is found to

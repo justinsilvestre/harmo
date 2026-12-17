@@ -8,7 +8,7 @@ use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
 use harmo::score::slicing::{Slice, SliceNote, slice_score};
 use harmo::score::texture::analysis::StopReason;
-use harmo::score::texture::{StruckBetween, TextureAnalysis, Why};
+use harmo::score::texture::{TextureAnalysis, Why};
 use std::path::Path;
 
 /// Prints each slice from the first measure named to the last, with its place, metric level and notes.
@@ -28,9 +28,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     };
     let from = index_of(first).ok_or("no such first measure")?;
     let to = index_of(last).ok_or("no such last measure")?;
-    let struck_between = StruckBetween::from_setting(args.number("struck-between")?.unwrap_or(0.0));
-    let analysis =
-        args.has("texture").then(|| TextureAnalysis::reading_struck_between(&slices, struck_between));
+    let analysis = args.has("texture").then(|| TextureAnalysis::new(&slices));
     let lag = args.number("offer-lag")?.unwrap_or(2.0);
     for (index, slice) in slices.iter().enumerate().filter(|(_, s)| (from..=to).contains(&s.measure)) {
         println!("{}", slice_line(&score, slice));
