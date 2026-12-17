@@ -339,7 +339,7 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
             code,
         ),
         SignTest::PointOfModulation => unnumbered(
-            "the rule that a chord already in the current key marks no change of key",
+            "the rule that a chord already in the key marks no change of key",
             "a chord that functions more naturally in the new key than in the current key marks the point of modulation",
             Some("KPA p. 304"),
             code,
@@ -434,7 +434,7 @@ pub const CONFIRMED: Condition = condition(
 
 /// A chord enters only where notes it holds sound.
 pub const CHORD_PROPOSED: Condition = Condition {
-    name: "the rule that a chord is suggested where two of its notes sound together, or one alone",
+    name: "the rule that a chord is suggested where two of its notes sound together",
     ..condition(
         "a chord is suggested where at least two of its notes sound together, or its only note sounds alone",
         Basis::Principle(1),
@@ -453,6 +453,10 @@ pub const CHORD_RESOLVED: Condition = Condition {
         "chord.propose_resolution",
     )
 };
+
+/// A chord suggested by the one note sounding, which belongs to it.
+pub const CHORD_ALONE: Condition =
+    Condition { name: "the rule that a single note stands for a chord it belongs to", ..CHORD_PROPOSED };
 
 /// The condition by which the proposing rules named suggested a chord: the resolution's where only it did.
 pub fn of_proposers(by: &[&str]) -> Condition {

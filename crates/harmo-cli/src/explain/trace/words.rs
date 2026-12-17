@@ -27,7 +27,7 @@ impl Music<'_> {
     pub fn place(&self, slice: usize) -> String {
         let at = &self.slices[slice];
         let measure = &self.score.measures[at.measure];
-        format!("m. {}, beat {}", measure.number, beat(at.start - measure.start + 1.0))
+        format!("m. {}, {}", measure.number, beat(at.start - measure.start + 1.0))
     }
 
     /// Names the pitches sounding at a slice, lowest first, each once: "G, B, D and F".
@@ -58,29 +58,30 @@ impl Music<'_> {
     }
 }
 
-/// Writes a beat counted in quarter notes as a musician would: "2", "4½", "1¾", "3⅓"; a fraction no vulgar fraction
-/// names stays a decimal.
+/// Writes a beat counted in quarter notes as a musician would: "beat 2", "the second half of beat 4", "the last
+/// sixteenth of beat 1", "the second triplet eighth of beat 3"; where no plain wording fits, the beat stays a decimal.
 pub fn beat(beat: f64) -> String {
-    const FRACTIONS: [(f64, &str); 12] = [
-        (1.0 / 8.0, "⅛"),
-        (1.0 / 6.0, "⅙"),
-        (1.0 / 4.0, "¼"),
-        (1.0 / 3.0, "⅓"),
-        (3.0 / 8.0, "⅜"),
-        (1.0 / 2.0, "½"),
-        (5.0 / 8.0, "⅝"),
-        (2.0 / 3.0, "⅔"),
-        (3.0 / 4.0, "¾"),
-        (5.0 / 6.0, "⅚"),
-        (7.0 / 8.0, "⅞"),
-        (0.0, ""),
+    const PARTS: [(f64, &str); 11] = [
+        (1.0 / 8.0, "the second thirty-second of"),
+        (1.0 / 6.0, "the second triplet sixteenth of"),
+        (1.0 / 4.0, "the second sixteenth of"),
+        (1.0 / 3.0, "the second triplet eighth of"),
+        (3.0 / 8.0, "the fourth thirty-second of"),
+        (1.0 / 2.0, "the second half of"),
+        (5.0 / 8.0, "the sixth thirty-second of"),
+        (2.0 / 3.0, "the third triplet eighth of"),
+        (3.0 / 4.0, "the last sixteenth of"),
+        (5.0 / 6.0, "the last triplet sixteenth of"),
+        (7.0 / 8.0, "the last thirty-second of"),
     ];
-    let whole = (beat + 0.001).floor();
+    let whole = (beat + 0.005).floor();
     let part = beat - whole;
-    match FRACTIONS.iter().find(|(f, _)| (part - f).abs() < 0.005 || (part - 1.0 - f).abs() < 0.005) {
-        Some((f, _)) if *f == 0.0 && part > 0.5 => format!("{}", whole + 1.0),
-        Some((_, sign)) => format!("{whole}{sign}"),
-        None => format!("{}", (beat * 100.0).round() / 100.0),
+    if part.abs() < 0.005 {
+        return format!("beat {whole}");
+    }
+    match PARTS.iter().find(|(f, _)| (part - f).abs() < 0.005) {
+        Some((_, words)) => format!("{words} beat {whole}"),
+        None => format!("beat {}", (beat * 100.0).round() / 100.0),
     }
 }
 
