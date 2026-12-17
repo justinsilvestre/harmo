@@ -57,11 +57,16 @@ pub fn print(
     }
     match traced(args, (score, search), at, &readings) {
         Ok(traced) => {
-            let music = Music { score, slices: &search.slices };
+            let music = Music { score, slices: &search.slices, offered: &[] };
             let code = args.has("code");
             let lines = steps::lines(&traced, music, args.has("all"));
-            let shown = lines.iter().map(|line| words::show_code(line, code));
-            shown.filter(|line| !line.trim().is_empty()).for_each(|line| println!("{line}"));
+            let shown: Vec<String> = (lines.iter().map(|line| words::show_code(line, code).to_string()))
+                .filter(|line| !line.trim().is_empty())
+                .collect();
+            shown.iter().for_each(|line| println!("{line}"));
+            if let Some(sources) = words::sources_line(&shown) {
+                println!("{sources}");
+            }
         }
         Err(error) => println!("The search for the trace failed: {error}"),
     }

@@ -18,6 +18,8 @@ use harmo::theory::label::Label;
 pub struct Music<'a> {
     pub score: &'a Score,
     pub slices: &'a [Slice],
+    /// The readings offered for the moment traced, where the trace has them.
+    pub offered: &'a [Label],
 }
 
 impl Music<'_> {
@@ -182,7 +184,15 @@ pub fn reading_over_bass(label: &Label) -> String {
 /// Writes a condition's rule and source in parentheses: "(the opening-key rule; Temperley 2001, p. 169)".
 pub fn cited(condition: &Condition) -> String {
     let source = condition.source.unwrap_or("no page in the design");
-    format!("({}; {source})", condition.name)
+    match condition.name.is_empty() {
+        true => format!("({source})"),
+        false => format!("({}; {source})", condition.name),
+    }
+}
+
+/// The condition cited by its source alone, for a sentence that already says what its rule requires.
+pub fn stated(condition: Condition) -> Condition {
+    Condition { name: "", ..condition }
 }
 
 /// Writes where a condition stands in the design and the code, for the end of a line: " · decision 4 ·
@@ -304,4 +314,33 @@ impl Music<'_> {
             }
         }
     }
+}
+
+/// The closing line that names the sources the lines cite, each by the short form the citations use, or `None` where
+/// they cite none.
+pub fn sources_line(lines: &[String]) -> Option<String> {
+    use harmo::rules::sources::{
+        BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, SCHULTZ_ET_AL_2018, SOURCES,
+        TEMPERLEY_2001, TEMPERLEY_2007,
+    };
+    let cited = [
+        ("KPA", KOSTKA_PAYNE_ALMEN_2023, true),
+        ("B&S", BURSTEIN_STRAUS_2016, true),
+        ("Caplin", CAPLIN_2024, false),
+        ("Temperley 2001", TEMPERLEY_2001, false),
+        ("Temperley 2007", TEMPERLEY_2007, false),
+        ("Condit-Schultz et al. 2018", SCHULTZ_ET_AL_2018, false),
+    ];
+    let text = lines.join("\n");
+    let named: Vec<String> = (cited.iter())
+        .filter(|(short, _, _)| text.contains(&format!("{short} p")) || text.contains(&format!("{short}, p")))
+        .filter_map(|(short, id, abbreviated)| {
+            let source = SOURCES.iter().find(|s| s.id == *id)?;
+            Some(match abbreviated {
+                true => format!("{short} = {}", source.reference),
+                false => source.reference.to_string(),
+            })
+        })
+        .collect();
+    (!named.is_empty()).then(|| format!("Sources: {}", named.join(" ")))
 }

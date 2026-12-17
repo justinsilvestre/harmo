@@ -161,7 +161,8 @@ impl Search<'_> {
             Some(Outcome::NoSign | Outcome::NotAdmitted) => exits.sign_tests(p, opening, moment),
             _ => Vec::new(),
         };
-        trace::Tried { outcome, keys, previous: exit.segment.map(|s| s.label()), signs }
+        let previous_start = exit.segment.map(|s| s.heard.start as usize);
+        trace::Tried { outcome, keys, previous: exit.segment.map(|s| s.label()), previous_start, signs }
     }
 
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.

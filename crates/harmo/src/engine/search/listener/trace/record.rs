@@ -145,6 +145,8 @@ pub struct Tried {
     pub keys: Option<KeysHeld>,
     /// The reading of its last segment.
     pub previous: Option<Label>,
+    /// The slice where its last segment began.
+    pub previous_start: Option<usize>,
     /// Where no sign was heard: for each key it holds, the tests of a sign of the reading's key made from it and
     /// whether each passed (`rules::key::sign::sign_found`).
     pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,

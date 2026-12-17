@@ -71,7 +71,7 @@ fn the_trace_calls_a_reading_offered_exactly_where_it_is_offered() {
         let (score, search) = searched(fixture);
         for (at, label) in cases(&search) {
             let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
-            let music = Music { score: &score, slices: &search.slices };
+            let music = Music { score: &score, slices: &search.slices, offered: &[] };
             let says_offered =
                 chain(&traced, &traced.record, music)[0].contains(": among the readings offered");
             let is_offered = offered(&search, at, search.config.offers.offer_lag).contains(&label);
@@ -217,7 +217,8 @@ fn all_traced() -> Vec<(Record, Vec<String>)> {
         let (score, search) = searched(fixture);
         for (at, label) in cases(&search) {
             let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
-            let lines = chain(&traced, &traced.record, Music { score: &score, slices: &search.slices });
+            let lines =
+                chain(&traced, &traced.record, Music { score: &score, slices: &search.slices, offered: &[] });
             all.push((traced.record, lines));
         }
         let at = search.slices.len() / 2;
@@ -229,7 +230,8 @@ fn all_traced() -> Vec<(Record, Vec<String>)> {
             other.bass(),
         );
         let traced = traced(&listener_args(), (&score, &search), at, &[unoffered]).unwrap();
-        let lines = chain(&traced, &traced.record, Music { score: &score, slices: &search.slices });
+        let lines =
+            chain(&traced, &traced.record, Music { score: &score, slices: &search.slices, offered: &[] });
         all.push((traced.record, lines));
     }
     all
@@ -270,7 +272,7 @@ fn the_trace_of_a_reading_not_offered_opens_with_a_summary() {
 #[test]
 fn the_trace_lists_each_reading_offered_and_with_all_gives_each_its_steps() {
     let (score, search) = searched(FIXTURES[1]);
-    let music = Music { score: &score, slices: &search.slices };
+    let music = Music { score: &score, slices: &search.slices, offered: &[] };
     let (at, label) = cases(&search)[0];
     let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
     let all = harmo_cli::explain::trace::steps::lines(&traced, music, true);
@@ -382,13 +384,17 @@ fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first
         let key = harmo::theory::key::Key::new(chord.root, other.key.mode);
         let label = Label::new(key, None, chord, chord.root);
         let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
-        let lines = chain(&traced, &traced.record, Music { score: &score, slices: &search.slices });
+        let lines =
+            chain(&traced, &traced.record, Music { score: &score, slices: &search.slices, offered: &[] });
         let at_moment = traced.record.proposals.iter().find(|p| p.slice == at).expect("a proposal recorded");
         assert!(!at_moment.chord, "the record has the chord proposed at the moment");
         assert!(lines[1].contains("the notes do not suggest"), "not told first: {}", lines[1]);
         assert_eq!(
             lines[2],
-            format!("- Earlier, before {}:", Music { score: &score, slices: &search.slices }.place(at))
+            format!(
+                "- Earlier, before {}:",
+                Music { score: &score, slices: &search.slices, offered: &[] }.place(at)
+            )
         );
         for (id, tests) in harmo::rules::chord::proposal::unproposed(&search.slices, at, chord) {
             assert!(!tests.is_empty(), "{id} fails no test");
@@ -405,7 +411,7 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
     let (mut checked, mut locals) = (0, 0);
     for fixture in FIXTURES {
         let (score, search) = searched(fixture);
-        let music = Music { score: &score, slices: &search.slices };
+        let music = Music { score: &score, slices: &search.slices, offered: &[] };
         for at in (search.slices.len() / 2..search.slices.len()).step_by(3) {
             let Some(&sounding) = offered(&search, at, EARLY_LAG).first() else { continue };
             for (tonic, mode) in (-6..=6).flat_map(|t| [(t, Mode::Major), (t, Mode::Minor)]) {
@@ -449,4 +455,20 @@ fn beats_are_written_as_musicians_count_them() {
     assert_eq!(beat(2.0 + 1.0 / 3.0), "2⅓");
     assert_eq!(beat(1.999_999_9), "2");
     assert_eq!(beat(1.1), "1.1");
+}
+
+#[test]
+fn a_chord_told_as_continuing_began_before_the_slice_where_it_would_begin_again() {
+    let mut checked = 0;
+    for (record, _) in all_traced() {
+        for opening in &record.openings {
+            for (tried, _) in opening.tried.iter().filter(|(t, _)| t.outcome == Some(Outcome::Restated)) {
+                let start = tried.previous_start.expect("where the chord sounding began");
+                assert!(start < opening.slice, "began at {start}, not before {}", opening.slice);
+                assert_eq!(tried.previous.map(|p| p.chord()), Some(opening.reading.chord()));
+                checked += 1;
+            }
+        }
+    }
+    assert!(checked > 0);
 }

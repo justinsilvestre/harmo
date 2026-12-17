@@ -77,7 +77,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(10) => "the nonchord-tone rule",
         Basis::Decision(13) => "the rule of a single line's harmony",
         Basis::Decision(17) => "the rule that an applied chord's key lasts only through the chord after it",
-        Basis::Decision(20) => "the chord-change rule",
+        Basis::Decision(20) => "the rule that a chord still sounding does not begin again",
         Basis::Decision(22) => "the rule that a chord is named only in a key in force",
         Basis::Decision(23) => "the mixture rule",
         Basis::Decision(24) => {
@@ -97,9 +97,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
 /// The name of the rule that a key is entered only where the music can enter it.
 const KEY_ENTRY_NAME: &str = "the key-entry rule";
 /// The name of the sign of the key's tonic six-four.
-const TONIC_SIX_FOUR: &str = "the tonic six-four sign";
+const TONIC_SIX_FOUR: &str = "the rule that a cadential six-four points to its key";
 /// The name of the sign of the key's tonic after its dominant.
-const TONIC_AFTER_DOMINANT: &str = "the tonic-after-dominant sign";
+const TONIC_AFTER_DOMINANT: &str = "the rule that a key's tonic after its dominant points to that key";
 
 /// The condition behind a fate.
 pub fn of_fate(fate: Fate) -> Condition {
@@ -238,12 +238,15 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
             Some("KPA pp. 302–304"),
             "key.entry",
         ),
-        Some(Outcome::NoSign) => condition(
-            "no sign in the notes brings in the reading's key from the current keys",
-            Basis::Principle(1),
-            Some("Temperley 2007, p. 83"),
-            "exits::has_sign",
-        ),
+        Some(Outcome::NoSign) => Condition {
+            name: "the rule that a key changes only where a sign in the notes points to it",
+            ..condition(
+                "no sign in the notes brings in the reading's key from the current keys",
+                Basis::Principle(1),
+                Some("Temperley 2007, p. 83"),
+                "exits::has_sign",
+            )
+        },
         Some(Outcome::Restated) => condition(
             "the chord already heard continues, and the reading would begin it again",
             Basis::Decision(20),
@@ -265,7 +268,7 @@ pub fn of_sign(sign: Sign) -> Condition {
     let code = "rules::key::in_play";
     match sign {
         Sign::Applied => unnumbered(
-            "the applied-chord sign",
+            "the rule that an applied chord points to the key of the chord it leads to",
             "is an applied chord, its notes foreign to the current key, which brings in the key of the chord it \
              tonicizes",
             Some("KPA p. 256"),
@@ -336,7 +339,7 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
             code,
         ),
         SignTest::PointOfModulation => unnumbered(
-            "the point-of-modulation rule",
+            "the rule that a chord already in the current key marks no change of key",
             "a chord that functions more naturally in the new key than in the current key marks the point of modulation",
             Some("KPA p. 304"),
             code,
@@ -356,7 +359,7 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
             code,
         ),
         SignTest::CommonChordBeforeAccidental => unnumbered(
-            "the common-chord rule",
+            "the rule that a chord shared by both keys brings in the new key only with a note foreign to the current key",
             "a chord common to both keys brings in the new key where a note of the new key's scale foreign to the old sounds at it or within a half note after it",
             Some("KPA p. 304"),
             code,
@@ -430,12 +433,34 @@ pub const CONFIRMED: Condition = condition(
 );
 
 /// A chord enters only where notes it holds sound.
-pub const CHORD_PROPOSED: Condition = condition(
-    "a chord begins only where notes of it sound",
-    Basis::Principle(1),
-    Some("B&S p. 125"),
-    "chord.propose_templates",
-);
+pub const CHORD_PROPOSED: Condition = Condition {
+    name: "the rule that a chord is suggested where two of its notes sound together, or one alone",
+    ..condition(
+        "a chord is suggested where at least two of its notes sound together, or its only note sounds alone",
+        Basis::Principle(1),
+        Some("KPA pp. 38–44"),
+        "chord.propose_templates",
+    )
+};
+
+/// A chord suggested on a beat by the notes its suspensions or appoggiaturas resolve into.
+pub const CHORD_RESOLVED: Condition = Condition {
+    name: "the rule that on a beat, the chord its suspensions or appoggiaturas resolve into is suggested",
+    ..condition(
+        "on a beat, the chord that the bass makes with the notes the upper voices move to by step is suggested",
+        Basis::Principle(1),
+        Some("KPA p. 195"),
+        "chord.propose_resolution",
+    )
+};
+
+/// The condition by which the proposing rules named suggested a chord: the resolution's where only it did.
+pub fn of_proposers(by: &[&str]) -> Condition {
+    match by {
+        ["chord.propose_resolution"] => CHORD_RESOLVED,
+        _ => CHORD_PROPOSED,
+    }
+}
 
 /// The vocabulary names a chord in a key.
 pub const VOCABULARY: Condition = unnumbered(
