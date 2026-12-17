@@ -14,7 +14,7 @@ use harmo_bench::groundtruth::load_labels;
 use harmo_bench::manifest::Manifest;
 use harmo_bench::practical::Category;
 use harmo_bench::practical::tally::{OfferedVerdict, PieceExperts};
-use harmo_bench::runner::{EvalConfig, load_pieces, top_frames};
+use harmo_bench::runner::{EvalConfig, load_pieces_with, top_frames};
 use std::path::Path;
 
 /// Prints, for each label of the chosen analysis, the reading ranked first at the end, marked `≠` where it is not
@@ -28,7 +28,7 @@ pub fn run(args: &Args, weights: &Weights, config: &EvalConfig) -> Result<(), St
     let truth_path = entry.analyses.get(analyst).ok_or("no such analyst for this piece")?;
     let score = read_score(&manifest.root.join(&entry.score))?;
     let truth = load_labels(&manifest.root.join(truth_path), &score)?;
-    let (mut pieces, errors) = load_pieces(&manifest, &[entry]);
+    let (mut pieces, errors) = load_pieces_with(&manifest, &[entry], config.offers.engine.reckoning);
     let piece = pieces.pop().ok_or_else(|| format!("cannot load {}: {errors:?}", entry.id))?;
     let rules = RuleSet::new(default_rules(), weights)?;
     let analysis = analyze(&piece.slices, &rules, &config.offers.engine);

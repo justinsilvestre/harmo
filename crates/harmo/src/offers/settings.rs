@@ -6,6 +6,7 @@ use super::offer::OFFER_RULES;
 use crate::engine::chord::hooks::RivalKind;
 use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::setting::Setting;
+use crate::score::meter::ShortMeasures;
 
 /// Every setting of the search and of the offers, in the order runs list them.
 pub const SETTINGS: &[Setting<OfferConfig>] = &[
@@ -64,6 +65,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
                 c.engine.listener_key_set = true;
             }
         },
+    },
+    Setting {
+        name: "short_measures",
+        get: |c| c.engine.reckoning.short_measures as u8 as f64,
+        set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
+    },
+    Setting {
+        name: "grid_times",
+        get: |c| switch(c.engine.reckoning.grid_times),
+        set: |c, v| c.engine.reckoning.grid_times = v != 0.0,
     },
     Setting {
         name: "listener_alt_change_shared",

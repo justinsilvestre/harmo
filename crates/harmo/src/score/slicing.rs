@@ -1,11 +1,28 @@
 //! Cuts a score into "salami slices": maximal spans during which no note starts or stops.
 
-use super::meter::metric_level;
+use super::meter::{ShortMeasures, metric_level_among};
 use super::model::{KeySignature, Measure, Note, Offset, Score};
 use crate::pitch::Tpc;
 use serde::Serialize;
 
 const EPSILON: f64 = 1e-6;
+/// The number of steps per quarter note of the grid on which `Reckoning::grid_times` places slice times: a power
+/// of two, so that a time on it plus a written duration that is a binary fraction stays on it exactly, and fine
+/// enough that a time moves far less than `EPSILON`.
+const GRID: f64 = (1u64 << 24) as f64;
+
+/// How the slicing reckons the score's time and metre. The default reckons them as `metric_level` and the score's
+/// reader give them.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Reckoning {
+    /// Which short measures are measured from their end, as upbeats.
+    pub short_measures: ShortMeasures,
+    /// Places every slice time on a fixed fine grid. The score's reader sums written durations as floating-point
+    /// numbers, so that the same written distance between two times can come out a little more or less than
+    /// written (two quarter notes as 2.00000000000003, after triplets), and a comparison with a written distance
+    /// goes the wrong way. On the grid, two times a written binary-fraction distance apart are that distance apart.
+    pub grid_times: bool,
+}
 
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct SliceNote {
@@ -62,13 +79,19 @@ impl Slice {
 
 /// Slices the score at every note onset, note release and barline.
 pub fn slice_score(score: &Score) -> Vec<Slice> {
-    let times = breakpoints(score);
+    slice_score_with(score, Reckoning::default())
+}
+
+/// Slices the score as `slice_score` does, reckoning its time and metre as `reckoning` says.
+pub fn slice_score_with(score: &Score, reckoning: Reckoning) -> Vec<Slice> {
+    let times = breakpoints(score, reckoning.grid_times);
+    let level_at = |time: Offset| level_at(&score.measures, time, reckoning.short_measures);
     let mut order: Vec<usize> = (0..score.notes.len()).collect();
     order.sort_by(|&a, &b| score.notes[a].onset.total_cmp(&score.notes[b].onset));
     let mut next = 0;
     let mut active: Vec<usize> = Vec::new();
     let mut slices = Vec::with_capacity(times.len());
-    let notes = annotate_notes(score);
+    let notes = annotate_notes(score, &level_at);
     for window in times.windows(2) {
         let (start, end) = (window[0], window[1]);
         while next < order.len() && score.notes[order[next]].onset < end - EPSILON {
@@ -76,29 +99,32 @@ pub fn slice_score(score: &Score) -> Vec<Slice> {
             next += 1;
         }
         active.retain(|&i| score.notes[i].onset + score.notes[i].duration > start + EPSILON);
-        slices.push(make_slice(score, &notes, &active, window));
+        slices.push(Slice { metric_level: level_at(start), ..make_slice(score, &notes, &active, window) });
     }
     mark_later_endings(&mut slices, score);
     slices
 }
 
-fn breakpoints(score: &Score) -> Vec<Offset> {
+fn breakpoints(score: &Score, grid_times: bool) -> Vec<Offset> {
     let note_times = score.notes.iter().flat_map(|n| [n.onset, n.onset + n.duration]);
     let barlines = score.measures.iter().map(|m| m.start).chain([score.end()]);
     let mut times: Vec<Offset> = note_times.chain(barlines).filter(|&t| t <= score.end() + EPSILON).collect();
+    if grid_times {
+        times.iter_mut().for_each(|time| *time = (*time * GRID).round() / GRID);
+    }
     times.sort_by(f64::total_cmp);
     times.dedup_by(|a, b| (*a - *b).abs() < EPSILON);
     times
 }
 
 /// Returns each note as it sounds in the slice it starts, with `attacked` false for tied notes.
-fn annotate_notes(score: &Score) -> Vec<SliceNote> {
+fn annotate_notes(score: &Score, level_at: &impl Fn(Offset) -> u8) -> Vec<SliceNote> {
     let melody_voice = score.melody_voice();
     let annotate = |n: &Note| SliceNote {
         tpc: n.tpc,
         midi: n.midi,
         attacked: !n.tied_from_previous,
-        onset_level: level_at(&score.measures, n.onset),
+        onset_level: level_at(n.onset),
         part: n.part,
         voice: n.voice,
         melody: n.part == 0 && Some(n.voice) == melody_voice,
@@ -106,6 +132,7 @@ fn annotate_notes(score: &Score) -> Vec<SliceNote> {
     score.notes.iter().map(annotate).collect()
 }
 
+/// Returns the slice of `window` sounding the active notes, its metric level left at 0 for the caller to set.
 fn make_slice(score: &Score, annotated: &[SliceNote], active: &[usize], window: &[Offset]) -> Slice {
     let (start, end) = (window[0], window[1]);
     let starts_here = |i: usize| (score.notes[i].onset - start).abs() < EPSILON;
@@ -115,7 +142,6 @@ fn make_slice(score: &Score, annotated: &[SliceNote], active: &[usize], window: 
         .collect();
     notes.sort_by_key(|n| n.midi);
     let measure = measure_at(&score.measures, start);
-    let metric_level = level_at(&score.measures, start);
     let phrase = score.fermata_ends.partition_point(|&t| t <= start + EPSILON);
     let signatures_begun = score.key_signatures.partition_point(|k| k.start <= start + EPSILON);
     let key_signature = signatures_begun.checked_sub(1).map(|i| score.key_signatures[i]);
@@ -125,7 +151,7 @@ fn make_slice(score: &Score, annotated: &[SliceNote], active: &[usize], window: 
         duration: end - start,
         notes,
         measure,
-        metric_level,
+        metric_level: 0,
         phrase,
         key_signature,
         replaces_ending,
@@ -146,9 +172,9 @@ fn mark_later_endings(slices: &mut [Slice], score: &Score) {
     }
 }
 
-fn level_at(measures: &[Measure], time: Offset) -> u8 {
-    let measure = measure_at(measures, time);
-    measures.get(measure).map_or(0, |m| metric_level(m, time - m.start))
+fn level_at(measures: &[Measure], time: Offset, short: ShortMeasures) -> u8 {
+    let index = measure_at(measures, time);
+    measures.get(index).map_or(0, |m| metric_level_among(measures, index, time - m.start, short))
 }
 
 /// Returns the index of the measure containing a time.

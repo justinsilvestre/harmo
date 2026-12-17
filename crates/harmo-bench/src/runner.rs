@@ -48,7 +48,7 @@ use harmo::readers::phrase::reader::{Music, ending_slices_top};
 use harmo::score::frames::{FRAME, frame_labels, frame_slices};
 use harmo::score::model::Measure;
 use harmo::score::musicxml::read_score;
-use harmo::score::slicing::{Slice, slice_score};
+use harmo::score::slicing::{Reckoning, Slice, slice_score_with};
 use harmo::score::thin_texture::thin_frames;
 use harmo::theory::label::Label;
 use rayon::prelude::*;
@@ -255,8 +255,17 @@ pub fn load_pieces(
     manifest: &Manifest,
     selected: &[&ManifestPiece],
 ) -> (Vec<BenchPiece>, Vec<(String, String)>) {
-    let results: Vec<Result<BenchPiece, (String, String)>> =
-        selected.par_iter().map(|p| load_piece(manifest, p).map_err(|e| (p.id.clone(), e))).collect();
+    load_pieces_with(manifest, selected, Reckoning::default())
+}
+
+/// Loads pieces as `load_pieces` does, slicing each score as `reckoning` says (`Config::reckoning`).
+pub fn load_pieces_with(
+    manifest: &Manifest,
+    selected: &[&ManifestPiece],
+    reckoning: Reckoning,
+) -> (Vec<BenchPiece>, Vec<(String, String)>) {
+    let load = |p: &&ManifestPiece| load_piece(manifest, p, reckoning).map_err(|e| (p.id.clone(), e));
+    let results: Vec<Result<BenchPiece, (String, String)>> = selected.par_iter().map(load).collect();
     let mut pieces = Vec::new();
     let mut errors = Vec::new();
     for result in results {
@@ -268,7 +277,11 @@ pub fn load_pieces(
     (pieces, errors)
 }
 
-fn load_piece(manifest: &Manifest, entry: &ManifestPiece) -> Result<BenchPiece, String> {
+fn load_piece(
+    manifest: &Manifest,
+    entry: &ManifestPiece,
+    reckoning: Reckoning,
+) -> Result<BenchPiece, String> {
     let score = read_score(&manifest.root.join(&entry.score))?;
     let mut analyses = Vec::new();
     for (analyst, path) in &entry.analyses {
@@ -282,7 +295,7 @@ fn load_piece(manifest: &Manifest, entry: &ManifestPiece) -> Result<BenchPiece, 
     let cadence_labels = load_cadence_labels(&manifest.root, entry, &score)?;
     let phrase_ends = load_phrase_ends(&manifest.root, entry, &score)?;
     let second_phrase_ends = load_second_phrase_ends(&manifest.root, entry, &score)?;
-    let slices = slice_score(&score);
+    let slices = slice_score_with(&score, reckoning);
     let melody = melody_of(&score);
     let sounds = FrameSounds::new(&slices, &frame_slices(&slices, analyses[0].1.len()));
     let equivalents = analyses.iter().map(|(_, labels)| ExpertEquivalents::new(labels, &sounds)).collect();

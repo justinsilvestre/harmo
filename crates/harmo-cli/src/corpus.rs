@@ -3,7 +3,7 @@
 
 use crate::args::Args;
 use harmo_bench::manifest::Manifest;
-use harmo_bench::runner::{BenchPiece, load_pieces};
+use harmo_bench::runner::{BenchPiece, load_pieces_with};
 use std::path::Path;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
@@ -35,7 +35,8 @@ pub fn load_with_failures(
         selected.truncate(limit as usize);
     }
     let started = Instant::now();
-    let (pieces, errors) = load_pieces(&manifest, &selected);
+    let reckoning = crate::config::eval_config(args)?.offers.engine.reckoning;
+    let (pieces, errors) = load_pieces_with(&manifest, &selected, reckoning);
     for (id, error) in &errors {
         eprintln!("could not load {id}: {error}");
     }

@@ -47,6 +47,7 @@ use crate::engine::search::pruning::{Pruned, prune, prune_detail};
 use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::memory::pitch::{PITCH, PitchMemory};
 use crate::offers::offer::pool::SharedPools;
+use crate::score::slicing::Reckoning;
 use crate::score::slicing::Slice;
 use crate::score::texture::TextureAnalysis;
 use std::sync::Arc;
@@ -155,6 +156,9 @@ pub struct Config {
     /// the opening read from the notes' scale (see `listener`). The `listener_state` setting switches it on with
     /// the evidence search's other settings.
     pub listener_state: bool,
+    /// How the score's time and metre are reckoned where it is sliced. The search reads slices already cut, so it
+    /// is the callers that slice the score who apply it (`slice_score_with`).
+    pub reckoning: Reckoning,
     /// The alternatives to decisions of the listener state switched on for a trial, one bit for each
     /// (`listener::alternative`).
     pub listener_alternatives: u32,
@@ -240,6 +244,7 @@ impl Default for Config {
             cloud_keys_common: false,
             cloud_carry: false,
             listener_state: false,
+            reckoning: Reckoning::default(),
             listener_alternatives: 0,
             listener_key_set: false,
             listener_order: listener::order::Order::Proposed,

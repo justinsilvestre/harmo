@@ -12,7 +12,7 @@ use harmo::score::frames::{FRAME, label_runs_by};
 use harmo::theory::label::Label;
 use harmo_bench::manifest::{Manifest, ManifestPiece};
 use harmo_bench::practical::tally::PieceExperts;
-use harmo_bench::runner::{BenchPiece, EvalConfig, load_pieces, offered_frames};
+use harmo_bench::runner::{BenchPiece, EvalConfig, load_pieces_with, offered_frames};
 use serde::Serialize;
 use std::path::Path;
 
@@ -110,7 +110,7 @@ pub fn load_expert(
     entry: &ManifestPiece,
     engine: &EngineReading,
 ) -> Result<ExpertOutput, String> {
-    let (mut pieces, errors) = load_pieces(manifest, &[entry]);
+    let (mut pieces, errors) = load_pieces_with(manifest, &[entry], engine.config.offers.engine.reckoning);
     let piece = pieces.pop().ok_or_else(|| errors.into_iter().map(|(_, error)| error).collect::<String>())?;
     Ok(expert_output(&piece, engine))
 }
