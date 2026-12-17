@@ -19,8 +19,8 @@ pub fn lines(traced: &Traced, music: Music) -> Vec<String> {
     let is_offered = traced.offered.iter().any(|(label, _)| *label == target.reading);
     let verdict = if is_offered { "among" } else { "not among" };
     let mut lines = vec![format!(
-        "{}, at {}: {verdict} the readings offered for this moment (the readings for a moment are taken {} \
-         quarter notes later, here at {}).",
+        "{}, at {}: {verdict} the readings offered for this moment (the readings offered for a moment are \
+         those held {} quarter notes later, here at {}).",
         reading_over_bass(&target.reading),
         music.place(target.at),
         traced.lag,
@@ -357,8 +357,60 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         music.where_sounding(opening.slice),
         reading_over_bass(&opening.reading)
     );
+    let kept = opening.kept_from();
+    let alone = match kept.as_slice() {
+        [(Some(outcome @ (Outcome::NoSign | Outcome::NotAdmitted)), count)] if *count == total => {
+            Some(*outcome)
+        }
+        _ => None,
+    };
+    if let Some(outcome) = alone {
+        let name = words::key(opening.reading.key);
+        let as_reading = reading(&opening.reading);
+        let (none, code) = match (total, outcome) {
+            (1, Outcome::NoSign) => (
+                format!(
+                    "The one interpretation being followed cannot move to {name} here, so it cannot read this chord as {as_reading}"
+                ),
+                "exits::has_sign",
+            ),
+            (_, Outcome::NoSign) => (
+                format!(
+                    "None of the {total} interpretations being followed can move to {name} here, so none can read this chord as {as_reading}"
+                ),
+                "exits::has_sign",
+            ),
+            (1, _) => (
+                format!(
+                    "The one interpretation being followed cannot read this chord as {as_reading}, because the keys it follows do not let the music enter {name} here"
+                ),
+                "key.entry",
+            ),
+            _ => (
+                format!(
+                    "None of the {total} interpretations being followed can read this chord as {as_reading}, because the keys they follow do not let the music enter {name} here"
+                ),
+                "key.entry",
+            ),
+        };
+        let sentence = format!(
+            "{}: {chord} is considered here, as {} {}. {none}. · {}, {code}",
+            music.where_sounding(opening.slice),
+            reading_over_bass(&opening.reading),
+            cited(&c::CHORD_PROPOSED),
+            c::CHORD_PROPOSED.code
+        );
+        let mut steps = vec![sentence];
+        steps.extend(
+            kept_out(record, opening, (outcome, ""), music)
+                .into_iter()
+                .skip(1)
+                .map(|step| step[2..].to_string()),
+        );
+        return steps;
+    }
     let mut steps = vec![line(&sentence, &c::CHORD_PROPOSED)];
-    for (outcome, count) in opening.kept_from() {
+    for (outcome, count) in kept {
         match outcome {
             None if count > opening.parents => {
                 let merged = c::of_fate(Fate::Merged);
@@ -619,7 +671,8 @@ fn signs_missing(opening: &Opening, tried: &[&&(Tried, usize)], music: Music) ->
     let chord_name = words::chord(chord);
     let is_tonic = chord.root == key.tonic && target.tonicized.is_none() && is_diatonic_chord(chord, key);
     let mut befores: [Vec<String>; 2] = [Vec::new(), Vec::new()];
-    let mut found: Vec<(String, Condition, Vec<Key>)> = Vec::new();
+    let mut found: Vec<(String, Condition, Vec<Key>, SignTest)> = Vec::new();
+    let mut example: Option<String> = None;
     let ahead = "at the chord or in the two quarter notes after it";
     for t in tried.iter().map(|t| &t.0) {
         for (held, tests) in &t.signs {
@@ -670,15 +723,22 @@ fn signs_missing(opening: &Opening, tried: &[&&(Tried, usize)], music: Music) ->
                         format!("{chord_name} is not a chord of both keys, so it is no common chord")
                     }
                     SignTest::CommonChordBeforeAccidental => {
-                        format!("no note of {name}'s scale outside the key followed sounds {ahead}")
+                        let note = (key.tonic - 7..=key.tonic + 7)
+                            .find(|&t| key.is_scale_tone(t) && !held.is_scale_tone(t))
+                            .map(|t| format!(" (such as {} against {})", words::pitch(t), words::key(*held)))
+                            .unwrap_or_default();
+                        example.get_or_insert(note);
+                        format!(
+                            "no note that belongs to {name} but not to the key followed EXAMPLE sounds {ahead}"
+                        )
                     }
                     SignTest::Opening => format!("{chord_name} is neither {name}'s tonic nor its dominant"),
                 };
                 let condition = c::of_sign_test(test, relative);
-                match found.iter_mut().find(|(s, c, _)| *s == said && c.basis == condition.basis) {
-                    Some((_, _, keys)) if keys.contains(held) => {}
-                    Some((_, _, keys)) => keys.push(*held),
-                    None => found.push((said, condition, vec![*held])),
+                match found.iter_mut().find(|(s, c, _, _)| *s == said && c.basis == condition.basis) {
+                    Some((_, _, keys, _)) if keys.contains(held) => {}
+                    Some((_, _, keys, _)) => keys.push(*held),
+                    None => found.push((said, condition, vec![*held], test)),
                 }
             }
         }
@@ -690,8 +750,12 @@ fn signs_missing(opening: &Opening, tried: &[&&(Tried, usize)], music: Music) ->
         }
         _ => listed(befores),
     };
+    let order = |test: SignTest| found.iter().position(|f| f.3 == test);
+    let mut found: Vec<_> = found.iter().cloned().map(|f| (order(f.3), f)).collect();
+    found.sort_by_key(|(at, _)| *at);
     let mut steps = Vec::new();
-    for (said, condition, keys) in found {
+    for (_, (said, condition, keys, _)) in found {
+        let said = said.replace(" EXAMPLE", example.as_deref().unwrap_or(""));
         let said = match said.strip_prefix("BEFORE") {
             Some(i) => {
                 let befores = &befores[usize::from(i == "1")];
