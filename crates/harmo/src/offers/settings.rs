@@ -212,6 +212,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::AugmentedSixthOpens, v != 0.0),
     },
     Setting {
+        name: "listener_bass_after_rest",
+        get: |c| bass_after_rest(c),
+        set: |c, v| set_bass_after_rest(c, v),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,
@@ -398,4 +403,21 @@ fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
     *bits = if on { *bits | alternative as u32 } else { *bits & !(alternative as u32) };
+}
+
+/// The reading of the bass before after a rest in the bass's line: 0, the lowest note of the slice before; 1, no
+/// note; 2, the line's last note where the bass is struck again at its pitch, and no note otherwise.
+fn bass_after_rest(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u32 != 0;
+    match (is(Alternative::BassPedalRest), is(Alternative::BassAfterRest)) {
+        (true, _) => 2.0,
+        (false, true) => 1.0,
+        (false, false) => 0.0,
+    }
+}
+
+fn set_bass_after_rest(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::BassAfterRest, value == 1.0);
+    set_alternative(config, Alternative::BassPedalRest, value == 2.0);
 }
