@@ -371,9 +371,10 @@ impl Music<'_> {
                 match culprit.departure {
                     Motion::Leap(_) => format!(
                         "{note}, {moves}, fits no kind of nonchord tone: it would be {kind}, but a nonchord tone left \
-                         by leap must land on a note of the chord, unless the line's note after that comes back to \
-                         a step from it; the {next} it leaps to, at {at}, is not in the chord, and the line's note \
+                         by leap must land on a note of the chord, unless the line's next note returns to a step from \
+                         the {}; the {next} it leaps to, at {at}, is not in the chord, and the line's note \
                          after the {next} is not a step from the {}",
+                        pitch(culprit.note.tpc),
                         pitch(culprit.note.tpc)
                     ),
                     _ => format!(
