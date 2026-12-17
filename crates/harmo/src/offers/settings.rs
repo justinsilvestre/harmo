@@ -191,6 +191,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::PivotUnborne, v != 0.0),
     },
     Setting {
+        name: "listener_alt_group_after_rest",
+        get: |c| alternative_switch(c, Alternative::GroupAfterRest),
+        set: |c, v| set_alternative(c, Alternative::GroupAfterRest, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_augmented_sixth_opens",
+        get: |c| alternative_switch(c, Alternative::AugmentedSixthOpens),
+        set: |c, v| set_alternative(c, Alternative::AugmentedSixthOpens, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

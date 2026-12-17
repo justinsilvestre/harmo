@@ -53,6 +53,7 @@ export function offeredBoxes(document: AnalysisDocument, heard: Heard): OfferedB
         box(found, found.mark.time, {
           label: found.mark.to,
           longLabel: keyWords(found.mark.to),
+          keys: [found.mark.to],
           words: offeredKeyChangeWords(found.mark),
           selection: { kind: "offeredKeyChange", mark: found.index },
         }),
@@ -74,6 +75,8 @@ export function offeredBoxes(document: AnalysisDocument, heard: Heard): OfferedB
 interface OfferedLabel {
   label: string;
   longLabel?: string;
+  /** The keys the mark names, for a mark of the Key lane. */
+  keys?: string[];
   /** What the readings hear, to stand in a sentence. */
   words: string;
   selection: OfferedSelection;
@@ -99,5 +102,6 @@ function boxMaker(segments: HeldSegment[]) {
     look: "offered",
     mark: time,
     selection: shown.selection,
+    ...(shown.keys && { keys: shown.keys }),
   });
 }

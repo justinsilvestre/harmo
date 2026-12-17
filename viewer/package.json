@@ -13,6 +13,7 @@
     "e2e": "node e2e/checkPages.mjs",
     "e2e:listening": "node e2e/checkListening.mjs",
     "moments": "node e2e/explanationMoments.mjs",
+    "key-lane-pieces": "node e2e/keyLanePieces.mjs",
     "screenshots": "node e2e/takeScreenshots.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },

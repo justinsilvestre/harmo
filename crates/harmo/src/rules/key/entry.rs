@@ -2,6 +2,7 @@
 
 use crate::engine::finding::{Bears, Explainer, Finding, Recorder, Silent};
 use crate::engine::key::hooks::{KeyAdmitContext, KeyHook};
+use crate::engine::model::Reading;
 use crate::engine::rule::{Citation, Hook, Principle, Rule, Topic};
 use crate::pitch::{pitch_class, tpc_name};
 use crate::rules::function::vocabulary::interpret;
@@ -81,6 +82,17 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
         recorder.record(finding);
     }
     false
+}
+
+/// Reports whether, in the search that holds a listener state, a reading may open in its key whatever key is held,
+/// because its chord is itself a sign of that key: an augmented sixth chord, which the vocabulary names only in the
+/// key whose dominant it approaches, chromatic there, and which brings that key in (decision 29 of
+/// docs/design/listener-state.md). It opens there only where that sign is heard (`rules::key::sign`).
+pub fn is_own_sign(reading: &Reading) -> bool {
+    use crate::theory::chord::Quality::{FrenchSixth, GermanSixth, ItalianSixth};
+    crate::engine::search::listener::alternative::is_on(
+        crate::engine::search::listener::alternative::Alternative::AugmentedSixthOpens,
+    ) && matches!(reading.chord.quality, ItalianSixth | GermanSixth | FrenchSixth)
 }
 
 /// Reports whether the chord's pitch classes are those of a chord that the vocabulary reads in the key,

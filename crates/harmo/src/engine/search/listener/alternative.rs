@@ -1,5 +1,5 @@
-//! Trial settings that each put back the alternative to one decision of docs/design/listener-state.md, or try a
-//! proposed revision of one, so that the decision can be judged against it by a blind sample. All are off by default. The rules that read them
+//! Trial settings that each put back the alternative to one decision of docs/design/listener-state.md, try a
+//! proposed revision of one, or turn on a change kept off because its blind sample did not support it, so that the decision can be judged against it by a blind sample. All are off by default. The rules that read them
 //! are reached without the search's configuration, so the search sets them for the whole process as it starts
 //! (`set`); every piece of a run is analysed with the same configuration.
 
@@ -84,6 +84,12 @@ pub enum Alternative {
     /// The major tonic triad of a minor key in play settles that key's mode as major, and its third, heard there,
     /// lets the major mode take over, rather than being the Picardy third, mixture in the minor key.
     PicardyMajor = 16777216,
+    /// Decision 10: a note entering after silence and left by leap is the first tone of a neighbor group about a
+    /// chord tone sounding in another voice as it enters; off, only about the line's last note before the silence.
+    GroupAfterRest = 33554432,
+    /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
+    /// is held.
+    AugmentedSixthOpens = 67108864,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

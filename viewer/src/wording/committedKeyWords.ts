@@ -12,6 +12,16 @@ export function rivalKeyLabel(key: string, length: number): string {
   return length < ROOM_FOR_WORDS ? `or ${key}` : `or ${keyWords(key)}`;
 }
 
+/** Writes the label of another key in which some Roman numerals shown are written: "also e", or "also E minor" where there is room. */
+export function otherKeyLabel(key: string, inWords: boolean): string {
+  return `also ${inWords ? keyWords(key) : key}`;
+}
+
+/** Says what the box of another key in which some Roman numerals shown are written shows, for its hint. */
+export function otherKeyHint(key: string, example: string): string {
+  return `Some of the readings shown here are in ${keyWords(key)}, such as ${example}.`;
+}
+
 /** Says what the band of a committed key shows, for its hint. */
 export function committedKeyHint(key: string): string {
   return `${keyWords(key)}: the key the listener holds here. It changes only when another key is clearly ahead.`;

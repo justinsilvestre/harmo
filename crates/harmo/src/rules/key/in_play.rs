@@ -162,7 +162,7 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
 /// French sixth "seems to suggest the key of A" (p. 451). Its key is taken as minor, where the sixth degree it
 /// holds belongs ("the +6 originated in the minor mode", p. 383), until the key's tonic triad settles its mode
 /// (`settle_mode`).
-fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
+pub fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
     let chord = heard.chord;
     let (raised_fourth, lowered_sixth) = match chord.quality {
         Quality::ItalianSixth | Quality::GermanSixth => (0, 1),
