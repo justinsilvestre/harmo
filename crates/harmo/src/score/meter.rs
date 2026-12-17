@@ -19,14 +19,18 @@ pub enum ShortMeasures {
     /// Only the first measure and a short measure that completes the short measure before it are upbeats; every
     /// other short measure is measured from its barline, as one that closes a section before a repeat is.
     OpeningsOnly,
+    /// Only a short last measure is measured from its barline, as the source says of the incomplete first and last
+    /// measures; every other short measure is an upbeat.
+    LastOnly,
 }
 
 impl ShortMeasures {
-    /// Returns the choice a setting's value names: 0 `Upbeats`, 1 `Paired`, 2 `OpeningsOnly`.
+    /// Returns the choice a setting's value names: 0 `Upbeats`, 1 `Paired`, 2 `OpeningsOnly`, 3 `LastOnly`.
     pub fn from_value(value: f64) -> ShortMeasures {
         match value as u8 {
             1 => ShortMeasures::Paired,
             2 => ShortMeasures::OpeningsOnly,
+            3 => ShortMeasures::LastOnly,
             _ => ShortMeasures::Upbeats,
         }
     }
@@ -63,6 +67,7 @@ fn is_upbeat(measures: &[Measure], index: usize, short: ShortMeasures) -> bool {
         ShortMeasures::Upbeats => true,
         ShortMeasures::Paired => index == 0 || !(index + 1 == measures.len() || is_completed_by_next),
         ShortMeasures::OpeningsOnly => index == 0 || completes_previous,
+        ShortMeasures::LastOnly => index == 0 || index + 1 < measures.len(),
     }
 }
 

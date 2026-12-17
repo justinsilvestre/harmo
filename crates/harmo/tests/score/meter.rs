@@ -74,3 +74,14 @@ fn an_unpaired_short_measure_within_the_piece_begins_on_a_downbeat_when_only_ope
 fn the_opening_pickup_is_an_upbeat_when_only_openings_are_upbeats() {
     assert_eq!(metric_level_among(&measures(&[1.0, 4.0, 3.0]), 0, 0.0, ShortMeasures::OpeningsOnly), 2);
 }
+
+#[test]
+fn a_short_last_measure_begins_on_a_downbeat_when_only_the_last_is_measured_from_its_barline() {
+    assert_eq!(metric_level_among(&measures(&[1.0, 4.0, 3.0]), 2, 0.0, ShortMeasures::LastOnly), 4);
+}
+
+#[test]
+fn the_first_of_two_short_measures_that_make_one_is_an_upbeat_when_only_the_last_is_measured_from_its_barline()
+ {
+    assert_eq!(metric_level_among(&measures(&[1.0, 3.0, 1.0, 4.0]), 1, 0.0, ShortMeasures::LastOnly), 2);
+}
