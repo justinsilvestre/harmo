@@ -103,6 +103,9 @@ pub enum Alternative {
     /// With `TonicBass`: the dominant is ruled out over the tonic bass where it begins there as well as where it is
     /// held, and a leading-tone chord of the same tonic with it (KPA p. 198).
     TonicBassEntry = 268435456,
+    /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
+    /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
+    LoweredSeventhPoints = 2147483648,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

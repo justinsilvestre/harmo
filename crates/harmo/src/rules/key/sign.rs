@@ -190,6 +190,23 @@ fn points_from(chord: Chord, held: Key, new: Key) -> bool {
     };
     readings.is_empty() && is_opening_chord(chord, new)
         || readings.iter().any(toward) && !readings.iter().any(|f| f.category == Category::Diatonic)
+        || is_on(Alternative::LoweredSeventhPoints) && is_borrowed_seventh_toward(chord, held, new)
+}
+
+/// Reports whether the key held, major, reads the chord only as borrowed by way of its lowered seventh degree, and
+/// the new key is its subdominant key, whose scale is the key held's with that degree lowered: "least common are
+/// those [borrowed chords] that use ♭7̂: ♭III and ♭VII", which "are by no means commonly encountered" (Kostka, Payne
+/// and Almén 2023, pp. 362–363), while the subdominant key is closely related, its signature one flat more (p. 300),
+/// as F major is ♭VII in G and IV in C.
+pub fn is_borrowed_seventh_toward(chord: Chord, held: Key, new: Key) -> bool {
+    let subdominant = Key::new(held.tonic - 1, crate::theory::key::Mode::Major);
+    let borrowed = |f: &crate::engine::model::Function| f.category == Category::Mixture;
+    let readings = interpret(held, chord);
+    let only_borrowed = readings.iter().any(borrowed)
+        && readings.iter().all(|f| borrowed(f) || f.category == Category::Applied);
+    let uses_lowered_seventh = chord.member_index(held.tonic - 2).is_some();
+    let major = held.mode == crate::theory::key::Mode::Major;
+    major && new == subdominant && only_borrowed && uses_lowered_seventh && is_diatonic_chord(chord, new)
 }
 
 /// Returns the key an augmented sixth chord brings in where it opens on the slice, from the members sounding there
@@ -366,5 +383,23 @@ mod tests {
     fn a_chord_named_with_an_accidental_that_does_not_sound_brings_no_key() {
         let reading = diatonic(chord("F#", Quality::Diminished), key("G", "major"));
         assert_eq!(sign_after_c(None, reading, &[("A", 57), ("C", 60)]), None);
+    }
+
+    #[test]
+    fn the_lowered_seventh_chord_of_a_major_key_points_to_its_subdominant_key() {
+        let (g, c) = (key("G", "major"), key("C", "major"));
+        assert!(is_borrowed_seventh_toward(chord("F", Quality::Major), g, c));
+    }
+
+    #[test]
+    fn a_borrowed_chord_without_the_lowered_seventh_points_nowhere() {
+        let (g, c) = (key("G", "major"), key("C", "major"));
+        assert!(!is_borrowed_seventh_toward(chord("C", Quality::Minor), g, c));
+    }
+
+    #[test]
+    fn the_lowered_seventh_chord_points_to_no_other_key_than_the_subdominant() {
+        let (g, a_minor) = (key("G", "major"), key("A", "minor"));
+        assert!(!is_borrowed_seventh_toward(chord("F", Quality::Major), g, a_minor));
     }
 }
