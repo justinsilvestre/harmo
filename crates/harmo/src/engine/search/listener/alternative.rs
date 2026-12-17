@@ -90,12 +90,6 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
-    /// Decision 9: a held bass that is the root of the chord the notes state over it is no pedal of the chord held,
-    /// which is not kept over it.
-    PedalRoot = 134217728,
-    /// Decision 9, open point: the chord held is kept over a held bass only where the bass is its own root, beside
-    /// `PedalRoot`.
-    PedalOwnRoot = 268435456,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
