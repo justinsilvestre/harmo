@@ -17,6 +17,7 @@ mod moment_causality;
 mod offer;
 mod offer_order;
 mod offered;
+mod pedal_root_properties;
 mod phrase;
 mod practical;
 mod practice_explained;

@@ -9,7 +9,8 @@
 //! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`), the ninth above a
 //!   seventh chord's root aside (`is_ninth`);
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
-//!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`).
+//!   pedal point, a held bass that is not the root of the chord stated over it where `listener_pedal_root` is on,
+//!   or from its first slice, and the bass moves before they stop stating it (`change`).
 
 pub mod change;
 pub mod stated;
@@ -32,6 +33,8 @@ pub enum Ruled {
     UnansweredAnticipation,
     /// The notes state another chord while the chord goes on, over a bass that came or left by leap.
     ChangeByLeap,
+    /// The notes state another chord over a held bass that is its root, which is no pedal of the chord.
+    ChangeOverRoot,
     /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
     /// not return.
     ChangeNotReturned,
@@ -47,6 +50,7 @@ impl Ruled {
             Ruled::NoKind => "no kind",
             Ruled::UnansweredAnticipation => "anticipates no chord",
             Ruled::ChangeByLeap => "another chord over a leaping bass",
+            Ruled::ChangeOverRoot => "another chord over its own root held",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
         }
     }
@@ -56,9 +60,19 @@ impl Ruled {
 /// where the slice opens the segment), or why the notes rule the chord out. The context's members heard must
 /// include the slice's.
 pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, Ruled> {
+    hear_by(context, before, change::Pedal::switched())
+}
+
+/// Returns what the listener holds of the context's chord after its slice, as `hear` does, with the test of which
+/// held basses are pedals given.
+pub fn hear_by(
+    context: &ChordSliceContext,
+    before: ChordListening,
+    pedal: change::Pedal,
+) -> Result<ChordListening, Ruled> {
     let change = match context.is_opening {
         true => Ok(change::enter(context)),
-        false => change::follow(context, before.change),
+        false => change::follow_by(context, before.change, pedal),
     };
     if let Some(missing) = stated::missing(context, change.unwrap_or(None)) {
         return Err(Ruled::Unstated(missing));

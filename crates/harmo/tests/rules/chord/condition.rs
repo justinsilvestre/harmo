@@ -7,7 +7,8 @@ mod unresolved;
 use harmo::engine::chord::hooks::{ChordSliceContext, members_sounding};
 use harmo::engine::chord::listening::ChordListening;
 use harmo::pitch::tpc_from_name;
-use harmo::rules::chord::condition::{Ruled, hear};
+use harmo::rules::chord::condition::change::Pedal;
+use harmo::rules::chord::condition::{Ruled, hear_by};
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
 
@@ -53,12 +54,24 @@ pub fn hear_through(
     first: usize,
     last: usize,
 ) -> Result<ChordListening, Ruled> {
+    hear_through_by(slices, chord, first..=last, Pedal::AnyHeldBass)
+}
+
+/// Hears a chord whose segment opens at the first slice of `heard`, slice by slice through the rest, with the
+/// test of which held basses are pedals given.
+pub fn hear_through_by(
+    slices: &[Slice],
+    chord: Chord,
+    heard: std::ops::RangeInclusive<usize>,
+    pedal: Pedal,
+) -> Result<ChordListening, Ruled> {
     let (mut listening, mut members_heard) = (ChordListening::default(), 0);
-    for index in first..=last {
+    let first = *heard.start();
+    for index in heard {
         members_heard |= members_sounding(chord, &slices[index]);
         let mut context = ChordSliceContext::at(slices, index, chord, index == first);
         context.members_heard = members_heard;
-        listening = hear(&context, listening)?;
+        listening = hear_by(&context, listening, pedal)?;
     }
     Ok(listening)
 }

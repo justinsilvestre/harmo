@@ -1,6 +1,7 @@
-use super::{Spec, chord, hear_through, slices};
+use super::{Spec, chord, hear_through, hear_through_by, slices};
 use harmo::engine::chord::listening::ChordListening;
 use harmo::rules::chord::condition::Ruled;
+use harmo::rules::chord::condition::change::Pedal;
 use harmo::theory::chord::Quality;
 
 const C_MAJOR: [Spec; 4] = [("C", 48, 1, true), ("E", 64, 2, true), ("G", 67, 3, true), ("C", 72, 4, true)];
@@ -95,4 +96,71 @@ fn embellishments_resolving_over_the_bass_settle_the_chord() {
 fn a_bass_moving_before_the_embellishments_resolve_rules_the_chord_out() {
     let passing = [("A", 45, 1, true), ("C", 60, 2, false), ("E", 64, 3, false), ("G", 67, 4, false)];
     assert_eq!(heard_from_six_four(&passing), Err(Ruled::ChangeNotReturned));
+}
+
+/// G major over the G of the six-four, held, its sixth and fourth resolving.
+const DOMINANT_OVER_G: [Spec; 4] =
+    [("G", 43, 1, false), ("B", 59, 2, true), ("D", 62, 3, true), ("G", 67, 4, false)];
+
+/// Hears C major from a six-four over G to G major over the G held, with the pedal test given.
+fn tonic_through_six_four(pedal: Pedal) -> Result<ChordListening, Ruled> {
+    let slices = slices(&[(0.0, &SIX_FOUR), (1.0, &DOMINANT_OVER_G)]);
+    hear_through_by(&slices, chord("C", Quality::Major), 0..=1, pedal)
+}
+
+#[test]
+fn any_held_bass_keeps_the_tonic_over_the_dominant_after_a_six_four() {
+    assert!(tonic_through_six_four(Pedal::AnyHeldBass).unwrap().change.is_some());
+}
+
+#[test]
+fn a_held_bass_that_is_the_dominants_root_lets_the_tonic_go() {
+    assert_eq!(tonic_through_six_four(Pedal::NotRootOfOther), Err(Ruled::ChangeOverRoot));
+}
+
+/// C major over C, F major over the C held, then G major over it: the subdominant first, its root not the bass,
+/// then a chord whose root is the bass.
+const F_OVER_C: [Spec; 4] =
+    [("C", 48, 1, false), ("F", 65, 2, true), ("A", 69, 3, true), ("C", 72, 4, false)];
+
+/// Hears C major, then F major over the C held, then `third`, with the pedal test given.
+fn over_tonic_pedal(third: &[Spec], last: usize, pedal: Pedal) -> Result<ChordListening, Ruled> {
+    let slices = slices(&[(0.0, &C_MAJOR), (1.0, &F_OVER_C), (2.0, third)]);
+    hear_through_by(&slices, chord("C", Quality::Major), 0..=last, pedal)
+}
+
+#[test]
+fn a_chord_whose_root_is_not_the_held_bass_keeps_the_chord_held() {
+    assert!(over_tonic_pedal(&C_MAJOR, 1, Pedal::NotRootOfOther).unwrap().change.is_some());
+}
+
+/// E minor over the G held from the six-four, its fourth resolved before its sixth.
+const E_MINOR_OVER_G: [Spec; 4] =
+    [("G", 43, 1, false), ("B", 59, 2, true), ("E", 64, 3, false), ("G", 67, 4, false)];
+
+#[test]
+fn a_chord_whose_root_is_the_held_bass_ends_the_pedal_while_a_change_is_in_play() {
+    let slices = slices(&[(0.0, &SIX_FOUR), (1.0, &E_MINOR_OVER_G), (2.0, &DOMINANT_OVER_G)]);
+    assert_eq!(
+        hear_through_by(&slices, chord("C", Quality::Major), 0..=2, Pedal::NotRootOfOther),
+        Err(Ruled::ChangeOverRoot)
+    );
+}
+
+#[test]
+fn the_own_root_variant_lets_the_tonic_go_over_the_fifth_of_a_six_four() {
+    let slices = slices(&[(0.0, &SIX_FOUR), (1.0, &F_OVER_C_IN_G)]);
+    assert_eq!(
+        hear_through_by(&slices, chord("C", Quality::Major), 0..=1, Pedal::OwnRootOnly),
+        Err(Ruled::ChangeOverRoot)
+    );
+}
+
+/// F major's third and root over the G held from the six-four: a chord whose root is not the bass.
+const F_OVER_C_IN_G: [Spec; 4] =
+    [("G", 43, 1, false), ("C", 60, 2, false), ("F", 65, 3, true), ("A", 69, 4, true)];
+
+#[test]
+fn the_own_root_variant_keeps_the_tonic_over_its_own_root() {
+    assert!(over_tonic_pedal(&C_MAJOR, 1, Pedal::OwnRootOnly).unwrap().change.is_some());
 }

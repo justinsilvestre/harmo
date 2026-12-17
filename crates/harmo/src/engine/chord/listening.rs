@@ -59,6 +59,9 @@ pub struct ChangeInPlay {
     /// The pitch classes of the members of the other chord, and of any chord the notes have stated since while
     /// the change is in play, as a set of bits.
     pub other: u16,
+    /// Whether the other chord came over a held bass that is no root of a chord the notes stated, so that a chord
+    /// stated over it later whose root it is ends the pedal (decision 9). Set only with `listener_pedal_root` on.
+    pub over_pedal: bool,
 }
 
 impl ChordListening {
