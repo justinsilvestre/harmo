@@ -3,7 +3,7 @@
 
 use super::line_notes::{Line, LineNotes, Strike, line_of};
 use crate::rules::chord::nonchord_tone::{Motion, motion};
-use crate::score::slicing::{Slice, SliceNote};
+use crate::score::slicing::Slice;
 
 /// What a line's figures show: the implied voices and the ends of turns.
 #[derive(Clone, Debug, Default)]
@@ -58,16 +58,12 @@ pub enum StruckBetween {
     Ignored,
     /// Any note struck in another line.
     AnyNote,
-    /// Two or more pitch classes struck together in other lines at pitches those lines did not sound just before: a
-    /// melody doubled in octaves strikes one.
-    TwoNewPitches,
 }
 
 impl StruckBetween {
     pub fn from_setting(value: f64) -> StruckBetween {
         match value as i64 {
             1 => StruckBetween::AnyNote,
-            2 => StruckBetween::TwoNewPitches,
             _ => StruckBetween::Ignored,
         }
     }
@@ -76,7 +72,6 @@ impl StruckBetween {
         match self {
             StruckBetween::Ignored => 0.0,
             StruckBetween::AnyNote => 1.0,
-            StruckBetween::TwoNewPitches => 2.0,
         }
     }
 }
@@ -161,16 +156,6 @@ impl Figure<'_> {
             match self.struck_between {
                 StruckBetween::Ignored => false,
                 StruckBetween::AnyNote => others.count() > 0,
-                StruckBetween::TwoNewPitches => {
-                    let before = &self.slices[at - 1].notes;
-                    let is_new =
-                        |n: &&SliceNote| !before.iter().any(|b| line_of(b) == line_of(n) && b.midi == n.midi);
-                    let mut pitch_classes: Vec<i32> =
-                        others.filter(is_new).map(|n| n.midi.rem_euclid(12)).collect();
-                    pitch_classes.sort_unstable();
-                    pitch_classes.dedup();
-                    pitch_classes.len() >= 2
-                }
             }
         })
     }
