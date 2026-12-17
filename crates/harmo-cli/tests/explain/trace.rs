@@ -1,0 +1,204 @@
+//! End-to-end tests of `explain --trace`: that what the trace says of a reading agrees with what the listener engine
+//! held and offered, on the test fixtures, and that recording it changes nothing the search does.
+
+use harmo::engine::search::analyze;
+use harmo::engine::search::listener::trace::conditions::{self, Basis};
+use harmo::engine::search::listener::trace::{self, Fate, Record, Target};
+use harmo::heard::{Heard, lagged_slice};
+use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offered::holders::offered_sourced;
+use harmo::rules::chord::condition::Ruled;
+use harmo::rules::chord::condition::stated::Missing;
+use harmo::rules::key::in_play::Sign;
+use harmo::score::model::Score;
+use harmo::score::musicxml::read_score;
+use harmo::theory::label::Label;
+use harmo_cli::analyze::{ScoreSearch, search_score};
+use harmo_cli::args::Args;
+use harmo_cli::explain::trace::steps::lines;
+use harmo_cli::explain::trace::traced;
+use harmo_cli::explain::trace::words::Music;
+use std::path::Path;
+
+const FIXTURES: [&str; 2] = ["cadence.musicxml", "modulation.musicxml"];
+
+/// How many quarter notes after a moment the listener first hears it, as `analyze` and the viewer offer it.
+const EARLY_LAG: f64 = 2.0;
+
+pub fn listener_args() -> Args {
+    let words = ["explain", "--listener-state", "1", "--offer-by-states", "1"];
+    Args::parse(words.into_iter().map(String::from))
+}
+
+/// The fixture read and searched by the listener engine, its readings offered as the bench judges them.
+pub fn searched(fixture: &str) -> (Score, ScoreSearch) {
+    let path = format!("{}/../../tests/fixtures/{fixture}", env!("CARGO_MANIFEST_DIR"));
+    let score = read_score(Path::new(&path)).unwrap();
+    let mut search = search_score(&listener_args(), &score).unwrap();
+    search.config = search.config.settled();
+    (score, search)
+}
+
+/// The readings offered for the moment of slice `at`, `lag` quarter notes after it.
+pub fn offered(search: &ScoreSearch, at: usize, lag: f64) -> Vec<Label> {
+    let heard = Heard::at(&search.analysis, &search.slices, at, lag);
+    let offers = &search.config.offers;
+    let pool = OfferPool::for_offers(&heard, offers);
+    let offered = pool.map(|pool| offered_sourced(&heard, &pool, offers)).unwrap_or_default();
+    offered.into_iter().map(|(_, label, _)| label).collect()
+}
+
+/// Each moment of the fixture with each reading offered for it, as the bench judges them or as first heard.
+pub fn cases(search: &ScoreSearch) -> Vec<(usize, Label)> {
+    let mut cases = Vec::new();
+    for at in 0..search.slices.len() {
+        let mut labels = offered(search, at, search.config.offers.offer_lag);
+        for label in offered(search, at, EARLY_LAG) {
+            if !labels.contains(&label) {
+                labels.push(label);
+            }
+        }
+        cases.extend(labels.into_iter().map(|label| (at, label)));
+    }
+    cases
+}
+
+#[test]
+fn the_trace_calls_a_reading_offered_exactly_where_it_is_offered() {
+    let mut kinds = (0, 0);
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        for (at, label) in cases(&search) {
+            let traced = traced(&listener_args(), (&score, &search), at, label).unwrap();
+            let music = Music { score: &score, slices: &search.slices };
+            let says_offered = lines(&traced, music)[0].contains(": offered when");
+            let is_offered = offered(&search, at, search.config.offers.offer_lag).contains(&label);
+            assert_eq!(says_offered, is_offered, "{fixture} at slice {at}: {}", label.figure());
+            if is_offered { kinds.0 += 1 } else { kinds.1 += 1 }
+        }
+    }
+    assert!(kinds.0 > 0 && kinds.1 > 0, "offered and unoffered readings both traced: {kinds:?}");
+}
+
+/// Reports whether an interpretation stored after slice `after` gives the moment `at` the target's chord in its key,
+/// in its own history.
+fn holds_after(search: &ScoreSearch, target: &Target, after: usize) -> bool {
+    let layers = &search.analysis.layers;
+    let stored: Vec<_> = layers.key.ranking(after).map(|r| r.iter().collect()).unwrap_or_default();
+    stored.into_iter().any(|id| {
+        let mut path = layers.key.path_back(id).map(|h| layers.segment(h));
+        path.find(|s| s.heard.start as usize <= target.at).is_some_and(|s| target.holds_chord(&s.label()))
+    })
+}
+
+/// The slice at which the trace says the last interpretations holding the reading were ruled out after the moment.
+fn ruled_out_after(record: &Record) -> Option<usize> {
+    let after = record.onward.iter().filter(|o| o.slice > record.target.at);
+    after.into_iter().find(|o| o.states == 0).map(|o| o.slice)
+}
+
+#[test]
+fn a_reading_the_trace_calls_ruled_out_after_the_moment_is_in_no_state_held_after_that_place() {
+    let mut checked = 0;
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        for (at, label) in cases(&search) {
+            let record = traced(&listener_args(), (&score, &search), at, label).unwrap().record;
+            if let Some(slice) = ruled_out_after(&record) {
+                assert!(!holds_after(&search, &record.target, slice), "{fixture} at slice {at}");
+                checked += 1;
+            }
+        }
+    }
+    assert!(checked > 0, "some reading traced is ruled out after its moment");
+}
+
+#[test]
+fn a_reading_the_trace_follows_to_the_moment_is_held_there() {
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        for (at, label) in cases(&search) {
+            let record = traced(&listener_args(), (&score, &search), at, label).unwrap().record;
+            let followed = record.onward.iter().find(|o| o.slice == at).is_some_and(|o| o.own > 0);
+            assert_eq!(followed, holds_after(&search, &record.target, at), "{fixture} at slice {at}");
+        }
+    }
+}
+
+#[test]
+fn recording_a_trace_changes_nothing_the_search_holds() {
+    for fixture in FIXTURES {
+        let (_, search) = searched(fixture);
+        let (slices, rules, engine) = (&search.slices, &search.rules, &search.config.offers.engine);
+        let reading = offered(&search, slices.len() / 2, EARLY_LAG)[0];
+        let until = lagged_slice(slices, slices.len() / 2, search.config.offers.offer_lag);
+        trace::start(Target { reading, at: slices.len() / 2, from: 0, until });
+        let recorded = analyze(slices, rules, engine);
+        trace::finish();
+        let rankings = |analysis: &harmo::engine::search::Analysis| -> Vec<Vec<_>> {
+            (0..slices.len()).map(|s| analysis.layers.key.ranking(s).unwrap().iter().collect()).collect()
+        };
+        assert_eq!(rankings(&recorded), rankings(&search.analysis), "{fixture}");
+    }
+}
+
+/// The highest decision number of docs/design/listener-state.md: the last item of its list of decisions.
+fn decisions_in_design() -> u8 {
+    let path = format!("{}/../../docs/design/listener-state.md", env!("CARGO_MANIFEST_DIR"));
+    let design = std::fs::read_to_string(path).unwrap();
+    let list = design.split("## Decisions the sources do not settle").nth(1).unwrap();
+    let numbers = list.lines().filter_map(|line| line.split_once(". **")?.0.trim().parse::<u8>().ok());
+    numbers.max().unwrap()
+}
+
+#[test]
+fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
+    let ruled = [
+        Ruled::Unstated(Missing::Root),
+        Ruled::Unstated(Missing::Seventh),
+        Ruled::Unstated(Missing::Fifth),
+        Ruled::Unstated(Missing::Altered),
+        Ruled::NoKind,
+        Ruled::UnansweredAnticipation,
+        Ruled::ChangeByLeap,
+        Ruled::ChangeNotReturned,
+    ];
+    let fates = [
+        Fate::Held,
+        Fate::Answer,
+        Fate::Merged,
+        Fate::NoEntry { line: false },
+        Fate::NoEntry { line: true },
+        Fate::OpeningScale,
+        Fate::OpeningSettled,
+        Fate::OpeningKeyLacks,
+        Fate::KeyOutOfPlay,
+        Fate::PivotUnborne,
+    ];
+    let signs = [
+        Sign::Applied,
+        Sign::TonicSixFour,
+        Sign::TonicAfterDominant,
+        Sign::Direct,
+        Sign::RelativeDominant,
+        Sign::Subtonic,
+        Sign::AugmentedSixth,
+    ];
+    let all = (fates.into_iter().chain(ruled.map(Fate::Ruled)).map(conditions::of_fate))
+        .chain(signs.map(conditions::of_sign))
+        .chain([
+            conditions::OPENING_READING,
+            conditions::CONFIRMED,
+            conditions::BORNE_OUT,
+            conditions::KEY_HEARD,
+        ]);
+    let highest = decisions_in_design();
+    for condition in all {
+        let cites = match condition.basis {
+            Basis::Decision(n) => (1..=highest).contains(&n),
+            Basis::Principle(n) => (1..=5).contains(&n),
+            Basis::None => true,
+        };
+        assert!(cites, "{} cites {:?}", condition.code, condition.basis);
+    }
+}

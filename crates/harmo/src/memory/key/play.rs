@@ -16,6 +16,7 @@
 
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
+use crate::engine::search::listener::trace::{self, Settle};
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
@@ -333,7 +334,11 @@ impl One {
         let heard = Heard { chord, members, bass, slices, index: at };
         let before = self.settle(slices, at, start).past_applied(at == start, slices, at);
         let mut play = One { lead: lead_of(chord, bass, members), ..before };
-        play.opening &= !settles(before.lead, &heard, before.established);
+        let settled = settles(before.lead, &heard, before.established);
+        if settled && before.opening {
+            trace::settle_way(at, before.established, Settle::TonicAfterDominant);
+        }
+        play.opening &= !settled;
         let (held, local) = (before.established, before.in_play);
         let own_tonic = local.is_some_and(|local| is_local_tonic(&heard, local));
         // The key on a minor key's lowered seventh is a sign against a minor key heard as a key; an opening reading
@@ -347,6 +352,9 @@ impl One {
             }
             _ => sign,
         };
+        if let Some((key, sign)) = sign {
+            trace::sign((start, at), key, sign, chord);
+        }
         if let Some((key, Sign::AugmentedSixth)) = sign
             && crate::engine::search::listener::fires::is_on()
         {
@@ -390,6 +398,7 @@ impl One {
                     && before.opening =>
             {
                 print_settled_on_local((held, local), (slices, start, at));
+                trace::settle_way(at, local, Settle::CadenceInLocal);
                 One {
                     established: settle_mode(local, &heard),
                     in_play: None,
@@ -418,6 +427,9 @@ impl One {
                 play
             }
             Some(key) if key.tonic == held.tonic => {
+                if before.opening {
+                    trace::settle_way(at, held, Settle::Cadence);
+                }
                 One { in_play: None, cadence_open: false, opening: false, tonicized: Tonicized::No, ..play }
             }
             _ => play,
@@ -438,6 +450,7 @@ impl One {
                 if has_accidental_ahead(local, self.established, slices, at) {
                     One { cadence_open: false, ..self }
                 } else {
+                    trace::confirmed(at, local);
                     self.confirmed()
                 }
             }

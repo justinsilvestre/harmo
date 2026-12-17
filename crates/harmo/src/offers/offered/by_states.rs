@@ -20,6 +20,9 @@ use crate::offers::offer::pool::OfferPool;
 use crate::theory::label::Label;
 use answers::open_answers;
 
+/// Where the listener states offer the readings of a moment.
+pub const BY_STATES_CODE: &str = concat!(file!(), ":", line!());
+
 /// A reading offered, with its holder and the step of the offering that added it.
 pub type Sourced = (KeyHypothesisId, Label, &'static str);
 
@@ -80,6 +83,7 @@ fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<S
             }
             None => lacks_identifying_member(heard, config.offer_filter, &candidate),
         };
+        crate::engine::search::listener::trace::offer_lacks(heard.now(), label, lacks);
         if !lacks {
             held.push((hypothesis, label, if pool.is_merged(hypothesis) { "past" } else { "held" }));
         }

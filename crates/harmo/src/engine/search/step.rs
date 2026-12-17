@@ -121,19 +121,21 @@ impl Search<'_> {
         }
     }
 
-    /// Tells the probe's watch of a new reading proposed: after how many held hypotheses it opens, and what kept
-    /// it from opening after the others.
+    /// Tells the probe's watch and the trace of a new reading proposed: after how many held hypotheses it opens,
+    /// and what kept it from opening after the others.
     fn watch_opening(&self, moment: &Moment, opening: &Opening, exits: &Exits, parents: usize) {
         let r = opening.reading;
         let label =
             crate::theory::label::Label::new(r.function.key, r.function.tonicized, r.chord, opening.bass);
         let view = self.view(exits, moment);
+        let outcomes: Vec<_> = (0..exits.keys.len()).map(|p| view.tested(p, opening)).collect();
         let mut tested = std::collections::BTreeMap::new();
-        for p in 0..exits.keys.len() {
-            let name = view.tested(p, opening).map_or("open".to_string(), |o| format!("{o:?}"));
+        for outcome in &outcomes {
+            let name = outcome.map_or("open".to_string(), |o| format!("{o:?}"));
             *tested.entry(name).or_insert(0) += 1;
         }
         crate::engine::search::listener::watch::opening(moment, &label, parents, &tested);
+        crate::engine::search::listener::trace::opening(moment, label, parents, outcomes);
     }
 
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.
@@ -149,6 +151,11 @@ impl Search<'_> {
         let mut leads: Vec<(&Opening, Predecessor)> = Vec::new();
         for opening in &proposals.openings {
             let parents: Vec<_> = predecessors(opening).collect();
+            if crate::engine::search::listener::trace::is_on()
+                && !crate::engine::search::listener::watch::is_on()
+            {
+                self.watch_opening(moment, opening, exits, parents.len());
+            }
             if crate::engine::search::listener::watch::is_on() {
                 self.watch_opening(moment, opening, exits, parents.len());
                 let merges: Vec<(KeyHypothesisId, Vec<KeyHypothesisId>)> = (parents.iter())

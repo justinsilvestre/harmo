@@ -25,3 +25,9 @@ serde_json.workspace = true
 [[test]]
 name = "tests"
 path = "tests/lib.rs"
+
+# The agreement of `explain --trace` with the probe's watch, alone in its process: the watch is shared by every
+# search a process runs, so the other tests' searches would count in it.
+[[test]]
+name = "trace_watch"
+path = "tests/explain/trace_watch.rs"

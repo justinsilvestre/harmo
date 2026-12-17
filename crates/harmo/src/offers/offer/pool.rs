@@ -273,6 +273,20 @@ impl OfferPool {
             })
             .collect();
         let any_borne_out = borne.iter().flatten().any(|&borne| borne);
+        if crate::engine::search::listener::trace::is_on() {
+            for (entry, in_play) in entries.iter().zip(&in_play) {
+                let span = |(span, &in_play): (&Span, &bool)| {
+                    (span.start, span.end, in_play, is_borne_out(entry.label, (span.start, span.end)))
+                };
+                let spans = entry.spans.iter().zip(in_play).map(span).collect();
+                crate::engine::search::listener::trace::offer_entry(
+                    heard.now(),
+                    entry.label,
+                    spans,
+                    any_borne_out,
+                );
+            }
+        }
         let mut kept: Vec<(KeyHypothesisId, Option<Label>)> = Vec::new();
         let mut members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>> = FastHashMap::default();
         for ((entry, borne), in_play) in entries.iter().zip(borne).zip(in_play) {

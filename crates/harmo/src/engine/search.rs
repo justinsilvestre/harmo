@@ -350,6 +350,14 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
                 };
                 listener::watch::dropped(&pending, &moment, &pending.key.hypotheses, &kept, &fate);
             }
+            if listener::trace::is_on() {
+                let line = heard.as_ref().is_some_and(|heard| heard.line.is_some());
+                let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
+                    let ruled = heard.as_ref().and_then(|heard| heard.ruled[h.reads.0 as usize]);
+                    listener::trace::chord_fate(ruled, line)
+                };
+                listener::trace::dropped(&pending, &moment, (&pending.key.hypotheses, &kept), &fate);
+            }
             if config.listener_state {
                 let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
                 config.listener_order.apply(&mut kept, index);
@@ -412,6 +420,9 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let extended: Vec<Option<KeyHypothesisId>> =
             kept.iter().map(|h| (h.parent != h.previous).then_some(h.parent)).collect();
         (beam, detail) = commit(&mut layers, &pending.chord, kept, kept_detail);
+        if listener::trace::is_on() {
+            listener::trace::committed(&Moment { slices, index, layers: &layers }, &beam);
+        }
         if !config.listener_state {
             states_held = beam.len();
         }

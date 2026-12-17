@@ -209,6 +209,17 @@ fn settled_offers(offer_context: &OfferContext, context: &Context) -> OffersOutp
     offers_output(&OfferContext { heard: &heard, config: &config, ..*offer_context })
 }
 
+/// Returns the document's account of one span, as `build_output` gives each span of the reading ranked first at the
+/// end, for a span of another interpretation.
+pub fn segment_document(
+    (score, slices): (&Score, &[Slice]),
+    (analysis, rules): (&Analysis, &RuleSet),
+    config: &OfferConfig,
+    segment: &SegmentReading,
+) -> SegmentOutput {
+    segment_output(segment, &Context { score, slices, analysis, rules, config })
+}
+
 fn segment_output(segment: &SegmentReading, context: &Context) -> SegmentOutput {
     let reading = reading_output(&segment.label, segment.reading.function.category);
     let at = segment.slices.0;

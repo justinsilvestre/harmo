@@ -57,10 +57,27 @@ pub fn rule_out(pending: &Pending, stated: Vec<Stated>, moment: &Moment) -> (Vec
     if !in_play.contains(&true) {
         return (stated, 0);
     }
+    if super::trace::is_on() {
+        note_why_out(pending, &stated, &in_play, (slices, index));
+    }
     let kept: Vec<Stated> =
         stated.into_iter().zip(in_play).filter_map(|(s, kept)| kept.then_some(s)).collect();
     let dropped = before - kept.len();
     (kept, dropped)
+}
+
+/// Notes for the trace why each hypothesis left out names its chord in a key out of play: a key the opening reading's
+/// scale does not hold, a key out of play, or a common chord's key whose sign has not come.
+fn note_why_out(pending: &Pending, stated: &[Stated], in_play: &[bool], at: (&[Slice], usize)) {
+    for (s, _) in stated.iter().zip(in_play).filter(|(_, kept)| !**kept) {
+        let (before, after) = (s.1.1, s.1.0.play);
+        let fate = match is_in_play(pending, s, at) {
+            true => super::trace::Fate::PivotUnborne,
+            false if before.opening && after.opening => super::trace::Fate::OpeningKeyLacks,
+            false => super::trace::Fate::KeyOutOfPlay,
+        };
+        super::trace::note(&s.0, fate);
+    }
 }
 
 fn is_in_play(

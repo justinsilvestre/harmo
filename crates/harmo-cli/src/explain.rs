@@ -4,18 +4,20 @@
 pub mod merge;
 pub mod moment;
 pub mod path;
+pub mod trace;
 pub mod unheld;
 
 use crate::analyze::{ScoreSearch, search_score, search_score_with};
 use crate::args::Args;
 use harmo::engine::parents::PARENTS_CODE;
-use harmo::engine::path::settled_segments;
+use harmo::engine::path::{SegmentReading, segment_covering, settled_segments};
 use harmo::engine::search::KeptReading;
 use harmo::engine::search::pruning::PRUNING_CODE;
 use harmo::offers::offer::filter::FILTER_CODE;
 use harmo::offers::offered::holders::OFFER_CODE;
 use harmo::output::analysis::{AnalysisOutput, SegmentOutput};
-use harmo::output::analysis::{ReadingOutput, reading_output};
+use harmo::output::analysis::{ReadingOutput, reading_output, segment_document};
+use harmo::output::offers::JointOfferOutput;
 use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
 use harmo_bench::runner::EvalConfig;
@@ -77,24 +79,28 @@ pub fn run(args: &Args) -> Result<(), String> {
     if args.value("offer-lag").is_none() {
         search.config = search.config.settled();
     }
-    let document = search.output(&score);
+    let mut document = search.output(&score);
     let at = search
         .slices
         .iter()
         .rposition(|s| s.start <= time + 1e-6)
         .ok_or_else(|| format!("no music begins by {place}"))?;
-    let settled = settled_segments(&search.analysis, &search.slices);
-    let segment = settled
-        .iter()
-        .position(|s| s.slices.0 <= at && at < s.slices.1)
+    let (segment, held) = covering_segment(&search, (&score, &mut document), at)
         .ok_or_else(|| format!("no reading covers {place}: the score sounds no notes there"))?;
-    let named = args.value("reading").map(as_figure_in_key);
+    let moment = Moment { search: &search, score: &score, at };
+    let moment_output = moment.output(&held);
+    let by_states = search.config.offers.offer_by_states && search.config.offers.engine.listener_state;
+    let first_offered =
+        |offer: &JointOfferOutput| format!("{} in {}", offer.reading.figure, offer.reading.key);
+    let named = args.value("reading").map(as_figure_in_key).or_else(|| match by_states {
+        true => moment_output.offered.joint.first().map(first_offered),
+        false => None,
+    });
     let reading = named.as_deref();
     let wanted = |label: &Label| match reading {
         Some(name) => is_named(&reading_output(label, harmo::engine::model::Category::Diatonic), name),
-        None => *label == settled[segment].label,
+        None => *label == held.label,
     };
-    let moment = Moment { search: &search, score: &score, at };
     let offer_lag = search.config.offers.offer_lag;
     let forced_search: RefCell<Option<ScoreSearch>> = RefCell::new(None);
     let forced = |kept: KeptReading| {
@@ -107,7 +113,6 @@ pub fn run(args: &Args) -> Result<(), String> {
         *forced_search.borrow_mut() = Some(search);
         held
     };
-    let moment_output = moment.output(&settled[segment]);
     let heard_first = &document.segments[segment].reading;
     let is_offered = moment_output.offered.joint.iter().any(|offer| match reading {
         Some(name) => is_named(&offer.reading, name),
@@ -128,7 +133,10 @@ pub fn run(args: &Args) -> Result<(), String> {
         early: (early_lag != search.config.offers.offer_lag).then(|| moment.offered_after(early_lag)),
         sources: args.has("sources"),
         code: args.has("code"),
-        decisions: decisions(&document.segments[segment], &search.config),
+        decisions: match by_states {
+            true => listener_decisions(&search, at),
+            false => decisions(&document.segments[segment], &search.config),
+        },
     };
     let json = serde_json::to_string(&request).map_err(|e| e.to_string())?;
     let script = std::env::temp_dir().join(format!("harmo-explain-{}.cjs", std::process::id()));
@@ -159,7 +167,62 @@ pub fn run(args: &Args) -> Result<(), String> {
             ),
         }
     }
+    if args.has("trace") {
+        trace::print(args, (&score, &search), at, (reading, held.label));
+    }
     Ok(())
+}
+
+/// Returns the span that holds slice `at` and its place among the document's spans: the span of the reading ranked
+/// first at the end, or, where that interpretation began after the moment, as the listener engine's may after every
+/// interpretation held was ruled out, the span of the first interpretation held after the moment's slice, added to the
+/// document.
+fn covering_segment(
+    search: &ScoreSearch,
+    (score, document): (&harmo::score::model::Score, &mut AnalysisOutput),
+    at: usize,
+) -> Option<(usize, SegmentReading)> {
+    let settled = settled_segments(&search.analysis, &search.slices);
+    if let Some(index) = settled.iter().position(|s| s.slices.0 <= at && at < s.slices.1) {
+        return Some((index, settled[index].clone()));
+    }
+    let first = search.analysis.layers.key.ranking(at)?.first()?;
+    let held = segment_covering(&search.analysis, &search.slices, first, at)?;
+    let analysis = (&search.analysis, &search.rules);
+    let output = segment_document((score, &search.slices), analysis, &search.config.offers, &held);
+    document.segments.push(output);
+    Some((document.segments.len() - 1, held))
+}
+
+/// The decisions of the search that holds a listener state that bear on what is offered at the moment: how it holds
+/// interpretations, and how it offers the readings of a moment. Neither margin, count nor score has a part in them.
+fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
+    let layers = &search.analysis.layers;
+    let held_after = |slice: usize| layers.key.ranking(slice).map_or(0, |ranking| ranking.len());
+    let until = harmo::heard::lagged_slice(&search.slices, at, search.config.offers.offer_lag);
+    vec![
+        Decision {
+            name: "holding by state",
+            detail: format!(
+                "after each slice, the interpretations that leave the same listener state are held once, the first \
+                 proposed, and the others are kept as its pasts; an interpretation leaves only where a condition \
+                 in the notes rules it out, never by score (principle 5, decision 31); {} were held after the \
+                 moment's slice and {} at the report point",
+                held_after(at),
+                held_after(until)
+            ),
+            code: harmo::engine::search::listener::HOLD_CODE,
+        },
+        Decision {
+            name: "offering by state",
+            detail: "every reading of the moment that a state held at its slice gives it, on a way the music went \
+                     on to a state held at the report point, is offered where the notes bear it out and its key is \
+                     in play, each open question answered both ways; no margin, count or score decides what is \
+                     offered or its order (decisions 24, 31)"
+                .to_string(),
+            code: harmo::offers::offered::by_states::BY_STATES_CODE,
+        },
+    ]
 }
 
 /// Returns a reading named as the bench and its samples write it, `KEY: FIGURE`, as `FIGURE in KEY`; any other

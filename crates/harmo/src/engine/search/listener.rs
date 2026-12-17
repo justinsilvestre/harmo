@@ -22,6 +22,7 @@ pub mod opening;
 pub mod order;
 pub mod reading;
 pub mod state;
+pub mod trace;
 pub mod watch;
 
 use crate::engine::moment::Moment;
@@ -40,6 +41,9 @@ use state::Memories;
 pub const RULE_OVERRIDES: &[(&str, f32)] =
     &[("key.absent_tonic", 0.0), ("key.context_profile.natural_minor", 0.0), ("function.minor_scale", 1.0)];
 
+/// Where the search that holds a listener state holds one hypothesis per state.
+pub const HOLD_CODE: &str = concat!(file!(), ":", line!());
+
 /// Holds one of the hypotheses not ruled out for each listener state they leave, in the order the states were first
 /// proposed, each with the pasts merged into it and the keys in play in its state, and carries beside it the first
 /// proposed hypothesis of each other answer to the state's open questions (`answers`), given the keys that signs
@@ -54,12 +58,14 @@ pub fn hold(
     let mut memories = Memories::new(moment.layers, moment.slices);
     let proposed = kept.len();
     let stated: Vec<_> = kept.into_iter().map(|h| (h, memories.state(pending, &h))).collect();
-    let watched = watch::is_on();
+    let watched = watch::is_on() || trace::is_on();
     let ids = |s: &[opening::Stated]| s.iter().map(|s| s.0).collect::<Vec<_>>();
     let before_opening = if watched { ids(&stated) } else { Vec::new() };
     let (stated, mut ruled) = opening::rule_out(stated, moment.slice(), settled);
     let after_opening = if watched { ids(&stated) } else { Vec::new() };
     watch::dropped(pending, moment, &before_opening, &after_opening, &|_| "opening key".into());
+    trace::dropped(pending, moment, (&before_opening, &after_opening), &|_| trace::Fate::OpeningScale);
+    trace::opening_settled(moment.index, settled);
     let stated = match stated.is_empty() {
         true => stated,
         false => {
@@ -70,6 +76,7 @@ pub fn hold(
     };
     if watched {
         watch::dropped(pending, moment, &after_opening, &ids(&stated), &|_| "key out of play".into());
+        trace::dropped(pending, moment, (&after_opening, &ids(&stated)), &|_| trace::Fate::KeyOutOfPlay);
     }
     let mut stated = stated;
     fires::report_kept(pending, moment, &stated);
@@ -88,6 +95,7 @@ pub fn hold(
         watch_merge(pending, moment, &watched_states, &held);
     }
     let (held, beside) = answers::carry(held);
+    trace::held(pending, moment, &stated, (&held, &beside));
     if let Some(record) = record {
         record.record_held(&held.iter().map(|h| h.stated).collect::<Vec<_>>());
         let carried: Vec<_> = beside.iter().map(|(at, h)| (h.stated, *at)).collect();

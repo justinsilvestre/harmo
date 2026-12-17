@@ -49,8 +49,10 @@ pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (
         let is_settled = settled.contains(&s.1.0.play.established);
         if !undone && !fits(&s) {
             ruled.by_scale += 1;
+            super::trace::note(&s.0, super::trace::Fate::OpeningScale);
         } else if is_opening(&s) && !is_first(&s) && !settled.is_empty() && !is_settled {
             ruled.by_sign += 1;
+            super::trace::note(&s.0, super::trace::Fate::OpeningSettled);
         } else if is_first(&s) && !settled.is_empty() {
             super::fires::print_first("first_chord_settled", slice, s.1.0.play.established);
             // The key of the first chord stays held once another opening reading is settled.
