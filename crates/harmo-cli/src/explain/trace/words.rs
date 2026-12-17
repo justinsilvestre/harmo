@@ -25,8 +25,7 @@ impl Music<'_> {
     pub fn place(&self, slice: usize) -> String {
         let at = &self.slices[slice];
         let measure = &self.score.measures[at.measure];
-        let beat = ((at.start - measure.start + 1.0) * 100.0).round() / 100.0;
-        format!("m. {}, beat {beat}", measure.number)
+        format!("m. {}, beat {}", measure.number, beat(at.start - measure.start + 1.0))
     }
 
     /// Names the pitches sounding at a slice, lowest first, each once: "G, B, D and F".
@@ -54,6 +53,32 @@ impl Music<'_> {
                 format!("{}, where {notes} {verb}", self.place(slice))
             }
         }
+    }
+}
+
+/// Writes a beat counted in quarter notes as a musician would: "2", "4½", "1¾", "3⅓"; a fraction no vulgar fraction
+/// names stays a decimal.
+pub fn beat(beat: f64) -> String {
+    const FRACTIONS: [(f64, &str); 12] = [
+        (1.0 / 8.0, "⅛"),
+        (1.0 / 6.0, "⅙"),
+        (1.0 / 4.0, "¼"),
+        (1.0 / 3.0, "⅓"),
+        (3.0 / 8.0, "⅜"),
+        (1.0 / 2.0, "½"),
+        (5.0 / 8.0, "⅝"),
+        (2.0 / 3.0, "⅔"),
+        (3.0 / 4.0, "¾"),
+        (5.0 / 6.0, "⅚"),
+        (7.0 / 8.0, "⅞"),
+        (0.0, ""),
+    ];
+    let whole = (beat + 0.001).floor();
+    let part = beat - whole;
+    match FRACTIONS.iter().find(|(f, _)| (part - f).abs() < 0.005 || (part - 1.0 - f).abs() < 0.005) {
+        Some((f, _)) if *f == 0.0 && part > 0.5 => format!("{}", whole + 1.0),
+        Some((_, sign)) => format!("{whole}{sign}"),
+        None => format!("{}", (beat * 100.0).round() / 100.0),
     }
 }
 
@@ -181,7 +206,7 @@ pub fn show_code(line: &str, code: bool) -> &str {
 /// Writes a sentence whose condition a reader does not need, the condition's citation going with its decision and code,
 /// shown only under `--code`.
 pub fn quiet(sentence: &str, condition: &Condition) -> String {
-    format!("{}. · {}{}", sentence.trim_end_matches('.'), cited(condition), code(condition))
+    format!("{}.{}", sentence.trim_end_matches('.'), code(condition))
 }
 
 /// Writes a sentence with its condition: the sentence and the condition's citation, then its decision and code.

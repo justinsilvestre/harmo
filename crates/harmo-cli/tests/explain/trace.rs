@@ -439,3 +439,14 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
     }
     assert!(checked > 0 && locals > 0, "{checked} told, {locals} by a local key");
 }
+
+#[test]
+fn beats_are_written_as_musicians_count_them() {
+    use harmo_cli::explain::trace::words::beat;
+    assert_eq!(beat(1.0), "1");
+    assert_eq!(beat(4.5), "4½");
+    assert_eq!(beat(4.75), "4¾");
+    assert_eq!(beat(2.0 + 1.0 / 3.0), "2⅓");
+    assert_eq!(beat(1.999_999_9), "2");
+    assert_eq!(beat(1.1), "1.1");
+}

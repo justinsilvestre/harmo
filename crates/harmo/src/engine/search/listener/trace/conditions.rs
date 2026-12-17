@@ -66,7 +66,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(1) => "the rule that an open question is one reading",
         Basis::Decision(2) => "the rule that interpretations agreeing from here on are combined",
         Basis::Decision(3) => "the rule that the current key stays until a sign points elsewhere",
-        Basis::Decision(4) => "the opening-key rule",
+        Basis::Decision(4) => {
+            "the rule that at the start, every key whose scale holds the notes so far is possible"
+        }
         Basis::Decision(5) => "the local-key rule",
         Basis::Decision(6) => "the pivot-chord rule",
         Basis::Decision(7) => "the rule that a cadence confirms a new key",
@@ -355,7 +357,7 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
         ),
         SignTest::CommonChordBeforeAccidental => unnumbered(
             "the common-chord rule",
-            "a chord common to both keys brings in the new key where a note of the new key's scale foreign to the old sounds at it or in the two quarter notes after it",
+            "a chord common to both keys brings in the new key where a note of the new key's scale foreign to the old sounds at it or within a half note after it",
             Some("KPA p. 304"),
             code,
         ),
@@ -372,12 +374,17 @@ pub const KEY_ENTRY: Condition = unnumbered(
 
 /// The condition behind a sign that settles the opening reading.
 pub fn of_settle(way: Option<Settle>) -> Condition {
-    let says = match way {
-        Some(Settle::TonicAfterDominant) => "the key's tonic triad after its dominant, stated in the notes",
-        Some(Settle::CadenceInLocal | Settle::Cadence) => "a cadence in the key",
-        None => "a sign of the key",
+    let (name, says) = match way {
+        Some(Settle::TonicAfterDominant) => (
+            "the rule that the tonic after its dominant confirms a key possible from the start",
+            "the key's tonic triad after its dominant, stated in the notes",
+        ),
+        Some(Settle::CadenceInLocal | Settle::Cadence) => {
+            ("the rule that a cadence confirms a key possible from the start", "a cadence in the key")
+        }
+        None => ("the rule that a sign confirms a key possible from the start", "a sign of the key"),
     };
-    condition(says, Basis::Decision(4), Some("Caplin p. 62"), "memory::key::play")
+    Condition { name, ..condition(says, Basis::Decision(4), Some("Caplin p. 62"), "memory::key::play") }
 }
 
 /// Before any sign, the key is one of those whose scale holds the notes heard so far.
