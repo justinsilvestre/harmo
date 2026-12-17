@@ -90,6 +90,14 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
+    /// Decision 9, where the bass's line rests just before the bass: a bass struck again at the pitch its line
+    /// rested on is held, as a pedal point may contain rests, and a bass entering at another pitch is approached
+    /// by no note, so it is no passing or neighbor tone. Off, the bass before is the lowest note of the slice
+    /// before, whatever line sounds it.
+    BassAfterRest = 536870912,
+    /// Decision 9, the other reading the design leaves open: where the bass's line rests just before the bass,
+    /// the bass before is the line's last note before the rest, however long the rest.
+    BassAcrossRest = 1073741824,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

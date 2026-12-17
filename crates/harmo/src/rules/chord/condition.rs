@@ -32,6 +32,9 @@ pub enum Ruled {
     UnansweredAnticipation,
     /// The notes state another chord while the chord goes on, over a bass that came or left by leap.
     ChangeByLeap,
+    /// The notes state another chord while the chord goes on, over a bass that enters after a rest in its line at
+    /// a pitch other than the one its line rested on, so that no note approaches it.
+    ChangeAfterRest,
     /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
     /// not return.
     ChangeNotReturned,
@@ -47,6 +50,7 @@ impl Ruled {
             Ruled::NoKind => "no kind",
             Ruled::UnansweredAnticipation => "anticipates no chord",
             Ruled::ChangeByLeap => "another chord over a leaping bass",
+            Ruled::ChangeAfterRest => "another chord over a bass entering after a rest",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
         }
     }
