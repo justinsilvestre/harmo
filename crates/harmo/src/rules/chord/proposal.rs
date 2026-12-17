@@ -3,6 +3,7 @@
 
 use crate::engine::chord::hooks::ChordHook;
 use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};
+use crate::engine::search::listener::fires;
 use crate::pitch::Tpc;
 use crate::rules::chord::ornament_figure::resolution;
 use crate::rules::sources::KOSTKA_PAYNE_ALMEN_2023;
@@ -122,7 +123,20 @@ fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Ch
     if resolved.iter().all(|(_, to)| to.is_none()) {
         return vec![];
     }
-    resolved_into(&resolved, bass.tpc, params)
+    let chords = resolved_into(&resolved, bass.tpc, params);
+    fired_at_resolution(&slices[index], (&resolved, bass.tpc), &chords);
+    chords
+}
+
+/// Prints, with `HARMO_LISTENER_FIRES` set, each chord that the test `HELD_RESOLUTIONS` asks for keeps from being
+/// proposed at the slice, which the test of any two pitches proposes.
+fn fired_at_resolution(slice: &Slice, (resolved, bass): (&[(Tpc, Option<Tpc>)], Tpc), chords: &[Chord]) {
+    if !fires::is_on() {
+        return;
+    }
+    for chord in resolved_into(resolved, bass, &[0.0]).into_iter().filter(|chord| !chords.contains(chord)) {
+        fires::print_chord("resolution_held", slice.start, chord);
+    }
 }
 
 /// Returns the bass of a slice on a beat where more than one line sounds.
