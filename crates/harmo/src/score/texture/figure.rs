@@ -1,7 +1,7 @@
 //! Reads each line for the figures it plays: where it leaps away from a note and comes back to it, which shows an
 //! implied voice (docs/design/listener-state.md, decision 34), and where a turn of the figure ends (decision 35).
 
-use super::line_notes::{Line, LineNotes, Strike};
+use super::line_notes::{Line, LineNotes, Strike, line_of};
 use crate::rules::chord::nonchord_tone::{Motion, motion};
 use crate::score::slicing::Slice;
 
@@ -21,8 +21,9 @@ pub struct Return {
     pub note: usize,
     /// The note that comes back to it.
     pub by: usize,
-    /// Whether every note after the note, up to the return, was struck alone, and the pattern of leaps between
-    /// them came round again, so that the note is found sounding to its return.
+    /// Whether every note after the note, up to the return, was struck alone, other lines did not strike between
+    /// each note and the next, and the pattern of leaps between them came round again, so that the note is found
+    /// sounding to its return.
     pub is_implied_voice: bool,
     /// The slice from which the implied voice is shown: the return's, or the one after it where the pattern comes
     /// round again.
@@ -76,12 +77,14 @@ impl Figure<'_> {
         let Some(first) = single_note(&self.strikes[start]) else { return };
         let notes = &self.lines.notes;
         let (mut all_alone, mut nothing_lower, mut previous) = (true, true, first);
+        let mut struck_between_each = true;
         for at in start + 1..self.strikes.len() {
             let Some(next) = self.leap_to(previous, at) else { return };
             all_alone &= self.is_struck_alone(notes[next].onset);
+            struck_between_each &= self.is_struck_between(notes[previous].onset, notes[next].onset);
             if matches!(motion(&notes[first].note, &notes[next].note), Motion::Same | Motion::Step(_)) {
                 let shown_at = self.repeated(start, at);
-                let is_implied_voice = all_alone && shown_at.is_some();
+                let is_implied_voice = all_alone && !struck_between_each && shown_at.is_some();
                 let shown_at = shown_at.unwrap_or(notes[next].onset);
                 figures.returns.push(Return { note: first, by: next, is_implied_voice, shown_at });
                 if nothing_lower {
@@ -115,6 +118,12 @@ impl Figure<'_> {
 
     fn is_struck_alone(&self, slice: usize) -> bool {
         self.lines.new_pitches[slice].iter().all(|other| *other == self.line)
+    }
+
+    /// Reports whether another line strikes a note after slice `from` and before slice `until`.
+    fn is_struck_between(&self, from: usize, until: usize) -> bool {
+        (from + 1..until)
+            .any(|at| self.slices[at].notes.iter().any(|n| n.attacked && line_of(n) != self.line))
     }
 
     /// Returns the slice where the pattern of leaps from the strike at `start` to its return at `end` is found to
