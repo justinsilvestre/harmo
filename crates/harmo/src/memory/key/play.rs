@@ -355,11 +355,12 @@ impl One {
         if let Some((key, sign)) = sign {
             trace::sign((start, at), key, sign, chord);
         }
-        if let Some((key, Sign::AugmentedSixth)) = sign
+        if let Some((key, kind @ (Sign::AugmentedSixth | Sign::LoweredSeventh))) = sign
             && crate::engine::search::listener::fires::is_on()
         {
+            let name = if kind == Sign::AugmentedSixth { "aug_sixth" } else { "lowered_seventh" };
             crate::engine::search::listener::fires::print(
-                "aug_sixth",
+                name,
                 slices[start].start,
                 slices[at].start,
                 Some(key),
@@ -381,6 +382,7 @@ impl One {
             }
             Some((_, Sign::Subtonic)) if lapses => Tonicized::AtResolution,
             Some((_, Sign::AugmentedSixth)) if lapses => Tonicized::AtApplied,
+            Some((_, Sign::LoweredSeventh)) if lapses => Tonicized::AtApplied,
             Some(_) => Tonicized::No,
             None if kept.is_some() => before.tonicized,
             None => Tonicized::No,

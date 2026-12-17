@@ -110,6 +110,9 @@ pub enum Sign {
     Subtonic,
     /// The key whose dominant an augmented sixth chord leads to.
     AugmentedSixth,
+    /// The subdominant key of a major key held, at a chord the key held reads only as borrowed by way of its lowered
+    /// seventh degree (`listener_alt_lowered_seventh`).
+    LoweredSeventh,
 }
 
 /// Returns the key that a sign brings into play beside `held` and `local`, if one does.
@@ -133,6 +136,7 @@ pub fn sign_of_new_key(
         (relative_dominant(held, heard), Sign::RelativeDominant),
         (subtonic(held, local, lead, heard), Sign::Subtonic),
         (augmented_sixth(held, heard), Sign::AugmentedSixth),
+        (lowered_seventh(held, heard), Sign::LoweredSeventh),
     ];
     signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
 }
@@ -151,6 +155,18 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
     let mut goals = readings.iter().filter(|f| f.category == Category::Applied).filter_map(|f| f.tonicized);
     let goal = goals.next()?;
     goals.all(|other| other.tonic == goal.tonic).then_some(goal)
+}
+
+/// Returns the subdominant key of a major key held, with the trial setting `listener_alt_lowered_seventh`, at a chord
+/// diatonic in it that the key held reads only as borrowed by way of its lowered seventh degree, its notes foreign
+/// to the key held sounding (`sign::is_borrowed_seventh_toward`): the chord functions more naturally in the
+/// subdominant key, "the first chord that seems to be functioning more naturally in the second key than in the
+/// first one" (Kostka, Payne and Almén 2023, p. 304).
+fn lowered_seventh(held: Key, heard: &Heard) -> Option<Key> {
+    let key = Key::new(held.tonic - 1, Mode::Major);
+    let foreign = sounds_foreign_members(heard.chord, held, heard.slices, heard.index);
+    let points = is_on(Alternative::LoweredSeventhPoints) && foreign;
+    (points && crate::rules::key::sign::is_borrowed_seventh_toward(heard.chord, held, key)).then_some(key)
 }
 
 /// Returns the key whose dominant an augmented sixth chord leads to, where the augmented sixth itself, the raised

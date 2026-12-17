@@ -90,6 +90,9 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
+    /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
+    /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
+    LoweredSeventhPoints = 134217728,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

@@ -311,6 +311,13 @@ pub fn of_sign(sign: Sign) -> Condition {
             Some("KPA pp. 382–383"),
             code,
         ),
+        Sign::LoweredSeventh => condition(
+            "is a chord the current key has only as a rarely borrowed chord on its lowered seventh degree, and a chord \
+             of its subdominant key, which brings in that key",
+            Decision(42),
+            Some("KPA pp. 300, 304, 362–363"),
+            code,
+        ),
     }
 }
 
