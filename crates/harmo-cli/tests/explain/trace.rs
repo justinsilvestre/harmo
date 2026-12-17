@@ -253,10 +253,10 @@ fn where_no_sign_lets_a_reading_open_every_key_held_was_tried_and_gave_none() {
 }
 
 #[test]
-fn the_trace_of_a_reading_not_offered_opens_with_where_its_path_ended() {
+fn the_trace_of_a_reading_not_offered_opens_with_a_summary() {
     for (_, lines) in all_traced() {
         if lines[0].contains(": not among the readings offered") {
-            assert!(lines[1].starts_with("- Where its path ended: "), "{}", lines.join("\n"));
+            assert!(lines[1].starts_with("- Summary: "), "{}", lines.join("\n"));
         }
     }
 }

@@ -22,6 +22,8 @@ use words::Music;
 pub struct Traced {
     pub record: Record,
     pub offered: Vec<(Label, &'static str)>,
+    /// How many quarter notes after the moment its readings are taken.
+    pub lag: f64,
 }
 
 /// Prints the trace of a reading at the moment held by slice `at`: the reading named, or else `default`.
@@ -75,7 +77,7 @@ pub fn traced(
         offered.into_iter().map(|(_, label, step)| (label, step)).collect()
     });
     let record = trace::finish().ok_or("the trace recorded nothing")?;
-    Ok(Traced { record, offered: offered? })
+    Ok(Traced { record, offered: offered?, lag: offers.offer_lag })
 }
 
 /// Returns the reading named, as `FIGURE in KEY` or by its figure alone in the key of `default`, by the readings the

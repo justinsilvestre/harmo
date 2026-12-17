@@ -113,6 +113,12 @@ pub fn reading(label: &Label) -> String {
 
 /// Writes a figure with its signs: "o" after a numeral as "°", and "b" or "#" before one as "♭" or "♯".
 fn figure(figure: &str) -> String {
+    for (short, long) in [("Ger", "German sixth"), ("Fr", "French sixth"), ("It", "Italian sixth")] {
+        if let Some(rest) = figure.strip_prefix(short) {
+            let applied = rest.find('/').map_or(String::new(), |slash| rest[slash..].to_string());
+            return format!("{long}{applied}");
+        }
+    }
     let chars: Vec<char> = figure.chars().collect();
     let is_numeral = |c: Option<&char>| c.is_some_and(|c| matches!(c, 'i' | 'v' | 'I' | 'V'));
     let mut written = String::new();
@@ -141,7 +147,10 @@ pub fn cited(condition: &Condition) -> String {
         Basis::None => "not a numbered decision".to_string(),
     };
     let source = condition.source.unwrap_or("no page in the design");
-    format!("({basis}; {source})")
+    match condition.basis {
+        Basis::None => format!("({source})"),
+        _ => format!("({basis}; {source})"),
+    }
 }
 
 /// Writes a sentence with its condition: the sentence, the condition's citation, and the code's name last.
