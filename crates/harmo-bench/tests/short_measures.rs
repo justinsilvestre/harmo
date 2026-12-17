@@ -40,6 +40,13 @@ fn the_cadence_before_a_repeat_confirms_d_in_chorale_086() {
     assert_offered(&place, BOTH);
 }
 
+#[test]
+fn a_variation_ends_on_the_downbeat_of_the_measure_before_its_repeat_in_op_18_no_4_iv() {
+    let place =
+        Place { piece: "quartets-beethoven-ludwig-van-op018-no4-4", measure: "24", key: "Ab", figure: "I" };
+    assert_offered(&place, BOTH);
+}
+
 /// Checks that the search that holds a listener state, on the score sliced as `reckoning` says, offers the place's
 /// reading at the downbeat of its measure.
 fn assert_offered(place: &Place, reckoning: Reckoning) {
