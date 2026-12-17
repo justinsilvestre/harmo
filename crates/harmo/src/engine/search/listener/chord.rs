@@ -12,7 +12,6 @@ use crate::rules::chord::condition::{Ruled, hear};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::chord::line::{line_heard, may_imply};
 use crate::score::slicing::Slice;
-use crate::score::texture::Hearing;
 use crate::score::thin_texture::MOST_SOUNDING_TOGETHER;
 use crate::theory::chord::Chord;
 use std::collections::HashMap;
@@ -32,9 +31,8 @@ type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool);
 
 /// Hears every chord hypothesis proposed at the moment's slice, storing in each segment what the listener
 /// holds of it after the slice, and returns why the notes rule out those they rule out. A segment that opens
-/// holds the bass held under it through octave restrikes (`held_bass_by_pitch_class`). Where `voices` is given,
-/// the notes outside a chord are judged within the implied voices it hears.
-pub fn hear_all(pending: &mut Pending, moment: &Moment, voices: Option<&Hearing>) -> ChordsHeard {
+/// holds the bass held under it through octave restrikes (`held_bass_by_pitch_class`).
+pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
     let mut judged: HashMap<Heard, Result<ChordListening, Ruled>> = HashMap::new();
     let mut ruled = Vec::with_capacity(pending.chord.hypotheses.len());
     for hypothesis in &mut pending.chord.hypotheses {
@@ -46,7 +44,7 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment, voices: Option<&Hearing>
         }
         let before = if is_opening { ChordListening::default() } else { segment.listening };
         let key = (segment.chord, segment.held_bass, segment.members_heard, before, is_opening);
-        let result = *judged.entry(key).or_insert_with(|| hear_segment(moment, segment, before, voices));
+        let result = *judged.entry(key).or_insert_with(|| hear_segment(moment, segment, before));
         if let Ok(listening) = result {
             segment.listening = listening;
         }
@@ -60,31 +58,12 @@ fn hear_segment(
     moment: &Moment,
     segment: &ChordSegment,
     before: ChordListening,
-    voices: Option<&Hearing>,
 ) -> Result<ChordListening, Ruled> {
     let is_opening = segment.start as usize == moment.index;
     let mut context =
         ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);
     context.members_heard = segment.members_heard;
-    let heard = hear(&context, before, voices);
-    if voices.is_some() && super::fires::is_on() {
-        report_kinds(&context, before, heard.is_ok(), segment.start);
-    }
-    heard
-}
-
-/// Prints where reading the kinds of nonchord tone within implied voices keeps a chord that reading them along the
-/// lines rules out (`kinds_keeps`), or rules out one it keeps (`kinds_rules`), with `HARMO_LISTENER_FIRES` set.
-fn report_kinds(context: &ChordSliceContext, before: ChordListening, kept: bool, start: u32) {
-    let kind = match (kept, hear(context, before, None).is_ok()) {
-        (true, false) => "kinds_keeps",
-        (false, true) => "kinds_rules",
-        _ => return,
-    };
-    let mut members = context.chord.members().map(crate::pitch::pitch_class);
-    let (root, third) = (members.next().unwrap_or(0), members.next().unwrap_or(0));
-    let begun = context.slices[start as usize].start;
-    eprintln!("FIRE {kind} {begun} {} {root}:{third}", context.slice.start);
+    hear(&context, before)
 }
 
 impl ChordsHeard {

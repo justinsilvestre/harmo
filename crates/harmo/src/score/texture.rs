@@ -6,6 +6,5 @@
 pub mod figure;
 pub mod hearing;
 pub mod line_notes;
-pub mod voices;
 
 pub use hearing::{HeardNote, Hearing, Why};

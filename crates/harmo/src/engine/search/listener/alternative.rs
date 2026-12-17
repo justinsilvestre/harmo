@@ -90,12 +90,6 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
-    /// Decision 37: a note that begins an implied voice, where its line leapt to it from a note of another implied
-    /// voice, has no approach, as a note entering after silence has none; off, its approach is read along its line.
-    VoiceEntryUnapproached = 134217728,
-    /// Decision 37: a note is read within its implied voice only where the note after it in that voice is shown;
-    /// otherwise its approach and its leaving are both read along its line.
-    VoiceLeavingShown = 268435456,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
