@@ -336,11 +336,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.texture_analysis = v != 0.0,
     },
     Setting {
-        name: "texture_chord_skip",
-        get: |c| switch(c.engine.texture_chord_skip),
-        set: |c, v| c.engine.texture_chord_skip = v != 0.0,
-    },
-    Setting {
         name: "offer_by_states",
         get: |c| switch(c.offer_by_states),
         set: |c, v| c.offer_by_states = v != 0.0,

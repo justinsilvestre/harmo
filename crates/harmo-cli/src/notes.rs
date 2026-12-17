@@ -14,8 +14,7 @@ use std::path::Path;
 /// Prints each slice from the first measure named to the last, with its place, metric level and notes.
 /// A note struck with the slice is marked `*`; one held from before is not. With `--texture`, each slice is followed
 /// by the notes the implied voices found there besides the notes sounding, and those a turn's end stops, as found once the
-/// readings of the slice are offered (`--offer-lag`, two quarter notes by default); with `--chord-skip` also, the
-/// notes a chord skip holds.
+/// readings of the slice are offered (`--offer-lag`, two quarter notes by default).
 pub fn run(args: &Args) -> Result<(), String> {
     let path = args.positional(0).ok_or("notes needs a score and a first and last measure")?;
     let first = args.positional(1).ok_or("notes needs a first measure")?;
@@ -29,8 +28,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     };
     let from = index_of(first).ok_or("no such first measure")?;
     let to = index_of(last).ok_or("no such last measure")?;
-    let chord_skip = args.has("chord-skip");
-    let analysis = args.has("texture").then(|| TextureAnalysis::reading_chord_skips(&slices, chord_skip));
+    let analysis = args.has("texture").then(|| TextureAnalysis::new(&slices));
     let lag = args.number("offer-lag")?.unwrap_or(2.0);
     for (index, slice) in slices.iter().enumerate().filter(|(_, s)| (from..=to).contains(&s.measure)) {
         println!("{}", slice_line(&score, slice));
@@ -60,14 +58,6 @@ pub fn texture_lines(
                 "sounding in implied voice: {name} struck {}, its line came back {}",
                 place(struck),
                 place(returns)
-            ));
-        }
-        if let Why::ChordSkip { struck, leap } = found.why {
-            let name = note_name(&found.note);
-            lines.push(format!(
-                "held by a chord skip: {name} struck {}, its line leapt {}",
-                place(struck),
-                place(leap)
             ));
         }
     }

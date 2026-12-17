@@ -1,6 +1,6 @@
 //! The properties of the texture's analysis (`harmo::score::texture`) that docs/design/listener-state.md gives in
-//! steps 1 and 6 of the texture's build order, each checked on the real score, and the check that nothing found at
-//! a slice depends on notes after its report point. They read the corpus in `data/` and pass without it.
+//! step 1 of the texture's build order, each checked on the real score, and the check that nothing found at a
+//! slice depends on notes after its report point. They read the corpus in `data/` and pass without it.
 
 use crate::common::{corpus_manifest, read_piece};
 use harmo::heard::lagged_slice;
@@ -13,7 +13,6 @@ const WTC_1: &str = "keyboard-other-bach-johann-sebastian-the-well-tempered-clav
 const OP_14_1: &str = "piano-sonatas-beethoven-ludwig-van-op014-no1-1";
 const K_284_3: &str = "piano-sonatas-mozart-wolfgang-amadeus-k284-3";
 const K_279_1: &str = "piano-sonatas-mozart-wolfgang-amadeus-k279-1";
-const K_279_3: &str = "piano-sonatas-mozart-wolfgang-amadeus-k279-3";
 const MONTEVERDI: &str = "early-choral-monteverdi-claudio-madrigals-book-4-11";
 
 /// The report point the listener offers its readings at, two quarter notes after the slice.
@@ -103,28 +102,15 @@ fn no_note_of_the_bass_of_wtc_i_1_is_found_past_its_end_in_mm_18_to_21() {
 }
 
 #[test]
-fn d_f_and_a_are_found_together_at_the_a4_of_k_279_iii_m83_with_chord_skips() {
-    let checked = checked_with_chord_skips(K_279_3, |piece, analysis| {
-        let found = piece.found(analysis, piece.slice_at("83", 1.5));
-        [2, 5, 9].iter().all(|pc| has_pitch_class(&found, *pc))
-    });
-    assert_eq!(checked, Some(true));
-}
-
-#[test]
 fn nothing_found_at_a_slice_depends_on_notes_after_its_report_point() {
-    let checked = [WTC_1, OP_14_1, K_279_1, K_279_3, K_284_3].iter().map(|id| {
+    let checked = [WTC_1, OP_14_1, K_279_1, K_284_3].iter().map(|id| {
         checked_on(id, |piece, analysis| {
             let slices = &piece.slices[..piece.slices.len().min(600)];
-            let analysis_with_skips = TextureAnalysis::reading_chord_skips(&piece.slices, true);
             (0..slices.len()).all(|at| {
                 let report = lagged_slice(slices, at, LAG);
-                [(false, analysis), (true, &analysis_with_skips)].iter().all(|(chord_skip, analysis)| {
-                    let early_analysis =
-                        TextureAnalysis::reading_chord_skips(&slices[..=report], *chord_skip);
-                    let early = early_analysis.notes_at(&slices[..=report], at, report);
-                    summary(&early) == summary(&analysis.notes_at(slices, at, report))
-                })
+                let early_analysis = TextureAnalysis::new(&slices[..=report]);
+                let early = early_analysis.notes_at(&slices[..=report], at, report);
+                summary(&early) == summary(&analysis.notes_at(slices, at, report))
             })
         })
     });
@@ -186,11 +172,6 @@ fn checked_on(id: &str, check: impl Fn(&Piece, &TextureAnalysis) -> bool) -> Opt
     let slices = slice_score(&score);
     let piece = Piece { score, slices };
     Some(check(&piece, &TextureAnalysis::new(&piece.slices)))
-}
-
-/// Runs `check` on the piece's analysis with chord skips, or returns `None` where the corpus is absent.
-fn checked_with_chord_skips(id: &str, check: impl Fn(&Piece, &TextureAnalysis) -> bool) -> Option<bool> {
-    checked_on(id, |piece, _| check(piece, &TextureAnalysis::reading_chord_skips(&piece.slices, true)))
 }
 
 fn has_pitch_class(found: &[TextureNote], pc: u8) -> bool {
