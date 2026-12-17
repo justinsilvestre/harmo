@@ -72,6 +72,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(9) => "the passing-chord rule",
         Basis::Decision(10) => "the nonchord-tone rule",
         Basis::Decision(13) => "the rule of a single line's harmony",
+        Basis::Decision(17) => "the rule that an applied chord's key lasts only through the chord after it",
         Basis::Decision(20) => "the chord-change rule",
         Basis::Decision(22) => "the rule that a chord is named only in a key in force",
         Basis::Decision(23) => "the mixture rule",
@@ -391,6 +392,16 @@ pub const KEY_HELD: Condition = condition(
     Basis::Decision(3),
     Some("Temperley 2001, p. 188"),
     "memory::key::play",
+);
+
+/// A local key lapses after its applied chord and the chord after it, or gives way to another key's sign.
+pub const LOCAL_LAPSED: Condition = condition(
+    "a local key an applied chord brings in lasts through that chord and the chord after it, and lapses as the next \
+     chord begins, unless a cadence in it is open or a further sign brings it in again; a sign of a third key \
+     replaces it",
+    Basis::Decision(17),
+    Some("KPA p. 256; Caplin p. 121"),
+    "memory::key::play::past_applied",
 );
 
 /// A chord that sounds as a key comes into play is named in that key from where it began.

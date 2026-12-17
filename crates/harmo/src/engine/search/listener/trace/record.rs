@@ -220,6 +220,22 @@ pub struct OfferEntry {
     pub lacks_member: Option<bool>,
 }
 
+/// How the reading's key stands among the interpretations kept after a slice: the opening key of some, their
+/// established key, or a local key beside it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Standing {
+    pub opening: bool,
+    pub established: bool,
+    pub local: bool,
+}
+
+impl Standing {
+    /// Whether the key stands in any interpretation kept.
+    pub fn any(self) -> bool {
+        self.opening || self.established || self.local
+    }
+}
+
 /// Everything a trace recorded.
 #[derive(Debug)]
 pub struct Record {
@@ -238,6 +254,9 @@ pub struct Record {
     pub settled: Vec<(usize, Key)>,
     pub confirmed: Vec<(usize, Key)>,
     pub offer_entries: Vec<OfferEntry>,
+    /// Each change in how the reading's key stands, from the first slice to the moment, with the slice after which
+    /// it holds.
+    pub standing: Vec<(usize, Standing)>,
     /// Whether the notes bear out any reading of the moment, as the offering judged.
     pub any_borne_out: Option<bool>,
     /// The hypotheses stored after the last slice recorded that follow the reading on.
@@ -268,6 +287,7 @@ impl Record {
             settled: Vec::new(),
             confirmed: Vec::new(),
             offer_entries: Vec::new(),
+            standing: Vec::new(),
             any_borne_out: None,
             carriers: HashSet::new(),
             pending_carriers: Vec::new(),

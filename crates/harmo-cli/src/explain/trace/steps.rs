@@ -289,7 +289,27 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
         Outcome::NoSign => match why_key_absent_condition(record, wanted.key, proposal.slice, music) {
             Some(condition) => {
                 let (condition, dropped) = condition;
-                return with_cite(&format!("{name} {dropped}, and {clause}"), &condition);
+                let relative = (opening.tried.iter())
+                    .flat_map(|t| t.0.signs.iter().map(|(held, _)| *held))
+                    .find(|held| {
+                        held.mode == Mode::Minor && wanted.key == Key::new(held.tonic - 3, Mode::Major)
+                    });
+                let mut codes = code(&condition);
+                let mut sentence = format!("{name} {dropped} {}", cited(&condition));
+                let no_sign = c::of_outcome(Some(outcome));
+                sentence += &format!(", and {clause} {}", cited(&no_sign));
+                codes += &code(&no_sign);
+                if let Some(held) = relative {
+                    let rule = c::of_sign_test(SignTest::TonicAfterDominant, true);
+                    let says = rule.says.replacen(
+                        "a minor key's relative major",
+                        &format!("{name}, its relative major,"),
+                        1,
+                    );
+                    sentence += &format!("; from {}, {says} {}", words::key(held), cited(&rule));
+                    codes += &code(&rule);
+                }
+                return format!("{sentence}.{codes}");
             }
             None => c::of_outcome(Some(outcome)),
         },
@@ -298,15 +318,35 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
     with_cite(&clause, &condition)
 }
 
-/// Where the reading's key left the opening keys before slice `at`, as a condition and a clause.
+/// The last change before slice `at` by which the reading's key stopped standing in every interpretation kept, as a
+/// condition and a clause: dropped as a possible opening key by notes outside its scale, a local key lapsing, or the
+/// key established giving way.
 fn why_key_absent_condition(
     record: &Record,
     key: Key,
     at: usize,
     music: Music,
 ) -> Option<(Condition, String)> {
-    let left =
-        record.opening_out.iter().filter(|(slice, k, _)| *k == key && *slice <= at).max_by_key(|o| o.0)?;
+    let standing = &record.standing;
+    let lost = (1..standing.len())
+        .rev()
+        .find(|&i| standing[i].0 <= at && standing[i - 1].1.any() && !standing[i].1.any())?;
+    let (slice, before) = (standing[lost].0, standing[lost - 1].1);
+    if before.established {
+        let clause = format!("stopped being the current key at {}", music.place(slice));
+        return Some((c::KEY_HELD, clause));
+    }
+    if before.local {
+        let begun =
+            (0..lost).rev().take_while(|&i| standing[i].1.local).last().map_or(slice, |i| standing[i].0);
+        let clause = format!(
+            "was last possible as a local key from {} until {}, where it lapsed",
+            music.place(begun),
+            music.place(slice)
+        );
+        return Some((c::LOCAL_LAPSED, clause));
+    }
+    let left = record.opening_out.iter().filter(|(s, k, _)| *k == key && *s <= slice).max_by_key(|o| o.0)?;
     let notes: Vec<String> = left.2.iter().map(|&n| words::pitch_against(n, key)).collect();
     let clause = format!(
         "was dropped as a possible key at {}, when {} sounded outside its scale",

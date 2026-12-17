@@ -193,6 +193,8 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
             conditions::CONFIRMED,
             conditions::BORNE_OUT,
             conditions::KEY_HEARD,
+            conditions::LOCAL_LAPSED,
+            conditions::KEY_HELD,
         ]);
     let highest = decisions_in_design();
     for condition in all {
@@ -395,4 +397,46 @@ fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first
         checked += 1;
     }
     assert!(checked > 0);
+}
+
+#[test]
+fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_moment() {
+    use harmo::theory::key::{Key, Mode};
+    let (mut checked, mut locals) = (0, 0);
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        let music = Music { score: &score, slices: &search.slices };
+        for at in (search.slices.len() / 2..search.slices.len()).step_by(3) {
+            let Some(&sounding) = offered(&search, at, EARLY_LAG).first() else { continue };
+            for (tonic, mode) in (-6..=6).flat_map(|t| [(t, Mode::Major), (t, Mode::Minor)]) {
+                let label = Label::new(Key::new(tonic, mode), None, sounding.chord(), sounding.bass());
+                if label.key == sounding.key {
+                    continue;
+                }
+                let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
+                let lines = chain(&traced, &traced.record, music);
+                let Some(summary) = lines.get(1) else { continue };
+                let told =
+                    ["was last possible as a local key", "was dropped as a possible key", "stopped being"];
+                if !told.iter().any(|t| summary.contains(t)) {
+                    continue;
+                }
+                let standing = &traced.record.standing;
+                let last_loss = (1..standing.len())
+                    .rev()
+                    .find(|&i| standing[i].0 <= at && standing[i - 1].1.any() && !standing[i].1.any())
+                    .map(|i| standing[i].0)
+                    .expect("a loss recorded");
+                let regained = standing.iter().any(|&(slice, s)| slice > last_loss && slice <= at && s.any());
+                assert!(!regained, "the key stood again after the change named: {summary}");
+                let place = music.place(last_loss);
+                let named =
+                    summary.contains(&format!("until {place},")) || summary.contains(&format!("at {place}"));
+                assert!(named, "{place} not named as the last change: {summary}");
+                checked += 1;
+                locals += usize::from(summary.contains("was last possible as a local key"));
+            }
+        }
+    }
+    assert!(checked > 0 && locals > 0, "{checked} told, {locals} by a local key");
 }

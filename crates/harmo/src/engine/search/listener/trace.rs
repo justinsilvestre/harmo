@@ -30,7 +30,7 @@ use crate::theory::key::Key;
 use crate::theory::label::Label;
 pub use record::{
     Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, OfferEntry, Onward, Opening, Proposal, Record, Settle,
-    SignHeard, Target, Tried,
+    SignHeard, Standing, Target, Tried,
 };
 use std::cell::{Cell, RefCell};
 
@@ -181,6 +181,19 @@ pub fn held(
 ) {
     with_record(|record| {
         let index = moment.index;
+        if index <= record.target.at {
+            let key = record.target.reading.key;
+            let mut standing = Standing::default();
+            for h in held.iter().chain(beside.iter().map(|(_, h)| h)) {
+                let play = h.state.play;
+                standing.opening |= play.opening && play.established == key;
+                standing.established |= !play.opening && play.established == key;
+                standing.local |= play.locals.has_tonic(key.tonic);
+            }
+            if record.standing.last().map(|s| s.1) != Some(standing) {
+                record.standing.push((index, standing));
+            }
+        }
         let fate_of = |i: usize| {
             if held.iter().any(|h| h.stated == i) {
                 Fate::Held
