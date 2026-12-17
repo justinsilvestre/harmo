@@ -26,16 +26,15 @@
 //! sounds by then is heard as part of the chord from its start (p. 219). Either counts only where it sounds while the
 //! chord itself is stated: not while another chord the notes state is in play over it (`change`), as a neighbor
 //! chord over a pedal, nor at its first slice where the notes there state another chord. A note sounding there
-//! belongs to the chord the notes state; the chord goes on through it only as the coarser analysis of a passing or
+//! belongs to the chord the notes state; the chord goes on through it only as the coarser hearing of a passing or
 //! neighbor chord or a pedal point (decision 9), and "in identifying the underlying harmony, these embellishing
 //! tones may be ignored" (B&S p. 128). So A–C–E–G is not in play over C–E–G held on a pedal C whose A sounds only
 //! in the neighbor chord F–A–C.
 
 use super::change;
-use crate::engine::chord::hooks::{ChordSliceContext, SegmentTexture};
+use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChangeInPlay;
 use crate::engine::search::listener::fires;
-use crate::heard::lagged_slice;
 use crate::pitch::{Tpc, letter_index, pitch_class};
 use crate::rules::chord::nonchord_tone::{NonchordKind, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
@@ -98,10 +97,7 @@ fn identifying_missing(
         false => context.members_heard,
     };
     let ahead = stated_ahead(context, change);
-    let found = context.texture.map_or_else(Vec::new, |texture| found_since(context, texture, change));
-    let is_spelled = |member: usize| {
-        heard & 1 << member != 0 || ahead.contains(&members[member]) || found.contains(&members[member])
-    };
+    let is_spelled = |member: usize| heard & 1 << member != 0 || ahead.contains(&members[member]);
     let missing = needed.iter().find(|(member, _)| !is_spelled(*member)).map(|&(_, missing)| missing);
     if missing.is_some() && fires::is_on() && was_stated(context, members, needed) {
         fires::print_chord("seventh_stated", context.slice.start, context.chord);
@@ -120,48 +116,26 @@ fn was_stated(context: &ChordSliceContext, members: &[Tpc], needed: &[(usize, Mi
 }
 
 /// Returns the notes sounding from the context's slice up to the look-ahead past it, at the slices where the chord
-/// itself is stated (`stated_slices`).
+/// itself is stated: where no other chord the notes state is in play over it after the slice, the change followed
+/// as the state follows it (`change::follow`), and up to where the notes rule the chord out by a change.
 fn stated_ahead(context: &ChordSliceContext, change: Option<ChangeInPlay>) -> Vec<Tpc> {
-    let notes = |index: usize| context.slices[index].notes.iter().map(|note| note.tpc);
-    stated_slices(context, change).into_iter().flat_map(notes).collect()
-}
-
-/// Returns the slices from the context's slice up to the look-ahead past it where the chord itself is stated: where
-/// no other chord the notes state is in play over it after the slice, the change followed as the state follows it
-/// (`change::follow`), and up to where the notes rule the chord out by a change.
-fn stated_slices(context: &ChordSliceContext, change: Option<ChangeInPlay>) -> Vec<usize> {
     let slices = context.slices;
     let until = slices[context.index].start + LOOK_AHEAD;
-    let mut stated: Vec<usize> = change.is_none().then_some(context.index).into_iter().collect();
+    let notes = |index: usize| slices[index].notes.iter().map(|note| note.tpc);
+    let mut ahead: Vec<Tpc> = match change {
+        None => notes(context.index).collect(),
+        Some(_) => Vec::new(),
+    };
     let mut in_play = change;
     for index in (context.index + 1..slices.len()).take_while(|&i| slices[i].start <= until) {
         let next = ChordSliceContext::at(slices, index, context.chord, false).over(context.held_bass);
         let Ok(after) = change::follow(&next, in_play) else { break };
         if after.is_none() {
-            stated.push(index);
+            ahead.extend(notes(index));
         }
         in_play = after;
     }
-    stated
-}
-
-/// Returns the notes the texture analysis finds, by the report point, at the slices where the chord's members
-/// count (decision 30, read from the notes found by decision 37): from where the segment began through the
-/// context's slice, unless the slice opens the segment where the notes state another chord, and at the slices after
-/// it where the chord itself is stated (`stated_slices`). Beside the notes sounding, these are the implied voices.
-fn found_since(
-    context: &ChordSliceContext,
-    texture: SegmentTexture,
-    change: Option<ChangeInPlay>,
-) -> Vec<Tpc> {
-    let slices = context.slices;
-    let report = lagged_slice(slices, context.index, LOOK_AHEAD);
-    let is_set_aside = context.is_opening && change.is_some();
-    let past = (texture.segment_start..=context.index).filter(|_| !is_set_aside);
-    let ahead = stated_slices(context, change).into_iter().filter(|&index| index > context.index);
-    let found =
-        |at: usize| texture.analysis.notes_at(slices, at, report).into_iter().map(|found| found.note.tpc);
-    past.chain(ahead).flat_map(found).collect()
+    ahead
 }
 
 /// Reports whether a member's letter sounded altered as the test read it before notes were judged by pitch and

@@ -7,7 +7,6 @@ mod closure;
 mod common;
 mod compare_runs;
 mod differences;
-mod entry_properties;
 mod equivalence;
 mod evidence_properties;
 mod headline;

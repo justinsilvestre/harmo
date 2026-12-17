@@ -8,7 +8,6 @@ pub mod condition;
 pub mod contradiction;
 pub mod fit;
 pub mod implied_harmony;
-pub mod in_texture;
 pub mod line;
 pub mod nonchord_tone;
 pub mod ornament_figure;

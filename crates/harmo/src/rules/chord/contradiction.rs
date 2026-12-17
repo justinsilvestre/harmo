@@ -141,7 +141,7 @@ pub const SUPPORT_MEMBERS: usize = 2;
 /// How soon, in quarter notes, the notes must support a chord after a slice that does not: a passing or
 /// neighbor chord may be left inside the chord around it (Burstein and Straus 2016, pp. 330–331), and the
 /// measures count it so where it lasts a quarter note or less.
-pub(crate) const BRIEF: f64 = 1.0;
+const BRIEF: f64 = 1.0;
 
 /// Returns whether the notes leave the context's chord without support at its slice: once the notes outside
 /// it are set aside, what remains holds fewer than `members` of its pitch classes, or fewer than are set aside,
