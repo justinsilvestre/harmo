@@ -13,8 +13,9 @@ pub struct TextureAnalysis {
     voices: Vec<ImpliedVoice>,
     /// For each slice, the implied voices that may be found there, by their index.
     covering: Vec<Vec<u32>>,
-    /// Each line's turns, by the slices of their first note and of the note that ends them.
-    turns: BTreeMap<Line, Vec<(usize, usize)>>,
+    /// Each line's turns, by the slices of their first note and of the note that ends them, and the slice from
+    /// which the first note is shown to begin an implied voice, where it does.
+    turns: BTreeMap<Line, Vec<(usize, usize, Option<usize>)>>,
 }
 
 /// A note found after it stops, from its release to its line's return to it, unless a turn's end stops it first.
@@ -76,10 +77,13 @@ impl TextureAnalysis {
         let lines = line_notes(slices);
         let figures = figures(slices, &lines);
         let voices = implied_voices(&lines, &figures);
-        let mut turns: BTreeMap<Line, Vec<(usize, usize)>> = BTreeMap::new();
+        let shown: HashMap<usize, usize> =
+            figures.returns.iter().filter(|r| r.is_implied_voice).map(|r| (r.note, r.shown_at)).collect();
+        let mut turns: BTreeMap<Line, Vec<(usize, usize, Option<usize>)>> = BTreeMap::new();
         for turn in &figures.turns {
             let (first, end) = (&lines.notes[turn.first], &lines.notes[turn.end]);
-            turns.entry(line_of(&first.note)).or_default().push((first.onset, end.onset));
+            let voice = shown.get(&turn.first).copied();
+            turns.entry(line_of(&first.note)).or_default().push((first.onset, end.onset, voice));
         }
         let mut covering = vec![Vec::new(); slices.len()];
         for (index, voice) in voices.iter().enumerate() {
@@ -91,11 +95,15 @@ impl TextureAnalysis {
     }
 
     /// Returns the slice where the first note of `line`'s turn that holds slice `at` was struck, among the turns
-    /// whose end has sounded by slice `report`: the earliest, where one lies inside another.
-    pub fn turn_began(&self, line: Line, at: usize, report: usize) -> Option<usize> {
+    /// whose end has sounded by slice `report`, and, where `of_figure` is set, whose first note is shown by then
+    /// to begin an implied voice: the earliest, where one lies inside another.
+    pub fn turn_began(&self, line: Line, (at, report): (usize, usize), of_figure: bool) -> Option<usize> {
         let turns = self.turns.get(&line)?;
-        let holds = |&&(first, end): &&(usize, usize)| first <= at && at < end && end <= report;
-        turns.iter().filter(holds).map(|&(first, _)| first).min()
+        let is_figure = |voice: Option<usize>| !of_figure || voice.is_some_and(|shown| shown <= report);
+        let holds = |&&(first, end, voice): &&(usize, usize, Option<usize>)| {
+            first <= at && at < end && end <= report && is_figure(voice)
+        };
+        turns.iter().filter(holds).map(|&(first, _, _)| first).min()
     }
 
     /// Returns the notes found at slice `at` once slice `report` has sounded: those sounding, lowest first, then

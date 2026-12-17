@@ -100,8 +100,10 @@ pub fn follow(
 fn place(texture: &Texture, heard: &HeardSlice, chord: Chord, other: u16) -> usize {
     let report = texture.ahead.report();
     let struck = heard.slice.notes.iter().filter(|note| note.attacked);
-    let turn =
-        struck.filter_map(|note| texture.analysis.turn_began(line_of(note), heard.index, report)).min();
+    let of_figure = is_on(Alternative::ChangePlacedByFigures);
+    let turn_began =
+        |note: &SliceNote| texture.analysis.turn_began(line_of(note), (heard.index, report), of_figure);
+    let turn = struck.filter_map(turn_began).min();
     let is_outside = |note: &SliceNote| {
         chord.member_index_enharmonic(note.tpc).is_none()
             && !is_seventh_of(chord, note.tpc)
