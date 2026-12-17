@@ -336,6 +336,21 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.texture_hearing = v != 0.0,
     },
     Setting {
+        name: "texture_kinds",
+        get: |c| switch(c.engine.texture_kinds),
+        set: |c, v| c.engine.texture_kinds = v != 0.0,
+    },
+    Setting {
+        name: "texture_alt_voice_entry",
+        get: |c| alternative_switch(c, Alternative::VoiceEntryUnapproached),
+        set: |c, v| set_alternative(c, Alternative::VoiceEntryUnapproached, v != 0.0),
+    },
+    Setting {
+        name: "texture_alt_voice_leaving",
+        get: |c| alternative_switch(c, Alternative::VoiceLeavingShown),
+        set: |c, v| set_alternative(c, Alternative::VoiceLeavingShown, v != 0.0),
+    },
+    Setting {
         name: "offer_by_states",
         get: |c| switch(c.offer_by_states),
         set: |c, v| c.offer_by_states = v != 0.0,

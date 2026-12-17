@@ -167,6 +167,9 @@ pub struct Config {
     /// Reads the texture of the piece, the voices the notes are heard in, before the search
     /// (docs/design/listener-state.md, "Texture"). No condition reads it yet; `harmo explain` reports it.
     pub texture_hearing: bool,
+    /// Reads the kinds of nonchord tone within the implied voices the texture hears, a note's approach and
+    /// leaving being the notes before and after it in its own voice (docs/design/listener-state.md, decision 37).
+    pub texture_kinds: bool,
 }
 
 /// A slice and the label that `Config::kept_reading` keeps a hypothesis reading it with.
@@ -244,6 +247,7 @@ impl Default for Config {
             listener_key_set: false,
             listener_order: listener::order::Order::Proposed,
             texture_hearing: false,
+            texture_kinds: false,
         }
     }
 }
@@ -312,6 +316,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     if config.listener_state {
         listener::merge::set_key_set(config.listener_key_set);
     }
+    let texture = (config.texture_hearing || config.texture_kinds).then(|| Arc::new(Hearing::new(slices)));
+    let voices = texture.as_deref().filter(|_| config.texture_kinds);
     let stretches = stretch_starts(slices);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, stretches: &stretches, audit: None };
@@ -350,7 +356,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let moment = Moment { slices, index, layers: &layers };
             let clouds = config.cloud_keys || config.cloud_chords || config.cloud_changes;
             let unstopped = Config { safety_stop: 0, ..config.clone() };
-            let heard = config.listener_state.then(|| listener::chord::hear_all(&mut pending, &moment));
+            let heard =
+                config.listener_state.then(|| listener::chord::hear_all(&mut pending, &moment, voices));
             let (mut kept, _, ruled) =
                 evidence::hold_by_evidence(&pending, &moment, (&unstopped, rules), heard.as_ref());
             if listener::watch::is_on() {
@@ -504,7 +511,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
-    let hearing = config.texture_hearing.then(|| Arc::new(Hearing::new(slices)));
+    let hearing = texture.filter(|_| config.texture_hearing);
     Analysis {
         layers,
         settled: ranking,

@@ -3,6 +3,7 @@
 
 use super::figure::{Ending, Figures, Return, Turn, figures};
 use super::line_notes::{LineNote, LineNotes, line_notes, line_of};
+use super::voices::{VoiceNote, Voices};
 use crate::score::slicing::{Slice, SliceNote};
 use std::collections::HashMap;
 
@@ -13,6 +14,8 @@ pub struct Hearing {
     voices: Vec<ImpliedVoice>,
     /// For each slice, the implied voices that may be heard there, by their index.
     covering: Vec<Vec<u32>>,
+    /// The notes next to each note in its implied voice.
+    neighbours: Voices,
 }
 
 /// A note heard after it stops, from its release to its line's return to it, unless a turn's end stops it first.
@@ -74,13 +77,14 @@ impl Hearing {
         let lines = line_notes(slices);
         let figures = figures(slices, &lines);
         let voices = implied_voices(&lines, &figures);
+        let neighbours = Voices::new(&lines, &figures);
         let mut covering = vec![Vec::new(); slices.len()];
         for (index, voice) in voices.iter().enumerate() {
             for list in &mut covering[lines.notes[voice.note].release..voice.returns] {
                 list.push(index as u32);
             }
         }
-        Hearing { notes: lines.notes, voices, covering }
+        Hearing { notes: lines.notes, voices, covering, neighbours }
     }
 
     /// Returns the notes heard at slice `at` once slice `report` has sounded: those sounding, lowest first, then
@@ -95,6 +99,18 @@ impl Hearing {
             }
         });
         sounding.chain(implied).collect()
+    }
+
+    /// Returns the note after a note, given by the slice where it is struck, in its own implied voice, where that
+    /// voice is shown by slice `report`.
+    pub fn next_in_voice(&self, struck: (usize, &SliceNote), report: usize) -> Option<VoiceNote> {
+        self.neighbours.next(&self.notes, struck, report)
+    }
+
+    /// Returns the note before a note, given by the slice where it is struck, in its own implied voice, where that
+    /// voice is shown by slice `report`.
+    pub fn previous_in_voice(&self, struck: (usize, &SliceNote), report: usize) -> Option<VoiceNote> {
+        self.neighbours.previous(&self.notes, struck, report)
     }
 
     /// Returns the implied voices shown by `report` but which a turn's end heard by then stops

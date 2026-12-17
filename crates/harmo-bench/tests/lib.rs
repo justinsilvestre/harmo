@@ -11,6 +11,7 @@ mod equivalence;
 mod evidence_properties;
 mod headline;
 mod hearing_properties;
+mod kinds_properties;
 mod labelfit;
 mod layer;
 mod listener_properties;
