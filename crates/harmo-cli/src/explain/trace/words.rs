@@ -37,6 +37,21 @@ impl Music<'_> {
         }
     }
 
+    /// Names a half note, the span the engine looks ahead from a chord, in the beats of the measure of a slice where
+    /// it is a whole number of them: "a beat" in 2/2, "two beats" in 4/4; "a half note" otherwise.
+    pub fn half_note(&self, slice: usize) -> String {
+        let measure = &self.score.measures[self.slices[slice].measure];
+        let beats = 2.0 / harmo::score::meter::beat_length(measure);
+        match beats.round() as i64 {
+            _ if (beats - beats.round()).abs() > 1e-6 => "a half note".to_string(),
+            1 => "a beat".to_string(),
+            2 => "two beats".to_string(),
+            3 => "three beats".to_string(),
+            4 => "four beats".to_string(),
+            _ => "a half note".to_string(),
+        }
+    }
+
     /// Names the pitches sounding at a slice, lowest first, each once: "G, B, D and F".
     pub fn notes(&self, slice: usize) -> String {
         let mut names: Vec<String> = Vec::new();
@@ -346,9 +361,12 @@ impl Music<'_> {
             NoKind::Resolution(kind, (slice, index)) => {
                 let next = &self.slices[slice].notes[index];
                 format!(
-                    "{note}, {moves}, would be a {}, but the note it moves to, the {} at {}, is neither a member of \
+                    "{note}, {moves}, would be {}, but the note it moves to, the {} at {}, is neither a member of \
                      the chord nor a nonchord tone of its own",
-                    nonchord_kind(kind),
+                    match nonchord_kind(kind) {
+                        kind if kind.starts_with(['a', 'e', 'i', 'o', 'u']) => format!("an {kind}"),
+                        kind => format!("a {kind}"),
+                    },
                     pitch(next.tpc),
                     self.place(slice)
                 )
