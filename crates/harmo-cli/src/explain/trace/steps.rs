@@ -821,7 +821,7 @@ fn keys_held(record: &Record, keys: &KeysHeld, music: Music) -> String {
         let way = (record.settle_ways.iter()).filter(|w| w.1 == key && w.0 <= since + 1).max_by_key(|w| w.0);
         let condition = c::of_settle(way.map(|w| w.2));
         format!(
-            "{name}, confirmed as the key at {} by {} {}",
+            "{name}, confirmed as the key at {}, by {} {}",
             music.where_sounding(way.map_or(since, |w| w.0)),
             settle_says(&condition, &name),
             cited(&condition)
