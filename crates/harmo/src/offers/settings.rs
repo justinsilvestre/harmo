@@ -356,6 +356,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::VoiceLeavingShown, v != 0.0),
     },
     Setting {
+        name: "texture_alt_octave_held",
+        get: |c| alternative_switch(c, Alternative::ChangeOctaveHeld),
+        set: |c, v| set_alternative(c, Alternative::ChangeOctaveHeld, v != 0.0),
+    },
+    Setting {
         name: "offer_by_states",
         get: |c| switch(c.offer_by_states),
         set: |c, v| c.offer_by_states = v != 0.0,

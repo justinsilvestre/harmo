@@ -11,6 +11,7 @@
 
 use super::{ChangeInPlay, Ruled, another_chord, is_seventh_of, previous_bass, returns};
 use crate::engine::chord::hooks::ChordSliceContext;
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::lagged_slice;
 use crate::pitch::pitch_class;
 use crate::rules::chord::nonchord_tone::{Motion, motion};
@@ -111,18 +112,45 @@ fn place(texture: &Texture, heard: &HeardSlice, chord: Chord, other: u16) -> usi
 }
 
 /// Returns how the lowest note heard at `heard` came to its pitch since the chord held began, or `None` where it
-/// has gone on at its pitch since then, held or struck again.
+/// has gone on at its pitch since then, held or struck again. A rest of its line between two of its notes is no
+/// move: the note after the rest comes from the line's note before it.
 fn approach(slices: &[Slice], texture: &Texture, heard: &HeardSlice) -> Option<Motion> {
     let (mut note, mut onset) = (*heard.slice.bass()?, heard.onsets[0]);
     while onset > texture.chord_began {
-        let Some(previous) = previous_bass(slices, onset, &note) else { return Some(Motion::Silence) };
-        if previous.midi != note.midi {
+        let before = last_in_line(slices, (texture.chord_began, onset), &note);
+        let Some((at, previous)) = before.or_else(|| Some((onset - 1, previous_bass(slices, onset, &note)?)))
+        else {
+            return Some(Motion::Silence);
+        };
+        if !is_same_pitch(&previous, &note) {
             return Some(motion(&previous, &note));
         }
-        onset = onset_of(slices, onset - 1, &previous);
+        onset = onset_of(slices, at, &previous);
         note = previous;
     }
     None
+}
+
+/// Reports whether two notes of the bass lie at one pitch, or, with `Alternative::ChangeOctaveHeld`, an octave
+/// apart or more.
+fn is_same_pitch(one: &SliceNote, other: &SliceNote) -> bool {
+    match is_on(Alternative::ChangeOctaveHeld) {
+        true => (one.midi - other.midi) % 12 == 0,
+        false => one.midi == other.midi,
+    }
+}
+
+/// Returns the last note that `note`'s line sounds before slice `onset` and not before slice `from`, nearest in
+/// pitch to `note`, with the slice where it sounds.
+fn last_in_line(
+    slices: &[Slice],
+    (from, onset): (usize, usize),
+    note: &SliceNote,
+) -> Option<(usize, SliceNote)> {
+    (from..onset).rev().find_map(|at| {
+        let in_line = slices[at].notes.iter().filter(|other| line_of(other) == line_of(note));
+        in_line.min_by_key(|other| (other.midi - note.midi).abs()).map(|other| (at, *other))
+    })
 }
 
 /// Returns the notes heard at slice `at` once slice `report` has sounded.

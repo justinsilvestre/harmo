@@ -96,6 +96,9 @@ pub enum Alternative {
     /// Decision 37: a note is read within its implied voice only where the note after it in that voice is shown;
     /// otherwise its approach and its leaving are both read along its line.
     VoiceLeavingShown = 268435456,
+    /// Decision 38: in the test of a change read from the notes heard, a bass struck again an octave away has gone
+    /// on at its pitch, as one struck again at the same pitch has; off, it was struck at a new pitch.
+    ChangeOctaveHeld = 536870912,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);
