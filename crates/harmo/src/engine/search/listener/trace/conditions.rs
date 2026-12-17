@@ -226,8 +226,8 @@ fn of_ruled(ruled: Ruled) -> Condition {
             code,
         ),
         Ruled::TonicBass => condition(
-            "the bass leaves this dominant's root for the note a fifth below, where the tonic begins, so it is no \
-             note outside the chord",
+            "the bass leaps from this dominant's root to the note a fifth below, where the tonic begins, and does \
+             not move on by step, so it is neither pedal nor anticipation of the chord",
             Decision(10),
             Some("KPA pp. 198, 211"),
             code,

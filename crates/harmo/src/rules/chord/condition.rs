@@ -11,7 +11,7 @@
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
 //!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`);
 //! - with `Alternative::TonicBass` on, the bass leaves the root of a major triad or dominant seventh chord for the
-//!   note a fifth below it, the tonic of a cadence (`arrival`).
+//!   note a fifth below it, the tonic of a cadence, and does not move on by step (`arrival`).
 
 pub mod arrival;
 pub mod change;
