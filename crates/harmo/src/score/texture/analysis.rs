@@ -1,8 +1,11 @@
 //! The notes found at each slice: those sounding, and those an implied voice holds after they stop, up to the
-//! line's return to them or the end of their turn (docs/design/listener-state.md, decisions 34 and 35).
+//! line's return to them or the end of their turn (docs/design/listener-state.md, decisions 34 and 35), and, where
+//! asked, those a chord skip holds (decision 36).
 
+use super::chord_skip::{ChordSkip, chord_skips};
 use super::figure::{Ending, Figures, Return, Turn, figures};
 use super::line_notes::{LineNote, LineNotes, line_notes, line_of};
+use crate::pitch::pitch_class;
 use crate::score::slicing::{Slice, SliceNote};
 use std::collections::HashMap;
 
@@ -13,6 +16,8 @@ pub struct TextureAnalysis {
     voices: Vec<ImpliedVoice>,
     /// For each slice, the implied voices that may be found there, by their index.
     covering: Vec<Vec<u32>>,
+    /// The notes chord skips hold, where the analysis reads them, in order of their leap.
+    skips: Vec<ChordSkip>,
 }
 
 /// A note found after it stops, from its release to its line's return to it, unless a turn's end stops it first.
@@ -58,6 +63,9 @@ pub enum Why {
     /// The note stopped, and its line left it by leap and came back to it at slice `returns`, having moved on its
     /// own between: it sounds as an implied voice, sounding from its onset at slice `struck`.
     ImpliedVoice { struck: usize, returns: usize },
+    /// The note stopped as its line leapt away from it at slice `leap` while the other lines held, and a chord skip
+    /// holds it: it sounds from its onset at slice `struck`.
+    ChordSkip { struck: usize, leap: usize },
 }
 
 /// A note whose implied voice a turn's end stops at a slice, so that it is not found there.
@@ -69,8 +77,13 @@ pub struct StoppedNote {
 }
 
 impl TextureAnalysis {
-    /// Reads the texture of `slices`.
+    /// Reads the texture of `slices`, without chord skips.
     pub fn new(slices: &[Slice]) -> TextureAnalysis {
+        TextureAnalysis::reading_chord_skips(slices, false)
+    }
+
+    /// Reads the texture of `slices`, and with `chord_skip` the notes a single chord skip holds.
+    pub fn reading_chord_skips(slices: &[Slice], chord_skip: bool) -> TextureAnalysis {
         let lines = line_notes(slices);
         let figures = figures(slices, &lines);
         let voices = implied_voices(&lines, &figures);
@@ -80,7 +93,16 @@ impl TextureAnalysis {
                 list.push(index as u32);
             }
         }
-        TextureAnalysis { notes: lines.notes, voices, covering }
+        let mut analysis =
+            TextureAnalysis { notes: lines.notes.clone(), voices, covering, skips: Vec::new() };
+        if chord_skip {
+            let found_at = |at: usize| {
+                let found = analysis.notes_at(slices, at, at);
+                found.iter().fold(0u16, |pcs, h| pcs | 1 << pitch_class(h.note.tpc))
+            };
+            analysis.skips = chord_skips(slices, &lines, found_at);
+        }
+        analysis
     }
 
     /// Returns the notes found at slice `at` once slice `report` has sounded: those sounding, lowest first, then
@@ -94,7 +116,20 @@ impl TextureAnalysis {
                 why: Why::ImpliedVoice { struck, returns: voice.returns },
             }
         });
-        sounding.chain(implied).collect()
+        let mut found: Vec<TextureNote> = sounding.chain(implied).collect();
+        let held = self.skips.iter().take_while(|s| s.from <= at).filter(|s| at < s.until);
+        for skip in held {
+            let line_note = &self.notes[skip.note];
+            let is_found = found.iter().any(|h| {
+                (h.note.part, h.note.voice, h.note.midi)
+                    == (line_note.note.part, line_note.note.voice, line_note.note.midi)
+            });
+            if !is_found {
+                let why = Why::ChordSkip { struck: line_note.onset, leap: skip.from };
+                found.push(TextureNote { note: line_note.note, why });
+            }
+        }
+        found
     }
 
     /// Returns the implied voices shown by `report` but which a turn's end found by then stops

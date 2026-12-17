@@ -11,7 +11,7 @@ pub const USAGE: &str = "usage:
   harmo results [--out FILE] [--limit N]
   harmo sweep <sweep.json> [--limit N]
   harmo inspect <piece-id> [--analyst NAME]
-  harmo notes <score> <first-measure> [<last-measure>] [--texture [--offer-lag QUARTERS]]
+  harmo notes <score> <first-measure> [<last-measure>] [--texture [--chord-skip] [--offer-lag QUARTERS]]
   harmo probe-fit [--set NAME]... [--oracle-weight X] [--cost X] [--regions]
   harmo probe-cadences [--set NAME]... [--lone]
   harmo probe-lost [--set NAME]... [--facts|--causes [--limit N]]

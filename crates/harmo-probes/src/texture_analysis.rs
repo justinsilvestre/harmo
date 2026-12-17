@@ -20,8 +20,8 @@ use rayon::prelude::*;
 pub const MEASURES: [&str; 5] =
     ["expert triad whole", "other triad whole", "expert bass lowest", "note carried", "outside note carried"];
 
-/// The ways of analysis compared: the notes sounding alone, then the analysis.
-pub const CONDITIONS: [&str; 2] = ["sounding", "texture"];
+/// The ways of analysis compared: the notes sounding alone, the analysis, then the analysis with chord skips.
+pub const CONDITIONS: [&str; 3] = ["sounding", "texture", "chord skip"];
 
 /// The counts of one piece: slices, spans, then for each condition the counts of `MEASURES` per slice and then per
 /// span.
@@ -29,9 +29,10 @@ pub const CONDITIONS: [&str; 2] = ["sounding", "texture"];
 pub struct PieceCounts {
     pub id: String,
     pub counts: Vec<f64>,
-    /// Places where the analysis differs from the notes sounding in a way the measures count
-    /// against it: the slice's place, the expert's label, the measure, and the notes found.
-    pub places: Vec<(String, String, &'static str, String)>,
+    /// Places where the analysis with chord skips differs from the analysis without them in a measure: the slice's
+    /// place, the expert's label, the measure with `+` where the chord skips make it true and `-` where false, and
+    /// the notes found with them.
+    pub places: Vec<(String, String, String, String)>,
 }
 
 /// Where each count of a condition lies in `PieceCounts::counts`.
@@ -65,7 +66,7 @@ fn expert_at(labels: &[Option<Label>], slice: &Slice) -> Option<Expert> {
 
 fn piece_counts(piece: &BenchPiece, lag: f64) -> PieceCounts {
     let slices = &piece.slices;
-    let analysis = TextureAnalysis::new(slices);
+    let analyses = [TextureAnalysis::new(slices), TextureAnalysis::reading_chord_skips(slices, true)];
     let conditions = CONDITIONS.len();
     let labels = &piece.analyses[0].1;
     let mut counts = vec![0.0; column(conditions, 0, false)];
@@ -90,7 +91,7 @@ fn piece_counts(piece: &BenchPiece, lag: f64) -> PieceCounts {
         for condition in 0..conditions {
             let notes = match condition {
                 0 => sounding(slices, index),
-                _ => analysis.notes_at(slices, index, report),
+                c => analyses[c - 1].notes_at(slices, index, report),
             };
             let measured = measure(&expert, &notes, (slices, index, start));
             for (m, &is) in measured.iter().enumerate() {
@@ -104,13 +105,12 @@ fn piece_counts(piece: &BenchPiece, lag: f64) -> PieceCounts {
             }
             found.push((measured, notes));
         }
-        let worse = [(1, true), (2, false), (4, true)];
-        for (m, worse_when) in worse {
-            if found[1].0[m] == worse_when && found[0].0[m] != worse_when {
-                let place = harmo_bench::compare_runs::position::place_at(&piece.measures, slice.start);
-                let label = harmo_bench::offered::lists::label_text(&expert.label);
-                places.push((place.unwrap_or_default(), label, MEASURES[m], notes_text(&found[1].1)));
-            }
+        for m in (0..MEASURES.len()).filter(|&m| found[2].0[m] != found[1].0[m]) {
+            let place = harmo_bench::compare_runs::position::place_at(&piece.measures, slice.start);
+            let label = harmo_bench::offered::lists::label_text(&expert.label);
+            let sign = if found[2].0[m] { "+" } else { "-" };
+            let measure = format!("{sign}{}", MEASURES[m]);
+            places.push((place.unwrap_or_default(), label, measure, notes_text(&found[2].1)));
         }
     }
     PieceCounts { id: piece.id.clone(), counts, places }
@@ -140,7 +140,7 @@ fn measure(
     let lowest = found.iter().min_by_key(|h| h.note.midi).map(|h| pitch_class(h.note.tpc));
     let struck = |h: &TextureNote| match h.why {
         Why::Sounding => onset_index(slices, index, &h.note),
-        Why::ImpliedVoice { struck, .. } => struck,
+        Why::ImpliedVoice { struck, .. } | Why::ChordSkip { struck, .. } => struck,
     };
     let carried: Vec<&TextureNote> = found.iter().filter(|h| struck(h) < start).collect();
     let outside = carried.iter().any(|h| !expert.members.contains(&pitch_class(h.note.tpc)));
@@ -149,7 +149,11 @@ fn measure(
 
 fn notes_text(found: &[TextureNote]) -> String {
     let name = |h: &TextureNote| {
-        let mark = if matches!(h.why, Why::ImpliedVoice { .. }) { "+" } else { "" };
+        let mark = match h.why {
+            Why::Sounding => "",
+            Why::ImpliedVoice { .. } => "+",
+            Why::ChordSkip { .. } => "^",
+        };
         format!("{mark}{}{}", harmo::pitch::tpc_name(h.note.tpc), h.note.midi / 12 - 1)
     };
     found.iter().map(name).collect::<Vec<_>>().join(" ")

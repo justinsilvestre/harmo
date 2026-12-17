@@ -28,6 +28,7 @@ const SWITCHES: &[&str] = &[
     "regions",
     "ranked-first",
     "texture",
+    "chord-skip",
     "per-piece",
 ];
 
