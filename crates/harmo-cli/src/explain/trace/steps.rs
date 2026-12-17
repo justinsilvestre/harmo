@@ -14,24 +14,80 @@ use harmo::theory::key::{Key, Mode};
 use harmo::theory::label::Label;
 
 /// Returns the lines of the trace: the readings offered, each with why, then the steps to each reading asked about,
-/// and with `all` to each reading offered too.
+/// and with `all` to each reading offered too. Where several readings are traced, the steps their traces share are
+/// written once, first, each naming the readings it applies to.
 pub fn lines(traced: &Traced, music: Music, all: bool) -> Vec<String> {
     let mut lines = offered_lines(traced, music);
-    let mut done: Vec<Label> = Vec::new();
+    let mut chains: Vec<(Label, Vec<String>)> = Vec::new();
     for record in std::iter::once(&traced.record).chain(&traced.others) {
-        if !done.contains(&record.target.reading) {
-            done.push(record.target.reading);
-            lines.extend(chain(traced, record, music));
+        if !chains.iter().any(|(label, _)| *label == record.target.reading) {
+            chains.push((record.target.reading, chain(traced, record, music)));
         }
     }
     let offered = traced.offered.iter().filter(|_| all);
-    for (label, _, record) in offered.filter(|(label, _, _)| !done.contains(label)) {
-        match record {
-            Some(record) => lines.extend(chain(traced, record, music)),
-            None => {
-                lines.push(format!("Reading: {}: the trace kept no record of it.", reading_over_bass(label)))
+    for (label, _, record) in offered {
+        if chains.iter().any(|(done, _)| done == label) {
+            continue;
+        }
+        let steps = match record {
+            Some(record) => chain(traced, record, music),
+            None => vec![format!("Reading: {}: the trace kept no record of it.", reading_over_bass(label))],
+        };
+        chains.push((*label, steps));
+    }
+    lines.extend(shared(&chains));
+    lines
+}
+
+/// A reading's trace split into its heading and its steps, each with the lines under it.
+type Split<'a> = (Label, Option<&'a String>, Vec<Vec<String>>);
+
+/// Writes the traces of several readings with the steps they share written once, first: a step, with the lines under
+/// it, that two or more traces give word for word, under a line naming the readings it applies to.
+fn shared(chains: &[(Label, Vec<String>)]) -> Vec<String> {
+    let blocks = |steps: &[String]| -> Vec<Vec<String>> {
+        let mut blocks: Vec<Vec<String>> = Vec::new();
+        for step in &steps[1.min(steps.len())..] {
+            match (step.starts_with("  "), blocks.last_mut()) {
+                (true, Some(block)) => block.push(step.clone()),
+                _ => blocks.push(vec![step.clone()]),
             }
         }
+        blocks
+    };
+    let split: Vec<Split> =
+        chains.iter().map(|(label, steps)| (*label, steps.first(), blocks(steps))).collect();
+    let mut common: Vec<(Vec<String>, Vec<Label>)> = Vec::new();
+    for (label, _, blocks) in &split {
+        for block in blocks {
+            let holders: Vec<Label> = split
+                .iter()
+                .filter(|(_, _, others)| others.contains(block))
+                .map(|(other, _, _)| *other)
+                .collect();
+            if holders.len() > 1 && !common.iter().any(|(seen, _)| seen == block) {
+                debug_assert!(holders.contains(label));
+                common.push((block.clone(), holders));
+            }
+        }
+    }
+    let mut lines = Vec::new();
+    let mut groups: Vec<&Vec<Label>> = Vec::new();
+    for (_, holders) in &common {
+        if !groups.contains(&holders) {
+            groups.push(holders);
+        }
+    }
+    for holders in groups {
+        let names: Vec<String> = holders.iter().map(reading).collect();
+        lines.push(format!("Shared by {}:", listed(&names)));
+        let blocks = common.iter().filter(|(_, those)| those == holders);
+        lines.extend(blocks.flat_map(|(block, _)| block.iter().cloned()));
+    }
+    for (_, heading, blocks) in &split {
+        lines.extend(heading.cloned());
+        let own = blocks.iter().filter(|block| !common.iter().any(|(seen, _)| seen == *block));
+        lines.extend(own.flatten().cloned());
     }
     lines
 }

@@ -278,6 +278,12 @@ fn the_trace_lists_each_reading_offered_and_with_all_gives_each_its_steps() {
     assert_eq!(headings, asked.len(), "{}", all.join("\n"));
     let listed = all.iter().skip(1).take_while(|line| line.starts_with("- ")).count();
     assert_eq!(listed, traced.offered.len().max(1), "{}", all.join("\n"));
+    let headed = all.iter().position(|line| line.starts_with("Reading: ")).unwrap_or(all.len());
+    let shared: Vec<&String> = all[..headed].iter().filter(|line| !line.starts_with("Shared by ")).collect();
+    let after = &all[headed..];
+    let steps = |line: &String| line.starts_with("- ") || line.starts_with("  ");
+    let repeated = shared.iter().filter(|line| steps(line) && after.contains(line)).count();
+    assert!(repeated == 0 || asked.len() == 1, "{}", all.join("\n"));
     let shown = all.iter().map(|line| harmo_cli::explain::trace::words::show_code(line, false));
     assert!(shown.clone().all(|line| !line.contains(" · ")), "{}", all.join("\n"));
     assert!(shown.clone().all(|line| !line.contains("decision ")), "{}", all.join("\n"));

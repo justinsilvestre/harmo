@@ -90,7 +90,12 @@ pub fn traced(
     // there are on record however long the chord has sounded.
     let whole = |reading: Label| Target { from: 0, ..target(reading) };
     let first: Vec<Target> = offered_in(search).into_iter().map(|(label, _)| whole(label)).collect();
-    let asked: Vec<Target> = readings.iter().map(|&reading| target(reading)).collect();
+    let asked: Vec<Target> = (readings.iter())
+        .map(|&reading| match first.iter().any(|t| t.reading == reading) {
+            true => whole(reading),
+            false => target(reading),
+        })
+        .collect();
     trace::start(&[asked.clone(), first.clone()].concat());
     let again = search_score(args, score);
     let mut records = trace::finish().into_iter();
