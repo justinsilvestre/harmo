@@ -72,7 +72,7 @@ fn the_trace_calls_a_reading_offered_exactly_where_it_is_offered() {
         for (at, label) in cases(&search) {
             let traced = traced(&listener_args(), (&score, &search), at, label).unwrap();
             let music = Music { score: &score, slices: &search.slices };
-            let says_offered = lines(&traced, music)[0].contains(": offered when");
+            let says_offered = lines(&traced, music)[0].contains(": among the readings offered");
             let is_offered = offered(&search, at, search.config.offers.offer_lag).contains(&label);
             assert_eq!(says_offered, is_offered, "{fixture} at slice {at}: {}", label.figure());
             if is_offered { kinds.0 += 1 } else { kinds.1 += 1 }
@@ -253,10 +253,10 @@ fn where_no_sign_lets_a_reading_open_every_key_held_was_tried_and_gave_none() {
 }
 
 #[test]
-fn the_trace_of_a_reading_not_offered_ends_where_its_path_ended() {
+fn the_trace_of_a_reading_not_offered_opens_with_where_its_path_ended() {
     for (_, lines) in all_traced() {
-        if lines[0].contains(": not offered when") {
-            assert!(lines.last().unwrap().starts_with("- Where its path ended: "), "{}", lines.join("\n"));
+        if lines[0].contains(": not among the readings offered") {
+            assert!(lines[1].starts_with("- Where its path ended: "), "{}", lines.join("\n"));
         }
     }
 }

@@ -105,10 +105,27 @@ pub fn chord(chord: Chord) -> String {
     format!("the {} {kind}", pitch(chord.root))
 }
 
-/// Writes a reading as the explanation names it: "V7 in C".
+/// Writes a reading in prose: "V7 in C major", "vii°6 in F minor", "♭III6 in E♭ major".
 pub fn reading(label: &Label) -> String {
     let output = reading_output(label, Category::Diatonic);
-    format!("{} in {}", output.figure, output.key)
+    format!("{} in {}", figure(&output.figure), key(label.key))
+}
+
+/// Writes a figure with its signs: "o" after a numeral as "°", and "b" or "#" before one as "♭" or "♯".
+fn figure(figure: &str) -> String {
+    let chars: Vec<char> = figure.chars().collect();
+    let is_numeral = |c: Option<&char>| c.is_some_and(|c| matches!(c, 'i' | 'v' | 'I' | 'V'));
+    let mut written = String::new();
+    for (i, &c) in chars.iter().enumerate() {
+        let before = i.checked_sub(1).and_then(|j| chars.get(j));
+        match c {
+            'o' if is_numeral(before) => written.push('°'),
+            'b' if is_numeral(chars.get(i + 1)) => written.push('♭'),
+            '#' if is_numeral(chars.get(i + 1)) => written.push('♯'),
+            _ => written.push(c),
+        }
+    }
+    written
 }
 
 /// Writes a reading with its bass: "V65 in C, over B".
@@ -121,7 +138,7 @@ pub fn cited(condition: &Condition) -> String {
     let basis = match condition.basis {
         Basis::Decision(n) => format!("decision {n}"),
         Basis::Principle(n) => format!("principle {n}"),
-        Basis::None => "no decision in the design".to_string(),
+        Basis::None => "not a numbered decision".to_string(),
     };
     let source = condition.source.unwrap_or("no page in the design");
     format!("({basis}; {source})")

@@ -61,7 +61,7 @@ pub fn of_fate(fate: Fate) -> Condition {
         Fate::Merged => condition(
             "it hears the same from here on as another interpretation held, and is merged into that one (kept as one \
              of its pasts)",
-            Decision(31),
+            Decision(2),
             Some("Temperley 2001, p. 189"),
             "listener::merge",
         ),
@@ -80,20 +80,19 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::chord::enters",
         ),
         Fate::OpeningScale => condition(
-            "before a sign settles the key, a note outside a key's scale rules that key out",
+            "while no sign has settled the key, a key is possible only while its scale holds every note so far",
             Decision(4),
             Some("Temperley 2001, pp. 169, 181"),
             "listener::opening",
         ),
         Fate::OpeningSettled => condition(
-            "a sign settled the opening reading on another key, so the other opening keys leave play",
+            "a sign settled the key on another of the keys still possible, so the others are no longer possible",
             Decision(4),
             Some("Caplin p. 62"),
             "listener::opening",
         ),
         Fate::OpeningKeyLacks => condition(
-            "while the opening reading is held, a chord is named only in a key whose scale holds the notes heard \
-             so far",
+            "while no sign has settled the key, a chord is named only in a key whose scale holds every note so far",
             Decision(4),
             Some("Temperley 2001, p. 169"),
             "listener::keys",
@@ -182,7 +181,7 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
             "key.entry",
         ),
         Some(Outcome::NoSign) => condition(
-            "no sign in the notes brings the reading's key into play after that interpretation",
+            "no sign in the notes puts the reading's key in play after that interpretation",
             Basis::Principle(1),
             Some("Temperley 2007, p. 83"),
             "exits::has_sign",
@@ -205,22 +204,22 @@ pub fn of_sign(sign: Sign) -> Condition {
     let code = "rules::key::in_play";
     match sign {
         Sign::Applied => condition(
-            "is an applied chord, its notes foreign to the key held, so the key of the chord it tonicizes comes \
-             into play",
-            Decision(17),
+            "is an applied chord, its notes foreign to the key held, which puts the key of the chord it tonicizes in \
+             play",
+            Basis::None,
             Some("KPA p. 256"),
             code,
         ),
         Sign::TonicSixFour => condition(
-            "is the key's tonic six-four going to its dominant, so that key comes into play",
-            Decision(19),
-            Some("KPA p. 304"),
+            "is the key's tonic six-four going to its dominant, which puts that key in play",
+            Basis::None,
+            Some("KPA pp. 299, 304"),
             code,
         ),
         Sign::TonicAfterDominant => condition(
-            "is the key's tonic after its dominant, so that key comes into play",
-            Decision(17),
-            Some("B&S p. 380"),
+            "is the key's tonic after its dominant, which puts that key in play",
+            Basis::None,
+            Some("KPA pp. 298, 305"),
             code,
         ),
         Sign::Direct => condition(
@@ -230,20 +229,20 @@ pub fn of_sign(sign: Sign) -> Condition {
             code,
         ),
         Sign::RelativeDominant => condition(
-            "is the relative major's dominant, so that key comes into play",
+            "is the relative major's dominant, which puts that key in play",
             Decision(8),
-            Some("B&S p. 382"),
+            Some("B&S p. 380"),
             code,
         ),
         Sign::Subtonic => condition(
-            "uses the minor key's raised sixth as the leading tone of the key on its lowered seventh, so that key \
-             comes into play",
-            Decision(17),
+            "uses the minor key's raised sixth as the leading tone of the key on its lowered seventh, which puts that \
+             key in play",
+            Basis::None,
             Some("KPA pp. 55, 300"),
             code,
         ),
         Sign::AugmentedSixth => condition(
-            "is an augmented sixth chord leading to the key's dominant, so that key comes into play",
+            "is an augmented sixth chord leading to the key's dominant, which puts that key in play",
             Decision(29),
             Some("KPA pp. 382–383"),
             code,
@@ -257,10 +256,10 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
     use Basis::Decision;
     let code = "rules::key::sign";
     let relative_major = condition(
-        "a minor key's relative major enters only on its own dominant and tonic, or a cadence in it, since no \
-         accidental marks it",
+        "a minor key's relative major is put in play only by its own dominant and tonic, or a cadence in it, since \
+         no accidental marks it",
         Decision(8),
-        Some("B&S p. 382"),
+        Some("B&S p. 380"),
         code,
     );
     match test {
@@ -274,7 +273,7 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
             "a sign of a new key needs the chord's notes foreign to the key held to sound, heard and not only \
              named",
             Basis::None,
-            Some("KPA p. 304"),
+            Some("KPA p. 304; B&S p. 380"),
             code,
         ),
         SignTest::PointOfModulation => condition(
@@ -286,22 +285,22 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
         ),
         SignTest::AugmentedSixth => of_sign(Sign::AugmentedSixth),
         SignTest::TonicSixFour => condition(
-            "the new key's tonic six-four, going on over its bass to the dominant, brings the key in",
-            Decision(19),
-            Some("KPA p. 304"),
+            "the new key's tonic six-four, going on over its bass to the dominant, puts the key in play",
+            Basis::None,
+            Some("KPA pp. 299, 304"),
             code,
         ),
         SignTest::TonicAfterDominant | SignTest::CommonChordBeforeAccidental if relative => relative_major,
         SignTest::TonicAfterDominant => condition(
-            "the new key's tonic after a dominant of it brings the key in",
-            Decision(17),
-            Some("B&S p. 380"),
+            "the new key's tonic after a dominant of it puts the key in play",
+            Basis::None,
+            Some("KPA pp. 298, 305"),
             code,
         ),
         SignTest::CommonChordBeforeAccidental => condition(
-            "a chord common to both keys brings the new key in where a note of the new key's scale foreign to the \
-             old sounds within the look-ahead",
-            Decision(6),
+            "a chord common to both keys puts the new key in play where a note of the new key's scale foreign to \
+             the old sounds at it or in the two quarter notes after it",
+            Basis::None,
             Some("KPA p. 304"),
             code,
         ),
@@ -332,7 +331,7 @@ pub fn of_settle(way: Option<Settle>) -> Condition {
 
 /// Before any sign, the key is one of those whose scale holds the notes heard so far.
 pub const OPENING_READING: Condition = condition(
-    "before any sign, the key held is one of those whose scale holds the notes heard so far",
+    "until a sign settles the key, the keys still possible are those whose scale holds every note so far",
     Basis::Decision(4),
     Some("Temperley 2001, pp. 169, 181"),
     "listener::opening",
@@ -348,7 +347,7 @@ pub const KEY_HELD: Condition = condition(
 
 /// A chord that sounds as a key comes into play is named in that key from where it began.
 pub const NAMED_ANEW: Condition = condition(
-    "a chord sounding as a key comes into play is named in that key as well, from where it began",
+    "a chord sounding as a key is put in play is named in that key as well, from where it began",
     Basis::Decision(5),
     Some("KPA p. 298"),
     "listener::answers::name_in_keys_brought_in",
@@ -356,7 +355,7 @@ pub const NAMED_ANEW: Condition = condition(
 
 /// A cadence confirms a key in play once a new group begins after it.
 pub const CONFIRMED: Condition = condition(
-    "a cadence in it, followed by a new group, confirmed it, and the key before left play",
+    "a cadence in it, followed by a new group, confirmed it, and the key before was no longer held",
     Basis::Decision(7),
     Some("Caplin p. 588"),
     "memory::key::play",
