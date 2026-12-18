@@ -161,11 +161,15 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
 /// diatonic in it that the key held reads only as borrowed by way of its lowered seventh degree, its notes foreign
 /// to the key held sounding (`sign::is_borrowed_seventh_toward`): the chord functions more naturally in the
 /// subdominant key, "the first chord that seems to be functioning more naturally in the second key than in the
-/// first one" (Kostka, Payne and Almén 2023, p. 304).
+/// first one" (Kostka, Payne and Almén 2023, p. 304). With `listener_alt_lowered_seventh_stays`, not where a note
+/// outside both keys sounds within the look-ahead, such as the leading tone of the minor key on the key held's second
+/// degree, in which the chord is the submediant: the music goes on to neither key.
 fn lowered_seventh(held: Key, heard: &Heard) -> Option<Key> {
     let key = Key::new(held.tonic - 1, Mode::Major);
     let foreign = sounds_foreign_members(heard.chord, held, heard.slices, heard.index);
-    let points = is_on(Alternative::LoweredSeventhPoints) && foreign;
+    let elsewhere = is_on(Alternative::LoweredSeventhStays)
+        && crate::rules::key::sign::sounds_outside_both_ahead(held, key, heard.slices, heard.index);
+    let points = is_on(Alternative::LoweredSeventhPoints) && foreign && !elsewhere;
     (points && crate::rules::key::sign::is_borrowed_seventh_toward(heard.chord, held, key)).then_some(key)
 }
 

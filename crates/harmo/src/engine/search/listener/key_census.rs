@@ -224,7 +224,11 @@ fn sign_at(
         index: segment.heard.start as usize,
     };
     let play = before.play;
-    sign_of_new_key(play.established, play.in_play(), now.awaited, &heard)
+    let held = match play.opening {
+        true => play.established,
+        false => crate::rules::key::mode::as_sounding(play.established, slices, heard.index),
+    };
+    sign_of_new_key(held, play.in_play(), now.awaited, &heard)
         .filter(|(key, _)| key.tonic == tonic)
         .map(|(key, sign)| label(sign, key, play.established, now.awaited))
 }

@@ -219,7 +219,11 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         slices: heard.slices(),
         index: slice_of(heard, entry),
     };
-    let sign = sign_of_new_key(before.play.established, before.play.locals.only(), now.awaited, &chord)
+    let held = match before.play.opening {
+        true => before.play.established,
+        false => harmo::rules::key::mode::as_sounding(before.play.established, chord.slices, chord.index),
+    };
+    let sign = sign_of_new_key(held, before.play.locals.only(), now.awaited, &chord)
         .filter(|(key, _)| key.tonic == label.key.tonic)
         .map(|(_, sign)| sign);
     match sign {

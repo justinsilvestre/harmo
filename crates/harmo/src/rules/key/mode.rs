@@ -7,6 +7,7 @@
 //! "the minor mode takes over in m. 31, and major is not reestablished until the arrival of the D♮ in m. 36", and
 //! "because B♭ is the tonal center throughout, this is not a modulation" (p. 362).
 
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::Tpc;
 use crate::rules::key::group_boundary::begins_group;
 use crate::score::slicing::Slice;
@@ -32,6 +33,7 @@ struct Marked {
 }
 
 thread_local! {
+    static MARKED: RefCell<Memo> = RefCell::new(((0, 0), HashMap::new()));
     static HEARD: RefCell<Memo> = RefCell::new(((0, 0), HashMap::new()));
     static PENDING: RefCell<PendingMemo> = RefCell::new(((0, 0), HashMap::new()));
 }
@@ -136,5 +138,58 @@ fn marks(tonic: Tpc, slice: &Slice) -> Option<Mode> {
         (true, false) => Some(Mode::Major),
         (false, true) => Some(Mode::Minor),
         _ => None,
+    }
+}
+
+/// Returns the mode last marked for the key on `tonic` up to slice `index`: major where its major third sounds
+/// without its minor third or minor sixth, minor where its minor third or minor sixth sounds without its major third
+/// (`marks`); none where no slice has marked either.
+pub fn mode_marked_last(tonic: Tpc, slices: &[Slice], index: usize) -> Option<Mode> {
+    let identity = (slices.as_ptr() as usize, slices.len());
+    MARKED.with(|heard| {
+        let mut heard = heard.borrow_mut();
+        if heard.0 != identity {
+            *heard = (identity, HashMap::new());
+        }
+        let memo = &mut heard.1;
+        let last = index.min(slices.len().saturating_sub(1));
+        let mut scanned = Vec::new();
+        let mut found = None;
+        for at in (0..=last).rev() {
+            if let Some(&mode) = memo.get(&(tonic, at)) {
+                found = mode;
+                break;
+            }
+            scanned.push(at);
+            if let Some(mode) = marks(tonic, &slices[at]) {
+                found = Some(mode);
+                break;
+            }
+        }
+        for at in scanned {
+            memo.insert((tonic, at), found);
+        }
+        found
+    })
+}
+
+/// Returns the key held as the notes up to slice `index` sound it, with `listener_alt_minor_passage`: a major key
+/// whose minor mode has taken over, its minor third heard after its major third (with
+/// `listener_alt_minor_passage_sixth`, its minor third or minor sixth), is heard in minor. "The minor mode takes over
+/// in m. 31, and major is not reestablished until the arrival of the D♮ in m. 36", and "because B♭ is the tonal
+/// center throughout, this is not a modulation" (Kostka, Payne and Almén 2023, p. 362): the tonic is held and the
+/// passage is in its minor mode, where the lowered third, sixth and seventh degrees are the key's own. Otherwise, and
+/// for a minor key, the key held as it is.
+pub fn as_sounding(held: Key, slices: &[Slice], index: usize) -> Key {
+    if !is_on(Alternative::MinorPassage) || held.mode != Mode::Major {
+        return held;
+    }
+    let marked = match is_on(Alternative::MinorPassageSixth) {
+        true => mode_marked_last(held.tonic, slices, index),
+        false => mode_heard_last(held.tonic, slices, index),
+    };
+    match marked {
+        Some(Mode::Minor) => Key::new(held.tonic, Mode::Minor),
+        _ => held,
     }
 }
