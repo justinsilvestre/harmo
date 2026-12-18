@@ -20,9 +20,8 @@ use crate::engine::search::listener::trace::{self, Settle};
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
-    settle_mode, sign_in_mode, sign_of_new_key, triad_mode,
+    settle_mode, sign_of_new_key, triad_mode,
 };
-use crate::rules::key::mode::as_sounding;
 use crate::rules::key::opening::{holds_notes_so_far, states_tonic};
 use crate::rules::key::sign::has_accidental_ahead;
 use crate::score::slicing::Slice;
@@ -341,25 +340,12 @@ impl One {
         }
         play.opening &= !settled;
         let (held, local) = (before.established, before.in_play);
-        // Where the minor mode of a major key held has taken over, a sign counts only where the minor key on the same
-        // tonic reads it as well (`listener_alt_minor_passage`).
-        let sounding = if before.opening { held } else { as_sounding(held, slices, at) };
         let own_tonic = local.is_some_and(|local| is_local_tonic(&heard, local));
         // The key on a minor key's lowered seventh is a sign against a minor key heard as a key; an opening reading
         // is only a scale that holds the notes, both forms of its sixth and seventh degrees among them.
-        // So is the subdominant key at the lowered seventh of a major key: an opening reading holds no seventh degree
-        // apart from the notes heard.
-        let opening_subtonic =
-            |sign: &(Key, Sign)| before.opening && matches!(sign.1, Sign::Subtonic | Sign::LoweredSeventh);
-        let sign = sign_in_mode((held, sounding), local, before.lead, &heard)
+        let opening_subtonic = |sign: &(Key, Sign)| before.opening && sign.1 == Sign::Subtonic;
+        let sign = sign_of_new_key(held, local, before.lead, &heard)
             .filter(|sign| !own_tonic && !opening_subtonic(sign));
-        if sounding != held && sign.is_none() {
-            let major = sign_of_new_key(held, local, before.lead, &heard);
-            print_minor_passage(
-                major.filter(|sign| !own_tonic && !opening_subtonic(sign)),
-                (slices, start, at),
-            );
-        }
         let sign = match (sign, local) {
             (Some((goal, Sign::Applied)), Some(local)) if keeps_dominant_key(held, local, goal) => {
                 Some((local, Sign::Applied))
@@ -528,21 +514,6 @@ fn print_picardy(old: Option<Key>, now: Option<Key>, (slices, start, at): (&[Sli
         let (start, at) = (slices[start].start, slices[at].start);
         fires::print("picardy", start, at, Some(old));
         fires::print("picardy", start, at, Some(now));
-    }
-}
-
-/// Prints where a sign of a new key is set aside because the minor mode of the major key held has taken over and the
-/// minor key does not read it (`listener_alt_minor_passage`).
-fn print_minor_passage(major: Option<(Key, Sign)>, (slices, start, at): (&[Slice], usize, usize)) {
-    if let Some((key, _)) = major
-        && crate::engine::search::listener::fires::is_on()
-    {
-        crate::engine::search::listener::fires::print(
-            "minor_passage",
-            slices[start].start,
-            slices[at].start,
-            Some(key),
-        );
     }
 }
 

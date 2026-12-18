@@ -106,16 +106,6 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
-    /// A major key held is heard in its minor mode where that mode has taken over, its minor third heard after its
-    /// major third (`rules::key::mode::mode_heard_last`): a sign of a new key counts only where the minor key on the
-    /// same tonic reads it as well, since the chords of the passage are the minor key's own.
-    MinorPassage = 1 << 60,
-    /// With `MinorPassage`: the minor sixth, heard after the major third, marks the minor mode as the minor third
-    /// does.
-    MinorPassageSixth = 1 << 61,
-    /// With `LoweredSeventhPoints`: the chord on the lowered seventh brings in the subdominant key only where no note
-    /// outside the scales of the key held and the subdominant key sounds within the look-ahead.
-    LoweredSeventhStays = 1 << 62,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

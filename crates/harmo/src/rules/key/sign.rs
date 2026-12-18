@@ -274,16 +274,6 @@ pub fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
     !is_on(Alternative::SixFourMetre) || slices[index].metric_level > dominant.metric_level
 }
 
-/// Reports whether a note outside the scales of both keys sounds from the slice up to the look-ahead.
-pub fn sounds_outside_both_ahead(one: Key, other: Key, slices: &[Slice], index: usize) -> bool {
-    let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
-    slices[index..]
-        .iter()
-        .take_while(|slice| slice.start < end)
-        .flat_map(|slice| &slice.notes)
-        .any(|note| !one.is_scale_tone(note.tpc) && !other.is_scale_tone(note.tpc))
-}
-
 /// Reports whether a note in the new key's scale and outside the old key's sounds from the slice up to the
 /// look-ahead.
 pub fn has_accidental_ahead(old: Key, new: Key, slices: &[Slice], index: usize) -> bool {

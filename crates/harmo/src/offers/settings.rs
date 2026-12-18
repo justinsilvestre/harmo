@@ -232,21 +232,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::LoweredSeventhPoints, v != 0.0),
     },
     Setting {
-        name: "listener_alt_minor_passage",
-        get: |c| alternative_switch(c, Alternative::MinorPassage),
-        set: |c, v| set_alternative(c, Alternative::MinorPassage, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_minor_passage_sixth",
-        get: |c| alternative_switch(c, Alternative::MinorPassageSixth),
-        set: |c, v| set_alternative(c, Alternative::MinorPassageSixth, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_lowered_seventh_stays",
-        get: |c| alternative_switch(c, Alternative::LoweredSeventhStays),
-        set: |c, v| set_alternative(c, Alternative::LoweredSeventhStays, v != 0.0),
-    },
-    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

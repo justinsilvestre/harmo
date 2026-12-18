@@ -12,7 +12,7 @@ use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
 use crate::memory::key::play::{KeysNow, Locals, Tonicized};
-use crate::rules::key::in_play::{Heard, Sign};
+use crate::rules::key::in_play::{Heard, Sign, sign_of_new_key};
 use crate::score::slicing::Slice;
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
@@ -224,11 +224,7 @@ fn sign_at(
         index: segment.heard.start as usize,
     };
     let play = before.play;
-    let held = match play.opening {
-        true => play.established,
-        false => crate::rules::key::mode::as_sounding(play.established, slices, heard.index),
-    };
-    crate::rules::key::in_play::sign_in_mode((play.established, held), play.in_play(), now.awaited, &heard)
+    sign_of_new_key(play.established, play.in_play(), now.awaited, &heard)
         .filter(|(key, _)| key.tonic == tonic)
         .map(|(key, sign)| label(sign, key, play.established, now.awaited))
 }
