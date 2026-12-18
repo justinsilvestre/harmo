@@ -232,6 +232,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::LoweredSeventhPoints, v != 0.0),
     },
     Setting {
+        name: "listener_local_cadence",
+        get: |c| alternative_switch(c, Alternative::LocalCadenceUnderWay),
+        set: |c, v| set_alternative(c, Alternative::LocalCadenceUnderWay, v != 0.0),
+    },
+    Setting {
+        name: "listener_local_within",
+        get: |c| alternative_switch(c, Alternative::LocalWithin),
+        set: |c, v| set_alternative(c, Alternative::LocalWithin, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,
