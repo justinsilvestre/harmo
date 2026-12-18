@@ -106,6 +106,15 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
+    /// The notes of a chord foreign to the key held count toward a sign only while the chord sounds: up to the
+    /// first new harmony whose bass lies outside the chord, within the look-ahead (KPA pp. 256, 304).
+    SignWithinChord = 1 << 52,
+    /// With `SignWithinChord`: they count from where the chord's notes began as well, back to the new harmony
+    /// that began them, within the look-ahead before the slice.
+    SignFromChordStart = 1 << 53,
+    /// A chord's note foreign to the key held counts toward a sign only where it sounds otherwise than as a chromatic
+    /// passing or neighbor tone with no other member of the chord sounding beside it (KPA pp. 187, 255–256).
+    SignChromaticTone = 1 << 54,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
