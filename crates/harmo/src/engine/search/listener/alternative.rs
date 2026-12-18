@@ -106,10 +106,6 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
-    /// Decision 25: the bass of the moment's beat is a member of a reading's chord heard in the bass lower than every
-    /// note in the bass before it in the beat, the bass struck first or a lower one after it, rather than the member
-    /// lowest in register.
-    BassStruckFirst = 1 << 45,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

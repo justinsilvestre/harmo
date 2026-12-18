@@ -1,7 +1,6 @@
 //! The tests of the harmo-bench crate, laid out as its source: the tests of `src/a/b.rs` are in `a/b.rs`.
 
 mod bass_after_rest;
-mod bass_struck_first;
 mod bootstrap;
 mod cadence;
 mod calibration;
