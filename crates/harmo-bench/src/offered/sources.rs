@@ -6,7 +6,9 @@ use super::lists::{letter, reading_text};
 use crate::compare_runs::position::place_of;
 use crate::practical::tally::OfferedVerdict;
 use crate::runner::BenchPiece;
+use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::Analysis;
+use harmo::engine::search::listener::allowances::allowances;
 use harmo::engine::search::listener::chord_kind::kind_heard;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
@@ -29,7 +31,7 @@ type Traced = (String, &'static str, f32, bool, bool, bool, bool, String, String
 pub fn write_sources(
     analysis: &Analysis,
     piece: &BenchPiece,
-    config: &OfferConfig,
+    (config, rules): (&OfferConfig, &RuleSet),
     (verdicts, labelled): (&[Vec<OfferedVerdict>], &[bool]),
 ) {
     let Ok(dir) = std::env::var("HARMO_OFFER_SOURCES") else { return };
@@ -62,13 +64,16 @@ pub fn write_sources(
                             format!("{kind:?}:{members:x}:{bass}:{place}")
                         });
                     let classes = match super::classes::is_on() {
-                        true => format!(
-                            "\t{}\t{}\t{}\t{}",
-                            super::classes::classes(&heard, &pool, &notes, (h, &label)),
-                            u8::from(pool.none_borne_out()),
-                            u8::from(extended.0),
-                            u8::from(extended.1)
-                        ),
+                        true => {
+                            format!(
+                                "\t{}\t{}\t{}\t{}",
+                                super::classes::classes(&heard, &pool, &notes, (h, &label)),
+                                u8::from(pool.none_borne_out()),
+                                u8::from(extended.0),
+                                u8::from(extended.1)
+                            ) + "\t"
+                                + &allowances(&heard, h, rules)
+                        }
                         false => String::new(),
                     };
                     (

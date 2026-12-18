@@ -24,6 +24,7 @@
 //! pp. 187, 195, against Burstein and Straus 2016, p. 129), so a note that follows another note outside the chord
 //! is judged as any other.
 
+use super::record::{self, Resolved, Why};
 use super::{Ruled, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
@@ -124,6 +125,12 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
     for (index, note) in outside {
         if is_ninth(context.chord, note.tpc) {
+            record::note(|| record::Event::Note {
+                at: context.index,
+                onset: context.index,
+                midi: note.midi,
+                why: Why::Ninth,
+            });
             fired_at_ninth(context, note);
             continue;
         }
@@ -171,17 +178,28 @@ fn no_kind_rules_nothing() -> bool {
 /// slice where the notes sounded a whole major or minor triad that has it as a member: pedal points "occasionally
 /// occur in parts other than the bass, in which case they are referred to as inverted pedal points" (p. 211).
 fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_into_chord: bool) -> Verdict {
+    let (verdict, why) = judged(context, (onset, line), held_into_chord);
+    record::note(|| record::Event::Note { at: context.index, onset, midi: line.note().midi, why });
+    verdict
+}
+
+/// Judges a note outside the context's chord as `verdict` does, with why it is let stand (`record::Why`).
+fn judged(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    held_into_chord: bool,
+) -> (Verdict, Why) {
     let pitch_class = line.note().midi.rem_euclid(12);
-    let began_as_chord_tone = is_upper_pedal(context.slices, onset, &line.note())
-        || context
-            .held_bass
-            .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
+    let is_pedal_bass = context
+        .held_bass
+        .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
+    let began_as_chord_tone = is_upper_pedal(context.slices, onset, &line.note()) || is_pedal_bass;
     let is_bass = context.slices[onset].bass().is_some_and(|bass| bass.midi == line.note().midi);
     if began_as_chord_tone && is_bass {
         if fires::is_on() && crosses_long_rest(context.slices, onset, &line.note()) {
             fires::print("pedal_rest", context.slice.start, context.slice.start, None);
         }
-        return Verdict::Explained;
+        return (Verdict::Explained, if is_pedal_bass { Why::PedalBass } else { Why::UpperPedal });
     }
     if let Some(kind) = line.kind(held_into_chord, began_as_chord_tone) {
         if kind == NonchordKind::PedalPoint
@@ -190,24 +208,34 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
         {
             fires::print("pedal_rest", context.slice.start, context.slice.start, None);
         }
-        return resolution(context, line, kind);
+        let (verdict, resolved) = resolution(context, line, kind);
+        let why = match kind == NonchordKind::PedalPoint && !is_pedal_bass {
+            true => Why::UpperPedal,
+            false => Why::Kind(kind, resolved),
+        };
+        return (verdict, why);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
-        return Verdict::NotYetShown;
+        return (Verdict::NotYetShown, Why::NotShown);
     }
     match (line.approach(), line.departure()) {
-        (Motion::Leap(_), Motion::Leap(_)) => Verdict::AwaitsNextChord,
-        (Motion::Silence, Motion::Step(_)) => resolution(context, line, NonchordKind::Appoggiatura),
+        (Motion::Leap(_), Motion::Leap(_)) => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
+        (Motion::Silence, Motion::Step(_)) => {
+            let (verdict, resolved) = resolution(context, line, NonchordKind::Appoggiatura);
+            (verdict, Why::AfterRest(resolved))
+        }
         (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
             fired_at_rest(context);
-            Verdict::NoKind(NoKind::StopsAtRest)
+            (Verdict::NoKind(NoKind::StopsAtRest), Why::NoKind)
         }
-        (_, Motion::Silence) => Verdict::Explained,
-        (_, Motion::Beyond) => Verdict::NotYetShown,
+        (_, Motion::Silence) => (Verdict::Explained, Why::LineStops),
+        (_, Motion::Beyond) => (Verdict::NotYetShown, Why::NotShown),
         (Motion::Silence, Motion::Leap(_)) if is_on(Alternative::GroupAfterRest) => {
-            left_by_leap_after_silence(context, (onset, line))
+            let verdict = left_by_leap_after_silence(context, (onset, line));
+            let why = if matches!(verdict, Verdict::NoKind(_)) { Why::NoKind } else { Why::GroupAfterRest };
+            (verdict, why)
         }
-        _ => Verdict::NoKind(NoKind::Leaving),
+        _ => (Verdict::NoKind(NoKind::Leaving), Why::NoKind),
     }
 }
 
@@ -262,24 +290,26 @@ fn left_by_leap_after_silence(context: &ChordSliceContext, (onset, line): (usize
 /// A note that
 /// moves on after the chord has changed is not judged by it, nor are the kinds whose resolution is no next note
 /// of the chord: the pedal point, the neighbor group, the anticipation and the embellished suspension.
-fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) -> Verdict {
+fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) -> (Verdict, Resolved) {
     use NonchordKind::{Anticipation, EmbellishedSuspension, NeighborGroup, PedalPoint};
     if matches!(kind, PedalPoint | NeighborGroup | Anticipation | EmbellishedSuspension) {
-        return Verdict::Explained;
+        return (Verdict::Explained, Resolved::Unjudged);
     }
-    let Some((slice, index)) = line.next_at else { return Verdict::Explained };
+    let Some((slice, index)) = line.next_at else { return (Verdict::Explained, Resolved::Unjudged) };
     if slice > context.index {
-        return Verdict::NotYetShown;
+        return (Verdict::NotYetShown, Resolved::Pending);
     }
     let next = context.slices[slice].notes[index];
     let is_ninth = is_ninth(context.chord, next.tpc);
     let verdict = match moved_to(context, line, (slice, &next), is_ninth) {
-        Verdict::NoKind(_) => Verdict::NoKind(NoKind::Resolution(kind, (slice, index))),
+        (Verdict::NoKind(_), _) => {
+            (Verdict::NoKind(NoKind::Resolution(kind, (slice, index))), Resolved::NoKind)
+        }
         verdict => verdict,
     };
     if is_ninth
         && fires::is_on()
-        && !matches!(moved_to(context, line, (slice, &next), false), Verdict::Explained)
+        && !matches!(moved_to(context, line, (slice, &next), false).0, Verdict::Explained)
     {
         fires::print("ninth", context.slice.start, context.slice.start, None);
     }
@@ -293,20 +323,21 @@ fn moved_to(
     line: &NoteLine,
     (slice, next): (usize, &SliceNote),
     is_ninth: bool,
-) -> Verdict {
+) -> (Verdict, Resolved) {
     let is_member = is_ninth || context.chord.member_index_enharmonic(next.tpc).is_some();
     if !matches!(motion(&line.note(), next), Motion::Leap(_)) {
-        return match is_member || is_embellishing(context.slices, slice, next) {
-            true => Verdict::Explained,
-            false => Verdict::NoKind(NoKind::Leaving),
+        return match (is_member, is_member || is_embellishing(context.slices, slice, next)) {
+            (true, _) => (Verdict::Explained, Resolved::Member),
+            (false, true) => (Verdict::Explained, Resolved::ToNonchord),
+            (false, false) => (Verdict::NoKind(NoKind::Leaving), Resolved::NoKind),
         };
     }
     match (is_member, line.after_next_at) {
-        (true, _) => Verdict::Explained,
-        (false, Some((later, _))) if later > context.index => Verdict::NotYetShown,
-        (false, Some(_)) if line.comes_back_by_step() => Verdict::Explained,
-        (false, None) if line.goes_on_beyond() => Verdict::NotYetShown,
-        _ => Verdict::NoKind(NoKind::Leaving),
+        (true, _) => (Verdict::Explained, Resolved::Member),
+        (false, Some((later, _))) if later > context.index => (Verdict::NotYetShown, Resolved::Pending),
+        (false, Some(_)) if line.comes_back_by_step() => (Verdict::Explained, Resolved::LeapBack),
+        (false, None) if line.goes_on_beyond() => (Verdict::NotYetShown, Resolved::Pending),
+        _ => (Verdict::NoKind(NoKind::Leaving), Resolved::NoKind),
     }
 }
 
@@ -318,7 +349,7 @@ fn fired_at_ninth(context: &ChordSliceContext, note: &SliceNote) {
     }
     let line = heard(context, note);
     let held_into_chord = context.is_opening && line.held;
-    if !matches!(verdict(context, (context.index, &line), held_into_chord), Verdict::Explained) {
+    if !matches!(judged(context, (context.index, &line), held_into_chord).0, Verdict::Explained) {
         fires::print("ninth", context.slice.start, context.slice.start, None);
     }
 }

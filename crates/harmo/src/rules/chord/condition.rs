@@ -15,6 +15,7 @@
 
 pub mod arrival;
 pub mod change;
+pub mod record;
 pub mod stated;
 pub mod unresolved;
 

@@ -347,7 +347,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
             slice_values_by_frame(slices, count, &slice_offers.offered_settled),
             slice_values_by_frame(slices, count, &slice_offers.offered_settled_places),
         ),
-        config,
+        (config, rules),
     );
     let experts = PieceExperts::new(piece, config);
     let layer_readings = slice_values_by_frame(slices, count, &slice_offers.layer_readings);
@@ -414,7 +414,7 @@ fn settled_counts(
     analysis: &Analysis,
     piece: &BenchPiece,
     (offers, places): (Vec<Vec<crate::offered::contexts::Offer>>, Vec<Vec<usize>>),
-    config: &EvalConfig,
+    (config, rules): (&EvalConfig, &RuleSet),
 ) -> (OfferedCounts, OfferedLists, Vec<Vec<OfferedVerdict>>) {
     let settled = config.settled();
     let experts = PieceExperts::new(piece, config);
@@ -423,7 +423,7 @@ fn settled_counts(
     let labelled: Vec<bool> = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
     let counts = offered_counts(&experts, &by_reading(&verdicts, &places), &piece.thin);
     let lists = OfferedLists::new(&offered, &verdicts, &labelled);
-    super::offered::sources::write_sources(analysis, piece, &settled.offers, (&verdicts, &labelled));
+    super::offered::sources::write_sources(analysis, piece, (&settled.offers, rules), (&verdicts, &labelled));
     (counts, lists, verdicts)
 }
 

@@ -5,6 +5,7 @@
 //! state, and each answer is carried beside the one held (`answers`). Before any key is held, the keys a history
 //! may hold are those whose scale holds the notes heard, until a sign settles one.
 
+pub mod allowances;
 pub mod alternative;
 pub mod answers;
 pub mod bass;

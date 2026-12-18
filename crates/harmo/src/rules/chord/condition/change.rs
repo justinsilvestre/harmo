@@ -219,6 +219,14 @@ fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<bool, Ruled
     let rests = !matches!(previous_in_line(slices, index, bass), Adjacent::Note { .. });
     let by_step = bass_before(slices, index, bass, after_rest)
         .is_some_and(|before| matches!(motion(&before, bass), Motion::Step(_)));
+    if is_kept {
+        super::record::note(|| super::record::Event::Approach {
+            at: index,
+            by_step,
+            rests,
+            before: bass_before(slices, index, bass, after_rest).map(|before| before.midi),
+        });
+    }
     match (is_kept, rests && after_rest != AfterRest::SliceBefore) {
         (true, _) => Ok(by_step),
         (false, true) => Err(Ruled::ChangeAfterRest),
