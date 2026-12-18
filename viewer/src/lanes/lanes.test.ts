@@ -36,7 +36,7 @@ const contested = segment(4, 5, "V7/IV", {
   key_status: open,
   offered: {
     beam_slice: 0,
-    joint: [offer("C", "V7", 0), offer("G", "V7/IV", 0.1), offer("G", "I", 0.7)],
+    joint: [offer("C", "V7"), offer("G", "V7/IV"), offer("G", "I")],
   },
 });
 const document = analysis([segment(0, 4, "I"), contested, segment(5, 8, "IV")], {
@@ -72,16 +72,16 @@ test("the question mark sits once on the block, on the reading ranked first at t
   expect(marks).toEqual([true, false, false]);
 });
 
-test("a reading level with the one ranked first is as strong as it, and one behind it is close", () => {
+test("every reading offered and held now is as strong as the one ranked first", () => {
   const strengths = numeralsOf(document, undefined).rows.map(
     (row) => row.find((box) => box.start === 4)?.strength,
   );
-  expect(strengths).toEqual(["level", "level", "close"]);
+  expect(strengths).toEqual(["level", "level", "level"]);
 });
 
-test("the exact gap is given on hover", () => {
+test("the hover text of an offered reading says that the readings are close", () => {
   expect(numeralsOf(document, undefined).rows[2]?.[0]?.hint).toBe(
-    "I in G, 0.6 behind the reading ranked first (open to interpretation: these readings are close)",
+    "I in G (open to interpretation: these readings are close)",
   );
 });
 
@@ -93,10 +93,10 @@ test("another reading selects its place among the readings offered", () => {
   });
 });
 
-test("a reading beyond the interpretive margin stays outside the block, small and grey", () => {
+test("a reading recalled from those offered at the time stays outside the block, small and grey", () => {
   const spans = [
     segment(0, 1, "I", {
-      offered: { beam_slice: 0, joint: [offer("G", "I", 0), offer("G", "vi", 1.4)] },
+      offered: { beam_slice: 0, joint: [offer("G", "I"), offer("G", "vi", { recalled: true })] },
     }),
   ];
   expect(numeralsOf(analysis(spans), undefined).rows[1]?.[0]).toMatchObject({
@@ -107,13 +107,13 @@ test("a reading beyond the interpretive margin stays outside the block, small an
 
 test("a reading that divides the music differently is outside the block and says so in plain words", () => {
   const detail = { segmentation: "coarser" as const, role: "" };
-  const joint = [offer("G", "I", 0), offer("G", "V", 0.5, { detail })];
+  const joint = [offer("G", "I"), offer("G", "V", { detail })];
   const spans = [segment(0, 1, "I", { status: "Interpretive", offered: { beam_slice: 0, joint } })];
   expect(numeralsOf(analysis(spans), undefined).rows[1]?.[0]).toMatchObject({
     block: undefined,
     strength: "far",
     texture: "dashed",
-    hint: "V in G, 0.5 behind the reading ranked first, heard as one longer chord that takes in the chord of the reading ranked first",
+    hint: "V in G, heard as one longer chord that takes in the chord of the reading ranked first",
   });
 });
 

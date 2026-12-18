@@ -6,7 +6,6 @@ import {
   keyOpenHint,
   leadingKeyHint,
   leadingStretchWords,
-  marginSentence,
   rivalKeyLabel,
 } from "./committedKeyWords";
 
@@ -14,7 +13,6 @@ const SENTENCES: [string, string][] = [
   ["what the committed key is", COMMITTED_KEY_MEANING],
   ["the hover text of a band of the committed key", committedKeyHint("G")],
   ["the hover text of a key that leads without taking over", leadingKeyHint("G", "C")],
-  ["how clearly another key must lead", marginSentence(1)],
   ["where another key led", leadingStretchWords("C", "m. 14, beat 3", "m. 15, beat 3")],
 ];
 

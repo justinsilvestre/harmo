@@ -37,11 +37,6 @@ export function keyOpenHint(shown: string, rival: string): string {
   return `The key is open here: ${keyWords(shown)} or ${keyWords(rival)}`;
 }
 
-/** Says how clearly another key must lead before the listener changes key. */
-export function marginSentence(margin: number): string {
-  return `Another key is clearly ahead when its highest-scoring reading scores more than ${margin.toFixed(1)} above the highest-scoring reading in the key held. The same margin decides whether a reading is open to interpretation.`;
-}
-
 /** Says where another key led a committed key without taking over. */
 export function leadingStretchWords(leading: string, from: string, until: string): string {
   return `From ${from} to ${until}, ${keyWords(leading)} is slightly ahead, but not clearly.`;

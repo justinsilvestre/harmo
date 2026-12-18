@@ -3,18 +3,14 @@ import type { Condition, FoundNote, JointOffer, Reading, RuleFinding } from "../
 
 /**
  * Where a sentence of an explanation comes from: a rule's finding in one offered reading (or in a segment
- * that follows it, `following`), a rule's share of a change of hearing or of the gap below the reading ranked
- * first of a reading not offered (`unoffered`) or of its lead-in into a new chord (`merge`), what an offered reading's
+ * that follows it, `following`), a rule's share of a change of hearing, what an offered reading's
  * hypothesis remembered, by kind of memory, or a record of the document that holds what later music did.
  */
 export type Source =
   | { kind: "finding"; offer: number; finding: number; following?: number }
   | { kind: "revision"; revision: number; rule: number }
-  | { kind: "unoffered"; rule: number }
-  | { kind: "merge"; rule: number }
   | { kind: "keyChange"; index: number }
   | { kind: "cadence"; index: number }
-  | { kind: "rank"; offer: number }
   | {
       kind: "memory";
       offer: number;

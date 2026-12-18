@@ -19,10 +19,6 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-ENGINES = {
-    "default": [],
-    "listener": ["--listener-state", "1", "--offer-by-states", "1"],
-}
 MAX_BUILDS = 2
 CACHE_LIMIT = 2 * 1024**3
 VEROVIO_PATH = "/verovio-toolkit-wasm.js"
@@ -89,13 +85,13 @@ class Pages:
         self.builds = {}  # cache file name -> "building" or the error text of a failed build
         self.pool = ThreadPoolExecutor(max_workers=MAX_BUILDS)
 
-    def page_file(self, piece_id, engine):
+    def page_file(self, piece_id):
         stamp = self.binary.stat().st_mtime_ns
-        return self.cache / f"{piece_id}--{engine}--{stamp}.html.gz"
+        return self.cache / f"{piece_id}--{stamp}.html.gz"
 
-    def get(self, piece_id, engine, retry=False):
+    def get(self, piece_id, retry=False):
         """Returns ("ready", path), ("building", None) or ("failed", error text)."""
-        path = self.page_file(piece_id, engine)
+        path = self.page_file(piece_id)
         with self.lock:
             state = self.builds.get(path.name)
             if state == "building":
@@ -106,14 +102,14 @@ class Pages:
                 os.utime(path)  # marks it recently used
                 return "ready", path
             self.builds[path.name] = "building"
-        self.pool.submit(self.build, piece_id, engine, path)
+        self.pool.submit(self.build, piece_id, path)
         return "building", None
 
-    def build(self, piece_id, engine, path):
+    def build(self, piece_id, path):
         piece = self.pieces[piece_id]
         partial = self.cache / f"{path.name}.partial.html"
         command = [str(self.binary), "view", f"data/{piece['score']}", "--out", str(partial)]
-        command += ["--expert", "--verovio", VEROVIO_PATH, *ENGINES[engine]]
+        command += ["--expert", "--verovio", VEROVIO_PATH]
         started = time.monotonic()
         try:
             result = subprocess.run(command, check=False, cwd=self.repo, capture_output=True, text=True)
@@ -170,12 +166,10 @@ def index_page(pages):
         quoted = urllib.parse.quote(piece_id)
         items.append(
             f'<li data-search="{search}">{html.escape(title)}'
-            f'<a href="/piece/{quoted}/default">default</a>'
-            f'<a href="/piece/{quoted}/listener">listener</a>'
+            f'<a href="/piece/{quoted}">view</a>'
             f' <span class="id">{html.escape(piece_id)}</span></li>'
         )
     body = f"""<h1>harmo viewer pages</h1>
-<p>Default: harmo's usual engine. Listener: the same with <code>--listener-state 1 --offer-by-states 1</code>.</p>
 <p><input id="q" placeholder="Filter by composer, work or id" autofocus> <span id="n"></span></p>
 <ul id="list">{"".join(items)}</ul>
 <script>
@@ -228,14 +222,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, index_page(self.pages))
         if url.path == VEROVIO_PATH:
             return self.send(200, self.verovio.read_bytes(), "text/javascript")
-        if len(parts) == 3 and parts[0] == "piece" and parts[2] in ENGINES and parts[1] in self.pages.pieces:
-            return self.piece(parts[1], parts[2], "retry" in urllib.parse.parse_qs(url.query))
+        if len(parts) == 2 and parts[0] == "piece" and parts[1] in self.pages.pieces:
+            return self.piece(parts[1], "retry" in urllib.parse.parse_qs(url.query))
         self.send(404, page("Not found", "<p>Not found. <a href='/'>All pieces</a></p>"))
 
-    def piece(self, piece_id, engine, retry):
-        state, value = self.pages.get(piece_id, engine, retry)
+    def piece(self, piece_id, retry):
+        state, value = self.pages.get(piece_id, retry)
         title = corpus_title(self.pages.pieces[piece_id].get("wir_path")) or piece_id
-        heading = f"<h1>{html.escape(title)}</h1><p>{html.escape(piece_id)}, {engine} engine</p>"
+        heading = f"<h1>{html.escape(title)}</h1><p>{html.escape(piece_id)}</p>"
         if state == "ready":
             return self.send_page(value)
         if state == "building":

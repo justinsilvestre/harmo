@@ -73,6 +73,9 @@ function citedRule(input: ExplanationInput, sentence: Sentence): string[] {
   });
 }
 
+/** The sentences that say a question stays open, which cite no finding because none settles it. */
+const LEFT_OPEN = /^(Nothing later|No later cadence)/;
+
 for (const [name, moment] of Object.entries(MOMENTS)) {
   const input = inputFor(moment);
 
@@ -80,7 +83,8 @@ for (const [name, moment] of Object.entries(MOMENTS)) {
 
   test(`every sentence about ${name} cites at least one finding`, () => {
     const sentences = sentencesOf(input, whole);
-    expect(sentences.filter((sentence) => sentence.sources.length === 0)).toEqual([]);
+    const uncited = sentences.filter((sentence) => sentence.sources.length === 0);
+    expect(uncited.filter((sentence) => !LEFT_OPEN.test(sentence.text))).toEqual([]);
   });
 
   test(`every reason a sentence about ${name} gives bears the way its conclusion goes`, () => {

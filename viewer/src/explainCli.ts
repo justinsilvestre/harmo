@@ -15,13 +15,7 @@ import { explanation } from "./wording/explanation";
 import { capitalized } from "./wording/grammar";
 import { isSameReading } from "./wording/readingWords";
 import type { ExplanationSection, Sentence, Source } from "./wording/explanationTypes";
-import type { Merge } from "./wording/explanationMerge";
-import {
-  type Unoffered,
-  mergedOfferSection,
-  unofferedSection,
-  withForced,
-} from "./wording/explanationUnoffered";
+import { type Unoffered, unofferedSection } from "./wording/explanationUnoffered";
 
 interface Decision {
   name: string;
@@ -45,8 +39,6 @@ interface Request {
   reading: string | null;
   /** Why the reading asked about is not offered at the moment, when it is not. */
   unoffered: Unoffered | null;
-  /** For a reading offered from a hearing merged away at a new chord since the moment, how that chord followed another. */
-  merged: Merge | null;
   sources: boolean;
   code: boolean;
   decisions: Decision[];
@@ -58,16 +50,16 @@ interface Request {
 
 function main(request: Request): string[] {
   const { document, moment } = request;
-  const unoffered = request.unoffered && withForced(request.unoffered);
+  const { unoffered } = request;
   const segment = { ...document.segments[request.segment]!, revisions: moment.revisions };
   const offered = moment.offered.joint;
-  const offers = unoffered?.offer ? [...offered, unoffered.offer] : offered;
+  const offers = offered;
   const named = (offer: (typeof offers)[number]) =>
     [offer.reading.figure, `${offer.reading.figure} in ${offer.reading.key}`].includes(
       request.reading ?? "",
     );
   const inspected = unoffered
-    ? offers.length - (unoffered.offer ? 1 : 0)
+    ? offers.length
     : request.reading
       ? offers.findIndex(named)
       : offers.findIndex((offer) => isSameReading(offer.reading, segment.reading));
@@ -96,17 +88,11 @@ function main(request: Request): string[] {
   const name = request.reading ?? `${segment.reading.figure} in ${segment.reading.key}`;
   const context = {
     name,
-    margin: document.offer_settings.margin,
     count: document.offer_settings.count,
     place: (time: number) => place(time),
     summary: (rule: string) => catalog.rule(rule)?.summary,
   };
-  const inspectedOffer = offers[inspected];
-  const why = unoffered
-    ? unofferedSection(input, unoffered, context)
-    : request.merged && inspectedOffer
-      ? mergedOfferSection(input, request.merged, inspectedOffer, context)
-      : null;
+  const why = unoffered ? unofferedSection(input, unoffered, context) : null;
   const explained = offers[inspected]
     ? explanation(input, { document, segment, place: (time) => place(time) })
     : [offeredSection(offered)];
@@ -129,9 +115,6 @@ function main(request: Request): string[] {
     }
     if (source.kind === "revision")
       return segment.revisions?.[source.revision]?.rules[source.rule]?.rule;
-    if (source.kind === "unoffered") return unoffered?.rules[source.rule]?.rule;
-    if (source.kind === "merge")
-      return (unoffered?.merge ?? request.merged ?? undefined)?.rules[source.rule]?.rule;
     if (source.kind === "memory") return source.memory;
     return undefined;
   };

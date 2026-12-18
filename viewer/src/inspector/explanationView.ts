@@ -169,7 +169,7 @@ function findingOf(
     : offer.following![source.following]!.findings[source.finding]!;
 }
 
-/** Describes what a mark leads to: a rule's findings in one reading, a key change, a cadence, a rank history or what a reading remembered. */
+/** Describes what a mark leads to: a rule's findings in one reading, a key change, a cadence or what a reading remembered. */
 function sourceRow(
   context: InspectorContext,
   offers: JointOffer[],
@@ -230,30 +230,12 @@ function sourceRow(
       ...(cadence?.trace ?? []).map((f) => el("p", "insp-note", `${f.rule}: ${f.found}`)),
     ]);
   }
-  if (source.kind === "unoffered") return row([el("b", "", "rule share of a reading not offered")]);
-  if (source.kind === "merge")
-    return row([el("b", "", "rule share of a lead-in into a new chord")]);
   const offer = offers[source.offer]!;
-  if (source.kind === "memory") {
-    const kind = source.memory;
-    const reading = `${offer.reading.figure} in ${offer.reading.key}`;
-    return row([
-      ruleDetails(context.catalog, kind, [ruleName(kind), ` in ${reading}`]),
-      el("p", "insp-note", JSON.stringify(offer.remembered)),
-    ]);
-  }
-  const steps = offer.rank_history;
-  const left = steps.find((step) => step.left_beam)?.left_beam;
-  const last = steps.at(-1);
+  const kind = source.memory;
+  const reading = `${offer.reading.figure} in ${offer.reading.key}`;
   return row([
-    el("b", "", `rank history of ${offer.reading.figure} in ${offer.reading.key}`),
-    el(
-      "p",
-      "insp-note",
-      left
-        ? `left the beam at m. ${left.measure} (${left.cause}, last rank ${left.last_rank})`
-        : `last rank ${last?.rank ?? "none"}; still kept at the end`,
-    ),
+    ruleDetails(context.catalog, kind, [ruleName(kind), ` in ${reading}`]),
+    el("p", "insp-note", JSON.stringify(offer.remembered)),
   ]);
 }
 

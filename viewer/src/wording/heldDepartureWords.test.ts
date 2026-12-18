@@ -112,12 +112,12 @@ function inputOf(offers: JointOffer[]): ExplanationInput {
 test("the key section says that a change at a chord of the key left favours staying", () => {
   const signature = { rule: "key.signature", kind: "signature", slice: 4, raw: 0, weighted: 0 };
   const offers = [
-    offer("C", "V", 0, {
+    offer("C", "V", {
       reading: reading("C", "V", { root: "G" }),
       span: [4, 6],
       findings: [signature],
     }),
-    offer("G", "I", 0.1, {
+    offer("G", "I", {
       reading: reading("G", "I", { root: "G" }),
       span: [4, 6],
       findings: [charged],

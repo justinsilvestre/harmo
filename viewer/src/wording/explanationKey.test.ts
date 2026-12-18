@@ -16,7 +16,7 @@ function measureSet(slice: number, weighted: number, outside: string[]): RuleFin
 }
 
 function heardIn(key: string, figure: string, weights: [number, number]): JointOffer {
-  return offer(key, figure, 0, {
+  return offer(key, figure, {
     reading: reading(key, figure, { root: "D" }),
     span: [0, 2],
     findings: [measureSet(0, weights[0], []), measureSet(1, weights[1], ["A#"])],

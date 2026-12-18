@@ -367,7 +367,7 @@ function answerSentences(
     else
       sentences.push({
         text: `No later cadence confirms the key, so the music leaves this question open.`,
-        sources: [{ kind: "rank", offer: input.inspected }],
+        sources: [],
         notes: [],
       });
     return sentences;
@@ -380,7 +380,7 @@ function answerSentences(
       text: revised
         ? `Nothing later settles ${words}; the hearing that follows favours ${readingName(segment.reading)}, for the reasons above.`
         : `Nothing later in the music settles ${words}: the question stays open.`,
-      sources: [{ kind: "rank", offer: input.inspected }],
+      sources: [],
       notes: [],
     },
   ];

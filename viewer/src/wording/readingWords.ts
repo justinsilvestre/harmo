@@ -50,8 +50,3 @@ export function cadenceNameWords(cadence: CadenceName): string {
 export function cadenceArrivalWords(kind: string, place: string): string {
   return `${capitalized(cadenceKindWords(kind))}, arriving at ${place}`;
 }
-
-/** Writes how far a reading lies behind the closest one, as "0.3 behind" or "closest". */
-export function gapWords(gap: number): string {
-  return gap < 0.05 ? "closest" : `${gap.toFixed(1)} behind`;
-}

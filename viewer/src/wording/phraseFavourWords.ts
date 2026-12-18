@@ -30,15 +30,15 @@ export function phraseFavourSentence(ending: PhraseEnding): string {
 }
 
 function favoursOf(ending: PhraseEnding): Favour[] {
-  return ending.trace.flatMap((finding) => favourOf(ending, finding.rule, finding.score ?? 0));
+  return ending.trace.flatMap((finding) => favourOf(ending, finding.rule));
 }
 
-function favourOf(ending: PhraseEnding, rule: string, score: number): Favour[] {
+function favourOf(ending: PhraseEnding, rule: string): Favour[] {
   const { cadence } = ending;
   if (rule === "phrase.cadence")
     return cadence ? [{ label: cadenceWords(cadence), words: cadenceInKeyWords(cadence) }] : [];
   if (rule === "phrase.fermata") return [FERMATA];
-  if (rule === "phrase.gap") return score > 0 ? [GAP] : [];
+  if (rule === "phrase.gap") return [GAP];
   if (rule === "phrase.piece_end") return [PIECE_END];
   return [];
 }

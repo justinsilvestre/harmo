@@ -11,7 +11,7 @@ import {
 
 /** A span of V7/IV in G whose readings offered beside it are the given ones, open to interpretation. */
 function openSpan(others: ReturnType<typeof offer>[]) {
-  const top = offer("G", "V7/IV", 0);
+  const top = offer("G", "V7/IV");
   return segment(0, 1, "V7/IV", {
     status: "Interpretive",
     offered: { beam_slice: 0, joint: [top, ...others] },
@@ -44,10 +44,10 @@ function readingCase(name: string): string {
     const span = segment(0, 1, "I");
     return readingStatusSentence(analysis([span]), span);
   }
-  if (name === "open between two readings") return readingStatus([offer("C", "V7", 0.1)]);
+  if (name === "open between two readings") return readingStatus([offer("C", "V7")]);
   if (name === "open between three readings")
-    return readingStatus([offer("C", "V7", 0.1), offer("F", "I", 0.4)]);
-  return readingStatus([offer("G", "vi", 1.6)]);
+    return readingStatus([offer("C", "V7"), offer("F", "I")]);
+  return readingStatus([offer("G", "vi", { recalled: true })]);
 }
 
 test.each(READING_CASES)("a span that is %s says so", (name, text) => {

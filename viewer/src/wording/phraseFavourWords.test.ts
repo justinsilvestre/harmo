@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 import { phraseEnding } from "../testing/documentBuilders";
 import { sentenceFaults } from "../testing/sentenceFaults";
-import { phraseFavourSentence, phraseFavourWords } from "./phraseFavourWords";
+import { phraseFavourSentence } from "./phraseFavourWords";
 
-const finding = (rule: string, score = 1) => ({ rule, found: "", score });
+const finding = (rule: string) => ({ rule, found: "" });
 const cadence = { kind: "IAC", key: "G" };
 
 /** Endings favoured by the given rules, with the sentence each should give. */
@@ -35,9 +35,4 @@ test.each(CASES)("an ending favoured by %j says so in a sentence", (rules, text)
 
 test.each(CASES)("the sentence on an ending favoured by %j is well formed", (rules) => {
   expect(sentenceFaults(phraseFavourSentence(endingFavouredBy(rules)))).toEqual([]);
-});
-
-test("a gap that counts against an ending is not named as favouring it", () => {
-  const ending = phraseEnding(8, { trace: [finding("phrase.gap", -0.5)] });
-  expect(phraseFavourWords(ending)).toBe("length and parallelism");
 });

@@ -71,8 +71,6 @@ export interface HeldSegment {
   start: number;
   end: number;
   reading: Reading;
-  /** Each rule's share of the segment's score as the listener held it when a moment last listed it. */
-  trace?: TraceEntry[];
 }
 
 export interface Moment {
@@ -81,14 +79,10 @@ export interface Moment {
 
 export interface OfferSettings {
   count: number;
-  margin: number;
   /** How many quarter notes after a chord begins the readings offered at the time are read. */
   lag: number;
   /** How many quarter notes after a chord begins the readings offered once settled are read. */
   settled_lag?: number;
-  key_margin: number;
-  chord_margin: number;
-  interpretive_margin: number;
 }
 
 export interface Source {
@@ -121,7 +115,6 @@ export interface Rule {
   principles?: Principle[];
   /** Where a search rule is registered in the source, as "file:line". */
   location?: string;
-  weight?: number;
 }
 
 export type Status = "Determined" | "Interpretive";
@@ -134,25 +127,6 @@ export interface Reading {
   root?: string;
   quality?: string;
   inversion: number;
-}
-
-/** One rule's contribution to a reading's score at one point of the search. */
-export interface TraceEntry {
-  rule: string;
-  weighted: number;
-}
-
-export interface LeftBeam {
-  time: number;
-  measure: string;
-  last_rank: number;
-  cause: "beam_width" | "beam_margin" | "chord_hypothesis_width";
-}
-
-export interface RankStep {
-  slice: number;
-  rank: number | null;
-  left_beam?: LeftBeam;
 }
 
 /** How a reading held at another level of detail relates to the chord of the reading that was strongest at the time. */
@@ -230,7 +204,6 @@ export interface Revision {
 
 export interface JointOffer {
   reading: Reading;
-  score_gap: number;
   /** True for its holder's harmony as heard at the beat, with another bass or seventh than the holder's reading. */
   heard_at_beat?: boolean;
   /** True for a reading that names another chord or key than its holder hears, chosen by its evidence in the notes. */
@@ -241,14 +214,12 @@ export interface JointOffer {
   recalled?: boolean;
   /** True for a reading whose hearing a new chord merged away since the moment, offered at its standing. */
   merged?: boolean;
-  trace: TraceEntry[];
   /** Where the segment of the offering hypothesis begins and ends as heard by then. */
   span?: [number, number];
   /** What the rules that report findings found in that segment. */
   findings?: RuleFinding[];
   /** The segments of that hypothesis heard by then after that segment. */
   following?: FollowingSegment[];
-  rank_history: RankStep[];
   detail?: Detail | null;
   /** What that hypothesis remembered as the segment's chord arrived; absent for the piece's first segment. */
   remembered?: Remembered;
@@ -335,10 +306,7 @@ export interface ChordOffer {
    * dominant or a triad without its seventh, the Roman numeral it makes of the harmony of the reading that holds it.
    */
   heard_as?: Reading;
-  /** How far the reading that holds the chord, or its harmony, stood behind the strongest. */
-  shortfall: number;
   held_by: Reading;
-  trace: TraceEntry[];
 }
 /** The readings offered for a slice, as they stood after the slice `beam_slice`. */
 export interface Offered {
@@ -346,19 +314,12 @@ export interface Offered {
   joint: JointOffer[];
   chords?: ChordOffer[];
 }
-export interface Evidence {
-  rule: string;
-  amount: number;
-}
-
 export interface KeyRival {
   key: string;
   reading: Reading;
-  score_gap: number;
   rivalry: "scope" | "common_chord" | "same_chord" | "different_chord";
   parted: number;
   parted_measure: string;
-  evidence: Evidence[];
 }
 
 export interface KeyStatus {
@@ -366,11 +327,6 @@ export interface KeyStatus {
   leading_key: string;
   leading_reading: Reading;
   rival: KeyRival | null;
-}
-
-export interface PrunedAlternative {
-  reading: Reading;
-  rank_history: RankStep[];
 }
 
 /** A span of the reading ranked first at the end: one chord in one key. */
@@ -385,9 +341,6 @@ export interface Segment {
   /** The readings offered for it once settled, as the bench judges them. */
   settled?: Offered;
   key_status: KeyStatus | null;
-  trace: TraceEntry[];
-  rank_history: RankStep[];
-  pruned_alternatives: PrunedAlternative[];
   revisions?: Revision[];
 }
 
@@ -431,12 +384,10 @@ export interface CadenceChord {
 export interface Finding {
   rule: string;
   found: string;
-  score?: number;
 }
 
 export interface CadenceAlternative {
   cadence: CadenceName | null;
-  score_gap: number | null;
   within_reading: boolean;
   time?: number;
   trace: Finding[];
@@ -446,13 +397,11 @@ export interface Cadence extends CadencePlace {
   status: Status;
   chords: CadenceChord[];
   trace: Finding[];
-  score_gap: number | null;
   alternatives: CadenceAlternative[];
 }
 
 export interface PhraseAlternative {
   place: Place | null;
-  score_gap: number;
 }
 
 export interface PhraseEnding extends Place {
@@ -540,8 +489,6 @@ export interface OfferedHearer {
   rank: number;
   key: string;
   figure: string;
-  /** How far its hypothesis falls below the best of the beam. */
-  score_gap: number;
   /** True for a reading recalled from those offered at the time. */
   recalled?: boolean;
 }

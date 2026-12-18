@@ -5,7 +5,7 @@ import { BASS_AT_MOMENT_TAG } from "../wording/beatFigureWords";
 import { chordSymbol } from "../wording/chordSymbol";
 import { offeredNote } from "../wording/countSentences";
 import { countWords, listWords } from "../wording/grammar";
-import { gapWords, isSameReading, readingInKey } from "../wording/readingWords";
+import { isSameReading, readingInKey } from "../wording/readingWords";
 import { section } from "./parts";
 
 /** One of the readings listed for a place: the top one, another by its index, or a figure heard at the beat. */
@@ -60,7 +60,7 @@ export function offeredSection(view: OfferedView): HTMLElement {
   );
 }
 
-/** Tags an offered reading that the list adds beyond those its score places there. */
+/** Tags an offered reading that the list adds beyond those the listener holds there. */
 function offerTag(offer: JointOffer): string {
   if (offer.recalled) return "as first heard";
   if (offer.merged) return "merged at a new chord";
@@ -90,8 +90,7 @@ function offerRow(
   isSelected: boolean,
   onClick: () => void,
 ): HTMLElement {
-  const value = offer.recalled ? "" : gapWords(offer.score_gap);
-  return rowButton(offer.reading, tag, value, isSelected, onClick);
+  return rowButton(offer.reading, tag, isSelected, onClick);
 }
 
 function beatRow(chord: ChordOffer, isSelected: boolean, onClick: () => void): HTMLElement {
@@ -106,13 +105,12 @@ function beatRow(chord: ChordOffer, isSelected: boolean, onClick: () => void): H
           : chord.bass_at_moment
             ? BASS_AT_MOMENT_TAG
             : "heard at the beat";
-  return rowButton(chord.heard_as!, tag, "", isSelected, onClick);
+  return rowButton(chord.heard_as!, tag, isSelected, onClick);
 }
 
 function rowButton(
   reading: Reading,
   tag: string,
-  value: string,
   isSelected: boolean,
   onClick: () => void,
 ): HTMLElement {
@@ -125,7 +123,6 @@ function rowButton(
         reading.root === undefined ? null : el("span", "offer-chord", chordSymbol(reading)),
         tag ? el("span", "tag", tag) : null,
       ]),
-      el("span", "value", value),
     ],
     { type: "button", "aria-pressed": String(isSelected) },
   );
