@@ -230,6 +230,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     },
     Setting { name: "listener_upper_pedal", get: |c| upper_pedal(c), set: |c, v| set_upper_pedal(c, v) },
     Setting {
+        name: "listener_embellished_retardation",
+        get: |c| alternative_switch(c, Alternative::EmbellishedRetardation),
+        set: |c, v| set_alternative(c, Alternative::EmbellishedRetardation, v != 0.0),
+    },
+    Setting {
         name: "listener_change_outlasts",
         get: |c| change_outlasts(c),
         set: |c, v| set_change_outlasts(c, v),
