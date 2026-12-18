@@ -213,6 +213,21 @@ pub enum Settle {
     Cadence,
 }
 
+/// Why the reading's key, a local key of an interpretation, is not among its keys in play after a slice.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LocalLeft {
+    /// A sign of a third key brought that key in in its place, the key held then given with it.
+    Replaced(SignHeard, Key),
+    /// It lapsed as the chord after its applied chord's resolution began (decision 17).
+    Lapsed,
+    /// The music went on in the key held, or a cadence in the key held ended it.
+    GoesOn,
+}
+
+/// Where the reading's key last left, as a local key, the interpretations that lead to a hypothesis: the slice, and
+/// why it left each of them that left it there.
+pub type LeftAt = (usize, Vec<LocalLeft>);
+
 /// What the offering found of a reading of the moment in the reading's key and chord.
 #[derive(Clone, Debug)]
 pub struct OfferEntry {
@@ -261,6 +276,13 @@ pub struct Record {
     /// Each change in how the reading's key stands, from the first slice to the moment, with the slice after which
     /// it holds.
     pub standing: Vec<(usize, Standing)>,
+    /// Where the reading's key last left, as a local key, the interpretations that lead to those held at the moment's
+    /// slice, and why; none where it never left them so, or stands in them there.
+    pub local_left: Option<LeftAt>,
+    /// The same for each hypothesis stored after the last slice recorded, up to the moment.
+    pub(super) left_by: std::collections::HashMap<KeyHypothesisId, LeftAt>,
+    /// The same for each hypothesis held at the slice being recorded, until it is stored.
+    pub(super) pending_left: Vec<Option<LeftAt>>,
     /// Whether the notes bear out any reading of the moment, as the offering judged.
     pub any_borne_out: Option<bool>,
     /// The hypotheses stored after the last slice recorded that follow the reading on.
@@ -292,6 +314,9 @@ impl Record {
             confirmed: Vec::new(),
             offer_entries: Vec::new(),
             standing: Vec::new(),
+            local_left: None,
+            left_by: std::collections::HashMap::new(),
+            pending_left: Vec::new(),
             any_borne_out: None,
             carriers: HashSet::new(),
             pending_carriers: Vec::new(),
