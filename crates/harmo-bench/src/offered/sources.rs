@@ -3,6 +3,7 @@
 //! gives the reading's classes (`classes`).
 
 use super::lists::{letter, reading_text};
+use crate::compare_runs::position::place_of;
 use crate::practical::tally::OfferedVerdict;
 use crate::runner::BenchPiece;
 use harmo::engine::search::Analysis;
@@ -95,9 +96,13 @@ pub fn write_sources(
             offers.iter().zip(&verdicts[frame]).enumerate()
         {
             let [whole, key, chord] = [verdict.kind.category(), verdict.key, verdict.chord].map(letter);
+            let at = match super::classes::is_on() {
+                true => format!("\t{}", place_of(&piece.measures, frame).unwrap_or_default()),
+                false => String::new(),
+            };
             let _ = writeln!(
                 text,
-                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}\t{kind}{classes}"
+                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}\t{kind}{classes}{at}"
             );
         }
     }
