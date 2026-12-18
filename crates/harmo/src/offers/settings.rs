@@ -232,6 +232,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::LoweredSeventhPoints, v != 0.0),
     },
     Setting {
+        name: "listener_sign_within_chord",
+        get: |c| alternative_switch(c, Alternative::SignWithinChord),
+        set: |c, v| set_alternative(c, Alternative::SignWithinChord, v != 0.0),
+    },
+    Setting {
+        name: "listener_sign_from_chord_start",
+        get: |c| alternative_switch(c, Alternative::SignFromChordStart),
+        set: |c, v| set_alternative(c, Alternative::SignFromChordStart, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,
