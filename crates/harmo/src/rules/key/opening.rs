@@ -51,17 +51,17 @@ pub fn first_tonic(key: Key, slices: &[Slice], last: usize) -> Option<usize> {
     first_key(slices, last).filter(|&(_, first)| first == key).map(|(at, _)| at)
 }
 
-/// The first slice up to `last` at which the notes state a major or minor triad as a tonic (`states_tonic`): in root
-/// position with its third sounding, the fifth, often left out, not required (Kostka, Payne and Almén 2023, p. 82),
-/// or whole over another of its members, as the tonic in first inversion that opens Mozart's K. 576/iii; and the key
-/// whose tonic it is.
+/// The first slice up to `last` at which the notes state whole a major or minor triad as a tonic (`states_tonic`),
+/// in any position, as the tonic in first inversion that opens Mozart's K. 576/iii, and the key whose tonic it is.
+/// Two notes of a triad are not enough here: E–G over E opening Mozart's K. 330 is the C major tonic without its
+/// root as much as the E minor one without its fifth.
 pub fn first_key(slices: &[Slice], last: usize) -> Option<(usize, Key)> {
     slices.iter().take(last + 1).enumerate().find_map(|(at, slice)| {
         let sounds = |tpc| slice.notes.iter().any(|n| n.tpc == tpc);
         let stated = |(root, quality): (i32, Quality)| {
             let tonic = Chord::new(root, quality);
-            let (third, fifth) = (sounds(root + quality.template()[1]), sounds(root + quality.template()[2]));
-            third && (states_tonic(tonic, slice, true) || fifth && states_tonic(tonic, slice, false))
+            let whole = quality.template().iter().all(|&i| sounds(root + i));
+            whole && (states_tonic(tonic, slice, true) || states_tonic(tonic, slice, false))
         };
         let candidates = slice.notes.iter().flat_map(|n| [(n.tpc, Quality::Major), (n.tpc, Quality::Minor)]);
         candidates
@@ -106,10 +106,11 @@ fn rules_out(key: Key, slices: &[Slice], index: usize, tonic: Option<usize>) -> 
 }
 
 /// Whether the notes sounding state whole a major, minor or diminished triad holding a note outside the key's
-/// scale that is no chromatic chord of the key: an applied dominant or leading-tone triad of a degree whose own
-/// triad is major or minor (Kostka, Payne and Almén 2023, pp. 256, 273), a triad borrowed from the parallel
-/// mode (p. 357), or the Neapolitan (p. 364). Such a triad is a chord of another key, as F♯–A♯–C♯ after a C major
-/// tonic is no chord of C major.
+/// scale that is no applied chord of the key: an applied dominant or leading-tone triad of a degree whose own triad
+/// is major or minor (Kostka, Payne and Almén 2023, pp. 256, 273). Such a triad is a chord of another key, as
+/// F♯–A♯–C♯ after a C major tonic is no chord of C major. A triad borrowed from the parallel mode or the Neapolitan
+/// (pp. 357, 364) is no exception here: heard before any sign settles the key, the G minor triad after a D major one
+/// that opens Bach's chorale 82 is heard as the tonic of G minor, not as iv borrowed in D major.
 fn states_foreign_triad(key: Key, slice: &Slice) -> bool {
     let sounds = |tpc| slice.notes.iter().any(|note| note.tpc == tpc);
     let qualities = [Quality::Major, Quality::Minor, Quality::Diminished];
@@ -118,13 +119,13 @@ fn states_foreign_triad(key: Key, slice: &Slice) -> bool {
             let chord = Chord::new(root.tpc, quality);
             let whole = quality.template().iter().all(|&i| sounds(chord.root + i));
             let foreign = chord.members().any(|member| !key.is_scale_tone(member));
-            whole && foreign && !is_chromatic_chord(key, chord)
+            whole && foreign && !is_applied_chord(key, chord)
         })
     })
 }
 
-/// Whether the triad is a chromatic chord of the key (`states_foreign_triad`).
-fn is_chromatic_chord(key: Key, chord: Chord) -> bool {
+/// Whether the triad is an applied chord of the key (`states_foreign_triad`).
+fn is_applied_chord(key: Key, chord: Chord) -> bool {
     let has_triad = |degree: i32| {
         key.is_scale_tone(degree)
             && degree != key.tonic
@@ -132,15 +133,11 @@ fn is_chromatic_chord(key: Key, chord: Chord) -> bool {
                 .iter()
                 .any(|&q| Chord::new(degree, q).members().all(|member| key.is_scale_tone(member)))
     };
-    let other = Key::new(key.tonic, if key.mode == Mode::Major { Mode::Minor } else { Mode::Major });
-    let borrowed = chord.members().all(|member| other.is_scale_tone(member));
-    let applied = match chord.quality {
+    match chord.quality {
         Quality::Major => has_triad(chord.root - 1),
         Quality::Diminished => has_triad(chord.root - 5),
         _ => false,
-    };
-    let neapolitan = chord.quality == Quality::Major && chord.root == key.tonic - 5;
-    borrowed || applied || neapolitan
+    }
 }
 
 /// How many notes of its line a chromatic tone at the opening may go on for before it reaches the note of the
