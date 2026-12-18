@@ -258,29 +258,10 @@ impl KeyPlay {
     /// play").
     pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
         let KeyPlay { established, opening, cadence_open, lead, first, .. } = self;
-        let one = |(in_play, tonicized), within| {
-            One { established, in_play, opening, cadence_open, lead, tonicized }
-                .after(segment, slices, within)
+        let one = |(in_play, tonicized)| {
+            One { established, in_play, opening, cadence_open, lead, tonicized }.after(segment, slices)
         };
-        let within_relative = is_on(Alternative::LocalWithinRelative);
-        let within = is_on(Alternative::LocalWithin) || within_relative;
-        let after: Vec<One> = self
-            .locals
-            .each()
-            .flat_map(|possible| {
-                let replaced = one(possible, false);
-                // Only a key area holds a chord tonicized within it: a local tonic that is itself an applied
-                // chord's goal is a chord tonicized, not a key (KPA p. 256). With `LocalWithinRelative`, only the
-                // relative major of the minor key held, which no accidental brings back once it has gone
-                // (decision 8).
-                let area = possible.1 == Tonicized::No
-                    && possible
-                        .0
-                        .is_some_and(|local| !within_relative || is_relative_major(local, established));
-                let kept = (within && area).then(|| one(possible, true)).filter(|kept| *kept != replaced);
-                std::iter::once(replaced).chain(kept)
-            })
-            .collect();
+        let after: Vec<One> = self.locals.each().map(one).collect();
         let settles = |one: &&One| (one.cadence_open && !cadence_open) || one.established != established;
         if let Some(settled) = after.iter().find(settles) {
             return KeyPlay { first: first && settled.opening, ..settled.play() };
@@ -346,11 +327,7 @@ impl One {
     /// The events are tested at the slice heard now, with the members of the chord heard so far: where the chord
     /// began is no part of the state (docs/design/listener-state.md, "What a state needs to hold"), so two
     /// listeners who hold the same state hear the next slice alike.
-    ///
-    /// With `within`, a sign of a key whose tonic triad is diatonic in the local tonic in play leaves that local
-    /// tonic in play, the chord it tonicizes heard within it (`Alternative::LocalWithin`); the caller holds this
-    /// possibility beside the one in which the sign's key takes its place.
-    fn after(self, segment: &KeySegment, slices: &[Slice], within: bool) -> One {
+    fn after(self, segment: &KeySegment, slices: &[Slice]) -> One {
         let (chord, bass, members) =
             (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
         let (start, at) = (segment.heard.start as usize, slice_reached(segment, slices));
@@ -375,8 +352,6 @@ impl One {
             }
             _ => sign,
         };
-        let sign =
-            sign.filter(|&(key, _)| !(within && local.is_some_and(|local| is_within(key, local, held))));
         if let Some((key, sign)) = sign {
             trace::sign((start, at), key, sign, chord);
         }
@@ -568,18 +543,6 @@ fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
         }
     });
     form == Some(true)
-}
-
-/// Reports whether the key's tonic triad is diatonic in the local tonic, a chord of it other than its own tonic, and
-/// the key is not the key held: the chord a sign of the key tonicizes is a degree of the local tonic.
-fn is_within(key: Key, local: Key, held: Key) -> bool {
-    let third = match key.mode {
-        Mode::Major => key.tonic + 4,
-        Mode::Minor => key.tonic - 3,
-    };
-    key.tonic != local.tonic
-        && key.tonic != held.tonic
-        && [key.tonic, third, key.tonic + 1].into_iter().all(|tpc| local.is_scale_tone(tpc))
 }
 
 /// Reports whether the key is the relative major of the minor key held, which its dominant and tonic bring in as a

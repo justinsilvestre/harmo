@@ -63,17 +63,11 @@ pub fn print_entry(kind: &str, at: f64) {
 
 /// The trial settings whose conditions can be traced by working each state out again with the setting switched:
 /// where the run has the setting on, it is switched off, and the other way round.
-const SWITCHED: [(&str, Alternative); 5] = [
+const SWITCHED: [(&str, Alternative); 3] = [
     ("diatonic_dominant", Alternative::DiatonicDominantSign),
     ("six_four_sign", Alternative::SixFourLasts),
     ("dominant_key", Alternative::DominantKeyLapses),
-    ("local_within", Alternative::LocalWithin),
-    ("local_within_relative", Alternative::LocalWithinRelative),
 ];
-
-/// The settings of `SWITCHED` that fire only where the keys in play differ, not where only how far the music has
-/// gone past an applied chord does.
-const KEYS_ONLY: [Alternative; 2] = [Alternative::LocalWithin, Alternative::LocalWithinRelative];
 
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
 /// six-four lapses (decisions 17 and 19), and where switching one of `SWITCHED` would leave another set of keys in
@@ -101,10 +95,6 @@ pub fn report_kept(pending: &Pending, moment: &Moment, stated: &[Stated]) {
             if other.play.locals != state.play.locals {
                 let mut changed = state.play.locals.keys().chain(other.play.locals.keys());
                 let key = changed.find(|&key| has(state.play.locals, key) != has(other.play.locals, key));
-                // The local keys' settings fire only where the keys in play differ, not their stages alone.
-                if key.is_none() && KEYS_ONLY.contains(&setting) {
-                    continue;
-                }
                 print(kind, start, at, key.or(state.play.locals.keys().next()));
             }
         }

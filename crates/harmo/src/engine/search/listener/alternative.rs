@@ -106,14 +106,6 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
-    /// Decision 18: a sign of a key whose tonic triad is diatonic in the local tonic in play, a chord tonicized
-    /// within that key, leaves the local tonic in play as one of the set beside the key it brings in, where the
-    /// local tonic is a key area, not an applied chord's goal.
-    LocalWithin = 1 << 41,
-    /// Decision 18, the narrower reading of `LocalWithin`: only the relative major of the minor key held, which no
-    /// accidental brings back once a sign of a third key has replaced it (decision 8), stays in play under a key
-    /// tonicized within it.
-    LocalWithinRelative = 1 << 42,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
