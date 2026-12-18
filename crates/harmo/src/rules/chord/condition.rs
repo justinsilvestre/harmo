@@ -51,6 +51,9 @@ pub enum Ruled {
     ChangeOverRoot,
     /// The bass leaves the root of a dominant for the note a fifth below it, where the tonic begins.
     TonicBass,
+    /// A new chord opens after the chord while another chord the notes state over it is still in play, so that
+    /// it never returned and no bass passed on from under the other chord.
+    ChangeUnsettled,
 }
 
 impl Ruled {
@@ -68,6 +71,7 @@ impl Ruled {
             Ruled::ChangeOutlasts => "another chord lasting longer than the chord before it",
             Ruled::ChangeOverRoot => "another chord over its own root held in the bass",
             Ruled::TonicBass => "the bass reaches the tonic",
+            Ruled::ChangeUnsettled => "another chord never settled before the next chord",
         }
     }
 }

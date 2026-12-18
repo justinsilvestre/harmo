@@ -139,6 +139,16 @@ pub enum Alternative {
     /// With `ChangeOutlasts`, the reading the design leaves open: the chord is ruled out only where the other chord
     /// has lasted more than twice as long as the chord before was heard before it.
     ChangeOutlastsTwice = 34359738368,
+    /// Decision 9: a chord kept through another chord the notes state must see that change settle before its
+    /// history opens a new chord: where a chord opens after a chord whose change is still in play, the history is
+    /// ruled out, unless the chord opening has the chord before's root, the chord before returning, or the bass
+    /// goes on by step in the direction it came to the other chord by, a passing chord between the two.
+    ChangeUnsettled = 1 << 38,
+    /// With `ChangeUnsettled`, the reading the sources leave open: a change over a held bass, a pedal point, need
+    /// not settle before a new chord opens.
+    ChangeUnsettledHeld = 1 << 39,
+    /// With `ChangeUnsettled`: a change at the chord's first slice need not settle before a new chord opens.
+    ChangeUnsettledStart = 1 << 40,
     /// Decision 24: where the notes bear out no reading of the moment, the readings over the bass heard whose root
     /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
     /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.
