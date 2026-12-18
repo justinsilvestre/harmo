@@ -143,7 +143,8 @@ pub fn sign_of_new_key(
 
 /// Returns the key that a sign brings into play, with the sign, as `sign_of_new_key` does, where `sounding` is the key
 /// held as the notes sound it (`rules::key::mode::as_sounding`): where the minor mode of a major key held has taken
-/// over, a sign counts only where the minor key on the same tonic reads it as well, since the chords of a passage in
+/// over, a sign counts only where the minor key on the same tonic reads it as well, toward the same tonic in either
+/// mode (an applied chord's goal takes the mode of the key held's triad on its degree), since the chords of a passage in
 /// the minor mode are the minor key's own and point to no other key (`listener_alt_minor_passage`).
 pub fn sign_in_mode(
     (held, sounding): (Key, Key),
@@ -154,7 +155,9 @@ pub fn sign_in_mode(
     let sign = sign_of_new_key(held, local, lead, heard);
     match sounding == held {
         true => sign,
-        false => sign.filter(|sign| new_key(sounding, local, lead, heard) == Some(sign.0)),
+        false => sign.filter(|sign| {
+            new_key(sounding, local, lead, heard).is_some_and(|key| key.tonic == sign.0.tonic)
+        }),
     }
 }
 
