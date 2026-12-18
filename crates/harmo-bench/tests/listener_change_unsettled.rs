@@ -23,6 +23,10 @@ static SEARCHING: Mutex<()> = Mutex::new(());
 const OP_101_1: &str = "piano-sonatas-beethoven-ludwig-van-op101-1";
 const K_309_2: &str = "piano-sonatas-mozart-wolfgang-amadeus-k309-2";
 const CHORALE_254: &str = "early-choral-bach-johann-sebastian-chorales-254";
+const CHORALE_227: &str = "early-choral-bach-johann-sebastian-chorales-227";
+
+/// The values of `listener_change_unsettled` checked: every change, and the narrower reading at 5.
+const VALUES: [f64; 2] = [1.0, 5.0];
 
 /// Line-of-fifths spellings of the roots checked.
 const C: i32 = 0;
@@ -37,32 +41,47 @@ const E_SHARP: i32 = 11;
 /// through the F♯ minor chord, which still is.
 #[test]
 fn the_diminished_seventh_is_not_kept_through_the_deceptive_vi_of_op_101_i_m68() {
-    let offered = offered_with_setting(OP_101_1, "71", ("68", 2.0));
-    let kept = offered.as_ref().map(|labels| has_chord(labels, E_SHARP, Quality::DiminishedSeventh));
-    let stated = offered.as_ref().map(|labels| has_chord(labels, F_SHARP, Quality::Minor));
-    assert_eq!((kept, stated), (Some(false), Some(true)));
+    for value in VALUES {
+        let offered = offered_with_setting(OP_101_1, "71", ("68", 2.0), value);
+        let kept = offered.as_ref().map(|labels| has_chord(labels, E_SHARP, Quality::DiminishedSeventh));
+        let stated = offered.as_ref().map(|labels| has_chord(labels, F_SHARP, Quality::Minor));
+        assert_eq!((kept, stated), (Some(false), Some(true)), "at {value}");
+    }
 }
 
 /// K. 309/ii, m. 59: C♯–E–G goes on to the cadential six-four over G3, come by step from F3, and G7 over it; the
 /// next chord opens over the G3 held, and C♯–E–G never returns, so it is not heard through G7, which still is.
 #[test]
 fn the_c_sharp_triad_is_not_kept_through_the_dominant_seventh_of_k_309_ii_m59() {
-    let offered = offered_with_setting(K_309_2, "62", ("59", 3.5));
-    let kept = offered.as_ref().map(|labels| has_chord(labels, C_SHARP, Quality::Diminished));
-    let stated = offered.as_ref().map(|labels| has_chord(labels, G, Quality::DominantSeventh));
-    assert_eq!((kept, stated), (Some(false), Some(true)));
+    for value in VALUES {
+        let offered = offered_with_setting(K_309_2, "62", ("59", 3.5), value);
+        let kept = offered.as_ref().map(|labels| has_chord(labels, C_SHARP, Quality::Diminished));
+        let stated = offered.as_ref().map(|labels| has_chord(labels, G, Quality::DominantSeventh));
+        assert_eq!((kept, stated), (Some(false), Some(true)), "at {value}");
+    }
 }
 
 /// Chorale 254, m. 5, beat 4: a C chord before it is kept through the F major triad the notes state there over a bass
 /// come by step, and the next chord opens without C returning, so C is not heard there; F major still is.
 #[test]
 fn no_c_chord_is_kept_through_the_f_chord_of_chorale_254_m5() {
-    let offered = offered_with_setting(CHORALE_254, "8", ("5", 4.0));
-    let kept = offered
-        .as_ref()
-        .map(|labels| has_chord(labels, C, Quality::Major) || has_chord(labels, C, Quality::DominantSeventh));
-    let stated = offered.as_ref().map(|labels| has_chord(labels, F, Quality::Major));
-    assert_eq!((kept, stated), (Some(false), Some(true)));
+    for value in VALUES {
+        let offered = offered_with_setting(CHORALE_254, "8", ("5", 4.0), value);
+        let kept = offered.as_ref().map(|labels| {
+            has_chord(labels, C, Quality::Major) || has_chord(labels, C, Quality::DominantSeventh)
+        });
+        let stated = offered.as_ref().map(|labels| has_chord(labels, F, Quality::Major));
+        assert_eq!((kept, stated), (Some(false), Some(true)), "at {value}");
+    }
+}
+
+/// Chorale 227, m. 7, beat 4: F3–A–C goes to C–E–G over E3, come by step, and the bass leaves E3 by step for F♯3
+/// under D7 at m. 8: at 5, a bass that leaves by step lets F major go on, and it is still heard at the half beat.
+#[test]
+fn f_major_is_still_heard_over_the_e_of_chorale_227_m7_at_5() {
+    let offered = offered_with_setting(CHORALE_227, "10", ("7", 4.5), 5.0);
+    let held = offered.map(|labels| has_chord(&labels, F, Quality::Major));
+    assert_eq!(held, Some(true));
 }
 
 fn has_chord(labels: &[Label], root: i32, quality: Quality) -> bool {
@@ -70,26 +89,26 @@ fn has_chord(labels: &[Label], root: i32, quality: Quality) -> bool {
 }
 
 /// The readings offered once settled at the slice sounding at `(bar, beat)` of the piece, heard up to the bar
-/// `until`, by the listener states with `listener_change_unsettled` on; `None` without the corpus.
-fn offered_with_setting(id: &str, until: &str, (bar, beat): (&str, f64)) -> Option<Vec<Label>> {
+/// `until`, by the listener states with `listener_change_unsettled` at `value`; `None` without the corpus.
+fn offered_with_setting(id: &str, until: &str, (bar, beat): (&str, f64), value: f64) -> Option<Vec<Label>> {
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
     let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;
     let slices = slice_score(&score.heard_until(bar_start(until)));
     let at = slice_sounding(&slices, bar_start(bar) + beat - 1.0);
-    let config = listener_config();
+    let config = listener_config(value);
     let _searching = SEARCHING.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     Some(offered_at(&analysis, &slices, at, &config.settled()))
 }
 
-/// The settings of `--listener-state 1 --offer-by-states 1 --listener-change-unsettled 1`.
-fn listener_config() -> OfferConfig {
+/// The settings of `--listener-state 1 --offer-by-states 1 --listener-change-unsettled VALUE`.
+fn listener_config(value: f64) -> OfferConfig {
     let mut config = OfferConfig::default();
     set_setting(&mut config, "listener_state", 1.0);
-    set_setting(&mut config, "listener_change_unsettled", 1.0);
+    set_setting(&mut config, "listener_change_unsettled", value);
     OfferConfig { offer_by_states: true, ..config }
 }
 

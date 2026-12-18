@@ -149,6 +149,10 @@ pub enum Alternative {
     ChangeUnsettledHeld = 1 << 39,
     /// With `ChangeUnsettled`: a change at the chord's first slice need not settle before a new chord opens.
     ChangeUnsettledStart = 1 << 40,
+    /// With `ChangeUnsettled`: the history may open a new chord wherever the bass leaves the other chord's bass by
+    /// step, in either direction, as a passing or neighbor tone is left (B&S pp. 128–129), not only on in the direction
+    /// it came by.
+    ChangeUnsettledStepAny = 1 << 41,
     /// Decision 24: where the notes bear out no reading of the moment, the readings over the bass heard whose root
     /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
     /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.

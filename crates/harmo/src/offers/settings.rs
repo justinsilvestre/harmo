@@ -511,24 +511,26 @@ fn set_change_outlasts(config: &mut OfferConfig, value: f64) {
 
 /// Whether a kept chord's change must settle before its history opens a new chord: 0, no; 1, every change; 2,
 /// every change but one over a held bass; 3, only a change over a bass come by step; 4, every change but one at the
-/// chord's first slice.
+/// chord's first slice; 5, as 4, with a bass that leaves by step in either direction letting the history go on.
 fn change_unsettled(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
     let is = |alternative: Alternative| bits & alternative as u64 != 0;
     let exempt = (is(Alternative::ChangeUnsettledHeld), is(Alternative::ChangeUnsettledStart));
-    match (is(Alternative::ChangeUnsettled), exempt) {
-        (false, _) => 0.0,
-        (true, (false, false)) => 1.0,
-        (true, (true, false)) => 2.0,
-        (true, (true, true)) => 3.0,
-        (true, (false, true)) => 4.0,
+    match (is(Alternative::ChangeUnsettled), exempt, is(Alternative::ChangeUnsettledStepAny)) {
+        (false, _, _) => 0.0,
+        (true, (false, true), true) => 5.0,
+        (true, (false, false), _) => 1.0,
+        (true, (true, false), _) => 2.0,
+        (true, (true, true), _) => 3.0,
+        (true, (false, true), false) => 4.0,
     }
 }
 
 fn set_change_unsettled(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::ChangeUnsettled, value != 0.0);
     set_alternative(config, Alternative::ChangeUnsettledHeld, value == 2.0 || value == 3.0);
-    set_alternative(config, Alternative::ChangeUnsettledStart, value == 3.0 || value == 4.0);
+    set_alternative(config, Alternative::ChangeUnsettledStart, value == 3.0 || value == 4.0 || value == 5.0);
+    set_alternative(config, Alternative::ChangeUnsettledStepAny, value == 5.0);
 }
 
 fn bass_heard(config: &OfferConfig) -> f64 {

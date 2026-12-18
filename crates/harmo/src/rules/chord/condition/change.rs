@@ -108,7 +108,8 @@ pub fn follow(
 /// connect or prolong them" (KPA p. 661), its bass passing on. With `listener_change_unsettled` at 2, a change
 /// over a held bass need not settle, since a pedal only "customarily begins and ends as a member of that
 /// harmony" (Piston 1987, p. 132); at 3, only a change over a bass come by step must settle; at 4, a change at the
-/// chord's first slice need not. It reads the slice and the one before it. Where `report` is set, it prints where
+/// chord's first slice need not; at 5, as at 4, and a bass that leaves the other chord's bass by step in either
+/// direction, as a passing or neighbor tone is left (B&S pp. 128–129), lets the history go on. It reads the slice and the one before it. Where `report` is set, it prints where
 /// it rules a history out, with `HARMO_LISTENER_FIRES` set.
 pub fn unsettled_at_opening(
     slices: &[Slice],
@@ -132,10 +133,12 @@ pub fn unsettled_at_opening(
     let bass_before = index.checked_sub(1).and_then(|i| slices[i].bass());
     let passes_on = match (bass_before, bass) {
         (Some(from), Some(to)) => {
-            change.step != 0
-                && to.attacked
+            let step = motion(from, to);
+            let leaves_by_step =
+                is_on(Alternative::ChangeUnsettledStepAny) && matches!(step, Motion::Step(_));
+            to.attacked
                 && from.midi == change.bass
-                && motion(from, to) == Motion::Step(change.step)
+                && ((change.step != 0 && step == Motion::Step(change.step)) || leaves_by_step)
         }
         _ => false,
     };
@@ -180,7 +183,7 @@ pub enum AfterRest {
     /// The lowest note of the slice before, whatever line sounds it.
     SliceBefore,
     /// No note: a note entering after silence is approached by none, and a passing or neighbor tone is
-    /// approached by step or from the same tone (B&S p. 129).
+    /// approached by step or from the same tone (B&S pp. 128–129).
     NoNote,
     /// The line's last note before the rest where the bass is struck again at its pitch, as a pedal point "may
     /// also contain rests" (KPA p. 211); otherwise no note.
