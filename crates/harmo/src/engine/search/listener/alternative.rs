@@ -3,11 +3,11 @@
 //! are reached without the search's configuration, so the search sets them for the whole process as it starts
 //! (`set`); every piece of a run is analysed with the same configuration.
 
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicU64, Ordering};
 
 /// The alternative to a decision, as a bit of `Config::listener_alternatives`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[repr(u32)]
+#[repr(u64)]
 pub enum Alternative {
     /// Decision 9: the chord before stays held through another chord the notes state wherever that chord shares
     /// two notes with it.
@@ -108,19 +108,19 @@ pub enum Alternative {
     LoweredSeventhPoints = 2147483648,
 }
 
-static ON: AtomicU32 = AtomicU32::new(0);
+static ON: AtomicU64 = AtomicU64::new(0);
 
 /// Sets the alternatives switched on, one bit for each.
-pub fn set(bits: u32) {
+pub fn set(bits: u64) {
     ON.store(bits, Ordering::Relaxed);
 }
 
 /// The alternatives switched on, one bit for each.
-pub fn bits() -> u32 {
+pub fn bits() -> u64 {
     ON.load(Ordering::Relaxed)
 }
 
 /// Reports whether an alternative is switched on.
 pub fn is_on(alternative: Alternative) -> bool {
-    ON.load(Ordering::Relaxed) & alternative as u32 != 0
+    ON.load(Ordering::Relaxed) & alternative as u64 != 0
 }

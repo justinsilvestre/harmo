@@ -412,19 +412,19 @@ fn is_detail(kind: RivalKind) -> f64 {
 }
 
 fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
-    switch(config.engine.listener_alternatives & alternative as u32 != 0)
+    switch(config.engine.listener_alternatives & alternative as u64 != 0)
 }
 
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
-    *bits = if on { *bits | alternative as u32 } else { *bits & !(alternative as u32) };
+    *bits = if on { *bits | alternative as u64 } else { *bits & !(alternative as u64) };
 }
 
 /// The reading of the bass before after a rest in the bass's line: 0, the lowest note of the slice before; 1, no
 /// note; 2, the line's last note where the bass is struck again at its pitch, and no note otherwise.
 fn bass_after_rest(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u32 != 0;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
     match (is(Alternative::BassPedalRest), is(Alternative::BassAfterRest)) {
         (true, _) => 2.0,
         (false, true) => 1.0,
