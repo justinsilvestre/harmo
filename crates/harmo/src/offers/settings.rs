@@ -220,8 +220,8 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     Setting { name: "listener_pedal_root", get: |c| pedal_root(c), set: |c, v| set_pedal_root(c, v) },
     Setting {
         name: "listener_pedal_rest_sounded",
-        get: |c| alternative_switch(c, Alternative::PedalRestSounded),
-        set: |c, v| set_alternative(c, Alternative::PedalRestSounded, v != 0.0),
+        get: |c| pedal_rest_sounded(c),
+        set: |c, v| set_pedal_rest_sounded(c, v),
     },
     Setting {
         name: "listener_change_outlasts",
@@ -502,6 +502,21 @@ fn bass_heard(config: &OfferConfig) -> f64 {
 fn set_bass_heard(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::BassHeardSamePart, value == 1.0);
     set_alternative(config, Alternative::BassHeardAnyPart, value == 2.0);
+}
+
+fn pedal_rest_sounded(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    match (is(Alternative::PedalRestSounded), is(Alternative::PedalRestRoot)) {
+        (true, true) => 2.0,
+        (true, false) => 1.0,
+        (false, _) => 0.0,
+    }
+}
+
+fn set_pedal_rest_sounded(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::PedalRestSounded, value != 0.0);
+    set_alternative(config, Alternative::PedalRestRoot, value == 2.0);
 }
 
 fn pedal_root(config: &OfferConfig) -> f64 {

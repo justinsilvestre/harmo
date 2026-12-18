@@ -143,6 +143,9 @@ pub enum Alternative {
     /// chord it sounded under before the rest, since a pedal point starts out as a chord tone (KPA pp. 198, 210).
     /// Under a chord begun while it rested, the bass enters after a rest, as `BassAfterRest` reads it.
     PedalRestSounded = 1 << 56,
+    /// With `PedalRestSounded`: the bass struck again is held only under a chord whose root it is, the pedal's own
+    /// chord (Aldwell, Schachter and Cadwallader 2019, p. 407; Caplin 1998, p. 25).
+    PedalRestRoot = 1 << 59,
     /// Decision 9: a held bass that is the root of the chord the notes state over it is no pedal of the chord held,
     /// which leaves play as over a bass that moved: a pedal "contains the root of the prolonged harmony" (Caplin
     /// 1998, p. 25). It holds where another chord is first stated over the held bass and while that change is in

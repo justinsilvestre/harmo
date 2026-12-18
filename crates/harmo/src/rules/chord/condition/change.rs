@@ -229,15 +229,19 @@ fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<bool, Ruled
 /// Reports whether the bass's line sounded under the context's chord before it rested just before the bass: a
 /// pedal point "starts out as a chord tone and only later becomes dissonant against the chords above it" (KPA
 /// p. 198), so a bass struck again after a rest prolongs only a chord it sounded under (`listener_pedal_rest_sounded`).
-/// A line that does not rest just before the bass sounded under it.
+/// With `listener_pedal_rest_sounded` at 2, only a chord whose root it is: the bass of a pedal is "almost always
+/// the root of the basic chord" (Aldwell, Schachter and Cadwallader 2019, p. 407), and a pedal "contains the root
+/// of the prolonged harmony" (Caplin 1998, p. 25). A line that does not rest just before the bass sounded under it.
 fn sounded_under(context: &ChordSliceContext, bass: &SliceNote) -> bool {
     if let Adjacent::Note { .. } = previous_in_line(context.slices, context.index, bass) {
         return true;
     }
-    match previous_across_rest(context.slices, context.index, bass, f64::INFINITY) {
+    let is_root = pitch_class(context.chord.root) == pitch_class(bass.tpc);
+    let sounded = match previous_across_rest(context.slices, context.index, bass, f64::INFINITY) {
         Adjacent::Note { slice, .. } => slice >= context.start,
         Adjacent::Silence | Adjacent::Beyond => false,
-    }
+    };
+    sounded && (is_root || !is_on(Alternative::PedalRestRoot))
 }
 
 /// Returns the last note of the bass's line before a rest just before it, nearest in pitch among those sounding
