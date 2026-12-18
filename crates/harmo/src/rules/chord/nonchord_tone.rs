@@ -8,7 +8,6 @@
 //! tone, which a pedal point asks, depend on the chord.
 
 use crate::engine::chord::hooks::ChordSliceContext;
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::letter_index;
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_across_rest, previous_in_line};
@@ -181,9 +180,6 @@ impl NoteLine {
             Motion::Step(-1) => Some(NonchordKind::Suspension),
             Motion::Step(_) => Some(NonchordKind::Retardation),
             _ if self.resolves_down_later() => Some(NonchordKind::EmbellishedSuspension),
-            _ if is_on(Alternative::EmbellishedRetardation) && self.resolves_up_later() => {
-                Some(NonchordKind::EmbellishedSuspension)
-            }
             _ => None,
         }
     }
@@ -241,13 +237,6 @@ impl NoteLine {
     /// Returns whether a later note of the line within the look-ahead, after other tones, lies a step below.
     fn resolves_down_later(&self) -> bool {
         self.following.iter().skip(1).any(|later| motion(&self.note, later) == Motion::Step(-1))
-    }
-
-    /// Returns whether the line's note after the next lies a step above, after a single ornamenting tone: the
-    /// embellished resolution of a retardation, "simply a suspension with an upward resolution" (Kostka, Payne and
-    /// Almén 2023, p. 198), as suspensions "are very often embellished" (p. 197) (`listener_embellished_retardation`).
-    fn resolves_up_later(&self) -> bool {
-        self.following.get(1).is_some_and(|later| motion(&self.note, later) == Motion::Step(1))
     }
 
     /// Returns whether the note leaves a tone by step, leaps to a note that returns to that tone by step.

@@ -1,7 +1,6 @@
 //! A note above the bass held from a chord it belonged to is a pedal point of the chords that lack it only once it
 //! ends in agreement with a chord (`listener_upper_pedal`; docs/design/listener-state.md, "The bass, and a pedal
-//! point"), checked on the real score, with the embellished retardation that a pedal so judged exposed
-//! (`listener_embellished_retardation`). A target of its own, since the settings are seen by every search its process
+//! point"), checked on the real score. A target of its own, since the settings are seen by every search its process
 //! runs (`search::listener::alternative`); its tests hold a lock while they search. It reads the corpus in `data/`
 //! and passes without it.
 
@@ -20,11 +19,9 @@ use std::sync::Mutex;
 
 const OP_20_4_1: &str = "quartets-haydn-franz-joseph-op20-no4-1";
 const OP_20_3_3: &str = "quartets-haydn-franz-joseph-op20-no3-3";
-const K_455: &str = "variations-and-grounds-mozart-wolfgang-amadeus-k455";
 
 /// Line-of-fifths spellings of the roots checked.
 const G: i32 = 1;
-const D: i32 = 2;
 const A: i32 = 3;
 const E: i32 = 4;
 
@@ -51,19 +48,6 @@ fn e_minor_over_b_is_not_offered_under_the_held_d_of_op_20_no_3_iii_m3() {
     assert_eq!(offered(OP_20_3_3, "5", at, Chord::new(E, Quality::Minor), 1.0), Some(false));
     assert_eq!(offered(OP_20_3_3, "5", at, Chord::new(E, Quality::Minor), 0.0), Some(true));
     assert_eq!(offered(OP_20_3_3, "5", at, Chord::new(G, Quality::Major), 1.0), Some(true));
-}
-
-/// K. 455, m. 166: the right hand's C♯6, struck again over D4–E4–G4 on the downbeat, rises to E6 and falls to D6
-/// before the D major chord of beat 3: a retardation whose resolution is embellished
-/// (`listener_embellished_retardation`). Without it, the C♯ is taken as a pedal its line leaves, and D major is
-/// no longer offered on the downbeat; with it, D major is offered again.
-#[test]
-fn d_major_is_offered_over_the_embellished_retardation_of_k_455_m166() {
-    let at = ("166", 1.0);
-    let d_major = Chord::new(D, Quality::Major);
-    assert_eq!(offered_with(K_455, "168", at, d_major, &[("listener_upper_pedal", 1.0)]), Some(false));
-    let both = [("listener_upper_pedal", 1.0), ("listener_embellished_retardation", 1.0)];
-    assert_eq!(offered_with(K_455, "168", at, d_major, &both), Some(true));
 }
 
 /// Whether a reading of `chord` is offered once settled at the slice that begins at `(bar, beat)` of the piece,

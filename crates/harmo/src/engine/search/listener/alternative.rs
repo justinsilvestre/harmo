@@ -170,11 +170,6 @@ pub enum Alternative {
     /// With `UpperPedalEnds`: a pedal whose line leaves it at the slice where a chord holding its pitch class
     /// begins ends in agreement with that chord.
     UpperPedalEndsAtChange = 1 << 47,
-    /// Decision 10: a note held into the chord whose line, after other tones, comes a step above it within the
-    /// look-ahead is an embellished retardation, as one that comes a step below is an embellished suspension: the
-    /// retardation is "simply a suspension with an upward resolution" (Kostka, Payne and Almén 2023, p. 198), and
-    /// suspensions "are very often embellished" (p. 197).
-    EmbellishedRetardation = 1 << 51,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
