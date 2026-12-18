@@ -216,6 +216,12 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| bass_after_rest(c),
         set: |c, v| set_bass_after_rest(c, v),
     },
+    Setting { name: "listener_bass_heard", get: |c| bass_heard(c), set: |c, v| set_bass_heard(c, v) },
+    Setting {
+        name: "listener_change_outlasts",
+        get: |c| change_outlasts(c),
+        set: |c, v| set_change_outlasts(c, v),
+    },
     Setting {
         name: "listener_tonic_bass",
         get: |c| alternative_switch(c, Alternative::TonicBass),
@@ -460,6 +466,36 @@ fn bass_after_rest(config: &OfferConfig) -> f64 {
         (false, true) => 1.0,
         (false, false) => 0.0,
     }
+}
+
+fn change_outlasts(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    match (is(Alternative::ChangeOutlasts), is(Alternative::ChangeOutlastsTwice)) {
+        (true, true) => 2.0,
+        (true, false) => 1.0,
+        (false, _) => 0.0,
+    }
+}
+
+fn set_change_outlasts(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::ChangeOutlasts, value != 0.0);
+    set_alternative(config, Alternative::ChangeOutlastsTwice, value == 2.0);
+}
+
+fn bass_heard(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    match (is(Alternative::BassHeardAnyPart), is(Alternative::BassHeardSamePart)) {
+        (true, _) => 2.0,
+        (false, true) => 1.0,
+        (false, false) => 0.0,
+    }
+}
+
+fn set_bass_heard(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::BassHeardSamePart, value == 1.0);
+    set_alternative(config, Alternative::BassHeardAnyPart, value == 2.0);
 }
 
 fn set_bass_after_rest(config: &mut OfferConfig, value: f64) {

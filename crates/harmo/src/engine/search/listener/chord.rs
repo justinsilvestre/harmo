@@ -30,7 +30,7 @@ pub struct ChordsHeard {
     fired: std::cell::Cell<u8>,
 }
 
-type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool);
+type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool, u32);
 
 /// Hears every chord hypothesis proposed at the moment's slice, storing in each segment what the listener
 /// holds of it after the slice, and returns why the notes rule out those they rule out. A segment that opens
@@ -49,7 +49,8 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
             segment.held_bass = held_bass_by_pitch_class(previous, segment.chord, moment);
         }
         let before = if is_opening { ChordListening::default() } else { segment.listening };
-        let key = (segment.chord, segment.held_bass, segment.members_heard, before, is_opening);
+        let start = if is_on(Alternative::ChangeOutlasts) { segment.start } else { 0 };
+        let key = (segment.chord, segment.held_bass, segment.members_heard, before, is_opening, start);
         let result = *judged.entry(key).or_insert_with(|| {
             if traced {
                 super::trace::take_culprit();
@@ -82,7 +83,7 @@ fn hear_segment(
     let mut context =
         ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);
     context.members_heard = segment.members_heard;
-    hear(&context, before)
+    hear(&context.from(segment.start as usize), before)
 }
 
 impl ChordsHeard {
