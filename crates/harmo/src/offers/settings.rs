@@ -228,6 +228,7 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| pedal_rest_sounded(c),
         set: |c, v| set_pedal_rest_sounded(c, v),
     },
+    Setting { name: "listener_upper_pedal", get: |c| upper_pedal(c), set: |c, v| set_upper_pedal(c, v) },
     Setting {
         name: "listener_change_outlasts",
         get: |c| change_outlasts(c),
@@ -532,6 +533,21 @@ fn pedal_rest_sounded(config: &OfferConfig) -> f64 {
 fn set_pedal_rest_sounded(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::PedalRestSounded, value != 0.0);
     set_alternative(config, Alternative::PedalRestRoot, value == 2.0);
+}
+
+fn upper_pedal(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    match (is(Alternative::UpperPedalEnds), is(Alternative::UpperPedalEndsAtChange)) {
+        (true, true) => 2.0,
+        (true, false) => 1.0,
+        (false, _) => 0.0,
+    }
+}
+
+fn set_upper_pedal(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::UpperPedalEnds, value != 0.0);
+    set_alternative(config, Alternative::UpperPedalEndsAtChange, value == 2.0);
 }
 
 fn pedal_root(config: &OfferConfig) -> f64 {

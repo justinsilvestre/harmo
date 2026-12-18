@@ -161,6 +161,15 @@ pub enum Alternative {
     /// With `PedalRoot`: it holds as well while a change in play from the chord's first slice goes on over the bass
     /// it began over, which then is the root of the chord stated, not of the chord held.
     PedalRootFromStart = 1 << 58,
+    /// Decision 10: a note above the bass held as a pedal point from a chord it belonged to is a pedal of the chord
+    /// that lacks it only once it ends as a chord tone, "when the harmony is once more in agreement with it"
+    /// (Kostka, Payne and Almén 2023, p. 210): its kind is not yet shown until its line leaves its pitch class, and
+    /// where the line leaves it under a chord that lacks it, or at the slice where that chord gives way to
+    /// another, it fits no kind.
+    UpperPedalEnds = 1 << 46,
+    /// With `UpperPedalEnds`: a pedal whose line leaves it at the slice where a chord holding its pitch class
+    /// begins ends in agreement with that chord.
+    UpperPedalEndsAtChange = 1 << 47,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
