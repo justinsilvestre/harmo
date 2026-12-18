@@ -17,7 +17,7 @@ use crate::theory::chord::{Chord, Quality};
 use std::collections::BTreeMap;
 
 /// The fields written when the reading has no segment.
-const NONE: &str = "-\t-\t-\t-\t-\t-\t-";
+const NONE: &str = "-\t-\t-\t-\t-\t-\t-\t-";
 
 /// Returns, tab-separated, for the chord that a holder gives the moment heard: the rules that propose it where it
 /// began; each note outside it judged while it went on, by the kind it was last given, with `.bass` where it is the
@@ -25,8 +25,9 @@ const NONE: &str = "-\t-\t-\t-\t-\t-\t-";
 /// chord's first slice, with counts; each change in play (decision 9) by how its bass came, with counts; whether the
 /// chord ended before the report point with a change still in play (`1`); the slices where the notes sound a whole
 /// triad other than the chord with no change in play, by why, with counts; whether hearing the slices again gave
-/// what the search held (`ok`, `diff`, or `ruled@SLICE:WHY`); and the chord's first and last slice heard, with
-/// `ended` where it ended before the report point.
+/// what the search held (`ok`, `diff`, or `ruled@SLICE:WHY`); the chord's first and last slice heard, with
+/// `ended` where it ended before the report point; and whether the opening reading is unsettled (`1`) or not (`0`)
+/// where the holder heard the moment and at the report point (`opening`).
 pub fn allowances(heard: &Heard, holder: KeyHypothesisId, rules: &RuleSet) -> String {
     let now = heard.now();
     let Some(segment) = heard.segment_at(holder, now) else { return NONE.to_string() };
@@ -61,6 +62,7 @@ pub fn allowances(heard: &Heard, holder: KeyHypothesisId, rules: &RuleSet) -> St
     let proposers = rules.chord.proposers_of(slices, start, chord);
     let proposers = if proposers.is_empty() { "-".to_string() } else { proposers.join("+") };
     let span = format!("{start}:{end}{}", if ended { ":ended" } else { "" });
+    let span = format!("{span}\t{}", opening(heard, holder));
     let each = match heard_again {
         Ok(each) => each,
         Err((index, ruled)) => {
@@ -82,6 +84,21 @@ pub fn allowances(heard: &Heard, holder: KeyHypothesisId, rules: &RuleSet) -> St
     )
 }
 
+/// Whether the opening reading is unsettled where the holder heard the moment, then at the report point: `1`, `0`,
+/// or `-` where the keys in play are not known.
+fn opening(heard: &Heard, holder: KeyHypothesisId) -> String {
+    let limit = heard.first_stored_after(heard.now());
+    let mut at_moment = holder;
+    while at_moment != KeyHypothesisId::NONE && at_moment.0 >= limit {
+        at_moment = heard.parent_of(at_moment);
+    }
+    let open = |id: KeyHypothesisId| match id == KeyHypothesisId::NONE {
+        true => "-",
+        false => heard.keys_in_play(id).map_or("-", |keys| if keys.play.opening { "1" } else { "0" }),
+    };
+    format!("{}{}", open(at_moment), open(holder))
+}
+
 /// Writes tokens with their counts, `-` where there are none.
 fn counted(tokens: Vec<String>) -> String {
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
@@ -96,16 +113,17 @@ fn counted(tokens: Vec<String>) -> String {
 
 /// The kind each note outside the chord was last given, one token a note.
 fn notes(slices: &[Slice], start: usize, events: &[Event]) -> Vec<String> {
-    let mut last: BTreeMap<(usize, i32), Why> = BTreeMap::new();
+    let mut last: BTreeMap<(usize, i32, (u16, u16)), Why> = BTreeMap::new();
     for event in events {
-        if let Event::Note { onset, midi, why, .. } = *event {
-            last.insert((onset, midi), why);
+        if let Event::Note { onset, midi, line, why, .. } = *event {
+            last.insert((onset, midi, line), why);
         }
     }
     last.into_iter()
-        .map(|((onset, midi), why)| {
+        .map(|((onset, midi, line), why)| {
             let slice = &slices[onset];
-            let bass = if slice.bass().is_some_and(|b| b.midi == midi) { ".bass" } else { "" };
+            let is_bass = |b: &crate::score::slicing::SliceNote| b.midi == midi && (b.part, b.voice) == line;
+            let bass = if slice.bass().is_some_and(is_bass) { ".bass" } else { "" };
             let strong = if slice.metric_level >= 3 { ".strong" } else { "" };
             let first = if onset == start { ".first" } else { "" };
             format!("{}{bass}{strong}{first}", why_name(why))

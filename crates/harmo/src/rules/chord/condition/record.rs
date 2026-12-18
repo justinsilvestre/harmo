@@ -59,8 +59,9 @@ pub enum Resolved {
 /// What the conditions record.
 #[derive(Clone, Copy, Debug)]
 pub enum Event {
-    /// A note outside the chord, struck at slice `onset` at MIDI pitch `midi`, judged at slice `at`.
-    Note { at: usize, onset: usize, midi: i32, why: Why },
+    /// A note outside the chord, struck at slice `onset` at MIDI pitch `midi` in the part and voice given, judged at
+    /// slice `at`.
+    Note { at: usize, onset: usize, midi: i32, line: (u16, u16), why: Why },
     /// The bass under another chord the notes state, at slice `at`, read as come by step (`by_step`) or held or
     /// struck again at its pitch, from the note `before`, with its line resting just before it (`rests`).
     Approach { at: usize, by_step: bool, rests: bool, before: Option<i32> },

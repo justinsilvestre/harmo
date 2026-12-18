@@ -129,6 +129,7 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
                 at: context.index,
                 onset: context.index,
                 midi: note.midi,
+                line: (note.part, note.voice),
                 why: Why::Ninth,
             });
             fired_at_ninth(context, note);
@@ -179,7 +180,9 @@ fn no_kind_rules_nothing() -> bool {
 /// occur in parts other than the bass, in which case they are referred to as inverted pedal points" (p. 211).
 fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_into_chord: bool) -> Verdict {
     let (verdict, why) = judged(context, (onset, line), held_into_chord);
-    record::note(|| record::Event::Note { at: context.index, onset, midi: line.note().midi, why });
+    let note = line.note();
+    let at = context.index;
+    record::note(|| record::Event::Note { at, onset, midi: note.midi, line: (note.part, note.voice), why });
     verdict
 }
 
