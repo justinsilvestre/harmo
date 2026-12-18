@@ -211,6 +211,19 @@ impl StatesAfter<'_> {
 }
 
 impl Exits {
+    /// Reports whether the chord `opened` may begin after an exit by the pedals above the bass its chord held as
+    /// not yet ended (`unresolved::ends_pedals`).
+    fn ends_pedals(&self, position: usize, opened: &ChordSegment, moment: &Moment) -> bool {
+        let Some(segment) = self.keys[position].segment.as_ref() else { return true };
+        let listening = &segment.heard.listening;
+        crate::rules::chord::condition::unresolved::ends_pedals(
+            moment.slices,
+            moment.index,
+            listening,
+            opened.chord,
+        )
+    }
+
     /// Finds the parents of a new reading, one for each state left by the histories that admit it,
     /// each with the other histories that leave its state as branches, best first.
     pub fn parents_by_state(
@@ -244,7 +257,10 @@ impl Exits {
                 }
                 for &p in members.iter().filter(|&&p| may_open(p)) {
                     match listener {
-                        true => admitted[p] = self.leads_in(p, opening, rules),
+                        true => {
+                            admitted[p] =
+                                self.leads_in(p, opening, rules) && self.ends_pedals(p, opened, moment)
+                        }
                         false => {
                             scored[p] = self.lead_in(p, opening, moment, rules);
                             admitted[p] = scored[p].score.total().is_finite();
