@@ -247,6 +247,21 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::SignChromaticTone, v != 0.0),
     },
     Setting {
+        name: "listener_alt_opening_chromatic",
+        get: |c| alternative_switch(c, Alternative::OpeningChromaticTone),
+        set: |c, v| set_alternative(c, Alternative::OpeningChromaticTone, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_opening_tonicization",
+        get: |c| alternative_switch(c, Alternative::OpeningTonicization),
+        set: |c, v| set_alternative(c, Alternative::OpeningTonicization, v != 0.0),
+    },
+    Setting {
+        name: "listener_alt_opening_local_ambiguous",
+        get: |c| alternative_switch(c, Alternative::OpeningLocalAmbiguous),
+        set: |c, v| set_alternative(c, Alternative::OpeningLocalAmbiguous, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

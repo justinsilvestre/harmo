@@ -115,6 +115,18 @@ pub enum Alternative {
     /// A chord's note foreign to the key held counts toward a sign only where it sounds otherwise than as a chromatic
     /// passing or neighbor tone with no other member of the chord sounding beside it (KPA pp. 187, 255–256).
     SignChromaticTone = 1 << 54,
+    /// Decision 4: at the opening, a note outside a key's scale, heard after that key's tonic triad has sounded
+    /// with its root in the bass, is a chromatic tone in the key and rules it out only where its line goes on for
+    /// three notes without reaching the note of the scale a half step from it, or where it sounds in a whole triad
+    /// that is no chromatic chord of the key.
+    OpeningChromaticTone = 1 << 48,
+    /// Decision 4, with `OpeningChromaticTone`: a key's tonic after its dominant, where the dominant's leading tone
+    /// lies outside the scale of the opening reading whose tonic triad sounded first and that reading holds the key's
+    /// tonic triad as a diatonic chord, is a tonicization in that reading and settles no opening reading.
+    OpeningTonicization = 1 << 49,
+    /// Decision 4: a cadence in a local tonic at the opening settles nothing where its dominant is a major triad
+    /// whose own key's scale holds the notes so far, as a cadence in the opening reading's own key does not.
+    OpeningLocalAmbiguous = 1 << 50,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

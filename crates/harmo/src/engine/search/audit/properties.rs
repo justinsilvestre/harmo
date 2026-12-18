@@ -14,7 +14,7 @@ use crate::memory::key::play::{KeyPlay, Locals};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::in_play::raised_sixth_rises;
-use crate::rules::key::opening::holds_notes;
+use crate::rules::key::opening::{holds_notes, rules_out_at};
 use crate::rules::key::sign::sign_of;
 use crate::score::slicing::Slice;
 use crate::theory::diatonic::is_diatonic;
@@ -365,7 +365,7 @@ pub fn opening_keys_missing(holding: &[SliceAudit], slices: &[Slice]) -> Vec<Str
     let mut keys: Vec<Key> = all_keys().to_vec();
     for (slice, record) in records(holding) {
         if !record.ruled.undone {
-            keys.retain(|&key| holds_notes(key, &slices[slice]));
+            keys.retain(|&key| !rules_out_at(key, slices, slice));
         }
         let states: Vec<&ListenerState> = record.held.iter().map(|&at| &record.stated[at].state).collect();
         if states.is_empty() || !states.iter().all(|s| s.play.opening) {

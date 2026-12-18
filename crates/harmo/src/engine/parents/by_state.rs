@@ -25,7 +25,7 @@ use crate::engine::search::segment_extension::{
 };
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow};
-use crate::rules::key::opening::holds_notes;
+use crate::rules::key::opening::rules_out_at;
 use crate::rules::key::sign::{
     SignTest, is_borne_out, is_opening_chord, returns_to_key_before, sign_found, sign_of,
 };
@@ -382,7 +382,7 @@ impl Exits {
             if is_on(Alternative::OpeningTonicDominant) {
                 return Some(is_opening_chord(opening.reading.chord, key));
             }
-            return Some(holds_notes(key, moment.slice()));
+            return Some(!rules_out_at(key, moment.slices, moment.index));
         }
         let holds = |memory: &KeyMemory| match is_on(Alternative::LocalNeedsSign) {
             true => memory.play.established.tonic == key.tonic,

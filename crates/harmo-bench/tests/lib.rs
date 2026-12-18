@@ -21,6 +21,7 @@ mod moment_causality;
 mod offer;
 mod offer_order;
 mod offered;
+mod opening_chromatic;
 mod phrase;
 mod practical;
 mod practice_explained;
