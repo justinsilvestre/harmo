@@ -1439,8 +1439,7 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
         let at = music.place(target.at);
         let every = record.onward.iter().rfind(|o| o.slice > target.at).is_some_and(|o| o.states == o.held);
         let who = if every { "every interpretation" } else { "an interpretation" };
-        let (clause, condition) =
-            offer_clause(step, &target.reading, (&where_borne(record, music), &at, &until), who);
+        let (clause, condition) = offer_clause(step, record, (&where_borne(record, music), &at, &until), who);
         return vec![line(&format!("Offered because {clause}"), &condition)];
     }
     debug_assert!(!is_offered);
@@ -1453,12 +1452,32 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
 /// the chord".
 fn offer_clause(
     step: &str,
-    label: &Label,
+    record: &Record,
     (borne, at, until): (&str, &str, &str),
     who: &str,
 ) -> (String, Condition) {
+    let label = &record.target.reading;
     let notes = identifying_notes(label);
-    let sound = format!("the chord's bass and identifying notes, {}, sound {borne}", listed(&notes));
+    let sound = match (record.any_borne_out, record.any_by_root) {
+        (Some(false), Some(true)) => {
+            let mut notes = vec![words::pitch(label.bass())];
+            let root = words::pitch(label.chord().root);
+            if !notes.contains(&root) {
+                notes.push(root);
+            }
+            format!(
+                "the chord's bass and root, {}, sound {borne}; no reading's identifying notes have all sounded yet, \
+                 and the notes not yet heard are what is open",
+                listed(&notes)
+            )
+        }
+        (Some(false), _) => {
+            "no reading's bass and identifying notes have sounded yet, so the notes tell none of \
+                             the readings in force apart"
+                .to_string()
+        }
+        _ => format!("the chord's bass and identifying notes, {}, sound {borne}", listed(&notes)),
+    };
     match step {
         "held" => (
             format!(

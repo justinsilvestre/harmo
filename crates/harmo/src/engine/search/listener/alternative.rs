@@ -106,6 +106,13 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
+    /// Decision 24: where the notes bear out no reading of the moment, the readings over the bass heard whose root
+    /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
+    /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.
+    OfferByRoot = 1 << 36,
+    /// The tonic is proposed where the bass leaves a dominant's root for the note a fifth below it, under the
+    /// dominant's notes held over as suspensions (Kostka, Payne and Almén 2023, pp. 198, 211).
+    TonicArrivalProposed = 1 << 37,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

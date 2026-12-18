@@ -172,6 +172,24 @@ impl MomentNotes {
         self.bear_out_within(heard, label, &member, Some(own))
     }
 
+    /// Reports whether the notes heard bear out a reading as far as they go, where they bear out no reading of the
+    /// moment in full (`Alternative::OfferByRoot`): its bass is the bass heard, as `bear_out_over` asks, and its
+    /// root has sounded in the moment's slice, its beat or the span of its chord. A chord whose third has not yet
+    /// sounded is held as "a chord on D", one less specific reading that sharpens as the music goes on
+    /// (docs/design/listener-state.md, principle 4); the members not yet heard are what is open. It is asked only
+    /// where the notes state a chord: where they state none, the harmony they imply is "not fully stated"
+    /// (Temperley 2001, p. 159), its root often among the notes left unsounded, and none is left out by them.
+    pub fn bear_out_root_over(&self, heard: &Heard, label: &Label, own: (usize, usize)) -> bool {
+        let member = || member_bass::since(heard, *label, own.0);
+        let spans =
+            [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), Some(own)];
+        let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
+        let root = 1 << pitch_class(label.chord().root);
+        let is_root_heard = |span| classes_of(heard.slices(), span) & root != 0;
+        (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))
+            && spans.into_iter().flatten().any(is_root_heard)
+    }
+
     fn bear_out_within(
         &self,
         heard: &Heard,
