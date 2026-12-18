@@ -16,6 +16,7 @@ use crate::engine::chord::hooks::ChordSliceContext;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::score::slicing::Slice;
 use crate::theory::chord::Quality;
 
 /// Reports whether the bass struck at the context's slice, under other notes, leaves the root of the context's
@@ -35,6 +36,26 @@ pub fn reaches_tonic(context: &ChordSliceContext, wide: bool) -> bool {
     let from_dominant = before.is_some_and(|before| pitch_class(before.tpc) == pitch_class(tonic + 1));
     let line = NoteLine::heard_by_listener(context.slices, context.index, bass, slice.start + LOOK_AHEAD);
     from_dominant && !matches!(line.departure(), Motion::Step(_))
+}
+
+/// Returns the tonic the bass struck at slice `index` reaches from its dominant, where it does as `reaches_tonic`
+/// reads it for the dominant sounding in the slice before: the bass before is the root of a major triad or dominant
+/// seventh chord, its major third or minor seventh sounding over it, and the bass struck under other notes is the note a fifth below, not moving on by step.
+/// There "the I chord begins as soon as the tonic note is reached in the bass" (KPA p. 198), its upper notes held
+/// over from the dominant as suspensions and retardations (p. 211), so the tonic is proposed there whether or not
+/// a note of its own sounds above the bass yet (`Alternative::TonicArrivalProposed`).
+pub fn tonic_reached(slices: &[Slice], index: usize) -> Option<Tpc> {
+    let slice = &slices[index];
+    let bass = slice.bass().filter(|bass| bass.attacked)?;
+    let before = &slices[index.checked_sub(1)?];
+    let root = before.bass()?.tpc;
+    let is_dominant =
+        (before.notes.iter()).any(|n| [root + 4, root - 2].map(pitch_class).contains(&pitch_class(n.tpc)));
+    if slice.is_single_line() || !is_dominant || pitch_class(bass.tpc) != pitch_class(root - 1) {
+        return None;
+    }
+    let line = NoteLine::heard_by_listener(slices, index, bass, slice.start + LOOK_AHEAD);
+    (!matches!(line.departure(), Motion::Step(_))).then_some(bass.tpc)
 }
 
 /// Returns the tonic a chord is the dominant of, on the line of fifths: a fifth below the root of a major triad or

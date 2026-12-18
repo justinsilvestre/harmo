@@ -3,11 +3,11 @@
 //! are reached without the search's configuration, so the search sets them for the whole process as it starts
 //! (`set`); every piece of a run is analysed with the same configuration.
 
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicU64, Ordering};
 
 /// The alternative to a decision, as a bit of `Config::listener_alternatives`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[repr(u32)]
+#[repr(u64)]
 pub enum Alternative {
     /// Decision 9: the chord before stays held through another chord the notes state wherever that chord shares
     /// two notes with it.
@@ -106,21 +106,76 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
+    /// The notes of a chord foreign to the key held count toward a sign only while the chord sounds: up to the
+    /// first new harmony whose bass lies outside the chord, within the look-ahead (KPA pp. 256, 304).
+    SignWithinChord = 1 << 52,
+    /// With `SignWithinChord`: they count from where the chord's notes began as well, back to the new harmony
+    /// that began them, within the look-ahead before the slice.
+    SignFromChordStart = 1 << 53,
+    /// A chord's note foreign to the key held counts toward a sign only where it sounds otherwise than as a chromatic
+    /// passing or neighbor tone with no other member of the chord sounding beside it (KPA pp. 187, 255–256).
+    SignChromaticTone = 1 << 54,
+    /// Decision 4: at the opening, a note outside a key's scale, heard after that key's tonic triad has sounded
+    /// with its root in the bass, is a chromatic tone in the key and rules it out only where its line goes on for
+    /// three notes without reaching the note of the scale a half step from it, or where it sounds in a whole triad
+    /// that is no chromatic chord of the key.
+    OpeningChromaticTone = 1 << 48,
+    /// Decision 4, with `OpeningChromaticTone`: a key's tonic after its dominant, where the dominant's leading tone
+    /// lies outside the scale of the opening reading whose tonic triad sounded first and that reading holds the key's
+    /// tonic triad as a diatonic chord, is a tonicization in that reading and settles no opening reading.
+    OpeningTonicization = 1 << 49,
+    /// Decision 4: a cadence in a local tonic at the opening settles nothing where its dominant is a major triad
+    /// whose own key's scale holds the notes so far, as a cadence in the opening reading's own key does not.
+    OpeningLocalAmbiguous = 1 << 50,
+    /// With `BassAfterRest`: where the bass's line rests just before the bass, the bass before is the bass as heard,
+    /// the lowest note of the slice before where it stops as the bass is struck and sounds in another line of the
+    /// bass's part, as another voice of the same keyboard part.
+    BassHeardSamePart = 4294967296,
+    /// With `BassAfterRest`, as `BassHeardSamePart` with the lowest note before in a line of any part.
+    BassHeardAnyPart = 8589934592,
+    /// Decision 9: a passing or neighbor chord over a bass struck by step that lasts longer than the chord before
+    /// was heard before it rules that chord out: it is no embellishment of it.
+    ChangeOutlasts = 17179869184,
+    /// With `ChangeOutlasts`, the reading the design leaves open: the chord is ruled out only where the other chord
+    /// has lasted more than twice as long as the chord before was heard before it.
+    ChangeOutlastsTwice = 34359738368,
+    /// Decision 24: where the notes bear out no reading of the moment, the readings over the bass heard whose root
+    /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
+    /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.
+    OfferByRoot = 1 << 36,
+    /// The tonic is proposed where the bass leaves a dominant's root for the note a fifth below it, under the
+    /// dominant's notes held over as suspensions (Kostka, Payne and Almén 2023, pp. 198, 211).
+    TonicArrivalProposed = 1 << 37,
+    /// With `BassPedalRest`: a bass struck again after a rest at the pitch its line rested on is held only under a
+    /// chord it sounded under before the rest, since a pedal point starts out as a chord tone (KPA pp. 198, 210).
+    /// Under a chord begun while it rested, the bass enters after a rest, as `BassAfterRest` reads it.
+    PedalRestSounded = 1 << 56,
+    /// With `PedalRestSounded`: the bass struck again is held only under a chord whose root it is, the pedal's own
+    /// chord (Aldwell, Schachter and Cadwallader 2019, p. 407; Caplin 1998, p. 25).
+    PedalRestRoot = 1 << 59,
+    /// Decision 9: a held bass that is the root of the chord the notes state over it is no pedal of the chord held,
+    /// which leaves play as over a bass that moved: a pedal "contains the root of the prolonged harmony" (Caplin
+    /// 1998, p. 25). It holds where another chord is first stated over the held bass and while that change is in
+    /// play.
+    PedalRoot = 1 << 57,
+    /// With `PedalRoot`: it holds as well while a change in play from the chord's first slice goes on over the bass
+    /// it began over, which then is the root of the chord stated, not of the chord held.
+    PedalRootFromStart = 1 << 58,
 }
 
-static ON: AtomicU32 = AtomicU32::new(0);
+static ON: AtomicU64 = AtomicU64::new(0);
 
 /// Sets the alternatives switched on, one bit for each.
-pub fn set(bits: u32) {
+pub fn set(bits: u64) {
     ON.store(bits, Ordering::Relaxed);
 }
 
 /// The alternatives switched on, one bit for each.
-pub fn bits() -> u32 {
+pub fn bits() -> u64 {
     ON.load(Ordering::Relaxed)
 }
 
 /// Reports whether an alternative is switched on.
 pub fn is_on(alternative: Alternative) -> bool {
-    ON.load(Ordering::Relaxed) & alternative as u32 != 0
+    ON.load(Ordering::Relaxed) & alternative as u64 != 0
 }

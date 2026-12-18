@@ -5,6 +5,7 @@
 //! state, and each answer is carried beside the one held (`answers`). Before any key is held, the keys a history
 //! may hold are those whose scale holds the notes heard, until a sign settles one.
 
+pub mod allowances;
 pub mod alternative;
 pub mod answers;
 pub mod bass;
@@ -61,7 +62,7 @@ pub fn hold(
     let watched = watch::is_on() || trace::is_on();
     let ids = |s: &[opening::Stated]| s.iter().map(|s| s.0).collect::<Vec<_>>();
     let before_opening = if watched { ids(&stated) } else { Vec::new() };
-    let (stated, mut ruled) = opening::rule_out(stated, moment.slice(), settled);
+    let (stated, mut ruled) = opening::rule_out(stated, (moment.slices, moment.index), settled);
     let after_opening = if watched { ids(&stated) } else { Vec::new() };
     watch::dropped(pending, moment, &before_opening, &after_opening, &|_| "opening key".into());
     trace::dropped(

@@ -7,7 +7,7 @@ use super::words::{self, Music, cited, code, line, listed, reading, reading_over
 use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
 use harmo::engine::search::listener::trace::{
-    Fate, FateCount, KeyAtEntry, KeysHeld, Opening, Record, SignHeard, Tried,
+    Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
 };
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
@@ -347,15 +347,7 @@ fn why_key_absent_condition(
         return Some((c::KEY_HELD, clause));
     }
     if before.local {
-        let begun =
-            (0..lost).rev().take_while(|&i| standing[i].1.local).last().map_or(slice, |i| standing[i].0);
-        let clause = format!(
-            "{} was last possible as a local key from {} until {}, where it lapsed",
-            words::key(key),
-            music.place(begun),
-            music.place(slice)
-        );
-        return Some((c::LOCAL_LAPSED, clause));
+        return Some(local_left(record, key, lost, music));
     }
     let left = record.opening_out.iter().filter(|(s, k, _)| *k == key && *s <= slice).max_by_key(|o| o.0)?;
     let notes: Vec<String> = left.2.iter().map(|&n| words::pitch_against(n, key)).collect();
@@ -367,6 +359,56 @@ fn why_key_absent_condition(
         raised_degree(&left.2, alive)
     );
     Some((c::of_fate(Fate::OpeningScale), clause))
+}
+
+/// How the reading's key, a local key, left the interpretations that lead to those held at the moment, by the last
+/// time it left them, as a condition and a clause: a sign of a third key bringing that key in in its
+/// place, the lapse after its applied chord, or the music going on in the key held. Where it was possible as a local
+/// key only in other interpretations, the clause says so, by where it last stood in any (`standing[lost]`).
+pub fn local_left(record: &Record, key: Key, lost: usize, music: Music) -> (Condition, String) {
+    let standing = &record.standing;
+    let name = words::key(key);
+    let moment = music.place(record.target.at);
+    // Where the key, possible as a local key in some interpretation up to slice `until`, last began to be.
+    let begun = |until: usize| {
+        let last = standing.iter().rposition(|s| s.0 < until).filter(|&i| standing[i].1.local)?;
+        let first = (0..=last).rev().take_while(|&i| standing[i].1.local).last()?;
+        Some(standing[first].0)
+    };
+    let Some((slice, whys)) = record.local_left.as_ref() else {
+        let slice = standing[lost].0;
+        let from = begun(slice).map_or(String::new(), |from| format!(" from {}", music.place(from)));
+        let clause = format!(
+            "{name} was last possible as a local key{from} until {}, and only in interpretations that do not lead \
+             to those followed at {moment}",
+            music.place(slice)
+        );
+        return (c::OFFERED_FROM_STATES, clause);
+    };
+    let from = begun(*slice).map_or(String::new(), |from| format!(" from {}", music.place(from)));
+    let lead = format!(
+        "{name} was last possible as a local key{from} until {}, in the interpretations that lead to those followed \
+         at {moment}",
+        music.place(*slice)
+    );
+    // A sign of a third key decides wherever it took the key's place; the lapse or the music going on otherwise.
+    let replaced = whys.iter().find_map(|why| match why {
+        LocalLeft::Replaced(sign, held) => Some((sign, *held)),
+        _ => None,
+    });
+    if let Some((sign, held)) = replaced {
+        let clause = format!(
+            "{lead}, where {} {}, and {} took its place",
+            sign_brings(sign, held),
+            cited(&c::of_sign(sign.sign)),
+            words::key(sign.key)
+        );
+        return (c::LOCAL_REPLACED, clause);
+    }
+    match whys.contains(&LocalLeft::Lapsed) {
+        true => (c::LOCAL_LAPSED, format!("{lead}, where it lapsed")),
+        false => (c::LOCAL_ENDED, format!("{lead}, where the music went on in the key held")),
+    }
 }
 
 /// Says, for a note that ruled a key out at the start, the minor keys still possible that keep it as their raised
@@ -1439,8 +1481,7 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
         let at = music.place(target.at);
         let every = record.onward.iter().rfind(|o| o.slice > target.at).is_some_and(|o| o.states == o.held);
         let who = if every { "every interpretation" } else { "an interpretation" };
-        let (clause, condition) =
-            offer_clause(step, &target.reading, (&where_borne(record, music), &at, &until), who);
+        let (clause, condition) = offer_clause(step, record, (&where_borne(record, music), &at, &until), who);
         return vec![line(&format!("Offered because {clause}"), &condition)];
     }
     debug_assert!(!is_offered);
@@ -1450,28 +1491,65 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
 /// Why the offering at the report point gave the reading of the moment `target.at`, by the step of the offering that
 /// added it, as a clause with its condition: "an interpretation still followed at m. 21, beat 1 includes this reading of
 /// m. 19, beat 1, and the chord's bass and identifying notes, B♭ and D, sound at m. 19, beat 1, in its beat or over
-/// the chord".
+/// the chord". `borne` says where they sound. Where the notes bear out no reading of the moment in full, it says what the
+/// offering did instead: offered the readings over the bass heard whose root has sounded, or left none out.
 fn offer_clause(
     step: &str,
-    label: &Label,
+    record: &Record,
     (borne, at, until): (&str, &str, &str),
     who: &str,
 ) -> (String, Condition) {
+    let label = &record.target.reading;
     let notes = identifying_notes(label);
-    let sound = format!("the chord's bass and identifying notes, {}, sound {borne}", listed(&notes));
+    let (sound, condition) = match (record.any_borne_out, record.any_by_root) {
+        (Some(false), Some(true)) => {
+            let mut notes = vec![words::pitch(label.bass())];
+            let root = words::pitch(label.chord().root);
+            if !notes.contains(&root) {
+                notes.push(root);
+            }
+            (
+                format!(
+                    "the chord's bass and root, {}, sound {borne}; the notes bear out no reading of {at} in full, so \
+                     the readings over the bass heard whose root has sounded are offered, and the notes not yet heard \
+                     are what is open",
+                    listed(&notes)
+                ),
+                words::stated(c::BY_ROOT),
+            )
+        }
+        (Some(false), by_root) => {
+            let nor = match by_root {
+                Some(false) => " nor any reading over the bass heard whose root has sounded",
+                _ => "",
+            };
+            (
+                format!(
+                    "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
+                     reading of {at}{nor}, so they leave none out, and every reading whose key is in force is offered",
+                    listed(&notes)
+                ),
+                words::stated(c::NONE_BORNE_OUT),
+            )
+        }
+        _ => (
+            format!("the chord's bass and identifying notes, {}, sound {borne}", listed(&notes)),
+            words::stated(c::BORNE_OUT),
+        ),
+    };
     match step {
         "held" => (
             format!(
                 "{who} still followed at {until} includes this reading of {at} among the readings it keeps, and {sound}"
             ),
-            words::stated(c::BORNE_OUT),
+            condition,
         ),
         "past" => (
             format!(
                 "an interpretation still followed at {until} was combined with one that heard {at} this way, and \
                  kept that reading; and {sound}"
             ),
-            words::stated(c::BORNE_OUT),
+            condition,
         ),
         step => {
             ("it is the other answer to a question the music leaves open".to_string(), c::of_offer_step(step))
@@ -1757,7 +1835,10 @@ fn offered_reading(
 
     match step {
         "held" | "past" => {
-            quiet.push(c::BORNE_OUT);
+            quiet.push(match record.and_then(|r| r.any_borne_out) {
+                Some(false) => c::NONE_BORNE_OUT,
+                _ => c::BORNE_OUT,
+            });
             clauses.push(held.unwrap_or_else(|| format!("still offered{at}")));
         }
         step => {

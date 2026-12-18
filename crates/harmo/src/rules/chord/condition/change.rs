@@ -11,6 +11,12 @@
 //! "some (or all) of the chord tones may appear in succession" (B&S p. 125). The chord returns where no note of
 //! the other chord outside it still sounds and a member of its own that the other lacks sounds.
 //!
+//! With `listener_pedal_root` on, a held bass that is the root of a chord the notes state over it is no pedal of
+//! the chord held, since a pedal "contains the root of the prolonged harmony" (Caplin 1998, p. 25) and "begins as
+//! a chord tone, then becomes an NCT as the harmonies around it change" (KPA p. 210): such a bass is the stated
+//! chord's own, and the chord held leaves play as over a bass that moved. At 2 this holds as well for a change in
+//! play from the chord's first slice that goes on over the bass it began over.
+//!
 //! The notes may also state another chord at a chord's first slice. The chord has then not been stated, so the
 //! other chord lies between no two statements of it; it may still be the chord heard, its arrival delayed by
 //! accented embellishing tones: "the complete harmony might appear only when the embellishment resolves to the
@@ -30,7 +36,7 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::fires;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::nonchord_tone::{Motion, motion};
-use crate::score::lines::{Adjacent, previous_across_rest, previous_in_line};
+use crate::score::lines::{Adjacent, is_same_line, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 
@@ -46,20 +52,69 @@ pub fn follow(
     let (slice, chord) = (context.slice, context.chord);
     let Some(bass) = slice.bass() else { return Ok(before) };
     if let Some(change) = before {
-        let other = another_chord(slice, chord, false);
+        let stated = stated_triads(slice, chord, false);
+        let other = stated.map(|stated| stated.members);
         let is_held = bass.midi == change.bass || !bass.attacked;
+        let over_pedal = change.over_pedal || (change.from_start && is_on(Alternative::PedalRootFromStart));
+        if over_pedal && is_held && stated.is_some_and(|stated| stated.has_root(bass)) {
+            fired_over_root(context);
+            return Err(Ruled::ChangeOverRoot);
+        }
         let returns = other.is_none() && returns(slice, chord, change.other);
+        if !returns && outlasts(context, change) {
+            if fires::is_on() {
+                fires::print_chord("change_outlasts_rules", slice.start, chord);
+            }
+            return Err(Ruled::ChangeOutlasts);
+        }
         return match (returns, is_held) {
             (true, _) => Ok(None),
             (false, true) => Ok(Some(ChangeInPlay { other: change.other | other.unwrap_or(0), ..change })),
             (false, false) => Err(Ruled::ChangeNotReturned),
         };
     }
-    let Some(other) = another_chord(slice, chord, true) else { return Ok(None) };
-    if bass.attacked {
-        approach(context, bass)?;
+    let Some(stated) = stated_triads(slice, chord, true) else { return Ok(None) };
+    let mut passing_since = 0;
+    let moved = bass.attacked && approach(context, bass)?;
+    if moved && is_on(Alternative::ChangeOutlasts) {
+        passing_since = context.index as u32;
     }
-    Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other }))
+    let over_pedal = !moved && is_on(Alternative::PedalRoot);
+    if over_pedal && stated.has_root(bass) {
+        fired_over_root(context);
+        return Err(Ruled::ChangeOverRoot);
+    }
+    Ok(Some(ChangeInPlay {
+        bass: bass.midi,
+        from_start: false,
+        other: stated.members,
+        passing_since,
+        over_pedal,
+    }))
+}
+
+/// Prints where a held bass that is the root of the chord stated over it rules out the chord held, with
+/// `HARMO_LISTENER_FIRES` set.
+fn fired_over_root(context: &ChordSliceContext) {
+    if fires::is_on() {
+        fires::print_chord("pedal_root_rules", context.slice.start, context.chord);
+    }
+}
+
+/// Reports whether a passing or neighbor chord in play has lasted longer than the chord it would embellish was
+/// heard before it: a passing chord is "inserted between two more structurally important chords" (KPA p. 661),
+/// and such chords "often appear in metrically weak positions" (B&S p. 320), so one that outlasts the chord
+/// before is no embellishment of it (`listener_change_outlasts`).
+fn outlasts(context: &ChordSliceContext, change: ChangeInPlay) -> bool {
+    if change.passing_since == 0 || change.from_start {
+        return false;
+    }
+    let slices = context.slices;
+    let since = slices[change.passing_since as usize].start;
+    let heard_before = since - slices[context.start.min(change.passing_since as usize)].start;
+    let lasted = context.slice.start + context.slice.duration - since;
+    let times = if is_on(Alternative::ChangeOutlastsTwice) { 2.0 } else { 1.0 };
+    lasted > times * heard_before + 1e-6
 }
 
 /// How the bass before is read where the bass's line rests just before the bass (decision 9).
@@ -73,15 +128,33 @@ pub enum AfterRest {
     /// The line's last note before the rest where the bass is struck again at its pitch, as a pedal point "may
     /// also contain rests" (KPA p. 211); otherwise no note.
     SamePitch,
+    /// The bass as heard: the lowest note of the slice before, where it stops as the bass is struck and sounds in
+    /// another line of the bass's own part (with `Heard::AnyPart`, of any part); otherwise no note.
+    Heard(Joined),
+}
+
+/// Which lines may sound the bass as heard just before a bass whose own line rests (`AfterRest::Heard`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Joined {
+    /// Another line of the bass's part, as another voice of a keyboard part.
+    SamePart,
+    /// Any line.
+    AnyPart,
 }
 
 impl AfterRest {
     /// The reading that the trial settings choose.
     pub fn chosen() -> AfterRest {
-        match (is_on(Alternative::BassPedalRest), is_on(Alternative::BassAfterRest)) {
-            (true, _) => AfterRest::SamePitch,
-            (false, true) => AfterRest::NoNote,
-            (false, false) => AfterRest::SliceBefore,
+        let joined = match (is_on(Alternative::BassHeardAnyPart), is_on(Alternative::BassHeardSamePart)) {
+            (true, _) => Some(Joined::AnyPart),
+            (false, true) => Some(Joined::SamePart),
+            (false, false) => None,
+        };
+        match (is_on(Alternative::BassPedalRest), is_on(Alternative::BassAfterRest), joined) {
+            (true, _, _) => AfterRest::SamePitch,
+            (false, true, Some(joined)) => AfterRest::Heard(joined),
+            (false, true, None) => AfterRest::NoNote,
+            (false, false, _) => AfterRest::SliceBefore,
         }
     }
 }
@@ -101,32 +174,82 @@ pub fn bass_before(
         (_, AfterRest::SamePitch) => {
             line_before(slices, index, bass).filter(|before| before.midi == bass.midi)
         }
+        (_, AfterRest::Heard(joined)) => heard_before(slices, index, bass, joined),
     }
 }
 
+/// Returns the bass as heard just before the bass struck at slice `index`, whose own line rests there: the lowest
+/// note of the slice before, where it stops as the bass is struck and its line may be heard as the bass's.
+fn heard_before(slices: &[Slice], index: usize, bass: &SliceNote, joined: Joined) -> Option<SliceNote> {
+    let before = *slices.get(index.checked_sub(1)?)?.bass()?;
+    let goes_on =
+        slices[index].notes.iter().any(|n| is_same_line(n, &before) && n.midi == before.midi && !n.attacked);
+    let is_joined = joined == Joined::AnyPart || before.part == bass.part;
+    (is_joined && !goes_on).then_some(before)
+}
+
 /// Returns why the bass struck where the notes state another chord is no passing or neighbor tone and no pedal
-/// point, if it came to its pitch by neither step nor the same tone.
-fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<(), Ruled> {
+/// point, if it came to its pitch by neither step nor the same tone; otherwise whether it came by step.
+fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<bool, Ruled> {
     let (slices, index) = (context.slices, context.index);
-    let after_rest = AfterRest::chosen();
+    let after_rest = match AfterRest::chosen() {
+        AfterRest::SamePitch if is_on(Alternative::PedalRestSounded) && !sounded_under(context, bass) => {
+            if fires::is_on() && bass_before(slices, index, bass, AfterRest::SamePitch).is_some() {
+                fires::print_chord("pedal_rest_sounded_rules", context.slice.start, context.chord);
+            }
+            AfterRest::NoNote
+        }
+        chosen => chosen,
+    };
     let is_step_or_held = |after_rest| {
         bass_before(slices, index, bass, after_rest)
             .is_some_and(|before| matches!(motion(&before, bass), Motion::Same | Motion::Step(_)))
     };
     let is_kept = is_step_or_held(after_rest);
-    if fires::is_on()
-        && after_rest != AfterRest::SliceBefore
-        && is_kept != is_step_or_held(AfterRest::SliceBefore)
-    {
-        let kind = if is_kept { "bass_after_rest_keeps" } else { "bass_after_rest_rules" };
-        fires::print_chord(kind, context.slice.start, context.chord);
+    if fires::is_on() {
+        if let AfterRest::Heard(_) = after_rest {
+            if is_kept != is_step_or_held(AfterRest::NoNote) {
+                fires::print_chord("bass_heard_keeps", context.slice.start, context.chord);
+            }
+        } else if after_rest != AfterRest::SliceBefore && is_kept != is_step_or_held(AfterRest::SliceBefore) {
+            let kind = if is_kept { "bass_after_rest_keeps" } else { "bass_after_rest_rules" };
+            fires::print_chord(kind, context.slice.start, context.chord);
+        }
     }
     let rests = !matches!(previous_in_line(slices, index, bass), Adjacent::Note { .. });
+    let by_step = bass_before(slices, index, bass, after_rest)
+        .is_some_and(|before| matches!(motion(&before, bass), Motion::Step(_)));
+    if is_kept {
+        super::record::note(|| super::record::Event::Approach {
+            at: index,
+            by_step,
+            rests,
+            before: bass_before(slices, index, bass, after_rest).map(|before| before.midi),
+        });
+    }
     match (is_kept, rests && after_rest != AfterRest::SliceBefore) {
-        (true, _) => Ok(()),
+        (true, _) => Ok(by_step),
         (false, true) => Err(Ruled::ChangeAfterRest),
         (false, false) => Err(Ruled::ChangeByLeap),
     }
+}
+
+/// Reports whether the bass's line sounded under the context's chord before it rested just before the bass: a
+/// pedal point "starts out as a chord tone and only later becomes dissonant against the chords above it" (KPA
+/// p. 198), so a bass struck again after a rest prolongs only a chord it sounded under (`listener_pedal_rest_sounded`).
+/// With `listener_pedal_rest_sounded` at 2, only a chord whose root it is: the bass of a pedal is "almost always
+/// the root of the basic chord" (Aldwell, Schachter and Cadwallader 2019, p. 407), and a pedal "contains the root
+/// of the prolonged harmony" (Caplin 1998, p. 25). A line that does not rest just before the bass sounded under it.
+fn sounded_under(context: &ChordSliceContext, bass: &SliceNote) -> bool {
+    if let Adjacent::Note { .. } = previous_in_line(context.slices, context.index, bass) {
+        return true;
+    }
+    let is_root = pitch_class(context.chord.root) == pitch_class(bass.tpc);
+    let sounded = match previous_across_rest(context.slices, context.index, bass, f64::INFINITY) {
+        Adjacent::Note { slice, .. } => slice >= context.start,
+        Adjacent::Silence | Adjacent::Beyond => false,
+    };
+    sounded && (is_root || !is_on(Alternative::PedalRestRoot))
 }
 
 /// Returns the last note of the bass's line before a rest just before it, nearest in pitch among those sounding
@@ -142,7 +265,7 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
 pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
     let bass = context.slice.bass()?;
     let other = another_chord(context.slice, context.chord, false)?;
-    Some(ChangeInPlay { bass: bass.midi, from_start: true, other })
+    Some(ChangeInPlay { bass: bass.midi, from_start: true, other, passing_since: 0, over_pedal: false })
 }
 
 /// Returns whether the notes of the slice bring `chord` back after the other chord, whose members' pitch
@@ -172,9 +295,30 @@ pub fn sounds_another_chord(slice: &Slice, chord: Chord) -> bool {
     another_chord(slice, chord, false).is_some()
 }
 
+/// The triads the notes sounding in a slice state against a chord.
+#[derive(Clone, Copy, Debug)]
+struct Stated {
+    /// The pitch classes of their members, as a set of bits.
+    members: u16,
+    /// The pitch classes of their roots, as a set of bits.
+    roots: u16,
+}
+
+impl Stated {
+    /// Reports whether the note is the root of a triad stated.
+    fn has_root(self, note: &SliceNote) -> bool {
+        self.roots & 1 << pitch_class(note.tpc) != 0
+    }
+}
+
 /// Returns the pitch classes of the members of every triad that the notes sounding in the slice state against
 /// `chord`, as `states_another_chord` reads them, or `None` where they state none.
 fn another_chord(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<u16> {
+    stated_triads(slice, chord, needs_struck).map(|stated| stated.members)
+}
+
+/// Returns the triads that the notes sounding in the slice state against `chord`, as `another_chord` reads them.
+fn stated_triads(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<Stated> {
     let is_seventh = |tpc: Tpc| is_seventh_of(chord, tpc);
     let is_outside = |tpc: Tpc| chord.member_index_enharmonic(tpc).is_none() && !is_seventh(tpc);
     let is_dominant = matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
@@ -192,6 +336,7 @@ fn another_chord(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<u16>
         members.filter(|&tpc| chord.member_index_enharmonic(tpc).is_some()).count() >= 2
     };
     let mut classes = 0u16;
+    let mut roots = 0u16;
     for root in &slice.notes {
         for &quality in &TRIADS {
             let members = quality.template().iter().map(|interval| root.tpc + interval);
@@ -201,10 +346,11 @@ fn another_chord(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<u16>
                 && !is_held_through;
             if is_stated {
                 classes |= members.fold(0, |set, tpc| set | 1 << pitch_class(tpc));
+                roots |= 1 << pitch_class(root.tpc);
             }
         }
     }
-    (classes != 0).then_some(classes)
+    (classes != 0).then_some(Stated { members: classes, roots })
 }
 
 /// Returns whether a pitch lies a minor or major seventh above the chord's root.

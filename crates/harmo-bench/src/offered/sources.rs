@@ -3,9 +3,12 @@
 //! gives the reading's classes (`classes`).
 
 use super::lists::{letter, reading_text};
+use crate::compare_runs::position::place_of;
 use crate::practical::tally::OfferedVerdict;
 use crate::runner::BenchPiece;
+use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::Analysis;
+use harmo::engine::search::listener::allowances::allowances;
 use harmo::engine::search::listener::chord_kind::kind_heard;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
@@ -28,7 +31,7 @@ type Traced = (String, &'static str, f32, bool, bool, bool, bool, String, String
 pub fn write_sources(
     analysis: &Analysis,
     piece: &BenchPiece,
-    config: &OfferConfig,
+    (config, rules): (&OfferConfig, &RuleSet),
     (verdicts, labelled): (&[Vec<OfferedVerdict>], &[bool]),
 ) {
     let Ok(dir) = std::env::var("HARMO_OFFER_SOURCES") else { return };
@@ -39,11 +42,20 @@ pub fn write_sources(
             let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
             let notes = MomentNotes::of(&heard);
             let offered = offered_sourced(&heard, &pool, config);
-            let places = unsettled_places(&heard, &offered_given(&heard, &pool, config));
+            let given = offered_given(&heard, &pool, config);
+            let places = unsettled_places(&heard, &given);
+            let extended: Vec<(bool, bool)> = given
+                .iter()
+                .map(|(givers, label, _)| {
+                    let flags: Vec<(bool, bool)> = givers.iter().map(|&g| pool.extended(g, *label)).collect();
+                    (flags.iter().any(|f| f.0), !flags.is_empty() && flags.iter().all(|f| f.1))
+                })
+                .collect();
             offered
                 .into_iter()
                 .zip(places)
-                .map(|((h, label, source), place)| {
+                .zip(extended)
+                .map(|(((h, label, source), place), extended)| {
                     let support = notes.support_so_far(&heard, h, &label);
                     let states = notes.states(label.chord(), label.bass());
                     let moment = notes.supports_at_moment(&label);
@@ -52,7 +64,16 @@ pub fn write_sources(
                             format!("{kind:?}:{members:x}:{bass}:{place}")
                         });
                     let classes = match super::classes::is_on() {
-                        true => format!("\t{}", super::classes::classes(&heard, &pool, &notes, (h, &label))),
+                        true => {
+                            format!(
+                                "\t{}\t{}\t{}\t{}",
+                                super::classes::classes(&heard, &pool, &notes, (h, &label)),
+                                u8::from(pool.none_borne_out()),
+                                u8::from(extended.0),
+                                u8::from(extended.1)
+                            ) + "\t"
+                                + &allowances(&heard, h, rules)
+                        }
                         false => String::new(),
                     };
                     (
@@ -80,9 +101,13 @@ pub fn write_sources(
             offers.iter().zip(&verdicts[frame]).enumerate()
         {
             let [whole, key, chord] = [verdict.kind.category(), verdict.key, verdict.chord].map(letter);
+            let at = match super::classes::is_on() {
+                true => format!("\t{}", place_of(&piece.measures, frame).unwrap_or_default()),
+                false => String::new(),
+            };
             let _ = writeln!(
                 text,
-                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}\t{kind}{classes}"
+                "{frame}\t{slice}\t{place}\t{reading}\t{source}\t{gap:.3}\t{merged}\t{whole}{key}{chord}\t{support}\t{states}\t{moment}\t{kind}{classes}{at}"
             );
         }
     }

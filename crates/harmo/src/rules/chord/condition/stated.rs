@@ -128,7 +128,9 @@ fn stated_ahead(context: &ChordSliceContext, change: Option<ChangeInPlay>) -> Ve
     };
     let mut in_play = change;
     for index in (context.index + 1..slices.len()).take_while(|&i| slices[i].start <= until) {
-        let next = ChordSliceContext::at(slices, index, context.chord, false).over(context.held_bass);
+        let next = ChordSliceContext::at(slices, index, context.chord, false)
+            .over(context.held_bass)
+            .from(context.start);
         let Ok(after) = change::follow(&next, in_play) else { break };
         if after.is_none() {
             ahead.extend(notes(index));

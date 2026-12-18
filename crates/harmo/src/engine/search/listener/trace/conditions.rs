@@ -77,6 +77,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(10) => "the nonchord-tone rule",
         Basis::Decision(13) => "the rule of a single line's harmony",
         Basis::Decision(17) => "the rule that an applied chord's key lasts only through the chord after it",
+        Basis::Decision(18) => "the rule that a sign of a third key takes a local key's place",
         Basis::Decision(20) => "the rule that a chord still sounding does not begin again",
         Basis::Decision(22) => "the rule that a chord is named only in a key in force",
         Basis::Decision(23) => "the mixture rule",
@@ -229,6 +230,20 @@ fn of_ruled(ruled: Ruled) -> Condition {
             "the bass moves on from under another chord the notes state before this chord returns",
             Decision(9),
             Some("KPA pp. 137, 140"),
+            code,
+        ),
+        Ruled::ChangeOutlasts => condition(
+            "the notes state another chord while this one continues, over a bass that came to it by step, and that \
+             chord has lasted longer than this one was heard before it, so it is no passing or neighbor chord",
+            Decision(9),
+            Some("KPA p. 661; B&S p. 320"),
+            code,
+        ),
+        Ruled::ChangeOverRoot => condition(
+            "the notes state another chord while this one continues, over a held bass that is that chord's root, so \
+             the bass belongs to that chord and is no pedal point of this one",
+            Decision(9),
+            Some("Caplin p. 25; KPA p. 210"),
             code,
         ),
         Ruled::TonicBass => condition(
@@ -436,6 +451,24 @@ pub const LOCAL_LAPSED: Condition = condition(
     "memory::key::play::past_applied",
 );
 
+/// A sign of a third key takes a local key out of play and brings its own key in in its place.
+pub const LOCAL_REPLACED: Condition = condition(
+    "an interpretation holds one local key beside the key held, and a sign of a third key takes the local key out \
+     and brings its own key in in its place",
+    Basis::Decision(18),
+    Some("KPA pp. 298–299"),
+    "memory::key::play",
+);
+
+/// A local key ends where the music goes on in the key held.
+pub const LOCAL_ENDED: Condition = unnumbered(
+    "the rule that a local key ends where the music goes on in the key held",
+    "a local key leaves play where the music goes on in the key held: a chord the key held has and the local key \
+     lacks, notes foreign to the local key, the key held's tonic after its dominant, or a cadence in the key held",
+    None,
+    "rules::key::in_play::goes_on_in",
+);
+
 /// A chord that sounds as a key comes into play is named in that key from where it began.
 pub const NAMED_ANEW: Condition = condition(
     "a chord sounding as a key is brought in is named in that key as well, from where it began",
@@ -500,6 +533,26 @@ pub const BORNE_OUT: Condition = condition(
      chord have sounded in the slice, its beat or its chord's span",
     Basis::Decision(24),
     Some("B&S p. 125"),
+    "offer::pool::leave_out_pasts_sharpened",
+);
+
+/// Where the notes bear out no reading of the moment, every reading whose key is in play is offered.
+pub const NONE_BORNE_OUT: Condition = condition(
+    "where the notes bear out no reading of the moment at all, they tell none apart, and every reading of an \
+     interpretation that continues to the point of judgement is offered where its key is in force",
+    Basis::Decision(24),
+    None,
+    "offer::pool::leave_out_pasts_sharpened",
+);
+
+/// Where the notes bear out no reading of the moment in full, the readings over the bass heard whose root has sounded
+/// are offered (with `listener_offer_by_root`).
+pub const BY_ROOT: Condition = condition(
+    "where the notes bear out no reading of the moment in full, they still bear out, as far as they go, the readings \
+     whose bass is the bass heard and whose root has sounded in the slice, its beat or its chord's span, and only those \
+     are offered",
+    Basis::Decision(24),
+    Some("KPA p. 43"),
     "offer::pool::leave_out_pasts_sharpened",
 );
 

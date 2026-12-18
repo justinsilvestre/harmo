@@ -34,6 +34,14 @@ pub fn read_piece(manifest: &Manifest, id: &str) -> Score {
     read_score(&manifest.root.join(&entry.score)).expect("the score reads")
 }
 
+/// Holds the process-wide trial settings of the listener (`search::listener::alternative`, which each search sets as it
+/// starts) for one test: a test that analyses with settings other than its neighbours' takes this for its whole body,
+/// so that no other such test changes them mid-search.
+pub fn alternatives_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
 /// Whether the tests of the search that holds hypotheses by evidence run: they are slow, so they run only with the
 /// environment variable `HARMO_EVIDENCE_TESTS` set.
 pub fn is_evidence_run(test: &str) -> bool {

@@ -59,6 +59,12 @@ pub struct ChangeInPlay {
     /// The pitch classes of the members of the other chord, and of any chord the notes have stated since while
     /// the change is in play, as a set of bits.
     pub other: u16,
+    /// With `listener_change_outlasts`, the slice where a passing or neighbor chord came into play over a bass
+    /// struck at a new pitch, by step; otherwise zero.
+    pub passing_since: u32,
+    /// With `listener_pedal_root`, whether the bass was held where the other chord came into play, so that the
+    /// chord is kept over it as over a pedal; otherwise false.
+    pub over_pedal: bool,
 }
 
 impl ChordListening {

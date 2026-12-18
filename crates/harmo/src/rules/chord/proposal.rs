@@ -3,11 +3,14 @@
 
 use crate::engine::chord::hooks::ChordHook;
 use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};
+use crate::engine::search::listener::alternative::{Alternative, is_on};
+use crate::engine::search::listener::fires;
 use crate::pitch::Tpc;
+use crate::rules::chord::condition::arrival;
 use crate::rules::chord::ornament_figure::resolution;
 use crate::rules::sources::KOSTKA_PAYNE_ALMEN_2023;
 use crate::score::slicing::{Slice, SliceNote};
-use crate::theory::chord::{Chord, QUALITIES};
+use crate::theory::chord::{Chord, QUALITIES, Quality};
 
 pub const RULES: &[Rule] = &[
     Rule {
@@ -32,12 +35,15 @@ pub const RULES: &[Rule] = &[
         topic: Topic::Chord,
         summary: "On a beat, also propose the chords that the bass makes with the notes above it once each \
                   note that moves by step within two quarter notes has moved: the chord that a suspension or \
-                  appoggiatura on the beat resolves into, which the notes on the beat may not yet spell.",
+                  appoggiatura on the beat resolves into, which the notes on the beat may not yet spell. With \
+                  `listener_tonic_arrival`, also propose the tonic where the bass leaves a dominant's root for \
+                  the note a fifth below, on a beat or not.",
         citations: &[Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
             locator: "p. 195 (suspensions almost always fall on accented beats, and their resolutions are \
                           almost always chord tones); p. 205 (appoggiaturas are as a rule accented and left by \
-                          step); p. 211 (over a bass that arrives with the next chord, the upper notes of the \
+                          step); p. 198 (the I chord begins as soon as the tonic note is reached in the bass); \
+                          p. 211 (over a bass that arrives with the next chord, the upper notes of the \
                           chord before are suspensions)",
         }],
         principles: &[],
@@ -117,6 +123,26 @@ const RESOLUTION_LEVEL: u8 = 2;
 /// each upper note that moves by step within the look-ahead is replaced by the note it moves to,
 /// and that hold the pitches `HELD_RESOLUTIONS` asks for.
 fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
+    let mut chords = resolutions(slices, index, params);
+    if is_on(Alternative::TonicArrivalProposed)
+        && let Some(tonic) = arrival::tonic_reached(slices, index)
+    {
+        let templates = propose_templates(slices, index, &[]);
+        for quality in [Quality::Major, Quality::Minor] {
+            let chord = Chord::new(tonic, quality);
+            if fires::is_on() && !chords.contains(&chord) && !templates.contains(&chord) {
+                fires::print_chord("tonic_arrival", slices[index].start, chord);
+            }
+            if !chords.contains(&chord) {
+                chords.push(chord);
+            }
+        }
+    }
+    chords
+}
+
+/// Proposes, on a beat, the chords the beat's dissonances resolve into (`propose_resolutions`).
+fn resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
     let Some(bass) = beat_bass(&slices[index]) else { return vec![] };
     let resolved = upper_resolutions(slices, index, bass);
     if resolved.iter().all(|(_, to)| to.is_none()) {
@@ -247,7 +273,6 @@ fn templates_of(mut pitches: Vec<Tpc>) -> Vec<Chord> {
 mod tests {
     use super::*;
     use crate::pitch::tpc_from_name;
-    use crate::theory::chord::Quality;
 
     fn note(name: &str, midi: i32, attacked: bool) -> SliceNote {
         SliceNote {
