@@ -242,8 +242,6 @@ fn stage_name(stage: Option<Tonicized>) -> &'static str {
         Some(Tonicized::AtApplied) => "at_applied",
         Some(Tonicized::AtResolution) => "at_resolution",
         Some(Tonicized::AtSixFour) => "at_six_four",
-        Some(Tonicized::AtTonic) => "at_tonic",
-        Some(Tonicized::AtPreDominant) => "at_pre_dominant",
         None => "?",
     }
 }

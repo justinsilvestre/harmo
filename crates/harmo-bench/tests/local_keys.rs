@@ -1,8 +1,7 @@
-//! What keeps a local key in play (docs/design/listener-state.md, decisions 17 and 18), checked on real places:
-//! with `listener_local_cadence`, a local tonic heard as its tonic triad stays in play where a pre-dominant of it
-//! follows, so that the pre-dominant is named in it; with `listener_local_within`, a sign of a key whose tonic triad
-//! is diatonic in the local tonic leaves the local tonic in play, so that the chord tonicized is named as its degree.
-//! At each place the reading the experts give is offered with the setting on and not with it off.
+//! What keeps a local key in play (docs/design/listener-state.md, decision 18), checked on real places: with
+//! `listener_local_within` or `listener_local_within_relative`, a sign of a key whose tonic triad is diatonic in the
+//! local tonic leaves the local tonic in play, so that the chord tonicized is named as its degree. At each place the
+//! reading the experts give is offered with the setting on and not with it off.
 //!
 //! The settings are read by the rules process-wide, as every trial setting of the listener is, so these tests are
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests local_keys`.
@@ -25,24 +24,6 @@ struct Place {
     grid_and_rest: bool,
 }
 
-/// Beethoven's op. 31/2/i, m. 185, beat 3: the Neapolitan sixth E♭–G–B♭ over G, six beats long, after the D minor
-/// chord that its dominant brought in.
-const OP31_2_I_185: Place = Place {
-    piece: "piano-sonatas-beethoven-ludwig-van-op031-no2-1",
-    moment: 738.0,
-    reading: ("d", "bII6"),
-    grid_and_rest: true,
-};
-
-/// Mozart's K. 533/iii, m. 101, beat 1.5: B♭–D♭–F over D♭ after the A♭ chord that its dominant brought in, then the
-/// cadential six-four, V7 and I in A♭.
-const K533_III_101: Place = Place {
-    piece: "piano-sonatas-mozart-wolfgang-amadeus-k533-3",
-    moment: 400.5,
-    reading: ("Ab", "ii6"),
-    grid_and_rest: true,
-};
-
 /// Mozart's K. 457/i, m. 56, beat 2: the F minor triad in first inversion in a passage in E♭, the relative major
 /// of the key held, after the applied chords of its second and fourth degrees (KPA p. 393).
 const K457_I_56: Place = Place {
@@ -53,13 +34,9 @@ const K457_I_56: Place = Place {
 };
 
 #[test]
-fn the_pre_dominant_after_a_local_tonic_is_named_in_it() {
-    check("local cadence", "listener_local_cadence", &[OP31_2_I_185, K533_III_101]);
-}
-
-#[test]
 fn a_chord_tonicized_within_a_local_key_is_named_as_its_degree() {
     check("local within", "listener_local_within", &[K457_I_56]);
+    check("local within", "listener_local_within_relative", &[K457_I_56]);
 }
 
 fn check(test: &str, setting: &str, places: &[Place]) {

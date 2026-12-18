@@ -23,10 +23,9 @@ use crate::rules::key::in_play::{
     settle_mode, sign_of_new_key, triad_mode,
 };
 use crate::rules::key::opening::{holds_notes_so_far, states_tonic};
-use crate::rules::key::sign::{has_accidental_ahead, sounds_foreign_members};
+use crate::rules::key::sign::has_accidental_ahead;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
-use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
 
 /// The keys in play for a listener at a moment: the key established, and the local tonics held possible beside it.
@@ -61,17 +60,11 @@ pub struct Locals {
     /// Whether no local tonic is one of the possibilities.
     none: bool,
     /// The keys possible, one bit per key (`bit`), for each stage of `Tonicized`, in `STAGES` order.
-    keys: [u128; 6],
+    keys: [u128; 4],
 }
 
-const STAGES: [Tonicized; 6] = [
-    Tonicized::No,
-    Tonicized::AtApplied,
-    Tonicized::AtResolution,
-    Tonicized::AtSixFour,
-    Tonicized::AtTonic,
-    Tonicized::AtPreDominant,
-];
+const STAGES: [Tonicized; 4] =
+    [Tonicized::No, Tonicized::AtApplied, Tonicized::AtResolution, Tonicized::AtSixFour];
 
 /// The lowest tonic a local key may have on the line of fifths; the keys reach 64 fifths above it.
 const LOWEST_TONIC: i32 = -32;
@@ -99,13 +92,13 @@ fn set_bits(mut mask: u128) -> impl Iterator<Item = u32> {
 impl Locals {
     /// No local tonic.
     pub fn none() -> Locals {
-        Locals { none: true, keys: [0; 6] }
+        Locals { none: true, keys: [0; 4] }
     }
 
     /// One possibility: the local tonic, or none, and how far the music has gone past its applied chord.
     pub fn one(local: Option<Key>, tonicized: Tonicized) -> Locals {
         let Some(key) = local else { return Locals::none() };
-        let mut keys = [0; 6];
+        let mut keys = [0; 4];
         keys[tonicized as usize] = bit(key);
         Locals { none: false, keys }
     }
@@ -128,7 +121,7 @@ impl Locals {
 
     /// The possibilities of either.
     pub fn union(self, other: Locals) -> Locals {
-        let keys = [0, 1, 2, 3, 4, 5].map(|i| self.keys[i] | other.keys[i]);
+        let keys = [0, 1, 2, 3].map(|i| self.keys[i] | other.keys[i]);
         Locals { none: self.none || other.none, keys }
     }
 
@@ -189,12 +182,6 @@ pub enum Tonicized {
     /// it, as the key's applied dominant: "the cadential I64 stands for the V that it is delaying" (Kostka, Payne
     /// and Almén 2023, p. 286).
     AtSixFour,
-    /// The key's tonic triad sounds as the chord after its applied chord, so that a pre-dominant of the key after it
-    /// opens a cadential progression in the key (`Alternative::LocalCadenceUnderWay`); otherwise as `AtResolution`.
-    AtTonic,
-    /// A pre-dominant of the key sounds after its tonic triad: a cadential progression in the key is under way, and
-    /// the key stays in play through its dominant (`Alternative::LocalCadenceUnderWay`).
-    AtPreDominant,
 }
 
 /// The keys in play at a slice of a chord, with the dominant heard before the chord while the chord may still be
@@ -368,7 +355,7 @@ impl One {
             (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
         let (start, at) = (segment.heard.start as usize, slice_reached(segment, slices));
         let heard = Heard { chord, members, bass, slices, index: at };
-        let before = self.settle(slices, at, start).past_applied(at == start, slices, at, &heard);
+        let before = self.settle(slices, at, start).past_applied(at == start, slices, at);
         let mut play = One { lead: lead_of(chord, bass, members), ..before };
         let settled = settles(before.lead, &heard, before.established);
         if settled && before.opening {
@@ -425,12 +412,6 @@ impl One {
             None if kept.is_some() => before.tonicized,
             None => Tonicized::No,
         };
-        let at_tonic = play.tonicized == Tonicized::AtResolution
-            && is_on(Alternative::LocalCadenceUnderWay)
-            && play.in_play.is_some_and(|local| is_local_tonic(&heard, local));
-        if at_tonic {
-            play.tonicized = Tonicized::AtTonic;
-        }
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
         let cadence = cadence(before.lead, &heard).filter(|&key| {
@@ -514,11 +495,7 @@ impl One {
     /// the raised one: "the consistent use of accidentals that distinguish the second key from the first key" is
     /// among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299). The trial of
     /// decision 17's alternative (`Alternative::DominantKeyLapses`) lets it lapse as any local tonic does.
-    ///
-    /// With `Alternative::LocalCadenceUnderWay`, a pre-dominant of the local tonic after its tonic triad keeps it in
-    /// play: a cadential progression in it is under way, which goes on through further pre-dominants, its cadential
-    /// six-four and its dominant, heard as the applied chord again.
-    fn past_applied(self, begins: bool, slices: &[Slice], at: usize, heard: &Heard) -> One {
+    fn past_applied(self, begins: bool, slices: &[Slice], at: usize) -> One {
         if !begins || self.cadence_open {
             return self;
         }
@@ -533,17 +510,6 @@ impl One {
             Tonicized::AtSixFour => One { tonicized: Tonicized::AtApplied, ..self },
             Tonicized::AtApplied => One { tonicized: Tonicized::AtResolution, ..self },
             Tonicized::AtResolution => One { in_play: None, tonicized: Tonicized::No, ..self },
-            Tonicized::AtTonic | Tonicized::AtPreDominant => {
-                let under_way = is_on(Alternative::LocalCadenceUnderWay);
-                let step = self
-                    .in_play
-                    .filter(|_| under_way)
-                    .and_then(|local| cadence_step(self.tonicized, local, self.established, heard));
-                match step {
-                    Some(tonicized) => One { tonicized, ..self },
-                    None => One { in_play: None, tonicized: Tonicized::No, ..self },
-                }
-            }
         }
     }
 
@@ -602,52 +568,6 @@ fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
         }
     });
     form == Some(true)
-}
-
-/// Returns how far a cadential progression in the local tonic has gone as the chord `heard` begins, after the
-/// stage `stage` (`AtTonic` or `AtPreDominant`): a pre-dominant of it that the key held `held` lacks, its notes
-/// foreign to the key held sounding, keeps it under way, and after a pre-dominant the key's cadential six-four or
-/// dominant stands as its applied chord; any other chord ends it. A pre-dominant the key held has too is as well
-/// heard going on in the key held: IV of the dominant's key is the key held's tonic. "The cadential
-/// progression ... begins with an initial tonic, ... moves to a pre-dominant, and then to the dominant" (Caplin
-/// 2024, p. 23).
-fn cadence_step(stage: Tonicized, local: Key, held: Key, heard: &Heard) -> Option<Tonicized> {
-    let (chord, bass) = (heard.chord, heard.bass);
-    let foreign = !is_diatonic(chord, held) && sounds_foreign_members(chord, held, heard.slices, heard.index);
-    if is_pre_dominant(chord, local) && foreign {
-        return Some(Tonicized::AtPreDominant);
-    }
-    if stage != Tonicized::AtPreDominant {
-        return None;
-    }
-    let dominant =
-        chord.root == local.tonic + 1 && matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
-    let six_four = is_local_tonic(heard, local) && bass == local.tonic + 1;
-    match (dominant, six_four) {
-        (true, _) => Some(Tonicized::AtApplied),
-        (_, true) => Some(Tonicized::AtSixFour),
-        _ => None,
-    }
-}
-
-/// Reports whether the chord is a pre-dominant of the key: a chord on its second or fourth degree, in either mode,
-/// the leading-tone chord of its dominant on its raised fourth degree, the Neapolitan on its lowered second degree,
-/// or an augmented sixth chord whose raised fourth leads to its dominant. "The main cadential pre-dominant ... is
-/// II6, though IV is often used as well. Other pre-dominants include a group of applied (or secondary) dominants to
-/// the dominant built over the raised fourth degree (typically VII7/V), the various 'nationalities' of
-/// augmented-sixth harmonies, and the Neapolitan in first inversion" (Caplin 2024, p. 23, note 72).
-fn is_pre_dominant(chord: Chord, key: Key) -> bool {
-    use Quality::*;
-    let degree = chord.root - key.tonic;
-    match chord.quality {
-        Minor | MinorSeventh => degree == 2 || degree == -1,
-        Diminished | HalfDiminishedSeventh => degree == 2 || degree == -1 || degree == 6,
-        DiminishedSeventh => degree == 6,
-        Major | MajorSeventh => degree == -1 || degree == -5,
-        ItalianSixth | GermanSixth => degree == 6,
-        FrenchSixth => degree == 2,
-        _ => false,
-    }
 }
 
 /// Reports whether the key's tonic triad is diatonic in the local tonic, a chord of it other than its own tonic, and
