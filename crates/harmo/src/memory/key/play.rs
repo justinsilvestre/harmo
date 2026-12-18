@@ -524,7 +524,11 @@ impl One {
             Tonicized::AtApplied => One { tonicized: Tonicized::AtResolution, ..self },
             Tonicized::AtResolution => One { in_play: None, tonicized: Tonicized::No, ..self },
             Tonicized::AtTonic | Tonicized::AtPreDominant => {
-                let step = self.in_play.and_then(|local| cadence_step(self.tonicized, local, heard));
+                let under_way = is_on(Alternative::LocalCadenceUnderWay);
+                let step = self
+                    .in_play
+                    .filter(|_| under_way)
+                    .and_then(|local| cadence_step(self.tonicized, local, heard));
                 match step {
                     Some(tonicized) => One { tonicized, ..self },
                     None => One { in_play: None, tonicized: Tonicized::No, ..self },

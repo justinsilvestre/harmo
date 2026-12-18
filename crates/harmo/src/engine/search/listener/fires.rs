@@ -71,6 +71,10 @@ const SWITCHED: [(&str, Alternative); 5] = [
     ("local_within", Alternative::LocalWithin),
 ];
 
+/// The settings of `SWITCHED` that fire only where the keys in play differ, not where only how far the music has
+/// gone past an applied chord does.
+const KEYS_ONLY: [Alternative; 2] = [Alternative::LocalCadenceUnderWay, Alternative::LocalWithin];
+
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
 /// six-four lapses (decisions 17 and 19), and where switching one of `SWITCHED` would leave another set of keys in
 /// play.
@@ -97,6 +101,10 @@ pub fn report_kept(pending: &Pending, moment: &Moment, stated: &[Stated]) {
             if other.play.locals != state.play.locals {
                 let mut changed = state.play.locals.keys().chain(other.play.locals.keys());
                 let key = changed.find(|&key| has(state.play.locals, key) != has(other.play.locals, key));
+                // The local keys' settings fire only where the keys in play differ, not their stages alone.
+                if key.is_none() && KEYS_ONLY.contains(&setting) {
+                    continue;
+                }
                 print(kind, start, at, key.or(state.play.locals.keys().next()));
             }
         }
