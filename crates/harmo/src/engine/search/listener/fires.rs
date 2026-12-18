@@ -63,17 +63,19 @@ pub fn print_entry(kind: &str, at: f64) {
 
 /// The trial settings whose conditions can be traced by working each state out again with the setting switched:
 /// where the run has the setting on, it is switched off, and the other way round.
-const SWITCHED: [(&str, Alternative); 5] = [
+const SWITCHED: [(&str, Alternative); 6] = [
     ("diatonic_dominant", Alternative::DiatonicDominantSign),
     ("six_four_sign", Alternative::SixFourLasts),
     ("dominant_key", Alternative::DominantKeyLapses),
     ("local_cadence", Alternative::LocalCadenceUnderWay),
     ("local_within", Alternative::LocalWithin),
+    ("local_within_relative", Alternative::LocalWithinRelative),
 ];
 
 /// The settings of `SWITCHED` that fire only where the keys in play differ, not where only how far the music has
 /// gone past an applied chord does.
-const KEYS_ONLY: [Alternative; 2] = [Alternative::LocalCadenceUnderWay, Alternative::LocalWithin];
+const KEYS_ONLY: [Alternative; 3] =
+    [Alternative::LocalCadenceUnderWay, Alternative::LocalWithin, Alternative::LocalWithinRelative];
 
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
 /// six-four lapses (decisions 17 and 19), and where switching one of `SWITCHED` would leave another set of keys in

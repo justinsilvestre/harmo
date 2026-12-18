@@ -114,6 +114,10 @@ pub enum Alternative {
     /// within that key, leaves the local tonic in play as one of the set beside the key it brings in, where the
     /// local tonic is a key area, not an applied chord's goal.
     LocalWithin = 1 << 41,
+    /// Decision 18, the narrower reading of `LocalWithin`: only the relative major of the minor key held, which no
+    /// accidental brings back once a sign of a third key has replaced it (decision 8), stays in play under a key
+    /// tonicized within it.
+    LocalWithinRelative = 1 << 42,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

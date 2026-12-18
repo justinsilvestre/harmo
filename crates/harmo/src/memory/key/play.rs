@@ -275,15 +275,21 @@ impl KeyPlay {
             One { established, in_play, opening, cadence_open, lead, tonicized }
                 .after(segment, slices, within)
         };
-        let within = is_on(Alternative::LocalWithin);
+        let within_relative = is_on(Alternative::LocalWithinRelative);
+        let within = is_on(Alternative::LocalWithin) || within_relative;
         let after: Vec<One> = self
             .locals
             .each()
             .flat_map(|possible| {
                 let replaced = one(possible, false);
                 // Only a key area holds a chord tonicized within it: a local tonic that is itself an applied
-                // chord's goal is a chord tonicized, not a key (KPA p. 256).
-                let area = possible.0.is_some() && possible.1 == Tonicized::No;
+                // chord's goal is a chord tonicized, not a key (KPA p. 256). With `LocalWithinRelative`, only the
+                // relative major of the minor key held, which no accidental brings back once it has gone
+                // (decision 8).
+                let area = possible.1 == Tonicized::No
+                    && possible
+                        .0
+                        .is_some_and(|local| !within_relative || is_relative_major(local, established));
                 let kept = (within && area).then(|| one(possible, true)).filter(|kept| *kept != replaced);
                 std::iter::once(replaced).chain(kept)
             })
