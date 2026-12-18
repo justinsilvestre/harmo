@@ -1,7 +1,8 @@
 //! The key before a cadence kept in play beside the key it confirmed (`listener_before_until_heard`,
 //! docs/design/listener-state.md, decision 7), checked on real places where a section ends with a cadence in the
 //! relative minor on a downbeat (`--short-measures 1`) and the music goes back to the key before: with the setting
-//! on, the closing tonic of the key before is no longer named in the minor key that cadence confirmed.
+//! on, alone or kept only after a cadence in the relative or parallel key (`listener_before_only_relative`), the
+//! closing tonic of the key before is no longer named in the minor key that cadence confirmed.
 //!
 //! The setting is read by the rules process-wide, as every trial setting of the listener is, so these tests are
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests key_before`.
@@ -43,15 +44,16 @@ fn the_closing_tonic_of_the_key_before_is_not_named_in_the_key_of_an_earlier_sec
         let slices = slices_of(place.piece);
         let at =
             slices.iter().position(|s| (s.start - place.moment).abs() < 1e-6).expect("a slice starts there");
-        let offered = |kept: bool| {
+        let offered = |kept: bool, relative: bool| {
             let (rules, mut config) = listener_states_setup();
             set_setting(&mut config, "listener_before_until_heard", if kept { 1.0 } else { 0.0 });
+            set_setting(&mut config, "listener_before_only_relative", if relative { 1.0 } else { 0.0 });
             let analysis = analyze(&slices, &rules, &config.engine);
             let labels = offered_at(&analysis, &slices, at, &config);
             labels.iter().any(|l| l.key.name() == place.reading.0 && l.figure() == place.reading.1)
         };
-        let (off, on) = (offered(false), offered(true));
-        assert_eq!((off, on), (true, false), "{} at {}", place.piece, place.moment);
+        let found = (offered(false, false), offered(true, false), offered(true, true));
+        assert_eq!(found, (true, false, false), "{} at {}", place.piece, place.moment);
     }
 }
 

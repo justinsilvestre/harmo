@@ -534,14 +534,18 @@ impl One {
     /// trial of decision 7's alternative keeps it until the key in play's span ends.
     fn confirmed(self) -> One {
         match (self.in_play, is_on(Alternative::KeepKeyBefore)) {
-            (Some(local), false) if is_on(Alternative::BeforeUntilHeard) => One {
-                established: local,
-                in_play: Some(self.established),
-                cadence_open: false,
-                tonicized: Tonicized::No,
-                before: Some(self.established),
-                ..self
-            },
+            (Some(local), false)
+                if is_on(Alternative::BeforeUntilHeard) && keeps_before(self.established, local) =>
+            {
+                One {
+                    established: local,
+                    in_play: Some(self.established),
+                    cadence_open: false,
+                    tonicized: Tonicized::No,
+                    before: Some(self.established),
+                    ..self
+                }
+            }
             (Some(local), false) => One {
                 established: local,
                 in_play: None,
@@ -594,6 +598,16 @@ fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
         }
     });
     form == Some(true)
+}
+
+/// Reports whether a cadence in `local` keeps the key held, `held`, in play beside it: always, or, with
+/// `Alternative::BeforeOnlyRelative`, only where `local` is `held`'s relative or parallel key.
+fn keeps_before(held: Key, local: Key) -> bool {
+    let relative = match held.mode {
+        Mode::Major => Key::new(held.tonic + 3, Mode::Minor),
+        Mode::Minor => Key::new(held.tonic - 3, Mode::Major),
+    };
+    !is_on(Alternative::BeforeOnlyRelative) || local.tonic == held.tonic || local == relative
 }
 
 /// Reports whether the chord brings the key held before a cadence, `back`, back as the key held over `held`, the key
