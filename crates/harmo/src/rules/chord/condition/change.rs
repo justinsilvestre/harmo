@@ -84,7 +84,8 @@ fn outlasts(context: &ChordSliceContext, change: ChangeInPlay) -> bool {
     let since = slices[change.passing_since as usize].start;
     let heard_before = since - slices[context.start.min(change.passing_since as usize)].start;
     let lasted = context.slice.start + context.slice.duration - since;
-    lasted > heard_before + 1e-6
+    let times = if is_on(Alternative::ChangeOutlastsTwice) { 2.0 } else { 1.0 };
+    lasted > times * heard_before + 1e-6
 }
 
 /// How the bass before is read where the bass's line rests just before the bass (decision 9).

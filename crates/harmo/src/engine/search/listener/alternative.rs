@@ -115,6 +115,9 @@ pub enum Alternative {
     /// Decision 9: a passing or neighbor chord over a bass struck by step that lasts longer than the chord before
     /// was heard before it rules that chord out: it is no embellishment of it.
     ChangeOutlasts = 17179869184,
+    /// With `ChangeOutlasts`, the reading the design leaves open: the chord is ruled out only where the other chord
+    /// has lasted more than twice as long as the chord before was heard before it.
+    ChangeOutlastsTwice = 34359738368,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
