@@ -33,10 +33,19 @@ const K457_I_56: Place = Place {
     grid_and_rest: false,
 };
 
+/// Beethoven's op. 59/2/i, m. 58, beat 2: the A major triad over C♯, the applied dominant of D, in a passage in G,
+/// the relative major of the E minor key held, after the leading-tone seventh of A minor (G: vii°4/3/ii).
+const OP59_2_I_58: Place = Place {
+    piece: "quartets-beethoven-ludwig-van-op059-no2-1",
+    moment: 172.0,
+    reading: ("G", "V6/V"),
+    grid_and_rest: false,
+};
+
 #[test]
 fn a_chord_tonicized_within_a_local_key_is_named_as_its_degree() {
-    check("local within", "listener_local_within", &[K457_I_56]);
-    check("local within", "listener_local_within_relative", &[K457_I_56]);
+    check("local within", "listener_local_within", &[K457_I_56, OP59_2_I_58]);
+    check("local within", "listener_local_within_relative", &[K457_I_56, OP59_2_I_58]);
 }
 
 fn check(test: &str, setting: &str, places: &[Place]) {
