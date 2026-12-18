@@ -1,8 +1,8 @@
 //! The bass of the moment's beat taken as the bass struck first in it (`listener_bass_struck_first`,
 //! docs/design/listener-state.md, decision 25), checked on real places where a half-note beat holds a bass
 //! arpeggiation, or a bass and a pickup above it, once the measure split at a repeat begins on its downbeat
-//! (`--short-measures 1`): with the setting on, the reading over the bass struck on the beat is offered, and the
-//! one over a later, higher note is not.
+//! (`--short-measures 1`), and one more where the bass is struck under a higher line: with the setting on,
+//! the reading over the bass struck on the beat is offered, and the one over a later, higher note is not.
 //!
 //! The setting is read by the rules process-wide, as every trial setting of the listener is, so these tests are
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests bass_struck_first`.
@@ -47,6 +47,14 @@ const PLACES: &[Place] = &[
         piece: "variations-and-grounds-mozart-wolfgang-amadeus-k025",
         moment: 287.0,
         reading: ("D", "iii65"),
+        offered: false,
+    },
+    // Haydn's op. 20 no. 2/iv, m. 13: E3 struck under C5, then A4 and A3, the A minor chord over E. Over A3, a later,
+    // higher note, the chord would be IV6, F not sounding.
+    Place {
+        piece: "quartets-haydn-franz-joseph-op20-no2-4",
+        moment: 36.0,
+        reading: ("C", "IV6"),
         offered: false,
     },
 ];

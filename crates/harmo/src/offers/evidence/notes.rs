@@ -2,6 +2,7 @@
 //! `offers::evidence` chooses the readings offered.
 
 use crate::engine::model::{KeyHypothesisId, KeySegment};
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
 use crate::offers::offer::pool::member_bass;
@@ -181,9 +182,12 @@ impl MomentNotes {
     ) -> bool {
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
-        let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
+        let real = || match is_on(Alternative::BassStruckFirst) {
+            true => member_bass::struck_first_or_lower(heard, *label, self.spans[1]).contains(&label.bass()),
+            false => member_bass::lowest_in_span(heard, *label, self.spans[1]) == Some(label.bass()),
+        };
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
-        (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))
+        (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real())
             && spans.into_iter().flatten().any(is_identified)
     }
 
