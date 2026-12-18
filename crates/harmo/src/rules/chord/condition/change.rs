@@ -2,8 +2,10 @@
 //! the reading that hears the chord before going on is ruled out, unless the other chord is a passing or
 //! neighbor chord, "that involve[s] a passing or neighbor tone in the bass" (Burstein and Straus 2016, p. 330),
 //! or lies over a pedal point (Kostka, Payne and Almén 2023, p. 210). A bass that comes to the other chord by
-//! leap is neither. Where it came by step, or is held, a change is in play until the return of the chord
-//! before settles the other as embellishing it (KPA pp. 137, 140); a bass that moves on before the chord
+//! leap is neither, and where its line rests just before it, the trial setting `listener_bass_after_rest` chooses
+//! how the bass before is read (`AfterRest`).
+//! Where it came by step, or is held, a change is in play until the return of the chord before settles the other
+//! as embellishing it (KPA pp. 137, 140); a bass that moves on before the chord
 //! returns shows the other chord lies not between two statements of the chord before. The other chord goes on
 //! until the chord before returns, not only while all its notes sound: its notes may go on one at a time, as
 //! "some (or all) of the chord tones may appear in succession" (B&S p. 125). The chord returns where no note of
@@ -25,9 +27,10 @@ use super::Ruled;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChangeInPlay;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
+use crate::engine::search::listener::fires;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::nonchord_tone::{Motion, motion};
-use crate::score::lines::{Adjacent, previous_in_line};
+use crate::score::lines::{Adjacent, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 
@@ -53,12 +56,85 @@ pub fn follow(
         };
     }
     let Some(other) = another_chord(slice, chord, true) else { return Ok(None) };
-    let previous = previous_bass(context.slices, context.index, bass);
-    let is_step_or_held =
-        previous.is_some_and(|previous| matches!(motion(&previous, bass), Motion::Same | Motion::Step(_)));
-    match is_step_or_held || !bass.attacked {
-        true => Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other })),
-        false => Err(Ruled::ChangeByLeap),
+    if bass.attacked {
+        approach(context, bass)?;
+    }
+    Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other }))
+}
+
+/// How the bass before is read where the bass's line rests just before the bass (decision 9).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AfterRest {
+    /// The lowest note of the slice before, whatever line sounds it.
+    SliceBefore,
+    /// No note: a note entering after silence is approached by none, and a passing or neighbor tone is
+    /// approached by step or from the same tone (B&S p. 129).
+    NoNote,
+    /// The line's last note before the rest where the bass is struck again at its pitch, as a pedal point "may
+    /// also contain rests" (KPA p. 211); otherwise no note.
+    SamePitch,
+}
+
+impl AfterRest {
+    /// The reading that the trial settings choose.
+    pub fn chosen() -> AfterRest {
+        match (is_on(Alternative::BassPedalRest), is_on(Alternative::BassAfterRest)) {
+            (true, _) => AfterRest::SamePitch,
+            (false, true) => AfterRest::NoNote,
+            (false, false) => AfterRest::SliceBefore,
+        }
+    }
+}
+
+/// Returns the note the bass came from: the note before it in its own line, or where its line rests just before
+/// it, the note that `after_rest` reads.
+pub fn bass_before(
+    slices: &[Slice],
+    index: usize,
+    bass: &SliceNote,
+    after_rest: AfterRest,
+) -> Option<SliceNote> {
+    match (previous_in_line(slices, index, bass), after_rest) {
+        (Adjacent::Note { slice, index }, _) => Some(slices[slice].notes[index]),
+        (_, AfterRest::SliceBefore) => index.checked_sub(1).and_then(|i| slices[i].bass()).copied(),
+        (_, AfterRest::NoNote) => None,
+        (_, AfterRest::SamePitch) => {
+            line_before(slices, index, bass).filter(|before| before.midi == bass.midi)
+        }
+    }
+}
+
+/// Returns why the bass struck where the notes state another chord is no passing or neighbor tone and no pedal
+/// point, if it came to its pitch by neither step nor the same tone.
+fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<(), Ruled> {
+    let (slices, index) = (context.slices, context.index);
+    let after_rest = AfterRest::chosen();
+    let is_step_or_held = |after_rest| {
+        bass_before(slices, index, bass, after_rest)
+            .is_some_and(|before| matches!(motion(&before, bass), Motion::Same | Motion::Step(_)))
+    };
+    let is_kept = is_step_or_held(after_rest);
+    if fires::is_on()
+        && after_rest != AfterRest::SliceBefore
+        && is_kept != is_step_or_held(AfterRest::SliceBefore)
+    {
+        let kind = if is_kept { "bass_after_rest_keeps" } else { "bass_after_rest_rules" };
+        fires::print_chord(kind, context.slice.start, context.chord);
+    }
+    let rests = !matches!(previous_in_line(slices, index, bass), Adjacent::Note { .. });
+    match (is_kept, rests && after_rest != AfterRest::SliceBefore) {
+        (true, _) => Ok(()),
+        (false, true) => Err(Ruled::ChangeAfterRest),
+        (false, false) => Err(Ruled::ChangeByLeap),
+    }
+}
+
+/// Returns the last note of the bass's line before a rest just before it, nearest in pitch among those sounding
+/// last.
+fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<SliceNote> {
+    match previous_across_rest(slices, index, bass, f64::INFINITY) {
+        Adjacent::Note { slice, index } => Some(slices[slice].notes[index]),
+        Adjacent::Silence | Adjacent::Beyond => None,
     }
 }
 
@@ -79,15 +155,6 @@ fn returns(slice: &Slice, chord: Chord, other: u16) -> bool {
     let lingers = slice.notes.iter().any(|note| is_outside(note) && other & class(note) != 0);
     let comes_back = slice.notes.iter().any(|note| is_member(note) && other & class(note) == 0);
     !lingers && comes_back
-}
-
-/// Returns the note the bass came from: the note before it in its own line, or where its line enters after
-/// silence, the lowest note of the slice before.
-fn previous_bass(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<SliceNote> {
-    match previous_in_line(slices, index, bass) {
-        Adjacent::Note { slice, index } => Some(slices[slice].notes[index]),
-        _ => index.checked_sub(1).and_then(|i| slices[i].bass()).copied(),
-    }
 }
 
 /// Returns whether the notes sounding in the slice state a chord other than `chord`: a note outside it is

@@ -151,7 +151,7 @@ fn unsuggested(record: &Record, music: Music) -> Option<String> {
         return None;
     }
     let chord = target.reading.chord();
-    let misses = harmo::rules::chord::proposal::unproposed(music.slices, target.at, chord);
+    let misses = &proposal.missed;
     let sounding: Vec<i32> = music.slices[target.at].notes.iter().map(|n| n.tpc).collect();
     let says = |&test| unproposed_says(test, (chord, &sounding), music.place(target.at));
     let reasons: Vec<String> = misses.iter().flat_map(|(_, tests)| tests.iter().map(says)).collect();

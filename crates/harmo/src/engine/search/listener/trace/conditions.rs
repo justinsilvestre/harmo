@@ -219,10 +219,23 @@ fn of_ruled(ruled: Ruled) -> Condition {
             Some("B&S p. 330"),
             code,
         ),
+        Ruled::ChangeAfterRest => condition(
+            "the notes state another chord while this one continues, over a bass that enters after a rest, so that no note leads to it, and it is no passing or neighbor chord",
+            Decision(9),
+            Some("B&S p. 129; KPA p. 211"),
+            code,
+        ),
         Ruled::ChangeNotReturned => condition(
             "the bass moves on from under another chord the notes state before this chord returns",
             Decision(9),
             Some("KPA pp. 137, 140"),
+            code,
+        ),
+        Ruled::TonicBass => condition(
+            "the bass leaps from this dominant's root to the note a fifth below, where the tonic begins, and does \
+             not move on by step, so it is neither pedal nor anticipation of the chord",
+            Decision(10),
+            Some("KPA pp. 198, 211"),
             code,
         ),
     }
@@ -309,6 +322,13 @@ pub fn of_sign(sign: Sign) -> Condition {
             "is an augmented sixth chord leading to the key's dominant, which brings in that key",
             Decision(29),
             Some("KPA pp. 382–383"),
+            code,
+        ),
+        Sign::LoweredSeventh => condition(
+            "is a chord the current key has only as a rarely borrowed chord on its lowered seventh degree, and a chord \
+             of its subdominant key, which brings in that key",
+            Decision(42),
+            Some("KPA pp. 300, 304, 362–363"),
             code,
         ),
     }

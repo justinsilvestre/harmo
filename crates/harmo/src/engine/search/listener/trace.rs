@@ -24,6 +24,7 @@ use crate::engine::moment::Moment;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::KeyPlay;
 use crate::rules::chord::condition::Ruled;
+use crate::rules::chord::proposal::Unproposed;
 use crate::rules::key::in_play::Sign;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
@@ -110,8 +111,9 @@ fn segment_at(moment: &Moment, h: &PendingKeyHypothesis, own: &KeySegment, at: u
     path.as_mut()?.map(|last| layers.segment(last)).find(|s| s.heard.start as usize <= at)
 }
 
-/// Gives the ids of the rules that propose a chord at the slice.
-pub type ProposersOf<'a> = dyn Fn(Chord) -> Vec<&'static str> + 'a;
+/// Gives the ids of the rules that propose a chord at the slice, and for each that does not, its id and the tests it
+/// fails.
+pub type ProposersOf<'a> = dyn Fn(Chord) -> (Vec<&'static str>, Vec<(&'static str, Vec<Unproposed>)>) + 'a;
 
 /// Names the fate of a hypothesis a test drops.
 pub type FateOf<'a> = dyn Fn(&PendingKeyHypothesis) -> Fate + 'a;
@@ -285,12 +287,14 @@ pub fn proposed(
                 && r.function.tonicized == wanted.tonicized
         };
         let named: Vec<&Reading> = readings.iter().filter(is_wanted).collect();
+        let (by, missed) = by(wanted.chord());
         let proposal = Proposal {
             slice: index,
             chord: chords.contains(&wanted.chord()),
             named: !named.is_empty(),
             admitted: named.iter().any(|r| admitted(r)),
-            by: by(wanted.chord()),
+            by,
+            missed,
         };
         record.proposals.push(proposal);
     });

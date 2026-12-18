@@ -8,7 +8,7 @@ use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
 /// Proposers receive every slice of the score and the index of the slice where a segment would open.
-pub type ProposeChordsFn = fn(&[Slice], usize) -> Vec<Chord>;
+pub type ProposeChordsFn = fn(&[Slice], usize, &[f64]) -> Vec<Chord>;
 /// Names chords proposed on a slice, each with how many of its best-fitting readings to keep as candidates
 /// whatever the limit on candidates.
 pub type KeepChordsFn = fn(&[Slice], usize, &[f64]) -> Vec<(Chord, usize)>;

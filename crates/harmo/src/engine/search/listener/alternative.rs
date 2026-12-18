@@ -90,6 +90,22 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
+    /// Decision 9, where the bass's line rests just before the bass struck under another chord: no note
+    /// approaches the bass, so it is no passing or neighbor tone. Off, the bass before is the lowest note of the
+    /// slice before, whatever line sounds it.
+    BassAfterRest = 536870912,
+    /// Decision 9, the reading the design leaves open beside `BassAfterRest`: a bass struck again after a rest at
+    /// the pitch its line rested on is held, as a pedal point may contain rests.
+    BassPedalRest = 1073741824,
+    /// Proposed rule: the bass leaving the root of a major triad or dominant seventh chord for the note a fifth
+    /// below it, the tonic of a cadence, rules the chord out there (Kostka, Payne and Almén 2023, pp. 198, 211).
+    TonicBass = 134217728,
+    /// With `TonicBass`: the dominant is ruled out over the tonic bass where it begins there as well as where it is
+    /// held, and a leading-tone chord of the same tonic with it (KPA p. 198).
+    TonicBassEntry = 268435456,
+    /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
+    /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
+    LoweredSeventhPoints = 2147483648,
 }
 
 static ON: AtomicU32 = AtomicU32::new(0);

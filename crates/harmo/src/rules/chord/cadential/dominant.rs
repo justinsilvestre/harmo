@@ -43,7 +43,7 @@ pub fn six_four_bass(slice: &Slice) -> Option<Tpc> {
     (has_fourth && slice.notes.iter().all(|note| fits(note.tpc))).then_some(bass)
 }
 
-fn propose_cadential_dominant(slices: &[Slice], index: usize) -> Vec<Chord> {
+fn propose_cadential_dominant(slices: &[Slice], index: usize, _: &[f64]) -> Vec<Chord> {
     let Some(bass) = six_four_bass(&slices[index]) else {
         return vec![];
     };
@@ -82,23 +82,23 @@ mod tests {
 
     #[test]
     fn a_six_four_proposes_the_dominant_on_its_bass() {
-        let proposed = propose_cadential_dominant(&[slice(&["G", "C", "E", "G"])], 0);
+        let proposed = propose_cadential_dominant(&[slice(&["G", "C", "E", "G"])], 0, &[]);
         assert!(proposed.contains(&Chord::new(tpc_from_name("G").unwrap(), Quality::Major)));
     }
 
     #[test]
     fn a_minor_six_four_proposes_the_dominant_on_its_bass() {
-        let proposed = propose_cadential_dominant(&[slice(&["G", "C", "Eb"])], 0);
+        let proposed = propose_cadential_dominant(&[slice(&["G", "C", "Eb"])], 0, &[]);
         assert!(proposed.contains(&Chord::new(tpc_from_name("G").unwrap(), Quality::Major)));
     }
 
     #[test]
     fn a_root_position_triad_proposes_nothing() {
-        assert!(propose_cadential_dominant(&[slice(&["C", "E", "G"])], 0).is_empty());
+        assert!(propose_cadential_dominant(&[slice(&["C", "E", "G"])], 0, &[]).is_empty());
     }
 
     #[test]
     fn a_six_four_with_the_dominant_third_proposes_nothing() {
-        assert!(propose_cadential_dominant(&[slice(&["G", "C", "E", "B"])], 0).is_empty());
+        assert!(propose_cadential_dominant(&[slice(&["G", "C", "E", "B"])], 0, &[]).is_empty());
     }
 }

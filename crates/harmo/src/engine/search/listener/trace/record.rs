@@ -108,6 +108,8 @@ pub struct Proposal {
     pub admitted: bool,
     /// The ids of the rules that proposed the reading's chord there.
     pub by: Vec<&'static str>,
+    /// Each rule that did not propose the reading's chord there, with the tests it failed.
+    pub missed: Vec<(&'static str, Vec<crate::rules::chord::proposal::Unproposed>)>,
 }
 
 /// A new reading of the reading's chord in its key, proposed at a slice up to the moment.

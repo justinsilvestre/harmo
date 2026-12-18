@@ -216,6 +216,8 @@ fn short(ruled: Ruled) -> &'static str {
         Ruled::NoKind => "nokind",
         Ruled::UnansweredAnticipation => "anticipation",
         Ruled::ChangeByLeap => "leap",
+        Ruled::ChangeAfterRest => "afterrest",
         Ruled::ChangeNotReturned => "notreturned",
+        Ruled::TonicBass => "tonicbass",
     }
 }

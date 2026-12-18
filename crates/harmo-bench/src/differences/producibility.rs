@@ -115,7 +115,11 @@ fn has_same_numeral(label: &Label, tonicized: Option<Key>, chord: Chord) -> bool
 fn proposal_gap(rules: &RuleSet, label: &Label, chord: Chord, slices: &[Slice]) -> Option<Gap> {
     let is_proposed = |index: usize| {
         rules.key.propose(&slices[index]).contains(&label.key)
-            && rules.chord.proposers.iter().any(|propose| propose(slices, index).contains(&chord))
+            && rules
+                .chord
+                .proposers
+                .iter()
+                .any(|(propose, params)| propose(slices, index, params).contains(&chord))
     };
     (!(0..slices.len()).any(is_proposed)).then_some(Gap::NotProposed)
 }
