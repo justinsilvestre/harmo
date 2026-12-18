@@ -239,6 +239,13 @@ fn of_ruled(ruled: Ruled) -> Condition {
             Some("KPA p. 661; B&S p. 320"),
             code,
         ),
+        Ruled::ChangeOverRoot => condition(
+            "the notes state another chord while this one continues, over a held bass that is that chord's root, so \
+             the bass belongs to that chord and is no pedal point of this one",
+            Decision(9),
+            Some("Caplin p. 25; KPA p. 210"),
+            code,
+        ),
         Ruled::TonicBass => condition(
             "the bass leaps from this dominant's root to the note a fifth below, where the tonic begins, and does \
              not move on by step, so it is neither pedal nor anticipation of the chord",

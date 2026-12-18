@@ -45,6 +45,9 @@ pub enum Ruled {
     ChangeNotReturned,
     /// Another chord the notes state over a bass struck by step has lasted longer than the chord before it.
     ChangeOutlasts,
+    /// The notes state another chord while the chord goes on, over a held bass that is that chord's root, so no
+    /// pedal of the chord.
+    ChangeOverRoot,
     /// The bass leaves the root of a dominant for the note a fifth below it, where the tonic begins.
     TonicBass,
 }
@@ -62,6 +65,7 @@ impl Ruled {
             Ruled::ChangeAfterRest => "another chord over a bass entering after a rest",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
             Ruled::ChangeOutlasts => "another chord lasting longer than the chord before it",
+            Ruled::ChangeOverRoot => "another chord over its own root held in the bass",
             Ruled::TonicBass => "the bass reaches the tonic",
         }
     }

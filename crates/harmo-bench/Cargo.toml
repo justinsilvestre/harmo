@@ -29,3 +29,7 @@ path = "tests/listener_tonic_bass.rs"
 [[test]]
 name = "listener_change_outlasts"
 path = "tests/listener_change_outlasts.rs"
+
+[[test]]
+name = "listener_pedal_rest"
+path = "tests/listener_pedal_rest.rs"
