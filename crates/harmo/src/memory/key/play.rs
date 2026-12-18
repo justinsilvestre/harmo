@@ -49,6 +49,9 @@ pub struct KeyPlay {
     /// Whether the opening reading is the key of the piece's first chord, its tonic triad, held as a key held
     /// beside the other opening readings (`Alternative::FirstChordKey`, on trial).
     pub first: bool,
+    /// The key held before a cadence confirmed the key established, kept in play beside it until the music returns
+    /// to it or goes on without it (`Alternative::BeforeUntilHeard`, on trial).
+    pub before: Option<Key>,
 }
 
 /// The local tonics a listener holds possible within the key established (docs/design/listener-state.md, decision
@@ -162,6 +165,8 @@ struct One {
     lead: Option<Lead>,
     /// Where an applied chord brought the key in play in, how far the music has gone past it.
     tonicized: Tonicized,
+    /// The key held before a cadence confirmed the key established, kept in play (`KeyPlay::before`).
+    before: Option<Key>,
 }
 
 /// How far the music has gone past the applied chord that brought the key in play in. An applied chord
@@ -230,6 +235,7 @@ impl KeyPlay {
             cadence_open: false,
             lead: None,
             first: false,
+            before: None,
         }
     }
 
@@ -257,9 +263,10 @@ impl KeyPlay {
     /// another, the cadence in a third key ends the other's span (docs/design/listener-state.md, "Another key in
     /// play").
     pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
-        let KeyPlay { established, opening, cadence_open, lead, first, .. } = self;
+        let KeyPlay { established, opening, cadence_open, lead, first, before, .. } = self;
         let one = |(in_play, tonicized)| {
-            One { established, in_play, opening, cadence_open, lead, tonicized }.after(segment, slices)
+            One { established, in_play, opening, cadence_open, lead, tonicized, before }
+                .after(segment, slices)
         };
         let after: Vec<One> = self.locals.each().map(one).collect();
         let settles = |one: &&One| (one.cadence_open && !cadence_open) || one.established != established;
@@ -271,6 +278,7 @@ impl KeyPlay {
             play.locals = play.locals.union(one.play().locals);
             play.opening &= one.opening;
             play.cadence_open &= one.cadence_open;
+            play.before = play.before.filter(|_| one.before == play.before);
         }
         KeyPlay { first: first && play.opening, ..play }
     }
@@ -278,9 +286,9 @@ impl KeyPlay {
     /// Returns the keys in play once slice `at` of the chord that begins on `chord_start` is heard, for each
     /// possibility (`One::settle`).
     pub fn settle(self, slices: &[Slice], at: usize, chord_start: usize) -> KeyPlay {
-        let KeyPlay { established, opening, cadence_open, lead, first, .. } = self;
+        let KeyPlay { established, opening, cadence_open, lead, first, before, .. } = self;
         let settled = |(in_play, tonicized)| {
-            let one = One { established, in_play, opening, cadence_open, lead, tonicized };
+            let one = One { established, in_play, opening, cadence_open, lead, tonicized, before };
             KeyPlay { first, ..one.settle(slices, at, chord_start).play() }
         };
         let mut each = self.locals.each().map(settled);
@@ -296,7 +304,7 @@ impl KeyPlay {
 
 impl One {
     fn play(&self) -> KeyPlay {
-        let One { established, in_play, opening, cadence_open, lead, tonicized } = *self;
+        let One { established, in_play, opening, cadence_open, lead, tonicized, before } = *self;
         KeyPlay {
             established,
             locals: Locals::one(in_play, tonicized),
@@ -304,6 +312,7 @@ impl One {
             cadence_open,
             lead,
             first: false,
+            before,
         }
     }
 }
@@ -334,6 +343,18 @@ impl One {
         let heard = Heard { chord, members, bass, slices, index: at };
         let before = self.settle(slices, at, start).past_applied(at == start, slices, at);
         let mut play = One { lead: lead_of(chord, bass, members), ..before };
+        if let Some(back) =
+            before.before.filter(|&back| returns_to(back, before.established, before.lead, &heard))
+        {
+            return One {
+                established: back,
+                in_play: None,
+                cadence_open: false,
+                tonicized: Tonicized::No,
+                before: None,
+                ..play
+            };
+        }
         let settled = settles(before.lead, &heard, before.established);
         if settled && before.opening {
             trace::settle_way(at, before.established, Settle::TonicAfterDominant);
@@ -366,7 +387,11 @@ impl One {
                 Some(key),
             );
         }
-        let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
+        let is_before = |local: Key| before.before.is_some_and(|back| back.tonic == local.tonic);
+        let kept = local.filter(|&local| match is_before(local) {
+            true => !goes_on_past(held, local, before.lead, &heard, at == start),
+            false => own_tonic || !goes_on_in(held, local, before.lead, &heard),
+        });
         let local_now = sign.map(|(key, _)| key).or(kept);
         play.in_play = local_now.map(|local| picardy_over(settle_mode(local, &heard), &heard));
         let fired = local_now.map(|local| triad_mode(local, &heard)).filter(|&old| Some(old) != play.in_play);
@@ -387,6 +412,15 @@ impl One {
             None if kept.is_some() => before.tonicized,
             None => Tonicized::No,
         };
+        play.before = before.before.filter(|&back| {
+            let ended =
+                local.is_some_and(|local| local.tonic == back.tonic) && kept.is_none() && sign.is_none();
+            let stays = |&(key, _): &(Key, Sign)| key.tonic == back.tonic || play.tonicized != Tonicized::No;
+            !ended && sign.as_ref().is_none_or(stays)
+        });
+        if play.in_play.is_none() && play.before.is_some() {
+            (play.in_play, play.tonicized) = (play.before, Tonicized::No);
+        }
         play.cadence_open &=
             play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
         let cadence = cadence(before.lead, &heard).filter(|&key| {
@@ -407,6 +441,7 @@ impl One {
                     cadence_open: false,
                     opening: false,
                     tonicized: Tonicized::No,
+                    before: None,
                     ..play
                 }
             }
@@ -432,7 +467,14 @@ impl One {
                 if before.opening {
                     trace::settle_way(at, held, Settle::Cadence);
                 }
-                One { in_play: None, cadence_open: false, opening: false, tonicized: Tonicized::No, ..play }
+                One {
+                    in_play: None,
+                    cadence_open: false,
+                    opening: false,
+                    tonicized: Tonicized::No,
+                    before: None,
+                    ..play
+                }
             }
             _ => play,
         }
@@ -484,7 +526,7 @@ impl One {
             Tonicized::No => self,
             Tonicized::AtSixFour => One { tonicized: Tonicized::AtApplied, ..self },
             Tonicized::AtApplied => One { tonicized: Tonicized::AtResolution, ..self },
-            Tonicized::AtResolution => One { in_play: None, tonicized: Tonicized::No, ..self },
+            Tonicized::AtResolution => One { in_play: self.before, tonicized: Tonicized::No, ..self },
         }
     }
 
@@ -492,11 +534,20 @@ impl One {
     /// trial of decision 7's alternative keeps it until the key in play's span ends.
     fn confirmed(self) -> One {
         match (self.in_play, is_on(Alternative::KeepKeyBefore)) {
+            (Some(local), false) if is_on(Alternative::BeforeUntilHeard) => One {
+                established: local,
+                in_play: Some(self.established),
+                cadence_open: false,
+                tonicized: Tonicized::No,
+                before: Some(self.established),
+                ..self
+            },
             (Some(local), false) => One {
                 established: local,
                 in_play: None,
                 cadence_open: false,
                 tonicized: Tonicized::No,
+                before: None,
                 ..self
             },
             _ => One { cadence_open: false, ..self },
@@ -543,6 +594,43 @@ fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
         }
     });
     form == Some(true)
+}
+
+/// Reports whether the chord brings the key held before a cadence, `back`, back as the key held over `held`, the key
+/// that cadence confirmed: `back`'s tonic triad, in its own mode, after its dominant, the dominant's root not `held`'s
+/// tonic, or that triad with a seventh. The dominant is the chord heard before, or is stated in the notes: its root in the bass with `back`'s
+/// leading tone in the slice just before the tonic is struck in the bass. A local cadence "is readily heard to
+/// function like an HC when the music immediately returns to the original key" (Caplin 2024, pp. 121–122).
+fn returns_to(back: Key, held: Key, lead: Option<Lead>, heard: &Heard) -> bool {
+    let dominant = back.tonic + 1;
+    let by_chord = lead.is_some_and(|lead| lead.goal == back.tonic && lead.root != held.tonic);
+    let at = heard.index;
+    let by_notes = at > 0 && {
+        let (now, previous) = (&heard.slices[at], &heard.slices[at - 1]);
+        let struck = now.bass().is_some_and(|note| note.tpc == back.tonic && note.attacked);
+        let leading = previous.notes.iter().any(|note| note.tpc == back.tonic + 5);
+        struck && leading && previous.bass().is_some_and(|note| note.tpc == dominant)
+    };
+    is_tonic_chord(heard, back) && dominant != held.tonic && (by_chord || by_notes)
+}
+
+/// Reports whether the chord is `key`'s tonic triad, or that triad with a seventh, its root and third heard.
+fn is_tonic_chord(heard: &Heard, key: Key) -> bool {
+    let mode = match heard.chord.quality {
+        Quality::Major | Quality::MajorSeventh => Mode::Major,
+        Quality::Minor | Quality::MinorSeventh | Quality::MinorMajorSeventh => Mode::Minor,
+        _ => return false,
+    };
+    heard.chord.root == key.tonic && mode == key.mode && heard.members & 0b11 == 0b11
+}
+
+/// Reports whether the chord, begun now (`begins`), shows the music going on in `held`, the key a cadence confirmed,
+/// past the key before it, `back`: `held`'s tonic triad after its dominant, the dominant's root not `back`'s tonic.
+/// The cadence's own tonic, still sounding as the new group begins, shows nothing more; nor does a chord `held` has
+/// and `back` lacks, which may be a tonicization of a degree of `back` as well.
+fn goes_on_past(held: Key, back: Key, lead: Option<Lead>, heard: &Heard, begins: bool) -> bool {
+    let after_dominant = lead.is_some_and(|lead| lead.goal == held.tonic && lead.root != back.tonic);
+    begins && is_local_tonic(heard, held) && after_dominant
 }
 
 /// Reports whether the key is the relative major of the minor key held, which its dominant and tonic bring in as a

@@ -4,6 +4,7 @@
 //! bass, and a pedal point"; decision 21).
 
 use crate::engine::model::KeyHypothesisId;
+use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::Heard;
 use crate::pitch::{Tpc, pitch_class};
 use crate::theory::label::Label;
@@ -32,11 +33,18 @@ pub fn since(heard: &Heard, label: Label, start: usize) -> Option<Tpc> {
 /// such a figure as "inner voices that are simply filling in the chords. They are not part of the bass line, so we
 /// would not consider these notes to be creating inversions at all" (2023, p. 115), and the real bass "will depend on
 /// the context, taking into account such factors as metric placement, duration, and register" (p. 134); of these,
-/// register is the one that a figure's lowest note keeps however it falls against the beat (decision 25).
+/// register is the one that a figure's lowest note keeps however it falls against the beat (decision 25). The trial
+/// of decision 25's alternative (`Alternative::BassStruckFirst`) takes the bass heard first in the beat instead,
+/// where it is a member: in a bass arpeggiation the note struck first on the beat "is the primary bass note in the
+/// measure", and the notes after it serve "the dual purpose of providing the 3rd of the chord and of giving the bass
+/// some variety" (p. 115).
 pub fn lowest_in_span(heard: &Heard, label: Label, (first, last): (usize, usize)) -> Option<Tpc> {
     let chord = label.chord();
     let member_of = |tpc: Tpc| chord.members().find(|&m| pitch_class(m) == pitch_class(tpc));
-    let basses = heard.slices()[first..=last].iter().filter_map(|slice| slice.bass());
-    let lowest = basses.filter(|note| member_of(note.tpc).is_some()).min_by_key(|note| note.midi)?;
-    member_of(lowest.tpc)
+    let mut basses = heard.slices()[first..=last].iter().filter_map(|slice| slice.bass());
+    let real = match is_on(Alternative::BassStruckFirst) {
+        true => basses.next()?,
+        false => basses.filter(|note| member_of(note.tpc).is_some()).min_by_key(|note| note.midi)?,
+    };
+    member_of(real.tpc)
 }

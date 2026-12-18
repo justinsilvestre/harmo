@@ -452,6 +452,25 @@ pub const CONFIRMED: Condition = condition(
     "memory::key::play",
 );
 
+/// A cadence confirms a key in play once a new group begins after it, the key before kept beside it until the music
+/// returns to it or goes on without it (`Alternative::BeforeUntilHeard`, on trial).
+pub const CONFIRMED_BEFORE_KEPT: Condition = condition(
+    "a cadence in it, followed by a new group, confirmed it, and the key before stayed in play beside it until the \
+     music returned to it or went on without it",
+    Basis::Decision(7),
+    Some("Caplin pp. 121–122, 588"),
+    "memory::key::play",
+);
+
+/// The condition by which a cadence confirmed the key held, as the trial settings have it.
+pub fn confirmed() -> Condition {
+    use crate::engine::search::listener::alternative::{Alternative, is_on};
+    match is_on(Alternative::BeforeUntilHeard) {
+        true => CONFIRMED_BEFORE_KEPT,
+        false => CONFIRMED,
+    }
+}
+
 /// A chord enters only where notes it holds sound.
 pub const CHORD_PROPOSED: Condition = Condition {
     name: "the rule that a chord is suggested where two of its notes sound together",

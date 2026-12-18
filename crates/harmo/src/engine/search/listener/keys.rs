@@ -179,9 +179,13 @@ fn names_in_mode(play: &KeyPlay, key: Key, (slices, index): (&[Slice], usize)) -
 /// Reports whether the chord ends the span of the local tonic `key` with the music going on in the key held: the
 /// key in play before it is no longer in play after it, and no other key has replaced it. Such a chord is a chord of
 /// the key held, not of the local tonic ("a chord K has and X lacks", docs/design/listener-state.md), so it is not
-/// named in the local key.
+/// named in the local key. Nor is the chord by which the music returns to the key held before a cadence, kept in play
+/// beside the key it confirmed (`Alternative::BeforeUntilHeard`), named in the key the cadence confirmed.
 fn ends_span(before: &KeyPlay, after: KeyPlay, key: Key) -> bool {
     let was_local = before.locals.has_tonic(key.tonic);
     let ended = after.locals.may_be_none() && !after.locals.has_tonic(key.tonic);
-    was_local && ended && after.established.tonic == before.established.tonic
+    let returned = before.before.is_some_and(|back| back == after.established)
+        && before.established.tonic == key.tonic
+        && after.established.tonic != key.tonic;
+    was_local && ended && after.established.tonic == before.established.tonic || returned
 }
