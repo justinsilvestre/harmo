@@ -141,6 +141,23 @@ pub fn sign_of_new_key(
     signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
 }
 
+/// Returns the key that a sign brings into play, with the sign, as `sign_of_new_key` does, where `sounding` is the key
+/// held as the notes sound it (`rules::key::mode::as_sounding`): where the minor mode of a major key held has taken
+/// over, a sign counts only where the minor key on the same tonic reads it as well, since the chords of a passage in
+/// the minor mode are the minor key's own and point to no other key (`listener_alt_minor_passage`).
+pub fn sign_in_mode(
+    (held, sounding): (Key, Key),
+    local: Option<Key>,
+    lead: Option<Lead>,
+    heard: &Heard,
+) -> Option<(Key, Sign)> {
+    let sign = sign_of_new_key(held, local, lead, heard);
+    match sounding == held {
+        true => sign,
+        false => sign.filter(|sign| new_key(sounding, local, lead, heard) == Some(sign.0)),
+    }
+}
+
 /// Returns the key an applied chord tonicizes, where the key held reads the chord only as applied to that one key
 /// and its notes foreign to the key held sound. The mode is the key held's triad on that degree until the goal
 /// sounds (`settle_mode`).

@@ -178,8 +178,9 @@ pub fn mode_marked_last(tonic: Tpc, slices: &[Slice], index: usize) -> Option<Mo
 /// `listener_alt_minor_passage_sixth`, its minor third or minor sixth), is heard in minor. "The minor mode takes over
 /// in m. 31, and major is not reestablished until the arrival of the D♮ in m. 36", and "because B♭ is the tonal
 /// center throughout, this is not a modulation" (Kostka, Payne and Almén 2023, p. 362): the tonic is held and the
-/// passage is in its minor mode, where the lowered third, sixth and seventh degrees are the key's own. Otherwise, and
-/// for a minor key, the key held as it is.
+/// passage is in its minor mode, where the lowered third, sixth and seventh degrees are the key's own
+/// (`in_play::sign_in_mode` reads the signs of a new key against it). Otherwise, and for a minor key, the key held as
+/// it is.
 pub fn as_sounding(held: Key, slices: &[Slice], index: usize) -> Key {
     if !is_on(Alternative::MinorPassage) || held.mode != Mode::Major {
         return held;

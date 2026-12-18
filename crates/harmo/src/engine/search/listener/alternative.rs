@@ -107,8 +107,8 @@ pub enum Alternative {
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
     /// A major key held is heard in its minor mode where that mode has taken over, its minor third heard after its
-    /// major third (`rules::key::mode::mode_heard_last`): the signs of a new key, and the music going on in the key
-    /// held, are read against the minor key, in which the chords of the passage are diatonic.
+    /// major third (`rules::key::mode::mode_heard_last`): a sign of a new key counts only where the minor key on the
+    /// same tonic reads it as well, since the chords of the passage are the minor key's own.
     MinorPassage = 1 << 60,
     /// With `MinorPassage`: the minor sixth, heard after the major third, marks the minor mode as the minor third
     /// does.

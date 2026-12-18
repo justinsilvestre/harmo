@@ -10,7 +10,7 @@ use harmo::offers::evidence::notes::MomentNotes;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::rules::chord::condition::change::{sounds_another_chord, states_another_chord};
 use harmo::rules::chord::contradiction::states_no_chord;
-use harmo::rules::key::in_play::{self, Sign, sign_of_new_key};
+use harmo::rules::key::in_play::{self, Sign};
 use harmo::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use harmo::score::thin_texture::states_chord;
 use harmo::theory::label::Label;
@@ -223,9 +223,14 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         true => before.play.established,
         false => harmo::rules::key::mode::as_sounding(before.play.established, chord.slices, chord.index),
     };
-    let sign = sign_of_new_key(held, before.play.locals.only(), now.awaited, &chord)
-        .filter(|(key, _)| key.tonic == label.key.tonic)
-        .map(|(_, sign)| sign);
+    let sign = in_play::sign_in_mode(
+        (before.play.established, held),
+        before.play.locals.only(),
+        now.awaited,
+        &chord,
+    )
+    .filter(|(key, _)| key.tonic == label.key.tonic)
+    .map(|(_, sign)| sign);
     match sign {
         Some(Sign::Applied) => "applied",
         Some(Sign::TonicSixFour) => "six_four",
