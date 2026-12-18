@@ -63,6 +63,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
                 c.engine.chord_entry = true;
                 c.engine.key_entry_sign = true;
                 c.engine.listener_key_set = true;
+                // Trial settings that passed every check together and were judged right where they act; their own
+                // options, read after this one, still turn them off.
+                set_alternative(c, Alternative::SignChromaticTone, true);
+                set_bass_after_rest(c, 2.0);
+                set_pedal_rest_sounded(c, 2.0);
             }
         },
     },
