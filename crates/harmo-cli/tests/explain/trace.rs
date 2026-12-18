@@ -4,7 +4,7 @@
 use harmo::engine::search::analyze;
 use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self, Basis};
-use harmo::engine::search::listener::trace::{self, Fate, Record, Target};
+use harmo::engine::search::listener::trace::{self, Fate, LocalLeft, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::offered_sourced;
@@ -196,6 +196,9 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
             conditions::BORNE_OUT,
             conditions::KEY_HEARD,
             conditions::LOCAL_LAPSED,
+            conditions::LOCAL_REPLACED,
+            conditions::LOCAL_ENDED,
+            conditions::NONE_BORNE_OUT,
             conditions::KEY_HELD,
         ]);
     let highest = decisions_in_design();
@@ -448,10 +451,20 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
                     .expect("a loss recorded");
                 let regained = standing.iter().any(|&(slice, s)| slice > last_loss && slice <= at && s.any());
                 assert!(!regained, "the key stood again after the change named: {summary}");
-                let place = music.place(last_loss);
+                // A local key is told by where it last left the interpretations that lead to the moment, and how.
+                let left = traced.record.local_left.as_ref().filter(|_| summary.contains("as a local key"));
+                let place = music.place(left.map_or(last_loss, |left| left.0));
                 let named =
                     summary.contains(&format!("until {place},")) || summary.contains(&format!("at {place}"));
                 assert!(named, "{place} not named as the last change: {summary}");
+                if let Some((_, whys)) = left {
+                    let code = match whys {
+                        _ if whys.iter().any(|w| matches!(w, LocalLeft::Replaced(..))) => "memory::key::play",
+                        _ if whys.contains(&LocalLeft::Lapsed) => "memory::key::play::past_applied",
+                        _ => "rules::key::in_play::goes_on_in",
+                    };
+                    assert!(summary.contains(&format!(" · {code} ")), "{code} expected: {summary}");
+                }
                 checked += 1;
                 locals += usize::from(summary.contains("was last possible as a local key"));
             }
@@ -501,4 +514,98 @@ fn a_chord_told_as_continuing_began_before_the_slice_where_it_would_begin_again(
         }
     }
     assert!(checked > 0);
+}
+
+/// The line that says why the reading traced is offered, kept by an interpretation still followed.
+fn offered_because(traced: &harmo_cli::explain::trace::Traced, music: Music) -> Option<String> {
+    let lines = chain(traced, &traced.record, music);
+    let line = lines.into_iter().find(|line| line.starts_with("- Offered because "))?;
+    (line.contains("among the readings it keeps") || line.contains("kept that reading")).then_some(line)
+}
+
+#[test]
+fn a_reading_offered_says_its_notes_sound_only_where_the_notes_bear_out_some_reading() {
+    let mut checked = 0;
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
+        for (at, label) in cases(&search).into_iter().step_by(4) {
+            let mut traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
+            let Some(line) = offered_because(&traced, music) else { continue };
+            assert_ne!(
+                traced.record.any_borne_out,
+                Some(false),
+                "the fixtures bear out some reading: {line}"
+            );
+            assert!(line.contains(" sound ") && !line.contains("bear out no reading"), "{line}");
+            // Where the notes bear out no reading of the moment, the offering leaves none out by them (decision 24),
+            // and the trace says so in place of naming notes that sound.
+            traced.record.any_borne_out = Some(false);
+            let line = offered_because(&traced, music).unwrap();
+            assert!(line.contains("the notes bear out no reading of"), "{line}");
+            assert!(line.contains("have not all sounded") && !line.contains(" sound "), "{line}");
+            assert!(line.ends_with("· decision 24 · offer::pool::leave_out_pasts_sharpened"), "{line}");
+            checked += 1;
+        }
+    }
+    assert!(checked > 0);
+}
+
+#[test]
+fn a_local_key_is_told_gone_by_how_it_left_the_interpretations_that_lead_to_the_moment() {
+    use harmo::engine::search::listener::trace::SignHeard;
+    use harmo::theory::key::{Key, Mode};
+    use harmo_cli::explain::trace::steps::local_left;
+    let (score, search) = searched(FIXTURES[1]);
+    let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
+    let at = search.slices.len() / 2;
+    let label = offered(&search, at, EARLY_LAG)[0];
+    let local = Key::new(label.key.tonic + 2, Mode::Major);
+    let asked = Label::new(local, None, label.chord(), label.bass());
+    let mut record = traced(&listener_args(), (&score, &search), at, &[asked]).unwrap().record;
+    // The key stood as a local key from slice 2 and left every interpretation held at slice 5; those that lead to the
+    // moment lost it at slice 4.
+    let stands = |local| trace::record::Standing { opening: false, established: false, local };
+    record.standing = vec![(0, stands(false)), (2, stands(true)), (5, stands(false))];
+    let third = Key::new(local.tonic - 1, Mode::Minor);
+    let chord =
+        harmo::theory::chord::Chord { root: third.tonic + 1, quality: harmo::theory::chord::Quality::Major };
+    let sign = SignHeard { slice: 4, start: 4, key: third, sign: Sign::Applied, chord };
+    let place = music.place(4);
+    let cases = [
+        (vec![LocalLeft::Replaced(sign, label.key)], conditions::LOCAL_REPLACED.code),
+        (vec![LocalLeft::Lapsed, LocalLeft::Replaced(sign, label.key)], conditions::LOCAL_REPLACED.code),
+        (vec![LocalLeft::Lapsed], conditions::LOCAL_LAPSED.code),
+        (vec![LocalLeft::GoesOn], conditions::LOCAL_ENDED.code),
+    ];
+    for (whys, code) in cases {
+        let replaced = whys.iter().any(|w| matches!(w, LocalLeft::Replaced(..)));
+        record.local_left = Some((4, whys));
+        let (condition, clause) = local_left(&record, local, 2, music);
+        assert_eq!(condition.code, code, "{clause}");
+        assert!(clause.contains(&format!("until {place},")), "{clause}");
+        assert!(clause.contains("in the interpretations that lead to those followed at"), "{clause}");
+        if replaced {
+            let goal = harmo_cli::explain::trace::words::key(third);
+            assert!(clause.contains(&format!("and {goal} took its place")), "{clause}");
+        }
+    }
+    // Where none of the interpretations that lead to the moment held it, no cause is told, only where it last stood.
+    record.local_left = None;
+    let (condition, clause) = local_left(&record, local, 2, music);
+    assert_eq!(condition.code, conditions::OFFERED_FROM_STATES.code, "{clause}");
+    assert!(clause.contains(&format!("until {},", music.place(5))) && !clause.contains("lapsed"), "{clause}");
+}
+
+#[test]
+fn a_reading_the_vocabulary_cannot_name_is_left_out_and_the_others_traced() {
+    let (_, search) = searched(FIXTURES[0]);
+    let at = search.slices.len() / 2;
+    let sounding = offered(&search, at, EARLY_LAG)[0];
+    let key = harmo::theory::key::Key::new(sounding.key.tonic, sounding.key.mode);
+    let named = format!("{} in {}", sounding.figure(), key.name());
+    let names = ["V13[no5] in C".to_string(), named.clone(), "not a reading".to_string()];
+    let (labels, unnamed) = harmo_cli::explain::trace::labels_named(&names, sounding, &search);
+    assert_eq!(labels, vec![sounding], "{named}");
+    assert_eq!(unnamed, vec![names[0].clone(), names[2].clone()]);
 }

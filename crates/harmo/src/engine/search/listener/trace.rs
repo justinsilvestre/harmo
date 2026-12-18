@@ -22,7 +22,7 @@ use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
-use crate::memory::key::play::KeyPlay;
+use crate::memory::key::play::{KeyPlay, Tonicized};
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::proposal::Unproposed;
 use crate::rules::key::in_play::Sign;
@@ -30,8 +30,8 @@ use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 pub use record::{
-    Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, OfferEntry, Onward, Opening, Proposal, Record, Settle,
-    SignHeard, Standing, Target, Tried,
+    Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward, Opening, Proposal,
+    Record, Settle, SignHeard, Standing, Target, Tried,
 };
 use std::cell::{Cell, RefCell};
 
@@ -214,8 +214,63 @@ pub fn held(
             }
         }
         let kept = held.iter().chain(beside.iter().map(|(_, h)| h));
-        record.pending_carriers = kept.map(|h| carries(record, pending, moment, h)).collect();
+        record.pending_carriers = kept.clone().map(|h| carries(record, pending, moment, h)).collect();
+        record.pending_left = match index <= record.target.at {
+            true => kept.map(|h| left_at(record, pending, (index, stated), h)).collect(),
+            false => Vec::new(),
+        };
     });
+}
+
+/// Where the reading's key last left, as a local key, the interpretations that lead to a hypothesis held at slice
+/// `index`: there, where it was a local key of the state before and is not of the state after; else where it last
+/// left those the hypothesis grew from, its own and the pasts merged into it, the latest of them.
+fn left_at(
+    record: &Record,
+    pending: &Pending,
+    (index, stated): (usize, &[Stated]),
+    held: &Held,
+) -> Option<LeftAt> {
+    let tonic = record.target.reading.key.tonic;
+    let (after, before) = (stated[held.stated].1.0.play, stated[held.stated].1.1);
+    let stands = after.locals.has_tonic(tonic) || after.established.tonic == tonic;
+    if stands {
+        return None;
+    }
+    if before.locals.has_tonic(tonic) {
+        let sign = (record.signs.iter()).find(|s| {
+            s.slice == index && s.key.tonic != tonic && after.locals.keys().any(|k| k.tonic == s.key.tonic)
+        });
+        let begins = pending.segment(&held.hypothesis).heard.start as usize == index;
+        let lapses = begins
+            && before.locals.each().any(|(key, stage)| {
+                key.is_some_and(|k| k.tonic == tonic) && stage == Tonicized::AtResolution
+            });
+        let why = match sign {
+            Some(&sign) => LocalLeft::Replaced(sign, before.established),
+            None if lapses => LocalLeft::Lapsed,
+            None => LocalLeft::GoesOn,
+        };
+        return Some((index, vec![why]));
+    }
+    let from = std::iter::once(held.hypothesis.parent).chain(held.pasts.iter().map(|m| m.hypothesis));
+    latest(from.filter_map(|id| record.left_by.get(&id)))
+}
+
+/// The latest of the places where a key left interpretations, with every way it left them there.
+fn latest<'a>(lefts: impl Iterator<Item = &'a LeftAt>) -> Option<LeftAt> {
+    lefts.fold(None, |latest, (at, why)| match latest {
+        Some((was, _)) if was > *at => latest,
+        Some((was, mut whys)) if was == *at => {
+            for w in why {
+                if !whys.contains(w) {
+                    whys.push(*w);
+                }
+            }
+            Some((was, whys))
+        }
+        _ => Some((*at, why.clone())),
+    })
 }
 
 /// Reports whether a hypothesis held for its state follows the moment's reading on: at the moment's slice, where it
@@ -245,6 +300,14 @@ fn carries(record: &Record, pending: &Pending, moment: &Moment, held: &Held) -> 
 pub fn committed(moment: &Moment, stored: &[KeyHypothesisId]) {
     with_record(|record| {
         let flags = std::mem::take(&mut record.pending_carriers);
+        let lefts = std::mem::take(&mut record.pending_left);
+        if moment.index <= record.target.at {
+            record.left_by =
+                (stored.iter().zip(lefts)).filter_map(|(&id, left)| left.map(|left| (id, left))).collect();
+            if moment.index == record.target.at {
+                record.local_left = latest(record.left_by.values());
+            }
+        }
         if moment.index < record.target.at || moment.index > record.target.until {
             return;
         }

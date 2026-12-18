@@ -45,15 +45,13 @@ pub fn print(
         println!("The trace follows the listener engine: give --listener-state 1 --offer-by-states 1.");
         return;
     }
-    let mut readings = Vec::new();
-    for name in names {
-        match label_named(name, default, search) {
-            Some(label) => readings.push(label),
-            None => {
-                println!("No reading the vocabulary writes is named {name:?}.");
-                return;
-            }
-        }
+    // A reading the vocabulary cannot name is reported and left out; the others are traced.
+    let (mut readings, unnamed) = labels_named(names, default, search);
+    for name in &unnamed {
+        println!("No reading the vocabulary writes is named {name:?}, so it is not traced.");
+    }
+    if readings.is_empty() && !names.is_empty() {
+        return;
     }
     if readings.is_empty() {
         readings.push(default);
@@ -141,6 +139,19 @@ fn elsewhere(reading: Label, search: &ScoreSearch) -> Vec<Label> {
     })
     .map(|key| Label::new(key, None, chord, chord.root))
     .collect()
+}
+
+/// Returns the readings named that the vocabulary writes, in order, and the names it writes no reading for.
+pub fn labels_named(names: &[String], default: Label, search: &ScoreSearch) -> (Vec<Label>, Vec<String>) {
+    let mut labels = Vec::new();
+    let mut unnamed = Vec::new();
+    for name in names {
+        match label_named(name, default, search) {
+            Some(label) => labels.push(label),
+            None => unnamed.push(name.clone()),
+        }
+    }
+    (labels, unnamed)
 }
 
 /// Returns the reading named, as `FIGURE in KEY` or by its figure alone in the key of `default`, by the readings the
