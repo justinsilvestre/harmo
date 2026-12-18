@@ -113,9 +113,6 @@ pub enum Alternative {
     /// The tonic is proposed where the bass leaves a dominant's root for the note a fifth below it, under the
     /// dominant's notes held over as suspensions (Kostka, Payne and Almén 2023, pp. 198, 211).
     TonicArrivalProposed = 1 << 37,
-    /// Decision 24: the tonic triad of a reading's key, over its root, where the bass reached that root from its
-    /// dominant as the chord began, is borne out by its bass alone: the chord before settles it (KPA p. 122).
-    TonicSettledByDominant = 1 << 38,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

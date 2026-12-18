@@ -2,16 +2,14 @@
 //! `offers::evidence` chooses the readings offered.
 
 use crate::engine::model::{KeyHypothesisId, KeySegment};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
 use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::condition::arrival;
 use crate::score::slicing::Slice;
 use crate::score::thin_texture::{MOST_SOUNDING_TOGETHER, states_chord};
 use crate::theory::chord::{Chord, Quality};
-use crate::theory::key::{Key, Mode, all_keys};
+use crate::theory::key::{Key, all_keys};
 use crate::theory::label::Label;
 use crate::theory::pitch_class_fit::{PcSet, PcWeights, fit};
 
@@ -203,16 +201,8 @@ impl MomentNotes {
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
         let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
-        let is_settled = || own.is_some_and(|own| is_tonic_after_dominant(heard.slices(), label, own.0));
         (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))
-            && (spans.into_iter().flatten().any(is_identified) || {
-                let settled = is_settled();
-                if settled && crate::engine::search::listener::fires::is_on() {
-                    let at = heard.slices()[heard.now()].start;
-                    crate::engine::search::listener::fires::print("tonic_settled", at, at, Some(label.key));
-                }
-                settled
-            })
+            && spans.into_iter().flatten().any(is_identified)
     }
 
     /// Reports whether a reading's bass is the bass heard at the moment: the lowest note sounding, or, in a rest,
@@ -357,27 +347,6 @@ fn identifying_members_sound(chord: Chord, classes: PcSet) -> bool {
     let is_perfect_fifth = |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
     let sounds = |tpc: Tpc| classes & 1 << pitch_class(tpc) != 0;
     chord.members().enumerate().all(|(i, member)| sounds(member) || (i == 2 && is_perfect_fifth(member)))
-}
-
-/// Reports whether a reading names the tonic triad of its key, over its root, where the chord began at slice `start`
-/// on a bass that reached that root from its dominant (`arrival::tonic_reached`), with
-/// `Alternative::TonicSettledByDominant` on. "The chord before can also settle an incomplete chord: the listener
-/// recognizes the sonority as representing a I6 because it follows a V chord" (KPA p. 122), and at a cadence "the I
-/// chord begins as soon as the tonic note is reached in the bass" (p. 198), so the tonic's bass bears it out there
-/// before its third sounds above the dominant's suspensions.
-fn is_tonic_after_dominant(slices: &[Slice], label: &Label, start: usize) -> bool {
-    let quality = match label.key.mode {
-        Mode::Major => Quality::Major,
-        Mode::Minor => Quality::Minor,
-    };
-    let is_tonic = label.tonicized.is_none()
-        && label.root == label.key.tonic
-        && label.inversion == 0
-        && label.quality == quality;
-    is_on(Alternative::TonicSettledByDominant)
-        && is_tonic
-        && arrival::tonic_reached(slices, start)
-            .is_some_and(|tonic| pitch_class(tonic) == pitch_class(label.root))
 }
 
 /// The pitch classes sounding from slice `first` to slice `last`.

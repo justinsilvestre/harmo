@@ -242,11 +242,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::TonicArrivalProposed, v != 0.0),
     },
     Setting {
-        name: "listener_tonic_settled",
-        get: |c| alternative_switch(c, Alternative::TonicSettledByDominant),
-        set: |c, v| set_alternative(c, Alternative::TonicSettledByDominant, v != 0.0),
-    },
-    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,
