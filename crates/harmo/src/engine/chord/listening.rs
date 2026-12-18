@@ -26,20 +26,26 @@ pub struct Unresolved {
     /// Whether it is taken as a free anticipation, approached and left by leap, which only the next chord
     /// can answer.
     pub awaits_next_chord: bool,
+    /// Whether it is a pedal point above the bass that has not yet ended in agreement with a chord
+    /// (`listener_upper_pedal`).
+    pub pedal: bool,
 }
 
 impl Unresolved {
     pub fn pack(self) -> u32 {
-        let flags = u32::from(self.held_into_chord) | u32::from(self.awaits_next_chord) << 1;
-        (self.onset as u32 + 1) << 8 | (self.note as u32 & 0x3f) << 2 | flags
+        let flags = u32::from(self.held_into_chord)
+            | u32::from(self.awaits_next_chord) << 1
+            | u32::from(self.pedal) << 2;
+        (self.onset as u32 + 1) << 9 | (self.note as u32 & 0x3f) << 3 | flags
     }
 
     pub fn unpack(packed: u32) -> Option<Unresolved> {
         (packed != 0).then(|| Unresolved {
-            onset: (packed >> 8) as usize - 1,
-            note: (packed >> 2 & 0x3f) as usize,
+            onset: (packed >> 9) as usize - 1,
+            note: (packed >> 3 & 0x3f) as usize,
             held_into_chord: packed & 1 != 0,
             awaits_next_chord: packed & 2 != 0,
+            pedal: packed & 4 != 0,
         })
     }
 }
@@ -65,6 +71,9 @@ pub struct ChangeInPlay {
     /// With `listener_pedal_root`, whether the bass was held where the other chord came into play, so that the
     /// chord is kept over it as over a pedal; otherwise false.
     pub over_pedal: bool,
+    /// With `listener_change_unsettled`, the direction of the step by which the bass came to the other chord, up
+    /// (1) or down (-1); zero where it was held or the change came at the chord's first slice.
+    pub step: i8,
 }
 
 impl ChordListening {

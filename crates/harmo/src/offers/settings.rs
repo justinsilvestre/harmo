@@ -228,10 +228,26 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| pedal_rest_sounded(c),
         set: |c, v| set_pedal_rest_sounded(c, v),
     },
+    Setting { name: "listener_upper_pedal", get: |c| upper_pedal(c), set: |c, v| set_upper_pedal(c, v) },
+    Setting {
+        name: "listener_change_rootless",
+        get: |c| change_rootless(c),
+        set: |c, v| set_change_rootless(c, v),
+    },
+    Setting {
+        name: "listener_change_struck_earlier",
+        get: |c| alternative_switch(c, Alternative::ChangeStruckEarlier),
+        set: |c, v| set_alternative(c, Alternative::ChangeStruckEarlier, v != 0.0),
+    },
     Setting {
         name: "listener_change_outlasts",
         get: |c| change_outlasts(c),
         set: |c, v| set_change_outlasts(c, v),
+    },
+    Setting {
+        name: "listener_change_unsettled",
+        get: |c| change_unsettled(c),
+        set: |c, v| set_change_unsettled(c, v),
     },
     Setting {
         name: "listener_tonic_bass",
@@ -504,6 +520,30 @@ fn set_change_outlasts(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::ChangeOutlastsTwice, value == 2.0);
 }
 
+/// Whether a kept chord's change must settle before its history opens a new chord: 0, no; 1, every change; 2,
+/// every change but one over a held bass; 3, only a change over a bass come by step; 4, every change but one at the
+/// chord's first slice; 5, as 4, with a bass that leaves by step in either direction letting the history go on.
+fn change_unsettled(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let exempt = (is(Alternative::ChangeUnsettledHeld), is(Alternative::ChangeUnsettledStart));
+    match (is(Alternative::ChangeUnsettled), exempt, is(Alternative::ChangeUnsettledStepAny)) {
+        (false, _, _) => 0.0,
+        (true, (false, true), true) => 5.0,
+        (true, (false, false), _) => 1.0,
+        (true, (true, false), _) => 2.0,
+        (true, (true, true), _) => 3.0,
+        (true, (false, true), false) => 4.0,
+    }
+}
+
+fn set_change_unsettled(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::ChangeUnsettled, value != 0.0);
+    set_alternative(config, Alternative::ChangeUnsettledHeld, value == 2.0 || value == 3.0);
+    set_alternative(config, Alternative::ChangeUnsettledStart, value == 3.0 || value == 4.0 || value == 5.0);
+    set_alternative(config, Alternative::ChangeUnsettledStepAny, value == 5.0);
+}
+
 fn bass_heard(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
     let is = |alternative: Alternative| bits & alternative as u64 != 0;
@@ -529,9 +569,39 @@ fn pedal_rest_sounded(config: &OfferConfig) -> f64 {
     }
 }
 
+fn change_rootless(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    match (is(Alternative::ChangeRootless), is(Alternative::ChangeSeventhRootless)) {
+        (true, true) => 2.0,
+        (true, false) => 1.0,
+        (false, _) => 0.0,
+    }
+}
+
+fn set_change_rootless(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::ChangeRootless, value != 0.0);
+    set_alternative(config, Alternative::ChangeSeventhRootless, value == 2.0);
+}
+
 fn set_pedal_rest_sounded(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::PedalRestSounded, value != 0.0);
     set_alternative(config, Alternative::PedalRestRoot, value == 2.0);
+}
+
+fn upper_pedal(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    match (is(Alternative::UpperPedalEnds), is(Alternative::UpperPedalEndsAtChange)) {
+        (true, true) => 2.0,
+        (true, false) => 1.0,
+        (false, _) => 0.0,
+    }
+}
+
+fn set_upper_pedal(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::UpperPedalEnds, value != 0.0);
+    set_alternative(config, Alternative::UpperPedalEndsAtChange, value == 2.0);
 }
 
 fn pedal_root(config: &OfferConfig) -> f64 {

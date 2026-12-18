@@ -8,6 +8,7 @@ use crate::engine::moment::Moment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
+use crate::rules::chord::condition::change::unsettled_at_opening;
 use crate::rules::chord::condition::{Ruled, hear};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::chord::line::{line_heard, may_imply};
@@ -47,6 +48,24 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
         if is_opening && hypothesis.parent != ChordHypothesisId::NONE {
             let previous = &moment.layers.chord.get(hypothesis.parent).unit;
             segment.held_bass = held_bass_by_pitch_class(previous, segment.chord, moment);
+            if is_on(Alternative::ChangeUnsettled)
+                && previous.listening.change.is_some_and(|change| {
+                    unsettled_at_opening(
+                        moment.slices,
+                        moment.index,
+                        previous.chord,
+                        change,
+                        segment.chord,
+                        true,
+                    )
+                })
+            {
+                ruled.push(Some(Ruled::ChangeUnsettled));
+                if traced {
+                    culprits.push(None);
+                }
+                continue;
+            }
         }
         let before = if is_opening { ChordListening::default() } else { segment.listening };
         let reads_start = is_on(Alternative::ChangeOutlasts) || is_on(Alternative::PedalRestSounded);

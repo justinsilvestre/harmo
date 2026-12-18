@@ -391,6 +391,10 @@ impl Music<'_> {
             NoKind::EntersFromRest => {
                 format!("{note}, enters after every voice has rested, with no chord tone before it")
             }
+            NoKind::PedalLeft => format!(
+                "{note}, was held from a chord it belonged to, as a pedal point is, but its line leaves it before any \
+                 chord agrees with it again, and a pedal point ends as a chord tone (KPA p. 210)"
+            ),
             NoKind::AnticipationMovedOn => {
                 format!(
                     "{note}, {moves}, was taken as an anticipation, but moves on before the chord changes"

@@ -4,6 +4,7 @@
 //! as branches of its past (see `merged`), each with how much less well it led in. In the search that holds a
 //! listener state, which computes no score, it opens after the first proposed (`Exits::first_of`).
 
+use crate::engine::chord::listening::ChangeInPlay;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::Merged;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId, Reading};
@@ -25,6 +26,7 @@ use crate::engine::search::segment_extension::{
 };
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow};
+use crate::rules::chord::condition::change::unsettled_at_opening;
 use crate::rules::key::opening::rules_out_at;
 use crate::rules::key::sign::{
     SignTest, is_borne_out, is_opening_chord, returns_to_key_before, sign_found, sign_of,
@@ -115,11 +117,16 @@ pub struct MergeClasses {
     /// For each class, the chord its exits' histories last heard, with the bass they hold into a segment of
     /// another chord (`held_bass_into_another_chord`); `None` at the start of the piece.
     basses: Vec<Option<(Chord, Option<HeldBass>)>>,
+    /// For each class, with `listener_change_unsettled`, the change still in play over the chord its exits'
+    /// histories last heard, which the test of an opening after it reads (`unsettled_at_opening`).
+    changes: Vec<Option<ChangeInPlay>>,
 }
 
 impl MergeClasses {
     fn of(exits: &Exits, entries: Option<&[EntryRead]>, moment: &Moment) -> MergeClasses {
         let mut basses = Vec::new();
+        let mut changes = Vec::new();
+        let unsettled = is_on(Alternative::ChangeUnsettled);
         let mut index: FastHashMap<_, u32> = FastHashMap::default();
         let mut found: FastHashMap<ChordHypothesisId, Option<(Chord, Option<HeldBass>)>> =
             FastHashMap::default();
@@ -132,16 +139,33 @@ impl MergeClasses {
             })
         };
         let mut class_of = |position: usize, exit: &KeyExit| {
-            let bass = bass_of(exits.chords[exit.chord_exit].chord_hypothesis);
+            let chord_hypothesis = exits.chords[exit.chord_exit].chord_hypothesis;
+            let bass = bass_of(chord_hypothesis);
+            let change = (unsettled && chord_hypothesis != ChordHypothesisId::NONE)
+                .then(|| moment.layers.chord.get(chord_hypothesis).unit.listening.change)
+                .flatten();
             let pivot = pivot_pending(moment.layers, exit.hypothesis, (moment.slices, moment.index));
-            let read = (exit.memory.map(|memory| memory.play), bass, entries.map(|e| e[position]), pivot);
+            let read =
+                (exit.memory.map(|memory| memory.play), bass, entries.map(|e| e[position]), pivot, change);
             *index.entry(read).or_insert_with(|| {
                 basses.push(bass);
+                changes.push(change);
                 basses.len() as u32 - 1
             })
         };
         let of: Vec<u32> = exits.keys.iter().enumerate().map(|(p, exit)| class_of(p, exit)).collect();
-        MergeClasses { of, basses }
+        MergeClasses { of, basses, changes }
+    }
+
+    /// Reports whether the histories of a class may not open `chord` at the moment's slice, their change still in
+    /// play (`unsettled_at_opening`).
+    fn unsettled_before(&self, class: usize, chord: Chord, moment: &Moment) -> bool {
+        match (self.basses[class], self.changes[class]) {
+            (Some((before, _)), Some(change)) => {
+                unsettled_at_opening(moment.slices, moment.index, before, change, chord, false)
+            }
+            _ => false,
+        }
     }
 
     /// Returns the bass that the histories of a class hold into a segment of `chord` (`held_bass_by_pitch_class`).
@@ -151,9 +175,10 @@ impl MergeClasses {
 }
 
 /// What histories must share to be merged at an opening in the search that holds a listener state: the state
-/// they leave, what the test of a new chord's entry reads of them, and what the tests of keys read of the keys in
-/// play before the opening (`Exits::keys_before_read`).
-type MergedBy = (Option<ListenerState>, Option<EntryRead>, Option<(Option<Key>, bool, Option<Key>)>);
+/// they leave, what the test of a new chord's entry reads of them, what the tests of keys read of the keys in
+/// play before the opening (`Exits::keys_before_read`), and whether a change still in play rules the opening out
+/// after them (`unsettled_at_opening`).
+type MergedBy = (Option<ListenerState>, Option<EntryRead>, Option<(Option<Key>, bool, Option<Key>)>, bool);
 
 /// The listener states that the exits leave once one opening's reading opens after them, each found once for
 /// the keys in play and the held bass that make it: within one opening, those are all that `state_of` reads that
@@ -186,6 +211,19 @@ impl StatesAfter<'_> {
 }
 
 impl Exits {
+    /// Reports whether the chord `opened` may begin after an exit by the pedals above the bass its chord held as
+    /// not yet ended (`unresolved::ends_pedals`).
+    fn ends_pedals(&self, position: usize, opened: &ChordSegment, moment: &Moment) -> bool {
+        let Some(segment) = self.keys[position].segment.as_ref() else { return true };
+        let listening = &segment.heard.listening;
+        crate::rules::chord::condition::unresolved::ends_pedals(
+            moment.slices,
+            moment.index,
+            listening,
+            opened.chord,
+        )
+    }
+
     /// Finds the parents of a new reading, one for each state left by the histories that admit it,
     /// each with the other histories that leave its state as branches, best first.
     pub fn parents_by_state(
@@ -219,7 +257,10 @@ impl Exits {
                 }
                 for &p in members.iter().filter(|&&p| may_open(p)) {
                     match listener {
-                        true => admitted[p] = self.leads_in(p, opening, rules),
+                        true => {
+                            admitted[p] =
+                                self.leads_in(p, opening, rules) && self.ends_pedals(p, opened, moment)
+                        }
                         false => {
                             scored[p] = self.lead_in(p, opening, moment, rules);
                             admitted[p] = scored[p].score.total().is_finite();
@@ -245,7 +286,9 @@ impl Exits {
                         let entry = entries.map(|entries| entries[position]);
                         let read = self.keys_before_read(position, opening, moment);
                         let state = states.of(position, classes.held_bass_into(class, opened.chord));
-                        group_of_class[class] = *by_state.entry((state, entry, read)).or_insert(fresh);
+                        let unsettled = classes.unsettled_before(class, opened.chord, moment);
+                        group_of_class[class] =
+                            *by_state.entry((state, entry, read, unsettled)).or_insert(fresh);
                     }
                     group_of_class[class]
                 }
