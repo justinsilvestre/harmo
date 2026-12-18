@@ -39,11 +39,20 @@ pub fn write_sources(
             let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
             let notes = MomentNotes::of(&heard);
             let offered = offered_sourced(&heard, &pool, config);
-            let places = unsettled_places(&heard, &offered_given(&heard, &pool, config));
+            let given = offered_given(&heard, &pool, config);
+            let places = unsettled_places(&heard, &given);
+            let extended: Vec<(bool, bool)> = given
+                .iter()
+                .map(|(givers, label, _)| {
+                    let flags: Vec<(bool, bool)> = givers.iter().map(|&g| pool.extended(g, *label)).collect();
+                    (flags.iter().any(|f| f.0), !flags.is_empty() && flags.iter().all(|f| f.1))
+                })
+                .collect();
             offered
                 .into_iter()
                 .zip(places)
-                .map(|((h, label, source), place)| {
+                .zip(extended)
+                .map(|(((h, label, source), place), extended)| {
                     let support = notes.support_so_far(&heard, h, &label);
                     let states = notes.states(label.chord(), label.bass());
                     let moment = notes.supports_at_moment(&label);
@@ -52,7 +61,13 @@ pub fn write_sources(
                             format!("{kind:?}:{members:x}:{bass}:{place}")
                         });
                     let classes = match super::classes::is_on() {
-                        true => format!("\t{}", super::classes::classes(&heard, &pool, &notes, (h, &label))),
+                        true => format!(
+                            "\t{}\t{}\t{}\t{}",
+                            super::classes::classes(&heard, &pool, &notes, (h, &label)),
+                            u8::from(pool.none_borne_out()),
+                            u8::from(extended.0),
+                            u8::from(extended.1)
+                        ),
                         false => String::new(),
                     };
                     (

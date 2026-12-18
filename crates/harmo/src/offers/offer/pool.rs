@@ -21,6 +21,12 @@ mod key_in_play;
 pub mod member_bass;
 mod shared;
 
+/// Whether diagnosis is on: `HARMO_OFFER_CLASSES` is set.
+fn diagnosing() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("HARMO_OFFER_CLASSES").is_some())
+}
+
 /// A reading a history of the pool gives the moment, with the spans of its chord there, from where it began to
 /// where it ended, each with the members heard in it and, where the listener states offer, whether its key is in
 /// play on a future along which it ends there.
@@ -59,6 +65,13 @@ pub struct OfferPool {
     /// Where the listener states offer: for each history of the pool, the members of its chord at the moment heard
     /// along each future that the notes bear out (`leave_out_pasts_sharpened`).
     members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>>,
+    /// For diagnosis only: whether the notes bore out no reading of the moment, so that every reading in play was
+    /// kept (`leave_out_pasts_sharpened`).
+    none_borne_out: bool,
+    /// For diagnosis only (`HARMO_OFFER_CLASSES`): for each history of the pool and its reading, whether the chord
+    /// began earlier in a history that left the same state than in its own (`.0`), and whether the notes bear it
+    /// out only over that longer span, not over its own (`.1`).
+    extended: FastHashMap<(KeyHypothesisId, Label), (bool, bool)>,
 }
 
 impl OfferPool {
@@ -80,6 +93,8 @@ impl OfferPool {
             merged: FastHashMap::default(),
             futures: None,
             members: FastHashMap::default(),
+            none_borne_out: false,
+            extended: FastHashMap::default(),
         })
     }
 
@@ -158,6 +173,8 @@ impl OfferPool {
             merged: FastHashMap::default(),
             futures: Some(futures),
             members: FastHashMap::default(),
+            none_borne_out: false,
+            extended: FastHashMap::default(),
         };
         pool.read(heard);
         Some(pool)
@@ -295,6 +312,7 @@ impl OfferPool {
                 crate::engine::search::listener::fires::print("offer_by_root", at, at, None);
             }
         }
+        self.none_borne_out = !any_borne_out && !any_rooted;
         if crate::engine::search::listener::trace::is_on() {
             if by_root {
                 crate::engine::search::listener::trace::offer_by_root(heard.now(), any_rooted);
@@ -320,6 +338,7 @@ impl OfferPool {
                 (false, true) => rooted[i].clone(),
                 (false, false) => in_play,
             };
+            let passes_all = passes.clone();
             let along: Vec<u8> = entry
                 .spans
                 .iter()
@@ -329,6 +348,18 @@ impl OfferPool {
                 .collect();
             if along.is_empty() {
                 continue;
+            }
+            if diagnosing() {
+                let own = heard.segment_at(entry.hypothesis, heard.now()).map(|s| s.heard.start as usize);
+                let longer = |start: usize| own.is_some_and(|own| start < own);
+                let mut by_extension = |span: &Span| {
+                    longer(span.start) && own.is_some_and(|own| !is_borne_out(entry.label, (own, span.end)))
+                };
+                let flags = (
+                    entry.spans.iter().any(|span| longer(span.start)),
+                    entry.spans.iter().zip(&passes_all).any(|(span, pass)| *pass && by_extension(span)),
+                );
+                self.extended.insert((entry.hypothesis, entry.label), flags);
             }
             kept.push((entry.hypothesis, Some(entry.label)));
             members.insert((entry.hypothesis, entry.label), along);
@@ -398,6 +429,17 @@ impl OfferPool {
     pub fn members_heard(&self, hypothesis: KeyHypothesisId, label: Label) -> Option<&[u8]> {
         self.futures.as_ref()?;
         self.members.get(&(hypothesis, label)).map(Vec::as_slice)
+    }
+
+    /// For diagnosis: whether the chord of a history's reading began earlier in a history that left its state, and
+    /// whether the notes bear it out only over that longer span (`extended`).
+    pub fn extended(&self, hypothesis: KeyHypothesisId, label: Label) -> (bool, bool) {
+        self.extended.get(&(hypothesis, label)).copied().unwrap_or_default()
+    }
+
+    /// Whether the notes bore out no reading of the moment, so that every reading in play was kept (diagnosis).
+    pub fn none_borne_out(&self) -> bool {
+        self.none_borne_out
     }
 
     /// Where the listener states offer, the futures of the histories of the pool.
