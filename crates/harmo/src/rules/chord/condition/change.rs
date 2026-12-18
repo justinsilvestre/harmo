@@ -36,7 +36,7 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::fires;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::nonchord_tone::{Motion, motion};
-use crate::score::lines::{Adjacent, is_same_line, previous_across_rest, previous_in_line};
+use crate::score::lines::{Adjacent, is_same_line, onset_index, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 
@@ -52,7 +52,7 @@ pub fn follow(
     let (slice, chord) = (context.slice, context.chord);
     let Some(bass) = slice.bass() else { return Ok(before) };
     if let Some(change) = before {
-        let stated = stated_triads(slice, chord, false);
+        let stated = stated_triads(slice, chord, Struck::Any);
         let other = stated.map(|stated| stated.members);
         let is_held = bass.midi == change.bass || !bass.attacked;
         let over_pedal = change.over_pedal || (change.from_start && is_on(Alternative::PedalRootFromStart));
@@ -73,9 +73,23 @@ pub fn follow(
             (false, false) => Err(Ruled::ChangeNotReturned),
         };
     }
-    let Some(stated) = stated_triads(slice, chord, true) else { return Ok(None) };
+    let struck = Struck::Here { earlier: is_on(Alternative::ChangeStruckEarlier).then_some(context) };
+    let Some(stated) = stated_triads(slice, chord, struck) else { return Ok(None) };
+    let fired = fires::is_on().then(|| fired_kind(slice, chord, struck)).flatten();
     let mut passing_since = 0;
-    let moved = bass.attacked && approach(context, bass)?;
+    let moved = match bass.attacked.then(|| approach(context, bass)) {
+        Some(Err(ruled)) => {
+            if let Some(kind) = fired {
+                fires::print_chord(&format!("{kind}_rules"), slice.start, chord);
+            }
+            return Err(ruled);
+        }
+        Some(Ok(by_step)) => by_step,
+        None => false,
+    };
+    if let Some(kind) = fired {
+        fires::print_chord(&format!("{kind}_opens"), slice.start, chord);
+    }
     if moved && is_on(Alternative::ChangeOutlasts) {
         passing_since = context.index as u32;
     }
@@ -91,6 +105,19 @@ pub fn follow(
         passing_since,
         over_pedal,
     }))
+}
+
+/// Names the setting through which alone the notes of the slice state another chord against the chord held, if
+/// any: `change_rootless`, `change_seventh_rootless` or `change_struck_earlier`.
+fn fired_kind(slice: &Slice, chord: Chord, struck: Struck) -> Option<&'static str> {
+    if outside_triads(slice, chord, Struck::Here { earlier: None }, false).is_some() {
+        return None;
+    }
+    match (outside_triads(slice, chord, struck, false), outside_triads(slice, chord, struck, true)) {
+        (Some(_), _) => Some("change_struck_earlier"),
+        (None, Some(_)) => Some("change_seventh_rootless"),
+        (None, None) => Some("change_rootless"),
+    }
 }
 
 /// Prints where a held bass that is the root of the chord stated over it rules out the chord held, with
@@ -274,7 +301,11 @@ pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
 fn returns(slice: &Slice, chord: Chord, other: u16) -> bool {
     let class = |note: &SliceNote| 1u16 << pitch_class(note.tpc);
     let is_member = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_some();
-    let is_outside = |note: &SliceNote| !is_member(note) && !is_seventh_of(chord, note.tpc);
+    let root_sounds = slice.notes.iter().any(|note| pitch_class(note.tpc) == pitch_class(chord.root));
+    let is_seventh = |note: &SliceNote| {
+        is_seventh_of(chord, note.tpc) && (root_sounds || !is_on(Alternative::ChangeSeventhRootless))
+    };
+    let is_outside = |note: &SliceNote| !is_member(note) && !is_seventh(note);
     let lingers = slice.notes.iter().any(|note| is_outside(note) && other & class(note) != 0);
     let comes_back = slice.notes.iter().any(|note| is_member(note) && other & class(note) == 0);
     !lingers && comes_back
@@ -314,12 +345,99 @@ impl Stated {
 /// Returns the pitch classes of the members of every triad that the notes sounding in the slice state against
 /// `chord`, as `states_another_chord` reads them, or `None` where they state none.
 fn another_chord(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<u16> {
-    stated_triads(slice, chord, needs_struck).map(|stated| stated.members)
+    let struck = if needs_struck { Struck::Here { earlier: None } } else { Struck::Any };
+    outside_triads(slice, chord, struck, is_on(Alternative::ChangeSeventhRootless))
+        .map(|stated| stated.members)
 }
 
-/// Returns the triads that the notes sounding in the slice state against `chord`, as `another_chord` reads them.
-fn stated_triads(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<Stated> {
-    let is_seventh = |tpc: Tpc| is_seventh_of(chord, tpc);
+/// Which notes outside the chord held may state another chord.
+#[derive(Clone, Copy)]
+enum Struck<'a> {
+    /// Any note sounding, struck or held.
+    Any,
+    /// A note struck at the slice; with `earlier`, also a note struck since the chord's first slice and still
+    /// sounding, where a note of the triad is struck at the slice (`listener_change_struck_earlier`).
+    Here { earlier: Option<&'a ChordSliceContext<'a>> },
+}
+
+/// Reports whether the note, sounding at the context's slice, was struck at or after the chord's first slice.
+fn struck_in_chord(context: &ChordSliceContext, note: &SliceNote) -> bool {
+    let onset = onset_index(context.slices, context.index, note);
+    onset >= context.start
+        && context.slices[onset]
+            .notes
+            .iter()
+            .any(|n| n.attacked && n.midi == note.midi && is_same_line(n, note))
+}
+
+/// Returns the triads that the notes sounding in the slice state against the chord held, as `another_chord` reads
+/// them, with the triads within it that lack its root where `listener_change_rootless` is on.
+fn stated_triads(slice: &Slice, chord: Chord, struck: Struck) -> Option<Stated> {
+    let outside = outside_triads(slice, chord, struck, is_on(Alternative::ChangeSeventhRootless));
+    let rootless =
+        if is_on(Alternative::ChangeRootless) { rootless_triads(slice, chord, struck) } else { None };
+    match (outside, rootless) {
+        (Some(a), Some(b)) => Some(Stated { members: a.members | b.members, roots: a.roots | b.roots }),
+        (a, b) => a.or(b),
+    }
+}
+
+/// Returns the whole triads of members of a seventh chord that lack its root, where no note of the root sounds:
+/// "neither root nor 7th can be omitted without losing the flavor of the seventh chord" (Kostka, Payne and Almén
+/// 2023, p. 224), so E–G–B over E with C silent states E minor, not C major seventh without its root (decision
+/// 38). The diminished triad on the chord's third, the leading-tone triad of V7 or the upper notes of a
+/// diminished seventh chord, is no change (decision 11). Where a note must be struck, a note of the triad is.
+fn rootless_triads(slice: &Slice, chord: Chord, struck: Struck) -> Option<Stated> {
+    use Quality::*;
+    let is_seventh_chord = matches!(
+        chord.quality,
+        DominantSeventh
+            | MinorSeventh
+            | MajorSeventh
+            | DiminishedSeventh
+            | HalfDiminishedSeventh
+            | MinorMajorSeventh
+    );
+    let root_class = pitch_class(chord.root);
+    if !is_seventh_chord || slice.notes.iter().any(|note| pitch_class(note.tpc) == root_class) {
+        return None;
+    }
+    let third_class = chord.members().nth(1).map(pitch_class);
+    let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
+    let (mut classes, mut roots) = (0u16, 0u16);
+    for root in &slice.notes {
+        for &quality in &TRIADS {
+            let members = quality.template().iter().map(|interval| root.tpc + interval);
+            let set = members.clone().fold(0u16, |set, tpc| set | 1 << pitch_class(tpc));
+            let is_leading = quality == Diminished && Some(pitch_class(root.tpc)) == third_class;
+            let is_struck = match struck {
+                Struck::Any => true,
+                Struck::Here { .. } => {
+                    slice.notes.iter().any(|n| n.attacked && set & 1 << pitch_class(n.tpc) != 0)
+                }
+            };
+            if members.clone().all(sounds)
+                && members.clone().all(|tpc| chord.member_index_enharmonic(tpc).is_some())
+                && !is_leading
+                && is_struck
+            {
+                classes |= set;
+                roots |= 1 << pitch_class(root.tpc);
+            }
+        }
+    }
+    (classes != 0).then_some(Stated { members: classes, roots })
+}
+
+/// Returns the triads with a note outside `chord` that the notes sounding in the slice state against it. With
+/// `rootless_seventh`, a seventh above the root counts as a note outside the chord where no note of its root
+/// sounds: the seventh heard "only a portion of the chord's duration" (KPA p. 219) is heard with the chord's root,
+/// and "neither root nor 7th can be omitted without losing the flavor of the seventh chord" (p. 224)
+/// (`listener_change_rootless` 2).
+fn outside_triads(slice: &Slice, chord: Chord, struck: Struck, rootless_seventh: bool) -> Option<Stated> {
+    let needs_struck = matches!(struck, Struck::Here { .. });
+    let root_sounds = slice.notes.iter().any(|note| pitch_class(note.tpc) == pitch_class(chord.root));
+    let is_seventh = |tpc: Tpc| is_seventh_of(chord, tpc) && (root_sounds || !rootless_seventh);
     let is_outside = |tpc: Tpc| chord.member_index_enharmonic(tpc).is_none() && !is_seventh(tpc);
     let is_dominant = matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
     let leading_tone_triad = is_on(Alternative::DominantChange) && is_dominant;
@@ -328,7 +446,20 @@ fn stated_triads(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<Stat
         is_outside(tpc) || (is_leading && chord.member_index_enharmonic(tpc).is_none())
     };
     let struck_outside = |tpc: Tpc| is_outside(tpc) || (leading_tone_triad && is_seventh(tpc));
-    if !slice.notes.iter().any(|note| (note.attacked || !needs_struck) && struck_outside(note.tpc)) {
+    let struck_here =
+        slice.notes.iter().any(|note| (note.attacked || !needs_struck) && struck_outside(note.tpc));
+    // With `listener_change_struck_earlier`: a note outside the chord struck since its first slice and still
+    // sounding, where the triad holds it and a note of the triad is struck here.
+    let earlier: Vec<Tpc> = match struck {
+        Struck::Here { earlier: Some(context) } if !struck_here => slice
+            .notes
+            .iter()
+            .filter(|note| !note.attacked && struck_outside(note.tpc) && struck_in_chord(context, note))
+            .map(|note| note.tpc)
+            .collect(),
+        _ => Vec::new(),
+    };
+    if !struck_here && earlier.is_empty() {
         return None;
     }
     let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
@@ -341,9 +472,15 @@ fn stated_triads(slice: &Slice, chord: Chord, needs_struck: bool) -> Option<Stat
         for &quality in &TRIADS {
             let members = quality.template().iter().map(|interval| root.tpc + interval);
             let is_held_through = is_on(Alternative::ChangeShared) && shares_two(&mut members.clone());
+            let completes = struck_here || {
+                let set = members.clone().fold(0u16, |set, tpc| set | 1 << pitch_class(tpc));
+                members.clone().any(|tpc| earlier.contains(&tpc))
+                    && slice.notes.iter().any(|n| n.attacked && set & 1 << pitch_class(n.tpc) != 0)
+            };
             let is_stated = members.clone().all(sounds)
                 && members.clone().any(|tpc| is_outside_triad(root.tpc, quality, tpc))
-                && !is_held_through;
+                && !is_held_through
+                && completes;
             if is_stated {
                 classes |= members.fold(0, |set, tpc| set | 1 << pitch_class(tpc));
                 roots |= 1 << pitch_class(root.tpc);

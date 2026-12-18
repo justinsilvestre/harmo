@@ -161,6 +161,17 @@ pub enum Alternative {
     /// With `PedalRoot`: it holds as well while a change in play from the chord's first slice goes on over the bass
     /// it began over, which then is the root of the chord stated, not of the chord held.
     PedalRootFromStart = 1 << 58,
+    /// Decision 38: a whole triad of the held seventh chord's members that lacks its root, sounding while the
+    /// root is silent, states another chord, as a triad with a note outside the chord does: neither root nor
+    /// seventh "can be omitted without losing the flavor of the seventh chord" (Kostka, Payne and Almén 2023,
+    /// p. 224). The leading-tone triad on a chord's third stays no change (decision 11).
+    ChangeRootless = 1 << 42,
+    /// Decision 38: the note outside the chord held may have been struck earlier in the chord and still sound,
+    /// where a note of the triad is struck at the slice that makes it whole (Burstein and Straus 2016, p. 125).
+    ChangeStruckEarlier = 1 << 43,
+    /// With `ChangeRootless`: where no note of the held chord's root sounds, a seventh above the root counts as a
+    /// note outside the chord in the test of a change, whatever the chord's quality (KPA pp. 219, 224).
+    ChangeSeventhRootless = 1 << 44,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
