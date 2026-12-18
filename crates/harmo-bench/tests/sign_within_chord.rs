@@ -7,7 +7,7 @@
 //! The setting is read by the rules process-wide, as every trial setting of the listener is, so these tests are
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests sign_within_chord`.
 
-use crate::common::{corpus_manifest, is_evidence_run, listener_states_setup, read_piece};
+use crate::common::{alternatives_lock, corpus_manifest, is_evidence_run, listener_states_setup, read_piece};
 use harmo::engine::search::analyze;
 use harmo::engine::search::listener::alternative::{self, Alternative};
 use harmo::offers::offered::holders::offered_at;
@@ -81,6 +81,7 @@ fn a_foreign_member_heard_only_outside_the_chord_is_no_sign() {
     if !is_evidence_run("sign within chord") {
         return;
     }
+    let _lock = alternatives_lock();
     let manifest = corpus_manifest().expect("data/ is present");
     for place in PLACES {
         let slices: Vec<Slice> = slice_score(&read_piece(&manifest, place.piece));
@@ -105,6 +106,7 @@ fn the_keys_the_signs_brought_in_at_woo_73_are_no_longer_offered() {
     if !is_evidence_run("sign within chord, offered") {
         return;
     }
+    let _lock = alternatives_lock();
     let manifest = corpus_manifest().expect("data/ is present");
     let slices = slice_score(&read_piece(&manifest, "variations-and-grounds-beethoven-ludwig-van-woo-73"));
     let offered = |settings: &[&str], moment: f64| {

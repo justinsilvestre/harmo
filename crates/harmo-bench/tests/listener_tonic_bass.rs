@@ -15,6 +15,10 @@ use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::label::Label;
 use harmo_bench::manifest::Manifest;
 use std::path::Path;
+use std::sync::Mutex;
+
+/// Held by each search of this file: the trial settings are process-wide, and the tests run in threads.
+static SEARCHING: Mutex<()> = Mutex::new(());
 
 const K_333_2: &str = "piano-sonatas-mozart-wolfgang-amadeus-k333-2";
 const K_279_1: &str = "piano-sonatas-mozart-wolfgang-amadeus-k279-1";
@@ -85,6 +89,7 @@ fn offered_with(id: &str, until: &str, (bar, beat): (&str, f64), with_entry: boo
     let slices = slice_score(&score.heard_until(bar_start(until)));
     let at = slice_at(&slices, bar_start(bar) + beat - 1.0);
     let config = listener_config(with_entry);
+    let _searching = SEARCHING.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     Some(offered_at(&analysis, &slices, at, &config.settled()))
