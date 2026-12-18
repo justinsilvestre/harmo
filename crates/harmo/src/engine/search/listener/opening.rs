@@ -3,12 +3,15 @@
 //! settles the opening reading on it, so that the other opening keys heard over the same chords leave play. On trial
 //! (`Alternative::FirstChordKey`), the key of the first chord is held beside them as a key held.
 
+use super::alternative::{Alternative, is_on};
 use super::state::ListenerState;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
-use crate::rules::key::opening::holds_notes;
+use crate::rules::key::opening::{first_tonic, holds_notes_so_far, rules_out_at};
+use crate::rules::key::sign::is_diatonic_chord;
 use crate::score::slicing::Slice;
-use crate::theory::key::Key;
+use crate::theory::chord::{Chord, Quality};
+use crate::theory::key::{Key, Mode};
 
 /// A proposed hypothesis with its listener state and the keys in play at the slice before.
 pub type Stated = (PendingKeyHypothesis, (ListenerState, KeyPlay));
@@ -33,14 +36,32 @@ pub struct RuledOut {
 /// every hypothesis, the scale test is set aside, as the elimination model undoes such a step
 /// (Temperley 2001, p. 169). A sign is heard in the notes, not in one history: once a history's key is settled,
 /// every opening reading of that key is settled with it, and the opening readings of other keys leave play.
-pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (Vec<Stated>, RuledOut) {
+pub fn rule_out(
+    mut stated: Vec<Stated>,
+    (slices, index): (&[Slice], usize),
+    settled: &mut Vec<Key>,
+) -> (Vec<Stated>, RuledOut) {
+    let slice = &slices[index];
     let is_opening = |s: &Stated| s.1.0.play.opening;
     let is_first = |s: &Stated| s.1.0.play.opening && s.1.0.play.first;
-    let fits = |s: &Stated| !is_opening(s) || is_first(s) || holds_notes(s.1.0.play.established, slice);
+    let fits =
+        |s: &Stated| !is_opening(s) || is_first(s) || !rules_out_at(s.1.0.play.established, slices, index);
     let undone = !stated.is_empty() && !stated.iter().any(fits);
-    for s in stated.iter().filter(|s| s.1.1.opening && !is_opening(s)) {
-        if !settled.contains(&s.1.0.play.established) {
-            settled.push(s.1.0.play.established);
+    let tonicizing = match is_on(Alternative::OpeningTonicization) && settled.is_empty() {
+        true => first_heard(&stated, (slices, index), &fits),
+        false => None,
+    };
+    for s in stated.iter_mut().filter(|s| s.1.1.opening && !s.1.0.play.opening) {
+        let key = s.1.0.play.established;
+        if tonicizing.is_some_and(|first| tonicizes(first, key, (slices, index))) {
+            if super::fires::is_on() {
+                super::fires::print("opening_tonicization", slice.start, slice.start, Some(key));
+            }
+            s.1.0.play.opening = true;
+            continue;
+        }
+        if !settled.contains(&key) {
+            settled.push(key);
         }
     }
     let mut ruled = RuledOut { undone, ..RuledOut::default() };
@@ -61,7 +82,7 @@ pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (
             s.1.0.play.first = false;
             kept.push(s);
         } else {
-            if is_first(&s) && !undone && !holds_notes(s.1.0.play.established, slice) {
+            if is_first(&s) && !undone && rules_out_at(s.1.0.play.established, slices, index) {
                 super::fires::print_first("first_chord_scale", slice, s.1.0.play.established);
             }
             s.1.0.play.opening &= !is_settled;
@@ -73,4 +94,38 @@ pub fn rule_out(stated: Vec<Stated>, slice: &Slice, settled: &mut Vec<Key>) -> (
         return (Vec::new(), ruled);
     }
     (kept, ruled)
+}
+
+/// The opening reading still possible whose tonic triad sounded first with its root in the bass
+/// (`rules::key::opening::first_tonic`), among those that the slice's notes leave possible: a "primacy factor"
+/// at the beginning of a piece (Temperley 2001, p. 192).
+fn first_heard(
+    stated: &[Stated],
+    (slices, index): (&[Slice], usize),
+    fits: &dyn Fn(&Stated) -> bool,
+) -> Option<Key> {
+    let mut keys: Vec<Key> = stated
+        .iter()
+        .filter(|s| s.1.1.opening && s.1.0.play.opening && fits(s))
+        .map(|s| s.1.0.play.established)
+        .collect();
+    keys.sort();
+    keys.dedup();
+    keys.into_iter()
+        .filter_map(|key| first_tonic(key, slices, index).filter(|&at| at < index).map(|at| (at, key)))
+        .min_by_key(|&(at, key)| (at, key))
+        .map(|(_, key)| key)
+}
+
+/// Whether the tonic after its dominant that settles `key` is heard in the opening reading `first` as an applied
+/// chord going to its goal: `key`'s tonic triad is a diatonic chord of `first`, and `key`'s leading tone lies
+/// outside `first`'s scale. An applied chord "has tonicized" its goal, "but a change of tonic has not taken place"
+/// (Kostka, Payne and Almén 2023, p. 256). The key settled must still hold the notes so far, to stay an opening
+/// reading.
+fn tonicizes(first: Key, key: Key, (slices, index): (&[Slice], usize)) -> bool {
+    let quality = if key.mode == Mode::Major { Quality::Major } else { Quality::Minor };
+    first != key
+        && is_diatonic_chord(Chord::new(key.tonic, quality), first)
+        && !first.is_scale_tone(key.tonic + 5)
+        && holds_notes_so_far(key, slices, index)
 }

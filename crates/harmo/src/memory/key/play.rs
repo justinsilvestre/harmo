@@ -394,7 +394,12 @@ impl One {
             print_unstated(!stated, key, (slices, start, at));
             stated
         });
+        let local_ambiguous = is_on(Alternative::OpeningLocalAmbiguous) && is_ambiguous(before.lead, &heard);
         match cadence {
+            Some(key) if before.opening && local_ambiguous && local.is_some_and(|l| l.tonic == key.tonic) => {
+                print_ambiguous(key, (slices, start, at));
+                play
+            }
             Some(key)
                 if let Some(local) = local.filter(|local| local.tonic == key.tonic)
                     && before.opening =>

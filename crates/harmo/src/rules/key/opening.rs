@@ -7,19 +7,84 @@
 //! Temperley's objection that a chromatic note does not eliminate a key in perception (p. 169) concerns a key
 //! already held, not the opening.
 
-use crate::score::slicing::Slice;
+use crate::engine::search::listener::alternative::{Alternative, is_on};
+use crate::score::lines::{Adjacent, onset_index, previous_in_line};
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
-use crate::theory::key::Key;
+use crate::theory::key::{Key, Mode};
 
 /// Reports whether the key's scale holds every note sounding in the slice.
 pub fn holds_notes(key: Key, slice: &Slice) -> bool {
     slice.notes.iter().all(|note| key.is_scale_tone(note.tpc))
 }
 
-/// Reports whether the key's scale holds every note sounding from the first slice up to slice `last`.
+/// Reports whether the notes heard up to slice `last` leave the key possible at the opening: no slice up to it
+/// rules the key out (`rules_out_at`).
 pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
-    slices.iter().take(last + 1).all(|slice| holds_notes(key, slice))
+    if !is_on(Alternative::OpeningChromaticTone) {
+        return slices.iter().take(last + 1).all(|slice| holds_notes(key, slice));
+    }
+    let tonic = first_tonic(key, slices, last);
+    (0..=last.min(slices.len().saturating_sub(1))).all(|index| !rules_out(key, slices, index, tonic))
 }
+
+/// Reports whether the notes heard at slice `index` rule the key out at the opening: a note outside its scale
+/// sounds there. With `Alternative::OpeningChromaticTone`, a note outside the scale heard after the key's tonic
+/// triad has sounded with its root in the bass is a chromatic tone in the key, as the chromatic notes of
+/// Temperley's figure 7.1a "do not prevent a strong implication of C major" (2001, p. 169); a chromatic neighbour
+/// or passing tone, or the leading tone of an applied chord, moves by half step to a note of the key (Kostka, Payne
+/// and Almén 2023, pp. 196, 256). It rules the key out only where its line goes on for three notes without reaching
+/// the note of the scale a half step from it, at the third of them (`FOLLOWERS`).
+pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
+    if !is_on(Alternative::OpeningChromaticTone) {
+        return !holds_notes(key, &slices[index]);
+    }
+    rules_out(key, slices, index, first_tonic(key, slices, index))
+}
+
+/// The first slice up to `last` at which the notes state the key's tonic triad (`states_tonic`): in root position
+/// with its third sounding, the fifth, often left out, not required (Kostka, Payne and Almén 2023, p. 82), or
+/// whole over another of its members, as the tonic in first inversion that opens Mozart's K. 576/iii.
+pub fn first_tonic(key: Key, slices: &[Slice], last: usize) -> Option<usize> {
+    let quality = if key.mode == Mode::Major { Quality::Major } else { Quality::Minor };
+    let tonic = Chord::new(key.tonic, quality);
+    slices.iter().take(last + 1).position(|slice| {
+        let sounds = |tpc| slice.notes.iter().any(|n| n.tpc == tpc);
+        let (third, fifth) =
+            (sounds(tonic.root + quality.template()[1]), sounds(tonic.root + quality.template()[2]));
+        third && (states_tonic(tonic, slice, true) || fifth && states_tonic(tonic, slice, false))
+    })
+}
+
+fn rules_out(key: Key, slices: &[Slice], index: usize, tonic: Option<usize>) -> bool {
+    let chromatic = |note: &SliceNote| !key.is_scale_tone(note.tpc);
+    let tolerated = |at: usize, note: &SliceNote| tonic.is_some_and(|t| t < onset_index(slices, at, note));
+    let slice = &slices[index];
+    if slice.notes.iter().any(|note| chromatic(note) && !tolerated(index, note)) {
+        return true;
+    }
+    let resolves = |from: &SliceNote, to: &SliceNote| (from.midi - to.midi).abs() == 1 && !chromatic(to);
+    slice.notes.iter().filter(|note| note.attacked).any(|note| {
+        // The note and the notes of its line before it, latest first, back to the one it is the last follower of.
+        let mut line = vec![(index, *note)];
+        while line.len() <= FOLLOWERS {
+            let (at, last) = line[line.len() - 1];
+            let Adjacent::Note { slice, index } = previous_in_line(slices, at, &last) else { return false };
+            let before = slices[slice].notes[index];
+            if before.midi == last.midi {
+                return false;
+            }
+            line.push((slice, before));
+        }
+        let (at, tone) = line[FOLLOWERS];
+        chromatic(&tone) && tolerated(at, &tone) && !line[..FOLLOWERS].iter().any(|(_, n)| resolves(&tone, n))
+    })
+}
+
+/// How many notes of its line a chromatic tone at the opening may go on for before it reaches the note of the
+/// key's scale a half step from it: an arpeggiated texture may reach it only at its third note, as the seventh G♭ of
+/// a diminished seventh chord over C goes G♭–E♭–D♭–F in the left hand of Emilie Mayer's op. 7/1, m. 1.
+const FOLLOWERS: usize = 3;
 
 /// Reports whether the notes sounding in the slice state the tonic triad `chord`, so that a sign heard there is heard
 /// in the notes and not only in one history's reading of them (docs/design/listener-state.md, "The key at the
