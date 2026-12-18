@@ -538,6 +538,17 @@ pub const NONE_BORNE_OUT: Condition = condition(
     "offer::pool::leave_out_pasts_sharpened",
 );
 
+/// Where the notes bear out no reading of the moment in full, the readings over the bass heard whose root has sounded
+/// are offered (with `listener_offer_by_root`).
+pub const BY_ROOT: Condition = condition(
+    "where the notes bear out no reading of the moment in full, they still bear out, as far as they go, the readings \
+     whose bass is the bass heard and whose root has sounded in the slice, its beat or its chord's span, and only those \
+     are offered",
+    Basis::Decision(24),
+    Some("KPA p. 43"),
+    "offer::pool::leave_out_pasts_sharpened",
+);
+
 /// A reading names its bass: it is held over the bass heard, or the member heard under a nonchord tone in the bass.
 pub const BASS_HEARD: Condition = condition(
     "the bass names the inversion: a reading of the moment is named over the bass heard there, or over its chord's member last heard lowest under a nonchord tone in the bass",

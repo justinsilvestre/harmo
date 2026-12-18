@@ -1481,11 +1481,7 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
         let at = music.place(target.at);
         let every = record.onward.iter().rfind(|o| o.slice > target.at).is_some_and(|o| o.states == o.held);
         let who = if every { "every interpretation" } else { "an interpretation" };
-        let borne = match record.any_borne_out {
-            Some(false) => None,
-            _ => Some(where_borne(record, music)),
-        };
-        let (clause, condition) = offer_clause(step, &target.reading, (borne.as_deref(), &at, &until), who);
+        let (clause, condition) = offer_clause(step, record, (&where_borne(record, music), &at, &until), who);
         return vec![line(&format!("Offered because {clause}"), &condition)];
     }
     debug_assert!(!is_offered);
@@ -1495,29 +1491,50 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
 /// Why the offering at the report point gave the reading of the moment `target.at`, by the step of the offering that
 /// added it, as a clause with its condition: "an interpretation still followed at m. 21, beat 1 includes this reading of
 /// m. 19, beat 1, and the chord's bass and identifying notes, B♭ and D, sound at m. 19, beat 1, in its beat or over
-/// the chord". `borne` says where they sound; none where the notes bear out no reading of the moment, so that the
-/// offering left none out by them.
+/// the chord". `borne` says where they sound. Where the notes bear out no reading of the moment in full, it says what the
+/// offering did instead: offered the readings over the bass heard whose root has sounded, or left none out.
 fn offer_clause(
     step: &str,
-    label: &Label,
-    (borne, at, until): (Option<&str>, &str, &str),
+    record: &Record,
+    (borne, at, until): (&str, &str, &str),
     who: &str,
 ) -> (String, Condition) {
-    let (sound, condition) = match borne {
-        Some(borne) => (
-            format!(
-                "the chord's bass and identifying notes, {}, sound {borne}",
-                listed(&identifying_notes(label))
-            ),
+    let label = &record.target.reading;
+    let notes = identifying_notes(label);
+    let (sound, condition) = match (record.any_borne_out, record.any_by_root) {
+        (Some(false), Some(true)) => {
+            let mut notes = vec![words::pitch(label.bass())];
+            let root = words::pitch(label.chord().root);
+            if !notes.contains(&root) {
+                notes.push(root);
+            }
+            (
+                format!(
+                    "the chord's bass and root, {}, sound {borne}; the notes bear out no reading of {at} in full, so \
+                     the readings over the bass heard whose root has sounded are offered, and the notes not yet heard \
+                     are what is open",
+                    listed(&notes)
+                ),
+                words::stated(c::BY_ROOT),
+            )
+        }
+        (Some(false), by_root) => {
+            let nor = match by_root {
+                Some(false) => " nor any reading over the bass heard whose root has sounded",
+                _ => "",
+            };
+            (
+                format!(
+                    "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
+                     reading of {at}{nor}, so they leave none out, and every reading whose key is in force is offered",
+                    listed(&notes)
+                ),
+                words::stated(c::NONE_BORNE_OUT),
+            )
+        }
+        _ => (
+            format!("the chord's bass and identifying notes, {}, sound {borne}", listed(&notes)),
             words::stated(c::BORNE_OUT),
-        ),
-        None => (
-            format!(
-                "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
-                 reading of {at}, so they leave none out, and every reading whose key is in force is offered",
-                listed(&identifying_notes(label))
-            ),
-            words::stated(c::NONE_BORNE_OUT),
         ),
     };
     match step {

@@ -268,6 +268,16 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::OpeningLocalAmbiguous, v != 0.0),
     },
     Setting {
+        name: "listener_offer_by_root",
+        get: |c| alternative_switch(c, Alternative::OfferByRoot),
+        set: |c, v| set_alternative(c, Alternative::OfferByRoot, v != 0.0),
+    },
+    Setting {
+        name: "listener_tonic_arrival",
+        get: |c| alternative_switch(c, Alternative::TonicArrivalProposed),
+        set: |c, v| set_alternative(c, Alternative::TonicArrivalProposed, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

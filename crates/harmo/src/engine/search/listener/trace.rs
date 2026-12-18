@@ -468,6 +468,15 @@ pub fn offer_entry(now: usize, label: Label, spans: Vec<(usize, usize, bool, boo
     });
 }
 
+/// Records, where the notes bear out no reading of the moment `now`, whether they bear out any as far as they go.
+pub fn offer_by_root(now: usize, any_by_root: bool) {
+    with_record(|record| {
+        if now == record.target.at {
+            record.any_by_root = Some(any_by_root);
+        }
+    });
+}
+
 /// Records whether the offering left out a reading of the moment `now` as a seventh chord whose root or seventh has
 /// not sounded.
 pub fn offer_lacks(now: usize, label: Label, lacks: bool) {

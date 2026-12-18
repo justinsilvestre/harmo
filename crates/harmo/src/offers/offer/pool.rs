@@ -7,7 +7,7 @@ use crate::engine::model::{Function, KeyHypothesisId};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::evidence::notes::{MomentNotes, chord_span};
+use crate::offers::evidence::notes::{MomentNotes, chord_span, states_no_chord};
 use crate::theory::label::Label;
 use every_past::pasts_into;
 pub use futures::{ChordEnd, Futures};
@@ -273,7 +273,32 @@ impl OfferPool {
             })
             .collect();
         let any_borne_out = borne.iter().flatten().any(|&borne| borne);
+        let by_root = !any_borne_out && is_on(Alternative::OfferByRoot) && !states_no_chord(heard);
+        let rooted: Vec<Vec<bool>> = match by_root {
+            true => (entries.iter().zip(&in_play))
+                .map(|(entry, in_play)| {
+                    let spans = entry.spans.iter().zip(in_play);
+                    spans
+                        .map(|(span, &in_play)| {
+                            in_play && notes.bear_out_root_over(heard, &entry.label, (span.start, span.end))
+                        })
+                        .collect()
+                })
+                .collect(),
+            false => Vec::new(),
+        };
+        let any_rooted = rooted.iter().flatten().any(|&rooted| rooted);
+        if any_rooted && crate::engine::search::listener::fires::is_on() {
+            let leaves_out = (rooted.iter().flatten()).zip(in_play.iter().flatten()).any(|(&r, &p)| p && !r);
+            if leaves_out {
+                let at = heard.slices()[heard.now()].start;
+                crate::engine::search::listener::fires::print("offer_by_root", at, at, None);
+            }
+        }
         if crate::engine::search::listener::trace::is_on() {
+            if by_root {
+                crate::engine::search::listener::trace::offer_by_root(heard.now(), any_rooted);
+            }
             for (entry, in_play) in entries.iter().zip(&in_play) {
                 let span = |(span, &in_play): (&Span, &bool)| {
                     (span.start, span.end, in_play, is_borne_out(entry.label, (span.start, span.end)))
@@ -289,10 +314,11 @@ impl OfferPool {
         }
         let mut kept: Vec<(KeyHypothesisId, Option<Label>)> = Vec::new();
         let mut members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>> = FastHashMap::default();
-        for ((entry, borne), in_play) in entries.iter().zip(borne).zip(in_play) {
-            let passes = match any_borne_out {
-                true => borne,
-                false => in_play,
+        for (i, ((entry, borne), in_play)) in entries.iter().zip(borne).zip(in_play).enumerate() {
+            let passes = match (any_borne_out, any_rooted) {
+                (true, _) => borne,
+                (false, true) => rooted[i].clone(),
+                (false, false) => in_play,
             };
             let along: Vec<u8> = entry
                 .spans

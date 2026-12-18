@@ -139,6 +139,13 @@ pub enum Alternative {
     /// With `ChangeOutlasts`, the reading the design leaves open: the chord is ruled out only where the other chord
     /// has lasted more than twice as long as the chord before was heard before it.
     ChangeOutlastsTwice = 34359738368,
+    /// Decision 24: where the notes bear out no reading of the moment, the readings over the bass heard whose root
+    /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
+    /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.
+    OfferByRoot = 1 << 36,
+    /// The tonic is proposed where the bass leaves a dominant's root for the note a fifth below it, under the
+    /// dominant's notes held over as suspensions (Kostka, Payne and Almén 2023, pp. 198, 211).
+    TonicArrivalProposed = 1 << 37,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
