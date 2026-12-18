@@ -47,6 +47,9 @@ pub fn rule_out(
     let fits =
         |s: &Stated| !is_opening(s) || is_first(s) || !rules_out_at(s.1.0.play.established, slices, index);
     let undone = !stated.is_empty() && !stated.iter().any(fits);
+    if super::fires::is_on() && is_on(Alternative::OpeningChromaticTone) && !undone {
+        print_chromatic_kept(&stated, (slices, index), &fits);
+    }
     let tonicizing = match is_on(Alternative::OpeningTonicization) && settled.is_empty() {
         true => first_heard(&stated, (slices, index), &fits),
         false => None,
@@ -128,4 +131,25 @@ fn tonicizes(first: Key, key: Key, (slices, index): (&[Slice], usize)) -> bool {
         && is_diatonic_chord(Chord::new(key.tonic, quality), first)
         && !first.is_scale_tone(key.tonic + 5)
         && holds_notes_so_far(key, slices, index)
+}
+
+/// Prints each opening reading that a chromatic tone heard in it leaves possible where the notes sounding at the
+/// slice lie outside its scale (`Alternative::OpeningChromaticTone`).
+fn print_chromatic_kept(
+    stated: &[Stated],
+    (slices, index): (&[Slice], usize),
+    fits: &dyn Fn(&Stated) -> bool,
+) {
+    use crate::rules::key::opening::holds_notes;
+    let mut keys: Vec<Key> = stated
+        .iter()
+        .filter(|s| s.1.0.play.opening && !s.1.0.play.first && fits(s))
+        .map(|s| s.1.0.play.established)
+        .filter(|&key| !holds_notes(key, &slices[index]))
+        .collect();
+    keys.sort();
+    keys.dedup();
+    for key in keys {
+        super::fires::print("opening_chromatic_keeps", slices[index].start, slices[index].start, Some(key));
+    }
 }

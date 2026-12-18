@@ -34,7 +34,8 @@ pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
 /// Temperley's figure 7.1a "do not prevent a strong implication of C major" (2001, p. 169); a chromatic neighbour
 /// or passing tone, or the leading tone of an applied chord, moves by half step to a note of the key (Kostka, Payne
 /// and Almén 2023, pp. 196, 256). It rules the key out only where its line goes on for three notes without reaching
-/// the note of the scale a half step from it, at the third of them (`FOLLOWERS`).
+/// the note of the scale a half step from it, at the third of them (`FOLLOWERS`), or where the notes sounding with it
+/// state a triad holding it that is no chromatic chord of the key (`states_foreign_triad`).
 pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
     if !is_on(Alternative::OpeningChromaticTone) {
         return !holds_notes(key, &slices[index]);
@@ -63,22 +64,66 @@ fn rules_out(key: Key, slices: &[Slice], index: usize, tonic: Option<usize>) -> 
     if slice.notes.iter().any(|note| chromatic(note) && !tolerated(index, note)) {
         return true;
     }
+    if states_foreign_triad(key, slice) {
+        return true;
+    }
     let resolves = |from: &SliceNote, to: &SliceNote| (from.midi - to.midi).abs() == 1 && !chromatic(to);
     slice.notes.iter().filter(|note| note.attacked).any(|note| {
-        // The note and the notes of its line before it, latest first, back to the one it is the last follower of.
+        // The note and the notes of its line before it, each a new pitch, latest first, back to the one it is the
+        // last follower of; a note struck again at its pitch goes on as the same tone.
         let mut line = vec![(index, *note)];
         while line.len() <= FOLLOWERS {
-            let (at, last) = line[line.len() - 1];
-            let Adjacent::Note { slice, index } = previous_in_line(slices, at, &last) else { return false };
+            let last = line.len() - 1;
+            let (at, tone) = line[last];
+            let Adjacent::Note { slice, index } = previous_in_line(slices, at, &tone) else { return false };
             let before = slices[slice].notes[index];
-            if before.midi == last.midi {
-                return false;
+            match before.midi == tone.midi {
+                true if last == 0 => return false,
+                true => line[last] = (slice, before),
+                false => line.push((slice, before)),
             }
-            line.push((slice, before));
         }
         let (at, tone) = line[FOLLOWERS];
         chromatic(&tone) && tolerated(at, &tone) && !line[..FOLLOWERS].iter().any(|(_, n)| resolves(&tone, n))
     })
+}
+
+/// Whether the notes sounding state whole a major, minor or diminished triad holding a note outside the key's
+/// scale that is no chromatic chord of the key: an applied dominant or leading-tone triad of a degree whose own
+/// triad is major or minor (Kostka, Payne and Almén 2023, pp. 256, 273), a triad borrowed from the parallel
+/// mode (p. 357), or the Neapolitan (p. 364). Such a triad is a chord of another key, as F♯–A♯–C♯ after a C major
+/// tonic is no chord of C major.
+fn states_foreign_triad(key: Key, slice: &Slice) -> bool {
+    let sounds = |tpc| slice.notes.iter().any(|note| note.tpc == tpc);
+    let qualities = [Quality::Major, Quality::Minor, Quality::Diminished];
+    slice.notes.iter().any(|root| {
+        qualities.iter().any(|&quality| {
+            let chord = Chord::new(root.tpc, quality);
+            let whole = quality.template().iter().all(|&i| sounds(chord.root + i));
+            let foreign = chord.members().any(|member| !key.is_scale_tone(member));
+            whole && foreign && !is_chromatic_chord(key, chord)
+        })
+    })
+}
+
+/// Whether the triad is a chromatic chord of the key (`states_foreign_triad`).
+fn is_chromatic_chord(key: Key, chord: Chord) -> bool {
+    let has_triad = |degree: i32| {
+        key.is_scale_tone(degree)
+            && degree != key.tonic
+            && [Quality::Major, Quality::Minor]
+                .iter()
+                .any(|&q| Chord::new(degree, q).members().all(|member| key.is_scale_tone(member)))
+    };
+    let other = Key::new(key.tonic, if key.mode == Mode::Major { Mode::Minor } else { Mode::Major });
+    let borrowed = chord.members().all(|member| other.is_scale_tone(member));
+    let applied = match chord.quality {
+        Quality::Major => has_triad(chord.root - 1),
+        Quality::Diminished => has_triad(chord.root - 5),
+        _ => false,
+    };
+    let neapolitan = chord.quality == Quality::Major && chord.root == key.tonic - 5;
+    borrowed || applied || neapolitan
 }
 
 /// How many notes of its line a chromatic tone at the opening may go on for before it reaches the note of the

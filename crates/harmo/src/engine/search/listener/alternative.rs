@@ -108,7 +108,8 @@ pub enum Alternative {
     LoweredSeventhPoints = 2147483648,
     /// Decision 4: at the opening, a note outside a key's scale, heard after that key's tonic triad has sounded
     /// with its root in the bass, is a chromatic tone in the key and rules it out only where its line goes on for
-    /// three notes without reaching the note of the scale a half step from it.
+    /// three notes without reaching the note of the scale a half step from it, or where it sounds in a whole triad
+    /// that is no chromatic chord of the key.
     OpeningChromaticTone = 1 << 48,
     /// Decision 4, with `OpeningChromaticTone`: a key's tonic after its dominant, where the dominant's leading tone
     /// lies outside the scale of the opening reading whose tonic triad sounded first and that reading holds the key's

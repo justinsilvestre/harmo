@@ -397,7 +397,15 @@ impl One {
         let local_ambiguous = is_on(Alternative::OpeningLocalAmbiguous) && is_ambiguous(before.lead, &heard);
         match cadence {
             Some(key) if before.opening && local_ambiguous && local.is_some_and(|l| l.tonic == key.tonic) => {
-                print_ambiguous(key, (slices, start, at));
+                if crate::engine::search::listener::fires::is_on() {
+                    let (from, to) = (slices[start].start, slices[at].start);
+                    crate::engine::search::listener::fires::print(
+                        "opening_local_ambiguous",
+                        from,
+                        to,
+                        Some(key),
+                    );
+                }
                 play
             }
             Some(key)
