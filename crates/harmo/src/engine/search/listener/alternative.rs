@@ -106,6 +106,15 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
+    /// With `BassAfterRest`: where the bass's line rests just before the bass, the bass before is the bass as heard,
+    /// the lowest note of the slice before where it stops as the bass is struck and sounds in another line of the
+    /// bass's part, as another voice of the same keyboard part.
+    BassHeardSamePart = 4294967296,
+    /// With `BassAfterRest`, as `BassHeardSamePart` with the lowest note before in a line of any part.
+    BassHeardAnyPart = 8589934592,
+    /// Decision 9: a passing or neighbor chord over a bass struck by step that lasts longer than the chord before
+    /// was heard before it rules that chord out: it is no embellishment of it.
+    ChangeOutlasts = 17179869184,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

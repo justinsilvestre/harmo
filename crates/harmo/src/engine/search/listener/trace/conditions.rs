@@ -231,6 +231,13 @@ fn of_ruled(ruled: Ruled) -> Condition {
             Some("KPA pp. 137, 140"),
             code,
         ),
+        Ruled::ChangeOutlasts => condition(
+            "the notes state another chord while this one continues, over a bass that came to it by step, and that \
+             chord has lasted longer than this one was heard before it, so it is no passing or neighbor chord",
+            Decision(9),
+            Some("KPA p. 661; B&S p. 320"),
+            code,
+        ),
         Ruled::TonicBass => condition(
             "the bass leaps from this dominant's root to the note a fifth below, where the tonic begins, and does \
              not move on by step, so it is neither pedal nor anticipation of the chord",

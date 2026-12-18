@@ -30,7 +30,7 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::fires;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::nonchord_tone::{Motion, motion};
-use crate::score::lines::{Adjacent, previous_across_rest, previous_in_line};
+use crate::score::lines::{Adjacent, is_same_line, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 
@@ -49,6 +49,12 @@ pub fn follow(
         let other = another_chord(slice, chord, false);
         let is_held = bass.midi == change.bass || !bass.attacked;
         let returns = other.is_none() && returns(slice, chord, change.other);
+        if !returns && outlasts(context, change) {
+            if fires::is_on() {
+                fires::print_chord("change_outlasts_rules", slice.start, chord);
+            }
+            return Err(Ruled::ChangeOutlasts);
+        }
         return match (returns, is_held) {
             (true, _) => Ok(None),
             (false, true) => Ok(Some(ChangeInPlay { other: change.other | other.unwrap_or(0), ..change })),
@@ -56,10 +62,29 @@ pub fn follow(
         };
     }
     let Some(other) = another_chord(slice, chord, true) else { return Ok(None) };
+    let mut passing_since = 0;
     if bass.attacked {
-        approach(context, bass)?;
+        let moved = approach(context, bass)?;
+        if moved && is_on(Alternative::ChangeOutlasts) {
+            passing_since = context.index as u32;
+        }
     }
-    Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other }))
+    Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other, passing_since }))
+}
+
+/// Reports whether a passing or neighbor chord in play has lasted longer than the chord it would embellish was
+/// heard before it: a passing chord is "inserted between two more structurally important chords" (KPA p. 661),
+/// and such chords "often appear in metrically weak positions" (B&S p. 320), so one that outlasts the chord
+/// before is no embellishment of it (`listener_change_outlasts`).
+fn outlasts(context: &ChordSliceContext, change: ChangeInPlay) -> bool {
+    if change.passing_since == 0 || change.from_start {
+        return false;
+    }
+    let slices = context.slices;
+    let since = slices[change.passing_since as usize].start;
+    let heard_before = since - slices[context.start.min(change.passing_since as usize)].start;
+    let lasted = context.slice.start + context.slice.duration - since;
+    lasted > heard_before + 1e-6
 }
 
 /// How the bass before is read where the bass's line rests just before the bass (decision 9).
@@ -73,15 +98,33 @@ pub enum AfterRest {
     /// The line's last note before the rest where the bass is struck again at its pitch, as a pedal point "may
     /// also contain rests" (KPA p. 211); otherwise no note.
     SamePitch,
+    /// The bass as heard: the lowest note of the slice before, where it stops as the bass is struck and sounds in
+    /// another line of the bass's own part (with `Heard::AnyPart`, of any part); otherwise no note.
+    Heard(Joined),
+}
+
+/// Which lines may sound the bass as heard just before a bass whose own line rests (`AfterRest::Heard`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Joined {
+    /// Another line of the bass's part, as another voice of a keyboard part.
+    SamePart,
+    /// Any line.
+    AnyPart,
 }
 
 impl AfterRest {
     /// The reading that the trial settings choose.
     pub fn chosen() -> AfterRest {
-        match (is_on(Alternative::BassPedalRest), is_on(Alternative::BassAfterRest)) {
-            (true, _) => AfterRest::SamePitch,
-            (false, true) => AfterRest::NoNote,
-            (false, false) => AfterRest::SliceBefore,
+        let joined = match (is_on(Alternative::BassHeardAnyPart), is_on(Alternative::BassHeardSamePart)) {
+            (true, _) => Some(Joined::AnyPart),
+            (false, true) => Some(Joined::SamePart),
+            (false, false) => None,
+        };
+        match (is_on(Alternative::BassPedalRest), is_on(Alternative::BassAfterRest), joined) {
+            (true, _, _) => AfterRest::SamePitch,
+            (false, true, Some(joined)) => AfterRest::Heard(joined),
+            (false, true, None) => AfterRest::NoNote,
+            (false, false, _) => AfterRest::SliceBefore,
         }
     }
 }
@@ -101,12 +144,23 @@ pub fn bass_before(
         (_, AfterRest::SamePitch) => {
             line_before(slices, index, bass).filter(|before| before.midi == bass.midi)
         }
+        (_, AfterRest::Heard(joined)) => heard_before(slices, index, bass, joined),
     }
 }
 
+/// Returns the bass as heard just before the bass struck at slice `index`, whose own line rests there: the lowest
+/// note of the slice before, where it stops as the bass is struck and its line may be heard as the bass's.
+fn heard_before(slices: &[Slice], index: usize, bass: &SliceNote, joined: Joined) -> Option<SliceNote> {
+    let before = *slices.get(index.checked_sub(1)?)?.bass()?;
+    let goes_on =
+        slices[index].notes.iter().any(|n| is_same_line(n, &before) && n.midi == before.midi && !n.attacked);
+    let is_joined = joined == Joined::AnyPart || before.part == bass.part;
+    (is_joined && !goes_on).then_some(before)
+}
+
 /// Returns why the bass struck where the notes state another chord is no passing or neighbor tone and no pedal
-/// point, if it came to its pitch by neither step nor the same tone.
-fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<(), Ruled> {
+/// point, if it came to its pitch by neither step nor the same tone; otherwise whether it came by step.
+fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<bool, Ruled> {
     let (slices, index) = (context.slices, context.index);
     let after_rest = AfterRest::chosen();
     let is_step_or_held = |after_rest| {
@@ -114,16 +168,21 @@ fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<(), Ruled> 
             .is_some_and(|before| matches!(motion(&before, bass), Motion::Same | Motion::Step(_)))
     };
     let is_kept = is_step_or_held(after_rest);
-    if fires::is_on()
-        && after_rest != AfterRest::SliceBefore
-        && is_kept != is_step_or_held(AfterRest::SliceBefore)
-    {
-        let kind = if is_kept { "bass_after_rest_keeps" } else { "bass_after_rest_rules" };
-        fires::print_chord(kind, context.slice.start, context.chord);
+    if fires::is_on() {
+        if let AfterRest::Heard(_) = after_rest {
+            if is_kept != is_step_or_held(AfterRest::NoNote) {
+                fires::print_chord("bass_heard_keeps", context.slice.start, context.chord);
+            }
+        } else if after_rest != AfterRest::SliceBefore && is_kept != is_step_or_held(AfterRest::SliceBefore) {
+            let kind = if is_kept { "bass_after_rest_keeps" } else { "bass_after_rest_rules" };
+            fires::print_chord(kind, context.slice.start, context.chord);
+        }
     }
     let rests = !matches!(previous_in_line(slices, index, bass), Adjacent::Note { .. });
+    let by_step = bass_before(slices, index, bass, after_rest)
+        .is_some_and(|before| matches!(motion(&before, bass), Motion::Step(_)));
     match (is_kept, rests && after_rest != AfterRest::SliceBefore) {
-        (true, _) => Ok(()),
+        (true, _) => Ok(by_step),
         (false, true) => Err(Ruled::ChangeAfterRest),
         (false, false) => Err(Ruled::ChangeByLeap),
     }
@@ -142,7 +201,7 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
 pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
     let bass = context.slice.bass()?;
     let other = another_chord(context.slice, context.chord, false)?;
-    Some(ChangeInPlay { bass: bass.midi, from_start: true, other })
+    Some(ChangeInPlay { bass: bass.midi, from_start: true, other, passing_since: 0 })
 }
 
 /// Returns whether the notes of the slice bring `chord` back after the other chord, whose members' pitch

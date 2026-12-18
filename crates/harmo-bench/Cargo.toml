@@ -24,3 +24,8 @@ path = "tests/lib.rs"
 [[test]]
 name = "listener_tonic_bass"
 path = "tests/listener_tonic_bass.rs"
+
+# A passing or neighbor chord that outlasts the chord before, alone in its process for the same reason.
+[[test]]
+name = "listener_change_outlasts"
+path = "tests/listener_change_outlasts.rs"
