@@ -36,7 +36,7 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::memory::key::KeyHeld;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
-use crate::score::slicing::Slice;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
 
@@ -277,8 +277,28 @@ pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: 
         true => chord_start(slices, index, &gives_way),
         false => index,
     };
-    let heard = (first..index).chain(ahead).flat_map(|at| &slices[at].notes);
-    foreign.all(|member| heard.clone().any(|note| note.tpc == member))
+    let bare = is_on(Alternative::SignChromaticTone);
+    let counts =
+        |at: usize, note: &SliceNote| !bare || !is_bare_chromatic_tone(chord, (slices, at), note, end);
+    let heard =
+        (first..index).chain(ahead).flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
+    foreign.all(|member| heard.clone().any(|(at, note)| note.tpc == member && counts(at, note)))
+}
+
+/// Reports whether a note is a chromatic passing or neighbor tone in its line, heard up to `until`, with no other
+/// member of the chord sounding beside it: "nonessential chromaticism", which leaves the harmony as it is, against
+/// the A♯s that "belong to an F♯ major triad" (Kostka, Payne and Almén 2023, pp. 255–256). With
+/// `listener_sign_chromatic_tone`, such a note is no accidental of the chord.
+fn is_bare_chromatic_tone(
+    chord: Chord,
+    (slices, at): (&[Slice], usize),
+    note: &SliceNote,
+    until: f64,
+) -> bool {
+    let line = crate::rules::chord::nonchord_tone::NoteLine::heard_until(slices, at, note, until);
+    let other_member =
+        |other: &&SliceNote| other.tpc != note.tpc && chord.member_index_enharmonic(other.tpc).is_some();
+    line.is_chromatic_tone() && !slices[at].notes.iter().any(|other| other_member(&other))
 }
 
 /// Returns the slice where the chord's notes sounding at `index` began: the latest new harmony at or before it,

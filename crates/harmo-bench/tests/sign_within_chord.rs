@@ -1,6 +1,8 @@
 //! The notes of a chord foreign to the key held count toward a sign only while the chord sounds
-//! (`listener_sign_within_chord`, docs/design/listener-state.md, decision 44), checked on real places where an
-//! applied chord's only foreign member is first struck after the next harmony has begun.
+//! (`listener_sign_within_chord`), and not as a chromatic passing or neighbor tone that no other member of the chord
+//! sounds beside (`listener_sign_chromatic_tone`; docs/design/listener-state.md, decision 44), checked on real
+//! places where an applied chord's only foreign member is first struck after the next harmony has begun, or only as
+//! such a tone.
 //!
 //! The setting is read by the rules process-wide, as every trial setting of the listener is, so these tests are
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests sign_within_chord`.
@@ -22,6 +24,8 @@ struct Place {
     chord: (&'static str, Quality),
     /// The key held, as tonic and mode.
     held: (&'static str, &'static str),
+    /// The setting tried.
+    setting: Alternative,
     /// Whether the foreign members sound with the setting off, and on.
     sound: (bool, bool),
 }
@@ -34,6 +38,7 @@ const PLACES: &[Place] = &[
         at: 63.5,
         chord: ("Bb", Quality::DominantSeventh),
         held: ("Bb", "major"),
+        setting: Alternative::SignWithinChord,
         sound: (true, false),
     },
     // Bach, chorale 107, m. 17, beat 2: D–F–A♭–C, read as viiø⁷/V in A♭ over C–E♭–G. Its D sounds only in the G major
@@ -43,12 +48,23 @@ const PLACES: &[Place] = &[
         at: 62.0,
         chord: ("D", Quality::HalfDiminishedSeventh),
         held: ("Ab", "major"),
+        setting: Alternative::SignWithinChord,
+        sound: (true, false),
+    },
+    // Beethoven, WoO 73, m. 17, beat 2.5: the melody alone runs A♭–A–B♭–B–C, read as viiø⁷/ii in B♭. Its B♮ is a
+    // chromatic passing tone sounding alone.
+    Place {
+        piece: "variations-and-grounds-beethoven-ludwig-van-woo-73",
+        at: 65.5,
+        chord: ("B", Quality::HalfDiminishedSeventh),
+        held: ("Bb", "major"),
+        setting: Alternative::SignChromaticTone,
         sound: (true, false),
     },
 ];
 
 #[test]
-fn a_foreign_member_first_struck_under_the_next_harmony_is_no_sign() {
+fn a_foreign_member_heard_only_outside_the_chord_is_no_sign() {
     if !is_evidence_run("sign within chord") {
         return;
     }
@@ -59,7 +75,7 @@ fn a_foreign_member_first_struck_under_the_next_harmony_is_no_sign() {
         let chord = Chord::new(tpc_from_name(place.chord.0).unwrap(), place.chord.1);
         let held = Key::parse(place.held.0, place.held.1).unwrap();
         let sounds = |on: bool| {
-            alternative::set(if on { Alternative::SignWithinChord as u64 } else { 0 });
+            alternative::set(if on { place.setting as u64 } else { 0 });
             let sounds = sounds_foreign_members(chord, held, &slices, at);
             alternative::set(0);
             sounds

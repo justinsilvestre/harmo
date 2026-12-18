@@ -216,6 +216,19 @@ impl NoteLine {
             && matches!(steps, (Motion::Step(from_note), Motion::Step(from_leap)) if from_note != from_leap)
     }
 
+    /// Returns whether the note is a chromatic passing or neighbor tone: a passing or neighboring tone whose line
+    /// moves into or out of it by a chromatic semitone, to or from the same letter, as B♭–B♮–C (Kostka, Payne and
+    /// Almén 2023, p. 187).
+    pub fn is_chromatic_tone(&self) -> bool {
+        let chromatic = |other: &SliceNote| {
+            letter_index(other.tpc) == letter_index(self.note.tpc) && (other.midi - self.note.midi).abs() == 1
+        };
+        let kind = self.moving_kind();
+        matches!(kind, Some(NonchordKind::PassingTone | NonchordKind::NeighboringTone))
+            && (self.previous.as_ref().is_some_and(chromatic)
+                || self.following.first().is_some_and(chromatic))
+    }
+
     /// Returns whether the line goes on past the look-ahead after the notes followed.
     pub fn goes_on_beyond(&self) -> bool {
         self.end == Motion::Beyond

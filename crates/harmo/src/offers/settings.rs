@@ -242,6 +242,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::SignFromChordStart, v != 0.0),
     },
     Setting {
+        name: "listener_sign_chromatic_tone",
+        get: |c| alternative_switch(c, Alternative::SignChromaticTone),
+        set: |c, v| set_alternative(c, Alternative::SignChromaticTone, v != 0.0),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,

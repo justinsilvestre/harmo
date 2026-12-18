@@ -63,11 +63,12 @@ pub fn print_entry(kind: &str, at: f64) {
 
 /// The trial settings whose conditions can be traced by working each state out again with the setting switched:
 /// where the run has the setting on, it is switched off, and the other way round.
-const SWITCHED: [(&str, Alternative); 4] = [
+const SWITCHED: [(&str, Alternative); 5] = [
     ("diatonic_dominant", Alternative::DiatonicDominantSign),
     ("six_four_sign", Alternative::SixFourLasts),
     ("dominant_key", Alternative::DominantKeyLapses),
     ("sign_within_chord", Alternative::SignWithinChord),
+    ("sign_chromatic_tone", Alternative::SignChromaticTone),
 ];
 
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic

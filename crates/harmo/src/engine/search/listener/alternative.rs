@@ -112,6 +112,9 @@ pub enum Alternative {
     /// With `SignWithinChord`: they count from where the chord's notes began as well, back to the new harmony
     /// that began them, within the look-ahead before the slice.
     SignFromChordStart = 1 << 53,
+    /// A chord's note foreign to the key held counts toward a sign only where it sounds otherwise than as a chromatic
+    /// passing or neighbor tone with no other member of the chord sounding beside it (KPA pp. 187, 255–256).
+    SignChromaticTone = 1 << 54,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
