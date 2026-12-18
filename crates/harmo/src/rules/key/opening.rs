@@ -43,17 +43,34 @@ pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
     rules_out(key, slices, index, first_tonic(key, slices, index))
 }
 
-/// The first slice up to `last` at which the notes state the key's tonic triad (`states_tonic`): in root position
-/// with its third sounding, the fifth, often left out, not required (Kostka, Payne and Almén 2023, p. 82), or
-/// whole over another of its members, as the tonic in first inversion that opens Mozart's K. 576/iii.
+/// The slice up to `last` at which the notes state a tonic triad first, and the key it is the tonic of, where that
+/// key is `key`: the key whose tonic sounded first, a "primacy factor" at the beginning of a piece (Temperley 2001,
+/// p. 192), since a piece usually begins on its tonic (Caplin 2024, p. 7). A later triad in root position, as the
+/// dominant in the first bar, has no such standing.
 pub fn first_tonic(key: Key, slices: &[Slice], last: usize) -> Option<usize> {
-    let quality = if key.mode == Mode::Major { Quality::Major } else { Quality::Minor };
-    let tonic = Chord::new(key.tonic, quality);
-    slices.iter().take(last + 1).position(|slice| {
+    first_key(slices, last).filter(|&(_, first)| first == key).map(|(at, _)| at)
+}
+
+/// The first slice up to `last` at which the notes state a major or minor triad as a tonic (`states_tonic`): in root
+/// position with its third sounding, the fifth, often left out, not required (Kostka, Payne and Almén 2023, p. 82),
+/// or whole over another of its members, as the tonic in first inversion that opens Mozart's K. 576/iii; and the key
+/// whose tonic it is.
+pub fn first_key(slices: &[Slice], last: usize) -> Option<(usize, Key)> {
+    slices.iter().take(last + 1).enumerate().find_map(|(at, slice)| {
         let sounds = |tpc| slice.notes.iter().any(|n| n.tpc == tpc);
-        let (third, fifth) =
-            (sounds(tonic.root + quality.template()[1]), sounds(tonic.root + quality.template()[2]));
-        third && (states_tonic(tonic, slice, true) || fifth && states_tonic(tonic, slice, false))
+        let stated = |(root, quality): (i32, Quality)| {
+            let tonic = Chord::new(root, quality);
+            let (third, fifth) = (sounds(root + quality.template()[1]), sounds(root + quality.template()[2]));
+            third && (states_tonic(tonic, slice, true) || fifth && states_tonic(tonic, slice, false))
+        };
+        let candidates = slice.notes.iter().flat_map(|n| [(n.tpc, Quality::Major), (n.tpc, Quality::Minor)]);
+        candidates
+            .filter(|&c| stated(c))
+            .map(|(root, quality)| {
+                let mode = if quality == Quality::Major { Mode::Major } else { Mode::Minor };
+                (at, Key::new(root, mode))
+            })
+            .next()
     })
 }
 

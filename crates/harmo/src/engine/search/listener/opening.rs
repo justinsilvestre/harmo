@@ -7,7 +7,7 @@ use super::alternative::{Alternative, is_on};
 use super::state::ListenerState;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
-use crate::rules::key::opening::{first_tonic, holds_notes_so_far, rules_out_at};
+use crate::rules::key::opening::{first_key, holds_notes_so_far, rules_out_at};
 use crate::rules::key::sign::is_diatonic_chord;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
@@ -99,25 +99,19 @@ pub fn rule_out(
     (kept, ruled)
 }
 
-/// The opening reading still possible whose tonic triad sounded first with its root in the bass
-/// (`rules::key::opening::first_tonic`), among those that the slice's notes leave possible: a "primacy factor"
-/// at the beginning of a piece (Temperley 2001, p. 192).
+/// The key whose tonic triad the notes stated first (`rules::key::opening::first_key`), where it is still an opening
+/// reading that the slice's notes leave possible: a "primacy factor" at the beginning of a piece (Temperley 2001,
+/// p. 192).
 fn first_heard(
     stated: &[Stated],
     (slices, index): (&[Slice], usize),
     fits: &dyn Fn(&Stated) -> bool,
 ) -> Option<Key> {
-    let mut keys: Vec<Key> = stated
+    let (at, key) = first_key(slices, index)?;
+    let held = stated
         .iter()
-        .filter(|s| s.1.1.opening && s.1.0.play.opening && fits(s))
-        .map(|s| s.1.0.play.established)
-        .collect();
-    keys.sort();
-    keys.dedup();
-    keys.into_iter()
-        .filter_map(|key| first_tonic(key, slices, index).filter(|&at| at < index).map(|at| (at, key)))
-        .min_by_key(|&(at, key)| (at, key))
-        .map(|(_, key)| key)
+        .any(|s| s.1.1.opening && s.1.0.play.opening && s.1.0.play.established == key && fits(s));
+    (at < index && held).then_some(key)
 }
 
 /// Whether the tonic after its dominant that settles `key` is heard in the opening reading `first` as an applied
