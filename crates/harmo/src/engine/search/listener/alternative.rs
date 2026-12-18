@@ -139,6 +139,20 @@ pub enum Alternative {
     /// With `ChangeOutlasts`, the reading the design leaves open: the chord is ruled out only where the other chord
     /// has lasted more than twice as long as the chord before was heard before it.
     ChangeOutlastsTwice = 34359738368,
+    /// Decision 9: a chord kept through another chord the notes state must see that change settle before its
+    /// history opens a new chord: where a chord opens after a chord whose change is still in play, the history is
+    /// ruled out, unless the chord opening has the chord before's root, the chord before returning, or the bass
+    /// goes on by step in the direction it came to the other chord by, a passing chord between the two.
+    ChangeUnsettled = 1 << 38,
+    /// With `ChangeUnsettled`, the reading the sources leave open: a change over a held bass, a pedal point, need
+    /// not settle before a new chord opens.
+    ChangeUnsettledHeld = 1 << 39,
+    /// With `ChangeUnsettled`: a change at the chord's first slice need not settle before a new chord opens.
+    ChangeUnsettledStart = 1 << 40,
+    /// With `ChangeUnsettled`: the history may open a new chord wherever the bass leaves the other chord's bass by
+    /// step, in either direction, as a passing or neighbor tone is left (B&S pp. 128–129), not only on in the direction
+    /// it came by.
+    ChangeUnsettledStepAny = 1 << 41,
     /// Decision 24: where the notes bear out no reading of the moment, the readings over the bass heard whose root
     /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
     /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.
@@ -161,6 +175,17 @@ pub enum Alternative {
     /// With `PedalRoot`: it holds as well while a change in play from the chord's first slice goes on over the bass
     /// it began over, which then is the root of the chord stated, not of the chord held.
     PedalRootFromStart = 1 << 58,
+    /// Decision 38: a whole triad of the held seventh chord's members that lacks its root, sounding while the
+    /// root is silent, states another chord, as a triad with a note outside the chord does: neither root nor
+    /// seventh "can be omitted without losing the flavor of the seventh chord" (Kostka, Payne and Almén 2023,
+    /// p. 224). The leading-tone triad on a chord's third stays no change (decision 11).
+    ChangeRootless = 1 << 42,
+    /// Decision 38: the note outside the chord held may have been struck earlier in the chord and still sound,
+    /// where a note of the triad is struck at the slice that makes it whole (Burstein and Straus 2016, p. 125).
+    ChangeStruckEarlier = 1 << 43,
+    /// With `ChangeRootless`: where no note of the held chord's root sounds, a seventh above the root counts as a
+    /// note outside the chord in the test of a change, whatever the chord's quality (KPA pp. 219, 224).
+    ChangeSeventhRootless = 1 << 44,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

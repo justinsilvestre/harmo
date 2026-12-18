@@ -65,6 +65,9 @@ pub struct ChangeInPlay {
     /// With `listener_pedal_root`, whether the bass was held where the other chord came into play, so that the
     /// chord is kept over it as over a pedal; otherwise false.
     pub over_pedal: bool,
+    /// With `listener_change_unsettled`, the direction of the step by which the bass came to the other chord, up
+    /// (1) or down (-1); zero where it was held or the change came at the chord's first slice.
+    pub step: i8,
 }
 
 impl ChordListening {
