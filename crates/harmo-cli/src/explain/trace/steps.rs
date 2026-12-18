@@ -903,8 +903,8 @@ fn keys_held(record: &Record, keys: &KeysHeld, music: Music) -> String {
         format!(
             "{name}, the current key since {}, where {} {}",
             music.place(at),
-            c::confirmed().says,
-            cited(&c::confirmed())
+            c::CONFIRMED.says,
+            cited(&c::CONFIRMED)
         )
     } else {
         format!("{name}, the current key since {}", music.place(since))
@@ -1389,12 +1389,9 @@ fn held_key_clause(record: &Record, music: Music, start: usize) -> (String, Cond
     let confirmed = record.confirmed.iter().filter(|s| s.0 <= start && is_key(s.1)).map(|s| s.0).max();
     match (settled, confirmed) {
         (_, Some(at)) if settled.is_none_or(|s| s < at) => {
-            let clause = format!(
-                "{name} is the current key: at {}, {}",
-                music.where_sounding(at),
-                c::confirmed().says
-            );
-            (clause, c::confirmed())
+            let clause =
+                format!("{name} is the current key: at {}, {}", music.where_sounding(at), c::CONFIRMED.says);
+            (clause, c::CONFIRMED)
         }
         (Some(at), _) => {
             let way = record.settle_ways.iter().filter(|w| is_key(w.1) && w.0 <= at).max_by_key(|w| w.0);

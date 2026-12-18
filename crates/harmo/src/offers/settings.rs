@@ -232,16 +232,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::LoweredSeventhPoints, v != 0.0),
     },
     Setting {
-        name: "listener_before_until_heard",
-        get: |c| alternative_switch(c, Alternative::BeforeUntilHeard),
-        set: |c, v| set_alternative(c, Alternative::BeforeUntilHeard, v != 0.0),
-    },
-    Setting {
-        name: "listener_before_only_relative",
-        get: |c| alternative_switch(c, Alternative::BeforeOnlyRelative),
-        set: |c, v| set_alternative(c, Alternative::BeforeOnlyRelative, v != 0.0),
-    },
-    Setting {
         name: "listener_bass_struck_first",
         get: |c| alternative_switch(c, Alternative::BassStruckFirst),
         set: |c, v| set_alternative(c, Alternative::BassStruckFirst, v != 0.0),

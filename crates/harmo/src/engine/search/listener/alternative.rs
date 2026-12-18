@@ -106,13 +106,6 @@ pub enum Alternative {
     /// The point of modulation: a chord that a major key held reads only as borrowed by way of its lowered seventh
     /// degree (♭VII, ♭III, v), and that is diatonic in a closely related key, functions more naturally in that key.
     LoweredSeventhPoints = 2147483648,
-    /// Decision 7: a cadence that confirms the key in play keeps the key before in play beside it, and what is heard
-    /// next decides between them: the key before's tonic after its dominant brings it back as the key held, and the
-    /// music going on in the new key, or a key that comes into play and stays, ends it.
-    BeforeUntilHeard = 1 << 44,
-    /// With `BeforeUntilHeard`: the key before is kept only after a cadence in its relative or parallel key, the
-    /// keys that share its scale or its tonic.
-    BeforeOnlyRelative = 1 << 46,
     /// Decision 25: the bass of the moment's beat is a member of a reading's chord heard in the bass lower than every
     /// note in the bass before it in the beat, the bass struck first or a lower one after it, rather than the member
     /// lowest in register.
