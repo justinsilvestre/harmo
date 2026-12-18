@@ -23,9 +23,10 @@ use crate::rules::key::in_play::{
     settle_mode, sign_of_new_key, triad_mode,
 };
 use crate::rules::key::opening::{holds_notes_so_far, states_tonic};
-use crate::rules::key::sign::has_accidental_ahead;
+use crate::rules::key::sign::{has_accidental_ahead, sounds_foreign_members};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
+use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
 
 /// The keys in play for a listener at a moment: the key established, and the local tonics held possible beside it.
@@ -280,7 +281,10 @@ impl KeyPlay {
             .each()
             .flat_map(|possible| {
                 let replaced = one(possible, false);
-                let kept = within.then(|| one(possible, true)).filter(|kept| *kept != replaced);
+                // Only a key area holds a chord tonicized within it: a local tonic that is itself an applied
+                // chord's goal is a chord tonicized, not a key (KPA p. 256).
+                let area = possible.0.is_some() && possible.1 == Tonicized::No;
+                let kept = (within && area).then(|| one(possible, true)).filter(|kept| *kept != replaced);
                 std::iter::once(replaced).chain(kept)
             })
             .collect();
@@ -528,7 +532,7 @@ impl One {
                 let step = self
                     .in_play
                     .filter(|_| under_way)
-                    .and_then(|local| cadence_step(self.tonicized, local, heard));
+                    .and_then(|local| cadence_step(self.tonicized, local, self.established, heard));
                 match step {
                     Some(tonicized) => One { tonicized, ..self },
                     None => One { in_play: None, tonicized: Tonicized::No, ..self },
@@ -595,13 +599,16 @@ fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
 }
 
 /// Returns how far a cadential progression in the local tonic has gone as the chord `heard` begins, after the
-/// stage `stage` (`AtTonic` or `AtPreDominant`): a pre-dominant keeps it under way, and after a pre-dominant the
-/// key's cadential six-four or dominant stands as its applied chord; any other chord ends it. "The cadential
+/// stage `stage` (`AtTonic` or `AtPreDominant`): a pre-dominant of it that the key held `held` lacks, its notes
+/// foreign to the key held sounding, keeps it under way, and after a pre-dominant the key's cadential six-four or
+/// dominant stands as its applied chord; any other chord ends it. A pre-dominant the key held has too is as well
+/// heard going on in the key held: IV of the dominant's key is the key held's tonic. "The cadential
 /// progression ... begins with an initial tonic, ... moves to a pre-dominant, and then to the dominant" (Caplin
 /// 2024, p. 23).
-fn cadence_step(stage: Tonicized, local: Key, heard: &Heard) -> Option<Tonicized> {
+fn cadence_step(stage: Tonicized, local: Key, held: Key, heard: &Heard) -> Option<Tonicized> {
     let (chord, bass) = (heard.chord, heard.bass);
-    if is_pre_dominant(chord, local) {
+    let foreign = !is_diatonic(chord, held) && sounds_foreign_members(chord, held, heard.slices, heard.index);
+    if is_pre_dominant(chord, local) && foreign {
         return Some(Tonicized::AtPreDominant);
     }
     if stage != Tonicized::AtPreDominant {
