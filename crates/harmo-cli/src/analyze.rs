@@ -134,7 +134,7 @@ pub fn print_rules() {
             println!("        {}", param.provenance);
         }
     }
-    println!("\nmemory (what the rules read of the music heard so far; these score nothing):");
+    println!("\nmemory (what the rules read of the music heard so far):");
     for kind in harmo::memory::KINDS {
         println!("{}", kind.id);
         println!("    {}", kind.summary);
@@ -148,7 +148,7 @@ pub fn print_rules() {
     }
     for reader in harmo::readers::READERS {
         let topic = reader.topic.to_lowercase();
-        println!("\n{topic} reader (reads {}; scores nothing):", reader.reads);
+        println!("\n{topic} reader (reads {}):", reader.reads);
         for rule in reader.rules {
             println!("{}", rule.id);
             println!("    {}", rule.summary);

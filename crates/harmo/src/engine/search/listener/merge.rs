@@ -1,6 +1,6 @@
 //! One hypothesis per listener state: the first proposed of those that leave a state is held, and the others are
 //! kept as its pasts (principle 5 of docs/design/listener-state.md). No score decides which: the search that holds a
-//! listener state computes none ("What the model leaves to score"). With `Config::listener_key_set`, hypotheses
+//! listener state computes none ("What the model leaves unranked"). With `Config::listener_key_set`, hypotheses
 //! whose states differ only in their local tonic are one, and the state held holds the local tonics of all as one
 //! set (decision 18).
 

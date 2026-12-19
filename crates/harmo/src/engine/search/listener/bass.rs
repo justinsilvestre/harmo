@@ -6,9 +6,9 @@
 //! So each member that may be the bass (`Bass::possible`) is an answer, held as a hypothesis of its own for as
 //! long as the segment goes on, and counted as one reading with the others (`listener::reading`). Which answer a
 //! hypothesis holds follows from the notes alone, never from where its segment began, so histories that leave
-//! the same state stay alike after it. The bass rules no longer decide the bass: which answer is likelier is a
-//! tendency, left to score (docs/design/listener-state.md, "What the model leaves to score"), and no answer costs
-//! anything.
+//! the same state stay alike after it. The bass rules do not choose among the answers: which one is likelier is a
+//! tendency, which the model leaves unranked (docs/design/listener-state.md, "What the model leaves unranked"),
+//! and no answer costs anything.
 
 use crate::engine::bass::Bass;
 use crate::engine::hypothesis::Hypothesis;

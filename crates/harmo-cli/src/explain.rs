@@ -174,7 +174,7 @@ fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
             detail: format!(
                 "after each slice, the interpretations that leave the same listener state are held once, the first \
                  proposed, and the others are kept as its pasts; an interpretation leaves only where a condition \
-                 in the notes rules it out, never by score (principle 5, decision 31); {} were held after the \
+                 in the notes rules it out (principle 5, decision 31); {} were held after the \
                  moment's slice and {} at the report point",
                 held_after(at),
                 held_after(until)
@@ -185,8 +185,8 @@ fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
             name: "offering by state",
             detail: "every reading of the moment that a state held at its slice gives it, on a way the music went \
                      on to a state held at the report point, is offered where the notes bear it out and its key is \
-                     in play, each open question answered both ways; no margin, count or score decides what is \
-                     offered or its order (decisions 24, 31)"
+                     in play, each open question answered both ways, in the order in which the states were stored \
+                     (decisions 24, 31)"
                 .to_string(),
             code: harmo::offers::offered::by_states::BY_STATES_CODE,
         },

@@ -23,7 +23,7 @@ pub fn document(f: &Figures) -> String {
     format!(
         "# Results
 
-harmo reads a score from beginning to end, the way a listener hears it, and labels the harmony: the key at each point, and each chord as a Roman numeral in that key. Where more than one reading fits the music, it offers each of them, up to four at a time.
+harmo reads a score from beginning to end, the way a listener hears it, and labels the harmony: the key at each point, and each chord as a Roman numeral in that key. Where more than one reading fits the music, it offers each of them.
 
 We check the readings against analyses written by music experts. Most figures below are shares of the music's length.
 
@@ -53,7 +53,7 @@ These are the {} pieces we develop on. On {} pieces held back for testing, the b
 
 - **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** Two bars after a moment, none of its readings has an acceptable chord for {}% of the music, and none has an acceptable key for {}%.
 - **Some of the readings it offers are poor.** Of every reading it still offers two bars later, {}% are unexplained, which matters if a student is shown them as plausible.
-- **It drops most of its readings within two bars.** Two quarter notes after a moment, it offers about {} readings of it; two bars later, {} on average.
+- **It drops most of its readings within two bars.** Two quarter notes after a moment, it offers {} readings of it on average; two bars later, {}.
 - **Where two experts disagree, it often offers only one of their readings.** On the {} pieces with two analyses, where the experts differ, it offers both their keys for {}% of the music, both their chords for {}%, and both whole labels for {}%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it still offers two bars later is right or written differently for {}% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for {}%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For {}% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for {}% of these moments, against {}% elsewhere.
@@ -75,7 +75,7 @@ The expert analyses come from published collections: Bach's chorales, the piano 
 All figures on this page are produced by `harmo results`; the numbers change each time it runs, and the text is not edited by hand.
 ",
         row(
-            &format!("The best of the readings it offers as it hears each moment, about {}", f.early_offered_word()),
+            &format!("The best of the readings it offers as it hears each moment, {} on average", f.early_offered_text()),
             early
         ),
         row(
@@ -90,7 +90,7 @@ All figures on this page are produced by `harmo results`; the numbers change eac
         f.no_chord_text(),
         f.no_key_text(),
         whole(every[4]),
-        f.early_offered_word(),
+        f.early_offered_text(),
         f.settled_offered_text(),
         f.agreement_pieces,
         whole(both_key),

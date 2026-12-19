@@ -272,7 +272,7 @@ impl Exits {
     }
 
     /// Returns the parent of a new reading among the histories that leave one state, with the others as its pasts in
-    /// the order they were proposed: the first proposed. Which one it is decides nothing held or offered (docs/design/listener-state.md, "What the model leaves to score").
+    /// the order they were proposed: the first proposed. Which one it is decides nothing held or offered (docs/design/listener-state.md, "What the model leaves unranked").
     fn first_of(&self, group: Vec<usize>) -> (Predecessor, Vec<KeyHypothesisId>) {
         let first = group[0];
         let merged = group

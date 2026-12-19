@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 /// The rule files that still compute from earlier music for themselves rather than reading the memory
-/// (see docs/design/listener-memory.md).
+/// (see docs/engine.md, "What the listener remembers").
 /// A file leaves the list when its rules move to the memory.
 const STILL_COMPUTING: &[&str] = &[];
 

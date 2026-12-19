@@ -2,7 +2,7 @@
 //! music revised, and the endings held after each slice.
 //!
 //! Every ending comes from the conditions of `readers::phrase::conditions`, which weigh nothing
-//! (docs/design/listener-state.md, "What the model leaves to score"): "the reading ranked first" and "the reading
+//! (docs/design/listener-state.md, "What the model leaves unranked"): "the reading ranked first" and "the reading
 //! held" are the first in the order the states keep, which names no preference; no other placement is listed and no
 //! rule weighs an ending; an ending is heard at the time once settled, as the readings offered are; and once heard,
 //! it is held from then on, since a phrase's completeness "cannot be revoked by the addition of new material"

@@ -1,6 +1,6 @@
 //! The order in which the search takes the histories proposed at a slice, merges them
 //! and stores their pasts (`Config::listener_order`). The order carries no preference and decides nothing
-//! (docs/design/listener-state.md, "What the model leaves to score"): the tests run the search with the order
+//! (docs/design/listener-state.md, "What the model leaves unranked"): the tests run the search with the order
 //! reversed or shuffled and find the same states held and the same readings offered.
 
 /// An order of the histories at a slice.

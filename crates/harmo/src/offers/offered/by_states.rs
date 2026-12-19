@@ -6,7 +6,7 @@
 //! an unsettled reading is offered as what it is: its options while the notes heard by the report point have not
 //! told them apart, and only what is left once they have. No count, margin or score decides what is offered or its
 //! order: the list follows the fixed order of the pool, the states held at the moment's slice in the order they
-//! were stored ("What the model leaves to score").
+//! were stored ("What the model leaves unranked").
 
 pub mod answers;
 pub mod unsettled;
