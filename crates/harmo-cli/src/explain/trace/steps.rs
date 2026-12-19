@@ -1511,37 +1511,15 @@ fn offer_clause(
 ) -> (String, Condition) {
     let label = &record.target.reading;
     let notes = identifying_notes(label);
-    let (sound, condition) = match (record.any_borne_out, record.any_by_root) {
-        (Some(false), Some(true)) => {
-            let mut notes = vec![words::pitch(label.bass())];
-            let root = words::pitch(label.chord().root);
-            if !notes.contains(&root) {
-                notes.push(root);
-            }
-            (
-                format!(
-                    "the chord's bass and root, {}, sound {borne}; the notes bear out no reading of {at} in full, so \
-                     the readings over the bass heard whose root has sounded are offered, and the notes not yet heard \
-                     are what is open",
-                    listed(&notes)
-                ),
-                words::stated(c::BY_ROOT),
-            )
-        }
-        (Some(false), by_root) => {
-            let nor = match by_root {
-                Some(false) => " nor any reading over the bass heard whose root has sounded",
-                _ => "",
-            };
-            (
-                format!(
-                    "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
-                     reading of {at}{nor}, so they leave none out, and every reading whose key is in force is offered",
-                    listed(&notes)
-                ),
-                words::stated(c::NONE_BORNE_OUT),
-            )
-        }
+    let (sound, condition) = match record.any_borne_out {
+        Some(false) => (
+            format!(
+                "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
+                     reading of {at}, so they leave none out, and every reading whose key is in force is offered",
+                listed(&notes)
+            ),
+            words::stated(c::NONE_BORNE_OUT),
+        ),
         _ => (
             format!("the chord's bass and identifying notes, {}, sound {borne}", listed(&notes)),
             words::stated(c::BORNE_OUT),

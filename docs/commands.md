@@ -46,7 +46,7 @@ What the search holds:
 - `safety_stop` (20000): the most states held after a slice, a guard on running time only: where more remain, the search stops with a report. 0 sets no limit.
 
 The alternatives to decisions of the listener-state design, each a switch, off by default unless noted. Each is documented on its variant of `Alternative` in `crates/harmo/src/engine/search/listener/alternative.rs`, by the decision it varies:
-- `listener_offer_by_root`, `listener_sign_within_chord` and `listener_sign_from_chord_start` (1);
+- `listener_sign_within_chord` and `listener_sign_from_chord_start` (1);
 
 What is offered:
 - `offer_lag` (2): how many quarter notes after a moment the readings offered at the time are read, modelling a listener who has heard a little further. `analyze` and `view` show the readings offered at this delay.

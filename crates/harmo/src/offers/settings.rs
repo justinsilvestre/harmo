@@ -24,11 +24,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::SignFromChordStart, v != 0.0),
     },
     Setting {
-        name: "listener_offer_by_root",
-        get: |c| alternative_switch(c, Alternative::OfferByRoot),
-        set: |c, v| set_alternative(c, Alternative::OfferByRoot, v != 0.0),
-    },
-    Setting {
         name: "safety_stop",
         get: |c| c.engine.safety_stop as f64,
         set: |c, v| c.engine.safety_stop = v as usize,

@@ -18,10 +18,6 @@ pub enum Alternative {
     /// With `SignWithinChord`: they count from where the chord's notes began as well, back to the new harmony
     /// that began them, within the look-ahead before the slice.
     SignFromChordStart = 1 << 53,
-    /// Decision 24: where the notes bear out no reading of the moment, the readings over the bass heard whose root
-    /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
-    /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.
-    OfferByRoot = 1 << 36,
 }
 
 /// The alternatives switched on, one bit for each: the low 64 bits and the high 64 bits.
