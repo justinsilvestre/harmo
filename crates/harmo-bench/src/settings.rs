@@ -37,13 +37,12 @@ pub fn set_setting(config: &mut EvalConfig, name: &str, value: f64) -> bool {
 }
 
 /// Splits overrides into the settings they name, applied to a copy of `config`, and the rest:
-/// the rule weights and parameters. `listener_state` is applied first, since it sets others that a setting
-/// given beside it may change again.
+/// the rule weights and parameters.
 pub fn apply_settings(config: &EvalConfig, overrides: &Weights) -> (EvalConfig, Weights) {
     let mut config = config.clone();
     let mut rest = Weights::new();
     let mut ordered: Vec<(&String, &f32)> = overrides.iter().collect();
-    ordered.sort_by_key(|(name, _)| (name.as_str() != "listener_state", name.as_str()));
+    ordered.sort_by_key(|(name, _)| name.as_str());
     for (name, &value) in ordered {
         if !set_setting(&mut config, name, f64::from(value)) {
             rest.insert(name.clone(), value);

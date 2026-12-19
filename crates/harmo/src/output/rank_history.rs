@@ -1,12 +1,12 @@
 //! Rank histories in the analysis document, with an account of when and why a reading left the beam.
 
 use super::analysis::{ReadingOutput, reading_output};
+use crate::engine::history::rank::Departure;
 use crate::engine::history::rank::{RankChange, RankHistory};
 use crate::engine::history::{ReadingHistory, chord_reading_at, layer_rank_histories, segment_at};
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::path::SegmentReading;
 use crate::engine::search::Analysis;
-use crate::engine::search::pruning::Departure;
 use crate::score::model::Score;
 use crate::score::slicing::{Slice, measure_at};
 use serde::Serialize;

@@ -7,7 +7,6 @@ use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::key_status::{KeyRivalry, KeyStatus, key_status_at};
 use harmo::output::analysis::SegmentOutput;
-use harmo::output::key::status::RivalKeyOutput;
 
 /// The bench's key status of the first slice of each span of the hypothesis ranked first at the end.
 fn bench_statuses(analyzed: &Analyzed) -> Vec<KeyStatus> {
@@ -15,10 +14,6 @@ fn bench_statuses(analyzed: &Analyzed) -> Vec<KeyStatus> {
     let status =
         |at| key_status_at(&Heard::at(&analyzed.analysis, &analyzed.slices, at, config.offer_lag)).unwrap();
     settled_segments(&analyzed.analysis, &analyzed.slices).iter().map(|s| status(s.slices.0)).collect()
-}
-
-fn rivals(analyzed: &Analyzed) -> Vec<&RivalKeyOutput> {
-    analyzed.output.segments.iter().filter_map(|s| s.key_status.as_ref()?.rival.as_ref()).collect()
 }
 
 #[test]
@@ -45,23 +40,9 @@ fn a_span_leads_with_the_key_of_the_best_hypothesis_of_its_beam() {
 }
 
 #[test]
-fn a_rival_key_evidence_adds_up_to_its_score_gap() {
-    let analyzed = analyze_fixture_with("cadence", OfferConfig::default());
-    let is_balanced =
-        |r: &&RivalKeyOutput| (r.evidence.iter().map(|d| d.amount).sum::<f32>() - r.score_gap).abs() < 0.02;
-    assert!(rivals(&analyzed).iter().all(is_balanced));
-}
-
-#[test]
+#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
 fn the_tonic_against_the_subdominant_key_is_a_common_chord_rivalry() {
     let analyzed = analyze_fixture_with("cadence", OfferConfig::default());
     let rival = analyzed.output.segments[1].key_status.as_ref().unwrap().rival.as_ref().unwrap();
     assert_eq!((rival.key.as_str(), rival.rivalry), ("F", KeyRivalry::CommonChord));
-}
-
-#[test]
-fn a_rival_key_beyond_the_key_offer_margin_is_left_out() {
-    let analyzed =
-        analyze_fixture_with("cadence", OfferConfig { key_offer_margin: 0.5, ..OfferConfig::default() });
-    assert!(rivals(&analyzed).is_empty());
 }

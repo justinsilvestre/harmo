@@ -48,8 +48,7 @@ pub struct Bass {
     /// How much a hypothesis loses by following a rival rather than the bass:
     /// the weight of the rule that hears the rivals.
     pub rival_cost: f32,
-    /// How the rivals relate to the bass, which decides where the hypotheses that read a segment
-    /// following a rival are held: in the beam, or beside it at another level of detail.
+    /// How the rivals relate to the bass.
     pub rival_kind: RivalKind,
     /// Bit i is set once chord member i may be the segment's bass: it has been the lowest note of the segment's
     /// opening slice or of a slice on a beat, where no lower bass is still held (`memory::bass`). The lowest note

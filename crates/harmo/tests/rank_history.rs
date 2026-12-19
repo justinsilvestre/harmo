@@ -1,4 +1,4 @@
-//! End-to-end tests of rank histories and of the record of why readings leave the beam.
+//! End-to-end tests of rank histories.
 
 use crate::common::fixture_path;
 use harmo::engine::history::rank::RankChange;
@@ -16,20 +16,10 @@ use harmo::rules::default_rules;
 use harmo::score::musicxml::read_score;
 use harmo::score::slicing::slice_score;
 
-/// A beam narrow enough that the cadence fixture loses readings to pruning.
-fn narrow(record_pruning: bool) -> Config {
-    Config { beam_width: 8, record_pruning, ..Config::default() }
-}
-
 fn analyze_cadence(config: &Config) -> (Analysis, usize) {
     let slices = slice_score(&read_score(&fixture_path("cadence")).unwrap());
     let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
     (analyze(&slices, &rules, config), slices.len())
-}
-
-/// Every rank change of every reading, for each slice of the piece.
-fn all_histories(analysis: &Analysis, slices: usize) -> Vec<Vec<RankChange>> {
-    (0..slices).flat_map(|at| rank_histories(analysis, at)).map(|h| h.changes).collect()
 }
 
 /// Ranks found by looking up each hypothesis's path, slice by slice.
@@ -50,25 +40,11 @@ fn expanded_ranks(changes: &[RankChange], at: usize, slices: usize) -> Vec<Optio
 
 #[test]
 fn rank_histories_match_the_ranks_found_by_walking_each_path() {
-    let (analysis, slices) = analyze_cadence(&narrow(false));
+    let (analysis, slices) = analyze_cadence(&Config::default());
     let expanded = |at: usize| -> Vec<Vec<Option<usize>>> {
         rank_histories(&analysis, at).iter().map(|h| expanded_ranks(&h.changes, at, slices)).collect()
     };
     assert!((0..slices).all(|at| expanded(at) == walked_ranks(&analysis, at)));
-}
-
-#[test]
-fn readings_that_leave_the_beam_say_why() {
-    let (analysis, slices) = analyze_cadence(&narrow(true));
-    let histories = all_histories(&analysis, slices);
-    let ends = histories.iter().filter_map(|h| h.last()).filter(|c| c.rank.is_none());
-    assert!(ends.clone().count() > 0 && ends.clone().all(|c| c.left_beam.is_some()));
-}
-
-#[test]
-fn recording_pruning_leaves_the_ranking_unchanged() {
-    let ranking = |config: &Config| analyze_cadence(config).0.settled;
-    assert_eq!(ranking(&narrow(true)), ranking(&narrow(false)));
 }
 
 /// Ranks of each key-layer history's function, found by looking up each hypothesis's path, slice by slice.
@@ -96,7 +72,7 @@ fn walked_chord_ranks(analysis: &Analysis, at: usize) -> Vec<Vec<Option<usize>>>
 
 #[test]
 fn key_layer_histories_match_the_ranks_found_by_walking_each_path() {
-    let (analysis, slices) = analyze_cadence(&narrow(false));
+    let (analysis, slices) = analyze_cadence(&Config::default());
     let expanded = |at: usize| -> Vec<Vec<Option<usize>>> {
         let histories = layer_rank_histories(&analysis, at).key;
         histories.iter().map(|h| expanded_ranks(&h.changes, at, slices)).collect()
@@ -106,7 +82,7 @@ fn key_layer_histories_match_the_ranks_found_by_walking_each_path() {
 
 #[test]
 fn chord_layer_histories_match_the_ranks_found_by_walking_each_path() {
-    let (analysis, slices) = analyze_cadence(&narrow(false));
+    let (analysis, slices) = analyze_cadence(&Config::default());
     let expanded = |at: usize| -> Vec<Vec<Option<usize>>> {
         let histories = layer_rank_histories(&analysis, at).chord;
         histories.iter().map(|h| expanded_ranks(&h.changes, at, slices)).collect()
@@ -119,7 +95,7 @@ fn every_span_has_a_rank_history_in_each_layer() {
     let score = read_score(&fixture_path("cadence")).unwrap();
     let slices = slice_score(&score);
     let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
-    let analysis = analyze(&slices, &rules, &narrow(true));
+    let analysis = analyze(&slices, &rules, &Config::default());
     let output = build_output(&score, &slices, &analysis, &rules, &OfferConfig::default());
     let histories = output.segments.iter().map(|s| &s.rank_histories_by_layer);
     assert!(
@@ -129,7 +105,7 @@ fn every_span_has_a_rank_history_in_each_layer() {
 
 #[test]
 fn the_chord_layer_follows_each_span_with_the_bass_it_ends_with() {
-    let (analysis, _) = analyze_cadence(&narrow(false));
+    let (analysis, _) = analyze_cadence(&Config::default());
     let slices = slice_score(&read_score(&fixture_path("cadence")).unwrap());
     let segments = settled_segments(&analysis, &slices);
     let is_followed = |segment: &SegmentReading| {

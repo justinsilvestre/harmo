@@ -1,4 +1,4 @@
-//! The search that holds a listener state (`Config::listener_state`, docs/design/listener-state.md): after every
+//! The listener state the search holds (docs/design/listener-state.md): after every
 //! slice, the hypotheses that leave the same listener state are one. The first proposed is held and the others are
 //! kept as its pasts. The search computes no score (`RuleSet::unscored`): what is held, merged and offered, and the
 //! order of each, follow from the conditions and the order in which the hypotheses were proposed. Hypotheses that differ only in their answers to the state's open questions leave one
@@ -32,15 +32,6 @@ use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::theory::key::Key;
 use holding::Holding;
 use state::Memories;
-
-/// The rule weights and parameters that the search holding a listener state sets, unless they are given otherwise,
-/// where docs/design/listener-state.md finds a rule without a source or against its own:
-/// - `key.absent_tonic` is off: no page says an area whose tonic chord never sounds is a tonicization, and a modulating
-///   transition "ending on dominant harmony" of the new key (Caplin 2024, p. 588) suggests otherwise;
-/// - the natural minor profile of `key.context_profile` is off (see its `natural_minor` parameter);
-/// - `function.minor_scale` is on, adding the readings in minor that the vocabulary leaves out.
-pub const RULE_OVERRIDES: &[(&str, f32)] =
-    &[("key.absent_tonic", 0.0), ("key.context_profile.natural_minor", 0.0), ("function.minor_scale", 1.0)];
 
 /// Where the search that holds a listener state holds one hypothesis per state.
 pub const HOLD_CODE: &str = concat!(file!(), ":", line!());

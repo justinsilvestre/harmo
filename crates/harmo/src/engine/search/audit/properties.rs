@@ -381,18 +381,14 @@ pub fn opening_keys_missing(holding: &[SliceAudit], slices: &[Slice]) -> Vec<Str
 }
 
 /// Property 4: nothing proposed leaves but by a named contradiction, a sharpening, a named test of entry, or a
-/// merge into a hypothesis held for the same state; the safety stop never fires. Lists, per outcome that breaks
+/// merge into a hypothesis held for the same state. Lists, per outcome that breaks
 /// this, how often it came about and its first cases.
 pub fn dropped_without_contradiction(analysis: &Analysis) -> Vec<String> {
     let mut totals: BTreeMap<Outcome, usize> = BTreeMap::new();
     for (outcome, count) in analysis.holding.iter().flat_map(|audit| &audit.outcomes) {
         *totals.entry(*outcome).or_default() += count;
     }
-    let mut found: Vec<String> = analysis
-        .safety_stops
-        .iter()
-        .map(|stop| format!("slice {}: the safety stop fired at {} held", stop.slice, stop.held))
-        .collect();
+    let mut found: Vec<String> = Vec::new();
     for (outcome, count) in totals.iter().filter(|(outcome, _)| outcome.breaks_design()) {
         found.push(format!("{outcome:?}: {count}"));
         let name = format!(": {outcome:?}: ");

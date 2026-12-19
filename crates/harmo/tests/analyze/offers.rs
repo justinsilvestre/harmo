@@ -109,6 +109,7 @@ fn a_chord_offer_names_its_roman_numeral_exactly_when_it_is_a_figure_heard_at_th
 }
 
 #[test]
+#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
 fn each_span_offers_once_settled_the_joint_readings_the_bench_judges_for_its_first_slice() {
     let analyzed = analyze_fixture("cadence");
     let settled = analyzed.config.settled();

@@ -95,12 +95,11 @@ fn offered_with(id: &str, until: &str, (bar, beat): (&str, f64), with_entry: boo
     Some(offered_at(&analysis, &slices, at, &config.settled()))
 }
 
-/// The settings of `--listener-state 1 --offer-by-states 1 --listener-tonic-bass 1`, with
+/// The settings of `--offer-by-states 1 --listener-tonic-bass 1`, with
 /// `--listener-tonic-bass-entry 1` where `entry` is set.
 fn listener_config(entry: bool) -> OfferConfig {
     let mut config = OfferConfig::default();
     set_setting(&mut config, "listener_tonic_bass_entry", if entry { 1.0 } else { 0.0 });
-    set_setting(&mut config, "listener_state", 1.0);
     set_setting(&mut config, "listener_tonic_bass", 1.0);
     OfferConfig { offer_by_states: true, ..config }
 }

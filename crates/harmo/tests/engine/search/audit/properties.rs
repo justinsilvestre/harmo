@@ -1,4 +1,4 @@
-//! The design of the search that holds a listener state (`--listener-state 1`, docs/design/listener-state.md),
+//! The design of the search that holds a listener state (docs/design/listener-state.md),
 //! checked on short constructed progressions through the record of what it held. The same checks on real pieces
 //! are in harmo-bench's `listener_properties`.
 
@@ -21,11 +21,9 @@ use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
 use std::collections::BTreeSet;
 
-/// The settings of `--listener-state 1`, with the record on and the safety stop as it is.
+/// The default settings, with the record on.
 fn config() -> Config {
-    let mut config = OfferConfig::default();
-    set_setting(&mut config, "listener_state", 1.0);
-    Config { record_holding: true, ..config.engine }
+    Config { record_holding: true, ..Config::default() }
 }
 
 fn rules(weights: &Weights) -> RuleSet {
@@ -121,7 +119,6 @@ fn both_answers_to_a_local_tonic_are_carried_by_one_state() {
 /// each as its key and figure with the step that offered it.
 fn offered_by_states(slices: &[Slice], now: usize) -> Vec<(String, &'static str)> {
     let mut offers = OfferConfig::default();
-    set_setting(&mut offers, "listener_state", 1.0);
     set_setting(&mut offers, "offer_by_states", 1.0);
     let analysis = analyze(slices, &rules(&Weights::new()), &offers.engine);
 
@@ -232,7 +229,6 @@ fn differences(base: &[Run], changed: &[Run], change: &str) -> Vec<String> {
 /// The readings offered by the listener states at each slice of a progression, as sets.
 fn offered_sets(analysis: &Analysis, slices: &[Slice]) -> Vec<BTreeSet<String>> {
     let mut offers = OfferConfig::default();
-    set_setting(&mut offers, "listener_state", 1.0);
     set_setting(&mut offers, "offer_by_states", 1.0);
     let label = |label: Label| format!("{}: {}", label.key.name(), label.figure());
     (0..slices.len())

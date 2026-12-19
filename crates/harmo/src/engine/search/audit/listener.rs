@@ -1,4 +1,4 @@
-//! What the search that holds a listener state (`Config::listener_state`) did after a slice with the hypotheses
+//! What the search's listener state did after a slice with the hypotheses
 //! that came through the tests of evidence: which the opening key ruled out, which state each left, which were
 //! held and which were merged into one held for the same state. Tests read it with the stored layers to check
 //! the design's properties (see `properties`).

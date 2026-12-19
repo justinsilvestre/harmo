@@ -4,8 +4,7 @@ pub mod rank;
 
 use super::model::{ChordHypothesisId, ChordSegment, Function, KeyHypothesisId, KeySegment, Reading};
 use super::search::Analysis;
-use crate::engine::history::rank::{Holders, RankHistory, follow, follow_each};
-use crate::engine::search::pruning::Departure;
+use crate::engine::history::rank::{RankHistory, follow, follow_each};
 use crate::pitch::Tpc;
 use crate::theory::chord::Chord;
 
@@ -32,9 +31,7 @@ pub struct LayerRankHistories {
 pub fn rank_histories(analysis: &Analysis, at: usize) -> Vec<ReadingHistory> {
     let reading_of =
         |hypothesis| reading_at(analysis, hypothesis, at).expect("a hypothesis covers its own slice");
-    follow(&analysis.layers.key, at, reading_of, |slice, last_rank, holders| {
-        departure(analysis, slice, last_rank, holders)
-    })
+    follow(&analysis.layers.key, at, reading_of, |_, _, _| None)
 }
 
 /// Follows each layer's readings of slice `at` through that layer's later rankings.
@@ -49,29 +46,8 @@ pub fn layer_rank_histories(analysis: &Analysis, at: usize) -> LayerRankHistorie
     };
     LayerRankHistories {
         chord: follow_each(&analysis.layers.chord, at, chord_reading_of),
-        key: follow(&analysis.layers.key, at, function_of, |slice, last_rank, holders| {
-            departure(analysis, slice, last_rank, holders)
-        }),
+        key: follow(&analysis.layers.key, at, function_of, |_, _, _| None),
     }
-}
-
-/// Explains why a reading left the beam at `slice`, from the best pruned hypothesis that held it.
-/// Returns `None` unless the analysis recorded pruning.
-fn departure(
-    analysis: &Analysis,
-    slice: usize,
-    last_rank: usize,
-    holders: &Holders<Function>,
-) -> Option<Departure> {
-    let pruned = analysis.pruned.get(slice)?.iter().find(|p| holders.holds(p.parent))?;
-    let beam = analysis.layers.key.ranking(slice).expect("the slice is stored");
-    let best = beam.first().map_or(pruned.score, |first| analysis.layers.score(first));
-    Some(Departure {
-        last_rank,
-        competing_rank: pruned.rank,
-        score_gap: best - pruned.score,
-        cause: pruned.cause.name(),
-    })
 }
 
 /// Returns the reading that the hypothesis ending at `hypothesis` assigns to slice `at`.

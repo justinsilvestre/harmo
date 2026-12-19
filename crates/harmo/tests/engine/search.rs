@@ -1,6 +1,5 @@
 mod audit;
 mod exits;
-mod pruning;
 
 use harmo::engine::chord::hooks::{ChordHook, ChordRivalContext, Rival, RivalKind};
 use harmo::engine::key::hooks::KeyHook;
@@ -139,10 +138,9 @@ fn step_after(readings: &[Reading], rules: &RuleSet) -> Pending {
     layers.pitch = harmo::engine::test_layers::pitch_of(&slices);
     let beam: Vec<KeyHypothesisId> = (0..readings.len() as u32).map(KeyHypothesisId::new).collect();
     let config = Config::default();
-    let stretches = harmo::engine::search::near_copies::stretch_starts(&slices);
     let stopwatch = Stopwatch::start();
-    let mut search = Search { rules, config: &config, stopwatch, stretches: &stretches, audit: None };
-    search.step(&Moment { slices: &slices, index: 1, layers: &layers }, (&beam, &[], &[])).0
+    let mut search = Search { rules, config: &config, stopwatch, audit: None };
+    search.step(&Moment { slices: &slices, index: 1, layers: &layers }, (&beam, &[]))
 }
 
 /// Returns the pending chord hypothesis of each hypothesis that opens a C major chord after `parent`.
@@ -159,97 +157,4 @@ fn readings_of_one_chord_after_one_chord_hypothesis_share_a_chord_hypothesis() {
     let pending = step_after(&[in_c("G", Quality::Major)], &rules_with(false));
     let chord_hypotheses = c_major_chord_hypotheses(&pending, KeyHypothesisId::new(0));
     assert!(chord_hypotheses.len() > 1 && chord_hypotheses.iter().all(|&h| h == chord_hypotheses[0]));
-}
-
-#[test]
-fn a_new_segment_after_a_rival_has_a_chord_hypothesis_of_its_own() {
-    let rules = rules_with(true);
-    let pending = step_after(&[in_c("G", Quality::Major), in_c("G", Quality::DominantSeventh)], &rules);
-    let (after_best, after_rival) = (
-        c_major_chord_hypotheses(&pending, KeyHypothesisId::new(0)),
-        c_major_chord_hypotheses(&pending, KeyHypothesisId::new(1)),
-    );
-    assert!(!after_rival.is_empty() && after_rival.iter().all(|h| !after_best.contains(h)));
-}
-
-/// Analyzes I–V–I in C major with the default rules, keeping only `candidate_limit` new readings per slice.
-fn analyze_i_v_i_with(candidate_limit: usize, record_pruning: bool) -> Analysis {
-    let rules = RuleSet::new(harmo::rules::default_rules(), &harmo::engine::ruleset::Weights::new()).unwrap();
-    analyze(&i_v_i(), &rules, &Config { candidate_limit, record_pruning, ..Config::default() })
-}
-
-#[test]
-fn recording_pruning_leaves_the_final_ranking_unchanged() {
-    let ranking = |record: bool| analyze_i_v_i_with(4, record).settled;
-    assert_eq!(ranking(true), ranking(false));
-}
-
-#[test]
-fn the_limit_on_candidates_records_the_readings_it_drops() {
-    assert!(!analyze_i_v_i_with(4, true).candidate_cuts[0].dropped.is_empty());
-}
-
-#[test]
-fn the_limit_on_candidates_records_no_cut_unless_pruning_is_recorded() {
-    assert!(analyze_i_v_i_with(4, false).candidate_cuts.is_empty());
-}
-
-/// A tonic held for three quarter notes, a brief supertonic, then a dominant and the tonic, in C major.
-fn held_then_brief() -> Vec<harmo::score::slicing::Slice> {
-    let tonic = [("C", 48), ("E", 64), ("G", 67)];
-    let (supertonic, dominant) = ([("D", 50), ("F", 65), ("A", 69)], [("G", 43), ("B", 62), ("D", 67)]);
-    let chords = [tonic, tonic, tonic, supertonic, dominant, dominant, tonic, tonic];
-    chords.iter().enumerate().map(|(i, notes)| slice_of(i as f64, notes)).collect()
-}
-
-/// Analyzes `held_then_brief` with the default rules and `chord.segmentation_rival` at the given weight.
-fn analyze_with_segmentation_rival(weight: f32) -> Analysis {
-    let weights = [("chord.segmentation_rival".to_string(), weight)].into_iter().collect();
-    let rules = RuleSet::new(harmo::rules::default_rules(), &weights).unwrap();
-    analyze(&held_then_brief(), &rules, &Config::default())
-}
-
-/// Returns the score of every hypothesis in the beam after each slice, and the scores of the ranking at the end.
-fn beam_scores(analysis: &Analysis) -> (Vec<Vec<f32>>, Vec<f32>) {
-    let layers = &analysis.layers;
-    let beams = layers.key.rankings().map(|beam| beam.iter().map(|h| layers.score(h)).collect()).collect();
-    (beams, analysis.settled.iter().map(|&(_, score)| score).collect())
-}
-
-#[test]
-fn hypotheses_held_at_another_level_of_detail_leave_the_beam_unchanged() {
-    let (with, without) = (analyze_with_segmentation_rival(1.0), analyze_with_segmentation_rival(0.0));
-    assert_eq!(beam_scores(&with), beam_scores(&without));
-}
-
-#[test]
-fn a_rival_level_of_detail_holds_hypotheses_beside_the_beam() {
-    let analysis = analyze_with_segmentation_rival(1.0);
-    let slices = analysis.layers.key.slice_starts.len();
-    assert!((0..slices).any(|slice| !analysis.layers.key.detail(slice).unwrap().is_empty()));
-}
-
-/// Returns, for each key hypothesis of I–V–I whose reading a rule kept past the limit on candidates,
-/// that rule's cost beside the trace's contribution from the rule to the hypothesis's segment.
-fn admissions_beside_traces() -> Vec<(f32, Option<f32>)> {
-    let (slices, rules) =
-        (i_v_i(), RuleSet::new(harmo::rules::default_rules(), &Default::default()).unwrap());
-    let layers = analyze(&slices, &rules, &Config::default()).layers;
-    let admitted = (0..layers.key.hypotheses.len() as u32).map(KeyHypothesisId::new);
-    let admitted = admitted.filter_map(|id| Some((id, layers.key.get(id).admitted?)));
-    let traced = |(id, admission): (KeyHypothesisId, harmo::engine::hypothesis::Admission)| {
-        let start = layers.segment(id).heard.start as usize;
-        let span = (start, layers.chord_hypothesis_of(id).reads as usize + 1);
-        let contributions = harmo::engine::trace::trace_hooks(&layers, (&slices, span), &rules, id, true);
-        let rule = rules.rules[usize::from(admission.rule)].id;
-        let found = contributions.iter().find(|c| c.rule == rule && c.hook == "key_rival_candidate");
-        (admission.raw * rules.weights[usize::from(admission.rule)], found.map(|c| c.weighted))
-    };
-    admitted.map(traced).collect()
-}
-
-#[test]
-fn a_trace_shows_the_cost_of_keeping_a_reading_past_the_limit_on_candidates() {
-    let pairs = admissions_beside_traces();
-    assert!(!pairs.is_empty() && pairs.iter().all(|&(cost, traced)| traced == Some(cost)), "{pairs:?}");
 }

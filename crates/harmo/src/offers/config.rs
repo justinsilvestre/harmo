@@ -130,7 +130,7 @@ impl Default for OfferConfig {
             recall_lag: None,
             offer_rules_off: 0,
             merged_offers: Some(1),
-            offer_by_states: false,
+            offer_by_states: true,
             phrase_weights: WEIGHTS,
             pool_order: None,
         }

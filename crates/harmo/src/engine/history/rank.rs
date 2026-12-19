@@ -3,8 +3,20 @@
 use crate::engine::hypothesis::HypothesisId;
 use crate::engine::layers::Store;
 use crate::engine::layers::ranking::Ranking;
-use crate::engine::search::pruning::Departure;
 use serde::Serialize;
+
+/// How a reading left the hypotheses held: the best of the hypotheses that held it, as it left.
+#[derive(Clone, Debug, Serialize, PartialEq)]
+pub struct Departure {
+    /// The reading's rank one slice earlier.
+    pub last_rank: usize,
+    /// Its best hypothesis's rank among all the hypotheses that competed.
+    pub competing_rank: usize,
+    /// How far that hypothesis's score fell below the best competing hypothesis.
+    pub score_gap: f32,
+    /// What made it leave.
+    pub cause: &'static str,
+}
 
 /// The rank (1 = best) at which a reading was held after a given slice,
 /// or `None` once no hypothesis in the layer's ranking holds it.

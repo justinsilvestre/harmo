@@ -152,13 +152,11 @@ pub struct Rival {
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum RivalKind {
     /// The members are rival readings of the same music, such as a triad and its seventh chord.
-    /// A segment opened after the rival competes for the beam like any other.
+    /// The members are rival readings of the same music.
     #[default]
     Reading,
     /// The members hear the music at two levels of detail, such as a brief chord heard as a harmony
     /// of its own or as part of a longer one.
-    /// A segment opened after the rival begins a hypothesis at the other level of detail,
-    /// kept beside the beam rather than in it (see `search::DetailConfig`).
     Detail,
 }
 

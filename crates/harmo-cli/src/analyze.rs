@@ -7,8 +7,7 @@ use crate::args::Args;
 use crate::config::eval_config;
 use crate::overrides::load_overrides;
 use harmo::engine::ruleset::RuleSet;
-use harmo::engine::search::{Analysis, Config, analyze};
-use harmo::offers::config::OfferConfig;
+use harmo::engine::search::{Analysis, analyze};
 use harmo::output::analysis::{AnalysisOutput, SegmentOutput, Status, build_output};
 use harmo::output::offers::{JointOfferOutput, OffersOutput};
 use harmo::rules::default_rules;
@@ -75,19 +74,11 @@ pub fn search_score_with(
     adjust: impl FnOnce(&mut EvalConfig),
 ) -> Result<ScoreSearch, String> {
     let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
-    let mut config = offer_config(args)?;
+    let mut config = eval_config(args)?;
     adjust(&mut config);
     let slices = slice_score_with(score, config.offers.engine.reckoning);
     let analysis = analyze(&slices, &rules, &config.offers.engine);
     Ok(ScoreSearch { slices, analysis, rules, config })
-}
-
-/// Returns the settings given on the command line, as `bench` reads them, recording pruning for the rank
-/// histories.
-fn offer_config(args: &Args) -> Result<EvalConfig, String> {
-    let config = eval_config(args)?;
-    let engine = Config { record_pruning: true, ..config.offers.engine };
-    Ok(EvalConfig { offers: OfferConfig { engine, ..config.offers.clone() }, ..config })
 }
 
 /// Formats a span with a `?` when it is interpretive, then up to three other readings offered for it at the

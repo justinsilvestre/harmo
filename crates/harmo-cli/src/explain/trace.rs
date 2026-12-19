@@ -39,10 +39,9 @@ pub fn print(
     at: usize,
     (names, default): (&[String], Label),
 ) {
-    let engine = &search.config.offers.engine;
     println!("TRACE");
-    if !engine.listener_state || !search.config.offers.offer_by_states {
-        println!("The trace follows the listener engine: give --listener-state 1 --offer-by-states 1.");
+    if !search.config.offers.offer_by_states {
+        println!("The trace follows the offers by listener state: give --offer-by-states 1.");
         return;
     }
     // A reading the vocabulary cannot name is reported and left out; the others are traced.

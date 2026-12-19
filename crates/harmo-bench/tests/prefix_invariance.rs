@@ -10,15 +10,12 @@
 //! and the cadence readings the beam implies) is listed by the slice whose beam it is read from. Wherever that slice ends at least the offer lag before the cut, the
 //! two runs must list the same. A difference means some post-pass used music that had not been heard.
 //!
-//! Two more tests check the same with the settings of the search that holds hypotheses by evidence, as the round's
-//! combined build runs it, and with those of the search that holds a listener state (`--listener-state 1`); they
-//! are slow, so they run only with `HARMO_EVIDENCE_TESTS` set.
+//! The tests are slow, so they run only with `HARMO_EVIDENCE_TESTS` set.
 //!
 //! The pieces come from `data/`, which `tools/prepare_corpus.py` writes. Without it the test does nothing.
 
 use crate::common::{
-    PIECES, Setup, corpus_manifest, default_setup, evidence_setup, is_evidence_run, listener_setup,
-    listener_states_setup, read_piece,
+    PIECES, Setup, corpus_manifest, is_evidence_run, listener_setup, listener_states_setup, read_piece,
 };
 use harmo::engine::history::ReadingHistory;
 use harmo::engine::ruleset::RuleSet;
@@ -65,18 +62,6 @@ const LISTED: usize = 3;
 /// What the analysis reports as heard at each moment, by the slice whose beam it is read from,
 /// then by what it is.
 type Heard = BTreeMap<(usize, String), String>;
-
-#[test]
-fn what_is_heard_at_a_moment_does_not_depend_on_later_music() {
-    assert_prefix_invariance(default_setup);
-}
-
-#[test]
-fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_held_by_evidence() {
-    if is_evidence_run("prefix invariance when held by evidence") {
-        assert_prefix_invariance(evidence_setup);
-    }
-}
 
 #[test]
 fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_holding_a_listener_state() {

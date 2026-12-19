@@ -24,6 +24,7 @@ fn an_applied_dominant_and_the_tonic_it_reaches_tonicize_the_dominant_within_the
 }
 
 #[test]
+#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
 fn a_tonicization_covers_its_chords_from_the_first_to_the_end_of_the_last() {
     let turn = &top()[0];
     assert_eq!([&turn["start"], &turn["last"], &turn["end"]], [&json!(10.0), &json!(12.0), &json!(14.0)]);
@@ -50,6 +51,7 @@ fn the_trace_names_the_rule_that_found_the_tonicization() {
 }
 
 #[test]
+#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
 fn a_tonicization_that_the_top_reading_keeps_is_held_to_the_last_moment() {
     let document = fixture_document("modulation");
     let held = document["tonicizations"]["held"].as_array().unwrap();

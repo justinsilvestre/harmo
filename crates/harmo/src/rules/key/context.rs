@@ -83,12 +83,12 @@ const MODAL_LOOK_BACK: Param = Param {
 };
 
 /// Whether a minor key is scored with the natural minor profile where `MODAL_LOOK_BACK` finds its leading tone
-/// absent. The search that holds a listener state switches it off: the raised seventh degree establishes a minor key
-/// (Burstein and Straus 2016, p. 300), and the natural minor profiles describe folk songs (Temperley 2007, p. 91).
+/// absent. Off: the raised seventh degree establishes a minor key (Burstein and Straus 2016, p. 300), and the natural
+/// minor profiles describe folk songs (Temperley 2007, p. 91).
 const NATURAL_MINOR: Param = Param {
     index: 1,
     name: "natural_minor",
-    default: 1.0,
+    default: 0.0,
     unit: "switch",
     provenance: "trial: listener-core step 3 (docs/design/listener-state.md finds the switch against its own sources)",
 };
@@ -194,11 +194,15 @@ mod tests {
     }
 
     fn fit_in(slices: &[Slice], index: usize, key: Key) -> f32 {
+        fit_with(slices, index, key, &RULES[0].default_params())
+    }
+
+    fn fit_with(slices: &[Slice], index: usize, key: Key, params: &[f64]) -> f32 {
         let chord = Chord::new(tpc_from_name("F").unwrap(), Quality::Major);
         let reading = Reading { chord, function: Function::diatonic(key) };
         let pitch = PitchMemory::of_every_slice(slices, MemoryParams::default().of(&PITCH));
         let context = KeySliceContext::at((slices, &pitch), index, &reading, true);
-        context_fit(&context, &RULES[0].default_params())
+        context_fit(&context, params)
     }
 
     #[test]
@@ -213,12 +217,14 @@ mod tests {
         chords.iter().enumerate().map(|(i, names)| slice(4.0 * i as f64, names)).collect()
     }
 
-    /// The same pitch classes fit A minor better when the piece opened on its tonic triad over A,
-    /// since the natural minor profile then applies.
+    /// With the natural minor profile switched on, the same pitch classes fit A minor better when the piece
+    /// opened on its tonic triad over A, since that profile then applies.
     #[test]
     fn a_natural_minor_passage_fits_better_once_the_minor_key_is_established() {
         let a_minor = Key::new(tpc_from_name("A").unwrap(), Mode::Minor);
-        let established = fit_in(&natural_minor_passage(&["A", "C", "E"]), 3, a_minor);
-        assert!(established > fit_in(&natural_minor_passage(&["C", "E", "A"]), 3, a_minor));
+        let mut params = RULES[0].default_params();
+        params[NATURAL_MINOR.index] = 1.0;
+        let fit = |opening: &[&str]| fit_with(&natural_minor_passage(opening), 3, a_minor, &params);
+        assert!(fit(&["A", "C", "E"]) > fit(&["C", "E", "A"]));
     }
 }

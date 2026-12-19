@@ -78,10 +78,9 @@ fn offered_with(
     Some(offered.iter().any(|label| label.chord() == chord))
 }
 
-/// The settings of `--listener-state 1 --offer-by-states 1`, with those given.
+/// The settings of `--offer-by-states 1`, with those given.
 fn listener_config(settings: &[(&str, f64)]) -> OfferConfig {
     let mut config = OfferConfig::default();
-    set_setting(&mut config, "listener_state", 1.0);
     for &(name, value) in settings {
         set_setting(&mut config, name, value);
     }

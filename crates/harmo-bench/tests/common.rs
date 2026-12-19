@@ -1,7 +1,6 @@
 //! Setup shared by the tests that run the engine on pieces of the corpus.
 
 use harmo::engine::ruleset::{RuleSet, Weights};
-use harmo::engine::search::Config;
 use harmo::offers::config::OfferConfig;
 use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
@@ -42,8 +41,8 @@ pub fn alternatives_lock() -> std::sync::MutexGuard<'static, ()> {
     LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
-/// Whether the tests of the search that holds hypotheses by evidence run: they are slow, so they run only with the
-/// environment variable `HARMO_EVIDENCE_TESTS` set.
+/// Whether the slow tests of the search on whole pieces run: they run only with the environment variable
+/// `HARMO_EVIDENCE_TESTS` set.
 pub fn is_evidence_run(test: &str) -> bool {
     let on = std::env::var_os("HARMO_EVIDENCE_TESTS").is_some();
     if !on {
@@ -52,47 +51,12 @@ pub fn is_evidence_run(test: &str) -> bool {
     on
 }
 
-/// The settings of the round's combined build of the search that holds hypotheses by evidence.
-pub fn evidence_config() -> Config {
-    Config {
-        hold_by_evidence: true,
-        contradiction_test: 3,
-        chord_entry: true,
-        key_entry_sign: true,
-        cloud_keys: true,
-        cloud_chords: true,
-        cloud_members_held: false,
-        ..Config::default()
-    }
-}
-
-/// The rule weights and parameters of the combined build, with `overrides` added.
-pub fn evidence_rules(overrides: &[(String, f32)]) -> RuleSet {
-    let params = [("key.held_departure.at_next_chord", 1.0), ("key.area_duration.within_phrase", 1.0)];
-    let mut weights: Weights = params.iter().map(|(name, value)| (name.to_string(), *value)).collect();
-    weights.extend(overrides.iter().cloned());
-    RuleSet::new(harmo::rules::default_rules(), &weights).expect("the rules build")
-}
-
 /// Builds the rules and settings that a test runs the engine with.
 pub type Setup = fn() -> (RuleSet, OfferConfig);
 
 /// The default rules and settings.
-pub fn default_setup() -> (RuleSet, OfferConfig) {
-    (RuleSet::new(harmo::rules::default_rules(), &Weights::new()).unwrap(), OfferConfig::default())
-}
-
-/// The rules and settings of the combined build of the search that holds hypotheses by evidence.
-pub fn evidence_setup() -> (RuleSet, OfferConfig) {
-    (evidence_rules(&[]), OfferConfig { engine: evidence_config(), ..OfferConfig::default() })
-}
-
-/// The default rules, and the settings of the search that holds a listener state as `--listener-state 1` sets
-/// them.
 pub fn listener_setup() -> (RuleSet, OfferConfig) {
-    let mut config = OfferConfig::default();
-    harmo::offers::settings::set_setting(&mut config, "listener_state", 1.0);
-    (RuleSet::new(harmo::rules::default_rules(), &Weights::new()).unwrap(), config)
+    (RuleSet::new(harmo::rules::default_rules(), &Weights::new()).unwrap(), OfferConfig::default())
 }
 
 /// The settings of `listener_setup`, with the readings offered by the listener states (`--offer-by-states 1`).

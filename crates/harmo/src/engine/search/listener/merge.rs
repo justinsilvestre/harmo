@@ -90,6 +90,6 @@ pub fn opening_merged<'a>(pending: &'a Pending, hypothesis: &PendingKeyHypothesi
         return &[];
     }
     let chord = pending.chord.get(hypothesis.reads).unit.chord;
-    let key = merge_key(hypothesis.parent, false, &hypothesis.unit, &chord);
+    let key = merge_key(hypothesis.parent, &hypothesis.unit, &chord);
     pending.merged.get(&key).map_or(&[], Vec::as_slice)
 }

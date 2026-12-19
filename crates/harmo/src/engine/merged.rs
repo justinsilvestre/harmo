@@ -117,61 +117,40 @@ impl MergedHearings {
     }
 }
 
-/// What identifies a new segment before it is stored: the hypothesis it opens after, whether it is held
-/// beside the beam, and its reading.
-pub type MergeKey = (u32, bool, u64);
+/// What identifies a new segment before it is stored: the hypothesis it opens after, and its reading.
+pub type MergeKey = (u32, u64);
 
 /// Returns the key of a new segment opened after `parent` with the given reading.
-pub fn merge_key(parent: KeyHypothesisId, beside: bool, function: &Function, chord: &Chord) -> MergeKey {
+pub fn merge_key(parent: KeyHypothesisId, function: &Function, chord: &Chord) -> MergeKey {
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     function.hash(&mut hasher);
     chord.hash(&mut hasher);
-    (parent.0, beside, hasher.finish())
+    (parent.0, hasher.finish())
 }
 
 /// The hearings merged at the new segments proposed on one slice, by key.
 pub type PendingMerged = HashMap<MergeKey, Vec<Merged>>;
 
 impl MergedHearings {
-    /// Records the hearings merged into the hypotheses just stored, `beam` and then `detail`, that open
-    /// a segment, from those proposed at their slice, and the segment's opening for every one of them.
+    /// Records the hearings merged into the hypotheses just stored that open a segment, from those proposed at
+    /// their slice, to be written with the slice's pasts (`record_pasts`).
     pub fn record(
         &mut self,
         (key, chord): (&Store<Function, ChordHypothesisId>, &Store<ChordSegment, u32>),
         pending: &PendingMerged,
-        (beam, detail): (&[KeyHypothesisId], &[KeyHypothesisId]),
-        margin: f32,
+        stored: &[KeyHypothesisId],
     ) {
-        self.margin = margin;
-        let stored = beam.iter().map(|&id| (id, false)).chain(detail.iter().map(|&id| (id, true)));
-        for (id, beside) in stored {
+        for &id in stored {
             let hypothesis = key.get(id);
-            let opens = hypothesis.parent == hypothesis.previous;
-            if !self.at_every_slice {
-                self.record_opening(id, hypothesis.parent, opens);
+            if hypothesis.parent != hypothesis.previous || hypothesis.parent == KeyHypothesisId::NONE {
+                continue;
             }
-            if opens && hypothesis.parent != KeyHypothesisId::NONE {
-                let segment_chord = &chord.get(hypothesis.reads).unit.chord;
-                let merge = merge_key(hypothesis.parent, beside, &hypothesis.unit, segment_chord);
-                let Some(merged) = pending.get(&merge) else { continue };
-                match self.at_every_slice {
-                    true => self.opening_pasts.push((id.0, merged.clone())),
-                    false => _ = self.by_opening.insert(id.0, merged.clone()),
-                }
+            let segment_chord = &chord.get(hypothesis.reads).unit.chord;
+            let merge = merge_key(hypothesis.parent, &hypothesis.unit, segment_chord);
+            if let Some(merged) = pending.get(&merge) {
+                self.opening_pasts.push((id.0, merged.clone()));
             }
         }
-    }
-
-    /// Records the hypothesis that opened the last segment of `id`, which grew from `parent`.
-    fn record_opening(&mut self, id: KeyHypothesisId, parent: KeyHypothesisId, opens: bool) {
-        let opening = match opens {
-            true => id.0,
-            false => self.opened_at.get(parent.0 as usize).copied().unwrap_or(u32::MAX),
-        };
-        if self.opened_at.len() <= id.0 as usize {
-            self.opened_at.resize(id.0 as usize + 1, u32::MAX);
-        }
-        self.opened_at[id.0 as usize] = opening;
     }
 
     /// Records the pasts merged into each hypothesis just stored because they left the same listener state

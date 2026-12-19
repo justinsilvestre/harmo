@@ -11,7 +11,7 @@
 //! The same fates are also found for each run of wrong frames as a whole,
 //! read in the analyst's key by one line of descent.
 
-use crate::differences::descent::{Death, Descent, death};
+use crate::differences::descent::{Death, Descent};
 use crate::differences::error_kind::ErrorKind;
 use crate::differences::gap_trajectory::{Trajectory, follow};
 use crate::differences::key::onset::key_rank;
@@ -204,20 +204,11 @@ fn held_through(context: &PieceContext, run: &[WrongKey]) -> Lineage {
             |h: &KeyHypothesisId| held.contains(&store.get(*h).parent) && store.get(*h).unit.key == key;
         let next: Vec<KeyHypothesisId> = beam(context, slice).into_iter().filter(is_kept).collect();
         if next.is_empty() {
-            return Lineage::Died { slice, death: pruned_death(context, slice, &held, key) };
+            return Lineage::Died { slice, death: None };
         }
         held = next;
     }
     Lineage::Through(held)
-}
-
-/// The best-ranked hypothesis pruned at `slice` that extends one of `held` in `key`.
-fn pruned_death(context: &PieceContext, slice: usize, held: &[KeyHypothesisId], key: Key) -> Option<Death> {
-    let analysis = &context.analysis;
-    let best = analysis.layers.score(analysis.layers.key.ranking(slice)?.first()?);
-    let mut pruned = analysis.pruned.get(slice)?.iter();
-    let first = pruned.find(|p| held.contains(&p.parent) && p.segment.function.key == key)?;
-    Some(death(first, slice, best))
 }
 
 /// How far the best of some hypotheses, all stored at one slice,

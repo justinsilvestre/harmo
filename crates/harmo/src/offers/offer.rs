@@ -165,7 +165,7 @@ fn common_chord_before_sign(
     config: &OfferConfig,
     offered: &Offered,
 ) -> Option<Added> {
-    let first = offered.first().filter(|_| config.engine.listener_state && has_room(config, offered))?;
+    let first = offered.first().filter(|_| has_room(config, offered))?;
     let added = (first.0, common_chord_reading(heard, first)?);
     Some(added).filter(|added| is_new(added, offered))
 }

@@ -8,7 +8,6 @@ use harmo::engine::finding::Finding;
 use harmo::engine::history::segment_at;
 use harmo::engine::model::{KeyHypothesisId, KeySegment};
 use harmo::engine::path::segments_of;
-use harmo::engine::search::pruning::Pruned;
 use harmo::engine::trace::lead_in::trace_lead_in_difference;
 use harmo::engine::trace::{trace_findings, trace_opening_findings};
 use harmo::heard::Heard;
@@ -79,20 +78,15 @@ impl Moment<'_> {
     }
 
     /// Returns the interpretation ranked first after `slice` when it begins a new segment there after
-    /// another interpretation than `holder`, held in the beam on the slice before, and no segment that begins
-    /// there, kept or dropped, follows `holder`. An interpretation held beside the beam is left out, since
+    /// another interpretation than `holder`, held in the beam on the slice before. An interpretation held beside the beam is left out, since
     /// new segments beside the beam open after the best of those beside it.
     pub fn opened_without(&self, slice: usize, holder: KeyHypothesisId) -> Option<KeyHypothesisId> {
         let analysis = &self.search.analysis;
         let in_beam = analysis.layers.key.ranking(slice.checked_sub(1)?)?.iter().any(|h| h == holder);
         let opened = analysis.layers.key.ranking(slice)?.first().filter(|_| in_beam)?;
-        let opens_after_holder =
-            |pruned: &Pruned| pruned.parent == holder && pruned.segment.heard.start as usize == slice;
-        let holder_opened =
-            analysis.pruned.get(slice).is_some_and(|dropped| dropped.iter().any(opens_after_holder));
         let opens_here = analysis.layers.segment(opened).heard.start as usize == slice;
         let after_other = analysis.layers.key.get(opened).previous != holder;
-        (opens_here && after_other && !holder_opened).then_some(opened)
+        (opens_here && after_other).then_some(opened)
     }
 
     /// What the rules found in the lead-in of `side` into the segment that `opened` begins: in the segments

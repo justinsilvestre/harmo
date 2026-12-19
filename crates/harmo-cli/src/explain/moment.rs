@@ -8,7 +8,6 @@ use crate::explain::unheld::NeverHeldOutput;
 use harmo::engine::history::{ReadingHistory, rank_histories, reading_at, segment_at};
 use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::path::SegmentReading;
-use harmo::engine::search::KeptReading;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::{chord_has_evidence, states_no_chord};
@@ -127,14 +126,9 @@ impl Moment<'_> {
         MomentOutput { slice: self.at, time: from_moment.start, offered, revisions }
     }
 
-    /// Describes why the reading that `wanted` accepts is not offered at the moment; `forced` searches again
-    /// keeping the best interpretation that holds a given label.
-    pub fn unoffered(
-        &self,
-        wanted: &dyn Fn(&Label) -> bool,
-        forced: &dyn Fn(KeptReading) -> Option<UnofferedOutput>,
-    ) -> UnofferedOutput {
-        self.held(wanted).or_else(|| self.dropped(wanted)).unwrap_or_else(|| self.never_held(wanted, forced))
+    /// Describes why the reading that `wanted` accepts is not offered at the moment.
+    pub fn unoffered(&self, wanted: &dyn Fn(&Label) -> bool) -> UnofferedOutput {
+        self.held(wanted).or_else(|| self.dropped(wanted)).unwrap_or_else(|| self.never_held(wanted))
     }
 
     /// Returns the readings offered at the moment as the beam stood `lag` quarter notes after it.

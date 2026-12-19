@@ -5,7 +5,7 @@ use std::marker::PhantomData;
 
 /// The hypotheses of the layer whose unit is `U` that were stored at one slice, best first.
 /// Each is ranked by the best complete interpretation that reads it,
-/// so the key layer's ranking at a slice is the beam after it.
+/// so the key layer's ranking at a slice is the hypotheses held after it.
 pub struct Ranking<U> {
     start: u32,
     end: u32,

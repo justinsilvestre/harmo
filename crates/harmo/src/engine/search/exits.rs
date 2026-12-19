@@ -1,4 +1,4 @@
-//! What leaving each hypothesis in the beam scores, and which of them a new segment opens after.
+//! What leaving each hypothesis held reads and scores, and which of them a new segment opens after.
 
 use crate::engine::chord::hooks::{
     ChordCloseContext, ChordHistory, ChordRivalContext, ChordTransitionContext, Rival,
@@ -7,8 +7,6 @@ use crate::engine::key::contexts::{KeyCloseContext, KeyDepartureContext, KeyHist
 use crate::engine::key::hooks::HeldKey;
 use crate::engine::model::{ChordHypothesisId, ChordSegment, KeyHypothesisId, KeySegment, Reading};
 use crate::engine::moment::Moment;
-use crate::engine::parents::Level;
-use crate::engine::parents::hearing::Hearing;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::proposals::{LayerScores, Opening, ProposedChord};
 use crate::memory::key::KeyMemory;
@@ -68,21 +66,6 @@ impl KeyExit {
 pub struct Exits {
     pub chords: Vec<ChordExit>,
     pub keys: Vec<KeyExit>,
-    /// The position in `keys` of the first exit of a hypothesis held at another level of detail
-    /// than the beam's: those before it are the beam's.
-    pub detail_start: usize,
-    /// For each exit in `keys`, a fingerprint of how its hypothesis reads the recent music
-    /// (see `Config::merged_margin`), or empty when no hearings are merged.
-    pub histories: Vec<u64>,
-    /// For each exit in `keys`, a fingerprint of where its hypothesis's segments begin over the recent music
-    /// (see `Config::merged_spans`), or empty when merged hearings are not limited by it.
-    pub spans: Vec<u64>,
-    /// For each exit in `keys`, what its hypothesis has heard once its last segment closes
-    /// (see `Config::hearing_parent_margin`), or empty when no parents are kept apart by it.
-    pub hearings: Vec<Hearing>,
-    /// For each exit in `keys`, how its hypothesis hears the sevenths of the recent music
-    /// (see `Config::seventh_parent_margin`), or empty when no parents are kept apart by it.
-    pub seventh_hearings: Vec<crate::engine::parents::seventh::SeventhHearing>,
     /// The exits grouped by what tests whether a sign brings a reading's key into play, found once needed.
     pub sign_classes: std::sync::OnceLock<crate::engine::parents::by_state::SignClasses>,
     /// For each exit in `keys`, what the test of a new chord's entry reads of its history, found once needed.
@@ -100,11 +83,9 @@ pub struct Predecessor {
     pub exit: usize,
     /// The score of the path up to the new segment in each layer, closing and transition scores included.
     pub score: LayerScores,
-    /// The level of detail at which the new segment is held.
-    pub level: Level,
 }
 
-/// The exits of the chord hypotheses that the hypotheses in the beam interpret,
+/// The exits of the chord hypotheses that the hypotheses held interpret,
 /// before the hypotheses' own exits are scored.
 pub struct ChordExits {
     chords: Vec<ChordExit>,
@@ -113,8 +94,8 @@ pub struct ChordExits {
 }
 
 impl ChordExits {
-    /// Returns one exit for each chord hypothesis that the hypotheses in the beam interpret,
-    /// or the exit from the start of the piece when the beam is empty.
+    /// Returns one exit for each chord hypothesis that the hypotheses held interpret,
+    /// or the exit from the start of the piece when none is held.
     pub fn of(
         moment: &Moment,
         beam: &[KeyHypothesisId],
@@ -138,8 +119,8 @@ impl ChordExits {
         ChordExits { chords, positions }
     }
 
-    /// Adds the exits of the hypotheses in the beam,
-    /// or the exit from the start of the piece when the beam is empty.
+    /// Adds the exits of the hypotheses held,
+    /// or the exit from the start of the piece when none is held.
     pub fn with_keys(self, moment: &Moment, beam: &[KeyHypothesisId], rules: &RuleSet) -> Exits {
         let exit = |(&hypothesis, &chord_exit): (&KeyHypothesisId, &usize)| {
             key_exit(moment, hypothesis, chord_exit, rules)
@@ -148,15 +129,9 @@ impl ChordExits {
         if beam.is_empty() {
             keys.push(key_exit_from_start());
         }
-        let detail_start = keys.len();
         Exits {
             chords: self.chords,
             keys,
-            detail_start,
-            histories: Vec::new(),
-            spans: Vec::new(),
-            hearings: Vec::new(),
-            seventh_hearings: Vec::new(),
             sign_classes: std::sync::OnceLock::new(),
             entries: std::sync::OnceLock::new(),
             merge_classes: std::sync::OnceLock::new(),
@@ -188,30 +163,9 @@ fn key_exit_from_start() -> KeyExit {
     }
 }
 
-/// Returns a fingerprint of how a hypothesis reads the music from `window` quarter notes before the moment's
-/// slice: where each of its segments that sounds in that span begins, and its chord and bass.
-pub fn history_print(moment: &Moment, hypothesis: KeyHypothesisId, window: f64) -> u64 {
-    use std::hash::{Hash, Hasher};
-    let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    let since = moment.slice().start - window;
-    let mut last = hypothesis;
-    while last != KeyHypothesisId::NONE {
-        let segment = moment.layers.segment(last);
-        let start = moment.slices[segment.heard.start as usize].start;
-        segment.heard.chord.hash(&mut hasher);
-        segment.heard.bass_tpc().hash(&mut hasher);
-        if start <= since {
-            break;
-        }
-        segment.heard.start.hash(&mut hasher);
-        last = moment.layers.key.get(last).previous;
-    }
-    hasher.finish()
-}
-
 impl Exits {
-    /// Returns the exits of the hypotheses in the beam,
-    /// or the exit from the start of the piece when the beam is empty.
+    /// Returns the exits of the hypotheses held,
+    /// or the exit from the start of the piece when none is held.
     pub fn of(
         moment: &Moment,
         beam: &[KeyHypothesisId],
@@ -253,11 +207,6 @@ impl Exits {
         self.keys[position].keys_read().any(|held| rules.key.admits(held, reading))
     }
 
-    /// Returns the rival groups of the last segment of the chord hypothesis that a hypothesis reads.
-    pub(in crate::engine) fn rivals_of(&self, position: usize) -> &[Option<Rival>] {
-        &self.chords[self.keys[position].chord_exit].rivals
-    }
-
     /// Scores opening a new reading after the hypothesis of one exit, or scores it at minus infinity
     /// where the admission hooks do not let the reading open after it.
     pub fn lead_in(
@@ -270,7 +219,7 @@ impl Exits {
         let exit = &self.keys[position];
         if !self.admits(position, &opening.reading, rules) || restates(exit.segment.as_ref(), opening) {
             let barred = LayerScores { chord: f32::NEG_INFINITY, key: f32::NEG_INFINITY };
-            return Predecessor { exit: position, score: barred, level: Level::Beam };
+            return Predecessor { exit: position, score: barred };
         }
         let chord_exit = &self.chords[exit.chord_exit];
         let chord_transition = chord_exit.transitions[opening.chord_index];
@@ -279,21 +228,19 @@ impl Exits {
         let context = KeyTransitionContext { previous, next, slice, history, memory };
         let chord = chord_exit.score + chord_exit.close + chord_transition;
         let key = exit.score + exit.close + rules.key.score_transition(&context, &exit.departures);
-        Predecessor { exit: position, score: LayerScores { chord, key }, level: Level::Beam }
+        Predecessor { exit: position, score: LayerScores { chord, key } }
     }
 }
 
 impl Exits {
     /// Reports whether a new reading may open after the hypothesis of one exit, as `lead_in` does without scoring
-    /// it: in the search that holds a listener state, which computes no score.
-    /// A reading whose chord is itself a sign of its key is admitted after any key (`entry::is_own_sign`).
+    /// it. A reading whose chord is itself a sign of its key is admitted after any key (`entry::is_own_sign`).
     pub fn leads_in(&self, position: usize, opening: &Opening, rules: &RuleSet) -> bool {
         self.admits_listening(position, &opening.reading, rules)
             && !restates(self.keys[position].segment.as_ref(), opening)
     }
 
-    /// Reports whether a reading may open after an exit in the search that holds a listener state: where the
-    /// admission hooks let it, or where its chord is itself a sign of its key (`entry::is_own_sign`).
+    /// Reports whether a reading may open after an exit: where the admission hooks let it, or where its chord is itself a sign of its key (`entry::is_own_sign`).
     pub fn admits_listening(&self, position: usize, reading: &Reading, rules: &RuleSet) -> bool {
         crate::rules::key::entry::is_own_sign(reading) || self.admits(position, reading, rules)
     }
@@ -306,31 +253,12 @@ pub(crate) fn restates(last: Option<&KeySegment>, opening: &Opening) -> bool {
     last.is_some_and(|last| last.reading() == opening.reading && last.heard.bass_tpc() == opening.bass)
 }
 
-/// Reports whether a new reading would begin again the chord the hypothesis it opens after holds. In the search
-/// that holds a listener state a chord begins only where the chord changes: the chord held, restated, restruck,
-/// over a new bass or in another key, goes on, and the new bass and key are answers of the state that carries it
-/// (docs/design/listener-state.md, "Where the chord changes", decision 20). Otherwise only a restatement goes on
-/// (`restates`).
-pub(crate) fn begins_again(last: Option<&KeySegment>, opening: &Opening, listener: bool) -> bool {
-    restates(last, opening)
-        || (listener && last.is_some_and(|last| last.heard.chord == opening.reading.chord))
-}
-
-/// Returns the best of the predecessors at the given positions, the last of any that tie.
-/// Of equally good predecessors, one that follows its segment's bass is kept over one that
-/// follows a rival bass, so that a rival leads only where some rule prefers it.
-#[track_caller]
-pub(in crate::engine) fn best_of(
-    scored: &[Predecessor],
-    positions: &mut dyn Iterator<Item = usize>,
-    follows_bass: &dyn Fn(&Predecessor) -> bool,
-) -> Option<usize> {
-    crate::engine::unscored::touched("best predecessor by score");
-    let order = |&a: &usize, &b: &usize| {
-        let (a, b) = (&scored[a], &scored[b]);
-        a.score.total().total_cmp(&b.score.total()).then(follows_bass(a).cmp(&follows_bass(b)))
-    };
-    positions.max_by(order)
+/// Reports whether a new reading would begin again the chord the hypothesis it opens after holds. A chord begins
+/// only where the chord changes: the chord held, restated, restruck, over a new bass or in another key, goes on,
+/// and the new bass and key are answers of the state that carries it (docs/design/listener-state.md, "Where the
+/// chord changes", decision 20).
+pub(crate) fn begins_again(last: Option<&KeySegment>, opening: &Opening) -> bool {
+    restates(last, opening) || last.is_some_and(|last| last.heard.chord == opening.reading.chord)
 }
 
 fn chord_exit(

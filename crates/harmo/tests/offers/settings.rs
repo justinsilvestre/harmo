@@ -22,13 +22,6 @@ fn no_two_settings_share_a_name() {
 }
 
 #[test]
-fn a_negative_value_leaves_an_optional_setting_unset() {
-    let mut config = OfferConfig::default();
-    set_setting(&mut config, "merged_kin", -1.0);
-    assert_eq!(config.engine.merged_kin, None);
-}
-
-#[test]
 fn setting_a_margin_changes_the_field_it_names() {
     let mut config = OfferConfig::default();
     set_setting(&mut config, "offer_margin", 0.5);

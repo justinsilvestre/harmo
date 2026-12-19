@@ -34,7 +34,7 @@ pub enum Layer {
 }
 
 impl Layer {
-    /// The layer whose hypotheses are complete interpretations, which the beam holds.
+    /// The layer whose hypotheses are complete interpretations, which the search holds.
     pub const TOP: Layer = Layer::Key;
 }
 

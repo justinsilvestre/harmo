@@ -5,7 +5,7 @@ use crate::differences::layer::producibility::{LayerGaps, find_layer_gaps};
 use crate::equivalence::Judging;
 use crate::runner::{BenchPiece, EvalConfig, top_frames};
 use harmo::engine::ruleset::RuleSet;
-use harmo::engine::search::{Analysis, Config, analyze};
+use harmo::engine::search::{Analysis, analyze};
 use harmo::score::frames::{FRAME, frame_slices, label_runs};
 use harmo::score::slicing::measure_at;
 use harmo::theory::label::Label;
@@ -33,7 +33,7 @@ pub struct PieceContext<'a> {
 
 impl<'a> PieceContext<'a> {
     pub fn new(piece: &'a BenchPiece, rules: &RuleSet, config: &EvalConfig) -> PieceContext<'a> {
-        let engine = Config { record_pruning: true, ..config.offers.engine.clone() };
+        let engine = config.offers.engine.clone();
         if let Some(before) = config.before_piece {
             before(piece);
         }

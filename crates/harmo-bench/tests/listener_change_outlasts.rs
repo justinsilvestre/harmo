@@ -71,11 +71,10 @@ fn offered_with_settings(id: &str, until: &str, (bar, beat): (&str, f64)) -> Opt
     Some(offered_at(&analysis, &slices, at, &config.settled()))
 }
 
-/// The settings of `--listener-state 1 --offer-by-states 1 --listener-bass-after-rest 1 --listener-bass-heard 1
+/// The settings of `--offer-by-states 1 --listener-bass-after-rest 1 --listener-bass-heard 1
 /// --listener-change-outlasts 1`.
 fn listener_config() -> OfferConfig {
     let mut config = OfferConfig::default();
-    set_setting(&mut config, "listener_state", 1.0);
     set_setting(&mut config, "listener_bass_after_rest", 1.0);
     set_setting(&mut config, "listener_bass_heard", 1.0);
     set_setting(&mut config, "listener_change_outlasts", 1.0);

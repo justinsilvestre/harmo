@@ -50,7 +50,6 @@ struct Report {
     past_exact: Option<f32>,
     past_exact_unfiltered: Option<f32>,
     past_loose_unfiltered: Option<(f32, String)>,
-    safety_stops: Vec<(usize, usize)>,
     /// For each hypothesis of the pool before the pasts the notes do not bear out are left out that reads the moment
     /// exactly as wanted, which parts of the bear-out test it meets (`bear_out_parts`).
     bear_out: Vec<String>,
@@ -160,10 +159,6 @@ pub fn run(args: &Args) -> Result<(), String> {
                             .map(|h| harmo_bench::offered::classes::bear_out_parts(&heard, every, h, &target))
                             .collect()
                     }),
-                    safety_stops: (analysis.safety_stops.iter())
-                        .filter(|s| at <= s.slice && s.slice <= until)
-                        .map(|s| (s.slice, s.held))
-                        .collect(),
                     slices: seen.into_iter().map(|s| seen_of(s, slices)).collect(),
                 }
             });

@@ -1,4 +1,4 @@
-//! The design of the search that holds a listener state (`--listener-state 1`, docs/design/listener-state.md),
+//! The design of the search that holds a listener state (docs/design/listener-state.md),
 //! checked on short real pieces through the record of what it held (`Config::record_holding`, see
 //! `search::audit::properties`, where each property is described):
 //! 1. readings enter only by events;

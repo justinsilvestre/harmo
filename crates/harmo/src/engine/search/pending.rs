@@ -1,12 +1,10 @@
-//! What the search proposes at one slice before pruning,
-//! and how the hypotheses that pruning keeps are stored.
+//! What the search proposes at one slice before the tests of evidence,
+//! and how the hypotheses held are stored.
 
 use crate::engine::bass::Bass;
 use crate::engine::hypothesis::{Hypothesis, HypothesisId};
 use crate::engine::layers::{Layers, Store};
 use crate::engine::model::{ChordSegment, Function, KeyHypothesisId, KeySegment};
-use crate::engine::parents::{Level, rival_level};
-use crate::engine::search::DetailConfig;
 use std::marker::PhantomData;
 
 /// The index of a hypothesis of the layer whose unit is `U`
@@ -102,73 +100,22 @@ impl Proposed<ChordSegment, u32> {
         first..self.hypotheses.len() as u32
     }
 
-    /// Returns the chord hypotheses that `add_with_rivals` added, each with the level at which
-    /// a hypothesis that reads it is held, when the one it extends or opens after is held at `level`.
-    /// A copy that follows a rival bass is held at the level its rival's kind gives,
-    /// and left out when none may follow it from `level`.
-    pub fn levels_of(
-        &self,
-        added: std::ops::Range<u32>,
-        level: Level,
-        detail: &DetailConfig,
-    ) -> Vec<(PendingChordHypothesisId, Level)> {
-        let rival = |index: u32| {
-            let kind = self.hypotheses[index as usize].unit.bass.rival_kind;
-            rival_level(kind, level, detail).map(|level| (PendingId::new(index), level))
-        };
-        let first = (PendingId::new(added.start), level);
-        std::iter::once(first).chain((added.start + 1..added.end).filter_map(rival)).collect()
+    /// Returns the chord hypotheses that `add_with_rivals` added.
+    pub fn ids_of(&self, added: std::ops::Range<u32>) -> impl Iterator<Item = PendingChordHypothesisId> {
+        added.map(PendingId::new)
     }
 }
 
-/// What the search proposes at one slice, before pruning, in every layer:
-/// hypotheses, each extending or opening after one in the beam,
-/// those held at another level of detail than the beam's (see `search::DetailConfig`),
-/// and the new chord hypotheses that they read.
+/// What the search proposes at one slice, before the tests of evidence, in every layer:
+/// hypotheses, each extending or opening after one held, and the new chord hypotheses that they read.
 pub struct Pending {
     pub chord: Proposed<ChordSegment, u32>,
     pub key: Proposed<Function, PendingChordHypothesisId>,
-    pub detail: Proposed<Function, PendingChordHypothesisId>,
-    /// For each hypothesis in `key`, the first slice of the key area its last segment is heard in,
-    /// or empty where pruning does not need it (see `Config::hearings_per_key`).
-    pub area_starts: Vec<u32>,
     /// The hearings merged into each new segment proposed, by its key (see `merged`).
     pub merged: crate::engine::merged::PendingMerged,
 }
 
 impl Pending {
-    /// Returns the proposed hypotheses held at `level`.
-    pub fn at(&mut self, level: Level) -> &mut Proposed<Function, PendingChordHypothesisId> {
-        match level {
-            Level::Beam => &mut self.key,
-            Level::Detail => &mut self.detail,
-        }
-    }
-
-    /// Returns the score of the complete interpretation that a proposed hypothesis ends:
-    /// its chord hypothesis's score plus its own.
-    #[track_caller]
-    pub fn score(&self, hypothesis: &PendingKeyHypothesis) -> f32 {
-        crate::engine::unscored::touched("pending hypothesis score");
-        self.chord.get(hypothesis.reads).score + hypothesis.score
-    }
-
-    /// Records where the key area of each hypothesis in `key` began: where the listener holding it began to hear
-    /// the music in the key of its last segment. A hypothesis that continues its segment, or opens one in the key
-    /// held before it, keeps its area; one that opens a segment in another key begins one.
-    pub fn remember_area_starts(&mut self, layers: &Layers) {
-        let start = |hypothesis: &PendingKeyHypothesis| {
-            let segment = self.segment(hypothesis);
-            if hypothesis.parent == KeyHypothesisId::NONE {
-                return segment.heard.start;
-            }
-            let held = layers.key_memory.get(hypothesis.parent).held;
-            let opens_area = hypothesis.parent == hypothesis.previous && held.key != segment.function.key;
-            if opens_area { segment.heard.start } else { held.start }
-        };
-        self.area_starts = self.key.hypotheses.iter().map(start).collect();
-    }
-
     /// Returns the segment that a proposed hypothesis ends in, as the key layer reads it.
     pub fn segment(&self, hypothesis: &PendingKeyHypothesis) -> KeySegment {
         KeySegment { heard: self.chord.get(hypothesis.reads).unit, function: hypothesis.unit }
@@ -177,25 +124,16 @@ impl Pending {
 
 /// Adds the kept hypotheses to the layers, with the pending chord hypotheses that they read,
 /// in the order in which the hypotheses first read them, as each layer's ranking at the next slice.
-/// Then adds the kept hypotheses at another level of detail, and the chord hypotheses that only they read,
-/// as each layer's detail at that slice.
-/// Returns the new beam and the new hypotheses at another level of detail.
+/// Returns the hypotheses stored.
 pub fn commit(
     layers: &mut Layers,
     chord: &Proposed<ChordSegment, u32>,
     kept: Vec<PendingKeyHypothesis>,
-    detail: Vec<PendingKeyHypothesis>,
-) -> (Vec<KeyHypothesisId>, Vec<KeyHypothesisId>) {
+) -> Vec<KeyHypothesisId> {
     layers.chord.begin_slice();
     layers.key.begin_slice();
     let mut stored = vec![HypothesisId::NONE; chord.hypotheses.len()];
-    let beam = store_kept(layers, chord, &mut stored, kept);
-    if detail.is_empty() {
-        return (beam, Vec::new());
-    }
-    layers.chord.begin_detail();
-    layers.key.begin_detail();
-    (beam, store_kept(layers, chord, &mut stored, detail))
+    store_kept(layers, chord, &mut stored, kept)
 }
 
 /// Stores kept hypotheses, and each pending chord hypothesis that they read the first time one reads it.
@@ -234,7 +172,6 @@ fn store_once<U: Copy, R: Copy, S>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::engine::chord::hooks::RivalKind;
     use crate::engine::model::{ChordHypothesis, Function};
     use crate::engine::test_layers::chord_segment;
     use crate::pitch::tpc_from_name;
@@ -275,7 +212,7 @@ mod tests {
             admitted: None,
         };
         let proposed = Proposed { hypotheses: chord_hypotheses() };
-        commit(&mut layers, &proposed, readers.iter().map(pending).collect(), Vec::new());
+        commit(&mut layers, &proposed, readers.iter().map(pending).collect());
         layers
     }
 
@@ -308,30 +245,5 @@ mod tests {
             committed(&[0, 1, 2]),
             (vec!["C".into(), "C".into(), "F".into(), "G".into()], vec![1, 2, 3])
         );
-    }
-
-    /// Returns the levels of a chord hypothesis and a copy following a rival bass of the given kind,
-    /// read from a hypothesis held at `level`, with hypotheses held beside the beam.
-    fn levels(kind: RivalKind, level: Level) -> Vec<Level> {
-        let mut hypotheses = chord_hypotheses();
-        hypotheses[1].unit.bass = Bass { follows: 1, rival_kind: kind, ..Bass::default() };
-        let proposed = Proposed { hypotheses };
-        let detail = DetailConfig { width: 8, chord_width: 4 };
-        proposed.levels_of(0..2, level, &detail).into_iter().map(|(_, level)| level).collect()
-    }
-
-    #[test]
-    fn a_copy_following_a_rival_reading_stays_in_the_beam() {
-        assert_eq!(levels(RivalKind::Reading, Level::Beam), [Level::Beam, Level::Beam]);
-    }
-
-    #[test]
-    fn a_copy_following_a_rival_of_detail_is_held_beside_the_beam() {
-        assert_eq!(levels(RivalKind::Detail, Level::Beam), [Level::Beam, Level::Detail]);
-    }
-
-    #[test]
-    fn a_copy_following_a_rival_of_detail_from_beside_the_beam_is_left_out() {
-        assert_eq!(levels(RivalKind::Detail, Level::Detail), [Level::Detail]);
     }
 }

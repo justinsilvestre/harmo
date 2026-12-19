@@ -34,7 +34,10 @@ pub const RULES: &[Rule] = &[Rule {
     ],
     principles: &[],
     explainers: &[],
-    default_weight: 1.0,
+    // Off: no page says an area whose tonic chord never sounds is a tonicization, and a modulating transition
+    // "ending on dominant harmony" of the new key (Caplin 2024, p. 588) suggests otherwise
+    // (docs/design/listener-state.md).
+    default_weight: 0.0,
     params: &[PROVISIONAL_SHARE],
     hooks: &[Hook::Key(KeyHook::Departure(absent_tonic)), Hook::Key(KeyHook::Transition(tonic_arrives))],
 }];

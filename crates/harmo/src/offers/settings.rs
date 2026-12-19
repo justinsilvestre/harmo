@@ -3,74 +3,12 @@
 
 use super::config::OfferConfig;
 use super::offer::OFFER_RULES;
-use crate::engine::chord::hooks::RivalKind;
 use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::setting::Setting;
 use crate::score::meter::ShortMeasures;
 
 /// Every setting of the search and of the offers, in the order runs list them.
 pub const SETTINGS: &[Setting<OfferConfig>] = &[
-    Setting {
-        name: "beam",
-        get: |c| c.engine.beam_width as f64,
-        set: |c, v| c.engine.beam_width = v as usize,
-    },
-    Setting {
-        name: "beam_margin",
-        get: |c| f64::from(c.engine.beam_margin),
-        set: |c, v| c.engine.beam_margin = v as f32,
-    },
-    Setting {
-        name: "each_key",
-        get: |c| switch(c.engine.each_key),
-        set: |c, v| c.engine.each_key = v != 0.0,
-    },
-    Setting {
-        name: "hearings_per_key",
-        get: |c| c.engine.hearings_per_key as f64,
-        set: |c, v| c.engine.hearings_per_key = v as usize,
-    },
-    Setting {
-        name: "chord_hypotheses",
-        get: |c| c.engine.chord_hypothesis_width as f64,
-        set: |c, v| c.engine.chord_hypothesis_width = v as usize,
-    },
-    Setting {
-        name: "candidates",
-        get: |c| c.engine.candidate_limit as f64,
-        set: |c, v| c.engine.candidate_limit = v as usize,
-    },
-    Setting {
-        name: "hold_by_evidence",
-        get: |c| switch(c.engine.hold_by_evidence),
-        set: |c, v| {
-            c.engine.hold_by_evidence = v != 0.0;
-            if v != 0.0 {
-                c.engine.detail = crate::engine::search::DetailConfig::OFF;
-            }
-        },
-    },
-    Setting {
-        name: "listener_state",
-        get: |c| switch(c.engine.listener_state),
-        set: |c, v| {
-            let on = v != 0.0;
-            c.engine.listener_state = on;
-            if on {
-                c.engine.hold_by_evidence = true;
-                c.engine.detail = crate::engine::search::DetailConfig::OFF;
-                c.engine.contradiction_test = 3;
-                c.engine.chord_entry = true;
-                c.engine.key_entry_sign = true;
-                c.engine.listener_key_set = true;
-                // Trial settings that passed every check together and were judged right where they act; their own
-                // options, read after this one, still turn them off.
-                set_alternative(c, Alternative::SignChromaticTone, true);
-                set_bass_after_rest(c, 2.0);
-                set_pedal_rest_sounded(c, 2.0);
-            }
-        },
-    },
     Setting {
         name: "short_measures",
         get: |c| c.engine.reckoning.short_measures as u8 as f64,
@@ -310,90 +248,14 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.chord_entry = v != 0.0,
     },
     Setting {
-        name: "contradiction_test",
-        get: |c| f64::from(c.engine.contradiction_test),
-        set: |c, v| c.engine.contradiction_test = v as u8,
-    },
-    Setting {
         name: "key_entry_sign",
         get: |c| switch(c.engine.key_entry_sign),
         set: |c, v| c.engine.key_entry_sign = v != 0.0,
     },
     Setting {
-        name: "cloud_keys",
-        get: |c| switch(c.engine.cloud_keys),
-        set: |c, v| c.engine.cloud_keys = v != 0.0,
-    },
-    Setting {
-        name: "cloud_keys_own",
-        get: |c| switch(c.engine.cloud_keys_own),
-        set: |c, v| c.engine.cloud_keys_own = v != 0.0,
-    },
-    Setting {
-        name: "cloud_members_held",
-        get: |c| switch(c.engine.cloud_members_held),
-        set: |c, v| c.engine.cloud_members_held = v != 0.0,
-    },
-    Setting {
-        name: "cloud_changes",
-        get: |c| switch(c.engine.cloud_changes),
-        set: |c, v| c.engine.cloud_changes = v != 0.0,
-    },
-    Setting {
-        name: "cloud_keys_common",
-        get: |c| switch(c.engine.cloud_keys_common),
-        set: |c, v| c.engine.cloud_keys_common = v != 0.0,
-    },
-    Setting {
-        name: "cloud_carry",
-        get: |c| switch(c.engine.cloud_carry),
-        set: |c, v| c.engine.cloud_carry = v != 0.0,
-    },
-    Setting {
-        name: "cloud_chords",
-        get: |c| switch(c.engine.cloud_chords),
-        set: |c, v| c.engine.cloud_chords = v != 0.0,
-    },
-    Setting {
         name: "safety_stop",
         get: |c| c.engine.safety_stop as f64,
         set: |c, v| c.engine.safety_stop = v as usize,
-    },
-    Setting {
-        name: "history_window",
-        get: |c| c.engine.history_window,
-        set: |c, v| c.engine.history_window = v,
-    },
-    Setting {
-        name: "hearing_parent_margin",
-        get: |c| f64::from(c.engine.hearing_parent_margin),
-        set: |c, v| c.engine.hearing_parent_margin = v as f32,
-    },
-    Setting {
-        name: "merged_margin",
-        get: |c| f64::from(c.engine.merged_margin),
-        set: |c, v| c.engine.merged_margin = v as f32,
-    },
-    // A negative value leaves the setting unset.
-    Setting {
-        name: "merged_kin",
-        get: |c| c.engine.merged_kin.map_or(-1.0, f64::from),
-        set: |c, v| c.engine.merged_kin = (v >= 0.0).then_some(v as u8),
-    },
-    Setting {
-        name: "seventh_parent_margin",
-        get: |c| f64::from(c.engine.seventh_parent_margin),
-        set: |c, v| c.engine.seventh_parent_margin = v as f32,
-    },
-    Setting {
-        name: "seventh_parent_detail",
-        get: |c| is_detail(c.engine.seventh_parent_kind),
-        set: |c, v| c.engine.seventh_parent_kind = RivalKind::from_param(v),
-    },
-    Setting {
-        name: "seventh_parent_omits",
-        get: |c| f64::from(c.engine.seventh_parent_omits),
-        set: |c, v| c.engine.seventh_parent_omits = v as u8,
     },
     Setting { name: "offer_count", get: |c| c.offer_count as f64, set: |c, v| c.offer_count = v as usize },
     Setting {
@@ -477,11 +339,6 @@ pub fn set_setting(config: &mut OfferConfig, name: &str, value: f64) -> bool {
 
 fn switch(on: bool) -> f64 {
     f64::from(u8::from(on))
-}
-
-/// Returns 1 for the `Detail` kind and 0 for the `Reading` kind, as `RivalKind::from_param` reads them.
-fn is_detail(kind: RivalKind) -> f64 {
-    switch(kind == RivalKind::Detail)
 }
 
 fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {

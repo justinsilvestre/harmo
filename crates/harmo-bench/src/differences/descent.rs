@@ -4,7 +4,6 @@
 
 use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::search::Analysis;
-use harmo::engine::search::pruning::Pruned;
 
 /// How the last descendants of a hypothesis left the beam: the best of the hypotheses
 /// pruned at the slice after the last one at which a descendant was kept.
@@ -41,7 +40,7 @@ impl Descent {
         let mut descent = Descent {
             last_slice: slice.clone(),
             best_final: vec![f32::NEG_INFINITY; store.len()],
-            death: leaf_deaths(analysis),
+            death: vec![None; analysis.layers.key.len()],
             slice,
         };
         for &(hypothesis, score) in &analysis.settled {
@@ -80,29 +79,4 @@ fn slices_stored(starts: &[u32], count: usize) -> Vec<u32> {
         slice[start as usize..end].fill(index as u32);
     }
     slice
-}
-
-/// Returns, for each hypothesis, the best-ranked of its children that pruning dropped.
-fn leaf_deaths(analysis: &Analysis) -> Vec<Option<Death>> {
-    let mut deaths: Vec<Option<Death>> = vec![None; analysis.layers.key.len()];
-    for (slice, dropped) in analysis.pruned.iter().enumerate() {
-        let best = analysis.layers.key.ranking(slice).and_then(|r| r.first());
-        let Some(best) = best.map(|b| analysis.layers.score(b)) else {
-            continue;
-        };
-        for pruned in dropped.iter().filter(|p| p.parent != KeyHypothesisId::NONE) {
-            let entry = &mut deaths[pruned.parent.0 as usize];
-            if entry.is_none_or(|d| pruned.rank < d.rank) {
-                *entry = Some(death(pruned, slice, best));
-            }
-        }
-    }
-    deaths
-}
-
-/// Describes the drop of a hypothesis at `slice`, given the best score of the beam there.
-pub fn death(pruned: &Pruned, slice: usize, best: f32) -> Death {
-    let is_chord_limit = pruned.cause.name() == "chord_hypothesis_width";
-    let (rank, score) = (pruned.rank, pruned.score);
-    Death { rank, slice: slice as u32, score, gap: best - score, is_chord_limit }
 }
