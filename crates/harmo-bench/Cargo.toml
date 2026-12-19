@@ -60,3 +60,7 @@ path = "tests/listener_change_seventh_quality.rs"
 [[test]]
 name = "listener_upper_pedal"
 path = "tests/listener_upper_pedal.rs"
+
+[[test]]
+name = "listener_rehear"
+path = "tests/listener_rehear.rs"

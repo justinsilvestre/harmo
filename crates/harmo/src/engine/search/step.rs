@@ -40,13 +40,14 @@ impl Search<'_> {
         let chords = propose_chords(moment, self.rules);
         self.stopwatch.lap(SearchPart::Chord);
         let held: Vec<KeyHypothesisId> = held.iter().chain(carried).copied().collect();
-        let exits = self.exits(moment, &held);
+        let mut exits = self.exits(moment, &held);
         let proposals = propose(chords, moment, self.rules, &exits.held_keys());
         self.stopwatch.lap(SearchPart::Key);
         if self.config.record_holding {
             self.audit = Some(SliceAudit::new(moment.index));
         }
         let mut pending = self.extend(moment, &held);
+        exits.set_rehearing(&crate::engine::search::listener::rehear::ruled_out(&pending, moment));
         self.open(&mut pending, moment, &proposals, &exits);
         pending
     }
@@ -112,7 +113,15 @@ impl Search<'_> {
             _ => Vec::new(),
         };
         let previous_start = exit.segment.map(|s| s.heard.start as usize);
-        trace::Tried { outcome, keys, previous: exit.segment.map(|s| s.label()), previous_start, signs }
+        let rehears = exits.rehears(p);
+        trace::Tried {
+            outcome,
+            keys,
+            previous: exit.segment.map(|s| s.label()),
+            previous_start,
+            signs,
+            rehears,
+        }
     }
 
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.

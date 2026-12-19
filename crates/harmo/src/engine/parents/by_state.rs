@@ -13,6 +13,7 @@ use crate::engine::search::Config;
 use crate::engine::search::exits::{Exits, KeyExit, Predecessor, begins_again, restates};
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::chord::{EntryRead, entry_read};
+use crate::engine::search::listener::fires;
 use crate::engine::search::listener::keys::pivot_pending;
 use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::proposals::Opening;
@@ -126,12 +127,19 @@ impl MergeClasses {
         let mut class_of = |position: usize, exit: &KeyExit| {
             let chord_hypothesis = exit.chord_hypothesis;
             let bass = bass_of(chord_hypothesis);
-            let change = (unsettled && chord_hypothesis != ChordHypothesisId::NONE)
+            let rehears = exits.rehears(position);
+            let change = (unsettled && !rehears && chord_hypothesis != ChordHypothesisId::NONE)
                 .then(|| moment.layers.chord.get(chord_hypothesis).unit.listening.change)
                 .flatten();
             let pivot = pivot_pending(moment.layers, exit.hypothesis, (moment.slices, moment.index));
-            let read =
-                (exit.memory.map(|memory| memory.play), bass, entries.map(|e| e[position]), pivot, change);
+            let read = (
+                exit.memory.map(|memory| memory.play),
+                bass,
+                entries.map(|e| e[position]),
+                pivot,
+                change,
+                rehears,
+            );
             *index.entry(read).or_insert_with(|| {
                 basses.push(bass);
                 changes.push(change);
@@ -212,6 +220,13 @@ impl Exits {
         )
     }
 
+    /// Prints where a reading opens after an exit only because its history rehears its chord (`listener::rehear`).
+    pub(crate) fn fired_rehearing(&self, position: usize, opening: &Opening, moment: &Moment) {
+        let start = self.keys[position].segment.map_or(moment.index, |segment| segment.heard.start as usize);
+        let at = moment.slices[moment.index].start;
+        fires::print("rehear", moment.slices[start].start, at, Some(opening.reading.function.key));
+    }
+
     /// Finds the parents of a new reading, one for each state left by the histories that admit it,
     /// each with the other histories that leave its state as branches, best first.
     pub fn parents_by_state(
@@ -236,7 +251,11 @@ impl Exits {
                     continue;
                 }
                 for &p in members.iter().filter(|&&p| may_open(p)) {
-                    admitted[p] = self.leads_in(p, opening, rules) && self.ends_pedals(p, opened, moment);
+                    let leads_in = self.leads_in(p, opening, rules);
+                    admitted[p] = leads_in && (self.rehears(p) || self.ends_pedals(p, opened, moment));
+                    if leads_in && self.rehears(p) && fires::is_on() && !self.ends_pedals(p, opened, moment) {
+                        self.fired_rehearing(p, opening, moment);
+                    }
                 }
             }
         }

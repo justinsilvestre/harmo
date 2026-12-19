@@ -282,6 +282,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     Setting { name: "offer_lag", get: |c| c.offer_lag, set: |c, v| c.offer_lag = v },
     Setting { name: "settled_lag", get: |c| c.settled_lag, set: |c, v| c.settled_lag = v },
     Setting {
+        name: "listener_rehear",
+        get: |c| c.engine.listener_rehear as f64,
+        set: |c, v| c.engine.listener_rehear = v as u8,
+    },
+    Setting {
         name: "listener_key_set",
         get: |c| switch(c.engine.listener_key_set),
         set: |c, v| c.engine.listener_key_set = v != 0.0,

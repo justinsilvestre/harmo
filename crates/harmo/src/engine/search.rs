@@ -64,6 +64,10 @@ pub struct Config {
     /// Reads the texture of the piece, the voices a passage implies, before the search
     /// (docs/design/listener-state.md, "Texture"). No condition reads it yet; `harmo explain` reports it.
     pub texture_analysis: bool,
+    /// How far a history whose chord the notes rule out rehears it, a new chord opening after it whatever the
+    /// tests that keep a chord from giving way say (`listener::rehear`): 0, not at all; 1, those tests set aside;
+    /// 2, the test of a new chord's entry as well.
+    pub listener_rehear: u8,
 }
 
 /// The alternatives to decisions of the listener state on by default: trials that passed every check together and
@@ -89,6 +93,7 @@ impl Default for Config {
             listener_key_set: true,
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
+            listener_rehear: 0,
         }
     }
 }
@@ -132,6 +137,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let _unscored = crate::engine::unscored::forbid(true);
     listener::alternative::set(config.listener_alternatives);
     listener::merge::set_key_set(config.listener_key_set);
+    listener::rehear::set(config.listener_rehear);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, audit: None };
     let mut holding = Vec::new();

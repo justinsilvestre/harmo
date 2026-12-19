@@ -45,9 +45,27 @@ pub fn hold_by_evidence(
                     .entry((segment.chord, segment.held_bass, segment.start))
                     .or_insert_with(|| contradicts_by_other_grounds(moment, segment))
     };
+    let rehearing = super::listener::rehear::level() >= 2;
+    let mut goes_on: HashMap<crate::engine::model::ChordHypothesisId, bool> = HashMap::new();
+    if rehearing {
+        for (i, hypothesis) in pending.chord.hypotheses.iter().enumerate() {
+            if hypothesis.unit.start as usize != moment.index {
+                *goes_on.entry(hypothesis.parent).or_insert(false) |= heard.ruled[i].is_none();
+            }
+        }
+    }
     let enters = |h: &PendingKeyHypothesis| {
-        let segment = &pending.chord.get(h.reads).unit;
-        segment.start as usize != moment.index || heard.enters(moment, h, segment.chord)
+        let chord_hypothesis = pending.chord.get(h.reads);
+        let segment = &chord_hypothesis.unit;
+        if segment.start as usize != moment.index {
+            return true;
+        }
+        let rehears = rehearing && goes_on.get(&chord_hypothesis.parent) == Some(&false);
+        if rehears && super::listener::fires::is_on() && !heard.enters(moment, h, segment.chord) {
+            let at = moment.slice().start;
+            super::listener::fires::print("rehear_entry", at, at, Some(h.unit.key));
+        }
+        rehears || heard.enters(moment, h, segment.chord)
     };
     for h in &pending.key.hypotheses {
         if is_ruled(h) {

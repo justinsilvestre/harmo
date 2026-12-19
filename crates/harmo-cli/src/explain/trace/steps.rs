@@ -698,6 +698,14 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         cited(&proposed)
     );
     let mut steps = vec![sentence];
+    if opening.tried.iter().any(|(t, _)| t.outcome.is_none() && t.rehears) {
+        let sentence = format!(
+            "  {}: in some interpretations the notes rule out the chord held before, so they hear it give way here, \
+             in the keys they hold",
+            music.place(opening.slice)
+        );
+        steps.push(line(&sentence, &c::REHEARD));
+    }
     for (outcome, count) in kept {
         match outcome {
             None => {}

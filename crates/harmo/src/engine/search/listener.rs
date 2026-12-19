@@ -22,6 +22,7 @@ pub mod merge;
 pub mod opening;
 pub mod order;
 pub mod reading;
+pub mod rehear;
 pub mod state;
 pub mod trace;
 pub mod watch;

@@ -45,6 +45,10 @@ pub struct Exits {
     pub merge_classes: std::sync::OnceLock<crate::engine::parents::by_state::MergeClasses>,
     /// What tests of a sign that the history alone settles have found, by exit and what they read of the opening.
     pub settled_signs: crate::engine::parents::by_state::SettledSigns,
+    /// For each exit in `keys`, whether its history rehears its chord: the notes at the slice rule that chord out,
+    /// so a new chord opens after it whatever the tests that keep a chord from giving way say
+    /// (`listener::rehear`).
+    pub rehearing: Vec<bool>,
 }
 
 /// A hypothesis that a new reading opens after.
@@ -68,7 +72,18 @@ impl Exits {
             entries: std::sync::OnceLock::new(),
             merge_classes: std::sync::OnceLock::new(),
             settled_signs: Default::default(),
+            rehearing: Vec::new(),
         }
+    }
+
+    /// Marks the exits whose chord hypothesis the notes at the slice rule out (`listener::rehear::ruled_out`).
+    pub fn set_rehearing(&mut self, ruled_out: &std::collections::HashSet<ChordHypothesisId>) {
+        self.rehearing = self.keys.iter().map(|exit| ruled_out.contains(&exit.chord_hypothesis)).collect();
+    }
+
+    /// Reports whether the history of an exit rehears its chord (`rehearing`).
+    pub fn rehears(&self, position: usize) -> bool {
+        self.rehearing.get(position).copied().unwrap_or(false)
     }
 
     /// Returns the keys that the exits' hypotheses hold, as admission hooks read them, without repeats:

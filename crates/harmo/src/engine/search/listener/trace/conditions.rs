@@ -477,6 +477,16 @@ pub const LOCAL_ENDED: Condition = unnumbered(
     "rules::key::in_play::goes_on_in",
 );
 
+/// A history whose chord the notes rule out hears a new chord begin, in the keys it holds.
+pub const REHEARD: Condition = unnumbered(
+    "the rule that a chord heard wrong gives way where the notes rule it out",
+    "where the notes rule out the chord an interpretation holds, that chord was heard wrong, but not its key, which \
+     the listener keeps (\"key has inertia\", Temperley 2001, p. 188): a new chord begins there in the keys it holds, \
+     whatever kept the chord from giving way while it could go on",
+    Some("Temperley 2001, p. 188"),
+    "listener::rehear",
+);
+
 /// A chord that sounds as a key comes into play is named in that key from where it began.
 pub const NAMED_ANEW: Condition = condition(
     "a chord sounding as a key is brought in is named in that key as well, from where it began",
