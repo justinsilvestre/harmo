@@ -36,9 +36,9 @@ pub const RULES: &[Rule] = &[
                   note that moves by step within two quarter notes has moved: the chord that a suspension or \
                   appoggiatura on the beat resolves into, which the notes on the beat may not yet spell. With \
                   `listener_tonic_arrival`, also propose the tonic where the bass leaves a dominant's root for \
-                  the note a fifth below, on a beat or not. With `listener_resolution_named`, only a note held or \
-                  struck again from the slice before, or leapt to, resolves; at 2, none on a beat that states a \
-                  whole triad over its root.",
+                  the note a fifth below, on a beat or not. With `listener_resolution_named` 1, only a note held or \
+                  struck again from the slice before, or leapt to, resolves; at 3, none on a beat that states a \
+                  whole triad over its root; at 2, both.",
         citations: &[
             Citation {
                 source: KOSTKA_PAYNE_ALMEN_2023,
@@ -105,7 +105,7 @@ fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Ch
 
 /// Proposes, on a beat, the chords the beat's dissonances resolve into (`propose_resolutions`).
 fn resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
-    resolutions_named(slices, index, params, is_on(Alternative::ResolutionApproached))
+    resolutions_named(slices, index, params, is_named())
 }
 
 /// Proposes, on a beat, the chords the beat's moving notes resolve into, counting with `named` only the notes the
@@ -126,9 +126,14 @@ pub fn loose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<
     resolutions_named(slices, index, params, false)
 }
 
-/// Keeps the resolution of each upper note that the sources name as resolving on the beat (`resolves_as_named`), and
-/// none where the notes on the beat already state a whole major or minor triad over its root
-/// (`states_root_triad`), with `ResolutionOverTriad`.
+/// Returns whether either test of which notes resolve is on (`ResolutionApproached`, `ResolutionOverTriad`).
+fn is_named() -> bool {
+    is_on(Alternative::ResolutionApproached) || is_on(Alternative::ResolutionOverTriad)
+}
+
+/// Keeps no resolution where the notes on the beat already state a whole major or minor triad over its root
+/// (`states_root_triad`), with `ResolutionOverTriad`, and otherwise, with `ResolutionApproached`, the resolution of
+/// each upper note that the sources name as resolving on the beat (`resolves_as_named`).
 fn named_resolutions(
     slices: &[Slice],
     index: usize,
@@ -137,6 +142,9 @@ fn named_resolutions(
 ) -> Vec<(Tpc, Option<Tpc>)> {
     if is_on(Alternative::ResolutionOverTriad) && states_root_triad(&slices[index], bass) {
         return resolved.into_iter().map(|(tpc, _)| (tpc, None)).collect();
+    }
+    if !is_on(Alternative::ResolutionApproached) {
+        return resolved;
     }
     let upper = slices[index].notes.iter().filter(|n| n.midi != bass.midi);
     upper
@@ -252,7 +260,7 @@ pub fn unproposed(
         }
         if let Some(bass) = slice.bass() {
             let resolved = upper_resolutions(slices, index, bass);
-            let named = is_on(Alternative::ResolutionApproached);
+            let named = is_named();
             let kept = if named {
                 named_resolutions(slices, index, bass, resolved.clone())
             } else {

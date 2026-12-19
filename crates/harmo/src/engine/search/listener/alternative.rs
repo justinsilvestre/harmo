@@ -167,8 +167,8 @@ pub enum Alternative {
     /// a suspension, held or struck again at its own pitch from the slice before (KPA pp. 195-196), or an
     /// appoggiatura, leapt to (KPA p. 205), not a passing or neighbor note reached by step.
     ResolutionApproached = 1 << 45,
-    /// With `ResolutionApproached`: on a beat whose notes state a whole major or minor triad over its root, and
-    /// nothing else, no note resolves into the next chord (B&S p. 290).
+    /// On a beat whose notes state a whole major or minor triad over its root, and nothing else, no note resolves into
+    /// the next chord (B&S p. 290); alone or with `ResolutionApproached`.
     ResolutionOverTriad = 1 << 51,
     /// With `BassPedalRest`: a bass struck again after a rest at the pitch its line rested on is held only under a
     /// chord it sounded under before the rest, since a pedal point starts out as a chord tone (KPA pp. 198, 210).

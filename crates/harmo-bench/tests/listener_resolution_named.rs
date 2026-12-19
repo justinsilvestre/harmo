@@ -1,4 +1,4 @@
-//! On a beat, the chord the voices move to is proposed only from a suspension or an appoggiatura
+//! On a beat whose notes state a whole triad over its root, the chord the voices move to is not proposed
 //! (`listener_resolution_named`; docs/design/listener-state.md, "Notes outside the chord"), checked on the real score.
 //! A target of its own, since the settings are seen by every search its process runs
 //! (`search::listener::alternative`); its tests hold a lock while they search. It reads the corpus in `data/` and
@@ -34,9 +34,9 @@ static SEARCHING: Mutex<()> = Mutex::new(());
 #[test]
 fn a_minor_over_e_is_not_offered_on_the_e_minor_beat_of_madrigal_4_18_m57() {
     let at = ("57", 2.0);
-    assert_eq!(offered(MADRIGAL_4_18, "59", at, Chord::new(A, Quality::Minor), 1.0), Some(false));
+    assert_eq!(offered(MADRIGAL_4_18, "59", at, Chord::new(A, Quality::Minor), 3.0), Some(false));
     assert_eq!(offered(MADRIGAL_4_18, "59", at, Chord::new(A, Quality::Minor), 0.0), Some(true));
-    assert_eq!(offered(MADRIGAL_4_18, "59", at, Chord::new(E, Quality::Minor), 1.0), Some(true));
+    assert_eq!(offered(MADRIGAL_4_18, "59", at, Chord::new(E, Quality::Minor), 3.0), Some(true));
 }
 
 /// Bach's chorale 340, m. 11, beat 3: A2–A3–C♯4–E4, the C♯ and E reached by step from the D and F before, which
@@ -44,9 +44,9 @@ fn a_minor_over_e_is_not_offered_on_the_e_minor_beat_of_madrigal_4_18_m57() {
 #[test]
 fn d_minor_over_a_is_not_offered_on_the_a_major_beat_of_chorale_340_m11() {
     let at = ("11", 3.0);
-    assert_eq!(offered(CHORALE_340, "13", at, Chord::new(D, Quality::Minor), 1.0), Some(false));
+    assert_eq!(offered(CHORALE_340, "13", at, Chord::new(D, Quality::Minor), 3.0), Some(false));
     assert_eq!(offered(CHORALE_340, "13", at, Chord::new(D, Quality::Minor), 0.0), Some(true));
-    assert_eq!(offered(CHORALE_340, "13", at, Chord::new(A, Quality::Major), 1.0), Some(true));
+    assert_eq!(offered(CHORALE_340, "13", at, Chord::new(A, Quality::Major), 3.0), Some(true));
 }
 
 /// Whether a reading of `chord` is offered once settled at the slice that begins at `(bar, beat)` of the piece,
