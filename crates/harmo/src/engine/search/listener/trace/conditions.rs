@@ -239,13 +239,6 @@ fn of_ruled(ruled: Ruled) -> Condition {
             Some("KPA p. 661; B&S p. 320"),
             code,
         ),
-        Ruled::ChangeOverRoot => condition(
-            "the notes state another chord while this one continues, over a held bass that is that chord's root, so \
-             the bass belongs to that chord and is no pedal point of this one",
-            Decision(9),
-            Some("Caplin p. 25; KPA p. 210"),
-            code,
-        ),
         Ruled::ChangeUnsettled => condition(
             "the next chord begins while another chord the notes state is still heard over this one, which has not \
              returned, and the bass does not pass on by step from under it, so that chord was no passing or \

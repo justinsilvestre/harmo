@@ -41,9 +41,6 @@ pub enum Ruled {
     ChangeNotReturned,
     /// Another chord the notes state over a bass struck by step has lasted longer than the chord before it.
     ChangeOutlasts,
-    /// The notes state another chord while the chord goes on, over a held bass that is that chord's root, so no
-    /// pedal of the chord.
-    ChangeOverRoot,
     /// A new chord opens after the chord while another chord the notes state over it is still in play, so that
     /// it never returned and no bass passed on from under the other chord.
     ChangeUnsettled,
@@ -62,7 +59,6 @@ impl Ruled {
             Ruled::ChangeAfterRest => "another chord over a bass entering after a rest",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
             Ruled::ChangeOutlasts => "another chord lasting longer than the chord before it",
-            Ruled::ChangeOverRoot => "another chord over its own root held in the bass",
             Ruled::ChangeUnsettled => "another chord never settled before the next chord",
         }
     }

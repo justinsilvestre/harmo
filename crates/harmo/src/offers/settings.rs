@@ -13,7 +13,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| c.engine.reckoning.short_measures as u8 as f64,
         set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
     },
-    Setting { name: "listener_pedal_root", get: |c| pedal_root(c), set: |c, v| set_pedal_root(c, v) },
     Setting { name: "listener_upper_pedal", get: |c| upper_pedal(c), set: |c, v| set_upper_pedal(c, v) },
     Setting {
         name: "listener_resolve_in_chord",
@@ -189,19 +188,4 @@ fn resolve_in_chord(config: &OfferConfig) -> f64 {
 fn set_resolve_in_chord(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::ResolveInChord, value != 0.0);
     set_alternative(config, Alternative::ResolveToMember, value == 2.0);
-}
-
-fn pedal_root(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    match (is(Alternative::PedalRoot), is(Alternative::PedalRootFromStart)) {
-        (true, true) => 2.0,
-        (true, false) => 1.0,
-        (false, _) => 0.0,
-    }
-}
-
-fn set_pedal_root(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::PedalRoot, value != 0.0);
-    set_alternative(config, Alternative::PedalRootFromStart, value == 2.0);
 }

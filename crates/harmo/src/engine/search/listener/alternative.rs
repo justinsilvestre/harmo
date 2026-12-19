@@ -42,14 +42,6 @@ pub enum Alternative {
     /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
     /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.
     OfferByRoot = 1 << 36,
-    /// Decision 9: a held bass that is the root of the chord the notes state over it is no pedal of the chord held,
-    /// which leaves play as over a bass that moved: a pedal "contains the root of the prolonged harmony" (Caplin
-    /// 1998, p. 25). It holds where another chord is first stated over the held bass and while that change is in
-    /// play.
-    PedalRoot = 1 << 57,
-    /// With `PedalRoot`: it holds as well while a change in play from the chord's first slice goes on over the bass
-    /// it began over, which then is the root of the chord stated, not of the chord held.
-    PedalRootFromStart = 1 << 58,
     /// Decision 38: the note outside the chord held may have been struck earlier in the chord and still sound,
     /// where a note of the triad is struck at the slice that makes it whole (Burstein and Straus 2016, p. 125).
     ChangeStruckEarlier = 1 << 43,

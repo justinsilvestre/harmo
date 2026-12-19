@@ -11,12 +11,6 @@
 //! "some (or all) of the chord tones may appear in succession" (B&S p. 125). The chord returns where no note of
 //! the other chord outside it still sounds and a member of its own that the other lacks sounds.
 //!
-//! With `listener_pedal_root` on, a held bass that is the root of a chord the notes state over it is no pedal of
-//! the chord held, since a pedal "contains the root of the prolonged harmony" (Caplin 1998, p. 25) and "begins as
-//! a chord tone, then becomes an NCT as the harmonies around it change" (KPA p. 210): such a bass is the stated
-//! chord's own, and the chord held leaves play as over a bass that moved. At 2 this holds as well for a change in
-//! play from the chord's first slice that goes on over the bass it began over.
-//!
 //! The notes may also state another chord at a chord's first slice. The chord has then not been stated, so the
 //! other chord lies between no two statements of it; it may still be the chord heard, its arrival delayed by
 //! accented embellishing tones: "the complete harmony might appear only when the embellishment resolves to the
@@ -55,11 +49,6 @@ pub fn follow(
         let stated = stated_triads(slice, chord, Struck::Any);
         let other = stated.map(|stated| stated.members);
         let is_held = bass.midi == change.bass || !bass.attacked;
-        let over_pedal = change.over_pedal || (change.from_start && is_on(Alternative::PedalRootFromStart));
-        if over_pedal && is_held && stated.is_some_and(|stated| stated.has_root(bass)) {
-            fired_over_root(context);
-            return Err(Ruled::ChangeOverRoot);
-        }
         let returns = other.is_none() && returns(slice, chord, change.other);
         if !returns && outlasts(context, change) {
             if fires::is_on() {
@@ -101,17 +90,11 @@ pub fn follow(
     if moved && is_on(Alternative::ChangeOutlasts) {
         passing_since = context.index as u32;
     }
-    let over_pedal = !moved && is_on(Alternative::PedalRoot);
-    if over_pedal && stated.has_root(bass) {
-        fired_over_root(context);
-        return Err(Ruled::ChangeOverRoot);
-    }
     Ok(Some(ChangeInPlay {
         bass: bass.midi,
         from_start: false,
         other: stated.members,
         passing_since,
-        over_pedal,
         step: if is_on(Alternative::ChangeUnsettled) { step } else { 0 },
     }))
 }
@@ -183,14 +166,6 @@ fn fired_kind(slice: &Slice, chord: Chord, struck: Struck) -> Option<&'static st
     match outside_triads(slice, chord, struck) {
         Some(_) => Some("change_struck_earlier"),
         None => Some("change_rootless"),
-    }
-}
-
-/// Prints where a held bass that is the root of the chord stated over it rules out the chord held, with
-/// `HARMO_LISTENER_FIRES` set.
-fn fired_over_root(context: &ChordSliceContext) {
-    if fires::is_on() {
-        fires::print_chord("pedal_root_rules", context.slice.start, context.chord);
     }
 }
 
@@ -306,14 +281,7 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
 pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
     let bass = context.slice.bass()?;
     let other = another_chord(context.slice, context.chord, false)?;
-    Some(ChangeInPlay {
-        bass: bass.midi,
-        from_start: true,
-        other,
-        passing_since: 0,
-        over_pedal: false,
-        step: 0,
-    })
+    Some(ChangeInPlay { bass: bass.midi, from_start: true, other, passing_since: 0, step: 0 })
 }
 
 /// Returns whether the notes of the slice bring `chord` back after the other chord, whose members' pitch
@@ -358,15 +326,6 @@ pub fn sounds_another_chord(slice: &Slice, chord: Chord) -> bool {
 struct Stated {
     /// The pitch classes of their members, as a set of bits.
     members: u16,
-    /// The pitch classes of their roots, as a set of bits.
-    roots: u16,
-}
-
-impl Stated {
-    /// Reports whether the note is the root of a triad stated.
-    fn has_root(self, note: &SliceNote) -> bool {
-        self.roots & 1 << pitch_class(note.tpc) != 0
-    }
 }
 
 /// Returns the pitch classes of the members of every triad that the notes sounding in the slice state against
@@ -400,7 +359,7 @@ fn struck_in_chord(context: &ChordSliceContext, note: &SliceNote) -> bool {
 /// them, with the triads within it that lack its root.
 fn stated_triads(slice: &Slice, chord: Chord, struck: Struck) -> Option<Stated> {
     match (outside_triads(slice, chord, struck), rootless_triads(slice, chord, struck)) {
-        (Some(a), Some(b)) => Some(Stated { members: a.members | b.members, roots: a.roots | b.roots }),
+        (Some(a), Some(b)) => Some(Stated { members: a.members | b.members }),
         (a, b) => a.or(b),
     }
 }
@@ -427,7 +386,7 @@ fn rootless_triads(slice: &Slice, chord: Chord, struck: Struck) -> Option<Stated
     }
     let third_class = chord.members().nth(1).map(pitch_class);
     let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
-    let (mut classes, mut roots) = (0u16, 0u16);
+    let mut classes = 0u16;
     for root in &slice.notes {
         for &quality in &TRIADS {
             let members = quality.template().iter().map(|interval| root.tpc + interval);
@@ -445,11 +404,10 @@ fn rootless_triads(slice: &Slice, chord: Chord, struck: Struck) -> Option<Stated
                 && is_struck
             {
                 classes |= set;
-                roots |= 1 << pitch_class(root.tpc);
             }
         }
     }
-    (classes != 0).then_some(Stated { members: classes, roots })
+    (classes != 0).then_some(Stated { members: classes })
 }
 
 /// Returns the triads with a note outside `chord` that the notes sounding in the slice state against it.
@@ -491,7 +449,6 @@ fn outside_triads_by(slice: &Slice, chord: Chord, struck: Struck, by_quality: bo
     }
     let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
     let mut classes = 0u16;
-    let mut roots = 0u16;
     for root in &slice.notes {
         for &quality in &TRIADS {
             let members = quality.template().iter().map(|interval| root.tpc + interval);
@@ -504,11 +461,10 @@ fn outside_triads_by(slice: &Slice, chord: Chord, struck: Struck, by_quality: bo
             let is_stated = members.clone().all(sounds) && members.clone().any(is_outside) && completes;
             if is_stated {
                 classes |= members.fold(0, |set, tpc| set | 1 << pitch_class(tpc));
-                roots |= 1 << pitch_class(root.tpc);
             }
         }
     }
-    (classes != 0).then_some(Stated { members: classes, roots })
+    (classes != 0).then_some(Stated { members: classes })
 }
 
 /// Returns whether a pitch lies a minor or major seventh above the chord's root. With
