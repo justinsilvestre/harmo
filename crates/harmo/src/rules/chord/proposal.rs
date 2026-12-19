@@ -7,8 +7,8 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::fires;
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::arrival;
-use crate::rules::chord::ornament_figure::resolution;
-use crate::rules::sources::KOSTKA_PAYNE_ALMEN_2023;
+use crate::rules::chord::ornament_figure::{is_approached_by_step, resolution};
+use crate::rules::sources::{BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, QUALITIES, Quality};
 
@@ -36,15 +36,24 @@ pub const RULES: &[Rule] = &[
                   note that moves by step within two quarter notes has moved: the chord that a suspension or \
                   appoggiatura on the beat resolves into, which the notes on the beat may not yet spell. With \
                   `listener_tonic_arrival`, also propose the tonic where the bass leaves a dominant's root for \
-                  the note a fifth below, on a beat or not.",
-        citations: &[Citation {
-            source: KOSTKA_PAYNE_ALMEN_2023,
-            locator: "p. 195 (suspensions almost always fall on accented beats, and their resolutions are \
+                  the note a fifth below, on a beat or not. With `listener_resolution_named` 1, only a note held or \
+                  struck again from the slice before, or leapt to, resolves; at 3, none on a beat that states a \
+                  whole triad over its root; at 2, both.",
+        citations: &[
+            Citation {
+                source: KOSTKA_PAYNE_ALMEN_2023,
+                locator: "p. 195 (suspensions almost always fall on accented beats, and their resolutions are \
                           almost always chord tones); p. 205 (appoggiaturas are as a rule accented and left by \
                           step); p. 198 (the I chord begins as soon as the tonic note is reached in the bass); \
                           p. 211 (over a bass that arrives with the next chord, the upper notes of the \
                           chord before are suspensions)",
-        }],
+            },
+            Citation {
+                source: BURSTEIN_STRAUS_2016,
+                locator: "p. 290 (if the chords sound like they follow a normal progression, the Roman numeral \
+                          analysis should reflect this)",
+            },
+        ],
         principles: &[],
         explainers: &[],
         params: &[HELD_RESOLUTIONS],
@@ -96,12 +105,79 @@ fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Ch
 
 /// Proposes, on a beat, the chords the beat's dissonances resolve into (`propose_resolutions`).
 fn resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
+    resolutions_named(slices, index, params, is_named())
+}
+
+/// Proposes, on a beat, the chords the beat's moving notes resolve into, counting with `named` only the notes the
+/// sources name as resolving there (`resolves_as_named`).
+fn resolutions_named(slices: &[Slice], index: usize, params: &[f64], named: bool) -> Vec<Chord> {
     let Some(bass) = beat_bass(&slices[index]) else { return vec![] };
     let resolved = upper_resolutions(slices, index, bass);
+    let resolved = if named { named_resolutions(slices, index, bass, resolved) } else { resolved };
     if resolved.iter().all(|(_, to)| to.is_none()) {
         return vec![];
     }
     resolved_into(&resolved, bass.tpc, params)
+}
+
+/// The chords the resolution proposer proposes at a slice without `ResolutionApproached`'s test of which notes
+/// resolve, for the places where that test fires (`fires`).
+pub fn loose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
+    resolutions_named(slices, index, params, false)
+}
+
+/// Returns whether either test of which notes resolve is on (`ResolutionApproached`, `ResolutionOverTriad`).
+fn is_named() -> bool {
+    is_on(Alternative::ResolutionApproached) || is_on(Alternative::ResolutionOverTriad)
+}
+
+/// Keeps no resolution where the notes on the beat already state a whole major or minor triad over its root
+/// (`states_root_triad`), with `ResolutionOverTriad`, and otherwise, with `ResolutionApproached`, the resolution of
+/// each upper note that the sources name as resolving on the beat (`resolves_as_named`).
+fn named_resolutions(
+    slices: &[Slice],
+    index: usize,
+    bass: &SliceNote,
+    resolved: Vec<(Tpc, Option<Tpc>)>,
+) -> Vec<(Tpc, Option<Tpc>)> {
+    if is_on(Alternative::ResolutionOverTriad) && states_root_triad(&slices[index], bass) {
+        return resolved.into_iter().map(|(tpc, _)| (tpc, None)).collect();
+    }
+    if !is_on(Alternative::ResolutionApproached) {
+        return resolved;
+    }
+    let upper = slices[index].notes.iter().filter(|n| n.midi != bass.midi);
+    upper
+        .zip(resolved)
+        .map(|(n, (tpc, to))| (tpc, to.filter(|_| resolves_as_named(slices, index, n))))
+        .collect()
+}
+
+/// Returns whether an upper note on a beat is one the sources name as resolving into the next chord: a suspension,
+/// held or struck again at its own pitch from the slice before (KPA pp. 195-196: "the preparation is the tone
+/// preceding the suspension, and it is the same pitch as the suspension"), or an appoggiatura, struck after a leap
+/// ("all appoggiaturas are approached by leap and left by step", KPA p. 205). A note reached by step is a passing or
+/// neighbor note, accented or not, which goes on to the next chord's tone rather than bringing that chord in.
+fn resolves_as_named(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
+    let Some(before) = index.checked_sub(1).map(|i| &slices[i]) else { return false };
+    let prepared = before.notes.iter().any(|n| n.midi == note.midi);
+    let leapt = note.attacked && !before.notes.is_empty() && !is_approached_by_step(slices, index, note);
+    prepared || leapt
+}
+
+/// Returns whether the pitches sounding at a slice are a whole major or minor triad with its root in the bass, and
+/// nothing else: such a beat states its chord, and its voices that move by step move on to the next chord as passing
+/// or neighbor notes (B&S p. 290: "if the chords sound like they follow a normal progression, the Roman numeral
+/// analysis should reflect this").
+fn states_root_triad(slice: &Slice, bass: &SliceNote) -> bool {
+    let mut pitches: Vec<Tpc> = slice.notes.iter().map(|n| n.tpc).collect();
+    pitches.sort();
+    pitches.dedup();
+    [Quality::Major, Quality::Minor].into_iter().any(|quality| {
+        let mut triad: Vec<Tpc> = quality.template().iter().map(|&i| bass.tpc + i).collect();
+        triad.sort();
+        triad == pitches
+    })
 }
 
 /// Returns the bass of a slice on a beat where more than one line sounds.
@@ -147,6 +223,12 @@ pub enum Unproposed {
     NothingResolves { at_edge: bool },
     /// `chord.propose_resolution`: the notes once resolved, with the bass, do not make the chord.
     ResolvesElsewhere,
+    /// `chord.propose_resolution`, with `ResolutionApproached`: every upper note that moves by step was reached by
+    /// step, neither held over nor leapt to, so none is a suspension or appoggiatura.
+    NoneNamedResolves,
+    /// `chord.propose_resolution`, with `ResolutionOverTriad`: the notes on the beat state a whole major or minor
+    /// triad over its root.
+    StatesTriad,
 }
 
 /// Returns, for each proposer that does not propose `chord` at slice `index`, its rule's id and the tests it fails,
@@ -178,11 +260,20 @@ pub fn unproposed(
         }
         if let Some(bass) = slice.bass() {
             let resolved = upper_resolutions(slices, index, bass);
+            let named = is_named();
+            let kept = if named {
+                named_resolutions(slices, index, bass, resolved.clone())
+            } else {
+                resolved.clone()
+            };
             if resolved.iter().all(|(_, to)| to.is_none()) {
                 let upper = slice.notes.iter().filter(|n| n.midi != bass.midi);
                 let at_edge = upper.into_iter().any(|n| resolves_at_edge(slices, index, n));
                 tests.push(Unproposed::NothingResolves { at_edge });
-            } else if !resolved_into(&resolved, bass.tpc, params).contains(&chord) {
+            } else if kept.iter().all(|(_, to)| to.is_none()) {
+                let over_triad = is_on(Alternative::ResolutionOverTriad) && states_root_triad(slice, bass);
+                tests.push(if over_triad { Unproposed::StatesTriad } else { Unproposed::NoneNamedResolves });
+            } else if !resolved_into(&kept, bass.tpc, params).contains(&chord) {
                 tests.push(Unproposed::ResolvesElsewhere);
             }
         }
