@@ -313,19 +313,19 @@ fn switch(on: bool) -> f64 {
 }
 
 fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
-    switch(config.engine.listener_alternatives & alternative as u64 != 0)
+    switch(config.engine.listener_alternatives & alternative as u128 != 0)
 }
 
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
-    *bits = if on { *bits | alternative as u64 } else { *bits & !(alternative as u64) };
+    *bits = if on { *bits | alternative as u128 } else { *bits & !(alternative as u128) };
 }
 
 /// The reading of the bass before after a rest in the bass's line: 0, the lowest note of the slice before; 1, no
 /// note; 2, the line's last note where the bass is struck again at its pitch, and no note otherwise.
 fn bass_after_rest(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let is = |alternative: Alternative| bits & alternative as u128 != 0;
     match (is(Alternative::BassPedalRest), is(Alternative::BassAfterRest)) {
         (true, _) => 2.0,
         (false, true) => 1.0,
@@ -335,7 +335,7 @@ fn bass_after_rest(config: &OfferConfig) -> f64 {
 
 fn change_outlasts(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let is = |alternative: Alternative| bits & alternative as u128 != 0;
     match (is(Alternative::ChangeOutlasts), is(Alternative::ChangeOutlastsTwice)) {
         (true, true) => 2.0,
         (true, false) => 1.0,
@@ -353,7 +353,7 @@ fn set_change_outlasts(config: &mut OfferConfig, value: f64) {
 /// chord's first slice; 5, as 4, with a bass that leaves by step in either direction letting the history go on.
 fn change_unsettled(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let is = |alternative: Alternative| bits & alternative as u128 != 0;
     let exempt = (is(Alternative::ChangeUnsettledHeld), is(Alternative::ChangeUnsettledStart));
     match (is(Alternative::ChangeUnsettled), exempt, is(Alternative::ChangeUnsettledStepAny)) {
         (false, _, _) => 0.0,
@@ -374,7 +374,7 @@ fn set_change_unsettled(config: &mut OfferConfig, value: f64) {
 
 fn bass_heard(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let is = |alternative: Alternative| bits & alternative as u128 != 0;
     match (is(Alternative::BassHeardAnyPart), is(Alternative::BassHeardSamePart)) {
         (true, _) => 2.0,
         (false, true) => 1.0,
@@ -389,7 +389,7 @@ fn set_bass_heard(config: &mut OfferConfig, value: f64) {
 
 fn pedal_rest_sounded(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let is = |alternative: Alternative| bits & alternative as u128 != 0;
     match (is(Alternative::PedalRestSounded), is(Alternative::PedalRestRoot)) {
         (true, true) => 2.0,
         (true, false) => 1.0,
@@ -399,7 +399,7 @@ fn pedal_rest_sounded(config: &OfferConfig) -> f64 {
 
 fn change_rootless(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let is = |alternative: Alternative| bits & alternative as u128 != 0;
     match (is(Alternative::ChangeRootless), is(Alternative::ChangeSeventhRootless)) {
         (true, true) => 2.0,
         (true, false) => 1.0,
@@ -419,7 +419,7 @@ fn set_pedal_rest_sounded(config: &mut OfferConfig, value: f64) {
 
 fn upper_pedal(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let is = |alternative: Alternative| bits & alternative as u128 != 0;
     let above = is(Alternative::UpperPedalAboveBass);
     match (is(Alternative::UpperPedalEnds), is(Alternative::UpperPedalEndsAtChange)) {
         (true, true) if above => 4.0,
@@ -438,7 +438,7 @@ fn set_upper_pedal(config: &mut OfferConfig, value: f64) {
 
 fn pedal_root(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    let is = |alternative: Alternative| bits & alternative as u128 != 0;
     match (is(Alternative::PedalRoot), is(Alternative::PedalRootFromStart)) {
         (true, true) => 2.0,
         (true, false) => 1.0,

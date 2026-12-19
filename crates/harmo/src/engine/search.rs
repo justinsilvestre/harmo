@@ -54,7 +54,7 @@ pub struct Config {
     pub reckoning: Reckoning,
     /// The alternatives to decisions of the listener state switched on, one bit for each
     /// (`listener::alternative`).
-    pub listener_alternatives: u64,
+    pub listener_alternatives: u128,
     /// Holds the local tonics possible as one set in a listener state, where histories leave the same state but
     /// for their local tonic (`listener::merge`, docs/design/listener-state.md, decision 18).
     pub listener_key_set: bool,
@@ -85,7 +85,7 @@ impl Default for Config {
             reckoning: Reckoning::default(),
             listener_alternatives: ALTERNATIVES_ON
                 .iter()
-                .fold(0, |bits, &alternative| bits | alternative as u64),
+                .fold(0, |bits, &alternative| bits | alternative as u128),
             listener_key_set: true,
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,

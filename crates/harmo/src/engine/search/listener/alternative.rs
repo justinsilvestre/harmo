@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 /// The alternative to a decision, as a bit of `Config::listener_alternatives`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[repr(u64)]
+#[repr(u128)]
 pub enum Alternative {
     /// Decision 9: the chord before stays held through another chord the notes state wherever that chord shares
     /// two notes with it.
@@ -214,19 +214,21 @@ pub enum Alternative {
     NinthLeft = 1 << 61,
 }
 
-static ON: AtomicU64 = AtomicU64::new(0);
+/// The alternatives switched on, one bit for each: the low 64 bits and the high 64 bits.
+static ON: [AtomicU64; 2] = [AtomicU64::new(0), AtomicU64::new(0)];
 
 /// Sets the alternatives switched on, one bit for each.
-pub fn set(bits: u64) {
-    ON.store(bits, Ordering::Relaxed);
+pub fn set(bits: u128) {
+    ON[0].store(bits as u64, Ordering::Relaxed);
+    ON[1].store((bits >> 64) as u64, Ordering::Relaxed);
 }
 
 /// The alternatives switched on, one bit for each.
-pub fn bits() -> u64 {
-    ON.load(Ordering::Relaxed)
+pub fn bits() -> u128 {
+    u128::from(ON[0].load(Ordering::Relaxed)) | u128::from(ON[1].load(Ordering::Relaxed)) << 64
 }
 
 /// Reports whether an alternative is switched on.
 pub fn is_on(alternative: Alternative) -> bool {
-    ON.load(Ordering::Relaxed) & alternative as u64 != 0
+    bits() & alternative as u128 != 0
 }

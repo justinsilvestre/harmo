@@ -89,7 +89,7 @@ fn a_foreign_member_heard_only_outside_the_chord_is_no_sign() {
         let chord = Chord::new(tpc_from_name(place.chord.0).unwrap(), place.chord.1);
         let held = Key::parse(place.held.0, place.held.1).unwrap();
         let sounds = |on: bool| {
-            alternative::set(if on { place.setting as u64 } else { 0 });
+            alternative::set(if on { place.setting as u128 } else { 0 });
             let sounds = sounds_foreign_members(chord, held, &slices, at);
             alternative::set(0);
             sounds

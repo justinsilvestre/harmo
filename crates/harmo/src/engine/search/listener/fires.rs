@@ -91,7 +91,7 @@ pub fn report_kept(pending: &Pending, moment: &Moment, stated: &[Stated]) {
         for (kind, setting) in SWITCHED.into_iter().filter(|(kind, _)| named.contains(kind)) {
             let mut memories = Memories::new(moment.layers, moment.slices);
             let bits = alternative::bits();
-            alternative::set(bits ^ setting as u64);
+            alternative::set(bits ^ setting as u128);
             let (other, _) = memories.state(pending, hypothesis);
             alternative::set(bits);
             if other.play.locals != state.play.locals {
