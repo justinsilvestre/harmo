@@ -212,6 +212,23 @@ pub enum Alternative {
     /// leaves it down by step or by leap to another member (Kostka, Payne and Almén 2023, pp. 426–427);
     /// otherwise it is judged as any other note outside the chord.
     NinthLeft = 1 << 61,
+    /// Decision 10: a bass outside the chord, struck under other notes on a half-bar or downbeat while fewer than
+    /// two members of the chord are held over it, is no neighbor tone, appoggiatura, escape tone or incomplete
+    /// neighbor: the books give a nonchord tone in the bass only under upper voices that hold (Burstein and Straus
+    /// 2016, p. 288), and a bass struck so begins a chord (Kostka, Payne and Almén 2023, pp. 198, 211).
+    StruckBass = 1 << 60,
+    /// With `StruckBass`: on any beat, not only a half-bar or downbeat.
+    StruckBassBeat = 1 << 64,
+    /// Decision 10: an anticipation, or a free anticipation, comes on a weaker beat or part of the beat than the
+    /// note its line moves to, and not at the slice where the chord it lies outside begins (Kostka, Payne and Almén
+    /// 2023, p. 208; Burstein and Straus 2016, p. 133; Aldwell, Schachter and Cadwallader 2019, p. 402).
+    AnticipationTimed = 1 << 65,
+    /// Decision 10: an anticipation awaits the next chord, as a free anticipation does: its line's next note must
+    /// fall under a new chord, or the anticipation anticipated nothing (KPA p. 208).
+    AnticipationAwaits = 1 << 66,
+    /// Decision 10: a line that stops on a note outside the chord rules no chord out only where the note was held
+    /// into the chord from before it began; a note struck under the chord whose line stops fits no kind.
+    StopHeldOnly = 1 << 55,
 }
 
 /// The alternatives switched on, one bit for each: the low 64 bits and the high 64 bits.
