@@ -9,20 +9,25 @@ use crate::practical::tally::OfferedVerdict;
 /// label, and of those, the best on the chord, then on the key, then the kind listed first, so that the verdict does
 /// not depend on the order of the options; readings keep the order of their first option.
 pub fn by_reading(verdicts: &[Vec<OfferedVerdict>], places: &[Vec<usize>]) -> Vec<Vec<OfferedVerdict>> {
-    verdicts.iter().zip(places).map(|(verdicts, places)| frame_by_reading(verdicts, places)).collect()
+    let frame = |(verdicts, places): (&Vec<OfferedVerdict>, &Vec<usize>)| {
+        reading_options(verdicts, places).into_iter().map(|option| verdicts[option]).collect()
+    };
+    verdicts.iter().zip(places).map(frame).collect()
 }
 
-fn frame_by_reading(verdicts: &[OfferedVerdict], places: &[usize]) -> Vec<OfferedVerdict> {
+/// Returns, for each reading offered at a frame in order, the index of the option whose verdict it takes, as
+/// `by_reading` chooses it.
+pub fn reading_options(verdicts: &[OfferedVerdict], places: &[usize]) -> Vec<usize> {
     let rank = |v: &OfferedVerdict| (v.kind.category(), v.chord, v.key, v.kind.index());
-    let mut readings: Vec<(usize, OfferedVerdict)> = Vec::new();
-    for (verdict, &place) in verdicts.iter().zip(places) {
+    let mut readings: Vec<(usize, usize)> = Vec::new();
+    for (option, (verdict, &place)) in verdicts.iter().zip(places).enumerate() {
         match readings.iter_mut().find(|(seen, _)| *seen == place) {
-            Some((_, best)) if rank(verdict) < rank(best) => *best = *verdict,
+            Some((_, best)) if rank(verdict) < rank(&verdicts[*best]) => *best = option,
             Some(_) => {}
-            None => readings.push((place, *verdict)),
+            None => readings.push((place, option)),
         }
     }
-    readings.into_iter().map(|(_, verdict)| verdict).collect()
+    readings.into_iter().map(|(_, option)| option).collect()
 }
 
 #[cfg(test)]
