@@ -90,6 +90,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(31) => {
             "the rule that readings are offered from every interpretation that continues to the point of judgement"
         }
+        Basis::Decision(45) => "the rule that a key is held through a slice where no chord is heard",
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -252,6 +253,13 @@ fn of_ruled(ruled: Ruled) -> Condition {
              neighbor chord of this one and no chord over its pedal",
             Decision(9),
             Some("B&S p. 330; KPA pp. 210, 661"),
+            code,
+        ),
+        Ruled::NotHeard => condition(
+            "no chord fitted the notes at the slice before, where this chord was carried unheard while its key was \
+             held, so the chord is not held and a new chord must begin",
+            Decision(45),
+            Some("Temperley 2001, p. 188"),
             code,
         ),
         Ruled::TonicBass => condition(

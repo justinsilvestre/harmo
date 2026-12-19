@@ -60,6 +60,12 @@ pub fn hold_by_evidence(
         if segment.start as usize != moment.index {
             return true;
         }
+        let unheard = chord_hypothesis.parent != crate::engine::model::ChordHypothesisId::NONE
+            && moment.layers.chord.get(chord_hypothesis.parent).unit.listening.unheard;
+        if unheard {
+            // No chord is held after a chord carried unheard, so none needs the notes to point away from it.
+            return true;
+        }
         let rehears = rehearing && goes_on.get(&chord_hypothesis.parent) == Some(&false);
         if rehears && super::listener::fires::is_on() && !heard.enters(moment, h, segment.chord) {
             let at = moment.slice().start;

@@ -54,6 +54,8 @@ pub enum Ruled {
     /// A new chord opens after the chord while another chord the notes state over it is still in play, so that
     /// it never returned and no bass passed on from under the other chord.
     ChangeUnsettled,
+    /// The chord was not heard at the slice before, where no chord fitted the notes, so it is not held to go on.
+    NotHeard,
 }
 
 impl Ruled {
@@ -72,6 +74,7 @@ impl Ruled {
             Ruled::ChangeOverRoot => "another chord over its own root held in the bass",
             Ruled::TonicBass => "the bass reaches the tonic",
             Ruled::ChangeUnsettled => "another chord never settled before the next chord",
+            Ruled::NotHeard => "not heard at the slice before",
         }
     }
 }

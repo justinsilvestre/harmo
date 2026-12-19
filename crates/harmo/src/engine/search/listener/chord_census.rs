@@ -222,5 +222,6 @@ fn short(ruled: Ruled) -> &'static str {
         Ruled::ChangeOverRoot => "overroot",
         Ruled::TonicBass => "tonicbass",
         Ruled::ChangeUnsettled => "unsettled",
+        Ruled::NotHeard => "notheard",
     }
 }

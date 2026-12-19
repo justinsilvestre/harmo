@@ -169,6 +169,7 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Ruled::ChangeOverRoot,
         Ruled::TonicBass,
         Ruled::ChangeUnsettled,
+        Ruled::NotHeard,
     ];
     let fates = [
         Fate::Held,

@@ -33,7 +33,8 @@ pub fn ruled_out(pending: &Pending, moment: &Moment) -> HashSet<ChordHypothesisI
         if segment.start as usize == moment.index {
             continue;
         }
-        let heard = super::chord::hear_segment(moment, segment, segment.listening).is_ok();
+        let heard = !segment.listening.unheard
+            && super::chord::hear_segment(moment, segment, segment.listening).is_ok();
         *goes_on.entry(hypothesis.parent).or_insert(false) |= heard;
     }
     goes_on.into_iter().filter(|&(_, heard)| !heard).map(|(id, _)| id).collect()

@@ -13,6 +13,9 @@ pub struct ChordListening {
     pub unresolved: [u32; UNRESOLVED],
     /// Another chord stated by the notes over a bass approached by step or held, while the chord goes on.
     pub change: Option<ChangeInPlay>,
+    /// Whether the chord was not heard at the segment's last slice: no chord fitted the notes there after the
+    /// history, which holds its key through the slice with the chord carried unheard (`listener::key_held`).
+    pub unheard: bool,
 }
 
 /// A note outside the chord whose kind its leaving has not yet shown.
