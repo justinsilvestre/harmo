@@ -12,9 +12,6 @@ use std::sync::atomic::{AtomicU64, Ordering};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u128)]
 pub enum Alternative {
-    /// Decision 4: before any key is held, the first chord brings in the keys it is the tonic or dominant of,
-    /// in place of the keys whose scale holds the notes.
-    OpeningTonicDominant = 64,
     /// Decision 4, proposed revision ("The key of the first chord"): where the first chord is the tonic triad of the
     /// opening reading's key, that reading is held beside the other opening readings as a key held: no note outside
     /// its scale rules it out, and a sign that settles another opening reading leaves it held, the other key coming

@@ -21,7 +21,7 @@ use crate::engine::search::segment_extension::{held_bass_by_pitch_class, held_ba
 use crate::memory::key::play::{KeyPlay, KeysNow};
 use crate::rules::chord::condition::change::unsettled_at_opening;
 use crate::rules::key::opening::rules_out_at;
-use crate::rules::key::sign::{SignTest, is_opening_chord, sign_found, sign_of};
+use crate::rules::key::sign::{SignTest, sign_found, sign_of};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
@@ -59,35 +59,24 @@ impl SignClasses {
     }
 }
 
-/// What `Exits::settled_sign` reads of an opening for one exit (`SettledSigns`).
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
-enum SettledRead {
-    /// The opening's key: after a history with keys in play, or at the start of the piece, where the moment's
-    /// slice is read as well and is the same for every opening.
-    Key(Key),
-    /// The opening's key and chord: at the start of the piece, where the alternative that admits only a tonic or
-    /// dominant opening chord is on.
-    KeyAndChord(Key, Chord),
-}
-
 /// What `Exits::settled_sign` has found at this slice, for each exit asked about and what it read of the opening.
 /// The openings of a slice share keys far more often than readings, so most are answered here.
 #[derive(Default)]
 pub struct SettledSigns {
-    found: Mutex<FastHashMap<(usize, SettledRead), Option<bool>>>,
+    found: Mutex<FastHashMap<(usize, Key), Option<bool>>>,
 }
 
 impl SettledSigns {
     /// Returns what was found for an exit and what it read, if anything was found yet.
-    fn get(&self, read: (usize, SettledRead)) -> Option<Option<bool>> {
+    fn get(&self, read: (usize, Key)) -> Option<Option<bool>> {
         self.lock().get(&read).copied()
     }
 
-    fn insert(&self, read: (usize, SettledRead), settled: Option<bool>) {
+    fn insert(&self, read: (usize, Key), settled: Option<bool>) {
         self.lock().insert(read, settled);
     }
 
-    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(usize, SettledRead), Option<bool>>> {
+    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(usize, Key), Option<bool>>> {
         self.found.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 }
@@ -363,9 +352,9 @@ impl Exits {
     }
 
     /// Returns what `settled_sign` returns, found once at the slice for each exit and what it reads of the
-    /// opening (`SettledRead`). This assumes that one `Exits` is read at one moment only.
+    /// opening's key. This assumes that one `Exits` is read at one moment only.
     fn remembered_settled_sign(&self, position: usize, opening: &Opening, moment: &Moment) -> Option<bool> {
-        let read = (position, self.settled_sign_read(position, opening));
+        let read = (position, opening.reading.function.key);
         if let Some(settled) = self.settled_signs.get(read) {
             return settled;
         }
@@ -374,24 +363,12 @@ impl Exits {
         settled
     }
 
-    /// Returns what `settled_sign` reads of the opening for the history of one exit.
-    fn settled_sign_read(&self, position: usize, opening: &Opening) -> SettledRead {
-        let (reading, key) = (opening.reading, opening.reading.function.key);
-        match self.keys[position].memory.is_none() && is_on(Alternative::OpeningTonicDominant) {
-            true => SettledRead::KeyAndChord(key, reading.chord),
-            false => SettledRead::Key(key),
-        }
-    }
-
     /// Reports what `has_sign` reports where the history alone settles it, or `None` where the notes must be
     /// searched for a sign.
     fn settled_sign(&self, position: usize, opening: &Opening, moment: &Moment) -> Option<bool> {
         let exit = &self.keys[position];
         let key = opening.reading.function.key;
         if exit.memory.is_none() {
-            if is_on(Alternative::OpeningTonicDominant) {
-                return Some(is_opening_chord(opening.reading.chord, key));
-            }
             return Some(!rules_out_at(key, moment.slices, moment.index));
         }
         exit.memory.as_ref().is_some_and(|memory| memory.play.holds(key)).then_some(true)
