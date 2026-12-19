@@ -5,29 +5,12 @@
 use crate::engine::model::ChordHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
-use std::collections::HashSet;
-use std::sync::atomic::{AtomicU8, Ordering};
-
-static LEVEL: AtomicU8 = AtomicU8::new(0);
-
-/// Sets how far a history whose chord the notes rule out rehears it (`Config::listener_rehear`).
-pub fn set(level: u8) {
-    LEVEL.store(level, Ordering::Relaxed);
-}
-
-/// How far a history whose chord the notes rule out rehears it: 0, not at all; 1, the tests that keep a chord from
-/// giving way are set aside for it; 2, as 1, and so is the test of a new chord's entry.
-pub fn level() -> u8 {
-    LEVEL.load(Ordering::Relaxed)
-}
+use std::collections::{HashMap, HashSet};
 
 /// Returns the chord hypotheses held whose chord the notes at the moment's slice rule out in every hypothesis that
-/// carries it on: those whose histories can only go on with a new chord. Empty where rehearing is off.
+/// carries it on: those whose histories can only go on with a new chord.
 pub fn ruled_out(pending: &Pending, moment: &Moment) -> HashSet<ChordHypothesisId> {
-    if level() == 0 {
-        return HashSet::new();
-    }
-    let mut goes_on: std::collections::HashMap<ChordHypothesisId, bool> = std::collections::HashMap::new();
+    let mut goes_on: HashMap<ChordHypothesisId, bool> = HashMap::new();
     for hypothesis in &pending.chord.hypotheses {
         let segment = &hypothesis.unit;
         if segment.start as usize == moment.index {

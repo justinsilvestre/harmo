@@ -29,23 +29,26 @@ const E: i32 = 4;
 static SEARCHING: Mutex<()> = Mutex::new(());
 
 /// Op. 20 no. 4/i, m. 178: A–C♯–E–G struck on beat 3 over A3, the cello passing through B3 on the second triplet
-/// eighth while the viola's E5 and the second violin's C♯5 hold. G major over the B is no longer offered there: the
-/// E5 leaps to C♯5 a triplet sixteenth later under no chord that holds E. The A dominant seventh still is.
+/// eighth while the viola's E5 and the second violin's C♯5 hold. The E5 leaps to C♯5 a triplet sixteenth later
+/// under no chord that holds E, so it is no pedal; but G major over the B is still offered there, as without the
+/// setting, since a chord the notes rule out gives way whatever the pedals above the bass say
+/// (docs/design/listener-state.md, "A chord heard wrong"). The A dominant seventh is offered too.
 #[test]
-fn g_major_over_the_passing_b_is_not_offered_under_the_held_e_of_op_20_no_4_i_m178() {
+fn g_major_over_the_passing_b_is_still_offered_under_the_held_e_of_op_20_no_4_i_m178() {
     let at = ("178", 3.0 + 1.0 / 3.0);
-    assert_eq!(offered(OP_20_4_1, "181", at, Chord::new(G, Quality::Major), 1.0), Some(false));
+    assert_eq!(offered(OP_20_4_1, "181", at, Chord::new(G, Quality::Major), 1.0), Some(true));
     assert_eq!(offered(OP_20_4_1, "181", at, Chord::new(G, Quality::Major), 0.0), Some(true));
     assert_eq!(offered(OP_20_4_1, "181", at, Chord::new(A, Quality::DominantSeventh), 1.0), Some(true));
 }
 
 /// Op. 20 no. 3/iii, m. 3: B3–G4–G5 struck on beat 3 under the first violin's D5, held from the D major chord of
-/// beat 2, which leaps to B4 on the last sixteenth. E minor over the B, which no E states, is no longer offered as
-/// though the D5 were a pedal; G major in first inversion still is.
+/// beat 2, which leaps to B4 on the last sixteenth, so the D5 is no pedal. E minor over the B, which no E states, is
+/// still offered there, as without the setting, since a chord the notes rule out gives way whatever the pedals above
+/// the bass say (docs/design/listener-state.md, "A chord heard wrong"); G major in first inversion is offered too.
 #[test]
-fn e_minor_over_b_is_not_offered_under_the_held_d_of_op_20_no_3_iii_m3() {
+fn e_minor_over_b_is_still_offered_under_the_held_d_of_op_20_no_3_iii_m3() {
     let at = ("3", 3.0);
-    assert_eq!(offered(OP_20_3_3, "5", at, Chord::new(E, Quality::Minor), 1.0), Some(false));
+    assert_eq!(offered(OP_20_3_3, "5", at, Chord::new(E, Quality::Minor), 1.0), Some(true));
     assert_eq!(offered(OP_20_3_3, "5", at, Chord::new(E, Quality::Minor), 0.0), Some(true));
     assert_eq!(offered(OP_20_3_3, "5", at, Chord::new(G, Quality::Major), 1.0), Some(true));
 }

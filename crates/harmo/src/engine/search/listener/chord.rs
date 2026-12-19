@@ -42,14 +42,13 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
     let traced = super::trace::is_on();
     let mut culprits_by: HashMap<Heard, Option<super::trace::Culprit>> = HashMap::new();
     let mut culprits = Vec::new();
-    let rehearing = super::rehear::level() > 0;
     // For each chord hypothesis held, whether a hypothesis carrying it on is heard (`rehear`): the extensions are
     // proposed before the openings, so this is known before any chord opens after it.
     let mut goes_on: HashMap<ChordHypothesisId, bool> = HashMap::new();
     for hypothesis in &mut pending.chord.hypotheses {
         let segment = &mut hypothesis.unit;
         let is_opening = segment.start as usize == moment.index;
-        let rehears = rehearing && is_opening && goes_on.get(&hypothesis.parent) == Some(&false);
+        let rehears = is_opening && goes_on.get(&hypothesis.parent) == Some(&false);
         if is_opening && hypothesis.parent != ChordHypothesisId::NONE {
             let previous = &moment.layers.chord.get(hypothesis.parent).unit;
             segment.held_bass = held_bass_by_pitch_class(previous, segment.chord, moment);
@@ -93,7 +92,7 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
         if let Ok(listening) = result {
             segment.listening = listening;
         }
-        if rehearing && !is_opening {
+        if !is_opening {
             *goes_on.entry(hypothesis.parent).or_insert(false) |= result.is_ok();
         }
         ruled.push(result.err());

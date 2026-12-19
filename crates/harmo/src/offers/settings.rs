@@ -175,16 +175,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     },
     Setting { name: "listener_upper_pedal", get: |c| upper_pedal(c), set: |c, v| set_upper_pedal(c, v) },
     Setting {
-        name: "listener_bass_pedal_ends",
-        get: |c| alternative_switch(c, Alternative::BassPedalEnds),
-        set: |c, v| set_alternative(c, Alternative::BassPedalEnds, v != 0.0),
-    },
-    Setting {
-        name: "listener_ninth_left",
-        get: |c| alternative_switch(c, Alternative::NinthLeft),
-        set: |c, v| set_alternative(c, Alternative::NinthLeft, v != 0.0),
-    },
-    Setting {
         name: "listener_resolve_in_chord",
         get: |c| resolve_in_chord(c),
         set: |c, v| set_resolve_in_chord(c, v),
@@ -296,11 +286,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     },
     Setting { name: "offer_lag", get: |c| c.offer_lag, set: |c, v| c.offer_lag = v },
     Setting { name: "settled_lag", get: |c| c.settled_lag, set: |c, v| c.settled_lag = v },
-    Setting {
-        name: "listener_rehear",
-        get: |c| c.engine.listener_rehear as f64,
-        set: |c, v| c.engine.listener_rehear = v as u8,
-    },
     Setting {
         name: "listener_key_set",
         get: |c| switch(c.engine.listener_key_set),

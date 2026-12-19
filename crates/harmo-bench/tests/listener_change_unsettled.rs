@@ -1,6 +1,7 @@
 //! A chord kept through another chord the notes state, whose change has not settled where its history opens a new
-//! chord (`listener_change_unsettled`; docs/design/listener-state.md, decision 9), checked on the real score: the
-//! chord kept is not offered at the moments of that other chord, and the chord the notes state there still is. A
+//! chord (`listener_change_unsettled`; docs/design/listener-state.md, decision 9), checked on the real score: where
+//! the notes rule out the chord kept as the next chord opens, it gives way all the same, so it is still offered at
+//! the moments of that other chord; and the chord the notes state there is offered. A
 //! target of its own, since the setting is seen by every search its process runs (`search::listener::alternative`).
 //! It reads the corpus in `data/` and passes without it.
 
@@ -37,41 +38,49 @@ const C_SHARP: i32 = 7;
 const E_SHARP: i32 = 11;
 
 /// Op. 101/i, m. 68: the diminished seventh on E♯ of m. 67 goes to F♯–A–C♯ over F♯2, come by step from E♯2, and the
-/// bass then stops and the music goes on to A major at the next beat: E♯–G♯–B–D never returns, so it is not heard
-/// through the F♯ minor chord, which still is.
+/// bass then stops and the music goes on to A major at the next beat: E♯–G♯–B–D never returns.
+/// The history that keeps it hears it ruled out where the next chord opens, and a chord the notes rule out gives way
+/// whatever the change in play says (docs/design/listener-state.md, "A chord heard wrong"), so that history goes on
+/// and the diminished seventh kept through F♯ minor is still offered, beside F♯ minor.
 #[test]
-fn the_diminished_seventh_is_not_kept_through_the_deceptive_vi_of_op_101_i_m68() {
+fn the_diminished_seventh_is_still_kept_through_the_deceptive_vi_of_op_101_i_m68() {
     for value in VALUES {
         let offered = offered_with_setting(OP_101_1, "71", ("68", 2.0), value);
         let kept = offered.as_ref().map(|labels| has_chord(labels, E_SHARP, Quality::DiminishedSeventh));
         let stated = offered.as_ref().map(|labels| has_chord(labels, F_SHARP, Quality::Minor));
-        assert_eq!((kept, stated), (Some(false), Some(true)), "at {value}");
+        assert_eq!((kept, stated), (Some(true), Some(true)), "at {value}");
     }
 }
 
 /// K. 309/ii, m. 59: C♯–E–G goes on to the cadential six-four over G3, come by step from F3, and G7 over it; the
-/// next chord opens over the G3 held, and C♯–E–G never returns, so it is not heard through G7, which still is.
+/// next chord opens over the G3 held, and C♯–E–G never returns.
+/// The history that keeps it hears it ruled out where the next chord opens, and a chord the notes rule out gives way
+/// whatever the change in play says (docs/design/listener-state.md, "A chord heard wrong"), so that history goes on
+/// and C♯–E–G kept through G7 is still offered, beside G7.
 #[test]
-fn the_c_sharp_triad_is_not_kept_through_the_dominant_seventh_of_k_309_ii_m59() {
+fn the_c_sharp_triad_is_still_kept_through_the_dominant_seventh_of_k_309_ii_m59() {
     for value in VALUES {
         let offered = offered_with_setting(K_309_2, "62", ("59", 3.5), value);
         let kept = offered.as_ref().map(|labels| has_chord(labels, C_SHARP, Quality::Diminished));
         let stated = offered.as_ref().map(|labels| has_chord(labels, G, Quality::DominantSeventh));
-        assert_eq!((kept, stated), (Some(false), Some(true)), "at {value}");
+        assert_eq!((kept, stated), (Some(true), Some(true)), "at {value}");
     }
 }
 
 /// Chorale 254, m. 5, beat 4: a C chord before it is kept through the F major triad the notes state there over a bass
-/// come by step, and the next chord opens without C returning, so C is not heard there; F major still is.
+/// come by step, and the next chord opens without C returning.
+/// The history that keeps it hears it ruled out where the next chord opens, and a chord the notes rule out gives way
+/// whatever the change in play says (docs/design/listener-state.md, "A chord heard wrong"), so that history goes on
+/// and C kept through F major is still offered, beside F major.
 #[test]
-fn no_c_chord_is_kept_through_the_f_chord_of_chorale_254_m5() {
+fn a_c_chord_is_still_kept_through_the_f_chord_of_chorale_254_m5() {
     for value in VALUES {
         let offered = offered_with_setting(CHORALE_254, "8", ("5", 4.0), value);
         let kept = offered.as_ref().map(|labels| {
             has_chord(labels, C, Quality::Major) || has_chord(labels, C, Quality::DominantSeventh)
         });
         let stated = offered.as_ref().map(|labels| has_chord(labels, F, Quality::Major));
-        assert_eq!((kept, stated), (Some(false), Some(true)), "at {value}");
+        assert_eq!((kept, stated), (Some(true), Some(true)), "at {value}");
     }
 }
 

@@ -223,16 +223,6 @@ pub enum Alternative {
     /// its pitch class in an earlier triad is no pedal of the chords that follow; a bass is a pedal only as the
     /// held bass of decision 9, which began as a member of the chord before.
     UpperPedalAboveBass = 1 << 63,
-    /// Decision 9: the held bass is a pedal of the chord over it only once it ends as a chord tone, "when the
-    /// harmony is once more in agreement with it" (Kostka, Payne and Almén 2023, p. 210): its kind is not yet
-    /// shown until its line leaves its pitch class, and where the line leaves it under the chord that lacks it,
-    /// it is judged as any other note. Left at the slice where a chord holding its pitch class begins, it ends in
-    /// agreement with that chord.
-    BassPedalEnds = 1 << 62,
-    /// Decision 10: a seventh chord's ninth is heard as a member only above the bass, and only where its line
-    /// leaves it down by step or by leap to another member (Kostka, Payne and Almén 2023, pp. 426–427);
-    /// otherwise it is judged as any other note outside the chord.
-    NinthLeft = 1 << 61,
     /// Decision 10: a bass outside the chord, struck under other notes on a half-bar or downbeat while fewer than
     /// two members of the chord are held over it, is no neighbor tone, appoggiatura, escape tone or incomplete
     /// neighbor: the books give a nonchord tone in the bass only under upper voices that hold (Burstein and Straus

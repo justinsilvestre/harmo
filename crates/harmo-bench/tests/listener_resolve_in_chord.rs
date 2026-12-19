@@ -25,11 +25,12 @@ static SEARCHING: Mutex<()> = Mutex::new(());
 
 /// Chorale 007, m. 23, beat 1: B–B–D♯–B struck over the B minor chord that some histories carry from m. 22 as iv in
 /// F♯ minor. Its alto E, held into that chord from m. 22 and left by step down only after the chord gives way, is a
-/// suspension that never resolves within it, so iv in F♯ minor is no longer offered there.
+/// suspension that never resolves within it; iv in F♯ minor is still offered there, as without the setting, since a
+/// chord the notes rule out gives way whatever its unresolved notes say (docs/design/listener-state.md, "A chord heard wrong").
 #[test]
-fn iv_in_f_sharp_minor_is_not_offered_over_the_unresolved_e_of_chorale_007_m23() {
+fn iv_in_f_sharp_minor_is_still_offered_over_the_unresolved_e_of_chorale_007_m23() {
     let at = ("23", 1.0);
-    assert_eq!(offered(CHORALE_007, "25", at, "f#: iv", 1.0), Some(false));
+    assert_eq!(offered(CHORALE_007, "25", at, "f#: iv", 1.0), Some(true));
     assert_eq!(offered(CHORALE_007, "25", at, "f#: iv", 0.0), Some(true));
 }
 

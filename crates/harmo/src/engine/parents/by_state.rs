@@ -282,9 +282,10 @@ impl Exits {
                 }
                 for &p in members.iter().filter(|&&p| may_open(p)) {
                     let leads_in = self.leads_in(p, opening, rules);
-                    let gives_way = self.ends_pedals(p, opened, moment) && self.ends_resolved(p, moment);
-                    admitted[p] = leads_in && (self.rehears(p) || gives_way);
-                    if leads_in && self.rehears(p) && fires::is_on() && !gives_way {
+                    let rehears = self.rehears(p);
+                    let gives_way = || self.ends_pedals(p, opened, moment) && self.ends_resolved(p, moment);
+                    admitted[p] = leads_in && (rehears || gives_way());
+                    if leads_in && rehears && fires::is_on() && !gives_way() {
                         self.fired_rehearing(p, opening, moment);
                     }
                 }
