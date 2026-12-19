@@ -25,7 +25,6 @@ pub mod reading;
 pub mod rehear;
 pub mod state;
 pub mod trace;
-pub mod undo;
 pub mod watch;
 
 use crate::engine::moment::Moment;

@@ -68,10 +68,6 @@ pub struct Config {
     /// tests that keep a chord from giving way say (`listener::rehear`): 0, not at all; 1, those tests set aside;
     /// 2, the test of a new chord's entry as well.
     pub listener_rehear: u8,
-    /// Whether a slice at which the conditions on where a kind of nonchord tone may come, and on when a chord may
-    /// give way, rule out every chord proposed after every history held is heard again with them set aside
-    /// (`listener::undo`): 0, not; 1, heard again.
-    pub listener_undo: u8,
 }
 
 /// The alternatives to decisions of the listener state on by default: trials that passed every check together and
@@ -100,7 +96,6 @@ impl Default for Config {
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
             listener_rehear: 0,
-            listener_undo: 0,
         }
     }
 }
@@ -145,7 +140,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     listener::alternative::set(config.listener_alternatives);
     listener::merge::set_key_set(config.listener_key_set);
     listener::rehear::set(config.listener_rehear);
-    listener::undo::set(config.listener_undo);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, audit: None };
     let mut holding = Vec::new();
@@ -158,17 +152,9 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         layers.bass.push(BassMemory::after(layers.bass.last(), slices, index, bass_params));
         let (held, carried) = beam.split_at(states_held);
         let moment = Moment { slices, index, layers: &layers };
-        let hear_slice = |search: &mut Search| {
-            let mut pending = search.step(&moment, (held, carried));
-            let heard = listener::chord::hear_all(&mut pending, &moment);
-            let (kept, ruled) = evidence::hold_by_evidence(&pending, &moment, config, &heard);
-            (pending, heard, kept, ruled)
-        };
-        let (mut pending, mut heard, mut kept, mut ruled) = hear_slice(&mut search);
-        if kept.is_empty() && !held.is_empty() && listener::undo::level() > 0 {
-            (pending, heard, kept, ruled) = listener::undo::heard_again(|| hear_slice(&mut search));
-            listener::undo::report(&moment, !kept.is_empty());
-        }
+        let mut pending = search.step(&moment, (held, carried));
+        let heard = listener::chord::hear_all(&mut pending, &moment);
+        let (mut kept, ruled) = evidence::hold_by_evidence(&pending, &moment, config, &heard);
         if listener::watch::is_on() {
             let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
                 let reason = heard.ruled[h.reads.0 as usize];
