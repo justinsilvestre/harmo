@@ -490,25 +490,18 @@ fn outside_triads_by(slice: &Slice, chord: Chord, struck: Struck, by_quality: bo
         return None;
     }
     let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
-    let shares_two = |members: &mut dyn Iterator<Item = Tpc>| {
-        members.filter(|&tpc| chord.member_index_enharmonic(tpc).is_some()).count() >= 2
-    };
     let mut classes = 0u16;
     let mut roots = 0u16;
     for root in &slice.notes {
         for &quality in &TRIADS {
             let members = quality.template().iter().map(|interval| root.tpc + interval);
-            let is_held_through = is_on(Alternative::ChangeShared) && shares_two(&mut members.clone());
             let completes = struck_here || {
                 let set = members.clone().fold(0u16, |set, tpc| set | 1 << pitch_class(tpc));
                 members.clone().any(|tpc| earlier.contains(&tpc))
                     && !root_beside(set)
                     && slice.notes.iter().any(|n| n.attacked && set & 1 << pitch_class(n.tpc) != 0)
             };
-            let is_stated = members.clone().all(sounds)
-                && members.clone().any(is_outside)
-                && !is_held_through
-                && completes;
+            let is_stated = members.clone().all(sounds) && members.clone().any(is_outside) && completes;
             if is_stated {
                 classes |= members.fold(0, |set, tpc| set | 1 << pitch_class(tpc));
                 roots |= 1 << pitch_class(root.tpc);

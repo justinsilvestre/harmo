@@ -1,18 +1,9 @@
 //! Holding hypotheses by evidence: every hypothesis proposed is kept unless the listener state's chord conditions
 //! rule out its chord, or it opens a new chord where the notes do not point away from the chord held.
 
-use crate::engine::chord::hooks::ChordSliceContext;
-use crate::engine::model::{ChordSegment, HeldBass};
 use crate::engine::moment::Moment;
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::chord::ChordsHeard;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
-use crate::rules::chord::contradiction::{
-    Contradiction, SUPPORT_MEMBERS, contradiction as figure_contradiction, is_unsupported, states_no_chord,
-};
-use crate::rules::chord::nonchord_tone::{NoteLine, nonchord_kind};
-use crate::theory::chord::Chord;
-use std::collections::HashMap;
 
 /// How many pending hypotheses each test ruled out at a slice.
 #[derive(Clone, Copy, Debug, Default)]
@@ -33,16 +24,7 @@ pub fn hold_by_evidence(
 ) -> (Vec<PendingKeyHypothesis>, RuledOut) {
     let mut ruled = RuledOut::default();
     let mut kept: Vec<PendingKeyHypothesis> = Vec::new();
-    let figure_grounds = is_on(Alternative::FigureGrounds);
-    let mut by_figure: HashMap<(Chord, Option<HeldBass>, u32), bool> = HashMap::new();
-    let mut is_ruled = |h: &PendingKeyHypothesis| {
-        let segment = &pending.chord.get(h.reads).unit;
-        heard.ruled[h.reads.0 as usize].is_some()
-            || figure_grounds
-                && *by_figure
-                    .entry((segment.chord, segment.held_bass, segment.start))
-                    .or_insert_with(|| contradicts_by_other_grounds(moment, segment))
-    };
+    let is_ruled = |h: &PendingKeyHypothesis| heard.ruled[h.reads.0 as usize].is_some();
     let enters = |h: &PendingKeyHypothesis| {
         let segment = &pending.chord.get(h.reads).unit;
         segment.start as usize != moment.index || heard.enters(moment, h, segment.chord)
@@ -109,27 +91,4 @@ fn trace(pending: &Pending, moment: &Moment, kept: &[PendingKeyHypothesis]) {
         segments.sort();
         eprintln!("  segments held: {}", segments.join(" "));
     }
-}
-
-/// Reports whether the test by figure rules the segment's chord out on a ground the listener state's conditions
-/// leave out, since the design names none (a trial of decision 10's alternative): the notes leave the chord
-/// without support, or a note outside it follows another within its segment.
-fn contradicts_by_other_grounds(moment: &Moment, segment: &ChordSegment) -> bool {
-    let is_opening = segment.start as usize == moment.index;
-    let context =
-        ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);
-    if states_no_chord(moment.slices, moment.index) {
-        return false;
-    }
-    if is_unsupported(&context, SUPPORT_MEMBERS) {
-        return true;
-    }
-    let notes = context.slice.notes.iter().filter(|note| is_opening || note.attacked);
-    let mut outside = notes.filter(|note| segment.chord.member_index_enharmonic(note.tpc).is_none());
-    outside.any(|note| {
-        let line = NoteLine::of(moment.slices, moment.index, note);
-        let kind = nonchord_kind(&context, &line);
-        figure_contradiction(&context, segment.start as usize, &line, kind)
-            == Some(Contradiction::DecoratesDecoration)
-    })
 }

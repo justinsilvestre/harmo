@@ -12,13 +12,6 @@ use std::sync::atomic::{AtomicU64, Ordering};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u128)]
 pub enum Alternative {
-    /// Decision 9: the chord before stays held through another chord the notes state wherever that chord shares
-    /// two notes with it.
-    ChangeShared = 1,
-    /// Decision 10: the test by figure's grounds that the design names none for rule a chord out as well: a
-    /// note outside the chord that follows another within its segment, and a chord the notes leave without
-    /// support.
-    FigureGrounds = 4,
     /// Decision 4: before any key is held, the first chord brings in the keys it is the tonic or dominant of,
     /// in place of the keys whose scale holds the notes.
     OpeningTonicDominant = 64,

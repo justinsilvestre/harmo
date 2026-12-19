@@ -7,7 +7,6 @@ use crate::engine::chord::hooks::{ChordSliceContext, members_sounding};
 use crate::engine::chord::listening::ChordListening;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::ruleset::RuleSet;
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::heard::Heard;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::condition::hear;
@@ -208,8 +207,7 @@ fn step_kind(
 /// For each slice where the notes sound a whole triad other than the chord while no change is in play, why no
 /// change came: `within-chord` (every note of the triad is a member, and it lacks the chord's root, as the upper
 /// triad of a seventh chord), `seventh` (its notes outside the chord are only a seventh above its root),
-/// `struck-earlier` (no note outside the chord is struck at the slice, as `change::states_another_chord` asks), `shares-two`
-/// (`Alternative::ChangeShared`), or `other`. One token a slice, the reason nearest a change.
+/// `struck-earlier` (no note outside the chord is struck at the slice, as `change::states_another_chord` asks), or `other`. One token a slice, the reason nearest a change.
 fn triads(slices: &[Slice], start: usize, chord: Chord, each: &[ChordListening]) -> Vec<String> {
     let mut tokens = Vec::new();
     for (offset, listening) in each.iter().enumerate() {
@@ -248,12 +246,8 @@ fn triad_reason(slice: &Slice, chord: Chord) -> Option<&'static str> {
                 (2, "seventh")
             } else if !slice.notes.iter().any(|n| n.attacked && is_outside(n.tpc)) {
                 (3, "struck-earlier")
-            } else if is_on(Alternative::ChangeShared)
-                && members.iter().filter(|&&t| is_member(t)).count() >= 2
-            {
-                (4, "shares-two")
             } else {
-                (5, "other")
+                (4, "other")
             };
             if best.is_none_or(|b| why.0 > b.0) {
                 best = Some(why);

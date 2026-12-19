@@ -14,16 +14,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
     },
     Setting {
-        name: "listener_alt_change_shared",
-        get: |c| alternative_switch(c, Alternative::ChangeShared),
-        set: |c, v| set_alternative(c, Alternative::ChangeShared, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_figure_grounds",
-        get: |c| alternative_switch(c, Alternative::FigureGrounds),
-        set: |c, v| set_alternative(c, Alternative::FigureGrounds, v != 0.0),
-    },
-    Setting {
         name: "listener_alt_first_chord",
         get: |c| alternative_switch(c, Alternative::FirstChordKey),
         set: |c, v| set_alternative(c, Alternative::FirstChordKey, v != 0.0),
