@@ -35,22 +35,6 @@ These are the 975 pieces we develop on. On 60 pieces held back for testing, the 
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it still offers two bars later is right or written differently for 82.1% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 86.5%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 86% of these moments, against 92% elsewhere.
 
-## Compared with other systems
-
-AugmentedNet, a neural network trained for the same task, gives one label for each moment and reports how often it is exactly the expert's, on the 60 test pieces. To compare, we take one of our engine's readings at each moment: the reading ranked first once the whole piece is heard, which is the first of the readings it still holds at the end. Nothing in the engine prefers it to the others it offers, so this comparison stands for one of them and leaves out the rest. On this measure the engine is right for 8% of the music, and higher than AugmentedNet on 0 of the 6 collections it reports.
-
-| Collection | harmo | AugmentedNet |
-|---|---:|---:|
-| Songs, chorales and madrigals | 8% | 56% |
-| Beethoven string quartets | 7% | 44% |
-| Mozart piano sonatas | 6% | – |
-| Bach, The Well-Tempered Clavier | 5% | 46% |
-| Haydn string quartets, Op. 20 | 7% | 49% |
-| Mozart and Beethoven variations | 8% | 43% |
-| Beethoven piano sonatas, first movements | 11% | 45% |
-
-A dash means AugmentedNet reports no figure for that collection.
-
 ## How these figures are made
 
 The expert analyses come from published collections: Bach's chorales, the piano sonatas of Mozart and Beethoven, string quartets, songs, and others. We compare each reading with the expert's label at every thirty-second note, so a chord that lasts longer counts for more. Every reading is put in its group by the same rules, whatever its place in the list. [How we measure](docs/measures.md) says what each group means; the rules that decide what counts as written differently or defensible, with the sources behind each, are in [measures.md](docs/measures.md#practical-verdicts).
