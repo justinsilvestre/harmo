@@ -25,11 +25,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_change_struck_earlier(c, v),
     },
     Setting {
-        name: "listener_change_seventh_quality",
-        get: |c| alternative_switch(c, Alternative::ChangeSeventhQuality),
-        set: |c, v| set_alternative(c, Alternative::ChangeSeventhQuality, v != 0.0),
-    },
-    Setting {
         name: "listener_sign_within_chord",
         get: |c| alternative_switch(c, Alternative::SignWithinChord),
         set: |c, v| set_alternative(c, Alternative::SignWithinChord, v != 0.0),

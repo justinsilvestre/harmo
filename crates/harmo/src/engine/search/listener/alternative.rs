@@ -30,11 +30,6 @@ pub enum Alternative {
     /// held from C–E–B♭–D over C: a chord-span is "any continuous span of music with a single root" (Temperley 2001,
     /// p. 149) (`listener_change_struck_earlier` 2).
     ChangeStruckApart = 1 << 70,
-    /// Decision 38: a seventh above the root of the chord held counts as no note outside it in the test of a
-    /// change only where, with the chord's triad, it makes one of "the five most common seventh-chord qualities"
-    /// (Kostka, Payne and Almén 2023, p. 218): a major seventh over a minor, diminished or augmented triad, or a
-    /// second seventh over a seventh chord, is a note outside the chord like any other.
-    ChangeSeventhQuality = 1 << 45,
     /// Decision 10: a note above the bass held as a pedal point from a chord it belonged to is a pedal of the chord
     /// that lacks it only once it ends as a chord tone, "when the harmony is once more in agreement with it"
     /// (Kostka, Payne and Almén 2023, p. 210): its kind is not yet shown until its line leaves its pitch class, and

@@ -59,13 +59,6 @@ pub fn follow(
     let struck = Struck::Here { earlier: is_on(Alternative::ChangeStruckEarlier).then_some(context) };
     let Some(stated) = stated_triads(slice, chord, struck) else { return Ok(None) };
     let fired = fires::is_on().then(|| fired_kind(slice, chord, struck)).flatten();
-    if fires::is_on()
-        && is_on(Alternative::ChangeSeventhQuality)
-        && outside_triads_by(slice, chord, struck, false).is_none()
-        && outside_triads(slice, chord, struck).is_some()
-    {
-        fires::print_chord("change_seventh_quality_opens", slice.start, chord);
-    }
     if bass.attacked
         && let Err(ruled) = approach(context, bass)
     {
@@ -196,8 +189,7 @@ pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
 fn returns(slice: &Slice, chord: Chord, other: u16) -> bool {
     let class = |note: &SliceNote| 1u16 << pitch_class(note.tpc);
     let is_member = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_some();
-    let is_seventh =
-        |note: &SliceNote| is_seventh_of(chord, note.tpc, is_on(Alternative::ChangeSeventhQuality));
+    let is_seventh = |note: &SliceNote| is_seventh_of(chord, note.tpc);
     let is_outside = |note: &SliceNote| !is_member(note) && !is_seventh(note);
     let lingers = slice.notes.iter().any(|note| is_outside(note) && other & class(note) != 0);
     let comes_back = slice.notes.iter().any(|note| is_member(note) && other & class(note) == 0);
@@ -318,15 +310,8 @@ fn rootless_triads(slice: &Slice, chord: Chord, struck: Struck) -> Option<Stated
 
 /// Returns the triads with a note outside `chord` that the notes sounding in the slice state against it.
 fn outside_triads(slice: &Slice, chord: Chord, struck: Struck) -> Option<Stated> {
-    outside_triads_by(slice, chord, struck, is_on(Alternative::ChangeSeventhQuality))
-}
-
-/// Returns the triads with a note outside `chord` that the notes sounding in the slice state against it, as
-/// `outside_triads` reads them, a seventh above the root counting as the chord's only where it makes a seventh
-/// chord of a common quality where `by_quality` is set.
-fn outside_triads_by(slice: &Slice, chord: Chord, struck: Struck, by_quality: bool) -> Option<Stated> {
     let needs_struck = matches!(struck, Struck::Here { .. });
-    let is_seventh = |tpc: Tpc| is_seventh_of(chord, tpc, by_quality);
+    let is_seventh = |tpc: Tpc| is_seventh_of(chord, tpc);
     let is_outside = |tpc: Tpc| chord.member_index_enharmonic(tpc).is_none() && !is_seventh(tpc);
     let struck_outside = is_outside;
     let struck_here =
@@ -373,22 +358,9 @@ fn outside_triads_by(slice: &Slice, chord: Chord, struck: Struck, by_quality: bo
     (classes != 0).then_some(Stated { members: classes })
 }
 
-/// Returns whether a pitch lies a minor or major seventh above the chord's root. With
-/// `listener_change_seventh_quality`, only where the seventh makes, with the chord's triad, one of "the five most
-/// common seventh-chord qualities", "major seventh, major-minor seventh, minor seventh, half-diminished seventh,
-/// and (fully) diminished seventh" (Kostka, Payne and Almén 2023, p. 218): a seventh "occupies only a portion of
-/// the chord's duration" of a seventh chord (p. 219). A major seventh over a minor, diminished or augmented triad
-/// makes none, and a seventh chord has its own seventh among its members, so another seventh over it is a note
-/// outside it.
-fn is_seventh_of(chord: Chord, tpc: Tpc, by_quality: bool) -> bool {
+/// Returns whether a pitch lies a minor or major seventh above the chord's root.
+fn is_seventh_of(chord: Chord, tpc: Tpc) -> bool {
     let (minor, major) = (pitch_class(chord.root - 2), pitch_class(chord.root + 5));
     let class = pitch_class(tpc);
-    if !by_quality {
-        return class == minor || class == major;
-    }
-    match chord.quality {
-        Quality::Major => class == minor || class == major,
-        Quality::Minor | Quality::Diminished => class == minor,
-        _ => false,
-    }
+    class == minor || class == major
 }

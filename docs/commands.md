@@ -46,7 +46,7 @@ What the search holds:
 - `safety_stop` (20000): the most states held after a slice, a guard on running time only: where more remain, the search stops with a report. 0 sets no limit.
 
 The alternatives to decisions of the listener-state design, each a switch, off by default unless noted. Each is documented on its variant of `Alternative` in `crates/harmo/src/engine/search/listener/alternative.rs`, by the decision it varies:
-- `listener_change_seventh_quality`, `listener_offer_by_root`, `listener_sign_within_chord` and `listener_sign_from_chord_start` (1);
+- `listener_offer_by_root`, `listener_sign_within_chord` and `listener_sign_from_chord_start` (1);
 - with more than two values: `listener_upper_pedal` (0), `listener_resolve_in_chord` (0; 1 lets a chord give way only once its suspensions and retardations, and its accented neighbor tones and appoggiaturas, have resolved within it, an unaccented neighbor tone or appoggiatura resolving at the latest where the next chord begins, 2 also lets a nonchord tone move to another only in the figures the sources name, an accented one only to a chord tone), `listener_change_struck_earlier` (0; 1 hears a triad whose note outside the chord held was struck earlier in the chord and still sounds as stating another chord, 2 not where the chord held's root sounds beside it).
 
 What is offered:
