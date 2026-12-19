@@ -1,17 +1,15 @@
 //! Prints the missed chords of each set (see `missed_chord`):
-//! how many there are, and what the beam holds of the analyst's chord under them.
+//! how many there are, and whether the chord is offered under them.
 
 pub mod meter;
 
-use crate::differences::missed_chord::counts::{AbsenceTally, EvidenceTally, HoldTally, RankTally};
 use crate::differences::missed_chord::tally::{MissedSide, MissedTally};
 use crate::differences::report_text::percent;
 use crate::differences::summary::SetDifferences;
 use meter::print_missed_by_level;
 
-/// How many error kinds and rules each line names.
+/// How many error kinds each line names.
 const KINDS_SHOWN: usize = 6;
-const RULES_SHOWN: usize = 8;
 
 /// Prints one line per set: missed chords, their frames, and their lengths.
 pub fn print_missed_overview(sets: &[SetDifferences]) {
@@ -38,7 +36,7 @@ pub fn print_missed_overview(sets: &[SetDifferences]) {
     }
 }
 
-/// Prints, for one set, what the beam holds under its missed chords, with the key right and wrong.
+/// Prints, for one set, whether the chord is offered under its missed chords, with the key right and wrong.
 pub fn print_missed_detail(set: &SetDifferences) {
     let missed: &MissedTally = &set.missed_chords;
     println!(
@@ -58,61 +56,7 @@ fn print_side(side: &MissedSide) {
     let frames = side.frames;
     let kinds = side.kinds.iter().map(|(name, n)| (name, percent(*n, frames)));
     println!("    error kinds kept: {}", largest(kinds, |share| format!("{share:.1}"), KINDS_SHOWN));
-    println!("    offer beam: {}", format_hold(&side.offer, frames));
-    println!("      chord offered by layer {:.1}", percent(side.offered, frames));
-    println!("      chord missing: {}", format_absence(&side.absent, frames));
-    println!("    own slice's beam: {}", format_hold(&side.own, frames));
-    print_evidence(&side.evidence);
-}
-
-fn format_hold(hold: &HoldTally, frames: u64) -> String {
-    format!(
-        "chord {}; root {}; boundary at the onset {:.1}",
-        format_rank(&hold.chord, frames),
-        format_rank(&hold.root, frames),
-        percent(hold.chord_boundary, frames)
-    )
-}
-
-fn format_rank(rank: &RankTally, frames: u64) -> String {
-    let behind = rank.behind.max(1) as f64;
-    format!(
-        "leads {:.1}, behind {:.1} (rank {:.1}, shortfall {:.2}), absent {:.1}",
-        percent(rank.leads, frames),
-        percent(rank.behind, frames),
-        rank.behind_rank as f64 / behind,
-        rank.behind_shortfall / behind,
-        percent(frames - rank.leads - rank.behind, frames)
-    )
-}
-
-fn format_absence(absent: &AbsenceTally, frames: u64) -> String {
-    format!(
-        "unproducible {:.1}, cut by width {:.1}, by chord hypotheses {:.1}, at proposal {:.1}, never held {:.1}",
-        percent(absent.unproducible, frames),
-        percent(absent.cut_by_width, frames),
-        percent(absent.cut_by_chord_hypotheses, frames),
-        percent(absent.cut_at_proposal, frames),
-        percent(absent.never_held, frames)
-    )
-}
-
-fn print_evidence(evidence: &EvidenceTally) {
-    let count = evidence.frames.max(1) as f64;
-    println!(
-        "    rules holding the chord behind in the offer beam ({} frames, mean gap {:.2}; mean share per frame, + favours the reading ranked first)",
-        evidence.frames,
-        evidence.gap / count
-    );
-    for (layer, sums) in [("chord", &evidence.chord_rules), ("key", &evidence.key_rules)] {
-        let total: f64 = sums.values().sum();
-        let named = largest(
-            sums.iter().map(|(rule, sum)| (rule, sum / count)),
-            |mean| format!("{mean:+.2}"),
-            RULES_SHOWN,
-        );
-        println!("      {layer} layer {:+.2}: {named}", total / count);
-    }
+    println!("    chord offered by layer {:.1}", percent(side.offered, frames));
 }
 
 /// Names the entries with the largest values in magnitude, largest first, each with `format` of its value.

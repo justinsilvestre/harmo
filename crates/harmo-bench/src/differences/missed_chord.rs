@@ -5,8 +5,6 @@
 //! This is a tag that cuts across the error kinds: a frame under a missed chord keeps its own kind
 //! (usually a root or timing error), so that no other figure changes.
 
-pub mod beam;
-pub mod counts;
 pub mod onset;
 pub mod tally;
 

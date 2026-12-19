@@ -19,15 +19,9 @@ const SWITCHES: &[&str] = &[
     "alternatives",
     "sources",
     "code",
-    "contrast",
-    "facts",
-    "path",
     "trace",
     "all",
-    "causes",
-    "calibration",
     "lone",
-    "regions",
     "ranked-first",
     "texture",
     "per-piece",
@@ -105,8 +99,8 @@ mod tests {
     }
 
     #[test]
-    fn path_does_not_take_the_next_option_as_its_value() {
-        assert_eq!(parse("explain s.mxl 6.1 --path --reading iv").value("reading"), Some("iv"));
+    fn code_does_not_take_the_next_option_as_its_value() {
+        assert_eq!(parse("explain s.mxl 6.1 --code --reading iv").value("reading"), Some("iv"));
     }
 
     #[test]

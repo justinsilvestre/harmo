@@ -3,8 +3,8 @@
 pub const USAGE: &str = "usage:
   harmo analyze <score.mxl|musicxml> [--json]
   harmo view <score.mxl|musicxml> --out PAGE.html [--verovio PATH|URL] [--title TEXT] [--expert] [--bars N]
-  harmo explain <score.mxl|musicxml> MEASURE.BEAT [--reading TEXT] [--sources] [--code] [--path]
-  harmo bench [--set NAME]... [--label TEXT] [--compare RUN.json] [--limit N] [--cadences] [--calibration] [--detail] [--frames FILE.tsv] [--checks-json FILE]
+  harmo explain <score.mxl|musicxml> MEASURE.BEAT [--reading TEXT] [--sources] [--code]
+  harmo bench [--set NAME]... [--label TEXT] [--compare RUN.json] [--limit N] [--cadences] [--detail] [--frames FILE.tsv] [--checks-json FILE]
   harmo compare-runs BEFORE.json [AFTER.json] [--piece TEXT] [--effect NAME] [--limit N] [--json]
     (AFTER is runs/latest.json by default)
   harmo differences [--set NAME]... [--ranked-first] [--compare FILE] [--json] [--places N] [--limit N]
@@ -12,17 +12,12 @@ pub const USAGE: &str = "usage:
   harmo sweep <sweep.json> [--limit N]
   harmo inspect <piece-id> [--analyst NAME]
   harmo notes <score> <first-measure> [<last-measure>] [--texture [--offer-lag QUARTERS]]
-  harmo probe-fit [--set NAME]... [--oracle-weight X] [--cost X] [--regions]
   harmo probe-cadences [--set NAME]... [--lone]
-  harmo probe-lost [--set NAME]... [--facts|--causes [--limit N]]
-  harmo probe-both-chords [--set NAME]... [--json]
   harmo probe-layer-offers [--set NAME]...
   harmo probe-key-play [--set NAME]... [--sample N]
   harmo probe-texture [--set NAME]... [--per-piece] [--sample N] [--offer-lag QUARTERS]
   harmo probe-key-signs [--set NAME]... [--sample N [--seed N]]
   harmo probe-nonchord-tones [--set NAME]... [--sample N [--seed N]]
-  harmo probe-recovery [--set NAME]...
-  harmo probe-ranked-low [--set NAME]... [--contrast [--form FILE]]
   harmo practical-sample [--set NAME]... [--count N] [--seed N] [--trials | --alternatives [--only RULE]] | --at PLACES.json
   harmo labelfit [--set NAME]... [--piece TEXT [--measures A-B]] [--min-gain FRAMES] [--top N] [--json]
   harmo rules
@@ -32,7 +27,6 @@ common options: --data DIR (default: data) --pieces FILE (only the pieces whose 
   --settled-lag QUARTERS (bench: how long after each moment the readings offered are judged for the
     figures that decide whether a change is kept, 8 by default)
   --offer-delays (bench: also measure how soon each expert reading is first offered, saved in the run)
-  --calibration (bench: also measure how often a reading below the best is an expert's, by its score gap, saved in the run)
   --timing-tolerance QUARTERS (how far the timing equivalence looks for a shifted label)
   --detail-limit QUARTERS (the longest brief chord that the level-of-detail equivalence credits)
   --pivot-limit QUARTERS (the farthest apart two readings may write one change of key for the pivot equivalence)

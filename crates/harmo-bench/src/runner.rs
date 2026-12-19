@@ -3,7 +3,6 @@
 use super::cadence::labels::{CadenceLabels, load_cadence_labels};
 use super::cadence::matching::{PieceCadences, count_cadences};
 use super::cadence::offered::count_offered;
-use super::calibration::{Calibration, calibration};
 use super::closure::counts::PieceClosure;
 use super::committed_key_counts::{CommittedKeyCounts, committed_key_counts};
 use super::equivalence::detail::JudgedReading;
@@ -35,7 +34,6 @@ use harmo::engine::search::timing::SearchTiming;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
-use harmo::offers::interpretive_spans::{InterpretiveSpans, interpretive_spans};
 use harmo::offers::layer::LayerOffers;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
@@ -111,10 +109,6 @@ pub struct EvalConfig {
     pub equivalences: Equivalences,
     /// Whether to measure how soon each expert reading is offered (see `offer::delay`).
     pub measure_offer_delays: bool,
-    /// Whether to measure how often readings at each score gap match an analyst
-    /// (see `calibration`), and how many spans would be marked open at several margins
-    /// (see `interpretive_spans`).
-    pub measure_calibration: bool,
     /// Whether to detect cadences in the key layer's readings and compare them with the labels
     /// (see `cadence::matching`), and likewise phrase endings (see `phrase::matching`).
     pub measure_cadences: bool,
@@ -170,7 +164,6 @@ impl Default for EvalConfig {
             pivot_limit: PIVOT_LIMIT,
             equivalences: Equivalences::ALL,
             measure_offer_delays: false,
-            measure_calibration: false,
             measure_cadences: false,
             before_piece: None,
             offer_order: None,
@@ -198,12 +191,6 @@ pub struct PieceResult {
     /// The committed key at the time beside the key at the time of the best hypothesis.
     #[serde(skip)]
     pub committed_key: CommittedKeyCounts,
-    /// How often readings at each score gap match the main analyst, when measured.
-    #[serde(skip)]
-    pub calibration: Option<Calibration>,
-    /// How many spans of the reading ranked first at the end would be marked open at each margin, when measured.
-    #[serde(skip)]
-    pub interpretive_spans: Option<InterpretiveSpans>,
     /// The cadences detected and how they compare with the labels, when measured.
     #[serde(skip)]
     pub cadences: Option<PieceCadences>,
@@ -380,10 +367,6 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         stability,
         key_status: piece_key_status(piece, &now, &key_status),
         committed_key,
-        calibration: config.measure_calibration.then(|| calibration(&analysis, piece, config)),
-        interpretive_spans: config
-            .measure_calibration
-            .then(|| interpretive_spans(&analysis, &piece.slices, &config.offers)),
         cadences,
         phrases,
         closure,

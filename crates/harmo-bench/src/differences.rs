@@ -7,17 +7,14 @@
 pub mod alternative_kinds;
 pub mod alternatives_run;
 pub mod bass_change_sites;
-pub mod beam;
 pub mod best_offered;
 pub mod chord_relation;
 pub mod class_layer;
-pub mod descent;
 pub mod disagreement_class;
 pub mod error_kind;
 pub mod flow_shape;
 pub mod flows;
 pub mod frame_runs;
-pub mod gap_trajectory;
 pub mod key;
 pub mod layer;
 pub mod line;

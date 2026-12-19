@@ -1,15 +1,15 @@
-//! Counts the frames under missed chords (see `missed_chord`) and what the beam holds of them,
+//! Counts the frames under missed chords (see `missed_chord`) and whether the chord is offered,
 //! split by whether the reading ranked first at the end has the key right.
 
 use crate::differences::bass_change_sites::{BassSiteTally, tally_bass_sites};
 use crate::differences::error_kind::ErrorKind;
-use crate::differences::missed_chord::beam::{BeamFinding, examine_frame};
-use crate::differences::missed_chord::counts::{AbsenceTally, EvidenceTally, HoldTally, merge_sums};
 use crate::differences::missed_chord::onset::{OnsetTally, onset_features};
 use crate::differences::missed_chord::{MissedChord, find_missed_chords};
 use crate::differences::piece::context::PieceContext;
 use crate::runner::EvalConfig;
-use harmo::engine::ruleset::RuleSet;
+use harmo::offers::layer::ChordName;
+use harmo::offers::layer::heard::layer_offers_at;
+use harmo::theory::label::Label;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
@@ -38,16 +38,8 @@ pub struct MissedSide {
     pub lengths: [u64; 4],
     /// Frames by the error kind they keep.
     pub kinds: BTreeMap<String, u64>,
-    /// The beam two quarter notes later, from which readings are offered.
-    pub offer: HoldTally,
-    /// The beam at the frame's own slice.
-    pub own: HoldTally,
     /// Frames whose analyst chord is among the chords offered by layer.
     pub offered: u64,
-    /// Why the analyst's chord is missing from the offer beam.
-    pub absent: AbsenceTally,
-    /// Which rules hold the analyst's chord behind the best hypothesis of the offer beam.
-    pub evidence: EvidenceTally,
     /// What sounds at the chords' onsets and what the reading ranked first at the end holds there.
     pub onset: OnsetTally,
 }
@@ -56,7 +48,6 @@ pub struct MissedSide {
 pub fn tally_missed_chords(
     context: &PieceContext,
     kinds: &[Option<ErrorKind>],
-    rules: &RuleSet,
     config: &EvalConfig,
 ) -> MissedTally {
     let main = context.main_frames();
@@ -71,19 +62,27 @@ pub fn tally_missed_chords(
             tally.side(context, chord.frames[0]).onset.add(features);
             tally.levels[level].onset.add(features);
         }
-        let mut last: Option<(usize, BeamFinding)> = None;
+        let mut last: Option<(usize, bool)> = None;
         for &frame in &chord.frames {
-            let reuse = last.as_ref().is_some_and(|(f, _)| same_reading(context, *f, frame));
+            let reuse = last.is_some_and(|(f, _)| same_reading(context, f, frame));
             if !reuse {
-                last = Some((frame, examine_frame(context, (frame, chord.onset), rules, config)));
+                last = Some((frame, is_offered(context, frame, config)));
             }
-            let finding = &last.as_ref().expect("examined").1;
+            let offered = last.expect("examined").1;
             let kind = kinds[frame].map_or("right".to_string(), ErrorKind::name);
-            tally.side(context, frame).add_frame(kind.clone(), finding, rules);
-            tally.levels[level].add_frame(kind, finding, rules);
+            tally.side(context, frame).add_frame(kind.clone(), offered);
+            tally.levels[level].add_frame(kind, offered);
         }
     }
     tally
+}
+
+/// Reports whether the analyst's chord at `frame` is among the chords offered by layer.
+fn is_offered(context: &PieceContext, frame: usize, config: &EvalConfig) -> bool {
+    let label: Label = context.main_frames()[frame].expect("a missed chord's frames are labeled");
+    let at = context.frame_slices[frame];
+    let offered = layer_offers_at(&context.analysis, &context.piece.slices, at, &config.offers).chords;
+    offered.contains(&ChordName::of(&label))
 }
 
 /// Reports whether two frames share their slice and the analyst's label, and so their finding.
@@ -123,18 +122,10 @@ impl MissedSide {
         self.lengths[band.unwrap_or(LENGTH_BANDS.len())] += 1;
     }
 
-    fn add_frame(&mut self, kind: String, finding: &BeamFinding, rules: &RuleSet) {
+    fn add_frame(&mut self, kind: String, offered: bool) {
         self.frames += 1;
         *self.kinds.entry(kind).or_default() += 1;
-        self.offer.add(&finding.offer);
-        self.own.add(&finding.own);
-        self.offered += finding.offered as u64;
-        if let Some(reason) = finding.absence {
-            self.absent.add(reason);
-        }
-        if let Some(rank) = finding.offer.chord.filter(|_| !finding.evidence.is_empty()) {
-            self.evidence.add(rank, finding, rules);
-        }
+        self.offered += offered as u64;
     }
 
     pub fn merge(&mut self, other: &MissedSide) {
@@ -142,11 +133,17 @@ impl MissedSide {
         self.frames += other.frames;
         (0..4).for_each(|band| self.lengths[band] += other.lengths[band]);
         merge_sums(&mut self.kinds, &other.kinds);
-        self.offer.merge(&other.offer);
-        self.own.merge(&other.own);
         self.offered += other.offered;
-        self.absent.merge(&other.absent);
-        self.evidence.merge(&other.evidence);
         self.onset.merge(&other.onset);
+    }
+}
+
+/// Adds sums keyed by name.
+pub fn merge_sums<T: Copy + Default + std::ops::AddAssign>(
+    into: &mut BTreeMap<String, T>,
+    from: &BTreeMap<String, T>,
+) {
+    for (name, value) in from {
+        *into.entry(name.clone()).or_default() += *value;
     }
 }

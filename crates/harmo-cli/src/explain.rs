@@ -1,9 +1,7 @@
 //! The `explain` command: the teacher's explanation of the reading of one place in a score, written by the
 //! viewer's own wording code, with the rules, their sources and the places in the code behind it on request.
 
-pub mod merge;
 pub mod moment;
-pub mod path;
 pub mod trace;
 pub mod unheld;
 
@@ -130,14 +128,6 @@ pub fn run(args: &Args) -> Result<(), String> {
         lines.iter().for_each(|line| println!("{line}"));
         if lines.is_empty() {
             println!("none");
-        }
-    }
-    if args.has("path") {
-        match moment.path_report(&wanted) {
-            Some(lines) => lines.iter().for_each(|line| println!("{line}")),
-            None => println!(
-                "PATH\nNo interpretation holds the reading between the moment and when the readings are offered."
-            ),
         }
     }
     if args.has("trace") {

@@ -6,8 +6,8 @@ use crate::args::Args;
 use crate::config::eval_config;
 use crate::corpus::{expand_sets, load, now};
 use crate::overrides::load_overrides;
-use crate::probe::catalog_with_oracle;
 use harmo::engine::ruleset::RuleSet;
+use harmo::rules::default_rules;
 use harmo_bench::report::checks::check_changes;
 use harmo_bench::report::headline::{DETAIL, Headline, print_headline, print_order_share};
 use harmo_bench::report::summary::print_summary;
@@ -20,7 +20,7 @@ use std::time::Instant;
 
 pub fn run(args: &Args) -> Result<(), String> {
     let sets = expand_sets(&args.values("set"), &["test"]);
-    let rules = RuleSet::new(catalog_with_oracle(args), &load_overrides(args)?)?;
+    let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
     let config = EvalConfig { measure_offer_delays: true, ..eval_config(args)? };
     let pieces = load(args, &sets)?;
     let started = Instant::now();
@@ -52,7 +52,6 @@ pub fn run(args: &Args) -> Result<(), String> {
         let changes = serde_json::to_string_pretty(&check_changes(&headline)).map_err(|e| e.to_string())?;
         std::fs::write(path, changes).map_err(|e| format!("cannot write {path}: {e}"))?;
     }
-    harmo_probes::expert_context::print_tallies();
     if config.measure_cadences {
         detail::print_cadences(&results, previous.as_ref());
     }

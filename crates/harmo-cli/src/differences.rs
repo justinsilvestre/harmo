@@ -4,8 +4,8 @@ use crate::args::Args;
 use crate::config::eval_config;
 use crate::corpus::{expand_sets, load, now};
 use crate::overrides::load_overrides;
-use crate::probe::catalog_with_oracle;
 use harmo::engine::ruleset::RuleSet;
+use harmo::rules::default_rules;
 use harmo_bench::differences::alternatives_run;
 use harmo_bench::differences::offered_summary::OfferedSetDifferences;
 use harmo_bench::differences::report_text::offered::print_offered_report;
@@ -15,7 +15,7 @@ use std::path::Path;
 
 pub fn run(args: &Args) -> Result<(), String> {
     let sets = expand_sets(&args.values("set"), &["tune"]);
-    let rules = RuleSet::new(catalog_with_oracle(args), &load_overrides(args)?)?;
+    let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
     let config = eval_config(args)?;
     let pieces = load(args, &sets)?;
     let differences = find_differences(&pieces, &rules, &config);
