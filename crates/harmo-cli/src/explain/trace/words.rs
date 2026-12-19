@@ -395,30 +395,6 @@ impl Music<'_> {
                 "{note}, was held from a chord it belonged to, as a pedal point is, but its line leaves it before any \
                  chord agrees with it again, and a pedal point ends as a chord tone (KPA p. 210)"
             ),
-            NoKind::StruckBass(kind) => format!(
-                "{note}, {moves}, would be {}, but it is the bass struck on a strong beat under other notes, with \
-                 fewer than two notes of the chord held over it; a nonchord tone in the bass comes under upper \
-                 voices that hold (B&S p. 288), and a bass struck with them begins a chord (KPA pp. 198, 211)",
-                article(nonchord_kind(kind))
-            ),
-            NoKind::AnticipationAccented { free, at_start } => {
-                let kind = if free { "a free anticipation" } else { "an anticipation" };
-                let reason = match at_start {
-                    true => {
-                        "it is struck where the chord begins, and an anticipation sounds while the chord before \
-                             it still sounds (KPA p. 208)"
-                    }
-                    false => {
-                        "it falls on a beat no weaker than the note it moves to, and an anticipation comes on \
-                              a weaker beat or part of the beat than the tone it anticipates (B&S p. 133)"
-                    }
-                };
-                format!("{note}, {moves}, would be {kind}, but {reason}")
-            }
-            NoKind::StruckAndStops => format!(
-                "{note}, {moves}: its line stops on it, so it is left in no way a nonchord tone is; only a note held \
-                 into the chord from before it began may stop so"
-            ),
             NoKind::Figure(kind, (slice, index)) => {
                 let next = &self.slices[slice].notes[index];
                 let kind = match nonchord_kind(kind) {
@@ -451,14 +427,6 @@ impl Music<'_> {
                 )
             }
         }
-    }
-}
-
-/// Returns a kind's name with its indefinite article.
-fn article(kind: &str) -> String {
-    match kind.starts_with(['a', 'e', 'i', 'o', 'u']) {
-        true => format!("an {kind}"),
-        false => format!("a {kind}"),
     }
 }
 

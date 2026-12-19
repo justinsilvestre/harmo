@@ -76,23 +76,6 @@ pub enum Alternative {
     /// its pitch class in an earlier triad is no pedal of the chords that follow; a bass is a pedal only as the
     /// held bass of decision 9, which began as a member of the chord before.
     UpperPedalAboveBass = 1 << 63,
-    /// Decision 10: a bass outside the chord, struck under other notes on a half-bar or downbeat while fewer than
-    /// two members of the chord are held over it, is no neighbor tone, appoggiatura, escape tone or incomplete
-    /// neighbor: the books give a nonchord tone in the bass only under upper voices that hold (Burstein and Straus
-    /// 2016, p. 288), and a bass struck so begins a chord (Kostka, Payne and Almén 2023, pp. 198, 211).
-    StruckBass = 1 << 60,
-    /// With `StruckBass`: on any beat, not only a half-bar or downbeat.
-    StruckBassBeat = 1 << 64,
-    /// Decision 10: an anticipation, or a free anticipation, comes on a weaker beat or part of the beat than the
-    /// note its line moves to, and not at the slice where the chord it lies outside begins (Kostka, Payne and Almén
-    /// 2023, p. 208; Burstein and Straus 2016, p. 133; Aldwell, Schachter and Cadwallader 2019, p. 402).
-    AnticipationTimed = 1 << 65,
-    /// Decision 10: an anticipation awaits the next chord, as a free anticipation does: its line's next note must
-    /// fall under a new chord, or the anticipation anticipated nothing (KPA p. 208).
-    AnticipationAwaits = 1 << 66,
-    /// Decision 10: a line that stops on a note outside the chord rules no chord out only where the note was held
-    /// into the chord from before it began; a note struck under the chord whose line stops fits no kind.
-    StopHeldOnly = 1 << 55,
     /// Decision 10: a chord gives way only once its suspensions, retardations, neighbor tones and appoggiaturas have
     /// resolved within it: the neighbor tone embellishes "a single tone, which is heard both before and after the
     /// neighbor" (Kostka, Payne and Almén 2023, p. 195), at a suspension the bass may move "to another chord tone at
