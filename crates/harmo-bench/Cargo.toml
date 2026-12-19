@@ -23,7 +23,6 @@ path = "tests/lib.rs"
 name = "listener_pedal_rest"
 path = "tests/listener_pedal_rest.rs"
 
-# A change brought by a triad without the root of the chord held, alone in its process for the same reason.
 [[test]]
 name = "listener_change_triad"
 path = "tests/listener_change_triad.rs"

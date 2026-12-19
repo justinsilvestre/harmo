@@ -1,8 +1,6 @@
 //! A history whose chord the notes rule out goes on with a new chord in the keys it holds, whatever the tests that
 //! keep a chord from giving way say (docs/design/listener-state.md, "A chord heard wrong"),
-//! checked on the real score. A target of its own, since the settings are seen by every search its process runs
-//! (`search::listener::alternative`); its tests hold a lock while they search. It reads the corpus in `data/` and
-//! passes without it.
+//! checked on the real score. It reads the corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
@@ -14,16 +12,12 @@ use harmo::theory::key::{Key, Mode};
 use harmo::theory::label::Label;
 use harmo_bench::manifest::Manifest;
 use std::path::Path;
-use std::sync::Mutex;
 
 const MADRIGAL_3_20: &str = "early-choral-monteverdi-claudio-madrigals-book-3-20";
 
 /// Line-of-fifths spellings of the tonics and roots checked.
 const G: i32 = 1;
 const C: i32 = 0;
-
-/// Held while a test searches, since each search sets the process-wide alternatives as it starts.
-static SEARCHING: Mutex<()> = Mutex::new(());
 
 /// Monteverdi's madrigal 3/20, m. 19: D–F–A after the B♭ major of m. 18. The notes rule out the chord the histories
 /// holding G minor hold; the chord gives way all the same, and G minor stays offered, as i in its own key.
@@ -46,7 +40,6 @@ fn c_minor_stays_offered_at_m55_of_madrigal_3_20() {
 /// Whether a reading that `wanted` accepts is offered once settled at the slice that begins at `(bar, beat)` of the
 /// piece, heard up to the bar `until`; `None` without the corpus.
 fn offered(id: &str, until: &str, (bar, beat): (&str, f64), wanted: &dyn Fn(&Label) -> bool) -> Option<bool> {
-    let _searching = SEARCHING.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");

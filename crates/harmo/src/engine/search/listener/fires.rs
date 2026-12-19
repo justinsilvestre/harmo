@@ -4,14 +4,10 @@
 //! notes, on a reading of the chord that began at START, about the key KEY.
 //!
 //! A condition fires where, at the slice, it admits, rules out or keeps a reading that the engine without it would
-//! treat otherwise. Where a trial setting puts back the alternative, the state of each hypothesis kept is worked out
-//! again with that setting switched, and the condition fires where the two differ. Switching a setting is seen by
-//! the whole process, so a run that prints these must analyse one piece on one thread (`RAYON_NUM_THREADS=1`).
-//! Nothing here changes what the search holds.
+//! treat otherwise. Nothing here changes what the search holds.
 
-use super::alternative::{self, Alternative};
 use super::opening::Stated;
-use super::state::{ListenerState, Memories};
+use super::state::ListenerState;
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
 use crate::memory::key::play::{Locals, Tonicized};
@@ -24,7 +20,7 @@ pub fn is_on() -> bool {
     traced().is_some()
 }
 
-/// The value of `HARMO_LISTENER_FIRES`, which names the trial settings of `SWITCHED` to switch, separated by commas.
+/// The value of `HARMO_LISTENER_FIRES`, if it is set.
 fn traced() -> Option<&'static str> {
     static TRACED: OnceLock<Option<String>> = OnceLock::new();
     TRACED.get_or_init(|| std::env::var("HARMO_LISTENER_FIRES").ok()).as_deref()
@@ -53,13 +49,8 @@ pub fn print_entry(kind: &str, at: f64) {
     }
 }
 
-/// The trial settings whose conditions can be traced by working each state out again with the setting switched:
-/// where the run has the setting on, it is switched off, and the other way round.
-const SWITCHED: [(&str, Alternative); 1] = [("sign_within_chord", Alternative::SignWithinChord)];
-
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
-/// six-four lapses (decisions 17 and 19), and where switching one of `SWITCHED` would leave another set of keys in
-/// play.
+/// six-four lapses (decisions 17 and 19).
 pub fn report_kept(pending: &Pending, moment: &Moment, stated: &[Stated]) {
     if !is_on() {
         return;
@@ -73,19 +64,6 @@ pub fn report_kept(pending: &Pending, moment: &Moment, stated: &[Stated]) {
                 print("lapse", start, at, Some(key));
             }
         }
-        let named = traced().unwrap_or_default().split(',').collect::<Vec<_>>();
-        for (kind, setting) in SWITCHED.into_iter().filter(|(kind, _)| named.contains(kind)) {
-            let mut memories = Memories::new(moment.layers, moment.slices);
-            let bits = alternative::bits();
-            alternative::set(bits ^ setting as u128);
-            let (other, _) = memories.state(pending, hypothesis);
-            alternative::set(bits);
-            if other.play.locals != state.play.locals {
-                let mut changed = state.play.locals.keys().chain(other.play.locals.keys());
-                let key = changed.find(|&key| has(state.play.locals, key) != has(other.play.locals, key));
-                print(kind, start, at, key.or(state.play.locals.keys().next()));
-            }
-        }
     }
 }
 
@@ -97,11 +75,6 @@ fn lapsed(before: Locals, after: Locals) -> Vec<Key> {
         .filter_map(|(key, _)| key)
         .filter(|key| !after.has_tonic(key.tonic))
         .collect()
-}
-
-/// Reports whether the key is possible at any stage.
-fn has(locals: Locals, key: Key) -> bool {
-    locals.keys().any(|k| k == key)
 }
 
 /// Prints where a chord is named anew in a key that came into play while it sounded (decision 5): the hypotheses

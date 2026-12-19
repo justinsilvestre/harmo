@@ -1,9 +1,7 @@
 //! Where the notes state another chord though no note outside the chord held is struck (decision 38 of
 //! docs/design/listener-state.md), checked on the real score: a whole triad of the held seventh
-//! chord's members that lacks its root, sounding while the root is silent, brings a change into play. A target of
-//! its own, since the settings are
-//! seen by every search its process runs (`search::listener::alternative`); its tests hold a lock while they
-//! search. It reads the corpus in `data/` and passes without it.
+//! chord's members that lacks its root, sounding while the root is silent, brings a change into play. It reads the
+//! corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
@@ -16,7 +14,6 @@ use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::label::Label;
 use harmo_bench::manifest::Manifest;
 use std::path::Path;
-use std::sync::Mutex;
 
 const MADRIGAL_4_11: &str = "early-choral-monteverdi-claudio-madrigals-book-4-11";
 const CHORALE_124: &str = "early-choral-bach-johann-sebastian-chorales-124";
@@ -27,9 +24,6 @@ const OP135_4: &str = "quartets-beethoven-ludwig-van-op135-4";
 const C: i32 = 0;
 const F_SHARP: i32 = 6;
 const G_SHARP: i32 = 8;
-
-/// Held while a test searches, since each search sets the process-wide alternatives as it starts.
-static SEARCHING: Mutex<()> = Mutex::new(());
 
 /// Monteverdi, Madrigals Book 4 no. 11, m. 61: C major seventh, struck at m. 58 over E3, is not heard going on
 /// through E3–G3–B3 at m. 59, beat 3, with C silent since m. 58, beat 4: the E minor triad states another chord,
@@ -78,7 +72,6 @@ fn held(
     chord: Chord,
     settings: &[(&str, f64)],
 ) -> Option<bool> {
-    let _searching = SEARCHING.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");

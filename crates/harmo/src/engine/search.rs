@@ -45,9 +45,6 @@ pub struct Config {
     /// How the score's time and metre are reckoned where it is sliced. The search reads slices already cut, so it
     /// is the callers that slice the score who apply it (`slice_score_with`).
     pub reckoning: Reckoning,
-    /// The alternatives to decisions of the listener state switched on, one bit for each
-    /// (`listener::alternative`).
-    pub listener_alternatives: u128,
     /// The order in which the search takes the histories proposed at a slice, merges them and stores their pasts,
     /// for the tests that show it decides nothing (`listener::order`).
     pub listener_order: listener::order::Order,
@@ -62,7 +59,6 @@ impl Default for Config {
             safety_stop: 20000,
             record_holding: false,
             reckoning: Reckoning::default(),
-            listener_alternatives: 0,
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
         }
@@ -106,7 +102,6 @@ impl Analysis {
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let _unscored = crate::engine::unscored::forbid(true);
-    listener::alternative::set(config.listener_alternatives);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, audit: None };
     let mut holding = Vec::new();

@@ -2,7 +2,6 @@
 //! runs record them and sweeps vary them. What each setting does is documented on its field.
 
 use super::config::OfferConfig;
-use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::setting::Setting;
 use crate::score::meter::ShortMeasures;
 
@@ -12,16 +11,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         name: "short_measures",
         get: |c| c.engine.reckoning.short_measures as u8 as f64,
         set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
-    },
-    Setting {
-        name: "listener_sign_within_chord",
-        get: |c| alternative_switch(c, Alternative::SignWithinChord),
-        set: |c, v| set_alternative(c, Alternative::SignWithinChord, v != 0.0),
-    },
-    Setting {
-        name: "listener_sign_from_chord_start",
-        get: |c| alternative_switch(c, Alternative::SignFromChordStart),
-        set: |c, v| set_alternative(c, Alternative::SignFromChordStart, v != 0.0),
     },
     Setting {
         name: "safety_stop",
@@ -56,13 +45,4 @@ pub fn set_setting(config: &mut OfferConfig, name: &str, value: f64) -> bool {
 
 fn switch(on: bool) -> f64 {
     f64::from(u8::from(on))
-}
-
-fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
-    switch(config.engine.listener_alternatives & alternative as u128 != 0)
-}
-
-fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
-    let bits = &mut config.engine.listener_alternatives;
-    *bits = if on { *bits | alternative as u128 } else { *bits & !(alternative as u128) };
 }

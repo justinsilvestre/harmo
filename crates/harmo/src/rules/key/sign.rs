@@ -32,7 +32,6 @@
 //! One test takes a key out of play again, at a new chord heard in it: `returns_to_key_before`.
 
 use crate::engine::model::{Category, Reading};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::memory::key::KeyHeld;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
@@ -206,33 +205,16 @@ fn is_dominant_of(chord: Chord, key: Key) -> bool {
 }
 
 /// Reports whether every member of the chord outside the key held's scale sounds from the slice up to the
-/// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord. With
-/// `listener_sign_within_chord`, it must sound while the chord does: the chord "contains an accidental not found in
-/// the first key" (Kostka, Payne and Almén 2023, p. 304), and an applied chord's accidentals belong to it (p. 256),
-/// so a note first struck under the next harmony, the first new harmony past the slice whose bass lies outside the
-/// chord (`pace::is_new_harmony`), belongs to that harmony. With `listener_sign_from_chord_start` as well, a member
-/// counts from where the chord's notes began, back to the new harmony that began them.
+/// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord.
 pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: usize) -> bool {
     let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
     let mut foreign = chord.members().filter(|&member| !held.is_scale_tone(member)).peekable();
     if foreign.peek().is_none() {
         return true;
     }
-    let within = is_on(Alternative::SignWithinChord);
-    let gives_way = |at: usize| {
-        crate::memory::pace::is_new_harmony(slices, at)
-            && slices[at].bass().is_some_and(|bass| chord.member_index(bass.tpc).is_none())
-    };
-    let ahead = (index..slices.len())
-        .take_while(|&at| slices[at].start < end)
-        .take_while(|&at| !within || at == index || !gives_way(at));
-    let first = match within && is_on(Alternative::SignFromChordStart) {
-        true => chord_start(slices, index, &gives_way),
-        false => index,
-    };
+    let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
     let counts = |at: usize, note: &SliceNote| !is_bare_chromatic_tone(chord, (slices, at), note, end);
-    let heard =
-        (first..index).chain(ahead).flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
+    let heard = ahead.flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
     foreign.all(|member| heard.clone().any(|(at, note)| note.tpc == member && counts(at, note)))
 }
 
@@ -250,17 +232,6 @@ fn is_bare_chromatic_tone(
     let other_member =
         |other: &&SliceNote| other.tpc != note.tpc && chord.member_index_enharmonic(other.tpc).is_some();
     line.is_chromatic_tone() && !slices[at].notes.iter().any(|other| other_member(&other))
-}
-
-/// Returns the slice where the chord's notes sounding at `index` began: the latest new harmony at or before it,
-/// within the look-ahead before it, or `index` itself where that harmony's bass lies outside the chord.
-fn chord_start(slices: &[Slice], index: usize, gives_way: &dyn Fn(usize) -> bool) -> usize {
-    let since = slices[index].start - LOOK_AHEAD;
-    let mut at = index;
-    while at > 0 && !crate::memory::pace::is_new_harmony(slices, at) && slices[at - 1].start >= since {
-        at -= 1;
-    }
-    if gives_way(at) { index } else { at }
 }
 
 /// Reports whether, within the look-ahead, the key's leading tone sounds over its fifth degree in the bass.

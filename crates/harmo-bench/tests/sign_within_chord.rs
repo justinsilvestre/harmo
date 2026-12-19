@@ -1,14 +1,11 @@
-//! The notes of a chord foreign to the key held count toward a sign only while the chord sounds
-//! (`listener_sign_within_chord`), and not as a chromatic passing or neighbor tone that no other member of the chord
-//! sounds beside (docs/design/listener-state.md, decision 44), checked on real places where an applied chord's only
-//! foreign member is first struck after the next harmony has begun, or only as such a tone.
-//!
-//! The setting is read by the rules process-wide, as every trial setting of the listener is, so these tests are
-//! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests sign_within_chord`.
+//! The notes of a chord foreign to the key held count toward a sign unless they are a chromatic passing or neighbor
+//! tone that no other member of the chord sounds beside (docs/design/listener-state.md, decision 44), checked on real
+//! places where an applied chord's only foreign member is first struck after the next harmony has begun, or only as
+//! such a tone. These tests are slow and run only with
+//! `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests sign_within_chord`.
 
-use crate::common::{alternatives_lock, corpus_manifest, is_evidence_run, listener_setup, read_piece};
+use crate::common::{corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::search::analyze;
-use harmo::engine::search::listener::alternative::{self, Alternative};
 use harmo::offers::offered::holders::offered_at;
 use harmo::pitch::tpc_from_name;
 use harmo::rules::key::sign::sounds_foreign_members;
@@ -25,33 +22,29 @@ struct Place {
     chord: (&'static str, Quality),
     /// The key held, as tonic and mode.
     held: (&'static str, &'static str),
-    /// The setting tried, if the place is checked with and without one.
-    setting: Option<Alternative>,
-    /// Whether the foreign members sound with the setting off (where one is tried), and as built.
-    sound: (bool, bool),
+    /// Whether the foreign members sound.
+    sounds: bool,
 }
 
 const PLACES: &[Place] = &[
     // Beethoven, WoO 73, m. 16, beat 4.5: B♭–D–F struck again, read as V⁷/IV in B♭. Its A♭ first sounds in the
     // melody at 17.2, after A–E♭–F has been struck under F♯ at 17.1. It is also a chromatic tone of the melody's
-    // line, so it counts toward no sign with or without the setting.
+    // line, so it counts toward no sign.
     Place {
         piece: "variations-and-grounds-beethoven-ludwig-van-woo-73",
         at: 63.5,
         chord: ("Bb", Quality::DominantSeventh),
         held: ("Bb", "major"),
-        setting: Some(Alternative::SignWithinChord),
-        sound: (false, false),
+        sounds: false,
     },
     // Bach, chorale 107, m. 17, beat 2: D–F–A♭–C, read as viiø⁷/V in A♭ over C–E♭–G. Its D sounds only in the G major
-    // chord after it.
+    // chord after it, and counts all the same.
     Place {
         piece: "early-choral-bach-johann-sebastian-chorales-107",
         at: 62.0,
         chord: ("D", Quality::HalfDiminishedSeventh),
         held: ("Ab", "major"),
-        setting: Some(Alternative::SignWithinChord),
-        sound: (true, false),
+        sounds: true,
     },
     // Beethoven, WoO 73, m. 17, beat 2.5: the melody alone runs A♭–A–B♭–B–C, read as viiø⁷/ii in B♭. Its B♮ is a
     // chromatic passing tone sounding alone.
@@ -60,8 +53,7 @@ const PLACES: &[Place] = &[
         at: 65.5,
         chord: ("B", Quality::HalfDiminishedSeventh),
         held: ("Bb", "major"),
-        setting: None,
-        sound: (false, false),
+        sounds: false,
     },
     // Bach, chorale 43, m. 16, beat 3: B–D♯–F♯ over A, read as B major seventh in E. Its A♯ sounds only in the bass
     // line A–A♯–B, under G–C♯–E, with no other member beside it.
@@ -70,8 +62,7 @@ const PLACES: &[Place] = &[
         at: 63.0,
         chord: ("B", Quality::MajorSeventh),
         held: ("E", "major"),
-        setting: None,
-        sound: (false, false),
+        sounds: false,
     },
 ];
 
@@ -80,24 +71,14 @@ fn a_foreign_member_heard_only_outside_the_chord_is_no_sign() {
     if !is_evidence_run("sign within chord") {
         return;
     }
-    let _lock = alternatives_lock();
     let manifest = corpus_manifest().expect("data/ is present");
     for place in PLACES {
         let slices: Vec<Slice> = slice_score(&read_piece(&manifest, place.piece));
         let at = slices.iter().position(|s| (s.start - place.at).abs() < 1e-6).expect("a slice starts there");
         let chord = Chord::new(tpc_from_name(place.chord.0).unwrap(), place.chord.1);
         let held = Key::parse(place.held.0, place.held.1).unwrap();
-        let sounds = |on: bool| {
-            alternative::set(match (on, place.setting) {
-                (true, Some(setting)) => setting as u128,
-                _ => 0,
-            });
-            let sounds = sounds_foreign_members(chord, held, &slices, at);
-            alternative::set(0);
-            sounds
-        };
-        let off = place.setting.map_or(place.sound.0, |_| sounds(false));
-        assert_eq!((off, sounds(true)), place.sound, "{} at {}", place.piece, place.at);
+        let sounds = sounds_foreign_members(chord, held, &slices, at);
+        assert_eq!(sounds, place.sounds, "{} at {}", place.piece, place.at);
     }
 }
 
@@ -109,7 +90,6 @@ fn the_keys_the_signs_brought_in_at_woo_73_are_not_offered() {
     if !is_evidence_run("sign within chord, offered") {
         return;
     }
-    let _lock = alternatives_lock();
     let manifest = corpus_manifest().expect("data/ is present");
     let slices = slice_score(&read_piece(&manifest, "variations-and-grounds-beethoven-ludwig-van-woo-73"));
     let offered = |moment: f64| {

@@ -1,9 +1,8 @@
 //! A bass struck again after a rest prolongs only a chord it sounded under before the rest, and only where the bass
 //! is its root (docs/design/listener-state.md, decision 9), checked on the real score: a chord begun on a lone
 //! melody note while the bass's line rested is not kept over the bass struck again at its old pitch as over a
-//! pedal; a chord the bass sounded under before the rest still is, where the bass is its root. A target of its own,
-//! since the alternatives are seen by every search its process runs (`search::listener::alternative`); its tests
-//! hold a lock while they search. It reads the corpus in `data/` and passes without it.
+//! pedal; a chord the bass sounded under before the rest still is, where the bass is its root.
+//! It reads the corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
@@ -15,7 +14,6 @@ use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::label::Label;
 use harmo_bench::manifest::Manifest;
 use std::path::Path;
-use std::sync::Mutex;
 
 const K_283_1: &str = "piano-sonatas-mozart-wolfgang-amadeus-k283-1";
 const K_333_3: &str = "piano-sonatas-mozart-wolfgang-amadeus-k333-3";
@@ -30,9 +28,6 @@ const C: i32 = 0;
 const D: i32 = 2;
 const E: i32 = 4;
 const C_SHARP: i32 = 7;
-
-/// Held while a test searches, since each search sets the process-wide alternatives as it starts.
-static SEARCHING: Mutex<()> = Mutex::new(());
 
 /// K. 283/i, m. 108: the left hand rests on beat 2 under the melody's lone C♯5 and strikes B3–D4–G4 again on its
 /// second half. The C♯ diminished chord begun on the C♯5 is not kept over the B3, which never sounded under it.
@@ -87,7 +82,6 @@ fn c_major_is_kept_over_its_own_pedal_after_the_rest_of_op_59_no_2_iv_m286() {
 /// Whether a reading of `chord` is offered once settled at the slice that begins at `(bar, beat)` of the piece,
 /// heard up to the bar `until`; `None` without the corpus.
 fn held(id: &str, until: &str, (bar, beat): (&str, f64), chord: Chord) -> Option<bool> {
-    let _searching = SEARCHING.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
