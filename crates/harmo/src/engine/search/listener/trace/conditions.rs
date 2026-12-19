@@ -494,6 +494,16 @@ pub const REHEARD: Condition = unnumbered(
     "listener::rehear",
 );
 
+/// A slice at which the conditions on where a kind of nonchord tone may come rule out every chord is heard again.
+pub const HEARD_AGAIN: Condition = unnumbered(
+    "the rule that a slice no chord fits is heard again",
+    "where the rules on where a kind of nonchord tone may come, and on when a chord may give way, rule out every \
+     chord every interpretation could hear at a slice, the listener does not stop hearing: as Temperley's elimination \
+     model undoes a step that would eliminate every key, the slice is heard again without those rules",
+    Some("Temperley 2001, p. 169"),
+    "listener::undo",
+);
+
 /// A chord that sounds as a key comes into play is named in that key from where it began.
 pub const NAMED_ANEW: Condition = condition(
     "a chord sounding as a key is brought in is named in that key as well, from where it began",

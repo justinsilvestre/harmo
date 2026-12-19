@@ -473,6 +473,14 @@ fn held_path(record: &Record, music: Music) -> Vec<String> {
         ));
     }
     steps.extend(sharpened(record, music, start));
+    for &again in record.heard_again.iter().filter(|&&s| s >= start && s <= target.at) {
+        let sentence = format!(
+            "{}: the notes fit no chord any interpretation could hear there as the rules on where a nonchord tone may \
+             come allow, so the listener heard that slice again without them",
+            music.where_sounding(again)
+        );
+        steps.push(line(&sentence, &c::HEARD_AGAIN));
+    }
     // Where the chord begins at the moment, the step of its beginning already says who hears it so there.
     let lead = (start < target.at).then(|| at_moment(record, music));
     steps.extend(after_moment(record, music, lead));

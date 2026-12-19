@@ -447,6 +447,16 @@ pub fn opening_settled(at: usize, keys: &[Key]) {
     });
 }
 
+/// Records that slice `at` was heard again with the conditions on where a kind of nonchord tone may come set aside
+/// (`listener::undo`).
+pub fn heard_again(at: usize) {
+    with_record(|record| {
+        if !record.heard_again.contains(&at) {
+            record.heard_again.push(at);
+        }
+    });
+}
+
 /// Records a cadence in `key` confirmed as a new group begins at slice `at`.
 pub fn confirmed(at: usize, key: Key) {
     with_record(|record| {

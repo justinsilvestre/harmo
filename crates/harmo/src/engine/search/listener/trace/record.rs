@@ -303,6 +303,9 @@ pub struct Record {
     /// Each key that left the opening reading because a note sounded outside its scale, with the slice and those
     /// notes, the first time at each slice.
     pub opening_out: Vec<(usize, Key, Vec<Tpc>)>,
+    /// The slices heard again because the conditions on where a kind of nonchord tone may come ruled out every chord
+    /// proposed there (`listener::undo`).
+    pub heard_again: Vec<usize>,
     /// The keys that left the opening reading at the slice being recorded, with the notes outside their scale.
     pub(super) pending_opening_out: Vec<(Key, Vec<Tpc>)>,
 }
@@ -332,6 +335,7 @@ impl Record {
             pending_carriers: Vec::new(),
             noted: Vec::new(),
             opening_out: Vec::new(),
+            heard_again: Vec::new(),
             pending_opening_out: Vec::new(),
         }
     }

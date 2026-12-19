@@ -292,6 +292,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.listener_rehear = v as u8,
     },
     Setting {
+        name: "listener_undo",
+        get: |c| c.engine.listener_undo as f64,
+        set: |c, v| c.engine.listener_undo = v as u8,
+    },
+    Setting {
         name: "listener_key_set",
         get: |c| switch(c.engine.listener_key_set),
         set: |c, v| c.engine.listener_key_set = v != 0.0,

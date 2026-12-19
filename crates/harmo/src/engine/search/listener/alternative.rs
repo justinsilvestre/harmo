@@ -264,6 +264,18 @@ pub fn bits() -> u128 {
 }
 
 /// Reports whether an alternative is switched on.
+/// Where a slice that would end every history is heard again (`listener::undo`), the conditions on where a kind
+/// of nonchord tone may come and on when a chord may give way are off.
 pub fn is_on(alternative: Alternative) -> bool {
     bits() & alternative as u128 != 0
+        && !(alternative as u128 & UNDONE_AT_A_SLICE != 0 && super::undo::is_undone())
 }
+
+/// The alternatives that a slice heard again sets aside (`listener::undo`).
+const UNDONE_AT_A_SLICE: u128 = Alternative::StruckBass as u128
+    | Alternative::StruckBassBeat as u128
+    | Alternative::AnticipationTimed as u128
+    | Alternative::AnticipationAwaits as u128
+    | Alternative::StopHeldOnly as u128
+    | Alternative::ResolveInChord as u128
+    | Alternative::ResolveToMember as u128;
