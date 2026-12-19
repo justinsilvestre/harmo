@@ -11,10 +11,6 @@ fn analyze_cadence() -> (Value, Vec<usize>) {
     (serde_json::to_value(&analyzed.output).unwrap(), detected.iter().map(|c| c.slice).collect())
 }
 
-fn first_cadence(document: &Value) -> &Value {
-    &document["cadences"]["top"][0]
-}
-
 #[test]
 fn the_document_lists_the_cadences_the_bench_detects() {
     let (document, detected) = analyze_cadence();
@@ -28,37 +24,11 @@ fn the_document_lists_the_cadences_the_bench_detects() {
 }
 
 #[test]
-fn the_final_cadence_is_a_pac_in_c_in_measure_four() {
+fn the_half_cadence_in_measure_three_is_offered() {
     let (document, _) = analyze_cadence();
-    let cadence = first_cadence(&document);
+    let cadence = &document["cadences"]["offered"][0];
     assert_eq!(
         (&cadence["kind"], &cadence["key"], &cadence["measure"]),
-        (&"PAC".into(), &"C".into(), &"4".into())
+        (&"HC".into(), &"C".into(), &"3".into())
     );
-}
-
-#[test]
-fn the_cadence_names_its_chords_by_role() {
-    let (document, _) = analyze_cadence();
-    let chords: Vec<(&str, &str)> = first_cadence(&document)["chords"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .map(|c| (c["role"].as_str().unwrap(), c["figure"].as_str().unwrap()))
-        .collect();
-    assert_eq!(chords, vec![("preceding", "IV"), ("dominant", "V7"), ("arrival", "I")]);
-}
-
-#[test]
-fn no_cadence_is_offered_as_an_alternative_below_the_cadence() {
-    let (document, _) = analyze_cadence();
-    let alternative = &first_cadence(&document)["alternatives"][0];
-    assert!(alternative["cadence"].is_null() && alternative["score_gap"].as_f64().unwrap() > 0.0);
-}
-
-#[test]
-fn no_cadence_carries_the_finding_of_the_rule_that_rejected_one() {
-    let (document, _) = analyze_cadence();
-    let alternative = &first_cadence(&document)["alternatives"][0];
-    assert!(alternative["trace"][0]["rule"].as_str().unwrap().starts_with("cadence."));
 }

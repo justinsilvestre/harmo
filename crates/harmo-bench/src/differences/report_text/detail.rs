@@ -1,4 +1,4 @@
-//! Prints the detailed differences of one set: error kinds, disagreements, beam diversity and examples.
+//! Prints the detailed differences of one set: error kinds, disagreements and examples.
 
 use crate::differences::report_text::disagreements::print_disagreements;
 use crate::differences::report_text::missed::print_missed_detail;
@@ -42,17 +42,6 @@ pub fn print_detail(set: &SetDifferences) {
     );
     print_missed_detail(set);
     print_disagreements(&set.disagreements);
-    let beam = &set.beam;
-    let per_slice = |sum: u64| sum as f64 / beam.slices.max(1) as f64;
-    println!(
-        "\nbeam diversity per slice: {:.1} distinct readings, {:.1} distinct chord-and-key pairs, \
-         {:.1} distinct keys, {:.1} distinct chords; {:.1} chord hypotheses kept",
-        per_slice(beam.readings),
-        per_slice(beam.chord_keys),
-        per_slice(beam.keys),
-        per_slice(beam.chords),
-        per_slice(beam.chord_hypotheses)
-    );
     print_examples(set);
 }
 

@@ -1,20 +1,10 @@
-import type {
-  AnalysisDocument,
-  ChordOffer,
-  HeldSegment,
-  JointOffer,
-  Offered,
-  Reading,
-} from "../analysisDocument";
+import type { ChordOffer, HeldSegment, JointOffer, Offered, Reading } from "../analysisDocument";
 import type { Selection } from "../selection";
 import { BASS_AT_MOMENT_WORDS, beatFigureHint } from "../wording/beatFigureWords";
 import { detailWords } from "../wording/detailWords";
 import { withOpenNote } from "../wording/openNote";
 import { isSameReading, readingBeside, readingInKey } from "../wording/readingWords";
 import type { LaneBox } from "./lane";
-
-/** The gap up to which a reading counts as level with the one ranked first. */
-const LEVEL_GAP = 0.1;
 
 /** The reading at the top of a stack, with what selecting it shows. */
 export interface StackTop {
@@ -42,7 +32,7 @@ export interface IndexedOffer {
   index: number;
 }
 
-/** Returns the readings offered at a place that differ from a given one, in the order of their scores. */
+/** Returns the readings offered at a place that differ from a given one, in the order offered. */
 export function offersBeside(offered: Offered, top: Reading): IndexedOffer[] {
   return offered.joint
     .map((offer, index) => ({ offer, index }))
@@ -51,15 +41,11 @@ export function offersBeside(offered: Offered, top: Reading): IndexedOffer[] {
 
 /**
  * Reports whether an offered reading keeps a span open to interpretation, as the engine decides it:
- * it is held at the same level of detail and lies within the interpretive margin of the strongest reading.
- * A reading recalled from those offered at the time is not weighed against the readings held now.
+ * it is held at the same level of detail.
+ * A reading recalled from those offered at the time is not held now.
  */
-export function keepsOpen(document: AnalysisDocument, offer: JointOffer): boolean {
-  return (
-    !offer.detail &&
-    !offer.recalled &&
-    offer.score_gap <= document.offer_settings.interpretive_margin
-  );
+export function keepsOpen(offer: JointOffer): boolean {
+  return !offer.detail && !offer.recalled;
 }
 
 /** Reports whether a chord offered is a figure that no reading holds in this form, added beside the readings. */
@@ -93,25 +79,20 @@ export function beatFigures(offered: Offered): { chord: ChordOffer; index: numbe
  * first those that keep the place open, which join the reading ranked first at the end in one block, then the rest,
  * and last the figure heard at the beat.
  */
-export function boxesUnder(document: AnalysisDocument, place: StackPlace, top: Reading): LaneBox[] {
+export function boxesUnder(place: StackPlace, top: Reading): LaneBox[] {
   const others = offersBeside(place.offered, top);
-  const topGap =
-    place.offered.joint.find((offer) => isSameReading(offer.reading, top))?.score_gap ?? 0;
-  const joined = others.filter(({ offer }) => keepsOpen(document, offer));
+  const joined = others.filter(({ offer }) => keepsOpen(offer));
   const apart = others.filter((other) => !joined.includes(other));
   const box = (other: IndexedOffer, isJoined: boolean): LaneBox => {
-    const behind = other.offer.recalled ? Infinity : Math.max(0, other.offer.score_gap - topGap);
-    const isClose = isJoined || keepsOpen(document, other.offer);
+    const isClose = isJoined || keepsOpen(other.offer);
     return {
       start: place.start,
       end: place.end,
       label: readingBeside(other.offer.reading, top.key),
-      hint: isJoined
-        ? withOpenNote(offerHint(other.offer, behind), "readings")
-        : offerHint(other.offer, behind),
+      hint: isJoined ? withOpenNote(offerHint(other.offer), "readings") : offerHint(other.offer),
       uncertain: false,
       texture: other.offer.detail ? "dashed" : "plain",
-      strength: behind <= LEVEL_GAP && isClose ? "level" : isClose ? "close" : "far",
+      strength: isClose ? "level" : "far",
       block: isJoined ? (other === joined.at(-1) ? "last" : "middle") : undefined,
       selection: place.select(other.index),
       reading: other.offer.reading,
@@ -146,20 +127,14 @@ function beatBoxes(place: StackPlace, top: Reading): LaneBox[] {
   });
 }
 
-/** Says what an offered reading is and how far it stands behind the reading ranked first. */
-export function offerHint(offer: JointOffer, behind: number): string {
+/** Says what an offered reading is. */
+export function offerHint(offer: JointOffer): string {
   if (offer.recalled) return `${readingInKey(offer.reading)}, ${RECALLED_WORDS}`;
-  const standing =
-    behind <= LEVEL_GAP
-      ? "level with the reading ranked first"
-      : `${behind.toFixed(1)} behind the reading ranked first`;
   const detail = offer.detail ? [detailWords(offer.detail)] : [];
   const beat = offer.heard_at_beat ? ["as heard at the beat"] : [];
   const named = offer.named_by_evidence ? ["the chord and key that the notes heard support"] : [];
   const moment = offer.bass_at_moment ? [BASS_AT_MOMENT_WORDS] : [];
-  return [readingInKey(offer.reading), standing, ...beat, ...named, ...moment, ...detail].join(
-    ", ",
-  );
+  return [readingInKey(offer.reading), ...beat, ...named, ...moment, ...detail].join(", ");
 }
 
 /** Says what a reading recalled from those offered at the time is. */

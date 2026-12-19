@@ -1,16 +1,16 @@
 import type { Condition, FoundNote, RuleFinding } from "../analysisDocument";
 import { listWords, withArticle } from "./grammar";
-import { noteWords, onsetsWords, readingName } from "./explanationNotes";
+import { noteWords, onsetsWords } from "./explanationNotes";
 import type { ExplanationInput, Located } from "./explanationTypes";
 
 /**
  * Says in plain words what a rule found, for a rule that has no wording of its own: where, the notes it names
- * with the role it gave each, the values it measured, and how much it counts for or against the reading, with
- * the conditions that bear each way: "At m. 3, beat 1, key.melody_scale found a melody note: F4 in the melody,
- * as in scale, with degree 3. It counts 0.1 for i in d (2 before its weight), since “in scale” applied."
+ * with the role it gave each, and the values it measured, with the
+ * conditions that bear each way on the reading that holds it: "At m. 3, beat 1, key.melody_scale found a melody
+ * note: F4 in the melody, as in scale, with degree 3, since “in scale” applied."
  */
 export function findingWords(input: ExplanationInput, located: Located): string {
-  const { finding, reading } = located;
+  const { finding } = located;
   const notes = (finding.found_notes ?? []).map(noteRoleWords);
   const values = Object.entries(finding.values ?? {})
     .filter(([name]) => name !== "last_slice")
@@ -23,13 +23,7 @@ export function findingWords(input: ExplanationInput, located: Located): string 
   const found = `${finding.rule} found ${withArticle(plainWords(finding.kind))}${details ? `: ${details}` : ""}`;
   const place = placeWords(input, finding);
   const opening = place ? `${place}, ${found}` : `The rule ${found}`;
-  return `${opening}. ${countWords(finding, readingName(reading))}`;
-}
-
-/** Says how much a rule's findings count for or against a reading, in all: "counts 0.3 for I in C". */
-export function amountWords(weighted: number, reading: string): string {
-  if (Math.abs(weighted) < 1e-6) return `counts nothing either way for ${reading}`;
-  return `counts ${numberWords(Math.abs(weighted))} ${weighted > 0 ? "for" : "against"} ${reading}`;
+  return `${opening}${conditionsWords(finding.conditions ?? [])}.`;
 }
 
 /** Writes a name of a finding's kind, value, role or condition in plain words: "in_scale" as "in scale". */
@@ -37,16 +31,9 @@ export function plainWords(name: string): string {
   return name.replaceAll("_", " ");
 }
 
-function countWords(finding: RuleFinding, reading: string): string {
-  const amount = `It ${amountWords(finding.weighted, reading)}`;
-  const raw =
-    finding.raw !== finding.weighted ? ` (${numberWords(finding.raw)} before its weight)` : "";
-  return `${amount}${raw}${conditionsWords(finding.conditions ?? [], finding.weighted)}.`;
-}
-
-/** Gives the conditions that bear the way the finding counts as reasons and the others as concessions. */
-function conditionsWords(conditions: Condition[], weighted: number): string {
-  const way = weighted >= 0 ? "for" : "against";
+/** Gives the conditions that bear for the reading as reasons and those that bear against it as concessions. */
+function conditionsWords(conditions: Condition[]): string {
+  const way = "for";
   const named = (list: Condition[]) => listWords(list.map((c) => `“${plainWords(c.name)}”`));
   const reasons = conditions.filter((c) => c.bears === way);
   const concessions = conditions.filter((c) => c.bears !== way && c.bears !== "neither");

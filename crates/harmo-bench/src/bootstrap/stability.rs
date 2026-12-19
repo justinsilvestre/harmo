@@ -17,7 +17,7 @@ pub struct PieceStability {
     pub expert_key: u64,
     /// The frames with a key status that the main analyst labels.
     pub frames: u64,
-    /// Those frames open at the interpretive margin.
+    /// Those frames open.
     pub open: u64,
 }
 
@@ -34,7 +34,7 @@ impl PieceStability {
 }
 
 /// Prints, for each set, the change in settled key changes per bar, in their distance from the
-/// analysts' rate, and in the share of frames open at the interpretive margin, with 95% intervals from resampling the set's pieces, paired by id.
+/// analysts' rate, and in the share of frames open, with 95% intervals from resampling the set's pieces, paired by id.
 /// Pieces missing from either run, or without these counts in the previous run, are left out.
 pub fn print_stability_intervals(sets: &[SetRecord], results: &[PieceResult], previous: &RunRecord) {
     let old: HashMap<&str, PieceStability> =

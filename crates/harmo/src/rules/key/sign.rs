@@ -40,9 +40,9 @@ use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
 
-/// How far past the slice it scores a rule may hear, in quarter notes.
+/// How far past the slice it judges a rule may hear, in quarter notes.
 const LOOK_AHEAD: f64 = 2.0;
-/// The weakest metric level of a cadence's arrival that bears an area out, as `key.held_departure` hears one.
+/// The weakest metric level of a cadence's arrival that bears an area out (3 = mid-measure in duple meters).
 const STRONG_BEAT: u8 = 3;
 
 /// Why a key is in play for a reading opening on a slice, or `None` where nothing points to it.

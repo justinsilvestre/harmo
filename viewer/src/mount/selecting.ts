@@ -1,8 +1,8 @@
-import { placeRankMarkers, refreshInspector, showInspector } from "../inspector/inspectorView";
+import { refreshInspector, showInspector } from "../inspector/inspectorView";
 import { type Selection, selectionKey } from "../selection";
 import { markSelection, showMapWindow, showPieceMap } from "./drawing";
 import { selectionFor } from "./selectionAcrossViews";
-import { type Viewer, boxOf, heardOf, playheadTime, selectionAtPlayhead } from "./viewer";
+import { type Viewer, boxOf, heardOf, selectionAtPlayhead } from "./viewer";
 
 /**
  * Selects a label and opens the inspector on it, or lets go of the selection.
@@ -15,7 +15,6 @@ export function select(viewer: Viewer, target: Selection | null): void {
   const shown = target && (selectionFor(viewer.piece.analysis, heardOf(viewer), target) ?? null);
   state.selection = shown;
   showInspector(parts.panel, viewer.context, shown, () => select(viewer, null));
-  placeRankMarkers(parts.panel, playheadTime(viewer));
   showPieceMap(viewer);
   markSelection(viewer, true);
   if (hadFocus) focusWithinLanes(viewer);
@@ -74,6 +73,5 @@ function reselect(viewer: Viewer, target: Selection | null): void {
   if (!target) return select(viewer, null);
   state.selection = target;
   refreshInspector(parts.panel, viewer.context, target, () => select(viewer, null));
-  placeRankMarkers(parts.panel, playheadTime(viewer));
   markSelection(viewer, false);
 }

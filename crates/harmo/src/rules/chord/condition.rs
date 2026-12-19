@@ -1,4 +1,4 @@
-//! The chord conditions of the search that holds a listener state (docs/design/listener-state.md, "Chords"):
+//! The chord conditions of the search (docs/design/listener-state.md, "Chords"):
 //! the events in the notes that rule a chord out as it goes on, each read from what the state holds (the chord,
 //! the members heard, the held bass, the notes outside the chord whose kind is not yet shown and a change in
 //! play) and from the notes from the slice on, never from where the chord began.

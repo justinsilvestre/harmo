@@ -1,5 +1,5 @@
 //! Where the change of key is placed (docs/design/listener-state.md, "Pivot chords and where the change is placed",
-//! decision 6). In the search that holds a listener state, a chord is named only in a key in play, so a common chord
+//! decision 6). In the search, a chord is named only in a key in play, so a common chord
 //! heard before the sign of a new key is named in the key held; the change "is placed somewhere among the common
 //! chords before the sign", and where no sign follows within the look-ahead, the common chord's reading in the new
 //! key "appears only in what is offered once the moment has settled". This rule adds that reading.
@@ -8,7 +8,6 @@
 //! (Temperley 2001, p. 217); "pivot chords must be diatonic in both keys" (Burstein and Straus 2016, p. 371); and
 //! where the change is placed is "open to differing interpretations" (Kostka, Payne and Almén 2023, p. 304).
 
-use super::related_keys::PIVOT_WINDOW;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::offer::pool::Futures;
@@ -18,6 +17,12 @@ use crate::theory::chord::{Chord, QUALITIES};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
+
+/// How near the moment, in quarter notes, the reading's interpretation must hear the other key for a reading of its
+/// chord in that key to be offered. Round 55 measured wider windows (12 / 16 / 24 / 32 / 64 against 8): the readings
+/// they add beyond those of 8 have the expert's key right or written differently no more often than unexplained,
+/// where those of 8 have it seven times as often.
+pub const PIVOT_WINDOW: f64 = 8.0;
 
 /// Returns the first reading's chord named in the key that its interpretation turns to after the moment, by the
 /// music heard so far: where the first chord after the moment heard in another key, as the key of the passage or
@@ -46,9 +51,9 @@ pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, L
     None
 }
 
-/// Returns the readings `common_chord_reading` gives, where the listener states offer, along every future of the
+/// Returns the readings `common_chord_reading` gives along every future of the
 /// holder's history (`offer::pool::futures`): its own segments after the moment, then those of each state it goes
-/// on as, to the report point. Elsewhere it gives the one reading of the holder's own history.
+/// on as, to the report point.
 ///
 /// Along the futures, the key turned to must be one that the future holds as a key area, not only as the goal of
 /// an applied chord: the common chord comes before "the point of modulation" (Kostka, Payne and Almén 2023,

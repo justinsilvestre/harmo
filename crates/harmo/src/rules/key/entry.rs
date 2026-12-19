@@ -54,7 +54,6 @@ pub const RULES: &[Rule] = &[Rule {
         pages: "pp. 313–314, 370–371, 406–407",
     }],
     explainers: &[Explainer::KeyAdmit(assess)],
-    default_weight: 1.0,
     params: &[],
     hooks: &[Hook::Key(KeyHook::Admit(admits))],
 }];
@@ -72,7 +71,7 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
         return true;
     }
     if R::ON {
-        let finding = Finding::new("not_entered", 0.0)
+        let finding = Finding::new("not_entered")
             .value("held", held.key.name())
             .value("key", key.name())
             .value("root", tpc_name(chord.root))
@@ -84,7 +83,7 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
     false
 }
 
-/// Reports whether, in the search that holds a listener state, a reading may open in its key whatever key is held,
+/// Reports whether, in the search, a reading may open in its key whatever key is held,
 /// because its chord is itself a sign of that key: an augmented sixth chord, which the vocabulary names only in the
 /// key whose dominant it approaches, chromatic there, and which brings that key in (decision 29 of
 /// docs/design/listener-state.md). It opens there only where that sign is heard (`rules::key::sign`).

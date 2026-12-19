@@ -1,9 +1,0 @@
-{
-  "sets": ["dev"],
-  "objective_set": "anet-validation",
-  "objective": "acceptable offered",
-  "grid": {
-    "key.area_duration": [0, 0.25, 0.5, 1, 2],
-    "key.modulation": [0.25, 0.5, 1, 2]
-  }
-}

@@ -6,8 +6,8 @@
 //! The setting is read by the rules process-wide, as every trial setting of the listener is, so these tests are
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests lowered_seventh`.
 
-use crate::common::{alternatives_lock, corpus_manifest, is_evidence_run, listener_states_setup, read_piece};
-use harmo::engine::ruleset::{RuleSet, Weights};
+use crate::common::{alternatives_lock, corpus_manifest, is_evidence_run, listener_setup, read_piece};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::offered::holders::offered_at;
 use harmo::offers::settings::set_setting;
@@ -48,7 +48,7 @@ fn the_subdominant_key_reading_lost_with_the_wrongly_begun_chord_is_offered_agai
         let at =
             slices.iter().position(|s| (s.start - place.moment).abs() < 1e-6).expect("a slice starts there");
         let offered = |sign: bool| {
-            let (_, mut config) = listener_states_setup();
+            let (_, mut config) = listener_setup();
             set_setting(&mut config, "listener_alt_lowered_seventh", if sign { 1.0 } else { 0.0 });
             let analysis = analyze(&slices, &resolution_rules(), &config.engine);
             let labels = offered_at(&analysis, &slices, at, &config);
@@ -60,8 +60,8 @@ fn the_subdominant_key_reading_lost_with_the_wrongly_begun_chord_is_offered_agai
 
 /// The default rules with the resolution test on.
 fn resolution_rules() -> RuleSet {
-    let weights: Weights = [("chord.propose_resolution.holds".to_string(), 1.0)].into_iter().collect();
-    RuleSet::new(harmo::rules::default_rules(), &weights).expect("the rules build")
+    let overrides: Overrides = [("chord.propose_resolution.holds".to_string(), 1.0)].into_iter().collect();
+    RuleSet::new(harmo::rules::default_rules(), &overrides).expect("the rules build")
 }
 
 fn slices_of(id: &str) -> Vec<Slice> {

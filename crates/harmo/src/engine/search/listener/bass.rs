@@ -1,4 +1,4 @@
-//! The bass of a chord in the search that holds a listener state. The bass names the inversion (Kostka, Payne
+//! The bass of a chord in the search. The bass names the inversion (Kostka, Payne
 //! and Almén 2023, p. 43), but which note is the real bass "will depend on the context, taking into account such
 //! factors as metric placement, duration, and register" (p. 134): where the lowest voice moves among the chord's
 //! members, the reading is "chord X, bass C or E", an open question (p. 134; Caplin 2024, p. 60).
@@ -6,9 +6,9 @@
 //! So each member that may be the bass (`Bass::possible`) is an answer, held as a hypothesis of its own for as
 //! long as the segment goes on, and counted as one reading with the others (`listener::reading`). Which answer a
 //! hypothesis holds follows from the notes alone, never from where its segment began, so histories that leave
-//! the same state stay alike after it. The bass rules no longer decide the bass: which answer is likelier is a
-//! tendency, left to score (docs/design/listener-state.md, "What the model leaves to score"), and no answer costs
-//! anything.
+//! the same state stay alike after it. The bass rules do not choose among the answers: which one is likelier is a
+//! tendency, which the model leaves unranked (docs/design/listener-state.md, "What the model leaves unranked"),
+//! and no answer costs anything.
 
 use crate::engine::bass::Bass;
 use crate::engine::hypothesis::Hypothesis;

@@ -7,7 +7,7 @@
 //! seen by every search its process runs (`search::listener::alternative`); its tests hold a lock while they
 //! search. It reads the corpus in `data/` and passes without it.
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::holders::offered_at;
@@ -67,7 +67,7 @@ fn f_sharp_minor_is_not_kept_through_the_a_major_triad_of_chorale_124_m6() {
 }
 
 /// Whether a reading of `chord` is offered once settled at the slice that begins at `(bar, beat)` of the piece,
-/// heard up to the bar `until`, with the listener settings and `settings`; `None` without the corpus.
+/// heard up to the bar `until`, with `settings`; `None` without the corpus.
 fn held(
     id: &str,
     until: &str,
@@ -83,20 +83,19 @@ fn held(
     let slices = slice_score(&score.heard_until(bar_start(until)));
     let at = slice_at(&slices, bar_start(bar) + beat - 1.0);
     let config = listener_config(settings);
-    let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).expect("the rules build");
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     let offered: Vec<Label> = offered_at(&analysis, &slices, at, &config.settled());
     Some(offered.iter().any(|label| label.chord() == chord))
 }
 
-/// The settings of `--listener-state 1 --offer-by-states 1`, with `settings` on top.
+/// The default settings, with `settings` on top.
 fn listener_config(settings: &[(&str, f64)]) -> OfferConfig {
     let mut config = OfferConfig::default();
-    set_setting(&mut config, "listener_state", 1.0);
     for &(name, value) in settings {
         set_setting(&mut config, name, value);
     }
-    OfferConfig { offer_by_states: true, ..config }
+    config
 }
 
 /// The slice that begins at `start`, within a thousandth of a quarter note, as triplets fall between floats.

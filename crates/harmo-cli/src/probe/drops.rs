@@ -1,6 +1,6 @@
 //! `harmo probe-drops --targets FILE`: for each moment listed, with the reading wanted there, what the search that
 //! holds a listener state did with that reading, from the moment to when the readings offered are judged (see
-//! `harmo::engine::search::listener::watch`), and where it stands among what the offering draws on then.
+//! `harmo::engine::search::listener::watch`), and whether the offering draws on it then.
 //!
 //! Each line of FILE is `PIECE<TAB>FRAME<TAB>READING`, the reading written as the run files' `offered_lists` write
 //! it, such as `D: I6|- D M 1`, and an optional fourth field `key`, to match loosely any reading in the reading's
@@ -41,16 +41,12 @@ struct Report {
     thin: bool,
     at: usize,
     until: usize,
-    offered: Vec<(String, &'static str, f32)>,
-    /// Place and gap below the best of the best hypothesis in the beam holding the reading exactly, then loosely.
-    beam_exact: Option<(usize, f32)>,
-    beam_loose: Option<(usize, f32, String)>,
-    /// Gap below the best of the best merged past in the pool holding the reading exactly, after the pasts the notes
-    /// do not bear out are left out, then before.
-    past_exact: Option<f32>,
-    past_exact_unfiltered: Option<f32>,
-    past_loose_unfiltered: Option<(f32, String)>,
-    safety_stops: Vec<(usize, usize)>,
+    offered: Vec<(String, &'static str)>,
+    /// Whether a merged past in the pool holds the reading exactly, after the pasts the notes do not bear out are
+    /// left out, then before; and the reading a merged past holds loosely, before.
+    past_exact: bool,
+    past_exact_unfiltered: bool,
+    past_loose_unfiltered: Option<String>,
     /// For each hypothesis of the pool before the pasts the notes do not bear out are left out that reads the moment
     /// exactly as wanted, which parts of the bear-out test it meets (`bear_out_parts`).
     bear_out: Vec<String>,
@@ -101,44 +97,19 @@ pub fn run(args: &Args) -> Result<(), String> {
             wanted.iter().zip(places).zip(seen).map(|(((frame, reading, by_key), (at, until)), seen)| {
                 let heard = Heard::at(&analysis, slices, at, settled.offers.settled_lag);
                 let pool = OfferPool::for_offers(&heard, &settled.offers);
-                let every = OfferPool::with_every_past(&heard, &settled.offers);
+                let every = OfferPool::with_every_past(&heard);
                 let exact = |l: &Label| reading_text(l) == *reading;
                 let target = parse_reading(reading).expect("parsed above");
                 let loose = |l: &Label| is_loosely(l, &target, *by_key);
                 let offered = pool.as_ref().map_or_else(Vec::new, |pool| {
                     offered_sourced(&heard, pool, &settled.offers)
                         .into_iter()
-                        .map(|(h, label, source)| {
-                            (reading_text(&label), source, pool.best - pool.score(&heard, h))
-                        })
+                        .map(|(_, label, source)| (reading_text(&label), source))
                         .collect()
                 });
-                let beam: Vec<_> = heard.latest_beam().map_or_else(Vec::new, |b| b.iter().collect());
-                let best = beam.first().map(|&h| heard.score(h)).unwrap_or(0.0);
                 let reads = |h| heard.reading_at(h, at);
-                let beam_exact = beam
-                    .iter()
-                    .position(|&h| reads(h).is_some_and(|l| exact(&l)))
-                    .map(|i| (i, best - heard.score(beam[i])));
-                let beam_loose = beam.iter().position(|&h| reads(h).is_some_and(|l| loose(&l))).map(|i| {
-                    (
-                        i,
-                        best - heard.score(beam[i]),
-                        reads(beam[i]).map(|l| reading_text(&l)).unwrap_or_default(),
-                    )
-                });
-                let past = |pool: Option<&OfferPool>, test: &dyn Fn(&Label) -> bool| {
-                    let pool = pool?;
-                    (pool.hypotheses.iter().copied())
-                        .filter(|&h| pool.is_merged(h) && reads(h).is_some_and(|l| test(&l)))
-                        .map(|h| {
-                            (
-                                pool.best - pool.score(&heard, h),
-                                reads(h).map(|l| reading_text(&l)).unwrap_or_default(),
-                            )
-                        })
-                        .min_by(|a, b| a.0.total_cmp(&b.0))
-                };
+                // The pool records no pasts merged away.
+                let past = |_: Option<&OfferPool>, _: &dyn Fn(&Label) -> bool| None::<String>;
                 let place = place_of(piece, slices[at].start);
                 Report {
                     piece: piece.id.clone(),
@@ -149,10 +120,8 @@ pub fn run(args: &Args) -> Result<(), String> {
                     at,
                     until,
                     offered,
-                    beam_exact,
-                    beam_loose,
-                    past_exact: past(pool.as_deref(), &exact).map(|p| p.0),
-                    past_exact_unfiltered: past(every.as_ref(), &exact).map(|p| p.0),
+                    past_exact: past(pool.as_deref(), &exact).is_some(),
+                    past_exact_unfiltered: past(every.as_ref(), &exact).is_some(),
                     past_loose_unfiltered: past(every.as_ref(), &loose),
                     bear_out: every.as_ref().map_or_else(Vec::new, |every| {
                         (every.hypotheses.iter().copied())
@@ -160,10 +129,6 @@ pub fn run(args: &Args) -> Result<(), String> {
                             .map(|h| harmo_bench::offered::classes::bear_out_parts(&heard, every, h, &target))
                             .collect()
                     }),
-                    safety_stops: (analysis.safety_stops.iter())
-                        .filter(|s| at <= s.slice && s.slice <= until)
-                        .map(|s| (s.slice, s.held))
-                        .collect(),
                     slices: seen.into_iter().map(|s| seen_of(s, slices)).collect(),
                 }
             });

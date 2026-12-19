@@ -1,14 +1,11 @@
 import { listWords } from "./grammar";
-import { chordSection } from "./explanationChord";
 import { type Hindsight, hindsightSections } from "./explanationHindsight";
-import { figureWords, pitchName, readingName } from "./explanationNotes";
-import { goalSentences } from "./explanationGoal";
+import { figureWords, readingName } from "./explanationNotes";
 import { otherFindingsSection, withOtherRules } from "./explanationOtherRules";
-import { keySection } from "./explanationKey";
+import { keyWords } from "./keyWords";
 import { memorySection } from "./explanationMemory";
 import { bassSection, changeSection, whichChordSection } from "./explanationOtherChord";
 import { type Question, answerWords, offerQuestions } from "./explanationQuestions";
-import { seventhSection } from "./explanationSeventh";
 import type {
   ExplanationInput,
   ExplanationSection,
@@ -18,8 +15,8 @@ import type {
 } from "./explanationTypes";
 
 /**
- * Explains the readings offered for a chord as a teacher would: what sounds and which notes form the chord,
- * the key the listener holds as it arrives, then each question on which the readings disagree, with the evidence on each side and what would settle it,
+ * Explains the readings offered for a chord as a teacher would: the key the listener holds as it arrives,
+ * then each question on which the readings disagree, with the evidence on each side and what would settle it,
  * then the readings as the answers to those questions. With hindsight, it adds how later music answers them.
  * Every sentence is written from findings that the document records for these readings.
  */
@@ -31,26 +28,11 @@ export function explanation(input: ExplanationInput, hindsight?: Hindsight): Exp
   });
   const summary = summarySection(input, questions, asked);
   const later = hindsight ? hindsightSections(input, questions, hindsight) : [];
-  const chord = chordSection(input, askedPitch(input, questions, asked));
   const other = otherFindingsSection(input);
-  const sections = [chord, memorySection(input), ...asked, summary, other, ...later].filter(
+  const sections = [memorySection(input), ...asked, summary, other, ...later].filter(
     (section): section is ExplanationSection => section !== null,
   );
-  return condensed(sections, [...asked, ...later, ...(chord ? [chord] : [])]);
-}
-
-/** The pitch a seventh question asks about, when its section is written, so that the chord section leaves it to it. */
-function askedPitch(
-  input: ExplanationInput,
-  questions: Question[],
-  asked: ExplanationSection[],
-): string | undefined {
-  const question = questions.find((q) => q.kind === "seventh");
-  if (!question || !asked.some((section) => section.title.startsWith("Is the "))) return undefined;
-  const note = question.pair
-    .flatMap((offer) => input.offers[offer]!.findings ?? [])
-    .find((f) => f.rule === "chord.seventh_evidence")?.found_notes?.[0];
-  return note && pitchName(note.name);
+  return condensed(sections, [...asked, ...later]);
 }
 
 /**
@@ -81,19 +63,22 @@ function condensed(
   return sections.map((section) => kept.get(section) ?? section);
 }
 
-/** Writes a question's section; one that the key does not answer also says which reading reaches a dominant's goal, if only one does. */
-function questionSection(input: ExplanationInput, question: Question): ExplanationSection | null {
-  if (question.kind === "key") return keySection(input, question);
-  const section = answerSection(input, question);
-  const goal = goalSentences(input, question.pair);
-  return section && { ...section, sentences: [...section.sentences, ...goal] };
+/** Names the key question by the two keys it asks between: "C major or G major?". */
+function keyTitle(input: ExplanationInput, question: Question): string {
+  const [first, second] = question.pair.map((offer) => keyWords(input.offers[offer]!.reading.key));
+  return `${first} or ${second}?`;
 }
 
-function answerSection(input: ExplanationInput, question: Question): ExplanationSection | null {
-  if (question.kind === "seventh") return seventhSection(input, question);
+/**
+ * Writes a question's section: the chord, the place where the chord changes and the bass are written from
+ * the findings of the readings; the key question starts empty, for the findings of other rules to add to.
+ */
+function questionSection(input: ExplanationInput, question: Question): ExplanationSection | null {
   if (question.kind === "chord") return whichChordSection(input, question);
   if (question.kind === "change") return changeSection(input, question);
-  return bassSection(input, question);
+  if (question.kind === "bass") return bassSection(input, question);
+  if (question.kind === "key") return { title: keyTitle(input, question), sentences: [] };
+  return null;
 }
 
 /** Gathers the readings as the answers to the questions: a table for two questions of two answers each. */

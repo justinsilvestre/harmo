@@ -1,29 +1,13 @@
-//! Round 30: adds to the chords offered at a moment the figure heard at the beat
-//! inside the leading harmony, as a rival chord that takes no place in the beam.
-//! A figure is the chord member in the bass and whether the seventh sounds;
-//! the harmony (key, root and triad) is that of a hypothesis the offers are drawn from.
+//! The figure heard at the beat inside a reading's harmony: the chord member in the bass and whether the seventh
+//! sounds, the harmony (key, root and triad) being the reading's.
 
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::beat_figure::figure_between;
-use crate::offers::config::OfferConfig;
-use crate::offers::layer::{ChordName, LayerOffers};
-use crate::offers::offer::pool::OfferPool;
+use crate::offers::layer::ChordName;
 
 /// The metric level from which a slice's onset counts as a beat.
 pub const BEAT_LEVEL: u8 = 2;
-
-/// Adds to the chords offered at the moment the figure heard at the beat inside the harmony of the
-/// best-scoring hypothesis within the chord offer margin, beyond the limit on chords offered.
-pub fn add_figures(offers: &mut LayerOffers, (heard, pool): (&Heard, &OfferPool), config: &OfferConfig) {
-    let mut hypotheses = pool.within(heard, config.chord_offer_margin);
-    let Some(chord) = hypotheses.find_map(|hypothesis| beat_figure(heard, hypothesis)) else {
-        return;
-    };
-    if !offers.chords.contains(&chord) {
-        offers.chords.push(chord);
-    }
-}
 
 /// Returns the figure heard at the beat of the slice heard now inside the hypothesis's harmony,
 /// if it has a segment then.

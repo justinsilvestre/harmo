@@ -1,4 +1,4 @@
-"""Counts the kinds of context that the judges of the listener-memory sample named.
+"""Counts the kinds of context that the judges of the listener sample (tools/inspection/listener/) named.
 
 usage: python3 tools/inspection/listener_tally.py SAMPLE.json JUDGMENTS_DIR
 

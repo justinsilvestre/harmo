@@ -1,11 +1,12 @@
-//! Weight sweeps: evaluate many weight settings on pieces that are loaded only once.
+//! Sweeps: evaluate many settings of rule switches, parameters and search settings on pieces that are loaded only
+//! once.
 
 use super::practical::ACCEPTABLE;
 use super::report::{SetRecord, summarize};
 use super::runner::{BenchPiece, EvalConfig, evaluate};
 use super::settings::apply_settings;
 use harmo::engine::rule::Rule;
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -19,7 +20,7 @@ pub struct SweepSpec {
     pub objective_set: String,
     #[serde(alias = "objective_feature")]
     pub objective: String,
-    /// Weights, parameter values and settings shared by every point of the sweep.
+    /// Rule switches, parameter values and settings shared by every point of the sweep.
     #[serde(default)]
     pub base: BTreeMap<String, f32>,
     /// Values to try for each rule id, rule parameter or setting.
@@ -31,7 +32,7 @@ pub struct SweepSpec {
 
 #[derive(Clone, Debug, Serialize)]
 pub struct SweepResult {
-    pub weights: BTreeMap<String, f32>,
+    pub overrides: BTreeMap<String, f32>,
     pub objective: f64,
     pub sets: Vec<SetRecord>,
 }
@@ -45,18 +46,18 @@ pub fn settings(spec: &SweepSpec) -> Vec<BTreeMap<String, f32>> {
     if spec.one_at_a_time {
         let variations = spec.grid.iter().flat_map(|(id, values)| values.iter().map(move |v| (id, *v)));
         let vary = |(id, value): (&String, f32)| {
-            let mut weights = spec.base.clone();
-            weights.insert(id.clone(), value);
-            weights
+            let mut overrides = spec.base.clone();
+            overrides.insert(id.clone(), value);
+            overrides
         };
         return std::iter::once(spec.base.clone()).chain(variations.map(vary)).collect();
     }
     let mut combinations = vec![spec.base.clone()];
     for (id, values) in &spec.grid {
         let mut extended = Vec::with_capacity(combinations.len() * values.len());
-        for weights in &combinations {
+        for combination in &combinations {
             for value in values {
-                let mut setting = weights.clone();
+                let mut setting = combination.clone();
                 setting.insert(id.clone(), *value);
                 extended.push(setting);
             }
@@ -77,13 +78,13 @@ pub fn run_sweep(
 ) -> Result<Vec<SweepResult>, String> {
     let all = settings(spec);
     let mut results = Vec::with_capacity(all.len());
-    for (index, weights) in all.iter().enumerate() {
-        let overrides: Weights = weights.iter().map(|(k, v)| (k.clone(), *v)).collect();
+    for (index, setting) in all.iter().enumerate() {
+        let overrides: Overrides = setting.iter().map(|(k, v)| (k.clone(), *v)).collect();
         let (config, overrides) = apply_settings(config, &overrides);
         let ruleset = RuleSet::new(rules.to_vec(), &overrides)?;
         let sets = summarize(&evaluate(pieces, &ruleset, &config), &spec.sets);
         let objective = objective(&sets, spec)?;
-        let result = SweepResult { weights: weights.clone(), objective, sets };
+        let result = SweepResult { overrides: setting.clone(), objective, sets };
         on_result(index + 1, all.len(), &result);
         results.push(result);
     }

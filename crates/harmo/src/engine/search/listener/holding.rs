@@ -1,7 +1,7 @@
-//! What the search that holds a listener state keeps after a slice: one hypothesis for each state, and the
+//! What the search keeps after a slice: one hypothesis for each state, and the
 //! answers to the states' open questions carried beside them (`answers`).
 
-use crate::engine::merged::Merged;
+use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeysNow;
 
@@ -12,7 +12,7 @@ use crate::memory::key::play::KeysNow;
 pub struct Holding {
     pub kept: Vec<PendingKeyHypothesis>,
     /// For each hypothesis kept, the pasts merged into it.
-    pub pasts: Vec<Vec<Merged>>,
+    pub pasts: Vec<Vec<KeyHypothesisId>>,
     /// For each hypothesis kept, the keys in play in its state.
     pub keys: Vec<KeysNow>,
     /// How many of the hypotheses kept, from the first, are held for their states.

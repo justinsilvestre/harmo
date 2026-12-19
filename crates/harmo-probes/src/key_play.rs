@@ -1,4 +1,4 @@
-//! A probe of how often the experts' own keys are out of play under the events of the listener-state search
+//! A probe of how often the experts' own keys are out of play under the events of the search
 //! (`memory::key::play`): the main expert's labels are walked as a listener's hearing, one segment for each run of
 //! a label, and the keys in play are followed through them as the search follows them, an open cadence settled at
 //! each slice within a run. A frame counts as out of play where the expert's key is neither the key held nor the

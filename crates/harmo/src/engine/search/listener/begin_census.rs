@@ -84,7 +84,7 @@ fn begun_elsewhere(layers: &Layers, h: &Held) -> usize {
         let segment = layers.segment(past);
         segment.reading() == own.reading() && segment.heard.start != own.heard.start
     };
-    h.pasts.iter().filter(|past| differs(past.hypothesis)).count()
+    h.pasts.iter().filter(|past| differs(**past)).count()
 }
 
 /// Counts the hypotheses stated and merged into a held one that grew from the same hypothesis.

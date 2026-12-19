@@ -1,4 +1,4 @@
-//! Classes each reading offered by the listener states by what put it there, for diagnosis: why the state holds its
+//! Classes each reading offered by the search by what put it there, for diagnosis: why the state holds its
 //! key, why a carried chord is carried, and which test bore out a past. Written into the offer sources trace
 //! (`sources`) only where `HARMO_OFFER_CLASSES` is set.
 
@@ -11,7 +11,6 @@ use harmo::offers::offer::pool::OfferPool;
 use harmo::rules::chord::condition::change::{sounds_another_chord, states_another_chord};
 use harmo::rules::chord::contradiction::states_no_chord;
 use harmo::rules::key::in_play::{self, Sign, sign_of_new_key};
-use harmo::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use harmo::score::thin_texture::states_chord;
 use harmo::theory::label::Label;
 
@@ -25,8 +24,8 @@ pub fn is_on() -> bool {
 
 /// Returns the classes of a reading offered, tab-separated: the key's class, the carried chord's class, the past's
 /// test, how long the holder's chord has been held, in quarter notes, the keys in play at the moment (the key
-/// established, then the local tonics), how many pitch classes sound in the moment's slice, and for a past, where it
-/// merged (`past_merge`).
+/// established, then the local tonics), how many pitch classes sound in the moment's slice, and `-` where a past
+/// merged, which the pool does not record.
 pub fn classes(
     heard: &Heard,
     pool: &OfferPool,
@@ -48,7 +47,7 @@ pub fn classes(
         carried_class(heard, &segment),
         past_test(heard, pool, notes, (holder, label)),
         pitches.count_ones(),
-        past_merge(heard, pool, (holder, label)),
+        "-",
     )
 }
 
@@ -73,69 +72,6 @@ fn slice_of(heard: &Heard, id: KeyHypothesisId) -> usize {
         if heard.first_stored_after(mid) > id.0 { high = mid } else { low = mid + 1 }
     }
     low
-}
-
-/// For a past, where it merged: how far after the moment, in quarter notes; whether its chord at the moment was
-/// still its chord where it merged (`within`) or had changed before (`after`); whether the history it merged into
-/// heard the moment's chord, the moment's chord and key, or another chord (`same`, `samekey`, `other`); and whether
-/// that history was itself a past (`nested`); on how many of the hypotheses of its path since its chord began the
-/// key it names the chord in was out of play, of how many, and why it was kept there (`in`, `opening`, `common` for
-/// a common chord before a sign of the key ahead, `unexplained`), with `+enters` where the key is in play at the
-/// hypothesis it merged into; whether that hypothesis opens a segment or extends one, and whether its chord and
-/// key are those of the past's last segment. `-` for a reading held.
-fn past_merge(heard: &Heard, pool: &OfferPool, (holder, label): (KeyHypothesisId, &Label)) -> String {
-    let Some(point) = pool.merged_at(holder) else { return "-".to_string() };
-    let slices = heard.slices();
-    let at = slice_of(heard, point);
-    let after = slices[at.min(heard.last())].start - slices[heard.now()].start;
-    let own = heard.segment_at(holder, heard.now()).map(|s| s.heard.start);
-    let within = if own == Some(heard.segment(holder).heard.start) { "within" } else { "after" };
-    let into = heard.reading_at(point, heard.now());
-    let relation = match into {
-        Some(into) if into == *label => "samekey",
-        Some(into) if into.chord() == label.chord() => "same",
-        Some(_) => "other",
-        None => "none",
-    };
-    let nested = if pool.is_merged(point) { ":nested" } else { "" };
-    let start = heard.segment_at(holder, heard.now()).map_or(0, |s| s.heard.start as usize);
-    let mut path = vec![holder];
-    while let Some(&last) = path.last() {
-        let parent = heard.parent_of(last);
-        if parent == KeyHypothesisId::NONE || slice_of(heard, parent) < start {
-            break;
-        }
-        path.push(parent);
-    }
-    let holds = |h: &KeyHypothesisId| {
-        heard.keys_in_play(*h).is_some_and(|k| {
-            k.play.established.tonic == label.key.tonic || k.play.locals.has_tonic(label.key.tonic)
-        })
-    };
-    let opening = |h: &KeyHypothesisId| heard.keys_in_play(*h).is_some_and(|k| k.play.opening);
-    let common = |h: &KeyHypothesisId| {
-        heard.keys_in_play(*h).is_some_and(|k| {
-            is_diatonic_chord(label.chord(), label.key)
-                && is_diatonic_chord(label.chord(), k.play.established)
-                && has_accidental_ahead(k.play.established, label.key, slices, slice_of(heard, *h))
-        })
-    };
-    let out: Vec<&KeyHypothesisId> = path.iter().filter(|h| !holds(h)).collect();
-    let why = match () {
-        _ if out.is_empty() => "in",
-        _ if out.iter().all(|h| opening(h)) => "opening",
-        _ if out.iter().all(|h| opening(h) || common(h)) => "common",
-        _ => "unexplained",
-    };
-    let enters = if holds(&point) { "+enters" } else { "" };
-    let point_segment = heard.segment(point);
-    let opens = if point_segment.heard.start as usize == at { "opens" } else { "extends" };
-    let past_segment = heard.segment(holder);
-    let same_chord =
-        if past_segment.heard.chord == point_segment.heard.chord { "samechord" } else { "newchord" };
-    let pkey = if past_segment.function.key == point_segment.function.key { "samekey" } else { "otherkey" };
-    let enters = format!("{enters}:{opens}:{same_chord}:{pkey}");
-    format!("{after:.2}:{within}:{relation}{nested}:{}/{}:{why}{enters}", out.len(), path.len())
 }
 
 /// Why the reading's key is held: `applied` (an applied chord's goal); `opening` (an opening reading's key);
@@ -336,7 +272,7 @@ pub fn bear_out_parts(heard: &Heard, pool: &OfferPool, h: KeyHypothesisId, label
     let holds = |x: KeyHypothesisId| {
         heard.keys_in_play(x).is_none_or(|keys| keys.play.opening || keys.play.holds(label.key))
     };
-    let mut key_heard = pool.merged_at(h).is_some_and(holds);
+    let mut key_heard = false;
     let mut at = h;
     while !key_heard && at != KeyHypothesisId::NONE {
         key_heard = holds(at);
@@ -347,7 +283,7 @@ pub fn bear_out_parts(heard: &Heard, pool: &OfferPool, h: KeyHypothesisId, label
     }
     format!(
         "{}:{bass}:{}:own={:?}:key={}",
-        if pool.is_merged(h) { "past" } else { "held" },
+        "held",
         if met.is_empty() { "-".to_string() } else { met.join(",") },
         own,
         if key_heard { "y" } else { "n" },

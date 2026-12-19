@@ -44,16 +44,12 @@ impl AnalystKeyStatus {
     }
 }
 
-/// Counts the open frames of every pair of the piece's analyses at the margin `margin`.
-pub fn analyst_key_status(
-    piece: &BenchPiece,
-    statuses: &[Option<KeyStatus>],
-    margin: f32,
-) -> AnalystKeyStatus {
+/// Counts the open frames of every pair of the piece's analyses.
+pub fn analyst_key_status(piece: &BenchPiece, statuses: &[Option<KeyStatus>]) -> AnalystKeyStatus {
     let labels: Vec<&[Option<Label>]> = piece.analyses.iter().map(|(_, l)| l.as_slice()).collect();
     let mut counts = AnalystKeyStatus::default();
     for (i, j) in (0..labels.len()).flat_map(|i| (i + 1..labels.len()).map(move |j| (i, j))) {
-        counts.merge(&pair_key_status((labels[i], labels[j]), statuses, margin));
+        counts.merge(&pair_key_status((labels[i], labels[j]), statuses));
     }
     counts
 }
@@ -61,12 +57,11 @@ pub fn analyst_key_status(
 fn pair_key_status(
     (first, second): (&[Option<Label>], &[Option<Label>]),
     statuses: &[Option<KeyStatus>],
-    margin: f32,
 ) -> AnalystKeyStatus {
     let mut counts = AnalystKeyStatus::default();
     for (frame, status) in statuses.iter().enumerate() {
         if let (Some(a), Some(b), Some(status)) = (&first[frame], &second[frame], status) {
-            counts.add((a, b), status.is_open(margin));
+            counts.add((a, b), status.is_open());
         }
     }
     counts
@@ -91,12 +86,13 @@ mod tests {
     }
 
     fn open() -> Option<KeyStatus> {
-        let rival = Some(KeyRival { hypothesis: KeyHypothesisId::new(1), gap: 0.5, reading: None });
-        Some(KeyStatus { leader: KeyHypothesisId::new(0), rival, open_by_states: None })
+        let reading = label("G", "G", None).unwrap();
+        let rival = Some(KeyRival { hypothesis: KeyHypothesisId::new(1), reading });
+        Some(KeyStatus { leader: KeyHypothesisId::new(0), rival })
     }
 
     fn counts(first: Option<Label>, second: Option<Label>) -> AnalystKeyStatus {
-        pair_key_status((&[first], &[second]), &[open()], 1.0)
+        pair_key_status((&[first], &[second]), &[open()])
     }
 
     #[test]

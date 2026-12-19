@@ -1,4 +1,4 @@
-//! A count of what the listener-state search holds after each slice, printed with `HARMO_LISTENER_TRACE` set:
+//! A count of what the search holds after each slice, printed with `HARMO_LISTENER_TRACE` set:
 //! hypotheses, readings, chords, and how many states each part of the state keeps apart.
 //!
 //! Readings count as one the hypotheses that differ only in what the notes have not yet told apart or in the

@@ -2,18 +2,14 @@
 //! and where the open frames fall against two analysts' keys.
 
 use crate::key_status::analysts::AnalystKeyStatus;
-use crate::key_status::counts::{FrameTally, KEY_STATUS_MARGINS, KeyStatusCounts};
+use crate::key_status::counts::{FrameTally, KeyStatusCounts};
 use crate::report::SetRecord;
 
 /// Prints one line for each set, in percentages.
 pub fn print_key_status(sets: &[SetRecord]) {
-    let margins: Vec<String> = KEY_STATUS_MARGINS.iter().map(|m| m.to_string()).collect();
     println!(
-        "\n{:<28} {:>8}  open at {}, key right open/settled, open where experts' keys \
-         differ/tonicization/same chord/agree",
-        "key status at the time (%)",
-        "frames",
-        margins.join("/")
+        "\n{:<28} {:>8}  open, key right open/settled, open where experts' keys differ/tonicization/same chord/agree",
+        "key status at the time (%)", "frames"
     );
     for set in sets {
         if let Some(counts) = &set.key_status {
@@ -23,10 +19,10 @@ pub fn print_key_status(sets: &[SetRecord]) {
 }
 
 fn key_status_cells(counts: &KeyStatusCounts) -> String {
-    let open = counts.open_by_margin.map(|open| share(FrameTally { frames: counts.frames, with: open }));
+    let open = share(FrameTally { frames: counts.frames, with: counts.open });
     let right = format!("{}/{}", share(counts.open_right), share(counts.settled_right));
     let analysts = counts.analysts.as_ref().map_or(String::new(), analyst_cells);
-    format!("{}  {right}  {analysts}", open.join("/"))
+    format!("{open}  {right}  {analysts}")
 }
 
 fn analyst_cells(counts: &AnalystKeyStatus) -> String {
@@ -45,11 +41,11 @@ mod tests {
     fn gives_the_open_shares_and_the_key_right_when_open_and_settled() {
         let counts = KeyStatusCounts {
             frames: 4,
-            open_by_margin: [1, 2, 4],
+            open: 1,
             open_right: FrameTally { frames: 2, with: 1 },
             settled_right: FrameTally { frames: 2, with: 2 },
             analysts: None,
         };
-        assert_eq!(key_status_cells(&counts), "25.0/50.0/100.0  50.0/100.0  ");
+        assert_eq!(key_status_cells(&counts), "25.0  50.0/100.0  ");
     }
 }

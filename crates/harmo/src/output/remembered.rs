@@ -2,14 +2,14 @@
 //! the dominant chord whose goal it awaited, and the last cadence it heard.
 
 use crate::engine::path::SegmentReading;
-use crate::engine::ruleset::RuleSet;
 use crate::heard::Heard;
 use crate::memory::key::{Awaited, CadenceHeard, Completion, Confirmation, KeyHeld};
 use crate::score::slicing::Slice;
 use serde::Serialize;
 
-/// The rule whose parameter sets how strong a beat a confirming authentic cadence needs.
-const CONFIRMING_RULE: (&str, &str) = ("key.unconfirmed_departure", "strong_beat");
+/// The weakest metric level on which the tonic of an authentic cadence may arrive to confirm a key
+/// (3 = mid-measure in duple meters).
+const CONFIRMING_BEAT: u8 = 3;
 
 /// The key held in memory as a segment's chord arrived (the memory kind `memory.key_held`),
 /// the dominant chord whose goal was awaited then (the memory kind `memory.open_items`),
@@ -74,17 +74,12 @@ pub struct ConfirmationOutput {
 }
 
 /// Describes what the hypothesis of a segment heard remembered as the segment's chord arrived,
-/// as the rules read it; none for the piece's first segment.
-pub fn remembered_output(
-    heard: &Heard,
-    rules: &RuleSet,
-    segment: &SegmentReading,
-) -> Option<RememberedOutput> {
+/// as the memory reads it; none for the piece's first segment.
+pub fn remembered_output(heard: &Heard, segment: &SegmentReading) -> Option<RememberedOutput> {
     let memory = heard.remembered(segment)?;
     let held = memory.held;
     let slices = heard.slices();
-    let strong_beat = rules.param_of(CONFIRMING_RULE.0, CONFIRMING_RULE.1)? as u8;
-    let confirmation = held.confirmation(slices, &slices[segment.slices.0], strong_beat);
+    let confirmation = held.confirmation(slices, &slices[segment.slices.0], CONFIRMING_BEAT);
     Some(RememberedOutput {
         key: held.key.name(),
         since: slices[held.start as usize].start,
@@ -94,7 +89,7 @@ pub fn remembered_output(
         awaited: memory.open.goal.and_then(|awaited| awaited_output(heard, segment, awaited)),
         last_cadence: memory
             .cadence
-            .filter(|c| c.completion.confirms(strong_beat))
+            .filter(|c| c.completion.confirms(CONFIRMING_BEAT))
             .map(|c| cadence_output(c, slices)),
     })
 }

@@ -45,11 +45,6 @@ pub const READERS: &[Reader] = &[
         rules: cadence::rules::CADENCE_RULES,
     },
     Reader {
-        topic: "Phrase",
-        reads: "the score and the cadences after the search",
-        rules: phrase::rules::PHRASE_RULES,
-    },
-    Reader {
         topic: "Modulation",
         reads: "the readings after the search",
         rules: modulation::rules::MODULATION_RULES,

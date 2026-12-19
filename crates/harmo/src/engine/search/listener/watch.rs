@@ -1,13 +1,13 @@
-//! A probe's watch on chosen readings of chosen moments as the listener-state search proposes, rules out, merges
+//! A probe's watch on chosen readings of chosen moments as the search proposes, rules out, merges
 //! and holds them (`harmo probe-drops`). It is off unless a probe sets targets, and changes nothing the search does.
 //!
 //! Each target names a moment (its slice), the last slice at which its readings are judged, and a test of the
 //! labels wanted. At each slice from the moment to that last slice, the watch counts what became of the proposed
 //! hypotheses that read the moment with a wanted label: ruled out by a chord condition (which), kept from entering
-//! as a new chord, ruled out by the opening key or by a key out of play, merged into another state (with how far
-//! below its held hypothesis it scored), held (with its place), or left out by the safety stop. At the moment's
-//! own slice and those before it back to the target's first slice, it also counts the new readings proposed with
-//! the wanted key and chord, and after how many held hypotheses each opens.
+//! as a new chord, ruled out by the opening key or by a key out of play, merged into another state, held (with its
+//! place), or left out by the safety stop.
+//! At the moment's own slice and those before it back to the target's first slice, it also counts the new readings
+//! proposed with the wanted key and chord, and after how many held hypotheses each opens.
 
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
@@ -169,7 +169,7 @@ pub fn dropped(
 }
 
 /// Counts what merging by state did with the hypotheses `stated`, given for each the index of its state among
-/// those held (best first) and whether it is the hypothesis held for it; with each held hypothesis's score.
+/// those held (in their order) and whether it is the hypothesis held for it; with the hypotheses held.
 pub fn merged(
     pending: &Pending,
     moment: &Moment,

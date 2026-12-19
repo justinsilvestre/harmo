@@ -1,8 +1,7 @@
-//! The key layer's hooks and what they receive, the rules registered on them, the memory each key
-//! hypothesis keeps, and the traces of their scores.
+//! The key layer's hooks, the rules registered on them, the memory each key hypothesis keeps, and what
+//! an interpretation heard before a slice.
 
-pub mod contexts;
+pub mod history;
 pub mod hooks;
 pub mod memories;
 pub mod rules;
-pub mod trace;

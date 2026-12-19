@@ -32,8 +32,7 @@ pub fn held_bass_after(previous: &ChordSegment, chord: Chord, moment: &Moment) -
 
 /// Returns the lowest note of the moment's slice as `held_bass_after` does, but where it has the pitch class of
 /// the lowest note of the slice before in any octave: a pedal point "may be struck again" (Kostka, Payne and
-/// Almén 2023, pp. 210–211), and is followed through octave restrikes of its pitch class. Used by the search
-/// that holds a listener state. A note that the chord before has as a member begins as a chord tone however it
+/// Almén 2023, pp. 210–211), and is followed through octave restrikes of its pitch class. Used by the search. A note that the chord before has as a member begins as a chord tone however it
 /// was held under the chords before that one: a pedal "ends up as a chord tone when the harmony is once more in
 /// agreement with it" (p. 210), and held on from there it begins again.
 pub fn held_bass_by_pitch_class(previous: &ChordSegment, chord: Chord, moment: &Moment) -> Option<HeldBass> {

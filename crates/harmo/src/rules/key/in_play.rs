@@ -1,5 +1,4 @@
-//! The events that bring another key into play beside the key held, confirm it, and end its span, in the search
-//! that holds a listener state (docs/design/listener-state.md, "Another key in play").
+//! The events that bring another key into play beside the key held, confirm it, and end its span, in the search (docs/design/listener-state.md, "Another key in play").
 //!
 //! Each event is read from the chords and notes alone, not from how a history names them, so that a history that
 //! hears a span as a modulation to X and one that hears it as a tonicization of X within K hold the same keys.
@@ -113,11 +112,6 @@ pub enum Sign {
     /// The subdominant key of a major key held, at a chord the key held reads only as borrowed by way of its lowered
     /// seventh degree (`listener_alt_lowered_seventh`).
     LoweredSeventh,
-}
-
-/// Returns the key that a sign brings into play beside `held` and `local`, if one does.
-pub fn new_key(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
-    sign_of_new_key(held, local, lead, heard).map(|(key, _)| key)
 }
 
 /// Returns the key that a sign brings into play beside `held` and `local`, with the sign, if one does.

@@ -43,17 +43,14 @@ pub struct CadencesOutput {
 pub struct CadenceOutput {
     #[serde(flatten)]
     pub place: CadencePlaceOutput,
-    /// Interpretive when its own key reading may make another cadence, or another hypothesis's cadence
-    /// reading of the arrival lies within the interpretive margin.
+    /// Interpretive when its own key reading may make another cadence, or another hypothesis held implies another
+    /// cadence reading of the arrival.
     pub status: Status,
     /// The chords the detector read, earliest first, ending with the arrival.
     pub chords: Vec<CadenceChordOutput>,
     pub trace: Vec<Finding>,
-    /// How far the best hypothesis of the beam implying this cadence falls below the beam's best,
-    /// or `None` when no hypothesis within the key margin implies it.
-    pub score_gap: Option<f32>,
-    /// The other cadence readings of the arrival, best first: those its own key reading may make, then
-    /// those the beam's other hypotheses imply. A `cadence` of `None` is no cadence.
+    /// The other cadence readings of the arrival: those its own key reading may make, then those the beam's other
+    /// hypotheses imply. A `cadence` of `None` is no cadence.
     pub alternatives: Vec<Ranked>,
 }
 
@@ -113,9 +110,8 @@ pub fn cadences_output(
 
 fn cadence_output(context: &CadenceContext, judgment: &Judgment, trace: Vec<Finding>) -> CadenceOutput {
     let cadence = judgment.cadence();
-    let ranked = rank_cadence(context.analysis, context.slices, context.config, judgment);
-    let is_close = |a: &Ranked| a.within_reading || a.score_gap <= context.config.interpretive_margin;
-    let is_open = ranked.alternatives.iter().any(is_close);
+    let alternatives = rank_cadence(context.analysis, context.slices, context.config, judgment);
+    let is_open = !alternatives.is_empty();
     CadenceOutput {
         place: place(context, &cadence),
         status: if is_open { Status::Interpretive } else { Status::Determined },
@@ -125,8 +121,7 @@ fn cadence_output(context: &CadenceContext, judgment: &Judgment, trace: Vec<Find
             .map(|chord| chord_output(&chord.segment, chord.role, context))
             .collect(),
         trace,
-        score_gap: ranked.own_gap,
-        alternatives: ranked.alternatives,
+        alternatives,
     }
 }
 

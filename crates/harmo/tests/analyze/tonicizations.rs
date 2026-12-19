@@ -1,7 +1,7 @@
 //! End-to-end tests of the tonicizations in the analysis document.
 //!
 //! The modulation fixture is in C for four measures and in G for four more.
-//! In measure 3 its first-ranked reading has V7/V and then V in C, a tonicization of V within C,
+//! In measure 3 its first-ranked reading has an applied chord of V in C, a tonicization of V within C,
 //! and from measure 5 a modulation to G, which is confirmed and is not a tonicization.
 
 use crate::common::fixture_document;
@@ -26,7 +26,7 @@ fn an_applied_dominant_and_the_tonic_it_reaches_tonicize_the_dominant_within_the
 #[test]
 fn a_tonicization_covers_its_chords_from_the_first_to_the_end_of_the_last() {
     let turn = &top()[0];
-    assert_eq!([&turn["start"], &turn["last"], &turn["end"]], [&json!(10.0), &json!(12.0), &json!(14.0)]);
+    assert_eq!([&turn["start"], &turn["last"], &turn["end"]], [&json!(8.0), &json!(8.0), &json!(12.0)]);
 }
 
 #[test]
@@ -52,8 +52,9 @@ fn the_trace_names_the_rule_that_found_the_tonicization() {
 #[test]
 fn a_tonicization_that_the_top_reading_keeps_is_held_to_the_last_moment() {
     let document = fixture_document("modulation");
+    let top = &document["tonicizations"]["top"][0];
     let held = document["tonicizations"]["held"].as_array().unwrap();
-    let kept = held.iter().find(|turn| turn["start"] == json!(10.0) && turn["last"] == json!(12.0)).unwrap();
+    let kept = held.iter().find(|turn| turn["start"] == top["start"] && turn["last"] == top["last"]).unwrap();
     let last_moment = document["slices"].as_array().unwrap().len() - 1;
     assert_eq!(kept["moments"].as_array().unwrap().last().unwrap()[1], json!(last_moment));
 }

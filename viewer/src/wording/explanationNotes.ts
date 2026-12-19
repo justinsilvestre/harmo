@@ -73,16 +73,23 @@ export function readingName(reading: { figure: string; key: string }): string {
   return `${figureWords(reading.figure)} in ${noteWords(reading.key)}`;
 }
 
-/** Says how much of a whole a part is, in words: "less than a quarter", "at least half". */
-export function shareWords(part: number, whole: number): string {
-  const share = whole > 0 ? part / whole : 0;
-  if (share >= 0.5) return share >= 0.99 ? "the whole" : "at least half";
-  if (share < 0.25) return "less than a quarter";
-  if (share < 1 / 3) return "less than a third";
-  return "less than half";
-}
+const DEGREE_NAMES: Record<string, string> = {
+  i: "tonic",
+  ii: "supertonic",
+  iii: "mediant",
+  iv: "subdominant",
+  v: "dominant",
+  vi: "submediant",
+  vii: "leading-tone chord",
+};
 
-/** Puts "a" or "an" before words that begin with a note letter: "an E major triad". */
-export function articled(words: string): string {
-  return /^[AEF]/.test(words) ? `an ${words}` : `a ${words}`;
+/** Names the function of a Roman numeral: "dominant" for V7, "dominant of the dominant" for V/V. */
+export function functionName(figure: string): string | undefined {
+  const [own, target] = figure.split("/");
+  const name = (numeral: string) => DEGREE_NAMES[numeral.replace(/[^ivIV]/g, "").toLowerCase()];
+  const ownName = own && name(own);
+  if (!ownName) return undefined;
+  if (!target) return ownName;
+  const targetName = name(target);
+  return targetName ? `${ownName} of the ${targetName}` : undefined;
 }

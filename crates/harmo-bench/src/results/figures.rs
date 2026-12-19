@@ -144,13 +144,9 @@ impl Figures {
         })
     }
 
-    /// Names the number of readings offered two quarter notes on, on average, as the text gives it.
-    pub fn early_offered_word(&self) -> &'static str {
-        match self.early_offered.round() as u32 {
-            2 => "two",
-            3 => "three",
-            _ => "four",
-        }
+    /// Gives the number of readings offered two quarter notes on, on average, to one decimal place.
+    pub fn early_offered_text(&self) -> String {
+        format!("{:.1}", self.early_offered)
     }
 
     /// Gives the music with no acceptable chord offered two bars on, to one decimal place.
@@ -179,10 +175,6 @@ impl Figures {
             (
                 self.rows[2][UNEXPLAINED] >= SOME_POOR,
                 "\"Some of the readings it offers are poor\": few of the readings offered are unexplained",
-            ),
-            (
-                (2.0..4.5).contains(&self.early_offered),
-                "\"about N readings of a moment\": the mean offered is not near two, three or four",
             ),
             (
                 self.settled_offered < self.early_offered - 0.5,

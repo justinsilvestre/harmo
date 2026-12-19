@@ -6,7 +6,7 @@ import { noteWords } from "../wording/explanationNotes";
 import type { ExplanationSection, Sentence, Source } from "../wording/explanationTypes";
 import type { InspectorContext } from "./inspectorContext";
 import { NOTES_EVENT } from "../mount/noteHighlight";
-import { section, signed } from "./parts";
+import { section } from "./parts";
 import { ruleDetails, ruleName } from "./ruleDetails";
 
 /**
@@ -169,7 +169,7 @@ function findingOf(
     : offer.following![source.following]!.findings[source.finding]!;
 }
 
-/** Describes what a mark leads to: a rule's findings in one reading, a key change, a cadence, a rank history or what a reading remembered. */
+/** Describes what a mark leads to: a rule's findings in one reading, a key change, a cadence or what a reading remembered. */
 function sourceRow(
   context: InspectorContext,
   offers: JointOffer[],
@@ -188,10 +188,9 @@ function sourceRow(
     const held =
       source.following === undefined ? offer.reading : offer.following![source.following]!.reading;
     const reading = `${held.figure} in ${held.key}`;
-    const total = findings.reduce((sum, finding) => sum + finding.weighted, 0);
     const location = context.catalog.rule(rule)?.location;
     return row([
-      ruleDetails(context.catalog, rule, [ruleName(rule), ` in ${reading}: ${signed(total)}`]),
+      ruleDetails(context.catalog, rule, [ruleName(rule), ` in ${reading}`]),
       location ? el("p", "insp-note", `code: ${location}`) : null,
       ...findings.map((finding) =>
         el("p", "insp-note", `${finding.kind} · ${findingWords(context, finding)}`),
@@ -204,10 +203,7 @@ function sourceRow(
     const what = `change of hearing at ${revision?.measure}: ${revision?.from.figure} in ${revision?.from.key} to ${revision?.to.figure} in ${revision?.to.key}`;
     if (!share) return row([el("b", "", what)]);
     return row([
-      ruleDetails(context.catalog, share.rule, [
-        ruleName(share.rule),
-        ` in the ${what}: ${signed(share.amount)}`,
-      ]),
+      ruleDetails(context.catalog, share.rule, [ruleName(share.rule), ` in the ${what}`]),
       ...[
         ...share.to.map((f) => ["new", f] as const),
         ...share.from.map((f) => ["old", f] as const),
@@ -230,30 +226,12 @@ function sourceRow(
       ...(cadence?.trace ?? []).map((f) => el("p", "insp-note", `${f.rule}: ${f.found}`)),
     ]);
   }
-  if (source.kind === "unoffered") return row([el("b", "", "rule share of a reading not offered")]);
-  if (source.kind === "merge")
-    return row([el("b", "", "rule share of a lead-in into a new chord")]);
   const offer = offers[source.offer]!;
-  if (source.kind === "memory") {
-    const kind = source.memory;
-    const reading = `${offer.reading.figure} in ${offer.reading.key}`;
-    return row([
-      ruleDetails(context.catalog, kind, [ruleName(kind), ` in ${reading}`]),
-      el("p", "insp-note", JSON.stringify(offer.remembered)),
-    ]);
-  }
-  const steps = offer.rank_history;
-  const left = steps.find((step) => step.left_beam)?.left_beam;
-  const last = steps.at(-1);
+  const kind = source.memory;
+  const reading = `${offer.reading.figure} in ${offer.reading.key}`;
   return row([
-    el("b", "", `rank history of ${offer.reading.figure} in ${offer.reading.key}`),
-    el(
-      "p",
-      "insp-note",
-      left
-        ? `left the beam at m. ${left.measure} (${left.cause}, last rank ${left.last_rank})`
-        : `last rank ${last?.rank ?? "none"}; still kept at the end`,
-    ),
+    ruleDetails(context.catalog, kind, [ruleName(kind), ` in ${reading}`]),
+    el("p", "insp-note", JSON.stringify(offer.remembered)),
   ]);
 }
 
@@ -270,7 +248,6 @@ function findingWords(context: InspectorContext, finding: RuleFinding): string {
       ? `conditions: ${finding.conditions.map((c) => `${c.name} (${c.bears})`).join(", ")}`
       : "",
     finding.values ? `values: ${JSON.stringify(finding.values)}` : "",
-    `raw ${finding.raw.toFixed(3)}, weighted ${finding.weighted.toFixed(3)}`,
   ];
   return parts.filter(Boolean).join(" · ");
 }

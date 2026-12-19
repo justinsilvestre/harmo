@@ -1,20 +1,14 @@
-import type { KeyStatus, PrunedAlternative, Segment } from "../analysisDocument";
-import type { Catalog } from "../catalog";
+import type { KeyStatus, Segment } from "../analysisDocument";
 import { el } from "../dom/element";
 import { detailSentence } from "../wording/detailWords";
-import { droppedWords } from "../wording/droppedWords";
 import { capitalized, countWords } from "../wording/grammar";
 import { isSameReading, readingInKey } from "../wording/readingWords";
 import { explanationView, withEarlierSections } from "./explanationView";
-import { givenUpSummary } from "../wording/countSentences";
-import { keyEvidenceNote, keyOpenSentences, keyOpenTitle } from "../wording/rivalryWords";
+import { keyOpenSentences, keyOpenTitle } from "../wording/rivalryWords";
 import { otherReadingSentence, readingStatusSentence } from "../wording/statusSentence";
 import type { InspectorContext } from "./inspectorContext";
-import { chordLine, divergingBar, section } from "./parts";
+import { chordLine, section } from "./parts";
 import { keyChangeSection } from "./pivotInspector";
-import { rankSection } from "./rankSection";
-import { ruleDetails, ruleName } from "./ruleDetails";
-import { rulesSection } from "./rulesSection";
 import { offeredSection } from "./offeredSection";
 import { tonicizationSection } from "./tonicizationInspector";
 import { readingAtTheTime } from "../lanes/numeralLane";
@@ -62,12 +56,7 @@ export function numeralInspector(
             : { kind: "reading", span, offer: choice.offer },
         ),
     }),
-    segment.key_status?.open ? keySection(context.catalog, segment.key_status) : null,
-    rulesSection(context.catalog, offer?.trace ?? segment.trace),
-    rankSection(offer?.rank_history ?? segment.rank_history, segment.measure, {
-      slices: context.document.slices,
-    }),
-    offer ? null : droppedSection(segment.pruned_alternatives),
+    segment.key_status?.open ? keySection(segment.key_status) : null,
   ].filter((node): node is HTMLElement => node !== null);
   return [
     el("h2", "", readingInKey(reading)),
@@ -91,40 +80,9 @@ function atTheTimeSection(context: InspectorContext, segment: Segment): HTMLElem
   ]);
 }
 
-/** Builds the section on a key that is open between two readings, with the rules that favour each. */
-export function keySection(catalog: Catalog, status: KeyStatus): HTMLElement | null {
+/** Builds the section on a key that is open between two readings. */
+export function keySection(status: KeyStatus): HTMLElement | null {
   const rival = status.rival;
   if (!rival) return null;
-  const largest = Math.max(...rival.evidence.map((item) => Math.abs(item.amount)), 1e-6);
-  const rows = rival.evidence
-    .filter((item) => Math.abs(item.amount) >= 0.005)
-    .map((item) => {
-      const key = item.amount >= 0 ? status.leading_key : rival.key;
-      const value = el("span", "value", `${key} ${Math.abs(item.amount).toFixed(2)}`);
-      return ruleDetails(catalog, item.rule, [
-        ruleName(item.rule),
-        divergingBar(item.amount / largest),
-        value,
-      ]);
-    });
-  return section(keyOpenTitle(rival.rivalry), [
-    el("p", "", keyOpenSentences(status, rival)),
-    el("p", "insp-note", keyEvidenceNote(status.leading_key, rival.key)),
-    ...rows,
-  ]);
-}
-
-function droppedSection(alternatives: PrunedAlternative[]): HTMLElement | null {
-  if (alternatives.length === 0) return null;
-  const items = alternatives.map((alternative) => {
-    const left = alternative.rank_history.find((step) => step.left_beam)?.left_beam;
-    return el("li", "", [
-      el("b", "", readingInKey(alternative.reading)),
-      left ? ` ${droppedWords(left)}` : "",
-    ]);
-  });
-  const summary = el("summary", "", givenUpSummary(alternatives.length));
-  return section("Other Roman-numeral readings considered", [
-    el("details", "more", [summary, el("ul", "dropped", items)]),
-  ]);
+  return section(keyOpenTitle(rival.rivalry), [el("p", "", keyOpenSentences(status, rival))]);
 }

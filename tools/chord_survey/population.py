@@ -31,12 +31,10 @@ def segment_of(span):
 
 def offered_of(offered):
     """Keeps the readings offered for a span, whole and by layer, without their traces."""
-    chord_fields = ("chord", "inversion", "heard_at_beat", "heard_as", "shortfall", "held_by")
+    chord_fields = ("chord", "inversion", "heard_at_beat", "heard_as", "held_by")
     return {
-        "joint": [
-            {"reading": entry["reading"], "score_gap": entry["score_gap"]} for entry in offered["joint"]
-        ],
-        "keys": [{"key": entry["key"], "shortfall": entry["shortfall"]} for entry in offered["keys"]],
+        "joint": [{"reading": entry["reading"]} for entry in offered["joint"]],
+        "keys": [{"key": entry["key"]} for entry in offered["keys"]],
         "chords": [
             {field: entry[field] for field in chord_fields if field in entry} for entry in offered["chords"]
         ],

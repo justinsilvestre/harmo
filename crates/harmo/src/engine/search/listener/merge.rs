@@ -1,6 +1,6 @@
 //! One hypothesis per listener state: the first proposed of those that leave a state is held, and the others are
 //! kept as its pasts (principle 5 of docs/design/listener-state.md). No score decides which: the search that holds a
-//! listener state computes none ("What the model leaves to score"). With `Config::listener_key_set`, hypotheses
+//! listener state computes none ("What the model leaves unranked"). With `Config::listener_key_set`, hypotheses
 //! whose states differ only in their local tonic are one, and the state held holds the local tonics of all as one
 //! set (decision 18).
 
@@ -8,7 +8,7 @@ use super::opening::Stated;
 use super::order::Order;
 use super::state::ListenerState;
 use crate::engine::fast_hash::FastHashMap;
-use crate::engine::merged::{Merged, merge_key};
+use crate::engine::merged::merge_key;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::{KeyPlay, Locals};
@@ -42,8 +42,8 @@ pub struct Held {
     /// Its position among the hypotheses stated.
     pub stated: usize,
     /// The other hypotheses that left the state, each as the hypothesis it grew from at the slice before, in the
-    /// order they were stored. A past has no deficit: no score tells it from the one held.
-    pub pasts: Vec<Merged>,
+    /// order they were stored.
+    pub pasts: Vec<KeyHypothesisId>,
 }
 
 /// Groups the hypotheses by state and returns one for each, in the order the states were first proposed; the first
@@ -73,23 +73,23 @@ pub fn by_state(pending: &Pending, stated: Vec<Stated>, (order, slice): (Order, 
 
 /// Returns the pasts that the hypotheses merged into one bring to it: the history each grew from and those merged
 /// into it where its segment opened, each history once, in the order they were stored.
-fn pasts_of(pending: &Pending, lost: &[PendingKeyHypothesis]) -> Vec<Merged> {
+fn pasts_of(pending: &Pending, lost: &[PendingKeyHypothesis]) -> Vec<KeyHypothesisId> {
     let mut pasts: Vec<KeyHypothesisId> = Vec::new();
     for hypothesis in lost.iter().filter(|h| h.parent != KeyHypothesisId::NONE) {
         pasts.push(hypothesis.parent);
-        pasts.extend(opening_merged(pending, hypothesis).iter().map(|merged| merged.hypothesis));
+        pasts.extend(opening_merged(pending, hypothesis).iter().copied());
     }
     pasts.sort_unstable_by_key(|past| past.0);
     pasts.dedup();
-    pasts.into_iter().map(Merged::unscored).collect()
+    pasts
 }
 
 /// Returns the histories merged into a proposed hypothesis where its segment opens at the slice, if it opens one.
-pub fn opening_merged<'a>(pending: &'a Pending, hypothesis: &PendingKeyHypothesis) -> &'a [Merged] {
+pub fn opening_merged<'a>(pending: &'a Pending, hypothesis: &PendingKeyHypothesis) -> &'a [KeyHypothesisId] {
     if hypothesis.parent != hypothesis.previous {
         return &[];
     }
     let chord = pending.chord.get(hypothesis.reads).unit.chord;
-    let key = merge_key(hypothesis.parent, false, &hypothesis.unit, &chord);
+    let key = merge_key(hypothesis.parent, &hypothesis.unit, &chord);
     pending.merged.get(&key).map_or(&[], Vec::as_slice)
 }

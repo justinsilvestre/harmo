@@ -7,8 +7,7 @@ use crate::args::Args;
 use crate::config::eval_config;
 use crate::overrides::load_overrides;
 use harmo::engine::ruleset::RuleSet;
-use harmo::engine::search::{Analysis, Config, analyze};
-use harmo::offers::config::OfferConfig;
+use harmo::engine::search::{Analysis, analyze};
 use harmo::output::analysis::{AnalysisOutput, SegmentOutput, Status, build_output};
 use harmo::output::offers::{JointOfferOutput, OffersOutput};
 use harmo::rules::default_rules;
@@ -75,19 +74,11 @@ pub fn search_score_with(
     adjust: impl FnOnce(&mut EvalConfig),
 ) -> Result<ScoreSearch, String> {
     let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
-    let mut config = offer_config(args)?;
+    let mut config = eval_config(args)?;
     adjust(&mut config);
     let slices = slice_score_with(score, config.offers.engine.reckoning);
     let analysis = analyze(&slices, &rules, &config.offers.engine);
     Ok(ScoreSearch { slices, analysis, rules, config })
-}
-
-/// Returns the settings given on the command line, as `bench` reads them, recording pruning for the rank
-/// histories.
-fn offer_config(args: &Args) -> Result<EvalConfig, String> {
-    let config = eval_config(args)?;
-    let engine = Config { record_pruning: true, ..config.offers.engine };
-    Ok(EvalConfig { offers: OfferConfig { engine, ..config.offers.clone() }, ..config })
 }
 
 /// Formats a span with a `?` when it is interpretive, then up to three other readings offered for it at the
@@ -116,19 +107,16 @@ fn same_readings(a: &OffersOutput, b: &OffersOutput) -> bool {
     a.joint.len() == b.joint.len() && a.joint.iter().zip(&b.joint).all(|(x, y)| x.reading == y.reading)
 }
 
-/// Describes up to three readings offered for a span other than its own reading, each with its score gap.
+/// Describes up to three readings offered for a span other than its own reading.
 fn others(segment: &SegmentOutput, offered: &OffersOutput) -> Vec<String> {
     let others = offered.joint.iter().filter(|offer| offer.reading != segment.reading);
     let describe = |o: &JointOfferOutput| {
-        let level = o.detail.as_ref().map_or(String::new(), |d| format!(", {}", d.segmentation));
-        let added = match (o.heard_at_beat, o.recalled, o.merged, o.named_by_evidence) {
-            (true, _, _, _) => ", at the beat",
-            (_, true, _, _) => ", recalled",
-            (_, _, true, _) => ", merged at a new chord",
-            (_, _, _, true) => ", named by the notes",
+        let added = match (o.heard_at_beat, o.named_by_evidence) {
+            (true, _) => " (at the beat)",
+            (_, true) => " (named by the notes)",
             _ => "",
         };
-        format!("{}: {} (-{:.1}{level}{added})", o.reading.key, o.reading.figure, o.score_gap)
+        format!("{}: {}{added}", o.reading.key, o.reading.figure)
     };
     others.take(3).map(describe).collect()
 }
@@ -136,7 +124,7 @@ fn others(segment: &SegmentOutput, offered: &OffersOutput) -> Vec<String> {
 pub fn print_rules() {
     for rule in default_rules() {
         let hooks = rule.hook_kinds().join(", ");
-        println!("{} [{:?}, {hooks}] weight {}", rule.id, rule.topic, rule.default_weight);
+        println!("{} [{:?}, {hooks}]", rule.id, rule.topic);
         println!("    {}", rule.summary);
         for citation in rule.citations {
             println!("    - {} {}", citation.source, citation.locator);
@@ -146,7 +134,7 @@ pub fn print_rules() {
             println!("        {}", param.provenance);
         }
     }
-    println!("\nmemory (what the rules read of the music heard so far; these score nothing):");
+    println!("\nmemory (what the rules read of the music heard so far):");
     for kind in harmo::memory::KINDS {
         println!("{}", kind.id);
         println!("    {}", kind.summary);
@@ -160,7 +148,7 @@ pub fn print_rules() {
     }
     for reader in harmo::readers::READERS {
         let topic = reader.topic.to_lowercase();
-        println!("\n{topic} reader (reads {}; scores nothing):", reader.reads);
+        println!("\n{topic} reader (reads {}):", reader.reads);
         for rule in reader.rules {
             println!("{}", rule.id);
             println!("    {}", rule.summary);
@@ -169,9 +157,7 @@ pub fn print_rules() {
             }
         }
     }
-    println!(
-        "\noffer rules (add readings to those offered within the offer margin; a setting of 0 switches one off):"
-    );
+    println!("\noffer rules (add readings to those the states hold; a setting of 0 switches one off):");
     for rule in harmo::offers::offer::OFFER_RULES {
         println!("{}", rule.id);
         println!("    {}", rule.summary);

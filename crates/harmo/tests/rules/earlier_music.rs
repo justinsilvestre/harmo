@@ -4,19 +4,9 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 /// The rule files that still compute from earlier music for themselves rather than reading the memory
-/// (see docs/design/listener-memory.md).
+/// (see docs/engine.md, "What the listener remembers").
 /// A file leaves the list when its rules move to the memory.
-const STILL_COMPUTING: &[&str] = &[
-    "chord/implied_harmony.rs",
-    "chord/rhythm.rs",
-    "function/progression.rs",
-    "key/cadence.rs",
-    "key/modulation.rs",
-    "key/opening_tonic.rs",
-    "key/raised_fourth.rs",
-    "key/signature.rs",
-    "key/six_four_tonicization.rs",
-];
+const STILL_COMPUTING: &[&str] = &[];
 
 /// Code that reads earlier music:
 /// the layer's earlier segments, the segment before a transition,

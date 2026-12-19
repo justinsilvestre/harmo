@@ -1,5 +1,5 @@
 use harmo::engine::path::settled_segments;
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::Analysis;
 use harmo::engine::search::analyze;
 use harmo::engine::test_layers::slice_of;
@@ -18,7 +18,7 @@ fn revised() -> (Vec<Slice>, Analysis) {
     let g = [("G", 43), ("B", 62), ("D", 67)];
     let chords: [&[(&str, i32)]; 4] = [&a_minor, &c, &d7, &g];
     let slices: Vec<Slice> = chords.iter().enumerate().map(|(i, chord)| slice_of(i as f64, chord)).collect();
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
     (slices, analysis)
 }

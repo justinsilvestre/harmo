@@ -1,4 +1,4 @@
-//! A record of what the search that holds a listener state did with a reading of one moment, kept as the search
+//! A record of what the search did with a reading of one moment, kept as the search
 //! runs, one record for each reading traced in the same search, for `harmo explain --trace`. It is off unless a trace is started, and changes nothing the search does: each
 //! hook returns at once while it is off, and only reads what the search has computed while it is on.
 //!
@@ -97,7 +97,7 @@ fn followed(
     }
     let reading = segment_at(moment, h, &own, target.at)?.label();
     let carried = |id: KeyHypothesisId| record.carriers.contains(&id);
-    let carries = carried(h.parent) || opening_merged(pending, h).iter().any(|m| carried(m.hypothesis));
+    let carries = carried(h.parent) || opening_merged(pending, h).iter().any(|m| carried(*m));
     (carries || target.holds_chord(&reading)).then_some((reading, own.label()))
 }
 
@@ -253,7 +253,7 @@ fn left_at(
         };
         return Some((index, vec![why]));
     }
-    let from = std::iter::once(held.hypothesis.parent).chain(held.pasts.iter().map(|m| m.hypothesis));
+    let from = std::iter::once(held.hypothesis.parent).chain(held.pasts.iter().copied());
     latest(from.filter_map(|id| record.left_by.get(&id)))
 }
 
@@ -290,8 +290,8 @@ fn carries(record: &Record, pending: &Pending, moment: &Moment, held: &Held) -> 
         segment_at(moment, h, &pending.segment(h), target.at).is_some_and(|s| target.holds_chord(&s.label()))
     };
     carried(h.parent)
-        || opening_merged(pending, h).iter().any(|m| carried(m.hypothesis))
-        || held.pasts.iter().any(|m| carried(m.hypothesis))
+        || opening_merged(pending, h).iter().any(|m| carried(*m))
+        || held.pasts.iter().any(|m| carried(*m))
         || names_it()
 }
 

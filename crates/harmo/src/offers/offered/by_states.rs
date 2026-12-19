@@ -1,12 +1,12 @@
-//! The readings offered for a moment in the search that holds a listener state (docs/design/listener-state.md).
+//! The readings offered for a moment in the search (docs/design/listener-state.md).
 //!
 //! Every reading of the moment that a state held at its slice gives it, on a way the music went on to a state held
-//! at the report point where the notes heard bear it out (`OfferPool::heard`, decision 31), is offered, each open
+//! at the report point where the notes heard bear it out (`OfferPool::for_offers`, decision 31), is offered, each open
 //! question answered both ways (decision 1; `answers`). The search holds a reading only while the notes have not contradicted it, so
 //! an unsettled reading is offered as what it is: its options while the notes heard by the report point have not
 //! told them apart, and only what is left once they have. No count, margin or score decides what is offered or its
 //! order: the list follows the fixed order of the pool, the states held at the moment's slice in the order they
-//! were stored ("What the model leaves to score").
+//! were stored ("What the model leaves unranked").
 
 pub mod answers;
 pub mod unsettled;
@@ -20,7 +20,7 @@ use crate::offers::offer::pool::OfferPool;
 use crate::theory::label::Label;
 use answers::open_answers;
 
-/// Where the listener states offer the readings of a moment.
+/// The readings offered of a moment.
 pub const BY_STATES_CODE: &str = concat!(file!(), ":", line!());
 
 /// A reading offered, with its holder and the step of the offering that added it.
@@ -85,7 +85,7 @@ fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<S
         };
         crate::engine::search::listener::trace::offer_lacks(heard.now(), label, lacks);
         if !lacks {
-            held.push((hypothesis, label, if pool.is_merged(hypothesis) { "past" } else { "held" }));
+            held.push((hypothesis, label, "held"));
         }
     }
     held

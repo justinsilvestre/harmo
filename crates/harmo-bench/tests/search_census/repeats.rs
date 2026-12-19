@@ -27,7 +27,7 @@ fn in_key(tonic: &str) -> Function {
 /// A hypothesis after the hypotheses of the indices given, `NONE` for none.
 fn linked<U, R>(parent: u32, previous: u32, reads: R, unit: U) -> Hypothesis<U, R> {
     let (parent, previous) = (HypothesisId::new(parent), HypothesisId::new(previous));
-    Hypothesis { parent, previous, reads, unit, score: 0.0, admitted: None }
+    Hypothesis { parent, previous, reads, unit }
 }
 
 const NONE: u32 = u32::MAX;
@@ -46,7 +46,7 @@ fn repeats(again: &str) -> Repeats {
     let begun = layers.chord.push(linked(first_chord.0, first_chord.0, 1, segment(1)));
     layers.key.push(linked(first.0, NONE, carried, in_key("C")));
     layers.key.push(linked(first.0, first.0, begun, in_key(again)));
-    count_repeats(&layers).0
+    count_repeats(&layers)
 }
 
 #[test]

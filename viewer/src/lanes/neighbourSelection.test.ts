@@ -3,7 +3,7 @@ import { analysis, offer, segment } from "../testing/documentBuilders";
 import { laneContentsAt } from "./laneContentsAt";
 import { neighbourSelection } from "./neighbourSelection";
 
-const joint = [offer("G", "V", 0), offer("G", "iii", 0.4)];
+const joint = [offer("G", "V"), offer("G", "iii")];
 const lanes = laneContentsAt(
   analysis([segment(0, 2, "I"), segment(2, 4, "V", { offered: { beam_slice: 0, joint } })]),
   undefined,

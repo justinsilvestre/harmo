@@ -2,9 +2,8 @@
 //! whether a note outside an expert's chord is left unexplained as decoration, and why.
 //! At a segment's first slice every sounding note is judged, and later only the notes struck.
 //!
-//! Two tests are measured. The trial's (`chord_fit::contradiction`) is the strictest test of the fit trial
-//! of f51986b. The test by kind takes a note outside the chord to contradict it unless it is a nonchord tone
-//! of a kind the sources name (`chord_nonchord_tone`).
+//! The test by kind takes a note outside the chord to contradict it unless it is a nonchord tone of a kind the
+//! sources name (`chord_nonchord_tone`).
 
 use harmo::engine::chord::hooks::ChordSliceContext;
 use harmo::rules::chord::contradiction::points_to_new_chord;
@@ -12,7 +11,6 @@ use harmo::rules::chord::contradiction::{
     SUPPORT_MEMBERS, contradiction as figure_contradiction, is_unstated, is_unsupported,
     leaves_unanswered_anticipation, states_no_chord,
 };
-use harmo::rules::chord::fit::contradiction;
 use harmo::rules::chord::nonchord_tone::{Motion, NoteLine, pedal_onset};
 use harmo::score::frames::{FRAME, frame_slices};
 use harmo::theory::label::Label;
@@ -38,7 +36,6 @@ pub struct Verdicts {
 #[derive(Default)]
 pub struct Tallies {
     pub frames: u64,
-    pub trial: Verdicts,
     pub by_kind: Verdicts,
     /// The test by kind judged as the segment goes on (`chord::contradiction`).
     pub by_figure: Verdicts,
@@ -73,7 +70,6 @@ pub fn probe(pieces: &[BenchPiece]) -> Tallies {
     let mut sum = Tallies::default();
     for part in parts {
         sum.frames += part.frames;
-        add(&mut sum.trial, part.trial);
         add(&mut sum.by_kind, part.by_kind);
         add(&mut sum.by_figure, part.by_figure);
         merge(&mut sum.not_entering, part.not_entering);
@@ -135,10 +131,9 @@ struct Contradiction {
     named: Option<&'static str>,
 }
 
-/// What one analysis's label at one frame meets: the trial's reason and the test by kind's contradiction,
-/// if any, and the kinds that explain the notes outside the chord.
+/// What one analysis's label at one frame meets: the test by kind's contradiction and the test by figure's, if
+/// any, and the kinds that explain the notes outside the chord.
 struct FrameVerdict {
-    trial: Option<(&'static str, bool)>,
     by_kind: Option<Contradiction>,
     by_figure: Option<Contradiction>,
     kinds: Vec<&'static str>,
@@ -157,8 +152,6 @@ fn judged(
     let context = ChordSliceContext::at(&piece.slices, slice, label.chord(), slice == opening);
     let notes = context.slice.notes.iter().enumerate();
     let judged_notes: Vec<_> = notes.filter(|(_, note)| slice == opening || note.attacked).collect();
-    let trial =
-        judged_notes.iter().find_map(|(_, note)| contradiction(&context, note).map(|r| (r, note.melody)));
     let whole = if states_no_chord(&piece.slices, slice) {
         None
     } else if is_unsupported(&context, SUPPORT_MEMBERS) {
@@ -176,7 +169,7 @@ fn judged(
         role: "whole slice",
         named: None,
     });
-    let mut verdict = FrameVerdict { trial, by_kind: None, by_figure: unsupported, kinds: Vec::new() };
+    let mut verdict = FrameVerdict { by_kind: None, by_figure: unsupported, kinds: Vec::new() };
     let chord = label.chord();
     for &(index, note) in &judged_notes {
         if chord.member_index_enharmonic(note.tpc).is_some() {
@@ -299,12 +292,6 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
         if let Some(why) = entry {
             count_one(&mut tallies.not_entering, why.to_string());
         }
-        if let Some((reason, melody)) = main.trial {
-            let name = format!("{reason}{}", if melody { " (melody)" } else { "" });
-            count_one(&mut tallies.trial.reasons, name);
-            tallies.trial.contradicted += 1;
-        }
-        tallies.trial.all_contradicted += u64::from(verdicts.iter().all(|v| v.trial.is_some()));
         tallies.by_kind.all_contradicted += u64::from(verdicts.iter().all(|v| v.by_kind.is_some()));
         tallies.by_figure.all_contradicted += u64::from(verdicts.iter().all(|v| v.by_figure.is_some()));
         if let Some(found) = &main.by_figure {
@@ -404,11 +391,7 @@ fn count_one(counts: &mut BTreeMap<String, u64>, name: String) {
 pub fn print(tallies: &Tallies) {
     let share = |n: u64| 100.0 * n as f64 / tallies.frames.max(1) as f64;
     println!("labelled frames: {}", tallies.frames);
-    let tests = [
-        ("trial's test", &tallies.trial),
-        ("test by kind", &tallies.by_kind),
-        ("test by figure", &tallies.by_figure),
-    ];
+    let tests = [("test by kind", &tallies.by_kind), ("test by figure", &tallies.by_figure)];
     for (name, verdicts) in tests {
         println!(
             "{name}: main expert's chord contradicted {:.2}%; every expert's {:.2}%",

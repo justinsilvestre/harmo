@@ -1,4 +1,4 @@
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::Analysis;
 use harmo::engine::search::{Config, analyze};
 use harmo::offers::config::OfferConfig;
@@ -25,7 +25,7 @@ fn piece(labels: impl Fn(&Analysis, &BenchPiece) -> Vec<Option<Label>>) -> (Anal
     let slices = slice_score(&score);
     let frames = (score.end() / FRAME).ceil() as usize;
     let sounds = FrameSounds::new(&slices, &frame_slices(&slices, frames));
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let analysis = analyze(&slices, &rules, &Config::default());
     let mut piece = BenchPiece {
         id: "cadence".into(),

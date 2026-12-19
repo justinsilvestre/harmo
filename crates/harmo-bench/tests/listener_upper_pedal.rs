@@ -4,7 +4,7 @@
 //! runs (`search::listener::alternative`); its tests hold a lock while they search. It reads the corpus in `data/`
 //! and passes without it.
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::holders::offered_at;
@@ -56,7 +56,7 @@ fn offered(id: &str, until: &str, at: (&str, f64), chord: Chord, value: f64) -> 
     offered_with(id, until, at, chord, &[("listener_upper_pedal", value)])
 }
 
-/// Whether a reading of `chord` is offered as `offered` tells, with the listener settings and those given.
+/// Whether a reading of `chord` is offered as `offered` tells, with those given.
 fn offered_with(
     id: &str,
     until: &str,
@@ -72,20 +72,19 @@ fn offered_with(
     let slices = slice_score(&score.heard_until(bar_start(until)));
     let at = slice_at(&slices, bar_start(bar) + beat - 1.0);
     let config = listener_config(settings);
-    let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).expect("the rules build");
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     let offered: Vec<Label> = offered_at(&analysis, &slices, at, &config.settled());
     Some(offered.iter().any(|label| label.chord() == chord))
 }
 
-/// The settings of `--listener-state 1 --offer-by-states 1`, with those given.
+/// The default settings, with those given.
 fn listener_config(settings: &[(&str, f64)]) -> OfferConfig {
     let mut config = OfferConfig::default();
-    set_setting(&mut config, "listener_state", 1.0);
     for &(name, value) in settings {
         set_setting(&mut config, name, value);
     }
-    OfferConfig { offer_by_states: true, ..config }
+    config
 }
 
 /// The slice that begins at `start`, within a thousandth of a quarter note, as triplets fall between floats.

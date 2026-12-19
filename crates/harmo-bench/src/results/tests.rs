@@ -44,7 +44,7 @@ fn fills_the_text_with_whole_percentages() {
 #[test]
 fn names_the_mean_numbers_offered() {
     let text = document(&figures());
-    assert!(text.contains("it offers about three readings of it; two bars later, 1.4 on average"));
+    assert!(text.contains("it offers 3.0 readings of it on average; two bars later, 1.4."));
     assert!(text.contains(
         "| The best of the readings it still offers two bars later, 1.4 on average | 66% | 12% | 14% | 0% | 8% |"
     ));
@@ -100,11 +100,6 @@ fn refuses_to_call_some_readings_poor_when_few_are_unexplained() {
 #[test]
 fn refuses_alternatives_kept_as_long_as_offered() {
     assert!(fails(|f| f.settled_offered = 2.9));
-}
-
-#[test]
-fn refuses_a_mean_offered_it_cannot_name() {
-    assert!(fails(|f| f.early_offered = 1.2));
 }
 
 #[test]

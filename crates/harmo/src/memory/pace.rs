@@ -5,8 +5,7 @@
 //! not count. Kostka, Payne and Almén call the rate at which chords change the harmonic rhythm
 //! (2023, p. 149).
 //!
-//! No rule reads it yet: only the probes of `bench --expert-context` do, to measure what a rule using
-//! it could gain (see the listener-memory design).
+//! No rule reads the pace itself; the signs of a key read only where a new harmony sounds (`is_new_harmony`).
 
 use crate::pitch::pitch_class;
 use crate::score::slicing::Slice;

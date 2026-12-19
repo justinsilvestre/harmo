@@ -11,7 +11,8 @@ use harmo::engine::search::analyze;
 use harmo::heard::Heard;
 use harmo::offers::added::parallel_key::parallel_key;
 use harmo::offers::added::tonicized_key::tonicized_key;
-use harmo::offers::layer::heard::{layer_candidates, layer_offers_from, layer_offers_heard};
+use harmo::offers::config::OfferConfig;
+use harmo::offers::layer::heard::layer_offers_heard;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::offered_from;
 use harmo::theory::key::Key;
@@ -113,17 +114,15 @@ fn piece_added(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
 /// Returns the reading standing for each key offered by layer, as `layer::judged` finds it, with the round 63 rule
 /// that added the key, if one did.
 fn slice_keys(heard: &Heard, config: &EvalConfig) -> SliceKeys {
-    let (Some(pool), Some((_, candidates))) =
-        (OfferPool::heard(heard), layer_candidates(heard, &config.offers))
-    else {
+    let Some(pool) = OfferPool::heard(heard) else {
         return vec![];
     };
-    let held: Vec<Label> = candidates.into_iter().filter_map(|n| heard.reading_at(n, heard.now())).collect();
+    let held: Vec<Label> = pool.hypotheses.iter().filter_map(|&n| heard.reading_at(n, heard.now())).collect();
     let whole = offered_from(heard, &pool, &config.offers);
-    let without_pivot = config.offers.without_pivot_rules();
+    let without_pivot = OfferConfig { common_chord_before_sign: false, ..config.offers.clone() };
     let before = offered_from(heard, &pool, &without_pivot);
     let pivot = if before.len() == 1 { "pivot_alone" } else { "pivot_beside" };
-    let base: Vec<Key> = layer_offers_from(heard, &pool, &config.offers).keys;
+    let base: Vec<Key> = Vec::new();
     let (parallel, applied) = (parallel_key(heard, &pool), tonicized_key(heard, &pool));
     let rule = |key: Key| -> Option<&'static str> {
         if base.contains(&key) || before.iter().any(|l| l.key == key) {

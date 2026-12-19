@@ -15,13 +15,8 @@ export function reading(key: string, figure: string, chord: Partial<Reading> = {
   return { key, figure, chord: `${key}:${figure}`, inversion: 0, ...chord };
 }
 
-export function offer(
-  key: string,
-  figure: string,
-  gap: number,
-  extra: Partial<JointOffer> = {},
-): JointOffer {
-  return { reading: reading(key, figure), score_gap: gap, trace: [], rank_history: [], ...extra };
+export function offer(key: string, figure: string, extra: Partial<JointOffer> = {}): JointOffer {
+  return { reading: reading(key, figure), ...extra };
 }
 
 /**
@@ -34,7 +29,7 @@ export function offeredMark<Mark>(
 ): OfferedMark<Mark> {
   return {
     ...mark,
-    heard_by: [{ rank: 2, key: "G", figure: "V", score_gap: 0.4 }],
+    heard_by: [{ rank: 2, key: "G", figure: "V" }],
     heard: { slice: 6, time: 6, measure: "2" },
     status: "Interpretive",
     in_top: false,
@@ -56,14 +51,8 @@ export function segment(
     measure: String(Math.floor(start / 4) + 1),
     reading: own,
     status: "Determined",
-    offered: {
-      beam_slice: 0,
-      joint: [{ reading: own, score_gap: 0, trace: [], rank_history: [] }],
-    },
+    offered: { beam_slice: 0, joint: [{ reading: own }] },
     key_status: null,
-    trace: [],
-    rank_history: [],
-    pruned_alternatives: [],
     ...extra,
   };
 }
@@ -76,7 +65,6 @@ export function cadence(time: number, firstChord: number, extra: Partial<Cadence
     status: "Determined",
     chords,
     trace: [],
-    score_gap: 0,
     alternatives: [],
     ...extra,
   };
@@ -160,14 +148,7 @@ export function analysis(
   extra: Partial<AnalysisDocument> = {},
 ): AnalysisDocument {
   return {
-    offer_settings: {
-      count: 4,
-      margin: 2,
-      lag: 2,
-      key_margin: 2.5,
-      chord_margin: 2.5,
-      interpretive_margin: 1,
-    },
+    offer_settings: { count: 4, lag: 2 },
     sources: [],
     rules: [],
     segments,

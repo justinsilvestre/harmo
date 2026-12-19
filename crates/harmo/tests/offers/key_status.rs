@@ -5,6 +5,7 @@ use harmo::offers::key_status::*;
 use harmo::pitch::tpc_from_name;
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::{Key, Mode};
+use harmo::theory::label::Label;
 
 fn key(name: &str) -> Key {
     Key::new(tpc_from_name(name).unwrap(), Mode::Major)
@@ -46,27 +47,18 @@ fn different_chords_are_a_different_chord_rivalry() {
 }
 
 #[test]
-fn a_status_is_open_when_its_rival_lies_within_the_margin() {
+fn a_status_with_a_rival_is_open() {
+    let c = tpc_from_name("C").unwrap();
+    let reading = Label::new(key("C"), None, Chord::new(c, Quality::Major), c);
     let status = KeyStatus {
         leader: KeyHypothesisId::new(0),
-        rival: Some(KeyRival { hypothesis: KeyHypothesisId::new(1), gap: 0.5, reading: None }),
-        open_by_states: None,
+        rival: Some(KeyRival { hypothesis: KeyHypothesisId::new(1), reading }),
     };
-    assert!(status.is_open(1.0));
+    assert!(status.is_open());
 }
 
 #[test]
 fn a_status_without_a_rival_is_settled() {
-    let status = KeyStatus { leader: KeyHypothesisId::new(0), rival: None, open_by_states: None };
-    assert!(!status.is_open(1.0));
-}
-
-#[test]
-fn a_status_open_by_the_listener_states_is_open_whatever_the_margin() {
-    let status = KeyStatus {
-        leader: KeyHypothesisId::new(0),
-        rival: Some(KeyRival { hypothesis: KeyHypothesisId::new(1), gap: 9.0, reading: None }),
-        open_by_states: Some(true),
-    };
-    assert!(status.is_open(1.0));
+    let status = KeyStatus { leader: KeyHypothesisId::new(0), rival: None };
+    assert!(!status.is_open());
 }

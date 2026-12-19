@@ -7,7 +7,6 @@ mod memory;
 mod offers;
 mod output;
 mod pitch;
-mod rank_history;
 mod readers;
 mod rules;
 mod score;

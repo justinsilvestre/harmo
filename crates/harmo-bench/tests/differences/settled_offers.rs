@@ -1,4 +1,4 @@
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo::rules::default_rules;
@@ -9,7 +9,6 @@ use harmo_bench::differences::summary::{PieceDifferences, find_differences};
 use harmo_bench::equivalence::{ExpertEquivalents, FrameSounds};
 use harmo_bench::offered::counts::OfferedCounts;
 use harmo_bench::practical::Category;
-use harmo_bench::practical::counts::not_acceptable;
 use harmo_bench::runner::{BenchPiece, EvalConfig, evaluate_piece, now_frames};
 use std::path::Path;
 
@@ -54,24 +53,11 @@ fn piece(path: &str, rules: &RuleSet) -> BenchPiece {
 
 /// The bench's counts of the readings offered and the differences found in the same piece.
 fn bench_and_differences(path: &str) -> (OfferedCounts, PieceDifferences) {
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let piece = piece(path, &rules);
     let config = EvalConfig::default();
     let bench = evaluate_piece(&piece, &rules, &config).offered;
     (bench, find_differences(std::slice::from_ref(&piece), &rules, &config).remove(0))
-}
-
-#[test]
-fn the_alternatives_by_kind_add_up_to_the_bench_alternatives() {
-    for path in FIXTURES {
-        let (bench, found) = bench_and_differences(path);
-        let total = found.alternatives.total();
-        let ours = (total.whole, total.key_unexplained, total.chord_unexplained);
-        let (key, chord) =
-            (not_acceptable(&bench.alternatives.key), not_acceptable(&bench.alternatives.chord));
-        let theirs = (bench.alternatives.whole, key, chord);
-        assert_eq!(ours, theirs, "{path}");
-    }
 }
 
 #[test]

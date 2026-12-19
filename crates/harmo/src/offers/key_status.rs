@@ -1,11 +1,4 @@
-//! Whether the key held at a moment is settled or open between rival keys.
-//!
-//! The beam a short time after a slice holds hypotheses in several keys. The key layer is **open**
-//! at the slice when the best hypothesis holding another key falls within the interpretive margin
-//! of the best hypothesis, and **settled** otherwise. The gap between the two is Temperley's
-//! "top-two ratio" measure of tonal clarity, taken in the log scores of the search
-//! (Temperley 2007, pp. 116–118): a passage is clear in key when its most probable key is much
-//! more probable than the next.
+//! Whether the key held at a moment is settled or open between rival keys (`states`).
 
 pub mod states;
 
@@ -17,32 +10,27 @@ use crate::theory::key::Key;
 use crate::theory::label::Label;
 use serde::Serialize;
 
-/// The best hypothesis of the beam a short time after a slice, and the best one holding another key.
+/// The hypothesis that offers the first reading of a slice, and the first one that offers a reading in another key.
+/// The key is open where there is such a rival.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct KeyStatus {
     pub leader: KeyHypothesisId,
     pub rival: Option<KeyRival>,
-    /// In the search that holds a listener state, whether the readings offered hold more than one key, which
-    /// decides whether the key is open in place of the rival's gap (`states`).
-    pub open_by_states: Option<bool>,
 }
 
-/// The best hypothesis that holds another key than the leader's for the slice.
+/// The first hypothesis that offers a reading in another key than the leader's for the slice.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct KeyRival {
     pub hypothesis: KeyHypothesisId,
-    /// The leader's score minus the rival's.
-    pub gap: f32,
-    /// The reading offered in the rival key, where it may name another key than its hypothesis holds, as the other
+    /// The reading offered in the rival key, which may name another key than its hypothesis holds, as the other
     /// answer to a local tonic held within a key does (`states`).
-    pub reading: Option<Label>,
+    pub reading: Label,
 }
 
 impl KeyStatus {
-    /// Reports whether the rival key lies within `margin` of the leader, or, in the search that holds a listener
-    /// state, whether the readings offered hold another key, whatever the margin.
-    pub fn is_open(&self, margin: f32) -> bool {
-        self.open_by_states.unwrap_or_else(|| self.rival.is_some_and(|rival| rival.gap <= margin))
+    /// Reports whether the readings offered hold another key than the first reading's.
+    pub fn is_open(&self) -> bool {
+        self.rival.is_some()
     }
 }
 
@@ -73,30 +61,9 @@ impl KeyRivalry {
     }
 }
 
-/// Returns the key status of the slice heard now under `config`: where the listener states offer the readings, from
-/// the readings offered (`states`); otherwise from the latest beam heard (`key_status_at`).
+/// Returns the key status of the slice heard now under `config`, from the readings offered (`states`).
 pub fn key_status_with(heard: &Heard, config: &OfferConfig) -> Option<KeyStatus> {
-    match config.offers_by_states(heard) {
-        true => states::key_status_by_states(heard, config),
-        false => key_status_at(heard),
-    }
-}
-
-/// Returns the key status of the slice heard now from the latest beam heard.
-pub fn key_status_at(heard: &Heard) -> Option<KeyStatus> {
-    let (beam, at) = (heard.latest_beam()?, heard.now());
-    let leader = beam.first()?;
-    let key = heard.segment_at(leader, at)?.function.key;
-    let best = heard.score(leader);
-    let holds_other_key = |&hypothesis: &KeyHypothesisId| {
-        heard.segment_at(hypothesis, at).is_some_and(|s| s.function.key != key)
-    };
-    let rival = beam.iter().find(holds_other_key).map(|hypothesis| KeyRival {
-        hypothesis,
-        gap: best - heard.score(hypothesis),
-        reading: None,
-    });
-    Some(KeyStatus { leader, rival, open_by_states: None })
+    states::key_status_by_states(heard, config)
 }
 
 /// Relates two readings of one slice in different keys.

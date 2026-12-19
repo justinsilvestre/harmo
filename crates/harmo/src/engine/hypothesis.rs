@@ -18,27 +18,13 @@ pub struct Hypothesis<U, R> {
     pub reads: R,
     /// The layer's own reading of the latest segment.
     pub unit: U,
-    /// The sum of the layer's own weighted rule scores along the hypothesis.
-    pub score: f32,
-    /// The rule that kept the latest segment's reading as a candidate past the limit on candidates,
-    /// with what it cost, if any. Its cost is part of `score`.
-    pub admitted: Option<Admission>,
-}
-
-/// A rule's cost for keeping a reading as a candidate that the limit on candidates would have left out.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Admission {
-    /// The index of the rule in its rule set.
-    pub rule: u16,
-    /// The rule's unweighted evidence, which its weight multiplies.
-    pub raw: f32,
 }
 
 impl<U, R> Hypothesis<U, R> {
     /// Returns the hypothesis reading `reads` in place of what it reads.
     pub fn reading<S>(self, reads: S) -> Hypothesis<U, S> {
-        let Hypothesis { parent, previous, unit, score, admitted, .. } = self;
-        Hypothesis { parent, previous, reads, unit, score, admitted }
+        let Hypothesis { parent, previous, unit, .. } = self;
+        Hypothesis { parent, previous, reads, unit }
     }
 }
 

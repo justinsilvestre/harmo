@@ -5,7 +5,7 @@ use crate::engine::rule::{Citation, Param};
 
 /// A kind of memory: what the listener keeps of one kind of thing heard, and how long it lasts.
 /// A kind's parameters, such as a rate of fading, can be overridden at runtime
-/// as `<kind id>.<name>` beside the rule weights.
+/// as `<kind id>.<name>` beside the rule switches.
 #[derive(Clone, Copy)]
 pub struct MemoryKind {
     pub id: &'static str,
@@ -15,13 +15,8 @@ pub struct MemoryKind {
 }
 
 /// Every kind of memory.
-pub const KINDS: &[MemoryKind] = &[
-    super::pitch::PITCH,
-    super::bass::BASS_HELD,
-    super::key::KEY_HELD,
-    super::key::OPEN_ITEMS,
-    super::key::CADENCES_HEARD,
-];
+pub const KINDS: &[MemoryKind] =
+    &[super::bass::BASS_HELD, super::key::KEY_HELD, super::key::OPEN_ITEMS, super::key::CADENCES_HEARD];
 
 /// The values of each kind's parameters, in the order of `KINDS`.
 #[derive(Clone, Debug, PartialEq)]

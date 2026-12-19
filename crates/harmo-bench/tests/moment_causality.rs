@@ -19,16 +19,11 @@
 //! slice taken away and the analysis cut to what the search had stored by then (`Analysis::heard_by`). The two must
 //! be the same, and reading from what has been heard must not panic.
 //!
-//! Two more tests check the same with the settings of the search that holds hypotheses by evidence, as the round's
-//! combined build runs it, and with those of the search that holds a listener state (`--listener-state 1`); they
-//! are slow, so they run only with `HARMO_EVIDENCE_TESTS` set.
+//! The tests are slow, so they run only with `HARMO_EVIDENCE_TESTS` set.
 //!
 //! The pieces come from `data/`, which `tools/prepare_corpus.py` writes. Without it the test does nothing.
 
-use crate::common::{
-    PIECES, Setup, corpus_manifest, default_setup, evidence_setup, is_evidence_run, listener_setup,
-    listener_states_setup, read_piece,
-};
+use crate::common::{PIECES, Setup, corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::config::OfferConfig;
@@ -48,27 +43,8 @@ const LISTED: usize = 3;
 
 #[test]
 fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice() {
-    assert_moment_causality(default_setup);
-}
-
-#[test]
-fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_held_by_evidence() {
-    if is_evidence_run("moment causality when held by evidence") {
-        assert_moment_causality(evidence_setup);
-    }
-}
-
-#[test]
-fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_holding_a_listener_state() {
-    if is_evidence_run("moment causality when holding a listener state") {
+    if is_evidence_run("moment causality") {
         assert_moment_causality(listener_setup);
-    }
-}
-
-#[test]
-fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_offered_by_the_listener_states() {
-    if is_evidence_run("moment causality when offered by the listener states") {
-        assert_moment_causality(listener_states_setup);
     }
 }
 

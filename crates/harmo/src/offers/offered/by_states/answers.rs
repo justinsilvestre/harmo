@@ -1,4 +1,4 @@
-//! The other answers to the open questions that a reading offered in the search that holds a listener state holds
+//! The other answers to the open questions that a reading offered in the search holds
 //! as one reading (docs/design/listener-state.md, decision 1: an open question is one reading, offered both ways).
 //! Each answer names the same chord, or the same harmony, as the reading it answers, and is offered right after it.
 
@@ -8,7 +8,7 @@ use crate::heard::Heard;
 use crate::memory::key::play::KeyPlay;
 use crate::offers::added::rootless::rootless_spelling;
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::OFFER_RULES;
+use crate::offers::offer::COMMON_CHORD_BEFORE_SIGN;
 use crate::offers::offer::common_chord::common_chord_readings;
 use crate::offers::offer::pool::OfferPool;
 use crate::pitch::Tpc;
@@ -25,7 +25,7 @@ pub fn open_answers(
     (config, pool): (&OfferConfig, &OfferPool),
     (holder, label): (KeyHypothesisId, Label),
 ) -> Vec<(Label, &'static str)> {
-    let pivots = match is_on(config, "offer.common_chord_before_sign") {
+    let pivots = match config.common_chord_before_sign {
         true => common_chord_readings(heard, pool.futures(), &(holder, label)),
         false => Vec::new(),
     };
@@ -34,7 +34,7 @@ pub fn open_answers(
         (dominant_spelling(heard, &label), "open.dominant"),
         (parallel_mode(heard, holder, &label), "open.parallel_mode"),
     ];
-    let pivots = pivots.into_iter().map(|pivot| (Some(pivot), "offer.common_chord_before_sign"));
+    let pivots = pivots.into_iter().map(|pivot| (Some(pivot), COMMON_CHORD_BEFORE_SIGN));
     answers.into_iter().chain(pivots).filter_map(|(answer, source)| Some((answer?, source))).collect()
 }
 
@@ -100,8 +100,4 @@ fn named_in(key: Key, chord: Chord, bass: Tpc, goal: Option<Key>) -> Option<Labe
     });
     let function = diatonic.or(other)?;
     Some(Label::new(function.key, function.tonicized, chord, bass))
-}
-
-fn is_on(config: &OfferConfig, id: &str) -> bool {
-    OFFER_RULES.iter().position(|rule| rule.id == id).is_some_and(|index| config.offers_by(index))
 }

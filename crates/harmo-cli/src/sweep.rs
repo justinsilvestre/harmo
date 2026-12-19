@@ -1,4 +1,4 @@
-//! `harmo sweep`: evaluates the weight settings that a sweep file lists, and saves them best first.
+//! `harmo sweep`: evaluates the settings that a sweep file lists, and saves them best first.
 
 use crate::args::Args;
 use crate::config::eval_config;
@@ -19,12 +19,12 @@ pub fn run(args: &Args) -> Result<(), String> {
     let started = Instant::now();
     let mut progress = |done: usize, total: usize, result: &SweepResult| {
         let elapsed = started.elapsed().as_secs_f64();
-        println!("[{done}/{total} {elapsed:.1}s] objective {:.4}  {:?}", result.objective, result.weights);
+        println!("[{done}/{total} {elapsed:.1}s] objective {:.4}  {:?}", result.objective, result.overrides);
     };
     let results = run_sweep(&spec, &default_rules(), &pieces, &config, &mut progress)?;
     println!("\nbest settings:");
     for result in results.iter().take(10) {
-        println!("{:.4}  {:?}", result.objective, result.weights);
+        println!("{:.4}  {:?}", result.objective, result.overrides);
     }
     let path = PathBuf::from(format!("runs/sweep-{}.json", now()));
     let text = serde_json::to_string_pretty(&results).map_err(|e| e.to_string())?;

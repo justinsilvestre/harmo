@@ -1,4 +1,4 @@
-//! End-to-end tests of `explain --trace`: that what the trace says of a reading agrees with what the listener engine
+//! End-to-end tests of `explain --trace`: that what the trace says of a reading agrees with what the engine
 //! held and offered, on the test fixtures, and that recording it changes nothing the search does.
 
 use harmo::engine::search::analyze;
@@ -27,11 +27,11 @@ const FIXTURES: [&str; 2] = ["cadence.musicxml", "modulation.musicxml"];
 const EARLY_LAG: f64 = 2.0;
 
 pub fn listener_args() -> Args {
-    let words = ["explain", "--listener-state", "1", "--offer-by-states", "1"];
+    let words = ["explain"];
     Args::parse(words.into_iter().map(String::from))
 }
 
-/// The fixture read and searched by the listener engine, its readings offered as the bench judges them.
+/// The fixture read and searched by the engine, its readings offered as the bench judges them.
 pub fn searched(fixture: &str) -> (Score, ScoreSearch) {
     let path = format!("{}/../../tests/fixtures/{fixture}", env!("CARGO_MANIFEST_DIR"));
     let score = read_score(Path::new(&path)).unwrap();

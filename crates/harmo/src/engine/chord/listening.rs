@@ -1,4 +1,4 @@
-//! What a listener holds of a chord besides its members and bass, for the search that holds a listener state
+//! What a listener holds of a chord besides its members and bass, for the search
 //! (docs/design/listener-state.md, "Chords"): the notes outside the chord whose kind their leaving has not yet
 //! shown, and a change of chord in play over a bass that may yet show it to be an embellishing chord.
 

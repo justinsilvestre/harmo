@@ -5,14 +5,14 @@ use crate::bootstrap::{Interval, RESAMPLES, SEED, bootstrap_statistic};
 use crate::committed_key_counts::{CommittedKeyCounts, KeyAtTime};
 use crate::report::SetRecord;
 use crate::runner::PieceResult;
-use harmo::offers::committed_key::KEY_BELIEFS;
+use harmo::offers::committed_key::KEY_ORDERS;
 
-/// Prints, for each set, the present key at the time and the committed key under each belief.
+/// Prints, for each set, the present key at the time and the committed key in each order.
 pub fn print_committed_keys(sets: &[SetRecord], results: &[PieceResult]) {
     println!(
         "\n{:<28} {:<10} {:>9} {:>10} {:>9} {:>7} {:>7}  differences from the present, 95%: key right, key \
          acceptable, changes per bar, undone per bar",
-        "committed key at the time", "belief", "key right", "acceptable", "changes", "undone", "share"
+        "committed key at the time", "order", "key right", "acceptable", "changes", "undone", "share"
     );
     for set in sets {
         let members: Vec<&CommittedKeyCounts> = results
@@ -31,11 +31,11 @@ fn print_set(name: &str, members: &[&CommittedKeyCounts]) {
     let mut total = CommittedKeyCounts::default();
     members.iter().for_each(|m| total.merge(m));
     println!("{name:<28} {:<10} {}", "present", cells(&total.present, total.bars));
-    for (index, belief) in KEY_BELIEFS.iter().enumerate() {
+    for (index, order) in KEY_ORDERS.iter().enumerate() {
         let pieces: Vec<Vec<f64>> = members.iter().map(|m| paired(m, index)).collect();
         let intervals = bootstrap_statistic(&pieces, (RESAMPLES, SEED), differences);
         let committed = cells(&total.committed[index], total.bars);
-        println!("{:<28} {:<10} {committed}  {}", "", belief.name(), describe(&intervals));
+        println!("{:<28} {:<10} {committed}  {}", "", order.name(), describe(&intervals));
     }
 }
 
@@ -53,7 +53,7 @@ fn cells(counts: &KeyAtTime, bars: u64) -> String {
     )
 }
 
-/// The bars of a piece, then the present counts and those of the committed key under belief `index`.
+/// The bars of a piece, then the present counts and those of the committed key in order `index`.
 fn paired(counts: &CommittedKeyCounts, index: usize) -> Vec<f64> {
     let present = counts.present.values();
     let committed = counts.committed[index].values();

@@ -10,22 +10,16 @@
 //! and the cadence readings the beam implies) is listed by the slice whose beam it is read from. Wherever that slice ends at least the offer lag before the cut, the
 //! two runs must list the same. A difference means some post-pass used music that had not been heard.
 //!
-//! Two more tests check the same with the settings of the search that holds hypotheses by evidence, as the round's
-//! combined build runs it, and with those of the search that holds a listener state (`--listener-state 1`); they
-//! are slow, so they run only with `HARMO_EVIDENCE_TESTS` set.
+//! The tests are slow, so they run only with `HARMO_EVIDENCE_TESTS` set.
 //!
 //! The pieces come from `data/`, which `tools/prepare_corpus.py` writes. Without it the test does nothing.
 
-use crate::common::{
-    PIECES, Setup, corpus_manifest, default_setup, evidence_setup, is_evidence_run, listener_setup,
-    listener_states_setup, read_piece,
-};
-use harmo::engine::history::ReadingHistory;
+use crate::common::{PIECES, Setup, corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard as Moment;
 use harmo::heard::lagged_slice;
-use harmo::offers::committed_key::{KEY_BELIEFS, committed_keys};
+use harmo::offers::committed_key::{KEY_ORDERS, committed_keys};
 use harmo::offers::config::OfferConfig;
 use harmo::offers::layer::heard::layer_offers_at;
 use harmo::offers::offer::pool::OfferPool;
@@ -37,17 +31,13 @@ use harmo::output::cadences::offers::readings_in_beam;
 use harmo::output::key::status::key_status_output;
 use harmo::output::offered::moments::offered_moment;
 use harmo::output::offers::{OfferContext, offers_output};
-use harmo::output::rank_history::HistoryContext;
+use harmo::readers::cadence::reader::CadenceListener;
 use harmo::readers::modulation::key_changes;
-use harmo::readers::phrase::Evidence;
-use harmo::readers::phrase::held::ending_slices_held;
-use harmo::readers::phrase::listener::hear_now;
-use harmo::readers::phrase::melody::melody_of;
+use harmo::readers::phrase::conditions::ending_slices_now;
 use harmo::score::model::{Offset, Score};
 use harmo::score::slicing::{Slice, slice_score};
 use harmo_bench::manifest::Manifest;
 use rayon::prelude::*;
-use serde_json::Value;
 use std::collections::BTreeMap;
 
 /// The most bars of a piece that are read, which keeps the test quick. Prefix invariance holds between
@@ -68,27 +58,8 @@ type Heard = BTreeMap<(usize, String), String>;
 
 #[test]
 fn what_is_heard_at_a_moment_does_not_depend_on_later_music() {
-    assert_prefix_invariance(default_setup);
-}
-
-#[test]
-fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_held_by_evidence() {
-    if is_evidence_run("prefix invariance when held by evidence") {
-        assert_prefix_invariance(evidence_setup);
-    }
-}
-
-#[test]
-fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_holding_a_listener_state() {
-    if is_evidence_run("prefix invariance when holding a listener state") {
+    if is_evidence_run("prefix invariance") {
         assert_prefix_invariance(listener_setup);
-    }
-}
-
-#[test]
-fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_offered_by_the_listener_states() {
-    if is_evidence_run("prefix invariance when offered by the listener states") {
-        assert_prefix_invariance(listener_states_setup);
     }
 }
 
@@ -193,16 +164,12 @@ struct Context<'a> {
     config: &'a OfferConfig,
 }
 
-/// The reading held after each slice, with its cadences, phrase endings and key changes.
+/// The reading held after each slice, with its cadences and key changes.
 fn held(run: &Context, heard: &mut Heard) {
     let (analysis, slices) = (run.analysis, run.slices);
     let context = CadenceContext { score: run.score, slices, analysis, config: run.config };
     let cadences = cadences_held_by_slice(&context);
-    let melody = melody_of(run.score);
-    let moments =
-        Moment::moments(analysis, slices, 0.0).map(|moment| moment.with_score(&melody, &run.score.measures));
-    let endings = ending_slices_held(moments, &cadences, Evidence::ALL);
-    for at in 0..slices.len() {
+    for (at, held_cadences) in cadences.iter().enumerate().take(slices.len()) {
         let segments = Moment::at(analysis, slices, at, 0.0).held_reading();
         let readings: Vec<String> = segments
             .iter()
@@ -219,8 +186,7 @@ fn held(run: &Context, heard: &mut Heard) {
             .collect();
         let labels: Vec<_> = segments.iter().map(|s| s.label).collect();
         heard.insert((at, "held reading".into()), readings.join(", "));
-        heard.insert((at, "held cadences".into()), format!("{:?}", cadences[at]));
-        heard.insert((at, "held phrase endings".into()), format!("{:?}", endings[at]));
+        heard.insert((at, "held cadences".into()), format!("{held_cadences:?}"));
         heard.insert((at, "held key changes".into()), format!("{:?}", key_changes(&labels)));
     }
 }
@@ -228,19 +194,11 @@ fn held(run: &Context, heard: &mut Heard) {
 /// The readings offered for each slice, its key status, and the cadence readings that the beam implies
 /// for it, each read from the beam the offer lag after the slice.
 fn offered(run: &Context, heard: &mut Heard) {
-    let no_histories: [ReadingHistory; 0] = [];
     for at in 0..run.slices.len() {
         let beam = lagged_slice(run.slices, at, run.config.offer_lag);
-        let history = HistoryContext { at, score: run.score, slices: run.slices, analysis: run.analysis };
         let moment = Moment::at(run.analysis, run.slices, at, run.config.offer_lag);
-        let context = OfferContext {
-            heard: &moment,
-            history: &history,
-            histories: &no_histories,
-            rules: run.rules,
-            config: run.config,
-        };
-        let offers = without_rank_histories(serde_json::to_value(offers_output(&context)).unwrap());
+        let context = OfferContext { heard: &moment, score: run.score, rules: run.rules, config: run.config };
+        let offers = serde_json::to_value(offers_output(&context)).unwrap();
         heard.insert((beam, slice_kind("offers", at)), offers.to_string());
         let status = serde_json::to_value(key_status_output(&context)).unwrap();
         heard.insert((beam, slice_kind("key status", at)), status.to_string());
@@ -254,14 +212,13 @@ fn offered(run: &Context, heard: &mut Heard) {
 /// after the slice.
 fn settled_offers(run: &Context, heard: &mut Heard) {
     let lag = run.config.settled_lag;
-    let melody = melody_of(run.score);
     let settled = run.config.settled();
     for at in 0..run.slices.len() {
         let beam = lagged_slice(run.slices, at, lag);
         let moment = Moment::through(run.analysis, run.slices, at, beam);
         let offered = OfferPool::heard(&moment).map(|pool| offered_from(&moment, &pool, &settled));
         heard.insert((beam, slice_kind("settled offers", at)), format!("{offered:?}"));
-        let moment = moment.with_score(&melody, &run.score.measures);
+        let moment = moment.with_bars(&run.score.measures);
         let closure: Vec<_> = hear_offered(std::iter::once(moment), run.config)[0]
             .iter()
             .map(|hearing| (hearing.cadence, hearing.ends_phrase))
@@ -289,14 +246,15 @@ fn figure_offers(run: &Context, heard: &mut Heard) {
     }
 }
 
-/// The committed key at the time of each slice under each belief, read from the beam the offer lag after it.
+/// The committed key at the time of each slice in each order, read from the beam the offer lag after it.
 fn committed(run: &Context, heard: &mut Heard) {
-    let margins = (run.config.offer_lag, run.config.interpretive_margin);
-    for belief in KEY_BELIEFS {
-        for (at, held) in committed_keys(run.analysis, run.slices, margins, belief).iter().enumerate() {
+    for order in KEY_ORDERS {
+        for (at, held) in
+            committed_keys(run.analysis, run.slices, run.config.offer_lag, order).iter().enumerate()
+        {
             let beam = lagged_slice(run.slices, at, run.config.offer_lag);
-            let kind = slice_kind(&format!("committed key ({})", belief.name()), at);
-            heard.insert((beam, kind), format!("{:?}", held.map(|h| (h.key, h.belief))));
+            let kind = slice_kind(&format!("committed key ({})", order.name()), at);
+            heard.insert((beam, kind), format!("{:?}", held.map(|h| (h.key, h.holders))));
         }
     }
 }
@@ -304,20 +262,21 @@ fn committed(run: &Context, heard: &mut Heard) {
 /// The cadences and phrase endings heard at the moment, each by the slice whose beam hears it.
 fn heard_now(run: &Context, heard: &mut Heard) {
     let lag = run.config.offer_lag;
-    let melody = melody_of(run.score);
     let moments = Moment::moments(run.analysis, run.slices, lag);
-    let moments = moments.map(|moment| moment.with_score(&melody, &run.score.measures));
-    let now = hear_now(moments, lag, &[Evidence::ALL]);
-    for cadence in &now.cadences {
+    let moments = moments.map(|moment| moment.with_bars(&run.score.measures));
+    let mut listener = CadenceListener::default();
+    let cadences: Vec<_> = moments.filter_map(|moment| listener.hear(&moment, lag)).collect();
+    for cadence in &cadences {
         let entry = heard
             .entry((lagged_slice(run.slices, cadence.slice, lag), "cadence heard now".into()))
             .or_default();
         entry.push_str(&format!("{cadence:?} "));
     }
-    for ending in &now.endings[0] {
-        let moment = slice_ending_by(run.slices, ending.time);
-        let entry = heard.entry((moment, "phrase ending heard now".into())).or_default();
-        entry.push_str(&format!("{} {:?} ", ending.slice, ending.ending.findings));
+    for ending in ending_slices_now(Moment::moments(run.analysis, run.slices, lag), lag) {
+        let entry = heard
+            .entry((lagged_slice(run.slices, ending, lag), "phrase ending heard now".into()))
+            .or_default();
+        entry.push_str(&format!("{ending} "));
     }
     for at in 0..run.slices.len() {
         heard.entry((at, "cadence heard now".into())).or_default();
@@ -325,32 +284,7 @@ fn heard_now(run: &Context, heard: &mut Heard) {
     }
 }
 
-/// Returns the first slice that ends at or after `time`, or the last slice.
-fn slice_ending_by(slices: &[Slice], time: f64) -> usize {
-    let before = slices.partition_point(|s| s.start + s.duration < time - 1e-6);
-    before.min(slices.len() - 1)
-}
-
 /// Names a report about slice `at` read from a later beam.
 fn slice_kind(kind: &str, at: usize) -> String {
     format!("{kind} of slice {at}")
-}
-
-/// Removes the rank histories, which follow a reading through later beams by design.
-fn without_rank_histories(mut value: Value) -> Value {
-    match &mut value {
-        Value::Object(map) => {
-            map.remove("rank_history");
-            for item in map.values_mut() {
-                *item = without_rank_histories(item.take());
-            }
-        }
-        Value::Array(items) => {
-            for item in items.iter_mut() {
-                *item = without_rank_histories(item.take());
-            }
-        }
-        _ => {}
-    }
-    value
 }

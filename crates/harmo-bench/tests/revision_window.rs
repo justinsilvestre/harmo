@@ -3,7 +3,7 @@ use harmo::engine::layers::Store;
 use harmo::engine::model::ChordHypothesisId;
 use harmo::engine::model::Function;
 use harmo::engine::model::KeyHypothesisId;
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::{Config, analyze};
 use harmo::rules::default_rules;
 use harmo::score::musicxml::read_score;
@@ -21,14 +21,7 @@ fn store(parents: &[&[Option<u32>]]) -> Store<Function, ChordHypothesisId> {
         for parent in *slice {
             let parent = parent.map_or(HypothesisId::NONE, HypothesisId::new);
             let unit = Function::diatonic(Key::parse("C", "major").unwrap());
-            store.push(Hypothesis {
-                parent,
-                previous: parent,
-                reads: HypothesisId::NONE,
-                unit,
-                score: 0.0,
-                admitted: None,
-            });
+            store.push(Hypothesis { parent, previous: parent, reads: HypothesisId::NONE, unit });
         }
     }
     store
@@ -69,7 +62,7 @@ fn the_window_of_a_piece_lies_within_the_piece() {
         read_score(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/cadence.musicxml")))
             .unwrap();
     let slices = slice_score(&score);
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let window = revision_window(&analyze(&slices, &rules, &Config::default()), &slices).unwrap();
     assert!((0.0..=score.end()).contains(&window));
 }

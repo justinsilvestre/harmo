@@ -7,7 +7,7 @@ import type { Heard } from "./heard";
 import type { Lane, LaneBox } from "./lane";
 import { laneContentsAt } from "./laneContentsAt";
 
-/** The documents of a few pieces, each under the default search and the listener-state search (`npm run key-lane-pieces`). */
+/** The documents of a few pieces, (`npm run key-lane-pieces`). */
 const documents = Object.entries(pieces as unknown as Record<string, AnalysisDocument>);
 
 const laneOf = (lanes: Lane[], id: string) => lanes.find((lane) => lane.id === id)!.rows.flat();
@@ -64,7 +64,7 @@ describe.each(documents)("%s", (_, document) => {
 });
 
 test("the pieces have Roman numerals in keys other than the key held, so the check is not empty", () => {
-  const [, document] = documents.find(([name]) => name === "chorale001 listener")!;
+  const [, document] = documents.find(([name]) => name === "chorale001")!;
   const listening = listeningOf(document)!;
   const numerals = laneOf(laneContentsAt(document, { listening, slice: 20 }), "numerals");
   expect(new Set(numerals.map((box) => box.reading?.key)).size).toBeGreaterThan(2);

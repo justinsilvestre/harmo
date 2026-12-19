@@ -5,4 +5,3 @@ pub mod footing;
 pub mod onset;
 pub mod relation;
 pub mod split;
-pub mod survival;

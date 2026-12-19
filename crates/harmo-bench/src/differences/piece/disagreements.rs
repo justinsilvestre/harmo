@@ -90,12 +90,8 @@ fn add_outcome(tally: &mut ClassTally, outcome: &Outcome) {
     for reason in &outcome.missing {
         match *reason {
             MissingReason::Unproducible => tally.missing_unproducible += 1,
-            MissingReason::OutsideBeam(absence) => tally.add_absence(absence),
-            MissingReason::BelowCutoff(place) => {
-                tally.missing_below_cutoff += 1;
-                tally.below_cutoff_rank += place.rank as u64;
-                tally.below_cutoff_gap += place.shortfall as f64;
-            }
+            MissingReason::Held => tally.missing_held += 1,
+            MissingReason::NeverHeld => tally.missing_never_held += 1,
         }
     }
 }

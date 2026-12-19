@@ -1,4 +1,4 @@
-//! How two bench runs differ apart from the engine: their settings, weights, parameters, sets and pieces, and
+//! How two bench runs differ apart from the engine: their settings, rule switches, parameters, sets and pieces, and
 //! which of those differences change what the checks judge, so that the runs cannot be compared.
 
 use super::report::RunRecord;
@@ -58,7 +58,7 @@ pub fn differences<V: Copy + Into<f64>>(
 /// What this run was made with, to compare with a saved run.
 pub struct ThisRun<'a> {
     pub settings: &'a BTreeMap<String, f64>,
-    pub weights: &'a BTreeMap<String, f32>,
+    pub switches: &'a BTreeMap<String, bool>,
     pub params: &'a BTreeMap<String, f64>,
     /// The sets evaluated, as expanded from the command line.
     pub sets: &'a [String],
@@ -68,7 +68,7 @@ pub struct ThisRun<'a> {
 /// How a previous run differs from this one apart from the engine's code.
 pub struct RunComparison {
     pub settings: Vec<Difference>,
-    pub weights: Vec<Difference>,
+    pub switches: Vec<Difference>,
     pub params: Vec<Difference>,
     /// The sets evaluated before and now, where they differ.
     pub sets: Option<(Vec<String>, Vec<String>)>,
@@ -89,7 +89,7 @@ impl RunComparison {
         let now_pieces: BTreeSet<&str> = now.pieces.iter().copied().collect();
         RunComparison {
             settings: differences(&previous.settings, now.settings),
-            weights: differences(&previous.weights, now.weights),
+            switches: differences(&previous.switches, now.switches),
             params: differences(&previous.params, now.params),
             sets,
             new_pieces: now_pieces.difference(&before_pieces).map(|id| id.to_string()).collect(),
@@ -116,7 +116,7 @@ impl RunComparison {
                 format!("setting {}{mark}", d.text())
             })
             .collect();
-        lines.extend(self.weights.iter().map(|d| format!("weight {}", d.text())));
+        lines.extend(self.switches.iter().map(|d| format!("rule switch {}", d.text())));
         lines.extend(self.params.iter().map(|d| format!("parameter {}", d.text())));
         if let Some((before, now)) = &self.sets {
             lines.push(format!("sets: {} before, {} now", before.join(" "), now.join(" ")));

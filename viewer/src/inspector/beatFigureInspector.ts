@@ -6,22 +6,17 @@ import { readingInKey } from "../wording/readingWords";
 import type { InspectorContext } from "./inspectorContext";
 import { offeredSection } from "./offeredSection";
 import { chordLine, section } from "./parts";
-import { rulesSection } from "./rulesSection";
 
 /**
  * Builds the inspector's sections for a figure heard at the beat: what it is, the reading whose harmony it
- * belongs to, the readings offered beside it, and the rules behind the reading that holds the harmony.
+ * belongs to and the readings offered beside it.
  */
 export function beatFigureSections(
-  context: InspectorContext,
   figure: ChordOffer,
   place: string,
   offered: HTMLElement,
 ): Node[] {
   const heard = figure.heard_as ?? figure.held_by;
-  const rules = rulesSection(context.catalog, figure.trace);
-  rules.querySelector("h3")!.textContent =
-    `Rules behind ${readingInKey(figure.held_by)}, which holds this harmony`;
   return [
     el("h2", "", readingInKey(heard)),
     el("p", "insp-place", place),
@@ -29,7 +24,6 @@ export function beatFigureSections(
     el("p", "insp-status", beatFigureSentence(figure)),
     section(figureMeaning(figure)[0], [el("p", "", figureMeaning(figure)[1])]),
     offered,
-    rules,
   ].filter((node): node is HTMLElement => node !== null);
 }
 
@@ -52,5 +46,5 @@ export function beatInspector(context: InspectorContext, span: number, index: nu
       ),
   });
   const place = context.place({ time: segment.start, measure: segment.measure });
-  return beatFigureSections(context, figure, place, offered);
+  return beatFigureSections(figure, place, offered);
 }

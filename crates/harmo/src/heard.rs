@@ -1,7 +1,7 @@
 //! What the listener has heard at a moment, which is all that the readers after the search are given.
 //!
 //! The search ranks hypotheses slice by slice, so its beam after a slice was built from the music up to
-//! that slice. The readers that run after it (the cadence detector, the phrase reader, key changes,
+//! that slice. The readers that run after it (the cadence detector, the phrase endings, key changes,
 //! offered readings and what is held at each moment) work moment by moment, and each moment hands them a
 //! `Heard`: the slices up to the moment and those that begin within the lag after it, the beams after
 //! them, and the hypotheses those beams hold. Nothing later can be reached through it. The settled
@@ -10,20 +10,18 @@
 
 use crate::engine::finding::Finding;
 use crate::engine::history::segment_at;
-use crate::engine::key::contexts::KeyHistory;
+use crate::engine::key::history::KeyHistory;
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::merged::MergedHearings;
 use crate::engine::model::{Function, KeyHypothesisId, KeySegment};
-use crate::engine::path::{SegmentReading, segment_covering, segments_ending_after, segments_of};
+use crate::engine::path::{SegmentReading, parted_at, segment_covering, segments_ending_after, segments_of};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Analysis;
-use crate::engine::trace::difference::{RuleDifference, trace_difference};
-use crate::engine::trace::{Contribution, trace_findings, trace_segment};
+use crate::engine::trace::trace_findings;
 use crate::memory::bass::BassMemory;
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::KeysNow;
 use crate::offers::offer::pool::SharedPools;
-use crate::readers::phrase::melody::MelodyNote;
 use crate::score::model::Measure;
 use crate::score::model::Offset;
 use crate::score::slicing::Slice;
@@ -35,8 +33,8 @@ use crate::theory::label::Label;
 pub struct Heard<'a> {
     analysis: &'a Analysis,
     slices: &'a [Slice],
-    /// The slices the search read, which only `trace` and `trace_difference` pass on, so that they score
-    /// each rule again as the search scored it (see `trace`).
+    /// The slices the search read, which only `findings` and `parted` pass on, so that each rule runs again as the
+    /// search ran it (see `findings`).
     searched: &'a [Slice],
     now: usize,
     /// Whether the last slice heard ends the piece, so that the listener knows the music to be over.
@@ -45,9 +43,7 @@ pub struct Heard<'a> {
     stored: u32,
     /// When the last slice heard ends.
     end: f64,
-    /// The melody notes begun by then (see `with_score` and `with_bars`), as the score writes them.
-    melody: &'a [MelodyNote],
-    /// The bars begun by then (see `with_score` and `with_bars`).
+    /// The bars begun by then (see `with_bars`).
     bars: &'a [Measure],
 }
 
@@ -63,25 +59,15 @@ impl<'a> Heard<'a> {
         let stored = key.slice_starts.get(last + 1).copied().unwrap_or(key.hypotheses.len() as u32);
         let is_over = last + 1 == slices.len();
         let end = slices.get(last + 1).map_or(slices[last].start + slices[last].duration, |next| next.start);
-        let (melody, bars) = (&[][..], &[][..]);
-        Heard {
-            analysis,
-            slices: &slices[..=last],
-            searched: slices,
-            now,
-            is_over,
-            stored,
-            end,
-            melody,
-            bars,
-        }
+        let bars = &[][..];
+        Heard { analysis, slices: &slices[..=last], searched: slices, now, is_over, stored, end, bars }
     }
 
     /// Returns what had been heard at the same moment once only `lag` quarter notes more had begun,
     /// which is never more than has been heard now.
     pub fn earlier(&self, lag: f64) -> Heard<'a> {
         let last = lagged_slice(self.searched, self.now, lag).min(self.last());
-        Heard { melody: &[], bars: &[], ..Heard::through(self.analysis, self.searched, self.now, last) }
+        Heard { bars: &[], ..Heard::through(self.analysis, self.searched, self.now, last) }
     }
 
     /// Returns what has been heard at each slice in turn, `lag` quarter notes after it begins.
@@ -94,27 +80,8 @@ impl<'a> Heard<'a> {
         Heard { bars: &bars[..bars.partition_point(|bar| self.is_begun(bar.start))], ..self }
     }
 
-    /// Adds the score's melody and bars, of which only those begun by the end of the last slice heard are kept.
-    pub fn with_score(self, melody: &'a [MelodyNote], bars: &'a [Measure]) -> Heard<'a> {
-        let melody = &melody[..melody.partition_point(|note| self.is_begun(note.onset))];
-        Heard { melody, ..self.with_bars(bars) }
-    }
-
     fn is_begun(&self, start: f64) -> bool {
         start < self.end - 1e-6
-    }
-
-    /// The melody notes begun so far, in order. A note still sounding is cut off at the end of the music heard.
-    pub fn melody_note(&self, index: usize) -> Option<MelodyNote> {
-        let note = *self.melody.get(index)?;
-        let is_cut = note.onset + note.duration > self.end;
-        Some(if is_cut { MelodyNote { duration: self.end - note.onset, ..note } } else { note })
-    }
-
-    /// The phrase (see `Slice::phrase`) of the music that begins where the music heard ends, which counts
-    /// the fermatas whose notes have been released by then; none once the piece is over.
-    pub fn next_phrase(&self) -> Option<usize> {
-        (!self.is_over).then(|| self.searched[self.slices.len()].phrase)
     }
 
     /// The bars begun so far, each with its written length.
@@ -162,11 +129,6 @@ impl<'a> Heard<'a> {
         self.analysis.layers.key.ranking(self.checked(after))
     }
 
-    /// Returns the hypotheses held beside the beam after slice `after` at another level of detail.
-    pub fn detail(&self, after: usize) -> Option<Ranking<Function>> {
-        self.analysis.layers.key.detail(self.checked(after))
-    }
-
     /// Returns what the listener holds as the bass at slice `at`, which must have been heard.
     pub fn bass_memory(&self, at: usize) -> Option<BassMemory> {
         self.analysis.layers.bass.get(self.checked(at)).copied()
@@ -181,7 +143,7 @@ impl<'a> Heard<'a> {
     /// once the piece is over, the hypothesis ranked first at the end.
     pub fn held_after(&self, at: usize) -> Option<KeyHypothesisId> {
         let is_end = self.is_over && at == self.last();
-        let top = self.analysis.settled.first().map(|&(hypothesis, _)| hypothesis).filter(|_| is_end);
+        let top = self.analysis.settled.first().copied().filter(|_| is_end);
         top.or_else(|| self.beam(at)?.first())
     }
 
@@ -210,7 +172,7 @@ impl<'a> Heard<'a> {
         starts.partition_point(|&start| start <= self.stored(hypothesis).0).saturating_sub(1)
     }
 
-    /// The keys in play at a hypothesis heard's slice, where the search that holds a listener state worked them out.
+    /// The keys in play at a hypothesis heard's slice, where the search worked them out.
     pub fn keys_in_play(&self, hypothesis: KeyHypothesisId) -> Option<KeysNow> {
         self.analysis.layers.key_memory.keys_now(self.stored(hypothesis))
     }
@@ -219,13 +181,6 @@ impl<'a> Heard<'a> {
     pub fn first_stored_after(&self, at: usize) -> u32 {
         let key = &self.analysis.layers.key;
         key.slice_starts.get(at + 1).copied().unwrap_or(self.stored).min(self.stored)
-    }
-
-    /// The score of the interpretation that ends in a hypothesis heard.
-    #[track_caller]
-    pub fn score(&self, hypothesis: KeyHypothesisId) -> f32 {
-        crate::engine::unscored::touched("history score");
-        self.analysis.layers.score(self.stored(hypothesis))
     }
 
     /// The segment that a hypothesis heard ends in.
@@ -272,29 +227,18 @@ impl<'a> Heard<'a> {
         (!is_first).then(|| KeyHistory::new(layers, self.slices, previous).remembered())
     }
 
-    /// Each rule's contribution to a segment of a hypothesis heard, as the search scored it. The search
-    /// gave its rules the whole score, and each rule keeps to the music up to two quarter notes past the
-    /// slice it scores, so a trace scores them again on the same slices.
-    pub fn trace(&self, rules: &RuleSet, segment: &SegmentReading) -> Vec<Contribution> {
-        self.stored(segment.hypothesis);
-        trace_segment(self.analysis, self.searched, rules, segment)
-    }
-
-    /// What the rules that report findings found in a segment of a hypothesis heard by now (see `trace`).
+    /// What the rules that report findings found in a segment of a hypothesis heard by now. The search gave its
+    /// rules the whole piece, and each rule keeps to the music up to two quarter notes past the slice it reads,
+    /// so the rules run again on the same slices.
     pub fn findings(&self, rules: &RuleSet, segment: &SegmentReading) -> Vec<Finding> {
         let last = self.stored(segment.hypothesis);
         trace_findings(&self.analysis.layers, (self.searched, segment.slices), rules, last)
     }
 
-    /// The rules that score two hypotheses heard differently, and when their readings parted, from their
-    /// traces (see `trace`).
-    pub fn trace_difference(
-        &self,
-        rules: &RuleSet,
-        (first, second): (KeyHypothesisId, KeyHypothesisId),
-    ) -> (Vec<RuleDifference>, Option<f64>) {
+    /// Where the readings of two hypotheses heard part (see `parted_at`).
+    pub fn parted(&self, (first, second): (KeyHypothesisId, KeyHypothesisId)) -> Option<f64> {
         let pair = (self.stored(first), self.stored(second));
-        trace_difference(self.analysis, self.searched, rules, pair)
+        parted_at(self.analysis, self.searched, pair)
     }
 
     fn checked(&self, slice: usize) -> usize {

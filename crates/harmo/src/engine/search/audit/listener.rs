@@ -1,9 +1,8 @@
-//! What the search that holds a listener state (`Config::listener_state`) did after a slice with the hypotheses
+//! What the search's listener state did after a slice with the hypotheses
 //! that came through the tests of evidence: which the opening key ruled out, which state each left, which were
 //! held and which were merged into one held for the same state. Tests read it with the stored layers to check
 //! the design's properties (see `properties`).
 
-use crate::engine::merged::Merged;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::listener::merge::opening_merged;
 use crate::engine::search::listener::opening::{RuledOut, Stated};
@@ -22,10 +21,10 @@ pub struct StatedRecord {
     /// Whether it opens a segment at the slice.
     pub opens: bool,
     /// The histories merged into it where its segment opens, before it met the others of its state.
-    pub opening_merged: Vec<Merged>,
+    pub opening_merged: Vec<KeyHypothesisId>,
 }
 
-/// What the listener-state search did after one slice.
+/// What the search did after one slice.
 #[derive(Clone, Debug, Default)]
 pub struct ListenerRecord {
     /// How many hypotheses came to it from the tests of evidence.

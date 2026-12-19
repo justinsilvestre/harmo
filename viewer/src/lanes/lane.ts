@@ -15,7 +15,7 @@ export interface LaneBox {
   /** True when the label is open to interpretation; the view adds a "?" to it. */
   uncertain: boolean;
   texture: "plain" | "hatched" | "dashed";
-  /** How a reading stands beside the one ranked first: level with it, close to it, or further behind. */
+  /** How a reading stands beside the one ranked first: held as it is, set beside it, or held another way. */
   strength?: "level" | "close" | "far";
   /** The box's place in a block of readings that together keep a span open to interpretation. */
   block?: "first" | "middle" | "last" | "only";

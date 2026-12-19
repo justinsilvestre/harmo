@@ -3,13 +3,13 @@
 use crate::args::Args;
 use crate::overrides::load_files;
 use harmo_bench::equivalence::{Credit, Equivalences};
-use harmo_bench::runner::{BenchPiece, EvalConfig};
+use harmo_bench::runner::EvalConfig;
 use harmo_bench::settings::{is_setting, set_setting, setting_names};
 
 /// Reads the engine, offer and judging settings that `bench` and the commands that search a score take.
 ///
-/// Each setting is taken from its option, as `--beam-margin 3`, or else from `--weights` or `--params`,
-/// as `"beam_margin": 3`, or else keeps its default.
+/// Each setting is taken from its option, as `--grid-times 1`, or else from `--params`,
+/// as `"grid_times": 1`, or else keeps its default.
 pub fn eval_config(args: &Args) -> Result<EvalConfig, String> {
     if args.has("detail") && args.positional(0).is_some_and(|value| value.parse::<f64>().is_ok()) {
         return Err("--detail takes no value".into());
@@ -17,9 +17,7 @@ pub fn eval_config(args: &Args) -> Result<EvalConfig, String> {
     let mut config = EvalConfig {
         equivalences: equivalences(args)?,
         measure_offer_delays: args.has("offer-delays"),
-        measure_calibration: args.has("calibration"),
         measure_cadences: args.has("cadences"),
-        before_piece: Some(install_probes),
         ..EvalConfig::default()
     };
     let in_files = load_files(args)?.into_iter().filter(|(name, _)| is_setting(name));
@@ -40,12 +38,6 @@ fn option_value(args: &Args, option: &str) -> Result<Option<f64>, String> {
         return Ok(Some(1.0));
     }
     args.number(option)
-}
-
-/// Gives the probe rules that the command line adds, if any, the expert labels of a piece about to be analyzed.
-fn install_probes(piece: &BenchPiece) {
-    harmo_probes::oracle::install(piece);
-    harmo_probes::expert_context::install(piece);
 }
 
 /// Returns every equivalence except those named by `--without-equivalence`.

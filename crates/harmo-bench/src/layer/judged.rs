@@ -19,7 +19,7 @@ use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
 use harmo::offers::beat_figure::triad_of;
-use harmo::offers::layer::heard::{layer_candidates, layer_offers_heard};
+use harmo::offers::layer::heard::layer_offers_heard;
 use harmo::offers::layer::{ChordName, LayerOffers};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::offered_from;
@@ -189,15 +189,10 @@ pub fn layer_readings_sourced(
     config: &EvalConfig,
     (whole, offers): (&[Label], &LayerOffers),
 ) -> (Vec<SourcedItem>, Vec<SourcedItem>, HeldReadings) {
-    let (Some(pool), Some((_, candidates))) =
-        (OfferPool::for_offers(heard, &config.offers), layer_candidates(heard, &config.offers))
-    else {
+    let Some(pool) = OfferPool::for_offers(heard, &config.offers) else {
         return (vec![], vec![], vec![]);
     };
-    let holders: Vec<(KeyHypothesisId, Option<Label>)> = match config.offers.offers_by_states(heard) {
-        true => pool.read_hypotheses().collect(),
-        false => candidates.into_iter().map(|n| (n, heard.reading_at(n, heard.now()))).collect(),
-    };
+    let holders: Vec<(KeyHypothesisId, Option<Label>)> = pool.read_hypotheses().collect();
     let held: Vec<Label> = holders.iter().filter_map(|(_, label)| *label).collect();
     let mut readings: Vec<Label> = Vec::new();
     for &label in held.iter().chain(whole) {
@@ -248,8 +243,8 @@ pub fn layer_readings_sourced(
 }
 
 /// Writes, where `HARMO_OFFER_SOURCES` names a directory, one line per chord offered by layer at each labelled frame:
-/// the frame, its place, the chord, the step that added it, its shortfall, whether only merged pasts hold it within
-/// the margin, whether the notes of the moment support its best holder's chord, and its verdict on the chord alone.
+/// the frame, its place, the chord, the step that added it, whether a hypothesis of the pool holds it, whether the notes
+/// of the moment support its first holder's chord, and its verdict on the chord alone.
 fn write_layer_sources(
     analysis: &Analysis,
     piece: &BenchPiece,
@@ -271,15 +266,12 @@ fn write_layer_sources(
     let by_frame = slice_values_by_frame(slices, count, &per_slice);
     let mut text = String::new();
     for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {
-        for (place, ((chord, source, shortfall, merged, support), verdict)) in
+        for (place, ((chord, source, held, support), verdict)) in
             by_frame[frame].iter().zip(&verdicts[frame]).enumerate()
         {
             let letter = crate::offered::lists::letter(verdict.chord);
-            let _ = writeln!(
-                text,
-                "{frame}\t{place}\t{}\t{source}\t{shortfall:.3}\t{merged}\t{support}\t{letter}",
-                chord.name()
-            );
+            let _ =
+                writeln!(text, "{frame}\t{place}\t{}\t{source}\t{held}\t{support}\t{letter}", chord.name());
         }
     }
     let _ = std::fs::write(format!("{dir}/{}.layer.tsv", piece.id), text);

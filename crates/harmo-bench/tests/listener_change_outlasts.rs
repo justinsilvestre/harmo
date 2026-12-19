@@ -5,7 +5,7 @@
 //! own, since the settings are seen by every search its process runs (`search::listener::alternative`). It reads the
 //! corpus in `data/` and passes without it.
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::holders::offered_at;
@@ -57,7 +57,7 @@ fn the_dominant_is_still_heard_through_the_german_sixth_of_k_333_iii_m63() {
 }
 
 /// The readings offered once settled at the slice that begins at `(bar, beat)` of the piece, heard up to the bar
-/// `until`, by the listener states with the settings on; `None` without the corpus.
+/// `until`, by the search; `None` without the corpus.
 fn offered_with_settings(id: &str, until: &str, (bar, beat): (&str, f64)) -> Option<Vec<Label>> {
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
@@ -66,20 +66,19 @@ fn offered_with_settings(id: &str, until: &str, (bar, beat): (&str, f64)) -> Opt
     let slices = slice_score(&score.heard_until(bar_start(until)));
     let at = slice_at(&slices, bar_start(bar) + beat - 1.0);
     let config = listener_config();
-    let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).expect("the rules build");
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     Some(offered_at(&analysis, &slices, at, &config.settled()))
 }
 
-/// The settings of `--listener-state 1 --offer-by-states 1 --listener-bass-after-rest 1 --listener-bass-heard 1
+/// The settings of `--listener-bass-after-rest 1 --listener-bass-heard 1
 /// --listener-change-outlasts 1`.
 fn listener_config() -> OfferConfig {
     let mut config = OfferConfig::default();
-    set_setting(&mut config, "listener_state", 1.0);
     set_setting(&mut config, "listener_bass_after_rest", 1.0);
     set_setting(&mut config, "listener_bass_heard", 1.0);
     set_setting(&mut config, "listener_change_outlasts", 1.0);
-    OfferConfig { offer_by_states: true, ..config }
+    config
 }
 
 fn slice_at(slices: &[Slice], start: f64) -> usize {

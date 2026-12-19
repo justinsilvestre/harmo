@@ -1,16 +1,12 @@
 //! The readings offered for a span's first slice, as the bench computes them:
 //! the joint list of whole readings, and the keys and chords offered one layer at a time.
 
-use super::analysis::{ReadingOutput, history_for, reading_output};
-use super::offer_detail::{DetailOutput, detail_output};
-use super::rank_history::{HistoryContext, RankChangeOutput};
+use super::analysis::{ReadingOutput, reading_output};
 use super::remembered::{RememberedOutput, remembered_output};
 use crate::engine::finding::Finding;
-use crate::engine::history::ReadingHistory;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::path::SegmentReading;
 use crate::engine::ruleset::RuleSet;
-use crate::engine::trace::Contribution;
 use crate::heard::Heard;
 use crate::offers::added::arpeggio::arpeggiated_bass;
 use crate::offers::added::figure::beat_figure;
@@ -23,10 +19,11 @@ use crate::offers::added::triad::triad_without_seventh;
 use crate::offers::beat_figure::triad_of;
 use crate::offers::config::OfferConfig;
 use crate::offers::layer::ChordName;
-use crate::offers::layer::heard::{layer_candidates, layer_offers_heard};
+use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::offered_holders;
 use crate::pitch::tpc_name;
+use crate::score::model::Score;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -35,34 +32,16 @@ use serde::Serialize;
 /// The settings that decide which readings are offered, as the bench takes them.
 #[derive(Serialize)]
 pub struct OfferSettings {
-    /// The most readings offered in the joint list, and in each layer.
-    pub count: usize,
-    /// How far below the best score a reading in the joint list may fall.
-    pub margin: f32,
     /// How many quarter notes after a slice begins its beam is read for the readings offered at the time.
     pub lag: f64,
     /// How many quarter notes after a slice begins its beam is read for the readings offered once settled,
     /// as the bench judges them.
     pub settled_lag: f64,
-    /// The largest shortfall of an offered key.
-    pub key_margin: f32,
-    /// The largest shortfall of an offered chord.
-    pub chord_margin: f32,
-    /// How far below the best score another reading marks a span as open to interpretation.
-    pub interpretive_margin: f32,
 }
 
 impl OfferSettings {
     pub fn of(config: &OfferConfig) -> OfferSettings {
-        OfferSettings {
-            count: config.offer_count,
-            margin: config.offer_margin,
-            lag: config.offer_lag,
-            settled_lag: config.settled_lag,
-            key_margin: config.key_offer_margin,
-            chord_margin: config.chord_offer_margin,
-            interpretive_margin: config.interpretive_margin,
-        }
+        OfferSettings { lag: config.offer_lag, settled_lag: config.settled_lag }
     }
 }
 
@@ -71,45 +50,31 @@ impl OfferSettings {
 pub struct OffersOutput {
     /// The slice whose beam offers them: the last one that begins within the lag of the slice.
     pub beam_slice: usize,
-    /// Whole readings, best first.
+    /// Whole readings, in offer order.
     pub joint: Vec<JointOfferOutput>,
-    /// Keys, smallest shortfall first.
+    /// Keys, in offer order.
     pub keys: Vec<KeyOfferOutput>,
-    /// Chords (root, quality and inversion), smallest shortfall first.
+    /// Chords (root, quality and inversion), in offer order.
     pub chords: Vec<ChordOfferOutput>,
 }
 
 #[derive(Serialize)]
 pub struct JointOfferOutput {
     pub reading: ReadingOutput,
-    /// How far the best hypothesis holding the reading falls below the best of the beam.
-    pub score_gap: f32,
     /// Whether the reading is its holder's harmony as heard at the beat, with another bass or seventh than the
-    /// holder's own reading; the trace and findings are then those of the holder's reading.
+    /// holder's own reading; the findings are then those of the holder's reading.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub heard_at_beat: bool,
     /// Whether the reading names another chord or key than its holder hears, as the readings chosen by their
     /// evidence in the notes may: a chord that the notes support named in a key already offered, or a key offered
-    /// with the chord of the first reading; the trace and findings are then those of the holder's reading.
+    /// with the chord of the first reading; the findings are then those of the holder's reading.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub named_by_evidence: bool,
     /// Whether the reading is its holder's harmony as heard over the bass at the moment itself, the lowest note of
-    /// the beat so far; the trace and findings are then those of the holder's reading.
+    /// the beat so far; the findings are then those of the holder's reading.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub bass_at_moment: bool,
-    /// Whether the reading is recalled from those offered at the time: the chord in the key in which it was heard
-    /// then, or its harmony as heard then at another level of detail; its holder, score gap, trace and findings
-    /// are then those of the beam it was offered from.
-    #[serde(skip_serializing_if = "std::ops::Not::not")]
-    pub recalled: bool,
-    /// Whether the reading's holder is a hearing merged away where a new chord began since the moment, offered
-    /// at its standing: the score of the hypothesis it was merged into less how much less well it led into the
-    /// new chord; its trace and findings are then those of the hearing as it stood when merged.
-    #[serde(skip_serializing_if = "std::ops::Not::not")]
-    pub merged: bool,
-    /// The rules behind the segment of that hypothesis that covers the slice.
-    pub trace: Vec<Contribution>,
-    /// Where that segment begins and ends as heard by then, in quarter notes.
+    /// Where the segment of that hypothesis that covers the slice begins and ends as heard by then, in quarter notes.
     pub span: (f64, f64),
     /// What the rules that report findings found in that segment.
     pub findings: Vec<Finding>,
@@ -117,10 +82,6 @@ pub struct JointOfferOutput {
     /// the music heard does, each with its reading and findings.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub following: Vec<FollowingOutput>,
-    pub rank_history: Vec<RankChangeOutput>,
-    /// For a reading held at another level of detail than the beam's, its role relative to the reading ranked first at the end.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub detail: Option<DetailOutput>,
     /// The key that hypothesis held in memory as the segment's chord arrived; none for the piece's first segment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub remembered: Option<RememberedOutput>,
@@ -185,18 +146,11 @@ pub struct ChordOfferOutput {
     pub holder: HolderOutput,
 }
 
-/// The best hypothesis of the beam holding an offered key or chord.
+/// The first hypothesis of the beam holding an offered key or chord.
 #[derive(Serialize)]
 pub struct HolderOutput {
-    /// The best score of the beam minus this hypothesis's score.
-    pub shortfall: f32,
     /// This hypothesis's whole reading of the slice.
     pub held_by: ReadingOutput,
-    /// The rules behind this hypothesis's segment that covers the slice.
-    pub trace: Vec<Contribution>,
-    /// For a hypothesis held at another level of detail than the beam's, its role relative to the reading ranked first at the end.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub detail: Option<DetailOutput>,
 }
 
 /// What finding and explaining the offered readings of a slice needs.
@@ -204,8 +158,7 @@ pub struct OfferContext<'a> {
     /// What has been heard when the readings are offered: the slice offered for, and the music and beams
     /// up to the offer lag after it.
     pub heard: &'a Heard<'a>,
-    pub history: &'a HistoryContext<'a>,
-    pub histories: &'a [ReadingHistory],
+    pub score: &'a Score,
     pub rules: &'a RuleSet,
     pub config: &'a OfferConfig,
 }
@@ -224,41 +177,14 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     let Some(pool) = OfferPool::for_offers(context.heard, context.config) else {
         return vec![];
     };
-    // A recalled reading's holder belongs to the beam that offered it at the time, not to the pool.
-    let then = context.config.recall_lag.map(|lag| context.heard.earlier(lag));
-    let offer = |(hypothesis, label): (KeyHypothesisId, Label)| match &then {
-        Some(then) if !pool.hypotheses.contains(&hypothesis) => {
-            recalled_offer(context, then, hypothesis, &label)
-        }
-        _ => labelled_offer(context, (hypothesis, &label), pool.best),
-    };
+    let offer = |(hypothesis, label): (KeyHypothesisId, Label)| labelled_offer(context, (hypothesis, &label));
     offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect()
 }
 
-/// Describes a reading recalled from the readings offered at the time, as it was offered then.
-fn recalled_offer(
-    context: &OfferContext,
-    then: &Heard,
-    hypothesis: KeyHypothesisId,
-    label: &Label,
-) -> JointOfferOutput {
-    let best = OfferPool::for_offers(then, context.config).map_or(0.0, |pool| pool.best);
-    let context = OfferContext { heard: then, ..*context };
-    JointOfferOutput { recalled: true, ..labelled_offer(&context, (hypothesis, label), best) }
-}
-
-/// Describes the reading of the context's slice by `hypothesis` as an offer, whether or not it is offered,
-/// with its score gap below `best`.
-pub fn joint_offer(context: &OfferContext, hypothesis: KeyHypothesisId, best: f32) -> JointOfferOutput {
-    let label = covering(context, hypothesis).label;
-    labelled_offer(context, (hypothesis, &label), best)
-}
-
-/// Describes `label`, offered from `hypothesis`, with its score gap below `best`.
+/// Describes `label`, offered from `hypothesis`.
 fn labelled_offer(
     context: &OfferContext,
     (hypothesis, label): (KeyHypothesisId, &Label),
-    best: f32,
 ) -> JointOfferOutput {
     let heard = context.heard;
     let segment = covering(context, hypothesis);
@@ -268,22 +194,15 @@ fn labelled_offer(
         differs && (label.key != held.key || label.tonicized != held.tonicized || label.root != held.root);
     let bass_at_moment =
         differs && !named_by_evidence && moment_bass(heard, hypothesis) == Some(ChordName::of(label));
-    let pool = OfferPool::for_offers(heard, context.config);
     JointOfferOutput {
         reading: reading_output(label, segment.reading.function.category),
-        score_gap: best - pool.as_ref().map_or(heard.score(hypothesis), |p| p.score(heard, hypothesis)),
         heard_at_beat: differs && !named_by_evidence && !bass_at_moment,
         named_by_evidence,
         bass_at_moment,
-        recalled: false,
-        merged: pool.is_some_and(|p| p.is_merged(hypothesis)),
-        trace: heard.trace(context.rules, &segment),
         span: (segment.start, segment.end),
         findings: heard.findings(context.rules, &segment),
         following: following(context, hypothesis, &segment),
-        rank_history: history_for(context.histories, &segment.reading, context.history),
-        detail: detail_output(heard, hypothesis),
-        remembered: remembered_output(heard, context.rules, &segment),
+        remembered: remembered_output(heard, &segment),
     }
 }
 
@@ -395,19 +314,14 @@ fn sixth_of(context: &OfferContext, label: &Label) -> Option<ChordName> {
     subdominant_sixth(label, &context.heard.slices()[context.heard.now()])
 }
 
-/// Returns the best hypothesis, among those offered by layer, whose reading `holds` accepts, if any.
-/// The bench offers a key, or a chord other than a figure heard at the beat, only when some such hypothesis holds it.
+/// Returns the first hypothesis of the pool whose reading `holds` accepts, if any, or else the holder of the first
+/// reading offered whole that it accepts.
 fn best_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Option<KeyHypothesisId> {
     let heard = context.heard;
-    let (_, candidates) = layer_candidates(heard, context.config).expect("an offered reading has a beam");
-    let pool = OfferPool::for_offers(heard, context.config).expect("an offered reading has a beam");
-    let score = |hypothesis: KeyHypothesisId| pool.score(heard, hypothesis);
-    let is_holder = |&n: &KeyHypothesisId| heard.reading_at(n, heard.now()).is_some_and(|l| holds(&l));
-    let best = candidates
-        .into_iter()
-        .filter(is_holder)
-        .reduce(|kept, n| if score(n) > score(kept) { n } else { kept });
-    best.or_else(|| whole_holder(context, holds))
+    let pool = OfferPool::for_offers(heard, context.config).expect("an offered reading has a pool");
+    let is_holder = |n: &&KeyHypothesisId| heard.reading_at(**n, heard.now()).is_some_and(|l| holds(&l));
+    let first = pool.hypotheses.iter().find(is_holder).copied();
+    first.or_else(|| whole_holder(context, holds))
 }
 
 /// Returns the holder of the first reading offered whole that `holds` accepts, for a key or chord offered by layer
@@ -420,16 +334,8 @@ fn whole_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Optio
 
 /// Describes a hypothesis that holds an offered key or chord.
 fn holder_output(context: &OfferContext, holder: KeyHypothesisId) -> HolderOutput {
-    let heard = context.heard;
-    let (best, _) = layer_candidates(heard, context.config).expect("an offered reading has a beam");
-    let pool = OfferPool::for_offers(heard, context.config).expect("an offered reading has a beam");
     let segment = covering(context, holder);
-    HolderOutput {
-        shortfall: best - pool.score(heard, holder),
-        held_by: reading_output(&segment.label, segment.reading.function.category),
-        trace: heard.trace(context.rules, &segment),
-        detail: detail_output(heard, holder),
-    }
+    HolderOutput { held_by: reading_output(&segment.label, segment.reading.function.category) }
 }
 
 /// Returns the slice whose beam offers the readings of the context's slice.

@@ -1,7 +1,7 @@
-//! A guard showing that the search holding a listener state, and what it offers, compute no score
-//! (docs/design/listener-state.md, "What the model leaves to score"). Every function that computes or compares a
+//! A guard showing that the search, and what it offers, compute no score
+//! (docs/design/listener-state.md, "What the model leaves unranked"). Every function that computes or compares a
 //! score or a fit (rule scores and costs, chord-template fits, key profiles, deficits, standings) calls `touched`;
-//! while the listener settings have forbidden scores on the thread (`forbid`), a call panics, naming the function.
+//! while scores are forbidden on the thread (`forbid`), a call panics, naming the function.
 //!
 //! With `HARMO_SCORE_GUARD=list:<path>` a call is counted instead, and the counts by function and caller are
 //! written to `<path>` whenever a forbidding guard ends, so that one run can list every place still reached.
@@ -31,7 +31,7 @@ pub struct Forbidden {
     on: bool,
 }
 
-/// Forbids scores on the current thread while the returned guard lives, where `on` (the listener settings).
+/// Forbids scores on the current thread while the returned guard lives, where `on`.
 pub fn forbid(on: bool) -> Forbidden {
     let before = FORBIDDEN.with(|f| f.replace(f.get() || on));
     Forbidden { before, on }
@@ -58,16 +58,6 @@ pub fn is_forbidden() -> bool {
 pub fn touched(what: &'static str) {
     if is_forbidden() {
         hit(what, Location::caller());
-    }
-}
-
-/// Marks a call that runs the scoring hooks given, named by `what`, as `touched` does, where there are any: a sum
-/// over no hooks computes nothing.
-#[track_caller]
-#[inline]
-pub fn touched_by<T>(hooks: &[T], what: &'static str) {
-    if !hooks.is_empty() {
-        touched(what);
     }
 }
 

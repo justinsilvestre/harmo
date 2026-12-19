@@ -1,4 +1,4 @@
-//! The design of the search that holds a listener state (`--listener-state 1`, docs/design/listener-state.md),
+//! The design of the search (docs/design/listener-state.md),
 //! checked on short real pieces through the record of what it held (`Config::record_holding`, see
 //! `search::audit::properties`, where each property is described):
 //! 1. readings enter only by events;
@@ -6,11 +6,9 @@
 //! 3. open questions are one state carrying their answers, each offered;
 //! 4. nothing is dropped except by a contradiction, a sharpening, a named test of entry or a merge, and the
 //!    safety stop never fires;
-//! 5. no score is computed, and none decides anything: setting every rule that only scores to zero, or doubling
-//!    every weight, changes no set of states held and no set of readings offered; doing so with the phrase
-//!    reader's weights as well changes no cadence and no phrase ending that a reading offered hears; and with scores
-//!    forbidden (`harmo::engine::unscored`), any function that computes or compares a score or a fit fails, and what
-//!    is held and offered is as it is otherwise; reversing or shuffling the order in which the histories at each
+//! 5. no score is computed, and none decides anything: with scores forbidden (`harmo::engine::unscored`), any
+//!    function that computes or compares a score or a fit fails, and what is held and offered is as it is
+//!    otherwise; reversing or shuffling the order in which the histories at each
 //!    slice are proposed, merged and stored changes no set of states held and no set of readings offered.
 //!
 //! The causality of what is offered under these settings (property 6) is checked by `prefix_invariance` and
@@ -21,23 +19,19 @@
 //! `HARMO_EVIDENCE_PIECES` names other pieces, separated by commas, and `HARMO_EVIDENCE_BARS` limits each piece to
 //! its first bars. The pieces come from `data/`, which `tools/prepare_corpus.py` writes.
 
-use crate::common::{corpus_manifest, is_evidence_run, listener_setup, listener_states_setup, read_piece};
-use harmo::engine::rule::Hook;
-use harmo::engine::ruleset::{RuleSet, Weights};
+use crate::common::{corpus_manifest, is_evidence_run, listener_setup, read_piece};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, implied_chords_apart, local_tonic_answers_missing,
     local_tonics_without_event, opening_keys_missing, pasts_not_kept, pasts_shared, readings_without_event,
-    scores_computed, states_differ, states_held_twice,
+    states_differ, states_held_twice,
 };
 use harmo::engine::search::listener::order::Order;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard;
-use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
 use harmo::readers::phrase::conditions::{ending_slices_now, ending_slices_top};
-use harmo::readers::phrase::melody::melody_of;
-use harmo::readers::phrase::score::{WEIGHTS, Weights as PhraseWeights};
 use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::label::Label;
@@ -101,11 +95,6 @@ fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
 }
 
 #[test]
-fn no_score_is_computed() {
-    assert_holds("no score computed", |analysis, _| scores_computed(analysis));
-}
-
-#[test]
 fn nothing_held_or_offered_needs_a_score() {
     if !is_evidence_run("nothing held or offered needs a score") {
         return;
@@ -113,10 +102,10 @@ fn nothing_held_or_offered_needs_a_score() {
     let mut found = Vec::new();
     for id in pieces() {
         let slices = slices_of(&id);
-        let base = run(&slices, &Weights::new());
+        let base = run(&slices, &Overrides::new());
         let forbidden = std::panic::catch_unwind(|| {
             let _forbidden = harmo::engine::unscored::forbid(true);
-            let analysis = run(&slices, &Weights::new());
+            let analysis = run(&slices, &Overrides::new());
             let offered = offered_sets(&analysis, &slices);
             (analysis, offered)
         });
@@ -140,10 +129,10 @@ fn the_order_of_histories_changes_nothing_held_or_offered() {
     let mut found = Vec::new();
     for id in pieces() {
         let slices = slices_of(&id);
-        let base = run(&slices, &Weights::new());
+        let base = run(&slices, &Overrides::new());
         let offered = offered_sets(&base, &slices);
         for (name, order) in orders {
-            let changed = run_in_order(&slices, &Weights::new(), order);
+            let changed = run_in_order(&slices, &Overrides::new(), order);
             found
                 .extend(states_differ(&base.holding, &changed.holding).map(|d| format!("{id}, {name}: {d}")));
             let differ = offers_differ(&offered, &offered_sets(&changed, &slices));
@@ -158,28 +147,6 @@ fn the_order_of_histories_changes_nothing_held_or_offered() {
 }
 
 #[test]
-fn rule_weights_change_nothing_held_or_offered() {
-    if !is_evidence_run("rule weights change nothing held or offered") {
-        return;
-    }
-    let changes = weight_changes();
-    let mut found = Vec::new();
-    for id in pieces() {
-        let slices = slices_of(&id);
-        let base = run(&slices, &Weights::new());
-        let offered = offered_sets(&base, &slices);
-        for (name, weights) in &changes {
-            let changed = run(&slices, weights);
-            found
-                .extend(states_differ(&base.holding, &changed.holding).map(|d| format!("{id}, {name}: {d}")));
-            let differ = offers_differ(&offered, &offered_sets(&changed, &slices));
-            found.extend(differ.map(|d| format!("{id}, {name}: {d}")));
-        }
-    }
-    assert!(found.is_empty(), "rule weights change what is held or offered:\n{}", found.join("\n"));
-}
-
-#[test]
 fn no_phrase_ending_needs_a_score() {
     if !is_evidence_run("no phrase ending needs a score") {
         return;
@@ -188,11 +155,11 @@ fn no_phrase_ending_needs_a_score() {
     for id in pieces() {
         let score = score_of(&id);
         let slices = slice_score(&score);
-        let analysis = run(&slices, &Weights::new());
-        let (_, config) = listener_states_setup();
+        let analysis = run(&slices, &Overrides::new());
+        let (_, config) = listener_setup();
         let heard = std::panic::catch_unwind(|| {
             let _forbidden = harmo::engine::unscored::forbid(true);
-            let offered = heard_offered(&analysis, &slices, &score, WEIGHTS);
+            let offered = heard_offered(&analysis, &slices, &score);
             let now = Heard::moments(&analysis, &slices, config.settled_lag);
             (
                 offered,
@@ -207,53 +174,12 @@ fn no_phrase_ending_needs_a_score() {
     assert!(found.is_empty(), "phrase endings with scores forbidden:\n{}", found.join("\n"));
 }
 
-#[test]
-fn rule_and_phrase_weights_change_no_cadence_or_phrase_ending_offered() {
-    if !is_evidence_run("rule and phrase weights change no cadence or phrase ending offered") {
-        return;
-    }
-    let phrase_changes = [phrase_weights_times(0.0), phrase_weights_times(2.0)];
-    let mut found = Vec::new();
-    for id in pieces() {
-        let score = score_of(&id);
-        let slices = slice_score(&score);
-        let base = heard_offered(&run(&slices, &Weights::new()), &slices, &score, WEIGHTS);
-        for ((name, weights), phrase_weights) in weight_changes().iter().zip(phrase_changes) {
-            let changed = heard_offered(&run(&slices, weights), &slices, &score, phrase_weights);
-            found.extend(offers_differ(&base, &changed).map(|d| format!("{id}, {name}: {d}")));
-        }
-    }
-    assert!(found.is_empty(), "weights change a cadence or phrase ending offered:\n{}", found.join("\n"));
-}
-
-/// The phrase reader's weights, each multiplied by `factor`.
-fn phrase_weights_times(factor: f32) -> PhraseWeights {
-    let w = WEIGHTS;
-    PhraseWeights {
-        cadence: w.cadence * factor,
-        deceptive: w.deceptive * factor,
-        fermata: w.fermata * factor,
-        gap: w.gap * factor,
-        gap_threshold: w.gap_threshold * factor,
-        length: w.length * factor,
-        typical_length: w.typical_length * factor,
-        parallelism: w.parallelism * factor,
-    }
-}
-
 /// What each reading offered at each slice hears there once settled, as `bench --cadences` judges it: the reading,
 /// the cadences arriving and whether it ends a phrase, as a set.
-fn heard_offered(
-    analysis: &Analysis,
-    slices: &[Slice],
-    score: &Score,
-    weights: PhraseWeights,
-) -> Vec<BTreeSet<String>> {
-    let (_, config) = listener_states_setup();
-    let config = OfferConfig { phrase_weights: weights, ..config };
-    let melody = melody_of(score);
+fn heard_offered(analysis: &Analysis, slices: &[Slice], score: &Score) -> Vec<BTreeSet<String>> {
+    let (_, config) = listener_setup();
     let moments = Heard::moments(analysis, slices, config.settled_lag);
-    let moments = moments.map(|heard| heard.with_score(&melody, &score.measures));
+    let moments = moments.map(|heard| heard.with_bars(&score.measures));
     let describe = |h: &harmo::offers::offered::closure::OfferedHearing| {
         let label = &h.label;
         let cadences: Vec<_> = h.cadences_now().map(|c| format!("{:?}", c.kind)).collect();
@@ -268,20 +194,9 @@ fn heard_offered(
     hear_offered(moments, &config).iter().map(|hearings| hearings.iter().map(describe).collect()).collect()
 }
 
-/// The changes of weights tried, each named: every rule whose hooks only score set to zero at once, and every
-/// weight doubled. A rule with another hook keeps its weight where scores are zeroed, since its weight switches
-/// that hook on or off rather than changing a score.
-fn weight_changes() -> Vec<(String, Weights)> {
-    let rules = harmo::rules::default_rules();
-    let scoring = rules.iter().filter(|r| r.hooks.iter().all(Hook::only_scores));
-    let zeroed = scoring.map(|r| (r.id.to_string(), 0.0)).collect();
-    let doubled = rules.iter().map(|r| (r.id.to_string(), r.default_weight * 2.0)).collect();
-    vec![("every score set to zero".to_string(), zeroed), ("every weight doubled".to_string(), doubled)]
-}
-
-/// The readings offered by the listener states at each slice, as a set.
+/// The readings offered by the search at each slice, as a set.
 fn offered_sets(analysis: &Analysis, slices: &[Slice]) -> Vec<BTreeSet<String>> {
-    let (_, config) = listener_states_setup();
+    let (_, config) = listener_setup();
     let label = |label: Label| format!("{} {} {:?}", label.key.name(), label.figure(), label.chord());
     (0..slices.len())
         .map(|at| offered_at(analysis, slices, at, &config).into_iter().map(label).collect())
@@ -311,7 +226,7 @@ fn assert_holds(property: &str, check: impl Fn(&Analysis, &[Slice]) -> Vec<Strin
     let mut found = Vec::new();
     for id in pieces() {
         let slices = slices_of(&id);
-        let lines = check(&run(&slices, &Weights::new()), &slices);
+        let lines = check(&run(&slices, &Overrides::new()), &slices);
         if !lines.is_empty() {
             found.push(format!("{id}: {} cases", lines.len()));
             found.extend(lines.into_iter().take(LISTED).map(|line| format!("  {line}")));
@@ -320,14 +235,14 @@ fn assert_holds(property: &str, check: impl Fn(&Analysis, &[Slice]) -> Vec<Strin
     assert!(found.is_empty(), "{property} fails:\n{}", found.join("\n"));
 }
 
-fn run(slices: &[Slice], weights: &Weights) -> Analysis {
-    run_in_order(slices, weights, Order::Proposed)
+fn run(slices: &[Slice], overrides: &Overrides) -> Analysis {
+    run_in_order(slices, overrides, Order::Proposed)
 }
 
 /// Runs the search taking the histories at each slice in the order given (`search::listener::order`).
-fn run_in_order(slices: &[Slice], weights: &Weights, order: Order) -> Analysis {
+fn run_in_order(slices: &[Slice], overrides: &Overrides, order: Order) -> Analysis {
     let (_, config) = listener_setup();
-    let rules = RuleSet::new(harmo::rules::default_rules(), weights).expect("the rules build");
+    let rules = RuleSet::new(harmo::rules::default_rules(), overrides).expect("the rules build");
     let config =
         harmo::engine::search::Config { record_holding: true, listener_order: order, ..config.engine };
     analyze(slices, &rules, &config)

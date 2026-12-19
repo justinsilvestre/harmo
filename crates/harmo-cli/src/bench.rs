@@ -6,8 +6,8 @@ use crate::args::Args;
 use crate::config::eval_config;
 use crate::corpus::{expand_sets, load, now};
 use crate::overrides::load_overrides;
-use crate::probe::catalog_with_oracle;
 use harmo::engine::ruleset::RuleSet;
+use harmo::rules::default_rules;
 use harmo_bench::report::checks::check_changes;
 use harmo_bench::report::headline::{DETAIL, Headline, print_headline, print_order_share};
 use harmo_bench::report::summary::print_summary;
@@ -20,7 +20,7 @@ use std::time::Instant;
 
 pub fn run(args: &Args) -> Result<(), String> {
     let sets = expand_sets(&args.values("set"), &["test"]);
-    let rules = RuleSet::new(catalog_with_oracle(args), &load_overrides(args)?)?;
+    let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
     let config = EvalConfig { measure_offer_delays: true, ..eval_config(args)? };
     let pieces = load(args, &sets)?;
     let started = Instant::now();
@@ -32,13 +32,13 @@ pub fn run(args: &Args) -> Result<(), String> {
     let previous =
         report::load(&previous_path).inspect_err(|e| println!("nothing to compare with: {e}")).ok();
     let settings = settings_of(&config);
-    let weights = rules.rules.iter().zip(&rules.weights).map(|(r, w)| (r.id.to_string(), *w)).collect();
+    let switches = rules.rules.iter().zip(&rules.on).map(|(r, on)| (r.id.to_string(), *on)).collect();
     let params = rules.overridden_params().into_iter().collect();
     let mut headline = Headline::new(&results, previous.as_ref(), headline_sets(&args.values("set"), &sets));
     if let Some(previous) = &previous {
         let pieces = results.iter().map(|r| r.id.as_str()).collect();
         let this_run =
-            ThisRun { settings: &settings, weights: &weights, params: &params, sets: &sets, pieces };
+            ThisRun { settings: &settings, switches: &switches, params: &params, sets: &sets, pieces };
         let comparison = RunComparison::new(previous, &this_run);
         print_comparison(&previous_path.display().to_string(), previous, &comparison);
         headline.not_comparable = comparison.reasons_not_comparable();
@@ -52,7 +52,6 @@ pub fn run(args: &Args) -> Result<(), String> {
         let changes = serde_json::to_string_pretty(&check_changes(&headline)).map_err(|e| e.to_string())?;
         std::fs::write(path, changes).map_err(|e| format!("cannot write {path}: {e}"))?;
     }
-    harmo_probes::expert_context::print_tallies();
     if config.measure_cadences {
         detail::print_cadences(&results, previous.as_ref());
     }
@@ -65,7 +64,6 @@ pub fn run(args: &Args) -> Result<(), String> {
         let named: Vec<String> =
             headline_sets(&args.values("set"), &sets).into_iter().map(|(set, _)| set).collect();
         harmo_bench::search_census::print_census(&results, &named);
-        harmo::engine::search::state_census::print();
     } else {
         println!("\n{DETAIL}");
     }
@@ -74,7 +72,7 @@ pub fn run(args: &Args) -> Result<(), String> {
         timestamp: now(),
         seconds,
         settings,
-        weights,
+        switches,
         params,
         sets: sets_summary,
         pieces: report::piece_records(&results),
@@ -83,9 +81,6 @@ pub fn run(args: &Args) -> Result<(), String> {
     report::save(&record, &path)?;
     report::save(&record, Path::new("runs/latest.json"))?;
     println!("saved {}", path.display());
-    if harmo::engine::search::state_census::is_on() {
-        harmo::engine::search::state_census::print();
-    }
     if let Some(frames) = args.value("frames") {
         let table = harmo_bench::frame_table::table(&pieces, &record)?;
         std::fs::write(frames, table).map_err(|e| format!("cannot write {frames}: {e}"))?;

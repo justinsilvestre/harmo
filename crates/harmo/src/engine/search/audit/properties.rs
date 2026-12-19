@@ -1,4 +1,4 @@
-//! Checks of the listener-state search's design (docs/design/listener-state.md) on the record of what it held
+//! Checks of the search's design (docs/design/listener-state.md) on the record of what it held
 //! (`Config::record_holding`) and the layers it stored. Each returns the cases that break its property, each
 //! naming the slice and what broke it; none means the property holds. The tests of the harmo crate run them on
 //! constructed progressions and those of harmo-bench on real pieces.
@@ -238,7 +238,7 @@ pub fn pasts_not_kept(holding: &[SliceAudit], layers: &Layers) -> Vec<String> {
             let pasts: Vec<_> = layers.merged.pasts_of(record.stored[i]).collect();
             let own = &record.stated[at];
             for merged in &own.opening_merged {
-                if !pasts.contains(&merged.hypothesis) {
+                if !pasts.contains(merged) {
                     found
                         .push(format!("slice {slice}: {:?} merged where the segment opened is lost", merged));
                 }
@@ -303,10 +303,10 @@ fn merge_kept(
         found.push(format!("slice {slice}: {what} is not among the pasts of hypothesis {}", stored.0));
     }
     for merged in &stated.opening_merged {
-        if !pasts.contains(&merged.hypothesis) {
+        if !pasts.contains(merged) {
             found.push(format!(
                 "slice {slice}: hypothesis {} merged where {what} opened is lost with it",
-                merged.hypothesis.0
+                merged.0
             ));
         }
     }
@@ -381,18 +381,14 @@ pub fn opening_keys_missing(holding: &[SliceAudit], slices: &[Slice]) -> Vec<Str
 }
 
 /// Property 4: nothing proposed leaves but by a named contradiction, a sharpening, a named test of entry, or a
-/// merge into a hypothesis held for the same state; the safety stop never fires. Lists, per outcome that breaks
+/// merge into a hypothesis held for the same state. Lists, per outcome that breaks
 /// this, how often it came about and its first cases.
 pub fn dropped_without_contradiction(analysis: &Analysis) -> Vec<String> {
     let mut totals: BTreeMap<Outcome, usize> = BTreeMap::new();
     for (outcome, count) in analysis.holding.iter().flat_map(|audit| &audit.outcomes) {
         *totals.entry(*outcome).or_default() += count;
     }
-    let mut found: Vec<String> = analysis
-        .safety_stops
-        .iter()
-        .map(|stop| format!("slice {}: the safety stop fired at {} held", stop.slice, stop.held))
-        .collect();
+    let mut found: Vec<String> = Vec::new();
     for (outcome, count) in totals.iter().filter(|(outcome, _)| outcome.breaks_design()) {
         found.push(format!("{outcome:?}: {count}"));
         let name = format!(": {outcome:?}: ");
@@ -401,20 +397,6 @@ pub fn dropped_without_contradiction(analysis: &Analysis) -> Vec<String> {
         found.extend(cases.take(3).map(|line| format!("  {line}")));
     }
     found
-}
-
-/// Property 5, no score is computed: every chord and key hypothesis stored scores nothing, described by the slice
-/// at which it was stored.
-pub fn scores_computed(analysis: &Analysis) -> Vec<String> {
-    let layers = &analysis.layers;
-    let chords =
-        layers.chord.hypotheses.iter().filter(|h| h.score != 0.0).map(|h| (h.reads, "chord", h.score));
-    let keys = layers.key.hypotheses.iter().filter(|h| h.score != 0.0);
-    let keys = keys.map(|h| (layers.chord.get(h.reads).reads, "key", h.score));
-    chords
-        .chain(keys)
-        .map(|(slice, layer, score)| format!("a {layer} hypothesis at slice {slice} scores {score}"))
-        .collect()
 }
 
 /// Property 5: the states held after each slice, each with every answer carried for it, as sorted fingerprints,

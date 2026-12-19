@@ -13,14 +13,14 @@ def frames(path):
     for l in open(path):
         t = l.rstrip('\n').split('\t'); out.setdefault(t[0], []).append(t)
     return out
-def place(t): return t[11].split(':')[-1]
+def place(t): return t[9].split(':')[-1]
 def groups(rows):
     g = collections.OrderedDict()
     for t in rows: g.setdefault(place(t), []).append(t)
     return list(g.values())
 def tally(S, gs):
     for g in gs:
-        v = min((t[7] for t in g), key=rank)
+        v = min((t[5] for t in g), key=rank)
         for i, lay in enumerate('WKC'):
             S[lay + ('p' if v[i] in 'tu' else 'a')] += 1
 old, new = sys.argv[1], sys.argv[2]
@@ -40,7 +40,7 @@ for f in sorted(glob.glob(new + '/*.tsv')):
             olds = sorted({oplace[i] for i in idx}, key=lambda p: oplace.index(p))
             if len(olds) > 1:
                 changed.append({'piece': name[:-4], 'frame': int(fr), 'slice': int(g[0][1]),
-                                'labels': [[t[3].split('|')[0], t[4], t[7], oplace[int(t[2])], t[12], t[16]] for t in g]})
+                                'labels': [[t[3].split('|')[0], t[4], t[5], oplace[int(t[2])], t[10], t[14]] for t in g]})
 for k in ('Wp', 'Kp', 'Cp', 'Wa', 'Ka', 'Ca'):
     print('%s  old %6.2f  new %6.2f  diff %+6.2f' % (k, SO[k] / F, SN[k] / F, (SN[k] - SO[k]) / F))
 print('frames', F, 'groups changed', len(changed))

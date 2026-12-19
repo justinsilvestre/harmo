@@ -28,7 +28,7 @@ function documentWith({ isOpen, isFoundLater }: Standing[1]): AnalysisDocument {
   const later = isFoundLater ? [{ slice: 0, time: 4, measure: "1", kind: "IAC", key: "G" }] : [];
   const ending = phraseEnding(4, {
     status,
-    trace: [{ rule: "phrase.fermata", found: "", score: 1 }],
+    trace: [{ rule: "phrase.fermata", found: "" }],
   });
   return analysis([segment(0, 8, "I")], {
     cadences: {

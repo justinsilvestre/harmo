@@ -1,36 +1,21 @@
 import type { StatedPrinciple } from "../catalog";
-import type { Condition, FoundNote, JointOffer, Reading, RuleFinding } from "../analysisDocument";
+import type { FoundNote, JointOffer, Reading, RuleFinding } from "../analysisDocument";
 
 /**
  * Where a sentence of an explanation comes from: a rule's finding in one offered reading (or in a segment
- * that follows it, `following`), a rule's share of a change of hearing or of the gap below the reading ranked
- * first of a reading not offered (`unoffered`) or of its lead-in into a new chord (`merge`), what an offered reading's
+ * that follows it, `following`), a rule's share of a change of hearing, what an offered reading's
  * hypothesis remembered, by kind of memory, or a record of the document that holds what later music did.
  */
 export type Source =
   | { kind: "finding"; offer: number; finding: number; following?: number }
   | { kind: "revision"; revision: number; rule: number }
-  | { kind: "unoffered"; rule: number }
-  | { kind: "merge"; rule: number }
   | { kind: "keyChange"; index: number }
   | { kind: "cadence"; index: number }
-  | { kind: "rank"; offer: number }
   | {
       kind: "memory";
       offer: number;
       memory: "memory.key_held" | "memory.open_items" | "memory.cadences_heard";
     };
-
-/**
- * The reasoning of a sentence that draws a conclusion from a finding's conditions: the conclusion is for
- * the reading the finding scores or against it, the reasons bear the same way and the concessions,
- * given after "although", the other.
- */
-export interface Argument {
-  conclusion: "for" | "against";
-  reasons: Condition[];
-  concessions: Condition[];
-}
 
 /** A sentence of an explanation with the sources it is written from and the notes it names. */
 export interface Sentence {
@@ -41,7 +26,6 @@ export interface Sentence {
   notes: FoundNote[];
   /** The principle of the rule behind the sentence, which says why, in a teacher's words. */
   why?: StatedPrinciple & { rule: string };
-  argument?: Argument;
 }
 
 /** The readings as the answers to two questions: a row for each answer to one, a column for each answer to the other. */

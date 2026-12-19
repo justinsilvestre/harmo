@@ -37,15 +37,10 @@ function ordinalOf(hearer: OfferedHearer): string {
   return ORDINALS[hearer.rank - 1] ?? `number ${hearer.rank}`;
 }
 
-/** Says how far an offered reading stands behind the best: "level with the best" or "0.4 behind the best". */
-export function hearerGapWords(gap: number): string {
-  return gap < 0.05 ? "level with the best" : `${gap.toFixed(1)} behind the best`;
-}
-
 /**
  * Says which offered readings hear something, as the end of a sentence: "heard by the second reading offered
  * there, V in G", or "heard by the first and third readings offered there (I in C and IV in G)". The readings are those offered
- * at the place, in the order of their scores, as the Roman numerals stack them.
+ * at the place, in the order offered, as the Roman numerals stack them.
  */
 export function heardByWords(hearers: OfferedHearer[]): string {
   if (hearers.length === 1) return `heard by ${hearerWords(hearers[0]!)}`;

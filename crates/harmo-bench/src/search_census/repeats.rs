@@ -26,21 +26,16 @@ impl Repeats {
     }
 }
 
-/// Counts, for each slice, the hypotheses in the beam, and those in the beam and beside it together,
-/// that repeat another's labels, summed over slices.
-pub fn count_repeats(layers: &Layers) -> (Repeats, Repeats) {
+/// Counts, for each slice, the hypotheses held that repeat another's labels, summed over slices.
+pub fn count_repeats(layers: &Layers) -> Repeats {
     let mut memo: HashMap<u32, Prints> = HashMap::new();
-    let (mut in_beam, mut held) = (Repeats::default(), Repeats::default());
+    let mut repeats = Repeats::default();
     for slice in 0..layers.key.slice_starts.len() {
-        let (Some(beam), Some(beside)) = (layers.key.ranking(slice), layers.key.detail(slice)) else {
-            continue;
-        };
-        let all = beam.iter().chain(beside.iter());
-        let prints: Vec<Prints> = all.map(|id| prints_of(layers, id, &mut memo)).collect();
-        in_beam.sum(&repeats_among(&prints[..beam.len()]));
-        held.sum(&repeats_among(&prints));
+        let Some(beam) = layers.key.ranking(slice) else { continue };
+        let prints: Vec<Prints> = beam.iter().map(|id| prints_of(layers, id, &mut memo)).collect();
+        repeats.sum(&repeats_among(&prints));
     }
-    (in_beam, held)
+    repeats
 }
 
 fn repeats_among(prints: &[Prints]) -> Repeats {

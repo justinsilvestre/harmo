@@ -21,12 +21,10 @@ fn every_principle_points_to_one_of_its_rules_citations() {
 }
 
 #[test]
-fn every_weighted_rule_that_reports_findings_states_its_principle() {
+fn every_rule_that_reports_findings_states_its_principle() {
     let unstated: Vec<&str> = default_rules()
         .iter()
-        .filter(|rule| {
-            rule.default_weight != 0.0 && !rule.explainers.is_empty() && rule.principles.is_empty()
-        })
+        .filter(|rule| !rule.explainers.is_empty() && rule.principles.is_empty())
         .map(|rule| rule.id)
         .collect();
     assert!(unstated.is_empty(), "{unstated:?}");

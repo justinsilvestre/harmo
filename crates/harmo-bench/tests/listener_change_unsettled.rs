@@ -4,7 +4,7 @@
 //! target of its own, since the setting is seen by every search its process runs (`search::listener::alternative`).
 //! It reads the corpus in `data/` and passes without it.
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::holders::offered_at;
@@ -89,7 +89,7 @@ fn has_chord(labels: &[Label], root: i32, quality: Quality) -> bool {
 }
 
 /// The readings offered once settled at the slice sounding at `(bar, beat)` of the piece, heard up to the bar
-/// `until`, by the listener states with `listener_change_unsettled` at `value`; `None` without the corpus.
+/// `until`, by the search with `listener_change_unsettled` at `value`; `None` without the corpus.
 fn offered_with_setting(id: &str, until: &str, (bar, beat): (&str, f64), value: f64) -> Option<Vec<Label>> {
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
@@ -99,17 +99,16 @@ fn offered_with_setting(id: &str, until: &str, (bar, beat): (&str, f64), value: 
     let at = slice_sounding(&slices, bar_start(bar) + beat - 1.0);
     let config = listener_config(value);
     let _searching = SEARCHING.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-    let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).expect("the rules build");
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     Some(offered_at(&analysis, &slices, at, &config.settled()))
 }
 
-/// The settings of `--listener-state 1 --offer-by-states 1 --listener-change-unsettled VALUE`.
+/// The settings of `--listener-change-unsettled VALUE`.
 fn listener_config(value: f64) -> OfferConfig {
     let mut config = OfferConfig::default();
-    set_setting(&mut config, "listener_state", 1.0);
     set_setting(&mut config, "listener_change_unsettled", value);
-    OfferConfig { offer_by_states: true, ..config }
+    config
 }
 
 /// The slice sounding at the time `at`, in quarter notes.

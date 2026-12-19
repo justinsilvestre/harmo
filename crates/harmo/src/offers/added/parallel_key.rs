@@ -1,12 +1,11 @@
-//! Round 63: adds to the keys offered at a moment the parallel minor of a major first key offered, where the notes
-//! heard in the bars up to the moment sound a degree that the minor mode adds to the major scale. Moving between
+//! The parallel minor of a major key, where the notes heard in the bars up to the moment sound a degree that the
+//! minor mode adds to the major scale. Moving between
 //! parallel keys is not a modulation but a change of mode, or mode mixture (Kostka, Payne and Almén 2023, p. 300):
 //! the tonic stays, so a passage that borrows from the minor mode may be written as borrowed chords in the major key
 //! or in the parallel minor, and the minor tonic itself appears "more often in longer passages in the parallel
 //! minor" (p. 362).
 
 use crate::heard::Heard;
-use crate::offers::layer::LayerOffers;
 use crate::offers::offer::pool::OfferPool;
 use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
@@ -18,16 +17,7 @@ use crate::theory::key::{Key, Mode};
 /// the gain per key added falls as the window grows, and so does the share of the keys added that are an expert's.
 const MIXTURE_WINDOW: f64 = 8.0;
 
-/// Adds to the keys offered at the moment, beyond the limit on keys offered, the parallel minor of the key of the
-/// best-scoring hypothesis, where it is major and the minor mode has been heard by the moment.
-pub fn add_parallel_key(offers: &mut LayerOffers, (heard, pool): (&Heard, &OfferPool)) {
-    let Some(key) = parallel_key(heard, pool) else { return };
-    if !offers.keys.contains(&key) {
-        offers.keys.push(key);
-    }
-}
-
-/// Returns the parallel minor of the best-scoring hypothesis's key at the moment, where that key is major and the
+/// Returns the parallel minor of the first hypothesis's key at the moment, where that key is major and the
 /// music from `MIXTURE_WINDOW` before the moment up to the moment itself sounds a degree that marks the minor mode.
 /// Music heard after the moment is left out: a note of the other mode that has yet to sound says nothing of the
 /// key a listener can hear at the moment.

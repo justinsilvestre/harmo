@@ -19,7 +19,7 @@ export function readingStatusSentence(document: AnalysisDocument, segment: Segme
     return "Settled: no other Roman-numeral reading comes close.";
   const close = (offered: Offered) =>
     offersBeside(offered, segment.reading)
-      .filter(({ offer }) => keepsOpen(document, offer))
+      .filter(({ offer }) => keepsOpen(offer))
       .map(({ offer }) => offer.reading);
   const names = (readings: Segment["reading"][]) =>
     listWords([segment.reading, ...readings].map(readingInKey));
