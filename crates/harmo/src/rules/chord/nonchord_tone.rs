@@ -151,6 +151,11 @@ impl NoteLine {
         self.note
     }
 
+    /// Returns the notes of the line after the note, in order, as far as the look-ahead reaches.
+    pub fn following(&self) -> &[SliceNote] {
+        &self.following
+    }
+
     /// Returns how the line approaches the note, at its onset.
     pub fn approach(&self) -> Motion {
         self.previous.map_or(Motion::Silence, |previous| motion(&previous, &self.note))
