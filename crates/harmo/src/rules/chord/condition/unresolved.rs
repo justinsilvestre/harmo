@@ -547,12 +547,6 @@ fn anticipation_accented(
     if !is_on(Alternative::AnticipationTimed) {
         return None;
     }
-    if goes_on_an_octave_away(context.slices, line) {
-        if fires::is_on() {
-            fires::print_chord("anticipation_octave", context.slice.start, context.chord);
-        }
-        return None;
-    }
     let at_start = context.is_opening && onset == context.index && line.note().attacked;
     let accented = line
         .next_at
@@ -562,18 +556,6 @@ fn anticipation_accented(
         fires::print_chord("anticipation_accented", context.slice.start, context.chord);
     }
     why
-}
-
-/// Reports whether a note's line moves next to the note's own pitch class in another octave: the line goes on in
-/// the note struck, as a pitch class struck again in any octave goes on (decision 10), and the note anticipates
-/// nothing. An octave-displaced line, as B♭5–B♭4–A5–A4–G5 over a dominant seventh in Mozart's K. 398, m. 65, moves
-/// by step from pitch class to pitch class.
-fn goes_on_an_octave_away(slices: &[Slice], line: &NoteLine) -> bool {
-    let note = line.note();
-    line.next_at.is_some_and(|(slice, index)| {
-        let next = slices[slice].notes[index];
-        next.midi != note.midi && (next.midi - note.midi).rem_euclid(12) == 0
-    })
 }
 
 /// Judges a pedal point above the bass by its end, with `listener_upper_pedal`: a pedal "finally ends up as a

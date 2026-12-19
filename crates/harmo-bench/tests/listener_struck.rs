@@ -25,7 +25,6 @@ static SEARCHING: Mutex<()> = Mutex::new(());
 const CHORALE_304: &str = "early-choral-bach-johann-sebastian-chorales-304";
 const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
 const PRELUDE_20: &str = "keyboard-other-chopin-frederic-preludes-op-28-20";
-const K398: &str = "variations-and-grounds-mozart-wolfgang-amadeus-k398";
 
 /// Line-of-fifths spellings of the roots checked.
 const C: i32 = 0;
@@ -69,15 +68,6 @@ fn no_e_flat_chord_takes_the_struck_c_of_prelude_20_m11_as_an_anticipation() {
     assert_eq!(without.as_ref().map(|labels| has(labels, E_FLAT, Quality::Major)), Some(true));
     assert_eq!(with.as_ref().map(|labels| has(labels, E_FLAT, Quality::Major)), Some(false));
     assert_eq!(with.as_ref().map(|labels| has(labels, C, Quality::Minor)), Some(true));
-}
-
-/// Mozart's K. 398, m. 65, beat 3: over C3 the upper line falls B♭–A–G an octave apart, B♭5–B♭4–A5–A4–G5–G4. The A5
-/// leaps to A4, its own pitch class, so its line goes on in the A4 and it anticipates nothing: timing it as an
-/// anticipation struck where the chord begins ruled out the dominant seventh the experts hear.
-#[test]
-fn the_dominant_seventh_of_k398_m65_goes_on_under_its_line_falling_in_octaves() {
-    let with = offered(K398, "67", ("65", 3.0), &[("listener_anticipation", 3.0), ("listener_rehear", 1.0)]);
-    assert_eq!(with.as_ref().map(|labels| has(labels, C, Quality::DominantSeventh)), Some(true));
 }
 
 /// Reports whether a reading offered names the chord of `quality` on `root`.
