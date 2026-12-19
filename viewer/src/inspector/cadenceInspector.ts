@@ -48,28 +48,16 @@ function chordRow(context: InspectorContext, cadence: Cadence, chord: CadenceCho
   ]);
 }
 
-/** Builds a rule's finding, with an optional score after it. */
-export function findingEntry(
-  context: InspectorContext,
-  finding: Finding,
-  value?: string,
-): HTMLElement {
-  const line = [
-    ruleName(finding.rule),
-    el("span", "found", finding.found),
-    value ? el("span", "value", value) : "",
-  ];
+/** Builds a rule's finding. */
+export function findingEntry(context: InspectorContext, finding: Finding): HTMLElement {
+  const line = [ruleName(finding.rule), el("span", "found", finding.found)];
   return ruleDetails(context.catalog, finding.rule, line);
 }
 
 function alternativesSection(context: InspectorContext, cadence: Cadence): HTMLElement | null {
   if (cadence.alternatives.length === 0) return null;
   const entries = cadence.alternatives.map((alternative) => alternativeEntry(context, alternative));
-  return section(
-    "Other readings of this cadence",
-    entries,
-    "The nearest first, with how far each stands behind.",
-  );
+  return section("Other readings of this cadence", entries);
 }
 
 function alternativeEntry(context: InspectorContext, alternative: CadenceAlternative): HTMLElement {
@@ -81,11 +69,10 @@ function alternativeEntry(context: InspectorContext, alternative: CadenceAlterna
     ? `${cadenceWords(alternative.cadence)}${at}`
     : "No cadence here";
   const origin = alternative.within_reading
-    ? "The same chords allow this hearing; the rules rank it below."
+    ? "The same chords allow this hearing."
     : "Another reading of the chords around the arrival implies this.";
-  const gap = alternative.score_gap === null ? "" : `${alternative.score_gap.toFixed(1)} behind`;
   return el("div", "alternative", [
-    el("div", "offer static", [el("span", "name", name), el("span", "value", gap)]),
+    el("div", "offer static", [el("span", "name", name)]),
     el("p", "insp-note", origin),
     ...alternative.trace.map((finding) => findingEntry(context, finding)),
   ]);

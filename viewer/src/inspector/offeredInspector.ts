@@ -18,7 +18,6 @@ import type { OfferedSelection } from "../selection";
 import { capitalized } from "../wording/grammar";
 import {
   OFFERED_MEANING,
-  hearerGapWords,
   hearerWords,
   heardByWords,
   offeredCadenceWords,
@@ -74,7 +73,7 @@ export function offeredInspector(context: InspectorContext, selection: OfferedSe
 function hearerRow(hearer: OfferedHearer): HTMLElement {
   return el("div", "offer static", [
     el("span", "name", capitalized(hearerWords(hearer))),
-    el("span", "value", hearer.recalled ? "as first heard" : hearerGapWords(hearer.score_gap)),
+    hearer.recalled ? el("span", "value", "as first heard") : null,
   ]);
 }
 

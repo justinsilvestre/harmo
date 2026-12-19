@@ -4,15 +4,12 @@ import { phraseFavourSentence } from "../wording/phraseFavourWords";
 import { phraseStatusSentence } from "../wording/statusSentence";
 import { findingEntry } from "./cadenceInspector";
 import type { InspectorContext } from "./inspectorContext";
-import { section, signed } from "./parts";
+import { section } from "./parts";
 
 /** Builds the inspector for a phrase ending: what each rule found and where else it could fall. */
 export function phraseInspector(context: InspectorContext, index: number): Node[] {
   const ending = context.document.phrases.top[index]!;
-  const findings = ending.trace.map((finding) =>
-    findingEntry(context, finding, signed(finding.score ?? 0)),
-  );
-  const note = "Positive scores favour an ending here; negative ones count against it.";
+  const findings = ending.trace.map((finding) => findingEntry(context, finding));
   return [
     el("h2", "", "Phrase ending"),
     el(
@@ -21,7 +18,7 @@ export function phraseInspector(context: InspectorContext, index: number): Node[
       `The phrase ends at ${context.place(ending)}. ${phraseFavourSentence(ending)}`,
     ),
     el("p", "insp-status", phraseStatusSentence(ending)),
-    section("What each rule found", findings, note),
+    section("What each rule found", findings),
     alternativesSection(context, ending.alternatives),
   ].filter((node): node is HTMLElement => node !== null);
 }
@@ -35,12 +32,7 @@ function alternativesSection(
     const name = alternative.place
       ? `Ending at ${context.place(alternative.place)} instead`
       : "No ending here";
-    const gap = el("span", "value", `${alternative.score_gap.toFixed(1)} behind`);
-    return el("div", "offer static", [el("span", "name", name), gap]);
+    return el("div", "offer static", [el("span", "name", name)]);
   });
-  return section(
-    "Other readings of this phrase ending",
-    rows,
-    "The nearest first, with how far each stands behind.",
-  );
+  return section("Other readings of this phrase ending", rows);
 }

@@ -19,9 +19,7 @@ const figure: ChordOffer = {
   inversion: 2,
   heard_at_beat: true,
   heard_as: reading("G", "I43", { chord: "Gmaj7", root: "G", quality: "MM7", inversion: 2 }),
-  shortfall: 0.4,
   held_by: reading("G", "I64", { chord: "GM", root: "G", quality: "M", inversion: 2 }),
-  trace: [],
 };
 
 test("the hover text of a figure heard at the beat names it and the reading that holds its harmony", () => {
@@ -41,9 +39,7 @@ const rootless: ChordOffer = {
   heard_at_beat: false,
   rootless: true,
   heard_as: reading("C", "viio6", { chord: "Bo", root: "B", quality: "o", inversion: 1 }),
-  shortfall: 0,
   held_by: reading("C", "V43", { chord: "G7", root: "G", quality: "Mm7", inversion: 2 }),
-  trace: [],
 };
 
 test("the hover text of another spelling of the dominant names it and the reading it renames", () => {
@@ -59,9 +55,7 @@ const sixth: ChordOffer = {
   heard_at_beat: false,
   subdominant_sixth: true,
   heard_as: reading("C", "ii6", { chord: "Dm", root: "D", quality: "m", inversion: 1 }),
-  shortfall: 0,
   held_by: reading("C", "IV", { chord: "FM", root: "F", quality: "M", inversion: 0 }),
-  trace: [],
 };
 
 test("the hover text of the supertonic over the subdominant's bass names it and the reading it comes from", () => {
@@ -77,9 +71,7 @@ const triad: ChordOffer = {
   heard_at_beat: false,
   without_seventh: true,
   heard_as: reading("C", "V6", { chord: "GM", root: "G", quality: "M", inversion: 1 }),
-  shortfall: 0,
   held_by: reading("C", "V65", { chord: "G7", root: "G", quality: "Mm7", inversion: 1 }),
-  trace: [],
 };
 
 test("the hover text of a triad without its seventh names it and the reading it comes from", () => {
@@ -95,9 +87,7 @@ const arpeggio: ChordOffer = {
   heard_at_beat: false,
   arpeggiated_bass: true,
   heard_as: reading("F", "I6", { chord: "FM", root: "F", quality: "M", inversion: 1 }),
-  shortfall: 0,
   held_by: reading("F", "I", { chord: "FM", root: "F", quality: "M", inversion: 0 }),
-  trace: [],
 };
 
 test("the hover text of a chord over the other note of an arpeggiated bass names it and its reading", () => {
@@ -113,9 +103,7 @@ const momentBass: ChordOffer = {
   heard_at_beat: false,
   bass_at_moment: true,
   heard_as: reading("C", "V65", { chord: "G7", root: "G", quality: "Mm7", inversion: 1 }),
-  shortfall: 0,
   held_by: reading("C", "V7", { chord: "G7", root: "G", quality: "Mm7", inversion: 0 }),
-  trace: [],
 };
 
 test("the hover text of a chord over the bass sounding at the moment names it and its reading", () => {

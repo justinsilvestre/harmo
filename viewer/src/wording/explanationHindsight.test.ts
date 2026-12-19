@@ -5,7 +5,7 @@ import { hindsightSections } from "./explanationHindsight";
 import type { ExplanationInput } from "./explanationTypes";
 
 const INPUT: ExplanationInput = {
-  offers: [offer("G", "V", 0, { span: [0, 4] })],
+  offers: [offer("G", "V", { span: [0, 4] })],
   inspected: 0,
   beatOf: (time) => ({ measure: String(Math.floor(time / 4) + 1), beat: 1 + (time % 4) }),
   measureOf: (slice) => String(Math.floor(slice / 4) + 1),

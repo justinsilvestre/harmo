@@ -2,12 +2,12 @@ import { expect, test } from "vitest";
 import type { KeyRival, KeyStatus } from "../analysisDocument";
 import { reading } from "../testing/documentBuilders";
 import { sentenceFaults } from "../testing/sentenceFaults";
-import { keyEvidenceNote, keyOpenSentences, keyOpenTitle } from "./rivalryWords";
+import { keyOpenSentences, keyOpenTitle } from "./rivalryWords";
 
 type Rivalry = KeyRival["rivalry"];
 
 const OPENING =
-  "The music here can be heard as V/V in C or as V in G, which stands 0.3 behind. The two readings have gone separate ways since m. 5.";
+  "The music here can be heard as V/V in C or as V in G. The two readings have gone separate ways since m. 5.";
 
 const SENTENCES: [Rivalry, string][] = [
   [
@@ -35,15 +35,13 @@ const TITLES: [Rivalry, string][] = [
   ["different_chord", "Key open: a different chord in each key"],
 ];
 
-function rivalOf(rivalry: Rivalry, gap = 0.3): [KeyStatus, KeyRival] {
+function rivalOf(rivalry: Rivalry): [KeyStatus, KeyRival] {
   const rival: KeyRival = {
     key: "G",
     reading: reading("G", "V"),
-    score_gap: gap,
     rivalry,
     parted: 12,
     parted_measure: "5",
-    evidence: [],
   };
   const status = { open: true, leading_key: "C", leading_reading: reading("C", "V/V"), rival };
   return [status, rival];
@@ -62,16 +60,4 @@ test.each(SENTENCES)("the sentences on an open key of the %s kind are well forme
 
 test.each(TITLES)("an open key of the %s kind has a title that names it", (rivalry, title) => {
   expect(keyOpenTitle(rivalry)).toBe(title);
-});
-
-test("a rival key level with the leading one is said to be level with it", () => {
-  expect(keyOpenSentences(...rivalOf("same_chord", 0))).toMatch(
-    /^The music here can be heard as V\/V in C or as V in G, which is level with it\. /,
-  );
-});
-
-test("the note on the rules' bars names the key that each direction favours", () => {
-  expect(keyEvidenceNote("C", "G")).toBe(
-    "Rules that favour the reading in C point right; those that favour the reading in G point left.",
-  );
 });

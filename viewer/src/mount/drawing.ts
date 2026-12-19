@@ -1,5 +1,4 @@
 import { tempoAt } from "../audio/tempoMap";
-import { placeRankMarkers } from "../inspector/inspectorView";
 import { selectionKey } from "../selection";
 import { xAtTime } from "../timeAxis";
 import { measureRuler } from "../view/measureRuler";
@@ -56,7 +55,6 @@ export function showPlayhead(viewer: Viewer, reveal: boolean): void {
   const readout = isAtEnd(viewer) ? "the end" : placeIn(piece, { time, measure: "" });
   parts.transport.setReadout(readout);
   parts.transport.setTempo(tempoAt(piece.tempo, time), (piece.outline?.tempos ?? []).length > 0);
-  placeRankMarkers(parts.panel, time);
   if (reveal) revealRange(parts.strip, { left: line, right: unheardFrom ?? line });
 }
 

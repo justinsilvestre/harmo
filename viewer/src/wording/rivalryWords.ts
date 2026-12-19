@@ -28,22 +28,15 @@ export function keyOpenTitle(rivalry: Rivalry): string {
 }
 
 /**
- * Says which two readings an open key lies between, how close they are, since when they have differed,
- * and how they relate: "The music here can be heard as I in G or as IV in D, which stands 0.3 behind. …".
+ * Says which two readings an open key lies between, since when they have differed,
+ * and how they relate: "The music here can be heard as I in G or as IV in D. …".
  */
 export function keyOpenSentences(status: KeyStatus, rival: KeyRival): string {
-  const standing =
-    rival.score_gap < 0.05 ? "is level with it" : `stands ${rival.score_gap.toFixed(1)} behind`;
   return [
-    `The music here can be heard as ${readingInKey(status.leading_reading)} or as ${readingInKey(rival.reading)}, which ${standing}.`,
+    `The music here can be heard as ${readingInKey(status.leading_reading)} or as ${readingInKey(rival.reading)}.`,
     `The two readings have gone separate ways since m. ${rival.parted_measure}.`,
     RIVALRY_SENTENCES[rival.rivalry] ?? "",
   ]
     .filter((sentence) => sentence !== "")
     .join(" ");
-}
-
-/** Says which way the bars of the rules behind an open key point. */
-export function keyEvidenceNote(leadingKey: string, rivalKey: string): string {
-  return `Rules that favour the reading in ${leadingKey} point right; those that favour the reading in ${rivalKey} point left.`;
 }

@@ -7,7 +7,7 @@ import { type Lane, type LaneBox, rowsOfStacks } from "./lane";
 
 const LANE = { id: "chords", name: "Chords", note: "whatever the key" } as const;
 
-/** The Roman-numeral boxes of one stack that name the same chord, in the order of their scores. */
+/** The Roman-numeral boxes of one stack that name the same chord, in the order offered. */
 interface ChordGroup {
   symbol: string;
   boxes: LaneBox[];

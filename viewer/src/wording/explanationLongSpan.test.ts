@@ -5,7 +5,7 @@ import { manyNonchordSentences, soundingSummary } from "./explanationLongSpan";
 import type { ExplanationInput, Located } from "./explanationTypes";
 
 const INPUT: ExplanationInput = {
-  offers: [offer("C", "I", 0, { span: [0, 40] })],
+  offers: [offer("C", "I", { span: [0, 40] })],
   inspected: 0,
   beatOf: (time) => ({ measure: String(Math.floor(time / 4) + 1), beat: 1 + (time % 4) }),
   measureOf: () => "1",

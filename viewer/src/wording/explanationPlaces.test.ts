@@ -6,7 +6,7 @@ import type { ExplanationInput } from "./explanationTypes";
 /** An input in 4/4 whose readings share the stretch from `start` to `end`, in quarter notes. */
 function inputOver(start: number, end: number): ExplanationInput {
   return {
-    offers: [offer("C", "I", 0, { span: [start, end] })],
+    offers: [offer("C", "I", { span: [start, end] })],
     inspected: 0,
     beatOf: (time) => ({ measure: String(Math.floor(time / 4) + 1), beat: 1 + (time % 4) }),
     measureOf: () => "1",

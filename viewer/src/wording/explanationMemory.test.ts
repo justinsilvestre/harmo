@@ -9,7 +9,7 @@ const inG: CadenceHeard = { kind: "authentic_cadence", key: "G", at: 8 };
 
 /** An offer of a C chord at m. 4, beat 1, whose hypothesis held `held` since the opening. */
 function heard(held: string, cadence: CadenceHeard, confirmed?: KeyConfirmation): JointOffer {
-  return offer("C", "I", 0, {
+  return offer("C", "I", {
     reading: reading("C", "I", { root: "C" }),
     span: [12, 14],
     findings: [],

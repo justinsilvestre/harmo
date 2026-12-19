@@ -659,17 +659,6 @@ body:has(> #harmo-viewer) {
   text-decoration: underline;
   cursor: pointer;
 }
-.harmo-viewer .rank-playhead {
-  stroke: var(--play);
-  stroke-width: 1.5;
-}
-.harmo-viewer .rank-time {
-  fill: var(--mut);
-  font-size: 9.5px;
-}
-.harmo-viewer .rank-time-end {
-  text-anchor: end;
-}
 .harmo-viewer .lane-key .box {
   background: var(--key);
   border-color: transparent;
@@ -939,45 +928,10 @@ body:has(> #harmo-viewer) {
 .harmo-viewer .locator {
   color: var(--ink);
 }
-.harmo-viewer .bar {
-  position: relative;
-  width: 48px;
-  height: 8px;
-  background: linear-gradient(var(--faint), var(--faint)) center / 1px 100% no-repeat;
-}
-.harmo-viewer .bar + .value {
-  min-width: 44px;
-  text-align: right;
-}
-.harmo-viewer .bar i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--mut);
-}
-.harmo-viewer .bar i.pos {
-  left: 50%;
-}
-.harmo-viewer .bar i.neg {
-  right: 50%;
-}
 .harmo-viewer details.more > summary {
   padding: 3px 0;
   color: var(--mut);
   cursor: pointer;
-}
-.harmo-viewer .dropped {
-  margin: 4px 0 0;
-  padding-left: 16px;
-}
-.harmo-viewer .dropped li {
-  margin-bottom: 4px;
-}
-.harmo-viewer .dropped b {
-  font:
-    600 13.5px Georgia,
-    "Times New Roman",
-    serif;
 }
 .harmo-viewer table.chords {
   width: 100%;
@@ -999,37 +953,6 @@ body:has(> #harmo-viewer) {
 }
 .harmo-viewer .alternative {
   margin-bottom: 8px;
-}
-.harmo-viewer .rank-chart {
-  display: block;
-  width: 100%;
-  max-width: 300px;
-  overflow: visible;
-}
-.harmo-viewer .rank-line {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.6;
-}
-.harmo-viewer .rank-grid {
-  stroke: var(--faint);
-  stroke-dasharray: 2 3;
-}
-.harmo-viewer .rank-tick,
-.harmo-viewer .rank-label {
-  fill: var(--mut);
-  font-size: 9.5px;
-}
-.harmo-viewer .rank-tick {
-  text-anchor: end;
-}
-.harmo-viewer .rank-label {
-  fill: var(--ink);
-}
-.harmo-viewer .rank-end {
-  fill: var(--panel);
-  stroke: var(--ink);
-  stroke-width: 1.5;
 }
 .harmo-viewer .q-tab-legend {
   position: static;

@@ -1,10 +1,6 @@
 import { el } from "../dom/element";
 import { type KeyBand, heldKeysAt } from "../lanes/heldKeys";
-import {
-  COMMITTED_KEY_MEANING,
-  leadingStretchWords,
-  marginSentence,
-} from "../wording/committedKeyWords";
+import { COMMITTED_KEY_MEANING, leadingStretchWords } from "../wording/committedKeyWords";
 import { keyWords } from "../wording/keyWords";
 import type { InspectorContext } from "./inspectorContext";
 import { section } from "./parts";
@@ -30,10 +26,7 @@ export function heldKeyInspector(context: InspectorContext, slice: number): Node
     el("p", "insp-place", `The key the listener holds ${lasted}`),
     el("p", "insp-status", arrivalSentence(band, bands[index - 1])),
     section("Where another key is ahead", leadingRows(band, placeAt)),
-    section("What the key shown here is", [
-      el("p", "", COMMITTED_KEY_MEANING),
-      el("p", "", marginSentence(context.document.offer_settings.interpretive_margin)),
-    ]),
+    section("What the key shown here is", [el("p", "", COMMITTED_KEY_MEANING)]),
   ];
 }
 

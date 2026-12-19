@@ -15,15 +15,6 @@ export function section(
   ]);
 }
 
-/** Builds a bar that grows right for a positive share and left for a negative one. */
-export function divergingBar(share: number): HTMLElement {
-  const side = share >= 0 ? "pos" : "neg";
-  const fill = el("i", side, [], {
-    style: `width:${Math.min(50, Math.abs(share) * 50).toFixed(1)}%`,
-  });
-  return el("span", "bar", [fill], { "aria-hidden": "true" });
-}
-
 /** Writes a number with its sign, using a true minus sign. */
 export function signed(value: number, digits = 2): string {
   const text = Math.abs(value).toFixed(digits);

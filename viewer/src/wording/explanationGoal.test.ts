@@ -32,7 +32,7 @@ function heard(
   findings: RuleFinding[] = [],
   held = "C",
 ): JointOffer {
-  return offer(key, figure, 0, {
+  return offer(key, figure, {
     reading: reading(key, figure, { root: "C" }),
     span: [4, 6],
     findings,

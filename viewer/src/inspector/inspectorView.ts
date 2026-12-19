@@ -78,5 +78,3 @@ function sectionsFor(context: InspectorContext, selection: Selection): Node[] {
   if (selection.kind === "heldPhrase") return heldPhraseInspector(context, selection.phrase);
   return heldCadenceInspector(context, selection.cadence);
 }
-
-export { placeRankMarkers } from "./rankSection";
