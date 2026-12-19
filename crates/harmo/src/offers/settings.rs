@@ -243,6 +243,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::TonicArrivalProposed, v != 0.0),
     },
     Setting {
+        name: "listener_resolution_named",
+        get: |c| resolution_named(c),
+        set: |c, v| set_resolution_named(c, v),
+    },
+    Setting {
         name: "chord_entry",
         get: |c| switch(c.engine.chord_entry),
         set: |c, v| c.engine.chord_entry = v != 0.0,
@@ -420,6 +425,21 @@ fn upper_pedal(config: &OfferConfig) -> f64 {
 fn set_upper_pedal(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::UpperPedalEnds, value != 0.0);
     set_alternative(config, Alternative::UpperPedalEndsAtChange, value == 2.0);
+}
+
+fn resolution_named(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    match (is(Alternative::ResolutionApproached), is(Alternative::ResolutionOverTriad)) {
+        (true, true) => 2.0,
+        (true, false) => 1.0,
+        (false, _) => 0.0,
+    }
+}
+
+fn set_resolution_named(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::ResolutionApproached, value != 0.0);
+    set_alternative(config, Alternative::ResolutionOverTriad, value == 2.0);
 }
 
 fn pedal_root(config: &OfferConfig) -> f64 {

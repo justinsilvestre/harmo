@@ -163,6 +163,13 @@ pub enum Alternative {
     /// The tonic is proposed where the bass leaves a dominant's root for the note a fifth below it, under the
     /// dominant's notes held over as suspensions (Kostka, Payne and Almén 2023, pp. 198, 211).
     TonicArrivalProposed = 1 << 37,
+    /// On a beat, the chord the voices move to is proposed only from the notes the sources name as resolving there:
+    /// a suspension, held or struck again at its own pitch from the slice before (KPA pp. 195-196), or an
+    /// appoggiatura, leapt to (KPA p. 205), not a passing or neighbor note reached by step.
+    ResolutionApproached = 1 << 45,
+    /// With `ResolutionApproached`: on a beat whose notes state a whole major or minor triad over its root, and
+    /// nothing else, no note resolves into the next chord (B&S p. 290).
+    ResolutionOverTriad = 1 << 51,
     /// With `BassPedalRest`: a bass struck again after a rest at the pitch its line rested on is held only under a
     /// chord it sounded under before the rest, since a pedal point starts out as a chord tone (KPA pp. 198, 210).
     /// Under a chord begun while it rested, the bass enters after a rest, as `BassAfterRest` reads it.

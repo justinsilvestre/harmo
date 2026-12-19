@@ -202,6 +202,17 @@ fn unproposed_says(
              past the half note it looks ahead"
                 .to_string()
         }
+        Unproposed::NoneNamedResolves => {
+            "and each upper voice that moves by step was reached by step, neither held over from the chord before \
+             nor leapt to, so it is a passing or neighbor note going on to the next chord, not a suspension or \
+             appoggiatura resolving into it"
+                .to_string()
+        }
+        Unproposed::StatesTriad => {
+            "and the notes there already state a whole triad over its root, so the voices that move go on to the \
+             next chord rather than resolve into it"
+                .to_string()
+        }
         Unproposed::ResolvesElsewhere => {
             "and the notes its voices move into do not make this chord over its bass".to_string()
         }
