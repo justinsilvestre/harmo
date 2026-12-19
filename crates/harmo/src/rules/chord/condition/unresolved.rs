@@ -66,6 +66,14 @@ pub enum NoKind {
     AnticipationMovedOn,
     /// It was held as a pedal point above the bass, and its line left it before a chord agreed with it again.
     PedalLeft,
+    /// It would be a nonchord tone of the kind given, but it is the bass, struck under other notes on a strong beat
+    /// while fewer than two members of the chord are held over it (`Alternative::StruckBass`).
+    StruckBass(NonchordKind),
+    /// It would be an anticipation, free where its line leaps on, but it comes where the chord begins, or on a beat
+    /// no weaker than the note its line moves to (`Alternative::AnticipationTimed`).
+    AnticipationAccented { free: bool, at_start: bool },
+    /// It is struck under the chord and its line stops on it (`Alternative::StopHeldOnly`).
+    StruckAndStops,
 }
 
 /// Tells the trace of the note outside the chord, struck at slice `onset`, that rules the chord out, and why.
@@ -94,7 +102,12 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
         let verdict = match unresolved.awaits_next_chord {
-            true if moved_on => Verdict::NoKind(NoKind::AnticipationMovedOn),
+            true if moved_on => {
+                if fires::is_on() && line.departure() == Motion::Same {
+                    fires::print_chord("anticipation_unanswered", context.slice.start, context.chord);
+                }
+                Verdict::NoKind(NoKind::AnticipationMovedOn)
+            }
             true => Verdict::AwaitsNextChord,
             false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
         };
@@ -253,6 +266,12 @@ fn judged(
     }
     let mut pedal_left = false;
     if let Some(kind) = line.kind(held_into_chord, began_as_chord_tone) {
+        if let Some(why) = barred(context, (onset, line), held_into_chord, kind) {
+            return (Verdict::NoKind(why), Why::NoKind);
+        }
+        if kind == NonchordKind::Anticipation && is_on(Alternative::AnticipationAwaits) {
+            return (Verdict::AwaitsNextChord, Why::Kind(kind, Resolved::Unjudged));
+        }
         if kind == NonchordKind::PedalPoint
             && fires::is_on()
             && crosses_long_rest(context.slices, onset, &line.note())
@@ -277,7 +296,15 @@ fn judged(
         return (Verdict::NotYetShown, Why::NotShown);
     }
     match (line.approach(), line.departure()) {
-        (Motion::Leap(_), Motion::Leap(_)) => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
+        (Motion::Leap(_), Motion::Leap(_)) => match anticipation_accented(context, (onset, line), true) {
+            Some(why) => (Verdict::NoKind(why), Why::NoKind),
+            None => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
+        },
+        (Motion::Silence, Motion::Step(_))
+            if struck_bass_accented(context, (onset, line), held_into_chord) =>
+        {
+            (Verdict::NoKind(NoKind::StruckBass(NonchordKind::Appoggiatura)), Why::NoKind)
+        }
         (Motion::Silence, Motion::Step(_)) => {
             let (verdict, resolved) = resolution(context, line, NonchordKind::Appoggiatura);
             (verdict, Why::AfterRest(resolved))
@@ -285,6 +312,12 @@ fn judged(
         (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
             fired_at_rest(context);
             (Verdict::NoKind(NoKind::StopsAtRest), Why::NoKind)
+        }
+        (_, Motion::Silence) if is_on(Alternative::StopHeldOnly) && !held_into_chord => {
+            if fires::is_on() {
+                fires::print_chord("stop_struck", context.slice.start, context.chord);
+            }
+            (Verdict::NoKind(NoKind::StruckAndStops), Why::NoKind)
         }
         (_, Motion::Silence) => (Verdict::Explained, Why::LineStops),
         (_, Motion::Beyond) => (Verdict::NotYetShown, Why::NotShown),
@@ -301,6 +334,84 @@ fn judged(
         }
         _ => (Verdict::NoKind(NoKind::Leaving), Why::NoKind),
     }
+}
+
+/// Returns why a note outside the chord whose line shows `kind` is of no kind there after all, by the trial
+/// conditions on where a kind may come: a bass struck on a strong beat is no neighbor tone, appoggiatura, escape
+/// tone or incomplete neighbor (`struck_bass_accented`), and an anticipation comes on a weak beat after its chord
+/// has begun (`anticipation_accented`).
+fn barred(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    held_into_chord: bool,
+    kind: NonchordKind,
+) -> Option<NoKind> {
+    use NonchordKind::{Anticipation, Appoggiatura, EscapeTone, IncompleteNeighbor, NeighboringTone};
+    match kind {
+        NeighboringTone | Appoggiatura | EscapeTone | IncompleteNeighbor
+            if struck_bass_accented(context, (onset, line), held_into_chord) =>
+        {
+            Some(NoKind::StruckBass(kind))
+        }
+        Anticipation => anticipation_accented(context, (onset, line), false),
+        _ => None,
+    }
+}
+
+/// Reports whether a note is the bass struck at slice `onset` under other notes, on a half-bar or downbeat (on any
+/// beat with `Alternative::StruckBassBeat`), while fewer than two members of the chord are held over it, with
+/// `Alternative::StruckBass` on. "Sometimes an embellishing tone is found in the bass while the upper voices remain
+/// stationary" (Burstein and Straus 2016, p. 288); a bass struck with the upper voices on a strong beat is heard as
+/// beginning a chord: "the I chord begins as soon as the tonic note is reached in the bass" (Kostka, Payne and Almén
+/// 2023, p. 198), and the notes held over it are "suspensions and retardations, rather than analyzing the bass note
+/// as a pedal point or as an anticipation" (p. 211); a bass neighbor is heard as a chord of its own (B&S p. 191).
+fn struck_bass_accented(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    held_into_chord: bool,
+) -> bool {
+    if !is_on(Alternative::StruckBass) || held_into_chord || !line.note().attacked {
+        return false;
+    }
+    let slice = &context.slices[onset];
+    let is_bass = slice.bass().is_some_and(|bass| bass.midi == line.note().midi);
+    let level = if is_on(Alternative::StruckBassBeat) { 2 } else { 3 };
+    let held_members = (slice.notes.iter())
+        .filter(|note| !note.attacked && context.chord.member_index_enharmonic(note.tpc).is_some())
+        .count();
+    let fired = is_bass
+        && slice.notes.len() > 1
+        && !slice.is_single_line()
+        && slice.metric_level >= level
+        && held_members < 2;
+    if fired && fires::is_on() {
+        fires::print_chord("struck_bass", context.slice.start, context.chord);
+    }
+    fired
+}
+
+/// Returns why a note taken as an anticipation, `free` where its line leaps on, is none, with
+/// `Alternative::AnticipationTimed` on: it is struck where the chord begins, or on a beat no weaker than the note
+/// its line moves to. An anticipation anticipates a chord "while the F/A/C chord is still sounding" (Kostka, Payne
+/// and Almén 2023, p. 208), "an unaccented non-chord tone" (Burstein and Straus 2016, p. 133) that "must come on a
+/// weaker beat or part of the beat than the tone it anticipates" (Aldwell, Schachter and Cadwallader 2019, p. 402).
+fn anticipation_accented(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    free: bool,
+) -> Option<NoKind> {
+    if !is_on(Alternative::AnticipationTimed) {
+        return None;
+    }
+    let at_start = context.is_opening && onset == context.index && line.note().attacked;
+    let accented = line
+        .next_at
+        .is_some_and(|(next, _)| context.slices[onset].metric_level >= context.slices[next].metric_level);
+    let why = (at_start || accented).then_some(NoKind::AnticipationAccented { free, at_start });
+    if why.is_some() && fires::is_on() {
+        fires::print_chord("anticipation_accented", context.slice.start, context.chord);
+    }
+    why
 }
 
 /// Judges a pedal point above the bass by its end, with `listener_upper_pedal`: a pedal "finally ends up as a

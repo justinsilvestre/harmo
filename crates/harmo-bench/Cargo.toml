@@ -25,6 +25,11 @@ path = "tests/lib.rs"
 name = "listener_tonic_bass"
 path = "tests/listener_tonic_bass.rs"
 
+# Where a struck note outside the chord may be a nonchord tone, alone in its process for the same reason.
+[[test]]
+name = "listener_struck"
+path = "tests/listener_struck.rs"
+
 # A passing or neighbor chord that outlasts the chord before, alone in its process for the same reason.
 [[test]]
 name = "listener_change_outlasts"

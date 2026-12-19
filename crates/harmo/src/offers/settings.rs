@@ -144,6 +144,13 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| alternative_switch(c, Alternative::PivotUnborne),
         set: |c, v| set_alternative(c, Alternative::PivotUnborne, v != 0.0),
     },
+    Setting { name: "listener_struck_bass", get: |c| struck_bass(c), set: |c, v| set_struck_bass(c, v) },
+    Setting { name: "listener_anticipation", get: |c| anticipation(c), set: |c, v| set_anticipation(c, v) },
+    Setting {
+        name: "listener_stop_held_only",
+        get: |c| alternative_switch(c, Alternative::StopHeldOnly),
+        set: |c, v| set_alternative(c, Alternative::StopHeldOnly, v != 0.0),
+    },
     Setting {
         name: "listener_alt_group_after_rest",
         get: |c| alternative_switch(c, Alternative::GroupAfterRest),
@@ -331,6 +338,39 @@ fn change_outlasts(config: &OfferConfig) -> f64 {
         (true, false) => 1.0,
         (false, _) => 0.0,
     }
+}
+
+/// Where a struck bass outside the chord is no neighbor tone, appoggiatura, escape tone or incomplete neighbor: 0,
+/// nowhere; 1, on a half-bar or downbeat; 2, on any beat.
+fn struck_bass(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    match (is(Alternative::StruckBass), is(Alternative::StruckBassBeat)) {
+        (true, true) => 2.0,
+        (true, false) => 1.0,
+        (false, _) => 0.0,
+    }
+}
+
+fn set_struck_bass(config: &mut OfferConfig, value: f64) {
+    set_alternative(config, Alternative::StruckBass, value != 0.0);
+    set_alternative(config, Alternative::StruckBassBeat, value == 2.0);
+}
+
+/// Which conditions an anticipation must meet: 0, none; 1, it comes on a weaker beat than the note its line moves
+/// to, and not where the chord begins; 2, it awaits the next chord; 3, both.
+fn anticipation(config: &OfferConfig) -> f64 {
+    let bits = config.engine.listener_alternatives;
+    let is = |alternative: Alternative| bits & alternative as u64 != 0;
+    f64::from(
+        u8::from(is(Alternative::AnticipationTimed)) + 2 * u8::from(is(Alternative::AnticipationAwaits)),
+    )
+}
+
+fn set_anticipation(config: &mut OfferConfig, value: f64) {
+    let value = value as u8;
+    set_alternative(config, Alternative::AnticipationTimed, value & 1 != 0);
+    set_alternative(config, Alternative::AnticipationAwaits, value & 2 != 0);
 }
 
 fn set_change_outlasts(config: &mut OfferConfig, value: f64) {
