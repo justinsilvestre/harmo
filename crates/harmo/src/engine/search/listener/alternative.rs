@@ -198,6 +198,19 @@ pub enum Alternative {
     /// With `UpperPedalEnds`: a pedal whose line leaves it at the slice where a chord holding its pitch class
     /// begins ends in agreement with that chord.
     UpperPedalEndsAtChange = 1 << 47,
+    /// Decision 10: a chord gives way only once its suspensions, retardations, neighbor tones and appoggiaturas have
+    /// resolved within it: the neighbor tone embellishes "a single tone, which is heard both before and after the
+    /// neighbor" (Kostka, Payne and Almén 2023, p. 195), at a suspension the bass may move "to another chord tone at
+    /// the same time as the suspension resolves" (p. 196), the chord going on, and an accented embellishment's
+    /// harmony "might appear only when the embellishment resolves to the chord tone" (Burstein and Straus 2016,
+    /// p. 285), an unaccented neighbor tone or appoggiatura resolving at the latest where the next chord begins
+    /// (KPA p. 195; B&S p. 133). A chord whose note outside it owes such a resolution where the next chord begins
+    /// cannot have given way there.
+    ResolveInChord = 1 << 61,
+    /// With `ResolveInChord`: a nonchord tone moves to another only in the figures the sources name, a passing tone
+    /// going on as another (KPA p. 187), the neighbor group (p. 207) and an anticipation; an accented one resolves
+    /// "to the chord tone" (B&S p. 285); and a run of passing tones reaches a member before the chord gives way.
+    ResolveToMember = 1 << 62,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);

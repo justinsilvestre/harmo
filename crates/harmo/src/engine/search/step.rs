@@ -112,7 +112,8 @@ impl Search<'_> {
             _ => Vec::new(),
         };
         let previous_start = exit.segment.map(|s| s.heard.start as usize);
-        trace::Tried { outcome, keys, previous: exit.segment.map(|s| s.label()), previous_start, signs }
+        let owed = (outcome == Some(Outcome::Unresolved)).then(|| exits.owed(p, moment)).flatten();
+        trace::Tried { outcome, keys, previous: exit.segment.map(|s| s.label()), previous_start, signs, owed }
     }
 
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.

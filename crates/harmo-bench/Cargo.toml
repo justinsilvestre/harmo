@@ -49,3 +49,7 @@ path = "tests/listener_change_triad.rs"
 [[test]]
 name = "listener_upper_pedal"
 path = "tests/listener_upper_pedal.rs"
+
+[[test]]
+name = "listener_resolve_in_chord"
+path = "tests/listener_resolve_in_chord.rs"

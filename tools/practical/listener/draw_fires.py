@@ -40,7 +40,8 @@ SIX_FOUR_SPAN = 12.0
 # The kinds whose effect runs on after the place: clearing the settled keys at a restart changes what the opening
 # reading admits from there on, so every reading added or dropped from the place to the piece's end is drawn.
 ONWARD = {"settled_cleared"}
-KEYLESS = {"line_rest", "unanswered", "ninth", "altered", "pedal_rest", "settled_cleared", "group_after_rest"}
+KEYLESS = {"line_rest", "unanswered", "ninth", "altered", "pedal_rest", "settled_cleared", "group_after_rest",
+           "resolve_in_chord", "resolve_figure", "resolve_run"}
 # The kinds that rule a chord out, whose places name the chord as the pitch classes of its root and third,
 # `ROOT:THIRD`, in place of a key. A reading dropped there is drawn where its root is the chord's root and it is a
 # seventh chord, the chord ruled out, in whatever key it is named; a reading added there, where its root is the

@@ -96,6 +96,8 @@ impl PartialEq for Culprit {
     }
 }
 
+impl Eq for Culprit {}
+
 /// Whether the reading's chord could be proposed at a slice up to the moment.
 #[derive(Clone, Debug)]
 pub struct Proposal {
@@ -152,6 +154,8 @@ pub struct Tried {
     /// Where no sign was heard: for each key it holds, the tests of a sign of the reading's key made from it and
     /// whether each passed (`rules::key::sign::sign_found`).
     pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,
+    /// Where a note outside its chord owes a resolution within it (`Outcome::Unresolved`): that note.
+    pub owed: Option<Culprit>,
 }
 
 /// The keys an interpretation holds, and since where, as its own history shows.
