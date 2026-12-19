@@ -20,13 +20,23 @@ fn remembered_at_last(chords: &[&[(&str, i32)]]) -> Option<RememberedOutput> {
     remembered_output(&heard, &rules, heard.held_reading().last()?)
 }
 
+/// What each reading held at the end remembers as its last chord arrives.
+fn remembered_by_all(chords: &[&[(&str, i32)]]) -> Vec<RememberedOutput> {
+    let slices: Vec<_> = chords.iter().enumerate().map(|(i, chord)| slice_of(i as f64, chord)).collect();
+    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
+    let heard = Heard::at(&analysis, &slices, slices.len() - 1, 0.0);
+    let held = heard.beam(slices.len() - 1).unwrap();
+    let remembered = |hypothesis| remembered_output(&heard, &rules, heard.segments_of(hypothesis).last()?);
+    held.iter().filter_map(remembered).collect()
+}
+
 #[test]
-#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
 fn names_the_dominant_whose_goal_is_awaited_with_its_numeral_and_where_it_began() {
-    let awaited = remembered_at_last(&[&C, &G7, &C]).and_then(|remembered| remembered.awaited);
+    let awaited: Vec<_> = remembered_by_all(&[&C, &G7, &C]).into_iter().filter_map(|r| r.awaited).collect();
     let expected =
         AwaitedOutput { at: 1.0, figure: "V7".into(), key: "C".into(), goal: "C".into(), applied: false };
-    assert_eq!(awaited, Some(expected));
+    assert!(awaited.contains(&expected), "{awaited:?}");
 }
 
 #[test]

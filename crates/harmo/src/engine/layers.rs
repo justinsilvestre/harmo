@@ -38,16 +38,12 @@ pub static NO_LAYERS: Layers = Layers {
 
 /// The hypotheses of the layer whose unit is `U`, each reading an `R`,
 /// and each linked by index to its own layer's past.
-/// Each slice's hypotheses are stored together, best first (see `ranking`),
-/// followed by those held at another level of detail (see `detail`).
+/// Each slice's hypotheses are stored together, best first (see `ranking`).
 #[derive(Clone, Debug)]
 pub struct Store<U, R> {
     pub hypotheses: Vec<Hypothesis<U, R>>,
     /// The index of the first hypothesis stored at each slice.
     pub slice_starts: Vec<u32>,
-    /// The index of the first hypothesis at another level of detail stored at each slice,
-    /// or `u32::MAX` where the slice stored none.
-    pub detail_starts: Vec<u32>,
 }
 
 impl<U, R> Default for Store<U, R> {
@@ -58,12 +54,12 @@ impl<U, R> Default for Store<U, R> {
 
 impl<U, R> Store<U, R> {
     pub const fn new() -> Store<U, R> {
-        Store { hypotheses: Vec::new(), slice_starts: Vec::new(), detail_starts: Vec::new() }
+        Store { hypotheses: Vec::new(), slice_starts: Vec::new() }
     }
 
     /// Holds hypotheses that were not stored slice by slice, so that it has no rankings.
     pub fn of(hypotheses: Vec<Hypothesis<U, R>>) -> Store<U, R> {
-        Store { hypotheses, slice_starts: Vec::new(), detail_starts: Vec::new() }
+        Store { hypotheses, slice_starts: Vec::new() }
     }
 
     pub fn get(&self, id: HypothesisId<U>) -> &Hypothesis<U, R> {
@@ -87,29 +83,13 @@ impl<U, R> Store<U, R> {
     /// Marks the hypotheses pushed from now on as those of the next slice.
     pub fn begin_slice(&mut self) {
         self.slice_starts.push(self.hypotheses.len() as u32);
-        self.detail_starts.push(u32::MAX);
-    }
-
-    /// Marks the hypotheses pushed from now on, until the next slice,
-    /// as those held at another level of detail than the beam's.
-    pub fn begin_detail(&mut self) {
-        if let Some(start) = self.detail_starts.last_mut() {
-            *start = self.hypotheses.len() as u32;
-        }
     }
 
     /// Returns the layer's ranking at a slice: the hypotheses stored at it in the beam, best first,
     /// or `None` if the store holds no slice of that index.
     pub fn ranking(&self, slice: usize) -> Option<Ranking<U>> {
         let (start, end) = (*self.slice_starts.get(slice)?, self.slice_end(slice));
-        Some(Ranking::new(start, self.detail_starts.get(slice).map_or(end, |&detail| detail.min(end))))
-    }
-
-    /// Returns the hypotheses stored at a slice at another level of detail than the beam's, best first,
-    /// or `None` if the store holds no slice of that index.
-    pub fn detail(&self, slice: usize) -> Option<Ranking<U>> {
-        let end = (slice < self.slice_starts.len()).then(|| self.slice_end(slice))?;
-        Some(Ranking::new(self.detail_starts.get(slice).map_or(end, |&detail| detail.min(end)), end))
+        Some(Ranking::new(start, end))
     }
 
     /// Returns the index after the last hypothesis stored at a slice.
@@ -127,7 +107,6 @@ impl<U, R> Store<U, R> {
         Store {
             hypotheses: self.hypotheses[..end].to_vec(),
             slice_starts: self.slice_starts.iter().take(last + 1).copied().collect(),
-            detail_starts: self.detail_starts.iter().take(last + 1).copied().collect(),
         }
     }
 

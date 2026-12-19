@@ -1,13 +1,11 @@
 //! End-to-end tests that the analysis document offers each span the readings the bench offers.
 
-use crate::common::{Analyzed, analyze_fixture, analyze_fixture_with};
+use crate::common::{Analyzed, analyze_fixture};
 use harmo::engine::path::settled_segments;
 use harmo::heard::Heard;
-use harmo::offers::config::OfferConfig;
 use harmo::offers::layer::ChordName;
 use harmo::offers::layer::heard::layer_offers_at;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offer::related_keys::RelatedKeyOffers;
 use harmo::offers::offered::holders::offered_from;
 use harmo::output::analysis::{SegmentOutput, Status};
 use harmo::output::offers::JointOfferOutput;
@@ -23,7 +21,7 @@ fn each_span_offers_the_joint_readings_the_bench_offers_for_its_first_slice() {
     let analyzed = analyze_fixture("cadence");
     let bench = |at: usize| -> Vec<(String, String)> {
         let heard = Heard::at(&analyzed.analysis, &analyzed.slices, at, analyzed.config.offer_lag);
-        let pool = OfferPool::heard(&heard).unwrap();
+        let pool = OfferPool::for_offers(&heard, &analyzed.config).unwrap();
         let offered = offered_from(&heard, &pool, &analyzed.config);
         offered.iter().map(|l| (l.key.name(), l.figure())).collect()
     };
@@ -79,14 +77,8 @@ fn every_offered_reading_key_and_chord_has_a_trace() {
 }
 
 #[test]
-fn a_span_is_interpretive_exactly_when_another_reading_is_offered_within_the_interpretive_margin() {
-    let defaults = OfferConfig::default();
-    let within_margin = OfferConfig {
-        offer_margin: defaults.interpretive_margin,
-        related_key_offers: RelatedKeyOffers::Off,
-        ..defaults
-    };
-    let analyzed = analyze_fixture_with("cadence", within_margin);
+fn a_span_is_interpretive_exactly_when_another_reading_is_offered() {
+    let analyzed = analyze_fixture("cadence");
     let agrees = |s: &SegmentOutput| {
         let has_rival = s.offered.joint.iter().any(|o| o.reading != s.reading);
         has_rival == (s.status == Status::Interpretive)
@@ -109,13 +101,12 @@ fn a_chord_offer_names_its_roman_numeral_exactly_when_it_is_a_figure_heard_at_th
 }
 
 #[test]
-#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
 fn each_span_offers_once_settled_the_joint_readings_the_bench_judges_for_its_first_slice() {
     let analyzed = analyze_fixture("cadence");
     let settled = analyzed.config.settled();
     let bench = |at: usize| -> Vec<(String, String)> {
         let heard = Heard::at(&analyzed.analysis, &analyzed.slices, at, settled.offer_lag);
-        let pool = OfferPool::heard(&heard).unwrap();
+        let pool = OfferPool::for_offers(&heard, &settled).unwrap();
         let offered = offered_from(&heard, &pool, &settled);
         offered.iter().map(|l| (l.key.name(), l.figure())).collect()
     };

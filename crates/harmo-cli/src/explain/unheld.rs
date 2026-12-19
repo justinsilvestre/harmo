@@ -119,8 +119,7 @@ impl Moment<'_> {
         let (analysis, slices) = (&self.search.analysis, &self.search.slices);
         let before = self.at.checked_sub(1)?;
         let heard = Heard::through(analysis, slices, before, before);
-        let detail = heard.detail(before);
-        let held = heard.latest_beam()?.iter().chain(detail.iter().flat_map(|d| d.iter()));
+        let held = heard.latest_beam()?.iter();
         let key_of = |hypothesis: KeyHypothesisId| {
             let segment = analysis.layers.segment(hypothesis);
             let held = analysis.layers.key_memory.get(hypothesis).after(&segment, slices).held;

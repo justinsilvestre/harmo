@@ -20,12 +20,3 @@ fn scores_are_allowed_again_once_the_guard_ends() {
     drop(forbid(true));
     touched("a score");
 }
-
-#[test]
-fn the_phrase_readers_weights_are_a_score() {
-    let read = std::panic::catch_unwind(|| {
-        let _forbidden = forbid(true);
-        harmo::readers::phrase::score::length_score(8.0, &harmo::readers::phrase::score::WEIGHTS)
-    });
-    assert!(read.is_err());
-}

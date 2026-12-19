@@ -1,4 +1,4 @@
-//! The melody whose gaps the gap rule reads: the notes of one voice, as the score writes them.
+//! The melody: the notes of one voice, as the score writes them.
 
 use crate::score::model::Score;
 

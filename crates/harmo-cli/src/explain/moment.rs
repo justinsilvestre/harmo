@@ -148,18 +148,12 @@ impl Moment<'_> {
         let (holder, rank) = best_holder(&heard, &pool.hypotheses, &holds)?;
         let first = pool.hypotheses[0];
         let config = &self.search.config;
-        let gap = pool.best - heard.score(holder);
         let offered = offered_holders(&heard, &pool, &config.offers);
         let by_evidence = !states_no_chord(&heard);
-        let near = gap <= config.offers.offer_margin;
-        let has_evidence = |label: Label| chord_has_evidence(&heard, holder, &label, near);
+        let has_evidence = |label: Label| chord_has_evidence(&heard, holder, &label, true);
         let left_out_by =
             if by_evidence && heard.reading_at(holder, self.at).is_some_and(|l| !has_evidence(l)) {
                 "evidence"
-            } else if !near {
-                if by_evidence { "named" } else { "margin" }
-            } else if offered.len() >= config.offers.offer_count {
-                "count"
             } else {
                 "filter"
             };
@@ -223,7 +217,7 @@ impl Moment<'_> {
             .map(|s| reading_output(&s.label, s.reading.function.category));
         let (rules, _) = rule_shares(&self.revision_context(), (first, holder));
         UnofferedOutput {
-            offer: Some(joint_offer(&context, holder, best)),
+            offer: Some(joint_offer(&context, holder)),
             first: first_reading,
             rank: Some(rank),
             gap: Some(best - heard.score(holder)),

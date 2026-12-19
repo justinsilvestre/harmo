@@ -76,17 +76,7 @@ pub fn write_sources(
                         }
                         false => String::new(),
                     };
-                    (
-                        reading_text(&label),
-                        source,
-                        pool.best - pool.score(&heard, h),
-                        pool.is_merged(h),
-                        support,
-                        states,
-                        moment,
-                        kind,
-                        classes,
-                    )
+                    (reading_text(&label), source, 0.0, false, support, states, moment, kind, classes)
                 })
                 .collect()
         })

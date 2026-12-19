@@ -1,11 +1,10 @@
 //! What each reading offered at a moment hears arriving or beginning there: a cadence, a phrase ending,
 //! a key change or a tonicization, judged as the readings stand `OfferConfig::settled_lag` after the moment.
 //!
-//! Each reading offered at a moment comes from the best hypothesis holding it, and that hypothesis's own
+//! Each reading offered at a moment comes from the first hypothesis holding it, and that hypothesis's own
 //! reading, heard from the start, decides what it hears there.
 
 use crate::heard::Heard;
-use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::closure::{OfferedHearing, hear_offered};
 use crate::output::cadences::{CadenceContext, CadencePlaceOutput, place};
 use crate::output::key::changes::{KeyChangeReading, key_change_reading};
@@ -54,16 +53,10 @@ pub fn offered_moments(context: &CadenceContext) -> Vec<OfferedMoment> {
 /// Returns what the readings offered at the moment of `heard` hear there, as they stand when `heard` ends.
 pub fn offered_moment(context: &CadenceContext, heard: &Heard) -> OfferedMoment {
     let hearings = hear_offered(std::iter::once(*heard), context.config).remove(0);
-    let best = |heard: &Heard| OfferPool::for_offers(heard, context.config).map_or(0.0, |pool| pool.best);
-    let recall_lag = context.config.recall_lag.unwrap_or(context.config.offer_lag);
-    let bests = (best(heard), best(&heard.earlier(recall_lag)));
     let readings = hearings
         .iter()
         .enumerate()
-        .map(|(index, hearing)| {
-            let best = if hearing.recalled { bests.1 } else { bests.0 };
-            heard_there(context, heard, hearing, (index + 1, best))
-        })
+        .map(|(index, hearing)| heard_there(context, heard, hearing, index + 1))
         .collect();
     OfferedMoment { at: place_of(context, heard.now()), heard: place_of(context, heard.last()), readings }
 }
@@ -73,13 +66,8 @@ fn place_of(context: &CadenceContext, slice: usize) -> PlaceOutput {
     PlaceOutput { slice, time: context.slices[slice].start, measure }
 }
 
-/// Describes what one offered reading hears at the moment, given its rank in the offer list and the best score.
-fn heard_there(
-    context: &CadenceContext,
-    heard: &Heard,
-    hearing: &OfferedHearing,
-    (rank, best): (usize, f32),
-) -> HeardThere {
+/// Describes what one offered reading hears at the moment, given its rank in the offer list.
+fn heard_there(context: &CadenceContext, heard: &Heard, hearing: &OfferedHearing, rank: usize) -> HeardThere {
     let segments = heard.segments_of(hearing.hypothesis);
     let chords: Vec<Label> = segments.iter().map(|segment| segment.label).collect();
     let begins_now = |index: usize| segments[index].slices.0 == heard.now();
@@ -91,10 +79,7 @@ fn heard_there(
             rank,
             key: hearing.label.key.name(),
             figure: hearing.label.figure(),
-            score_gap: best
-                - OfferPool::for_offers(heard, context.config)
-                    .map_or(heard.score(hearing.hypothesis), |pool| pool.score(heard, hearing.hypothesis)),
-            recalled: hearing.recalled,
+            score_gap: 0.0,
         },
         cadences: hearing.cadences_now().map(|cadence| place(context, &cadence)).collect(),
         ends_phrase: hearing.ends_phrase,

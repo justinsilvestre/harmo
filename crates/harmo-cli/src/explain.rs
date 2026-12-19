@@ -15,7 +15,6 @@ use harmo::output::analysis::{ReadingOutput, reading_output, segment_document};
 use harmo::output::offers::JointOfferOutput;
 use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
-use merge::MergeOutput;
 use moment::{Moment, MomentOutput, UnofferedOutput};
 use serde::Serialize;
 use std::io::Write;
@@ -34,9 +33,6 @@ struct Request<'a> {
     moment: MomentOutput,
     reading: Option<&'a str>,
     unoffered: Option<UnofferedOutput>,
-    /// For a reading offered from a hearing merged away where a new chord began since the moment, how that
-    /// new chord followed another interpretation.
-    merged: Option<MergeOutput>,
     /// How many quarter notes after the moment the readings offered are read, and how many the bench waits.
     lags: Lags,
     /// The readings offered at the listener's own delay, where the readings explained are read later.
@@ -82,13 +78,12 @@ pub fn run(args: &Args) -> Result<(), String> {
         .ok_or_else(|| format!("no reading covers {place}: the score sounds no notes there"))?;
     let moment = Moment { search: &search, score: &score, at };
     let moment_output = moment.output(&held);
-    let by_states = search.config.offers.offer_by_states;
     let first_offered =
         |offer: &JointOfferOutput| format!("{} in {}", offer.reading.figure, offer.reading.key);
-    let named = args.value("reading").map(as_figure_in_key).or_else(|| match by_states {
-        true => moment_output.offered.joint.first().map(first_offered),
-        false => None,
-    });
+    let named = args
+        .value("reading")
+        .map(as_figure_in_key)
+        .or_else(|| moment_output.offered.joint.first().map(first_offered));
     let reading = named.as_deref();
     let wanted = |label: &Label| match reading {
         Some(name) => is_named(&reading_output(label, harmo::engine::model::Category::Diatonic), name),
@@ -105,7 +100,6 @@ pub fn run(args: &Args) -> Result<(), String> {
         moment: moment_output,
         reading,
         unoffered: (!is_offered).then(|| moment.unoffered(&wanted)),
-        merged: is_offered.then(|| moment.merged_offer(&wanted)).flatten(),
         lags: Lags {
             offer: search.config.offers.offer_lag,
             settled: search.config.offers.settled_lag,

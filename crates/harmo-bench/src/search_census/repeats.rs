@@ -32,10 +32,8 @@ pub fn count_repeats(layers: &Layers) -> (Repeats, Repeats) {
     let mut memo: HashMap<u32, Prints> = HashMap::new();
     let (mut in_beam, mut held) = (Repeats::default(), Repeats::default());
     for slice in 0..layers.key.slice_starts.len() {
-        let (Some(beam), Some(beside)) = (layers.key.ranking(slice), layers.key.detail(slice)) else {
-            continue;
-        };
-        let all = beam.iter().chain(beside.iter());
+        let Some(beam) = layers.key.ranking(slice) else { continue };
+        let all = beam.iter();
         let prints: Vec<Prints> = all.map(|id| prints_of(layers, id, &mut memo)).collect();
         in_beam.sum(&repeats_among(&prints[..beam.len()]));
         held.sum(&repeats_among(&prints));

@@ -16,7 +16,6 @@ use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::{offered_at, offered_sourced};
-use harmo::offers::settings::set_setting;
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
 use std::collections::BTreeSet;
@@ -118,8 +117,7 @@ fn both_answers_to_a_local_tonic_are_carried_by_one_state() {
 /// Returns the readings offered by the listener states for slice `now` of a progression, heard through its end,
 /// each as its key and figure with the step that offered it.
 fn offered_by_states(slices: &[Slice], now: usize) -> Vec<(String, &'static str)> {
-    let mut offers = OfferConfig::default();
-    set_setting(&mut offers, "offer_by_states", 1.0);
+    let offers = OfferConfig::default();
     let analysis = analyze(slices, &rules(&Weights::new()), &offers.engine);
 
     let heard = Heard::through(&analysis, slices, now, slices.len() - 1);
@@ -228,8 +226,7 @@ fn differences(base: &[Run], changed: &[Run], change: &str) -> Vec<String> {
 
 /// The readings offered by the listener states at each slice of a progression, as sets.
 fn offered_sets(analysis: &Analysis, slices: &[Slice]) -> Vec<BTreeSet<String>> {
-    let mut offers = OfferConfig::default();
-    set_setting(&mut offers, "offer_by_states", 1.0);
+    let offers = OfferConfig::default();
     let label = |label: Label| format!("{}: {}", label.key.name(), label.figure());
     (0..slices.len())
         .map(|at| offered_at(analysis, slices, at, &offers).into_iter().map(label).collect())

@@ -1,5 +1,5 @@
-//! The committed key of the analysis document: the key a listener names at each moment,
-//! which changes only when another key leads it clearly, beside the key that leads at the time.
+//! The committed key of the analysis document: the key a listener names at each moment, which changes only when no
+//! state held holds it any longer, beside the key that leads at the time.
 //!
 //! It is a report read from the beams and changes nothing in the search or in any reading.
 
@@ -21,8 +21,7 @@ pub struct CommittedKeyOutput {
     pub measure: String,
     /// The key the listener is committed to.
     pub key: String,
-    /// The key of the best hypothesis of the beam, which is another key
-    /// while it does not lead the committed key by more than the interpretive margin.
+    /// The key of the first hypothesis held, which is another key while a later one still holds the committed key.
     pub leading_key: String,
     /// The slice whose beam the first slice of the stretch is read from:
     /// the listener knows of the stretch once this slice has been heard.
@@ -46,7 +45,7 @@ pub fn committed_keys_output(context: &CommittedKeyContext) -> Vec<CommittedKeyO
     let (slices, config) = (context.slices, context.config);
     let moments = Heard::moments(context.analysis, slices, config.offer_lag);
     let held: Vec<Vec<HeldKey>> = moments.map(|heard| held_keys(&heard, KeyBelief::Best)).collect();
-    let committed = commit(&held, config.interpretive_margin);
+    let committed = commit(&held);
     let pairs = committed.iter().zip(&held).enumerate().filter_map(|(at, (committed, held))| {
         Some((at, committed.as_ref()?.key.name(), held.first()?.key.name()))
     });

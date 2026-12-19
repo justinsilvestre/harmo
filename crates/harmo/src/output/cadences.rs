@@ -43,8 +43,8 @@ pub struct CadencesOutput {
 pub struct CadenceOutput {
     #[serde(flatten)]
     pub place: CadencePlaceOutput,
-    /// Interpretive when its own key reading may make another cadence, or another hypothesis's cadence
-    /// reading of the arrival lies within the interpretive margin.
+    /// Interpretive when its own key reading may make another cadence, or another hypothesis held implies another
+    /// cadence reading of the arrival.
     pub status: Status,
     /// The chords the detector read, earliest first, ending with the arrival.
     pub chords: Vec<CadenceChordOutput>,
@@ -114,8 +114,7 @@ pub fn cadences_output(
 fn cadence_output(context: &CadenceContext, judgment: &Judgment, trace: Vec<Finding>) -> CadenceOutput {
     let cadence = judgment.cadence();
     let ranked = rank_cadence(context.analysis, context.slices, context.config, judgment);
-    let is_close = |a: &Ranked| a.within_reading || a.score_gap <= context.config.interpretive_margin;
-    let is_open = ranked.alternatives.iter().any(is_close);
+    let is_open = !ranked.alternatives.is_empty();
     CadenceOutput {
         place: place(context, &cadence),
         status: if is_open { Status::Interpretive } else { Status::Determined },

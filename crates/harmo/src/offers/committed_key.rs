@@ -1,15 +1,12 @@
-//! The committed key at the time: the key a listener holds at each moment,
-//! changed only when another key leads it clearly.
+//! The committed key at the time: the key a listener holds at each moment, changed only when no state held holds it
+//! any longer.
 //!
-//! At each slice, the beam a short time later (see `OfferConfig::offer_lag`) holds hypotheses that read the
-//! slice in several keys. Each key gets a **belief**: the score of its best hypothesis, or the log-sum-exp
-//! of the scores of all its hypotheses, which treats the beam as a sum over the ways the key could be right
-//! (Temperley 2007, pp. 116–118, reads a key's probability as such a sum).
-//! The committed key starts as the leading key at the first slice whose beam holds a key, and changes
-//! to the leading key only when that key's belief exceeds the committed key's by more than a margin,
-//! or when no hypothesis of the beam holds the committed key any longer.
-//! A listener holds a key once heard for many seconds (Farbood 2016), so this is the key a listener would
-//! name, beside the key of the single best hypothesis.
+//! At each slice, the states held a short time later (see `OfferConfig::offer_lag`) read the slice in several keys.
+//! Each key gets a **belief**, by which the keys are put in order: the score of its best hypothesis, or the
+//! log-sum-exp of the scores of all its hypotheses (Temperley 2007, pp. 116–118, reads a key's probability as such a
+//! sum). The committed key starts as the leading key at the first slice whose states hold a key, and changes to the
+//! leading key only when no state held holds the committed key any longer. A listener holds a key once heard for
+//! many seconds (Farbood 2016), so this is the key a listener would name, beside the key of the first state held.
 
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::Analysis;
@@ -49,25 +46,23 @@ pub struct HeldKey {
 }
 
 /// Returns, for each slice, the committed key at the time with its best holder,
-/// or `None` where the beam holds no key. The listener walks the slices in order, each heard `lag`
+/// or `None` where no state held holds a key. The listener walks the slices in order, each heard `lag`
 /// quarter notes after it begins, and carries the committed key forward.
 pub fn committed_keys(
     analysis: &Analysis,
     slices: &[Slice],
-    (lag, margin): (f64, f32),
+    lag: f64,
     belief: KeyBelief,
 ) -> Vec<Option<HeldKey>> {
     let mut commitment = Commitment::default();
-    Heard::moments(analysis, slices, lag)
-        .map(|heard| commitment.hear(&held_keys(&heard, belief), margin))
-        .collect()
+    Heard::moments(analysis, slices, lag).map(|heard| commitment.hear(&held_keys(&heard, belief))).collect()
 }
 
-/// Walks the slices in order, keeping the committed key until another leads it by more than `margin`.
+/// Walks the slices in order, keeping the committed key while some state held holds it.
 /// Each slice's keys must be given best first.
-pub fn commit(held: &[Vec<HeldKey>], margin: f32) -> Vec<Option<HeldKey>> {
+pub fn commit(held: &[Vec<HeldKey>]) -> Vec<Option<HeldKey>> {
     let mut commitment = Commitment::default();
-    held.iter().map(|slice| commitment.hear(slice, margin)).collect()
+    held.iter().map(|slice| commitment.hear(slice)).collect()
 }
 
 /// The key the listener is committed to so far.
@@ -78,20 +73,17 @@ pub struct Commitment {
 
 impl Commitment {
     /// Hears the keys held at the next slice, best first, and returns the key committed to there,
-    /// which is kept until another leads it by more than `margin`.
-    pub fn hear(&mut self, held: &[HeldKey], margin: f32) -> Option<HeldKey> {
+    /// which is kept while some state holds it.
+    pub fn hear(&mut self, held: &[HeldKey]) -> Option<HeldKey> {
         let leader = held.first()?;
         let kept = self.committed.and_then(|key| held.iter().find(|held| held.key == key));
-        let next = match kept {
-            Some(kept) if leader.belief - kept.belief <= margin => *kept,
-            _ => *leader,
-        };
+        let next = *kept.unwrap_or(leader);
         self.committed = Some(next.key);
         Some(next)
     }
 }
 
-/// Returns the keys in which the hypotheses of the latest beam heard read the slice heard now,
+/// Returns the keys in which the states held after the last slice heard read the slice heard now,
 /// with their beliefs, best first.
 pub fn held_keys(heard: &Heard, belief: KeyBelief) -> Vec<HeldKey> {
     let Some(beam) = heard.latest_beam() else {
@@ -148,7 +140,7 @@ mod tests {
     }
 
     fn committed(slices: &[Vec<HeldKey>]) -> Vec<Option<Key>> {
-        commit(slices, 1.0).into_iter().map(|h| h.map(|h| h.key)).collect()
+        commit(slices).into_iter().map(|h| h.map(|h| h.key)).collect()
     }
 
     #[test]
@@ -157,15 +149,9 @@ mod tests {
     }
 
     #[test]
-    fn a_lead_within_the_margin_keeps_the_committed_key() {
-        let slices = [vec![held("C", 0.0)], vec![held("G", 0.0), held("C", -1.0)]];
-        assert_eq!(committed(&slices)[1], Some(key("C")));
-    }
-
-    #[test]
-    fn a_lead_beyond_the_margin_changes_the_committed_key() {
+    fn a_committed_key_still_held_is_kept() {
         let slices = [vec![held("C", 0.0)], vec![held("G", 0.0), held("C", -1.5)]];
-        assert_eq!(committed(&slices)[1], Some(key("G")));
+        assert_eq!(committed(&slices)[1], Some(key("C")));
     }
 
     #[test]

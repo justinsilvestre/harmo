@@ -31,7 +31,6 @@ fn hearing(cadence: Option<(usize, CadenceKind)>, ends_phrase: bool) -> OfferedH
     OfferedHearing {
         hypothesis: KeyHypothesisId::new(0),
         label,
-        recalled: false,
         cadence,
         alternatives: vec![],
         ends_phrase,

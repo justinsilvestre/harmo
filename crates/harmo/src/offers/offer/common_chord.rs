@@ -8,7 +8,6 @@
 //! (Temperley 2001, p. 217); "pivot chords must be diatonic in both keys" (Burstein and Straus 2016, p. 371); and
 //! where the change is placed is "open to differing interpretations" (Kostka, Payne and Almén 2023, p. 304).
 
-use super::related_keys::PIVOT_WINDOW;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::offer::pool::Futures;
@@ -18,6 +17,12 @@ use crate::theory::chord::{Chord, QUALITIES};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
+
+/// How near the moment, in quarter notes, the reading's interpretation must hear the other key for a reading of its
+/// chord in that key to be offered. Round 55 measured wider windows (12 / 16 / 24 / 32 / 64 against 8): the readings
+/// they add beyond those of 8 have the expert's key right or written differently no more often than unexplained,
+/// where those of 8 have it seven times as often.
+pub const PIVOT_WINDOW: f64 = 8.0;
 
 /// Returns the first reading's chord named in the key that its interpretation turns to after the moment, by the
 /// music heard so far: where the first chord after the moment heard in another key, as the key of the passage or

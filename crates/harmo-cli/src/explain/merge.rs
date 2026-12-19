@@ -10,12 +10,8 @@ use harmo::engine::model::{KeyHypothesisId, KeySegment};
 use harmo::engine::path::segments_of;
 use harmo::engine::trace::lead_in::trace_lead_in_difference;
 use harmo::engine::trace::{trace_findings, trace_opening_findings};
-use harmo::heard::Heard;
-use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_holders;
 use harmo::output::analysis::{ReadingOutput, reading_output};
 use harmo::output::revision::{RevisionRule, with_findings};
-use harmo::theory::label::Label;
 use serde::Serialize;
 
 /// Where a new chord began after another interpretation than the one that held the reading.
@@ -64,17 +60,6 @@ impl Moment<'_> {
             gap: differences.iter().map(|d| d.amount).sum(),
             rules: with_findings(differences, findings),
         })
-    }
-
-    /// For a reading wanted that is offered from a hearing merged away where a new chord began since the
-    /// moment, how that new chord followed another interpretation.
-    pub fn merged_offer(&self, wanted: &dyn Fn(&Label) -> bool) -> Option<MergeOutput> {
-        let search = self.search;
-        let heard = Heard::at(&search.analysis, &search.slices, self.at, search.config.offers.offer_lag);
-        let pool = OfferPool::heard(&heard)?;
-        let offered = offered_holders(&heard, &pool, &search.config.offers);
-        let (holder, _) = offered.into_iter().find(|(h, label)| pool.is_merged(*h) && wanted(label))?;
-        self.merged_into(pool.merged_at(holder)?, holder)
     }
 
     /// Returns the interpretation ranked first after `slice` when it begins a new segment there after

@@ -1,5 +1,4 @@
 use harmo::offers::config::OfferConfig;
-use harmo::offers::offer::OFFER_RULES;
 use harmo::offers::settings::{SETTINGS, set_setting, setting_names, settings_of};
 use std::collections::HashSet;
 
@@ -18,28 +17,19 @@ fn every_setting_reads_back_the_value_it_was_set_to() {
 
 #[test]
 fn no_two_settings_share_a_name() {
-    assert_eq!(setting_names().collect::<HashSet<_>>().len(), SETTINGS.len() + OFFER_RULES.len());
+    assert_eq!(setting_names().collect::<HashSet<_>>().len(), SETTINGS.len());
 }
 
 #[test]
-fn setting_a_margin_changes_the_field_it_names() {
+fn the_common_chord_offer_is_switched_off_by_its_id() {
     let mut config = OfferConfig::default();
-    set_setting(&mut config, "offer_margin", 0.5);
-    assert_eq!(config.offer_margin, 0.5);
+    set_setting(&mut config, "offer.common_chord_before_sign", 0.0);
+    assert!(!config.common_chord_before_sign);
 }
 
 #[test]
-fn an_offer_rule_is_switched_off_by_its_id() {
-    let mut config = OfferConfig::default();
-    set_setting(&mut config, "offer.tonic_arrival", 0.0);
-    let index = OFFER_RULES.iter().position(|rule| rule.id == "offer.tonic_arrival").unwrap();
-    assert!(!config.offers_by(index));
-}
-
-#[test]
-fn every_offer_rule_is_on_by_default() {
-    let config = OfferConfig::default();
-    assert!((0..OFFER_RULES.len()).all(|index| config.offers_by(index)));
+fn the_common_chord_offer_is_on_by_default() {
+    assert!(OfferConfig::default().common_chord_before_sign);
 }
 
 #[test]

@@ -8,12 +8,12 @@ use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::analyze;
 use harmo::heard::Heard;
 use harmo::readers::cadence::judgment::{Judgment, Role};
+use harmo::readers::cadence::reader::CadenceListener;
 use harmo::readers::cadence::reader::judgments_top;
 use harmo::readers::cadence::trace::describe;
 use harmo::readers::cadence::{Cadence, CadenceKind};
-use harmo::readers::phrase::listener::hear_now;
-use harmo::readers::phrase::reader::{Music, ending_slices_top};
-use harmo::readers::phrase::{Evidence, LOOK_AHEAD};
+use harmo::readers::phrase::conditions::{ending_slices_now, ending_slices_top};
+use harmo::readers::phrase::melody::MelodyNote;
 use harmo::score::slicing::Slice;
 use harmo_bench::cadence::labels::CadenceLabel;
 use harmo_bench::cadence::matching::match_pairs;
@@ -21,6 +21,9 @@ use harmo_bench::differences::line::texture::{LineTexture, find_line_stretches};
 use harmo_bench::runner::{BenchPiece, EvalConfig};
 use rayon::prelude::*;
 use serde::Serialize;
+
+/// How far past an onset the probe hears, in quarter notes.
+const LOOK_AHEAD: f64 = 2.0;
 
 /// One cadence detected or one phrase ending placed.
 #[derive(Serialize)]
@@ -88,11 +91,13 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
     };
     let labels = piece.cadence_labels.as_ref().map(|l| l.labels.as_slice());
     let top = judgments_top(&analysis, slices, config.offers.offer_lag);
-    let moments = Heard::moments(&analysis, slices, config.offers.offer_lag);
+    let lag = config.offers.offer_lag;
+    let moments = Heard::moments(&analysis, slices, lag);
     let moments = moments.map(|heard| heard.with_score(&piece.melody, &piece.measures));
-    let heard_now = hear_now(moments, config.offers.offer_lag, &[Evidence::ALL]);
-    let now = heard_now.cadences;
-    let now_endings: Vec<usize> = heard_now.endings[0].iter().map(|ending| ending.slice).collect();
+    let mut listener = CadenceListener::default();
+    let now: Vec<Cadence> = moments.filter_map(|heard| listener.hear(&heard, lag)).collect();
+    let settled = Heard::moments(&analysis, slices, config.offers.settled_lag);
+    let now_endings = ending_slices_now(settled, lag);
     let mut sites = Vec::new();
     let top_matched =
         matches(labels, &top.iter().map(|j| slices[j.cadence().slice].start).collect::<Vec<_>>());
@@ -114,7 +119,6 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
             ..site("cadence", "now", cadence.slice, matched)
         });
     }
-    let music = Music { slices, melody: &piece.melody };
     let fermatas = fermata_slices(slices, &piece.melody);
     let top_segments: Vec<KeySegment> =
         settled_segments(&analysis, slices).iter().map(|s| analysis.layers.segment(s.hypothesis)).collect();
@@ -129,8 +133,7 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
     }
     let top_cadences: Vec<Cadence> = top.iter().map(Judgment::cadence).collect();
     for (reading, cadences, is_top) in [("top", &top_cadences, true), ("now", &now, false)] {
-        let endings =
-            if is_top { ending_slices_top(&music, cadences, Evidence::ALL) } else { now_endings.clone() };
+        let endings = if is_top { ending_slices_top(&analysis, slices, lag) } else { now_endings.clone() };
         let times: Vec<f64> = endings.iter().map(|&s| slices[s].start).collect();
         let matched = matches(phrase_labels.as_deref(), &times);
         for (&slice, matched) in endings.iter().zip(matched) {
@@ -146,11 +149,24 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
     sites
 }
 
-/// Returns the slices on which the melody's last note before each fermata ends begins, as the phrase
-/// reader marks them.
-fn fermata_slices(slices: &[Slice], melody: &[harmo::readers::phrase::melody::MelodyNote]) -> Vec<usize> {
-    let found = harmo::readers::phrase::candidates::candidates(slices, melody, &[]);
-    found.iter().filter(|c| c.fermata_end.is_some()).map(|c| c.slice).collect()
+/// Returns the slices on which the melody's last note before each fermata ends begins, or the last attack of
+/// the piece where no melody note begins after it. `Slice::phrase` counts the fermatas ended by each slice's start.
+fn fermata_slices(slices: &[Slice], melody: &[MelodyNote]) -> Vec<usize> {
+    let mut onsets: Vec<usize> =
+        melody.iter().map(|note| slices.partition_point(|s| s.start < note.onset - 1e-6)).collect();
+    onsets.extend(slices.iter().rposition(|slice| slice.notes.iter().any(|note| note.attacked)));
+    onsets.retain(|&slice| slice < slices.len());
+    onsets.sort_unstable();
+    onsets.dedup();
+    let mut found = Vec::new();
+    for index in 1..slices.len() {
+        if slices[index].phrase > slices[index - 1].phrase {
+            let before = onsets.partition_point(|&slice| slice < index);
+            found.extend(before.checked_sub(1).map(|last| onsets[last]));
+        }
+    }
+    found.dedup();
+    found
 }
 
 fn matches(labels: Option<&[CadenceLabel]>, times: &[f64]) -> Vec<Option<bool>> {
@@ -189,11 +205,7 @@ fn members_sounding(slices: &[Slice], segment: &KeySegment, within: f64) -> usiz
 
 /// Returns whether, after the melody note at `at`, a note of another part begins before the melody's next
 /// note and within two quarter notes, with nothing but one pitch class at a time sounding until it.
-fn line_continues(
-    slices: &[Slice],
-    melody: &[harmo::readers::phrase::melody::MelodyNote],
-    at: usize,
-) -> bool {
+fn line_continues(slices: &[Slice], melody: &[MelodyNote], at: usize) -> bool {
     let start = slices[at].start;
     let next_melody = melody.iter().map(|n| n.onset).find(|&t| t > start + 1e-6).unwrap_or(f64::INFINITY);
     let end = next_melody.min(start + LOOK_AHEAD);

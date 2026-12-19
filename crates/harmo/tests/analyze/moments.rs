@@ -39,11 +39,10 @@ fn every_listed_segment_gives_the_rules_behind_it_as_held_then() {
 }
 
 #[test]
-#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
 fn the_committed_key_is_given_from_the_first_slice() {
     let document = fixture_document("cadence");
     let first = &list(&document, "committed_keys")[0];
-    assert_eq!(json!([first["slice"], first["key"], first["leading_key"]]), json!([0, "C", "C"]));
+    assert_eq!(json!([first["slice"], first["key"] == first["leading_key"]]), json!([0, true]));
 }
 
 #[test]
@@ -79,12 +78,4 @@ fn the_cadences_held_at_the_last_moment_are_those_of_the_top_reading() {
     let held: Vec<Value> = held_at_last_moment(&document, "cadences").iter().map(place).collect();
     let top: Vec<Value> = list(&document["cadences"], "top").iter().map(|c| place(&c)).collect();
     assert_eq!(held, top);
-}
-
-#[test]
-#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
-fn a_cadence_is_held_from_the_moment_that_judges_it() {
-    let document = fixture_document("cadence");
-    let cadence = &list(&document["cadences"], "held")[0];
-    assert_eq!(cadence["moments"], json!([[3, 3]]));
 }

@@ -18,7 +18,7 @@ use super::offered::counts::{OfferedCounts, offered_counts};
 use super::offered::lists::OfferedLists;
 use super::offered::readings::by_reading;
 use super::phrase::labels::{load_phrase_ends, load_second_phrase_ends};
-use super::phrase::matching::{HeardCadences, PiecePhrases, piece_phrases, second_analyst};
+use super::phrase::matching::{ENDING_ROWS, HeardCadences, PiecePhrases, piece_phrases, second_analyst};
 use super::practical::counts::PracticalCounts;
 use super::practical::tally::{OfferedVerdict, PieceExperts, practical_counts};
 use super::revision_window::revision_window;
@@ -39,12 +39,9 @@ use harmo::offers::interpretive_spans::{InterpretiveSpans, interpretive_spans};
 use harmo::offers::layer::LayerOffers;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
-use harmo::readers::cadence::reader::cadences_top;
-use harmo::readers::phrase::Evidence;
+use harmo::readers::cadence::reader::{CadenceListener, cadences_top};
 use harmo::readers::phrase::conditions;
-use harmo::readers::phrase::listener::{HeardNow, hear_now};
 use harmo::readers::phrase::melody::{MelodyNote, melody_of};
-use harmo::readers::phrase::reader::{Music, ending_slices_top};
 use harmo::score::frames::{FRAME, frame_labels, frame_slices};
 use harmo::score::model::Measure;
 use harmo::score::musicxml::read_score;
@@ -72,7 +69,7 @@ pub struct BenchPiece {
     pub phrase_ends: Option<Vec<f64>>,
     /// The times of the phrase endings that a second analyst marks, if one does.
     pub second_phrase_ends: Option<Vec<f64>>,
-    /// The melody whose gaps the phrase reader reads.
+    /// The melody of the piece, whose notes the readers read.
     pub melody: Vec<MelodyNote>,
     /// Whether the notes under the main analysis's label spell its chord, at each labelled frame.
     pub surface: Vec<Option<SurfaceClass>>,
@@ -381,7 +378,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         offer_delays,
         revision_window: revision_window(&analysis, &piece.slices),
         stability,
-        key_status: piece_key_status(piece, &now, &key_status, config.offers.interpretive_margin),
+        key_status: piece_key_status(piece, &now, &key_status),
         committed_key,
         calibration: config.measure_calibration.then(|| calibration(&analysis, piece, config)),
         interpretive_spans: config
@@ -432,29 +429,18 @@ fn piece_cadences(
     let moments = Heard::moments(analysis, &piece.slices, lag);
     let moments = moments.map(|heard| heard.with_score(&piece.melody, &piece.measures));
     let top = cadences_top(analysis, &piece.slices, lag);
-    let music = Music { slices: &piece.slices, melody: &piece.melody };
-    // Where the listener states offer the readings, the phrase endings come from the conditions, which read no
-    // weights and have no kinds of evidence to add: every row holds them. Those heard at the time are judged once
-    // settled, as the readings offered are.
-    let by_conditions = !piece.slices.is_empty()
-        && config.offers.offers_by_states(&Heard::at(analysis, &piece.slices, 0, 0.0));
-    let evidences: Vec<Evidence> = Evidence::ADDED.iter().map(|&(_, evidence)| evidence).collect();
-    let rows = evidences.len();
-    let (now, now_endings, top_endings) = if by_conditions {
+    // The phrase endings come from the conditions, which read no weights and have no kinds of evidence to add:
+    // every row holds them. Those heard at the time are judged once settled, as the readings offered are.
+    let rows = ENDING_ROWS.len();
+    let (now, now_endings, top_endings) = {
         let _unscored = harmo::engine::unscored::forbid(true);
         let settled_lag = config.offers.settled_lag;
-        let HeardNow { cadences: now, .. } = hear_now(moments, lag, &[]);
+        let mut listener = CadenceListener::default();
+        let now: Vec<_> = moments.filter_map(|heard| listener.hear(&heard, lag)).collect();
         let now_endings =
             conditions::ending_slices_now(Heard::moments(analysis, &piece.slices, settled_lag), lag);
         let top_endings = conditions::ending_slices_top(analysis, &piece.slices, lag);
         (now, vec![now_endings; rows], vec![top_endings; rows])
-    } else {
-        let HeardNow { cadences: now, endings } = hear_now(moments, lag, &evidences);
-        let now_endings: Vec<Vec<usize>> =
-            endings.iter().map(|heard| heard.iter().map(|ending| ending.slice).collect()).collect();
-        let top_endings =
-            evidences.iter().map(|&evidence| ending_slices_top(&music, &top, evidence)).collect();
-        (now, now_endings, top_endings)
     };
     let bars = piece.measures.len() as u64;
     let settled = Heard::moments(analysis, &piece.slices, config.offers.settled_lag);
@@ -464,12 +450,12 @@ fn piece_cadences(
     let cadences =
         PieceCadences { bars, source: labels.map(|l| l.source), now: count(&now), top: count(&top), offered };
     let heard = HeardCadences { now_endings: &now_endings, top_endings: &top_endings, now: &now, top: &top };
-    let phrases = piece.phrase_ends.as_ref().map(|ends| piece_phrases(&music, ends, &heard, bars));
+    let phrases = piece.phrase_ends.as_ref().map(|ends| piece_phrases(&piece.slices, ends, &heard, bars));
     let second = piece
         .phrase_ends
         .as_ref()
         .zip(piece.second_phrase_ends.as_ref())
-        .map(|(first, second)| second_analyst(&music, (first, second), &heard));
+        .map(|(first, second)| second_analyst(&piece.slices, (first, second), &heard));
     let closure = PieceClosure::of(&cadences, phrases.as_ref(), second);
     (Some(cadences), phrases, Some(closure))
 }

@@ -111,15 +111,12 @@ fn same_readings(a: &OffersOutput, b: &OffersOutput) -> bool {
 fn others(segment: &SegmentOutput, offered: &OffersOutput) -> Vec<String> {
     let others = offered.joint.iter().filter(|offer| offer.reading != segment.reading);
     let describe = |o: &JointOfferOutput| {
-        let level = o.detail.as_ref().map_or(String::new(), |d| format!(", {}", d.segmentation));
-        let added = match (o.heard_at_beat, o.recalled, o.merged, o.named_by_evidence) {
-            (true, _, _, _) => ", at the beat",
-            (_, true, _, _) => ", recalled",
-            (_, _, true, _) => ", merged at a new chord",
-            (_, _, _, true) => ", named by the notes",
+        let added = match (o.heard_at_beat, o.named_by_evidence) {
+            (true, _) => ", at the beat",
+            (_, true) => ", named by the notes",
             _ => "",
         };
-        format!("{}: {} (-{:.1}{level}{added})", o.reading.key, o.reading.figure, o.score_gap)
+        format!("{}: {} (-{:.1}{added})", o.reading.key, o.reading.figure, o.score_gap)
     };
     others.take(3).map(describe).collect()
 }
@@ -160,9 +157,7 @@ pub fn print_rules() {
             }
         }
     }
-    println!(
-        "\noffer rules (add readings to those offered within the offer margin; a setting of 0 switches one off):"
-    );
+    println!("\noffer rules (add readings to those the states hold; a setting of 0 switches one off):");
     for rule in harmo::offers::offer::OFFER_RULES {
         println!("{}", rule.id);
         println!("    {}", rule.summary);

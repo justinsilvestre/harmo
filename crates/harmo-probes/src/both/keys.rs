@@ -209,12 +209,10 @@ fn held_frames(analysis: &Analysis, piece: &BenchPiece, count: usize, config: &E
             let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
             let offered = harmo::offers::layer::heard::layer_offers_heard(&heard, &config.offers).keys;
             let Some(pool) = OfferPool::heard(&heard) else { return HeldKeys::default() };
-            let labels: Vec<(f32, Label)> = pool
-                .within(&heard, f32::INFINITY)
-                .filter_map(|n| Some((pool.score(&heard, n), heard.reading_at(n, at)?)))
-                .collect();
+            let labels: Vec<(f32, Label)> =
+                pool.hypotheses.iter().filter_map(|&n| Some((0.0, heard.reading_at(n, at)?))).collect();
             let keys = labels.iter().map(|(v, l)| (*v, l.key));
-            let held = by_shortfall(keys, pool.best, f32::INFINITY, usize::MAX);
+            let held = by_shortfall(keys, 0.0, f32::INFINITY, usize::MAX);
             let mut readings: Vec<(Key, Label)> = Vec::new();
             for (_, label) in &labels {
                 if !readings.iter().any(|(k, _)| *k == label.key) {

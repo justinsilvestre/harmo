@@ -59,8 +59,7 @@ pub fn listener_setup() -> (RuleSet, OfferConfig) {
     (RuleSet::new(harmo::rules::default_rules(), &Weights::new()).unwrap(), OfferConfig::default())
 }
 
-/// The settings of `listener_setup`, with the readings offered by the listener states (`--offer-by-states 1`).
+/// The settings of `listener_setup`.
 pub fn listener_states_setup() -> (RuleSet, OfferConfig) {
-    let (rules, config) = listener_setup();
-    (rules, OfferConfig { offer_by_states: true, ..config })
+    listener_setup()
 }

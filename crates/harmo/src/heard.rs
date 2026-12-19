@@ -1,7 +1,7 @@
 //! What the listener has heard at a moment, which is all that the readers after the search are given.
 //!
 //! The search ranks hypotheses slice by slice, so its beam after a slice was built from the music up to
-//! that slice. The readers that run after it (the cadence detector, the phrase reader, key changes,
+//! that slice. The readers that run after it (the cadence detector, the phrase endings, key changes,
 //! offered readings and what is held at each moment) work moment by moment, and each moment hands them a
 //! `Heard`: the slices up to the moment and those that begin within the lag after it, the beams after
 //! them, and the hypotheses those beams hold. Nothing later can be reached through it. The settled
@@ -160,11 +160,6 @@ impl<'a> Heard<'a> {
     /// Returns the beam after slice `after`, best first, which must have been heard.
     pub fn beam(&self, after: usize) -> Option<Ranking<Function>> {
         self.analysis.layers.key.ranking(self.checked(after))
-    }
-
-    /// Returns the hypotheses held beside the beam after slice `after` at another level of detail.
-    pub fn detail(&self, after: usize) -> Option<Ranking<Function>> {
-        self.analysis.layers.key.detail(self.checked(after))
     }
 
     /// Returns what the listener holds as the bass at slice `at`, which must have been heard.

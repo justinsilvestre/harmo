@@ -229,10 +229,9 @@ fn held_frames(
             let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
             let offered = harmo::offers::layer::heard::layer_offers_heard(&heard, &config.offers).chords;
             let Some(pool) = OfferPool::heard(&heard) else { return HeldChords::default() };
-            let readings = pool
-                .within(&heard, f32::INFINITY)
-                .filter_map(|n| Some((pool.score(&heard, n), ChordName::of(&heard.reading_at(n, at)?))));
-            let held = by_shortfall(readings, pool.best, f32::INFINITY, usize::MAX);
+            let readings =
+                pool.hypotheses.iter().filter_map(|&n| Some((0.0, ChordName::of(&heard.reading_at(n, at)?))));
+            let held = by_shortfall(readings, 0.0, f32::INFINITY, usize::MAX);
             HeldChords { held, offered }
         })
         .collect();

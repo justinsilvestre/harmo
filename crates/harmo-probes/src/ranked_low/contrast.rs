@@ -112,7 +112,7 @@ fn probe_piece(
             let Some(kind) = kinds[first_frame[at]].get(index) else { continue };
             let Some(first_kind) = first_kinds[first_frame[at]].first() else { continue };
             let (rules_apart, _) = heard.trace_difference(rules, (first, *holder));
-            let gap = pool.best - heard.score(*holder);
+            let gap = -heard.score(*holder);
             let form_gap = form.map(|form| {
                 let (form_apart, _) = heard.trace_difference(form, (first, *holder));
                 let total =
@@ -161,9 +161,7 @@ struct HeldReading {
 /// so that readings held beside the first are listed alike whether or not that rule offers them.
 fn held_not_offered(heard: &Heard, pool: &OfferPool, config: &EvalConfig) -> Vec<HeldReading> {
     let offered = offered_holders(heard, pool, &config.offers);
-    let is_within =
-        |hypothesis: KeyHypothesisId| pool.best - heard.score(hypothesis) <= config.offers.offer_margin;
-    let within: Vec<Label> = offered.iter().filter(|(n, _)| is_within(*n)).map(|(_, l)| *l).collect();
+    let within: Vec<Label> = offered.iter().map(|(_, l)| *l).collect();
     let mut seen: Vec<Label> = Vec::new();
     let mut held = Vec::new();
     for &hypothesis in &pool.hypotheses {

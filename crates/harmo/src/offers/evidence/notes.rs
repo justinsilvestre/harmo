@@ -9,7 +9,6 @@ use crate::pitch::{Tpc, pitch_class};
 use crate::score::slicing::Slice;
 use crate::score::thin_texture::{MOST_SOUNDING_TOGETHER, states_chord};
 use crate::theory::chord::{Chord, Quality};
-use crate::theory::key::{Key, all_keys};
 use crate::theory::label::Label;
 use crate::theory::pitch_class_fit::{PcSet, PcWeights, fit};
 
@@ -20,9 +19,6 @@ const FIT_TOLERANCE: f64 = 0.25;
 /// time for a suspension or appoggiatura on the beat to resolve, and the lag at which `analyze` and the viewer show
 /// the readings offered.
 const LOOK_AHEAD: f64 = 2.0;
-
-/// How many quarter notes before the moment the notes heard count as evidence for a key.
-const KEY_WINDOW: f64 = 8.0;
 
 /// The chord qualities against which a chord's fit is compared.
 const QUALITIES: [Quality; 9] = [
@@ -52,9 +48,6 @@ pub struct MomentNotes {
     before_silence: Option<(u8, Window)>,
     /// The last slice that sounded before the rest, where `before_silence` is.
     before_silence_at: Option<usize>,
-    /// Whether a chord that another fits as well is left unsettled rather than stated (`states`), as in the search
-    /// that holds a listener state.
-    leaves_ties_unsettled: bool,
 }
 
 impl MomentNotes {
@@ -71,10 +64,9 @@ impl MomentNotes {
         let before_silence = last_sounding
             .and_then(|i| slices[i].bass().map(|n| (pitch_class(n.tpc), span_notes(slices, i, i))));
         let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
-        let leaves_ties_unsettled = heard.merged().at_every_slice;
         let spans = [(now, now), (onset, end - 1)];
         let before_silence_at = last_sounding;
-        MomentNotes { windows, spans, lowest, before_silence, before_silence_at, leaves_ties_unsettled }
+        MomentNotes { windows, spans, lowest, before_silence, before_silence_at }
     }
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
@@ -88,11 +80,7 @@ impl MomentNotes {
         let slice = &self.windows[0];
         let is_spelled =
             chord.members().enumerate().filter(|&(i, _)| i != 2).all(|(_, m)| slice.1.contains(&m));
-        let is_stated = match self.leaves_ties_unsettled {
-            true => settles(chord, slice),
-            false => fits_within(chord, slice, 0.0),
-        };
-        self.lowest.last() == Some(&pitch_class(bass)) && is_spelled && is_stated
+        self.lowest.last() == Some(&pitch_class(bass)) && is_spelled && settles(chord, slice)
     }
 
     /// Reports whether the notes heard of a reading's chord support it: its root, third and any seventh sound, it
@@ -116,26 +104,6 @@ impl MomentNotes {
         is_bass_heard
             && (self.windows.iter().any(|window| fits_nearly_best(chord, window))
                 || fits_nearly_best(chord, &span_notes(slices, start, end)))
-    }
-
-    /// Returns the chords on the notes sounding in the slice, each over the lowest of its members there, that
-    /// sound at least three members in the slice, fit nearly as well as the best chord in both windows, and that the
-    /// slice states (`states`).
-    pub fn spelled_chords(&self, heard: &Heard) -> Vec<(Chord, Tpc)> {
-        let slice = &heard.slices()[heard.now()];
-        let classes: PcSet = slice.notes.iter().fold(0, |set, n| set | 1 << pitch_class(n.tpc));
-        let members_sounding =
-            |chord: Chord| chord.members().filter(|&m| classes & (1 << pitch_class(m)) != 0).count();
-        let bass_of = |chord: Chord| {
-            let lowest = *self.lowest.last()?;
-            chord.members().find(|&m| pitch_class(m) == lowest)
-        };
-        chords_on(&self.windows[0].1)
-            .filter(|&chord| members_sounding(chord) >= 3)
-            .filter(|&chord| self.windows.iter().all(|window| fits_nearly_best(chord, window)))
-            .filter_map(|chord| Some((chord, bass_of(chord)?)))
-            .filter(|&(chord, bass)| self.states(chord, bass))
-            .collect()
     }
 
     /// Reports whether the notes heard bear out a history's reading of the moment (`hypothesis`, reading `label`),
@@ -262,40 +230,6 @@ pub fn states_no_chord(heard: &Heard) -> bool {
     };
     let frames = ((end - start) / 0.125).ceil().max(1.0) as usize;
     (0..frames).any(|frame| is_thin_at(start + frame as f64 * 0.125))
-}
-
-/// The notes heard over the 8 quarter notes before the moment, up to the report point, as evidence for keys.
-pub struct KeyEvidence {
-    notes: Vec<(Tpc, f64)>,
-    best: f64,
-}
-
-impl KeyEvidence {
-    pub fn of(heard: &Heard) -> KeyEvidence {
-        let slices = heard.slices();
-        let from = slices[heard.now()].start - KEY_WINDOW;
-        let notes = slices[..=heard.last()]
-            .iter()
-            .filter(|s| s.start + s.duration > from)
-            .flat_map(|s| s.notes.iter().map(move |n| (n.tpc, s.duration)))
-            .collect();
-        let mut evidence = KeyEvidence { notes, best: 0.0 };
-        evidence.best = all_keys().iter().map(|&key| evidence.share(key)).fold(0.0, f64::max);
-        evidence
-    }
-
-    /// Reports whether the notes lie in the key's scale as much as in any key's.
-    pub fn supports(&self, key: Key) -> bool {
-        self.share(key) >= self.best
-    }
-
-    /// Returns the share of the sounding duration taken by notes of the key's scale.
-    fn share(&self, key: Key) -> f64 {
-        crate::engine::unscored::touched("key scale share");
-        let total: f64 = self.notes.iter().map(|n| n.1).sum();
-        let inside: f64 = self.notes.iter().filter(|n| key.is_scale_tone(n.0)).map(|n| n.1).sum();
-        if total > 0.0 { inside / total } else { 0.0 }
-    }
 }
 
 /// Returns the last slice of a segment heard by the report point, at most `LOOK_AHEAD` after the moment.

@@ -1,13 +1,11 @@
-//! Round 62: adds to the chords offered at a moment the leading chord with the other of its root and third as the
-//! bass, where the bass arpeggiates the chord between them. Where a bass leaps between chord members, either note
+//! A reading's chord with the other of its root and third as the bass, where the bass arpeggiates the chord between
+//! them, as the analysis document names a chord offered by layer. Where a bass leaps between chord members, either note
 //! may be taken as the chord's primary bass, which depends on metric placement and duration (Kostka, Payne and
 //! Almén 2023, pp. 115, 134).
 
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::offers::config::OfferConfig;
-use crate::offers::layer::{ChordName, LayerOffers};
-use crate::offers::offer::pool::OfferPool;
+use crate::offers::layer::ChordName;
 use crate::pitch::{Tpc, pitch_class};
 
 /// How long each of the two notes must have been the lowest, under another pitch class, in the segment heard:
@@ -17,16 +15,6 @@ const LEAST_TIME: f64 = 0.5;
 const REACH: f64 = 1.0;
 /// The largest interval in semitones that counts as a step.
 const STEP: i32 = 2;
-
-/// Adds to the chords offered at the moment, beyond the limit on chords offered, the chord of the best-scoring
-/// hypothesis within the chord offer margin with its bass arpeggiated the other way.
-pub fn add_arpeggio(offers: &mut LayerOffers, (heard, pool): (&Heard, &OfferPool), config: &OfferConfig) {
-    let Some(first) = pool.within(heard, config.chord_offer_margin).next() else { return };
-    let Some(chord) = arpeggiated_bass(heard, first) else { return };
-    if !offers.chords.contains(&chord) {
-        offers.chords.push(chord);
-    }
-}
 
 /// Returns the slices of the run of the hypothesis's segments that hold the moment's harmony (its root and triad)
 /// in any inversion or with or without a seventh, from its start up to the moment: the notes after the moment have

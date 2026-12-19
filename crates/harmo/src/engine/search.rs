@@ -138,7 +138,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let mut search = Search { rules, config, stopwatch, audit: None };
     let mut holding = Vec::new();
     let mut layers = Layers::default();
-    layers.merged.at_every_slice = true;
     let mut beam: Vec<KeyHypothesisId> = Vec::new();
     let mut settled_keys = Vec::new();
     let mut states_held = 0;

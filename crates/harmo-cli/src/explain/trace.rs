@@ -40,10 +40,6 @@ pub fn print(
     (names, default): (&[String], Label),
 ) {
     println!("TRACE");
-    if !search.config.offers.offer_by_states {
-        println!("The trace follows the offers by listener state: give --offer-by-states 1.");
-        return;
-    }
     // A reading the vocabulary cannot name is reported and left out; the others are traced.
     let (mut readings, unnamed) = labels_named(names, default, search);
     for name in &unnamed {

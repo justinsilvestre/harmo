@@ -1,17 +1,14 @@
 //! What is offered at each slice of a piece, read one moment at a time so that the readers of a moment share the
 //! pools the readings are offered from (`OfferPool::for_offers`), each built once.
 
-use crate::layer::judged::{HeldItem, HeldReadings, SourcedItem, layer_readings_sourced};
+use crate::layer::judged::{HeldItem, SourcedItem, layer_readings_sourced};
 use crate::offered::contexts::{HeldPaths, Offer, first_frames};
 use crate::runner::EvalConfig;
-use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
-use harmo::offers::config::OfferConfig;
 use harmo::offers::key_status::{KeyStatus, key_status_with};
 use harmo::offers::layer::LayerOffers;
-use harmo::offers::layer::heard::{layer_offers_heard, layer_offers_of_whole};
-use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::layer::heard::layer_offers_of_whole;
 use harmo::offers::offered::holders::offered_given_at;
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
@@ -48,11 +45,10 @@ impl SliceOffers {
         for at in 0..slices.len() {
             let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
             let now = offered_given_at(analysis, slices, at, &config.offers);
-            let held = held_from(&heard, &config.offers);
             let mut paths = HeldPaths::new(heard, analysis, (&frames, reach));
-            offers.offered.push(
-                now.iter().map(|(given, label, _)| offer(&mut paths, held.as_ref(), given, *label)).collect(),
-            );
+            offers
+                .offered
+                .push(now.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect());
             offers.key_status.push(key_status_with(&heard, &config.offers));
             let mut readings = offered_given_at(analysis, slices, at, &settled.offers);
             if let Some(seed) = config.offer_order {
@@ -60,16 +56,10 @@ impl SliceOffers {
             }
             let labels: Vec<Label> = readings.iter().map(|&(_, label, _)| label).collect();
             let heard_settled = Heard::at(analysis, slices, at, settled.offers.offer_lag);
-            let held = held_from(&heard_settled, &settled.offers);
             let mut paths = HeldPaths::new(heard_settled, analysis, (&frames, reach));
-            let whole: Vec<Offer> = readings
-                .iter()
-                .map(|(given, label, _)| offer(&mut paths, held.as_ref(), given, *label))
-                .collect();
-            let layers = match settled.offers.offers_by_states(&heard_settled) {
-                true => layer_offers_of_whole(&labels),
-                false => layer_offers_heard(&heard_settled, &settled.offers),
-            };
+            let whole: Vec<Offer> =
+                readings.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect();
+            let layers = layer_offers_of_whole(&labels);
             let (keys, chords, mut holders) =
                 layer_readings_sourced(&heard_settled, settled, (&labels, &layers));
             if let Some(seed) = settled.offers.pool_order {
@@ -82,7 +72,7 @@ impl SliceOffers {
                     // hypothesis held that gives it the moment.
                     let held_key = |(label, judged, source): (Label, _, Label)| {
                         let givers = match readings.iter().find(|(_, l, _)| *l == source) {
-                            Some((given, _, _)) => givers(&heard_settled, held.as_ref(), given, source),
+                            Some((given, _, _)) => given.clone(),
                             None => {
                                 holders.iter().filter(|(_, l)| *l == Some(source)).map(|(h, _)| *h).collect()
                             }
@@ -109,64 +99,6 @@ impl SliceOffers {
     }
 }
 
-/// Returns a reading offered from `given`, judged within the path of each hypothesis held that gives it (`givers`).
-fn offer(
-    paths: &mut HeldPaths,
-    held: Option<&HeldReadings>,
-    given: &[KeyHypothesisId],
-    label: Label,
-) -> Offer {
-    let givers = givers(paths.heard(), held, given, label);
-    paths.offer(givers, label)
-}
-
-/// Returns the hypotheses held from which the default engine offers the readings of the moment heard, those within
-/// the offer margin, each with its reading of the moment; `None` in the search that holds a listener state, which
-/// gives every hypothesis each reading is offered from (`offered_given_at`).
-fn held_from(heard: &Heard, config: &OfferConfig) -> Option<HeldReadings> {
-    if config.offers_by_states(heard) {
-        return None;
-    }
-    let pool = OfferPool::for_offers(heard, config)?;
-    let within = pool.within(heard, config.offer_margin);
-    let mut held: HeldReadings = within.map(|h| (h, heard.reading_at(h, heard.now()))).collect();
-    if let Some(seed) = config.pool_order {
-        permute(&mut held, seed ^ heard.now() as u64);
-    }
-    Some(held)
-}
-
-/// Returns the hypotheses within whose readings of the piece a reading offered from `given` is judged, the best
-/// verdict counting. In the search that holds a listener state, they are those it is offered from: each state or
-/// past that holds it, or for another answer to an open question, each that holds a reading it answers. In the
-/// default engine, which offers a reading from one hypothesis, they are every hypothesis within the offer margin
-/// that gives the moment `label`, and the one it is offered from if it gives it; a label that none of them gives,
-/// such as one an offer rule adds, stands in place of the label of the one it is offered from, in its reading and
-/// in that of every hypothesis within the margin that gives the moment the same label. Neither set depends on the
-/// order in which the hypotheses are held.
-fn givers(
-    heard: &Heard,
-    held: Option<&HeldReadings>,
-    given: &[KeyHypothesisId],
-    label: Label,
-) -> Vec<KeyHypothesisId> {
-    let Some(held) = held else { return given.to_vec() };
-    let holder = given[0];
-    let own = heard.reading_at(holder, heard.now());
-    let giving = |label: Label| -> Vec<KeyHypothesisId> {
-        let held = held.iter().filter(|(h, l)| *l == Some(label) && *h != holder).map(|(h, _)| *h);
-        (own == Some(label)).then_some(holder).into_iter().chain(held).collect()
-    };
-    let mut givers = giving(label);
-    if givers.is_empty() {
-        givers = own.map_or(vec![], giving);
-    }
-    if givers.is_empty() {
-        givers.push(holder);
-    }
-    givers
-}
-
 /// Returns the readings offered at each frame of a piece of `count` frames by `config`, each with the readings
 /// held that give it the moment.
 pub fn offers_by_frame(
@@ -181,9 +113,8 @@ pub fn offers_by_frame(
         .map(|at| {
             let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
             let offered = offered_given_at(analysis, slices, at, &config.offers);
-            let held = held_from(&heard, &config.offers);
             let mut paths = HeldPaths::new(heard, analysis, (&frames, reach));
-            offered.iter().map(|(given, label, _)| offer(&mut paths, held.as_ref(), given, *label)).collect()
+            offered.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect()
         })
         .collect();
     crate::runner::slice_values_by_frame(slices, count, &per_slice)

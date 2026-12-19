@@ -17,12 +17,9 @@ fn cadence() -> InterpretiveSpans {
     interpretive_spans(&analyze(&slices, &rules, &Config::default()), &slices, &OfferConfig::default())
 }
 
-/// Counts the spans that `analyze` marks as interpretive on the cadence at the margin `margin`.
-fn marked_by_analyze(margin: f32) -> u64 {
-    marked_by_analyze_with(OfferConfig { interpretive_margin: margin, ..OfferConfig::default() })
-}
-
-fn marked_by_analyze_with(config: OfferConfig) -> u64 {
+/// Counts the spans that `analyze` marks as interpretive on the cadence.
+fn marked_by_analyze() -> u64 {
+    let config = OfferConfig::default();
     let score =
         read_score(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/cadence.musicxml")))
             .unwrap();
@@ -33,26 +30,14 @@ fn marked_by_analyze_with(config: OfferConfig) -> u64 {
 }
 
 #[test]
-fn spans_are_marked_as_analyze_marks_them_at_a_narrow_margin() {
-    assert_eq!(cadence().marked[0], marked_by_analyze(MARGINS[0]));
+fn spans_are_marked_as_analyze_marks_them() {
+    assert_eq!(cadence().marked[0], marked_by_analyze());
 }
 
 #[test]
-fn spans_are_marked_as_analyze_marks_them_at_the_widest_margin() {
-    assert_eq!(cadence().marked[3], marked_by_analyze(MARGINS[3]));
-}
-
-#[test]
-fn the_offer_margin_does_not_change_the_spans_marked() {
-    let config =
-        OfferConfig { interpretive_margin: MARGINS[0], offer_margin: MARGINS[3], ..OfferConfig::default() };
-    assert_eq!(cadence().marked[0], marked_by_analyze_with(config));
-}
-
-#[test]
-fn a_wider_margin_marks_no_fewer_spans() {
+fn every_margin_entry_holds_the_same_count() {
     let marked = cadence().marked;
-    assert!(marked.windows(2).all(|pair| pair[0] <= pair[1]));
+    assert!(marked.iter().all(|&count| count == marked[0]));
 }
 
 #[test]

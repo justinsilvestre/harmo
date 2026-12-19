@@ -104,11 +104,11 @@ fn offered_with_setting(id: &str, until: &str, (bar, beat): (&str, f64), value: 
     Some(offered_at(&analysis, &slices, at, &config.settled()))
 }
 
-/// The settings of `--offer-by-states 1 --listener-change-unsettled VALUE`.
+/// The settings of `--listener-change-unsettled VALUE`.
 fn listener_config(value: f64) -> OfferConfig {
     let mut config = OfferConfig::default();
     set_setting(&mut config, "listener_change_unsettled", value);
-    OfferConfig { offer_by_states: true, ..config }
+    config
 }
 
 /// The slice sounding at the time `at`, in quarter notes.

@@ -23,12 +23,10 @@ fn census() -> SearchCensus {
     store.begin_slice();
     store.push(hypothesis(function("C", Category::Applied), first));
     store.push(hypothesis(function("G", Category::Mixture), KeyHypothesisId::NONE));
-    store.begin_detail();
     store.push(hypothesis(function("D", Category::Applied), KeyHypothesisId::NONE));
     let mut census = SearchCensus::default();
-    for slice in 0..2 {
-        census.add_slice(&store, store.ranking(slice).unwrap(), store.detail(slice).unwrap());
-    }
+    census.add_slice(&store, store.ranking(0).unwrap(), Ranking::EMPTY);
+    census.add_slice(&store, Ranking::new(1, 3), Ranking::new(3, 4));
     census
 }
 

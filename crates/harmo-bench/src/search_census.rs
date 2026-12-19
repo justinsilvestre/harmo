@@ -55,11 +55,9 @@ pub struct HeldCensus {
 pub fn take_census(layers: &Layers) -> SearchCensus {
     let mut census = SearchCensus::default();
     for slice in 0..layers.key.slice_starts.len() {
-        let (beam, beside) = (layers.key.ranking(slice), layers.key.detail(slice));
-        let (Some(beam), Some(beside)) = (beam, beside) else { continue };
-        census.add_slice(&layers.key, beam, beside);
+        let Some(beam) = layers.key.ranking(slice) else { continue };
+        census.add_slice(&layers.key, beam, Ranking::EMPTY);
         census.chord_beam += layers.chord.ranking(slice).map_or(0, |r| r.len()) as u64;
-        census.chord_beside += layers.chord.detail(slice).map_or(0, |r| r.len()) as u64;
     }
     (census.repeats_in_beam, census.repeats_held) = count_repeats(layers);
     census

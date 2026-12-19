@@ -100,16 +100,14 @@ pub fn run(args: &Args) -> Result<(), String> {
             wanted.iter().zip(places).zip(seen).map(|(((frame, reading, by_key), (at, until)), seen)| {
                 let heard = Heard::at(&analysis, slices, at, settled.offers.settled_lag);
                 let pool = OfferPool::for_offers(&heard, &settled.offers);
-                let every = OfferPool::with_every_past(&heard, &settled.offers);
+                let every = OfferPool::with_every_past(&heard);
                 let exact = |l: &Label| reading_text(l) == *reading;
                 let target = parse_reading(reading).expect("parsed above");
                 let loose = |l: &Label| is_loosely(l, &target, *by_key);
                 let offered = pool.as_ref().map_or_else(Vec::new, |pool| {
                     offered_sourced(&heard, pool, &settled.offers)
                         .into_iter()
-                        .map(|(h, label, source)| {
-                            (reading_text(&label), source, pool.best - pool.score(&heard, h))
-                        })
+                        .map(|(_, label, source)| (reading_text(&label), source, 0.0))
                         .collect()
                 });
                 let beam: Vec<_> = heard.latest_beam().map_or_else(Vec::new, |b| b.iter().collect());
@@ -126,18 +124,8 @@ pub fn run(args: &Args) -> Result<(), String> {
                         reads(beam[i]).map(|l| reading_text(&l)).unwrap_or_default(),
                     )
                 });
-                let past = |pool: Option<&OfferPool>, test: &dyn Fn(&Label) -> bool| {
-                    let pool = pool?;
-                    (pool.hypotheses.iter().copied())
-                        .filter(|&h| pool.is_merged(h) && reads(h).is_some_and(|l| test(&l)))
-                        .map(|h| {
-                            (
-                                pool.best - pool.score(&heard, h),
-                                reads(h).map(|l| reading_text(&l)).unwrap_or_default(),
-                            )
-                        })
-                        .min_by(|a, b| a.0.total_cmp(&b.0))
-                };
+                // The pool records no pasts merged away.
+                let past = |_: Option<&OfferPool>, _: &dyn Fn(&Label) -> bool| None::<(f32, String)>;
                 let place = place_of(piece, slices[at].start);
                 Report {
                     piece: piece.id.clone(),

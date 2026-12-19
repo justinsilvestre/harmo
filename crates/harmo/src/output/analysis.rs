@@ -60,7 +60,7 @@ pub struct AnalysisOutput {
     pub committed_keys: Vec<CommittedKeyOutput>,
 }
 
-/// A rule of the catalog: the search's rules, then the cadence detector's, the phrase reader's,
+/// A rule of the catalog: the search's rules, then the cadence detector's,
 /// those that find pivot chords and those that tell a tonicization from a change of key,
 /// and last the kinds of memory, which the explanations cite like rules.
 #[derive(Serialize)]
@@ -84,8 +84,7 @@ pub struct RuleInfo {
 }
 
 /// Whether a span's reading is settled by the rules or open to interpretation:
-/// interpretive when the joint list of readings for its first slice,
-/// taken within the interpretive margin, holds another reading.
+/// interpretive when the readings offered for its first slice are more than one.
 #[derive(Serialize, Clone, Copy, PartialEq, Debug)]
 pub enum Status {
     Determined,
@@ -167,7 +166,7 @@ pub fn build_output(
         rules: rule_infos(rules),
         segments,
         cadences: cadences_output(&cadence_context, &cadences_held, &offered),
-        phrases: phrases_output(&cadence_context, &cadences_held, &offered),
+        phrases: phrases_output(&cadence_context, &offered),
         key_changes: key_changes_output(&cadence_context, &offered),
         tonicizations: tonicizations_output(&cadence_context, &offered),
         slices: slices_output(score, slices),

@@ -28,12 +28,9 @@ pub const USAGE: &str = "usage:
   harmo rules
 common options: --data DIR (default: data) --pieces FILE (only the pieces whose ids it lists, one to a line)
   --beam N --beam-margin X --each-key 0|1 --chord-hypotheses N --candidates N
-  --offer-count N --offer-margin X --offer-lag QUARTERS
+  --offer-lag QUARTERS
   --settled-lag QUARTERS (bench: how long after each moment the readings offered are judged for the
     figures that decide whether a change is kept, 8 by default)
-  --key-offer-margin X --chord-offer-margin X --numeral-offer-margin X (the margins of readings
-    offered one layer at a time) --interpretive-margin X (the margin within which another
-    reading marks a span as open to interpretation)
   --offer-delays (bench: also measure how soon each expert reading is first offered, saved in the run)
   --calibration (bench: also measure how often a reading below the best is an expert's, by its score gap, saved in the run)
   --timing-tolerance QUARTERS (how far the timing equivalence looks for a shifted label)

@@ -89,12 +89,7 @@ pub fn stability(
         now: Changes { chord: count_changes(now_chords), ..now },
         top: label_changes(sources.expert, sources.top),
         now_key: now_key_changes(analysis, piece, (sources.expert, sources.now), config),
-        settled_key: settled_key_changes(
-            sources.expert,
-            sources.now,
-            sources.key_status,
-            config.offers.interpretive_margin,
-        ),
+        settled_key: settled_key_changes(sources.expert, sources.now, sources.key_status),
         committed_key: KeyAtTime::default(),
     }
 }

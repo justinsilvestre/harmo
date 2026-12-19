@@ -60,7 +60,7 @@ fn piece_recovery(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> R
     let mut counts = Recovery::new();
     for at in 0..piece.slices.len() {
         let later = settled_slice(&piece.slices, at, config.offers.settled_lag);
-        let survivors = ancestors_within(layers, later, at, config.offers.offer_margin);
+        let survivors = ancestors_within(layers, later, at, 0.0);
         let beam: Vec<KeyHypothesisId> =
             layers.key.ranking(at).expect("the slice is stored").iter().collect();
         let best = beam.first().map_or(0.0, |&id| layers.score(id));
@@ -85,12 +85,11 @@ fn settled_slice(slices: &[Slice], at: usize, lag: f64) -> usize {
 }
 
 /// Returns the hypotheses after slice `at` from which descends a hypothesis held after slice `later`,
-/// in the beam or beside it at the other level of detail, whose score lies within `margin` of the beam's best.
+/// in the beam, whose score lies within `margin` of the beam's best.
 fn ancestors_within(layers: &Layers, later: usize, at: usize, margin: f32) -> HashSet<KeyHypothesisId> {
     let beam = layers.key.ranking(later).expect("the slice is stored");
-    let detail = layers.key.detail(later).expect("the slice is stored");
     let best = beam.iter().next().map_or(0.0, |id| layers.score(id));
-    let within = beam.iter().chain(detail.iter()).filter(|&id| best - layers.score(id) <= margin);
+    let within = beam.iter().filter(|&id| best - layers.score(id) <= margin);
     let back = |id: KeyHypothesisId| (0..later - at).fold(id, |id, _| layers.key.get(id).parent);
     within.map(back).collect()
 }

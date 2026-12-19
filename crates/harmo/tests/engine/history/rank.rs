@@ -25,7 +25,7 @@ fn store() -> Store<char, ()> {
         hypothesis(0, 'a'),
         hypothesis(4, 'a'),
     ];
-    Store { hypotheses, slice_starts: vec![0, 3, 5], detail_starts: vec![] }
+    Store { hypotheses, slice_starts: vec![0, 3, 5] }
 }
 
 /// The readings of slice 0, each the unit of the hypothesis stored at slice 0 that it descends from.

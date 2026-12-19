@@ -2,7 +2,7 @@
 //! runs record them and sweeps vary them. What each setting does is documented on its field.
 
 use super::config::OfferConfig;
-use super::offer::OFFER_RULES;
+use super::offer::COMMON_CHORD_BEFORE_SIGN;
 use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::setting::Setting;
 use crate::score::meter::ShortMeasures;
@@ -257,35 +257,8 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| c.engine.safety_stop as f64,
         set: |c, v| c.engine.safety_stop = v as usize,
     },
-    Setting { name: "offer_count", get: |c| c.offer_count as f64, set: |c, v| c.offer_count = v as usize },
-    Setting {
-        name: "offer_margin",
-        get: |c| f64::from(c.offer_margin),
-        set: |c, v| c.offer_margin = v as f32,
-    },
     Setting { name: "offer_lag", get: |c| c.offer_lag, set: |c, v| c.offer_lag = v },
     Setting { name: "settled_lag", get: |c| c.settled_lag, set: |c, v| c.settled_lag = v },
-    Setting {
-        name: "key_offer_margin",
-        get: |c| f64::from(c.key_offer_margin),
-        set: |c, v| c.key_offer_margin = v as f32,
-    },
-    Setting {
-        name: "chord_offer_margin",
-        get: |c| f64::from(c.chord_offer_margin),
-        set: |c, v| c.chord_offer_margin = v as f32,
-    },
-    Setting {
-        name: "numeral_offer_margin",
-        get: |c| f64::from(c.numeral_offer_margin),
-        set: |c, v| c.numeral_offer_margin = v as f32,
-    },
-    Setting {
-        name: "interpretive_margin",
-        get: |c| f64::from(c.interpretive_margin),
-        set: |c, v| c.interpretive_margin = v as f32,
-    },
-    // A negative value leaves the setting unset.
     Setting {
         name: "listener_key_set",
         get: |c| switch(c.engine.listener_key_set),
@@ -297,44 +270,32 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.listener_order = crate::engine::search::listener::order::Order::from_setting(v),
     },
     Setting {
+        name: COMMON_CHORD_BEFORE_SIGN,
+        get: |c| switch(c.common_chord_before_sign),
+        set: |c, v| c.common_chord_before_sign = v != 0.0,
+    },
+    Setting {
         name: "texture_analysis",
         get: |c| switch(c.engine.texture_analysis),
         set: |c, v| c.engine.texture_analysis = v != 0.0,
     },
-    Setting {
-        name: "offer_by_states",
-        get: |c| switch(c.offer_by_states),
-        set: |c, v| c.offer_by_states = v != 0.0,
-    },
-    Setting {
-        name: "merged_offers",
-        get: |c| c.merged_offers.map_or(-1.0, |n| n as f64),
-        set: |c, v| c.merged_offers = (v >= 0.0).then_some(v as usize),
-    },
 ];
 
-/// Returns the name of every setting, the offer rules' switches last.
+/// Returns the name of every setting.
 pub fn setting_names() -> impl Iterator<Item = &'static str> {
-    SETTINGS.iter().map(|setting| setting.name).chain(OFFER_RULES.iter().map(|rule| rule.id))
+    SETTINGS.iter().map(|setting| setting.name)
 }
 
-/// Returns every setting with its value, each offer rule as 1 when it is switched on and 0 when off.
+/// Returns every setting with its value, a switch as 1 when on and 0 when off.
 pub fn settings_of(config: &OfferConfig) -> impl Iterator<Item = (&'static str, f64)> + '_ {
-    let settings = SETTINGS.iter().map(|setting| (setting.name, (setting.get)(config)));
-    let switches =
-        OFFER_RULES.iter().enumerate().map(|(index, rule)| (rule.id, switch(config.offers_by(index))));
-    settings.chain(switches)
+    SETTINGS.iter().map(|setting| (setting.name, (setting.get)(config)))
 }
 
-/// Sets the setting that `name` names, an offer rule being switched off by 0 and on by any other value,
-/// and reports whether there is one.
+/// Sets the setting that `name` names, a switch being switched off by 0 and on by any other value, and reports
+/// whether there is one.
 pub fn set_setting(config: &mut OfferConfig, name: &str, value: f64) -> bool {
-    if let Some(setting) = SETTINGS.iter().find(|setting| setting.name == name) {
-        (setting.set)(config, value);
-        return true;
-    }
-    let index = OFFER_RULES.iter().position(|rule| rule.id == name);
-    index.map(|index| config.switch_offer_rule(index, value != 0.0)).is_some()
+    let setting = SETTINGS.iter().find(|setting| setting.name == name);
+    setting.map(|setting| (setting.set)(config, value)).is_some()
 }
 
 fn switch(on: bool) -> f64 {

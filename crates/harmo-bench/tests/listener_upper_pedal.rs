@@ -78,13 +78,13 @@ fn offered_with(
     Some(offered.iter().any(|label| label.chord() == chord))
 }
 
-/// The settings of `--offer-by-states 1`, with those given.
+/// The default settings, with those given.
 fn listener_config(settings: &[(&str, f64)]) -> OfferConfig {
     let mut config = OfferConfig::default();
     for &(name, value) in settings {
         set_setting(&mut config, name, value);
     }
-    OfferConfig { offer_by_states: true, ..config }
+    config
 }
 
 /// The slice that begins at `start`, within a thousandth of a quarter note, as triplets fall between floats.

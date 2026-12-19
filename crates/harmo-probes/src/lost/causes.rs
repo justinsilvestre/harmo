@@ -134,11 +134,8 @@ fn cause_of(
     let Some(pool) = OfferPool::heard(&heard) else { return (Cause::Pruned, None) };
     let holds = |h: &&KeyHypothesisId| heard.reading_at(**h, at).as_ref() == Some(label);
     let Some(&holder) = pool.hypotheses.iter().find(holds) else { return (Cause::Pruned, None) };
-    let gap = pool.best - pool.score(&heard, holder);
-    if pool.is_merged(holder) {
-        return (Cause::Merged, Some(gap));
-    }
-    if gap <= config.offers.offer_margin {
+    let gap = 0.0;
+    if gap <= 0.0 {
         return (Cause::ListOrFilter, Some(gap));
     }
     let first = pool.hypotheses[0];

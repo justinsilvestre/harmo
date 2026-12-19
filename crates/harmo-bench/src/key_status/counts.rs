@@ -10,7 +10,7 @@ use harmo::offers::key_status::KeyStatus;
 use harmo::theory::label::Label;
 use serde::{Deserialize, Serialize};
 
-/// The margins at which the share of open frames is also counted, beside the interpretive margin.
+/// The margins under which run files record the share of open frames; every entry holds the same count.
 pub const KEY_STATUS_MARGINS: [f32; 3] = [0.5, 1.0, 2.0];
 
 /// Some frames, and how many of them have a property.
@@ -35,11 +35,11 @@ impl FrameTally {
 #[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq)]
 pub struct KeyStatusCounts {
     pub frames: u64,
-    /// The frames open at each of `KEY_STATUS_MARGINS`.
+    /// The frames open, once for each of `KEY_STATUS_MARGINS`.
     pub open_by_margin: [u64; KEY_STATUS_MARGINS.len()],
-    /// The frames open at the interpretive margin, with those whose key held is the analyst's.
+    /// The frames open, with those whose key held is the analyst's.
     pub open_right: FrameTally,
-    /// The frames settled at the interpretive margin, with those whose key held is the analyst's.
+    /// The frames settled, with those whose key held is the analyst's.
     pub settled_right: FrameTally,
     /// Where the open frames fall against two analysts' keys, on a piece with two analyses.
     #[serde(default)]
@@ -63,10 +63,9 @@ pub fn piece_key_status(
     piece: &BenchPiece,
     now: &[Option<Label>],
     statuses: &[Option<KeyStatus>],
-    margin: f32,
 ) -> KeyStatusCounts {
-    let analysts = (piece.analyses.len() >= 2).then(|| analyst_key_status(piece, statuses, margin));
-    KeyStatusCounts { analysts, ..key_status_counts(&piece.analyses[0].1, now, statuses, margin) }
+    let analysts = (piece.analyses.len() >= 2).then(|| analyst_key_status(piece, statuses));
+    KeyStatusCounts { analysts, ..key_status_counts(&piece.analyses[0].1, now, statuses) }
 }
 
 /// Counts the open and settled frames among those that `expert` labels.
@@ -74,7 +73,6 @@ fn key_status_counts(
     expert: &[Option<Label>],
     now: &[Option<Label>],
     statuses: &[Option<KeyStatus>],
-    margin: f32,
 ) -> KeyStatusCounts {
     let mut counts = KeyStatusCounts::default();
     for (frame, expert) in expert.iter().enumerate() {
@@ -82,10 +80,8 @@ fn key_status_counts(
             continue;
         };
         counts.frames += 1;
-        for (m, &other_margin) in KEY_STATUS_MARGINS.iter().enumerate() {
-            counts.open_by_margin[m] += status.is_open(other_margin) as u64;
-        }
-        let tally = if status.is_open(margin) { &mut counts.open_right } else { &mut counts.settled_right };
+        counts.open_by_margin.iter_mut().for_each(|open| *open += status.is_open() as u64);
+        let tally = if status.is_open() { &mut counts.open_right } else { &mut counts.settled_right };
         tally.add(held.key == expert.key);
     }
     counts
@@ -97,9 +93,8 @@ pub fn settled_key_changes(
     expert: &[Option<Label>],
     now: &[Option<Label>],
     statuses: &[Option<KeyStatus>],
-    margin: f32,
 ) -> u64 {
-    let is_settled = |frame: usize| statuses[frame].is_some_and(|s| !s.is_open(margin));
+    let is_settled = |frame: usize| statuses[frame].is_some_and(|s| !s.is_open());
     let settled = (0..expert.len()).filter(|&f| expert[f].is_some() && is_settled(f));
     let keys: Vec<_> = settled.filter_map(|f| now[f].map(|l| l.key)).collect();
     count_changes(keys.into_iter().map(Some))
@@ -119,16 +114,17 @@ mod tests {
         Some(Label::new(Key::parse(key, "major").unwrap(), None, chord, chord.root))
     }
 
-    fn status(gap: Option<f32>) -> Option<KeyStatus> {
-        let rival = gap.map(|gap| KeyRival { hypothesis: KeyHypothesisId::new(1), gap, reading: None });
-        Some(KeyStatus { leader: KeyHypothesisId::new(0), rival, open_by_states: None })
+    fn status(open: bool) -> Option<KeyStatus> {
+        let rival =
+            open.then(|| KeyRival { hypothesis: KeyHypothesisId::new(1), reading: label("G").unwrap() });
+        Some(KeyStatus { leader: KeyHypothesisId::new(0), rival })
     }
 
     /// Counts the settled changes of the keys held, each frame open when its name ends in `?`.
     fn settled_changes(frames: &[&str]) -> u64 {
         let now: Vec<_> = frames.iter().map(|f| label(f.trim_end_matches('?'))).collect();
-        let statuses: Vec<_> = frames.iter().map(|f| status(f.ends_with('?').then_some(0.5))).collect();
-        settled_key_changes(&vec![label("C"); frames.len()], &now, &statuses, 1.0)
+        let statuses: Vec<_> = frames.iter().map(|f| status(f.ends_with('?'))).collect();
+        settled_key_changes(&vec![label("C"); frames.len()], &now, &statuses)
     }
 
     #[test]
@@ -142,34 +138,27 @@ mod tests {
     }
 
     #[test]
-    fn a_rival_beyond_the_margin_leaves_the_key_settled() {
-        let now = [label("C"), label("G")];
-        let statuses = [status(Some(1.5)), status(Some(1.5))];
-        assert_eq!(settled_key_changes(&[label("C"), label("C")], &now, &statuses, 1.0), 1);
-    }
-
-    #[test]
     fn frames_the_expert_leaves_unlabeled_do_not_count() {
         let now = [label("C"), label("G"), label("C")];
-        let statuses = [status(None); 3];
-        assert_eq!(settled_key_changes(&[label("C"), None, label("C")], &now, &statuses, 1.0), 0);
+        let statuses = [status(false); 3];
+        assert_eq!(settled_key_changes(&[label("C"), None, label("C")], &now, &statuses), 0);
     }
 
     #[test]
-    fn a_frame_is_open_at_each_margin_its_rival_lies_within() {
-        let counts = key_status_counts(&[label("C")], &[label("C")], &[status(Some(0.75))], 1.0);
-        assert_eq!(counts.open_by_margin, [0, 1, 1]);
+    fn an_open_frame_counts_under_every_margin() {
+        let counts = key_status_counts(&[label("C")], &[label("C")], &[status(true)]);
+        assert_eq!(counts.open_by_margin, [1, 1, 1]);
     }
 
     #[test]
     fn an_open_frame_whose_key_held_is_the_analysts_is_right() {
-        let counts = key_status_counts(&[label("C")], &[label("C")], &[status(Some(0.75))], 1.0);
+        let counts = key_status_counts(&[label("C")], &[label("C")], &[status(true)]);
         assert_eq!(counts.open_right, FrameTally { frames: 1, with: 1 });
     }
 
     #[test]
     fn a_settled_frame_whose_key_held_is_another_is_wrong() {
-        let counts = key_status_counts(&[label("C")], &[label("G")], &[status(None)], 1.0);
+        let counts = key_status_counts(&[label("C")], &[label("G")], &[status(false)]);
         assert_eq!(counts.settled_right, FrameTally { frames: 1, with: 0 });
     }
 

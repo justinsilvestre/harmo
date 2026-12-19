@@ -35,10 +35,9 @@ use harmo::output::key::status::key_status_output;
 use harmo::output::offered::moments::offered_moment;
 use harmo::output::offers::{OfferContext, offers_output};
 use harmo::output::rank_history::HistoryContext;
+use harmo::readers::cadence::reader::CadenceListener;
 use harmo::readers::modulation::key_changes;
-use harmo::readers::phrase::Evidence;
-use harmo::readers::phrase::held::ending_slices_held;
-use harmo::readers::phrase::listener::hear_now;
+use harmo::readers::phrase::conditions::ending_slices_now;
 use harmo::readers::phrase::melody::melody_of;
 use harmo::score::model::{Offset, Score};
 use harmo::score::slicing::{Slice, slice_score};
@@ -178,16 +177,12 @@ struct Context<'a> {
     config: &'a OfferConfig,
 }
 
-/// The reading held after each slice, with its cadences, phrase endings and key changes.
+/// The reading held after each slice, with its cadences and key changes.
 fn held(run: &Context, heard: &mut Heard) {
     let (analysis, slices) = (run.analysis, run.slices);
     let context = CadenceContext { score: run.score, slices, analysis, config: run.config };
     let cadences = cadences_held_by_slice(&context);
-    let melody = melody_of(run.score);
-    let moments =
-        Moment::moments(analysis, slices, 0.0).map(|moment| moment.with_score(&melody, &run.score.measures));
-    let endings = ending_slices_held(moments, &cadences, Evidence::ALL);
-    for at in 0..slices.len() {
+    for (at, held_cadences) in cadences.iter().enumerate().take(slices.len()) {
         let segments = Moment::at(analysis, slices, at, 0.0).held_reading();
         let readings: Vec<String> = segments
             .iter()
@@ -204,8 +199,7 @@ fn held(run: &Context, heard: &mut Heard) {
             .collect();
         let labels: Vec<_> = segments.iter().map(|s| s.label).collect();
         heard.insert((at, "held reading".into()), readings.join(", "));
-        heard.insert((at, "held cadences".into()), format!("{:?}", cadences[at]));
-        heard.insert((at, "held phrase endings".into()), format!("{:?}", endings[at]));
+        heard.insert((at, "held cadences".into()), format!("{held_cadences:?}"));
         heard.insert((at, "held key changes".into()), format!("{:?}", key_changes(&labels)));
     }
 }
@@ -276,9 +270,10 @@ fn figure_offers(run: &Context, heard: &mut Heard) {
 
 /// The committed key at the time of each slice under each belief, read from the beam the offer lag after it.
 fn committed(run: &Context, heard: &mut Heard) {
-    let margins = (run.config.offer_lag, run.config.interpretive_margin);
     for belief in KEY_BELIEFS {
-        for (at, held) in committed_keys(run.analysis, run.slices, margins, belief).iter().enumerate() {
+        for (at, held) in
+            committed_keys(run.analysis, run.slices, run.config.offer_lag, belief).iter().enumerate()
+        {
             let beam = lagged_slice(run.slices, at, run.config.offer_lag);
             let kind = slice_kind(&format!("committed key ({})", belief.name()), at);
             heard.insert((beam, kind), format!("{:?}", held.map(|h| (h.key, h.belief))));
@@ -292,28 +287,24 @@ fn heard_now(run: &Context, heard: &mut Heard) {
     let melody = melody_of(run.score);
     let moments = Moment::moments(run.analysis, run.slices, lag);
     let moments = moments.map(|moment| moment.with_score(&melody, &run.score.measures));
-    let now = hear_now(moments, lag, &[Evidence::ALL]);
-    for cadence in &now.cadences {
+    let mut listener = CadenceListener::default();
+    let cadences: Vec<_> = moments.filter_map(|moment| listener.hear(&moment, lag)).collect();
+    for cadence in &cadences {
         let entry = heard
             .entry((lagged_slice(run.slices, cadence.slice, lag), "cadence heard now".into()))
             .or_default();
         entry.push_str(&format!("{cadence:?} "));
     }
-    for ending in &now.endings[0] {
-        let moment = slice_ending_by(run.slices, ending.time);
-        let entry = heard.entry((moment, "phrase ending heard now".into())).or_default();
-        entry.push_str(&format!("{} {:?} ", ending.slice, ending.ending.findings));
+    for ending in ending_slices_now(Moment::moments(run.analysis, run.slices, lag), lag) {
+        let entry = heard
+            .entry((lagged_slice(run.slices, ending, lag), "phrase ending heard now".into()))
+            .or_default();
+        entry.push_str(&format!("{ending} "));
     }
     for at in 0..run.slices.len() {
         heard.entry((at, "cadence heard now".into())).or_default();
         heard.entry((at, "phrase ending heard now".into())).or_default();
     }
-}
-
-/// Returns the first slice that ends at or after `time`, or the last slice.
-fn slice_ending_by(slices: &[Slice], time: f64) -> usize {
-    let before = slices.partition_point(|s| s.start + s.duration < time - 1e-6);
-    before.min(slices.len() - 1)
 }
 
 /// Names a report about slice `at` read from a later beam.

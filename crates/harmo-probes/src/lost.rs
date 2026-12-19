@@ -55,12 +55,7 @@ fn piece_counts(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Los
     let count = top_frames(&analysis, piece).len();
     let settled = config.settled();
     let held = EvalConfig {
-        offers: OfferConfig {
-            offer_count: usize::MAX,
-            offer_margin: f32::INFINITY,
-            offer_filter: OfferFilter::Off,
-            ..settled.offers.clone()
-        },
+        offers: OfferConfig { offer_filter: OfferFilter::Off, ..settled.offers.clone() },
         ..settled.clone()
     };
     let early = offered_frames(&analysis, piece, count, config);

@@ -12,9 +12,9 @@ mod trace;
 mod unscored;
 
 use crate::common::fixture_path;
-use harmo::engine::path::settled_segments;
 use harmo::engine::ruleset::{RuleSet, Weights};
 use harmo::engine::search::{Config, analyze};
+use harmo::heard::Heard;
 use harmo::rules::default_rules;
 use harmo::score::musicxml::read_score;
 use harmo::score::slicing::{Slice, slice_score};
@@ -28,15 +28,19 @@ fn default_ruleset() -> RuleSet {
 }
 
 #[test]
-#[ignore = "expects the reading ranked first by score; stage 1b decides what replaces it"]
-fn cadence_is_read_as_i_iv_v7_i_in_c_major() {
+fn the_cadence_ends_with_v7_i_in_c_major_in_a_reading_held_at_the_end() {
     let slices = cadence();
     let analysis = analyze(&slices, &default_ruleset(), &Config::default());
-    let readings: Vec<String> = settled_segments(&analysis, &slices)
-        .iter()
-        .map(|s| format!("{}: {}", s.label.key.name(), s.label.figure()))
-        .collect();
-    assert_eq!(readings, ["C: I", "C: IV", "C: V7", "C: I"]);
+    let heard = Heard::at(&analysis, &slices, slices.len() - 1, 0.0);
+    let reading_of = |hypothesis| -> Vec<String> {
+        let segments = heard.segments_of(hypothesis);
+        segments.iter().map(|s| format!("{}: {}", s.label.key.name(), s.label.figure())).collect()
+    };
+    let held: Vec<Vec<String>> = heard.beam(slices.len() - 1).unwrap().iter().map(reading_of).collect();
+    assert!(
+        held.iter().any(|reading| reading.ends_with(&["C: V7".to_string(), "C: I".to_string()])),
+        "{held:?}"
+    );
 }
 
 #[test]

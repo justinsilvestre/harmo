@@ -114,7 +114,7 @@ fn probe_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
             rules: vec![],
         };
         if let Some(holder) = holder {
-            record.gap = pool.best - heard.score(holder);
+            record.gap = -heard.score(holder);
             let (rules_apart, parted) = heard.trace_difference(rules, (first, holder));
             record.rules = rules_apart;
             record.parted = parted;

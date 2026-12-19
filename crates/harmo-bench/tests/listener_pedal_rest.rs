@@ -110,13 +110,13 @@ fn held(id: &str, until: &str, (bar, beat): (&str, f64), chord: Chord, sounded: 
     Some(offered.iter().any(|label| label.chord() == chord))
 }
 
-/// The settings of `--offer-by-states 1 --listener-bass-after-rest 2`, with
+/// The settings of `--listener-bass-after-rest 2`, with
 /// `--listener-pedal-rest-sounded` at `sounded`.
 fn listener_config(sounded: f64) -> OfferConfig {
     let mut config = OfferConfig::default();
     set_setting(&mut config, "listener_bass_after_rest", 2.0);
     set_setting(&mut config, "listener_pedal_rest_sounded", sounded);
-    OfferConfig { offer_by_states: true, ..config }
+    config
 }
 
 /// The slice that begins at `start`, within a thousandth of a quarter note, as triplets fall between floats.

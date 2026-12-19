@@ -1,5 +1,5 @@
 //! Ranks the cadence readings of one arrival: those the same key reading may be heard to make, and those
-//! that the other hypotheses of a beam imply.
+//! that the other hypotheses held imply.
 
 use crate::readers::Finding;
 use crate::readers::cadence::Cadence;
@@ -50,10 +50,9 @@ pub struct Ranking {
     pub alternatives: Vec<Ranked>,
 }
 
-/// Ranks the readings that hypotheses imply, each given with its hypothesis's score gap, as offered
-/// readings are ranked: each reading once, at its smallest gap, smallest first, and at most `count`
-/// readings counting the held one.
-pub fn rank_alternatives(implied: &[Ranked], held: Option<CadenceReading>, count: usize) -> Ranking {
+/// Ranks the readings that hypotheses imply, each given with its hypothesis's score gap: each reading once, at its
+/// smallest gap, smallest first.
+pub fn rank_alternatives(implied: &[Ranked], held: Option<CadenceReading>) -> Ranking {
     let mut ranked: Vec<Ranked> = Vec::new();
     let mut by_gap = implied.to_vec();
     by_gap.sort_by(|a, b| a.score_gap.total_cmp(&b.score_gap));
@@ -64,7 +63,7 @@ pub fn rank_alternatives(implied: &[Ranked], held: Option<CadenceReading>, count
     }
     let own_gap = ranked.iter().find(|r| r.cadence == held).map(|r| r.score_gap);
     let others = ranked.into_iter().filter(|r| r.cadence != held);
-    Ranking { own_gap, alternatives: others.take(count.saturating_sub(1)).collect() }
+    Ranking { own_gap, alternatives: others.collect() }
 }
 
 /// Puts the readings that the held cadence's own key reading may make first among the alternatives, at the

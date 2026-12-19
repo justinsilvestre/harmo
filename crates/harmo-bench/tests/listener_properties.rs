@@ -32,12 +32,10 @@ use harmo::engine::search::audit::properties::{
 use harmo::engine::search::listener::order::Order;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard;
-use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
 use harmo::readers::phrase::conditions::{ending_slices_now, ending_slices_top};
 use harmo::readers::phrase::melody::melody_of;
-use harmo::readers::phrase::score::{WEIGHTS, Weights as PhraseWeights};
 use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::label::Label;
@@ -192,7 +190,7 @@ fn no_phrase_ending_needs_a_score() {
         let (_, config) = listener_states_setup();
         let heard = std::panic::catch_unwind(|| {
             let _forbidden = harmo::engine::unscored::forbid(true);
-            let offered = heard_offered(&analysis, &slices, &score, WEIGHTS);
+            let offered = heard_offered(&analysis, &slices, &score);
             let now = Heard::moments(&analysis, &slices, config.settled_lag);
             (
                 offered,
@@ -208,49 +206,27 @@ fn no_phrase_ending_needs_a_score() {
 }
 
 #[test]
-fn rule_and_phrase_weights_change_no_cadence_or_phrase_ending_offered() {
-    if !is_evidence_run("rule and phrase weights change no cadence or phrase ending offered") {
+fn rule_weights_change_no_cadence_or_phrase_ending_offered() {
+    if !is_evidence_run("rule weights change no cadence or phrase ending offered") {
         return;
     }
-    let phrase_changes = [phrase_weights_times(0.0), phrase_weights_times(2.0)];
     let mut found = Vec::new();
     for id in pieces() {
         let score = score_of(&id);
         let slices = slice_score(&score);
-        let base = heard_offered(&run(&slices, &Weights::new()), &slices, &score, WEIGHTS);
-        for ((name, weights), phrase_weights) in weight_changes().iter().zip(phrase_changes) {
-            let changed = heard_offered(&run(&slices, weights), &slices, &score, phrase_weights);
+        let base = heard_offered(&run(&slices, &Weights::new()), &slices, &score);
+        for (name, weights) in weight_changes().iter() {
+            let changed = heard_offered(&run(&slices, weights), &slices, &score);
             found.extend(offers_differ(&base, &changed).map(|d| format!("{id}, {name}: {d}")));
         }
     }
     assert!(found.is_empty(), "weights change a cadence or phrase ending offered:\n{}", found.join("\n"));
 }
 
-/// The phrase reader's weights, each multiplied by `factor`.
-fn phrase_weights_times(factor: f32) -> PhraseWeights {
-    let w = WEIGHTS;
-    PhraseWeights {
-        cadence: w.cadence * factor,
-        deceptive: w.deceptive * factor,
-        fermata: w.fermata * factor,
-        gap: w.gap * factor,
-        gap_threshold: w.gap_threshold * factor,
-        length: w.length * factor,
-        typical_length: w.typical_length * factor,
-        parallelism: w.parallelism * factor,
-    }
-}
-
 /// What each reading offered at each slice hears there once settled, as `bench --cadences` judges it: the reading,
 /// the cadences arriving and whether it ends a phrase, as a set.
-fn heard_offered(
-    analysis: &Analysis,
-    slices: &[Slice],
-    score: &Score,
-    weights: PhraseWeights,
-) -> Vec<BTreeSet<String>> {
+fn heard_offered(analysis: &Analysis, slices: &[Slice], score: &Score) -> Vec<BTreeSet<String>> {
     let (_, config) = listener_states_setup();
-    let config = OfferConfig { phrase_weights: weights, ..config };
     let melody = melody_of(score);
     let moments = Heard::moments(analysis, slices, config.settled_lag);
     let moments = moments.map(|heard| heard.with_score(&melody, &score.measures));

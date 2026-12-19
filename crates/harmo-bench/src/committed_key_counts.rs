@@ -87,12 +87,7 @@ fn committed_frames(
     (config, belief): (&EvalConfig, harmo::offers::committed_key::KeyBelief),
 ) -> Vec<Option<Label>> {
     let slices = &piece.slices;
-    let held = committed_keys(
-        analysis,
-        slices,
-        (config.offers.offer_lag, config.offers.interpretive_margin),
-        belief,
-    );
+    let held = committed_keys(analysis, slices, config.offers.offer_lag, belief);
     let per_slice: Vec<Option<Label>> =
         held.iter().enumerate().map(|(at, h)| h.and_then(|h| reading_at(analysis, h.holder, at))).collect();
     slice_values_by_frame(slices, count, &per_slice)

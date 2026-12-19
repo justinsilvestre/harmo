@@ -45,8 +45,7 @@ fn event_line<T>(event: &OfferedEvent<T>, described: Described) -> String {
 
 /// Names a reading offered by its place in the offer list and its Roman numeral in its key.
 pub fn hearer(hearer: &OfferedHearer) -> String {
-    let recalled = if hearer.recalled { ", recalled" } else { "" };
-    format!("{}. {} in {}{recalled}", hearer.rank, hearer.figure, hearer.key)
+    format!("{}. {} in {}", hearer.rank, hearer.figure, hearer.key)
 }
 
 fn cadence(cadence: &CadencePlaceOutput) -> Described {
@@ -93,7 +92,7 @@ mod tests {
     use harmo::output::key::changes::PivotOutput;
 
     fn hearer_at(rank: usize, figure: &str, key: &str) -> OfferedHearer {
-        OfferedHearer { rank, key: key.into(), figure: figure.into(), score_gap: 0.0, recalled: false }
+        OfferedHearer { rank, key: key.into(), figure: figure.into(), score_gap: 0.0 }
     }
 
     fn offered<T>(event: T, status: Status, heard_by: Vec<OfferedHearer>) -> OfferedEvent<T> {
@@ -114,12 +113,6 @@ mod tests {
     fn an_open_cadence_is_marked_and_names_the_readings_that_hear_it() {
         let event = offered(half_in_g(), Status::Interpretive, vec![hearer_at(2, "V", "G")]);
         assert_eq!(event_line(&event, cadence(&event.event)), "m12      44.00 ? HC in G; heard by 2. V in G");
-    }
-
-    #[test]
-    fn a_recalled_reading_is_named_so() {
-        let recalled = OfferedHearer { recalled: true, ..hearer_at(3, "I", "D") };
-        assert_eq!(hearer(&recalled), "3. I in D, recalled");
     }
 
     #[test]

@@ -1,8 +1,7 @@
 //! Sums the phrase figures of pieces by corpus, for the corpora whose labels mark phrase endings.
 
-use crate::phrase::matching::{PHRASE_ROWS, PhraseCounts};
+use crate::phrase::matching::{ENDING_ROWS, PHRASE_ROWS, PhraseCounts};
 use crate::runner::PieceResult;
-use harmo::readers::phrase::Evidence;
 
 /// The corpora summarized, by name, and how a piece is recognized as one of them.
 pub const PHRASE_GROUPS: &[(&str, &str)] =
@@ -21,7 +20,7 @@ pub struct PhraseGroup {
 /// Returns the name of each row of the measure.
 pub fn row_names() -> [&'static str; PHRASE_ROWS] {
     let mut names = ["cadence arrivals"; PHRASE_ROWS];
-    for (row, (name, _)) in Evidence::ADDED.iter().enumerate() {
+    for (row, name) in ENDING_ROWS.iter().enumerate() {
         names[row + 1] = name;
     }
     names
