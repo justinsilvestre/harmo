@@ -180,16 +180,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_resolve_in_chord(c, v),
     },
     Setting {
-        name: "listener_change_rootless",
-        get: |c| change_rootless(c),
-        set: |c, v| set_change_rootless(c, v),
-    },
-    Setting {
-        name: "listener_change_rootless_entry",
-        get: |c| alternative_switch(c, Alternative::RootlessEntry),
-        set: |c, v| set_alternative(c, Alternative::RootlessEntry, v != 0.0),
-    },
-    Setting {
         name: "listener_change_struck_earlier",
         get: |c| change_struck_earlier(c),
         set: |c, v| set_change_struck_earlier(c, v),
@@ -440,21 +430,6 @@ fn pedal_rest_sounded(config: &OfferConfig) -> f64 {
         (true, false) => 1.0,
         (false, _) => 0.0,
     }
-}
-
-fn change_rootless(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    match (is(Alternative::ChangeRootless), is(Alternative::ChangeSeventhRootless)) {
-        (true, true) => 2.0,
-        (true, false) => 1.0,
-        (false, _) => 0.0,
-    }
-}
-
-fn set_change_rootless(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::ChangeRootless, value != 0.0);
-    set_alternative(config, Alternative::ChangeSeventhRootless, value == 2.0);
 }
 
 fn change_struck_earlier(config: &OfferConfig) -> f64 {

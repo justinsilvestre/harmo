@@ -186,8 +186,7 @@ pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
         return EntryRead::PointsAway(strikes_outside(&slices[index], before));
     }
     let points_away = points_to_new_chord(slices, index, before);
-    let rootless =
-        !points_away && is_on(Alternative::RootlessEntry) && states_rootless(&slices[index], before);
+    let rootless = !points_away && states_rootless(&slices[index], before);
     if rootless && super::fires::is_on() {
         super::fires::print_chord("rootless_entry", slices[index].start, before);
     }
