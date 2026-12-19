@@ -14,7 +14,7 @@ use harmo::rules::default_rules;
 use harmo::rules::sources::SOURCES;
 use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
-use harmo::score::slicing::{Slice, slice_score_with};
+use harmo::score::slicing::{Slice, slice_score};
 use harmo_bench::runner::EvalConfig;
 use key::status::key_status_line;
 use offered::offered_sections;
@@ -76,7 +76,7 @@ pub fn search_score_with(
     let rules = RuleSet::new(default_rules(), &load_overrides(args)?)?;
     let mut config = eval_config(args)?;
     adjust(&mut config);
-    let slices = slice_score_with(score, config.offers.engine.reckoning);
+    let slices = slice_score(score);
     let analysis = analyze(&slices, &rules, &config.offers.engine);
     Ok(ScoreSearch { slices, analysis, rules, config })
 }

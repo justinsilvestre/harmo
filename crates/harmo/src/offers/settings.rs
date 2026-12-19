@@ -3,15 +3,9 @@
 
 use super::config::OfferConfig;
 use crate::engine::setting::Setting;
-use crate::score::meter::ShortMeasures;
 
 /// Every setting of the search and of the offers, in the order runs list them.
 pub const SETTINGS: &[Setting<OfferConfig>] = &[
-    Setting {
-        name: "short_measures",
-        get: |c| c.engine.reckoning.short_measures as u8 as f64,
-        set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
-    },
     Setting {
         name: "safety_stop",
         get: |c| c.engine.safety_stop as f64,

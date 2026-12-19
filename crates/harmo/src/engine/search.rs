@@ -28,7 +28,6 @@ use super::ruleset::RuleSet;
 use crate::engine::search::pending::commit;
 use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::offers::offer::pool::SharedPools;
-use crate::score::slicing::Reckoning;
 use crate::score::slicing::Slice;
 use crate::score::texture::TextureAnalysis;
 use std::sync::Arc;
@@ -42,9 +41,6 @@ pub struct Config {
     pub safety_stop: usize,
     /// Records what became of everything proposed at each slice (see `audit`), for tests.
     pub record_holding: bool,
-    /// How the score's time and metre are reckoned where it is sliced. The search reads slices already cut, so it
-    /// is the callers that slice the score who apply it (`slice_score_with`).
-    pub reckoning: Reckoning,
     /// The order in which the search takes the histories proposed at a slice, merges them and stores their pasts,
     /// for the tests that show it decides nothing (`listener::order`).
     pub listener_order: listener::order::Order,
@@ -58,7 +54,6 @@ impl Default for Config {
         Config {
             safety_stop: 20000,
             record_holding: false,
-            reckoning: Reckoning::default(),
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
         }

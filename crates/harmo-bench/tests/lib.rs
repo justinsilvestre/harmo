@@ -28,7 +28,6 @@ mod run_comparison;
 mod search_census;
 mod settings;
 mod shared_reading;
-mod short_measures;
 mod sign_within_chord;
 mod surface;
 mod sweep;

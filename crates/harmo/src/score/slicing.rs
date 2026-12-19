@@ -1,18 +1,11 @@
 //! Cuts a score into "salami slices": maximal spans during which no note starts or stops.
 
-use super::meter::{ShortMeasures, metric_level_among};
+use super::meter::metric_level;
 use super::model::{KeySignature, Measure, Note, Offset, Score};
 use crate::pitch::Tpc;
 use serde::Serialize;
 
 const EPSILON: f64 = 1e-6;
-/// How the slicing reckons the score's time and metre. The default reckons them as `metric_level` and the score's
-/// reader give them.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Reckoning {
-    /// Which short measures are measured from their end, as upbeats.
-    pub short_measures: ShortMeasures,
-}
 
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct SliceNote {
@@ -64,13 +57,8 @@ impl Slice {
 
 /// Slices the score at every note onset, note release and barline.
 pub fn slice_score(score: &Score) -> Vec<Slice> {
-    slice_score_with(score, Reckoning::default())
-}
-
-/// Slices the score as `slice_score` does, reckoning its time and metre as `reckoning` says.
-pub fn slice_score_with(score: &Score, reckoning: Reckoning) -> Vec<Slice> {
     let times = breakpoints(score);
-    let level_at = |time: Offset| level_at(&score.measures, time, reckoning.short_measures);
+    let level_at = |time: Offset| level_at(&score.measures, time);
     let mut order: Vec<usize> = (0..score.notes.len()).collect();
     order.sort_by(|&a, &b| score.notes[a].onset.total_cmp(&score.notes[b].onset));
     let mut next = 0;
@@ -154,9 +142,9 @@ fn mark_later_endings(slices: &mut [Slice], score: &Score) {
     }
 }
 
-fn level_at(measures: &[Measure], time: Offset, short: ShortMeasures) -> u8 {
+fn level_at(measures: &[Measure], time: Offset) -> u8 {
     let index = measure_at(measures, time);
-    measures.get(index).map_or(0, |m| metric_level_among(measures, index, time - m.start, short))
+    measures.get(index).map_or(0, |m| metric_level(m, time - m.start))
 }
 
 /// Returns the index of the measure containing a time.

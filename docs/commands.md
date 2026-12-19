@@ -38,9 +38,6 @@ A key that names no rule, parameter or setting is an error, to catch typos.
 
 **Settings.** Each setting can also be given as an option, its name written with dashes for underscores: `--offer-lag 4`, `--safety-stop 0`. Runs record every setting by name, so that `bench` and `compare-runs` can say where two runs differ. A switch is off at 0 and on at any other value.
 
-How the score is sliced:
-- `short_measures` (0): which short measures are measured from their end, as upbeats. 0, every one; 1, a short measure that the next short measure completes, and a short last measure, are measured from their barline ("the incomplete first and last measures add up to one complete measure", Burstein and Straus 2016, p. 37); 2, only the first measure and a short measure that completes the one before it are upbeats; 3, only a short last measure is measured from its barline.
-
 What the search holds:
 - `texture_analysis` (0): reads the voices that a passage implies before the search ([the listener-state design](design/listener-state.md), "Texture"). No condition reads it yet; `explain` then lists the notes heard in implied voices at the moment.
 - `safety_stop` (20000): the most states held after a slice, a guard on running time only: where more remain, the search stops with a report. 0 sets no limit.
