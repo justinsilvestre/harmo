@@ -14,11 +14,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
     },
     Setting {
-        name: "listener_resolve_in_chord",
-        get: |c| resolve_in_chord(c),
-        set: |c, v| set_resolve_in_chord(c, v),
-    },
-    Setting {
         name: "listener_sign_within_chord",
         get: |c| alternative_switch(c, Alternative::SignWithinChord),
         set: |c, v| set_alternative(c, Alternative::SignWithinChord, v != 0.0),
@@ -75,23 +70,4 @@ fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
     *bits = if on { *bits | alternative as u128 } else { *bits & !(alternative as u128) };
-}
-
-/// Where a nonchord tone must resolve (decision 10): 0, to a member or to a nonchord tone of any kind while the chord
-/// goes on, and anywhere once it has changed; 1, a neighbor tone, suspension, retardation or appoggiatura within its
-/// chord (`ResolveInChord`); 2, as 1, and a nonchord tone to another only in the figures the sources name, an
-/// accented one to a member, a run of passing tones reaching a member within the chord (`ResolveToMember`).
-fn resolve_in_chord(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    match (is(Alternative::ResolveInChord), is(Alternative::ResolveToMember)) {
-        (true, true) => 2.0,
-        (true, false) => 1.0,
-        (false, _) => 0.0,
-    }
-}
-
-fn set_resolve_in_chord(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::ResolveInChord, value != 0.0);
-    set_alternative(config, Alternative::ResolveToMember, value == 2.0);
 }

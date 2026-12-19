@@ -26,7 +26,6 @@ use super::record::{self, Resolved, Why};
 use super::{Ruled, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::fires;
 use crate::pitch::pitch_class;
 use crate::rules::chord::contradiction::states_no_chord;
@@ -64,12 +63,6 @@ pub enum NoKind {
     AnticipationMovedOn,
     /// It was held as a pedal point above the bass, and its line left it before a chord agreed with it again.
     PedalLeft,
-    /// It makes a nonchord tone of a kind, and moves to the note at the slice and note given, a nonchord tone
-    /// itself, in no figure the sources name, or on a stronger beat than that note (`listener_resolve_in_chord` 2).
-    Figure(NonchordKind, (usize, usize)),
-    /// Its chord gave way before its line resolved it, where the sources place the resolution of its kind within
-    /// the chord, or its leaving, heard where the next chord begins, fits no kind (`listener_resolve_in_chord`).
-    Unresolved(Option<NonchordKind>),
 }
 
 /// Tells the trace of the note outside the chord, struck at slice `onset`, that rules the chord out, and why.
@@ -156,122 +149,6 @@ pub fn ends_pedals(slices: &[Slice], index: usize, before: &ChordListening, chor
         fires::print("upper_pedal_change", slices[index].start, slices[index].start, None);
     }
     !left
-}
-
-/// Reports whether a chord, `chord` begun at slice `start`, may give way at slice `index` after a history whose
-/// chord held `before`, by the notes outside it whose kind was not yet shown (decision 10, with
-/// `listener_resolve_in_chord`). The kinds are defined by the chord tones beside them, and the sources place the
-/// resolution of four of them inside the chord they embellish: the neighbor tone embellishes "a single tone, which
-/// is heard both before and after the neighbor" (Kostka, Payne and Almén 2023, p. 195), and "departs from a chord
-/// tone by step and returns to the same tone" (Burstein and Straus 2016, p. 129); at a suspension "the bass will
-/// sometimes move on to another chord tone at the same time as the suspension resolves" (KPA p. 196), the chord
-/// going on; and an accented embellishment means "the complete harmony might appear only when the embellishment
-/// resolves to the chord tone" (B&S p. 285), as the appoggiatura and retardation do. So a chord does not give way
-/// while such a note of it, a neighbor tone, suspension, retardation or appoggiatura, or a note entering after
-/// silence and left by step, has not resolved: its line moving after the next chord's first slice, or at it where
-/// the note is a suspension or retardation or accented (`owes`), it fits no kind under the chord. Nor does it while a note of it whose leaving, now heard, fits no kind at all is
-/// pending. The other kinds may reach into the next chord: the tones a passing tone connects "may belong either to
-/// the same or to different chords" (KPA p. 187), the escape tone leaps to the next chord's tone at a cadence
-/// (p. 207), and an anticipation, a free anticipation and a pedal point are answered by the chords after. With
-/// `listener_resolve_in_chord` at 2, a passing tone reached from another note outside the chord within it is a run
-/// of passing tones, which fills a gap between two tones (p. 187), and the chord does not give way before it
-/// reaches a member. A note whose leaving lies past the look-ahead still is not judged.
-pub fn ends_resolved(
-    slices: &[Slice],
-    index: usize,
-    before: &ChordListening,
-    (chord, start): (Chord, usize),
-) -> bool {
-    if !is_on(Alternative::ResolveInChord) {
-        return true;
-    }
-    let owed = owed(slices, index, before, (chord, start));
-    if owed.is_some() && fires::is_on() {
-        fires::print("resolve_in_chord", slices[index].start, slices[index].start, None);
-    }
-    owed.is_none()
-}
-
-/// Returns the note outside a chord, `chord` begun at slice `start`, that owes a resolution within it where the next
-/// chord would begin at slice `index` (`ends_resolved`), as the trace tells it, with its kind, if its line shows one.
-pub fn owed(
-    slices: &[Slice],
-    index: usize,
-    before: &ChordListening,
-    (chord, start): (Chord, usize),
-) -> Option<crate::engine::search::listener::trace::Culprit> {
-    let until = slices[index].start + LOOK_AHEAD;
-    let pending = before.unresolved().filter(|pending| !pending.awaits_next_chord && !pending.pedal);
-    pending.into_iter().find_map(|pending| {
-        let note = slices[pending.onset].notes[pending.note];
-        if is_upper_pedal(slices, pending.onset, &note) {
-            return None;
-        }
-        let line = NoteLine::heard_by_listener(slices, pending.onset, &note, until);
-        let kind = line.kind(pending.held_into_chord, false);
-        owes(slices, (pending.onset, &line), kind, (chord, start, index)).then_some(
-            crate::engine::search::listener::trace::Culprit {
-                onset: pending.onset,
-                note,
-                approach: line.approach(),
-                departure: line.departure(),
-                why: NoKind::Unresolved(kind),
-            },
-        )
-    })
-}
-
-/// Reports whether a note outside a chord, struck at slice `onset` and pending where the chord, `chord` begun at
-/// slice `start`, gives way at slice `index`, owes a resolution within it (`ends_resolved`). A suspension or
-/// retardation always does: "the bass will sometimes move on to another chord tone at the same time as the
-/// suspension resolves" (KPA p. 196), the chord going on. So does an accented neighbor tone or appoggiatura, struck
-/// on a stronger beat than the note it moves to, since "the complete harmony might appear only when the embellishment
-/// resolves to the chord tone" (B&S p. 285). An unaccented one may resolve where the next chord begins: the neighbor
-/// tone's own tone is "heard both before and after the neighbor" (KPA p. 195), whatever chord sounds under its
-/// return, and B&S's incomplete neighbor is "approached by leap and left by step" (p. 133). Its line must move there,
-/// at the next chord's first slice; a line that moves later has not resolved it.
-fn owes(
-    slices: &[Slice],
-    (onset, line): (usize, &NoteLine),
-    kind: Option<NonchordKind>,
-    (chord, start, index): (Chord, usize, usize),
-) -> bool {
-    use NonchordKind::{Appoggiatura, NeighboringTone, PassingTone, Retardation, Suspension};
-    let resolves_unaccented_at_change = || match line.next_at {
-        Some((slice, next)) if slice == index => {
-            let level = if line.held { slices[start].metric_level } else { line.note().onset_level };
-            level <= slices[slice].notes[next].onset_level
-        }
-        _ => false,
-    };
-    match kind {
-        Some(Suspension | Retardation) => true,
-        Some(NeighboringTone | Appoggiatura) => !resolves_unaccented_at_change(),
-        Some(PassingTone) => {
-            is_on(Alternative::ResolveToMember) && from_outside(slices, (onset, line), (chord, start))
-        }
-        Some(_) => false,
-        None => match (line.approach(), line.departure()) {
-            (_, Motion::Beyond | Motion::Silence) | (Motion::Leap(_), Motion::Leap(_)) => false,
-            (Motion::Silence, Motion::Step(_)) => !resolves_unaccented_at_change(),
-            _ => true,
-        },
-    }
-}
-
-/// Reports whether the note of a line struck at slice `onset` is reached from a note outside the chord, `chord`
-/// begun at slice `start`, that sounded within it, its ninth (`is_ninth`) counting as a member.
-fn from_outside(slices: &[Slice], (onset, line): (usize, &NoteLine), (chord, start): (Chord, usize)) -> bool {
-    let note = line.note();
-    match crate::score::lines::previous_in_line(slices, onset, &note) {
-        crate::score::lines::Adjacent::Note { slice, index } => {
-            let previous = slices[slice].notes[index];
-            let is_member =
-                chord.member_index_enharmonic(previous.tpc).is_some() || is_ninth(chord, previous.tpc);
-            slice >= start && !is_member
-        }
-        _ => false,
-    }
 }
 
 /// Judges the notes outside the context's chord that its slice brings: every note sounding where the segment
@@ -474,12 +351,6 @@ fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) 
         (Verdict::NoKind(_), _) => {
             (Verdict::NoKind(NoKind::Resolution(kind, (slice, index))), Resolved::NoKind)
         }
-        (Verdict::Explained, Resolved::ToNonchord) if !names_figure(context, line, kind, (slice, &next)) => {
-            if fires::is_on() {
-                fires::print("resolve_figure", context.slice.start, context.slice.start, None);
-            }
-            (Verdict::NoKind(NoKind::Figure(kind, (slice, index))), Resolved::NoKind)
-        }
         verdict => verdict,
     };
     if is_ninth
@@ -514,40 +385,6 @@ fn moved_to(
         (false, None) if line.goes_on_beyond() => (Verdict::NotYetShown, Resolved::Pending),
         _ => (Verdict::NoKind(NoKind::Leaving), Resolved::NoKind),
     }
-}
-
-/// Reports whether a nonchord tone of `kind` that moves by step, while the chord goes on, to a note outside the
-/// chord struck at slice `slice` makes a figure the sources name (with `listener_resolve_in_chord` at 2; at other
-/// values, any kind the note's own line shows will do). The sources let a nonchord tone move to another only in
-/// named figures: a passing tone to another passing tone going on, "the two tones it connects ... might be NCTs
-/// themselves" (Kostka, Payne and Almén 2023, p. 187), and the neighbor group, "a combination of two NCTs in
-/// succession" (p. 207), which is judged as a figure of its own; and an anticipation, whose own goal is the next
-/// chord (p. 208). Otherwise "the antecedent and consequent note of each non-chord tone must be consonant (chord
-/// tones)" and "a decorative tone cannot decorate another decorative tone" (Condit-Schultz et al. 2018, pp. 68–69),
-/// as the neighbor tone returns "to the same tone" (Burstein and Straus 2016, p. 129). An accented tone, struck on a
-/// beat stronger than the note it moves to, or held into the chord on one, "resolves to the chord tone" (B&S
-/// p. 285) in any figure.
-fn names_figure(
-    context: &ChordSliceContext,
-    line: &NoteLine,
-    kind: NonchordKind,
-    (slice, next): (usize, &SliceNote),
-) -> bool {
-    if !is_on(Alternative::ResolveToMember) {
-        return true;
-    }
-    let level = match line.held {
-        true => context.slices[context.start].metric_level,
-        false => line.note().onset_level,
-    };
-    let accented = level >= 2 && level > next.onset_level;
-    let next_kind = NoteLine::of(context.slices, slice, next).kind(false, false);
-    !accented
-        && match next_kind {
-            Some(NonchordKind::Anticipation) => true,
-            Some(NonchordKind::PassingTone) => kind == NonchordKind::PassingTone,
-            _ => false,
-        }
 }
 
 /// Reports whether the note a nonchord tone moves to, struck at slice `at`, is a nonchord tone itself, of a kind

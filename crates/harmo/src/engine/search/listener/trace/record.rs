@@ -156,8 +156,6 @@ pub struct Tried {
     pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,
     /// Whether the notes rule out the chord it holds, so that it rehears its chord here (`listener::rehear`).
     pub rehears: bool,
-    /// Where a note outside its chord owes a resolution within it (`Outcome::Unresolved`): that note.
-    pub owed: Option<Culprit>,
 }
 
 /// The keys an interpretation holds, and since where, as its own history shows.
