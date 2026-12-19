@@ -168,8 +168,8 @@ impl OfferPool {
     /// (`readings_along`), and one is borne out where the notes bear it out over any span of its chord, from where
     /// any history that left the state began it to where it ended on any future: the histories that leave one state
     /// are one, and which of them the search stored decides nothing (principle 5, decision 31). Elsewhere each
-    /// history of the pool gives its own reading. Each faces the conditions any reading held faces, not a margin of
-    /// score. Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
+    /// history of the pool gives its own reading. Each faces the conditions any reading held faces.
+    /// Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
     /// A reading whose key is not in play by the report point is a common chord named before a sign that has not come
     /// (`key_in_play`; decision 6), and is left out as well; where the listener states offer, the key must be in play
     /// on a future along which the chord is borne out, not on another.

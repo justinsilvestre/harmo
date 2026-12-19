@@ -136,13 +136,34 @@ pub struct RunRecord {
     pub timestamp: u64,
     pub seconds: f64,
     pub settings: BTreeMap<String, f64>,
-    pub weights: BTreeMap<String, f32>,
+    /// Whether each rule was on, by rule id. Older runs record a weight for each rule instead, as `weights`, read
+    /// here as on where it is not zero.
+    #[serde(alias = "weights", default, deserialize_with = "switches_of")]
+    pub switches: BTreeMap<String, bool>,
     /// The rule parameters set away from their defaults, by `<rule id>.<parameter name>`.
     /// Older runs lack them.
     #[serde(default)]
     pub params: BTreeMap<String, f64>,
     pub sets: Vec<SetRecord>,
     pub pieces: Vec<PieceRecord>,
+}
+
+/// Reads the rule switches of a run, or of an older run its rule weights, a weight of zero being off.
+fn switches_of<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> Result<BTreeMap<String, bool>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Switch {
+        On(bool),
+        Weight(f64),
+    }
+    let recorded = BTreeMap::<String, Switch>::deserialize(deserializer)?;
+    let on = |switch: Switch| match switch {
+        Switch::On(on) => on,
+        Switch::Weight(weight) => weight != 0.0,
+    };
+    Ok(recorded.into_iter().map(|(id, switch)| (id, on(switch))).collect())
 }
 
 /// Aggregates results for each named set, frame by frame, and for all pieces.

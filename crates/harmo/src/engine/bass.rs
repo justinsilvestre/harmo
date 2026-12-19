@@ -5,7 +5,6 @@
 //! in root position. The rules may also hear rival bass notes for the same chord and span; the
 //! engine opens each rival as a separate hearing of the chords once it differs from the bass.
 
-use super::chord::hooks::RivalKind;
 use crate::pitch::Tpc;
 
 /// The most rival bass notes the rules may hear for one segment.
@@ -44,8 +43,6 @@ pub struct Bass {
     pub rivals: [Option<(i32, Tpc)>; RIVALS],
     /// Which bass the segment follows: 0 for the bass, or 1 plus the index of a rival.
     pub follows: u8,
-    /// How the rivals relate to the bass.
-    pub rival_kind: RivalKind,
     /// Bit i is set once chord member i may be the segment's bass: it has been the lowest note of the segment's
     /// opening slice or of a slice on a beat, where no lower bass is still held (`memory::bass`). The lowest note
     /// between beats belongs to a figure, and one that a leap sets above the bass to an inner voice, not to the

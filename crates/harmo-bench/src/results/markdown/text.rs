@@ -60,7 +60,7 @@ These are the {} pieces we develop on. On {} pieces held back for testing, the b
 
 ## Compared with other systems
 
-AugmentedNet, a neural network trained for the same task, gives one label for each moment and reports how often it is exactly the expert's, on the {} test pieces. To compare, we take one of our engine's readings at each moment: the one its rules score highest once the whole piece is heard. The scores only put the readings it offers in order, so this comparison leaves out the others. On this measure the engine is right for {}% of the music, and higher than AugmentedNet on {} of the {} collections it reports.
+AugmentedNet, a neural network trained for the same task, gives one label for each moment and reports how often it is exactly the expert's, on the {} test pieces. To compare, we take one of our engine's readings at each moment: the reading ranked first once the whole piece is heard, which is the first of the readings it still holds at the end. Nothing in the engine prefers it to the others it offers, so this comparison stands for one of them and leaves out the rest. On this measure the engine is right for {}% of the music, and higher than AugmentedNet on {} of the {} collections it reports.
 
 | Collection | harmo | AugmentedNet |
 |---|---:|---:|

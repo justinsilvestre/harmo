@@ -24,7 +24,6 @@ pub const RULES: &[Rule] = &[Rule {
     citations: &[CADENTIAL_SIX_FOUR],
     principles: &[],
     explainers: &[],
-    default_weight: 1.0,
     params: &[],
     hooks: &[Hook::Chord(ChordHook::Propose(propose_cadential_dominant))],
 }];

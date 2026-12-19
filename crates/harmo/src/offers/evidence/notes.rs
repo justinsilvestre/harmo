@@ -71,11 +71,9 @@ impl MomentNotes {
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
     /// sound there spelled as the chord spells them, its bass is the lowest note sounding, and it fits the slice's
-    /// notes better than any other chord on a note sounding there. A reading held far from the best score needs
-    /// this much, since the notes of a beat or a segment, with their passing notes and suspensions, support too many
-    /// chords. In the search that holds a listener state, where another chord fits as well, as the major and the
-    /// augmented triad fit E♭ and G alike, the slice leaves the chord unsettled among them rather than stating it
-    /// (docs/design/listener-state.md, principle 2).
+    /// notes better than any other chord on a note sounding there.
+    /// Where another chord fits as well, as the major and the augmented triad fit E♭ and G alike, the slice leaves
+    /// the chord unsettled among them rather than stating it (docs/design/listener-state.md, principle 2).
     pub fn states(&self, chord: Chord, bass: Tpc) -> bool {
         let slice = &self.windows[0];
         let is_spelled =
@@ -197,15 +195,10 @@ impl MomentNotes {
     }
 }
 
-/// Reports whether the notes heard support the chord of a reading held at the moment: for a reading `near` the best
-/// score, from its segment so far (`support_so_far`); for one further from it, as the moment's slice states it.
-pub fn chord_has_evidence(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label, near: bool) -> bool {
-    let notes = MomentNotes::of(heard);
-    if near {
-        notes.support_so_far(heard, hypothesis, label)
-    } else {
-        notes.states(label.chord(), label.bass())
-    }
+/// Reports whether the notes heard support the chord of a reading held at the moment, from its segment so far
+/// (`support_so_far`).
+pub fn chord_has_evidence(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
+    MomentNotes::of(heard).support_so_far(heard, hypothesis, label)
 }
 
 /// Reports whether, at some point of the moment's slice, the notes within a quarter note on either side, up to the

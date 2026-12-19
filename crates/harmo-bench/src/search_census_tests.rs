@@ -11,7 +11,7 @@ fn function(tonic: &str, category: Category) -> Function {
 
 fn hypothesis(unit: Function, previous: KeyHypothesisId) -> Hypothesis<Function, ChordHypothesisId> {
     let none = ChordHypothesisId::NONE;
-    Hypothesis { parent: KeyHypothesisId::NONE, previous, reads: none, unit, score: 0.0, admitted: None }
+    Hypothesis { parent: KeyHypothesisId::NONE, previous, reads: none, unit }
 }
 
 /// Slice 0 holds a diatonic chord in C. Slice 1 holds in the beam an applied chord in C after it and

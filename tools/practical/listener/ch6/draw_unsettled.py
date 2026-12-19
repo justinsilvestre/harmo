@@ -137,15 +137,15 @@ def groups_of(sources):
         for frame, rows in sorted(per.items()):
             places = collections.defaultdict(list)
             for x in rows:
-                places[x[11].split(":")[3]].append(x)
+                places[x[9].split(":")[3]].append(x)
             for g in places.values():
-                acceptable = [r[7][0] in "rwd" for r in g]
+                acceptable = [r[5][0] in "rwd" for r in g]
                 if len(g) < 2 or all(acceptable) or not any(acceptable):
                     continue
                 ident = (piece, int(g[0][1]), tuple(r[3] for r in g))
                 span = spans.setdefault(ident, {"piece": piece, "first_frame": frame, "frames": 0,
-                                                "labels": [r[3] for r in g], "letters": [r[7] for r in g],
-                                                "kinds": [r[11] for r in g]})
+                                                "labels": [r[3] for r in g], "letters": [r[5] for r in g],
+                                                "kinds": [r[9] for r in g]})
                 span["frames"] += 1
     return list(spans.values())
 

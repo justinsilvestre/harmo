@@ -412,7 +412,7 @@ fn piece_cadences(
     let moments = Heard::moments(analysis, &piece.slices, lag);
     let moments = moments.map(|heard| heard.with_score(&piece.melody, &piece.measures));
     let top = cadences_top(analysis, &piece.slices, lag);
-    // The phrase endings come from the conditions, which read no weights and have no kinds of evidence to add:
+    // The phrase endings come from the conditions, which read no rule and have no kinds of evidence to add:
     // every row holds them. Those heard at the time are judged once settled, as the readings offered are.
     let rows = ENDING_ROWS.len();
     let (now, now_endings, top_endings) = {
@@ -446,10 +446,8 @@ fn piece_cadences(
 /// Returns the label of the hypothesis ranked first at the end at each frame of the piece.
 pub fn top_frames(analysis: &Analysis, piece: &BenchPiece) -> Vec<Option<Label>> {
     let count = piece.analyses[0].1.len();
-    let top = analysis
-        .settled
-        .first()
-        .map(|&(hypothesis, _)| hypothesis_frames(analysis, piece, hypothesis, count));
+    let top =
+        analysis.settled.first().map(|&hypothesis| hypothesis_frames(analysis, piece, hypothesis, count));
     top.unwrap_or_else(|| vec![None; count])
 }
 

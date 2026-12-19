@@ -125,9 +125,8 @@ impl Moment<'_> {
     fn finding_against(&self, held: HeldKey, reading: &Reading) -> Option<(&'static str, &'static str)> {
         let rules = &self.search.rules;
         let context = KeyAdmitContext { held: Some(held), next: reading };
-        let on = rules.rules.iter().zip(&rules.params).zip(&rules.weights).filter(|(_, w)| **w != 0.0);
         let mut found = Vec::new();
-        for ((rule, params), _) in on {
+        for (rule, params) in rules.rules_on() {
             for Explainer::KeyAdmit(assess) in rule.explainers {
                 assess(&context, params, &mut found);
             }

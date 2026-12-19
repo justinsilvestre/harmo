@@ -35,33 +35,3 @@ pub struct LayerOffers {
     pub chords: Vec<ChordName>,
     pub numerals: Vec<Label>,
 }
-
-/// Returns the distinct values of `held` whose shortfall from `best` is within `margin`,
-/// with that shortfall, smallest first and at most `count` of them.
-/// A value held at negative infinity has no shortfall and is never offered.
-/// Equal shortfalls keep the order of first appearance.
-#[track_caller]
-pub fn by_shortfall<T: PartialEq>(
-    held: impl Iterator<Item = (f32, T)>,
-    best: f32,
-    margin: f32,
-    count: usize,
-) -> Vec<(T, f32)> {
-    crate::engine::unscored::touched("offers by shortfall");
-    let mut distinct: Vec<(T, f32)> = Vec::new();
-    for (value, item) in held {
-        match distinct.iter_mut().find(|(seen, _)| *seen == item) {
-            Some((_, top)) => *top = top.max(value),
-            None => distinct.push((item, value)),
-        }
-    }
-    let mut ranked: Vec<(T, f32)> = distinct
-        .into_iter()
-        .filter(|(_, value)| value.is_finite())
-        .map(|(item, value)| (item, best - value))
-        .filter(|(_, shortfall)| *shortfall <= margin)
-        .collect();
-    ranked.sort_by(|a, b| a.1.total_cmp(&b.1));
-    ranked.truncate(count);
-    ranked
-}

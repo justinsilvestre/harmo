@@ -8,7 +8,6 @@
 pub mod listener;
 pub mod properties;
 
-use crate::engine::merged::Merged;
 use crate::engine::model::ChordSegment;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
@@ -115,7 +114,7 @@ impl View<'_> {
         &self,
         audit: &mut SliceAudit,
         (opening, opened): (&Opening, &ChordSegment),
-        parents: &[(Predecessor, Vec<Merged>)],
+        parents: &[(Predecessor, Vec<KeyHypothesisId>)],
     ) {
         let outcomes: Vec<Option<Outcome>> =
             (0..self.exits.keys.len()).map(|p| self.tested(p, opening)).collect();
@@ -153,14 +152,14 @@ impl View<'_> {
         &self,
         audit: &mut SliceAudit,
         (opening, opened): (&Opening, &ChordSegment),
-        parents: &[(Predecessor, Vec<Merged>)],
+        parents: &[(Predecessor, Vec<KeyHypothesisId>)],
     ) {
         let positions: HashMap<KeyHypothesisId, usize> =
             self.exits.keys.iter().enumerate().map(|(p, exit)| (exit.hypothesis, p)).collect();
         for (parent, merged) in parents {
             let tested = self.tested_state(parent.exit, (opening, opened));
             for member in merged {
-                let p = positions[&member.hypothesis];
+                let p = positions[member];
                 let state = self.tested_state(p, (opening, opened));
                 audit.add(Outcome::MergedApart, usize::from(state != tested), || {
                     format!(

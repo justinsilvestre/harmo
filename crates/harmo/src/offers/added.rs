@@ -1,4 +1,4 @@
-//! The readings that the analysis adds to those offered at a moment, beyond the ones the beam ranks within the margins:
+//! The readings that the analysis adds to those offered at a moment, beyond those the states held give it:
 //! each module adds one kind, such as the triad of a seventh chord or the parallel key.
 
 pub mod arpeggio;

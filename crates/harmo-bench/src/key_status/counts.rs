@@ -10,9 +10,6 @@ use harmo::offers::key_status::KeyStatus;
 use harmo::theory::label::Label;
 use serde::{Deserialize, Serialize};
 
-/// The margins under which run files record the share of open frames; every entry holds the same count.
-pub const KEY_STATUS_MARGINS: [f32; 3] = [0.5, 1.0, 2.0];
-
 /// Some frames, and how many of them have a property.
 #[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq)]
 pub struct FrameTally {
@@ -35,8 +32,10 @@ impl FrameTally {
 #[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq)]
 pub struct KeyStatusCounts {
     pub frames: u64,
-    /// The frames open, once for each of `KEY_STATUS_MARGINS`.
-    pub open_by_margin: [u64; KEY_STATUS_MARGINS.len()],
+    /// The frames open. Older runs record it once for each of several margins, as `open_by_margin`, every entry
+    /// holding the same count.
+    #[serde(alias = "open_by_margin", deserialize_with = "open_count")]
+    pub open: u64,
     /// The frames open, with those whose key held is the analyst's.
     pub open_right: FrameTally,
     /// The frames settled, with those whose key held is the analyst's.
@@ -49,13 +48,27 @@ pub struct KeyStatusCounts {
 impl KeyStatusCounts {
     pub fn merge(&mut self, other: &KeyStatusCounts) {
         self.frames += other.frames;
-        (0..KEY_STATUS_MARGINS.len()).for_each(|m| self.open_by_margin[m] += other.open_by_margin[m]);
+        self.open += other.open;
         self.open_right.merge(&other.open_right);
         self.settled_right.merge(&other.settled_right);
         if let Some(theirs) = &other.analysts {
             self.analysts.get_or_insert_with(AnalystKeyStatus::default).merge(theirs);
         }
     }
+}
+
+/// Reads the count of open frames, or of an older run, the first of its counts by margin.
+fn open_count<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<u64, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Open {
+        Count(u64),
+        ByMargin(Vec<u64>),
+    }
+    Ok(match Open::deserialize(deserializer)? {
+        Open::Count(count) => count,
+        Open::ByMargin(counts) => counts.first().copied().unwrap_or(0),
+    })
 }
 
 /// Counts the open and settled frames of one piece; `now` holds the readings held at the moment.
@@ -80,7 +93,7 @@ fn key_status_counts(
             continue;
         };
         counts.frames += 1;
-        counts.open_by_margin.iter_mut().for_each(|open| *open += status.is_open() as u64);
+        counts.open += status.is_open() as u64;
         let tally = if status.is_open() { &mut counts.open_right } else { &mut counts.settled_right };
         tally.add(held.key == expert.key);
     }
@@ -145,9 +158,9 @@ mod tests {
     }
 
     #[test]
-    fn an_open_frame_counts_under_every_margin() {
+    fn an_open_frame_counts() {
         let counts = key_status_counts(&[label("C")], &[label("C")], &[status(true)]);
-        assert_eq!(counts.open_by_margin, [1, 1, 1]);
+        assert_eq!(counts.open, 1);
     }
 
     #[test]
@@ -163,10 +176,18 @@ mod tests {
     }
 
     #[test]
-    fn merging_adds_the_open_frames_at_each_margin() {
-        let mut counts = KeyStatusCounts { open_by_margin: [1, 2, 3], ..KeyStatusCounts::default() };
-        counts.merge(&KeyStatusCounts { open_by_margin: [1, 1, 1], ..KeyStatusCounts::default() });
-        assert_eq!(counts.open_by_margin, [2, 3, 4]);
+    fn merging_adds_the_open_frames() {
+        let mut counts = KeyStatusCounts { open: 1, ..KeyStatusCounts::default() };
+        counts.merge(&KeyStatusCounts { open: 2, ..KeyStatusCounts::default() });
+        assert_eq!(counts.open, 3);
+    }
+
+    #[test]
+    fn an_older_run_gives_its_open_frames_by_margin() {
+        let json = r#"{"frames": 4, "open_by_margin": [3, 3, 3], "open_right": {"frames": 3, "with": 1},
+            "settled_right": {"frames": 1, "with": 1}}"#;
+        let counts: KeyStatusCounts = serde_json::from_str(json).unwrap();
+        assert_eq!(counts.open, 3);
     }
 
     #[test]

@@ -31,20 +31,20 @@ pub struct Changes {
 pub struct Stability {
     pub bars: u64,
     pub expert: Changes,
-    /// The in-the-moment readings: the key of the best hypothesis of the beam
-    /// a short time later (see `EvalConfig::offer_lag`), and the chord of that beam's best chord hypothesis.
+    /// The in-the-moment readings: the key of the first state held
+    /// a short time later (see `EvalConfig::offer_lag`), and the chord it reads.
     pub now: Changes,
     /// The reading ranked first at the end, traced back from the hypothesis ranked first at the end.
     pub top: Changes,
     /// The changes of the in-the-moment key, by kind.
     #[serde(default)]
     pub now_key: NowKeyChanges,
-    /// The changes of the in-the-moment key over the frames whose key is settled
-    /// at the interpretive margin, passing over open frames (see `key_status`).
+    /// The changes of the in-the-moment key over the frames whose key is settled,
+    /// passing over open frames (see `key_status`).
     #[serde(default)]
     pub settled_key: u64,
-    /// The committed key at the time, its key held by the best hypothesis and changed only on a lead
-    /// beyond the interpretive margin (see `committed_key`). Set by the runner.
+    /// The committed key at the time, changed only when no state held holds it any longer
+    /// (see `committed_key`). Set by the runner.
     #[serde(default)]
     pub committed_key: KeyAtTime,
 }

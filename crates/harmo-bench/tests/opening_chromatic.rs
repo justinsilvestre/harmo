@@ -9,7 +9,7 @@
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests opening_chromatic`.
 
 use crate::common::{alternatives_lock, corpus_manifest, is_evidence_run, listener_states_setup, read_piece};
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::offered::holders::offered_at;
 use harmo::offers::settings::set_setting;
@@ -144,9 +144,9 @@ fn the_home_key_heard_first_stays_through_a_chromatic_tone_and_its_tonicization(
 
 /// The default rules, with the resolution test on where asked.
 fn rules(holds: bool) -> RuleSet {
-    let weights: Weights =
+    let overrides: Overrides =
         [("chord.propose_resolution.holds".to_string(), if holds { 1.0 } else { 0.0 })].into_iter().collect();
-    RuleSet::new(harmo::rules::default_rules(), &weights).expect("the rules build")
+    RuleSet::new(harmo::rules::default_rules(), &overrides).expect("the rules build")
 }
 
 fn slices_of(id: &str) -> Vec<Slice> {

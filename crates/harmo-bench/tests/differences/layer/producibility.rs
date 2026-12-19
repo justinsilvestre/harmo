@@ -1,5 +1,5 @@
+use harmo::engine::ruleset::Overrides;
 use harmo::engine::ruleset::RuleSet;
-use harmo::engine::ruleset::Weights;
 use harmo::pitch::tpc_from_name;
 use harmo::rules::default_rules;
 use harmo::score::slicing::Slice;
@@ -11,7 +11,7 @@ use harmo_bench::differences::layer::producibility::*;
 use harmo_bench::differences::producibility::Gap;
 
 fn rules() -> RuleSet {
-    RuleSet::new(default_rules(), &Weights::new()).unwrap()
+    RuleSet::new(default_rules(), &Overrides::new()).unwrap()
 }
 
 fn slice(names: &[&str]) -> Slice {

@@ -18,7 +18,7 @@ use harmo::engine::ruleset::RuleSet;
 use harmo_bench::runner::{BenchPiece, EvalConfig};
 use serde::Serialize;
 
-/// What a probe runs on: the pieces of its sets, the rules with their weights, and the settings.
+/// What a probe runs on: the pieces of its sets, the rules with their switches, and the settings.
 pub struct Setup {
     pub pieces: Vec<BenchPiece>,
     pub rules: RuleSet,
@@ -26,7 +26,7 @@ pub struct Setup {
 }
 
 /// Loads the pieces of the sets named with `--set`, or of `default_set`, and the rules of `catalog`
-/// with the weights and parameters given on the command line.
+/// with the switches and parameters given on the command line.
 pub fn setup(args: &Args, default_set: &str, catalog: Vec<Rule>) -> Result<Setup, String> {
     let sets = expand_sets(&args.values("set"), &[default_set]);
     let rules = RuleSet::new(catalog, &load_overrides(args)?)?;

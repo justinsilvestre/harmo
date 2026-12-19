@@ -54,7 +54,6 @@ pub const RULES: &[Rule] = &[Rule {
         pages: "pp. 313–314, 370–371, 406–407",
     }],
     explainers: &[Explainer::KeyAdmit(assess)],
-    default_weight: 1.0,
     params: &[],
     hooks: &[Hook::Key(KeyHook::Admit(admits))],
 }];

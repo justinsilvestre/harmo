@@ -63,9 +63,9 @@ pub fn best_rival(root: u8, weights: &PcWeights) -> (u8, f64) {
     let mut best = (root, f64::NEG_INFINITY);
     for candidate in (0..12u8).filter(|&r| r != root) {
         for template in TEMPLATES {
-            let score = fit(transpose(template, candidate), weights);
-            if score > best.1 {
-                best = (candidate, score);
+            let fitted = fit(transpose(template, candidate), weights);
+            if fitted > best.1 {
+                best = (candidate, fitted);
             }
         }
     }

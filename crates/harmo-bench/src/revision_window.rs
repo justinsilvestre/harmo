@@ -25,7 +25,7 @@ pub enum CommonAncestor {
 /// Returns the revision window of the piece in quarter notes,
 /// or `None` when the search left no hypothesis at the end.
 pub fn revision_window(analysis: &Analysis, slices: &[Slice]) -> Option<f64> {
-    let finals: Vec<KeyHypothesisId> = analysis.settled.iter().map(|&(hypothesis, _)| hypothesis).collect();
+    let finals: Vec<KeyHypothesisId> = analysis.settled.clone();
     let last = slices.last()?;
     let end = last.start + last.duration;
     let first_revisable = match common_ancestor(&analysis.layers.key, &finals, slices.len() - 1)? {

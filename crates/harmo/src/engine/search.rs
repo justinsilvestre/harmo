@@ -28,7 +28,6 @@ use super::ruleset::RuleSet;
 use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::search::pending::commit;
 use crate::memory::bass::{BASS_HELD, BassMemory};
-use crate::memory::pitch::{PITCH, PitchMemory};
 use crate::offers::offer::pool::SharedPools;
 use crate::score::slicing::Reckoning;
 use crate::score::slicing::Slice;
@@ -98,9 +97,9 @@ pub struct Analysis {
     /// Every hypothesis held, and every chord hypothesis that one of them interprets.
     /// The key layer's ranking at each slice is the hypotheses held after it.
     pub layers: Layers,
-    /// The states held at the end, in their order, each scoring nothing. Only reports that may use hindsight read
-    /// them; what is heard at a moment is read through `Heard`.
-    pub settled: Vec<(KeyHypothesisId, f32)>,
+    /// The states held at the end, in their order. Only reports that may use hindsight read them; what is heard at a
+    /// moment is read through `Heard`.
+    pub settled: Vec<KeyHypothesisId>,
     /// The time the search spent on each layer's work.
     pub timing: SearchTiming,
     /// What became of everything proposed at each slice. Empty unless `Config::record_holding` is set.
@@ -117,7 +116,7 @@ impl Analysis {
     /// and merged hearings stored by then, and nothing stored after it. The states settled are kept only when
     /// `last` ends the piece.
     pub fn heard_by(&self, last: usize) -> Analysis {
-        let is_end = last + 1 == self.layers.pitch.len();
+        let is_end = last + 1 == self.layers.bass.len();
         Analysis {
             layers: self.layers.heard_by(last),
             settled: if is_end { self.settled.clone() } else { Vec::new() },
@@ -140,10 +139,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let mut beam: Vec<KeyHypothesisId> = Vec::new();
     let mut settled_keys = Vec::new();
     let mut states_held = 0;
-    let pitch_params = rules.memory.of(&PITCH);
     let bass_params = rules.memory.of(&BASS_HELD);
     for index in 0..slices.len() {
-        layers.pitch.push(PitchMemory::after(layers.pitch.last(), slices, index, pitch_params));
         layers.bass.push(BassMemory::after(layers.bass.last(), slices, index, bass_params));
         let (held, carried) = beam.split_at(states_held);
         let moment = Moment { slices, index, layers: &layers };
@@ -211,7 +208,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             layers.key.len()
         );
     }
-    let settled = beam.iter().map(|&hypothesis| (hypothesis, 0.0)).collect();
+    let settled = beam;
     search.stopwatch.lap(SearchPart::Shared);
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();

@@ -1,4 +1,4 @@
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo::rules::default_rules;
@@ -53,7 +53,7 @@ fn piece(path: &str, rules: &RuleSet) -> BenchPiece {
 
 /// The bench's counts of the readings offered and the differences found in the same piece.
 fn bench_and_differences(path: &str) -> (OfferedCounts, PieceDifferences) {
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let piece = piece(path, &rules);
     let config = EvalConfig::default();
     let bench = evaluate_piece(&piece, &rules, &config).offered;

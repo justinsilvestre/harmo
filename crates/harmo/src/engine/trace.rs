@@ -23,8 +23,7 @@ pub fn trace_findings(
 ) -> Vec<Finding> {
     let segment = &layers.chord.get(layers.key.get(last).reads).unit;
     let is_bass_rule = |hooks: &[Hook]| hooks.iter().any(|h| matches!(h, Hook::Chord(ChordHook::Bass(_))));
-    let rules_on = rules.rules.iter().zip(&rules.weights).filter(|(_, w)| **w != 0.0);
-    let Some((rule, _)) = rules_on.into_iter().find(|(rule, _)| is_bass_rule(rule.hooks)) else {
+    let Some((rule, _)) = rules.rules_on().find(|(rule, _)| is_bass_rule(rule.hooks)) else {
         return vec![];
     };
     let Some((slice, index, member)) = bass_note(segment, slices, span) else { return vec![] };

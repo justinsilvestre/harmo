@@ -59,7 +59,7 @@ pub struct Principle {
 }
 
 /// A rule: one judgment, documented with its sources, made at one or more hooks of one layer.
-/// A rule is switched off by a weight of zero.
+/// A rule is on unless an override switches it off (`RuleSet::new`).
 #[derive(Clone, Copy)]
 pub struct Rule {
     pub id: &'static str,
@@ -74,7 +74,6 @@ pub struct Rule {
     /// The rule's hooks run with a recorder, so that a trace can say what the rule found;
     /// empty for a rule that reports no findings.
     pub explainers: &'static [Explainer],
-    pub default_weight: f32,
     /// The constants inside the rule that can be overridden at runtime, in the order of their `index`.
     pub params: &'static [Param],
     /// The hooks at which the rule judges, all in the same layer.
@@ -99,7 +98,7 @@ impl Rule {
 }
 
 /// A constant inside a rule, such as a threshold, a duration or a ratio,
-/// that can be overridden at runtime as `<rule id>.<name>` beside the rule weights.
+/// that can be overridden at runtime as `<rule id>.<name>` beside the rule switches.
 ///
 /// A hook receives the values of its rule's parameters in order and reads each one with `read`.
 #[derive(Clone, Copy, Debug, Serialize)]

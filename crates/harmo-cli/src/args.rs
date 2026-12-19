@@ -90,7 +90,7 @@ mod tests {
 
     #[test]
     fn a_switch_does_not_take_the_next_option_as_its_value() {
-        assert_eq!(parse("bench --cadences --weights w.json").value("weights"), Some("w.json"));
+        assert_eq!(parse("bench --cadences --params p.json").value("params"), Some("p.json"));
     }
 
     #[test]

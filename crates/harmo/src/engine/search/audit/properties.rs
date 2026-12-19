@@ -238,7 +238,7 @@ pub fn pasts_not_kept(holding: &[SliceAudit], layers: &Layers) -> Vec<String> {
             let pasts: Vec<_> = layers.merged.pasts_of(record.stored[i]).collect();
             let own = &record.stated[at];
             for merged in &own.opening_merged {
-                if !pasts.contains(&merged.hypothesis) {
+                if !pasts.contains(merged) {
                     found
                         .push(format!("slice {slice}: {:?} merged where the segment opened is lost", merged));
                 }
@@ -303,10 +303,10 @@ fn merge_kept(
         found.push(format!("slice {slice}: {what} is not among the pasts of hypothesis {}", stored.0));
     }
     for merged in &stated.opening_merged {
-        if !pasts.contains(&merged.hypothesis) {
+        if !pasts.contains(merged) {
             found.push(format!(
                 "slice {slice}: hypothesis {} merged where {what} opened is lost with it",
-                merged.hypothesis.0
+                merged.0
             ));
         }
     }
@@ -397,20 +397,6 @@ pub fn dropped_without_contradiction(analysis: &Analysis) -> Vec<String> {
         found.extend(cases.take(3).map(|line| format!("  {line}")));
     }
     found
-}
-
-/// Property 5, no score is computed: every chord and key hypothesis stored scores nothing, described by the slice
-/// at which it was stored.
-pub fn scores_computed(analysis: &Analysis) -> Vec<String> {
-    let layers = &analysis.layers;
-    let chords =
-        layers.chord.hypotheses.iter().filter(|h| h.score != 0.0).map(|h| (h.reads, "chord", h.score));
-    let keys = layers.key.hypotheses.iter().filter(|h| h.score != 0.0);
-    let keys = keys.map(|h| (layers.chord.get(h.reads).reads, "key", h.score));
-    chords
-        .chain(keys)
-        .map(|(slice, layer, score)| format!("a {layer} hypothesis at slice {slice} scores {score}"))
-        .collect()
 }
 
 /// Property 5: the states held after each slice, each with every answer carried for it, as sorted fingerprints,

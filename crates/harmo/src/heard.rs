@@ -175,7 +175,7 @@ impl<'a> Heard<'a> {
     /// once the piece is over, the hypothesis ranked first at the end.
     pub fn held_after(&self, at: usize) -> Option<KeyHypothesisId> {
         let is_end = self.is_over && at == self.last();
-        let top = self.analysis.settled.first().map(|&(hypothesis, _)| hypothesis).filter(|_| is_end);
+        let top = self.analysis.settled.first().copied().filter(|_| is_end);
         top.or_else(|| self.beam(at)?.first())
     }
 
@@ -213,13 +213,6 @@ impl<'a> Heard<'a> {
     pub fn first_stored_after(&self, at: usize) -> u32 {
         let key = &self.analysis.layers.key;
         key.slice_starts.get(at + 1).copied().unwrap_or(self.stored).min(self.stored)
-    }
-
-    /// The score of the interpretation that ends in a hypothesis heard.
-    #[track_caller]
-    pub fn score(&self, hypothesis: KeyHypothesisId) -> f32 {
-        crate::engine::unscored::touched("history score");
-        self.analysis.layers.score(self.stored(hypothesis))
     }
 
     /// The segment that a hypothesis heard ends in.

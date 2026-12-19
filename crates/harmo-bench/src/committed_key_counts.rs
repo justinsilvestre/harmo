@@ -1,5 +1,5 @@
 //! How often the committed key at the time is the expert's, and how often it changes,
-//! beside the same counts for the key at the time of the best hypothesis (see `committed_key`).
+//! beside the same counts for the key at the time of the first state held (see `committed_key`).
 //!
 //! Only frames that the main expert labels count, as in `stability`.
 
@@ -11,7 +11,7 @@ use super::practical::{Category, Refinements};
 use super::runner::{BenchPiece, EvalConfig, slice_values_by_frame};
 use super::stability::kinds::{is_change, undone_changes};
 use harmo::engine::search::Analysis;
-use harmo::offers::committed_key::{KEY_BELIEFS, committed_keys};
+use harmo::offers::committed_key::{KEY_ORDERS, committed_keys};
 use harmo::offers::offered::holders::reading_at;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
@@ -48,12 +48,12 @@ impl KeyAtTime {
     }
 }
 
-/// The key at the time of the best hypothesis and the committed key under each of `KEY_BELIEFS`.
+/// The key at the time of the first state held and the committed key in each of `KEY_ORDERS`.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct CommittedKeyCounts {
     pub bars: u64,
     pub present: KeyAtTime,
-    pub committed: [KeyAtTime; KEY_BELIEFS.len()],
+    pub committed: [KeyAtTime; KEY_ORDERS.len()],
 }
 
 impl CommittedKeyCounts {
@@ -64,7 +64,7 @@ impl CommittedKeyCounts {
     }
 }
 
-/// Counts one piece; `now` holds the readings at the time of the best hypothesis.
+/// Counts one piece; `now` holds the readings at the time of the first state held.
 pub fn committed_key_counts(
     analysis: &Analysis,
     piece: &BenchPiece,
@@ -72,22 +72,22 @@ pub fn committed_key_counts(
     config: &EvalConfig,
 ) -> CommittedKeyCounts {
     let main = piece.expert_view(0, Judging { inversion_heard: true, ..config.judging() });
-    let committed = KEY_BELIEFS.map(|belief| {
-        let labels = committed_frames(analysis, piece, now.len(), (config, belief));
+    let committed = KEY_ORDERS.map(|order| {
+        let labels = committed_frames(analysis, piece, now.len(), (config, order));
         key_at_time(&main, &labels)
     });
     CommittedKeyCounts { bars: piece.measures.len() as u64, present: key_at_time(&main, now), committed }
 }
 
-/// Returns, for each frame, the reading of the committed key's best holder.
+/// Returns, for each frame, the reading of the committed key's first holder.
 fn committed_frames(
     analysis: &Analysis,
     piece: &BenchPiece,
     count: usize,
-    (config, belief): (&EvalConfig, harmo::offers::committed_key::KeyBelief),
+    (config, order): (&EvalConfig, harmo::offers::committed_key::KeyOrder),
 ) -> Vec<Option<Label>> {
     let slices = &piece.slices;
-    let held = committed_keys(analysis, slices, config.offers.offer_lag, belief);
+    let held = committed_keys(analysis, slices, config.offers.offer_lag, order);
     let per_slice: Vec<Option<Label>> =
         held.iter().enumerate().map(|(at, h)| h.and_then(|h| reading_at(analysis, h.holder, at))).collect();
     slice_values_by_frame(slices, count, &per_slice)

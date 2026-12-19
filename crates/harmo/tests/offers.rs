@@ -2,7 +2,6 @@
 
 mod added;
 mod beat_figure;
-mod interpretive_spans;
 mod key_status;
 mod label_relation;
 mod layer;

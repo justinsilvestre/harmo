@@ -5,7 +5,6 @@
 
 use crate::engine::chord::listening::ChangeInPlay;
 use crate::engine::fast_hash::FastHashMap;
-use crate::engine::merged::Merged;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
 use crate::engine::model::{ChordSegment, HeldBass, KeySegment};
 use crate::engine::moment::Moment;
@@ -221,7 +220,7 @@ impl Exits {
         opened: &crate::engine::model::ChordSegment,
         moment: &Moment,
         (rules, config): (&RuleSet, &Config),
-    ) -> Vec<(Predecessor, Vec<Merged>)> {
+    ) -> Vec<(Predecessor, Vec<KeyHypothesisId>)> {
         let needs_sign = config.key_entry_sign;
         let may_open = |p: usize| !begins_again_traced(self.keys[p].segment.as_ref(), opening, moment);
         let mut admitted: Vec<bool> = vec![false; self.keys.len()];
@@ -274,12 +273,12 @@ impl Exits {
 
     /// Returns the parent of a new reading among the histories that leave one state, with the others as its pasts in
     /// the order they were proposed: the first proposed. Which one it is decides nothing held or offered (docs/design/listener-state.md, "What the model leaves to score").
-    fn first_of(&self, group: Vec<usize>) -> (Predecessor, Vec<Merged>) {
+    fn first_of(&self, group: Vec<usize>) -> (Predecessor, Vec<KeyHypothesisId>) {
         let first = group[0];
         let merged = group
             .into_iter()
             .filter(|&p| p != first && self.keys[p].hypothesis != KeyHypothesisId::NONE)
-            .map(|p| Merged::unscored(self.keys[p].hypothesis))
+            .map(|p| self.keys[p].hypothesis)
             .collect();
         (Predecessor { exit: first }, merged)
     }

@@ -21,7 +21,7 @@ use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard as Moment;
 use harmo::heard::lagged_slice;
-use harmo::offers::committed_key::{KEY_BELIEFS, committed_keys};
+use harmo::offers::committed_key::{KEY_ORDERS, committed_keys};
 use harmo::offers::config::OfferConfig;
 use harmo::offers::layer::heard::layer_offers_at;
 use harmo::offers::offer::pool::OfferPool;
@@ -257,15 +257,15 @@ fn figure_offers(run: &Context, heard: &mut Heard) {
     }
 }
 
-/// The committed key at the time of each slice under each belief, read from the beam the offer lag after it.
+/// The committed key at the time of each slice in each order, read from the beam the offer lag after it.
 fn committed(run: &Context, heard: &mut Heard) {
-    for belief in KEY_BELIEFS {
+    for order in KEY_ORDERS {
         for (at, held) in
-            committed_keys(run.analysis, run.slices, run.config.offer_lag, belief).iter().enumerate()
+            committed_keys(run.analysis, run.slices, run.config.offer_lag, order).iter().enumerate()
         {
             let beam = lagged_slice(run.slices, at, run.config.offer_lag);
-            let kind = slice_kind(&format!("committed key ({})", belief.name()), at);
-            heard.insert((beam, kind), format!("{:?}", held.map(|h| (h.key, h.belief))));
+            let kind = slice_kind(&format!("committed key ({})", order.name()), at);
+            heard.insert((beam, kind), format!("{:?}", held.map(|h| (h.key, h.holders))));
         }
     }
 }

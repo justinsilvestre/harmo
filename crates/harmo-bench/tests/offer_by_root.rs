@@ -7,7 +7,7 @@
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests offer_by_root`.
 
 use crate::common::{corpus_manifest, is_evidence_run, listener_states_setup, read_piece};
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::offered::holders::offered_at;
 use harmo::offers::settings::set_setting;
@@ -76,7 +76,7 @@ fn offered(place: &Place, settings: &[(&str, bool)]) -> Vec<Label> {
     for &(name, on) in settings {
         set_setting(&mut config, name, if on { 1.0 } else { 0.0 });
     }
-    let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).expect("the rules build");
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     offered_at(&analysis, &slices, at, &config.settled())
 }

@@ -1,11 +1,11 @@
 //! The settings of a bench run by name: those of the search and the offers, and those of the judging.
 //! Runs record them, so that two runs can be told comparable or not, and override files and sweeps set them
-//! beside the rule weights.
+//! beside the rule switches.
 
 use super::equivalence::{Credit, EQUIVALENCES};
 use super::report::VERDICT_SCHEME;
 use super::runner::EvalConfig;
-use harmo::engine::ruleset::Weights;
+use harmo::engine::ruleset::Overrides;
 use harmo::engine::setting::Setting;
 use harmo::offers::settings as offers;
 use std::collections::BTreeMap;
@@ -37,10 +37,10 @@ pub fn set_setting(config: &mut EvalConfig, name: &str, value: f64) -> bool {
 }
 
 /// Splits overrides into the settings they name, applied to a copy of `config`, and the rest:
-/// the rule weights and parameters.
-pub fn apply_settings(config: &EvalConfig, overrides: &Weights) -> (EvalConfig, Weights) {
+/// the rule switches and parameters.
+pub fn apply_settings(config: &EvalConfig, overrides: &Overrides) -> (EvalConfig, Overrides) {
     let mut config = config.clone();
-    let mut rest = Weights::new();
+    let mut rest = Overrides::new();
     let mut ordered: Vec<(&String, &f32)> = overrides.iter().collect();
     ordered.sort_by_key(|(name, _)| name.as_str());
     for (name, &value) in ordered {

@@ -2,11 +2,11 @@
 //! checked on short constructed progressions through the record of what it held. The same checks on real pieces
 //! are in harmo-bench's `listener_properties`.
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, implied_chords_apart, local_tonic_answers_missing,
     local_tonics_without_event, opening_keys_missing, pasts_not_kept, pasts_shared, readings_without_event,
-    scores_computed, states_differ, states_held_twice,
+    states_differ, states_held_twice,
 };
 use harmo::engine::search::listener::order::Order;
 use harmo::engine::search::{Analysis, Config, analyze};
@@ -24,8 +24,8 @@ fn config() -> Config {
     Config { record_holding: true, ..Config::default() }
 }
 
-fn rules(weights: &Weights) -> RuleSet {
-    RuleSet::new(harmo::rules::default_rules(), weights).unwrap()
+fn rules(overrides: &Overrides) -> RuleSet {
+    RuleSet::new(harmo::rules::default_rules(), overrides).unwrap()
 }
 
 fn progression(chords: &[&[(&str, i32)]]) -> Vec<Slice> {
@@ -52,14 +52,14 @@ fn progressions() -> Vec<(&'static str, Vec<Slice>)> {
 /// A progression's name, the search's analysis of it, and its slices.
 type Run = (&'static str, Analysis, Vec<Slice>);
 
-fn analyses(weights: &Weights) -> Vec<Run> {
-    analyses_in(weights, Order::Proposed)
+fn analyses(overrides: &Overrides) -> Vec<Run> {
+    analyses_in(overrides, Order::Proposed)
 }
 
 /// Runs the search on each progression, taking the histories at each slice in the order given
 /// (`search::listener::order`).
-fn analyses_in(weights: &Weights, order: Order) -> Vec<Run> {
-    let (rules, config) = (rules(weights), Config { listener_order: order, ..config() });
+fn analyses_in(overrides: &Overrides, order: Order) -> Vec<Run> {
+    let (rules, config) = (rules(overrides), Config { listener_order: order, ..config() });
     progressions()
         .into_iter()
         .map(|(name, slices)| (name, analyze(&slices, &rules, &config), slices))
@@ -71,7 +71,7 @@ fn found(check: impl Fn(&Analysis, &[Slice]) -> Vec<String>) -> Vec<String> {
     let lines = |(name, analysis, slices): Run| {
         check(&analysis, &slices).into_iter().map(move |line| format!("{name}: {line}"))
     };
-    analyses(&Weights::new()).into_iter().flat_map(lines).collect()
+    analyses(&Overrides::new()).into_iter().flat_map(lines).collect()
 }
 
 #[test]
@@ -117,7 +117,7 @@ fn both_answers_to_a_local_tonic_are_carried_by_one_state() {
 /// each as its key and figure with the step that offered it.
 fn offered_by_states(slices: &[Slice], now: usize) -> Vec<(String, &'static str)> {
     let offers = OfferConfig::default();
-    let analysis = analyze(slices, &rules(&Weights::new()), &offers.engine);
+    let analysis = analyze(slices, &rules(&Overrides::new()), &offers.engine);
 
     let heard = Heard::through(&analysis, slices, now, slices.len() - 1);
     let pool = OfferPool::for_offers(&heard, &offers).expect("a beam is held");
@@ -148,23 +148,17 @@ fn nothing_is_dropped_but_by_a_contradiction_a_sharpening_or_a_merge() {
     assert!(found.is_empty(), "dropped otherwise:\n{}", found.join("\n"));
 }
 
-#[test]
-fn no_score_is_computed() {
-    let found = found(|analysis, _| scores_computed(analysis));
-    assert!(found.is_empty(), "scores computed:\n{}", found.join("\n"));
-}
-
 /// Runs the search and the offers by states at every slice of each progression with scores forbidden throughout, so
 /// that any function computing or comparing a score or a fit fails (`harmo::engine::unscored`), and compares what
 /// is held and offered with the run as it is made otherwise.
 #[test]
 fn nothing_held_or_offered_needs_a_score() {
-    let base = analyses(&Weights::new());
+    let base = analyses(&Overrides::new());
     let mut found = Vec::new();
     for (name, slices) in progressions() {
         let run = std::panic::catch_unwind(|| {
             let _forbidden = harmo::engine::unscored::forbid(true);
-            let analysis = analyze(&slices, &rules(&Weights::new()), &config());
+            let analysis = analyze(&slices, &rules(&Overrides::new()), &config());
             let offered = offered_sets(&analysis, &slices);
             (analysis, offered)
         });
@@ -183,10 +177,10 @@ fn nothing_held_or_offered_needs_a_score() {
 
 #[test]
 fn the_order_of_histories_changes_nothing_held_or_offered() {
-    let base = analyses(&Weights::new());
+    let base = analyses(&Overrides::new());
     let mut found = Vec::new();
     for (change, order) in [("reversed", Order::Reversed), ("shuffled", Order::Shuffled(7919))] {
-        found.extend(differences(&base, &analyses_in(&Weights::new(), order), change));
+        found.extend(differences(&base, &analyses_in(&Overrides::new(), order), change));
     }
     assert!(
         found.is_empty(),

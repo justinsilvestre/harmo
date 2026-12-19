@@ -7,8 +7,7 @@ use harmo::offers::layer::LayerOffers;
 use harmo::offers::layer::heard::layer_offers_at;
 
 /// Returns, for each frame,
-/// the readings offered by layer from the beam a short time later (see `EvalConfig::offer_lag`),
-/// ranked by the hypotheses' scores at that time.
+/// the readings offered by layer from the states held a short time later (see `EvalConfig::offer_lag`).
 pub fn layer_frames(
     analysis: &Analysis,
     piece: &BenchPiece,

@@ -175,7 +175,7 @@ mod tests {
         let chord_hypothesis = |root: &str| {
             let unit = chord_segment(Chord::new(tpc_from_name(root).unwrap(), Quality::Major));
             let none = HypothesisId::NONE;
-            Hypothesis { parent: none, previous: none, reads: 1, unit, score: 0.0, admitted: None }
+            Hypothesis { parent: none, previous: none, reads: 1, unit }
         };
         vec![chord_hypothesis("C"), chord_hypothesis("F"), chord_hypothesis("G")]
     }
@@ -200,8 +200,6 @@ mod tests {
             previous: HypothesisId::NONE,
             reads: PendingId::new(chord_hypothesis),
             unit: function,
-            score: 0.0,
-            admitted: None,
         };
         let proposed = Proposed { hypotheses: chord_hypotheses() };
         commit(&mut layers, &proposed, readers.iter().map(pending).collect());

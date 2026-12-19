@@ -20,7 +20,6 @@ pub enum ChordHook {
     Bass(BassFn),
     /// Hears rival bass notes for a segment, after the bass hooks have heard the same chord tone.
     /// The engine opens a rival as its own chord hypothesis once it differs from the bass.
-    /// The hypotheses that read the rival are held at the level its kind gives (`Bass::rival_kind`).
     BassRival(BassFn),
 }
 
@@ -90,22 +89,4 @@ pub fn members_sounding(chord: Chord, slice: &Slice) -> u8 {
     let member_bit =
         |note: &crate::score::slicing::SliceNote| chord.member_index(note.tpc).map_or(0, |m| 1 << m);
     slice.notes.iter().fold(0, |bits, note| bits | member_bit(note))
-}
-
-/// How rival readings of a segment relate.
-#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
-pub enum RivalKind {
-    /// The rivals are readings of the same music, such as a triad and its seventh chord.
-    #[default]
-    Reading,
-    /// The rivals hear the music at two levels of detail, such as a brief chord heard as a harmony
-    /// of its own or as part of a longer one.
-    Detail,
-}
-
-impl RivalKind {
-    /// Reads the kind from a rule parameter: 0 for `Reading`, any other value for `Detail`.
-    pub fn from_param(value: f64) -> RivalKind {
-        if value == 0.0 { RivalKind::Reading } else { RivalKind::Detail }
-    }
 }

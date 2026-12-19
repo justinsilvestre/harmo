@@ -97,7 +97,7 @@ fn followed(
     }
     let reading = segment_at(moment, h, &own, target.at)?.label();
     let carried = |id: KeyHypothesisId| record.carriers.contains(&id);
-    let carries = carried(h.parent) || opening_merged(pending, h).iter().any(|m| carried(m.hypothesis));
+    let carries = carried(h.parent) || opening_merged(pending, h).iter().any(|m| carried(*m));
     (carries || target.holds_chord(&reading)).then_some((reading, own.label()))
 }
 
@@ -253,7 +253,7 @@ fn left_at(
         };
         return Some((index, vec![why]));
     }
-    let from = std::iter::once(held.hypothesis.parent).chain(held.pasts.iter().map(|m| m.hypothesis));
+    let from = std::iter::once(held.hypothesis.parent).chain(held.pasts.iter().copied());
     latest(from.filter_map(|id| record.left_by.get(&id)))
 }
 
@@ -290,8 +290,8 @@ fn carries(record: &Record, pending: &Pending, moment: &Moment, held: &Held) -> 
         segment_at(moment, h, &pending.segment(h), target.at).is_some_and(|s| target.holds_chord(&s.label()))
     };
     carried(h.parent)
-        || opening_merged(pending, h).iter().any(|m| carried(m.hypothesis))
-        || held.pasts.iter().any(|m| carried(m.hypothesis))
+        || opening_merged(pending, h).iter().any(|m| carried(*m))
+        || held.pasts.iter().any(|m| carried(*m))
         || names_it()
 }
 

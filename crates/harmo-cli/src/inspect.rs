@@ -2,7 +2,7 @@
 
 use crate::args::Args;
 use harmo::engine::path::settled_segments;
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::pitch::tpc_name;
 use harmo::rules::default_rules;
@@ -20,7 +20,7 @@ use std::path::Path;
 /// Prints, for each label of the chosen analysis, the reading ranked first at the end, marked `≠` where it is not
 /// exactly the label, and after `|` the best verdict among the readings offered two bars on (`config.settled_lag`),
 /// as the checks judge them against any of the piece's experts, followed by the readings offered after the first.
-pub fn run(args: &Args, weights: &Weights, config: &EvalConfig) -> Result<(), String> {
+pub fn run(args: &Args, overrides: &Overrides, config: &EvalConfig) -> Result<(), String> {
     let query = args.positional(0).ok_or("inspect needs a piece id (or part of one)")?;
     let manifest = Manifest::load(Path::new(args.value("data").unwrap_or("data")))?;
     let entry = manifest.pieces.iter().find(|p| p.id.contains(query)).ok_or("no piece matches")?;
@@ -30,7 +30,7 @@ pub fn run(args: &Args, weights: &Weights, config: &EvalConfig) -> Result<(), St
     let truth = load_labels(&manifest.root.join(truth_path), &score)?;
     let (mut pieces, errors) = load_pieces_with(&manifest, &[entry], config.offers.engine.reckoning);
     let piece = pieces.pop().ok_or_else(|| format!("cannot load {}: {errors:?}", entry.id))?;
-    let rules = RuleSet::new(default_rules(), weights)?;
+    let rules = RuleSet::new(default_rules(), overrides)?;
     let analysis = analyze(&piece.slices, &rules, &config.offers.engine);
     let ranked_first = settled_segments(&analysis, &piece.slices);
     let frames = top_frames(&analysis, &piece).len();

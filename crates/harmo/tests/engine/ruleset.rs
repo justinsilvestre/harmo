@@ -23,7 +23,6 @@ fn rule_set_with(overrides: &[(&str, f32)]) -> Result<RuleSet, String> {
         citations: &[],
         principles: &[],
         explainers: &[],
-        default_weight: 1.0,
         params: &[LEVEL],
         hooks: &[Hook::Key(KeyHook::Admit(admits_above_level))],
     };

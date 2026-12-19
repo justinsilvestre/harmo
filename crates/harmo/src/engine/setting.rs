@@ -1,7 +1,7 @@
 //! The settings of the search and of what it offers, read and written by name.
 
 /// A setting of a configuration `C`, such as the safety stop, that can be overridden at runtime by name,
-/// beside the rule weights and parameters.
+/// beside the rule switches and parameters.
 ///
 /// Every setting is read and written as a number, so that the command line, saved runs and sweeps
 /// can treat all of them alike: a switch is 1 when on and 0 when off.

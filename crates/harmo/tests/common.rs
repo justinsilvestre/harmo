@@ -1,6 +1,6 @@
 //! Setup shared by the end-to-end tests: the fixtures analyzed with default settings, and readers of their documents.
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::{Analysis, analyze};
 use harmo::offers::config::OfferConfig;
 use harmo::output::analysis::{AnalysisOutput, build_output};
@@ -27,7 +27,7 @@ pub struct Analyzed {
 pub fn analyze_fixture_with(name: &str, config: OfferConfig) -> Analyzed {
     let score = read_score(&fixture_path(name)).unwrap();
     let slices = slice_score(&score);
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let analysis = analyze(&slices, &rules, &config.engine);
     let output = build_output(&score, &slices, &analysis, &rules, &config);
     Analyzed { slices, analysis, output, config }

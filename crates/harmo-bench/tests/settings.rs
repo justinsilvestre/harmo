@@ -1,15 +1,15 @@
-use harmo::engine::ruleset::Weights;
+use harmo::engine::ruleset::Overrides;
 use harmo_bench::runner::EvalConfig;
 use harmo_bench::settings::*;
 
-fn overrides() -> Weights {
-    Weights::from([("safety_stop".to_string(), 50.0), ("key.entry".to_string(), 2.0)])
+fn overrides() -> Overrides {
+    Overrides::from([("safety_stop".to_string(), 50.0), ("key.entry".to_string(), 2.0)])
 }
 
 #[test]
 fn applying_settings_leaves_only_rule_overrides() {
     let (_, rest) = apply_settings(&EvalConfig::default(), &overrides());
-    assert_eq!(rest, Weights::from([("key.entry".to_string(), 2.0)]));
+    assert_eq!(rest, Overrides::from([("key.entry".to_string(), 2.0)]));
 }
 
 #[test]

@@ -3,7 +3,6 @@
 //! held and which were merged into one held for the same state. Tests read it with the stored layers to check
 //! the design's properties (see `properties`).
 
-use crate::engine::merged::Merged;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::listener::merge::opening_merged;
 use crate::engine::search::listener::opening::{RuledOut, Stated};
@@ -22,7 +21,7 @@ pub struct StatedRecord {
     /// Whether it opens a segment at the slice.
     pub opens: bool,
     /// The histories merged into it where its segment opens, before it met the others of its state.
-    pub opening_merged: Vec<Merged>,
+    pub opening_merged: Vec<KeyHypothesisId>,
 }
 
 /// What the listener-state search did after one slice.

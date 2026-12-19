@@ -2,7 +2,7 @@
 
 mod properties;
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::audit::{Outcome, SliceAudit};
 use harmo::engine::search::{Config, analyze};
 use harmo::engine::test_layers::{i_v_i, slice_of};
@@ -27,7 +27,7 @@ fn to_the_dominant() -> Vec<Slice> {
 }
 
 fn holding(slices: &[Slice]) -> Vec<SliceAudit> {
-    let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).unwrap();
     analyze(slices, &rules, &config()).holding
 }
 

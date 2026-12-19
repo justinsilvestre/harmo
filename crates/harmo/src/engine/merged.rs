@@ -11,24 +11,6 @@ use pasts::PastsRecord;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 
-/// A hearing of the music before a new segment that was merged into the hypothesis that opened it.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Merged {
-    /// The hypothesis left, whose last slice is the one before the new segment.
-    pub hypothesis: KeyHypothesisId,
-    /// How much less well it led into the new segment than the hypothesis it opened after: nothing in the search
-    /// that holds a listener state, which computes no score.
-    pub deficit: f32,
-}
-
-impl Merged {
-    /// Returns a hypothesis merged in the search that holds a listener state, where no score tells it from the one
-    /// it was merged into.
-    pub fn unscored(hypothesis: KeyHypothesisId) -> Merged {
-        Merged { hypothesis, deficit: 0.0 }
-    }
-}
-
 /// The hearings merged at each new segment kept by the search.
 #[derive(Clone, Debug, Default)]
 pub struct MergedHearings {
@@ -36,7 +18,7 @@ pub struct MergedHearings {
     pub pasts: PastsRecord,
     /// The pasts merged where a segment opens into the hypotheses stored at the slice under way, until the slice's
     /// pasts are written.
-    opening_pasts: Vec<(u32, Vec<Merged>)>,
+    opening_pasts: Vec<(u32, Vec<KeyHypothesisId>)>,
 }
 
 impl MergedHearings {
@@ -74,7 +56,7 @@ pub fn merge_key(parent: KeyHypothesisId, function: &Function, chord: &Chord) ->
 }
 
 /// The hearings merged at the new segments proposed on one slice, by key.
-pub type PendingMerged = HashMap<MergeKey, Vec<Merged>>;
+pub type PendingMerged = HashMap<MergeKey, Vec<KeyHypothesisId>>;
 
 impl MergedHearings {
     /// Records the hearings merged into the hypotheses just stored that open a segment, from those proposed at
@@ -100,14 +82,12 @@ impl MergedHearings {
 
     /// Records the pasts merged into each hypothesis just stored because they left the same listener state
     /// (see `search::listener`), with any merged where its segment opened. Unlike those, they are recorded for
-    /// hypotheses that extend a segment as well. Every past is recorded, whatever its standing, and once. How far
-    /// below the hypothesis it was merged into a past stands is not recorded: it is read from the scores of the two
-    /// histories at the slice before (`OfferPool`).
-    pub fn record_pasts(&mut self, stored: &[KeyHypothesisId], pasts: Vec<Vec<Merged>>) {
+    /// hypotheses that extend a segment as well. Every past is recorded once.
+    pub fn record_pasts(&mut self, stored: &[KeyHypothesisId], pasts: Vec<Vec<KeyHypothesisId>>) {
         let mut entries = std::mem::take(&mut self.opening_pasts);
         entries.extend(stored.iter().zip(pasts).filter(|(_, p)| !p.is_empty()).map(|(id, p)| (id.0, p)));
         entries.sort_by_key(|(id, _)| *id);
-        let mut joined: Vec<(u32, Vec<Merged>)> = Vec::with_capacity(entries.len());
+        let mut joined: Vec<(u32, Vec<KeyHypothesisId>)> = Vec::with_capacity(entries.len());
         for (id, pasts) in entries {
             match joined.last_mut().filter(|(last, _)| *last == id) {
                 Some((_, kept)) => kept.extend(pasts),
@@ -120,10 +100,8 @@ impl MergedHearings {
     }
 }
 
-/// Returns the histories of the hearings given, each once.
-fn each_once(hearings: Vec<Merged>) -> Vec<KeyHypothesisId> {
-    let mut histories: Vec<KeyHypothesisId> =
-        hearings.into_iter().map(|hearing| hearing.hypothesis).collect();
+/// Returns the histories given, each once.
+fn each_once(mut histories: Vec<KeyHypothesisId>) -> Vec<KeyHypothesisId> {
     histories.sort_unstable_by_key(|history| history.0);
     histories.dedup();
     histories

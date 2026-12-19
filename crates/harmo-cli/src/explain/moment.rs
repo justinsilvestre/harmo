@@ -98,7 +98,7 @@ impl Moment<'_> {
         let config = &self.search.config;
         let offered = offered_holders(&heard, &pool, &config.offers);
         let by_evidence = !states_no_chord(&heard);
-        let has_evidence = |label: Label| chord_has_evidence(&heard, holder, &label, true);
+        let has_evidence = |label: Label| chord_has_evidence(&heard, holder, &label);
         let left_out_by =
             if by_evidence && heard.reading_at(holder, self.at).is_some_and(|l| !has_evidence(l)) {
                 "evidence"

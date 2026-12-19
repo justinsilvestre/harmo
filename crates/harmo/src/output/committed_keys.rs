@@ -6,7 +6,7 @@
 use crate::engine::search::Analysis;
 use crate::heard::Heard;
 use crate::heard::lagged_slice;
-use crate::offers::committed_key::{HeldKey, KeyBelief, commit, held_keys};
+use crate::offers::committed_key::{HeldKey, KeyOrder, commit, held_keys};
 use crate::offers::config::OfferConfig;
 use crate::score::model::Score;
 use crate::score::slicing::Slice;
@@ -44,7 +44,7 @@ type Stretch = (usize, String, String);
 pub fn committed_keys_output(context: &CommittedKeyContext) -> Vec<CommittedKeyOutput> {
     let (slices, config) = (context.slices, context.config);
     let moments = Heard::moments(context.analysis, slices, config.offer_lag);
-    let held: Vec<Vec<HeldKey>> = moments.map(|heard| held_keys(&heard, KeyBelief::Best)).collect();
+    let held: Vec<Vec<HeldKey>> = moments.map(|heard| held_keys(&heard, KeyOrder::FirstHeld)).collect();
     let committed = commit(&held);
     let pairs = committed.iter().zip(&held).enumerate().filter_map(|(at, (committed, held))| {
         Some((at, committed.as_ref()?.key.name(), held.first()?.key.name()))

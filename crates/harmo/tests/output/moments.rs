@@ -1,7 +1,7 @@
 use harmo::engine::path::SegmentReading;
 use harmo::engine::path::settled_segments;
+use harmo::engine::ruleset::Overrides;
 use harmo::engine::ruleset::RuleSet;
-use harmo::engine::ruleset::Weights;
 use harmo::engine::search::Analysis;
 use harmo::engine::search::analyze;
 use harmo::engine::test_layers::slice_of;
@@ -34,7 +34,7 @@ fn revised_moments() -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
 }
 
 fn moments_of(slices: Vec<Slice>) -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
     let moments = moments_output(&analysis, &slices);
     (slices, analysis, moments)

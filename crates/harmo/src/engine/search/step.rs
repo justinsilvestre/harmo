@@ -133,9 +133,7 @@ impl Search<'_> {
             if crate::engine::search::listener::watch::is_on() {
                 self.watch_opening(moment, opening, exits, parents.len());
                 let merges: Vec<(KeyHypothesisId, Vec<KeyHypothesisId>)> = (parents.iter())
-                    .map(|(p, merged)| {
-                        (exits.keys[p.exit].hypothesis, merged.iter().map(|m| m.hypothesis).collect())
-                    })
+                    .map(|(p, merged)| (exits.keys[p.exit].hypothesis, merged.clone()))
                     .collect();
                 crate::engine::search::listener::watch::opening_merges(moment, &merges);
             }
@@ -163,9 +161,9 @@ impl Search<'_> {
         self.stopwatch.lap(SearchPart::Chord);
         for ((opening, predecessor), all_reads) in leads.into_iter().zip(reads) {
             let parent = exits.keys[predecessor.exit].hypothesis;
-            let (unit, score) = (opening.reading.function, 0.0);
+            let unit = opening.reading.function;
             for reads in pending.chord.ids_of(all_reads) {
-                pending.key.add(Hypothesis { parent, previous: parent, reads, unit, score, admitted: None });
+                pending.key.add(Hypothesis { parent, previous: parent, reads, unit });
             }
         }
         self.stopwatch.lap(SearchPart::Key);
@@ -201,8 +199,7 @@ impl Opened<'_> {
         self.chord_hypotheses
             .entry((parent, opening.chord_index))
             .or_insert_with(|| {
-                let hypothesis =
-                    Hypothesis { parent, previous: parent, reads, unit, score: 0.0, admitted: None };
+                let hypothesis = Hypothesis { parent, previous: parent, reads, unit };
                 pending.chord.add_with_rivals(hypothesis, &Bass::default())
             })
             .clone()

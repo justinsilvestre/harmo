@@ -27,7 +27,7 @@ fn in_key(tonic: &str) -> Function {
 /// A hypothesis after the hypotheses of the indices given, `NONE` for none.
 fn linked<U, R>(parent: u32, previous: u32, reads: R, unit: U) -> Hypothesis<U, R> {
     let (parent, previous) = (HypothesisId::new(parent), HypothesisId::new(previous));
-    Hypothesis { parent, previous, reads, unit, score: 0.0, admitted: None }
+    Hypothesis { parent, previous, reads, unit }
 }
 
 const NONE: u32 = u32::MAX;

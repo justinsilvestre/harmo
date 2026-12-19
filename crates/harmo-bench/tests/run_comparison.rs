@@ -14,11 +14,11 @@ fn run(settings: &[(&str, f64)], pieces: &[&str]) -> RunRecord {
 }
 
 fn compared(before: &RunRecord, settings: &BTreeMap<String, f64>, pieces: &[&'static str]) -> RunComparison {
-    let empty_weights = BTreeMap::new();
+    let empty_switches = BTreeMap::new();
     let empty_params = BTreeMap::new();
     let now = ThisRun {
         settings,
-        weights: &empty_weights,
+        switches: &empty_switches,
         params: &empty_params,
         sets: &[],
         pieces: pieces.to_vec(),
@@ -72,4 +72,13 @@ fn pieces_only_the_previous_run_holds_leave_runs_comparable() {
 fn runs_made_alike_print_no_difference() {
     let before = run(&[("settled_lag", 8.0)], &["a"]);
     assert!(compared(&before, &map(&[("settled_lag", 8.0)]), &["a"]).lines().is_empty());
+}
+
+#[test]
+fn an_older_run_reads_its_rule_weights_as_switches() {
+    let json = serde_json::json!({"label": "before", "timestamp": 0, "seconds": 0.0, "settings": {},
+        "weights": {"key.entry": 2.0, "key.propose_all": 0.0}, "sets": [], "pieces": []});
+    let before: RunRecord = serde_json::from_value(json).unwrap();
+    let expected = BTreeMap::from([("key.entry".to_string(), true), ("key.propose_all".to_string(), false)]);
+    assert_eq!(before.switches, expected);
 }

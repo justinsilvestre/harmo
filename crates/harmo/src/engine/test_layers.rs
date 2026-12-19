@@ -7,8 +7,6 @@ use super::model::{
     ChordHypothesis, ChordHypothesisId, ChordSegment, Function, KeyHypothesis, KeyHypothesisId, KeySegment,
     Reading,
 };
-use crate::memory::MemoryParams;
-use crate::memory::pitch::{PITCH, PitchMemory};
 use crate::pitch::tpc_from_name;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
@@ -42,8 +40,6 @@ pub fn chord_layer_of(segments: &[ChordSegment], previous: &[ChordHypothesisId])
         previous: previous[i],
         reads: i as u32,
         unit: segments[i],
-        score: 0.0,
-        admitted: None,
     };
     Store::of((0..segments.len()).map(chord_hypothesis).collect())
 }
@@ -62,8 +58,6 @@ pub fn key_layer_of(
         previous: previous[i],
         reads: read[i],
         unit: functions[i],
-        score: 0.0,
-        admitted: None,
     };
     Store::of((0..read.len()).map(hypothesis).collect())
 }
@@ -105,11 +99,6 @@ pub fn path_heard(segments: &[KeySegment], slices: &[Slice]) -> Layers {
     layers.key_memory = Default::default();
     layers.remember(slices);
     layers
-}
-
-/// Returns the pitch memory of every slice, with the default parameters.
-pub fn pitch_of(slices: &[Slice]) -> Vec<PitchMemory> {
-    PitchMemory::of_every_slice(slices, MemoryParams::default().of(&PITCH))
 }
 
 /// A one-quarter-note slice on a downbeat, sounding the given notes, each as (spelling, MIDI number).

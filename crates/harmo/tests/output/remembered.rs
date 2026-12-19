@@ -1,5 +1,5 @@
+use harmo::engine::ruleset::Overrides;
 use harmo::engine::ruleset::RuleSet;
-use harmo::engine::ruleset::Weights;
 use harmo::engine::search::analyze;
 use harmo::engine::test_layers::slice_of;
 use harmo::heard::Heard;
@@ -14,7 +14,7 @@ const F: [(&str, i32); 4] = [("F", 41), ("A", 60), ("C", 65), ("F", 77)];
 /// What the reading held at the end remembers as its last chord arrives.
 fn remembered_at_last(chords: &[&[(&str, i32)]]) -> Option<RememberedOutput> {
     let slices: Vec<_> = chords.iter().enumerate().map(|(i, chord)| slice_of(i as f64, chord)).collect();
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
     let heard = Heard::at(&analysis, &slices, slices.len() - 1, 0.0);
     remembered_output(&heard, heard.held_reading().last()?)
@@ -23,7 +23,7 @@ fn remembered_at_last(chords: &[&[(&str, i32)]]) -> Option<RememberedOutput> {
 /// What each reading held at the end remembers as its last chord arrives.
 fn remembered_by_all(chords: &[&[(&str, i32)]]) -> Vec<RememberedOutput> {
     let slices: Vec<_> = chords.iter().enumerate().map(|(i, chord)| slice_of(i as f64, chord)).collect();
-    let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
     let heard = Heard::at(&analysis, &slices, slices.len() - 1, 0.0);
     let held = heard.beam(slices.len() - 1).unwrap();

@@ -9,17 +9,15 @@ use super::merged::MergedHearings;
 use super::model::{ChordHypothesis, ChordHypothesisId, ChordSegment, Function, KeyHypothesisId, KeySegment};
 use crate::engine::layers::ranking::Ranking;
 use crate::memory::bass::BassMemory;
-use crate::memory::pitch::PitchMemory;
 
 /// What the search keeps of every layer, in order: the chord layer's hypotheses,
 /// and the key layer's hypotheses, each of which reads one chord hypothesis;
-/// with what the listener remembers: the pitch memory and the bass held at each slice heard,
+/// with what the listener remembers: the bass held at each slice heard,
 /// and each key hypothesis's own memory.
 #[derive(Clone, Debug, Default)]
 pub struct Layers {
     pub chord: Store<ChordSegment, u32>,
     pub key: Store<Function, ChordHypothesisId>,
-    pub pitch: Vec<PitchMemory>,
     pub bass: Vec<BassMemory>,
     pub key_memory: KeyMemories,
     /// The hearings merged at each new segment kept, when the search records them.
@@ -30,7 +28,6 @@ pub struct Layers {
 pub static NO_LAYERS: Layers = Layers {
     chord: Store::new(),
     key: Store::new(),
-    pitch: Vec::new(),
     bass: Vec::new(),
     key_memory: KeyMemories::new(),
     merged: MergedHearings::new(),
@@ -129,21 +126,11 @@ impl Layers {
         let key = self.key.stored_by(last);
         Layers {
             chord: self.chord.stored_by(last),
-            pitch: self.pitch.iter().take(last + 1).cloned().collect(),
             bass: self.bass.iter().take(last + 1).cloned().collect(),
             key_memory: self.key_memory.of_first(key.len()),
             merged: self.merged.of_first(key.len()),
             key,
         }
-    }
-
-    /// Returns the score of the complete interpretation that ends in a hypothesis:
-    /// its chord hypothesis's score plus its own.
-    #[track_caller]
-    pub fn score(&self, hypothesis: KeyHypothesisId) -> f32 {
-        crate::engine::unscored::touched("history score");
-        let key_hypothesis = self.key.get(hypothesis);
-        self.chord.get(key_hypothesis.reads).score + key_hypothesis.score
     }
 
     /// Returns the chord hypothesis that a hypothesis reads.

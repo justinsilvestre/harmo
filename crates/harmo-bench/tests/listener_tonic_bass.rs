@@ -4,7 +4,7 @@
 //! the setting is seen by every search its process runs (`search::listener::alternative`). It reads the corpus in
 //! `data/` and passes without it.
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::holders::offered_at;
@@ -90,7 +90,7 @@ fn offered_with(id: &str, until: &str, (bar, beat): (&str, f64), with_entry: boo
     let at = slice_at(&slices, bar_start(bar) + beat - 1.0);
     let config = listener_config(with_entry);
     let _searching = SEARCHING.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-    let rules = RuleSet::new(harmo::rules::default_rules(), &Weights::new()).expect("the rules build");
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     Some(offered_at(&analysis, &slices, at, &config.settled()))
 }

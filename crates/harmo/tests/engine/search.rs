@@ -22,10 +22,10 @@ fn in_c(root: &str, quality: Quality) -> Reading {
     Reading { chord: Chord::new(tpc_from_name(root).unwrap(), quality), function: Function::diatonic(key) }
 }
 
-/// Analyzes I–V–I in C major, with the given rule weights.
+/// Analyzes I–V–I in C major, with the given overrides.
 fn analyze_i_v_i(overrides: &[(&str, f32)]) -> Analysis {
-    let weights = overrides.iter().map(|(id, weight)| (id.to_string(), *weight)).collect();
-    let rules = RuleSet::new(harmo::rules::default_rules(), &weights).unwrap();
+    let overrides = overrides.iter().map(|(id, value)| (id.to_string(), *value)).collect();
+    let rules = RuleSet::new(harmo::rules::default_rules(), &overrides).unwrap();
     analyze(&i_v_i(), &rules, &Config::default())
 }
 
@@ -71,7 +71,7 @@ fn the_chord_path_of_a_final_hypothesis_holds_the_chords_of_its_key_path() {
             |segments: Vec<ChordSegment>| segments.iter().map(|s| (s.start, s.chord)).collect::<Vec<_>>();
         starts(along_keys.collect()) == starts(along_chords.collect())
     };
-    assert!(analysis.settled.iter().all(|&(hypothesis, _)| chords_of(hypothesis)));
+    assert!(analysis.settled.iter().all(|&hypothesis| chords_of(hypothesis)));
 }
 
 fn default_rule_set() -> RuleSet {
@@ -82,12 +82,11 @@ fn default_rule_set() -> RuleSet {
 /// of the slice before.
 fn step_after(readings: &[Reading], rules: &RuleSet) -> Pending {
     let previous = vec![KeyHypothesisId::NONE; readings.len()];
-    let mut layers = layers_of(&readings.iter().map(|&r| key_segment(r)).collect::<Vec<_>>(), &previous);
+    let layers = layers_of(&readings.iter().map(|&r| key_segment(r)).collect::<Vec<_>>(), &previous);
     let slices = [
         slice_of(0.0, &[("G", 43), ("B", 62), ("D", 67)]),
         slice_of(1.0, &[("C", 48), ("E", 64), ("G", 67)]),
     ];
-    layers.pitch = harmo::engine::test_layers::pitch_of(&slices);
     let beam: Vec<KeyHypothesisId> = (0..readings.len() as u32).map(KeyHypothesisId::new).collect();
     let config = Config::default();
     let stopwatch = Stopwatch::start();

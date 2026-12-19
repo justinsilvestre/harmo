@@ -32,13 +32,13 @@ pub fn run(args: &Args) -> Result<(), String> {
     let previous =
         report::load(&previous_path).inspect_err(|e| println!("nothing to compare with: {e}")).ok();
     let settings = settings_of(&config);
-    let weights = rules.rules.iter().zip(&rules.weights).map(|(r, w)| (r.id.to_string(), *w)).collect();
+    let switches = rules.rules.iter().zip(&rules.on).map(|(r, on)| (r.id.to_string(), *on)).collect();
     let params = rules.overridden_params().into_iter().collect();
     let mut headline = Headline::new(&results, previous.as_ref(), headline_sets(&args.values("set"), &sets));
     if let Some(previous) = &previous {
         let pieces = results.iter().map(|r| r.id.as_str()).collect();
         let this_run =
-            ThisRun { settings: &settings, weights: &weights, params: &params, sets: &sets, pieces };
+            ThisRun { settings: &settings, switches: &switches, params: &params, sets: &sets, pieces };
         let comparison = RunComparison::new(previous, &this_run);
         print_comparison(&previous_path.display().to_string(), previous, &comparison);
         headline.not_comparable = comparison.reasons_not_comparable();
@@ -72,7 +72,7 @@ pub fn run(args: &Args) -> Result<(), String> {
         timestamp: now(),
         seconds,
         settings,
-        weights,
+        switches,
         params,
         sets: sets_summary,
         pieces: report::piece_records(&results),

@@ -14,7 +14,7 @@ fn the_segments_ending_after_an_offset_are_those_of_the_whole_path_that_end_afte
     let (slices, rules) =
         (i_v_i(), RuleSet::new(harmo::rules::default_rules(), &Default::default()).unwrap());
     let analysis = analyze(&slices, &rules, &Config::default());
-    let agrees = |&(hypothesis, _): &_, after: f64| {
+    let agrees = |&hypothesis: &_, after: f64| {
         let mut whole = segments_of(&analysis, &slices, hypothesis);
         whole.retain(|s| s.end > after);
         spans(&segments_ending_after(&analysis.layers, &slices, hypothesis, after)) == spans(&whole)

@@ -1,6 +1,6 @@
 //! Setup shared by the tests that run the engine on pieces of the corpus.
 
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::offers::config::OfferConfig;
 use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
@@ -56,7 +56,7 @@ pub type Setup = fn() -> (RuleSet, OfferConfig);
 
 /// The default rules and settings.
 pub fn listener_setup() -> (RuleSet, OfferConfig) {
-    (RuleSet::new(harmo::rules::default_rules(), &Weights::new()).unwrap(), OfferConfig::default())
+    (RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).unwrap(), OfferConfig::default())
 }
 
 /// The settings of `listener_setup`.

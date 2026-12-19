@@ -7,7 +7,7 @@ pub mod sources;
 
 use crate::engine::rule::Rule;
 
-/// Returns every rule in the catalog with its default weight.
+/// Returns every rule in the catalog.
 pub fn default_rules() -> Vec<Rule> {
     [
         chord::proposal::RULES,

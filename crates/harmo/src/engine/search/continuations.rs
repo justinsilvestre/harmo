@@ -39,10 +39,9 @@ pub fn continuations(moment: &Moment, held: &[KeyHypothesisId], chords: ChordExt
     };
     for (&parent, all_reads) in held.iter().zip(chords.reads) {
         let hypothesis = *moment.layers.key.get(parent);
-        let (previous, unit, score) = (hypothesis.previous, hypothesis.unit, hypothesis.score);
-        let admitted = hypothesis.admitted;
+        let (previous, unit) = (hypothesis.previous, hypothesis.unit);
         for reads in pending.chord.ids_of(all_reads) {
-            pending.key.add(Hypothesis { parent, previous, reads, unit, score, admitted });
+            pending.key.add(Hypothesis { parent, previous, reads, unit });
         }
     }
     pending
@@ -80,8 +79,6 @@ impl Extension<'_> {
                 &self.moment.bass_memory(),
                 self.rules,
             ),
-            score: chord_hypothesis.score,
-            admitted: None,
         };
         let extended = self.pending.add_with_rivals(next, &chord_hypothesis.unit.bass);
         self.extended.insert(id, extended.clone());

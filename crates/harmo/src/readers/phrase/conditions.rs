@@ -75,7 +75,7 @@ pub fn ending_slices_now<'a>(moments: impl Iterator<Item = Heard<'a>>, lag: f64)
 /// Returns the slices at which the reading ranked first at the end ends a phrase, with the whole piece heard: the
 /// first reading in the order the listener states keep, which names no preference.
 pub fn ending_slices_top(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<usize> {
-    let Some(&(hypothesis, _)) = analysis.settled.first() else { return vec![] };
+    let Some(&hypothesis) = analysis.settled.first() else { return vec![] };
     let judgments = judgments_top(analysis, slices, lag);
     let cadences: Vec<HeardCadence> = judgments.iter().flat_map(heard_cadences).collect();
     let last = slices.len().saturating_sub(1);

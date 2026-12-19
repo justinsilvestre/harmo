@@ -9,7 +9,7 @@ mod search;
 mod unscored;
 
 use crate::common::fixture_path;
-use harmo::engine::ruleset::{RuleSet, Weights};
+use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::{Config, analyze};
 use harmo::heard::Heard;
 use harmo::rules::default_rules;
@@ -21,7 +21,7 @@ fn cadence() -> Vec<Slice> {
 }
 
 fn default_ruleset() -> RuleSet {
-    RuleSet::new(default_rules(), &Weights::new()).unwrap()
+    RuleSet::new(default_rules(), &Overrides::new()).unwrap()
 }
 
 #[test]
@@ -42,8 +42,8 @@ fn the_cadence_ends_with_v7_i_in_c_major_in_a_reading_held_at_the_end() {
 
 #[test]
 fn unknown_rule_ids_in_weights_are_rejected() {
-    let weights = Weights::from([("chord.no_such_rule".to_string(), 1.0)]);
-    assert!(RuleSet::new(default_rules(), &weights).is_err());
+    let overrides = Overrides::from([("chord.no_such_rule".to_string(), 1.0)]);
+    assert!(RuleSet::new(default_rules(), &overrides).is_err());
 }
 
 #[test]

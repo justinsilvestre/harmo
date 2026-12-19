@@ -83,11 +83,7 @@ fn segment_reading(layers: &Layers, slices: &[Slice], last: KeyHypothesisId) -> 
 
 /// Returns the segments of the reading ranked first at the end: the hypothesis ranked first at the end, ranked after the whole piece.
 pub fn settled_segments(analysis: &Analysis, slices: &[Slice]) -> Vec<SegmentReading> {
-    analysis
-        .settled
-        .first()
-        .map(|&(hypothesis, _)| segments_of(analysis, slices, hypothesis))
-        .unwrap_or_default()
+    analysis.settled.first().map(|&hypothesis| segments_of(analysis, slices, hypothesis)).unwrap_or_default()
 }
 
 /// Returns the segment of the hypothesis ending at `hypothesis` that covers slice `at`.

@@ -124,7 +124,7 @@ fn others(segment: &SegmentOutput, offered: &OffersOutput) -> Vec<String> {
 pub fn print_rules() {
     for rule in default_rules() {
         let hooks = rule.hook_kinds().join(", ");
-        println!("{} [{:?}, {hooks}] weight {}", rule.id, rule.topic, rule.default_weight);
+        println!("{} [{:?}, {hooks}]", rule.id, rule.topic);
         println!("    {}", rule.summary);
         for citation in rule.citations {
             println!("    - {} {}", citation.source, citation.locator);

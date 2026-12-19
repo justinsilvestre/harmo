@@ -32,7 +32,6 @@ pub const RULES: &[Rule] = &[Rule {
     ],
     principles: &[],
     explainers: &[],
-    default_weight: 1.0,
     params: &[],
     hooks: &[Hook::Key(KeyHook::Interpret(interpret))],
 }];
