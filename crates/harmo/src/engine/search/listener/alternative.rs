@@ -18,20 +18,6 @@ pub enum Alternative {
     /// With `SignWithinChord`: they count from where the chord's notes began as well, back to the new harmony
     /// that began them, within the look-ahead before the slice.
     SignFromChordStart = 1 << 53,
-    /// Decision 9: a chord kept through another chord the notes state must see that change settle before its
-    /// history opens a new chord: where a chord opens after a chord whose change is still in play, the history is
-    /// ruled out, unless the chord opening has the chord before's root, the chord before returning, or the bass
-    /// goes on by step in the direction it came to the other chord by, a passing chord between the two.
-    ChangeUnsettled = 1 << 38,
-    /// With `ChangeUnsettled`, the reading the sources leave open: a change over a held bass, a pedal point, need
-    /// not settle before a new chord opens.
-    ChangeUnsettledHeld = 1 << 39,
-    /// With `ChangeUnsettled`: a change at the chord's first slice need not settle before a new chord opens.
-    ChangeUnsettledStart = 1 << 40,
-    /// With `ChangeUnsettled`: the history may open a new chord wherever the bass leaves the other chord's bass by
-    /// step, in either direction, as a passing or neighbor tone is left (B&S pp. 128–129), not only on in the direction
-    /// it came by.
-    ChangeUnsettledStepAny = 1 << 41,
     /// Decision 24: where the notes bear out no reading of the moment, the readings over the bass heard whose root
     /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
     /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.

@@ -65,9 +65,6 @@ pub struct ChangeInPlay {
     /// The pitch classes of the members of the other chord, and of any chord the notes have stated since while
     /// the change is in play, as a set of bits.
     pub other: u16,
-    /// With `listener_change_unsettled`, the direction of the step by which the bass came to the other chord, up
-    /// (1) or down (-1); zero where it was held or the change came at the chord's first slice.
-    pub step: i8,
 }
 
 impl ChordListening {

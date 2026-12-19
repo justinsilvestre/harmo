@@ -30,11 +30,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::ChangeSeventhQuality, v != 0.0),
     },
     Setting {
-        name: "listener_change_unsettled",
-        get: |c| change_unsettled(c),
-        set: |c, v| set_change_unsettled(c, v),
-    },
-    Setting {
         name: "listener_sign_within_chord",
         get: |c| alternative_switch(c, Alternative::SignWithinChord),
         set: |c, v| set_alternative(c, Alternative::SignWithinChord, v != 0.0),
@@ -91,30 +86,6 @@ fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
     *bits = if on { *bits | alternative as u128 } else { *bits & !(alternative as u128) };
-}
-
-/// Whether a kept chord's change must settle before its history opens a new chord: 0, no; 1, every change; 2,
-/// every change but one over a held bass; 3, only a change over a bass come by step; 4, every change but one at the
-/// chord's first slice; 5, as 4, with a bass that leaves by step in either direction letting the history go on.
-fn change_unsettled(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    let exempt = (is(Alternative::ChangeUnsettledHeld), is(Alternative::ChangeUnsettledStart));
-    match (is(Alternative::ChangeUnsettled), exempt, is(Alternative::ChangeUnsettledStepAny)) {
-        (false, _, _) => 0.0,
-        (true, (false, true), true) => 5.0,
-        (true, (false, false), _) => 1.0,
-        (true, (true, false), _) => 2.0,
-        (true, (true, true), _) => 3.0,
-        (true, (false, true), false) => 4.0,
-    }
-}
-
-fn set_change_unsettled(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::ChangeUnsettled, value != 0.0);
-    set_alternative(config, Alternative::ChangeUnsettledHeld, value == 2.0 || value == 3.0);
-    set_alternative(config, Alternative::ChangeUnsettledStart, value == 3.0 || value == 4.0 || value == 5.0);
-    set_alternative(config, Alternative::ChangeUnsettledStepAny, value == 5.0);
 }
 
 fn change_struck_earlier(config: &OfferConfig) -> f64 {

@@ -8,7 +8,6 @@ use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::holders::offered_at;
-use harmo::offers::settings::set_setting;
 use harmo::score::musicxml::read_score;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::key::{Key, Mode};
@@ -27,8 +26,7 @@ const C: i32 = 0;
 static SEARCHING: Mutex<()> = Mutex::new(());
 
 /// Monteverdi's madrigal 3/20, m. 19: D–F–A after the B♭ major of m. 18. The notes rule out the chord the histories
-/// holding G minor hold, while a change still in play would keep it from giving way (`listener_change_unsettled` 5);
-/// the chord gives way all the same, and G minor stays offered, as i in its own key.
+/// holding G minor hold; the chord gives way all the same, and G minor stays offered, as i in its own key.
 #[test]
 fn g_minor_stays_offered_at_m19_of_madrigal_3_20() {
     let g_minor = Key { tonic: G, mode: Mode::Minor };
@@ -46,8 +44,7 @@ fn c_minor_stays_offered_at_m55_of_madrigal_3_20() {
 }
 
 /// Whether a reading that `wanted` accepts is offered once settled at the slice that begins at `(bar, beat)` of the
-/// piece, heard up to the bar `until`, with `listener_change_unsettled` at 5; `None` without the
-/// corpus.
+/// piece, heard up to the bar `until`; `None` without the corpus.
 fn offered(id: &str, until: &str, (bar, beat): (&str, f64), wanted: &dyn Fn(&Label) -> bool) -> Option<bool> {
     let _searching = SEARCHING.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
@@ -56,8 +53,7 @@ fn offered(id: &str, until: &str, (bar, beat): (&str, f64), wanted: &dyn Fn(&Lab
     let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;
     let slices = slice_score(&score.heard_until(bar_start(until)));
     let at = slice_at(&slices, bar_start(bar) + beat - 1.0);
-    let mut config = OfferConfig::default();
-    set_setting(&mut config, "listener_change_unsettled", 5.0);
+    let config = OfferConfig::default();
     let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
     let offered: Vec<Label> = offered_at(&analysis, &slices, at, &config.settled());

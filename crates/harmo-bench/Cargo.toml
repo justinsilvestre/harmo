@@ -19,12 +19,6 @@ harmo = { workspace = true, features = ["test-support"] }
 name = "tests"
 path = "tests/lib.rs"
 
-# A kept chord whose change has not settled where its history opens a new chord, alone in its process for the same
-# reason.
-[[test]]
-name = "listener_change_unsettled"
-path = "tests/listener_change_unsettled.rs"
-
 [[test]]
 name = "listener_pedal_rest"
 path = "tests/listener_pedal_rest.rs"

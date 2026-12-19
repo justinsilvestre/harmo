@@ -66,84 +66,18 @@ pub fn follow(
     {
         fires::print_chord("change_seventh_quality_opens", slice.start, chord);
     }
-    let step = match bass.attacked.then(|| approach(context, bass)) {
-        Some(Err(ruled)) => {
-            if let Some(kind) = fired {
-                fires::print_chord(&format!("{kind}_rules"), slice.start, chord);
-            }
-            return Err(ruled);
+    if bass.attacked
+        && let Err(ruled) = approach(context, bass)
+    {
+        if let Some(kind) = fired {
+            fires::print_chord(&format!("{kind}_rules"), slice.start, chord);
         }
-        Some(Ok(step)) => step,
-        None => 0,
-    };
-    let _moved = step != 0;
+        return Err(ruled);
+    }
     if let Some(kind) = fired {
         fires::print_chord(&format!("{kind}_opens"), slice.start, chord);
     }
-    Ok(Some(ChangeInPlay {
-        bass: bass.midi,
-        from_start: false,
-        other: stated.members,
-        step: if is_on(Alternative::ChangeUnsettled) { step } else { 0 },
-    }))
-}
-
-/// Reports whether a history whose chord, `before`, holds a change still in play may not open `chord` at the
-/// slice (decision 9, `listener_change_unsettled`). The chord before is kept through the other chord only until
-/// it returns: the other chord is a passing or neighbor chord, "that involve[s] a passing or neighbor tone in the
-/// bass" (Burstein and Straus 2016, p. 330), a neighbor tone that "leaves a chord tone by step and returns to it"
-/// (B&S p. 556), or lies over a pedal point that "finally ends up as a chord tone when the harmony is once
-/// more in agreement with it" (Kostka, Payne and Almén 2023, p. 210); a change at the chord's first slice delays
-/// its arrival until "the embellishment resolves to the chord tone" (B&S p. 285). A history that goes on to
-/// another chord with the change still in play heard none of these. It may open the chord where the chord before
-/// returns in it, the chord opening having its root, spelled alike, or where the bass goes on by step in the direction it came
-/// to the other chord by: a passing chord lies "between two more structurally important chords" and "serves to
-/// connect or prolong them" (KPA p. 661), its bass passing on. With `listener_change_unsettled` at 2, a change
-/// over a held bass need not settle, since a pedal only "customarily begins and ends as a member of that
-/// harmony" (Piston 1987, p. 132); at 3, only a change over a bass come by step must settle; at 4, a change at the
-/// chord's first slice need not; at 5, as at 4, and a bass that leaves the other chord's bass by step in either
-/// direction, as a passing or neighbor tone is left (B&S pp. 128–129), lets the history go on. It reads the slice and the one before it. Where `report` is set, it prints where
-/// it rules a history out, with `HARMO_LISTENER_FIRES` set.
-pub fn unsettled_at_opening(
-    slices: &[Slice],
-    index: usize,
-    before: Chord,
-    change: ChangeInPlay,
-    chord: Chord,
-    report: bool,
-) -> bool {
-    if chord.root == before.root {
-        return false;
-    }
-    let is_held = change.step == 0 && !change.from_start;
-    if is_held && is_on(Alternative::ChangeUnsettledHeld) {
-        return false;
-    }
-    if change.from_start && is_on(Alternative::ChangeUnsettledStart) {
-        return false;
-    }
-    let bass = slices[index].bass();
-    let bass_before = index.checked_sub(1).and_then(|i| slices[i].bass());
-    let passes_on = match (bass_before, bass) {
-        (Some(from), Some(to)) => {
-            let step = motion(from, to);
-            let leaves_by_step =
-                is_on(Alternative::ChangeUnsettledStepAny) && matches!(step, Motion::Step(_));
-            to.attacked
-                && from.midi == change.bass
-                && ((change.step != 0 && step == Motion::Step(change.step)) || leaves_by_step)
-        }
-        _ => false,
-    };
-    if !passes_on && report && fires::is_on() {
-        let kind = match (change.from_start, is_held) {
-            (true, _) => "change_unsettled_rules_start",
-            (false, true) => "change_unsettled_rules_held",
-            (false, false) => "change_unsettled_rules_step",
-        };
-        fires::print_chord(kind, slices[index].start, before);
-    }
-    !passes_on
+    Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other: stated.members }))
 }
 
 /// Names the setting through which alone the notes of the slice state another chord against the chord held, if
@@ -187,9 +121,8 @@ pub fn bass_before(
 }
 
 /// Returns why the bass struck where the notes state another chord is no passing or neighbor tone and no pedal
-/// point, if it came to its pitch by neither step nor the same tone; otherwise the direction of its step, up (1)
-/// or down (-1), or 0 where it came from the same tone.
-fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<i8, Ruled> {
+/// point, if it came to its pitch by neither step nor the same tone.
+fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<(), Ruled> {
     let (slices, index) = (context.slices, context.index);
     let after_rest = match sounded_under(context, bass) {
         true => AfterRest::SamePitch,
@@ -217,7 +150,7 @@ fn approach(context: &ChordSliceContext, bass: &SliceNote) -> Result<i8, Ruled> 
         });
     }
     match (is_kept, rests) {
-        (true, _) => Ok(step),
+        (true, _) => Ok(()),
         (false, true) => Err(Ruled::ChangeAfterRest),
         (false, false) => Err(Ruled::ChangeByLeap),
     }
@@ -254,7 +187,7 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
 pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
     let bass = context.slice.bass()?;
     let other = another_chord(context.slice, context.chord, false)?;
-    Some(ChangeInPlay { bass: bass.midi, from_start: true, other, step: 0 })
+    Some(ChangeInPlay { bass: bass.midi, from_start: true, other })
 }
 
 /// Returns whether the notes of the slice bring `chord` back after the other chord, whose members' pitch

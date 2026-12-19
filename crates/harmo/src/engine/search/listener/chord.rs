@@ -5,10 +5,9 @@ use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChordListening;
 use crate::engine::model::{ChordHypothesisId, ChordSegment, HeldBass, KeyHypothesisId};
 use crate::engine::moment::Moment;
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
-use crate::rules::chord::condition::change::{states_rootless, unsettled_at_opening};
+use crate::rules::chord::condition::change::states_rootless;
 use crate::rules::chord::condition::{Ruled, hear};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::chord::line::{line_heard, may_imply};
@@ -41,38 +40,12 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
     let traced = super::trace::is_on();
     let mut culprits_by: HashMap<Heard, Option<super::trace::Culprit>> = HashMap::new();
     let mut culprits = Vec::new();
-    // For each chord hypothesis held, whether a hypothesis carrying it on is heard (`rehear`): the extensions are
-    // proposed before the openings, so this is known before any chord opens after it.
-    let mut goes_on: HashMap<ChordHypothesisId, bool> = HashMap::new();
     for hypothesis in &mut pending.chord.hypotheses {
         let segment = &mut hypothesis.unit;
         let is_opening = segment.start as usize == moment.index;
-        let rehears = is_opening && goes_on.get(&hypothesis.parent) == Some(&false);
         if is_opening && hypothesis.parent != ChordHypothesisId::NONE {
             let previous = &moment.layers.chord.get(hypothesis.parent).unit;
             segment.held_bass = held_bass_by_pitch_class(previous, segment.chord, moment);
-            let unsettled = is_on(Alternative::ChangeUnsettled)
-                && previous.listening.change.is_some_and(|change| {
-                    unsettled_at_opening(
-                        moment.slices,
-                        moment.index,
-                        previous.chord,
-                        change,
-                        segment.chord,
-                        true,
-                    )
-                });
-            if unsettled && rehears && super::fires::is_on() {
-                let at = moment.slices[moment.index].start;
-                super::fires::print("rehear_change", moment.slices[previous.start as usize].start, at, None);
-            }
-            if unsettled && !rehears {
-                ruled.push(Some(Ruled::ChangeUnsettled));
-                if traced {
-                    culprits.push(None);
-                }
-                continue;
-            }
         }
         let before = if is_opening { ChordListening::default() } else { segment.listening };
         let key =
@@ -89,9 +62,6 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
         });
         if let Ok(listening) = result {
             segment.listening = listening;
-        }
-        if !is_opening {
-            *goes_on.entry(hypothesis.parent).or_insert(false) |= result.is_ok();
         }
         ruled.push(result.err());
         if traced {

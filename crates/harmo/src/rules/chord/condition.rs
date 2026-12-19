@@ -39,9 +39,6 @@ pub enum Ruled {
     /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
     /// not return.
     ChangeNotReturned,
-    /// A new chord opens after the chord while another chord the notes state over it is still in play, so that
-    /// it never returned and no bass passed on from under the other chord.
-    ChangeUnsettled,
 }
 
 impl Ruled {
@@ -56,7 +53,6 @@ impl Ruled {
             Ruled::ChangeByLeap => "another chord over a leaping bass",
             Ruled::ChangeAfterRest => "another chord over a bass entering after a rest",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
-            Ruled::ChangeUnsettled => "another chord never settled before the next chord",
         }
     }
 }
