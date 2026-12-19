@@ -27,7 +27,7 @@ const FIXTURES: [&str; 2] = ["cadence.musicxml", "modulation.musicxml"];
 const EARLY_LAG: f64 = 2.0;
 
 pub fn listener_args() -> Args {
-    let words = ["explain", "--listener-state", "1", "--offer-by-states", "1"];
+    let words = ["explain"];
     Args::parse(words.into_iter().map(String::from))
 }
 

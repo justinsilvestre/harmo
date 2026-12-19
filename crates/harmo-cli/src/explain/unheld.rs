@@ -1,7 +1,7 @@
 //! Why no interpretation holds a reading when the readings of a moment are offered: whether an interpretation
 //! held it earlier and how it lost it, or which rule kept it from opening.
 
-use crate::explain::moment::{Moment, UnofferedOutput, best_holder};
+use crate::explain::moment::{Moment, UnofferedOutput};
 use harmo::engine::finding::Explainer;
 use harmo::engine::history::segment_at;
 use harmo::engine::key::hooks::{HeldKey, KeyAdmitContext};
@@ -28,8 +28,7 @@ pub struct NeverHeldOutput {
     /// The last slice after which an interpretation held it, when one did.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_held: Option<PlaceOutput>,
-    /// Whether every interpretation holding it then was held beside the beam, at another level of detail,
-    /// where the search records nothing of what it drops.
+    /// Whether every interpretation holding it then was held beside the beam.
     pub beside_beam: bool,
     /// How the interpretations holding it heard the moment after that slice, when they went on.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -73,13 +72,6 @@ impl Moment<'_> {
             (self.at..until).rev().find_map(|s| self.holders(s, &holds).map(|h| (s, h)))
         {
             let heard = Heard::through(analysis, slices, self.at, last);
-            let pool = OfferPool::heard(&heard).expect("a beam holds the reading");
-            let (holder, rank) =
-                best_holder(&heard, &pool.hypotheses, &holds).expect("a hypothesis holds it");
-            output = UnofferedOutput {
-                status: "never_held",
-                ..self.compared(&heard, (pool.hypotheses[0], holder), rank)
-            };
             never.last_held = Some(self.place(last));
             let beam = heard.latest_beam().expect("a beam holds the reading");
             never.beside_beam = holders.iter().all(|holder| !beam.iter().any(|kept| kept == *holder));
@@ -119,8 +111,7 @@ impl Moment<'_> {
         let (analysis, slices) = (&self.search.analysis, &self.search.slices);
         let before = self.at.checked_sub(1)?;
         let heard = Heard::through(analysis, slices, before, before);
-        let detail = heard.detail(before);
-        let held = heard.latest_beam()?.iter().chain(detail.iter().flat_map(|d| d.iter()));
+        let held = heard.latest_beam()?.iter();
         let key_of = |hypothesis: KeyHypothesisId| {
             let segment = analysis.layers.segment(hypothesis);
             let held = analysis.layers.key_memory.get(hypothesis).after(&segment, slices).held;

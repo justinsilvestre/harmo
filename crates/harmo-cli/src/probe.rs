@@ -1,17 +1,12 @@
 //! The `probe-*` commands: research measures that read the expert labels, each printing what it finds.
 
 pub mod added_keys;
-pub mod both;
 pub mod cadences;
 pub mod drops;
-pub mod fit;
 pub mod key_play;
 pub mod key_signs;
 pub mod layer_offers;
-pub mod lost;
 pub mod nonchord_tones;
-pub mod ranked_low;
-pub mod recovery;
 pub mod texture;
 
 use crate::args::Args;
@@ -20,7 +15,6 @@ use crate::corpus::{expand_sets, load};
 use crate::overrides::load_overrides;
 use harmo::engine::rule::Rule;
 use harmo::engine::ruleset::RuleSet;
-use harmo::rules::default_rules;
 use harmo_bench::runner::{BenchPiece, EvalConfig};
 use serde::Serialize;
 
@@ -39,18 +33,6 @@ pub fn setup(args: &Args, default_set: &str, catalog: Vec<Rule>) -> Result<Setup
     let config = eval_config(args)?;
     let pieces = load(args, &sets)?;
     Ok(Setup { pieces, rules, config })
-}
-
-/// Returns the default rules, with the oracle probe added when `--oracle MODE` is given.
-pub fn catalog_with_oracle(args: &Args) -> Vec<Rule> {
-    let mut catalog = default_rules();
-    if let Some(mode) = args.value("oracle") {
-        catalog.extend_from_slice(harmo_probes::oracle::rules_for(mode));
-    }
-    if let Some(uses) = args.value("expert-context") {
-        catalog.extend(harmo_probes::expert_context::rules_for(uses));
-    }
-    catalog
 }
 
 /// Prints each record as JSON on a line of its own.

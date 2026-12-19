@@ -107,19 +107,18 @@ fn same_readings(a: &OffersOutput, b: &OffersOutput) -> bool {
     a.joint.len() == b.joint.len() && a.joint.iter().zip(&b.joint).all(|(x, y)| x.reading == y.reading)
 }
 
-/// Describes up to three readings offered for a span other than its own reading, each with its score gap.
+/// Describes up to three readings offered for a span other than its own reading.
 fn others(segment: &SegmentOutput, offered: &OffersOutput) -> Vec<String> {
     let others = offered.joint.iter().filter(|offer| offer.reading != segment.reading);
     let describe = |o: &JointOfferOutput| {
-        let level = o.detail.as_ref().map_or(String::new(), |d| format!(", {}", d.segmentation));
         let added = match (o.heard_at_beat, o.recalled, o.merged, o.named_by_evidence) {
-            (true, _, _, _) => ", at the beat",
-            (_, true, _, _) => ", recalled",
-            (_, _, true, _) => ", merged at a new chord",
-            (_, _, _, true) => ", named by the notes",
+            (true, _, _, _) => " (at the beat)",
+            (_, true, _, _) => " (recalled)",
+            (_, _, true, _) => " (merged at a new chord)",
+            (_, _, _, true) => " (named by the notes)",
             _ => "",
         };
-        format!("{}: {} (-{:.1}{level}{added})", o.reading.key, o.reading.figure, o.score_gap)
+        format!("{}: {}{added}", o.reading.key, o.reading.figure)
     };
     others.take(3).map(describe).collect()
 }

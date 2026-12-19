@@ -11,7 +11,6 @@ pub mod summary;
 use super::bootstrap::delay::PieceDelays;
 use super::bootstrap::practical::share_intervals;
 use super::bootstrap::stability::PieceStability;
-use super::calibration::Calibration;
 use super::closure::counts::PieceClosure;
 use super::equivalence::EQUIVALENCES;
 use super::key_status::counts::KeyStatusCounts;
@@ -30,7 +29,6 @@ use super::search_census::SearchCensus;
 use super::shared_reading::SharedReading;
 use super::stability::Stability;
 use harmo::engine::search::timing::SearchTiming;
-use harmo::offers::interpretive_spans::InterpretiveSpans;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -67,12 +65,6 @@ pub struct SetRecord {
     /// How often keys and chords change. Older runs lack it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stability: Option<Stability>,
-    /// How often readings at each score gap match the main analyst, when measured.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub calibration: Option<Calibration>,
-    /// How many spans of the reading ranked first at the end would be marked open at each margin, when measured.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub interpretive_spans: Option<InterpretiveSpans>,
     /// How often the key held at the moment is open, and how often it is right when open and when settled.
     /// Older runs lack it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -166,8 +158,6 @@ fn summarize_set(results: &[PieceResult], name: &str) -> SetRecord {
     let mut agreement: Option<Agreement> = None;
     let mut delays: Option<OfferDelays> = None;
     let mut stability = Stability::default();
-    let mut calibration: Option<Calibration> = None;
-    let mut interpretive: Option<InterpretiveSpans> = None;
     let mut key_status = KeyStatusCounts::default();
     let mut practical = PracticalCounts::default();
     let mut offered = OfferedCounts::default();
@@ -176,12 +166,6 @@ fn summarize_set(results: &[PieceResult], name: &str) -> SetRecord {
         practical.merge(&result.practical);
         stability.merge(&result.stability);
         key_status.merge(&result.key_status);
-        if let Some(piece) = &result.calibration {
-            calibration.get_or_insert_with(Calibration::default).merge(piece);
-        }
-        if let Some(piece) = &result.interpretive_spans {
-            interpretive.get_or_insert_with(InterpretiveSpans::default).merge(piece);
-        }
         if let Some(piece_delays) = &result.offer_delays {
             let merged = delays.get_or_insert_with(Default::default);
             merged.iter_mut().zip(piece_delays).for_each(|(set, piece)| set.merge(piece));
@@ -199,8 +183,6 @@ fn summarize_set(results: &[PieceResult], name: &str) -> SetRecord {
             .map(|d| d.iter().zip(DELAY_LAYERS).map(|(l, layer)| l.summary(layer.feature())).collect()),
         revision_window: quantiles(&members.iter().filter_map(|r| r.revision_window).collect::<Vec<_>>()),
         stability: Some(stability),
-        calibration,
-        interpretive_spans: interpretive,
         key_status: Some(key_status),
         practical: Some(practical),
         practical_intervals: share_intervals(&members.iter().map(|r| &r.practical).collect::<Vec<_>>()),

@@ -1,13 +1,11 @@
 //! Finds each piece's differences from the experts in parallel and merges the results by benchmark set, ranked by frames lost.
 
 use super::alternative_kinds::AlternativeTally;
-use super::beam::diversity::{BeamTally, tally_beam};
 use super::best_offered::{BestOfferedTally, tally_best_offered};
 use super::flows::{FlowTally, tally_flows};
 use super::key::dependence::{KeyDependence, tally_key_dependence};
 use super::key::onset::{OnsetTally, tally_key_onsets};
 use super::key::split::tally::{KeySplitTally, tally_key_split};
-use super::key::survival::{SurvivalTally, tally_key_survival};
 use super::line::tally::{LineTally, tally_lines};
 use super::missed_chord::tally::{MissedTally, tally_missed_chords};
 use super::piece::context::PieceContext;
@@ -30,9 +28,7 @@ pub struct PieceDifferences {
     pub alternatives: AlternativeTally,
     pub errors: ErrorTally,
     pub disagreements: BTreeMap<String, ClassTally>,
-    pub beam: BeamTally,
     pub key_dependence: KeyDependence,
-    pub key_survival: SurvivalTally,
     pub key_onsets: OnsetTally,
     pub missed_chords: MissedTally,
     pub surface: SurfaceTally,
@@ -58,12 +54,10 @@ pub struct SetDifferences {
     pub expert_changes: u64,
     pub engine_changes: u64,
     pub disagreements: Vec<(String, ClassTally)>,
-    pub beam: BeamTally,
     pub key_dependence: KeyDependence,
     /// Music where one pitch class sounds, by texture.
     pub lines: LineTally,
     /// Whether a hypothesis holding the analyst's key survived, on frames with the key wrong.
-    pub key_survival: SurvivalTally,
     /// How soon the analyst's new key is heard where the analyst changes key.
     pub key_onsets: OnsetTally,
     /// Frames under chords that the analyst changes to and the reading ranked first at the end does not hear.
@@ -100,11 +94,9 @@ pub fn find_differences(
             alternatives,
             errors: tally_errors(&context),
             disagreements: tally_disagreements(&context, config),
-            beam: tally_beam(&context.analysis),
             key_dependence: tally_key_dependence(context.main_frames(), &context.top),
-            key_survival: tally_key_survival(&context, &kinds, config.offers.offer_lag),
-            key_onsets: tally_key_onsets(&context, config.offers.offer_lag),
-            missed_chords: tally_missed_chords(&context, &kinds, rules, config),
+            key_onsets: tally_key_onsets(&context, config),
+            missed_chords: tally_missed_chords(&context, &kinds, config),
             surface: tally_surface(&context, &kinds),
             key_split: tally_key_split(&context, &kinds),
             lines: tally_lines(&context, &kinds, config),
@@ -124,9 +116,7 @@ fn summarize_set(differences: &[PieceDifferences], name: &str) -> SetDifferences
         differences.iter().filter(|d| d.sets.iter().any(|s| s == name)).collect();
     let mut errors = ErrorTally::default();
     let mut disagreements = BTreeMap::new();
-    let mut beam = BeamTally::default();
     let mut key_dependence = KeyDependence::default();
-    let mut key_survival = SurvivalTally::default();
     let mut key_onsets = OnsetTally::default();
     let mut missed_chords = MissedTally::default();
     let mut surface = SurfaceTally::default();
@@ -146,13 +136,10 @@ fn summarize_set(differences: &[PieceDifferences], name: &str) -> SetDifferences
         for (class, tally) in &member.disagreements {
             disagreements.entry(class.clone()).or_insert_with(ClassTally::default).merge(tally);
         }
-        beam.merge(&member.beam);
         key_dependence.merge(&member.key_dependence);
-        key_survival.merge(&member.key_survival);
         key_onsets.merge(&member.key_onsets);
         missed_chords.merge(&member.missed_chords);
     }
-    key_survival.finish();
     key_onsets.finish();
     let mut groups: BTreeMap<String, u64> = BTreeMap::new();
     for kind in errors.kinds.values() {
@@ -171,10 +158,8 @@ fn summarize_set(differences: &[PieceDifferences], name: &str) -> SetDifferences
         expert_changes: errors.expert_changes,
         engine_changes: errors.engine_changes,
         disagreements: ranked(disagreements, |t| t.frames),
-        beam,
         key_dependence,
         lines,
-        key_survival,
         key_onsets,
         missed_chords,
         surface,

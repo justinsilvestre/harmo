@@ -18,7 +18,7 @@ use std::path::Path;
 const EARLY_LAG: f64 = 2.0;
 
 fn listener_args() -> Args {
-    let words = ["explain", "--listener-state", "1", "--offer-by-states", "1"];
+    let words = ["explain"];
     Args::parse(words.into_iter().map(String::from))
 }
 

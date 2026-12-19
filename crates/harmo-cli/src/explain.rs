@@ -1,9 +1,7 @@
 //! The `explain` command: the teacher's explanation of the reading of one place in a score, written by the
 //! viewer's own wording code, with the rules, their sources and the places in the code behind it on request.
 
-pub mod merge;
 pub mod moment;
-pub mod path;
 pub mod trace;
 pub mod unheld;
 
@@ -15,7 +13,6 @@ use harmo::output::analysis::{ReadingOutput, reading_output, segment_document};
 use harmo::output::offers::JointOfferOutput;
 use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
-use merge::MergeOutput;
 use moment::{Moment, MomentOutput, UnofferedOutput};
 use serde::Serialize;
 use std::io::Write;
@@ -34,9 +31,6 @@ struct Request<'a> {
     moment: MomentOutput,
     reading: Option<&'a str>,
     unoffered: Option<UnofferedOutput>,
-    /// For a reading offered from a hearing merged away where a new chord began since the moment, how that
-    /// new chord followed another interpretation.
-    merged: Option<MergeOutput>,
     /// How many quarter notes after the moment the readings offered are read, and how many the bench waits.
     lags: Lags,
     /// The readings offered at the listener's own delay, where the readings explained are read later.
@@ -105,7 +99,6 @@ pub fn run(args: &Args) -> Result<(), String> {
         moment: moment_output,
         reading,
         unoffered: (!is_offered).then(|| moment.unoffered(&wanted)),
-        merged: is_offered.then(|| moment.merged_offer(&wanted)).flatten(),
         lags: Lags {
             offer: search.config.offers.offer_lag,
             settled: search.config.offers.settled_lag,
@@ -136,14 +129,6 @@ pub fn run(args: &Args) -> Result<(), String> {
         lines.iter().for_each(|line| println!("{line}"));
         if lines.is_empty() {
             println!("none");
-        }
-    }
-    if args.has("path") {
-        match moment.path_report(&wanted) {
-            Some(lines) => lines.iter().for_each(|line| println!("{line}")),
-            None => println!(
-                "PATH\nNo interpretation holds the reading between the moment and when the readings are offered."
-            ),
         }
     }
     if args.has("trace") {

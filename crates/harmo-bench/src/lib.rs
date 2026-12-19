@@ -2,7 +2,6 @@
 
 pub mod bootstrap;
 pub mod cadence;
-pub mod calibration;
 pub mod checks;
 pub mod closure;
 pub mod committed_key_counts;
