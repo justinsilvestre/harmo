@@ -13,6 +13,7 @@
 //! The orders are checked only with `HARMO_EVIDENCE_TESTS` set, since they are slow.
 
 use crate::common::{Setup, corpus_manifest, is_evidence_run, listener_setup};
+use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo_bench::checks::CHECKS;
@@ -20,7 +21,8 @@ use harmo_bench::headline::figures::{Figure, PieceCounts, Ratio};
 use harmo_bench::offered::contexts::Offer;
 use harmo_bench::offered::lists::OfferedLists;
 use harmo_bench::practical::tally::PieceExperts;
-use harmo_bench::runner::{EvalConfig, PieceResult, evaluate_piece, load_pieces, top_frames};
+use harmo_bench::runner::{BenchPiece, EvalConfig, PieceResult, evaluate_piece, load_pieces, top_frames};
+use rayon::prelude::*;
 use std::collections::BTreeMap;
 
 /// Pieces with two experts, so that figures 3 and 4 are judged, and a textbook modulation.
@@ -69,19 +71,24 @@ fn one_reading_offered_at_each_moment_is_judged_as_the_sequence_of_them() {
     assert!(errors.is_empty(), "pieces failed to load: {errors:?}");
     let (rules, offers) = listener_setup();
     let config = EvalConfig { offers, ..EvalConfig::default() };
+    let differences: Vec<String> =
+        pieces.par_iter().flat_map_iter(|piece| sequence_differences(piece, &rules, &config)).collect();
+    assert!(differences.is_empty(), "judged as offered and as a sequence:\n{}", differences.join("\n"));
+}
+
+/// The frames of `piece` where the reading ranked first, judged as offered, gets other verdicts than as a sequence.
+fn sequence_differences(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<String> {
+    let top = top_frames(&analyze(&piece.slices, rules, &config.offers.engine), piece);
+    let experts = PieceExperts::new(piece, config);
+    let offered = experts.offered_verdicts(&Offer::sequence(&top));
+    let sequence = experts.sequence_verdicts(&top);
     let mut differences = Vec::new();
-    for piece in &pieces {
-        let top = top_frames(&analyze(&piece.slices, &rules, &config.offers.engine), piece);
-        let experts = PieceExperts::new(piece, &config);
-        let offered = experts.offered_verdicts(&Offer::sequence(&top));
-        let sequence = experts.sequence_verdicts(&top);
-        for (frame, (offered, sequence)) in offered.iter().zip(&sequence).enumerate() {
-            if offered.first() != sequence.as_ref() {
-                differences.push(format!("{} {frame}: {offered:?} against {sequence:?}", piece.id));
-            }
+    for (frame, (offered, sequence)) in offered.iter().zip(&sequence).enumerate() {
+        if offered.first() != sequence.as_ref() {
+            differences.push(format!("{} {frame}: {offered:?} against {sequence:?}", piece.id));
         }
     }
-    assert!(differences.is_empty(), "judged as offered and as a sequence:\n{}", differences.join("\n"));
+    differences
 }
 
 fn assert_order_free(setup: Setup) {

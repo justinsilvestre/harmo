@@ -15,3 +15,11 @@ roxmltree = { version = "0.21.2", default-features = false }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 zip = { version = "9.8.2", default-features = false, features = ["deflate"] }
+
+# The profile the pre-commit tests run in: optimized, since every test runs the search, with the debug assertions
+# and overflow checks of a debug build kept.
+[profile.checked]
+inherits = "release"
+debug-assertions = true
+overflow-checks = true
+incremental = true
