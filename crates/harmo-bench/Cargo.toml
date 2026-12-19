@@ -46,6 +46,12 @@ path = "tests/listener_pedal_rest.rs"
 name = "listener_change_triad"
 path = "tests/listener_change_triad.rs"
 
+# A seventh above the root counted as the chord's only in a seventh chord the sources name, alone in its process
+# for the same reason.
+[[test]]
+name = "listener_change_seventh_quality"
+path = "tests/listener_change_seventh_quality.rs"
+
 [[test]]
 name = "listener_upper_pedal"
 path = "tests/listener_upper_pedal.rs"
