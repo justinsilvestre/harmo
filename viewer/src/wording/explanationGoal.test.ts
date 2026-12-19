@@ -20,8 +20,6 @@ function goalReached(slice = 4, conditions: Condition[] = []): RuleFinding {
     slice,
     values,
     conditions,
-    raw: 1,
-    weighted: 0.75,
   };
 }
 
@@ -156,13 +154,13 @@ test("a question about a new chord says nothing of the goal the chord going on r
 });
 
 test("the key a reading's goal is heard in favours it", () => {
-  const signature = { rule: "key.signature", kind: "signature", slice: 4, raw: 0, weighted: 0 };
+  const signature = { rule: "key.signature", kind: "signature", slice: 4 };
   const offers = [
     heard(["C", "I"], awaited("V7"), [goalReached()]),
     heard(["G", "IV"], awaited("V7"), [signature], "G"),
   ];
   const section = explanation(inputOf(offers)).find((s) => s.title === "C major or G major?");
   expect(section?.sentences.map((s) => s.text)).toContain(
-    "In C, this chord is the goal of the dominant V⁷ at m. 1, beat 4.",
+    "On the other side, in C, this chord is the goal of the dominant V⁷ at m. 1, beat 4.",
   );
 });

@@ -15,12 +15,6 @@ export function section(
   ]);
 }
 
-/** Writes a number with its sign, using a true minus sign. */
-export function signed(value: number, digits = 2): string {
-  const text = Math.abs(value).toFixed(digits);
-  return value < 0 ? `−${text}` : `+${text}`;
-}
-
 /** Builds the line that names a reading's chord as a chord symbol and in words, whatever key it is read in. */
 export function chordLine(reading: Reading): HTMLElement | null {
   if (reading.root === undefined) return null;

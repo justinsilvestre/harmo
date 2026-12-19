@@ -26,8 +26,6 @@ function nonchord(name: string, midi: number, onset: number, stepped: boolean): 
     conditions: [
       stepped ? { name: "passing_tone", bears: "for" } : { name: "no_kind", bears: "against" },
     ],
-    raw: 1,
-    weighted: 1,
   };
   return {
     finding,

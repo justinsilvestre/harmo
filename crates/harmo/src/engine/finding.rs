@@ -32,10 +32,9 @@ pub struct Finding {
     /// The conditions of the rule that applied, such as `followed_by_step`, each with the way it bears on the reading.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub conditions: Vec<Condition>,
-    /// The finding's share of the rule's unweighted evidence.
+    /// The finding's share of the rule's evidence.
+    #[serde(skip)]
     pub raw: f32,
-    /// The finding's share of the rule's weighted contribution, filled in by the trace.
-    pub weighted: f32,
 }
 
 impl Finding {
@@ -49,7 +48,6 @@ impl Finding {
             values: BTreeMap::new(),
             conditions: Vec::new(),
             raw,
-            weighted: 0.0,
         }
     }
 

@@ -23,11 +23,9 @@ fn status(open: bool) -> KeyStatusOutput {
     let rival = RivalKeyOutput {
         key: "C".into(),
         reading: reading("C", "V7"),
-        score_gap: 0.04,
         rivalry: KeyRivalry::Scope,
         parted: Some(39.0),
         parted_measure: Some("14".into()),
-        evidence: vec![],
     };
     KeyStatusOutput {
         open,

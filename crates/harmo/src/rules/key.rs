@@ -8,8 +8,6 @@ pub mod entry;
 pub mod group_boundary;
 pub mod held;
 pub mod in_play;
-#[cfg(test)]
-mod melody_scale;
 pub mod modal_minor;
 pub mod mode;
 pub mod modulation;

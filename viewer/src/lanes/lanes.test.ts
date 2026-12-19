@@ -24,11 +24,9 @@ const open = {
   rival: {
     key: "G",
     reading: reading("G", "V7/IV"),
-    score_gap: 0.1,
     rivalry: "scope" as const,
     parted: 4,
     parted_measure: "2",
-    evidence: [],
   },
 };
 const contested = segment(4, 5, "V7/IV", {

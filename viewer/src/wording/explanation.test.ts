@@ -270,25 +270,19 @@ test("the change of hearing at K. 545/i, m. 17 is told as a story in musical ord
   const repeat = texts.indexOf("Then, in m. 17, the music repeats m. 15, and the F♯ comes back.");
   const reason = texts.indexOf("In C major the D chords of mm. 15 and 17 would each be borrowed.");
   const outcome = texts.findIndex((text) =>
-    text.startsWith("The hearing turns from C major to G major there, even though"),
+    text.startsWith("The hearing turns from C major to G major there"),
   );
   expect(repeat).toBeGreaterThan(-1);
   expect(reason).toBeGreaterThan(repeat);
   expect(outcome).toBeGreaterThan(reason);
 });
 
-test("the key section of K. 545/i, m. 15 keeps the strongest reason on each side in its text and folds the rest", () => {
+test("the key section of K. 545/i, m. 15 gives what a rule found in only one of the keys", () => {
   const key = explanation(inputFor(MOMENTS.k545!)).find(
     (section) => section.title === "C major or G major?",
   );
-  const texts = key!.sentences.filter((s) => !s.more).map((s) => s.text);
+  const texts = key!.sentences.map((s) => s.text);
   expect(texts).toContain("Hearing G major means a change of key from C major.");
-  expect(texts).toContain(
-    "On the other side, the F♯ in m. 15 belongs to G major but not to C major.",
-  );
-  expect(key!.sentences.filter((s) => s.more).map((s) => s.text)).toContain(
-    "The key signature, with no sharps or flats, names C major.",
-  );
 });
 
 test("without hindsight an explanation says nothing of what later music did", () => {

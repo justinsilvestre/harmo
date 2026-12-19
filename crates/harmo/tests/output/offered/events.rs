@@ -5,7 +5,7 @@ use harmo::output::offered::moments::OfferedMoment;
 use harmo::output::phrases::PlaceOutput;
 
 fn hearer(rank: usize) -> OfferedHearer {
-    OfferedHearer { rank, key: "C".into(), figure: "I".into(), score_gap: rank as f32 }
+    OfferedHearer { rank, key: "C".into(), figure: "I".into() }
 }
 
 fn place(slice: usize) -> PlaceOutput {

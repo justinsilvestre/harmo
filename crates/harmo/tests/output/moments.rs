@@ -1,12 +1,10 @@
 use harmo::engine::path::SegmentReading;
 use harmo::engine::path::settled_segments;
-use harmo::engine::rule::Topic;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::ruleset::Weights;
 use harmo::engine::search::Analysis;
 use harmo::engine::search::analyze;
 use harmo::engine::test_layers::slice_of;
-use harmo::engine::trace::Contribution;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::output::moments::*;
@@ -38,7 +36,7 @@ fn revised_moments() -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
 fn moments_of(slices: Vec<Slice>) -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
     let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
     let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
-    let moments = moments_output(&analysis, &MomentContext { slices: &slices, rules: &rules });
+    let moments = moments_output(&analysis, &slices);
     (slices, analysis, moments)
 }
 
@@ -49,16 +47,6 @@ fn kept(analysis: &Analysis, slices: &[Slice], moments: &[MomentOutput]) -> Vec<
         top.iter().any(|t| t.start == held.start && t.reading == held.reading && t.end >= held.end)
     };
     moments.iter().flat_map(|moment| &moment.segments).map(is_kept).collect()
-}
-
-/// Removes the traces, to compare held segments by place and reading only.
-fn without_traces(readings: Vec<Vec<HeldSegmentOutput>>) -> Vec<Vec<HeldSegmentOutput>> {
-    let bare = |segment: HeldSegmentOutput| HeldSegmentOutput { trace: None, ..segment };
-    readings.into_iter().map(|reading| reading.into_iter().map(bare).collect()).collect()
-}
-
-fn contribution(rule: &'static str, weighted: f32) -> Contribution {
-    Contribution { rule, hook: "chord_slice", topic: Topic::Chord, raw: weighted, weighted }
 }
 
 /// Rebuilds the reading held at each moment as a consumer of the document does:
@@ -91,13 +79,13 @@ fn each_moment_rebuilds_the_reading_of_the_best_hypothesis_of_its_beam() {
     let (slices, analysis, moments) = cadence_moments();
     let expected: Vec<Vec<HeldSegmentOutput>> =
         Heard::moments(&analysis, &slices, 0.0).map(|heard| held_segments(&heard.held_reading())).collect();
-    assert_eq!(without_traces(rebuild(&moments)), expected);
+    assert_eq!(rebuild(&moments), expected);
 }
 
 #[test]
 fn the_last_moment_rebuilds_the_top_reading() {
     let (slices, analysis, moments) = cadence_moments();
-    let readings = without_traces(rebuild(&moments));
+    let readings = rebuild(&moments);
     assert_eq!(readings.last().unwrap(), &held_segments(&settled_segments(&analysis, &slices)));
 }
 
@@ -113,23 +101,4 @@ fn a_moment_lists_only_the_segments_that_changed() {
 fn the_listener_may_hold_a_segment_that_the_top_reading_drops() {
     let (slices, analysis, moments) = revised_moments();
     assert!(kept(&analysis, &slices, &moments).iter().any(|&kept| !kept));
-}
-
-#[test]
-fn every_listed_segment_has_its_trace_as_held_then() {
-    let (_, _, moments) = revised_moments();
-    assert!(moments.iter().flat_map(|moment| &moment.segments).all(|held| held.trace.is_some()));
-}
-
-#[test]
-fn a_rules_share_sums_its_hooks() {
-    let trace = [contribution("a", 1.0), contribution("b", -0.5), contribution("a", 0.25)];
-    assert_eq!(shares_by_rule(&trace)[0], RuleShareOutput { rule: "a", weighted: 1.25 });
-}
-
-#[test]
-fn rules_whose_share_is_zero_are_left_out() {
-    let trace =
-        [contribution("a", 1.0), contribution("b", 0.0), contribution("c", 0.5), contribution("c", -0.5)];
-    assert_eq!(shares_by_rule(&trace).len(), 1);
 }

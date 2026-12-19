@@ -3,7 +3,7 @@ import { readingName } from "./explanationNotes";
 import type { Question, QuestionKind } from "./explanationQuestions";
 import type { ExplanationInput, ExplanationSection, Located, Sentence } from "./explanationTypes";
 import { because, findingsOf, sentence } from "./explanationTypes";
-import { amountWords, findingWords } from "./findingWords";
+import { findingWords } from "./findingWords";
 
 /**
  * The rules whose findings the explanation words in its own way. The findings of any other rule, such as a
@@ -71,14 +71,14 @@ function bearsOn(rule: string, kind: QuestionKind): boolean {
   return (BEARS_ON[rule.split(".")[0]!] ?? []).includes(kind);
 }
 
-/** Says how much a rule counts for each of two readings, with its summary or principle, where the two differ. */
+/** Says how many findings a rule has in each of two readings, with its summary or principle, where the counts differ. */
 function comparison(input: ExplanationInput, rule: string, offers: [number, number]): Sentence[] {
   const found = offers.map((offer) => findingsOf(input, offer, rule));
-  const [first, second] = found.map((list) => list.reduce((sum, f) => sum + f.finding.weighted, 0));
-  if (Math.abs(first! - second!) < 1e-6) return [];
+  if (found[0]!.length === found[1]!.length) return [];
   const name = (offer: number) => readingName(input.offers[offer]!.reading);
-  const other = amountWords(second!, name(offers[1])).replace(/^counts /, "");
-  const text = `${rule} ${amountWords(first!, name(offers[0]))} and ${other}.`;
+  const count = (list: Located[]) =>
+    list.length === 1 ? "one finding" : `${list.length} findings`;
+  const text = `${rule} found ${count(found[0]!)} in ${name(offers[0])} and ${count(found[1]!)} in ${name(offers[1])}.`;
   const item = sentence(text, found.flat());
   return [{ ...withReason(input, item, found.flat()[0]!), more: true }];
 }
@@ -90,13 +90,12 @@ function withReason(input: ExplanationInput, item: Sentence, located: Located): 
   return stated.why ? stated : because(input, item, rule, SUMMARY_IF_NO_PRINCIPLE);
 }
 
-/** Says how much a rule counts in all for the inspected reading, then what it found, finding by finding. */
+/** Says how many findings a rule has in the inspected reading, then what it found, finding by finding. */
 function ruleSentences(input: ExplanationInput, found: Located[]): Sentence[] {
   const rule = found[0]!.finding.rule;
-  const total = found.reduce((sum, f) => sum + f.finding.weighted, 0);
   const reading = readingName(found[0]!.reading);
   const count = found.length === 1 ? "one finding" : `${found.length} findings`;
-  const head = sentence(`In all, ${rule} ${amountWords(total, reading)}, from ${count}.`, found);
+  const head = sentence(`${rule} found ${count} in ${reading}.`, found);
   const each = found
     .slice(0, MOST_FINDINGS)
     .map((f) => sentence(findingWords(input, f), [f], f.finding.found_notes ?? []));

@@ -18,9 +18,6 @@ import {
   sentence,
 } from "./explanationTypes";
 
-/** The smallest difference in a rule's contribution that counts as favouring one key. */
-const FAVOURS = 0.005;
-
 /** The rules whose findings can favour one key over another, in the order their sentences are given. */
 const KEY_RULES = [
   "key.segment_profile",
@@ -161,7 +158,7 @@ function chordName(reading: Reading): string {
   return noteWords(reading.root ?? reading.chord);
 }
 
-/** Sums a rule's weighted findings over the slices that both offers' segments cover. */
+/** Returns a rule's findings that start in the slices that both offers' segments cover. */
 function sharedSum(
   input: ExplanationInput,
   offer: number,
@@ -172,14 +169,6 @@ function sharedSum(
     const first = located.finding.slice ?? 0;
     return first >= shared[0] && first <= shared[1];
   });
-}
-
-/** Returns the share of a finding's weight that falls within the shared slices. */
-function weightWithin(located: Located, shared: [number, number]): number {
-  const first = located.finding.slice ?? 0;
-  const last = (located.finding.values?.last_slice as number | undefined) ?? first;
-  const covered = Math.min(last, shared[1]) - Math.max(first, shared[0]) + 1;
-  return (located.finding.weighted * Math.max(0, covered)) / (last - first + 1);
 }
 
 /** The slices that both offers' findings cover. */
@@ -195,7 +184,7 @@ function sharedSlices(input: ExplanationInput, offers: [number, number]): [numbe
   return [Math.max(a[0], b[0]), Math.min(a[1], b[1])];
 }
 
-/** Writes what a rule found that favours one of the two keys, and which, if its findings differ. */
+/** Writes what a rule found in only one of the two keys, and which, as what favours that key. */
 function favourSentence(
   input: ExplanationInput,
   offers: [number, number],
@@ -203,10 +192,8 @@ function favourSentence(
 ): { side: number; sentence: Sentence; from: Located[]; size: number }[] {
   const shared = sharedSlices(input, offers);
   const found = offers.map((offer) => sharedSum(input, offer, rule, shared));
-  const sums = found.map((list) => list.reduce((sum, l) => sum + weightWithin(l, shared), 0));
-  const difference = sums[0]! - sums[1]!;
-  if (Math.abs(difference) < FAVOURS) return [];
-  const side = difference > 0 ? 0 : 1;
+  const side = favouredSide(rule, found);
+  if (side === undefined) return [];
   const from = [...found[0]!, ...found[1]!];
   const keys = offers.map((offer) => input.offers[offer]!.reading.key);
   const worded =
@@ -221,7 +208,22 @@ function favourSentence(
   const [text, about] =
     typeof worded === "string" ? [worded, PRINCIPLE_OF[rule] ?? ""] : [worded.text, worded.about];
   const made = because(input, sentence(text, from), rule, about);
-  return [{ side, sentence: made, from, size: difference }];
+  return [{ side, sentence: made, from, size: from.length }];
+}
+
+/**
+ * Tells which of two offers a rule's findings favour: the one that has them and the other does not, or, for the
+ * rule on leaving a key, the one with a finding that bears out the change and not the one with a finding that
+ * charges it. A rule that found something in both or in neither favours neither.
+ */
+function favouredSide(rule: string, found: Located[][]): number | undefined {
+  if (rule === "key.held_departure") {
+    const bearsOut = (list: Located[]) => list.some((l) => l.finding.kind === "borne_out");
+    const charges = (list: Located[]) => list.some((l) => l.finding.kind !== "borne_out");
+    return [0, 1].find((side) => bearsOut(found[side]!) || charges(found[1 - side]!));
+  }
+  if (found[0]!.length > 0 === found[1]!.length > 0) return undefined;
+  return found[0]!.length > 0 ? 0 : 1;
 }
 
 /** The principle each key rule's sentence gives as its reason, for the rules whose sentence has one kind. */

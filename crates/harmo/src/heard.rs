@@ -14,11 +14,10 @@ use crate::engine::key::contexts::KeyHistory;
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::merged::MergedHearings;
 use crate::engine::model::{Function, KeyHypothesisId, KeySegment};
-use crate::engine::path::{SegmentReading, segment_covering, segments_ending_after, segments_of};
+use crate::engine::path::{SegmentReading, parted_at, segment_covering, segments_ending_after, segments_of};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Analysis;
-use crate::engine::trace::difference::{RuleDifference, trace_difference};
-use crate::engine::trace::{Contribution, trace_findings, trace_segment};
+use crate::engine::trace::trace_findings;
 use crate::memory::bass::BassMemory;
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::KeysNow;
@@ -35,8 +34,8 @@ use crate::theory::label::Label;
 pub struct Heard<'a> {
     analysis: &'a Analysis,
     slices: &'a [Slice],
-    /// The slices the search read, which only `trace` and `trace_difference` pass on, so that they score
-    /// each rule again as the search scored it (see `trace`).
+    /// The slices the search read, which only `findings` and `parted` pass on, so that each rule runs again as the
+    /// search ran it (see `findings`).
     searched: &'a [Slice],
     now: usize,
     /// Whether the last slice heard ends the piece, so that the listener knows the music to be over.
@@ -267,29 +266,18 @@ impl<'a> Heard<'a> {
         (!is_first).then(|| KeyHistory::new(layers, self.slices, previous).remembered())
     }
 
-    /// Each rule's contribution to a segment of a hypothesis heard, as the search scored it. The search
-    /// gave its rules the whole score, and each rule keeps to the music up to two quarter notes past the
-    /// slice it scores, so a trace scores them again on the same slices.
-    pub fn trace(&self, rules: &RuleSet, segment: &SegmentReading) -> Vec<Contribution> {
-        self.stored(segment.hypothesis);
-        trace_segment(self.analysis, self.searched, rules, segment)
-    }
-
-    /// What the rules that report findings found in a segment of a hypothesis heard by now (see `trace`).
+    /// What the rules that report findings found in a segment of a hypothesis heard by now. The search gave its
+    /// rules the whole piece, and each rule keeps to the music up to two quarter notes past the slice it reads,
+    /// so the rules run again on the same slices.
     pub fn findings(&self, rules: &RuleSet, segment: &SegmentReading) -> Vec<Finding> {
         let last = self.stored(segment.hypothesis);
         trace_findings(&self.analysis.layers, (self.searched, segment.slices), rules, last)
     }
 
-    /// The rules that score two hypotheses heard differently, and when their readings parted, from their
-    /// traces (see `trace`).
-    pub fn trace_difference(
-        &self,
-        rules: &RuleSet,
-        (first, second): (KeyHypothesisId, KeyHypothesisId),
-    ) -> (Vec<RuleDifference>, Option<f64>) {
+    /// Where the readings of two hypotheses heard part (see `parted_at`).
+    pub fn parted(&self, (first, second): (KeyHypothesisId, KeyHypothesisId)) -> Option<f64> {
         let pair = (self.stored(first), self.stored(second));
-        trace_difference(self.analysis, self.searched, rules, pair)
+        parted_at(self.analysis, self.searched, pair)
     }
 
     fn checked(&self, slice: usize) -> usize {

@@ -9,7 +9,6 @@ pub mod moments;
 pub mod offered;
 pub mod offers;
 pub mod phrases;
-pub mod rank_history;
 pub mod remembered;
 pub mod revision;
 pub mod slices;

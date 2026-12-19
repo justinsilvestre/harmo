@@ -4,7 +4,6 @@
 
 use crate::analyze::ScoreSearch;
 use crate::explain::unheld::NeverHeldOutput;
-use harmo::engine::history::{ReadingHistory, rank_histories};
 use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::path::SegmentReading;
 use harmo::heard::Heard;
@@ -15,7 +14,6 @@ use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::offered_holders;
 use harmo::output::analysis::ReadingOutput;
 use harmo::output::offers::{OfferContext, OffersOutput, offers_output};
-use harmo::output::rank_history::HistoryContext;
 use harmo::output::revision::{RevisionContext, RevisionOutput, revisions_output};
 use harmo::score::model::Score;
 use harmo::score::slicing::measure_at;
@@ -67,16 +65,14 @@ impl Moment<'_> {
     /// Returns the readings offered for the moment's slice, and how the hearing of the slice came round to
     /// the reading of `segment`, the span ranked first at the end that holds it.
     pub fn output(&self, segment: &SegmentReading) -> MomentOutput {
-        let (histories, history) = self.histories();
         let heard = self.heard();
-        let offered = offers_output(&self.offer_context(&heard, &history, &histories));
+        let offered = offers_output(&self.offer_context(&heard));
         let from_moment = SegmentReading {
             slices: (self.at, segment.slices.1),
             start: self.search.slices[self.at].start,
             ..segment.clone()
         };
-        let revisions =
-            revisions_output(&self.revision_context(), &from_moment, &histories, offered.beam_slice);
+        let revisions = revisions_output(&self.revision_context(), &from_moment, offered.beam_slice);
         MomentOutput { slice: self.at, time: from_moment.start, offered, revisions }
     }
 
@@ -89,9 +85,8 @@ impl Moment<'_> {
     pub fn offered_after(&self, lag: f64) -> Vec<ReadingOutput> {
         let search = self.search;
         let heard = Heard::at(&search.analysis, &search.slices, self.at, lag);
-        let (histories, history) = self.histories();
         let config = OfferConfig { offer_lag: lag, ..search.config.offers.clone() };
-        let context = OfferContext { config: &config, ..self.offer_context(&heard, &history, &histories) };
+        let context = OfferContext { config: &config, ..self.offer_context(&heard) };
         offers_output(&context).joint.into_iter().map(|offer| offer.reading).collect()
     }
 
@@ -128,25 +123,9 @@ impl Moment<'_> {
         Heard::at(&self.search.analysis, &self.search.slices, self.at, self.search.config.offers.offer_lag)
     }
 
-    fn histories(&self) -> (Vec<ReadingHistory>, HistoryContext<'_>) {
+    fn offer_context<'b>(&'b self, heard: &'b Heard<'b>) -> OfferContext<'b> {
         let search = self.search;
-        let context = HistoryContext {
-            at: self.at,
-            score: self.score,
-            slices: &search.slices,
-            analysis: &search.analysis,
-        };
-        (rank_histories(&search.analysis, self.at), context)
-    }
-
-    fn offer_context<'b>(
-        &'b self,
-        heard: &'b Heard<'b>,
-        history: &'b HistoryContext<'b>,
-        histories: &'b [ReadingHistory],
-    ) -> OfferContext<'b> {
-        let search = self.search;
-        OfferContext { heard, history, histories, rules: &search.rules, config: &search.config.offers }
+        OfferContext { heard, score: self.score, rules: &search.rules, config: &search.config.offers }
     }
 
     fn revision_context(&self) -> RevisionContext<'_> {

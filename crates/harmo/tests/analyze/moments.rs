@@ -32,13 +32,6 @@ fn the_last_moment_rebuilds_the_spans_of_the_top_reading() {
 }
 
 #[test]
-fn every_listed_segment_gives_the_rules_behind_it_as_held_then() {
-    let document = fixture_document("cadence");
-    let listed = list(&document, "moments").iter().flat_map(|moment| list(moment, "segments"));
-    assert!(listed.into_iter().all(|segment| segment["trace"].is_array()));
-}
-
-#[test]
 fn the_committed_key_is_given_from_the_first_slice() {
     let document = fixture_document("cadence");
     let first = &list(&document, "committed_keys")[0];

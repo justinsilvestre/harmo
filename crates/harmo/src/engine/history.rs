@@ -1,15 +1,9 @@
-//! Tracks how readings' standing in the layers' rankings changes as the music unfolds.
+//! The readings that a hypothesis gives an earlier slice, looked up along its path.
 
-pub mod rank;
-
-use super::model::{ChordHypothesisId, ChordSegment, Function, KeyHypothesisId, KeySegment, Reading};
+use super::model::{ChordHypothesisId, KeyHypothesisId, KeySegment, Reading};
 use super::search::Analysis;
-use crate::engine::history::rank::{RankHistory, follow, follow_each};
 use crate::pitch::Tpc;
 use crate::theory::chord::Chord;
-
-/// The rank history of one whole reading of a slice (its chord and function), followed through the beam.
-pub type ReadingHistory = RankHistory<Reading, Function>;
 
 /// The chord layer's reading of a slice: its chord, and the spelling of the bass that its segment ends with,
 /// or has heard so far if the segment is still open.
@@ -17,37 +11,6 @@ pub type ReadingHistory = RankHistory<Reading, Function>;
 pub struct ChordReading {
     pub chord: Chord,
     pub bass: Tpc,
-}
-
-/// The rank histories of each layer's readings of one slice, each followed through its own layer's rankings.
-pub struct LayerRankHistories {
-    pub chord: Vec<RankHistory<ChordReading, ChordSegment>>,
-    /// The key layer's histories, which record why a function left the beam.
-    pub key: Vec<RankHistory<Function, Function>>,
-}
-
-/// Follows every reading that the beam holds for slice `at` through the later beams,
-/// in order of their rank at `at`.
-pub fn rank_histories(analysis: &Analysis, at: usize) -> Vec<ReadingHistory> {
-    let reading_of =
-        |hypothesis| reading_at(analysis, hypothesis, at).expect("a hypothesis covers its own slice");
-    follow(&analysis.layers.key, at, reading_of, |_, _, _| None)
-}
-
-/// Follows each layer's readings of slice `at` through that layer's later rankings.
-pub fn layer_rank_histories(analysis: &Analysis, at: usize) -> LayerRankHistories {
-    let chord_reading_of = |hypothesis| {
-        let reading =
-            chord_reading_at(analysis, hypothesis, at).expect("a chord hypothesis covers the slice");
-        (reading, analysis.layers.chord.get(hypothesis).unit.start as usize > at)
-    };
-    let function_of = |hypothesis| {
-        segment_at(analysis, hypothesis, at).expect("a hypothesis covers its own slice").function
-    };
-    LayerRankHistories {
-        chord: follow_each(&analysis.layers.chord, at, chord_reading_of),
-        key: follow(&analysis.layers.key, at, function_of, |_, _, _| None),
-    }
 }
 
 /// Returns the reading that the hypothesis ending at `hypothesis` assigns to slice `at`.

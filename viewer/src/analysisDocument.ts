@@ -155,7 +155,7 @@ export interface Condition {
   bears: "for" | "against" | "neither";
 }
 
-/** What a rule found in a segment as it scored it, with its share of the rule's contribution. */
+/** What a rule found in a segment. */
 export interface RuleFinding {
   rule: string;
   kind: string;
@@ -163,8 +163,6 @@ export interface RuleFinding {
   found_notes?: FoundNote[];
   values?: Record<string, unknown>;
   conditions?: Condition[];
-  raw: number;
-  weighted: number;
 }
 
 /** A segment that follows an offered reading's segment in the same hypothesis, as heard by then. */
@@ -174,10 +172,9 @@ export interface FollowingSegment {
   findings: RuleFinding[];
 }
 
-/** One rule's share of the gap between a new hearing and the old one since they parted, with what it found in each. */
+/** A rule that found something in the new hearing or the old one since they parted, with what it found in each. */
 export interface RevisionRule {
   rule: string;
-  amount: number;
   to: RuleFinding[];
   from: RuleFinding[];
 }

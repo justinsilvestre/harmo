@@ -15,8 +15,6 @@ function located(finding: Partial<RuleFinding>): Located {
   const whole: RuleFinding = {
     rule: "key.trial",
     kind: "melody_note",
-    raw: 2,
-    weighted: 0.1,
     ...finding,
   };
   return {
@@ -28,20 +26,20 @@ function located(finding: Partial<RuleFinding>): Located {
 
 const NOTE = { slice: 0, name: "F4", midi: 65, onset: 0, part: 0, melody: true, role: "in_scale" };
 
-test("a finding names its place, notes with their roles, values and amount", () => {
+test("a finding names its place, notes with their roles, and values", () => {
   const finding = { slice: 0, found_notes: [NOTE], values: { degree: "3" } };
   expect(findingWords(INPUT, located(finding))).toBe(
-    "At m. 3, beat 1, key.trial found a melody note: F4 in the melody, as in scale, with degree 3. It counts 0.1 for i in d (2 before its weight).",
+    "At m. 3, beat 1, key.trial found a melody note: F4 in the melody, as in scale, with degree 3.",
   );
 });
 
-test("a finding against the reading gives the conditions that bear for it as concessions", () => {
+test("a finding gives the conditions that bear for the reading as reasons and the others as concessions", () => {
   const conditions = [
     { name: "outside_scale", bears: "against" as const },
     { name: "on_beat", bears: "for" as const },
   ];
-  expect(findingWords(INPUT, located({ weighted: -0.1, raw: -2, conditions }))).toBe(
-    "The rule key.trial found a melody note. It counts 0.1 against i in d (-2 before its weight), since “outside scale” applied, although “on beat” applied.",
+  expect(findingWords(INPUT, located({ conditions }))).toBe(
+    "The rule key.trial found a melody note, since “on beat” applied, although “outside scale” applied.",
   );
 });
 

@@ -19,11 +19,10 @@ impl CadenceReading {
     }
 }
 
-/// A cadence reading of an arrival, or no cadence, with the score gap of the best hypothesis implying it.
+/// A cadence reading of an arrival, or no cadence.
 #[derive(Serialize, Clone, PartialEq, Debug)]
 pub struct Ranked {
     pub cadence: Option<CadenceReading>,
-    pub score_gap: f32,
     /// Where the reading's cadence arrives, when that is not where the held cadence arrives.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub time: Option<f64>,
@@ -36,40 +35,19 @@ pub struct Ranked {
 
 impl Ranked {
     /// A reading that another hypothesis of the beam implies for the same arrival.
-    pub fn implied(cadence: Option<CadenceReading>, score_gap: f32, trace: Vec<Finding>) -> Ranked {
-        Ranked { cadence, score_gap, time: None, within_reading: false, trace }
+    pub fn implied(cadence: Option<CadenceReading>, trace: Vec<Finding>) -> Ranked {
+        Ranked { cadence, time: None, within_reading: false, trace }
     }
 }
 
-/// The ranking of one arrival's cadence readings against the reading the reading ranked first at the end holds.
-#[derive(PartialEq, Debug)]
-pub struct Ranking {
-    /// The score gap of the held reading, when some hypothesis implies it.
-    pub own_gap: Option<f32>,
-    /// The other readings, smallest gap first.
-    pub alternatives: Vec<Ranked>,
-}
-
-/// Ranks the readings that hypotheses imply, each given with its hypothesis's score gap: each reading once, at its
-/// smallest gap, smallest first.
-pub fn rank_alternatives(implied: &[Ranked], held: Option<CadenceReading>) -> Ranking {
+/// Returns the readings that hypotheses imply other than the held one, each once, as the first hypothesis implying
+/// it gives it, in the order of the hypotheses.
+pub fn rank_alternatives(implied: &[Ranked], held: Option<CadenceReading>) -> Vec<Ranked> {
     let mut ranked: Vec<Ranked> = Vec::new();
-    let mut by_gap = implied.to_vec();
-    by_gap.sort_by(|a, b| a.score_gap.total_cmp(&b.score_gap));
-    for reading in by_gap {
+    for reading in implied.iter().filter(|r| r.cadence != held) {
         if !ranked.iter().any(|r| r.cadence == reading.cadence) {
-            ranked.push(reading);
+            ranked.push(reading.clone());
         }
     }
-    let own_gap = ranked.iter().find(|r| r.cadence == held).map(|r| r.score_gap);
-    let others = ranked.into_iter().filter(|r| r.cadence != held);
-    Ranking { own_gap, alternatives: others.collect() }
-}
-
-/// Puts the readings that the held cadence's own key reading may make first among the alternatives, at the
-/// held cadence's score gap, in the order its rules rank them.
-pub fn with_readings_within(ranking: Ranking, within: Vec<Ranked>) -> Ranking {
-    let mut alternatives = within;
-    alternatives.extend(ranking.alternatives);
-    Ranking { own_gap: ranking.own_gap, alternatives }
+    ranked
 }

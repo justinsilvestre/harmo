@@ -1,7 +1,5 @@
 //! Reconstructs the segments of a hypothesis, with their readings, by following its links.
 
-pub mod score;
-
 use super::layers::Layers;
 use super::model::{KeyHypothesisId, Reading};
 use super::search::Analysis;
@@ -28,6 +26,18 @@ pub fn segments_of(
     hypothesis: KeyHypothesisId,
 ) -> Vec<SegmentReading> {
     segments_in(&analysis.layers, slices, hypothesis)
+}
+
+/// Returns where the readings of two hypotheses part: the start of the first segment of `first` that `second`
+/// does not share, or `None` where `second` holds every segment of `first`.
+pub fn parted_at(
+    analysis: &Analysis,
+    slices: &[Slice],
+    (first, second): (KeyHypothesisId, KeyHypothesisId),
+) -> Option<f64> {
+    let paths = [segments_of(analysis, slices, first), segments_of(analysis, slices, second)];
+    let shared = paths[0].iter().zip(&paths[1]).take_while(|(a, b)| a.hypothesis == b.hypothesis).count();
+    paths[0].get(shared).map(|segment| segment.start)
 }
 
 /// Returns the segments of the hypothesis of `layers` ending at `hypothesis`, in chronological order.

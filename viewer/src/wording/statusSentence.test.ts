@@ -82,7 +82,7 @@ const CADENCE_CASES: [string | null, string][] = [
 
 function openCadence(kind: string | null): Cadence {
   const other = kind === null ? null : { kind, key: "C" };
-  const alternatives = [{ cadence: other, score_gap: 0.8, within_reading: false, trace: [] }];
+  const alternatives = [{ cadence: other, within_reading: false, trace: [] }];
   return cadence(4, 2, { status: "Interpretive", alternatives });
 }
 

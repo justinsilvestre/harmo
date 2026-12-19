@@ -1,5 +1,5 @@
 //! The analysis document: the favored reading of each chord span, the readings offered for it,
-//! the rules behind each reading and how its ranking changed over time.
+//! and the rules behind each reading.
 
 use super::cadences::held::cadences_held_by_slice;
 use super::cadences::{CadenceContext, CadencesOutput, cadences_output};
@@ -7,24 +7,18 @@ use super::committed_keys::{CommittedKeyContext, CommittedKeyOutput, committed_k
 use super::held_starts::{HeldStartOutput, held_start_slices};
 use super::key::changes::{KeyChangesOutput, key_changes_output};
 use super::key::status::{KeyStatusOutput, key_status_output};
-use super::moments::{MomentContext, MomentOutput, moments_output};
+use super::moments::{MomentOutput, moments_output};
 use super::offered::moments::offered_moments;
 use super::offers::{OfferContext, OfferSettings, OffersOutput, offers_output};
 use super::phrases::{PhrasesOutput, phrases_output};
-use super::rank_history::{
-    HistoryContext, PrunedAlternativeOutput, RankChangeOutput, RankHistoriesByLayerOutput,
-    pruned_alternatives, rank_histories_by_layer, rank_history_output,
-};
 use super::revision::{RevisionContext, RevisionOutput, revisions_output};
 use super::slices::{SliceOutput, slices_output};
 use super::tonicizations::{TonicizationsOutput, tonicizations_output};
-use crate::engine::history::{ReadingHistory, rank_histories};
-use crate::engine::model::{Category, Reading};
+use crate::engine::model::Category;
 use crate::engine::path::{SegmentReading, settled_segments};
 use crate::engine::rule::{Citation, Principle, Rule, Topic};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Analysis;
-use crate::engine::trace::{Contribution, trace_segment};
 use crate::heard::Heard;
 use crate::memory::{KINDS, MemoryKind};
 use crate::offers::config::OfferConfig;
@@ -78,9 +72,6 @@ pub struct RuleInfo {
     /// The rule's reasoning in a teacher's words, for each kind of finding that it explains.
     #[serde(skip_serializing_if = "<[_]>::is_empty")]
     pub principles: &'static [Principle],
-    /// The rule's weight in the search. The readers' rules score nothing in the search and have none.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub weight: Option<f32>,
 }
 
 /// Whether a span's reading is settled by the rules or open to interpretation:
@@ -105,13 +96,6 @@ pub struct SegmentOutput {
     pub settled: OffersOutput,
     /// Whether the key of the span's first slice is settled or open, from the beam that offers its readings.
     pub key_status: Option<KeyStatusOutput>,
-    pub trace: Vec<Contribution>,
-    pub rank_history: Vec<RankChangeOutput>,
-    /// Readings that the beam held for the span's first slice but later dropped, best first.
-    /// Each rank history ends with when and why the reading left the beam.
-    pub pruned_alternatives: Vec<PrunedAlternativeOutput>,
-    /// The rank histories of the span's reading in each layer's own rankings.
-    pub rank_histories_by_layer: RankHistoriesByLayerOutput,
     /// How the listener came round to hearing the span's chord and key so, where it heard them otherwise
     /// when the readings were offered.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -130,9 +114,6 @@ pub struct ReadingOutput {
     pub root: String,
     pub category: Category,
 }
-
-/// The most readings of a span that `pruned_alternatives` lists.
-const PRUNED_ALTERNATIVES: usize = 8;
 
 /// Everything needed to describe one segment of the favored hypothesis.
 struct Context<'a> {
@@ -155,7 +136,6 @@ pub fn build_output(
     let context = Context { score, slices, analysis, rules, config };
     let top = settled_segments(analysis, slices);
     let segments = top.iter().map(|s| segment_output(s, &context)).collect();
-    let moment_context = MomentContext { slices, rules };
     let held_starts = held_start_slices(analysis, slices, &top);
     let cadence_context = CadenceContext { score, slices, analysis, config };
     let cadences_held = cadences_held_by_slice(&cadence_context);
@@ -170,7 +150,7 @@ pub fn build_output(
         key_changes: key_changes_output(&cadence_context, &offered),
         tonicizations: tonicizations_output(&cadence_context, &offered),
         slices: slices_output(score, slices),
-        moments: moments_output(analysis, &moment_context),
+        moments: moments_output(analysis, slices),
         held_starts: held_starts.into_iter().map(|at| held_start_output(at, &context)).collect(),
         committed_keys: committed_keys_output(&CommittedKeyContext { score, slices, analysis, config }),
     }
@@ -178,17 +158,9 @@ pub fn build_output(
 
 /// Describes what was offered for the slice `at`, where a held reading begins a chord.
 fn held_start_output(at: usize, context: &Context) -> HeldStartOutput {
-    let histories = rank_histories(context.analysis, at);
-    let history_context =
-        HistoryContext { at, score: context.score, slices: context.slices, analysis: context.analysis };
     let heard = Heard::at(context.analysis, context.slices, at, context.config.offer_lag);
-    let offer_context = OfferContext {
-        heard: &heard,
-        history: &history_context,
-        histories: &histories,
-        rules: context.rules,
-        config: context.config,
-    };
+    let offer_context =
+        OfferContext { heard: &heard, score: context.score, rules: context.rules, config: context.config };
     let slice = &context.slices[at];
     HeldStartOutput {
         slice: at,
@@ -222,17 +194,9 @@ pub fn segment_document(
 fn segment_output(segment: &SegmentReading, context: &Context) -> SegmentOutput {
     let reading = reading_output(&segment.label, segment.reading.function.category);
     let at = segment.slices.0;
-    let histories = rank_histories(context.analysis, at);
-    let history_context =
-        HistoryContext { at, score: context.score, slices: context.slices, analysis: context.analysis };
     let heard = Heard::at(context.analysis, context.slices, at, context.config.offer_lag);
-    let offer_context = OfferContext {
-        heard: &heard,
-        history: &history_context,
-        histories: &histories,
-        rules: context.rules,
-        config: context.config,
-    };
+    let offer_context =
+        OfferContext { heard: &heard, score: context.score, rules: context.rules, config: context.config };
     let offered = offers_output(&offer_context);
     let revision_context = RevisionContext {
         score: context.score,
@@ -240,7 +204,7 @@ fn segment_output(segment: &SegmentReading, context: &Context) -> SegmentOutput 
         analysis: context.analysis,
         rules: context.rules,
     };
-    let revisions = revisions_output(&revision_context, segment, &histories, offered.beam_slice);
+    let revisions = revisions_output(&revision_context, segment, offered.beam_slice);
     let is_open = is_interpretive(context.analysis, context.slices, segment, context.config);
     let measures = &context.score.measures;
     SegmentOutput {
@@ -252,21 +216,8 @@ fn segment_output(segment: &SegmentReading, context: &Context) -> SegmentOutput 
         offered,
         settled: settled_offers(&offer_context, context),
         key_status: key_status_output(&offer_context),
-        trace: trace_segment(context.analysis, context.slices, context.rules, segment),
-        rank_history: history_for(&histories, &segment.reading, &history_context),
-        pruned_alternatives: pruned_alternatives(&histories, &history_context, PRUNED_ALTERNATIVES),
-        rank_histories_by_layer: rank_histories_by_layer(segment, &history_context),
         revisions,
     }
-}
-
-pub(super) fn history_for(
-    histories: &[ReadingHistory],
-    reading: &Reading,
-    context: &HistoryContext,
-) -> Vec<RankChangeOutput> {
-    let history = histories.iter().find(|h| h.reading == *reading);
-    history.map(|h| rank_history_output(h, context)).unwrap_or_default()
 }
 
 pub fn reading_output(label: &Label, category: Category) -> ReadingOutput {
@@ -284,7 +235,7 @@ pub fn reading_output(label: &Label, category: Category) -> ReadingOutput {
 }
 
 fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
-    let info = |(rule, weight): (&Rule, &f32)| RuleInfo {
+    let info = |rule: &Rule| RuleInfo {
         id: rule.id,
         location: Some(rule.location),
         topic: topic_name(rule.topic),
@@ -292,7 +243,6 @@ fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
         summary: rule.summary,
         citations: rule.citations,
         principles: rule.principles,
-        weight: Some(*weight),
     };
     let reader_infos = |reader: &Reader| {
         let info = |rule: &ReaderRule| RuleInfo {
@@ -303,7 +253,6 @@ fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
             summary: rule.summary,
             citations: rule.citations,
             principles: &[],
-            weight: None,
         };
         reader.rules.iter().map(info).collect::<Vec<_>>()
     };
@@ -315,9 +264,8 @@ fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
         summary: kind.summary,
         citations: kind.citations,
         principles: &[],
-        weight: None,
     };
-    let search = rules.rules.iter().zip(&rules.weights).map(info);
+    let search = rules.rules.iter().map(info);
     let readers = READERS.iter().flat_map(reader_infos);
     search.chain(readers).chain(KINDS.iter().map(memory_info)).collect()
 }

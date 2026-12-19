@@ -14,8 +14,6 @@ pub struct OfferedHearer {
     pub rank: usize,
     pub key: String,
     pub figure: String,
-    /// How far its hypothesis falls below the first: nothing, since no score sets one below another.
-    pub score_gap: f32,
 }
 
 /// An event that readings offered at a moment hear there.

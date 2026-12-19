@@ -1,7 +1,5 @@
 //! Tests of `harmo::engine::path`.
 
-mod score;
-
 use harmo::engine::path::{SegmentReading, segments_ending_after, segments_of};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::{Config, analyze};

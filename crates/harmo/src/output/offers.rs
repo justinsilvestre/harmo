@@ -1,15 +1,12 @@
 //! The readings offered for a span's first slice, as the bench computes them:
 //! the joint list of whole readings, and the keys and chords offered one layer at a time.
 
-use super::analysis::{ReadingOutput, history_for, reading_output};
-use super::rank_history::{HistoryContext, RankChangeOutput};
+use super::analysis::{ReadingOutput, reading_output};
 use super::remembered::{RememberedOutput, remembered_output};
 use crate::engine::finding::Finding;
-use crate::engine::history::ReadingHistory;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::path::SegmentReading;
 use crate::engine::ruleset::RuleSet;
-use crate::engine::trace::Contribution;
 use crate::heard::Heard;
 use crate::offers::added::arpeggio::arpeggiated_bass;
 use crate::offers::added::figure::beat_figure;
@@ -26,6 +23,7 @@ use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::offered_holders;
 use crate::pitch::tpc_name;
+use crate::score::model::Score;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -52,35 +50,31 @@ impl OfferSettings {
 pub struct OffersOutput {
     /// The slice whose beam offers them: the last one that begins within the lag of the slice.
     pub beam_slice: usize,
-    /// Whole readings, best first.
+    /// Whole readings, in offer order.
     pub joint: Vec<JointOfferOutput>,
-    /// Keys, smallest shortfall first.
+    /// Keys, in offer order.
     pub keys: Vec<KeyOfferOutput>,
-    /// Chords (root, quality and inversion), smallest shortfall first.
+    /// Chords (root, quality and inversion), in offer order.
     pub chords: Vec<ChordOfferOutput>,
 }
 
 #[derive(Serialize)]
 pub struct JointOfferOutput {
     pub reading: ReadingOutput,
-    /// How far the best hypothesis holding the reading falls below the best of the beam.
-    pub score_gap: f32,
     /// Whether the reading is its holder's harmony as heard at the beat, with another bass or seventh than the
-    /// holder's own reading; the trace and findings are then those of the holder's reading.
+    /// holder's own reading; the findings are then those of the holder's reading.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub heard_at_beat: bool,
     /// Whether the reading names another chord or key than its holder hears, as the readings chosen by their
     /// evidence in the notes may: a chord that the notes support named in a key already offered, or a key offered
-    /// with the chord of the first reading; the trace and findings are then those of the holder's reading.
+    /// with the chord of the first reading; the findings are then those of the holder's reading.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub named_by_evidence: bool,
     /// Whether the reading is its holder's harmony as heard over the bass at the moment itself, the lowest note of
-    /// the beat so far; the trace and findings are then those of the holder's reading.
+    /// the beat so far; the findings are then those of the holder's reading.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub bass_at_moment: bool,
-    /// The rules behind the segment of that hypothesis that covers the slice.
-    pub trace: Vec<Contribution>,
-    /// Where that segment begins and ends as heard by then, in quarter notes.
+    /// Where the segment of that hypothesis that covers the slice begins and ends as heard by then, in quarter notes.
     pub span: (f64, f64),
     /// What the rules that report findings found in that segment.
     pub findings: Vec<Finding>,
@@ -88,7 +82,6 @@ pub struct JointOfferOutput {
     /// the music heard does, each with its reading and findings.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub following: Vec<FollowingOutput>,
-    pub rank_history: Vec<RankChangeOutput>,
     /// The key that hypothesis held in memory as the segment's chord arrived; none for the piece's first segment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub remembered: Option<RememberedOutput>,
@@ -153,15 +146,11 @@ pub struct ChordOfferOutput {
     pub holder: HolderOutput,
 }
 
-/// The best hypothesis of the beam holding an offered key or chord.
+/// The first hypothesis of the beam holding an offered key or chord.
 #[derive(Serialize)]
 pub struct HolderOutput {
-    /// The best score of the beam minus this hypothesis's score.
-    pub shortfall: f32,
     /// This hypothesis's whole reading of the slice.
     pub held_by: ReadingOutput,
-    /// The rules behind this hypothesis's segment that covers the slice.
-    pub trace: Vec<Contribution>,
 }
 
 /// What finding and explaining the offered readings of a slice needs.
@@ -169,8 +158,7 @@ pub struct OfferContext<'a> {
     /// What has been heard when the readings are offered: the slice offered for, and the music and beams
     /// up to the offer lag after it.
     pub heard: &'a Heard<'a>,
-    pub history: &'a HistoryContext<'a>,
-    pub histories: &'a [ReadingHistory],
+    pub score: &'a Score,
     pub rules: &'a RuleSet,
     pub config: &'a OfferConfig,
 }
@@ -199,7 +187,7 @@ pub fn joint_offer(context: &OfferContext, hypothesis: KeyHypothesisId) -> Joint
     labelled_offer(context, (hypothesis, &label))
 }
 
-/// Describes `label`, offered from `hypothesis`. No score sets it below another reading: its score gap is nothing.
+/// Describes `label`, offered from `hypothesis`.
 fn labelled_offer(
     context: &OfferContext,
     (hypothesis, label): (KeyHypothesisId, &Label),
@@ -214,15 +202,12 @@ fn labelled_offer(
         differs && !named_by_evidence && moment_bass(heard, hypothesis) == Some(ChordName::of(label));
     JointOfferOutput {
         reading: reading_output(label, segment.reading.function.category),
-        score_gap: 0.0,
         heard_at_beat: differs && !named_by_evidence && !bass_at_moment,
         named_by_evidence,
         bass_at_moment,
-        trace: heard.trace(context.rules, &segment),
         span: (segment.start, segment.end),
         findings: heard.findings(context.rules, &segment),
         following: following(context, hypothesis, &segment),
-        rank_history: history_for(context.histories, &segment.reading, context.history),
         remembered: remembered_output(heard, context.rules, &segment),
     }
 }
@@ -353,16 +338,10 @@ fn whole_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Optio
     offered.into_iter().find(|(_, label)| holds(label)).map(|(holder, _)| holder)
 }
 
-/// Describes a hypothesis that holds an offered key or chord. No score sets it below another: its shortfall is
-/// nothing.
+/// Describes a hypothesis that holds an offered key or chord.
 fn holder_output(context: &OfferContext, holder: KeyHypothesisId) -> HolderOutput {
-    let heard = context.heard;
     let segment = covering(context, holder);
-    HolderOutput {
-        shortfall: 0.0,
-        held_by: reading_output(&segment.label, segment.reading.function.category),
-        trace: heard.trace(context.rules, &segment),
-    }
+    HolderOutput { held_by: reading_output(&segment.label, segment.reading.function.category) }
 }
 
 /// Returns the slice whose beam offers the readings of the context's slice.

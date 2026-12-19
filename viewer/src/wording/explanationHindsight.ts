@@ -55,12 +55,11 @@ export interface Reason {
   rule: string;
   about: string;
   source: Source;
-  amount: number;
 }
 
 /**
- * Tells how one change of hearing came about, in musical order: what happened in the music, which way
- * that tipped the hearing and why, the reasons for the other side once, then what is heard from there.
+ * Tells how one change of hearing came about, in musical order: what happened in the music, what the
+ * rules found in the new hearing and the old that bears on it, then what is heard from there.
  * `then` marks a change that follows another in the same story.
  */
 function revisionSentences(
@@ -73,20 +72,9 @@ function revisionSentences(
   const at = place(revision.time, revision.measure);
   const whole: Source[] = [{ kind: "revision", revision: index, rule: -1 }];
   const isKey = revision.about.includes("key");
-  const reasons = revision.rules.flatMap((share, rule) =>
-    reasonClause(
-      input,
-      revision,
-      rule,
-      { kind: "revision", revision: index, rule },
-      share.amount > 0,
-    ).map((found) => ({
-      ...found,
-      amount: share.amount,
-    })),
+  const reasons = revision.rules.flatMap((_, rule) =>
+    reasonClause(input, revision, rule, { kind: "revision", revision: index, rule }),
   );
-  const toward = reasons.filter((r) => r.amount > 0).sort((a, b) => b.amount - a.amount);
-  const against = reasons.filter((r) => r.amount < 0).sort((a, b) => a.amount - b.amount);
   const story: Sentence[] = [];
   const said = (text: string, from: Reason[], more = false): Sentence => ({
     text,
@@ -101,9 +89,9 @@ function revisionSentences(
     return stated ? { ...item, why: { ...stated, rule: reason.rule } } : item;
   };
   const opening = (where: string) => (then ? `Then, ${where}` : capitalized(where));
-  const event = eventWords(input, revision, at, toward);
+  const event = eventWords(input, revision, at, reasons);
   if (event) story.push(said(`${opening(event.at)}, ${event.rest}`, event.from));
-  const shown = toward.filter((r) => !event?.from.includes(r)).slice(0, event ? 1 : 2);
+  const shown = reasons.filter((r) => !event?.from.includes(r)).slice(0, event ? 1 : 2);
   shown.forEach((reason, order) => {
     const text =
       !event && order === 0
@@ -116,18 +104,12 @@ function revisionSentences(
   const [was, heard] = [revision.from, revision.to].map((reading) =>
     keyOnly ? keyWords(reading.key) : readingName(reading),
   ) as [string, string];
-  const concessions = against.slice(0, 2);
-  const though =
-    concessions.length > 0 ? `, even though ${listWords(concessions.map((r) => r.clause))}` : "";
   const where = story.length === 0 ? `${opening(`at ${at}`)}, ` : "";
   const outcome = isKey
-    ? `${where ? `${where}the hearing` : "The hearing"} turns from ${was} to ${heard}${where ? "" : " there"}${though}.`
-    : `${where || "From there "}the chord is heard as ${heard} rather than ${was}${though}.`;
-  story.push(said(outcome, concessions));
-  const further = [
-    ...toward.filter((r) => !shown.includes(r) && !event?.from.includes(r)),
-    ...against.slice(2),
-  ];
+    ? `${where ? `${where}the hearing` : "The hearing"} turns from ${was} to ${heard}${where ? "" : " there"}.`
+    : `${where || "From there "}the chord is heard as ${heard} rather than ${was}.`;
+  story.push(said(outcome, []));
+  const further = reasons.filter((r) => !shown.includes(r) && !event?.from.includes(r));
   for (const reason of further)
     story.push(withWhy(said(`${capitalized(reason.clause)}.`, [reason], true), reason));
   if (revision.kept_from)
@@ -149,9 +131,9 @@ function eventWords(
   input: ExplanationInput,
   revision: Revision,
   at: string,
-  toward: Reason[],
+  reasons: Reason[],
 ): { at: string; rest: string; from: Reason[] } | null {
-  const seventh = toward.find((r) => r.rule === "chord.seventh_evidence");
+  const seventh = reasons.find((r) => r.rule === "chord.seventh_evidence");
   if (seventh)
     return { at: `at ${at}`, rest: `the chord ends: ${seventh.clause}.`, from: [seventh] };
   if (revision.repeats) {
@@ -194,21 +176,17 @@ function measuresOf(input: ExplanationInput, findings: RuleFinding[]): string {
 
 /**
  * Writes one rule's part in a change of hearing as a clause, from what it found in the new hearing and the
- * old. `favoursNew` says which way the rule's share points. A reading not offered is told the same way, as
- * the old hearing against the reading ranked first.
+ * old, to tell why the new hearing is heard rather than the old.
  */
 export function reasonClause(
   input: ExplanationInput,
   revision: Pick<Revision, "rules" | "to" | "from">,
   index: number,
   source: Source,
-  favoursNew: boolean,
-): Omit<Reason, "amount">[] {
+): Reason[] {
   const share = revision.rules[index]!;
-  const [winner, loser]: [Reading, Reading] = favoursNew
-    ? [revision.to, revision.from]
-    : [revision.from, revision.to];
-  const [won, lost] = favoursNew ? [share.to, share.from] : [share.from, share.to];
+  const [winner, loser]: [Reading, Reading] = [revision.to, revision.from];
+  const [won, lost] = [share.to, share.from];
   const rule = share.rule;
   const reason = (clause: string, about: string) => [{ clause, rule, about, source }];
   if (rule.startsWith("key.") && winner.key === loser.key) return [];

@@ -15,15 +15,12 @@ function found(
   values: Record<string, unknown>,
   conditions: Condition[] = [],
 ): RuleFinding {
-  const raw = kind === "borne_out" ? 1 : -1;
   return {
     rule: "key.held_departure",
     kind,
     slice: 4,
     values,
     conditions,
-    raw,
-    weighted: raw * 0.25,
   };
 }
 
@@ -110,7 +107,7 @@ function inputOf(offers: JointOffer[]): ExplanationInput {
 }
 
 test("the key section says that a change at a chord of the key left favours staying", () => {
-  const signature = { rule: "key.signature", kind: "signature", slice: 4, raw: 0, weighted: 0 };
+  const signature = { rule: "key.signature", kind: "signature", slice: 4 };
   const offers = [
     offer("C", "V", {
       reading: reading("C", "V", { root: "G" }),

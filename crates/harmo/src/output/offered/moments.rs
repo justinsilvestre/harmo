@@ -75,12 +75,7 @@ fn heard_there(context: &CadenceContext, heard: &Heard, hearing: &OfferedHearing
     let changes = key_changes(&chords);
     let is_heard = |change: &&KeyChange| begins_now(change.at) && !is_way_through_area(change, &turns);
     HeardThere {
-        hearer: OfferedHearer {
-            rank,
-            key: hearing.label.key.name(),
-            figure: hearing.label.figure(),
-            score_gap: 0.0,
-        },
+        hearer: OfferedHearer { rank, key: hearing.label.key.name(), figure: hearing.label.figure() },
         cadences: hearing.cadences_now().map(|cadence| place(context, &cadence)).collect(),
         ends_phrase: hearing.ends_phrase,
         key_changes: changes

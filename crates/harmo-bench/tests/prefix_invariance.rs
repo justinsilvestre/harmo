@@ -17,7 +17,6 @@
 use crate::common::{
     PIECES, Setup, corpus_manifest, is_evidence_run, listener_setup, listener_states_setup, read_piece,
 };
-use harmo::engine::history::ReadingHistory;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard as Moment;
@@ -34,7 +33,6 @@ use harmo::output::cadences::offers::readings_in_beam;
 use harmo::output::key::status::key_status_output;
 use harmo::output::offered::moments::offered_moment;
 use harmo::output::offers::{OfferContext, offers_output};
-use harmo::output::rank_history::HistoryContext;
 use harmo::readers::cadence::reader::CadenceListener;
 use harmo::readers::modulation::key_changes;
 use harmo::readers::phrase::conditions::ending_slices_now;
@@ -43,7 +41,6 @@ use harmo::score::model::{Offset, Score};
 use harmo::score::slicing::{Slice, slice_score};
 use harmo_bench::manifest::Manifest;
 use rayon::prelude::*;
-use serde_json::Value;
 use std::collections::BTreeMap;
 
 /// The most bars of a piece that are read, which keeps the test quick. Prefix invariance holds between
@@ -207,19 +204,11 @@ fn held(run: &Context, heard: &mut Heard) {
 /// The readings offered for each slice, its key status, and the cadence readings that the beam implies
 /// for it, each read from the beam the offer lag after the slice.
 fn offered(run: &Context, heard: &mut Heard) {
-    let no_histories: [ReadingHistory; 0] = [];
     for at in 0..run.slices.len() {
         let beam = lagged_slice(run.slices, at, run.config.offer_lag);
-        let history = HistoryContext { at, score: run.score, slices: run.slices, analysis: run.analysis };
         let moment = Moment::at(run.analysis, run.slices, at, run.config.offer_lag);
-        let context = OfferContext {
-            heard: &moment,
-            history: &history,
-            histories: &no_histories,
-            rules: run.rules,
-            config: run.config,
-        };
-        let offers = without_rank_histories(serde_json::to_value(offers_output(&context)).unwrap());
+        let context = OfferContext { heard: &moment, score: run.score, rules: run.rules, config: run.config };
+        let offers = serde_json::to_value(offers_output(&context)).unwrap();
         heard.insert((beam, slice_kind("offers", at)), offers.to_string());
         let status = serde_json::to_value(key_status_output(&context)).unwrap();
         heard.insert((beam, slice_kind("key status", at)), status.to_string());
@@ -310,23 +299,4 @@ fn heard_now(run: &Context, heard: &mut Heard) {
 /// Names a report about slice `at` read from a later beam.
 fn slice_kind(kind: &str, at: usize) -> String {
     format!("{kind} of slice {at}")
-}
-
-/// Removes the rank histories, which follow a reading through later beams by design.
-fn without_rank_histories(mut value: Value) -> Value {
-    match &mut value {
-        Value::Object(map) => {
-            map.remove("rank_history");
-            for item in map.values_mut() {
-                *item = without_rank_histories(item.take());
-            }
-        }
-        Value::Array(items) => {
-            for item in items.iter_mut() {
-                *item = without_rank_histories(item.take());
-            }
-        }
-        _ => {}
-    }
-    value
 }

@@ -13,15 +13,13 @@ const INPUT: ExplanationInput = {
 
 function measureSet(slice: number): RuleFinding {
   const values = { outside_key: [], pitches: ["D", "F#", "A"] };
-  return { rule: "key.segment_profile", kind: "measure_set", slice, values, raw: 1, weighted: 1 };
+  return { rule: "key.segment_profile", kind: "measure_set", slice, values };
 }
 
-/** A change of hearing at m. 3 from V⁷ to V in G, which the key rule favours a little. */
+/** A change of hearing at m. 3 from V⁷ to V in G, which the key rule found something in. */
 function chordRevision(): Revision {
   const [from, to] = [reading("G", "V7", { root: "D" }), reading("G", "V", { root: "D" })];
-  const rules = [
-    { rule: "key.segment_profile", amount: 0.1, to: [measureSet(8)], from: [measureSet(8)] },
-  ];
+  const rules = [{ rule: "key.segment_profile", to: [measureSet(8)], from: [measureSet(8)] }];
   const there = reading("G", "I", { root: "G" });
   return { about: ["chord"], slice: 8, time: 8, measure: "3", from, to, heard_there: there, rules };
 }

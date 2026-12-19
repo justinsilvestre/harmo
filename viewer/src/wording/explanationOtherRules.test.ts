@@ -11,8 +11,6 @@ function offer(key: string, findings: Partial<RuleFinding>[]): JointOffer {
     findings: findings.map((f) => ({
       rule: "key.trial",
       kind: "melody_note",
-      raw: 1,
-      weighted: 0.1,
       ...f,
     })),
   } as unknown as JointOffer;
@@ -58,18 +56,18 @@ test("a rule that states no principle is explained by its summary", () => {
   expect(section?.sentences[0]?.why?.text).toBe(TRIAL.summary);
 });
 
-test("a key question says how much a rule without wording counts for each reading", () => {
-  const input = inputOf([offer("C", [{}]), offer("G", [{ weighted: -0.1 }])]);
+test("a key question says how many findings a rule without wording has in each reading", () => {
+  const input = inputOf([offer("C", [{}]), offer("G", [{}, {}])]);
   const section = withOtherRules(input, [KEY_QUESTION], KEY_QUESTION, {
     title: "C or G?",
     sentences: [],
   });
   expect(section?.sentences[0]?.text).toBe(
-    "key.trial counts 0.1 for I in C and 0.1 against I in G.",
+    "key.trial found one finding in I in C and 2 findings in I in G.",
   );
 });
 
-test("a question leaves out a rule that counts the same for both readings", () => {
+test("a question leaves out a rule with as many findings in both readings", () => {
   const input = inputOf([offer("C", [{}]), offer("G", [{}])]);
   const section = withOtherRules(input, [KEY_QUESTION], KEY_QUESTION, {
     title: "C or G?",

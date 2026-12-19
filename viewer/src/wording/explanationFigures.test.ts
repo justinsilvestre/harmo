@@ -16,8 +16,6 @@ function finding(notes: FoundNote[], slice = 0): RuleFinding {
     slice,
     found_notes: notes,
     conditions,
-    raw: 1,
-    weighted: 1,
   };
 }
 

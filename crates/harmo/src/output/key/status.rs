@@ -1,9 +1,8 @@
 //! The key status of a span's first slice: whether its key is settled or open between rival keys,
-//! read from the readings offered for it, with the rules that favour each key.
+//! read from the readings offered for it.
 
 use crate::engine::model::Category;
 use crate::engine::model::KeyHypothesisId;
-use crate::engine::trace::difference::RuleDifference;
 use crate::offers::key_status::{KeyRival, KeyRivalry, key_status_with, label_rivalry};
 use crate::output::analysis::{ReadingOutput, reading_output};
 use crate::output::offers::OfferContext;
@@ -31,16 +30,11 @@ pub struct RivalKeyOutput {
     pub key: String,
     /// The rival's reading of the slice.
     pub reading: ReadingOutput,
-    /// The leader's score minus the rival's.
-    pub score_gap: f32,
     /// How the leader's and the rival's readings of the slice relate.
     pub rivalry: KeyRivalry,
     /// Where the two hypotheses' readings part, in quarter notes, and the measure there.
     pub parted: Option<f64>,
     pub parted_measure: Option<String>,
-    /// Each rule's share of the score gap since the two parted, largest first:
-    /// positive when the rule favours the leader, negative when it favours the rival.
-    pub evidence: Vec<RuleDifference>,
 }
 
 /// Returns the key status of the context's slice, or `None` when the beam holds no reading of it.
@@ -60,19 +54,17 @@ fn rival_output(context: &OfferContext, leader: KeyHypothesisId, rival: KeyRival
     let heard = context.heard;
     let segment =
         |hypothesis| heard.segment_at(hypothesis, heard.now()).expect("a ranked hypothesis reads the slice");
-    let (evidence, parted) = heard.trace_difference(context.rules, (leader, rival.hypothesis));
-    let measures = &context.history.score.measures;
+    let parted = heard.parted((leader, rival.hypothesis));
+    let measures = &context.score.measures;
     let leading = segment(leader).label();
     let reading = offered_reading(context, rival.hypothesis, &rival.reading);
     let rivalry = label_rivalry(&leading, &rival.reading);
     RivalKeyOutput {
         key: reading.key.clone(),
         reading,
-        score_gap: 0.0,
         rivalry,
         parted,
         parted_measure: parted.map(|time| measures[measure_at(measures, time)].number.clone()),
-        evidence,
     }
 }
 

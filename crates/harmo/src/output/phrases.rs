@@ -14,8 +14,8 @@ use super::cadences::alternatives::CadenceReading;
 use super::offered::events::{OfferedEvent, offered_events};
 use super::offered::moments::{HeardThere, OfferedMoment};
 use crate::heard::Heard;
+use crate::readers::Finding;
 use crate::readers::cadence::reader::cadences_top;
-use crate::readers::phrase::Finding;
 use crate::readers::phrase::conditions;
 use crate::score::model::Score;
 use crate::score::slicing::{Slice, measure_at};
@@ -71,7 +71,6 @@ pub struct HeldEndingOutput {
 pub struct AlternativeOutput {
     /// The other ending, or `None` for no ending between the neighboring ones.
     pub place: Option<PlaceOutput>,
-    pub score_gap: f32,
 }
 
 /// Describes the phrase endings of the reading ranked first at the end, those that later music revised, those held

@@ -1,15 +1,14 @@
 //! Why the listener came to hear a span as the reading ranked first at the end, when it heard it otherwise
-//! at the time: the rules that part the new hearing from the old one when the hearing changed,
-//! with what each found in the music since the two parted.
+//! at the time: the rules that found something in the new hearing or the old one since the two parted,
+//! with what each found.
 
 use super::analysis::{ReadingOutput, reading_output};
 use crate::engine::finding::Finding;
-use crate::engine::history::{ReadingHistory, reading_at};
+use crate::engine::history::reading_at;
 use crate::engine::model::{KeyHypothesisId, Reading};
-use crate::engine::path::{SegmentReading, segment_covering, segments_of};
+use crate::engine::path::{SegmentReading, parted_at, segment_covering, segments_of};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Analysis;
-use crate::engine::trace::difference::{RuleDifference, trace_difference};
 use crate::engine::trace::trace_findings;
 use crate::score::model::Score;
 use crate::score::slicing::Slice;
@@ -19,9 +18,6 @@ use serde::Serialize;
 /// The rules whose findings a revision leaves out: the chord fit names every note of every slice,
 /// which the chord's own explanation already gives.
 const LEFT_OUT: &[&str] = &["chord.compatibility"];
-
-/// The smallest share of the gap for which a rule's findings are kept.
-const KEPT_SHARE: f32 = 0.05;
 
 /// How the hearing of a span's first slice changed to the reading ranked first at the end.
 #[derive(Serialize)]
@@ -43,8 +39,8 @@ pub struct RevisionOutput {
     pub parted: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parted_measure: Option<String>,
-    /// Each rule's share of the gap between the two hearings since they parted, positive where it favours
-    /// the new one, largest first, with what it found in each hearing.
+    /// The rules that found something in either hearing since they parted, in rule order, with what each found
+    /// in each hearing.
     pub rules: Vec<RevisionRule>,
     /// Where the hearing comes round to the reading for the last time, when it turns away and back after the change.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -64,7 +60,6 @@ pub struct KeptFrom {
 #[derive(Serialize)]
 pub struct RevisionRule {
     pub rule: &'static str,
-    pub amount: f32,
     /// What the rule found in the new hearing's segments since the two parted.
     pub to: Vec<Finding>,
     /// What it found in the old hearing's.
@@ -85,10 +80,9 @@ pub struct RevisionContext<'a> {
 pub fn revisions_output(
     context: &RevisionContext,
     segment: &SegmentReading,
-    histories: &[ReadingHistory],
     offered: usize,
 ) -> Vec<RevisionOutput> {
-    let leaders = leaders(histories);
+    let leaders = leaders(context, segment.slices.0);
     let leader_at = |slice: usize| leaders.iter().take_while(|(s, _)| *s <= slice).last().map(|&(_, r)| r);
     let target = segment.reading;
     let agrees = |about: About, reading: Reading| match about {
@@ -218,13 +212,14 @@ fn repeated_measure(context: &RevisionContext, slice: usize) -> Option<String> {
         .map(|earlier| measures[earlier].number.clone())
 }
 
-/// The reading of the slice ranked first after each slice where it changes, from the readings' rank histories.
-fn leaders(histories: &[ReadingHistory]) -> Vec<(usize, Reading)> {
-    let mut events: Vec<(usize, Reading)> = histories
-        .iter()
-        .flat_map(|h| h.changes.iter().filter(|c| c.rank == Some(1)).map(move |c| (c.slice, h.reading)))
-        .collect();
-    events.sort_by_key(|(slice, _)| *slice);
+/// The reading of slice `at` ranked first after each slice from `at` on where it changes.
+fn leaders(context: &RevisionContext, at: usize) -> Vec<(usize, Reading)> {
+    let analysis = context.analysis;
+    let leader = |slice: usize| {
+        let first = analysis.layers.key.ranking(slice)?.first()?;
+        Some((slice, reading_at(analysis, first, at)?))
+    };
+    let mut events: Vec<(usize, Reading)> = (at..context.slices.len()).filter_map(leader).collect();
     events.dedup_by(|later, earlier| later.1 == earlier.1);
     events
 }
@@ -234,15 +229,14 @@ fn measure_name(context: &RevisionContext, time: f64) -> String {
     measures[measure_at(measures, time)].number.clone()
 }
 
-/// Returns each rule's share of the gap between the new and the old hearing since they parted, with
-/// what it found in each, and where they parted.
+/// Returns the rules that found something in the new or the old hearing since they parted, with what each found
+/// in each, and where they parted.
 pub fn rule_shares(
     context: &RevisionContext,
     (new, old): (KeyHypothesisId, KeyHypothesisId),
 ) -> (Vec<RevisionRule>, Option<f64>) {
     let (analysis, slices, rules) = (context.analysis, context.slices, context.rules);
-    let (differences, parted) = trace_difference(analysis, slices, rules, (new, old));
-    let Some(parted) = parted else { return (vec![], None) };
+    let Some(parted) = parted_at(analysis, slices, (new, old)) else { return (vec![], None) };
     let found = |hypothesis: KeyHypothesisId| -> Vec<Finding> {
         segments_of(analysis, slices, hypothesis)
             .into_iter()
@@ -252,25 +246,17 @@ pub fn rule_shares(
             })
             .collect()
     };
-    (with_findings(differences, (found(new), found(old))), Some(parted))
+    (with_findings(rules, (found(new), found(old))), Some(parted))
 }
 
-/// Keeps the rules' shares worth giving, each with what the rule found in the new hearing and in the old.
-pub fn with_findings(
-    differences: Vec<RuleDifference>,
-    (in_new, in_old): (Vec<Finding>, Vec<Finding>),
-) -> Vec<RevisionRule> {
-    let of = |findings: &[Finding], rule: &str| {
-        findings.iter().filter(|f| f.rule == rule && !LEFT_OUT.contains(&f.rule)).cloned().collect()
+/// Gives each rule that found something in either hearing, other than those left out, with what it found in the
+/// new hearing and in the old, in rule order.
+pub fn with_findings(rules: &RuleSet, (in_new, in_old): (Vec<Finding>, Vec<Finding>)) -> Vec<RevisionRule> {
+    let of = |findings: &[Finding], rule: &str| -> Vec<Finding> {
+        findings.iter().filter(|f| f.rule == rule).cloned().collect()
     };
-    differences
-        .into_iter()
-        .filter(|difference| difference.amount.abs() >= KEPT_SHARE)
-        .map(|difference| RevisionRule {
-            rule: difference.rule,
-            amount: difference.amount,
-            to: of(&in_new, difference.rule),
-            from: of(&in_old, difference.rule),
-        })
-        .collect()
+    let rule_ids = rules.rules.iter().map(|rule| rule.id).filter(|id| !LEFT_OUT.contains(id));
+    let revision_rule =
+        |rule: &'static str| RevisionRule { rule, to: of(&in_new, rule), from: of(&in_old, rule) };
+    rule_ids.map(revision_rule).filter(|r| !r.to.is_empty() || !r.from.is_empty()).collect()
 }

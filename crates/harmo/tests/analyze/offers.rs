@@ -63,20 +63,6 @@ fn each_span_offers_the_chords_the_bench_offers_by_layer_for_its_first_slice() {
 }
 
 #[test]
-fn every_offered_reading_key_and_chord_has_a_trace() {
-    let analyzed = analyze_fixture("cadence");
-    let offered = analyzed.output.segments.iter().map(|s| &s.offered);
-    let traces: Vec<usize> = offered
-        .flat_map(|o| {
-            let joint = o.joint.iter().map(|j| j.trace.len());
-            let keys = o.keys.iter().map(|k| k.holder.trace.len());
-            joint.chain(keys).chain(o.chords.iter().map(|c| c.holder.trace.len())).collect::<Vec<_>>()
-        })
-        .collect();
-    assert!(!traces.is_empty() && traces.iter().all(|&count| count > 0));
-}
-
-#[test]
 fn a_span_is_interpretive_exactly_when_another_reading_is_offered() {
     let analyzed = analyze_fixture("cadence");
     let agrees = |s: &SegmentOutput| {
@@ -84,13 +70,6 @@ fn a_span_is_interpretive_exactly_when_another_reading_is_offered() {
         has_rival == (s.status == Status::Interpretive)
     };
     assert!(analyzed.output.segments.iter().all(agrees));
-}
-
-#[test]
-fn the_best_offered_key_falls_short_of_the_beam_by_nothing() {
-    let analyzed = analyze_fixture("cadence");
-    let first_shortfalls = analyzed.output.segments.iter().filter_map(|s| s.offered.keys.first());
-    assert!(first_shortfalls.map(|k| k.holder.shortfall).all(|shortfall| shortfall == 0.0));
 }
 
 #[test]
