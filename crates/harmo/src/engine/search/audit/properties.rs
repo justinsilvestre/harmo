@@ -1,4 +1,4 @@
-//! Checks of the listener-state search's design (docs/design/listener-state.md) on the record of what it held
+//! Checks of the search's design (docs/design/listener-state.md) on the record of what it held
 //! (`Config::record_holding`) and the layers it stored. Each returns the cases that break its property, each
 //! naming the slice and what broke it; none means the property holds. The tests of the harmo crate run them on
 //! constructed progressions and those of harmo-bench on real pieces.

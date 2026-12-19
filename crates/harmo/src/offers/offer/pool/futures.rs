@@ -1,4 +1,4 @@
-//! The histories from which the listener states offer a moment's readings: one for each state held at the moment's
+//! The histories from which a moment's readings are offered: one for each state held at the moment's
 //! slice that leads to a state held at the report point, with every way the music went on from it and every way
 //! it came to the chord it holds. Histories that leave the same state are one (docs/design/listener-state.md,
 //! principle 5), so which of them the search stored as the one held for a state, and which as its pasts, decides

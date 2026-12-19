@@ -8,7 +8,7 @@ const PLACES_NAMED = 4;
 type Place = { measure: string; beat: number };
 
 /** The stretch of music that the offered readings share: from the latest start to the latest end of their chords. */
-export function stretchOf(input: ExplanationInput): [number, number] {
+function stretchOf(input: ExplanationInput): [number, number] {
   const spans = input.offers.flatMap((offer) => (offer.span ? [offer.span] : []));
   if (spans.length === 0) return [0, 0];
   return [Math.max(...spans.map((s) => s[0])), Math.max(...spans.map((s) => s[1]))];
@@ -76,12 +76,6 @@ export function atWords(input: ExplanationInput, onsets: number[]): string {
     return `at ${listWords(known.map((p) => `m. ${p.measure}, beat ${beatNumber(p.beat)}`))}`;
   const inMeasure = needsMeasure(input, known[0]!.measure) ? ` of m. ${known[0]!.measure}` : "";
   return `${beatsWords(known)}${inMeasure}`;
-}
-
-/** Says where in one measure some notes are struck, by their beats alone, without naming the measure: "on beat 2". */
-export function beatsAtWords(input: ExplanationInput, onsets: number[]): string {
-  const known = placesOf(input, onsets);
-  return known ? beatsWords(known) : "";
 }
 
 /** Says where in one measure some notes are struck, by their beats alone: "on the off-beats after beats 2 and 3". */

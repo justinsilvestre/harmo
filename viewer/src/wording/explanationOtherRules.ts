@@ -9,20 +9,7 @@ import { findingWords } from "./findingWords";
  * The rules whose findings the explanation words in its own way. The findings of any other rule, such as a
  * rule on trial, are worded alike from what the finding records.
  */
-const WORDED_RULES = new Set([
-  "chord.compatibility",
-  "chord.ornamental_dissonance",
-  "chord.seventh_evidence",
-  "chord.bass_note",
-  "key.segment_profile",
-  "key.context_profile",
-  "key.signature",
-  "key.modulation",
-  "key.unconfirmed_departure",
-  "key.held_departure",
-  "function.diatonic_preference",
-  "function.goal_reached",
-]);
+const WORDED_RULES = new Set(["chord.bass_note"]);
 
 /** The questions that the rules of each topic bear on, by the prefix of the rule's id. */
 const BEARS_ON: Record<string, QuestionKind[]> = {

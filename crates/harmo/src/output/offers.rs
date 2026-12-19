@@ -181,12 +181,6 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect()
 }
 
-/// Describes the reading of the context's slice by `hypothesis` as an offer, whether or not it is offered.
-pub fn joint_offer(context: &OfferContext, hypothesis: KeyHypothesisId) -> JointOfferOutput {
-    let label = covering(context, hypothesis).label;
-    labelled_offer(context, (hypothesis, &label))
-}
-
 /// Describes `label`, offered from `hypothesis`.
 fn labelled_offer(
     context: &OfferContext,

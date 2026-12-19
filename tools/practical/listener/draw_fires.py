@@ -1,4 +1,4 @@
-"""Draws a blind sample of the readings that one change to the listener-state search adds and drops, from the places
+"""Draws a blind sample of the readings that one change to the search adds and drops, from the places
 where its condition fires alone (docs/measures.md, "Samples of a change"). A condition on which chords enter
 (`entry_*`) acts on no key, so its readings are drawn whatever key they are named in.
 

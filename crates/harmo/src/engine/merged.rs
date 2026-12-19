@@ -31,7 +31,7 @@ impl MergedHearings {
         MergedHearings { pasts: self.pasts.of_first(count as u32), opening_pasts: Vec::new() }
     }
 
-    /// Returns the pasts kept beside a stored hypothesis in the search that holds a listener state: the stored
+    /// Returns the pasts kept beside a stored hypothesis in the search: the stored
     /// hypotheses of the slice before, other than its parent, whose histories were merged into it.
     pub fn pasts_of(&self, hypothesis: KeyHypothesisId) -> pasts::Pasts<'_> {
         self.pasts.of(hypothesis)

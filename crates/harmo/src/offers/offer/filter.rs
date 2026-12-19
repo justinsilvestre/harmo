@@ -47,19 +47,6 @@ pub struct Candidate<'a> {
     pub at: usize,
 }
 
-/// Where the offer filter leaves a reading out of the joint list.
-pub const FILTER_CODE: &str = concat!(file!(), ":", line!());
-
-/// Reports whether the filter leaves the candidate out, given the readings already offered, the first first.
-pub fn is_left_out(
-    heard: &Heard,
-    filter: OfferFilter,
-    candidate: &Candidate,
-    offered: &[(KeyHypothesisId, Label)],
-) -> bool {
-    left_out_for(heard, filter, candidate, offered).is_some()
-}
-
 /// Returns the unheard member for which the filter leaves the candidate out, if it does.
 pub fn left_out_for(
     heard: &Heard,
@@ -93,7 +80,7 @@ pub fn left_out_for(
 /// Reports whether a reading lacks a member without which its chord is not yet in play, whatever else is offered:
 /// a seventh chord whose segment has not heard its seventh, or one other than the dominant and diminished sevenths
 /// whose segment has not heard its root, since "neither root nor 7th can be omitted" (Kostka, Payne and Almén 2023,
-/// p. 224). The search that holds a listener state tests every reading so, the first as well, under either form of
+/// p. 224). The search tests every reading so, the first as well, under either form of
 /// the filter.
 pub fn lacks_identifying_member(heard: &Heard, filter: OfferFilter, candidate: &Candidate) -> bool {
     if filter == OfferFilter::Off || candidate.label.quality.triad().is_none() {

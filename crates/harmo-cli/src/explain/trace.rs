@@ -1,4 +1,4 @@
-//! `explain --trace`: the steps by which the listener engine came to hold and offer a reading of a moment, or where
+//! `explain --trace`: the steps by which the engine came to hold and offer a reading of a moment, or where
 //! its path ended, each with the condition behind it, its decision in docs/design/listener-state.md and its source.
 //! The steps come from a record kept as the search runs (`harmo::engine::search::listener::trace`), in a search of its
 //! own made with the same settings.

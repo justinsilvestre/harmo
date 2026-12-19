@@ -1,4 +1,4 @@
-//! The pasts kept beside each hypothesis stored by the search that holds a listener state.
+//! The pasts kept beside each hypothesis stored by the search.
 //!
 //! Every past is kept, whatever its standing (principle 5 of docs/design/listener-state.md), so the record is
 //! packed: a past is an extra parent of the hypothesis it was merged into, a stored hypothesis of the slice

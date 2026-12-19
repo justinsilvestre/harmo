@@ -22,7 +22,6 @@ use crate::memory::bass::BassMemory;
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::KeysNow;
 use crate::offers::offer::pool::SharedPools;
-use crate::readers::phrase::melody::MelodyNote;
 use crate::score::model::Measure;
 use crate::score::model::Offset;
 use crate::score::slicing::Slice;
@@ -44,9 +43,7 @@ pub struct Heard<'a> {
     stored: u32,
     /// When the last slice heard ends.
     end: f64,
-    /// The melody notes begun by then (see `with_score` and `with_bars`), as the score writes them.
-    melody: &'a [MelodyNote],
-    /// The bars begun by then (see `with_score` and `with_bars`).
+    /// The bars begun by then (see `with_bars`).
     bars: &'a [Measure],
 }
 
@@ -62,25 +59,15 @@ impl<'a> Heard<'a> {
         let stored = key.slice_starts.get(last + 1).copied().unwrap_or(key.hypotheses.len() as u32);
         let is_over = last + 1 == slices.len();
         let end = slices.get(last + 1).map_or(slices[last].start + slices[last].duration, |next| next.start);
-        let (melody, bars) = (&[][..], &[][..]);
-        Heard {
-            analysis,
-            slices: &slices[..=last],
-            searched: slices,
-            now,
-            is_over,
-            stored,
-            end,
-            melody,
-            bars,
-        }
+        let bars = &[][..];
+        Heard { analysis, slices: &slices[..=last], searched: slices, now, is_over, stored, end, bars }
     }
 
     /// Returns what had been heard at the same moment once only `lag` quarter notes more had begun,
     /// which is never more than has been heard now.
     pub fn earlier(&self, lag: f64) -> Heard<'a> {
         let last = lagged_slice(self.searched, self.now, lag).min(self.last());
-        Heard { melody: &[], bars: &[], ..Heard::through(self.analysis, self.searched, self.now, last) }
+        Heard { bars: &[], ..Heard::through(self.analysis, self.searched, self.now, last) }
     }
 
     /// Returns what has been heard at each slice in turn, `lag` quarter notes after it begins.
@@ -93,27 +80,8 @@ impl<'a> Heard<'a> {
         Heard { bars: &bars[..bars.partition_point(|bar| self.is_begun(bar.start))], ..self }
     }
 
-    /// Adds the score's melody and bars, of which only those begun by the end of the last slice heard are kept.
-    pub fn with_score(self, melody: &'a [MelodyNote], bars: &'a [Measure]) -> Heard<'a> {
-        let melody = &melody[..melody.partition_point(|note| self.is_begun(note.onset))];
-        Heard { melody, ..self.with_bars(bars) }
-    }
-
     fn is_begun(&self, start: f64) -> bool {
         start < self.end - 1e-6
-    }
-
-    /// The melody notes begun so far, in order. A note still sounding is cut off at the end of the music heard.
-    pub fn melody_note(&self, index: usize) -> Option<MelodyNote> {
-        let note = *self.melody.get(index)?;
-        let is_cut = note.onset + note.duration > self.end;
-        Some(if is_cut { MelodyNote { duration: self.end - note.onset, ..note } } else { note })
-    }
-
-    /// The phrase (see `Slice::phrase`) of the music that begins where the music heard ends, which counts
-    /// the fermatas whose notes have been released by then; none once the piece is over.
-    pub fn next_phrase(&self) -> Option<usize> {
-        (!self.is_over).then(|| self.searched[self.slices.len()].phrase)
     }
 
     /// The bars begun so far, each with its written length.
@@ -204,7 +172,7 @@ impl<'a> Heard<'a> {
         starts.partition_point(|&start| start <= self.stored(hypothesis).0).saturating_sub(1)
     }
 
-    /// The keys in play at a hypothesis heard's slice, where the search that holds a listener state worked them out.
+    /// The keys in play at a hypothesis heard's slice, where the search worked them out.
     pub fn keys_in_play(&self, hypothesis: KeyHypothesisId) -> Option<KeysNow> {
         self.analysis.layers.key_memory.keys_now(self.stored(hypothesis))
     }

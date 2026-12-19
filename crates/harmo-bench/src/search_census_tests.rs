@@ -14,8 +14,8 @@ fn hypothesis(unit: Function, previous: KeyHypothesisId) -> Hypothesis<Function,
     Hypothesis { parent: KeyHypothesisId::NONE, previous, reads: none, unit }
 }
 
-/// Slice 0 holds a diatonic chord in C. Slice 1 holds in the beam an applied chord in C after it and
-/// a borrowed chord in G after nothing, and beside the beam an applied chord in D after nothing.
+/// Slice 0 holds a diatonic chord in C. Slice 1 holds an applied chord in C after it,
+/// a borrowed chord in G after nothing, and an applied chord in D after nothing.
 fn census() -> SearchCensus {
     let mut store = KeyStore::new();
     store.begin_slice();
@@ -25,39 +25,34 @@ fn census() -> SearchCensus {
     store.push(hypothesis(function("G", Category::Mixture), KeyHypothesisId::NONE));
     store.push(hypothesis(function("D", Category::Applied), KeyHypothesisId::NONE));
     let mut census = SearchCensus::default();
-    census.add_slice(&store, store.ranking(0).unwrap(), Ranking::EMPTY);
-    census.add_slice(&store, Ranking::new(1, 3), Ranking::new(3, 4));
+    census.add_slice(&store, store.ranking(0).unwrap());
+    census.add_slice(&store, Ranking::new(1, 4));
     census
 }
 
 #[test]
-fn counts_the_hypotheses_in_the_beam() {
-    assert_eq!(census().beam.held, 3);
+fn counts_the_hypotheses_held() {
+    assert_eq!(census().beam.held, 4);
 }
 
 #[test]
-fn counts_the_hypotheses_beside_the_beam_apart() {
-    assert_eq!(census().beside.held, 1);
-}
-
-#[test]
-fn counts_distinct_keys_in_the_beam_and_beside_it_together() {
-    assert_eq!(census().keys, 4);
+fn counts_distinct_keys() {
+    assert_eq!(census().beam.keys, 4);
 }
 
 #[test]
 fn a_reading_not_diatonic_after_another_key_or_none_is_unprepared() {
-    assert_eq!(census().beam.unprepared, 1);
+    assert_eq!(census().beam.unprepared, 2);
 }
 
 #[test]
 fn counts_the_hypotheses_by_category() {
-    assert_eq!(census().beam.by_category, [1, 1, 0, 1]);
+    assert_eq!(census().beam.by_category, [1, 1, 0, 2]);
 }
 
 #[test]
 fn a_key_two_fifths_from_the_best_is_remote() {
-    assert_eq!(census().beside.remote, 1);
+    assert_eq!(census().beam.remote, 1);
 }
 
 #[test]

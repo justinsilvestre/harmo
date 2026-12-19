@@ -1,4 +1,4 @@
-//! The readings offered for a moment: those the listener states give it (`by_states`).
+//! The readings offered for a moment: those the search gives it (`by_states`).
 
 use crate::engine::history::segment_at;
 use crate::engine::layers::ranking::Ranking;

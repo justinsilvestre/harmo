@@ -1,4 +1,4 @@
-//! The key status in the search that holds a listener state: the key is **open** where the readings offered for
+//! The key status in the search: the key is **open** where the readings offered for
 //! the moment hold more than one key (an opening reading not yet settled, a local tonic held within a key, distinct
 //! keys held), and **settled** otherwise. The rival key is the other key so offered. What the states hold decides
 //! it (docs/design/listener-state.md, "What the model leaves to score").

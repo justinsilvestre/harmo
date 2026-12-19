@@ -13,7 +13,7 @@ pub struct KeyMemories {
     /// The position in `items` of each key hypothesis's memory.
     of: Vec<u32>,
     items: Vec<KeyMemory>,
-    /// For each key hypothesis, the keys in play at its slice, where the search that holds a listener state
+    /// For each key hypothesis, the keys in play at its slice, where the search
     /// worked them out.
     now: Vec<Option<KeysNow>>,
 }

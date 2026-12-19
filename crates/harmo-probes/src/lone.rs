@@ -93,7 +93,7 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
     let top = judgments_top(&analysis, slices, config.offers.offer_lag);
     let lag = config.offers.offer_lag;
     let moments = Heard::moments(&analysis, slices, lag);
-    let moments = moments.map(|heard| heard.with_score(&piece.melody, &piece.measures));
+    let moments = moments.map(|heard| heard.with_bars(&piece.measures));
     let mut listener = CadenceListener::default();
     let now: Vec<Cadence> = moments.filter_map(|heard| listener.hear(&heard, lag)).collect();
     let settled = Heard::moments(&analysis, slices, config.offers.settled_lag);

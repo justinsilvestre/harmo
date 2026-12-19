@@ -51,7 +51,7 @@ pub struct Bass {
     /// For each member that may be the bass, the MIDI number of the note that last made it so.
     pub possible_midi: [u8; 4],
     /// Whether the segment's bass is one answer among the members that may be the bass, held while the
-    /// segment goes on, rather than the bass the rules decide (the search that holds a listener state).
+    /// segment goes on, rather than the bass the rules decide.
     pub follows_answer: bool,
     /// The bass the rules decide, where the segment follows an answer.
     pub decided: Option<(i32, Tpc)>,

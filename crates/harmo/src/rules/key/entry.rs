@@ -83,7 +83,7 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
     false
 }
 
-/// Reports whether, in the search that holds a listener state, a reading may open in its key whatever key is held,
+/// Reports whether, in the search, a reading may open in its key whatever key is held,
 /// because its chord is itself a sign of that key: an augmented sixth chord, which the vocabulary names only in the
 /// key whose dominant it approaches, chromatic there, and which brings that key in (decision 29 of
 /// docs/design/listener-state.md). It opens there only where that sign is heard (`rules::key::sign`).

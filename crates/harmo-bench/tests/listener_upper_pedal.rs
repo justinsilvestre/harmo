@@ -56,7 +56,7 @@ fn offered(id: &str, until: &str, at: (&str, f64), chord: Chord, value: f64) -> 
     offered_with(id, until, at, chord, &[("listener_upper_pedal", value)])
 }
 
-/// Whether a reading of `chord` is offered as `offered` tells, with the listener settings and those given.
+/// Whether a reading of `chord` is offered as `offered` tells, with those given.
 fn offered_with(
     id: &str,
     until: &str,

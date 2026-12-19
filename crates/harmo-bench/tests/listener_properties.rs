@@ -1,4 +1,4 @@
-//! The design of the search that holds a listener state (docs/design/listener-state.md),
+//! The design of the search (docs/design/listener-state.md),
 //! checked on short real pieces through the record of what it held (`Config::record_holding`, see
 //! `search::audit::properties`, where each property is described):
 //! 1. readings enter only by events;
@@ -19,7 +19,7 @@
 //! `HARMO_EVIDENCE_PIECES` names other pieces, separated by commas, and `HARMO_EVIDENCE_BARS` limits each piece to
 //! its first bars. The pieces come from `data/`, which `tools/prepare_corpus.py` writes.
 
-use crate::common::{corpus_manifest, is_evidence_run, listener_setup, listener_states_setup, read_piece};
+use crate::common::{corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, implied_chords_apart, local_tonic_answers_missing,
@@ -32,7 +32,6 @@ use harmo::heard::Heard;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
 use harmo::readers::phrase::conditions::{ending_slices_now, ending_slices_top};
-use harmo::readers::phrase::melody::melody_of;
 use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::label::Label;
@@ -157,7 +156,7 @@ fn no_phrase_ending_needs_a_score() {
         let score = score_of(&id);
         let slices = slice_score(&score);
         let analysis = run(&slices, &Overrides::new());
-        let (_, config) = listener_states_setup();
+        let (_, config) = listener_setup();
         let heard = std::panic::catch_unwind(|| {
             let _forbidden = harmo::engine::unscored::forbid(true);
             let offered = heard_offered(&analysis, &slices, &score);
@@ -178,10 +177,9 @@ fn no_phrase_ending_needs_a_score() {
 /// What each reading offered at each slice hears there once settled, as `bench --cadences` judges it: the reading,
 /// the cadences arriving and whether it ends a phrase, as a set.
 fn heard_offered(analysis: &Analysis, slices: &[Slice], score: &Score) -> Vec<BTreeSet<String>> {
-    let (_, config) = listener_states_setup();
-    let melody = melody_of(score);
+    let (_, config) = listener_setup();
     let moments = Heard::moments(analysis, slices, config.settled_lag);
-    let moments = moments.map(|heard| heard.with_score(&melody, &score.measures));
+    let moments = moments.map(|heard| heard.with_bars(&score.measures));
     let describe = |h: &harmo::offers::offered::closure::OfferedHearing| {
         let label = &h.label;
         let cadences: Vec<_> = h.cadences_now().map(|c| format!("{:?}", c.kind)).collect();
@@ -196,9 +194,9 @@ fn heard_offered(analysis: &Analysis, slices: &[Slice], score: &Score) -> Vec<BT
     hear_offered(moments, &config).iter().map(|hearings| hearings.iter().map(describe).collect()).collect()
 }
 
-/// The readings offered by the listener states at each slice, as a set.
+/// The readings offered by the search at each slice, as a set.
 fn offered_sets(analysis: &Analysis, slices: &[Slice]) -> Vec<BTreeSet<String>> {
-    let (_, config) = listener_states_setup();
+    let (_, config) = listener_setup();
     let label = |label: Label| format!("{} {} {:?}", label.key.name(), label.figure(), label.chord());
     (0..slices.len())
         .map(|at| offered_at(analysis, slices, at, &config).into_iter().map(label).collect())

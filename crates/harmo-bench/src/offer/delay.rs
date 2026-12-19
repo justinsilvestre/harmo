@@ -2,7 +2,7 @@
 //!
 //! The beam after each slice is read for the label's first slice
 //! and for the latest slice of the label heard so far:
-//! for Roman numerals, as the joint list of whole readings with the offer count and margin,
+//! for Roman numerals, as the joint list of whole readings,
 //! and for keys and chords, as the keys or chords it offers one layer at a time (see `layer_offers`).
 //! The delay is the time from the label's onset
 //! to the start of the first slice whose beam offers the label's reading in either of those.

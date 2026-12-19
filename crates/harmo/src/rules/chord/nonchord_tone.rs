@@ -139,7 +139,7 @@ impl NoteLine {
         }
     }
 
-    /// Returns the line as the search that holds a listener state hears it, as `heard_until` does, but with a
+    /// Returns the line as the search hears it, as `heard_until` does, but with a
     /// pedal point heard to go on across a rest of any length in the line (`pedal_onset`).
     pub fn heard_by_listener(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> NoteLine {
         let continues = previous_of_pitch_class(slices, index, note, f64::INFINITY).is_some();

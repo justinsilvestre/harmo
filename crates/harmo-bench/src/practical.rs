@@ -5,7 +5,7 @@
 //! An unexplained label is not known to be wrong: the category is a ceiling on what is wrong.
 //!
 //! Every verdict is decided by the experts' labels, the notes of the score and cited rules of labelling.
-//! The engine's scores and margins take no part. The verdict is for reports only: no rule uses it.
+//! The engine's own readings take no part. The verdict is for reports only: no rule uses it.
 
 pub mod chord;
 pub mod counts;

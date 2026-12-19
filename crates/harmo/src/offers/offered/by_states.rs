@@ -1,4 +1,4 @@
-//! The readings offered for a moment in the search that holds a listener state (docs/design/listener-state.md).
+//! The readings offered for a moment in the search (docs/design/listener-state.md).
 //!
 //! Every reading of the moment that a state held at its slice gives it, on a way the music went on to a state held
 //! at the report point where the notes heard bear it out (`OfferPool::for_offers`, decision 31), is offered, each open
@@ -20,7 +20,7 @@ use crate::offers::offer::pool::OfferPool;
 use crate::theory::label::Label;
 use answers::open_answers;
 
-/// Where the listener states offer the readings of a moment.
+/// The readings offered of a moment.
 pub const BY_STATES_CODE: &str = concat!(file!(), ":", line!());
 
 /// A reading offered, with its holder and the step of the offering that added it.

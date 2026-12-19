@@ -14,9 +14,7 @@
 //!
 //! The pieces come from `data/`, which `tools/prepare_corpus.py` writes. Without it the test does nothing.
 
-use crate::common::{
-    PIECES, Setup, corpus_manifest, is_evidence_run, listener_setup, listener_states_setup, read_piece,
-};
+use crate::common::{PIECES, Setup, corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard as Moment;
@@ -36,7 +34,6 @@ use harmo::output::offers::{OfferContext, offers_output};
 use harmo::readers::cadence::reader::CadenceListener;
 use harmo::readers::modulation::key_changes;
 use harmo::readers::phrase::conditions::ending_slices_now;
-use harmo::readers::phrase::melody::melody_of;
 use harmo::score::model::{Offset, Score};
 use harmo::score::slicing::{Slice, slice_score};
 use harmo_bench::manifest::Manifest;
@@ -60,16 +57,9 @@ const LISTED: usize = 3;
 type Heard = BTreeMap<(usize, String), String>;
 
 #[test]
-fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_holding_a_listener_state() {
-    if is_evidence_run("prefix invariance when holding a listener state") {
+fn what_is_heard_at_a_moment_does_not_depend_on_later_music() {
+    if is_evidence_run("prefix invariance") {
         assert_prefix_invariance(listener_setup);
-    }
-}
-
-#[test]
-fn what_is_heard_at_a_moment_does_not_depend_on_later_music_when_offered_by_the_listener_states() {
-    if is_evidence_run("prefix invariance when offered by the listener states") {
-        assert_prefix_invariance(listener_states_setup);
     }
 }
 
@@ -222,14 +212,13 @@ fn offered(run: &Context, heard: &mut Heard) {
 /// after the slice.
 fn settled_offers(run: &Context, heard: &mut Heard) {
     let lag = run.config.settled_lag;
-    let melody = melody_of(run.score);
     let settled = run.config.settled();
     for at in 0..run.slices.len() {
         let beam = lagged_slice(run.slices, at, lag);
         let moment = Moment::through(run.analysis, run.slices, at, beam);
         let offered = OfferPool::heard(&moment).map(|pool| offered_from(&moment, &pool, &settled));
         heard.insert((beam, slice_kind("settled offers", at)), format!("{offered:?}"));
-        let moment = moment.with_score(&melody, &run.score.measures);
+        let moment = moment.with_bars(&run.score.measures);
         let closure: Vec<_> = hear_offered(std::iter::once(moment), run.config)[0]
             .iter()
             .map(|hearing| (hearing.cadence, hearing.ends_phrase))
@@ -273,9 +262,8 @@ fn committed(run: &Context, heard: &mut Heard) {
 /// The cadences and phrase endings heard at the moment, each by the slice whose beam hears it.
 fn heard_now(run: &Context, heard: &mut Heard) {
     let lag = run.config.offer_lag;
-    let melody = melody_of(run.score);
     let moments = Moment::moments(run.analysis, run.slices, lag);
-    let moments = moments.map(|moment| moment.with_score(&melody, &run.score.measures));
+    let moments = moments.map(|moment| moment.with_bars(&run.score.measures));
     let mut listener = CadenceListener::default();
     let cadences: Vec<_> = moments.filter_map(|moment| listener.hear(&moment, lag)).collect();
     for cadence in &cadences {

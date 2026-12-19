@@ -87,7 +87,7 @@ impl Exits {
 
     /// Has the tests of what may open after each exit read the keys in play in its history's state, the key
     /// established and the keys possibly in play beside it, as held, beside the key its history names its last chord in.
-    /// In the search that holds a listener state, the key a chord is named in is an answer to an open question
+    /// In the search, the key a chord is named in is an answer to an open question
     /// (`search::listener::answers`), and a new reading enters after every answer to it as after any.
     pub fn read_keys_in_play(&mut self) {
         for exit in &mut self.keys {

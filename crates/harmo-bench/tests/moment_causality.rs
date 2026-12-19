@@ -23,9 +23,7 @@
 //!
 //! The pieces come from `data/`, which `tools/prepare_corpus.py` writes. Without it the test does nothing.
 
-use crate::common::{
-    PIECES, Setup, corpus_manifest, is_evidence_run, listener_setup, listener_states_setup, read_piece,
-};
+use crate::common::{PIECES, Setup, corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::config::OfferConfig;
@@ -44,16 +42,9 @@ const BARS: usize = 40;
 const LISTED: usize = 3;
 
 #[test]
-fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_holding_a_listener_state() {
-    if is_evidence_run("moment causality when holding a listener state") {
+fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice() {
+    if is_evidence_run("moment causality") {
         assert_moment_causality(listener_setup);
-    }
-}
-
-#[test]
-fn what_is_offered_for_a_moment_reads_nothing_after_its_report_slice_when_offered_by_the_listener_states() {
-    if is_evidence_run("moment causality when offered by the listener states") {
-        assert_moment_causality(listener_states_setup);
     }
 }
 

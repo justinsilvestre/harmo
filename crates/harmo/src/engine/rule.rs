@@ -33,11 +33,6 @@ pub enum Layer {
     Key,
 }
 
-impl Layer {
-    /// The layer whose hypotheses are complete interpretations, which the search holds.
-    pub const TOP: Layer = Layer::Key;
-}
-
 /// A pointer into the source catalog, e.g. a page range in a textbook.
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct Citation {

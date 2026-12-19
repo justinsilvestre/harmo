@@ -1,4 +1,4 @@
-//! What the search that holds a listener state keeps after a slice: one hypothesis for each state, and the
+//! What the search keeps after a slice: one hypothesis for each state, and the
 //! answers to the states' open questions carried beside them (`answers`).
 
 use crate::engine::model::KeyHypothesisId;

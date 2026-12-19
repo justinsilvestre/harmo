@@ -77,7 +77,7 @@ pub struct SliceAudit {
     pub outcomes: BTreeMap<Outcome, usize>,
     /// The first few cases of each outcome that breaks the design, described.
     pub described: Vec<String>,
-    /// What the listener-state search did with the hypotheses that came through the tests of evidence.
+    /// What the search did with the hypotheses that came through the tests of evidence.
     pub listener: Option<listener::ListenerRecord>,
 }
 

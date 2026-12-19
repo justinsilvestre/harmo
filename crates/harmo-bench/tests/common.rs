@@ -58,8 +58,3 @@ pub type Setup = fn() -> (RuleSet, OfferConfig);
 pub fn listener_setup() -> (RuleSet, OfferConfig) {
     (RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).unwrap(), OfferConfig::default())
 }
-
-/// The settings of `listener_setup`.
-pub fn listener_states_setup() -> (RuleSet, OfferConfig) {
-    listener_setup()
-}

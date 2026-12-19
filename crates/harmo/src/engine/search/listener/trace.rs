@@ -1,4 +1,4 @@
-//! A record of what the search that holds a listener state did with a reading of one moment, kept as the search
+//! A record of what the search did with a reading of one moment, kept as the search
 //! runs, one record for each reading traced in the same search, for `harmo explain --trace`. It is off unless a trace is started, and changes nothing the search does: each
 //! hook returns at once while it is off, and only reads what the search has computed while it is on.
 //!

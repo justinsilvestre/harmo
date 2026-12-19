@@ -1,25 +1,10 @@
-import type {
-  AnalysisDocument,
-  Reading,
-  Revision,
-  RuleFinding,
-  Segment,
-} from "../analysisDocument";
-import { capitalized, listWords } from "./grammar";
+import type { AnalysisDocument, Revision, Segment } from "../analysisDocument";
+import { capitalized } from "./grammar";
 import { keyWords } from "./keyWords";
-import { notesOutsideKey } from "./keyMembership";
-import { measuresWords } from "./measuresWords";
 import { cadenceInKeyWords } from "./readingWords";
-import { figureWords, noteWords, pitchName, readingName, shareWords } from "./explanationNotes";
+import { figureWords, noteWords, readingName } from "./explanationNotes";
 import type { Question } from "./explanationQuestions";
-import { hasSeventh } from "./explanationQuestions";
-import {
-  type ExplanationInput,
-  type ExplanationSection,
-  type Sentence,
-  type Source,
-  has,
-} from "./explanationTypes";
+import type { ExplanationInput, ExplanationSection, Sentence, Source } from "./explanationTypes";
 
 /** What the whole-piece view adds: the document and the span of the reading ranked first at the end. */
 export interface Hindsight {
@@ -29,9 +14,8 @@ export interface Hindsight {
 }
 
 /**
- * Writes what later music did: why the hearing changed, from the rules that part the new hearing from the
- * old, and which questions later music settles, from the cadences that confirm a key. A question no finding
- * settles is said to stay open.
+ * Writes what later music did: how the hearing changed, and which questions later music settles, from the
+ * cadences that confirm a key. A question nothing settles is said to stay open.
  */
 export function hindsightSections(
   input: ExplanationInput,
@@ -49,17 +33,9 @@ export function hindsightSections(
   ].filter((section): section is ExplanationSection => section !== null);
 }
 
-/** What a rule found that bears on a change of hearing, as a clause, with the principle it rests on. */
-export interface Reason {
-  clause: string;
-  rule: string;
-  about: string;
-  source: Source;
-}
-
 /**
- * Tells how one change of hearing came about, in musical order: what happened in the music, what the
- * rules found in the new hearing and the old that bears on it, then what is heard from there.
+ * Tells how one change of hearing came about, in musical order: what happened in the music, then what is
+ * heard from there.
  * `then` marks a change that follows another in the same story.
  */
 function revisionSentences(
@@ -72,34 +48,11 @@ function revisionSentences(
   const at = place(revision.time, revision.measure);
   const whole: Source[] = [{ kind: "revision", revision: index, rule: -1 }];
   const isKey = revision.about.includes("key");
-  const reasons = revision.rules.flatMap((_, rule) =>
-    reasonClause(input, revision, rule, { kind: "revision", revision: index, rule }),
-  );
   const story: Sentence[] = [];
-  const said = (text: string, from: Reason[], more = false): Sentence => ({
-    text,
-    sources: from.length > 0 ? from.map((r) => r.source) : whole,
-    notes: [],
-    ...(more ? { more } : {}),
-  });
-  const withWhy = (item: Sentence, reason: Reason): Sentence => {
-    const stated =
-      input.principle?.(reason.rule, reason.about) ??
-      input.principle?.(reason.rule, reason.about.split(".")[0]!);
-    return stated ? { ...item, why: { ...stated, rule: reason.rule } } : item;
-  };
+  const said = (text: string): Sentence => ({ text, sources: whole, notes: [] });
   const opening = (where: string) => (then ? `Then, ${where}` : capitalized(where));
-  const event = eventWords(input, revision, at, reasons);
-  if (event) story.push(said(`${opening(event.at)}, ${event.rest}`, event.from));
-  const shown = reasons.filter((r) => !event?.from.includes(r)).slice(0, event ? 1 : 2);
-  shown.forEach((reason, order) => {
-    const text =
-      !event && order === 0
-        ? `${opening(`by ${at}`)}, ${reason.clause}.`
-        : `${capitalized(reason.clause)}.`;
-    const made = said(text, [reason]);
-    story.push(order === 0 ? withWhy(made, reason) : made);
-  });
+  const event = eventWords(input, revision, at);
+  if (event) story.push(said(`${opening(event.at)}, ${event.rest}`));
   const keyOnly = isKey && !revision.about.includes("chord");
   const [was, heard] = [revision.from, revision.to].map((reading) =>
     keyOnly ? keyWords(reading.key) : readingName(reading),
@@ -108,190 +61,40 @@ function revisionSentences(
   const outcome = isKey
     ? `${where ? `${where}the hearing` : "The hearing"} turns from ${was} to ${heard}${where ? "" : " there"}.`
     : `${where || "From there "}the chord is heard as ${heard} rather than ${was}.`;
-  story.push(said(outcome, []));
-  const further = reasons.filter((r) => !shown.includes(r) && !event?.from.includes(r));
-  for (const reason of further)
-    story.push(withWhy(said(`${capitalized(reason.clause)}.`, [reason], true), reason));
+  story.push(said(outcome));
   if (revision.kept_from)
     story.push(
       said(
         `The hearing goes back and forth between ${was} and ${heard} until ${place(revision.kept_from.time, revision.kept_from.measure)}, and from there stays with ${heard}.`,
-        [],
       ),
     );
   return story;
 }
 
 /**
- * Says what happened in the music where the hearing changed: the chord ending, a bar that repeats an
- * earlier one and the notes that come back with it, or a chord that comes back. Gives the place, as
- * "in m. 17" or "at m. 16, beat 1", apart from the rest of the sentence, and the reasons it already tells.
+ * Says what happened in the music where the hearing changed: a bar that repeats an earlier one, or a chord
+ * that comes back. Gives the place, as "in m. 17" or "at m. 16, beat 1", apart from the rest of the sentence.
  */
 function eventWords(
   input: ExplanationInput,
   revision: Revision,
   at: string,
-  reasons: Reason[],
-): { at: string; rest: string; from: Reason[] } | null {
-  const seventh = reasons.find((r) => r.rule === "chord.seventh_evidence");
-  if (seventh)
-    return { at: `at ${at}`, rest: `the chord ends: ${seventh.clause}.`, from: [seventh] };
-  if (revision.repeats) {
-    const notes = foreignNotes(revision).map(noteWords);
-    const verb = notes.length > 1 ? "come" : "comes";
-    const back = notes.length > 0 ? `, and the ${listWords(notes)} ${verb} back` : "";
-    return {
-      at: `in m. ${revision.measure}`,
-      rest: `the music repeats m. ${revision.repeats}${back}.`,
-      from: [],
-    };
-  }
+): { at: string; rest: string } | null {
+  if (revision.repeats)
+    return { at: `in m. ${revision.measure}`, rest: `the music repeats m. ${revision.repeats}.` };
   const returns =
     revision.heard_there.root === revision.to.root &&
     revision.time > (input.offers[input.inspected]?.span?.[1] ?? 0);
   if (returns && revision.to.root)
-    return {
-      at: `at ${at}`,
-      rest: `the ${noteWords(revision.to.root)} chord comes back.`,
-      from: [],
-    };
+    return { at: `at ${at}`, rest: `the ${noteWords(revision.to.root)} chord comes back.` };
   return null;
 }
 
-/** The notes the new hearing's key has and the old one's lacks, as the key rule found them since the two parted. */
-function foreignNotes(revision: Revision): string[] {
-  const share = revision.rules.find((r) => r.rule === "key.segment_profile");
-  if (!share) return [];
-  const outsideOf = (key: string) => (f: RuleFinding) =>
-    notesOutsideKey((f.values?.outside_key as string[] | undefined) ?? [], key);
-  const alsoOutside = new Set(share.to.flatMap(outsideOf(revision.to.key)));
-  const outside = share.from.flatMap(outsideOf(revision.from.key));
-  return [...new Set(outside.filter((note) => !alsoOutside.has(note)))];
-}
-
-/** The measures of some findings, once each, in order: "mm. 15 and 17". */
-function measuresOf(input: ExplanationInput, findings: RuleFinding[]): string {
-  return measuresWords(findings.flatMap((f) => input.measureOf(f.slice ?? -1) ?? []));
-}
-
-/**
- * Writes one rule's part in a change of hearing as a clause, from what it found in the new hearing and the
- * old, to tell why the new hearing is heard rather than the old.
- */
-export function reasonClause(
-  input: ExplanationInput,
-  revision: Pick<Revision, "rules" | "to" | "from">,
-  index: number,
-  source: Source,
-): Reason[] {
-  const share = revision.rules[index]!;
-  const [winner, loser]: [Reading, Reading] = [revision.to, revision.from];
-  const [won, lost] = [share.to, share.from];
-  const rule = share.rule;
-  const reason = (clause: string, about: string) => [{ clause, rule, about, source }];
-  if (rule.startsWith("key.") && winner.key === loser.key) return [];
-  if (rule === "function.diatonic_preference") {
-    const altered = lost.filter((f) => !has(f, "diatonic"));
-    if (altered.length === 0) return [];
-    const borrowed = altered.filter((f) => !has(f, "notes_in_key"));
-    const named = borrowed.length > 0 ? borrowed : altered;
-    const heard =
-      borrowed.length > 0 ? "be borrowed" : "be heard as pointing toward another degree";
-    const where = measuresOf(input, named);
-    const roots = [...new Set(named.map((f) => f.values?.chord as string | undefined))];
-    const chord = roots.length === 1 && roots[0] ? `${noteWords(roots[0])} chord` : "chord";
-    return reason(
-      named.length > 1
-        ? `in ${keyWords(loser.key)} the ${chord}s of ${where} would each ${heard}`
-        : `in ${keyWords(loser.key)} the ${chord} in ${where} would ${heard}`,
-      borrowed.length > 0 ? "category.altered" : "category.applied",
-    );
-  }
-  if (rule === "key.segment_profile") {
-    const outsideOf = (f: RuleFinding) =>
-      notesOutsideKey((f.values?.outside_key as string[] | undefined) ?? [], loser.key);
-    const alsoOutside = new Set(
-      won.flatMap((f) =>
-        notesOutsideKey((f.values?.outside_key as string[] | undefined) ?? [], winner.key),
-      ),
-    );
-    const outside = lost.filter((f) => outsideOf(f).some((note) => !alsoOutside.has(note)));
-    if (outside.length === 0) {
-      if (won.length === 0) return [];
-      return reason(
-        `the notes of ${measuresOf(input, won)} fit ${keyWords(winner.key)} better than ${keyWords(loser.key)}`,
-        "measure_set",
-      );
-    }
-    const notes = [
-      ...new Set(outside.flatMap((f) => outsideOf(f).filter((note) => !alsoOutside.has(note)))),
-    ].map(noteWords);
-    const plural = notes.length > 1;
-    return reason(
-      `the ${listWords(notes)} of ${measuresOf(input, outside)} ${plural ? "lie" : "lies"} outside ${keyWords(loser.key)} but ${plural ? "belong" : "belongs"} to ${keyWords(winner.key)}`,
-      "measure_set",
-    );
-  }
-  if (rule === "key.modulation") {
-    const change = lost.find((f) => f.kind === "change_of_key");
-    if (!change) return [];
-    return reason(
-      `hearing ${keyWords(String(change.values?.to))} means a change of key`,
-      "change_of_key",
-    );
-  }
-  if (rule === "key.signature") {
-    if (!won.some((f) => has(f, "names_key"))) return [];
-    return reason(`the key signature names ${keyWords(winner.key)}`, "signature");
-  }
-  if (rule === "key.unconfirmed_departure") {
-    if (won.some((f) => f.kind === "area_confirmed"))
-      return reason(`a cadence confirms ${keyWords(winner.key)}`, "area_confirmed");
-    if (!lost.some((f) => f.kind === "unconfirmed_area")) return [];
-    return reason(`no cadence has confirmed ${keyWords(loser.key)} yet`, "unconfirmed_area");
-  }
-  if (rule === "key.context_profile") {
-    const latest = won.at(-1);
-    if (latest?.values?.best_key !== winner.key) return [];
-    return reason(
-      `the music heard so far, the latest counting most, fits ${keyWords(winner.key)} best`,
-      "music_so_far",
-    );
-  }
-  if (rule === "chord.seventh_evidence") {
-    const seventh = lost.find((f) => f.kind === "seventh" && has(f, "short"));
-    if (!seventh || hasSeventh(winner)) return [];
-    const notes = seventh.found_notes ?? [];
-    const pitch = noteWords(pitchName(notes[0]?.name ?? ""));
-    const root = noteWords(loser.root ?? "");
-    const portion = shareWords(
-      Number(seventh.values?.heard ?? 0),
-      Number(seventh.values?.duration ?? 1),
-    );
-    const struck = has(seventh, "never_struck_with_root")
-      ? ` and was never struck together with the ${root}`
-      : "";
-    return reason(
-      `its ${pitch} has sounded for ${portion} of it${struck}, so the ${pitch} is heard as a note outside the chord`,
-      "seventh.short",
-    );
-  }
-  return [];
-}
-
-const QUESTION_WORDS: Record<string, (input: ExplanationInput, question: Question) => string> = {
-  chord: () => "which chord this is",
-  change: () => "where the chord changes",
-  bass: () => "which note is the bass",
-  seventh: (input, question) => {
-    const offer = question.pair.find((o) => hasSeventh(input.offers[o]!.reading));
-    const note = input.offers[offer ?? 0]?.findings?.find(
-      (f) => f.rule === "chord.seventh_evidence",
-    )?.found_notes?.[0];
-    return note
-      ? `whether the ${noteWords(pitchName(note.name))} is a seventh`
-      : "whether the chord has a seventh";
-  },
+const QUESTION_WORDS: Record<string, string> = {
+  chord: "which chord this is",
+  change: "where the chord changes",
+  bass: "which note is the bass",
+  seventh: "whether the chord has a seventh",
 };
 
 /** Says whether later music settles a question, and by what: only a finding that settles it counts. */
@@ -350,13 +153,13 @@ function answerSentences(
       });
     return sentences;
   }
-  const words = QUESTION_WORDS[question.kind]?.(input, question);
+  const words = QUESTION_WORDS[question.kind];
   if (!words) return [];
   const revised = (segment.revisions ?? []).some((r) => r.about.includes("chord"));
   return [
     {
       text: revised
-        ? `Nothing later settles ${words}; the hearing that follows favours ${readingName(segment.reading)}, for the reasons above.`
+        ? `Nothing later settles ${words}; the hearing that follows favours ${readingName(segment.reading)}.`
         : `Nothing later in the music settles ${words}: the question stays open.`,
       sources: [],
       notes: [],

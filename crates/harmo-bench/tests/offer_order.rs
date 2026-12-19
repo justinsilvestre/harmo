@@ -3,7 +3,7 @@
 //! the readings that stand for each key and chord offered by layer, listed in other orders
 //! (`EvalConfig::offer_order`); every figure of the checks, the earned figures, and the verdicts on each reading in
 //! the offered lists must stay the same. So must they where the pool that the readings are offered from holds its
-//! hypotheses in another order (`OfferConfig::pool_order`): in the search that holds a listener state, its states
+//! hypotheses in another order (`OfferConfig::pool_order`): its states
 //! and pasts in any order, since that order carries no preference.
 //!
 //! Where one reading is offered at each moment, all from one reading of the piece, a reading judged as offered
@@ -12,7 +12,7 @@
 //!
 //! The orders are checked only with `HARMO_EVIDENCE_TESTS` set, since they are slow.
 
-use crate::common::{Setup, corpus_manifest, is_evidence_run, listener_states_setup};
+use crate::common::{Setup, corpus_manifest, is_evidence_run, listener_setup};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo_bench::checks::CHECKS;
@@ -43,16 +43,16 @@ const SEQUENCES: [&str; 3] = [
 const SEEDS: [u64; 3] = [1, 2, 3];
 
 #[test]
-fn no_check_of_the_listener_states_depends_on_the_order_of_the_readings_offered() {
-    if is_evidence_run("no_check_of_the_listener_states_depends_on_the_order_of_the_readings_offered") {
-        assert_order_free(listener_states_setup);
+fn no_check_depends_on_the_order_of_the_readings_offered() {
+    if is_evidence_run("no_check_depends_on_the_order_of_the_readings_offered") {
+        assert_order_free(listener_setup);
     }
 }
 
 #[test]
-fn no_check_of_the_listener_states_depends_on_the_order_of_the_pool() {
-    if is_evidence_run("no_check_of_the_listener_states_depends_on_the_order_of_the_pool") {
-        assert_pool_order_free(listener_states_setup);
+fn no_check_depends_on_the_order_of_the_pool() {
+    if is_evidence_run("no_check_depends_on_the_order_of_the_pool") {
+        assert_pool_order_free(listener_setup);
     }
 }
 
@@ -67,7 +67,7 @@ fn one_reading_offered_at_each_moment_is_judged_as_the_sequence_of_them() {
     let entries: Vec<_> = manifest.pieces.iter().filter(|p| ids.contains(&p.id.as_str())).collect();
     let (pieces, errors) = load_pieces(&manifest, &entries);
     assert!(errors.is_empty(), "pieces failed to load: {errors:?}");
-    let (rules, offers) = listener_states_setup();
+    let (rules, offers) = listener_setup();
     let config = EvalConfig { offers, ..EvalConfig::default() };
     let mut differences = Vec::new();
     for piece in &pieces {

@@ -22,7 +22,6 @@ pub const USAGE: &str = "usage:
   harmo labelfit [--set NAME]... [--piece TEXT [--measures A-B]] [--min-gain FRAMES] [--top N] [--json]
   harmo rules
 common options: --data DIR (default: data) --pieces FILE (only the pieces whose ids it lists, one to a line)
-  --beam N --beam-margin X --each-key 0|1 --chord-hypotheses N --candidates N
   --offer-lag QUARTERS
   --settled-lag QUARTERS (bench: how long after each moment the readings offered are judged for the
     figures that decide whether a change is kept, 8 by default)

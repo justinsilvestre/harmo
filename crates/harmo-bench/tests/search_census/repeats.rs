@@ -46,7 +46,7 @@ fn repeats(again: &str) -> Repeats {
     let begun = layers.chord.push(linked(first_chord.0, first_chord.0, 1, segment(1)));
     layers.key.push(linked(first.0, NONE, carried, in_key("C")));
     layers.key.push(linked(first.0, first.0, begun, in_key(again)));
-    count_repeats(&layers).0
+    count_repeats(&layers)
 }
 
 #[test]

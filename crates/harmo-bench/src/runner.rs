@@ -410,7 +410,7 @@ fn piece_cadences(
         |cadences: &[harmo::readers::cadence::Cadence]| count_cadences(labels, cadences, &piece.slices);
     let lag = config.offers.offer_lag;
     let moments = Heard::moments(analysis, &piece.slices, lag);
-    let moments = moments.map(|heard| heard.with_score(&piece.melody, &piece.measures));
+    let moments = moments.map(|heard| heard.with_bars(&piece.measures));
     let top = cadences_top(analysis, &piece.slices, lag);
     // The phrase endings come from the conditions, which read no rule and have no kinds of evidence to add:
     // every row holds them. Those heard at the time are judged once settled, as the readings offered are.
@@ -427,8 +427,7 @@ fn piece_cadences(
     };
     let bars = piece.measures.len() as u64;
     let settled = Heard::moments(analysis, &piece.slices, config.offers.settled_lag);
-    let hearings =
-        hear_offered(settled.map(|heard| heard.with_score(&piece.melody, &piece.measures)), &config.offers);
+    let hearings = hear_offered(settled.map(|heard| heard.with_bars(&piece.measures)), &config.offers);
     let offered = count_offered(&hearings, &piece.slices, labels, piece.phrase_ends.as_deref());
     let cadences =
         PieceCadences { bars, source: labels.map(|l| l.source), now: count(&now), top: count(&top), offered };

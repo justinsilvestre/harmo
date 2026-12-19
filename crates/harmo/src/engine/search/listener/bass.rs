@@ -1,4 +1,4 @@
-//! The bass of a chord in the search that holds a listener state. The bass names the inversion (Kostka, Payne
+//! The bass of a chord in the search. The bass names the inversion (Kostka, Payne
 //! and Almén 2023, p. 43), but which note is the real bass "will depend on the context, taking into account such
 //! factors as metric placement, duration, and register" (p. 134): where the lowest voice moves among the chord's
 //! members, the reading is "chord X, bass C or E", an open question (p. 134; Caplin 2024, p. 60).

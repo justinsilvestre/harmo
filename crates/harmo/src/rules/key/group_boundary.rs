@@ -1,4 +1,4 @@
-//! Whether a new group is heard to begin at a moment, in the search that holds a listener state: what settles a
+//! Whether a new group is heard to begin at a moment, in the search: what settles a
 //! cadence's arrival as the end of a group (docs/design/listener-state.md, "Cadences and phrase endings").
 //!
 //! A cadence ends a group: "the cadence would usually be the final event in the group" (Caplin 2024, p. 16), and

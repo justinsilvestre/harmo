@@ -1,4 +1,4 @@
-//! The key at the opening, on trial in the search that holds a listener state (`--listener-state 1`).
+//! The key at the opening, on trial in the search.
 //!
 //! Before any key is held, a listener holds the keys whose scale holds the notes heard so far, one unsettled
 //! reading. This is the elimination model of Longuet-Higgins and Steedman as Temperley describes it, which

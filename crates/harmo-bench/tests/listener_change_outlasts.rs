@@ -57,7 +57,7 @@ fn the_dominant_is_still_heard_through_the_german_sixth_of_k_333_iii_m63() {
 }
 
 /// The readings offered once settled at the slice that begins at `(bar, beat)` of the piece, heard up to the bar
-/// `until`, by the listener states with the settings on; `None` without the corpus.
+/// `until`, by the search; `None` without the corpus.
 fn offered_with_settings(id: &str, until: &str, (bar, beat): (&str, f64)) -> Option<Vec<Label>> {
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;

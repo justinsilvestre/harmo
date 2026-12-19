@@ -1,4 +1,4 @@
-//! The unsettled readings among those offered by the listener states (docs/design/listener-state.md, principle 2:
+//! The unsettled readings among those offered by the search (docs/design/listener-state.md, principle 2:
 //! "what the notes leave undecided is one unsettled reading", which "names its options and sharpens when a note
 //! tells them apart").
 //!

@@ -1,4 +1,4 @@
-//! The design of the search that holds a listener state (docs/design/listener-state.md),
+//! The design of the search (docs/design/listener-state.md),
 //! checked on short constructed progressions through the record of what it held. The same checks on real pieces
 //! are in harmo-bench's `listener_properties`.
 
@@ -113,7 +113,7 @@ fn both_answers_to_a_local_tonic_are_carried_by_one_state() {
     assert!(found.is_empty(), "local tonics carried one way:\n{}", found.join("\n"));
 }
 
-/// Returns the readings offered by the listener states for slice `now` of a progression, heard through its end,
+/// Returns the readings offered by the search for slice `now` of a progression, heard through its end,
 /// each as its key and figure with the step that offered it.
 fn offered_by_states(slices: &[Slice], now: usize) -> Vec<(String, &'static str)> {
     let offers = OfferConfig::default();
@@ -199,7 +199,7 @@ fn differences(base: &[Run], changed: &[Run], change: &str) -> Vec<String> {
     base.iter().zip(changed).filter_map(differ).collect()
 }
 
-/// The readings offered by the listener states at each slice of a progression, as sets.
+/// The readings offered by the search at each slice of a progression, as sets.
 fn offered_sets(analysis: &Analysis, slices: &[Slice]) -> Vec<BTreeSet<String>> {
     let offers = OfferConfig::default();
     let label = |label: Label| format!("{}: {}", label.key.name(), label.figure());

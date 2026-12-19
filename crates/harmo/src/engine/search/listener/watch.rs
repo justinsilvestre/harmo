@@ -1,4 +1,4 @@
-//! A probe's watch on chosen readings of chosen moments as the listener-state search proposes, rules out, merges
+//! A probe's watch on chosen readings of chosen moments as the search proposes, rules out, merges
 //! and holds them (`harmo probe-drops`). It is off unless a probe sets targets, and changes nothing the search does.
 //!
 //! Each target names a moment (its slice), the last slice at which its readings are judged, and a test of the

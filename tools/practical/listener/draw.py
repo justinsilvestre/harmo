@@ -1,5 +1,5 @@
-"""Draws a blind sample of the readings that one decision of docs/design/listener-state.md adds to what the
-listener-state search offers, and those it drops, against a run with the decision's alternative.
+"""Draws a blind sample of the readings that one decision of docs/design/listener-state.md adds to what the search
+offers, and those it drops, against a run with the decision's alternative.
 
 As tools/practical/r68/draw.py, with three differences: the collections with fewer than ten pieces in `tune` are
 drawn from too, since the small set the decisions are run on holds several; pieces whose id contains a text given

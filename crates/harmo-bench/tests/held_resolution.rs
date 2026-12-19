@@ -4,7 +4,7 @@
 //!
 //! They run only with `HARMO_EVIDENCE_TESTS` set, as the other tests on real pieces do.
 
-use crate::common::{corpus_manifest, is_evidence_run, listener_states_setup, read_piece};
+use crate::common::{corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::offered::holders::offered_at;
@@ -69,7 +69,7 @@ fn the_reading_that_chord_led_to_is_no_longer_offered() {
         let (moment, key, figure) = place.offered;
         let at = slice_at(&slices, moment);
         let offered = |holds: f32| {
-            let (_, config) = listener_states_setup();
+            let (_, config) = listener_setup();
             let analysis = analyze(&slices, &rules(holds), &config.engine);
             let labels = offered_at(&analysis, &slices, at, &config);
             labels.iter().any(|label| label.key.name() == key && label.figure() == figure)

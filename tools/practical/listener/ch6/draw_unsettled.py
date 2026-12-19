@@ -1,4 +1,4 @@
-"""Draws a blind sample of the unsettled readings the listener-state search offers whose options the bench would
+"""Draws a blind sample of the unsettled readings the search offers whose options the bench would
 have judged differently apart: at least one option acceptable (right, written differently or defensible) and at
 least one poor (against a tendency or unexplained). Since 12ab4b5d the bench counts such a reading once, with the
 verdict of its best option; the sample checks that counting, not the engine.

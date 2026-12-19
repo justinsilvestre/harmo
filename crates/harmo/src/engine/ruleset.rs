@@ -51,12 +51,6 @@ impl RuleSet {
         all.filter(|(_, on)| **on).map(|(rule, _)| rule)
     }
 
-    /// Returns the value of a rule's parameter, given the rule's id and the parameter's name.
-    pub fn param_of(&self, id: &str, name: &str) -> Option<f64> {
-        let (index, param) = find_param(&self.rules, &format!("{id}.{name}"))?;
-        Some(self.params[index][param])
-    }
-
     /// Returns every parameter value that differs from its default,
     /// keyed by `<rule id>.<name>` or `<memory kind id>.<name>`.
     pub fn overridden_params(&self) -> Vec<(String, f64)> {

@@ -1,4 +1,4 @@
-//! The other answers to the open questions that a reading offered in the search that holds a listener state holds
+//! The other answers to the open questions that a reading offered in the search holds
 //! as one reading (docs/design/listener-state.md, decision 1: an open question is one reading, offered both ways).
 //! Each answer names the same chord, or the same harmony, as the reading it answers, and is offered right after it.
 

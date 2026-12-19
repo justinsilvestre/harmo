@@ -142,7 +142,7 @@ pub fn run(args: &Args) -> Result<(), String> {
 }
 
 /// Returns the span that holds slice `at` and its place among the document's spans: the span of the reading ranked
-/// first at the end, or, where that interpretation began after the moment, as the listener engine's may after every
+/// first at the end, or, where that interpretation began after the moment, as the engine's may after every
 /// interpretation held was ruled out, the span of the first interpretation held after the moment's slice, added to the
 /// document.
 fn covering_segment(
@@ -162,7 +162,7 @@ fn covering_segment(
     Some((document.segments.len() - 1, held))
 }
 
-/// The decisions of the search that holds a listener state that bear on what is offered at the moment: how it holds
+/// The decisions of the search that bear on what is offered at the moment: how it holds
 /// interpretations, and how it offers the readings of a moment. Neither margin, count nor score has a part in them.
 fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
     let layers = &search.analysis.layers;

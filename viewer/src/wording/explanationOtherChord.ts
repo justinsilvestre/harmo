@@ -1,29 +1,17 @@
 import type { Reading } from "../analysisDocument";
 import { INVERSIONS, bassOf, chordPhrase, chordSymbol, isBassOf } from "./chordSymbol";
-import { capitalized, listWords } from "./grammar";
-import { conditionWords, noteFigure, oneFindingEachNote } from "./explanationFigures";
-import { functionName } from "./explanationKey";
-import {
-  atWords,
-  distinctNotes,
-  noteWords,
-  onsetsWords,
-  pitchName,
-  readingName,
-} from "./explanationNotes";
+import { capitalized } from "./grammar";
+import { functionName, noteWords, onsetsWords, pitchName, readingName } from "./explanationNotes";
 import type { Question } from "./explanationQuestions";
 import { hasSeventh } from "./explanationQuestions";
 import {
   type ExplanationInput,
   type ExplanationSection,
-  type Located,
   type Sentence,
   because,
   findingsOf,
   sentence,
 } from "./explanationTypes";
-
-const MEMBERS = ["root", "third", "fifth", "seventh"];
 
 /** Names a chord by its function as a teacher heads a question with it: "tonic six-four", "dominant seventh". */
 export function functionHeading(reading: Reading): string {
@@ -46,89 +34,19 @@ export function whichChordSection(input: ExplanationInput, question: Question): 
     headA === headB
       ? `${chordSymbol(a)} or ${chordSymbol(b)}?`
       : `${capitalized(headA)} or ${headB}?`;
-  return {
-    title,
-    sentences: foldAfter(question.pair.flatMap((offer) => hearingSentences(input, offer))),
-  };
+  return { title, sentences: question.pair.map((offer) => hearingSentence(input, offer)) };
 }
 
-/** How many reasons a question's section gives in its text; the rest are folded behind "more reasons". */
-export const REASONS_SHOWN = 2;
-
-/** Folds the reasons of a section after the first few, keeping the sentences that are not reasons in the text. */
-export function foldAfter(sentences: Sentence[], shown = REASONS_SHOWN): Sentence[] {
-  let reasons = 0;
-  return sentences.map((item) => {
-    if (!item.argument) return item;
-    reasons += 1;
-    return reasons > shown ? { ...item, more: true } : item;
-  });
-}
-
-/** Says how one reading hears the notes: the chord they form over its bass, then the notes it hears outside the chord, alike figures together. */
-function hearingSentences(input: ExplanationInput, offer: number): Sentence[] {
+/** Says how one reading hears the notes: the chord they form over its bass. */
+function hearingSentence(input: ExplanationInput, offer: number): Sentence {
   const reading = input.offers[offer]!.reading;
-  const sounding = findingsOf(input, offer, "chord.compatibility", "slice_notes");
-  const notes = distinctNotes(sounding.flatMap((l) => l.finding.found_notes ?? []));
   const bass = findingsOf(input, offer, "chord.bass_note", "bass");
   const bassNote = bass[0]?.finding.found_notes?.[0];
   const over = bassNote ? `, with ${noteWords(pitchName(bassNote.name))} in the bass` : "";
-  const outside = findingsOf(input, offer, "chord.ornamental_dissonance", "nonchord_tone");
-  const every = outside.length === 0 ? ", and every note belongs to it" : "";
-  const first = because(
-    input,
-    sentence(
-      `Heard as ${readingName(reading)}, the notes form ${chordPhrase(reading)}${over}${every}.`,
-      [...sounding.slice(0, 1), ...bass],
-      notes.filter((n) => n.role !== "nonchord" && MEMBERS.includes(n.role)),
-    ),
-    "chord.compatibility",
-    "slice_notes",
+  return sentence(
+    `Heard as ${readingName(reading)}, the notes form ${chordPhrase(reading)}${over}.`,
+    bass,
   );
-  const groups = new Map<string, Located[]>();
-  for (const located of oneFindingEachNote(outside)) {
-    if (!located.finding.found_notes?.some((n) => n.role === "nonchord")) continue;
-    const figure = noteFigure(located.finding);
-    const motion = noteFigure(located.finding, false, "").words;
-    const key = `${motion} ${figure.argument.concessions.map((c) => c.name)}`;
-    groups.set(key, [...(groups.get(key) ?? []), located]);
-  }
-  const each = [...groups.values()].map((group) => {
-    const found = group.flatMap((l) => l.finding.found_notes ?? []);
-    const moving = distinctNotes(found.filter((n) => n.role === "nonchord"));
-    const pitchNames = [...new Set(moving.map((n) => noteWords(pitchName(n.name))))];
-    const plural = pitchNames.length > 1;
-    const manyTimes = new Set(moving.map((n) => n.onset)).size > 1;
-    const targets = group.map((l) => {
-      const to = l.finding.found_notes?.find((n) => n.role === "step_to" || n.role === "moves_to");
-      return to ? noteWords(pitchName(to.name)) : "";
-    });
-    const figure = noteFigure(
-      group[0]!.finding,
-      plural,
-      listWords([...new Set(targets.filter(Boolean))]),
-    );
-    const pronoun = plural ? "they" : "it";
-    const concessions = figure.argument.concessions.flatMap((c) => conditionWords(c.name) ?? []);
-    const fall = plural
-      ? concessions.map((words) => words.replace(/^falls/, "fall").replace(/^is /, "are "))
-      : concessions;
-    const although = fall.length > 0 ? `, although ${pronoun} ${listWords(fall)}` : "";
-    const moves = plural || !manyTimes ? pronoun : "each time it";
-    const made = sentence(
-      `The ${listWords(pitchNames)} ${atWords(
-        input,
-        moving.map((n) => n.onset),
-      )} ${plural ? "are" : "is"} outside the chord: ${moves} ${figure.words}${although}.`,
-      group,
-      found,
-    );
-    return {
-      ...because(input, made, "chord.ornamental_dissonance", figure.about),
-      argument: figure.argument,
-    };
-  });
-  return [first, ...each];
 }
 
 /** Writes the section on which note is the bass, as each of two readings of the same chord decides it. */

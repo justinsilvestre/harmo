@@ -74,7 +74,7 @@ fn is_dominant_on(label: &Label, root: i32) -> bool {
 }
 
 /// The readings offered once settled at the slice that begins at `(bar, beat)` of the piece, heard up to the bar
-/// `until`, by the listener states with `listener_tonic_bass` on; `None` without the corpus.
+/// `until`, by the search with `listener_tonic_bass` on; `None` without the corpus.
 fn offered_with_setting(id: &str, until: &str, at: (&str, f64)) -> Option<Vec<Label>> {
     offered_with(id, until, at, false)
 }

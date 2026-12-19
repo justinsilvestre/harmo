@@ -49,10 +49,7 @@ struct MomentHeard {
 pub fn expert_cadences(piece: &BenchPiece, engine: &EngineReading) -> Option<ExpertCadences> {
     let labels = piece.cadence_labels.as_ref()?;
     let settled = Heard::moments(engine.analysis, &piece.slices, engine.config.offers.settled_lag);
-    let hearings = hear_offered(
-        settled.map(|heard| heard.with_score(&piece.melody, &piece.measures)),
-        &engine.config.offers,
-    );
+    let hearings = hear_offered(settled.map(|heard| heard.with_bars(&piece.measures)), &engine.config.offers);
     let moments: Vec<MomentHeard> =
         hearings.iter().enumerate().map(|(at, heard)| moment_heard(piece.slices[at].start, heard)).collect();
     let judged = |label: &CadenceLabel| judged(label, &moments);

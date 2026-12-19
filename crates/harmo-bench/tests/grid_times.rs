@@ -5,7 +5,7 @@
 //! It is slow, so it runs only with `HARMO_EVIDENCE_TESTS` set:
 //! `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests grid_times`.
 
-use crate::common::{corpus_manifest, is_evidence_run, listener_states_setup, read_piece};
+use crate::common::{corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::search::analyze;
 use harmo::offers::offered::holders::offered_at;
 use harmo::score::slicing::{Reckoning, slice_score_with};
@@ -21,7 +21,7 @@ fn the_dominant_seventh_under_an_appoggiatura_is_offered_in_op_95_i() {
     let slices = slice_score_with(&score, Reckoning { grid_times: true, ..Reckoning::default() });
     let measure = score.measures.iter().position(|m| m.number == "96").expect("the measure is there");
     let at = slices.iter().position(|s| s.measure == measure).expect("the measure sounds");
-    let (rules, config) = listener_states_setup();
+    let (rules, config) = listener_setup();
     let analysis = analyze(&slices, &rules, &config.engine);
     let offered: Vec<String> = offered_at(&analysis, &slices, at, &config)
         .into_iter()

@@ -12,7 +12,6 @@ use crate::output::offered::events::OfferedHearer;
 use crate::output::phrases::PlaceOutput;
 use crate::output::tonicizations::{TonicizationReading, tonicization_reading};
 use crate::readers::modulation::{KeyChange, key_changes};
-use crate::readers::phrase::melody::melody_of;
 use crate::readers::tonicization::{Notation, Tonicization, tonicizations};
 use crate::theory::label::Label;
 
@@ -44,9 +43,8 @@ pub struct HeardThere {
 /// Returns, for each slice, what the readings offered there hear at it, as they stand the settled lag after it.
 pub fn offered_moments(context: &CadenceContext) -> Vec<OfferedMoment> {
     let (analysis, slices, lag) = (context.analysis, context.slices, context.config.settled_lag);
-    let melody = melody_of(context.score);
     let moments = Heard::moments(analysis, slices, lag);
-    let moments = moments.map(|heard| heard.with_score(&melody, &context.score.measures));
+    let moments = moments.map(|heard| heard.with_bars(&context.score.measures));
     moments.map(|heard| offered_moment(context, &heard)).collect()
 }
 

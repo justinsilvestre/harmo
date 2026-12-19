@@ -48,7 +48,7 @@ test("the findings of a rule without wording of its own are given behind more re
 });
 
 test("the findings of a rule with wording of its own are left to its wording", () => {
-  expect(otherFindingsSection(inputOf([offer("C", [{ rule: "key.signature" }])]))).toBeNull();
+  expect(otherFindingsSection(inputOf([offer("C", [{ rule: "chord.bass_note" }])]))).toBeNull();
 });
 
 test("a rule that states no principle is explained by its summary", () => {

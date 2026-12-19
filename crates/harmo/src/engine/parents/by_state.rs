@@ -159,13 +159,13 @@ impl MergeClasses {
     }
 }
 
-/// What histories must share to be merged at an opening in the search that holds a listener state: the state
+/// What histories must share to be merged at an opening in the search: the state
 /// they leave, what the test of a new chord's entry reads of them, what the tests of keys read of the keys in
 /// play before the opening (`Exits::keys_before_read`), and whether a change still in play rules the opening out
 /// after them (`unsettled_at_opening`).
 type MergedBy = (Option<ListenerState>, Option<EntryRead>, Option<(Option<Key>, bool, Option<Key>)>, bool);
 
-/// The listener states that the exits leave once one opening's reading opens after them, each found once for
+/// The states that the exits leave once one opening's reading opens after them, each found once for
 /// the keys in play and the held bass that make it: within one opening, those are all that `state_of` reads that
 /// differ from one exit to another. Finding the keys in play after a chord searches the notes for signs and
 /// cadences, which would otherwise be done once for every exit.
@@ -421,8 +421,7 @@ impl Exits {
         Some(state_of(&segment, before, moment.slices).0)
     }
 
-    /// Returns the bass held into the opened segment from the last chord of the history of one exit, as the search
-    /// that holds a listener state holds it (`held_bass_by_pitch_class`).
+    /// Returns the bass held into the opened segment from the last chord of the history of one exit, as the search holds it (`held_bass_by_pitch_class`).
     fn held_bass_after(
         &self,
         position: usize,

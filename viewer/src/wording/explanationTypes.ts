@@ -1,5 +1,5 @@
 import type { StatedPrinciple } from "../catalog";
-import type { Condition, FoundNote, JointOffer, Reading, RuleFinding } from "../analysisDocument";
+import type { FoundNote, JointOffer, Reading, RuleFinding } from "../analysisDocument";
 
 /**
  * Where a sentence of an explanation comes from: a rule's finding in one offered reading (or in a segment
@@ -17,17 +17,6 @@ export type Source =
       memory: "memory.key_held" | "memory.open_items" | "memory.cadences_heard";
     };
 
-/**
- * The reasoning of a sentence that draws a conclusion from a finding's conditions: the conclusion is for
- * the reading the finding scores or against it, the reasons bear the same way and the concessions,
- * given after "although", the other.
- */
-export interface Argument {
-  conclusion: "for" | "against";
-  reasons: Condition[];
-  concessions: Condition[];
-}
-
 /** A sentence of an explanation with the sources it is written from and the notes it names. */
 export interface Sentence {
   text: string;
@@ -37,7 +26,6 @@ export interface Sentence {
   notes: FoundNote[];
   /** The principle of the rule behind the sentence, which says why, in a teacher's words. */
   why?: StatedPrinciple & { rule: string };
-  argument?: Argument;
 }
 
 /** The readings as the answers to two questions: a row for each answer to one, a column for each answer to the other. */

@@ -1,4 +1,4 @@
-//! Classes each reading offered by the listener states by what put it there, for diagnosis: why the state holds its
+//! Classes each reading offered by the search by what put it there, for diagnosis: why the state holds its
 //! key, why a carried chord is carried, and which test bore out a past. Written into the offer sources trace
 //! (`sources`) only where `HARMO_OFFER_CLASSES` is set.
 

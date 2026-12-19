@@ -23,7 +23,7 @@ fn diagnosing() -> bool {
 }
 
 /// A reading a history of the pool gives the moment, with the spans of its chord there, from where it began to
-/// where it ended, each with the members heard in it and, where the listener states offer, whether its key is in
+/// where it ended, each with the members heard in it and, where the pool has futures, whether its key is in
 /// play on a future along which it ends there.
 struct Reading {
     hypothesis: KeyHypothesisId,
@@ -45,9 +45,9 @@ pub struct OfferPool {
     pub hypotheses: Vec<KeyHypothesisId>,
     /// The reading that each of `hypotheses`, in the same order, gives the moment.
     pub readings: Vec<Option<Label>>,
-    /// Where the listener states offer: the futures of every history of the pool (`futures`).
+    /// The futures of every history of the pool (`futures`), for the pool of the states at the moment.
     futures: Option<Futures>,
-    /// Where the listener states offer: for each history of the pool, the members of its chord at the moment heard
+    /// With futures: for each history of the pool, the members of its chord at the moment heard
     /// along each future that the notes bear out (`leave_out_pasts_sharpened`).
     members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>>,
     /// For diagnosis only: whether the notes bore out no reading of the moment, so that every reading in play was
@@ -156,22 +156,22 @@ impl OfferPool {
         self.hypotheses.iter().copied().zip(self.readings.iter().copied())
     }
 
-    /// Where the listener states offer, the last slice up to which the chord a hypothesis of the pool ends in goes
+    /// With futures, the last slice up to which the chord a hypothesis of the pool ends in goes
     /// on, on any of its futures (`Futures::chord_ends`), to the report point at most.
     pub fn chord_end(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> Option<usize> {
         let ends = self.futures.as_ref()?.chord_ends(heard, hypothesis);
         ends.iter().map(|end| end.end.max(heard.now())).max()
     }
 
-    /// Leaves out the readings of the moment that the notes heard do not bear out (`bear_out_over`). Where the
-    /// listener states offer, each state held at the moment's slice gives the readings it holds along its futures
+    /// Leaves out the readings of the moment that the notes heard do not bear out (`bear_out_over`).
+    /// With futures, each state held at the moment's slice gives the readings it holds along its futures
     /// (`readings_along`), and one is borne out where the notes bear it out over any span of its chord, from where
     /// any history that left the state began it to where it ended on any future: the histories that leave one state
     /// are one, and which of them the search stored decides nothing (principle 5, decision 31). Elsewhere each
     /// history of the pool gives its own reading. Each faces the conditions any reading held faces.
     /// Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
     /// A reading whose key is not in play by the report point is a common chord named before a sign that has not come
-    /// (`key_in_play`; decision 6), and is left out as well; where the listener states offer, the key must be in play
+    /// (`key_in_play`; decision 6), and is left out as well; with futures, the key must be in play
     /// on a future along which the chord is borne out, not on another.
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
@@ -336,7 +336,7 @@ impl OfferPool {
         readings
     }
 
-    /// Where the listener states offer, the members of the chord that a history of the pool gives the moment with
+    /// With futures, the members of the chord that a history of the pool gives the moment with
     /// a reading, heard by the report point along each of its futures that the notes bear out.
     pub fn members_heard(&self, hypothesis: KeyHypothesisId, label: Label) -> Option<&[u8]> {
         self.futures.as_ref()?;
@@ -354,7 +354,7 @@ impl OfferPool {
         self.none_borne_out
     }
 
-    /// Where the listener states offer, the futures of the histories of the pool.
+    /// The futures of the histories of the pool, if it has them.
     pub fn futures(&self) -> Option<&Futures> {
         self.futures.as_ref()
     }

@@ -1,7 +1,7 @@
-"""Draws a blind sample of the phrase endings that the conditions of the listener states add and drop against the
+"""Draws a blind sample of the phrase endings that the conditions add and drop against the
 phrase reader's division (docs/measures.md, "Samples of a change"), with the notes of each place as text.
 
-The places come from a `bench --cadences` run with the listener settings on and a build that also computed, for the
+The places come from a `bench --cadences` run with a build that also computed, for the
 same readings offered, whether the phrase reader's division ends a phrase: each line of its error stream
 `PHRASEDIFF PIECE SLICE TIME MEASURE_INDEX NEW OLD NEAREST_LABEL CADENCES` is a moment at which some offered reading
 ends a phrase by one and none does by the other. Neither changes the readings offered, so every such moment is a

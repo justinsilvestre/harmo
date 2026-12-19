@@ -67,7 +67,7 @@ fn f_sharp_minor_is_not_kept_through_the_a_major_triad_of_chorale_124_m6() {
 }
 
 /// Whether a reading of `chord` is offered once settled at the slice that begins at `(bar, beat)` of the piece,
-/// heard up to the bar `until`, with the listener settings and `settings`; `None` without the corpus.
+/// heard up to the bar `until`, with `settings`; `None` without the corpus.
 fn held(
     id: &str,
     until: &str,

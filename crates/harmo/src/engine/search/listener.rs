@@ -33,7 +33,7 @@ use crate::theory::key::Key;
 use holding::Holding;
 use state::Memories;
 
-/// Where the search that holds a listener state holds one hypothesis per state.
+/// Where the search holds one hypothesis per state.
 pub const HOLD_CODE: &str = concat!(file!(), ":", line!());
 
 /// Holds one of the hypotheses not ruled out for each listener state they leave, in the order the states were first

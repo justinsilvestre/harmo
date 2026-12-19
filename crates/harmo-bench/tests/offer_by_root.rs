@@ -6,7 +6,7 @@
 //! The settings are read by the rules process-wide, as every trial setting of the listener is, so these tests are
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests offer_by_root`.
 
-use crate::common::{corpus_manifest, is_evidence_run, listener_states_setup, read_piece};
+use crate::common::{corpus_manifest, is_evidence_run, listener_setup, read_piece};
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::offered::holders::offered_at;
@@ -62,14 +62,14 @@ fn the_tonic_is_heard_over_its_bass_and_the_readings_over_the_bass_heard_are_hel
     }
 }
 
-/// The readings offered once settled at the place, by the listener states with the dominant ruled out over the
+/// The readings offered once settled at the place, by the search with the dominant ruled out over the
 /// tonic bass, and the settings given.
 fn offered(place: &Place, settings: &[(&str, bool)]) -> Vec<Label> {
     let manifest = corpus_manifest().expect("data/ is present");
     let score = read_piece(&manifest, place.piece);
     let slices = slice_score(&score.heard_until(place.moment + 8.0));
     let at = slices.iter().position(|s| (s.start - place.moment).abs() < 1e-6).expect("a slice starts there");
-    let (_, mut config) = listener_states_setup();
+    let (_, mut config) = listener_setup();
     for name in ["listener_tonic_bass", "listener_tonic_bass_entry"] {
         set_setting(&mut config, name, 1.0);
     }

@@ -89,7 +89,7 @@ fn has_chord(labels: &[Label], root: i32, quality: Quality) -> bool {
 }
 
 /// The readings offered once settled at the slice sounding at `(bar, beat)` of the piece, heard up to the bar
-/// `until`, by the listener states with `listener_change_unsettled` at `value`; `None` without the corpus.
+/// `until`, by the search with `listener_change_unsettled` at `value`; `None` without the corpus.
 fn offered_with_setting(id: &str, until: &str, (bar, beat): (&str, f64), value: f64) -> Option<Vec<Label>> {
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;

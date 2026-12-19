@@ -24,7 +24,7 @@ pub struct StatedRecord {
     pub opening_merged: Vec<KeyHypothesisId>,
 }
 
-/// What the listener-state search did after one slice.
+/// What the search did after one slice.
 #[derive(Clone, Debug, Default)]
 pub struct ListenerRecord {
     /// How many hypotheses came to it from the tests of evidence.

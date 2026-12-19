@@ -115,8 +115,7 @@ impl Probed<'_> {
 fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<CadenceSite> {
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
     let moments = Heard::moments(&analysis, &piece.slices, config.offers.settled_lag);
-    let hearings =
-        hear_offered(moments.map(|h| h.with_score(&piece.melody, &piece.measures)), &config.offers);
+    let hearings = hear_offered(moments.map(|h| h.with_bars(&piece.measures)), &config.offers);
     let probed = Probed { piece, analysis: &analysis, hearings: &hearings, config };
     let offers = offers_of(&hearings);
     let labels = &piece.cadence_labels.as_ref().unwrap().labels;
