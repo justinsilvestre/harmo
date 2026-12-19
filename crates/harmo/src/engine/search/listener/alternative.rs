@@ -189,6 +189,11 @@ pub enum Alternative {
     /// With `ChangeRootless`: where no note of the held chord's root sounds, a seventh above the root counts as a
     /// note outside the chord in the test of a change, whatever the chord's quality (KPA pp. 219, 224).
     ChangeSeventhRootless = 1 << 44,
+    /// Decision 38: a seventh above the root of the chord held counts as no note outside it in the test of a
+    /// change only where, with the chord's triad, it makes one of "the five most common seventh-chord qualities"
+    /// (Kostka, Payne and Almén 2023, p. 218): a major seventh over a minor, diminished or augmented triad, or a
+    /// second seventh over a seventh chord, is a note outside the chord like any other.
+    ChangeSeventhQuality = 1 << 45,
     /// Decision 10: a note above the bass held as a pedal point from a chord it belonged to is a pedal of the chord
     /// that lacks it only once it ends as a chord tone, "when the harmony is once more in agreement with it"
     /// (Kostka, Payne and Almén 2023, p. 210): its kind is not yet shown until its line leaves its pitch class, and
