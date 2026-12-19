@@ -53,8 +53,7 @@ pub struct KeyPlay {
 
 /// The local tonics a listener holds possible within the key established (docs/design/listener-state.md, decision
 /// 18): each a key with how far the music has gone past the applied chord that brought it in, or no local tonic.
-/// One history holds one of them; with `Config::listener_key_set`, histories that otherwise leave the same state
-/// hold them as one set (`search::listener::merge`).
+/// One history holds one of them; histories that otherwise leave the same state hold them as one set (`search::listener::merge`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Locals {
     /// Whether no local tonic is one of the possibilities.

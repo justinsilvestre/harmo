@@ -69,7 +69,7 @@ impl Search<'_> {
     }
 
     fn view<'a>(&'a self, exits: &'a Exits, moment: &'a Moment<'a>) -> View<'a> {
-        View { exits, moment, rules: self.rules, needs_sign: self.config.key_entry_sign }
+        View { exits, moment, rules: self.rules }
     }
 
     /// Tells the probe's watch and the trace of a new reading proposed: after how many held hypotheses it opens,

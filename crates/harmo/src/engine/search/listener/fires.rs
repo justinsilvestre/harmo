@@ -63,12 +63,11 @@ pub fn print_entry(kind: &str, at: f64) {
 
 /// The trial settings whose conditions can be traced by working each state out again with the setting switched:
 /// where the run has the setting on, it is switched off, and the other way round.
-const SWITCHED: [(&str, Alternative); 5] = [
+const SWITCHED: [(&str, Alternative); 4] = [
     ("diatonic_dominant", Alternative::DiatonicDominantSign),
     ("six_four_sign", Alternative::SixFourLasts),
     ("dominant_key", Alternative::DominantKeyLapses),
     ("sign_within_chord", Alternative::SignWithinChord),
-    ("sign_chromatic_tone", Alternative::SignChromaticTone),
 ];
 
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
@@ -133,7 +132,7 @@ pub fn report_named_anew(pending: &Pending, moment: &Moment, stated: &[Stated], 
 /// Prints where histories whose states differ only in their local tonic are held as one, with the local tonics as one
 /// set (decision 18): each state held for which the hypotheses stated hold more than one set of local tonics.
 pub fn report_key_set(pending: &Pending, moment: &Moment, stated: &[Stated]) {
-    if !is_on() || !super::merge::is_key_set() {
+    if !is_on() {
         return;
     }
     let mut sets: HashMap<ListenerState, (Vec<Locals>, f64)> = HashMap::new();

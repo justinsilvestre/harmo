@@ -109,7 +109,7 @@ pub struct MergeClasses {
 }
 
 impl MergeClasses {
-    fn of(exits: &Exits, entries: Option<&[EntryRead]>, moment: &Moment) -> MergeClasses {
+    fn of(exits: &Exits, entries: &[EntryRead], moment: &Moment) -> MergeClasses {
         let mut basses = Vec::new();
         let mut changes = Vec::new();
         let unsettled = is_on(Alternative::ChangeUnsettled);
@@ -132,14 +132,8 @@ impl MergeClasses {
                 .then(|| moment.layers.chord.get(chord_hypothesis).unit.listening.change)
                 .flatten();
             let pivot = pivot_pending(moment.layers, exit.hypothesis, (moment.slices, moment.index));
-            let read = (
-                exit.memory.map(|memory| memory.play),
-                bass,
-                entries.map(|e| e[position]),
-                pivot,
-                change,
-                rehears,
-            );
+            let read =
+                (exit.memory.map(|memory| memory.play), bass, entries[position], pivot, change, rehears);
             *index.entry(read).or_insert_with(|| {
                 basses.push(bass);
                 changes.push(change);
@@ -171,7 +165,7 @@ impl MergeClasses {
 /// they leave, what the test of a new chord's entry reads of them, what the tests of keys read of the keys in
 /// play before the opening (`Exits::keys_before_read`), and whether a change still in play rules the opening out
 /// after them (`unsettled_at_opening`).
-type MergedBy = (Option<ListenerState>, Option<EntryRead>, Option<(Option<Key>, bool, Option<Key>)>, bool);
+type MergedBy = (Option<ListenerState>, EntryRead, Option<(Option<Key>, bool, Option<Key>)>, bool);
 
 /// The states that the exits leave once one opening's reading opens after them, each found once for
 /// the keys in play and the held bass that make it: within one opening, those are all that `state_of` reads that
@@ -266,7 +260,6 @@ impl Exits {
         moment: &Moment,
         (rules, config): (&RuleSet, &Config),
     ) -> Vec<(Predecessor, Vec<KeyHypothesisId>)> {
-        let needs_sign = config.key_entry_sign;
         let may_open = |p: usize| !begins_again_traced(self.keys[p].segment.as_ref(), opening, moment);
         let mut admitted: Vec<bool> = vec![false; self.keys.len()];
         let classes = self.sign_classes.get_or_init(|| SignClasses::of(self));
@@ -277,7 +270,7 @@ impl Exits {
                 let mut sign_in_notes =
                     || *in_notes.get_or_insert_with(|| self.sign_in_notes(first, opening, moment));
                 let settled = || self.remembered_settled_sign(first, opening, moment);
-                if needs_sign && !settled().unwrap_or_else(&mut sign_in_notes) {
+                if !settled().unwrap_or_else(&mut sign_in_notes) {
                     continue;
                 }
                 for &p in members.iter().filter(|&&p| may_open(p)) {
@@ -293,7 +286,7 @@ impl Exits {
         }
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut by_state: FastHashMap<MergedBy, usize> = FastHashMap::default();
-        let entries = config.chord_entry.then(|| self.entries_read(moment));
+        let entries = self.entries_read(moment);
         let mut states = StatesAfter { exits: self, opening, opened, moment, found: FastHashMap::default() };
         let classes = self.merge_classes.get_or_init(|| MergeClasses::of(self, entries, moment));
         let mut group_of_class: Vec<usize> = vec![usize::MAX; classes.basses.len()];
@@ -301,7 +294,7 @@ impl Exits {
             let fresh = groups.len();
             let class = classes.of[position] as usize;
             if group_of_class[class] == usize::MAX {
-                let entry = entries.map(|entries| entries[position]);
+                let entry = entries[position];
                 let read = self.keys_before_read(position, opening, moment);
                 let state = states.of(position, classes.held_bass_into(class, opened.chord));
                 let unsettled = classes.unsettled_before(class, opened.chord, moment);

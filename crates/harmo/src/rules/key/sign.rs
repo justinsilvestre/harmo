@@ -277,9 +277,7 @@ pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: 
         true => chord_start(slices, index, &gives_way),
         false => index,
     };
-    let bare = is_on(Alternative::SignChromaticTone);
-    let counts =
-        |at: usize, note: &SliceNote| !bare || !is_bare_chromatic_tone(chord, (slices, at), note, end);
+    let counts = |at: usize, note: &SliceNote| !is_bare_chromatic_tone(chord, (slices, at), note, end);
     let heard =
         (first..index).chain(ahead).flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
     foreign.all(|member| heard.clone().any(|(at, note)| note.tpc == member && counts(at, note)))
@@ -287,8 +285,8 @@ pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: 
 
 /// Reports whether a note is a chromatic passing or neighbor tone in its line, heard up to `until`, with no other
 /// member of the chord sounding beside it: "nonessential chromaticism", which leaves the harmony as it is, against
-/// the A♯s that "belong to an F♯ major triad" (Kostka, Payne and Almén 2023, pp. 255–256). With
-/// `listener_sign_chromatic_tone`, such a note is no accidental of the chord.
+/// the A♯s that "belong to an F♯ major triad" (Kostka, Payne and Almén 2023, pp. 255–256). Such a note is no
+/// accidental of the chord.
 fn is_bare_chromatic_tone(
     chord: Chord,
     (slices, at): (&[Slice], usize),

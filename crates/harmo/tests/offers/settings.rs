@@ -21,15 +21,9 @@ fn no_two_settings_share_a_name() {
 }
 
 #[test]
-fn the_common_chord_offer_is_switched_off_by_its_id() {
-    let mut config = OfferConfig::default();
-    set_setting(&mut config, "offer.common_chord_before_sign", 0.0);
-    assert!(!config.common_chord_before_sign);
-}
-
-#[test]
-fn the_common_chord_offer_is_on_by_default() {
+fn the_common_chord_offer_is_on_by_default_and_has_no_setting() {
     assert!(OfferConfig::default().common_chord_before_sign);
+    assert!(!set_setting(&mut OfferConfig::default(), "offer.common_chord_before_sign", 0.0));
 }
 
 #[test]

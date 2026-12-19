@@ -2,7 +2,6 @@
 //! runs record them and sweeps vary them. What each setting does is documented on its field.
 
 use super::config::OfferConfig;
-use super::offer::COMMON_CHORD_BEFORE_SIGN;
 use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::setting::Setting;
 use crate::score::meter::ShortMeasures;
@@ -161,18 +160,7 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| alternative_switch(c, Alternative::AugmentedSixthOpens),
         set: |c, v| set_alternative(c, Alternative::AugmentedSixthOpens, v != 0.0),
     },
-    Setting {
-        name: "listener_bass_after_rest",
-        get: |c| bass_after_rest(c),
-        set: |c, v| set_bass_after_rest(c, v),
-    },
-    Setting { name: "listener_bass_heard", get: |c| bass_heard(c), set: |c, v| set_bass_heard(c, v) },
     Setting { name: "listener_pedal_root", get: |c| pedal_root(c), set: |c, v| set_pedal_root(c, v) },
-    Setting {
-        name: "listener_pedal_rest_sounded",
-        get: |c| pedal_rest_sounded(c),
-        set: |c, v| set_pedal_rest_sounded(c, v),
-    },
     Setting { name: "listener_upper_pedal", get: |c| upper_pedal(c), set: |c, v| set_upper_pedal(c, v) },
     Setting {
         name: "listener_resolve_in_chord",
@@ -225,11 +213,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::SignFromChordStart, v != 0.0),
     },
     Setting {
-        name: "listener_sign_chromatic_tone",
-        get: |c| alternative_switch(c, Alternative::SignChromaticTone),
-        set: |c, v| set_alternative(c, Alternative::SignChromaticTone, v != 0.0),
-    },
-    Setting {
         name: "listener_alt_opening_chromatic",
         get: |c| alternative_switch(c, Alternative::OpeningChromaticTone),
         set: |c, v| set_alternative(c, Alternative::OpeningChromaticTone, v != 0.0),
@@ -255,16 +238,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::TonicArrivalProposed, v != 0.0),
     },
     Setting {
-        name: "chord_entry",
-        get: |c| switch(c.engine.chord_entry),
-        set: |c, v| c.engine.chord_entry = v != 0.0,
-    },
-    Setting {
-        name: "key_entry_sign",
-        get: |c| switch(c.engine.key_entry_sign),
-        set: |c, v| c.engine.key_entry_sign = v != 0.0,
-    },
-    Setting {
         name: "safety_stop",
         get: |c| c.engine.safety_stop as f64,
         set: |c, v| c.engine.safety_stop = v as usize,
@@ -272,19 +245,9 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     Setting { name: "offer_lag", get: |c| c.offer_lag, set: |c, v| c.offer_lag = v },
     Setting { name: "settled_lag", get: |c| c.settled_lag, set: |c, v| c.settled_lag = v },
     Setting {
-        name: "listener_key_set",
-        get: |c| switch(c.engine.listener_key_set),
-        set: |c, v| c.engine.listener_key_set = v != 0.0,
-    },
-    Setting {
         name: "listener_order",
         get: |c| c.engine.listener_order.setting(),
         set: |c, v| c.engine.listener_order = crate::engine::search::listener::order::Order::from_setting(v),
-    },
-    Setting {
-        name: COMMON_CHORD_BEFORE_SIGN,
-        get: |c| switch(c.common_chord_before_sign),
-        set: |c, v| c.common_chord_before_sign = v != 0.0,
     },
     Setting {
         name: "texture_analysis",
@@ -321,18 +284,6 @@ fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
     *bits = if on { *bits | alternative as u128 } else { *bits & !(alternative as u128) };
-}
-
-/// The reading of the bass before after a rest in the bass's line: 0, the lowest note of the slice before; 1, no
-/// note; 2, the line's last note where the bass is struck again at its pitch, and no note otherwise.
-fn bass_after_rest(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    match (is(Alternative::BassPedalRest), is(Alternative::BassAfterRest)) {
-        (true, _) => 2.0,
-        (false, true) => 1.0,
-        (false, false) => 0.0,
-    }
 }
 
 fn change_outlasts(config: &OfferConfig) -> f64 {
@@ -407,31 +358,6 @@ fn set_change_unsettled(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::ChangeUnsettledStepAny, value == 5.0);
 }
 
-fn bass_heard(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    match (is(Alternative::BassHeardAnyPart), is(Alternative::BassHeardSamePart)) {
-        (true, _) => 2.0,
-        (false, true) => 1.0,
-        (false, false) => 0.0,
-    }
-}
-
-fn set_bass_heard(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::BassHeardSamePart, value == 1.0);
-    set_alternative(config, Alternative::BassHeardAnyPart, value == 2.0);
-}
-
-fn pedal_rest_sounded(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    match (is(Alternative::PedalRestSounded), is(Alternative::PedalRestRoot)) {
-        (true, true) => 2.0,
-        (true, false) => 1.0,
-        (false, _) => 0.0,
-    }
-}
-
 fn change_struck_earlier(config: &OfferConfig) -> f64 {
     let bits = config.engine.listener_alternatives;
     let is = |alternative: Alternative| bits & alternative as u128 != 0;
@@ -445,11 +371,6 @@ fn change_struck_earlier(config: &OfferConfig) -> f64 {
 fn set_change_struck_earlier(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::ChangeStruckEarlier, value != 0.0);
     set_alternative(config, Alternative::ChangeStruckApart, value == 2.0);
-}
-
-fn set_pedal_rest_sounded(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::PedalRestSounded, value != 0.0);
-    set_alternative(config, Alternative::PedalRestRoot, value == 2.0);
 }
 
 fn upper_pedal(config: &OfferConfig) -> f64 {
@@ -503,9 +424,4 @@ fn pedal_root(config: &OfferConfig) -> f64 {
 fn set_pedal_root(config: &mut OfferConfig, value: f64) {
     set_alternative(config, Alternative::PedalRoot, value != 0.0);
     set_alternative(config, Alternative::PedalRootFromStart, value == 2.0);
-}
-
-fn set_bass_after_rest(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::BassAfterRest, value == 1.0);
-    set_alternative(config, Alternative::BassPedalRest, value == 2.0);
 }

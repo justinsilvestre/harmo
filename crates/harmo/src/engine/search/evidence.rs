@@ -4,7 +4,6 @@
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::model::{ChordSegment, HeldBass};
 use crate::engine::moment::Moment;
-use crate::engine::search::Config;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::chord::ChordsHeard;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
@@ -20,17 +19,16 @@ use std::collections::HashMap;
 pub struct RuledOut {
     /// Those whose chord the notes rule out.
     pub contradicted: usize,
-    /// Those that open a new chord where the notes do not point away from the chord held (`Config::chord_entry`).
+    /// Those that open a new chord where the notes do not point away from the chord held.
     pub no_chord_entry: usize,
 }
 
 /// Keeps every pending hypothesis whose chord the listener state's chord conditions (`heard`) do not rule out
-/// and, with `Config::chord_entry`, that opens no new chord where the notes do not point away from the chord held.
+/// and that opens no new chord where the notes do not point away from the chord held.
 /// Also returns how many each test ruled out.
 pub fn hold_by_evidence(
     pending: &Pending,
     moment: &Moment,
-    config: &Config,
     heard: &ChordsHeard,
 ) -> (Vec<PendingKeyHypothesis>, RuledOut) {
     let mut ruled = RuledOut::default();
@@ -52,7 +50,7 @@ pub fn hold_by_evidence(
     for h in &pending.key.hypotheses {
         if is_ruled(h) {
             ruled.contradicted += 1;
-        } else if config.chord_entry && !enters(h) {
+        } else if !enters(h) {
             ruled.no_chord_entry += 1;
         } else {
             kept.push(*h);

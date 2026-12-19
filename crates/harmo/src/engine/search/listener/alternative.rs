@@ -93,13 +93,6 @@ pub enum Alternative {
     /// Decision 29: an augmented sixth chord whose sign is heard opens in its own key, in either mode, whatever key
     /// is held.
     AugmentedSixthOpens = 67108864,
-    /// Decision 9, where the bass's line rests just before the bass struck under another chord: no note
-    /// approaches the bass, so it is no passing or neighbor tone. Off, the bass before is the lowest note of the
-    /// slice before, whatever line sounds it.
-    BassAfterRest = 536870912,
-    /// Decision 9, the reading the design leaves open beside `BassAfterRest`: a bass struck again after a rest at
-    /// the pitch its line rested on is held, as a pedal point may contain rests.
-    BassPedalRest = 1073741824,
     /// Proposed rule: the bass leaving the root of a major triad or dominant seventh chord for the note a fifth
     /// below it, the tonic of a cadence, rules the chord out there (Kostka, Payne and Almén 2023, pp. 198, 211).
     TonicBass = 134217728,
@@ -115,9 +108,6 @@ pub enum Alternative {
     /// With `SignWithinChord`: they count from where the chord's notes began as well, back to the new harmony
     /// that began them, within the look-ahead before the slice.
     SignFromChordStart = 1 << 53,
-    /// A chord's note foreign to the key held counts toward a sign only where it sounds otherwise than as a chromatic
-    /// passing or neighbor tone with no other member of the chord sounding beside it (KPA pp. 187, 255–256).
-    SignChromaticTone = 1 << 54,
     /// Decision 4: at the opening, a note outside a key's scale, heard after that key's tonic triad has sounded
     /// with its root in the bass, is a chromatic tone in the key and rules it out only where its line goes on for
     /// three notes without reaching the note of the scale a half step from it, or where it sounds in a whole triad
@@ -130,12 +120,6 @@ pub enum Alternative {
     /// Decision 4: a cadence in a local tonic at the opening settles nothing where its dominant is a major triad
     /// whose own key's scale holds the notes so far, as a cadence in the opening reading's own key does not.
     OpeningLocalAmbiguous = 1 << 50,
-    /// With `BassAfterRest`: where the bass's line rests just before the bass, the bass before is the bass as heard,
-    /// the lowest note of the slice before where it stops as the bass is struck and sounds in another line of the
-    /// bass's part, as another voice of the same keyboard part.
-    BassHeardSamePart = 4294967296,
-    /// With `BassAfterRest`, as `BassHeardSamePart` with the lowest note before in a line of any part.
-    BassHeardAnyPart = 8589934592,
     /// Decision 9: a passing or neighbor chord over a bass struck by step that lasts longer than the chord before
     /// was heard before it rules that chord out: it is no embellishment of it.
     ChangeOutlasts = 17179869184,
@@ -163,13 +147,6 @@ pub enum Alternative {
     /// The tonic is proposed where the bass leaves a dominant's root for the note a fifth below it, under the
     /// dominant's notes held over as suspensions (Kostka, Payne and Almén 2023, pp. 198, 211).
     TonicArrivalProposed = 1 << 37,
-    /// With `BassPedalRest`: a bass struck again after a rest at the pitch its line rested on is held only under a
-    /// chord it sounded under before the rest, since a pedal point starts out as a chord tone (KPA pp. 198, 210).
-    /// Under a chord begun while it rested, the bass enters after a rest, as `BassAfterRest` reads it.
-    PedalRestSounded = 1 << 56,
-    /// With `PedalRestSounded`: the bass struck again is held only under a chord whose root it is, the pedal's own
-    /// chord (Aldwell, Schachter and Cadwallader 2019, p. 407; Caplin 1998, p. 25).
-    PedalRestRoot = 1 << 59,
     /// Decision 9: a held bass that is the root of the chord the notes state over it is no pedal of the chord held,
     /// which leaves play as over a bass that moved: a pedal "contains the root of the prolonged harmony" (Caplin
     /// 1998, p. 25). It holds where another chord is first stated over the held bass and while that change is in

@@ -76,9 +76,8 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
             }
         }
         let before = if is_opening { ChordListening::default() } else { segment.listening };
-        let reads_start = is_on(Alternative::ChangeOutlasts) || is_on(Alternative::PedalRestSounded);
-        let start = if reads_start { segment.start } else { 0 };
-        let key = (segment.chord, segment.held_bass, segment.members_heard, before, is_opening, start);
+        let key =
+            (segment.chord, segment.held_bass, segment.members_heard, before, is_opening, segment.start);
         let result = *judged.entry(key).or_insert_with(|| {
             if traced {
                 super::trace::take_culprit();

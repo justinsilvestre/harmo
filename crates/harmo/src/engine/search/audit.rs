@@ -33,7 +33,7 @@ pub enum Outcome {
     Restated,
     /// An admission hook does not let the reading open after the key the hypothesis holds.
     NotAdmitted,
-    /// No sign in the notes brings the reading's key into play after the hypothesis (`Config::key_entry_sign`).
+    /// No sign in the notes brings the reading's key into play after the hypothesis.
     NoSign,
     /// A note outside the chord of the hypothesis owes a resolution within it, so that chord does not give way
     /// (`unresolved::ends_resolved`).
@@ -46,7 +46,7 @@ pub enum Outcome {
     /// The notes contradict the chord of the hypothesis proposed.
     Contradicted,
     /// The hypothesis proposed opens a new chord where the notes do not point away from the chord held
-    /// (`Config::chord_entry`).
+    /// (principle 1 of the design).
     NoChordEntry,
     /// Before any key is settled, a note outside the scale of the hypothesis's opening key rules it out.
     OutsideOpeningScale,
@@ -107,8 +107,6 @@ pub struct View<'a> {
     pub exits: &'a Exits,
     pub moment: &'a Moment<'a>,
     pub rules: &'a RuleSet,
-    /// Whether a reading in another key needs a sign in the notes (`Config::key_entry_sign`).
-    pub needs_sign: bool,
 }
 
 impl View<'_> {
@@ -144,7 +142,7 @@ impl View<'_> {
         if !self.exits.admits_listening(p, &opening.reading, self.rules) {
             return Some(Outcome::NotAdmitted);
         }
-        if self.needs_sign && !self.exits.has_sign(p, opening, self.moment) {
+        if !self.exits.has_sign(p, opening, self.moment) {
             return Some(Outcome::NoSign);
         }
         if begins_again(exit.segment.as_ref(), opening) {

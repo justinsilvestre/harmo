@@ -25,7 +25,6 @@ use super::layers::Layers;
 use super::model::KeyHypothesisId;
 use super::moment::Moment;
 use super::ruleset::RuleSet;
-use crate::engine::search::listener::alternative::Alternative;
 use crate::engine::search::pending::commit;
 use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::offers::offer::pool::SharedPools;
@@ -38,15 +37,9 @@ use timing::{SearchPart, SearchTiming, Stopwatch};
 
 #[derive(Clone, Debug)]
 pub struct Config {
-    /// Whether a new chord opens only where the notes point away from the chord held before it
-    /// (`search::listener::chord`).
-    pub chord_entry: bool,
     /// The most states held after a slice, a guard on running time only: where more remain, the search aborts with
     /// a report. Zero sets no limit.
     pub safety_stop: usize,
-    /// Opens a reading in another key than the one held only where a sign in the notes points to that key
-    /// (see `rules::key::sign`).
-    pub key_entry_sign: bool,
     /// Records what became of everything proposed at each slice (see `audit`), for tests.
     pub record_holding: bool,
     /// How the score's time and metre are reckoned where it is sliced. The search reads slices already cut, so it
@@ -55,9 +48,6 @@ pub struct Config {
     /// The alternatives to decisions of the listener state switched on, one bit for each
     /// (`listener::alternative`).
     pub listener_alternatives: u128,
-    /// Holds the local tonics possible as one set in a listener state, where histories leave the same state but
-    /// for their local tonic (`listener::merge`, docs/design/listener-state.md, decision 18).
-    pub listener_key_set: bool,
     /// The order in which the search takes the histories proposed at a slice, merges them and stores their pasts,
     /// for the tests that show it decides nothing (`listener::order`).
     pub listener_order: listener::order::Order,
@@ -66,27 +56,13 @@ pub struct Config {
     pub texture_analysis: bool,
 }
 
-/// The alternatives to decisions of the listener state on by default: trials that passed every check together and
-/// were judged right where they act.
-const ALTERNATIVES_ON: [Alternative; 4] = [
-    Alternative::SignChromaticTone,
-    Alternative::BassPedalRest,
-    Alternative::PedalRestSounded,
-    Alternative::PedalRestRoot,
-];
-
 impl Default for Config {
     fn default() -> Config {
         Config {
-            chord_entry: true,
             safety_stop: 20000,
-            key_entry_sign: true,
             record_holding: false,
             reckoning: Reckoning::default(),
-            listener_alternatives: ALTERNATIVES_ON
-                .iter()
-                .fold(0, |bits, &alternative| bits | alternative as u128),
-            listener_key_set: true,
+            listener_alternatives: 0,
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
         }
@@ -131,7 +107,6 @@ impl Analysis {
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let _unscored = crate::engine::unscored::forbid(true);
     listener::alternative::set(config.listener_alternatives);
-    listener::merge::set_key_set(config.listener_key_set);
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, audit: None };
     let mut holding = Vec::new();
@@ -146,7 +121,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let moment = Moment { slices, index, layers: &layers };
         let mut pending = search.step(&moment, (held, carried));
         let heard = listener::chord::hear_all(&mut pending, &moment);
-        let (mut kept, ruled) = evidence::hold_by_evidence(&pending, &moment, config, &heard);
+        let (mut kept, ruled) = evidence::hold_by_evidence(&pending, &moment, &heard);
         if listener::watch::is_on() {
             let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
                 let reason = heard.ruled[h.reads.0 as usize];

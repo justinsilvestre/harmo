@@ -30,8 +30,6 @@ struct Place {
     piece: &'static str,
     /// The moment, in quarter notes from the start.
     moment: f64,
-    /// Settings on in both runs.
-    base: &'static [&'static str],
     /// The trial settings turned on.
     trial: &'static [&'static str],
     /// Whether the resolution test (`chord.propose_resolution.holds`) is on in both runs.
@@ -50,18 +48,16 @@ const PLACES: &[Place] = &[
     Place {
         piece: "quartets-beethoven-ludwig-van-op018-no6-1",
         moment: 12.0,
-        base: &[],
         trial: CHROMATIC,
         holds: false,
         sought: Sought::Reading("Bb", "I"),
         offered: (false, true),
     },
     // Mozart, K. 280/i, m. 24, beat 3: F major, ruled out at m. 3 by the seventh E♭ of V7/IV, held only by G minor's
-    // scale with both its sixths; with the bass after a rest heard as such, F came back only as a local tonic.
+    // scale with both its sixths; with the bass after a rest heard as it is, F came back only as a local tonic.
     Place {
         piece: "piano-sonatas-mozart-wolfgang-amadeus-k280-1",
         moment: 71.0,
-        base: &["listener_bass_after_rest"],
         trial: CHROMATIC,
         holds: false,
         sought: Sought::Reading("F", "ii6"),
@@ -72,7 +68,6 @@ const PLACES: &[Place] = &[
     Place {
         piece: "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume",
         moment: 12.0,
-        base: &[],
         trial: TONICIZATION,
         holds: false,
         sought: Sought::Key("bb"),
@@ -83,7 +78,6 @@ const PLACES: &[Place] = &[
     Place {
         piece: "piano-sonatas-mozart-wolfgang-amadeus-k576-3",
         moment: 374.0,
-        base: &[],
         trial: TONICIZATION,
         holds: false,
         sought: Sought::Key("e"),
@@ -94,7 +88,6 @@ const PLACES: &[Place] = &[
     Place {
         piece: "early-choral-bach-johann-sebastian-chorales-308",
         moment: 22.0,
-        base: &[],
         trial: TONICIZATION,
         holds: true,
         sought: Sought::Key("f#"),
@@ -105,7 +98,6 @@ const PLACES: &[Place] = &[
     Place {
         piece: "keyboard-other-chopin-frederic-etudes-op-10-1",
         moment: 148.0,
-        base: &[],
         trial: &["listener_alt_opening_local_ambiguous"],
         holds: false,
         sought: Sought::Key("F"),
@@ -125,9 +117,6 @@ fn the_home_key_heard_first_stays_through_a_chromatic_tone_and_its_tonicization(
             slices.iter().position(|s| (s.start - place.moment).abs() < 1e-6).expect("a slice starts there");
         let offered = |trial: bool| {
             let (_, mut config) = listener_setup();
-            for name in place.base {
-                set_setting(&mut config, name, 1.0);
-            }
             for name in place.trial {
                 set_setting(&mut config, name, if trial { 1.0 } else { 0.0 });
             }
