@@ -15,7 +15,6 @@ use super::state::{ListenerState, Memories};
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
 use crate::memory::key::play::{Locals, Tonicized};
-use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -43,13 +42,6 @@ pub fn print_chord(kind: &str, at: f64, chord: crate::theory::chord::Chord) {
     let mut members = chord.members().map(crate::pitch::pitch_class);
     let (root, third) = (members.next().unwrap_or(0), members.next().unwrap_or(0));
     eprintln!("FIRE {kind} {at} {at} {root}:{third}");
-}
-
-/// Prints where the trial of decision 4's revision keeps the key of the first chord held at the slice (`opening`).
-pub fn print_first(kind: &str, slice: &Slice, key: Key) {
-    if is_on() {
-        print(kind, slice.start, slice.start, Some(key));
-    }
 }
 
 /// Prints where the test of a new chord's entry keeps a chord from entering that it let in before this round's two

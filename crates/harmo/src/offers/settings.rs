@@ -13,11 +13,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| c.engine.reckoning.short_measures as u8 as f64,
         set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
     },
-    Setting {
-        name: "listener_alt_first_chord",
-        get: |c| alternative_switch(c, Alternative::FirstChordKey),
-        set: |c, v| set_alternative(c, Alternative::FirstChordKey, v != 0.0),
-    },
     Setting { name: "listener_struck_bass", get: |c| struck_bass(c), set: |c, v| set_struck_bass(c, v) },
     Setting { name: "listener_anticipation", get: |c| anticipation(c), set: |c, v| set_anticipation(c, v) },
     Setting {

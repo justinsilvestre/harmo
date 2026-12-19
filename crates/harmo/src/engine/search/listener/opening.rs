@@ -1,7 +1,6 @@
 //! The key at the opening (docs/design/listener-state.md, "The key at the opening"): while no sign has settled a
 //! history's key, a note outside the key's scale rules it out (`rules::key::opening`), and a sign of one key
-//! settles the opening reading on it, so that the other opening keys heard over the same chords leave play. On trial
-//! (`Alternative::FirstChordKey`), the key of the first chord is held beside them as a key held.
+//! settles the opening reading on it, so that the other opening keys heard over the same chords leave play.
 
 use super::state::ListenerState;
 use crate::engine::search::pending::PendingKeyHypothesis;
@@ -40,9 +39,7 @@ pub fn rule_out(
 ) -> (Vec<Stated>, RuledOut) {
     let slice = &slices[index];
     let is_opening = |s: &Stated| s.1.0.play.opening;
-    let is_first = |s: &Stated| s.1.0.play.opening && s.1.0.play.first;
-    let fits =
-        |s: &Stated| !is_opening(s) || is_first(s) || !rules_out_at(s.1.0.play.established, slices, index);
+    let fits = |s: &Stated| !is_opening(s) || !rules_out_at(s.1.0.play.established, slices, index);
     let undone = !stated.is_empty() && !stated.iter().any(fits);
     for s in stated.iter_mut().filter(|s| s.1.1.opening && !s.1.0.play.opening) {
         let key = s.1.0.play.established;
@@ -58,19 +55,10 @@ pub fn rule_out(
             ruled.by_scale += 1;
             super::trace::note(&s.0, super::trace::Fate::OpeningScale);
             super::trace::opening_out(s.1.0.play.established, slice);
-        } else if is_opening(&s) && !is_first(&s) && !settled.is_empty() && !is_settled {
+        } else if is_opening(&s) && !settled.is_empty() && !is_settled {
             ruled.by_sign += 1;
             super::trace::note(&s.0, super::trace::Fate::OpeningSettled);
-        } else if is_first(&s) && !settled.is_empty() {
-            super::fires::print_first("first_chord_settled", slice, s.1.0.play.established);
-            // The key of the first chord stays held once another opening reading is settled.
-            s.1.0.play.opening = false;
-            s.1.0.play.first = false;
-            kept.push(s);
         } else {
-            if is_first(&s) && !undone && rules_out_at(s.1.0.play.established, slices, index) {
-                super::fires::print_first("first_chord_scale", slice, s.1.0.play.established);
-            }
             s.1.0.play.opening &= !is_settled;
             s.1.1.opening &= !settled.contains(&s.1.1.established);
             kept.push(s);

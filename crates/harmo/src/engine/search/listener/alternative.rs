@@ -12,11 +12,6 @@ use std::sync::atomic::{AtomicU64, Ordering};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u128)]
 pub enum Alternative {
-    /// Decision 4, proposed revision ("The key of the first chord"): where the first chord is the tonic triad of the
-    /// opening reading's key, that reading is held beside the other opening readings as a key held: no note outside
-    /// its scale rules it out, and a sign that settles another opening reading leaves it held, the other key coming
-    /// in beside it as a local tonic.
-    FirstChordKey = 262144,
     /// The notes of a chord foreign to the key held count toward a sign only while the chord sounds: up to the
     /// first new harmony whose bass lies outside the chord, within the look-ahead (KPA pp. 256, 304).
     SignWithinChord = 1 << 52,

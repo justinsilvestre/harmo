@@ -181,7 +181,7 @@ impl KeyMemory {
     pub fn opening(segment: &KeySegment) -> KeyMemory {
         let key = segment.function.key;
         let held = KeyHeld::begun(key, segment.heard.start, None, key);
-        let play = KeyPlay::opening_on(key, segment.heard.chord);
+        let play = KeyPlay::opening(key);
         KeyMemory { held, open: OpenItems::default(), cadence: None, play }
     }
 
