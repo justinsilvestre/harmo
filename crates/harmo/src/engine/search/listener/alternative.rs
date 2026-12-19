@@ -1,6 +1,6 @@
 //! Trial settings that each put back the alternative to one decision of docs/design/listener-state.md, try a
 //! proposed revision of one, or turn on a change kept off because its blind sample did not support it, so
-//! that the decision can be judged against it by a blind sample. All are off by default except the four
+//! that the decision can be judged against it by a blind sample. All are off by default except the
 //! trials that passed every check and were judged right where they act (`ALTERNATIVES_ON` in the search's
 //! configuration). The rules that read them are reached without the search's configuration, so the search
 //! sets them for the whole process as it starts (`set`); every piece of a run is analysed with the same

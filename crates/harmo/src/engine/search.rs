@@ -72,11 +72,13 @@ pub struct Config {
 
 /// The alternatives to decisions of the listener state on by default: trials that passed every check together and
 /// were judged right where they act.
-const ALTERNATIVES_ON: [Alternative; 4] = [
+const ALTERNATIVES_ON: [Alternative; 6] = [
     Alternative::SignChromaticTone,
     Alternative::BassPedalRest,
     Alternative::PedalRestSounded,
     Alternative::PedalRestRoot,
+    Alternative::BassPedalEnds,
+    Alternative::NinthLeft,
 ];
 
 impl Default for Config {
