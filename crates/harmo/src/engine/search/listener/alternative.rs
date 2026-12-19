@@ -186,6 +186,11 @@ pub enum Alternative {
     /// Decision 38: the note outside the chord held may have been struck earlier in the chord and still sound,
     /// where a note of the triad is struck at the slice that makes it whole (Burstein and Straus 2016, p. 125).
     ChangeStruckEarlier = 1 << 43,
+    /// With `ChangeStruckEarlier`: not where the root of the chord held sounds beside the triad, outside it. The
+    /// notes struck at the slice are then the chord's own over its root still heard, as G3–C4 struck under B♭4–D5
+    /// held from C–E–B♭–D over C: a chord-span is "any continuous span of music with a single root" (Temperley 2001,
+    /// p. 149) (`listener_change_struck_earlier` 2).
+    ChangeStruckApart = 1 << 55,
     /// With `ChangeRootless`: where no note of the held chord's root sounds, a seventh above the root counts as a
     /// note outside the chord in the test of a change, whatever the chord's quality (KPA pp. 219, 224).
     ChangeSeventhRootless = 1 << 44,

@@ -539,6 +539,14 @@ fn outside_triads(slice: &Slice, chord: Chord, struck: Struck, rootless_seventh:
             .collect(),
         _ => Vec::new(),
     };
+    // With `listener_change_struck_earlier` at 2, not where the root of the chord held sounds beside the triad:
+    // the notes struck are then the chord's own, over its root still heard.
+    let root_class = pitch_class(chord.root);
+    let root_beside = |set: u16| {
+        is_on(Alternative::ChangeStruckApart)
+            && set & 1 << root_class == 0
+            && slice.notes.iter().any(|note| pitch_class(note.tpc) == root_class)
+    };
     if !struck_here && earlier.is_empty() {
         return None;
     }
@@ -555,6 +563,7 @@ fn outside_triads(slice: &Slice, chord: Chord, struck: Struck, rootless_seventh:
             let completes = struck_here || {
                 let set = members.clone().fold(0u16, |set, tpc| set | 1 << pitch_class(tpc));
                 members.clone().any(|tpc| earlier.contains(&tpc))
+                    && !root_beside(set)
                     && slice.notes.iter().any(|n| n.attacked && set & 1 << pitch_class(n.tpc) != 0)
             };
             let is_stated = members.clone().all(sounds)

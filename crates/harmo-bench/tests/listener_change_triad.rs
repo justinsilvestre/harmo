@@ -25,6 +25,7 @@ const MADRIGAL_4_4: &str = "early-choral-monteverdi-claudio-madrigals-book-4-04"
 const CHORALE_124: &str = "early-choral-bach-johann-sebastian-chorales-124";
 const HEURES_4: &str = "openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur";
 const OP135_4: &str = "quartets-beethoven-ludwig-van-op135-4";
+const STANDCHEN: &str = "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-04-standchen";
 
 /// Line-of-fifths spellings of the roots checked.
 const C: i32 = 0;
@@ -55,7 +56,23 @@ fn b_diminished_is_not_held_over_the_d_of_madrigal_4_4_m61() {
     let chord = Chord::new(B, Quality::Diminished);
     let earlier = [("listener_change_struck_earlier", 1.0)];
     assert_eq!(held(MADRIGAL_4_4, "63", ("61", 1.0), chord, &earlier), Some(false));
+    assert_eq!(
+        held(MADRIGAL_4_4, "63", ("61", 1.0), chord, &[("listener_change_struck_earlier", 2.0)]),
+        Some(false)
+    );
     assert_eq!(held(MADRIGAL_4_4, "63", ("61", 1.0), chord, &[]), Some(true));
+}
+
+/// Schubert, Ständchen (Schwanengesang no. 4), m. 21: C4–E4–B♭4–D5 struck on beat 2 over C7, then G3–C4 struck on
+/// its second half under B♭4–D5 held. G–B♭–D is whole with D struck earlier in the chord, but C, the root of the
+/// chord held, sounds beside it: at 2, `listener_change_struck_earlier` hears no change, and C7 is still offered;
+/// at 1 the bass's leap to G3 lets it go.
+#[test]
+fn c_dominant_seventh_is_held_over_its_root_in_standchen_m21() {
+    let chord = Chord::new(C, Quality::DominantSeventh);
+    let at = |value| held(STANDCHEN, "24", ("21", 2.5), chord, &[("listener_change_struck_earlier", value)]);
+    assert_eq!(at(2.0), Some(true));
+    assert_eq!(at(1.0), Some(false));
 }
 
 /// Chorale 124, m. 6: F♯ minor, begun on beat 2 over the D major of the downbeat, is not kept through C♯–E–A on
