@@ -186,6 +186,11 @@ pub enum Alternative {
     /// Decision 38: the note outside the chord held may have been struck earlier in the chord and still sound,
     /// where a note of the triad is struck at the slice that makes it whole (Burstein and Straus 2016, p. 125).
     ChangeStruckEarlier = 1 << 43,
+    /// With `ChangeStruckEarlier`: not where the root of the chord held sounds beside the triad, outside it. The
+    /// notes struck at the slice are then the chord's own over its root still heard, as G3–C4 struck under B♭4–D5
+    /// held from C–E–B♭–D over C: a chord-span is "any continuous span of music with a single root" (Temperley 2001,
+    /// p. 149) (`listener_change_struck_earlier` 2).
+    ChangeStruckApart = 1 << 70,
     /// With `ChangeRootless`: where no note of the held chord's root sounds, a seventh above the root counts as a
     /// note outside the chord in the test of a change, whatever the chord's quality (KPA pp. 219, 224).
     ChangeSeventhRootless = 1 << 44,
@@ -194,6 +199,10 @@ pub enum Alternative {
     /// (Kostka, Payne and Almén 2023, p. 218): a major seventh over a minor, diminished or augmented triad, or a
     /// second seventh over a seventh chord, is a note outside the chord like any other.
     ChangeSeventhQuality = 1 << 45,
+    /// Decision 20, with `ChangeRootless`: a whole triad of the held seventh chord's members that lacks its root,
+    /// sounding while the root is silent, states another chord, and so lets a new chord enter as a note outside
+    /// the chord held does: a history that the test of a change ends there may go on to the chord the triad states.
+    RootlessEntry = 1 << 69,
     /// Decision 10: a note above the bass held as a pedal point from a chord it belonged to is a pedal of the chord
     /// that lacks it only once it ends as a chord tone, "when the harmony is once more in agreement with it"
     /// (Kostka, Payne and Almén 2023, p. 210): its kind is not yet shown until its line leaves its pitch class, and

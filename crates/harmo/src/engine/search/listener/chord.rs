@@ -8,7 +8,7 @@ use crate::engine::moment::Moment;
 use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
-use crate::rules::chord::condition::change::unsettled_at_opening;
+use crate::rules::chord::condition::change::{states_rootless, unsettled_at_opening};
 use crate::rules::chord::condition::{Ruled, hear};
 use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
 use crate::rules::chord::line::{line_heard, may_imply};
@@ -186,7 +186,13 @@ pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
     if states_no_chord(slices, index) {
         return EntryRead::PointsAway(strikes_outside(&slices[index], before));
     }
-    EntryRead::PointsAway(points_to_new_chord(slices, index, before))
+    let points_away = points_to_new_chord(slices, index, before);
+    let rootless =
+        !points_away && is_on(Alternative::RootlessEntry) && states_rootless(&slices[index], before);
+    if rootless && super::fires::is_on() {
+        super::fires::print_chord("rootless_entry", slices[index].start, before);
+    }
+    EntryRead::PointsAway(points_away || rootless)
 }
 
 /// Reports whether a note struck at the slice lies outside the chord: where the notes state no chord, the note of

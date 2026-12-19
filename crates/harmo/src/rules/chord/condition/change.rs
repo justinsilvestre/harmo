@@ -400,6 +400,15 @@ pub fn states_another_chord(slice: &Slice, chord: Chord) -> bool {
     another_chord(slice, chord, true).is_some()
 }
 
+/// Returns whether the notes sounding in the slice, a note of them struck there, hold a whole triad of the members
+/// of the seventh chord `chord` that lacks its root while no note of the root sounds, as the test of a change reads
+/// them with `listener_change_rootless` on (decision 38). Such a triad states another chord, and so lets a new
+/// chord enter as a note outside the chord held does (decision 20; `listener_change_rootless_entry`).
+pub fn states_rootless(slice: &Slice, chord: Chord) -> bool {
+    is_on(Alternative::ChangeRootless)
+        && rootless_triads(slice, chord, Struck::Here { earlier: None }).is_some()
+}
+
 /// Returns whether the notes sounding in the slice, struck or held, hold a whole triad, as spelled, with a note
 /// outside `chord`, as `states_another_chord` reads them.
 pub fn sounds_another_chord(slice: &Slice, chord: Chord) -> bool {
@@ -552,6 +561,14 @@ fn outside_triads_by(
             .collect(),
         _ => Vec::new(),
     };
+    // With `listener_change_struck_earlier` at 2, not where the root of the chord held sounds beside the triad:
+    // the notes struck are then the chord's own, over its root still heard.
+    let root_class = pitch_class(chord.root);
+    let root_beside = |set: u16| {
+        is_on(Alternative::ChangeStruckApart)
+            && set & 1 << root_class == 0
+            && slice.notes.iter().any(|note| pitch_class(note.tpc) == root_class)
+    };
     if !struck_here && earlier.is_empty() {
         return None;
     }
@@ -568,6 +585,7 @@ fn outside_triads_by(
             let completes = struck_here || {
                 let set = members.clone().fold(0u16, |set, tpc| set | 1 << pitch_class(tpc));
                 members.clone().any(|tpc| earlier.contains(&tpc))
+                    && !root_beside(set)
                     && slice.notes.iter().any(|n| n.attacked && set & 1 << pitch_class(n.tpc) != 0)
             };
             let is_stated = members.clone().all(sounds)
