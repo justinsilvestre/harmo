@@ -50,12 +50,6 @@ pub fn follow(
         let other = stated.map(|stated| stated.members);
         let is_held = bass.midi == change.bass || !bass.attacked;
         let returns = other.is_none() && returns(slice, chord, change.other);
-        if !returns && outlasts(context, change) {
-            if fires::is_on() {
-                fires::print_chord("change_outlasts_rules", slice.start, chord);
-            }
-            return Err(Ruled::ChangeOutlasts);
-        }
         return match (returns, is_held) {
             (true, _) => Ok(None),
             (false, true) => Ok(Some(ChangeInPlay { other: change.other | other.unwrap_or(0), ..change })),
@@ -72,7 +66,6 @@ pub fn follow(
     {
         fires::print_chord("change_seventh_quality_opens", slice.start, chord);
     }
-    let mut passing_since = 0;
     let step = match bass.attacked.then(|| approach(context, bass)) {
         Some(Err(ruled)) => {
             if let Some(kind) = fired {
@@ -83,18 +76,14 @@ pub fn follow(
         Some(Ok(step)) => step,
         None => 0,
     };
-    let moved = step != 0;
+    let _moved = step != 0;
     if let Some(kind) = fired {
         fires::print_chord(&format!("{kind}_opens"), slice.start, chord);
-    }
-    if moved && is_on(Alternative::ChangeOutlasts) {
-        passing_since = context.index as u32;
     }
     Ok(Some(ChangeInPlay {
         bass: bass.midi,
         from_start: false,
         other: stated.members,
-        passing_since,
         step: if is_on(Alternative::ChangeUnsettled) { step } else { 0 },
     }))
 }
@@ -167,22 +156,6 @@ fn fired_kind(slice: &Slice, chord: Chord, struck: Struck) -> Option<&'static st
         Some(_) => Some("change_struck_earlier"),
         None => Some("change_rootless"),
     }
-}
-
-/// Reports whether a passing or neighbor chord in play has lasted longer than the chord it would embellish was
-/// heard before it: a passing chord is "inserted between two more structurally important chords" (KPA p. 661),
-/// and such chords "often appear in metrically weak positions" (B&S p. 320), so one that outlasts the chord
-/// before is no embellishment of it (`listener_change_outlasts`).
-fn outlasts(context: &ChordSliceContext, change: ChangeInPlay) -> bool {
-    if change.passing_since == 0 || change.from_start {
-        return false;
-    }
-    let slices = context.slices;
-    let since = slices[change.passing_since as usize].start;
-    let heard_before = since - slices[context.start.min(change.passing_since as usize)].start;
-    let lasted = context.slice.start + context.slice.duration - since;
-    let times = if is_on(Alternative::ChangeOutlastsTwice) { 2.0 } else { 1.0 };
-    lasted > times * heard_before + 1e-6
 }
 
 /// How the bass before is read where the bass's line rests just before the bass (decision 9).
@@ -281,7 +254,7 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
 pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
     let bass = context.slice.bass()?;
     let other = another_chord(context.slice, context.chord, false)?;
-    Some(ChangeInPlay { bass: bass.midi, from_start: true, other, passing_since: 0, step: 0 })
+    Some(ChangeInPlay { bass: bass.midi, from_start: true, other, step: 0 })
 }
 
 /// Returns whether the notes of the slice bring `chord` back after the other chord, whose members' pitch

@@ -18,12 +18,6 @@ pub enum Alternative {
     /// With `SignWithinChord`: they count from where the chord's notes began as well, back to the new harmony
     /// that began them, within the look-ahead before the slice.
     SignFromChordStart = 1 << 53,
-    /// Decision 9: a passing or neighbor chord over a bass struck by step that lasts longer than the chord before
-    /// was heard before it rules that chord out: it is no embellishment of it.
-    ChangeOutlasts = 17179869184,
-    /// With `ChangeOutlasts`, the reading the design leaves open: the chord is ruled out only where the other chord
-    /// has lasted more than twice as long as the chord before was heard before it.
-    ChangeOutlastsTwice = 34359738368,
     /// Decision 9: a chord kept through another chord the notes state must see that change settle before its
     /// history opens a new chord: where a chord opens after a chord whose change is still in play, the history is
     /// ruled out, unless the chord opening has the chord before's root, the chord before returning, or the bass

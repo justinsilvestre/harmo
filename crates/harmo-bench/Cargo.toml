@@ -19,11 +19,6 @@ harmo = { workspace = true, features = ["test-support"] }
 name = "tests"
 path = "tests/lib.rs"
 
-# A passing or neighbor chord that outlasts the chord before, alone in its process for the same reason.
-[[test]]
-name = "listener_change_outlasts"
-path = "tests/listener_change_outlasts.rs"
-
 # A kept chord whose change has not settled where its history opens a new chord, alone in its process for the same
 # reason.
 [[test]]

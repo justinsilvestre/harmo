@@ -30,11 +30,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::ChangeSeventhQuality, v != 0.0),
     },
     Setting {
-        name: "listener_change_outlasts",
-        get: |c| change_outlasts(c),
-        set: |c, v| set_change_outlasts(c, v),
-    },
-    Setting {
         name: "listener_change_unsettled",
         get: |c| change_unsettled(c),
         set: |c, v| set_change_unsettled(c, v),
@@ -96,21 +91,6 @@ fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
     *bits = if on { *bits | alternative as u128 } else { *bits & !(alternative as u128) };
-}
-
-fn change_outlasts(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    match (is(Alternative::ChangeOutlasts), is(Alternative::ChangeOutlastsTwice)) {
-        (true, true) => 2.0,
-        (true, false) => 1.0,
-        (false, _) => 0.0,
-    }
-}
-
-fn set_change_outlasts(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::ChangeOutlasts, value != 0.0);
-    set_alternative(config, Alternative::ChangeOutlastsTwice, value == 2.0);
 }
 
 /// Whether a kept chord's change must settle before its history opens a new chord: 0, no; 1, every change; 2,

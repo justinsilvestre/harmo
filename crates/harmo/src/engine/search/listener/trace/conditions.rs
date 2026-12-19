@@ -232,13 +232,6 @@ fn of_ruled(ruled: Ruled) -> Condition {
             Some("KPA pp. 137, 140"),
             code,
         ),
-        Ruled::ChangeOutlasts => condition(
-            "the notes state another chord while this one continues, over a bass that came to it by step, and that \
-             chord has lasted longer than this one was heard before it, so it is no passing or neighbor chord",
-            Decision(9),
-            Some("KPA p. 661; B&S p. 320"),
-            code,
-        ),
         Ruled::ChangeUnsettled => condition(
             "the next chord begins while another chord the notes state is still heard over this one, which has not \
              returned, and the bass does not pass on by step from under it, so that chord was no passing or \
