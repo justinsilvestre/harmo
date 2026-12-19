@@ -198,6 +198,20 @@ pub enum Alternative {
     /// With `UpperPedalEnds`: a pedal whose line leaves it at the slice where a chord holding its pitch class
     /// begins ends in agreement with that chord.
     UpperPedalEndsAtChange = 1 << 47,
+    /// With `UpperPedalEnds`: a pedal point above the bass is one above the bass only. A bass that merely sounded
+    /// its pitch class in an earlier triad is no pedal of the chords that follow; a bass is a pedal only as the
+    /// held bass of decision 9, which began as a member of the chord before.
+    UpperPedalAboveBass = 1 << 63,
+    /// Decision 9: the held bass is a pedal of the chord over it only once it ends as a chord tone, "when the
+    /// harmony is once more in agreement with it" (Kostka, Payne and Almén 2023, p. 210): its kind is not yet
+    /// shown until its line leaves its pitch class, and where the line leaves it under the chord that lacks it,
+    /// it is judged as any other note. Left at the slice where a chord holding its pitch class begins, it ends in
+    /// agreement with that chord.
+    BassPedalEnds = 1 << 62,
+    /// Decision 10: a seventh chord's ninth is heard as a member only above the bass, and only where its line
+    /// leaves it down by step or by leap to another member (Kostka, Payne and Almén 2023, pp. 426–427);
+    /// otherwise it is judged as any other note outside the chord.
+    NinthLeft = 1 << 61,
 }
 
 static ON: AtomicU64 = AtomicU64::new(0);
