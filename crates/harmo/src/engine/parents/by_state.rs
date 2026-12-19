@@ -227,6 +227,36 @@ impl Exits {
         fires::print("rehear", moment.slices[start].start, at, Some(opening.reading.function.key));
     }
 
+    /// Reports whether the chord of an exit may give way at the moment's slice by the notes outside it that owe a
+    /// resolution within it (`unresolved::ends_resolved`).
+    pub(crate) fn ends_resolved(&self, position: usize, moment: &Moment) -> bool {
+        let Some(segment) = self.keys[position].segment.as_ref() else { return true };
+        let heard = &segment.heard;
+        crate::rules::chord::condition::unresolved::ends_resolved(
+            moment.slices,
+            moment.index,
+            &heard.listening,
+            (heard.chord, heard.start as usize),
+        )
+    }
+
+    /// Returns the note outside the chord of an exit that owes a resolution within it at the moment's slice, as the
+    /// trace tells it (`unresolved::owed`).
+    pub(crate) fn owed(
+        &self,
+        position: usize,
+        moment: &Moment,
+    ) -> Option<crate::engine::search::listener::trace::Culprit> {
+        let heard = &self.keys[position].segment.as_ref()?.heard;
+        let slices = moment.slices;
+        crate::rules::chord::condition::unresolved::owed(
+            slices,
+            moment.index,
+            &heard.listening,
+            (heard.chord, heard.start as usize),
+        )
+    }
+
     /// Finds the parents of a new reading, one for each state left by the histories that admit it,
     /// each with the other histories that leave its state as branches, best first.
     pub fn parents_by_state(
@@ -252,8 +282,9 @@ impl Exits {
                 }
                 for &p in members.iter().filter(|&&p| may_open(p)) {
                     let leads_in = self.leads_in(p, opening, rules);
-                    admitted[p] = leads_in && (self.rehears(p) || self.ends_pedals(p, opened, moment));
-                    if leads_in && self.rehears(p) && fires::is_on() && !self.ends_pedals(p, opened, moment) {
+                    let gives_way = self.ends_pedals(p, opened, moment) && self.ends_resolved(p, moment);
+                    admitted[p] = leads_in && (self.rehears(p) || gives_way);
+                    if leads_in && self.rehears(p) && fires::is_on() && !gives_way {
                         self.fired_rehearing(p, opening, moment);
                     }
                 }

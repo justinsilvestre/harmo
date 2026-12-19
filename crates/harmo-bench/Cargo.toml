@@ -64,3 +64,7 @@ path = "tests/listener_upper_pedal.rs"
 [[test]]
 name = "listener_rehear"
 path = "tests/listener_rehear.rs"
+
+[[test]]
+name = "listener_resolve_in_chord"
+path = "tests/listener_resolve_in_chord.rs"

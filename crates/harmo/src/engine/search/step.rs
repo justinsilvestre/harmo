@@ -114,6 +114,7 @@ impl Search<'_> {
         };
         let previous_start = exit.segment.map(|s| s.heard.start as usize);
         let rehears = exits.rehears(p);
+        let owed = (outcome == Some(Outcome::Unresolved)).then(|| exits.owed(p, moment)).flatten();
         trace::Tried {
             outcome,
             keys,
@@ -121,6 +122,7 @@ impl Search<'_> {
             previous_start,
             signs,
             rehears,
+            owed,
         }
     }
 

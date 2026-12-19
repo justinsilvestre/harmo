@@ -419,6 +419,32 @@ impl Music<'_> {
                 "{note}, {moves}: its line stops on it, so it is left in no way a nonchord tone is; only a note held \
                  into the chord from before it began may stop so"
             ),
+            NoKind::Figure(kind, (slice, index)) => {
+                let next = &self.slices[slice].notes[index];
+                let kind = match nonchord_kind(kind) {
+                    kind if kind.starts_with(['a', 'e', 'i', 'o', 'u']) => format!("an {kind}"),
+                    kind => format!("a {kind}"),
+                };
+                format!(
+                    "{note}, {moves}, fits no kind of nonchord tone: it would be {kind}, but it moves to the {} at {}, \
+                     itself outside the chord, and a nonchord tone moves to another only as a passing tone going on, \
+                     in a neighbor group or into an anticipation, and an accented one only to a chord tone \
+                     (KPA pp. 187, 207; B&S p. 285)",
+                    pitch(next.tpc),
+                    self.place(slice)
+                )
+            }
+            NoKind::Unresolved(kind) => match kind {
+                Some(kind) => format!(
+                    "{note}, {moves}, is {} {} whose resolution the sources place within the chord it embellishes, \
+                     and its line has not resolved it while that chord lasted (KPA pp. 195–196; B&S pp. 129, 285)",
+                    if nonchord_kind(kind).starts_with(['a', 'e', 'i', 'o', 'u']) { "an" } else { "a" },
+                    nonchord_kind(kind)
+                ),
+                None => format!(
+                    "{note}, {moves}: no kind of nonchord tone moves so, and that chord gave way before its line left it"
+                ),
+            },
             NoKind::AnticipationMovedOn => {
                 format!(
                     "{note}, {moves}, was taken as an anticipation, but moves on before the chord changes"
