@@ -20,11 +20,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_resolve_in_chord(c, v),
     },
     Setting {
-        name: "listener_change_struck_earlier",
-        get: |c| change_struck_earlier(c),
-        set: |c, v| set_change_struck_earlier(c, v),
-    },
-    Setting {
         name: "listener_sign_within_chord",
         get: |c| alternative_switch(c, Alternative::SignWithinChord),
         set: |c, v| set_alternative(c, Alternative::SignWithinChord, v != 0.0),
@@ -81,21 +76,6 @@ fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
     *bits = if on { *bits | alternative as u128 } else { *bits & !(alternative as u128) };
-}
-
-fn change_struck_earlier(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    match (is(Alternative::ChangeStruckEarlier), is(Alternative::ChangeStruckApart)) {
-        (true, true) => 2.0,
-        (true, false) => 1.0,
-        (false, _) => 0.0,
-    }
-}
-
-fn set_change_struck_earlier(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::ChangeStruckEarlier, value != 0.0);
-    set_alternative(config, Alternative::ChangeStruckApart, value == 2.0);
 }
 
 fn upper_pedal(config: &OfferConfig) -> f64 {
