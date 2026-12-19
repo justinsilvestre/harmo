@@ -9,11 +9,8 @@
 //! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`), the ninth above a
 //!   seventh chord's root aside (`is_ninth`);
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
-//!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`);
-//! - with `Alternative::TonicBass` on, the bass leaves the root of a major triad or dominant seventh chord for the
-//!   note a fifth below it, the tonic of a cadence, and does not move on by step (`arrival`).
+//!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`).
 
-pub mod arrival;
 pub mod change;
 pub mod record;
 pub mod stated;
@@ -21,8 +18,6 @@ pub mod unresolved;
 
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChordListening;
-use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::engine::search::listener::fires;
 use crate::pitch::{Tpc, pitch_class};
 use crate::theory::chord::{Chord, Quality};
 use stated::Missing;
@@ -49,8 +44,6 @@ pub enum Ruled {
     /// The notes state another chord while the chord goes on, over a held bass that is that chord's root, so no
     /// pedal of the chord.
     ChangeOverRoot,
-    /// The bass leaves the root of a dominant for the note a fifth below it, where the tonic begins.
-    TonicBass,
     /// A new chord opens after the chord while another chord the notes state over it is still in play, so that
     /// it never returned and no bass passed on from under the other chord.
     ChangeUnsettled,
@@ -70,7 +63,6 @@ impl Ruled {
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
             Ruled::ChangeOutlasts => "another chord lasting longer than the chord before it",
             Ruled::ChangeOverRoot => "another chord over its own root held in the bass",
-            Ruled::TonicBass => "the bass reaches the tonic",
             Ruled::ChangeUnsettled => "another chord never settled before the next chord",
         }
     }
@@ -80,24 +72,6 @@ impl Ruled {
 /// where the slice opens the segment), or why the notes rule the chord out. The context's members heard must
 /// include the slice's.
 pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, Ruled> {
-    let heard = hear_by_notes(context, before)?;
-    let wide = is_on(Alternative::TonicBassEntry);
-    match is_on(Alternative::TonicBass) && arrival::reaches_tonic(context, wide) {
-        true => {
-            if fires::is_on() {
-                let kind =
-                    if arrival::reaches_tonic(context, false) { "tonic_bass" } else { "tonic_bass_entry" };
-                fires::print_chord(kind, context.slice.start, context.chord);
-            }
-            Err(Ruled::TonicBass)
-        }
-        false => Ok(heard),
-    }
-}
-
-/// Returns what the listener holds of the context's chord after its slice, or why the notes rule it out, by every
-/// condition but the bass reaching the tonic.
-fn hear_by_notes(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, Ruled> {
     let change = match context.is_opening {
         true => Ok(change::enter(context)),
         false => change::follow(context, before.change),

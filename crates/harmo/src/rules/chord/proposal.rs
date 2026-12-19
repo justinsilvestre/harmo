@@ -3,10 +3,7 @@
 
 use crate::engine::chord::hooks::ChordHook;
 use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::engine::search::listener::fires;
 use crate::pitch::Tpc;
-use crate::rules::chord::condition::arrival;
 use crate::rules::chord::ornament_figure::resolution;
 use crate::rules::sources::{BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023};
 use crate::score::slicing::{Slice, SliceNote};
@@ -35,17 +32,14 @@ pub const RULES: &[Rule] = &[
         summary: "On a beat, also propose the chords that the bass makes with the notes above it once each \
                   note that moves by step within two quarter notes has moved: the chord that a suspension or \
                   appoggiatura on the beat resolves into, which the notes on the beat may not yet spell. With \
-                  `listener_tonic_arrival`, also propose the tonic where the bass leaves a dominant's root for \
-                  the note a fifth below, on a beat or not. No note resolves on a beat that states a whole triad \
+                  No note resolves on a beat that states a whole triad \
                   over its root.",
         citations: &[
             Citation {
                 source: KOSTKA_PAYNE_ALMEN_2023,
                 locator: "p. 195 (suspensions almost always fall on accented beats, and their resolutions are \
                           almost always chord tones); p. 205 (appoggiaturas are as a rule accented and left by \
-                          step); p. 198 (the I chord begins as soon as the tonic note is reached in the bass); \
-                          p. 211 (over a bass that arrives with the next chord, the upper notes of the \
-                          chord before are suspensions)",
+                          step)",
             },
             Citation {
                 source: BURSTEIN_STRAUS_2016,
@@ -84,26 +78,6 @@ const RESOLUTION_LEVEL: u8 = 2;
 /// each upper note that moves by step within the look-ahead is replaced by the note it moves to,
 /// and that hold the pitches `HELD_RESOLUTIONS` asks for.
 fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
-    let mut chords = resolutions(slices, index, params);
-    if is_on(Alternative::TonicArrivalProposed)
-        && let Some(tonic) = arrival::tonic_reached(slices, index)
-    {
-        let templates = propose_templates(slices, index, &[]);
-        for quality in [Quality::Major, Quality::Minor] {
-            let chord = Chord::new(tonic, quality);
-            if fires::is_on() && !chords.contains(&chord) && !templates.contains(&chord) {
-                fires::print_chord("tonic_arrival", slices[index].start, chord);
-            }
-            if !chords.contains(&chord) {
-                chords.push(chord);
-            }
-        }
-    }
-    chords
-}
-
-/// Proposes, on a beat, the chords the beat's dissonances resolve into (`propose_resolutions`).
-fn resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
     resolutions_over_triad(slices, index, params, true)
 }
 

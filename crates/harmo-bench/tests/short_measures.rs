@@ -1,7 +1,6 @@
 //! How the score's time and metre are reckoned (`Config::reckoning`), checked on the real places where they decide
 //! what the search offers: a closing short measure that completes the opening pickup
-//! begins on a downbeat (`ShortMeasures::Paired`), and a resolution exactly two quarter notes after a slice falls
-//! within the look-ahead (`Reckoning::grid_times`).
+//! begins on a downbeat (`ShortMeasures::Paired`).
 //!
 //! They are slow, so they run only with `HARMO_EVIDENCE_TESTS` set:
 //! `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests short_measures`.
@@ -12,7 +11,7 @@ use harmo::offers::offered::holders::offered_at;
 use harmo::score::meter::ShortMeasures;
 use harmo::score::slicing::{Reckoning, slice_score_with};
 
-const BOTH: Reckoning = Reckoning { short_measures: ShortMeasures::Paired, grid_times: true };
+const BOTH: Reckoning = Reckoning { short_measures: ShortMeasures::Paired };
 
 /// A reading offered at a downbeat: the piece, the measure, the key's name and the figure.
 struct Place {

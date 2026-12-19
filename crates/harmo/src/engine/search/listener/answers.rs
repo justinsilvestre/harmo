@@ -14,7 +14,6 @@
 //! and where it leads into the same state, it is merged there as any history is. A past is only a history that
 //! left the state (principle 5).
 
-use super::alternative::{Alternative, is_on};
 use super::merge::Held;
 use super::opening::Stated;
 use super::state::ListenerState;
@@ -61,9 +60,6 @@ pub fn name_in_keys_brought_in(
     memories: &mut Memories,
     stated: &mut Vec<Stated>,
 ) -> usize {
-    if is_on(Alternative::NoNameAnew) {
-        return 0;
-    }
     let mut named: FastHashSet<(KeyHypothesisId, u32, Function)> =
         stated.iter().map(|(h, _)| (h.parent, h.reads.0, h.unit)).collect();
     let mut added: Vec<Stated> = Vec::new();

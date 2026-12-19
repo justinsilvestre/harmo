@@ -163,10 +163,8 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         Some(Sign::TonicSixFour) => "six_four",
         Some(Sign::TonicAfterDominant) => "tonic_after_dominant",
         Some(Sign::Direct) => "direct",
-        Some(Sign::RelativeDominant) => "relative_dominant",
         Some(Sign::Subtonic) => "subtonic",
         Some(Sign::AugmentedSixth) => "augmented_sixth",
-        Some(Sign::LoweredSeventh) => "lowered_seventh",
         None if before.play.opening => "from_opening",
         None => "unread",
     }

@@ -8,8 +8,8 @@ use harmo_bench::settings::{is_setting, set_setting, setting_names};
 
 /// Reads the engine, offer and judging settings that `bench` and the commands that search a score take.
 ///
-/// Each setting is taken from its option, as `--grid-times 1`, or else from `--params`,
-/// as `"grid_times": 1`, or else keeps its default.
+/// Each setting is taken from its option, as `--offer-lag 1`, or else from `--params`,
+/// as `"offer_lag": 1`, or else keeps its default.
 pub fn eval_config(args: &Args) -> Result<EvalConfig, String> {
     if args.has("detail") && args.positional(0).is_some_and(|value| value.parse::<f64>().is_ok()) {
         return Err("--detail takes no value".into());

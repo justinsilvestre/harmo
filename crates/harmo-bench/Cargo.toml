@@ -19,12 +19,6 @@ harmo = { workspace = true, features = ["test-support"] }
 name = "tests"
 path = "tests/lib.rs"
 
-# The rule that a dominant's bass reaching its tonic rules the dominant out, alone in its process: its setting is
-# seen by every search the process runs.
-[[test]]
-name = "listener_tonic_bass"
-path = "tests/listener_tonic_bass.rs"
-
 # Where a struck note outside the chord may be a nonchord tone, alone in its process for the same reason.
 [[test]]
 name = "listener_struck"

@@ -31,8 +31,6 @@ pub enum Why {
     LineStops,
     /// Its line is not heard leaving it by the look-ahead, or it sounds to the last slice heard.
     NotShown,
-    /// The first tone of a neighbour group entered after silence (`Alternative::GroupAfterRest`).
-    GroupAfterRest,
     /// The ninth above a seventh chord's root (`is_ninth`).
     Ninth,
     /// It fits no kind.

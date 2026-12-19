@@ -10,7 +10,6 @@ pub mod play;
 use super::kind::MemoryKind;
 use crate::engine::model::{KeySegment, Reading};
 use crate::engine::rule::Citation;
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::Tpc;
 use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023};
 use crate::score::slicing::Slice;
@@ -304,10 +303,7 @@ impl OpenItems {
             let level = slices.get(start as usize)?.metric_level;
             return Some(Completion::AuthenticCadence(Arrival { at: start, level }));
         }
-        let level = |at: u32| slices.get(at as usize).map_or(0, |slice| slice.metric_level);
-        let on_stronger_beat =
-            |six_four: u32| !is_on(Alternative::SixFourMetre) || level(six_four) > level(start);
-        let resolved = self.six_four.is_some_and(on_stronger_beat) && is_dominant(segment);
+        let resolved = self.six_four.is_some() && is_dominant(segment);
         resolved.then_some(Completion::CadentialSixFour(start))
     }
 

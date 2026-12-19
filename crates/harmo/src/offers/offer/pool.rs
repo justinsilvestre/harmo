@@ -185,12 +185,9 @@ impl OfferPool {
                 .entry((start, end, label))
                 .or_insert_with(|| notes.bear_out_over(heard, &label, (start, end)))
         };
-        let is_key_heard = |entry: &Reading, span: &Span| {
-            is_on(Alternative::PivotUnborne)
-                || match span.key_in_play {
-                    Some(key_in_play) => key_in_play,
-                    None => key_in_play::is_heard(heard, entry.hypothesis, entry.label.key),
-                }
+        let is_key_heard = |entry: &Reading, span: &Span| match span.key_in_play {
+            Some(key_in_play) => key_in_play,
+            None => key_in_play::is_heard(heard, entry.hypothesis, entry.label.key),
         };
         let in_play: Vec<Vec<bool>> = (entries.iter())
             .map(|entry| entry.spans.iter().map(|span| is_key_heard(entry, span)).collect())

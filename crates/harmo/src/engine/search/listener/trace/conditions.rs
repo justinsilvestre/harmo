@@ -254,13 +254,6 @@ fn of_ruled(ruled: Ruled) -> Condition {
             Some("B&S p. 330; KPA pp. 210, 661"),
             code,
         ),
-        Ruled::TonicBass => condition(
-            "the bass leaps from this dominant's root to the note a fifth below, where the tonic begins, and does \
-             not move on by step, so it is neither pedal nor anticipation of the chord",
-            Decision(10),
-            Some("KPA pp. 198, 211"),
-            code,
-        ),
     }
 }
 
@@ -335,12 +328,6 @@ pub fn of_sign(sign: Sign) -> Condition {
             Some("KPA pp. 322–323"),
             code,
         ),
-        Sign::RelativeDominant => condition(
-            "is the relative major's dominant, which brings in that key",
-            Decision(8),
-            Some("B&S p. 380"),
-            code,
-        ),
         Sign::Subtonic => unnumbered(
             "the subtonic sign",
             "uses the minor key's raised sixth as the leading tone of the key on its lowered seventh, which brings in \
@@ -352,13 +339,6 @@ pub fn of_sign(sign: Sign) -> Condition {
             "is an augmented sixth chord leading to the key's dominant, which brings in that key",
             Decision(29),
             Some("KPA pp. 382–383"),
-            code,
-        ),
-        Sign::LoweredSeventh => condition(
-            "is a chord the current key has only as a rarely borrowed chord on its lowered seventh degree, and a chord \
-             of its subdominant key, which brings in that key",
-            Decision(42),
-            Some("KPA pp. 300, 304, 362–363"),
             code,
         ),
     }
@@ -394,7 +374,6 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
             Some("KPA p. 304"),
             code,
         ),
-        SignTest::AugmentedSixth => of_sign(Sign::AugmentedSixth),
         SignTest::TonicSixFour => unnumbered(
             TONIC_SIX_FOUR,
             "the new key's tonic six-four, continuing over its bass to the dominant, brings in the key",

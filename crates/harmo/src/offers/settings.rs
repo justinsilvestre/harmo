@@ -14,44 +14,14 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
     },
     Setting {
-        name: "grid_times",
-        get: |c| switch(c.engine.reckoning.grid_times),
-        set: |c, v| c.engine.reckoning.grid_times = v != 0.0,
-    },
-    Setting {
         name: "listener_alt_change_shared",
         get: |c| alternative_switch(c, Alternative::ChangeShared),
         set: |c, v| set_alternative(c, Alternative::ChangeShared, v != 0.0),
     },
     Setting {
-        name: "listener_alt_no_kind",
-        get: |c| alternative_switch(c, Alternative::NoKindRulesNothing),
-        set: |c, v| set_alternative(c, Alternative::NoKindRulesNothing, v != 0.0),
-    },
-    Setting {
         name: "listener_alt_figure_grounds",
         get: |c| alternative_switch(c, Alternative::FigureGrounds),
         set: |c, v| set_alternative(c, Alternative::FigureGrounds, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_dominant_change",
-        get: |c| alternative_switch(c, Alternative::DominantChange),
-        set: |c, v| set_alternative(c, Alternative::DominantChange, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_implied_before",
-        get: |c| alternative_switch(c, Alternative::ImpliedBefore),
-        set: |c, v| set_alternative(c, Alternative::ImpliedBefore, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_six_four_metre",
-        get: |c| alternative_switch(c, Alternative::SixFourMetre),
-        set: |c, v| set_alternative(c, Alternative::SixFourMetre, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_dominant_key_lapses",
-        get: |c| alternative_switch(c, Alternative::DominantKeyLapses),
-        set: |c, v| set_alternative(c, Alternative::DominantKeyLapses, v != 0.0),
     },
     Setting {
         name: "listener_alt_first_chord",
@@ -63,102 +33,12 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| alternative_switch(c, Alternative::OpeningTonicDominant),
         set: |c, v| set_alternative(c, Alternative::OpeningTonicDominant, v != 0.0),
     },
-    Setting {
-        name: "listener_alt_local_sign",
-        get: |c| alternative_switch(c, Alternative::LocalNeedsSign),
-        set: |c, v| set_alternative(c, Alternative::LocalNeedsSign, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_keep_before",
-        get: |c| alternative_switch(c, Alternative::KeepKeyBefore),
-        set: |c, v| set_alternative(c, Alternative::KeepKeyBefore, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_relative",
-        get: |c| alternative_switch(c, Alternative::RelativeAnySign),
-        set: |c, v| set_alternative(c, Alternative::RelativeAnySign, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_at_arrival",
-        get: |c| alternative_switch(c, Alternative::ConfirmAtArrival),
-        set: |c, v| set_alternative(c, Alternative::ConfirmAtArrival, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_fermata",
-        get: |c| alternative_switch(c, Alternative::FermataNoGap),
-        set: |c, v| set_alternative(c, Alternative::FermataNoGap, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_local_return",
-        get: |c| alternative_switch(c, Alternative::LocalUntilReturn),
-        set: |c, v| set_alternative(c, Alternative::LocalUntilReturn, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_diatonic_dominant",
-        get: |c| alternative_switch(c, Alternative::DiatonicDominantSign),
-        set: |c, v| set_alternative(c, Alternative::DiatonicDominantSign, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_name_in_key_ended",
-        get: |c| alternative_switch(c, Alternative::NameInKeyEnded),
-        set: |c, v| set_alternative(c, Alternative::NameInKeyEnded, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_awaited_whole",
-        get: |c| alternative_switch(c, Alternative::AwaitedWhole),
-        set: |c, v| set_alternative(c, Alternative::AwaitedWhole, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_six_four_lasts",
-        get: |c| alternative_switch(c, Alternative::SixFourLasts),
-        set: |c, v| set_alternative(c, Alternative::SixFourLasts, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_no_name_anew",
-        get: |c| alternative_switch(c, Alternative::NoNameAnew),
-        set: |c, v| set_alternative(c, Alternative::NoNameAnew, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_key_at_opening",
-        get: |c| alternative_switch(c, Alternative::KeyJudgedAtOpening),
-        set: |c, v| set_alternative(c, Alternative::KeyJudgedAtOpening, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_mode_by_tonic",
-        get: |c| alternative_switch(c, Alternative::ModeByTonic),
-        set: |c, v| set_alternative(c, Alternative::ModeByTonic, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_picardy_major",
-        get: |c| alternative_switch(c, Alternative::PicardyMajor),
-        set: |c, v| set_alternative(c, Alternative::PicardyMajor, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_line_rests",
-        get: |c| alternative_switch(c, Alternative::LineRests),
-        set: |c, v| set_alternative(c, Alternative::LineRests, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_pivot_unborne",
-        get: |c| alternative_switch(c, Alternative::PivotUnborne),
-        set: |c, v| set_alternative(c, Alternative::PivotUnborne, v != 0.0),
-    },
     Setting { name: "listener_struck_bass", get: |c| struck_bass(c), set: |c, v| set_struck_bass(c, v) },
     Setting { name: "listener_anticipation", get: |c| anticipation(c), set: |c, v| set_anticipation(c, v) },
     Setting {
         name: "listener_stop_held_only",
         get: |c| alternative_switch(c, Alternative::StopHeldOnly),
         set: |c, v| set_alternative(c, Alternative::StopHeldOnly, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_group_after_rest",
-        get: |c| alternative_switch(c, Alternative::GroupAfterRest),
-        set: |c, v| set_alternative(c, Alternative::GroupAfterRest, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_augmented_sixth_opens",
-        get: |c| alternative_switch(c, Alternative::AugmentedSixthOpens),
-        set: |c, v| set_alternative(c, Alternative::AugmentedSixthOpens, v != 0.0),
     },
     Setting { name: "listener_pedal_root", get: |c| pedal_root(c), set: |c, v| set_pedal_root(c, v) },
     Setting { name: "listener_upper_pedal", get: |c| upper_pedal(c), set: |c, v| set_upper_pedal(c, v) },
@@ -188,21 +68,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_change_unsettled(c, v),
     },
     Setting {
-        name: "listener_tonic_bass",
-        get: |c| alternative_switch(c, Alternative::TonicBass),
-        set: |c, v| set_alternative(c, Alternative::TonicBass, v != 0.0),
-    },
-    Setting {
-        name: "listener_tonic_bass_entry",
-        get: |c| alternative_switch(c, Alternative::TonicBassEntry),
-        set: |c, v| set_alternative(c, Alternative::TonicBassEntry, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_lowered_seventh",
-        get: |c| alternative_switch(c, Alternative::LoweredSeventhPoints),
-        set: |c, v| set_alternative(c, Alternative::LoweredSeventhPoints, v != 0.0),
-    },
-    Setting {
         name: "listener_sign_within_chord",
         get: |c| alternative_switch(c, Alternative::SignWithinChord),
         set: |c, v| set_alternative(c, Alternative::SignWithinChord, v != 0.0),
@@ -213,29 +78,9 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_alternative(c, Alternative::SignFromChordStart, v != 0.0),
     },
     Setting {
-        name: "listener_alt_opening_chromatic",
-        get: |c| alternative_switch(c, Alternative::OpeningChromaticTone),
-        set: |c, v| set_alternative(c, Alternative::OpeningChromaticTone, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_opening_tonicization",
-        get: |c| alternative_switch(c, Alternative::OpeningTonicization),
-        set: |c, v| set_alternative(c, Alternative::OpeningTonicization, v != 0.0),
-    },
-    Setting {
-        name: "listener_alt_opening_local_ambiguous",
-        get: |c| alternative_switch(c, Alternative::OpeningLocalAmbiguous),
-        set: |c, v| set_alternative(c, Alternative::OpeningLocalAmbiguous, v != 0.0),
-    },
-    Setting {
         name: "listener_offer_by_root",
         get: |c| alternative_switch(c, Alternative::OfferByRoot),
         set: |c, v| set_alternative(c, Alternative::OfferByRoot, v != 0.0),
-    },
-    Setting {
-        name: "listener_tonic_arrival",
-        get: |c| alternative_switch(c, Alternative::TonicArrivalProposed),
-        set: |c, v| set_alternative(c, Alternative::TonicArrivalProposed, v != 0.0),
     },
     Setting {
         name: "safety_stop",
@@ -244,11 +89,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
     },
     Setting { name: "offer_lag", get: |c| c.offer_lag, set: |c, v| c.offer_lag = v },
     Setting { name: "settled_lag", get: |c| c.settled_lag, set: |c, v| c.settled_lag = v },
-    Setting {
-        name: "listener_order",
-        get: |c| c.engine.listener_order.setting(),
-        set: |c, v| c.engine.listener_order = crate::engine::search::listener::order::Order::from_setting(v),
-    },
     Setting {
         name: "texture_analysis",
         get: |c| switch(c.engine.texture_analysis),

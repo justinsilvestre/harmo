@@ -1106,9 +1106,6 @@ fn signs_missing(
                     SignTest::PointOfModulation => {
                         format!("{chord_name} is not a chord of {name}'s own scale")
                     }
-                    SignTest::AugmentedSixth => {
-                        format!("{chord_name} is no augmented sixth chord leading to {name}'s dominant")
-                    }
                     SignTest::TonicSixFour if !is_tonic => continue,
                     SignTest::TonicSixFour if target.bass() != key.tonic + 1 => continue,
                     SignTest::TonicSixFour => {

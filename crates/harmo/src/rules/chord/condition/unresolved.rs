@@ -6,9 +6,7 @@
 //! music after it is not yet heard.
 //!
 //! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering after
-//! silence and left by step is taken as an appoggiatura, and, where `Alternative::GroupAfterRest` is on, one left by
-//! leap to the other neighbour of a chord tone sounding as it enters, and on to that tone, as the first tone of a
-//! neighbor group. Nor do they
+//! silence and left by step is taken as an appoggiatura. Nor do they
 //! name one for a line that stops on a note, as an inner voice of a keyboard texture does: such a note is not left
 //! at all, so its line shows no leaving that fits no kind, and it rules no chord out. That holds while other voices
 //! sound on. Where the notes state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a
@@ -119,7 +117,6 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         };
         let culprit = (unresolved.onset, note);
         match verdict {
-            Verdict::NoKind(_) if no_kind_rules_nothing() => {}
             Verdict::NoKind(why) if unresolved.awaits_next_chord => {
                 ruled_by(context, culprit, why);
                 return Err(Ruled::UnansweredAnticipation);
@@ -128,7 +125,6 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
                 ruled_by(context, culprit, why);
                 return Err(Ruled::NoKind);
             }
-            Verdict::AwaitsNextChord if moved_on && no_kind_rules_nothing() => {}
             Verdict::AwaitsNextChord if moved_on => {
                 ruled_by(context, culprit, NoKind::AnticipationMovedOn);
                 return Err(Ruled::UnansweredAnticipation);
@@ -300,9 +296,6 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
     for (index, note) in outside {
         if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
-            if no_kind_rules_nothing() {
-                continue;
-            }
             fired_at_rest(context);
             ruled_by(context, (context.index, *note), NoKind::EntersFromRest);
             return Err(Ruled::NoKind);
@@ -317,7 +310,6 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
             pedal: false,
         };
         match verdict(context, (context.index, &line), held_into_chord) {
-            Verdict::NoKind(_) if no_kind_rules_nothing() => {}
             Verdict::NoKind(why) => {
                 ruled_by(context, (context.index, *note), why);
                 return Err(Ruled::NoKind);
@@ -334,12 +326,6 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
 /// Returns the line of a note struck at the context's slice, as far as the look-ahead (`NoteLine::heard_by_listener`).
 fn heard(context: &ChordSliceContext, note: &SliceNote) -> NoteLine {
     NoteLine::heard_by_listener(context.slices, context.index, note, context.slice.start + LOOK_AHEAD)
-}
-
-/// Reports whether the trial of decision 10's alternative is on, under which a note whose leaving fits no kind
-/// rules no chord out.
-fn no_kind_rules_nothing() -> bool {
-    is_on(Alternative::NoKindRulesNothing)
 }
 
 /// Judges a note outside the context's chord, struck at slice `onset`, by its line as heard so far. The bass
@@ -447,11 +433,6 @@ fn judged(
         }
         (_, Motion::Silence) => (Verdict::Explained, Why::LineStops),
         (_, Motion::Beyond) => (Verdict::NotYetShown, Why::NotShown),
-        (Motion::Silence, Motion::Leap(_)) if is_on(Alternative::GroupAfterRest) => {
-            let verdict = left_by_leap_after_silence(context, (onset, line));
-            let why = if matches!(verdict, Verdict::NoKind(_)) { Why::NoKind } else { Why::GroupAfterRest };
-            (verdict, why)
-        }
         _ if pedal_left => {
             if fires::is_on() {
                 fires::print("upper_pedal", context.slice.start, context.slice.start, None);
@@ -580,40 +561,6 @@ fn ninth_left(context: &ChordSliceContext, line: &NoteLine) -> Option<Verdict> {
         Motion::Leap(-1) if to_member => Some(Verdict::Explained),
         _ => None,
     }
-}
-
-/// Judges a note outside the chord that enters after silence in its line and is left by leap. Its approach is not
-/// heard, so it is judged by its leaving, as a note entering after silence and left by step is taken as an
-/// appoggiatura. The neighbor group "embellishes a single pitch by sounding its upper and lower neighbors in
-/// succession" (Kostka, Payne and Almén 2023, pp. 207, 217): where the note and the note it leaps to are the two
-/// neighbours of a member of the chord sounding in another voice as the note enters, the other neighbour no member,
-/// the note is the first tone of a group about that pitch, once the line comes to it. Until the line's note after
-/// the leap is heard, or where it lies past the look-ahead, the note's kind is not yet shown.
-fn left_by_leap_after_silence(context: &ChordSliceContext, (onset, line): (usize, &NoteLine)) -> Verdict {
-    let note = |(slice, index): (usize, usize)| context.slices[slice].notes[index];
-    let is_member = |note: SliceNote| context.chord.member_index_enharmonic(note.tpc).is_some();
-    let struck = line.note();
-    let between = |member: &SliceNote| {
-        let above = (member.midi - struck.midi).rem_euclid(12);
-        let midi = struck.midi + if above <= 6 { above } else { above - 12 };
-        SliceNote { midi, ..*member }
-    };
-    let sounding =
-        context.slices[onset].notes.iter().filter(|other| is_member(**other) && other.midi != struck.midi);
-    let pitch = sounding.map(between).find(|pitch| line.neighbours(pitch));
-    let verdict = match (pitch, line.next_at, line.after_next_at) {
-        (Some(pitch), Some(other), next) if !is_member(note(other)) => match next {
-            None if line.goes_on_beyond() => Verdict::NotYetShown,
-            Some((slice, _)) if slice > context.index => Verdict::NotYetShown,
-            Some(next) if note(next).midi == pitch.midi => Verdict::Explained,
-            _ => Verdict::NoKind(NoKind::Leaving),
-        },
-        _ => Verdict::NoKind(NoKind::Leaving),
-    };
-    if fires::is_on() && !matches!(verdict, Verdict::NoKind(_)) {
-        fires::print("group_after_rest", context.slice.start, context.slice.start, None);
-    }
-    verdict
 }
 
 /// Judges a note outside the context's chord whose line makes a nonchord tone of `kind` by the note it moves to.
@@ -784,7 +731,7 @@ fn fired_at_rest(context: &ChordSliceContext) {
 /// Reports whether the notes struck at slice `index` follow a rest of every voice, in notes that state no chord.
 fn enters_from_general_rest(slices: &[Slice], index: usize) -> bool {
     let after_rest = index.checked_sub(1).is_some_and(|before| slices[before].notes.is_empty());
-    after_rest && in_line(slices, index)
+    after_rest && states_no_chord(slices, index)
 }
 
 /// Reports whether the note struck at slice `onset` stops where every voice rests, in notes that state no chord.
@@ -792,11 +739,5 @@ fn stops_at_general_rest(slices: &[Slice], onset: usize, note: &SliceNote) -> bo
     let same = |n: &SliceNote| crate::score::lines::is_same_line(n, note) && n.midi == note.midi;
     let goes_on = |slice: &Slice| slice.notes.iter().any(|n| same(n) && !n.attacked);
     let release = (onset + 1..slices.len()).find(|&i| !goes_on(&slices[i]));
-    release.is_some_and(|i| slices[i].notes.is_empty()) && in_line(slices, onset)
-}
-
-/// Reports whether the notes about slice `index` state no chord (`states_no_chord`), unless the alternative to
-/// decision 10 that lets a bare line rest is on.
-fn in_line(slices: &[Slice], index: usize) -> bool {
-    !is_on(Alternative::LineRests) && states_no_chord(slices, index)
+    release.is_some_and(|i| slices[i].notes.is_empty()) && states_no_chord(slices, onset)
 }

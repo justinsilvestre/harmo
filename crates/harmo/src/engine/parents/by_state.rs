@@ -18,7 +18,6 @@ use crate::engine::search::listener::keys::pivot_pending;
 use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::proposals::Opening;
 use crate::engine::search::segment_extension::{held_bass_by_pitch_class, held_bass_into_another_chord};
-use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow};
 use crate::rules::chord::condition::change::unsettled_at_opening;
 use crate::rules::key::opening::rules_out_at;
@@ -395,11 +394,7 @@ impl Exits {
             }
             return Some(!rules_out_at(key, moment.slices, moment.index));
         }
-        let holds = |memory: &KeyMemory| match is_on(Alternative::LocalNeedsSign) {
-            true => memory.play.established.tonic == key.tonic,
-            false => memory.play.holds(key),
-        };
-        exit.memory.as_ref().is_some_and(holds).then_some(true)
+        exit.memory.as_ref().is_some_and(|memory| memory.play.holds(key)).then_some(true)
     }
 
     /// Reports whether a sign in the notes brings the opening's key into play after the history of one exit, from

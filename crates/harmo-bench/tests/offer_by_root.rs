@@ -1,7 +1,6 @@
-//! The tonic over its bass at a cadence whose upper notes hold the dominant's (`listener_tonic_arrival`), and the
-//! readings held where the notes bear out none in full (`listener_offer_by_root`; docs/design/listener-state.md,
+//! The readings held where the notes bear out none in full (`listener_offer_by_root`; docs/design/listener-state.md,
 //! decision 24), checked on real places where the bass leaves a dominant's root for the tonic under the dominant's
-//! notes held over, with the dominant ruled out there (`listener_tonic_bass`, `listener_tonic_bass_entry`).
+//! notes held over.
 //!
 //! The settings are read by the rules process-wide, as every trial setting of the listener is, so these tests are
 //! run on their own: `HARMO_EVIDENCE_TESTS=1 cargo test --release -p harmo-bench --test tests offer_by_root`.
@@ -38,16 +37,9 @@ const OP_20_4: Place = Place { piece: "quartets-haydn-franz-joseph-op20-no4-2", 
 
 /// One test, since the settings are seen by every search its process runs.
 #[test]
-fn the_tonic_is_heard_over_its_bass_and_the_readings_over_the_bass_heard_are_held() {
-    if !is_evidence_run("tonic arrival and offer by root") {
+fn the_readings_over_the_bass_heard_are_held() {
+    if !is_evidence_run("offer by root") {
         return;
-    }
-    for (place, tonic) in [(&OP_18_4, ("Ab", "I")), (&K_398, ("F", "I"))] {
-        let has_tonic =
-            |labels: &[Label]| labels.iter().any(|l| l.key.name() == tonic.0 && l.figure() == tonic.1);
-        let offered = |on: bool| offered(place, &[("listener_tonic_arrival", on)]);
-        let found = (has_tonic(&offered(false)), has_tonic(&offered(true)));
-        assert_eq!(found, (false, true), "tonic arrival: {} at {}", place.piece, place.moment);
     }
     for place in [&OP_18_4, &K_398, &OP_20_4] {
         let over_bass = |labels: &[Label]| labels.iter().all(|l| pitch_class(l.bass()) == place.bass);
@@ -62,17 +54,13 @@ fn the_tonic_is_heard_over_its_bass_and_the_readings_over_the_bass_heard_are_hel
     }
 }
 
-/// The readings offered once settled at the place, by the search with the dominant ruled out over the
-/// tonic bass, and the settings given.
+/// The readings offered once settled at the place, by the search with the settings given.
 fn offered(place: &Place, settings: &[(&str, bool)]) -> Vec<Label> {
     let manifest = corpus_manifest().expect("data/ is present");
     let score = read_piece(&manifest, place.piece);
     let slices = slice_score(&score.heard_until(place.moment + 8.0));
     let at = slices.iter().position(|s| (s.start - place.moment).abs() < 1e-6).expect("a slice starts there");
     let (_, mut config) = listener_setup();
-    for name in ["listener_tonic_bass", "listener_tonic_bass_entry"] {
-        set_setting(&mut config, name, 1.0);
-    }
     for &(name, on) in settings {
         set_setting(&mut config, name, if on { 1.0 } else { 0.0 });
     }

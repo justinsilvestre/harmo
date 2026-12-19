@@ -167,7 +167,6 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Ruled::ChangeNotReturned,
         Ruled::ChangeOutlasts,
         Ruled::ChangeOverRoot,
-        Ruled::TonicBass,
         Ruled::ChangeUnsettled,
     ];
     let fates = [
@@ -187,7 +186,6 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Sign::TonicSixFour,
         Sign::TonicAfterDominant,
         Sign::Direct,
-        Sign::RelativeDominant,
         Sign::Subtonic,
         Sign::AugmentedSixth,
     ];

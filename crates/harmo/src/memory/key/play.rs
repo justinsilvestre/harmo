@@ -197,11 +197,7 @@ impl KeysNow {
     /// leads to, where the new chord may be its goal.
     pub fn opening(play: KeyPlay, chord: Chord) -> KeysNow {
         let awaited = play.lead.filter(|lead| may_be_goal(lead, chord));
-        let keep_all = is_on(Alternative::AwaitedWhole);
-        let awaited = awaited.map(|lead| match keep_all {
-            true => Lead { diatonic: lead.awaited(play.established, play.opening).diatonic, ..lead },
-            false => lead.awaited(play.established, play.opening),
-        });
+        let awaited = awaited.map(|lead| lead.awaited(play.established, play.opening));
         KeysNow { play, awaited }
     }
 
@@ -354,12 +350,11 @@ impl One {
         if let Some((key, sign)) = sign {
             trace::sign((start, at), key, sign, chord);
         }
-        if let Some((key, kind @ (Sign::AugmentedSixth | Sign::LoweredSeventh))) = sign
+        if let Some((key, Sign::AugmentedSixth)) = sign
             && crate::engine::search::listener::fires::is_on()
         {
-            let name = if kind == Sign::AugmentedSixth { "aug_sixth" } else { "lowered_seventh" };
             crate::engine::search::listener::fires::print(
-                name,
+                "aug_sixth",
                 slices[start].start,
                 slices[at].start,
                 Some(key),
@@ -370,18 +365,12 @@ impl One {
         play.in_play = local_now.map(|local| picardy_over(settle_mode(local, &heard), &heard));
         let fired = local_now.map(|local| triad_mode(local, &heard)).filter(|&old| Some(old) != play.in_play);
         print_picardy(fired, play.in_play, (slices, start, at));
-        let lapses = !is_on(Alternative::LocalUntilReturn);
         play.tonicized = match sign {
-            Some((_, Sign::Applied)) if lapses => Tonicized::AtApplied,
-            Some((_, Sign::TonicSixFour)) if lapses && !is_on(Alternative::SixFourLasts) => {
-                Tonicized::AtSixFour
-            }
-            Some((key, Sign::TonicAfterDominant)) if lapses && !is_relative_major(key, held) => {
-                Tonicized::AtResolution
-            }
-            Some((_, Sign::Subtonic)) if lapses => Tonicized::AtResolution,
-            Some((_, Sign::AugmentedSixth)) if lapses => Tonicized::AtApplied,
-            Some((_, Sign::LoweredSeventh)) if lapses => Tonicized::AtApplied,
+            Some((_, Sign::Applied)) => Tonicized::AtApplied,
+            Some((_, Sign::TonicSixFour)) => Tonicized::AtSixFour,
+            Some((key, Sign::TonicAfterDominant)) if !is_relative_major(key, held) => Tonicized::AtResolution,
+            Some((_, Sign::Subtonic)) => Tonicized::AtResolution,
+            Some((_, Sign::AugmentedSixth)) => Tonicized::AtApplied,
             Some(_) => Tonicized::No,
             None if kept.is_some() => before.tonicized,
             None => Tonicized::No,
@@ -393,20 +382,7 @@ impl One {
             print_unstated(!stated, key, (slices, start, at));
             stated
         });
-        let local_ambiguous = is_on(Alternative::OpeningLocalAmbiguous) && is_ambiguous(before.lead, &heard);
         match cadence {
-            Some(key) if before.opening && local_ambiguous && local.is_some_and(|l| l.tonic == key.tonic) => {
-                if crate::engine::search::listener::fires::is_on() {
-                    let (from, to) = (slices[start].start, slices[at].start);
-                    crate::engine::search::listener::fires::print(
-                        "opening_local_ambiguous",
-                        from,
-                        to,
-                        Some(key),
-                    );
-                }
-                play
-            }
             Some(key)
                 if let Some(local) = local.filter(|local| local.tonic == key.tonic)
                     && before.opening =>
@@ -422,20 +398,14 @@ impl One {
                     ..play
                 }
             }
-            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => {
-                let open = One {
-                    in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
-                        print_picardy(Some(key).filter(|&old| old != now), Some(now), (slices, start, at))
-                    }),
-                    cadence_open: true,
-                    opening: false,
-                    ..play
-                };
-                match is_on(Alternative::ConfirmAtArrival) {
-                    true => open.confirmed(),
-                    false => open,
-                }
-            }
+            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => One {
+                in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
+                    print_picardy(Some(key).filter(|&old| old != now), Some(now), (slices, start, at))
+                }),
+                cadence_open: true,
+                opening: false,
+                ..play
+            },
             Some(key) if key.tonic == held.tonic && before.opening && is_ambiguous(before.lead, &heard) => {
                 print_ambiguous(key, (slices, start, at));
                 play
@@ -480,8 +450,7 @@ impl One {
     ///
     /// The dominant's key stays in play past that point while the last form of the key held's fourth degree heard is
     /// the raised one: "the consistent use of accidentals that distinguish the second key from the first key" is
-    /// among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299). The trial of
-    /// decision 17's alternative (`Alternative::DominantKeyLapses`) lets it lapse as any local tonic does.
+    /// among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299).
     fn past_applied(self, begins: bool, slices: &[Slice], at: usize) -> One {
         if !begins || self.cadence_open {
             return self;
@@ -500,18 +469,17 @@ impl One {
         }
     }
 
-    /// Returns the keys in play once a cadence confirms the key in play: the key before is dropped, unless the
-    /// trial of decision 7's alternative keeps it until the key in play's span ends.
+    /// Returns the keys in play once a cadence confirms the key in play: the key before is dropped.
     fn confirmed(self) -> One {
-        match (self.in_play, is_on(Alternative::KeepKeyBefore)) {
-            (Some(local), false) => One {
+        match self.in_play {
+            Some(local) => One {
                 established: local,
                 in_play: None,
                 cadence_open: false,
                 tonicized: Tonicized::No,
                 ..self
             },
-            _ => One { cadence_open: false, ..self },
+            None => One { cadence_open: false, ..self },
         }
     }
 }
@@ -536,10 +504,9 @@ fn keeps_dominant_key(held: Key, local: Key, goal: Key) -> bool {
     is_dominant_key(local, held) && goal.tonic == local.tonic + 1
 }
 
-/// Reports whether the key is the dominant's key of the key held, unless the trial of decision 17's alternative
-/// lets the dominant's key lapse as any local tonic does.
+/// Reports whether the key is the dominant's key of the key held.
 fn is_dominant_key(key: Key, held: Key) -> bool {
-    !is_on(Alternative::DominantKeyLapses) && key.tonic == held.tonic + 1
+    key.tonic == held.tonic + 1
 }
 
 /// Reports whether the last form of the key's fourth degree heard up to slice `at` is the raised one, the

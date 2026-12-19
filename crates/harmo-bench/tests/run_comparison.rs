@@ -35,8 +35,8 @@ fn a_different_settled_lag_makes_runs_not_comparable() {
 
 #[test]
 fn a_different_engine_setting_is_listed_but_leaves_runs_comparable() {
-    let before = run(&[("grid_times", 0.0)], &["a"]);
-    let comparison = compared(&before, &map(&[("grid_times", 1.0)]), &["a"]);
+    let before = run(&[("safety_stop", 1000.0)], &["a"]);
+    let comparison = compared(&before, &map(&[("safety_stop", 2000.0)]), &["a"]);
     assert!(comparison.reasons_not_comparable().is_empty() && comparison.settings.len() == 1);
 }
 

@@ -139,7 +139,7 @@ impl View<'_> {
     /// after it.
     pub(crate) fn tested(&self, p: usize, opening: &Opening) -> Option<Outcome> {
         let exit = &self.exits.keys[p];
-        if !self.exits.admits_listening(p, &opening.reading, self.rules) {
+        if !self.exits.admits(p, &opening.reading, self.rules) {
             return Some(Outcome::NotAdmitted);
         }
         if !self.exits.has_sign(p, opening, self.moment) {

@@ -464,13 +464,7 @@ fn outside_triads_by(slice: &Slice, chord: Chord, struck: Struck, by_quality: bo
     let needs_struck = matches!(struck, Struck::Here { .. });
     let is_seventh = |tpc: Tpc| is_seventh_of(chord, tpc, by_quality);
     let is_outside = |tpc: Tpc| chord.member_index_enharmonic(tpc).is_none() && !is_seventh(tpc);
-    let is_dominant = matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
-    let leading_tone_triad = is_on(Alternative::DominantChange) && is_dominant;
-    let is_outside_triad = |root: Tpc, quality: Quality, tpc: Tpc| {
-        let is_leading = leading_tone_triad && quality == Quality::Diminished && root == chord.root + 4;
-        is_outside(tpc) || (is_leading && chord.member_index_enharmonic(tpc).is_none())
-    };
-    let struck_outside = |tpc: Tpc| is_outside(tpc) || (leading_tone_triad && is_seventh(tpc));
+    let struck_outside = is_outside;
     let struck_here =
         slice.notes.iter().any(|note| (note.attacked || !needs_struck) && struck_outside(note.tpc));
     // With `listener_change_struck_earlier`: a note outside the chord struck since its first slice and still
@@ -512,7 +506,7 @@ fn outside_triads_by(slice: &Slice, chord: Chord, struck: Struck, by_quality: bo
                     && slice.notes.iter().any(|n| n.attacked && set & 1 << pitch_class(n.tpc) != 0)
             };
             let is_stated = members.clone().all(sounds)
-                && members.clone().any(|tpc| is_outside_triad(root.tpc, quality, tpc))
+                && members.clone().any(is_outside)
                 && !is_held_through
                 && completes;
             if is_stated {

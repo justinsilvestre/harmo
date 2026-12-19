@@ -39,8 +39,7 @@ pub fn propose_chords(moment: &Moment, rules: &RuleSet) -> Vec<ProposedChord> {
 }
 
 /// Proposes new readings of the proposed chords for a segment opening on the moment's slice: those that the
-/// admission hooks let open after some interpretation holding one of `held`, or whose chord is itself a sign of
-/// its key.
+/// admission hooks let open after some interpretation holding one of `held`.
 pub fn propose(
     chords: Vec<ProposedChord>,
     moment: &Moment,
@@ -48,9 +47,7 @@ pub fn propose(
     held: &[Option<HeldKey>],
 ) -> Proposals {
     let open = |reading: Reading| opening(reading, &chords);
-    let own_sign = |reading: &Reading| crate::rules::key::entry::is_own_sign(reading);
-    let admitted =
-        |reading: &Reading| own_sign(reading) || held.iter().any(|&key| rules.key.admits(key, reading));
+    let admitted = |reading: &Reading| held.iter().any(|&key| rules.key.admits(key, reading));
     let all = readings(&chords, moment.slice(), rules);
     if crate::engine::search::listener::trace::is_on() {
         let proposed: Vec<Chord> = chords.iter().map(|c| c.chord).collect();
