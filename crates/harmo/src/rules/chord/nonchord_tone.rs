@@ -297,7 +297,8 @@ fn following(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> (V
     (notes, Motion::Beyond)
 }
 
-/// The longest rest, in quarter notes, across which the scoring rules hear a pedal point go on.
+/// The longest rest, in quarter notes, across which a line is heard to go on as a pedal point when it continues a
+/// pitch class.
 const PEDAL_REST: f64 = 1.0;
 
 /// Returns the note of the line before the note, across a rest of at most `max_rest`, if it has the note's pitch
@@ -331,7 +332,7 @@ pub fn pedal_onset(slices: &[Slice], index: usize, note: &SliceNote) -> usize {
 }
 
 /// Reports whether the line's pitch class, followed back as `pedal_onset` follows it, crosses a rest longer than
-/// the scoring rules' `PEDAL_REST`, for tracing where the listener's pedal points differ from theirs.
+/// `PEDAL_REST`, for tracing where a pedal point heard across any rest differs from one heard across short rests.
 pub fn crosses_long_rest(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
     let (mut at, mut current) = (index, *note);
     loop {

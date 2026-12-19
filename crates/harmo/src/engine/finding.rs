@@ -1,17 +1,15 @@
-//! What a rule found when it scored a segment: the notes it looked at and what it judged each to be,
+//! What a rule found when it judged a segment: the notes it looked at and what it judged each to be,
 //! the quantities it measured and the conditions that applied.
 //!
-//! A rule that reports findings scores through one function generic over a `Recorder`.
+//! A rule that reports findings judges through one function generic over a `Recorder`.
 //! The search calls it with `Silent`, which records nothing and compiles away,
-//! and a trace calls it with a list, so the findings and the score come from the same code.
+//! and a trace calls it with a list, so the findings and the judgment come from the same code.
 
-use super::chord::hooks::{ChordCloseContext, ChordSliceContext};
-use super::key::contexts::{KeyCloseContext, KeyDepartureContext, KeySliceContext, KeyTransitionContext};
 use super::key::hooks::KeyAdmitContext;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
-/// One thing a rule found at one place, with its share of the rule's evidence there.
+/// One thing a rule found at one place.
 #[derive(Clone, Debug, Serialize)]
 pub struct Finding {
     /// The rule's id, filled in by the trace.
@@ -32,13 +30,10 @@ pub struct Finding {
     /// The conditions of the rule that applied, such as `followed_by_step`, each with the way it bears on the reading.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub conditions: Vec<Condition>,
-    /// The finding's share of the rule's evidence.
-    #[serde(skip)]
-    pub raw: f32,
 }
 
 impl Finding {
-    pub fn new(kind: &'static str, raw: f32) -> Finding {
+    pub fn new(kind: &'static str) -> Finding {
         Finding {
             rule: "",
             kind,
@@ -47,7 +42,6 @@ impl Finding {
             found_notes: Vec::new(),
             values: BTreeMap::new(),
             conditions: Vec::new(),
-            raw,
         }
     }
 
@@ -70,26 +64,21 @@ impl Finding {
         self
     }
 
-    /// Adds the condition when `applies` holds.
-    pub fn condition_if(self, applies: bool, name: &'static str, bears: Bears) -> Finding {
-        if applies { self.condition(name, bears) } else { self }
-    }
-
     /// Reports whether a condition of the given name applied.
     pub fn has(&self, name: &str) -> bool {
         self.conditions.iter().any(|c| c.name == name)
     }
 }
 
-/// A condition of a rule that applied, and how the rule lets it bear on the reading it scores.
+/// A condition of a rule that applied, and how the rule lets it bear on the reading it judges.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize)]
 pub struct Condition {
     pub name: &'static str,
     pub bears: Bears,
 }
 
-/// How a condition bears on the reading a rule scores: in the rule, it lowers the reading's cost or raises
-/// its evidence (`For`), raises its cost (`Against`), or only says how the finding was taken (`Neither`).
+/// How a condition bears on the reading a rule judges: it speaks for the reading (`For`), against it
+/// (`Against`), or only says how the finding was taken (`Neither`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Bears {
@@ -113,7 +102,7 @@ pub struct FoundNote {
     pub role: &'static str,
 }
 
-/// Receives what a rule finds as it scores.
+/// Receives what a rule finds as it judges.
 pub trait Recorder {
     /// Whether findings are kept. Rules build a finding only when this is true.
     const ON: bool;
@@ -135,30 +124,17 @@ impl Recorder for Vec<Finding> {
     }
 }
 
-/// A rule's scoring hook run with a recorder: it returns the same evidence as the hook
-/// and records what it found. Each variant matches a hook of the same name.
+/// A rule's hook run with a recorder: it returns the same judgment as the hook and records what it found.
 #[derive(Clone, Copy)]
 pub enum Explainer {
-    ChordSlice(fn(&ChordSliceContext, &[f64], &mut Vec<Finding>) -> f32),
-    ChordClose(fn(&ChordCloseContext, &[f64], &mut Vec<Finding>) -> f32),
-    KeySlice(fn(&KeySliceContext, &[f64], &mut Vec<Finding>) -> f32),
-    KeyTransition(fn(&KeyTransitionContext, &[f64], &mut Vec<Finding>) -> f32),
-    KeyDeparture(fn(&KeyDepartureContext, &[f64], &mut Vec<Finding>) -> f32),
-    KeyClose(fn(&KeyCloseContext, &[f64], &mut Vec<Finding>) -> f32),
     /// An admission hook run with a recorder: it returns whether the hook admits the reading.
     KeyAdmit(fn(&KeyAdmitContext, &[f64], &mut Vec<Finding>) -> bool),
 }
 
 impl Explainer {
-    /// Returns the kind of the hook the explainer runs, such as `chord_slice`.
+    /// Returns the kind of the hook the explainer runs, such as `key_admit`.
     pub fn kind(&self) -> &'static str {
         match self {
-            Explainer::ChordSlice(_) => "chord_slice",
-            Explainer::ChordClose(_) => "chord_close",
-            Explainer::KeySlice(_) => "key_slice",
-            Explainer::KeyTransition(_) => "key_transition",
-            Explainer::KeyDeparture(_) => "key_departure",
-            Explainer::KeyClose(_) => "key_close",
             Explainer::KeyAdmit(_) => "key_admit",
         }
     }

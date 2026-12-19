@@ -1,49 +1,21 @@
-//! What leaving each hypothesis held reads and scores, and which of them a new segment opens after.
+//! What leaving each hypothesis held reads, and which of them a new segment opens after.
 
-use crate::engine::chord::hooks::{
-    ChordCloseContext, ChordHistory, ChordRivalContext, ChordTransitionContext, Rival,
-};
-use crate::engine::key::contexts::{KeyCloseContext, KeyDepartureContext, KeyHistory, KeyTransitionContext};
 use crate::engine::key::hooks::HeldKey;
-use crate::engine::model::{ChordHypothesisId, ChordSegment, KeyHypothesisId, KeySegment, Reading};
+use crate::engine::model::{ChordHypothesisId, KeyHypothesisId, KeySegment, Reading};
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
-use crate::engine::search::proposals::{LayerScores, Opening, ProposedChord};
+use crate::engine::search::proposals::Opening;
 use crate::memory::key::KeyMemory;
 use crate::theory::key::Key;
-use std::collections::HashMap;
 
-/// What leaving a chord hypothesis on the moment's slice scores in the chord layer.
-pub struct ChordExit {
-    /// The chord hypothesis, or `ChordHypothesisId::NONE` at the start of the piece.
-    pub chord_hypothesis: ChordHypothesisId,
-    /// The chord hypothesis's score before it is left.
-    pub score: f32,
-    /// The chord close rules' score of the chord hypothesis's last segment.
-    pub close: f32,
-    /// The chord transition rules' score of opening each proposed chord after the chord hypothesis,
-    /// in the order of `Proposals::chords`.
-    pub transitions: Vec<f32>,
-    /// The chord rival hooks' groups for the last segment, in rule order.
-    pub rivals: Vec<Option<Rival>>,
-    /// Whether the last segment follows its bass rather than a rival bass.
-    pub follows_bass: bool,
-}
-
-/// What leaving a hypothesis on the moment's slice scores in the key layer.
-/// Its departure scores count only for new readings in another key.
+/// What a new segment opened after a hypothesis on the moment's slice reads of it.
 pub struct KeyExit {
     /// The hypothesis, or `KeyHypothesisId::NONE` at the start of the piece.
     pub hypothesis: KeyHypothesisId,
-    /// The position in `Exits::chords` of the exit of the chord hypothesis that the hypothesis interprets.
-    pub chord_exit: usize,
-    /// The hypothesis's own score before it is left, in the key layer alone.
-    pub score: f32,
+    /// The chord hypothesis that the hypothesis interprets, or `ChordHypothesisId::NONE` at the start of the piece.
+    pub chord_hypothesis: ChordHypothesisId,
     /// The hypothesis's last segment, or `None` at the start of the piece.
     pub segment: Option<KeySegment>,
-    /// The key close rules' score of the last segment.
-    pub close: f32,
-    pub departures: Vec<f32>,
     /// What the hypothesis remembers once its last segment closes, or `None` at the start of the piece.
     /// Every reading opened after the hypothesis shares it.
     pub memory: Option<KeyMemory>,
@@ -62,9 +34,8 @@ impl KeyExit {
     }
 }
 
-/// The exits of every hypothesis held, and one exit for each chord hypothesis that they interpret.
+/// The exits of every hypothesis held.
 pub struct Exits {
-    pub chords: Vec<ChordExit>,
     pub keys: Vec<KeyExit>,
     /// The exits grouped by what tests whether a sign brings a reading's key into play, found once needed.
     pub sign_classes: std::sync::OnceLock<crate::engine::parents::by_state::SignClasses>,
@@ -81,98 +52,23 @@ pub struct Exits {
 pub struct Predecessor {
     /// The position of the hypothesis's exit in `Exits::keys`.
     pub exit: usize,
-    /// The score of the path up to the new segment in each layer, closing and transition scores included.
-    pub score: LayerScores,
 }
 
-/// The exits of the chord hypotheses that the hypotheses held interpret,
-/// before the hypotheses' own exits are scored.
-pub struct ChordExits {
-    chords: Vec<ChordExit>,
-    /// The position in `chords` of the exit of each hypothesis's chord hypothesis, in beam order.
-    positions: Vec<usize>,
-}
-
-impl ChordExits {
-    /// Returns one exit for each chord hypothesis that the hypotheses held interpret,
+impl Exits {
+    /// Returns the exits of the hypotheses held,
     /// or the exit from the start of the piece when none is held.
-    pub fn of(
-        moment: &Moment,
-        beam: &[KeyHypothesisId],
-        proposed: &[ProposedChord],
-        rules: &RuleSet,
-    ) -> ChordExits {
-        if beam.is_empty() {
-            let start = chord_exit_from_start(moment, proposed, rules);
-            return ChordExits { chords: vec![start], positions: Vec::new() };
-        }
-        let mut chords = Vec::new();
-        let mut seen: HashMap<ChordHypothesisId, usize> = HashMap::new();
-        let mut position = |hypothesis: &KeyHypothesisId| {
-            let chord_hypothesis = moment.layers.key.get(*hypothesis).reads;
-            *seen.entry(chord_hypothesis).or_insert_with(|| {
-                chords.push(chord_exit(moment, chord_hypothesis, proposed, rules));
-                chords.len() - 1
-            })
-        };
-        let positions = beam.iter().map(&mut position).collect();
-        ChordExits { chords, positions }
-    }
-
-    /// Adds the exits of the hypotheses held,
-    /// or the exit from the start of the piece when none is held.
-    pub fn with_keys(self, moment: &Moment, beam: &[KeyHypothesisId], rules: &RuleSet) -> Exits {
-        let exit = |(&hypothesis, &chord_exit): (&KeyHypothesisId, &usize)| {
-            key_exit(moment, hypothesis, chord_exit, rules)
-        };
-        let mut keys: Vec<KeyExit> = beam.iter().zip(&self.positions).map(exit).collect();
-        if beam.is_empty() {
+    pub fn of(moment: &Moment, held: &[KeyHypothesisId]) -> Exits {
+        let mut keys: Vec<KeyExit> = held.iter().map(|&hypothesis| key_exit(moment, hypothesis)).collect();
+        if held.is_empty() {
             keys.push(key_exit_from_start());
         }
         Exits {
-            chords: self.chords,
             keys,
             sign_classes: std::sync::OnceLock::new(),
             entries: std::sync::OnceLock::new(),
             merge_classes: std::sync::OnceLock::new(),
             settled_signs: Default::default(),
         }
-    }
-}
-
-fn chord_exit_from_start(moment: &Moment, proposed: &[ProposedChord], rules: &RuleSet) -> ChordExit {
-    let transitions = chord_transitions(moment, ChordHypothesisId::NONE, proposed, rules);
-    let none = ChordHypothesisId::NONE;
-    let rivals = Vec::new();
-    ChordExit { chord_hypothesis: none, score: 0.0, close: 0.0, transitions, rivals, follows_bass: true }
-}
-
-fn key_exit_from_start() -> KeyExit {
-    let departures = Vec::new();
-    let none = KeyHypothesisId::NONE;
-    KeyExit {
-        hypothesis: none,
-        chord_exit: 0,
-        score: 0.0,
-        segment: None,
-        close: 0.0,
-        departures,
-        memory: None,
-        held: None,
-        also_held: Vec::new(),
-    }
-}
-
-impl Exits {
-    /// Returns the exits of the hypotheses held,
-    /// or the exit from the start of the piece when none is held.
-    pub fn of(
-        moment: &Moment,
-        beam: &[KeyHypothesisId],
-        proposed: &[ProposedChord],
-        rules: &RuleSet,
-    ) -> Exits {
-        ChordExits::of(moment, beam, proposed, rules).with_keys(moment, beam, rules)
     }
 
     /// Returns the keys that the exits' hypotheses hold, as admission hooks read them, without repeats:
@@ -206,35 +102,12 @@ impl Exits {
     pub fn admits(&self, position: usize, reading: &Reading, rules: &RuleSet) -> bool {
         self.keys[position].keys_read().any(|held| rules.key.admits(held, reading))
     }
-
-    /// Scores opening a new reading after the hypothesis of one exit, or scores it at minus infinity
-    /// where the admission hooks do not let the reading open after it.
-    pub fn lead_in(
-        &self,
-        position: usize,
-        opening: &Opening,
-        moment: &Moment,
-        rules: &RuleSet,
-    ) -> Predecessor {
-        let exit = &self.keys[position];
-        if !self.admits(position, &opening.reading, rules) || restates(exit.segment.as_ref(), opening) {
-            let barred = LayerScores { chord: f32::NEG_INFINITY, key: f32::NEG_INFINITY };
-            return Predecessor { exit: position, score: barred };
-        }
-        let chord_exit = &self.chords[exit.chord_exit];
-        let chord_transition = chord_exit.transitions[opening.chord_index];
-        let (slice, history) = (moment.slice(), moment.history(exit.hypothesis));
-        let (previous, next, memory) = (exit.segment.as_ref(), &opening.reading, exit.memory);
-        let context = KeyTransitionContext { previous, next, slice, history, memory };
-        let chord = chord_exit.score + chord_exit.close + chord_transition;
-        let key = exit.score + exit.close + rules.key.score_transition(&context, &exit.departures);
-        Predecessor { exit: position, score: LayerScores { chord, key } }
-    }
 }
 
 impl Exits {
-    /// Reports whether a new reading may open after the hypothesis of one exit, as `lead_in` does without scoring
-    /// it. A reading whose chord is itself a sign of its key is admitted after any key (`entry::is_own_sign`).
+    /// Reports whether a new reading may open after the hypothesis of one exit: where it may open after the key
+    /// held and does not restate the last segment. A reading whose chord is itself a sign of its key is admitted
+    /// after any key (`entry::is_own_sign`).
     pub fn leads_in(&self, position: usize, opening: &Opening, rules: &RuleSet) -> bool {
         self.admits_listening(position, &opening.reading, rules)
             && !restates(self.keys[position].segment.as_ref(), opening)
@@ -261,56 +134,15 @@ pub(crate) fn begins_again(last: Option<&KeySegment>, opening: &Opening) -> bool
     restates(last, opening) || last.is_some_and(|last| last.heard.chord == opening.reading.chord)
 }
 
-fn chord_exit(
-    moment: &Moment,
-    chord_hypothesis: ChordHypothesisId,
-    proposed: &[ProposedChord],
-    rules: &RuleSet,
-) -> ChordExit {
-    let heard = moment.layers.chord.get(chord_hypothesis);
-    let close = chord_close(moment.history(chord_hypothesis), &heard.unit, moment.index, rules);
-    let transitions = chord_transitions(moment, chord_hypothesis, proposed, rules);
-    let start = heard.unit.start as usize;
-    let rival = ChordRivalContext {
-        segment: &heard.unit,
-        slices: &moment.slices[start..moment.index],
-        previous_slice: start.checked_sub(1).map(|i| &moment.slices[i]),
-    };
-    let rivals = rules.chord.rival_groups(&rival);
-    let follows_bass = heard.unit.bass.follows == 0;
-    ChordExit { chord_hypothesis, score: heard.score, close, transitions, rivals, follows_bass }
-}
-
-/// Scores, in the chord layer, opening each proposed chord after a chord hypothesis,
-/// or after nothing at the start of the piece.
-fn chord_transitions(
-    moment: &Moment,
-    chord_hypothesis: ChordHypothesisId,
-    proposed: &[ProposedChord],
-    rules: &RuleSet,
-) -> Vec<f32> {
-    let previous = (chord_hypothesis != ChordHypothesisId::NONE)
-        .then(|| &moment.layers.chord.get(chord_hypothesis).unit);
-    let (slice, history) = (moment.slice(), moment.history(chord_hypothesis));
-    let score = |next: &ProposedChord| {
-        let context = ChordTransitionContext { previous, next: next.chord, slice, history };
-        rules.chord.score_transition(&context)
-    };
-    proposed.iter().map(score).collect()
-}
-
-fn key_exit(moment: &Moment, hypothesis: KeyHypothesisId, chord_exit: usize, rules: &RuleSet) -> KeyExit {
+fn key_exit(moment: &Moment, hypothesis: KeyHypothesisId) -> KeyExit {
     let segment = moment.layers.segment(hypothesis);
-    let departure = KeyDepartureContext::new(&segment, moment.slice(), moment.history(hypothesis));
+    let memory = moment.history(hypothesis).remembered_if_any();
     KeyExit {
         hypothesis,
-        chord_exit,
-        score: moment.layers.key.get(hypothesis).score,
+        chord_hypothesis: moment.layers.key.get(hypothesis).reads,
         segment: Some(segment),
-        close: key_close(moment.history(hypothesis), &segment, moment.index, rules),
-        departures: rules.key.score_departures(&departure),
-        memory: departure.memory,
-        held: departure.memory.map(held_key),
+        memory,
+        held: memory.map(held_key),
         also_held: Vec::new(),
     }
 }
@@ -320,18 +152,13 @@ fn held_key(memory: KeyMemory) -> HeldKey {
     HeldKey { key: memory.held.key, diatonic_heard: memory.held.diatonic_heard }
 }
 
-/// Returns the chord close rules' score of a segment whose last slice is the one before `end`,
-/// given the history that the segment ends.
-pub fn chord_close(history: ChordHistory, segment: &ChordSegment, end: usize, rules: &RuleSet) -> f32 {
-    let slices = history.slices;
-    let (span, next_slice) = (&slices[segment.start as usize..end], slices.get(end));
-    rules.chord.score_close(&ChordCloseContext { segment, slices: span, next_slice, history })
-}
-
-/// Returns the key close rules' score of a segment whose last slice is the one before `end`,
-/// given the history that the segment ends.
-pub fn key_close(history: KeyHistory, segment: &KeySegment, end: usize, rules: &RuleSet) -> f32 {
-    let slices = history.slices;
-    let (span, next_slice) = (&slices[segment.heard.start as usize..end], slices.get(end));
-    rules.key.score_close(&KeyCloseContext { segment, slices: span, next_slice, history })
+fn key_exit_from_start() -> KeyExit {
+    KeyExit {
+        hypothesis: KeyHypothesisId::NONE,
+        chord_hypothesis: ChordHypothesisId::NONE,
+        segment: None,
+        memory: None,
+        held: None,
+        also_held: Vec::new(),
+    }
 }

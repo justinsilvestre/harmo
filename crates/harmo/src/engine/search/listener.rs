@@ -1,6 +1,6 @@
 //! The listener state the search holds (docs/design/listener-state.md): after every
 //! slice, the hypotheses that leave the same listener state are one. The first proposed is held and the others are
-//! kept as its pasts. The search computes no score (`RuleSet::unscored`): what is held, merged and offered, and the
+//! kept as its pasts. The search computes no score: what is held, merged and offered, and the
 //! order of each, follow from the conditions and the order in which the hypotheses were proposed. Hypotheses that differ only in their answers to the state's open questions leave one
 //! state, and each answer is carried beside the one held (`answers`). Before any key is held, the keys a history
 //! may hold are those whose scale holds the notes heard, until a sign settles one.

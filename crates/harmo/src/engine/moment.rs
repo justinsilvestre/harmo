@@ -4,7 +4,6 @@ use super::hypothesis::HypothesisId;
 use super::layers::Layers;
 use crate::engine::layers::history::History;
 use crate::memory::bass::BassMemory;
-use crate::memory::pitch::PitchMemory;
 use crate::score::slicing::Slice;
 
 /// The slice that the search hears now, within the score,
@@ -19,11 +18,6 @@ pub struct Moment<'a> {
 impl<'a> Moment<'a> {
     pub fn slice(&self) -> &'a Slice {
         &self.slices[self.index]
-    }
-
-    /// Returns the score's slices with the pitch memory of each slice heard.
-    pub fn heard(&self) -> (&'a [Slice], &'a [PitchMemory]) {
-        (self.slices, &self.layers.pitch)
     }
 
     /// Returns the bass the listener holds at the slice, or none where it is not yet kept.

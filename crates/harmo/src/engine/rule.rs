@@ -59,12 +59,7 @@ pub struct Principle {
 }
 
 /// A rule: one judgment, documented with its sources, made at one or more hooks of one layer.
-///
-/// Scoring hooks return unweighted evidence; the engine multiplies it by the rule's weight.
-/// A judgment that is scored in parts at different moments, such as a cost charged when
-/// something begins and repaid when it is resolved, hooks in at each of them,
-/// so that its parts share one weight and one set of parameters.
-/// Generator and constraint hooks are switched off by a weight of zero.
+/// A rule is switched off by a weight of zero.
 #[derive(Clone, Copy)]
 pub struct Rule {
     pub id: &'static str,
@@ -76,13 +71,13 @@ pub struct Rule {
     pub citations: &'static [Citation],
     /// The rule's reasoning in a teacher's words, one statement for each kind of finding that explains it.
     pub principles: &'static [Principle],
-    /// The rule's scoring hooks run with a recorder, so that a trace can say what the rule found;
+    /// The rule's hooks run with a recorder, so that a trace can say what the rule found;
     /// empty for a rule that reports no findings.
     pub explainers: &'static [Explainer],
     pub default_weight: f32,
     /// The constants inside the rule that can be overridden at runtime, in the order of their `index`.
     pub params: &'static [Param],
-    /// The hooks at which the rule scores, all in the same layer.
+    /// The hooks at which the rule judges, all in the same layer.
     pub hooks: &'static [Hook],
 }
 
@@ -97,7 +92,7 @@ impl Rule {
         self.hooks[0].layer()
     }
 
-    /// Returns the names of the kinds of the rule's hooks, such as `key_departure`.
+    /// Returns the names of the kinds of the rule's hooks, such as `key_admit`.
     pub fn hook_kinds(&self) -> Vec<&'static str> {
         self.hooks.iter().map(Hook::kind).collect()
     }
@@ -106,7 +101,7 @@ impl Rule {
 /// A constant inside a rule, such as a threshold, a duration or a ratio,
 /// that can be overridden at runtime as `<rule id>.<name>` beside the rule weights.
 ///
-/// A scoring hook receives the values of its rule's parameters in order and reads each one with `read`.
+/// A hook receives the values of its rule's parameters in order and reads each one with `read`.
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct Param {
     /// The parameter's position in its rule's `params`.
@@ -142,19 +137,7 @@ impl Hook {
         }
     }
 
-    /// Reports whether the hook only scores: a slice, transition, departure or close hook, which adds to a
-    /// hypothesis's score and decides nothing else.
-    pub fn only_scores(&self) -> bool {
-        ["_slice", "_transition", "_departure", "_close"].iter().any(|end| self.kind().ends_with(end))
-    }
-
-    /// Reports whether the hook serves only a search that cuts by score: it names a rival chord or reading, or
-    /// readings kept beyond the limit on candidates, so that a score cut does not drop them.
-    pub fn serves_score_cut(&self) -> bool {
-        ["chord_rival", "chord_keep", "key_rival_candidate"].contains(&self.kind())
-    }
-
-    /// Returns the name of the hook's kind, prefixed by its layer, such as `chord_slice`.
+    /// Returns the name of the hook's kind, prefixed by its layer, such as `chord_bass`.
     pub fn kind(&self) -> &'static str {
         match self {
             Hook::Chord(hook) => hook.kind(),

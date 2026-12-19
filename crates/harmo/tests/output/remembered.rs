@@ -17,7 +17,7 @@ fn remembered_at_last(chords: &[&[(&str, i32)]]) -> Option<RememberedOutput> {
     let rules = RuleSet::new(default_rules(), &Weights::new()).unwrap();
     let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
     let heard = Heard::at(&analysis, &slices, slices.len() - 1, 0.0);
-    remembered_output(&heard, &rules, heard.held_reading().last()?)
+    remembered_output(&heard, heard.held_reading().last()?)
 }
 
 /// What each reading held at the end remembers as its last chord arrives.
@@ -27,7 +27,7 @@ fn remembered_by_all(chords: &[&[(&str, i32)]]) -> Vec<RememberedOutput> {
     let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
     let heard = Heard::at(&analysis, &slices, slices.len() - 1, 0.0);
     let held = heard.beam(slices.len() - 1).unwrap();
-    let remembered = |hypothesis| remembered_output(&heard, &rules, heard.segments_of(hypothesis).last()?);
+    let remembered = |hypothesis| remembered_output(&heard, heard.segments_of(hypothesis).last()?);
     held.iter().filter_map(remembered).collect()
 }
 

@@ -2,7 +2,6 @@
 //! checked on short constructed progressions through the record of what it held. The same checks on real pieces
 //! are in harmo-bench's `listener_properties`.
 
-use harmo::engine::rule::Hook;
 use harmo::engine::ruleset::{RuleSet, Weights};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, implied_chords_apart, local_tonic_answers_missing,
@@ -180,24 +179,6 @@ fn nothing_held_or_offered_needs_a_score() {
         }
     }
     assert!(found.is_empty(), "scores forbidden:\n{}", found.join("\n"));
-}
-
-/// Sets every rule whose hooks only score to zero at once, and doubles every weight. A rule with another hook
-/// (one that proposes, admits, hears a bass or names a rival) keeps its weight where scores are zeroed: its weight
-/// switches that hook on or off rather than changing a score.
-#[test]
-fn rule_weights_change_nothing_held_or_offered() {
-    let base = analyses(&Weights::new());
-    let rules = harmo::rules::default_rules();
-    let zeroed: Weights = (rules.iter().filter(|r| r.hooks.iter().all(Hook::only_scores)))
-        .map(|r| (r.id.to_string(), 0.0))
-        .collect();
-    let doubled: Weights = rules.iter().map(|r| (r.id.to_string(), r.default_weight * 2.0)).collect();
-    let mut found = Vec::new();
-    for (change, weights) in [("every score set to zero", zeroed), ("every weight doubled", doubled)] {
-        found.extend(differences(&base, &analyses(&weights), change));
-    }
-    assert!(found.is_empty(), "rule weights change what is held or offered:\n{}", found.join("\n"));
 }
 
 #[test]

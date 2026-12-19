@@ -1,7 +1,7 @@
 //! Builders of segments, and of the layers that hold them, for tests.
 
 use super::bass::Bass;
-use super::key::contexts::KeyHistory;
+use super::key::history::KeyHistory;
 use super::layers::{Layers, Store};
 use super::model::{
     ChordHypothesis, ChordHypothesisId, ChordSegment, Function, KeyHypothesis, KeyHypothesisId, KeySegment,

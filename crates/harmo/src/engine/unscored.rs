@@ -61,16 +61,6 @@ pub fn touched(what: &'static str) {
     }
 }
 
-/// Marks a call that runs the scoring hooks given, named by `what`, as `touched` does, where there are any: a sum
-/// over no hooks computes nothing.
-#[track_caller]
-#[inline]
-pub fn touched_by<T>(hooks: &[T], what: &'static str) {
-    if !hooks.is_empty() {
-        touched(what);
-    }
-}
-
 #[cold]
 fn hit(what: &'static str, caller: &Location) {
     if LIST_PATH.is_none() {

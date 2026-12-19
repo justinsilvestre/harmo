@@ -9,9 +9,9 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::audit::{SliceAudit, View};
 use crate::engine::search::continuations::{continuations, extend_chord_hypotheses};
-use crate::engine::search::exits::{ChordExits, Exits, Predecessor};
+use crate::engine::search::exits::{Exits, Predecessor};
 use crate::engine::search::pending::Pending;
-use crate::engine::search::proposals::{Opening, Proposals, ProposedChord, propose, propose_chords};
+use crate::engine::search::proposals::{Opening, Proposals, propose, propose_chords};
 use crate::engine::search::segment_extension::held_bass_after;
 use crate::engine::search::timing::{SearchPart, Stopwatch};
 use std::collections::HashMap;
@@ -40,7 +40,7 @@ impl Search<'_> {
         let chords = propose_chords(moment, self.rules);
         self.stopwatch.lap(SearchPart::Chord);
         let held: Vec<KeyHypothesisId> = held.iter().chain(carried).copied().collect();
-        let exits = self.exits(moment, &held, &chords);
+        let exits = self.exits(moment, &held);
         let proposals = propose(chords, moment, self.rules, &exits.held_keys());
         self.stopwatch.lap(SearchPart::Key);
         if self.config.record_holding {
@@ -51,10 +51,8 @@ impl Search<'_> {
         pending
     }
 
-    fn exits(&mut self, moment: &Moment, beam: &[KeyHypothesisId], chords: &[ProposedChord]) -> Exits {
-        let chord_exits = ChordExits::of(moment, beam, chords, self.rules);
-        self.stopwatch.lap(SearchPart::Chord);
-        let mut exits = chord_exits.with_keys(moment, beam, self.rules);
+    fn exits(&mut self, moment: &Moment, held: &[KeyHypothesisId]) -> Exits {
+        let mut exits = Exits::of(moment, held);
         exits.read_keys_in_play();
         self.stopwatch.lap(SearchPart::Key);
         exits
@@ -64,7 +62,7 @@ impl Search<'_> {
     fn extend(&mut self, moment: &Moment, held: &[KeyHypothesisId]) -> Pending {
         let chords = extend_chord_hypotheses(moment, held, self.rules);
         self.stopwatch.lap(SearchPart::Chord);
-        let pending = continuations(moment, held, chords, self.rules);
+        let pending = continuations(moment, held, chords);
         self.stopwatch.lap(SearchPart::Key);
         pending
     }
@@ -165,7 +163,7 @@ impl Search<'_> {
         self.stopwatch.lap(SearchPart::Chord);
         for ((opening, predecessor), all_reads) in leads.into_iter().zip(reads) {
             let parent = exits.keys[predecessor.exit].hypothesis;
-            let (unit, score) = (opening.reading.function, predecessor.score.key + opening.fit.key);
+            let (unit, score) = (opening.reading.function, 0.0);
             for reads in pending.chord.ids_of(all_reads) {
                 pending.key.add(Hypothesis { parent, previous: parent, reads, unit, score, admitted: None });
             }
@@ -192,21 +190,19 @@ impl Opened<'_> {
         opening: &Opening,
         predecessor: &Predecessor,
     ) -> Range<u32> {
-        let chord_exit = &self.exits.chords[self.exits.keys[predecessor.exit].chord_exit];
+        let parent = self.exits.keys[predecessor.exit].chord_hypothesis;
         let mut unit =
             crate::engine::search::listener::bass::opened(self.proposals.chords[opening.chord_index].segment);
-        let parent = chord_exit.chord_hypothesis;
         if parent != ChordHypothesisId::NONE {
             unit.held_bass =
                 held_bass_after(&self.moment.layers.chord.get(parent).unit, unit.chord, self.moment);
         }
         let reads = self.moment.index as u32;
         self.chord_hypotheses
-            .entry((chord_exit.chord_hypothesis, opening.chord_index))
+            .entry((parent, opening.chord_index))
             .or_insert_with(|| {
-                let score = predecessor.score.chord + opening.fit.chord;
-                let parent = chord_exit.chord_hypothesis;
-                let hypothesis = Hypothesis { parent, previous: parent, reads, unit, score, admitted: None };
+                let hypothesis =
+                    Hypothesis { parent, previous: parent, reads, unit, score: 0.0, admitted: None };
                 pending.chord.add_with_rivals(hypothesis, &Bass::default())
             })
             .clone()

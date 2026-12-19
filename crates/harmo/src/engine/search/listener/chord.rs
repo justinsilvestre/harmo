@@ -157,7 +157,7 @@ pub enum EntryRead {
     /// Whether the notes point away from the chord held.
     PointsAway(bool),
     /// The chord held, where the notes state no chord and the trial of decision 13's alternative is on: a new
-    /// chord enters only where the notes fit it better than the chord held, as `chord.implied_harmony` decided.
+    /// chord enters only where the notes fit it better than the chord held.
     Implied(Chord),
 }
 
@@ -183,8 +183,7 @@ fn strikes_outside(slice: &Slice, chord: Chord) -> bool {
     slice.notes.iter().any(|note| note.attacked && chord.member_index_enharmonic(note.tpc).is_none())
 }
 
-/// How far ahead the notes are read for the harmony a line implies, in quarter notes, as `chord.implied_harmony`
-/// reads them.
+/// How far ahead the notes are read for the harmony a line implies, in quarter notes.
 const IMPLIED_SPAN: f64 = 2.0;
 
 /// Reports whether the notes from the slice over the next two quarter notes, while no more than two pitch

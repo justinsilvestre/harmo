@@ -2,7 +2,6 @@ use harmo::engine::layers::Layers;
 use harmo::engine::model::ChordHypothesisId;
 use harmo::engine::model::{Function, KeyHypothesisId, Reading};
 use harmo::engine::moment::Moment;
-use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::exits::*;
 use harmo::engine::test_layers::{chord_layer_of, chord_segment, key_layer_of, slice_of};
 use harmo::pitch::tpc_from_name;
@@ -17,9 +16,9 @@ fn reading(root: &str) -> Reading {
     }
 }
 
-/// Returns the position of the chord exit of each key exit, from a beam of two key hypotheses,
-/// in C major and in G major, that read one G major chord hypothesis.
-fn shared_chord_exits() -> Vec<usize> {
+/// Returns the chord hypothesis of each key exit, from two key hypotheses, in C major and in G major, that read
+/// one G major chord hypothesis.
+fn chord_hypotheses_of_exits() -> Vec<ChordHypothesisId> {
     let g_major = reading("G").chord;
     let in_g = Function::diatonic(Key::new(tpc_from_name("G").unwrap(), Mode::Major));
     let none = KeyHypothesisId::NONE;
@@ -31,12 +30,11 @@ fn shared_chord_exits() -> Vec<usize> {
     let slices = vec![slice_of(0.0, &[]); 2];
     layers.remember(&slices);
     let moment = Moment { slices: &slices, index: 1, layers: &layers };
-    let rules = RuleSet::new(vec![], &Default::default()).unwrap();
-    let exits = Exits::of(&moment, &[KeyHypothesisId::new(0), KeyHypothesisId::new(1)], &[], &rules);
-    exits.keys.iter().map(|exit| exit.chord_exit).collect()
+    let exits = Exits::of(&moment, &[KeyHypothesisId::new(0), KeyHypothesisId::new(1)]);
+    exits.keys.iter().map(|exit| exit.chord_hypothesis).collect()
 }
 
 #[test]
-fn key_hypotheses_that_read_one_chord_hypothesis_share_its_exit() {
-    assert_eq!(shared_chord_exits(), [0, 0]);
+fn each_exit_names_the_chord_hypothesis_its_hypothesis_reads() {
+    assert_eq!(chord_hypotheses_of_exits(), [ChordHypothesisId::new(0); 2]);
 }

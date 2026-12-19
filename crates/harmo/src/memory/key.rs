@@ -14,7 +14,7 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::Tpc;
 use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023};
 use crate::score::slicing::Slice;
-use crate::theory::chord::{Chord, Quality};
+use crate::theory::chord::Quality;
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
 use play::KeyPlay;
@@ -334,12 +334,6 @@ impl Awaited {
         let (at, heard_in) = (continued.map_or(segment.heard.start, |a| a.at), segment.function.key);
         let applied = segment.function.tonicized.is_some();
         Some(Awaited { at, root, key, heard_in, applied, in_root_position: is_in_root_position(segment) })
-    }
-
-    /// Reports whether a chord is the goal: a chord on the tonic of the key pointed to,
-    /// however it is heard.
-    pub fn is_reached_by(&self, chord: Chord) -> bool {
-        chord.root == self.key.tonic
     }
 }
 

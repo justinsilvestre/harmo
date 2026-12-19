@@ -52,42 +52,11 @@ pub const RULES: &[Rule] = &[
         params: &[HELD_RESOLUTIONS],
         hooks: &[Hook::Chord(ChordHook::Propose(propose_resolutions))],
     },
-    Rule {
-        id: "chord.keep_resolution",
-        location: concat!(file!(), ":", line!()),
-        topic: Topic::Chord,
-        summary: "On a beat whose suspensions or appoggiaturas resolve by step within two quarter notes, keep \
-                  the best readings of the chord they resolve into as candidates however poorly the notes \
-                  on the beat fit it: the chord a dissonance resolves into is the harmony of the beat, \
-                  though the notes struck on the beat do not yet spell it.",
-        citations: &[Citation {
-            source: KOSTKA_PAYNE_ALMEN_2023,
-            locator: "p. 195 (suspensions almost always fall on accented beats, and their resolutions are \
-                          almost always chord tones); p. 205 (appoggiaturas are as a rule accented and left by \
-                          step)",
-        }],
-        principles: &[],
-        explainers: &[],
-        default_weight: 1.0,
-        params: &[KEPT_READINGS],
-        hooks: &[Hook::Chord(ChordHook::Keep(keep_resolutions))],
-    },
 ];
-
-/// How many of the best-fitting readings of each chord a beat resolves into stay candidates.
-const KEPT_READINGS: Param = Param {
-    index: 0,
-    name: "readings",
-    default: 1.0,
-    unit: "readings",
-    provenance: "measured: r52, round 52 (against none, on tune: 1 kept, the experts' shared reading +0.42 \
-                 [+0.24, +0.60]; 2 gained +0.52 but added unexplained chords in Early choral beyond the \
-                 tolerance; 4 kept as many on TAVERN and the Mozart sonatas as 2)",
-};
 
 /// Which pitches a chord proposed from a beat's resolutions must hold beside the bass.
 /// 0: any two of the pitches sounding once each note that moves has moved; 1: every pitch a note moves to;
-/// 2: every pitch sounding once each note that moves has moved, as `chord.keep_resolution` asks.
+/// 2: every pitch sounding once each note that moves has moved.
 const HELD_RESOLUTIONS: Param = Param {
     index: 0,
     name: "holds",
@@ -97,20 +66,6 @@ const HELD_RESOLUTIONS: Param = Param {
                  whether the notes that do not move must be held too is open in the sources, so 1 and 2 are \
                  both measured; 0 is the test before either, kept as the default",
 };
-
-/// Names, on a beat, the chords that hold the bass and every pitch the upper notes resolve into,
-/// each with `KEPT_READINGS` readings to keep.
-fn keep_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<(Chord, usize)> {
-    let Some(bass) = beat_bass(&slices[index]) else { return vec![] };
-    let resolved = upper_resolutions(slices, index, bass);
-    if resolved.iter().all(|(_, to)| to.is_none()) {
-        return vec![];
-    }
-    let pitches = once_resolved(&resolved, bass.tpc);
-    let count = KEPT_READINGS.read(params) as usize;
-    let holds_all = |chord: &Chord| pitches.iter().all(|&p| chord.member_index(p).is_some());
-    templates_of(pitches.clone()).into_iter().filter(holds_all).map(|chord| (chord, count)).collect()
-}
 
 fn propose_templates(slices: &[Slice], index: usize, _: &[f64]) -> Vec<Chord> {
     templates_of(slices[index].notes.iter().map(|n| n.tpc).collect())
@@ -344,29 +299,6 @@ mod tests {
                     vec![Unproposed::NotOnBeat { level: 0 }, Unproposed::NothingResolves { at_edge: true }]
                 ),
             ]
-        );
-    }
-
-    /// The same beat keeps the chord its dissonances resolve into, and no chord that lacks one of those pitches.
-    #[test]
-    fn a_beat_keeps_only_the_chords_that_hold_its_resolution() {
-        let slices = vec![
-            slice(
-                0.0,
-                vec![note("Eb", 51, true), note("Ab", 68, true), note("D", 74, true), note("F", 77, true)],
-                4,
-            ),
-            slice(
-                1.0,
-                vec![note("Eb", 51, false), note("G", 67, true), note("Eb", 75, true), note("G", 79, true)],
-                2,
-            ),
-        ];
-        let tonic = Chord::new(tpc_from_name("Eb").unwrap(), Quality::Major);
-        let kept: Vec<Chord> = keep_resolutions(&slices, 0, &[1.0]).into_iter().map(|(c, _)| c).collect();
-        assert!(
-            kept.contains(&tonic)
-                && kept.iter().all(|c| c.member_index(tpc_from_name("G").unwrap()).is_some())
         );
     }
 

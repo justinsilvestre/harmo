@@ -10,7 +10,7 @@
 
 use crate::engine::finding::Finding;
 use crate::engine::history::segment_at;
-use crate::engine::key::contexts::KeyHistory;
+use crate::engine::key::history::KeyHistory;
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::merged::MergedHearings;
 use crate::engine::model::{Function, KeyHypothesisId, KeySegment};

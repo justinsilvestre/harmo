@@ -208,7 +208,7 @@ fn labelled_offer(
         span: (segment.start, segment.end),
         findings: heard.findings(context.rules, &segment),
         following: following(context, hypothesis, &segment),
-        remembered: remembered_output(heard, context.rules, &segment),
+        remembered: remembered_output(heard, &segment),
     }
 }
 

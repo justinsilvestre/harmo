@@ -72,7 +72,7 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
         return true;
     }
     if R::ON {
-        let finding = Finding::new("not_entered", 0.0)
+        let finding = Finding::new("not_entered")
             .value("held", held.key.name())
             .value("key", key.name())
             .value("root", tpc_name(chord.root))

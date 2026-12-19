@@ -75,7 +75,6 @@ impl<U, R> Proposed<U, R> {
 impl Proposed<ChordSegment, u32> {
     /// Adds a chord hypothesis, followed by a copy for each rival bass that the bass rules
     /// came to hear apart from the bass since the evidence `before`, and returns their indices.
-    /// Each copy scores the cost of following its rival below the hypothesis.
     pub fn add_with_rivals(
         &mut self,
         hypothesis: Hypothesis<ChordSegment, u32>,
@@ -88,14 +87,7 @@ impl Proposed<ChordSegment, u32> {
         }
         let rivals = hypothesis.unit.bass.new_rivals(before);
         self.hypotheses.push(hypothesis);
-        let follow = |bass: Bass| {
-            crate::engine::unscored::touched("bass rival cost");
-            Hypothesis {
-                unit: ChordSegment { bass, ..hypothesis.unit },
-                score: hypothesis.score - bass.rival_cost,
-                ..hypothesis
-            }
-        };
+        let follow = |bass: Bass| Hypothesis { unit: ChordSegment { bass, ..hypothesis.unit }, ..hypothesis };
         self.hypotheses.extend(rivals.into_iter().map(follow));
         first..self.hypotheses.len() as u32
     }

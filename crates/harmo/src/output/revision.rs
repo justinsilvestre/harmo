@@ -15,10 +15,6 @@ use crate::score::slicing::Slice;
 use crate::score::slicing::measure_at;
 use serde::Serialize;
 
-/// The rules whose findings a revision leaves out: the chord fit names every note of every slice,
-/// which the chord's own explanation already gives.
-const LEFT_OUT: &[&str] = &["chord.compatibility"];
-
 /// How the hearing of a span's first slice changed to the reading ranked first at the end.
 #[derive(Serialize)]
 pub struct RevisionOutput {
@@ -249,13 +245,13 @@ pub fn rule_shares(
     (with_findings(rules, (found(new), found(old))), Some(parted))
 }
 
-/// Gives each rule that found something in either hearing, other than those left out, with what it found in the
-/// new hearing and in the old, in rule order.
+/// Gives each rule that found something in either hearing, with what it found in the new hearing and in the old,
+/// in rule order.
 pub fn with_findings(rules: &RuleSet, (in_new, in_old): (Vec<Finding>, Vec<Finding>)) -> Vec<RevisionRule> {
     let of = |findings: &[Finding], rule: &str| -> Vec<Finding> {
         findings.iter().filter(|f| f.rule == rule).cloned().collect()
     };
-    let rule_ids = rules.rules.iter().map(|rule| rule.id).filter(|id| !LEFT_OUT.contains(id));
+    let rule_ids = rules.rules.iter().map(|rule| rule.id);
     let revision_rule =
         |rule: &'static str| RevisionRule { rule, to: of(&in_new, rule), from: of(&in_old, rule) };
     rule_ids.map(revision_rule).filter(|r| !r.to.is_empty() || !r.from.is_empty()).collect()

@@ -16,7 +16,7 @@ use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::chord::{EntryRead, entry_read};
 use crate::engine::search::listener::keys::pivot_pending;
 use crate::engine::search::listener::state::{ListenerState, state_of};
-use crate::engine::search::proposals::{LayerScores, Opening};
+use crate::engine::search::proposals::Opening;
 use crate::engine::search::segment_extension::{held_bass_by_pitch_class, held_bass_into_another_chord};
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow};
@@ -125,7 +125,7 @@ impl MergeClasses {
             })
         };
         let mut class_of = |position: usize, exit: &KeyExit| {
-            let chord_hypothesis = exits.chords[exit.chord_exit].chord_hypothesis;
+            let chord_hypothesis = exit.chord_hypothesis;
             let bass = bass_of(chord_hypothesis);
             let change = (unsettled && chord_hypothesis != ChordHypothesisId::NONE)
                 .then(|| moment.layers.chord.get(chord_hypothesis).unit.listening.change)
@@ -281,7 +281,7 @@ impl Exits {
             .filter(|&p| p != first && self.keys[p].hypothesis != KeyHypothesisId::NONE)
             .map(|p| Merged::unscored(self.keys[p].hypothesis))
             .collect();
-        (Predecessor { exit: first, score: LayerScores::default() }, merged)
+        (Predecessor { exit: first }, merged)
     }
 
     /// Returns what the tests of a chord named in a key out of play and of the opening reading
@@ -430,7 +430,7 @@ impl Exits {
         opened: &crate::engine::model::ChordSegment,
         moment: &Moment,
     ) -> Option<HeldBass> {
-        let chord_hypothesis = self.chords[self.keys[position].chord_exit].chord_hypothesis;
+        let chord_hypothesis = self.keys[position].chord_hypothesis;
         (chord_hypothesis != ChordHypothesisId::NONE)
             .then(|| {
                 held_bass_by_pitch_class(

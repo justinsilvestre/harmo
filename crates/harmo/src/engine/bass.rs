@@ -3,8 +3,7 @@
 //! The engine hands every chord tone a segment hears to the `Bass` rules, which keep the evidence
 //! below and decide the bass note. With no bass rule a segment has no bass, and its chord is read
 //! in root position. The rules may also hear rival bass notes for the same chord and span; the
-//! engine opens each rival as a separate hearing of the chords once it differs from the bass,
-//! scored below the hearing that follows the bass by the weight of the rule that hears the rival.
+//! engine opens each rival as a separate hearing of the chords once it differs from the bass.
 
 use super::chord::hooks::RivalKind;
 use crate::pitch::Tpc;
@@ -45,9 +44,6 @@ pub struct Bass {
     pub rivals: [Option<(i32, Tpc)>; RIVALS],
     /// Which bass the segment follows: 0 for the bass, or 1 plus the index of a rival.
     pub follows: u8,
-    /// How much a hypothesis loses by following a rival rather than the bass:
-    /// the weight of the rule that hears the rivals.
-    pub rival_cost: f32,
     /// How the rivals relate to the bass.
     pub rival_kind: RivalKind,
     /// Bit i is set once chord member i may be the segment's bass: it has been the lowest note of the segment's

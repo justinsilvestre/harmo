@@ -6,11 +6,9 @@ use std::time::{Duration, Instant};
 /// The part of the search that a stretch of time is spent on.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum SearchPart {
-    /// Proposing chords, scoring them with the chord rules,
-    /// and extending and opening chord hypotheses.
+    /// Proposing chords, and extending and opening chord hypotheses.
     Chord,
-    /// Proposing readings in keys, scoring them with the key rules,
-    /// choosing what each new reading opens after, and extending and opening key hypotheses.
+    /// Proposing readings in keys, choosing what each new reading opens after, and extending and opening key hypotheses.
     Key,
     /// Pruning, storing the kept hypotheses, and ranking those left at the end.
     Shared,

@@ -1,7 +1,5 @@
 //! The new readings that the search proposes for a segment opening on a slice.
 
-use crate::engine::chord::hooks::ChordSliceContext;
-use crate::engine::key::contexts::KeySliceContext;
 use crate::engine::key::hooks::HeldKey;
 use crate::engine::model::{ChordSegment, Reading};
 use crate::engine::moment::Moment;
@@ -11,38 +9,16 @@ use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
-/// A score made of a part from each layer's rules.
-#[derive(Clone, Copy, Default)]
-pub struct LayerScores {
-    pub chord: f32,
-    pub key: f32,
-}
-
-impl LayerScores {
-    /// The scores of a reading that may not open after a history.
-    pub const BARRED: LayerScores = LayerScores { chord: f32::NEG_INFINITY, key: f32::NEG_INFINITY };
-
-    #[track_caller]
-    pub fn total(self) -> f32 {
-        crate::engine::unscored::touched("layer scores total");
-        self.chord + self.key
-    }
-}
-
 /// A chord proposed for a segment opening on a slice.
 pub struct ProposedChord {
     pub chord: Chord,
-    /// The chord slice rules' score of the chord on the opening slice.
-    pub fit: f32,
     /// The chord segment that the chord opens on the slice.
     pub segment: ChordSegment,
 }
 
-/// A new reading for a segment opening on a slice, with its fit to that slice.
+/// A new reading for a segment opening on a slice.
 pub struct Opening {
     pub reading: Reading,
-    /// The slice rules' scores of the reading on the opening slice.
-    pub fit: LayerScores,
     /// The index of the reading's chord in `Proposals::chords`.
     pub chord_index: usize,
     /// The bass of the reading's chord on the opening slice.
@@ -71,7 +47,7 @@ pub fn propose(
     rules: &RuleSet,
     held: &[Option<HeldKey>],
 ) -> Proposals {
-    let fit = |reading: Reading| fit_opening(reading, &chords, moment, rules);
+    let open = |reading: Reading| opening(reading, &chords);
     let own_sign = |reading: &Reading| crate::rules::key::entry::is_own_sign(reading);
     let admitted =
         |reading: &Reading| own_sign(reading) || held.iter().any(|&key| rules.key.admits(key, reading));
@@ -84,13 +60,12 @@ pub fn propose(
         };
         crate::engine::search::listener::trace::proposed(moment, &proposed, &all, (&admitted, &by));
     }
-    let openings: Vec<Opening> = all.into_iter().filter(admitted).map(fit).collect();
+    let openings: Vec<Opening> = all.into_iter().filter(admitted).map(open).collect();
     Proposals { chords, openings }
 }
 
 fn propose_chord(chord: Chord, moment: &Moment, rules: &RuleSet) -> ProposedChord {
-    let fit = rules.chord.score_slice(&ChordSliceContext::at(moment.slices, moment.index, chord, true));
-    ProposedChord { chord, fit, segment: open_segment(chord, moment, rules) }
+    ProposedChord { chord, segment: open_segment(chord, moment, rules) }
 }
 
 /// Returns every reading of a proposed chord in a proposed key that the interpreters allow,
@@ -106,17 +81,14 @@ fn readings(chords: &[ProposedChord], slice: &Slice, rules: &RuleSet) -> Vec<Rea
             }
         }
     }
-    // Listing readings by key first decides the order of readings that fit the slice equally well.
     readings.sort_by_key(|r| (r.function.key, r.chord, r.function.tonicized, r.function.category));
     readings.dedup();
     readings
 }
 
-fn fit_opening(reading: Reading, chords: &[ProposedChord], moment: &Moment, rules: &RuleSet) -> Opening {
+fn opening(reading: Reading, chords: &[ProposedChord]) -> Opening {
     let chord_index =
         chords.binary_search_by_key(&reading.chord, |c| c.chord).expect("a reading's chord was proposed");
-    let context = KeySliceContext::at(moment.heard(), moment.index, &reading, true);
-    let fit = LayerScores { chord: chords[chord_index].fit, key: rules.key.score_slice(&context) };
     let bass = chords[chord_index].segment.bass_tpc();
-    Opening { reading, fit, chord_index, bass }
+    Opening { reading, chord_index, bass }
 }

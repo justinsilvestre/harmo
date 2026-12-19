@@ -3,13 +3,13 @@ use harmo_bench::runner::EvalConfig;
 use harmo_bench::settings::*;
 
 fn overrides() -> Weights {
-    Weights::from([("safety_stop".to_string(), 50.0), ("key.modulation".to_string(), 2.0)])
+    Weights::from([("safety_stop".to_string(), 50.0), ("key.entry".to_string(), 2.0)])
 }
 
 #[test]
 fn applying_settings_leaves_only_rule_overrides() {
     let (_, rest) = apply_settings(&EvalConfig::default(), &overrides());
-    assert_eq!(rest, Weights::from([("key.modulation".to_string(), 2.0)]));
+    assert_eq!(rest, Weights::from([("key.entry".to_string(), 2.0)]));
 }
 
 #[test]
@@ -27,7 +27,7 @@ fn a_judging_setting_is_set_by_name() {
 
 #[test]
 fn a_rule_id_is_not_a_setting() {
-    assert!(!is_setting("key.modulation"));
+    assert!(!is_setting("key.entry"));
 }
 
 #[test]

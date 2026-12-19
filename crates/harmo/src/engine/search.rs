@@ -131,7 +131,6 @@ impl Analysis {
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let _unscored = crate::engine::unscored::forbid(true);
-    let rules = &rules.unscored();
     listener::alternative::set(config.listener_alternatives);
     listener::merge::set_key_set(config.listener_key_set);
     let stopwatch = Stopwatch::start();

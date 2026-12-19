@@ -40,7 +40,7 @@ pub const LEAP: Param = Param {
     name: "leap",
     default: 12.0,
     unit: "semitones",
-    provenance: "chosen: round 51 (an octave, as chord.bass_change.bass_register; Kostka, Payne and Almén \
+    provenance: "chosen: round 51 (an octave; Kostka, Payne and Almén \
                  2023, p. 134: the real bass depends on register); measured: round 51, with the remembered root \
                  offered (19 / 24: tune experts' shared reading +0.02 / +0.02 against +0.05 at 12, fewer offered)",
 };

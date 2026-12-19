@@ -1,7 +1,6 @@
 //! End-to-end tests: MusicXML in, analysis out.
 
 mod bass;
-mod chord;
 mod layers;
 mod merged;
 mod path;

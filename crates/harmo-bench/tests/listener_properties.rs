@@ -22,7 +22,6 @@
 //! its first bars. The pieces come from `data/`, which `tools/prepare_corpus.py` writes.
 
 use crate::common::{corpus_manifest, is_evidence_run, listener_setup, listener_states_setup, read_piece};
-use harmo::engine::rule::Hook;
 use harmo::engine::ruleset::{RuleSet, Weights};
 use harmo::engine::search::audit::properties::{
     dropped_without_contradiction, implied_chords_apart, local_tonic_answers_missing,
@@ -156,28 +155,6 @@ fn the_order_of_histories_changes_nothing_held_or_offered() {
 }
 
 #[test]
-fn rule_weights_change_nothing_held_or_offered() {
-    if !is_evidence_run("rule weights change nothing held or offered") {
-        return;
-    }
-    let changes = weight_changes();
-    let mut found = Vec::new();
-    for id in pieces() {
-        let slices = slices_of(&id);
-        let base = run(&slices, &Weights::new());
-        let offered = offered_sets(&base, &slices);
-        for (name, weights) in &changes {
-            let changed = run(&slices, weights);
-            found
-                .extend(states_differ(&base.holding, &changed.holding).map(|d| format!("{id}, {name}: {d}")));
-            let differ = offers_differ(&offered, &offered_sets(&changed, &slices));
-            found.extend(differ.map(|d| format!("{id}, {name}: {d}")));
-        }
-    }
-    assert!(found.is_empty(), "rule weights change what is held or offered:\n{}", found.join("\n"));
-}
-
-#[test]
 fn no_phrase_ending_needs_a_score() {
     if !is_evidence_run("no phrase ending needs a score") {
         return;
@@ -205,24 +182,6 @@ fn no_phrase_ending_needs_a_score() {
     assert!(found.is_empty(), "phrase endings with scores forbidden:\n{}", found.join("\n"));
 }
 
-#[test]
-fn rule_weights_change_no_cadence_or_phrase_ending_offered() {
-    if !is_evidence_run("rule weights change no cadence or phrase ending offered") {
-        return;
-    }
-    let mut found = Vec::new();
-    for id in pieces() {
-        let score = score_of(&id);
-        let slices = slice_score(&score);
-        let base = heard_offered(&run(&slices, &Weights::new()), &slices, &score);
-        for (name, weights) in weight_changes().iter() {
-            let changed = heard_offered(&run(&slices, weights), &slices, &score);
-            found.extend(offers_differ(&base, &changed).map(|d| format!("{id}, {name}: {d}")));
-        }
-    }
-    assert!(found.is_empty(), "weights change a cadence or phrase ending offered:\n{}", found.join("\n"));
-}
-
 /// What each reading offered at each slice hears there once settled, as `bench --cadences` judges it: the reading,
 /// the cadences arriving and whether it ends a phrase, as a set.
 fn heard_offered(analysis: &Analysis, slices: &[Slice], score: &Score) -> Vec<BTreeSet<String>> {
@@ -242,17 +201,6 @@ fn heard_offered(analysis: &Analysis, slices: &[Slice], score: &Score) -> Vec<BT
         )
     };
     hear_offered(moments, &config).iter().map(|hearings| hearings.iter().map(describe).collect()).collect()
-}
-
-/// The changes of weights tried, each named: every rule whose hooks only score set to zero at once, and every
-/// weight doubled. A rule with another hook keeps its weight where scores are zeroed, since its weight switches
-/// that hook on or off rather than changing a score.
-fn weight_changes() -> Vec<(String, Weights)> {
-    let rules = harmo::rules::default_rules();
-    let scoring = rules.iter().filter(|r| r.hooks.iter().all(Hook::only_scores));
-    let zeroed = scoring.map(|r| (r.id.to_string(), 0.0)).collect();
-    let doubled = rules.iter().map(|r| (r.id.to_string(), r.default_weight * 2.0)).collect();
-    vec![("every score set to zero".to_string(), zeroed), ("every weight doubled".to_string(), doubled)]
 }
 
 /// The readings offered by the listener states at each slice, as a set.

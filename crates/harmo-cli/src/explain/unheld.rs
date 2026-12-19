@@ -128,10 +128,8 @@ impl Moment<'_> {
         let on = rules.rules.iter().zip(&rules.params).zip(&rules.weights).filter(|(_, w)| **w != 0.0);
         let mut found = Vec::new();
         for ((rule, params), _) in on {
-            for explainer in rule.explainers {
-                if let Explainer::KeyAdmit(assess) = explainer {
-                    assess(&context, params, &mut found);
-                }
+            for Explainer::KeyAdmit(assess) in rule.explainers {
+                assess(&context, params, &mut found);
             }
             if let Some(finding) = found.first() {
                 return Some((rule.id, finding.kind));
