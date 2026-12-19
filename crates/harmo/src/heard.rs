@@ -214,8 +214,10 @@ impl<'a> Heard<'a> {
     }
 
     /// The label that a hypothesis heard gives slice `at`.
+    /// None where the hypothesis hears no chord there, its key held through the slice (`listener::key_held`).
     pub fn reading_at(&self, hypothesis: KeyHypothesisId, at: usize) -> Option<Label> {
-        self.segment_at(hypothesis, at).map(|segment| segment.label())
+        let segment = self.segment_at(hypothesis, at)?;
+        (!segment.heard.listening.unheard).then(|| segment.label())
     }
 
     /// What the hypothesis of a segment heard remembered as the segment's chord arrived, once the segment

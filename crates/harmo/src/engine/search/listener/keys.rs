@@ -47,17 +47,14 @@ use crate::theory::key::Key;
 /// whose chord before was named in a key out of play, as a common chord before the sign of that key, leaves play
 /// where it begins a chord in another key with that key still out of play (`leaves_pivot_unborne`).
 pub fn rule_out(pending: &Pending, stated: Vec<Stated>, moment: &Moment) -> (Vec<Stated>, usize) {
-    let (slices, index) = (moment.slices, moment.index);
     let before = stated.len();
-    let in_play: Vec<bool> = stated
-        .iter()
-        .map(|s| is_in_play(pending, s, (slices, index)) && !leaves_pivot_unborne(moment, s))
-        .collect();
+    let in_play: Vec<bool> =
+        stated.iter().map(|s| is_in_play(pending, s, moment) && !leaves_pivot_unborne(moment, s)).collect();
     if !in_play.contains(&true) {
         return (stated, 0);
     }
     if super::trace::is_on() {
-        note_why_out(pending, &stated, &in_play, (slices, index));
+        note_why_out(pending, &stated, &in_play, moment);
     }
     let kept: Vec<Stated> =
         stated.into_iter().zip(in_play).filter_map(|(s, kept)| kept.then_some(s)).collect();
@@ -65,12 +62,31 @@ pub fn rule_out(pending: &Pending, stated: Vec<Stated>, moment: &Moment) -> (Vec
     (kept, dropped)
 }
 
+/// The slice at which the history of a hypothesis began: the opening of the piece, or the slice after one where every
+/// history would have ended, where the search began again beside the keys held (`listener::key_held`).
+fn began_at(pending: &Pending, layers: &Layers, hypothesis: &PendingKeyHypothesis) -> usize {
+    let mut began = pending.segment(hypothesis).heard.start as usize;
+    let mut id = hypothesis.parent;
+    while id != KeyHypothesisId::NONE {
+        let stored = layers.key.get(id);
+        began = layers.chord.get(stored.reads).unit.start as usize;
+        id = stored.parent;
+    }
+    began
+}
+
+/// Reports whether the key's scale holds every note heard from slice `began` to slice `index`: the notes an opening
+/// reading has heard, where the search began again after the opening (`began_at`).
+fn holds_notes_since(key: Key, (slices, index): (&[Slice], usize), began: usize) -> bool {
+    slices[began..=index].iter().all(|slice| crate::rules::key::opening::holds_notes(key, slice))
+}
+
 /// Notes for the trace why each hypothesis left out names its chord in a key out of play: a key the opening reading's
 /// scale does not hold, a key out of play, or a common chord's key whose sign has not come.
-fn note_why_out(pending: &Pending, stated: &[Stated], in_play: &[bool], at: (&[Slice], usize)) {
+fn note_why_out(pending: &Pending, stated: &[Stated], in_play: &[bool], moment: &Moment) {
     for (s, _) in stated.iter().zip(in_play).filter(|(_, kept)| !**kept) {
         let (before, after) = (s.1.1, s.1.0.play);
-        let fate = match is_in_play(pending, s, at) {
+        let fate = match is_in_play(pending, s, moment) {
             true => super::trace::Fate::PivotUnborne,
             false if before.opening && after.opening => super::trace::Fate::OpeningKeyLacks,
             false => super::trace::Fate::KeyOutOfPlay,
@@ -79,11 +95,8 @@ fn note_why_out(pending: &Pending, stated: &[Stated], in_play: &[bool], at: (&[S
     }
 }
 
-fn is_in_play(
-    pending: &Pending,
-    (hypothesis, (state, before)): &Stated,
-    (slices, index): (&[Slice], usize),
-) -> bool {
+fn is_in_play(pending: &Pending, (hypothesis, (state, before)): &Stated, moment: &Moment) -> bool {
+    let (slices, index) = (moment.slices, moment.index);
     let (key, after) = (state.function.key, state.play);
     let start = pending.segment(hypothesis).heard.start as usize;
     let opens = start == index;
@@ -93,7 +106,8 @@ fn is_in_play(
         return names(&after);
     }
     if before.opening && after.opening {
-        let held = holds_notes_so_far(key, slices, index);
+        let held = holds_notes_so_far(key, slices, index)
+            || holds_notes_since(key, (slices, index), began_at(pending, moment.layers, hypothesis));
         if !held && super::fires::is_on() {
             super::fires::print("opening_out_of_scale", slices[start].start, slices[index].start, Some(key));
         }

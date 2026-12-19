@@ -110,7 +110,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let (held, carried) = beam.split_at(states_held);
         let moment = Moment { slices, index, layers: &layers };
         let mut pending = search.step(&moment, (held, carried));
-        let heard = listener::chord::hear_all(&mut pending, &moment);
+        let mut heard = listener::chord::hear_all(&mut pending, &moment);
         let (mut kept, ruled) = evidence::hold_by_evidence(&pending, &moment, &heard);
         if listener::watch::is_on() {
             let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
@@ -130,10 +130,21 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             let all = (&pending.key.hypotheses[..], &kept[..]);
             listener::trace::dropped(&pending, &moment, all, (&fate, &culprit));
         }
+        let settled_before = settled_keys.clone();
         let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
         config.listener_order.apply(&mut kept, index);
-        let held =
+        let mut held =
             listener::hold(&pending, &moment, (kept, &mut settled_keys), (record, config.listener_order));
+        if held.kept.is_empty() && !beam.is_empty() {
+            // Every history would end at the slice: each holds its key through it instead (`key_held`).
+            settled_keys = settled_before;
+            let mut kept = listener::key_held::carry(&mut pending, &moment, &beam);
+            heard.cover(pending.chord.hypotheses.len());
+            config.listener_order.apply(&mut kept, index);
+            let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
+            held =
+                listener::hold(&pending, &moment, (kept, &mut settled_keys), (record, config.listener_order));
+        }
         assert!(
             config.safety_stop == 0 || held.states <= config.safety_stop,
             "the search aborts: {} states held after slice {index}, above the safety stop of {}",

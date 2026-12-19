@@ -16,6 +16,7 @@ pub mod chord_kind;
 pub mod fires;
 pub mod holding;
 pub mod key_census;
+pub mod key_held;
 pub mod keys;
 pub mod merge;
 pub mod opening;

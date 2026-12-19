@@ -39,6 +39,8 @@ pub enum Ruled {
     /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
     /// not return.
     ChangeNotReturned,
+    /// The chord was not heard at the slice before, where no chord fitted the notes, so it is not held to go on.
+    NotHeard,
 }
 
 impl Ruled {
@@ -53,6 +55,7 @@ impl Ruled {
             Ruled::ChangeByLeap => "another chord over a leaping bass",
             Ruled::ChangeAfterRest => "another chord over a bass entering after a rest",
             Ruled::ChangeNotReturned => "another chord not between two statements of the chord",
+            Ruled::NotHeard => "not heard at the slice before",
         }
     }
 }

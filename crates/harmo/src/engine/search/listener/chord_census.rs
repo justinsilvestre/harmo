@@ -218,5 +218,6 @@ fn short(ruled: Ruled) -> &'static str {
         Ruled::ChangeByLeap => "leap",
         Ruled::ChangeAfterRest => "afterrest",
         Ruled::ChangeNotReturned => "notreturned",
+        Ruled::NotHeard => "notheard",
     }
 }

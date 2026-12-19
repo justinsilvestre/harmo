@@ -45,7 +45,9 @@ pub fn common_ancestor(
     let mut held = distinct(finals.iter().copied());
     let mut slice = last;
     while held.len() > 1 {
-        if slice == 0 {
+        // A history that began again after a slice where every history would have ended meets the others nowhere
+        // (`search::listener::key_held`).
+        if slice == 0 || held.contains(&KeyHypothesisId::NONE) {
             return Some(CommonAncestor::None);
         }
         held = distinct(held.iter().map(|&hypothesis| store.get(hypothesis).parent));

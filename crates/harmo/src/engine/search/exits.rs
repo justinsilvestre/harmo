@@ -59,11 +59,13 @@ pub struct Predecessor {
 }
 
 impl Exits {
-    /// Returns the exits of the hypotheses held,
-    /// or the exit from the start of the piece when none is held.
+    /// Returns the exits of the hypotheses held, and the exit from the start of the piece where none is held or
+    /// every one held carried its chord unheard through the slice before (`listener::key_held`): there every
+    /// history would have ended, and a new key may be heard from the notes as at the opening, beside the keys held.
     pub fn of(moment: &Moment, held: &[KeyHypothesisId]) -> Exits {
         let mut keys: Vec<KeyExit> = held.iter().map(|&hypothesis| key_exit(moment, hypothesis)).collect();
-        if held.is_empty() {
+        let unheard = |exit: &KeyExit| exit.segment.is_some_and(|s| s.heard.listening.unheard);
+        if keys.iter().all(unheard) {
             keys.push(key_exit_from_start());
         }
         Exits {
@@ -76,9 +78,15 @@ impl Exits {
         }
     }
 
-    /// Marks the exits whose chord hypothesis the notes at the slice rule out (`listener::rehear::ruled_out`).
+    /// Marks the exits whose chord hypothesis the notes at the slice rule out (`listener::rehear::ruled_out`), and
+    /// those whose chord was carried unheard through the slice before, which is not held (`listener::key_held`).
     pub fn set_rehearing(&mut self, ruled_out: &std::collections::HashSet<ChordHypothesisId>) {
-        self.rehearing = self.keys.iter().map(|exit| ruled_out.contains(&exit.chord_hypothesis)).collect();
+        let unheard = |exit: &KeyExit| exit.segment.is_some_and(|s| s.heard.listening.unheard);
+        self.rehearing = self
+            .keys
+            .iter()
+            .map(|exit| ruled_out.contains(&exit.chord_hypothesis) || unheard(exit))
+            .collect();
     }
 
     /// Reports whether the history of an exit rehears its chord (`rehearing`).
@@ -131,8 +139,13 @@ impl Exits {
 /// Reports whether a new reading would restate the last segment of the hypothesis it opens after:
 /// the same chord, over the same bass, in the same key and function.
 /// The two segments would be labelled as one, so the hypothesis carries the reading on instead.
+/// A chord carried unheard (`listener::key_held`) is not held, so a new reading never restates it.
 pub(crate) fn restates(last: Option<&KeySegment>, opening: &Opening) -> bool {
-    last.is_some_and(|last| last.reading() == opening.reading && last.heard.bass_tpc() == opening.bass)
+    last.is_some_and(|last| {
+        !last.heard.listening.unheard
+            && last.reading() == opening.reading
+            && last.heard.bass_tpc() == opening.bass
+    })
 }
 
 /// Reports whether a new reading would begin again the chord the hypothesis it opens after holds. A chord begins
@@ -140,7 +153,8 @@ pub(crate) fn restates(last: Option<&KeySegment>, opening: &Opening) -> bool {
 /// and the new bass and key are answers of the state that carries it (docs/design/listener-state.md, "Where the
 /// chord changes", decision 20).
 pub(crate) fn begins_again(last: Option<&KeySegment>, opening: &Opening) -> bool {
-    restates(last, opening) || last.is_some_and(|last| last.heard.chord == opening.reading.chord)
+    restates(last, opening)
+        || last.is_some_and(|last| !last.heard.listening.unheard && last.heard.chord == opening.reading.chord)
 }
 
 fn key_exit(moment: &Moment, hypothesis: KeyHypothesisId) -> KeyExit {
