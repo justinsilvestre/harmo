@@ -59,26 +59,12 @@ fn calls_no_reading_the_engine_s_answer() {
 }
 
 #[test]
-fn sets_each_collection_beside_augmentednet() {
-    let text = document(&figures());
-    assert!(text.contains("| WiR | 61% | 56% |"));
-    assert!(text.contains("| MPS | 66% | – |"));
-    assert!(text.contains("higher than AugmentedNet on 1 of the 1 collections"));
-}
-
-#[test]
 fn has_only_the_sections_of_the_page() {
     let text = document(&figures());
     let headings: Vec<&str> = text.lines().filter(|l| l.starts_with('#')).collect();
     assert_eq!(
         headings,
-        [
-            "# Results",
-            "## How good the readings are",
-            "## Where it is weak",
-            "## Compared with other systems",
-            "## How these figures are made"
-        ]
+        ["# Results", "## How good the readings are", "## Where it is weak", "## How these figures are made"]
     );
 }
 

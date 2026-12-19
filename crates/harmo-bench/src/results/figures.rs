@@ -196,10 +196,6 @@ impl Figures {
                 self.thin_acceptable < self.elsewhere_acceptable,
                 "\"harder to read\": a good reading is offered as often where the notes state no chord",
             ),
-            (
-                self.published > 0,
-                "\"higher than AugmentedNet on N of the M collections\": no published figures",
-            ),
         ];
         let failed: Vec<&str> = claims.iter().filter(|(holds, _)| !holds).map(|(_, why)| *why).collect();
         if failed.is_empty() {
