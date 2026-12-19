@@ -189,6 +189,10 @@ pub enum Alternative {
     /// With `ChangeRootless`: where no note of the held chord's root sounds, a seventh above the root counts as a
     /// note outside the chord in the test of a change, whatever the chord's quality (KPA pp. 219, 224).
     ChangeSeventhRootless = 1 << 44,
+    /// Decision 20, with `ChangeRootless`: a whole triad of the held seventh chord's members that lacks its root,
+    /// sounding while the root is silent, states another chord, and so lets a new chord enter as a note outside
+    /// the chord held does: a history that the test of a change ends there may go on to the chord the triad states.
+    RootlessEntry = 1 << 51,
     /// Decision 10: a note above the bass held as a pedal point from a chord it belonged to is a pedal of the chord
     /// that lacks it only once it ends as a chord tone, "when the harmony is once more in agreement with it"
     /// (Kostka, Payne and Almén 2023, p. 210): its kind is not yet shown until its line leaves its pitch class, and

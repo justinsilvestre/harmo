@@ -173,6 +173,11 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         set: |c, v| set_change_rootless(c, v),
     },
     Setting {
+        name: "listener_change_rootless_entry",
+        get: |c| alternative_switch(c, Alternative::RootlessEntry),
+        set: |c, v| set_alternative(c, Alternative::RootlessEntry, v != 0.0),
+    },
+    Setting {
         name: "listener_change_struck_earlier",
         get: |c| alternative_switch(c, Alternative::ChangeStruckEarlier),
         set: |c, v| set_alternative(c, Alternative::ChangeStruckEarlier, v != 0.0),
