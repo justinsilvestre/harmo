@@ -29,10 +29,6 @@ name = "listener_change_triad"
 path = "tests/listener_change_triad.rs"
 
 [[test]]
-name = "listener_upper_pedal"
-path = "tests/listener_upper_pedal.rs"
-
-[[test]]
 name = "listener_rehear"
 path = "tests/listener_rehear.rs"
 

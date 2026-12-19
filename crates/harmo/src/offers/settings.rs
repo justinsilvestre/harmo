@@ -13,7 +13,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| c.engine.reckoning.short_measures as u8 as f64,
         set: |c, v| c.engine.reckoning.short_measures = ShortMeasures::from_value(v),
     },
-    Setting { name: "listener_upper_pedal", get: |c| upper_pedal(c), set: |c, v| set_upper_pedal(c, v) },
     Setting {
         name: "listener_resolve_in_chord",
         get: |c| resolve_in_chord(c),
@@ -76,25 +75,6 @@ fn alternative_switch(config: &OfferConfig, alternative: Alternative) -> f64 {
 fn set_alternative(config: &mut OfferConfig, alternative: Alternative, on: bool) {
     let bits = &mut config.engine.listener_alternatives;
     *bits = if on { *bits | alternative as u128 } else { *bits & !(alternative as u128) };
-}
-
-fn upper_pedal(config: &OfferConfig) -> f64 {
-    let bits = config.engine.listener_alternatives;
-    let is = |alternative: Alternative| bits & alternative as u128 != 0;
-    let above = is(Alternative::UpperPedalAboveBass);
-    match (is(Alternative::UpperPedalEnds), is(Alternative::UpperPedalEndsAtChange)) {
-        (true, true) if above => 4.0,
-        (true, false) if above => 3.0,
-        (true, true) => 2.0,
-        (true, false) => 1.0,
-        (false, _) => 0.0,
-    }
-}
-
-fn set_upper_pedal(config: &mut OfferConfig, value: f64) {
-    set_alternative(config, Alternative::UpperPedalEnds, value != 0.0);
-    set_alternative(config, Alternative::UpperPedalEndsAtChange, value == 2.0 || value == 4.0);
-    set_alternative(config, Alternative::UpperPedalAboveBass, value >= 3.0);
 }
 
 /// Where a nonchord tone must resolve (decision 10): 0, to a member or to a nonchord tone of any kind while the chord

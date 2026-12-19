@@ -44,7 +44,7 @@ enum Verdict {
     NotYetShown,
     AwaitsNextChord,
     NoKind(NoKind),
-    /// A pedal point above the bass, not yet ended in agreement with a chord (`listener_upper_pedal`).
+    /// A held bass pedal point, not yet ended in agreement with a chord (`pedal_end`).
     PedalPending,
 }
 
@@ -131,12 +131,12 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
 }
 
 /// Reports whether a chord, `chord`, may begin at slice `index` after a history whose chord held `before`, by the
-/// pedal points above the bass it held as not yet ended (`listener_upper_pedal`): one whose line leaves it at this
-/// slice ends without any chord agreeing with it, when a pedal "finally ends up as a chord tone when the harmony is
-/// once more in agreement with it" (Kostka, Payne and Almén 2023, p. 210), so it fits no kind under the chord before,
-/// which that history cannot have held. With `listener_upper_pedal` at 2, the chord beginning there agrees with it
-/// where it has the pedal's pitch class. A note whose line shows another kind, by which it would stand under the chord
-/// before, is no pedal that must end so: the next chord does not judge how the kinds of the chord before resolve.
+/// pedal points it held as not yet ended (`pedal_end`): one whose line leaves it at this slice ends without any chord
+/// agreeing with it, when a pedal "finally ends up as a chord tone when the harmony is once more in agreement with
+/// it" (Kostka, Payne and Almén 2023, p. 210), so it fits no kind under the chord before, which that history cannot
+/// have held. The chord beginning there agrees with it where it has the pedal's pitch class. A note whose line shows
+/// another kind, by which it would stand under the chord before, is no pedal that must end so: the next chord does
+/// not judge how the kinds of the chord before resolve.
 pub fn ends_pedals(slices: &[Slice], index: usize, before: &ChordListening, chord: Chord) -> bool {
     let until = slices[index].start + LOOK_AHEAD;
     let left = before.unresolved().filter(|unresolved| unresolved.pedal).any(|pending| {
@@ -150,12 +150,7 @@ pub fn ends_pedals(slices: &[Slice], index: usize, before: &ChordListening, chor
                 (line.approach(), line.departure()),
                 (Motion::Silence, Motion::Step(_)) | (_, Motion::Silence)
             );
-        let is_bass = slices[pending.onset].bass().is_some_and(|bass| bass.midi == note.midi);
-        let ends_at_change = if is_bass { true } else { is_on(Alternative::UpperPedalEndsAtChange) };
-        slice <= index
-            && slices[slice].notes[next].midi.rem_euclid(12) != class
-            && !other_kind
-            && !(ends_at_change && agrees)
+        slice <= index && slices[slice].notes[next].midi.rem_euclid(12) != class && !other_kind && !agrees
     });
     if left && fires::is_on() {
         fires::print("upper_pedal_change", slices[index].start, slices[index].start, None);
@@ -354,8 +349,7 @@ fn judged(
     {
         return (verdict, Why::Ninth);
     }
-    let above_bass_only = is_bass && is_on(Alternative::UpperPedalAboveBass);
-    let is_upper = !above_bass_only && is_upper_pedal(context.slices, onset, &line.note());
+    let is_upper = is_upper_pedal(context.slices, onset, &line.note());
     let began_as_chord_tone = is_upper || is_pedal_bass;
     let mut pedal_left = false;
     if began_as_chord_tone && is_bass {
@@ -377,18 +371,9 @@ fn judged(
             fires::print("pedal_rest", context.slice.start, context.slice.start, None);
         }
         let upper = kind == NonchordKind::PedalPoint && !is_pedal_bass;
-        match upper && is_on(Alternative::UpperPedalEnds) {
-            // A pedal left before it ends in agreement is no pedal; the note is judged as any other below.
-            true => match pedal_end(context, line) {
-                Verdict::NoKind(_) => pedal_left = true,
-                verdict => return (verdict, Why::UpperPedal),
-            },
-            false => {
-                let (verdict, resolved) = resolution(context, line, kind);
-                let why = if upper { Why::UpperPedal } else { Why::Kind(kind, resolved) };
-                return (verdict, why);
-            }
-        }
+        let (verdict, resolved) = resolution(context, line, kind);
+        let why = if upper { Why::UpperPedal } else { Why::Kind(kind, resolved) };
+        return (verdict, why);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
         return (Verdict::NotYetShown, Why::NotShown);
@@ -415,7 +400,7 @@ fn judged(
     }
 }
 
-/// Judges a pedal point above the bass by its end, with `listener_upper_pedal`: a pedal "finally ends up as a
+/// Judges a held bass pedal point by its end: a pedal "finally ends up as a
 /// chord tone when the harmony is once more in agreement with it" (Kostka, Payne and Almén 2023, p. 210), and is
 /// "sustained ... as the chords around it change" (Burstein and Straus 2016, p. 285; Aldwell, Schachter and
 /// Cadwallader 2019, p. 406). So its kind is not yet shown until its line leaves its pitch class, and a line that
@@ -592,8 +577,7 @@ fn is_triad_member(slice: &Slice, pitch_class: i32) -> bool {
 }
 
 /// Prints where a note that rules the chord out is a ninth its line does not leave as a member, the held bass left
-/// before it ends in agreement, or the bass excluded by `listener_upper_pedal` at 3 or 4 (a bass that sounded in an
-/// earlier triad), with `HARMO_LISTENER_FIRES` set.
+/// before it ends in agreement, with `HARMO_LISTENER_FIRES` set.
 fn fired_at_pedal_or_ninth(context: &ChordSliceContext, onset: usize, note: &SliceNote) {
     let is_bass = context.slices[onset].bass().is_some_and(|bass| bass.midi == note.midi);
     let pitch_class = note.midi.rem_euclid(12);
@@ -604,11 +588,6 @@ fn fired_at_pedal_or_ninth(context: &ChordSliceContext, onset: usize, note: &Sli
         "ninth_left"
     } else if is_bass && is_pedal_bass {
         "bass_pedal_left"
-    } else if is_bass
-        && is_on(Alternative::UpperPedalAboveBass)
-        && is_upper_pedal(context.slices, onset, note)
-    {
-        "upper_pedal_bass"
     } else {
         return;
     };

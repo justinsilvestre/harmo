@@ -22,19 +22,6 @@ pub enum Alternative {
     /// has sounded are held, the members not yet heard being what is open; only where none is does the moment
     /// leave every reading in play. Where the notes state no chord, every reading in play is left, as before.
     OfferByRoot = 1 << 36,
-    /// Decision 10: a note above the bass held as a pedal point from a chord it belonged to is a pedal of the chord
-    /// that lacks it only once it ends as a chord tone, "when the harmony is once more in agreement with it"
-    /// (Kostka, Payne and Almén 2023, p. 210): its kind is not yet shown until its line leaves its pitch class, and
-    /// where the line leaves it under a chord that lacks it, or at the slice where that chord gives way to
-    /// another, it fits no kind.
-    UpperPedalEnds = 1 << 46,
-    /// With `UpperPedalEnds`: a pedal whose line leaves it at the slice where a chord holding its pitch class
-    /// begins ends in agreement with that chord.
-    UpperPedalEndsAtChange = 1 << 47,
-    /// With `UpperPedalEnds`: a pedal point above the bass is one above the bass only. A bass that merely sounded
-    /// its pitch class in an earlier triad is no pedal of the chords that follow; a bass is a pedal only as the
-    /// held bass of decision 9, which began as a member of the chord before.
-    UpperPedalAboveBass = 1 << 63,
     /// Decision 10: a chord gives way only once its suspensions, retardations, neighbor tones and appoggiaturas have
     /// resolved within it: the neighbor tone embellishes "a single tone, which is heard both before and after the
     /// neighbor" (Kostka, Payne and Almén 2023, p. 195), at a suspension the bass may move "to another chord tone at

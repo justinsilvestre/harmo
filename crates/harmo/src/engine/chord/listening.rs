@@ -26,8 +26,7 @@ pub struct Unresolved {
     /// Whether it is taken as a free anticipation, approached and left by leap, which only the next chord
     /// can answer.
     pub awaits_next_chord: bool,
-    /// Whether it is a pedal point above the bass that has not yet ended in agreement with a chord
-    /// (`listener_upper_pedal`).
+    /// Whether it is a held bass pedal point that has not yet ended in agreement with a chord.
     pub pedal: bool,
 }
 
