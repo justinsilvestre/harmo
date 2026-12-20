@@ -1,6 +1,7 @@
 //! A chord gives way only once its neighbor tones, suspensions, retardations and appoggiaturas have resolved within
 //! it, an unaccented neighbor tone or appoggiatura resolving at the slice where the next chord begins, and a passing
-//! tone moves to a note outside the chord of any kind (docs/design/listener-state.md, "Notes outside the chord"),
+//! tone moves to a note outside the chord of any kind, as any tone does where the notes state no chord
+//! (docs/design/listener-state.md, "Notes outside the chord"),
 //! checked on the real score. It reads the corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
@@ -16,6 +17,8 @@ use std::path::Path;
 const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
 const CHORALE_341: &str = "early-choral-bach-johann-sebastian-chorales-341";
 const MADRIGAL_4_6: &str = "early-choral-monteverdi-claudio-madrigals-book-4-06";
+const WETTERFAHNE: &str = "openscore-liedercorpus-schubert-franz-winterreise-d-911-02-die-wetterfahne";
+const PURCELL_Z807: &str = "variations-and-grounds-purcell-henry-sonata-z807";
 
 /// Chorale 007, m. 23, beat 1: B–B–D♯–B struck over the B minor chord that some histories carry from m. 22 as iv in
 /// F♯ minor. Its alto E, held into that chord from m. 22 and left by step down only after the chord gives way, is a
@@ -44,6 +47,25 @@ fn i_in_e_major_is_offered_under_the_unaccented_neighbors_of_chorale_341_m7() {
 fn v_in_g_minor_is_offered_under_the_passing_g_of_madrigal_4_6_m5() {
     let at = ("5", 2.5);
     assert_eq!(offered(MADRIGAL_4_6, "7", at, "g: V"), Some(true));
+}
+
+/// Die Wetterfahne, m. 9, beat 2.5: the piano's octave line E–D–C–F–E–D♯ states no chord. Under the Italian sixth
+/// that the line implies from m. 8, the E on the downbeat moves to D, another note outside the chord; where the notes
+/// state no chord no complete harmony waits on its resolution (KPA pp. 153, 213), so the sixth goes on and is
+/// offered as the line reaches F.
+#[test]
+fn the_italian_sixth_is_offered_over_the_bare_line_of_die_wetterfahne_m9() {
+    let at = ("9", 2.5);
+    assert_eq!(offered(WETTERFAHNE, "11", at, "a: It6"), Some(true));
+}
+
+/// Purcell's Sonata Z. 807, m. 93, beat 2: two voices, E♭3 held under C5–C♯5–B4–C♯5, state no chord. The C on the
+/// downbeat, outside the Italian sixth on E♭, moves to C♯; in two voices the chord is implied, not stated, so the
+/// sixth is offered there.
+#[test]
+fn the_italian_sixth_is_offered_over_two_voices_of_purcell_z807_m93() {
+    let at = ("93", 2.0);
+    assert_eq!(offered(PURCELL_Z807, "95", at, "g: It6"), Some(true));
 }
 
 /// Whether a reading written `KEY: FIGURE` is offered once settled at the slice that begins at `(bar, beat)` of the

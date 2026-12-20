@@ -202,7 +202,7 @@ pub fn owed(
     let pending = before.unresolved().filter(|pending| !pending.awaits_next_chord && !pending.pedal);
     pending.into_iter().find_map(|pending| {
         let note = slices[pending.onset].notes[pending.note];
-        if is_upper_pedal(slices, pending.onset, &note) || states_no_chord(slices, pending.onset) {
+        if is_upper_pedal(slices, pending.onset, &note) {
             return None;
         }
         let line = NoteLine::heard_by_listener(slices, pending.onset, &note, until);
@@ -541,9 +541,11 @@ fn moved_to(
 /// "might appear only when the embellishment resolves to the chord tone" (Burstein and Straus 2016, p. 285). A passing tone may, whatever
 /// beat it falls on: "the two tones it connects ... might be NCTs themselves" (Kostka, Payne and Almén 2023,
 /// p. 187), as two passing tones fill a fourth. An unaccented one may, the note it moves to judged in its turn, as
-/// the decision on the note a nonchord tone moves to has it (docs/design/listener-state.md, "Contradicts the chord,
-/// by its resolution"); Condit-Schultz et al.'s rule that "a decorative tone cannot decorate another decorative
-/// tone" (2018, p. 69) is a convention of the chorales, as their rules 2–3 are.
+/// the decision on the note a nonchord tone moves to has it (docs/design/listener-state.md, "Contradicts the chord
+/// by where it goes"); Condit-Schultz et al.'s rule that "a decorative tone cannot decorate another decorative
+/// tone" (2018, p. 69) is a convention of the chorales, as their rules 2–3 are. Any tone may where the notes struck
+/// with it state no chord (`states_no_chord`): there the harmony is implied and never stated, so no complete harmony
+/// waits on the tone's resolution, and "NCT analyses based on melodies alone are arbitrary" (KPA p. 213).
 fn names_figure(
     context: &ChordSliceContext,
     (onset, line): (usize, &NoteLine),
