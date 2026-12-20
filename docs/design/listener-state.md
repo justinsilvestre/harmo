@@ -419,7 +419,7 @@ Explanations of the readings offered are for learners: they start with the music
 27. **A seventh chord's ninth** above the bass, left down by step, by a leap down to a member or struck again, is member or nonchord tone, open: its leaving rules nothing out.
 28. **A member's letter altered** rules the chord out only in the member's place; a note enharmonic with a member is that member.
 29. **An augmented sixth chord**, its augmented sixth sounding, brings in the key whose dominant it leads to, lasting as an applied chord's local tonic does.
-30. **A seventh chord's root and seventh**, and an augmented triad's raised fifth, count as heard only where no other chord the notes state is in play over the chord.
+30. **A seventh chord's root and seventh**, and an augmented triad's raised fifth, count as heard only where no other chord the notes state is in play over the chord. At a chord's first slice no other chord is in play where every member of the chord sounds there: "the complete harmony might appear only when the embellishment resolves" (B&S p. 285), and where it has appeared, nothing delays it.
 31. **Histories that leave one state share their past and their future.** The readings of a moment are offered from every state held at its slice that leads on to the report point, from every history that left the state and every way the music went on from it; which history the search stored decides nothing.
 32. **Which state is listed first decides nothing.** A reading held by several states is offered from all of them alike, and its open questions are answered from each.
 33. **The lines** are the parts and voices as written.
