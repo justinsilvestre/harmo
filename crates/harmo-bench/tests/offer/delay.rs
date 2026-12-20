@@ -19,9 +19,7 @@ use harmo_bench::runner::now_frames;
 use std::path::Path;
 
 fn piece(labels: impl Fn(&Analysis, &BenchPiece) -> Vec<Option<Label>>) -> (Analysis, BenchPiece) {
-    let score =
-        read_score(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/cadence.musicxml")))
-            .unwrap();
+    let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
     let slices = slice_score(&score);
     let frames = (score.end() / FRAME).ceil() as usize;
     let sounds = FrameSounds::new(&slices, &frame_slices(&slices, frames));

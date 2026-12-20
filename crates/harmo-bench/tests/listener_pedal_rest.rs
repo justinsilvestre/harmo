@@ -82,7 +82,7 @@ fn c_major_is_kept_over_its_own_pedal_after_the_rest_of_op_59_no_2_iv_m286() {
 /// Whether a reading of `chord` is offered once settled at the slice that begins at `(bar, beat)` of the piece,
 /// heard up to the bar `until`; `None` without the corpus.
 fn held(id: &str, until: &str, (bar, beat): (&str, f64), chord: Chord) -> Option<bool> {
-    let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
+    let manifest = Manifest::load(Path::new("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
     let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;

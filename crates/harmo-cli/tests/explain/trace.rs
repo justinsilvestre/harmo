@@ -33,7 +33,7 @@ pub fn listener_args() -> Args {
 
 /// The fixture read and searched by the engine, its readings offered as the bench judges them.
 pub fn searched(fixture: &str) -> (Score, ScoreSearch) {
-    let path = format!("{}/../../tests/fixtures/{fixture}", env!("CARGO_MANIFEST_DIR"));
+    let path = format!("../../tests/fixtures/{fixture}");
     let score = read_score(Path::new(&path)).unwrap();
     let mut search = search_score(&listener_args(), &score).unwrap();
     search.config = search.config.settled();
@@ -146,7 +146,7 @@ fn recording_a_trace_changes_nothing_the_search_holds() {
 
 /// The highest decision number of docs/design/listener-state.md: the last item of its list of decisions.
 fn decisions_in_design() -> u8 {
-    let path = format!("{}/../../docs/design/listener-state.md", env!("CARGO_MANIFEST_DIR"));
+    let path = "../../docs/design/listener-state.md".to_string();
     let design = std::fs::read_to_string(path).unwrap();
     let list = design.split("## Decisions the sources do not settle").nth(1).unwrap();
     let numbers = list.lines().filter_map(|line| line.split_once(". **")?.0.trim().parse::<u8>().ok());

@@ -10,9 +10,7 @@ use harmo_cli::explain::moment::Moment;
 use std::path::Path;
 
 fn searched() -> (Score, ScoreSearch) {
-    let score =
-        read_score(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/cadence.musicxml")))
-            .unwrap();
+    let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
     let search = search_score(&Args::parse(std::iter::empty()), &score).unwrap();
     (score, search)
 }

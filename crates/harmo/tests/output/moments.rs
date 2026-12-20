@@ -16,9 +16,7 @@ use std::path::Path;
 
 /// The cadence fixture's slices and analysis, and the moments described from them.
 fn cadence_moments() -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
-    let score =
-        read_score(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/cadence.musicxml")))
-            .unwrap();
+    let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
     moments_of(slice_score(&score))
 }
 

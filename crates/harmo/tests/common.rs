@@ -12,7 +12,7 @@ use std::path::PathBuf;
 
 /// The path of the fixture score `name`, such as "cadence".
 pub fn fixture_path(name: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../../tests/fixtures/{name}.musicxml"))
+    PathBuf::from(format!("../../tests/fixtures/{name}.musicxml"))
 }
 
 /// A fixture analyzed under some settings, with its document.
