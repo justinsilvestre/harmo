@@ -26,8 +26,7 @@ pub struct Unresolved {
     /// Whether it is taken as a free anticipation, approached and left by leap, which only the next chord
     /// can answer.
     pub awaits_next_chord: bool,
-    /// Whether it is a pedal point above the bass that has not yet ended in agreement with a chord
-    /// (`listener_upper_pedal`).
+    /// Whether it is a held bass pedal point that has not yet ended in agreement with a chord.
     pub pedal: bool,
 }
 
@@ -65,15 +64,6 @@ pub struct ChangeInPlay {
     /// The pitch classes of the members of the other chord, and of any chord the notes have stated since while
     /// the change is in play, as a set of bits.
     pub other: u16,
-    /// With `listener_change_outlasts`, the slice where a passing or neighbor chord came into play over a bass
-    /// struck at a new pitch, by step; otherwise zero.
-    pub passing_since: u32,
-    /// With `listener_pedal_root`, whether the bass was held where the other chord came into play, so that the
-    /// chord is kept over it as over a pedal; otherwise false.
-    pub over_pedal: bool,
-    /// With `listener_change_unsettled`, the direction of the step by which the bass came to the other chord, up
-    /// (1) or down (-1); zero where it was held or the change came at the chord's first slice.
-    pub step: i8,
 }
 
 impl ChordListening {

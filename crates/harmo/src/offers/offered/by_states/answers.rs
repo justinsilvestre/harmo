@@ -3,7 +3,6 @@
 //! Each answer names the same chord, or the same harmony, as the reading it answers, and is offered right after it.
 
 use crate::engine::model::{Category, KeyHypothesisId};
-use crate::engine::search::listener::alternative::{Alternative, is_on as is_alternative_on};
 use crate::heard::Heard;
 use crate::memory::key::play::KeyPlay;
 use crate::offers::added::rootless::rootless_spelling;
@@ -71,8 +70,7 @@ fn parallel_mode(heard: &Heard, holder: KeyHypothesisId, label: &Label) -> Optio
         return None;
     }
     let minor = Key::new(label.key.tonic, Mode::Minor);
-    let taken_over = is_alternative_on(Alternative::ModeByTonic)
-        || holds_mode(minor, label.key, heard.slices(), heard.now());
+    let taken_over = holds_mode(minor, label.key, heard.slices(), heard.now());
     taken_over.then(|| named_in(minor, label.chord(), label.bass(), None)).flatten()
 }
 

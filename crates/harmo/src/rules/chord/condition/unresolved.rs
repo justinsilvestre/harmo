@@ -6,9 +6,7 @@
 //! music after it is not yet heard.
 //!
 //! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering after
-//! silence and left by step is taken as an appoggiatura, and, where `Alternative::GroupAfterRest` is on, one left by
-//! leap to the other neighbour of a chord tone sounding as it enters, and on to that tone, as the first tone of a
-//! neighbor group. Nor do they
+//! silence and left by step is taken as an appoggiatura. Nor do they
 //! name one for a line that stops on a note, as an inner voice of a keyboard texture does: such a note is not left
 //! at all, so its line shows no leaving that fits no kind, and it rules no chord out. That holds while other voices
 //! sound on. Where the notes state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a
@@ -28,7 +26,6 @@ use super::record::{self, Resolved, Why};
 use super::{Ruled, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::fires;
 use crate::pitch::pitch_class;
 use crate::rules::chord::contradiction::states_no_chord;
@@ -46,7 +43,7 @@ enum Verdict {
     NotYetShown,
     AwaitsNextChord,
     NoKind(NoKind),
-    /// A pedal point above the bass, not yet ended in agreement with a chord (`listener_upper_pedal`).
+    /// A held bass pedal point, not yet ended in agreement with a chord (`pedal_end`).
     PedalPending,
 }
 
@@ -94,13 +91,17 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
         let verdict = match unresolved.awaits_next_chord {
-            true if moved_on => Verdict::NoKind(NoKind::AnticipationMovedOn),
+            true if moved_on => {
+                if fires::is_on() && line.departure() == Motion::Same {
+                    fires::print_chord("anticipation_unanswered", context.slice.start, context.chord);
+                }
+                Verdict::NoKind(NoKind::AnticipationMovedOn)
+            }
             true => Verdict::AwaitsNextChord,
             false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
         };
         let culprit = (unresolved.onset, note);
         match verdict {
-            Verdict::NoKind(_) if no_kind_rules_nothing() => {}
             Verdict::NoKind(why) if unresolved.awaits_next_chord => {
                 ruled_by(context, culprit, why);
                 return Err(Ruled::UnansweredAnticipation);
@@ -109,7 +110,6 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
                 ruled_by(context, culprit, why);
                 return Err(Ruled::NoKind);
             }
-            Verdict::AwaitsNextChord if moved_on && no_kind_rules_nothing() => {}
             Verdict::AwaitsNextChord if moved_on => {
                 ruled_by(context, culprit, NoKind::AnticipationMovedOn);
                 return Err(Ruled::UnansweredAnticipation);
@@ -124,16 +124,13 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
 }
 
 /// Reports whether a chord, `chord`, may begin at slice `index` after a history whose chord held `before`, by the
-/// pedal points above the bass it held as not yet ended (`listener_upper_pedal`): one whose line leaves it at this
-/// slice ends without any chord agreeing with it, when a pedal "finally ends up as a chord tone when the harmony is
-/// once more in agreement with it" (Kostka, Payne and Almén 2023, p. 210), so it fits no kind under the chord before,
-/// which that history cannot have held. With `listener_upper_pedal` at 2, the chord beginning there agrees with it
-/// where it has the pedal's pitch class. A note whose line shows another kind, by which it would stand under the chord
-/// before, is no pedal that must end so: the next chord does not judge how the kinds of the chord before resolve.
+/// pedal points it held as not yet ended (`pedal_end`): one whose line leaves it at this slice ends without any chord
+/// agreeing with it, when a pedal "finally ends up as a chord tone when the harmony is once more in agreement with
+/// it" (Kostka, Payne and Almén 2023, p. 210), so it fits no kind under the chord before, which that history cannot
+/// have held. The chord beginning there agrees with it where it has the pedal's pitch class. A note whose line shows
+/// another kind, by which it would stand under the chord before, is no pedal that must end so: the next chord does
+/// not judge how the kinds of the chord before resolve.
 pub fn ends_pedals(slices: &[Slice], index: usize, before: &ChordListening, chord: Chord) -> bool {
-    if !is_on(Alternative::UpperPedalEnds) {
-        return true;
-    }
     let until = slices[index].start + LOOK_AHEAD;
     let left = before.unresolved().filter(|unresolved| unresolved.pedal).any(|pending| {
         let note = slices[pending.onset].notes[pending.note];
@@ -146,10 +143,7 @@ pub fn ends_pedals(slices: &[Slice], index: usize, before: &ChordListening, chor
                 (line.approach(), line.departure()),
                 (Motion::Silence, Motion::Step(_)) | (_, Motion::Silence)
             );
-        slice <= index
-            && slices[slice].notes[next].midi.rem_euclid(12) != class
-            && !other_kind
-            && !(is_on(Alternative::UpperPedalEndsAtChange) && agrees)
+        slice <= index && slices[slice].notes[next].midi.rem_euclid(12) != class && !other_kind && !agrees
     });
     if left && fires::is_on() {
         fires::print("upper_pedal_change", slices[index].start, slices[index].start, None);
@@ -165,21 +159,7 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
     let judged = notes.filter(|(_, note)| context.is_opening || note.attacked);
     let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
     for (index, note) in outside {
-        if is_ninth(context.chord, note.tpc) {
-            record::note(|| record::Event::Note {
-                at: context.index,
-                onset: context.index,
-                midi: note.midi,
-                line: (note.part, note.voice),
-                why: Why::Ninth,
-            });
-            fired_at_ninth(context, note);
-            continue;
-        }
         if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
-            if no_kind_rules_nothing() {
-                continue;
-            }
             fired_at_rest(context);
             ruled_by(context, (context.index, *note), NoKind::EntersFromRest);
             return Err(Ruled::NoKind);
@@ -194,7 +174,6 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
             pedal: false,
         };
         match verdict(context, (context.index, &line), held_into_chord) {
-            Verdict::NoKind(_) if no_kind_rules_nothing() => {}
             Verdict::NoKind(why) => {
                 ruled_by(context, (context.index, *note), why);
                 return Err(Ruled::NoKind);
@@ -213,12 +192,6 @@ fn heard(context: &ChordSliceContext, note: &SliceNote) -> NoteLine {
     NoteLine::heard_by_listener(context.slices, context.index, note, context.slice.start + LOOK_AHEAD)
 }
 
-/// Reports whether the trial of decision 10's alternative is on, under which a note whose leaving fits no kind
-/// rules no chord out.
-fn no_kind_rules_nothing() -> bool {
-    is_on(Alternative::NoKindRulesNothing)
-}
-
 /// Judges a note outside the context's chord, struck at slice `onset`, by its line as heard so far. The bass
 /// held under the chord, which began as a member of the chord before, is a pedal point however its line
 /// strikes it, since a pedal "may be struck again" and "may also contain rests" (Kostka, Payne and Almén
@@ -229,6 +202,9 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
     let (verdict, why) = judged(context, (onset, line), held_into_chord);
     let note = line.note();
     let at = context.index;
+    if fires::is_on() && matches!(verdict, Verdict::NoKind(_)) {
+        fired_at_pedal_or_ninth(context, onset, &note);
+    }
     record::note(|| record::Event::Note { at, onset, midi: note.midi, line: (note.part, note.voice), why });
     verdict
 }
@@ -243,16 +219,28 @@ fn judged(
     let is_pedal_bass = context
         .held_bass
         .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
-    let began_as_chord_tone = is_upper_pedal(context.slices, onset, &line.note()) || is_pedal_bass;
     let is_bass = context.slices[onset].bass().is_some_and(|bass| bass.midi == line.note().midi);
+    if !is_bass
+        && is_ninth(context.chord, line.note().tpc)
+        && let Some(verdict) = ninth_left(context, line)
+    {
+        return (verdict, Why::Ninth);
+    }
+    let is_upper = is_upper_pedal(context.slices, onset, &line.note());
+    let began_as_chord_tone = is_upper || is_pedal_bass;
+    let mut pedal_left = false;
     if began_as_chord_tone && is_bass {
         if fires::is_on() && crosses_long_rest(context.slices, onset, &line.note()) {
             fires::print("pedal_rest", context.slice.start, context.slice.start, None);
         }
-        return (Verdict::Explained, if is_pedal_bass { Why::PedalBass } else { Why::UpperPedal });
+        let why = if is_pedal_bass { Why::PedalBass } else { Why::UpperPedal };
+        // A bass pedal left before it ends in agreement is no pedal; the note is judged as any other below.
+        match pedal_end(context, line) {
+            Verdict::NoKind(_) => pedal_left = true,
+            verdict => return (verdict, why),
+        }
     }
-    let mut pedal_left = false;
-    if let Some(kind) = line.kind(held_into_chord, began_as_chord_tone) {
+    if let Some(kind) = line.kind(held_into_chord, began_as_chord_tone && !pedal_left) {
         if kind == NonchordKind::PedalPoint
             && fires::is_on()
             && crosses_long_rest(context.slices, onset, &line.note())
@@ -260,18 +248,9 @@ fn judged(
             fires::print("pedal_rest", context.slice.start, context.slice.start, None);
         }
         let upper = kind == NonchordKind::PedalPoint && !is_pedal_bass;
-        match upper && is_on(Alternative::UpperPedalEnds) {
-            // A pedal left before it ends in agreement is no pedal; the note is judged as any other below.
-            true => match pedal_end(context, line) {
-                Verdict::NoKind(_) => pedal_left = true,
-                verdict => return (verdict, Why::UpperPedal),
-            },
-            false => {
-                let (verdict, resolved) = resolution(context, line, kind);
-                let why = if upper { Why::UpperPedal } else { Why::Kind(kind, resolved) };
-                return (verdict, why);
-            }
-        }
+        let (verdict, resolved) = resolution(context, line, kind);
+        let why = if upper { Why::UpperPedal } else { Why::Kind(kind, resolved) };
+        return (verdict, why);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
         return (Verdict::NotYetShown, Why::NotShown);
@@ -288,11 +267,6 @@ fn judged(
         }
         (_, Motion::Silence) => (Verdict::Explained, Why::LineStops),
         (_, Motion::Beyond) => (Verdict::NotYetShown, Why::NotShown),
-        (Motion::Silence, Motion::Leap(_)) if is_on(Alternative::GroupAfterRest) => {
-            let verdict = left_by_leap_after_silence(context, (onset, line));
-            let why = if matches!(verdict, Verdict::NoKind(_)) { Why::NoKind } else { Why::GroupAfterRest };
-            (verdict, why)
-        }
         _ if pedal_left => {
             if fires::is_on() {
                 fires::print("upper_pedal", context.slice.start, context.slice.start, None);
@@ -303,7 +277,7 @@ fn judged(
     }
 }
 
-/// Judges a pedal point above the bass by its end, with `listener_upper_pedal`: a pedal "finally ends up as a
+/// Judges a held bass pedal point by its end: a pedal "finally ends up as a
 /// chord tone when the harmony is once more in agreement with it" (Kostka, Payne and Almén 2023, p. 210), and is
 /// "sustained ... as the chords around it change" (Burstein and Straus 2016, p. 285; Aldwell, Schachter and
 /// Cadwallader 2019, p. 406). So its kind is not yet shown until its line leaves its pitch class, and a line that
@@ -323,38 +297,26 @@ fn pedal_end(context: &ChordSliceContext, line: &NoteLine) -> Verdict {
     }
 }
 
-/// Judges a note outside the chord that enters after silence in its line and is left by leap. Its approach is not
-/// heard, so it is judged by its leaving, as a note entering after silence and left by step is taken as an
-/// appoggiatura. The neighbor group "embellishes a single pitch by sounding its upper and lower neighbors in
-/// succession" (Kostka, Payne and Almén 2023, pp. 207, 217): where the note and the note it leaps to are the two
-/// neighbours of a member of the chord sounding in another voice as the note enters, the other neighbour no member,
-/// the note is the first tone of a group about that pitch, once the line comes to it. Until the line's note after
-/// the leap is heard, or where it lies past the look-ahead, the note's kind is not yet shown.
-fn left_by_leap_after_silence(context: &ChordSliceContext, (onset, line): (usize, &NoteLine)) -> Verdict {
-    let note = |(slice, index): (usize, usize)| context.slices[slice].notes[index];
-    let is_member = |note: SliceNote| context.chord.member_index_enharmonic(note.tpc).is_some();
-    let struck = line.note();
-    let between = |member: &SliceNote| {
-        let above = (member.midi - struck.midi).rem_euclid(12);
-        let midi = struck.midi + if above <= 6 { above } else { above - 12 };
-        SliceNote { midi, ..*member }
+/// Judges a seventh chord's ninth above the bass by how its line leaves it (decision 10): "the 9th of
+/// the chord often can be analyzed as an NCT and usually disappears before the chord resolves", resolving down a
+/// step or "arpeggiated down to the 7th or to some other chord member" (Kostka, Payne and Almén 2023, pp. 426–427).
+/// So a ninth left down by step or by leap to a member is heard as a member, one struck again goes on in the note
+/// struck, and one whose leaving is not yet heard is of a kind not yet shown. Any other leaving returns `None`:
+/// the ninth is then judged as any other note outside the chord.
+fn ninth_left(context: &ChordSliceContext, line: &NoteLine) -> Option<Verdict> {
+    let Some((slice, index)) = line.next_at else {
+        return line.goes_on_beyond().then_some(Verdict::NotYetShown);
     };
-    let sounding =
-        context.slices[onset].notes.iter().filter(|other| is_member(**other) && other.midi != struck.midi);
-    let pitch = sounding.map(between).find(|pitch| line.neighbours(pitch));
-    let verdict = match (pitch, line.next_at, line.after_next_at) {
-        (Some(pitch), Some(other), next) if !is_member(note(other)) => match next {
-            None if line.goes_on_beyond() => Verdict::NotYetShown,
-            Some((slice, _)) if slice > context.index => Verdict::NotYetShown,
-            Some(next) if note(next).midi == pitch.midi => Verdict::Explained,
-            _ => Verdict::NoKind(NoKind::Leaving),
-        },
-        _ => Verdict::NoKind(NoKind::Leaving),
-    };
-    if fires::is_on() && !matches!(verdict, Verdict::NoKind(_)) {
-        fires::print("group_after_rest", context.slice.start, context.slice.start, None);
+    if slice > context.index {
+        return Some(Verdict::NotYetShown);
     }
-    verdict
+    let next = context.slices[slice].notes[index];
+    let to_member = context.chord.member_index_enharmonic(next.tpc).is_some();
+    match motion(&line.note(), &next) {
+        Motion::Same | Motion::Step(-1) => Some(Verdict::Explained),
+        Motion::Leap(-1) if to_member => Some(Verdict::Explained),
+        _ => None,
+    }
 }
 
 /// Judges a note outside the context's chord whose line makes a nonchord tone of `kind` by the note it moves to.
@@ -425,19 +387,6 @@ fn moved_to(
     }
 }
 
-/// Prints where a seventh chord's ninth (`is_ninth`) is taken as no note outside the chord though its line shows no
-/// kind of nonchord tone for it, with `HARMO_LISTENER_FIRES` set.
-fn fired_at_ninth(context: &ChordSliceContext, note: &SliceNote) {
-    if !fires::is_on() {
-        return;
-    }
-    let line = heard(context, note);
-    let held_into_chord = context.is_opening && line.held;
-    if !matches!(judged(context, (context.index, &line), held_into_chord).0, Verdict::Explained) {
-        fires::print("ninth", context.slice.start, context.slice.start, None);
-    }
-}
-
 /// Reports whether the note a nonchord tone moves to, struck at slice `at`, is a nonchord tone itself, of a kind
 /// its own line shows, which is judged in its turn.
 fn is_embellishing(slices: &[Slice], at: usize, next: &SliceNote) -> bool {
@@ -464,6 +413,24 @@ fn is_triad_member(slice: &Slice, pitch_class: i32) -> bool {
     (0..12).any(|root| [[0, 4, 7], [0, 3, 7]].iter().any(|triad| holds(root, triad)))
 }
 
+/// Prints where a note that rules the chord out is a ninth its line does not leave as a member, the held bass left
+/// before it ends in agreement, with `HARMO_LISTENER_FIRES` set.
+fn fired_at_pedal_or_ninth(context: &ChordSliceContext, onset: usize, note: &SliceNote) {
+    let is_bass = context.slices[onset].bass().is_some_and(|bass| bass.midi == note.midi);
+    let pitch_class = note.midi.rem_euclid(12);
+    let is_pedal_bass = context
+        .held_bass
+        .is_some_and(|held| held.began_as_chord_tone && held.midi.rem_euclid(12) == pitch_class);
+    let name = if !is_bass && is_ninth(context.chord, note.tpc) {
+        "ninth_left"
+    } else if is_bass && is_pedal_bass {
+        "bass_pedal_left"
+    } else {
+        return;
+    };
+    fires::print(name, context.slice.start, context.slice.start, None);
+}
+
 /// Prints where a rest of every voice in a bare line rules the chord out, with `HARMO_LISTENER_FIRES` set.
 fn fired_at_rest(context: &ChordSliceContext) {
     if fires::is_on() {
@@ -474,7 +441,7 @@ fn fired_at_rest(context: &ChordSliceContext) {
 /// Reports whether the notes struck at slice `index` follow a rest of every voice, in notes that state no chord.
 fn enters_from_general_rest(slices: &[Slice], index: usize) -> bool {
     let after_rest = index.checked_sub(1).is_some_and(|before| slices[before].notes.is_empty());
-    after_rest && in_line(slices, index)
+    after_rest && states_no_chord(slices, index)
 }
 
 /// Reports whether the note struck at slice `onset` stops where every voice rests, in notes that state no chord.
@@ -482,11 +449,5 @@ fn stops_at_general_rest(slices: &[Slice], onset: usize, note: &SliceNote) -> bo
     let same = |n: &SliceNote| crate::score::lines::is_same_line(n, note) && n.midi == note.midi;
     let goes_on = |slice: &Slice| slice.notes.iter().any(|n| same(n) && !n.attacked);
     let release = (onset + 1..slices.len()).find(|&i| !goes_on(&slices[i]));
-    release.is_some_and(|i| slices[i].notes.is_empty()) && in_line(slices, onset)
-}
-
-/// Reports whether the notes about slice `index` state no chord (`states_no_chord`), unless the alternative to
-/// decision 10 that lets a bare line rest is on.
-fn in_line(slices: &[Slice], index: usize) -> bool {
-    !is_on(Alternative::LineRests) && states_no_chord(slices, index)
+    release.is_some_and(|i| slices[i].notes.is_empty()) && states_no_chord(slices, onset)
 }

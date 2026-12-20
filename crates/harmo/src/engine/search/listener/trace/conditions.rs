@@ -232,35 +232,6 @@ fn of_ruled(ruled: Ruled) -> Condition {
             Some("KPA pp. 137, 140"),
             code,
         ),
-        Ruled::ChangeOutlasts => condition(
-            "the notes state another chord while this one continues, over a bass that came to it by step, and that \
-             chord has lasted longer than this one was heard before it, so it is no passing or neighbor chord",
-            Decision(9),
-            Some("KPA p. 661; B&S p. 320"),
-            code,
-        ),
-        Ruled::ChangeOverRoot => condition(
-            "the notes state another chord while this one continues, over a held bass that is that chord's root, so \
-             the bass belongs to that chord and is no pedal point of this one",
-            Decision(9),
-            Some("Caplin p. 25; KPA p. 210"),
-            code,
-        ),
-        Ruled::ChangeUnsettled => condition(
-            "the next chord begins while another chord the notes state is still heard over this one, which has not \
-             returned, and the bass does not pass on by step from under it, so that chord was no passing or \
-             neighbor chord of this one and no chord over its pedal",
-            Decision(9),
-            Some("B&S p. 330; KPA pp. 210, 661"),
-            code,
-        ),
-        Ruled::TonicBass => condition(
-            "the bass leaps from this dominant's root to the note a fifth below, where the tonic begins, and does \
-             not move on by step, so it is neither pedal nor anticipation of the chord",
-            Decision(10),
-            Some("KPA pp. 198, 211"),
-            code,
-        ),
     }
 }
 
@@ -328,12 +299,6 @@ pub fn of_sign(sign: Sign) -> Condition {
             Some("KPA pp. 322–323"),
             code,
         ),
-        Sign::RelativeDominant => condition(
-            "is the relative major's dominant, which brings in that key",
-            Decision(8),
-            Some("B&S p. 380"),
-            code,
-        ),
         Sign::Subtonic => unnumbered(
             "the subtonic sign",
             "uses the minor key's raised sixth as the leading tone of the key on its lowered seventh, which brings in \
@@ -345,13 +310,6 @@ pub fn of_sign(sign: Sign) -> Condition {
             "is an augmented sixth chord leading to the key's dominant, which brings in that key",
             Decision(29),
             Some("KPA pp. 382–383"),
-            code,
-        ),
-        Sign::LoweredSeventh => condition(
-            "is a chord the current key has only as a rarely borrowed chord on its lowered seventh degree, and a chord \
-             of its subdominant key, which brings in that key",
-            Decision(42),
-            Some("KPA pp. 300, 304, 362–363"),
             code,
         ),
     }
@@ -387,7 +345,6 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
             Some("KPA p. 304"),
             code,
         ),
-        SignTest::AugmentedSixth => of_sign(Sign::AugmentedSixth),
         SignTest::TonicSixFour => unnumbered(
             TONIC_SIX_FOUR,
             "the new key's tonic six-four, continuing over its bass to the dominant, brings in the key",
@@ -477,6 +434,16 @@ pub const LOCAL_ENDED: Condition = unnumbered(
     "rules::key::in_play::goes_on_in",
 );
 
+/// A history whose chord the notes rule out hears a new chord begin, in the keys it holds.
+pub const REHEARD: Condition = unnumbered(
+    "the rule that a chord heard wrong gives way where the notes rule it out",
+    "where the notes rule out the chord an interpretation holds, that chord was heard wrong, but not its key, which \
+     the listener keeps (\"key has inertia\", Temperley 2001, p. 188): a new chord begins there in the keys it holds, \
+     whatever kept the chord from giving way while it could go on",
+    Some("Temperley 2001, p. 188"),
+    "listener::rehear",
+);
+
 /// A chord that sounds as a key comes into play is named in that key from where it began.
 pub const NAMED_ANEW: Condition = condition(
     "a chord sounding as a key is brought in is named in that key as well, from where it began",
@@ -550,17 +517,6 @@ pub const NONE_BORNE_OUT: Condition = condition(
      interpretation that continues to the point of judgement is offered where its key is in force",
     Basis::Decision(24),
     None,
-    "offer::pool::leave_out_pasts_sharpened",
-);
-
-/// Where the notes bear out no reading of the moment in full, the readings over the bass heard whose root has sounded
-/// are offered (with `listener_offer_by_root`).
-pub const BY_ROOT: Condition = condition(
-    "where the notes bear out no reading of the moment in full, they still bear out, as far as they go, the readings \
-     whose bass is the bass heard and whose root has sounded in the slice, its beat or its chord's span, and only those \
-     are offered",
-    Basis::Decision(24),
-    Some("KPA p. 43"),
     "offer::pool::leave_out_pasts_sharpened",
 );
 

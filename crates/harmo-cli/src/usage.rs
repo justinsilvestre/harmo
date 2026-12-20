@@ -35,6 +35,6 @@ common options: --data DIR (default: data) --pieces FILE (only the pieces whose 
   --params FILE: a JSON object of rule switches by rule id (0 switches a rule off) and of rule
     parameters by <rule id>.<parameter name> (listed by harmo rules), and of settings by name
   --SETTING VALUE: any setting of the search, the offers or the judging, by the name a run records it under,
-    with dashes for underscores (such as --grid-times 1; listed in docs/commands.md)
+    with dashes for underscores (such as --offer-lag 4; listed in docs/commands.md)
 set aliases: test (AugmentedNet test split), dev (AugmentedNet validation split),
   tune (every piece outside the test split), each with its per-corpus subsets";

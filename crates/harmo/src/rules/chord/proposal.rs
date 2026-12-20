@@ -3,12 +3,9 @@
 
 use crate::engine::chord::hooks::ChordHook;
 use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
-use crate::engine::search::listener::fires;
 use crate::pitch::Tpc;
-use crate::rules::chord::condition::arrival;
 use crate::rules::chord::ornament_figure::resolution;
-use crate::rules::sources::KOSTKA_PAYNE_ALMEN_2023;
+use crate::rules::sources::{BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, QUALITIES, Quality};
 
@@ -35,16 +32,21 @@ pub const RULES: &[Rule] = &[
         summary: "On a beat, also propose the chords that the bass makes with the notes above it once each \
                   note that moves by step within two quarter notes has moved: the chord that a suspension or \
                   appoggiatura on the beat resolves into, which the notes on the beat may not yet spell. With \
-                  `listener_tonic_arrival`, also propose the tonic where the bass leaves a dominant's root for \
-                  the note a fifth below, on a beat or not.",
-        citations: &[Citation {
-            source: KOSTKA_PAYNE_ALMEN_2023,
-            locator: "p. 195 (suspensions almost always fall on accented beats, and their resolutions are \
+                  No note resolves on a beat that states a whole triad \
+                  over its root.",
+        citations: &[
+            Citation {
+                source: KOSTKA_PAYNE_ALMEN_2023,
+                locator: "p. 195 (suspensions almost always fall on accented beats, and their resolutions are \
                           almost always chord tones); p. 205 (appoggiaturas are as a rule accented and left by \
-                          step); p. 198 (the I chord begins as soon as the tonic note is reached in the bass); \
-                          p. 211 (over a bass that arrives with the next chord, the upper notes of the \
-                          chord before are suspensions)",
-        }],
+                          step)",
+            },
+            Citation {
+                source: BURSTEIN_STRAUS_2016,
+                locator: "p. 290 (if the chords sound like they follow a normal progression, the Roman numeral \
+                          analysis should reflect this)",
+            },
+        ],
         principles: &[],
         explainers: &[],
         params: &[HELD_RESOLUTIONS],
@@ -76,32 +78,42 @@ const RESOLUTION_LEVEL: u8 = 2;
 /// each upper note that moves by step within the look-ahead is replaced by the note it moves to,
 /// and that hold the pitches `HELD_RESOLUTIONS` asks for.
 fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
-    let mut chords = resolutions(slices, index, params);
-    if is_on(Alternative::TonicArrivalProposed)
-        && let Some(tonic) = arrival::tonic_reached(slices, index)
-    {
-        let templates = propose_templates(slices, index, &[]);
-        for quality in [Quality::Major, Quality::Minor] {
-            let chord = Chord::new(tonic, quality);
-            if fires::is_on() && !chords.contains(&chord) && !templates.contains(&chord) {
-                fires::print_chord("tonic_arrival", slices[index].start, chord);
-            }
-            if !chords.contains(&chord) {
-                chords.push(chord);
-            }
-        }
-    }
-    chords
+    resolutions_over_triad(slices, index, params, true)
 }
 
-/// Proposes, on a beat, the chords the beat's dissonances resolve into (`propose_resolutions`).
-fn resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
+/// Proposes, on a beat, the chords the beat's moving notes resolve into, with `over_triad` none where the notes on
+/// the beat state a whole triad over its root (`states_root_triad`).
+fn resolutions_over_triad(slices: &[Slice], index: usize, params: &[f64], over_triad: bool) -> Vec<Chord> {
     let Some(bass) = beat_bass(&slices[index]) else { return vec![] };
+    if over_triad && states_root_triad(&slices[index], bass) {
+        return vec![];
+    }
     let resolved = upper_resolutions(slices, index, bass);
     if resolved.iter().all(|(_, to)| to.is_none()) {
         return vec![];
     }
     resolved_into(&resolved, bass.tpc, params)
+}
+
+/// The chords the resolution proposer proposes at a slice without the test of a beat that states a triad over its
+/// root, for the places where that test fires (`fires`).
+pub fn loose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Chord> {
+    resolutions_over_triad(slices, index, params, false)
+}
+
+/// Returns whether the pitches sounding at a slice are a whole major or minor triad with its root in the bass, and
+/// nothing else: such a beat states its chord, and its voices that move by step move on to the next chord as passing
+/// or neighbor notes (B&S p. 290: "if the chords sound like they follow a normal progression, the Roman numeral
+/// analysis should reflect this").
+fn states_root_triad(slice: &Slice, bass: &SliceNote) -> bool {
+    let mut pitches: Vec<Tpc> = slice.notes.iter().map(|n| n.tpc).collect();
+    pitches.sort();
+    pitches.dedup();
+    [Quality::Major, Quality::Minor].into_iter().any(|quality| {
+        let mut triad: Vec<Tpc> = quality.template().iter().map(|&i| bass.tpc + i).collect();
+        triad.sort();
+        triad == pitches
+    })
 }
 
 /// Returns the bass of a slice on a beat where more than one line sounds.
@@ -147,6 +159,9 @@ pub enum Unproposed {
     NothingResolves { at_edge: bool },
     /// `chord.propose_resolution`: the notes once resolved, with the bass, do not make the chord.
     ResolvesElsewhere,
+    /// `chord.propose_resolution`: the notes on the beat state a whole major or minor
+    /// triad over its root.
+    StatesTriad,
 }
 
 /// Returns, for each proposer that does not propose `chord` at slice `index`, its rule's id and the tests it fails,
@@ -182,6 +197,8 @@ pub fn unproposed(
                 let upper = slice.notes.iter().filter(|n| n.midi != bass.midi);
                 let at_edge = upper.into_iter().any(|n| resolves_at_edge(slices, index, n));
                 tests.push(Unproposed::NothingResolves { at_edge });
+            } else if states_root_triad(slice, bass) {
+                tests.push(Unproposed::StatesTriad);
             } else if !resolved_into(&resolved, bass.tpc, params).contains(&chord) {
                 tests.push(Unproposed::ResolvesElsewhere);
             }
@@ -301,7 +318,9 @@ mod tests {
     }
 
     /// B under B, D♯ and F♯ on a beat, the three upper notes moving by step to A, C♯ and E, as in Bach's chorale 343,
-    /// m. 11: E minor holds the bass and two of those pitches, but not C♯ or A.
+    /// m. 11: E minor holds the bass and two of those pitches, but not C♯ or A. The beat states B major over its
+    /// root, so the proposer proposes nothing there; the tests of the pitches held read it without that test
+    /// (`loose_resolutions`).
     fn moving_off_a_dominant() -> Vec<Slice> {
         vec![
             slice(
@@ -321,7 +340,8 @@ mod tests {
     fn a_chord_that_lacks_a_note_the_voices_move_to_is_proposed_only_by_the_looser_test() {
         let e_minor = Chord::new(tpc_from_name("E").unwrap(), Quality::Minor);
         let slices = moving_off_a_dominant();
-        let proposed = |holds: f64| propose_resolutions(&slices, 0, &[holds]).contains(&e_minor);
+        assert!(propose_resolutions(&slices, 0, &[0.0]).is_empty());
+        let proposed = |holds: f64| loose_resolutions(&slices, 0, &[holds]).contains(&e_minor);
         assert_eq!([proposed(0.0), proposed(1.0), proposed(2.0)], [true, false, false]);
     }
 
@@ -333,7 +353,7 @@ mod tests {
         slices[1].notes =
             vec![note("B", 47, false), note("B", 59, false), note("C#", 61, true), note("F#", 66, false)];
         let half_diminished = Chord::new(tpc_from_name("C#").unwrap(), Quality::HalfDiminishedSeventh);
-        let proposed = |holds: f64| propose_resolutions(&slices, 0, &[holds]).contains(&half_diminished);
+        let proposed = |holds: f64| loose_resolutions(&slices, 0, &[holds]).contains(&half_diminished);
         assert_eq!([proposed(1.0), proposed(2.0)], [true, false]);
     }
 }

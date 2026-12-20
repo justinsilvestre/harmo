@@ -19,33 +19,18 @@ harmo = { workspace = true, features = ["test-support"] }
 name = "tests"
 path = "tests/lib.rs"
 
-# The rule that a dominant's bass reaching its tonic rules the dominant out, alone in its process: its setting is
-# seen by every search the process runs.
-[[test]]
-name = "listener_tonic_bass"
-path = "tests/listener_tonic_bass.rs"
-
-# A passing or neighbor chord that outlasts the chord before, alone in its process for the same reason.
-[[test]]
-name = "listener_change_outlasts"
-path = "tests/listener_change_outlasts.rs"
-
-# A kept chord whose change has not settled where its history opens a new chord, alone in its process for the same
-# reason.
-[[test]]
-name = "listener_change_unsettled"
-path = "tests/listener_change_unsettled.rs"
-
 [[test]]
 name = "listener_pedal_rest"
 path = "tests/listener_pedal_rest.rs"
 
-# A change brought by a triad without the root of the chord held, or with its note outside the chord struck
-# earlier, alone in its process for the same reason.
 [[test]]
 name = "listener_change_triad"
 path = "tests/listener_change_triad.rs"
 
 [[test]]
-name = "listener_upper_pedal"
-path = "tests/listener_upper_pedal.rs"
+name = "listener_rehear"
+path = "tests/listener_rehear.rs"
+
+[[test]]
+name = "resolution_over_triad"
+path = "tests/resolution_over_triad.rs"

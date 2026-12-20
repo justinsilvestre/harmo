@@ -32,7 +32,6 @@
 //! One test takes a key out of play again, at a new chord heard in it: `returns_to_key_before`.
 
 use crate::engine::model::{Category, Reading};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::memory::key::KeyHeld;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
@@ -60,9 +59,6 @@ pub enum Sign {
     TonicAfterDominant,
     /// A common chord, with a note of the new key foreign to the old within the look-ahead.
     CommonChordBeforeAccidental,
-    /// The chord is an augmented sixth chord of the new key, its augmented sixth sounding (decision 29 of
-    /// docs/design/listener-state.md, `in_play::augmented_sixth`).
-    AugmentedSixth,
 }
 
 /// A test that `sign_of` makes for a sign of a new key, in the order it makes them.
@@ -74,8 +70,6 @@ pub enum SignTest {
     ForeignSounds,
     /// Whether the chord functions as a diatonic chord in the new key and not in the key held.
     PointOfModulation,
-    /// Whether the chord is an augmented sixth chord of the new key, its augmented sixth sounding.
-    AugmentedSixth,
     /// Whether the chord is the new key's tonic six-four, resolving over its bass to the dominant.
     TonicSixFour,
     /// Whether the chord is the new key's tonic after a dominant of it.
@@ -148,18 +142,6 @@ pub fn sign_found<R: SignChecks>(
     if check(SignTest::PointOfModulation, diatonic_new && points_from(chord, held, key)) {
         return Some(Sign::PointOfModulation);
     }
-    if crate::engine::search::listener::alternative::is_on(
-        crate::engine::search::listener::alternative::Alternative::AugmentedSixthOpens,
-    ) && check(
-        SignTest::AugmentedSixth,
-        augmented_sixth_of(held, chord, (slices, index)).is_some_and(|of| of.tonic == key.tonic),
-    ) {
-        if crate::engine::search::listener::fires::is_on() {
-            let at = slices[index].start;
-            crate::engine::search::listener::fires::print("aug_sixth_open", at, at, Some(key));
-        }
-        return Some(Sign::AugmentedSixth);
-    }
     let is_tonic = chord.root == key.tonic && next.function.tonicized.is_none() && diatonic_new;
     let is_triad = matches!(chord.quality, Quality::Major | Quality::Minor);
     let six_four =
@@ -190,36 +172,6 @@ fn points_from(chord: Chord, held: Key, new: Key) -> bool {
     };
     readings.is_empty() && is_opening_chord(chord, new)
         || readings.iter().any(toward) && !readings.iter().any(|f| f.category == Category::Diatonic)
-        || is_on(Alternative::LoweredSeventhPoints) && is_borrowed_seventh_toward(chord, held, new)
-}
-
-/// Reports whether the key held, major, reads the chord only as borrowed by way of its lowered seventh degree, and
-/// the new key is its subdominant key, whose scale is the key held's with that degree lowered: "least common are
-/// those [borrowed chords] that use ♭7̂: ♭III and ♭VII", which "are by no means commonly encountered" (Kostka, Payne
-/// and Almén 2023, pp. 362–363), while the subdominant key is closely related, its signature one flat more (p. 300),
-/// as F major is ♭VII in G and IV in C.
-pub fn is_borrowed_seventh_toward(chord: Chord, held: Key, new: Key) -> bool {
-    let subdominant = Key::new(held.tonic - 1, crate::theory::key::Mode::Major);
-    let borrowed = |f: &crate::engine::model::Function| f.category == Category::Mixture;
-    let readings = interpret(held, chord);
-    let only_borrowed = readings.iter().any(borrowed)
-        && readings.iter().all(|f| borrowed(f) || f.category == Category::Applied);
-    let uses_lowered_seventh = chord.member_index(held.tonic - 2).is_some();
-    let major = held.mode == crate::theory::key::Mode::Major;
-    major && new == subdominant && only_borrowed && uses_lowered_seventh && is_diatonic_chord(chord, new)
-}
-
-/// Returns the key an augmented sixth chord brings in where it opens on the slice, from the members sounding there
-/// (`in_play::augmented_sixth`): the chord is named only in the key whose dominant it approaches, chromatic there,
-/// and it is itself the sign of that key, so it opens in that key as the chord at the point of modulation does,
-/// "the first chord that seems to be functioning more naturally in the second key than in the first one" (Kostka,
-/// Payne and Almén 2023, p. 304). It opens in either mode of that key: "the +6 originated in the minor mode, but it
-/// was soon found to be equally useful in major keys" (p. 383).
-fn augmented_sixth_of(held: Key, chord: Chord, (slices, index): (&[Slice], usize)) -> Option<Key> {
-    let members = crate::engine::chord::hooks::members_sounding(chord, &slices[index]);
-    let bass = slices[index].bass().map_or(chord.root, |bass| bass.tpc);
-    let heard = crate::rules::key::in_play::Heard { chord, members, bass, slices, index };
-    crate::rules::key::in_play::augmented_sixth(held, &heard)
 }
 
 /// Reports whether the vocabulary reads the chord as a diatonic chord of the key.
@@ -253,42 +205,23 @@ fn is_dominant_of(chord: Chord, key: Key) -> bool {
 }
 
 /// Reports whether every member of the chord outside the key held's scale sounds from the slice up to the
-/// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord. With
-/// `listener_sign_within_chord`, it must sound while the chord does: the chord "contains an accidental not found in
-/// the first key" (Kostka, Payne and Almén 2023, p. 304), and an applied chord's accidentals belong to it (p. 256),
-/// so a note first struck under the next harmony, the first new harmony past the slice whose bass lies outside the
-/// chord (`pace::is_new_harmony`), belongs to that harmony. With `listener_sign_from_chord_start` as well, a member
-/// counts from where the chord's notes began, back to the new harmony that began them.
+/// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord.
 pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: usize) -> bool {
     let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
     let mut foreign = chord.members().filter(|&member| !held.is_scale_tone(member)).peekable();
     if foreign.peek().is_none() {
         return true;
     }
-    let within = is_on(Alternative::SignWithinChord);
-    let gives_way = |at: usize| {
-        crate::memory::pace::is_new_harmony(slices, at)
-            && slices[at].bass().is_some_and(|bass| chord.member_index(bass.tpc).is_none())
-    };
-    let ahead = (index..slices.len())
-        .take_while(|&at| slices[at].start < end)
-        .take_while(|&at| !within || at == index || !gives_way(at));
-    let first = match within && is_on(Alternative::SignFromChordStart) {
-        true => chord_start(slices, index, &gives_way),
-        false => index,
-    };
-    let bare = is_on(Alternative::SignChromaticTone);
-    let counts =
-        |at: usize, note: &SliceNote| !bare || !is_bare_chromatic_tone(chord, (slices, at), note, end);
-    let heard =
-        (first..index).chain(ahead).flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
+    let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
+    let counts = |at: usize, note: &SliceNote| !is_bare_chromatic_tone(chord, (slices, at), note, end);
+    let heard = ahead.flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
     foreign.all(|member| heard.clone().any(|(at, note)| note.tpc == member && counts(at, note)))
 }
 
 /// Reports whether a note is a chromatic passing or neighbor tone in its line, heard up to `until`, with no other
 /// member of the chord sounding beside it: "nonessential chromaticism", which leaves the harmony as it is, against
-/// the A♯s that "belong to an F♯ major triad" (Kostka, Payne and Almén 2023, pp. 255–256). With
-/// `listener_sign_chromatic_tone`, such a note is no accidental of the chord.
+/// the A♯s that "belong to an F♯ major triad" (Kostka, Payne and Almén 2023, pp. 255–256). Such a note is no
+/// accidental of the chord.
 fn is_bare_chromatic_tone(
     chord: Chord,
     (slices, at): (&[Slice], usize),
@@ -301,25 +234,13 @@ fn is_bare_chromatic_tone(
     line.is_chromatic_tone() && !slices[at].notes.iter().any(|other| other_member(&other))
 }
 
-/// Returns the slice where the chord's notes sounding at `index` began: the latest new harmony at or before it,
-/// within the look-ahead before it, or `index` itself where that harmony's bass lies outside the chord.
-fn chord_start(slices: &[Slice], index: usize, gives_way: &dyn Fn(usize) -> bool) -> usize {
-    let since = slices[index].start - LOOK_AHEAD;
-    let mut at = index;
-    while at > 0 && !crate::memory::pace::is_new_harmony(slices, at) && slices[at - 1].start >= since {
-        at -= 1;
-    }
-    if gives_way(at) { index } else { at }
-}
-
 /// Reports whether, within the look-ahead, the key's leading tone sounds over its fifth degree in the bass.
 pub fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
     let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
     let over_dominant = |slice: &&Slice| slice.bass().is_some_and(|note| note.tpc == key.tonic + 1);
     let leading_tone = |slice: &&Slice| slice.notes.iter().any(|note| note.tpc == key.tonic + 5);
     let ahead = slices[index..].iter().take_while(|slice| slice.start < end);
-    let Some(dominant) = ahead.filter(over_dominant).find(leading_tone) else { return false };
-    !is_on(Alternative::SixFourMetre) || slices[index].metric_level > dominant.metric_level
+    ahead.filter(over_dominant).any(|slice| leading_tone(&slice))
 }
 
 /// Reports whether a note in the new key's scale and outside the old key's sounds from the slice up to the
@@ -431,23 +352,5 @@ mod tests {
     fn a_chord_named_with_an_accidental_that_does_not_sound_brings_no_key() {
         let reading = diatonic(chord("F#", Quality::Diminished), key("G", "major"));
         assert_eq!(sign_after_c(None, reading, &[("A", 57), ("C", 60)]), None);
-    }
-
-    #[test]
-    fn the_lowered_seventh_chord_of_a_major_key_points_to_its_subdominant_key() {
-        let (g, c) = (key("G", "major"), key("C", "major"));
-        assert!(is_borrowed_seventh_toward(chord("F", Quality::Major), g, c));
-    }
-
-    #[test]
-    fn a_borrowed_chord_without_the_lowered_seventh_points_nowhere() {
-        let (g, c) = (key("G", "major"), key("C", "major"));
-        assert!(!is_borrowed_seventh_toward(chord("C", Quality::Minor), g, c));
-    }
-
-    #[test]
-    fn the_lowered_seventh_chord_points_to_no_other_key_than_the_subdominant() {
-        let (g, a_minor) = (key("G", "major"), key("A", "minor"));
-        assert!(!is_borrowed_seventh_toward(chord("F", Quality::Major), g, a_minor));
     }
 }

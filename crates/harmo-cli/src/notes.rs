@@ -6,13 +6,12 @@ use harmo::heard::lagged_slice;
 use harmo::pitch::tpc_name;
 use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
-use harmo::score::slicing::{Slice, SliceNote, slice_score_with};
+use harmo::score::slicing::{Slice, SliceNote, slice_score};
 use harmo::score::texture::analysis::StopReason;
 use harmo::score::texture::{TextureAnalysis, Why};
 use std::path::Path;
 
-/// Prints each slice from the first measure named to the last, with its place, metric level and notes, the score
-/// sliced as the settings given say (`--short-measures`, `--grid-times`).
+/// Prints each slice from the first measure named to the last, with its place, metric level and notes.
 /// A note struck with the slice is marked `*`; one held from before is not. With `--texture`, each slice is followed
 /// by the notes the implied voices found there besides the notes sounding, and those a turn's end stops, as found once the
 /// readings of the slice are offered (`--offer-lag`, two quarter notes by default).
@@ -21,7 +20,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     let first = args.positional(1).ok_or("notes needs a first measure")?;
     let last = args.positional(2).unwrap_or(first);
     let score = read_score(Path::new(path))?;
-    let slices = slice_score_with(&score, crate::config::eval_config(args)?.offers.engine.reckoning);
+    let slices = slice_score(&score);
     let index_of = |number: &str| match number {
         "start" => Some(0),
         "end" => score.measures.len().checked_sub(1),

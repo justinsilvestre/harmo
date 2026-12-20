@@ -3,7 +3,6 @@
 //! the same state share the new segment: it opens after the first proposed (`Exits::first_of`), and the others
 //! are kept as its pasts (see `merged`).
 
-use crate::engine::chord::listening::ChangeInPlay;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
 use crate::engine::model::{ChordSegment, HeldBass, KeySegment};
@@ -11,17 +10,15 @@ use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::exits::{Exits, KeyExit, Predecessor, begins_again, restates};
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::listener::chord::{EntryRead, entry_read};
+use crate::engine::search::listener::fires;
 use crate::engine::search::listener::keys::pivot_pending;
 use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::proposals::Opening;
 use crate::engine::search::segment_extension::{held_bass_by_pitch_class, held_bass_into_another_chord};
-use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow};
-use crate::rules::chord::condition::change::unsettled_at_opening;
 use crate::rules::key::opening::rules_out_at;
-use crate::rules::key::sign::{SignTest, is_opening_chord, sign_found, sign_of};
+use crate::rules::key::sign::{SignTest, sign_found, sign_of};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
@@ -59,35 +56,24 @@ impl SignClasses {
     }
 }
 
-/// What `Exits::settled_sign` reads of an opening for one exit (`SettledSigns`).
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
-enum SettledRead {
-    /// The opening's key: after a history with keys in play, or at the start of the piece, where the moment's
-    /// slice is read as well and is the same for every opening.
-    Key(Key),
-    /// The opening's key and chord: at the start of the piece, where the alternative that admits only a tonic or
-    /// dominant opening chord is on.
-    KeyAndChord(Key, Chord),
-}
-
 /// What `Exits::settled_sign` has found at this slice, for each exit asked about and what it read of the opening.
 /// The openings of a slice share keys far more often than readings, so most are answered here.
 #[derive(Default)]
 pub struct SettledSigns {
-    found: Mutex<FastHashMap<(usize, SettledRead), Option<bool>>>,
+    found: Mutex<FastHashMap<(usize, Key), Option<bool>>>,
 }
 
 impl SettledSigns {
     /// Returns what was found for an exit and what it read, if anything was found yet.
-    fn get(&self, read: (usize, SettledRead)) -> Option<Option<bool>> {
+    fn get(&self, read: (usize, Key)) -> Option<Option<bool>> {
         self.lock().get(&read).copied()
     }
 
-    fn insert(&self, read: (usize, SettledRead), settled: Option<bool>) {
+    fn insert(&self, read: (usize, Key), settled: Option<bool>) {
         self.lock().insert(read, settled);
     }
 
-    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(usize, SettledRead), Option<bool>>> {
+    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(usize, Key), Option<bool>>> {
         self.found.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 }
@@ -102,16 +88,11 @@ pub struct MergeClasses {
     /// For each class, the chord its exits' histories last heard, with the bass they hold into a segment of
     /// another chord (`held_bass_into_another_chord`); `None` at the start of the piece.
     basses: Vec<Option<(Chord, Option<HeldBass>)>>,
-    /// For each class, with `listener_change_unsettled`, the change still in play over the chord its exits'
-    /// histories last heard, which the test of an opening after it reads (`unsettled_at_opening`).
-    changes: Vec<Option<ChangeInPlay>>,
 }
 
 impl MergeClasses {
-    fn of(exits: &Exits, entries: Option<&[EntryRead]>, moment: &Moment) -> MergeClasses {
+    fn of(exits: &Exits, entries: &[EntryRead], moment: &Moment) -> MergeClasses {
         let mut basses = Vec::new();
-        let mut changes = Vec::new();
-        let unsettled = is_on(Alternative::ChangeUnsettled);
         let mut index: FastHashMap<_, u32> = FastHashMap::default();
         let mut found: FastHashMap<ChordHypothesisId, Option<(Chord, Option<HeldBass>)>> =
             FastHashMap::default();
@@ -126,31 +107,15 @@ impl MergeClasses {
         let mut class_of = |position: usize, exit: &KeyExit| {
             let chord_hypothesis = exit.chord_hypothesis;
             let bass = bass_of(chord_hypothesis);
-            let change = (unsettled && chord_hypothesis != ChordHypothesisId::NONE)
-                .then(|| moment.layers.chord.get(chord_hypothesis).unit.listening.change)
-                .flatten();
             let pivot = pivot_pending(moment.layers, exit.hypothesis, (moment.slices, moment.index));
-            let read =
-                (exit.memory.map(|memory| memory.play), bass, entries.map(|e| e[position]), pivot, change);
+            let read = (exit.memory.map(|memory| memory.play), bass, entries[position], pivot);
             *index.entry(read).or_insert_with(|| {
                 basses.push(bass);
-                changes.push(change);
                 basses.len() as u32 - 1
             })
         };
         let of: Vec<u32> = exits.keys.iter().enumerate().map(|(p, exit)| class_of(p, exit)).collect();
-        MergeClasses { of, basses, changes }
-    }
-
-    /// Reports whether the histories of a class may not open `chord` at the moment's slice, their change still in
-    /// play (`unsettled_at_opening`).
-    fn unsettled_before(&self, class: usize, chord: Chord, moment: &Moment) -> bool {
-        match (self.basses[class], self.changes[class]) {
-            (Some((before, _)), Some(change)) => {
-                unsettled_at_opening(moment.slices, moment.index, before, change, chord, false)
-            }
-            _ => false,
-        }
+        MergeClasses { of, basses }
     }
 
     /// Returns the bass that the histories of a class hold into a segment of `chord` (`held_bass_by_pitch_class`).
@@ -161,9 +126,8 @@ impl MergeClasses {
 
 /// What histories must share to be merged at an opening in the search: the state
 /// they leave, what the test of a new chord's entry reads of them, what the tests of keys read of the keys in
-/// play before the opening (`Exits::keys_before_read`), and whether a change still in play rules the opening out
-/// after them (`unsettled_at_opening`).
-type MergedBy = (Option<ListenerState>, Option<EntryRead>, Option<(Option<Key>, bool, Option<Key>)>, bool);
+/// play before the opening (`Exits::keys_before_read`).
+type MergedBy = (Option<ListenerState>, EntryRead, Option<(Option<Key>, bool, Option<Key>)>);
 
 /// The states that the exits leave once one opening's reading opens after them, each found once for
 /// the keys in play and the held bass that make it: within one opening, those are all that `state_of` reads that
@@ -212,6 +176,13 @@ impl Exits {
         )
     }
 
+    /// Prints where a reading opens after an exit only because its history rehears its chord (`listener::rehear`).
+    pub(crate) fn fired_rehearing(&self, position: usize, opening: &Opening, moment: &Moment) {
+        let start = self.keys[position].segment.map_or(moment.index, |segment| segment.heard.start as usize);
+        let at = moment.slices[moment.index].start;
+        fires::print("rehear", moment.slices[start].start, at, Some(opening.reading.function.key));
+    }
+
     /// Finds the parents of a new reading, one for each state left by the histories that admit it,
     /// each with the other histories that leave its state as branches, best first.
     pub fn parents_by_state(
@@ -221,7 +192,6 @@ impl Exits {
         moment: &Moment,
         (rules, config): (&RuleSet, &Config),
     ) -> Vec<(Predecessor, Vec<KeyHypothesisId>)> {
-        let needs_sign = config.key_entry_sign;
         let may_open = |p: usize| !begins_again_traced(self.keys[p].segment.as_ref(), opening, moment);
         let mut admitted: Vec<bool> = vec![false; self.keys.len()];
         let classes = self.sign_classes.get_or_init(|| SignClasses::of(self));
@@ -232,17 +202,23 @@ impl Exits {
                 let mut sign_in_notes =
                     || *in_notes.get_or_insert_with(|| self.sign_in_notes(first, opening, moment));
                 let settled = || self.remembered_settled_sign(first, opening, moment);
-                if needs_sign && !settled().unwrap_or_else(&mut sign_in_notes) {
+                if !settled().unwrap_or_else(&mut sign_in_notes) {
                     continue;
                 }
                 for &p in members.iter().filter(|&&p| may_open(p)) {
-                    admitted[p] = self.leads_in(p, opening, rules) && self.ends_pedals(p, opened, moment);
+                    let leads_in = self.leads_in(p, opening, rules);
+                    let rehears = self.rehears(p);
+                    let gives_way = || self.ends_pedals(p, opened, moment);
+                    admitted[p] = leads_in && (rehears || gives_way());
+                    if leads_in && rehears && fires::is_on() && !gives_way() {
+                        self.fired_rehearing(p, opening, moment);
+                    }
                 }
             }
         }
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut by_state: FastHashMap<MergedBy, usize> = FastHashMap::default();
-        let entries = config.chord_entry.then(|| self.entries_read(moment));
+        let entries = self.entries_read(moment);
         let mut states = StatesAfter { exits: self, opening, opened, moment, found: FastHashMap::default() };
         let classes = self.merge_classes.get_or_init(|| MergeClasses::of(self, entries, moment));
         let mut group_of_class: Vec<usize> = vec![usize::MAX; classes.basses.len()];
@@ -250,11 +226,10 @@ impl Exits {
             let fresh = groups.len();
             let class = classes.of[position] as usize;
             if group_of_class[class] == usize::MAX {
-                let entry = entries.map(|entries| entries[position]);
+                let entry = entries[position];
                 let read = self.keys_before_read(position, opening, moment);
                 let state = states.of(position, classes.held_bass_into(class, opened.chord));
-                let unsettled = classes.unsettled_before(class, opened.chord, moment);
-                group_of_class[class] = *by_state.entry((state, entry, read, unsettled)).or_insert(fresh);
+                group_of_class[class] = *by_state.entry((state, entry, read)).or_insert(fresh);
             }
             let group = group_of_class[class];
             if group == fresh {
@@ -320,9 +295,9 @@ impl Exits {
     }
 
     /// Returns what `settled_sign` returns, found once at the slice for each exit and what it reads of the
-    /// opening (`SettledRead`). This assumes that one `Exits` is read at one moment only.
+    /// opening's key. This assumes that one `Exits` is read at one moment only.
     fn remembered_settled_sign(&self, position: usize, opening: &Opening, moment: &Moment) -> Option<bool> {
-        let read = (position, self.settled_sign_read(position, opening));
+        let read = (position, opening.reading.function.key);
         if let Some(settled) = self.settled_signs.get(read) {
             return settled;
         }
@@ -331,31 +306,15 @@ impl Exits {
         settled
     }
 
-    /// Returns what `settled_sign` reads of the opening for the history of one exit.
-    fn settled_sign_read(&self, position: usize, opening: &Opening) -> SettledRead {
-        let (reading, key) = (opening.reading, opening.reading.function.key);
-        match self.keys[position].memory.is_none() && is_on(Alternative::OpeningTonicDominant) {
-            true => SettledRead::KeyAndChord(key, reading.chord),
-            false => SettledRead::Key(key),
-        }
-    }
-
     /// Reports what `has_sign` reports where the history alone settles it, or `None` where the notes must be
     /// searched for a sign.
     fn settled_sign(&self, position: usize, opening: &Opening, moment: &Moment) -> Option<bool> {
         let exit = &self.keys[position];
         let key = opening.reading.function.key;
         if exit.memory.is_none() {
-            if is_on(Alternative::OpeningTonicDominant) {
-                return Some(is_opening_chord(opening.reading.chord, key));
-            }
             return Some(!rules_out_at(key, moment.slices, moment.index));
         }
-        let holds = |memory: &KeyMemory| match is_on(Alternative::LocalNeedsSign) {
-            true => memory.play.established.tonic == key.tonic,
-            false => memory.play.holds(key),
-        };
-        exit.memory.as_ref().is_some_and(holds).then_some(true)
+        exit.memory.as_ref().is_some_and(|memory| memory.play.holds(key)).then_some(true)
     }
 
     /// Reports whether a sign in the notes brings the opening's key into play after the history of one exit, from

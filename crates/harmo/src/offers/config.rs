@@ -15,7 +15,8 @@ pub struct OfferConfig {
     /// Which readings are left out of those offered (see `offer::filter`).
     pub offer_filter: OfferFilter,
     /// Whether a common chord is offered in the key its interpretation turns to after the moment, before the sign
-    /// of that key (`offer.common_chord_before_sign`).
+    /// of that key (`offer.common_chord_before_sign`, decision 6). Always on; no setting names it. It is the hook of
+    /// `harmo probe-added-keys`, which turns it off to attribute the keys offered to that rule.
     pub common_chord_before_sign: bool,
     /// Puts the states and pasts of each offering pool in another order, given by this seed, before anything is
     /// offered from it; the checks take the hypotheses held in another order (`slice_offers` in harmo-bench). A test

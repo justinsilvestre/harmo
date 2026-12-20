@@ -96,6 +96,8 @@ impl PartialEq for Culprit {
     }
 }
 
+impl Eq for Culprit {}
+
 /// Whether the reading's chord could be proposed at a slice up to the moment.
 #[derive(Clone, Debug)]
 pub struct Proposal {
@@ -152,6 +154,8 @@ pub struct Tried {
     /// Where no sign was heard: for each key it holds, the tests of a sign of the reading's key made from it and
     /// whether each passed (`rules::key::sign::sign_found`).
     pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,
+    /// Whether the notes rule out the chord it holds, so that it rehears its chord here (`listener::rehear`).
+    pub rehears: bool,
 }
 
 /// The keys an interpretation holds, and since where, as its own history shows.
@@ -285,9 +289,6 @@ pub struct Record {
     pub(super) pending_left: Vec<Option<LeftAt>>,
     /// Whether the notes bear out any reading of the moment, as the offering judged.
     pub any_borne_out: Option<bool>,
-    /// Where the notes bear out no reading of the moment, whether they bear out any as far as they go, its bass and
-    /// root heard (`Alternative::OfferByRoot`).
-    pub any_by_root: Option<bool>,
     /// The hypotheses stored after the last slice recorded that follow the reading on.
     pub(super) carriers: HashSet<KeyHypothesisId>,
     /// Whether each hypothesis held at the slice being recorded follows the reading on, until it is stored.
@@ -321,7 +322,6 @@ impl Record {
             left_by: std::collections::HashMap::new(),
             pending_left: Vec::new(),
             any_borne_out: None,
-            any_by_root: None,
             carriers: HashSet::new(),
             pending_carriers: Vec::new(),
             noted: Vec::new(),

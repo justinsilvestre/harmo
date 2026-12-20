@@ -165,10 +165,6 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Ruled::ChangeByLeap,
         Ruled::ChangeAfterRest,
         Ruled::ChangeNotReturned,
-        Ruled::ChangeOutlasts,
-        Ruled::ChangeOverRoot,
-        Ruled::TonicBass,
-        Ruled::ChangeUnsettled,
     ];
     let fates = [
         Fate::Held,
@@ -187,7 +183,6 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Sign::TonicSixFour,
         Sign::TonicAfterDominant,
         Sign::Direct,
-        Sign::RelativeDominant,
         Sign::Subtonic,
         Sign::AugmentedSixth,
     ];
@@ -202,7 +197,6 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
             conditions::LOCAL_REPLACED,
             conditions::LOCAL_ENDED,
             conditions::NONE_BORNE_OUT,
-            conditions::BY_ROOT,
             conditions::KEY_HELD,
         ]);
     let highest = decisions_in_design();
@@ -548,21 +542,6 @@ fn a_reading_offered_says_its_notes_sound_only_where_the_notes_bear_out_some_rea
             let line = offered_because(&traced, music).unwrap();
             assert!(line.contains("the notes bear out no reading of"), "{line}");
             assert!(line.contains("have not all sounded") && !line.contains(" sound "), "{line}");
-            assert!(line.ends_with("· decision 24 · offer::pool::leave_out_pasts_sharpened"), "{line}");
-            // With `listener_offer_by_root`, where no reading over the bass heard has its root sounded either, the
-            // offering still leaves none out, and the trace says so.
-            traced.record.any_by_root = Some(false);
-            let line = offered_because(&traced, music).unwrap();
-            assert!(line.contains("nor any reading over the bass heard whose root has sounded"), "{line}");
-            assert!(line.contains("every reading whose key is in force is offered"), "{line}");
-            // Where some is, only those are offered, and the trace names the bass and root that sound.
-            traced.record.any_by_root = Some(true);
-            let line = offered_because(&traced, music).unwrap();
-            assert!(line.contains("the chord's bass and root, ") && line.contains(" sound "), "{line}");
-            assert!(
-                line.contains("whose root has sounded are offered") && !line.contains("every reading"),
-                "{line}"
-            );
             assert!(line.ends_with("· decision 24 · offer::pool::leave_out_pasts_sharpened"), "{line}");
             checked += 1;
         }

@@ -1,28 +1,11 @@
 //! Cuts a score into "salami slices": maximal spans during which no note starts or stops.
 
-use super::meter::{ShortMeasures, metric_level_among};
+use super::meter::metric_level;
 use super::model::{KeySignature, Measure, Note, Offset, Score};
 use crate::pitch::Tpc;
 use serde::Serialize;
 
 const EPSILON: f64 = 1e-6;
-/// The number of steps per quarter note of the grid on which `Reckoning::grid_times` places slice times: a power
-/// of two, so that a time on it plus a written duration that is a binary fraction stays on it exactly, and fine
-/// enough that a time moves far less than `EPSILON`.
-const GRID: f64 = (1u64 << 24) as f64;
-
-/// How the slicing reckons the score's time and metre. The default reckons them as `metric_level` and the score's
-/// reader give them.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Reckoning {
-    /// Which short measures are measured from their end, as upbeats.
-    pub short_measures: ShortMeasures,
-    /// Places every slice time on a fixed fine grid. The score's reader sums written durations as floating-point
-    /// numbers, so that the same written distance between two times can come out a little more or less than
-    /// written (two quarter notes as 2.00000000000003, after triplets), and a comparison with a written distance
-    /// goes the wrong way. On the grid, two times a written binary-fraction distance apart are that distance apart.
-    pub grid_times: bool,
-}
 
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct SliceNote {
@@ -74,13 +57,8 @@ impl Slice {
 
 /// Slices the score at every note onset, note release and barline.
 pub fn slice_score(score: &Score) -> Vec<Slice> {
-    slice_score_with(score, Reckoning::default())
-}
-
-/// Slices the score as `slice_score` does, reckoning its time and metre as `reckoning` says.
-pub fn slice_score_with(score: &Score, reckoning: Reckoning) -> Vec<Slice> {
-    let times = breakpoints(score, reckoning.grid_times);
-    let level_at = |time: Offset| level_at(&score.measures, time, reckoning.short_measures);
+    let times = breakpoints(score);
+    let level_at = |time: Offset| level_at(&score.measures, time);
     let mut order: Vec<usize> = (0..score.notes.len()).collect();
     order.sort_by(|&a, &b| score.notes[a].onset.total_cmp(&score.notes[b].onset));
     let mut next = 0;
@@ -100,13 +78,10 @@ pub fn slice_score_with(score: &Score, reckoning: Reckoning) -> Vec<Slice> {
     slices
 }
 
-fn breakpoints(score: &Score, grid_times: bool) -> Vec<Offset> {
+fn breakpoints(score: &Score) -> Vec<Offset> {
     let note_times = score.notes.iter().flat_map(|n| [n.onset, n.onset + n.duration]);
     let barlines = score.measures.iter().map(|m| m.start).chain([score.end()]);
     let mut times: Vec<Offset> = note_times.chain(barlines).filter(|&t| t <= score.end() + EPSILON).collect();
-    if grid_times {
-        times.iter_mut().for_each(|time| *time = (*time * GRID).round() / GRID);
-    }
     times.sort_by(f64::total_cmp);
     times.dedup_by(|a, b| (*a - *b).abs() < EPSILON);
     times
@@ -167,9 +142,9 @@ fn mark_later_endings(slices: &mut [Slice], score: &Score) {
     }
 }
 
-fn level_at(measures: &[Measure], time: Offset, short: ShortMeasures) -> u8 {
+fn level_at(measures: &[Measure], time: Offset) -> u8 {
     let index = measure_at(measures, time);
-    measures.get(index).map_or(0, |m| metric_level_among(measures, index, time - m.start, short))
+    measures.get(index).map_or(0, |m| metric_level(m, time - m.start))
 }
 
 /// Returns the index of the measure containing a time.

@@ -202,6 +202,11 @@ fn unproposed_says(
              past the half note it looks ahead"
                 .to_string()
         }
+        Unproposed::StatesTriad => {
+            "and the notes there already state a whole triad over its root, so the voices that move go on to the \
+             next chord rather than resolve into it"
+                .to_string()
+        }
         Unproposed::ResolvesElsewhere => {
             "and the notes its voices move into do not make this chord over its bass".to_string()
         }
@@ -698,6 +703,14 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         cited(&proposed)
     );
     let mut steps = vec![sentence];
+    if opening.tried.iter().any(|(t, _)| t.outcome.is_none() && t.rehears) {
+        let sentence = format!(
+            "  {}: in some interpretations the notes rule out the chord held before, so they hear it give way here, \
+             in the keys they hold",
+            music.place(opening.slice)
+        );
+        steps.push(line(&sentence, &c::REHEARD));
+    }
     for (outcome, count) in kept {
         match outcome {
             None => {}
@@ -1078,9 +1091,6 @@ fn signs_missing(
                     SignTest::PointOfModulation if is_diatonic_chord(chord, key) => "POINT".to_string(),
                     SignTest::PointOfModulation => {
                         format!("{chord_name} is not a chord of {name}'s own scale")
-                    }
-                    SignTest::AugmentedSixth => {
-                        format!("{chord_name} is no augmented sixth chord leading to {name}'s dominant")
                     }
                     SignTest::TonicSixFour if !is_tonic => continue,
                     SignTest::TonicSixFour if target.bass() != key.tonic + 1 => continue,
@@ -1501,37 +1511,15 @@ fn offer_clause(
 ) -> (String, Condition) {
     let label = &record.target.reading;
     let notes = identifying_notes(label);
-    let (sound, condition) = match (record.any_borne_out, record.any_by_root) {
-        (Some(false), Some(true)) => {
-            let mut notes = vec![words::pitch(label.bass())];
-            let root = words::pitch(label.chord().root);
-            if !notes.contains(&root) {
-                notes.push(root);
-            }
-            (
-                format!(
-                    "the chord's bass and root, {}, sound {borne}; the notes bear out no reading of {at} in full, so \
-                     the readings over the bass heard whose root has sounded are offered, and the notes not yet heard \
-                     are what is open",
-                    listed(&notes)
-                ),
-                words::stated(c::BY_ROOT),
-            )
-        }
-        (Some(false), by_root) => {
-            let nor = match by_root {
-                Some(false) => " nor any reading over the bass heard whose root has sounded",
-                _ => "",
-            };
-            (
-                format!(
-                    "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
-                     reading of {at}{nor}, so they leave none out, and every reading whose key is in force is offered",
-                    listed(&notes)
-                ),
-                words::stated(c::NONE_BORNE_OUT),
-            )
-        }
+    let (sound, condition) = match record.any_borne_out {
+        Some(false) => (
+            format!(
+                "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
+                     reading of {at}, so they leave none out, and every reading whose key is in force is offered",
+                listed(&notes)
+            ),
+            words::stated(c::NONE_BORNE_OUT),
+        ),
         _ => (
             format!("the chord's bass and identifying notes, {}, sound {borne}", listed(&notes)),
             words::stated(c::BORNE_OUT),

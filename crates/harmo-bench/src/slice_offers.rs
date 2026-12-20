@@ -107,17 +107,30 @@ pub fn offers_by_frame(
     count: usize,
     config: &EvalConfig,
 ) -> Vec<Vec<Offer>> {
+    offers_and_places_by_frame(analysis, slices, count, config).0
+}
+
+/// Returns what `offers_by_frame` returns, and for each reading offered the place of the reading it is an option of
+/// (`offered_readings_at`).
+pub fn offers_and_places_by_frame(
+    analysis: &Analysis,
+    slices: &[Slice],
+    count: usize,
+    config: &EvalConfig,
+) -> (Vec<Vec<Offer>>, Vec<Vec<usize>>) {
     let frames = first_frames(slices, count);
     let reach = config.judging().pivot_frames + 1;
-    let per_slice: Vec<Vec<Offer>> = (0..slices.len())
+    let (offers, places): (Vec<Vec<Offer>>, Vec<Vec<usize>>) = (0..slices.len())
         .map(|at| {
             let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
             let offered = offered_given_at(analysis, slices, at, &config.offers);
             let mut paths = HeldPaths::new(heard, analysis, (&frames, reach));
-            offered.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect()
+            let places = offered.iter().map(|&(_, _, place)| place).collect();
+            (offered.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect(), places)
         })
-        .collect();
-    crate::runner::slice_values_by_frame(slices, count, &per_slice)
+        .unzip();
+    use crate::runner::slice_values_by_frame;
+    (slice_values_by_frame(slices, count, &offers), slice_values_by_frame(slices, count, &places))
 }
 
 /// Puts the items in another order, the same for the same seed: a test of the checks lists the readings offered so,

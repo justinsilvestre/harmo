@@ -41,12 +41,9 @@ pub fn reading_of(state: &ListenerState, segment: &ChordSegment) -> Option<Readi
     Some((chord_reading(state), bass_reading(state, segment), keys))
 }
 
-/// Returns the local tonic the state's reading is paired with: the one in play, or, with the local tonics held as
-/// one set, the one the chord reading points to, named in it or applied to it.
+/// Returns the local tonic the state's reading is paired with: the one the chord reading points to, named in it or
+/// applied to it, among the local tonics held as one set.
 pub fn local_of(state: &ListenerState) -> Option<Key> {
-    if !super::merge::is_key_set() {
-        return state.play.in_play();
-    }
     let pointed = state.function.tonicized.unwrap_or(state.function.key);
     state.play.locals.keys().find(|key| key.tonic == pointed.tonic)
 }

@@ -6,7 +6,6 @@
 //! may hold are those whose scale holds the notes heard, until a sign settles one.
 
 pub mod allowances;
-pub mod alternative;
 pub mod answers;
 pub mod bass;
 pub mod begin_census;
@@ -22,6 +21,7 @@ pub mod merge;
 pub mod opening;
 pub mod order;
 pub mod reading;
+pub mod rehear;
 pub mod state;
 pub mod trace;
 pub mod watch;

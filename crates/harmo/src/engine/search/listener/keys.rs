@@ -23,7 +23,6 @@ use super::opening::Stated;
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::KeyPlay;
 use crate::rules::key::mode::holds_mode;
@@ -88,11 +87,8 @@ fn is_in_play(
     let (key, after) = (state.function.key, state.play);
     let start = pending.segment(hypothesis).heard.start as usize;
     let opens = start == index;
-    let judged_at_opening = is_on(Alternative::KeyJudgedAtOpening);
     let names = |play: &KeyPlay| names_in_mode(play, key, (slices, index));
-    let held_before = (opens || judged_at_opening)
-        && names(before)
-        && !(ends_span(before, after, key) && !is_on(Alternative::NameInKeyEnded));
+    let held_before = opens && names(before) && !ends_span(before, after, key);
     if before.opening && !after.opening {
         return names(&after);
     }
@@ -103,7 +99,7 @@ fn is_in_play(
         }
         return held;
     }
-    if (!opens && judged_at_opening) || before.opening || after.opening || held_before || names(&after) {
+    if before.opening || after.opening || held_before || names(&after) {
         return true;
     }
     let held = after.established;
@@ -146,7 +142,7 @@ fn leaves_pivot_unborne(moment: &Moment, (hypothesis, (state, _)): &Stated) -> b
 /// the sign of that key ahead keeps it named in, as a common chord before the sign (decision 6), which the chord
 /// after it must bear out. `None` for a chord named in a key in play, or while no key is held.
 pub fn pivot_pending(layers: &Layers, last: KeyHypothesisId, at: (&[Slice], usize)) -> Option<Key> {
-    if last == KeyHypothesisId::NONE || is_on(Alternative::PivotUnborne) {
+    if last == KeyHypothesisId::NONE {
         return None;
     }
     let segment = layers.segment(last);
@@ -169,9 +165,6 @@ fn opens_after(hypothesis: &PendingKeyHypothesis) -> bool {
 /// Reports whether a key in play names chords in `key`'s mode at slice `index`: its tonic is the tonic of a key in
 /// play, in that key's mode or in the other mode where that mode has taken over (`rules::key::mode`).
 fn names_in_mode(play: &KeyPlay, key: Key, (slices, index): (&[Slice], usize)) -> bool {
-    if is_on(Alternative::ModeByTonic) {
-        return play.holds(key);
-    }
     let mut keys = std::iter::once(play.established).chain(play.locals.keys());
     keys.any(|in_play| in_play.tonic == key.tonic && holds_mode(key, in_play, slices, index))
 }

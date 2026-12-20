@@ -20,7 +20,6 @@
 //!   p. 121); at K's tonic after its dominant, the sign by which any key comes in; or at a cadence in K.
 
 use crate::engine::model::Category;
-use crate::engine::search::listener::alternative::{Alternative, is_on};
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::mode::{major_third_pending, third_raised};
@@ -104,14 +103,10 @@ pub enum Sign {
     TonicSixFour,
     TonicAfterDominant,
     Direct,
-    RelativeDominant,
     /// The major key on a minor key's lowered seventh, at its leading tone, the minor key's raised sixth.
     Subtonic,
     /// The key whose dominant an augmented sixth chord leads to.
     AugmentedSixth,
-    /// The subdominant key of a major key held, at a chord the key held reads only as borrowed by way of its lowered
-    /// seventh degree (`listener_alt_lowered_seventh`).
-    LoweredSeventh,
 }
 
 /// Returns the key that a sign brings into play beside `held` and `local`, with the sign, if one does.
@@ -127,10 +122,8 @@ pub fn sign_of_new_key(
         (tonic_six_four(held, heard), Sign::TonicSixFour),
         (tonic_after_dominant(held, local, lead, heard), Sign::TonicAfterDominant),
         (direct(held, heard), Sign::Direct),
-        (relative_dominant(held, heard), Sign::RelativeDominant),
         (subtonic(held, local, lead, heard), Sign::Subtonic),
         (augmented_sixth(held, heard), Sign::AugmentedSixth),
-        (lowered_seventh(held, heard), Sign::LoweredSeventh),
     ];
     signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
 }
@@ -149,18 +142,6 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
     let mut goals = readings.iter().filter(|f| f.category == Category::Applied).filter_map(|f| f.tonicized);
     let goal = goals.next()?;
     goals.all(|other| other.tonic == goal.tonic).then_some(goal)
-}
-
-/// Returns the subdominant key of a major key held, with the trial setting `listener_alt_lowered_seventh`, at a chord
-/// diatonic in it that the key held reads only as borrowed by way of its lowered seventh degree, its notes foreign
-/// to the key held sounding (`sign::is_borrowed_seventh_toward`): the chord functions more naturally in the
-/// subdominant key, "the first chord that seems to be functioning more naturally in the second key than in the
-/// first one" (Kostka, Payne and Almén 2023, p. 304).
-fn lowered_seventh(held: Key, heard: &Heard) -> Option<Key> {
-    let key = Key::new(held.tonic - 1, Mode::Major);
-    let foreign = sounds_foreign_members(heard.chord, held, heard.slices, heard.index);
-    let points = is_on(Alternative::LoweredSeventhPoints) && foreign;
-    (points && crate::rules::key::sign::is_borrowed_seventh_toward(heard.chord, held, key)).then_some(key)
 }
 
 /// Returns the key whose dominant an augmented sixth chord leads to, where the augmented sixth itself, the raised
@@ -193,7 +174,7 @@ pub fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
 /// p. 304).
 fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
     let key = tonic_triad_key(heard)?;
-    let foreign_leading_tone = !held.is_scale_tone(key.tonic + 5) || relative_unmarked(held, key);
+    let foreign_leading_tone = !held.is_scale_tone(key.tonic + 5);
     let resolves = resolves_to_dominant(key, heard.slices, heard.index);
     (heard.bass == key.tonic + 1 && foreign_leading_tone && resolves).then_some(key)
 }
@@ -206,7 +187,7 @@ fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
 fn tonic_after_dominant(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
     let (key, lead) = (tonic_triad_key(heard)?, lead?);
     let off_tonic = lead.root != held.tonic && local.is_none_or(|local| lead.root != local.tonic);
-    let diatonic = lead.diatonic && !is_on(Alternative::DiatonicDominantSign);
+    let diatonic = lead.diatonic;
     let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
     (lead.goal == key.tonic && off_tonic && (relative || !diatonic)).then_some(key)
 }
@@ -219,19 +200,7 @@ fn direct(held: Key, heard: &Heard) -> Option<Key> {
     let foreign = sounds_foreign_members(heard.chord, held, heard.slices, heard.index)
         && !is_diatonic(heard.chord, held);
     let key = tonic_triad_key(heard)?;
-    let unmarked = relative_unmarked(held, key);
-    (starts_phrase && (unmarked || foreign && interpret(held, heard.chord).is_empty())).then_some(key)
-}
-
-/// Returns the relative major of a minor key held, where the trial of decision 8's alternative brings it in at its
-/// dominant, a major triad or dominant seventh on the subtonic, its root and third heard, as any key's applied
-/// dominant brings it in.
-fn relative_dominant(held: Key, heard: &Heard) -> Option<Key> {
-    let relative = Key::new(held.tonic - 3, Mode::Major);
-    let dominant = matches!(heard.chord.quality, Quality::Major | Quality::DominantSeventh)
-        && heard.chord.root == relative.tonic + 1
-        && heard.members & 0b11 == 0b11;
-    (dominant && relative_unmarked(held, relative)).then_some(relative)
+    (starts_phrase && foreign && interpret(held, heard.chord).is_empty()).then_some(key)
 }
 
 /// Returns the major key on the lowered seventh of the minor key held or in play, where the notes use the minor
@@ -272,14 +241,6 @@ fn raised_sixth_rises_to(from: Tpc, to: Tpc, slices: &[Slice], index: usize) -> 
     })
 }
 
-/// Reports whether the trial of decision 8's alternative waives, for this key, the notes foreign to the key held
-/// that a sign of a key needs: the key is the relative major of the minor key held.
-fn relative_unmarked(held: Key, key: Key) -> bool {
-    is_on(Alternative::RelativeAnySign)
-        && held.mode == Mode::Minor
-        && key == Key::new(held.tonic - 3, Mode::Major)
-}
-
 /// Reports whether the music goes on in the key held, ending the span of the key in play: a chord the key held has
 /// and the key in play lacks, its notes foreign to the key in play sounding, or the key held's tonic after a
 /// dominant of it whose root is not the tonic of the key in play.
@@ -305,17 +266,14 @@ pub fn cadence(lead: Option<Lead>, heard: &Heard) -> Option<Key> {
 /// key in play minor, as the Picardy third or V/iv (`picardy_over` says when the major has taken over instead): "the
 /// third of a tonic chord is raised" (Burstein and Straus 2016, p. 399).
 pub fn settle_mode(local: Key, heard: &Heard) -> Key {
-    let picardy = local.mode == Mode::Minor
-        && !is_on(Alternative::PicardyMajor)
-        && third_raised(local.tonic, heard.slices, heard.index);
+    let picardy = local.mode == Mode::Minor && third_raised(local.tonic, heard.slices, heard.index);
     match triad_mode(local, heard) {
         key if picardy && key.mode == Mode::Major => local,
         key => key,
     }
 }
 
-/// Returns the key in play with the mode of its tonic triad, where that sounds, whichever its mode: the mode the
-/// trial of the alternative (`Alternative::PicardyMajor`) settles.
+/// Returns the key in play with the mode of its tonic triad, where that sounds, whichever its mode.
 pub fn triad_mode(local: Key, heard: &Heard) -> Key {
     tonic_triad_key(heard).filter(|key| key.tonic == local.tonic).unwrap_or(local)
 }
@@ -332,7 +290,6 @@ pub fn triad_mode(local: Key, heard: &Heard) -> Key {
 /// triad holds, has sounded since.
 pub fn picardy_over(local: Key, heard: &Heard) -> Key {
     let turns = local.mode == Mode::Minor
-        && !is_on(Alternative::PicardyMajor)
         && heard.chord.root != local.tonic
         && major_third_pending(local.tonic, heard.slices, heard.index);
     match turns {

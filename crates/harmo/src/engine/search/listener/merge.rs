@@ -1,6 +1,6 @@
 //! One hypothesis per listener state: the first proposed of those that leave a state is held, and the others are
 //! kept as its pasts (principle 5 of docs/design/listener-state.md). No score decides which: the search that holds a
-//! listener state computes none ("What the model leaves unranked"). With `Config::listener_key_set`, hypotheses
+//! listener state computes none ("What the model leaves unranked"). Hypotheses
 //! whose states differ only in their local tonic are one, and the state held holds the local tonics of all as one
 //! set (decision 18).
 
@@ -12,27 +12,10 @@ use crate::engine::merged::merge_key;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::{KeyPlay, Locals};
-use std::sync::atomic::{AtomicBool, Ordering};
 
-static KEY_SET: AtomicBool = AtomicBool::new(false);
-
-/// Sets whether the local tonics are held as one set, for the whole process, as the search starts.
-pub fn set_key_set(on: bool) {
-    KEY_SET.store(on, Ordering::Relaxed);
-}
-
-/// Reports whether the local tonics are held as one set.
-pub fn is_key_set() -> bool {
-    KEY_SET.load(Ordering::Relaxed)
-}
-
-/// Returns what tells the state apart from others: all of it, or, with the local tonics held as one set, all but
-/// its local tonics.
+/// Returns what tells the state apart from others: all of it but its local tonics, which are held as one set.
 pub fn identity(state: &ListenerState) -> ListenerState {
-    match is_key_set() {
-        true => ListenerState { play: KeyPlay { locals: Locals::none(), ..state.play }, ..*state },
-        false => *state,
-    }
+    ListenerState { play: KeyPlay { locals: Locals::none(), ..state.play }, ..*state }
 }
 
 /// A hypothesis held for its state, with the pasts merged into it.
