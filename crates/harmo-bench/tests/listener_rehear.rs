@@ -40,7 +40,7 @@ fn c_minor_stays_offered_at_m55_of_madrigal_3_20() {
 /// Whether a reading that `wanted` accepts is offered once settled at the slice that begins at `(bar, beat)` of the
 /// piece, heard up to the bar `until`; `None` without the corpus.
 fn offered(id: &str, until: &str, (bar, beat): (&str, f64), wanted: &dyn Fn(&Label) -> bool) -> Option<bool> {
-    let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
+    let manifest = Manifest::load(Path::new("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
     let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;

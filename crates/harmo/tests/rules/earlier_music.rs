@@ -33,10 +33,10 @@ fn the_rules_still_computing_from_earlier_music_are_listed() {
 /// Returns the paths, relative to the rules folder, of the rule files whose code, outside their tests, reads
 /// earlier music.
 fn files_reading_earlier_music() -> BTreeSet<String> {
-    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/rules");
+    let folder = Path::new("src/rules");
     let mut names = BTreeSet::new();
-    for path in rust_files_in(&folder) {
-        let name = path.strip_prefix(&folder).unwrap().to_string_lossy().replace('\\', "/");
+    for path in rust_files_in(folder) {
+        let name = path.strip_prefix(folder).unwrap().to_string_lossy().replace('\\', "/");
         if !name.ends_with("_tests.rs") && reads_earlier_music(&std::fs::read_to_string(&path).unwrap()) {
             names.insert(name);
         }

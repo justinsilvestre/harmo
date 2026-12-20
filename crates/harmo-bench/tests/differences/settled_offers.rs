@@ -12,10 +12,8 @@ use harmo_bench::practical::Category;
 use harmo_bench::runner::{BenchPiece, EvalConfig, evaluate_piece, now_frames};
 use std::path::Path;
 
-const FIXTURES: [&str; 2] = [
-    concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/cadence.musicxml"),
-    concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/modulation.musicxml"),
-];
+const FIXTURES: [&str; 2] =
+    ["../../tests/fixtures/cadence.musicxml", "../../tests/fixtures/modulation.musicxml"];
 
 /// A fixture piece whose expert labels are the readings the engine holds at once, in reverse order, so that the
 /// readings offered are judged against labels that often differ from them, and some are listed out of order.

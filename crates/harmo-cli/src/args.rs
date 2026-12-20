@@ -112,9 +112,9 @@ mod tests {
 
     /// Returns the names that the source files of the command line read with `has("...")`.
     fn switches_read_in_source() -> Vec<String> {
-        let source_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let source_dir = std::path::Path::new("src");
         let files =
-            rust_files_in(&source_dir).into_iter().filter_map(|path| std::fs::read_to_string(path).ok());
+            rust_files_in(source_dir).into_iter().filter_map(|path| std::fs::read_to_string(path).ok());
         let names = files.flat_map(|text| {
             text.split(".has(\"")
                 .skip(1)
