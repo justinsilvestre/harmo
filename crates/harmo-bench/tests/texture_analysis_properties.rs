@@ -1,5 +1,5 @@
-//! The properties of the texture's analysis (`harmo::score::texture`) that docs/design/listener-state.md gives in
-//! step 1 of the texture's build order, each checked on the real score, and the check that nothing found at a
+//! Properties of the texture's analysis (`harmo::score::texture`, docs/design/listener-state.md,
+//! "Texture"), each checked on the real score at the places below, and the check that nothing found at a
 //! slice depends on notes after its report point. They read the corpus in `data/` and pass without it.
 
 use crate::common::{corpus_manifest, read_piece};

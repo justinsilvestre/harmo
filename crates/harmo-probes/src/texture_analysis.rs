@@ -1,5 +1,5 @@
 //! A probe of the texture's analysis (`harmo::score::texture`) against the main expert's chords, before any chord
-//! condition reads it (docs/design/listener-state.md, build order step 1). At each slice the expert labels with a
+//! condition reads it (docs/design/listener-state.md, "Texture"). At each slice the expert labels with a
 //! triad or seventh chord, and over each of the expert's chords as a whole, it counts, for the notes sounding and
 //! for the notes found: how often the expert's triad is whole, how often a
 //! triad outside the expert's chord is whole, how often the lowest note is the expert's bass, and how often a note
