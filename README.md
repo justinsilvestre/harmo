@@ -49,7 +49,7 @@ cargo build --release
 
 ## Documentation
 
-**Start here.** These parts, about 4,000 words, are enough to begin improving the engine:
+**Start here.** These parts, about 3,500 words, are enough to begin improving the engine:
 - [AGENTS.md](AGENTS.md): *writing style* and *code comments*, which apply to everything written here, docs and commit messages included.
 - [Terms](#terms), above.
 - [docs/workflow.md](docs/workflow.md): how the engine is improved.
