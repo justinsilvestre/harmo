@@ -32,5 +32,9 @@ name = "listener_rehear"
 path = "tests/listener_rehear.rs"
 
 [[test]]
+name = "listener_resolve_in_chord"
+path = "tests/listener_resolve_in_chord.rs"
+
+[[test]]
 name = "resolution_over_triad"
 path = "tests/resolution_over_triad.rs"

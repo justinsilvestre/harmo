@@ -299,6 +299,9 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
         Outcome::Restated => {
             format!("at {at}, the chord already sounding continues, so it does not begin as a new chord")
         }
+        Outcome::Unresolved => {
+            format!("at {at}, a note outside the chord before it has not yet resolved, so that chord goes on")
+        }
         _ => format!("at {at}, a test kept it out"),
     };
     let condition = match outcome {
@@ -804,6 +807,17 @@ fn kept_out(
         }
         let gone = not_offered(record, &items, music).map(|gone| format!("    {gone}"));
         return [sentence].into_iter().chain(gone).collect();
+    }
+    if outcome == Outcome::Unresolved {
+        let mut owed: Vec<String> = Vec::new();
+        for culprit in tried.iter().filter_map(|(t, _)| t.owed.as_ref()) {
+            let said = music.culprit(culprit);
+            if !owed.contains(&said) {
+                owed.push(said);
+            }
+        }
+        let first = format!("  {who}, {}", words_with(&c::of_outcome(Some(outcome))));
+        return [first].into_iter().chain(owed.into_iter().map(|said| format!("    {said}."))).collect();
     }
     if !matches!(outcome, Outcome::NoSign | Outcome::NotAdmitted) {
         return vec![format!("  {who}, {}", words_with(&c::of_outcome(Some(outcome))))];
