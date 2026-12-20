@@ -72,7 +72,7 @@ fn held(
     chord: Chord,
     settings: &[(&str, f64)],
 ) -> Option<bool> {
-    let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
+    let manifest = Manifest::load(Path::new("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
     let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;

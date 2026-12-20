@@ -31,7 +31,7 @@ fn is_same_chord(a: &Label, b: &Label) -> bool {
 fn the_trace_holds_a_reading_at_the_report_point_where_the_watch_counts_it_held() {
     let mut checked = 0;
     for fixture in ["cadence.musicxml", "modulation.musicxml"] {
-        let path = format!("{}/../../tests/fixtures/{fixture}", env!("CARGO_MANIFEST_DIR"));
+        let path = format!("../../tests/fixtures/{fixture}");
         let score = read_score(Path::new(&path)).unwrap();
         let mut search = search_score(&listener_args(), &score).unwrap();
         search.config = search.config.settled();

@@ -24,7 +24,7 @@ pub const PIECES: [&str; 10] = [
 /// Returns the manifest of the corpus in the workspace's `data/`, which `tools/prepare_corpus.py` writes, if
 /// it is there.
 pub fn corpus_manifest() -> Option<Manifest> {
-    Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()
+    Manifest::load(Path::new("../../data")).ok()
 }
 
 /// Reads the score of the piece `id`.

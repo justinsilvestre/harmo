@@ -58,9 +58,7 @@ fn no_final_hypotheses_leave_nothing_to_report() {
 
 #[test]
 fn the_window_of_a_piece_lies_within_the_piece() {
-    let score =
-        read_score(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/cadence.musicxml")))
-            .unwrap();
+    let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
     let slices = slice_score(&score);
     let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let window = revision_window(&analyze(&slices, &rules, &Config::default()), &slices).unwrap();

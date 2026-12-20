@@ -4,9 +4,7 @@ use harmo::score::slicing::slice_score;
 use std::path::Path;
 
 fn cadence_slices() -> Vec<SliceOutput> {
-    let score =
-        read_score(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/fixtures/cadence.musicxml")))
-            .unwrap();
+    let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
     slices_output(&score, &slice_score(&score))
 }
 
