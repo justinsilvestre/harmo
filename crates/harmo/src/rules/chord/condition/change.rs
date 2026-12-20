@@ -19,10 +19,7 @@
 //! notes above being suspensions or retardations (KPA pp. 198, 211). In each the embellishments resolve over the
 //! chord's own bass. So a change is in play from the first slice until the chord's own members sound without
 //! the other chord's, which settles the chord, and the bass moving first rules the chord out: it never arrived
-//! over its bass. Where every member of the chord sounds at its first slice, the complete harmony has appeared, so
-//! no other chord delays it there and no change is in play: D♯–F♯–A–C struck with E3 over A2 in Beethoven's op. 18
-//! no. 4, ii, m. 126, states vii°7/V, which "resolve[s] in the same way as do primary leading-tone chords" (KPA
-//! p. 276), even though A–C–E sounds with it; the E is judged as a note outside the chord.
+//! over its bass.
 //! Whether the other chord is still stated is read from the notes sounding, struck or held, since a chord held
 //! on has not given way to the one it embellished.
 
@@ -175,18 +172,7 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
 pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
     let bass = context.slice.bass()?;
     let other = another_chord(context.slice, context.chord, false)?;
-    if is_whole(context.slice, context.chord) {
-        if fires::is_on() {
-            fires::print_chord("whole_at_start", context.slice.start, context.chord);
-        }
-        return None;
-    }
     Some(ChangeInPlay { bass: bass.midi, from_start: true, other })
-}
-
-/// Reports whether every member of the chord sounds in the slice, by pitch class.
-fn is_whole(slice: &Slice, chord: Chord) -> bool {
-    chord.members().all(|member| slice.notes.iter().any(|note| pitch_class(note.tpc) == pitch_class(member)))
 }
 
 /// Returns whether the notes of the slice bring `chord` back after the other chord, whose members' pitch
