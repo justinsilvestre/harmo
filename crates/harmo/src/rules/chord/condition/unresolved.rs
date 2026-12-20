@@ -202,7 +202,7 @@ pub fn owed(
     let pending = before.unresolved().filter(|pending| !pending.awaits_next_chord && !pending.pedal);
     pending.into_iter().find_map(|pending| {
         let note = slices[pending.onset].notes[pending.note];
-        if is_upper_pedal(slices, pending.onset, &note) {
+        if is_upper_pedal(slices, pending.onset, &note) || states_no_chord(slices, pending.onset) {
             return None;
         }
         let line = NoteLine::heard_by_listener(slices, pending.onset, &note, until);
@@ -386,7 +386,7 @@ fn judged(
             fires::print("pedal_rest", context.slice.start, context.slice.start, None);
         }
         let upper = kind == NonchordKind::PedalPoint && !is_pedal_bass;
-        let (verdict, resolved) = resolution(context, line, kind);
+        let (verdict, resolved) = resolution(context, (onset, line), kind);
         let why = if upper { Why::UpperPedal } else { Why::Kind(kind, resolved) };
         return (verdict, why);
     }
@@ -396,7 +396,7 @@ fn judged(
     match (line.approach(), line.departure()) {
         (Motion::Leap(_), Motion::Leap(_)) => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
         (Motion::Silence, Motion::Step(_)) => {
-            let (verdict, resolved) = resolution(context, line, NonchordKind::Appoggiatura);
+            let (verdict, resolved) = resolution(context, (onset, line), NonchordKind::Appoggiatura);
             (verdict, Why::AfterRest(resolved))
         }
         (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
@@ -474,7 +474,11 @@ fn ninth_left(context: &ChordSliceContext, line: &NoteLine) -> Option<Verdict> {
 /// A note that
 /// moves on after the chord has changed is not judged by it, nor are the kinds whose resolution is no next note
 /// of the chord: the pedal point, the neighbor group, the anticipation and the embellished suspension.
-fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) -> (Verdict, Resolved) {
+fn resolution(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    kind: NonchordKind,
+) -> (Verdict, Resolved) {
     use NonchordKind::{Anticipation, EmbellishedSuspension, NeighborGroup, PedalPoint};
     if matches!(kind, PedalPoint | NeighborGroup | Anticipation | EmbellishedSuspension) {
         return (Verdict::Explained, Resolved::Unjudged);
@@ -489,7 +493,7 @@ fn resolution(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) 
         (Verdict::NoKind(_), _) => {
             (Verdict::NoKind(NoKind::Resolution(kind, (slice, index))), Resolved::NoKind)
         }
-        (Verdict::Explained, Resolved::ToNonchord) if !names_figure(context, line, kind, &next) => {
+        (Verdict::Explained, Resolved::ToNonchord) if !names_figure(context, (onset, line), kind, &next) => {
             if fires::is_on() {
                 fires::print("resolve_figure", context.slice.start, context.slice.start, None);
             }
@@ -540,7 +544,15 @@ fn moved_to(
 /// the decision on the note a nonchord tone moves to has it (docs/design/listener-state.md, "Contradicts the chord,
 /// by its resolution"); Condit-Schultz et al.'s rule that "a decorative tone cannot decorate another decorative
 /// tone" (2018, p. 69) is a convention of the chorales, as their rules 2–3 are.
-fn names_figure(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind, next: &SliceNote) -> bool {
+fn names_figure(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    kind: NonchordKind,
+    next: &SliceNote,
+) -> bool {
+    if states_no_chord(context.slices, onset) {
+        return true;
+    }
     let level = match line.held {
         true => context.slices[context.start].metric_level,
         false => line.note().onset_level,
