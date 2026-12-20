@@ -35,6 +35,9 @@ pub enum Outcome {
     NotAdmitted,
     /// No sign in the notes brings the reading's key into play after the hypothesis.
     NoSign,
+    /// A note outside the chord of the hypothesis owes a resolution within it, so that chord does not give way
+    /// (`unresolved::ends_resolved`).
+    Unresolved,
     /// The reading opens after another hypothesis whose state differs in what the search's own tests read later:
     /// the keys in play, or what the test of a new chord's entry reads.
     MergedApart,
@@ -145,7 +148,8 @@ impl View<'_> {
         if begins_again(exit.segment.as_ref(), opening) {
             return Some(Outcome::Restated);
         }
-        None
+        (!self.exits.rehears(p) && !self.exits.ends_resolved(p, self.moment, opening.reading.chord))
+            .then_some(Outcome::Unresolved)
     }
 
     /// Counts each merged history whose state differs from its parent's in what the search's own tests read later.

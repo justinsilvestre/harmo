@@ -254,6 +254,13 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
                 "exits::has_sign",
             )
         },
+        Some(Outcome::Unresolved) => condition(
+            "a note outside the chord heard before it owes a resolution within that chord, as a neighbor tone, \
+             suspension, retardation or appoggiatura does, so that chord does not give way before it resolves",
+            Basis::Decision(10),
+            Some("KPA pp. 195–196; B&S pp. 129, 285"),
+            "unresolved::ends_resolved",
+        ),
         Some(Outcome::Restated) => condition(
             "the chord already heard continues, and the reading would begin it again",
             Basis::Decision(20),
