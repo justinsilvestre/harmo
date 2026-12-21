@@ -1,7 +1,9 @@
 //! A bass struck again after a rest prolongs only a chord it sounded under before the rest, and only where the bass
 //! is its root (docs/design/listener-state.md, decision 9), checked on the real score: a chord begun on a lone
 //! melody note while the bass's line rested is not kept over the bass struck again at its old pitch as over a
-//! pedal; a chord the bass sounded under before the rest still is, where the bass is its root.
+//! pedal; a chord the bass sounded under before the rest still is, where the bass is its root. A pedal struck again
+//! after a rest under a new chord is still the bass held, outside the chord over it, and a chord its pitch class makes
+//! with the notes over it does not keep the new chord's root and seventh from counting (decision 30).
 //! It reads the corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
@@ -20,6 +22,8 @@ const K_333_3: &str = "piano-sonatas-mozart-wolfgang-amadeus-k333-3";
 const K_613: &str = "variations-and-grounds-mozart-wolfgang-amadeus-k613";
 const K_279_1: &str = "piano-sonatas-mozart-wolfgang-amadeus-k279-1";
 const OP_59_2_4: &str = "quartets-beethoven-ludwig-van-op059-no2-4";
+const WOO_72: &str = "variations-and-grounds-beethoven-ludwig-van-woo-72";
+const NOVALIS_6: &str = "openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-6-er-besucht-den-klostergarten-und-den-kirchoff-uber-den-letztern-findet-sich-folgendes-gedicht";
 
 /// Line-of-fifths spellings of the roots checked.
 const B_FLAT: i32 = -2;
@@ -28,6 +32,8 @@ const C: i32 = 0;
 const D: i32 = 2;
 const E: i32 = 4;
 const C_SHARP: i32 = 7;
+const B: i32 = 5;
+const A: i32 = 3;
 
 /// K. 283/i, m. 108: the left hand rests on beat 2 under the melody's lone C♯5 and strikes B3–D4–G4 again on its
 /// second half. The C♯ diminished chord begun on the C♯5 is not kept over the B3, which never sounded under it.
@@ -77,6 +83,25 @@ fn e_minor_is_not_kept_over_the_passing_d_struck_again_of_op_59_no_2_iv_m9() {
 fn c_major_is_kept_over_its_own_pedal_after_the_rest_of_op_59_no_2_iv_m286() {
     let chord = Chord::new(C, Quality::Major);
     assert_eq!(held(OP_59_2_4, "288", ("286", 4.5), chord), Some(true));
+}
+
+/// WoO 72, m. 195: over C2–C3 struck on each half bar, the right hand rests on beat 2 with the bass, and B–D–F–A♭
+/// comes on beat 3 over C2–C3 struck again. The C is the pedal held across the rest, a nonchord tone under the
+/// diminished seventh, and the F minor chord C–F–A♭ makes with the pedal does not keep B, the root, from counting:
+/// the diminished seventh on B is offered.
+#[test]
+fn the_diminished_seventh_over_the_pedal_struck_again_is_offered_in_woo_72_m195() {
+    let chord = Chord::new(B, Quality::DiminishedSeventh);
+    assert_eq!(held(WOO_72, "197", ("195", 3.0), chord), Some(true));
+}
+
+/// Reichardt's op. 4 no. 6, m. 9: over the B♭ pedal struck on each beat, the piano strikes E♭3–G♭3–A3 under the
+/// voice's G♭4 and A3, the diminished seventh on A without its C. The E♭ minor chord the B♭ makes with E♭ and G♭
+/// does not keep A, the root, from counting: the diminished seventh on A is offered.
+#[test]
+fn the_diminished_seventh_over_the_b_flat_pedal_is_offered_in_reichardt_op_4_6_m9() {
+    let chord = Chord::new(A, Quality::DiminishedSeventh);
+    assert_eq!(held(NOVALIS_6, "11", ("9", 2.0), chord), Some(true));
 }
 
 /// Whether a reading of `chord` is offered once settled at the slice that begins at `(bar, beat)` of the piece,
