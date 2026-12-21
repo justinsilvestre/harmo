@@ -22,7 +22,7 @@ use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::offered_holders;
-use crate::offers::order::{Moment, Standing, standings};
+use crate::offers::order::{Moment, Standing, groups, standings};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -90,6 +90,9 @@ pub struct JointOfferOutput {
     /// the comparisons decide.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<Standing>,
+    /// Its rank among the readings offered, from 1. Readings that no comparison tells apart share a rank, and are
+    /// listed within it in the order they were found, which expresses no preference.
+    pub rank: usize,
 }
 
 /// A segment that follows an offered reading's segment in the same hypothesis, as heard by then.
@@ -186,7 +189,13 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     let offer = |(hypothesis, label): (KeyHypothesisId, Label)| {
         labelled_offer(context, &moment, (hypothesis, &label))
     };
-    offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect()
+    let mut offers: Vec<JointOfferOutput> =
+        offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect();
+    let standings: Vec<Vec<Standing>> = offers.iter().map(|offer| offer.order.clone()).collect();
+    for (offer, group) in offers.iter_mut().zip(groups(&standings)) {
+        offer.rank = group + 1;
+    }
+    offers
 }
 
 /// Describes `label`, offered from `hypothesis`.
@@ -213,6 +222,7 @@ fn labelled_offer(
         following: following(context, hypothesis, &segment),
         remembered: remembered_output(heard, &segment),
         order: standings(moment, label),
+        rank: 1,
     }
 }
 

@@ -100,13 +100,33 @@ pub enum Figure {
     OrderShare,
     /// The reading held two quarter notes after each moment, by group.
     AtTime,
-    /// The share of the music where a reading among the first k offered is acceptable, for k from 1 to `FIRST_K`:
-    /// whole reading, key alone, chord alone, each for k = 1, 2, 3. Moments whose notes state no chord are left out,
-    /// as in `Acceptable`.
+    /// The share of the music where a reading within the first k ranks of the readings offered is acceptable, readings
+    /// that no comparison of the order tells apart sharing a rank: whole reading, key alone, chord alone, each for
+    /// k = 1, 2, 3. Moments whose notes state no chord are left out, as in `Acceptable`.
+    RankAcceptable,
+    /// The mean number of readings within the first k ranks, for k = 1, 2, 3, over the same moments.
+    RankReadings,
+    /// Per moment at which an acceptable reading is offered, the readings in the ranks before the first rank that
+    /// holds an acceptable one, all poor: whole reading, key alone, chord alone.
+    RankPoorBefore,
+    /// A run shown beside another, at equal numbers of readings: the share of the music where a reading among its
+    /// first n offered is acceptable, n being the number of readings within the other run's first k ranks at each
+    /// moment, in expectation over the orders within this run's ranks (`EqualCounts`).
+    EqualAcceptable,
+    /// The mean number of readings so counted, for k = 1, 2, 3.
+    EqualReadings,
+    /// The expected share of the music where a reading among the first k offered is acceptable, over every order of
+    /// the readings within each rank, all equally likely: whole reading, key alone, chord alone, each for
+    /// k = 1, 2, 3. Moments whose notes state no chord are left out, as in `Acceptable`.
     FirstAcceptable,
-    /// Per moment at which an acceptable reading is offered, the poor readings listed before the first acceptable
-    /// one: whole reading, key alone, chord alone. Moments whose notes state no chord are left out.
+    /// Per moment at which an acceptable reading is offered, the expected number of poor readings listed before the
+    /// first acceptable one, over every order within each rank: whole reading, key alone, chord alone.
     PoorBeforeAcceptable,
+    /// How often a tie decides the first place, for information: the share of the music where the first group of
+    /// readings that the order does not tell apart holds more than one reading, then, for the whole reading, the key
+    /// alone and the chord alone, where it holds both an acceptable reading and one that is not. Moments whose notes
+    /// state no chord are left out.
+    FirstByChance,
 }
 
 /// A ratio of two counts, shown multiplied by `scale`.
@@ -124,6 +144,11 @@ impl Ratio {
 
     pub fn per(part: u64, whole: u64) -> Ratio {
         Ratio { part: part as f64, whole: whole as f64, scale: 1.0 }
+    }
+
+    /// A ratio whose part is an expected count, which need not be whole.
+    pub fn expected(part: f64, whole: u64, scale: f64) -> Ratio {
+        Ratio { part, whole: whole as f64, scale }
     }
 }
 
@@ -202,17 +227,49 @@ impl Figure {
                 let offered = piece.offered?;
                 vec![Ratio::percent(offered.misordered, offered.frames)]
             }
+            Figure::RankAcceptable => {
+                let order = piece.order?;
+                let per_layer = |layer: &[u64; FIRST_K]| layer.map(|part| Ratio::percent(part, order.frames));
+                order.rank_first.iter().flat_map(per_layer).collect()
+            }
+            Figure::RankReadings => {
+                let order = piece.order?;
+                order.rank_readings.iter().map(|&part| Ratio::per(part, order.frames)).collect()
+            }
+            Figure::RankPoorBefore => {
+                let order = piece.order?;
+                (0..3)
+                    .map(|layer| Ratio::per(order.rank_poor_before[layer], order.acceptable[layer]))
+                    .collect()
+            }
+            Figure::EqualAcceptable => {
+                let equal = piece.order?.equal.as_ref()?;
+                let per_layer =
+                    |layer: &[f64; FIRST_K]| layer.map(|part| Ratio::expected(part, equal.frames, 100.0));
+                equal.first.iter().flat_map(per_layer).collect()
+            }
+            Figure::EqualReadings => {
+                let equal = piece.order?.equal.as_ref()?;
+                equal.readings.iter().map(|&part| Ratio::per(part, equal.frames)).collect()
+            }
             Figure::FirstAcceptable => {
                 let order = piece.order?;
                 order
                     .first
                     .iter()
-                    .flat_map(|layer| layer.iter().map(|&part| Ratio::percent(part, order.frames)))
+                    .flat_map(|layer| layer.iter().map(|&part| Ratio::expected(part, order.frames, 100.0)))
                     .collect()
             }
             Figure::PoorBeforeAcceptable => {
                 let order = piece.order?;
-                (0..3).map(|layer| Ratio::per(order.poor_before[layer], order.acceptable[layer])).collect()
+                let per =
+                    |layer: usize| Ratio::expected(order.poor_before[layer], order.acceptable[layer], 1.0);
+                (0..3).map(per).collect()
+            }
+            Figure::FirstByChance => {
+                let order = piece.order?;
+                let chance = order.chance_first.iter().map(|&part| Ratio::percent(part, order.frames));
+                std::iter::once(Ratio::percent(order.tied_first, order.frames)).chain(chance).collect()
             }
             Figure::AtTime => {
                 let practical = piece.practical?;
@@ -222,7 +279,10 @@ impl Figure {
     }
 }
 
-/// The columns of `Figure::FirstAcceptable`, layer by layer.
+/// The columns of `Figure::RankReadings`.
+pub const RANK_COLUMNS: [&str; FIRST_K] = ["k=1", "k=2", "k=3"];
+
+/// The columns of `Figure::FirstAcceptable` and `Figure::RankAcceptable`, layer by layer.
 pub const FIRST_K_COLUMNS: [&str; 3 * FIRST_K] = [
     "whole, k=1",
     "whole, k=2",

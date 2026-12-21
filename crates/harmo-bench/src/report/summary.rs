@@ -3,7 +3,7 @@
 
 use crate::bootstrap::ratio::Values;
 use crate::checks::{CHECKS, Check, ORDER_CHECKS, Role, Verdict};
-use crate::headline::figures::Figure;
+use crate::headline::figures::{FIRST_K_COLUMNS, Figure, RANK_COLUMNS};
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::report::checks::{
     Decision, Judged, check_decimals, decide, judge_check, judged_collections, order_note, print_no_verdict,
@@ -19,7 +19,7 @@ enum Row {
 }
 
 /// The figures in the order of docs/measures.md, each with the short name that the summary gives it.
-const ROWS: [Row; 11] = [
+const ROWS: [Row; 15] = [
     Row::Check("1 acceptable offered", &CHECKS[0]),
     Row::Check("2 poor per moment", &CHECKS[1]),
     Row::Shown("  earned", Figure::Earned, &["whole", "key", "chord"], 4),
@@ -29,8 +29,30 @@ const ROWS: [Row; 11] = [
     Row::Check("4 shared reading offered", &CHECKS[3]),
     Row::Check("no chord stated, acceptable", &CHECKS[5]),
     Row::Shown("order (for information)", Figure::Order, &["share"], 2),
-    Row::Check("O1 acceptable among first k", &ORDER_CHECKS[0]),
-    Row::Check("O2 poor before first acceptable", &ORDER_CHECKS[1]),
+    Row::Shown("R1 acceptable within first k ranks", Figure::RankAcceptable, &FIRST_K_COLUMNS, 2),
+    Row::Shown("  readings in first k ranks", Figure::RankReadings, &RANK_COLUMNS, 2),
+    Row::Shown("R2 poor in ranks before first acceptable", Figure::RankPoorBefore, &LAYERS, 4),
+    Row::Check("E1 expected acceptable among first k", &ORDER_CHECKS[0]),
+    Row::Check("E2 expected poor before first acceptable", &ORDER_CHECKS[1]),
+    Row::Shown("  first decided by a tie", Figure::FirstByChance, &BY_CHANCE_COLUMNS, 2),
+];
+
+/// The columns of `Figure::FirstByChance`.
+pub const BY_CHANCE_COLUMNS: [&str; 4] = ["first rank shared", "whole", "key", "chord"];
+
+/// The columns of the figures given for the whole reading, the key alone and the chord alone.
+const LAYERS: [&str; 3] = ["whole", "key", "chord"];
+
+/// The figures of the table beside a reference run: a name, this run's figure, the reference run's figure, the
+/// columns and the decimals. The rank figures of this run stand beside the reference run's readings at the same
+/// numbers of readings.
+const BESIDE_ROWS: [(&str, Figure, Figure, &[&str], usize); 6] = [
+    ("R1 within first k ranks", Figure::RankAcceptable, Figure::EqualAcceptable, &FIRST_K_COLUMNS, 2),
+    ("  readings", Figure::RankReadings, Figure::EqualReadings, &RANK_COLUMNS, 2),
+    ("R2 poor in ranks before", Figure::RankPoorBefore, Figure::RankPoorBefore, &LAYERS, 4),
+    ("E1 expected among first k", Figure::FirstAcceptable, Figure::FirstAcceptable, &FIRST_K_COLUMNS, 2),
+    ("E2 expected poor before", Figure::PoorBeforeAcceptable, Figure::PoorBeforeAcceptable, &LAYERS, 4),
+    ("first decided by a tie", Figure::FirstByChance, Figure::FirstByChance, &BY_CHANCE_COLUMNS, 1),
 ];
 
 /// Prints the summary of the figures, the failing collections and the verdict.
@@ -65,11 +87,10 @@ pub fn print_beside(headline: &Headline) {
     let columns = headline.sets.iter().flat_map(|(set, _)| [set.clone(), beside.name.clone()]).collect();
     let mut table = Table::new("order figures", columns);
     let mut pieces = vec![];
-    for check in &ORDER_CHECKS {
+    for (id, figure, other, columns, decimals) in BESIDE_ROWS {
         let by_set: Vec<_> =
-            headline.sets.iter().map(|(set, _)| headline.beside_values(set, check.figure)).collect();
-        let decimals = check_decimals(check);
-        for (column, name) in check.columns.iter().enumerate() {
+            headline.sets.iter().map(|(set, _)| headline.beside_values(set, (figure, other))).collect();
+        for (column, name) in columns.iter().enumerate() {
             let cells = by_set
                 .iter()
                 .flat_map(|values| match values {
@@ -77,12 +98,14 @@ pub fn print_beside(headline: &Headline) {
                     None => ["-".to_string(), "-".to_string()],
                 })
                 .collect();
-            table.row(&format!("{}, {name}", check.id), cells);
+            table.row(&format!("{id}, {name}"), cells);
         }
         pieces = by_set.iter().map(|v| v.as_ref().map_or(0, |v| v.pieces)).collect();
     }
     println!(
-        "\nOrder figures beside {} (a reference, not judged against), over the pieces of each set that both runs hold:",
+        "\nOrder figures beside {} (a reference, not judged against), over the pieces of each set that both runs hold. \
+Beside R1, the reference run's readings are counted at the same number of readings as this run's first k ranks hold \
+at each moment (its whole list where shorter):",
         beside.name
     );
     println!("{}", table.render().trim_end());

@@ -110,12 +110,14 @@ pub const CHECKS: [Check; 6] = [
     },
 ];
 
-/// The order figures (docs/measures.md, "A change that only reorders"). They decide only a change that leaves the
-/// readings offered at every moment the same as a set: it is kept where acceptable among the first 1 or 2 is better
-/// on `tune`, for some layer, and no order figure is worse in any set or collection.
+/// The order figures that decide (docs/measures.md, "A change that only reorders"): those at equal numbers of
+/// readings, each its expected value over the orders within each rank. They decide only a change that leaves the
+/// readings offered at every moment the same as a set: it is kept where the expected acceptable among the first 1 or
+/// 2 readings is better on `tune`, for some layer, and no expected figure is worse in any set or collection. The rank
+/// figures are reported beside them and decide nothing, since they can rise just because ranks grow larger.
 pub const ORDER_CHECKS: [Check; 2] = [
     Check {
-        id: "acceptable among the first k",
+        id: "expected acceptable among the first k",
         figure: Figure::FirstAcceptable,
         columns: &FIRST_K_COLUMNS,
         better: Better::Higher,
@@ -123,7 +125,7 @@ pub const ORDER_CHECKS: [Check; 2] = [
         is_earnable: false,
     },
     Check {
-        id: "poor before the first acceptable",
+        id: "expected poor before the first acceptable",
         figure: Figure::PoorBeforeAcceptable,
         columns: LAYERS,
         better: Better::Lower,

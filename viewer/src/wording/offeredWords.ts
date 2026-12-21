@@ -28,9 +28,13 @@ export function offeredKnownSentence(place: string): string {
   return `The readings are judged as they stand two bars later, once the music has had time to settle them, so the listener knows of it from ${place}.`;
 }
 
-/** Names an offered reading by its place in the list: "the second reading offered there, V in G". */
+/**
+ * Names an offered reading by its rank: "the reading offered there ranked second, V in G", or, where other readings
+ * share its rank, "one of the readings offered there ranked first, V in G".
+ */
 export function hearerWords(hearer: OfferedHearer): string {
-  return `the ${ordinalOf(hearer)} reading offered there, ${hearer.figure} in ${hearer.key}`;
+  const which = hearer.shares_rank ? "one of the readings" : "the reading";
+  return `${which} offered there ranked ${ordinalOf(hearer)}, ${hearer.figure} in ${hearer.key}`;
 }
 
 function ordinalOf(hearer: OfferedHearer): string {
@@ -38,14 +42,15 @@ function ordinalOf(hearer: OfferedHearer): string {
 }
 
 /**
- * Says which offered readings hear something, as the end of a sentence: "heard by the second reading offered
- * there, V in G", or "heard by the first and third readings offered there (I in C and IV in G)". The readings are those offered
- * at the place, in the order offered, as the Roman numerals stack them.
+ * Says which offered readings hear something, as the end of a sentence: "heard by the reading offered there ranked
+ * second, V in G", or "heard by the readings offered there ranked first and third (I in C and IV in G)". Readings
+ * that share a rank name it once.
  */
 export function heardByWords(hearers: OfferedHearer[]): string {
   if (hearers.length === 1) return `heard by ${hearerWords(hearers[0]!)}`;
   const readings = listWords(hearers.map((hearer) => `${hearer.figure} in ${hearer.key}`));
-  return `heard by the ${listWords(hearers.map(ordinalOf))} readings offered there (${readings})`;
+  const ranks = listWords([...new Set(hearers.map(ordinalOf))]);
+  return `heard by the readings offered there ranked ${ranks} (${readings})`;
 }
 
 /** Names an offered cadence to stand in a sentence: "a half cadence in G". */

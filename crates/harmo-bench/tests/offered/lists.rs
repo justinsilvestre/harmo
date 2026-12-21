@@ -69,7 +69,8 @@ fn a_run_with_nothing_offered_reads_back_empty() {
 
 #[test]
 fn a_malformed_run_is_reported() {
-    let lists = OfferedLists { readings: vec![], runs: vec!["0+2 0rrr".to_string()], options: vec![] };
+    let lists =
+        OfferedLists { readings: vec![], runs: vec!["0+2 0rrr".to_string()], options: vec![], ties: None };
     assert!(lists.decode().is_err());
 }
 
@@ -85,7 +86,7 @@ fn options_of_one_reading_are_recorded_with_their_run() {
         vec![vec![applied(), minor(), applied()], vec![applied(), minor(), applied()], vec![minor()]];
     let verdicts = vec![vec![RIGHT, POOR, POOR]; 2].into_iter().chain([vec![POOR]]).collect::<Vec<_>>();
     let places = [vec![4, 7, 4], vec![4, 7, 4], vec![0]];
-    let lists = OfferedLists::with_places(&offered, &verdicts, &places, &[true, true, true]);
+    let lists = OfferedLists::with_places(&offered, &verdicts, (&places, None), &[true, true, true]);
     assert_eq!(lists.options, ["0,1,0", ""]);
     assert_eq!(lists.reading_numbers(), Ok(vec![Some(vec![0, 1, 0]), None]));
 }

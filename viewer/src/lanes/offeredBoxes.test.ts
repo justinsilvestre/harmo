@@ -42,12 +42,12 @@ test("a mark that every reading offered there hears is not open to interpretatio
 
 test("the hover text of an open mark names the reading that hears it and says it is open", () => {
   expect(offeredBoxes(documentWith("Interpretive"), undefined).cadences[0]!.hint).toBe(
-    "A half cadence in G at m. 1, heard by the second reading offered there, V in G. Not every reading offered there hears it, so it is open to interpretation.",
+    "A half cadence in G at m. 1, heard by the reading offered there ranked second, V in G. Not every reading offered there hears it, so it is open to interpretation.",
   );
 });
 
 test("the hover text of a settled mark says that every reading offered there hears it", () => {
   expect(offeredBoxes(documentWith("Determined"), undefined).cadences[0]!.hint).toBe(
-    "A half cadence in G at m. 1, heard by the second reading offered there, V in G. Every reading offered there hears it.",
+    "A half cadence in G at m. 1, heard by the reading offered there ranked second, V in G. Every reading offered there hears it.",
   );
 });

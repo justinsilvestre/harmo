@@ -10,8 +10,11 @@ use serde::Serialize;
 /// A reading offered at a moment, as the offer list gives it.
 #[derive(Serialize, Clone, PartialEq, Debug)]
 pub struct OfferedHearer {
-    /// Its place in the offer list, from 1.
+    /// Its rank among the readings offered, from 1, shared by readings that no comparison of the order tells apart.
     pub rank: usize,
+    /// Whether another reading offered at the moment shares its rank.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub shares_rank: bool,
     pub key: String,
     pub figure: String,
 }

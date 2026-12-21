@@ -20,7 +20,7 @@ export function offer(key: string, figure: string, extra: Partial<JointOffer> = 
 }
 
 /**
- * Builds what readings offered hear at a mark's place, for tests: heard by the second reading offered there,
+ * Builds what readings offered hear at a mark's place, for tests: heard by the reading offered there ranked second,
  * V in G, and known after slice 6. It is open to interpretation unless the status given says otherwise.
  */
 export function offeredMark<Mark>(

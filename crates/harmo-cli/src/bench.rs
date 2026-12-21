@@ -41,6 +41,9 @@ pub fn run(args: &Args) -> Result<(), String> {
     let mut headline = Headline::new(&results, previous.as_ref(), headline_sets(&args.values("set"), &sets));
     if let (Some(path), Some(run)) = (&beside_path, &beside) {
         println!("beside: {} ({})", path.display(), run.label);
+        if let Some(note) = harmo_bench::report::headline::untied_note(&run.label, run) {
+            println!("{note}");
+        }
         headline.set_beside(run.label.clone(), run);
     }
     if let Some(previous) = &previous {
@@ -49,6 +52,9 @@ pub fn run(args: &Args) -> Result<(), String> {
             ThisRun { settings: &settings, switches: &switches, params: &params, sets: &sets, pieces };
         let comparison = RunComparison::new(previous, &this_run);
         print_comparison(&previous_path.display().to_string(), previous, &comparison);
+        if let Some(note) = harmo_bench::report::headline::untied_note(&previous.label, previous) {
+            println!("{note}");
+        }
         headline.not_comparable = comparison.reasons_not_comparable();
     }
     if args.has("detail") {
@@ -80,6 +86,7 @@ pub fn run(args: &Args) -> Result<(), String> {
         params,
         sets: sets_summary,
         pieces: report::piece_records(&results),
+        scored: false,
     };
     let path = PathBuf::from(format!("runs/{}-{}.json", record.timestamp, record.label));
     report::save(&record, &path)?;

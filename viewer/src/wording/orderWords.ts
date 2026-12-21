@@ -18,8 +18,8 @@ const COMPLETE = "order.complete";
  * in order, which of them it hears outside its chord; readings that hear the same notes outside it share a sentence,
  * at the place of the first of them. Where readings that take in the same notes are in different keys, says which keys fit the bars
  * heard best, in order. Where readings that take in the same notes in the same key differ in how many of their chord's
- * notes sound, says which notes of their chord each lacks. Says too that readings the comparisons do not tell apart
- * keep the order in which they were found.
+ * notes sound, says which notes of their chord each lacks. Then gives the rank of each reading, readings that the
+ * comparisons do not tell apart sharing one, and says that those are equally likely by the comparisons.
  */
 export function orderSection(input: ExplanationInput): ExplanationSection | null {
   const standings = input.offers.map((offer) =>
@@ -65,23 +65,18 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     (offer) => offer.order?.find((s) => s.comparison === COMPLETE)?.missing ?? [],
   );
   const completed = completeSentence(input, count, fits, missing);
-  const tied = standings.some(
-    (_, offer) =>
-      offer > 0 &&
-      count(offer) === count(offer - 1) &&
-      fits[offer] === fits[offer - 1] &&
-      missing[offer]!.length === missing[offer - 1]!.length,
-  );
+  const ranks = ranksOf(input, count, fits, missing);
+  const ranked = rankSentence(input, ranks, cited(every));
+  const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
   const alike = [
-    "the same number of these notes",
-    ...(keyed ? ["in the same key"] : []),
+    "as many of these notes",
+    ...(keyed ? ["in keys that fit equally well"] : []),
     ...(completed ? ["with as many of their chord's notes sounding"] : []),
   ].join(", ");
-  const alikeWords = alike.includes(", ") ? `${alike},` : alike;
   const ties: Sentence[] = tied
     ? [
         {
-          text: `Readings that take in ${alikeWords} are listed in the order in which they were found, which says nothing about which is likelier.`,
+          text: `Readings that share a rank take in ${alike}, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.`,
           sources: cited(every),
           notes: [],
         },
@@ -94,9 +89,78 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       ...sentences,
       ...(keyed ? [keyed] : []),
       ...(completed ? [completed] : []),
+      ranked,
       ...ties,
     ],
   };
+}
+
+/**
+ * The rank of each reading offered, from 1, as the document gives it, or else as the comparisons give it: a reading
+ * shares the rank of the one before where it hears as many notes outside its chord and its key fits as well.
+ */
+function ranksOf(
+  input: ExplanationInput,
+  count: (offer: number) => number,
+  fits: (number | undefined)[],
+  missing: string[][],
+): number[] {
+  let rank = 1;
+  return input.offers.map((offer, index) => {
+    if (offer.rank !== undefined) return offer.rank;
+    const isTied =
+      index > 0 &&
+      count(index) === count(index - 1) &&
+      fits[index] === fits[index - 1] &&
+      missing[index]!.length === missing[index - 1]!.length;
+    if (index > 0 && !isTied) rank += 1;
+    return rank;
+  });
+}
+
+const ORDINALS = [
+  "first",
+  "second",
+  "third",
+  "fourth",
+  "fifth",
+  "sixth",
+  "seventh",
+  "eighth",
+  "ninth",
+  "tenth",
+  "eleventh",
+  "twelfth",
+];
+
+/**
+ * Gives the rank of each reading: "Ranked first, V⁴₂ in A; second, V in A and vii°⁶₄ in A, equally likely; third,
+ * ii⁶ in A."
+ */
+function rankSentence(
+  input: ExplanationInput,
+  ranks: number[],
+  sources: Sentence["sources"],
+): Sentence {
+  const byRank = new Map<number, string[]>();
+  ranks.forEach((rank, offer) => {
+    const names = byRank.get(rank) ?? [];
+    names.push(readingName(input.offers[offer]!.reading));
+    byRank.set(rank, names);
+  });
+  const parts = [...byRank].map(([rank, names], index) => {
+    const ordinal = ORDINALS[rank - 1] ?? `number ${rank}`;
+    const which = index === 0 ? `Ranked ${ordinal}` : ordinal;
+    const shared = names.length > 1 ? ", equally likely" : "";
+    return `${which}, ${listWords(names.length > NAMED ? namedAndCounted(names) : names)}${shared}`;
+  });
+  return { text: `${parts.join("; ")}.`, sources, notes: [] };
+}
+
+/** The first few names, then the rest counted: ["I in C", …, "3 other readings"]. */
+function namedAndCounted(names: string[]): string[] {
+  const rest = names.length - NAMED;
+  return [...names.slice(0, NAMED), `${rest} other ${rest === 1 ? "reading" : "readings"}`];
 }
 
 /**

@@ -4,11 +4,11 @@
 
 use crate::bootstrap::ratio::{Values, paired_values, values};
 use crate::checks::{CHECKS, Check, ORDER_CHECKS, Role};
-use crate::headline::figures::{Figure, Layer, PieceCounts, Ratio};
+use crate::headline::figures::{FIRST_K_COLUMNS, Figure, Layer, PieceCounts, Ratio};
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::offered::counts::misordered_where_other_acceptable;
 use crate::offered::lists::OfferedLists;
-use crate::offered::order::{OrderCounts, same_offers};
+use crate::offered::order::{OrderCounts, Untied, same_offers};
 use crate::order_change::order_broken;
 use crate::practical::CATEGORIES;
 use crate::report::RunRecord;
@@ -61,14 +61,27 @@ const ORDER_UNPAIRED: &str = "The run compared with does not record the order at
 of every moment is compared, including those where only this run offers an acceptable reading.";
 const ORDER_SHARE: &str = "Order, not paired by moment: the share of the music where the engine lists a reading that is \
 not acceptable ahead of one that is right, written differently or defensible.";
-const FIRST_K: &str = "O1. Acceptable among the first k offered: the share of the music where a reading among the \
-first k offered, for k = 1, 2 and 3, is right, written differently or defensible, judging the whole reading, the key \
-alone and the chord alone, with the moments whose notes state no chord left out as in 1. Where fewer than k readings \
-are offered, the whole list counts.";
-const POOR_BEFORE: &str = "O2. Poor readings before the first acceptable one: per moment at which an acceptable \
-reading is offered, the readings against a tendency or unexplained listed before the first acceptable one.";
-const ORDER_DECIDES: &str = "These two decide only a change that leaves the readings offered at every moment the \
-same as a set; otherwise they are given for information.";
+const RANKS: &str = "R1. Acceptable within the first k ranks: readings that no comparison of the order tells apart \
+share a rank. The share of the music where a reading within the first k ranks, for k = 1, 2 and 3, is right, written \
+differently or defensible, judging the whole reading, the key alone and the chord alone, with the moments whose notes \
+state no chord left out as in 1; beside it, the mean number of readings within those ranks. The options of one \
+reading not yet settled count as one reading.";
+const RANK_POOR: &str = "R2. Poor readings in the ranks before the first rank that holds an acceptable one, per \
+moment at which an acceptable reading is offered.";
+const SUMMARY: &str = "Summary at equal numbers of readings. A rank figure can rise just because ranks grow larger, \
+so the change is judged by these: each the mean over every order of the readings within each rank, computed exactly.";
+const FIRST_K: &str = "E1. Expected acceptable among the first k readings: the expected share of the music where a \
+reading among the first k offered, for k = 1, 2 and 3, is acceptable. Where fewer than k readings are offered, the \
+whole list counts.";
+const POOR_BEFORE: &str = "E2. Expected poor readings before the first acceptable one: per moment at which an \
+acceptable reading is offered, the readings against a tendency or unexplained expected before the first acceptable \
+one.";
+const BY_CHANCE: &str = "How often a tie decides the first place, for information: the share of the music where the \
+first rank holds more than one reading, then, for the whole reading, the key alone and the chord alone, where it holds \
+both an acceptable reading and one that is not.";
+const ORDER_DECIDES: &str = "The expected figures E1 and E2 decide only a change that leaves the readings offered at \
+every moment the same as a set; otherwise they are given for information. The rank figures are reported beside them \
+and decide nothing.";
 const BEST: &str = "The best group that any reading offered at each moment falls in.";
 const ALTERNATIVES: &str = "Every reading offered beside the one ranked first, judged on its own, by group; and the \
 mean number of readings offered at each moment.";
@@ -76,6 +89,9 @@ const LAYERS: &str = "The same two, judging only the key, then only the chord, w
 per moment.";
 const AT_TIME: &str =
     "Ranked first at the time: the reading ranked first two quarter notes after each moment, by group.";
+
+/// The columns of `Figure::RankReadings` as the headline shows them.
+const RANK_READINGS_COLUMNS: [&str; 3] = ["readings, k=1", "readings, k=2", "readings, k=3"];
 
 /// The pieces evaluated now, the previous run's pieces by id, and the sets to report.
 pub struct Headline<'a> {
@@ -106,6 +122,20 @@ pub struct Beside<'a> {
     order: HashMap<&'a str, OrderCounts>,
 }
 
+/// Says how a saved run's lists are read where they record no groups of tied readings, or `None` where they all do.
+pub fn untied_note(name: &str, run: &RunRecord) -> Option<String> {
+    let why = match run.untied() {
+        Untied::Scored => "it records its rules as weights, as the scoring engine's runs do",
+        Untied::Unordered => "it records its rules as switches, as runs of an engine with no comparisons do",
+    };
+    run.lacks_ties().then(|| {
+        format!(
+            "{name} records no groups of tied readings; its order figures take it as {}, since {why}",
+            run.untied().text()
+        )
+    })
+}
+
 /// The order figures of a set in this run and in the run beside it, over the pieces both hold.
 pub struct BesideValues {
     pub this: Vec<f64>,
@@ -118,13 +148,14 @@ pub struct BesideValues {
 fn order_of_records<'a>(
     records: &'a [crate::report::PieceRecord],
     results: &[PieceResult],
+    untied: Untied,
 ) -> HashMap<&'a str, OrderCounts> {
     let thin: HashMap<&str, &[bool]> = results.iter().map(|r| (r.id.as_str(), r.thin.as_slice())).collect();
     records
         .par_iter()
         .filter_map(|p| {
             let thin = thin.get(p.id.as_str())?;
-            Some((p.id.as_str(), OrderCounts::of_lists(p.offered_lists.as_ref()?, thin)?))
+            Some((p.id.as_str(), OrderCounts::of_lists(p.offered_lists.as_ref()?, thin, untied)?))
         })
         .collect()
 }
@@ -140,6 +171,7 @@ impl<'a> Headline<'a> {
         sets: Vec<(String, Vec<String>)>,
     ) -> Self {
         let records = previous.map_or(&[][..], |run| run.pieces.as_slice());
+        let untied = previous.map_or(Untied::Unordered, RunRecord::untied);
         let previous = records.iter().map(|p| (p.id.as_str(), PieceCounts::of_record(p))).collect();
         let lists: HashMap<&str, &OfferedLists> =
             records.iter().filter_map(|p| Some((p.id.as_str(), p.offered_lists.as_ref()?))).collect();
@@ -149,9 +181,11 @@ impl<'a> Headline<'a> {
             .collect();
         let order_now = results
             .par_iter()
-            .filter_map(|r| Some((r.id.as_str(), OrderCounts::of_lists(&r.offered_lists, &r.thin)?)))
+            .filter_map(|r| {
+                Some((r.id.as_str(), OrderCounts::of_lists(&r.offered_lists, &r.thin, Untied::Unordered)?))
+            })
             .collect();
-        let order_before = order_of_records(records, results);
+        let order_before = order_of_records(records, results, untied);
         let offers_unchanged = !records.is_empty()
             && results.par_iter().all(|r| {
                 lists.get(r.id.as_str()).and_then(|before| same_offers(&r.offered_lists, before))
@@ -171,20 +205,38 @@ impl<'a> Headline<'a> {
     }
 
     /// Shows a reference run's order figures beside this run's, named `name`.
+    /// Its counts at equal numbers of readings are read against this run's ranks (`OrderCounts::at_equal_numbers`).
     pub fn set_beside(&mut self, name: String, run: &'a RunRecord) {
-        self.beside = Some(Beside { name, order: order_of_records(&run.pieces, self.results) });
+        let mut order = order_of_records(&run.pieces, self.results, run.untied());
+        let results: HashMap<&str, &PieceResult> = self.results.iter().map(|r| (r.id.as_str(), r)).collect();
+        let equal: HashMap<&str, _> = run
+            .pieces
+            .par_iter()
+            .filter_map(|p| {
+                let this = results.get(p.id.as_str())?;
+                let lists = (p.offered_lists.as_ref()?, run.untied());
+                Some((p.id.as_str(), OrderCounts::at_equal_numbers(lists, &this.offered_lists, &this.thin)?))
+            })
+            .collect();
+        for (id, equal) in equal {
+            if let Some(counts) = order.get_mut(id) {
+                counts.equal = Some(equal);
+            }
+        }
+        self.beside = Some(Beside { name, order });
     }
 
-    /// Returns an order figure's values in this run and in the run beside it, over the set's pieces that both hold,
-    /// or `None` where there is no run beside or it holds none of them.
-    pub fn beside_values(&self, set: &str, figure: Figure) -> Option<BesideValues> {
+    /// Returns an order figure's values in this run and a figure's values in the run beside it, over the set's
+    /// pieces that both hold, or `None` where there is no run beside or it holds none of them.
+    pub fn beside_values(&self, set: &str, (figure, other_figure): (Figure, Figure)) -> Option<BesideValues> {
         let beside = self.beside.as_ref()?;
         let pairs: Vec<(Vec<Ratio>, Vec<Ratio>)> = self
             .members(set)
             .filter_map(|r| {
                 let id = r.id.as_str();
                 let this = figure.ratios(&with_order(PieceCounts::of_result(r), self.order_now.get(id)))?;
-                let other = figure.ratios(&with_order(PieceCounts::of_result(r), beside.order.get(id)))?;
+                let other =
+                    other_figure.ratios(&with_order(PieceCounts::of_result(r), beside.order.get(id)))?;
                 Some((this, other))
             })
             .collect();
@@ -284,8 +336,14 @@ pub fn print_headline(headline: &Headline) {
     check_section(headline, THIN, &CHECKS[5]);
     heading("The order of the readings offered");
     println!("\n{ORDER_DECIDES}");
+    let ranks: &[(Figure, &[&str])] =
+        &[(Figure::RankAcceptable, &FIRST_K_COLUMNS), (Figure::RankReadings, &RANK_READINGS_COLUMNS)];
+    section(headline, RANKS, ranks);
+    section(headline, RANK_POOR, &[(Figure::RankPoorBefore, &["whole", "key", "chord"])]);
+    println!("\n{SUMMARY}");
     check_section(headline, FIRST_K, &ORDER_CHECKS[0]);
     check_section(headline, POOR_BEFORE, &ORDER_CHECKS[1]);
+    section(headline, BY_CHANCE, &[(Figure::FirstByChance, &["first rank shared", "whole", "key", "chord"])]);
     crate::report::summary::print_beside(headline);
     if headline.is_judged() {
         print_collection_checks(headline);
@@ -415,10 +473,11 @@ fn decimals(figure: Figure) -> Vec<usize> {
         | Figure::PoorPerMoment
         | Figure::LayerPoor
         | Figure::LayerEarned => 4,
-        Figure::MeanOffered => 2,
+        Figure::MeanOffered | Figure::RankReadings | Figure::EqualReadings => 2,
+        Figure::RankPoorBefore => 4,
         _ => 1,
     };
-    vec![decimals; 4]
+    vec![decimals; 9]
 }
 
 fn add_rows(table: &mut Table, values: &(Values, Vec<usize>)) {
