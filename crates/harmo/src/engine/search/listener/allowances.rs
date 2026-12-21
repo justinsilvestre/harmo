@@ -146,6 +146,7 @@ fn why_name(why: Why) -> String {
         Why::AfterRest(r) => format!("appoggiatura-after-rest{}", resolved(r)),
         Why::LineStops => "line-stops".to_string(),
         Why::NotShown => "not-shown".to_string(),
+        Why::StruckAgain(_) => "struck-again".to_string(),
         Why::Ninth => "ninth".to_string(),
         Why::NoKind => "nokind".to_string(),
     }

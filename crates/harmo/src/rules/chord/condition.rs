@@ -72,7 +72,8 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
         true => Vec::new(),
         false => unresolved::carried(context, &before)?,
     };
-    notes.extend(unresolved::struck(context)?);
+    let struck = unresolved::struck(context, &notes)?;
+    notes.extend(struck);
     Ok(ChordListening { change: change?, ..ChordListening::default() }.with_unresolved(&notes))
 }
 

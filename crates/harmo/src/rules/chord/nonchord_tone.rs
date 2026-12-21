@@ -108,6 +108,8 @@ pub struct NoteLine {
     pub next_at: Option<(usize, usize)>,
     /// Where the second of `following` is struck.
     pub after_next_at: Option<(usize, usize)>,
+    /// Where each of `following` is struck.
+    positions: Vec<(usize, usize)>,
     /// What ends `following`: silence, or the look-ahead.
     end: Motion,
 }
@@ -135,6 +137,7 @@ impl NoteLine {
             following,
             next_at: positions.first().copied(),
             after_next_at: positions.get(1).copied(),
+            positions,
             end,
         }
     }
@@ -144,6 +147,25 @@ impl NoteLine {
     pub fn heard_by_listener(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> NoteLine {
         let continues = previous_of_pitch_class(slices, index, note, f64::INFINITY).is_some();
         NoteLine { continues_pitch_class: continues, ..NoteLine::heard_until(slices, index, note, until) }
+    }
+
+    /// Returns the line with the note held through the notes of its line that strike it again at its own pitch, one
+    /// after another, within the look-ahead: the suspended tone "can be struck again rather than held over", and the
+    /// tone an anticipation anticipates is often "restruck" (Aldwell, Schachter and Cadwallader 2019, pp. 43–44), so a
+    /// tone struck again is still the tone it was. The note keeps its own onset, and so its accent; how the line
+    /// leaves it is its first move to another pitch.
+    pub fn held_on(mut self) -> NoteLine {
+        let repeats = self.following.iter().take_while(|next| next.midi == self.note.midi).count();
+        self.following.drain(..repeats);
+        self.positions.drain(..repeats);
+        self.next_at = self.positions.first().copied();
+        self.after_next_at = self.positions.get(1).copied();
+        self
+    }
+
+    /// Returns whether the line strikes the note again at its own pitch, next, at a slice up to `index`.
+    pub fn struck_again_by(&self, index: usize) -> bool {
+        self.departure() == Motion::Same && self.next_at.is_some_and(|(slice, _)| slice <= index)
     }
 
     /// Returns the note.

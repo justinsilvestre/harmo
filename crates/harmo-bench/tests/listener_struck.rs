@@ -1,7 +1,8 @@
 //! Where a struck note outside the chord may be a nonchord tone (docs/design/listener-state.md, "Notes outside the
 //! chord", by where a kind comes), checked on the real score: a bass struck on a beat under other notes is no
 //! neighbor tone, appoggiatura, escape tone or incomplete neighbor, and an anticipation comes on a weaker beat than
-//! the note it moves to, after its chord has begun. At each place the chord the rule takes away is not
+//! the note it moves to, after its chord has begun; a tone struck again at its own pitch while the chord goes on is
+//! the tone held on. At each place the chord the rule takes away is not
 //! offered, and the chord the experts hear is. It reads the corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
@@ -18,6 +19,8 @@ use std::path::Path;
 const CHORALE_304: &str = "early-choral-bach-johann-sebastian-chorales-304";
 const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
 const PRELUDE_20: &str = "keyboard-other-chopin-frederic-preludes-op-28-20";
+const MADRIGAL_4_5: &str = "early-choral-monteverdi-claudio-madrigals-book-4-05";
+const MADRIGAL_4_7: &str = "early-choral-monteverdi-claudio-madrigals-book-4-07";
 
 /// Line-of-fifths spellings of the roots checked.
 const C: i32 = 0;
@@ -52,6 +55,35 @@ fn no_e_flat_chord_takes_the_struck_c_of_prelude_20_m11_as_an_anticipation() {
     let offered = offered(PRELUDE_20, "13", ("11", 1.0));
     assert_eq!(offered.as_ref().map(|labels| has(labels, E_FLAT, Quality::Major)), Some(false));
     assert_eq!(offered.as_ref().map(|labels| has(labels, C, Quality::Minor)), Some(true));
+}
+
+/// Madrigal 4/7, mm. 8–9: the voices strike their tones again on each syllable. The tenor's D4, reached by step
+/// from C4 on m. 9, beat 1, is struck again on beat 2 and leaps to G4; the bass's G3, struck on beat 3, is struck
+/// again on beats 4 and 4.5. A tone struck again while the chord goes on anticipates nothing: it is the tone held
+/// on, judged by its line's first move to another pitch (docs/design/listener-state.md, "A tone struck again"). So
+/// the histories in G minor go on, and V in G minor at beat 1 and I in G minor, with its major third, at beat 3,
+/// the chords the expert hears, are offered.
+#[test]
+fn v_and_i_in_g_minor_are_offered_over_the_tones_struck_again_of_madrigal_4_7_m9() {
+    let first = offered(MADRIGAL_4_7, "11", ("9", 1.0));
+    assert_eq!(first.as_ref().map(|labels| names(labels, "g: V")), Some(true));
+    let third = offered(MADRIGAL_4_7, "11", ("9", 3.0));
+    assert_eq!(third.as_ref().map(|labels| names(labels, "g: I")), Some(true));
+}
+
+/// Madrigal 4/5, mm. 42–43: B♭–D–F on m. 42, beat 1, then F major on beat 4, where an inner voice moves F4–E4 on
+/// beat 4.5, strikes the E4 again on m. 43, beat 1, and goes on down to D4 and C4. Heard under F major, the E is no
+/// anticipation: struck again while the chord goes on, it is the E held on, a passing tone. So the histories in F
+/// major go on, and IV in F major, the chord the expert hears on m. 42, beat 1, is offered.
+#[test]
+fn iv_in_f_is_offered_before_the_passing_tone_struck_again_of_madrigal_4_5_m42() {
+    let offered = offered(MADRIGAL_4_5, "44", ("42", 1.0));
+    assert_eq!(offered.as_ref().map(|labels| names(labels, "F: IV")), Some(true));
+}
+
+/// Reports whether a reading offered is written `KEY: FIGURE`.
+fn names(labels: &[Label], reading: &str) -> bool {
+    labels.iter().any(|label| format!("{}: {}", label.key.name(), label.figure()) == reading)
 }
 
 /// Reports whether a reading offered names the chord of `quality` on `root`.

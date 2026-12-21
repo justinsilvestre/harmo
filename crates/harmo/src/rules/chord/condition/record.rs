@@ -31,6 +31,9 @@ pub enum Why {
     LineStops,
     /// Its line is not heard leaving it by the look-ahead, or it sounds to the last slice heard.
     NotShown,
+    /// Its tone, struck at the slice given within the chord and not yet judged, struck again at its own pitch in
+    /// its line: the same tone held on, judged with that striking (`NoteLine::held_on`).
+    StruckAgain(usize),
     /// The ninth above a seventh chord's root (`is_ninth`).
     Ninth,
     /// It fits no kind.
