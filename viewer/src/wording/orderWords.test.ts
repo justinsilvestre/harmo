@@ -35,18 +35,29 @@ test("says which notes each reading hears outside its chord, readings alike toge
     "Heard as V⁶ in G or iii⁴₃ in G, all of them are chord tones.",
     "Heard as iii⁶₄ in G, A is a note outside the chord.",
     "Heard as IV⁶ in G, F♯, A and D are notes outside the chord.",
-    "Readings that take in the same number of these notes are listed in the order in which they were found, which says nothing about which is likelier.",
+    "Ranked first, V⁶ in G and iii⁴₃ in G, equally likely; second, iii⁶₄ in G; third, IV⁶ in G.",
+    "Readings that share a rank take in as many of these notes, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
 });
 
-test("tells apart readings that hear different notes outside the chord, and counts a long list", () => {
+test("tells apart readings that hear different notes outside the chord, ranks them by how many, and counts a long list", () => {
   const many = ["I", "ii", "iii", "IV", "V", "vi"].map((figure) => standing(figure, ["A"]));
   const texts = textsOf([standing("V6", ["D"]), ...many]);
   expect(texts[1]).toBe("Heard as V⁶ in G, D is a note outside the chord.");
   expect(texts[2]).toBe(
     "Heard as I in G, ii in G, iii in G, IV in G, V in G or 1 other reading, A is a note outside the chord.",
   );
-  expect(texts).toHaveLength(4);
+  expect(texts[3]).toBe(
+    "Ranked first, V⁶ in G, I in G, ii in G, iii in G, IV in G and 2 other readings, equally likely.",
+  );
+});
+
+test("takes the ranks the document gives", () => {
+  const offers = [
+    { ...standing("V6", []), rank: 1 },
+    { ...standing("iii43", []), rank: 2 },
+  ];
+  expect(textsOf(offers)).toContain("Ranked first, V⁶ in G; second, iii⁴₃ in G.");
 });
 
 test("says nothing of the order where one reading is offered", () => {
@@ -74,7 +85,8 @@ test("says which keys fit the bars heard best where readings take in the same no
     "On this beat F♯, A and D sound.",
     "Heard as V in G, VII in e, I in D or I⁷ in D, A is a note outside the chord.",
     "Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each bar heard so far, and letting the key change only where the notes give strong reason, G major fits best, then E minor and D major, in that order.",
-    "Readings that take in the same number of these notes, in the same key, are listed in the order in which they were found, which says nothing about which is likelier.",
+    "Ranked first, V in G; second, VII in e; third, I in D and I⁷ in D, equally likely.",
+    "Readings that share a rank take in as many of these notes, in keys that fit equally well, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
 });
 

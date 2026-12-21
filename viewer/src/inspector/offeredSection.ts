@@ -26,17 +26,18 @@ export interface OfferedView {
 }
 
 /**
- * Lists the Roman-numeral readings offered at a place, the strongest first, with the selected one marked,
- * and after them the figure heard at the beat.
+ * Lists the Roman-numeral readings offered at a place by rank, each with its rank number, the selected one marked,
+ * and after them the figure heard at the beat. Readings that share a rank show the same number.
  */
 export function offeredSection(view: OfferedView): HTMLElement {
   const { offered, top, selected } = view;
   const isOffered = offered.joint.some((offer) => isSameReading(offer.reading, top));
+  const ranks = offered.joint.map((offer, index) => offer.rank ?? index + 1);
   const rows = offered.joint.map((offer, index) => {
     const isTop = isSameReading(offer.reading, top);
     const choice = { offer: isTop ? null : index };
     const isSelected = "offer" in selected && selected.offer === choice.offer;
-    return offerRow(offer, isTop ? view.topTag : offerTag(offer), isSelected, () =>
+    return offerRow(offer, ranks[index]!, isTop ? view.topTag : offerTag(offer), isSelected, () =>
       view.choose(choice),
     );
   });
@@ -55,8 +56,19 @@ export function offeredSection(view: OfferedView): HTMLElement {
       );
   return section(
     "Roman-numeral readings offered here",
-    [el("div", "offers", [...rows, ...beats]), unoffered, droppedNote(view)],
+    [el("div", "offers", [...rows, ...beats]), tiedNote(ranks), unoffered, droppedNote(view)],
     offeredNote(view.lag),
+  );
+}
+
+/** Says what a rank shared by several readings means, where some are. */
+function tiedNote(ranks: number[]): HTMLElement | null {
+  const isShared = ranks.some((rank, index) => index > 0 && rank === ranks[index - 1]);
+  if (!isShared) return null;
+  return el(
+    "p",
+    "insp-note",
+    "Readings with the same number share a rank: the preferences that order the readings find them equally likely, so their order within the rank means nothing.",
   );
 }
 
@@ -86,11 +98,14 @@ function droppedNote({ offered, atTheTime, lag }: OfferedView): HTMLElement | nu
 
 function offerRow(
   offer: JointOffer,
+  rank: number,
   tag: string,
   isSelected: boolean,
   onClick: () => void,
 ): HTMLElement {
-  return rowButton(offer.reading, tag, isSelected, onClick);
+  const row = rowButton(offer.reading, tag, isSelected, onClick);
+  row.prepend(el("span", "rank", String(rank)));
+  return row;
 }
 
 function beatRow(chord: ChordOffer, isSelected: boolean, onClick: () => void): HTMLElement {
@@ -105,7 +120,9 @@ function beatRow(chord: ChordOffer, isSelected: boolean, onClick: () => void): H
           : chord.bass_at_moment
             ? BASS_AT_MOMENT_TAG
             : "heard at the beat";
-  return rowButton(chord.heard_as!, tag, isSelected, onClick);
+  const row = rowButton(chord.heard_as!, tag, isSelected, onClick);
+  row.prepend(el("span", "rank", ""));
+  return row;
 }
 
 function rowButton(

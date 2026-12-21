@@ -13,12 +13,19 @@ use harmo::offers::offer::filter::{Candidate, Unheard, left_out_for};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::offered_holders;
 use harmo::output::analysis::ReadingOutput;
-use harmo::output::offers::{OfferContext, OffersOutput, offers_output};
+use harmo::output::offers::{JointOfferOutput, OfferContext, OffersOutput, offers_output};
 use harmo::output::revision::{RevisionContext, RevisionOutput, revisions_output};
 use harmo::score::model::Score;
 use harmo::score::slicing::measure_at;
 use harmo::theory::label::Label;
 use serde::Serialize;
+
+/// A reading offered, with its rank among the readings offered, from 1.
+#[derive(Serialize)]
+pub struct RankedReading {
+    pub reading: ReadingOutput,
+    pub rank: usize,
+}
 
 /// The readings offered at the moment's slice and how the hearing of that slice changed afterwards.
 #[derive(Serialize)]
@@ -82,12 +89,14 @@ impl Moment<'_> {
     }
 
     /// Returns the readings offered at the moment as the beam stood `lag` quarter notes after it.
-    pub fn offered_after(&self, lag: f64) -> Vec<ReadingOutput> {
+    /// The readings offered `lag` quarter notes after the moment, each with its rank.
+    pub fn offered_after(&self, lag: f64) -> Vec<RankedReading> {
         let search = self.search;
         let heard = Heard::at(&search.analysis, &search.slices, self.at, lag);
         let config = OfferConfig { offer_lag: lag, ..search.config.offers.clone() };
         let context = OfferContext { config: &config, ..self.offer_context(&heard) };
-        offers_output(&context).joint.into_iter().map(|offer| offer.reading).collect()
+        let ranked = |offer: JointOfferOutput| RankedReading { reading: offer.reading, rank: offer.rank };
+        offers_output(&context).joint.into_iter().map(ranked).collect()
     }
 
     pub fn held(&self, wanted: &dyn Fn(&Label) -> bool) -> Option<UnofferedOutput> {

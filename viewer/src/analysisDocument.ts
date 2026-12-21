@@ -222,6 +222,11 @@ export interface JointOffer {
   remembered?: Remembered;
   /** What each comparison that orders the readings offered found in this reading, in the order they decide. */
   order?: Standing[];
+  /**
+   * Its rank among the readings offered, from 1. Readings that no comparison tells apart share a rank; within it
+   * they are listed in the order they were found, which says nothing about which is likelier.
+   */
+  rank?: number;
 }
 
 /**
@@ -502,8 +507,10 @@ export interface HeldTonicization extends TonicizationReading {
 
 /** A reading offered at a moment, as the offer list gives it. */
 export interface OfferedHearer {
-  /** Its place in the offer list, from 1. */
+  /** Its rank among the readings offered, from 1, shared by readings that no comparison tells apart. */
   rank: number;
+  /** True where another reading offered at the moment shares its rank. */
+  shares_rank?: boolean;
   key: string;
   figure: string;
   /** True for a reading recalled from those offered at the time. */

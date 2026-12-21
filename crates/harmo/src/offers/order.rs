@@ -341,8 +341,9 @@ pub fn tied_groups(heard: &Heard, ordered: &[Label]) -> Vec<usize> {
     groups(&standing)
 }
 
-/// Numbers the groups of consecutive standings that `compare` finds equal.
-fn groups(standing: &[Vec<Standing>]) -> Vec<usize> {
+/// Numbers the groups of consecutive standings that `compare` finds equal, from 0: the rank of each reading, readings
+/// that no comparison tells apart sharing one.
+pub fn groups(standing: &[Vec<Standing>]) -> Vec<usize> {
     let mut group = 0;
     let mut numbers = Vec::with_capacity(standing.len());
     for (index, this) in standing.iter().enumerate() {

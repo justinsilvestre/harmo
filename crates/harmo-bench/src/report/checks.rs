@@ -236,7 +236,8 @@ pub fn print_decision(headline: &Headline) {
 pub fn order_note(headline: &Headline) -> &'static str {
     if headline.offers_unchanged {
         "The readings offered are the same as a set at every moment, so the change only reorders them and the order \
-figures decide: acceptable among the first 1 or 2 must be better on tune, and no order figure worse anywhere."
+figures at equal numbers of readings decide: the expected acceptable among the first 1 or 2 must be better on tune, \
+and no expected figure worse anywhere."
     } else {
         "The readings offered differ, so the order figures are given for information only."
     }

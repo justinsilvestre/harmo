@@ -6,6 +6,7 @@
 
 use crate::heard::Heard;
 use crate::offers::offered::closure::{OfferedHearing, hear_offered};
+use crate::offers::order::tied_groups;
 use crate::output::cadences::{CadenceContext, CadencePlaceOutput, place};
 use crate::output::key::changes::{KeyChangeReading, key_change_reading};
 use crate::output::offered::events::OfferedHearer;
@@ -51,10 +52,13 @@ pub fn offered_moments(context: &CadenceContext) -> Vec<OfferedMoment> {
 /// Returns what the readings offered at the moment of `heard` hear there, as they stand when `heard` ends.
 pub fn offered_moment(context: &CadenceContext, heard: &Heard) -> OfferedMoment {
     let hearings = hear_offered(std::iter::once(*heard), context.config).remove(0);
+    let labels: Vec<Label> = hearings.iter().map(|hearing| hearing.label).collect();
+    let ranks = tied_groups(heard, &labels);
+    let shared = |rank: usize| ranks.iter().filter(|&&r| r == rank).count() > 1;
     let readings = hearings
         .iter()
-        .enumerate()
-        .map(|(index, hearing)| heard_there(context, heard, hearing, index + 1))
+        .zip(&ranks)
+        .map(|(hearing, &rank)| heard_there(context, heard, hearing, (rank + 1, shared(rank))))
         .collect();
     OfferedMoment { at: place_of(context, heard.now()), heard: place_of(context, heard.last()), readings }
 }
@@ -64,8 +68,14 @@ fn place_of(context: &CadenceContext, slice: usize) -> PlaceOutput {
     PlaceOutput { slice, time: context.slices[slice].start, measure }
 }
 
-/// Describes what one offered reading hears at the moment, given its rank in the offer list.
-fn heard_there(context: &CadenceContext, heard: &Heard, hearing: &OfferedHearing, rank: usize) -> HeardThere {
+/// Describes what one offered reading hears at the moment, given its rank among the readings offered and whether
+/// another shares it.
+fn heard_there(
+    context: &CadenceContext,
+    heard: &Heard,
+    hearing: &OfferedHearing,
+    (rank, shares_rank): (usize, bool),
+) -> HeardThere {
     let segments = heard.segments_of(hearing.hypothesis);
     let chords: Vec<Label> = segments.iter().map(|segment| segment.label).collect();
     let begins_now = |index: usize| segments[index].slices.0 == heard.now();
@@ -73,7 +83,12 @@ fn heard_there(context: &CadenceContext, heard: &Heard, hearing: &OfferedHearing
     let changes = key_changes(&chords);
     let is_heard = |change: &&KeyChange| begins_now(change.at) && !is_way_through_area(change, &turns);
     HeardThere {
-        hearer: OfferedHearer { rank, key: hearing.label.key.name(), figure: hearing.label.figure() },
+        hearer: OfferedHearer {
+            rank,
+            shares_rank,
+            key: hearing.label.key.name(),
+            figure: hearing.label.figure(),
+        },
         cadences: hearing.cadences_now().map(|cadence| place(context, &cadence)).collect(),
         ends_phrase: hearing.ends_phrase,
         key_changes: changes

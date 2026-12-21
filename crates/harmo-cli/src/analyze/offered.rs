@@ -92,7 +92,7 @@ mod tests {
     use harmo::output::key::changes::PivotOutput;
 
     fn hearer_at(rank: usize, figure: &str, key: &str) -> OfferedHearer {
-        OfferedHearer { rank, key: key.into(), figure: figure.into() }
+        OfferedHearer { rank, shares_rank: false, key: key.into(), figure: figure.into() }
     }
 
     fn offered<T>(event: T, status: Status, heard_by: Vec<OfferedHearer>) -> OfferedEvent<T> {

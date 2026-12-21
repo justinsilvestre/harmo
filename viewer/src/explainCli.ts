@@ -44,8 +44,14 @@ interface Request {
   decisions: Decision[];
   /** How many quarter notes after the moment the readings offered are read, and how many the bench waits. */
   lags: { offer: number; settled: number; early: number };
-  /** The readings offered at the listener's own delay, where the readings explained are read later. */
-  early: Reading[] | null;
+  /** The readings offered at the listener's own delay, each with its rank, where the readings explained are read later. */
+  early: RankedReading[] | null;
+}
+
+/** A reading offered, with its rank among those offered, from 1. */
+interface RankedReading {
+  reading: Reading;
+  rank?: number;
 }
 
 function main(request: Request): string[] {
@@ -216,30 +222,44 @@ function numberList(numbers: number[]): string {
 /** Says when the readings offered are read, and what was offered at the listener's own delay if that differs. */
 function delayLine(request: Request, offered: JointOffer[]): string {
   const { offer, settled, early } = request.lags;
-  const names = (readings: Reading[]) =>
-    readings.length > 0
-      ? readings.map((reading) => `${reading.figure} in ${reading.key}`).join(", ")
-      : "nothing";
   const when =
     offer === settled
-      ? `Offered as the bench judges them, ${quarters(offer)} after the moment: `
-      : `Offered ${quarters(offer)} after the moment (the bench judges them ${quarters(settled)} after): `;
-  const line = `${when}${names(offered.map((o) => o.reading))}.`;
+      ? `Offered as the bench judges them, ${quarters(offer)} after the moment, by rank: `
+      : `Offered ${quarters(offer)} after the moment (the bench judges them ${quarters(settled)} after), by rank: `;
+  const line = `${when}${rankedNames(offered)}.`;
   return request.early
-    ? `${line} ${capitalized(quarters(early))} after: ${names(request.early)}.`
+    ? `${line} ${capitalized(quarters(early))} after: ${rankedNames(request.early)}.`
     : line;
+}
+
+/**
+ * Names the readings offered by rank, readings that share a rank together: "1 V⁴₂ in A; 2 V in A, vii°⁶₄ in A
+ * (equally likely)".
+ */
+function rankedNames(offered: RankedReading[]): string {
+  if (offered.length === 0) return "nothing";
+  const byRank = new Map<number, string[]>();
+  offered.forEach((offer, index) => {
+    const rank = offer.rank ?? index + 1;
+    byRank.set(rank, [
+      ...(byRank.get(rank) ?? []),
+      `${offer.reading.figure} in ${offer.reading.key}`,
+    ]);
+  });
+  const rank = ([rank, names]: [number, string[]]) =>
+    `${rank} ${names.join(", ")}${names.length > 1 ? " (equally likely)" : ""}`;
+  return [...byRank].map(rank).join("; ");
 }
 
 function quarters(count: number): string {
   return count === 1 ? "one quarter note" : `${count} quarter notes`;
 }
 
-/** Lists the readings offered, for a moment whose asked-for reading the search never held. */
+/** Lists the readings offered by rank, for a moment whose asked-for reading the search never held. */
 function offeredSection(offered: JointOffer[]): ExplanationSection {
-  const names = offered.map((offer) => `${offer.reading.figure} in ${offer.reading.key}`);
   const text =
-    names.length > 0
-      ? `The readings offered here are ${names.join(", ")}.`
+    offered.length > 0
+      ? `The readings offered here, by rank, are ${rankedNames(offered)}.`
       : "No reading is offered here.";
   return { title: "The readings offered", sentences: [{ text, sources: [], notes: [] }] };
 }
