@@ -32,6 +32,7 @@ use crate::rules::chord::nonchord_tone::{Motion, motion};
 use crate::score::lines::{Adjacent, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
+use std::borrow::Cow;
 
 /// The triads, by quality.
 const TRIADS: [Quality; 4] = [Quality::Major, Quality::Minor, Quality::Diminished, Quality::Augmented];
@@ -173,6 +174,32 @@ pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
     let bass = context.slice.bass()?;
     let other = another_chord(context.slice, context.chord, false)?;
     Some(ChangeInPlay { bass: bass.midi, from_start: true, other })
+}
+
+/// Reports whether the notes sounding at the context's slice state another chord, as `enter` reads them, with the
+/// notes of a pedal point's pitch class left out where it is held under a chord that lacks it: a pedal "begins as a
+/// chord tone, then becomes an NCT as the harmonies around it change" (Kostka, Payne and Almén 2023, p. 210), so a
+/// chord its pitch class makes with notes over it is no chord over the pedal, and does not keep the chord's root and
+/// seventh from counting at its first slice (decision 30). The pedal is the bass held from the chord before
+/// (`HeldBass`), in any octave.
+pub fn states_another_over_pedal(context: &ChordSliceContext) -> bool {
+    another_chord(&above_pedal(context), context.chord, false).is_some()
+}
+
+/// Returns the context's slice without the notes of a pedal point's pitch class held under a chord that lacks it
+/// (`states_another_over_pedal`).
+fn above_pedal<'a>(context: &ChordSliceContext<'a>) -> Cow<'a, Slice> {
+    let pedal = context
+        .held_bass
+        .filter(|held| held.began_as_chord_tone && context.chord.member_index_enharmonic(held.tpc).is_none());
+    let Some(pedal) = pedal else { return Cow::Borrowed(context.slice) };
+    let class = pedal.midi.rem_euclid(12);
+    if !context.slice.notes.iter().any(|note| note.midi.rem_euclid(12) == class) {
+        return Cow::Borrowed(context.slice);
+    }
+    let mut slice = context.slice.clone();
+    slice.notes.retain(|note| note.midi.rem_euclid(12) != class);
+    Cow::Owned(slice)
 }
 
 /// Returns whether the notes of the slice bring `chord` back after the other chord, whose members' pitch

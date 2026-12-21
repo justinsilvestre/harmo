@@ -5,8 +5,10 @@ use crate::engine::bass::{Bass, BassNote};
 use crate::engine::model::{ChordSegment, HeldBass};
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
+use crate::engine::search::listener::fires;
 use crate::memory::bass::BassMemory;
-use crate::score::slicing::Slice;
+use crate::score::lines::{Adjacent, previous_across_rest, previous_in_line};
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
 
 /// Returns the segment that a chord opens on the moment's slice.
@@ -56,10 +58,13 @@ fn held_bass(
     (previous.chord != chord).then(|| held_bass_on(previous, moment, sound)).flatten()
 }
 
-/// Returns the bass held from the previous segment into one of another chord.
+/// Returns the bass held from the previous segment into one of another chord. Where the bass's line rests just
+/// before it, the bass is held from the line's last note across the rest, of any length (decision 3), if that note
+/// was the lowest of its slice: a pedal point "may be struck again" and "may also contain rests" (Kostka, Payne and
+/// Almén 2023, p. 211).
 fn held_bass_on(previous: &ChordSegment, moment: &Moment, sound: impl Fn(i32) -> i32) -> Option<HeldBass> {
-    let before = moment.slices.get(moment.index.checked_sub(1)?)?.bass()?;
     let now = moment.slice().bass()?;
+    let before = bass_before(moment, now)?;
     if sound(before.midi) != sound(now.midi) {
         return None;
     }
@@ -68,6 +73,27 @@ fn held_bass_on(previous: &ChordSegment, moment: &Moment, sound: impl Fn(i32) ->
         _ => previous.chord.member_index_enharmonic(now.tpc).is_some(),
     };
     Some(HeldBass { midi: now.midi, tpc: now.tpc, began_as_chord_tone })
+}
+
+/// Returns the bass that the moment's bass `now` follows: the lowest note of the slice before, or, where the line
+/// of `now` rests just before it, the line's last note before the rest if it was the lowest note of its slice.
+fn bass_before(moment: &Moment, now: &SliceNote) -> Option<SliceNote> {
+    let before = moment.slices.get(moment.index.checked_sub(1)?)?;
+    if previous_in_line(moment.slices, moment.index, now) != Adjacent::Silence {
+        return before.bass().copied();
+    }
+    match previous_across_rest(moment.slices, moment.index, now, f64::INFINITY) {
+        Adjacent::Note { slice, index } => {
+            let note = moment.slices[slice].notes[index];
+            let held = moment.slices[slice].bass().map(|bass| bass.midi) == Some(note.midi);
+            if held && fires::is_on() && note.midi.rem_euclid(12) == now.midi.rem_euclid(12) {
+                let at = moment.slice().start;
+                fires::print("pedal_rest_held", at, at, None);
+            }
+            held.then_some(note)
+        }
+        Adjacent::Silence | Adjacent::Beyond => before.bass().copied(),
+    }
 }
 
 /// Returns a segment extended by one more slice, given the bass the listener holds there.

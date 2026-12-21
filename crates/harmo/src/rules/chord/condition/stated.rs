@@ -92,7 +92,11 @@ fn identifying_missing(
         Quality::Augmented => &[(2, Missing::Fifth)],
         _ => return None,
     };
-    let heard = match context.is_opening && change.is_some() {
+    let over_another = change.is_some() && change::states_another_over_pedal(context);
+    if context.is_opening && change.is_some() && !over_another && fires::is_on() {
+        fires::print_chord("pedal_root_counts", context.slice.start, context.chord);
+    }
+    let heard = match context.is_opening && over_another {
         true => 0,
         false => context.members_heard,
     };
