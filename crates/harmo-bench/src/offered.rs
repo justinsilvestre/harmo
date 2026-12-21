@@ -4,5 +4,6 @@ pub mod classes;
 pub mod contexts;
 pub mod counts;
 pub mod lists;
+pub mod order;
 pub mod readings;
 pub mod sources;

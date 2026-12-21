@@ -5,8 +5,14 @@ use harmo_bench::offered::counts::{LayerCounts, OfferedCounts};
 
 #[test]
 fn a_saved_piece_without_settled_offers_has_no_best_offered_figure() {
-    let piece =
-        PieceCounts { practical: None, offered: None, layers: None, shared: None, layer_alternatives: None };
+    let piece = PieceCounts {
+        practical: None,
+        offered: None,
+        layers: None,
+        shared: None,
+        layer_alternatives: None,
+        order: None,
+    };
     assert_eq!(Figure::Best(Layer::Whole).ratios(&piece), None);
 }
 
@@ -23,6 +29,7 @@ fn the_alternatives_are_shares_of_the_alternatives() {
         layers: None,
         shared: None,
         layer_alternatives: None,
+        order: None,
     };
     let ratios = Figure::Alternatives(Layer::Whole).ratios(&piece).unwrap();
     assert_eq!(ratios[0].whole, 2.0);
@@ -41,6 +48,7 @@ fn the_alternatives_per_moment_divide_by_the_moments() {
         layers: None,
         shared: None,
         layer_alternatives: None,
+        order: None,
     };
     let ratios = Figure::AlternativesPerMoment(Layer::Key).ratios(&piece).unwrap();
     assert_eq!((ratios[4].part, ratios[4].whole, ratios[4].scale), (2.0, 4.0, 1.0));
@@ -60,6 +68,7 @@ fn the_acceptable_share_counts_the_moments_whose_best_offered_is_not_unexplained
         layers: None,
         shared: None,
         layer_alternatives: None,
+        order: None,
     };
     assert_eq!(Figure::Acceptable.ratios(&piece).unwrap()[0].part, 2.0);
 }
@@ -80,6 +89,7 @@ fn the_acceptable_share_leaves_out_the_moments_whose_notes_state_no_chord() {
         layers: None,
         shared: None,
         layer_alternatives: None,
+        order: None,
     };
     let ratio = Figure::Acceptable.ratios(&piece).unwrap()[0];
     assert_eq!((ratio.part, ratio.whole), (1.0, 2.0));
@@ -95,6 +105,7 @@ fn the_earned_figure_takes_the_weighted_poor_readings_from_the_acceptable_ones()
         layers: None,
         shared: None,
         layer_alternatives: None,
+        order: None,
     };
     let parts: Vec<f64> = Figure::Earned.ratios(&piece).unwrap().iter().map(|r| r.part).collect();
     let [whole, key] = [Layer::Whole, Layer::Key].map(poor_weight);
@@ -110,6 +121,7 @@ fn a_saved_run_without_every_reading_offered_has_no_poor_figure() {
         layers: None,
         shared: None,
         layer_alternatives: None,
+        order: None,
     };
     assert_eq!(Figure::PoorPerMoment.ratios(&piece), None);
 }

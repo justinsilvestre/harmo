@@ -2,7 +2,7 @@
 //! which way each is better, and the verdict on a change in one of them.
 
 use super::bootstrap::Interval;
-use super::headline::figures::{Figure, Layer};
+use super::headline::figures::{FIRST_K_COLUMNS, Figure, Layer};
 
 /// Which way a figure gets better.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -16,6 +16,9 @@ pub enum Better {
 pub enum Role {
     Improves,
     MustNotHarm,
+    /// An order figure: it judges only a change that leaves the readings offered at every moment the same as a set,
+    /// and is shown for information otherwise.
+    Order,
 }
 
 /// A figure judged by the checks, one column at a time.
@@ -106,6 +109,31 @@ pub const CHECKS: [Check; 6] = [
         is_earnable: false,
     },
 ];
+
+/// The order figures (docs/measures.md, "A change that only reorders"). They decide only a change that leaves the
+/// readings offered at every moment the same as a set: it is kept where acceptable among the first 1 or 2 is better
+/// on `tune`, for some layer, and no order figure is worse in any set or collection.
+pub const ORDER_CHECKS: [Check; 2] = [
+    Check {
+        id: "acceptable among the first k",
+        figure: Figure::FirstAcceptable,
+        columns: &FIRST_K_COLUMNS,
+        better: Better::Higher,
+        role: Role::Order,
+        is_earnable: false,
+    },
+    Check {
+        id: "poor before the first acceptable",
+        figure: Figure::PoorBeforeAcceptable,
+        columns: LAYERS,
+        better: Better::Lower,
+        role: Role::Order,
+        is_earnable: false,
+    },
+];
+
+/// The largest k of acceptable among the first k whose gain can keep a change that only reorders.
+pub const ORDER_GAIN_K: usize = 2;
 
 /// The verdict of a check on the change in one column of a figure, in one set or collection.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

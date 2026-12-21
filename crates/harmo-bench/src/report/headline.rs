@@ -3,11 +3,12 @@
 //! change between them.
 
 use crate::bootstrap::ratio::{Values, paired_values, values};
-use crate::checks::{CHECKS, Check};
+use crate::checks::{CHECKS, Check, ORDER_CHECKS, Role};
 use crate::headline::figures::{Figure, Layer, PieceCounts, Ratio};
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::offered::counts::misordered_where_other_acceptable;
 use crate::offered::lists::OfferedLists;
+use crate::offered::order::{OrderCounts, same_offers};
 use crate::order_change::order_broken;
 use crate::practical::CATEGORIES;
 use crate::report::RunRecord;
@@ -60,6 +61,14 @@ const ORDER_UNPAIRED: &str = "The run compared with does not record the order at
 of every moment is compared, including those where only this run offers an acceptable reading.";
 const ORDER_SHARE: &str = "Order, not paired by moment: the share of the music where the engine lists a reading that is \
 not acceptable ahead of one that is right, written differently or defensible.";
+const FIRST_K: &str = "O1. Acceptable among the first k offered: the share of the music where a reading among the \
+first k offered, for k = 1, 2 and 3, is right, written differently or defensible, judging the whole reading, the key \
+alone and the chord alone, with the moments whose notes state no chord left out as in 1. Where fewer than k readings \
+are offered, the whole list counts.";
+const POOR_BEFORE: &str = "O2. Poor readings before the first acceptable one: per moment at which an acceptable \
+reading is offered, the readings against a tendency or unexplained listed before the first acceptable one.";
+const ORDER_DECIDES: &str = "These two decide only a change that leaves the readings offered at every moment the \
+same as a set; otherwise they are given for information.";
 const BEST: &str = "The best group that any reading offered at each moment falls in.";
 const ALTERNATIVES: &str = "Every reading offered beside the one ranked first, judged on its own, by group; and the \
 mean number of readings offered at each moment.";
@@ -80,6 +89,48 @@ pub struct Headline<'a> {
     /// Why the previous run cannot be judged against this one, such as a judging setting that differs. The changes
     /// are still printed, but no figure gets a verdict where this holds anything.
     pub not_comparable: Vec<String>,
+    /// The counts behind the order figures of each piece evaluated now, and of each piece of the previous run that
+    /// saved its lists, read with the frames left out of this run's piece of the same id.
+    order_now: HashMap<&'a str, OrderCounts>,
+    order_before: HashMap<&'a str, OrderCounts>,
+    /// Whether the previous run offers the same readings, with the same verdicts, at every labelled frame of every
+    /// piece of this run, whatever their order. Only then do the order figures decide.
+    pub offers_unchanged: bool,
+    /// A reference run whose order figures are printed beside this run's, without judging against it.
+    pub beside: Option<Beside<'a>>,
+}
+
+/// A reference run shown beside this one: its name and the counts behind its order figures by piece.
+pub struct Beside<'a> {
+    pub name: String,
+    order: HashMap<&'a str, OrderCounts>,
+}
+
+/// The order figures of a set in this run and in the run beside it, over the pieces both hold.
+pub struct BesideValues {
+    pub this: Vec<f64>,
+    pub beside: Vec<f64>,
+    pub pieces: usize,
+}
+
+/// Reads the order counts of a saved run's pieces that this run also evaluated, leaving out the frames that this
+/// run's piece of the same id leaves out.
+fn order_of_records<'a>(
+    records: &'a [crate::report::PieceRecord],
+    results: &[PieceResult],
+) -> HashMap<&'a str, OrderCounts> {
+    let thin: HashMap<&str, &[bool]> = results.iter().map(|r| (r.id.as_str(), r.thin.as_slice())).collect();
+    records
+        .par_iter()
+        .filter_map(|p| {
+            let thin = thin.get(p.id.as_str())?;
+            Some((p.id.as_str(), OrderCounts::of_lists(p.offered_lists.as_ref()?, thin)?))
+        })
+        .collect()
+}
+
+fn with_order<'s>(counts: PieceCounts<'s>, order: Option<&'s OrderCounts>) -> PieceCounts<'s> {
+    PieceCounts { order, ..counts }
 }
 
 impl<'a> Headline<'a> {
@@ -96,7 +147,53 @@ impl<'a> Headline<'a> {
             .par_iter()
             .filter_map(|r| Some((r.id.as_str(), order_broken(&r.offered_lists, lists.get(r.id.as_str())?)?)))
             .collect();
-        Headline { results, previous, order_broken, sets, not_comparable: vec![] }
+        let order_now = results
+            .par_iter()
+            .filter_map(|r| Some((r.id.as_str(), OrderCounts::of_lists(&r.offered_lists, &r.thin)?)))
+            .collect();
+        let order_before = order_of_records(records, results);
+        let offers_unchanged = !records.is_empty()
+            && results.par_iter().all(|r| {
+                lists.get(r.id.as_str()).and_then(|before| same_offers(&r.offered_lists, before))
+                    == Some(true)
+            });
+        Headline {
+            results,
+            previous,
+            order_broken,
+            sets,
+            not_comparable: vec![],
+            order_now,
+            order_before,
+            offers_unchanged,
+            beside: None,
+        }
+    }
+
+    /// Shows a reference run's order figures beside this run's, named `name`.
+    pub fn set_beside(&mut self, name: String, run: &'a RunRecord) {
+        self.beside = Some(Beside { name, order: order_of_records(&run.pieces, self.results) });
+    }
+
+    /// Returns an order figure's values in this run and in the run beside it, over the set's pieces that both hold,
+    /// or `None` where there is no run beside or it holds none of them.
+    pub fn beside_values(&self, set: &str, figure: Figure) -> Option<BesideValues> {
+        let beside = self.beside.as_ref()?;
+        let pairs: Vec<(Vec<Ratio>, Vec<Ratio>)> = self
+            .members(set)
+            .filter_map(|r| {
+                let id = r.id.as_str();
+                let this = figure.ratios(&with_order(PieceCounts::of_result(r), self.order_now.get(id)))?;
+                let other = figure.ratios(&with_order(PieceCounts::of_result(r), beside.order.get(id)))?;
+                Some((this, other))
+            })
+            .collect();
+        if pairs.is_empty() {
+            return None;
+        }
+        let pieces = pairs.len();
+        let (this, other): (Vec<Vec<Ratio>>, Vec<Vec<Ratio>>) = pairs.into_iter().unzip();
+        Some(BesideValues { this: values(&this), beside: values(&other), pieces })
     }
 
     /// Returns the figure's values over the set's pieces: before and after over the pieces of both runs
@@ -109,9 +206,13 @@ impl<'a> Headline<'a> {
         }
         let members = self.members(set);
         let now: Vec<(&str, Vec<Ratio>)> = members
-            .filter_map(|r| Some((r.id.as_str(), figure.ratios(&PieceCounts::of_result(r))?)))
+            .filter_map(|r| {
+                let counts = with_order(PieceCounts::of_result(r), self.order_now.get(r.id.as_str()));
+                Some((r.id.as_str(), figure.ratios(&counts)?))
+            })
             .collect();
-        let before = |id: &str| figure.ratios(self.previous.get(id)?);
+        let before =
+            |id: &str| figure.ratios(&with_order(*self.previous.get(id)?, self.order_before.get(id)));
         let paired: Vec<(Vec<Ratio>, Vec<Ratio>)> =
             now.iter().filter_map(|(id, after)| Some((after.clone(), before(id)?))).collect();
         if !paired.is_empty() {
@@ -181,6 +282,11 @@ pub fn print_headline(headline: &Headline) {
     check_section(headline, SHARED, &CHECKS[3]);
     heading("What it must not harm");
     check_section(headline, THIN, &CHECKS[5]);
+    heading("The order of the readings offered");
+    println!("\n{ORDER_DECIDES}");
+    check_section(headline, FIRST_K, &ORDER_CHECKS[0]);
+    check_section(headline, POOR_BEFORE, &ORDER_CHECKS[1]);
+    crate::report::summary::print_beside(headline);
     if headline.is_judged() {
         print_collection_checks(headline);
     }
@@ -228,7 +334,8 @@ fn check_section(headline: &Headline, sentence: &str, check: &'static Check) {
         let mut table = Table::new(set, check.columns.iter().map(|c| c.to_string()).collect());
         add_rows(&mut table, &(values, decimals.clone()));
         let judged = judge_check(headline, set, check);
-        if headline.is_judged() && !judged.is_empty() {
+        let decides = check.role != Role::Order || headline.offers_unchanged;
+        if headline.is_judged() && decides && !judged.is_empty() {
             table.row("  verdict", judged.iter().map(|j| j.verdict.word().to_string()).collect());
         }
         print!("\n{}", table.render());

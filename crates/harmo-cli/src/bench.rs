@@ -33,7 +33,16 @@ pub fn run(args: &Args) -> Result<(), String> {
     let settings = settings_of(&config);
     let switches = rules.rules.iter().zip(&rules.on).map(|(r, on)| (r.id.to_string(), *on)).collect();
     let params = rules.overridden_params().into_iter().collect();
+    let beside_path = args.value("beside").map(PathBuf::from);
+    let beside = match &beside_path {
+        Some(path) => Some(report::load(path).map_err(|e| format!("cannot read the run beside: {e}"))?),
+        None => None,
+    };
     let mut headline = Headline::new(&results, previous.as_ref(), headline_sets(&args.values("set"), &sets));
+    if let (Some(path), Some(run)) = (&beside_path, &beside) {
+        println!("beside: {} ({})", path.display(), run.label);
+        headline.set_beside(run.label.clone(), run);
+    }
     if let Some(previous) = &previous {
         let pieces = results.iter().map(|r| r.id.as_str()).collect();
         let this_run =
