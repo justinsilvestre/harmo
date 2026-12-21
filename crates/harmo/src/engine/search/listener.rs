@@ -54,7 +54,6 @@ pub fn hold(
     let watched = watch::is_on() || trace::is_on();
     let ids = |s: &[opening::Stated]| s.iter().map(|s| s.0).collect::<Vec<_>>();
     let before_opening = if watched { ids(&stated) } else { Vec::new() };
-    let begun_again = key_held::begun_again(pending, moment, &stated);
     let (stated, mut ruled) = opening::rule_out(stated, (moment.slices, moment.index), settled);
     let after_opening = if watched { ids(&stated) } else { Vec::new() };
     watch::dropped(pending, moment, &before_opening, &after_opening, &|_| "opening key".into());
@@ -82,7 +81,7 @@ pub fn hold(
             (&|_| trace::Fate::KeyOutOfPlay, &|_| None),
         );
     }
-    let mut stated = key_held::join(pending, moment, stated, &begun_again);
+    let mut stated = stated;
     fires::report_kept(pending, moment, &stated);
     ruled.named_anew = answers::name_in_keys_brought_in(pending, &mut memories, &mut stated);
     fires::report_named_anew(pending, moment, &stated, ruled.named_anew);
