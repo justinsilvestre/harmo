@@ -39,13 +39,16 @@ fn a_note_held_as_not_yet_shown_is_judged_once_its_leaving_is_heard() {
     assert_eq!(hear_through(&slices, chord("C", Quality::Major), 0, 1), Err(Ruled::NoKind));
 }
 
+/// The A struck on the half beat comes on a weaker beat than the E its line leaps to, as an anticipation must.
 #[test]
 fn a_free_anticipation_whose_line_moves_on_while_the_chord_goes_on_rules_it_out() {
-    let slices = slices(&[
+    let mut slices = slices(&[
         (0.0, &[C_MAJOR.as_slice(), &[("C", 72, 4, true)]].concat()),
         (0.5, &[held(&C_MAJOR).as_slice(), &[("A", 81, 4, true)]].concat()),
         (1.0, &[held(&C_MAJOR).as_slice(), &[("E", 76, 4, true)]].concat()),
     ]);
+    slices[0].metric_level = 2;
+    slices[2].metric_level = 2;
     assert_eq!(hear_through(&slices, chord("C", Quality::Major), 0, 2), Err(Ruled::UnansweredAnticipation));
 }
 

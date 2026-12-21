@@ -20,8 +20,13 @@ fn a_modulation_through_a_common_chord_names_it_in_both_keys() {
 #[test]
 fn the_listener_hears_the_pivot_from_the_first_moment_the_reading_held_has_it() {
     let document = fixture_document("modulation");
-    let first_moment = document["key_changes"]["held"][0]["moments"][0][0].clone();
-    assert_eq!(document["key_changes"]["top"][0]["heard"]["slice"], first_moment);
+    for top in list(&document["key_changes"], "top") {
+        let label = &top["pivot"]["label"];
+        let held =
+            list(&document["key_changes"], "held").iter().find(|held| &held["pivot"]["label"] == label);
+        let first_moment = held.expect("the reading held has the change")["moments"][0][0].clone();
+        assert_eq!(top["heard"]["slice"], first_moment);
+    }
 }
 
 #[test]
