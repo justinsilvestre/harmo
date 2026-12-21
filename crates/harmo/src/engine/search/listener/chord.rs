@@ -43,6 +43,15 @@ pub fn hear_all(pending: &mut Pending, moment: &Moment) -> ChordsHeard {
     for hypothesis in &mut pending.chord.hypotheses {
         let segment = &mut hypothesis.unit;
         let is_opening = segment.start as usize == moment.index;
+        if !is_opening && segment.listening.unheard {
+            // A chord carried unheard through the slice before is not held, so nothing carries it on
+            // (`key_held`).
+            ruled.push(Some(Ruled::NotHeard));
+            if traced {
+                culprits.push(None);
+            }
+            continue;
+        }
         if is_opening && hypothesis.parent != ChordHypothesisId::NONE {
             let previous = &moment.layers.chord.get(hypothesis.parent).unit;
             segment.held_bass = held_bass_by_pitch_class(previous, segment.chord, moment);
@@ -86,6 +95,15 @@ pub(crate) fn hear_segment(
 }
 
 impl ChordsHeard {
+    /// Leaves the chord hypotheses added after the slice was heard, which carry a chord unheard
+    /// (`key_held`), ruled out by nothing.
+    pub fn cover(&mut self, hypotheses: usize) {
+        self.ruled.resize(hypotheses, None);
+        if !self.culprits.is_empty() {
+            self.culprits.resize(hypotheses, None);
+        }
+    }
+
     /// Reports whether a new chord, `chord`, may open after the hypothesis's segment before: where the notes
     /// point away from the chord held (`points_to_new_chord`). Where they state no chord, the harmony a line
     /// implies is unsettled among the chords that hold its notes (decision 13 of docs/design/listener-state.md):

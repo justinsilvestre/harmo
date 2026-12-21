@@ -102,6 +102,8 @@ pub fn offered_sourced(
 }
 
 /// Returns the label that the hypothesis `hypothesis` gives the slice `at`.
+/// None where the hypothesis hears no chord there, its key held through the slice (`listener::key_held`).
 pub fn reading_at(analysis: &Analysis, hypothesis: KeyHypothesisId, at: usize) -> Option<Label> {
-    segment_at(analysis, hypothesis, at).map(|segment| segment.label())
+    let segment = segment_at(analysis, hypothesis, at)?;
+    (!segment.heard.listening.unheard).then(|| segment.label())
 }

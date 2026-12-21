@@ -26,8 +26,15 @@ pub fn hold_by_evidence(
     let mut kept: Vec<PendingKeyHypothesis> = Vec::new();
     let is_ruled = |h: &PendingKeyHypothesis| heard.ruled[h.reads.0 as usize].is_some();
     let enters = |h: &PendingKeyHypothesis| {
-        let segment = &pending.chord.get(h.reads).unit;
-        segment.start as usize != moment.index || heard.enters(moment, h, segment.chord)
+        let chord_hypothesis = pending.chord.get(h.reads);
+        let segment = &chord_hypothesis.unit;
+        if segment.start as usize != moment.index {
+            return true;
+        }
+        let unheard = chord_hypothesis.parent != crate::engine::model::ChordHypothesisId::NONE
+            && moment.layers.chord.get(chord_hypothesis.parent).unit.listening.unheard;
+        // No chord is held after a chord carried unheard, so none needs the notes to point away from it.
+        unheard || heard.enters(moment, h, segment.chord)
     };
     for h in &pending.key.hypotheses {
         if is_ruled(h) {
