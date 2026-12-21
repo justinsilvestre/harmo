@@ -146,6 +146,27 @@ pub struct RunRecord {
     pub params: BTreeMap<String, f64>,
     pub sets: Vec<SetRecord>,
     pub pieces: Vec<PieceRecord>,
+    /// Whether the run records its rules as weights, as the scoring engine's runs do (`load`); its order figures
+    /// read its lists as ordered by score where they record no groups of tied readings.
+    #[serde(skip)]
+    pub scored: bool,
+}
+
+impl RunRecord {
+    /// How the run's lists are read where they record no groups of tied readings: as the scoring engine's, ordered
+    /// by score, where the run records its rules as weights, and otherwise as an engine's that put the readings in
+    /// no order, as the engine did before the order of the readings offered was decided by comparisons.
+    pub fn untied(&self) -> crate::offered::order::Untied {
+        match self.scored {
+            true => crate::offered::order::Untied::Scored,
+            false => crate::offered::order::Untied::Unordered,
+        }
+    }
+
+    /// Reports whether some piece's lists record no groups of tied readings.
+    pub fn lacks_ties(&self) -> bool {
+        self.pieces.iter().any(|p| p.offered_lists.as_ref().is_some_and(|lists| lists.ties.is_none()))
+    }
 }
 
 /// Reads the rule switches of a run, or of an older run its rule weights, a weight of zero being off.
@@ -424,5 +445,7 @@ pub fn load(path: &Path) -> Result<RunRecord, String> {
             path.display()
         ));
     }
-    serde_json::from_value(value).map_err(|e| format!("{}: {e}", path.display()))
+    let scored = value.get("weights").is_some();
+    let record: RunRecord = serde_json::from_value(value).map_err(|e| format!("{}: {e}", path.display()))?;
+    Ok(RunRecord { scored, ..record })
 }

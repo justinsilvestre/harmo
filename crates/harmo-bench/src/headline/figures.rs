@@ -107,6 +107,11 @@ pub enum Figure {
     /// Per moment at which an acceptable reading is offered, the poor readings listed before the first acceptable
     /// one: whole reading, key alone, chord alone. Moments whose notes state no chord are left out.
     PoorBeforeAcceptable,
+    /// How often a tie decides the first place, for information: the share of the music where the first group of
+    /// readings that the order does not tell apart holds more than one reading, then, for the whole reading, the key
+    /// alone and the chord alone, where it holds both an acceptable reading and one that is not. Moments whose notes
+    /// state no chord are left out.
+    FirstByChance,
 }
 
 /// A ratio of two counts, shown multiplied by `scale`.
@@ -124,6 +129,11 @@ impl Ratio {
 
     pub fn per(part: u64, whole: u64) -> Ratio {
         Ratio { part: part as f64, whole: whole as f64, scale: 1.0 }
+    }
+
+    /// A ratio whose part is an expected count, which need not be whole.
+    pub fn expected(part: f64, whole: u64, scale: f64) -> Ratio {
+        Ratio { part, whole: whole as f64, scale }
     }
 }
 
@@ -207,12 +217,19 @@ impl Figure {
                 order
                     .first
                     .iter()
-                    .flat_map(|layer| layer.iter().map(|&part| Ratio::percent(part, order.frames)))
+                    .flat_map(|layer| layer.iter().map(|&part| Ratio::expected(part, order.frames, 100.0)))
                     .collect()
             }
             Figure::PoorBeforeAcceptable => {
                 let order = piece.order?;
-                (0..3).map(|layer| Ratio::per(order.poor_before[layer], order.acceptable[layer])).collect()
+                let per =
+                    |layer: usize| Ratio::expected(order.poor_before[layer], order.acceptable[layer], 1.0);
+                (0..3).map(per).collect()
+            }
+            Figure::FirstByChance => {
+                let order = piece.order?;
+                let chance = order.chance_first.iter().map(|&part| Ratio::percent(part, order.frames));
+                std::iter::once(Ratio::percent(order.tied_first, order.frames)).chain(chance).collect()
             }
             Figure::AtTime => {
                 let practical = piece.practical?;

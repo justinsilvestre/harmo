@@ -8,7 +8,7 @@ use crate::headline::figures::{Figure, Layer, PieceCounts, Ratio};
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::offered::counts::misordered_where_other_acceptable;
 use crate::offered::lists::OfferedLists;
-use crate::offered::order::{OrderCounts, same_offers};
+use crate::offered::order::{OrderCounts, Untied, same_offers};
 use crate::order_change::order_broken;
 use crate::practical::CATEGORIES;
 use crate::report::RunRecord;
@@ -67,6 +67,12 @@ alone and the chord alone, with the moments whose notes state no chord left out 
 are offered, the whole list counts.";
 const POOR_BEFORE: &str = "O2. Poor readings before the first acceptable one: per moment at which an acceptable \
 reading is offered, the readings against a tendency or unexplained listed before the first acceptable one.";
+const TIES: &str = "Readings that no comparison of the order tells apart stand in the search's order, which expresses \
+no preference, so O1 and O2 are each the mean over every order of the readings within each group of tied readings.";
+const BY_CHANCE: &str = "How often a tie decides the first place, for information: the share of the music where the \
+first group of tied readings holds more than one reading, then, for the whole reading, the key alone and the chord \
+alone, where it holds both an acceptable reading and one that is not, so that chance decides whether the reading \
+listed first is acceptable.";
 const ORDER_DECIDES: &str = "These two decide only a change that leaves the readings offered at every moment the \
 same as a set; otherwise they are given for information.";
 const BEST: &str = "The best group that any reading offered at each moment falls in.";
@@ -106,6 +112,20 @@ pub struct Beside<'a> {
     order: HashMap<&'a str, OrderCounts>,
 }
 
+/// Says how a saved run's lists are read where they record no groups of tied readings, or `None` where they all do.
+pub fn untied_note(name: &str, run: &RunRecord) -> Option<String> {
+    let why = match run.untied() {
+        Untied::Scored => "it records its rules as weights, as the scoring engine's runs do",
+        Untied::Unordered => "it records its rules as switches, as runs of an engine with no comparisons do",
+    };
+    run.lacks_ties().then(|| {
+        format!(
+            "{name} records no groups of tied readings; its order figures take it as {}, since {why}",
+            run.untied().text()
+        )
+    })
+}
+
 /// The order figures of a set in this run and in the run beside it, over the pieces both hold.
 pub struct BesideValues {
     pub this: Vec<f64>,
@@ -118,13 +138,14 @@ pub struct BesideValues {
 fn order_of_records<'a>(
     records: &'a [crate::report::PieceRecord],
     results: &[PieceResult],
+    untied: Untied,
 ) -> HashMap<&'a str, OrderCounts> {
     let thin: HashMap<&str, &[bool]> = results.iter().map(|r| (r.id.as_str(), r.thin.as_slice())).collect();
     records
         .par_iter()
         .filter_map(|p| {
             let thin = thin.get(p.id.as_str())?;
-            Some((p.id.as_str(), OrderCounts::of_lists(p.offered_lists.as_ref()?, thin)?))
+            Some((p.id.as_str(), OrderCounts::of_lists(p.offered_lists.as_ref()?, thin, untied)?))
         })
         .collect()
 }
@@ -140,6 +161,7 @@ impl<'a> Headline<'a> {
         sets: Vec<(String, Vec<String>)>,
     ) -> Self {
         let records = previous.map_or(&[][..], |run| run.pieces.as_slice());
+        let untied = previous.map_or(Untied::Unordered, RunRecord::untied);
         let previous = records.iter().map(|p| (p.id.as_str(), PieceCounts::of_record(p))).collect();
         let lists: HashMap<&str, &OfferedLists> =
             records.iter().filter_map(|p| Some((p.id.as_str(), p.offered_lists.as_ref()?))).collect();
@@ -149,9 +171,11 @@ impl<'a> Headline<'a> {
             .collect();
         let order_now = results
             .par_iter()
-            .filter_map(|r| Some((r.id.as_str(), OrderCounts::of_lists(&r.offered_lists, &r.thin)?)))
+            .filter_map(|r| {
+                Some((r.id.as_str(), OrderCounts::of_lists(&r.offered_lists, &r.thin, Untied::Unordered)?))
+            })
             .collect();
-        let order_before = order_of_records(records, results);
+        let order_before = order_of_records(records, results, untied);
         let offers_unchanged = !records.is_empty()
             && results.par_iter().all(|r| {
                 lists.get(r.id.as_str()).and_then(|before| same_offers(&r.offered_lists, before))
@@ -172,7 +196,7 @@ impl<'a> Headline<'a> {
 
     /// Shows a reference run's order figures beside this run's, named `name`.
     pub fn set_beside(&mut self, name: String, run: &'a RunRecord) {
-        self.beside = Some(Beside { name, order: order_of_records(&run.pieces, self.results) });
+        self.beside = Some(Beside { name, order: order_of_records(&run.pieces, self.results, run.untied()) });
     }
 
     /// Returns an order figure's values in this run and in the run beside it, over the set's pieces that both hold,
@@ -286,6 +310,8 @@ pub fn print_headline(headline: &Headline) {
     println!("\n{ORDER_DECIDES}");
     check_section(headline, FIRST_K, &ORDER_CHECKS[0]);
     check_section(headline, POOR_BEFORE, &ORDER_CHECKS[1]);
+    println!("\n{TIES}");
+    section(headline, BY_CHANCE, &[(Figure::FirstByChance, &["tied first", "whole", "key", "chord"])]);
     crate::report::summary::print_beside(headline);
     if headline.is_judged() {
         print_collection_checks(headline);

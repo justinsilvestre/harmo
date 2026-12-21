@@ -10,6 +10,7 @@ use harmo::offers::key_status::{KeyStatus, key_status_with};
 use harmo::offers::layer::LayerOffers;
 use harmo::offers::layer::heard::layer_offers_of_whole;
 use harmo::offers::offered::holders::offered_given_at;
+use harmo::offers::order::tied_groups;
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
 
@@ -22,6 +23,9 @@ pub struct SliceOffers {
     pub offered_settled: Vec<Vec<Offer>>,
     /// For each reading offered once settled, the place of the reading it is an option of (`offered_readings_at`).
     pub offered_settled_places: Vec<Vec<usize>>,
+    /// For each reading offered once settled, its group of consecutive readings that tie on every comparison of the
+    /// order (`harmo::offers::order::tied_groups`).
+    pub offered_settled_ties: Vec<Vec<usize>>,
     /// The keys, chords and numerals offered one layer at a time once settled.
     pub layers: Vec<LayerOffers>,
     /// The readings that stand for each key and each chord offered by layer once settled.
@@ -93,6 +97,7 @@ impl SliceOffers {
             offers.layer_readings.push((keys, chords));
             offers.layers.push(layers);
             offers.offered_settled_places.push(readings.iter().map(|&(_, _, place)| place).collect());
+            offers.offered_settled_ties.push(tied_groups(&heard_settled, &labels));
             offers.offered_settled.push(whole);
         }
         offers

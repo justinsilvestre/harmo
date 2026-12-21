@@ -328,6 +328,32 @@ pub fn ordered<T>(heard: &Heard, offered: Vec<T>, label: impl Fn(&T) -> Label) -
     standing.into_iter().map(|(_, item)| item).collect()
 }
 
+/// Groups readings already put in order (`ordered`) where no comparison tells them apart: for each reading, the
+/// number of its group of consecutive readings that tie on every comparison, counted from 0. Within a group the order
+/// is the search's, which expresses no preference.
+pub fn tied_groups(heard: &Heard, ordered: &[Label]) -> Vec<usize> {
+    if ordered.len() < 2 {
+        return vec![0; ordered.len()];
+    }
+    let _ordering = crate::engine::unscored::ordering();
+    let moment = Moment::of(heard);
+    let standing: Vec<Vec<Standing>> = ordered.iter().map(|label| standings(&moment, label)).collect();
+    groups(&standing)
+}
+
+/// Numbers the groups of consecutive standings that `compare` finds equal.
+fn groups(standing: &[Vec<Standing>]) -> Vec<usize> {
+    let mut group = 0;
+    let mut numbers = Vec::with_capacity(standing.len());
+    for (index, this) in standing.iter().enumerate() {
+        if index > 0 && compare(&standing[index - 1], this).is_ne() {
+            group += 1;
+        }
+        numbers.push(group);
+    }
+    numbers
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -408,5 +434,16 @@ mod tests {
         let same = [vec![found.clone()], vec![found]];
         assert_eq!(compare(&same[0], &same[1]), std::cmp::Ordering::Equal);
         assert!(deciding(&same[0], &same[1]).is_none());
+    }
+
+    /// Readings in order fall into groups of consecutive readings that no comparison tells apart.
+    #[test]
+    fn readings_no_comparison_tells_apart_form_a_group() {
+        let notes = BeatNotes::of_notes(&[tpc("F#"), tpc("A"), tpc("D")]);
+        let five = label("D", Quality::Major, "F#");
+        let three = label("B", Quality::Minor, "F#");
+        let standing: Vec<Vec<Standing>> =
+            [five, five, three, three, three].iter().map(|l| vec![chord_tones(&notes, l)]).collect();
+        assert_eq!(groups(&standing), [0, 0, 1, 1, 1]);
     }
 }

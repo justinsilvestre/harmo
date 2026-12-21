@@ -307,7 +307,7 @@ It takes the options and settings of [Options and settings](#options-and-setting
 | `--set NAME` | Sets to load. Default `test`. |
 | `--label TEXT` | Names the run. It is saved as `runs/TIMESTAMP-LABEL.json` (label `run` by default) and as `runs/latest.json`. |
 | `--compare FILE` | The run to compare with. Without it, `runs/latest.json`, which every run overwrites. |
-| `--beside FILE` | A reference run, such as one of another engine, whose [order figures](measures.md#order-figures) are printed beside this run's, over the pieces both hold, with no interval or verdict. |
+| `--beside FILE` | A reference run, such as one of another engine, whose [order figures](measures.md#order-figures) are printed beside this run's, over the pieces both hold, with no interval or verdict. Where it records no groups of tied readings, a line says how its lists are read: as ordered by score, with no ties, or as in no order, all the readings of a moment tied ([measures.md](measures.md#order-figures)). |
 | `--cadences` | Also scores cadences and phrase endings (below). |
 | `--detail` | Prints the full report in place of the summary. |
 | `--frames FILE.tsv` | Writes one row for each stretch of labelled frames where the labels and readings stay the same, for tallies by the expert's label. |
@@ -319,8 +319,8 @@ The judging settings are in [Options and settings](#options-and-settings).
 
 By default `bench` prints a summary of about 60 lines. Run it with `--compare FILE`, where `FILE` is a run of the engine without the change, made with the same settings. Name `FILE` every time.
 
-- **The heading** names the run compared with and every setting, rule switch, parameter, set and piece in which the two differ. Where they differ in how readings are scored, or this run has pieces the other lacks, the changes are printed but the verdict is `NO VERDICT`.
-- **The table** has one row per figure and layer (whole, key, chord), numbered as in [the checks](measures.md#keeping-a-change): `1` a good reading is offered; `2` poor readings offered per moment; `2b` the same for the keys and chords offered by layer; `3` both experts' views offered where they differ; `4` the experts' shared reading offered where they agree; `no chord stated`, the figure that must not get worse; `order`, for information only; and the [order figures](measures.md#order-figures), `O1` acceptable among the first k (k = 1, 2, 3 for each layer) and `O2` poor readings before the first acceptable one, each with its value before and after. The order figures get a verdict only where the two runs offer the same readings at every moment; otherwise their verdict column reads `info`. Each set has a column with the change and its 95% interval, and one with the verdict:
+- **The heading** names the run compared with and every setting, rule switch, parameter, set and piece in which the two differ. Where they differ in how readings are scored, or this run has pieces the other lacks, the changes are printed but the verdict is `NO VERDICT`. Where the run compared with records no groups of tied readings, a line says how its order figures read it.
+- **The table** has one row per figure and layer (whole, key, chord), numbered as in [the checks](measures.md#keeping-a-change): `1` a good reading is offered; `2` poor readings offered per moment; `2b` the same for the keys and chords offered by layer; `3` both experts' views offered where they differ; `4` the experts' shared reading offered where they agree; `no chord stated`, the figure that must not get worse; `order`, for information only; and the [order figures](measures.md#order-figures), `O1` acceptable among the first k (k = 1, 2, 3 for each layer) and `O2` poor readings before the first acceptable one, each with its value before and after, each the mean over every order of the readings that the comparisons leave tied; and, for information, `first decided by a tie` ([measures.md](measures.md#first-by-chance)): the share of the music where the first group of tied readings holds more than one reading (`tied first`), and where it holds both an acceptable reading and one that is not, for each layer. The order figures get a verdict only where the two runs offer the same readings at every moment; otherwise their verdict column reads `info`. Each set has a column with the change and its 95% interval, and one with the verdict:
   - `better`: the interval lies wholly on the better side of zero;
   - `passes`: it includes zero;
   - `allowed: earned`: a rise in poor readings paid for by the `earned` row above it;
@@ -329,7 +329,7 @@ By default `bench` prints a summary of about 60 lines. Run it with `--compare FI
   Beneath a figure that is better or fails, a row gives its value before and after.
 - **The collections** of ten pieces or more: each set says that all collections pass, or which fail.
 - **The verdict** is `KEPT` when some figure that a change should improve (`1` to `4`, and `4` only on `agreement-tune`) is better in a set named and nothing fails in any set or collection; otherwise `REJECTED`. A line above it says whether the readings offered are the same as a set at every moment. Where they are, the change [only reorders](measures.md#reordering): `O1` for k = 1 or 2 better on `tune` keeps it, and any order figure worse in a set or collection fails it.
-- **Beside a reference run** (`--beside FILE`): a table of the order figures of this run and of the other, for each set named, and the number of pieces compared.
+- **Beside a reference run** (`--beside FILE`): a table of the order figures and of how often a tie decides the first place, in this run and in the other, for each set named, and the number of pieces compared.
 
 `KEPT` settles only the figures; the cause and explanation checks remain ([measures.md](measures.md#keeping-a-change)). To see why a figure moved, use `bench --detail`, `compare-runs`, `differences --compare FILE`, `explain` and `view --expert`.
 
@@ -338,7 +338,7 @@ By default `bench` prints a summary of about 60 lines. Run it with `--compare FI
 `--detail` prints, for each set named, `tune` first:
 - the figures that a change should improve, with the earned figure of each layer: the share of the music where some reading offered is acceptable (leaving out moments whose notes state no chord, [measures.md](measures.md#thin-textures)), poor readings offered per moment, how often both experts' readings are offered where they differ, and how often a reading offered is right where they agree ([measures.md](measures.md#experts-agree));
 - the offers by layer (`2b`), the figure that must not harm, and with a previous run the collections and the verdict, with each smaller collection listed for information;
-- the order figures, with the run named by `--beside` where one is given;
+- the order figures, how often a tie decides the first place, and the run named by `--beside` where one is given;
 - for information only: the order of the readings, the best group offered at each moment, and every alternative by group;
 - the time taken, and what the search holds after each slice (hypotheses held, distinct keys, hypotheses by how their latest chord is heard), recorded per piece under `search_census`;
 - how often the final reading is exactly the expert's label, beside AugmentedNet's published figure, for the test collections it reports;

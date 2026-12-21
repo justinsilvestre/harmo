@@ -28,6 +28,11 @@ pub struct OfferedLists {
     /// run has options. Older runs lack it, so each of their offers counts as a reading.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub options: Vec<String>,
+    /// For each run, the groups of consecutive offers that the order of the readings offered does not tell apart
+    /// (`harmo::offers::order::tied_groups`), as the number of offers in each group, such as `1,3,1`; empty where
+    /// no two offers tie. Runs saved before it was recorded lack it (`None`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ties: Option<Vec<String>>,
 }
 
 /// One reading offered at a frame, with its verdicts on the whole label, the key alone and the chord alone.
@@ -49,24 +54,52 @@ impl OfferedLists {
     /// Records the readings offered at each frame where `labelled` holds, with the verdict on each.
     pub fn new(offered: &[Vec<Label>], verdicts: &[Vec<OfferedVerdict>], labelled: &[bool]) -> OfferedLists {
         let places: Vec<Vec<usize>> = offered.iter().map(|labels| (0..labels.len()).collect()).collect();
-        OfferedLists::with_places(offered, verdicts, &places, labelled)
+        OfferedLists::with_places(offered, verdicts, (&places, None), labelled)
     }
 
     /// Records the readings offered as `new` does, with the place of the reading each label is an option of
-    /// (`offered::readings::by_reading`).
+    /// (`offered::readings::by_reading`) and, where given, the group of tied readings each label falls in
+    /// (`harmo::offers::order::tied_groups`).
     pub fn with_places(
         offered: &[Vec<Label>],
         verdicts: &[Vec<OfferedVerdict>],
-        places: &[Vec<usize>],
+        (places, ties): (&[Vec<usize>], Option<&[Vec<usize>]>),
         labelled: &[bool],
     ) -> OfferedLists {
-        let mut writer = ListWriter::default();
+        let mut writer = ListWriter {
+            lists: OfferedLists { ties: ties.map(|_| vec![]), ..Default::default() },
+            ..Default::default()
+        };
         for (frame, ((labels, verdicts), places)) in offered.iter().zip(verdicts).zip(places).enumerate() {
             if labelled[frame] {
-                writer.add(frame, labels, verdicts, places);
+                let ties = ties.map_or(String::new(), |ties| ties_text(&ties[frame]));
+                writer.add(frame, labels, verdicts, (places, ties));
             }
         }
         writer.finish()
+    }
+
+    /// Returns, for each run, the group of tied readings that each of its offers falls in, numbered from 0, or
+    /// `None` where the run was saved without them.
+    pub fn tie_groups(&self) -> Result<Option<Vec<Vec<usize>>>, String> {
+        let Some(ties) = &self.ties else { return Ok(None) };
+        if ties.len() != self.runs.len() {
+            return Err(format!("{} runs but {} entries of ties", self.runs.len(), ties.len()));
+        }
+        let groups = |(text, run): (&String, &String)| -> Result<Vec<usize>, String> {
+            let offers =
+                run.split_once(' ').map_or(0, |(_, o)| if o == "-" { 0 } else { o.split(',').count() });
+            if text.is_empty() {
+                return Ok((0..offers).collect());
+            }
+            let sizes = text.split(',').map(|n| n.parse::<usize>()).collect::<Result<Vec<_>, _>>();
+            let sizes = sizes.map_err(|_| format!("malformed ties {text:?}"))?;
+            if sizes.iter().sum::<usize>() != offers || sizes.contains(&0) {
+                return Err(format!("ties {text:?} do not match run {run:?}"));
+            }
+            Ok(sizes.iter().enumerate().flat_map(|(group, &size)| std::iter::repeat_n(group, size)).collect())
+        };
+        ties.iter().zip(&self.runs).map(groups).collect::<Result<_, _>>().map(Some)
     }
 
     /// Returns, for each run, the reading that each of its offers belongs to, numbered from 0 in the order of the
@@ -101,13 +134,19 @@ impl OfferedLists {
 struct ListWriter {
     lists: OfferedLists,
     indices: HashMap<Label, usize>,
-    last: Option<(usize, usize, String, String)>,
+    last: Option<(usize, usize, String, (String, String))>,
 }
 
 impl ListWriter {
-    fn add(&mut self, frame: usize, labels: &[Label], verdicts: &[OfferedVerdict], places: &[usize]) {
+    fn add(
+        &mut self,
+        frame: usize,
+        labels: &[Label],
+        verdicts: &[OfferedVerdict],
+        (places, ties): (&[usize], String),
+    ) {
         let offers = self.offers_text(labels, verdicts);
-        let options = options_text(places);
+        let options = (options_text(places), ties);
         if let Some((first, length, text, options_now)) = &mut self.last
             && *first + *length == frame
             && *text == offers
@@ -151,7 +190,11 @@ impl ListWriter {
     fn flush(&mut self) {
         if let Some((first, length, offers, options)) = self.last.take() {
             self.lists.runs.push(format!("{first}+{length} {offers}"));
+            let (options, ties) = options;
             self.lists.options.push(options);
+            if let Some(all) = &mut self.lists.ties {
+                all.push(ties);
+            }
         }
     }
 }
@@ -173,6 +216,22 @@ fn options_text(places: &[usize]) -> String {
         return String::new();
     }
     numbers.iter().map(usize::to_string).collect::<Vec<_>>().join(",")
+}
+
+/// Writes the number of offers in each group of tied readings, given the group of each offer, or an empty text
+/// where no two offers tie.
+fn ties_text(groups: &[usize]) -> String {
+    let mut sizes: Vec<usize> = vec![];
+    for (index, group) in groups.iter().enumerate() {
+        match index.checked_sub(1).map(|before| groups[before]) {
+            Some(before) if before == *group => *sizes.last_mut().expect("a group") += 1,
+            _ => sizes.push(1),
+        }
+    }
+    if sizes.len() == groups.len() {
+        return String::new();
+    }
+    sizes.iter().map(usize::to_string).collect::<Vec<_>>().join(",")
 }
 
 /// The letter of a verdict.

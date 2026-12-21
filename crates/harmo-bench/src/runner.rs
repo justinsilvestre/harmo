@@ -318,6 +318,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         (
             slice_values_by_frame(slices, count, &slice_offers.offered_settled),
             slice_values_by_frame(slices, count, &slice_offers.offered_settled_places),
+            slice_values_by_frame(slices, count, &slice_offers.offered_settled_ties),
         ),
         (config, rules),
     );
@@ -370,12 +371,16 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
     }
 }
 
+/// For each frame, a number for each reading offered: the place of the reading it is an option of, or its group of
+/// tied readings.
+type ByFrame = Vec<Vec<usize>>;
+
 /// Judges the readings offered at each frame as the beam stood `EvalConfig::settled_lag` quarter notes later.
 /// Also records the readings offered at each labelled frame, with their verdicts, and returns the verdicts.
 fn settled_counts(
     analysis: &Analysis,
     piece: &BenchPiece,
-    (offers, places): (Vec<Vec<crate::offered::contexts::Offer>>, Vec<Vec<usize>>),
+    (offers, places, ties): (Vec<Vec<crate::offered::contexts::Offer>>, ByFrame, ByFrame),
     (config, rules): (&EvalConfig, &RuleSet),
 ) -> (OfferedCounts, OfferedLists, Vec<Vec<OfferedVerdict>>) {
     let settled = config.settled();
@@ -384,7 +389,7 @@ fn settled_counts(
     let offered: Vec<Vec<Label>> = offers.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
     let labelled: Vec<bool> = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
     let counts = offered_counts(&experts, &by_reading(&verdicts, &places), &piece.thin);
-    let lists = OfferedLists::with_places(&offered, &verdicts, &places, &labelled);
+    let lists = OfferedLists::with_places(&offered, &verdicts, (&places, Some(&ties)), &labelled);
     super::offered::sources::write_sources(analysis, piece, (&settled.offers, rules), (&verdicts, &labelled));
     (counts, lists, verdicts)
 }

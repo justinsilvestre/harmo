@@ -19,7 +19,7 @@ enum Row {
 }
 
 /// The figures in the order of docs/measures.md, each with the short name that the summary gives it.
-const ROWS: [Row; 11] = [
+const ROWS: [Row; 12] = [
     Row::Check("1 acceptable offered", &CHECKS[0]),
     Row::Check("2 poor per moment", &CHECKS[1]),
     Row::Shown("  earned", Figure::Earned, &["whole", "key", "chord"], 4),
@@ -31,7 +31,11 @@ const ROWS: [Row; 11] = [
     Row::Shown("order (for information)", Figure::Order, &["share"], 2),
     Row::Check("O1 acceptable among first k", &ORDER_CHECKS[0]),
     Row::Check("O2 poor before first acceptable", &ORDER_CHECKS[1]),
+    Row::Shown("  first decided by a tie", Figure::FirstByChance, &BY_CHANCE_COLUMNS, 2),
 ];
+
+/// The columns of `Figure::FirstByChance`.
+pub const BY_CHANCE_COLUMNS: [&str; 4] = ["tied first", "whole", "key", "chord"];
 
 /// Prints the summary of the figures, the failing collections and the verdict.
 pub fn print_summary(headline: &Headline) {
@@ -65,11 +69,14 @@ pub fn print_beside(headline: &Headline) {
     let columns = headline.sets.iter().flat_map(|(set, _)| [set.clone(), beside.name.clone()]).collect();
     let mut table = Table::new("order figures", columns);
     let mut pieces = vec![];
-    for check in &ORDER_CHECKS {
+    let figures = ORDER_CHECKS
+        .iter()
+        .map(|check| (check.id, check.figure, check.columns, check_decimals(check)))
+        .chain([("first decided by a tie", Figure::FirstByChance, &BY_CHANCE_COLUMNS[..], 1)]);
+    for (id, figure, columns, decimals) in figures {
         let by_set: Vec<_> =
-            headline.sets.iter().map(|(set, _)| headline.beside_values(set, check.figure)).collect();
-        let decimals = check_decimals(check);
-        for (column, name) in check.columns.iter().enumerate() {
+            headline.sets.iter().map(|(set, _)| headline.beside_values(set, figure)).collect();
+        for (column, name) in columns.iter().enumerate() {
             let cells = by_set
                 .iter()
                 .flat_map(|values| match values {
@@ -77,7 +84,7 @@ pub fn print_beside(headline: &Headline) {
                     None => ["-".to_string(), "-".to_string()],
                 })
                 .collect();
-            table.row(&format!("{}, {name}", check.id), cells);
+            table.row(&format!("{id}, {name}"), cells);
         }
         pieces = by_set.iter().map(|v| v.as_ref().map_or(0, |v| v.pieces)).collect();
     }
