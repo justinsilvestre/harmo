@@ -179,20 +179,15 @@ test("each moment's questions are headed as a teacher would ask them", () => {
   );
   expect(titles).toEqual({
     k545: ["Mediant seventh or tonic?", "Does the chord change at m. 14, beat 1.5?"],
-    chorale003: ["Submediant seventh or leading-tone seventh chord?"],
-    chorale007: ["Tonic six-four or supertonic?", "Does the chord change at m. 36, beat 3?"],
-    pivot: ["Tonic or dominant?", "Does the chord change at m. 9, beat 2?"],
-    suspension: [
-      "Supertonic seventh or submediant six-four?",
-      "Does the chord change at m. 6, beat 1?",
-    ],
-    applied: [
-      "Dominant six-four or dominant six-four of the supertonic?",
-      "Does the chord change at m. 6, beat 1?",
-    ],
+    chorale003: ["Submediant seventh or tonic?"],
+    chorale007: ["Tonic six-four or mediant?"],
+    pivot: ["Mediant or dominant?"],
+    suspension: ["Supertonic seventh or subdominant?"],
+    applied: ["Dominant seventh or supertonic?", "Does the chord change at m. 6, beat 1?"],
     change: [
-      "Leading-tone chord or leading-tone six-four chord of the supertonic?",
+      "Leading-tone chord or leading-tone six-four chord of the submediant?",
       "Does the chord change at m. 13, beat 1?",
+      "Root position or third inversion?",
     ],
   });
 });
@@ -235,19 +230,19 @@ test("the key so far names the key each moment's inspected reading holds, where 
     ]),
   );
   expect(texts).toEqual({
-    k545: "Up to this chord, the listener has held C major since the opening, confirmed by the cadential six-four that resolved to V on m. 11, beat 2.75.",
+    k545: "Up to this chord, the listener has held C major since m. 11, beat 1.75, after G major, confirmed by the cadential six-four that resolved to V on m. 11, beat 2.75.",
     chorale003:
       "Up to this chord, the listener has held A major since the opening, confirmed by the phrase ending at the fermata on m. 2, beat 3.",
     chorale007:
-      "Up to this chord, the listener has held A major since m. 27, beat 3, after D major, confirmed by the phrase ending at the fermata on m. 30, beat 1.",
+      "Up to this chord, the listener has held A major since m. 28, beat 1, after D major, confirmed by the phrase ending at the fermata on m. 30, beat 1.",
     pivot:
-      "Up to this chord, the listener has held A minor since m. 6, beat 1, after C major, confirmed by the phrase ending at the fermata on m. 8, beat 1.",
+      "Up to this chord, the listener has held A minor since m. 6, beat 3, after C major, confirmed by the phrase ending at the fermata on m. 8, beat 1.",
     suspension:
       "Up to this chord, the listener has held A major since the opening, confirmed by the phrase ending at the fermata on m. 4, beat 1.",
     applied:
       "Up to this chord, the listener has held G major since m. 3, beat 3, after C major, confirmed by the phrase ending at the fermata on m. 4, beat 1.",
     change:
-      "Up to this chord, the listener has held C major since the opening, confirmed by the cadential six-four that resolved to V on m. 11, beat 2.75.",
+      "Up to this chord, the listener has held C major since m. 11, beat 1.75, after G major, confirmed by the cadential six-four that resolved to V on m. 11, beat 2.75.",
   });
 });
 

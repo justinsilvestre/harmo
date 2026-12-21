@@ -1,6 +1,6 @@
 import type { Reading } from "../analysisDocument";
-import { INVERSIONS, bassOf, chordPhrase, chordSymbol, isBassOf } from "./chordSymbol";
-import { capitalized } from "./grammar";
+import { INVERSIONS, bassOf, chordPhrase, chordSymbol, fifthsOf, isBassOf } from "./chordSymbol";
+import { capitalized, listWords } from "./grammar";
 import { functionName, noteWords, onsetsWords, pitchName, readingName } from "./explanationNotes";
 import type { Question } from "./explanationQuestions";
 import { hasSeventh } from "./explanationQuestions";
@@ -37,16 +37,63 @@ export function whichChordSection(input: ExplanationInput, question: Question): 
   return { title, sentences: question.pair.map((offer) => hearingSentence(input, offer)) };
 }
 
-/** Says how one reading hears the notes: the chord they form over its bass. */
+/** The notes sounding on the moment's beat, and which of them a reading hears outside its chord or lacks of it. */
+interface Sounding {
+  notes: string[];
+  outside: string[];
+  missing: string[];
+}
+
+/** Reads what sounds on the beat against an offer's chord from the comparisons that order the readings, if given. */
+function soundingOf(input: ExplanationInput, offer: number): Sounding | undefined {
+  const standings = input.offers[offer]?.order ?? [];
+  const tones = standings.find((s) => s.comparison === "order.chord_tones");
+  const complete = standings.find((s) => s.comparison === "order.complete");
+  if (!tones || !complete || (tones.notes ?? []).length === 0) return undefined;
+  return {
+    notes: tones.notes ?? [],
+    outside: tones.outside ?? [],
+    missing: complete.missing ?? [],
+  };
+}
+
+/** Says whether a note named by its letter and signs sounds on the beat, whatever way it is spelled. */
+function soundsOnBeat(sounding: Sounding, name: string): boolean {
+  const pitchClass = (note: string) => (((fifthsOf(note) * 7) % 12) + 12) % 12;
+  return sounding.notes.some((note) => pitchClass(note) === pitchClass(name));
+}
+
+/** Says what the chord a reading names has that the notes do not give, and what the notes give that it has not. */
+function shortfallWords(sounding: Sounding): string {
+  const lacking = listWords(sounding.missing.map(noteWords));
+  const strays = listWords(sounding.outside.map(noteWords));
+  const lackingClause = `its ${lacking} ${sounding.missing.length === 1 ? "does" : "do"} not sound and ${sounding.missing.length === 1 ? "is" : "are"} only implied`;
+  const strayClause = `the ${strays} that ${sounding.outside.length === 1 ? "sounds is" : "sound are"} not part of it`;
+  if (sounding.missing.length > 0 && sounding.outside.length > 0) {
+    return `${lackingClause}, and ${strayClause}`;
+  }
+  return sounding.missing.length > 0 ? lackingClause : strayClause;
+}
+
+/**
+ * Says how one reading hears the notes: the chord it names over its bass, and, where the notes on the beat are not
+ * exactly that chord's, which of its notes do not sound and which notes that sound it does not take in.
+ */
 function hearingSentence(input: ExplanationInput, offer: number): Sentence {
   const reading = input.offers[offer]!.reading;
   const bass = findingsOf(input, offer, "chord.bass_note", "bass");
   const bassNote = bass[0]?.finding.found_notes?.[0];
   const over = bassNote ? `, with ${noteWords(pitchName(bassNote.name))} in the bass` : "";
-  return sentence(
-    `Heard as ${readingName(reading)}, the notes form ${chordPhrase(reading)}${over}.`,
-    bass,
-  );
+  const sounding = soundingOf(input, offer);
+  const chord = `${chordPhrase(reading)}${over}`;
+  const heard = `Heard as ${readingName(reading)}`;
+  if (!sounding) return sentence(`${heard}, the chord is ${chord}.`, bass);
+  const source = { kind: "order" as const, offer, comparison: "order.chord_tones" };
+  const exact = sounding.missing.length === 0 && sounding.outside.length === 0;
+  const text = exact
+    ? `${heard}, the notes form ${chord}.`
+    : `${heard}, the chord is ${chord}; ${shortfallWords(sounding)}.`;
+  return { ...sentence(text, bass), sources: [...bass.map((l) => l.source), source] };
 }
 
 /** Writes the section on which note is the bass, as each of two readings of the same chord decides it. */
@@ -55,11 +102,16 @@ export function bassSection(input: ExplanationInput, question: Question): Explan
     const reading = input.offers[offer]!.reading;
     const bass = findingsOf(input, offer, "chord.bass_note", "bass");
     const note = bass[0]?.finding.found_notes?.[0];
+    const sounding = soundingOf(input, offer);
+    const named = bassOf(reading);
+    const implied = sounding && named !== undefined && !soundsOnBeat(sounding, named);
     const words = !note
       ? "the bass is not recorded"
       : isBassOf(reading, note.name)
         ? `the bass is ${noteWords(note.name)}, on ${onsetsWords(input, [note.onset])}`
-        : `the bass is ${noteWords(bassOf(reading)!)}, the chord member sounding lowest at the beat`;
+        : implied
+          ? `the bass is ${noteWords(named)}, the chord's lowest note, which does not sound on the beat and is only implied`
+          : `the bass is ${noteWords(named!)}, the chord member sounding lowest at the beat`;
     return because(
       input,
       sentence(`Heard as ${readingName(reading)}, ${words}.`, bass, note ? [note] : []),
