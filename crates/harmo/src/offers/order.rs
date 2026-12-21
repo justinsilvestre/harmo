@@ -51,11 +51,11 @@ pub const CHORD_TONES: Comparison = Comparison {
         citation: 0,
         pages: "pp. 153–154",
     }],
-    provenance: "measured against main e253fb2d on tune, 975 pieces, judged two bars after each moment: an \
-                 acceptable reading listed first at 52.6% of the frames against 36.2%, among the first two at 66.0% \
-                 against 49.6%, among the first three at 73.5% against 59.5%, and 2.79 poor readings listed before \
-                 the first acceptable one a moment against 3.90, every collection gaining; the readings offered the \
-                 same at every frame",
+    provenance: "measured by the order figures against main e253fb2d on tune, 975 pieces: an acceptable whole \
+                 reading among the first one offered at 58.0% of the music against 38.4%, among the first two at \
+                 71.7% against 53.2%, and 1.21 poor readings before the first acceptable one a moment against 2.38; \
+                 every order figure better in every set and collection, and the readings offered the same at every \
+                 moment",
 };
 
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
