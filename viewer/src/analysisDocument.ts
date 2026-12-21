@@ -229,7 +229,8 @@ export interface JointOffer {
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
  * chord; the reading that hears fewer outside its chord comes first. For `order.key_fit`, the log probability of the
  * likeliest analysis of the bars heard that puts the reading's key at the moment's bar, and those bars (the moment's,
- * counted from 1, and the number heard); the likelier comes first.
+ * counted from 1, and the number heard); the likelier comes first. For `order.complete`, the members of the reading's
+ * chord that no note of the beat sounds; the reading that lacks fewer comes first.
  */
 export interface Standing {
   /** The comparison's id, such as "order.chord_tones", which the document's rules list. */
@@ -238,6 +239,7 @@ export interface Standing {
   kind: string;
   notes?: string[];
   outside?: string[];
+  missing?: string[];
   fit?: number;
   bars?: [number, number];
 }

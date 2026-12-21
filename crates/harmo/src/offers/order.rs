@@ -16,7 +16,7 @@ use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::sources::{TEMPERLEY_2001, TEMPERLEY_2007};
+use crate::rules::sources::{KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001, TEMPERLEY_2007};
 use crate::theory::key::Mode;
 use crate::theory::label::Label;
 use serde::Serialize;
@@ -97,8 +97,35 @@ pub const KEY_FIT: Comparison = Comparison {
                  the readings offered the same at every moment",
 };
 
+/// A chord whose members all sound rather than one that lacks some of them.
+pub const COMPLETE: Comparison = Comparison {
+    id: "order.complete",
+    summary: "Of readings that the comparisons before do not tell apart, lists first those whose chord has fewer of \
+              its members missing from the notes sounding in the moment's beat, up to the report point: the \
+              members of a chord are usually all present. A member counts as present where a note of its pitch \
+              class sounds.",
+    citations: &[Citation {
+        source: KOSTKA_PAYNE_ALMEN_2023,
+        locator: "p. 82 (\"all members of the triad are usually present\"; in three parts \"complete triads are \
+                  commonly used; however, the 5th of the triad is often omitted\"); p. 121 (\"inverted triads are \
+                  usually complete in three-part writing\")",
+    }],
+    principles: &[Principle {
+        about: "complete",
+        text: "A chord is usually heard with all its notes present, so a reading whose chord sounds complete is \
+               listed before one that leaves some of its chord's notes unheard.",
+        citation: 0,
+        pages: "pp. 82, 121",
+    }],
+    provenance: "measured by the order figures against order.chord_tones and order.key_fit on tune-order100, 100 \
+                 pieces: an acceptable whole reading first at 71.0% of the music against 68.7%, the chord alone \
+                 first at 79.6% against 77.5%, and 0.75 poor readings before the first acceptable one a moment \
+                 against 0.79; every order figure better or unchanged, and the readings offered the same at every \
+                 moment",
+};
+
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT];
+pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -113,6 +140,10 @@ pub struct Standing {
     /// Those of `notes` that the reading hears outside its chord (`CHORD_TONES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub outside: Vec<String>,
+    /// The members of the reading's chord that no note of the beat sounds (`COMPLETE`), in the chord's order: root,
+    /// third, fifth, seventh. Empty where every member sounds.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub missing: Vec<String>,
     /// The natural logarithm of the probability of the likeliest analysis of the music heard that puts the
     /// reading's key at the moment's bar (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -266,6 +297,7 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         kind: "key_fit",
         notes: vec![],
         outside: vec![],
+        missing: vec![],
         fit: Some(keys.of_key(label)),
         bars: Some(keys.bars),
     }
@@ -281,6 +313,23 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         kind: "chord_tones",
         notes: notes.notes.iter().map(|&n| crate::pitch::tpc_name(n)).collect(),
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
+        missing: vec![],
+        fit: None,
+        bars: None,
+    }
+}
+
+/// Finds which members of the reading's chord no note of the beat sounds: the finding and the quantity by which
+/// `COMPLETE` decides, from the same code.
+pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
+    let sounding: Vec<u8> = notes.notes.iter().map(|&n| pitch_class(n)).collect();
+    let missing = label.chord().members().filter(|&member| !sounding.contains(&pitch_class(member)));
+    Standing {
+        comparison: COMPLETE.id,
+        kind: "complete",
+        notes: vec![],
+        outside: vec![],
+        missing: missing.map(crate::pitch::tpc_name).collect(),
         fit: None,
         bars: None,
     }
@@ -288,13 +337,14 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
 
 /// How a reading stands on each comparison, in the order they decide.
 pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
-    vec![chord_tones(&moment.notes, label), key_fit(&moment.keys, label)]
+    vec![chord_tones(&moment.notes, label), key_fit(&moment.keys, label), complete(&moment.notes, label)]
 }
 
 /// Which of two standings on one comparison it prefers: `Less` where the first comes first.
 fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
-    match (a.fit, b.fit) {
-        (Some(a), Some(b)) => b.total_cmp(&a),
+    match (a.kind, a.fit, b.fit) {
+        (_, Some(a), Some(b)) => b.total_cmp(&a),
+        ("complete", ..) => a.missing.len().cmp(&b.missing.len()),
         _ => a.outside.len().cmp(&b.outside.len()),
     }
 }
@@ -396,6 +446,27 @@ mod tests {
         assert_eq!(compare(&standings(&moment, &five), &standings(&moment, &four)), std::cmp::Ordering::Less);
         let (a, b) = (standings(&moment, &five), standings(&moment, &in_d));
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(KEY_FIT.id));
+    }
+
+    /// G, B and D sound: I in G and vi⁷ in G (E, G, B, D) both take in all three as chord tones, in the same key,
+    /// but vi⁷ lacks its root, E, so I comes first, decided by the chord that sounds complete.
+    #[test]
+    fn readings_whose_chord_sounds_complete_come_first() {
+        let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
+        let fits = KeyFits::of_bars(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
+        let moment = Moment { notes, keys: fits };
+        let one = label("G", Quality::Major, "G");
+        let six_seven = label("E", Quality::MinorSeventh, "G");
+        let (a, b) = (standings(&moment, &one), standings(&moment, &six_seven));
+        assert!(a[2].missing.is_empty());
+        assert_eq!(b[2].missing, ["E"]);
+        assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
+        assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(COMPLETE.id));
+        let four = label("C", Quality::Major, "C");
+        assert_eq!(
+            compare(&standings(&moment, &six_seven), &standings(&moment, &four)),
+            std::cmp::Ordering::Less
+        );
     }
 
     /// A note enharmonic with a member counts as that member, and readings no comparison tells apart keep their order.

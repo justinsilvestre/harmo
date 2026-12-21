@@ -10,12 +10,16 @@ const CHORD_TONES = "order.chord_tones";
 /** The comparison of how well each reading's key fits the bars heard (`order.key_fit`). */
 const KEY_FIT = "order.key_fit";
 
+/** The comparison of the members of each reading's chord that do not sound (`order.complete`). */
+const COMPLETE = "order.complete";
+
 /**
  * Says why the readings offered come in the order they do: the notes sounding on the beat, and for each reading,
  * in order, which of them it hears outside its chord; readings that hear the same notes outside it share a sentence,
  * at the place of the first of them. Where readings that take in the same notes are in different keys, says which keys fit the bars
- * heard best, in order. Says too that readings the comparisons do not tell apart keep the order in which they were
- * found.
+ * heard best, in order. Where readings that take in the same notes in the same key differ in how many of their chord's
+ * notes sound, says which notes of their chord each lacks. Says too that readings the comparisons do not tell apart
+ * keep the order in which they were found.
  */
 export function orderSection(input: ExplanationInput): ExplanationSection | null {
   const standings = input.offers.map((offer) =>
@@ -57,16 +61,27 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const count = (offer: number) => standings[offer]?.outside?.length ?? 0;
   const fits = input.offers.map((offer) => offer.order?.find((s) => s.comparison === KEY_FIT)?.fit);
   const keyed = keySentence(input, count, fits);
-  const tied = standings.some(
-    (_, offer) => offer > 0 && count(offer) === count(offer - 1) && fits[offer] === fits[offer - 1],
+  const missing = input.offers.map(
+    (offer) => offer.order?.find((s) => s.comparison === COMPLETE)?.missing ?? [],
   );
-  const alike = keyed
-    ? "the same number of these notes, in the same key,"
-    : "the same number of these notes";
+  const completed = completeSentence(input, count, fits, missing);
+  const tied = standings.some(
+    (_, offer) =>
+      offer > 0 &&
+      count(offer) === count(offer - 1) &&
+      fits[offer] === fits[offer - 1] &&
+      missing[offer]!.length === missing[offer - 1]!.length,
+  );
+  const alike = [
+    "the same number of these notes",
+    ...(keyed ? ["in the same key"] : []),
+    ...(completed ? ["with as many of their chord's notes sounding"] : []),
+  ].join(", ");
+  const alikeWords = alike.includes(", ") ? `${alike},` : alike;
   const ties: Sentence[] = tied
     ? [
         {
-          text: `Readings that take in ${alike} are listed in the order in which they were found, which says nothing about which is likelier.`,
+          text: `Readings that take in ${alikeWords} are listed in the order in which they were found, which says nothing about which is likelier.`,
           sources: cited(every),
           notes: [],
         },
@@ -74,7 +89,13 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     : [];
   return {
     title: "Why the readings come in this order",
-    sentences: [opening, ...sentences, ...(keyed ? [keyed] : []), ...ties],
+    sentences: [
+      opening,
+      ...sentences,
+      ...(keyed ? [keyed] : []),
+      ...(completed ? [completed] : []),
+      ...ties,
+    ],
   };
 }
 
@@ -122,6 +143,66 @@ function keySentence(
 }
 
 /**
+ * Where readings that take in the same notes, in keys that fit alike, differ in how many notes of their chord sound,
+ * says that those whose chord sounds complete come first, and which notes of their chord the others lack: "Among
+ * readings that take in the same notes in the same key, those whose chord has more of its notes sounding come first:
+ * heard as vi⁷ in G, the chord's E does not sound."
+ */
+function completeSentence(
+  input: ExplanationInput,
+  count: (offer: number) => number,
+  fits: (number | undefined)[],
+  missing: string[][],
+): Sentence | null {
+  const rivals = (offer: number, other: number) =>
+    count(other) === count(offer) && fits[other] === fits[offer];
+  const decided = input.offers
+    .map((_, offer) => offer)
+    .filter((offer) =>
+      input.offers.some(
+        (_, other) =>
+          other !== offer &&
+          rivals(offer, other) &&
+          missing[other]!.length !== missing[offer]!.length,
+      ),
+    );
+  const lacking = decided.filter((offer) => missing[offer]!.length > 0);
+  if (lacking.length === 0) return null;
+  const groups: { missing: string[]; offers: number[] }[] = [];
+  for (const offer of lacking) {
+    const key = missing[offer]!.join(" ");
+    const same = groups.find((group) => group.missing.join(" ") === key);
+    if (same) same.offers.push(offer);
+    else groups.push({ missing: missing[offer]!, offers: [offer] });
+  }
+  const named = groups.slice(0, GROUPS);
+  const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
+  const clauses = named.map((group) => {
+    const names = namesWords(
+      group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
+    );
+    const notes = listWords(group.missing.map(noteWords));
+    return group.missing.length === 1
+      ? `heard as ${names}, the chord's ${notes} does not sound`
+      : `heard as ${names}, the chord's ${notes} do not sound`;
+  });
+  const rest =
+    others === 0
+      ? []
+      : [
+          `${others} other ${others === 1 ? "reading lacks" : "readings lack"} some of their chord's notes`,
+        ];
+  const listed = [...clauses, ...rest].join("; ");
+  const principle = input.principle?.(COMPLETE, "complete");
+  return {
+    text: `Among readings that take in the same notes in the same key, those whose chord has more of its notes sounding come first: ${listed}.`,
+    sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: COMPLETE })),
+    notes: [],
+    why: principle ? { ...principle, rule: COMPLETE } : undefined,
+  };
+}
+
+/**
  * Says which notes the readings of a group hear outside their chord: "Heard as IV⁶ in G or vi in G, F♯ and D are
  * notes outside the chord", or "Heard as V⁶ in G, all of them are chord tones".
  */
@@ -134,6 +215,9 @@ function heardWords(names: string, standing: Standing | undefined): string {
     ? `${heard}, ${notes} is a note outside the chord`
     : `${heard}, ${notes} are notes outside the chord`;
 }
+
+/** The most groups of readings lacking the same notes named in one sentence; the readings of the rest are counted. */
+const GROUPS = 3;
 
 /** The most readings named in one sentence; the rest are counted. */
 const NAMED = 5;

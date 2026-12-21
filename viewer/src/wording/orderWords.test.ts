@@ -82,3 +82,44 @@ test("says nothing of keys where the notes alone decide", () => {
   const texts = textsOf([standing("V6", []), keyed("e", "VII", -14)]);
   expect(texts.some((text) => text.includes("fits best"))).toBe(false);
 });
+
+/** An offer of `figure` in G that takes in G, B and D alike, its chord lacking `missing`. */
+function lacking(figure: string, missing: string[]): JointOffer {
+  return offer("G", figure, {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes: ["G", "B", "D"], outside: [] },
+      { comparison: "order.key_fit", kind: "key_fit", fit: -10, bars: [1, 1] },
+      { comparison: "order.complete", kind: "complete", missing },
+    ],
+  });
+}
+
+test("says which notes of their chord the readings lack where that decides", () => {
+  const offers = [
+    lacking("I", []),
+    lacking("V7/IV", ["F"]),
+    lacking("vi7", ["E"]),
+    lacking("iii65", ["F#"]),
+  ];
+  expect(textsOf(offers)).toEqual([
+    "On this beat G, B and D sound.",
+    "Heard as I in G, V⁷/IV in G, vi⁷ in G or iii⁶₅ in G, all of them are chord tones.",
+    "Among readings that take in the same notes in the same key, those whose chord has more of its notes sounding come first: heard as V⁷/IV in G, the chord's F does not sound; heard as vi⁷ in G, the chord's E does not sound; heard as iii⁶₅ in G, the chord's F♯ does not sound.",
+    "Readings that take in the same number of these notes, with as many of their chord's notes sounding, are listed in the order in which they were found, which says nothing about which is likelier.",
+  ]);
+});
+
+test("names three groups of readings that lack notes of their chord and counts the rest", () => {
+  const offers = [
+    lacking("I", []),
+    lacking("iii", ["F#"]),
+    lacking("vi7", ["E"]),
+    lacking("V7/IV", ["F"]),
+    lacking("I7", ["F#"]),
+    lacking("iii7", ["F#", "A"]),
+    lacking("V9", ["A", "C", "F#"]),
+  ];
+  expect(textsOf(offers)[2]).toBe(
+    "Among readings that take in the same notes in the same key, those whose chord has more of its notes sounding come first: heard as iii in G or I⁷ in G, the chord's F♯ does not sound; heard as vi⁷ in G, the chord's E does not sound; heard as V⁷/IV in G, the chord's F does not sound; 2 other readings lack some of their chord's notes.",
+  );
+});
