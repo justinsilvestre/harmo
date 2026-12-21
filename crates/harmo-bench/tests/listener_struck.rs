@@ -18,7 +18,6 @@ use std::path::Path;
 
 const CHORALE_304: &str = "early-choral-bach-johann-sebastian-chorales-304";
 const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
-const K613: &str = "variations-and-grounds-mozart-wolfgang-amadeus-k613";
 const PRELUDE_20: &str = "keyboard-other-chopin-frederic-preludes-op-28-20";
 const MADRIGAL_4_5: &str = "early-choral-monteverdi-claudio-madrigals-book-4-05";
 const MADRIGAL_4_7: &str = "early-choral-monteverdi-claudio-madrigals-book-4-07";
@@ -85,14 +84,6 @@ fn iv_in_f_is_offered_before_the_passing_tone_struck_again_of_madrigal_4_5_m42()
 /// Reports whether a reading offered is written `KEY: FIGURE`.
 fn names(labels: &[Label], reading: &str) -> bool {
     labels.iter().any(|label| format!("{}: {}", label.key.name(), label.figure()) == reading)
-}
-
-/// Variations K. 613, m. 250, beat 2: the bass and the treble play E–D♯ and G–F♯ in sixteenths in parallel tenths, the
-/// D♯ on the beat a neighbor doubled in parallel: a neighbor chord, over which the C major chord goes on.
-#[test]
-fn the_c_chord_goes_on_over_the_neighbor_chord_of_k613_m250() {
-    let offered = offered(K613, "252", ("250", 2.0));
-    assert_eq!(offered.as_ref().map(|labels| has(labels, C, Quality::Major)), Some(true));
 }
 
 /// Reports whether a reading offered names the chord of `quality` on `root`.

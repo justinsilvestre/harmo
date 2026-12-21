@@ -398,15 +398,8 @@ impl Music<'_> {
             NoKind::StruckBass(kind) => format!(
                 "{note}, {moves}, would be {}, but it is the bass struck on a beat under other notes, with fewer \
                  than two notes of the chord held over it; a nonchord tone in the bass comes under upper voices that \
-                 hold (B&S p. 288), and a bass struck with them begins a chord (KPA pp. 198, 211){}",
-                article(nonchord_kind(kind)),
-                match kind {
-                    NonchordKind::NeighboringTone => {
-                        "; nor is it a neighbor chord, since a note struck over it comes by leap, after a rest or against its step \
-                         (B&S pp. 329–331)"
-                    }
-                    _ => "",
-                }
+                 hold (B&S p. 288), and a bass struck with them begins a chord (KPA pp. 198, 211)",
+                article(nonchord_kind(kind))
             ),
             NoKind::AnticipationAccented { free, at_start } => {
                 let kind = if free { "a free anticipation" } else { "an anticipation" };
