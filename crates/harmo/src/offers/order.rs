@@ -17,7 +17,9 @@ use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
 use crate::offers::offer::pool::OfferPool;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::sources::{KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001, TEMPERLEY_2007};
+use crate::rules::sources::{
+    ALDWELL_SCHACHTER_CADWALLADER_2019, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001, TEMPERLEY_2007,
+};
 use crate::theory::key::Mode;
 use crate::theory::label::Label;
 use serde::Serialize;
@@ -39,19 +41,45 @@ pub const CHORD_TONES: Comparison = Comparison {
     id: "order.chord_tones",
     summary: "Lists first the readings whose chord takes in more of the notes sounding on the moment's beat, up to \
               the report point, as chord tones: a reading that hears fewer of those notes as notes outside its \
-              chord comes before one that hears more. Notes are counted once for each pitch class, and a note \
-              enharmonic with a member counts as that member.",
-    citations: &[Citation {
-        source: TEMPERLEY_2001,
-        locator: "pp. 153–154 (HPR 4: \"there is always a preference for considering events as chord-tones\")",
-    }],
-    principles: &[Principle {
-        about: "chord_tones",
-        text: "Listeners prefer to hear the notes that sound as belonging to the chord rather than as decorations \
-               outside it, so the reading that takes in more of the notes on the beat is listed first.",
-        citation: 0,
-        pages: "pp. 153–154",
-    }],
+              chord comes before one that hears more. A seventh chord whose root sounds on the beat only as a \
+              passing or neighbour note, while its seventh does not, is only an apparent one: its root counts as a \
+              note outside it. Such a note does not sound at the beat's onset, and each time it is struck it is \
+              reached by step from the note before it in its line and followed in its line by a note a step away, \
+              as heard by the report point. Notes are counted once for each pitch class, and a note enharmonic with \
+              a member counts as that member.",
+    citations: &[
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "pp. 153–154 (HPR 4: \"there is always a preference for considering events as chord-tones\"; \
+                      \"Prefer ornamental dissonances that are (a) closely followed by an event a step or half-step \
+                      away in pitch height, and (b) metrically weak\")",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 451 (an \"apparent seventh chord\": \"complexes of tones that appear to be seventh chords \
+                      but that in fact are not, since the dissonance is not caused by a 7th above the root\"; in the \
+                      Tristan example \"the dissonance is caused by the passing tone G, not by the F\"); pp. 452–453 \
+                      (apparent 4/3 and 4/2 chords made by a passing or neighbouring note over a stationary bass); \
+                      p. 57 (a 7th that passes from the octave is the origin of the real seventh chord)",
+        },
+    ],
+    principles: &[
+        Principle {
+            about: "chord_tones",
+            text: "Listeners prefer to hear the notes that sound as belonging to the chord rather than as decorations \
+                   outside it, so the reading that takes in more of the notes on the beat is listed first.",
+            citation: 0,
+            pages: "pp. 153–154",
+        },
+        Principle {
+            about: "apparent",
+            text: "A seventh chord is dissonant because of the seventh above its root. Where the note that would be \
+                   the root is itself a passing or neighbour note, the dissonance comes from that note, and the chord \
+                   is only an apparent seventh chord.",
+            citation: 1,
+            pages: "pp. 451–453",
+        },
+    ],
     provenance: "measured by the order figures against main e253fb2d on tune, 975 pieces: an acceptable whole \
                  reading among the first one offered at 58.0% of the music against 38.4%, among the first two at \
                  71.7% against 53.2%, and 1.21 poor readings before the first acceptable one a moment against 2.38; \
@@ -206,6 +234,11 @@ pub struct Standing {
     /// Those of `notes` that the reading hears outside its chord (`CHORD_TONES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub outside: Vec<String>,
+    /// The root of the reading's seventh chord where it sounds on the beat only as a passing or neighbour note and the
+    /// seventh does not: the chord is only an apparent seventh chord, and its root counts as a note outside it
+    /// (`CHORD_TONES`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub apparent: Vec<String>,
     /// The members of the reading's chord that no note of the beat sounds (`COMPLETE`), in the chord's order: root,
     /// third, fifth, seventh. Empty where every member sounds.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -238,6 +271,8 @@ pub struct Standing {
 pub struct BeatNotes {
     notes: Vec<Tpc>,
     lowest: Option<Tpc>,
+    /// Those of `notes` that sound in the beat only as passing or neighbour notes (`is_ornament`).
+    ornaments: Vec<Tpc>,
 }
 
 impl BeatNotes {
@@ -257,7 +292,9 @@ impl BeatNotes {
         }
         // A single line, or a line in octaves, has no bass under it: its lowest note may be a melody note.
         let lowest = (!slices[onset].is_single_line()).then(|| slices[onset].bass()).flatten();
-        BeatNotes { notes, lowest: lowest.map(|note| note.tpc) }
+        let ornaments =
+            notes.iter().copied().filter(|&note| is_ornament(slices, (onset, end), note)).collect();
+        BeatNotes { notes, lowest: lowest.map(|note| note.tpc), ornaments }
     }
 
     /// The notes given, as if they sounded on the moment's beat in this order, the first lowest at its onset with the
@@ -270,8 +307,55 @@ impl BeatNotes {
             }
         }
         let lowest = if distinct.len() > 1 { notes.first().copied() } else { None };
-        BeatNotes { notes: distinct, lowest }
+        BeatNotes { notes: distinct, lowest, ornaments: vec![] }
     }
+
+    /// The notes given, with those of `ornaments` sounding only as passing or neighbour notes: for tests.
+    pub fn with_ornaments(notes: &[Tpc], ornaments: &[Tpc]) -> BeatNotes {
+        BeatNotes { ornaments: ornaments.to_vec(), ..BeatNotes::of_notes(notes) }
+    }
+
+    fn is_ornament(&self, pc: u8) -> bool {
+        self.ornaments.iter().any(|&note| pitch_class(note) == pc)
+    }
+}
+
+/// Whether the pitch class of `note` sounds in the beat `slices[beat.0..beat.1]` only as a passing or neighbour note,
+/// the kind of ornament that "the ornamental dissonance rule" prefers (Temperley 2001, p. 154): it does not sound at
+/// the beat's onset, so that it is metrically weak, and each time it is struck in the beat it is reached by step from
+/// the note before it in its line and followed in its line by a note a step away, among the slices heard.
+fn is_ornament(slices: &[crate::score::slicing::Slice], (onset, end): (usize, usize), note: Tpc) -> bool {
+    use crate::score::slicing::SliceNote;
+    let pc = pitch_class(note);
+    if slices[onset].notes.iter().any(|n| pitch_class(n.tpc) == pc) {
+        return false;
+    }
+    let is_step = |a: i32, b: i32| (1..=2).contains(&(a - b).abs());
+    let mut struck = false;
+    for at in onset..end {
+        for n in slices[at].notes.iter().filter(|n| n.attacked && pitch_class(n.tpc) == pc) {
+            struck = true;
+            let line = |other: &&SliceNote| other.part == n.part && other.voice == n.voice;
+            let reached = slices[..at]
+                .iter()
+                .rev()
+                .map(|s| s.notes.iter().filter(line).collect::<Vec<_>>())
+                .find(|v| !v.is_empty());
+            if !reached.is_some_and(|before| before.iter().any(|b| is_step(b.midi, n.midi))) {
+                return false;
+            }
+            let followed = slices[at + 1..]
+                .iter()
+                .map(|s| {
+                    s.notes.iter().filter(line).filter(|a| a.attacked && a.midi != n.midi).collect::<Vec<_>>()
+                })
+                .find(|v| !v.is_empty());
+            if !followed.is_some_and(|after| after.iter().any(|a| is_step(a.midi, n.midi))) {
+                return false;
+            }
+        }
+    }
+    struck
 }
 
 /// What a moment's readings are compared on: the notes of its beat, the fit of each key to the bars heard, and the
@@ -456,6 +540,7 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         kind: "key_fit",
         notes: vec![],
         outside: vec![],
+        apparent: vec![],
         missing: vec![],
         fit: Some(keys.of_key(label)),
         bars: Some(keys.bars),
@@ -471,11 +556,20 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
 pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
     let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
     let outside = notes.notes.iter().filter(|&&note| !members.contains(&pitch_class(note)));
+    // A seventh chord whose root sounds only as a passing or neighbour note, and whose seventh does not, is only an
+    // apparent one: its root counts as a note outside it.
+    let apparent = match members[..] {
+        [root, _, _, seventh] if notes.is_ornament(root) && !notes.is_ornament(seventh) => {
+            notes.notes.iter().find(|&&note| pitch_class(note) == root)
+        }
+        _ => None,
+    };
     Standing {
         comparison: CHORD_TONES.id,
         kind: "chord_tones",
         notes: notes.notes.iter().map(|&n| crate::pitch::tpc_name(n)).collect(),
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
+        apparent: apparent.map(|&n| crate::pitch::tpc_name(n)).into_iter().collect(),
         missing: vec![],
         fit: None,
         bars: None,
@@ -496,6 +590,7 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         kind: "complete",
         notes: vec![],
         outside: vec![],
+        apparent: vec![],
         missing: missing.map(crate::pitch::tpc_name).collect(),
         fit: None,
         bars: None,
@@ -515,6 +610,7 @@ pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
         kind: "progression",
         notes: vec![],
         outside: vec![],
+        apparent: vec![],
         missing: vec![],
         fit: None,
         bars: None,
@@ -533,6 +629,7 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
         kind: "bass",
         notes: vec![],
         outside: vec![],
+        apparent: vec![],
         missing: vec![],
         fit: None,
         bars: None,
@@ -568,7 +665,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         // A reading with no chord heard before it comes after those with one.
         ("progression", ..) => a.fifths.unwrap_or(u32::MAX).cmp(&b.fifths.unwrap_or(u32::MAX)),
-        _ => a.outside.len().cmp(&b.outside.len()),
+        _ => (a.outside.len() + a.apparent.len()).cmp(&(b.outside.len() + b.apparent.len())),
     }
 }
 
@@ -771,10 +868,86 @@ mod tests {
         assert_eq!(b[4].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
-        let silent = BeatNotes { notes: vec![], lowest: None };
+        let silent = BeatNotes { notes: vec![], lowest: None, ornaments: vec![] };
         assert_eq!(prefers(&bass(&silent, &one), &bass(&silent, &six)), std::cmp::Ordering::Equal);
         let line = BeatNotes::of_notes(&[tpc("B")]);
         assert_eq!(prefers(&bass(&line, &one), &bass(&line, &six)), std::cmp::Ordering::Equal);
+    }
+
+    /// Bach's chorale 14, m. 3, beats 3 to 4: G, B, D and B are struck on beat 3; on its second half the tenor moves
+    /// B–C and the alto D–E, and on beat 4 they go on to D and F♯. C and E come after the beat's onset and move by
+    /// step on both sides, so they are passing notes; D, struck at the onset, is not.
+    #[test]
+    fn notes_after_the_onset_that_move_by_step_on_both_sides_are_ornaments() {
+        use crate::score::slicing::{Slice, SliceNote};
+        let note = |name: &str, midi: i32, attacked: bool, voice: u16| SliceNote {
+            tpc: tpc(name),
+            midi,
+            attacked,
+            onset_level: 1,
+            part: 0,
+            voice,
+            melody: false,
+        };
+        let slice = |start: f64, level: u8, notes: Vec<SliceNote>| Slice {
+            start,
+            duration: 0.5,
+            notes,
+            measure: 0,
+            metric_level: level,
+            phrase: 0,
+            key_signature: None,
+            replaces_ending: None,
+        };
+        let slices = [
+            slice(10.5, 1, vec![note("F#", 42, true, 4), note("A", 57, true, 3), note("E", 64, true, 2)]),
+            slice(11.0, 3, vec![note("G", 43, true, 4), note("B", 59, true, 3), note("D", 62, true, 2)]),
+            slice(11.5, 1, vec![note("G", 43, false, 4), note("C", 60, true, 3), note("E", 64, true, 2)]),
+            slice(12.0, 2, vec![note("F#", 42, true, 4), note("D", 62, true, 3), note("F#", 66, true, 2)]),
+        ];
+        assert!(is_ornament(&slices, (1, 3), tpc("C")));
+        assert!(is_ornament(&slices, (1, 3), tpc("E")));
+        assert!(!is_ornament(&slices, (1, 3), tpc("D")));
+        assert!(!is_ornament(&slices[..3], (1, 3), tpc("C")), "where the step after it is not yet heard");
+    }
+
+    /// The same beat: G, B, D, C and E sound, C and E as passing notes. IV⁷ in G (C, E, G, B) takes in four of the
+    /// notes, but its root, C, sounds only as a passing note while its seventh, B, does not: the dissonance comes from
+    /// the passing note, so the chord is only an apparent seventh chord and C counts as a note outside it, with D.
+    #[test]
+    fn a_seventh_chord_whose_root_only_passes_is_apparent() {
+        let notes = BeatNotes::with_ornaments(
+            &[tpc("G"), tpc("B"), tpc("D"), tpc("C"), tpc("E")],
+            &[tpc("C"), tpc("E")],
+        );
+        let four = chord_tones(&notes, &label("C", Quality::MajorSeventh, "G"));
+        assert_eq!(
+            (four.outside.as_slice(), four.apparent.as_slice()),
+            (&["D".to_string()][..], &["C".to_string()][..])
+        );
+        let five_four = chord_tones(&notes, &label("C", Quality::Major, "G"));
+        assert_eq!(five_four.outside, ["B", "D"]);
+        assert!(five_four.apparent.is_empty(), "a triad keeps a passing root as a chord tone");
+        assert_eq!(
+            compare(
+                std::slice::from_ref(&four),
+                std::slice::from_ref(&chord_tones(&notes, &label("G", Quality::Major, "G")))
+            ),
+            std::cmp::Ordering::Equal,
+            "IV⁷ and I each hear two notes outside their chord"
+        );
+    }
+
+    /// A seventh that passes from the octave (8–7) makes a real seventh chord: over G, B and D, F passes, and V⁷ hears
+    /// every note as a chord tone. Where the seventh passes as well as the root, the chord is not counted apparent.
+    #[test]
+    fn a_passing_seventh_is_a_real_seventh() {
+        let notes = BeatNotes::with_ornaments(&[tpc("G"), tpc("B"), tpc("D"), tpc("F")], &[tpc("F")]);
+        let seven = chord_tones(&notes, &label("G", Quality::DominantSeventh, "G"));
+        assert!(seven.outside.is_empty() && seven.apparent.is_empty());
+        let both =
+            BeatNotes::with_ornaments(&[tpc("B"), tpc("D"), tpc("G"), tpc("F")], &[tpc("G"), tpc("F")]);
+        assert!(chord_tones(&both, &label("G", Quality::DominantSeventh, "B")).apparent.is_empty());
     }
 
     /// A note enharmonic with a member counts as that member, and readings no comparison tells apart keep their order.

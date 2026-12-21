@@ -45,12 +45,16 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   };
   const groups: { outside: string; offers: number[] }[] = [];
   standings.forEach((standing, offer) => {
-    const outside = (standing?.outside ?? []).join(" ");
+    const outside = `${(standing?.outside ?? []).join(" ")}|${(standing?.apparent ?? []).join(" ")}`;
     const same = groups.find((group) => group.outside === outside);
     if (same) same.offers.push(offer);
     else groups.push({ outside, offers: [offer] });
   });
   const principle = input.principle?.(CHORD_TONES, "chord_tones");
+  const apparent = input.principle?.(CHORD_TONES, "apparent");
+  const firstApparent = groups.findIndex(
+    (group) => (standings[group.offers[0]!]?.apparent ?? []).length > 0,
+  );
   const sentences = groups.map((group, index): Sentence => {
     const names = namesWords(
       group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
@@ -61,10 +65,18 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       text: `${heardWords(names, standing)}.`,
       sources,
       notes: [],
-      why: index === 0 && principle ? { ...principle, rule: CHORD_TONES } : undefined,
+      // The preference for chord tones is cited at the first group, and the apparent seventh chord at the first group
+      // whose seventh chord it finds apparent; where that is the first group, the preference moves to the second.
+      why:
+        index === firstApparent && apparent
+          ? { ...apparent, rule: CHORD_TONES }
+          : index === (firstApparent === 0 && apparent ? 1 : 0) && principle
+            ? { ...principle, rule: CHORD_TONES }
+            : undefined,
     };
   });
-  const count = (offer: number) => standings[offer]?.outside?.length ?? 0;
+  const count = (offer: number) =>
+    (standings[offer]?.outside?.length ?? 0) + (standings[offer]?.apparent?.length ?? 0);
   const fits = input.offers.map((offer) => offer.order?.find((s) => s.comparison === KEY_FIT)?.fit);
   const keyed = keySentence(input, count, fits);
   const missing = input.offers.map(
@@ -457,16 +469,25 @@ function fifthsWords(fifths: number): string {
 
 /**
  * Says which notes the readings of a group hear outside their chord: "Heard as IV⁶ in G or vi in G, F♯ and D are
- * notes outside the chord", or "Heard as V⁶ in G, all of them are chord tones".
+ * notes outside the chord", or "Heard as V⁶ in G, all of them are chord tones"; and where the root of their seventh
+ * chord sounds only as a passing or neighbour note, that the chord is only an apparent seventh chord, its root a note
+ * outside it.
  */
 function heardWords(names: string, standing: Standing | undefined): string {
   const outside = standing?.outside ?? [];
+  const apparent = standing?.apparent ?? [];
   const heard = `Heard as ${names}`;
-  if (outside.length === 0) return `${heard}, all of them are chord tones`;
+  const root = apparent.length
+    ? `${listWords(apparent.map(noteWords))}, the root of the seventh chord, comes after the start of the beat and moves by step on both sides, so the chord is only an apparent seventh chord and its root is heard as a passing or neighbour note`
+    : "";
+  if (outside.length === 0)
+    return root ? `${heard}, ${root}` : `${heard}, all of them are chord tones`;
   const notes = listWords(outside.map(noteWords));
-  return outside.length === 1
-    ? `${heard}, ${notes} is a note outside the chord`
-    : `${heard}, ${notes} are notes outside the chord`;
+  const counted =
+    outside.length === 1
+      ? `${heard}, ${notes} is a note outside the chord`
+      : `${heard}, ${notes} are notes outside the chord`;
+  return root ? `${counted}; ${root}` : counted;
 }
 
 /** The most groups of readings lacking the same notes named in one sentence; the readings of the rest are counted. */
