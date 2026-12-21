@@ -18,11 +18,6 @@ pub const SETTINGS: &[Setting<OfferConfig>] = &[
         get: |c| switch(c.engine.texture_analysis),
         set: |c, v| c.engine.texture_analysis = v != 0.0,
     },
-    Setting {
-        name: "order_chord_tones",
-        get: |c| switch(c.order_chord_tones),
-        set: |c, v| c.order_chord_tones = v != 0.0,
-    },
 ];
 
 /// Returns the name of every setting.

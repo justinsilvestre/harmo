@@ -425,13 +425,21 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
     use harmo::theory::key::{Key, Mode};
     let (mut checked, mut locals) = (0, 0);
     for fixture in FIXTURES {
-        let (score, mut search) = searched(fixture);
-        // The chord tried in other keys is the first reading offered in the order the states were stored, a sample
-        // that the comparisons ordering the readings offered would change.
-        search.config.offers.order_chord_tones = false;
+        let (score, search) = searched(fixture);
         let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
-        for at in (search.slices.len() / 2..search.slices.len()).step_by(3) {
-            let Some(&sounding) = offered(&search, at, EARLY_LAG).first() else { continue };
+        // Each chord offered is tried in other keys, so that the sample does not depend on the order of the readings
+        // offered.
+        let moments = (search.slices.len() / 2..search.slices.len()).step_by(3);
+        let chords = moments.flat_map(|at| {
+            let mut chords: Vec<Label> = Vec::new();
+            for label in offered(&search, at, EARLY_LAG) {
+                if !chords.iter().any(|c| c.chord() == label.chord() && c.bass() == label.bass()) {
+                    chords.push(label);
+                }
+            }
+            chords.into_iter().map(move |label| (at, label))
+        });
+        for (at, sounding) in chords {
             for (tonic, mode) in (-6..=6).flat_map(|t| [(t, Mode::Major), (t, Mode::Minor)]) {
                 let label = Label::new(Key::new(tonic, mode), None, sounding.chord(), sounding.bass());
                 if label.key == sounding.key {

@@ -15,7 +15,6 @@
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
-use crate::offers::config::OfferConfig;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::sources::TEMPERLEY_2001;
 use crate::theory::label::Label;
@@ -123,13 +122,9 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
     }
 }
 
-/// How a reading stands on each comparison switched on, in the order they decide.
-pub fn standings(notes: &BeatNotes, label: &Label, config: &OfferConfig) -> Vec<Standing> {
-    let mut found = Vec::new();
-    if config.order_chord_tones {
-        found.push(chord_tones(notes, label));
-    }
-    found
+/// How a reading stands on each comparison, in the order they decide.
+pub fn standings(notes: &BeatNotes, label: &Label) -> Vec<Standing> {
+    vec![chord_tones(notes, label)]
 }
 
 /// Which of two standings on one comparison it prefers: `Less` where the first comes first.
@@ -154,18 +149,13 @@ pub fn deciding<'s>(a: &'s [Standing], b: &[Standing]) -> Option<&'s Standing> {
 
 /// Puts the readings offered at the moment heard in order by the comparisons (`compare`), keeping the order in
 /// which they were found where no comparison tells two apart. Every reading given is returned.
-pub fn ordered<T>(
-    heard: &Heard,
-    config: &OfferConfig,
-    offered: Vec<T>,
-    label: impl Fn(&T) -> Label,
-) -> Vec<T> {
-    if offered.len() < 2 || !config.order_chord_tones {
+pub fn ordered<T>(heard: &Heard, offered: Vec<T>, label: impl Fn(&T) -> Label) -> Vec<T> {
+    if offered.len() < 2 {
         return offered;
     }
     let notes = BeatNotes::of(heard);
     let mut standing: Vec<(Vec<Standing>, T)> =
-        offered.into_iter().map(|item| (standings(&notes, &label(&item), config), item)).collect();
+        offered.into_iter().map(|item| (standings(&notes, &label(&item)), item)).collect();
     standing.sort_by(|(a, _), (b, _)| compare(a, b));
     standing.into_iter().map(|(_, item)| item).collect()
 }

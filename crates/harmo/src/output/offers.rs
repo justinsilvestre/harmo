@@ -208,7 +208,7 @@ fn labelled_offer(
         findings: heard.findings(context.rules, &segment),
         following: following(context, hypothesis, &segment),
         remembered: remembered_output(heard, &segment),
-        order: standings(&BeatNotes::of(heard), label, context.config),
+        order: standings(&BeatNotes::of(heard), label),
     }
 }
 

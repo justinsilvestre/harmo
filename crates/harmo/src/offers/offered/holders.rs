@@ -79,7 +79,7 @@ pub fn offered_given(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> V
         let _unscored = crate::engine::unscored::forbid(true);
         given_by_states(heard, pool, config)
     };
-    ordered(heard, config, given, |(_, label, _)| *label)
+    ordered(heard, given, |(_, label, _)| *label)
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers.
@@ -109,7 +109,7 @@ pub fn offered_sourced(
         let _unscored = crate::engine::unscored::forbid(true);
         offered_by_states(heard, pool, config)
     };
-    ordered(heard, config, offered, |(_, label, _)| *label)
+    ordered(heard, offered, |(_, label, _)| *label)
 }
 
 /// Returns the label that the hypothesis `hypothesis` gives the slice `at`.

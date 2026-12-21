@@ -24,9 +24,6 @@ pub struct OfferConfig {
     /// hypotheses, which carries no preference (docs/measures.md, "Keeping a change"). `None` keeps the pool's own
     /// order.
     pub pool_order: Option<u64>,
-    /// Whether the readings offered at a moment are put in order by the comparison of the notes each hears as
-    /// chord tones (`order.chord_tones`, `offers::order`). Off, they keep the order in which they were found.
-    pub order_chord_tones: bool,
 }
 
 /// The default delay, in quarter notes, at which the readings offered are judged once settled: two bars of 4/4.
@@ -49,7 +46,6 @@ impl Default for OfferConfig {
             offer_filter: OfferFilter::UnheardRootOrSeventhInPlace,
             common_chord_before_sign: true,
             pool_order: None,
-            order_chord_tones: true,
         }
     }
 }
