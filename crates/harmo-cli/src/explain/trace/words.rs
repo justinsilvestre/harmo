@@ -415,6 +415,10 @@ impl Music<'_> {
                 };
                 format!("{note}, {moves}, would be {kind}, but {reason}")
             }
+            NoKind::StruckAndStops => format!(
+                "{note}, {moves}: its line stops on it, so it is left in no way a nonchord tone is; only a note held \
+                 into the chord from before it began may stop so"
+            ),
             NoKind::Figure(kind, (slice, index)) => {
                 let next = &self.slices[slice].notes[index];
                 let kind = match nonchord_kind(kind) {

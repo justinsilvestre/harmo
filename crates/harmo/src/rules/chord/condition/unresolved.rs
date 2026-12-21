@@ -69,6 +69,8 @@ pub enum NoKind {
     /// It would be an anticipation, free where its line leaps on, but it comes where the chord begins, or on a beat
     /// no weaker than the note its line moves to (`anticipation_accented`).
     AnticipationAccented { free: bool, at_start: bool },
+    /// It is struck under the chord and its line stops on it.
+    StruckAndStops,
     /// It makes a nonchord tone of a kind other than a passing tone, accented, and moves to the note at the slice
     /// and note given, a nonchord tone itself, where it should resolve to a chord tone (`names_figure`).
     Figure(NonchordKind, (usize, usize)),
@@ -420,6 +422,12 @@ fn judged(
         (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
             fired_at_rest(context);
             (Verdict::NoKind(NoKind::StopsAtRest), Why::NoKind)
+        }
+        (_, Motion::Silence) if !held_into_chord => {
+            if fires::is_on() {
+                fires::print_chord("stop_struck", context.slice.start, context.chord);
+            }
+            (Verdict::NoKind(NoKind::StruckAndStops), Why::NoKind)
         }
         (_, Motion::Silence) => (Verdict::Explained, Why::LineStops),
         (_, Motion::Beyond) => (Verdict::NotYetShown, Why::NotShown),
