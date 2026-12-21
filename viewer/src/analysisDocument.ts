@@ -248,6 +248,9 @@ export interface Standing {
   kind: string;
   notes?: string[];
   outside?: string[];
+  /** `order.chord_tones`: the root of the reading's seventh chord where it sounds only as a passing or neighbour note
+   * and the seventh does not, so that the chord is only an apparent seventh chord; it counts as a note outside it. */
+  apparent?: string[];
   missing?: string[];
   fit?: number;
   bars?: [number, number];

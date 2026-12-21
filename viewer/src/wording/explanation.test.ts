@@ -187,7 +187,6 @@ test("each moment's questions are headed as a teacher would ask them", () => {
     change: [
       "Leading-tone chord or leading-tone six-four chord of the submediant?",
       "Does the chord change at m. 13, beat 1?",
-      "Root position or third inversion?",
     ],
   });
 });
