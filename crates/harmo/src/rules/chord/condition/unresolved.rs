@@ -572,11 +572,31 @@ fn held_on_here(
 /// a dissonance or a chord tone, so a tone outside the chord struck again on a stronger beat than its first striking
 /// while the chord goes on is not that tone held on: its first striking is judged on its own. Nor is a tone struck
 /// again whose line is not heard leaving it within the look-ahead: its kind is judged by that move, so no move heard,
-/// no tone held on; its strikings are judged as they come, each struck again at its own pitch.
+/// no tone held on; its strikings are judged as they come, each struck again at its own pitch. Nor is a tone struck
+/// again together with another tone that sounded just before, struck again at its own pitch (`restated`): the
+/// suspended tone "can be struck again rather than held over" (p. 43), a tone of its line standing for a tone held,
+/// while tones struck again together restate a sonority, as a chord "restated" goes on as that harmony (decision
+/// 20), and a tone outside the chord struck in it is heard anew in the sonority restated.
 fn held_as_one(slices: &[Slice], onset: usize, line: &NoteLine) -> bool {
     let first = slices[onset].metric_level;
     let stronger = line.repeats().iter().any(|&(slice, _)| slices[slice].metric_level > first);
-    !stronger && line.clone().held_on().departure() != Motion::Beyond
+    let restated = line.repeats().iter().any(|&(slice, index)| restated(slices, slice, index));
+    !stronger && !restated && line.clone().held_on().departure() != Motion::Beyond
+}
+
+/// Reports whether note `index` of slice `slice`, struck again at its own pitch, is struck together with a note of
+/// another pitch class struck again at a pitch that sounded in the slice before: the two restate a sonority
+/// (`held_as_one`). A note doubling it at the unison or octave is the same tone in another part, as a chord's
+/// member is "doubled" when "two or three of the parts are given that pitch class" (Kostka, Payne and Almén 2023,
+/// p. 81), so the tone struck again in octaves is still one tone.
+fn restated(slices: &[Slice], slice: usize, index: usize) -> bool {
+    let Some(before) = slice.checked_sub(1).map(|before| &slices[before]) else {
+        return false;
+    };
+    let pitch_class = slices[slice].notes[index].midi.rem_euclid(12);
+    let others = slices[slice].notes.iter().enumerate().filter(|&(other, _)| other != index);
+    let others = others.filter(|(_, note)| note.midi.rem_euclid(12) != pitch_class);
+    others.filter(|(_, note)| note.attacked).any(|(_, note)| before.notes.iter().any(|b| b.midi == note.midi))
 }
 
 /// Returns a pending note's line as it was judged: held on through its tone struck again (`held_on_here`), where its

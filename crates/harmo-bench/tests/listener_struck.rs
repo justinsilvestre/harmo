@@ -2,8 +2,8 @@
 //! chord", by where a kind comes), checked on the real score: a bass struck on a beat under other notes is no
 //! neighbor tone, appoggiatura, escape tone or incomplete neighbor, and an anticipation comes on a weaker beat than
 //! the note it moves to, after its chord has begun; a tone struck again at its own pitch while the chord goes on is
-//! the tone held on, unless struck again on a stronger beat or with no move to another pitch heard. At each place the chord the rule takes away is not
-//! offered, and the chord the experts hear is. It reads the corpus in `data/` and passes without it.
+//! the tone held on, unless struck again on a stronger beat, with no move to another pitch heard, or together with
+//! another tone struck again, a sonority restated. At each place the chord the rule takes away is not offered, and the chord the experts hear is. It reads the corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
@@ -22,9 +22,14 @@ const PRELUDE_20: &str = "keyboard-other-chopin-frederic-preludes-op-28-20";
 const MADRIGAL_4_5: &str = "early-choral-monteverdi-claudio-madrigals-book-4-05";
 const OP_18_6_IV: &str = "quartets-beethoven-ludwig-van-op018-no6-4";
 const OP_101_I: &str = "piano-sonatas-beethoven-ludwig-van-op101-1";
+const OP_18_6_II: &str = "quartets-beethoven-ludwig-van-op018-no6-2";
+const ICH_GROLLE_NICHT: &str =
+    "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-07-ich-grolle-nicht";
 
 /// Line-of-fifths spellings of the roots checked.
 const C: i32 = 0;
+const E: i32 = 4;
+const C_SHARP: i32 = 7;
 const D: i32 = 2;
 const E_FLAT: i32 = -3;
 const B_FLAT: i32 = -2;
@@ -91,6 +96,27 @@ fn no_half_diminished_chord_goes_on_over_the_tones_struck_again_of_op_101_i_m42(
 fn iv_in_f_is_offered_before_the_passing_tone_struck_again_of_madrigal_4_5_m42() {
     let offered = offered(MADRIGAL_4_5, "44", ("42", 1.0));
     assert_eq!(offered.as_ref().map(|labels| names(labels, "F: IV")), Some(true));
+}
+
+/// Beethoven's op. 18/6/ii, m. 39, beat 2.5: over the B♭ pedal struck again, the upper strings strike G3–B♭3–E♭4,
+/// then G♭3–A3–E♭4 on beat 2.75, the cello striking B♭2 again with them. The E♭4 is struck again together with the
+/// B♭2, a sonority restated, so it is not held on to its step down to D4 on m. 40 (docs/design/listener-state.md,
+/// "A tone struck again"): no B♭ dominant seventh chord goes on over the E♭, and the E♭ major chord is offered.
+#[test]
+fn no_dominant_seventh_goes_on_over_the_sonority_struck_again_of_op_18_6_ii_m39() {
+    let offered = offered(OP_18_6_II, "41", ("39", 2.5));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, B_FLAT, Quality::DominantSeventh)), Some(false));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, E_FLAT, Quality::Major)), Some(true));
+}
+
+/// Schumann's "Ich grolle nicht", m. 18: over A♯ in the bass, the piano strikes G3–C♯4–E4 four times, a
+/// diminished chord restated. The C♯ struck again with the G and E is not held on to its move on beat 3: no E minor
+/// chord goes on over it, and the diminished triad on C♯ is offered.
+#[test]
+fn no_e_minor_chord_goes_on_over_the_chord_struck_again_of_ich_grolle_nicht_m18() {
+    let offered = offered(ICH_GROLLE_NICHT, "20", ("18", 1.0));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, E, Quality::Minor)), Some(false));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, C_SHARP, Quality::Diminished)), Some(true));
 }
 
 /// Reports whether a reading offered is written `KEY: FIGURE`.
