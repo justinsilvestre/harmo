@@ -142,6 +142,7 @@ fn why_name(why: Why) -> String {
         Why::PedalBass => "pedal".to_string(),
         Why::UpperPedal => "upper-pedal".to_string(),
         Why::Kind(kind, r) => format!("{}{}", kind.name(), resolved(r)),
+        Why::ImpliedVoice(kind, r) => format!("implied-voice-{}{}", kind.name(), resolved(r)),
         Why::FreeAnticipation => "free-anticipation".to_string(),
         Why::AfterRest(r) => format!("appoggiatura-after-rest{}", resolved(r)),
         Why::LineStops => "line-stops".to_string(),

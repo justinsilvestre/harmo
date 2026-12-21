@@ -21,6 +21,7 @@ const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
 const PRELUDE_20: &str = "keyboard-other-chopin-frederic-preludes-op-28-20";
 const MADRIGAL_4_5: &str = "early-choral-monteverdi-claudio-madrigals-book-4-05";
 const MADRIGAL_4_7: &str = "early-choral-monteverdi-claudio-madrigals-book-4-07";
+const KOSTKA_19_5: &str = "textbooks-kostka-stefan-tonal-harmony-ex19-5";
 
 /// Line-of-fifths spellings of the roots checked.
 const C: i32 = 0;
@@ -81,6 +82,17 @@ fn iv_in_f_is_offered_before_the_passing_tone_struck_again_of_madrigal_4_5_m42()
     assert_eq!(offered.as_ref().map(|labels| names(labels, "F: IV")), Some(true));
 }
 
+/// Kostka and Payne, example 19-5, m. 3, beat 4: over a held D3, the left hand leaps back and forth between two
+/// voices, E3–C♯4–E3–C♯4–F♯3–D4, each note struck alone. The E3 on the beat, approached and left by leap, is no
+/// anticipation, but in its own voice it moves by step to F♯3, an appoggiatura, and the C♯4 moves in its own voice
+/// to D4 (docs/design/listener-state.md, "In an implied voice"). So I in D major, the chord the expert hears, is
+/// offered.
+#[test]
+fn i_in_d_is_offered_over_the_two_voices_of_one_line_in_kostka_19_5_m3() {
+    let offered = offered(KOSTKA_19_5, "", ("3", 4.0));
+    assert_eq!(offered.as_ref().map(|labels| names(labels, "D: I")), Some(true));
+}
+
 /// Reports whether a reading offered is written `KEY: FIGURE`.
 fn names(labels: &[Label], reading: &str) -> bool {
     labels.iter().any(|label| format!("{}: {}", label.key.name(), label.figure()) == reading)
@@ -92,13 +104,16 @@ fn has(labels: &[Label], root: i32, quality: Quality) -> bool {
 }
 
 /// The readings offered once settled at the slice that begins at `(bar, beat)` of the piece, heard up to the bar
-/// `until`; `None` without the corpus.
+/// `until`, or to its end where `until` is empty; `None` without the corpus.
 fn offered(id: &str, until: &str, (bar, beat): (&str, f64)) -> Option<Vec<Label>> {
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
     let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;
-    let slices = slice_score(&score.heard_until(bar_start(until)));
+    let slices = match until {
+        "" => slice_score(&score),
+        until => slice_score(&score.heard_until(bar_start(until))),
+    };
     let at = slice_at(&slices, bar_start(bar) + beat - 1.0);
     let config = OfferConfig::default();
     let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");

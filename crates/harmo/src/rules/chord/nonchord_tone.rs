@@ -101,6 +101,8 @@ pub struct NoteLine {
     /// Whether the line sounded the note's pitch class just before it, in any octave and across a short rest.
     continues_pitch_class: bool,
     previous: Option<SliceNote>,
+    /// The slice where `previous` is struck.
+    previous_at: Option<usize>,
     before_previous: Option<SliceNote>,
     /// The notes of the line after this one, in order, as far as the look-ahead reaches.
     following: Vec<SliceNote>,
@@ -112,6 +114,8 @@ pub struct NoteLine {
     positions: Vec<(usize, usize)>,
     /// What ends `following`: silence, or the look-ahead.
     end: Motion,
+    /// Whether the line is the note's implied voice (`in_implied_voice`).
+    implied_voice: bool,
 }
 
 impl NoteLine {
@@ -133,12 +137,14 @@ impl NoteLine {
             held: !note.attacked,
             continues_pitch_class: continues_pitch_class(slices, index, note),
             previous: previous.map(|(_, p)| p),
+            previous_at: previous.map(|(at, _)| at),
             before_previous: before_previous.map(|(_, p)| p),
             following,
             next_at: positions.first().copied(),
             after_next_at: positions.get(1).copied(),
             positions,
             end,
+            implied_voice: false,
         }
     }
 
@@ -161,6 +167,54 @@ impl NoteLine {
         self.next_at = self.positions.first().copied();
         self.after_next_at = self.positions.get(1).copied();
         self
+    }
+
+    /// Returns the note's own implied voice, where its line leaps to it and away from it as a compound melody does,
+    /// "leaping back and forth from one implied voice to the next" (Caplin 2024, p. 26, note 86): in a polyphonic
+    /// melody "we hear important connections not just from one tone to the next but also among tones that are not
+    /// immediately consecutive" (Aldwell, Schachter and Cadwallader 2019, p. 367), and the "delayed resolution of
+    /// dissonances" belongs to one implied voice (Davis 2011, [5]). The voice comes to the note by step from the note
+    /// before the one the line leaps from, or leaves it by step for the note after the one the line leaps to, the
+    /// note of the other voice between being struck where no other line strikes, as a line moving on its own:
+    /// notes that start together group together (Huron 2016, pp. 168–169), so a voice of a chord that leaps with the
+    /// others implies no voice of its own. On a side where no note so lies a step from it, the line is as it sounds.
+    /// Only the notes the line has struck within the look-ahead are read.
+    pub fn in_implied_voice(&self, slices: &[Slice]) -> Option<NoteLine> {
+        let (Motion::Leap(_), Motion::Leap(_)) = (self.approach(), self.departure()) else {
+            return None;
+        };
+        let (part, voice) = (self.note.part, self.note.voice);
+        let alone = |slice: usize| {
+            slices[slice].notes.iter().all(|n| !n.attacked || (n.part, n.voice) == (part, voice))
+        };
+        let is_step = |motion: Motion| matches!(motion, Motion::Step(_));
+        let from = self
+            .before_previous
+            .filter(|before| is_step(motion(before, &self.note)) && self.previous_at.is_some_and(alone));
+        let to = self.following.get(1).is_some_and(|after| is_step(motion(&self.note, after)))
+            && self.positions.first().is_some_and(|&(slice, _)| alone(slice));
+        if from.is_none() && !to {
+            return None;
+        }
+        let mut implied = NoteLine { implied_voice: true, ..self.clone() };
+        if let Some(before) = from {
+            implied.previous = Some(before);
+            implied.previous_at = None;
+            implied.before_previous = None;
+        }
+        if to {
+            implied.following.remove(0);
+            implied.positions.remove(0);
+            implied.next_at = implied.positions.first().copied();
+            implied.after_next_at = implied.positions.get(1).copied();
+        }
+        Some(implied)
+    }
+
+    /// Returns whether the line is the note's implied voice, read across the notes of the other voice
+    /// (`in_implied_voice`).
+    pub fn is_implied_voice(&self) -> bool {
+        self.implied_voice
     }
 
     /// Returns whether the line strikes the note again at its own pitch, next, at a slice up to `index`.

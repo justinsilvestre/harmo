@@ -358,9 +358,14 @@ impl Music<'_> {
             self.voice(culprit.onset, &culprit.note)
         );
         let moves = format!(
-            "approached {} and left {}",
+            "approached {} and left {}{}",
             motion(culprit.approach, true),
-            motion(culprit.departure, false)
+            motion(culprit.departure, false),
+            match culprit.in_implied_voice {
+                true =>
+                    " in its own voice, read across the notes of the other voice its line leaps to and from",
+                false => "",
+            }
         );
         match culprit.why {
             NoKind::Leaving => format!("{note}, {moves}: no kind of nonchord tone moves so"),
