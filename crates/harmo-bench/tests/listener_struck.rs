@@ -1,0 +1,67 @@
+//! Where a struck note outside the chord may be a nonchord tone (docs/design/listener-state.md, "Notes outside the
+//! chord", by where a kind comes), checked on the real score: a bass struck on a beat under other notes is no
+//! neighbor tone, appoggiatura, escape tone or incomplete neighbor. At each place the chord the rule takes away is not
+//! offered, and the chord the experts hear is. It reads the corpus in `data/` and passes without it.
+
+use harmo::engine::ruleset::{Overrides, RuleSet};
+use harmo::engine::search::analyze;
+use harmo::offers::config::OfferConfig;
+use harmo::offers::offered::holders::offered_at;
+use harmo::score::musicxml::read_score;
+use harmo::score::slicing::{Slice, slice_score};
+use harmo::theory::chord::{Chord, Quality};
+use harmo::theory::label::Label;
+use harmo_bench::manifest::Manifest;
+use std::path::Path;
+
+const CHORALE_304: &str = "early-choral-bach-johann-sebastian-chorales-304";
+const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
+
+/// Line-of-fifths spellings of the roots checked.
+const D: i32 = 2;
+const B_FLAT: i32 = -2;
+const G: i32 = 1;
+const F_SHARP: i32 = 6;
+
+/// Chorale 304, m. 11, beat 1: every voice strikes B♭–D–F over a bass that leaps F–B♭. The D minor chord begun at
+/// m. 10, beat 3 does not go on over it, the bass B♭ heard as an appoggiatura.
+#[test]
+fn no_d_minor_chord_goes_on_over_the_struck_b_flat_bass_of_chorale_304_m11() {
+    let offered = offered(CHORALE_304, "12", ("11", 1.0));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, D, Quality::Minor)), Some(false));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, B_FLAT, Quality::Major)), Some(true));
+}
+
+/// Chorale 007, m. 22, beat 3: every voice strikes F♯–B–E–C♯, the dominant seventh of B minor over its root. The
+/// G major chord struck at m. 22, beat 2 does not go on over it, the F♯ heard as a nonchord tone.
+#[test]
+fn no_g_chord_goes_on_over_the_struck_f_sharp_bass_of_chorale_007_m22() {
+    let offered = offered(CHORALE_007, "24", ("22", 3.0));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, G, Quality::Major)), Some(false));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, F_SHARP, Quality::DominantSeventh)), Some(true));
+}
+
+/// Reports whether a reading offered names the chord of `quality` on `root`.
+fn has(labels: &[Label], root: i32, quality: Quality) -> bool {
+    labels.iter().any(|label| label.chord() == Chord::new(root, quality))
+}
+
+/// The readings offered once settled at the slice that begins at `(bar, beat)` of the piece, heard up to the bar
+/// `until`; `None` without the corpus.
+fn offered(id: &str, until: &str, (bar, beat): (&str, f64)) -> Option<Vec<Label>> {
+    let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
+    let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
+    let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
+    let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;
+    let slices = slice_score(&score.heard_until(bar_start(until)));
+    let at = slice_at(&slices, bar_start(bar) + beat - 1.0);
+    let config = OfferConfig::default();
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
+    let analysis = analyze(&slices, &rules, &config.engine);
+    Some(offered_at(&analysis, &slices, at, &config.settled()))
+}
+
+/// The slice that begins at `start`, within a thousandth of a quarter note.
+fn slice_at(slices: &[Slice], start: f64) -> usize {
+    slices.iter().position(|slice| (slice.start - start).abs() < 1e-3).expect("a slice begins there")
+}

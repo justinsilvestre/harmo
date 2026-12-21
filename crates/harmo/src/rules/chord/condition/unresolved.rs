@@ -63,6 +63,9 @@ pub enum NoKind {
     AnticipationMovedOn,
     /// It was held as a pedal point above the bass, and its line left it before a chord agreed with it again.
     PedalLeft,
+    /// It would be a nonchord tone of the kind given, but it is the bass, struck under other notes on a beat while
+    /// fewer than two members of the chord are held over it (`struck_bass`).
+    StruckBass(NonchordKind),
     /// It makes a nonchord tone of a kind other than a passing tone, accented, and moves to the note at the slice
     /// and note given, a nonchord tone itself, where it should resolve to a chord tone (`names_figure`).
     Figure(NonchordKind, (usize, usize)),
@@ -379,6 +382,9 @@ fn judged(
         }
     }
     if let Some(kind) = line.kind(held_into_chord, began_as_chord_tone && !pedal_left) {
+        if let Some(why) = barred(context, (onset, line), held_into_chord, kind) {
+            return (Verdict::NoKind(why), Why::NoKind);
+        }
         if kind == NonchordKind::PedalPoint
             && fires::is_on()
             && crosses_long_rest(context.slices, onset, &line.note())
@@ -395,6 +401,9 @@ fn judged(
     }
     match (line.approach(), line.departure()) {
         (Motion::Leap(_), Motion::Leap(_)) => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
+        (Motion::Silence, Motion::Step(_)) if struck_bass(context, (onset, line), held_into_chord) => {
+            (Verdict::NoKind(NoKind::StruckBass(NonchordKind::Appoggiatura)), Why::NoKind)
+        }
         (Motion::Silence, Motion::Step(_)) => {
             let (verdict, resolved) = resolution(context, (onset, line), NonchordKind::Appoggiatura);
             (verdict, Why::AfterRest(resolved))
@@ -413,6 +422,57 @@ fn judged(
         }
         _ => (Verdict::NoKind(NoKind::Leaving), Why::NoKind),
     }
+}
+
+/// Returns why a note outside the chord whose line shows `kind` is of no kind there after all, by where the sources
+/// place the kinds: a bass struck on a beat under other notes is no neighbor tone, appoggiatura, escape tone or
+/// incomplete neighbor (`struck_bass`).
+fn barred(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    held_into_chord: bool,
+    kind: NonchordKind,
+) -> Option<NoKind> {
+    use NonchordKind::{Appoggiatura, EscapeTone, IncompleteNeighbor, NeighboringTone};
+    match kind {
+        NeighboringTone | Appoggiatura | EscapeTone | IncompleteNeighbor
+            if struck_bass(context, (onset, line), held_into_chord) =>
+        {
+            Some(NoKind::StruckBass(kind))
+        }
+        _ => None,
+    }
+}
+
+/// Reports whether a note is the bass struck at slice `onset` under other notes, on a beat, while fewer than two
+/// members of the chord are held over it. "Sometimes an embellishing tone is found in the bass while the upper
+/// voices remain stationary" (Burstein and Straus 2016, p. 288); a bass struck with the upper voices on a beat is
+/// heard as beginning a chord: "the I chord begins as soon as the tonic note is reached in the bass" (Kostka, Payne
+/// and Almén 2023, p. 198), and the notes held over it are "suspensions and retardations, rather than analyzing the
+/// bass note as a pedal point or as an anticipation" (p. 211); a bass neighbor is heard as a chord of its own (B&S
+/// p. 191).
+fn struck_bass(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    held_into_chord: bool,
+) -> bool {
+    if held_into_chord || !line.note().attacked {
+        return false;
+    }
+    let slice = &context.slices[onset];
+    let is_bass = slice.bass().is_some_and(|bass| bass.midi == line.note().midi);
+    let held_members = (slice.notes.iter())
+        .filter(|note| !note.attacked && context.chord.member_index_enharmonic(note.tpc).is_some())
+        .count();
+    let fired = is_bass
+        && slice.notes.len() > 1
+        && !slice.is_single_line()
+        && slice.metric_level >= 2
+        && held_members < 2;
+    if fired && fires::is_on() {
+        fires::print_chord("struck_bass", context.slice.start, context.chord);
+    }
+    fired
 }
 
 /// Judges a held bass pedal point by its end: a pedal "finally ends up as a
