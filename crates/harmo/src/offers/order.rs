@@ -154,8 +154,39 @@ pub const PROGRESSION: Comparison = Comparison {
                  better or unchanged in every set and collection, and the readings offered the same at every moment",
 };
 
+/// The note sounding lowest at the beat's onset as the bass.
+pub const BASS: Comparison = Comparison {
+    id: "order.bass",
+    summary: "Of readings that the comparisons before do not tell apart, lists first those whose bass is the note \
+              sounding lowest at the onset of the moment's beat: which note is the real bass depends on metric \
+              placement, and the note at the beat's onset is the metrically strong one. A bass enharmonic with that \
+              note counts as that note. Where no note sounds at the beat's onset, it tells no readings apart.",
+    citations: &[
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 134 (\"your analysis of the 'real' bass note will depend on the context, taking into \
+                      account such factors as metric placement, duration, and register\"); p. 115 (in a bass \
+                      arpeggiation, the note at the start of the bar is \"the primary bass note\"; the other notes of \
+                      a fast figure \"are not part of the bass line\")",
+        },
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "p. 47 (Lerdahl and Jackendoff's metrical preference rule: \"prefer a metrically stable bass\")",
+        },
+    ],
+    principles: &[Principle {
+        about: "bass",
+        text: "Listeners hear the note sounding lowest at the start of the beat, where the beat is strong, as the \
+               bass, so the reading whose bass is that note is listed first.",
+        citation: 0,
+        pages: "pp. 115, 134",
+    }],
+    provenance: "estimated by replaying the order on tune, 975 pieces: an acceptable whole reading expected first \
+                 about 0.6 points more often",
+};
+
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE, PROGRESSION];
+pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE, BASS, PROGRESSION];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -188,12 +219,20 @@ pub struct Standing {
     /// How many fifths lie between the reading's root and `before` (`PROGRESSION`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fifths: Option<u32>,
+    /// The note sounding lowest at the onset of the moment's beat (`BASS`); none where no note sounds there.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lowest: Option<String>,
+    /// The reading's bass (`BASS`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bass: Option<String>,
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
-/// or the report point, one spelling for each pitch class, in the order first heard.
+/// or the report point, one spelling for each pitch class, in the order first heard, and the note sounding lowest at
+/// the beat's onset.
 pub struct BeatNotes {
     notes: Vec<Tpc>,
+    lowest: Option<Tpc>,
 }
 
 impl BeatNotes {
@@ -211,10 +250,11 @@ impl BeatNotes {
                 }
             }
         }
-        BeatNotes { notes }
+        BeatNotes { notes, lowest: slices[onset].bass().map(|note| note.tpc) }
     }
 
-    /// The notes given, as if they sounded on the moment's beat in this order: for tests.
+    /// The notes given, as if they sounded on the moment's beat in this order, the first lowest at its onset: for
+    /// tests.
     pub fn of_notes(notes: &[Tpc]) -> BeatNotes {
         let mut distinct: Vec<Tpc> = Vec::new();
         for &note in notes {
@@ -222,7 +262,7 @@ impl BeatNotes {
                 distinct.push(note);
             }
         }
-        BeatNotes { notes: distinct }
+        BeatNotes { notes: distinct, lowest: notes.first().copied() }
     }
 }
 
@@ -401,6 +441,8 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         bars: Some(keys.bars),
         before: None,
         fifths: None,
+        lowest: None,
+        bass: None,
     }
 }
 
@@ -419,6 +461,8 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         bars: None,
         before: None,
         fifths: None,
+        lowest: None,
+        bass: None,
     }
 }
 
@@ -437,6 +481,8 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         bars: None,
         before: None,
         fifths: None,
+        lowest: None,
+        bass: None,
     }
 }
 
@@ -454,7 +500,33 @@ pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
         bars: None,
         before: closest.map(|(root, _)| crate::pitch::tpc_name(root)),
         fifths: closest.map(|(_, fifths)| fifths),
+        lowest: None,
+        bass: None,
     }
+}
+
+/// Finds the note sounding lowest at the onset of the beat and the reading's bass: the finding and the quantity by
+/// which `BASS` decides, from the same code.
+pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
+    Standing {
+        comparison: BASS.id,
+        kind: "bass",
+        notes: vec![],
+        outside: vec![],
+        missing: vec![],
+        fit: None,
+        bars: None,
+        before: None,
+        fifths: None,
+        lowest: notes.lowest.map(crate::pitch::tpc_name),
+        bass: Some(crate::pitch::tpc_name(label.bass())),
+    }
+}
+
+/// Whether the reading's bass is the note sounding lowest at the beat's onset, where one sounds there.
+fn on_the_bass(standing: &Standing) -> bool {
+    let pc = |name: &Option<String>| name.as_deref().and_then(crate::pitch::tpc_from_name).map(pitch_class);
+    standing.lowest.is_none() || pc(&standing.lowest) == pc(&standing.bass)
 }
 
 /// How a reading stands on each comparison, in the order they decide.
@@ -463,6 +535,7 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
         chord_tones(&moment.notes, label),
         key_fit(&moment.keys, label),
         complete(&moment.notes, label),
+        bass(&moment.notes, label),
         progression(&moment.before, label),
     ]
 }
@@ -472,6 +545,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match (a.kind, a.fit, b.fit) {
         (_, Some(a), Some(b)) => b.total_cmp(&a),
         ("complete", ..) => a.missing.len().cmp(&b.missing.len()),
+        ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         // A reading with no chord heard before it comes after those with one.
         ("progression", ..) => a.fifths.unwrap_or(u32::MAX).cmp(&b.fifths.unwrap_or(u32::MAX)),
         _ => a.outside.len().cmp(&b.outside.len()),
@@ -660,6 +734,25 @@ mod tests {
         let opening = progression(&ChordsBefore::default(), &label("C", Quality::Major, "C"));
         assert_eq!((opening.before.as_deref(), opening.fifths), (None, None));
         assert_eq!(compare(&[a], &[opening]), std::cmp::Ordering::Less);
+    }
+
+    /// G sounds lowest at the beat's onset, then B and D: I in G, whose bass is G, comes before I⁶ in G, whose bass is
+    /// B, the chord tones, the key and the chord's notes sounding alike; where no note sounds at the onset, the bass
+    /// does not tell them apart.
+    #[test]
+    fn readings_whose_bass_sounds_lowest_at_the_beats_onset_come_first() {
+        let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
+        let fits = KeyFits::of_bars(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let one = label("G", Quality::Major, "G");
+        let six = label("G", Quality::Major, "B");
+        let (a, b) = (standings(&moment, &one), standings(&moment, &six));
+        assert_eq!((a[3].lowest.as_deref(), a[3].bass.as_deref()), (Some("G"), Some("G")));
+        assert_eq!(b[3].bass.as_deref(), Some("B"));
+        assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
+        assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
+        let silent = BeatNotes { notes: vec![], lowest: None };
+        assert_eq!(prefers(&bass(&silent, &one), &bass(&silent, &six)), std::cmp::Ordering::Equal);
     }
 
     /// A note enharmonic with a member counts as that member, and readings no comparison tells apart keep their order.
