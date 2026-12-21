@@ -425,7 +425,10 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
     use harmo::theory::key::{Key, Mode};
     let (mut checked, mut locals) = (0, 0);
     for fixture in FIXTURES {
-        let (score, search) = searched(fixture);
+        let (score, mut search) = searched(fixture);
+        // The chord tried in other keys is the first reading offered in the order the states were stored, a sample
+        // that the comparisons ordering the readings offered would change.
+        search.config.offers.order_chord_tones = false;
         let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
         for at in (search.slices.len() / 2..search.slices.len()).step_by(3) {
             let Some(&sounding) = offered(&search, at, EARLY_LAG).first() else { continue };

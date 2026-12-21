@@ -4,13 +4,15 @@ import type { FoundNote, JointOffer, Reading, RuleFinding } from "../analysisDoc
 /**
  * Where a sentence of an explanation comes from: a rule's finding in one offered reading (or in a segment
  * that follows it, `following`), a rule's share of a change of hearing, what an offered reading's
- * hypothesis remembered, by kind of memory, or a record of the document that holds what later music did.
+ * hypothesis remembered, by kind of memory, a comparison that orders the readings offered, or a record of the
+ * document that holds what later music did.
  */
 export type Source =
   | { kind: "finding"; offer: number; finding: number; following?: number }
   | { kind: "revision"; revision: number; rule: number }
   | { kind: "keyChange"; index: number }
   | { kind: "cadence"; index: number }
+  | { kind: "order"; offer: number; comparison: string }
   | {
       kind: "memory";
       offer: number;

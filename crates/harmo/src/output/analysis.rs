@@ -23,6 +23,7 @@ use crate::heard::Heard;
 use crate::memory::{KINDS, MemoryKind};
 use crate::offers::config::OfferConfig;
 use crate::offers::interpretive_spans::is_interpretive;
+use crate::offers::order::{COMPARISONS, Comparison};
 use crate::pitch::tpc_name;
 use crate::readers::{READERS, Reader, ReaderRule};
 use crate::rules::sources::{SOURCES, Source};
@@ -56,7 +57,8 @@ pub struct AnalysisOutput {
 
 /// A rule of the catalog: the search's rules, then the cadence detector's,
 /// those that find pivot chords and those that tell a tonicization from a change of key,
-/// and last the kinds of memory, which the explanations cite like rules.
+/// the kinds of memory, which the explanations cite like rules, and last the comparisons that order the readings
+/// offered (`offers::order`).
 #[derive(Serialize)]
 pub struct RuleInfo {
     pub id: &'static str,
@@ -64,7 +66,7 @@ pub struct RuleInfo {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub location: Option<&'static str>,
     /// Chord, Key or Function for the search's rules; Cadence, Phrase, Modulation or Tonicization for the readers';
-    /// Memory for the kinds of memory.
+    /// Memory for the kinds of memory; Order for the comparisons.
     pub topic: &'static str,
     pub hooks: Vec<&'static str>,
     pub summary: &'static str,
@@ -265,9 +267,19 @@ fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
         citations: kind.citations,
         principles: &[],
     };
+    let comparison_info = |comparison: &Comparison| RuleInfo {
+        id: comparison.id,
+        location: None,
+        topic: "Order",
+        hooks: vec![],
+        summary: comparison.summary,
+        citations: comparison.citations,
+        principles: comparison.principles,
+    };
     let search = rules.rules.iter().map(info);
     let readers = READERS.iter().flat_map(reader_infos);
-    search.chain(readers).chain(KINDS.iter().map(memory_info)).collect()
+    let comparisons = COMPARISONS.iter().map(comparison_info);
+    search.chain(readers).chain(KINDS.iter().map(memory_info)).chain(comparisons).collect()
 }
 
 fn topic_name(topic: Topic) -> &'static str {

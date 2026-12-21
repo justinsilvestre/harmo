@@ -9,6 +9,7 @@ use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{Given, given_by_states, offered_by_states};
+use crate::offers::order::ordered;
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
 
@@ -71,9 +72,14 @@ pub fn offered_given_at(
 
 /// Returns what `offered_sourced` returns, each reading with every hypothesis it is offered from
 /// (`offered_given_at`).
+/// The readings are put in order after they are chosen, by the comparisons of `offers::order`; no score has a part
+/// in choosing them.
 pub fn offered_given(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
-    let _unscored = crate::engine::unscored::forbid(true);
-    given_by_states(heard, pool, config)
+    let given = {
+        let _unscored = crate::engine::unscored::forbid(true);
+        given_by_states(heard, pool, config)
+    };
+    ordered(heard, config, given, |(_, label, _)| *label)
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers.
@@ -81,8 +87,9 @@ pub fn offered_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Ve
     offered_holders(heard, pool, config).into_iter().map(|(_, label)| label).collect()
 }
 
-/// Returns the readings that `offered_from` gives, in the pool's order, each with the first hypothesis of `pool`
-/// holding it: those the states and pasts give the moment, with no count or margin (`by_states`).
+/// Returns the readings that `offered_from` gives, in the order the comparisons give them (`offers::order`), each
+/// with the first hypothesis of `pool` holding it: those the states and pasts give the moment, with no count or
+/// margin (`by_states`).
 pub fn offered_holders(
     heard: &Heard,
     pool: &OfferPool,
@@ -91,14 +98,18 @@ pub fn offered_holders(
     offered_sourced(heard, pool, config).into_iter().map(|(h, label, _)| (h, label)).collect()
 }
 
-/// Returns what `offered_holders` returns, with the step of the offering that added each reading.
+/// Returns what `offered_holders` returns, with the step of the offering that added each reading, in the order the
+/// comparisons of `offers::order` give them.
 pub fn offered_sourced(
     heard: &Heard,
     pool: &OfferPool,
     config: &OfferConfig,
 ) -> Vec<(KeyHypothesisId, Label, &'static str)> {
-    let _unscored = crate::engine::unscored::forbid(true);
-    offered_by_states(heard, pool, config)
+    let offered = {
+        let _unscored = crate::engine::unscored::forbid(true);
+        offered_by_states(heard, pool, config)
+    };
+    ordered(heard, config, offered, |(_, label, _)| *label)
 }
 
 /// Returns the label that the hypothesis `hypothesis` gives the slice `at`.

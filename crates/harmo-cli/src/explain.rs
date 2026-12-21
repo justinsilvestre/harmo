@@ -185,8 +185,8 @@ fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
             name: "offering by state",
             detail: "every reading of the moment that a state held at its slice gives it, on a way the music went \
                      on to a state held at the report point, is offered where the notes bear it out and its key is \
-                     in play, each open question answered both ways, in the order in which the states were stored \
-                     (decisions 24, 31)"
+                     in play, each open question answered both ways, listed in the order the comparisons give (offers::order) and, \
+                     where none tells two apart, in the order in which the states were stored (decisions 24, 31, 32)"
                 .to_string(),
             code: harmo::offers::offered::by_states::BY_STATES_CODE,
         },

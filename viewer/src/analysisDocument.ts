@@ -220,6 +220,22 @@ export interface JointOffer {
   detail?: Detail | null;
   /** What that hypothesis remembered as the segment's chord arrived; absent for the piece's first segment. */
   remembered?: Remembered;
+  /** What each comparison that orders the readings offered found in this reading, in the order they decide. */
+  order?: Standing[];
+}
+
+/**
+ * What a comparison that orders the readings offered found in one reading (`offers::order`): the notes it looked
+ * at, sounding on the moment's beat, and those the reading hears outside its chord. The reading that hears fewer
+ * outside its chord comes first.
+ */
+export interface Standing {
+  /** The comparison's id, such as "order.chord_tones", which the document's rules list. */
+  comparison: string;
+  /** What it found, the `about` of the comparison's principle. */
+  kind: string;
+  notes: string[];
+  outside: string[];
 }
 
 /**

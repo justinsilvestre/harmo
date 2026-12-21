@@ -1,5 +1,6 @@
-//! A guard showing that the search, and what it offers, compute no score
-//! (docs/design/listener-state.md, "What the model leaves unranked"). Every function that computes or compares a
+//! A guard showing that the search, and the choice of what it offers, compute no score
+//! (docs/design/listener-state.md, "What the model leaves unranked"). The readings offered are put in order after
+//! they are chosen, outside the guard, by the comparisons of `offers::order`. Every function that computes or compares a
 //! score or a fit (rule scores and costs, chord-template fits, key profiles, deficits, standings) calls `touched`;
 //! while scores are forbidden on the thread (`forbid`), a call panics, naming the function.
 //!

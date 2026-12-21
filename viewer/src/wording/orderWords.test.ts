@@ -1,0 +1,54 @@
+import { expect, test } from "vitest";
+import type { JointOffer } from "../analysisDocument";
+import { offer } from "../testing/documentBuilders";
+import type { ExplanationInput } from "./explanationTypes";
+import { orderSection } from "./orderWords";
+
+const NOTES = ["F#", "A", "D"];
+
+/** An offer of `figure` in G whose chord hears `outside` as notes outside it, of F♯, A and D on the beat. */
+function standing(figure: string, outside: string[]): JointOffer {
+  return offer("G", figure, {
+    order: [{ comparison: "order.chord_tones", kind: "chord_tones", notes: NOTES, outside }],
+  });
+}
+
+function textsOf(offers: JointOffer[]): string[] {
+  const input: ExplanationInput = {
+    offers,
+    inspected: 0,
+    beatOf: () => undefined,
+    measureOf: () => undefined,
+  };
+  return orderSection(input)?.sentences.map((sentence) => sentence.text) ?? [];
+}
+
+test("says which notes each reading hears outside its chord, readings alike together", () => {
+  const offers = [
+    standing("V6", []),
+    standing("iii43", []),
+    standing("iii64", ["A"]),
+    standing("IV6", NOTES),
+  ];
+  expect(textsOf(offers)).toEqual([
+    "On this beat F♯, A and D sound.",
+    "Heard as V⁶ in G or iii⁴₃ in G, all of them are chord tones.",
+    "Heard as iii⁶₄ in G, A is a note outside the chord.",
+    "Heard as IV⁶ in G, F♯, A and D are notes outside the chord.",
+    "Readings that take in the same number of these notes are listed in the order in which they were found, which says nothing about which is likelier.",
+  ]);
+});
+
+test("tells apart readings that hear different notes outside the chord, and counts a long list", () => {
+  const many = ["I", "ii", "iii", "IV", "V", "vi"].map((figure) => standing(figure, ["A"]));
+  const texts = textsOf([standing("V6", ["D"]), ...many]);
+  expect(texts[1]).toBe("Heard as V⁶ in G, D is a note outside the chord.");
+  expect(texts[2]).toBe(
+    "Heard as I in G, ii in G, iii in G, IV in G, V in G or 1 other reading, A is a note outside the chord.",
+  );
+  expect(texts).toHaveLength(4);
+});
+
+test("says nothing of the order where one reading is offered", () => {
+  expect(textsOf([standing("V6", [])])).toEqual([]);
+});

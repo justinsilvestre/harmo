@@ -166,6 +166,17 @@ pub fn print_rules() {
         }
         println!("    {}", rule.provenance);
     }
+    println!(
+        "\norder comparisons (put the readings offered in order; the first that tells two apart decides):"
+    );
+    for comparison in harmo::offers::order::COMPARISONS {
+        println!("{}", comparison.id);
+        println!("    {}", comparison.summary);
+        for citation in comparison.citations {
+            println!("    - {} {}", citation.source, citation.locator);
+        }
+        println!("    {}", comparison.provenance);
+    }
     println!("\nsources:");
     for source in SOURCES {
         println!("  {}: {}", source.id, source.reference);

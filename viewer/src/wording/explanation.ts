@@ -4,6 +4,7 @@ import { figureWords, readingName } from "./explanationNotes";
 import { otherFindingsSection, withOtherRules } from "./explanationOtherRules";
 import { keyWords } from "./keyWords";
 import { memorySection } from "./explanationMemory";
+import { orderSection } from "./orderWords";
 import { bassSection, changeSection, whichChordSection } from "./explanationOtherChord";
 import { type Question, answerWords, offerQuestions } from "./explanationQuestions";
 import type {
@@ -29,7 +30,8 @@ export function explanation(input: ExplanationInput, hindsight?: Hindsight): Exp
   const summary = summarySection(input, questions, asked);
   const later = hindsight ? hindsightSections(input, questions, hindsight) : [];
   const other = otherFindingsSection(input);
-  const sections = [memorySection(input), ...asked, summary, other, ...later].filter(
+  const order = orderSection(input);
+  const sections = [memorySection(input), ...asked, summary, other, order, ...later].filter(
     (section): section is ExplanationSection => section !== null,
   );
   return condensed(sections, [...asked, ...later]);

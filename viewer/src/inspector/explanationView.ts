@@ -227,6 +227,17 @@ function sourceRow(
     ]);
   }
   const offer = offers[source.offer]!;
+  if (source.kind === "order") {
+    const standing = offer.order?.find((s) => s.comparison === source.comparison);
+    const reading = `${offer.reading.figure} in ${offer.reading.key}`;
+    return row([
+      ruleDetails(context.catalog, source.comparison, [
+        ruleName(source.comparison),
+        ` in ${reading}`,
+      ]),
+      el("p", "insp-note", JSON.stringify(standing)),
+    ]);
+  }
   const kind = source.memory;
   const reading = `${offer.reading.figure} in ${offer.reading.key}`;
   return row([

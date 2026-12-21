@@ -22,6 +22,7 @@ use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::offered_holders;
+use crate::offers::order::{BeatNotes, Standing, standings};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -85,6 +86,10 @@ pub struct JointOfferOutput {
     /// The key that hypothesis held in memory as the segment's chord arrived; none for the piece's first segment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub remembered: Option<RememberedOutput>,
+    /// What each comparison that orders the readings offered found in this reading (`offers::order`), in the order
+    /// the comparisons decide.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub order: Vec<Standing>,
 }
 
 /// A segment that follows an offered reading's segment in the same hypothesis, as heard by then.
@@ -203,6 +208,7 @@ fn labelled_offer(
         findings: heard.findings(context.rules, &segment),
         following: following(context, hypothesis, &segment),
         remembered: remembered_output(heard, &segment),
+        order: standings(&BeatNotes::of(heard), label, context.config),
     }
 }
 

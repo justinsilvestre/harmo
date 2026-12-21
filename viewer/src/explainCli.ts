@@ -116,6 +116,7 @@ function main(request: Request): string[] {
     if (source.kind === "revision")
       return segment.revisions?.[source.revision]?.rules[source.rule]?.rule;
     if (source.kind === "memory") return source.memory;
+    if (source.kind === "order") return source.comparison;
     return undefined;
   };
   for (const section of sections) {
