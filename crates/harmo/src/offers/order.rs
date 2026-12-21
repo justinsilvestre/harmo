@@ -117,11 +117,11 @@ pub const COMPLETE: Comparison = Comparison {
         citation: 0,
         pages: "pp. 82, 121",
     }],
-    provenance: "measured by the order figures against order.chord_tones and order.key_fit on tune-order100, 100 \
-                 pieces: an acceptable whole reading first at 71.0% of the music against 68.7%, the chord alone \
-                 first at 79.6% against 77.5%, and 0.75 poor readings before the first acceptable one a moment \
-                 against 0.79; every order figure better or unchanged, and the readings offered the same at every \
-                 moment",
+    provenance: "measured by the expected order figures against order.chord_tones and order.key_fit on tune, 975 \
+                 pieces: an acceptable whole reading first at 69.4% of the music against 66.1%, among the first two \
+                 at 79.5% against 78.4%, the chord alone first at 78.5% against 75.4%, and 0.76 poor readings \
+                 before the first acceptable one a moment against 0.83; every expected figure better or unchanged in \
+                 every set and collection, and the readings offered the same at every moment",
 };
 
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
