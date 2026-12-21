@@ -3,6 +3,7 @@
 //! settles the opening reading on it, so that the other opening keys heard over the same chords leave play.
 
 use super::state::ListenerState;
+use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
 use crate::rules::key::opening::rules_out_at;
@@ -25,6 +26,15 @@ pub struct RuledOut {
     pub by_key: usize,
     /// Added, naming a chord anew in a key it brings into play (`answers::name_in_keys_brought_in`).
     pub named_anew: usize,
+}
+
+/// Returns the keys in play with the home key set: where the search begins again, the key the piece's opening
+/// first settled on, since "the signs heard before still bear on the key after" (docs/design/listener-state.md,
+/// "The key at the opening"); otherwise, where the opening has settled, the key settled on.
+fn with_home(hypothesis: PendingKeyHypothesis, play: KeyPlay, settled: &[Key]) -> KeyPlay {
+    let begins_again = hypothesis.parent == KeyHypothesisId::NONE;
+    let home = play.home.or(settled.first().copied().filter(|_| begins_again));
+    KeyPlay { home, ..play }.with_home()
 }
 
 /// Drops the opening readings that the slice's notes or a sign of another key rule out, given the keys that signs
@@ -61,6 +71,7 @@ pub fn rule_out(
         } else {
             s.1.0.play.opening &= !is_settled;
             s.1.1.opening &= !settled.contains(&s.1.1.established);
+            s.1.0.play = with_home(s.0, s.1.0.play, settled);
             kept.push(s);
         }
     }

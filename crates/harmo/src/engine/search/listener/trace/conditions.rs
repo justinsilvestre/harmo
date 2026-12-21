@@ -90,6 +90,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(31) => {
             "the rule that readings are offered from every interpretation that continues to the point of judgement"
         }
+        Basis::Decision(45) => "the rule that the home key's fourth degree brings the home key back",
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -317,6 +318,13 @@ pub fn of_sign(sign: Sign) -> Condition {
             "is an augmented sixth chord leading to the key's dominant, which brings in that key",
             Decision(29),
             Some("KPA pp. 382–383"),
+            code,
+        ),
+        Sign::ReturnHome => condition(
+            "is the current key's tonic chord with the home key's fourth degree added as a seventh, heard as the home \
+             key's dominant seventh, which brings the home key back",
+            Decision(45),
+            Some("ASC p. 252; Caplin p. 121"),
             code,
         ),
     }

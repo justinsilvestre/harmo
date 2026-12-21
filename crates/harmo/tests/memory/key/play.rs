@@ -67,10 +67,15 @@ fn slice(step: &Step, i: usize, metric_level: u8) -> Slice {
 /// Returns the keys in play once the last step is heard, each opening where the one before closes, the last on a
 /// beat of `last_level` and the others on weak beats, after a history that has settled on `held`.
 fn play_through(held: Key, steps: &[Step], last_level: u8) -> KeyPlay {
+    play_from(KeyPlay { opening: false, ..KeyPlay::opening(held) }, steps, last_level)
+}
+
+/// Returns what `play_through` returns, from the keys in play `start`.
+fn play_from(start: KeyPlay, steps: &[Step], last_level: u8) -> KeyPlay {
     let level = |i: usize| if i + 1 == steps.len() { last_level } else { 1 };
     let slices: Vec<Slice> = steps.iter().enumerate().map(|(i, s)| slice(s, i, level(i))).collect();
     let mut memory = KeyMemory::opening(&segment(&steps[0], 0));
-    memory.play = KeyPlay { opening: false, ..KeyPlay::opening(held) };
+    memory.play = start;
     for (i, step) in steps.iter().enumerate() {
         let segment = segment(step, i);
         if i > 0 {
@@ -290,4 +295,39 @@ fn the_major_chord_on_the_fourth_degree_of_a_minor_key_brings_in_the_key_on_its_
         step("C", Quality::Major, diatonic(d)),
     ];
     assert_eq!(play_through(d, &steps, 1).in_play(), Some(major("C")));
+}
+
+/// In G, the dominant's key of the home key C: G, then G7, the home key's fourth degree added, then A minor and
+/// D minor, chords of C.
+fn returning_home() -> Vec<Step> {
+    let c = major("C");
+    vec![
+        step("G", Quality::Major, diatonic(major("G"))),
+        step("G", Quality::DominantSeventh, diatonic(c)),
+        step("A", Quality::Minor, diatonic(c)),
+        step("D", Quality::Minor, diatonic(c)),
+    ]
+}
+
+#[test]
+fn the_area_tonic_with_the_home_keys_fourth_degree_brings_the_home_key_back() {
+    let area = KeyPlay { opening: false, home: Some(major("C")), ..KeyPlay::opening(major("G")) };
+    let play = play_from(area, &returning_home(), 1);
+    assert_eq!(
+        (play.established, play.in_play(), play.home),
+        (major("G"), Some(major("C")), Some(major("C")))
+    );
+}
+
+#[test]
+fn in_the_home_key_the_same_seventh_tonicizes_only_its_goal() {
+    let play = play_through(major("G"), &returning_home(), 1);
+    assert_eq!((play.in_play(), play.home), (None, Some(major("G"))));
+}
+
+#[test]
+fn the_home_key_is_the_key_the_opening_settles_on() {
+    let opening = KeyPlay::opening(major("C"));
+    assert_eq!(opening.home, None);
+    assert_eq!(KeyPlay { opening: false, ..opening }.with_home().home, Some(major("C")));
 }

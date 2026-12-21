@@ -19,7 +19,7 @@ use crate::engine::search::listener::trace::{self, Settle};
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
-    settle_mode, sign_of_new_key, triad_mode,
+    return_home, settle_mode, sign_of_new_key, triad_mode,
 };
 use crate::rules::key::opening::{holds_notes_so_far, states_tonic};
 use crate::rules::key::sign::has_accidental_ahead;
@@ -45,6 +45,9 @@ pub struct KeyPlay {
     /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
     /// listeners apart who hear the same chord.
     pub lead: Option<Lead>,
+    /// The home key: the key the opening settled on, held from there on whatever key areas follow, and kept where the
+    /// search begins again (docs/design/listener-state.md, "The home key"). None until a sign settles the opening.
+    pub home: Option<Key>,
 }
 
 /// The local tonics a listener holds possible within the key established (docs/design/listener-state.md, decision
@@ -157,6 +160,8 @@ struct One {
     lead: Option<Lead>,
     /// Where an applied chord brought the key in play in, how far the music has gone past it.
     tonicized: Tonicized,
+    /// The home key, once the opening has settled.
+    home: Option<Key>,
 }
 
 /// How far the music has gone past the applied chord that brought the key in play in. An applied chord
@@ -214,7 +219,14 @@ fn may_be_goal(lead: &Lead, chord: Chord) -> bool {
 impl KeyPlay {
     /// The keys in play before the first chord of a history whose opening reading is `key`.
     pub fn opening(key: Key) -> KeyPlay {
-        KeyPlay { established: key, locals: Locals::none(), opening: true, cadence_open: false, lead: None }
+        KeyPlay {
+            established: key,
+            locals: Locals::none(),
+            opening: true,
+            cadence_open: false,
+            lead: None,
+            home: None,
+        }
     }
 
     /// The local tonic where it is the only possibility, as a single history holds it.
@@ -227,14 +239,14 @@ impl KeyPlay {
     /// another, the cadence in a third key ends the other's span (docs/design/listener-state.md, "Another key in
     /// play").
     pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
-        let KeyPlay { established, opening, cadence_open, lead, .. } = self;
+        let KeyPlay { established, opening, cadence_open, lead, home, .. } = self;
         let one = |(in_play, tonicized)| {
-            One { established, in_play, opening, cadence_open, lead, tonicized }.after(segment, slices)
+            One { established, in_play, opening, cadence_open, lead, tonicized, home }.after(segment, slices)
         };
         let after: Vec<One> = self.locals.each().map(one).collect();
         let settles = |one: &&One| (one.cadence_open && !cadence_open) || one.established != established;
         if let Some(settled) = after.iter().find(settles) {
-            return settled.play();
+            return settled.play().with_home();
         }
         let mut play = after[0].play();
         for one in &after[1..] {
@@ -242,15 +254,21 @@ impl KeyPlay {
             play.opening &= one.opening;
             play.cadence_open &= one.cadence_open;
         }
-        play
+        play.with_home()
+    }
+
+    /// Returns the keys in play with the home key set where the opening has just settled: the key settled on.
+    pub fn with_home(self) -> KeyPlay {
+        let home = self.home.or((!self.opening).then_some(self.established));
+        KeyPlay { home, ..self }
     }
 
     /// Returns the keys in play once slice `at` of the chord that begins on `chord_start` is heard, for each
     /// possibility (`One::settle`).
     pub fn settle(self, slices: &[Slice], at: usize, chord_start: usize) -> KeyPlay {
-        let KeyPlay { established, opening, cadence_open, lead, .. } = self;
+        let KeyPlay { established, opening, cadence_open, lead, home, .. } = self;
         let settled = |(in_play, tonicized)| {
-            let one = One { established, in_play, opening, cadence_open, lead, tonicized };
+            let one = One { established, in_play, opening, cadence_open, lead, tonicized, home };
             one.settle(slices, at, chord_start).play()
         };
         let mut each = self.locals.each().map(settled);
@@ -266,8 +284,8 @@ impl KeyPlay {
 
 impl One {
     fn play(&self) -> KeyPlay {
-        let One { established, in_play, opening, cadence_open, lead, tonicized } = *self;
-        KeyPlay { established, locals: Locals::one(in_play, tonicized), opening, cadence_open, lead }
+        let One { established, in_play, opening, cadence_open, lead, tonicized, home } = *self;
+        KeyPlay { established, locals: Locals::one(in_play, tonicized), opening, cadence_open, lead, home }
     }
 }
 
@@ -315,14 +333,24 @@ impl One {
             }
             _ => sign,
         };
+        let home = before.home.filter(|_| !before.opening);
+        let sign = home
+            .and_then(|home| return_home(held, home, &heard))
+            .map(|home| (home, Sign::ReturnHome))
+            .or(sign);
         if let Some((key, sign)) = sign {
             trace::sign((start, at), key, sign, chord);
         }
-        if let Some((key, Sign::AugmentedSixth)) = sign
+        let fired = match sign {
+            Some((key, Sign::AugmentedSixth)) => Some(("aug_sixth", key)),
+            Some((key, Sign::ReturnHome)) => Some(("return_home", key)),
+            _ => None,
+        };
+        if let Some((kind, key)) = fired
             && crate::engine::search::listener::fires::is_on()
         {
             crate::engine::search::listener::fires::print(
-                "aug_sixth",
+                kind,
                 slices[start].start,
                 slices[at].start,
                 Some(key),

@@ -185,6 +185,7 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Sign::Direct,
         Sign::Subtonic,
         Sign::AugmentedSixth,
+        Sign::ReturnHome,
     ];
     let all = (fates.into_iter().chain(ruled.map(Fate::Ruled)).map(conditions::of_fate))
         .chain(signs.map(conditions::of_sign))

@@ -51,13 +51,14 @@ A **history** here is one interpretation of the music from its start to the curr
 A listener state at a moment holds:
 - **the chord**, settled or unsettled, with the members heard and its bass (where it began belongs to the pasts, since the level of detail is open);
 - **the notes outside the chord** whose kind their leaving has not yet shown;
+- **the home key**, the key the opening settled on;
 - **the key held**, and any other key in play, with whether a cadence has confirmed it, and the key before it while it is unconfirmed;
 - **the expectations open**: a dominant whose goal has not yet been heard, a cadential six-four whose dominant has not arrived, a cadence under way;
 - **the cadences heard**, and whether a phrase ending is in play.
 
 ### What a state needs to hold for these rules
 
-The conditions test only the current chord and its notes, the notes outside it, the key held with any key in play and the key before it, whether a cadence has confirmed the area, and the expectations open. The memory also keeps how long a key area has lasted (`memory.key_held`), which no condition tests, and where the current chord began, which no condition tests either: the level of detail at which a span is labelled is open (B&S p. 331). Under principle 5, neither keeps histories apart. A different chord, key or expectation does.
+The conditions test only the current chord and its notes, the notes outside it, the home key, the key held with any key in play and the key before it, whether a cadence has confirmed the area, and the expectations open. The memory also keeps how long a key area has lasted (`memory.key_held`), which no condition tests, and where the current chord began, which no condition tests either: the level of detail at which a span is labelled is open (B&S p. 331). Under principle 5, neither keeps histories apart. A different chord, key or expectation does.
 
 ## Texture: the voices the notes are heard in
 
@@ -211,11 +212,15 @@ Before any note, no key is held: "for the initial segment of a piece, all 24 key
 - **A cadence in a local tonic at the opening** settles the opening on that tonic, since a modulation's tonic is "confirmed as such by cadential function" (Caplin p. 588). The chord at which a sign settles the opening is named in the key settled on.
 - **A cadence in the opening reading's key** settles it only where its dominant is not a major triad whose own key's scale also holds the notes so far: a C major arpeggio is "also present in G major and F major" (Temperley 2001, p. 182), so a cadence onto such a tonic is no clearer than the tonic itself.
 - **A chord at the opening** is named only in a key whose scale holds the notes heard so far.
-- **Beginning again:** where every history has left, the search begins again as at the opening, keeping the keys that signs settled the opening on, since the signs heard before still bear on the key after.
+- **Beginning again:** where every history has left, the search begins again as at the opening, keeping the keys that signs settled the opening on, since the signs heard before still bear on the key after, and the home key, the first of them.
 
 ### The key held
 
 The key held stays held with no further sign: "key has inertia: we prefer to remain in the key we are in, unless there is strong and persistent evidence to the contrary" (Temperley 2001, p. 188), and chromatic notes alone "do not prevent a strong implication of C major" (p. 169). In Temperley's models inertia is a fixed cost for each change of key (2001, p. 188; 2007, p. 83). In this model it is the state itself: nothing is needed to keep the key held.
+
+### The home key
+
+The key the opening settles on is the home key, and every state holds it from then on, whatever key areas follow: "even the most firmly established key areas function as offshoots of the main key" (ASC p. 246), and Caplin names a new key by its relation to the home key, "C major (HK: III)" (pp. xix, 90). A return home is heard against the key area it comes from ([below](#applied-chords-a-return-relative-and-parallel-keys)).
 
 ### Another key in play: tonicization or modulation
 
@@ -232,6 +237,7 @@ The key held stays held with no further sign: "key has inertia: we prefer to rem
   - a chord "very unlikely" in K, or mixture in the new key, "a signal to the listener that a modulation is taking place" (KPA p. 371);
   - an applied chord, whose accidentals "create a leading tone to the root of the chord being tonicized" (KPA p. 256);
   - an augmented sixth chord, or a tonic six-four in X resolving to its dominant ([below](#applied-chords-a-return-relative-and-parallel-keys));
+  - while K is the home key's dominant key, K's tonic chord with the home key's fourth degree added, which brings the home key back ([below](#applied-chords-a-return-relative-and-parallel-keys));
   - at the start of a phrase, a direct modulation, which "most frequently occur[s] between phrases" (KPA pp. 322–323).
 - **A chromatic passing tone is no accidental of a chord.** "The G♯ and the E♯s are clearly chromatic passing tones, but the A♯s belong to an F♯ major triad" (KPA p. 256). A chord's note foreign to K counts toward a sign except where it sounds as a chromatic passing or neighbor tone in its line, up to the look-ahead, with no other member of the chord sounding beside it (decision 44).
 - **Confirms:** a cadence in X. A modulation's tonic is "confirmed as such by cadential function"; "a tonicized region does not receive cadential confirmation" (Caplin pp. 588, 591); "a modulation to any key requires a cadence" (B&S p. 380).
@@ -258,6 +264,7 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 - **The dominant key over the home key:** KPA name "the consistent use of accidentals that distinguish the second key from the first key" among the signs that may convince a listener of a modulation (p. 299). A local tonic on the dominant brought in by an applied chord stays in play while the raised fourth of K is the last form of that degree heard, and a V/V in it brings it in again (decision 17).
 - **An augmented sixth chord of X** brings X in (decision 29): its two tones a half step from X's dominant approach it from both sides, "the chord being approached is the V chord" (KPA p. 382), and it is "frequently used just after a modulation to make it clear to the listener" (p. 383). It counts only once the augmented sixth itself (the raised fourth and lowered sixth) has sounded with the chord's notes foreign to K, and brings X in minor until its tonic settles the mode ("the +6 originated in the minor mode", p. 383). The chord is named only in X, and the local tonic lasts as an applied chord's does.
 - **A tonic six-four in X resolving to its dominant** brings X in (KPA p. 304) where K lacks X's leading tone: "the cadential I64 stands for the V that it is delaying" (p. 286). The local tonic lasts through the six-four, its dominant and the chord after it (decision 19).
+- **A return home** while the key area is the home key's dominant key is heard at the area's tonic chord with the home key's fourth degree added as its seventh, a note the area lacks: the dominant key reverts to "its permanent and basic function—that of dominant in the main key" by "turning the chord into a dominant seventh by adding a minor 7th (4̂ in the main key)", since "4̂ must be restored in the return to the home key" (ASC p. 252). The chord brings the home key in as a local tonic, not as the goal of an applied chord: its span lasts past the chord after it, until a cadence confirms it or the music goes on in the area (decision 45). In the home key itself, the same seventh chord is V⁷/IV, an applied chord whose goal lasts only through its resolution (decision 17).
 - **A return to the key before** is heard against it: "upon hearing the immediate return to the home key, we can readily reinterpret" the local tonic as "'becoming' (⇒) the dominant of the original home key" (Caplin p. 121). So the key before stays in the state while X is in play and unconfirmed, and is dropped once a cadence confirms X or X's span ends (decision 7).
 - **A parallel key** is no modulation: "the term change of mode, or mode mixture, is used instead" (KPA p. 300). The tonic is held, and the mode is a separate part of the reading. The third degree distinguishes the modes: in minor, "the raised 3̂ is the only scale degree that can be borrowed" (p. 357); "the minor mode takes over in m. 31, and major is not reestablished until the arrival of the D♮ in m. 36", and "because B♭ is the tonal center throughout, this is not a modulation" (p. 362). A key in play names chords in its other mode only while that mode has taken over: from where the other mode's third sounds without the key's own third, until the key's own third sounds again (decision 23). Otherwise a borrowed chord is named in the key's own mode, as mixture (p. 357).
 - **The major tonic of a minor key** is mixture, the Picardy third, "the only case in which a chord is 'borrowed' from the major mode for use in minor" (KPA pp. 357, 381; B&S p. 399), or V/iv on the way to the subdominant. A minor key stays minor at its major tonic triad where the minor third was the last third heard and no new group has begun since; it turns major at a chord off its tonic heard while the major third is still the last mark of the mode (decision 23).
@@ -448,3 +455,4 @@ Explanations of the readings offered are for learners: they start with the music
 42. **A short measure is measured from its end, as an upbeat** to the music after it: its beats are counted back from the barline that ends it, and its first note is no downbeat. B&S describe this for a piece's first and last measures (p. 37); the model applies it to every short measure.
 43. **A chord a major key has only as borrowed by way of its lowered seventh degree** (♭VII, ♭III) brings no key in (KPA pp. 362–363).
 44. **A chord's notes foreign to the key held count toward a sign** except as a chromatic passing or neighbor tone with no other member of the chord beside it.
+45. **The home key comes back** while the key area is its dominant's key at the area's tonic chord with the home key's fourth degree added as its seventh, the root, third and seventh heard and the seventh sounding as a sign's notes do: the home key comes into play as a local tonic, lasting as one brought in by any sign other than an applied chord (ASC p. 252; Caplin p. 121).

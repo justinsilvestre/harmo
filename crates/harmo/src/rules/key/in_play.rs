@@ -107,6 +107,8 @@ pub enum Sign {
     Subtonic,
     /// The key whose dominant an augmented sixth chord leads to.
     AugmentedSixth,
+    /// The home key, at the key area's tonic with the home key's fourth degree added as its seventh.
+    ReturnHome,
 }
 
 /// Returns the key that a sign brings into play beside `held` and `local`, with the sign, if one does.
@@ -126,6 +128,25 @@ pub fn sign_of_new_key(
         (augmented_sixth(held, heard), Sign::AugmentedSixth),
     ];
     signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
+}
+
+/// Returns the home key where the chord brings it back while the key area is the home key's dominant: the area's
+/// tonic chord with the home key's fourth degree added as its seventh, a note the area lacks. A dominant key area
+/// reverts to "that of dominant in the main key" by "turning the chord into a dominant seventh by adding a minor 7th
+/// (4̂ in the main key)"; "4̂ must be raised [...] to effect the modulation to V; hence, 4̂ must be restored in the
+/// return to the home key" (Aldwell, Schachter and Cadwallader 2019, p. 252). So "upon hearing the immediate return to
+/// the home key, we can readily reinterpret" the local tonic as "'becoming' (⇒) the dominant of the original home
+/// key", the return "signaled by the seventh added" to it (Caplin 2024, p. 121). The chord's root, third and seventh
+/// must have sounded, its notes foreign to the area sounding as a sign's do (decision 45).
+pub fn return_home(area: Key, home: Key, heard: &Heard) -> Option<Key> {
+    let fourth = home.tonic - 1;
+    let chord = heard.chord;
+    let shape =
+        chord.quality == Quality::DominantSeventh && chord.root == area.tonic && area.tonic == home.tonic + 1;
+    let seventh_heard = heard.members & 0b1011 == 0b1011;
+    let restored =
+        !area.is_scale_tone(fourth) && sounds_foreign_members(chord, area, heard.slices, heard.index);
+    (shape && seventh_heard && restored).then_some(home)
 }
 
 /// Returns the key an applied chord tonicizes, where the key held reads the chord only as applied to that one key
