@@ -212,32 +212,3 @@ fn the_ninth_of_a_dominant_seventh_struck_again_and_left_by_leap_leaves_the_chor
     ]);
     assert!(hear_through(&slices, chord("A", Quality::DominantSeventh), 0, 2).is_ok());
 }
-
-/// Over C major, a line alternates G5 with a falling line E5–D5–C5, each note struck alone: the D5, on a beat no
-/// weaker than the G5 it leaps to, is no anticipation, but in its own voice it is a passing tone from E5 to C5.
-fn compound_line_over_c_major(bass_with_g: bool) -> Vec<harmo::score::slicing::Slice> {
-    let bass = |attacked| ("C", 48, 1, attacked);
-    let mut slices = slices(&[
-        (0.0, &[bass(true), ("E", 76, 4, true)]),
-        (0.25, &[bass(bass_with_g), ("G", 79, 4, true)]),
-        (0.5, &[bass(false), ("D", 74, 4, true)]),
-        (0.75, &[bass(bass_with_g), ("G", 79, 4, true)]),
-        (1.0, &[bass(true), ("C", 72, 4, true)]),
-    ]);
-    slices[0].metric_level = 2;
-    slices[2].metric_level = 1;
-    slices[4].metric_level = 2;
-    slices
-}
-
-#[test]
-fn a_note_leaping_in_and_out_of_a_compound_line_is_judged_in_its_own_voice() {
-    assert!(hear_through(&compound_line_over_c_major(false), chord("C", Quality::Major), 0, 4).is_ok());
-}
-
-/// As above, but the bass strikes with each G5: the line leaps with another voice, implies no voice of its own, and
-/// the D5, accented, fits no kind.
-#[test]
-fn a_note_leaping_with_another_voice_implies_no_voice_of_its_own() {
-    assert!(hear_through(&compound_line_over_c_major(true), chord("C", Quality::Major), 0, 4).is_err());
-}

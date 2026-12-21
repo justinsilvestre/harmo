@@ -86,9 +86,6 @@ pub struct Culprit {
     /// How its line approaches it and leaves it, as far as the listener has heard.
     pub approach: Motion,
     pub departure: Motion,
-    /// Whether the motions are those of the note's implied voice, read across the notes of another voice its line
-    /// leaps to and from (`NoteLine::in_implied_voice`).
-    pub in_implied_voice: bool,
     pub why: NoKind,
 }
 

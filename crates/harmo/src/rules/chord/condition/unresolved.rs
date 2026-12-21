@@ -82,16 +82,17 @@ pub enum NoKind {
 /// Tells the trace of the note outside the chord, struck at slice `onset`, that rules the chord out, and why.
 fn ruled_by(context: &ChordSliceContext, (onset, note): (usize, SliceNote), why: NoKind) {
     if crate::engine::search::listener::trace::is_on() {
-        let line = as_judged(
+        let line = as_judged(NoteLine::heard_by_listener(
             context.slices,
-            NoteLine::heard_by_listener(context.slices, onset, &note, context.slice.start + LOOK_AHEAD),
-        );
+            onset,
+            &note,
+            context.slice.start + LOOK_AHEAD,
+        ));
         let culprit = crate::engine::search::listener::trace::Culprit {
             onset,
             note,
             approach: line.approach(),
             departure: line.departure(),
-            in_implied_voice: line.is_implied_voice(),
             why,
         };
         crate::engine::search::listener::trace::culprit(culprit);
@@ -112,11 +113,7 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         if struck_again && fires::is_on() {
             fires::print_chord("held_on", context.slice.start, context.chord);
         }
-        let line = if unresolved.awaits_next_chord && !struck_again {
-            line
-        } else {
-            as_judged(context.slices, line)
-        };
+        let line = if unresolved.awaits_next_chord && !struck_again { line } else { as_judged(line) };
         let unresolved =
             Unresolved { awaits_next_chord: unresolved.awaits_next_chord && !struck_again, ..unresolved };
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
@@ -229,7 +226,7 @@ pub fn owed(
         if is_upper_pedal(slices, pending.onset, &note) {
             return None;
         }
-        let line = as_judged(slices, NoteLine::heard_by_listener(slices, pending.onset, &note, until));
+        let line = as_judged(NoteLine::heard_by_listener(slices, pending.onset, &note, until));
         let kind = line.kind(pending.held_into_chord, false);
         owes(slices, (pending.onset, &line), kind, (chord, start, index), next).then_some(
             crate::engine::search::listener::trace::Culprit {
@@ -237,7 +234,6 @@ pub fn owed(
                 note,
                 approach: line.approach(),
                 departure: line.departure(),
-                in_implied_voice: line.is_implied_voice(),
                 why: NoKind::Unresolved(kind),
             },
         )
@@ -426,17 +422,6 @@ fn judged(
         }
         None => line,
     };
-    let implied;
-    let line = match line.in_implied_voice(context.slices) {
-        Some(voice) => {
-            if fires::is_on() {
-                fires::print_chord("implied_voice", context.slice.start, context.chord);
-            }
-            implied = voice;
-            &implied
-        }
-        None => line,
-    };
     if let Some(kind) = line.kind(held_into_chord, as_pedal) {
         if let Some(why) = barred(context, (onset, line), held_into_chord, kind) {
             return (Verdict::NoKind(why), Why::NoKind);
@@ -452,11 +437,7 @@ fn judged(
         }
         let upper = kind == NonchordKind::PedalPoint && !is_pedal_bass;
         let (verdict, resolved) = resolution(context, (onset, line), kind);
-        let why = match () {
-            () if upper => Why::UpperPedal,
-            () if line.is_implied_voice() => Why::ImpliedVoice(kind, resolved),
-            () => Why::Kind(kind, resolved),
-        };
+        let why = if upper { Why::UpperPedal } else { Why::Kind(kind, resolved) };
         return (verdict, why);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
@@ -581,12 +562,11 @@ fn held_on_here(
 
 /// Returns a pending note's line as it was judged: held on through its tone struck again (`held_on_here`), where its
 /// line strikes it again next. A note that awaits the next chord is not judged so.
-fn as_judged(slices: &[Slice], line: NoteLine) -> NoteLine {
-    let line = match line.departure() {
+fn as_judged(line: NoteLine) -> NoteLine {
+    match line.departure() {
         Motion::Same => line.held_on(),
         _ => line,
-    };
-    line.in_implied_voice(slices).unwrap_or(line)
+    }
 }
 
 /// Returns the onset of the pending note, struck earlier within the context's chord, whose tone the note struck at
@@ -792,11 +772,9 @@ fn names_figure(
 }
 
 /// Reports whether the note a nonchord tone moves to, struck at slice `at`, is a nonchord tone itself, of a kind
-/// its own line shows, in its own voice where the line leaps back and forth (`NoteLine::in_implied_voice`), which is
-/// judged in its turn.
+/// its own line shows, which is judged in its turn.
 fn is_embellishing(slices: &[Slice], at: usize, next: &SliceNote) -> bool {
-    let line = NoteLine::of(slices, at, next);
-    line.in_implied_voice(slices).unwrap_or(line).kind(false, false).is_some()
+    NoteLine::of(slices, at, next).kind(false, false).is_some()
 }
 
 /// Reports whether a note struck at slice `onset` goes on a pitch class that its line has sounded since an earlier

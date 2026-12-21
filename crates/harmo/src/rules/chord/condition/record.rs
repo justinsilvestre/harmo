@@ -23,9 +23,6 @@ pub enum Why {
     UpperPedal,
     /// The kind its line shows, with how the note it moves to was judged.
     Kind(crate::rules::chord::nonchord_tone::NonchordKind, Resolved),
-    /// The kind its implied voice shows, read across the notes of another voice its line leaps to and from
-    /// (`NoteLine::in_implied_voice`), with how the note that voice moves to was judged.
-    ImpliedVoice(crate::rules::chord::nonchord_tone::NonchordKind, Resolved),
     /// Approached and left by leap: a free anticipation, awaiting the next chord.
     FreeAnticipation,
     /// Entered after silence and left by step: an appoggiatura after a rest, with how the note it moves to was judged.
