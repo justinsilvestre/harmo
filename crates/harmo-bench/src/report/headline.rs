@@ -3,7 +3,7 @@
 //! change between them.
 
 use crate::bootstrap::ratio::{Values, paired_values, values};
-use crate::checks::{CHECKS, Check, tolerance};
+use crate::checks::{CHECKS, Check};
 use crate::headline::figures::{Figure, Layer, PieceCounts, Ratio};
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::offered::counts::misordered_where_other_acceptable;
@@ -21,8 +21,7 @@ if it stays on one side of zero, the change is unlikely to be chance.";
 pub const DETAIL: &str = "Full detail: harmo bench --detail";
 
 const JUDGED: &str = "Each figure below is judged in each set and in each of its collections: better where the interval \
-of its change lies wholly on the better side of zero, failing where it lies wholly on the worse side and the change is \
-larger than the figure's tolerance, the most that harmless changes move it.";
+of its change lies wholly on the better side of zero, failing where it lies wholly on the worse side.";
 const ACCEPTABLE: &str = "1. Is a good reading offered? The share of the music where at least one reading offered is \
 right, written differently or defensible, judging the whole reading, the key alone and the chord alone. The moments \
 whose notes state no chord (a single line, bare octaves or two voices that hold no complete triad within a quarter \
@@ -218,7 +217,7 @@ pub fn unpaired_order<'h>(headline: &'h Headline) -> Vec<&'h str> {
     sets.filter(|set| headline.order_by_moment(set).is_none()).collect()
 }
 
-/// Prints a check's figure for each set, with the figure's tolerance in the set and the verdict on each change.
+/// Prints a check's figure for each set, with the verdict on each change.
 fn check_section(headline: &Headline, sentence: &str, check: &'static Check) {
     println!("\n{sentence}");
     let decimals = vec![check_decimals(check); check.columns.len()];
@@ -228,10 +227,6 @@ fn check_section(headline: &Headline, sentence: &str, check: &'static Check) {
         };
         let mut table = Table::new(set, check.columns.iter().map(|c| c.to_string()).collect());
         add_rows(&mut table, &(values, decimals.clone()));
-        let tolerances = (0..check.columns.len()).map(|column| tolerance(set, check, column));
-        let cells =
-            tolerances.zip(&decimals).map(|(t, &d)| t.map_or("-".to_string(), |t| format!("{t:.d$}")));
-        table.row("  tolerance", cells.collect());
         let judged = judge_check(headline, set, check);
         if headline.is_judged() && !judged.is_empty() {
             table.row("  verdict", judged.iter().map(|j| j.verdict.word().to_string()).collect());

@@ -1,10 +1,8 @@
 //! The checks by which a change is kept or rejected (docs/measures.md, "Keeping a change"): which figures decide,
-//! which way each is better, the tolerance of each, and the verdict on a change in one of them.
+//! which way each is better, and the verdict on a change in one of them.
 
 use super::bootstrap::Interval;
 use super::headline::figures::{Figure, Layer};
-use std::collections::BTreeMap;
-use std::sync::OnceLock;
 
 /// Which way a figure gets better.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -22,7 +20,7 @@ pub enum Role {
 
 /// A figure judged by the checks, one column at a time.
 pub struct Check {
-    /// The name under which its tolerances are recorded.
+    /// The name by which reports refer to it.
     pub id: &'static str,
     pub figure: Figure,
     pub columns: &'static [&'static str],
@@ -116,11 +114,9 @@ pub enum Verdict {
     Better,
     /// The interval does not lie wholly on either side of zero.
     Unchanged,
-    /// The interval lies wholly on the worse side, but the change is no larger than the tolerance.
-    WithinTolerance,
-    /// A rise in poor readings larger than the tolerance, excused because the layer's readings are earned.
+    /// A rise in poor readings wholly above zero, excused because the layer's readings are earned.
     Earned,
-    /// Worse beyond the tolerance, and not excused.
+    /// The interval lies wholly on the worse side, and the change is not excused.
     Fails,
 }
 
@@ -135,16 +131,15 @@ impl Verdict {
         match self {
             Verdict::Better => "better",
             Verdict::Unchanged => "passes",
-            Verdict::WithinTolerance => "within tolerance",
             Verdict::Earned => "allowed: earned",
             Verdict::Fails => "FAILS",
         }
     }
 }
 
-/// Judges a change against its tolerance. `earned` is the change in the earned figure of the column's layer,
+/// Judges a change by its interval. `earned` is the change in the earned figure of the column's layer,
 /// where the check is earnable.
-pub fn judge(change: &Interval, tolerance: f64, better: Better, earned: Option<&Interval>) -> Verdict {
+pub fn judge(change: &Interval, better: Better, earned: Option<&Interval>) -> Verdict {
     let (is_worse, is_better) = match better {
         Better::Higher => (change.high < 0.0, change.low > 0.0),
         Better::Lower => (change.low > 0.0, change.high < 0.0),
@@ -153,29 +148,11 @@ pub fn judge(change: &Interval, tolerance: f64, better: Better, earned: Option<&
         Verdict::Better
     } else if !is_worse {
         Verdict::Unchanged
-    } else if change.change.abs() <= tolerance {
-        Verdict::WithinTolerance
     } else if earned.is_some_and(|earned| earned.high >= 0.0) {
         Verdict::Earned
     } else {
         Verdict::Fails
     }
-}
-
-/// The tolerances of each set and collection: for each check, one per column.
-type Tolerances = BTreeMap<String, BTreeMap<String, Vec<f64>>>;
-
-/// The measured tolerances, recorded by `tools/checks/tolerances.py`.
-const TOLERANCES: &str = include_str!("tolerances.json");
-
-fn tolerances() -> &'static Tolerances {
-    static PARSED: OnceLock<Tolerances> = OnceLock::new();
-    PARSED.get_or_init(|| serde_json::from_str(TOLERANCES).expect("src/bench/tolerances.json is valid"))
-}
-
-/// Returns the tolerance of a column of a check in a set or collection, or `None` where none was measured.
-pub fn tolerance(set: &str, check: &Check, column: usize) -> Option<f64> {
-    tolerances().get(set)?.get(check.id)?.get(column).copied()
 }
 
 #[cfg(test)]
@@ -187,40 +164,29 @@ mod tests {
     }
 
     #[test]
-    fn a_fall_wholly_below_zero_beyond_the_tolerance_fails() {
-        assert_eq!(judge(&interval(-0.6, -0.9, -0.3), 0.5, Better::Higher, None), Verdict::Fails);
-    }
-
-    #[test]
-    fn a_fall_within_the_tolerance_passes() {
-        assert_eq!(judge(&interval(-0.4, -0.7, -0.1), 0.5, Better::Higher, None), Verdict::WithinTolerance);
+    fn a_fall_wholly_below_zero_fails() {
+        assert_eq!(judge(&interval(-0.4, -0.7, -0.1), Better::Higher, None), Verdict::Fails);
     }
 
     #[test]
     fn a_change_whose_interval_spans_zero_is_unchanged() {
-        assert_eq!(judge(&interval(2.0, -0.1, 4.0), 0.5, Better::Lower, None), Verdict::Unchanged);
+        assert_eq!(judge(&interval(2.0, -0.1, 4.0), Better::Lower, None), Verdict::Unchanged);
     }
 
     #[test]
     fn a_fall_in_what_should_fall_is_better() {
-        assert_eq!(judge(&interval(-0.2, -0.3, -0.1), 0.0, Better::Lower, None), Verdict::Better);
+        assert_eq!(judge(&interval(-0.2, -0.3, -0.1), Better::Lower, None), Verdict::Better);
     }
 
     #[test]
     fn an_earned_rise_is_allowed() {
         let earned = interval(-0.01, -0.03, 0.01);
-        assert_eq!(judge(&interval(0.03, 0.02, 0.04), 0.01, Better::Lower, Some(&earned)), Verdict::Earned);
+        assert_eq!(judge(&interval(0.03, 0.02, 0.04), Better::Lower, Some(&earned)), Verdict::Earned);
     }
 
     #[test]
     fn an_unearned_rise_fails() {
         let earned = interval(-0.02, -0.03, -0.01);
-        assert_eq!(judge(&interval(0.03, 0.02, 0.04), 0.01, Better::Lower, Some(&earned)), Verdict::Fails);
-    }
-
-    #[test]
-    fn every_recorded_tolerance_names_a_check() {
-        let ids: Vec<&str> = CHECKS.iter().map(|check| check.id).collect();
-        assert!(tolerances().values().flat_map(|checks| checks.keys()).all(|id| ids.contains(&id.as_str())));
+        assert_eq!(judge(&interval(0.03, 0.02, 0.04), Better::Lower, Some(&earned)), Verdict::Fails);
     }
 }

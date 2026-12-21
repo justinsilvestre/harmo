@@ -297,7 +297,7 @@ Scores the readings offered at each moment against the expert labels by the five
 
 ```sh
 harmo bench [--set NAME]... [--label TEXT] [--compare RUN.json] [--limit N] [--cadences] [--detail]
-            [--frames FILE.tsv] [--checks-json FILE]
+            [--frames FILE.tsv]
 ```
 
 It takes the options and settings of [Options and settings](#options-and-settings), including the scoring settings (`settled_lag`, `timing_tolerance`, `detail_limit`, `pivot_limit`) and `--without-equivalence`.
@@ -310,7 +310,6 @@ It takes the options and settings of [Options and settings](#options-and-setting
 | `--cadences` | Also scores cadences and phrase endings (below). |
 | `--detail` | Prints the full report in place of the summary. |
 | `--frames FILE.tsv` | Writes one row for each stretch of labelled frames where the labels and readings stay the same, for tallies by the expert's label. |
-| `--checks-json FILE` | Writes each check's change in each set and collection, with its interval, as `tools/checks/tolerances.py` reads it. |
 | `--limit N` | Loads the first N pieces. |
 
 The judging settings are in [Options and settings](#options-and-settings).
@@ -323,11 +322,10 @@ By default `bench` prints a summary of about 60 lines. Run it with `--compare FI
 - **The table** has one row per figure and layer (whole, key, chord), numbered as in [the checks](measures.md#keeping-a-change): `1` a good reading is offered; `2` poor readings offered per moment; `2b` the same for the keys and chords offered by layer; `3` both experts' views offered where they differ; `4` the experts' shared reading offered where they agree; `no chord stated`, the figure that must not get worse; and `order`, for information only. Each set has a column with the change and its 95% interval, and one with the verdict:
   - `better`: the interval lies wholly on the better side of zero;
   - `passes`: it includes zero;
-  - `within tolerance`: worse, but by no more than harmless changes move it;
   - `allowed: earned`: a rise in poor readings paid for by the `earned` row above it;
-  - `FAILS`: anything else.
+  - `FAILS`: the interval lies wholly on the worse side, and the rise is not paid for.
 
-  Beneath a figure that is better or fails, a row gives its value before and after and its tolerance.
+  Beneath a figure that is better or fails, a row gives its value before and after.
 - **The collections** of ten pieces or more: each set says that all collections pass, or which fail.
 - **The verdict** is `KEPT` when some figure that a change should improve (`1` to `4`, and `4` only on `agreement-tune`) is better in a set named and nothing fails in any set or collection; otherwise `REJECTED`.
 
@@ -344,7 +342,7 @@ By default `bench` prints a summary of about 60 lines. Run it with `--compare FI
 - the listener's figures: `revision window`, changes per bar, `key status at the time`, `committed key at the time`, and `offer delay` (the median delay in quarter notes before the expert's own label is first offered, and the shares offered within a beat, within a bar and not at all);
 - with `--compare`, the change in these and in `stability`, `verdict ranked first at the end`, `offered verdict`, `alternatives per frame` and `by layer`; some need a previous run that saved the matching counts.
 
-Each figure that decides has a `tolerance` row, the largest change that harmless changes made to it in that set ([measures.md](measures.md#tolerances)), read from `crates/harmo-bench/src/tolerances.json`. A set or collection with no measured tolerance is held to zero. `HARMO_EXTRA_DECIMALS=N` prints each change and its interval with N more decimals.
+`HARMO_EXTRA_DECIMALS=N` prints each change and its interval with N more decimals.
 
 **With `--cadences`** ([measures.md](measures.md#cadences-and-phrase-endings)), for each split and labelled corpus and each cadence type, for cadences of any type and for phrase endings, `bench` prints:
 - **labels offered:** the share of labels that some reading offered within a quarter note contains;
