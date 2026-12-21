@@ -186,7 +186,7 @@ pub const BASS: Comparison = Comparison {
 };
 
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE, BASS, PROGRESSION];
+pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE, PROGRESSION, BASS];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -535,8 +535,8 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
         chord_tones(&moment.notes, label),
         key_fit(&moment.keys, label),
         complete(&moment.notes, label),
-        bass(&moment.notes, label),
         progression(&moment.before, label),
+        bass(&moment.notes, label),
     ]
 }
 
@@ -737,8 +737,8 @@ mod tests {
     }
 
     /// G sounds lowest at the beat's onset, then B and D: I in G, whose bass is G, comes before I⁶ in G, whose bass is
-    /// B, the chord tones, the key and the chord's notes sounding alike; where no note sounds at the onset, the bass
-    /// does not tell them apart.
+    /// B, the chord tones, the key, the chord's notes sounding and the chord before alike; where no note sounds at the
+    /// onset, the bass does not tell them apart.
     #[test]
     fn readings_whose_bass_sounds_lowest_at_the_beats_onset_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
@@ -747,8 +747,8 @@ mod tests {
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six));
-        assert_eq!((a[3].lowest.as_deref(), a[3].bass.as_deref()), (Some("G"), Some("G")));
-        assert_eq!(b[3].bass.as_deref(), Some("B"));
+        assert_eq!((a[4].lowest.as_deref(), a[4].bass.as_deref()), (Some("G"), Some("G")));
+        assert_eq!(b[4].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
         let silent = BeatNotes { notes: vec![], lowest: None };

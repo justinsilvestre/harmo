@@ -71,22 +71,22 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     (offer) => offer.order?.find((s) => s.comparison === COMPLETE)?.missing ?? [],
   );
   const completed = completeSentence(input, count, fits, missing);
-  const basses = input.offers.map((offer) => offer.order?.find((s) => s.comparison === BASS));
-  const onBass = basses.map(isOnTheBass);
-  const bassed = bassSentence(input, count, fits, missing, basses, onBass);
   const progressions = input.offers.map((offer) =>
     offer.order?.find((s) => s.comparison === PROGRESSION),
   );
-  const moved = progressionSentence(input, count, fits, missing, onBass, progressions);
-  const ranks = ranksOf(input, count, fits, missing, onBass, progressions);
+  const moved = progressionSentence(input, count, fits, missing, progressions);
+  const basses = input.offers.map((offer) => offer.order?.find((s) => s.comparison === BASS));
+  const onBass = basses.map(isOnTheBass);
+  const bassed = bassSentence(input, count, fits, missing, progressions, basses, onBass);
+  const ranks = ranksOf(input, count, fits, missing, progressions, onBass);
   const ranked = rankSentence(input, ranks, cited(every));
   const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
   const alike = [
     "as many of these notes",
     ...(keyed ? ["in keys that fit equally well"] : []),
     ...(completed ? ["with as many of their chord's notes sounding"] : []),
-    ...(bassed ? ["alike in whether their bass is the lowest note at the start of the beat"] : []),
     ...(moved ? ["with roots as many fifths from the chord before"] : []),
+    ...(bassed ? ["alike in whether their bass is the lowest note at the start of the beat"] : []),
   ].join(", ");
   const ties: Sentence[] = tied
     ? [
@@ -104,8 +104,8 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       ...sentences,
       ...(keyed ? [keyed] : []),
       ...(completed ? [completed] : []),
-      ...(bassed ? [bassed] : []),
       ...(moved ? [moved] : []),
+      ...(bassed ? [bassed] : []),
       ranked,
       ...ties,
     ],
@@ -115,16 +115,16 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
 /**
  * The rank of each reading offered, from 1, as the document gives it, or else as the comparisons give it: a reading
  * shares the rank of the one before where it hears as many notes outside its chord, its key fits as well, its chord
- * lacks as many notes, its bass is alike the lowest note at the beat's onset or not, and its root lies as many fifths
- * from the chord before.
+ * lacks as many notes, its root lies as many fifths from the chord before, and its bass is alike the lowest note at
+ * the beat's onset or not.
  */
 function ranksOf(
   input: ExplanationInput,
   count: (offer: number) => number,
   fits: (number | undefined)[],
   missing: string[][],
-  onBass: boolean[],
   progressions: (Standing | undefined)[],
+  onBass: boolean[],
 ): number[] {
   let rank = 1;
   return input.offers.map((offer, index) => {
@@ -134,8 +134,8 @@ function ranksOf(
       count(index) === count(index - 1) &&
       fits[index] === fits[index - 1] &&
       missing[index]!.length === missing[index - 1]!.length &&
-      onBass[index] === onBass[index - 1] &&
-      progressions[index]?.fifths === progressions[index - 1]?.fifths;
+      progressions[index]?.fifths === progressions[index - 1]?.fifths &&
+      onBass[index] === onBass[index - 1];
     if (index > 0 && !isTied) rank += 1;
     return rank;
   });
@@ -301,14 +301,12 @@ function progressionSentence(
   count: (offer: number) => number,
   fits: (number | undefined)[],
   missing: string[][],
-  onBass: boolean[],
   progressions: (Standing | undefined)[],
 ): Sentence | null {
   const rivals = (offer: number, other: number) =>
     count(other) === count(offer) &&
     fits[other] === fits[offer] &&
-    missing[other]!.length === missing[offer]!.length &&
-    onBass[other] === onBass[offer];
+    missing[other]!.length === missing[offer]!.length;
   const decided = input.offers
     .map((_, offer) => offer)
     .filter(
@@ -379,21 +377,24 @@ function isOnTheBass(standing: Standing | undefined): boolean {
 /**
  * Where readings that the comparisons before do not tell apart differ in whether their bass is the note sounding
  * lowest at the start of the beat, says that those whose bass is that note come first, and which bass the others
- * have: "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding,
- * those whose bass is G, the lowest note at the start of the beat, come first: heard as I⁶ in G, the bass is B."
+ * have: "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and
+ * roots as many fifths from the chord before, those whose bass is G, the lowest note at the start of the beat, come
+ * first: heard as I⁶ in G, the bass is B."
  */
 function bassSentence(
   input: ExplanationInput,
   count: (offer: number) => number,
   fits: (number | undefined)[],
   missing: string[][],
+  progressions: (Standing | undefined)[],
   basses: (Standing | undefined)[],
   onBass: boolean[],
 ): Sentence | null {
   const rivals = (offer: number, other: number) =>
     count(other) === count(offer) &&
     fits[other] === fits[offer] &&
-    missing[other]!.length === missing[offer]!.length;
+    missing[other]!.length === missing[offer]!.length &&
+    progressions[other]?.fifths === progressions[offer]?.fifths;
   const decided = input.offers
     .map((_, offer) => offer)
     .filter((offer) =>
@@ -426,7 +427,7 @@ function bassSentence(
   const listed = [...clauses, ...rest].join("; ");
   const principle = input.principle?.(BASS, "bass");
   return {
-    text: `Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose bass is ${noteWords(lowest)}, the lowest note at the start of the beat, come first: ${listed}.`,
+    text: `Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and roots as many fifths from the chord before, those whose bass is ${noteWords(lowest)}, the lowest note at the start of the beat, come first: ${listed}.`,
     sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: BASS })),
     notes: [],
     why: principle ? { ...principle, rule: BASS } : undefined,

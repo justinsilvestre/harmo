@@ -165,16 +165,18 @@ test("says nothing of the chord before where the comparisons before decide", () 
   expect(texts.some((text) => text.includes("fifths"))).toBe(false);
 });
 
-/** An offer of `figure` in G alike on the notes, the key and the notes of its chord, with `bass` in the bass, where G
- * sounds lowest at the start of the beat. */
+/**
+ * An offer of `figure` in G alike on the notes, the key, the notes of its chord and the chord before, with `bass` in the
+ * bass, where G sounds lowest at the start of the beat.
+ */
 function over(figure: string, bass: string): JointOffer {
   return offer("G", figure, {
     order: [
       { comparison: "order.chord_tones", kind: "chord_tones", notes: ["G", "B", "D"], outside: [] },
       { comparison: "order.key_fit", kind: "key_fit", fit: -10, bars: [1, 1] },
       { comparison: "order.complete", kind: "complete", missing: [] },
-      { comparison: "order.bass", kind: "bass", lowest: "G", bass },
       { comparison: "order.progression", kind: "progression", before: "D", fifths: 1 },
+      { comparison: "order.bass", kind: "bass", lowest: "G", bass },
     ],
   });
 }
@@ -184,7 +186,7 @@ test("says which bass the readings have where the lowest note at the start of th
   expect(textsOf(offers)).toEqual([
     "On this beat G, B and D sound.",
     "Heard as I in G, I⁶ in G or I⁶₄ in G, all of them are chord tones.",
-    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose bass is G, the lowest note at the start of the beat, come first: heard as I⁶ in G, the bass is B; heard as I⁶₄ in G, the bass is D.",
+    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and roots as many fifths from the chord before, those whose bass is G, the lowest note at the start of the beat, come first: heard as I⁶ in G, the bass is B; heard as I⁶₄ in G, the bass is D.",
     "Ranked first, I in G; second, I⁶ in G and I⁶₄ in G, equally likely.",
     "Readings that share a rank take in as many of these notes, alike in whether their bass is the lowest note at the start of the beat, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
