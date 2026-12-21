@@ -207,6 +207,10 @@ pub struct PieceResult {
     /// The readings offered once settled at each labelled frame, with their verdicts.
     #[serde(skip)]
     pub offered_lists: OfferedLists,
+    /// Whether the notes around each frame state no chord (`BenchPiece::thin`), so that the order figures of a
+    /// saved run of the same piece can leave out the same frames.
+    #[serde(skip)]
+    pub thin: Vec<bool>,
     /// The keys and chords offered by layer once settled, after the first of each, by verdict.
     pub layer_alternatives: LayerAlternatives,
     pub timing: Timing,
@@ -360,6 +364,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         practical: practical_counts(&analysis, piece, (&top, &offered), config),
         offered: offered_settled,
         offered_lists,
+        thin: piece.thin.clone(),
         layer_alternatives,
         timing,
     }
@@ -379,7 +384,7 @@ fn settled_counts(
     let offered: Vec<Vec<Label>> = offers.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
     let labelled: Vec<bool> = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
     let counts = offered_counts(&experts, &by_reading(&verdicts, &places), &piece.thin);
-    let lists = OfferedLists::new(&offered, &verdicts, &labelled);
+    let lists = OfferedLists::with_places(&offered, &verdicts, &places, &labelled);
     super::offered::sources::write_sources(analysis, piece, (&settled.offers, rules), (&verdicts, &labelled));
     (counts, lists, verdicts)
 }

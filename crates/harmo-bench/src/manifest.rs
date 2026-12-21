@@ -20,6 +20,10 @@ pub struct ManifestPiece {
     pub cadences: BTreeMap<String, String>,
 }
 
+/// Fixed subsets of a set, each a list of piece ids committed with the code, so that the same pieces are drawn
+/// whatever the corpus holds: its name and its list, one id to a line, with lines starting `#` for comments.
+pub const NAMED_SUBSETS: &[(&str, &str)] = &[("tune-order100", include_str!("sets/tune-order100.txt"))];
+
 pub struct Manifest {
     pub root: PathBuf,
     pub pieces: Vec<ManifestPiece>,
@@ -30,7 +34,15 @@ impl Manifest {
         let path = data_dir.join("manifest.json");
         let text = std::fs::read_to_string(&path)
             .map_err(|e| format!("{}: {e} (run `uv run tools/prepare_corpus.py` first)", path.display()))?;
-        let pieces = serde_json::from_str(&text).map_err(|e| e.to_string())?;
+        let mut pieces: Vec<ManifestPiece> = serde_json::from_str(&text).map_err(|e| e.to_string())?;
+        for (name, list) in NAMED_SUBSETS {
+            let ids: Vec<&str> =
+                list.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+            pieces
+                .iter_mut()
+                .filter(|p| ids.contains(&p.id.as_str()))
+                .for_each(|p| p.sets.push(name.to_string()));
+        }
         Ok(Manifest { root: data_dir.to_path_buf(), pieces })
     }
 

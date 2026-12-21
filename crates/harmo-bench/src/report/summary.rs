@@ -2,11 +2,11 @@
 //! set named, the collections where a check fails, and the verdict. `bench --detail` prints the figures in full.
 
 use crate::bootstrap::ratio::Values;
-use crate::checks::{CHECKS, Check, Verdict};
+use crate::checks::{CHECKS, Check, ORDER_CHECKS, Role, Verdict};
 use crate::headline::figures::Figure;
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::report::checks::{
-    Decision, Judged, check_decimals, decide, judge_check, judged_collections, print_no_verdict,
+    Decision, Judged, check_decimals, decide, judge_check, judged_collections, order_note, print_no_verdict,
 };
 use crate::report::headline::{Headline, unpaired_order};
 use crate::results::set_names::row_name;
@@ -19,7 +19,7 @@ enum Row {
 }
 
 /// The figures in the order of docs/measures.md, each with the short name that the summary gives it.
-const ROWS: [Row; 9] = [
+const ROWS: [Row; 11] = [
     Row::Check("1 acceptable offered", &CHECKS[0]),
     Row::Check("2 poor per moment", &CHECKS[1]),
     Row::Shown("  earned", Figure::Earned, &["whole", "key", "chord"], 4),
@@ -29,6 +29,8 @@ const ROWS: [Row; 9] = [
     Row::Check("4 shared reading offered", &CHECKS[3]),
     Row::Check("no chord stated, acceptable", &CHECKS[5]),
     Row::Shown("order (for information)", Figure::Order, &["share"], 2),
+    Row::Check("O1 acceptable among first k", &ORDER_CHECKS[0]),
+    Row::Check("O2 poor before first acceptable", &ORDER_CHECKS[1]),
 ];
 
 /// Prints the summary of the figures, the failing collections and the verdict.
@@ -48,8 +50,49 @@ pub fn print_summary(headline: &Headline) {
         print_no_verdict(&headline.not_comparable);
     } else if let Some(decision) = decide(headline) {
         let named: Vec<&str> = headline.sets.iter().map(|(set, _)| set.as_str()).collect();
-        println!("\n{}", verdict_line(&named, &decision));
+        println!("\n{}", order_note(headline));
+        println!("{}", verdict_line(&named, &decision));
     }
+    print_beside(headline);
+}
+
+/// Prints the order figures of the run beside this one, for reference: this run's and the other's over the pieces
+/// of each set that both hold, with no verdict.
+pub fn print_beside(headline: &Headline) {
+    let Some(beside) = &headline.beside else {
+        return;
+    };
+    let columns = headline.sets.iter().flat_map(|(set, _)| [set.clone(), beside.name.clone()]).collect();
+    let mut table = Table::new("order figures", columns);
+    let mut pieces = vec![];
+    for check in &ORDER_CHECKS {
+        let by_set: Vec<_> =
+            headline.sets.iter().map(|(set, _)| headline.beside_values(set, check.figure)).collect();
+        let decimals = check_decimals(check);
+        for (column, name) in check.columns.iter().enumerate() {
+            let cells = by_set
+                .iter()
+                .flat_map(|values| match values {
+                    Some(v) => [v.this[column], v.beside[column]].map(|x| format!("{x:.decimals$}")),
+                    None => ["-".to_string(), "-".to_string()],
+                })
+                .collect();
+            table.row(&format!("{}, {name}", check.id), cells);
+        }
+        pieces = by_set.iter().map(|v| v.as_ref().map_or(0, |v| v.pieces)).collect();
+    }
+    println!(
+        "\nOrder figures beside {} (a reference, not judged against), over the pieces of each set that both runs hold:",
+        beside.name
+    );
+    println!("{}", table.render().trim_end());
+    let counts: Vec<String> = headline
+        .sets
+        .iter()
+        .zip(&pieces)
+        .map(|((set, _), &n)| format!("{set} {n} of {}", headline.piece_count(set)))
+        .collect();
+    println!("pieces compared: {}", counts.join(", "));
 }
 
 /// Prints one table of every figure, with a column of changes and one of verdicts for each set named. Where a
@@ -84,8 +127,14 @@ fn add_check(table: &mut Table, headline: &Headline, (name, check): (&str, &'sta
         for (values, judged) in &by_set {
             let judged = judged.get(column);
             let change = values.as_ref().map_or("-".to_string(), |v| change_cell(v, column, decimals));
-            cells.extend([change, judged.map_or(String::new(), |j| j.verdict.word().to_string())]);
-            let notable = judged.filter(|j| matches!(j.verdict, Verdict::Fails | Verdict::Better));
+            let word = |j: &Judged| match check.role == Role::Order && !headline.offers_unchanged {
+                true => "info".to_string(),
+                false => j.verdict.word().to_string(),
+            };
+            cells.extend([change, judged.map_or(String::new(), word)]);
+            let notable = judged.filter(|j| {
+                matches!(j.verdict, Verdict::Fails | Verdict::Better) || j.check.role == Role::Order
+            });
             let detail = notable
                 .zip(values.as_ref())
                 .map_or(String::new(), |(_, v)| before_after(v, column, decimals));
@@ -161,6 +210,9 @@ fn collection_line(headline: &Headline, collection: &str) -> Option<String> {
                 let Row::Check(name, check) = row else {
                     return None;
                 };
+                if check.role == Role::Order && !headline.offers_unchanged {
+                    return None;
+                }
                 let judged: Vec<Judged> = judge_check(headline, collection, check);
                 let layers: Vec<&str> =
                     judged.iter().filter(|j| j.verdict == verdict).map(|j| check.columns[j.column]).collect();

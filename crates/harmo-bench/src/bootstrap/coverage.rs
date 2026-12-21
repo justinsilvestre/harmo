@@ -97,6 +97,7 @@ pub(crate) mod tests {
             practical: Default::default(),
             offered: Default::default(),
             offered_lists: Default::default(),
+            thin: vec![],
             layer_alternatives: Default::default(),
             timing: Default::default(),
         }

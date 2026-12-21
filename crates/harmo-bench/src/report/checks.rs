@@ -2,9 +2,10 @@
 //! beside each figure for the sets, in one table per set for its collections, and the decision at the end.
 
 use crate::bootstrap::Interval;
-use crate::checks::{CHECKS, Check, Role, Verdict, judge};
+use crate::checks::{CHECKS, Check, ORDER_CHECKS, ORDER_GAIN_K, Role, Verdict, judge};
 use crate::headline::figures::Figure;
 use crate::headline::table::{Table, interval_cell};
+use crate::offered::order::FIRST_K;
 use crate::report::headline::Headline;
 use crate::results::set_names::row_name;
 
@@ -42,6 +43,13 @@ pub fn judge_check(headline: &Headline, set: &str, check: &'static Check) -> Vec
     changes.iter().enumerate().map(judged).collect()
 }
 
+/// The checks that judge this run against the previous one: those of docs/measures.md, "Keeping a change", and the
+/// order figures as well where the previous run offers the same readings at every moment.
+pub fn judged_checks(headline: &Headline) -> Vec<&'static Check> {
+    let order: &'static [Check] = if headline.offers_unchanged { &ORDER_CHECKS } else { &[] };
+    CHECKS.iter().chain(order).collect()
+}
+
 /// The fewest pieces a collection needs to be judged on its own. Its interval comes from resampling its pieces,
 /// and with fewer pieces than this the resampled changes take too few distinct values to bound chance: one piece
 /// gives a single point. Smaller collections are judged only as part of their set, and printed for information.
@@ -63,7 +71,7 @@ fn small_collections<'h>(headline: &'h Headline, collections: &'h [String]) -> V
 /// Returns the number of decimals of a check's figure: points for shares, more for counts per moment.
 pub fn check_decimals(check: &Check) -> usize {
     match check.figure {
-        Figure::PoorPerMoment | Figure::LayerPoor => 4,
+        Figure::PoorPerMoment | Figure::LayerPoor | Figure::PoorBeforeAcceptable => 4,
         _ => 2,
     }
 }
@@ -80,7 +88,7 @@ as part of its set, since resampling so few pieces cannot bound chance; it is li
     for (set, collections) in headline.sets.iter().filter(|(_, collections)| !collections.is_empty()) {
         let columns = ["collection", "change", "verdict"].map(String::from).to_vec();
         let mut table = Table::new(&format!("{set}, by collection"), columns);
-        for check in &CHECKS {
+        for check in judged_checks(headline) {
             let judged: Vec<Judged> = judged_collections(headline, collections)
                 .flat_map(|collection| judge_check(headline, collection, check))
                 .collect();
@@ -96,8 +104,10 @@ as part of its set, since resampling so few pieces cannot bound chance; it is li
 /// Prints, for information, the checks that each collection too small to be judged on its own would fail.
 fn print_small_collections(headline: &Headline, small: &[&String]) {
     for collection in small {
-        let judged: Vec<Judged> =
-            CHECKS.iter().flat_map(|check| judge_check(headline, collection, check)).collect();
+        let judged: Vec<Judged> = judged_checks(headline)
+            .into_iter()
+            .flat_map(|check| judge_check(headline, collection, check))
+            .collect();
         let failing: Vec<&Judged> = judged.iter().filter(|j| !j.verdict.passes()).collect();
         let (name, pieces) = (row_name(collection), headline.piece_count(collection));
         let outcome = if failing.is_empty() {
@@ -167,8 +177,9 @@ impl Decision {
 /// Judges every check in each set named and each collection judged on its own, or returns nothing where there is
 /// no previous run.
 pub fn decide(headline: &Headline) -> Option<Decision> {
+    let checks = judged_checks(headline);
     let judge_all =
-        |set: &str| CHECKS.iter().flat_map(|check| judge_check(headline, set, check)).collect::<Vec<_>>();
+        |set: &str| checks.iter().flat_map(|check| judge_check(headline, set, check)).collect::<Vec<_>>();
     let named: Vec<Judged> = headline.sets.iter().flat_map(|(set, _)| judge_all(set)).collect();
     if named.is_empty() {
         return None;
@@ -204,6 +215,7 @@ pub fn print_decision(headline: &Headline) {
     let heading = "Verdict";
     println!("\n{heading}\n{}", "-".repeat(heading.len()));
     println!("\n{}", if decision.is_kept() { "KEPT by the checks." } else { "REJECTED by the checks." });
+    println!("- {}", order_note(headline));
     if decision.gains.is_empty() {
         println!("- Nothing that a change should improve is better in any set named.");
     } else {
@@ -218,6 +230,16 @@ pub fn print_decision(headline: &Headline) {
         println!("- Allowed by the earned rule: {}.", listed(&refs(&decision.allowed)));
     }
     println!("- Not judged here: the cause of the gain (differences --compare) and the explanations.");
+}
+
+/// Says whether the order figures decide: only where the two runs offer the same readings at every moment.
+pub fn order_note(headline: &Headline) -> &'static str {
+    if headline.offers_unchanged {
+        "The readings offered are the same as a set at every moment, so the change only reorders them and the order \
+figures decide: acceptable among the first 1 or 2 must be better on tune, and no order figure worse anywhere."
+    } else {
+        "The readings offered differ, so the order figures are given for information only."
+    }
 }
 
 /// Prints that the change gets no verdict, and why: the runs differ in what the checks judge.
@@ -240,8 +262,14 @@ pub const WITHOUT_TAVERN: &str = "agreement-tune";
 /// errors alone does not keep a change.
 fn is_gain(judged: &Judged) -> bool {
     let is_shared = judged.check.figure == Figure::SharedKept;
-    judged.check.role == Role::Improves && (!is_shared || judged.set == WITHOUT_TAVERN)
+    let is_order_gain = judged.check.figure == Figure::FirstAcceptable
+        && judged.column % FIRST_K < ORDER_GAIN_K
+        && judged.set == ORDER_SET;
+    (judged.check.role == Role::Improves && (!is_shared || judged.set == WITHOUT_TAVERN)) || is_order_gain
 }
+
+/// The set on which a change that only reorders must improve acceptable among the first 1 or 2.
+pub const ORDER_SET: &str = "tune";
 
 fn refs(judged: &[Judged]) -> Vec<&Judged> {
     judged.iter().collect()

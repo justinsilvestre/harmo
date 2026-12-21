@@ -5,6 +5,7 @@ use crate::checks::poor_weight;
 use crate::layer::coverage::LayerCoverage;
 use crate::layer::judged::LayerAlternatives;
 use crate::offered::counts::{LayerCounts, OfferedCounts};
+use crate::offered::order::{FIRST_K, OrderCounts};
 use crate::practical::ACCEPTABLE;
 use crate::practical::counts::{CategoryCounts, PracticalCounts, by_category, not_acceptable};
 use crate::report::PieceRecord;
@@ -20,6 +21,9 @@ pub struct PieceCounts<'a> {
     pub layers: Option<&'a LayerCoverage>,
     pub shared: Option<&'a SharedReading>,
     pub layer_alternatives: Option<&'a LayerAlternatives>,
+    /// The counts behind the order figures, read from the lists offered (`OrderCounts::of_lists`). Neither a
+    /// result nor a record holds them; `Headline` adds them.
+    pub order: Option<&'a OrderCounts>,
 }
 
 impl<'a> PieceCounts<'a> {
@@ -30,6 +34,7 @@ impl<'a> PieceCounts<'a> {
             layers: result.agreement.as_ref().map(|agreement| &agreement.layers),
             shared: result.agreement.as_ref().map(|agreement| &agreement.shared),
             layer_alternatives: Some(&result.layer_alternatives),
+            order: None,
         }
     }
 
@@ -40,6 +45,7 @@ impl<'a> PieceCounts<'a> {
             layers: record.coverage.as_ref().and_then(|coverage| coverage.layers.as_ref()),
             shared: record.coverage.as_ref().and_then(|coverage| coverage.shared.as_ref()),
             layer_alternatives: record.layer_alternatives.as_ref(),
+            order: None,
         }
     }
 }
@@ -94,6 +100,13 @@ pub enum Figure {
     OrderShare,
     /// The reading held two quarter notes after each moment, by group.
     AtTime,
+    /// The share of the music where a reading among the first k offered is acceptable, for k from 1 to `FIRST_K`:
+    /// whole reading, key alone, chord alone, each for k = 1, 2, 3. Moments whose notes state no chord are left out,
+    /// as in `Acceptable`.
+    FirstAcceptable,
+    /// Per moment at which an acceptable reading is offered, the poor readings listed before the first acceptable
+    /// one: whole reading, key alone, chord alone. Moments whose notes state no chord are left out.
+    PoorBeforeAcceptable,
 }
 
 /// A ratio of two counts, shown multiplied by `scale`.
@@ -109,7 +122,7 @@ impl Ratio {
         Ratio { part: part as f64, whole: whole as f64, scale: 100.0 }
     }
 
-    fn per(part: u64, whole: u64) -> Ratio {
+    pub fn per(part: u64, whole: u64) -> Ratio {
         Ratio { part: part as f64, whole: whole as f64, scale: 1.0 }
     }
 }
@@ -189,6 +202,18 @@ impl Figure {
                 let offered = piece.offered?;
                 vec![Ratio::percent(offered.misordered, offered.frames)]
             }
+            Figure::FirstAcceptable => {
+                let order = piece.order?;
+                order
+                    .first
+                    .iter()
+                    .flat_map(|layer| layer.iter().map(|&part| Ratio::percent(part, order.frames)))
+                    .collect()
+            }
+            Figure::PoorBeforeAcceptable => {
+                let order = piece.order?;
+                (0..3).map(|layer| Ratio::per(order.poor_before[layer], order.acceptable[layer])).collect()
+            }
             Figure::AtTime => {
                 let practical = piece.practical?;
                 shares(&by_category(&practical.at_time[STANDARD_DELAY]), practical.frames)
@@ -196,6 +221,19 @@ impl Figure {
         })
     }
 }
+
+/// The columns of `Figure::FirstAcceptable`, layer by layer.
+pub const FIRST_K_COLUMNS: [&str; 3 * FIRST_K] = [
+    "whole, k=1",
+    "whole, k=2",
+    "whole, k=3",
+    "key, k=1",
+    "key, k=2",
+    "key, k=3",
+    "chord, k=1",
+    "chord, k=2",
+    "chord, k=3",
+];
 
 /// The layers of the figures given for each: whole reading, key alone, chord alone.
 pub const LAYERS: [Layer; 3] = [Layer::Whole, Layer::Key, Layer::Chord];

@@ -1,5 +1,6 @@
 //! The checks judge which readings are offered at each moment, not the order in which they are listed
-//! (docs/measures.md, "Keeping a change"). Each piece below is benched with the readings offered at each moment, and
+//! (docs/measures.md, "Keeping a change"). The order figures (`ORDER_CHECKS`), which judge the order itself, are
+//! left out (`ORDER_FIGURES`). Each piece below is benched with the readings offered at each moment, and
 //! the readings that stand for each key and chord offered by layer, listed in other orders
 //! (`EvalConfig::offer_order`); every figure of the checks, the earned figures, and the verdicts on each reading in
 //! the offered lists must stay the same. So must they where the pool that the readings are offered from holds its
@@ -16,7 +17,7 @@ use crate::common::{Setup, corpus_manifest, is_evidence_run, listener_setup};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
-use harmo_bench::checks::CHECKS;
+use harmo_bench::checks::{CHECKS, ORDER_CHECKS};
 use harmo_bench::headline::figures::{Figure, PieceCounts, Ratio};
 use harmo_bench::offered::contexts::Offer;
 use harmo_bench::offered::lists::OfferedLists;
@@ -147,7 +148,18 @@ fn assert_pool_order_free(setup: Setup) {
     assert!(differences.is_empty(), "the order of the pool changes:\n{}", differences.join("\n"));
 }
 
-/// The figures that the checks judge, with the earned figures and the readings offered per moment.
+/// The figures that depend on the order of the readings offered by design, and so are not checked here.
+const ORDER_FIGURES: [Figure; 2] = [Figure::FirstAcceptable, Figure::PoorBeforeAcceptable];
+
+#[test]
+fn the_order_figures_left_out_are_those_of_the_order_checks() {
+    let order: Vec<Figure> = ORDER_CHECKS.iter().map(|check| check.figure).collect();
+    assert_eq!(order, ORDER_FIGURES);
+    assert!(CHECKS.iter().all(|check| !ORDER_FIGURES.contains(&check.figure)));
+}
+
+/// The figures that the checks judge, with the earned figures and the readings offered per moment, leaving out the
+/// order figures.
 fn judged_figures() -> Vec<(&'static str, Figure)> {
     let checks = CHECKS.iter().map(|check| (check.id, check.figure));
     checks
@@ -156,6 +168,7 @@ fn judged_figures() -> Vec<(&'static str, Figure)> {
             ("earned by layer", Figure::LayerEarned),
             ("readings offered per moment", Figure::MeanOffered),
         ])
+        .filter(|(_, figure)| !ORDER_FIGURES.contains(figure))
         .collect()
 }
 

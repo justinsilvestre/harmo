@@ -22,6 +22,12 @@ pub struct OfferedLists {
     /// label, the key alone and the chord alone (`r` right, `w` written differently, `d` defensible,
     /// `u` unexplained). A run where nothing is offered lists `-`.
     pub runs: Vec<String>,
+    /// Where several labels offered are options of one unsettled reading (`offered::readings`), the reading each
+    /// offer of a run belongs to, numbered from 0 in the order of the readings' first options, such as `0,1,1,2`;
+    /// empty for a run whose offers are each a reading of their own. One entry per run, or none at all where no
+    /// run has options. Older runs lack it, so each of their offers counts as a reading.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub options: Vec<String>,
 }
 
 /// One reading offered at a frame, with its verdicts on the whole label, the key alone and the chord alone.
@@ -42,13 +48,44 @@ pub struct ListRun {
 impl OfferedLists {
     /// Records the readings offered at each frame where `labelled` holds, with the verdict on each.
     pub fn new(offered: &[Vec<Label>], verdicts: &[Vec<OfferedVerdict>], labelled: &[bool]) -> OfferedLists {
+        let places: Vec<Vec<usize>> = offered.iter().map(|labels| (0..labels.len()).collect()).collect();
+        OfferedLists::with_places(offered, verdicts, &places, labelled)
+    }
+
+    /// Records the readings offered as `new` does, with the place of the reading each label is an option of
+    /// (`offered::readings::by_reading`).
+    pub fn with_places(
+        offered: &[Vec<Label>],
+        verdicts: &[Vec<OfferedVerdict>],
+        places: &[Vec<usize>],
+        labelled: &[bool],
+    ) -> OfferedLists {
         let mut writer = ListWriter::default();
-        for (frame, (labels, verdicts)) in offered.iter().zip(verdicts).enumerate() {
+        for (frame, ((labels, verdicts), places)) in offered.iter().zip(verdicts).zip(places).enumerate() {
             if labelled[frame] {
-                writer.add(frame, labels, verdicts);
+                writer.add(frame, labels, verdicts, places);
             }
         }
         writer.finish()
+    }
+
+    /// Returns, for each run, the reading that each of its offers belongs to, numbered from 0 in the order of the
+    /// readings' first options; each offer is a reading of its own where the run records no options.
+    pub fn reading_numbers(&self) -> Result<Vec<Option<Vec<usize>>>, String> {
+        if self.options.is_empty() {
+            return Ok(vec![None; self.runs.len()]);
+        }
+        if self.options.len() != self.runs.len() {
+            return Err(format!("{} runs but {} entries of options", self.runs.len(), self.options.len()));
+        }
+        let parse = |text: &String| -> Result<Option<Vec<usize>>, String> {
+            if text.is_empty() {
+                return Ok(None);
+            }
+            let numbers = text.split(',').map(|n| n.parse::<usize>()).collect::<Result<Vec<_>, _>>();
+            numbers.map(Some).map_err(|_| format!("malformed options {text:?}"))
+        };
+        self.options.iter().map(parse).collect()
     }
 
     /// Reads the runs back, or says what is malformed.
@@ -64,21 +101,23 @@ impl OfferedLists {
 struct ListWriter {
     lists: OfferedLists,
     indices: HashMap<Label, usize>,
-    last: Option<(usize, usize, String)>,
+    last: Option<(usize, usize, String, String)>,
 }
 
 impl ListWriter {
-    fn add(&mut self, frame: usize, labels: &[Label], verdicts: &[OfferedVerdict]) {
+    fn add(&mut self, frame: usize, labels: &[Label], verdicts: &[OfferedVerdict], places: &[usize]) {
         let offers = self.offers_text(labels, verdicts);
-        if let Some((first, length, text)) = &mut self.last
+        let options = options_text(places);
+        if let Some((first, length, text, options_now)) = &mut self.last
             && *first + *length == frame
             && *text == offers
+            && *options_now == options
         {
             *length += 1;
             return;
         }
         self.flush();
-        self.last = Some((frame, 1, offers));
+        self.last = Some((frame, 1, offers, options));
     }
 
     fn offers_text(&mut self, labels: &[Label], verdicts: &[OfferedVerdict]) -> String {
@@ -103,14 +142,37 @@ impl ListWriter {
 
     fn finish(mut self) -> OfferedLists {
         self.flush();
+        if self.lists.options.iter().all(String::is_empty) {
+            self.lists.options.clear();
+        }
         self.lists
     }
 
     fn flush(&mut self) {
-        if let Some((first, length, offers)) = self.last.take() {
+        if let Some((first, length, offers, options)) = self.last.take() {
             self.lists.runs.push(format!("{first}+{length} {offers}"));
+            self.lists.options.push(options);
         }
     }
+}
+
+/// Numbers the reading each offer belongs to, from 0 in the order of the readings' first options, or returns an
+/// empty text where each offer is a reading of its own.
+fn options_text(places: &[usize]) -> String {
+    let mut seen: Vec<usize> = vec![];
+    let numbers: Vec<usize> = places
+        .iter()
+        .map(|place| {
+            seen.iter().position(|p| p == place).unwrap_or_else(|| {
+                seen.push(*place);
+                seen.len() - 1
+            })
+        })
+        .collect();
+    if seen.len() == places.len() {
+        return String::new();
+    }
+    numbers.iter().map(usize::to_string).collect::<Vec<_>>().join(",")
 }
 
 /// The letter of a verdict.
