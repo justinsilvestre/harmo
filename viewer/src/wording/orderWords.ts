@@ -13,6 +13,9 @@ const KEY_FIT = "order.key_fit";
 /** The comparison of the members of each reading's chord that do not sound (`order.complete`). */
 const COMPLETE = "order.complete";
 
+/** The comparison of how far each reading's root lies from the root of the chord heard before (`order.progression`). */
+const PROGRESSION = "order.progression";
+
 /**
  * Says why the readings offered come in the order they do: the notes sounding on the beat, and for each reading,
  * in order, which of them it hears outside its chord; readings that hear the same notes outside it share a sentence,
@@ -65,13 +68,18 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     (offer) => offer.order?.find((s) => s.comparison === COMPLETE)?.missing ?? [],
   );
   const completed = completeSentence(input, count, fits, missing);
-  const ranks = ranksOf(input, count, fits, missing);
+  const progressions = input.offers.map((offer) =>
+    offer.order?.find((s) => s.comparison === PROGRESSION),
+  );
+  const moved = progressionSentence(input, count, fits, missing, progressions);
+  const ranks = ranksOf(input, count, fits, missing, progressions);
   const ranked = rankSentence(input, ranks, cited(every));
   const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
   const alike = [
     "as many of these notes",
     ...(keyed ? ["in keys that fit equally well"] : []),
     ...(completed ? ["with as many of their chord's notes sounding"] : []),
+    ...(moved ? ["with roots as many fifths from the chord before"] : []),
   ].join(", ");
   const ties: Sentence[] = tied
     ? [
@@ -89,6 +97,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       ...sentences,
       ...(keyed ? [keyed] : []),
       ...(completed ? [completed] : []),
+      ...(moved ? [moved] : []),
       ranked,
       ...ties,
     ],
@@ -97,13 +106,15 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
 
 /**
  * The rank of each reading offered, from 1, as the document gives it, or else as the comparisons give it: a reading
- * shares the rank of the one before where it hears as many notes outside its chord and its key fits as well.
+ * shares the rank of the one before where it hears as many notes outside its chord, its key fits as well, its chord
+ * lacks as many notes and its root lies as many fifths from the chord before.
  */
 function ranksOf(
   input: ExplanationInput,
   count: (offer: number) => number,
   fits: (number | undefined)[],
   missing: string[][],
+  progressions: (Standing | undefined)[],
 ): number[] {
   let rank = 1;
   return input.offers.map((offer, index) => {
@@ -112,7 +123,8 @@ function ranksOf(
       index > 0 &&
       count(index) === count(index - 1) &&
       fits[index] === fits[index - 1] &&
-      missing[index]!.length === missing[index - 1]!.length;
+      missing[index]!.length === missing[index - 1]!.length &&
+      progressions[index]?.fifths === progressions[index - 1]?.fifths;
     if (index > 0 && !isTied) rank += 1;
     return rank;
   });
@@ -264,6 +276,94 @@ function completeSentence(
     notes: [],
     why: principle ? { ...principle, rule: COMPLETE } : undefined,
   };
+}
+
+/**
+ * Where readings that the comparisons before do not tell apart differ in how far their root lies from the root of the
+ * chord heard just before, counted in fifths, says that those whose root lies closer come first, and where the chord
+ * before each lies: "Among readings that take in the same notes in the same key, with as many of their chord's notes
+ * sounding, those whose root lies fewer fifths from the root of the chord heard just before come first: heard as I in
+ * G, the chord before has its root on D, one fifth away; heard as vi in G, on F, five fifths away."
+ */
+function progressionSentence(
+  input: ExplanationInput,
+  count: (offer: number) => number,
+  fits: (number | undefined)[],
+  missing: string[][],
+  progressions: (Standing | undefined)[],
+): Sentence | null {
+  const rivals = (offer: number, other: number) =>
+    count(other) === count(offer) &&
+    fits[other] === fits[offer] &&
+    missing[other]!.length === missing[offer]!.length;
+  const decided = input.offers
+    .map((_, offer) => offer)
+    .filter(
+      (offer) =>
+        progressions[offer] !== undefined &&
+        input.offers.some(
+          (_, other) =>
+            other !== offer &&
+            progressions[other] !== undefined &&
+            rivals(offer, other) &&
+            progressions[other]!.fifths !== progressions[offer]!.fifths,
+        ),
+    );
+  if (decided.length === 0) return null;
+  const groups: { before?: string; fifths?: number; offers: number[] }[] = [];
+  for (const offer of decided) {
+    const { before, fifths } = progressions[offer]!;
+    const same = groups.find((group) => group.before === before && group.fifths === fifths);
+    if (same) same.offers.push(offer);
+    else groups.push({ before, fifths, offers: [offer] });
+  }
+  groups.sort((a, b) => (a.fifths ?? Infinity) - (b.fifths ?? Infinity));
+  const named = groups.slice(0, GROUPS);
+  const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
+  const clauses = named.map((group, index) => {
+    const names = namesWords(
+      group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
+    );
+    if (group.before === undefined || group.fifths === undefined)
+      return `heard as ${names}, no chord is heard before it`;
+    const root = noteWords(group.before);
+    const where = index === 0 ? `the chord before has its root on ${root}` : `on ${root}`;
+    if (group.fifths === 0) return `heard as ${names}, ${where}, the same root`;
+    return `heard as ${names}, ${where}, ${fifthsWords(group.fifths)} away`;
+  });
+  const rest =
+    others === 0
+      ? []
+      : [`${others} other ${others === 1 ? "reading lies" : "readings lie"} further away`];
+  const listed = [...clauses, ...rest].join("; ");
+  const principle = input.principle?.(PROGRESSION, "progression");
+  return {
+    text: `Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose root lies fewer fifths from the root of the chord heard just before come first: ${listed}.`,
+    sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: PROGRESSION })),
+    notes: [],
+    why: principle ? { ...principle, rule: PROGRESSION } : undefined,
+  };
+}
+
+const NUMBERS = [
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+];
+
+/** "one fifth", "five fifths", "14 fifths". */
+function fifthsWords(fifths: number): string {
+  const number = NUMBERS[fifths - 1] ?? `${fifths}`;
+  return `${number} ${fifths === 1 ? "fifth" : "fifths"}`;
 }
 
 /**

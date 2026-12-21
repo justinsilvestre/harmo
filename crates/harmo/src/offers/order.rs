@@ -15,6 +15,7 @@
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::offer::pool::OfferPool;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::sources::{KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001, TEMPERLEY_2007};
 use crate::theory::key::Mode;
@@ -124,8 +125,37 @@ pub const COMPLETE: Comparison = Comparison {
                  every set and collection, and the readings offered the same at every moment",
 };
 
+/// A root close to the root of the chord heard just before, counted in fifths.
+pub const PROGRESSION: Comparison = Comparison {
+    id: "order.progression",
+    summary: "Of readings that the comparisons before do not tell apart, lists first those whose chord's root lies \
+              closer on the line of fifths to the root of the chord heard just before it: in each way the music \
+              was heard, up to the report point, that holds the reading at the moment, the chord heard before the \
+              reading's chord, the closest root counting. For a reading no way holds, such as another answer to a \
+              question the notes leave open, the ways that hear its root at the moment count, and for a root no \
+              way hears, such as another spelling of a chord heard, every way. A reading with no chord heard \
+              before it, at the opening, comes after the others.",
+    citations: &[Citation {
+        source: TEMPERLEY_2001,
+        locator: "p. 152 (HPR 3, the harmonic variance rule: \"prefer roots that are close to the roots of nearby \
+                  segments on the line of fifths\"); p. 157 (the roots of the segments heard before)",
+    }],
+    principles: &[Principle {
+        about: "progression",
+        text: "Listeners prefer to hear a chord whose root lies close, counted in fifths, to the root of the chord \
+               before it, so the reading whose root moves the fewest fifths is listed first.",
+        citation: 0,
+        pages: "p. 152",
+    }],
+    provenance: "measured by the expected order figures against order.chord_tones, order.key_fit and \
+                 order.complete on tune, 975 pieces: an acceptable whole reading first at 70.3% of the music against \
+                 69.4%, among the first two at 79.8% against 79.5%, the chord alone first at 79.5% against 78.5%, \
+                 and 0.74 poor readings before the first acceptable one a moment against 0.76; every expected figure \
+                 better or unchanged in every set and collection, and the readings offered the same at every moment",
+};
+
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE];
+pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE, PROGRESSION];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -151,6 +181,13 @@ pub struct Standing {
     /// The bars heard that the analysis takes in, the moment's bar first counted from 1 (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bars: Option<(usize, usize)>,
+    /// The root of the chord heard just before the reading's chord that lies closest to its root (`PROGRESSION`);
+    /// none where no way the music was heard has a chord before it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub before: Option<String>,
+    /// How many fifths lie between the reading's root and `before` (`PROGRESSION`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fifths: Option<u32>,
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
@@ -189,15 +226,77 @@ impl BeatNotes {
     }
 }
 
-/// What a moment's readings are compared on: the notes of its beat and the fit of each key to the bars heard.
+/// What a moment's readings are compared on: the notes of its beat, the fit of each key to the bars heard, and the
+/// chords heard before the moment's chords.
 pub struct Moment {
     pub notes: BeatNotes,
     pub keys: KeyFits,
+    pub before: ChordsBefore,
 }
 
 impl Moment {
     pub fn of(heard: &Heard) -> Moment {
-        Moment { notes: BeatNotes::of(heard), keys: KeyFits::of(heard) }
+        Moment { notes: BeatNotes::of(heard), keys: KeyFits::of(heard), before: ChordsBefore::of(heard) }
+    }
+}
+
+/// The roots of the chords heard just before each reading of the moment: in each way the music was heard up to the
+/// report point that the readings are offered from (`OfferPool::for_offers`), the root of the chord before the one it
+/// hears at the moment.
+#[derive(Default)]
+pub struct ChordsBefore {
+    /// Each reading heard at the moment, with the roots heard before it, each once.
+    readings: Vec<(Label, Vec<Tpc>)>,
+    /// Each root heard at the moment, as a pitch class, with the roots heard before it, each once: for a reading that
+    /// no way heard holds, such as another answer to a question the notes leave open.
+    roots: Vec<(u8, Vec<Tpc>)>,
+    /// The roots heard before the moment's chord in any way the music was heard, each once: for a reading whose root
+    /// no way heard hears at the moment, such as another spelling of a chord heard.
+    any: Vec<Tpc>,
+}
+
+impl ChordsBefore {
+    pub fn of(heard: &Heard) -> ChordsBefore {
+        let Some(pool) = OfferPool::for_order(heard) else { return ChordsBefore::default() };
+        let now = heard.now();
+        let mut before = ChordsBefore::default();
+        for (&hypothesis, reading) in pool.hypotheses.iter().zip(&pool.readings) {
+            let Some(label) = reading else { continue };
+            let Some(segment) = heard.segment_covering(hypothesis, now) else { continue };
+            let Some(first) = segment.slices.0.checked_sub(1) else { continue };
+            let Some(previous) = heard.segment_covering(hypothesis, first) else { continue };
+            before.add(*label, previous.label.root);
+        }
+        before
+    }
+
+    /// Records that a way the music was heard hears the chord with root `root` just before hearing `label` at the
+    /// moment.
+    pub fn add(&mut self, label: Label, root: Tpc) {
+        fn record<K: PartialEq>(list: &mut Vec<(K, Vec<Tpc>)>, key: K, root: Tpc) {
+            match list.iter_mut().find(|(heard, _)| *heard == key) {
+                Some((_, roots)) if roots.contains(&root) => {}
+                Some((_, roots)) => roots.push(root),
+                None => list.push((key, vec![root])),
+            }
+        }
+        record(&mut self.readings, label, root);
+        record(&mut self.roots, pitch_class(label.root), root);
+        if !self.any.contains(&root) {
+            self.any.push(root);
+        }
+    }
+
+    /// The root heard before the reading that lies closest to its root on the line of fifths, with the number of
+    /// fifths between them; of roots equally close, the first heard. The roots heard before the reading count; where
+    /// no way heard holds it, those heard before its root; where no way hears its root at the moment, those heard
+    /// before the moment's chord in any way.
+    fn closest(&self, label: &Label) -> Option<(Tpc, u32)> {
+        let held = self.readings.iter().find(|(heard, _)| heard == label).map(|(_, roots)| roots);
+        let rooted =
+            || self.roots.iter().find(|(heard, _)| *heard == pitch_class(label.root)).map(|(_, roots)| roots);
+        let roots = held.or_else(rooted).unwrap_or(&self.any);
+        roots.iter().map(|&before| (before, before.abs_diff(label.root))).min_by_key(|&(_, fifths)| fifths)
     }
 }
 
@@ -300,6 +399,8 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         missing: vec![],
         fit: Some(keys.of_key(label)),
         bars: Some(keys.bars),
+        before: None,
+        fifths: None,
     }
 }
 
@@ -316,6 +417,8 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         missing: vec![],
         fit: None,
         bars: None,
+        before: None,
+        fifths: None,
     }
 }
 
@@ -332,12 +435,36 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         missing: missing.map(crate::pitch::tpc_name).collect(),
         fit: None,
         bars: None,
+        before: None,
+        fifths: None,
+    }
+}
+
+/// Finds the root of the chord heard just before the reading's chord that lies closest to its root, and how many
+/// fifths lie between them: the finding and the quantity by which `PROGRESSION` decides, from the same code.
+pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
+    let closest = before.closest(label);
+    Standing {
+        comparison: PROGRESSION.id,
+        kind: "progression",
+        notes: vec![],
+        outside: vec![],
+        missing: vec![],
+        fit: None,
+        bars: None,
+        before: closest.map(|(root, _)| crate::pitch::tpc_name(root)),
+        fifths: closest.map(|(_, fifths)| fifths),
     }
 }
 
 /// How a reading stands on each comparison, in the order they decide.
 pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
-    vec![chord_tones(&moment.notes, label), key_fit(&moment.keys, label), complete(&moment.notes, label)]
+    vec![
+        chord_tones(&moment.notes, label),
+        key_fit(&moment.keys, label),
+        complete(&moment.notes, label),
+        progression(&moment.before, label),
+    ]
 }
 
 /// Which of two standings on one comparison it prefers: `Less` where the first comes first.
@@ -345,6 +472,8 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match (a.kind, a.fit, b.fit) {
         (_, Some(a), Some(b)) => b.total_cmp(&a),
         ("complete", ..) => a.missing.len().cmp(&b.missing.len()),
+        // A reading with no chord heard before it comes after those with one.
+        ("progression", ..) => a.fifths.unwrap_or(u32::MAX).cmp(&b.fifths.unwrap_or(u32::MAX)),
         _ => a.outside.len().cmp(&b.outside.len()),
     }
 }
@@ -465,7 +594,7 @@ mod tests {
     fn the_chord_tones_decide_before_the_key() {
         let notes = BeatNotes::of_notes(&[tpc("F#"), tpc("A"), tpc("D")]);
         let fits = KeyFits::of_bars(&[1 << pitch_class(tpc("G")) | 1 << pitch_class(tpc("D"))], 0);
-        let moment = Moment { notes, keys: fits };
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
         let five = label("D", Quality::Major, "F#");
         let four = label("C", Quality::Major, "E");
         let in_d =
@@ -481,7 +610,7 @@ mod tests {
     fn readings_whose_chord_sounds_complete_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits = KeyFits::of_bars(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits };
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
         let one = label("G", Quality::Major, "G");
         let six_seven = label("E", Quality::MinorSeventh, "G");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six_seven));
@@ -494,6 +623,43 @@ mod tests {
             compare(&standings(&moment, &six_seven), &standings(&moment, &four)),
             std::cmp::Ordering::Less
         );
+    }
+
+    /// A reading of G major heard after a chord on D, one fifth away, comes before a reading of E minor heard after a
+    /// chord on F, five fifths away; of the roots heard before a reading, the closest counts; for a reading that no
+    /// way heard holds, those heard before its root count, and for a root that no way heard hears at the moment, those
+    /// heard before the moment's chord in any way; a reading with no chord heard before it comes after one with a
+    /// chord before it.
+    #[test]
+    fn readings_whose_root_lies_closer_to_the_chord_before_come_first() {
+        let one = label("G", Quality::Major, "G");
+        let six = label("E", Quality::Minor, "E");
+        let mut before = ChordsBefore::default();
+        before.add(one, tpc("D"));
+        before.add(six, tpc("F"));
+        let (a, b) = (progression(&before, &one), progression(&before, &six));
+        assert_eq!((a.before.as_deref(), a.fifths), (Some("D"), Some(1)));
+        assert_eq!((b.before.as_deref(), b.fifths), (Some("F"), Some(5)));
+        assert_eq!(compare(std::slice::from_ref(&a), std::slice::from_ref(&b)), std::cmp::Ordering::Less);
+        assert_eq!(
+            deciding(std::slice::from_ref(&a), std::slice::from_ref(&b)).map(|s| s.comparison),
+            Some(PROGRESSION.id)
+        );
+        before.add(six, tpc("B"));
+        let closer = progression(&before, &six);
+        assert_eq!((closer.before.as_deref(), closer.fifths), (Some("B"), Some(1)));
+        assert_eq!(
+            compare(std::slice::from_ref(&a), std::slice::from_ref(&closer)),
+            std::cmp::Ordering::Equal
+        );
+        let six_seven = label("E", Quality::MinorSeventh, "E");
+        let answer = progression(&before, &six_seven);
+        assert_eq!((answer.before.as_deref(), answer.fifths), (Some("B"), Some(1)));
+        let other = progression(&before, &label("C", Quality::Major, "C"));
+        assert_eq!((other.before.as_deref(), other.fifths), (Some("F"), Some(1)));
+        let opening = progression(&ChordsBefore::default(), &label("C", Quality::Major, "C"));
+        assert_eq!((opening.before.as_deref(), opening.fifths), (None, None));
+        assert_eq!(compare(&[a], &[opening]), std::cmp::Ordering::Less);
     }
 
     /// A note enharmonic with a member counts as that member, and readings no comparison tells apart keep their order.

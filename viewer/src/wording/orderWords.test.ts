@@ -136,3 +136,31 @@ test("names three groups of readings that lack notes of their chord and counts t
     "Among readings that take in the same notes in the same key, those whose chord has more of its notes sounding come first: heard as iii in G or I⁷ in G, the chord's F♯ does not sound; heard as vi⁷ in G, the chord's E does not sound; heard as V⁷/IV in G, the chord's F does not sound; 2 other readings lack some of their chord's notes.",
   );
 });
+
+/** An offer of `figure` in G alike on the notes, the key and the notes of its chord, after a chord on `before`. */
+function after(figure: string, before?: string, fifths?: number): JointOffer {
+  return offer("G", figure, {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes: ["G", "B", "D"], outside: [] },
+      { comparison: "order.key_fit", kind: "key_fit", fit: -10, bars: [1, 1] },
+      { comparison: "order.complete", kind: "complete", missing: [] },
+      { comparison: "order.progression", kind: "progression", before, fifths },
+    ],
+  });
+}
+
+test("says where the chord before lies, in fifths, where that decides", () => {
+  const offers = [after("I", "D", 1), after("I6", "D", 1), after("iii64", "F#", 4), after("V/V")];
+  expect(textsOf(offers)).toEqual([
+    "On this beat G, B and D sound.",
+    "Heard as I in G, I⁶ in G, iii⁶₄ in G or V/V in G, all of them are chord tones.",
+    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose root lies fewer fifths from the root of the chord heard just before come first: heard as I in G or I⁶ in G, the chord before has its root on D, one fifth away; heard as iii⁶₄ in G, on F♯, four fifths away; heard as V/V in G, no chord is heard before it.",
+    "Ranked first, I in G and I⁶ in G, equally likely; second, iii⁶₄ in G; third, V/V in G.",
+    "Readings that share a rank take in as many of these notes, with roots as many fifths from the chord before, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
+  ]);
+});
+
+test("says nothing of the chord before where the comparisons before decide", () => {
+  const texts = textsOf([lacking("I", []), lacking("vi7", ["E"])]);
+  expect(texts.some((text) => text.includes("fifths"))).toBe(false);
+});

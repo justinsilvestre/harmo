@@ -89,6 +89,14 @@ impl OfferPool {
         OfferPool::shared(heard, true, config.pool_order)
     }
 
+    /// Returns the pool from which the readings of the moment heard are offered, in the order stored, whatever order
+    /// an `OfferConfig` asks for: what the order of the readings offered reads the chords heard before from
+    /// (`offers::order::ChordsBefore`).
+    pub fn for_order(heard: &Heard) -> Option<Arc<OfferPool>> {
+        let _unscored = crate::engine::unscored::forbid(true);
+        OfferPool::shared(heard, true, None)
+    }
+
     /// Returns the pool gathered for the music heard, built once for the readers of a moment that ask for it together.
     fn shared(heard: &Heard, along_futures: bool, order: Option<u64>) -> Option<Arc<OfferPool>> {
         let (slices, now, last) = heard.identity();
