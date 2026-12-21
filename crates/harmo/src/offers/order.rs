@@ -366,6 +366,19 @@ fn key_index(tonic: u8, mode: Mode) -> usize {
     usize::from(tonic) * 2 + usize::from(mode == Mode::Minor)
 }
 
+/// For each key and pitch class, the log probabilities that the key's profile generates the pitch class in a
+/// segment and that it does not.
+static PROFILE_LOGS: std::sync::LazyLock<[[(f64, f64); 12]; KEYS]> = std::sync::LazyLock::new(|| {
+    std::array::from_fn(|key| {
+        let profile = if key % 2 == 1 { &MINOR_PROFILE } else { &MAJOR_PROFILE };
+        let tonic = key / 2;
+        std::array::from_fn(|pc| {
+            let p = profile[(pc + 12 - tonic) % 12];
+            (p.ln(), (1.0 - p).ln())
+        })
+    })
+});
+
 /// For each key, the log probability of the likeliest analysis of the music heard, bar by bar, that puts that key
 /// at the moment's bar (Temperley 2007, pp. 83–89): each bar is a segment, whose pitch classes present a key
 /// generates with the probabilities of its profile (eq. 6.3), and the key stays from one bar to the next with
@@ -402,14 +415,13 @@ impl KeyFits {
     /// The fits given the pitch classes present in each bar heard, as bit sets, the moment's bar being `at`.
     pub fn of_bars(bars: &[u16], at: usize) -> KeyFits {
         let (stay, change) = (STAY.ln(), ((1.0 - STAY) / (KEYS - 1) as f64).ln());
+        let terms = &*PROFILE_LOGS;
         let generated = |present: u16| -> [f64; KEYS] {
             std::array::from_fn(|key| {
-                let profile = if key % 2 == 1 { &MINOR_PROFILE } else { &MAJOR_PROFILE };
-                let tonic = key / 2;
                 (0..12)
                     .map(|pc| {
-                        let p = profile[(pc + 12 - tonic) % 12];
-                        if present & (1 << pc) != 0 { p.ln() } else { (1.0 - p).ln() }
+                        let (is, is_not) = terms[key][pc];
+                        if present & (1 << pc) != 0 { is } else { is_not }
                     })
                     .sum()
             })
