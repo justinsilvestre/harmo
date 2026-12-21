@@ -437,7 +437,13 @@ fn judged(
         }
         let upper = kind == NonchordKind::PedalPoint && !is_pedal_bass;
         let (verdict, resolved) = resolution(context, (onset, line), kind);
-        let why = if upper { Why::UpperPedal } else { Why::Kind(kind, resolved) };
+        let neighbor_chord =
+            kind == NonchordKind::NeighboringTone && struck_under(context, (onset, line), held_into_chord);
+        let why = match (upper, neighbor_chord) {
+            (true, _) => Why::UpperPedal,
+            (false, true) => Why::NeighborChord(resolved),
+            (false, false) => Why::Kind(kind, resolved),
+        };
         return (verdict, why);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
@@ -448,7 +454,7 @@ fn judged(
             Some(why) => (Verdict::NoKind(why), Why::NoKind),
             None => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
         },
-        (Motion::Silence, Motion::Step(_)) if struck_bass(context, (onset, line), held_into_chord) => {
+        (Motion::Silence, Motion::Step(_)) if struck_bass(context, (onset, line), held_into_chord, None) => {
             (Verdict::NoKind(NoKind::StruckBass(NonchordKind::Appoggiatura)), Why::NoKind)
         }
         (Motion::Silence, Motion::Step(_)) => {
@@ -479,7 +485,7 @@ fn judged(
 
 /// Returns why a note outside the chord whose line shows `kind` is of no kind there after all, by where the sources
 /// place the kinds: a bass struck on a beat under other notes is no neighbor tone, appoggiatura, escape tone or
-/// incomplete neighbor (`struck_bass`), and an anticipation comes on a weak beat after its chord has begun
+/// incomplete neighbor, unless it is a neighbor tone under a neighbor chord (`struck_bass`), and an anticipation comes on a weak beat after its chord has begun
 /// (`anticipation_accented`).
 fn barred(
     context: &ChordSliceContext,
@@ -490,7 +496,7 @@ fn barred(
     use NonchordKind::{Anticipation, Appoggiatura, EscapeTone, IncompleteNeighbor, NeighboringTone};
     match kind {
         NeighboringTone | Appoggiatura | EscapeTone | IncompleteNeighbor
-            if struck_bass(context, (onset, line), held_into_chord) =>
+            if struck_bass(context, (onset, line), held_into_chord, Some(kind)) =>
         {
             Some(NoKind::StruckBass(kind))
         }
@@ -593,13 +599,33 @@ fn struck_again(context: &ChordSliceContext, note: &SliceNote, pending: &[Unreso
 }
 
 /// Reports whether a note is the bass struck at slice `onset` under other notes, on a beat, while fewer than two
-/// members of the chord are held over it. "Sometimes an embellishing tone is found in the bass while the upper
-/// voices remain stationary" (Burstein and Straus 2016, p. 288); a bass struck with the upper voices on a beat is
-/// heard as beginning a chord: "the I chord begins as soon as the tonic note is reached in the bass" (Kostka, Payne
-/// and Almén 2023, p. 198), and the notes held over it are "suspensions and retardations, rather than analyzing the
-/// bass note as a pedal point or as an anticipation" (p. 211); a bass neighbor is heard as a chord of its own (B&S
-/// p. 191).
+/// members of the chord are held over it, and is not, as a neighbor tone (`kind`), the bass of a neighbor chord
+/// (`under_neighbor_chord`). "Sometimes an embellishing tone is found in the bass while the upper voices remain
+/// stationary" (Burstein and Straus 2016, p. 288); a bass struck with the upper voices on a beat is heard as
+/// beginning a chord: "the I chord begins as soon as the tonic note is reached in the bass" (Kostka, Payne and Almén
+/// 2023, p. 198), and the notes held over it are "suspensions and retardations, rather than analyzing the bass note
+/// as a pedal point or as an anticipation" (p. 211).
 fn struck_bass(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    held_into_chord: bool,
+    kind: Option<NonchordKind>,
+) -> bool {
+    if !struck_under(context, (onset, line), held_into_chord) {
+        return false;
+    }
+    let neighbor_chord = kind == Some(NonchordKind::NeighboringTone)
+        && under_neighbor_chord(context.slices, onset, &line.note());
+    if fires::is_on() {
+        let name = if neighbor_chord { "neighbor_chord" } else { "struck_bass" };
+        fires::print_chord(name, context.slice.start, context.chord);
+    }
+    !neighbor_chord
+}
+
+/// Reports whether a note is the bass struck at slice `onset` under other notes, on a beat, while fewer than two
+/// members of the chord are held over it (`struck_bass`), whatever the notes struck with it do.
+fn struck_under(
     context: &ChordSliceContext,
     (onset, line): (usize, &NoteLine),
     held_into_chord: bool,
@@ -612,15 +638,29 @@ fn struck_bass(
     let held_members = (slice.notes.iter())
         .filter(|note| !note.attacked && context.chord.member_index_enharmonic(note.tpc).is_some())
         .count();
-    let fired = is_bass
-        && slice.notes.len() > 1
-        && !slice.is_single_line()
-        && slice.metric_level >= 2
-        && held_members < 2;
-    if fired && fires::is_on() {
-        fires::print_chord("struck_bass", context.slice.start, context.chord);
-    }
-    fired
+    is_bass && slice.notes.len() > 1 && !slice.is_single_line() && slice.metric_level >= 2 && held_members < 2
+}
+
+/// Reports whether the bass `bass`, struck at slice `onset` as a neighbor tone, sounds under a neighbor chord: every
+/// note struck above it is struck again at its own pitch, or comes to it by step in the bass's own direction, doubling
+/// the bass's neighbor in parallel, while the notes held stay. "Sometimes an embellishing tone is found in the bass
+/// while the upper voices remain stationary" (Burstein and Straus 2016, p. 288); "an apparent chord might appear as a
+/// result of neighbor tones or passing tones in one or more of the voices", notably "a passing or neighbor tone in
+/// the bass (perhaps along with other embellishing tones in the upper voices)", and "one may choose to label the
+/// Roman numerals of all the chords—including the passing and neighbor chords—or to label just the underlying
+/// harmonies" (pp. 329–331); lines may be embellished at the same time where "the simultaneous embellishing notes
+/// form a consonance" (Kostka, Payne and Almén 2023, p. 191). A note struck over the bass after a rest, by leap or
+/// against the bass's direction begins a harmony of its own. Only what has sounded by the bass's onset is heard.
+fn under_neighbor_chord(slices: &[Slice], onset: usize, bass: &SliceNote) -> bool {
+    let line = |note: &SliceNote| NoteLine::of(slices, onset, note).approach();
+    let Motion::Step(direction) = line(bass) else { return false };
+    let embellishes = |note: &SliceNote| {
+        !note.attacked
+            || (note.part, note.voice, note.midi) == (bass.part, bass.voice, bass.midi)
+            || matches!(line(note), Motion::Same)
+            || line(note) == Motion::Step(direction)
+    };
+    slices[onset].notes.iter().all(embellishes)
 }
 
 /// Judges a held bass pedal point by its end: a pedal "finally ends up as a

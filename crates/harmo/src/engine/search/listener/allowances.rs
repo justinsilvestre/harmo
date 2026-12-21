@@ -143,6 +143,7 @@ fn why_name(why: Why) -> String {
         Why::UpperPedal => "upper-pedal".to_string(),
         Why::Kind(kind, r) => format!("{}{}", kind.name(), resolved(r)),
         Why::FreeAnticipation => "free-anticipation".to_string(),
+        Why::NeighborChord(r) => format!("neighbor-chord{}", resolved(r)),
         Why::AfterRest(r) => format!("appoggiatura-after-rest{}", resolved(r)),
         Why::LineStops => "line-stops".to_string(),
         Why::NotShown => "not-shown".to_string(),
