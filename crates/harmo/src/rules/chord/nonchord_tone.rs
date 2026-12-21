@@ -10,7 +10,9 @@
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::pitch::letter_index;
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
-use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_across_rest, previous_in_line};
+use crate::score::lines::{
+    Adjacent, next_across_rest, next_in_line, onset_index, previous_across_rest, previous_in_line,
+};
 use crate::score::slicing::{Slice, SliceNote};
 
 /// The kinds of nonchord tone the sources define.
@@ -112,6 +114,8 @@ pub struct NoteLine {
     positions: Vec<(usize, usize)>,
     /// What ends `following`: silence, or the look-ahead.
     end: Motion,
+    /// Whether the line rests between the note and the first of `following` (`across_rest`).
+    rests_before_next: bool,
 }
 
 impl NoteLine {
@@ -139,14 +143,48 @@ impl NoteLine {
             after_next_at: positions.get(1).copied(),
             positions,
             end,
+            rests_before_next: false,
         }
     }
 
     /// Returns the line as the search hears it, as `heard_until` does, but with a
-    /// pedal point heard to go on across a rest of any length in the line (`pedal_onset`).
+    /// pedal point heard to go on across a rest of any length in the line (`pedal_onset`), and the line heard to go
+    /// on from the note across a rest no longer than the note, while other voices sound on (`next_across_rest`).
     pub fn heard_by_listener(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> NoteLine {
         let continues = previous_of_pitch_class(slices, index, note, f64::INFINITY).is_some();
-        NoteLine { continues_pitch_class: continues, ..NoteLine::heard_until(slices, index, note, until) }
+        let line = NoteLine {
+            continues_pitch_class: continues,
+            ..NoteLine::heard_until(slices, index, note, until)
+        };
+        line.across_rest(slices, index, until)
+    }
+
+    /// Returns the line, where it stops on the note, as going on across a rest no longer than the note
+    /// (`next_across_rest`).
+    fn across_rest(mut self, slices: &[Slice], index: usize, until: f64) -> NoteLine {
+        if self.end != Motion::Silence || !self.following.is_empty() {
+            return self;
+        }
+        match next_across_rest(slices, index, &self.note, until) {
+            Adjacent::Note { slice, index: at } => {
+                let next = slices[slice].notes[at];
+                let (later, end) = following(slices, slice, &next, until);
+                self.positions = std::iter::once((slice, at)).chain(later).collect();
+                self.following = self.positions.iter().map(|&(s, i)| slices[s].notes[i]).collect();
+                self.next_at = self.positions.first().copied();
+                self.after_next_at = self.positions.get(1).copied();
+                self.end = end;
+                self.rests_before_next = true;
+            }
+            Adjacent::Beyond => self.end = Motion::Beyond,
+            Adjacent::Silence => {}
+        }
+        self
+    }
+
+    /// Returns whether the line rests between the note and the note after it (`across_rest`).
+    pub fn rests_before_next(&self) -> bool {
+        self.rests_before_next
     }
 
     /// Returns the line with the note held through the notes of its line that strike it again at its own pitch, one

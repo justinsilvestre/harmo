@@ -357,8 +357,9 @@ impl Music<'_> {
             self.place(culprit.onset),
             self.voice(culprit.onset, &culprit.note)
         );
+        let rests = if culprit.rests { ", after a rest no longer than the note," } else { "" };
         let moves = format!(
-            "approached {} and left {}",
+            "approached {} and left{rests} {}",
             motion(culprit.approach, true),
             motion(culprit.departure, false)
         );

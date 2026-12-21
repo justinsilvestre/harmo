@@ -7,7 +7,8 @@
 //!
 //! The sources class a tone by its approach and name no kind for a line that enters on it, so a note entering after
 //! silence and left by step is taken as an appoggiatura. Nor do they
-//! name one for a line that stops on a note, as an inner voice of a keyboard texture does: such a note is not left
+//! name one for a line that stops on a note, as an inner voice of a keyboard texture does (a line that rests for no
+//! longer than the note, while other voices sound on, goes on across the rest: `NoteLine::heard_by_listener`): such a note is not left
 //! at all, so its line shows no leaving that fits no kind, and it rules no chord out. That holds while other voices
 //! sound on. Where the notes state no chord (`states_no_chord`) and every voice rests, nothing holds the chord: a
 //! note outside it that enters from that rest, or stops at it, has no chord tone beside it in its line to pass,
@@ -93,6 +94,7 @@ fn ruled_by(context: &ChordSliceContext, (onset, note): (usize, SliceNote), why:
             note,
             approach: line.approach(),
             departure: line.departure(),
+            rests: line.rests_before_next(),
             why,
         };
         crate::engine::search::listener::trace::culprit(culprit);
@@ -234,6 +236,7 @@ pub fn owed(
                 note,
                 approach: line.approach(),
                 departure: line.departure(),
+                rests: line.rests_before_next(),
                 why: NoKind::Unresolved(kind),
             },
         )
