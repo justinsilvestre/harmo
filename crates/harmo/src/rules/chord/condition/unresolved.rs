@@ -82,12 +82,11 @@ pub enum NoKind {
 /// Tells the trace of the note outside the chord, struck at slice `onset`, that rules the chord out, and why.
 fn ruled_by(context: &ChordSliceContext, (onset, note): (usize, SliceNote), why: NoKind) {
     if crate::engine::search::listener::trace::is_on() {
-        let line = as_judged(NoteLine::heard_by_listener(
+        let line = as_judged(
             context.slices,
             onset,
-            &note,
-            context.slice.start + LOOK_AHEAD,
-        ));
+            NoteLine::heard_by_listener(context.slices, onset, &note, context.slice.start + LOOK_AHEAD),
+        );
         let culprit = crate::engine::search::listener::trace::Culprit {
             onset,
             note,
@@ -107,15 +106,10 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
     for unresolved in before.unresolved() {
         let note = context.slices[unresolved.onset].notes[unresolved.note];
         let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
-        // A note awaiting the next chord whose tone is struck again while the chord goes on anticipated nothing: it
-        // is the tone held on (`held_on`), judged afresh by how its line leaves it.
-        let struck_again = unresolved.awaits_next_chord && line.struck_again_by(context.index);
-        if struck_again && fires::is_on() {
-            fires::print_chord("held_on", context.slice.start, context.chord);
-        }
-        let line = if unresolved.awaits_next_chord && !struck_again { line } else { as_judged(line) };
-        let unresolved =
-            Unresolved { awaits_next_chord: unresolved.awaits_next_chord && !struck_again, ..unresolved };
+        let line = match unresolved.awaits_next_chord {
+            true => line,
+            false => as_judged(context.slices, unresolved.onset, line),
+        };
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
         let verdict = match unresolved.awaits_next_chord {
             true if moved_on => {
@@ -226,7 +220,11 @@ pub fn owed(
         if is_upper_pedal(slices, pending.onset, &note) {
             return None;
         }
-        let line = as_judged(NoteLine::heard_by_listener(slices, pending.onset, &note, until));
+        let line = as_judged(
+            slices,
+            pending.onset,
+            NoteLine::heard_by_listener(slices, pending.onset, &note, until),
+        );
         let kind = line.kind(pending.held_into_chord, false);
         owes(slices, (pending.onset, &line), kind, (chord, start, index), next).then_some(
             crate::engine::search::listener::trace::Culprit {
@@ -529,17 +527,17 @@ fn misplaced(context: &ChordSliceContext, (onset, line): (usize, &NoteLine)) -> 
 }
 
 /// Returns the line of a note outside the chord, struck at slice `onset`, held on through its tone struck again
-/// (`NoteLine::held_on`), where its line strikes it again next and it is no anticipation: "an anticipation, as the
-/// name implies, anticipates a chord that has not yet been reached", sounding "while the F/A/C chord is still
-/// sounding" (Kostka, Payne and Almén 2023, p. 208), and the tone it anticipates is often "restruck" where that chord
-/// comes (Aldwell, Schachter and Cadwallader 2019, p. 44). So while the chord goes on, a tone struck again at its own
-/// pitch anticipates nothing: it is the tone held on, as a suspension "can be struck again rather than held over"
-/// (p. 43), and as the notes of the V "recur over the tonic pitch in the bass" as suspensions and retardations (KPA
-/// p. 211). Its kind is judged by its line's first move to another pitch, and its accent by its first striking. A
-/// note that may still be an anticipation, approached by step or leap and struck on a weaker beat than its tone
-/// struck again, after the chord began (`anticipation_accented`), awaits the next chord; if its tone is struck again
-/// while the chord goes on, it is held on from there (`carried`). The look-ahead bounds the line, so it hears
-/// nothing the listener has not.
+/// (`NoteLine::held_on`), where its line strikes it again next, it is no anticipation, and the tone struck again is
+/// one held tone as the sources place it (`held_as_one`): "an anticipation, as the name implies, anticipates a chord
+/// that has not yet been reached", sounding "while the F/A/C chord is still sounding" (Kostka, Payne and Almén 2023,
+/// p. 208), and the tone it anticipates is often "restruck" where that chord comes (Aldwell, Schachter and
+/// Cadwallader 2019, p. 44). So while the chord goes on, a tone struck again at its own pitch anticipates nothing: it
+/// is the tone held on, as a suspension "can be struck again rather than held over" (p. 43), and as the notes of the
+/// V "recur over the tonic pitch in the bass" as suspensions and retardations (KPA p. 211). Its kind is judged by its
+/// line's first move to another pitch, and its accent by its first striking. A note that may still be an
+/// anticipation, approached by step or leap and struck on a weaker beat than its tone struck again, after the chord
+/// began (`anticipation_accented`), awaits the next chord. The look-ahead bounds the line, so it hears nothing the
+/// listener has not.
 fn held_on_here(
     context: &ChordSliceContext,
     (onset, line): (usize, &NoteLine),
@@ -554,18 +552,40 @@ fn held_on_here(
     if anticipates {
         return None;
     }
+    if !held_as_one(context.slices, onset, line) {
+        if fires::is_on() {
+            fires::print_chord("held_refused", context.slice.start, context.chord);
+        }
+        return None;
+    }
     if fires::is_on() {
         fires::print_chord("held_on", context.slice.start, context.chord);
     }
     Some(line.clone().held_on())
 }
 
+/// Reports whether a note struck at slice `onset`, whose line strikes it again at its own pitch, is one tone held on
+/// through its strikings, as the sources place a tone struck again: the suspension "held over or repeated from a
+/// weak to a strong beat", where "the dissonance produces enough contrast to give an accented quality to the
+/// downbeat" (Aldwell, Schachter and Cadwallader 2019, p. 178), and the anticipation whose tone is "restruck" where
+/// the chord it anticipates comes (p. 44). In both, the striking on the stronger beat begins what the tone becomes,
+/// a dissonance or a chord tone, so a tone outside the chord struck again on a stronger beat than its first striking
+/// while the chord goes on is not that tone held on: its first striking is judged on its own. Nor is a tone struck
+/// again whose line is not heard leaving it within the look-ahead: its kind is judged by that move, so no move heard,
+/// no tone held on; its strikings are judged as they come, each struck again at its own pitch.
+fn held_as_one(slices: &[Slice], onset: usize, line: &NoteLine) -> bool {
+    let first = slices[onset].metric_level;
+    let stronger = line.repeats().iter().any(|&(slice, _)| slices[slice].metric_level > first);
+    !stronger && line.clone().held_on().departure() != Motion::Beyond
+}
+
 /// Returns a pending note's line as it was judged: held on through its tone struck again (`held_on_here`), where its
-/// line strikes it again next. A note that awaits the next chord is not judged so.
-fn as_judged(line: NoteLine) -> NoteLine {
-    match line.departure() {
-        Motion::Same => line.held_on(),
-        _ => line,
+/// line strikes it again next and the strikings are one tone held on (`held_as_one`). A note that awaits the next
+/// chord is not judged so.
+fn as_judged(slices: &[Slice], onset: usize, line: NoteLine) -> NoteLine {
+    match line.departure() == Motion::Same && held_as_one(slices, onset, &line) {
+        true => line.held_on(),
+        false => line,
     }
 }
 

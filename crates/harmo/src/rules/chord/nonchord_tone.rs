@@ -163,9 +163,11 @@ impl NoteLine {
         self
     }
 
-    /// Returns whether the line strikes the note again at its own pitch, next, at a slice up to `index`.
-    pub fn struck_again_by(&self, index: usize) -> bool {
-        self.departure() == Motion::Same && self.next_at.is_some_and(|(slice, _)| slice <= index)
+    /// Returns where the line strikes the note again at its own pitch, one striking after another, within the
+    /// look-ahead: the strikings `held_on` holds the note through.
+    pub fn repeats(&self) -> &[(usize, usize)] {
+        let count = self.following.iter().take_while(|next| next.midi == self.note.midi).count();
+        &self.positions[..count]
     }
 
     /// Returns the note.

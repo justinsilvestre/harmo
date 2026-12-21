@@ -8,9 +8,10 @@ const C_MAJOR: [Spec; 4] = [("C", 48, 1, true), ("E", 64, 2, true), ("G", 67, 3,
 /// D minor over a bass that steps up from C, its upper notes stepping up from C major.
 const D_MINOR: [Spec; 4] = [("D", 50, 1, true), ("F", 65, 2, true), ("A", 69, 3, true), ("D", 74, 4, true)];
 
-/// A minor over E, the bass stepping up from D minor.
+/// A minor over E, the bass stepping up from D minor, its upper lines moving on from D minor's notes rather than
+/// striking them again.
 const A_MINOR_OVER_E: [Spec; 4] =
-    [("E", 52, 1, true), ("E", 64, 2, true), ("A", 69, 3, true), ("C", 72, 4, true)];
+    [("E", 52, 1, true), ("E", 64, 2, true), ("A", 69, 4, true), ("C", 72, 3, true)];
 
 /// Hears C major, then the second slice, then the third, up to and including slice `last`.
 fn heard(second: &[Spec], third: &[Spec], last: usize) -> Result<ChordListening, Ruled> {

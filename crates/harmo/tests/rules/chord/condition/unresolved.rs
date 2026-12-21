@@ -100,10 +100,27 @@ fn a_note_struck_again_that_began_outside_any_triad_and_leaps_away_rules_the_cho
     assert_eq!(hear_through(&slices, chord("A#", Quality::Diminished), 1, 3), Err(Ruled::NoKind));
 }
 
-/// Over C major, a D reached by step from C on the half beat and struck again on the beat while the chord goes on
+/// Over C major, a D reached by step from C on the beat and struck again on the half beat while the chord goes on
 /// anticipates nothing: it is the D held on, left by step back to C, a neighbor tone.
 #[test]
 fn a_tone_struck_again_while_the_chord_goes_on_is_judged_by_its_first_move_to_another_pitch() {
+    let mut slices = slices(&[
+        (0.0, &[C_MAJOR.as_slice(), &[("C", 72, 4, true)]].concat()),
+        (1.0, &[C_MAJOR.as_slice(), &[("D", 74, 4, true)]].concat()),
+        (1.5, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
+        (2.0, &[C_MAJOR.as_slice(), &[("C", 72, 4, true)]].concat()),
+    ]);
+    slices[0].metric_level = 2;
+    slices[1].metric_level = 2;
+    slices[3].metric_level = 2;
+    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 3).is_ok());
+}
+
+/// As above, but the D is reached on the half beat and struck again on the beat: struck again on a stronger beat
+/// than its first striking while the chord goes on, it is no tone held on, and it anticipates nothing, so the chord
+/// is ruled out.
+#[test]
+fn a_tone_struck_again_on_a_stronger_beat_while_the_chord_goes_on_rules_the_chord_out() {
     let mut slices = slices(&[
         (0.0, &[C_MAJOR.as_slice(), &[("C", 72, 4, true)]].concat()),
         (0.5, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
@@ -112,7 +129,25 @@ fn a_tone_struck_again_while_the_chord_goes_on_is_judged_by_its_first_move_to_an
     ]);
     slices[0].metric_level = 2;
     slices[2].metric_level = 2;
-    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 3).is_ok());
+    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 3).is_err());
+}
+
+/// Over C major, a D reached by step on the beat and struck again on each half beat after it, with no move to
+/// another pitch heard within the look-ahead: no tone held on, so the chord is ruled out.
+#[test]
+fn a_tone_struck_again_with_no_move_heard_rules_the_chord_out() {
+    let mut slices = slices(&[
+        (0.0, &[C_MAJOR.as_slice(), &[("C", 72, 4, true)]].concat()),
+        (1.0, &[C_MAJOR.as_slice(), &[("D", 74, 4, true)]].concat()),
+        (1.5, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
+        (2.0, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
+        (2.5, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
+        (3.0, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
+        (3.5, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
+    ]);
+    slices[0].metric_level = 2;
+    slices[1].metric_level = 2;
+    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 5).is_err());
 }
 
 /// As above, but the D, struck again, leaps away to G: no kind leaves a tone so, and the chord is ruled out.
@@ -120,12 +155,13 @@ fn a_tone_struck_again_while_the_chord_goes_on_is_judged_by_its_first_move_to_an
 fn a_tone_struck_again_and_left_by_leap_rules_the_chord_out() {
     let mut slices = slices(&[
         (0.0, &[C_MAJOR.as_slice(), &[("C", 72, 4, true)]].concat()),
-        (0.5, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
         (1.0, &[C_MAJOR.as_slice(), &[("D", 74, 4, true)]].concat()),
-        (1.5, &[held(&C_MAJOR).as_slice(), &[("A", 69, 4, true)]].concat()),
+        (1.5, &[held(&C_MAJOR).as_slice(), &[("D", 74, 4, true)]].concat()),
+        (2.0, &[C_MAJOR.as_slice(), &[("A", 69, 4, true)]].concat()),
     ]);
     slices[0].metric_level = 2;
-    slices[2].metric_level = 2;
+    slices[1].metric_level = 2;
+    slices[3].metric_level = 2;
     assert!(hear_through(&slices, chord("C", Quality::Major), 0, 3).is_err());
 }
 
