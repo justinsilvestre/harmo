@@ -248,6 +248,9 @@ export interface Standing {
   kind: string;
   notes?: string[];
   outside?: string[];
+  /** `order.chord_tones`: the notes the reading hears outside its chord as passing or neighbour notes, which come
+   * after the beat's onset and move by step on both sides; they do not count against it. */
+  ornaments?: string[];
   missing?: string[];
   fit?: number;
   bars?: [number, number];

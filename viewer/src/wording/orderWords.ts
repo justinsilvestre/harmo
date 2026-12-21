@@ -45,12 +45,16 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   };
   const groups: { outside: string; offers: number[] }[] = [];
   standings.forEach((standing, offer) => {
-    const outside = (standing?.outside ?? []).join(" ");
+    const outside = `${(standing?.outside ?? []).join(" ")}|${(standing?.ornaments ?? []).join(" ")}`;
     const same = groups.find((group) => group.outside === outside);
     if (same) same.offers.push(offer);
     else groups.push({ outside, offers: [offer] });
   });
   const principle = input.principle?.(CHORD_TONES, "chord_tones");
+  const passing = input.principle?.(CHORD_TONES, "ornaments");
+  const firstPassing = groups.findIndex(
+    (group) => (standings[group.offers[0]!]?.ornaments ?? []).length > 0,
+  );
   const sentences = groups.map((group, index): Sentence => {
     const names = namesWords(
       group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
@@ -61,10 +65,16 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       text: `${heardWords(names, standing)}.`,
       sources,
       notes: [],
-      why: index === 0 && principle ? { ...principle, rule: CHORD_TONES } : undefined,
+      why:
+        index === 0 && principle
+          ? { ...principle, rule: CHORD_TONES }
+          : index === firstPassing && passing
+            ? { ...passing, rule: CHORD_TONES }
+            : undefined,
     };
   });
-  const count = (offer: number) => standings[offer]?.outside?.length ?? 0;
+  const count = (offer: number) =>
+    (standings[offer]?.outside?.length ?? 0) + (standings[offer]?.ornaments?.length ?? 0);
   const fits = input.offers.map((offer) => offer.order?.find((s) => s.comparison === KEY_FIT)?.fit);
   const keyed = keySentence(input, count, fits);
   const missing = input.offers.map(
@@ -457,16 +467,27 @@ function fifthsWords(fifths: number): string {
 
 /**
  * Says which notes the readings of a group hear outside their chord: "Heard as IV⁶ in G or vi in G, F♯ and D are
- * notes outside the chord", or "Heard as V⁶ in G, all of them are chord tones".
+ * notes outside the chord", or "Heard as V⁶ in G, all of them are chord tones"; and which members of their seventh
+ * chord sound only as passing or neighbour notes, which count as notes outside it.
  */
 function heardWords(names: string, standing: Standing | undefined): string {
   const outside = standing?.outside ?? [];
+  const ornaments = standing?.ornaments ?? [];
   const heard = `Heard as ${names}`;
-  if (outside.length === 0) return `${heard}, all of them are chord tones`;
+  const one = ornaments.length === 1;
+  const passing =
+    ornaments.length === 0
+      ? ""
+      : `${listWords(ornaments.map(noteWords))}, ${one ? "a note" : "notes"} of its seventh chord, ${one ? "comes" : "come"} after the start of the beat and ${one ? "moves" : "move"} by step on both sides, so ${one ? "it is" : "they are"} heard as ${one ? "a passing or neighbour note" : "passing or neighbour notes"}, outside the chord`;
+  if (outside.length === 0) {
+    return passing ? `${heard}, ${passing}` : `${heard}, all of them are chord tones`;
+  }
   const notes = listWords(outside.map(noteWords));
-  return outside.length === 1
-    ? `${heard}, ${notes} is a note outside the chord`
-    : `${heard}, ${notes} are notes outside the chord`;
+  const counted =
+    outside.length === 1
+      ? `${heard}, ${notes} is a note outside the chord`
+      : `${heard}, ${notes} are notes outside the chord`;
+  return passing ? `${counted}; ${passing} too` : counted;
 }
 
 /** The most groups of readings lacking the same notes named in one sentence; the readings of the rest are counted. */

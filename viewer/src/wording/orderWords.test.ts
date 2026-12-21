@@ -191,3 +191,28 @@ test("says which bass the readings have where the lowest note at the start of th
     "Readings that share a rank take in as many of these notes, alike in whether their bass is the lowest note at the start of the beat, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
 });
+
+test("says which members of a seventh chord sound only as passing notes, and counts them outside it", () => {
+  const notes = ["G", "B", "D", "C", "E"];
+  const offers = [
+    offer("G", "I", {
+      order: [{ comparison: "order.chord_tones", kind: "chord_tones", notes, outside: ["C", "E"] }],
+    }),
+    offer("G", "IV43", {
+      order: [
+        {
+          comparison: "order.chord_tones",
+          kind: "chord_tones",
+          notes,
+          outside: ["D"],
+          ornaments: ["C", "E"],
+        },
+      ],
+    }),
+  ];
+  expect(textsOf(offers).slice(1, 4)).toEqual([
+    "Heard as I in G, C and E are notes outside the chord.",
+    "Heard as IV⁴₃ in G, D is a note outside the chord; C and E, notes of its seventh chord, come after the start of the beat and move by step on both sides, so they are heard as passing or neighbour notes, outside the chord too.",
+    "Ranked first, I in G; second, IV⁴₃ in G.",
+  ]);
+});
