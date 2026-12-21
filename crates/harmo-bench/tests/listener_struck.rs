@@ -1,6 +1,7 @@
 //! Where a struck note outside the chord may be a nonchord tone (docs/design/listener-state.md, "Notes outside the
 //! chord", by where a kind comes), checked on the real score: a bass struck on a beat under other notes is no
-//! neighbor tone, appoggiatura, escape tone or incomplete neighbor. At each place the chord the rule takes away is not
+//! neighbor tone, appoggiatura, escape tone or incomplete neighbor, and an anticipation comes on a weaker beat than
+//! the note it moves to, after its chord has begun. At each place the chord the rule takes away is not
 //! offered, and the chord the experts hear is. It reads the corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
@@ -16,9 +17,12 @@ use std::path::Path;
 
 const CHORALE_304: &str = "early-choral-bach-johann-sebastian-chorales-304";
 const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
+const PRELUDE_20: &str = "keyboard-other-chopin-frederic-preludes-op-28-20";
 
 /// Line-of-fifths spellings of the roots checked.
+const C: i32 = 0;
 const D: i32 = 2;
+const E_FLAT: i32 = -3;
 const B_FLAT: i32 = -2;
 const G: i32 = 1;
 const F_SHARP: i32 = 6;
@@ -39,6 +43,15 @@ fn no_g_chord_goes_on_over_the_struck_f_sharp_bass_of_chorale_007_m22() {
     let offered = offered(CHORALE_007, "24", ("22", 3.0));
     assert_eq!(offered.as_ref().map(|labels| has(labels, G, Quality::Major)), Some(false));
     assert_eq!(offered.as_ref().map(|labels| has(labels, F_SHARP, Quality::DominantSeventh)), Some(true));
+}
+
+/// Chopin's op. 28/20, m. 11, beat 1: C4 is struck with E♭ and G, the C minor chord in first inversion. The C is not
+/// heard as an anticipation, and no E♭ major chord comes in.
+#[test]
+fn no_e_flat_chord_takes_the_struck_c_of_prelude_20_m11_as_an_anticipation() {
+    let offered = offered(PRELUDE_20, "13", ("11", 1.0));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, E_FLAT, Quality::Major)), Some(false));
+    assert_eq!(offered.as_ref().map(|labels| has(labels, C, Quality::Minor)), Some(true));
 }
 
 /// Reports whether a reading offered names the chord of `quality` on `root`.

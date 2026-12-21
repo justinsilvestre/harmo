@@ -401,6 +401,20 @@ impl Music<'_> {
                  hold (B&S p. 288), and a bass struck with them begins a chord (KPA pp. 198, 211)",
                 article(nonchord_kind(kind))
             ),
+            NoKind::AnticipationAccented { free, at_start } => {
+                let kind = if free { "a free anticipation" } else { "an anticipation" };
+                let reason = match at_start {
+                    true => {
+                        "it is struck where the chord begins, and an anticipation sounds while the chord before \
+                             it still sounds (KPA p. 208)"
+                    }
+                    false => {
+                        "it falls on a beat no weaker than the note it moves to, and an anticipation comes on \
+                              a weaker beat or part of the beat than the tone it anticipates (B&S p. 133)"
+                    }
+                };
+                format!("{note}, {moves}, would be {kind}, but {reason}")
+            }
             NoKind::Figure(kind, (slice, index)) => {
                 let next = &self.slices[slice].notes[index];
                 let kind = match nonchord_kind(kind) {

@@ -66,6 +66,9 @@ pub enum NoKind {
     /// It would be a nonchord tone of the kind given, but it is the bass, struck under other notes on a beat while
     /// fewer than two members of the chord are held over it (`struck_bass`).
     StruckBass(NonchordKind),
+    /// It would be an anticipation, free where its line leaps on, but it comes where the chord begins, or on a beat
+    /// no weaker than the note its line moves to (`anticipation_accented`).
+    AnticipationAccented { free: bool, at_start: bool },
     /// It makes a nonchord tone of a kind other than a passing tone, accented, and moves to the note at the slice
     /// and note given, a nonchord tone itself, where it should resolve to a chord tone (`names_figure`).
     Figure(NonchordKind, (usize, usize)),
@@ -385,6 +388,9 @@ fn judged(
         if let Some(why) = barred(context, (onset, line), held_into_chord, kind) {
             return (Verdict::NoKind(why), Why::NoKind);
         }
+        if kind == NonchordKind::Anticipation {
+            return (Verdict::AwaitsNextChord, Why::Kind(kind, Resolved::Unjudged));
+        }
         if kind == NonchordKind::PedalPoint
             && fires::is_on()
             && crosses_long_rest(context.slices, onset, &line.note())
@@ -400,7 +406,10 @@ fn judged(
         return (Verdict::NotYetShown, Why::NotShown);
     }
     match (line.approach(), line.departure()) {
-        (Motion::Leap(_), Motion::Leap(_)) => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
+        (Motion::Leap(_), Motion::Leap(_)) => match anticipation_accented(context, (onset, line), true) {
+            Some(why) => (Verdict::NoKind(why), Why::NoKind),
+            None => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
+        },
         (Motion::Silence, Motion::Step(_)) if struck_bass(context, (onset, line), held_into_chord) => {
             (Verdict::NoKind(NoKind::StruckBass(NonchordKind::Appoggiatura)), Why::NoKind)
         }
@@ -426,22 +435,45 @@ fn judged(
 
 /// Returns why a note outside the chord whose line shows `kind` is of no kind there after all, by where the sources
 /// place the kinds: a bass struck on a beat under other notes is no neighbor tone, appoggiatura, escape tone or
-/// incomplete neighbor (`struck_bass`).
+/// incomplete neighbor (`struck_bass`), and an anticipation comes on a weak beat after its chord has begun
+/// (`anticipation_accented`).
 fn barred(
     context: &ChordSliceContext,
     (onset, line): (usize, &NoteLine),
     held_into_chord: bool,
     kind: NonchordKind,
 ) -> Option<NoKind> {
-    use NonchordKind::{Appoggiatura, EscapeTone, IncompleteNeighbor, NeighboringTone};
+    use NonchordKind::{Anticipation, Appoggiatura, EscapeTone, IncompleteNeighbor, NeighboringTone};
     match kind {
         NeighboringTone | Appoggiatura | EscapeTone | IncompleteNeighbor
             if struck_bass(context, (onset, line), held_into_chord) =>
         {
             Some(NoKind::StruckBass(kind))
         }
+        Anticipation => anticipation_accented(context, (onset, line), false),
         _ => None,
     }
+}
+
+/// Returns why a note taken as an anticipation, `free` where its line leaps on, is none: it is struck where the
+/// chord begins, or on a beat no weaker than the note its line moves to. An anticipation anticipates a chord "while
+/// the F/A/C chord is still sounding" (Kostka, Payne and Almén 2023, p. 208), "an unaccented non-chord tone"
+/// (Burstein and Straus 2016, p. 133) that "must come on a weaker beat or part of the beat than the tone it
+/// anticipates" (Aldwell, Schachter and Cadwallader 2019, p. 402).
+fn anticipation_accented(
+    context: &ChordSliceContext,
+    (onset, line): (usize, &NoteLine),
+    free: bool,
+) -> Option<NoKind> {
+    let at_start = context.is_opening && onset == context.index && line.note().attacked;
+    let accented = line
+        .next_at
+        .is_some_and(|(next, _)| context.slices[onset].metric_level >= context.slices[next].metric_level);
+    let why = (at_start || accented).then_some(NoKind::AnticipationAccented { free, at_start });
+    if why.is_some() && fires::is_on() {
+        fires::print_chord("anticipation_accented", context.slice.start, context.chord);
+    }
+    why
 }
 
 /// Reports whether a note is the bass struck at slice `onset` under other notes, on a beat, while fewer than two
