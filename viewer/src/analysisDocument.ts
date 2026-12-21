@@ -225,17 +225,21 @@ export interface JointOffer {
 }
 
 /**
- * What a comparison that orders the readings offered found in one reading (`offers::order`): the notes it looked
- * at, sounding on the moment's beat, and those the reading hears outside its chord. The reading that hears fewer
- * outside its chord comes first.
+ * What a comparison that orders the readings offered found in one reading (`offers::order`). For
+ * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
+ * chord; the reading that hears fewer outside its chord comes first. For `order.key_fit`, the log probability of the
+ * likeliest analysis of the bars heard that puts the reading's key at the moment's bar, and those bars (the moment's,
+ * counted from 1, and the number heard); the likelier comes first.
  */
 export interface Standing {
   /** The comparison's id, such as "order.chord_tones", which the document's rules list. */
   comparison: string;
   /** What it found, the `about` of the comparison's principle. */
   kind: string;
-  notes: string[];
-  outside: string[];
+  notes?: string[];
+  outside?: string[];
+  fit?: number;
+  bars?: [number, number];
 }
 
 /**

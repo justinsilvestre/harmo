@@ -47,6 +47,25 @@ impl Drop for Forbidden {
     }
 }
 
+/// Allows scores on the current thread while the returned guard lives: the order of the readings offered is decided
+/// once they are chosen, outside the guard, by the comparisons of `offers::order`, which may compare fits. The state
+/// before comes back on drop.
+#[must_use]
+pub struct Ordering {
+    before: bool,
+}
+
+/// Allows scores while the readings offered are put in order (`Ordering`).
+pub fn ordering() -> Ordering {
+    Ordering { before: FORBIDDEN.with(|f| f.replace(false)) }
+}
+
+impl Drop for Ordering {
+    fn drop(&mut self) {
+        FORBIDDEN.with(|f| f.set(self.before));
+    }
+}
+
 /// Reports whether scores are forbidden on the current thread.
 pub fn is_forbidden() -> bool {
     FORBIDDEN.with(Cell::get)

@@ -22,7 +22,7 @@ use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::offered_holders;
-use crate::offers::order::{BeatNotes, Standing, standings};
+use crate::offers::order::{Moment, Standing, standings};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -182,13 +182,17 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     let Some(pool) = OfferPool::for_offers(context.heard, context.config) else {
         return vec![];
     };
-    let offer = |(hypothesis, label): (KeyHypothesisId, Label)| labelled_offer(context, (hypothesis, &label));
+    let moment = Moment::of(context.heard);
+    let offer = |(hypothesis, label): (KeyHypothesisId, Label)| {
+        labelled_offer(context, &moment, (hypothesis, &label))
+    };
     offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect()
 }
 
 /// Describes `label`, offered from `hypothesis`.
 fn labelled_offer(
     context: &OfferContext,
+    moment: &Moment,
     (hypothesis, label): (KeyHypothesisId, &Label),
 ) -> JointOfferOutput {
     let heard = context.heard;
@@ -208,7 +212,7 @@ fn labelled_offer(
         findings: heard.findings(context.rules, &segment),
         following: following(context, hypothesis, &segment),
         remembered: remembered_output(heard, &segment),
-        order: standings(&BeatNotes::of(heard), label),
+        order: standings(moment, label),
     }
 }
 

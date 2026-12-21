@@ -3,13 +3,6 @@
 use crate::common::{fixture_document, held_at_last_moment, list, segments_held_after};
 use serde_json::{Value, json};
 
-/// Returns the reading that the reading held after the slice `at` gives the time `time`.
-fn reading_of_time(document: &Value, at: usize, time: f64) -> Value {
-    let held = segments_held_after(document, at);
-    let covers = |segment: &&Value| segment["start"].as_f64().unwrap() <= time;
-    held.iter().rfind(covers).unwrap()["reading"].clone()
-}
-
 #[test]
 fn the_document_times_every_slice() {
     let document = fixture_document("cadence");
@@ -52,16 +45,15 @@ fn a_held_start_is_not_the_start_of_a_span() {
     assert!(list(&document, "held_starts").iter().all(|held| !span_starts.contains(&&held["start"])));
 }
 
+/// The leading key is that of the first reading offered for the span, at the moment of the offering beam; the
+/// readings offered are in the order the comparisons give (`offers::order`), not that of the states held.
 #[test]
-fn the_moment_of_the_offering_beam_gives_each_span_its_leading_reading() {
+fn the_first_reading_offered_gives_each_span_its_leading_key() {
     let document = fixture_document("cadence");
-    let leading = |span: &Value| span["key_status"]["leading_reading"].clone();
-    let rebuilt = |span: &Value| {
-        let beam_slice = span["offered"]["beam_slice"].as_u64().unwrap() as usize;
-        reading_of_time(&document, beam_slice, span["start"].as_f64().unwrap())
-    };
+    let leading = |span: &Value| span["key_status"]["leading_key"].clone();
+    let first = |span: &Value| span["offered"]["joint"][0]["reading"]["key"].clone();
     let spans = list(&document, "segments");
-    assert_eq!(spans.iter().map(rebuilt).collect::<Vec<_>>(), spans.iter().map(leading).collect::<Vec<_>>());
+    assert_eq!(spans.iter().map(first).collect::<Vec<_>>(), spans.iter().map(leading).collect::<Vec<_>>());
 }
 
 #[test]

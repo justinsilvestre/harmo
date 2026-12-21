@@ -16,7 +16,8 @@ use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::sources::TEMPERLEY_2001;
+use crate::rules::sources::{TEMPERLEY_2001, TEMPERLEY_2007};
+use crate::theory::key::Mode;
 use crate::theory::label::Label;
 use serde::Serialize;
 
@@ -57,20 +58,68 @@ pub const CHORD_TONES: Comparison = Comparison {
                  moment",
 };
 
+/// The key that best accounts for the music heard so far, bar by bar, with the key changing only where the notes
+/// call for it.
+pub const KEY_FIT: Comparison = Comparison {
+    id: "order.key_fit",
+    summary: "Of readings that the comparisons before do not tell apart, lists first those whose key gives the \
+              likelier analysis of the music heard up to the report point: Temperley's polyphonic key-finding model \
+              takes each bar as a segment and the pitch classes present in it, and of the analyses that give each \
+              bar a key, those that put the reading's key at the moment's bar are compared by the likeliest among \
+              them. A key's profile gives the probability of each scale degree being present in a bar (the \
+              Kostka-Payne profiles), and the key stays the same from one bar to the next with probability .998 and \
+              moves to each other key with probability .002/23.",
+    citations: &[
+        Citation {
+            source: TEMPERLEY_2007,
+            locator: "pp. 83–90 (the key-profiles of table 6.1, p. 86; the probability of a bar's pitch classes \
+                      given a key, eq. 6.3, and of staying in a key, p. 87; the analysis built left to right, \"just as a \
+                      listener would\", and revised in light of what follows, pp. 88–89; the probability of not \
+                      modulating, .998, table 6.2, p. 90)",
+        },
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "p. 188 (\"key has inertia: we prefer to remain in the key we are in, unless there is strong and \
+                      persistent evidence to the contrary\"; segments of about one measure)",
+        },
+    ],
+    principles: &[Principle {
+        about: "key_fit",
+        text: "Listeners hear the key that best accounts for the notes heard bar by bar, and stay in a key unless the \
+               notes give strong and persistent reason to leave it, so readings in that key are listed first.",
+        citation: 0,
+        pages: "pp. 87–89",
+    }],
+    provenance: "measured by the order figures against order.chord_tones alone on tune, 975 pieces: an acceptable \
+                 whole reading first at 68.5% of the music against 58.0%, among the first two at 79.1% against \
+                 71.7%, the key alone first at 88.7% against 70.5%, and 0.78 poor readings before the first \
+                 acceptable one a moment against 1.21; every order figure better in every set and collection, and \
+                 the readings offered the same at every moment",
+};
+
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] = &[CHORD_TONES];
+pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT];
 
 /// What a comparison found in one reading.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Standing {
     /// The comparison's id.
     pub comparison: &'static str,
     /// What it found, the `about` of its principle.
     pub kind: &'static str,
-    /// The notes it looked at, one spelling for each pitch class, in the order first heard.
+    /// The notes it looked at, one spelling for each pitch class, in the order first heard (`CHORD_TONES`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub notes: Vec<String>,
-    /// Those of `notes` that the reading hears outside its chord.
+    /// Those of `notes` that the reading hears outside its chord (`CHORD_TONES`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub outside: Vec<String>,
+    /// The natural logarithm of the probability of the likeliest analysis of the music heard that puts the
+    /// reading's key at the moment's bar (`KEY_FIT`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fit: Option<f64>,
+    /// The bars heard that the analysis takes in, the moment's bar first counted from 1 (`KEY_FIT`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bars: Option<(usize, usize)>,
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
@@ -109,6 +158,119 @@ impl BeatNotes {
     }
 }
 
+/// What a moment's readings are compared on: the notes of its beat and the fit of each key to the bars heard.
+pub struct Moment {
+    pub notes: BeatNotes,
+    pub keys: KeyFits,
+}
+
+impl Moment {
+    pub fn of(heard: &Heard) -> Moment {
+        Moment { notes: BeatNotes::of(heard), keys: KeyFits::of(heard) }
+    }
+}
+
+/// The Kostka-Payne key-profiles: for each scale degree above the tonic, in semitones, the probability that it is
+/// present in a segment of a major and of a minor key (Temperley 2007, table 6.1, p. 86).
+const MAJOR_PROFILE: [f64; 12] =
+    [0.748, 0.060, 0.488, 0.082, 0.670, 0.460, 0.096, 0.715, 0.104, 0.366, 0.057, 0.400];
+const MINOR_PROFILE: [f64; 12] =
+    [0.712, 0.084, 0.474, 0.618, 0.049, 0.460, 0.105, 0.747, 0.404, 0.067, 0.133, 0.330];
+
+/// The probability of not modulating from one segment to the next (Temperley 2007, table 6.2, p. 90); a change
+/// goes to each of the other 23 keys alike (p. 87).
+const STAY: f64 = 0.998;
+
+/// The 24 keys, a key's index being twice its tonic's pitch class, plus one for minor.
+const KEYS: usize = 24;
+
+fn key_index(tonic: u8, mode: Mode) -> usize {
+    usize::from(tonic) * 2 + usize::from(mode == Mode::Minor)
+}
+
+/// For each key, the log probability of the likeliest analysis of the music heard, bar by bar, that puts that key
+/// at the moment's bar (Temperley 2007, pp. 83–89): each bar is a segment, whose pitch classes present a key
+/// generates with the probabilities of its profile (eq. 6.3), and the key stays from one bar to the next with
+/// probability `STAY`. The analysis takes in the bars heard up to the report point, the last only so far.
+pub struct KeyFits {
+    fits: [f64; KEYS],
+    bars: (usize, usize),
+}
+
+impl KeyFits {
+    pub fn of(heard: &Heard) -> KeyFits {
+        crate::engine::unscored::touched("key fit");
+        let slices = heard.slices();
+        let moment = slices[heard.now()].measure;
+        let mut bars: Vec<u16> = Vec::new();
+        let mut at = 0;
+        let mut last_measure = None;
+        for slice in slices {
+            if last_measure != Some(slice.measure) {
+                bars.push(0);
+                last_measure = Some(slice.measure);
+            }
+            if slice.measure == moment {
+                at = bars.len() - 1;
+            }
+            let present = bars.last_mut().expect("a bar");
+            for note in &slice.notes {
+                *present |= 1 << pitch_class(note.tpc);
+            }
+        }
+        KeyFits::of_bars(&bars, at)
+    }
+
+    /// The fits given the pitch classes present in each bar heard, as bit sets, the moment's bar being `at`.
+    pub fn of_bars(bars: &[u16], at: usize) -> KeyFits {
+        let (stay, change) = (STAY.ln(), ((1.0 - STAY) / (KEYS - 1) as f64).ln());
+        let generated = |present: u16| -> [f64; KEYS] {
+            std::array::from_fn(|key| {
+                let profile = if key % 2 == 1 { &MINOR_PROFILE } else { &MAJOR_PROFILE };
+                let tonic = key / 2;
+                (0..12)
+                    .map(|pc| {
+                        let p = profile[(pc + 12 - tonic) % 12];
+                        if present & (1 << pc) != 0 { p.ln() } else { (1.0 - p).ln() }
+                    })
+                    .sum()
+            })
+        };
+        let step = |before: &[f64; KEYS], here: &[f64; KEYS]| -> [f64; KEYS] {
+            let best = before.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            std::array::from_fn(|key| here[key] + (before[key] + stay).max(best + change))
+        };
+        let mut forward = generated(bars[0]);
+        for &present in &bars[1..=at] {
+            forward = step(&forward, &generated(present));
+        }
+        let mut backward = [0.0; KEYS];
+        for &present in bars[at + 1..].iter().rev() {
+            let ahead = generated(present);
+            let through: [f64; KEYS] = std::array::from_fn(|key| ahead[key] + backward[key]);
+            backward = step(&through, &[0.0; KEYS]);
+        }
+        KeyFits { fits: std::array::from_fn(|key| forward[key] + backward[key]), bars: (at + 1, bars.len()) }
+    }
+
+    fn of_key(&self, label: &Label) -> f64 {
+        self.fits[key_index(pitch_class(label.key.tonic), label.key.mode)]
+    }
+}
+
+/// Finds how likely the analysis of the bars heard that puts the reading's key at the moment's bar is: the finding
+/// and the quantity by which `KEY_FIT` decides, from the same code.
+pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
+    Standing {
+        comparison: KEY_FIT.id,
+        kind: "key_fit",
+        notes: vec![],
+        outside: vec![],
+        fit: Some(keys.of_key(label)),
+        bars: Some(keys.bars),
+    }
+}
+
 /// Finds which notes of the beat the reading hears outside its chord: the finding and the quantity by which
 /// `CHORD_TONES` decides, from the same code.
 pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
@@ -119,17 +281,22 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         kind: "chord_tones",
         notes: notes.notes.iter().map(|&n| crate::pitch::tpc_name(n)).collect(),
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
+        fit: None,
+        bars: None,
     }
 }
 
 /// How a reading stands on each comparison, in the order they decide.
-pub fn standings(notes: &BeatNotes, label: &Label) -> Vec<Standing> {
-    vec![chord_tones(notes, label)]
+pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
+    vec![chord_tones(&moment.notes, label), key_fit(&moment.keys, label)]
 }
 
 /// Which of two standings on one comparison it prefers: `Less` where the first comes first.
 fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
-    a.outside.len().cmp(&b.outside.len())
+    match (a.fit, b.fit) {
+        (Some(a), Some(b)) => b.total_cmp(&a),
+        _ => a.outside.len().cmp(&b.outside.len()),
+    }
 }
 
 /// Which of two readings the comparisons put first, from their standings: the first comparison that tells them
@@ -153,9 +320,10 @@ pub fn ordered<T>(heard: &Heard, offered: Vec<T>, label: impl Fn(&T) -> Label) -
     if offered.len() < 2 {
         return offered;
     }
-    let notes = BeatNotes::of(heard);
+    let _ordering = crate::engine::unscored::ordering();
+    let moment = Moment::of(heard);
     let mut standing: Vec<(Vec<Standing>, T)> =
-        offered.into_iter().map(|item| (standings(&notes, &label(&item)), item)).collect();
+        offered.into_iter().map(|item| (standings(&moment, &label(&item)), item)).collect();
     standing.sort_by(|(a, _), (b, _)| compare(a, b));
     standing.into_iter().map(|(_, item)| item).collect()
 }
@@ -192,6 +360,42 @@ mod tests {
         order.sort_by(|&a, &b| compare(&standing[a], &standing[b]));
         assert_eq!(order, [2, 1, 0]);
         assert_eq!(deciding(&standing[2], &standing[1]).map(|s| s.comparison), Some(CHORD_TONES.id));
+    }
+
+    /// Bars of C major, then G major's dominant seventh, then C major again: C major fits best at the second bar,
+    /// heard in the light of the third, though D, F and B alone fit G major too; heard up to the second bar alone,
+    /// C major still comes first, since the key stays unless the notes call for a change.
+    #[test]
+    fn the_key_that_best_accounts_for_the_bars_heard_comes_first() {
+        let bar = |names: &[&str]| names.iter().fold(0u16, |set, n| set | 1 << pitch_class(tpc(n)));
+        let (c, g7) = (bar(&["C", "E", "G"]), bar(&["G", "B", "D", "F"]));
+        let in_key = |tonic: &str, mode: Mode| {
+            Label::new(Key::new(tpc(tonic), mode), None, Chord::new(tpc("G"), Quality::Major), tpc("G"))
+        };
+        let (c_major, g_major, a_minor) =
+            (in_key("C", Mode::Major), in_key("G", Mode::Major), in_key("A", Mode::Minor));
+        for fits in [KeyFits::of_bars(&[c, g7, c], 1), KeyFits::of_bars(&[c, g7], 1)] {
+            let stand = |l: &Label| vec![key_fit(&fits, l)];
+            assert_eq!(compare(&stand(&c_major), &stand(&g_major)), std::cmp::Ordering::Less);
+            assert_eq!(compare(&stand(&c_major), &stand(&a_minor)), std::cmp::Ordering::Less);
+        }
+        assert_eq!(KeyFits::of_bars(&[c, g7, c], 1).bars, (2, 3));
+    }
+
+    /// The chord tones decide before the key: a reading in the likelier key that hears more notes outside its chord
+    /// comes after one in a less likely key that hears fewer.
+    #[test]
+    fn the_chord_tones_decide_before_the_key() {
+        let notes = BeatNotes::of_notes(&[tpc("F#"), tpc("A"), tpc("D")]);
+        let fits = KeyFits::of_bars(&[1 << pitch_class(tpc("G")) | 1 << pitch_class(tpc("D"))], 0);
+        let moment = Moment { notes, keys: fits };
+        let five = label("D", Quality::Major, "F#");
+        let four = label("C", Quality::Major, "E");
+        let in_d =
+            Label::new(Key::new(tpc("D"), Mode::Major), None, Chord::new(tpc("D"), Quality::Major), tpc("D"));
+        assert_eq!(compare(&standings(&moment, &five), &standings(&moment, &four)), std::cmp::Ordering::Less);
+        let (a, b) = (standings(&moment, &five), standings(&moment, &in_d));
+        assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(KEY_FIT.id));
     }
 
     /// A note enharmonic with a member counts as that member, and readings no comparison tells apart keep their order.

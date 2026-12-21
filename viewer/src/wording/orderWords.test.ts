@@ -52,3 +52,33 @@ test("tells apart readings that hear different notes outside the chord, and coun
 test("says nothing of the order where one reading is offered", () => {
   expect(textsOf([standing("V6", [])])).toEqual([]);
 });
+
+/** An offer of `figure` in `key` that hears A outside its chord, its key fitting the bars heard as `fit` says. */
+function keyed(key: string, figure: string, fit: number): JointOffer {
+  return offer(key, figure, {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes: NOTES, outside: ["A"] },
+      { comparison: "order.key_fit", kind: "key_fit", fit, bars: [3, 4] },
+    ],
+  });
+}
+
+test("says which keys fit the bars heard best where readings take in the same notes", () => {
+  const offers = [
+    keyed("G", "V", -10),
+    keyed("e", "VII", -14),
+    keyed("D", "I", -20),
+    keyed("D", "I7", -20),
+  ];
+  expect(textsOf(offers)).toEqual([
+    "On this beat F♯, A and D sound.",
+    "Heard as V in G, VII in e, I in D or I⁷ in D, A is a note outside the chord.",
+    "Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each bar heard so far, and letting the key change only where the notes give strong reason, G major fits best, then E minor and D major, in that order.",
+    "Readings that take in the same number of these notes, in the same key, are listed in the order in which they were found, which says nothing about which is likelier.",
+  ]);
+});
+
+test("says nothing of keys where the notes alone decide", () => {
+  const texts = textsOf([standing("V6", []), keyed("e", "VII", -14)]);
+  expect(texts.some((text) => text.includes("fits best"))).toBe(false);
+});
