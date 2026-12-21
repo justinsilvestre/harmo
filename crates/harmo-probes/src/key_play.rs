@@ -24,6 +24,9 @@ pub struct Tallies {
     pub kinds: BTreeMap<String, u64>,
     /// The first frame of each stretch out of play, with its key, the label there and the kind.
     pub places: Vec<Place>,
+    /// Of the frames out of play, those where the expert's key is on the home key's tonic, the key the opening
+    /// settled on, while the key the walk holds is another: a return home not heard as one, by what took it out.
+    pub home: BTreeMap<String, u64>,
 }
 
 /// A stretch out of play: the piece, its first frame, the expert's key, the label there, the kind, and where a
@@ -39,6 +42,9 @@ pub fn probe(pieces: &[BenchPiece]) -> Tallies {
             *sum.kinds.entry(kind).or_default() += n;
         }
         sum.places.extend(part.places);
+        for (kind, n) in part.home {
+            *sum.home.entry(kind).or_default() += n;
+        }
     }
     sum
 }
@@ -53,6 +59,7 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
     let mut was_out = false;
     let mut run_start = 0;
     let mut area_start: Option<(Key, usize)> = None;
+    let mut home: Option<Key> = None;
     for frame in 0..labels.len() {
         let Some(label) = labels[frame] else { continue };
         tallies.frames += 1;
@@ -70,21 +77,29 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
                 before.settle(&piece.slices, at[frame], run_start)
             };
             if before.holds(label.key) && !after.holds(label.key) {
-                reason = removal(&before, &after);
+                reason = removal(&before, &after, label.key);
                 removed_at = Some((frame, label));
             } else if !after.holds(label.key) && !before.holds(label.key) && !was_out {
                 reason = format!("not brought into play: {}", kind_of(&before, &label));
                 removed_at = None;
             }
             play = Some(after);
+            if home.is_none() && !after.opening {
+                home = Some(after.established);
+            }
         }
         let out = play.is_some_and(|p| !p.opening && !p.holds(label.key));
         if out {
             let since = frame - area_start.map_or(frame, |(_, start)| start);
             let when = if since < 64 { "within 8 qn of the expert's change" } else { "later in the area" };
             *tallies.kinds.entry(format!("{when}: {reason}")).or_default() += 1;
+            let home_return = home.is_some_and(|home| home.tonic == label.key.tonic);
+            if home_return {
+                *tallies.home.entry(format!("{when}: {reason}")).or_default() += 1;
+            }
             if !was_out {
-                tallies.places.push((piece_index, frame, label.key, label, reason.clone(), removed_at));
+                let kind = if home_return { format!("home: {reason}") } else { reason.clone() };
+                tallies.places.push((piece_index, frame, label.key, label, kind, removed_at));
             }
         }
         was_out = out;
@@ -112,12 +127,19 @@ fn segment_of(label: Label, start: usize, slices: &[Slice]) -> KeySegment {
 }
 
 /// Names the event that took a key out of play between two moments.
-fn removal(before: &KeyPlay, after: &KeyPlay) -> String {
+fn removal(before: &KeyPlay, after: &KeyPlay, key: Key) -> String {
+    use harmo::memory::key::play::Tonicized;
+    let lapses = before.locals.each().any(|(local, stage)| {
+        local.is_some_and(|local| local.tonic == key.tonic) && stage == Tonicized::AtResolution
+    });
     if after.established.tonic != before.established.tonic {
         return "the key before dropped by a cadence in the local key".into();
     }
     match after.in_play() {
         Some(_) => "the local key replaced by a third key".into(),
+        None if lapses && after.established == before.established => {
+            "the applied chord's goal lapsed after its resolution".into()
+        }
         None if before.in_play().is_some() && after.established == before.established => {
             "the local key's span ended (the music went on in the key held)".into()
         }
@@ -155,6 +177,13 @@ pub fn print(tallies: &Tallies) {
     println!("labelled frames: {}", tallies.frames);
     println!("main expert's key out of play: {:.2}% of frames", share(out));
     let mut kinds: Vec<_> = tallies.kinds.iter().collect();
+    kinds.sort_by_key(|(_, n)| std::cmp::Reverse(**n));
+    for (kind, n) in kinds {
+        println!("  {kind}: {:.2}%", share(*n));
+    }
+    let home: u64 = tallies.home.values().sum();
+    println!("of which the expert's key is the home key, another key held: {:.2}% of frames", share(home));
+    let mut kinds: Vec<_> = tallies.home.iter().collect();
     kinds.sort_by_key(|(_, n)| std::cmp::Reverse(**n));
     for (kind, n) in kinds {
         println!("  {kind}: {:.2}%", share(*n));
