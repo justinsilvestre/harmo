@@ -38,6 +38,7 @@ use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
+use std::sync::OnceLock;
 
 /// How far past the slice it judges a rule may hear, in quarter notes.
 const LOOK_AHEAD: f64 = 2.0;
@@ -107,18 +108,39 @@ impl SignChecks for Vec<(SignTest, bool)> {
 pub fn sign_of(
     held: Option<Key>,
     previous: Option<Reading>,
-    (next, bass): (&Reading, Tpc),
+    next: (&Reading, Tpc),
     (slices, index): (&[Slice], usize),
 ) -> Option<Sign> {
-    sign_found(held, previous, (next, bass), (slices, index), &mut Unheard)
+    sign_of_heard(held, previous, next, (slices, index, &NotesAhead::default()))
+}
+
+/// Returns what `sign_of` returns, reading the notes ahead of the slice from `ahead`, which must have been read at
+/// this slice only, so that the tests made at one slice follow each line once.
+pub fn sign_of_heard(
+    held: Option<Key>,
+    previous: Option<Reading>,
+    next: (&Reading, Tpc),
+    heard: (&[Slice], usize, &NotesAhead),
+) -> Option<Sign> {
+    sign_tested(held, previous, next, heard, &mut Unheard)
 }
 
 /// Returns what `sign_of` returns, telling `checks` each test it makes and whether it passed.
 pub fn sign_found<R: SignChecks>(
     held: Option<Key>,
     previous: Option<Reading>,
-    (next, bass): (&Reading, Tpc),
+    next: (&Reading, Tpc),
     (slices, index): (&[Slice], usize),
+    checks: &mut R,
+) -> Option<Sign> {
+    sign_tested(held, previous, next, (slices, index, &NotesAhead::default()), checks)
+}
+
+fn sign_tested<R: SignChecks>(
+    held: Option<Key>,
+    previous: Option<Reading>,
+    (next, bass): (&Reading, Tpc),
+    (slices, index, ahead): (&[Slice], usize, &NotesAhead),
     checks: &mut R,
 ) -> Option<Sign> {
     let mut check = |test: SignTest, passed: bool| {
@@ -134,11 +156,11 @@ pub fn sign_found<R: SignChecks>(
     if key == held {
         return Some(Sign::Held);
     }
-    let diatonic_new = is_diatonic_chord(chord, key);
-    let diatonic_old = is_diatonic_chord(chord, held);
-    if !check(SignTest::ForeignSounds, sounds_foreign_members(chord, held, slices, index)) {
+    if !check(SignTest::ForeignSounds, sounds_foreign_members_ahead(chord, held, (slices, index), ahead)) {
         return None;
     }
+    let diatonic_new = is_diatonic_chord(chord, key);
+    let diatonic_old = is_diatonic_chord(chord, held);
     if check(SignTest::PointOfModulation, diatonic_new && points_from(chord, held, key)) {
         return Some(Sign::PointOfModulation);
     }
@@ -213,25 +235,88 @@ pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: 
         return true;
     }
     let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
-    let counts = |at: usize, note: &SliceNote| !is_bare_chromatic_tone(chord, (slices, at), note, end);
+    let counts = |at: usize, note: &SliceNote| {
+        let is_chromatic = || is_chromatic_line_tone(slices, (at, note), end);
+        !is_bare(chord, (&slices[at], note), is_chromatic)
+    };
     let heard = ahead.flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
     foreign.all(|member| heard.clone().any(|(at, note)| note.tpc == member && counts(at, note)))
 }
 
-/// Reports whether a note is a chromatic passing or neighbor tone in its line, heard up to `until`, with no other
-/// member of the chord sounding beside it: "nonessential chromaticism", which leaves the harmony as it is, against
-/// the A♯s that "belong to an F♯ major triad" (Kostka, Payne and Almén 2023, pp. 255–256). Such a note is no
-/// accidental of the chord.
-fn is_bare_chromatic_tone(
+/// Returns what `sounds_foreign_members` returns, reading the notes ahead of the slice from `ahead`.
+fn sounds_foreign_members_ahead(
     chord: Chord,
-    (slices, at): (&[Slice], usize),
-    note: &SliceNote,
-    until: f64,
+    held: Key,
+    (slices, index): (&[Slice], usize),
+    ahead: &NotesAhead,
 ) -> bool {
-    let line = crate::rules::chord::nonchord_tone::NoteLine::heard_until(slices, at, note, until);
+    if slices.get(index).is_none() {
+        return false;
+    }
+    let mut foreign = chord.members().filter(|&member| !held.is_scale_tone(member)).peekable();
+    if foreign.peek().is_none() {
+        return true;
+    }
+    let counts = |note: &NoteAhead| !is_bare_chromatic_tone(chord, (slices, index), note);
+    foreign.all(|member| ahead.spelled(slices, index, member).iter().any(counts))
+}
+
+/// The notes that sound from a slice up to the look-ahead, by spelling, found once when first needed, each with
+/// whether its line makes it a chromatic passing or neighbor tone, found once when first asked.
+#[derive(Default)]
+pub struct NotesAhead {
+    heard: OnceLock<Vec<NoteAhead>>,
+}
+
+/// A note heard within the look-ahead: the slice where it sounds, the note, and whether its line, heard up to the
+/// look-ahead, makes it a chromatic passing or neighbor tone.
+struct NoteAhead {
+    at: usize,
+    note: SliceNote,
+    chromatic: OnceLock<bool>,
+}
+
+impl NotesAhead {
+    /// Returns the notes spelled `tpc` heard from slice `index` up to the look-ahead.
+    fn spelled(&self, slices: &[Slice], index: usize, tpc: Tpc) -> &[NoteAhead] {
+        let heard = self.heard.get_or_init(|| {
+            let end = slices[index].start + LOOK_AHEAD;
+            let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
+            let heard = ahead.flat_map(|at| slices[at].notes.iter().map(move |note| (at, *note)));
+            let mut heard: Vec<NoteAhead> =
+                heard.map(|(at, note)| NoteAhead { at, note, chromatic: OnceLock::new() }).collect();
+            heard.sort_by_key(|ahead| ahead.note.tpc);
+            heard
+        });
+        let first = heard.partition_point(|ahead| ahead.note.tpc < tpc);
+        let past = heard.partition_point(|ahead| ahead.note.tpc <= tpc);
+        &heard[first..past]
+    }
+}
+
+/// Reports whether a note heard ahead of slice `index` is a bare chromatic tone of the chord (`is_bare`).
+fn is_bare_chromatic_tone(chord: Chord, (slices, index): (&[Slice], usize), ahead: &NoteAhead) -> bool {
+    let (at, note) = (ahead.at, &ahead.note);
+    let is_chromatic = || {
+        let until = slices[index].start + LOOK_AHEAD;
+        *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, (at, note), until))
+    };
+    is_bare(chord, (&slices[at], note), is_chromatic)
+}
+
+/// Reports whether a note is a chromatic passing or neighbor tone in its line (as `is_chromatic` tells), with no other
+/// member of the chord sounding beside it in its slice: "nonessential chromaticism", which leaves the harmony as it
+/// is, against the A♯s that "belong to an F♯ major triad" (Kostka, Payne and Almén 2023, pp. 255–256). Such a note
+/// is no accidental of the chord.
+fn is_bare(chord: Chord, (slice, note): (&Slice, &SliceNote), is_chromatic: impl FnOnce() -> bool) -> bool {
     let other_member =
         |other: &&SliceNote| other.tpc != note.tpc && chord.member_index_enharmonic(other.tpc).is_some();
-    line.is_chromatic_tone() && !slices[at].notes.iter().any(|other| other_member(&other))
+    is_chromatic() && !slice.notes.iter().any(|other| other_member(&other))
+}
+
+/// Reports whether a note is a chromatic passing or neighbor tone in its line, heard up to `until`.
+fn is_chromatic_line_tone(slices: &[Slice], (at, note): (usize, &SliceNote), until: f64) -> bool {
+    crate::rules::chord::nonchord_tone::NoteLine::heard_until(slices, at, note, until).is_chromatic_tone()
 }
 
 /// Reports whether, within the look-ahead, the key's leading tone sounds over its fifth degree in the bass.

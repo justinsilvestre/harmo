@@ -26,6 +26,7 @@ use super::record::{self, Resolved, Why};
 use super::{Ruled, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
+use crate::engine::fast_hash::FastHashMap;
 use crate::engine::search::listener::fires;
 use crate::pitch::pitch_class;
 use crate::rules::chord::contradiction::states_no_chord;
@@ -36,6 +37,7 @@ use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::lines::sounds_to_end;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
+use std::sync::{Arc, Mutex};
 
 /// What a note outside the chord is, as far as its line has been heard.
 enum Verdict {
@@ -129,6 +131,30 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
     Ok(kept)
 }
 
+/// The lines of the notes pending at one slice, each heard by the listener up to the look-ahead (`NoteLine::heard_by_listener`)
+/// and followed once when first needed, since the histories tested at a slice share their pending notes. It must
+/// be read at one slice only.
+#[derive(Default)]
+pub struct PendingLines {
+    found: Mutex<FastHashMap<(usize, usize), Arc<NoteLine>>>,
+}
+
+impl PendingLines {
+    /// Returns the line of a pending note, heard from slice `index`.
+    fn line(&self, slices: &[Slice], index: usize, pending: &Unresolved) -> Arc<NoteLine> {
+        let lock = || self.found.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        let at = (pending.onset, pending.note);
+        if let Some(line) = lock().get(&at) {
+            return Arc::clone(line);
+        }
+        let note = slices[pending.onset].notes[pending.note];
+        let until = slices[index].start + LOOK_AHEAD;
+        let line = Arc::new(NoteLine::heard_by_listener(slices, pending.onset, &note, until));
+        lock().insert(at, Arc::clone(&line));
+        line
+    }
+}
+
 /// Reports whether a chord, `chord`, may begin at slice `index` after a history whose chord held `before`, by the
 /// pedal points it held as not yet ended (`pedal_end`): one whose line leaves it at this slice ends without any chord
 /// agreeing with it, when a pedal "finally ends up as a chord tone when the harmony is once more in agreement with
@@ -136,11 +162,14 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
 /// have held. The chord beginning there agrees with it where it has the pedal's pitch class. A note whose line shows
 /// another kind, by which it would stand under the chord before, is no pedal that must end so: the next chord does
 /// not judge how the kinds of the chord before resolve.
-pub fn ends_pedals(slices: &[Slice], index: usize, before: &ChordListening, chord: Chord) -> bool {
-    let until = slices[index].start + LOOK_AHEAD;
+pub fn ends_pedals(
+    (slices, index, lines): (&[Slice], usize, &PendingLines),
+    before: &ChordListening,
+    chord: Chord,
+) -> bool {
     let left = before.unresolved().filter(|unresolved| unresolved.pedal).any(|pending| {
         let note = slices[pending.onset].notes[pending.note];
-        let line = NoteLine::heard_by_listener(slices, pending.onset, &note, until);
+        let line = lines.line(slices, index, &pending);
         let Some((slice, next)) = line.next_at else { return false };
         let class = note.midi.rem_euclid(12);
         let agrees = chord.members().any(|tpc| i32::from(pitch_class(tpc)) == class);
@@ -176,13 +205,12 @@ pub fn ends_pedals(slices: &[Slice], index: usize, before: &ChordListening, chor
 /// two tones (p. 187), and the chord does not give way before it reaches a member, of its own chord or, going on by
 /// step, of the next (`run_reaches`). A note whose leaving lies past the look-ahead still is not judged.
 pub fn ends_resolved(
-    slices: &[Slice],
-    index: usize,
+    (slices, index, lines): (&[Slice], usize, &PendingLines),
     before: &ChordListening,
     (chord, start): (Chord, usize),
     next: Chord,
 ) -> bool {
-    let owed = owed(slices, index, before, (chord, start), next);
+    let owed = owed((slices, index, lines), before, (chord, start), next);
     if owed.is_some() && fires::is_on() {
         fires::print("resolve_in_chord", slices[index].start, slices[index].start, None);
     }
@@ -192,20 +220,18 @@ pub fn ends_resolved(
 /// Returns the note outside a chord, `chord` begun at slice `start`, that owes a resolution within it where the next
 /// chord would begin at slice `index` (`ends_resolved`), as the trace tells it, with its kind, if its line shows one.
 pub fn owed(
-    slices: &[Slice],
-    index: usize,
+    (slices, index, lines): (&[Slice], usize, &PendingLines),
     before: &ChordListening,
     (chord, start): (Chord, usize),
     next: Chord,
 ) -> Option<crate::engine::search::listener::trace::Culprit> {
-    let until = slices[index].start + LOOK_AHEAD;
     let pending = before.unresolved().filter(|pending| !pending.awaits_next_chord && !pending.pedal);
     pending.into_iter().find_map(|pending| {
         let note = slices[pending.onset].notes[pending.note];
         if is_upper_pedal(slices, pending.onset, &note) {
             return None;
         }
-        let line = NoteLine::heard_by_listener(slices, pending.onset, &note, until);
+        let line = lines.line(slices, index, &pending);
         let kind = line.kind(pending.held_into_chord, false);
         owes(slices, (pending.onset, &line), kind, (chord, start, index), next).then_some(
             crate::engine::search::listener::trace::Culprit {

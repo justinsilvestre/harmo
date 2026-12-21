@@ -18,7 +18,7 @@ use crate::engine::search::proposals::Opening;
 use crate::engine::search::segment_extension::{held_bass_by_pitch_class, held_bass_into_another_chord};
 use crate::memory::key::play::{KeyPlay, KeysNow};
 use crate::rules::key::opening::rules_out_at;
-use crate::rules::key::sign::{SignTest, sign_found, sign_of};
+use crate::rules::key::sign::{SignTest, sign_found, sign_of_heard};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
@@ -168,12 +168,8 @@ impl Exits {
     fn ends_pedals(&self, position: usize, opened: &ChordSegment, moment: &Moment) -> bool {
         let Some(segment) = self.keys[position].segment.as_ref() else { return true };
         let listening = &segment.heard.listening;
-        crate::rules::chord::condition::unresolved::ends_pedals(
-            moment.slices,
-            moment.index,
-            listening,
-            opened.chord,
-        )
+        let heard = (moment.slices, moment.index, &self.pending_lines);
+        crate::rules::chord::condition::unresolved::ends_pedals(heard, listening, opened.chord)
     }
 
     /// Prints where a reading opens after an exit only because its history rehears its chord (`listener::rehear`).
@@ -189,8 +185,7 @@ impl Exits {
         let Some(segment) = self.keys[position].segment.as_ref() else { return true };
         let heard = &segment.heard;
         crate::rules::chord::condition::unresolved::ends_resolved(
-            moment.slices,
-            moment.index,
+            (moment.slices, moment.index, &self.pending_lines),
             &heard.listening,
             (heard.chord, heard.start as usize),
             next,
@@ -206,10 +201,8 @@ impl Exits {
         next: Chord,
     ) -> Option<crate::engine::search::listener::trace::Culprit> {
         let heard = &self.keys[position].segment.as_ref()?.heard;
-        let slices = moment.slices;
         crate::rules::chord::condition::unresolved::owed(
-            slices,
-            moment.index,
+            (moment.slices, moment.index, &self.pending_lines),
             &heard.listening,
             (heard.chord, heard.start as usize),
             next,
@@ -357,7 +350,8 @@ impl Exits {
         let exit = &self.keys[position];
         let previous = exit.segment.map(|s| s.reading());
         let signed = |held: Option<Key>| {
-            sign_of(held, previous, (&opening.reading, opening.bass), (moment.slices, moment.index)).is_some()
+            let heard = (moment.slices, moment.index, &self.notes_ahead);
+            sign_of_heard(held, previous, (&opening.reading, opening.bass), heard).is_some()
         };
         exit.keys_read().any(|held| signed(held.map(|held| held.key)))
     }

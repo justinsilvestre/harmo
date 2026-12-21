@@ -45,6 +45,10 @@ pub struct Exits {
     pub merge_classes: std::sync::OnceLock<crate::engine::parents::by_state::MergeClasses>,
     /// What tests of a sign that the history alone settles have found, by exit and what they read of the opening.
     pub settled_signs: crate::engine::parents::by_state::SettledSigns,
+    /// The notes heard from the slice up to the look-ahead, which the searches for a sign read.
+    pub notes_ahead: crate::rules::key::sign::NotesAhead,
+    /// The lines of the notes pending at the slice, which the tests of whether a chord may give way read.
+    pub pending_lines: crate::rules::chord::condition::unresolved::PendingLines,
     /// For each exit in `keys`, whether its history rehears its chord: the notes at the slice rule that chord out,
     /// so a new chord opens after it whatever the tests that keep a chord from giving way say
     /// (`listener::rehear`).
@@ -72,6 +76,8 @@ impl Exits {
             entries: std::sync::OnceLock::new(),
             merge_classes: std::sync::OnceLock::new(),
             settled_signs: Default::default(),
+            notes_ahead: Default::default(),
+            pending_lines: Default::default(),
             rehearing: Vec::new(),
         }
     }
