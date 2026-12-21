@@ -105,33 +105,3 @@ fn sounds(slice: &Slice, note: &SliceNote) -> bool {
 fn is_struck(slice: &Slice, note: &SliceNote) -> bool {
     slice.notes.iter().any(|n| is_same_sound(n, note) && n.attacked)
 }
-
-/// Returns the note of `note`'s line struck next after it stops, where the line rests while other voices sound on,
-/// for no longer than the note itself sounded: "a stream may contain two black squares that are separated by white
-/// squares (i.e., two notes separated by a rest)", since "streams often do contain rests", but "if the gap between
-/// one note and another is long enough, we will hear one stream ending and another one beginning" (Temperley 2001,
-/// pp. 97, 100). No length of gap is a boundary in itself; a gap counts by the notes around it (pp. 67–68), so the
-/// rest is measured against the note before it. Returns `Beyond` where the rest, no longer than the note so far,
-/// still goes on at `until`, and `Silence` where the line stops: it does not go on by then, or every voice rests.
-pub fn next_across_rest(slices: &[Slice], index: usize, note: &SliceNote, until: Offset) -> Adjacent {
-    let onset = onset_index(slices, index, note);
-    let Some(release) =
-        (index + 1..slices.len()).find(|&i| is_struck(&slices[i], note) || !sounds(&slices[i], note))
-    else {
-        return Adjacent::Silence;
-    };
-    let (end, length) = (slices[release].start, slices[release].start - slices[onset].start);
-    for (i, slice) in slices.iter().enumerate().skip(release) {
-        if slice.start - end > length + 1e-6 || slice.notes.is_empty() {
-            return Adjacent::Silence;
-        }
-        if slice.start > until {
-            return Adjacent::Beyond;
-        }
-        let candidates = slice.notes.iter().enumerate().filter(|(_, n)| is_same_line(n, note) && n.attacked);
-        if let Some(index) = nearest(candidates, note) {
-            return Adjacent::Note { slice: i, index };
-        }
-    }
-    Adjacent::Silence
-}

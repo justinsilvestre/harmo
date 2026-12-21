@@ -86,8 +86,6 @@ pub struct Culprit {
     /// How its line approaches it and leaves it, as far as the listener has heard.
     pub approach: Motion,
     pub departure: Motion,
-    /// Whether its line rests before the note it leaves to, across a rest no longer than the note.
-    pub rests: bool,
     pub why: NoKind,
 }
 

@@ -2,7 +2,7 @@
 //! chord", by where a kind comes), checked on the real score: a bass struck on a beat under other notes is no
 //! neighbor tone, appoggiatura, escape tone or incomplete neighbor, and an anticipation comes on a weaker beat than
 //! the note it moves to, after its chord has begun; a tone struck again at its own pitch while the chord goes on is
-//! the tone held on; and a line that rests for no longer than the note before it goes on across the rest. At each place the chord the rule takes away is not
+//! the tone held on. At each place the chord the rule takes away is not
 //! offered, and the chord the experts hear is. It reads the corpus in `data/` and passes without it.
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
@@ -21,8 +21,6 @@ const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
 const PRELUDE_20: &str = "keyboard-other-chopin-frederic-preludes-op-28-20";
 const MADRIGAL_4_5: &str = "early-choral-monteverdi-claudio-madrigals-book-4-05";
 const MADRIGAL_4_7: &str = "early-choral-monteverdi-claudio-madrigals-book-4-07";
-const QUARTET_59_3: &str = "quartets-beethoven-ludwig-van-op059-no3-1";
-const QUARTET_130: &str = "quartets-beethoven-ludwig-van-op130-1";
 
 /// Line-of-fifths spellings of the roots checked.
 const C: i32 = 0;
@@ -81,27 +79,6 @@ fn v_and_i_in_g_minor_are_offered_over_the_tones_struck_again_of_madrigal_4_7_m9
 fn iv_in_f_is_offered_before_the_passing_tone_struck_again_of_madrigal_4_5_m42() {
     let offered = offered(MADRIGAL_4_5, "44", ("42", 1.0));
     assert_eq!(offered.as_ref().map(|labels| names(labels, "F: IV")), Some(true));
-}
-
-/// Op. 59/3, i, mm. 106–108: G–B–D–F struck on m. 106, beat 1, then a lower line in eighths, each followed by an
-/// eighth rest: G3 on beat 2, A♭3 on beat 3, held, struck again, then A3, A♯3 and B3. Its A♭ does not stop: the line
-/// rests for no longer than the note and goes on (docs/design/listener-state.md, "A line that rests"), so the A♭ is
-/// a neighbor tone of G under the dominant seventh, and V7 in C major, the chord the expert hears, is offered.
-#[test]
-fn v7_in_c_is_offered_over_the_line_of_eighths_and_rests_of_op59_3_m106() {
-    let offered = offered(QUARTET_59_3, "110", ("106", 1.0));
-    assert_eq!(offered.as_ref().map(|labels| names(labels, "C: V7")), Some(true));
-}
-
-/// Op. 130, i, mm. 110–113: G major on the beats and the dominant seventh of G over C on the beats between, each
-/// struck for an eighth and followed by an eighth rest, the cello moving B2–C3–B2–C3. The C3 does not stop: its line
-/// rests for no longer than the note and goes on to B2, so it is a neighbor tone where a history hears the G major
-/// chord go on. The histories go on, and the D dominant seventh, the chord the expert hears as V7 in G major, is
-/// offered on m. 113, beat 2.
-#[test]
-fn the_d_dominant_seventh_is_offered_after_the_chords_and_rests_of_op130_m113() {
-    let offered = offered(QUARTET_130, "116", ("113", 2.0));
-    assert_eq!(offered.as_ref().map(|labels| has(labels, D, Quality::DominantSeventh)), Some(true));
 }
 
 /// Reports whether a reading offered is written `KEY: FIGURE`.
