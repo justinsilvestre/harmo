@@ -53,7 +53,7 @@ pub fn print_summary(headline: &Headline) {
 }
 
 /// Prints one table of every figure, with a column of changes and one of verdicts for each set named. Where a
-/// figure fails or is better in some set, a row beneath it gives its value before and after and its tolerance.
+/// figure fails or is better in some set, a row beneath it gives its value before and after.
 fn print_figures(headline: &Headline) {
     let columns = headline.sets.iter().flat_map(|(set, _)| [set.clone(), "verdict".to_string()]).collect();
     let mut table = Table::new("figure", columns);
@@ -86,10 +86,9 @@ fn add_check(table: &mut Table, headline: &Headline, (name, check): (&str, &'sta
             let change = values.as_ref().map_or("-".to_string(), |v| change_cell(v, column, decimals));
             cells.extend([change, judged.map_or(String::new(), |j| j.verdict.word().to_string())]);
             let notable = judged.filter(|j| matches!(j.verdict, Verdict::Fails | Verdict::Better));
-            let detail = notable.zip(values.as_ref()).map_or(String::new(), |(j, v)| {
-                let tolerance = j.tolerance.map_or(String::new(), |t| format!(", tol. {t:.decimals$}"));
-                before_after(v, column, decimals) + &tolerance
-            });
+            let detail = notable
+                .zip(values.as_ref())
+                .map_or(String::new(), |(_, v)| before_after(v, column, decimals));
             details.extend([detail, String::new()]);
         }
         table.row(&format!("{name}, {layer}").replace(", share", ""), cells);
@@ -207,15 +206,7 @@ mod tests {
 
     fn judged(set: &str, verdict: Verdict) -> Judged {
         let change = Interval { change: -1.0, low: -2.0, high: -0.5 };
-        Judged {
-            set: set.to_string(),
-            check: &CHECKS[0],
-            column: 0,
-            change,
-            tolerance: None,
-            verdict,
-            earned: None,
-        }
+        Judged { set: set.to_string(), check: &CHECKS[0], column: 0, change, verdict, earned: None }
     }
 
     #[test]
