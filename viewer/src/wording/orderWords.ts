@@ -7,7 +7,7 @@ import { keyWords } from "./keyWords";
 /** The comparison of the notes each reading hears as chord tones (`order.chord_tones`). */
 const CHORD_TONES = "order.chord_tones";
 
-/** The comparison of how well each reading's key fits the bars heard (`order.key_fit`). */
+/** The comparison of how well each reading's key fits the music heard (`order.key_fit`). */
 const KEY_FIT = "order.key_fit";
 
 /** The comparison of the members of each reading's chord that do not sound (`order.complete`). */
@@ -22,7 +22,7 @@ const PROGRESSION = "order.progression";
 /**
  * Says why the readings offered come in the order they do: the notes sounding on the beat, and for each reading,
  * in order, which of them it hears outside its chord; readings that hear the same notes outside it share a sentence,
- * at the place of the first of them. Where readings that take in the same notes are in different keys, says which keys fit the bars
+ * at the place of the first of them. Where readings that take in the same notes are in different keys, says which keys fit the music
  * heard best, in order. Where readings that take in the same notes in the same key differ in how many of their chord's
  * notes sound, says which notes of their chord each lacks. Then gives the rank of each reading, readings that the
  * comparisons do not tell apart sharing one, and says that those are equally likely by the comparisons.
@@ -187,11 +187,11 @@ function namedAndCounted(names: string[]): string[] {
 }
 
 /**
- * Where readings that take in the same notes are in different keys, says that those in the key that fits the bars
+ * Where readings that take in the same notes are in different keys, says that those in the key that fits the music
  * heard best come first, and names the keys of the readings offered from the best fit down: "Among readings that
  * take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of
- * each bar heard so far, and letting the key change only where the notes give strong reason, G major fits best,
- * then E minor."
+ * each half bar heard so far (each bar where the bar has two or three beats), and letting the key change only where
+ * the notes give strong reason, G major fits best, then E minor."
  */
 function keySentence(
   input: ExplanationInput,
@@ -222,7 +222,7 @@ function keySentence(
   const offers = input.offers.map((_, offer) => offer);
   const principle = input.principle?.(KEY_FIT, "key_fit");
   return {
-    text: `Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each bar heard so far, and letting the key change only where the notes give strong reason, ${order}.`,
+    text: `Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats), and letting the key change only where the notes give strong reason, ${order}.`,
     sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: KEY_FIT })),
     notes: [],
     why: principle ? { ...principle, rule: KEY_FIT } : undefined,

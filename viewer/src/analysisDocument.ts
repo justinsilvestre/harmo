@@ -233,8 +233,8 @@ export interface JointOffer {
  * What a comparison that orders the readings offered found in one reading (`offers::order`). For
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
  * chord; the reading that hears fewer outside its chord comes first. For `order.key_fit`, the log probability of the
- * likeliest analysis of the bars heard that puts the reading's key at the moment's bar, and those bars (the moment's,
- * counted from 1, and the number heard); the likelier comes first. For `order.complete`, the members of the reading's
+ * likeliest analysis of the music heard that puts the reading's key at the moment's segment, and those segments (the
+ * moment's, counted from 1, and the number heard); the likelier comes first. For `order.complete`, the members of the reading's
  * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.progression`, the root of
  * the chord heard just before the reading's chord that lies closest to its root, and how many fifths lie between them;
  * the reading whose root lies fewer fifths away comes first, and one with no chord heard before it comes last. For
@@ -250,7 +250,7 @@ export interface Standing {
   outside?: string[];
   missing?: string[];
   fit?: number;
-  bars?: [number, number];
+  segments?: [number, number];
   before?: string;
   fifths?: number;
   lowest?: string;
