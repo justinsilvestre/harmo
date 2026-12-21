@@ -48,18 +48,24 @@ pub struct KeyPlay {
 }
 
 /// The local tonics a listener holds possible within the key established (docs/design/listener-state.md, decision
-/// 18): each a key with how far the music has gone past the applied chord that brought it in, or no local tonic.
-/// One history holds one of them; histories that otherwise leave the same state hold them as one set (`search::listener::merge`).
+/// 18), at two levels: a region, a key the music has turned to, and a chord tonicized, the goal of an applied
+/// chord, heard within the region where there is one and otherwise within the key established, with how far the
+/// music has gone past the applied chord. Each level may also be empty. One history holds one region and one chord
+/// tonicized; histories that otherwise leave the same state hold them as one set (`search::listener::merge`), each
+/// region possible with each chord tonicized possible.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Locals {
-    /// Whether no local tonic is one of the possibilities.
+    /// Whether no region is one of the possibilities.
     none: bool,
-    /// The keys possible, one bit per key (`bit`), for each stage of `Tonicized`, in `STAGES` order.
-    keys: [u128; 4],
+    /// The regions possible, one bit per key (`bit`).
+    regions: u128,
+    /// Whether no chord tonicized is one of the possibilities.
+    no_goal: bool,
+    /// The chords tonicized possible, one bit per key, for each stage of `Tonicized` past `No`, in `STAGES` order.
+    goals: [u128; 3],
 }
 
-const STAGES: [Tonicized; 4] =
-    [Tonicized::No, Tonicized::AtApplied, Tonicized::AtResolution, Tonicized::AtSixFour];
+const STAGES: [Tonicized; 3] = [Tonicized::AtApplied, Tonicized::AtResolution, Tonicized::AtSixFour];
 
 /// The lowest tonic a local key may have on the line of fifths; the keys reach 64 fifths above it.
 const LOWEST_TONIC: i32 = -32;
@@ -84,78 +90,118 @@ fn set_bits(mut mask: u128) -> impl Iterator<Item = u32> {
     })
 }
 
+/// The index of a stage past `No` in `STAGES`.
+fn stage_index(stage: Tonicized) -> usize {
+    STAGES.iter().position(|&s| s == stage).expect("a chord tonicized is past its applied chord's start")
+}
+
 impl Locals {
     /// No local tonic.
     pub fn none() -> Locals {
-        Locals { none: true, keys: [0; 4] }
+        Locals { none: true, regions: 0, no_goal: true, goals: [0; 3] }
     }
 
-    /// One possibility: the local tonic, or none, and how far the music has gone past its applied chord.
-    pub fn one(local: Option<Key>, tonicized: Tonicized) -> Locals {
-        let Some(key) = local else { return Locals::none() };
-        let mut keys = [0; 4];
-        keys[tonicized as usize] = bit(key);
-        Locals { none: false, keys }
+    /// One possibility: the region or none, and the chord tonicized or none with how far the music has gone past
+    /// its applied chord.
+    pub fn one(region: Option<Key>, goal: Option<Key>, tonicized: Tonicized) -> Locals {
+        let mut goals = [0; 3];
+        if let Some(goal) = goal {
+            goals[stage_index(tonicized)] = bit(goal);
+        }
+        Locals { none: region.is_none(), regions: region.map_or(0, bit), no_goal: goal.is_none(), goals }
     }
 
-    /// Every possibility, a local tonic or none, with how far the music has gone past its applied chord.
+    /// The regions possible, or none.
+    fn regions(self) -> impl Iterator<Item = Option<Key>> {
+        self.none.then_some(None).into_iter().chain(set_bits(self.regions).map(|i| Some(key_of(i))))
+    }
+
+    /// The chords tonicized possible, or none, each with how far the music has gone past its applied chord.
+    fn goals(self) -> impl Iterator<Item = (Option<Key>, Tonicized)> {
+        let none = self.no_goal.then_some((None, Tonicized::No));
+        let goals = STAGES
+            .into_iter()
+            .enumerate()
+            .flat_map(move |(i, stage)| set_bits(self.goals[i]).map(move |bit| (Some(key_of(bit)), stage)));
+        none.into_iter().chain(goals)
+    }
+
+    /// Every possibility as one history holds it: a region or none, with a chord tonicized or none.
+    fn pairs(self) -> impl Iterator<Item = (Option<Key>, Option<Key>, Tonicized)> {
+        self.regions().flat_map(move |region| self.goals().map(move |(goal, stage)| (region, goal, stage)))
+    }
+
+    /// Every local tonic possible, with how far the music has gone past its applied chord: each region, held with
+    /// `Tonicized::No`, then each chord tonicized; and `None` where neither level need hold a key.
     pub fn each(self) -> impl Iterator<Item = (Option<Key>, Tonicized)> {
-        let none = self.none.then_some((None, Tonicized::No));
-        let keys = STAGES.into_iter().flat_map(move |stage| {
-            let mask = self.keys[stage as usize];
-            set_bits(mask).map(move |i| (Some(key_of(i)), stage))
-        });
-        none.into_iter().chain(keys)
+        let none = (self.none && self.no_goal).then_some((None, Tonicized::No));
+        let regions = set_bits(self.regions).map(|i| (Some(key_of(i)), Tonicized::No));
+        let goals = self.goals().filter(|(goal, _)| goal.is_some());
+        none.into_iter().chain(regions).chain(goals)
     }
 
-    /// The keys possible, each once.
+    /// The keys possible at either level, each once.
     pub fn keys(self) -> impl Iterator<Item = Key> {
-        let mask = self.keys.iter().fold(0, |mask, keys| mask | keys);
+        let mask = self.goals.iter().fold(self.regions, |mask, keys| mask | keys);
         set_bits(mask).map(key_of)
+    }
+
+    /// The regions possible, each once.
+    pub fn region_keys(self) -> impl Iterator<Item = Key> {
+        set_bits(self.regions).map(key_of)
     }
 
     /// The possibilities of either.
     pub fn union(self, other: Locals) -> Locals {
-        let keys = [0, 1, 2, 3].map(|i| self.keys[i] | other.keys[i]);
-        Locals { none: self.none || other.none, keys }
+        let goals = [0, 1, 2].map(|i| self.goals[i] | other.goals[i]);
+        Locals {
+            none: self.none || other.none,
+            regions: self.regions | other.regions,
+            no_goal: self.no_goal || other.no_goal,
+            goals,
+        }
     }
 
-    /// Whether a key on the tonic is possible.
+    /// Whether a key on the tonic is possible at either level.
     pub fn has_tonic(self, tonic: crate::pitch::Tpc) -> bool {
         self.keys().any(|key| key.tonic == tonic)
     }
 
-    /// Whether no local tonic is possible.
+    /// Whether holding no local tonic at either level is possible.
     pub fn may_be_none(self) -> bool {
-        self.none
+        self.none && self.no_goal
     }
 
     /// The local tonic where it is the only possibility; none where there are several or no local tonic is one.
     pub fn only(self) -> Option<Key> {
         let mut keys = self.keys();
         let first = keys.next()?;
-        (keys.next().is_none() && !self.none).then_some(first)
+        (keys.next().is_none() && !self.may_be_none()).then_some(first)
     }
 }
 
-/// The keys in play for a listener who holds one local tonic possible, or none: what the events of
-/// `rules::key::in_play` read.
+/// The keys in play for a listener who holds one region and one chord tonicized possible, or none at either level:
+/// what the events of `rules::key::in_play` read.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 struct One {
     /// The key established, or the opening reading while `opening` holds.
     established: Key,
-    /// Another key in play as a local tonic, unconfirmed.
+    /// A key the music has turned to, heard within the key established, unconfirmed: the region.
     in_play: Option<Key>,
+    /// The goal of an applied chord, a chord tonicized within the region, or within the key established where no
+    /// region is held. It replaces neither.
+    goal: Option<Key>,
     /// Whether the key established is still an opening reading that no sign has settled.
     opening: bool,
-    /// Whether a cadence in the key in play has arrived and whether it ends a group is not yet heard: the
+    /// Whether a cadence in a local tonic has arrived and whether it ends a group is not yet heard: the
     /// question of "I–V–I as a cadence or a prolonged tonic" held open (docs/design/listener-state.md,
-    /// decision 15), with the key established still held as the key a return goes back to.
+    /// decision 15), with the key established still held as the key a return goes back to. The cadence is in the
+    /// chord tonicized where one is held, and otherwise in the region (`cadence_key`).
     cadence_open: bool,
     /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
     /// listeners apart who hear the same chord.
     lead: Option<Lead>,
-    /// Where an applied chord brought the key in play in, how far the music has gone past it.
+    /// How far the music has gone past the applied chord that brought the chord tonicized in.
     tonicized: Tonicized,
 }
 
@@ -228,10 +274,10 @@ impl KeyPlay {
     /// play").
     pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
         let KeyPlay { established, opening, cadence_open, lead, .. } = self;
-        let one = |(in_play, tonicized)| {
-            One { established, in_play, opening, cadence_open, lead, tonicized }.after(segment, slices)
+        let one = |(in_play, goal, tonicized)| {
+            One { established, in_play, goal, opening, cadence_open, lead, tonicized }.after(segment, slices)
         };
-        let after: Vec<One> = self.locals.each().map(one).collect();
+        let after: Vec<One> = self.locals.pairs().map(one).collect();
         let settles = |one: &&One| (one.cadence_open && !cadence_open) || one.established != established;
         if let Some(settled) = after.iter().find(settles) {
             return settled.play();
@@ -249,11 +295,11 @@ impl KeyPlay {
     /// possibility (`One::settle`).
     pub fn settle(self, slices: &[Slice], at: usize, chord_start: usize) -> KeyPlay {
         let KeyPlay { established, opening, cadence_open, lead, .. } = self;
-        let settled = |(in_play, tonicized)| {
-            let one = One { established, in_play, opening, cadence_open, lead, tonicized };
+        let settled = |(in_play, goal, tonicized)| {
+            let one = One { established, in_play, goal, opening, cadence_open, lead, tonicized };
             one.settle(slices, at, chord_start).play()
         };
-        let mut each = self.locals.each().map(settled);
+        let mut each = self.locals.pairs().map(settled);
         let first = each.next().unwrap_or(self);
         each.fold(first, |play, other| KeyPlay { locals: play.locals.union(other.locals), ..play })
     }
@@ -266,8 +312,13 @@ impl KeyPlay {
 
 impl One {
     fn play(&self) -> KeyPlay {
-        let One { established, in_play, opening, cadence_open, lead, tonicized } = *self;
-        KeyPlay { established, locals: Locals::one(in_play, tonicized), opening, cadence_open, lead }
+        let One { established, in_play, goal, opening, cadence_open, lead, tonicized } = *self;
+        KeyPlay { established, locals: Locals::one(in_play, goal, tonicized), opening, cadence_open, lead }
+    }
+
+    /// The local tonic a cadence open is in: the chord tonicized where one is held, else the region.
+    fn cadence_key(&self) -> Option<Key> {
+        self.goal.or(self.in_play)
     }
 }
 
@@ -302,16 +353,21 @@ impl One {
             trace::settle_way(at, before.established, Settle::TonicAfterDominant);
         }
         play.opening &= !settled;
-        let (held, local) = (before.established, before.in_play);
-        let own_tonic = local.is_some_and(|local| is_local_tonic(&heard, local));
+        let (held, region, goal) = (before.established, before.in_play, before.goal);
+        let own = |key: Option<Key>| key.is_some_and(|key| is_local_tonic(&heard, key));
+        let own_tonic = own(region) || own(goal);
         // The key on a minor key's lowered seventh is a sign against a minor key heard as a key; an opening reading
         // is only a scale that holds the notes, both forms of its sixth and seventh degrees among them.
         let opening_subtonic = |sign: &(Key, Sign)| before.opening && sign.1 == Sign::Subtonic;
-        let sign = sign_of_new_key(held, local, before.lead, &heard)
+        let locals: Vec<Key> = [region, goal].into_iter().flatten().collect();
+        let sign = sign_of_new_key(held, &locals, before.lead, &heard)
             .filter(|sign| !own_tonic && !opening_subtonic(sign));
-        let sign = match (sign, local) {
-            (Some((goal, Sign::Applied)), Some(local)) if keeps_dominant_key(held, local, goal) => {
-                Some((local, Sign::Applied))
+        let dominant_key =
+            |key: Option<Key>, sign: Key| key.filter(|&key| keeps_dominant_key(held, key, sign));
+        let sign = match sign {
+            Some((sign, Sign::Applied)) if dominant_key(region, sign).is_some() => None,
+            Some((sign, Sign::Applied)) if let Some(goal) = dominant_key(goal, sign) => {
+                Some((goal, Sign::Applied))
             }
             _ => sign,
         };
@@ -328,31 +384,56 @@ impl One {
                 Some(key),
             );
         }
-        let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
-        let local_now = sign.map(|(key, _)| key).or(kept);
-        play.in_play = local_now.map(|local| picardy_over(settle_mode(local, &heard), &heard));
-        let fired = local_now.map(|local| triad_mode(local, &heard)).filter(|&old| Some(old) != play.in_play);
-        print_picardy(fired, play.in_play, (slices, start, at));
+        let goes_on = |within: Key, local: Key| goes_on_in(within, local, before.lead, &heard);
+        let region_kept = region.filter(|&region| own(Some(region)) || !goes_on(held, region));
+        let goal_kept = goal.filter(|&goal| {
+            own(Some(goal)) || !goes_on(held, goal) && region_kept.is_none_or(|region| !goes_on(region, goal))
+        });
+        if let (Some((key, sign)), Some(region)) = (sign, region_kept)
+            && !brings_region(sign, key, held)
+            && crate::engine::search::listener::fires::is_on()
+        {
+            crate::engine::search::listener::fires::print(
+                "nest_region_kept",
+                slices[start].start,
+                slices[at].start,
+                Some(region),
+            );
+        }
+        let (region_now, goal_now) = match sign {
+            Some((key, sign)) if brings_region(sign, key, held) => (Some(key), None),
+            Some((key, _)) => (region_kept, Some(key)),
+            None => (region_kept, goal_kept),
+        };
+        let mode = |local: Option<Key>| {
+            let now = local.map(|local| picardy_over(settle_mode(local, &heard), &heard));
+            let fired = local.map(|local| triad_mode(local, &heard)).filter(|&old| Some(old) != now);
+            print_picardy(fired, now, (slices, start, at));
+            now
+        };
+        (play.in_play, play.goal) = (mode(region_now), mode(goal_now));
         play.tonicized = match sign {
             Some((_, Sign::Applied)) => Tonicized::AtApplied,
             Some((_, Sign::TonicSixFour)) => Tonicized::AtSixFour,
-            Some((key, Sign::TonicAfterDominant)) if !is_relative_major(key, held) => Tonicized::AtResolution,
-            Some((_, Sign::Subtonic)) => Tonicized::AtResolution,
+            Some((key, sign)) if brings_region(sign, key, held) => Tonicized::No,
+            Some((_, Sign::TonicAfterDominant | Sign::Subtonic)) => Tonicized::AtResolution,
             Some((_, Sign::AugmentedSixth)) => Tonicized::AtApplied,
             Some(_) => Tonicized::No,
-            None if kept.is_some() => before.tonicized,
+            None if goal_kept.is_some() => before.tonicized,
             None => Tonicized::No,
         };
+        let open_before = before.cadence_key().filter(|_| before.cadence_open);
         play.cadence_open &=
-            play.in_play.is_some_and(|now| local.is_some_and(|local| local.tonic == now.tonic));
+            play.cadence_key().is_some_and(|now| open_before.is_some_and(|k| k.tonic == now.tonic));
         let cadence = cadence(before.lead, &heard).filter(|&key| {
             let stated = !before.opening || states_tonic(chord, &slices[at], true);
             print_unstated(!stated, key, (slices, start, at));
             stated
         });
+        let in_local = cadence.and_then(|key| locals.iter().copied().find(|local| local.tonic == key.tonic));
         match cadence {
-            Some(key)
-                if let Some(local) = local.filter(|local| local.tonic == key.tonic)
+            Some(_)
+                if let Some(local) = in_local
                     && before.opening =>
             {
                 print_settled_on_local((held, local), (slices, start, at));
@@ -360,20 +441,24 @@ impl One {
                 One {
                     established: settle_mode(local, &heard),
                     in_play: None,
+                    goal: None,
                     cadence_open: false,
                     opening: false,
                     tonicized: Tonicized::No,
                     ..play
                 }
             }
-            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => One {
-                in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
+            Some(key) if let Some(local) = in_local => {
+                let now = Some(settle_mode(local, &heard)).inspect(|&now| {
                     print_picardy(Some(key).filter(|&old| old != now), Some(now), (slices, start, at))
-                }),
-                cadence_open: true,
-                opening: false,
-                ..play
-            },
+                });
+                // A cadence in the region ends the chord tonicized within it; a cadence in the chord tonicized
+                // is held open in its own level.
+                match Some(local) == goal {
+                    true => One { goal: now, cadence_open: true, opening: false, ..play },
+                    false => One { in_play: now, goal: None, cadence_open: true, opening: false, ..play },
+                }
+            }
             Some(key) if key.tonic == held.tonic && before.opening && is_ambiguous(before.lead, &heard) => {
                 print_ambiguous(key, (slices, start, at));
                 play
@@ -382,7 +467,14 @@ impl One {
                 if before.opening {
                     trace::settle_way(at, held, Settle::Cadence);
                 }
-                One { in_play: None, cadence_open: false, opening: false, tonicized: Tonicized::No, ..play }
+                One {
+                    in_play: None,
+                    goal: None,
+                    cadence_open: false,
+                    opening: false,
+                    tonicized: Tonicized::No,
+                    ..play
+                }
             }
             _ => play,
         }
@@ -397,7 +489,7 @@ impl One {
     /// reinterpret" its tonic as the home key's dominant (Caplin 2024, p. 121), the return marked by "the seventh
     /// added to the B♭ harmony": the cadence then confirms nothing, and the chord of the key held ends the span.
     fn settle(self, slices: &[Slice], at: usize, chord_start: usize) -> One {
-        match self.in_play {
+        match self.cadence_key() {
             Some(local) if self.cadence_open && begins_group(slices, at) => {
                 if has_accidental_ahead(local, self.established, slices, at) {
                     One { cadence_open: false, ..self }
@@ -412,43 +504,64 @@ impl One {
     }
 
     /// Returns the keys in play as a chord begins, where `begins`, after an applied chord: the chord after it is
-    /// its resolution, and the local tonic it brought in lapses as the chord after that begins, unless a cadence in
-    /// that key is open. After a tonic six-four the chord after it is the dominant it delays, heard as the applied
-    /// chord. A further sign of the key brings it in again (`rules::key::in_play`).
+    /// its resolution, and the chord tonicized lapses as the chord after that begins, unless a cadence in that key
+    /// is open. After a tonic six-four the chord after it is the dominant it delays, heard as the applied chord. A
+    /// further sign of the key brings it in again (`rules::key::in_play`).
     ///
-    /// The dominant's key stays in play past that point while the last form of the key held's fourth degree heard is
-    /// the raised one: "the consistent use of accidentals that distinguish the second key from the first key" is
-    /// among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299).
+    /// The dominant's key is held as a region past that point while the last form of the key held's fourth degree
+    /// heard is the raised one: "the consistent use of accidentals that distinguish the second key from the first
+    /// key" is among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299). Once that
+    /// form gives way, the region lapses as the next chord begins.
     fn past_applied(self, begins: bool, slices: &[Slice], at: usize) -> One {
         if !begins || self.cadence_open {
             return self;
         }
-        let stays = self.tonicized == Tonicized::AtResolution
-            && self.in_play.is_some_and(|local| is_dominant_key(local, self.established))
-            && raised_fourth_last(self.established, slices, at);
-        if stays {
-            return self;
-        }
-        match self.tonicized {
-            Tonicized::No => self,
-            Tonicized::AtSixFour => One { tonicized: Tonicized::AtApplied, ..self },
-            Tonicized::AtApplied => One { tonicized: Tonicized::AtResolution, ..self },
-            Tonicized::AtResolution => One { in_play: None, tonicized: Tonicized::No, ..self },
+        let established = self.established;
+        let by_fourth =
+            |key: Key| is_dominant_key(key, established) && raised_fourth_last(established, slices, at);
+        let region =
+            self.in_play.filter(|&region| !is_dominant_key(region, established) || by_fourth(region));
+        let lapsed = One { in_play: region, goal: None, tonicized: Tonicized::No, ..self };
+        match (self.goal, self.tonicized) {
+            (None, _) => One { in_play: region, ..self },
+            (Some(goal), Tonicized::AtResolution) if region.is_none() && by_fourth(goal) => {
+                One { in_play: Some(goal), ..lapsed }
+            }
+            (Some(_), Tonicized::AtResolution | Tonicized::No) => lapsed,
+            (Some(_), Tonicized::AtSixFour) => {
+                One { in_play: region, tonicized: Tonicized::AtApplied, ..self }
+            }
+            (Some(_), Tonicized::AtApplied) => {
+                One { in_play: region, tonicized: Tonicized::AtResolution, ..self }
+            }
         }
     }
 
-    /// Returns the keys in play once a cadence confirms the key in play: the key before is dropped.
+    /// Returns the keys in play once a cadence confirms the local tonic it is in: the key before is dropped, and
+    /// with it every other local tonic.
     fn confirmed(self) -> One {
-        match self.in_play {
+        match self.cadence_key() {
             Some(local) => One {
                 established: local,
                 in_play: None,
+                goal: None,
                 cadence_open: false,
                 tonicized: Tonicized::No,
                 ..self
             },
             None => One { cadence_open: false, ..self },
         }
+    }
+}
+
+/// Reports whether a sign brings its key in as a region rather than as a chord tonicized: a direct modulation, or
+/// the relative major of a minor key held after its own dominant (decision 8). The other signs tonicize a chord, as
+/// an applied chord does, and their key lasts as an applied chord's goal does (decision 17).
+fn brings_region(sign: Sign, key: Key, held: Key) -> bool {
+    match sign {
+        Sign::Direct => true,
+        Sign::TonicAfterDominant => is_relative_major(key, held),
+        _ => false,
     }
 }
 

@@ -155,9 +155,14 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         slices: heard.slices(),
         index: slice_of(heard, entry),
     };
-    let sign = sign_of_new_key(before.play.established, before.play.locals.only(), now.awaited, &chord)
-        .filter(|(key, _)| key.tonic == label.key.tonic)
-        .map(|(_, sign)| sign);
+    let sign = sign_of_new_key(
+        before.play.established,
+        &before.play.locals.keys().collect::<Vec<_>>(),
+        now.awaited,
+        &chord,
+    )
+    .filter(|(key, _)| key.tonic == label.key.tonic)
+    .map(|(_, sign)| sign);
     match sign {
         Some(Sign::Applied) => "applied",
         Some(Sign::TonicSixFour) => "six_four",

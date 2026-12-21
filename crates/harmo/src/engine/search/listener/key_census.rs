@@ -224,7 +224,7 @@ fn sign_at(
         index: segment.heard.start as usize,
     };
     let play = before.play;
-    sign_of_new_key(play.established, play.in_play(), now.awaited, &heard)
+    sign_of_new_key(play.established, &play.locals.keys().collect::<Vec<_>>(), now.awaited, &heard)
         .filter(|(key, _)| key.tonic == tonic)
         .map(|(key, sign)| label(sign, key, play.established, now.awaited))
 }

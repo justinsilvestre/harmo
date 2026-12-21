@@ -116,9 +116,9 @@ fn removal(before: &KeyPlay, after: &KeyPlay) -> String {
     if after.established.tonic != before.established.tonic {
         return "the key before dropped by a cadence in the local key".into();
     }
-    match after.in_play() {
+    match after.locals.keys().next() {
         Some(_) => "the local key replaced by a third key".into(),
-        None if before.in_play().is_some() && after.established == before.established => {
+        None if before.locals.keys().next().is_some() && after.established == before.established => {
             "the local key's span ended (the music went on in the key held)".into()
         }
         None => "the local key confirmed".into(),
@@ -134,7 +134,7 @@ fn kind_of(play: &KeyPlay, label: &Label) -> String {
         1 => "closely related",
         _ => "distant",
     };
-    let local = if play.in_play().is_some() { ", another key in play" } else { "" };
+    let local = if play.locals.keys().next().is_some() { ", another key in play" } else { "" };
     let chord = if label.tonicized.is_some() { "an applied chord" } else { "a chord of the key" };
     format!("{relation} to the key held, the expert's key entered on {chord}{local}")
 }

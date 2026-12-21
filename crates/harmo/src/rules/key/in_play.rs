@@ -109,20 +109,16 @@ pub enum Sign {
     AugmentedSixth,
 }
 
-/// Returns the key that a sign brings into play beside `held` and `local`, with the sign, if one does.
-pub fn sign_of_new_key(
-    held: Key,
-    local: Option<Key>,
-    lead: Option<Lead>,
-    heard: &Heard,
-) -> Option<(Key, Sign)> {
-    let is_new = |key: Key| key.tonic != held.tonic && local.is_none_or(|local| local.tonic != key.tonic);
+/// Returns the key that a sign brings into play beside `held` and the local tonics in play `locals`, with the sign,
+/// if one does.
+pub fn sign_of_new_key(held: Key, locals: &[Key], lead: Option<Lead>, heard: &Heard) -> Option<(Key, Sign)> {
+    let is_new = |key: Key| key.tonic != held.tonic && locals.iter().all(|local| local.tonic != key.tonic);
     let signs = [
-        (applied_goal(held, local, heard), Sign::Applied),
+        (applied_goal(held, locals, heard), Sign::Applied),
         (tonic_six_four(held, heard), Sign::TonicSixFour),
-        (tonic_after_dominant(held, local, lead, heard), Sign::TonicAfterDominant),
+        (tonic_after_dominant(held, locals, lead, heard), Sign::TonicAfterDominant),
         (direct(held, heard), Sign::Direct),
-        (subtonic(held, local, lead, heard), Sign::Subtonic),
+        (subtonic(held, locals, lead, heard), Sign::Subtonic),
         (augmented_sixth(held, heard), Sign::AugmentedSixth),
     ];
     signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
@@ -131,9 +127,9 @@ pub fn sign_of_new_key(
 /// Returns the key an applied chord tonicizes, where the key held reads the chord only as applied to that one key
 /// and its notes foreign to the key held sound. The mode is the key held's triad on that degree until the goal
 /// sounds (`settle_mode`).
-fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
+fn applied_goal(held: Key, locals: &[Key], heard: &Heard) -> Option<Key> {
     let chord = heard.chord;
-    let of_local = local.is_some_and(|local| is_diatonic(chord, local));
+    let of_local = locals.iter().any(|&local| is_diatonic(chord, local));
     if is_diatonic(chord, held) || of_local || !sounds_foreign_members(chord, held, heard.slices, heard.index)
     {
         return None;
@@ -184,9 +180,9 @@ fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
 /// held is a sign only of the relative major of a minor key held, whose subtonic is its dominant (decision 8):
 /// otherwise a chord of the key held that is identical to an applied chord "would usually be analyzed" as that
 /// chord, as V/VI in minor is III (Kostka, Payne and Almén 2023, p. 257).
-fn tonic_after_dominant(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+fn tonic_after_dominant(held: Key, locals: &[Key], lead: Option<Lead>, heard: &Heard) -> Option<Key> {
     let (key, lead) = (tonic_triad_key(heard)?, lead?);
-    let off_tonic = lead.root != held.tonic && local.is_none_or(|local| lead.root != local.tonic);
+    let off_tonic = lead.root != held.tonic && locals.iter().all(|local| lead.root != local.tonic);
     let diatonic = lead.diatonic;
     let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
     (lead.goal == key.tonic && off_tonic && (relative || !diatonic)).then_some(key)
@@ -209,8 +205,8 @@ fn direct(held: Key, heard: &Heard) -> Option<Key> {
 /// major chord on the fourth degree followed by the major triad on the lowered seventh. "In minor, use the natural
 /// minor scale in determining the closely related keys" (Kostka, Payne and Almén 2023, p. 300), and "the most
 /// graceful thing for ↑6̂ and ↑7̂ to do is to ascend by step" (p. 55).
-fn subtonic(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
-    let minors = [Some(held), local].into_iter().flatten().filter(|key| key.mode == Mode::Minor);
+fn subtonic(held: Key, locals: &[Key], lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+    let minors = std::iter::once(held).chain(locals.iter().copied()).filter(|key| key.mode == Mode::Minor);
     minors.map(|minor| (minor, Key::new(minor.tonic - 2, Mode::Major))).find_map(|(minor, key)| {
         let from_subdominant = lead
             .is_some_and(|lead| lead.root == minor.tonic - 1 && lead.goal == key.tonic)
