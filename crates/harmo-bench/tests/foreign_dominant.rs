@@ -1,4 +1,4 @@
-//! A dominant foreign to the key held, which that key can't read as an applied chord, brings in the key it leads to
+//! A dominant foreign to the key held, which that key can't read as an applied or a borrowed chord, brings in the key it leads to
 //! (docs/design/listener-state.md, "Applied chords, a return, relative and parallel keys"), checked on the real score.
 //! It reads the corpus in `data/` and passes without it.
 

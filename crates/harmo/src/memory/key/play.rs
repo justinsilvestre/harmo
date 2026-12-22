@@ -16,7 +16,6 @@
 
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::trace::{self, Settle};
-use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
@@ -322,7 +321,7 @@ impl One {
         if let Some((key, sign)) = sign {
             trace::sign((start, at), key, sign, chord);
         }
-        print_sign(sign, (held, chord), (slices, start, at));
+        print_sign(sign, (slices, start, at));
         let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
         let local_now = sign.map(|(key, _)| key).or(kept);
         play.in_play = local_now.map(|local| picardy_over(settle_mode(local, &heard), &heard));
@@ -447,19 +446,14 @@ impl One {
     }
 }
 
-/// Prints where an augmented sixth chord or a foreign dominant brings a key in: `aug_sixth`, `foreign_dominant` where
-/// the key held has no reading of the dominant, and `foreign_dominant_mixture` where it reads it as mixture.
-fn print_sign(
-    sign: Option<(Key, Sign)>,
-    (held, chord): (Key, Chord),
-    (slices, start, at): (&[Slice], usize, usize),
-) {
+/// Prints where an augmented sixth chord or a foreign dominant brings a key in: `aug_sixth` and
+/// `foreign_dominant`.
+fn print_sign(sign: Option<(Key, Sign)>, (slices, start, at): (&[Slice], usize, usize)) {
     use crate::engine::search::listener::fires;
     let Some((key, sign)) = sign.filter(|_| fires::is_on()) else { return };
     let kind = match sign {
         Sign::AugmentedSixth => "aug_sixth",
-        Sign::ForeignDominant if interpret(held, chord).is_empty() => "foreign_dominant",
-        Sign::ForeignDominant => "foreign_dominant_mixture",
+        Sign::ForeignDominant => "foreign_dominant",
         _ => return,
     };
     fires::print(kind, slices[start].start, slices[at].start, Some(key));

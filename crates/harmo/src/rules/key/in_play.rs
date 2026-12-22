@@ -7,8 +7,8 @@
 //!
 //! - **X comes into play** at a sign of it: an applied chord, which brings in "the chord being tonicized" as a
 //!   local tonic (p. 256), as F♯° "serves as a vii°6 in G but only as a secondary leading-tone chord in C" at the
-//!   point of modulation (p. 304); a dominant of X foreign to the key held, for which that key has no applied
-//!   reading, as C7 leads from G major to F (p. 303, Example 18-3b); a tonic six-four in X resolving to X's dominant (pp. 299, 304); X's tonic after
+//!   point of modulation (p. 304); a dominant of X foreign to the key held, which that key does not read as
+//!   applied or borrowed, as C7 leads from G major to F (p. 303, Example 18-3b); a tonic six-four in X resolving to X's dominant (pp. 299, 304); X's tonic after
 //!   its dominant where the key held has that dominant, as the subtonic of a minor key is the dominant of its
 //!   relative major, which has no accidental to mark it (Burstein and Straus 2016, p. 380); and a direct
 //!   modulation at the start of a phrase (Kostka, Payne and Almén 2023, pp. 322–323).
@@ -101,7 +101,7 @@ pub fn lead_of(chord: Chord, bass: Tpc, members: u8) -> Option<Lead> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Sign {
     Applied,
-    /// The key a dominant leads to, foreign to the key held, which has no applied reading of it.
+    /// The key a dominant leads to, foreign to the key held, which reads it neither as applied nor as borrowed.
     ForeignDominant,
     TonicSixFour,
     TonicAfterDominant,
@@ -154,11 +154,13 @@ fn is_foreign(held: Key, local: Option<Key>, heard: &Heard) -> bool {
         && sounds_foreign_members(heard.chord, held, heard.slices, heard.index)
 }
 
-/// Returns the key that a dominant foreign to the key held leads to, where the key held has no applied reading of it:
+/// Returns the key that a dominant foreign to the key held leads to, where the key held has no reading of it, applied or
+/// borrowed:
 /// a dominant seventh chord, its root, third and seventh heard, or a leading-tone triad or half-diminished seventh
 /// chord. Its "function belongs more closely to a key other than the main key" (Kostka, Payne and Almén 2023, p. 256),
 /// and it is "the first chord that seems to be functioning more naturally in the second key than in the first one",
 /// the point of modulation (p. 304), as C7 leads from G major to F major, going to vi there (p. 303, Example 18-3b).
+/// A chord the key held reads as borrowed is its own: ii° and iiø7 are "frequently used in major" (pp. 357–358).
 /// A major triad alone may be heard as a tonic, and a diminished seventh chord "can lead in four directions" (p. 407), so neither
 /// is such a sign.
 ///
@@ -171,8 +173,7 @@ fn foreign_dominant(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key>
         _ => false,
     };
     let lead = lead_of(heard.chord, heard.bass, heard.members).filter(|_| is_dominant)?;
-    let has_applied = || interpret(held, heard.chord).iter().any(|f| f.category == Category::Applied);
-    if !is_foreign(held, local, heard) || has_applied() {
+    if !interpret(held, heard.chord).is_empty() || !is_foreign(held, local, heard) {
         return None;
     }
     let signature = |key: Key| key.tonic - if key.mode == Mode::Minor { 3 } else { 0 };

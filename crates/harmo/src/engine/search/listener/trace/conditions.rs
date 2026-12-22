@@ -290,9 +290,9 @@ pub fn of_sign(sign: Sign) -> Condition {
         ),
         Sign::ForeignDominant => unnumbered(
             "the rule that a dominant foreign to the current key brings in the key it leads to",
-            "is a dominant that the current key can't read as an applied chord, its notes foreign to that key, which \
+            "is a dominant that the current key can't read as an applied or a borrowed chord, its notes foreign to that key, which \
              brings in the key it leads to",
-            Some("KPA pp. 256, 303–304"),
+            Some("KPA pp. 256, 303–304, 357–358"),
             code,
         ),
         Sign::TonicSixFour => unnumbered(

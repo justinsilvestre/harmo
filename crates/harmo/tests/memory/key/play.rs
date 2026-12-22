@@ -314,6 +314,12 @@ fn a_foreign_major_triad_or_diminished_seventh_brings_in_no_key() {
 }
 
 #[test]
+fn a_supertonic_borrowed_from_the_parallel_minor_brings_in_no_key() {
+    assert_eq!(brought_in_by(major("G"), "A", Quality::HalfDiminishedSeventh), None);
+    assert_eq!(brought_in_by(major("G"), "A", Quality::Diminished), None);
+}
+
+#[test]
 fn the_key_a_foreign_dominant_brings_in_lapses_after_its_resolution() {
     let g = major("G");
     let steps = vec![
