@@ -318,7 +318,10 @@ pub const SIX_FOUR: Comparison = Comparison {
                  chord alone first at 82.7% against 82.2%, and 0.602 poor readings before the first acceptable one a \
                  moment against 0.613; every expected figure better or unchanged in every set and collection but one, \
                  the key alone first in the first movements of Beethoven's sonatas, 0.03 points lower; the readings \
-                 offered the same at every moment. A pedal six-four not listed later: FIGURES; SAMPLE",
+                 offered the same at every moment. A pedal six-four not listed later: \
+                 against main 398d42fd the chord alone first at 82.72% against 82.70%, the whole reading among the \
+                 first two at 82.13% against 82.11%; every expected figure better or unchanged in every set and \
+                 collection",
 };
 
 /// A root close to the root of the chord heard just before, counted in fifths.
@@ -406,7 +409,11 @@ pub const POSITION: Comparison = Comparison {
         citation: 0,
         pages: "p. 138",
     }],
-    provenance: "FIGURES; SAMPLE",
+    provenance: "measured by the expected order figures against the comparisons before it alone on tune, 975 pieces: an \
+                 acceptable whole reading first at 74.93% of the music against 74.69%, the chord alone first at 82.96% \
+                 against 82.72%, and 0.598 poor readings before the first acceptable one a moment against 0.602; every \
+                 expected figure better or unchanged in every set and collection, and the readings offered the same at \
+                 every moment",
 };
 
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
