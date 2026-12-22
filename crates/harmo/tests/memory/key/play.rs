@@ -291,3 +291,37 @@ fn the_major_chord_on_the_fourth_degree_of_a_minor_key_brings_in_the_key_on_its_
     ];
     assert_eq!(play_through(d, &steps, 1).in_play(), Some(major("C")));
 }
+
+/// The local tonic in play after a tonic triad of `held` and then a chord foreign to it.
+fn brought_in_by(held: Key, root: &'static str, quality: Quality) -> Option<Key> {
+    let tonic = if held.mode == Mode::Major { Quality::Major } else { Quality::Minor };
+    let name = if held.mode == Mode::Major { "G" } else { "A" };
+    let steps = [step(name, tonic, diatonic(held)), step(root, quality, diatonic(held))];
+    play_through(held, &steps, 1).in_play()
+}
+
+#[test]
+fn a_foreign_dominant_brings_in_the_key_it_leads_to_in_the_mode_closer_to_the_key_held() {
+    assert_eq!(brought_in_by(major("G"), "C", Quality::DominantSeventh), Some(major("F")));
+    assert_eq!(brought_in_by(minor("A"), "F#", Quality::DominantSeventh), Some(minor("B")));
+    assert_eq!(brought_in_by(major("G"), "E", Quality::HalfDiminishedSeventh), Some(major("F")));
+}
+
+#[test]
+fn a_foreign_major_triad_or_diminished_seventh_brings_in_no_key() {
+    assert_eq!(brought_in_by(major("G"), "Bb", Quality::Major), None);
+    assert_eq!(brought_in_by(major("G"), "E", Quality::DiminishedSeventh), None);
+}
+
+#[test]
+fn the_key_a_foreign_dominant_brings_in_lapses_after_its_resolution() {
+    let g = major("G");
+    let steps = vec![
+        step("G", Quality::Major, diatonic(g)),
+        step("C", Quality::DominantSeventh, diatonic(major("F"))),
+        step("D", Quality::Minor, diatonic(major("F"))),
+    ];
+    assert_eq!(play_through(g, &steps, 1).in_play(), Some(major("F")));
+    let next = with(steps, step("A", Quality::Minor, diatonic(g)));
+    assert_eq!(play_through(g, &next, 1).in_play(), None);
+}

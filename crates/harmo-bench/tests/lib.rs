@@ -8,6 +8,7 @@ mod common;
 mod compare_runs;
 mod differences;
 mod equivalence;
+mod foreign_dominant;
 mod headline;
 mod held_resolution;
 mod labelfit;

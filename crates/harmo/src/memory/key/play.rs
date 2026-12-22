@@ -16,6 +16,7 @@
 
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::trace::{self, Settle};
+use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
@@ -162,9 +163,10 @@ struct One {
 /// How far the music has gone past the applied chord that brought the key in play in. An applied chord
 /// tonicizes "the chord being tonicized" (Kostka, Payne and Almén 2023, p. 256), which is still "heard in relation
 /// to the home tonic" (Caplin 2024, p. 121, note 198): its local tonic lasts through the applied chord and the chord
-/// it resolves to, its goal or, in a deceptive resolution, a chord named in relation to the goal (KPA p. 286). A
-/// dominant foreign to the key held whose goal the key held does not name alone is an applied chord too, and its
-/// goal, heard after it, brings the goal's key in at its resolution.
+/// it resolves to, its goal or, in a deceptive resolution, a chord named in relation to the goal (KPA p. 286). The
+/// key a foreign dominant leads to (`Sign::ForeignDominant`) lasts the same way. Another dominant foreign to the key
+/// held whose goal the key held does not name alone brings the goal's key in only at its resolution, once the goal is
+/// heard after it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Tonicized {
     /// The key in play came in by another sign, or no key is in play.
@@ -310,7 +312,9 @@ impl One {
         let sign = sign_of_new_key(held, local, before.lead, &heard)
             .filter(|sign| !own_tonic && !opening_subtonic(sign));
         let sign = match (sign, local) {
-            (Some((goal, Sign::Applied)), Some(local)) if keeps_dominant_key(held, local, goal) => {
+            (Some((goal, Sign::Applied | Sign::ForeignDominant)), Some(local))
+                if keeps_dominant_key(held, local, goal) =>
+            {
                 Some((local, Sign::Applied))
             }
             _ => sign,
@@ -318,23 +322,14 @@ impl One {
         if let Some((key, sign)) = sign {
             trace::sign((start, at), key, sign, chord);
         }
-        if let Some((key, Sign::AugmentedSixth)) = sign
-            && crate::engine::search::listener::fires::is_on()
-        {
-            crate::engine::search::listener::fires::print(
-                "aug_sixth",
-                slices[start].start,
-                slices[at].start,
-                Some(key),
-            );
-        }
+        print_sign(sign, (held, chord), (slices, start, at));
         let kept = local.filter(|&local| own_tonic || !goes_on_in(held, local, before.lead, &heard));
         let local_now = sign.map(|(key, _)| key).or(kept);
         play.in_play = local_now.map(|local| picardy_over(settle_mode(local, &heard), &heard));
         let fired = local_now.map(|local| triad_mode(local, &heard)).filter(|&old| Some(old) != play.in_play);
         print_picardy(fired, play.in_play, (slices, start, at));
         play.tonicized = match sign {
-            Some((_, Sign::Applied)) => Tonicized::AtApplied,
+            Some((_, Sign::Applied | Sign::ForeignDominant)) => Tonicized::AtApplied,
             Some((_, Sign::TonicSixFour)) => Tonicized::AtSixFour,
             Some((key, Sign::TonicAfterDominant)) if !is_relative_major(key, held) => Tonicized::AtResolution,
             Some((_, Sign::Subtonic)) => Tonicized::AtResolution,
@@ -450,6 +445,24 @@ impl One {
             None => One { cadence_open: false, ..self },
         }
     }
+}
+
+/// Prints where an augmented sixth chord or a foreign dominant brings a key in: `aug_sixth`, `foreign_dominant` where
+/// the key held has no reading of the dominant, and `foreign_dominant_mixture` where it reads it as mixture.
+fn print_sign(
+    sign: Option<(Key, Sign)>,
+    (held, chord): (Key, Chord),
+    (slices, start, at): (&[Slice], usize, usize),
+) {
+    use crate::engine::search::listener::fires;
+    let Some((key, sign)) = sign.filter(|_| fires::is_on()) else { return };
+    let kind = match sign {
+        Sign::AugmentedSixth => "aug_sixth",
+        Sign::ForeignDominant if interpret(held, chord).is_empty() => "foreign_dominant",
+        Sign::ForeignDominant => "foreign_dominant_mixture",
+        _ => return,
+    };
+    fires::print(kind, slices[start].start, slices[at].start, Some(key));
 }
 
 /// Prints where a minor key in play is kept minor at its major tonic triad, or turned major after it

@@ -160,6 +160,7 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         .map(|(_, sign)| sign);
     match sign {
         Some(Sign::Applied) => "applied",
+        Some(Sign::ForeignDominant) => "foreign_dominant",
         Some(Sign::TonicSixFour) => "six_four",
         Some(Sign::TonicAfterDominant) => "tonic_after_dominant",
         Some(Sign::Direct) => "direct",
