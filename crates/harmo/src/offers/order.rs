@@ -286,6 +286,35 @@ pub const COMPLETE: Comparison = Comparison {
                  every set and collection, and the readings offered the same at every moment",
 };
 
+/// A chord in a stable position rather than a six-four.
+pub const SIX_FOUR: Comparison = Comparison {
+    id: "order.six_four",
+    summary: "Of readings that the comparisons before do not tell apart, lists later those whose chord is a six-four, a \
+              triad over its fifth: a triad in second inversion is much less stable than in root position or first \
+              inversion.",
+    citations: &[Citation {
+        source: KOSTKA_PAYNE_ALMEN_2023,
+        locator: "p. 133 (\"the second inversion of a triad is considered to be a much less stable sonority than \
+                      either of the other two bass positions\"; a six-four outside its few uses \"would probably be \
+                      considered an incorrect usage in this style\"); p. 135 (the cadential six-four \"does not \
+                      represent a tonic\" but delays the V); p. 137 (the passing six-four has a \"weak harmonic \
+                      function\")",
+    }],
+    principles: &[Principle {
+        about: "six_four",
+        text: "A triad over its fifth, a six-four, sounds much less stable than the same triad over its root or its \
+               third, so where the notes can be heard as another chord as well, that chord is listed first.",
+        citation: 0,
+        pages: "p. 133",
+    }],
+    provenance: "measured by the expected order figures against main fae6bd1e on tune, 975 pieces: an acceptable whole \
+                 reading first at 74.7% of the music against 74.1%, among the first two at 82.1% against 81.9%, the \
+                 chord alone first at 82.7% against 82.2%, and 0.602 poor readings before the first acceptable one a \
+                 moment against 0.613; every expected figure better or unchanged in every set and collection but one, \
+                 the key alone first in the first movements of Beethoven's sonatas, 0.03 points lower; the readings \
+                 offered the same at every moment",
+};
+
 /// A root close to the root of the chord heard just before, counted in fifths.
 pub const PROGRESSION: Comparison = Comparison {
     id: "order.progression",
@@ -352,7 +381,8 @@ pub const BASS: Comparison = Comparison {
 };
 
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, PROGRESSION, BASS];
+pub const COMPARISONS: &[Comparison] =
+    &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, SIX_FOUR, PROGRESSION, BASS];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
@@ -390,6 +420,9 @@ pub struct Standing {
     /// where every member sounds.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub missing: Vec<String>,
+    /// Whether the reading's chord is a triad over its fifth (`SIX_FOUR`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_six_four: bool,
     /// The natural logarithm of the probability of the likeliest analysis of the music heard that puts the
     /// reading's key at the moment's bar (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -963,6 +996,14 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
     }
 }
 
+/// Finds whether the reading's chord is a triad over its fifth: the finding and the quantity by which `SIX_FOUR`
+/// decides, from the same code.
+pub fn six_four(label: &Label) -> Standing {
+    let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
+    let is_six_four = matches!(members[..], [_, _, fifth] if fifth == pitch_class(label.bass()));
+    Standing { comparison: SIX_FOUR.id, kind: "six_four", is_six_four, ..Standing::default() }
+}
+
 /// Finds the root of the chord heard just before the reading's chord that lies closest to its root, and how many
 /// fifths lie between them: the finding and the quantity by which `PROGRESSION` decides, from the same code.
 pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
@@ -1001,6 +1042,7 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
         key_fit(&moment.keys, label),
         nonchord_tones(&moment.notes, label),
         complete(&moment.notes, label),
+        six_four(label),
         progression(&moment.before, label),
         bass(&moment.notes, label),
     ]
@@ -1012,6 +1054,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
         // A key in which the music last closed comes just before the key whose place it takes.
         (_, Some(x), Some(y)) => y.total_cmp(&x).then(a.displaces.is_none().cmp(&b.displaces.is_none())),
         ("complete", ..) => (a.missing.len() + a.not_counted()).cmp(&(b.missing.len() + b.not_counted())),
+        ("six_four", ..) => a.is_six_four.cmp(&b.is_six_four),
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         // A reading with no chord heard before it comes after those with one.
         ("progression", ..) => a.fifths.unwrap_or(u32::MAX).cmp(&b.fifths.unwrap_or(u32::MAX)),
@@ -1169,6 +1212,22 @@ mod tests {
         );
     }
 
+    /// Bach's chorale 293, m. 11, beat 1: D, G, D and A sound, and G moves to F♯ on the next beat. V in G hears G outside
+    /// its chord and lacks F♯, I⁶₄ in G hears A outside and lacks B; the six-four comes later.
+    #[test]
+    fn a_six_four_comes_after_a_chord_in_a_stable_position() {
+        let notes = BeatNotes::of_notes(&[tpc("D"), tpc("G"), tpc("A")]);
+        let fits = KeyFits::of_segments(&[1 << pitch_class(tpc("D"))], 0);
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let five = standings(&moment, &label("D", Quality::Major, "D"));
+        let six_four = standings(&moment, &label("G", Quality::Major, "D"));
+        assert!(six_four[4].is_six_four && !five[4].is_six_four);
+        assert_eq!(compare(&five, &six_four), std::cmp::Ordering::Less);
+        assert_eq!(deciding(&five, &six_four).map(|s| s.comparison), Some(SIX_FOUR.id));
+        let six = standings(&moment, &label("B", Quality::Minor, "D"));
+        assert!(!six[4].is_six_four);
+    }
+
     /// A reading of G major heard after a chord on D, one fifth away, comes before a reading of E minor heard after a
     /// chord on F, five fifths away; of the roots heard before a reading, the closest counts; for a reading that no
     /// way heard holds, those heard before its root count, and for a root that no way heard hears at the moment, those
@@ -1218,8 +1277,8 @@ mod tests {
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six));
-        assert_eq!((a[5].lowest.as_deref(), a[5].bass.as_deref()), (Some("G"), Some("G")));
-        assert_eq!(b[5].bass.as_deref(), Some("B"));
+        assert_eq!((a[6].lowest.as_deref(), a[6].bass.as_deref()), (Some("G"), Some("G")));
+        assert_eq!(b[6].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
         let silent = BeatNotes {

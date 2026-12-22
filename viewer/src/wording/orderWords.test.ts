@@ -185,6 +185,27 @@ test("says nothing of the chord before where the comparisons before decide", () 
   expect(texts.some((text) => text.includes("fifths"))).toBe(false);
 });
 
+/** An offer of `figure` in G alike on the notes, the key and how many of its chord's notes sound. */
+function positioned(figure: string, is_six_four?: boolean): JointOffer {
+  return offer("G", figure, {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes: ["D", "G"], outside: [] },
+      { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
+      { comparison: "order.complete", kind: "complete", missing: ["B"] },
+      { comparison: "order.six_four", kind: "six_four", is_six_four },
+    ],
+  });
+}
+
+test("says that a six-four comes later where that decides", () => {
+  const offers = [positioned("V"), positioned("I"), positioned("I64", true)];
+  const texts = textsOf(offers);
+  expect(texts[2]).toBe(
+    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G.",
+  );
+  expect(texts[3]).toBe("Ranked first, V in G and I in G, equally likely; second, I⁶₄ in G.");
+});
+
 /**
  * An offer of `figure` in G alike on the notes, the key, the notes of its chord and the chord before, with `bass` in the
  * bass, where G sounds lowest at the start of the beat.

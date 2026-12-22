@@ -263,6 +263,8 @@ export interface Standing {
   decorating?: string[];
   is_apart?: boolean;
   missing?: string[];
+  /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later. */
+  is_six_four?: boolean;
   fit?: number;
   /** `order.key_fit`: the closely related key whose place, and `fit`, the reading's key takes, since the music last
    * closed in the reading's key. */

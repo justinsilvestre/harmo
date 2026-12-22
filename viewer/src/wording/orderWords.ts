@@ -16,6 +16,9 @@ const NONCHORD_TONES = "order.nonchord_tones";
 /** The comparison of the members of each reading's chord that do not sound (`order.complete`). */
 const COMPLETE = "order.complete";
 
+/** The comparison of whether each reading's chord is a six-four, a triad over its fifth (`order.six_four`). */
+const SIX_FOUR = "order.six_four";
+
 /** The comparison of whether each reading's bass is the note sounding lowest at the beat's onset (`order.bass`). */
 const BASS = "order.bass";
 
@@ -128,14 +131,20 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   // Readings that the key and the nonchord tones do not tell apart.
   const alikeSoFar = keys.map((key, offer) => `${key}|${unconvincing[offer]!.length}`);
   const completed = completeSentence(input, count, alikeSoFar, missing, complete.map(notCounted));
+  const isSixFour = input.offers.map(
+    (offer) => !!offer.order?.find((s) => s.comparison === SIX_FOUR)?.is_six_four,
+  );
+  const inverted = sixFourSentence(input, count, alikeSoFar, missing, isSixFour);
+  // Readings that neither these nor the position of their chord tells apart.
+  const alikeInPosition = alikeSoFar.map((alike, offer) => `${alike}|${isSixFour[offer]}`);
   const progressions = input.offers.map((offer) =>
     offer.order?.find((s) => s.comparison === PROGRESSION),
   );
-  const moved = progressionSentence(input, count, alikeSoFar, missing, progressions);
+  const moved = progressionSentence(input, count, alikeInPosition, missing, progressions);
   const basses = input.offers.map((offer) => offer.order?.find((s) => s.comparison === BASS));
   const onBass = basses.map(isOnTheBass);
-  const bassed = bassSentence(input, count, alikeSoFar, missing, progressions, basses, onBass);
-  const ranks = ranksOf(input, count, alikeSoFar, missing, progressions, onBass);
+  const bassed = bassSentence(input, count, alikeInPosition, missing, progressions, basses, onBass);
+  const ranks = ranksOf(input, count, alikeInPosition, missing, progressions, onBass);
   const ranked = rankSentence(input, ranks, cited(every));
   const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
   const alike = [
@@ -145,6 +154,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       ? ["with as many strong notes outside the chord that do not move on by step"]
       : []),
     ...(completed ? ["with as many of their chord's notes sounding"] : []),
+    ...(inverted ? ["alike in whether their chord is a six-four"] : []),
     ...(moved ? ["with roots as many fifths from the chord before"] : []),
     ...(bassed ? ["alike in whether their bass is the lowest note at the start of the beat"] : []),
   ].join(", ");
@@ -163,6 +173,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     ...keyed,
     ...(convinced ? [convinced] : []),
     ...(completed ? [completed] : []),
+    ...(inverted ? [inverted] : []),
     ...(moved ? [moved] : []),
     ...(bassed ? [bassed] : []),
     ranked,
@@ -186,7 +197,7 @@ function ofThePart(sentence: Sentence): Sentence {
  * The rank of each reading offered, from 1, as the document gives it, or else as the comparisons give it: a reading
  * shares the rank of the one before where it hears as many notes outside its chord, its key fits as well, as many of
  * those notes are strong and do not move on by step, its chord
- * lacks as many notes, its root lies as many fifths from the chord before, and its bass is alike the lowest note at
+ * lacks as many notes, is alike a six-four or not, its root lies as many fifths from the chord before, and its bass is alike the lowest note at
  * the beat's onset or not.
  */
 function ranksOf(
@@ -462,6 +473,39 @@ function completeSentence(
     sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: COMPLETE })),
     notes: [],
     why: principle ? { ...principle, rule: COMPLETE } : undefined,
+  };
+}
+
+/**
+ * Where readings that take in as many notes in the same key, with as many of their chord's notes sounding, differ in
+ * whether their chord is a six-four, says that those come later: "Among readings that take in the same notes in the
+ * same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G."
+ */
+function sixFourSentence(
+  input: ExplanationInput,
+  count: (offer: number) => string,
+  alikeSoFar: string[],
+  missing: string[][],
+  isSixFour: boolean[],
+): Sentence | null {
+  const isDecided = (offer: number) =>
+    input.offers.some(
+      (_, other) =>
+        isSixFour[other] !== isSixFour[offer] &&
+        count(other) === count(offer) &&
+        alikeSoFar[other] === alikeSoFar[offer] &&
+        missing[other]!.length === missing[offer]!.length,
+    );
+  const offers = input.offers.map((_, offer) => offer).filter(isDecided);
+  const later = offers.filter((offer) => isSixFour[offer]);
+  if (later.length === 0) return null;
+  const names = later.map((offer) => readingName(input.offers[offer]!.reading));
+  const principle = input.principle?.(SIX_FOUR, "six_four");
+  return {
+    text: `Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: ${listWords(names.length > NAMED ? namedAndCounted(names) : names)}.`,
+    sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: SIX_FOUR })),
+    notes: [],
+    why: principle ? { ...principle, rule: SIX_FOUR } : undefined,
   };
 }
 
