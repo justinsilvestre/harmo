@@ -69,7 +69,7 @@ function keyed(key: string, figure: string, fit: number): JointOffer {
   return offer(key, figure, {
     order: [
       { comparison: "order.chord_tones", kind: "chord_tones", notes: NOTES, outside: ["A"] },
-      { comparison: "order.key_fit", kind: "key_fit", fit, bars: [3, 4] },
+      { comparison: "order.key_fit", kind: "key_fit", fit, segments: [3, 4] },
     ],
   });
 }
@@ -84,7 +84,7 @@ test("says which keys fit the bars heard best where readings take in the same no
   expect(textsOf(offers)).toEqual([
     "On this beat F♯, A and D sound.",
     "Heard as V in G, VII in e, I in D or I⁷ in D, A is a note outside the chord.",
-    "Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each bar heard so far, and letting the key change only where the notes give strong reason, G major fits best, then E minor and D major, in that order.",
+    "Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats), and letting the key change only where the notes give strong reason, G major fits best, then E minor and D major, in that order.",
     "Ranked first, V in G; second, VII in e; third, I in D and I⁷ in D, equally likely.",
     "Readings that share a rank take in as many of these notes, in keys that fit equally well, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
@@ -100,7 +100,7 @@ function lacking(figure: string, missing: string[]): JointOffer {
   return offer("G", figure, {
     order: [
       { comparison: "order.chord_tones", kind: "chord_tones", notes: ["G", "B", "D"], outside: [] },
-      { comparison: "order.key_fit", kind: "key_fit", fit: -10, bars: [1, 1] },
+      { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
       { comparison: "order.complete", kind: "complete", missing },
     ],
   });
@@ -142,7 +142,7 @@ function after(figure: string, before?: string, fifths?: number): JointOffer {
   return offer("G", figure, {
     order: [
       { comparison: "order.chord_tones", kind: "chord_tones", notes: ["G", "B", "D"], outside: [] },
-      { comparison: "order.key_fit", kind: "key_fit", fit: -10, bars: [1, 1] },
+      { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
       { comparison: "order.complete", kind: "complete", missing: [] },
       { comparison: "order.progression", kind: "progression", before, fifths },
     ],
@@ -173,7 +173,7 @@ function over(figure: string, bass: string): JointOffer {
   return offer("G", figure, {
     order: [
       { comparison: "order.chord_tones", kind: "chord_tones", notes: ["G", "B", "D"], outside: [] },
-      { comparison: "order.key_fit", kind: "key_fit", fit: -10, bars: [1, 1] },
+      { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
       { comparison: "order.complete", kind: "complete", missing: [] },
       { comparison: "order.progression", kind: "progression", before: "D", fifths: 1 },
       { comparison: "order.bass", kind: "bass", lowest: "G", bass },
@@ -225,7 +225,7 @@ test("says which strong notes outside the chord do not move on by step", () => {
     offer("Bb", figure, {
       order: [
         { comparison: "order.chord_tones", kind: "chord_tones", notes, outside },
-        { comparison: "order.key_fit", kind: "key_fit", fit: -10, bars: [1, 1] },
+        { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
         { comparison: "order.nonchord_tones", kind: "nonchord_tones", outside: unconvincing },
       ],
     });

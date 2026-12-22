@@ -234,8 +234,8 @@ export interface JointOffer {
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
  * chord; the reading that hears fewer outside its chord comes first, and of readings that hear as many, one whose seventh
  * only decorates the triad comes later. For `order.key_fit`, the log probability of the
- * likeliest analysis of the bars heard that puts the reading's key at the moment's bar, and those bars (the moment's,
- * counted from 1, and the number heard); the likelier comes first. For
+ * likeliest analysis of the music heard that puts the reading's key at the moment's segment, and those segments (the
+ * moment's, counted from 1, and the number heard); the likelier comes first. For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
  * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.progression`, the root of
@@ -260,7 +260,7 @@ export interface Standing {
   decorating?: string[];
   missing?: string[];
   fit?: number;
-  bars?: [number, number];
+  segments?: [number, number];
   before?: string;
   fifths?: number;
   lowest?: string;
