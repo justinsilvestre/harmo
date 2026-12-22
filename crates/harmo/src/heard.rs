@@ -9,7 +9,7 @@
 //! may use hindsight read.
 
 use crate::engine::finding::Finding;
-use crate::engine::history::segment_at;
+use crate::engine::history::{offered_segment_at, segment_at};
 use crate::engine::key::history::KeyHistory;
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::merged::MergedHearings;
@@ -211,6 +211,12 @@ impl<'a> Heard<'a> {
     /// The segment of a hypothesis heard that covers slice `at`, as the key layer reads it.
     pub fn segment_at(&self, hypothesis: KeyHypothesisId, at: usize) -> Option<KeySegment> {
         segment_at(self.analysis, self.stored(hypothesis), at)
+    }
+
+    /// The segment of a hypothesis heard that covers slice `at`, as the readings offered take it: none where the
+    /// segment after it on the path withholds it (`history::withholds`).
+    pub fn offered_segment_at(&self, hypothesis: KeyHypothesisId, at: usize) -> Option<KeySegment> {
+        offered_segment_at(&self.analysis.layers, self.stored(hypothesis), at)
     }
 
     /// The label that a hypothesis heard gives slice `at`.

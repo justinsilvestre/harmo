@@ -38,7 +38,7 @@ fn c_major_seventh_is_not_held_through_the_e_minor_triad_of_madrigal_4_11_m59() 
 /// the second half of beat 2 with F♯ silent: E counts as F♯ minor's seventh and no note outside it, though its
 /// root is silent, so the A major triad states no other chord.
 #[test]
-#[ignore = "flipped by the rejected trial of a kept chord that never came back (chg-kept)"]
+#[ignore = "flipped where a history withholds the chord it kept (kept2-fix)"]
 fn f_sharp_minor_is_kept_through_the_a_major_triad_of_chorale_124_m6() {
     let chord = Chord::new(F_SHARP, Quality::Minor);
     assert_eq!(held(CHORALE_124, "8", ("6", 3.0), chord, &[]), Some(true));
@@ -58,7 +58,6 @@ fn g_sharp_minor_seventh_goes_on_to_the_b_major_triad_of_les_heures_4_m13() {
 /// beat 3, with E5 held and F♯ silent, is the A major triad over its fifth. F♯ minor seventh is offered on the
 /// downbeat and not on beat 3.
 #[test]
-#[ignore = "flipped by the rejected trial of a kept chord that never came back (chg-kept)"]
 fn f_sharp_minor_seventh_gives_way_to_the_a_major_triad_of_op135_iv_m68() {
     let chord = Chord::new(F_SHARP, Quality::MinorSeventh);
     assert_eq!(held(OP135_4, "71", ("68", 1.0), chord, &[]), Some(true));

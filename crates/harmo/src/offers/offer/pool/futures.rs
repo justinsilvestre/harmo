@@ -8,6 +8,7 @@
 //! report point and the chords that followed (`offer::common_chord`), is read along each future alike.
 
 use crate::engine::fast_hash::{FastHashMap, FastHashSet};
+use crate::engine::history::withholds;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::memory::key::play::Tonicized;
@@ -290,7 +291,13 @@ impl Futures {
             }
         };
         let mut read: Vec<&Arc<[End]>> = Vec::new();
+        let mut ways = 0;
         for (next, link) in self.next_of(hypothesis) {
+            ways += 1;
+            // A way that opens a chord withholding this one's reading gives it no end (`history::withholds`).
+            if !goes_on(next, link) && withholds(&segment, heard.segment(next).heard.chord) {
+                continue;
+            }
             match goes_on(next, link) {
                 true => {
                     let ends = ends_of(next);
@@ -307,7 +314,7 @@ impl Futures {
                 false => add(own()),
             }
         }
-        if found.is_empty() {
+        if ways == 0 {
             found.push(own());
         }
         found.into()

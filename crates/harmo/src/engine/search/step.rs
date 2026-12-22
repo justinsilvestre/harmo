@@ -25,9 +25,6 @@ pub struct Search<'a> {
     /// What became of everything proposed at the slice being searched, when it is recorded
     /// (`Config::record_holding`).
     pub audit: Option<SliceAudit>,
-    /// Whether the test of a change in play at an opening is lifted at the slice being searched
-    /// (`change::unsettled_at_opening`).
-    pub change_lifted: bool,
 }
 
 impl Search<'_> {
@@ -44,7 +41,6 @@ impl Search<'_> {
         self.stopwatch.lap(SearchPart::Chord);
         let held: Vec<KeyHypothesisId> = held.iter().chain(carried).copied().collect();
         let mut exits = self.exits(moment, &held);
-        exits.change_lifted = self.change_lifted;
         let proposals = propose(chords, moment, self.rules, &exits.held_keys());
         self.stopwatch.lap(SearchPart::Key);
         if self.config.record_holding {

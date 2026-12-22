@@ -80,7 +80,8 @@ enum Match {
     Loose,
 }
 
-/// Returns the segment that a proposed hypothesis assigns to slice `at`.
+/// Returns the segment that a proposed hypothesis assigns to slice `at`, none where the segment after it on the
+/// path withholds it (`history::withholds`).
 fn segment_at(pending: &Pending, moment: &Moment, h: &PendingKeyHypothesis, at: usize) -> Option<KeySegment> {
     let own = pending.segment(h);
     if own.heard.start as usize <= at {
@@ -90,7 +91,9 @@ fn segment_at(pending: &Pending, moment: &Moment, h: &PendingKeyHypothesis, at: 
     if h.previous == KeyHypothesisId::NONE {
         return None;
     }
-    layers.key.path_back(h.previous).map(|last| layers.segment(last)).find(|s| s.heard.start as usize <= at)
+    let before = crate::engine::history::offered_segment_at(layers, h.previous, at)?;
+    let opens_after = layers.segment(h.previous).heard.start as usize <= at;
+    (!(opens_after && crate::engine::history::withholds(&before, own.heard.chord))).then_some(before)
 }
 
 fn with_watch(f: impl FnOnce(&mut Watch)) {
@@ -213,9 +216,7 @@ fn stored_label(moment: &Moment, last: KeyHypothesisId, at: usize) -> Option<Lab
     if last == KeyHypothesisId::NONE {
         return None;
     }
-    let layers = moment.layers;
-    let segment =
-        layers.key.path_back(last).map(|h| layers.segment(h)).find(|s| s.heard.start as usize <= at)?;
+    let segment = crate::engine::history::offered_segment_at(moment.layers, last, at)?;
     Some(segment.label())
 }
 

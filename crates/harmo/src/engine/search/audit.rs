@@ -38,9 +38,6 @@ pub enum Outcome {
     /// A note outside the chord of the hypothesis owes a resolution within it, so that chord does not give way
     /// (`unresolved::ends_resolved`).
     Unresolved,
-    /// The chord of the hypothesis is kept through another chord the notes state, which has not reached the end
-    /// that settles it as embellishing that chord (`change::unsettled_at_opening`).
-    ChangeUnsettled,
     /// The reading opens after another hypothesis whose state differs in what the search's own tests read later:
     /// the keys in play, or what the test of a new chord's entry reads.
     MergedApart,
@@ -150,9 +147,6 @@ impl View<'_> {
         }
         if begins_again(exit.segment.as_ref(), opening) {
             return Some(Outcome::Restated);
-        }
-        if self.exits.change_unsettled(p, opening.reading.chord) {
-            return Some(Outcome::ChangeUnsettled);
         }
         (!self.exits.rehears(p) && !self.exits.ends_resolved(p, self.moment, opening.reading.chord))
             .then_some(Outcome::Unresolved)

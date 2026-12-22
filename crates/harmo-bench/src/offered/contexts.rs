@@ -11,7 +11,8 @@ use std::sync::Arc;
 
 use crate::equivalence::detail::{Answer, JudgedReading};
 use harmo::engine::fast_hash::FastHashMap;
-use harmo::engine::model::KeyHypothesisId;
+use harmo::engine::history::withholds;
+use harmo::engine::model::{KeyHypothesisId, KeySegment};
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
 use harmo::score::frames::FRAME;
@@ -165,7 +166,8 @@ impl<'a> HeldPaths<'a> {
 }
 
 /// Returns the path of the hypothesis: its segments back to the first that begins `reach` frames or more before the
-/// moment, and one more, up to the last slice heard.
+/// moment, and one more, up to the last slice heard. A segment that the one after it withholds gives no label
+/// (`history::withholds`), as it gives no reading offered.
 fn path_back(
     heard: &Heard,
     analysis: &Analysis,
@@ -176,12 +178,15 @@ fn path_back(
     let mut end = first_frames[heard.last() + 1];
     let mut runs: Vec<(usize, usize, Label)> = Vec::new();
     let mut before_reach = 0;
+    let mut after: Option<KeySegment> = None;
     for id in heard.path_back(hypothesis) {
         let segment = analysis.layers.segment(id);
         let start = first_frames[segment.heard.start as usize];
-        if start < end {
+        let withheld = after.is_some_and(|next| withholds(&segment, next.heard.chord));
+        if start < end && !withheld {
             runs.push((start, end, segment.label()));
         }
+        after = Some(segment);
         end = end.min(start);
         if start <= reach_back {
             before_reach += 1;

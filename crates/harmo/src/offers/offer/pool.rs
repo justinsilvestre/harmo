@@ -70,9 +70,11 @@ impl OfferPool {
         }
     }
 
-    /// Reads the reading that each hypothesis of the pool gives the moment.
+    /// Reads the reading that each hypothesis of the pool gives the moment, none where its history withholds it
+    /// (`history::withholds`).
     fn read(&mut self, heard: &Heard) {
-        self.readings = self.hypotheses.iter().map(|&h| heard.reading_at(h, heard.now())).collect();
+        let reading = |h| heard.offered_segment_at(h, heard.now()).map(|segment| segment.label());
+        self.readings = self.hypotheses.iter().map(|&h| reading(h)).collect();
     }
 
     /// Returns the pool of the states held after the last slice heard, each with its own reading of the moment, less
@@ -264,7 +266,7 @@ impl OfferPool {
     fn own_readings(&self, heard: &Heard) -> Vec<Reading> {
         let now = heard.now();
         let own = |(hypothesis, reading): (KeyHypothesisId, Option<Label>)| {
-            let (label, segment) = (reading?, heard.segment_at(hypothesis, now)?);
+            let (label, segment) = (reading?, heard.offered_segment_at(hypothesis, now)?);
             let (start, end) = chord_span(heard, (hypothesis, None), &segment);
             let span = Span { start, end, members: segment.heard.members_heard, key_in_play: None };
             Some(Reading { hypothesis, label, spans: vec![span] })

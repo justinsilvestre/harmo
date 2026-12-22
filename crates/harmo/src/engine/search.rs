@@ -98,7 +98,7 @@ impl Analysis {
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let _unscored = crate::engine::unscored::forbid(true);
     let stopwatch = Stopwatch::start();
-    let mut search = Search { rules, config, stopwatch, audit: None, change_lifted: false };
+    let mut search = Search { rules, config, stopwatch, audit: None };
     let mut holding = Vec::new();
     let mut layers = Layers::default();
     let mut beam: Vec<KeyHypothesisId> = Vec::new();
@@ -110,18 +110,8 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let (held, carried) = beam.split_at(states_held);
         let moment = Moment { slices, index, layers: &layers };
         let mut pending = search.step(&moment, (held, carried));
-        let mut heard = listener::chord::hear_all(&mut pending, &moment);
-        let (mut kept, mut ruled) = evidence::hold_by_evidence(&pending, &moment, &heard);
-        // Where every history would end at the slice, those that the test of a change in play alone ends go on
-        // (`change::unsettled_at_opening`): the listener keeps the hearing whose only fault is an embellishing chord
-        // whose end was not heard, rather than beginning again with no past.
-        if kept.is_empty() && !held.is_empty() {
-            search.change_lifted = true;
-            pending = search.step(&moment, (held, carried));
-            heard = listener::chord::hear_all(&mut pending, &moment);
-            (kept, ruled) = evidence::hold_by_evidence(&pending, &moment, &heard);
-            search.change_lifted = false;
-        }
+        let heard = listener::chord::hear_all(&mut pending, &moment);
+        let (mut kept, ruled) = evidence::hold_by_evidence(&pending, &moment, &heard);
         if listener::watch::is_on() {
             let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
                 let reason = heard.ruled[h.reads.0 as usize];

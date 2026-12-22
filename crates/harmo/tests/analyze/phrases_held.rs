@@ -16,7 +16,6 @@ fn run_bounds(document: &Value) -> Vec<u64> {
 }
 
 #[test]
-#[ignore = "flipped by the rejected trial of a kept chord that never came back (chg-kept)"]
 fn the_endings_held_after_the_last_slice_are_those_of_the_top_division() {
     let document = fixture_document("cadence");
     let slice = |ending: &Value| index(&ending["slice"]);
