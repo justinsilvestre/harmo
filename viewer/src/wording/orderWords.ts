@@ -66,6 +66,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     const outside = [standing?.outside, standing?.apparent, standing?.decorating]
       .map((notes) => (notes ?? []).join(" "))
       .concat(standing?.is_apart ? ["apart"] : [])
+      .concat(standing?.is_incomplete ? ["incomplete"] : [])
       .join("|");
     const same = groups.find((group) => group.outside === outside);
     if (same) same.offers.push(offer);
@@ -83,6 +84,8 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const firstDecorating = groups.findIndex(
     (group) => !isApart(group) && (standings[group.offers[0]!]?.decorating ?? []).length > 0,
   );
+  const incomplete = input.principle?.(CHORD_TONES, "incomplete");
+  const firstIncomplete = groups.findIndex((group) => !!standings[group.offers[0]!]?.is_incomplete);
   const special = (index: number) =>
     index === firstApparent && apparent
       ? apparent
@@ -90,7 +93,9 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
         ? decorating
         : index === firstApart && apart
           ? apart
-          : undefined;
+          : index === firstIncomplete && incomplete
+            ? incomplete
+            : undefined;
   const firstPlain = groups.findIndex((_, index) => !special(index));
   const sentences = groups.map((group, index): Sentence => {
     const names = namesWords(
@@ -103,7 +108,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       sources,
       notes: [],
       // The preference for chord tones is cited at the first group that needs no other principle; an apparent seventh
-      // chord, and a seventh that only decorates, at the first group that has one.
+      // chord, a seventh that only decorates, and a seventh chord that lacks a note, at the first group that has one.
       why: special(index)
         ? { ...special(index)!, rule: CHORD_TONES }
         : index === firstPlain && principle
@@ -111,11 +116,13 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
           : undefined,
     };
   });
-  // Of readings that hear as many notes outside their chord, one whose seventh only decorates comes later.
+  // A seventh chord that lacks a note counts one more note outside it. Of readings that hear as many notes outside their
+  // chord, such a one, or one whose seventh only decorates, comes later.
   const count = (offer: number) => {
     const standing = standings[offer];
-    const outside = (standing?.outside?.length ?? 0) + notCounted(standing).length;
-    return `${outside}|${standing?.decorating?.length ?? 0}`;
+    const incomplete = standing?.is_incomplete ? 1 : 0;
+    const outside = (standing?.outside?.length ?? 0) + notCounted(standing).length + incomplete;
+    return `${outside}|${(standing?.decorating?.length ?? 0) + incomplete}`;
   };
   // Where each reading's key comes: a key in which the music last closed comes just before the one whose fit it takes.
   const keys = input.offers.map((offer) => {
@@ -738,7 +745,7 @@ function fifthsWords(fifths: number): string {
  * Says which notes the readings of a group hear outside their chord: "Heard as IV⁶ in G or vi in G, F♯ and D are
  * notes outside the chord", or "Heard as V⁶ in G, all of them are chord tones"; and where the root or the seventh
  * of their seventh chord only decorates it, that the chord is only an apparent seventh chord, and that note one outside
- * it.
+ * it; and where a note of their seventh chord does not sound, that this counts as one more note outside it.
  */
 function heardWords(names: string, standing: Standing | undefined): string {
   const outside = standing?.outside ?? [];
@@ -751,7 +758,11 @@ function heardWords(names: string, standing: Standing | undefined): string {
       ? `${listWords(decorating.map(noteWords))}, the seventh of the chord, never sounds together with its root: a line steps from one to the other, so one of them only decorates a simpler chord`
       : decorating.length
         ? `${listWords(decorating.map(noteWords))}, the seventh of the chord, only passes by or moves on up by step, so it is heard as a note that decorates the triad`
-        : "";
+        : standing?.is_incomplete
+          ? "not every note of the seventh chord sounds, which counts against it like one more note outside it"
+          : "";
+  if (outside.length === 0 && standing?.is_incomplete)
+    return `${heard}, all of them are chord tones, but ${root}`;
   if (outside.length === 0)
     return root ? `${heard}, ${root}` : `${heard}, all of them are chord tones`;
   const notes = listWords(outside.map(noteWords));

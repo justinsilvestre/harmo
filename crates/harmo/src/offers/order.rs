@@ -54,7 +54,11 @@ pub const CHORD_TONES: Comparison = Comparison {
               sounds on the beat only so, or each time moves on up by step, or never sounds there together with the \
               root, one line stepping from one to the other, is likewise only apparent: its seventh \
               counts as a note outside the triad, and of readings that hear as many notes outside their chord, one with \
-              such a seventh comes later. Notes are counted once for each pitch class, and a note enharmonic with a \
+              such a seventh comes later. A minor, major, minor-major or half-diminished seventh chord of which any member \
+              does not sound on the beat counts one more note outside it, and comes later in the same way, unless its \
+              root or seventh already counts so; not where it is a minor or half-diminished seventh chord in root \
+              position that lacks only its fifth, and its seventh sounded just before the beat. \
+              Notes are counted once for each pitch class, and a note enharmonic with a \
               member counts as that member. Where the beat holds more than one chord, only the part of it in which the \
               moment falls, half a beat or a third, counts, here and in the comparisons after: where no one chord takes \
               in the beat's notes apart from its passing and neighbour notes, and the notes of the part itself make up \
@@ -66,12 +70,15 @@ pub const CHORD_TONES: Comparison = Comparison {
                       \"Prefer ornamental dissonances that are (a) closely followed by an event a step or half-step \
                       away in pitch height, and (b) metrically weak\"); pp. 150–151 (HPR 2: \"Prefer chord-spans that \
                       start on strong beats of the meter\"; spans of one eighth note \"will generally be avoided, \
-                      although they may occasionally arise if there is no good alternative\"); p. 161 (\"when three or \
+                      although they may occasionally arise if there is no good alternative\"); p. 149 (HPR 1: the chord-tone relations \
+                      to a root are 1, 5, 3, ♭3, ♭7, ♭5 and ♭9, not the major seventh); p. 161 (\"when three or \
                       more ornamental tones are combined, there is a strong tendency to hear them as a harmony\")",
         },
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
-            locator: "p. 451 (an \"apparent seventh chord\": \"complexes of tones that appear to be seventh chords \
+            locator: "p. 100 (\"Root-position seventh chords frequently omit the chordal 5th and double the root. \
+                      Inversions of seventh chords are usually complete, with exceptions occurring even less often than \
+                      with inversions of triads\"); p. 451 (an \"apparent seventh chord\": \"complexes of tones that appear to be seventh chords \
                       but that in fact are not, since the dissonance is not caused by a 7th above the root\"; in the \
                       Tristan example \"the dissonance is caused by the passing tone G, not by the F\"); pp. 452–453 \
                       (apparent 4/3 and 4/2 chords made by a passing or neighbouring note over a stationary bass); \
@@ -85,7 +92,7 @@ pub const CHORD_TONES: Comparison = Comparison {
                       of all types\"); p. 219 (\"the 7th of the chord almost always resolves down by step\"); p. 231 (the \
                       7th of V⁴₃ moving up, an exception of the dominant); p. 197 (a sixth suspended into a fifth is \
                       not a chord of its own: it \"would not be correct to analyze Example 12-16 as viiø⁶₅–vi⁶–I\"); \
-                      p. 237 (an incomplete seventh chord keeps its root and its seventh); p. 133 (\"the instability of the \
+                      p. 237 (\"Incomplete chords must contain at least the root and the 7th\"); p. 133 (\"the instability of the \
                       six-four\", \"not used as a substitute for the more stable root-position or first-inversion \
                       sonorities\"); p. 137 (the passing six-four \"usually falls on a weak beat\", and has a \"weak \
                       harmonic function\")",
@@ -131,6 +138,14 @@ pub const CHORD_TONES: Comparison = Comparison {
             citation: 2,
             pages: "pp. 219, 247",
         },
+        Principle {
+            about: "incomplete",
+            text: "Seventh chords other than dominants are usually heard complete, above all in inversion; in root position \
+                   the fifth is often left out. So where a note of such a chord does not sound, a simpler chord that \
+                   explains the notes as well is listed first.",
+            citation: 1,
+            pages: "p. 100",
+        },
     ],
     provenance: "measured by the order figures against main e253fb2d on tune, 975 pieces: an acceptable whole \
                  reading among the first one offered at 58.0% of the music against 38.4%, among the first two at \
@@ -146,7 +161,10 @@ pub const CHORD_TONES: Comparison = Comparison {
                  the root and seventh that never sound together, measured against main 93d39b5d: an acceptable whole \
                  reading first at 74.0% against 73.9%, among the first two at 81.9% against 81.7%, every expected \
                  figure better or unchanged in every set and collection but the key alone first in the early \
-                 chorales, 0.02 points lower",
+                 chorales, 0.02 points lower; the seventh chord that lacks a member, against main \
+                 206a3535: an acceptable whole reading first at 75.92% against 75.39%, among the first two at 82.98% \
+                 against 82.23%, the key alone among the first two at 94.39% against 93.97%, every expected figure \
+                 better or unchanged in every set and collection",
 };
 
 /// The key that best accounts for the music heard so far, half bar by half bar, with the key changing only where the
@@ -456,6 +474,11 @@ pub struct Standing {
     /// other (`successions`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_apart: bool,
+    /// Whether the reading's chord is a seventh chord, neither a dominant nor a fully diminished one, of which some member
+    /// does not sound (`is_incomplete`): it counts as one more note outside the chord (`CHORD_TONES`). `COMPLETE` says which
+    /// members are missing.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_incomplete: bool,
     /// The members of the reading's chord that no note of the beat sounds (`COMPLETE`), in the chord's order: root,
     /// third, fifth, seventh; one that sounds without counting as a member is in `apparent` or `decorating`. Empty
     /// where every member sounds.
@@ -506,6 +529,13 @@ impl Standing {
     fn not_counted(&self) -> usize {
         self.apparent.len() + self.decorating.len()
     }
+
+    /// How many notes count as outside the reading's chord, and whether it comes later among readings that hear as many,
+    /// since its seventh only decorates or its seventh chord lacks a member (`CHORD_TONES`).
+    fn outside_chord(&self) -> (usize, bool) {
+        let count = self.outside.len() + self.not_counted() + usize::from(self.is_incomplete);
+        (count, !self.decorating.is_empty() || self.is_incomplete)
+    }
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
@@ -526,6 +556,8 @@ pub struct BeatNotes {
     /// The pairs of pitch classes that sound in the beat only one after the other, a line stepping from the first to
     /// the second (`successions`).
     successions: Vec<(u8, u8)>,
+    /// The notes sounding just before the beat; none at the opening.
+    before: Vec<Tpc>,
 }
 
 impl BeatNotes {
@@ -544,7 +576,8 @@ impl BeatNotes {
             notes.iter().copied().filter(|&note| is_unconvincing(slices, (onset, end), note)).collect();
         let successions = successions(&slices[..end], onset);
         let lowest = lowest.map(|note| note.tpc);
-        BeatNotes { notes, is_part, lowest, ornaments, rising, unconvincing, successions }
+        let before = onset.checked_sub(1).map(|at| sounding(&slices[at..onset])).unwrap_or_default();
+        BeatNotes { notes, is_part, lowest, ornaments, rising, unconvincing, successions, before }
     }
 
     /// The notes given, as if they sounded on the moment's beat in this order, the first lowest at its onset with the
@@ -565,6 +598,7 @@ impl BeatNotes {
             rising: vec![],
             unconvincing: vec![],
             successions: vec![],
+            before: vec![],
         }
     }
 
@@ -587,6 +621,11 @@ impl BeatNotes {
     pub fn with_successions(notes: &[Tpc], successions: &[(Tpc, Tpc)]) -> BeatNotes {
         let successions = successions.iter().map(|&(a, b)| (pitch_class(a), pitch_class(b))).collect();
         BeatNotes { successions, ..BeatNotes::of_notes(notes) }
+    }
+
+    /// The notes given, with those of `before` sounding just before the beat: for tests.
+    pub fn with_before(notes: &[Tpc], before: &[Tpc]) -> BeatNotes {
+        BeatNotes { before: before.to_vec(), ..BeatNotes::of_notes(notes) }
     }
 
     /// Whether the two pitch classes sound only one after the other, a line stepping from one to the other.
@@ -943,12 +982,33 @@ fn apparent_member(notes: &BeatNotes, label: &Label) -> ApparentMember {
     ApparentMember { root: None, seventh: sounding(seventh).filter(|_| is_apart || is_decorating), is_apart }
 }
 
+/// Whether the reading's chord is a minor, major, minor-major or half-diminished seventh chord of which some member does not
+/// sound in the beat, so that the notes give little reason to hear a seventh chord: "Inversions of seventh chords are
+/// usually complete" (Aldwell, Schachter and Cadwallader 2019, p. 100). In root position such chords "frequently omit the
+/// chordal 5th", so one that lacks only its fifth is no such chord where its seventh, a minor one, sounded just before the
+/// beat; the major seventh is not among the relations by which Temperley's listener hears chord tones (2001, p. 149).
+fn is_incomplete(notes: &BeatNotes, label: &Label) -> bool {
+    let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
+    let [root, _, fifth, seventh] = members[..] else { return false };
+    let has_minor_seventh = match label.quality {
+        Quality::MinorSeventh | Quality::HalfDiminishedSeventh => true,
+        Quality::MajorSeventh | Quality::MinorMajorSeventh => false,
+        _ => return false,
+    };
+    let sounds = |notes: &[Tpc], pc: u8| notes.iter().any(|&note| pitch_class(note) == pc);
+    let missing: Vec<u8> = members.iter().copied().filter(|&pc| !sounds(&notes.notes, pc)).collect();
+    let lacks_only_its_fifth = missing == [fifth] && pitch_class(label.bass()) == root;
+    let is_usual = lacks_only_its_fifth && has_minor_seventh && sounds(&notes.before, seventh);
+    !missing.is_empty() && !is_usual
+}
+
 /// Finds which notes of the beat the reading hears outside its chord: the finding and the quantity by which
 /// `CHORD_TONES` decides, from the same code.
 pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
     let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
     let outside = notes.notes.iter().filter(|&&note| !members.contains(&pitch_class(note)));
     let apparent = apparent_member(notes, label);
+    let has_apparent_member = apparent.root.is_some() || apparent.seventh.is_some();
     Standing {
         comparison: CHORD_TONES.id,
         kind: "chord_tones",
@@ -958,6 +1018,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
         is_apart: apparent.is_apart,
+        is_incomplete: !has_apparent_member && is_incomplete(notes, label),
         ..Standing::default()
     }
 }
@@ -1080,9 +1141,8 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
         ("position", ..) => a.is_inverted.cmp(&b.is_inverted),
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         ("near_tonic", ..) => a.fifths.cmp(&b.fifths),
-        // Of readings that hear as many notes outside their chord, one whose seventh only decorates comes later.
-        _ => (a.outside.len() + a.not_counted(), a.decorating.len())
-            .cmp(&(b.outside.len() + b.not_counted(), b.decorating.len())),
+        ("nonchord_tones", ..) => a.outside.len().cmp(&b.outside.len()),
+        _ => a.outside_chord().cmp(&b.outside_chord()),
     }
 }
 
@@ -1212,8 +1272,8 @@ mod tests {
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(KEY_FIT.id));
     }
 
-    /// G, B and D sound: I in G and vi⁷ in G (E, G, B, D) both take in all three as chord tones, in the same key,
-    /// but vi⁷ lacks its root, E, so I comes first, decided by the chord that sounds complete.
+    /// G, B and D sound: I in G and V⁷/IV in G (G, B, D, F) both take in all three as chord tones, in the same key,
+    /// but V⁷/IV lacks its seventh, F, so I comes first, decided by the chord that sounds complete.
     #[test]
     fn readings_whose_chord_sounds_complete_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
@@ -1221,17 +1281,16 @@ mod tests {
             KeyFits::of_segments(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
         let moment = Moment { notes, keys: fits, pedals: vec![] };
         let one = label("G", Quality::Major, "G");
-        let six_seven = label("E", Quality::MinorSeventh, "G");
-        let (a, b) = (standings(&moment, &one), standings(&moment, &six_seven));
+        let c_major = Some(Key::new(tpc("C"), Mode::Major));
+        let dominant = Chord::new(tpc("G"), Quality::DominantSeventh);
+        let applied = Label::new(Key::new(tpc("G"), Mode::Major), c_major, dominant, tpc("G"));
+        let (a, b) = (standings(&moment, &one), standings(&moment, &applied));
         assert!(a[3].missing.is_empty());
-        assert_eq!(b[3].missing, ["E"]);
+        assert_eq!(b[3].missing, ["F"]);
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(COMPLETE.id));
         let four = label("C", Quality::Major, "C");
-        assert_eq!(
-            compare(&standings(&moment, &six_seven), &standings(&moment, &four)),
-            std::cmp::Ordering::Less
-        );
+        assert_eq!(compare(&b, &standings(&moment, &four)), std::cmp::Ordering::Less);
     }
 
     /// Bach's chorale 293, m. 11, beat 1: D, G, D and A sound, and G moves to F♯ on the next beat. V in G hears G outside
@@ -1337,6 +1396,7 @@ mod tests {
             rising: vec![],
             unconvincing: vec![],
             successions: vec![],
+            before: vec![],
         };
         assert_eq!(prefers(&bass(&silent, &one), &bass(&silent, &six)), std::cmp::Ordering::Equal);
         let line = BeatNotes::of_notes(&[tpc("B")]);
@@ -1535,6 +1595,57 @@ mod tests {
         assert_eq!(compare(&standings(&held, &one_seven), &standings(&held, &one)), std::cmp::Ordering::Less);
         let passing = BeatNotes::with_ornaments(&[tpc("A"), tpc("C#"), tpc("E"), tpc("G")], &[tpc("G")]);
         assert!(chord_tones(&passing, &label("A", Quality::DominantSeventh, "A")).decorating.is_empty());
+    }
+
+    /// Mozart, K. 284, iii, m. 165: B is held over A and leaps to E. V in D (A, C♯, E) and vi⁴₂ in D (B, D, F♯, A) each hear
+    /// one of the notes outside, but vi⁴₂ is a seventh chord without its third and fifth, so V comes first. Of two
+    /// readings that then count as many notes outside, the seventh chord comes later: over B♭, F, A, C and E♭, with no D
+    /// (Schubert, "Das Wandern", m. 5), I⁷ in B♭ hears two notes outside and I three.
+    #[test]
+    fn an_incomplete_nondominant_seventh_chord_counts_one_more_note_outside() {
+        let strictly = |notes: &BeatNotes, first: &Label, second: &Label| {
+            compare(&[chord_tones(notes, first)], &[chord_tones(notes, second)])
+        };
+        let notes = BeatNotes::of_notes(&[tpc("A"), tpc("B"), tpc("E")]);
+        let five = label("A", Quality::Major, "A");
+        let six = label("B", Quality::MinorSeventh, "A");
+        let found = chord_tones(&notes, &six);
+        assert!(found.is_incomplete && found.outside == ["E"]);
+        assert_eq!(chord_tones(&notes, &five).outside, ["B"]);
+        assert_eq!(strictly(&notes, &five, &six), std::cmp::Ordering::Less);
+        let notes = BeatNotes::of_notes(&["Bb", "C", "A", "F", "Eb"].map(tpc));
+        let one = label("Bb", Quality::Major, "Bb");
+        let seven = label("Bb", Quality::MajorSeventh, "Bb");
+        assert_eq!(
+            (chord_tones(&notes, &one).outside.len(), chord_tones(&notes, &seven).outside.len()),
+            (3, 2)
+        );
+        assert_eq!(strictly(&notes, &one, &seven), std::cmp::Ordering::Less);
+        // A dominant seventh chord may lack a member; so may a fully diminished one.
+        let notes = BeatNotes::of_notes(&["G", "F"].map(tpc));
+        assert!(!chord_tones(&notes, &label("G", Quality::DominantSeventh, "F")).is_incomplete);
+        assert!(!chord_tones(&notes, &label("B", Quality::DiminishedSeventh, "F")).is_incomplete);
+        assert!(chord_tones(&notes, &label("G", Quality::MinorSeventh, "F")).is_incomplete);
+        assert!(chord_tones(&notes, &label("B", Quality::HalfDiminishedSeventh, "F")).is_incomplete);
+    }
+
+    /// Beethoven, op. 130, ii, m. 70: over E♭, D♭ is held from the tonic chord before and G♭ sounds, but no B♭. iv⁷ in B♭
+    /// minor stands in root position, lacks only its fifth, and its seventh is prepared, so it does not count as
+    /// incomplete. In inversion, without its third as well, with a major seventh or with a seventh not heard before, it does.
+    #[test]
+    fn a_seventh_chord_in_root_position_may_lack_its_fifth_where_its_seventh_is_prepared() {
+        let (sounding, before) = (["Eb", "Db", "Gb"].map(tpc), ["F", "Bb", "Db"].map(tpc));
+        let prepared = BeatNotes::with_before(&sounding, &before);
+        let is_incomplete = |notes: &BeatNotes, quality, bass: &str| {
+            chord_tones(notes, &label("Eb", quality, bass)).is_incomplete
+        };
+        assert!(!is_incomplete(&prepared, Quality::MinorSeventh, "Eb"));
+        assert!(is_incomplete(&prepared, Quality::MinorSeventh, "Gb"));
+        assert!(is_incomplete(&BeatNotes::of_notes(&sounding), Quality::MinorSeventh, "Eb"));
+        let bare = BeatNotes::with_before(&sounding[..2], &before);
+        assert!(is_incomplete(&bare, Quality::MinorSeventh, "Eb"));
+        let major = BeatNotes::with_before(&["Eb", "D", "G"].map(tpc), &["D", "F"].map(tpc));
+        assert!(is_incomplete(&major, Quality::MajorSeventh, "Eb"));
     }
 
     /// A half-diminished seventh chord on the leading tone counts with the dominants, one on the second degree does not.

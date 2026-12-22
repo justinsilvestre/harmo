@@ -375,3 +375,23 @@ test("says when a chord's seventh and root sound only one after the other", () =
     "Heard as vi⁶₅ in C, G, the seventh of the chord, never sounds together with its root: a line steps from one to the other, so one of them only decorates a simpler chord.",
   );
 });
+
+test("says when a note of a seventh chord does not sound, and counts it like a note outside the chord", () => {
+  const notes = ["Bb", "C", "A", "F", "Eb"];
+  const heard = (figure: string, found: Partial<Standing>) =>
+    offer("Bb", figure, {
+      order: [{ comparison: "order.chord_tones", kind: "chord_tones", notes, ...found }],
+    });
+  const offers = [
+    heard("I", { outside: ["C", "A", "Eb"] }),
+    heard("I7", { outside: ["C", "Eb"], is_incomplete: true }),
+  ];
+  expect(textsOf(offers).slice(1)).toEqual([
+    "Heard as I in B♭, C, A and E♭ are notes outside the chord.",
+    "Heard as I⁷ in B♭, C and E♭ are notes outside the chord; not every note of the seventh chord sounds, which counts against it like one more note outside it.",
+    "Ranked first, I in B♭; second, I⁷ in B♭.",
+  ]);
+  expect(textsOf([heard("V", {}), heard("vi42", { is_incomplete: true })])[2]).toBe(
+    "Heard as vi⁴₂ in B♭, all of them are chord tones, but not every note of the seventh chord sounds, which counts against it like one more note outside it.",
+  );
+});

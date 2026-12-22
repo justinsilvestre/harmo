@@ -262,6 +262,10 @@ export interface Standing {
    * does not sound. */
   decorating?: string[];
   is_apart?: boolean;
+  /** `order.chord_tones`: whether the reading's chord is a seventh chord, neither a dominant nor a fully diminished one, of
+   * which some member does not sound; it counts as one more note outside the chord, and the reading comes later among those
+   * that hear as many. */
+  is_incomplete?: boolean;
   missing?: string[];
   /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it is a
    * pedal one. */
