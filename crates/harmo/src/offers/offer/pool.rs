@@ -5,6 +5,9 @@ use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::{MomentNotes, chord_span};
+use crate::rules::chord::condition::stray::stray_note;
+use crate::score::slicing::SliceNote;
+use crate::theory::chord::Chord;
 use crate::theory::label::Label;
 pub use futures::{ChordEnd, Futures};
 pub use shared::SharedPools;
@@ -32,9 +35,26 @@ struct Reading {
 
 struct Span {
     start: usize,
+    /// The latest slice at which a history that came to the state began the chord (`Futures::latest_start`).
+    latest_start: usize,
     end: usize,
     members: u8,
     key_in_play: Option<bool>,
+}
+
+/// A note that keeps a chord from a moment, with the slice where it was struck (`stray_note`).
+pub type Stray = (usize, SliceNote);
+
+/// Returns, for each span of each reading, the note sounding at the moment that keeps its chord from being offered there,
+/// if any (`stray_note`).
+fn strays(heard: &Heard, entries: &[Reading]) -> Vec<Vec<Option<Stray>>> {
+    let slices = &heard.slices()[..=heard.last()];
+    let mut found: FastHashMap<(usize, Chord), Option<Stray>> = FastHashMap::default();
+    let mut stray = |label: Label, span: &Span| {
+        let (chord, start) = (label.chord(), span.latest_start);
+        *found.entry((start, chord)).or_insert_with(|| stray_note(slices, chord, start, heard.now()))
+    };
+    entries.iter().map(|entry| entry.spans.iter().map(|span| stray(entry.label, span)).collect()).collect()
 }
 
 /// The hypotheses from which readings are offered for a moment, each with the reading it gives the moment, in the
@@ -177,6 +197,8 @@ impl OfferPool {
     /// are one, and which of them the search stored decides nothing (principle 5, decision 31). Elsewhere each
     /// history of the pool gives its own reading. Each faces the conditions any reading held faces.
     /// Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
+    /// Nor does a reading stand where a note sounding at the moment, struck under its chord and outside it, is of no kind
+    /// of nonchord tone (`stray_note`), unless that would leave none that the notes bear out.
     /// A reading whose key is not in play by the report point is a common chord named before a sign that has not come
     /// (`key_in_play`; decision 6), and is left out as well; with futures, the key must be in play
     /// on a future along which the chord is borne out, not on another.
@@ -207,10 +229,17 @@ impl OfferPool {
                     .collect()
             })
             .collect();
+        let strays = strays(heard, &entries);
+        let without = |(borne, strays): (&Vec<bool>, &Vec<Option<Stray>>)| -> Vec<bool> {
+            borne.iter().zip(strays).map(|(&borne, stray)| borne && stray.is_none()).collect()
+        };
+        let unstrayed: Vec<Vec<bool>> = borne.iter().zip(&strays).map(without).collect();
+        let strays_tell = unstrayed.iter().flatten().any(|&stands| stands);
+        let borne = if strays_tell { unstrayed } else { borne };
         let any_borne_out = borne.iter().flatten().any(|&borne| borne);
         self.none_borne_out = !any_borne_out;
         if crate::engine::search::listener::trace::is_on() {
-            for (entry, in_play) in entries.iter().zip(&in_play) {
+            for ((entry, in_play), strays) in entries.iter().zip(&in_play).zip(&strays) {
                 let span = |(span, &in_play): (&Span, &bool)| {
                     (span.start, span.end, in_play, is_borne_out(entry.label, (span.start, span.end)))
                 };
@@ -220,6 +249,7 @@ impl OfferPool {
                     entry.label,
                     spans,
                     any_borne_out,
+                    if strays_tell { strays.iter().flatten().next().copied() } else { None },
                 );
             }
         }
@@ -266,7 +296,8 @@ impl OfferPool {
         let own = |(hypothesis, reading): (KeyHypothesisId, Option<Label>)| {
             let (label, segment) = (reading?, heard.segment_at(hypothesis, now)?);
             let (start, end) = chord_span(heard, (hypothesis, None), &segment);
-            let span = Span { start, end, members: segment.heard.members_heard, key_in_play: None };
+            let members = segment.heard.members_heard;
+            let span = Span { start, latest_start: start, end, members, key_in_play: None };
             Some(Reading { hypothesis, label, spans: vec![span] })
         };
         self.read_hypotheses().filter_map(own).collect()
@@ -290,6 +321,7 @@ impl OfferPool {
                 }
             };
             let start = futures.earliest_start(heard, hypothesis);
+            let latest_start = futures.latest_start(heard, hypothesis);
             let mut labels: Vec<Label> = Vec::new();
             for end in &ends {
                 if !labels.contains(&end.label) {
@@ -300,6 +332,7 @@ impl OfferPool {
                 let ends = ends.iter().filter(|end| end.label == label);
                 let span = |end: &ChordEnd| Span {
                     start,
+                    latest_start,
                     end: end.end.max(now),
                     members: end.members,
                     key_in_play: Some(end.key_in_play),

@@ -241,6 +241,9 @@ pub struct OfferEntry {
     /// The spans of its chord, from where it began to where it ended on a way the music went on, each with whether
     /// its key is in play there and whether the notes bear it out.
     pub spans: Vec<(usize, usize, bool, bool)>,
+    /// The note sounding at the moment that keeps its chord from being offered there, with the slice where it was struck
+    /// (`rules::chord::condition::stray`).
+    pub stray: Option<(usize, SliceNote)>,
     /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
     pub lacks_member: Option<bool>,
 }

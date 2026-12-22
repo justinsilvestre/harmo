@@ -26,6 +26,7 @@ use crate::memory::key::play::{KeyPlay, Tonicized};
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::proposal::Unproposed;
 use crate::rules::key::in_play::Sign;
+use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -459,11 +460,17 @@ pub fn confirmed(at: usize, key: Key) {
 /// Records what the offering found of a reading of the moment `now` in the reading's key and chord: the spans of its
 /// chord, each with whether its key is in play there and whether the notes bear it out, and whether the notes bear out
 /// any reading of the moment at all.
-pub fn offer_entry(now: usize, label: Label, spans: Vec<(usize, usize, bool, bool)>, any_borne_out: bool) {
+pub fn offer_entry(
+    now: usize,
+    label: Label,
+    spans: Vec<(usize, usize, bool, bool)>,
+    any_borne_out: bool,
+    stray: Option<(usize, SliceNote)>,
+) {
     with_record(|record| {
         if now == record.target.at && record.target.holds_chord(&label) {
             record.any_borne_out = Some(any_borne_out);
-            record.offer_entries.push(OfferEntry { label, spans: spans.clone(), lacks_member: None });
+            record.offer_entries.push(OfferEntry { label, spans: spans.clone(), stray, lacks_member: None });
         }
     });
 }
@@ -477,9 +484,12 @@ pub fn offer_lacks(now: usize, label: Label, lacks: bool) {
         }
         match record.offer_entries.iter_mut().find(|e| e.label == label && e.lacks_member.is_none()) {
             Some(entry) => entry.lacks_member = Some(lacks),
-            None => {
-                record.offer_entries.push(OfferEntry { label, spans: Vec::new(), lacks_member: Some(lacks) })
-            }
+            None => record.offer_entries.push(OfferEntry {
+                label,
+                spans: Vec::new(),
+                stray: None,
+                lacks_member: Some(lacks),
+            }),
         }
     });
 }

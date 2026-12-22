@@ -1959,6 +1959,15 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
         };
         return (sentence, c::BORNE_OUT);
     }
+    if let Some((onset, note)) = exact.iter().find_map(|e| e.stray) {
+        let sentence = format!(
+            "the {}, struck at {} and still sounding, is outside its chord, and its line does not leave it as any kind of \
+             nonchord tone is left",
+            words::pitch(note.tpc),
+            music.place(onset)
+        );
+        return (sentence, c::STRAY);
+    }
     if exact.iter().any(|e| e.lacks_member == Some(true)) {
         return ("its root or seventh has not sounded".to_string(), c::IDENTIFYING_MEMBER);
     }
