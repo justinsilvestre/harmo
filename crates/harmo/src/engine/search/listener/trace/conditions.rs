@@ -234,9 +234,9 @@ fn of_ruled(ruled: Ruled) -> Condition {
             code,
         ),
         Ruled::ChangeNotReturned => condition(
-            "the bass moves on from under another chord the notes state before this chord returns",
+            "before this chord returns from another chord the notes state, the bass moves to a note outside this chord, or moves as the notes state a further chord",
             Decision(9),
-            Some("KPA pp. 137, 140"),
+            Some("KPA pp. 115, 137, 140"),
             code,
         ),
     }

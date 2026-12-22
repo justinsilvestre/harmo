@@ -5,11 +5,15 @@
 //! leap is neither, and where its line rests just before it, no note approaches it unless it is struck again at the
 //! pitch its line rested on (`AfterRest`).
 //! Where it came by step, or is held, a change is in play until the return of the chord before settles the other
-//! as embellishing it (KPA pp. 137, 140); a bass that moves on before the chord
-//! returns shows the other chord lies not between two statements of the chord before. The other chord goes on
+//! as embellishing it (KPA pp. 137, 140). The bass may meanwhile move among the members of the chord before, since
+//! inversions that "originate ... through bass arpeggiation" (KPA p. 115; p. 134) are one harmony, as KPA "do not
+//! repeat the roman numeral when only the inversion changes" (p. 98). A bass that moves elsewhere, or moves as the
+//! notes state a further chord, before the chord returns shows the other chord lies not between two statements of
+//! the chord before. The other chord goes on
 //! until the chord before returns, not only while all its notes sound: its notes may go on one at a time, as
 //! "some (or all) of the chord tones may appear in succession" (B&S p. 125). The chord returns where no note of
-//! the other chord outside it still sounds and a member of its own that the other lacks sounds.
+//! the other chord outside it still sounds and a member of its own that the other lacks sounds, or where it sounds
+//! complete over its root struck in the bass, whatever is suspended above (`arrives`).
 //!
 //! The notes may also state another chord at a chord's first slice. The chord has then not been stated, so the
 //! other chord lies between no two statements of it; it may still be the chord heard, its arrival delayed by
@@ -17,9 +21,9 @@
 //! chord tone" (B&S p. 285), as the cadential six-four's sixth and fourth resolve over the dominant's root
 //! (KPA p. 135), and at a cadence the new chord "begins as soon as the tonic note is reached in the bass", the
 //! notes above being suspensions or retardations (KPA pp. 198, 211). In each the embellishments resolve over the
-//! chord's own bass. So a change is in play from the first slice until the chord's own members sound without
-//! the other chord's, which settles the chord, and the bass moving first rules the chord out: it never arrived
-//! over its bass.
+//! chord's own bass. So a change is in play from the first slice until the chord returns as above, which settles the
+//! chord, and the bass moving first to a note outside the chord, or as the notes state a further chord, rules the
+//! chord out: it never arrived over its bass.
 //! Whether the other chord is still stated is read from the notes sounding, struck or held, since a chord held
 //! on has not given way to the one it embellished.
 
@@ -44,18 +48,10 @@ pub fn follow(
 ) -> Result<Option<ChangeInPlay>, Ruled> {
     let (slice, chord) = (context.slice, context.chord);
     let Some(bass) = slice.bass() else { return Ok(before) };
-    if let Some(change) = before {
-        let stated = stated_triads(slice, chord, Struck::Any);
-        let other = stated.map(|stated| stated.members);
-        let is_held = bass.midi == change.bass || !bass.attacked;
-        let returns = other.is_none() && returns(slice, chord, change.other);
-        return match (returns, is_held) {
-            (true, _) => Ok(None),
-            (false, true) => Ok(Some(ChangeInPlay { other: change.other | other.unwrap_or(0), ..change })),
-            (false, false) => Err(Ruled::ChangeNotReturned),
-        };
+    let after = read(slice, chord, before)?;
+    if before.is_some() || after.is_none() {
+        return Ok(after);
     }
-    let Some(stated) = stated_triads(slice, chord, Struck::Here) else { return Ok(None) };
     let fired = fires::is_on().then(|| fired_kind(slice, chord)).flatten();
     if bass.attacked
         && let Err(ruled) = approach(context, bass)
@@ -68,7 +64,34 @@ pub fn follow(
     if let Some(kind) = fired {
         fires::print_chord(&format!("{kind}_opens"), slice.start, chord);
     }
-    Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other: stated.members }))
+    Ok(after)
+}
+
+/// Returns the change in play against `chord` once the notes of a slice after its first are heard, given the one in
+/// play before it, or why they rule the chord out. How the bass came to a chord that the slice brings into play is
+/// not judged here (`approach`).
+fn read(slice: &Slice, chord: Chord, before: Option<ChangeInPlay>) -> Result<Option<ChangeInPlay>, Ruled> {
+    let Some(bass) = slice.bass() else { return Ok(before) };
+    let Some(change) = before else {
+        let stated = stated_triads(slice, chord, Struck::Here);
+        return Ok(stated.map(|stated| ChangeInPlay {
+            bass: bass.midi,
+            from_start: false,
+            other: stated.members,
+        }));
+    };
+    let stated = stated_triads(slice, chord, Struck::Any).map(|stated| stated.members);
+    if stated.is_none() && returns(slice, chord, change.other) || arrives(slice, chord, change.other) {
+        return Ok(None);
+    }
+    let is_held = bass.midi == change.bass || !bass.attacked;
+    let is_member = chord.member_index_enharmonic(bass.tpc).is_some();
+    let states_further = stated.is_some_and(|stated| stated & !change.other != 0);
+    if !is_held && (!is_member || states_further) {
+        return Err(Ruled::ChangeNotReturned);
+    }
+    let bass = if is_held { change.bass } else { bass.midi };
+    Ok(Some(ChangeInPlay { bass, other: change.other | stated.unwrap_or(0), ..change }))
 }
 
 /// Names the setting through which alone the notes of the slice state another chord against the chord held, if
@@ -210,29 +233,24 @@ fn is_complete(slice: &Slice, chord: Chord) -> bool {
 }
 
 /// Returns the slice at which the change in play at slice `opening`, against `chord` heard from slice `start`,
-/// entered, read from the notes as `enter` and `follow` read them: at the chord's first slice where the notes there
-/// state another chord, otherwise at the last slice where a note struck states one after the chord had returned or
-/// had not yet been left. Where the notes show no change in play by the opening, the change is taken to have
+/// entered, read from the notes as `enter` and `follow` read them (`first`, `read`): at the chord's first slice where
+/// the notes there state another chord, otherwise at the last slice where a note struck states one after the chord
+/// had returned or had not yet been left. Where the notes show no change in play by the opening, the change is taken to have
 /// entered at the chord's first slice.
 fn entered(slices: &[Slice], (chord, start): (Chord, usize), opening: usize) -> usize {
-    let mut in_play: Option<(usize, u16)> = None;
+    let mut in_play: Option<ChangeInPlay> = None;
+    let mut at = start;
     for (index, slice) in slices.iter().enumerate().take(opening.min(slices.len())).skip(start) {
-        if slice.bass().is_none() {
-            continue;
-        }
-        in_play = match in_play {
-            None if index == start => another_chord(slice, chord, false).map(|other| (start, other)),
-            None => stated_triads(slice, chord, Struck::Here).map(|stated| (index, stated.members)),
-            Some((at, other)) => {
-                let stated = stated_triads(slice, chord, Struck::Any).map(|stated| stated.members);
-                match stated.is_none() && returns(slice, chord, other) {
-                    true => None,
-                    false => Some((at, other | stated.unwrap_or(0))),
-                }
-            }
+        let after = match index == start {
+            true => first(slice, chord),
+            false => read(slice, chord, in_play).unwrap_or(in_play),
         };
+        if in_play.is_none() && after.is_some() {
+            at = index;
+        }
+        in_play = after;
     }
-    in_play.map_or(start, |(at, _)| at)
+    if in_play.is_some() { at } else { start }
 }
 
 /// Reports whether the other chord that `change` holds in play against `chord`, heard from slice `start` up to the
@@ -291,8 +309,13 @@ fn same_line_note(a: &SliceNote, b: &SliceNote) -> bool {
 
 /// Returns the change in play at a chord's first slice: where the notes sounding there state another chord.
 pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
-    let bass = context.slice.bass()?;
-    let other = another_chord(context.slice, context.chord, false)?;
+    first(context.slice, context.chord)
+}
+
+/// Returns the change in play against `chord` that the notes of its first slice bring in.
+fn first(slice: &Slice, chord: Chord) -> Option<ChangeInPlay> {
+    let bass = slice.bass()?;
+    let other = another_chord(slice, chord, false)?;
     Some(ChangeInPlay { bass: bass.midi, from_start: true, other })
 }
 
@@ -307,6 +330,21 @@ fn returns(slice: &Slice, chord: Chord, other: u16) -> bool {
     let lingers = slice.notes.iter().any(|note| is_outside(note) && other & class(note) != 0);
     let comes_back = slice.notes.iter().any(|note| is_member(note) && other & class(note) == 0);
     !lingers && comes_back
+}
+
+/// Returns whether `chord` comes back complete over its root struck in the bass, with a member struck that the other
+/// chord, whose members' pitch classes are `other`, lacks, though a note of the other chord may still sound above: a
+/// chord "begins as soon as the tonic note is reached in the bass", the notes held over it being suspensions or
+/// retardations (Kostka, Payne and Almén 2023, p. 198).
+fn arrives(slice: &Slice, chord: Chord, other: u16) -> bool {
+    let is_new = |note: &SliceNote| {
+        note.attacked
+            && chord.member_index_enharmonic(note.tpc).is_some()
+            && other & (1 << pitch_class(note.tpc)) == 0
+    };
+    let root_struck =
+        slice.bass().is_some_and(|bass| bass.attacked && pitch_class(bass.tpc) == pitch_class(chord.root));
+    root_struck && is_complete(slice, chord) && slice.notes.iter().any(is_new)
 }
 
 /// Returns whether the notes sounding in the slice state a chord other than `chord`: a note outside it is

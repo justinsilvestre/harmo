@@ -56,7 +56,8 @@ impl Unresolved {
 /// cadential six-four delays the dominant's (Burstein and Straus 2016, p. 285; KPA p. 135).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct ChangeInPlay {
-    /// The bass under the other chord, as a MIDI number.
+    /// The bass under the other chord, as a MIDI number: the last struck, where it has moved among the members of the
+    /// chord that goes on.
     pub bass: i32,
     /// Whether the other chord sounded from the chord's first slice, so that the chord has not yet been heard
     /// without it.
