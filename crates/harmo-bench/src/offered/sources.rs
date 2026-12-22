@@ -27,7 +27,8 @@ type Traced = (String, &'static str, bool, bool, bool, String, String);
 
 /// Writes one line per reading offered at each labelled frame: the frame, its slice, the reading's place, the
 /// reading, the step that added it, its verdicts on the whole label, the key and the chord, and the three evidence
-/// tests.
+/// tests. With the classes, each line ends with the frame's place, whether the notes there state no chord, and the
+/// pitch classes of the slice (`moment_notes`).
 pub fn write_sources(
     analysis: &Analysis,
     piece: &BenchPiece,
@@ -92,7 +93,11 @@ pub fn write_sources(
         {
             let [whole, key, chord] = [verdict.kind.category(), verdict.key, verdict.chord].map(letter);
             let at = match super::classes::is_on() {
-                true => format!("\t{}", place_of(&piece.measures, frame).unwrap_or_default()),
+                true => format!(
+                    "\t{}\t{}",
+                    place_of(&piece.measures, frame).unwrap_or_default(),
+                    moment_notes(slices, slice)
+                ),
                 false => String::new(),
             };
             let _ = writeln!(
@@ -102,4 +107,13 @@ pub fn write_sources(
         }
     }
     let _ = std::fs::write(format!("{dir}/{}.tsv", piece.id), text);
+}
+
+/// Whether the notes within a quarter note of the slice state no chord (`1`, `states_no_chord`) or do (`0`), and the
+/// pitch classes sounding in the slice, as a set in hexadecimal.
+fn moment_notes(slices: &[harmo::score::slicing::Slice], slice: usize) -> String {
+    let Some(at) = slices.get(slice) else { return "-\t-".to_string() };
+    let pitches = at.notes.iter().fold(0u16, |set, n| set | 1 << n.midi.rem_euclid(12));
+    let line = harmo::rules::chord::contradiction::states_no_chord(slices, slice);
+    format!("{}\t{pitches:x}", u8::from(line))
 }

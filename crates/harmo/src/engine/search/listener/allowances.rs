@@ -16,7 +16,7 @@ use crate::theory::chord::{Chord, Quality};
 use std::collections::BTreeMap;
 
 /// The fields written when the reading has no segment.
-const NONE: &str = "-\t-\t-\t-\t-\t-\t-\t-";
+const NONE: &str = "-\t-\t-\t-\t-\t-\t-\t-\t-";
 
 /// Returns, tab-separated, for the chord that a holder gives the moment heard: the rules that propose it where it
 /// began; each note outside it judged while it went on, by the kind it was last given, with `.bass` where it is the
@@ -25,8 +25,9 @@ const NONE: &str = "-\t-\t-\t-\t-\t-\t-\t-";
 /// chord ended before the report point with a change still in play (`1`); the slices where the notes sound a whole
 /// triad other than the chord with no change in play, by why, with counts; whether hearing the slices again gave
 /// what the search held (`ok`, `diff`, or `ruled@SLICE:WHY`); the chord's first and last slice heard, with
-/// `ended` where it ended before the report point; and whether the opening reading is unsettled (`1`) or not (`0`)
-/// where the holder heard the moment and at the report point (`opening`).
+/// `ended` where it ended before the report point; whether the opening reading is unsettled (`1`) or not (`0`)
+/// where the holder heard the moment and at the report point (`opening`); and what lets the chord stand at the
+/// moment heard (`at_moment`).
 pub fn allowances(heard: &Heard, holder: KeyHypothesisId, rules: &RuleSet) -> String {
     let now = heard.now();
     let Some(segment) = heard.segment_at(holder, now) else { return NONE.to_string() };
@@ -65,8 +66,9 @@ pub fn allowances(heard: &Heard, holder: KeyHypothesisId, rules: &RuleSet) -> St
     let each = match heard_again {
         Ok(each) => each,
         Err((index, ruled)) => {
+            let at = at_moment(heard, (start, chord), &[], &events);
             return format!(
-                "{proposers}\t-\t-\t-\t-\truled@{index}:{}\t{span}",
+                "{proposers}\t-\t-\t-\t-\truled@{index}:{}\t{span}\t{at}",
                 ruled.name().replace(' ', "_")
             );
         }
@@ -75,12 +77,88 @@ pub fn allowances(heard: &Heard, holder: KeyHypothesisId, rules: &RuleSet) -> St
     let check = if each.last() == Some(&stored) { "ok" } else { "diff" };
     let unsettled = ended && each.last().is_some_and(|l| l.change.is_some());
     format!(
-        "{proposers}\t{}\t{}\t{}\t{}\t{check}\t{span}",
+        "{proposers}\t{}\t{}\t{}\t{}\t{check}\t{span}\t{}",
         counted(notes(slices, start, &events)),
         counted(changes(heard, start, &each, &events)),
         u8::from(unsettled),
         counted(triads(slices, start, chord, &each)),
+        at_moment(heard, (start, chord), &each, &events),
     )
+}
+
+/// What lets the chord stand at the moment heard, `;`-separated: each note sounding there outside the chord, by the
+/// kind it was last given (`unjudged` where none was recorded), with `.bass`, `.strong` (struck at a metric level of 3
+/// or more), `.struck` (struck at the moment) and `.first` (struck at the chord's first slice), then `:` and how its
+/// line comes to it and leaves it (`S` the same pitch, `s` a step, `L` a leap, `R` silence, `?` not yet known); the
+/// change in play there, by how its bass came (`changes`), or `-`; and the whole triad other than the chord the
+/// notes sound there with no change in play, by why no change came (`triads`), or `-`.
+fn at_moment(
+    heard: &Heard,
+    (start, chord): (usize, Chord),
+    each: &[ChordListening],
+    events: &[Event],
+) -> String {
+    use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_in_line};
+    let (slices, now) = (heard.slices(), heard.now());
+    let slice = &slices[now];
+    let step = |from: i32, to: i32| match (to - from).abs() {
+        0 => 'S',
+        1 | 2 => 's',
+        _ => 'L',
+    };
+    let mut tokens = Vec::new();
+    for note in slice.notes.iter().filter(|n| chord.member_index_enharmonic(n.tpc).is_none()) {
+        let onset = onset_index(slices, now, note);
+        let why = events.iter().rev().find_map(|e| match *e {
+            Event::Note { onset: o, midi, line, why, .. }
+                if o == onset && midi == note.midi && line == (note.part, note.voice) =>
+            {
+                Some(why)
+            }
+            _ => None,
+        });
+        let name = why.map_or("unjudged".to_string(), why_name);
+        let bass = if slice
+            .bass()
+            .is_some_and(|b| b.midi == note.midi && (b.part, b.voice) == (note.part, note.voice))
+        {
+            ".bass"
+        } else {
+            ""
+        };
+        let strong = if slices[onset].metric_level >= 3 { ".strong" } else { "" };
+        let struck = if onset == now { ".struck" } else { "" };
+        let first = if onset == start { ".first" } else { "" };
+        let into = match previous_in_line(slices, now, note) {
+            Adjacent::Note { slice: s, index } => step(slices[s].notes[index].midi, note.midi),
+            Adjacent::Silence => 'R',
+            Adjacent::Beyond => '?',
+        };
+        let out =
+            match next_in_line(slices, now, note, slices[heard.last()].start + slices[heard.last()].duration)
+            {
+                Adjacent::Note { slice: s, index } => step(note.midi, slices[s].notes[index].midi),
+                Adjacent::Silence => 'R',
+                Adjacent::Beyond => '?',
+            };
+        tokens.push(format!("{name}{bass}{strong}{struck}{first}:{into}{out}"));
+    }
+    let notes = if tokens.is_empty() { "-".to_string() } else { tokens.join(",") };
+    let offset = now.checked_sub(start).filter(|&o| o < each.len());
+    let change = match offset.and_then(|o| each[o].change.map(|_| o)) {
+        Some(mut o) => {
+            while o > 0 && each[o - 1].change.is_some() {
+                o -= 1;
+            }
+            changes(heard, start, &each[..=o], events).pop().unwrap_or_else(|| "-".to_string())
+        }
+        None => "-".to_string(),
+    };
+    let triad = match offset {
+        Some(o) if each[o].change.is_none() => triad_reason(slice, chord).unwrap_or("-"),
+        _ => "-",
+    };
+    format!("{notes};{change};{triad}")
 }
 
 /// Whether the opening reading is unsettled where the holder heard the moment, then at the report point: `1`, `0`,
