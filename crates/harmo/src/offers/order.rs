@@ -4,13 +4,15 @@
 //! The search decides which readings are offered and computes no score; the order is decided after, by
 //! comparisons between the readings offered, each a preference that a source states between two hearings of the
 //! same notes. A comparison looks at one thing in each reading, such as the notes it hears as chord tones, and
-//! prefers the reading that stands better on it. The readings are put in order by the comparisons in turn: the
-//! first comparison that tells two readings apart decides which comes first, and readings that no comparison tells
-//! apart keep the order in which they were found, which expresses no preference. Ordering removes nothing: the
-//! readings offered are the same in any order.
+//! prefers the reading that stands better on it. A reading goes ahead of another only where it stands at least as
+//! well on every comparison and better on at least one; where the comparisons disagree, neither goes ahead, unless a
+//! source says which consideration wins in that situation (`PRECEDENCES`). The ranks follow (`ranks`): the first holds
+//! the readings that nothing goes ahead of, and each later rank those that only readings of the ranks before go ahead
+//! of. Within a rank the readings keep the order in which they were found, which expresses no preference. Ordering
+//! removes nothing: the readings offered are the same in any order.
 //!
-//! Each comparison decides through one function that also says what it found, so that `harmo explain` reports the
-//! reason from the same code that decides.
+//! Each comparison decides through one function that also says what it found, and `sides` says on which comparisons
+//! each of two readings stands better, so that `harmo explain` reports the reason from the same code that decides.
 
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
@@ -39,14 +41,14 @@ pub struct Comparison {
 /// Notes heard as chord tones rather than as notes outside the chord.
 pub const CHORD_TONES: Comparison = Comparison {
     id: "order.chord_tones",
-    summary: "Lists first the readings whose chord takes in more of the notes sounding on the moment's beat, up to \
-              the report point, as chord tones: a reading that hears fewer of those notes as notes outside its \
-              chord comes before one that hears more. A seventh chord whose root sounds on the beat only as a \
-              passing or neighbour note, while its seventh does not, is only an apparent one: its root counts as a \
-              note outside it. Such a note does not sound at the beat's onset, and each time it is struck it is \
-              reached by step from the note before it in its line and followed in its line by a note a step away, \
-              as heard by the report point. Notes are counted once for each pitch class, and a note enharmonic with \
-              a member counts as that member.",
+    summary: "Prefers the readings whose chord takes in more of the notes sounding on the moment's beat, up to the \
+              report point, as chord tones: a reading that hears fewer of those notes as notes outside its chord \
+              stands better than one that hears more. A seventh chord whose root sounds on the beat only as a passing \
+              or neighbour note, while its seventh does not, is only an apparent one: its root counts as a note \
+              outside it. Such a note does not sound at the beat's onset, and each time it is struck it is reached by \
+              step from the note before it in its line and followed in its line by a note a step away, as heard by the \
+              report point. Notes are counted once for each pitch class, and a note enharmonic with a member counts as \
+              that member.",
     citations: &[
         Citation {
             source: TEMPERLEY_2001,
@@ -67,7 +69,7 @@ pub const CHORD_TONES: Comparison = Comparison {
         Principle {
             about: "chord_tones",
             text: "Listeners prefer to hear the notes that sound as belonging to the chord rather than as decorations \
-                   outside it, so the reading that takes in more of the notes on the beat is listed first.",
+                   outside it, so the reading that takes in more of the notes on the beat stands better.",
             citation: 0,
             pages: "pp. 153–154",
         },
@@ -91,13 +93,12 @@ pub const CHORD_TONES: Comparison = Comparison {
 /// call for it.
 pub const KEY_FIT: Comparison = Comparison {
     id: "order.key_fit",
-    summary: "Of readings that the comparisons before do not tell apart, lists first those whose key gives the \
-              likelier analysis of the music heard up to the report point: Temperley's polyphonic key-finding model \
-              takes each bar as a segment and the pitch classes present in it, and of the analyses that give each \
-              bar a key, those that put the reading's key at the moment's bar are compared by the likeliest among \
-              them. A key's profile gives the probability of each scale degree being present in a bar (the \
-              Kostka-Payne profiles), and the key stays the same from one bar to the next with probability .998 and \
-              moves to each other key with probability .002/23.",
+    summary: "Prefers the readings whose key gives the likelier analysis of the music heard up to the report point: \
+              Temperley's polyphonic key-finding model takes each bar as a segment and the pitch classes present in \
+              it, and of the analyses that give each bar a key, those that put the reading's key at the moment's bar \
+              are compared by the likeliest among them. A key's profile gives the probability of each scale degree \
+              being present in a bar (the Kostka-Payne profiles), and the key stays the same from one bar to the next \
+              with probability .998 and moves to each other key with probability .002/23.",
     citations: &[
         Citation {
             source: TEMPERLEY_2007,
@@ -115,7 +116,7 @@ pub const KEY_FIT: Comparison = Comparison {
     principles: &[Principle {
         about: "key_fit",
         text: "Listeners hear the key that best accounts for the notes heard bar by bar, and stay in a key unless the \
-               notes give strong and persistent reason to leave it, so readings in that key are listed first.",
+               notes give strong and persistent reason to leave it, so readings in that key stand better.",
         citation: 0,
         pages: "pp. 87–89",
     }],
@@ -129,10 +130,9 @@ pub const KEY_FIT: Comparison = Comparison {
 /// A chord whose members all sound rather than one that lacks some of them.
 pub const COMPLETE: Comparison = Comparison {
     id: "order.complete",
-    summary: "Of readings that the comparisons before do not tell apart, lists first those whose chord has fewer of \
-              its members missing from the notes sounding in the moment's beat, up to the report point: the \
-              members of a chord are usually all present. A member counts as present where a note of its pitch \
-              class sounds.",
+    summary: "Prefers the readings whose chord has fewer of its members missing from the notes sounding in the \
+              moment's beat, up to the report point: the members of a chord are usually all present. A member counts \
+              as present where a note of its pitch class sounds.",
     citations: &[Citation {
         source: KOSTKA_PAYNE_ALMEN_2023,
         locator: "p. 82 (\"all members of the triad are usually present\"; in three parts \"complete triads are \
@@ -141,8 +141,8 @@ pub const COMPLETE: Comparison = Comparison {
     }],
     principles: &[Principle {
         about: "complete",
-        text: "A chord is usually heard with all its notes present, so a reading whose chord sounds complete is \
-               listed before one that leaves some of its chord's notes unheard.",
+        text: "A chord is usually heard with all its notes present, so a reading whose chord sounds complete \
+               stands better than one that leaves some of its chord's notes unheard.",
         citation: 0,
         pages: "pp. 82, 121",
     }],
@@ -156,13 +156,12 @@ pub const COMPLETE: Comparison = Comparison {
 /// A root close to the root of the chord heard just before, counted in fifths.
 pub const PROGRESSION: Comparison = Comparison {
     id: "order.progression",
-    summary: "Of readings that the comparisons before do not tell apart, lists first those whose chord's root lies \
-              closer on the line of fifths to the root of the chord heard just before it: in each way the music \
-              was heard, up to the report point, that holds the reading at the moment, the chord heard before the \
-              reading's chord, the closest root counting. For a reading no way holds, such as another answer to a \
-              question the notes leave open, the ways that hear its root at the moment count, and for a root no \
-              way hears, such as another spelling of a chord heard, every way. A reading with no chord heard \
-              before it, at the opening, comes after the others.",
+    summary: "Prefers the readings whose chord's root lies closer on the line of fifths to the root of the chord \
+              heard just before it: in each way the music was heard, up to the report point, that holds the reading at \
+              the moment, the chord heard before the reading's chord, the closest root counting. For a reading no way \
+              holds, such as another answer to a question the notes leave open, the ways that hear its root at the \
+              moment count, and for a root no way hears, such as another spelling of a chord heard, every way. A \
+              reading with no chord heard before it, at the opening, stands worse than the others.",
     citations: &[Citation {
         source: TEMPERLEY_2001,
         locator: "p. 152 (HPR 3, the harmonic variance rule: \"prefer roots that are close to the roots of nearby \
@@ -171,7 +170,7 @@ pub const PROGRESSION: Comparison = Comparison {
     principles: &[Principle {
         about: "progression",
         text: "Listeners prefer to hear a chord whose root lies close, counted in fifths, to the root of the chord \
-               before it, so the reading whose root moves the fewest fifths is listed first.",
+               before it, so the reading whose root moves the fewest fifths stands better.",
         citation: 0,
         pages: "p. 152",
     }],
@@ -185,11 +184,11 @@ pub const PROGRESSION: Comparison = Comparison {
 /// The note sounding lowest at the beat's onset as the bass.
 pub const BASS: Comparison = Comparison {
     id: "order.bass",
-    summary: "Of readings that the comparisons before do not tell apart, lists first those whose bass is the note \
-              sounding lowest at the onset of the moment's beat: which note is the real bass depends on metric \
-              placement, and the note at the beat's onset is the metrically strong one. A bass enharmonic with that \
-              note counts as that note. Where no note sounds at the beat's onset, or only one line, in unison or \
-              octaves, whose lowest note may be a melody note with no bass under it, it tells no readings apart.",
+    summary: "Prefers the readings whose bass is the note sounding lowest at the onset of the moment's beat: which \
+              note is the real bass depends on metric placement, and the note at the beat's onset is the metrically \
+              strong one. A bass enharmonic with that note counts as that note. Where no note sounds at the beat's \
+              onset, or only one line, in unison or octaves, whose lowest note may be a melody note with no bass under \
+              it, it tells no readings apart.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -206,7 +205,7 @@ pub const BASS: Comparison = Comparison {
     principles: &[Principle {
         about: "bass",
         text: "Listeners hear the note sounding lowest at the start of the beat, where the beat is strong, as the \
-               bass, so the reading whose bass is that note is listed first.",
+               bass, so the reading whose bass is that note stands better.",
         citation: 0,
         pages: "pp. 115, 134",
     }],
@@ -218,8 +217,39 @@ pub const BASS: Comparison = Comparison {
                  at every moment",
 };
 
-/// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
+/// Every comparison. The order in which they are listed decides nothing: a reading goes ahead of another only where
+/// it stands at least as well on each and better on one (`sides`).
 pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE, PROGRESSION, BASS];
+
+/// Where a source says which consideration wins: at an authentic cadence, the tonic in the bass over V's notes.
+pub const CADENCE_BASS: Comparison = Comparison {
+    id: "order.cadence_bass",
+    summary: "Where V or V7 of a key was heard just before and the key's tonic sounds lowest at the onset of the \
+              moment's beat, while V or V7 in that key takes in more of the beat's notes as chord tones than the key's \
+              tonic triad in root position, the tonic triad goes ahead of V or V7, though V also has more of its notes \
+              sounding or lies closer to the chord before: in an authentic cadence, the notes of V that sound over the \
+              tonic in the bass are suspensions and retardations, and the bass is not an anticipation. It decides only \
+              between those two readings, and only where the bass and the key leave them alike or favour the tonic.",
+    citations: &[Citation {
+        source: KOSTKA_PAYNE_ALMEN_2023,
+        locator: "p. 211 (\"In authentic cadences, the notes of the V or V7 chord sometimes recur over the tonic \
+                  pitch in the bass ... Here, and in similar situations, it is better to analyze the upper notes as \
+                  suspensions and retardations, rather than analyzing the bass note as a pedal point or as an \
+                  anticipation.\")",
+    }],
+    principles: &[Principle {
+        about: "cadence_bass",
+        text: "At a cadence the bass often reaches the tonic while notes of the dominant chord are still held above \
+               it. Those notes are then suspensions that resolve into the tonic chord, so the tonic chord is heard \
+               rather than the dominant chord over a bass that arrives early.",
+        citation: 0,
+        pages: "p. 211",
+    }],
+    provenance: "stated by the source; not measured",
+};
+
+/// Every rule by which a source says which consideration wins in a stated situation (`sides`).
+pub const PRECEDENCES: &[Comparison] = &[CADENCE_BASS];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -263,6 +293,14 @@ pub struct Standing {
     /// The reading's bass (`BASS`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bass: Option<String>,
+    /// The reading's part in an authentic cadence whose tonic sounds lowest under notes of V (`CADENCE_BASS`): `tonic`
+    /// for the tonic triad in root position over that bass, after V of its key; `dominant` for V or V7 of the key whose
+    /// tonic that bass is.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub role: Option<&'static str>,
+    /// The key of the cadence (`CADENCE_BASS`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
@@ -385,6 +423,9 @@ pub struct ChordsBefore {
     /// The roots heard before the moment's chord in any way the music was heard, each once: for a reading whose root
     /// no way heard hears at the moment, such as another spelling of a chord heard.
     any: Vec<Tpc>,
+    /// The keys whose V or V7 a way the music was heard hears just before the chord it hears at the moment, each once
+    /// (`CADENCE_BASS`).
+    dominants: Vec<crate::theory::key::Key>,
 }
 
 impl ChordsBefore {
@@ -398,8 +439,16 @@ impl ChordsBefore {
             let Some(first) = segment.slices.0.checked_sub(1) else { continue };
             let Some(previous) = heard.segment_covering(hypothesis, first) else { continue };
             before.add(*label, previous.label.root);
+            before.add_previous(&previous.label);
         }
         before
+    }
+
+    /// Records that a way the music was heard hears `previous` just before the chord it hears at the moment.
+    pub fn add_previous(&mut self, previous: &Label) {
+        if is_dominant(previous) && !self.dominants.contains(&previous.key) {
+            self.dominants.push(previous.key);
+        }
     }
 
     /// Records that a way the music was heard hears the chord with root `root` just before hearing `label` at the
@@ -424,11 +473,19 @@ impl ChordsBefore {
     /// no way heard holds it, those heard before its root; where no way hears its root at the moment, those heard
     /// before the moment's chord in any way.
     fn closest(&self, label: &Label) -> Option<(Tpc, u32)> {
+        self.roots_before(label)
+            .iter()
+            .map(|&before| (before, before.abs_diff(label.root)))
+            .min_by_key(|&(_, fifths)| fifths)
+    }
+
+    /// The roots heard before the reading: those heard before it where a way heard holds it; else those heard before
+    /// its root; else those heard before the moment's chord in any way.
+    fn roots_before(&self, label: &Label) -> &[Tpc] {
         let held = self.readings.iter().find(|(heard, _)| heard == label).map(|(_, roots)| roots);
         let rooted =
             || self.roots.iter().find(|(heard, _)| *heard == pitch_class(label.root)).map(|(_, roots)| roots);
-        let roots = held.or_else(rooted).unwrap_or(&self.any);
-        roots.iter().map(|&before| (before, before.abs_diff(label.root))).min_by_key(|&(_, fifths)| fifths)
+        held.or_else(rooted).unwrap_or(&self.any)
     }
 }
 
@@ -548,6 +605,8 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         fifths: None,
         lowest: None,
         bass: None,
+        role: None,
+        key: None,
     }
 }
 
@@ -577,6 +636,8 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         fifths: None,
         lowest: None,
         bass: None,
+        role: None,
+        key: None,
     }
 }
 
@@ -598,6 +659,8 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         fifths: None,
         lowest: None,
         bass: None,
+        role: None,
+        key: None,
     }
 }
 
@@ -618,6 +681,8 @@ pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
         fifths: closest.map(|(_, fifths)| fifths),
         lowest: None,
         bass: None,
+        role: None,
+        key: None,
     }
 }
 
@@ -637,7 +702,62 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
         fifths: None,
         lowest: notes.lowest.map(crate::pitch::tpc_name),
         bass: Some(crate::pitch::tpc_name(label.bass())),
+        role: None,
+        key: None,
     }
+}
+
+/// Finds the reading's part in an authentic cadence whose tonic sounds lowest at the onset of the beat under notes
+/// of V (Kostka, Payne and Almén 2023, p. 211): the tonic triad of its key in root position, its bass that lowest
+/// note; or V or V7 of that key; in either case only where a way the music was heard hears V or V7 of that key just
+/// before the chord it hears at the moment. The finding by which `CADENCE_BASS` decides, from the same code.
+pub fn cadence_bass(moment: &Moment, label: &Label) -> Standing {
+    use crate::theory::chord::Quality;
+    let lowest = moment.notes.lowest;
+    let tonic = label.key.tonic;
+    let plain = label.tonicized.is_none() && label.secondary.is_none();
+    let triad = match label.key.mode {
+        Mode::Major => Quality::Major,
+        Mode::Minor => Quality::Minor,
+    };
+    let on_tonic = lowest.is_some_and(|low| pitch_class(low) == pitch_class(tonic));
+    let after_dominant = moment.before.dominants.contains(&label.key);
+    let role = if !plain || !on_tonic || !after_dominant {
+        None
+    } else if label.root == tonic && label.quality == triad && pitch_class(label.bass()) == pitch_class(tonic)
+    {
+        Some("tonic")
+    } else if is_dominant(label) {
+        Some("dominant")
+    } else {
+        None
+    };
+    Standing {
+        comparison: CADENCE_BASS.id,
+        kind: "cadence_bass",
+        notes: vec![],
+        outside: vec![],
+        apparent: vec![],
+        missing: vec![],
+        fit: None,
+        bars: None,
+        before: None,
+        fifths: None,
+        lowest: role.and(lowest).map(crate::pitch::tpc_name),
+        bass: None,
+        role,
+        key: role
+            .map(|_| crate::pitch::tpc_name(tonic) + if label.key.mode == Mode::Minor { "m" } else { "" }),
+    }
+}
+
+/// Whether the reading is V or V7 of its key, with nothing tonicized.
+fn is_dominant(label: &Label) -> bool {
+    use crate::theory::chord::Quality;
+    label.tonicized.is_none()
+        && label.secondary.is_none()
+        && label.root == label.key.tonic + 1
+        && matches!(label.quality, Quality::Major | Quality::DominantSeventh)
 }
 
 /// Whether the reading's bass is the note sounding lowest at the beat's onset, where one sounds there.
@@ -646,7 +766,7 @@ fn on_the_bass(standing: &Standing) -> bool {
     standing.lowest.is_none() || pc(&standing.lowest) == pc(&standing.bass)
 }
 
-/// How a reading stands on each comparison, in the order they decide.
+/// How a reading stands on each comparison, and its part in the situations of `PRECEDENCES`.
 pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
     vec![
         chord_tones(&moment.notes, label),
@@ -654,53 +774,134 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
         complete(&moment.notes, label),
         progression(&moment.before, label),
         bass(&moment.notes, label),
+        cadence_bass(moment, label),
     ]
 }
 
-/// Which of two standings on one comparison it prefers: `Less` where the first comes first.
+/// Which of two standings on one comparison it prefers: `Less` where the first stands better.
 fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match (a.kind, a.fit, b.fit) {
+        // A rule of precedence is not a comparison: it decides in `sides`.
+        ("cadence_bass", ..) => std::cmp::Ordering::Equal,
         (_, Some(a), Some(b)) => b.total_cmp(&a),
         ("complete", ..) => a.missing.len().cmp(&b.missing.len()),
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
-        // A reading with no chord heard before it comes after those with one.
+        // A reading with no chord heard before it stands worse than those with one.
         ("progression", ..) => a.fifths.unwrap_or(u32::MAX).cmp(&b.fifths.unwrap_or(u32::MAX)),
         _ => (a.outside.len() + a.apparent.len()).cmp(&(b.outside.len() + b.apparent.len())),
     }
 }
 
-/// Which of two readings the comparisons put first, from their standings: the first comparison that tells them
-/// apart decides; `Equal` where none does.
-pub fn compare(a: &[Standing], b: &[Standing]) -> std::cmp::Ordering {
-    a.iter()
-        .zip(b)
-        .map(|(a, b)| prefers(a, b))
-        .find(|order| order.is_ne())
-        .unwrap_or(std::cmp::Ordering::Equal)
+/// How two readings stand against each other: the comparisons on which each stands better than the other.
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct Sides {
+    /// The ids of the comparisons on which the first reading stands better.
+    pub better: Vec<&'static str>,
+    /// The ids of the comparisons on which the second reading stands better.
+    pub worse: Vec<&'static str>,
+    /// The rule of `PRECEDENCES` that decides between the two, where one does.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rule: Option<&'static str>,
+    /// The comparisons that the rule sets aside, on which the reading it puts behind stands better.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub overruled: Vec<&'static str>,
 }
 
-/// The comparison that puts `a` before or after `b`, where one tells them apart.
-pub fn deciding<'s>(a: &'s [Standing], b: &[Standing]) -> Option<&'s Standing> {
-    a.iter().zip(b).find(|(a, b)| prefers(a, b).is_ne()).map(|(a, _)| a)
+impl Sides {
+    /// Whether the first reading goes ahead of the second: it stands at least as well on every comparison and better
+    /// on at least one.
+    pub fn ahead(&self) -> bool {
+        !self.better.is_empty() && self.worse.is_empty()
+    }
+
+    /// Whether the comparisons disagree: each reading stands better on at least one.
+    pub fn disagree(&self) -> bool {
+        !self.better.is_empty() && !self.worse.is_empty()
+    }
 }
 
-/// Puts the readings offered at the moment heard in order by the comparisons (`compare`), keeping the order in
-/// which they were found where no comparison tells two apart. Every reading given is returned.
+/// How two readings stand against each other, from their standings: the finding by which `ranks` decides, from the
+/// same code.
+pub fn sides(a: &[Standing], b: &[Standing]) -> Sides {
+    let mut sides = Sides::default();
+    for (a, b) in a.iter().zip(b) {
+        match prefers(a, b) {
+            std::cmp::Ordering::Less => sides.better.push(a.comparison),
+            std::cmp::Ordering::Greater => sides.worse.push(a.comparison),
+            std::cmp::Ordering::Equal => {}
+        }
+    }
+    // At an authentic cadence whose tonic sounds lowest under notes of V, the tonic triad goes ahead of V in its key,
+    // whatever the chord tones, the members sounding and the chord before say (`CADENCE_BASS`).
+    let role = |standing: &[Standing]| {
+        standing.iter().find(|s| s.comparison == CADENCE_BASS.id).and_then(|s| s.role.zip(s.key.clone()))
+    };
+    let set_aside = [CHORD_TONES.id, COMPLETE.id, PROGRESSION.id];
+    let (lost, kept) = match (role(a), role(b)) {
+        (Some(("tonic", x)), Some(("dominant", y))) if x == y => (&mut sides.worse, &sides.better),
+        (Some(("dominant", x)), Some(("tonic", y))) if x == y => (&mut sides.better, &sides.worse),
+        _ => return sides,
+    };
+    // The situation is V's notes sounding over the tonic: V takes in more of them as chord tones.
+    let overruled: Vec<&'static str> = lost.iter().copied().filter(|id| set_aside.contains(id)).collect();
+    if !overruled.contains(&CHORD_TONES.id) || !kept.contains(&BASS.id) {
+        return sides;
+    }
+    lost.retain(|id| !set_aside.contains(id));
+    sides.overruled = overruled;
+    sides.rule = Some(CADENCE_BASS.id);
+    sides
+}
+
+/// Whether reading `a` goes ahead of reading `b`: it stands at least as well on every comparison and better on at
+/// least one.
+pub fn ahead(a: &[Standing], b: &[Standing]) -> bool {
+    sides(a, b).ahead()
+}
+
+/// The rank of each reading, from 0. A reading goes ahead of another only where it stands at least as well on every
+/// comparison and better on at least one; where the comparisons disagree, or find the two alike, neither goes ahead.
+/// The first rank holds the readings that no reading goes ahead of; each later rank, those that only readings of the
+/// ranks before it go ahead of. So no reading goes ahead of another of its own rank or of a rank before it, and each
+/// reading after the first rank has a reading of the rank just before it that goes ahead of it.
+pub fn ranks(standing: &[Vec<Standing>]) -> Vec<usize> {
+    let n = standing.len();
+    let behind: Vec<Vec<usize>> =
+        (0..n).map(|b| (0..n).filter(|&a| a != b && ahead(&standing[a], &standing[b])).collect()).collect();
+    let mut rank: Vec<Option<usize>> = vec![None; n];
+    let mut placed = 0;
+    let mut current = 0;
+    while placed < n {
+        let front: Vec<usize> = (0..n)
+            .filter(|&b| rank[b].is_none())
+            .filter(|&b| behind[b].iter().all(|&a| rank[a].is_some()))
+            .collect();
+        assert!(!front.is_empty(), "going ahead is a strict partial order");
+        for &b in &front {
+            rank[b] = Some(current);
+        }
+        placed += front.len();
+        current += 1;
+    }
+    rank.into_iter().map(|r| r.expect("every reading ranked")).collect()
+}
+
+/// Puts the readings offered at the moment heard in order of their ranks (`ranks`), keeping the order in which they
+/// were found within a rank, which expresses no preference. Every reading given is returned.
 pub fn ordered<T>(heard: &Heard, offered: Vec<T>, label: impl Fn(&T) -> Label) -> Vec<T> {
     if offered.len() < 2 {
         return offered;
     }
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard);
-    let mut standing: Vec<(Vec<Standing>, T)> =
-        offered.into_iter().map(|item| (standings(&moment, &label(&item)), item)).collect();
-    standing.sort_by(|(a, _), (b, _)| compare(a, b));
-    standing.into_iter().map(|(_, item)| item).collect()
+    let standing: Vec<Vec<Standing>> = offered.iter().map(|item| standings(&moment, &label(item))).collect();
+    let mut ranked: Vec<(usize, T)> = ranks(&standing).into_iter().zip(offered).collect();
+    ranked.sort_by_key(|(rank, _)| *rank);
+    ranked.into_iter().map(|(_, item)| item).collect()
 }
 
-/// Groups readings already put in order (`ordered`) where no comparison tells them apart: for each reading, the
-/// number of its group of consecutive readings that tie on every comparison, counted from 0. Within a group the order
-/// is the search's, which expresses no preference.
+/// The rank of each reading given (`ranks`), from 0, readings that no comparison puts ahead of one another sharing
+/// one. For readings already put in order (`ordered`), the ranks rise along the list.
 pub fn tied_groups(heard: &Heard, ordered: &[Label]) -> Vec<usize> {
     if ordered.len() < 2 {
         return vec![0; ordered.len()];
@@ -708,21 +909,7 @@ pub fn tied_groups(heard: &Heard, ordered: &[Label]) -> Vec<usize> {
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard);
     let standing: Vec<Vec<Standing>> = ordered.iter().map(|label| standings(&moment, label)).collect();
-    groups(&standing)
-}
-
-/// Numbers the groups of consecutive standings that `compare` finds equal, from 0: the rank of each reading, readings
-/// that no comparison tells apart sharing one.
-pub fn groups(standing: &[Vec<Standing>]) -> Vec<usize> {
-    let mut group = 0;
-    let mut numbers = Vec::with_capacity(standing.len());
-    for (index, this) in standing.iter().enumerate() {
-        if index > 0 && compare(&standing[index - 1], this).is_ne() {
-            group += 1;
-        }
-        numbers.push(group);
-    }
-    numbers
+    ranks(&standing)
 }
 
 #[cfg(test)]
@@ -731,6 +918,24 @@ mod tests {
     use crate::pitch::tpc_from_name;
     use crate::theory::chord::{Chord, Quality};
     use crate::theory::key::{Key, Mode};
+
+    /// `Less` where `a` goes ahead of `b`, `Greater` where `b` goes ahead of `a`, and `Equal` where neither does.
+    fn compare(a: &[Standing], b: &[Standing]) -> std::cmp::Ordering {
+        match (ahead(a, b), ahead(b, a)) {
+            (true, _) => std::cmp::Ordering::Less,
+            (_, true) => std::cmp::Ordering::Greater,
+            _ => std::cmp::Ordering::Equal,
+        }
+    }
+
+    /// The one comparison that tells `a` and `b` apart, where only one does.
+    fn deciding(a: &[Standing], b: &[Standing]) -> Option<&'static str> {
+        let sides = sides(a, b);
+        match (&sides.better[..], &sides.worse[..]) {
+            ([one], []) | ([], [one]) => Some(*one),
+            _ => None,
+        }
+    }
 
     fn tpc(name: &str) -> Tpc {
         tpc_from_name(name).expect("a note name")
@@ -756,7 +961,7 @@ mod tests {
         let mut order = [0, 1, 2];
         order.sort_by(|&a, &b| compare(&standing[a], &standing[b]));
         assert_eq!(order, [2, 1, 0]);
-        assert_eq!(deciding(&standing[2], &standing[1]).map(|s| s.comparison), Some(CHORD_TONES.id));
+        assert_eq!(deciding(&standing[2], &standing[1]), Some(CHORD_TONES.id));
     }
 
     /// Bars of C major, then G major's dominant seventh, then C major again: C major fits best at the second bar,
@@ -779,20 +984,96 @@ mod tests {
         assert_eq!(KeyFits::of_bars(&[c, g7, c], 1).bars, (2, 3));
     }
 
-    /// The chord tones decide before the key: a reading in the likelier key that hears more notes outside its chord
-    /// comes after one in a less likely key that hears fewer.
+    /// F♯, A and D sound, in bars that fit G major better than D major. V⁶ in G stands better than I in D on the key
+    /// and on the bass, and as well on the rest, so it goes ahead; IV⁶ in G stands better than I in D on the key but
+    /// worse on the chord tones, so the comparisons disagree and neither goes ahead: the two share a rank.
     #[test]
-    fn the_chord_tones_decide_before_the_key() {
+    fn readings_the_comparisons_disagree_on_share_a_rank() {
         let notes = BeatNotes::of_notes(&[tpc("F#"), tpc("A"), tpc("D")]);
         let fits = KeyFits::of_bars(&[1 << pitch_class(tpc("G")) | 1 << pitch_class(tpc("D"))], 0);
         let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
-        let five = label("D", Quality::Major, "F#");
-        let four = label("C", Quality::Major, "E");
-        let in_d =
-            Label::new(Key::new(tpc("D"), Mode::Major), None, Chord::new(tpc("D"), Quality::Major), tpc("D"));
-        assert_eq!(compare(&standings(&moment, &five), &standings(&moment, &four)), std::cmp::Ordering::Less);
-        let (a, b) = (standings(&moment, &five), standings(&moment, &in_d));
-        assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(KEY_FIT.id));
+        let five = standings(&moment, &label("D", Quality::Major, "F#"));
+        let four = standings(&moment, &label("C", Quality::Major, "E"));
+        let in_d = standings(
+            &moment,
+            &Label::new(
+                Key::new(tpc("D"), Mode::Major),
+                None,
+                Chord::new(tpc("D"), Quality::Major),
+                tpc("D"),
+            ),
+        );
+        assert_eq!(sides(&five, &in_d), Sides { better: vec![KEY_FIT.id, BASS.id], ..Sides::default() });
+        assert!(ahead(&five, &in_d));
+        let disagree = sides(&four, &in_d);
+        assert!(disagree.disagree());
+        assert!(disagree.better.contains(&KEY_FIT.id) && disagree.worse.contains(&CHORD_TONES.id));
+        assert_eq!(compare(&four, &in_d), std::cmp::Ordering::Equal);
+        assert_eq!(ranks(&[four, in_d, five]), [1, 1, 0]);
+    }
+
+    /// An authentic cadence in C: after G⁷, C sounds lowest at the beat's onset while G, B, D and F are held above
+    /// it. V⁷ takes in more of the notes as chord tones, sounds complete and keeps the chord before, I stands better
+    /// only on the bass; the source's rule for this situation puts I ahead (KPA p. 211). Without V⁷ in C heard
+    /// before, the rule does not hold and the two share a rank.
+    #[test]
+    fn at_an_authentic_cadence_the_tonic_in_the_bass_goes_ahead_of_v() {
+        let notes = BeatNotes::of_notes(&[tpc("C"), tpc("G"), tpc("B"), tpc("D"), tpc("F")]);
+        let in_c = |root: &str, quality: Quality, bass: &str| {
+            Label::new(Key::new(tpc("C"), Mode::Major), None, Chord::new(tpc(root), quality), tpc(bass))
+        };
+        let (one, seven) = (in_c("C", Quality::Major, "C"), in_c("G", Quality::DominantSeventh, "G"));
+        let fits = KeyFits::of_bars(&[bar_of(&["C", "E", "G", "B", "D", "F"])], 0);
+        let mut before = ChordsBefore::default();
+        before.add(one, tpc("G"));
+        before.add(seven, tpc("D"));
+        before.add_previous(&seven);
+        let moment = Moment { notes, keys: fits, before };
+        let (a, b) = (standings(&moment, &one), standings(&moment, &seven));
+        let found = sides(&a, &b);
+        assert_eq!(found.rule, Some(CADENCE_BASS.id));
+        assert_eq!(found.overruled, [CHORD_TONES.id, COMPLETE.id]);
+        assert!(ahead(&a, &b) && !ahead(&b, &a));
+        assert_eq!(sides(&b, &a).rule, Some(CADENCE_BASS.id));
+        let unprepared = Moment {
+            notes: BeatNotes::of_notes(&[tpc("C"), tpc("G"), tpc("B"), tpc("D"), tpc("F")]),
+            keys: KeyFits::of_bars(&[bar_of(&["C", "E", "G", "B", "D", "F"])], 0),
+            before: ChordsBefore::default(),
+        };
+        let (a, b) = (standings(&unprepared, &one), standings(&unprepared, &seven));
+        assert_eq!(sides(&a, &b).rule, None);
+        assert_eq!(ranks(&[a, b]), [0, 0]);
+    }
+
+    fn bar_of(names: &[&str]) -> u16 {
+        names.iter().fold(0u16, |set, n| set | 1 << pitch_class(tpc(n)))
+    }
+
+    /// Going ahead is not passed on through a shared rank: A goes ahead of B, and C, which shares a rank with A, is
+    /// not put ahead of B for that; each reading is ranked one after the latest rank that holds a reading going ahead
+    /// of it.
+    #[test]
+    fn ranks_follow_from_going_ahead() {
+        let on = |outside: usize, missing: usize| {
+            let names: Vec<String> = (0..outside).map(|_| "C".to_string()).collect();
+            let gaps: Vec<String> = (0..missing).map(|_| "E".to_string()).collect();
+            vec![
+                Standing {
+                    outside: names,
+                    ..chord_tones(&BeatNotes::of_notes(&[]), &label("G", Quality::Major, "G"))
+                },
+                Standing {
+                    missing: gaps,
+                    ..complete(&BeatNotes::of_notes(&[]), &label("G", Quality::Major, "G"))
+                },
+            ]
+        };
+        // A: 0 outside, 1 missing; B: 1 outside, 1 missing (A goes ahead); C: 2 outside, 0 missing (disagrees with
+        // both); D: 2 outside, 1 missing (A, B and C go ahead of it).
+        let (a, b, c, d) = (on(0, 1), on(1, 1), on(2, 0), on(2, 1));
+        assert!(ahead(&a, &b) && !ahead(&a, &c) && !ahead(&c, &a) && !ahead(&c, &b) && !ahead(&b, &c));
+        assert!(ahead(&b, &d) && ahead(&c, &d));
+        assert_eq!(ranks(&[d, c, b, a]), [2, 0, 1, 0]);
     }
 
     /// G, B and D sound: I in G and vi⁷ in G (E, G, B, D) both take in all three as chord tones, in the same key,
@@ -808,7 +1089,7 @@ mod tests {
         assert!(a[2].missing.is_empty());
         assert_eq!(b[2].missing, ["E"]);
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
-        assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(COMPLETE.id));
+        assert_eq!(deciding(&a, &b), Some(COMPLETE.id));
         let four = label("C", Quality::Major, "C");
         assert_eq!(
             compare(&standings(&moment, &six_seven), &standings(&moment, &four)),
@@ -832,10 +1113,7 @@ mod tests {
         assert_eq!((a.before.as_deref(), a.fifths), (Some("D"), Some(1)));
         assert_eq!((b.before.as_deref(), b.fifths), (Some("F"), Some(5)));
         assert_eq!(compare(std::slice::from_ref(&a), std::slice::from_ref(&b)), std::cmp::Ordering::Less);
-        assert_eq!(
-            deciding(std::slice::from_ref(&a), std::slice::from_ref(&b)).map(|s| s.comparison),
-            Some(PROGRESSION.id)
-        );
+        assert_eq!(deciding(std::slice::from_ref(&a), std::slice::from_ref(&b)), Some(PROGRESSION.id));
         before.add(six, tpc("B"));
         let closer = progression(&before, &six);
         assert_eq!((closer.before.as_deref(), closer.fifths), (Some("B"), Some(1)));
@@ -867,7 +1145,7 @@ mod tests {
         assert_eq!((a[4].lowest.as_deref(), a[4].bass.as_deref()), (Some("G"), Some("G")));
         assert_eq!(b[4].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
-        assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
+        assert_eq!(deciding(&a, &b), Some(BASS.id));
         let silent = BeatNotes { notes: vec![], lowest: None, ornaments: vec![] };
         assert_eq!(prefers(&bass(&silent, &one), &bass(&silent, &six)), std::cmp::Ordering::Equal);
         let line = BeatNotes::of_notes(&[tpc("B")]);
@@ -970,6 +1248,6 @@ mod tests {
         let three = label("B", Quality::Minor, "F#");
         let standing: Vec<Vec<Standing>> =
             [five, five, three, three, three].iter().map(|l| vec![chord_tones(&notes, l)]).collect();
-        assert_eq!(groups(&standing), [0, 0, 1, 1, 1]);
+        assert_eq!(ranks(&standing), [0, 0, 1, 1, 1]);
     }
 }

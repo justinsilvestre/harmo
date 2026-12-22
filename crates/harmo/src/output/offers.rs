@@ -22,7 +22,7 @@ use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::offered_holders;
-use crate::offers::order::{Moment, Standing, groups, standings};
+use crate::offers::order::{Moment, Sides, Standing, ranks, sides, standings};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -90,9 +90,31 @@ pub struct JointOfferOutput {
     /// the comparisons decide.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<Standing>,
-    /// Its rank among the readings offered, from 1. Readings that no comparison tells apart share a rank, and are
-    /// listed within it in the order they were found, which expresses no preference.
+    /// Its rank among the readings offered, from 1 (`offers::order::ranks`). A reading goes ahead of another only where
+    /// it stands at least as well on every comparison and better on one; readings of one rank are listed in the order
+    /// they were found, which expresses no preference.
     pub rank: usize,
+    /// The readings of the rank just before this one that go ahead of it, with the comparisons on which each stands
+    /// better; empty in the first rank.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub behind: Vec<AgainstOutput>,
+    /// The other readings of its rank, with the comparisons on which this reading stands better and those on which the
+    /// other does: neither goes ahead, since the comparisons disagree or find them alike.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub level: Vec<AgainstOutput>,
+    /// The readings that a rule of `offers::order::PRECEDENCES` puts ahead of this one, whatever their ranks.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ruled: Vec<AgainstOutput>,
+}
+
+/// How an offered reading stands against another offered at the same moment (`offers::order::sides`).
+#[derive(Clone, Serialize)]
+pub struct AgainstOutput {
+    /// The other reading's place in the list of readings offered, from 0.
+    pub offer: usize,
+    /// The comparisons on which this reading stands better (`better`) and those on which the other does (`worse`).
+    #[serde(flatten)]
+    pub sides: Sides,
 }
 
 /// A segment that follows an offered reading's segment in the same hypothesis, as heard by then.
@@ -192,8 +214,26 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     let mut offers: Vec<JointOfferOutput> =
         offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect();
     let standings: Vec<Vec<Standing>> = offers.iter().map(|offer| offer.order.clone()).collect();
-    for (offer, group) in offers.iter_mut().zip(groups(&standings)) {
-        offer.rank = group + 1;
+    let ranked = ranks(&standings);
+    for (index, offer) in offers.iter_mut().enumerate() {
+        let rank = ranked[index];
+        let against =
+            |other: usize| AgainstOutput { offer: other, sides: sides(&standings[index], &standings[other]) };
+        offer.rank = rank + 1;
+        offer.behind = (0..standings.len())
+            .filter(|&other| rank > 0 && ranked[other] + 1 == rank)
+            .map(against)
+            .filter(|against| !against.sides.worse.is_empty() && against.sides.better.is_empty())
+            .collect();
+        offer.level = (0..standings.len())
+            .filter(|&other| other != index && ranked[other] == rank)
+            .map(against)
+            .collect();
+        offer.ruled = (0..standings.len())
+            .filter(|&other| other != index)
+            .map(against)
+            .filter(|against| against.sides.rule.is_some() && against.sides.better.is_empty())
+            .collect();
     }
     offers
 }
@@ -223,6 +263,9 @@ fn labelled_offer(
         remembered: remembered_output(heard, &segment),
         order: standings(moment, label),
         rank: 1,
+        behind: vec![],
+        level: vec![],
+        ruled: vec![],
     }
 }
 

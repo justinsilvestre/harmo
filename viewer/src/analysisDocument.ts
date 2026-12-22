@@ -220,26 +220,49 @@ export interface JointOffer {
   detail?: Detail | null;
   /** What that hypothesis remembered as the segment's chord arrived; absent for the piece's first segment. */
   remembered?: Remembered;
-  /** What each comparison that orders the readings offered found in this reading, in the order they decide. */
+  /** What each comparison that orders the readings offered found in this reading. */
   order?: Standing[];
   /**
-   * Its rank among the readings offered, from 1. Readings that no comparison tells apart share a rank; within it
-   * they are listed in the order they were found, which says nothing about which is likelier.
+   * Its rank among the readings offered, from 1. A reading goes ahead of another only where it stands at least as
+   * well on every comparison and better on one; within a rank readings are listed in the order they were found, which
+   * says nothing about which is likelier.
    */
   rank?: number;
+  /** The readings of the rank just before this one that go ahead of it. */
+  behind?: Against[];
+  /** The other readings of its rank: the comparisons disagree on them or find them alike. */
+  level?: Against[];
+  /** The readings that a source's rule for a stated situation puts ahead of this one. */
+  ruled?: Against[];
+}
+
+/** How an offered reading stands against another offered at the same moment (`offers::order::sides`). */
+export interface Against {
+  /** The other reading's place among the readings offered, from 0. */
+  offer: number;
+  /** The comparisons on which this reading stands better. */
+  better: string[];
+  /** The comparisons on which the other reading stands better. */
+  worse: string[];
+  /** The source's rule that decides between the two, where one does, such as "order.cadence_bass". */
+  rule?: string;
+  /** The comparisons that the rule sets aside. */
+  overruled?: string[];
 }
 
 /**
  * What a comparison that orders the readings offered found in one reading (`offers::order`). For
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
- * chord; the reading that hears fewer outside its chord comes first. For `order.key_fit`, the log probability of the
+ * chord; the reading that hears fewer outside its chord stands better. For `order.key_fit`, the log probability of the
  * likeliest analysis of the bars heard that puts the reading's key at the moment's bar, and those bars (the moment's,
- * counted from 1, and the number heard); the likelier comes first. For `order.complete`, the members of the reading's
- * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.progression`, the root of
+ * counted from 1, and the number heard); the likelier stands better. For `order.complete`, the members of the reading's
+ * chord that no note of the beat sounds; the reading that lacks fewer stands better. For `order.progression`, the root of
  * the chord heard just before the reading's chord that lies closest to its root, and how many fifths lie between them;
- * the reading whose root lies fewer fifths away comes first, and one with no chord heard before it comes last. For
+ * the reading whose root lies fewer fifths away stands better, and one with no chord heard before it stands worst. For
  * `order.bass`, the note sounding lowest at the onset of the moment's beat and the reading's bass; the reading whose
- * bass is that note comes first.
+ * bass is that note stands better. A reading goes ahead of another only where it stands at least as well on every
+ * comparison and better on one. `order.cadence_bass` is no comparison but a source's rule for one situation: the
+ * reading's part in an authentic cadence whose tonic sounds lowest under notes of V.
  */
 export interface Standing {
   /** The comparison's id, such as "order.chord_tones", which the document's rules list. */
@@ -258,6 +281,10 @@ export interface Standing {
   fifths?: number;
   lowest?: string;
   bass?: string;
+  /** `order.cadence_bass`: the reading's part in an authentic cadence whose tonic sounds lowest under notes of V. */
+  role?: "tonic" | "dominant";
+  /** `order.cadence_bass`: the key of that cadence. */
+  key?: string;
 }
 
 /**

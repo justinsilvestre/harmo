@@ -167,9 +167,10 @@ pub fn print_rules() {
         println!("    {}", rule.provenance);
     }
     println!(
-        "\norder comparisons (put the readings offered in order; the first that tells two apart decides):"
+        "\norder comparisons (a reading goes ahead of another only where it stands at least as well on every \
+         comparison and better on one; the rules after them decide where a source says which consideration wins):"
     );
-    for comparison in harmo::offers::order::COMPARISONS {
+    for comparison in harmo::offers::order::COMPARISONS.iter().chain(harmo::offers::order::PRECEDENCES) {
         println!("{}", comparison.id);
         println!("    {}", comparison.summary);
         for citation in comparison.citations {

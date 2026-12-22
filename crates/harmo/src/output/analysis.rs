@@ -23,7 +23,7 @@ use crate::heard::Heard;
 use crate::memory::{KINDS, MemoryKind};
 use crate::offers::config::OfferConfig;
 use crate::offers::interpretive_spans::is_interpretive;
-use crate::offers::order::{COMPARISONS, Comparison};
+use crate::offers::order::{COMPARISONS, Comparison, PRECEDENCES};
 use crate::pitch::tpc_name;
 use crate::readers::{READERS, Reader, ReaderRule};
 use crate::rules::sources::{SOURCES, Source};
@@ -278,7 +278,7 @@ fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
     };
     let search = rules.rules.iter().map(info);
     let readers = READERS.iter().flat_map(reader_infos);
-    let comparisons = COMPARISONS.iter().map(comparison_info);
+    let comparisons = COMPARISONS.iter().chain(PRECEDENCES).map(comparison_info);
     search.chain(readers).chain(KINDS.iter().map(memory_info)).chain(comparisons).collect()
 }
 
