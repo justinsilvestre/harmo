@@ -243,6 +243,28 @@ test("says which bass the readings have where the lowest note at the start of th
   ]);
 });
 
+/** An offer of `figure` in G that only the position of its chord tells from others; no bass begins the beat. */
+function rooted(figure: string, is_inverted?: boolean): JointOffer {
+  return offer("G", figure, {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes: ["B"], outside: [] },
+      { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
+      { comparison: "order.bass", kind: "bass", bass: is_inverted ? "B" : "G" },
+      { comparison: "order.position", kind: "position", is_inverted },
+    ],
+  });
+}
+
+test("says that a chord in root position comes first where only that decides", () => {
+  const texts = textsOf([rooted("I"), rooted("I6", true), rooted("iii64", true)]);
+  expect(texts.slice(2)).toEqual([
+    "Among readings that nothing so far tells apart, a chord in root position, its root in the bass, comes before one in inversion: I in G before I⁶ in G and iii⁶₄ in G.",
+    "Ranked first, I in G; second, I⁶ in G and iii⁶₄ in G, equally likely.",
+    "Readings that share a rank take in as many of these notes, alike in whether their chord is in root position, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
+  ]);
+  expect(textsOf([rooted("I"), rooted("vi")]).some((t) => t.includes("root position"))).toBe(false);
+});
+
 test("says where a seventh chord's root sounds only as a passing note, and counts it outside the chord", () => {
   const notes = ["G", "B", "D", "C", "E"];
   const offers = [

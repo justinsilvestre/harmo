@@ -23,6 +23,9 @@ const SIX_FOUR = "order.six_four";
 /** The comparison of whether each reading's bass is the note sounding lowest at the beat's onset (`order.bass`). */
 const BASS = "order.bass";
 
+/** The comparison of whether each reading's chord is in root position (`order.position`). */
+const POSITION = "order.position";
+
 /** The comparison of how far each reading's root lies from the root of the chord heard before (`order.progression`). */
 const PROGRESSION = "order.progression";
 
@@ -146,7 +149,21 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const basses = input.offers.map((offer) => offer.order?.find((s) => s.comparison === BASS));
   const onBass = basses.map(isOnTheBass);
   const bassed = bassSentence(input, count, alikeInPosition, missing, progressions, basses, onBass);
-  const ranks = ranksOf(input, count, alikeInPosition, missing, progressions, onBass);
+  const isInverted = input.offers.map(
+    (offer) => !!offer.order?.find((s) => s.comparison === POSITION)?.is_inverted,
+  );
+  // Readings that no comparison but the last tells apart.
+  const alikeButLast = input.offers.map((_, offer) =>
+    [
+      count(offer),
+      alikeInPosition[offer],
+      missing[offer]!.length,
+      progressions[offer]?.fifths,
+      onBass[offer],
+    ].join("|"),
+  );
+  const rooted = positionSentence(input, alikeButLast, isInverted);
+  const ranks = ranksOf(input, alikeButLast, isInverted);
   const ranked = rankSentence(input, ranks, cited(every));
   const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
   const alike = [
@@ -159,6 +176,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     ...(inverted ? ["alike in whether their chord is a six-four that comes later"] : []),
     ...(moved ? ["with roots as many fifths from the chord before"] : []),
     ...(bassed ? ["alike in whether their bass is the lowest note at the start of the beat"] : []),
+    ...(rooted ? ["alike in whether their chord is in root position"] : []),
   ].join(", ");
   const ties: Sentence[] = tied
     ? [
@@ -178,6 +196,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     ...(inverted ? [inverted] : []),
     ...(moved ? [moved] : []),
     ...(bassed ? [bassed] : []),
+    ...(rooted ? [rooted] : []),
     ranked,
     ...ties,
   ];
@@ -197,29 +216,17 @@ function ofThePart(sentence: Sentence): Sentence {
 
 /**
  * The rank of each reading offered, from 1, as the document gives it, or else as the comparisons give it: a reading
- * shares the rank of the one before where it hears as many notes outside its chord, its key fits as well, as many of
- * those notes are strong and do not move on by step, its chord
- * lacks as many notes, is alike a six-four or not, its root lies as many fifths from the chord before, and its bass is alike the lowest note at
- * the beat's onset or not.
+ * shares the rank of the one before where the comparisons before the last do not tell the two apart (`alikeButLast`)
+ * and the chords of both are in root position or both in inversion.
  */
-function ranksOf(
-  input: ExplanationInput,
-  count: (offer: number) => string,
-  alikeSoFar: string[],
-  missing: string[][],
-  progressions: (Standing | undefined)[],
-  onBass: boolean[],
-): number[] {
+function ranksOf(input: ExplanationInput, alikeButLast: string[], isInverted: boolean[]): number[] {
   let rank = 1;
   return input.offers.map((offer, index) => {
     if (offer.rank !== undefined) return offer.rank;
     const isTied =
       index > 0 &&
-      count(index) === count(index - 1) &&
-      alikeSoFar[index] === alikeSoFar[index - 1] &&
-      missing[index]!.length === missing[index - 1]!.length &&
-      progressions[index]?.fifths === progressions[index - 1]?.fifths &&
-      onBass[index] === onBass[index - 1];
+      alikeButLast[index] === alikeButLast[index - 1] &&
+      isInverted[index] === isInverted[index - 1];
     if (index > 0 && !isTied) rank += 1;
     return rank;
   });
@@ -663,6 +670,45 @@ function bassSentence(
     sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: BASS })),
     notes: [],
     why: principle ? { ...principle, rule: BASS } : undefined,
+  };
+}
+
+/**
+ * Where readings that no comparison before tells apart differ in whether their chord is in root position, says that
+ * those in root position come first: "Among readings that nothing so far tells apart, a chord in root position, its root
+ * in the bass, comes before one in inversion: I in G before I⁶ in G."
+ */
+function positionSentence(
+  input: ExplanationInput,
+  alikeButLast: string[],
+  isInverted: boolean[],
+): Sentence | null {
+  const groups = new Map<string, number[]>();
+  alikeButLast.forEach((alike, offer) => {
+    groups.set(alike, [...(groups.get(alike) ?? []), offer]);
+  });
+  const decided = [...groups.values()].filter(
+    (offers) => new Set(offers.map((offer) => isInverted[offer])).size > 1,
+  );
+  if (decided.length === 0) return null;
+  const named = (offers: number[]) => {
+    const names = offers.map((offer) => readingName(input.offers[offer]!.reading));
+    return listWords(names.length > NAMED ? namedAndCounted(names) : names);
+  };
+  const clauses = decided.slice(0, GROUPS).map((offers) => {
+    const first = offers.filter((offer) => !isInverted[offer]);
+    const later = offers.filter((offer) => isInverted[offer]);
+    return `${named(first)} before ${named(later)}`;
+  });
+  const others = decided.length > GROUPS ? ["and so with the other readings"] : [];
+  const principle = input.principle?.(POSITION, "position");
+  return {
+    text: `Among readings that nothing so far tells apart, a chord in root position, its root in the bass, comes before one in inversion: ${[...clauses, ...others].join("; ")}.`,
+    sources: decided
+      .flat()
+      .map((offer) => ({ kind: "order" as const, offer, comparison: POSITION })),
+    notes: [],
+    why: principle ? { ...principle, rule: POSITION } : undefined,
   };
 }
 

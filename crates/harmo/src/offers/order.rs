@@ -386,9 +386,32 @@ pub const BASS: Comparison = Comparison {
                  at every moment",
 };
 
+/// A chord in root position rather than one in inversion.
+pub const POSITION: Comparison = Comparison {
+    id: "order.position",
+    summary: "Of readings that the comparisons before do not tell apart, lists first those whose chord is in root \
+              position, its root in the bass: where a chord in root position and one in inversion can both be heard, \
+              the one in root position is usually the principal one. It decides last, since rhythm and melody can \
+              make the inversion the principal one, mostly where the beat begins without a bass.",
+    citations: &[Citation {
+        source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+        locator: "p. 138 (\"In most cases where the 6/3 and 5/3 positions of a chord appear together or in close \
+                      conjunction, 5/3 is the principal chord, because of the stability of its perfect 5th. However, \
+                      rhythmic and melodic factors may cause the reverse to be true\")",
+    }],
+    principles: &[Principle {
+        about: "position",
+        text: "A chord is most stable in root position, so where nothing else tells the readings apart, one whose \
+               chord has its root in the bass is listed before one whose chord is inverted.",
+        citation: 0,
+        pages: "p. 138",
+    }],
+    provenance: "FIGURES; SAMPLE",
+};
+
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
 pub const COMPARISONS: &[Comparison] =
-    &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, SIX_FOUR, PROGRESSION, BASS];
+    &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, SIX_FOUR, PROGRESSION, BASS, POSITION];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
@@ -457,6 +480,9 @@ pub struct Standing {
     /// The reading's bass (`BASS`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bass: Option<String>,
+    /// Whether the reading's chord is in inversion, another note than its root in the bass (`POSITION`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_inverted: bool,
 }
 
 impl Standing {
@@ -1047,6 +1073,13 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
     }
 }
 
+/// Finds whether the reading's chord is in inversion: the finding and the quantity by which `POSITION` decides, from the
+/// same code.
+pub fn position(label: &Label) -> Standing {
+    let is_inverted = pitch_class(label.bass()) != pitch_class(label.root);
+    Standing { comparison: POSITION.id, kind: "position", is_inverted, ..Standing::default() }
+}
+
 /// Whether the reading's bass is the note sounding lowest at the beat's onset, where one sounds there.
 fn on_the_bass(standing: &Standing) -> bool {
     let pc = |name: &Option<String>| name.as_deref().and_then(crate::pitch::tpc_from_name).map(pitch_class);
@@ -1063,6 +1096,7 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
         six_four(&moment.pedals, label),
         progression(&moment.before, label),
         bass(&moment.notes, label),
+        position(label),
     ]
 }
 
@@ -1073,6 +1107,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
         (_, Some(x), Some(y)) => y.total_cmp(&x).then(a.displaces.is_none().cmp(&b.displaces.is_none())),
         ("complete", ..) => (a.missing.len() + a.not_counted()).cmp(&(b.missing.len() + b.not_counted())),
         ("six_four", ..) => (a.is_six_four && !a.is_pedal).cmp(&(b.is_six_four && !b.is_pedal)),
+        ("position", ..) => a.is_inverted.cmp(&b.is_inverted),
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         // A reading with no chord heard before it comes after those with one.
         ("progression", ..) => a.fifths.unwrap_or(u32::MAX).cmp(&b.fifths.unwrap_or(u32::MAX)),
@@ -1327,6 +1362,29 @@ mod tests {
         assert_eq!(prefers(&bass(&silent, &one), &bass(&silent, &six)), std::cmp::Ordering::Equal);
         let line = BeatNotes::of_notes(&[tpc("B")]);
         assert_eq!(prefers(&bass(&line, &one), &bass(&line, &six)), std::cmp::Ordering::Equal);
+    }
+
+    /// A lone B begins the beat, so no bass tells I in G from I⁶ in G: I, in root position, comes first. Where B sounds
+    /// lowest at the onset with D and G above it, the bass decides before, and I⁶ comes first.
+    #[test]
+    fn a_chord_in_root_position_comes_first_where_nothing_else_decides() {
+        let one = label("G", Quality::Major, "G");
+        let six = label("G", Quality::Major, "B");
+        let moment = |names: &[&str]| Moment {
+            notes: BeatNotes::of_notes(&names.iter().map(|name| tpc(name)).collect::<Vec<_>>()),
+            keys: KeyFits::of_segments(&[1 << pitch_class(tpc("G"))], 0),
+            before: ChordsBefore::default(),
+            pedals: vec![],
+        };
+        let line = moment(&["B"]);
+        let (a, b) = (standings(&line, &one), standings(&line, &six));
+        assert!(!a[7].is_inverted && b[7].is_inverted);
+        assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
+        assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(POSITION.id));
+        let chord = moment(&["B", "D", "G"]);
+        let (a, b) = (standings(&chord, &one), standings(&chord, &six));
+        assert_eq!(compare(&a, &b), std::cmp::Ordering::Greater);
+        assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
     }
 
     /// Bach's chorale 14, m. 3, beats 3 to 4: G, B, D and B are struck on beat 3; on its second half the tenor moves

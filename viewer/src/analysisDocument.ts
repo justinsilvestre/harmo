@@ -277,6 +277,8 @@ export interface Standing {
   fifths?: number;
   lowest?: string;
   bass?: string;
+  /** `order.position`: whether the reading's chord is in inversion; if so, it comes later. */
+  is_inverted?: boolean;
 }
 
 /**
