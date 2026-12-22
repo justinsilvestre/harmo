@@ -266,6 +266,9 @@ export interface Standing {
    * which some member does not sound; it counts as one more note outside the chord, and the reading comes later among those
    * that hear as many. */
   is_incomplete?: boolean;
+  /** `order.chord_tones`: the seventh of the reading's chord, neither a dominant nor a fully diminished one, where it is
+   * heard to go on, but not down by step; it counts as one more note outside the chord. */
+  unresolved?: string[];
   missing?: string[];
   /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it is a
    * pedal one. */

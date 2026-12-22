@@ -84,7 +84,7 @@ function keyed(key: string, figure: string, fit: number, displaces?: string): Jo
   });
 }
 
-test("says which keys fit the bars heard best where readings take in the same notes", () => {
+test("says which keys fit the bars heard best where readings take in as many notes", () => {
   const offers = [
     keyed("G", "V", -10),
     keyed("e", "VII", -14),
@@ -94,7 +94,7 @@ test("says which keys fit the bars heard best where readings take in the same no
   expect(textsOf(offers)).toEqual([
     "On this beat F♯, A and D sound.",
     "Heard as V in G, VII in e, I in D or I⁷ in D, A is a note outside the chord.",
-    "Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that sound complete on its beats, and letting the key change only where these give strong reason, G major fits best, then E minor and D major, in that order.",
+    "Among readings that take in as many notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that sound complete on its beats, and letting the key change only where these give strong reason, G major fits best, then E minor and D major, in that order.",
     "Ranked first, V in G; second, VII in e; third, I in D and I⁷ in D, equally likely.",
     "Readings that share a rank take in as many of these notes, in keys that fit equally well, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
@@ -171,7 +171,7 @@ test("says which notes of their chord the readings lack where that decides", () 
   expect(textsOf(offers)).toEqual([
     "On this beat G, B and D sound.",
     "Heard as I in G, V⁷/IV in G, vi⁷ in G or iii⁶₅ in G, all of them are chord tones.",
-    "Among readings that take in the same notes in the same key, those whose chord has more of its notes sounding come first: heard as V⁷/IV in G, the chord's F does not sound; heard as vi⁷ in G, the chord's E does not sound; heard as iii⁶₅ in G, the chord's F♯ does not sound.",
+    "Among readings that take in as many notes in the same key, those whose chord has more of its notes sounding come first: heard as V⁷/IV in G, the chord's F does not sound; heard as vi⁷ in G, the chord's E does not sound; heard as iii⁶₅ in G, the chord's F♯ does not sound.",
     "Ranked first, I in G; second, V⁷/IV in G, vi⁷ in G and iii⁶₅ in G, equally likely.",
     "Readings that share a rank take in as many of these notes, with as many of their chord's notes sounding, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
@@ -188,7 +188,7 @@ test("names three groups of readings that lack notes of their chord and counts t
     lacking("V9", ["A", "C", "F#"]),
   ];
   expect(textsOf(offers)[2]).toBe(
-    "Among readings that take in the same notes in the same key, those whose chord has more of its notes sounding come first: heard as iii in G or I⁷ in G, the chord's F♯ does not sound; heard as vi⁷ in G, the chord's E does not sound; heard as V⁷/IV in G, the chord's F does not sound; 2 other readings lack some of their chord's notes.",
+    "Among readings that take in as many notes in the same key, those whose chord has more of its notes sounding come first: heard as iii in G or I⁷ in G, the chord's F♯ does not sound; heard as vi⁷ in G, the chord's E does not sound; heard as V⁷/IV in G, the chord's F does not sound; 2 other readings lack some of their chord's notes.",
   );
 });
 
@@ -219,7 +219,7 @@ test("says how far each chord lies from the tonic, in fifths, where that decides
   expect(textsOf(offers)).toEqual([
     "On this beat C♯ and E sound.",
     "Heard as I⁶ in A, I in A, vi⁶₄ in A or iii in A, all of them are chord tones.",
-    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first: heard as I⁶ in A or I in A, the root is A, the tonic itself; heard as vi⁶₄ in A, the root is F♯, three fifths away; heard as iii in A, the root is C♯, four fifths away.",
+    "Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first: heard as I⁶ in A or I in A, the root is A, the tonic itself; heard as vi⁶₄ in A, the root is F♯, three fifths away; heard as iii in A, the root is C♯, four fifths away.",
     "Ranked first, I⁶ in A and I in A, equally likely; second, vi⁶₄ in A; third, iii in A.",
     "Readings that share a rank take in as many of these notes, with chords as many fifths from the tonic, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
@@ -232,7 +232,7 @@ test("says how far each chord lies from the tonic, in fifths, where that decides
 test("says which note a chord with a note outside the key is counted from", () => {
   const texts = textsOf([fromTonic("I6", "A", 0), fromTonic("V/vi", "E#", 8, true)]);
   expect(texts[2]).toBe(
-    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first, counted from the root, or from the farthest note of a chord that holds a note outside the key: heard as I⁶ in A, the root is A, the tonic itself; heard as V/vi in A, the farthest note is E♯, eight fifths away.",
+    "Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first, counted from the root, or from the farthest note of a chord that holds a note outside the key: heard as I⁶ in A, the root is A, the tonic itself; heard as V/vi in A, the farthest note is E♯, eight fifths away.",
   );
 });
 
@@ -257,7 +257,7 @@ test("says that a six-four comes later where that decides", () => {
   const offers = [positioned("V"), positioned("I"), positioned("I64", true)];
   const texts = textsOf(offers);
   expect(texts[2]).toBe(
-    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G.",
+    "Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G.",
   );
   expect(texts[3]).toBe("Ranked first, V in G and I in G, equally likely; second, I⁶₄ in G.");
 });
@@ -265,7 +265,7 @@ test("says that a six-four comes later where that decides", () => {
 test("says that a pedal six-four does not come later where another six-four does", () => {
   const texts = textsOf([positioned("IV64", true, true), positioned("I64", true)]);
   expect(texts[2]).toBe(
-    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G. IV⁶₄ in G does not, since it is a pedal six-four: its bass stays from a triad in root position on the same note.",
+    "Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G. IV⁶₄ in G does not, since it is a pedal six-four: its bass stays from a triad in root position on the same note.",
   );
   expect(texts[3]).toBe("Ranked first, IV⁶₄ in G; second, I⁶₄ in G.");
   const alike = textsOf([positioned("IV64", true, true), positioned("IV6")]);
@@ -293,7 +293,7 @@ test("says which bass the readings have where the lowest note at the start of th
   expect(textsOf(offers)).toEqual([
     "On this beat G, B and D sound.",
     "Heard as I in G, I⁶ in G or I⁶₄ in G, all of them are chord tones.",
-    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and chords as many fifths from the tonic, those whose bass is G, the lowest note at the start of the beat, come first: heard as I⁶ in G, the bass is B; heard as I⁶₄ in G, the bass is D.",
+    "Among readings that take in as many notes in the same key, with as many of their chord's notes sounding and chords as many fifths from the tonic, those whose bass is G, the lowest note at the start of the beat, come first: heard as I⁶ in G, the bass is B; heard as I⁶₄ in G, the bass is D.",
     "Ranked first, I in G; second, I⁶ in G and I⁶₄ in G, equally likely.",
     "Readings that share a rank take in as many of these notes, alike in whether their bass is the lowest note at the start of the beat, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
@@ -429,4 +429,18 @@ test("says when a note of a seventh chord does not sound, and counts it like a n
   expect(textsOf([heard("V", {}), heard("vi42", { is_incomplete: true })])[2]).toBe(
     "Heard as vi⁴₂ in B♭, all of them are chord tones, but not every note of the seventh chord sounds, which counts against it like one more note outside it.",
   );
+});
+
+test("says when the seventh of a chord goes on another way than down by step", () => {
+  const notes = ["C", "E", "G", "A"];
+  const heard = (figure: string, found: Partial<Standing>) =>
+    offer("G", figure, {
+      order: [{ comparison: "order.chord_tones", kind: "chord_tones", notes, ...found }],
+    });
+  const offers = [heard("ii65", { unresolved: ["G"] }), heard("IV", { outside: ["A"] })];
+  expect(textsOf(offers).slice(1, 4)).toEqual([
+    "Heard as ii⁶₅ in G, all of them are chord tones, but G, the seventh of the chord, does not move down by step, as a seventh almost always does, which counts against it like one more note outside it.",
+    "Heard as IV in G, A is a note outside the chord.",
+    "Ranked first, ii⁶₅ in G and IV in G, equally likely.",
+  ]);
 });
