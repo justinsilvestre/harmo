@@ -240,7 +240,10 @@ export interface JointOffer {
  * comes just before the closely related key it displaces. For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
- * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.near_tonic`, the note the
+ * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.essential_notes`, the notes of
+ * the beat left without its passing and neighbour notes, where they make up a triad, and those the reading hears outside its
+ * chord; a reading that hears one outside comes later, unless each is an appoggiatura or a suspension to its chord. For
+ * `order.near_tonic`, the note the
  * reading's chord is placed by and how many fifths lie between it and the tonic of the reading's key; the reading whose
  * chord lies fewer fifths away comes first. For
  * `order.bass`, the note sounding lowest at the onset of the moment's beat and the reading's bass; the reading whose
@@ -253,6 +256,9 @@ export interface Standing {
   kind: string;
   notes?: string[];
   is_part?: boolean;
+  /** `order.essential_notes`: the notes that sound on the beat only as passing or neighbour notes, without which those left,
+   * `notes`, make up a triad. */
+  ornaments?: string[];
   outside?: string[];
   /** `order.chord_tones`: the root of the reading's seventh chord where it sounds only as a passing or neighbour note
    * and the seventh does not, so that the chord is only an apparent seventh chord; it counts as a note outside it. */
@@ -271,7 +277,9 @@ export interface Standing {
   unresolved?: string[];
   /** `order.chord_tones`: the notes of `outside` that stand for a member of the chord, to which they move on by step over
    * the same bass, as a suspension does; they do not count as outside the chord. `order.complete`: that note where it is
-   * the only one, so that its member, though in `missing`, does not count as missing. */
+   * the only one, so that its member, though in `missing`, does not count as missing. `order.essential_notes`: all the
+   * notes of `outside`, where each is an appoggiatura or a suspension to the chord, so that the reading does not come
+   * later. */
   stands_for?: { note: string; member: string }[];
   missing?: string[];
   /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it is a

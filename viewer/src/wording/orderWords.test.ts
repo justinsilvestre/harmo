@@ -272,6 +272,55 @@ test("says that a pedal six-four does not come later where another six-four does
   expect(alike.some((text) => text.includes("six-four"))).toBe(false);
 });
 
+/** An offer of `figure` in C alike on all but which of D, F and A, the notes left without the passing C, it leaves outside. */
+function leaving(figure: string, found: Partial<Standing>): JointOffer {
+  return offer("C", figure, {
+    order: [
+      {
+        comparison: "order.chord_tones",
+        kind: "chord_tones",
+        notes: ["D", "F", "A", "C"],
+        outside: ["D"],
+      },
+      { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
+      { comparison: "order.complete", kind: "complete", missing: [] },
+      { comparison: "order.six_four", kind: "six_four" },
+      {
+        comparison: "order.essential_notes",
+        kind: "essential_notes",
+        notes: ["D", "F", "A"],
+        ornaments: ["C"],
+        ...found,
+      },
+      { comparison: "order.near_tonic", kind: "near_tonic", placed_by: "D", fifths: 2 },
+    ],
+  });
+}
+
+test("says that a chord that leaves out a note of the triad heard without the passing notes comes later", () => {
+  const texts = textsOf([leaving("ii", {}), leaving("IV", { outside: ["D"] })]);
+  expect(texts.slice(2)).toEqual([
+    "C sounds only as a passing or neighbour note, and the notes left, D, F and A, make up a triad. Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, those that leave one of these three notes outside their chord come later: heard as IV in C, D is outside the chord.",
+    "Ranked first, ii in C; second, IV in C.",
+  ]);
+  const alike = textsOf([leaving("ii", {}), leaving("ii6", {})]);
+  expect(alike.some((text) => text.includes("make up a triad"))).toBe(false);
+});
+
+test("says why a chord to whose member such a note leans does not come later", () => {
+  const stands_for = [{ note: "A", member: "G" }];
+  const offers = [
+    leaving("V7", { outside: ["A"], stands_for }),
+    leaving("IV", { outside: ["D"] }),
+    leaving("I", { outside: ["D", "F"] }),
+  ];
+  const texts = textsOf(offers);
+  expect(texts[2]).toContain(
+    "come later: heard as IV in C, D is outside the chord; heard as I in C, D and F are outside the chord. Heard as V⁷ in C, A is outside the chord too, but it stands for G, to which it moves by step, so this does not count against the reading.",
+  );
+  expect(texts[3]).toBe("Ranked first, V⁷ in C; second, IV in C and I in C, equally likely.");
+});
+
 /**
  * An offer of `figure` in G alike on the notes, the key, the notes of its chord and its root, with `bass` in the
  * bass, where G sounds lowest at the start of the beat.

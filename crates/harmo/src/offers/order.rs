@@ -417,6 +417,63 @@ pub const SIX_FOUR: Comparison = Comparison {
                  collection",
 };
 
+/// A chord that takes in the beat's essential notes, those left without its passing and neighbour notes, where they make up a
+/// triad.
+pub const ESSENTIAL_NOTES: Comparison = Comparison {
+    id: "order.essential_notes",
+    summary: "Of readings that the comparisons before do not tell apart, lists later those whose chord leaves outside \
+              it one of the beat's essential notes, where these make up a chord by themselves: the notes left when \
+              those that sound on the beat only as passing or neighbour notes, as order.chord_tones finds them, are \
+              set aside, where there are such notes and those left are the three notes of a major, minor, diminished \
+              or augmented triad, other than a major or minor six-four over the note sounding lowest at the beat's \
+              onset. Where D, F and A sound on the beat and C only passes, IV in C, which takes in C and leaves D \
+              outside, comes after ii. A reading does not come later where each essential note outside its chord is an \
+              appoggiatura or a suspension to it: its bass is the note sounding lowest at the beat's onset, unless no \
+              note or only one line sounds there, and in one of the lines that last sound the note on the beat, the \
+              next other note heard by the report point is a member of the chord, a semitone or a tone lower, or a \
+              semitone higher where the note lies outside the reading's key. The notes of a key are those \
+              order.near_tonic takes.",
+    citations: &[
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "p. 154 (HPR 4: \"Prefer ornamental dissonances that are (a) closely followed by an event a step or \
+                      half-step away in pitch height, and (b) metrically weak\")",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 369 (\"Passing tones are usually dissonant, although a 5-6 or 6-5 progression can produce a \
+                      consonant passing tone\"; they \"normally occur on unaccented beats or parts of the beat\"); p. 95 (in \
+                      a chorale by Bach, an accented passing tone: \"the A in the tenor, not the B, is the actual chord \
+                      tone\"); p. 376 (accented incomplete neighbours, or appoggiaturas, \"metrically strong nonchord \
+                      tones\": \"the resolution is almost always down unless the accented neighbor happens to be a leading \
+                      tone\"); p. 377 (chromatic lower neighbours \"produce the melodically active effect of leading tones\")",
+        },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 185 (nonchord tones have an \"embellishing quality\", \"in contrast to chord tones, which are \
+                      structurally more important\"); p. 195 (a suspension \"holds on to, or suspends, a chord tone\"; a \
+                      chromatic lower neighbour \"acts as a leading tone to the tone it ornaments\"); p. 205 (appoggiaturas \
+                      are, as a very general rule, \"accented\" and \"left by descending step\"); p. 133 (\"the instability of \
+                      the six-four\")",
+        },
+    ],
+    principles: &[Principle {
+        about: "essential_notes",
+        text: "A weak note that only passes by step between other notes decorates the chord, even where it is consonant with \
+               them. So where the notes of the beat without such decorations make up a triad, a reading that leaves one of \
+               these three notes outside its chord is listed later, unless that note leans on a note of its chord as an \
+               appoggiatura or a suspension does.",
+        citation: 1,
+        pages: "pp. 95, 369, 376",
+    }],
+    provenance: "the condition on the bass is an inference; measured by the expected order figures against main \
+                 6aef9b17 on tune, 975 pieces: an acceptable whole reading first at 77.09% of the music against 76.91%, \
+                 the chord alone first at 84.44% against 84.25%, every expected figure better or unchanged in every set \
+                 and collection, and the readings offered the same at every moment; in a blind sample of 30 places, two \
+                 judges each, the reading put first was more apt than the one displaced at 14, less apt at 2 and alike \
+                 at 11",
+};
+
 /// A chord close to the tonic of the key, counted in fifths from its root, or from its farthest note where it holds a note
 /// outside the key.
 pub const NEAR_TONIC: Comparison = Comparison {
@@ -517,7 +574,7 @@ pub const POSITION: Comparison = Comparison {
 
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
 pub const COMPARISONS: &[Comparison] =
-    &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, SIX_FOUR, NEAR_TONIC, BASS, POSITION];
+    &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, SIX_FOUR, ESSENTIAL_NOTES, NEAR_TONIC, BASS, POSITION];
 
 /// A note outside a reading's chord that sounds in place of a member of it and moves on to that member (`stand_ins`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -534,15 +591,20 @@ pub struct Standing {
     pub comparison: &'static str,
     /// What it found, the `about` of its principle.
     pub kind: &'static str,
-    /// The notes it looked at, one spelling for each pitch class, in the order first heard (`CHORD_TONES`).
+    /// The notes it looked at, one spelling for each pitch class, in the order first heard: those of the beat
+    /// (`CHORD_TONES`), or those left without `ornaments` where they make up a triad, and else none (`ESSENTIAL_NOTES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub notes: Vec<String>,
     /// Whether `notes` are those of only the part of the beat in which the moment falls, since the beat holds more than
     /// one chord (`chord_window`; `CHORD_TONES`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_part: bool,
-    /// Those of `notes` that the reading hears outside its chord (`CHORD_TONES`), or those of them that are
-    /// unconvincing as nonchord tones (`NONCHORD_TONES`).
+    /// The notes that sound on the beat only as passing or neighbour notes, where those left make up a triad
+    /// (`ESSENTIAL_NOTES`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ornaments: Vec<String>,
+    /// Those of `notes` that the reading hears outside its chord (`CHORD_TONES`, `ESSENTIAL_NOTES`), or those notes of the
+    /// beat outside it that are unconvincing as nonchord tones (`NONCHORD_TONES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub outside: Vec<String>,
     /// The root of the reading's seventh chord where it sounds on the beat only as a passing or neighbour note and the
@@ -570,7 +632,8 @@ pub struct Standing {
     pub unresolved: Vec<String>,
     /// Those of `outside` that stand for a member of the reading's chord, to which they move on, so that they do not count as
     /// outside it (`CHORD_TONES`); or, where only one note does, that note, so that its member does not count as missing
-    /// though `missing` names it (`COMPLETE`).
+    /// though `missing` names it (`COMPLETE`); or all of `outside`, where each is an appoggiatura or a suspension to the
+    /// chord, so that the reading does not come later (`ESSENTIAL_NOTES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub stands_for: Vec<StandIn>,
     /// The members of the reading's chord that no note of the beat sounds (`COMPLETE`), in the chord's order: root,
@@ -645,6 +708,12 @@ impl Standing {
             + self.unresolved.len();
         (count, !self.decorating.is_empty() || self.is_incomplete)
     }
+
+    /// Whether the reading leaves outside its chord an essential note of the beat that does not stand for a member of it
+    /// (`ESSENTIAL_NOTES`).
+    fn leaves_essential_notes(&self) -> bool {
+        self.outside.len() > self.stands_for.len()
+    }
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
@@ -658,6 +727,11 @@ pub struct BeatNotes {
     lowest: Option<Tpc>,
     /// Those of `notes` that sound in the beat only as passing or neighbour notes (`is_ornament`).
     ornaments: Vec<Tpc>,
+    /// Those of `notes` that are not among `ornaments`, where there are ornaments and the others make up a triad
+    /// (`essential_triad`); else none.
+    essential: Vec<Tpc>,
+    /// The steps by which `essential` move on, as an appoggiatura or a suspension may (`leans_on`).
+    leans: Vec<Lean>,
     /// Those of `notes` that each time they sound in the beat move on up by step.
     rising: Vec<Tpc>,
     /// Those of `notes` that are heard to go on, but not down by step (`goes_on_but_not_down`).
@@ -682,6 +756,14 @@ struct StepOn {
     sounding: u16,
 }
 
+/// A note of the beat that moves on down by step or up by a semitone (`leans_on`).
+struct Lean {
+    note: Tpc,
+    /// The pitch class it moves to.
+    to: u8,
+    is_up: bool,
+}
+
 impl BeatNotes {
     pub fn of(heard: &Heard) -> BeatNotes {
         let (slices, now) = (heard.slices(), heard.now());
@@ -695,8 +777,10 @@ impl BeatNotes {
         let notes = sounding(&slices[onset..end]);
         // A single line, or a line in octaves, has no bass under it: its lowest note may be a melody note.
         let lowest = (!slices[onset].is_single_line()).then(|| slices[onset].bass()).flatten();
-        let ornaments =
+        let ornaments: Vec<Tpc> =
             notes.iter().copied().filter(|&note| is_ornament(slices, (onset, end), note)).collect();
+        let essential = essential_triad(&notes, &ornaments, slices[onset].bass().map(|note| note.tpc));
+        let leans = essential.iter().flat_map(|&note| leans_on(slices, (onset, end), note)).collect();
         let rising =
             notes.iter().copied().filter(|&note| moves_up_by_step(slices, (onset, end), note)).collect();
         let unconvincing =
@@ -712,6 +796,8 @@ impl BeatNotes {
             is_part: false,
             lowest,
             ornaments,
+            essential,
+            leans,
             rising,
             unresolved,
             steps,
@@ -736,6 +822,8 @@ impl BeatNotes {
             is_part: false,
             lowest,
             ornaments: vec![],
+            essential: vec![],
+            leans: vec![],
             rising: vec![],
             unresolved: vec![],
             steps: vec![],
@@ -849,13 +937,27 @@ fn is_within_one_chord(notes: &[Tpc]) -> bool {
     QUALITIES.iter().any(|&quality| chords_of(quality).any(|chord| sounding & !chord == 0))
 }
 
+/// The major, minor, diminished and augmented triads, each as a bit set of the pitch classes of its members.
+fn triads() -> impl Iterator<Item = u16> {
+    [Quality::Major, Quality::Minor, Quality::Diminished, Quality::Augmented].into_iter().flat_map(chords_of)
+}
+
 /// Whether every member of some triad is among the notes.
 fn holds_a_triad(notes: &[Tpc]) -> bool {
     let sounding = pitch_classes(notes);
-    let triads = QUALITIES.iter().filter(|quality| {
-        matches!(quality, Quality::Major | Quality::Minor | Quality::Diminished | Quality::Augmented)
-    });
-    triads.flat_map(|&quality| chords_of(quality)).any(|triad| triad & !sounding == 0)
+    triads().any(|triad| triad & !sounding == 0)
+}
+
+/// The notes left without `ornaments`, the passing and neighbour notes, where there are some and the notes left make up
+/// exactly a triad; else none. A major or minor six-four over `lowest`, the lowest note at the beat's onset, does not count,
+/// because of "the instability of the six-four" (Kostka, Payne and Almén 2023, p. 133).
+fn essential_triad(notes: &[Tpc], ornaments: &[Tpc], lowest: Option<Tpc>) -> Vec<Tpc> {
+    let decorating = pitch_classes(ornaments);
+    let left: Vec<Tpc> =
+        notes.iter().copied().filter(|&note| decorating & 1 << pitch_class(note) == 0).collect();
+    let is_a_triad = triads().any(|triad| triad == pitch_classes(&left));
+    let is_unstable = lowest.is_some_and(|bass| is_six_four(&left, bass));
+    if decorating != 0 && is_a_triad && !is_unstable { left } else { vec![] }
 }
 
 /// Whether the notes make up a major or minor triad over its fifth, `bass`.
@@ -965,6 +1067,18 @@ fn steps_on(slices: &[Slice], beat: (usize, usize), note: Tpc) -> Vec<StepOn> {
         sounding: pitch_classes(&sounding(&slices[going.at..=going.at])),
     };
     goings_on(slices, beat, note).into_iter().filter(is_delayed).map(step).collect()
+}
+
+/// The steps by which the pitch class of `note` moves on, in the lines that last sound it in the beat
+/// `slices[beat.0..beat.1]` (`goings_on`), down by a semitone or a tone, or up by a semitone: an appoggiatura resolves
+/// "almost always down unless the accented neighbor happens to be a leading tone" (Aldwell, Schachter and Cadwallader 2019,
+/// p. 376).
+fn leans_on(slices: &[Slice], beat: (usize, usize), note: Tpc) -> Vec<Lean> {
+    goings_on(slices, beat, note)
+        .into_iter()
+        .filter(|going| matches!(going.by, -2 | -1 | 1))
+        .map(|going| Lean { note, to: pitch_class(going.to.tpc), is_up: going.by > 0 })
+        .collect()
 }
 
 /// Whether the pitch class of `note` would be unconvincing as a nonchord tone in the beat `slices[beat.0..beat.1]`, by
@@ -1352,15 +1466,49 @@ fn key_notes(mode: Mode) -> &'static [u8] {
     }
 }
 
+/// Whether the pitch class of `note` belongs to the key (`key_notes`).
+fn is_in_key(key: Key, note: Tpc) -> bool {
+    key_notes(key.mode).contains(&((pitch_class(note) + 12 - pitch_class(key.tonic)) % 12))
+}
+
+/// Finds which essential notes of the beat, where these make up a triad (`essential_triad`), the reading hears outside its
+/// chord, and whether each is an appoggiatura or a suspension to it, moving on over the reading's own bass to a member, down
+/// by step, or up by a semitone where it lies outside the key and so acts as a leading tone (Kostka, Payne and Almén 2023,
+/// p. 195): the finding and the quantity by which `ESSENTIAL_NOTES` decides, from the same code.
+pub fn essential_notes(notes: &BeatNotes, label: &Label) -> Standing {
+    let names = |notes: &[Tpc]| notes.iter().map(|&note| crate::pitch::tpc_name(note)).collect();
+    let members: Vec<Tpc> = label.chord().members().collect();
+    let member = |pc: u8| members.iter().copied().find(|&member| pitch_class(member) == pc);
+    let outside: Vec<Tpc> =
+        notes.essential.iter().copied().filter(|&note| member(pitch_class(note)).is_none()).collect();
+    let leans_to = |note: Tpc| {
+        let mut leans = notes
+            .leans
+            .iter()
+            .filter(|lean| lean.note == note && !(lean.is_up && is_in_key(label.key, note)));
+        let to = leans.find_map(|lean| member(lean.to))?;
+        Some(StandIn { note: crate::pitch::tpc_name(note), member: crate::pitch::tpc_name(to) })
+    };
+    let is_on_the_bass = notes.lowest.is_none_or(|lowest| pitch_class(lowest) == pitch_class(label.bass()));
+    let leaning: Option<Vec<StandIn>> = outside.iter().map(|&note| leans_to(note)).collect();
+    Standing {
+        comparison: ESSENTIAL_NOTES.id,
+        kind: "essential_notes",
+        notes: names(&notes.essential),
+        ornaments: if notes.essential.is_empty() { vec![] } else { names(&notes.ornaments) },
+        outside: names(&outside),
+        stands_for: leaning.filter(|_| is_on_the_bass).unwrap_or_default(),
+        ..Standing::default()
+    }
+}
+
 /// Finds how many fifths lie between the reading's chord and the tonic of its key, counted from the chord's root, or from
 /// its farthest member where one lies outside the key: the finding and the quantity by which `NEAR_TONIC` decides, from
 /// the same code.
 pub fn near_tonic(label: &Label) -> Standing {
     let tonic = label.key.tonic;
     let distance = |note: Tpc| note.abs_diff(tonic);
-    let is_in_key =
-        |note: Tpc| key_notes(label.key.mode).contains(&((pitch_class(note) + 12 - pitch_class(tonic)) % 12));
-    let is_chromatic = label.chord().members().any(|note| !is_in_key(note));
+    let is_chromatic = label.chord().members().any(|note| !is_in_key(label.key, note));
     let farthest = label.chord().members().max_by_key(|&note| distance(note));
     let placed_by = farthest.filter(|_| is_chromatic).unwrap_or(label.root);
     Standing {
@@ -1406,6 +1554,7 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
         nonchord_tones(&moment.notes, label),
         complete(&moment.notes, label),
         six_four(&moment.pedals, label),
+        essential_notes(&moment.notes, label),
         near_tonic(label),
         bass(&moment.notes, label),
         position(label),
@@ -1419,6 +1568,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
         (_, Some(x), Some(y)) => y.total_cmp(&x).then(a.displaces.is_none().cmp(&b.displaces.is_none())),
         ("complete", ..) => a.missing_members().cmp(&b.missing_members()),
         ("six_four", ..) => (a.is_six_four && !a.is_pedal).cmp(&(b.is_six_four && !b.is_pedal)),
+        ("essential_notes", ..) => a.leaves_essential_notes().cmp(&b.leaves_essential_notes()),
         ("position", ..) => a.is_inverted.cmp(&b.is_inverted),
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         ("near_tonic", ..) => a.fifths.cmp(&b.fifths),
@@ -1626,8 +1776,8 @@ mod tests {
         };
         let six = standings(&moment, &of("A", Quality::Major, "C#"));
         let three = standings(&moment, &of("C#", Quality::Minor, "C#"));
-        assert_eq!((six[5].placed_by.as_deref(), six[5].fifths), (Some("A"), Some(0)));
-        assert_eq!((three[5].placed_by.as_deref(), three[5].fifths), (Some("C#"), Some(4)));
+        assert_eq!((six[6].placed_by.as_deref(), six[6].fifths), (Some("A"), Some(0)));
+        assert_eq!((three[6].placed_by.as_deref(), three[6].fifths), (Some("C#"), Some(4)));
         assert_eq!(compare(&six, &three), std::cmp::Ordering::Less);
         assert_eq!(deciding(&six, &three).map(|s| s.comparison), Some(NEAR_TONIC.id));
     }
@@ -1669,8 +1819,8 @@ mod tests {
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six));
-        assert_eq!((a[6].lowest.as_deref(), a[6].bass.as_deref()), (Some("G"), Some("G")));
-        assert_eq!(b[6].bass.as_deref(), Some("B"));
+        assert_eq!((a[7].lowest.as_deref(), a[7].bass.as_deref()), (Some("G"), Some("G")));
+        assert_eq!(b[7].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
         let silent = BeatNotes {
@@ -1678,6 +1828,8 @@ mod tests {
             notes: vec![],
             lowest: None,
             ornaments: vec![],
+            essential: vec![],
+            leans: vec![],
             rising: vec![],
             unresolved: vec![],
             steps: vec![],
@@ -1703,7 +1855,7 @@ mod tests {
         };
         let line = moment(&["B"]);
         let (a, b) = (standings(&line, &one), standings(&line, &six));
-        assert!(!a[7].is_inverted && b[7].is_inverted);
+        assert!(!a[8].is_inverted && b[8].is_inverted);
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(POSITION.id));
         let chord = moment(&["B", "D", "G"]);
@@ -2084,6 +2236,104 @@ mod tests {
         assert_eq!(whole.missing_members(), 2);
         let (_, one) = standing_first(&chords, &label("C", Quality::Major, "G"));
         assert_eq!(prefers(&one, &whole), std::cmp::Ordering::Less);
+    }
+
+    /// How a chord, its root, quality and bass, stands on the essential notes of the first `end` of the slices given.
+    fn essential_in(key: Key, slices: &[Slice], end: usize, chord: (&str, Quality, &str)) -> Standing {
+        let (root, quality, bass) = chord;
+        let label = Label::new(key, None, Chord::new(tpc(root), quality), tpc(bass));
+        essential_notes(&BeatNotes::in_window(slices, (0, end)), &label)
+    }
+
+    fn c_major() -> Key {
+        Key::new(tpc("C"), Mode::Major)
+    }
+
+    /// D, F and A sound on the beat, and a line passes from D over C to B: C is set aside, and IV in C, which takes it in, but
+    /// leaves D outside, comes after ii. Before the C is heard to move on, it is no passing note, and nothing is told apart.
+    #[test]
+    fn a_chord_that_leaves_out_an_essential_note_of_the_beat_comes_later() {
+        let slices = moving(&["D F A D", "D F A C", "D G G B"]);
+        let two = essential_in(c_major(), &slices, 2, ("D", Quality::Minor, "D"));
+        let four = essential_in(c_major(), &slices, 2, ("F", Quality::Major, "F"));
+        assert_eq!(
+            (&two.notes[..], &two.ornaments[..]),
+            (&["D", "F", "A"].map(String::from)[..], &["C".to_string()][..])
+        );
+        assert!(two.outside.is_empty());
+        assert_eq!(four.outside, ["D"]);
+        assert_eq!(prefers(&two, &four), std::cmp::Ordering::Less);
+        let unheard = essential_in(c_major(), &slices[..2], 2, ("F", Quality::Major, "F"));
+        assert!(unheard.notes.is_empty() && !unheard.leaves_essential_notes());
+    }
+
+    /// C, E and A sound over C, with D passing, and A falls to G: A is an appoggiatura to I, which does not come later, but it
+    /// does over another bass, E, and where A leaps on to C.
+    #[test]
+    fn an_appoggiatura_over_the_same_bass_does_not_put_a_chord_later() {
+        let one = |after: &str, bass: &str| {
+            let slices = moving(&["C E A C", "C E A D", after]);
+            essential_in(c_major(), &slices, 2, ("C", Quality::Major, bass))
+        };
+        let leaning = one("C E G E", "C");
+        assert_eq!(
+            (&leaning.outside[..], &leaning.stands_for[..]),
+            (&["A".to_string()][..], &[stand_in("A", "G")][..])
+        );
+        assert!(!leaning.leaves_essential_notes());
+        assert!(one("C E G E", "E").leaves_essential_notes(), "over another bass");
+        assert!(one("C E C E", "C").leaves_essential_notes(), "a leap");
+    }
+
+    /// Over C and E, with D passing, G♯ rises to A: it leans on the A of vi⁶ in C, where it lies outside the key, but not of i⁶
+    /// in A minor, where it is a note of the key.
+    #[test]
+    fn a_note_outside_the_key_may_lean_up_by_a_semitone() {
+        let slices = moving(&["C E G# C", "C E G# D", "C E A E"]);
+        let six = |key: Key| essential_in(key, &slices, 2, ("A", Quality::Minor, "C"));
+        let in_c = six(c_major());
+        assert_eq!(in_c.stands_for, [stand_in("G#", "A")]);
+        assert!(!in_c.leaves_essential_notes());
+        assert!(six(Key::new(tpc("A"), Mode::Minor)).leaves_essential_notes());
+    }
+
+    /// A line alone runs C, D, E, A and falls to G: no bass sounds under it, so A leans on the G of I⁶ in C as of I.
+    #[test]
+    fn a_note_of_a_single_line_may_lean_on_a_chord_over_any_bass() {
+        let slices = moving(&["C", "D", "E", "A", "G"]);
+        for bass in ["C", "E"] {
+            let one = essential_in(c_major(), &slices, 4, ("C", Quality::Major, bass));
+            assert_eq!(
+                (&one.notes[..], &one.outside[..]),
+                (&["C", "E", "A"].map(String::from)[..], &["A".to_string()][..])
+            );
+            assert!(!one.leaves_essential_notes(), "over {bass}");
+        }
+    }
+
+    /// G, C and E sound over G with D passing: the notes left are a six-four, so they tell no readings apart. Over C they do.
+    #[test]
+    fn a_six_four_left_without_the_ornaments_does_not_count() {
+        let five = |first: &str, second: &str| {
+            let slices = moving(&[first, second, "G B D E"]);
+            essential_in(c_major(), &slices, 2, ("G", Quality::Major, "G"))
+        };
+        let six_four = five("G C E C", "G C E D");
+        assert!(six_four.notes.is_empty() && !six_four.leaves_essential_notes());
+        assert_eq!(five("C G E C", "C G E D").outside, ["C", "E"]);
+    }
+
+    /// The standings of a reading come in the order in which the comparisons decide.
+    #[test]
+    fn a_reading_stands_on_every_comparison_in_turn() {
+        let moment = Moment {
+            notes: BeatNotes::of_notes(&[tpc("G")]),
+            keys: fits_of_notes(&[1 << pitch_class(tpc("G"))], 0),
+            pedals: vec![],
+        };
+        let found: Vec<&str> =
+            standings(&moment, &label("G", Quality::Major, "G")).iter().map(|s| s.comparison).collect();
+        assert_eq!(found, COMPARISONS.iter().map(|c| c.id).collect::<Vec<_>>());
     }
 
     /// A half-diminished seventh chord on the leading tone counts with the dominants, one on the second degree does not.
