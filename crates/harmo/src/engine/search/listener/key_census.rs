@@ -246,6 +246,7 @@ fn label(
     use crate::theory::key::{Key, Mode};
     match sign {
         Sign::Applied => "Applied",
+        Sign::ForeignDominant => "ForeignDominant",
         Sign::TonicSixFour => "TonicSixFour",
         Sign::Direct => "Direct",
         Sign::Subtonic => "Subtonic",

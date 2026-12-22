@@ -181,6 +181,7 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
     ];
     let signs = [
         Sign::Applied,
+        Sign::ForeignDominant,
         Sign::TonicSixFour,
         Sign::TonicAfterDominant,
         Sign::Direct,
