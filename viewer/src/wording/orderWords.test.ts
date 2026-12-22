@@ -218,3 +218,20 @@ test("says where a seventh chord's root sounds only as a passing note, and count
     "Ranked first, IV⁴₃ in G; second, IV⁶₄ in G.",
   ]);
 });
+
+test("says which strong notes outside the chord do not move on by step", () => {
+  const notes = ["C", "G", "Bb", "F", "E", "D"];
+  const reading = (figure: string, outside: string[], unconvincing: string[]) =>
+    offer("Bb", figure, {
+      order: [
+        { comparison: "order.chord_tones", kind: "chord_tones", notes, outside },
+        { comparison: "order.key_fit", kind: "key_fit", fit: -10, bars: [1, 1] },
+        { comparison: "order.nonchord_tones", kind: "nonchord_tones", outside: unconvincing },
+      ],
+    });
+  const texts = textsOf([reading("V7/V", ["F", "D"], []), reading("vi43", ["C", "E"], ["C"])]);
+  expect(texts.slice(-2)).toEqual([
+    "Among readings that take in as many notes in the same key, those that leave fewer strong notes outside the chord without a step onward come first: heard as vi⁴₃ in B♭, C sounds at the start of the beat outside the chord and does not move on by step.",
+    "Ranked first, V⁷/V in B♭; second, vi⁴₃ in B♭.",
+  ]);
+});

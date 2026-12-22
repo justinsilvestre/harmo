@@ -20,6 +20,8 @@ use crate::pitch::{Tpc, pitch_class};
 use crate::rules::sources::{
     ALDWELL_SCHACHTER_CADWALLADER_2019, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001, TEMPERLEY_2007,
 };
+use crate::score::lines::{Adjacent, next_in_line};
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::key::Mode;
 use crate::theory::label::Label;
 use serde::Serialize;
@@ -126,6 +128,45 @@ pub const KEY_FIT: Comparison = Comparison {
                  the readings offered the same at every moment",
 };
 
+/// Notes outside the chord that behave as nonchord tones: weak, or moving on by step.
+pub const NONCHORD_TONES: Comparison = Comparison {
+    id: "order.nonchord_tones",
+    summary: "Of readings that the comparisons before do not tell apart, lists first those with fewer notes outside \
+              the chord that are unconvincing as nonchord tones: a note that sounds at the onset of the moment's beat, \
+              where it is metrically strong, and that does not move on in its line to a note a step away each time it \
+              sounds in the beat, as heard by the report point. A note outside the chord that comes only after the \
+              onset, or that each time moves on by step, as a passing note or a suspension does, is not counted. \
+              Notes are counted once for each pitch class.",
+    citations: &[
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "pp. 153–154 (HPR 4: \"Prefer ornamental dissonances that are (a) closely followed by an event a \
+                      step or half-step away in pitch height, and (b) metrically weak\"; in m. 18 of Bach's Gavotte the \
+                      most plausible root takes in fewer of the notes than another, since under it \"the chord-tones \
+                      emerge as metrically strong, and the ornamental tones as metrically weak\")",
+        },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 186 (the kinds of nonchord tone by how they are approached and left); p. 195 \
+                      (\"Suspensions almost always fall on accented beats or accented portions of beats\", and are left \
+                      by step); p. 205 (appoggiaturas \"are accented\" and left by step); p. 207 (escape tones, left by \
+                      leap, are usually \"unaccented\")",
+        },
+    ],
+    principles: &[Principle {
+        about: "nonchord_tones",
+        text: "A note outside the chord is easiest to hear as a decoration where it is weak, or where its line moves on \
+               by step, so a reading that leaves a strong note outside its chord without such a step is listed later.",
+        citation: 0,
+        pages: "pp. 153–154",
+    }],
+    provenance: "measured by the expected order figures against main 6308db07 on tune, 975 pieces: an acceptable whole \
+                 reading first at 72.0% of the music against 71.4%, among the first two at 80.7% against 80.5%, the \
+                 chord alone first at 81.1% against 80.5%, and 0.671 poor readings before the first acceptable one a \
+                 moment against 0.684; every expected figure better or unchanged in every set and collection, and the \
+                 readings offered the same at every moment",
+};
+
 /// A chord whose members all sound rather than one that lacks some of them.
 pub const COMPLETE: Comparison = Comparison {
     id: "order.complete",
@@ -219,7 +260,7 @@ pub const BASS: Comparison = Comparison {
 };
 
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE, PROGRESSION, BASS];
+pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, PROGRESSION, BASS];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -231,7 +272,8 @@ pub struct Standing {
     /// The notes it looked at, one spelling for each pitch class, in the order first heard (`CHORD_TONES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub notes: Vec<String>,
-    /// Those of `notes` that the reading hears outside its chord (`CHORD_TONES`).
+    /// Those of `notes` that the reading hears outside its chord (`CHORD_TONES`), or those of them that are
+    /// unconvincing as nonchord tones (`NONCHORD_TONES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub outside: Vec<String>,
     /// The root of the reading's seventh chord where it sounds on the beat only as a passing or neighbour note and the
@@ -273,6 +315,8 @@ pub struct BeatNotes {
     lowest: Option<Tpc>,
     /// Those of `notes` that sound in the beat only as passing or neighbour notes (`is_ornament`).
     ornaments: Vec<Tpc>,
+    /// Those of `notes` that would be unconvincing as nonchord tones (`is_unconvincing`).
+    unconvincing: Vec<Tpc>,
 }
 
 impl BeatNotes {
@@ -294,7 +338,9 @@ impl BeatNotes {
         let lowest = (!slices[onset].is_single_line()).then(|| slices[onset].bass()).flatten();
         let ornaments =
             notes.iter().copied().filter(|&note| is_ornament(slices, (onset, end), note)).collect();
-        BeatNotes { notes, lowest: lowest.map(|note| note.tpc), ornaments }
+        let unconvincing =
+            notes.iter().copied().filter(|&note| is_unconvincing(slices, (onset, end), note)).collect();
+        BeatNotes { notes, lowest: lowest.map(|note| note.tpc), ornaments, unconvincing }
     }
 
     /// The notes given, as if they sounded on the moment's beat in this order, the first lowest at its onset with the
@@ -307,12 +353,17 @@ impl BeatNotes {
             }
         }
         let lowest = if distinct.len() > 1 { notes.first().copied() } else { None };
-        BeatNotes { notes: distinct, lowest, ornaments: vec![] }
+        BeatNotes { notes: distinct, lowest, ornaments: vec![], unconvincing: vec![] }
     }
 
     /// The notes given, with those of `ornaments` sounding only as passing or neighbour notes: for tests.
     pub fn with_ornaments(notes: &[Tpc], ornaments: &[Tpc]) -> BeatNotes {
         BeatNotes { ornaments: ornaments.to_vec(), ..BeatNotes::of_notes(notes) }
+    }
+
+    /// The notes given, with those of `unconvincing` strong and not moving on by step: for tests.
+    pub fn with_unconvincing(notes: &[Tpc], unconvincing: &[Tpc]) -> BeatNotes {
+        BeatNotes { unconvincing: unconvincing.to_vec(), ..BeatNotes::of_notes(notes) }
     }
 
     fn is_ornament(&self, pc: u8) -> bool {
@@ -324,8 +375,7 @@ impl BeatNotes {
 /// the kind of ornament that "the ornamental dissonance rule" prefers (Temperley 2001, p. 154): it does not sound at
 /// the beat's onset, so that it is metrically weak, and each time it is struck in the beat it is reached by step from
 /// the note before it in its line and followed in its line by a note a step away, among the slices heard.
-fn is_ornament(slices: &[crate::score::slicing::Slice], (onset, end): (usize, usize), note: Tpc) -> bool {
-    use crate::score::slicing::SliceNote;
+fn is_ornament(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> bool {
     let pc = pitch_class(note);
     if slices[onset].notes.iter().any(|n| pitch_class(n.tpc) == pc) {
         return false;
@@ -356,6 +406,31 @@ fn is_ornament(slices: &[crate::score::slicing::Slice], (onset, end): (usize, us
         }
     }
     struck
+}
+
+/// Whether the pitch class of `note` would be unconvincing as a nonchord tone in the beat `slices[beat.0..beat.1]`, by
+/// both parts of "the ornamental dissonance rule" (Temperley 2001, p. 154): it sounds at the beat's onset, so that it is
+/// metrically strong, and not each note of it that sounds in the beat is followed at once in its line by a note a step
+/// away, among the slices heard.
+fn is_unconvincing(slices: &[Slice], beat: (usize, usize), note: Tpc) -> bool {
+    let is_strong = slices[beat.0].notes.iter().any(|n| pitch_class(n.tpc) == pitch_class(note));
+    let steps = |departure: &Option<i32>| departure.is_some_and(|by| (1..=2).contains(&by.abs()));
+    is_strong && !departures(slices, beat, note).iter().all(steps)
+}
+
+/// How each note of the pitch class of `note` that sounds in the beat `slices[beat.0..beat.1]` moves on: by how many
+/// semitones to the note that follows it at once in its line; none where its line rests or it has not moved on in the
+/// slices heard.
+fn departures(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> Vec<Option<i32>> {
+    let pc = pitch_class(note);
+    let sounding = (onset..end).flat_map(|at| slices[at].notes.iter().map(move |n| (at, n)));
+    sounding
+        .filter(|&(at, n)| pitch_class(n.tpc) == pc && (at == onset || n.attacked))
+        .map(|(at, n)| match next_in_line(slices, at, n, f64::INFINITY) {
+            Adjacent::Note { slice, index } => Some(slices[slice].notes[index].midi - n.midi),
+            Adjacent::Silence | Adjacent::Beyond => None,
+        })
+        .collect()
 }
 
 /// What a moment's readings are compared on: the notes of its beat, the fit of each key to the bars heard, and the
@@ -580,6 +655,27 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
     }
 }
 
+/// Finds which of the notes the reading hears outside its chord are unconvincing as nonchord tones: the finding and the
+/// quantity by which `NONCHORD_TONES` decides, from the same code.
+pub fn nonchord_tones(notes: &BeatNotes, label: &Label) -> Standing {
+    let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
+    let outside = notes.unconvincing.iter().filter(|&&note| !members.contains(&pitch_class(note)));
+    Standing {
+        comparison: NONCHORD_TONES.id,
+        kind: "nonchord_tones",
+        notes: vec![],
+        outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
+        apparent: vec![],
+        missing: vec![],
+        fit: None,
+        bars: None,
+        before: None,
+        fifths: None,
+        lowest: None,
+        bass: None,
+    }
+}
+
 /// Finds which members of the reading's chord no note of the beat sounds: the finding and the quantity by which
 /// `COMPLETE` decides, from the same code.
 pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
@@ -651,6 +747,7 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
     vec![
         chord_tones(&moment.notes, label),
         key_fit(&moment.keys, label),
+        nonchord_tones(&moment.notes, label),
         complete(&moment.notes, label),
         progression(&moment.before, label),
         bass(&moment.notes, label),
@@ -805,8 +902,8 @@ mod tests {
         let one = label("G", Quality::Major, "G");
         let six_seven = label("E", Quality::MinorSeventh, "G");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six_seven));
-        assert!(a[2].missing.is_empty());
-        assert_eq!(b[2].missing, ["E"]);
+        assert!(a[3].missing.is_empty());
+        assert_eq!(b[3].missing, ["E"]);
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(COMPLETE.id));
         let four = label("C", Quality::Major, "C");
@@ -864,11 +961,11 @@ mod tests {
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six));
-        assert_eq!((a[4].lowest.as_deref(), a[4].bass.as_deref()), (Some("G"), Some("G")));
-        assert_eq!(b[4].bass.as_deref(), Some("B"));
+        assert_eq!((a[5].lowest.as_deref(), a[5].bass.as_deref()), (Some("G"), Some("G")));
+        assert_eq!(b[5].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
-        let silent = BeatNotes { notes: vec![], lowest: None, ornaments: vec![] };
+        let silent = BeatNotes { notes: vec![], lowest: None, ornaments: vec![], unconvincing: vec![] };
         assert_eq!(prefers(&bass(&silent, &one), &bass(&silent, &six)), std::cmp::Ordering::Equal);
         let line = BeatNotes::of_notes(&[tpc("B")]);
         assert_eq!(prefers(&bass(&line, &one), &bass(&line, &six)), std::cmp::Ordering::Equal);
@@ -909,6 +1006,12 @@ mod tests {
         assert!(is_ornament(&slices, (1, 3), tpc("E")));
         assert!(!is_ornament(&slices, (1, 3), tpc("D")));
         assert!(!is_ornament(&slices[..3], (1, 3), tpc("C")), "where the step after it is not yet heard");
+        // As notes outside a chord: E only comes after the onset, B sounds at the onset and moves on by step, to C; G,
+        // struck at the onset, moves by step to F♯.
+        for (name, is_not) in [("E", false), ("B", false), ("G", false)] {
+            assert_eq!(is_unconvincing(&slices, (1, 3), tpc(name)), is_not, "{name}");
+        }
+        assert!(is_unconvincing(&slices[..3], (1, 3), tpc("G")), "where how it moves on is not yet heard");
     }
 
     /// The same beat: G, B, D, C and E sound, C and E as passing notes. IV⁷ in G (C, E, G, B) takes in four of the
@@ -948,6 +1051,29 @@ mod tests {
         let both =
             BeatNotes::with_ornaments(&[tpc("B"), tpc("D"), tpc("G"), tpc("F")], &[tpc("G"), tpc("F")]);
         assert!(chord_tones(&both, &label("G", Quality::DominantSeventh, "B")).apparent.is_empty());
+    }
+
+    /// Beethoven, op. 18 no. 3, ii, m. 4: over C and G in the bass and B♭, the first violin holds F over from the chord
+    /// before and moves down to E and D. V⁷/V in B♭ (C, E, G, B♭) and vi⁴₃ in B♭ (G, B♭, D, F) each hear two notes
+    /// outside their chord. The F and D outside C–E–G–B♭ move on by step; the C outside G–B♭–D–F is the bass at the
+    /// start of the beat and leaps away, so V⁷/V comes first.
+    #[test]
+    fn a_strong_note_outside_the_chord_that_does_not_move_by_step_puts_a_reading_later() {
+        let sounding = [tpc("C"), tpc("G"), tpc("Bb"), tpc("F"), tpc("E"), tpc("D")];
+        let notes = BeatNotes::with_unconvincing(&sounding, &[tpc("C"), tpc("G"), tpc("Bb")]);
+        let fits = KeyFits::of_bars(&[sounding.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let b_flat = Key::new(tpc("Bb"), Mode::Major);
+        let of = |root: &str, quality, bass: &str| {
+            Label::new(b_flat, None, Chord::new(tpc(root), quality), tpc(bass))
+        };
+        let dominant = standings(&moment, &of("C", Quality::DominantSeventh, "C"));
+        let six = standings(&moment, &of("G", Quality::MinorSeventh, "Bb"));
+        assert_eq!((dominant[0].outside.len(), six[0].outside.len()), (2, 2));
+        assert!(dominant[2].outside.is_empty());
+        assert_eq!(six[2].outside, ["C"]);
+        assert_eq!(compare(&dominant, &six), std::cmp::Ordering::Less);
+        assert_eq!(deciding(&dominant, &six).map(|s| s.comparison), Some(NONCHORD_TONES.id));
     }
 
     /// A note enharmonic with a member counts as that member, and readings no comparison tells apart keep their order.

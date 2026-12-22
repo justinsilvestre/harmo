@@ -10,6 +10,9 @@ const CHORD_TONES = "order.chord_tones";
 /** The comparison of how well each reading's key fits the bars heard (`order.key_fit`). */
 const KEY_FIT = "order.key_fit";
 
+/** The comparison of the notes outside each reading's chord that are unconvincing as nonchord tones. */
+const NONCHORD_TONES = "order.nonchord_tones";
+
 /** The comparison of the members of each reading's chord that do not sound (`order.complete`). */
 const COMPLETE = "order.complete";
 
@@ -82,20 +85,29 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const missing = input.offers.map(
     (offer) => offer.order?.find((s) => s.comparison === COMPLETE)?.missing ?? [],
   );
-  const completed = completeSentence(input, count, fits, missing);
+  const unconvincing = input.offers.map(
+    (offer) => offer.order?.find((s) => s.comparison === NONCHORD_TONES)?.outside ?? [],
+  );
+  const convinced = nonchordSentence(input, count, fits, unconvincing);
+  // Readings that the key and the nonchord tones do not tell apart.
+  const alikeSoFar = fits.map((fit, offer) => `${fit}|${unconvincing[offer]!.length}`);
+  const completed = completeSentence(input, count, alikeSoFar, missing);
   const progressions = input.offers.map((offer) =>
     offer.order?.find((s) => s.comparison === PROGRESSION),
   );
-  const moved = progressionSentence(input, count, fits, missing, progressions);
+  const moved = progressionSentence(input, count, alikeSoFar, missing, progressions);
   const basses = input.offers.map((offer) => offer.order?.find((s) => s.comparison === BASS));
   const onBass = basses.map(isOnTheBass);
-  const bassed = bassSentence(input, count, fits, missing, progressions, basses, onBass);
-  const ranks = ranksOf(input, count, fits, missing, progressions, onBass);
+  const bassed = bassSentence(input, count, alikeSoFar, missing, progressions, basses, onBass);
+  const ranks = ranksOf(input, count, alikeSoFar, missing, progressions, onBass);
   const ranked = rankSentence(input, ranks, cited(every));
   const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
   const alike = [
     "as many of these notes",
     ...(keyed ? ["in keys that fit equally well"] : []),
+    ...(convinced
+      ? ["with as many strong notes outside the chord that do not move on by step"]
+      : []),
     ...(completed ? ["with as many of their chord's notes sounding"] : []),
     ...(moved ? ["with roots as many fifths from the chord before"] : []),
     ...(bassed ? ["alike in whether their bass is the lowest note at the start of the beat"] : []),
@@ -115,6 +127,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       opening,
       ...sentences,
       ...(keyed ? [keyed] : []),
+      ...(convinced ? [convinced] : []),
       ...(completed ? [completed] : []),
       ...(moved ? [moved] : []),
       ...(bassed ? [bassed] : []),
@@ -126,14 +139,15 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
 
 /**
  * The rank of each reading offered, from 1, as the document gives it, or else as the comparisons give it: a reading
- * shares the rank of the one before where it hears as many notes outside its chord, its key fits as well, its chord
+ * shares the rank of the one before where it hears as many notes outside its chord, its key fits as well, as many of
+ * those notes are strong and do not move on by step, its chord
  * lacks as many notes, its root lies as many fifths from the chord before, and its bass is alike the lowest note at
  * the beat's onset or not.
  */
 function ranksOf(
   input: ExplanationInput,
   count: (offer: number) => number,
-  fits: (number | undefined)[],
+  alikeSoFar: string[],
   missing: string[][],
   progressions: (Standing | undefined)[],
   onBass: boolean[],
@@ -144,7 +158,7 @@ function ranksOf(
     const isTied =
       index > 0 &&
       count(index) === count(index - 1) &&
-      fits[index] === fits[index - 1] &&
+      alikeSoFar[index] === alikeSoFar[index - 1] &&
       missing[index]!.length === missing[index - 1]!.length &&
       progressions[index]?.fifths === progressions[index - 1]?.fifths &&
       onBass[index] === onBass[index - 1];
@@ -242,6 +256,66 @@ function keySentence(
 }
 
 /**
+ * Where readings that take in as many notes, in keys that fit alike, differ in how many notes outside their chord sound
+ * at the start of the beat and do not move on by step, says that those with fewer come first, and which such notes the
+ * others leave: "Among readings that take in as many notes in the same key, those that leave fewer strong notes outside
+ * the chord without a step onward come first: heard as vi⁴₃ in B♭, C sounds at the start of the beat outside the chord
+ * and does not move on by step."
+ */
+function nonchordSentence(
+  input: ExplanationInput,
+  count: (offer: number) => number,
+  fits: (number | undefined)[],
+  unconvincing: string[][],
+): Sentence | null {
+  const decided = input.offers
+    .map((_, offer) => offer)
+    .filter((offer) =>
+      input.offers.some(
+        (_, other) =>
+          other !== offer &&
+          count(other) === count(offer) &&
+          fits[other] === fits[offer] &&
+          unconvincing[other]!.length !== unconvincing[offer]!.length,
+      ),
+    );
+  const leaving = decided.filter((offer) => unconvincing[offer]!.length > 0);
+  if (leaving.length === 0) return null;
+  const groups: { notes: string[]; offers: number[] }[] = [];
+  for (const offer of leaving) {
+    const key = unconvincing[offer]!.join(" ");
+    const same = groups.find((group) => group.notes.join(" ") === key);
+    if (same) same.offers.push(offer);
+    else groups.push({ notes: unconvincing[offer]!, offers: [offer] });
+  }
+  const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
+  const clauses = groups.slice(0, GROUPS).map((group) => {
+    const names = namesWords(
+      group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
+    );
+    const notes = listWords(group.notes.map(noteWords));
+    return group.notes.length === 1
+      ? `heard as ${names}, ${notes} sounds at the start of the beat outside the chord and does not move on by step`
+      : `heard as ${names}, ${notes} sound at the start of the beat outside the chord and do not all move on by step`;
+  });
+  const rest =
+    others === 0
+      ? []
+      : [`${others} other ${others === 1 ? "reading leaves" : "readings leave"} such notes`];
+  const principle = input.principle?.(NONCHORD_TONES, "nonchord_tones");
+  return {
+    text: `Among readings that take in as many notes in the same key, those that leave fewer strong notes outside the chord without a step onward come first: ${[...clauses, ...rest].join("; ")}.`,
+    sources: decided.map((offer) => ({
+      kind: "order" as const,
+      offer,
+      comparison: NONCHORD_TONES,
+    })),
+    notes: [],
+    why: principle ? { ...principle, rule: NONCHORD_TONES } : undefined,
+  };
+}
+
+/**
  * Where readings that take in the same notes, in keys that fit alike, differ in how many notes of their chord sound,
  * says that those whose chord sounds complete come first, and which notes of their chord the others lack: "Among
  * readings that take in the same notes in the same key, those whose chord has more of its notes sounding come first:
@@ -250,11 +324,11 @@ function keySentence(
 function completeSentence(
   input: ExplanationInput,
   count: (offer: number) => number,
-  fits: (number | undefined)[],
+  alikeSoFar: string[],
   missing: string[][],
 ): Sentence | null {
   const rivals = (offer: number, other: number) =>
-    count(other) === count(offer) && fits[other] === fits[offer];
+    count(other) === count(offer) && alikeSoFar[other] === alikeSoFar[offer];
   const decided = input.offers
     .map((_, offer) => offer)
     .filter((offer) =>
@@ -311,13 +385,13 @@ function completeSentence(
 function progressionSentence(
   input: ExplanationInput,
   count: (offer: number) => number,
-  fits: (number | undefined)[],
+  alikeSoFar: string[],
   missing: string[][],
   progressions: (Standing | undefined)[],
 ): Sentence | null {
   const rivals = (offer: number, other: number) =>
     count(other) === count(offer) &&
-    fits[other] === fits[offer] &&
+    alikeSoFar[other] === alikeSoFar[offer] &&
     missing[other]!.length === missing[offer]!.length;
   const decided = input.offers
     .map((_, offer) => offer)
@@ -396,7 +470,7 @@ function isOnTheBass(standing: Standing | undefined): boolean {
 function bassSentence(
   input: ExplanationInput,
   count: (offer: number) => number,
-  fits: (number | undefined)[],
+  alikeSoFar: string[],
   missing: string[][],
   progressions: (Standing | undefined)[],
   basses: (Standing | undefined)[],
@@ -404,7 +478,7 @@ function bassSentence(
 ): Sentence | null {
   const rivals = (offer: number, other: number) =>
     count(other) === count(offer) &&
-    fits[other] === fits[offer] &&
+    alikeSoFar[other] === alikeSoFar[offer] &&
     missing[other]!.length === missing[offer]!.length &&
     progressions[other]?.fifths === progressions[offer]?.fifths;
   const decided = input.offers
