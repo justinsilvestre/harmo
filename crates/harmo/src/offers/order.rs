@@ -13,6 +13,7 @@
 //! reason from the same code that decides.
 
 mod closes;
+mod pedal;
 
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
@@ -286,33 +287,38 @@ pub const COMPLETE: Comparison = Comparison {
                  every set and collection, and the readings offered the same at every moment",
 };
 
-/// A chord in a stable position rather than a six-four.
+/// A chord in a stable position rather than a six-four, unless the six-four is a pedal one.
 pub const SIX_FOUR: Comparison = Comparison {
     id: "order.six_four",
     summary: "Of readings that the comparisons before do not tell apart, lists later those whose chord is a six-four, a \
               triad over its fifth: a triad in second inversion is much less stable than in root position or first \
-              inversion.",
+              inversion. A pedal six-four is not listed later: its fifth stays in the bass from a triad in root \
+              position on that note, one or more beats before, and its root and third sound over it.",
     citations: &[Citation {
         source: KOSTKA_PAYNE_ALMEN_2023,
         locator: "p. 133 (\"the second inversion of a triad is considered to be a much less stable sonority than \
                       either of the other two bass positions\"; a six-four outside its few uses \"would probably be \
                       considered an incorrect usage in this style\"); p. 135 (the cadential six-four \"does not \
                       represent a tonic\" but delays the V); p. 137 (the passing six-four has a \"weak harmonic \
-                      function\")",
+                      function\"); pp. 139–140 (the pedal six-four: \"One way of elaborating a static root-position \
+                      triad is to move the 3rd and 5th of the triad up by step and then back down by step to their \
+                      original positions. The sonority that results is a six-four chord\"; \"either a I–(IV64)–I \
+                      progression or a V–(I64)–V progression\")",
     }],
     principles: &[Principle {
         about: "six_four",
         text: "A triad over its fifth, a six-four, sounds much less stable than the same triad over its root or its \
-               third, so where the notes can be heard as another chord as well, that chord is listed first.",
+               third, so where the notes can be heard as another chord as well, that chord is listed first. This does \
+               not count against a pedal six-four, whose bass stays from a triad in root position on the same note.",
         citation: 0,
-        pages: "p. 133",
+        pages: "pp. 133, 139–140",
     }],
     provenance: "measured by the expected order figures against main fae6bd1e on tune, 975 pieces: an acceptable whole \
                  reading first at 74.7% of the music against 74.1%, among the first two at 82.1% against 81.9%, the \
                  chord alone first at 82.7% against 82.2%, and 0.602 poor readings before the first acceptable one a \
                  moment against 0.613; every expected figure better or unchanged in every set and collection but one, \
                  the key alone first in the first movements of Beethoven's sonatas, 0.03 points lower; the readings \
-                 offered the same at every moment",
+                 offered the same at every moment. A pedal six-four not listed later: FIGURES; SAMPLE",
 };
 
 /// A root close to the root of the chord heard just before, counted in fifths.
@@ -423,6 +429,10 @@ pub struct Standing {
     /// Whether the reading's chord is a triad over its fifth (`SIX_FOUR`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_six_four: bool,
+    /// Whether that six-four is a pedal one, over a bass that stays from a triad in root position on it
+    /// (`pedal::pedal_six_fours`); it does not come later (`SIX_FOUR`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_pedal: bool,
     /// The natural logarithm of the probability of the likeliest analysis of the music heard that puts the
     /// reading's key at the moment's bar (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -717,17 +727,24 @@ fn departures(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> Vec<
         .collect()
 }
 
-/// What a moment's readings are compared on: the notes of its beat, the fit of each key to the music heard, and the
-/// chords heard before the moment's chords.
+/// What a moment's readings are compared on: the notes of its beat, the fit of each key to the music heard, the
+/// chords heard before the moment's chords, and the triads that are pedal six-fours at the moment, by the pitch class of
+/// their root (`pedal::pedal_six_fours`).
 pub struct Moment {
     pub notes: BeatNotes,
     pub keys: KeyFits,
     pub before: ChordsBefore,
+    pub pedals: Vec<(u8, Quality)>,
 }
 
 impl Moment {
     pub fn of(heard: &Heard) -> Moment {
-        Moment { notes: BeatNotes::of(heard), keys: KeyFits::of(heard), before: ChordsBefore::of(heard) }
+        Moment {
+            notes: BeatNotes::of(heard),
+            keys: KeyFits::of(heard),
+            before: ChordsBefore::of(heard),
+            pedals: pedal::pedal_six_fours(&heard.slices()[..=heard.now()]),
+        }
     }
 }
 
@@ -996,12 +1013,13 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
     }
 }
 
-/// Finds whether the reading's chord is a triad over its fifth: the finding and the quantity by which `SIX_FOUR`
-/// decides, from the same code.
-pub fn six_four(label: &Label) -> Standing {
+/// Finds whether the reading's chord is a triad over its fifth, and whether it is one of `pedals`, the pedal six-fours at
+/// the moment: the finding and the quantity by which `SIX_FOUR` decides, from the same code.
+pub fn six_four(pedals: &[(u8, Quality)], label: &Label) -> Standing {
     let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
     let is_six_four = matches!(members[..], [_, _, fifth] if fifth == pitch_class(label.bass()));
-    Standing { comparison: SIX_FOUR.id, kind: "six_four", is_six_four, ..Standing::default() }
+    let is_pedal = is_six_four && pedals.contains(&(pitch_class(label.root), label.quality));
+    Standing { comparison: SIX_FOUR.id, kind: "six_four", is_six_four, is_pedal, ..Standing::default() }
 }
 
 /// Finds the root of the chord heard just before the reading's chord that lies closest to its root, and how many
@@ -1042,7 +1060,7 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
         key_fit(&moment.keys, label),
         nonchord_tones(&moment.notes, label),
         complete(&moment.notes, label),
-        six_four(label),
+        six_four(&moment.pedals, label),
         progression(&moment.before, label),
         bass(&moment.notes, label),
     ]
@@ -1054,7 +1072,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
         // A key in which the music last closed comes just before the key whose place it takes.
         (_, Some(x), Some(y)) => y.total_cmp(&x).then(a.displaces.is_none().cmp(&b.displaces.is_none())),
         ("complete", ..) => (a.missing.len() + a.not_counted()).cmp(&(b.missing.len() + b.not_counted())),
-        ("six_four", ..) => a.is_six_four.cmp(&b.is_six_four),
+        ("six_four", ..) => (a.is_six_four && !a.is_pedal).cmp(&(b.is_six_four && !b.is_pedal)),
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         // A reading with no chord heard before it comes after those with one.
         ("progression", ..) => a.fifths.unwrap_or(u32::MAX).cmp(&b.fifths.unwrap_or(u32::MAX)),
@@ -1180,7 +1198,7 @@ mod tests {
     fn the_chord_tones_decide_before_the_key() {
         let notes = BeatNotes::of_notes(&[tpc("F#"), tpc("A"), tpc("D")]);
         let fits = KeyFits::of_segments(&[1 << pitch_class(tpc("G")) | 1 << pitch_class(tpc("D"))], 0);
-        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default(), pedals: vec![] };
         let five = label("D", Quality::Major, "F#");
         let four = label("C", Quality::Major, "E");
         let in_d =
@@ -1197,7 +1215,7 @@ mod tests {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits =
             KeyFits::of_segments(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default(), pedals: vec![] };
         let one = label("G", Quality::Major, "G");
         let six_seven = label("E", Quality::MinorSeventh, "G");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six_seven));
@@ -1218,7 +1236,7 @@ mod tests {
     fn a_six_four_comes_after_a_chord_in_a_stable_position() {
         let notes = BeatNotes::of_notes(&[tpc("D"), tpc("G"), tpc("A")]);
         let fits = KeyFits::of_segments(&[1 << pitch_class(tpc("D"))], 0);
-        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default(), pedals: vec![] };
         let five = standings(&moment, &label("D", Quality::Major, "D"));
         let six_four = standings(&moment, &label("G", Quality::Major, "D"));
         assert!(six_four[4].is_six_four && !five[4].is_six_four);
@@ -1226,6 +1244,22 @@ mod tests {
         assert_eq!(deciding(&five, &six_four).map(|s| s.comparison), Some(SIX_FOUR.id));
         let six = standings(&moment, &label("B", Quality::Minor, "D"));
         assert!(!six[4].is_six_four);
+    }
+
+    /// Bach's Prelude in A minor (Well-Tempered Clavier I, no. 20), m. 14: F and A over a C that stays from a triad on it.
+    /// IV⁶₄ in C is a pedal six-four, so it is not listed later than IV⁶, and comes before a six-four that is not one.
+    #[test]
+    fn a_pedal_six_four_does_not_come_later() {
+        let four_six = label("F", Quality::Major, "A");
+        let pedal = label("F", Quality::Major, "C");
+        let other = label("F", Quality::Minor, "C");
+        let pedals = [(pitch_class(tpc("F")), Quality::Major)];
+        let stand = |l: &Label| six_four(&pedals, l);
+        assert!(stand(&pedal).is_six_four && stand(&pedal).is_pedal);
+        assert!(!stand(&four_six).is_pedal && !stand(&other).is_pedal);
+        assert_eq!(prefers(&stand(&pedal), &stand(&four_six)), std::cmp::Ordering::Equal);
+        assert_eq!(prefers(&stand(&pedal), &stand(&other)), std::cmp::Ordering::Less);
+        assert_eq!(prefers(&six_four(&[], &four_six), &six_four(&[], &pedal)), std::cmp::Ordering::Less);
     }
 
     /// A reading of G major heard after a chord on D, one fifth away, comes before a reading of E minor heard after a
@@ -1273,7 +1307,7 @@ mod tests {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits =
             KeyFits::of_segments(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default(), pedals: vec![] };
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six));
@@ -1439,7 +1473,7 @@ mod tests {
         let sounding = [tpc("A"), tpc("C#"), tpc("E"), tpc("G#")];
         let fits =
             || KeyFits::of_segments(&[sounding.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = |notes| Moment { notes, keys: fits(), before: ChordsBefore::default() };
+        let moment = |notes| Moment { notes, keys: fits(), before: ChordsBefore::default(), pedals: vec![] };
         let one = label("A", Quality::Major, "A");
         let one_seven = label("A", Quality::MajorSeventh, "A");
         for notes in [
@@ -1488,7 +1522,7 @@ mod tests {
         let notes = BeatNotes::with_unconvincing(&sounding, &[tpc("C"), tpc("G"), tpc("Bb")]);
         let fits =
             KeyFits::of_segments(&[sounding.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let moment = Moment { notes, keys: fits, before: ChordsBefore::default(), pedals: vec![] };
         let b_flat = Key::new(tpc("Bb"), Mode::Major);
         let of = |root: &str, quality, bass: &str| {
             Label::new(b_flat, None, Chord::new(tpc(root), quality), tpc(bass))

@@ -186,13 +186,13 @@ test("says nothing of the chord before where the comparisons before decide", () 
 });
 
 /** An offer of `figure` in G alike on the notes, the key and how many of its chord's notes sound. */
-function positioned(figure: string, is_six_four?: boolean): JointOffer {
+function positioned(figure: string, is_six_four?: boolean, is_pedal?: boolean): JointOffer {
   return offer("G", figure, {
     order: [
       { comparison: "order.chord_tones", kind: "chord_tones", notes: ["D", "G"], outside: [] },
       { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
       { comparison: "order.complete", kind: "complete", missing: ["B"] },
-      { comparison: "order.six_four", kind: "six_four", is_six_four },
+      { comparison: "order.six_four", kind: "six_four", is_six_four, is_pedal },
     ],
   });
 }
@@ -204,6 +204,16 @@ test("says that a six-four comes later where that decides", () => {
     "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G.",
   );
   expect(texts[3]).toBe("Ranked first, V in G and I in G, equally likely; second, I⁶₄ in G.");
+});
+
+test("says that a pedal six-four does not come later where another six-four does", () => {
+  const texts = textsOf([positioned("IV64", true, true), positioned("I64", true)]);
+  expect(texts[2]).toBe(
+    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G. IV⁶₄ in G does not, since it is a pedal six-four: its bass stays from a triad in root position on the same note.",
+  );
+  expect(texts[3]).toBe("Ranked first, IV⁶₄ in G; second, I⁶₄ in G.");
+  const alike = textsOf([positioned("IV64", true, true), positioned("IV6")]);
+  expect(alike.some((text) => text.includes("six-four"))).toBe(false);
 });
 
 /**
