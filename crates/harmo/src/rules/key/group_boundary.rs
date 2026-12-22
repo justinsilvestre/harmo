@@ -20,7 +20,7 @@
 use crate::score::slicing::Slice;
 
 /// How far past the slice it judges a rule may hear, in quarter notes.
-const LOOK_AHEAD: f64 = 2.0;
+pub const LOOK_AHEAD: f64 = 2.0;
 const EPSILON: f64 = 1e-6;
 
 /// Reports whether a new group is heard to begin at the slice: a note is struck there after a fermata, or after a
