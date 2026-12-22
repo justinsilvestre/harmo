@@ -355,7 +355,7 @@ pub const BASS: Comparison = Comparison {
 pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, PROGRESSION, BASS];
 
 /// What a comparison found in one reading.
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct Standing {
     /// The comparison's id.
     pub comparison: &'static str,
@@ -876,20 +876,10 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
     Standing {
         comparison: KEY_FIT.id,
         kind: "key_fit",
-        notes: vec![],
-        is_part: false,
-        outside: vec![],
-        apparent: vec![],
-        decorating: vec![],
-        is_apart: false,
-        missing: vec![],
         fit: Some(keys.fits[displaced.unwrap_or(key)]),
         displaces: displaced.map(|other| key_name(other, label.key.tonic)),
         segments: Some(keys.segments),
-        before: None,
-        fifths: None,
-        lowest: None,
-        bass: None,
+        ..Standing::default()
     }
 }
 
@@ -939,14 +929,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
         is_apart: apparent.is_apart,
-        missing: vec![],
-        fit: None,
-        displaces: None,
-        segments: None,
-        before: None,
-        fifths: None,
-        lowest: None,
-        bass: None,
+        ..Standing::default()
     }
 }
 
@@ -958,20 +941,8 @@ pub fn nonchord_tones(notes: &BeatNotes, label: &Label) -> Standing {
     Standing {
         comparison: NONCHORD_TONES.id,
         kind: "nonchord_tones",
-        notes: vec![],
-        is_part: false,
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
-        apparent: vec![],
-        decorating: vec![],
-        is_apart: false,
-        missing: vec![],
-        fit: None,
-        displaces: None,
-        segments: None,
-        before: None,
-        fifths: None,
-        lowest: None,
-        bass: None,
+        ..Standing::default()
     }
 }
 
@@ -984,20 +955,11 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
     Standing {
         comparison: COMPLETE.id,
         kind: "complete",
-        notes: vec![],
-        is_part: false,
-        outside: vec![],
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
         is_apart: apparent.is_apart,
         missing: missing.map(crate::pitch::tpc_name).collect(),
-        fit: None,
-        displaces: None,
-        segments: None,
-        before: None,
-        fifths: None,
-        lowest: None,
-        bass: None,
+        ..Standing::default()
     }
 }
 
@@ -1008,20 +970,9 @@ pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
     Standing {
         comparison: PROGRESSION.id,
         kind: "progression",
-        notes: vec![],
-        is_part: false,
-        outside: vec![],
-        apparent: vec![],
-        decorating: vec![],
-        is_apart: false,
-        missing: vec![],
-        fit: None,
-        displaces: None,
-        segments: None,
         before: closest.map(|(root, _)| crate::pitch::tpc_name(root)),
         fifths: closest.map(|(_, fifths)| fifths),
-        lowest: None,
-        bass: None,
+        ..Standing::default()
     }
 }
 
@@ -1031,20 +982,9 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
     Standing {
         comparison: BASS.id,
         kind: "bass",
-        notes: vec![],
-        is_part: false,
-        outside: vec![],
-        apparent: vec![],
-        decorating: vec![],
-        is_apart: false,
-        missing: vec![],
-        fit: None,
-        displaces: None,
-        segments: None,
-        before: None,
-        fifths: None,
         lowest: notes.lowest.map(crate::pitch::tpc_name),
         bass: Some(crate::pitch::tpc_name(label.bass())),
+        ..Standing::default()
     }
 }
 
