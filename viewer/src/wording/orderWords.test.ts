@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import type { JointOffer, Standing } from "../analysisDocument";
+import type { ChordInKey, JointOffer, Standing } from "../analysisDocument";
 import { offer } from "../testing/documentBuilders";
 import type { ExplanationInput } from "./explanationTypes";
 import { orderSection } from "./orderWords";
@@ -94,44 +94,67 @@ test("says which keys fit the bars heard best where readings take in as many not
   expect(textsOf(offers)).toEqual([
     "On this beat F♯, A and D sound.",
     "Heard as V in G, VII in e, I in D or I⁷ in D, A is a note outside the chord.",
-    "Among readings that take in as many notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that sound complete on its beats, and letting the key change only where these give strong reason, G major fits best, then E minor and D major, in that order.",
+    "Among readings that take in as many notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that come in on its beats, and letting the key change only where these give strong reason, G major fits best, then E minor and D major, in that order.",
     "Ranked first, V in G; second, VII in e; third, I in D and I⁷ in D, equally likely.",
     "Readings that share a rank take in as many of these notes, in keys that fit equally well, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
 });
 
-/** An offer of `figure` in `key` that hears D major and F♯ major on the beats of its half bar as `chords` and `foreign`. */
-function withChords(key: string, fit: number, chords: string[], foreign?: number): JointOffer {
+/** An offer of V in `key` that hears `chords` come in around the moment. */
+function withChords(key: string, fit: number, chords: ChordInKey[]): JointOffer {
   return offer(key, "V", {
     order: [
       { comparison: "order.chord_tones", kind: "chord_tones", notes: NOTES, outside: [] },
-      {
-        comparison: "order.key_fit",
-        kind: "key_fit",
-        fit,
-        segments: [1, 1],
-        chords,
-        foreign_chords: foreign,
-      },
+      { comparison: "order.key_fit", kind: "key_fit", fit, segments: [1, 1], chords },
     ],
   });
 }
 
-test("says what the chords of the half bar are in each key", () => {
+test("says what the chord heard is in each key by its pull to the tonic", () => {
+  const notes = ["G", "B", "D"];
+  const leadingTone = { leading_tone: "B", member: "third" } as const;
   const offers = [
-    withChords("G", -10, ["V7", "V/iii"]),
-    withChords("C", -14, ["V7/V"], 1),
-    withChords("Eb", -20, [], 2),
+    withChords("C", -10, [{ notes, figure: "V", place: "pulling", ...leadingTone }]),
+    withChords("G", -14, [{ notes, figure: "I", place: "tonic" }]),
+    withChords("D", -20, [{ notes, figure: "IV", place: "neutral" }]),
   ];
   expect(textsOf(offers)).toContain(
-    "The chords that sound complete on the beats of this half bar (or bar) are V⁷ and V/iii in G major; V⁷/V and a foreign chord in C major; and foreign to E♭ major.",
+    "The chord heard here is G–B–D. In C major it is V, whose third, B, is unsettled and pulls to C; in G major it is I, where the pull comes to rest; in D major it is IV, which lacks the leading tone.",
   );
 });
 
-test("says what the only chord of the half bar is in each key", () => {
-  const offers = [withChords("G", -10, ["V"]), withChords("C", -14, ["V/V"])];
+test("says what several chords heard are in each key", () => {
+  const [em, d7] = [
+    ["E", "G", "B"],
+    ["D", "F#", "A", "C"],
+  ];
+  const settled = { leading_tone: "B", member: "fifth" } as const;
+  const offers = [
+    withChords("C", -10, [
+      { notes: em!, figure: "iii", place: "settled", ...settled },
+      { notes: d7!, figure: "V7/V", place: "applied" },
+    ]),
+    withChords("F", -14, [
+      { notes: em!, place: "foreign" },
+      { notes: d7!, figure: "V7/ii", place: "applied" },
+    ]),
+    withChords("D", -20, [
+      { notes: em!, figure: "ii", place: "neutral" },
+      { notes: d7!, figure: "IV", place: "neutral" },
+    ]),
+  ];
   expect(textsOf(offers)).toContain(
-    "The chord that sounds complete on the beats of this half bar (or bar) is V in G major and V/V in C major.",
+    "The chords heard here are E–G–B and D–F♯–A–C. In C major they are iii, whose fifth, B, is settled and hardly pulls to C, and V⁷/V, which pulls to another chord than the tonic; in F major they are a foreign chord, and V⁷/ii, which pulls to another chord than the tonic; in D major they are ii and IV, which lack the leading tone.",
+  );
+});
+
+test("says where the music is resolving into a key that comes before one that fits it better", () => {
+  const resolving = keyed("C", "V", -14);
+  resolving.order![1]!.resolves_before = "G";
+  const texts = textsOf([resolving, keyed("G", "I", -10)]);
+  expect(texts[2]).toContain("G major fits best.");
+  expect(texts[3]).toBe(
+    "The music is resolving into C major: of C major and G major, C major is the one whose dominant is next heard to go to its tonic, and the last note that belongs to only one of them belongs to it. So C major comes just before G major, though G major fits the music heard so far better.",
   );
 });
 

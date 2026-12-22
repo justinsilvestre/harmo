@@ -14,13 +14,13 @@ fn set(tonic: u8, steps: &[u8]) -> u16 {
 }
 
 /// The pitch classes a key itself uses, its scale or, in minor, its harmonic scale. `key` as `key_index` numbers it.
-fn scale(key: usize) -> u16 {
+pub fn scale(key: usize) -> u16 {
     set((key / 2) as u8, &SCALES[key % 2])
 }
 
 /// Whether two different keys are closely related: "if there is a difference of no more than one sharp or flat in their
 /// key signatures" (Kostka, Payne and Almén 2023, p. 300).
-fn are_closely_related(a: usize, b: usize) -> bool {
+pub fn are_closely_related(a: usize, b: usize) -> bool {
     // The tonic of the major key with the same signature, counted in fifths.
     let signature = |key: usize| ((key / 2 + if key % 2 == 1 { 3 } else { 0 }) * 7) % 12;
     let apart = (signature(a) + 12 - signature(b)) % 12;

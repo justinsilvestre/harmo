@@ -15,11 +15,14 @@
 mod chords;
 mod closes;
 mod pedal;
+mod resolution;
 
+use self::chords::ChordInKey;
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
 use crate::pitch::{Tpc, pitch_class};
+use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::rules::sources::{
     ALDWELL_SCHACHTER_CADWALLADER_2019, KOSTKA_PAYNE_ALMEN_2023, KRUMHANSL_1990, TEMPERLEY_2001,
     TEMPERLEY_2007,
@@ -224,20 +227,26 @@ pub const KEY_FIT: Comparison = Comparison {
               an even number of beats and more than two, else the bar), takes the pitch classes present in each, and \
               of the analyses that give each segment a key, those that put the reading's key at the moment's \
               segment are compared by the likeliest among them. A key's profile gives the probability of each scale \
-              degree being present in a segment (the Kostka-Payne profiles). The chords that sound count too: each triad \
-              or seventh chord whose members, and no other notes, sound at a slice that begins on a beat counts once in a \
-              segment, a triad and its seventh chord as one, and multiplies the probability of the segment in a key by the \
-              share of the chords in music in a key of that mode that stand on its degree (Budge's count). A chord with \
-              a note outside the key that is the dominant or leading-tone chord of a major or minor triad of the key \
-              counts by the share of that triad times that of V or VII, and any other by what the shares of the seven \
-              degrees leave. The key stays the same from one \
+              degree being present in a segment (the Kostka-Payne profiles). The chords count too, on each beat where one comes in: the \
+              triad or seventh chord that sounds complete there, once any notes that lean on others have moved on by step \
+              within the beat over the same bass; a chord that goes on, or is struck again, says nothing new. A chord speaks \
+              for a key by its pull to the tonic, a third as much for each step it lies further from it: the tonic triad, \
+              where the pull comes to rest; one step, a chord of the key in which the leading tone is unsettled, as a \
+              third, a seventh or part of a tritone (V, V⁷, vii°); two, a chord of the key without the leading tone (ii, IV, \
+              vi); three, one where it is settled, the fifth of the chord (iii). The dominant or leading-tone chord of a \
+              major or minor triad of the key lies a step beyond that triad, and any other chord a step beyond the \
+              farthest of these. The key stays the same from one \
               segment to the next with probability .998 and moves to each other key with probability .002/23. A key \
               in which the music has closed comes just before the key closely related to it that would come first by \
               that model, where the close is the last heard in either key up to the moment, holds a note foreign to \
               the other key, and has been followed only by notes of its own key, the scale or, in minor, the harmonic \
               scale. A close is a dominant, three or more notes of V⁷ with its root and the leading tone, that \
               moves to its tonic triad, both in root position, the tonic arriving at the start of a half bar or bar. \
-              Two keys are closely related where their key signatures differ by no more than one sharp or flat.",
+              In the same way a key into which \
+              the music is resolving comes just before the first of the keys closely related to it that would come before it: of \
+              the two, its dominant is the next heard to reach its tonic, up to the end of the moment's phrase as far as heard, \
+              and the last note that belongs to only one of them, passing and neighbour notes aside, belongs to it, both at \
+              the moment and at the end of what is heard. Two keys are closely related where their key signatures differ by no more than one sharp or flat.",
     citations: &[
         Citation {
             source: TEMPERLEY_2007,
@@ -254,7 +263,8 @@ pub const KEY_FIT: Comparison = Comparison {
         },
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
-            locator: "p. 145 (the authentic cadence, \"a tonic triad preceded by some form of V or vii°\", most final \
+            locator: "p. 98 (\"The ultimate harmonic goal of any tonal piece is the tonic triad\"); p. 101 (iii, \"far removed \
+                      from the tonic triad\"); p. 145 (the authentic cadence, \"a tonic triad preceded by some form of V or vii°\", most final \
                       \"with both the V and I in root position\"); p. 299 (what convinces the listener of a new key, \
                       among it \"the consistent use of accidentals that distinguish the second key from the first \
                       key\"); p. 300 (closely related keys); pp. 256–257 (\"only major and minor triads can be \
@@ -263,9 +273,16 @@ pub const KEY_FIT: Comparison = Comparison {
         },
         Citation {
             source: KRUMHANSL_1990,
-            locator: "pp. 180–181 (Budge's count of nearly 66,000 chords of the eighteenth and nineteenth centuries, \
-                      table 7.9: \"In compositions in both major and minor keys, the I chord was the most frequent, \
-                      followed by the V chord, then the IV, II, VI, VII, and, finally, the III chord\")",
+            locator: "p. 56 (overtones taken to weaken as 1, 1/2, 1/3, after Hutchinson and Knopoff: the root of the \
+                      dominant is the third overtone of the tonic; that each further step weighs as much is our inference)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
+                      (in iii the leading tone lies a fifth above the bass, \"an exceptionally stable interval. This \
+                      stability helps to diminish the intense upward drive of 7\"); p. 127 (\"the ear tends to hear the \
+                      repeated chord as an extension of the preceding one\"); p. 252 (the return from the key of the \
+                      dominant, by restoring the fourth degree); pp. 184, 376 (accented notes that move on by step)",
         },
     ],
     principles: &[
@@ -279,10 +296,12 @@ pub const KEY_FIT: Comparison = Comparison {
         },
         Principle {
             about: "chords",
-            text: "Most chords in a piece are the tonic or the dominant of its key, and the others are much less common, \
-                   so a chord speaks most for the keys in which it is one of these two.",
-            citation: 3,
-            pages: "pp. 180–181",
+            text: "The leading tone pulls to the tonic where it is unsettled in its chord, as the third of the dominant or \
+                   part of a tritone, and comes to rest in the tonic triad. As the fifth of its chord it is settled and hardly \
+                   pulls. So a chord speaks most for the key in which it is the tonic, then for one in which it pulls to the \
+                   tonic.",
+            citation: 4,
+            pages: "pp. 31, 270",
         },
         Principle {
             about: "closed",
@@ -291,6 +310,13 @@ pub const KEY_FIT: Comparison = Comparison {
                    closely related key better.",
             citation: 2,
             pages: "pp. 145, 299–300",
+        },
+        Principle {
+            about: "resolving",
+            text: "What tells two related keys apart is the note that belongs to only one of them, and which of their dominants \
+                   goes to its tonic. Where both point to the same key, listeners hear the music resolving into it.",
+            citation: 2,
+            pages: "pp. 145, 299",
         },
     ],
     provenance: "measured by the order figures against order.chord_tones alone on tune, 975 pieces: an acceptable \
@@ -305,7 +331,12 @@ pub const KEY_FIT: Comparison = Comparison {
                  89.91%, every expected figure better or unchanged in every set and collection; the chords heard, \
                  against main 1e54f96e: an acceptable whole reading first at 76.59% against 75.92%, the key \
                  alone first at 91.36% against 90.26%, every expected figure better or unchanged in every set and \
-                 collection; the readings offered the same at every moment",
+                 collection; the readings offered the same at every moment; \
+                 the chords by their pull to the tonic in place of a count of how common they are, and the key the music \
+                 is resolving into, against main 679a59c6: an acceptable whole reading first at 77.13% against 77.09%, \
+                 the key alone first at 91.58% against 91.46%; three collections lose a little on other figures; in a \
+                 blind sample of 30 places, two judges each, the reading put first was more apt than the one displaced \
+                 at 9, less apt at 9 and alike at 9",
 };
 
 /// Notes outside the chord that behave as nonchord tones: weak, or moving on by step.
@@ -649,23 +680,27 @@ pub struct Standing {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_pedal: bool,
     /// The natural logarithm of the probability of the likeliest analysis of the music heard that puts the
-    /// reading's key at the moment's bar (`KEY_FIT`).
+    /// reading's key at the moment's segment (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fit: Option<f64>,
-    /// The closely related key whose place, and `fit`, the reading's key takes, since the music last closed in the
-    /// reading's key (`closes::displaced`; `KEY_FIT`).
+    /// How many of the 24 keys come before the reading's (`KeyFits::compare`; `KEY_FIT`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key_rank: Option<usize>,
+    /// The closely related key just before which the reading's key comes, since the music last closed in the reading's key
+    /// (`closes::displaced`; `KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub displaces: Option<String>,
+    /// The closely related key just before which the reading's key comes, since the music is resolving into the reading's key
+    /// (`resolution::resolving`; `KEY_FIT`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resolves_before: Option<String>,
     /// The segments heard that the analysis takes in, the moment's segment first counted from 1 (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub segments: Option<(usize, usize)>,
-    /// The chords heard in the moment's segment that belong to the reading's key or are applied to a chord of it, as
-    /// Roman numerals in root position, in the order heard (`chords::figure`; `KEY_FIT`).
+    /// What the chords that come in in the moment's segment, or else the last before it, are in the reading's key, in the order
+    /// heard (`chords::in_key`; `KEY_FIT`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub chords: Vec<String>,
-    /// How many chords heard in the moment's segment are neither (`KEY_FIT`).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub foreign_chords: Option<usize>,
+    pub chords: Vec<ChordInKey>,
     /// The note by which the reading's chord is placed (`NEAR_TONIC`): its root, or where a member lies outside the key
     /// (`is_chromatic`), the member that lies farthest from the tonic of the key.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1191,7 +1226,7 @@ static PROFILE_LOGS: std::sync::LazyLock<[[(f64, f64); 12]; KEYS]> = std::sync::
 pub struct Segment {
     /// The pitch classes present, as a bit set.
     present: u16,
-    /// The chords that sound complete, in the order first heard (`chords::hear`).
+    /// The chords that come in, in order (`chords::heard`).
     chords: Vec<Chord>,
 }
 
@@ -1199,29 +1234,34 @@ pub struct Segment {
 /// key at the moment's segment (Temperley 2007, pp. 83–89): a segment is "the shortest metrical unit that was greater
 /// than 1 second" (p. 84), taken here, with no tempo given, as the unit above the beat: the half bar where a bar has
 /// an even number of beats and more than two (above `BEAT_LEVEL`), else the bar. A key generates the pitch classes
-/// present in a segment with the probabilities of its profile (eq. 6.3), and each chord heard in it with the share such
-/// chords have in the key (`chords::log_share`), and stays from one segment to the next with probability `STAY`. The
+/// present in a segment with the probabilities of its profile (eq. 6.3), and each chord that comes in with a weight by its
+/// steps from the tonic (`chords::log_weight`), and stays from one segment to the next with probability `STAY`. The
 /// analysis takes in the segments heard up to the report point, the last only so far.
 pub struct KeyFits {
     fits: [f64; KEYS],
     /// For each key, the closely related key just before which it comes, since the music last closed in it
     /// (`closes::displaced`).
-    displaced: [Option<usize>; KEYS],
+    closed: [Option<usize>; KEYS],
+    /// For each key, the closely related key just before which it comes, since the music is resolving into it
+    /// (`resolution::resolving`).
+    resolving: [Option<usize>; KEYS],
     segments: (usize, usize),
-    /// The chords heard in the moment's segment.
+    /// The chords that come in in the moment's segment, or where none does, the last before it.
     chords: Vec<Chord>,
 }
 
 impl KeyFits {
     pub fn of(heard: &Heard) -> KeyFits {
         crate::engine::unscored::touched("key fit");
-        KeyFits::of_slices(heard.slices(), heard.now())
+        KeyFits::of_slices(heard.slices(), heard.now(), phrase_end(heard))
     }
 
-    /// The fits given the slices heard, the moment's slice being `now`.
-    fn of_slices(slices: &[Slice], now: usize) -> KeyFits {
+    /// The fits given the slices heard, the moment's slice being `now` and the last of its phrase `end`.
+    fn of_slices(slices: &[Slice], now: usize, end: usize) -> KeyFits {
         let mut segments: Vec<Segment> = Vec::new();
         let mut at = 0;
+        let chords = chords::heard(slices);
+        let mut coming = chords.iter().peekable();
         for (index, slice) in slices.iter().enumerate() {
             if index == 0 || slice.measure != slices[index - 1].measure || slice.metric_level > BEAT_LEVEL {
                 segments.push(Segment::default());
@@ -1233,10 +1273,17 @@ impl KeyFits {
             for note in &slice.notes {
                 segment.present |= 1 << pitch_class(note.tpc);
             }
-            chords::hear(&mut segment.chords, slice);
+            segment.chords.extend(coming.next_if(|heard| heard.slice == index).map(|heard| heard.chord));
         }
-        let fits = KeyFits::of_segments(&segments, at);
-        KeyFits { displaced: closes::displaced(&slices[..=now], &fits.fits), ..fits }
+        let mut keys = KeyFits::of_segments(&segments, at);
+        if keys.chords.is_empty() {
+            keys.chords =
+                segments[..at].iter().rev().find_map(|s| s.chords.last()).copied().into_iter().collect();
+        }
+        keys.closed = closes::displaced(&slices[..=now], &keys.fits);
+        let is_before = |a: usize, b: usize| keys.compare(a, b).is_lt();
+        keys.resolving = resolution::resolving(slices, (now, end), &chords, is_before);
+        keys
     }
 
     /// The fits given what is heard in each segment, the moment's segment being `at`.
@@ -1251,7 +1298,7 @@ impl KeyFits {
                         if segment.present & (1 << pc) != 0 { is } else { is_not }
                     })
                     .sum();
-                segment.chords.iter().fold(notes, |sum, &chord| sum + chords::log_share(chord, key))
+                segment.chords.iter().fold(notes, |sum, &chord| sum + chords::log_weight(chord, key))
             })
         };
         let step = |before: &[f64; KEYS], here: &[f64; KEYS]| -> [f64; KEYS] {
@@ -1270,28 +1317,57 @@ impl KeyFits {
         }
         KeyFits {
             fits: std::array::from_fn(|key| forward[key] + backward[key]),
-            displaced: [None; KEYS],
+            closed: [None; KEYS],
+            resolving: [None; KEYS],
             segments: (at + 1, segments.len()),
             chords: segments[at].chords.clone(),
         }
     }
+
+    /// Which of two keys comes first: the likelier, but a key into which the music is resolving, or else in which it last
+    /// closed, just before the key it displaces.
+    fn compare(&self, a: usize, b: usize) -> std::cmp::Ordering {
+        // Where a key comes: at the place of the key it displaces, and there before it.
+        let closing = |key: usize| (self.fits[self.closed[key].unwrap_or(key)], self.closed[key].is_none());
+        let place = |key: usize| {
+            let (fit, is_likelier) = closing(self.resolving[key].unwrap_or(key));
+            (fit, is_likelier, self.resolving[key].is_none())
+        };
+        let (a, b) = (place(a), place(b));
+        b.0.total_cmp(&a.0).then((a.1, a.2).cmp(&(b.1, b.2)))
+    }
+
+    /// The place of a key in the order (`compare`): the number of keys that come before it.
+    fn rank(&self, key: usize) -> usize {
+        (0..KEYS).filter(|&other| self.compare(other, key).is_lt()).count()
+    }
 }
 
-/// Finds how likely the analysis of the music heard that puts the reading's key at the moment's segment is: the finding
-/// and the quantity by which `KEY_FIT` decides, from the same code.
+/// The last slice heard of the moment's phrase: the one before the next slice at which a new group is heard to begin
+/// (`begins_group`), once the music heard reaches as far past it as that is judged. A chord that ends a phrase is judged by
+/// what leads to it, not by what the next phrase does with it.
+fn phrase_end(heard: &Heard) -> usize {
+    let slices = heard.slices();
+    let is_judged = |at: usize| heard.is_over() || slices[at].start + LOOK_AHEAD <= heard.end() + 1e-6;
+    (heard.now() + 1..slices.len())
+        .find(|&at| is_judged(at) && begins_group(slices, at))
+        .map_or(heard.last(), |at| at - 1)
+}
+
+/// Finds how likely the analysis of the music heard that puts the reading's key at the moment's segment is, and where the
+/// key comes among all keys: the finding and the quantity by which `KEY_FIT` decides, from the same code.
 pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
     let key = key_index(pitch_class(label.key.tonic), label.key.mode);
-    let displaced = keys.displaced[key];
-    let chords: Vec<String> =
-        keys.chords.iter().filter_map(|&chord| chords::figure(chord, label.key)).collect();
+    let name = |other: usize| key_name(other, label.key.tonic);
     Standing {
         comparison: KEY_FIT.id,
         kind: "key_fit",
-        fit: Some(keys.fits[displaced.unwrap_or(key)]),
-        displaces: displaced.map(|other| key_name(other, label.key.tonic)),
+        fit: Some(keys.fits[key]),
+        key_rank: Some(keys.rank(key)),
+        displaces: keys.closed[key].map(name),
+        resolves_before: keys.resolving[key].map(name),
         segments: Some(keys.segments),
-        foreign_chords: Some(keys.chords.len() - chords.len()).filter(|&count| count > 0),
-        chords,
+        chords: keys.chords.iter().map(|&chord| chords::in_key(chord, label.key)).collect(),
         ..Standing::default()
     }
 }
@@ -1563,16 +1639,15 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
 
 /// Which of two standings on one comparison it prefers: `Less` where the first comes first.
 fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
-    match (a.kind, a.fit, b.fit) {
-        // A key in which the music last closed comes just before the key whose place it takes.
-        (_, Some(x), Some(y)) => y.total_cmp(&x).then(a.displaces.is_none().cmp(&b.displaces.is_none())),
-        ("complete", ..) => a.missing_members().cmp(&b.missing_members()),
-        ("six_four", ..) => (a.is_six_four && !a.is_pedal).cmp(&(b.is_six_four && !b.is_pedal)),
-        ("essential_notes", ..) => a.leaves_essential_notes().cmp(&b.leaves_essential_notes()),
-        ("position", ..) => a.is_inverted.cmp(&b.is_inverted),
-        ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
-        ("near_tonic", ..) => a.fifths.cmp(&b.fifths),
-        ("nonchord_tones", ..) => a.outside.len().cmp(&b.outside.len()),
+    match a.kind {
+        "key_fit" => a.key_rank.cmp(&b.key_rank),
+        "complete" => a.missing_members().cmp(&b.missing_members()),
+        "six_four" => (a.is_six_four && !a.is_pedal).cmp(&(b.is_six_four && !b.is_pedal)),
+        "essential_notes" => a.leaves_essential_notes().cmp(&b.leaves_essential_notes()),
+        "position" => a.is_inverted.cmp(&b.is_inverted),
+        "bass" => on_the_bass(b).cmp(&on_the_bass(a)),
+        "near_tonic" => a.fifths.cmp(&b.fifths),
+        "nonchord_tones" => a.outside.len().cmp(&b.outside.len()),
         _ => a.outside_chord().cmp(&b.outside_chord()),
     }
 }
@@ -2417,42 +2492,106 @@ mod tests {
         chords.iter().enumerate().map(slice).collect()
     }
 
-    /// G, B and D on both beats of a half bar count as one chord, also where F joins them on the second.
-    #[test]
-    fn a_chord_and_its_seventh_count_once_in_a_segment() {
-        let heard = |names: &[&str]| KeyFits::of_slices(&beats(names), 0).chords;
-        assert_eq!(heard(&["G B D", "B D G"]), [Chord::new(tpc("G"), Quality::Major)]);
-        assert_eq!(heard(&["G B D", "G B D F"]), [Chord::new(tpc("G"), Quality::Major)]);
-        assert_eq!(heard(&["G B D", "C E G"]).len(), 2);
+    /// The chords that come in in the first half bar, by their notes.
+    fn chords_heard(slices: &[Slice]) -> Vec<String> {
+        let named = |chord: &Chord| chord.members().map(crate::pitch::tpc_name).collect::<Vec<_>>().join(" ");
+        KeyFits::of_slices(slices, 0, slices.len() - 1).chords.iter().map(named).collect()
     }
 
-    /// G⁷ on the second beat of a half bar multiplies the probability of C major by the share of V; off the beat, only its
+    /// G, B and D on both beats of a half bar count as one chord, also where F joins them on the second.
+    #[test]
+    fn a_chord_that_goes_on_counts_once() {
+        assert_eq!(chords_heard(&beats(&["G B D", "B D G"])), ["G B D"]);
+        assert_eq!(chords_heard(&beats(&["G B D", "G B D F"])), ["G B D"]);
+        assert_eq!(chords_heard(&beats(&["G B D", "C E G"])), ["G B D", "C E G"]);
+        let long = chords::heard(&beats(&["G B D", "G B D", "G B D", "G B D"]));
+        assert_eq!(long.len(), 1, "nor does it count again in the next half bar");
+    }
+
+    /// The slices of one beat, the second half of it off the beat, each chord's notes named from the lowest.
+    fn halves(chords: [&str; 2]) -> Vec<Slice> {
+        let mut slices = beats(&chords);
+        slices[1].metric_level = 1;
+        slices
+    }
+
+    /// Beethoven, op. 18 no. 5, ii, m. 60: C♯ leans on D over F♯ and A, so the chord is D major, not F♯ minor. A note that
+    /// makes no chord is resolved too, as a suspension is; but not where the bass moves with it.
+    #[test]
+    fn a_note_that_leans_counts_for_the_note_it_moves_to() {
+        let mut slices = halves(["F# A C#", "F# A D"]);
+        slices[1].notes[2].midi = slices[0].notes[2].midi + 1;
+        assert_eq!(chords_heard(&slices), ["D F# A"]);
+        assert_eq!(chords_heard(&slices[..1]), ["F# A C#"], "D is not yet heard");
+        let mut suspended = halves(["G C D", "G B D"]);
+        suspended[1].notes[1].midi = suspended[0].notes[1].midi - 1;
+        assert_eq!(chords_heard(&suspended), ["G B D"]);
+        let mut moving = halves(["F# A C#", "D A D"]);
+        moving[1].notes[2].midi = moving[0].notes[2].midi + 1;
+        assert_eq!(chords_heard(&moving), ["F# A C#"]);
+    }
+
+    /// G⁷ on the second beat of a half bar counts a third as much for C major as C major's tonic would; off the beat, only its
     /// notes count.
     #[test]
-    fn a_chord_on_a_beat_counts_by_its_share_in_the_key() {
+    fn a_chord_on_a_beat_counts_by_its_steps_from_the_tonic() {
         let on_beat = beats(&["G B", "G B D F"]);
         let mut off_beat = on_beat.clone();
         off_beat[1].metric_level = 1;
-        let fit = |slices: &[Slice]| KeyFits::of_slices(slices, 0).fits[key_index(0, Mode::Major)];
-        assert!((fit(&on_beat) - fit(&off_beat) - 0.3168f64.ln()).abs() < 1e-9);
+        let fit = |slices: &[Slice]| KeyFits::of_slices(slices, 0, 1).fits[key_index(0, Mode::Major)];
+        assert!((fit(&on_beat) - fit(&off_beat) + 3f64.ln()).abs() < 1e-9);
     }
 
     /// Heard up to the first beat, the chord on the second has not begun.
     #[test]
     fn a_chord_after_the_report_point_does_not_count() {
         let slices = beats(&["G B", "G B D F"]);
-        assert!(KeyFits::of_slices(&slices[..1], 0).chords.is_empty());
-        assert_eq!(KeyFits::of_slices(&slices, 0).chords.len(), 1);
+        assert!(chords_heard(&slices[..1]).is_empty());
+        assert_eq!(chords_heard(&slices), ["G B D F"]);
     }
 
     /// D⁷ and C♯ major: D⁷ is V⁷ in G and V⁷/V in C, and C♯ major is foreign to both keys.
     #[test]
     fn the_finding_names_the_chords_of_the_moment_s_segment_in_the_key() {
-        let fits = KeyFits::of_slices(&beats(&["D F# A C", "C# E# G#"]), 0);
-        let mut in_c = label("D", Quality::DominantSeventh, "D");
-        let in_g = key_fit(&fits, &in_c);
-        assert_eq!((in_g.chords, in_g.foreign_chords), (vec!["V7".to_string()], Some(1)));
-        in_c.key = Key::new(tpc("C"), Mode::Major);
-        assert_eq!(key_fit(&fits, &in_c).chords, ["V7/V"]);
+        let fits = KeyFits::of_slices(&beats(&["D F# A C", "C# E# G#"]), 0, 1);
+        let mut label = label("D", Quality::DominantSeventh, "D");
+        let found = |label: &Label| -> Vec<_> {
+            key_fit(&fits, label).chords.into_iter().map(|chord| (chord.figure, chord.place)).collect()
+        };
+        assert_eq!(found(&label), [(Some("V7".to_string()), "pulling"), (None, "foreign")]);
+        label.key = Key::new(tpc("C"), Mode::Major);
+        assert_eq!(found(&label)[0], (Some("V7/V".to_string()), "applied"));
+    }
+
+    /// Whether the music is resolving into the major key of `tonic` rather than that of `rival`, which fits it better, at beat
+    /// `now` of the chords given, heard to the end of a phrase at beat `end`.
+    fn is_resolving(chords: &[&str], (now, end): (usize, usize), tonic: &str, rival: &str) -> bool {
+        let slices = beats(chords);
+        let index = |name: &str| key_index(pitch_class(tpc(name)), Mode::Major);
+        let is_before = |a: usize, b: usize| a == index(rival) && b != a;
+        let found: [Option<usize>; KEYS] =
+            resolution::resolving(&slices, (now, end), &chords::heard(&slices), is_before);
+        found[index(tonic)] == Some(index(rival))
+    }
+
+    /// Mozart, K. 284, iii, m. 236, in outline: A major stands between G♯ and E⁷–A. Of D and A, A is the one whose dominant
+    /// next reaches its tonic, and G♯, which only it holds, is the last note to tell them apart.
+    #[test]
+    fn a_key_the_music_is_resolving_into_comes_just_before_a_related_one() {
+        let chords = ["D F# A", "E G# B", "A C# E", "E G# B D", "A C# E", "A C# E G"];
+        assert!(is_resolving(&chords, (2, 4), "A", "D"));
+        assert!(!is_resolving(&chords, (2, 5), "A", "D"), "G has come back");
+        assert!(!is_resolving(&chords, (0, 4), "A", "D"), "no note tells the keys apart by then");
+        assert!(!is_resolving(&chords, (2, 4), "D", "A"));
+        assert!(!is_resolving(&["E G# B", "A C# E", "D F# A"], (2, 2), "A", "D"), "A has gone on to D");
+    }
+
+    /// Bach's chorale 307, m. 10, in outline: a phrase closes on D minor, and G goes to C only in the next, which says nothing
+    /// of the key at the close.
+    #[test]
+    fn a_resolution_after_the_end_of_the_phrase_does_not_count() {
+        let chords = ["G B D", "A C E", "D F A", "C E G", "G B D", "C E G"];
+        assert!(is_resolving(&chords, (2, 5), "C", "F"));
+        assert!(!is_resolving(&chords, (2, 2), "C", "F"));
     }
 }

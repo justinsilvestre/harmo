@@ -229,6 +229,20 @@ export interface JointOffer {
   rank?: number;
 }
 
+/** What a chord heard is in a reading's key, by its pull to the tonic (`offers::order::chords`). */
+export interface ChordInKey {
+  /** Its notes, from the root. */
+  notes: string[];
+  /** Its Roman numeral, in root position; none where it is foreign to the key. */
+  figure?: string;
+  /** The tonic triad; a chord whose leading tone is unsettled and pulls to the tonic; one without the leading tone; one
+   * where it is settled; the dominant or leading-tone chord of another chord of the key; or none of these. */
+  place: "tonic" | "pulling" | "neutral" | "settled" | "applied" | "foreign";
+  /** The key's leading tone, where the chord holds it, and which member of the chord it is. */
+  leading_tone?: string;
+  member?: "root" | "third" | "fifth" | "seventh";
+}
+
 /**
  * What a comparison that orders the readings offered found in one reading (`offers::order`). For
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
@@ -236,8 +250,9 @@ export interface JointOffer {
  * only decorates the triad comes later. Where the beat holds more than one chord, the notes are only those of the part of it
  * in which the moment falls (`is_part`). For `order.key_fit`, the log probability of the
  * likeliest analysis of the music heard, its notes and its chords, that puts the reading's key at the moment's segment,
- * those segments (the moment's, counted from 1, and the number heard), and what the chords of the moment's are in the key; the likelier comes first, and a key in which the music last closed
- * comes just before the closely related key it displaces. For
+ * those segments (the moment's, counted from 1, and the number heard), what the chords around the moment are in the key, and
+ * how many keys come before it; the likelier comes first, and a key in which the music last closed, or into which it is
+ * resolving, comes just before the closely related key it displaces. For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
  * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.essential_notes`, the notes of
@@ -287,16 +302,19 @@ export interface Standing {
   is_six_four?: boolean;
   /** `order.six_four`: whether that six-four is a pedal one, over a bass that stays from a triad in root position. */
   is_pedal?: boolean;
+  /** `order.key_fit`: how well the reading's key fits the music heard, the likelier the higher. */
   fit?: number;
-  /** `order.key_fit`: the closely related key whose place, and `fit`, the reading's key takes, since the music last
-   * closed in the reading's key. */
+  /** `order.key_fit`: how many of the 24 keys come before the reading's; this decides. */
+  key_rank?: number;
+  /** `order.key_fit`: the closely related key just before which the reading's key comes, since the music last closed in
+   * the reading's key. */
   displaces?: string;
+  /** `order.key_fit`: the closely related key just before which the reading's key comes, since the music is resolving into
+   * the reading's key. */
+  resolves_before?: string;
   segments?: [number, number];
-  /** `order.key_fit`: the chords that sound complete on the beats of the moment's segment and belong to the reading's key
-   * or are applied to a chord of it, as Roman numerals in root position, in the order heard. */
-  chords?: string[];
-  /** `order.key_fit`: how many chords that sound so are neither. */
-  foreign_chords?: number;
+  /** `order.key_fit`: what the chords that come in around the moment are in the reading's key, in the order heard. */
+  chords?: ChordInKey[];
   /** `order.near_tonic`: the note the reading's chord is placed by, its root, or its member farthest from the tonic of the
    * key where the chord holds a note outside the key (`is_chromatic`), and how many fifths lie between that note and the
    * tonic. */

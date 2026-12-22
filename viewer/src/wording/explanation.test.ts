@@ -180,7 +180,7 @@ test("each moment's questions are headed as a teacher would ask them", () => {
   expect(titles).toEqual({
     k545: ["Mediant seventh or tonic?", "Does the chord change at m. 14, beat 1.5?"],
     chorale003: ["Submediant seventh or tonic?"],
-    chorale007: ["Tonic six-four or mediant?"],
+    chorale007: ["Tonic six-four or dominant?"],
     pivot: ["Mediant or dominant?"],
     suspension: ["Supertonic seventh or subdominant?"],
     applied: ["Dominant seventh or supertonic?", "Does the chord change at m. 6, beat 1?"],
