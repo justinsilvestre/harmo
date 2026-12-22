@@ -58,6 +58,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   standings.forEach((standing, offer) => {
     const outside = [standing?.outside, standing?.apparent, standing?.decorating]
       .map((notes) => (notes ?? []).join(" "))
+      .concat(standing?.is_apart ? ["apart"] : [])
       .join("|");
     const same = groups.find((group) => group.outside === outside);
     if (same) same.offers.push(offer);
@@ -69,15 +70,20 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const firstApparent = groups.findIndex(
     (group) => (standings[group.offers[0]!]?.apparent ?? []).length > 0,
   );
+  const apart = input.principle?.(CHORD_TONES, "apart");
+  const isApart = (group: { offers: number[] }) => !!standings[group.offers[0]!]?.is_apart;
+  const firstApart = groups.findIndex(isApart);
   const firstDecorating = groups.findIndex(
-    (group) => (standings[group.offers[0]!]?.decorating ?? []).length > 0,
+    (group) => !isApart(group) && (standings[group.offers[0]!]?.decorating ?? []).length > 0,
   );
   const special = (index: number) =>
     index === firstApparent && apparent
       ? apparent
       : index === firstDecorating && decorating
         ? decorating
-        : undefined;
+        : index === firstApart && apart
+          ? apart
+          : undefined;
   const firstPlain = groups.findIndex((_, index) => !special(index));
   const sentences = groups.map((group, index): Sentence => {
     const names = namesWords(
@@ -601,9 +607,11 @@ function heardWords(names: string, standing: Standing | undefined): string {
   const decorating = standing?.decorating ?? [];
   const root = apparent.length
     ? `${listWords(apparent.map(noteWords))}, the root of the seventh chord, comes after the start of the beat and moves by step on both sides, so the chord is only an apparent seventh chord and its root is heard as a passing or neighbour note`
-    : decorating.length
-      ? `${listWords(decorating.map(noteWords))}, the seventh of the chord, only passes by or moves on up by step, so it is heard as a note that decorates the triad`
-      : "";
+    : decorating.length && standing?.is_apart
+      ? `${listWords(decorating.map(noteWords))}, the seventh of the chord, never sounds together with its root: a line steps from one to the other, so one of them only decorates a simpler chord`
+      : decorating.length
+        ? `${listWords(decorating.map(noteWords))}, the seventh of the chord, only passes by or moves on up by step, so it is heard as a note that decorates the triad`
+        : "";
   if (outside.length === 0)
     return root ? `${heard}, ${root}` : `${heard}, all of them are chord tones`;
   const notes = listWords(outside.map(noteWords));

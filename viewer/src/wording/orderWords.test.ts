@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import type { JointOffer } from "../analysisDocument";
+import type { JointOffer, Standing } from "../analysisDocument";
 import { offer } from "../testing/documentBuilders";
 import type { ExplanationInput } from "./explanationTypes";
 import { orderSection } from "./orderWords";
@@ -252,7 +252,7 @@ test("says where the seventh of a chord only decorates the triad", () => {
     comparison: "order.key_fit",
     kind: "key_fit",
     fit: -10,
-    bars: [1, 1] as [number, number],
+    segments: [1, 1] as [number, number],
   };
   const offers = [
     offer("A", "I", {
@@ -275,4 +275,19 @@ test("says where the seventh of a chord only decorates the triad", () => {
     "Heard as I⁷ in A, G♯, the seventh of the chord, only passes by or moves on up by step, so it is heard as a note that decorates the triad.",
     "Ranked first, I in A; second, I⁷ in A.",
   ]);
+});
+
+test("says when a chord's seventh and root sound only one after the other", () => {
+  const notes = ["C", "E", "A", "G"];
+  const heard = (figure: string, found: Partial<Standing>) =>
+    offer("C", figure, {
+      order: [{ comparison: "order.chord_tones", kind: "chord_tones", notes, ...found }],
+    });
+  const offers = [
+    heard("I", { outside: ["A"] }),
+    heard("vi65", { decorating: ["G"], is_apart: true }),
+  ];
+  expect(textsOf(offers)[2]).toBe(
+    "Heard as vi⁶₅ in C, G, the seventh of the chord, never sounds together with its root: a line steps from one to the other, so one of them only decorates a simpler chord.",
+  );
 });

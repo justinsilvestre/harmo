@@ -260,6 +260,7 @@ export interface Standing {
    * step, so that it decorates the triad; like `apparent`, it counts as a note outside the chord, and as a member that
    * does not sound. */
   decorating?: string[];
+  is_apart?: boolean;
   missing?: string[];
   fit?: number;
   segments?: [number, number];

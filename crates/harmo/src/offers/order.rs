@@ -49,7 +49,8 @@ pub const CHORD_TONES: Comparison = Comparison {
               note outside it. Such a note does not sound at the beat's onset, and each time it is struck it is \
               reached by step from the note before it in its line and followed in its line by a note a step away, \
               as heard by the report point. A seventh chord other than a dominant or leading-tone one whose seventh \
-              sounds on the beat only so, or each time moves on up by step, is likewise only apparent: its seventh \
+              sounds on the beat only so, or each time moves on up by step, or never sounds there together with the \
+              root, one line stepping from one to the other, is likewise only apparent: its seventh \
               counts as a note outside the triad, and of readings that hear as many notes outside their chord, one with \
               such a seventh comes later. Notes are counted once for each pitch class, and a note enharmonic with a \
               member counts as that member. Where the beat holds more than one chord, only the part of it in which the \
@@ -80,7 +81,9 @@ pub const CHORD_TONES: Comparison = Comparison {
             source: KOSTKA_PAYNE_ALMEN_2023,
             locator: "p. 247 (\"The chord 7th could be analyzed as an NCT, as is frequently the case with seventh chords \
                       of all types\"); p. 219 (\"the 7th of the chord almost always resolves down by step\"); p. 231 (the \
-                      7th of V⁴₃ moving up, an exception of the dominant); p. 133 (\"the instability of the \
+                      7th of V⁴₃ moving up, an exception of the dominant); p. 197 (a sixth suspended into a fifth is \
+                      not a chord of its own: it \"would not be correct to analyze Example 12-16 as viiø⁶₅–vi⁶–I\"); \
+                      p. 237 (an incomplete seventh chord keeps its root and its seventh); p. 133 (\"the instability of the \
                       six-four\", \"not used as a substitute for the more stable root-position or first-inversion \
                       sonorities\"); p. 137 (the passing six-four \"usually falls on a weak beat\", and has a \"weak \
                       harmonic function\")",
@@ -111,6 +114,14 @@ pub const CHORD_TONES: Comparison = Comparison {
             pages: "pp. 451–453",
         },
         Principle {
+            about: "apart",
+            text: "A seventh chord is heard by the seventh that sounds against its root. Where one line steps from the \
+                   root to the seventh, or back, and the two never sound together, one of them decorates the other, and \
+                   the chord is the triad around them.",
+            citation: 1,
+            pages: "p. 451",
+        },
+        Principle {
             about: "decorating",
             text: "The seventh of a chord that is not a dominant is usually held over from the chord before, sounds on \
                    the beat and moves down by step. One that only passes by, or moves up, is better heard as a note \
@@ -129,7 +140,11 @@ pub const CHORD_TONES: Comparison = Comparison {
                  95.62%; the part of a beat that holds two chords, measured against main 39a77f0a: an \
                  acceptable whole reading first at 73.9% against 73.3%, the chord alone 82.0% against 81.4%, \
                  every expected figure better or unchanged in every set and collection but the key alone \
-                 first in Beethoven's quartets and the OpenScore songs, 0.04 and 0.08 points lower",
+                 first in Beethoven's quartets and the OpenScore songs, 0.04 and 0.08 points lower; \
+                 the root and seventh that never sound together, measured against main 93d39b5d: an acceptable whole \
+                 reading first at 74.0% against 73.9%, among the first two at 81.9% against 81.7%, every expected \
+                 figure better or unchanged in every set and collection but the key alone first in the early \
+                 chorales, 0.02 points lower",
 };
 
 /// The key that best accounts for the music heard so far, half bar by half bar, with the key changing only where the
@@ -338,6 +353,10 @@ pub struct Standing {
     /// `apparent` does.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub decorating: Vec<String>,
+    /// Whether that seventh sounds only before or after the chord's root, never with it, a line stepping from one to the
+    /// other (`successions`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_apart: bool,
     /// The members of the reading's chord that no note of the beat sounds (`COMPLETE`), in the chord's order: root,
     /// third, fifth, seventh; one that sounds without counting as a member is in `apparent` or `decorating`. Empty
     /// where every member sounds.
@@ -387,6 +406,9 @@ pub struct BeatNotes {
     rising: Vec<Tpc>,
     /// Those of `notes` that would be unconvincing as nonchord tones (`is_unconvincing`).
     unconvincing: Vec<Tpc>,
+    /// The pairs of pitch classes that sound in the beat only one after the other, a line stepping from the first to
+    /// the second (`successions`).
+    successions: Vec<(u8, u8)>,
 }
 
 impl BeatNotes {
@@ -403,7 +425,9 @@ impl BeatNotes {
             notes.iter().copied().filter(|&note| moves_up_by_step(slices, (onset, end), note)).collect();
         let unconvincing =
             notes.iter().copied().filter(|&note| is_unconvincing(slices, (onset, end), note)).collect();
-        BeatNotes { notes, is_part, lowest: lowest.map(|note| note.tpc), ornaments, rising, unconvincing }
+        let successions = successions(&slices[..end], onset);
+        let lowest = lowest.map(|note| note.tpc);
+        BeatNotes { notes, is_part, lowest, ornaments, rising, unconvincing, successions }
     }
 
     /// The notes given, as if they sounded on the moment's beat in this order, the first lowest at its onset with the
@@ -423,6 +447,7 @@ impl BeatNotes {
             ornaments: vec![],
             rising: vec![],
             unconvincing: vec![],
+            successions: vec![],
         }
     }
 
@@ -439,6 +464,17 @@ impl BeatNotes {
     /// The notes given, with those of `unconvincing` strong and not moving on by step: for tests.
     pub fn with_unconvincing(notes: &[Tpc], unconvincing: &[Tpc]) -> BeatNotes {
         BeatNotes { unconvincing: unconvincing.to_vec(), ..BeatNotes::of_notes(notes) }
+    }
+
+    /// The notes given, with those of `successions` sounding only one after the other, by step: for tests.
+    pub fn with_successions(notes: &[Tpc], successions: &[(Tpc, Tpc)]) -> BeatNotes {
+        let successions = successions.iter().map(|&(a, b)| (pitch_class(a), pitch_class(b))).collect();
+        BeatNotes { successions, ..BeatNotes::of_notes(notes) }
+    }
+
+    /// Whether the two pitch classes sound only one after the other, a line stepping from one to the other.
+    fn are_successive(&self, a: u8, b: u8) -> bool {
+        self.successions.contains(&(a, b)) || self.successions.contains(&(b, a))
     }
 
     fn is_ornament(&self, pc: u8) -> bool {
@@ -575,6 +611,30 @@ fn is_unconvincing(slices: &[Slice], beat: (usize, usize), note: Tpc) -> bool {
     let is_strong = slices[beat.0].notes.iter().any(|n| pitch_class(n.tpc) == pitch_class(note));
     let steps = |departure: &Option<i32>| departure.is_some_and(|by| (1..=2).contains(&by.abs()));
     is_strong && !departures(slices, beat, note).iter().all(steps)
+}
+
+/// The pairs of pitch classes, among the notes from slice `onset` to the end of `slices`, of which no slice sounds both
+/// and one line moves straight from the first to the second by step.
+fn successions(slices: &[Slice], onset: usize) -> Vec<(u8, u8)> {
+    let together = |a: u8, b: u8| {
+        let sounds = |slice: &Slice, pc: u8| slice.notes.iter().any(|n| pitch_class(n.tpc) == pc);
+        slices[onset..].iter().any(|slice| sounds(slice, a) && sounds(slice, b))
+    };
+    let mut found: Vec<(u8, u8)> = Vec::new();
+    for at in onset..slices.len() {
+        for note in slices[at].notes.iter().filter(|n| at == onset || n.attacked) {
+            let Adjacent::Note { slice, index } = next_in_line(slices, at, note, f64::INFINITY) else {
+                continue;
+            };
+            let next = &slices[slice].notes[index];
+            let pair = (pitch_class(note.tpc), pitch_class(next.tpc));
+            let is_step = (1..=2).contains(&(next.midi - note.midi).abs());
+            if is_step && !found.contains(&pair) && !together(pair.0, pair.1) {
+                found.push(pair);
+            }
+        }
+    }
+    found
 }
 
 /// How each note of the pitch class of `note` that sounds in the beat `slices[beat.0..beat.1]` moves on: by how many
@@ -779,6 +839,7 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         outside: vec![],
         apparent: vec![],
         decorating: vec![],
+        is_apart: false,
         missing: vec![],
         fit: Some(keys.of_key(label)),
         segments: Some(keys.segments),
@@ -796,8 +857,10 @@ struct ApparentMember {
     /// The root, where it sounds only as a passing or neighbour note and the seventh does not.
     root: Option<Tpc>,
     /// The seventh of a chord that is neither a dominant nor a leading-tone one, where it sounds only as a passing or
-    /// neighbour note, or each time moves on up by step.
+    /// neighbour note, or each time moves on up by step, or never together with the root.
     seventh: Option<Tpc>,
+    /// Whether the seventh and the root sound only one after the other, a line stepping from one to the other.
+    is_apart: bool,
 }
 
 fn apparent_member(notes: &BeatNotes, label: &Label) -> ApparentMember {
@@ -805,7 +868,7 @@ fn apparent_member(notes: &BeatNotes, label: &Label) -> ApparentMember {
     let [root, _, _, seventh] = members[..] else { return ApparentMember::default() };
     let sounding = |pc: u8| notes.notes.iter().copied().find(|&note| pitch_class(note) == pc);
     if notes.is_ornament(root) && !notes.is_ornament(seventh) {
-        return ApparentMember { root: sounding(root), seventh: None };
+        return ApparentMember { root: sounding(root), ..ApparentMember::default() };
     }
     let tonic = pitch_class(label.tonicized.unwrap_or(label.key).tonic);
     let is_nondominant = match label.quality {
@@ -813,8 +876,9 @@ fn apparent_member(notes: &BeatNotes, label: &Label) -> ApparentMember {
         Quality::HalfDiminishedSeventh => (root + 1) % 12 != tonic,
         _ => false,
     };
-    let is_decorating = notes.is_ornament(seventh) || notes.is_rising(seventh);
-    ApparentMember { root: None, seventh: sounding(seventh).filter(|_| is_nondominant && is_decorating) }
+    let is_apart = is_nondominant && notes.are_successive(root, seventh);
+    let is_decorating = is_nondominant && (notes.is_ornament(seventh) || notes.is_rising(seventh));
+    ApparentMember { root: None, seventh: sounding(seventh).filter(|_| is_apart || is_decorating), is_apart }
 }
 
 /// Finds which notes of the beat the reading hears outside its chord: the finding and the quantity by which
@@ -831,6 +895,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
+        is_apart: apparent.is_apart,
         missing: vec![],
         fit: None,
         segments: None,
@@ -854,6 +919,7 @@ pub fn nonchord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
         apparent: vec![],
         decorating: vec![],
+        is_apart: false,
         missing: vec![],
         fit: None,
         segments: None,
@@ -878,6 +944,7 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         outside: vec![],
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
+        is_apart: apparent.is_apart,
         missing: missing.map(crate::pitch::tpc_name).collect(),
         fit: None,
         segments: None,
@@ -900,6 +967,7 @@ pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
         outside: vec![],
         apparent: vec![],
         decorating: vec![],
+        is_apart: false,
         missing: vec![],
         fit: None,
         segments: None,
@@ -921,6 +989,7 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
         outside: vec![],
         apparent: vec![],
         decorating: vec![],
+        is_apart: false,
         missing: vec![],
         fit: None,
         segments: None,
@@ -1171,6 +1240,7 @@ mod tests {
             ornaments: vec![],
             rising: vec![],
             unconvincing: vec![],
+            successions: vec![],
         };
         assert_eq!(prefers(&bass(&silent, &one), &bass(&silent, &six)), std::cmp::Ordering::Equal);
         let line = BeatNotes::of_notes(&[tpc("B")]);
@@ -1335,6 +1405,14 @@ mod tests {
             assert_eq!(compare(&triad, &seventh), std::cmp::Ordering::Less);
             assert_eq!(deciding(&triad, &seventh).map(|s| s.comparison), Some(CHORD_TONES.id));
         }
+        // Dichterliebe, no. 3, m. 3: over G and B, the line steps from B to A, or here from A to G♯.
+        let apart = moment(BeatNotes::with_successions(&sounding, &[(tpc("A"), tpc("G#"))]));
+        let seventh = &standings(&apart, &one_seven)[0];
+        assert!(seventh.is_apart && seventh.decorating == ["G#"]);
+        assert_eq!(
+            compare(&standings(&apart, &one), &standings(&apart, &one_seven)),
+            std::cmp::Ordering::Less
+        );
         let held = moment(BeatNotes::of_notes(&sounding));
         assert_eq!(compare(&standings(&held, &one_seven), &standings(&held, &one)), std::cmp::Ordering::Less);
         let passing = BeatNotes::with_ornaments(&[tpc("A"), tpc("C#"), tpc("E"), tpc("G")], &[tpc("G")]);
