@@ -87,6 +87,54 @@ pub const CHORD_TONES: Comparison = Comparison {
                  moment",
 };
 
+/// Of two keys a fifth apart, the one that a dominant seventh resolving to its tonic triad settled last.
+pub const KEY_DOMINANT: Comparison = Comparison {
+    id: "order.key_dominant",
+    summary: "Of readings that the comparisons before do not tell apart, and whose keys lie a fifth apart in the same \
+              mode, lists first the one whose key a dominant seventh resolving to its tonic settled last, up to the \
+              report point: slices whose notes all belong to the key's dominant seventh, at least three of them \
+              including its root and leading note, with its seventh among them, followed at once by the key's tonic \
+              triad in root position. The dominant seventh always holds a note that the other key's scale lacks. The \
+              settling lapses where the other key's form of a degree that the two keys spell differently is struck \
+              after the tonic arrives. Since it compares only keys a fifth apart, it can put readings in a cycle with \
+              the comparisons after it; readings in a cycle share a rank.",
+    citations: &[
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 252 (to return from the dominant's key, turning its tonic into a dominant seventh: \"V7 has so \
+                      strong a drive toward I that the listener is prepared for the return of the tonic\", and 4̂ \"is \
+                      the one scale degree in the tonic key that does not appear in the key of the dominant\", raised \
+                      to effect the modulation to V and restored in the return); p. 488 (\"establishing a temporary \
+                      key area requires a strong dominant in the new key\")",
+        },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 299 (\"the consistent use of accidentals that distinguish the second key from the first key\" \
+                      among the factors that may convince a listener of a modulation)",
+        },
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "p. 178 (\"the dominant seventh, which is usually taken as strongly implicative of the \
+                      corresponding tonic key\", is not so judged by a key-profile model); p. 196 (\"harmonic \
+                      information is a factor in key-finding\", as in \"the conventional tonal implications\" of a \
+                      progression that the pitch classes alone miss)",
+        },
+    ],
+    principles: &[Principle {
+        about: "key_dominant",
+        text: "A dominant seventh drives so strongly to its tonic that, resolved there, it settles the key, and the \
+               seventh is the note that the key a fifth away lacks; so of two keys a fifth apart, the reading in the \
+               key last settled this way is listed first, until the other key's form of that note returns.",
+        citation: 0,
+        pages: "p. 252",
+    }],
+    provenance: "measured by the expected order figures against main 6308db07 on tune, 975 pieces: the key alone \
+                 first at 88.99% of the music against 88.88%, among the first two at 93.41% against 93.37%; an \
+                 acceptable whole reading first at 71.43% against 71.42%, but the chord alone among the first one, two \
+                 and three 0.01 points lower, and five collections worse; in a blind sample of 20 places where it \
+                 changed the reading listed first, the reading it put first judged more apt at 5, less apt at 9",
+};
+
 /// The key that best accounts for the music heard so far, bar by bar, with the key changing only where the notes
 /// call for it.
 pub const KEY_FIT: Comparison = Comparison {
@@ -219,7 +267,7 @@ pub const BASS: Comparison = Comparison {
 };
 
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_FIT, COMPLETE, PROGRESSION, BASS];
+pub const COMPARISONS: &[Comparison] = &[CHORD_TONES, KEY_DOMINANT, KEY_FIT, COMPLETE, PROGRESSION, BASS];
 
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -263,6 +311,53 @@ pub struct Standing {
     /// The reading's bass (`BASS`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bass: Option<String>,
+    /// The keys a fifth away, in the same mode, over which a dominant seventh resolving to the tonic of the reading's
+    /// key settled that key last, the settling still in force at the report point (`KEY_DOMINANT`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub settles: Vec<Settled>,
+    /// The reading's key, as its tonic's pitch class and its mode (`KEY_DOMINANT`).
+    #[serde(skip)]
+    pub key: Option<(u8, Mode)>,
+}
+
+impl Standing {
+    /// A comparison's standing with nothing found yet.
+    fn of(comparison: &Comparison, kind: &'static str) -> Standing {
+        Standing {
+            comparison: comparison.id,
+            kind,
+            notes: vec![],
+            outside: vec![],
+            apparent: vec![],
+            missing: vec![],
+            fit: None,
+            bars: None,
+            before: None,
+            fifths: None,
+            lowest: None,
+            bass: None,
+            settles: vec![],
+            key: None,
+        }
+    }
+}
+
+/// A key that a dominant seventh resolving to the tonic of a reading's key settled the reading's key over
+/// (`KEY_DOMINANT`).
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Settled {
+    /// The other key, a fifth away in the same mode.
+    pub over: String,
+    /// The notes of the dominant seventh, one spelling for each pitch class, in the order first heard.
+    pub dominant: Vec<String>,
+    /// When the dominant seventh began and when the tonic triad arrived, in quarter notes.
+    pub span: (f64, f64),
+    /// The notes of the other key's scale that the reading's key lacks: one of them struck after the tonic arrives
+    /// would end the settling.
+    pub lapse: Vec<String>,
+    /// The other key, as its tonic's pitch class and its mode.
+    #[serde(skip)]
+    key: (u8, Mode),
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
@@ -362,13 +457,167 @@ fn is_ornament(slices: &[crate::score::slicing::Slice], (onset, end): (usize, us
 /// chords heard before the moment's chords.
 pub struct Moment {
     pub notes: BeatNotes,
+    pub dominants: Dominants,
     pub keys: KeyFits,
     pub before: ChordsBefore,
 }
 
 impl Moment {
     pub fn of(heard: &Heard) -> Moment {
-        Moment { notes: BeatNotes::of(heard), keys: KeyFits::of(heard), before: ChordsBefore::of(heard) }
+        Moment {
+            notes: BeatNotes::of(heard),
+            dominants: Dominants::of(heard),
+            keys: KeyFits::of(heard),
+            before: ChordsBefore::of(heard),
+        }
+    }
+}
+
+/// A dominant seventh resolving to its tonic triad (`KEY_DOMINANT`).
+#[derive(Clone, Debug, PartialEq)]
+struct Resolution {
+    /// The first slice of the dominant seventh, and the slice where the tonic triad arrives.
+    slices: (usize, usize),
+    /// The notes of the dominant seventh, one spelling for each pitch class, in the order first heard.
+    dominant: Vec<Tpc>,
+}
+
+/// The pitch classes of a key's scale as a bit set: the major scale, or in minor the natural minor scale with the
+/// raised sixth and seventh degrees (`Key::is_scale_tone`).
+fn scale(tonic: u8, mode: Mode) -> u16 {
+    let degrees: &[u8] = match mode {
+        Mode::Major => &[0, 2, 4, 5, 7, 9, 11],
+        Mode::Minor => &[0, 2, 3, 5, 7, 8, 9, 10, 11],
+    };
+    degrees.iter().fold(0, |set, degree| set | 1 << ((tonic + degree) % 12))
+}
+
+/// For each key, the last dominant seventh heard resolving to its tonic triad, up to the report point, and for each
+/// pitch class, the last slice heard in which it is struck: what `KEY_DOMINANT` compares.
+#[derive(Default)]
+pub struct Dominants {
+    last: Vec<Option<Resolution>>,
+    struck: [Option<usize>; 12],
+    starts: Vec<f64>,
+}
+
+impl Dominants {
+    pub fn of(heard: &Heard) -> Dominants {
+        Dominants::of_slices(heard.slices())
+    }
+
+    /// What `KEY_DOMINANT` compares once the slices given have been heard.
+    pub fn of_slices(slices: &[crate::score::slicing::Slice]) -> Dominants {
+        let present: Vec<u16> = slices
+            .iter()
+            .map(|slice| slice.notes.iter().fold(0, |set, note| set | 1 << pitch_class(note.tpc)))
+            .collect();
+        let mut struck = [None; 12];
+        for (at, slice) in slices.iter().enumerate() {
+            for note in slice.notes.iter().filter(|note| note.attacked) {
+                struck[usize::from(pitch_class(note.tpc))] = Some(at);
+            }
+        }
+        let last = (0..KEYS)
+            .map(|key| {
+                let (tonic, mode) = ((key / 2) as u8, if key % 2 == 1 { Mode::Minor } else { Mode::Major });
+                Dominants::last_resolution(slices, &present, tonic, mode)
+            })
+            .collect();
+        Dominants { last, struck, starts: slices.iter().map(|slice| slice.start).collect() }
+    }
+
+    /// The last dominant seventh of the key heard resolving to its tonic triad: a run of slices whose notes all
+    /// belong to the dominant seventh, the first holding at least three of its notes, among them its root and the
+    /// leading note, the run holding its seventh, followed at once by a slice whose notes belong to the tonic triad,
+    /// holding its root and third, with its root lowest.
+    fn last_resolution(
+        slices: &[crate::score::slicing::Slice],
+        present: &[u16],
+        tonic: u8,
+        mode: Mode,
+    ) -> Option<Resolution> {
+        let pc = |interval: u8| 1u16 << ((tonic + interval) % 12);
+        let dominant = pc(7) | pc(11) | pc(2) | pc(5);
+        let third = pc(if mode == Mode::Minor { 3 } else { 4 });
+        let triad = pc(0) | third | pc(7);
+        let within = |set: u16, of: u16| set & !of == 0;
+        let mut found = None;
+        let mut at = 0;
+        while at < present.len() {
+            let first = present[at];
+            if first.count_ones() < 3 || !within(first, dominant) || !within(pc(7) | pc(11), first) {
+                at += 1;
+                continue;
+            }
+            let mut end = at;
+            let mut heard = 0;
+            while end < present.len() && present[end] != 0 && within(present[end], dominant) {
+                heard |= present[end];
+                end += 1;
+            }
+            let resolves = end < present.len()
+                && within(present[end], triad)
+                && within(pc(0) | third, present[end])
+                && slices[end].bass().is_some_and(|bass| pitch_class(bass.tpc) == tonic)
+                && heard & pc(5) != 0;
+            if resolves {
+                let mut notes: Vec<Tpc> = Vec::new();
+                for note in slices[at..end].iter().flat_map(|slice| &slice.notes) {
+                    if !notes.iter().any(|&seen| pitch_class(seen) == pitch_class(note.tpc)) {
+                        notes.push(note.tpc);
+                    }
+                }
+                found = Some(Resolution { slices: (at, end), dominant: notes });
+            }
+            at = end.max(at + 1);
+        }
+        found
+    }
+
+    /// The keys a fifth away from `key` in the same mode over which the last dominant seventh resolving to the tonic of
+    /// either settled `key`, where no note of the other key's scale that `key`'s lacks is struck after the tonic
+    /// arrives.
+    fn settles(&self, key: crate::theory::key::Key) -> Vec<Settled> {
+        use crate::theory::key::Key;
+        let (tonic, mode) = (pitch_class(key.tonic), key.mode);
+        let Some(mine) = self.last.get(key_index(tonic, mode)).and_then(Option::as_ref) else {
+            return vec![];
+        };
+        [1, -1]
+            .into_iter()
+            .filter_map(|fifths| {
+                let other = Key::new(key.tonic + fifths, mode);
+                let theirs = self.last[key_index(pitch_class(other.tonic), mode)].as_ref();
+                if theirs.is_some_and(|theirs| theirs.slices.1 > mine.slices.1) {
+                    return None;
+                }
+                let lacks = scale(pitch_class(other.tonic), mode) & !scale(tonic, mode);
+                let lapsed = (0..12u8)
+                    .filter(|pc| lacks & 1 << pc != 0)
+                    .any(|pc| self.struck[usize::from(pc)].is_some_and(|at| at > mine.slices.1));
+                if lapsed {
+                    return None;
+                }
+                let lapse = (1..=7u8)
+                    .flat_map(|number| {
+                        let raised = mode == Mode::Minor && matches!(number, 6 | 7);
+                        let forms: &[i8] = if raised { &[0, 1] } else { &[0] };
+                        forms.iter().map(move |&alteration| crate::theory::key::Degree { number, alteration })
+                    })
+                    .map(|degree| other.tpc_of(degree))
+                    .filter(|&note| lacks & 1 << pitch_class(note) != 0)
+                    .map(crate::pitch::tpc_name)
+                    .collect();
+                Some(Settled {
+                    over: other.name(),
+                    dominant: mine.dominant.iter().map(|&note| crate::pitch::tpc_name(note)).collect(),
+                    span: (self.starts[mine.slices.0], self.starts[mine.slices.1]),
+                    lapse,
+                    key: (pitch_class(other.tonic), mode),
+                })
+            })
+            .collect()
     }
 }
 
@@ -535,19 +784,16 @@ impl KeyFits {
 /// Finds how likely the analysis of the bars heard that puts the reading's key at the moment's bar is: the finding
 /// and the quantity by which `KEY_FIT` decides, from the same code.
 pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
+    Standing { fit: Some(keys.of_key(label)), bars: Some(keys.bars), ..Standing::of(&KEY_FIT, "key_fit") }
+}
+
+/// Finds the keys a fifth away over which a dominant seventh resolving to its tonic settled the reading's key last:
+/// the finding by which `KEY_DOMINANT` decides, from the same code.
+pub fn key_dominant(dominants: &Dominants, label: &Label) -> Standing {
     Standing {
-        comparison: KEY_FIT.id,
-        kind: "key_fit",
-        notes: vec![],
-        outside: vec![],
-        apparent: vec![],
-        missing: vec![],
-        fit: Some(keys.of_key(label)),
-        bars: Some(keys.bars),
-        before: None,
-        fifths: None,
-        lowest: None,
-        bass: None,
+        settles: dominants.settles(label.key),
+        key: Some((pitch_class(label.key.tonic), label.key.mode)),
+        ..Standing::of(&KEY_DOMINANT, "key_dominant")
     }
 }
 
@@ -565,18 +811,10 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         _ => None,
     };
     Standing {
-        comparison: CHORD_TONES.id,
-        kind: "chord_tones",
         notes: notes.notes.iter().map(|&n| crate::pitch::tpc_name(n)).collect(),
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
         apparent: apparent.map(|&n| crate::pitch::tpc_name(n)).into_iter().collect(),
-        missing: vec![],
-        fit: None,
-        bars: None,
-        before: None,
-        fifths: None,
-        lowest: None,
-        bass: None,
+        ..Standing::of(&CHORD_TONES, "chord_tones")
     }
 }
 
@@ -585,20 +823,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
 pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
     let sounding: Vec<u8> = notes.notes.iter().map(|&n| pitch_class(n)).collect();
     let missing = label.chord().members().filter(|&member| !sounding.contains(&pitch_class(member)));
-    Standing {
-        comparison: COMPLETE.id,
-        kind: "complete",
-        notes: vec![],
-        outside: vec![],
-        apparent: vec![],
-        missing: missing.map(crate::pitch::tpc_name).collect(),
-        fit: None,
-        bars: None,
-        before: None,
-        fifths: None,
-        lowest: None,
-        bass: None,
-    }
+    Standing { missing: missing.map(crate::pitch::tpc_name).collect(), ..Standing::of(&COMPLETE, "complete") }
 }
 
 /// Finds the root of the chord heard just before the reading's chord that lies closest to its root, and how many
@@ -606,18 +831,9 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
 pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
     let closest = before.closest(label);
     Standing {
-        comparison: PROGRESSION.id,
-        kind: "progression",
-        notes: vec![],
-        outside: vec![],
-        apparent: vec![],
-        missing: vec![],
-        fit: None,
-        bars: None,
         before: closest.map(|(root, _)| crate::pitch::tpc_name(root)),
         fifths: closest.map(|(_, fifths)| fifths),
-        lowest: None,
-        bass: None,
+        ..Standing::of(&PROGRESSION, "progression")
     }
 }
 
@@ -625,18 +841,9 @@ pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
 /// which `BASS` decides, from the same code.
 pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
     Standing {
-        comparison: BASS.id,
-        kind: "bass",
-        notes: vec![],
-        outside: vec![],
-        apparent: vec![],
-        missing: vec![],
-        fit: None,
-        bars: None,
-        before: None,
-        fifths: None,
         lowest: notes.lowest.map(crate::pitch::tpc_name),
         bass: Some(crate::pitch::tpc_name(label.bass())),
+        ..Standing::of(&BASS, "bass")
     }
 }
 
@@ -650,6 +857,7 @@ fn on_the_bass(standing: &Standing) -> bool {
 pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
     vec![
         chord_tones(&moment.notes, label),
+        key_dominant(&moment.dominants, label),
         key_fit(&moment.keys, label),
         complete(&moment.notes, label),
         progression(&moment.before, label),
@@ -662,6 +870,12 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match (a.kind, a.fit, b.fit) {
         (_, Some(a), Some(b)) => b.total_cmp(&a),
         ("complete", ..) => a.missing.len().cmp(&b.missing.len()),
+        // A reading whose key was settled over the other's comes first; keys not a fifth apart are not compared.
+        ("key_dominant", ..) => {
+            let over =
+                |a: &Standing, b: &Standing| b.key.is_some_and(|key| a.settles.iter().any(|s| s.key == key));
+            over(b, a).cmp(&over(a, b))
+        }
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         // A reading with no chord heard before it comes after those with one.
         ("progression", ..) => a.fifths.unwrap_or(u32::MAX).cmp(&b.fifths.unwrap_or(u32::MAX)),
@@ -684,23 +898,22 @@ pub fn deciding<'s>(a: &'s [Standing], b: &[Standing]) -> Option<&'s Standing> {
     a.iter().zip(b).find(|(a, b)| prefers(a, b).is_ne()).map(|(a, _)| a)
 }
 
-/// Puts the readings offered at the moment heard in order by the comparisons (`compare`), keeping the order in
-/// which they were found where no comparison tells two apart. Every reading given is returned.
+/// Puts the readings offered at the moment heard in order by their ranks (`ranks`), keeping the order in which they
+/// were found within a rank. Every reading given is returned.
 pub fn ordered<T>(heard: &Heard, offered: Vec<T>, label: impl Fn(&T) -> Label) -> Vec<T> {
     if offered.len() < 2 {
         return offered;
     }
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard);
-    let mut standing: Vec<(Vec<Standing>, T)> =
-        offered.into_iter().map(|item| (standings(&moment, &label(&item)), item)).collect();
-    standing.sort_by(|(a, _), (b, _)| compare(a, b));
-    standing.into_iter().map(|(_, item)| item).collect()
+    let standing: Vec<Vec<Standing>> = offered.iter().map(|item| standings(&moment, &label(item))).collect();
+    let mut ranked: Vec<(usize, T)> = ranks(&standing).into_iter().zip(offered).collect();
+    ranked.sort_by_key(|&(rank, _)| rank);
+    ranked.into_iter().map(|(_, item)| item).collect()
 }
 
-/// Groups readings already put in order (`ordered`) where no comparison tells them apart: for each reading, the
-/// number of its group of consecutive readings that tie on every comparison, counted from 0. Within a group the order
-/// is the search's, which expresses no preference.
+/// The rank of each reading already put in order (`ordered`), counted from 0. Within a rank the order is the search's,
+/// which expresses no preference.
 pub fn tied_groups(heard: &Heard, ordered: &[Label]) -> Vec<usize> {
     if ordered.len() < 2 {
         return vec![0; ordered.len()];
@@ -708,21 +921,61 @@ pub fn tied_groups(heard: &Heard, ordered: &[Label]) -> Vec<usize> {
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard);
     let standing: Vec<Vec<Standing>> = ordered.iter().map(|label| standings(&moment, label)).collect();
-    groups(&standing)
+    ranks(&standing)
 }
 
-/// Numbers the groups of consecutive standings that `compare` finds equal, from 0: the rank of each reading, readings
-/// that no comparison tells apart sharing one.
-pub fn groups(standing: &[Vec<Standing>]) -> Vec<usize> {
-    let mut group = 0;
-    let mut numbers = Vec::with_capacity(standing.len());
-    for (index, this) in standing.iter().enumerate() {
-        if index > 0 && compare(&standing[index - 1], this).is_ne() {
-            group += 1;
+/// The rank of each reading, counted from 0, from the comparisons between each two (`compare`): the first rank holds
+/// the readings that no other puts before them, the next those that no other left puts before them, and so on.
+/// `KEY_DOMINANT` compares only keys a fifth apart, so the comparisons can put A before B, B before C and C before A.
+/// Where every reading left is put after another, the readings in such a cycle share the next rank, where each reading
+/// left that leads to them through readings put before one another is one they also lead to.
+pub fn ranks(standing: &[Vec<Standing>]) -> Vec<usize> {
+    let count = standing.len();
+    let before: Vec<Vec<bool>> = (0..count)
+        .map(|a| (0..count).map(|b| a != b && compare(&standing[a], &standing[b]).is_lt()).collect())
+        .collect();
+    let mut rank = vec![0; count];
+    let mut left: Vec<usize> = (0..count).collect();
+    let mut number = 0;
+    while !left.is_empty() {
+        let mut first: Vec<usize> =
+            left.iter().copied().filter(|&b| !left.iter().any(|&a| before[a][b])).collect();
+        if first.is_empty() {
+            let reach = reaches(&before, &left);
+            first = left
+                .iter()
+                .enumerate()
+                .filter(|&(j, _)| (0..left.len()).all(|i| !reach[i][j] || reach[j][i]))
+                .map(|(_, &b)| b)
+                .collect();
         }
-        numbers.push(group);
+        for &reading in &first {
+            rank[reading] = number;
+        }
+        left.retain(|reading| !first.contains(reading));
+        number += 1;
     }
-    numbers
+    rank
+}
+
+/// For the readings `left`, whether each is put before each other through a chain of readings among them, by
+/// position in `left`.
+fn reaches(before: &[Vec<bool>], left: &[usize]) -> Vec<Vec<bool>> {
+    let count = left.len();
+    let mut reach: Vec<Vec<bool>> =
+        left.iter().map(|&a| left.iter().map(|&b| before[a][b]).collect()).collect();
+    for via in 0..count {
+        for from in 0..count {
+            if reach[from][via] {
+                for to in 0..count {
+                    if reach[via][to] {
+                        reach[from][to] = true;
+                    }
+                }
+            }
+        }
+    }
+    reach
 }
 
 #[cfg(test)]
@@ -785,7 +1038,8 @@ mod tests {
     fn the_chord_tones_decide_before_the_key() {
         let notes = BeatNotes::of_notes(&[tpc("F#"), tpc("A"), tpc("D")]);
         let fits = KeyFits::of_bars(&[1 << pitch_class(tpc("G")) | 1 << pitch_class(tpc("D"))], 0);
-        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let moment =
+            Moment { notes, dominants: Dominants::default(), keys: fits, before: ChordsBefore::default() };
         let five = label("D", Quality::Major, "F#");
         let four = label("C", Quality::Major, "E");
         let in_d =
@@ -801,12 +1055,13 @@ mod tests {
     fn readings_whose_chord_sounds_complete_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits = KeyFits::of_bars(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let moment =
+            Moment { notes, dominants: Dominants::default(), keys: fits, before: ChordsBefore::default() };
         let one = label("G", Quality::Major, "G");
         let six_seven = label("E", Quality::MinorSeventh, "G");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six_seven));
-        assert!(a[2].missing.is_empty());
-        assert_eq!(b[2].missing, ["E"]);
+        assert!(a[3].missing.is_empty());
+        assert_eq!(b[3].missing, ["E"]);
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(COMPLETE.id));
         let four = label("C", Quality::Major, "C");
@@ -860,12 +1115,13 @@ mod tests {
     fn readings_whose_bass_sounds_lowest_at_the_beats_onset_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits = KeyFits::of_bars(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits, before: ChordsBefore::default() };
+        let moment =
+            Moment { notes, dominants: Dominants::default(), keys: fits, before: ChordsBefore::default() };
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let (a, b) = (standings(&moment, &one), standings(&moment, &six));
-        assert_eq!((a[4].lowest.as_deref(), a[4].bass.as_deref()), (Some("G"), Some("G")));
-        assert_eq!(b[4].bass.as_deref(), Some("B"));
+        assert_eq!((a[5].lowest.as_deref(), a[5].bass.as_deref()), (Some("G"), Some("G")));
+        assert_eq!(b[5].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
         let silent = BeatNotes { notes: vec![], lowest: None, ornaments: vec![] };
@@ -970,6 +1226,109 @@ mod tests {
         let three = label("B", Quality::Minor, "F#");
         let standing: Vec<Vec<Standing>> =
             [five, five, three, three, three].iter().map(|l| vec![chord_tones(&notes, l)]).collect();
-        assert_eq!(groups(&standing), [0, 0, 1, 1, 1]);
+        assert_eq!(ranks(&standing), [0, 0, 1, 1, 1]);
+    }
+
+    /// Slices of whole notes, each with the notes named struck, the first lowest.
+    fn struck(chords: &[&[&str]]) -> Vec<crate::score::slicing::Slice> {
+        use crate::score::slicing::{Slice, SliceNote};
+        chords
+            .iter()
+            .enumerate()
+            .map(|(at, names)| Slice {
+                start: 4.0 * at as f64,
+                duration: 4.0,
+                notes: names
+                    .iter()
+                    .enumerate()
+                    .map(|(line, name)| SliceNote {
+                        tpc: tpc(name),
+                        midi: 48 + 12 * line as i32 + i32::from(pitch_class(tpc(name))),
+                        attacked: true,
+                        onset_level: 4,
+                        part: 0,
+                        voice: line as u16,
+                        melody: false,
+                    })
+                    .collect(),
+                measure: at,
+                metric_level: 4,
+                phrase: 0,
+                key_signature: None,
+                replaces_ending: None,
+            })
+            .collect()
+    }
+
+    fn in_key(tonic: &str, mode: Mode) -> Label {
+        Label::new(Key::new(tpc(tonic), mode), None, Chord::new(tpc("G"), Quality::Major), tpc("G"))
+    }
+
+    /// C major's tonic, then D⁷ resolving to G: G major, settled last by its dominant seventh, comes before C major,
+    /// over which it was settled, though C major's tonic was heard; once F, which G major's scale lacks, is struck
+    /// again, the settling lapses. Keys not a fifth apart, such as G major and A major, are not compared.
+    #[test]
+    fn a_key_settled_by_its_dominant_seventh_comes_before_the_key_a_fifth_away() {
+        let (c, g, a) = (in_key("C", Mode::Major), in_key("G", Mode::Major), in_key("A", Mode::Major));
+        let heard = struck(&[&["C", "E", "G"], &["D", "F#", "A", "C"], &["G", "B", "D"]]);
+        let dominants = Dominants::of_slices(&heard);
+        let (in_g, in_c) = (key_dominant(&dominants, &g), key_dominant(&dominants, &c));
+        let over: Vec<&str> = in_g.settles.iter().map(|s| s.over.as_str()).collect();
+        assert_eq!(over, ["D", "C"], "over both keys a fifth away");
+        let settled = &in_g.settles[1];
+        assert_eq!(
+            (settled.over.as_str(), settled.dominant.as_slice()),
+            ("C", &["D", "F#", "A", "C"].map(String::from)[..])
+        );
+        assert_eq!((settled.span, settled.lapse.as_slice()), ((4.0, 8.0), &["F".to_string()][..]));
+        assert!(in_c.settles.is_empty());
+        assert_eq!(prefers(&in_g, &in_c), std::cmp::Ordering::Less);
+        assert_eq!(in_g.settles[0].lapse, ["C#"]);
+        assert_eq!(prefers(&in_g, &key_dominant(&dominants, &a)), std::cmp::Ordering::Equal);
+        let lapsed = struck(&[&["C", "E", "G"], &["D", "F#", "A", "C"], &["G", "B", "D"], &["F", "A", "D"]]);
+        let dominants = Dominants::of_slices(&lapsed);
+        assert_eq!(
+            prefers(&key_dominant(&dominants, &g), &key_dominant(&dominants, &c)),
+            std::cmp::Ordering::Equal
+        );
+    }
+
+    /// A triad of the dominant, without its seventh, or a tonic triad not in root position settles nothing.
+    #[test]
+    fn a_dominant_without_its_seventh_or_an_inverted_tonic_settles_nothing() {
+        let g = in_key("G", Mode::Major);
+        for heard in [
+            struck(&[&["D", "F#", "A"], &["G", "B", "D"]]),
+            struck(&[&["D", "F#", "A", "C"], &["B", "D", "G"]]),
+        ] {
+            assert!(key_dominant(&Dominants::of_slices(&heard), &g).settles.is_empty());
+        }
+    }
+
+    /// C major settled over G major puts the reading in C before the one in G; the reading in G fits the bars better
+    /// than the one in E, which fits better than the one in C: A before B, B before C, C before A. The three share the
+    /// first rank, and a reading in F♯, which fits worst, comes after them.
+    #[test]
+    fn readings_in_a_cycle_share_a_rank() {
+        let settled = |over: (u8, Mode)| Settled {
+            over: String::new(),
+            dominant: vec![],
+            span: (0.0, 0.0),
+            lapse: vec![],
+            key: over,
+        };
+        let reading = |key: (u8, Mode), settles: Vec<Settled>, fit: f64| {
+            vec![
+                Standing { settles, key: Some(key), ..Standing::of(&KEY_DOMINANT, "key_dominant") },
+                Standing { fit: Some(fit), ..Standing::of(&KEY_FIT, "key_fit") },
+            ]
+        };
+        let standing = [
+            reading((6, Mode::Major), vec![], -9.0),
+            reading((0, Mode::Major), vec![settled((7, Mode::Major))], -3.0),
+            reading((7, Mode::Major), vec![], -1.0),
+            reading((4, Mode::Major), vec![], -2.0),
+        ];
+        assert_eq!(ranks(&standing), [1, 0, 0, 0]);
     }
 }

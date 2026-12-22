@@ -1,11 +1,15 @@
-import type { Standing } from "../analysisDocument";
+import type { Settled, Standing } from "../analysisDocument";
 import type { ExplanationInput, ExplanationSection, Sentence } from "./explanationTypes";
 import { listWords } from "./grammar";
 import { noteWords, readingName } from "./explanationNotes";
 import { keyWords } from "./keyWords";
+import { atWords } from "./explanationPlaces";
 
 /** The comparison of the notes each reading hears as chord tones (`order.chord_tones`). */
 const CHORD_TONES = "order.chord_tones";
+
+/** The comparison of the key a dominant seventh resolving to its tonic settled last (`order.key_dominant`). */
+const KEY_DOMINANT = "order.key_dominant";
 
 /** The comparison of how well each reading's key fits the bars heard (`order.key_fit`). */
 const KEY_FIT = "order.key_fit";
@@ -78,7 +82,8 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const count = (offer: number) =>
     (standings[offer]?.outside?.length ?? 0) + (standings[offer]?.apparent?.length ?? 0);
   const fits = input.offers.map((offer) => offer.order?.find((s) => s.comparison === KEY_FIT)?.fit);
-  const keyed = keySentence(input, count, fits);
+  const settled = dominantSentence(input, count);
+  const keyed = keySentence(input, count, fits, settled !== null);
   const missing = input.offers.map(
     (offer) => offer.order?.find((s) => s.comparison === COMPLETE)?.missing ?? [],
   );
@@ -95,7 +100,15 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
   const alike = [
     "as many of these notes",
-    ...(keyed ? ["in keys that fit equally well"] : []),
+    ...(settled || keyed
+      ? [
+          settled && keyed
+            ? "in keys that fit equally well and that no dominant seventh settled one over the other"
+            : settled
+              ? "in keys that no dominant seventh settled one over the other"
+              : "in keys that fit equally well",
+        ]
+      : []),
     ...(completed ? ["with as many of their chord's notes sounding"] : []),
     ...(moved ? ["with roots as many fifths from the chord before"] : []),
     ...(bassed ? ["alike in whether their bass is the lowest note at the start of the beat"] : []),
@@ -114,6 +127,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     sentences: [
       opening,
       ...sentences,
+      ...(settled ? [settled] : []),
       ...(keyed ? [keyed] : []),
       ...(completed ? [completed] : []),
       ...(moved ? [moved] : []),
@@ -199,6 +213,67 @@ function namedAndCounted(names: string[]): string[] {
 }
 
 /**
+ * Where readings that take in the same notes are in keys a fifth apart, one of which a dominant seventh resolving to
+ * its tonic settled last, says so, and which note would end it: "Among readings that take in the same notes, of two
+ * keys a fifth apart, those in the key that a dominant seventh resolving to its tonic settled last come first: the dominant seventh D, F♯,
+ * A and C resolved to the tonic of G major on beat 1 of m. 12, and no F has sounded since, so readings in G major come
+ * before those in C major."
+ */
+function dominantSentence(
+  input: ExplanationInput,
+  count: (offer: number) => number,
+): Sentence | null {
+  const settles = input.offers.map(
+    (offer) => offer.order?.find((s) => s.comparison === KEY_DOMINANT)?.settles ?? [],
+  );
+  // Each resolution settles its key over one or both keys a fifth away: one clause for each resolution.
+  const clauses = new Map<
+    string,
+    { key: string; settled: Settled; over: string[]; lapse: string[] }
+  >();
+  const decided = new Set<number>();
+  input.offers.forEach((offer, index) => {
+    for (const settled of settles[index]!) {
+      const rivals = input.offers
+        .map((other, at) => ({ other, at }))
+        .filter(
+          ({ other, at }) => other.reading.key === settled.over && count(at) === count(index),
+        );
+      if (rivals.length === 0) continue;
+      decided.add(index);
+      rivals.forEach(({ at }) => decided.add(at));
+      const id = `${offer.reading.key}@${settled.span[1]}`;
+      const clause = clauses.get(id) ?? { key: offer.reading.key, settled, over: [], lapse: [] };
+      if (!clause.over.includes(settled.over)) {
+        clause.over.push(settled.over);
+        clause.lapse.push(...settled.lapse.filter((note) => !clause.lapse.includes(note)));
+      }
+      clauses.set(id, clause);
+    }
+  });
+  if (clauses.size === 0) return null;
+  const words = [...clauses.values()].map(({ key, settled, over, lapse }) => {
+    const notes = listWords(settled.dominant.map(noteWords));
+    const place = atWords(input, [settled.span[1]]);
+    const none =
+      lapse.length > 1
+        ? `neither ${listWords(lapse.map(noteWords), "or").replace(/ or ([^ ]+)$/, " nor $1")}`
+        : `no ${noteWords(lapse[0] ?? "")}`;
+    const others = listWords(over.map(keyWords));
+    return `the dominant seventh ${notes} resolved to the tonic of ${keyWords(key)}${place ? ` ${place}` : ""}, and ${none} has sounded since, so readings in ${keyWords(key)} come before those in ${others}`;
+  });
+  const principle = input.principle?.(KEY_DOMINANT, "key_dominant");
+  return {
+    text: `Among readings that take in the same notes, of two keys a fifth apart, those in the key that a dominant seventh resolving to its tonic settled last come first: ${words.join("; ")}.`,
+    sources: [...decided]
+      .sort((a, b) => a - b)
+      .map((offer) => ({ kind: "order" as const, offer, comparison: KEY_DOMINANT })),
+    notes: [],
+    why: principle ? { ...principle, rule: KEY_DOMINANT } : undefined,
+  };
+}
+
+/**
  * Where readings that take in the same notes are in different keys, says that those in the key that fits the bars
  * heard best come first, and names the keys of the readings offered from the best fit down: "Among readings that
  * take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of
@@ -209,6 +284,7 @@ function keySentence(
   input: ExplanationInput,
   count: (offer: number) => number,
   fits: (number | undefined)[],
+  settled: boolean,
 ): Sentence | null {
   const decides = input.offers.some((_, offer) =>
     input.offers.some(
@@ -234,7 +310,7 @@ function keySentence(
   const offers = input.offers.map((_, offer) => offer);
   const principle = input.principle?.(KEY_FIT, "key_fit");
   return {
-    text: `Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each bar heard so far, and letting the key change only where the notes give strong reason, ${order}.`,
+    text: `Among readings that take in the same notes${settled ? ", where no dominant seventh settled one key over the other," : ","} those in the key that best fits the music heard so far come first. Taking the notes of each bar heard so far, and letting the key change only where the notes give strong reason, ${order}.`,
     sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: KEY_FIT })),
     notes: [],
     why: principle ? { ...principle, rule: KEY_FIT } : undefined,

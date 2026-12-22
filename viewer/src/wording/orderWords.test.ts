@@ -95,6 +95,31 @@ test("says nothing of keys where the notes alone decide", () => {
   expect(texts.some((text) => text.includes("fits best"))).toBe(false);
 });
 
+/** An offer of `figure` in `key` that hears A outside its chord, its key fitting as `fit` says and settled as given. */
+function settledIn(key: string, figure: string, fit: number, over?: string): JointOffer {
+  const settles = over
+    ? [{ over, dominant: ["D", "F#", "A", "C"], span: [4, 8] as [number, number], lapse: ["F"] }]
+    : undefined;
+  return offer(key, figure, {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes: NOTES, outside: ["A"] },
+      { comparison: "order.key_dominant", kind: "key_dominant", ...(settles ? { settles } : {}) },
+      { comparison: "order.key_fit", kind: "key_fit", fit, bars: [3, 4] },
+    ],
+  });
+}
+
+test("says which key a dominant seventh settled over the key a fifth away, before the key that fits best", () => {
+  const offers = [
+    { ...settledIn("G", "V", -14, "C"), rank: 1 },
+    { ...settledIn("C", "I", -10), rank: 2 },
+  ];
+  expect(textsOf(offers).slice(2, 4)).toEqual([
+    "Among readings that take in the same notes, of two keys a fifth apart, those in the key that a dominant seventh resolving to its tonic settled last come first: the dominant seventh D, F♯, A and C resolved to the tonic of G major, and no F has sounded since, so readings in G major come before those in C major.",
+    "Among readings that take in the same notes, where no dominant seventh settled one key over the other, those in the key that best fits the music heard so far come first. Taking the notes of each bar heard so far, and letting the key change only where the notes give strong reason, C major fits best, then G major.",
+  ]);
+});
+
 /** An offer of `figure` in G that takes in G, B and D alike, its chord lacking `missing`. */
 function lacking(figure: string, missing: string[]): JointOffer {
   return offer("G", figure, {

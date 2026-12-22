@@ -258,6 +258,21 @@ export interface Standing {
   fifths?: number;
   lowest?: string;
   bass?: string;
+  /** `order.key_dominant`: the keys a fifth away over which a dominant seventh resolving to the tonic of the reading's
+   * key settled that key last, the settling still in force. */
+  settles?: Settled[];
+}
+
+/** A key a fifth away over which a dominant seventh resolving to its tonic settled a reading's key. */
+export interface Settled {
+  /** The other key, as "C" or "c". */
+  over: string;
+  /** The notes of the dominant seventh, in the order first heard. */
+  dominant: string[];
+  /** When the dominant seventh began and when the tonic triad arrived, in quarter notes. */
+  span: [number, number];
+  /** The notes of the other key's scale that the reading's key lacks: one struck after the tonic would end it. */
+  lapse: string[];
 }
 
 /**

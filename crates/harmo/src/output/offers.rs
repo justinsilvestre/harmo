@@ -22,7 +22,7 @@ use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::offered_holders;
-use crate::offers::order::{Moment, Standing, groups, standings};
+use crate::offers::order::{Moment, Standing, ranks, standings};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -192,7 +192,7 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     let mut offers: Vec<JointOfferOutput> =
         offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect();
     let standings: Vec<Vec<Standing>> = offers.iter().map(|offer| offer.order.clone()).collect();
-    for (offer, group) in offers.iter_mut().zip(groups(&standings)) {
+    for (offer, group) in offers.iter_mut().zip(ranks(&standings)) {
         offer.rank = group + 1;
     }
     offers
