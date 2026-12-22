@@ -18,6 +18,7 @@ pub mod record;
 
 use super::merge::{Held, opening_merged};
 use super::opening::Stated;
+use crate::engine::history::withholds;
 use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
@@ -101,14 +102,45 @@ fn followed(
     (carries || target.holds_chord(&reading)).then_some((reading, own.label()))
 }
 
-/// Returns the segment that a proposed hypothesis assigns to slice `at`.
+/// Returns the segment that a proposed hypothesis assigns to slice `at`, none where the segment after it on the
+/// path withholds it (`history::withholds`).
 fn segment_at(moment: &Moment, h: &PendingKeyHypothesis, own: &KeySegment, at: usize) -> Option<KeySegment> {
     if own.heard.start as usize <= at {
         return Some(*own);
     }
     let layers = moment.layers;
+    let mut after = *own;
     let mut path = (h.previous != KeyHypothesisId::NONE).then(|| layers.key.path_back(h.previous));
-    path.as_mut()?.map(|last| layers.segment(last)).find(|s| s.heard.start as usize <= at)
+    for segment in path.as_mut()?.map(|last| layers.segment(last)) {
+        if segment.heard.start as usize <= at {
+            return (!withholds(
+                moment.slices,
+                &segment,
+                (after.heard.start as usize, after.heard.chord),
+                at,
+            ))
+            .then_some(segment);
+        }
+        after = segment;
+    }
+    None
+}
+
+/// Reports whether a proposed hypothesis, going on from `from` (its parent or a past merged into it) after the
+/// moment, withdraws the reading the trace follows: `from`'s segment holds the moment, and the hypothesis opens a
+/// chord after it that withholds it (`history::withholds`).
+fn withdraws(
+    record: &Record,
+    pending: &Pending,
+    moment: &Moment,
+    (h, from): (&PendingKeyHypothesis, KeyHypothesisId),
+) -> bool {
+    if moment.index <= record.target.at || from == KeyHypothesisId::NONE {
+        return false;
+    }
+    let before = moment.layers.segment(from);
+    before.heard.start as usize <= record.target.at
+        && withholds(moment.slices, &before, (moment.index, pending.segment(h).heard.chord), record.target.at)
 }
 
 /// Gives the ids of the rules that propose a chord at the slice, and for each that does not, its id and the tests it
@@ -207,7 +239,10 @@ pub fn held(
         };
         for (i, (h, (state, before))) in stated.iter().enumerate() {
             let Some((reading, now)) = followed(record, pending, moment, h) else { continue };
-            record.count(index, (fate_of(i), reading, now), None);
+            let carried = |id: KeyHypothesisId| record.carriers.contains(&id);
+            let withdrawn = carried(h.parent) && withdraws(record, pending, moment, (h, h.parent));
+            let fate = if withdrawn { Fate::Withdrawn } else { fate_of(i) };
+            record.count(index, (fate, reading, now), None);
             let opens = pending.segment(h).heard.start as usize == index;
             if opens && index <= record.target.at {
                 record.keys.push(KeyAtEntry { slice: index, before: *before, after: state.play, reading });
@@ -284,8 +319,9 @@ fn carries(record: &Record, pending: &Pending, moment: &Moment, held: &Held) -> 
     if index == target.at {
         return target.holds_chord(&pending.segment(&held.hypothesis).label());
     }
-    let carried = |id: KeyHypothesisId| record.carriers.contains(&id);
     let h = &held.hypothesis;
+    let carried =
+        |id: KeyHypothesisId| record.carriers.contains(&id) && !withdraws(record, pending, moment, (h, id));
     let names_it = || {
         segment_at(moment, h, &pending.segment(h), target.at).is_some_and(|s| target.holds_chord(&s.label()))
     };
@@ -313,9 +349,8 @@ pub fn committed(moment: &Moment, stored: &[KeyHypothesisId]) {
         }
         record.carriers = stored.iter().zip(flags).filter(|(_, c)| *c).map(|(&id, _)| id).collect();
         let (layers, at) = (moment.layers, record.target.at);
-        let segment_at = |id: KeyHypothesisId| {
-            layers.key.path_back(id).map(|h| layers.segment(h)).find(|s| s.heard.start as usize <= at)
-        };
+        let segment_at =
+            |id: KeyHypothesisId| crate::engine::history::offered_segment_at(layers, moment.slices, id, at);
         let own: Vec<KeySegment> = (record.carriers.iter())
             .filter_map(|&id| segment_at(id).filter(|s| record.target.holds_chord(&s.label())))
             .collect();

@@ -1,4 +1,5 @@
 use super::{Spec, chord, hear_through, slices};
+use harmo::engine::chord::listening::ChordListening;
 use harmo::rules::chord::condition::Ruled;
 use harmo::theory::chord::Quality;
 
@@ -178,4 +179,43 @@ fn the_ninth_of_a_dominant_seventh_struck_again_and_left_by_leap_leaves_the_chor
         (2.0, &[held(&a_seventh).as_slice(), &[("E", 76, 4, true)]].concat()),
     ]);
     assert!(hear_through(&slices, chord("A", Quality::DominantSeventh), 0, 2).is_ok());
+}
+
+/// The notes of F major over C3 held, a pedal point, its F5 leaping up to A5, between two statements of C major.
+fn c_major_through_f_major() -> Result<ChordListening, Ruled> {
+    let slices = slices(&[
+        (0.0, &C_MAJOR),
+        (1.0, &[("C", 48, 1, false), ("F", 65, 2, true), ("A", 69, 3, true), ("F", 77, 4, true)]),
+        (1.5, &[("C", 48, 1, false), ("F", 65, 2, false), ("A", 69, 3, false), ("A", 81, 4, true)]),
+        (2.0, &[C_MAJOR.as_slice(), &[("E", 76, 4, true)]].concat()),
+    ]);
+    hear_through(&slices, chord("C", Quality::Major), 0, 3)
+}
+
+#[test]
+fn the_notes_of_a_neighbor_chord_leap_among_themselves_until_the_chord_returns() {
+    let heard = c_major_through_f_major().unwrap();
+    assert_eq!((heard.unresolved().count(), heard.change), (0, None));
+}
+
+#[test]
+fn a_note_of_no_chord_that_leaps_over_a_chord_going_on_rules_it_out() {
+    let slices = slices(&[
+        (0.0, &C_MAJOR),
+        (1.0, &[held(&C_MAJOR).as_slice(), &[("F", 77, 4, true)]].concat()),
+        (1.5, &[held(&C_MAJOR).as_slice(), &[("A", 81, 4, true)]].concat()),
+        (2.0, &[held(&C_MAJOR).as_slice(), &[("E", 76, 4, true)]].concat()),
+    ]);
+    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 3).is_err());
+}
+
+#[test]
+fn the_notes_of_another_chord_after_an_incomplete_chord_are_judged_by_their_own_lines() {
+    let slices = slices(&[
+        (0.0, &[("C", 48, 1, true), ("G", 67, 3, true)]),
+        (1.0, &[("C", 48, 1, false), ("F", 65, 2, true), ("A", 69, 3, true), ("F", 77, 4, true)]),
+        (1.5, &[("C", 48, 1, false), ("F", 65, 2, false), ("A", 69, 3, false), ("A", 81, 4, true)]),
+        (2.0, &[C_MAJOR.as_slice(), &[("E", 76, 4, true)]].concat()),
+    ]);
+    assert!(hear_through(&slices, chord("C", Quality::Major), 0, 3).is_err());
 }

@@ -170,6 +170,13 @@ pub fn of_fate(fate: Fate) -> Condition {
             Some("KPA p. 304"),
             "listener::keys::leaves_pivot_unborne",
         ),
+        Fate::Withdrawn => condition(
+            "the chord heard there was kept through another chord that the notes state, and the next chord did not \
+             bring it back, so the other chord embellished nothing and the reading of the chord kept is withdrawn",
+            Decision(9),
+            Some("B&S pp. 330–331; KPA pp. 137, 140, 210"),
+            "history::withholds",
+        ),
     }
 }
 
@@ -227,9 +234,9 @@ fn of_ruled(ruled: Ruled) -> Condition {
             code,
         ),
         Ruled::ChangeNotReturned => condition(
-            "the bass moves on from under another chord the notes state before this chord returns",
+            "before this chord returns from another chord the notes state, the bass moves to a note outside this chord, or moves as the notes state a further chord",
             Decision(9),
-            Some("KPA pp. 137, 140"),
+            Some("KPA pp. 115, 137, 140"),
             code,
         ),
     }

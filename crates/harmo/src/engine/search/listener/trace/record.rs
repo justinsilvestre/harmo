@@ -63,6 +63,9 @@ pub enum Fate {
     KeyOutOfPlay,
     /// It begins a chord in another key while the key it named the chord before in is still out of play.
     PivotUnborne,
+    /// It goes on to a chord with another root while the chord that gives the moment is still kept through another
+    /// chord the notes state, so it withdraws that chord's reading and goes on without it.
+    Withdrawn,
 }
 
 /// How many interpretations met a fate at a slice, by the reading they give the moment, the chord they hold now and

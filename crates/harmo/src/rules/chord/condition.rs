@@ -7,9 +7,11 @@
 //! - a seventh chord's root or seventh, or an augmented triad's fifth, has not sounded while the chord itself is stated,
 //!   or a member is missing while its letter sounds altered (`stated`);
 //! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`), the ninth above a
-//!   seventh chord's root aside (`is_ninth`);
+//!   seventh chord's root aside (`is_ninth`), and the notes of a passing or neighbor chord in play, or of a chord over a
+//!   pedal point (`ChangeInPlay::has_as_member`);
 //! - the notes state another chord while it goes on, and the bass is no passing or neighbor tone and no
-//!   pedal point, or from its first slice, and the bass moves before they stop stating it (`change`).
+//!   pedal point, or the bass moves before the chord returns, to a note outside it or as the notes state a further
+//!   chord (`change`).
 
 pub mod change;
 pub mod record;
@@ -36,8 +38,8 @@ pub enum Ruled {
     /// The notes state another chord while the chord goes on, over a bass that enters after a rest in its line, so
     /// that no note approaches it.
     ChangeAfterRest,
-    /// The bass moves on from under another chord the notes state while the chord goes on, and the chord does
-    /// not return.
+    /// The bass moves on under another chord the notes state while the chord goes on, to a note outside the chord or
+    /// as the notes state a further chord, and the chord does not return.
     ChangeNotReturned,
 }
 
@@ -68,11 +70,12 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
     if let Some(missing) = stated::missing(context, change.unwrap_or(None)) {
         return Err(Ruled::Unstated(missing));
     }
+    let after = change.unwrap_or(None);
     let mut notes = match context.is_opening {
         true => Vec::new(),
-        false => unresolved::carried(context, &before)?,
+        false => unresolved::carried(context, &before, after)?,
     };
-    notes.extend(unresolved::struck(context)?);
+    notes.extend(unresolved::struck(context, after)?);
     Ok(ChordListening { change: change?, ..ChordListening::default() }.with_unresolved(&notes))
 }
 

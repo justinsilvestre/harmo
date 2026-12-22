@@ -172,6 +172,34 @@ impl Exits {
         crate::rules::chord::condition::unresolved::ends_pedals(heard, listening, opened.chord)
     }
 
+    /// Reports whether the chord of an exit still holds a change in play when the history opens `next`, so that
+    /// the history withholds that chord's reading (`history::withholds`).
+    pub(crate) fn change_unsettled(&self, position: usize, moment: &Moment, next: Chord) -> bool {
+        let Some(segment) = self.keys[position].segment.as_ref() else { return false };
+        crate::engine::history::withheld_from(moment.slices, segment, (moment.index, next)).is_some()
+    }
+
+    /// Prints where a history whose chord still holds a change in play leads into a new chord after it
+    /// (`change_unsettled`), whether it opens it (`open`) or another test keeps it from opening (`closed`): the kind
+    /// of change, where the chord's reading is withheld from and its key.
+    fn fired_unsettled(&self, position: usize, moment: &Moment, next: Chord, would_open: bool) {
+        let Some(segment) = self.keys[position].segment.as_ref() else { return };
+        let Some(change) = segment.heard.listening.change else { return };
+        let from = crate::engine::history::withheld_from(moment.slices, segment, (moment.index, next));
+        let kind = match (
+            change.from_start,
+            moment.slices[moment.index].bass().map(|b| b.midi) == Some(change.bass),
+        ) {
+            (true, _) => "start",
+            (false, true) => "held",
+            (false, false) => "moved",
+        };
+        let label = segment.label().figure().replace(' ', "_");
+        let kind = format!("change_unsettled_{kind}_{}_{label}", if would_open { "open" } else { "closed" });
+        let start = moment.slices[from.unwrap_or(segment.heard.start as usize)].start;
+        fires::print(&kind, start, moment.slices[moment.index].start, Some(segment.function.key));
+    }
+
     /// Prints where a reading opens after an exit only because its history rehears its chord (`listener::rehear`).
     pub(crate) fn fired_rehearing(&self, position: usize, opening: &Opening, moment: &Moment) {
         let start = self.keys[position].segment.map_or(moment.index, |segment| segment.heard.start as usize);
@@ -237,6 +265,9 @@ impl Exits {
                     let gives_way =
                         || self.ends_pedals(p, opened, moment) && self.ends_resolved(p, moment, opened.chord);
                     admitted[p] = leads_in && (rehears || gives_way());
+                    if leads_in && fires::is_on() && self.change_unsettled(p, moment, opened.chord) {
+                        self.fired_unsettled(p, moment, opened.chord, admitted[p]);
+                    }
                     if leads_in && rehears && fires::is_on() && !gives_way() {
                         self.fired_rehearing(p, opening, moment);
                     }

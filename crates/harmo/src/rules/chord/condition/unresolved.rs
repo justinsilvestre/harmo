@@ -16,6 +16,9 @@
 //! A note approached and left by leap is a free anticipation only where it belongs to the next chord (Kostka, Payne and Almén 2023, pp. 186, 209): it is
 //! held until the chord changes, and rules the chord out if its line moves on first.
 //!
+//! The notes of a passing or neighbor chord in play over the chord, or of a chord over a pedal point, are not judged by
+//! their own lines (`ChangeInPlay::has_as_member`): the chord's return shows that they embellish it.
+//!
 //! A nonchord tone's resolution is judged too: while the chord goes on, the note a nonchord tone moves to must be
 //! a member of it, or a nonchord tone itself of a kind its own line shows, judged in its turn (`resolution`).
 //! Whether the tone before a nonchord tone may be outside the chord is left open (Kostka, Payne and Almén 2023,
@@ -25,7 +28,7 @@
 use super::record::{self, Resolved, Why};
 use super::{Ruled, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
-use crate::engine::chord::listening::{ChordListening, Unresolved};
+use crate::engine::chord::listening::{ChangeInPlay, ChordListening, Unresolved};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::search::listener::fires;
 use crate::pitch::pitch_class;
@@ -90,12 +93,22 @@ fn ruled_by(context: &ChordSliceContext, (onset, note): (usize, SliceNote), why:
 }
 
 /// Judges the notes outside the context's chord whose kind was not yet shown before its slice, and returns
-/// those still not shown.
-pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<Vec<Unresolved>, Ruled> {
+/// those still not shown. A note that belongs to another chord in play over it, before the slice or after it (`after`),
+/// is not judged by its own line (`ChangeInPlay::has_as_member`); a pedal point is, since it began under the chord
+/// before.
+pub fn carried(
+    context: &ChordSliceContext,
+    before: &ChordListening,
+    after: Option<ChangeInPlay>,
+) -> Result<Vec<Unresolved>, Ruled> {
     let until = context.slice.start + LOOK_AHEAD;
     let mut kept = Vec::new();
     for unresolved in before.unresolved() {
         let note = context.slices[unresolved.onset].notes[unresolved.note];
+        let mut changes = [before.change, after].into_iter().flatten();
+        if !unresolved.pedal && changes.any(|change| change.has_as_member(context.chord, note.tpc)) {
+            continue;
+        }
         let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
         let verdict = match unresolved.awaits_next_chord {
@@ -316,13 +329,18 @@ fn from_outside(slices: &[Slice], (onset, line): (usize, &NoteLine), (chord, sta
 }
 
 /// Judges the notes outside the context's chord that its slice brings: every note sounding where the segment
-/// opens, and the notes struck later. Returns those whose kind is not yet shown.
-pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
+/// opens, and the notes struck later. Returns those whose kind is not yet shown. A note of another chord in play after
+/// the slice (`change`) is not judged by its own line (`ChangeInPlay::has_as_member`).
+pub fn struck(context: &ChordSliceContext, change: Option<ChangeInPlay>) -> Result<Vec<Unresolved>, Ruled> {
     let mut kept = Vec::new();
     let notes = context.slice.notes.iter().enumerate();
     let judged = notes.filter(|(_, note)| context.is_opening || note.attacked);
     let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
     for (index, note) in outside {
+        if change.is_some_and(|change| change.has_as_member(context.chord, note.tpc)) {
+            fired_in_other_chord(context, note);
+            continue;
+        }
         if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
             fired_at_rest(context);
             ruled_by(context, (context.index, *note), NoKind::EntersFromRest);
@@ -349,6 +367,19 @@ pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
         }
     }
     Ok(kept)
+}
+
+/// Prints where a note of another chord in play fits no kind of nonchord tone by its own line, so that the chord goes on
+/// only because the note belongs to that chord.
+fn fired_in_other_chord(context: &ChordSliceContext, note: &SliceNote) {
+    if fires::is_on()
+        && matches!(
+            verdict(context, (context.index, &heard(context, note)), false),
+            Verdict::NoKind(_) | Verdict::AwaitsNextChord
+        )
+    {
+        fires::print_chord("other_chord_member", context.slice.start, context.chord);
+    }
 }
 
 /// Returns the line of a note struck at the context's slice, as far as the look-ahead (`NoteLine::heard_by_listener`).

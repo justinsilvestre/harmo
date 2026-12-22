@@ -10,6 +10,7 @@ mod differences;
 mod equivalence;
 mod headline;
 mod held_resolution;
+mod kept_chord_bass;
 mod labelfit;
 mod layer;
 mod listener_properties;
