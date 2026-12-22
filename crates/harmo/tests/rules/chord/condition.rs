@@ -2,6 +2,7 @@
 
 mod change;
 mod stated;
+mod stray;
 mod unresolved;
 
 use harmo::engine::chord::hooks::{ChordSliceContext, members_sounding};

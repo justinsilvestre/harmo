@@ -71,6 +71,14 @@ pub fn follow(
     Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other: stated.members }))
 }
 
+/// Returns the pitch classes outside the chord of another chord that the slice's notes state, as a set of bits, where there
+/// are two or more: a single note outside it embellishes alone.
+pub fn foreign_members(slice: &Slice, chord: Chord) -> u16 {
+    let own = chord.members().fold(0u16, |set, member| set | 1 << pitch_class(member));
+    let foreign = stated_triads(slice, chord, Struck::Any).map_or(0, |stated| stated.members) & !own;
+    if foreign.count_ones() > 1 { foreign } else { 0 }
+}
+
 /// Names the setting through which alone the notes of the slice state another chord against the chord held, if
 /// any: `change_rootless` (a triad that lacks the chord's root).
 fn fired_kind(slice: &Slice, chord: Chord) -> Option<&'static str> {

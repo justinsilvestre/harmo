@@ -518,6 +518,15 @@ pub const BORNE_OUT: Condition = condition(
     "offer::pool::leave_out_pasts_sharpened",
 );
 
+/// A reading is left out at a moment where a note sounds under its chord that is no kind of nonchord tone.
+pub const STRAY: Condition = condition(
+    "a note above the bass held from a chord it belonged to is a pedal point only if a chord agrees with it again before \
+     its line leaves it; while one left sooner sounds, the chord that lacks it is not offered",
+    Basis::Decision(45),
+    Some("KPA pp. 210-211"),
+    "condition::stray::stray_note",
+);
+
 /// Where the notes bear out no reading of the moment, every reading whose key is in play is offered.
 pub const NONE_BORNE_OUT: Condition = condition(
     "where the notes bear out no reading of the moment at all, they tell none apart, and every reading of an \

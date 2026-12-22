@@ -598,7 +598,7 @@ fn is_embellishing(slices: &[Slice], at: usize, next: &SliceNote) -> bool {
 /// Reports whether a note struck at slice `onset` goes on a pitch class that its line has sounded since an earlier
 /// slice, where it was a member of a major or minor triad whose three notes sounded: a pedal point that "begins as
 /// a chord tone" (Kostka, Payne and Almén 2023, p. 210), above the bass.
-fn is_upper_pedal(slices: &[Slice], onset: usize, note: &SliceNote) -> bool {
+pub(super) fn is_upper_pedal(slices: &[Slice], onset: usize, note: &SliceNote) -> bool {
     let start = pedal_onset(slices, onset, note);
     let pitch_class = note.midi.rem_euclid(12);
     (start..onset).any(|index| is_triad_member(&slices[index], pitch_class))

@@ -338,6 +338,29 @@ impl Futures {
         found
     }
 
+    /// Returns the latest slice at which a history that came to a hypothesis's state began the chord it holds, as
+    /// `earliest_start` finds the earliest: a chord is kept from a moment by a note under it (`stray_note`) only where every
+    /// one of those histories hears the note under it.
+    pub fn latest_start(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> usize {
+        if let Some(found) = heard.shared_pools().latest_of(hypothesis) {
+            return found;
+        }
+        let segment = heard.segment(hypothesis);
+        let slice = self.slice_of(heard, hypothesis);
+        let parent = heard.parent_of(hypothesis);
+        let mut found = match parent != KeyHypothesisId::NONE && heard.previous_of(hypothesis) != parent {
+            true => self.latest_start(heard, parent),
+            false => (segment.heard.start as usize).min(slice),
+        };
+        for past in heard.merged().pasts_of(hypothesis) {
+            if heard.segment(past).heard.chord == segment.heard.chord {
+                found = found.max(self.latest_start(heard, past));
+            }
+        }
+        heard.shared_pools().keep_latest(hypothesis, found);
+        found
+    }
+
     /// The tonics of the keys in play at the hypothesis and in the states that follow it by the report point. Each
     /// hypothesis's are kept, so that the keys in play of each state are worked out once.
     pub fn tonics_through(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> Tonics {

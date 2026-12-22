@@ -14,6 +14,7 @@
 pub mod change;
 pub mod record;
 pub mod stated;
+pub mod stray;
 pub mod unresolved;
 
 use crate::engine::chord::hooks::ChordSliceContext;

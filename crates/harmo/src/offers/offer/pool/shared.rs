@@ -26,6 +26,8 @@ pub struct SharedPools {
     /// (`Futures::earliest_start`), found once for the analysis: it depends on nothing heard after the hypothesis,
     /// so not on the moment or the report point of the pool that asks.
     starts: Mutex<FastHashMap<KeyHypothesisId, u32>>,
+    /// The latest such slice (`Futures::latest_start`).
+    latest: Mutex<FastHashMap<KeyHypothesisId, u32>>,
 }
 
 impl SharedPools {
@@ -59,6 +61,18 @@ impl SharedPools {
     /// Keeps the earliest start found for a hypothesis.
     pub(super) fn keep_start(&self, hypothesis: KeyHypothesisId, start: usize) {
         let mut starts = self.starts.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        starts.insert(hypothesis, start as u32);
+    }
+
+    /// The latest start found for a hypothesis, if any.
+    pub(super) fn latest_of(&self, hypothesis: KeyHypothesisId) -> Option<usize> {
+        let starts = self.latest.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        starts.get(&hypothesis).map(|&start| start as usize)
+    }
+
+    /// Keeps the latest start found for a hypothesis.
+    pub(super) fn keep_latest(&self, hypothesis: KeyHypothesisId, start: usize) {
+        let mut starts = self.latest.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
         starts.insert(hypothesis, start as u32);
     }
 
