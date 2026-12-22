@@ -41,6 +41,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const standings = input.offers.map((offer) =>
     offer.order?.find((s) => s.comparison === CHORD_TONES),
   );
+  const complete = input.offers.map((offer) => offer.order?.find((s) => s.comparison === COMPLETE));
   const first = standings.find((standing) => standing !== undefined);
   const beat = first?.notes ?? [];
   if (input.offers.length < 2 || beat.length === 0) return null;
@@ -68,6 +69,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       .concat(standing?.is_apart ? ["apart"] : [])
       .concat(standing?.is_incomplete ? ["incomplete"] : [])
       .concat(standing?.unresolved?.length ? [`unresolved ${standing.unresolved.join(" ")}`] : [])
+      .concat((standing?.stands_for ?? []).map(({ note, member }) => `${note} for ${member}`))
       .join("|");
     const same = groups.find((group) => group.outside === outside);
     if (same) same.offers.push(offer);
@@ -92,6 +94,14 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     const standing = standings[group.offers[0]!];
     return !!standing?.unresolved?.length && !standing.apparent?.length;
   });
+  const standIn = input.principle?.(CHORD_TONES, "stands_for");
+  const firstStandIn = groups.findIndex(
+    (group, index) =>
+      !!standings[group.offers[0]!]?.stands_for?.length &&
+      ![firstApparent, firstDecorating, firstApart, firstIncomplete, firstUnresolved].includes(
+        index,
+      ),
+  );
   const special = (index: number) =>
     index === firstApparent && apparent
       ? apparent
@@ -103,21 +113,30 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
             ? incomplete
             : index === firstUnresolved && unresolved
               ? unresolved
-              : undefined;
+              : index === firstStandIn && standIn
+                ? standIn
+                : undefined;
   const firstPlain = groups.findIndex((_, index) => !special(index));
   const sentences = groups.map((group, index): Sentence => {
     const names = namesWords(
       group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
     );
     const standing = standings[group.offers[0]!];
-    const sources = cited(group.offers);
+    const completeness = complete[group.offers[0]!];
+    // Where a note stands for a member, `order.complete` says whether the member counts as sounding.
+    const sources = [
+      ...cited(group.offers),
+      ...(completeness?.stands_for?.length
+        ? group.offers.map((offer) => ({ kind: "order" as const, offer, comparison: COMPLETE }))
+        : []),
+    ];
     return {
-      text: `${heardWords(names, standing)}.`,
+      text: `${heardWords(names, standing, completeness)}.`,
       sources,
       notes: [],
       // The preference for chord tones is cited at the first group that needs no other principle; an apparent seventh
-      // chord, a seventh that only decorates or goes on another way than down by step, and a seventh chord that lacks a note, at
-      // the first group that has one.
+      // chord, a seventh that only decorates or goes on another way than down by step, a seventh chord that lacks a note, and a
+      // note that stands for a member, at the first group that has one.
       why: special(index)
         ? { ...special(index)!, rule: CHORD_TONES }
         : index === firstPlain && principle
@@ -125,13 +144,15 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
           : undefined,
     };
   });
-  // A seventh chord that lacks a note, or whose seventh is unresolved, counts one more note outside it. Of readings that hear as many notes outside their
+  // A note that stands for a member of the chord does not count as outside it. A seventh chord that lacks a note, or whose
+  // seventh is unresolved, counts one more note outside it. Of readings that hear as many notes outside their
   // chord, one that lacks a note, or whose seventh only decorates, comes later.
   const count = (offer: number) => {
     const standing = standings[offer];
     const incomplete = standing?.is_incomplete ? 1 : 0;
     const outside =
-      (standing?.outside?.length ?? 0) +
+      (standing?.outside?.length ?? 0) -
+      (standing?.stands_for?.length ?? 0) +
       notCounted(standing).length +
       incomplete +
       (standing?.unresolved?.length ?? 0);
@@ -143,9 +164,11 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     return fit === undefined ? undefined : `${fit}${displacedBy(offer) ? " closed" : ""}`;
   });
   const keyed = keySentences(input, count, keys);
-  const complete = input.offers.map((offer) => offer.order?.find((s) => s.comparison === COMPLETE));
+  // A member that a note stands for does not count as missing, where the comparison says so.
   const missing = complete.map((standing) => [
-    ...(standing?.missing ?? []),
+    ...(standing?.missing ?? []).filter(
+      (note) => !standing?.stands_for?.some(({ member }) => member === note),
+    ),
     ...notCounted(standing),
   ]);
   const unconvincing = input.offers.map(
@@ -460,8 +483,14 @@ function nonchordSentence(
       group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
     );
     const notes = listWords(group.notes.map(noteWords));
+    // A note that stands for a member does move on to it by step, but not each time it sounds, or not at once.
+    const standing = group.offers.flatMap(
+      (offer) =>
+        input.offers[offer]!.order?.find((s) => s.comparison === CHORD_TONES)?.stands_for ?? [],
+    );
+    const isStandIn = standing.some(({ note }) => note === group.notes[0]);
     return group.notes.length === 1
-      ? `heard as ${names}, ${notes} sounds at the start of the beat outside the chord and does not move on by step`
+      ? `heard as ${names}, ${notes} sounds at the start of the beat outside the chord and does not ${isStandIn ? "each time move straight on by step" : "move on by step"}`
       : `heard as ${names}, ${notes} sound at the start of the beat outside the chord and do not all move on by step`;
   });
   const rest =
@@ -804,10 +833,19 @@ function fifthsWords(fifths: number): string {
  * notes outside the chord", or "Heard as V⁶ in G, all of them are chord tones"; and where the root or the seventh
  * of their seventh chord only decorates it, that the chord is only an apparent seventh chord, and that note one outside
  * it; and where a note of their seventh chord does not sound, or its seventh goes on another way than down by step, that
- * this counts as one more note outside it.
+ * this counts as one more note outside it. Of a note that stands for a member of their chord it says so, and whether that
+ * member counts as sounding (`completeness`, what `order.complete` found): "Heard as I in C, A stands for G, to which it
+ * moves by step over the same bass, so it is not counted outside the chord, and G counts as sounding".
  */
-function heardWords(names: string, standing: Standing | undefined): string {
-  const outside = standing?.outside ?? [];
+function heardWords(
+  names: string,
+  standing: Standing | undefined,
+  completeness: Standing | undefined,
+): string {
+  const standIns = standing?.stands_for ?? [];
+  const outside = (standing?.outside ?? []).filter(
+    (note) => !standIns.some((standIn) => standIn.note === note),
+  );
   const apparent = standing?.apparent ?? [];
   const heard = `Heard as ${names}`;
   const decorating = standing?.decorating ?? [];
@@ -824,8 +862,14 @@ function heardWords(names: string, standing: Standing | undefined): string {
         : standing?.is_incomplete
           ? `not every note of the seventh chord sounds, ${againstIt}`
           : "";
-  const root = [only, unresolved].filter((words) => words !== "").join("; ");
-  if (outside.length === 0 && root !== "" && notCounted(standing).length === 0)
+  const delaying = standIns.length ? standInWords(standIns, completeness) : "";
+  const root = [delaying, only, unresolved].filter((words) => words !== "").join("; ");
+  if (
+    outside.length === 0 &&
+    root !== "" &&
+    standIns.length === 0 &&
+    notCounted(standing).length === 0
+  )
     return `${heard}, all of them are chord tones, but ${root}`;
   if (outside.length === 0)
     return root ? `${heard}, ${root}` : `${heard}, all of them are chord tones`;
@@ -835,6 +879,19 @@ function heardWords(names: string, standing: Standing | undefined): string {
       ? `${heard}, ${notes} is a note outside the chord`
       : `${heard}, ${notes} are notes outside the chord`;
   return root ? `${counted}; ${root}` : counted;
+}
+
+/** Says which notes stand for which members of the chord, and that a member so delayed counts as sounding, if it does. */
+function standInWords(
+  standIns: { note: string; member: string }[],
+  completeness: Standing | undefined,
+): string {
+  const notes = listWords(standIns.map(({ note }) => noteWords(note)));
+  const members = listWords([...new Set(standIns.map(({ member }) => noteWords(member)))]);
+  if (standIns.length > 1)
+    return `${notes} stand for ${members}, to which they move by step over the same bass, so they are not counted outside the chord`;
+  const sounding = completeness?.stands_for?.length ? `, and ${members} counts as sounding` : "";
+  return `${notes} stands for ${members}, to which it moves by step over the same bass, so it is not counted outside the chord${sounding}`;
 }
 
 /** The most groups of readings lacking the same notes named in one sentence; the readings of the rest are counted. */

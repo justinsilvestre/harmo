@@ -444,3 +444,70 @@ test("says when the seventh of a chord goes on another way than down by step", (
     "Ranked first, ii⁶₅ in G and IV in G, equally likely.",
   ]);
 });
+
+test("says which note stands for a member of the chord, and counts neither against the reading", () => {
+  const notes = ["C", "E", "A"];
+  const heard = (figure: string, found: Partial<Standing>, lacking: Partial<Standing>) =>
+    offer("C", figure, {
+      order: [
+        { comparison: "order.chord_tones", kind: "chord_tones", notes, ...found },
+        { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
+        { comparison: "order.complete", kind: "complete", ...lacking },
+      ],
+    });
+  const stands_for = [{ note: "A", member: "G" }];
+  const one = heard("I", { outside: ["A"], stands_for }, { missing: ["G"], stands_for });
+  const offers = [one, heard("vi6", {}, {})];
+  expect(textsOf(offers).slice(1, 4)).toEqual([
+    "Heard as I in C, A stands for G, to which it moves by step over the same bass, so it is not counted outside the chord, and G counts as sounding.",
+    "Heard as vi⁶ in C, all of them are chord tones.",
+    "Ranked first, I in C and vi⁶ in C, equally likely.",
+  ]);
+  const seven = heard(
+    "V7/IV",
+    { outside: ["A"], stands_for },
+    { missing: ["G", "Bb"], stands_for },
+  );
+  expect(textsOf([one, seven])[2]).toBe(
+    "Among readings that take in as many notes in the same key, those whose chord has more of its notes sounding come first: heard as V⁷/IV in C, the chord's B♭ does not sound.",
+  );
+});
+
+test("says that the notes of a cadential six-four stand for members that still count as missing", () => {
+  const notes = ["G", "C", "E"];
+  const heard = (figure: string, found: Partial<Standing>, missing: string[]) =>
+    offer("C", figure, {
+      order: [
+        { comparison: "order.chord_tones", kind: "chord_tones", notes, ...found },
+        { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
+        { comparison: "order.complete", kind: "complete", missing },
+      ],
+    });
+  const stands_for = [
+    { note: "C", member: "B" },
+    { note: "E", member: "D" },
+  ];
+  const five = heard("V", { outside: ["C", "E"], stands_for }, ["B", "D"]);
+  expect(textsOf([heard("I64", {}, []), five]).slice(2)).toEqual([
+    "Heard as V in C, C and E stand for B and D, to which they move by step over the same bass, so they are not counted outside the chord.",
+    "Among readings that take in as many notes in the same key, those whose chord has more of its notes sounding come first: heard as V in C, the chord's B and D do not sound.",
+    "Ranked first, I⁶₄ in C; second, V in C.",
+  ]);
+});
+
+test("does not say that a strong note never moves on by step where it stands for a member", () => {
+  const notes = ["C", "E", "A"];
+  const heard = (figure: string, found: Partial<Standing>, unconvincing: string[]) =>
+    offer("C", figure, {
+      order: [
+        { comparison: "order.chord_tones", kind: "chord_tones", notes, ...found },
+        { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
+        { comparison: "order.nonchord_tones", kind: "nonchord_tones", outside: unconvincing },
+      ],
+    });
+  const stands_for = [{ note: "A", member: "G" }];
+  const offers = [heard("vi6", {}, []), heard("I", { outside: ["A"], stands_for }, ["A"])];
+  expect(textsOf(offers)[3]).toContain(
+    "heard as I in C, A sounds at the start of the beat outside the chord and does not each time move straight on by step.",
+  );
+});

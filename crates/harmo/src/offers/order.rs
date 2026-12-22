@@ -63,7 +63,13 @@ pub const CHORD_TONES: Comparison = Comparison {
               half-diminished seventh chord that does not come later so counts one more note outside it where its seventh \
               is heard to go on, but not down by step: in the lines that last sound the seventh on the beat, the next \
               other note heard by the report point is in none of them a semitone or a tone lower. Such a chord does not \
-              come later among readings that then hear as many notes outside their chord. \
+              come later among readings that then hear as many notes outside their chord. A note that stands for a \
+              member of the chord does not count as outside it, as a suspension or an appoggiatura does: it sounds as the \
+              beat begins; in one of the lines that last sound it on the beat, the next other note heard by the report point is that member, a \
+              semitone or a tone away; no note of the beat sounds the member; the member comes over the same bass \
+              note, where nothing outside the chord sounds, and on no stronger beat than the one the beat's notes are \
+              counted from; the beat sounds the chord's root or two of its members; and it is the only such note, or one of \
+              two over the chord's root. \
               Notes are counted once for each pitch class, and a note enharmonic with a \
               member counts as that member. Where the beat holds more than one chord, only the part of it in which the \
               moment falls, half a beat or a third, counts, here and in the comparisons after: where no one chord takes \
@@ -90,6 +96,12 @@ pub const CHORD_TONES: Comparison = Comparison {
                       (apparent 4/3 and 4/2 chords made by a passing or neighbouring note over a stationary bass); \
                       pp. 451–452 (triads with an added 6th, most often IV: \"the (ii⁶₅) is really a IV with added \
                       6th\", and \"the addition of a 4th turns a 6/3 chord\" into an apparent 4/3); \
+                      pp. 334–336 (over 1 or 5 in the bass, a 6th that \"decorates the 5th\", as in Chopin's op. 62 \
+                      no. 2, makes an apparent vi⁶ or iii⁶: \"the chords function as tonics, not submediants\"); p. 184 \
+                      (the cadential six-four \"resolves over a stationary bass\", from the strong part of a beat to a \
+                      weaker one where it resolves within the beat); p. 342 (accented six-fours \"resolve (over a \
+                      stationary bass) from a stronger to a weaker beat\" and \"delay the arrival of an expected melodic \
+                      or harmonic event\"); \
                       p. 57 (a 7th that passes from the octave is the origin of the real seventh chord); p. 209 (the \
                       7th of ii⁷ and IV⁷ is mostly prepared as a common tone and accented; where it is not, it \
                       \"generally functions as a passing tone (8–7) within an extended ii or IV\")",
@@ -100,6 +112,10 @@ pub const CHORD_TONES: Comparison = Comparison {
                       of all types\", a decision influenced by \"its suspension into the next chord\"); p. 219 (\"the 7th of the chord almost always resolves down by step\"); p. 231 (the \
                       7th of V⁴₃ moving up, an exception of the dominant); p. 197 (a sixth suspended into a fifth is \
                       not a chord of its own: it \"would not be correct to analyze Example 12-16 as viiø⁶₅–vi⁶–I\"); \
+                      pp. 195–197 (a suspension \"holds on to, or suspends, a chord tone after other parts have moved on \
+                      to the next chord\"; but for the 9–8, \"the note of resolution should not be present anywhere in the \
+                      texture when a suspension occurs\"; \"consonant suspensions do occur\"); p. 198 (the retardation, \"a \
+                      suspension with an upward resolution\"); p. 205 (appoggiaturas are accented and left by step); \
                       p. 237 (\"Incomplete chords must contain at least the root and the 7th\"); p. 133 (\"the instability of the \
                       six-four\", \"not used as a substitute for the more stable root-position or first-inversion \
                       sonorities\"); p. 137 (the passing six-four \"usually falls on a weak beat\", and has a \"weak \
@@ -155,6 +171,14 @@ pub const CHORD_TONES: Comparison = Comparison {
             pages: "p. 219",
         },
         Principle {
+            about: "stands_for",
+            text: "A suspension or an appoggiatura sounds in place of a note of the chord and then moves on to it by step, \
+                   while the bass stays. The chord is the one heard when that note arrives, so the note that delays it \
+                   does not count against that chord.",
+            citation: 2,
+            pages: "pp. 195–198",
+        },
+        Principle {
             about: "incomplete",
             text: "Seventh chords other than dominants are usually heard complete, above all in inversion; in root position \
                    the fifth is often left out. So where a note of such a chord does not sound, a simpler chord that \
@@ -183,7 +207,11 @@ pub const CHORD_TONES: Comparison = Comparison {
                  better or unchanged in every set and collection; the seventh that goes on another way than down by \
                  step, against main 4ad8b36c: an acceptable whole reading first at 76.74% against 76.59%, the \
                  chord alone first at 84.09% against 83.99%, every expected figure better or unchanged in every set and \
-                 collection",
+                 collection; the note that stands for the member it moves on to, here and in order.complete, against main \
+                 50b50b77: an acceptable whole reading first at 76.91% against 76.74%, among the first two at 83.77% \
+                 against 83.47%, the chord alone first at 84.25% against 84.09%, every expected figure better or \
+                 unchanged in every set and collection; in a blind sample of 30 places, two judges each, the reading \
+                 put first was more apt than the one displaced at 9, less apt at 3 and alike at 17",
 };
 
 /// The key that best accounts for the notes and chords heard so far, half bar by half bar, with the key changing only where the
@@ -325,19 +353,25 @@ pub const COMPLETE: Comparison = Comparison {
     summary: "Of readings that the comparisons before do not tell apart, lists first those whose chord has fewer of \
               its members missing from the notes sounding in the moment's beat, up to the report point: the \
               members of a chord are usually all present. A member counts as present where a note of its pitch \
-              class sounds, unless order.chord_tones finds that it only decorates the chord.",
+              class sounds, unless order.chord_tones finds that it only decorates the chord, and also where \
+              order.chord_tones finds that a note outside the chord stands for it, moving on to it by step, if that is \
+              the only such note. Where two or more notes stand for members, as in a cadential six-four, those members \
+              count as missing.",
     citations: &[Citation {
         source: KOSTKA_PAYNE_ALMEN_2023,
         locator: "p. 82 (\"all members of the triad are usually present\"; in three parts \"complete triads are \
                   commonly used; however, the 5th of the triad is often omitted\"); p. 121 (\"inverted triads are \
-                  usually complete in three-part writing\")",
+                  usually complete in three-part writing\"); pp. 195–196 (a suspension \"holds on to, or suspends, a \
+                  chord tone\", which \"should not be present anywhere in the texture\" meanwhile); p. 135 (\"much \
+                  debate\" over what symbols to use for the cadential six-four, I⁶₄ or V⁶₄–⁵₃)",
     }],
     principles: &[Principle {
         about: "complete",
         text: "A chord is usually heard with all its notes present, so a reading whose chord sounds complete is \
-               listed before one that leaves some of its chord's notes unheard.",
+               listed before one that leaves some of its chord's notes unheard. A single chord note that is only \
+               delayed, by a note that moves on to it by step, counts as present.",
         citation: 0,
-        pages: "pp. 82, 121",
+        pages: "pp. 82, 121, 195–196",
     }],
     provenance: "measured by the expected order figures against order.chord_tones and order.key_fit on tune, 975 \
                  pieces: an acceptable whole reading first at 69.4% of the music against 66.1%, among the first two \
@@ -485,6 +519,14 @@ pub const POSITION: Comparison = Comparison {
 pub const COMPARISONS: &[Comparison] =
     &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, SIX_FOUR, NEAR_TONIC, BASS, POSITION];
 
+/// A note outside a reading's chord that sounds in place of a member of it and moves on to that member (`stand_ins`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct StandIn {
+    pub note: String,
+    /// The member, as the chord spells it.
+    pub member: String,
+}
+
 /// What a comparison found in one reading.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct Standing {
@@ -526,6 +568,11 @@ pub struct Standing {
     /// though it sounds as a member (`COMPLETE`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub unresolved: Vec<String>,
+    /// Those of `outside` that stand for a member of the reading's chord, to which they move on, so that they do not count as
+    /// outside it (`CHORD_TONES`); or, where only one note does, that note, so that its member does not count as missing
+    /// though `missing` names it (`COMPLETE`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub stands_for: Vec<StandIn>,
     /// The members of the reading's chord that no note of the beat sounds (`COMPLETE`), in the chord's order: root,
     /// third, fifth, seventh; one that sounds without counting as a member is in `apparent` or `decorating`. Empty
     /// where every member sounds.
@@ -584,11 +631,18 @@ impl Standing {
         self.apparent.len() + self.decorating.len()
     }
 
+    /// How many members of the reading's chord count as missing from the notes of the beat (`COMPLETE`).
+    fn missing_members(&self) -> usize {
+        self.missing.len() - self.stands_for.len() + self.not_counted()
+    }
+
     /// How many notes count as outside the reading's chord, and whether it comes later among readings that hear as many,
     /// since its seventh only decorates or its seventh chord lacks a member (`CHORD_TONES`).
     fn outside_chord(&self) -> (usize, bool) {
-        let count =
-            self.outside.len() + self.not_counted() + usize::from(self.is_incomplete) + self.unresolved.len();
+        let count = self.outside.len() - self.stands_for.len()
+            + self.not_counted()
+            + usize::from(self.is_incomplete)
+            + self.unresolved.len();
         (count, !self.decorating.is_empty() || self.is_incomplete)
     }
 }
@@ -608,6 +662,8 @@ pub struct BeatNotes {
     rising: Vec<Tpc>,
     /// Those of `notes` that are heard to go on, but not down by step (`goes_on_but_not_down`).
     unresolved: Vec<Tpc>,
+    /// The steps by which `notes` move on over the same bass to notes that do not sound in the beat (`steps_on`).
+    steps: Vec<StepOn>,
     /// Those of `notes` that would be unconvincing as nonchord tones (`is_unconvincing`).
     unconvincing: Vec<Tpc>,
     /// The pairs of pitch classes that sound in the beat only one after the other, a line stepping from the first to
@@ -617,11 +673,25 @@ pub struct BeatNotes {
     before: Vec<Tpc>,
 }
 
+/// A note of the beat that moves on by step over the same bass (`steps_on`).
+struct StepOn {
+    note: Tpc,
+    /// The pitch class it moves to.
+    to: u8,
+    /// The pitch classes sounding where it arrives.
+    sounding: u16,
+}
+
 impl BeatNotes {
     pub fn of(heard: &Heard) -> BeatNotes {
         let (slices, now) = (heard.slices(), heard.now());
-        let (onset, end) = chord_window(slices, now);
-        let is_part = (onset, end) != unit(slices, now, BEAT_LEVEL);
+        let window = chord_window(slices, now);
+        let is_part = window != unit(slices, now, BEAT_LEVEL);
+        BeatNotes { is_part, ..BeatNotes::in_window(slices, window) }
+    }
+
+    /// The notes of the beat, or part of it, `slices[onset..end]`, given the slices heard.
+    fn in_window(slices: &[Slice], (onset, end): (usize, usize)) -> BeatNotes {
         let notes = sounding(&slices[onset..end]);
         // A single line, or a line in octaves, has no bass under it: its lowest note may be a melody note.
         let lowest = (!slices[onset].is_single_line()).then(|| slices[onset].bass()).flatten();
@@ -633,10 +703,22 @@ impl BeatNotes {
             notes.iter().copied().filter(|&note| is_unconvincing(slices, (onset, end), note)).collect();
         let unresolved =
             notes.iter().copied().filter(|&note| goes_on_but_not_down(slices, (onset, end), note)).collect();
+        let steps = notes.iter().flat_map(|&note| steps_on(slices, (onset, end), note)).collect();
         let successions = successions(&slices[..end], onset);
         let lowest = lowest.map(|note| note.tpc);
         let before = onset.checked_sub(1).map(|at| sounding(&slices[at..onset])).unwrap_or_default();
-        BeatNotes { notes, is_part, lowest, ornaments, rising, unresolved, unconvincing, successions, before }
+        BeatNotes {
+            notes,
+            is_part: false,
+            lowest,
+            ornaments,
+            rising,
+            unresolved,
+            steps,
+            unconvincing,
+            successions,
+            before,
+        }
     }
 
     /// The notes given, as if they sounded on the moment's beat in this order, the first lowest at its onset with the
@@ -656,6 +738,7 @@ impl BeatNotes {
             ornaments: vec![],
             rising: vec![],
             unresolved: vec![],
+            steps: vec![],
             unconvincing: vec![],
             successions: vec![],
             before: vec![],
@@ -824,27 +907,64 @@ fn moves_up_by_step(slices: &[Slice], beat: (usize, usize), note: Tpc) -> bool {
     departures(slices, beat, note).iter().all(|departure| departure.is_some_and(|by| (1..=2).contains(&by)))
 }
 
-/// Whether the pitch class of `note` is heard to go on after the beat `slices[beat.0..beat.1]` last sounds it, and in none
-/// of the lines that sound it there down by step: the first other pitch in each line, the nearest where it sounds several,
-/// among the slices heard. A line that is not heard to go on tells nothing, so at least one must be.
-fn goes_on_but_not_down(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> bool {
+/// How a line goes on from a note (`goings_on`).
+struct Going<'s> {
+    /// The slice in which the beat last sounds the note.
+    from: usize,
+    /// The slice in which the line first sounds another pitch, and that note.
+    at: usize,
+    to: &'s SliceNote,
+    /// By how many semitones the line moves.
+    by: i32,
+}
+
+/// How the pitch class of `note` goes on after the beat `slices[beat.0..beat.1]` last sounds it, in each line that sounds it
+/// there: to the first other pitch in the line, the nearest where it sounds several, among the slices heard. A line that is
+/// not heard to go on is left out.
+fn goings_on(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> Vec<Going<'_>> {
     let is_note = |n: &&SliceNote| pitch_class(n.tpc) == pitch_class(note);
-    let Some(at) = (onset..end).rev().find(|&at| slices[at].notes.iter().any(|n| is_note(&n))) else {
-        return false;
+    let Some(from) = (onset..end).rev().find(|&at| slices[at].notes.iter().any(|n| is_note(&n))) else {
+        return vec![];
     };
     let goes_on = |n: &SliceNote| {
-        slices[at + 1..].iter().find_map(|slice| {
-            let line: Vec<i32> = slice
-                .notes
-                .iter()
-                .filter(|other| is_same_line(other, n))
-                .map(|other| other.midi - n.midi)
-                .collect();
-            if line.contains(&0) { None } else { line.into_iter().min_by_key(|by| by.abs()) }
+        (from + 1..slices.len()).find_map(|at| {
+            let line = slices[at].notes.iter().filter(|other| is_same_line(other, n));
+            let to = line.min_by_key(|other| (other.midi - n.midi).abs())?;
+            (to.midi != n.midi).then_some(Going { from, at, to, by: to.midi - n.midi })
         })
     };
-    let moves: Vec<i32> = slices[at].notes.iter().filter(is_note).filter_map(goes_on).collect();
-    !moves.is_empty() && !moves.iter().any(|by| (-2..=-1).contains(by))
+    slices[from].notes.iter().filter(is_note).filter_map(goes_on).collect()
+}
+
+/// Whether the pitch class of `note` is heard to go on after the beat last sounds it, and in none of the lines that sound
+/// it there down by step (`goings_on`). A line that is not heard to go on tells nothing, so at least one must be.
+fn goes_on_but_not_down(slices: &[Slice], beat: (usize, usize), note: Tpc) -> bool {
+    let goings = goings_on(slices, beat, note);
+    !goings.is_empty() && !goings.iter().any(|going| (-2..=-1).contains(&going.by))
+}
+
+/// The steps by which the pitch class of `note` moves on, in the lines that last sound it in the beat
+/// `slices[beat.0..beat.1]` (`goings_on`), as a suspension or an appoggiatura does: accented, so that it sounds at the
+/// beat's onset (Kostka, Payne and Almén 2023, pp. 195, 205), and to a note that does not sound in the beat, since "the note of resolution should not be present anywhere in the texture when a suspension occurs" (p. 196),
+/// over the same bass note, in any octave, and on no stronger beat than the one the beat
+/// begins on (Aldwell, Schachter and Cadwallader 2019, pp. 184, 342).
+fn steps_on(slices: &[Slice], beat: (usize, usize), note: Tpc) -> Vec<StepOn> {
+    let sounding_in_beat = pitch_classes(&sounding(&slices[beat.0..beat.1]));
+    let is_accented = slices[beat.0].notes.iter().any(|n| pitch_class(n.tpc) == pitch_class(note));
+    let bass = |at: usize| slices[at].bass().map(|bass| bass.tpc);
+    let is_delayed = |going: &Going| {
+        is_accented
+            && (1..=2).contains(&going.by.abs())
+            && sounding_in_beat & 1 << pitch_class(going.to.tpc) == 0
+            && bass(going.at) == bass(going.from)
+            && slices[going.at].metric_level <= slices[beat.0].metric_level
+    };
+    let step = |going: Going| StepOn {
+        note,
+        to: pitch_class(going.to.tpc),
+        sounding: pitch_classes(&sounding(&slices[going.at..=going.at])),
+    };
+    goings_on(slices, beat, note).into_iter().filter(is_delayed).map(step).collect()
 }
 
 /// Whether the pitch class of `note` would be unconvincing as a nonchord tone in the beat `slices[beat.0..beat.1]`, by
@@ -1127,6 +1247,33 @@ fn unresolved_seventh(notes: &BeatNotes, label: &Label) -> Option<Tpc> {
     notes.unresolved.iter().copied().find(|&note| pitch_class(note) == seventh)
 }
 
+/// The notes of the beat outside the reading's chord that stand for a member of it, each with that member: the note moves on
+/// to the member by step over the same bass (`steps_on`), where no note outside the chord sounds, so that it delays the
+/// member as a suspension does (Kostka, Payne and Almén 2023, pp. 195–198). The beat must give reason to hear the chord
+/// already, by its root or two of its members. Only one note stands so, or two over the chord's root, as in a six-four that
+/// resolves to a five-three (Aldwell, Schachter and Cadwallader 2019, pp. 184, 342): where more of the notes move, or two
+/// over another bass, the chord itself changes.
+fn stand_ins(notes: &BeatNotes, label: &Label) -> Vec<StandIn> {
+    let members: Vec<Tpc> = label.chord().members().collect();
+    let (chord, beat) = (pitch_classes(&members), pitch_classes(&notes.notes));
+    let is_suggested = beat & 1 << pitch_class(label.root) != 0 || (beat & chord).count_ones() >= 2;
+    let is_outside = |note: Tpc| chord & 1 << pitch_class(note) == 0;
+    let member_for = |note: Tpc| {
+        let mut steps = notes.steps.iter().filter(|step| step.note == note && step.sounding & !chord == 0);
+        steps.find_map(|step| members.iter().copied().find(|&member| pitch_class(member) == step.to))
+    };
+    let outside = notes.notes.iter().copied().filter(|&note| is_suggested && is_outside(note));
+    let found: Vec<StandIn> = outside
+        .filter_map(|note| {
+            let member = crate::pitch::tpc_name(member_for(note)?);
+            Some(StandIn { note: crate::pitch::tpc_name(note), member })
+        })
+        .collect();
+    let is_over_root = notes.lowest.is_some_and(|lowest| pitch_class(lowest) == pitch_class(label.root));
+    let at_most = if is_over_root { 2 } else { 1 };
+    if found.len() <= at_most { found } else { vec![] }
+}
+
 /// Finds which notes of the beat the reading hears outside its chord: the finding and the quantity by which
 /// `CHORD_TONES` decides, from the same code.
 pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
@@ -1148,6 +1295,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         is_apart: apparent.is_apart,
         is_incomplete,
         unresolved: unresolved.map(crate::pitch::tpc_name).into_iter().collect(),
+        stands_for: stand_ins(notes, label),
         ..Standing::default()
     }
 }
@@ -1171,6 +1319,9 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
     let sounding: Vec<u8> = notes.notes.iter().map(|&n| pitch_class(n)).collect();
     let missing = label.chord().members().filter(|&member| !sounding.contains(&pitch_class(member)));
     let apparent = apparent_member(notes, label);
+    // Two notes or more that delay members make a chord of their own, such as the cadential six-four, which some analysts
+    // name for itself (Kostka, Payne and Almén 2023, p. 135), so only a single one counts as its member.
+    let stands_for = Some(stand_ins(notes, label)).filter(|found| found.len() == 1).unwrap_or_default();
     Standing {
         comparison: COMPLETE.id,
         kind: "complete",
@@ -1178,6 +1329,7 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
         is_apart: apparent.is_apart,
         missing: missing.map(crate::pitch::tpc_name).collect(),
+        stands_for,
         ..Standing::default()
     }
 }
@@ -1265,7 +1417,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match (a.kind, a.fit, b.fit) {
         // A key in which the music last closed comes just before the key whose place it takes.
         (_, Some(x), Some(y)) => y.total_cmp(&x).then(a.displaces.is_none().cmp(&b.displaces.is_none())),
-        ("complete", ..) => (a.missing.len() + a.not_counted()).cmp(&(b.missing.len() + b.not_counted())),
+        ("complete", ..) => a.missing_members().cmp(&b.missing_members()),
         ("six_four", ..) => (a.is_six_four && !a.is_pedal).cmp(&(b.is_six_four && !b.is_pedal)),
         ("position", ..) => a.is_inverted.cmp(&b.is_inverted),
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
@@ -1528,6 +1680,7 @@ mod tests {
             ornaments: vec![],
             rising: vec![],
             unresolved: vec![],
+            steps: vec![],
             unconvincing: vec![],
             successions: vec![],
             before: vec![],
@@ -1832,6 +1985,105 @@ mod tests {
         assert!(is_incomplete(&bare, Quality::MinorSeventh, "Eb"));
         let major = BeatNotes::with_before(&["Eb", "D", "G"].map(tpc), &["D", "F"].map(tpc));
         assert!(is_incomplete(&major, Quality::MajorSeventh, "Eb"));
+    }
+
+    /// The chords as `beats` gives them, each line moving to the nearest note of the name given.
+    fn moving(chords: &[&str]) -> Vec<Slice> {
+        let mut slices = beats(chords);
+        for at in 0..slices.len() {
+            for line in 0..slices[at].notes.len() {
+                let before = if at > 0 { slices[at - 1].notes[line].midi } else { 60 };
+                let note = &mut slices[at].notes[line];
+                let up = (i32::from(pitch_class(note.tpc)) - before).rem_euclid(12);
+                note.midi = before + if up > 6 { up - 12 } else { up };
+            }
+        }
+        slices
+    }
+
+    /// How the chord tones of I in C stand on the first of the beats given, and how complete it is.
+    fn over_c(chords: &[&str]) -> (Standing, Standing) {
+        standing_first(chords, &label("C", Quality::Major, "C"))
+    }
+
+    /// How a reading's chord tones stand on the first of the beats given, and how complete its chord is.
+    fn standing_first(chords: &[&str], label: &Label) -> (Standing, Standing) {
+        let heard = moving(chords);
+        let notes = BeatNotes::in_window(&heard, (0, 1));
+        (chord_tones(&notes, label), complete(&notes, label))
+    }
+
+    fn stand_in(note: &str, member: &str) -> StandIn {
+        StandIn { note: note.to_string(), member: member.to_string() }
+    }
+
+    /// Over C held in the bass, A falls to G (6–5): it stands for G, so I hears no note outside its chord and lacks none,
+    /// as vi⁶, whose notes all sound. Before A is heard to move on it counts outside.
+    #[test]
+    fn a_note_that_moves_by_step_to_a_missing_member_over_the_same_bass_stands_for_it() {
+        let (tones, whole) = over_c(&["C E A", "C E G"]);
+        assert_eq!(
+            (&tones.outside[..], &tones.stands_for[..]),
+            (&["A".to_string()][..], &[stand_in("A", "G")][..])
+        );
+        assert_eq!(tones.outside_chord(), (0, false));
+        assert_eq!((&whole.missing[..], whole.missing_members()), (&["G".to_string()][..], 0));
+        assert_eq!(whole.stands_for, [stand_in("A", "G")]);
+        let six = standing_first(&["C E A", "C E G"], &label("A", Quality::Minor, "C"));
+        assert_eq!(prefers(&tones, &six.0), std::cmp::Ordering::Equal);
+        assert_eq!(prefers(&whole, &six.1), std::cmp::Ordering::Equal);
+        let (tones, whole) = over_c(&["C E A"]);
+        assert_eq!((tones.outside_chord(), whole.missing_members()), ((1, false), 1));
+        assert!(tones.stands_for.is_empty() && whole.stands_for.is_empty());
+    }
+
+    /// A step up counts as well, as in a retardation: B rises to C over E.
+    #[test]
+    fn a_note_that_rises_to_a_missing_member_stands_for_it() {
+        let (tones, whole) = over_c(&["E G B", "E G C"]);
+        assert_eq!(tones.stands_for, [stand_in("B", "C")]);
+        assert_eq!((tones.outside_chord(), whole.missing_members()), ((0, false), 0));
+    }
+
+    /// A counts outside I in C where G already sounds with it; where the bass moves as A falls; where A falls onto a
+    /// stronger beat; where a note outside the chord sounds as A falls; where only one member sounds, not the root; and where
+    /// A enters after the beat has begun.
+    #[test]
+    fn a_note_outside_the_chord_counts_where_it_does_not_delay_a_member() {
+        let stands = |slices: &[Slice], beat: (usize, usize)| {
+            !stand_ins(&BeatNotes::in_window(slices, beat), &label("C", Quality::Major, "C")).is_empty()
+        };
+        assert!(stands(&moving(&["C E A", "C E G"]), (0, 1)));
+        assert!(!stands(&moving(&["C E G A", "C E G G"]), (0, 1)), "the member sounds already");
+        assert!(!stands(&moving(&["C E A", "E E G"]), (0, 1)), "the bass moves");
+        // The second beat of the bar is weaker than the third.
+        assert!(!stands(&moving(&["C E G", "C E A", "C E G"]), (1, 2)), "onto a stronger beat");
+        assert!(!stands(&moving(&["C E A", "C F G"]), (0, 1)), "a note outside the chord sounds");
+        assert!(!stands(&moving(&["E B A", "E C G"]), (0, 1)), "one member, not the root");
+        assert!(!stands(&moving(&["C E E", "C E A", "C E G"]), (0, 2)), "A enters after the beat has begun");
+    }
+
+    /// Over C, E and G rise to F and A: I moves on to IV⁶₄, whose root is not in the bass, so the chord changes and E and G
+    /// count outside IV.
+    #[test]
+    fn two_notes_that_move_over_another_note_than_the_root_do_not_stand_for_members() {
+        let (tones, _) = standing_first(&["C E G", "C F A"], &label("F", Quality::Major, "C"));
+        assert!(tones.stands_for.is_empty());
+        assert_eq!(tones.outside_chord(), (2, false));
+    }
+
+    /// The cadential six-four: over G, C and E fall to B and D. In V (G, B, D) neither counts as outside, but B and D count
+    /// as missing, so that I⁶₄, whose notes all sound, comes first by the notes of its chord.
+    #[test]
+    fn two_notes_that_stand_for_members_leave_the_members_missing() {
+        let chords = ["G C E", "G B D"];
+        let (tones, whole) = standing_first(&chords, &label("G", Quality::Major, "G"));
+        assert_eq!(tones.stands_for, [stand_in("C", "B"), stand_in("E", "D")]);
+        assert_eq!(tones.outside_chord(), (0, false));
+        assert!(whole.stands_for.is_empty());
+        assert_eq!(whole.missing_members(), 2);
+        let (_, one) = standing_first(&chords, &label("C", Quality::Major, "G"));
+        assert_eq!(prefers(&one, &whole), std::cmp::Ordering::Less);
     }
 
     /// A half-diminished seventh chord on the leading tone counts with the dominants, one on the second degree does not.

@@ -269,6 +269,10 @@ export interface Standing {
   /** `order.chord_tones`: the seventh of the reading's chord, neither a dominant nor a fully diminished one, where it is
    * heard to go on, but not down by step; it counts as one more note outside the chord. */
   unresolved?: string[];
+  /** `order.chord_tones`: the notes of `outside` that stand for a member of the chord, to which they move on by step over
+   * the same bass, as a suspension does; they do not count as outside the chord. `order.complete`: that note where it is
+   * the only one, so that its member, though in `missing`, does not count as missing. */
+  stands_for?: { note: string; member: string }[];
   missing?: string[];
   /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it is a
    * pedal one. */
