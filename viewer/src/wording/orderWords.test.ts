@@ -235,3 +235,34 @@ test("says which strong notes outside the chord do not move on by step", () => {
     "Ranked first, V⁷/V in B♭; second, vi⁴₃ in B♭.",
   ]);
 });
+
+test("says where the seventh of a chord only decorates the triad", () => {
+  const notes = ["A", "C#", "E", "G#"];
+  const fit = {
+    comparison: "order.key_fit",
+    kind: "key_fit",
+    fit: -10,
+    bars: [1, 1] as [number, number],
+  };
+  const offers = [
+    offer("A", "I", {
+      order: [
+        { comparison: "order.chord_tones", kind: "chord_tones", notes, outside: ["G#"] },
+        fit,
+        { comparison: "order.complete", kind: "complete" },
+      ],
+    }),
+    offer("A", "I7", {
+      order: [
+        { comparison: "order.chord_tones", kind: "chord_tones", notes, decorating: ["G#"] },
+        fit,
+        { comparison: "order.complete", kind: "complete", decorating: ["G#"] },
+      ],
+    }),
+  ];
+  expect(textsOf(offers).slice(1)).toEqual([
+    "Heard as I in A, G♯ is a note outside the chord.",
+    "Heard as I⁷ in A, G♯, the seventh of the chord, only passes by or moves on up by step, so it is heard as a note that decorates the triad.",
+    "Ranked first, I in A; second, I⁷ in A.",
+  ]);
+});
