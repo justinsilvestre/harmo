@@ -98,7 +98,9 @@ def classify(t):
         return 'kept:' + change, notes
     toks = [] if notes == '-' else notes.split(',')
     if toks:
-        if triad in ('struck-earlier', 'other'):
+        exact = t[3].split('|')[1].split()
+        if triad in ('struck-earlier', 'other') or (triad == 'seventh' and exact[2] in ('M', 'm', 'd', 'a')):
+            # A whole triad sounds whose note outside a triad read is only its seventh: it is still another triad.
             return 'other-triad-sounds', triad
         classes = [note_class(x) for x in toks]
         worst = min(classes, key=lambda c: NOTE_ORDER.index(c) if c in NOTE_ORDER else 99)
@@ -156,7 +158,8 @@ def features(t):
                 f.add('leap-back')
         if change != '-':
             f.add('kept:' + change)
-        if triad in ('struck-earlier', 'other') and change == '-':
+        is_triad = t[3].split('|')[1].split()[2] in ('M', 'm', 'd', 'a')
+        if change == '-' and (triad in ('struck-earlier', 'other') or (triad == 'seventh' and is_triad)):
             f.add('other-triad-sounds:' + triad)
     if 'chord.propose_resolution' in t[20] and 'chord.propose_templates' not in t[20]:
         f.add('proposed-only-by-resolution')
