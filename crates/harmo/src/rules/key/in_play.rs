@@ -154,6 +154,19 @@ fn is_foreign(held: Key, local: Option<Key>, heard: &Heard) -> bool {
         && sounds_foreign_members(heard.chord, held, heard.slices, heard.index)
 }
 
+/// Reports whether the notes sounding in the slice state the dominant whole and nothing else: its root, third and
+/// seventh, and the diminished fifth of a leading-tone chord, with no note outside it. A dominant that is only
+/// implied, or that passing notes outline, announces no new key, as a sign settles the opening only where the notes
+/// sounding state its tonic (docs/design/listener-state.md, "The key at the opening").
+fn states_whole(heard: &Heard) -> bool {
+    let Some(slice) = heard.slices.get(heard.index) else { return false };
+    let is_perfect_fifth = |place: usize| place == 2 && heard.chord.quality == Quality::DominantSeventh;
+    let sounds = |member: Tpc| slice.notes.iter().any(|note| note.tpc == member);
+    let mut needed = heard.chord.members().enumerate().filter(|&(place, _)| !is_perfect_fifth(place));
+    needed.all(|(_, member)| sounds(member))
+        && slice.notes.iter().all(|note| heard.chord.member_index_enharmonic(note.tpc).is_some())
+}
+
 /// Returns the key that a dominant foreign to the key held leads to, where the key held has no reading of it, applied or
 /// borrowed:
 /// a dominant seventh chord, its root, third and seventh heard, or a leading-tone triad or half-diminished seventh
@@ -174,6 +187,9 @@ fn foreign_dominant(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key>
     };
     let lead = lead_of(heard.chord, heard.bass, heard.members).filter(|_| is_dominant)?;
     if !interpret(held, heard.chord).is_empty() || !is_foreign(held, local, heard) {
+        return None;
+    }
+    if !states_whole(heard) {
         return None;
     }
     let signature = |key: Key| key.tonic - if key.mode == Mode::Minor { 3 } else { 0 };
