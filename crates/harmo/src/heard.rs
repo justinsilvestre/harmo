@@ -216,7 +216,7 @@ impl<'a> Heard<'a> {
     /// The segment of a hypothesis heard that covers slice `at`, as the readings offered take it: none where the
     /// segment after it on the path withholds it (`history::withholds`).
     pub fn offered_segment_at(&self, hypothesis: KeyHypothesisId, at: usize) -> Option<KeySegment> {
-        offered_segment_at(&self.analysis.layers, self.stored(hypothesis), at)
+        offered_segment_at(&self.analysis.layers, self.slices, self.stored(hypothesis), at)
     }
 
     /// The label that a hypothesis heard gives slice `at`.

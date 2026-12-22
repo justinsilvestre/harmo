@@ -174,9 +174,9 @@ impl Exits {
 
     /// Reports whether the chord of an exit still holds a change in play when the history opens `next`, so that
     /// the history withholds that chord's reading (`history::withholds`).
-    pub(crate) fn change_unsettled(&self, position: usize, next: Chord) -> bool {
+    pub(crate) fn change_unsettled(&self, position: usize, moment: &Moment, next: Chord) -> bool {
         let Some(segment) = self.keys[position].segment.as_ref() else { return false };
-        crate::engine::history::withholds(segment, next)
+        crate::engine::history::withholds(moment.slices, segment, (moment.index, next))
     }
 
     /// Prints where a history whose chord still holds a change in play leads into a new chord after it
@@ -264,7 +264,7 @@ impl Exits {
                     let gives_way =
                         || self.ends_pedals(p, opened, moment) && self.ends_resolved(p, moment, opened.chord);
                     admitted[p] = leads_in && (rehears || gives_way());
-                    if leads_in && fires::is_on() && self.change_unsettled(p, opened.chord) {
+                    if leads_in && fires::is_on() && self.change_unsettled(p, moment, opened.chord) {
                         self.fired_unsettled(p, moment, admitted[p]);
                     }
                     if leads_in && rehears && fires::is_on() && !gives_way() {

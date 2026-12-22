@@ -182,7 +182,8 @@ fn path_back(
     for id in heard.path_back(hypothesis) {
         let segment = analysis.layers.segment(id);
         let start = first_frames[segment.heard.start as usize];
-        let withheld = after.is_some_and(|next| withholds(&segment, next.heard.chord));
+        let opening = |next: KeySegment| (next.heard.start as usize, next.heard.chord);
+        let withheld = after.is_some_and(|next| withholds(heard.slices(), &segment, opening(next)));
         if start < end && !withheld {
             runs.push((start, end, segment.label()));
         }

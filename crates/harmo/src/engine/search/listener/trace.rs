@@ -113,7 +113,8 @@ fn segment_at(moment: &Moment, h: &PendingKeyHypothesis, own: &KeySegment, at: u
     let mut path = (h.previous != KeyHypothesisId::NONE).then(|| layers.key.path_back(h.previous));
     for segment in path.as_mut()?.map(|last| layers.segment(last)) {
         if segment.heard.start as usize <= at {
-            return (!withholds(&segment, after.heard.chord)).then_some(segment);
+            return (!withholds(moment.slices, &segment, (after.heard.start as usize, after.heard.chord)))
+                .then_some(segment);
         }
         after = segment;
     }
@@ -133,7 +134,8 @@ fn withdraws(
         return false;
     }
     let before = moment.layers.segment(from);
-    before.heard.start as usize <= record.target.at && withholds(&before, pending.segment(h).heard.chord)
+    before.heard.start as usize <= record.target.at
+        && withholds(moment.slices, &before, (moment.index, pending.segment(h).heard.chord))
 }
 
 /// Gives the ids of the rules that propose a chord at the slice, and for each that does not, its id and the tests it
@@ -342,7 +344,8 @@ pub fn committed(moment: &Moment, stored: &[KeyHypothesisId]) {
         }
         record.carriers = stored.iter().zip(flags).filter(|(_, c)| *c).map(|(&id, _)| id).collect();
         let (layers, at) = (moment.layers, record.target.at);
-        let segment_at = |id: KeyHypothesisId| crate::engine::history::offered_segment_at(layers, id, at);
+        let segment_at =
+            |id: KeyHypothesisId| crate::engine::history::offered_segment_at(layers, moment.slices, id, at);
         let own: Vec<KeySegment> = (record.carriers.iter())
             .filter_map(|&id| segment_at(id).filter(|s| record.target.holds_chord(&s.label())))
             .collect();

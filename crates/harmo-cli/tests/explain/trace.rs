@@ -88,7 +88,7 @@ fn holds_after(search: &ScoreSearch, target: &Target, after: usize) -> bool {
     let layers = &search.analysis.layers;
     let stored: Vec<_> = layers.key.ranking(after).map(|r| r.iter().collect()).unwrap_or_default();
     stored.into_iter().any(|id| {
-        let segment = harmo::engine::history::offered_segment_at(layers, id, target.at);
+        let segment = harmo::engine::history::offered_segment_at(layers, &search.slices, id, target.at);
         segment.is_some_and(|s| target.holds_chord(&s.label()))
     })
 }

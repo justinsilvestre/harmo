@@ -295,7 +295,8 @@ impl Futures {
         for (next, link) in self.next_of(hypothesis) {
             ways += 1;
             // A way that opens a chord withholding this one's reading gives it no end (`history::withholds`).
-            if !goes_on(next, link) && withholds(&segment, heard.segment(next).heard.chord) {
+            let opening = (self.slice_of(heard, next), heard.segment(next).heard.chord);
+            if !goes_on(next, link) && withholds(heard.slices(), &segment, opening) {
                 continue;
             }
             match goes_on(next, link) {

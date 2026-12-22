@@ -91,9 +91,15 @@ fn segment_at(pending: &Pending, moment: &Moment, h: &PendingKeyHypothesis, at: 
     if h.previous == KeyHypothesisId::NONE {
         return None;
     }
-    let before = crate::engine::history::offered_segment_at(layers, h.previous, at)?;
+    let before = crate::engine::history::offered_segment_at(layers, moment.slices, h.previous, at)?;
     let opens_after = layers.segment(h.previous).heard.start as usize <= at;
-    (!(opens_after && crate::engine::history::withholds(&before, own.heard.chord))).then_some(before)
+    (!(opens_after
+        && crate::engine::history::withholds(
+            moment.slices,
+            &before,
+            (own.heard.start as usize, own.heard.chord),
+        )))
+    .then_some(before)
 }
 
 fn with_watch(f: impl FnOnce(&mut Watch)) {
@@ -216,7 +222,7 @@ fn stored_label(moment: &Moment, last: KeyHypothesisId, at: usize) -> Option<Lab
     if last == KeyHypothesisId::NONE {
         return None;
     }
-    let segment = crate::engine::history::offered_segment_at(moment.layers, last, at)?;
+    let segment = crate::engine::history::offered_segment_at(moment.layers, moment.slices, last, at)?;
     Some(segment.label())
 }
 

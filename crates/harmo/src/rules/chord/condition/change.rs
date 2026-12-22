@@ -28,8 +28,8 @@ use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChangeInPlay;
 use crate::engine::search::listener::fires;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::nonchord_tone::{Motion, motion};
-use crate::score::lines::{Adjacent, previous_across_rest, previous_in_line};
+use crate::rules::chord::nonchord_tone::{Motion, NoteLine, motion};
+use crate::score::lines::{Adjacent, onset_index, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 
@@ -168,16 +168,71 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
     }
 }
 
-/// Reports whether a history whose chord, `before`, still holds `change` in play may not open `chord`: the chord
-/// before is kept through another chord only until the end the sources name for it (decision 9), its own return
-/// (`returns`), and a history that goes on to another chord with the change still in play heard no such end. A
-/// passing or neighbor chord lies between two statements of one harmony that it prolongs (Burstein and Straus
-/// 2016, pp. 330–331; Kostka, Payne and Almén 2023, pp. 137, 140), a pedal point "finally ends up as a chord tone
-/// when the harmony is once more in agreement with it" (KPA p. 210), and an embellishment at a chord's first slice
-/// delays it until "the embellishment resolves to the chord tone" (B&S p. 285). The chord before returns in a
-/// chord opening with its root.
-pub fn unsettled_at_opening(before: Chord, change: Option<ChangeInPlay>, chord: Chord) -> bool {
-    change.is_some() && pitch_class(chord.root) != pitch_class(before.root)
+/// Reports whether a chord, `before`, heard from slice `start` with `change` in play when a history goes on from it
+/// to `chord` at slice `opening`, is still unsettled there: the chord before is kept through another chord only
+/// until the end the sources name for it (decision 9), its own return (`returns`), and a history that goes on to
+/// another chord with the change still in play heard no such end. A passing or neighbor chord lies between two
+/// statements of one harmony that it prolongs (Burstein and Straus 2016, pp. 330–331; Kostka, Payne and Almén
+/// 2023, pp. 137, 140), a pedal point "finally ends up as a chord tone when the harmony is once more in agreement
+/// with it" (KPA p. 210), and an embellishment at a chord's first slice delays it until "the embellishment resolves
+/// to the chord tone" (B&S p. 285). The chord before returns in a chord opening with its root.
+///
+/// The other chord was no chord, and the chord before is settled, where its notes outside the chord before are
+/// nonchord tones of it over its own bass (`embellished`).
+pub fn unsettled_at_opening(
+    slices: &[Slice],
+    (before, start, change): (Chord, usize, Option<ChangeInPlay>),
+    (opening, chord): (usize, Chord),
+) -> bool {
+    let Some(change) = change else { return false };
+    pitch_class(chord.root) != pitch_class(before.root)
+        && !embellished(slices, (before, start, change), opening)
+}
+
+/// Reports whether the other chord that `change` holds in play against `chord`, heard from slice `start` up to the
+/// slice `opening` where a history goes on to another chord, was only the chord's own embellishment: each note
+/// sounding in that span whose pitch class is the other chord's and lies outside `chord` is an upper voice, never
+/// the bass, and a nonchord tone of a kind the sources name by how its line approaches and leaves it, left by the
+/// opening at the latest (Kostka, Payne and Almén 2023, p. 186, table of nonchord tones; `NoteLine::kind`). The
+/// notes of a chord "may combine with nonchord tones" above it, so that the chord heard is the one they embellish
+/// (KPA p. 185); a passing or neighbor chord, by contrast, is one "that involve[s] a passing or neighbor tone in
+/// the bass" (Burstein and Straus 2016, p. 330), a chord that prolongs the chord before only once that chord
+/// returns.
+fn embellished(
+    slices: &[Slice],
+    (chord, start, change): (Chord, usize, ChangeInPlay),
+    opening: usize,
+) -> bool {
+    let Some(until) = slices.get(opening).map(|slice| slice.start) else { return false };
+    let is_outside = |note: &SliceNote| {
+        change.other & (1 << pitch_class(note.tpc)) != 0
+            && chord.member_index_enharmonic(note.tpc).is_none()
+            && !is_seventh_of(chord, note.tpc)
+    };
+    let mut judged: Vec<(usize, SliceNote)> = Vec::new();
+    for index in start..opening.min(slices.len()) {
+        for (place, note) in slices[index].notes.iter().enumerate().filter(|(_, note)| is_outside(note)) {
+            if place == 0 {
+                return false;
+            }
+            let onset = onset_index(slices, index, note);
+            if judged.iter().any(|(at, seen)| *at == onset && same_line_note(seen, note)) {
+                continue;
+            }
+            judged.push((onset, *note));
+            let struck = slices[onset].notes.iter().find(|n| same_line_note(n, note)).unwrap_or(note);
+            let line = NoteLine::heard_until(slices, onset, struck, until);
+            if line.kind(onset < start, false).is_none() {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+/// Reports whether two notes are one pitch in one line.
+fn same_line_note(a: &SliceNote, b: &SliceNote) -> bool {
+    a.midi == b.midi && a.part == b.part && a.voice == b.voice
 }
 
 /// Returns the change in play at a chord's first slice: where the notes sounding there state another chord.
