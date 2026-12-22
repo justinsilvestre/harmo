@@ -235,8 +235,8 @@ export interface JointOffer {
  * chord; the reading that hears fewer outside its chord comes first, and of readings that hear as many, one whose seventh
  * only decorates the triad comes later. Where the beat holds more than one chord, the notes are only those of the part of it
  * in which the moment falls (`is_part`). For `order.key_fit`, the log probability of the
- * likeliest analysis of the music heard that puts the reading's key at the moment's segment, and those segments (the
- * moment's, counted from 1, and the number heard); the likelier comes first, and a key in which the music last closed
+ * likeliest analysis of the music heard, its notes and its chords, that puts the reading's key at the moment's segment,
+ * those segments (the moment's, counted from 1, and the number heard), and what the chords of the moment's are in the key; the likelier comes first, and a key in which the music last closed
  * comes just before the closely related key it displaces. For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
@@ -277,6 +277,11 @@ export interface Standing {
    * closed in the reading's key. */
   displaces?: string;
   segments?: [number, number];
+  /** `order.key_fit`: the chords that sound complete on the beats of the moment's segment and belong to the reading's key
+   * or are applied to a chord of it, as Roman numerals in root position, in the order heard. */
+  chords?: string[];
+  /** `order.key_fit`: how many chords that sound so are neither. */
+  foreign_chords?: number;
   /** `order.near_tonic`: the note the reading's chord is placed by, its root, or its member farthest from the tonic of the
    * key where the chord holds a note outside the key (`is_chromatic`), and how many fifths lie between that note and the
    * tonic. */

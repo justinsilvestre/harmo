@@ -17,6 +17,7 @@ pub const SCHULTZ_ET_AL_2018: &str = "schultz2018";
 pub const BURSTEIN_STRAUS_2016: &str = "burstein2016";
 pub const CAPLIN_2024: &str = "caplin2024";
 pub const ALDWELL_SCHACHTER_CADWALLADER_2019: &str = "aldwell2019";
+pub const KRUMHANSL_1990: &str = "krumhansl1990";
 
 pub const SOURCES: &[Source] = &[
     Source {
@@ -53,5 +54,10 @@ pub const SOURCES: &[Source] = &[
         id: ALDWELL_SCHACHTER_CADWALLADER_2019,
         short: "Aldwell, Schachter and Cadwallader",
         reference: "Aldwell, Edward, Carl Schachter, and Allen Cadwallader. 2019. Harmony and Voice Leading. 5th ed. Boston: Cengage.",
+    },
+    Source {
+        id: KRUMHANSL_1990,
+        short: "Krumhansl",
+        reference: "Krumhansl, Carol L. 1990. Cognitive Foundations of Musical Pitch. New York: Oxford University Press.",
     },
 ];

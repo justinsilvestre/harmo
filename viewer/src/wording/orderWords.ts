@@ -1,7 +1,7 @@
 import type { Standing } from "../analysisDocument";
 import type { ExplanationInput, ExplanationSection, Sentence } from "./explanationTypes";
 import { listWords } from "./grammar";
-import { noteWords, readingName } from "./explanationNotes";
+import { figureWords, noteWords, readingName } from "./explanationNotes";
 import { keyWords } from "./keyWords";
 
 /** The comparison of the notes each reading hears as chord tones (`order.chord_tones`). */
@@ -291,8 +291,9 @@ function namedAndCounted(names: string[]): string[] {
  * Where readings that take in the same notes are in different keys, says that those in the key that fits the music
  * heard best come first, and names the keys of the readings offered from the best fit down: "Among readings that
  * take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of
- * each half bar heard so far (each bar where the bar has two or three beats), and letting the key change only where
- * the notes give strong reason, G major fits best, then E minor." A key in which the music last closed is left to
+ * each half bar heard so far (each bar where the bar has two or three beats) and the chords that sound complete on its
+ * beats, and letting the key change only where these give strong reason, G major fits best, then E minor." Then says
+ * what the chords around the moment are in those keys (`chordsSentence`). A key in which the music last closed is left to
  * `closeSentence`, since it does not come where its fit would put it.
  */
 function keySentences(
@@ -326,12 +327,56 @@ function keySentences(
   const offers = input.offers.map((_, offer) => offer);
   const principle = input.principle?.(KEY_FIT, "key_fit");
   const fitting: Sentence = {
-    text: `Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats), and letting the key change only where the notes give strong reason, ${order}.`,
+    text: `Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that sound complete on its beats, and letting the key change only where these give strong reason, ${order}.`,
     sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: KEY_FIT })),
     notes: [],
     why: principle ? { ...principle, rule: KEY_FIT } : undefined,
   };
-  return [fitting, ...closeSentences(input)];
+  const chords = chordsSentence(input);
+  return [fitting, ...(chords ? [chords] : []), ...closeSentences(input)];
+}
+
+/**
+ * Says what the chords that sound complete on the beats of the moment's half bar are in each key of the readings
+ * offered: "The chords that sound complete on the beats of this half bar (or bar) are I and V⁷ in G major, and III and
+ * VII⁷ in E minor." A chord foreign to a key is only counted.
+ */
+function chordsSentence(input: ExplanationInput): Sentence | null {
+  const byKey = new Map<string, Standing>();
+  input.offers.forEach((offer) => {
+    const standing = offer.order?.find((s) => s.comparison === KEY_FIT);
+    if (standing && !byKey.has(offer.reading.key)) byKey.set(offer.reading.key, standing);
+  });
+  const heard = [...byKey].filter(([, s]) => s.chords?.length || s.foreign_chords);
+  if (heard.length === 0) return null;
+  const count = (standing: Standing) =>
+    (standing.chords?.length ?? 0) + (standing.foreign_chords ?? 0);
+  const isOne = count(heard[0]![1]) === 1;
+  const places = heard.map(([key, standing]) => {
+    const foreign = standing.foreign_chords ?? 0;
+    const own = (standing.chords ?? []).map(figureWords);
+    if (own.length === 0) return `foreign to ${keyWords(key)}`;
+    const others =
+      foreign === 0 ? [] : [foreign === 1 ? "a foreign chord" : `${foreign} foreign chords`];
+    return `${listWords([...own, ...others])} in ${keyWords(key)}`;
+  });
+  // Semicolons part the keys where one of them has a list of chords.
+  const hasList = heard.some(([, standing]) => count(standing) > 1);
+  const listed =
+    hasList && places.length > 1
+      ? `${places.slice(0, -1).join("; ")}; and ${places.at(-1)}`
+      : listWords(places);
+  const principle = input.principle?.(KEY_FIT, "chords");
+  return {
+    text: `The ${isOne ? "chord that sounds" : "chords that sound"} complete on the beats of this half bar (or bar) ${isOne ? "is" : "are"} ${listed}.`,
+    sources: input.offers.map((_, offer) => ({
+      kind: "order" as const,
+      offer,
+      comparison: KEY_FIT,
+    })),
+    notes: [],
+    why: principle ? { ...principle, rule: KEY_FIT } : undefined,
+  };
 }
 
 /** The closely related key whose place an offer's key takes, since the music last closed in the offer's key. */

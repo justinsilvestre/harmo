@@ -94,10 +94,45 @@ test("says which keys fit the bars heard best where readings take in the same no
   expect(textsOf(offers)).toEqual([
     "On this beat F♯, A and D sound.",
     "Heard as V in G, VII in e, I in D or I⁷ in D, A is a note outside the chord.",
-    "Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats), and letting the key change only where the notes give strong reason, G major fits best, then E minor and D major, in that order.",
+    "Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that sound complete on its beats, and letting the key change only where these give strong reason, G major fits best, then E minor and D major, in that order.",
     "Ranked first, V in G; second, VII in e; third, I in D and I⁷ in D, equally likely.",
     "Readings that share a rank take in as many of these notes, in keys that fit equally well, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
+});
+
+/** An offer of `figure` in `key` that hears D major and F♯ major on the beats of its half bar as `chords` and `foreign`. */
+function withChords(key: string, fit: number, chords: string[], foreign?: number): JointOffer {
+  return offer(key, "V", {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes: NOTES, outside: [] },
+      {
+        comparison: "order.key_fit",
+        kind: "key_fit",
+        fit,
+        segments: [1, 1],
+        chords,
+        foreign_chords: foreign,
+      },
+    ],
+  });
+}
+
+test("says what the chords of the half bar are in each key", () => {
+  const offers = [
+    withChords("G", -10, ["V7", "V/iii"]),
+    withChords("C", -14, ["V7/V"], 1),
+    withChords("Eb", -20, [], 2),
+  ];
+  expect(textsOf(offers)).toContain(
+    "The chords that sound complete on the beats of this half bar (or bar) are V⁷ and V/iii in G major; V⁷/V and a foreign chord in C major; and foreign to E♭ major.",
+  );
+});
+
+test("says what the only chord of the half bar is in each key", () => {
+  const offers = [withChords("G", -10, ["V"]), withChords("C", -14, ["V/V"])];
+  expect(textsOf(offers)).toContain(
+    "The chord that sounds complete on the beats of this half bar (or bar) is V in G major and V/V in C major.",
+  );
 });
 
 test("says where the music last closed in a key that comes before one that fits it better", () => {
