@@ -1,6 +1,7 @@
-//! The bass moves within a chord kept through another chord the notes state, and the kept chord returns complete over
-//! its root struck in the bass under a suspension (docs/design/listener-state.md, decision 9), checked on the real
-//! scores. It reads the corpus in `data/` and passes without it.
+//! The bass moves within a chord kept through another chord the notes state, the kept chord returns complete over its
+//! root struck in the bass under a suspension, and a cadential six-four is settled by its dominant
+//! (docs/design/listener-state.md, decision 9), checked on the real scores.
+//! It reads the corpus in `data/` and passes without it.
 
 use crate::common::offered_settled;
 use harmo::pitch::tpc_from_name;
@@ -26,4 +27,14 @@ fn e_flat_seventh_goes_on_over_its_arpeggiated_bass_of_jaell_a_toi_m29() {
     let Some(offered) = offered_settled(id, Some("33"), ("29", 1.0)) else { return };
     let dominant = Chord::new(tpc_from_name("Eb").unwrap(), Quality::DominantSeventh);
     assert!(offered.iter().any(|label| label.chord() == dominant));
+}
+
+/// Monteverdi, Madrigals Book 4 no. 15, m. 68: C–C–G–A over C3 is F major over its fifth, its F struck on beat 4, and
+/// goes on to C major over the same C. F major is offered from the downbeat.
+#[test]
+fn the_six_four_before_c_major_is_offered_at_m68_of_madrigal_4_15() {
+    let id = "early-choral-monteverdi-claudio-madrigals-book-4-15";
+    let Some(offered) = offered_settled(id, Some("71"), ("68", 1.0)) else { return };
+    let f_major = Chord::new(tpc_from_name("F").unwrap(), Quality::Major);
+    assert!(offered.iter().any(|label| label.chord() == f_major));
 }

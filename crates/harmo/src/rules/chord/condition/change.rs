@@ -209,6 +209,8 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
 /// is settled too where its own notes all sounded there (`is_complete`): the embellishment delays a chord whose
 /// "complete harmony might appear only when the embellishment resolves" (B&S p. 285), and a chord whose members
 /// all sound has appeared, whatever other chord its notes also state.
+///
+/// A six-four chord that goes on to the dominant over its bass is settled too (`goes_to_its_dominant`).
 pub fn unsettled_from(
     slices: &[Slice],
     (before, start, change): (Chord, usize, Option<ChangeInPlay>),
@@ -218,8 +220,22 @@ pub fn unsettled_from(
     let appeared = change.from_start && slices.get(start).is_some_and(|slice| is_complete(slice, before));
     let unsettled = pitch_class(chord.root) != pitch_class(before.root)
         && !appeared
+        && !goes_to_its_dominant(&slices[start..opening.min(slices.len())], before, chord)
         && !embellished(slices, (before, start, change), opening);
     unsettled.then(|| entered(slices, (before, start), opening))
+}
+
+/// Reports whether a major or minor triad, heard through `span`, began with its fifth in the bass, and `next` is the
+/// major triad or dominant seventh chord on that fifth. The triad is then a cadential six-four, which needs no return
+/// to be settled: it "stands for the V that it is delaying" (Kostka, Payne and Almén 2023, p. 286; p. 135).
+fn goes_to_its_dominant(span: &[Slice], triad: Chord, next: Chord) -> bool {
+    let fifth = pitch_class(triad.root + 1);
+    let is_dominant =
+        matches!(next.quality, Quality::Major | Quality::DominantSeventh) && pitch_class(next.root) == fifth;
+    let first_bass = span.iter().find_map(|slice| slice.bass());
+    matches!(triad.quality, Quality::Major | Quality::Minor)
+        && is_dominant
+        && first_bass.is_some_and(|bass| pitch_class(bass.tpc) == fifth)
 }
 
 /// Reports whether every member of `chord` sounds in the slice: root, third and fifth of a triad, and root, third

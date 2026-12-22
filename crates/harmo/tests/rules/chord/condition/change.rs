@@ -136,3 +136,17 @@ fn a_kept_chord_is_unsettled_from_where_the_state_heard_the_last_change_enter() 
     let opening = (4, chord("A", Quality::Minor));
     assert_eq!(unsettled_from(&slices, (c_major, 0, change), opening), Some(3));
 }
+
+/// C major over G left for D minor over A, a bass neighbor, with the change still in play as G major opens.
+#[test]
+fn a_six_four_is_settled_where_it_goes_on_to_the_dominant_over_its_bass() {
+    let d_minor_over_a = [("A", 45, 1, true), ("D", 62, 2, true), ("F", 65, 3, true), ("A", 69, 4, true)];
+    let dominant = [("G", 43, 1, true), ("B", 59, 2, true), ("D", 62, 3, true), ("G", 67, 4, true)];
+    let slices = slices(&[(0.0, &SIX_FOUR), (1.0, &d_minor_over_a), (2.0, &dominant)]);
+    let c_major = chord("C", Quality::Major);
+    let change = hear_through(&slices, c_major, 0, 1).unwrap().change;
+    let unsettled = |next| unsettled_from(&slices, (c_major, 0, change), (2, next));
+    assert_eq!(unsettled(chord("G", Quality::Major)), None);
+    assert_eq!(unsettled(chord("G", Quality::DominantSeventh)), None);
+    assert_eq!(unsettled(chord("G", Quality::Minor)), Some(1));
+}
