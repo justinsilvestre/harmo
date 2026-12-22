@@ -22,7 +22,7 @@ use crate::rules::sources::{
 };
 use crate::score::lines::{Adjacent, next_in_line};
 use crate::score::slicing::{Slice, SliceNote};
-use crate::theory::chord::Quality;
+use crate::theory::chord::{Chord, QUALITIES, Quality};
 use crate::theory::key::Mode;
 use crate::theory::label::Label;
 use serde::Serialize;
@@ -52,13 +52,19 @@ pub const CHORD_TONES: Comparison = Comparison {
               sounds on the beat only so, or each time moves on up by step, is likewise only apparent: its seventh \
               counts as a note outside the triad, and of readings that hear as many notes outside their chord, one with \
               such a seventh comes later. Notes are counted once for each pitch class, and a note enharmonic with a \
-              member counts as that member.",
+              member counts as that member. Where the beat holds more than one chord, only the part of it in which the \
+              moment falls, half a beat or a third, counts, here and in the comparisons after: where no one chord takes \
+              in the beat's notes apart from its passing and neighbour notes, and the notes of the part itself make up \
+              a complete chord, other than a six-four.",
     citations: &[
         Citation {
             source: TEMPERLEY_2001,
             locator: "pp. 153–154 (HPR 4: \"there is always a preference for considering events as chord-tones\"; \
                       \"Prefer ornamental dissonances that are (a) closely followed by an event a step or half-step \
-                      away in pitch height, and (b) metrically weak\")",
+                      away in pitch height, and (b) metrically weak\"); pp. 150–151 (HPR 2: \"Prefer chord-spans that \
+                      start on strong beats of the meter\"; spans of one eighth note \"will generally be avoided, \
+                      although they may occasionally arise if there is no good alternative\"); p. 161 (\"when three or \
+                      more ornamental tones are combined, there is a strong tendency to hear them as a harmony\")",
         },
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
@@ -74,7 +80,10 @@ pub const CHORD_TONES: Comparison = Comparison {
             source: KOSTKA_PAYNE_ALMEN_2023,
             locator: "p. 247 (\"The chord 7th could be analyzed as an NCT, as is frequently the case with seventh chords \
                       of all types\"); p. 219 (\"the 7th of the chord almost always resolves down by step\"); p. 231 (the \
-                      7th of V⁴₃ moving up, an exception of the dominant)",
+                      7th of V⁴₃ moving up, an exception of the dominant); p. 133 (\"the instability of the \
+                      six-four\", \"not used as a substitute for the more stable root-position or first-inversion \
+                      sonorities\"); p. 137 (the passing six-four \"usually falls on a weak beat\", and has a \"weak \
+                      harmonic function\")",
         },
     ],
     principles: &[
@@ -84,6 +93,14 @@ pub const CHORD_TONES: Comparison = Comparison {
                    outside it, so the reading that takes in more of the notes on the beat is listed first.",
             citation: 0,
             pages: "pp. 153–154",
+        },
+        Principle {
+            about: "part_of_beat",
+            text: "Listeners prefer to hear a chord last from one strong beat to the next, but where no single chord can \
+                   account for the notes of a beat, and three or more of them sound together as a chord of their own, \
+                   they hear the chord change within the beat.",
+            citation: 0,
+            pages: "pp. 150–151, 161",
         },
         Principle {
             about: "apparent",
@@ -108,7 +125,11 @@ pub const CHORD_TONES: Comparison = Comparison {
                  every order figure better in every set and collection, and the readings offered the same at every \
                  moment; the seventh that only decorates, measured against main \
                  53c14dd2: an acceptable whole reading first at 72.8% against 72.0%, the key alone 89.1% against \
-                 88.9%, the chord alone 81.4% against 81.1%, the key among the first three 95.59% against 95.62%",
+                 88.9%, the chord alone 81.4% against 81.1%, the key among the first three 95.59% against \
+                 95.62%; the part of a beat that holds two chords, measured against main 39a77f0a: an \
+                 acceptable whole reading first at 73.9% against 73.3%, the chord alone 82.0% against 81.4%, \
+                 every expected figure better or unchanged in every set and collection but the key alone \
+                 first in Beethoven's quartets and the OpenScore songs, 0.04 and 0.08 points lower",
 };
 
 /// The key that best accounts for the music heard so far, half bar by half bar, with the key changing only where the
@@ -300,6 +321,10 @@ pub struct Standing {
     /// The notes it looked at, one spelling for each pitch class, in the order first heard (`CHORD_TONES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub notes: Vec<String>,
+    /// Whether `notes` are those of only the part of the beat in which the moment falls, since the beat holds more than
+    /// one chord (`chord_window`; `CHORD_TONES`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_part: bool,
     /// Those of `notes` that the reading hears outside its chord (`CHORD_TONES`), or those of them that are
     /// unconvincing as nonchord tones (`NONCHORD_TONES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -348,10 +373,13 @@ impl Standing {
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
-/// or the report point, one spelling for each pitch class, in the order first heard, and the note sounding lowest at
+/// or the report point, or in the part of the beat in which the moment falls where the beat holds more than one chord
+/// (`chord_window`, the beat being that part in what follows), one spelling for each pitch class, in the order first heard, and the note sounding lowest at
 /// the beat's onset, where more than one pitch class sounds there.
 pub struct BeatNotes {
     notes: Vec<Tpc>,
+    /// Whether they are those of only a part of the beat (`chord_window`).
+    is_part: bool,
     lowest: Option<Tpc>,
     /// Those of `notes` that sound in the beat only as passing or neighbour notes (`is_ornament`).
     ornaments: Vec<Tpc>,
@@ -364,18 +392,9 @@ pub struct BeatNotes {
 impl BeatNotes {
     pub fn of(heard: &Heard) -> BeatNotes {
         let (slices, now) = (heard.slices(), heard.now());
-        let onset = (0..=now).rev().find(|&i| slices[i].metric_level >= BEAT_LEVEL).unwrap_or(now);
-        let end = (now + 1..=heard.last())
-            .find(|&i| slices[i].metric_level >= BEAT_LEVEL)
-            .unwrap_or(heard.last() + 1);
-        let mut notes: Vec<Tpc> = Vec::new();
-        for slice in &slices[onset..end] {
-            for note in &slice.notes {
-                if !notes.iter().any(|&seen| pitch_class(seen) == pitch_class(note.tpc)) {
-                    notes.push(note.tpc);
-                }
-            }
-        }
+        let (onset, end) = chord_window(slices, now);
+        let is_part = (onset, end) != unit(slices, now, BEAT_LEVEL);
+        let notes = sounding(&slices[onset..end]);
         // A single line, or a line in octaves, has no bass under it: its lowest note may be a melody note.
         let lowest = (!slices[onset].is_single_line()).then(|| slices[onset].bass()).flatten();
         let ornaments =
@@ -384,7 +403,7 @@ impl BeatNotes {
             notes.iter().copied().filter(|&note| moves_up_by_step(slices, (onset, end), note)).collect();
         let unconvincing =
             notes.iter().copied().filter(|&note| is_unconvincing(slices, (onset, end), note)).collect();
-        BeatNotes { notes, lowest: lowest.map(|note| note.tpc), ornaments, rising, unconvincing }
+        BeatNotes { notes, is_part, lowest: lowest.map(|note| note.tpc), ornaments, rising, unconvincing }
     }
 
     /// The notes given, as if they sounded on the moment's beat in this order, the first lowest at its onset with the
@@ -397,7 +416,14 @@ impl BeatNotes {
             }
         }
         let lowest = if distinct.len() > 1 { notes.first().copied() } else { None };
-        BeatNotes { notes: distinct, lowest, ornaments: vec![], rising: vec![], unconvincing: vec![] }
+        BeatNotes {
+            notes: distinct,
+            is_part: false,
+            lowest,
+            ornaments: vec![],
+            rising: vec![],
+            unconvincing: vec![],
+        }
     }
 
     /// The notes given, with those of `ornaments` sounding only as passing or neighbour notes: for tests.
@@ -422,6 +448,80 @@ impl BeatNotes {
     fn is_rising(&self, pc: u8) -> bool {
         self.rising.iter().any(|&note| pitch_class(note) == pc)
     }
+}
+
+/// The notes sounding in the slices, one spelling for each pitch class, in the order first heard.
+fn sounding(slices: &[Slice]) -> Vec<Tpc> {
+    let mut notes: Vec<Tpc> = Vec::new();
+    for note in slices.iter().flat_map(|slice| &slice.notes) {
+        if !notes.iter().any(|&seen| pitch_class(seen) == pitch_class(note.tpc)) {
+            notes.push(note.tpc);
+        }
+    }
+    notes
+}
+
+/// The slices from the onset of the metrical unit of `level` that holds slice `now` to its end, among the slices heard.
+fn unit(slices: &[Slice], now: usize, level: u8) -> (usize, usize) {
+    let starts = |&i: &usize| slices[i].metric_level >= level;
+    let onset = (0..=now).rev().find(starts).unwrap_or(now);
+    (onset, (now + 1..slices.len()).find(starts).unwrap_or(slices.len()))
+}
+
+/// The slices whose notes a moment's readings are compared on, from the first to one past the last: the moment's beat,
+/// or only the part of it, half a beat or a third, in which the moment falls, where the beat holds more than one
+/// chord. A chord that changes on a weak part of a beat is heard only "if there is no good alternative" (Temperley
+/// 2001, p. 150): where no one chord takes in the beat's notes apart from its passing and neighbour notes
+/// (`is_ornament`), and the notes of the part itself make up a complete chord, since tones that could be ornamental one
+/// by one are heard "as a harmony" when three or more of them sound together (p. 161). A six-four is no such chord:
+/// its harmonic function is weak, and it usually passes on a weak beat between two others (Kostka, Payne and Almén,
+/// pp. 133, 137).
+fn chord_window(slices: &[Slice], now: usize) -> (usize, usize) {
+    let beat = unit(slices, now, BEAT_LEVEL);
+    let part = unit(slices, now, BEAT_LEVEL - 1);
+    if part == beat {
+        return beat;
+    }
+    let notes = sounding(&slices[beat.0..beat.1]);
+    let essential: Vec<Tpc> = notes.into_iter().filter(|&note| !is_ornament(slices, beat, note)).collect();
+    let here = sounding(&slices[part.0..part.1]);
+    let bass = slices[part.0].bass().map(|note| note.tpc);
+    let is_a_chord = is_within_one_chord(&here)
+        && holds_a_triad(&here)
+        && !bass.is_some_and(|bass| is_six_four(&here, bass));
+    if is_a_chord && !is_within_one_chord(&essential) { part } else { beat }
+}
+
+/// The chords of a quality on each of the twelve pitch classes, each as a bit set of the pitch classes of its members.
+fn chords_of(quality: Quality) -> impl Iterator<Item = u16> {
+    (0..12).map(move |root| {
+        Chord::new(root, quality).members().fold(0, |set, note| set | 1 << pitch_class(note))
+    })
+}
+
+fn pitch_classes(notes: &[Tpc]) -> u16 {
+    notes.iter().fold(0, |set, &note| set | 1 << pitch_class(note))
+}
+
+/// Whether one chord takes in every note.
+fn is_within_one_chord(notes: &[Tpc]) -> bool {
+    let sounding = pitch_classes(notes);
+    QUALITIES.iter().any(|&quality| chords_of(quality).any(|chord| sounding & !chord == 0))
+}
+
+/// Whether every member of some triad is among the notes.
+fn holds_a_triad(notes: &[Tpc]) -> bool {
+    let sounding = pitch_classes(notes);
+    let triads = QUALITIES.iter().filter(|quality| {
+        matches!(quality, Quality::Major | Quality::Minor | Quality::Diminished | Quality::Augmented)
+    });
+    triads.flat_map(|&quality| chords_of(quality)).any(|triad| triad & !sounding == 0)
+}
+
+/// Whether the notes make up a major or minor triad over its fifth, `bass`.
+fn is_six_four(notes: &[Tpc], bass: Tpc) -> bool {
+    let triad = |quality| pitch_classes(&Chord::new(bass - 1, quality).members().collect::<Vec<_>>());
+    [Quality::Major, Quality::Minor].into_iter().any(|quality| pitch_classes(notes) == triad(quality))
 }
 
 /// Whether the pitch class of `note` sounds in the beat `slices[beat.0..beat.1]` only as a passing or neighbour note,
@@ -675,6 +775,7 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         comparison: KEY_FIT.id,
         kind: "key_fit",
         notes: vec![],
+        is_part: false,
         outside: vec![],
         apparent: vec![],
         decorating: vec![],
@@ -726,6 +827,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         comparison: CHORD_TONES.id,
         kind: "chord_tones",
         notes: notes.notes.iter().map(|&n| crate::pitch::tpc_name(n)).collect(),
+        is_part: notes.is_part,
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
@@ -748,6 +850,7 @@ pub fn nonchord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         comparison: NONCHORD_TONES.id,
         kind: "nonchord_tones",
         notes: vec![],
+        is_part: false,
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
         apparent: vec![],
         decorating: vec![],
@@ -771,6 +874,7 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         comparison: COMPLETE.id,
         kind: "complete",
         notes: vec![],
+        is_part: false,
         outside: vec![],
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
@@ -792,6 +896,7 @@ pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
         comparison: PROGRESSION.id,
         kind: "progression",
         notes: vec![],
+        is_part: false,
         outside: vec![],
         apparent: vec![],
         decorating: vec![],
@@ -812,6 +917,7 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
         comparison: BASS.id,
         kind: "bass",
         notes: vec![],
+        is_part: false,
         outside: vec![],
         apparent: vec![],
         decorating: vec![],
@@ -1059,6 +1165,7 @@ mod tests {
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
         let silent = BeatNotes {
+            is_part: false,
             notes: vec![],
             lowest: None,
             ornaments: vec![],
@@ -1111,6 +1218,59 @@ mod tests {
             assert_eq!(is_unconvincing(&slices, (1, 3), tpc(name)), is_not, "{name}");
         }
         assert!(is_unconvincing(&slices[..3], (1, 3), tpc("G")), "where how it moves on is not yet heard");
+    }
+
+    /// Bach's chorale 46, m. 5, beat 3: A, C♯ and E are struck on the beat, and B, D, G♯ and B on its second half,
+    /// leading to A, C♯ and A. No one chord takes in both, and the first half sounds a complete triad, so a moment there
+    /// is compared on A, C♯ and E alone. Where the second half only passes between two chord tones, the beat counts whole.
+    #[test]
+    fn a_beat_that_holds_two_chords_counts_by_its_parts() {
+        use crate::score::slicing::{Slice, SliceNote};
+        let slice = |start: f64, level: u8, notes: &[(&str, i32, bool)]| Slice {
+            start,
+            duration: 0.5,
+            notes: notes
+                .iter()
+                .enumerate()
+                .map(|(voice, &(name, midi, attacked))| SliceNote {
+                    tpc: tpc(name),
+                    midi,
+                    attacked,
+                    onset_level: 1,
+                    part: 0,
+                    voice: voice as u16,
+                    melody: false,
+                })
+                .collect(),
+            measure: 0,
+            metric_level: level,
+            phrase: 0,
+            key_signature: None,
+            replaces_ending: None,
+        };
+        let first = slice(19.0, 3, &[("C#", 49, true), ("A", 57, true), ("E", 64, true), ("A", 69, true)]);
+        let after = slice(20.0, 2, &[("A", 45, true), ("C#", 61, true), ("A", 69, true), ("C#", 73, true)]);
+        let two = [
+            first.clone(),
+            slice(19.5, 1, &[("B", 47, true), ("D", 62, true), ("G#", 68, true), ("B", 71, true)]),
+            after.clone(),
+        ];
+        assert_eq!(chord_window(&two, 0), (0, 1));
+        assert_eq!(chord_window(&two, 1), (1, 2));
+        let passing = [
+            first,
+            slice(19.5, 1, &[("B", 47, true), ("A", 57, false), ("E", 64, false), ("A", 69, false)]),
+            after,
+        ];
+        assert_eq!(chord_window(&passing, 0), (0, 2));
+        // Chorale 122, m. 5, beat 2: A♭ major over C, then E♭ major over B♭, a six-four that passes to ii⁶₅.
+        let six_four = [
+            slice(20.0, 2, &[("C", 48, true), ("Ab", 56, true), ("Eb", 63, true), ("Ab", 68, true)]),
+            slice(20.5, 1, &[("Bb", 46, true), ("G", 55, true), ("Eb", 63, false), ("Bb", 70, true)]),
+            slice(21.0, 4, &[("Ab", 44, true), ("C", 60, true), ("Eb", 63, true), ("F", 65, true)]),
+        ];
+        assert_eq!(chord_window(&six_four, 1), (0, 2));
+        assert_eq!(chord_window(&six_four, 0), (0, 1));
     }
 
     /// The same beat: G, B, D, C and E sound, C and E as passing notes. IV⁷ in G (C, E, G, B) takes in four of the

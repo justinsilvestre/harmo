@@ -41,11 +41,19 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const cited = (offers: number[]) =>
     offers.map((offer) => ({ kind: "order" as const, offer, comparison: CHORD_TONES }));
   const every = input.offers.map((_, offer) => offer);
-  const opening: Sentence = {
-    text: `On this beat ${beat.length === 1 ? `only ${notes} sounds` : `${notes} sound`}.`,
-    sources: cited(every),
-    notes: [],
-  };
+  const partial = input.principle?.(CHORD_TONES, "part_of_beat");
+  const opening: Sentence = first?.is_part
+    ? {
+        text: `No one chord accounts for the notes of this beat, so only the part of it in which this moment falls counts here. In that part ${notes} sound.`,
+        sources: cited(every),
+        notes: [],
+        why: partial ? { ...partial, rule: CHORD_TONES } : undefined,
+      }
+    : {
+        text: `On this beat ${beat.length === 1 ? `only ${notes} sounds` : `${notes} sound`}.`,
+        sources: cited(every),
+        notes: [],
+      };
   const groups: { outside: string; offers: number[] }[] = [];
   standings.forEach((standing, offer) => {
     const outside = [standing?.outside, standing?.apparent, standing?.decorating]
@@ -139,19 +147,28 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
         },
       ]
     : [];
+  const sentencesInOrder = [
+    opening,
+    ...sentences,
+    ...(keyed ? [keyed] : []),
+    ...(convinced ? [convinced] : []),
+    ...(completed ? [completed] : []),
+    ...(moved ? [moved] : []),
+    ...(bassed ? [bassed] : []),
+    ranked,
+    ...ties,
+  ];
   return {
     title: "Why the readings come in this order",
-    sentences: [
-      opening,
-      ...sentences,
-      ...(keyed ? [keyed] : []),
-      ...(convinced ? [convinced] : []),
-      ...(completed ? [completed] : []),
-      ...(moved ? [moved] : []),
-      ...(bassed ? [bassed] : []),
-      ranked,
-      ...ties,
-    ],
+    sentences: first?.is_part ? sentencesInOrder.map(ofThePart) : sentencesInOrder,
+  };
+}
+
+/** The sentence with the beat's start named as the start of the part of the beat that counts. */
+function ofThePart(sentence: Sentence): Sentence {
+  return {
+    ...sentence,
+    text: sentence.text.replaceAll("the start of the beat", "the start of this part of the beat"),
   };
 }
 

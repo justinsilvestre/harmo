@@ -40,6 +40,16 @@ test("says which notes each reading hears outside its chord, readings alike toge
   ]);
 });
 
+test("says that only a part of the beat counts where the beat holds more than one chord", () => {
+  const offers = [standing("V6", []), standing("iii64", ["A"])].map((offered) => ({
+    ...offered,
+    order: offered.order?.map((found) => ({ ...found, is_part: true })),
+  }));
+  expect(textsOf(offers)[0]).toBe(
+    "No one chord accounts for the notes of this beat, so only the part of it in which this moment falls counts here. In that part F♯, A and D sound.",
+  );
+});
+
 test("tells apart readings that hear different notes outside the chord, ranks them by how many, and counts a long list", () => {
   const many = ["I", "ii", "iii", "IV", "V", "vi"].map((figure) => standing(figure, ["A"]));
   const texts = textsOf([standing("V6", ["D"]), ...many]);

@@ -233,7 +233,8 @@ export interface JointOffer {
  * What a comparison that orders the readings offered found in one reading (`offers::order`). For
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
  * chord; the reading that hears fewer outside its chord comes first, and of readings that hear as many, one whose seventh
- * only decorates the triad comes later. For `order.key_fit`, the log probability of the
+ * only decorates the triad comes later. Where the beat holds more than one chord, the notes are only those of the part of it
+ * in which the moment falls (`is_part`). For `order.key_fit`, the log probability of the
  * likeliest analysis of the music heard that puts the reading's key at the moment's segment, and those segments (the
  * moment's, counted from 1, and the number heard); the likelier comes first. For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
@@ -250,6 +251,7 @@ export interface Standing {
   /** What it found, the `about` of the comparison's principle. */
   kind: string;
   notes?: string[];
+  is_part?: boolean;
   outside?: string[];
   /** `order.chord_tones`: the root of the reading's seventh chord where it sounds only as a passing or neighbour note
    * and the seventh does not, so that the chord is only an apparent seventh chord; it counts as a note outside it. */
