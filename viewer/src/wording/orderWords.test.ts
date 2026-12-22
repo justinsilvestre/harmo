@@ -75,11 +75,11 @@ test("says nothing of the order where one reading is offered", () => {
 });
 
 /** An offer of `figure` in `key` that hears A outside its chord, its key fitting the bars heard as `fit` says. */
-function keyed(key: string, figure: string, fit: number): JointOffer {
+function keyed(key: string, figure: string, fit: number, displaces?: string): JointOffer {
   return offer(key, figure, {
     order: [
       { comparison: "order.chord_tones", kind: "chord_tones", notes: NOTES, outside: ["A"] },
-      { comparison: "order.key_fit", kind: "key_fit", fit, segments: [3, 4] },
+      { comparison: "order.key_fit", kind: "key_fit", fit, displaces, segments: [3, 4] },
     ],
   });
 }
@@ -98,6 +98,16 @@ test("says which keys fit the bars heard best where readings take in the same no
     "Ranked first, V in G; second, VII in e; third, I in D and I⁷ in D, equally likely.",
     "Readings that share a rank take in as many of these notes, in keys that fit equally well, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
+});
+
+test("says where the music last closed in a key that comes before one that fits it better", () => {
+  const offers = [keyed("e", "VII", -10, "G"), keyed("G", "V", -10), keyed("D", "I", -20)];
+  const texts = textsOf(offers);
+  expect(texts[2]).toContain("G major fits best, then D major.");
+  expect(texts[3]).toBe(
+    "The music last closed in E minor, its dominant moving to its tonic, both in root position, and has kept to the notes of E minor since, so E minor comes just before G major, though G major fits the music heard so far better.",
+  );
+  expect(texts).toContain("Ranked first, VII in e; second, V in G; third, I in D.");
 });
 
 test("says nothing of keys where the notes alone decide", () => {

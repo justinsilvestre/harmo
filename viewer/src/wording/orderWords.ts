@@ -110,8 +110,12 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     const outside = (standing?.outside?.length ?? 0) + notCounted(standing).length;
     return `${outside}|${standing?.decorating?.length ?? 0}`;
   };
-  const fits = input.offers.map((offer) => offer.order?.find((s) => s.comparison === KEY_FIT)?.fit);
-  const keyed = keySentence(input, count, fits);
+  // Where each reading's key comes: a key in which the music last closed comes just before the one whose fit it takes.
+  const keys = input.offers.map((offer) => {
+    const fit = offer.order?.find((s) => s.comparison === KEY_FIT)?.fit;
+    return fit === undefined ? undefined : `${fit}${displacedBy(offer) ? " closed" : ""}`;
+  });
+  const keyed = keySentences(input, count, keys);
   const complete = input.offers.map((offer) => offer.order?.find((s) => s.comparison === COMPLETE));
   const missing = complete.map((standing) => [
     ...(standing?.missing ?? []),
@@ -120,9 +124,9 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const unconvincing = input.offers.map(
     (offer) => offer.order?.find((s) => s.comparison === NONCHORD_TONES)?.outside ?? [],
   );
-  const convinced = nonchordSentence(input, count, fits, unconvincing);
+  const convinced = nonchordSentence(input, count, keys, unconvincing);
   // Readings that the key and the nonchord tones do not tell apart.
-  const alikeSoFar = fits.map((fit, offer) => `${fit}|${unconvincing[offer]!.length}`);
+  const alikeSoFar = keys.map((key, offer) => `${key}|${unconvincing[offer]!.length}`);
   const completed = completeSentence(input, count, alikeSoFar, missing, complete.map(notCounted));
   const progressions = input.offers.map((offer) =>
     offer.order?.find((s) => s.comparison === PROGRESSION),
@@ -136,7 +140,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
   const alike = [
     "as many of these notes",
-    ...(keyed ? ["in keys that fit equally well"] : []),
+    ...(keyed.length > 0 ? ["in keys that fit equally well"] : []),
     ...(convinced
       ? ["with as many strong notes outside the chord that do not move on by step"]
       : []),
@@ -156,7 +160,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const sentencesInOrder = [
     opening,
     ...sentences,
-    ...(keyed ? [keyed] : []),
+    ...keyed,
     ...(convinced ? [convinced] : []),
     ...(completed ? [completed] : []),
     ...(moved ? [moved] : []),
@@ -263,42 +267,75 @@ function namedAndCounted(names: string[]): string[] {
  * heard best come first, and names the keys of the readings offered from the best fit down: "Among readings that
  * take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of
  * each half bar heard so far (each bar where the bar has two or three beats), and letting the key change only where
- * the notes give strong reason, G major fits best, then E minor."
+ * the notes give strong reason, G major fits best, then E minor." A key in which the music last closed is left to
+ * `closeSentence`, since it does not come where its fit would put it.
  */
-function keySentence(
+function keySentences(
   input: ExplanationInput,
   count: (offer: number) => string,
-  fits: (number | undefined)[],
-): Sentence | null {
+  places: (string | undefined)[],
+): Sentence[] {
   const decides = input.offers.some((_, offer) =>
     input.offers.some(
       (_, other) =>
         other > offer &&
         count(other) === count(offer) &&
-        fits[offer] !== undefined &&
-        fits[other] !== undefined &&
-        fits[offer] !== fits[other],
+        places[offer] !== undefined &&
+        places[other] !== undefined &&
+        places[offer] !== places[other],
     ),
   );
-  if (!decides) return null;
+  if (!decides) return [];
   const byKey = new Map<string, number>();
-  input.offers.forEach((offer, index) => {
-    const fit = fits[index];
-    if (fit !== undefined && !byKey.has(offer.reading.key)) byKey.set(offer.reading.key, fit);
+  input.offers.forEach((offer) => {
+    const fit = offer.order?.find((s) => s.comparison === KEY_FIT)?.fit;
+    if (fit !== undefined && !byKey.has(offer.reading.key) && !displacedBy(offer))
+      byKey.set(offer.reading.key, fit);
   });
+  if (byKey.size === 0) return closeSentences(input);
   const keys = [...byKey].sort((a, b) => b[1] - a[1]).map(([key]) => keyWords(key));
   const order =
-    keys.length === 2
-      ? `${keys[0]} fits best, then ${keys[1]}`
+    keys.length < 3
+      ? [`${keys[0]} fits best`, ...keys.slice(1)].join(", then ")
       : `${keys[0]} fits best, then ${listWords(keys.slice(1))}, in that order`;
   const offers = input.offers.map((_, offer) => offer);
   const principle = input.principle?.(KEY_FIT, "key_fit");
-  return {
+  const fitting: Sentence = {
     text: `Among readings that take in the same notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats), and letting the key change only where the notes give strong reason, ${order}.`,
     sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: KEY_FIT })),
     notes: [],
     why: principle ? { ...principle, rule: KEY_FIT } : undefined,
   };
+  return [fitting, ...closeSentences(input)];
+}
+
+/** The closely related key whose place an offer's key takes, since the music last closed in the offer's key. */
+function displacedBy(offer: ExplanationInput["offers"][number]): string | undefined {
+  return offer.order?.find((s) => s.comparison === KEY_FIT)?.displaces;
+}
+
+/**
+ * Where the music last closed in the key of a reading offered, and that key comes before one that fits the music as a
+ * whole better, says so: "The music last closed in C minor, its dominant moving to its tonic, both in root position,
+ * and has kept to the notes of C minor since, so C minor comes just before E♭ major, though E♭ major fits the music
+ * heard so far better."
+ */
+function closeSentences(input: ExplanationInput): Sentence[] {
+  const closed = new Map<string, { other: string; offers: number[] }>();
+  input.offers.forEach((offer, index) => {
+    const other = displacedBy(offer);
+    if (other === undefined) return;
+    const found = closed.get(offer.reading.key) ?? { other, offers: [] };
+    found.offers.push(index);
+    closed.set(offer.reading.key, found);
+  });
+  const principle = input.principle?.(KEY_FIT, "closed");
+  return [...closed].map(([key, { other, offers }]) => ({
+    text: `The music last closed in ${keyWords(key)}, its dominant moving to its tonic, both in root position, and has kept to the notes of ${keyWords(key)} since, so ${keyWords(key)} comes just before ${keyWords(other)}, though ${keyWords(other)} fits the music heard so far better.`,
+    sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: KEY_FIT })),
+    notes: [],
+    why: principle ? { ...principle, rule: KEY_FIT } : undefined,
+  }));
 }
 
 /**
@@ -311,7 +348,7 @@ function keySentence(
 function nonchordSentence(
   input: ExplanationInput,
   count: (offer: number) => string,
-  fits: (number | undefined)[],
+  keys: (string | undefined)[],
   unconvincing: string[][],
 ): Sentence | null {
   const decided = input.offers
@@ -321,7 +358,7 @@ function nonchordSentence(
         (_, other) =>
           other !== offer &&
           count(other) === count(offer) &&
-          fits[other] === fits[offer] &&
+          keys[other] === keys[offer] &&
           unconvincing[other]!.length !== unconvincing[offer]!.length,
       ),
     );

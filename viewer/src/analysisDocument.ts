@@ -236,7 +236,8 @@ export interface JointOffer {
  * only decorates the triad comes later. Where the beat holds more than one chord, the notes are only those of the part of it
  * in which the moment falls (`is_part`). For `order.key_fit`, the log probability of the
  * likeliest analysis of the music heard that puts the reading's key at the moment's segment, and those segments (the
- * moment's, counted from 1, and the number heard); the likelier comes first. For
+ * moment's, counted from 1, and the number heard); the likelier comes first, and a key in which the music last closed
+ * comes just before the closely related key it displaces. For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
  * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.progression`, the root of
@@ -263,6 +264,9 @@ export interface Standing {
   is_apart?: boolean;
   missing?: string[];
   fit?: number;
+  /** `order.key_fit`: the closely related key whose place, and `fit`, the reading's key takes, since the music last
+   * closed in the reading's key. */
+  displaces?: string;
   segments?: [number, number];
   before?: string;
   fifths?: number;

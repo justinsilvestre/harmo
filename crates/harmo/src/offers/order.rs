@@ -12,6 +12,8 @@
 //! Each comparison decides through one function that also says what it found, so that `harmo explain` reports the
 //! reason from the same code that decides.
 
+mod closes;
+
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
@@ -23,7 +25,7 @@ use crate::rules::sources::{
 use crate::score::lines::{Adjacent, next_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, QUALITIES, Quality};
-use crate::theory::key::Mode;
+use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 use serde::Serialize;
 
@@ -158,7 +160,13 @@ pub const KEY_FIT: Comparison = Comparison {
               of the analyses that give each segment a key, those that put the reading's key at the moment's \
               segment are compared by the likeliest among them. A key's profile gives the probability of each scale \
               degree being present in a segment (the Kostka-Payne profiles), and the key stays the same from one \
-              segment to the next with probability .998 and moves to each other key with probability .002/23.",
+              segment to the next with probability .998 and moves to each other key with probability .002/23. A key \
+              in which the music has closed comes just before the key closely related to it that would come first by \
+              that model, where the close is the last heard in either key up to the moment, holds a note foreign to \
+              the other key, and has been followed only by notes of its own key, the scale or, in minor, the harmonic \
+              scale. A close is a dominant, three or more notes of V⁷ with its root and the leading tone, that \
+              moves to its tonic triad, both in root position, the tonic arriving at the start of a half bar or bar. \
+              Two keys are closely related where their key signatures differ by no more than one sharp or flat.",
     citations: &[
         Citation {
             source: TEMPERLEY_2007,
@@ -173,15 +181,32 @@ pub const KEY_FIT: Comparison = Comparison {
             locator: "p. 188 (\"key has inertia: we prefer to remain in the key we are in, unless there is strong and \
                       persistent evidence to the contrary\"; segments of one to two seconds)",
         },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 145 (the authentic cadence, \"a tonic triad preceded by some form of V or vii°\", most final \
+                      \"with both the V and I in root position\"); p. 299 (what convinces the listener of a new key, \
+                      among it \"the consistent use of accidentals that distinguish the second key from the first \
+                      key\"); p. 300 (closely related keys)",
+        },
     ],
-    principles: &[Principle {
-        about: "key_fit",
-        text: "Listeners hear the key that best accounts for the notes heard half bar by half bar, and stay in a key \
-               unless the notes give strong and persistent reason to leave it, so readings in that key are listed \
-               first.",
-        citation: 0,
-        pages: "pp. 84–89",
-    }],
+    principles: &[
+        Principle {
+            about: "key_fit",
+            text: "Listeners hear the key that best accounts for the notes heard half bar by half bar, and stay in a \
+                   key unless the notes give strong and persistent reason to leave it, so readings in that key are \
+                   listed first.",
+            citation: 0,
+            pages: "pp. 84–89",
+        },
+        Principle {
+            about: "closed",
+            text: "When a dominant moves to its tonic, both in root position, and the music goes on with the notes of \
+                   that key, listeners hear that key, even where the notes heard over a longer stretch would fit a \
+                   closely related key better.",
+            citation: 2,
+            pages: "pp. 145, 299–300",
+        },
+    ],
     provenance: "measured by the order figures against order.chord_tones alone on tune, 975 pieces: an acceptable \
                  whole reading first at 68.5% of the music against 58.0%, the key alone first at 88.7% against \
                  70.5%; the half bar as the segment, by the expected order figures against the bar, main ca876c1d: \
@@ -189,7 +214,10 @@ pub const KEY_FIT: Comparison = Comparison {
                  89.9% against 89.1% and among the first three at 95.8% against 95.6%, and 0.168 poor keys before \
                  the first acceptable one a moment against 0.188; every expected figure better or unchanged in \
                  every set and collection but one, the chord alone first in the Mozart and Beethoven \
-                 variations, 0.03 points lower; the readings offered the same at every moment",
+                 variations, 0.03 points lower; the key the music last closed in, against main 4892116d: an \
+                 acceptable whole reading first at 74.13% against 73.99%, the key alone first at 90.21% against \
+                 89.91%, every expected figure better or unchanged in every set and collection; the readings \
+                 offered the same at every moment",
 };
 
 /// Notes outside the chord that behave as nonchord tones: weak, or moving on by step.
@@ -366,6 +394,10 @@ pub struct Standing {
     /// reading's key at the moment's bar (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fit: Option<f64>,
+    /// The closely related key whose place, and `fit`, the reading's key takes, since the music last closed in the
+    /// reading's key (`closes::displaced`; `KEY_FIT`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub displaces: Option<String>,
     /// The segments heard that the analysis takes in, the moment's segment first counted from 1 (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub segments: Option<(usize, usize)>,
@@ -744,6 +776,13 @@ fn key_index(tonic: u8, mode: Mode) -> usize {
     usize::from(tonic) * 2 + usize::from(mode == Mode::Minor)
 }
 
+/// The name of the key with index `key`, its tonic spelled as close as can be on the line of fifths to `near`.
+fn key_name(key: usize, near: Tpc) -> String {
+    let same = (near - 6..=near + 5).find(|&tonic| usize::from(pitch_class(tonic)) == key / 2);
+    let mode = if key % 2 == 1 { Mode::Minor } else { Mode::Major };
+    Key::new(same.expect("twelve fifths hold every pitch class"), mode).name()
+}
+
 /// For each key and pitch class, the log probabilities that the key's profile generates the pitch class in a
 /// segment and that it does not.
 static PROFILE_LOGS: std::sync::LazyLock<[[(f64, f64); 12]; KEYS]> = std::sync::LazyLock::new(|| {
@@ -765,6 +804,9 @@ static PROFILE_LOGS: std::sync::LazyLock<[[(f64, f64); 12]; KEYS]> = std::sync::
 /// probability `STAY`. The analysis takes in the segments heard up to the report point, the last only so far.
 pub struct KeyFits {
     fits: [f64; KEYS],
+    /// For each key, the closely related key just before which it comes, since the music last closed in it
+    /// (`closes::displaced`).
+    displaced: [Option<usize>; KEYS],
     segments: (usize, usize),
 }
 
@@ -786,7 +828,8 @@ impl KeyFits {
                 *present |= 1 << pitch_class(note.tpc);
             }
         }
-        KeyFits::of_segments(&segments, at)
+        let fits = KeyFits::of_segments(&segments, at);
+        KeyFits { displaced: closes::displaced(&slices[..=now], &fits.fits), ..fits }
     }
 
     /// The fits given the pitch classes present in each segment heard, as bit sets, the moment's segment being `at`.
@@ -819,18 +862,17 @@ impl KeyFits {
         }
         KeyFits {
             fits: std::array::from_fn(|key| forward[key] + backward[key]),
+            displaced: [None; KEYS],
             segments: (at + 1, segments.len()),
         }
-    }
-
-    fn of_key(&self, label: &Label) -> f64 {
-        self.fits[key_index(pitch_class(label.key.tonic), label.key.mode)]
     }
 }
 
 /// Finds how likely the analysis of the music heard that puts the reading's key at the moment's segment is: the finding
 /// and the quantity by which `KEY_FIT` decides, from the same code.
 pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
+    let key = key_index(pitch_class(label.key.tonic), label.key.mode);
+    let displaced = keys.displaced[key];
     Standing {
         comparison: KEY_FIT.id,
         kind: "key_fit",
@@ -841,7 +883,8 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         decorating: vec![],
         is_apart: false,
         missing: vec![],
-        fit: Some(keys.of_key(label)),
+        fit: Some(keys.fits[displaced.unwrap_or(key)]),
+        displaces: displaced.map(|other| key_name(other, label.key.tonic)),
         segments: Some(keys.segments),
         before: None,
         fifths: None,
@@ -898,6 +941,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         is_apart: apparent.is_apart,
         missing: vec![],
         fit: None,
+        displaces: None,
         segments: None,
         before: None,
         fifths: None,
@@ -922,6 +966,7 @@ pub fn nonchord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         is_apart: false,
         missing: vec![],
         fit: None,
+        displaces: None,
         segments: None,
         before: None,
         fifths: None,
@@ -947,6 +992,7 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         is_apart: apparent.is_apart,
         missing: missing.map(crate::pitch::tpc_name).collect(),
         fit: None,
+        displaces: None,
         segments: None,
         before: None,
         fifths: None,
@@ -970,6 +1016,7 @@ pub fn progression(before: &ChordsBefore, label: &Label) -> Standing {
         is_apart: false,
         missing: vec![],
         fit: None,
+        displaces: None,
         segments: None,
         before: closest.map(|(root, _)| crate::pitch::tpc_name(root)),
         fifths: closest.map(|(_, fifths)| fifths),
@@ -992,6 +1039,7 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
         is_apart: false,
         missing: vec![],
         fit: None,
+        displaces: None,
         segments: None,
         before: None,
         fifths: None,
@@ -1021,7 +1069,8 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
 /// Which of two standings on one comparison it prefers: `Less` where the first comes first.
 fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match (a.kind, a.fit, b.fit) {
-        (_, Some(a), Some(b)) => b.total_cmp(&a),
+        // A key in which the music last closed comes just before the key whose place it takes.
+        (_, Some(x), Some(y)) => y.total_cmp(&x).then(a.displaces.is_none().cmp(&b.displaces.is_none())),
         ("complete", ..) => (a.missing.len() + a.not_counted()).cmp(&(b.missing.len() + b.not_counted())),
         ("bass", ..) => on_the_bass(b).cmp(&on_the_bass(a)),
         // A reading with no chord heard before it comes after those with one.
