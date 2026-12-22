@@ -90,7 +90,7 @@ fn step_after(readings: &[Reading], rules: &RuleSet) -> Pending {
     let beam: Vec<KeyHypothesisId> = (0..readings.len() as u32).map(KeyHypothesisId::new).collect();
     let config = Config::default();
     let stopwatch = Stopwatch::start();
-    let mut search = Search { rules, config: &config, stopwatch, audit: None };
+    let mut search = Search { rules, config: &config, stopwatch, audit: None, change_lifted: false };
     search.step(&Moment { slices: &slices, index: 1, layers: &layers }, (&beam, &[]))
 }
 

@@ -168,6 +168,18 @@ fn line_before(slices: &[Slice], index: usize, bass: &SliceNote) -> Option<Slice
     }
 }
 
+/// Reports whether a history whose chord, `before`, still holds `change` in play may not open `chord`: the chord
+/// before is kept through another chord only until the end the sources name for it (decision 9), its own return
+/// (`returns`), and a history that goes on to another chord with the change still in play heard no such end. A
+/// passing or neighbor chord lies between two statements of one harmony that it prolongs (Burstein and Straus
+/// 2016, pp. 330–331; Kostka, Payne and Almén 2023, pp. 137, 140), a pedal point "finally ends up as a chord tone
+/// when the harmony is once more in agreement with it" (KPA p. 210), and an embellishment at a chord's first slice
+/// delays it until "the embellishment resolves to the chord tone" (B&S p. 285). The chord before returns in a
+/// chord opening with its root.
+pub fn unsettled_at_opening(before: Chord, change: Option<ChangeInPlay>, chord: Chord) -> bool {
+    change.is_some() && pitch_class(chord.root) != pitch_class(before.root)
+}
+
 /// Returns the change in play at a chord's first slice: where the notes sounding there state another chord.
 pub fn enter(context: &ChordSliceContext) -> Option<ChangeInPlay> {
     let bass = context.slice.bass()?;

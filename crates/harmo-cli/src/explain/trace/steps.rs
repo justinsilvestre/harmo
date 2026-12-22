@@ -302,6 +302,9 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
         Outcome::Unresolved => {
             format!("at {at}, a note outside the chord before it has not yet resolved, so that chord goes on")
         }
+        Outcome::ChangeUnsettled => format!(
+            "at {at}, the chord before it was heard kept through another chord, which it has not come back after"
+        ),
         _ => format!("at {at}, a test kept it out"),
     };
     let condition = match outcome {

@@ -53,6 +53,9 @@ pub struct Exits {
     /// so a new chord opens after it whatever the tests that keep a chord from giving way say
     /// (`listener::rehear`).
     pub rehearing: Vec<bool>,
+    /// Whether the test of a change in play at an opening is lifted at this slice, where without it every history
+    /// would end (`change::unsettled_at_opening`).
+    pub change_lifted: bool,
 }
 
 /// A hypothesis that a new reading opens after.
@@ -79,6 +82,7 @@ impl Exits {
             notes_ahead: Default::default(),
             pending_lines: Default::default(),
             rehearing: Vec::new(),
+            change_lifted: false,
         }
     }
 
