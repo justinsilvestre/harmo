@@ -26,8 +26,8 @@ const BASS = "order.bass";
 /** The comparison of whether each reading's chord is in root position (`order.position`). */
 const POSITION = "order.position";
 
-/** The comparison of how far each reading's root lies from the root of the chord heard before (`order.progression`). */
-const PROGRESSION = "order.progression";
+/** The comparison of how far each reading's chord lies from the tonic of its key (`order.near_tonic`). */
+const NEAR_TONIC = "order.near_tonic";
 
 /**
  * Says why the readings offered come in the order they do: the notes sounding on the beat, and for each reading,
@@ -142,13 +142,11 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const inverted = sixFourSentence(input, count, alikeSoFar, missing, isSixFour, isPedal);
   // Readings that neither these nor the position of their chord tells apart.
   const alikeInPosition = alikeSoFar.map((alike, offer) => `${alike}|${isSixFour[offer]}`);
-  const progressions = input.offers.map((offer) =>
-    offer.order?.find((s) => s.comparison === PROGRESSION),
-  );
-  const moved = progressionSentence(input, count, alikeInPosition, missing, progressions);
+  const roots = input.offers.map((offer) => offer.order?.find((s) => s.comparison === NEAR_TONIC));
+  const near = nearTonicSentence(input, count, alikeInPosition, missing, roots);
   const basses = input.offers.map((offer) => offer.order?.find((s) => s.comparison === BASS));
   const onBass = basses.map(isOnTheBass);
-  const bassed = bassSentence(input, count, alikeInPosition, missing, progressions, basses, onBass);
+  const bassed = bassSentence(input, count, alikeInPosition, missing, roots, basses, onBass);
   const isInverted = input.offers.map(
     (offer) => !!offer.order?.find((s) => s.comparison === POSITION)?.is_inverted,
   );
@@ -158,7 +156,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       count(offer),
       alikeInPosition[offer],
       missing[offer]!.length,
-      progressions[offer]?.fifths,
+      roots[offer]?.fifths,
       onBass[offer],
     ].join("|"),
   );
@@ -174,7 +172,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       : []),
     ...(completed ? ["with as many of their chord's notes sounding"] : []),
     ...(inverted ? ["alike in whether their chord is a six-four that comes later"] : []),
-    ...(moved ? ["with roots as many fifths from the chord before"] : []),
+    ...(near ? ["with chords as many fifths from the tonic"] : []),
     ...(bassed ? ["alike in whether their bass is the lowest note at the start of the beat"] : []),
     ...(rooted ? ["alike in whether their chord is in root position"] : []),
   ].join(", ");
@@ -194,7 +192,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     ...(convinced ? [convinced] : []),
     ...(completed ? [completed] : []),
     ...(inverted ? [inverted] : []),
-    ...(moved ? [moved] : []),
+    ...(near ? [near] : []),
     ...(bassed ? [bassed] : []),
     ...(rooted ? [rooted] : []),
     ranked,
@@ -529,18 +527,19 @@ function sixFourSentence(
 }
 
 /**
- * Where readings that the comparisons before do not tell apart differ in how far their root lies from the root of the
- * chord heard just before, counted in fifths, says that those whose root lies closer come first, and where the chord
- * before each lies: "Among readings that take in the same notes in the same key, with as many of their chord's notes
- * sounding, those whose root lies fewer fifths from the root of the chord heard just before come first: heard as I in
- * G, the chord before has its root on D, one fifth away; heard as vi in G, on F, five fifths away."
+ * Where readings that the comparisons before do not tell apart differ in how far their chord lies from the tonic of
+ * their key, counted in fifths from its root, or from its farthest note where it holds a note outside the key, says that
+ * those that lie closer come first, and how far each lies: "Among readings that take in the same notes in the same key,
+ * with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first, counted
+ * from the root, or from the farthest note of a chord that holds a note outside the key: heard as I⁶ in A, the root is A,
+ * the tonic itself; heard as V/vi in A, the farthest note is E♯, eight fifths away."
  */
-function progressionSentence(
+function nearTonicSentence(
   input: ExplanationInput,
   count: (offer: number) => string,
   alikeSoFar: string[],
   missing: string[][],
-  progressions: (Standing | undefined)[],
+  roots: (Standing | undefined)[],
 ): Sentence | null {
   const rivals = (offer: number, other: number) =>
     count(other) === count(offer) &&
@@ -550,48 +549,50 @@ function progressionSentence(
     .map((_, offer) => offer)
     .filter(
       (offer) =>
-        progressions[offer] !== undefined &&
+        roots[offer] !== undefined &&
         input.offers.some(
           (_, other) =>
             other !== offer &&
-            progressions[other] !== undefined &&
+            roots[other] !== undefined &&
             rivals(offer, other) &&
-            progressions[other]!.fifths !== progressions[offer]!.fifths,
+            roots[other]!.fifths !== roots[offer]!.fifths,
         ),
     );
   if (decided.length === 0) return null;
-  const groups: { before?: string; fifths?: number; offers: number[] }[] = [];
+  const groups: { note: string; isFarthest: boolean; fifths: number; offers: number[] }[] = [];
   for (const offer of decided) {
-    const { before, fifths } = progressions[offer]!;
-    const same = groups.find((group) => group.before === before && group.fifths === fifths);
+    const { placed_by: note = "", is_chromatic: isFarthest = false, fifths = 0 } = roots[offer]!;
+    const same = groups.find(
+      (group) => group.note === note && group.isFarthest === isFarthest && group.fifths === fifths,
+    );
     if (same) same.offers.push(offer);
-    else groups.push({ before, fifths, offers: [offer] });
+    else groups.push({ note, isFarthest, fifths, offers: [offer] });
   }
-  groups.sort((a, b) => (a.fifths ?? Infinity) - (b.fifths ?? Infinity));
-  const named = groups.slice(0, GROUPS);
+  groups.sort((a, b) => a.fifths - b.fifths);
   const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
-  const clauses = named.map((group, index) => {
+  const clauses = groups.slice(0, GROUPS).map((group) => {
     const names = namesWords(
       group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
     );
-    if (group.before === undefined || group.fifths === undefined)
-      return `heard as ${names}, no chord is heard before it`;
-    const root = noteWords(group.before);
-    const where = index === 0 ? `the chord before has its root on ${root}` : `on ${root}`;
-    if (group.fifths === 0) return `heard as ${names}, ${where}, the same root`;
-    return `heard as ${names}, ${where}, ${fifthsWords(group.fifths)} away`;
+    const where = group.fifths === 0 ? "the tonic itself" : `${fifthsWords(group.fifths)} away`;
+    return `heard as ${names}, the ${group.isFarthest ? "farthest note" : "root"} is ${noteWords(group.note)}, ${where}`;
   });
   const rest =
     others === 0
       ? []
-      : [`${others} other ${others === 1 ? "reading lies" : "readings lie"} further away`];
+      : [
+          `the ${others === 1 ? "chord of 1 other reading lies" : `chords of ${others} other readings lie`} as far or further away`,
+        ];
   const listed = [...clauses, ...rest].join("; ");
-  const principle = input.principle?.(PROGRESSION, "progression");
+  const counted = groups.some((group) => group.isFarthest)
+    ? ", counted from the root, or from the farthest note of a chord that holds a note outside the key"
+    : "";
+  const principle = input.principle?.(NEAR_TONIC, "near_tonic");
   return {
-    text: `Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose root lies fewer fifths from the root of the chord heard just before come first: ${listed}.`,
-    sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: PROGRESSION })),
+    text: `Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first${counted}: ${listed}.`,
+    sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: NEAR_TONIC })),
     notes: [],
-    why: principle ? { ...principle, rule: PROGRESSION } : undefined,
+    why: principle ? { ...principle, rule: NEAR_TONIC } : undefined,
   };
 }
 
@@ -617,7 +618,7 @@ function isOnTheBass(standing: Standing | undefined): boolean {
  * Where readings that the comparisons before do not tell apart differ in whether their bass is the note sounding
  * lowest at the start of the beat, says that those whose bass is that note come first, and which bass the others
  * have: "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and
- * roots as many fifths from the chord before, those whose bass is G, the lowest note at the start of the beat, come
+ * chords as many fifths from the tonic, those whose bass is G, the lowest note at the start of the beat, come
  * first: heard as I⁶ in G, the bass is B."
  */
 function bassSentence(
@@ -625,7 +626,7 @@ function bassSentence(
   count: (offer: number) => string,
   alikeSoFar: string[],
   missing: string[][],
-  progressions: (Standing | undefined)[],
+  roots: (Standing | undefined)[],
   basses: (Standing | undefined)[],
   onBass: boolean[],
 ): Sentence | null {
@@ -633,7 +634,7 @@ function bassSentence(
     count(other) === count(offer) &&
     alikeSoFar[other] === alikeSoFar[offer] &&
     missing[other]!.length === missing[offer]!.length &&
-    progressions[other]?.fifths === progressions[offer]?.fifths;
+    roots[other]?.fifths === roots[offer]?.fifths;
   const decided = input.offers
     .map((_, offer) => offer)
     .filter((offer) =>
@@ -666,7 +667,7 @@ function bassSentence(
   const listed = [...clauses, ...rest].join("; ");
   const principle = input.principle?.(BASS, "bass");
   return {
-    text: `Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and roots as many fifths from the chord before, those whose bass is ${noteWords(lowest)}, the lowest note at the start of the beat, come first: ${listed}.`,
+    text: `Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and chords as many fifths from the tonic, those whose bass is ${noteWords(lowest)}, the lowest note at the start of the beat, come first: ${listed}.`,
     sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: BASS })),
     notes: [],
     why: principle ? { ...principle, rule: BASS } : undefined,

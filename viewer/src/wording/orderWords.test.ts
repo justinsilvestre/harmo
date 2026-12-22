@@ -157,30 +157,51 @@ test("names three groups of readings that lack notes of their chord and counts t
   );
 });
 
-/** An offer of `figure` in G alike on the notes, the key and the notes of its chord, after a chord on `before`. */
-function after(figure: string, before?: string, fifths?: number): JointOffer {
-  return offer("G", figure, {
+/** An offer of `figure` in A alike on the notes, the key and how many of its chord's notes sound. */
+function fromTonic(
+  figure: string,
+  placed_by: string,
+  fifths: number,
+  is_chromatic?: boolean,
+): JointOffer {
+  return offer("A", figure, {
     order: [
-      { comparison: "order.chord_tones", kind: "chord_tones", notes: ["G", "B", "D"], outside: [] },
+      { comparison: "order.chord_tones", kind: "chord_tones", notes: ["C#", "E"], outside: [] },
       { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
-      { comparison: "order.complete", kind: "complete", missing: [] },
-      { comparison: "order.progression", kind: "progression", before, fifths },
+      { comparison: "order.complete", kind: "complete", missing: ["A"] },
+      { comparison: "order.near_tonic", kind: "near_tonic", placed_by, is_chromatic, fifths },
     ],
   });
 }
 
-test("says where the chord before lies, in fifths, where that decides", () => {
-  const offers = [after("I", "D", 1), after("I6", "D", 1), after("iii64", "F#", 4), after("V/V")];
+test("says how far each chord lies from the tonic, in fifths, where that decides", () => {
+  const offers = [
+    fromTonic("I6", "A", 0),
+    fromTonic("I", "A", 0),
+    fromTonic("vi64", "F#", 3),
+    fromTonic("iii", "C#", 4),
+  ];
   expect(textsOf(offers)).toEqual([
-    "On this beat G, B and D sound.",
-    "Heard as I in G, I⁶ in G, iii⁶₄ in G or V/V in G, all of them are chord tones.",
-    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose root lies fewer fifths from the root of the chord heard just before come first: heard as I in G or I⁶ in G, the chord before has its root on D, one fifth away; heard as iii⁶₄ in G, on F♯, four fifths away; heard as V/V in G, no chord is heard before it.",
-    "Ranked first, I in G and I⁶ in G, equally likely; second, iii⁶₄ in G; third, V/V in G.",
-    "Readings that share a rank take in as many of these notes, with roots as many fifths from the chord before, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
+    "On this beat C♯ and E sound.",
+    "Heard as I⁶ in A, I in A, vi⁶₄ in A or iii in A, all of them are chord tones.",
+    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first: heard as I⁶ in A or I in A, the root is A, the tonic itself; heard as vi⁶₄ in A, the root is F♯, three fifths away; heard as iii in A, the root is C♯, four fifths away.",
+    "Ranked first, I⁶ in A and I in A, equally likely; second, vi⁶₄ in A; third, iii in A.",
+    "Readings that share a rank take in as many of these notes, with chords as many fifths from the tonic, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);
+  const more = [...offers, fromTonic("viio6", "G#", 5), fromTonic("V/ii", "A#", 7, true)];
+  expect(textsOf(more)[2]).toContain(
+    "the root is C♯, four fifths away; the chords of 2 other readings lie as far or further away.",
+  );
 });
 
-test("says nothing of the chord before where the comparisons before decide", () => {
+test("says which note a chord with a note outside the key is counted from", () => {
+  const texts = textsOf([fromTonic("I6", "A", 0), fromTonic("V/vi", "E#", 8, true)]);
+  expect(texts[2]).toBe(
+    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first, counted from the root, or from the farthest note of a chord that holds a note outside the key: heard as I⁶ in A, the root is A, the tonic itself; heard as V/vi in A, the farthest note is E♯, eight fifths away.",
+  );
+});
+
+test("says nothing of how far the chords lie where the comparisons before decide", () => {
   const texts = textsOf([lacking("I", []), lacking("vi7", ["E"])]);
   expect(texts.some((text) => text.includes("fifths"))).toBe(false);
 });
@@ -217,7 +238,7 @@ test("says that a pedal six-four does not come later where another six-four does
 });
 
 /**
- * An offer of `figure` in G alike on the notes, the key, the notes of its chord and the chord before, with `bass` in the
+ * An offer of `figure` in G alike on the notes, the key, the notes of its chord and its root, with `bass` in the
  * bass, where G sounds lowest at the start of the beat.
  */
 function over(figure: string, bass: string): JointOffer {
@@ -226,7 +247,7 @@ function over(figure: string, bass: string): JointOffer {
       { comparison: "order.chord_tones", kind: "chord_tones", notes: ["G", "B", "D"], outside: [] },
       { comparison: "order.key_fit", kind: "key_fit", fit: -10, segments: [1, 1] },
       { comparison: "order.complete", kind: "complete", missing: [] },
-      { comparison: "order.progression", kind: "progression", before: "D", fifths: 1 },
+      { comparison: "order.near_tonic", kind: "near_tonic", placed_by: "G", fifths: 0 },
       { comparison: "order.bass", kind: "bass", lowest: "G", bass },
     ],
   });
@@ -237,7 +258,7 @@ test("says which bass the readings have where the lowest note at the start of th
   expect(textsOf(offers)).toEqual([
     "On this beat G, B and D sound.",
     "Heard as I in G, I⁶ in G or I⁶₄ in G, all of them are chord tones.",
-    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and roots as many fifths from the chord before, those whose bass is G, the lowest note at the start of the beat, come first: heard as I⁶ in G, the bass is B; heard as I⁶₄ in G, the bass is D.",
+    "Among readings that take in the same notes in the same key, with as many of their chord's notes sounding and chords as many fifths from the tonic, those whose bass is G, the lowest note at the start of the beat, come first: heard as I⁶ in G, the bass is B; heard as I⁶₄ in G, the bass is D.",
     "Ranked first, I in G; second, I⁶ in G and I⁶₄ in G, equally likely.",
     "Readings that share a rank take in as many of these notes, alike in whether their bass is the lowest note at the start of the beat, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
   ]);

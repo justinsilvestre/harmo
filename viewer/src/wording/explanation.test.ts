@@ -185,7 +185,7 @@ test("each moment's questions are headed as a teacher would ask them", () => {
     suspension: ["Supertonic seventh or subdominant?"],
     applied: ["Dominant seventh or supertonic?", "Does the chord change at m. 6, beat 1?"],
     change: [
-      "Leading-tone chord or dominant of the supertonic?",
+      "Leading-tone chord or supertonic?",
       "Does the chord change at m. 13, beat 1?",
       "Root position or third inversion?",
     ],

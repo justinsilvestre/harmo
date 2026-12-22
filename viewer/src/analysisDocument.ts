@@ -240,9 +240,9 @@ export interface JointOffer {
  * comes just before the closely related key it displaces. For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
- * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.progression`, the root of
- * the chord heard just before the reading's chord that lies closest to its root, and how many fifths lie between them;
- * the reading whose root lies fewer fifths away comes first, and one with no chord heard before it comes last. For
+ * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.near_tonic`, the note the
+ * reading's chord is placed by and how many fifths lie between it and the tonic of the reading's key; the reading whose
+ * chord lies fewer fifths away comes first. For
  * `order.bass`, the note sounding lowest at the onset of the moment's beat and the reading's bass; the reading whose
  * bass is that note comes first.
  */
@@ -273,7 +273,11 @@ export interface Standing {
    * closed in the reading's key. */
   displaces?: string;
   segments?: [number, number];
-  before?: string;
+  /** `order.near_tonic`: the note the reading's chord is placed by, its root, or its member farthest from the tonic of the
+   * key where the chord holds a note outside the key (`is_chromatic`), and how many fifths lie between that note and the
+   * tonic. */
+  placed_by?: string;
+  is_chromatic?: boolean;
   fifths?: number;
   lowest?: string;
   bass?: string;
