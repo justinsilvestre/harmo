@@ -98,6 +98,7 @@ fn segment_at(pending: &Pending, moment: &Moment, h: &PendingKeyHypothesis, at: 
             moment.slices,
             &before,
             (own.heard.start as usize, own.heard.chord),
+            at,
         )))
     .then_some(before)
 }

@@ -71,9 +71,13 @@ impl OfferPool {
     }
 
     /// Reads the reading that each hypothesis of the pool gives the moment, none where its history withholds it
-    /// (`history::withholds`).
-    fn read(&mut self, heard: &Heard) {
-        let reading = |h| heard.offered_segment_at(h, heard.now()).map(|segment| segment.label());
+    /// (`history::withholds`) and `withholding` holds.
+    fn read(&mut self, heard: &Heard, withholding: bool) {
+        let segment_at = |h| match withholding {
+            true => heard.offered_segment_at(h, heard.now()),
+            false => heard.segment_at(h, heard.now()),
+        };
+        let reading = |h| segment_at(h).map(|segment| segment.label());
         self.readings = self.hypotheses.iter().map(|&h| reading(h)).collect();
     }
 
@@ -106,12 +110,25 @@ impl OfferPool {
         heard.shared_pools().get_or_build(key, || OfferPool::gathered(heard, along_futures, order))
     }
 
+    /// Where the readings that histories withhold (`history::withholds`) are all the readings of the moment in play,
+    /// withholding them tells none apart, and none is withheld: a listener hears the moment as something, and the
+    /// readings it withdrew are those it still holds the moment by, as where the notes bear out no reading of the
+    /// moment (`leave_out_pasts_sharpened`).
     fn gathered(heard: &Heard, along_futures: bool, order: Option<u64>) -> Option<OfferPool> {
-        let mut pool = match along_futures {
-            true => OfferPool::states_at_moment(heard)?,
-            false => OfferPool::states_held(heard)?,
+        let gather = |withholding: bool| {
+            let mut pool = match along_futures {
+                true => OfferPool::states_at_moment(heard, withholding)?,
+                false => OfferPool::states_held(heard, withholding)?,
+            };
+            pool.leave_out_pasts_sharpened(heard);
+            Some(pool)
         };
-        pool.leave_out_pasts_sharpened(heard);
+        let mut pool = gather(true)?;
+        if pool.readings.iter().all(Option::is_none)
+            && let Some(every) = gather(false)
+        {
+            pool = every;
+        }
         if let Some(seed) = order {
             pool.permute(seed ^ heard.now() as u64);
         }
@@ -120,29 +137,29 @@ impl OfferPool {
 
     /// Returns the states held after the last slice heard, in the order they were stored, with their readings of the
     /// moment.
-    fn states_held(heard: &Heard) -> Option<OfferPool> {
+    fn states_held(heard: &Heard, withholding: bool) -> Option<OfferPool> {
         let held: Vec<KeyHypothesisId> = heard.latest_beam()?.iter().collect();
         held.first()?;
         let mut pool = OfferPool::of(held, None);
-        pool.read(heard);
+        pool.read(heard, withholding);
         Some(pool)
     }
 
     /// Returns the states held at the moment's slice that lead to a state held after the last slice heard, in the
     /// order they were stored, with their futures.
-    fn states_at_moment(heard: &Heard) -> Option<OfferPool> {
+    fn states_at_moment(heard: &Heard, withholding: bool) -> Option<OfferPool> {
         let held: Vec<KeyHypothesisId> = heard.latest_beam()?.iter().collect();
         held.first()?;
-        let (hypotheses, futures) = Futures::of(heard, &held);
+        let (hypotheses, futures) = Futures::of(heard, &held, withholding);
         let mut pool = OfferPool::of(hypotheses, Some(futures));
-        pool.read(heard);
+        pool.read(heard, withholding);
         Some(pool)
     }
 
     /// Returns the pool from which the readings are offered, but keeping the pasts that the notes do not bear out:
     /// for diagnosis.
     pub fn with_every_past(heard: &Heard) -> Option<OfferPool> {
-        OfferPool::states_at_moment(heard)
+        OfferPool::states_at_moment(heard, true)
     }
 
     /// Puts the hypotheses and their readings in another order, the same for the same seed (`OfferConfig::pool_order`).

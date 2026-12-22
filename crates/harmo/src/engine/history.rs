@@ -4,7 +4,7 @@ use super::layers::Layers;
 use super::model::{ChordHypothesisId, KeyHypothesisId, KeySegment, Reading};
 use super::search::Analysis;
 use crate::pitch::Tpc;
-use crate::rules::chord::condition::change::unsettled_at_opening;
+use crate::rules::chord::condition::change::unsettled_from;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
@@ -40,20 +40,30 @@ pub fn segment_at(analysis: &Analysis, hypothesis: KeyHypothesisId, at: usize) -
     layers.key.path_back(hypothesis).map(|last| layers.segment(last)).find(|s| s.heard.start as usize <= at)
 }
 
-/// Reports whether a history that goes on from the segment `before` to `next` at slice `opening` withholds
-/// `before`'s reading: `before`'s chord was kept through another chord the notes state, which was a chord, not its
-/// embellishment, and the history goes on to a chord with another root without its return
-/// (`change::unsettled_at_opening`, decision 9). The history goes on, with its keys and its other readings, but its
-/// reading of `before`'s span is no longer one the listener holds, so no reading offered at any moment takes its
-/// label from `before` along it. A history that has not gone on to `next` yet still gives it. The test reads the
-/// notes up to the opening and no further.
-pub fn withholds(slices: &[Slice], before: &KeySegment, (opening, next): (usize, Chord)) -> bool {
+/// Returns the slice from which a history that goes on from the segment `before` to `next` at slice `opening`
+/// withholds `before`'s reading, if it does: `before`'s chord was kept through another chord the notes state, which
+/// was a chord, not its embellishment, and the history goes on to a chord with another root without its return
+/// (`change::unsettled_from`, decision 9). The history goes on, with its keys and its other readings, but its reading
+/// of `before`'s span from where the other chord entered is no longer one the listener holds, so no reading offered
+/// at a moment there takes its label from `before` along it. A history that has not gone on to `next` yet still
+/// gives it. The test reads the notes up to the opening and no further.
+pub fn withheld_from(
+    slices: &[Slice],
+    before: &KeySegment,
+    (opening, next): (usize, Chord),
+) -> Option<usize> {
     let heard = &before.heard;
-    unsettled_at_opening(slices, (heard.chord, heard.start as usize, heard.listening.change), (opening, next))
+    unsettled_from(slices, (heard.chord, heard.start as usize, heard.listening.change), (opening, next))
+}
+
+/// Reports whether a history that goes on from the segment `before` to `next` at slice `opening` withholds
+/// `before`'s reading of slice `at` (`withheld_from`).
+pub fn withholds(slices: &[Slice], before: &KeySegment, opening: (usize, Chord), at: usize) -> bool {
+    withheld_from(slices, before, opening).is_some_and(|from| from <= at)
 }
 
 /// Returns the segment that the hypothesis ending at `hypothesis` assigns to slice `at`, as the readings offered take
-/// it: none where the segment that follows it on the path withholds it (`withholds`).
+/// it: none where the segment that follows it on the path withholds its reading of the slice (`withholds`).
 pub fn offered_segment_at(
     layers: &Layers,
     slices: &[Slice],
@@ -64,8 +74,9 @@ pub fn offered_segment_at(
     for last in layers.key.path_back(hypothesis) {
         let segment = layers.segment(last);
         if segment.heard.start as usize <= at {
-            let withheld =
-                |next: KeySegment| withholds(slices, &segment, (next.heard.start as usize, next.heard.chord));
+            let withheld = |next: KeySegment| {
+                withholds(slices, &segment, (next.heard.start as usize, next.heard.chord), at)
+            };
             return after.is_none_or(|next| !withheld(next)).then_some(segment);
         }
         after = Some(segment);

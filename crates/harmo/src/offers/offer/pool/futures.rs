@@ -8,7 +8,7 @@
 //! report point and the chords that followed (`offer::common_chord`), is read along each future alike.
 
 use crate::engine::fast_hash::{FastHashMap, FastHashSet};
-use crate::engine::history::withholds;
+use crate::engine::history::withheld_from;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::memory::key::play::Tonicized;
@@ -111,6 +111,8 @@ pub struct Futures {
     keys: Vec<OnceLock<Tonics>>,
     areas: Vec<OnceLock<Keys>>,
     turns: Mutex<FastHashMap<(KeyHypothesisId, Key), Keys>>,
+    /// Whether a way that withholds a chord's reading (`history::withheld_from`) ends it there.
+    withholding: bool,
 }
 
 impl Futures {
@@ -119,7 +121,7 @@ impl Futures {
     /// those ways, each with those that follow it, as its own history's next hypothesis or as the hypothesis its
     /// history was merged into. They are visited latest first, each once: a hypothesis is stored after its parent
     /// and its pasts, so every way to it has been followed by the time it is reached.
-    pub fn of(heard: &Heard, held: &[KeyHypothesisId]) -> (Vec<KeyHypothesisId>, Futures) {
+    pub fn of(heard: &Heard, held: &[KeyHypothesisId], withholding: bool) -> (Vec<KeyHypothesisId>, Futures) {
         let now = heard.now();
         let first = if now == 0 { 0 } else { heard.first_stored_after(now - 1) };
         let after = heard.first_stored_after(now);
@@ -182,6 +184,7 @@ impl Futures {
             keys: (0..count).map(|_| OnceLock::new()).collect(),
             areas: (0..count).map(|_| OnceLock::new()).collect(),
             turns: Mutex::default(),
+            withholding,
         };
         (states, futures)
     }
@@ -267,8 +270,9 @@ impl Futures {
         {
             return Arc::clone(ends);
         }
-        let own = || {
-            let (end, label) = (self.slice_of(heard, hypothesis), segment.label());
+        let own = |until: Option<usize>| {
+            let end = self.slice_of(heard, hypothesis);
+            let (end, label) = (until.map_or(end, |until| end.min(until)), segment.label());
             let key_in_play = self.tonics_through(heard, hypothesis).holds(label.key.tonic);
             let tonic = i16::try_from(label.key.tonic).expect("a tonic near the line of fifths' middle");
             let (end, label) = (end as u32, lock(&self.labels).index_of(label));
@@ -294,9 +298,14 @@ impl Futures {
         let mut ways = 0;
         for (next, link) in self.next_of(hypothesis) {
             ways += 1;
-            // A way that opens a chord withholding this one's reading gives it no end (`history::withholds`).
+            // A way that opens a chord withholding this one's reading of the moment gives it no end, and one that
+            // withholds it from a later slice ends it before that slice (`history::withheld_from`).
             let opening = (self.slice_of(heard, next), heard.segment(next).heard.chord);
-            if !goes_on(next, link) && withholds(heard.slices(), &segment, opening) {
+            let withheld = match goes_on(next, link) || !self.withholding {
+                true => None,
+                false => withheld_from(heard.slices(), &segment, opening),
+            };
+            if withheld.is_some_and(|from| from <= heard.now()) {
                 continue;
             }
             match goes_on(next, link) {
@@ -312,11 +321,11 @@ impl Futures {
                         add(End { members: end.members | members, key_in_play, ..*end });
                     }
                 }
-                false => add(own()),
+                false => add(own(withheld.map(|from| from - 1))),
             }
         }
         if ways == 0 {
-            found.push(own());
+            found.push(own(None));
         }
         found.into()
     }

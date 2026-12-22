@@ -113,8 +113,13 @@ fn segment_at(moment: &Moment, h: &PendingKeyHypothesis, own: &KeySegment, at: u
     let mut path = (h.previous != KeyHypothesisId::NONE).then(|| layers.key.path_back(h.previous));
     for segment in path.as_mut()?.map(|last| layers.segment(last)) {
         if segment.heard.start as usize <= at {
-            return (!withholds(moment.slices, &segment, (after.heard.start as usize, after.heard.chord)))
-                .then_some(segment);
+            return (!withholds(
+                moment.slices,
+                &segment,
+                (after.heard.start as usize, after.heard.chord),
+                at,
+            ))
+            .then_some(segment);
         }
         after = segment;
     }
@@ -135,7 +140,7 @@ fn withdraws(
     }
     let before = moment.layers.segment(from);
     before.heard.start as usize <= record.target.at
-        && withholds(moment.slices, &before, (moment.index, pending.segment(h).heard.chord))
+        && withholds(moment.slices, &before, (moment.index, pending.segment(h).heard.chord), record.target.at)
 }
 
 /// Gives the ids of the rules that propose a chord at the slice, and for each that does not, its id and the tests it
