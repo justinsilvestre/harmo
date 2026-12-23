@@ -9,13 +9,20 @@ use crate::theory::key::{Degree, Key};
 
 /// Returns the key of which the segment is a cadential dominant: a root-position major triad or
 /// dominant seventh chord on the key's fifth degree, not heard as an applied chord.
-pub(super) fn cadential_dominant_key(segment: &KeySegment) -> Option<Key> {
+pub(crate) fn cadential_dominant_key(segment: &KeySegment) -> Option<Key> {
     let (chord, function) = (segment.heard.chord, segment.function);
     let is_dominant = function.tonicized.is_none()
         && chord.root == dominant(function.key)
         && matches!(chord.quality, Quality::Major | Quality::DominantSeventh)
         && segment.heard.bass_tpc() == chord.root;
     is_dominant.then_some(function.key)
+}
+
+/// Returns the slices that the segment covers.
+pub(super) fn slices_in<'a>(segment: &KeySegment, slices: &'a [Slice]) -> &'a [Slice] {
+    let from = &slices[segment.heard.start as usize..];
+    let end = from[0].start + segment.heard.duration;
+    &from[..from.partition_point(|slice| slice.start < end - 1e-6).max(1)]
 }
 
 /// Returns whether the segment is a major or minor triad on `root`, in root position.
@@ -27,7 +34,7 @@ pub(super) fn is_root_triad(segment: &KeySegment, root: Tpc) -> bool {
 }
 
 /// Returns whether the segment is the key's tonic triad over its fifth, as a cadential six-four.
-pub(super) fn is_cadential_six_four(segment: &KeySegment, key: Key) -> bool {
+pub(crate) fn is_cadential_six_four(segment: &KeySegment, key: Key) -> bool {
     let chord = segment.heard.chord;
     segment.function.key == key
         && chord.root == key.tonic

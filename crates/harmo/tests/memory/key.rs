@@ -6,7 +6,7 @@ use harmo::engine::model::{ChordSegment, Function, Reading};
 use harmo::engine::test_layers::key_segment;
 use harmo::memory::key::*;
 use harmo::pitch::tpc_from_name;
-use harmo::score::slicing::Slice;
+use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::Chord;
 use harmo::theory::chord::Quality;
 use harmo::theory::key::Key;
@@ -24,12 +24,22 @@ fn segment(tonic: &str, root: &str, start: u32) -> KeySegment {
     KeySegment { heard: ChordSegment { start, duration: 2.0, bass, ..segment.heard }, ..segment }
 }
 
+/// One slice for each metric level, a bar long and two voices thick, from the third bar of a piece on.
 fn slices(metric_levels: &[u8]) -> Vec<Slice> {
+    let note = |midi: i32| SliceNote {
+        tpc: tpc_from_name("D").unwrap(),
+        midi,
+        attacked: true,
+        part: 0,
+        voice: 1,
+        melody: false,
+        onset_level: 4,
+    };
     let slice = |(i, &metric_level): (usize, &u8)| Slice {
         start: i as f64,
         duration: 1.0,
-        notes: vec![],
-        measure: i,
+        notes: vec![note(50), note(62)],
+        measure: i + 2,
         metric_level,
         phrase: 0,
         key_signature: None,
@@ -92,7 +102,7 @@ fn a_tonic_after_a_dominant_completes_an_authentic_cadence() {
 fn a_cadence_on_a_weak_beat_does_not_confirm_the_key() {
     let (segments, slices) = ([segment("C", "G", 0), segment("C", "C", 1)], slices(&[4, 1]));
     let held = through(&segments, &slices).held;
-    assert_eq!(held.confirmation(&slices, &slices[1], 3), None);
+    assert_eq!(held.confirmation(&slices, &slices[1]), None);
 }
 
 #[test]
@@ -106,7 +116,7 @@ fn a_phrase_ending_within_the_area_confirms_it() {
     let mut slices = slices(&[4; 2]);
     slices[1].phrase = 1;
     let held = through(&[segment("C", "D", 0)], &slices).held;
-    assert_eq!(held.confirmation(&slices, &slices[1], 3), Some(Confirmation::PhraseEnding));
+    assert_eq!(held.confirmation(&slices, &slices[1]), Some(Confirmation::PhraseEnding));
 }
 
 /// Returns the goal awaited once the last of the segments closes and a segment in `next` major opens.
@@ -148,7 +158,40 @@ fn the_last_cadence_heard_outlasts_a_change_of_key() {
 
 #[test]
 fn a_later_cadence_replaces_the_last_one_heard() {
-    let segments = [segment("C", "G", 0), segment("C", "C", 1), segment("G", "D", 2), segment("G", "G", 3)];
-    let cadence = through(&segments, &slices(&[4; 4])).cadence.map(|heard| heard.completion);
-    assert_eq!(cadence, Some(Completion::AuthenticCadence(Arrival { at: 3, level: 4 })));
+    let in_g = [segment("G", "C", 2), segment("G", "D", 3), segment("G", "G", 4)];
+    let segments = [&[segment("C", "G", 0), segment("C", "C", 1)], &in_g[..]].concat();
+    let cadence = through(&segments, &slices(&[4; 5])).cadence.map(|heard| heard.completion);
+    assert_eq!(cadence, Some(Completion::AuthenticCadence(Arrival { at: 4, level: 4 })));
+}
+
+/// The segment, with `quality` and `bass` in place of its own.
+fn altered(segment: KeySegment, quality: Quality, bass: &str) -> KeySegment {
+    let chord = Chord::new(segment.heard.chord.root, quality);
+    let bass = Bass { note: Some((40, tpc_from_name(bass).unwrap())), ..Bass::default() };
+    KeySegment { heard: ChordSegment { chord, bass, ..segment.heard }, ..segment }
+}
+
+#[test]
+fn a_six_four_that_resolves_to_a_root_position_dominant_confirms_the_key() {
+    let segments = [altered(segment("C", "C", 0), Quality::Major, "G"), segment("C", "G", 1)];
+    assert_eq!(through(&segments, &slices(&[4, 2])).held.six_four, Some(1));
+}
+
+#[test]
+fn a_six_four_that_moves_to_an_inverted_dominant_confirms_nothing() {
+    let dominant = altered(segment("C", "G", 1), Quality::Major, "B");
+    let segments = [altered(segment("C", "C", 0), Quality::Major, "G"), dominant];
+    assert_eq!(through(&segments, &slices(&[4, 2])).held.six_four, None);
+}
+
+#[test]
+fn a_dominant_between_root_position_tonics_completes_no_cadence() {
+    let segments = [segment("C", "C", 0), segment("C", "G", 1), segment("C", "C", 2)];
+    assert_eq!(through(&segments, &slices(&[4; 3])).held.cadence, None);
+}
+
+#[test]
+fn a_diminished_chord_on_the_tonic_completes_no_cadence() {
+    let segments = [segment("C", "G", 0), altered(segment("C", "C", 1), Quality::Diminished, "C")];
+    assert_eq!(through(&segments, &slices(&[4; 2])).held.cadence, None);
 }

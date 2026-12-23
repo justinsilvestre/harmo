@@ -242,6 +242,30 @@ fn a_tonic_on_a_beat_as_strong_as_its_dominant_makes_a_cadence() {
     assert_eq!(detect_at(&segments, 2, &[2, 2, 2], "C"), Some(CadenceKind::Pac));
 }
 
+/// ii6, a dominant whose segment opens on beat 1 of 6/8 with its six-four, or with `opening`, and resolves an
+/// eighth before beat 2, and the tonic on beat 2 (Mozart, K. 331/i, m. 8).
+fn feminine_cadence(opening: &[(&str, i32)]) -> Option<CadenceKind> {
+    let dominant = segment(1, "G", Quality::DominantSeventh, "G");
+    let dominant = KeySegment { heard: ChordSegment { duration: 2.0, ..dominant.heard }, ..dominant };
+    let segments = [ii6(), dominant, segment(3, "C", Quality::Major, "C")];
+    let mut slices = slices(&[1, 4, 1, 2], "C");
+    let sounding = |notes: &[(&str, i32)]| with_dominant_sounding(&[1, 4], notes)[1].notes.clone();
+    slices[1].notes = sounding(opening);
+    slices[2].notes = sounding(&[("G", 43), ("B", 59), ("F", 65)]);
+    detect(&Moment { segments: &segments, index: 2, slices: &slices, heard_until: 4.0, endings: &[] })
+        .map(|judgment| judgment.kind)
+}
+
+#[test]
+fn a_tonic_is_compared_with_its_dominant_from_where_the_six_four_resolves() {
+    assert_eq!(feminine_cadence(&[("G", 43), ("C", 60), ("E", 64)]), Some(CadenceKind::Pac));
+}
+
+#[test]
+fn a_tonic_on_a_weaker_beat_than_a_dominant_without_a_six_four_makes_no_cadence() {
+    assert_eq!(feminine_cadence(&[("G", 43), ("B", 59), ("D", 62)]), None);
+}
+
 #[test]
 fn a_dominant_reached_from_another_key_makes_no_cadence() {
     let mut before = ii6();

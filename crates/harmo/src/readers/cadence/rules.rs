@@ -252,12 +252,22 @@ pub const ARRIVAL_METER: ReaderRule = ReaderRule {
               authentic or deceptive cadence may also fall on a beat as strong as its dominant's, as in a \
               cadence closing on a weak beat after a six-four on the downbeat, or on any beat when a \
               fermata ends within what the listener hears ahead of it, since the fermata takes it out of \
-              the meter and marks it as an end. A cadential six-four and the dominant it delays count as \
-              one chord, from the six-four's onset.",
+              the meter and marks it as an end. A half cadence whose dominant a cadential six-four delays \
+              arrives with the six-four. The tonic or submediant of an authentic or deceptive cadence is \
+              compared with the dominant itself, from where the six-four resolves, since it can follow only \
+              from there.",
     citations: &[
         Citation {
             source: CAPLIN_2024,
             locator: "p. 130 (a cadence may occur on a weak beat, as in the so-called feminine cadence)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 134, n. 229 (the final tonic is expected only once the six-four has resolved to the dominant)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 67, Ex. 3.24 (Mozart, K. 331/i, m. 8, six-four on the downbeat, V7 and I on weaker beats, among the perfect authentic cadences)",
         },
         Citation {
             source: CAPLIN_2024,

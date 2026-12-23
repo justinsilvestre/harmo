@@ -8,9 +8,14 @@
 pub mod play;
 
 use super::kind::MemoryKind;
-use crate::engine::model::{KeySegment, Reading};
+use crate::engine::bass::Bass;
+use crate::engine::model::{ChordSegment, KeySegment, Reading};
 use crate::engine::rule::Citation;
 use crate::pitch::Tpc;
+use crate::readers::cadence::CadenceKind;
+use crate::readers::cadence::chords::{cadential_dominant_key, is_cadential_six_four};
+use crate::readers::cadence::detector::{Moment, detect};
+use crate::readers::cadence::reader::{GOAL_BARS, NOTHING_HEARD};
 use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Quality;
@@ -21,9 +26,8 @@ use play::KeyPlay;
 pub const KEY_HELD: MemoryKind = MemoryKind {
     id: "memory.key_held",
     summary: "The key an interpretation holds: where its area began, how long the area has lasted, \
-              whether its tonic chord has sounded, the cadences heard in it (a root-position V–I, \
-              kept at the metric level of the tonic's arrival, or a cadential six-four resolving to \
-              V), whether a chord that the key before lacks has sounded in it, whether a chord whose notes all lie in \
+              whether its tonic chord has sounded, the cadences heard in it (an authentic cadence \
+              as the cadence detector hears it, or a cadential six-four resolving to a root-position V), whether a chord that the key before lacks has sounded in it, whether a chord whose notes all lie in \
               its scale has sounded in it, the strongest beat on \
               which its tonic arrived over its root straight after a root-position dominant, whether \
               the area opened the piece, the key before it and the home key heard at the opening. It lasts until another key replaces it; the home key lasts the whole piece.",
@@ -47,7 +51,7 @@ pub const KEY_HELD: MemoryKind = MemoryKind {
 pub const OPEN_ITEMS: MemoryKind = MemoryKind {
     id: "memory.open_items",
     summary: "Chords heard whose completion has not been heard yet: a root-position dominant waiting \
-              for its tonic, and a cadential six-four waiting for its dominant, both in the key held; \
+              for its tonic, and a cadential six-four waiting for its dominant in root position, both in the key held; \
               and any dominant chord, in its key or applied to another degree, waiting for the chord \
               it points to, whatever key that chord is then heard in. An item closes with the next \
               chord, which either completes it or is heard instead of its completion; a dominant's \
@@ -67,9 +71,9 @@ pub const OPEN_ITEMS: MemoryKind = MemoryKind {
 
 pub const CADENCES_HEARD: MemoryKind = MemoryKind {
     id: "memory.cadences_heard",
-    summary: "The last cadence an interpretation heard, whatever key it holds now: a root-position \
-              V–I, kept with the metric level at which the tonic arrived, or a cadential six-four \
-              resolving to V; the key it was heard in, and where its last chord arrived. It lasts \
+    summary: "The last cadence an interpretation heard, whatever key it holds now: an authentic \
+              cadence as the cadence detector hears it, or a cadential six-four resolving to a \
+              root-position V; the key it was heard in, and where its last chord arrived. It lasts \
               until another cadence is heard.",
     citations: &[
         Citation {
@@ -95,6 +99,7 @@ pub struct KeyHeld {
     /// Whether the key's tonic chord sounded in the area, in any inversion.
     pub tonic_heard: bool,
     /// The authentic cadence of the area whose tonic arrived at the strongest metric level,
+    /// as the cadence detector hears them,
     /// the first of any that tie.
     pub cadence: Option<Arrival>,
     /// The first slice of the dominant that resolved a cadential six-four in the area, if one did.
@@ -176,6 +181,8 @@ pub struct KeyMemory {
     pub open: OpenItems,
     /// The last cadence heard, in any key.
     pub cadence: Option<CadenceHeard>,
+    /// The last chords closed, latest last, as many as the cadence detector reads before an arrival.
+    pub recent: [Option<ChordClosed>; 3],
     /// The keys in play once the segments before have closed, however their chords are named.
     pub play: KeyPlay,
 }
@@ -186,7 +193,7 @@ impl KeyMemory {
         let key = segment.function.key;
         let held = KeyHeld::begun(key, segment.heard.start, None, key);
         let play = KeyPlay::opening(key);
-        KeyMemory { held, open: OpenItems::default(), cadence: None, play }
+        KeyMemory { held, open: OpenItems::default(), cadence: None, recent: [None; 3], play }
     }
 
     /// Returns what is remembered once a segment heard in the key held closes,
@@ -207,7 +214,7 @@ impl KeyMemory {
         {
             held.tonic_arrival = held.tonic_arrival.max(Some(level));
         }
-        let completion = self.open.completed_by(segment, slices);
+        let completion = self.completed_by(segment, slices);
         let heard = completion.map(|completion| CadenceHeard { completion, key: held.key });
         match completion {
             Some(Completion::AuthenticCadence(arrival)) => {
@@ -220,7 +227,32 @@ impl KeyMemory {
         }
         let cadence = heard.or(self.cadence);
         let play = play.unwrap_or_else(|| self.play.after(segment, slices));
-        KeyMemory { held, open: OpenItems::left_by(segment, self.open.goal), cadence, play }
+        let recent = [self.recent[1], self.recent[2], Some(ChordClosed::of(segment))];
+        KeyMemory { held, open: OpenItems::left_by(segment, self.open.goal), cadence, recent, play }
+    }
+
+    /// Returns the cadence that a segment completes, if any: an authentic cadence that the cadence detector hears
+    /// arriving on it after the chords remembered, or a cadential six-four resolving to a dominant that could make one.
+    fn completed_by(&self, segment: &KeySegment, slices: &[Slice]) -> Option<Completion> {
+        let start = segment.heard.start;
+        if self.open.dominant.is_some() {
+            return self.authentic_cadence(segment, slices).map(Completion::AuthenticCadence);
+        }
+        let resolved = self.open.six_four.is_some() && cadential_dominant_key(segment).is_some();
+        resolved.then_some(Completion::CadentialSixFour(start))
+    }
+
+    /// Returns where an authentic cadence that the detector hears on the segment arrives. The detector is asked
+    /// before later music could show the arrival to begin a phrase.
+    fn authentic_cadence(&self, segment: &KeySegment, slices: &[Slice]) -> Option<Arrival> {
+        let mut segments: Vec<KeySegment> = self.recent.iter().flatten().map(ChordClosed::segment).collect();
+        segments.push(*segment);
+        let index = segments.len() - 1;
+        let moment = Moment { segments: &segments, index, slices, heard_until: NOTHING_HEARD, endings: &[] };
+        let at = segment.heard.start;
+        let slice = &slices[at as usize];
+        let is_authentic = matches!(detect(&moment)?.kind, CadenceKind::Pac | CadenceKind::Iac);
+        (is_authentic && slice.measure >= GOAL_BARS).then_some(Arrival { at, level: slice.metric_level })
     }
 
     /// Returns the metric level of the slice on which a reading opens, if the reading is the tonic chord of the
@@ -241,7 +273,7 @@ impl KeyMemory {
         }
         let held = KeyHeld::begun(key, start, Some(self.held.key), self.held.home);
         let open = OpenItems { goal: self.open.goal, ..OpenItems::default() };
-        KeyMemory { held, open, cadence: self.cadence, play: self.play }
+        KeyMemory { held, open, ..*self }
     }
 }
 
@@ -267,14 +299,13 @@ impl KeyHeld {
     }
 
     /// Returns what confirmed the area by the given slice, if anything did: a phrase ending since
-    /// it began, a cadential six-four, or an authentic cadence whose tonic arrived at `strong_beat`
-    /// or a stronger metric level.
-    pub fn confirmation(&self, slices: &[Slice], slice: &Slice, strong_beat: u8) -> Option<Confirmation> {
+    /// it began, an authentic cadence or a cadential six-four.
+    pub fn confirmation(&self, slices: &[Slice], slice: &Slice) -> Option<Confirmation> {
         let start = slices.get(self.start as usize);
         if start.is_some_and(|start| start.phrase != slice.phrase) {
             return Some(Confirmation::PhraseEnding);
         }
-        if let Some(arrival) = self.cadence.filter(|arrival| arrival.level >= strong_beat) {
+        if let Some(arrival) = self.cadence {
             return Some(Confirmation::AuthenticCadence(arrival.at));
         }
         self.six_four.map(Confirmation::CadentialSixFour)
@@ -288,35 +319,48 @@ pub enum Completion {
     CadentialSixFour(u32),
 }
 
-impl Completion {
-    /// Reports whether the cadence confirms the key, its tonic arriving at `strong_beat`
-    /// or a stronger metric level if it is authentic.
-    pub fn confirms(&self, strong_beat: u8) -> bool {
-        match self {
-            Completion::AuthenticCadence(arrival) => arrival.level >= strong_beat,
-            Completion::CadentialSixFour(_) => true,
-        }
+/// A chord that has closed, with what the cadence detector reads of it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ChordClosed {
+    reading: Reading,
+    bass: Tpc,
+    start: u32,
+    duration: f64,
+}
+
+impl ChordClosed {
+    fn of(segment: &KeySegment) -> ChordClosed {
+        let heard = &segment.heard;
+        let (bass, start, duration) = (heard.bass_tpc(), heard.start, heard.duration);
+        ChordClosed { reading: segment.reading(), bass, start, duration }
+    }
+
+    /// Returns the segment as the cadence detector reads it, without the evidence that led to its bass.
+    fn segment(&self) -> KeySegment {
+        let Reading { chord, function } = self.reading;
+        let bass = Bass { note: Some((0, self.bass)), ..Bass::default() };
+        let (start, duration) = (self.start, self.duration);
+        let heard = ChordSegment {
+            chord,
+            start,
+            duration,
+            members_heard: 0,
+            bass,
+            held_bass: None,
+            listening: Default::default(),
+        };
+        KeySegment { heard, function }
     }
 }
 
 impl OpenItems {
-    /// Returns the cadence that a segment completes, if any.
-    pub fn completed_by(&self, segment: &KeySegment, slices: &[Slice]) -> Option<Completion> {
-        let start = segment.heard.start;
-        if self.dominant.is_some() && is_tonic(segment) && is_in_root_position(segment) {
-            let level = slices.get(start as usize)?.metric_level;
-            return Some(Completion::AuthenticCadence(Arrival { at: start, level }));
-        }
-        let resolved = self.six_four.is_some() && is_dominant(segment);
-        resolved.then_some(Completion::CadentialSixFour(start))
-    }
-
     /// Returns the items that a segment leaves open, given the goal awaited as it opened.
     pub fn left_by(segment: &KeySegment, awaited: Option<Awaited>) -> OpenItems {
         let start = segment.heard.start;
+        let is_six_four = is_tonic(segment) && is_cadential_six_four(segment, segment.function.key);
         OpenItems {
-            dominant: (is_dominant(segment) && is_in_root_position(segment)).then_some(start),
-            six_four: is_tonic_six_four(segment).then_some(start),
+            dominant: cadential_dominant_key(segment).map(|_| start),
+            six_four: is_six_four.then_some(start),
             goal: Awaited::left_by(segment, awaited),
         }
     }
@@ -341,18 +385,6 @@ impl Awaited {
 pub fn is_tonic(segment: &KeySegment) -> bool {
     let (chord, function) = (segment.heard.chord, segment.function);
     function.tonicized.is_none() && chord.root == function.key.tonic
-}
-
-fn is_tonic_six_four(segment: &KeySegment) -> bool {
-    let key = segment.function.key;
-    is_tonic(segment) && segment.heard.bass_tpc() == key.tonic + 1
-}
-
-fn is_dominant(segment: &KeySegment) -> bool {
-    let (chord, function) = (segment.heard.chord, segment.function);
-    function.tonicized.is_none()
-        && chord.root == function.key.tonic + 1
-        && matches!(chord.quality, Quality::Major | Quality::DominantSeventh)
 }
 
 /// Returns the key a segment's chord points to: the key it is applied to, or else its own key.
