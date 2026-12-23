@@ -269,10 +269,23 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     ranked,
     ...ties,
   ];
+  // The notes counted are those of the half bar or bar around the beat, or of a part of a beat whose notes one chord could take in,
+  // so what is said of the beat's notes would not be true.
+  const isNotOfTheBeat = !!first?.is_broken || !!first?.is_struck;
+  const told = isNotOfTheBeat
+    ? sentencesInOrder.filter(
+        (sentence) => ![opening, ...sentences].includes(sentence) && !isAboutTheBeat(sentence),
+      )
+    : sentencesInOrder;
   return {
     title: "Why the readings come in this order",
-    sentences: first?.is_part ? sentencesInOrder.map(ofThePart) : sentencesInOrder,
+    sentences: first?.is_part ? told.map(ofThePart) : told,
   };
+}
+
+/** Whether the sentence speaks of the notes of the beat. */
+function isAboutTheBeat(sentence: Sentence): boolean {
+  return /\b(this|the) beat\b/.test(sentence.text);
 }
 
 /** The sentence with the beat's start named as the start of the part of the beat that counts. */

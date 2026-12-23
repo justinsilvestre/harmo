@@ -250,7 +250,9 @@ export interface ChordInKey {
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
  * chord; the reading that hears fewer outside its chord comes first, and of readings that hear as many, one whose seventh
  * only decorates the triad comes later. Where the beat holds more than one chord, the notes are only those of the part of it
- * in which the moment falls (`is_part`). For `order.key_fit`, the log probability of the
+ * in which the moment falls (`is_part`), also where that part is struck as a chord of its own though one chord could take in the beat's notes
+ * (`is_struck`), and where a chord is broken up over more than the beat, those of the half bar or bar
+ * around it (`is_broken`). For `order.key_fit`, the log probability of the
  * likeliest analysis of the music heard, its notes and its chords, that puts the reading's key at the moment's segment,
  * those segments (the moment's, counted from 1, and the number heard), what the chords around the moment are in the key, and
  * how many keys come before it; the likelier comes first, and a key in which the music last closed, or into which it is
@@ -273,6 +275,8 @@ export interface Standing {
   kind: string;
   notes?: string[];
   is_part?: boolean;
+  is_struck?: boolean;
+  is_broken?: boolean;
   /** `order.essential_notes`: the notes that sound on the beat only as passing or neighbour notes, without which those left,
    * `notes`, make up a triad. */
   ornaments?: string[];
