@@ -79,7 +79,9 @@ pub const CHORD_TONES: Comparison = Comparison {
               member counts as that member. Where the beat holds more than one chord, only the part of it in which the \
               moment falls, half a beat or a third, counts, here and in the comparisons after: where no one chord takes \
               in the beat's notes apart from its passing and neighbour notes, and the notes of the part itself make up \
-              a complete chord, other than a six-four. Where a chord is broken up over more than the beat, the whole unit \
+              a complete chord, other than a six-four; or where one chord could take them in so, but the part and the \
+              beat's other part each make up a complete chord, over different bass notes, and three notes or more are \
+              struck together as the part begins. Where a chord is broken up over more than the beat, the whole unit \
               above it, the half bar where a bar has an even number of beats and more than two, else the bar, counts in the \
               same way: no more than two notes are struck together in the beat, one chord takes in all the unit's notes, and \
               no complete triad is struck at once in it after the beat; where the beat already holds a triad, the unit must \
@@ -226,7 +228,11 @@ pub const CHORD_TONES: Comparison = Comparison {
                  which a chord is broken up, against main c69dc1be: an acceptable whole reading first at 78.32% against \
                  78.13%, among the first two at 85.01% against 84.92%, the chord alone first at 85.45% against 85.28%, every \
                  expected figure better or unchanged in every set and collection; in a blind sample of 30 places, two \
-                 judges each, the reading put first was more apt than the one displaced at 18, less apt at 9 and alike at 3",
+                 judges each, the reading put first was more apt than the one displaced at 18, less apt at 9 and alike at 3; \
+                 the part of a beat struck as a chord of its own, against that: an acceptable whole reading first at 78.44% \
+                 against 78.32%, the chord alone first at 85.58% against 85.45%, no expected figure worse in any set or \
+                 collection; in a blind sample of 30 places, two judges each, the reading put first was more apt than the one \
+                 displaced at 19, less apt at 6 and alike at 5",
 };
 
 /// The key that best accounts for the notes and chords heard so far, half bar by half bar, with the key changing only where the
@@ -670,6 +676,10 @@ pub struct Standing {
     /// one chord (`chord_window`; `CHORD_TONES`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_part: bool,
+    /// Whether that part counts because it is struck as a chord of its own, though one chord could take in the beat's notes
+    /// (`is_struck_over_its_own_bass`; `CHORD_TONES`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_struck: bool,
     /// Whether `notes` are those of the whole half bar or bar around the beat, since the beat is part of a chord broken up
     /// over it (`broken_chord_window`; `CHORD_TONES`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -814,6 +824,8 @@ pub struct BeatNotes {
     notes: Vec<Tpc>,
     /// Whether they are those of only a part of the beat (`chord_window`).
     is_part: bool,
+    /// Whether that part is struck as a chord of its own (`is_struck_over_its_own_bass`).
+    is_struck: bool,
     /// Whether they are those of the half bar or bar around the beat (`broken_chord_window`).
     is_broken: bool,
     lowest: Option<Tpc>,
@@ -860,8 +872,9 @@ impl BeatNotes {
     pub fn of(heard: &Heard) -> BeatNotes {
         let (slices, now) = (heard.slices(), heard.now());
         let (window, extent) = chord_window(slices, now);
-        let (is_part, is_broken) = (extent == Extent::Part, extent == Extent::Broken);
-        BeatNotes { is_part, is_broken, ..BeatNotes::in_window(slices, window) }
+        let is_struck = extent == Extent::Struck;
+        let (is_part, is_broken) = (is_struck || extent == Extent::Part, extent == Extent::Broken);
+        BeatNotes { is_part, is_struck, is_broken, ..BeatNotes::in_window(slices, window) }
     }
 
     /// The notes of the beat, or part of it, `slices[onset..end]`, given the slices heard.
@@ -888,6 +901,7 @@ impl BeatNotes {
         BeatNotes {
             notes,
             is_part: false,
+            is_struck: false,
             is_broken: false,
             lowest,
             ornaments,
@@ -915,6 +929,7 @@ impl BeatNotes {
         BeatNotes {
             notes: distinct,
             is_part: false,
+            is_struck: false,
             is_broken: false,
             lowest,
             ornaments: vec![],
@@ -990,8 +1005,10 @@ fn sounding(slices: &[Slice]) -> Vec<Tpc> {
 enum Extent {
     /// The moment's beat.
     Beat,
-    /// The part of the beat in which the moment falls.
+    /// The part of the beat in which the moment falls, since no one chord takes in the beat's notes.
     Part,
+    /// The part of the beat in which the moment falls, since it is struck as a chord of its own.
+    Struck,
     /// The half bar or bar around the beat, over which a chord is broken up.
     Broken,
 }
@@ -1002,7 +1019,7 @@ enum Extent {
 fn chord_window(slices: &[Slice], now: usize) -> (Unit, Extent) {
     let beat = unit(slices, now, BEAT_LEVEL);
     if let Some(part) = part_with_its_own_chord(slices, now, beat) {
-        return (part, Extent::Part);
+        return part;
     }
     match broken_chord_window(slices, now, beat) {
         Some(wider) => (wider, Extent::Broken),
@@ -1016,8 +1033,9 @@ fn chord_window(slices: &[Slice], now: usize) -> (Unit, Extent) {
 /// (`is_ornament`), and the notes of the part itself make up a complete chord, since tones that could be ornamental one
 /// by one are heard "as a harmony" when three or more of them sound together (p. 161). A six-four is no such chord:
 /// its harmonic function is weak, and it usually passes on a weak beat between two others (Kostka, Payne and Almén,
-/// pp. 133, 137).
-fn part_with_its_own_chord(slices: &[Slice], now: usize, beat: Unit) -> Option<Unit> {
+/// pp. 133, 137). Where one chord could take in the beat's notes so, the part still holds a chord of its own where it is struck
+/// as one over another bass note than the other part's chord (`is_struck_over_its_own_bass`).
+fn part_with_its_own_chord(slices: &[Slice], now: usize, beat: Unit) -> Option<(Unit, Extent)> {
     let part = unit(slices, now, BEAT_LEVEL - 1);
     if part.window() == beat.window() {
         return None;
@@ -1025,12 +1043,38 @@ fn part_with_its_own_chord(slices: &[Slice], now: usize, beat: Unit) -> Option<U
     let notes = sounding(&slices[beat.onset..beat.end]);
     let essential: Vec<Tpc> =
         notes.into_iter().filter(|&note| !is_ornament(slices, beat.window(), note)).collect();
-    let here = sounding(&slices[part.onset..part.end]);
-    let bass = slices[part.onset].bass().map(|note| note.tpc);
-    let is_a_chord = is_within_one_chord(&here)
-        && holds_a_triad(&here)
-        && !bass.is_some_and(|bass| is_six_four(&here, bass));
-    (is_a_chord && !is_within_one_chord(&essential)).then_some(part)
+    if !states_a_chord(slices, part) {
+        None
+    } else if !is_within_one_chord(&essential) {
+        Some((part, Extent::Part))
+    } else {
+        is_struck_over_its_own_bass(slices, part, beat).then_some((part, Extent::Struck))
+    }
+}
+
+/// Whether the notes of the unit make up a complete chord, other than a six-four.
+fn states_a_chord(slices: &[Slice], unit: Unit) -> bool {
+    let notes = sounding(&slices[unit.onset..unit.end]);
+    let bass = slices[unit.onset].bass().map(|note| note.tpc);
+    is_within_one_chord(&notes)
+        && holds_a_triad(&notes)
+        && !bass.is_some_and(|bass| is_six_four(&notes, bass))
+}
+
+/// Whether three or more notes are struck together as the part of the beat begins, over another bass note than that of the
+/// beat's first part, or, for the first part, of the one after it, which states a chord too (`states_a_chord`). A note that
+/// moves by step over a held bass is only figuration (Aldwell, Schachter and Cadwallader 2019, p. 366), while three or more
+/// ornamental notes together tend to be heard "as a harmony" (Temperley 2001, p. 161).
+fn is_struck_over_its_own_bass(slices: &[Slice], part: Unit, beat: Unit) -> bool {
+    let other = if part.onset == beat.onset { part.end } else { beat.onset };
+    if other >= beat.end {
+        return false;
+    }
+    let bass = |at: usize| slices[at].bass().map(|bass| pitch_class(bass.tpc));
+    let struck = slices[part.onset].notes.iter().filter(|note| note.attacked).count();
+    struck >= 3
+        && bass(part.onset) != bass(other)
+        && states_a_chord(slices, unit(slices, other, BEAT_LEVEL - 1))
 }
 
 /// The metrical unit above the beat, over which its chord is broken up: "because our ear and memory can group the tones into
@@ -1654,6 +1698,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         kind: "chord_tones",
         notes: notes.notes.iter().map(|&n| crate::pitch::tpc_name(n)).collect(),
         is_part: notes.is_part,
+        is_struck: notes.is_struck,
         is_broken: notes.is_broken,
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
@@ -2137,6 +2182,7 @@ mod tests {
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
         let silent = BeatNotes {
             is_part: false,
+            is_struck: false,
             is_broken: false,
             notes: vec![],
             lowest: None,
@@ -2276,6 +2322,24 @@ mod tests {
         ];
         assert_eq!(chord_window(&six_four, 1).0.window(), (0, 2));
         assert_eq!(chord_window(&six_four, 0).0.window(), (0, 1));
+        // E minor, then C major over C. One chord, a major seventh on C, takes in all the notes, but each half is struck as a
+        // chord of its own over its own bass note.
+        let struck = |second: &[(&str, i32, bool)]| {
+            let first = &[("E", 52, true), ("E", 64, true), ("G", 67, true), ("B", 71, true)];
+            [slice(20.0, 2, first), slice(20.5, 1, second), slice(21.0, 4, &[("D", 50, true)])]
+        };
+        let windows = |slices: &[Slice]| [0, 1].map(|now| chord_window(slices, now).0.window());
+        let two = struck(&[("C", 48, true), ("E", 64, true), ("G", 67, true), ("C", 72, true)]);
+        assert_eq!(windows(&two), [(0, 1), (1, 2)]);
+        // Bach's chorale 370, m. 5, beat 4, where E and G are held.
+        let few = struck(&[("C", 48, true), ("E", 64, false), ("G", 67, false), ("C", 72, true)]);
+        assert_eq!(
+            windows(&few),
+            [(0, 1), (0, 2)],
+            "a half on which few notes are struck has no chord of its own"
+        );
+        let held = struck(&[("E", 52, true), ("E", 64, true), ("G", 67, true), ("C", 72, true)]);
+        assert_eq!(windows(&held), [(0, 2), (0, 2)], "nor has one over the same bass");
     }
 
     /// Bach's prelude in C major (Well-Tempered Clavier I), m. 18: the chord is broken up over the half bar, and F, the

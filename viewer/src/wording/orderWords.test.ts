@@ -50,10 +50,13 @@ test("says that only a part of the beat counts where the beat holds more than on
   );
 });
 
-test("says nothing of the beat where the notes are those of the half bar or bar around it", () => {
+test.each([
+  ["the half bar or bar around it", { is_broken: true }],
+  ["a part of it struck as a chord of its own", { is_part: true, is_struck: true }],
+])("says nothing of the beat where the notes are those of %s", (_, extent) => {
   const offers = [standing("V6", []), standing("iii64", ["A"])].map((offered) => ({
     ...offered,
-    order: offered.order?.map((found) => ({ ...found, is_broken: true })),
+    order: offered.order?.map((found) => ({ ...found, ...extent })),
   }));
   expect(textsOf(offers)).toEqual(["Ranked first, V⁶ in G; second, iii⁶₄ in G."]);
 });
