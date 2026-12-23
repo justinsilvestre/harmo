@@ -4,6 +4,7 @@
 //! holds them, and judges each segment that opens by the rules in `rules`, every one of which cites its
 //! sources. `reader` applies it to the readings held at each moment and to the reading ranked first at the end.
 
+pub mod arrival;
 pub mod chords;
 pub mod detector;
 mod half;

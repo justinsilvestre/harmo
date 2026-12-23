@@ -106,7 +106,7 @@ pub fn ends_at_cadence(heard: &Heard, heard_cadence: &HeardCadence) -> bool {
 }
 
 /// Reports whether `at` is the last onset before a new group is heard to begin, or the last onset of the piece.
-fn ends_group(heard: &Heard, at: usize) -> bool {
+pub(crate) fn ends_group(heard: &Heard, at: usize) -> bool {
     let slices = heard.slices();
     if !has_onset(heard, at) {
         return false;
@@ -118,7 +118,7 @@ fn ends_group(heard: &Heard, at: usize) -> bool {
 }
 
 /// Reports whether a new group begins at `at`, once the music heard reaches as far past it as that is judged.
-fn group_heard_to_begin(heard: &Heard, at: usize) -> bool {
+pub(crate) fn group_heard_to_begin(heard: &Heard, at: usize) -> bool {
     let slices = heard.slices();
     let is_judged =
         heard.is_over() || slices.get(at).is_some_and(|s| s.start + LOOK_AHEAD <= heard.end() + EPSILON);
