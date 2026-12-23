@@ -207,6 +207,8 @@ export interface JointOffer {
   named_by_evidence?: boolean;
   /** True for its holder's harmony as heard over the bass at the moment itself, the lowest note of the beat so far. */
   bass_at_moment?: boolean;
+  /** True for a chord heard above a tonic pedal, and so written without inversion though none of its notes is the bass. */
+  above_pedal?: boolean;
   /** True for a reading recalled from those offered at the time: the chord in the key it was heard in then, or its harmony as heard then. */
   recalled?: boolean;
   /** True for a reading whose hearing a new chord merged away since the moment, offered at its standing. */

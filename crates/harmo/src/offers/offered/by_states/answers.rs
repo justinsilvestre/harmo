@@ -10,6 +10,7 @@ use crate::offers::config::OfferConfig;
 use crate::offers::offer::COMMON_CHORD_BEFORE_SIGN;
 use crate::offers::offer::common_chord::common_chord_readings;
 use crate::offers::offer::pool::OfferPool;
+use crate::offers::offer::pool::tonic_pedal;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::mode::holds_mode;
@@ -30,7 +31,7 @@ pub fn open_answers(
     };
     let answers = [
         (local_tonic(heard, holder, &label), "open.local_tonic"),
-        (dominant_spelling(heard, &label), "open.dominant"),
+        (dominant_spelling(heard, holder, &label), "open.dominant"),
         (parallel_mode(heard, holder, &label), "open.parallel_mode"),
     ];
     let pivots = pivots.into_iter().map(|pivot| (Some(pivot), COMMON_CHORD_BEFORE_SIGN));
@@ -53,11 +54,12 @@ fn local_tonic(heard: &Heard, holder: KeyHypothesisId, label: &Label) -> Option<
 
 /// The dominant whose root is silent, V or vii° not told apart: the leading-tone triad beside an inverted dominant
 /// seventh, or the reverse, over the same bass (Condit-Schultz et al. 2018, p. 67; Burstein and Straus 2016,
-/// p. 198). It is settled as V once the root sounds.
-fn dominant_spelling(heard: &Heard, label: &Label) -> Option<Label> {
+/// p. 198). Above a tonic pedal both are written without inversion (decision 54). It is settled as V once the root sounds.
+fn dominant_spelling(heard: &Heard, holder: KeyHypothesisId, label: &Label) -> Option<Label> {
     let other = rootless_spelling(label, &heard.slices()[heard.now()])?;
     let chord = Chord::new(other.root, other.quality);
-    Some(Label::new(label.key, label.tonicized, chord, label.bass()))
+    let bass = if tonic_pedal::is_under_reading(heard, holder, label) { chord.root } else { label.bass() };
+    Some(Label::new(label.key, label.tonicized, chord, bass))
 }
 
 /// A chord borrowed from the parallel minor, named again in that key: moving between parallel keys is "change of

@@ -21,6 +21,7 @@ use crate::offers::config::OfferConfig;
 use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
+use crate::offers::offer::pool::tonic_pedal;
 use crate::offers::offered::holders::offered_holders;
 use crate::offers::order::{Moment, Standing, groups, standings};
 use crate::pitch::tpc_name;
@@ -75,6 +76,10 @@ pub struct JointOfferOutput {
     /// the beat so far; the findings are then those of the holder's reading.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub bass_at_moment: bool,
+    /// Whether the reading's chord is heard above a tonic pedal, and so written without inversion though none of its notes is
+    /// the bass (`tonic_pedal`; decision 54).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub above_pedal: bool,
     /// Where the segment of that hypothesis that covers the slice begins and ends as heard by then, in quarter notes.
     pub span: (f64, f64),
     /// What the rules that report findings found in that segment.
@@ -212,11 +217,13 @@ fn labelled_offer(
         differs && (label.key != held.key || label.tonicized != held.tonicized || label.root != held.root);
     let bass_at_moment =
         differs && !named_by_evidence && moment_bass(heard, hypothesis) == Some(ChordName::of(label));
+    let above_pedal = label.inversion == 0 && tonic_pedal::is_under_reading(heard, hypothesis, label);
     JointOfferOutput {
         reading: reading_output(label, segment.reading.function.category),
-        heard_at_beat: differs && !named_by_evidence && !bass_at_moment,
+        heard_at_beat: differs && !named_by_evidence && !bass_at_moment && !above_pedal,
         named_by_evidence,
         bass_at_moment,
+        above_pedal,
         span: (segment.start, segment.end),
         findings: heard.findings(context.rules, &segment),
         following: following(context, hypothesis, &segment),

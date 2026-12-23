@@ -81,6 +81,12 @@ function shortfallWords(sounding: Sounding, struckBass: string | undefined): str
   return sounding.missing.length > 0 ? lackingClause : strayClause;
 }
 
+/** Names a chord heard above a tonic pedal, whose bass is none of its notes, so that it has no position to name. */
+function abovePedalPhrase(reading: Reading): string {
+  const chord = chordPhrase({ ...reading, inversion: 0 }).replace(` in ${INVERSIONS[0]}`, "");
+  return `${chord} above a pedal point, the tonic staying in the bass`;
+}
+
 /**
  * Says how one reading hears the notes: the chord it names over its bass, and, where the notes on the beat are not
  * exactly that chord's, which of its notes do not sound and which notes that sound it does not take in.
@@ -90,8 +96,9 @@ function hearingSentence(input: ExplanationInput, offer: number): Sentence {
   const bass = findingsOf(input, offer, "chord.bass_note", "bass");
   const bassNote = bass[0]?.finding.found_notes?.[0];
   const over = bassNote ? `, with ${noteWords(pitchName(bassNote.name))} in the bass` : "";
+  const isAbovePedal = !!input.offers[offer]!.above_pedal;
   const sounding = soundingOf(input, offer);
-  const chord = `${chordPhrase(reading)}${over}`;
+  const chord = isAbovePedal ? abovePedalPhrase(reading) : `${chordPhrase(reading)}${over}`;
   const heard = `Heard as ${readingName(reading)}`;
   if (!sounding) return sentence(`${heard}, the chord is ${chord}.`, bass);
   const source = { kind: "order" as const, offer, comparison: "order.chord_tones" };
