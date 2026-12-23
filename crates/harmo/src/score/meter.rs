@@ -11,6 +11,20 @@ pub fn metric_level(measure: &Measure, offset_in_measure: Offset) -> u8 {
     level_of_position(measure, effective_position(measure, offset_in_measure))
 }
 
+/// The metric levels of the beats and of the parts of beats (level 1 and above) that lie between two positions of a
+/// measure, both left out, in order.
+pub fn levels_between(measure: &Measure, from: Offset, to: Offset) -> Vec<u8> {
+    let (beat, _) = beat_unit(measure);
+    let part = if is_compound(measure) { beat / 3.0 } else { beat / 2.0 };
+    let (from, to) = (effective_position(measure, from), effective_position(measure, to));
+    let first = ((from + EPSILON) / part).floor() as i64 + 1;
+    (first..)
+        .map(|index| index as f64 * part)
+        .take_while(|&position| position < to - EPSILON)
+        .map(|position| level_of_position(measure, position))
+        .collect()
+}
+
 fn is_short(measure: &Measure) -> bool {
     measure.nominal_duration() - measure.duration > EPSILON
 }

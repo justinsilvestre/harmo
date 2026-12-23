@@ -1,6 +1,6 @@
 //! Cuts a score into "salami slices": maximal spans during which no note starts or stops.
 
-use super::meter::metric_level;
+use super::meter::{levels_between, metric_level};
 use super::model::{KeySignature, Measure, Note, Offset, Score};
 use crate::pitch::Tpc;
 use serde::Serialize;
@@ -32,6 +32,9 @@ pub struct Slice {
     pub notes: Vec<SliceNote>,
     pub measure: usize,
     pub metric_level: u8,
+    /// The metric levels of the beats and parts of beats, level 1 and above, over which the slice is held: those that
+    /// fall inside it, after its start, in order. No slice starts there, since no note starts or stops.
+    pub crossed: Vec<u8>,
     /// The number of fermatas that end at or before the slice's start,
     /// which numbers the phrases of music that marks its phrase endings with fermatas,
     /// such as chorales.
@@ -46,6 +49,11 @@ pub struct Slice {
 impl Slice {
     pub fn bass(&self) -> Option<&SliceNote> {
         self.notes.first()
+    }
+
+    /// Whether the slice is held over a position of the metric level or above, which falls inside it.
+    pub fn is_held_over(&self, level: u8) -> bool {
+        self.crossed.iter().any(|&crossed| crossed >= level)
     }
 
     /// Returns whether every sounding note has the same spelled pitch class,
@@ -72,7 +80,12 @@ pub fn slice_score(score: &Score) -> Vec<Slice> {
             next += 1;
         }
         active.retain(|&i| score.notes[i].onset + score.notes[i].duration > start + EPSILON);
-        slices.push(Slice { metric_level: level_at(start), ..make_slice(score, &notes, &active, window) });
+        let slice = make_slice(score, &notes, &active, window);
+        slices.push(Slice {
+            metric_level: level_at(start),
+            crossed: crossed(&score.measures, window),
+            ..slice
+        });
     }
     mark_later_endings(&mut slices, score);
     slices
@@ -102,7 +115,8 @@ fn annotate_notes(score: &Score, level_at: &impl Fn(Offset) -> u8) -> Vec<SliceN
     score.notes.iter().map(annotate).collect()
 }
 
-/// Returns the slice of `window` sounding the active notes, its metric level left at 0 for the caller to set.
+/// Returns the slice of `window` sounding the active notes, its metric level left at 0 and the beats it is held over left
+/// out for the caller to set.
 fn make_slice(score: &Score, annotated: &[SliceNote], active: &[usize], window: &[Offset]) -> Slice {
     let (start, end) = (window[0], window[1]);
     let starts_here = |i: usize| (score.notes[i].onset - start).abs() < EPSILON;
@@ -122,6 +136,7 @@ fn make_slice(score: &Score, annotated: &[SliceNote], active: &[usize], window: 
         notes,
         measure,
         metric_level: 0,
+        crossed: vec![],
         phrase,
         key_signature,
         replaces_ending,
@@ -140,6 +155,12 @@ fn mark_later_endings(slices: &mut [Slice], score: &Score) {
     for (at, first) in marks {
         slices[at].replaces_ending = Some(first);
     }
+}
+
+/// The metric levels of the beats and parts of beats inside `window`, which no barline crosses.
+fn crossed(measures: &[Measure], window: &[Offset]) -> Vec<u8> {
+    let measure = measures.get(measure_at(measures, window[0]));
+    measure.map_or(vec![], |m| levels_between(m, window[0] - m.start, window[1] - m.start))
 }
 
 fn level_at(measures: &[Measure], time: Offset) -> u8 {
@@ -174,6 +195,7 @@ mod tests {
             notes,
             measure: 0,
             metric_level: 0,
+            crossed: vec![],
             phrase: 0,
             key_signature: None,
             replaces_ending: None,
@@ -217,6 +239,13 @@ mod tests {
     fn overlapping_notes_produce_three_slices() {
         let slices = slice_score(&score(vec![note(0.0, 2.0, 60), note(1.0, 3.0, 64)]));
         assert_eq!(slices.len(), 3);
+    }
+
+    #[test]
+    fn a_slice_records_the_beats_it_is_held_over() {
+        let slices = slice_score(&score(vec![note(0.0, 2.5, 60), note(2.5, 1.5, 64)]));
+        assert_eq!([&slices[0].crossed[..], &slices[1].crossed[..]], [&[1, 2, 1, 3][..], &[2, 1][..]]);
+        assert!(slices[0].is_held_over(3) && !slices[1].is_held_over(3));
     }
 
     #[test]

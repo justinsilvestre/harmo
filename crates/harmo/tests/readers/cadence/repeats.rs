@@ -18,6 +18,7 @@ fn slices() -> Vec<Slice> {
         phrase: 0,
         key_signature: None,
         replaces_ending: (index == 3).then_some(2),
+        crossed: vec![],
     };
     (0..5).map(slice).collect()
 }

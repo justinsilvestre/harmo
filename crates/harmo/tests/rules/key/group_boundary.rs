@@ -20,6 +20,7 @@ fn line(lengths: &[f64]) -> Vec<Slice> {
             phrase: 0,
             key_signature: None,
             replaces_ending: None,
+            crossed: vec![],
         });
         start += duration;
     }

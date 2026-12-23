@@ -21,6 +21,7 @@ fn line(names: &[Option<(&str, i32)>]) -> Vec<Slice> {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     };
     names.iter().enumerate().map(slice).collect()
 }

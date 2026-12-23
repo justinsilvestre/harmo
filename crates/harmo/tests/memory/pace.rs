@@ -23,6 +23,7 @@ fn slice(names: &[&str], start: f64, metric_level: u8) -> Slice {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     }
 }
 

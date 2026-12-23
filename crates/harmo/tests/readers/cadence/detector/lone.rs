@@ -66,6 +66,7 @@ fn slices() -> Vec<Slice> {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     };
     vec![
         slice(0, 2, vec![note("F", 41, 2), note("D", 74, 2)]),
