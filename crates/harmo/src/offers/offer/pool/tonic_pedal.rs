@@ -4,10 +4,10 @@
 //! particularly frequent over a tonic pedal", and vii°7 often takes the place of the V7 (Aldwell, Schachter and Cadwallader
 //! 2019, pp. 407, 419). IV holds the tonic; V7 and the leading-tone chords do not, so no note of theirs is heard as the bass.
 
-use super::sounding;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::pitch::{Tpc, pitch_class};
+use crate::rules::chord::sounding;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Quality;
 use crate::theory::label::Label;

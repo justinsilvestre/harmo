@@ -9,3 +9,4 @@ pub mod nonchord_tone;
 pub mod ornament_figure;
 pub mod pedal;
 pub mod proposal;
+pub mod sounding;

@@ -364,6 +364,17 @@ fn why_key_absent_condition(
         .rev()
         .find(|&i| standing[i].0 <= at && standing[i - 1].1.any() && !standing[i].1.any())?;
     let (slice, before) = (standing[lost].0, standing[lost - 1].1);
+    let given_up =
+        record.given_up.iter().filter(|g| g.1.tonic == key.tonic && g.0 <= slice).max_by_key(|g| g.0);
+    if let Some((given_up_at, _, to)) = given_up.filter(|_| before.established) {
+        let clause = format!(
+            "{} was given up for {} at {}",
+            words::key(key),
+            words::key(*to),
+            music.place(*given_up_at)
+        );
+        return Some((c::GIVEN_UP, clause));
+    }
     if before.established {
         let clause = format!("{} stopped being the current key at {}", words::key(key), music.place(slice));
         return Some((c::KEY_HELD, clause));
@@ -989,6 +1000,15 @@ fn keys_held(record: &Record, keys: &KeysHeld, music: Music) -> String {
             c::CONFIRMED.says,
             cited(&c::CONFIRMED)
         )
+    } else if let Some((at, before, _)) =
+        record.given_up.iter().filter(|g| g.2 == key && g.0 <= since + 1).max_by_key(|g| g.0)
+    {
+        format!(
+            "{name}, the current key since {}, where {} was given up for it {}",
+            music.place(*at),
+            words::key(*before),
+            cited(&c::GIVEN_UP)
+        )
     } else {
         format!("{name}, the current key since {}", music.place(since))
     };
@@ -1467,6 +1487,18 @@ fn held_key_clause(record: &Record, music: Music, start: usize) -> (String, Cond
     let is_key = |other: Key| other.tonic == key.tonic;
     let settled = record.settled.iter().filter(|s| s.0 <= start && is_key(s.1)).map(|s| s.0).max();
     let confirmed = record.confirmed.iter().filter(|s| s.0 <= start && is_key(s.1)).map(|s| s.0).max();
+    let taken_over = record.given_up.iter().filter(|g| g.0 <= start && is_key(g.2)).max_by_key(|g| g.0);
+    let last = settled.max(confirmed);
+    if let Some((at, before, _)) = taken_over.filter(|g| last.is_none_or(|last| last < g.0)) {
+        let clause = format!(
+            "{name} is the current key: at {}, after a cadence in it, the notes stated a chord that it has and {} \
+             lacks, and {} was given up",
+            music.where_sounding(*at),
+            words::key(*before),
+            words::key(*before)
+        );
+        return (clause, c::GIVEN_UP);
+    }
     match (settled, confirmed) {
         (_, Some(at)) if settled.is_none_or(|s| s < at) => {
             let clause =

@@ -20,14 +20,14 @@ const MADRIGAL_4_6: &str = "early-choral-monteverdi-claudio-madrigals-book-4-06"
 const WETTERFAHNE: &str = "openscore-liedercorpus-schubert-franz-winterreise-d-911-02-die-wetterfahne";
 const PURCELL_Z807: &str = "variations-and-grounds-purcell-henry-sonata-z807";
 
-/// Chorale 007, m. 23, beat 1: B–B–D♯–B struck over the B minor chord that some histories carry from m. 22 as iv in
-/// F♯ minor. Its alto E, held into that chord from m. 22 and left by step down only after the chord gives way, is a
-/// suspension that never resolves within it; iv in F♯ minor is still offered there, since a chord the notes rule
+/// Chorale 007, m. 23, beat 1: B–B–D♯–B struck over the B minor chord that some histories carry from m. 22 as vi in
+/// D major. Its alto E, held into that chord from m. 22 and left by step down only after the chord gives way, is a
+/// suspension that never resolves within it; vi in D major is still offered there, since a chord the notes rule
 /// out gives way whatever its unresolved notes say (docs/design/listener-state.md, "A chord heard wrong").
 #[test]
-fn iv_in_f_sharp_minor_is_still_offered_over_the_unresolved_e_of_chorale_007_m23() {
+fn vi_in_d_major_is_still_offered_over_the_unresolved_e_of_chorale_007_m23() {
     let at = ("23", 1.0);
-    assert_eq!(offered(CHORALE_007, "25", at, "f#: iv"), Some(true));
+    assert_eq!(offered(CHORALE_007, "25", at, "D: vi"), Some(true));
 }
 
 /// Chorale 341, m. 7, beat 4.5: over E3, the soprano's F♯4 and the alto's D♯4 are unaccented neighbors of G♯4 and

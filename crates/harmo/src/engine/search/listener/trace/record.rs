@@ -299,6 +299,8 @@ pub struct Record {
     /// The keys that signs settled the opening reading on, each with the slice where it was first settled.
     pub settled: Vec<(usize, Key)>,
     pub confirmed: Vec<(usize, Key)>,
+    /// The keys given up, each with the slice where it was and the key it was given up for.
+    pub given_up: Vec<(usize, Key, Key)>,
     pub offer_entries: Vec<OfferEntry>,
     /// Each change in how the reading's key stands, from the first slice to the moment, with the slice after which
     /// it holds.
@@ -339,6 +341,7 @@ impl Record {
             settle_ways: Vec::new(),
             settled: Vec::new(),
             confirmed: Vec::new(),
+            given_up: Vec::new(),
             offer_entries: Vec::new(),
             standing: Vec::new(),
             local_left: None,

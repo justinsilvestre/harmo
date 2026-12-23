@@ -101,6 +101,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(52) => "the rule that a broken chord keeps the bass that led it",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
+        Basis::Decision(56) => {
+            "the rule that a key is given up once the music goes on in the key of a cadence"
+        }
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -331,6 +334,12 @@ pub fn of_sign(sign: Sign) -> Condition {
             Some("KPA pp. 382–383"),
             code,
         ),
+        Sign::Return => condition(
+            "belongs to a key given up before and not to the current key, which brings the earlier key back",
+            Decision(56),
+            Some("Caplin p. 121"),
+            "memory::key::play::brought_back",
+        ),
     }
 }
 
@@ -486,6 +495,14 @@ pub const CONFIRMED: Condition = condition(
     Basis::Decision(7),
     Some("Caplin p. 588"),
     "memory::key::play",
+);
+
+/// After a cadence, a chord that only the key of the cadence has gives the key before it up.
+pub const GIVEN_UP: Condition = condition(
+    "after a cadence in another key, the notes stated a chord that the other key has and this one lacks",
+    Basis::Decision(56),
+    Some("KPA p. 299"),
+    "rules::key::given_up",
 );
 
 /// A chord enters only where notes it holds sound.

@@ -14,6 +14,7 @@ pub mod chord;
 pub mod chord_census;
 pub mod chord_kind;
 pub mod fires;
+pub mod given_up;
 pub mod holding;
 pub mod key_census;
 pub mod keys;
@@ -29,7 +30,7 @@ pub mod watch;
 use crate::engine::moment::Moment;
 use crate::engine::search::audit::listener::ListenerRecord;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
-use crate::theory::key::Key;
+use given_up::KeysHeard;
 use holding::Holding;
 use state::Memories;
 
@@ -38,13 +39,13 @@ pub const HOLD_CODE: &str = concat!(file!(), ":", line!());
 
 /// Holds one of the hypotheses not ruled out for each listener state they leave, in the order the states were first
 /// proposed, each with the pasts merged into it and the keys in play in its state, and carries beside it the first
-/// proposed hypothesis of each other answer to the state's open questions (`answers`), given the keys that signs
-/// have settled the opening reading on so far and the order in which to take the hypotheses (`order`), which decides
+/// proposed hypothesis of each other answer to the state's open questions (`answers`), given what every history has heard
+/// of the keys so far (`given_up`) and the order in which to take the hypotheses (`order`), which decides
 /// nothing held or offered. Writes what it did to `record`, where given.
 pub fn hold(
     pending: &Pending,
     moment: &Moment,
-    (kept, settled): (Vec<PendingKeyHypothesis>, &mut Vec<Key>),
+    (kept, keys_heard): (Vec<PendingKeyHypothesis>, &mut KeysHeard),
     (record, order): (Option<&mut ListenerRecord>, order::Order),
 ) -> Holding {
     let mut memories = Memories::new(moment.layers, moment.slices);
@@ -53,7 +54,9 @@ pub fn hold(
     let watched = watch::is_on() || trace::is_on();
     let ids = |s: &[opening::Stated]| s.iter().map(|s| s.0).collect::<Vec<_>>();
     let before_opening = if watched { ids(&stated) } else { Vec::new() };
-    let (stated, mut ruled) = opening::rule_out(stated, (moment.slices, moment.index), settled);
+    let at = (moment.slices, moment.index);
+    let (mut stated, mut ruled) = opening::rule_out(stated, at, &mut keys_heard.settled);
+    keys_heard.give_up(&mut stated, at);
     let after_opening = if watched { ids(&stated) } else { Vec::new() };
     watch::dropped(pending, moment, &before_opening, &after_opening, &|_| "opening key".into());
     trace::dropped(
@@ -62,7 +65,7 @@ pub fn hold(
         (&before_opening, &after_opening),
         (&|_| trace::Fate::OpeningScale, &|_| None),
     );
-    trace::opening_settled(moment.index, settled);
+    trace::opening_settled(moment.index, &keys_heard.settled);
     let stated = match stated.is_empty() {
         true => stated,
         false => {

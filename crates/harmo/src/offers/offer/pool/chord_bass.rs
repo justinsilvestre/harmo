@@ -5,10 +5,10 @@
 //! lasts it is offered over the note that led it, though that note no longer sounds, and a note that its figure only touches
 //! makes no inversion.
 
-use super::sounding;
 use crate::offers::evidence::notes::{classes_of, identifying_members_sound};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::condition::stray::unresolved_notes;
+use crate::rules::chord::sounding;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
 

@@ -8,6 +8,7 @@ use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::{MomentNotes, chord_span, is_under_a_line};
 use crate::offers::offer::common_chord::named_in;
 use crate::rules::chord::condition::stray::{Stray, Why, stray_note, unresolved_notes};
+use crate::rules::chord::sounding;
 use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
 use crate::theory::diatonic::is_diatonic;
@@ -23,7 +24,6 @@ pub mod futures;
 mod key_in_play;
 pub mod member_bass;
 mod shared;
-mod sounding;
 pub mod tonic_pedal;
 
 /// Whether diagnosis is on: `HARMO_OFFER_CLASSES` is set.
