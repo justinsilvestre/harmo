@@ -79,7 +79,11 @@ pub const CHORD_TONES: Comparison = Comparison {
               member counts as that member. Where the beat holds more than one chord, only the part of it in which the \
               moment falls, half a beat or a third, counts, here and in the comparisons after: where no one chord takes \
               in the beat's notes apart from its passing and neighbour notes, and the notes of the part itself make up \
-              a complete chord, other than a six-four.",
+              a complete chord, other than a six-four. Where a chord is broken up over more than the beat, the whole unit \
+              above it, the half bar where a bar has an even number of beats and more than two, else the bar, counts in the \
+              same way: no more than two notes are struck together in the beat, one chord takes in all the unit's notes, and \
+              no complete triad is struck at once in it after the beat; where the beat already holds a triad, the unit must \
+              hold no other major or minor one.",
     citations: &[
         Citation {
             source: TEMPERLEY_2001,
@@ -93,7 +97,9 @@ pub const CHORD_TONES: Comparison = Comparison {
         },
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
-            locator: "p. 100 (\"Root-position seventh chords frequently omit the chordal 5th and double the root. \
+            locator: "p. 7 (tones given \"one after the other\" make a \"broken chord or arpeggio\", since \"our ear and memory \
+                      can group the tones into a unit\"); p. 127 (\"the ear tends to hear the repeated chord as an extension of \
+                      the preceding one\"); p. 100 (\"Root-position seventh chords frequently omit the chordal 5th and double the root. \
                       Inversions of seventh chords are usually complete, with exceptions occurring even less often than \
                       with inversions of triads\"); p. 451 (an \"apparent seventh chord\": \"complexes of tones that appear to be seventh chords \
                       but that in fact are not, since the dissonance is not caused by a 7th above the root\"; in the \
@@ -216,7 +222,11 @@ pub const CHORD_TONES: Comparison = Comparison {
                  50b50b77: an acceptable whole reading first at 76.91% against 76.74%, among the first two at 83.77% \
                  against 83.47%, the chord alone first at 84.25% against 84.09%, every expected figure better or \
                  unchanged in every set and collection; in a blind sample of 30 places, two judges each, the reading \
-                 put first was more apt than the one displaced at 9, less apt at 3 and alike at 17",
+                 put first was more apt than the one displaced at 9, less apt at 3 and alike at 17; the half bar or bar over \
+                 which a chord is broken up, against main c69dc1be: an acceptable whole reading first at 78.32% against \
+                 78.13%, among the first two at 85.01% against 84.92%, the chord alone first at 85.45% against 85.28%, every \
+                 expected figure better or unchanged in every set and collection; in a blind sample of 30 places, two \
+                 judges each, the reading put first was more apt than the one displaced at 18, less apt at 9 and alike at 3",
 };
 
 /// The key that best accounts for the notes and chords heard so far, half bar by half bar, with the key changing only where the
@@ -660,6 +670,10 @@ pub struct Standing {
     /// one chord (`chord_window`; `CHORD_TONES`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_part: bool,
+    /// Whether `notes` are those of the whole half bar or bar around the beat, since the beat is part of a chord broken up
+    /// over it (`broken_chord_window`; `CHORD_TONES`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_broken: bool,
     /// The notes that sound on the beat only as passing or neighbour notes, where those left make up a triad
     /// (`ESSENTIAL_NOTES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -792,13 +806,16 @@ impl Standing {
 }
 
 /// The notes a moment's readings are compared on: those sounding in the moment's beat, from its onset to its end
-/// or the report point, or in the part of the beat in which the moment falls where the beat holds more than one chord
-/// (`chord_window`, the beat being that part in what follows), one spelling for each pitch class, in the order first heard, and the note sounding lowest at
+/// or the report point, or in the part of the beat in which the moment falls where the beat holds more than one chord, or in
+/// the half bar or bar around it where a chord is broken up over that (`chord_window`; "the beat" in what follows is the
+/// stretch that counts), one spelling for each pitch class, in the order first heard, and the note sounding lowest at
 /// the beat's onset, where more than one pitch class sounds there.
 pub struct BeatNotes {
     notes: Vec<Tpc>,
     /// Whether they are those of only a part of the beat (`chord_window`).
     is_part: bool,
+    /// Whether they are those of the half bar or bar around the beat (`broken_chord_window`).
+    is_broken: bool,
     lowest: Option<Tpc>,
     /// Those of `notes` that sound in the beat only as passing or neighbour notes (`is_ornament`).
     ornaments: Vec<Tpc>,
@@ -842,9 +859,9 @@ struct Lean {
 impl BeatNotes {
     pub fn of(heard: &Heard) -> BeatNotes {
         let (slices, now) = (heard.slices(), heard.now());
-        let window = chord_window(slices, now);
-        let is_part = window.window() != unit(slices, now, BEAT_LEVEL).window();
-        BeatNotes { is_part, ..BeatNotes::in_window(slices, window) }
+        let (window, extent) = chord_window(slices, now);
+        let (is_part, is_broken) = (extent == Extent::Part, extent == Extent::Broken);
+        BeatNotes { is_part, is_broken, ..BeatNotes::in_window(slices, window) }
     }
 
     /// The notes of the beat, or part of it, `slices[onset..end]`, given the slices heard.
@@ -871,6 +888,7 @@ impl BeatNotes {
         BeatNotes {
             notes,
             is_part: false,
+            is_broken: false,
             lowest,
             ornaments,
             essential,
@@ -897,6 +915,7 @@ impl BeatNotes {
         BeatNotes {
             notes: distinct,
             is_part: false,
+            is_broken: false,
             lowest,
             ornaments: vec![],
             essential: vec![],
@@ -966,28 +985,74 @@ fn sounding(slices: &[Slice]) -> Vec<Tpc> {
     notes
 }
 
-/// The slices whose notes a moment's readings are compared on, from the first to one past the last: the moment's beat,
-/// or only the part of it, half a beat or a third, in which the moment falls, where the beat holds more than one
+/// Which stretch around a moment its readings are compared on (`chord_window`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Extent {
+    /// The moment's beat.
+    Beat,
+    /// The part of the beat in which the moment falls.
+    Part,
+    /// The half bar or bar around the beat, over which a chord is broken up.
+    Broken,
+}
+
+/// The slices whose notes a moment's readings are compared on, and which stretch they are: the part of the moment's beat
+/// that holds a chord of its own (`part_with_its_own_chord`), or the half bar or bar around the beat over which a chord is
+/// broken up (`broken_chord_window`), or else the beat.
+fn chord_window(slices: &[Slice], now: usize) -> (Unit, Extent) {
+    let beat = unit(slices, now, BEAT_LEVEL);
+    if let Some(part) = part_with_its_own_chord(slices, now, beat) {
+        return (part, Extent::Part);
+    }
+    match broken_chord_window(slices, now, beat) {
+        Some(wider) => (wider, Extent::Broken),
+        None => (beat, Extent::Beat),
+    }
+}
+
+/// The part of the beat, half of it or a third, in which slice `now` falls, where the beat holds more than one
 /// chord. A chord that changes on a weak part of a beat is heard only "if there is no good alternative" (Temperley
 /// 2001, p. 150): where no one chord takes in the beat's notes apart from its passing and neighbour notes
 /// (`is_ornament`), and the notes of the part itself make up a complete chord, since tones that could be ornamental one
 /// by one are heard "as a harmony" when three or more of them sound together (p. 161). A six-four is no such chord:
 /// its harmonic function is weak, and it usually passes on a weak beat between two others (Kostka, Payne and Almén,
 /// pp. 133, 137).
-fn chord_window(slices: &[Slice], now: usize) -> Unit {
-    let (beat_unit, part_unit) = (unit(slices, now, BEAT_LEVEL), unit(slices, now, BEAT_LEVEL - 1));
-    let (beat, part) = (beat_unit.window(), part_unit.window());
-    if part == beat {
-        return beat_unit;
+fn part_with_its_own_chord(slices: &[Slice], now: usize, beat: Unit) -> Option<Unit> {
+    let part = unit(slices, now, BEAT_LEVEL - 1);
+    if part.window() == beat.window() {
+        return None;
     }
-    let notes = sounding(&slices[beat.0..beat.1]);
-    let essential: Vec<Tpc> = notes.into_iter().filter(|&note| !is_ornament(slices, beat, note)).collect();
-    let here = sounding(&slices[part.0..part.1]);
-    let bass = slices[part.0].bass().map(|note| note.tpc);
+    let notes = sounding(&slices[beat.onset..beat.end]);
+    let essential: Vec<Tpc> =
+        notes.into_iter().filter(|&note| !is_ornament(slices, beat.window(), note)).collect();
+    let here = sounding(&slices[part.onset..part.end]);
+    let bass = slices[part.onset].bass().map(|note| note.tpc);
     let is_a_chord = is_within_one_chord(&here)
         && holds_a_triad(&here)
         && !bass.is_some_and(|bass| is_six_four(&here, bass));
-    if is_a_chord && !is_within_one_chord(&essential) { part_unit } else { beat_unit }
+    (is_a_chord && !is_within_one_chord(&essential)).then_some(part)
+}
+
+/// The metrical unit above the beat, over which its chord is broken up: "because our ear and memory can group the tones into
+/// a unit, we still hear a chord" where they come "one after the other" (Aldwell, Schachter and Cadwallader 2019, p. 7).
+/// Listeners "prefer chord-spans that start on strong beats" (Temperley 2001, p. 151), so the unit is the half bar where the bar has an
+/// even number of beats and more than two, else the bar. No more than two notes are struck together in the beat, one chord
+/// takes in all the unit's notes, and no complete triad is struck at once in it after the beat, which would be a chord of its
+/// own. Where the beat's notes already hold a triad, the unit's notes must hold no other major or minor one, since the two may
+/// be two chords one after the other, such as I and vi, whose notes together make up a seventh chord.
+fn broken_chord_window(slices: &[Slice], now: usize, beat: Unit) -> Option<Unit> {
+    let wider = unit(slices, now, BEAT_LEVEL + 1);
+    if wider.window() == beat.window() {
+        return None;
+    }
+    let struck =
+        |slice: &Slice| slice.notes.iter().filter(|n| n.attacked).map(|n| n.tpc).collect::<Vec<Tpc>>();
+    let is_broken = slices[beat.onset..beat.end].iter().all(|slice| struck(slice).len() <= 2);
+    let changes = slices[beat.end..wider.end].iter().any(|slice| holds_a_triad(&struck(slice)));
+    let notes = sounding(&slices[wider.onset..wider.end]);
+    let is_one_chord = is_within_one_chord(&notes)
+        && (!holds_a_triad(&sounding(&slices[beat.onset..beat.end])) || consonant_triads(&notes) < 2);
+    (is_broken && !changes && is_one_chord).then_some(wider)
 }
 
 /// The chords of a quality on each of the twelve pitch classes, each as a bit set of the pitch classes of its members.
@@ -1016,6 +1081,13 @@ fn triads() -> impl Iterator<Item = u16> {
 fn holds_a_triad(notes: &[Tpc]) -> bool {
     let sounding = pitch_classes(notes);
     triads().any(|triad| triad & !sounding == 0)
+}
+
+/// How many major and minor triads have every member among the notes.
+fn consonant_triads(notes: &[Tpc]) -> usize {
+    let sounding = pitch_classes(notes);
+    let triads = [Quality::Major, Quality::Minor].into_iter().flat_map(chords_of);
+    triads.filter(|triad| triad & !sounding == 0).count()
 }
 
 /// The notes left without `ornaments`, the passing and neighbour notes, where there are some and the notes left make up
@@ -1582,6 +1654,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         kind: "chord_tones",
         notes: notes.notes.iter().map(|&n| crate::pitch::tpc_name(n)).collect(),
         is_part: notes.is_part,
+        is_broken: notes.is_broken,
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
@@ -2064,6 +2137,7 @@ mod tests {
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
         let silent = BeatNotes {
             is_part: false,
+            is_broken: false,
             notes: vec![],
             lowest: None,
             ornaments: vec![],
@@ -2186,22 +2260,41 @@ mod tests {
             slice(19.5, 1, &[("B", 47, true), ("D", 62, true), ("G#", 68, true), ("B", 71, true)]),
             after.clone(),
         ];
-        assert_eq!(chord_window(&two, 0).window(), (0, 1));
-        assert_eq!(chord_window(&two, 1).window(), (1, 2));
+        assert_eq!(chord_window(&two, 0).0.window(), (0, 1));
+        assert_eq!(chord_window(&two, 1).0.window(), (1, 2));
         let passing = [
             first,
             slice(19.5, 1, &[("B", 47, true), ("A", 57, false), ("E", 64, false), ("A", 69, false)]),
             after,
         ];
-        assert_eq!(chord_window(&passing, 0).window(), (0, 2));
+        assert_eq!(chord_window(&passing, 0).0.window(), (0, 2));
         // Chorale 122, m. 5, beat 2: A♭ major over C, then E♭ major over B♭, a six-four that passes to ii⁶₅.
         let six_four = [
             slice(20.0, 2, &[("C", 48, true), ("Ab", 56, true), ("Eb", 63, true), ("Ab", 68, true)]),
             slice(20.5, 1, &[("Bb", 46, true), ("G", 55, true), ("Eb", 63, false), ("Bb", 70, true)]),
             slice(21.0, 4, &[("Ab", 44, true), ("C", 60, true), ("Eb", 63, true), ("F", 65, true)]),
         ];
-        assert_eq!(chord_window(&six_four, 1).window(), (0, 2));
-        assert_eq!(chord_window(&six_four, 0).window(), (0, 1));
+        assert_eq!(chord_window(&six_four, 1).0.window(), (0, 2));
+        assert_eq!(chord_window(&six_four, 0).0.window(), (0, 1));
+    }
+
+    /// Bach's prelude in C major (Well-Tempered Clavier I), m. 18: the chord is broken up over the half bar, and F, the
+    /// seventh, comes on its second beat only.
+    #[test]
+    fn a_chord_broken_up_over_more_than_a_beat_counts_whole() {
+        let window = |chords: &[&str], now: usize| chord_window(&beats(chords), now);
+        let half_bar = |(unit, extent): (Unit, Extent)| extent == Extent::Broken && unit.window() == (0, 2);
+        let prelude = ["G D", "B F", "G D", "B F", "C E"];
+        assert!(half_bar(window(&prelude, 0)) && half_bar(window(&prelude, 1)));
+        assert_eq!(window(&prelude, 2).0.window(), (2, 4), "the next half bar is another unit");
+        assert_eq!(window(&["G B D", "B F"], 0).1, Extent::Beat, "where three notes are struck together");
+        assert_eq!(
+            window(&["G B", "G B D"], 0).1,
+            Extent::Beat,
+            "where a whole triad is struck after the beat"
+        );
+        assert_eq!(window(&["G B", "D F#", "A"], 0).1, Extent::Broken, "where the beat holds no triad");
+        assert_eq!(window(&["G B", "A C"], 0).1, Extent::Beat, "where no one chord takes in the notes");
     }
 
     /// The same beat: G, B, D, C and E sound, C and E as passing notes. IV⁷ in G (C, E, G, B) takes in four of the

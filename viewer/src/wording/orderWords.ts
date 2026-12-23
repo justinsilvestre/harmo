@@ -271,8 +271,20 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   ];
   return {
     title: "Why the readings come in this order",
-    sentences: first?.is_part ? sentencesInOrder.map(ofThePart) : sentencesInOrder,
+    sentences: first?.is_part
+      ? sentencesInOrder.map(ofThePart)
+      : first?.is_broken
+        ? sentencesInOrder.filter(
+            (sentence) => ![opening, ...sentences].includes(sentence) && !isAboutTheBeat(sentence),
+          )
+        : sentencesInOrder,
   };
+}
+
+/** Whether the sentence speaks of the notes of the beat. Where the notes are those of the half bar or bar around it (`is_broken`),
+ * that would not be true, so such a sentence is left out, with the list of the notes and what each reading makes of them. */
+function isAboutTheBeat(sentence: Sentence): boolean {
+  return /\b(this|the) beat\b/.test(sentence.text);
 }
 
 /** The sentence with the beat's start named as the start of the part of the beat that counts. */

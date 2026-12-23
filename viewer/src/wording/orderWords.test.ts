@@ -50,6 +50,14 @@ test("says that only a part of the beat counts where the beat holds more than on
   );
 });
 
+test("says nothing of the beat where the notes are those of the half bar or bar around it", () => {
+  const offers = [standing("V6", []), standing("iii64", ["A"])].map((offered) => ({
+    ...offered,
+    order: offered.order?.map((found) => ({ ...found, is_broken: true })),
+  }));
+  expect(textsOf(offers)).toEqual(["Ranked first, V⁶ in G; second, iii⁶₄ in G."]);
+});
+
 test("tells apart readings that hear different notes outside the chord, ranks them by how many, and counts a long list", () => {
   const many = ["I", "ii", "iii", "IV", "V", "vi"].map((figure) => standing(figure, ["A"]));
   const texts = textsOf([standing("V6", ["D"]), ...many]);
