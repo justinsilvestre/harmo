@@ -14,7 +14,8 @@
 //! neighbour or resolve to (Burstein and Straus 2016, pp. 125, 129), so it fits no kind and rules the chord out.
 //!
 //! A note approached and left by leap is a free anticipation only where it belongs to the next chord (Kostka, Payne and Almén 2023, pp. 186, 209): it is
-//! held until the chord changes, and rules the chord out if its line moves on first.
+//! held until the chord changes, and rules the chord out if its line moves on first. One that resolves by step in a voice
+//! its line implies is none (`resolves_in_implied_voice`).
 //!
 //! A nonchord tone's resolution is judged too: while the chord goes on, the note a nonchord tone moves to must be
 //! a member of it, or a nonchord tone itself of a kind its own line shows, judged in its turn (`resolution`).
@@ -98,7 +99,11 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         let note = context.slices[unresolved.onset].notes[unresolved.note];
         let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
+        let in_implied_voice = || {
+            resolves_in_implied_voice(context.slices, (context.chord, context.start), unresolved.onset, &line)
+        };
         let verdict = match unresolved.awaits_next_chord {
+            true if in_implied_voice() => Verdict::Explained,
             true if moved_on => {
                 if fires::is_on() && line.departure() == Motion::Same {
                     fires::print_chord("anticipation_unanswered", context.slice.start, context.chord);
@@ -129,6 +134,40 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         }
     }
     Ok(kept)
+}
+
+/// Reports whether a note outside a chord begun at slice `start`, struck at slice `onset` and approached and left by leap,
+/// resolves by step to a member of it on the note after next of its line, as far as the look-ahead. The line is then a
+/// compound melody, "leaping back and forth from one implied voice to the next" (Caplin 2024, p. 26, note 86), and in the
+/// voice it implies the note is left by step, as an appoggiatura, passing tone or neighbor tone is. In Beethoven's
+/// op. 18/5/iii, m. 20, the E3 of the bass D–A–E–A–F♯ passes from D to F♯. The other voice is the chord's, so the line
+/// leaps from a member and to one, and the chord is one the notes have stated: its root, its third and its fifth or
+/// seventh have sounded before the note. Where the three notes and those sounding with them hold a whole major or minor
+/// triad that has the note, the leaps arpeggiate that triad, "a movement from one tone to another, with both tones
+/// belonging to the same chord" (Kostka, Payne and Almén 2023, p. 189), and the note is a tone of it.
+pub(super) fn resolves_in_implied_voice(
+    slices: &[Slice],
+    (chord, start): (Chord, usize),
+    onset: usize,
+    line: &NoteLine,
+) -> bool {
+    let is_member = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_some();
+    let (Some(previous), Some((next, _)), [leap_to, back, ..]) =
+        (line.previous(), line.next_at, line.following())
+    else {
+        return false;
+    };
+    let is_heard = |member: usize| {
+        let mut notes = slices[start.min(onset)..onset].iter().flat_map(|slice| &slice.notes);
+        notes.any(|note| chord.member_index_enharmonic(note.tpc) == Some(member))
+    };
+    let sounding = slices[onset].notes.iter().chain(&slices[next].notes);
+    line.comes_back_by_step()
+        && [&previous, leap_to, back].into_iter().all(is_member)
+        && is_heard(0)
+        && is_heard(1)
+        && is_heard(if chord.members().count() == 4 { 3 } else { 2 })
+        && !is_in_whole_triad(sounding.chain([&previous]), line.note().midi.rem_euclid(12))
 }
 
 /// The lines of the notes pending at one slice, each heard by the listener up to the look-ahead (`NoteLine::heard_by_listener`)
@@ -420,6 +459,11 @@ fn judged(
         return (Verdict::NotYetShown, Why::NotShown);
     }
     match (line.approach(), line.departure()) {
+        (Motion::Leap(_), Motion::Leap(_))
+            if resolves_in_implied_voice(context.slices, (context.chord, context.start), onset, line) =>
+        {
+            (Verdict::Explained, Why::ImpliedVoice)
+        }
         (Motion::Leap(_), Motion::Leap(_)) => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
         (Motion::Silence, Motion::Step(_)) => {
             let (verdict, resolved) = resolution(context, (onset, line), NonchordKind::Appoggiatura);
@@ -606,7 +650,12 @@ pub(super) fn is_upper_pedal(slices: &[Slice], onset: usize, note: &SliceNote) -
 
 /// Reports whether a pitch class is a member of a major or minor triad whose three notes sound in the slice.
 fn is_triad_member(slice: &Slice, pitch_class: i32) -> bool {
-    let classes = slice.notes.iter().fold(0u16, |set, n| set | 1 << n.midi.rem_euclid(12));
+    is_in_whole_triad(&slice.notes, pitch_class)
+}
+
+/// Reports whether a pitch class is a member of a major or minor triad whose three notes are among those given.
+fn is_in_whole_triad<'a>(notes: impl IntoIterator<Item = &'a SliceNote>, pitch_class: i32) -> bool {
+    let classes = notes.into_iter().fold(0u16, |set, n| set | 1 << n.midi.rem_euclid(12));
     let sounds = |pc: i32| classes & 1 << pc.rem_euclid(12) != 0;
     let holds = |root: i32, triad: &[i32; 3]| {
         triad.iter().all(|&interval| sounds(root + interval))

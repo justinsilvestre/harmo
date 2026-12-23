@@ -1,5 +1,5 @@
 use super::{Spec, chord, slices};
-use harmo::rules::chord::condition::stray::stray_note;
+use harmo::rules::chord::condition::stray::{Why, stray_note};
 use harmo::score::slicing::Slice;
 use harmo::theory::chord::Quality;
 
@@ -20,7 +20,7 @@ fn g_over_f_major(after: &[Spec]) -> Vec<Slice> {
 fn a_pedal_point_above_the_bass_left_while_the_chord_goes_on_keeps_the_chord_from_being_offered() {
     let slices = g_over_f_major(&[F_MAJOR_HELD.as_slice(), &[("C", 84, 4, true)]].concat());
     let f_major = chord("F", Quality::Major);
-    let onset = |now| stray_note(&slices, f_major, (1, 3), now).map(|(onset, _)| onset);
+    let onset = |now| stray_note(&slices, f_major, (1, 3), now).map(|stray| stray.onset);
     assert_eq!((onset(1), onset(2), onset(3)), (Some(1), Some(2), None));
 }
 
@@ -69,4 +69,57 @@ fn a_note_of_a_chord_that_delays_the_chord_over_its_bass_keeps_nothing_from_bein
         ),
     ]);
     assert!(stray_note(&slices, chord("C", Quality::Major), (2, 3), 2).is_none());
+}
+
+/// G major, then D3 struck in the bass at the metric level given, with the notes given over it, and the bass moving on to
+/// the note given after the beats given.
+fn d_in_the_bass(level: u8, over: &[Spec], beats: f64, next: Spec) -> Vec<Slice> {
+    let mut slices = slices(&[
+        (0.0, &[("G", 43, 1, true), ("B", 59, 2, true), ("D", 62, 3, true), ("G", 67, 4, true)]),
+        (2.0, &[&[("D", 50, 1, true)], over].concat()),
+        (2.0 + beats, &[next]),
+        (6.0, &[("C", 48, 1, true), ("E", 64, 2, true), ("G", 67, 3, true)]),
+    ]);
+    slices[1].metric_level = level;
+    slices
+}
+
+const F_SHARP_A: [Spec; 2] = [("F#", 66, 3, true), ("A", 69, 4, true)];
+
+#[test]
+fn a_note_struck_on_a_beat_with_no_note_of_the_chord_keeps_it_from_being_offered_while_it_sounds() {
+    let slices = d_in_the_bass(2, &F_SHARP_A, 2.0, ("G", 43, 1, true));
+    let c_major = chord("C", Quality::Major);
+    let why = |now| stray_note(&slices, c_major, (1, 2), now).map(|stray| (stray.onset, stray.why));
+    assert_eq!((why(1), why(2)), (Some((1, Why::ChordNotSuggested)), None));
+}
+
+#[test]
+fn a_bass_struck_with_one_note_of_the_chord_keeps_it_from_being_offered_only_on_a_strong_beat() {
+    let over = [("E", 64, 3, true), ("A", 69, 4, true)];
+    let stray = |level| {
+        let slices = d_in_the_bass(level, &over, 2.0, ("G", 43, 1, true));
+        stray_note(&slices, chord("C", Quality::Major), (1, 2), 1).map(|stray| stray.note.midi)
+    };
+    assert_eq!((stray(4), stray(2)), (Some(50), None));
+}
+
+#[test]
+fn a_bass_struck_with_two_notes_of_the_chord_keeps_nothing_from_being_offered() {
+    let slices = d_in_the_bass(4, &[("E", 64, 3, true), ("G", 67, 4, true)], 2.0, ("G", 43, 1, true));
+    assert!(stray_note(&slices, chord("C", Quality::Major), (1, 2), 1).is_none());
+}
+
+#[test]
+fn an_accented_note_that_resolves_by_step_within_the_chord_keeps_nothing_from_being_offered() {
+    // The accented neighbor completes the harmony when it resolves (Burstein and Straus 2016, p. 285).
+    let slices = d_in_the_bass(4, &[("E", 64, 3, true), ("A", 69, 4, true)], 2.0, ("C", 48, 1, true));
+    assert!(stray_note(&slices, chord("C", Quality::Major), (1, 2), 1).is_none());
+    assert!(stray_note(&slices, chord("C", Quality::Major), (1, 1), 1).is_some());
+}
+
+#[test]
+fn a_note_shorter_than_a_beat_keeps_nothing_from_being_offered() {
+    let slices = d_in_the_bass(4, &[("E", 64, 3, true), ("A", 69, 4, true)], 0.5, ("G", 43, 1, true));
+    assert!(stray_note(&slices, chord("C", Quality::Major), (1, 2), 1).is_none());
 }

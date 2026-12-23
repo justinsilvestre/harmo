@@ -6,6 +6,7 @@ use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::Ruled;
+use crate::rules::chord::condition::stray::Stray;
 use crate::rules::chord::condition::unresolved::NoKind;
 use crate::rules::chord::nonchord_tone::Motion;
 use crate::rules::key::in_play::Sign;
@@ -241,9 +242,8 @@ pub struct OfferEntry {
     /// The spans of its chord, from where it began to where it ended on a way the music went on, each with whether
     /// its key is in play there and whether the notes bear it out.
     pub spans: Vec<(usize, usize, bool, bool)>,
-    /// The note sounding at the moment that keeps its chord from being offered there, with the slice where it was struck
-    /// (`rules::chord::condition::stray`).
-    pub stray: Option<(usize, SliceNote)>,
+    /// The note sounding at the moment that keeps its chord from being offered there.
+    pub stray: Option<Stray>,
     /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
     pub lacks_member: Option<bool>,
 }

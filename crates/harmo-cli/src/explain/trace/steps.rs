@@ -11,6 +11,7 @@ use harmo::engine::search::listener::trace::{
 };
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
+use harmo::rules::chord::condition::stray::Why;
 use harmo::rules::key::in_play::Sign;
 use harmo::rules::key::sign::{SignTest, is_diatonic_chord};
 use harmo::theory::key::{Key, Mode};
@@ -1959,14 +1960,35 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
         };
         return (sentence, c::BORNE_OUT);
     }
-    if let Some((onset, note)) = exact.iter().find_map(|e| e.stray) {
-        let sentence = format!(
-            "the {}, struck at {} and still sounding, is outside its chord; it was held from a chord it belonged to, as a \
-             pedal point is, but its line leaves it before any chord agrees with it again",
-            words::pitch(note.tpc),
-            music.place(onset)
+    if let Some(stray) = exact.iter().find_map(|e| e.stray) {
+        let note = words::pitch(stray.note.tpc);
+        let struck = format!(
+            "the {note}, struck at {} and still sounding, is outside its chord",
+            music.place(stray.onset)
         );
-        return (sentence, c::STRAY);
+        return match stray.why {
+            Why::PedalLeft => (
+                format!(
+                    "{struck}; it was held from a chord it belonged to, as a pedal point is, but its line leaves it before \
+                     any chord agrees with it again"
+                ),
+                c::STRAY,
+            ),
+            Why::ChordNotSuggested => (
+                format!(
+                    "{struck}; it falls on a beat and stays, where fewer than two notes of the chord sound, and it does not \
+                     resolve by step within the chord"
+                ),
+                c::CHORD_NOT_SUGGESTED,
+            ),
+            Why::BesideImpliedVoice => (
+                format!(
+                    "its chord goes on here only because a leaping line implies a voice that moves by step through it, \
+                     while the {note}, outside the chord, sounds with notes that speak for another chord"
+                ),
+                c::BESIDE_IMPLIED_VOICE,
+            ),
+        };
     }
     if exact.iter().any(|e| e.lacks_member == Some(true)) {
         return ("its root or seventh has not sounded".to_string(), c::IDENTIFYING_MEMBER);

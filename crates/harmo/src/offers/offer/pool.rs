@@ -5,9 +5,10 @@ use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::{MomentNotes, chord_span};
-use crate::rules::chord::condition::stray::stray_note;
-use crate::score::slicing::SliceNote;
+use crate::offers::offer::common_chord::named_in;
+use crate::rules::chord::condition::stray::{Stray, stray_note};
 use crate::theory::chord::Chord;
+use crate::theory::diatonic::is_diatonic;
 use crate::theory::label::Label;
 pub use futures::{ChordEnd, Futures};
 pub use shared::SharedPools;
@@ -42,9 +43,6 @@ struct Span {
     key_in_play: Option<bool>,
 }
 
-/// A note that keeps a chord from a moment, with the slice where it was struck (`stray_note`).
-pub type Stray = (usize, SliceNote);
-
 /// Returns, for each span of each reading, the note sounding at the moment that keeps its chord from being offered there,
 /// if any (`stray_note`).
 fn strays(heard: &Heard, entries: &[Reading]) -> Vec<Vec<Option<Stray>>> {
@@ -57,6 +55,53 @@ fn strays(heard: &Heard, entries: &[Reading]) -> Vec<Vec<Option<Stray>>> {
             .or_insert_with(|| stray_note(slices, chord, (start, end), heard.now()))
     };
     entries.iter().map(|entry| entry.spans.iter().map(|span| stray(entry.label, span)).collect()).collect()
+}
+
+/// Returns the readings in which the histories whose own chord a note keeps from the moment (`stray_note`) hear the chord
+/// that the notes state there, each with its hypothesis. `borne` says which spans of each reading the notes bear out, and
+/// `unstrayed` which of those no such note rules out. The key heard does not rest on that one note, so the history goes on
+/// in its key, and what sounds is named in it: the chord of a reading that stands, diatonic in the key, that holds every
+/// note sounding and whose root, third and any seventh sound.
+fn named_in_keys_held(
+    heard: &Heard,
+    entries: &[Reading],
+    (borne, unstrayed): (&[Vec<bool>], &[Vec<bool>]),
+) -> Vec<(KeyHypothesisId, Label)> {
+    let is_any = |spans: &[bool]| spans.contains(&true);
+    let standing: Vec<Label> = entries
+        .iter()
+        .zip(unstrayed)
+        .filter(|(_, spans)| is_any(spans))
+        .map(|(entry, _)| entry.label)
+        .collect();
+    let sounding = &heard.slices()[heard.now()].notes;
+    let is_stated = |label: &Label| {
+        let chord = label.chord();
+        let members: Vec<Option<usize>> =
+            sounding.iter().map(|note| chord.member_index_enharmonic(note.tpc)).collect();
+        let identifying = (0..chord.members().count()).filter(|&member| member != 2);
+        !members.contains(&None) && identifying.into_iter().all(|member| members.contains(&Some(member)))
+    };
+    let mut stated: Vec<Label> = Vec::new();
+    for label in standing.iter().filter(|label| is_stated(label)) {
+        if !stated.contains(label) {
+            stated.push(*label);
+        }
+    }
+    let mut named: Vec<(KeyHypothesisId, Label)> = Vec::new();
+    for ((entry, borne), unstrayed) in entries.iter().zip(borne).zip(unstrayed) {
+        if !is_any(borne) || is_any(unstrayed) {
+            continue;
+        }
+        let key = entry.label.key;
+        for label in stated.iter().filter(|label| is_diatonic(label.chord(), key)) {
+            let reading = (entry.hypothesis, named_in(label, key));
+            if !standing.contains(&reading.1) && !named.contains(&reading) {
+                named.push(reading);
+            }
+        }
+    }
+    named
 }
 
 /// The hypotheses from which readings are offered for a moment, each with the reading it gives the moment, in the
@@ -191,9 +236,9 @@ impl OfferPool {
     /// are one, and which of them the search stored decides nothing (principle 5, decision 31). Elsewhere each
     /// history of the pool gives its own reading. Each faces the conditions any reading held faces.
     /// Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
-    /// Nor does a reading stand where a note sounding at the moment, struck under its chord and outside it, is let stand as
-    /// a pedal point above the bass and left while the chord goes on (`stray_note`), unless that would leave no reading
-    /// that the notes bear out.
+    /// Nor does a reading stand where a note sounding at the moment, struck under its chord and outside it, speaks for
+    /// another chord (`stray_note`), unless that would leave no reading that the notes bear out. Its history goes on, and
+    /// hears in its key the chord that the notes state there (`named_in_keys_held`).
     /// A reading whose key is not in play by the report point is a common chord named before a sign that has not come
     /// (`key_in_play`; decision 6), and is left out as well; with futures, the key must be in play
     /// on a future along which the chord is borne out, not on another.
@@ -230,6 +275,10 @@ impl OfferPool {
         };
         let unstrayed: Vec<Vec<bool>> = borne.iter().zip(&strays).map(without).collect();
         let strays_tell = unstrayed.iter().flatten().any(|&stands| stands);
+        let named = match strays_tell {
+            true => named_in_keys_held(heard, &entries, (&borne, &unstrayed)),
+            false => Vec::new(),
+        };
         let borne = if strays_tell { unstrayed } else { borne };
         let any_borne_out = borne.iter().flatten().any(|&borne| borne);
         self.none_borne_out = !any_borne_out;
@@ -277,6 +326,13 @@ impl OfferPool {
             }
             kept.push((entry.hypothesis, Some(entry.label)));
             members.insert((entry.hypothesis, entry.label), along);
+        }
+        for (hypothesis, label) in named {
+            kept.push((hypothesis, Some(label)));
+            let sounding = heard.slices()[heard.now()].notes.iter();
+            let heard_members = sounding.filter_map(|note| label.chord().member_index_enharmonic(note.tpc));
+            members
+                .insert((hypothesis, label), vec![heard_members.fold(0u8, |set, member| set | 1 << member)]);
         }
         (self.hypotheses, self.readings) = kept.into_iter().unzip();
         if self.futures.is_some() {

@@ -49,6 +49,51 @@ fn a_free_anticipation_whose_line_moves_on_while_the_chord_goes_on_rules_it_out(
     assert_eq!(hear_through(&slices, chord("C", Quality::Major), 0, 2), Err(Ruled::UnansweredAnticipation));
 }
 
+/// D major's F♯ and A held over a bass of eighth notes.
+fn bass_under_d_major(bass: [(&'static str, i32); 5]) -> Vec<harmo::score::slicing::Slice> {
+    let beats: Vec<[Spec; 3]> = (0..5)
+        .map(|i| [(bass[i].0, bass[i].1, 1, true), ("F#", 66, 2, i == 0), ("A", 69, 3, i == 0)])
+        .collect();
+    let at: Vec<(f64, &[Spec])> =
+        beats.iter().enumerate().map(|(i, notes)| (i as f64 * 0.5, notes.as_slice())).collect();
+    slices(&at)
+}
+
+#[test]
+fn a_note_that_passes_in_a_voice_its_line_implies_leaves_the_chord_going_on() {
+    // Beethoven, op. 18/5/iii, m. 20: the E3 passes from D3 to F♯3 between the A3s.
+    let slices = bass_under_d_major([("D", 50), ("A", 57), ("E", 52), ("A", 57), ("F#", 54)]);
+    assert!(hear_through(&slices, chord("D", Quality::Major), 0, 4).is_ok());
+}
+
+#[test]
+fn a_chord_not_yet_stated_does_not_go_on_through_a_voice_the_line_implies() {
+    // The same bass before D major's third, F♯, has sounded.
+    let mut slices = bass_under_d_major([("D", 50), ("A", 57), ("E", 52), ("A", 57), ("F#", 54)]);
+    slices.iter_mut().for_each(|slice| slice.notes.retain(|note| note.midi != 66));
+    let heard = hear_through(&slices, chord("D", Quality::Major), 0, 4);
+    assert_eq!(heard, Err(Ruled::UnansweredAnticipation));
+}
+
+#[test]
+fn a_note_left_by_leap_whose_line_does_not_come_back_by_step_rules_the_chord_out() {
+    let slices = bass_under_d_major([("D", 50), ("A", 57), ("E", 52), ("A", 57), ("A", 45)]);
+    let heard = hear_through(&slices, chord("D", Quality::Major), 0, 4);
+    assert_eq!(heard, Err(Ruled::UnansweredAnticipation));
+}
+
+#[test]
+fn a_note_whose_line_arpeggiates_a_triad_that_has_it_rules_the_chord_out() {
+    // C–A–E–G over C major: the leaps are those of A minor.
+    let slices = slices(&[
+        (0.0, &[C_MAJOR.as_slice(), &[("C", 72, 4, true)]].concat()),
+        (0.5, &[held(&C_MAJOR).as_slice(), &[("A", 81, 4, true)]].concat()),
+        (1.0, &[held(&C_MAJOR).as_slice(), &[("E", 76, 4, true)]].concat()),
+        (1.5, &[held(&C_MAJOR).as_slice(), &[("G", 79, 4, true)]].concat()),
+    ]);
+    assert_eq!(hear_through(&slices, chord("C", Quality::Major), 0, 3), Err(Ruled::UnansweredAnticipation));
+}
+
 #[test]
 fn a_note_that_sounds_to_the_last_slice_heard_is_held_as_of_a_kind_not_yet_shown() {
     let slices =

@@ -108,7 +108,7 @@ fn with_seventh_sounding(chord: Chord, slice: &Slice) -> Chord {
 }
 
 /// Returns the label naming the same chord, over the same bass, as a diatonic chord of `key`.
-fn named_in(label: &Label, key: Key) -> Label {
+pub fn named_in(label: &Label, key: Key) -> Label {
     Label { key, tonicized: None, degree: key.degree_of(label.root), secondary: None, ..*label }
 }
 

@@ -57,7 +57,7 @@ pub fn hear_through(
     let (mut listening, mut members_heard) = (ChordListening::default(), 0);
     for index in first..=last {
         members_heard |= members_sounding(chord, &slices[index]);
-        let mut context = ChordSliceContext::at(slices, index, chord, index == first);
+        let mut context = ChordSliceContext::at(slices, index, chord, index == first).from(first);
         context.members_heard = members_heard;
         listening = hear(&context, listening)?;
     }
