@@ -732,7 +732,7 @@ pub struct Standing {
     /// The segments heard that the analysis takes in, the moment's segment first counted from 1 (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub segments: Option<(usize, usize)>,
-    /// What the chords that come in in the moment's segment, or else the last before it, are in the reading's key, in the order
+    /// What the chords that come in in the moment's segment, or else the last before it that goes on there, are in the reading's key, in the order
     /// heard (`chords::in_key`; `KEY_FIT`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub chords: Vec<ChordInKey>,
@@ -1318,6 +1318,14 @@ pub struct Segment {
     chords: Vec<Chord>,
 }
 
+impl Segment {
+    /// Whether every note heard in the segment belongs to `chord`: only then does a chord heard before it go on there.
+    fn is_within(&self, chord: Chord) -> bool {
+        let members = chord.members().fold(0u16, |set, note| set | 1 << pitch_class(note));
+        self.present != 0 && self.present & !members == 0
+    }
+}
+
 /// The segments of the music heard, each with its first slice.
 fn segments_of(slices: &[Slice], chords: &[HeardChord]) -> Vec<(usize, Segment)> {
     let mut segments: Vec<(usize, Segment)> = Vec::new();
@@ -1402,7 +1410,8 @@ pub struct KeyFits {
     /// (`resolution::resolving`).
     resolving: [Option<usize>; KEYS],
     segments: (usize, usize),
-    /// The chords that come in in the moment's segment, or where none does, the last before it.
+    /// The chords that come in in the moment's segment; where none does, the last before it, if every note heard in
+    /// the segment belongs to it.
     chords: Vec<Chord>,
 }
 
@@ -1420,8 +1429,8 @@ impl KeyFits {
         let segments: Vec<Segment> = segments.into_iter().map(|(_, segment)| segment).collect();
         let mut keys = KeyFits::of_segments(&segments, at);
         if keys.chords.is_empty() {
-            keys.chords =
-                segments[..at].iter().rev().find_map(|s| s.chords.last()).copied().into_iter().collect();
+            let last = segments[..at].iter().rev().find_map(|s| s.chords.last()).copied();
+            keys.chords = last.filter(|&chord| segments[at].is_within(chord)).into_iter().collect();
         }
         keys.closed = closes::displaced(&slices[..=now], &keys.fits);
         let is_before = |a: usize, b: usize| keys.compare(a, b).is_lt();
@@ -2728,6 +2737,22 @@ mod tests {
         assert_eq!(unit(&slices, 0, BEAT_LEVEL).window(), (0, 2));
         assert_eq!(unit(&slices, 1, BEAT_LEVEL).window(), (0, 2));
         assert_eq!(unit(&slices, 2, BEAT_LEVEL).window(), (1, 3));
+    }
+
+    /// Where no chord comes in, the last before is named only while the notes still belong to it.
+    #[test]
+    fn a_chord_gone_by_is_not_named() {
+        let named = |chords: &[&str]| {
+            let slices = beats(chords);
+            KeyFits::of_slices(&slices, slices.len() - 1, slices.len() - 1).chords.len()
+        };
+        assert_eq!(named(&["C E G", "C E G", "C E G", "C E G"]), 1);
+        assert_eq!(named(&["C E G", "C E G", "C G", "C G"]), 1);
+        assert_eq!(named(&["C E G", "C E G", "D A", "D A"]), 0);
+        // As in Bach's Prelude in C (WTC I), mm. 5-6: the C that sounds at the moment belongs to the chord before, but the
+        // notes that follow in the half bar do not.
+        let slices = beats(&["C E A", "C E A", "C", "C D"]);
+        assert!(KeyFits::of_slices(&slices, 2, 3).chords.is_empty());
     }
 
     /// A chord struck off the beat and held over the next comes in once, and one held over a beat does not come in again.
