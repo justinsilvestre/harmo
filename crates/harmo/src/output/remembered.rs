@@ -1,9 +1,9 @@
-//! What an offered reading's hypothesis remembered as the reading's chord arrived: its key,
+//! What the history told of an offered reading (`offers::told`) remembered as the reading's chord arrived: its key,
 //! the dominant chord whose goal it awaited, and the last cadence it heard.
 
-use crate::engine::path::SegmentReading;
 use crate::heard::Heard;
 use crate::memory::key::{Awaited, CadenceHeard, Completion, Confirmation, KeyHeld};
+use crate::offers::told::ToldHistory;
 use crate::score::slicing::Slice;
 use serde::Serialize;
 
@@ -73,20 +73,20 @@ pub struct ConfirmationOutput {
     pub at: f64,
 }
 
-/// Describes what the hypothesis of a segment heard remembered as the segment's chord arrived,
-/// as the memory reads it; none for the piece's first segment.
-pub fn remembered_output(heard: &Heard, segment: &SegmentReading) -> Option<RememberedOutput> {
-    let memory = heard.remembered(segment)?;
+/// Describes what the history told of a reading remembered as its chord arrived, as the memory reads it; none where that
+/// chord is the history's first.
+pub fn remembered_output(heard: &Heard, history: &ToldHistory) -> Option<RememberedOutput> {
+    let memory = history.remembered(heard)?;
     let held = memory.held;
     let slices = heard.slices();
-    let confirmation = held.confirmation(slices, &slices[segment.slices.0], CONFIRMING_BEAT);
+    let confirmation = held.confirmation(slices, &slices[history.chord_start()], CONFIRMING_BEAT);
     Some(RememberedOutput {
         key: held.key.name(),
         since: slices[held.start as usize].start,
         home: held.home.name(),
         before: held.before.map(|key| key.name()),
         confirmed_by: confirmation.map(|confirmation| confirmation_output(confirmation, &held, slices)),
-        awaited: memory.open.goal.and_then(|awaited| awaited_output(heard, segment, awaited)),
+        awaited: memory.open.goal.and_then(|awaited| awaited_output(slices, history, awaited)),
         last_cadence: memory
             .cadence
             .filter(|c| c.completion.confirms(CONFIRMING_BEAT))
@@ -102,10 +102,10 @@ fn cadence_output(cadence: CadenceHeard, slices: &[Slice]) -> CadenceOutput {
     CadenceOutput { kind, key: cadence.key.name(), at: slices[at as usize].start }
 }
 
-fn awaited_output(heard: &Heard, segment: &SegmentReading, awaited: Awaited) -> Option<AwaitedOutput> {
-    let label = heard.reading_at(segment.hypothesis, awaited.at as usize)?;
+fn awaited_output(slices: &[Slice], history: &ToldHistory, awaited: Awaited) -> Option<AwaitedOutput> {
+    let label = history.label_at(awaited.at as usize)?;
     Some(AwaitedOutput {
-        at: heard.slices()[awaited.at as usize].start,
+        at: slices[awaited.at as usize].start,
         figure: label.figure(),
         key: awaited.heard_in.name(),
         goal: awaited.key.name(),

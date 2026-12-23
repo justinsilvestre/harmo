@@ -418,6 +418,14 @@ pub const OPENING_READING: Condition = condition(
     "listener::opening",
 );
 
+/// The start told of a chord is placed on a strong beat.
+pub const START_TOLD: Condition = condition(
+    "a note that the chord before shares, on a strong beat, goes with the chord that follows",
+    Basis::None,
+    Some("Temperley 2001, pp. 150–151"),
+    "offers::told::chord_start",
+);
+
 /// The key held stays held with no further sign.
 pub const KEY_HELD: Condition = condition(
     "the current key stays current until a sign points to another",

@@ -9,7 +9,7 @@ import { findingWords } from "./findingWords";
  * The rules whose findings the explanation words in its own way. The findings of any other rule, such as a
  * rule on trial, are worded alike from what the finding records.
  */
-const WORDED_RULES = new Set(["chord.bass_note"]);
+const WORDED_RULES = new Set(["chord.bass_note", "offer.chord_start"]);
 
 /** The questions that the rules of each topic bear on, by the prefix of the rule's id. */
 const BEARS_ON: Record<string, QuestionKind[]> = {

@@ -24,6 +24,7 @@ use crate::memory::{KINDS, MemoryKind};
 use crate::offers::config::OfferConfig;
 use crate::offers::interpretive_spans::is_interpretive;
 use crate::offers::order::{COMPARISONS, Comparison};
+use crate::offers::told::CHORD_START;
 use crate::pitch::tpc_name;
 use crate::readers::{READERS, Reader, ReaderRule};
 use crate::rules::sources::{SOURCES, Source};
@@ -276,7 +277,16 @@ fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
         citations: comparison.citations,
         principles: comparison.principles,
     };
-    let search = rules.rules.iter().map(info);
+    let start_info = RuleInfo {
+        id: CHORD_START.id,
+        location: None,
+        topic: "Chord",
+        hooks: vec![],
+        summary: CHORD_START.summary,
+        citations: CHORD_START.citations,
+        principles: &[],
+    };
+    let search = rules.rules.iter().map(info).chain([start_info]);
     let readers = READERS.iter().flat_map(reader_infos);
     let comparisons = COMPARISONS.iter().map(comparison_info);
     search.chain(readers).chain(KINDS.iter().map(memory_info)).chain(comparisons).collect()

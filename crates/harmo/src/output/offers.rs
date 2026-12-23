@@ -22,8 +22,10 @@ use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::tonic_pedal;
-use crate::offers::offered::holders::offered_holders;
+use crate::offers::offered::by_states::Given;
+use crate::offers::offered::holders::{offered_given, offered_holders};
 use crate::offers::order::{Moment, Standing, groups, standings};
+use crate::offers::told::{ChordStart, ToldHistory, alike, chord_start};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -80,7 +82,8 @@ pub struct JointOfferOutput {
     /// the bass (`tonic_pedal`; decision 54).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub above_pedal: bool,
-    /// Where the segment of that hypothesis that covers the slice begins and ends as heard by then, in quarter notes.
+    /// Where the reading's chord is told to begin (`told::chord_start`), and where the segment of that hypothesis that covers
+    /// the slice ends as heard by then, in quarter notes.
     pub span: (f64, f64),
     /// What the rules that report findings found in that segment.
     pub findings: Vec<Finding>,
@@ -88,7 +91,8 @@ pub struct JointOfferOutput {
     /// the music heard does, each with its reading and findings.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub following: Vec<FollowingOutput>,
-    /// The key that hypothesis held in memory as the segment's chord arrived; none for the piece's first segment.
+    /// What the likeliest history of the reading held in memory as its chord arrived (`offers::told`); none where that
+    /// chord is the history's first.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub remembered: Option<RememberedOutput>,
     /// What each comparison that orders the readings offered found in this reading (`offers::order`), in the order
@@ -191,11 +195,9 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
         return vec![];
     };
     let moment = Moment::of(context.heard);
-    let offer = |(hypothesis, label): (KeyHypothesisId, Label)| {
-        labelled_offer(context, &moment, (hypothesis, &label))
-    };
+    let offer = |(givers, label, _): Given| labelled_offer(context, &moment, (&givers, &label));
     let mut offers: Vec<JointOfferOutput> =
-        offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect();
+        offered_given(context.heard, &pool, context.config).into_iter().map(offer).collect();
     let standings: Vec<Vec<Standing>> = offers.iter().map(|offer| offer.order.clone()).collect();
     for (offer, group) in offers.iter_mut().zip(groups(&standings)) {
         offer.rank = group + 1;
@@ -203,13 +205,17 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     offers
 }
 
-/// Describes `label`, offered from `hypothesis`.
+/// Describes `label`, offered from the first of `givers`; its past is told from the likeliest history of those that hear
+/// the moment as the first does (`offers::told`).
 fn labelled_offer(
     context: &OfferContext,
     moment: &Moment,
-    (hypothesis, label): (KeyHypothesisId, &Label),
+    (givers, label): (&[KeyHypothesisId], &Label),
 ) -> JointOfferOutput {
-    let heard = context.heard;
+    let (heard, hypothesis) = (context.heard, givers[0]);
+    let alike = alike(heard, givers);
+    let told = ToldHistory::of(heard, &alike);
+    let start = chord_start(heard, &alike);
     let segment = covering(context, hypothesis);
     let differs = *label != segment.label;
     let held = &segment.label;
@@ -224,13 +230,26 @@ fn labelled_offer(
         named_by_evidence,
         bass_at_moment,
         above_pedal,
-        span: (segment.start, segment.end),
-        findings: heard.findings(context.rules, &segment),
+        span: (heard.slices()[start.slice].start, segment.end),
+        findings: told_findings(context, &segment, start),
         following: following(context, hypothesis, &segment),
-        remembered: remembered_output(heard, &segment),
+        remembered: remembered_output(heard, &told),
         order: standings(moment, label),
         rank: 1,
     }
+}
+
+/// Returns what the rules that report findings found in `segment` as told, from `start` on, and where it is told to begin.
+fn told_findings(context: &OfferContext, segment: &SegmentReading, start: ChordStart) -> Vec<Finding> {
+    let find = |from: usize| {
+        let slices = (from, segment.slices.1);
+        context.heard.findings(context.rules, &SegmentReading { slices, ..segment.clone() })
+    };
+    // The bass may sound only in the part of the segment that the start told leaves out.
+    let mut findings = Some(find(start.slice)).filter(|found| !found.is_empty());
+    let mut findings = findings.take().unwrap_or_else(|| find(segment.slices.0));
+    findings.push(start.finding());
+    findings
 }
 
 /// Describes the segments of a hypothesis heard after `segment`.

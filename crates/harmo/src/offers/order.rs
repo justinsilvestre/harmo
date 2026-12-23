@@ -17,7 +17,8 @@ mod closes;
 mod pedal;
 mod resolution;
 
-use self::chords::ChordInKey;
+use self::chords::{ChordInKey, HeardChord};
+use crate::engine::fast_hash::FastHashMap;
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
@@ -1268,6 +1269,72 @@ pub struct Segment {
     chords: Vec<Chord>,
 }
 
+/// The segments of the music heard, each with its first slice.
+fn segments_of(slices: &[Slice], chords: &[HeardChord]) -> Vec<(usize, Segment)> {
+    let mut segments: Vec<(usize, Segment)> = Vec::new();
+    let mut coming = chords.iter().peekable();
+    for (index, slice) in slices.iter().enumerate() {
+        if index == 0 || slice.measure != slices[index - 1].measure || slice.metric_level > BEAT_LEVEL {
+            segments.push((index, Segment::default()));
+        }
+        let (_, segment) = segments.last_mut().expect("a segment");
+        for note in &slice.notes {
+            segment.present |= 1 << pitch_class(note.tpc);
+        }
+        segment.chords.extend(coming.next_if(|heard| heard.slice == index).map(|heard| heard.chord));
+    }
+    segments
+}
+
+/// For each key, the log probability that it generates what is heard in the segment.
+fn generated(segment: &Segment) -> [f64; KEYS] {
+    let terms = &*PROFILE_LOGS;
+    std::array::from_fn(|key| {
+        let notes: f64 = (0..12)
+            .map(|pc| {
+                let (is, is_not) = terms[key][pc];
+                if segment.present & (1 << pc) != 0 { is } else { is_not }
+            })
+            .sum();
+        segment.chords.iter().fold(notes, |sum, &chord| sum + chords::log_weight(chord, key))
+    })
+}
+
+/// The log probabilities of staying in a key from one segment to the next, and of moving to a given other key.
+fn moves() -> (f64, f64) {
+    (STAY.ln(), ((1.0 - STAY) / (KEYS - 1) as f64).ln())
+}
+
+/// The terms of the key model of `KEY_FIT` (`KeyFits`), by which a history that names a key at every slice can be weighed.
+pub struct KeyTerms {
+    /// By the last slice of each segment, how likely each key makes what is heard in it, as a log probability.
+    generated: FastHashMap<usize, [f64; KEYS]>,
+}
+
+impl KeyTerms {
+    pub fn of(slices: &[Slice]) -> KeyTerms {
+        crate::engine::unscored::touched("key terms");
+        let segments = segments_of(slices, &chords::heard(slices));
+        let ends = segments.iter().skip(1).map(|(first, _)| first - 1).chain(slices.len().checked_sub(1));
+        KeyTerms {
+            generated: ends.zip(&segments).map(|(end, (_, segment))| (end, generated(segment))).collect(),
+        }
+    }
+
+    /// The log probability that a history holding `key` at slice `at` gains there: where a segment ends, that of what is
+    /// heard in it and of staying in the key.
+    pub fn at(&self, at: usize, key: Key) -> f64 {
+        let index = key_index(pitch_class(key.tonic), key.mode);
+        self.generated.get(&at).map_or(0.0, |by_key| by_key[index] + moves().0)
+    }
+
+    /// What a change of key adds: moving to the new key in place of staying.
+    pub fn change() -> f64 {
+        let (stay, change) = moves();
+        change - stay
+    }
+}
+
 /// For each key, the log probability of the likeliest analysis of the music heard, segment by segment, that puts that
 /// key at the moment's segment (Temperley 2007, pp. 83–89): a segment is "the shortest metrical unit that was greater
 /// than 1 second" (p. 84), taken here, with no tempo given, as the unit above the beat: the half bar where a bar has
@@ -1296,23 +1363,10 @@ impl KeyFits {
 
     /// The fits given the slices heard, the moment's slice being `now` and the last of its phrase `end`.
     fn of_slices(slices: &[Slice], now: usize, end: usize) -> KeyFits {
-        let mut segments: Vec<Segment> = Vec::new();
-        let mut at = 0;
         let chords = chords::heard(slices);
-        let mut coming = chords.iter().peekable();
-        for (index, slice) in slices.iter().enumerate() {
-            if index == 0 || slice.measure != slices[index - 1].measure || slice.metric_level > BEAT_LEVEL {
-                segments.push(Segment::default());
-            }
-            if index == now {
-                at = segments.len() - 1;
-            }
-            let segment = segments.last_mut().expect("a segment");
-            for note in &slice.notes {
-                segment.present |= 1 << pitch_class(note.tpc);
-            }
-            segment.chords.extend(coming.next_if(|heard| heard.slice == index).map(|heard| heard.chord));
-        }
+        let segments = segments_of(slices, &chords);
+        let at = segments.partition_point(|(first, _)| *first <= now) - 1;
+        let segments: Vec<Segment> = segments.into_iter().map(|(_, segment)| segment).collect();
         let mut keys = KeyFits::of_segments(&segments, at);
         if keys.chords.is_empty() {
             keys.chords =
@@ -1326,19 +1380,7 @@ impl KeyFits {
 
     /// The fits given what is heard in each segment, the moment's segment being `at`.
     fn of_segments(segments: &[Segment], at: usize) -> KeyFits {
-        let (stay, change) = (STAY.ln(), ((1.0 - STAY) / (KEYS - 1) as f64).ln());
-        let terms = &*PROFILE_LOGS;
-        let generated = |segment: &Segment| -> [f64; KEYS] {
-            std::array::from_fn(|key| {
-                let notes: f64 = (0..12)
-                    .map(|pc| {
-                        let (is, is_not) = terms[key][pc];
-                        if segment.present & (1 << pc) != 0 { is } else { is_not }
-                    })
-                    .sum();
-                segment.chords.iter().fold(notes, |sum, &chord| sum + chords::log_weight(chord, key))
-            })
-        };
+        let (stay, change) = moves();
         let step = |before: &[f64; KEYS], here: &[f64; KEYS]| -> [f64; KEYS] {
             let best = before.iter().copied().fold(f64::NEG_INFINITY, f64::max);
             std::array::from_fn(|key| here[key] + (before[key] + stay).max(best + change))

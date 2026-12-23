@@ -8,8 +8,10 @@
 use super::OfferPool;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
+use crate::heard::Heard;
+use crate::offers::told::LikeliestHistories;
 use std::collections::VecDeque;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
 
 /// What decides a pool: the slices read (by address), the moment, the last slice heard, whether every past is
 /// kept, and the order its hypotheses are put in (`OfferConfig::pool_order`).
@@ -28,6 +30,9 @@ pub struct SharedPools {
     starts: Mutex<FastHashMap<KeyHypothesisId, u32>>,
     /// The latest such slice (`Futures::latest_start`).
     latest: Mutex<FastHashMap<KeyHypothesisId, u32>>,
+    /// The likeliest history of each hypothesis, found once for the analysis: it depends on nothing heard after the
+    /// hypothesis.
+    histories: OnceLock<LikeliestHistories>,
 }
 
 impl SharedPools {
@@ -50,6 +55,11 @@ impl SharedPools {
             pools.push_back((key, pool.clone()));
         }
         pool
+    }
+
+    /// The likeliest history of each hypothesis of the analysis that `heard` hears.
+    pub fn likeliest_histories(&self, heard: &Heard) -> &LikeliestHistories {
+        self.histories.get_or_init(|| LikeliestHistories::of(&heard.to_the_end()))
     }
 
     /// The earliest start found for a hypothesis, if any.

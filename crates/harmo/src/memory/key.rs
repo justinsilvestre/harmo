@@ -11,7 +11,7 @@ use super::kind::MemoryKind;
 use crate::engine::model::{KeySegment, Reading};
 use crate::engine::rule::Citation;
 use crate::pitch::Tpc;
-use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023};
+use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Quality;
 use crate::theory::diatonic::is_diatonic;
@@ -35,6 +35,10 @@ pub const KEY_HELD: MemoryKind = MemoryKind {
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
             locator: "p. 299 (a cadential I64–V or V/V in the new key, the time spent in it and the consistent use of its accidentals, among the factors that may convince a listener of a modulation)",
+        },
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "p. 188 (\"we prefer to remain in the key we are in, unless there is strong and persistent evidence to the contrary\")",
         },
     ],
     params: &[],
