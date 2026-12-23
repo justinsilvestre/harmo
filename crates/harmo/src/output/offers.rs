@@ -22,8 +22,10 @@ use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::tonic_pedal;
-use crate::offers::offered::holders::offered_holders;
+use crate::offers::offered::by_states::Given;
+use crate::offers::offered::holders::{offered_given, offered_holders};
 use crate::offers::order::{Moment, Standing, groups, standings};
+use crate::offers::told::ToldHistory;
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -88,7 +90,8 @@ pub struct JointOfferOutput {
     /// the music heard does, each with its reading and findings.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub following: Vec<FollowingOutput>,
-    /// The key that hypothesis held in memory as the segment's chord arrived; none for the piece's first segment.
+    /// What the likeliest history of the reading held in memory as its chord arrived (`offers::told`); none where that
+    /// chord is the history's first.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub remembered: Option<RememberedOutput>,
     /// What each comparison that orders the readings offered found in this reading (`offers::order`), in the order
@@ -191,11 +194,9 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
         return vec![];
     };
     let moment = Moment::of(context.heard);
-    let offer = |(hypothesis, label): (KeyHypothesisId, Label)| {
-        labelled_offer(context, &moment, (hypothesis, &label))
-    };
+    let offer = |(givers, label, _): Given| labelled_offer(context, &moment, (&givers, &label));
     let mut offers: Vec<JointOfferOutput> =
-        offered_holders(context.heard, &pool, context.config).into_iter().map(offer).collect();
+        offered_given(context.heard, &pool, context.config).into_iter().map(offer).collect();
     let standings: Vec<Vec<Standing>> = offers.iter().map(|offer| offer.order.clone()).collect();
     for (offer, group) in offers.iter_mut().zip(groups(&standings)) {
         offer.rank = group + 1;
@@ -203,13 +204,17 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     offers
 }
 
-/// Describes `label`, offered from `hypothesis`.
+/// Describes `label`, offered from the first of `givers`; its past is told from the likeliest history of those that hear
+/// the moment as the first does (`offers::told`).
 fn labelled_offer(
     context: &OfferContext,
     moment: &Moment,
-    (hypothesis, label): (KeyHypothesisId, &Label),
+    (givers, label): (&[KeyHypothesisId], &Label),
 ) -> JointOfferOutput {
-    let heard = context.heard;
+    let (heard, hypothesis) = (context.heard, givers[0]);
+    let read = |giver: KeyHypothesisId| heard.reading_at(giver, heard.now());
+    let alike: Vec<_> = givers.iter().copied().filter(|&giver| read(giver) == read(hypothesis)).collect();
+    let told = ToldHistory::of(heard, &alike);
     let segment = covering(context, hypothesis);
     let differs = *label != segment.label;
     let held = &segment.label;
@@ -227,7 +232,7 @@ fn labelled_offer(
         span: (segment.start, segment.end),
         findings: heard.findings(context.rules, &segment),
         following: following(context, hypothesis, &segment),
-        remembered: remembered_output(heard, &segment),
+        remembered: remembered_output(heard, &told),
         order: standings(moment, label),
         rank: 1,
     }

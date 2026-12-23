@@ -70,6 +70,12 @@ impl<'a> Heard<'a> {
         Heard { bars: &[], ..Heard::through(self.analysis, self.searched, self.now, last) }
     }
 
+    /// Returns what has been heard once the piece is over, for what each hypothesis settles for good when it is stored.
+    pub fn to_the_end(&self) -> Heard<'a> {
+        let last = self.searched.len() - 1;
+        Heard::through(self.analysis, self.searched, last, last)
+    }
+
     /// Returns what has been heard at each slice in turn, `lag` quarter notes after it begins.
     pub fn moments(analysis: &'a Analysis, slices: &'a [Slice], lag: f64) -> impl Iterator<Item = Heard<'a>> {
         (0..slices.len()).map(move |now| Heard::at(analysis, slices, now, lag))
