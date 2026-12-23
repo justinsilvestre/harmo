@@ -119,7 +119,8 @@ impl MomentNotes {
     /// its lowest note as the bass, are what is heard there. The bass of an accompaniment figure over the chord, the
     /// member of it lowest in register among the notes sounding lowest in the moment's beat, is heard as its bass
     /// throughout the beat, and any beat into which the moment's notes are held (`member_bass::lowest_in_span`; decision 25), and so is the note that led a broken chord, while
-    /// the chord lasts (`chord_bass`; decision 52). A reading that named the
+    /// the chord lasts (`chord_bass`; decision 52), or that lay lowest in the chord under which a line goes on alone
+    /// (decision 55). A reading that named the
     /// chord as it stood before its bass, third or seventh sounded names a reading that the notes have since
     /// sharpened past, and so has left play (principle 4). How well the chord fits the notes beside other chords decides nothing: which chord the notes
     /// identify is likelier is a tendency (Temperley 2001, p. 153).
@@ -157,6 +158,7 @@ impl MomentNotes {
             let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
             let basses = own.map(|(start, _)| Basses::of(slices, now, label.chord(), start));
             basses.is_some_and(|basses| basses.is_still_heard(slices, now, label.chord(), label.bass()))
+                || own.is_some_and(|(start, _)| is_under_a_line(heard, label, start))
         };
         self.is_bass_or_member_heard(heard, label, member) && spans.into_iter().flatten().any(is_identified)
             || is_led_by_bass()
@@ -232,6 +234,19 @@ pub fn states_no_chord(heard: &Heard) -> bool {
     };
     let frames = ((end - start) / 0.125).ceil().max(1.0) as usize;
     (0..frames).any(|frame| is_thin_at(start + frame as f64 * 0.125))
+}
+
+/// Reports whether the chord of a reading, begun at slice `start`, is still heard over its bass at the moment under a line that
+/// goes on alone (`Basses::is_heard_under_a_line`).
+pub fn is_under_a_line(heard: &Heard, label: &Label, start: usize) -> bool {
+    let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
+    slices[now].is_single_line()
+        && Basses::of(slices, now, label.chord(), start).is_heard_under_a_line(
+            slices,
+            now,
+            label.chord(),
+            label.bass(),
+        )
 }
 
 /// Returns the last slice of a segment heard by the report point, at most `LOOK_AHEAD` after the moment.

@@ -5,7 +5,7 @@ use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::listener::trace::BassHeard;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::evidence::notes::{MomentNotes, chord_span};
+use crate::offers::evidence::notes::{MomentNotes, chord_span, is_under_a_line};
 use crate::offers::offer::common_chord::named_in;
 use crate::rules::chord::condition::stray::{Stray, Why, stray_note, unresolved_notes};
 use crate::score::slicing::SliceNote;
@@ -120,6 +120,8 @@ fn bass_heard((heard, notes): (&Heard, &MomentNotes), entry: &Reading) -> BassHe
         BassHeard::TonicPedal
     } else if entry.spans.iter().any(|span| notes.is_bass_borne_out(heard, &entry.label, span.start)) {
         BassHeard::AtMoment
+    } else if entry.spans.iter().any(|span| is_under_a_line(heard, &entry.label, span.start)) {
+        BassHeard::UnderLine
     } else {
         BassHeard::LedChord
     }
