@@ -102,31 +102,81 @@ pub struct HeardChord {
 }
 
 /// The chords heard in the slices, in order: on each beat, the chord whose members, and no others, sound there once the
-/// notes that lean on others are resolved (`resolved_chord`), also where the notes are held over the beat from before. A chord counts where it comes in; one that goes on, or is
+/// notes that lean on others are resolved (`resolved_chord`), also where the notes are held over the beat from before; where
+/// none does, the chord broken over the beat (`broken_chord`); and where no beat of the half bar (the bar, where it has two or
+/// three beats) states one, the chord broken over all of it. A chord counts where it comes in; one that goes on, or is
 /// struck again, says nothing new: "the ear tends to hear the repeated chord as an extension of the preceding one" (Aldwell,
 /// Schachter and Cadwallader 2019, p. 127). A triad and its seventh chords are one chord.
 pub fn heard(slices: &[Slice]) -> Vec<HeardChord> {
     let mut chords: Vec<HeardChord> = Vec::new();
-    let mut hear = |at: usize, chord: Chord| {
-        if chords.last().is_none_or(|last| identity(last.chord) != identity(chord)) {
-            chords.push(HeardChord { slice: at, chord });
+    let mut from = 0;
+    while from < slices.len() {
+        let begins = |&at: &usize| begins_segment(slices, at);
+        let to = (from + 1..slices.len()).find(begins).unwrap_or(slices.len());
+        let mut stated: Vec<HeardChord> = (from..to).flat_map(|at| on_beat(slices, at)).collect();
+        if stated.is_empty() && slices[from].metric_level >= BEAT_LEVEL {
+            stated.extend(broken_chord(&slices[from..to]).map(|chord| HeardChord { slice: from, chord }));
         }
-    };
-    for (at, slice) in slices.iter().enumerate() {
-        let is_held_over = slice.is_held_over(BEAT_LEVEL);
-        if slice.metric_level < BEAT_LEVEL && !is_held_over {
-            continue;
+        for heard in stated {
+            if chords.last().is_none_or(|last| identity(last.chord) != identity(heard.chord)) {
+                chords.push(heard);
+            }
         }
-        let struck = complete_chord(slice.notes.iter().map(|note| note.tpc));
-        // Held from one beat over the next, the notes sound alone on the first and move on, if at all, within the last.
-        if let Some(chord) = struck.filter(|_| slice.metric_level >= BEAT_LEVEL && is_held_over) {
-            hear(at, chord);
-        }
-        if let Some(chord) = resolved_chord(slices, at, struck).or(struck) {
-            hear(at, chord);
-        }
+        from = to;
     }
     chords
+}
+
+/// Whether a segment of the music, the metrical unit above the beat, begins at slice `at`.
+pub fn begins_segment(slices: &[Slice], at: usize) -> bool {
+    at == 0 || slices[at].measure != slices[at - 1].measure || slices[at].metric_level > BEAT_LEVEL
+}
+
+/// The chords stated on the beat that slice `at` starts or is held over, in order; none where it does neither.
+fn on_beat(slices: &[Slice], at: usize) -> Vec<HeardChord> {
+    let slice = &slices[at];
+    let (starts_beat, is_held_over) = (slice.metric_level >= BEAT_LEVEL, slice.is_held_over(BEAT_LEVEL));
+    if !starts_beat && !is_held_over {
+        return Vec::new();
+    }
+    let struck = complete_chord(slice.notes.iter().map(|note| note.tpc));
+    // Held from one beat over the next, the notes sound alone on the first and move on, if at all, within the last.
+    let alone = struck.filter(|_| starts_beat && is_held_over);
+    let whole = resolved_chord(slices, at, struck).or(struck);
+    let broken = || if starts_beat { broken_chord(&slices[at..beat_end(slices, at)]) } else { None };
+    alone.into_iter().chain(whole.or_else(broken)).map(|chord| HeardChord { slice: at, chord }).collect()
+}
+
+/// One past the last slice that starts in the beat of slice `at`; that slice may be held over the next beat.
+fn beat_end(slices: &[Slice], at: usize) -> usize {
+    let mut end = at + 1;
+    while end < slices.len()
+        && slices[end].metric_level < BEAT_LEVEL
+        && (end == at + 1 || !slices[end - 1].is_held_over(BEAT_LEVEL))
+    {
+        end += 1;
+    }
+    end
+}
+
+/// The chord that the notes of the slices make in succession, as if struck together: one line strikes at least three of its
+/// members, no note is foreign to it, and the note that leads it in the bass stays the lowest. "Arpeggiating above a
+/// sustained bass" is "the simplest way to expand a chord" (Aldwell, Schachter and Cadwallader 2019, p. 118), and the other
+/// notes of an accompaniment figure "are not part of the bass line" (Kostka, Payne and Almén 2023, p. 115). For the key it
+/// is worth as much as a chord struck at once: the three realizations of a C major triad in Temperley 2007, figure 6.2
+/// (p. 81), count alike, as what matters is which pitch classes are present (p. 80).
+fn broken_chord(slices: &[Slice]) -> Option<Chord> {
+    let lead = slices[0].bass()?.midi;
+    if !slices.iter().all(|slice| slice.bass().is_some_and(|bass| bass.midi >= lead)) {
+        return None;
+    }
+    let chord = complete_chord(slices.iter().flat_map(|slice| &slice.notes).map(|note| note.tpc))?;
+    let struck = || slices.iter().flat_map(|slice| &slice.notes).filter(|note| note.attacked);
+    let struck_in_line = |line: (u16, u16)| {
+        let notes = struck().filter(|note| (note.part, note.voice) == line);
+        notes.fold(0u16, |set, note| set | 1 << pitch_class(note.tpc)).count_ones()
+    };
+    struck().any(|note| struck_in_line((note.part, note.voice)) >= 3).then_some(chord)
 }
 
 /// The chord that the notes struck or held at the beat's slice `at` make once those of them that lean on others have moved
@@ -141,15 +191,7 @@ fn resolved_chord(slices: &[Slice], at: usize, struck: Option<Chord>) -> Option<
         .filter(|(_, going)| matches!(going.by, -2 | -1 | 1))
         .map(|(note, going)| (note, going.at, going.to.tpc))
         .collect();
-    let is_in_beat = |slice: &Slice| slice.metric_level < BEAT_LEVEL;
-    // The last slice that starts in the beat may be held over the next.
-    let mut end = at + 1;
-    while end < slices.len()
-        && is_in_beat(&slices[end])
-        && (end == at + 1 || !slices[end - 1].is_held_over(BEAT_LEVEL))
-    {
-        end += 1;
-    }
+    let end = beat_end(slices, at);
     let arrivals = (at + 1..end).filter(|&arrival| leaning.iter().any(|&(_, moved, _)| moved == arrival));
     for arrival in arrivals {
         if bass(&slices[arrival]) != bass(&slices[at]) {

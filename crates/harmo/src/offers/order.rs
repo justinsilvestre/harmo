@@ -231,7 +231,9 @@ pub const KEY_FIT: Comparison = Comparison {
               segment are compared by the likeliest among them. A key's profile gives the probability of each scale \
               degree being present in a segment (the Kostka-Payne profiles). The chords count too, on each beat where one comes in: the \
               triad or seventh chord that sounds complete there, once any notes that lean on others have moved on by step \
-              within the beat over the same bass; a chord that goes on, or is struck again, says nothing new. A chord speaks \
+              within the beat over the same bass; where none does, the one broken over the beat, or else over the half bar or bar, \
+              where one line strikes three of its notes, none is foreign to it and the note that leads it in the bass stays \
+              the lowest; a chord that goes on, or is struck again, says nothing new. A chord speaks \
               for a key by its pull to the tonic, a third as much for each step it lies further from it: the tonic triad, \
               where the pull comes to rest; one step, a chord of the key in which the leading tone is unsettled, as a \
               third, a seventh or part of a tritone (V, V⁷, vii°); two, a chord of the key without the leading tone (ii, IV, \
@@ -252,7 +254,8 @@ pub const KEY_FIT: Comparison = Comparison {
     citations: &[
         Citation {
             source: TEMPERLEY_2007,
-            locator: "pp. 83–90 (a segment as \"the shortest metrical unit that was greater than 1 second\", p. 84; \
+            locator: "pp. 80–81 (what counts for the key is which pitch classes are present; figure 6.2, three \
+                      realizations of the C major triad, broken chords among them); pp. 83–90 (a segment as \"the shortest metrical unit that was greater than 1 second\", p. 84; \
                       the key-profiles of table 6.1, p. 86; the probability of a segment's pitch classes given a key, \
                       eq. 6.3, and of staying in a key, p. 87; the analysis built left to right, \"just as a listener \
                       would\", and revised in light of what follows, pp. 88–89; the probability of not modulating, \
@@ -265,7 +268,8 @@ pub const KEY_FIT: Comparison = Comparison {
         },
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
-            locator: "p. 98 (\"The ultimate harmonic goal of any tonal piece is the tonic triad\"); p. 101 (iii, \"far removed \
+            locator: "p. 98 (\"The ultimate harmonic goal of any tonal piece is the tonic triad\"); p. 115 (the notes of an \
+                      accompaniment figure besides its bass \"are not part of the bass line\"); p. 101 (iii, \"far removed \
                       from the tonic triad\"); p. 145 (the authentic cadence, \"a tonic triad preceded by some form of V or vii°\", most final \
                       \"with both the V and I in root position\"); p. 299 (what convinces the listener of a new key, \
                       among it \"the consistent use of accidentals that distinguish the second key from the first \
@@ -283,7 +287,7 @@ pub const KEY_FIT: Comparison = Comparison {
             locator: "p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
                       (in iii the leading tone lies a fifth above the bass, \"an exceptionally stable interval. This \
                       stability helps to diminish the intense upward drive of 7\"); p. 127 (\"the ear tends to hear the \
-                      repeated chord as an extension of the preceding one\"); p. 252 (the return from the key of the \
+                      repeated chord as an extension of the preceding one\"); p. 118 (\"arpeggiating above a sustained bass\", the simplest way to expand a chord); p. 252 (the return from the key of the \
                       dominant, by restoring the fourth degree); pp. 184, 376 (accented notes that move on by step)",
         },
     ],
@@ -1323,7 +1327,7 @@ fn segments_of(slices: &[Slice], chords: &[HeardChord]) -> Vec<(usize, Segment)>
     let mut segments: Vec<(usize, Segment)> = Vec::new();
     let mut coming = chords.iter().peekable();
     for (index, slice) in slices.iter().enumerate() {
-        if index == 0 || slice.measure != slices[index - 1].measure || slice.metric_level > BEAT_LEVEL {
+        if chords::begins_segment(slices, index) {
             segments.push((index, Segment::default()));
         }
         let (_, segment) = segments.last_mut().expect("a segment");
@@ -1402,7 +1406,8 @@ pub struct KeyFits {
     /// (`resolution::resolving`).
     resolving: [Option<usize>; KEYS],
     segments: (usize, usize),
-    /// The chords that come in in the moment's segment, or where none does, the last before it.
+    /// The chords that come in in the moment's segment; where none does, the last before it, if the notes of the moment all
+    /// belong to it.
     chords: Vec<Chord>,
 }
 
@@ -1420,8 +1425,12 @@ impl KeyFits {
         let segments: Vec<Segment> = segments.into_iter().map(|(_, segment)| segment).collect();
         let mut keys = KeyFits::of_segments(&segments, at);
         if keys.chords.is_empty() {
-            keys.chords =
-                segments[..at].iter().rev().find_map(|s| s.chords.last()).copied().into_iter().collect();
+            let last = segments[..at].iter().rev().find_map(|s| s.chords.last()).copied();
+            let goes_on = |chord: &Chord| {
+                let notes = &slices[now].notes;
+                !notes.is_empty() && notes.iter().all(|note| chord.member_index(note.tpc).is_some())
+            };
+            keys.chords = last.filter(goes_on).into_iter().collect();
         }
         keys.closed = closes::displaced(&slices[..=now], &keys.fits);
         let is_before = |a: usize, b: usize| keys.compare(a, b).is_lt();
@@ -2728,6 +2737,72 @@ mod tests {
         assert_eq!(unit(&slices, 0, BEAT_LEVEL).window(), (0, 2));
         assert_eq!(unit(&slices, 1, BEAT_LEVEL).window(), (0, 2));
         assert_eq!(unit(&slices, 2, BEAT_LEVEL).window(), (1, 3));
+    }
+
+    /// Slices a sixteenth long for each group of notes, the last of each struck in the upper line and the others held in the
+    /// lower one, two groups of four to a half bar, as in Bach's Prelude in C (WTC I).
+    fn broken(groups: &[&[(&str, i32)]]) -> Vec<Slice> {
+        let mut slices = beats(&vec!["C"; groups.len()]);
+        for (at, (slice, group)) in slices.iter_mut().zip(groups).enumerate() {
+            (slice.start, slice.duration, slice.measure) = (at as f64 / 4.0, 0.25, at / 16);
+            slice.metric_level = [3, 0, 1, 0, BEAT_LEVEL, 0, 1, 0][at % 8];
+            let last = group.len() - 1;
+            let note = |(index, &(name, midi)): (usize, &(&str, i32))| {
+                let (attacked, voice) = (index == last, u16::from(index > 0));
+                SliceNote { tpc: tpc(name), midi, attacked, voice, ..slice.notes[0] }
+            };
+            slice.notes = group.iter().enumerate().map(note).collect();
+        }
+        slices
+    }
+
+    /// Bach, Prelude in C (WTC I), m. 6: D, F♯, A and C never sound together, but make one chord.
+    #[test]
+    fn a_chord_broken_over_its_bass_counts() {
+        let (c, d) = (("C", 60), ("D", 62));
+        let figure: [&[(&str, i32)]; 8] = [
+            &[c],
+            &[c, d],
+            &[c, d, ("F#", 66)],
+            &[c, d, ("A", 69)],
+            &[c, d, ("D", 74)],
+            &[c, d, ("F#", 66)],
+            &[c, d, ("A", 69)],
+            &[c, d, ("D", 74)],
+        ];
+        assert_eq!(chords_heard(&broken(&figure)), ["D F# A C"]);
+        assert!(chords_heard(&broken(&figure[..3])).is_empty(), "A is not yet heard");
+        let mut foreign = figure;
+        let (b, e) = ([c, d, ("B", 71)], [c, d, ("E", 76)]);
+        (foreign[3], foreign[7]) = (&b, &e);
+        assert!(chords_heard(&broken(&foreign)).is_empty(), "B and E are no members of it");
+    }
+
+    /// Three lines that strike one note each in turn break no chord, and neither does a figure whose bass goes below the
+    /// note that led it.
+    #[test]
+    fn a_broken_chord_needs_one_line_and_the_bass_that_led_it() {
+        let notes = [("C", 60), ("E", 64), ("G", 67), ("C", 72)];
+        let line: Vec<[(&str, i32); 1]> = notes.iter().map(|&note| [note]).collect();
+        let groups: Vec<&[(&str, i32)]> = line.iter().map(|group| &group[..]).collect();
+        assert_eq!(chords_heard(&broken(&groups)), ["C E G"]);
+        let mut apart = broken(&groups);
+        apart.iter_mut().enumerate().for_each(|(voice, slice)| slice.notes[0].voice = voice as u16);
+        assert!(chords_heard(&apart).is_empty());
+        let mut lower = broken(&groups);
+        lower[3].notes[0].midi = 48;
+        assert!(chords_heard(&lower).is_empty());
+    }
+
+    /// Where no chord comes in, the last before is named only while the notes still belong to it.
+    #[test]
+    fn a_chord_gone_by_is_not_named() {
+        let named = |chords: &[&str]| {
+            let slices = beats(chords);
+            KeyFits::of_slices(&slices, slices.len() - 1, slices.len() - 1).chords.len()
+        };
+        assert_eq!(named(&["C E G", "C E G", "C E G", "C E G"]), 1);
+        assert_eq!(named(&["C E G", "C E G", "D A", "D A"]), 0);
     }
 
     /// A chord struck off the beat and held over the next comes in once, and one held over a beat does not come in again.
