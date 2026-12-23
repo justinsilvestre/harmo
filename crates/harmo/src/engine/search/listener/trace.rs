@@ -22,6 +22,7 @@ use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::memory::key::key_set::KeySet;
 use crate::memory::key::play::{KeyPlay, Tonicized};
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::stray::Stray;
@@ -455,6 +456,11 @@ pub fn confirmed(at: usize, key: Key) {
             record.confirmed.push((at, key));
         }
     });
+}
+
+/// Records the keys that every history gives up at slice `at` for the key `to` of a cadence heard before.
+pub fn given_up(at: usize, keys: KeySet, to: Key) {
+    with_record(|record| record.given_up.extend(keys.iter().map(|key| (at, key, to))));
 }
 
 /// Records what the offering found of a reading of the moment `now` in the reading's key and chord: the spans of its

@@ -166,6 +166,7 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
         Some(Sign::Direct) => "direct",
         Some(Sign::Subtonic) => "subtonic",
         Some(Sign::AugmentedSixth) => "augmented_sixth",
+        Some(Sign::Return) => "return",
         None if before.play.opening => "from_opening",
         None => "unread",
     }

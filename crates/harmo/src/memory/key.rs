@@ -5,6 +5,7 @@
 //! so the slices that continue a segment share it. Only what is final once a segment closes,
 //! such as its bass, goes into it.
 
+pub mod key_set;
 pub mod play;
 
 use super::kind::MemoryKind;

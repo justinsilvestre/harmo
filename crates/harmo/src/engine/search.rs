@@ -102,7 +102,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let mut holding = Vec::new();
     let mut layers = Layers::default();
     let mut beam: Vec<KeyHypothesisId> = Vec::new();
-    let mut settled_keys = Vec::new();
+    let mut keys_heard = listener::given_up::KeysHeard::default();
     let mut states_held = 0;
     let bass_params = rules.memory.of(&BASS_HELD);
     for index in 0..slices.len() {
@@ -133,7 +133,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
         config.listener_order.apply(&mut kept, index);
         let held =
-            listener::hold(&pending, &moment, (kept, &mut settled_keys), (record, config.listener_order));
+            listener::hold(&pending, &moment, (kept, &mut keys_heard), (record, config.listener_order));
         assert!(
             config.safety_stop == 0 || held.states <= config.safety_stop,
             "the search aborts: {} states held after slice {index}, above the safety stop of {}",

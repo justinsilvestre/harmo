@@ -1,0 +1,89 @@
+//! A key given up (docs/design/listener-state.md, "A key given up"). A cadence confirms its key only in the histories
+//! whose own chords make the cadence, and the others would go on with the key before for good. So what the notes show of a
+//! cadence is heard by every history, as a sign at the opening is (`opening`): after a cadence whose tonic the notes state,
+//! the music goes on either in a key held or in the key of the cadence (`rules::key::given_up`), and a key it leaves is
+//! given up by every history that held it.
+//!
+//! The home key, the key a sign first settled the opening on, is not given up so: another key's tonic "is still heard in
+//! relation to the home tonic" (Caplin 2024, p. 121, note 198). Where each history has heard another key confirmed, none
+//! holds it any longer; it may come back then without a new cadence, as may the key that left last.
+
+use super::opening::Stated;
+use super::trace;
+use crate::memory::key::key_set::KeySet;
+use crate::rules::key::given_up::{leaves, stays_in};
+use crate::rules::key::opening::states_tonic;
+use crate::score::slicing::Slice;
+use crate::theory::key::Key;
+
+/// The keys that what every history has heard bears on.
+#[derive(Debug, Default)]
+pub struct KeysHeard {
+    /// The keys that signs settled the opening reading on, the home key first.
+    pub settled: Vec<Key>,
+    /// The key of the last cadence, while the music has not shown whether it stays in a key held.
+    cadence: Option<Key>,
+    /// The keys that no history holds established any longer, as they left last.
+    left: KeySet,
+}
+
+impl KeysHeard {
+    /// Has every history give up the keys that the music leaves at slice `index` for the key of the last cadence, then
+    /// hears a cadence that arrives there.
+    pub fn give_up(&mut self, stated: &mut [Stated], (slices, index): (&[Slice], usize)) {
+        if let Some(cadence) = self.cadence {
+            let others = keys_established(stated).filter(|key| key.tonic != cadence.tonic);
+            let others: Vec<Key> = others.collect::<KeySet>().iter().collect();
+            let stays = |&key: &Key| stays_in(key, cadence, (slices, index));
+            let is_home = |key: Key| self.settled.first().is_some_and(|home| home.tonic == key.tonic);
+            let is_left = |&key: &Key| !is_home(key) && !stays(&key) && leaves(key, cadence, (slices, index));
+            let left: KeySet = others.iter().copied().filter(is_left).collect();
+            if !left.is_empty() {
+                trace::given_up(index, left, cadence);
+                for (_, (state, _)) in stated.iter_mut() {
+                    state.play = state.play.giving_up(left, cadence);
+                }
+            }
+            if others.iter().any(stays) {
+                self.cadence = None;
+            }
+        }
+        self.note_left(stated);
+        self.cadence = cadence_arriving(stated, &slices[index]).or(self.cadence);
+    }
+
+    /// Records the keys that no history holds established any longer after the slice, whether given up here or dropped as
+    /// a cadence confirmed another in each history, and tells every history which may come back: those that left last, and
+    /// the home key.
+    fn note_left(&mut self, stated: &mut [Stated]) {
+        let held: KeySet = keys_established(stated).collect();
+        let is_held = |key: Key| held.iter().any(|held| held.tonic == key.tonic);
+        let before = stated.iter().map(|(_, (_, before))| before);
+        let held_before: KeySet = before.filter(|play| !play.opening).map(|play| play.established).collect();
+        let left: KeySet = held_before.iter().filter(|&key| !is_held(key)).collect();
+        if !left.is_empty() {
+            self.left = left;
+        }
+        let home = self.settled.first().copied().filter(|&home| !is_held(home));
+        let given_up = home.map_or(self.left, |home| self.left.union(KeySet::one(home)));
+        for (_, (state, _)) in stated.iter_mut() {
+            state.play.given_up = given_up;
+        }
+    }
+}
+
+/// Returns the keys that histories hold established, each as often as one holds it.
+fn keys_established(stated: &[Stated]) -> impl Iterator<Item = Key> + '_ {
+    let plays = stated.iter().map(|(_, (state, _))| state.play);
+    plays.filter(|play| !play.opening).map(|play| play.established)
+}
+
+/// Returns the key in play in which a history hears a cadence arrive at the slice, its tonic stated by the notes. The notes
+/// state one tonic, so histories that hear a cadence there differ at most in the mode of its key.
+fn cadence_arriving(stated: &[Stated], slice: &Slice) -> Option<Key> {
+    let arriving = stated.iter().filter_map(|(_, (state, before))| {
+        let arrives = state.play.cadence_open && !before.cadence_open && !state.play.opening;
+        state.play.in_play().filter(|_| arrives && states_tonic(state.chord, slice, true))
+    });
+    arriving.collect::<KeySet>().iter().next()
+}

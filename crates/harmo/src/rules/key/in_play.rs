@@ -107,6 +107,8 @@ pub enum Sign {
     Subtonic,
     /// The key whose dominant an augmented sixth chord leads to.
     AugmentedSixth,
+    /// A key that no history holds any longer, at a chord of its own (`memory::key::play::KeyPlay::given_up`).
+    Return,
 }
 
 /// Returns the key that a sign brings into play beside `held` and `local`, with the sign, if one does.

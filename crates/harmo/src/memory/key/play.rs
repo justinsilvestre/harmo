@@ -14,6 +14,7 @@
 //! Before any key is established, the key a history holds is its opening reading, one of the keys whose scale holds
 //! the notes so far (Temperley 2001, pp. 169, 181), until a sign of it settles it: its tonic after its dominant.
 
+use super::key_set::KeySet;
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::trace::{self, Settle};
 use crate::rules::key::group_boundary::begins_group;
@@ -45,6 +46,10 @@ pub struct KeyPlay {
     /// What the chord heard last leads to as a dominant. It follows from the chord, so it keeps no two
     /// listeners apart who hear the same chord.
     pub lead: Option<Lead>,
+    /// The keys that no history holds any longer and that may come back, the same for every history
+    /// (`search::listener::given_up`): a chord of one of them that the key established lacks brings it back as a local
+    /// tonic.
+    pub given_up: KeySet,
 }
 
 /// The local tonics a listener holds possible within the key established (docs/design/listener-state.md, decision
@@ -54,69 +59,44 @@ pub struct KeyPlay {
 pub struct Locals {
     /// Whether no local tonic is one of the possibilities.
     none: bool,
-    /// The keys possible, one bit per key (`bit`), for each stage of `Tonicized`, in `STAGES` order.
-    keys: [u128; 4],
+    /// The keys possible, for each stage of `Tonicized`, in `STAGES` order.
+    keys: [KeySet; 4],
 }
 
 const STAGES: [Tonicized; 4] =
     [Tonicized::No, Tonicized::AtApplied, Tonicized::AtResolution, Tonicized::AtSixFour];
 
-/// The lowest tonic a local key may have on the line of fifths; the keys reach 64 fifths above it.
-const LOWEST_TONIC: i32 = -32;
-
-fn bit(key: Key) -> u128 {
-    let offset = key.tonic - LOWEST_TONIC;
-    assert!((0..64).contains(&offset), "local tonic {} out of range", key.name());
-    1 << (offset * 2 + i32::from(key.mode == Mode::Minor))
-}
-
-fn key_of(index: u32) -> Key {
-    let mode = if index % 2 == 1 { Mode::Minor } else { Mode::Major };
-    Key::new(index as i32 / 2 + LOWEST_TONIC, mode)
-}
-
-/// The indices of the bits set in a mask, lowest first.
-fn set_bits(mut mask: u128) -> impl Iterator<Item = u32> {
-    std::iter::from_fn(move || {
-        let index = (mask != 0).then(|| mask.trailing_zeros())?;
-        mask &= mask - 1;
-        Some(index)
-    })
-}
-
 impl Locals {
     /// No local tonic.
     pub fn none() -> Locals {
-        Locals { none: true, keys: [0; 4] }
+        Locals { none: true, keys: Default::default() }
     }
 
     /// One possibility: the local tonic, or none, and how far the music has gone past its applied chord.
     pub fn one(local: Option<Key>, tonicized: Tonicized) -> Locals {
         let Some(key) = local else { return Locals::none() };
-        let mut keys = [0; 4];
-        keys[tonicized as usize] = bit(key);
+        let mut keys = [KeySet::default(); 4];
+        keys[tonicized as usize] = KeySet::one(key);
         Locals { none: false, keys }
     }
 
     /// Every possibility, a local tonic or none, with how far the music has gone past its applied chord.
     pub fn each(self) -> impl Iterator<Item = (Option<Key>, Tonicized)> {
         let none = self.none.then_some((None, Tonicized::No));
-        let keys = STAGES.into_iter().flat_map(move |stage| {
-            let mask = self.keys[stage as usize];
-            set_bits(mask).map(move |i| (Some(key_of(i)), stage))
-        });
+        let keys = STAGES
+            .into_iter()
+            .flat_map(move |stage| self.keys[stage as usize].iter().map(move |key| (Some(key), stage)));
         none.into_iter().chain(keys)
     }
 
     /// The keys possible, each once.
     pub fn keys(self) -> impl Iterator<Item = Key> {
-        let mask = self.keys.iter().fold(0, |mask, keys| mask | keys);
-        set_bits(mask).map(key_of)
+        self.keys.into_iter().fold(KeySet::default(), KeySet::union).iter()
     }
 
     /// The possibilities of either.
     pub fn union(self, other: Locals) -> Locals {
-        let keys = [0, 1, 2, 3].map(|i| self.keys[i] | other.keys[i]);
+        let keys = [0, 1, 2, 3].map(|i| self.keys[i].union(other.keys[i]));
         Locals { none: self.none || other.none, keys }
     }
 
@@ -214,7 +194,14 @@ fn may_be_goal(lead: &Lead, chord: Chord) -> bool {
 impl KeyPlay {
     /// The keys in play before the first chord of a history whose opening reading is `key`.
     pub fn opening(key: Key) -> KeyPlay {
-        KeyPlay { established: key, locals: Locals::none(), opening: true, cadence_open: false, lead: None }
+        KeyPlay {
+            established: key,
+            locals: Locals::none(),
+            opening: true,
+            cadence_open: false,
+            lead: None,
+            given_up: KeySet::default(),
+        }
     }
 
     /// The local tonic where it is the only possibility, as a single history holds it.
@@ -222,11 +209,48 @@ impl KeyPlay {
         self.locals.only()
     }
 
-    /// Returns the keys in play once `segment` is heard: those each possibility leaves (`One::after`), held as one
-    /// set. A cadence in one of the local tonics settles it, and only that one is held on: for a listener who held
+    /// Returns the keys in play once `segment` is heard: those its events leave (`after_events`), and those given up
+    /// before that it brings back (`brought_back`).
+    pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
+        let play = KeyPlay { given_up: self.given_up, ..self.after_events(segment, slices) };
+        KeyPlay { locals: play.locals.union(play.brought_back(self.lead, segment, slices)), ..play }
+    }
+
+    /// Returns the keys given up that the chord heard after the dominant `lead` brings back, each as an applied chord's
+    /// goal is held: a chord that such a key has and the key established lacks, its foreign notes sounding, as "the seventh
+    /// added to the B♭ harmony" marks the return to E♭ (Caplin 2024, p. 121). None is brought back at the opening, or while
+    /// a cadence in the local tonic is open, which is then the only one held.
+    fn brought_back(&self, lead: Option<Lead>, segment: &KeySegment, slices: &[Slice]) -> Locals {
+        let mut back = Locals { none: false, ..Locals::none() };
+        if self.given_up.is_empty() || self.opening || self.cadence_open {
+            return back;
+        }
+        let heard = heard_of(segment, slices);
+        let is_in_play = |key: Key| key.tonic == self.established.tonic || self.locals.has_tonic(key.tonic);
+        for key in self.given_up.iter().filter(|&key| !is_in_play(key)) {
+            if goes_on_in(key, self.established, lead, &heard) {
+                trace::sign((segment.heard.start as usize, heard.index), key, Sign::Return, heard.chord);
+                back = back.union(Locals::one(Some(key), Tonicized::AtApplied));
+            }
+        }
+        back
+    }
+
+    /// Returns the keys in play once every history has given up `keys` for the key `to`: the key `to` is established
+    /// where one of them was.
+    pub fn giving_up(self, keys: KeySet, to: Key) -> KeyPlay {
+        if self.opening || !keys.iter().any(|key| key == self.established) {
+            return self;
+        }
+        let locals = if self.locals.has_tonic(to.tonic) { Locals::none() } else { self.locals };
+        KeyPlay { established: to, locals, cadence_open: false, ..self }
+    }
+
+    /// Returns the keys in play once the events of `segment` are heard: those each possibility leaves (`One::after`), held as
+    /// one set. A cadence in one of the local tonics settles it, and only that one is held on: for a listener who held
     /// another, the cadence in a third key ends the other's span (docs/design/listener-state.md, "Another key in
     /// play").
-    pub fn after(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
+    fn after_events(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
         let KeyPlay { established, opening, cadence_open, lead, .. } = self;
         let one = |(in_play, tonicized)| {
             One { established, in_play, opening, cadence_open, lead, tonicized }.after(segment, slices)
@@ -255,7 +279,9 @@ impl KeyPlay {
         };
         let mut each = self.locals.each().map(settled);
         let first = each.next().unwrap_or(self);
-        each.fold(first, |play, other| KeyPlay { locals: play.locals.union(other.locals), ..play })
+        let play =
+            each.fold(first, |play, other| KeyPlay { locals: play.locals.union(other.locals), ..play });
+        KeyPlay { given_up: self.given_up, ..play }
     }
 
     /// Reports whether the key's tonic is the tonic of a key in play.
@@ -267,7 +293,8 @@ impl KeyPlay {
 impl One {
     fn play(&self) -> KeyPlay {
         let One { established, in_play, opening, cadence_open, lead, tonicized } = *self;
-        KeyPlay { established, locals: Locals::one(in_play, tonicized), opening, cadence_open, lead }
+        let locals = Locals::one(in_play, tonicized);
+        KeyPlay { established, locals, opening, cadence_open, lead, given_up: KeySet::default() }
     }
 }
 
@@ -291,10 +318,9 @@ impl One {
     /// began is no part of the state (docs/design/listener-state.md, "What a state needs to hold"), so two
     /// listeners who hold the same state hear the next slice alike.
     fn after(self, segment: &KeySegment, slices: &[Slice]) -> One {
-        let (chord, bass, members) =
-            (segment.heard.chord, segment.heard.bass_tpc(), segment.heard.members_heard);
-        let (start, at) = (segment.heard.start as usize, slice_reached(segment, slices));
-        let heard = Heard { chord, members, bass, slices, index: at };
+        let heard = heard_of(segment, slices);
+        let Heard { chord, bass, members, index: at, .. } = heard;
+        let start = segment.heard.start as usize;
         let before = self.settle(slices, at, start).past_applied(at == start, slices, at);
         let mut play = One { lead: lead_of(chord, bass, members), ..before };
         let settled = settles(before.lead, &heard, before.established);
@@ -496,6 +522,12 @@ fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
 /// key in play, not as a tonicized chord (decision 8).
 fn is_relative_major(key: Key, held: Key) -> bool {
     held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major)
+}
+
+/// Returns the segment's chord as heard at the slice it has reached, with the members heard so far.
+fn heard_of<'a>(segment: &KeySegment, slices: &'a [Slice]) -> Heard<'a> {
+    let (chord, members, bass) = (segment.heard.chord, segment.heard.members_heard, segment.heard.bass_tpc());
+    Heard { chord, members, bass, slices, index: slice_reached(segment, slices) }
 }
 
 /// Returns the slice the segment has reached: the last slice that begins within it.
