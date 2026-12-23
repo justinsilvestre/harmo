@@ -87,7 +87,8 @@ pub const MELODIC_CLOSURE: ReaderRule = ReaderRule {
               or suspension in the melody, or when the upper voices arrive as suspensions over the tonic \
               bass, the pitch on which they resolve within what the listener has heard ahead decides. \
               Where the melody rests as the tonic arrives and enters within what the listener has heard \
-              ahead, the notes above it accompany it, and the melody's pitches decide in the same way.",
+              ahead, the notes above it accompany it, and the melody's pitches decide in the same way. \
+              Where the final chord is broken upward from its bass alone, the top of the rise decides.",
     citations: &[
         Citation { source: CAPLIN_2024, locator: "p. 56 (the PAC is complete when the soprano reaches 1̂)" },
         Citation {
@@ -97,6 +98,10 @@ pub const MELODIC_CLOSURE: ReaderRule = ReaderRule {
         Citation {
             source: CAPLIN_2024,
             locator: "p. 31 (melodic closure frequently occurs somewhat after the final cadential harmony appears, usually as a result of suspension resolutions)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 390 (Bach, Prelude in C, WTC I, m. 11, whose chord is broken upward: a Prinner cadence, a kind of IAC)",
         },
         Citation {
             source: CAPLIN_2024,

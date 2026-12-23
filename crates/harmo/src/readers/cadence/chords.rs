@@ -5,7 +5,7 @@ use crate::engine::bass::Bass;
 use crate::engine::model::{ChordSegment, KeySegment};
 use crate::pitch::Tpc;
 use crate::score::slicing::{Slice, SliceNote};
-use crate::theory::chord::Quality;
+use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Degree, Key};
 
 /// A major third above a pitch, on the line of fifths.
@@ -97,11 +97,17 @@ pub fn is_perfect(slices: &[Slice], arrival: &KeySegment, key: Key) -> bool {
 /// belongs to the tonic triad, or else, as with an appoggiatura or suspension in the melody, the first
 /// tonic-triad member that the upper voice reaches within the segment and the resolution window. The upper
 /// voice is the highest note sounding, except where the melody voice rests as the segment begins and enters
-/// within that window: the notes above it then accompany it, and the melody is read instead.
+/// within that window: the notes above it then accompany it, and the melody is read instead. A chord broken upward
+/// from its bass alone brings its upper voice at the top of the rise (`top_of_broken_chord`), however soon the reading
+/// hears another chord.
 pub(super) fn closing_soprano(slices: &[Slice], arrival: &KeySegment, key: Key) -> Option<Tpc> {
     let onset = arrival.heard.start as usize;
     let end = slices[onset].start + arrival.heard.duration.min(HEARD_AHEAD);
     let window = || slices[onset..].iter().take_while(move |s| s.start < end - 1e-6);
+    let ahead = slices[onset..].iter().take_while(|s| s.start < slices[onset].start + HEARD_AHEAD - 1e-6);
+    if let Some(top) = top_of_broken_chord(ahead, arrival.heard.chord) {
+        return Some(top);
+    }
     let enters_late = melody(&slices[onset]).is_none() && window().any(|s| melody(s).is_some());
     let voice: fn(&Slice) -> Option<Tpc> = if enters_late { melody } else { soprano };
     let mut line = window().filter_map(voice);
@@ -111,6 +117,23 @@ pub(super) fn closing_soprano(slices: &[Slice], arrival: &KeySegment, key: Key) 
         return Some(first);
     }
     line.find(|tpc| triad.contains(tpc)).or(Some(first))
+}
+
+/// Returns the top note of a chord broken upward from its bass: at least three of the chord's notes, struck one at a
+/// time from the first slice on, each higher than the one before, and the first of them sounding alone.
+fn top_of_broken_chord<'a>(slices: impl Iterator<Item = &'a Slice>, chord: Chord) -> Option<Tpc> {
+    let mut rise: Vec<&SliceNote> = Vec::new();
+    for slice in slices {
+        let mut struck = slice.notes.iter().filter(|note| note.attacked);
+        let (Some(note), None) = (struck.next(), struck.next()) else { break };
+        let is_alone = !rise.is_empty() || slice.notes.len() == 1;
+        let is_higher = rise.last().is_none_or(|last| note.midi > last.midi);
+        if !is_alone || !is_higher || chord.member_index_enharmonic(note.tpc).is_none() {
+            break;
+        }
+        rise.push(note);
+    }
+    (rise.len() >= 3).then(|| rise[rise.len() - 1].tpc)
 }
 
 /// Returns the spelling of the highest note of the melody voice sounding in the slice.
