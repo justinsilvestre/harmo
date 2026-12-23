@@ -14,7 +14,7 @@ export interface Unoffered {
    * Why a held reading is left out: the notes do not support its chord, its chord is offered otherwise,
    * the list is full, or a filter.
    */
-  left_out_by?: "evidence" | "named" | "count" | "filter";
+  left_out_by?: "evidence" | "figure" | "named" | "count" | "filter";
   /** For a reading the filter leaves out, the member of its chord that has not sounded yet. */
   unheard?: "root" | "seventh";
   /** Where the reading was dropped, for a reading held for the moment and not offered. */
@@ -94,13 +94,15 @@ function standingSentence(
   const why =
     unoffered.left_out_by === "evidence"
       ? "The notes heard do not support its chord: its root, third or seventh does not sound, the bass it names does not sound lowest, or another chord fits the notes better."
-      : unoffered.left_out_by === "named"
-        ? "The notes support its chord, but such a chord is offered once, named in a key already offered or in a key that the recent notes favour as much as any."
-        : unoffered.left_out_by === "count"
-          ? `The ${count} places of the list are taken by other readings.`
-          : unoffered.unheard === "root"
-            ? "It names a seventh chord whose root has not sounded yet, and such a reading is left out."
-            : "It names a seventh chord whose seventh has not sounded yet, and such a reading is left out.";
+      : unoffered.left_out_by === "figure"
+        ? "The note in its bass is only one note of a broken chord, struck off the beat, and the chord is offered over the lowest bass it has had."
+        : unoffered.left_out_by === "named"
+          ? "The notes support its chord, but such a chord is offered once, named in a key already offered or in a key that the recent notes favour as much as any."
+          : unoffered.left_out_by === "count"
+            ? `The ${count} places of the list are taken by other readings.`
+            : unoffered.unheard === "root"
+              ? "It names a seventh chord whose root has not sounded yet, and such a reading is left out."
+              : "It names a seventh chord whose seventh has not sounded yet, and such a reading is left out.";
   return said(`Heard as ${name}, the chord is held but not offered. ${why}`);
 }
 

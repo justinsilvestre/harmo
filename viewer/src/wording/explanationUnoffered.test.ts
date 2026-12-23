@@ -43,6 +43,10 @@ test("a held reading whose chord the notes do not support says so", () => {
   );
 });
 
+test("a held inversion that only a note of a broken chord makes says so", () => {
+  expect(texts(held({ left_out_by: "figure" }))[0]).toContain("only one note of a broken chord");
+});
+
 test("a dropped reading says where the listener let it go", () => {
   const dropped = { time: 8, measure: "3" };
   expect(texts(held({ status: "dropped", dropped }))[0]).toBe(

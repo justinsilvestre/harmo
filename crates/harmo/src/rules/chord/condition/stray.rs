@@ -56,6 +56,8 @@ pub enum Why {
     /// It is one of three or more notes outside the chord that do not resolve within it, where the notes state another
     /// chord (decision 50).
     HarmonyOfTheirOwn,
+    /// It is the bass that gives the chord its inversion, and only a note of a broken chord over a lower bass (decision 53).
+    FigureNote,
 }
 
 /// Returns the note sounding at slice `now` that keeps `chord`, begun at slice `start` and ending at slice `end`, from

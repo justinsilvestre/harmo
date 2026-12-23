@@ -11,6 +11,7 @@ use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::{chord_has_evidence, states_no_chord};
 use harmo::offers::offer::filter::{Candidate, Unheard, left_out_for};
 use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offer::pool::chord_bass::Basses;
 use harmo::offers::offered::holders::offered_holders;
 use harmo::output::analysis::ReadingOutput;
 use harmo::output::offers::{JointOfferOutput, OfferContext, OffersOutput, offers_output};
@@ -41,8 +42,8 @@ pub struct MomentOutput {
 pub struct UnofferedOutput {
     /// `held` when the search holds it when the readings are offered, `never_held` when no hypothesis does.
     pub status: &'static str,
-    /// For a held reading, why it is left out: `evidence` (the notes do not support its chord), `count` or
-    /// `filter`.
+    /// For a held reading, why it is left out: `evidence` (the notes do not support its chord), `figure` (its bass is
+    /// only a note of a broken chord), `count` or `filter`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub left_out_by: Option<&'static str>,
     /// For a reading the filter leaves out, the member of its chord not yet heard: `root` or `seventh`.
@@ -58,6 +59,18 @@ impl UnofferedOutput {
     pub fn status(status: &'static str) -> UnofferedOutput {
         UnofferedOutput { status, left_out_by: None, unheard: None, never_held: None }
     }
+}
+
+/// Reports whether the bass of a reading is only a note of a broken chord (`Basses::figure_note`).
+fn is_over_figure_note(heard: &Heard, holder: KeyHypothesisId, label: Label) -> bool {
+    let Some(segment) = heard.segment_at(holder, heard.now()) else { return false };
+    let basses = Basses::of(
+        &heard.slices()[..=heard.last()],
+        heard.now(),
+        label.chord(),
+        segment.heard.start as usize,
+    );
+    basses.figure_note(label.bass()).is_some()
 }
 
 /// What reading the moment's readings are read from.
@@ -108,16 +121,15 @@ impl Moment<'_> {
         let offered = offered_holders(&heard, &pool, &config.offers);
         let by_evidence = !states_no_chord(&heard);
         let has_evidence = |label: Label| chord_has_evidence(&heard, holder, &label);
-        let left_out_by =
-            if by_evidence && heard.reading_at(holder, self.at).is_some_and(|l| !has_evidence(l)) {
-                "evidence"
-            } else {
-                "filter"
-            };
         let unheard = heard.reading_at(holder, self.at).and_then(|label| {
             let candidate = Candidate { hypothesis: holder, label: &label, at: self.at };
             left_out_for(&heard, config.offers.offer_filter, &candidate, &offered)
         });
+        let left_out_by = match heard.reading_at(holder, self.at) {
+            Some(label) if by_evidence && !has_evidence(label) => "evidence",
+            Some(label) if unheard.is_none() && is_over_figure_note(&heard, holder, label) => "figure",
+            _ => "filter",
+        };
         Some(UnofferedOutput {
             left_out_by: Some(left_out_by),
             unheard: unheard.map(|member| match member {

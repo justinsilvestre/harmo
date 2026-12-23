@@ -63,11 +63,17 @@ function soundsOnBeat(sounding: Sounding, name: string): boolean {
   return sounding.notes.some((note) => pitchClass(note) === pitchClass(name));
 }
 
-/** Says what the chord a reading names has that the notes do not give, and what the notes give that it has not. */
-function shortfallWords(sounding: Sounding): string {
+/**
+ * Says what the chord a reading names has that the notes do not give, and what the notes give that it has not. The bass
+ * the chord was struck with, `struckBass`, has been heard though it no longer sounds.
+ */
+function shortfallWords(sounding: Sounding, struckBass: string | undefined): string {
   const lacking = listWords(sounding.missing.map(noteWords));
   const strays = listWords(sounding.outside.map(noteWords));
-  const lackingClause = `its ${lacking} ${sounding.missing.length === 1 ? "does" : "do"} not sound and ${sounding.missing.length === 1 ? "is" : "are"} only implied`;
+  const isBassLeft = sounding.missing.length === 1 && sounding.missing[0] === struckBass;
+  const lackingClause = isBassLeft
+    ? `its ${lacking}, heard earlier, no longer sounds`
+    : `its ${lacking} ${sounding.missing.length === 1 ? "does" : "do"} not sound and ${sounding.missing.length === 1 ? "is" : "are"} only implied`;
   const strayClause = `the ${strays} that ${sounding.outside.length === 1 ? "sounds is" : "sound are"} not part of it`;
   if (sounding.missing.length > 0 && sounding.outside.length > 0) {
     return `${lackingClause}, and ${strayClause}`;
@@ -92,7 +98,7 @@ function hearingSentence(input: ExplanationInput, offer: number): Sentence {
   const exact = sounding.missing.length === 0 && sounding.outside.length === 0;
   const text = exact
     ? `${heard}, the notes form ${chord}.`
-    : `${heard}, the chord is ${chord}; ${shortfallWords(sounding)}.`;
+    : `${heard}, the chord is ${chord}; ${shortfallWords(sounding, bassNote && pitchName(bassNote.name))}.`;
   return { ...sentence(text, bass), sources: [...bass.map((l) => l.source), source] };
 }
 

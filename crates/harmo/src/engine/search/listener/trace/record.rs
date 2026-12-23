@@ -247,6 +247,8 @@ pub struct OfferEntry {
     /// Whether it is offered as a chord that the notes of the moment leave open, since every reading they bear out leaves
     /// one of them outside its chord.
     pub is_left_open: bool,
+    /// Whether it is offered over the bass that led its chord, which is not the bass heard at the moment.
+    pub is_led_by_bass: bool,
     /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
     pub lacks_member: Option<bool>,
 }

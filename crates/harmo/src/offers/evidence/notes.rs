@@ -4,6 +4,7 @@
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::offer::pool::chord_bass::Basses;
 use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
 use crate::score::slicing::Slice;
@@ -114,7 +115,8 @@ impl MomentNotes {
     /// moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded before it, with
     /// its lowest note as the bass, are what is heard there. The bass of an accompaniment figure over the chord, the
     /// member of it lowest in register among the notes sounding lowest in the moment's beat, is heard as its bass
-    /// throughout the beat (`member_bass::lowest_in_span`; decision 25). A reading that named the
+    /// throughout the beat (`member_bass::lowest_in_span`; decision 25), and so is the note that led a broken chord, while
+    /// the chord lasts (`chord_bass`; decision 52). A reading that named the
     /// chord as it stood before its bass, third or seventh sounded names a reading that the notes have since
     /// sharpened past, and so has left play (principle 4). How well the chord fits the notes beside other chords decides nothing: which chord the notes
     /// identify is likelier is a tendency (Temperley 2001, p. 153).
@@ -148,7 +150,13 @@ impl MomentNotes {
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
+        let is_led_by_bass = || {
+            let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
+            let basses = own.map(|(start, _)| Basses::of(slices, now, label.chord(), start));
+            basses.is_some_and(|basses| basses.is_still_heard(slices, now, label.chord(), label.bass()))
+        };
         self.is_bass_or_member_heard(heard, label, member) && spans.into_iter().flatten().any(is_identified)
+            || is_led_by_bass()
     }
 
     /// Reports whether the bass of a reading whose chord began at slice `start` is borne out as `bear_out_past` asks: it is
@@ -267,7 +275,7 @@ fn set_of(chord: Chord) -> PcSet {
 /// its fifth unless that is the perfect fifth, the one member that may be left out (Kostka, Payne and Almén 2023,
 /// pp. 82, 121). An augmented triad without its raised fifth sounds as the major triad on its root, and a
 /// diminished triad without its diminished fifth as the minor triad, so that E–G is no diminished triad on E.
-fn identifying_members_sound(chord: Chord, classes: PcSet) -> bool {
+pub fn identifying_members_sound(chord: Chord, classes: PcSet) -> bool {
     let root = pitch_class(chord.root);
     let is_perfect_fifth = |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
     let sounds = |tpc: Tpc| classes & 1 << pitch_class(tpc) != 0;
@@ -275,7 +283,7 @@ fn identifying_members_sound(chord: Chord, classes: PcSet) -> bool {
 }
 
 /// The pitch classes sounding from slice `first` to slice `last`.
-fn classes_of(slices: &[Slice], (first, last): (usize, usize)) -> PcSet {
+pub fn classes_of(slices: &[Slice], (first, last): (usize, usize)) -> PcSet {
     slices[first..=last]
         .iter()
         .flat_map(|slice| slice.notes.iter())

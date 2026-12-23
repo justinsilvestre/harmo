@@ -11,11 +11,13 @@ use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::label::Label;
+use chord_bass::Basses;
 pub use futures::{ChordEnd, Futures};
 pub use shared::SharedPools;
 use std::rc::Rc;
 use std::sync::Arc;
 
+pub mod chord_bass;
 pub mod futures;
 mod key_in_play;
 pub mod member_bass;
@@ -146,6 +148,35 @@ fn add_harmonies_outside(
         let note = sounding::harmony_of_their_own(outside);
         *stray = stray.or(note.map(|note| Stray { onset: heard.now(), note, why: Why::HarmonyOfTheirOwn }));
     }
+}
+
+/// Returns, for each reading that stands, the note that keeps it from the moment as an inversion that only a note of a
+/// broken chord makes (`Basses::figure_note`; decision 53), where the same chord stands in the same key over the lowest bass it
+/// has had. The other notes of a left hand's figure "are not part of the bass line, so we would not consider these notes to be
+/// creating inversions at all" (Kostka, Payne and Almén 2023, p. 115). `standing` says which spans of each reading stand.
+fn over_figure_notes(heard: &Heard, entries: &[Reading], standing: &[Vec<bool>]) -> Vec<Option<Stray>> {
+    let mut starts: FastHashMap<Chord, usize> = FastHashMap::default();
+    let mut labels: Vec<Label> = Vec::new();
+    for (entry, spans) in entries.iter().zip(standing) {
+        let began = entry.spans.iter().zip(spans).filter(|(_, stands)| **stands).map(|(span, _)| span.start);
+        if let Some(began) = began.min() {
+            let start = starts.entry(entry.label.chord()).or_insert(began);
+            *start = (*start).min(began);
+            labels.push(entry.label);
+        }
+    }
+    let slices = &heard.slices()[..=heard.last()];
+    let basses_of = |(chord, start)| (chord, Basses::of(slices, heard.now(), chord, start));
+    let basses: FastHashMap<Chord, Basses> = starts.into_iter().map(basses_of).collect();
+    let figure_note = |label: Label| {
+        let basses = basses.get(&label.chord())?;
+        let (onset, note) = basses.figure_note(label.bass())?;
+        let is_led = |other: &Label| {
+            other.key == label.key && other.chord() == label.chord() && basses.is_lowest(other.bass())
+        };
+        labels.iter().any(is_led).then_some(Stray { onset, note, why: Why::FigureNote })
+    };
+    entries.iter().map(|entry| figure_note(entry.label)).collect()
 }
 
 /// Returns, for each span of each reading, whether the chord is one the notes sounding at the moment leave open
@@ -311,6 +342,7 @@ impl OfferPool {
     /// another chord (`stray_note`), unless that would leave no reading that the notes bear out. Its history goes on, and
     /// hears in its key the chord that the notes state there (`named_in_keys_held`). Where none that stands
     /// accounts for the notes of the moment, the chords that those notes leave open stand beside them (`left_open`).
+    /// Nor does an inversion stand that only a note of a broken chord makes (`over_figure_notes`).
     /// A reading whose key is not in play by the report point is a common chord named before a sign that has not come
     /// (`key_in_play`; decision 6), and is left out as well; with futures, the key must be in play
     /// on a future along which the chord is borne out, not on another.
@@ -350,12 +382,19 @@ impl OfferPool {
             true => named_in_keys_held(heard, &entries, (&borne, &unstrayed)),
             false => Vec::new(),
         };
-        let borne = if strays_tell { unstrayed } else { borne };
+        let mut borne = if strays_tell { unstrayed } else { borne };
+        let figure_notes = over_figure_notes(heard, &entries, &borne);
+        for (spans, _) in borne.iter_mut().zip(&figure_notes).filter(|(_, note)| note.is_some()) {
+            spans.fill(false);
+        }
         let any_borne_out = borne.iter().flatten().any(|&borne| borne);
         self.none_borne_out = !any_borne_out;
         let open = left_open((heard, &notes), (&entries, &unresolved), (&borne, &in_play), &strays);
         if crate::engine::search::listener::trace::is_on() {
-            for (((entry, in_play), strays), open) in entries.iter().zip(&in_play).zip(&strays).zip(&open) {
+            let withheld = strays.iter().zip(&figure_notes).zip(&open);
+            for ((entry, in_play), ((strays, figure_note), open)) in
+                entries.iter().zip(&in_play).zip(withheld)
+            {
                 let span = |(span, &in_play): (&Span, &bool)| {
                     (span.start, span.end, in_play, is_borne_out(entry.label, (span.start, span.end)))
                 };
@@ -365,8 +404,14 @@ impl OfferPool {
                     entry.label,
                     spans,
                     any_borne_out,
-                    if strays_tell { strays.iter().flatten().next().copied() } else { None },
-                    any_borne_out && open.contains(&true),
+                    strays.iter().flatten().next().copied().filter(|_| strays_tell).or(*figure_note),
+                    (
+                        any_borne_out && open.contains(&true),
+                        !entry
+                            .spans
+                            .iter()
+                            .any(|span| notes.is_bass_borne_out(heard, &entry.label, span.start)),
+                    ),
                 );
             }
         }
