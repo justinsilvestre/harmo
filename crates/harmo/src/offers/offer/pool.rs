@@ -2,6 +2,7 @@
 
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
+use crate::engine::search::listener::trace::BassHeard;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::{MomentNotes, chord_span};
@@ -23,6 +24,7 @@ mod key_in_play;
 pub mod member_bass;
 mod shared;
 mod sounding;
+pub mod tonic_pedal;
 
 /// Whether diagnosis is on: `HARMO_OFFER_CLASSES` is set.
 fn diagnosing() -> bool {
@@ -108,6 +110,32 @@ fn named_in_keys_held(
         }
     }
     named
+}
+
+/// Returns what stands for the bass of a reading at the moment, for the trace.
+fn bass_heard((heard, notes): (&Heard, &MomentNotes), entry: &Reading) -> BassHeard {
+    let is_over_pedal =
+        |span: &Span| tonic_pedal::is_under(heard.slices(), (span.start, heard.now()), &entry.label);
+    if entry.spans.iter().any(is_over_pedal) {
+        BassHeard::TonicPedal
+    } else if entry.spans.iter().any(|span| notes.is_bass_borne_out(heard, &entry.label, span.start)) {
+        BassHeard::AtMoment
+    } else {
+        BassHeard::LedChord
+    }
+}
+
+/// Names each chord heard above a tonic pedal in root position: "inversions above the pedal point are not indicated" (Kostka,
+/// Payne and Almén 2023, p. 210), since the search can only name such a chord over its lowest note above the pedal.
+fn write_without_inversion_over_pedals(heard: &Heard, entries: &mut [Reading]) {
+    let is_over_pedal = |entry: &Reading| {
+        let is_under =
+            |span: &Span| tonic_pedal::is_under(heard.slices(), (span.start, heard.now()), &entry.label);
+        entry.spans.iter().any(is_under)
+    };
+    for entry in entries.iter_mut().filter(|entry| is_over_pedal(entry)) {
+        entry.label.inversion = 0;
+    }
 }
 
 /// For each span of a reading, the notes sounding at the moment outside its chord that do not resolve within it
@@ -348,10 +376,11 @@ impl OfferPool {
     /// on a future along which the chord is borne out, not on another.
     fn leave_out_pasts_sharpened(&mut self, heard: &Heard) {
         let notes = MomentNotes::of(heard);
-        let entries = match self.futures.as_ref() {
+        let mut entries = match self.futures.as_ref() {
             Some(futures) => self.readings_along(heard, futures),
             None => self.own_readings(heard),
         };
+        write_without_inversion_over_pedals(heard, &mut entries);
         let mut judged: FastHashMap<(usize, usize, Label), bool> = FastHashMap::default();
         let mut is_borne_out = |label: Label, (start, end): (usize, usize)| {
             *judged
@@ -405,13 +434,7 @@ impl OfferPool {
                     spans,
                     any_borne_out,
                     strays.iter().flatten().next().copied().filter(|_| strays_tell).or(*figure_note),
-                    (
-                        any_borne_out && open.contains(&true),
-                        !entry
-                            .spans
-                            .iter()
-                            .any(|span| notes.is_bass_borne_out(heard, &entry.label, span.start)),
-                    ),
+                    (any_borne_out && open.contains(&true), bass_heard((heard, &notes), entry)),
                 );
             }
         }

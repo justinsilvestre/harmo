@@ -7,7 +7,7 @@ use super::words::{self, Music, cited, code, line, listed, reading, reading_over
 use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
 use harmo::engine::search::listener::trace::{
-    Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
+    BassHeard, Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
 };
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
@@ -1539,7 +1539,15 @@ fn offer_clause(
             ),
             words::stated(c::LEFT_OPEN),
         ),
-        Some(true) if is_led_by_bass(record) => (
+        Some(true) if stands_on(record, BassHeard::TonicPedal) => (
+            format!(
+                "the notes above the bass at {at} state its chord, {}, while the bass stays on the tonic, {}, as a pedal point",
+                listed(&notes),
+                words::pitch(label.key.tonic)
+            ),
+            words::stated(c::TONIC_PEDAL),
+        ),
+        Some(true) if stands_on(record, BassHeard::LedChord) => (
             format!(
                 "its chord still lasts over {}, the lowest bass it has had, struck on as strong a beat as any since, though that \
                  note no longer sounds lowest at {at}",
@@ -1580,11 +1588,11 @@ fn offer_clause(
     }
 }
 
-/// Whether the reading is offered over the bass that led its chord, which is not the bass heard at the moment.
-fn is_led_by_bass(record: &Record) -> bool {
+/// Whether the reading is offered with `bass` standing for the bass of its chord.
+fn stands_on(record: &Record, bass: BassHeard) -> bool {
     let stands = |spans: &[(usize, usize, bool, bool)]| spans.iter().any(|span| span.2 && span.3);
     let mut entries = record.offer_entries.iter().filter(|entry| entry.label == record.target.reading);
-    entries.any(|entry| entry.is_led_by_bass && stands(&entry.spans))
+    entries.any(|entry| entry.bass == bass && stands(&entry.spans))
 }
 
 /// Where the notes that identify the reading's chord sound, as the offering judged it: at the moment's slice where they
@@ -1872,7 +1880,8 @@ fn offered_reading(
             quiet.push(match record.and_then(|r| r.any_borne_out) {
                 _ if record.is_some_and(is_left_open) => c::LEFT_OPEN,
                 Some(false) => c::NONE_BORNE_OUT,
-                Some(true) if record.is_some_and(is_led_by_bass) => c::LED_BY_BASS,
+                Some(true) if record.is_some_and(|r| stands_on(r, BassHeard::TonicPedal)) => c::TONIC_PEDAL,
+                Some(true) if record.is_some_and(|r| stands_on(r, BassHeard::LedChord)) => c::LED_BY_BASS,
                 _ => c::BORNE_OUT,
             });
             clauses.push(held.unwrap_or_else(|| format!("still offered{at}")));

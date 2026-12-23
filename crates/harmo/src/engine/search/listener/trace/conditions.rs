@@ -100,6 +100,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         }
         Basis::Decision(52) => "the rule that a broken chord keeps the bass that led it",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
+        Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -583,6 +584,15 @@ pub const LED_BY_BASS: Condition = condition(
     Basis::Decision(52),
     Some("KPA pp. 115, 134"),
     "offer::pool::chord_bass",
+);
+
+/// A reading is offered above a tonic pedal, none of its chord's notes being the bass.
+pub const TONIC_PEDAL: Condition = condition(
+    "a dominant seventh or leading-tone chord that the notes above a bass staying on the tonic state whole is heard above that \
+     pedal point, beside the tonic chord that the pedal stands for, and written without inversion",
+    Basis::Decision(54),
+    Some("KPA p. 210; ASC pp. 407, 419"),
+    "offer::pool::tonic_pedal",
 );
 
 /// A reading is left out as an inversion that only a note of a broken chord makes.

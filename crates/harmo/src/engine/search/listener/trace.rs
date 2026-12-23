@@ -31,8 +31,8 @@ use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 pub use record::{
-    Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward, Opening, Proposal,
-    Record, Settle, SignHeard, Standing, Target, Tried,
+    BassHeard, Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward,
+    Opening, Proposal, Record, Settle, SignHeard, Standing, Target, Tried,
 };
 use std::cell::{Cell, RefCell};
 
@@ -460,14 +460,14 @@ pub fn confirmed(at: usize, key: Key) {
 /// Records what the offering found of a reading of the moment `now` in the reading's key and chord: the spans of its
 /// chord, each with whether its key is in play there and whether the notes bear it out, and whether the notes bear out
 /// any reading of the moment at all, the note that keeps it from the moment, if any, whether the notes of the moment leave
-/// its chord open, and whether it is offered over the bass that led its chord rather than the bass heard at the moment.
+/// its chord open, and what stands for the bass of its chord.
 pub fn offer_entry(
     now: usize,
     label: Label,
     spans: Vec<(usize, usize, bool, bool)>,
     any_borne_out: bool,
     stray: Option<Stray>,
-    (is_left_open, is_led_by_bass): (bool, bool),
+    (is_left_open, bass): (bool, BassHeard),
 ) {
     with_record(|record| {
         if now == record.target.at && record.target.holds_chord(&label) {
@@ -477,7 +477,7 @@ pub fn offer_entry(
                 spans: spans.clone(),
                 stray,
                 is_left_open,
-                is_led_by_bass,
+                bass,
                 lacks_member: None,
             });
         }
@@ -498,7 +498,7 @@ pub fn offer_lacks(now: usize, label: Label, lacks: bool) {
                 spans: Vec::new(),
                 stray: None,
                 is_left_open: false,
-                is_led_by_bass: false,
+                bass: BassHeard::AtMoment,
                 lacks_member: Some(lacks),
             }),
         }

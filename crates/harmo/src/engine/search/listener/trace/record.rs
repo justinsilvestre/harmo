@@ -235,6 +235,17 @@ pub enum LocalLeft {
 /// why it left each of them that left it there.
 pub type LeftAt = (usize, Vec<LocalLeft>);
 
+/// What stands for the bass of a chord at a moment.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BassHeard {
+    /// Its bass is the bass heard, or a member of the chord heard below it since the chord began.
+    AtMoment,
+    /// The note that led the chord, though it no longer sounds (decision 52).
+    LedChord,
+    /// None of its notes: a tonic pedal sounds below it (decision 54).
+    TonicPedal,
+}
+
 /// What the offering found of a reading of the moment in the reading's key and chord.
 #[derive(Clone, Debug)]
 pub struct OfferEntry {
@@ -247,8 +258,8 @@ pub struct OfferEntry {
     /// Whether it is offered as a chord that the notes of the moment leave open, since every reading they bear out leaves
     /// one of them outside its chord.
     pub is_left_open: bool,
-    /// Whether it is offered over the bass that led its chord, which is not the bass heard at the moment.
-    pub is_led_by_bass: bool,
+    /// What stands for the bass of its chord at the moment.
+    pub bass: BassHeard,
     /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
     pub lacks_member: Option<bool>,
 }

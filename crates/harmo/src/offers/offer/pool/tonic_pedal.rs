@@ -1,0 +1,128 @@
+//! A leading chord above a tonic pedal (decision 54 of docs/design/listener-state.md). A pedal point "begins as a chord tone,
+//! then becomes an NCT as the harmonies around it change", and the chords above a tonic pedal are analysed, though the pedal
+//! represents the tonic harmony all the while (Kostka, Payne and Almén 2023, p. 210). "The progression I–IV–V7–I is
+//! particularly frequent over a tonic pedal", and vii°7 often takes the place of the V7 (Aldwell, Schachter and Cadwallader
+//! 2019, pp. 407, 419). IV holds the tonic; V7 and the leading-tone chords do not, so no note of theirs is heard as the bass.
+
+use super::sounding;
+use crate::engine::model::KeyHypothesisId;
+use crate::heard::Heard;
+use crate::pitch::{Tpc, pitch_class};
+use crate::score::slicing::{Slice, SliceNote};
+use crate::theory::chord::Quality;
+use crate::theory::label::Label;
+
+/// The semitones from the tonic up to the root of the dominant seventh and of the leading-tone chords.
+const DOMINANT: u8 = 7;
+const LEADING_TONE: u8 = 11;
+
+/// Reports whether the chord of a reading, begun at slice `start`, is heard at slice `now` above a tonic pedal. It is the
+/// dominant seventh or a leading-tone chord of the reading's key, the notes above the bass have stated it whole, and the bass
+/// has stayed on the tonic, held or struck again, since before the chord began. It is not so heard where the notes at `now`
+/// state a chord together with the bass.
+pub fn is_under(slices: &[Slice], (start, now): (usize, usize), label: &Label) -> bool {
+    let Some(bass) = slices[now].bass().filter(|bass| above_tonic(label, bass.tpc) == 0) else {
+        return false;
+    };
+    let stays = |at: usize| slices[at].bass().is_some_and(|other| other.midi == bass.midi);
+    let is_stated = |at: usize| {
+        let is_above = |note: &&SliceNote| pitch_class(note.tpc) != pitch_class(bass.tpc);
+        let above: Vec<SliceNote> = slices[at].notes.iter().filter(is_above).copied().collect();
+        sounding::state_a_whole_chord(&above) && sounding::state(&above, label.chord())
+    };
+    is_leading_chord(label)
+        && start > 0
+        && (start - 1..=now).all(stays)
+        && !sounding::state_a_whole_chord(&slices[now].notes)
+        && (start..=now).any(is_stated)
+}
+
+/// Reports whether the chord of a reading that a history gives the moment, begun where that history's chord began, is heard
+/// there above a tonic pedal.
+pub fn is_under_reading(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
+    let start = heard.segment_at(hypothesis, heard.now()).map(|segment| segment.heard.start as usize);
+    start.is_some_and(|start| is_under(heard.slices(), (start, heard.now()), label))
+}
+
+/// Reports whether a reading names the dominant seventh or a leading-tone chord of its key.
+fn is_leading_chord(label: &Label) -> bool {
+    let root = above_tonic(label, label.root);
+    match label.quality {
+        Quality::DominantSeventh => root == DOMINANT,
+        Quality::Diminished | Quality::DiminishedSeventh | Quality::HalfDiminishedSeventh => {
+            root == LEADING_TONE
+        }
+        _ => false,
+    }
+}
+
+/// How many semitones a note lies above the tonic of a reading's key.
+fn above_tonic(label: &Label, tpc: Tpc) -> u8 {
+    (pitch_class(tpc) + 12 - pitch_class(label.key.tonic)) % 12
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::pitch::tpc_from_name;
+    use crate::theory::chord::Chord;
+    use crate::theory::key::{Key, Mode};
+
+    /// Returns slices a quarter note long, each with its notes, lowest first, as names and MIDI numbers.
+    fn slices(specs: &[&[(&str, i32)]]) -> Vec<Slice> {
+        let note = |&(name, midi): &(&str, i32)| SliceNote {
+            tpc: tpc_from_name(name).unwrap(),
+            midi,
+            attacked: true,
+            onset_level: 0,
+            part: 0,
+            voice: 0,
+            melody: false,
+        };
+        let slice = |(at, notes): (usize, &&[(&str, i32)])| Slice {
+            start: at as f64,
+            duration: 1.0,
+            notes: notes.iter().map(note).collect(),
+            measure: 0,
+            metric_level: 2,
+            phrase: 0,
+            key_signature: None,
+            replaces_ending: None,
+        };
+        specs.iter().enumerate().map(slice).collect()
+    }
+
+    /// Whether a chord begun at the second slice is heard above a tonic pedal there, in A major.
+    fn is_above_a(specs: &[&[(&str, i32)]], root: &str, quality: Quality) -> bool {
+        let key = Key { tonic: tpc_from_name("A").unwrap(), mode: Mode::Major };
+        let chord = Chord::new(tpc_from_name(root).unwrap(), quality);
+        let label = Label::new(key, None, chord, chord.root);
+        is_under(&slices(specs), (1, 1), &label)
+    }
+
+    const TONIC: &[(&str, i32)] = &[("A", 57), ("C#", 61), ("E", 64)];
+    const LEADING: &[(&str, i32)] = &[("A", 57), ("D", 62), ("G#", 68), ("B", 71)];
+
+    #[test]
+    fn a_leading_tone_triad_is_heard_above_the_tonic_that_stays() {
+        assert!(is_above_a(&[TONIC, LEADING], "G#", Quality::Diminished));
+    }
+
+    #[test]
+    fn a_tonic_struck_with_the_chord_is_no_pedal() {
+        let dominant: &[(&str, i32)] = &[("E", 52), ("G#", 68), ("B", 71)];
+        assert!(!is_above_a(&[dominant, LEADING], "G#", Quality::Diminished));
+    }
+
+    #[test]
+    fn a_chord_the_notes_do_not_state_whole_is_not_heard() {
+        let thin: &[(&str, i32)] = &[("A", 57), ("D", 62), ("B", 71)];
+        assert!(!is_above_a(&[TONIC, thin], "G#", Quality::Diminished));
+    }
+
+    #[test]
+    fn only_a_leading_chord_of_the_key_is_heard_so() {
+        let supertonic: &[(&str, i32)] = &[("A", 57), ("B", 59), ("D", 62), ("F#", 66)];
+        assert!(!is_above_a(&[TONIC, supertonic], "B", Quality::Minor));
+    }
+}
