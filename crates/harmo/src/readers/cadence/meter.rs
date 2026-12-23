@@ -1,6 +1,6 @@
 //! Where a cadence's chords fall in the meter, as `cadence.arrival_meter` weighs it.
 
-use super::chords::slices_in;
+use super::chords::{MAJOR_THIRD, slices_in};
 use super::restatement::ends_under_fermata;
 use crate::engine::model::KeySegment;
 use crate::rules::chord::cadential::dominant::six_four_bass;
@@ -11,9 +11,6 @@ pub(super) const STRONG_BEAT: u8 = 3;
 
 /// How far past an arrival the listener hears a fermata end, in quarter notes.
 const HEARD_AHEAD: f64 = 2.0;
-
-/// A major third above a pitch, on the line of fifths.
-const MAJOR_THIRD: i32 = 4;
 
 /// Why the meter allows an authentic or deceptive cadence to arrive where it does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

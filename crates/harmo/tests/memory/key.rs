@@ -25,9 +25,10 @@ fn segment(tonic: &str, root: &str, start: u32) -> KeySegment {
 }
 
 /// One slice for each metric level, a bar long and two voices thick, from the third bar of a piece on.
+/// The notes belong to none of the chords, so the bass of each segment decides its position.
 fn slices(metric_levels: &[u8]) -> Vec<Slice> {
     let note = |midi: i32| SliceNote {
-        tpc: tpc_from_name("D").unwrap(),
+        tpc: tpc_from_name("C#").unwrap(),
         midi,
         attacked: true,
         part: 0,

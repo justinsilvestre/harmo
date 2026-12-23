@@ -13,7 +13,7 @@ use crate::engine::model::{ChordSegment, KeySegment, Reading};
 use crate::engine::rule::Citation;
 use crate::pitch::Tpc;
 use crate::readers::cadence::CadenceKind;
-use crate::readers::cadence::chords::{cadential_dominant_key, is_cadential_six_four};
+use crate::readers::cadence::chords::{cadential_dominant_key, is_cadential_six_four, settled_bass};
 use crate::readers::cadence::detector::{Moment, detect};
 use crate::readers::cadence::reader::{GOAL_BARS, NOTHING_HEARD};
 use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
@@ -228,7 +228,7 @@ impl KeyMemory {
         let cadence = heard.or(self.cadence);
         let play = play.unwrap_or_else(|| self.play.after(segment, slices));
         let recent = [self.recent[1], self.recent[2], Some(ChordClosed::of(segment))];
-        KeyMemory { held, open: OpenItems::left_by(segment, self.open.goal), cadence, recent, play }
+        KeyMemory { held, open: OpenItems::left_by(segment, slices, self.open.goal), cadence, recent, play }
     }
 
     /// Returns the cadence that a segment completes, if any: an authentic cadence that the cadence detector hears
@@ -238,7 +238,7 @@ impl KeyMemory {
         if self.open.dominant.is_some() {
             return self.authentic_cadence(segment, slices).map(Completion::AuthenticCadence);
         }
-        let resolved = self.open.six_four.is_some() && cadential_dominant_key(segment).is_some();
+        let resolved = self.open.six_four.is_some() && cadential_dominant_key(segment, slices).is_some();
         resolved.then_some(Completion::CadentialSixFour(start))
     }
 
@@ -355,13 +355,13 @@ impl ChordClosed {
 
 impl OpenItems {
     /// Returns the items that a segment leaves open, given the goal awaited as it opened.
-    pub fn left_by(segment: &KeySegment, awaited: Option<Awaited>) -> OpenItems {
+    pub fn left_by(segment: &KeySegment, slices: &[Slice], awaited: Option<Awaited>) -> OpenItems {
         let start = segment.heard.start;
         let is_six_four = is_tonic(segment) && is_cadential_six_four(segment, segment.function.key);
         OpenItems {
-            dominant: cadential_dominant_key(segment).map(|_| start),
+            dominant: cadential_dominant_key(segment, slices).map(|_| start),
             six_four: is_six_four.then_some(start),
-            goal: Awaited::left_by(segment, awaited),
+            goal: Awaited::left_by(segment, slices, awaited),
         }
     }
 }
@@ -369,7 +369,7 @@ impl OpenItems {
 impl Awaited {
     /// Returns the goal that a segment leaves awaited if it is a dominant chord,
     /// remembered from the first of a run of dominants on its root pointing to the same goal.
-    fn left_by(segment: &KeySegment, awaited: Option<Awaited>) -> Option<Awaited> {
+    fn left_by(segment: &KeySegment, slices: &[Slice], awaited: Option<Awaited>) -> Option<Awaited> {
         if !has_dominant_function(segment) {
             return None;
         }
@@ -377,7 +377,8 @@ impl Awaited {
         let continued = awaited.filter(|a| a.root == root && a.key == key);
         let (at, heard_in) = (continued.map_or(segment.heard.start, |a| a.at), segment.function.key);
         let applied = segment.function.tonicized.is_some();
-        Some(Awaited { at, root, key, heard_in, applied, in_root_position: is_in_root_position(segment) })
+        let in_root_position = settled_bass(segment, slices) == root;
+        Some(Awaited { at, root, key, heard_in, applied, in_root_position })
     }
 }
 
@@ -404,8 +405,4 @@ fn has_dominant_function(segment: &KeySegment) -> bool {
         }
         _ => false,
     }
-}
-
-fn is_in_root_position(segment: &KeySegment) -> bool {
-    segment.heard.bass_tpc() == segment.heard.chord.root
 }

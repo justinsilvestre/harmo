@@ -10,8 +10,25 @@ pub const CADENTIAL_DOMINANT: ReaderRule = ReaderRule {
     id: "cadence.cadential_dominant",
     summary: "An authentic or deceptive cadence needs a penultimate dominant: a major triad or dominant \
               seventh chord on the fifth degree of the key, in root position and not heard as an applied \
-              chord. An inverted dominant gives a prolongation, not a cadence.",
+              chord. An inverted dominant gives a prolongation, not a cadence. The position is that of \
+              the bass on which the dominant settles before the next chord, the last of its notes to sound \
+              in the bass, leaving out the notes of the melody alone and a seventh that the bass passes \
+              through after the root. Where the dominant, with its third, first sounds in inversion, a later \
+              root may only embellish it, and where later bass notes lie only above a root struck before, \
+              they may fill in a broken chord over it; there the bass that the chord is heard over decides.",
     citations: &[
+        Citation {
+            source: CAPLIN_2024,
+            locator: "pp. 59–60 (a passing seventh in the bass leaves the dominant cadential)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "pp. 179–180 (where the dominant begins inverted, a later root embellishes it and makes no cadence)",
+        },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 115 (accompaniment notes that fill in the chord make no inversions); p. 134 (metric placement, duration and register show the structural bass)",
+        },
         Citation {
             source: CAPLIN_2024,
             locator: "p. 23 (the root-position dominant is the linchpin of the cadential progression; an inverted penultimate dominant projects no cadence)",
