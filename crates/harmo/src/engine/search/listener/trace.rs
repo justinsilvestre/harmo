@@ -168,6 +168,12 @@ pub fn note(h: &PendingKeyHypothesis, fate: Fate) {
     with_record(|record| record.noted.push((*h, fate)));
 }
 
+/// Records that the notes of slice `at` fit no chord that an interpretation holds or could hear begin there, so that each
+/// goes on with the chord it held.
+pub fn fits_no_chord(at: usize) {
+    with_record(|record| record.unfitted.push(at));
+}
+
 /// Returns the fate of a hypothesis that the chord conditions drop: the condition that rules its chord out, or, where
 /// none does, the test of a new chord's entry.
 pub fn chord_fate(ruled: Option<Ruled>, line: bool) -> Fate {

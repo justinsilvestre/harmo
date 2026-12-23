@@ -503,10 +503,19 @@ fn held_path(record: &Record, music: Music) -> Vec<String> {
         ));
     }
     steps.extend(sharpened(record, music, start));
+    steps.extend(unfitted(record, music, start));
     // Where the chord begins at the moment, the step of its beginning already says who hears it so there.
     let lead = (start < target.at).then(|| at_moment(record, music));
     steps.extend(after_moment(record, music, lead));
     steps
+}
+
+/// The step where the notes fit no chord that any interpretation holds or could begin, after slice `start`, so that each
+/// goes on with the chord it held: the first such place up to the report point.
+fn unfitted(record: &Record, music: Music, start: usize) -> Option<String> {
+    let heard = start + 1..=record.target.until;
+    let slice = record.unfitted.iter().copied().find(|slice| heard.contains(slice))?;
+    Some(line(&format!("{}: {}", music.where_sounding(slice), c::UNFITTED.says), &c::UNFITTED))
 }
 
 /// The clause at the moment: whether every interpretation or only some hear the reading's chord in its key there, and

@@ -101,6 +101,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(52) => "the rule that a broken chord keeps the bass that led it",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
+        Basis::Decision(58) => "the rule that notes no chord accounts for end no interpretation",
         Basis::Decision(57) => {
             "the rule that a reading may cost no more than a change of key above the cheapest"
         }
@@ -482,6 +483,15 @@ pub const REHEARD: Condition = unnumbered(
      whatever kept the chord from giving way while it could go on",
     Some("Temperley 2001, p. 188"),
     "listener::rehear",
+);
+
+/// Where the notes fit no chord, each interpretation goes on with the chord it holds.
+pub const UNFITTED: Condition = condition(
+    "the notes fit no chord that any interpretation holds or could begin here, so each goes on with the chord it held, \
+     and the notes outside it are taken as ornaments",
+    Basis::Decision(58),
+    Some("Temperley 2001, pp. 153, 188"),
+    "search::evidence::go_on",
 );
 
 /// A chord that sounds as a key comes into play is named in that key from where it began.

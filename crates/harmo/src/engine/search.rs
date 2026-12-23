@@ -111,7 +111,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let moment = Moment { slices, index, layers: &layers };
         let mut pending = search.step(&moment, (held, carried));
         let heard = listener::chord::hear_all(&mut pending, &moment);
-        let (mut kept, ruled) = evidence::hold_by_evidence(&pending, &moment, &heard);
+        let (mut kept, ruled) = evidence::hold_by_evidence(&mut pending, &moment, &heard);
         if listener::watch::is_on() {
             let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
                 let reason = heard.ruled[h.reads.0 as usize];

@@ -1,8 +1,11 @@
 //! Holding hypotheses by evidence: every hypothesis proposed is kept unless the listener state's chord conditions
-//! rule out its chord, or it opens a new chord where the notes do not point away from the chord held.
+//! rule out its chord, or it opens a new chord where the notes do not point away from the chord held. Where that would
+//! leave none, each chord held goes on (`go_on`).
 
+use crate::engine::chord::listening::ChordListening;
 use crate::engine::moment::Moment;
 use crate::engine::search::listener::chord::ChordsHeard;
+use crate::engine::search::listener::trace;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 
 /// How many pending hypotheses each test ruled out at a slice.
@@ -18,7 +21,7 @@ pub struct RuledOut {
 /// and that opens no new chord where the notes do not point away from the chord held.
 /// Also returns how many each test ruled out.
 pub fn hold_by_evidence(
-    pending: &Pending,
+    pending: &mut Pending,
     moment: &Moment,
     heard: &ChordsHeard,
 ) -> (Vec<PendingKeyHypothesis>, RuledOut) {
@@ -38,15 +41,33 @@ pub fn hold_by_evidence(
             kept.push(*h);
         }
     }
+    if kept.is_empty() {
+        kept = go_on(pending, moment);
+        ruled.contradicted -= kept.len();
+    }
     if std::env::var_os("HARMO_EVIDENCE_TRACE").is_some() {
-        trace(pending, moment, &kept);
+        print_kept(pending, moment, &kept);
     }
     (kept, ruled)
 }
 
+/// Returns every hypothesis held, going on with its chord through the moment's slice, where the notes fit no chord that
+/// any of them holds or could hear begin there (docs/design/listener-state.md, decision 58). The notes outside the chord
+/// are taken as ornaments, as "any pitch may be treated as ornamental" (Temperley 2001, p. 153), so none of them is left
+/// waiting to resolve. There is none at the first chord of the piece.
+fn go_on(pending: &mut Pending, moment: &Moment) -> Vec<PendingKeyHypothesis> {
+    let goes_on = |start: u32| (start as usize) < moment.index;
+    for hypothesis in pending.chord.hypotheses.iter_mut().filter(|h| goes_on(h.unit.start)) {
+        hypothesis.unit.listening = ChordListening::default();
+    }
+    let held = pending.key.hypotheses.iter().filter(|h| goes_on(pending.chord.get(h.reads).unit.start));
+    trace::fits_no_chord(moment.index);
+    held.copied().collect()
+}
+
 /// Prints how many hypotheses were proposed and kept at the moment's slice, and how many distinct chords, keys,
 /// readings and segment starts those kept hold.
-fn trace(pending: &Pending, moment: &Moment, kept: &[PendingKeyHypothesis]) {
+fn print_kept(pending: &Pending, moment: &Moment, kept: &[PendingKeyHypothesis]) {
     let extended = pending.key.hypotheses.iter().filter(|h| h.parent != h.previous).count();
     eprintln!(
         "slice {} at {:.2}: proposed {} ({} extended, {} opened), {} chord hypotheses, kept {}",

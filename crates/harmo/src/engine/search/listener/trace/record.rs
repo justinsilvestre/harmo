@@ -303,6 +303,9 @@ pub struct Record {
     pub confirmed: Vec<(usize, Key)>,
     /// The keys given up, each with the slice where it was and the key it was given up for.
     pub given_up: Vec<(usize, Key, Key)>,
+    /// The slices whose notes fit no chord that an interpretation held or could hear begin, where each went on with the
+    /// chord it held.
+    pub unfitted: Vec<usize>,
     pub offer_entries: Vec<OfferEntry>,
     /// Each change in how the reading's key stands, from the first slice to the moment, with the slice after which
     /// it holds.
@@ -344,6 +347,7 @@ impl Record {
             settled: Vec::new(),
             confirmed: Vec::new(),
             given_up: Vec::new(),
+            unfitted: Vec::new(),
             offer_entries: Vec::new(),
             standing: Vec::new(),
             local_left: None,

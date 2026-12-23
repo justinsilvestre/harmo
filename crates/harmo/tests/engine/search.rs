@@ -109,3 +109,26 @@ fn readings_of_one_chord_after_one_chord_hypothesis_share_a_chord_hypothesis() {
     let chord_hypotheses = c_major_chord_hypotheses(&pending, KeyHypothesisId::new(0));
     assert!(chord_hypotheses.len() > 1 && chord_hypotheses.iter().all(|&h| h == chord_hypotheses[0]));
 }
+
+/// I–V–I in C major, then notes that no chord leaves only as nonchord tones, then I: B, D, F and A flat over the held C
+/// of Beethoven's variations WoO 72, m. 195.
+fn notes_that_fit_no_chord() -> Vec<harmo::score::slicing::Slice> {
+    let slice = |(at, notes): (usize, &[(&str, i32)])| slice_of(at as f64, notes);
+    let tonic: &[(&str, i32)] = &[("C", 48), ("E", 64), ("G", 67)];
+    let dominant: &[(&str, i32)] = &[("G", 43), ("B", 62), ("D", 67)];
+    let unnamed: &[(&str, i32)] = &[("C", 48), ("F", 53), ("Ab", 56), ("B", 59), ("D", 62)];
+    [tonic, dominant, tonic, &[], unnamed, tonic].into_iter().enumerate().map(slice).collect()
+}
+
+#[test]
+fn notes_that_fit_no_chord_end_no_history() {
+    let slices = notes_that_fit_no_chord();
+    let rules = RuleSet::new(harmo::rules::default_rules(), &Default::default()).unwrap();
+    let analysis = analyze(&slices, &rules, &Config::default());
+    let begins = |&last: &KeyHypothesisId| {
+        let first = analysis.layers.key.path_back(last).last().unwrap();
+        analysis.layers.segment(first).heard.start
+    };
+    assert!(!analysis.settled.is_empty());
+    assert!(analysis.settled.iter().all(|last| begins(last) == 0));
+}
