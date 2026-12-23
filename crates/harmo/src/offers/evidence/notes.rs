@@ -147,10 +147,26 @@ impl MomentNotes {
     ) -> bool {
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
-        let real = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
-        (self.is_bass_heard(heard, label) || member() == Some(label.bass()) || real() == Some(label.bass()))
-            && spans.into_iter().flatten().any(is_identified)
+        self.is_bass_or_member_heard(heard, label, member) && spans.into_iter().flatten().any(is_identified)
+    }
+
+    /// Reports whether the bass of a reading whose chord began at slice `start` is borne out as `bear_out_past` asks: it is
+    /// the bass heard at the moment, or a member of the chord that stands for it.
+    pub fn is_bass_borne_out(&self, heard: &Heard, label: &Label, start: usize) -> bool {
+        self.is_bass_or_member_heard(heard, label, &|| member_bass::since(heard, *label, start))
+    }
+
+    fn is_bass_or_member_heard(
+        &self,
+        heard: &Heard,
+        label: &Label,
+        member: &dyn Fn() -> Option<Tpc>,
+    ) -> bool {
+        let lowest_member = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
+        self.is_bass_heard(heard, label)
+            || member() == Some(label.bass())
+            || lowest_member() == Some(label.bass())
     }
 
     /// Reports whether a reading's bass is the bass heard at the moment: the lowest note sounding, or, in a rest,

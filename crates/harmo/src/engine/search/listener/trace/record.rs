@@ -244,6 +244,9 @@ pub struct OfferEntry {
     pub spans: Vec<(usize, usize, bool, bool)>,
     /// The note sounding at the moment that keeps its chord from being offered there.
     pub stray: Option<Stray>,
+    /// Whether it is offered as a chord that the notes of the moment leave open, since every reading they bear out leaves
+    /// one of them outside its chord.
+    pub is_left_open: bool,
     /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
     pub lacks_member: Option<bool>,
 }

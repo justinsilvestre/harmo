@@ -546,6 +546,24 @@ pub const BESIDE_IMPLIED_VOICE: Condition = condition(
     "condition::stray::stray_note",
 );
 
+/// A reading is offered though a member that identifies its chord is silent, where no other accounts for the moment.
+pub const LEFT_OPEN: Condition = condition(
+    "where every reading that the notes bear out leaves a note of the moment outside its chord that does not resolve \
+     within it, a chord that holds every note sounding is offered too, though its third or fifth is silent",
+    Basis::Decision(49),
+    Some("KPA p. 224; Condit-Schultz et al. 2018, p. 68; Temperley 2001, p. 153; B&S p. 285"),
+    "offer::pool::left_open",
+);
+
+/// A reading is left out at a moment where three or more notes outside its chord make a harmony of their own.
+pub const HARMONY_OF_THEIR_OWN: Condition = condition(
+    "three or more notes outside a chord that do not resolve within it are heard as a harmony; the chord is not offered \
+     where the notes state another",
+    Basis::Decision(50),
+    Some("Temperley 2001, p. 161; B&S p. 285"),
+    "offer::pool::add_harmonies_outside",
+);
+
 /// Where the notes bear out no reading of the moment, every reading whose key is in play is offered.
 pub const NONE_BORNE_OUT: Condition = condition(
     "where the notes bear out no reading of the moment at all, they tell none apart, and every reading of an \

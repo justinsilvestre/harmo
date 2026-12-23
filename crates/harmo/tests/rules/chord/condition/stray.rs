@@ -1,5 +1,5 @@
 use super::{Spec, chord, slices};
-use harmo::rules::chord::condition::stray::{Why, stray_note};
+use harmo::rules::chord::condition::stray::{Why, stray_note, unresolved_notes};
 use harmo::score::slicing::Slice;
 use harmo::theory::chord::Quality;
 
@@ -122,4 +122,33 @@ fn an_accented_note_that_resolves_by_step_within_the_chord_keeps_nothing_from_be
 fn a_note_shorter_than_a_beat_keeps_nothing_from_being_offered() {
     let slices = d_in_the_bass(4, &[("E", 64, 3, true), ("A", 69, 4, true)], 0.5, ("G", 43, 1, true));
     assert!(stray_note(&slices, chord("C", Quality::Major), (1, 2), 1).is_none());
+}
+
+/// C major held under a B that goes on to the note given, a beat to each slice.
+fn b_over_c_major(next: Spec) -> Vec<Slice> {
+    let held = [("C", 48, 1, false), ("E", 52, 2, false), ("G", 55, 3, false)];
+    slices(&[
+        (0.0, &[("C", 48, 1, true), ("E", 52, 2, true), ("G", 55, 3, true), ("B", 71, 4, true)]),
+        (1.0, &[held.as_slice(), &[next]].concat()),
+    ])
+}
+
+#[test]
+fn a_note_that_goes_on_by_step_to_a_member_of_the_chord_is_resolved() {
+    let slices = b_over_c_major(("C", 72, 4, true));
+    assert!(unresolved_notes(&slices, chord("C", Quality::Major), 1, 0).is_empty());
+}
+
+#[test]
+fn a_note_that_leaps_to_a_member_of_the_chord_is_unresolved() {
+    let slices = b_over_c_major(("E", 76, 4, true));
+    let midi: Vec<i32> =
+        unresolved_notes(&slices, chord("C", Quality::Major), 1, 0).iter().map(|note| note.midi).collect();
+    assert_eq!(midi, [71]);
+}
+
+#[test]
+fn a_note_that_goes_on_by_step_only_once_the_chord_has_ended_is_unresolved() {
+    let slices = b_over_c_major(("C", 72, 4, true));
+    assert_eq!(unresolved_notes(&slices, chord("C", Quality::Major), 0, 0).len(), 1);
 }

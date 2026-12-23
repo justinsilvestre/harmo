@@ -459,18 +459,26 @@ pub fn confirmed(at: usize, key: Key) {
 
 /// Records what the offering found of a reading of the moment `now` in the reading's key and chord: the spans of its
 /// chord, each with whether its key is in play there and whether the notes bear it out, and whether the notes bear out
-/// any reading of the moment at all.
+/// any reading of the moment at all, the note that keeps it from the moment, if any, and whether the notes of the moment
+/// leave its chord open.
 pub fn offer_entry(
     now: usize,
     label: Label,
     spans: Vec<(usize, usize, bool, bool)>,
     any_borne_out: bool,
     stray: Option<Stray>,
+    is_left_open: bool,
 ) {
     with_record(|record| {
         if now == record.target.at && record.target.holds_chord(&label) {
             record.any_borne_out = Some(any_borne_out);
-            record.offer_entries.push(OfferEntry { label, spans: spans.clone(), stray, lacks_member: None });
+            record.offer_entries.push(OfferEntry {
+                label,
+                spans: spans.clone(),
+                stray,
+                is_left_open,
+                lacks_member: None,
+            });
         }
     });
 }
@@ -488,6 +496,7 @@ pub fn offer_lacks(now: usize, label: Label, lacks: bool) {
                 label,
                 spans: Vec::new(),
                 stray: None,
+                is_left_open: false,
                 lacks_member: Some(lacks),
             }),
         }
