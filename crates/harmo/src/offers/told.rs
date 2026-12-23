@@ -8,7 +8,7 @@
 
 use super::order::KeyTerms;
 use crate::engine::fast_hash::FastHashSet;
-use crate::engine::finding::{Bears, Finding};
+use crate::engine::finding::Finding;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::rule::Citation;
 use crate::heard::Heard;
@@ -92,8 +92,8 @@ pub const CHORD_START: ReaderRule = ReaderRule {
     id: "offer.chord_start",
     summary: "Places the start told of a reading's chord: of the slices at which the interpretations that hold the \
               reading begin its chord, leaving out those at which only the chord before sounds, the one on the strongest \
-              beat, the first of any that tie. Where that leaves none, the strongest beat up to the first note foreign \
-              to the chord before. It changes nothing that is offered.",
+              beat, the first of any that tie. Where that leaves none, the strongest of them all. It changes nothing that is \
+              offered.",
     citations: &[Citation {
         source: TEMPERLEY_2001,
         locator: "pp. 150–151 (the first note of a bar that could belong to the chord before or to the one that follows \
@@ -109,21 +109,9 @@ pub fn alike(heard: &Heard, givers: &[KeyHypothesisId]) -> Vec<KeyHypothesisId> 
     givers.iter().copied().filter(|&giver| read(giver) == first).collect()
 }
 
-/// Where a chord is told to begin.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct ChordStart {
-    pub slice: usize,
-    /// Whether one of the reading's histories begins the chord there; where none does, the metre alone places it.
-    pub is_held: bool,
-}
-
-impl ChordStart {
-    pub fn finding(self) -> Finding {
-        let placed_by =
-            if self.is_held { "begun_there_in_an_interpretation" } else { "placed_by_the_meter_alone" };
-        let finding = Finding::new("start").at(self.slice).condition(placed_by, Bears::Neither);
-        Finding { rule: CHORD_START.id, ..finding }
-    }
+/// Records where a chord is told to begin.
+pub fn start_finding(start: usize) -> Finding {
+    Finding { rule: CHORD_START.id, ..Finding::new("start").at(start) }
 }
 
 /// An opening of a chord in one or more histories: its slice, and the chords that those histories heard before it.
@@ -133,43 +121,26 @@ struct Opened {
 }
 
 impl Opened {
-    /// The chords before that hold every note sounding at the opening, where `chord` does not: they still sound there.
-    fn still_sounding(&self, slices: &[Slice], chord: Chord) -> Vec<Chord> {
+    /// Whether only a chord before sounds at the opening: one holds every note sounding there, and `chord` does not.
+    fn is_too_early(&self, slices: &[Slice], chord: Chord) -> bool {
         let notes = &slices[self.at].notes;
         let holds = |chord: &Chord| notes.iter().all(|note| chord.member_index(note.tpc).is_some());
-        if notes.is_empty() || holds(&chord) {
-            return Vec::new();
-        }
-        self.before.iter().copied().filter(holds).collect()
+        !holds(&chord) && self.before.iter().any(holds)
     }
 }
 
-/// Returns where the chord that `givers` hold at the moment is told to begin: of the slices at which their histories
-/// begin it, leaving out those at which only the chord before sounds, the one on the strongest beat, the first of any
-/// that tie. Where that leaves none, the strongest beat from the first of them up to the first note foreign to the chord
-/// before: a note that both chords share, on the strong beat, goes with the chord that follows, since "we prefer to make
-/// spans start on strong beats of the meter" (Temperley 2001, pp. 150–151).
-pub fn chord_start(heard: &Heard, givers: &[KeyHypothesisId]) -> ChordStart {
+/// Returns the slice at which the chord that `givers` hold at the moment is told to begin: of those at which their histories
+/// begin it, leaving out any at which only the chord before sounds unless that leaves none, the one on the strongest beat,
+/// the first of any that tie. A note that both chords share, on the strong beat, goes with the chord that follows, since "we
+/// prefer to make spans start on strong beats of the meter" (Temperley 2001, pp. 150–151).
+pub fn chord_start(heard: &Heard, givers: &[KeyHypothesisId]) -> usize {
     let slices = heard.slices();
     let chord = heard.segment(givers[0]).heard.chord;
-    let opened = openings(heard, givers);
-    let strongest = |starts: &mut dyn Iterator<Item = usize>| {
-        starts.min_by_key(|&at| (std::cmp::Reverse(slices[at].metric_level), at))
+    let place = |opened: &Opened| {
+        let strength = slices[opened.at].metric_level;
+        (opened.is_too_early(slices, chord), std::cmp::Reverse(strength), opened.at)
     };
-    let sounds = |opened: &&Opened| opened.still_sounding(slices, chord).is_empty();
-    if let Some(slice) = strongest(&mut opened.iter().filter(sounds).map(|opened| opened.at)) {
-        return ChordStart { slice, is_held: true };
-    }
-    let first = opened.iter().min_by_key(|opened| opened.at).expect("a chord held has begun");
-    let before = first.still_sounding(slices, chord);
-    let is_foreign = |&at: &usize| {
-        let holds =
-            |chord: &Chord| slices[at].notes.iter().all(|note| chord.member_index(note.tpc).is_some());
-        !before.iter().any(holds)
-    };
-    let foreign = (first.at..=heard.now()).find(is_foreign).unwrap_or(heard.now());
-    let slice = strongest(&mut (first.at..=foreign)).expect("the first of them");
-    ChordStart { slice, is_held: slice == first.at }
+    openings(heard, givers).iter().map(place).min().expect("a chord held has begun").2
 }
 
 /// The openings of the chord that `givers` hold, in every history that left their states.

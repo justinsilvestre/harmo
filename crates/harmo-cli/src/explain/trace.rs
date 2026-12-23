@@ -12,7 +12,7 @@ use harmo::engine::search::listener::trace::{self, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::{offered_given, offered_sourced};
-use harmo::offers::told::{ChordStart, alike, chord_start};
+use harmo::offers::told::{alike, chord_start};
 use harmo::score::model::Score;
 use harmo::theory::chord::QUALITIES;
 use harmo::theory::label::Label;
@@ -28,8 +28,8 @@ pub struct Traced {
     /// The records of the first reading's chord in each other key that names it, to tell why its readings there are
     /// not offered.
     pub elsewhere: Vec<Record>,
-    /// Where the explanation tells the chord of each reading offered to begin (`offers::told`).
-    pub starts: Vec<(Label, ChordStart)>,
+    /// The slice at which the explanation tells the chord of each reading offered to begin (`offers::told`).
+    pub starts: Vec<(Label, usize)>,
     /// How many quarter notes after the moment its readings are taken.
     pub lag: f64,
 }
@@ -90,7 +90,7 @@ pub fn traced(
         let offered = pool.map(|pool| offered_sourced(&heard, &pool, offers)).unwrap_or_default();
         offered.into_iter().map(|(_, label, step)| (label, step)).collect()
     };
-    let starts = || -> Vec<(Label, ChordStart)> {
+    let starts = || -> Vec<(Label, usize)> {
         let heard = Heard::at(&search.analysis, slices, at, offers.offer_lag);
         let pool = OfferPool::for_offers(&heard, offers);
         let given = pool.map(|pool| offered_given(&heard, &pool, offers)).unwrap_or_default();

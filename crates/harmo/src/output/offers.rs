@@ -25,7 +25,7 @@ use crate::offers::offer::pool::tonic_pedal;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{offered_given, offered_holders};
 use crate::offers::order::{Moment, Standing, groups, standings};
-use crate::offers::told::{ChordStart, ToldHistory, alike, chord_start};
+use crate::offers::told::{ToldHistory, alike, chord_start, start_finding};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -230,7 +230,7 @@ fn labelled_offer(
         named_by_evidence,
         bass_at_moment,
         above_pedal,
-        span: (heard.slices()[start.slice].start, segment.end),
+        span: (heard.slices()[start].start, segment.end),
         findings: told_findings(context, &segment, start),
         following: following(context, hypothesis, &segment),
         remembered: remembered_output(heard, &told),
@@ -240,15 +240,15 @@ fn labelled_offer(
 }
 
 /// Returns what the rules that report findings found in `segment` as told, from `start` on, and where it is told to begin.
-fn told_findings(context: &OfferContext, segment: &SegmentReading, start: ChordStart) -> Vec<Finding> {
+fn told_findings(context: &OfferContext, segment: &SegmentReading, start: usize) -> Vec<Finding> {
     let find = |from: usize| {
         let slices = (from, segment.slices.1);
         context.heard.findings(context.rules, &SegmentReading { slices, ..segment.clone() })
     };
     // The bass may sound only in the part of the segment that the start told leaves out.
-    let mut findings = Some(find(start.slice)).filter(|found| !found.is_empty());
+    let mut findings = Some(find(start)).filter(|found| !found.is_empty());
     let mut findings = findings.take().unwrap_or_else(|| find(segment.slices.0));
-    findings.push(start.finding());
+    findings.push(start_finding(start));
     findings
 }
 

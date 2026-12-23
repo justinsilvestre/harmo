@@ -148,11 +148,11 @@ pub fn chain(traced: &Traced, record: &Record, music: Music) -> Vec<String> {
 fn start_told(traced: &Traced, record: &Record, music: Music) -> Option<String> {
     let entered = record.entry_starts.first()?;
     let (_, start) = traced.starts.iter().find(|(label, _)| *label == record.target.reading)?;
-    let begun =
-        if start.is_held { "where other interpretations begin it" } else { "though no interpretation does" };
-    let sentence =
-        format!("The explanation tells its chord to begin at {}, {begun}", music.place(start.slice));
-    (start.slice != *entered).then(|| line(&sentence, &c::START_TOLD))
+    let sentence = format!(
+        "The explanation tells its chord to begin at {}, where other interpretations begin it",
+        music.place(*start)
+    );
+    (start != entered).then(|| line(&sentence, &c::START_TOLD))
 }
 
 /// Where no interpretation hears the reading at the moment and the notes there do not suggest its chord, says so, with
