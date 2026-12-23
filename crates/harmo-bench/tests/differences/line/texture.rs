@@ -27,6 +27,7 @@ fn slices(spec: &[(f64, &[&str])]) -> Vec<Slice> {
             phrase: 0,
             key_signature: None,
             replaces_ending: None,
+            crossed: vec![],
         });
         start += duration;
     }

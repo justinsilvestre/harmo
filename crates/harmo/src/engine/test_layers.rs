@@ -122,6 +122,7 @@ pub fn slice_of(start: f64, notes: &[(&str, i32)]) -> Slice {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     }
 }
 

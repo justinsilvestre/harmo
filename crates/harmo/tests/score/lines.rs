@@ -15,6 +15,7 @@ fn slice(start: f64, notes: Vec<SliceNote>) -> Slice {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     }
 }
 

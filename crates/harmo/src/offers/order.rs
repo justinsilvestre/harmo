@@ -54,7 +54,8 @@ pub const CHORD_TONES: Comparison = Comparison {
               the report point, as chord tones: a reading that hears fewer of those notes as notes outside its \
               chord comes before one that hears more. A seventh chord whose root sounds on the beat only as a \
               passing or neighbour note, while its seventh does not, is only an apparent one: its root counts as a \
-              note outside it. Such a note does not sound at the beat's onset, and each time it is struck it is \
+              note outside it. Such a note does not sound at the beat's onset, and each time it is struck it is not \
+              held onto a later beat, and is \
               reached by step from the note before it in its line and followed in its line by a note a step away, \
               as heard by the report point. A seventh chord other than a dominant or leading-tone one whose seventh \
               sounds on the beat only so, or each time moves on up by step, or never sounds there together with the \
@@ -842,12 +843,13 @@ impl BeatNotes {
     pub fn of(heard: &Heard) -> BeatNotes {
         let (slices, now) = (heard.slices(), heard.now());
         let window = chord_window(slices, now);
-        let is_part = window != unit(slices, now, BEAT_LEVEL);
+        let is_part = window.window() != unit(slices, now, BEAT_LEVEL).window();
         BeatNotes { is_part, ..BeatNotes::in_window(slices, window) }
     }
 
     /// The notes of the beat, or part of it, `slices[onset..end]`, given the slices heard.
-    fn in_window(slices: &[Slice], (onset, end): (usize, usize)) -> BeatNotes {
+    fn in_window(slices: &[Slice], beat: Unit) -> BeatNotes {
+        let (onset, end) = beat.window();
         let notes = sounding(&slices[onset..end]);
         // A single line, or a line in octaves, has no bass under it: its lowest note may be a melody note.
         let lowest = (!slices[onset].is_single_line()).then(|| slices[onset].bass()).flatten();
@@ -861,10 +863,11 @@ impl BeatNotes {
             notes.iter().copied().filter(|&note| is_unconvincing(slices, (onset, end), note)).collect();
         let unresolved =
             notes.iter().copied().filter(|&note| goes_on_but_not_down(slices, (onset, end), note)).collect();
-        let steps = notes.iter().flat_map(|&note| steps_on(slices, (onset, end), note)).collect();
+        let steps = notes.iter().flat_map(|&note| steps_on(slices, beat, note)).collect();
         let successions = successions(&slices[..end], onset);
         let lowest = lowest.map(|note| note.tpc);
-        let before = onset.checked_sub(1).map(|at| sounding(&slices[at..onset])).unwrap_or_default();
+        let before = if beat.is_held_into { Some(onset) } else { onset.checked_sub(1) };
+        let before = before.map(|at| sounding(&slices[at..=at])).unwrap_or_default();
         BeatNotes {
             notes,
             is_part: false,
@@ -963,11 +966,41 @@ fn sounding(slices: &[Slice]) -> Vec<Tpc> {
     notes
 }
 
-/// The slices from the onset of the metrical unit of `level` that holds slice `now` to its end, among the slices heard.
-fn unit(slices: &[Slice], now: usize, level: u8) -> (usize, usize) {
-    let starts = |&i: &usize| slices[i].metric_level >= level;
-    let onset = (0..=now).rev().find(starts).unwrap_or(now);
-    (onset, (now + 1..slices.len()).find(starts).unwrap_or(slices.len()))
+/// The slices that sound in a metrical unit, among the slices heard.
+#[derive(Clone, Copy)]
+struct Unit {
+    /// The first slice that sounds in it, which is held into it from before where no slice starts at its onset.
+    onset: usize,
+    /// One past the last slice that sounds in it, which may be held past its end.
+    end: usize,
+    /// Whether the first slice is held into it.
+    is_held_into: bool,
+    /// The metric level of its onset.
+    level: u8,
+}
+
+impl Unit {
+    fn window(self) -> (usize, usize) {
+        (self.onset, self.end)
+    }
+}
+
+/// The metrical unit of `level` in which slice `now` starts. A unit starts where a slice does, or inside a slice that is
+/// held over its onset (`Slice::crossed`).
+fn unit(slices: &[Slice], now: usize, level: u8) -> Unit {
+    let starts = |at: usize| slices[at].metric_level >= level;
+    let last_crossed = |at: usize| slices[at].crossed.iter().copied().rfind(|&crossed| crossed >= level);
+    let begins = |at: usize| match last_crossed(at).filter(|_| at < now) {
+        Some(crossed) => Some((at, true, crossed)),
+        None => starts(at).then_some((at, false, slices[at].metric_level)),
+    };
+    let (onset, is_held_into, level_at) =
+        (0..=now).rev().find_map(begins).unwrap_or((now, false, slices[now].metric_level));
+    let end = (now..slices.len()).find_map(|at| match at > now && starts(at) {
+        true => Some(at),
+        false => last_crossed(at).map(|_| at + 1),
+    });
+    Unit { onset, end: end.unwrap_or(slices.len()), is_held_into, level: level_at }
 }
 
 /// The slices whose notes a moment's readings are compared on, from the first to one past the last: the moment's beat,
@@ -978,11 +1011,11 @@ fn unit(slices: &[Slice], now: usize, level: u8) -> (usize, usize) {
 /// by one are heard "as a harmony" when three or more of them sound together (p. 161). A six-four is no such chord:
 /// its harmonic function is weak, and it usually passes on a weak beat between two others (Kostka, Payne and Almén,
 /// pp. 133, 137).
-fn chord_window(slices: &[Slice], now: usize) -> (usize, usize) {
-    let beat = unit(slices, now, BEAT_LEVEL);
-    let part = unit(slices, now, BEAT_LEVEL - 1);
+fn chord_window(slices: &[Slice], now: usize) -> Unit {
+    let (beat_unit, part_unit) = (unit(slices, now, BEAT_LEVEL), unit(slices, now, BEAT_LEVEL - 1));
+    let (beat, part) = (beat_unit.window(), part_unit.window());
     if part == beat {
-        return beat;
+        return beat_unit;
     }
     let notes = sounding(&slices[beat.0..beat.1]);
     let essential: Vec<Tpc> = notes.into_iter().filter(|&note| !is_ornament(slices, beat, note)).collect();
@@ -991,7 +1024,7 @@ fn chord_window(slices: &[Slice], now: usize) -> (usize, usize) {
     let is_a_chord = is_within_one_chord(&here)
         && holds_a_triad(&here)
         && !bass.is_some_and(|bass| is_six_four(&here, bass));
-    if is_a_chord && !is_within_one_chord(&essential) { part } else { beat }
+    if is_a_chord && !is_within_one_chord(&essential) { part_unit } else { beat_unit }
 }
 
 /// The chords of a quality on each of the twelve pitch classes, each as a bit set of the pitch classes of its members.
@@ -1042,7 +1075,7 @@ fn is_six_four(notes: &[Tpc], bass: Tpc) -> bool {
 
 /// Whether the pitch class of `note` sounds in the beat `slices[beat.0..beat.1]` only as a passing or neighbour note,
 /// the kind of ornament that "the ornamental dissonance rule" prefers (Temperley 2001, p. 154): it does not sound at
-/// the beat's onset, so that it is metrically weak, and each time it is struck in the beat it is reached by step from
+/// the beat's onset and is not held onto a later one, so that it is metrically weak, and each time it is struck in the beat it is reached by step from
 /// the note before it in its line and followed in its line by a note a step away, among the slices heard.
 fn is_ornament(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> bool {
     let pc = pitch_class(note);
@@ -1054,6 +1087,9 @@ fn is_ornament(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> boo
     for at in onset..end {
         for n in slices[at].notes.iter().filter(|n| n.attacked && pitch_class(n.tpc) == pc) {
             struck = true;
+            if is_held_onto_a_beat(slices, at, n) {
+                return false;
+            }
             let line = |other: &&SliceNote| other.part == n.part && other.voice == n.voice;
             let reached = slices[..at]
                 .iter()
@@ -1075,6 +1111,18 @@ fn is_ornament(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> boo
         }
     }
     struck
+}
+
+/// Whether the note struck in slice `at` is held onto a later beat. Struck off the beat, it is then a syncopation, which has a
+/// rhythmic accent of its own, "because the beginning of a note is heard as stronger than its continuation" (Aldwell,
+/// Schachter and Cadwallader 2019, p. 39), and is no weak note.
+fn is_held_onto_a_beat(slices: &[Slice], at: usize, note: &SliceNote) -> bool {
+    let is_held = |slice: &&Slice| {
+        slice.notes.iter().any(|n| !n.attacked && n.midi == note.midi && is_same_line(n, note))
+    };
+    let mut after = slices[at + 1..].iter().take_while(is_held);
+    slices[at].is_held_over(BEAT_LEVEL)
+        || after.any(|slice| slice.metric_level >= BEAT_LEVEL || slice.is_held_over(BEAT_LEVEL))
 }
 
 /// Whether every note of the pitch class of `note` that sounds in the beat `slices[beat.0..beat.1]` is followed at once in
@@ -1124,7 +1172,8 @@ fn goes_on_but_not_down(slices: &[Slice], beat: (usize, usize), note: Tpc) -> bo
 /// beat's onset (Kostka, Payne and Almén 2023, pp. 195, 205), and to a note that does not sound in the beat, since "the note of resolution should not be present anywhere in the texture when a suspension occurs" (p. 196),
 /// over the same bass note, in any octave, and on no stronger beat than the one the beat
 /// begins on (Aldwell, Schachter and Cadwallader 2019, pp. 184, 342).
-fn steps_on(slices: &[Slice], beat: (usize, usize), note: Tpc) -> Vec<StepOn> {
+fn steps_on(slices: &[Slice], unit: Unit, note: Tpc) -> Vec<StepOn> {
+    let beat = unit.window();
     let sounding_in_beat = pitch_classes(&sounding(&slices[beat.0..beat.1]));
     let is_accented = slices[beat.0].notes.iter().any(|n| pitch_class(n.tpc) == pitch_class(note));
     let bass = |at: usize| slices[at].bass().map(|bass| bass.tpc);
@@ -1133,7 +1182,7 @@ fn steps_on(slices: &[Slice], beat: (usize, usize), note: Tpc) -> Vec<StepOn> {
             && (1..=2).contains(&going.by.abs())
             && sounding_in_beat & 1 << pitch_class(going.to.tpc) == 0
             && bass(going.at) == bass(going.from)
-            && slices[going.at].metric_level <= slices[beat.0].metric_level
+            && slices[going.at].metric_level <= unit.level
     };
     let step = |going: Going| StepOn {
         note,
@@ -1281,7 +1330,9 @@ fn segments_of(slices: &[Slice], chords: &[HeardChord]) -> Vec<(usize, Segment)>
         for note in &slice.notes {
             segment.present |= 1 << pitch_class(note.tpc);
         }
-        segment.chords.extend(coming.next_if(|heard| heard.slice == index).map(|heard| heard.chord));
+        while let Some(heard) = coming.next_if(|heard| heard.slice == index) {
+            segment.chords.push(heard.chord);
+        }
     }
     segments
 }
@@ -2103,6 +2154,7 @@ mod tests {
             phrase: 0,
             key_signature: None,
             replaces_ending: None,
+            crossed: vec![],
         };
         let slices = [
             slice(10.5, 1, vec![note("F#", 42, true, 4), note("A", 57, true, 3), note("E", 64, true, 2)]),
@@ -2114,6 +2166,9 @@ mod tests {
         assert!(is_ornament(&slices, (1, 3), tpc("E")));
         assert!(!is_ornament(&slices, (1, 3), tpc("D")));
         assert!(!is_ornament(&slices[..3], (1, 3), tpc("C")), "where the step after it is not yet heard");
+        let mut syncopated = slices.clone();
+        syncopated[2].crossed = vec![BEAT_LEVEL];
+        assert!(!is_ornament(&syncopated, (1, 3), tpc("C")), "where it is held onto a later beat");
         // As notes outside a chord: E only comes after the onset, B sounds at the onset and moves on by step, to C; G,
         // struck at the onset, moves by step to F♯.
         for (name, is_not) in [("E", false), ("B", false), ("G", false)] {
@@ -2149,6 +2204,7 @@ mod tests {
             phrase: 0,
             key_signature: None,
             replaces_ending: None,
+            crossed: vec![],
         };
         let first = slice(19.0, 3, &[("C#", 49, true), ("A", 57, true), ("E", 64, true), ("A", 69, true)]);
         let after = slice(20.0, 2, &[("A", 45, true), ("C#", 61, true), ("A", 69, true), ("C#", 73, true)]);
@@ -2157,22 +2213,22 @@ mod tests {
             slice(19.5, 1, &[("B", 47, true), ("D", 62, true), ("G#", 68, true), ("B", 71, true)]),
             after.clone(),
         ];
-        assert_eq!(chord_window(&two, 0), (0, 1));
-        assert_eq!(chord_window(&two, 1), (1, 2));
+        assert_eq!(chord_window(&two, 0).window(), (0, 1));
+        assert_eq!(chord_window(&two, 1).window(), (1, 2));
         let passing = [
             first,
             slice(19.5, 1, &[("B", 47, true), ("A", 57, false), ("E", 64, false), ("A", 69, false)]),
             after,
         ];
-        assert_eq!(chord_window(&passing, 0), (0, 2));
+        assert_eq!(chord_window(&passing, 0).window(), (0, 2));
         // Chorale 122, m. 5, beat 2: A♭ major over C, then E♭ major over B♭, a six-four that passes to ii⁶₅.
         let six_four = [
             slice(20.0, 2, &[("C", 48, true), ("Ab", 56, true), ("Eb", 63, true), ("Ab", 68, true)]),
             slice(20.5, 1, &[("Bb", 46, true), ("G", 55, true), ("Eb", 63, false), ("Bb", 70, true)]),
             slice(21.0, 4, &[("Ab", 44, true), ("C", 60, true), ("Eb", 63, true), ("F", 65, true)]),
         ];
-        assert_eq!(chord_window(&six_four, 1), (0, 2));
-        assert_eq!(chord_window(&six_four, 0), (0, 1));
+        assert_eq!(chord_window(&six_four, 1).window(), (0, 2));
+        assert_eq!(chord_window(&six_four, 0).window(), (0, 1));
     }
 
     /// The same beat: G, B, D, C and E sound, C and E as passing notes. IV⁷ in G (C, E, G, B) takes in four of the
@@ -2373,10 +2429,15 @@ mod tests {
         standing_first(chords, &label("C", Quality::Major, "C"))
     }
 
+    /// The unit of the slices up to `end`, the first of which starts it, at the metric level given.
+    fn from_start(end: usize, level: u8) -> Unit {
+        Unit { onset: 0, end, is_held_into: false, level }
+    }
+
     /// How a reading's chord tones stand on the first of the beats given, and how complete its chord is.
     fn standing_first(chords: &[&str], label: &Label) -> (Standing, Standing) {
         let heard = moving(chords);
-        let notes = BeatNotes::in_window(&heard, (0, 1));
+        let notes = BeatNotes::in_window(&heard, from_start(1, 2));
         (chord_tones(&notes, label), complete(&notes, label))
     }
 
@@ -2417,7 +2478,8 @@ mod tests {
     /// A enters after the beat has begun.
     #[test]
     fn a_note_outside_the_chord_counts_where_it_does_not_delay_a_member() {
-        let stands = |slices: &[Slice], beat: (usize, usize)| {
+        let stands = |slices: &[Slice], (onset, end): (usize, usize)| {
+            let beat = Unit { onset, end, is_held_into: false, level: slices[onset].metric_level };
             !stand_ins(&BeatNotes::in_window(slices, beat), &label("C", Quality::Major, "C")).is_empty()
         };
         assert!(stands(&moving(&["C E A", "C E G"]), (0, 1)));
@@ -2457,7 +2519,7 @@ mod tests {
     fn essential_in(key: Key, slices: &[Slice], end: usize, chord: (&str, Quality, &str)) -> Standing {
         let (root, quality, bass) = chord;
         let label = Label::new(key, None, Chord::new(tpc(root), quality), tpc(bass));
-        essential_notes(&BeatNotes::in_window(slices, (0, end)), &label)
+        essential_notes(&BeatNotes::in_window(slices, from_start(end, slices[0].metric_level)), &label)
     }
 
     fn c_major() -> Key {
@@ -2628,11 +2690,58 @@ mod tests {
             phrase: 0,
             key_signature: None,
             replaces_ending: None,
+            crossed: vec![],
         };
         chords.iter().enumerate().map(slice).collect()
     }
 
     /// The chords that come in in the first half bar, by their notes.
+    /// Slices of a bar of two quarter-note beats, C, E and G held from the first over the second to its half, where the
+    /// notes given are struck, as in Beethoven's op. 81a, i, m. 2: the second beat begins inside the first slice.
+    fn held_over_a_beat(after: &str) -> Vec<Slice> {
+        let mut slices = beats(&["C E G", after]);
+        (slices[0].duration, slices[0].crossed) = (1.5, vec![1, BEAT_LEVEL]);
+        (slices[1].start, slices[1].duration, slices[1].metric_level) = (slices[0].start + 1.5, 0.5, 1);
+        slices
+    }
+
+    /// The first beat ends inside the slice held over the second, so A does not sound in it; the second takes in the notes
+    /// held into it, which sounded just before it as well.
+    #[test]
+    fn a_beat_that_begins_inside_a_slice_ends_the_one_before() {
+        let slices = held_over_a_beat("C E A");
+        assert_eq!(unit(&slices, 0, BEAT_LEVEL).window(), (0, 1));
+        let second = unit(&slices, 1, BEAT_LEVEL);
+        assert_eq!((second.window(), second.is_held_into, second.level), ((0, 2), true, BEAT_LEVEL));
+        let notes = BeatNotes::in_window(&slices, second);
+        assert_eq!(notes.notes, ["C", "E", "G", "A"].map(tpc));
+        assert_eq!(notes.before, ["C", "E", "G"].map(tpc));
+    }
+
+    /// A slice that starts in a beat and is held over the next is the last that sounds in it.
+    #[test]
+    fn a_beat_ends_with_the_slice_held_over_the_next() {
+        let mut slices = beats(&["C E G", "D F A", "E G B"]);
+        slices[1].metric_level = 1;
+        slices[1].crossed = vec![BEAT_LEVEL];
+        slices[2].metric_level = 1;
+        assert_eq!(unit(&slices, 0, BEAT_LEVEL).window(), (0, 2));
+        assert_eq!(unit(&slices, 1, BEAT_LEVEL).window(), (0, 2));
+        assert_eq!(unit(&slices, 2, BEAT_LEVEL).window(), (1, 3));
+    }
+
+    /// A chord struck off the beat and held over the next comes in once, and one held over a beat does not come in again.
+    #[test]
+    fn a_chord_held_onto_a_beat_counts_once() {
+        let mut syncopated = beats(&["C E G", "G B D", "C E G"]);
+        syncopated[1].metric_level = 1;
+        assert_eq!(chords::heard(&syncopated).len(), 1);
+        syncopated[1].crossed = vec![BEAT_LEVEL];
+        let slices: Vec<usize> = chords::heard(&syncopated).iter().map(|heard| heard.slice).collect();
+        assert_eq!(slices, [0, 1, 2]);
+        assert_eq!(chords::heard(&held_over_a_beat("C E G")).len(), 1);
+    }
+
     fn chords_heard(slices: &[Slice]) -> Vec<String> {
         let named = |chord: &Chord| chord.members().map(crate::pitch::tpc_name).collect::<Vec<_>>().join(" ");
         KeyFits::of_slices(slices, 0, slices.len() - 1).chords.iter().map(named).collect()

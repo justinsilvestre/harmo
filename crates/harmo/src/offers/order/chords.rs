@@ -102,16 +102,28 @@ pub struct HeardChord {
 }
 
 /// The chords heard in the slices, in order: on each beat, the chord whose members, and no others, sound there once the
-/// notes that lean on others are resolved (`resolved_chord`). A chord counts where it comes in; one that goes on, or is
+/// notes that lean on others are resolved (`resolved_chord`), also where the notes are held over the beat from before. A chord counts where it comes in; one that goes on, or is
 /// struck again, says nothing new: "the ear tends to hear the repeated chord as an extension of the preceding one" (Aldwell,
 /// Schachter and Cadwallader 2019, p. 127). A triad and its seventh chords are one chord.
 pub fn heard(slices: &[Slice]) -> Vec<HeardChord> {
     let mut chords: Vec<HeardChord> = Vec::new();
-    for (at, slice) in slices.iter().enumerate().filter(|(_, slice)| slice.metric_level >= BEAT_LEVEL) {
-        let struck = complete_chord(slice.notes.iter().map(|note| note.tpc));
-        let Some(chord) = resolved_chord(slices, at, struck).or(struck) else { continue };
+    let mut hear = |at: usize, chord: Chord| {
         if chords.last().is_none_or(|last| identity(last.chord) != identity(chord)) {
             chords.push(HeardChord { slice: at, chord });
+        }
+    };
+    for (at, slice) in slices.iter().enumerate() {
+        let is_held_over = slice.is_held_over(BEAT_LEVEL);
+        if slice.metric_level < BEAT_LEVEL && !is_held_over {
+            continue;
+        }
+        let struck = complete_chord(slice.notes.iter().map(|note| note.tpc));
+        // Held from one beat over the next, the notes sound alone on the first and move on, if at all, within the last.
+        if let Some(chord) = struck.filter(|_| slice.metric_level >= BEAT_LEVEL && is_held_over) {
+            hear(at, chord);
+        }
+        if let Some(chord) = resolved_chord(slices, at, struck).or(struck) {
+            hear(at, chord);
         }
     }
     chords
@@ -129,9 +141,16 @@ fn resolved_chord(slices: &[Slice], at: usize, struck: Option<Chord>) -> Option<
         .filter(|(_, going)| matches!(going.by, -2 | -1 | 1))
         .map(|(note, going)| (note, going.at, going.to.tpc))
         .collect();
-    let beat = slices[at + 1..].iter().take_while(|slice| slice.metric_level < BEAT_LEVEL).count();
-    let arrivals =
-        (at + 1..=at + beat).filter(|&arrival| leaning.iter().any(|&(_, moved, _)| moved == arrival));
+    let is_in_beat = |slice: &Slice| slice.metric_level < BEAT_LEVEL;
+    // The last slice that starts in the beat may be held over the next.
+    let mut end = at + 1;
+    while end < slices.len()
+        && is_in_beat(&slices[end])
+        && (end == at + 1 || !slices[end - 1].is_held_over(BEAT_LEVEL))
+    {
+        end += 1;
+    }
+    let arrivals = (at + 1..end).filter(|&arrival| leaning.iter().any(|&(_, moved, _)| moved == arrival));
     for arrival in arrivals {
         if bass(&slices[arrival]) != bass(&slices[at]) {
             return None;

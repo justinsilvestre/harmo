@@ -23,7 +23,7 @@ fn present(slices: &[Slice]) -> u16 {
 /// sounds a third and a fifth above the same bass.
 pub(super) fn pedal_six_fours(slices: &[Slice]) -> Vec<(u8, Quality)> {
     let Some(now) = slices.len().checked_sub(1) else { return vec![] };
-    let onset = unit(slices, now, BEAT_LEVEL).0;
+    let onset = unit(slices, now, BEAT_LEVEL).onset;
     let Some(bass) = lowest(&slices[now]).filter(|&bass| lowest(&slices[onset]) == Some(bass)) else {
         return vec![];
     };
@@ -35,8 +35,8 @@ pub(super) fn pedal_six_fours(slices: &[Slice]) -> Vec<(u8, Quality)> {
         }
         let mut start = onset;
         while start > 0 {
-            let before = unit(slices, start - 1, BEAT_LEVEL).0;
-            let beat = &slices[before..start];
+            let (before, end) = unit(slices, start - 1, BEAT_LEVEL).window();
+            let beat = &slices[before..end];
             if beat.iter().find_map(lowest) != Some(bass) {
                 return false;
             }
@@ -88,6 +88,7 @@ mod tests {
                 phrase: 0,
                 key_signature: None,
                 replaces_ending: None,
+                crossed: vec![],
             })
             .collect()
     }

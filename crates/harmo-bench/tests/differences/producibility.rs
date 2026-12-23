@@ -33,6 +33,7 @@ fn slice(names: &[&str]) -> Slice {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     }
 }
 

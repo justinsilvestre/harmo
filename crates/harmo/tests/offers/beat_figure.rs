@@ -27,6 +27,7 @@ fn slices(beats: &[Vec<SliceNote>]) -> Vec<Slice> {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     };
     beats.iter().enumerate().map(slice).collect()
 }

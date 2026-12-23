@@ -28,6 +28,7 @@ fn slice_of(names: &[&str], held_bass: bool) -> Slice {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     }
 }
 

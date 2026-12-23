@@ -34,6 +34,7 @@ fn slices(metric_levels: &[u8]) -> Vec<Slice> {
         phrase: 0,
         key_signature: None,
         replaces_ending: None,
+        crossed: vec![],
     };
     metric_levels.iter().enumerate().map(slice).collect()
 }

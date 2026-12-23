@@ -49,6 +49,7 @@ mod tests {
             phrase,
             key_signature: None,
             replaces_ending: None,
+            crossed: vec![],
         }
     }
 
