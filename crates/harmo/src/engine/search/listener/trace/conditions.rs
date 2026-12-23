@@ -101,6 +101,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(52) => "the rule that a broken chord keeps the bass that led it",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
+        Basis::Decision(57) => {
+            "the rule that a reading may cost no more than a change of key above the cheapest"
+        }
         Basis::Decision(56) => {
             "the rule that a key is given up once the music goes on in the key of a cadence"
         }
@@ -660,6 +663,14 @@ pub const IDENTIFYING_MEMBER: Condition = condition(
     Basis::Decision(30),
     Some("KPA p. 224"),
     "offer::filter::lacks_identifying_member",
+);
+
+/// A reading that costs more to believe than the cheapest by more than a change of key is not offered.
+pub const TOO_COSTLY: Condition = condition(
+    "a reading is offered only if believing it asks for no more than the cheapest reading and one change of key",
+    Basis::Decision(57),
+    Some("Temperley 2001, pp. 207–208, 219; 2007, pp. 83–90"),
+    "offers::order::cost",
 );
 
 /// The readings of a moment are offered from each state held at its slice that leads on to the report point.

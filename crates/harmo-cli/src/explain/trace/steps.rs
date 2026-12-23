@@ -2011,6 +2011,9 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
         let condition = if others.is_empty() { c::OFFERED_FROM_STATES } else { c::BASS_HEARD };
         return (sentence, condition);
     }
+    if let Some(reason) = exact.iter().find_map(|e| e.too_costly.as_ref()) {
+        return (reason.trim_end_matches('.').to_string(), c::TOO_COSTLY);
+    }
     let spans: Vec<_> = exact.iter().flat_map(|e| e.spans.iter().copied()).collect();
     if !spans.is_empty() && spans.iter().all(|s| !s.2) {
         let sentence = format!(

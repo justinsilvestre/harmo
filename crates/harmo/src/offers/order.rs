@@ -6,14 +6,15 @@
 //! same notes. A comparison looks at one thing in each reading, such as the notes it hears as chord tones, and
 //! prefers the reading that stands better on it. The readings are put in order by the comparisons in turn: the
 //! first comparison that tells two readings apart decides which comes first, and readings that no comparison tells
-//! apart keep the order in which they were found, which expresses no preference. Ordering removes nothing: the
-//! readings offered are the same in any order.
+//! apart keep the order in which they were found, which expresses no preference. Ordering removes nothing; `cost` then
+//! leaves out the readings that cost too much to believe beside the cheapest, whatever their order.
 //!
 //! Each comparison decides through one function that also says what it found, so that `harmo explain` reports the
 //! reason from the same code that decides.
 
 mod chords;
 mod closes;
+pub mod cost;
 mod pedal;
 mod resolution;
 
@@ -1482,6 +1483,13 @@ impl KeyTerms {
 /// analysis takes in the segments heard up to the report point, the last only so far.
 pub struct KeyFits {
     fits: [f64; KEYS],
+    /// For each key, the log probability that it generates what is heard in the moment's segment and its two neighbours, by
+    /// which a key visited briefly is heard as a key (`cost`).
+    around: [f64; KEYS],
+    /// The main key: the one that the likeliest analysis of the music heard gives the first segment (`cost`).
+    main: usize,
+    /// The key the music last closed in (`closes::Closes::last`; `cost`).
+    closed_in: Option<usize>,
     /// For each key, the closely related key just before which it comes, since the music last closed in it
     /// (`closes::displaced`).
     closed: [Option<usize>; KEYS],
@@ -1511,7 +1519,9 @@ impl KeyFits {
             let last = segments[..at].iter().rev().find_map(|s| s.chords.last()).copied();
             keys.chords = last.filter(|&chord| segments[at].is_within(chord)).into_iter().collect();
         }
-        keys.closed = closes::displaced(&slices[..=now], &keys.fits);
+        let closes = closes::Closes::of(&slices[..=now]);
+        keys.closed_in = closes.last();
+        keys.closed = closes::displaced(&closes, &keys.fits);
         let is_before = |a: usize, b: usize| keys.compare(a, b).is_lt();
         keys.resolving = resolution::resolving(slices, (now, end), &chords, is_before);
         keys
@@ -1524,18 +1534,24 @@ impl KeyFits {
             let best = before.iter().copied().fold(f64::NEG_INFINITY, f64::max);
             std::array::from_fn(|key| here[key] + (before[key] + stay).max(best + change))
         };
-        let mut forward = generated(&segments[0]);
-        for segment in &segments[1..=at] {
-            forward = step(&forward, &generated(segment));
+        let heard: Vec<[f64; KEYS]> = segments.iter().map(generated).collect();
+        let mut forward = heard[0];
+        for here in &heard[1..=at] {
+            forward = step(&forward, here);
         }
-        let mut backward = [0.0; KEYS];
-        for segment in segments[at + 1..].iter().rev() {
-            let ahead = generated(segment);
-            let through: [f64; KEYS] = std::array::from_fn(|key| ahead[key] + backward[key]);
-            backward = step(&through, &[0.0; KEYS]);
+        // By segment, how likely each key there makes what follows.
+        let mut ahead = vec![[0.0; KEYS]; segments.len()];
+        for index in (1..segments.len()).rev() {
+            let through: [f64; KEYS] = std::array::from_fn(|key| heard[index][key] + ahead[index][key]);
+            ahead[index - 1] = step(&through, &[0.0; KEYS]);
         }
+        let around = &heard[at.saturating_sub(1)..segments.len().min(at + 2)];
+        let opening = |key: usize| heard[0][key] + ahead[0][key];
         KeyFits {
-            fits: std::array::from_fn(|key| forward[key] + backward[key]),
+            fits: std::array::from_fn(|key| forward[key] + ahead[at][key]),
+            around: std::array::from_fn(|key| around.iter().map(|fits| fits[key]).sum()),
+            main: (0..KEYS).max_by(|&a, &b| opening(a).total_cmp(&opening(b))).expect("some keys"),
+            closed_in: None,
             closed: [None; KEYS],
             resolving: [None; KEYS],
             segments: (at + 1, segments.len()),
@@ -1914,14 +1930,9 @@ pub fn deciding<'s>(a: &'s [Standing], b: &[Standing]) -> Option<&'s Standing> {
 
 /// Puts the readings offered at the moment heard in order by the comparisons (`compare`), keeping the order in
 /// which they were found where no comparison tells two apart. Every reading given is returned.
-pub fn ordered<T>(heard: &Heard, offered: Vec<T>, label: impl Fn(&T) -> Label) -> Vec<T> {
-    if offered.len() < 2 {
-        return offered;
-    }
-    let _ordering = crate::engine::unscored::ordering();
-    let moment = Moment::of(heard);
+pub fn ordered<T>(moment: &Moment, offered: Vec<T>, label: impl Fn(&T) -> Label) -> Vec<T> {
     let mut standing: Vec<(Vec<Standing>, T)> =
-        offered.into_iter().map(|item| (standings(&moment, &label(&item)), item)).collect();
+        offered.into_iter().map(|item| (standings(moment, &label(&item)), item)).collect();
     standing.sort_by(|(a, _), (b, _)| compare(a, b));
     standing.into_iter().map(|(_, item)| item).collect()
 }

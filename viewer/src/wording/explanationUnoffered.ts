@@ -12,9 +12,11 @@ export interface Unoffered {
   status: "held" | "dropped" | "never_held";
   /**
    * Why a held reading is left out: the notes do not support its chord, its chord is offered otherwise,
-   * the list is full, or a filter.
+   * the list is full, a filter, or it costs too much to believe beside the cheapest reading.
    */
-  left_out_by?: "evidence" | "figure" | "named" | "count" | "filter";
+  left_out_by?: "evidence" | "figure" | "named" | "count" | "filter" | "cost";
+  /** For a reading left out by its cost, the reason in the engine's own words. */
+  reason?: string;
   /** For a reading the filter leaves out, the member of its chord that has not sounded yet. */
   unheard?: "root" | "seventh";
   /** Where the reading was dropped, for a reading held for the moment and not offered. */
@@ -91,6 +93,7 @@ function standingSentence(
       `The listener held ${name} for this moment until ${context.place(dropped.time, dropped.measure)}, where it was dropped.`,
     );
   }
+  if (unoffered.left_out_by === "cost" && unoffered.reason) return said(unoffered.reason);
   const why =
     unoffered.left_out_by === "evidence"
       ? "The notes heard do not support its chord: its root, third or seventh does not sound, the bass it names does not sound lowest, or another chord fits the notes better."

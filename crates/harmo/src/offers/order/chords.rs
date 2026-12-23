@@ -27,7 +27,7 @@ const QUALITIES: [Quality; 8] = [
 /// By how much less likely a chord is for each step it lies further from the tonic. The dominant's root is the third
 /// overtone of the tonic, and overtones are taken to weaken as 1, 1/2, 1/3 (Krumhansl 1990, p. 56). That each further step
 /// weighs as much as the dominant's one is our inference.
-const STEP: f64 = 3.0;
+pub(super) const STEP: f64 = 3.0;
 
 /// The step of a chord that the key does not explain: one beyond the farthest it does, the dominant of iii.
 const FOREIGN: u32 = 5;
@@ -173,6 +173,23 @@ pub fn log_weight(chord: Chord, key: usize) -> f64 {
     LOG_WEIGHTS[quality_index(chord)][usize::from(pitch_class(chord.root))][key]
 }
 
+/// How many steps the chord of a reading lies from the tonic of its key (`Place`): one beyond its goal for a chord heard in a
+/// tonicized key, and `FOREIGN` for one with a note outside the key.
+pub fn steps_of(label: &Label) -> u32 {
+    let steps = |chord: Chord| {
+        let (root, key) = (pitch_class(chord.root), key_index(pitch_class(label.key.tonic), label.key.mode));
+        own_degree(root, chord.quality, key)
+            .map_or(FOREIGN, |degree| own_place(root, chord.quality, degree, key).steps())
+    };
+    match label.tonicized {
+        Some(goal) => {
+            let triad = if goal.mode == Mode::Minor { Quality::Minor } else { Quality::Major };
+            (steps(Chord::new(goal.tonic, triad)) + 1).min(FOREIGN)
+        }
+        None => steps(label.chord()),
+    }
+}
+
 /// Whether `after` is the tonic of the key with index `key` and `before` its dominant or its leading-tone chord, so that the
 /// key's dominant reaches its tonic.
 pub fn resolves(before: Chord, after: Chord, key: usize) -> bool {
@@ -246,7 +263,7 @@ fn complete_chord(notes: impl Iterator<Item = Tpc>) -> Option<Chord> {
 }
 
 /// What makes two chords one: the root and the triad.
-fn identity(chord: Chord) -> (u8, Quality) {
+pub(super) fn identity(chord: Chord) -> (u8, Quality) {
     (pitch_class(chord.root), chord.quality.triad().unwrap_or(chord.quality))
 }
 

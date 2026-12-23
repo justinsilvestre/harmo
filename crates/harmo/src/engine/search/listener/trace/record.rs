@@ -264,6 +264,8 @@ pub struct OfferEntry {
     pub bass: BassHeard,
     /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
     pub lacks_member: Option<bool>,
+    /// Why it is left out as too costly to believe beside the cheapest reading, where it is (`offers::order::cost`).
+    pub too_costly: Option<String>,
 }
 
 /// How the reading's key stands among the interpretations kept after a slice: the opening key of some, their

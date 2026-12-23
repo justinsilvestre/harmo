@@ -4,9 +4,10 @@
 //! at the report point where the notes heard bear it out (`OfferPool::for_offers`, decision 31), is offered, each open
 //! question answered both ways (decision 1; `answers`). The search holds a reading only while the notes have not contradicted it, so
 //! an unsettled reading is offered as what it is: its options while the notes heard by the report point have not
-//! told them apart, and only what is left once they have. No count, margin or score decides what is offered: the
+//! told them apart, and only what is left once they have. No count, margin or score decides what is chosen here: the
 //! list follows the fixed order of the pool, the states held at the moment's slice in the order they were stored
-//! ("What the model leaves unranked"), and `offers::order` puts it in order once chosen.
+//! ("What the model leaves unranked"). `offers::order` puts it in order once chosen, and `offers::order::cost` then leaves out the
+//! readings too costly to believe.
 
 pub mod answers;
 pub mod unsettled;

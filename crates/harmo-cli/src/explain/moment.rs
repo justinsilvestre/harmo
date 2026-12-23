@@ -12,7 +12,7 @@ use harmo::offers::evidence::notes::{chord_has_evidence, states_no_chord};
 use harmo::offers::offer::filter::{Candidate, Unheard, left_out_for};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offer::pool::chord_bass::Basses;
-use harmo::offers::offered::holders::offered_holders;
+use harmo::offers::offered::holders::{offered_holders, too_costly};
 use harmo::output::analysis::ReadingOutput;
 use harmo::output::offers::{JointOfferOutput, OfferContext, OffersOutput, offers_output};
 use harmo::output::revision::{RevisionContext, RevisionOutput, revisions_output};
@@ -43,9 +43,12 @@ pub struct UnofferedOutput {
     /// `held` when the search holds it when the readings are offered, `never_held` when no hypothesis does.
     pub status: &'static str,
     /// For a held reading, why it is left out: `evidence` (the notes do not support its chord), `figure` (its bass is
-    /// only a note of a broken chord), `count` or `filter`.
+    /// only a note of a broken chord), `count`, `filter`, or `cost` (it costs too much to believe beside the cheapest).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub left_out_by: Option<&'static str>,
+    /// For a reading left out by its cost, the reason in one sentence (`offers::order::cost`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
     /// For a reading the filter leaves out, the member of its chord not yet heard: `root` or `seventh`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub unheard: Option<&'static str>,
@@ -57,7 +60,7 @@ pub struct UnofferedOutput {
 impl UnofferedOutput {
     /// An output with nothing found but its status.
     pub fn status(status: &'static str) -> UnofferedOutput {
-        UnofferedOutput { status, left_out_by: None, unheard: None, never_held: None }
+        UnofferedOutput { status, left_out_by: None, reason: None, unheard: None, never_held: None }
     }
 }
 
@@ -98,7 +101,21 @@ impl Moment<'_> {
 
     /// Describes why the reading that `wanted` accepts is not offered at the moment.
     pub fn unoffered(&self, wanted: &dyn Fn(&Label) -> bool) -> UnofferedOutput {
-        self.held(wanted).unwrap_or_else(|| self.never_held(wanted))
+        self.too_costly(wanted).or_else(|| self.held(wanted)).unwrap_or_else(|| self.never_held(wanted))
+    }
+
+    /// Why the reading costs too much to be offered, where it was among those chosen for the moment.
+    fn too_costly(&self, wanted: &dyn Fn(&Label) -> bool) -> Option<UnofferedOutput> {
+        let heard = self.heard();
+        let config = &self.search.config.offers;
+        let pool = OfferPool::for_offers(&heard, config)?;
+        let left_out = too_costly(&heard, &pool, config);
+        let (_, reason) = left_out.into_iter().find(|(label, _)| wanted(label))?;
+        Some(UnofferedOutput {
+            left_out_by: Some("cost"),
+            reason: Some(reason),
+            ..UnofferedOutput::status("held")
+        })
     }
 
     /// Returns the readings offered at the moment as the beam stood `lag` quarter notes after it.

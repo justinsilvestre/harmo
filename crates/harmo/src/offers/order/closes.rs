@@ -69,17 +69,36 @@ fn last_close(slices: &[Slice], present: &[u16], key: usize) -> Option<Close> {
     last
 }
 
+/// The last close heard in each key among the slices, with the pitch classes of each slice.
+pub struct Closes<const N: usize> {
+    present: Vec<u16>,
+    closes: [Option<Close>; N],
+}
+
+impl<const N: usize> Closes<N> {
+    pub fn of(slices: &[Slice]) -> Closes<N> {
+        let present: Vec<u16> = slices
+            .iter()
+            .map(|slice| slice.notes.iter().fold(0, |set, note| set | 1 << pitch_class(note.tpc)))
+            .collect();
+        let closes = std::array::from_fn(|key| last_close(slices, &present, key));
+        Closes { present, closes }
+    }
+
+    /// The key the music last closed in, if it has closed.
+    pub fn last(&self) -> Option<usize> {
+        let at = |key: usize| self.closes[key].map(|close| close.at);
+        (0..N).filter(|&key| at(key).is_some()).max_by_key(|&key| at(key))
+    }
+}
+
 /// The key each key displaces: `displaced[key]` is the closely related key that fits the music best (`fits`) of those
 /// that fit it better than `key` and that the music has left by closing in `key`: a close in `key` with a note foreign
-/// to the other key, no close in the other key since, and up to the moment, the last of `slices`, only notes of `key`,
+/// to the other key, no close in the other key since, and up to the moment, the last of the slices heard, only notes of `key`,
 /// "the consistent use of accidentals that distinguish the second key from the first key" (Kostka, Payne and Almén
 /// 2023, p. 299).
-pub fn displaced<const N: usize>(slices: &[Slice], fits: &[f64; N]) -> [Option<usize>; N] {
-    let present: Vec<u16> = slices
-        .iter()
-        .map(|slice| slice.notes.iter().fold(0, |set, note| set | 1 << pitch_class(note.tpc)))
-        .collect();
-    let closes: [Option<Close>; N] = std::array::from_fn(|key| last_close(slices, &present, key));
+pub fn displaced<const N: usize>(heard: &Closes<N>, fits: &[f64; N]) -> [Option<usize>; N] {
+    let Closes { present, closes } = heard;
     std::array::from_fn(|key| {
         let close = closes[key]?;
         if present[close.at + 1..].iter().any(|notes| notes & !scale(key) != 0) {
@@ -130,7 +149,7 @@ mod tests {
     fn displaced_by(key: usize, chords: &[&[&str]]) -> Option<usize> {
         let slices: Vec<Slice> = chords.iter().enumerate().map(|(i, names)| slice(i, names)).collect();
         let fits: [f64; 24] = std::array::from_fn(|key| if key == E_FLAT { -10.0 } else { -20.0 });
-        displaced(&slices, &fits)[key]
+        displaced(&Closes::of(&slices), &fits)[key]
     }
 
     /// Schubert, Schwanengesang, no. 7, mm. 149–150: E♭ major, then G⁷ and C minor. The music has closed in C minor,
@@ -154,7 +173,7 @@ mod tests {
         assert_eq!(displaced_by(C_MINOR, &[g7, &["Eb", "G", "C"]]), None);
         let mut weak = [slice(0, g7), slice(1, c)];
         weak[1].metric_level = BEAT_LEVEL;
-        assert!(displaced(&weak, &[0.0; 24])[C_MINOR].is_none());
+        assert!(displaced(&Closes::of(&weak), &[0.0; 24])[C_MINOR].is_none());
         assert!(last_close(&weak, &[0b1000_1010_0100, 0b1000_1001], C_MINOR).is_none());
     }
 

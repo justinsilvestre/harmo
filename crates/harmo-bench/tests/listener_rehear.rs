@@ -5,7 +5,7 @@
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
-use harmo::offers::offered::holders::offered_at;
+use harmo::offers::offered::holders::chosen_at;
 use harmo::score::musicxml::read_score;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::key::{Key, Mode};
@@ -20,26 +20,26 @@ const G: i32 = 1;
 const C: i32 = 0;
 
 /// Monteverdi's madrigal 3/20, m. 19: D–F–A after the B♭ major of m. 18. The notes rule out the chord the histories
-/// holding G minor hold; the chord gives way all the same, and G minor stays offered, as i in its own key.
+/// holding G minor hold; the chord gives way all the same, and G minor stays held, as i in its own key.
 #[test]
-fn g_minor_stays_offered_at_m19_of_madrigal_3_20() {
+fn g_minor_stays_held_at_m19_of_madrigal_3_20() {
     let g_minor = Key { tonic: G, mode: Mode::Minor };
     let wanted = |label: &Label| label.key == g_minor;
-    assert_eq!(offered(MADRIGAL_3_20, "21", ("19", 1.0), &wanted), Some(true));
+    assert_eq!(given(MADRIGAL_3_20, "21", ("19", 1.0), &wanted), Some(true));
 }
 
 /// The same madrigal, m. 55, beat 3: A♭–E♭–C over A♭2 after the B♭ major triad. C minor, held in the same way,
-/// stays offered.
+/// stays held.
 #[test]
-fn c_minor_stays_offered_at_m55_of_madrigal_3_20() {
+fn c_minor_stays_held_at_m55_of_madrigal_3_20() {
     let c_minor = Key { tonic: C, mode: Mode::Minor };
     let wanted = |label: &Label| label.key == c_minor;
-    assert_eq!(offered(MADRIGAL_3_20, "58", ("55", 3.0), &wanted), Some(true));
+    assert_eq!(given(MADRIGAL_3_20, "58", ("55", 3.0), &wanted), Some(true));
 }
 
-/// Whether a reading that `wanted` accepts is offered once settled at the slice that begins at `(bar, beat)` of the
-/// piece, heard up to the bar `until`; `None` without the corpus.
-fn offered(id: &str, until: &str, (bar, beat): (&str, f64), wanted: &dyn Fn(&Label) -> bool) -> Option<bool> {
+/// Whether the search gives a reading that `wanted` accepts, whatever it costs to believe, once settled at the slice that
+/// begins at `(bar, beat)` of the piece, heard up to the bar `until`; `None` without the corpus.
+fn given(id: &str, until: &str, (bar, beat): (&str, f64), wanted: &dyn Fn(&Label) -> bool) -> Option<bool> {
     let manifest = Manifest::load(Path::new("../../data")).ok()?;
     let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
@@ -49,8 +49,8 @@ fn offered(id: &str, until: &str, (bar, beat): (&str, f64), wanted: &dyn Fn(&Lab
     let config = OfferConfig::default();
     let rules = RuleSet::new(harmo::rules::default_rules(), &Overrides::new()).expect("the rules build");
     let analysis = analyze(&slices, &rules, &config.engine);
-    let offered: Vec<Label> = offered_at(&analysis, &slices, at, &config.settled());
-    Some(offered.iter().any(wanted))
+    let chosen: Vec<Label> = chosen_at(&analysis, &slices, at, &config.settled());
+    Some(chosen.iter().any(wanted))
 }
 
 /// The slice that begins at `start`, within a thousandth of a quarter note, as triplets fall between floats.

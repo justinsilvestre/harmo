@@ -6,8 +6,9 @@ use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self, Basis};
 use harmo::engine::search::listener::trace::{self, Fate, LocalLeft, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
+use harmo::offers::config::OfferConfig;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_sourced;
+use harmo::offers::offered::holders::{chosen_at, offered_sourced};
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::key::in_play::Sign;
@@ -327,6 +328,8 @@ fn a_reading_followed_but_not_offered_is_left_out_by_what_the_offering_recorded(
                 true => "offered::by_states",
                 false => "listener::bass",
             }
+        } else if exact.iter().any(|e| e.too_costly.is_some()) {
+            "offers::order::cost"
         } else if !spans.is_empty() && spans.iter().all(|s| !s.2) {
             "offer::pool::key_in_play"
         } else if record.any_borne_out == Some(true) && !spans.is_empty() && !spans.iter().any(|s| s.2 && s.3)
@@ -429,12 +432,13 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
     for fixture in FIXTURES {
         let (score, search) = searched(fixture);
         let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
-        // Each chord offered is tried in other keys, so that the sample does not depend on the order of the readings
-        // offered.
+        let early = OfferConfig { offer_lag: EARLY_LAG, ..search.config.offers.clone() };
+        // Each chord the search gives is tried in other keys, so that the sample does not depend on which readings are
+        // offered or in what order.
         let moments = (search.slices.len() / 2..search.slices.len()).step_by(3);
         let chords = moments.flat_map(|at| {
             let mut chords: Vec<Label> = Vec::new();
-            for label in offered(&search, at, EARLY_LAG) {
+            for label in chosen_at(&search.analysis, &search.slices, at, &early) {
                 if !chords.iter().any(|c| c.chord() == label.chord() && c.bass() == label.bass()) {
                     chords.push(label);
                 }

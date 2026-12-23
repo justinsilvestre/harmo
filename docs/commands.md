@@ -34,7 +34,7 @@ Commands that search a score or the corpus (`analyze`, `view`, `explain`, `inspe
 
 A key that names no rule, parameter or setting is an error.
 
-`harmo rules` lists every rule with its hooks, summary, citations and parameters (each with default, unit and provenance), the kinds of memory, the rules of the readers that run after the search, the offer rules and the sources. Every rule is on by default.
+`harmo rules` lists every rule with its hooks, summary, citations and parameters (each with default, unit and provenance), the kinds of memory, the rules of the readers that run after the search, the offer rules, the test that leaves out readings too costly to believe and the sources. Every rule is on by default.
 
 **Settings.** Each setting can be given in `--params` by name or as an option with dashes for underscores: `--offer-lag 4`, `--safety-stop 0`. A run records every setting by name, so that `bench` and `compare-runs` can show where two runs differ. A switch is off at 0 and on at any other value.
 
@@ -241,7 +241,7 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 
 The readings compared are those offered at `settled_lag` after the slice that holds the moment, as `bench` scores them. The line under the heading lists them by rank, readings that share a rank together, then those offered at `offer_lag`. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
 
-A reading that is not offered gets *Why this reading is not offered* first: what left it out of the interpretations held, how an earlier interpretation lost it, or which rule kept it from opening.
+A reading that is not offered gets *Why this reading is not offered* first: what left it out of the interpretations held, how an earlier interpretation lost it, or which rule kept it from opening. For a reading left out by its cost, one sentence gives the difference from the cheapest reading and what makes it up.
 
 `--trace` records the steps in a second search of the piece (`crates/harmo/src/engine/search/listener/trace.rs`). The output lists the readings offered for the moment, then the steps by which the listener came to hold the reading asked for, or the step at which its path ended: how the key came into play, where the notes suggested the chord and by which rule, where interpretations were confirmed or ruled out and by which condition. Each step has its measure and beat, the notes sounding, and the rule with source and page. Each reading's steps begin with `Reading: ...`; steps shared word for word are written once under `Shared by ...:`.
 
@@ -362,7 +362,7 @@ Each has a 95% interval from resampling the pieces and, with `--compare`, its ch
 
 ### How the readings offered are chosen
 
-The readings offered at a moment are those that the listener's states held at its slice give it, on a way the music went on to a state held at the report point, where the notes heard by then bear them out, each open question answered both ways ([search.md](search.md); decisions 1, 24 and 31 of [the listener-state design](design/listener-state.md)). No count or cut-off limits them. One offer rule, `offer.common_chord_before_sign`, adds the new key for a chord named in the key held before the sign of the key its interpretation turns to. The same readings are offered in `bench`, in the documents of `analyze` and `view`, and in `explain`.
+The readings offered at a moment are those that the listener's states held at its slice give it, on a way the music went on to a state held at the report point, where the notes heard by then bear them out, each open question answered both ways ([search.md](search.md); decisions 1, 24 and 31 of [the listener-state design](design/listener-state.md)). No count limits them, but those that cost more to believe than the cheapest one by more than a change of key are left out ([design](design/listener-state.md#the-readings-too-costly-to-offer)). One offer rule, `offer.common_chord_before_sign`, adds the new key for a chord named in the key held before the sign of the key its interpretation turns to. The same readings are offered in `bench`, in the documents of `analyze` and `view`, and in `explain`.
 
 ## compare-runs
 

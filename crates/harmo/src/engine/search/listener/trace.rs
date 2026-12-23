@@ -485,6 +485,7 @@ pub fn offer_entry(
                 is_left_open,
                 bass,
                 lacks_member: None,
+                too_costly: None,
             });
         }
     });
@@ -506,6 +507,28 @@ pub fn offer_lacks(now: usize, label: Label, lacks: bool) {
                 is_left_open: false,
                 bass: BassHeard::AtMoment,
                 lacks_member: Some(lacks),
+                too_costly: None,
+            }),
+        }
+    });
+}
+
+/// Records why the offering left out a reading of the moment `now` as too costly to believe beside the cheapest.
+pub fn offer_too_costly(now: usize, label: Label, reason: &str) {
+    with_record(|record| {
+        if now != record.target.at || !record.target.holds_chord(&label) {
+            return;
+        }
+        match record.offer_entries.iter_mut().find(|e| e.label == label) {
+            Some(entry) => entry.too_costly = Some(reason.to_string()),
+            None => record.offer_entries.push(OfferEntry {
+                label,
+                spans: Vec::new(),
+                stray: None,
+                is_left_open: false,
+                bass: BassHeard::AtMoment,
+                lacks_member: None,
+                too_costly: Some(reason.to_string()),
             }),
         }
     });

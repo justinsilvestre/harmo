@@ -163,7 +163,8 @@ fn covering_segment(
 }
 
 /// The decisions of the search that bear on what is offered at the moment: how it holds
-/// interpretations, and how it offers the readings of a moment. Neither margin, count nor score has a part in them.
+/// interpretations, and how it offers the readings of a moment. Neither margin, count nor score has a part in what is
+/// held; the readings offered are shortened by their cost once chosen (`offers::order::cost`).
 fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
     let layers = &search.analysis.layers;
     let held_after = |slice: usize| layers.key.ranking(slice).map_or(0, |ranking| ranking.len());
@@ -187,7 +188,8 @@ fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
                      on to a state held at the report point, is offered where the notes bear it out and its key is \
                      in play, each open question answered both ways, ranked by the comparisons (offers::order); readings \
                      that none tells apart share a rank, and are listed within it in the order in which the states were \
-                     stored, which expresses no preference (decisions 24, 31, 32)"
+                     stored, which expresses no preference (decisions 24, 31, 32); then those that cost more to believe \
+                     than the cheapest by more than a change of key are left out (offers::order::cost)"
                 .to_string(),
             code: harmo::offers::offered::by_states::BY_STATES_CODE,
         },

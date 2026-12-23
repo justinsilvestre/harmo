@@ -178,17 +178,13 @@ test("each moment's questions are headed as a teacher would ask them", () => {
     ]),
   );
   expect(titles).toEqual({
-    k545: ["Mediant seventh or tonic?", "Does the chord change at m. 14, beat 1.5?"],
-    chorale003: ["Submediant seventh or tonic?"],
+    k545: ["Tonic or mediant?"],
+    chorale003: ["Tonic or submediant seventh?"],
     chorale007: ["Tonic six-four or dominant?"],
     pivot: ["Mediant or dominant?"],
     suspension: ["Supertonic seventh or subdominant?"],
     applied: ["Dominant seventh or supertonic?", "Does the chord change at m. 6, beat 1?"],
-    change: [
-      "Leading-tone chord or supertonic?",
-      "Does the chord change at m. 13, beat 1?",
-      "Root position or third inversion?",
-    ],
+    change: ["Leading-tone chord or supertonic?", "Does the chord change at m. 13, beat 1?"],
   });
 });
 
@@ -232,7 +228,7 @@ test("the key so far names the key each moment's inspected reading holds, where 
   expect(texts).toEqual({
     k545: "Up to this chord, the listener has held G major since m. 12, beat 2, after C major, the home key, not yet confirmed by a cadence or a phrase ending.",
     chorale003:
-      "Up to this chord, the listener has held A minor since m. 1, beat 2, after A major, the home key, confirmed by the phrase ending at the fermata on m. 2, beat 3.",
+      "Up to this chord, the listener has held A minor since the opening, confirmed by the phrase ending at the fermata on m. 2, beat 3.",
     chorale007:
       "Up to this chord, the listener has held A major since m. 33, beat 1, after E major, confirmed by the phrase ending at the fermata on m. 34, beat 1.",
     pivot:
