@@ -135,7 +135,7 @@ Each question below is one the sources leave to the analyst. For each, the page 
 - **An imperfect authentic cadence with the fifth degree in the melody.** It may be better heard as a perfect cadence whose melody lies in an inner part, and "the topic requires further research" (Caplin 2024, pp. 92–93).
 - **A held dominant.** Hepokoski and Darcy hear a dominant that first ends a half cadence go on to become the penultimate chord of an authentic cadence; Caplin "cannot rule it out as a theoretical possibility" (2024, p. 52, note 216).
 - **A cadence in the dominant's key followed at once by the home key**, heard both as a perfect cadence in the new key and as a half cadence in the old (Caplin 2024, pp. 121–122).
-- **In the engine:** each interpretation has its own cadences, found by the cadence detector on its chords as heard by then, so different readings can hear different cadences at a moment (`crates/harmo/src/offers/offered/closure.rs`). A half cadence heard in place of an authentic cadence is kept only where the reading ends a phrase on its dominant. The cadence rules settle the first four questions one way, as the developer list below records.
+- **In the engine:** each interpretation has its own cadences, found by the cadence detector on its chords, so different readings can hear different cadences at a moment, and a reading offered hears every cadence that some interpretation holding it hears (`crates/harmo/src/offers/offered/closure.rs`). A half cadence is kept only where the notes do not take its dominant on to the tonic within the same group. The cadence rules settle the first four questions one way, as the developer list below records.
 
 ### Where phrases end
 
