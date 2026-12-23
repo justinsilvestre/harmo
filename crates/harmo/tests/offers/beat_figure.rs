@@ -37,7 +37,7 @@ fn figures(beats: &[Vec<SliceNote>], root: &str, quality: Quality, bass: &str) -
     let key = Key::parse("C", "major").unwrap();
     let label = Label::new(key, None, Chord::new(tpc(root), quality), tpc(bass));
     let slices = slices(beats);
-    (0..4).map(|beat| figure_between(&slices, label, (beat as f64, beat as f64 + 1.0)).figure()).collect()
+    slices.iter().map(|beat| figure_over(std::slice::from_ref(beat), label).figure()).collect()
 }
 
 #[test]

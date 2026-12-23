@@ -2,10 +2,10 @@
 //! Almén 2023, p. 43), and a segment's bass is decided over the whole segment, so the chord over the bass that the
 //! beat has reached by the moment, where it differs from the segment's, is offered by no other rule.
 
-use super::figure::BEAT_LEVEL;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::offers::beat_figure::figure_between;
+use crate::offers::beat::{BEAT_LEVEL, unit};
+use crate::offers::beat_figure::figure_over;
 use crate::offers::layer::ChordName;
 use crate::pitch::pitch_class;
 use crate::theory::chord::{Chord, Quality};
@@ -29,12 +29,12 @@ pub fn moment_bass(heard: &Heard, hypothesis: KeyHypothesisId) -> Option<ChordNa
     if classes.len() < 2 || member as u8 == chord.inversion {
         return None;
     }
-    let onset = (0..=now).rev().find(|&i| slices[i].metric_level >= BEAT_LEVEL).unwrap_or(now);
-    if (onset..now).any(|i| slices[i].bass().is_some_and(|b| b.midi < bass.midi)) {
+    if (unit(slices, now, BEAT_LEVEL).onset..now)
+        .any(|i| slices[i].bass().is_some_and(|b| b.midi < bass.midi))
+    {
         return None;
     }
-    let figure =
-        ChordName::of(&figure_between(slices, segment.label(), (slice.start, slice.start + slice.duration)));
+    let figure = ChordName::of(&figure_over(&slices[now..=now], segment.label()));
     let is_triad_six_four = figure.inversion == 2 && is_triad(figure.quality);
     let named = Chord::new(figure.root, figure.quality);
     let defining = named.members().take(2).map(pitch_class).collect::<Vec<_>>();

@@ -3,7 +3,7 @@
 
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
-use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::beat::{BEAT_LEVEL, end_after, unit};
 use crate::offers::offer::pool::chord_bass::Basses;
 use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
@@ -43,6 +43,10 @@ pub struct MomentNotes {
     windows: [Window; 2],
     /// The first and last slice of each window: the moment's slice, and its beat up to the report point.
     spans: [(usize, usize); 2],
+    /// The first and last slice of the beats in which the moment's notes sound, up to the report point: its own beat and any
+    /// it is held into. The chord's bass may come in late, under notes already held, "the upper voices of a 5/3 chord whose
+    /// bass is delayed" (Aldwell, Schachter and Cadwallader 2019, p. 355), so it is looked for in all of them.
+    figure: (usize, usize),
     lowest: Vec<u8>,
     /// Where nothing sounds from the beat's onset to the moment, the lowest note and the notes of the last slice
     /// before that sounded: what is heard through the rest.
@@ -54,10 +58,9 @@ pub struct MomentNotes {
 impl MomentNotes {
     pub fn of(heard: &Heard) -> MomentNotes {
         let (slices, now) = (heard.slices(), heard.now());
-        let onset = beat_onset(slices, now);
-        let end = (now + 1..=heard.last())
-            .find(|&i| slices[i].metric_level >= BEAT_LEVEL)
-            .unwrap_or(heard.last() + 1);
+        let so_far = &slices[..=heard.last()];
+        let (onset, end) = unit(so_far, now, BEAT_LEVEL).window();
+        let figure = (onset, end_after(so_far, now, BEAT_LEVEL) - 1);
         let lowest: Vec<u8> =
             (onset..=now).filter_map(|i| slices[i].bass()).map(|n| pitch_class(n.tpc)).collect();
         let last_sounding =
@@ -67,7 +70,7 @@ impl MomentNotes {
         let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
         let spans = [(now, now), (onset, end - 1)];
         let before_silence_at = last_sounding;
-        MomentNotes { windows, spans, lowest, before_silence, before_silence_at }
+        MomentNotes { windows, spans, figure, lowest, before_silence, before_silence_at }
     }
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
@@ -115,7 +118,7 @@ impl MomentNotes {
     /// moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded before it, with
     /// its lowest note as the bass, are what is heard there. The bass of an accompaniment figure over the chord, the
     /// member of it lowest in register among the notes sounding lowest in the moment's beat, is heard as its bass
-    /// throughout the beat (`member_bass::lowest_in_span`; decision 25), and so is the note that led a broken chord, while
+    /// throughout the beat, and any beat into which the moment's notes are held (`member_bass::lowest_in_span`; decision 25), and so is the note that led a broken chord, while
     /// the chord lasts (`chord_bass`; decision 52). A reading that named the
     /// chord as it stood before its bass, third or seventh sounded names a reading that the notes have since
     /// sharpened past, and so has left play (principle 4). How well the chord fits the notes beside other chords decides nothing: which chord the notes
@@ -171,7 +174,7 @@ impl MomentNotes {
         label: &Label,
         member: &dyn Fn() -> Option<Tpc>,
     ) -> bool {
-        let lowest_member = || member_bass::lowest_in_span(heard, *label, self.spans[1]);
+        let lowest_member = || member_bass::lowest_in_span(heard, *label, self.figure);
         self.is_bass_heard(heard, label)
             || member() == Some(label.bass())
             || lowest_member() == Some(label.bass())
@@ -237,10 +240,6 @@ fn segment_end(heard: &Heard, segment: &KeySegment, now: usize) -> usize {
     let start = segment.heard.start as usize;
     let end_time = (slices[start].start + segment.heard.duration).min(slices[now].start + LOOK_AHEAD);
     (now..=heard.last()).take_while(|&i| slices[i].start < end_time - 1e-9).last().unwrap_or(now)
-}
-
-fn beat_onset(slices: &[Slice], now: usize) -> usize {
-    (0..=now).rev().find(|&i| slices[i].metric_level >= BEAT_LEVEL).unwrap_or(now)
 }
 
 /// Returns how long each pitch class sounds from slice `start` to slice `end`, and the spellings sounding there.

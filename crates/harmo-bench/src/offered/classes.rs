@@ -6,6 +6,7 @@ use harmo::engine::model::{KeyHypothesisId, KeySegment};
 use harmo::engine::search::listener::chord_kind::{ChordKind, kind_of};
 use harmo::heard::Heard;
 use harmo::memory::key::play::Tonicized;
+use harmo::offers::beat::{BEAT_LEVEL, unit};
 use harmo::offers::evidence::notes::MomentNotes;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::rules::chord::condition::change::{sounds_another_chord, states_another_chord};
@@ -235,8 +236,8 @@ pub fn bear_out_parts(heard: &Heard, pool: &OfferPool, h: KeyHypothesisId, label
     } else {
         "-"
     };
-    let onset = (0..=now).rev().find(|&i| slices[i].metric_level >= 2).unwrap_or(now);
-    let end = (now + 1..=heard.last()).find(|&i| slices[i].metric_level >= 2).unwrap_or(heard.last() + 1) - 1;
+    let (onset, end) = unit(&slices[..=heard.last()], now, BEAT_LEVEL).window();
+    let end = end - 1;
     let rest = (onset..=now)
         .all(|i| slices[i].bass().is_none())
         .then(|| (0..onset).rev().find(|&i| slices[i].bass().is_some()))

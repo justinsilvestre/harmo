@@ -1,7 +1,7 @@
 //! The closes heard in each key, by which `KEY_FIT` prefers the key the music last closed in to one closely related to
 //! it: a dominant that moves to its tonic, both in root position, the tonic arriving where a segment begins.
 
-use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::beat::BEAT_LEVEL;
 use crate::pitch::pitch_class;
 use crate::score::slicing::Slice;
 

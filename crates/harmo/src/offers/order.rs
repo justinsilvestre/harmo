@@ -21,7 +21,7 @@ use self::chords::{ChordInKey, HeardChord};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
-use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::beat::{BEAT_LEVEL, Unit, unit};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::rules::sources::{
@@ -966,43 +966,6 @@ fn sounding(slices: &[Slice]) -> Vec<Tpc> {
     notes
 }
 
-/// The slices that sound in a metrical unit, among the slices heard.
-#[derive(Clone, Copy)]
-struct Unit {
-    /// The first slice that sounds in it, which is held into it from before where no slice starts at its onset.
-    onset: usize,
-    /// One past the last slice that sounds in it, which may be held past its end.
-    end: usize,
-    /// Whether the first slice is held into it.
-    is_held_into: bool,
-    /// The metric level of its onset.
-    level: u8,
-}
-
-impl Unit {
-    fn window(self) -> (usize, usize) {
-        (self.onset, self.end)
-    }
-}
-
-/// The metrical unit of `level` in which slice `now` starts. A unit starts where a slice does, or inside a slice that is
-/// held over its onset (`Slice::crossed`).
-fn unit(slices: &[Slice], now: usize, level: u8) -> Unit {
-    let starts = |at: usize| slices[at].metric_level >= level;
-    let last_crossed = |at: usize| slices[at].crossed.iter().copied().rfind(|&crossed| crossed >= level);
-    let begins = |at: usize| match last_crossed(at).filter(|_| at < now) {
-        Some(crossed) => Some((at, true, crossed)),
-        None => starts(at).then_some((at, false, slices[at].metric_level)),
-    };
-    let (onset, is_held_into, level_at) =
-        (0..=now).rev().find_map(begins).unwrap_or((now, false, slices[now].metric_level));
-    let end = (now..slices.len()).find_map(|at| match at > now && starts(at) {
-        true => Some(at),
-        false => last_crossed(at).map(|_| at + 1),
-    });
-    Unit { onset, end: end.unwrap_or(slices.len()), is_held_into, level: level_at }
-}
-
 /// The slices whose notes a moment's readings are compared on, from the first to one past the last: the moment's beat,
 /// or only the part of it, half a beat or a third, in which the moment falls, where the beat holds more than one
 /// chord. A chord that changes on a weak part of a beat is heard only "if there is no good alternative" (Temperley
@@ -1875,6 +1838,7 @@ pub fn groups(standing: &[Vec<Standing>]) -> Vec<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::offers::beat::end_after;
     use crate::pitch::tpc_from_name;
     use crate::theory::chord::Chord;
     use crate::theory::key::{Key, Mode};
@@ -2737,6 +2701,7 @@ mod tests {
         assert_eq!(unit(&slices, 0, BEAT_LEVEL).window(), (0, 2));
         assert_eq!(unit(&slices, 1, BEAT_LEVEL).window(), (0, 2));
         assert_eq!(unit(&slices, 2, BEAT_LEVEL).window(), (1, 3));
+        assert_eq!([0, 1, 2].map(|at| end_after(&slices, at, BEAT_LEVEL)), [2, 3, 3]);
     }
 
     /// Where no chord comes in, the last before is named only while the notes still belong to it.
