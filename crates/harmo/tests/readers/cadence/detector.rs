@@ -319,6 +319,63 @@ fn a_melody_left_alone_does_not_change_the_position() {
     assert!(detect(&moment).is_none());
 }
 
+fn g_major() -> Key {
+    Key::new(tpc("G"), Mode::Major)
+}
+
+/// Am, D7 heard as V7/V in C, and G heard in G major, then `next`, heard as the reading of the G chord is judged
+/// (Bach, Prelude in C, WTC I, mm. 9–11).
+fn arrival_in_g(next: &[KeySegment], quality: Quality) -> Option<Judgment> {
+    let applied = segment(1, "D", Quality::DominantSeventh, "D");
+    let function = Function { tonicized: Some(g_major()), ..applied.function };
+    let arrival = segment(2, "G", quality, "G");
+    let arrival = KeySegment { function: Function::diatonic(g_major()), ..arrival };
+    let segments =
+        [&[segment(0, "A", Quality::Minor, "A"), KeySegment { function, ..applied }, arrival], next].concat();
+    let mut slices = slices(&[4; 4], "B");
+    slices[1].notes = with_dominant_sounding(&[1, 4], &[("D", 38), ("F#", 66)])[1].notes.clone();
+    detect(&Moment { segments: &segments, index: 2, slices: &slices, heard_until: 4.0, endings: &[] })
+}
+
+#[test]
+fn an_applied_dominant_makes_a_cadence_in_the_key_where_the_music_arrives() {
+    let cadence = arrival_in_g(&[], Quality::Major).map(|judgment| (judgment.kind, judgment.key));
+    assert_eq!(cadence, Some((CadenceKind::Iac, g_major())));
+}
+
+#[test]
+fn an_arrival_that_gains_a_seventh_makes_no_cadence_in_its_key() {
+    let next = segment(3, "G", Quality::DominantSeventh, "G");
+    assert!(arrival_in_g(&[next], Quality::Major).is_none());
+}
+
+#[test]
+fn an_arrival_that_goes_on_to_the_old_tonic_makes_no_cadence_in_its_key() {
+    let next = segment(3, "C", Quality::Major, "C");
+    assert!(arrival_in_g(&[next], Quality::Major).is_none());
+}
+
+#[test]
+fn an_arrival_with_a_seventh_makes_no_cadence_in_its_key() {
+    assert!(arrival_in_g(&[], Quality::MajorSeventh).is_none());
+}
+
+#[test]
+fn an_arrival_under_a_sounding_seventh_makes_no_cadence_in_its_key() {
+    let applied = segment(1, "D", Quality::DominantSeventh, "D");
+    let function = Function { tonicized: Some(g_major()), ..applied.function };
+    let arrival = segment(2, "G", Quality::Major, "G");
+    let arrival = KeySegment { function: Function::diatonic(g_major()), ..arrival };
+    let segments = [segment(0, "A", Quality::Minor, "A"), KeySegment { function, ..applied }, arrival];
+    let mut slices = slices(&[4; 3], "B");
+    slices[1].notes = with_dominant_sounding(&[1, 4], &[("D", 38), ("F#", 66)])[1].notes.clone();
+    slices[2].notes = with_dominant_sounding(&[1, 4], &[("G", 43), ("F", 65)])[1].notes.clone();
+    assert!(
+        detect(&Moment { segments: &segments, index: 2, slices: &slices, heard_until: 4.0, endings: &[] })
+            .is_none()
+    );
+}
+
 #[test]
 fn a_dominant_reached_from_another_key_makes_no_cadence() {
     let mut before = ii6();

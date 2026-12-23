@@ -1,4 +1,4 @@
-import type { AnalysisDocument, Revision, Segment } from "../analysisDocument";
+import type { AnalysisDocument, CadencePlace, Revision, Segment } from "../analysisDocument";
 import { capitalized } from "./grammar";
 import { keyWords } from "./keyWords";
 import { cadenceInKeyWords } from "./readingWords";
@@ -97,6 +97,40 @@ const QUESTION_WORDS: Record<string, string> = {
   seventh: "whether the chord has a seventh",
 };
 
+/**
+ * Tells which key in question a later cadence confirms. The next authentic cadence that the reading ranked first at the
+ * end or a reading offered hears closes the chord's passage, so where it is in another key in question it leaves the key
+ * open; otherwise the next one in the key of the reading ranked first decides.
+ */
+function nextCadenceSentence(keys: string[], { document, segment, place }: Hindsight): Sentence {
+  const key = segment.reading.key;
+  const isNext = (cadence: CadencePlace) =>
+    cadence.time > segment.start && ["PAC", "IAC"].includes(cadence.kind);
+  const index = document.cadences.top.findIndex((c) => c.key === key && isNext(c));
+  const own = document.cadences.top[index];
+  // Where readings hear one arrival in different keys, that of the reading ranked first comes before the others in question.
+  const rank = (k: string) => (k === key ? 0 : keys.includes(k) ? 1 : 2);
+  const next = [...document.cadences.top, ...(document.cadences.offered ?? [])]
+    .filter(isNext)
+    .sort((a, b) => a.time - b.time || rank(a.key) - rank(b.key))[0];
+  const other = next && next.key !== key && keys.includes(next.key) ? next : undefined;
+  const said = (text: string, sources: Source[]): Sentence => ({ text, sources, notes: [] });
+  const confirms = (cadence: CadencePlace) =>
+    `${capitalized(cadenceInKeyWords(cadence))} at ${place(cadence.time, cadence.measure)} confirms ${keyWords(cadence.key)}`;
+  if (other)
+    return said(
+      `${confirms(other)} in a reading offered there, but the reading ranked first hears this chord in ${keyWords(key)}, so the key stays open to interpretation.`,
+      [],
+    );
+  if (!own)
+    return said(`No later cadence confirms the key, so the music leaves this question open.`, []);
+  const outcome =
+    own.status === "Determined"
+      ? ", which settles the key."
+      : " in the reading ranked first, but other readings hear that arrival otherwise, so the key stays open to interpretation.";
+  return said(`${confirms(own)}${outcome}`, [{ kind: "cadence", index }]);
+}
+
 /** Says whether later music settles a question, and by what: only a finding that settles it counts. */
 function answerSentences(
   input: ExplanationInput,
@@ -128,29 +162,7 @@ function answerSentences(
         notes: [],
       });
     }
-    const cadences = document.cadences.top;
-    const confirming = cadences.findIndex(
-      (cadence) =>
-        cadence.key === key &&
-        cadence.time > segment.start &&
-        ["PAC", "IAC"].includes(cadence.kind),
-    );
-    const cadence = cadences[confirming];
-    if (cadence)
-      sentences.push({
-        text:
-          cadence.status === "Determined"
-            ? `${capitalized(cadenceInKeyWords(cadence))} at ${place(cadence.time, cadence.measure)} confirms ${keyWords(key)}, which settles the key.`
-            : `${capitalized(cadenceInKeyWords(cadence))} at ${place(cadence.time, cadence.measure)} confirms ${keyWords(key)} in the reading ranked first, but other readings hear that arrival otherwise, so the key stays open to interpretation.`,
-        sources: [{ kind: "cadence", index: confirming }],
-        notes: [],
-      });
-    else
-      sentences.push({
-        text: `No later cadence confirms the key, so the music leaves this question open.`,
-        sources: [],
-        notes: [],
-      });
+    sentences.push(nextCadenceSentence(keys, hindsight));
     return sentences;
   }
   const words = QUESTION_WORDS[question.kind];

@@ -83,3 +83,27 @@ fn where_the_melody_does_not_enter_the_highest_note_decides() {
     slices[1].notes.retain(|note| !note.melody);
     assert!(!is_perfect(&slices, &tonic(), c_major()));
 }
+
+/// The C major chord with its notes struck one at a time, each held.
+fn broken(names: &[(&str, i32)]) -> Vec<Slice> {
+    let slice = |count: usize| {
+        let mut slice = slices(&[], ("C", 72))[0].clone();
+        slice.start = 0.25 * count as f64;
+        slice.notes = names[..=count].iter().map(|&(name, midi)| note(name, midi, false)).collect();
+        slice.notes[..count].iter_mut().for_each(|held| held.attacked = false);
+        slice
+    };
+    (0..names.len()).map(slice).collect()
+}
+
+#[test]
+fn a_chord_broken_upward_from_its_bass_closes_on_its_top_note() {
+    let slices = broken(&[("C", 48), ("E", 52), ("G", 55), ("C", 60), ("E", 64)]);
+    assert!(!is_perfect(&slices, &tonic(), c_major()));
+}
+
+#[test]
+fn a_chord_broken_upward_to_the_tonic_closes_perfectly() {
+    let slices = broken(&[("C", 48), ("E", 52), ("G", 55), ("C", 60)]);
+    assert!(is_perfect(&slices, &tonic(), c_major()));
+}

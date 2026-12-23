@@ -14,7 +14,7 @@ use crate::engine::rule::Citation;
 use crate::pitch::Tpc;
 use crate::readers::cadence::CadenceKind;
 use crate::readers::cadence::chords::{cadential_dominant_key, is_cadential_six_four, settled_bass};
-use crate::readers::cadence::detector::{Moment, detect};
+use crate::readers::cadence::detector::{HEARD_AHEAD, Moment, detect};
 use crate::readers::cadence::reader::{GOAL_BARS, NOTHING_HEARD};
 use crate::rules::sources::{CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
 use crate::score::slicing::Slice;
@@ -235,11 +235,18 @@ impl KeyMemory {
     /// arriving on it after the chords remembered, or a cadential six-four resolving to a dominant that could make one.
     fn completed_by(&self, segment: &KeySegment, slices: &[Slice]) -> Option<Completion> {
         let start = segment.heard.start;
-        if self.open.dominant.is_some() {
+        if self.open.dominant.is_some() || self.arrives_from_old_key(segment) {
             return self.authentic_cadence(segment, slices).map(Completion::AuthenticCadence);
         }
         let resolved = self.open.six_four.is_some() && cadential_dominant_key(segment, slices).is_some();
         resolved.then_some(Completion::CadentialSixFour(start))
+    }
+
+    /// Returns whether the segment follows a dominant applied, in the key before, to the tonic of the key held, and
+    /// has lasted as far as the detector hears ahead, so that no later chord changes what it hears there.
+    fn arrives_from_old_key(&self, segment: &KeySegment) -> bool {
+        let points_here = |goal: Awaited| goal.applied && goal.key.tonic == self.held.key.tonic;
+        self.open.goal.is_some_and(points_here) && segment.heard.duration >= HEARD_AHEAD - 1e-6
     }
 
     /// Returns where an authentic cadence that the detector hears on the segment arrives. The detector is asked
