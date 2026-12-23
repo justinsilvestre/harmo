@@ -2,8 +2,7 @@
 //! triad in root position on it, whose third and fifth move up by step and back (Kostka, Payne and Almén 2023,
 //! pp. 139–140).
 
-use super::unit;
-use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::pitch::pitch_class;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Quality;

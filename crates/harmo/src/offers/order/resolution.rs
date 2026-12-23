@@ -3,7 +3,7 @@
 
 use super::chords::{HeardChord, resolves};
 use super::closes::{are_closely_related, scale};
-use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::beat::BEAT_LEVEL;
 use crate::pitch::pitch_class;
 use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};

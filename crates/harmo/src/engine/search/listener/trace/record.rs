@@ -242,6 +242,8 @@ pub enum BassHeard {
     AtMoment,
     /// The note that led the chord, though it no longer sounds (decision 52).
     LedChord,
+    /// The lowest of the notes that stated the chord before a line went on alone (decision 55).
+    UnderLine,
     /// None of its notes: a tonic pedal sounds below it (decision 54).
     TonicPedal,
 }

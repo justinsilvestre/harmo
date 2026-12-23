@@ -3,7 +3,7 @@
 //! settled or unsettled in it (`Place`).
 
 use super::{KEYS, goings_on, key_index, key_notes, sounding};
-use crate::offers::added::figure::BEAT_LEVEL;
+use crate::offers::beat::BEAT_LEVEL;
 use crate::pitch::{Tpc, pitch_class, tpc_name};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};

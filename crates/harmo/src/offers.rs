@@ -3,6 +3,7 @@
 //! The analysis document, the viewer and the benchmark all read the readings offered from here.
 
 pub mod added;
+pub mod beat;
 pub mod beat_figure;
 pub mod committed_key;
 pub mod config;

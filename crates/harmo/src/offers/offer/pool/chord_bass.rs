@@ -1,4 +1,4 @@
-//! The bass of a broken chord (decisions 52 and 53 of docs/design/listener-state.md). When the bass moves through the notes
+//! The bass of a broken chord (decisions 52, 53 and 55 of docs/design/listener-state.md). When the bass moves through the notes
 //! of one chord, the note that leads the arpeggiation is "the primary bass note" and the next only gives "the bass some
 //! variety", and the other notes of a left hand's figure "are not part of the bass line" (Kostka, Payne and Almén 2023,
 //! p. 115); which note is the real bass depends on "metric placement, duration, and register" (p. 134). So while the chord
@@ -56,6 +56,21 @@ impl Basses {
             && sounding::holds_every_note(notes, chord)
             && !sounding::state_a_whole_chord(notes)
             && last.is_some_and(|last| identifying_members_sound(chord, classes_of(slices, (last, now))))
+    }
+
+    /// Reports whether the chord is still heard over `bass` under a line that goes on alone, in one part or in octaves: the
+    /// last notes that sounded together stated the whole chord over that bass, the line has gone on from them without a rest
+    /// and not gone below that bass, and the music has not left the chord since.
+    pub fn is_heard_under_a_line(&self, slices: &[Slice], now: usize, chord: Chord, bass: Tpc) -> bool {
+        let Some(last) = (0..now).rev().find(|&at| !slices[at].is_single_line()) else { return false };
+        let notes = &slices[last].notes;
+        let mut line = slices[last + 1..=now].iter().filter_map(Slice::bass);
+        slices[now].is_single_line()
+            && self.over(bass).any(|lowest| lowest.slice == last)
+            && line.all(|note| note.midi >= notes[0].midi)
+            && sounding::holds_every_note(notes, chord)
+            && sounding::state_a_whole_chord(notes)
+            && identifying_members_sound(chord, classes_of(slices, (last, last)))
     }
 
     /// Returns the note of a figure that gives the chord the bass `bass`, if that is all it is: it has only been struck alone,
@@ -167,5 +182,33 @@ mod tests {
     fn a_passing_note_does_not_end_the_bass() {
         let run: [&[(&str, i32)]; 4] = [&[("C", 48)], &[("E", 64)], &[("F", 65)], &[("E", 64)]];
         assert!(in_c_major(&run, "C").0);
+    }
+
+    /// Whether C major over E is still heard at the last slice under a line that goes on alone.
+    fn is_under_line(specs: &[&[(&str, i32)]]) -> bool {
+        let (slices, now) = (slices(specs), specs.len() - 1);
+        let (chord, bass) =
+            (Chord::new(tpc_from_name("C").unwrap(), Quality::Major), tpc_from_name("E").unwrap());
+        Basses::of(&slices, now, chord, 0).is_heard_under_a_line(&slices, now, chord, bass)
+    }
+
+    #[test]
+    fn a_chord_is_still_heard_over_its_bass_under_a_line_alone() {
+        let whole: &[(&str, i32)] = &[("E", 52), ("G", 55), ("C", 72)];
+        assert!(is_under_line(&[whole, &[("D", 74)], &[("C", 72)]]));
+        assert!(!is_under_line(&[whole, &[], &[("G", 67)]]), "where a rest comes before the line");
+        assert!(!is_under_line(&[whole, &[("C", 48)]]), "where the line goes below its bass");
+        assert!(
+            !is_under_line(&[whole, &[("A", 69)], &[("C", 72)]]),
+            "once the line leaps from a note outside the chord"
+        );
+        assert!(
+            !is_under_line(&[&[("E", 52), ("G", 67)], &[("C", 72)]]),
+            "where the notes together left it incomplete"
+        );
+        assert!(
+            !is_under_line(&[whole, &[("G", 67), ("C", 72)]]),
+            "where another note sounds under the line"
+        );
     }
 }
