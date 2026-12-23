@@ -18,7 +18,7 @@ The first three groups are acceptable.
 
 | | Right | Written differently | Defensible | Tendency | Unexplained |
 |---|---:|---:|---:|---:|---:|
-| The best of the readings it offers as it hears each moment, 14.3 on average | 76% | 1% | 14% | 0% | 8% |
+| The best of the readings it offers as it hears each moment, 14.3 on average | 77% | 1% | 14% | 0% | 8% |
 | The best of the readings it still offers two bars later, 11.2 on average | 77% | 1% | 14% | 0% | 8% |
 | Every reading it still offers two bars later | 7% | 0% | 16% | 2% | 75% |
 
