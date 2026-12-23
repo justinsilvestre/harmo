@@ -15,6 +15,10 @@ send this AGENTS.md document and any rules files to any subagents who may do cod
 
 whenever you come across a relatively straightforward or discrete subtask of implementation or investigation, consider using a subagent. when I ask for you or another agent to act as **"coordinator"**, that means I want you to use subagents in this way, you should handle mostly just systematic/design questions yourself.
 
+# music theory
+
+I'm a beginner at music theory. Don't ask me to settle theory questions: decide them from the scholarly literature, test the decision, and explain the result in plain words.
+
 # writing style
 
 - favor a refined, economical writing style--but above all, **please talk like an actual person**.
