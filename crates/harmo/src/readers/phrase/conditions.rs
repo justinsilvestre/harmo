@@ -23,9 +23,10 @@
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::Analysis;
 use crate::heard::Heard;
-use crate::readers::cadence::Cadence;
+use crate::readers::cadence::arrival::HeardArrival;
 use crate::readers::cadence::judgment::Judgment;
 use crate::readers::cadence::reader::{judgments_heard, judgments_top};
+use crate::readers::cadence::{Cadence, CadenceKind};
 use crate::rules::key::group_boundary::begins_group;
 use crate::score::slicing::Slice;
 
@@ -103,6 +104,17 @@ pub fn ends_at_cadence(heard: &Heard, heard_cadence: &HeardCadence) -> bool {
         Some(tonic) => group_heard_to_begin(heard, tonic),
         None => !group_heard_to_begin(heard, heard_cadence.cadence.slice),
     }
+}
+
+/// Reports whether a cadence that a reading offered hears ends a phrase where it arrives. An authentic cadence does, unless
+/// a new group begins on it. A half cadence and a deceptive one do only where a new group is heard to begin next: the
+/// dominant is the end of a group where "the subsequent event is heard to initiate a new group" (Caplin 2024, p. 102), and
+/// a deceptive progression "is often used not to really end a phrase but to extend it" (Kostka, Payne and Almén 2023,
+/// p. 147).
+pub(crate) fn ends_at_arrival(heard: &Heard, cadence: &HeardArrival) -> bool {
+    let Cadence { slice, kind, .. } = cadence.judgment.cadence();
+    let is_final = matches!(kind, CadenceKind::Pac | CadenceKind::Iac) || cadence.group_begins_next;
+    is_final && !group_heard_to_begin(heard, slice)
 }
 
 /// Reports whether `at` is the last onset before a new group is heard to begin, or the last onset of the piece.

@@ -55,7 +55,7 @@ fn chord(start: u32, root: &str, quality: Quality) -> KeySegment {
 /// The type of the cadence that the last chord of `path` is heard to arrive at.
 fn heard(slices: &[Slice], path: &[KeySegment]) -> Option<CadenceKind> {
     let music = Music { slices, first_endings: &[], lag: 2.0 };
-    hear_arrival(music, path, &CadencesHeard::default()).0.map(|judgment| judgment.kind)
+    hear_arrival(music, path, &CadencesHeard::default()).0.map(|cadence| cadence.judgment.kind)
 }
 
 const II: &[&str] = &["D", "A", "F"];
@@ -112,6 +112,41 @@ fn an_authentic_cadence_is_heard_after_the_half_cadence_its_dominant_might_have_
         hear_arrival(Music { slices: &slices[..heard], first_endings: &[], lag: 3.0 }, path, before)
     };
     let (half, told) = hear(3, &path[..2], &CadencesHeard::default());
-    assert_eq!(half.map(|judgment| judgment.kind), Some(CadenceKind::Half));
+    assert_eq!(half.map(|cadence| cadence.judgment.kind), Some(CadenceKind::Half));
     assert!(hear(4, &path, &told).0.is_some());
+}
+
+#[test]
+fn a_tonic_that_a_lone_voice_passes_through_arrives_at_no_cadence() {
+    assert_eq!(heard(&music(&[II, V, &["C"], &["D"]]), &authentic_cadence()), None);
+}
+
+#[test]
+fn a_dominant_that_goes_on_sounding_over_a_passing_note_does_not_arrive_again() {
+    let slices = music(&[V, &["G", "D", "B", "C"], V, IV6]);
+    let path = [chord(1, "D", Quality::Minor), chord(2, "G", Quality::Major)];
+    let mut on_a_weak_beat = slices.clone();
+    on_a_weak_beat[2].metric_level = 1;
+    assert_eq!(heard(&on_a_weak_beat, &path), None);
+}
+
+#[test]
+fn a_dominant_that_only_sounds_its_root_makes_no_authentic_cadence() {
+    assert_eq!(heard(&music(&[II, &["G", "D"], I, II]), &authentic_cadence()), None);
+}
+
+#[test]
+fn a_new_group_is_heard_to_begin_after_a_dominant_that_a_gap_follows() {
+    let next_begins = |slices: &[Slice]| {
+        let music = Music { slices, first_endings: &[], lag: 2.0 };
+        let cadence = hear_arrival(music, &half_cadence(), &CadencesHeard::default()).0;
+        cadence.expect("a half cadence").group_begins_next
+    };
+    let without = music(&[I, II, V, IV6, I]);
+    assert!(!next_begins(&without));
+    let mut with_rest = without;
+    with_rest[2].duration = 1.0;
+    let rest = Slice { start: 5.0, duration: 1.0, notes: vec![], ..with_rest[2].clone() };
+    with_rest.insert(3, rest);
+    assert!(next_begins(&with_rest));
 }

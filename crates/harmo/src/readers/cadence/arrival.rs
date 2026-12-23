@@ -21,6 +21,9 @@ use crate::theory::key::{Key, Mode};
 use std::ops::Range;
 use std::rc::Rc;
 
+const ROOT: usize = 0;
+const THIRD: usize = 1;
+const SEVENTH: usize = 3;
 const MINOR_THIRD: i32 = -3;
 const BEAT: f64 = 1.0;
 const EPSILON: f64 = 1e-6;
@@ -72,31 +75,72 @@ pub struct Music<'a> {
 }
 
 /// Whether a chord may arrive at a cadence after the chord before it. `hear_arrival` hears no other. It is a triad in root
-/// position that has not sounded before, and either a dominant or the chord after one. That dominant sounds in more than one
-/// voice: a lone voice "states no dominant harmony" (`cadence.half_arrival`), whether the dominant is the last chord or the
-/// last but one.
+/// position that first appears there, and either a dominant or the chord after a dominant that the notes state.
 pub fn may_arrive(slices: &[Slice], before: &KeySegment, arrival: &KeySegment) -> bool {
-    let (chord, function) = (arrival.heard.chord, arrival.function);
-    let is_dominant = function.tonicized.is_none() && chord.root == dominant(function.key);
     let is_after_dominant =
         || before.function.tonicized.is_some() || cadential_dominant_key(before, slices).is_some();
-    is_root_triad(arrival, chord.root)
-        && (is_dominant || !is_lone(slices, before) && is_after_dominant())
+    may_follow(before, arrival)
+        && (is_own_dominant(arrival) || states_dominant(slices, before) && is_after_dominant())
+        && appears(slices, arrival)
         && !sounded_before(slices, before, arrival)
 }
 
-/// Whether a chord sounds as a single voice throughout, at most one note at a time.
-fn is_lone(slices: &[Slice], chord: &KeySegment) -> bool {
-    slices_in(chord, slices).iter().all(|slice| slice.notes.len() <= 1)
+/// Whether `may_arrive` may hold, by what the two chords are, whenever the chord before began.
+pub fn may_follow(before: &KeySegment, arrival: &KeySegment) -> bool {
+    let is_applied = before.function.tonicized.is_some();
+    is_root_triad(arrival, arrival.heard.chord.root)
+        && (is_own_dominant(arrival) || is_applied || is_own_dominant(before))
+}
+
+/// Whether a chord is built on the fifth degree of its key, and not heard as an applied chord.
+fn is_own_dominant(chord: &KeySegment) -> bool {
+    chord.function.tonicized.is_none() && chord.heard.chord.root == dominant(chord.function.key)
+}
+
+/// Whether the notes state a dominant: its root sounds, and its third or seventh, since in the dominant seventh "examples
+/// with the 3rd omitted are not rare" (Kostka, Payne and Almén 2023, p. 224). They sound in more than one voice: a lone voice
+/// "states no dominant harmony" (`cadence.half_arrival`), whether the dominant is the last chord or the last but one.
+fn states_dominant(slices: &[Slice], chord: &KeySegment) -> bool {
+    let sounding = slices_in(chord, slices);
+    let sounds = |index: usize| {
+        let member = chord.heard.chord.members().nth(index);
+        member.is_some_and(|member| sounding.iter().flat_map(|slice| &slice.notes).any(|n| n.tpc == member))
+    };
+    sounding.iter().any(|slice| slice.notes.len() > 1) && sounds(ROOT) && (sounds(THIRD) || sounds(SEVENTH))
+}
+
+/// Whether the arrival's chord appears where it is said to begin: one of its notes is struck there, over its root, and it
+/// is more than a passing note of a lone voice. Where a single note sounds there, another joins it within a beat, before a
+/// note foreign to the chord.
+fn appears(slices: &[Slice], arrival: &KeySegment) -> bool {
+    let (chord, at) = (arrival.heard.chord, arrival.heard.start as usize);
+    let is_struck = slices[at].notes.iter().any(|n| n.attacked && chord.member_index(n.tpc).is_some());
+    let is_over_root = bass(&slices[at]) == Some(chord.root);
+    let is_lone = |slice: &&Slice| slice.notes.len() <= 1 && holds(chord, &slice.notes);
+    let states_chord = slices[at].notes.len() > 1
+        || slices[at..]
+            .iter()
+            .take_while(|slice| slice.start < slices[at].start + BEAT - EPSILON)
+            .find(|slice| !is_lone(slice))
+            .is_some_and(|slice| holds(chord, &slice.notes));
+    is_struck && is_over_root && states_chord
+}
+
+/// A cadence heard to arrive.
+#[derive(Clone, Debug)]
+pub struct HeardArrival {
+    pub judgment: Judgment,
+    /// Whether a new group, or a return of earlier music, is heard to begin after its last chord.
+    pub group_begins_next: bool,
 }
 
 /// Hears whether the last chord of `path`, the chords that a history heard, arrives at a cadence, after the cadences
-/// heard before it. Returns the judgment where it is the goal of a passage, and the cadences heard with it.
+/// heard before it. Returns the cadence where it is the goal of a passage, and the cadences heard with it.
 pub fn hear_arrival(
     music: Music,
     path: &[KeySegment],
     before: &CadencesHeard,
-) -> (Option<Judgment>, CadencesHeard) {
+) -> (Option<HeardArrival>, CadencesHeard) {
     let slices = music.slices;
     let none = || (None, before.clone());
     let at = path[path.len() - 1].heard.start as usize;
@@ -139,13 +183,33 @@ pub fn hear_arrival(
     let goals = earlier.iter().filter_map(|h| Some((h.slice, h.kind?))).chain(kind.map(|kind| (at, kind)));
     let is_goal = kept_goals(goals, |&goal| goal, slices).last().is_some_and(|&(slice, _)| slice == at);
     let heard = HeardBefore { slice: at, first, kind, earlier: before.clone() };
-    (judgment.filter(|_| is_goal), CadencesHeard(Some(Rc::new(heard))))
+    let hear = |judgment| {
+        let group_begins_next = group_begins_next(&moment(f64::INFINITY, &arrivals));
+        HeardArrival { judgment, group_begins_next }
+    };
+    (judgment.filter(|_| is_goal).map(hear), CadencesHeard(Some(Rc::new(heard))))
+}
+
+/// Whether a new group, or a return of earlier music, begins while the arrival's chord lasts or with the next chord, the
+/// first notes foreign to it that are struck over another bass.
+fn group_begins_next(moment: &Moment) -> bool {
+    let (slices, arrival) = (moment.slices, &moment.segments[moment.index].heard);
+    let (at, chord) = (arrival.start as usize, arrival.chord);
+    let is_struck = |slice: &Slice| slice.notes.iter().any(|note| note.attacked);
+    let goes_beyond = |slice: &Slice| {
+        is_struck(slice) && !holds(chord, &slice.notes) && bass(slice).is_some_and(|bass| bass != chord.root)
+    };
+    let next = (at + 1..slices.len()).find(|&next| goes_beyond(&slices[next]));
+    (at + 1..=next.unwrap_or(slices.len() - 1))
+        .any(|next| begins_group(slices, next) || begins_restatement(moment, next))
 }
 
 /// Whether the arrival's chord already sounded while the history held the chord before it: a cadence arrives "where the
-/// final harmony of the cadential progression first appears" (Caplin 2024, p. 31), not at a later note of it. It
-/// sounded at an onset at which two or more of its members sound and nothing else, among the last onsets before the arrival
-/// that the chord before does not account for better. The bass of a cadential six-four is the dominant's.
+/// final harmony of the cadential progression first appears" (Caplin 2024, p. 31), not at a later note of it (p. 47). It
+/// sounded at an onset at which two or more of its members sound and nothing else, just before the arrival or among the last
+/// onsets that the chord before does not account for. It also sounded where the arrival brings no member of it that did not
+/// sound just before, or follows a single member alone, unless the arrival falls on a stronger beat, to which those notes
+/// lead. The bass of a cadential six-four is the dominant's, and so is a note that the tonic shares with its dominant.
 fn sounded_before(slices: &[Slice], before: &KeySegment, arrival: &KeySegment) -> bool {
     let (from, to) = (before.heard.start as usize, arrival.heard.start as usize);
     let (chord, earlier) = (arrival.heard.chord, before.heard.chord);
@@ -153,11 +217,19 @@ fn sounded_before(slices: &[Slice], before: &KeySegment, arrival: &KeySegment) -
     let members = |slice: &Slice| chord.members().filter(|&member| sounds(slice, member)).count();
     let over_dominant =
         |slice: &Slice| earlier.root == chord.root + 1 && bass(slice).is_some_and(|tpc| tpc == earlier.root);
-    let sounding = slices[from..to].iter().filter(|slice| !slice.notes.is_empty()).rev();
-    sounding
-        .take_while(|slice| !holds(earlier, &slice.notes) || holds(chord, &slice.notes))
-        .filter(|slice| holds(chord, &slice.notes) && !holds(earlier, &slice.notes))
-        .any(|slice| members(slice) >= 2 && !over_dominant(slice))
+    let brings_nothing_after =
+        |slice: &Slice| chord.members().all(|member| sounds(slice, member) || !sounds(&slices[to], member));
+    let sounding = || slices[from..to].iter().filter(|slice| !slice.notes.is_empty()).rev();
+    let sounded_last = sounding().next().is_some_and(|last| {
+        let is_alone = holds(chord, &last.notes) && !over_dominant(last);
+        let leads_on = last.metric_level < slices[to].metric_level;
+        is_alone && members(last) >= 2 || !leads_on && (is_alone || brings_nothing_after(last))
+    });
+    sounded_last
+        || sounding()
+            .take_while(|slice| !holds(earlier, &slice.notes) || holds(chord, &slice.notes))
+            .filter(|slice| holds(chord, &slice.notes) && !holds(earlier, &slice.notes))
+            .any(|slice| members(slice) >= 2 && !over_dominant(slice))
 }
 
 fn holds(chord: Chord, notes: &[SliceNote]) -> bool {

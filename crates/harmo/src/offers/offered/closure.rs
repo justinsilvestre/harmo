@@ -13,8 +13,9 @@ use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::histories::Histories;
 use crate::offers::offered::holders::offered_given;
 use crate::readers::cadence::Cadence;
+use crate::readers::cadence::arrival::HeardArrival;
 use crate::readers::cadence::judgment::Judgment;
-use crate::readers::phrase::conditions::{ends_group, group_heard_to_begin};
+use crate::readers::phrase::conditions::{ends_at_arrival, ends_group};
 use crate::theory::label::Label;
 
 /// What a reading offered at a moment hears at that moment.
@@ -66,7 +67,7 @@ pub fn hear_offered<'a>(
 fn hear_moment(heard: &Heard, histories: &mut Histories, config: &OfferConfig) -> Vec<OfferedHearing> {
     let given =
         OfferPool::for_offers(heard, config).map_or(vec![], |pool| offered_given(heard, &pool, config));
-    histories.offer(heard.now(), given.iter().map(|(_, label, _)| *label).collect());
+    histories.go_on(heard.now(), given.iter().map(|(_, label, _)| *label).collect());
     let _unscored = crate::engine::unscored::forbid(true);
     let mut found: FastHashMap<KeyHypothesisId, HeardThere> = FastHashMap::default();
     given
@@ -82,8 +83,8 @@ fn hear_moment(heard: &Heard, histories: &mut Histories, config: &OfferConfig) -
         .collect()
 }
 
-/// What the histories of `hypothesis` hear at the moment. A phrase ends at a cadence that arrives there, unless a new
-/// group begins on it, and at the end of a group, unless the chord of the moment brought a cadence whose ending it is.
+/// What the histories of `hypothesis` hear at the moment. A phrase ends at a cadence that arrives there, by
+/// `ends_at_arrival`, and at the end of a group, unless the chord of the moment brought a cadence whose ending it is.
 fn hear(
     heard: &Heard,
     histories: &mut Histories,
@@ -93,11 +94,11 @@ fn hear(
     let (slices, now) = (heard.slices(), heard.now());
     let is_judged = heard.is_over() || heard.end() > slices[now].start + config.offer_lag + 1e-6;
     let cadences = if is_judged { histories.cadences(heard, hypothesis) } else { vec![] };
-    let ends_there = |judgment: &Judgment| !group_heard_to_begin(heard, judgment.cadence().slice);
+    let ends_there = |cadence: &HeardArrival| ends_at_arrival(heard, cadence);
     let ends_phrase = cadences.iter().any(ends_there)
         || ends_group(heard, now)
-            && histories.begins_without(heard, hypothesis, |judgment| {
-                judgment.cadence().slice < now && ends_there(judgment)
+            && histories.begins_without(heard, hypothesis, |cadence| {
+                cadence.judgment.cadence().slice < now && ends_there(cadence)
             });
-    HeardThere { cadences, ends_phrase }
+    HeardThere { cadences: cadences.into_iter().map(|cadence| cadence.judgment).collect(), ends_phrase }
 }
