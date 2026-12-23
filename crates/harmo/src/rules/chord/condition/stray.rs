@@ -27,14 +27,18 @@ pub fn stray_note(
     (start, end): (usize, usize),
     now: usize,
 ) -> Option<(usize, SliceNote)> {
+    if rs() & (2048 | 4096) != 0 && let Some(found) = carried_through(slices, chord, (start, end), now) {
+        return Some(found);
+    }
     let is_stray = |onset: usize, note: &SliceNote| {
         note.attacked
             && chord.member_index_enharmonic(note.tpc).is_none()
             && !is_ninth(chord, note.tpc)
             && slices[onset + 1..=now].iter().all(|slice| holds(slice, note))
-            && is_pedal_left(slices, (onset, note), (start, end))
             && !is_own_seventh(chord, note)
-            && !is_of_other_chord(slices, chord, (onset, note))
+            && (is_pedal_left(slices, (onset, note), (start, end))
+                && !is_of_other_chord(slices, chord, (onset, note))
+                || rs() & 3 != 0 && is_struck_on_beat((slices, chord), (onset, note), end))
     };
     (start..=now).find_map(|onset| {
         let stray = slices[onset].notes.iter().find(|note| is_stray(onset, note));
@@ -96,3 +100,70 @@ fn is_own_seventh(chord: Chord, note: &SliceNote) -> bool {
 fn holds(slice: &Slice, note: &SliceNote) -> bool {
     slice.notes.iter().any(|n| is_same_line(n, note) && n.midi == note.midi && !n.attacked)
 }
+
+pub fn rs() -> u32 {
+    static RS: std::sync::LazyLock<u32> =
+        std::sync::LazyLock::new(|| std::env::var("HARMO_RS").ok().and_then(|v| v.parse().ok()).unwrap_or(0));
+    *RS
+}
+
+fn is_struck_on_beat((slices, chord): (&[Slice], Chord), (onset, note): (usize, &SliceNote), end: usize) -> bool {
+    use crate::rules::chord::contradiction::states_no_chord;
+    let slice = &slices[onset];
+    if slice.notes.len() < 2 || slice.is_single_line() || slice.metric_level < 2 {
+        return false;
+    }
+    let is_member = |n: &SliceNote| chord.member_index_enharmonic(n.tpc).is_some();
+    let is_bass = slice.bass().is_some_and(|bass| bass.midi == note.midi);
+    let bass = rs() & 1 != 0 && is_bass && slice.metric_level >= 3
+        && (rs() & 32768 == 0 || if rs() & 65536 != 0 { members_sounding(slice, chord) < 2 } else { slice.notes.iter().filter(|n| is_member(n)).count() < 2 });
+    let alone = rs() & 2 != 0 && !slice.notes.iter().any(is_member);
+    if !bass && !alone || states_no_chord(slices, onset) || is_upper_pedal(slices, onset, note) {
+        return false;
+    }
+    let until = slices.last().map_or(0.0, |slice| slice.start + slice.duration);
+    let line = NoteLine::heard_by_listener(slices, onset, note, until);
+    match (line.departure(), line.next_at) {
+        (Motion::Beyond, _) => false,
+        (departure, Some((next, at))) => {
+            let resolves = matches!(departure, Motion::Step(_)) && next <= end && is_member(&slices[next].notes[at]);
+            slices[next].start - slice.start >= 1.0 - 1e-6 && !resolves
+        }
+        (_, None) => true,
+    }
+}
+
+/// A chord that goes on only through a compound melody's note, at a moment where other notes outside it sound.
+fn carried_through(slices: &[Slice], chord: Chord, (start, end): (usize, usize), now: usize) -> Option<(usize, SliceNote)> {
+    let foreign: Vec<&SliceNote> =
+        slices[now].notes.iter().filter(|n| chord.member_index_enharmonic(n.tpc).is_none() && !is_ninth(chord, n.tpc)).collect();
+    if foreign.is_empty() || rs() & 4096 != 0 && foreign_members(&slices[now], chord) == 0
+        && (rs() & 65536 == 0 || members_sounding(&slices[now], chord) >= 2) {
+        return None;
+    }
+    let until = slices.last().map_or(0.0, |slice| slice.start + slice.duration);
+    for onset in start..=end {
+        for note in slices[onset].notes.iter().filter(|n| n.attacked && chord.member_index_enharmonic(n.tpc).is_none()) {
+            if is_ninth(chord, note.tpc) {
+                continue;
+            }
+            let line = NoteLine::heard_by_listener(slices, onset, note, until);
+            if matches!((line.approach(), line.departure()), (Motion::Leap(_), Motion::Leap(_)))
+                && line.next_at.is_some_and(|(next, _)| next <= end)
+                && !is_upper_pedal(slices, onset, note)
+                && super::unresolved::implied(slices, (chord, start), onset, &line)
+                && let Some(other) = foreign.iter().find(|n| pitch_class(n.tpc) != pitch_class(note.tpc))
+            {
+                return Some((now, **other));
+            }
+        }
+    }
+    None
+}
+
+fn members_sounding(slice: &Slice, chord: Chord) -> u32 {
+    let found = slice.notes.iter().filter_map(|n| chord.member_index_enharmonic(n.tpc));
+    found.fold(0u32, |set, k| set | 1 << k).count_ones()
+}
+
+pub mod dump;

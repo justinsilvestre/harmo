@@ -99,6 +99,7 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
         let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
         let verdict = match unresolved.awaits_next_chord {
+            true if super::stray::rs() & 8 != 0 && resolves_in_implied_voice(context, unresolved.onset, &line) => Verdict::Explained,
             true if moved_on => {
                 if fires::is_on() && line.departure() == Motion::Same {
                     fires::print_chord("anticipation_unanswered", context.slice.start, context.chord);
@@ -129,6 +130,36 @@ pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<V
         }
     }
     Ok(kept)
+}
+
+fn resolves_in_implied_voice(context: &ChordSliceContext, onset: usize, line: &NoteLine) -> bool {
+    implied(context.slices, (context.chord, context.start), onset, line)
+}
+
+pub fn implied(slices: &[Slice], (chord, start): (Chord, usize), onset: usize, line: &NoteLine) -> bool {
+    let is_member = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_some();
+    let (Some(previous), Some((next, _)), [leap_to, back, ..]) =
+        (line.previous(), line.next_at, line.following())
+    else {
+        return false;
+    };
+    let sounding = slices[onset].notes.iter().chain(&slices[next].notes);
+    if super::stray::rs() & 64 != 0 {
+        let heard = |tpc| {
+            let mut slices = slices[start.min(onset)..onset].iter();
+            slices.any(|slice| slice.notes.iter().any(|n| pitch_class(n.tpc) == pitch_class(tpc)))
+        };
+        let has_seventh = chord.members().count() == 4;
+        if !chord.members().enumerate().all(|(k, tpc)| k == 2 && has_seventh || heard(tpc)) {
+            return false;
+        }
+    }
+    line.comes_back_by_step()
+        && [&previous, leap_to, back].into_iter().all(is_member)
+        && !match super::stray::rs() & 128 != 0 {
+            true => is_in_stated(sounding.chain([&previous]), line.note().midi.rem_euclid(12)),
+            false => is_in_whole_triad(sounding.chain([&previous]), line.note().midi.rem_euclid(12)),
+        }
 }
 
 /// The lines of the notes pending at one slice, each heard by the listener up to the look-ahead (`NoteLine::heard_by_listener`)
@@ -420,6 +451,9 @@ fn judged(
         return (Verdict::NotYetShown, Why::NotShown);
     }
     match (line.approach(), line.departure()) {
+        (Motion::Leap(_), Motion::Leap(_)) if super::stray::rs() & 8 != 0 && resolves_in_implied_voice(context, onset, line) => {
+            (Verdict::Explained, Why::FreeAnticipation)
+        }
         (Motion::Leap(_), Motion::Leap(_)) => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
         (Motion::Silence, Motion::Step(_)) => {
             let (verdict, resolved) = resolution(context, (onset, line), NonchordKind::Appoggiatura);
@@ -606,7 +640,22 @@ pub(super) fn is_upper_pedal(slices: &[Slice], onset: usize, note: &SliceNote) -
 
 /// Reports whether a pitch class is a member of a major or minor triad whose three notes sound in the slice.
 fn is_triad_member(slice: &Slice, pitch_class: i32) -> bool {
-    let classes = slice.notes.iter().fold(0u16, |set, n| set | 1 << n.midi.rem_euclid(12));
+    is_in_whole_triad(&slice.notes, pitch_class)
+}
+
+fn is_in_stated<'a>(notes: impl IntoIterator<Item = &'a SliceNote>, pitch_class: i32) -> bool {
+    let classes = notes.into_iter().fold(0u16, |set, n| set | 1 << n.midi.rem_euclid(12));
+    let sounds = |pc: i32| classes & 1 << pc.rem_euclid(12) != 0;
+    (0..12).any(|root| {
+        [[0, 4, 7], [0, 3, 7], [0, 3, 6], [0, 4, 8], [0, 4, 10]].iter().any(|chord| {
+            chord.iter().all(|&i| sounds(root + i)) && chord.iter().any(|&i| (root + i).rem_euclid(12) == pitch_class)
+        })
+    })
+}
+
+/// Reports whether a pitch class is a member of a major or minor triad whose three notes are among those given.
+fn is_in_whole_triad<'a>(notes: impl IntoIterator<Item = &'a SliceNote>, pitch_class: i32) -> bool {
+    let classes = notes.into_iter().fold(0u16, |set, n| set | 1 << n.midi.rem_euclid(12));
     let sounds = |pc: i32| classes & 1 << pc.rem_euclid(12) != 0;
     let holds = |root: i32, triad: &[i32; 3]| {
         triad.iter().all(|&interval| sounds(root + interval))

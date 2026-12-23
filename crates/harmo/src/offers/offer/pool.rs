@@ -229,8 +229,75 @@ impl OfferPool {
             borne.iter().zip(strays).map(|(&borne, stray)| borne && stray.is_none()).collect()
         };
         let unstrayed: Vec<Vec<bool>> = borne.iter().zip(&strays).map(without).collect();
+        crate::rules::chord::condition::stray::dump::print(heard, entries.iter().zip(&unstrayed).map(|(entry, ok)| {
+            let spans = entry.spans.iter().zip(ok).filter(|(_, ok)| **ok).map(|(s, _)| (s.latest_start, s.end)).collect();
+            (entry.label, spans)
+        }));
         let strays_tell = unstrayed.iter().flatten().any(|&stands| stands);
-        let borne = if strays_tell { unstrayed } else { borne };
+        let mut renamed: Vec<(KeyHypothesisId, Label)> = Vec::new();
+        if crate::rules::chord::condition::stray::rs() & 1024 != 0 && strays_tell {
+            let has = |rows: &Vec<bool>| rows.iter().any(|&stands| stands);
+            let standing: Vec<Label> =
+                entries.iter().zip(&unstrayed).filter(|(_, r)| has(r)).map(|(e, _)| e.label).collect();
+            let sounding = &heard.slices()[heard.now()].notes;
+            let states = |label: &Label| {
+                let chord = label.chord();
+                let is_heard = |k: usize| {
+                    let tpc = chord.members().nth(k);
+                    tpc.is_none_or(|tpc| sounding.iter().any(|n| chord.member_index_enharmonic(n.tpc) == Some(k) || n.tpc == tpc))
+                };
+                sounding.iter().all(|n| chord.member_index_enharmonic(n.tpc).is_some()) && [0, 1, 3].into_iter().all(is_heard)
+            };
+            let stated: Vec<Label> = standing.iter().copied().filter(states).collect();
+            let bits = crate::rules::chord::condition::stray::rs();
+            for ((entry, borne), (row, strays)) in entries.iter().zip(&borne).zip(unstrayed.iter().zip(&strays)) {
+                let key = entry.label.key;
+                if !has(borne) || has(row) || bits & 8192 == 0 && standing.iter().any(|l| l.key == key) {
+                    continue;
+                }
+                let culprit = strays.iter().flatten().next().map(|(_, note)| *note);
+                let all = if bits & 16384 != 0 { &standing } else { &stated };
+                for label in all {
+                    if bits & 16384 != 0 && culprit.is_some_and(|n| label.chord().member_index_enharmonic(n.tpc).is_none()) {
+                        continue;
+                    }
+                    if standing.contains(&Label { key, tonicized: None, degree: key.degree_of(label.root), secondary: None, ..*label }) {
+                        continue;
+                    }
+                    if !crate::theory::diatonic::is_diatonic(label.chord(), key) {
+                        continue;
+                    }
+                    let named = Label { key, tonicized: None, degree: key.degree_of(label.root), secondary: None, ..*label };
+                    if !renamed.contains(&(entry.hypothesis, named)) {
+                        renamed.push((entry.hypothesis, named));
+                    }
+                }
+            }
+        }
+        let borne = if crate::rules::chord::condition::stray::rs() & 4 != 0 {
+            let has = |rows: &Vec<bool>| rows.iter().any(|&stands| stands);
+            let keys: Vec<crate::theory::key::Key> =
+                entries.iter().zip(&unstrayed).filter(|(_, r)| has(r)).map(|(e, _)| e.label.key).collect();
+            let rows = entries.iter().zip(unstrayed.into_iter().zip(borne));
+            let sounding = &heard.slices()[heard.now()].notes;
+            let is_established = |e: &Reading| {
+                let members = sounding.iter().filter(|n| e.label.chord().member_index_enharmonic(n.tpc).is_some()).count();
+                let bits = crate::rules::chord::condition::stray::rs();
+                if bits & 256 != 0 {
+                    return members >= 1;
+                }
+                if bits & 512 != 0 {
+                    return members >= 2;
+                }
+                crate::rules::chord::condition::stray::rs() & 16 == 0
+                    || heard.keys_in_play(e.hypothesis).is_some_and(|k| {
+                        k.play.established == e.label.key
+                            && (!k.play.opening || crate::rules::chord::condition::stray::rs() & 32 != 0)
+                    })
+            };
+            rows.map(|(e, (u, b))| if !strays_tell || !keys.contains(&e.label.key) && is_established(e) { b } else { u })
+                .collect()
+        } else if strays_tell { unstrayed } else { borne };
         let any_borne_out = borne.iter().flatten().any(|&borne| borne);
         self.none_borne_out = !any_borne_out;
         if crate::engine::search::listener::trace::is_on() {
@@ -277,6 +344,10 @@ impl OfferPool {
             }
             kept.push((entry.hypothesis, Some(entry.label)));
             members.insert((entry.hypothesis, entry.label), along);
+        }
+        for (hypothesis, label) in renamed {
+            kept.push((hypothesis, Some(label)));
+            members.insert((hypothesis, label), vec![0b1111]);
         }
         (self.hypotheses, self.readings) = kept.into_iter().unzip();
         if self.futures.is_some() {
