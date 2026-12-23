@@ -11,7 +11,8 @@ use crate::args::Args;
 use harmo::engine::search::listener::trace::{self, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_sourced;
+use harmo::offers::offered::holders::{offered_given, offered_sourced};
+use harmo::offers::told::{ChordStart, alike, chord_start};
 use harmo::score::model::Score;
 use harmo::theory::chord::QUALITIES;
 use harmo::theory::label::Label;
@@ -27,6 +28,8 @@ pub struct Traced {
     /// The records of the first reading's chord in each other key that names it, to tell why its readings there are
     /// not offered.
     pub elsewhere: Vec<Record>,
+    /// Where the explanation tells the chord of each reading offered to begin (`offers::told`).
+    pub starts: Vec<(Label, ChordStart)>,
     /// How many quarter notes after the moment its readings are taken.
     pub lag: f64,
 }
@@ -87,6 +90,12 @@ pub fn traced(
         let offered = pool.map(|pool| offered_sourced(&heard, &pool, offers)).unwrap_or_default();
         offered.into_iter().map(|(_, label, step)| (label, step)).collect()
     };
+    let starts = || -> Vec<(Label, ChordStart)> {
+        let heard = Heard::at(&search.analysis, slices, at, offers.offer_lag);
+        let pool = OfferPool::for_offers(&heard, offers);
+        let given = pool.map(|pool| offered_given(&heard, &pool, offers)).unwrap_or_default();
+        given.iter().map(|(givers, label, _)| (*label, chord_start(&heard, &alike(&heard, givers)))).collect()
+    };
     let target = |reading: Label| Target { reading, at, from, until };
     // A reading offered is followed from the start of the piece, so that where its chord began and how its key stood
     // there are on record however long the chord has sounded.
@@ -115,7 +124,14 @@ pub fn traced(
         let at = by_reading.iter().position(|(l, _)| *l == label);
         (label, step, at.map(|at| by_reading.remove(at).1))
     });
-    Ok(Traced { record, others: asked, offered: offered.collect(), elsewhere, lag: offers.offer_lag })
+    Ok(Traced {
+        record,
+        others: asked,
+        offered: offered.collect(),
+        elsewhere,
+        starts: starts(),
+        lag: offers.offer_lag,
+    })
 }
 
 /// The reading's chord, over its root, in each other key whose vocabulary names it there without a tonicization.

@@ -154,7 +154,8 @@ export function changeSection(input: ExplanationInput, question: Question): Expl
       start < moment - 1e-6
         ? `Heard as ${readingName(reading)}, the chord that began at ${onsetsWords(input, [start], true)}${bassName ? `, with ${bassName} in the bass,` : ""} goes on through ${here}.`
         : `Heard as ${readingName(reading)}, a new chord begins at ${here}${bassName ? `, with ${bassName} in the bass` : ""}.`;
-    return because(input, sentence(text, bass, note ? [note] : []), "chord.bass_note", "bass");
+    const found = [...bass, ...findingsOf(input, offer, "offer.chord_start")];
+    return because(input, sentence(text, found, note ? [note] : []), "chord.bass_note", "bass");
   });
   return { title: `Does the chord change at ${here}?`, sentences };
 }

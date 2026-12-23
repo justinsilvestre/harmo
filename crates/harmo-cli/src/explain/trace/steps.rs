@@ -128,6 +128,7 @@ pub fn chain(traced: &Traced, record: &Record, music: Music) -> Vec<String> {
         .concat(),
         None => unheld_path(record, music),
     };
+    let steps = steps.into_iter().chain(start_told(traced, record, music));
     let earlier = unsuggested.map(|_| format!("Earlier, before {}:", music.place(target.at)));
     // A reading offered has its key's history in the list of readings offered, so it is not told again here.
     let told = (record.entry_starts.first())
@@ -140,6 +141,18 @@ pub fn chain(traced: &Traced, record: &Record, music: Music) -> Vec<String> {
         false => format!("- {step}"),
     }));
     lines
+}
+
+/// Where the explanation tells the reading's chord to begin at another place than the first interpretation traced begins
+/// it, says where and why.
+fn start_told(traced: &Traced, record: &Record, music: Music) -> Option<String> {
+    let entered = record.entry_starts.first()?;
+    let (_, start) = traced.starts.iter().find(|(label, _)| *label == record.target.reading)?;
+    let begun =
+        if start.is_held { "where other interpretations begin it" } else { "though no interpretation does" };
+    let sentence =
+        format!("The explanation tells its chord to begin at {}, {begun}", music.place(start.slice));
+    (start.slice != *entered).then(|| line(&sentence, &c::START_TOLD))
 }
 
 /// Where no interpretation hears the reading at the moment and the notes there do not suggest its chord, says so, with
