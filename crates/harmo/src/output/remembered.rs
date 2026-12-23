@@ -7,10 +7,6 @@ use crate::offers::told::ToldHistory;
 use crate::score::slicing::Slice;
 use serde::Serialize;
 
-/// The weakest metric level on which the tonic of an authentic cadence may arrive to confirm a key
-/// (3 = mid-measure in duple meters).
-const CONFIRMING_BEAT: u8 = 3;
-
 /// The key held in memory as a segment's chord arrived (the memory kind `memory.key_held`),
 /// the dominant chord whose goal was awaited then (the memory kind `memory.open_items`),
 /// and the last cadence heard (the memory kind `memory.cadences_heard`).
@@ -30,7 +26,7 @@ pub struct RememberedOutput {
     /// The dominant chord, in its key or applied, whose goal was awaited as the chord arrived, if any.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub awaited: Option<AwaitedOutput>,
-    /// The last cadence heard before the chord arrived, in any key, if it was strong enough to confirm its key.
+    /// The last cadence heard before the chord arrived, in any key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_cadence: Option<CadenceOutput>,
 }
@@ -79,7 +75,7 @@ pub fn remembered_output(heard: &Heard, history: &ToldHistory) -> Option<Remembe
     let memory = history.remembered(heard)?;
     let held = memory.held;
     let slices = heard.slices();
-    let confirmation = held.confirmation(slices, &slices[history.chord_start()], CONFIRMING_BEAT);
+    let confirmation = held.confirmation(slices, &slices[history.chord_start()]);
     Some(RememberedOutput {
         key: held.key.name(),
         since: slices[held.start as usize].start,
@@ -87,10 +83,7 @@ pub fn remembered_output(heard: &Heard, history: &ToldHistory) -> Option<Remembe
         before: held.before.map(|key| key.name()),
         confirmed_by: confirmation.map(|confirmation| confirmation_output(confirmation, &held, slices)),
         awaited: memory.open.goal.and_then(|awaited| awaited_output(slices, history, awaited)),
-        last_cadence: memory
-            .cadence
-            .filter(|c| c.completion.confirms(CONFIRMING_BEAT))
-            .map(|c| cadence_output(c, slices)),
+        last_cadence: memory.cadence.map(|c| cadence_output(c, slices)),
     })
 }
 

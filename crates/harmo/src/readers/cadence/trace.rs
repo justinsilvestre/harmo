@@ -4,7 +4,7 @@ use super::CadenceKind;
 use super::chords::{begins_alone, closing_soprano, is_perfect};
 use super::detector::LONE_BEGINNING;
 use super::judgment::{Judgment, Role};
-use super::meter::{ArrivalMeter, STRONG_BEAT, authentic_meter, level};
+use super::meter::{ArrivalMeter, STRONG_BEAT, authentic_meter, dominant_level, level};
 use super::repeats::{bars_between, first_endings, is_replaced, replaced_by};
 use super::rules::{
     APPROACH_IN_KEY, ARRIVAL_METER, AUTHENTIC_ARRIVAL, CADENTIAL_DOMINANT, DECEPTIVE_ARRIVAL,
@@ -93,7 +93,10 @@ fn arrival_meter(slices: &[Slice], arrival: &KeySegment, dominant: &KeySegment) 
         Some(ArrivalMeter::Fermata) => {
             "the arrival is under a fermata, which takes it out of the meter".into()
         }
-        _ => meter(slices, (arrival, "the arrival"), (dominant, "the dominant")),
+        _ => {
+            let levels = (level(slices, arrival), dominant_level(slices, dominant));
+            meter(levels, "the arrival", "the dominant")
+        }
     }
 }
 
@@ -120,11 +123,10 @@ fn half(judgment: &Judgment, slices: &[Slice], how: &str) -> Vec<Finding> {
     let onset =
         judgment.chord(Role::CadentialSixFour).map_or((arrival, "the arrival"), |s| (s, "the six-four"));
     let before = judgment.chord(Role::Preceding).expect("a half cadence reads the chord before it");
+    let levels = (level(slices, onset.0), level(slices, before));
+    let in_meter = finding(ARRIVAL_METER.id, meter(levels, onset.1, "the chord before it"));
     let Some(beginning) = judgment.chord(Role::Beginning) else {
-        return vec![
-            finding(HALF_ARRIVAL.id, format!("{}, {how}", describe(arrival))),
-            finding(ARRIVAL_METER.id, meter(slices, onset, (before, "the chord before it"))),
-        ];
+        return vec![finding(HALF_ARRIVAL.id, format!("{}, {how}", describe(arrival))), in_meter];
     };
     let begun = if begins_alone(slices, arrival, beginning) {
         finding(LONE_ARRIVAL.id, format!("{}, after the dominant: {LONE_BEGINNING}", describe(beginning)))
@@ -139,7 +141,7 @@ fn half(judgment: &Judgment, slices: &[Slice], how: &str) -> Vec<Finding> {
             format!("{}, going on in what is heard to a chord that begins a phrase", describe(arrival)),
         ),
         begun,
-        finding(ARRIVAL_METER.id, meter(slices, onset, (before, "the chord before it"))),
+        in_meter,
     ]
 }
 
@@ -153,15 +155,15 @@ fn melodic_closure(judgment: &Judgment, slices: &[Slice]) -> String {
     }
 }
 
-/// Describes where the cadence's final chord (or its six-four) begins in the meter.
-fn meter(slices: &[Slice], onset: (&KeySegment, &str), before: (&KeySegment, &str)) -> String {
-    let (onset_level, before_level) = (level(slices, onset.0), level(slices, before.0));
+/// Describes where the cadence's final chord (or its six-four) begins in the meter, given its metric level and
+/// that of the chord before.
+fn meter((onset_level, before_level): (u8, u8), onset: &str, before: &str) -> String {
     if onset_level >= STRONG_BEAT {
-        format!("{} begins on a strong beat", onset.1)
+        format!("{} begins on a strong beat", onset)
     } else if onset_level > before_level {
-        format!("{} begins on a stronger beat than {}", onset.1, before.1)
+        format!("{} begins on a stronger beat than {}", onset, before)
     } else {
-        format!("{} begins on a beat as strong as {}'s", onset.1, before.1)
+        format!("{} begins on a beat as strong as {}'s", onset, before)
     }
 }
 

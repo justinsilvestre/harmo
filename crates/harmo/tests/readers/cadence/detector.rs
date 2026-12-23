@@ -242,6 +242,83 @@ fn a_tonic_on_a_beat_as_strong_as_its_dominant_makes_a_cadence() {
     assert_eq!(detect_at(&segments, 2, &[2, 2, 2], "C"), Some(CadenceKind::Pac));
 }
 
+/// ii6, a dominant whose segment opens on beat 1 of 6/8 with its six-four, or with `opening`, and resolves an
+/// eighth before beat 2, and the tonic on beat 2 (Mozart, K. 331/i, m. 8).
+fn feminine_cadence(opening: &[(&str, i32)]) -> Option<CadenceKind> {
+    let dominant = segment(1, "G", Quality::DominantSeventh, "G");
+    let dominant = KeySegment { heard: ChordSegment { duration: 2.0, ..dominant.heard }, ..dominant };
+    let segments = [ii6(), dominant, segment(3, "C", Quality::Major, "C")];
+    let mut slices = slices(&[1, 4, 1, 2], "C");
+    let sounding = |notes: &[(&str, i32)]| with_dominant_sounding(&[1, 4], notes)[1].notes.clone();
+    slices[1].notes = sounding(opening);
+    slices[2].notes = sounding(&[("G", 43), ("B", 59), ("F", 65)]);
+    detect(&Moment { segments: &segments, index: 2, slices: &slices, heard_until: 4.0, endings: &[] })
+        .map(|judgment| judgment.kind)
+}
+
+#[test]
+fn a_tonic_is_compared_with_its_dominant_from_where_the_six_four_resolves() {
+    assert_eq!(feminine_cadence(&[("G", 43), ("C", 60), ("E", 64)]), Some(CadenceKind::Pac));
+}
+
+#[test]
+fn a_tonic_on_a_weaker_beat_than_a_dominant_without_a_six_four_makes_no_cadence() {
+    assert_eq!(feminine_cadence(&[("G", 43), ("B", 59), ("D", 62)]), None);
+}
+
+/// ii6, a G major triad heard over `heard` in the bass, whose bass line is `line`, a slice to a note, and the tonic.
+fn cadence_after(heard: &str, line: &[(&str, i32)]) -> Option<CadenceKind> {
+    let dominant = segment(1, "G", Quality::DominantSeventh, heard);
+    let duration = line.len() as f64;
+    let dominant = KeySegment { heard: ChordSegment { duration, ..dominant.heard }, ..dominant };
+    let last = line.len() + 1;
+    let segments = [ii6(), dominant, segment(last as u32, "C", Quality::Major, "C")];
+    let mut slices = slices(&vec![4; last + 1], "C");
+    for (slice, &note) in slices[1..].iter_mut().zip(line) {
+        slice.notes = with_dominant_sounding(&[1, 4], &[note, ("D", 74)])[1].notes.clone();
+    }
+    detect(&Moment { segments: &segments, index: 2, slices: &slices, heard_until: 9.0, endings: &[] })
+        .map(|judgment| judgment.kind)
+}
+
+#[test]
+fn a_dominant_whose_bass_settles_on_the_root_makes_a_cadence() {
+    assert_eq!(cadence_after("D", &[("D", 50), ("G", 43), ("G", 43)]), Some(CadenceKind::Pac));
+}
+
+#[test]
+fn a_dominant_whose_bass_leaves_the_root_below_it_makes_no_cadence() {
+    assert_eq!(cadence_after("G", &[("G", 55), ("B", 47)]), None);
+}
+
+#[test]
+fn a_seventh_that_the_bass_passes_through_leaves_the_dominant_in_root_position() {
+    assert_eq!(cadence_after("G", &[("G", 43), ("F", 41)]), Some(CadenceKind::Pac));
+}
+
+#[test]
+fn a_chord_broken_over_the_root_stays_in_root_position() {
+    assert_eq!(cadence_after("G", &[("G", 43), ("D", 50), ("B", 47)]), Some(CadenceKind::Pac));
+}
+
+#[test]
+fn a_root_after_an_inverted_dominant_does_not_put_it_in_root_position() {
+    assert_eq!(cadence_after("B", &[("B", 47), ("G", 43)]), None);
+}
+
+#[test]
+fn a_melody_left_alone_does_not_change_the_position() {
+    let mut slices = slices(&[2, 4, 1, 4], "C");
+    slices[1].notes = with_dominant_sounding(&[1, 4], &[("B", 47), ("D", 74)])[1].notes.clone();
+    slices[2].notes = with_dominant_sounding(&[1, 4], &[("G", 79)])[1].notes.clone();
+    slices[2].notes[0].melody = true;
+    let dominant = segment(1, "G", Quality::Major, "G");
+    let dominant = KeySegment { heard: ChordSegment { duration: 2.0, ..dominant.heard }, ..dominant };
+    let segments = [ii6(), dominant, segment(3, "C", Quality::Major, "C")];
+    let moment = Moment { segments: &segments, index: 2, slices: &slices, heard_until: 9.0, endings: &[] };
+    assert!(detect(&moment).is_none());
+}
+
 #[test]
 fn a_dominant_reached_from_another_key_makes_no_cadence() {
     let mut before = ii6();

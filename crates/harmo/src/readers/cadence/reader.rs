@@ -16,7 +16,7 @@ use std::ops::Range;
 
 /// The fewest bars from the start of the piece, and from the last cadence heard, to a cadence
 /// (`cadence.goal_of_passage`).
-pub(super) const GOAL_BARS: usize = 2;
+pub(crate) const GOAL_BARS: usize = 2;
 
 /// Returns the cadences in the readings held at each moment: at each slice, the reading of the best
 /// hypothesis of the beam `lag` quarter notes later, as the benchmark reads the reading ranked first at the time.
@@ -165,7 +165,7 @@ fn judged_at(
 
 /// A time before any music, at which no restatement has been heard: the cadences judged with it are those
 /// heard before `cadence.restated_beginning` is applied.
-const NOTHING_HEARD: f64 = f64::NEG_INFINITY;
+pub(crate) const NOTHING_HEARD: f64 = f64::NEG_INFINITY;
 
 /// A cadence as first heard, before `cadence.restated_beginning` and `cadence.goal_of_passage` apply:
 /// the slice on which it arrives, its type, and the time by which the listener has heard it.

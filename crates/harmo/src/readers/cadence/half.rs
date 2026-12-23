@@ -69,7 +69,7 @@ pub(super) fn half(
 /// triad on a strong enough beat, before resolving or gaining a seventh, it may have ended a phrase,
 /// with a new phrase beginning on the tonic.
 pub(super) fn closing_dominant(slices: &[Slice], before: &[KeySegment], key: Key) -> Option<Judgment> {
-    let group = before.iter().rev().take_while(|s| cadential_dominant_key(s) == Some(key)).count();
+    let group = before.iter().rev().take_while(|s| cadential_dominant_key(s, slices) == Some(key)).count();
     let start = before.len().checked_sub(group)?;
     let first = before.get(start)?;
     if first.heard.chord.quality != Quality::Major {

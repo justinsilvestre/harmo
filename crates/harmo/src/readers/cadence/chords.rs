@@ -1,21 +1,70 @@
 //! What the cadence rules ask of single chords: whether a segment is a dominant, a tonic, a cadential
 //! six-four, and what the melody does over it.
 
-use crate::engine::model::KeySegment;
+use crate::engine::bass::Bass;
+use crate::engine::model::{ChordSegment, KeySegment};
 use crate::pitch::Tpc;
-use crate::score::slicing::Slice;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Quality;
 use crate::theory::key::{Degree, Key};
 
+/// A major third above a pitch, on the line of fifths.
+pub(super) const MAJOR_THIRD: Tpc = 4;
+/// A minor seventh above a pitch, on the line of fifths.
+const MINOR_SEVENTH: Tpc = -2;
+
 /// Returns the key of which the segment is a cadential dominant: a root-position major triad or
-/// dominant seventh chord on the key's fifth degree, not heard as an applied chord.
-pub(super) fn cadential_dominant_key(segment: &KeySegment) -> Option<Key> {
+/// dominant seventh chord on the key's fifth degree, not heard as an applied chord. Its position is that of the
+/// bass on which it settles before the next chord (`settled_bass`).
+pub(crate) fn cadential_dominant_key(segment: &KeySegment, slices: &[Slice]) -> Option<Key> {
     let (chord, function) = (segment.heard.chord, segment.function);
     let is_dominant = function.tonicized.is_none()
         && chord.root == dominant(function.key)
         && matches!(chord.quality, Quality::Major | Quality::DominantSeventh)
-        && segment.heard.bass_tpc() == chord.root;
+        && settled_bass(segment, slices) == chord.root;
     is_dominant.then_some(function.key)
+}
+
+/// Returns the bass on which a dominant settles before the next chord: the last of its notes to sound in the bass
+/// under or without a melody. A minor seventh that the bass passes through after the root leaves the root in place.
+/// The bass that the segment is heard over decides where a root in the bass alone doesn't: where the dominant,
+/// with its third, first sounds in inversion, so that a later root may only embellish it; and where later bass notes
+/// only lie above the root, since the chord may be broken over it or the bass may have risen from it.
+pub(crate) fn settled_bass(segment: &KeySegment, slices: &[Slice]) -> Tpc {
+    let (chord, heard) = (segment.heard.chord, segment.heard.bass_tpc());
+    let is_member = |note: &SliceNote| !note.melody && chord.member_index_enharmonic(note.tpc).is_some();
+    let bass = |slice| Slice::bass(slice).filter(|note| is_member(note)).map(|note| (slice, note));
+    let line: Vec<(&Slice, &SliceNote)> = slices_in(segment, slices).iter().filter_map(bass).collect();
+    let is_root = |(_, note): &(&Slice, &SliceNote)| note.tpc == chord.root;
+    let Some(&(_, last)) = line.last() else { return heard };
+    let (Some(first_root), Some(root)) = (line.iter().position(is_root), line.iter().rposition(is_root))
+    else {
+        return last.tpc;
+    };
+    let (_, below) = line[root];
+    let mut after = line[root + 1..].iter().map(|&(_, note)| note);
+    let is_stated = |slice: &Slice| slice.notes.iter().any(|note| note.tpc == chord.root + MAJOR_THIRD);
+    if after.clone().all(|note| note.tpc == chord.root + MINOR_SEVENTH) {
+        let begins_inverted = line[..first_root].iter().any(|&(slice, _)| is_stated(slice));
+        if begins_inverted { heard } else { chord.root }
+    } else if after.all(|note| note.midi > below.midi) {
+        heard
+    } else {
+        last.tpc
+    }
+}
+
+/// Returns the segment in the position that its settled bass gives it.
+pub(super) fn settled(segment: &KeySegment, slices: &[Slice]) -> KeySegment {
+    let bass = Bass { note: Some((0, settled_bass(segment, slices))), ..segment.heard.bass };
+    KeySegment { heard: ChordSegment { bass, ..segment.heard }, ..*segment }
+}
+
+/// Returns the slices that the segment covers.
+pub(super) fn slices_in<'a>(segment: &KeySegment, slices: &'a [Slice]) -> &'a [Slice] {
+    let from = &slices[segment.heard.start as usize..];
+    let end = from[0].start + segment.heard.duration;
+    &from[..from.partition_point(|slice| slice.start < end - 1e-6).max(1)]
 }
 
 /// Returns whether the segment is a major or minor triad on `root`, in root position.
@@ -27,7 +76,7 @@ pub(super) fn is_root_triad(segment: &KeySegment, root: Tpc) -> bool {
 }
 
 /// Returns whether the segment is the key's tonic triad over its fifth, as a cadential six-four.
-pub(super) fn is_cadential_six_four(segment: &KeySegment, key: Key) -> bool {
+pub(crate) fn is_cadential_six_four(segment: &KeySegment, key: Key) -> bool {
     let chord = segment.heard.chord;
     segment.function.key == key
         && chord.root == key.tonic

@@ -1,7 +1,9 @@
 //! Where a cadence's chords fall in the meter, as `cadence.arrival_meter` weighs it.
 
+use super::chords::{MAJOR_THIRD, slices_in};
 use super::restatement::ends_under_fermata;
 use crate::engine::model::KeySegment;
+use crate::rules::chord::cadential::dominant::six_four_bass;
 use crate::score::slicing::Slice;
 
 /// The weakest metric level that counts as a strong beat: a downbeat, or the middle of a bar in duple meter.
@@ -29,7 +31,7 @@ pub(super) fn authentic_meter(
     arrival: &KeySegment,
     dominant: &KeySegment,
 ) -> Option<ArrivalMeter> {
-    let (at, before) = (level(slices, arrival), level(slices, dominant));
+    let (at, before) = (level(slices, arrival), dominant_level(slices, dominant));
     let onset = arrival.heard.start as usize;
     if at >= STRONG_BEAT {
         Some(ArrivalMeter::Strong)
@@ -47,6 +49,17 @@ pub(super) fn authentic_meter(
 /// Returns whether `last` begins on a strong beat, or on a stronger beat than `before`.
 pub(super) fn is_strong_arrival(slices: &[Slice], last: &KeySegment, before: &KeySegment) -> bool {
     level(slices, last) >= STRONG_BEAT || level(slices, last) > level(slices, before)
+}
+
+/// Returns the metric level from which an authentic or deceptive cadence counts its dominant. A segment of the
+/// dominant that opens with its cadential six-four counts from where the six-four resolves, the first slice
+/// that sounds the dominant's third, as the dominant does where the six-four is a segment of its own.
+pub(super) fn dominant_level(slices: &[Slice], dominant: &KeySegment) -> u8 {
+    let root = dominant.heard.chord.root;
+    let sounding = slices_in(dominant, slices);
+    let resolves = |slice: &&Slice| slice.notes.iter().any(|note| note.tpc == root + MAJOR_THIRD);
+    let resolution = (six_four_bass(&sounding[0]) == Some(root)).then(|| sounding.iter().find(resolves));
+    resolution.flatten().map_or(level(slices, dominant), |slice| slice.metric_level)
 }
 
 /// Returns the metric level at which the segment begins.

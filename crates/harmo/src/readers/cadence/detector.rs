@@ -2,7 +2,8 @@
 
 use super::CadenceKind;
 use super::chords::{
-    begins_alone, cadential_dominant_key, is_cadential_six_four, is_perfect, is_root_triad, submediant,
+    begins_alone, cadential_dominant_key, is_cadential_six_four, is_perfect, is_root_triad, settled,
+    submediant,
 };
 use super::half::{closing_dominant, half};
 use super::judgment::{Judgment, Role};
@@ -74,7 +75,8 @@ fn authentic_or_deceptive(
     before: &[KeySegment],
 ) -> Result<Judgment, Option<Finding>> {
     let (dominant, earlier) = before.split_last().ok_or(None)?;
-    let key = cadential_dominant_key(dominant).ok_or(None)?;
+    let key = cadential_dominant_key(dominant, moment.slices).ok_or(None)?;
+    let dominant = &settled(dominant, moment.slices);
     let reject = |rule: &'static str, found: String| Err(Some(Finding::new(rule, found)));
     let prolongs = |s: &&KeySegment| s.function.key == key && is_root_triad(s, key.tonic);
     if let Some(tonic) =
