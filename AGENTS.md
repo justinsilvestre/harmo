@@ -17,7 +17,7 @@ whenever you come across a relatively straightforward or discrete subtask of imp
 
 # music theory
 
-I'm a beginner at music theory. Don't ask me to settle theory questions: decide them from the scholarly literature, test the decision, and explain the result in plain words.
+I'm a beginner at music theory. Don't ask me to settle theory questions: decide them from scholarly literature, including sources we have not collected yet, test the decision, and explain the result in plain words.
 
 # writing style
 
