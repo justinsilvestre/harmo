@@ -871,7 +871,7 @@ fn kept_out(
         true if intro.is_some() => {}
         true => {
             let sentence = format!(
-                "    The possible keys here are {} (those whose scale holds every note so far), none yet settled by any sign",
+                "    The possible keys here are {} (those whose scale holds every note so far, or whose tonic opened the music), none yet settled by any sign",
                 listed(&parts)
             );
             steps.push(line(&sentence, &words::stated(c::OPENING_READING)));
@@ -1414,7 +1414,7 @@ fn key_clause(record: &Record, music: Music, start: usize) -> Option<(String, Co
     let name = words::key(key);
     if after.opening && is_key(after.established) {
         let clause = format!(
-            "{name} is one of the possible keys from the start, those whose scale holds every note so far"
+            "{name} is one of the possible keys from the start, those whose scale holds every note so far, or whose tonic opened the music"
         );
         return Some((clause, c::OPENING_READING));
     }
@@ -1661,10 +1661,10 @@ fn offered_lines(traced: &Traced, music: Music) -> Vec<String> {
         let start = record.as_ref().and_then(|r| r.entry_starts.first().copied().map(|start| (r, start)));
         let key = start.and_then(|(record, start)| key_clause(record, music, start)).map(
             |(clause, condition)| match clause
-                .ends_with("from the start, those whose scale holds every note so far")
+                .ends_with("from the start, those whose scale holds every note so far, or whose tonic opened the music")
             {
                 true => format!(
-                    "- Keys possible from the start, those whose scale holds every note up to {} {}: {}.{}",
+                    "- Keys possible from the start, those whose scale holds every note up to {}, or whose tonic opened the music {}: {}.{}",
                     music.place(target.at),
                     cited(&words::stated(condition)),
                     possible_keys(traced, music).0,
