@@ -411,32 +411,56 @@ pub const COMPLETE: Comparison = Comparison {
                  every set and collection, and the readings offered the same at every moment",
 };
 
-/// A chord in a stable position rather than a six-four, unless the six-four is a pedal one.
+/// A chord in a stable position rather than a six-four, unless the six-four is a pedal one, or rather than a six-three over
+/// the fifth degree or the tonic that the notes do not set apart from a six-four.
 pub const SIX_FOUR: Comparison = Comparison {
     id: "order.six_four",
     summary: "Of readings that the comparisons before do not tell apart, lists later those whose chord is a six-four, a \
               triad over its fifth: a triad in second inversion is much less stable than in root position or first \
               inversion. A pedal six-four is not listed later: its fifth stays in the bass from a triad in root \
-              position on that note, one or more beats before, and its root and third sound over it.",
-    citations: &[Citation {
-        source: KOSTKA_PAYNE_ALMEN_2023,
-        locator: "p. 133 (\"the second inversion of a triad is considered to be a much less stable sonority than \
+              position on that note, one or more beats before, and its root and third sound over it. A triad in first \
+              inversion over the fifth degree or the tonic, such as iii⁶ or vi⁶, comes as late as a six-four, unless its \
+              own fifth sounds on the beat and the note a fourth above the bass, the root of the six-four on the same bass, \
+              does not.",
+    citations: &[
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 133 (\"the second inversion of a triad is considered to be a much less stable sonority than \
                       either of the other two bass positions\"; a six-four outside its few uses \"would probably be \
                       considered an incorrect usage in this style\"); p. 135 (the cadential six-four \"does not \
                       represent a tonic\" but delays the V); p. 137 (the passing six-four has a \"weak harmonic \
                       function\"); pp. 139–140 (the pedal six-four: \"One way of elaborating a static root-position \
                       triad is to move the 3rd and 5th of the triad up by step and then back down by step to their \
                       original positions. The sonority that results is a six-four chord\"; \"either a I–(IV64)–I \
-                      progression or a V–(I64)–V progression\")",
-    }],
-    principles: &[Principle {
-        about: "six_four",
-        text: "A triad over its fifth, a six-four, sounds much less stable than the same triad over its root or its \
+                      progression or a V–(I64)–V progression\"); p. 420 (a dominant whose fifth is replaced by a sixth \
+                      has the notes of iii⁶, \"but the function is clearly dominant\")",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "pp. 334–336 (6/3 chords \"can embellish or substitute for\" 5/3 chords, above all on the tonic and the \
+                      dominant, \"such strong scale degrees that their harmonic force can be felt even when they do not \
+                      support a 5/3 chord\": vi⁶ \"is often a variant of I rather than an inversion of vi\", and iii⁶ \"can \
+                      function as a decoration of or substitute for V\"); that such a chord is heard as itself where its \
+                      fifth sounds without the root of the six-four is our inference",
+        },
+    ],
+    principles: &[
+        Principle {
+            about: "six_four",
+            text: "A triad over its fifth, a six-four, sounds much less stable than the same triad over its root or its \
                third, so where the notes can be heard as another chord as well, that chord is listed first. This does \
                not count against a pedal six-four, whose bass stays from a triad in root position on the same note.",
-        citation: 0,
-        pages: "pp. 133, 139–140",
-    }],
+            citation: 0,
+            pages: "pp. 133, 139–140",
+        },
+        Principle {
+            about: "apparent_six_three",
+            text: "Over the fifth degree or the tonic, a sixth above the bass often only decorates or replaces the fifth of \
+               the chord on that bass, so a triad in first inversion there is no more stable than a six-four.",
+            citation: 1,
+            pages: "pp. 334–336",
+        },
+    ],
     provenance: "measured by the expected order figures against main fae6bd1e on tune, 975 pieces: an acceptable whole \
                  reading first at 74.7% of the music against 74.1%, among the first two at 82.1% against 81.9%, the \
                  chord alone first at 82.7% against 82.2%, and 0.602 poor readings before the first acceptable one a \
@@ -445,7 +469,11 @@ pub const SIX_FOUR: Comparison = Comparison {
                  offered the same at every moment. A pedal six-four not listed later: \
                  against main 398d42fd the chord alone first at 82.72% against 82.70%, the whole reading among the \
                  first two at 82.13% against 82.11%; every expected figure better or unchanged in every set and \
-                 collection",
+                 collection. A six-three over the fifth degree or the tonic listed as late as a six-four: against main \
+                 f98e1657 an acceptable whole reading first at 78.02% against 77.95%, among the first two at 84.73% \
+                 against 84.69%, the chord alone first at 85.19% against 85.11%; every expected figure better or \
+                 unchanged in every set and collection; in a blind sample of 30 places, two judges each, the reading \
+                 put first was more apt than the one displaced at 22, less apt at 2 and alike at 6",
 };
 
 /// A chord that takes in the beat's essential notes, those left without its passing and neighbour notes, where they make up a
@@ -679,6 +707,11 @@ pub struct Standing {
     /// (`pedal::pedal_six_fours`); it does not come later (`SIX_FOUR`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_pedal: bool,
+    /// Whether the reading's chord is a triad in first inversion over the fifth degree or the tonic that the notes do not
+    /// set apart from the six-four over the same bass (`is_apparent_six_three`); it comes as late as a six-four
+    /// (`SIX_FOUR`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_apparent_six_three: bool,
     /// The natural logarithm of the probability of the likeliest analysis of the music heard that puts the
     /// reading's key at the moment's segment (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -742,6 +775,11 @@ impl Standing {
             + usize::from(self.is_incomplete)
             + self.unresolved.len();
         (count, !self.decorating.is_empty() || self.is_incomplete)
+    }
+
+    /// Whether the reading's chord is no more stable than a six-four, and so comes later (`SIX_FOUR`).
+    fn is_unstable(&self) -> bool {
+        self.is_six_four && !self.is_pedal || self.is_apparent_six_three
     }
 
     /// Whether the reading leaves outside its chord an essential note of the beat that does not stand for a member of it
@@ -1524,13 +1562,37 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
     }
 }
 
-/// Finds whether the reading's chord is a triad over its fifth, and whether it is one of `pedals`, the pedal six-fours at
-/// the moment: the finding and the quantity by which `SIX_FOUR` decides, from the same code.
-pub fn six_four(pedals: &[(u8, Quality)], label: &Label) -> Standing {
+/// Finds whether the reading's chord is a triad over its fifth, whether it is one of `pedals`, the pedal six-fours at
+/// the moment, and whether it is a six-three no more stable than a six-four: the finding and the quantity by which
+/// `SIX_FOUR` decides, from the same code.
+pub fn six_four(notes: &BeatNotes, pedals: &[(u8, Quality)], label: &Label) -> Standing {
     let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
     let is_six_four = matches!(members[..], [_, _, fifth] if fifth == pitch_class(label.bass()));
     let is_pedal = is_six_four && pedals.contains(&(pitch_class(label.root), label.quality));
-    Standing { comparison: SIX_FOUR.id, kind: "six_four", is_six_four, is_pedal, ..Standing::default() }
+    let is_apparent_six_three = is_apparent_six_three(notes, label);
+    Standing {
+        comparison: SIX_FOUR.id,
+        kind: "six_four",
+        is_six_four,
+        is_pedal,
+        is_apparent_six_three,
+        ..Standing::default()
+    }
+}
+
+/// Whether the reading's chord is a triad over its third, that third being the fifth degree or the tonic of its key, or
+/// of the key it is applied to, that the notes of the beat do not set apart from the six-four over the same bass. The
+/// two share the bass and the sixth above it, which over these degrees "can embellish or substitute for" the fifth of
+/// the chord on the bass (Aldwell, Schachter and Cadwallader 2019, pp. 334–336). The chord's own fifth sets it apart
+/// where it sounds and the note a fourth above the bass, the root of the six-four, does not.
+fn is_apparent_six_three(notes: &BeatNotes, label: &Label) -> bool {
+    let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
+    let [_, third, fifth] = members[..] else { return false };
+    let bass = pitch_class(label.bass());
+    let degree = (bass + 12 - pitch_class(label.tonicized.unwrap_or(label.key).tonic)) % 12;
+    let sounding = pitch_classes(&notes.notes);
+    let sounds = |pc: u8| sounding & 1 << (pc % 12) != 0;
+    third == bass && matches!(degree, 0 | 7) && (sounds(bass + 5) || !sounds(fifth))
 }
 
 /// The notes of a key, in semitones above its tonic: the major scale, or the natural minor scale with the raised sixth and
@@ -1629,7 +1691,7 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
         key_fit(&moment.keys, label),
         nonchord_tones(&moment.notes, label),
         complete(&moment.notes, label),
-        six_four(&moment.pedals, label),
+        six_four(&moment.notes, &moment.pedals, label),
         essential_notes(&moment.notes, label),
         near_tonic(label),
         bass(&moment.notes, label),
@@ -1642,7 +1704,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match a.kind {
         "key_fit" => a.key_rank.cmp(&b.key_rank),
         "complete" => a.missing_members().cmp(&b.missing_members()),
-        "six_four" => (a.is_six_four && !a.is_pedal).cmp(&(b.is_six_four && !b.is_pedal)),
+        "six_four" => a.is_unstable().cmp(&b.is_unstable()),
         "essential_notes" => a.leaves_essential_notes().cmp(&b.leaves_essential_notes()),
         "position" => a.is_inverted.cmp(&b.is_inverted),
         "bass" => on_the_bass(b).cmp(&on_the_bass(a)),
@@ -1820,6 +1882,38 @@ mod tests {
         assert!(!six[4].is_six_four);
     }
 
+    /// Mozart, K. 331, i, m. 8, beat 1, in G: over D, G and B move to F♯ and A, and C is added. I⁶₄ and iii⁶ each hear three
+    /// notes outside the chord; iii⁶ comes as late as I⁶₄, whose root is the tonic, so I⁶₄ comes before it and after V.
+    #[test]
+    fn a_six_three_over_the_fifth_degree_comes_as_late_as_a_six_four() {
+        let notes = BeatNotes::of_notes(&["D", "G", "B", "C", "F#", "A"].map(tpc));
+        let moment = Moment { notes, keys: fits_of_notes(&[1 << pitch_class(tpc("D"))], 0), pedals: vec![] };
+        let [five, six_four, three] = [("D", Quality::Major), ("G", Quality::Major), ("B", Quality::Minor)]
+            .map(|(root, quality)| standings(&moment, &label(root, quality, "D")));
+        assert!(three[4].is_apparent_six_three && !six_four[4].is_apparent_six_three);
+        assert_eq!(compare(&five, &six_four), std::cmp::Ordering::Less);
+        assert_eq!(compare(&six_four, &three), std::cmp::Ordering::Less);
+        assert_eq!(deciding(&six_four, &three).map(|s| s.comparison), Some(NEAR_TONIC.id));
+    }
+
+    /// Over D in G, iii⁶ is set apart from I⁶₄ where F♯ sounds and G does not, as in a chain of six-threes (Mozart,
+    /// K. 283, i, m. 49), and not where G sounds too or neither does. Over the tonic, vi⁶ and IV⁶₄ differ so by B and C.
+    /// Over another degree a six-three is a stable chord.
+    #[test]
+    fn a_six_three_that_its_fifth_sets_apart_does_not_come_later() {
+        let apparent = |notes: &[&str], root: &str, quality, bass: &str| {
+            let notes: Vec<Tpc> = notes.iter().map(|name| tpc(name)).collect();
+            six_four(&BeatNotes::of_notes(&notes), &[], &label(root, quality, bass)).is_apparent_six_three
+        };
+        assert!(!apparent(&["D", "F#", "B"], "B", Quality::Minor, "D"));
+        assert!(apparent(&["D", "F#", "G", "B"], "B", Quality::Minor, "D"));
+        assert!(apparent(&["D", "B"], "B", Quality::Minor, "D"));
+        assert!(!apparent(&["G", "B", "E"], "E", Quality::Minor, "G"));
+        assert!(apparent(&["G", "B", "C", "E"], "E", Quality::Minor, "G"));
+        assert!(!apparent(&["B", "G"], "G", Quality::Major, "B"));
+        assert!(!apparent(&["D", "B"], "B", Quality::Minor, "B"));
+    }
+
     /// Bach's Prelude in A minor (Well-Tempered Clavier I, no. 20), m. 14: F and A over a C that stays from a triad on it.
     /// IV⁶₄ in C is a pedal six-four, so it is not listed later than IV⁶, and comes before a six-four that is not one.
     #[test]
@@ -1828,12 +1922,16 @@ mod tests {
         let pedal = label("F", Quality::Major, "C");
         let other = label("F", Quality::Minor, "C");
         let pedals = [(pitch_class(tpc("F")), Quality::Major)];
-        let stand = |l: &Label| six_four(&pedals, l);
+        let none = BeatNotes::of_notes(&[]);
+        let stand = |l: &Label| six_four(&none, &pedals, l);
         assert!(stand(&pedal).is_six_four && stand(&pedal).is_pedal);
         assert!(!stand(&four_six).is_pedal && !stand(&other).is_pedal);
         assert_eq!(prefers(&stand(&pedal), &stand(&four_six)), std::cmp::Ordering::Equal);
         assert_eq!(prefers(&stand(&pedal), &stand(&other)), std::cmp::Ordering::Less);
-        assert_eq!(prefers(&six_four(&[], &four_six), &six_four(&[], &pedal)), std::cmp::Ordering::Less);
+        assert_eq!(
+            prefers(&six_four(&none, &[], &four_six), &six_four(&none, &[], &pedal)),
+            std::cmp::Ordering::Less
+        );
     }
 
     /// Mozart, K. 331, i, m. 13, second half: C♯ and E sound over C♯. I⁶ in A lacks A and iii in A lacks G♯; A is the tonic, and
