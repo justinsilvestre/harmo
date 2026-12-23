@@ -24,9 +24,9 @@ use crate::engine::moment::Moment;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::{KeyPlay, Tonicized};
 use crate::rules::chord::condition::Ruled;
+use crate::rules::chord::condition::stray::Stray;
 use crate::rules::chord::proposal::Unproposed;
 use crate::rules::key::in_play::Sign;
-use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -465,7 +465,7 @@ pub fn offer_entry(
     label: Label,
     spans: Vec<(usize, usize, bool, bool)>,
     any_borne_out: bool,
-    stray: Option<(usize, SliceNote)>,
+    stray: Option<Stray>,
 ) {
     with_record(|record| {
         if now == record.target.at && record.target.holds_chord(&label) {

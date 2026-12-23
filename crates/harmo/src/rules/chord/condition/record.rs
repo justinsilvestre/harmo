@@ -25,6 +25,8 @@ pub enum Why {
     Kind(crate::rules::chord::nonchord_tone::NonchordKind, Resolved),
     /// Approached and left by leap: a free anticipation, awaiting the next chord.
     FreeAnticipation,
+    /// Approached and left by leap, and resolved by step in the voice its line implies.
+    ImpliedVoice,
     /// Entered after silence and left by step: an appoggiatura after a rest, with how the note it moves to was judged.
     AfterRest(Resolved),
     /// Its line stops on it while other voices sound on, so it is not left at all.

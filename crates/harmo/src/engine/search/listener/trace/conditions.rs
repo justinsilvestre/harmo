@@ -527,6 +527,25 @@ pub const STRAY: Condition = condition(
     "condition::stray::stray_note",
 );
 
+/// A reading is left out at a moment where a note struck on a beat stays while its chord is hardly heard.
+pub const CHORD_NOT_SUGGESTED: Condition = condition(
+    "a note struck on a beat that stays for a beat, while fewer than two notes of a chord that lacks it sound, is a note of \
+     another chord unless it resolves by step within the first one; while it sounds, the chord that lacks it is not offered",
+    Basis::Decision(46),
+    Some("KPA pp. 198, 207, 211; Temperley 2001, p. 153"),
+    "condition::stray::stray_note",
+);
+
+/// A reading is left out at a moment where its chord goes on only through one voice of a compound melody and the notes
+/// speak for another chord.
+pub const BESIDE_IMPLIED_VOICE: Condition = condition(
+    "a chord that goes on through a leaping line, because one voice the line implies moves by step, is not offered where \
+     the notes sounding speak for another chord",
+    Basis::Decision(47),
+    Some("ASC p. 367"),
+    "condition::stray::stray_note",
+);
+
 /// Where the notes bear out no reading of the moment, every reading whose key is in play is offered.
 pub const NONE_BORNE_OUT: Condition = condition(
     "where the notes bear out no reading of the moment at all, they tell none apart, and every reading of an \

@@ -151,6 +151,11 @@ impl NoteLine {
         self.note
     }
 
+    /// Returns the note of the line before the note, if one sounds just before it.
+    pub fn previous(&self) -> Option<SliceNote> {
+        self.previous
+    }
+
     /// Returns the notes of the line after the note, in order, as far as the look-ahead reaches.
     pub fn following(&self) -> &[SliceNote] {
         &self.following
