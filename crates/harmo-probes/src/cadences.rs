@@ -1,5 +1,5 @@
-//! A probe of the cadences that the readings offered at each moment hear, two bars on, against the labels: for each
-//! labeled cadence or phrase ending, what the offered readings hear near it and, where none hears a cadence of its
+//! A probe of the cadences that the readings offered at each moment hear, judged at `EvalConfig::judged_at`,
+//! against the labels: for each labeled cadence or phrase ending, what the offered readings hear near it and, where none hears a cadence of its
 //! type, what the detector found on the reading offered first; and for each cadence offered that matches no label,
 //! the chords it read and the analyst's labels around it.
 
@@ -89,7 +89,7 @@ impl Probed<'_> {
     }
 
     fn heard(&self, at: usize) -> Heard<'_> {
-        Heard::at(self.analysis, &self.piece.slices, at, self.config.offers.settled_lag)
+        Heard::at(self.analysis, &self.piece.slices, at, self.config.judged().offers.offer_lag)
     }
 
     /// What the reading offered at `rank` at the moment `at` hears there: the cadence's judgment, or what rejected one.
@@ -114,7 +114,7 @@ impl Probed<'_> {
 
 fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<CadenceSite> {
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
-    let moments = Heard::moments(&analysis, &piece.slices, config.offers.settled_lag);
+    let moments = Heard::moments(&analysis, &piece.slices, config.judged().offers.offer_lag);
     let hearings = hear_offered(moments.map(|h| h.with_bars(&piece.measures)), &config.offers);
     let probed = Probed { piece, analysis: &analysis, hearings: &hearings, config };
     let offers = offers_of(&hearings);

@@ -64,7 +64,7 @@ pub fn run(args: &Args) -> Result<(), String> {
         by_piece.entry(fields[0].to_string()).or_default().push((frame, fields[2].to_string(), by_key));
     }
     let Setup { pieces, rules, config } = setup(args, "tune", default_rules())?;
-    let settled = config.settled();
+    let judged = config.judged();
     for piece in pieces.iter().filter(|p| by_piece.contains_key(&p.id)) {
         let wanted = &by_piece[&piece.id];
         let slices = &piece.slices;
@@ -84,7 +84,7 @@ pub fn run(args: &Args) -> Result<(), String> {
             targets.push(Target {
                 at,
                 first: frames[start].min(at),
-                until: lagged_slice(slices, at, settled.offers.settled_lag),
+                until: lagged_slice(slices, at, judged.offers.offer_lag),
                 exact: Box::new(move |l: &Label| reading_text(l) == text),
                 loose: Box::new(loose),
             });
@@ -95,14 +95,14 @@ pub fn run(args: &Args) -> Result<(), String> {
         let seen = watch::finish();
         let reports =
             wanted.iter().zip(places).zip(seen).map(|(((frame, reading, by_key), (at, until)), seen)| {
-                let heard = Heard::at(&analysis, slices, at, settled.offers.settled_lag);
-                let pool = OfferPool::for_offers(&heard, &settled.offers);
+                let heard = Heard::at(&analysis, slices, at, judged.offers.offer_lag);
+                let pool = OfferPool::for_offers(&heard, &judged.offers);
                 let every = OfferPool::with_every_past(&heard);
                 let exact = |l: &Label| reading_text(l) == *reading;
                 let target = parse_reading(reading).expect("parsed above");
                 let loose = |l: &Label| is_loosely(l, &target, *by_key);
                 let offered = pool.as_ref().map_or_else(Vec::new, |pool| {
-                    offered_sourced(&heard, pool, &settled.offers)
+                    offered_sourced(&heard, pool, &judged.offers)
                         .into_iter()
                         .map(|(_, label, source)| (reading_text(&label), source))
                         .collect()

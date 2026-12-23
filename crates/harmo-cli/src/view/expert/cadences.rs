@@ -1,5 +1,5 @@
 //! A piece's labeled cadences or phrase endings, each judged by the cadences and phrase endings that the readings
-//! offered near it hear, as the bench judges them.
+//! offered near it hear, as the bench's second check judges them.
 
 use crate::view::expert::EngineReading;
 use harmo::heard::Heard;

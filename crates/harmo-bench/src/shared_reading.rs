@@ -1,4 +1,4 @@
-//! Where two experts give the same reading, how often a reading offered once settled is right or written
+//! Where two experts give the same reading, how often a reading offered is right or written
 //! differently: whether the readings offered keep what the experts share.
 
 use super::practical::Category;

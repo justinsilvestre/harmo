@@ -2,7 +2,6 @@
 //! run so that the figures can be given with intervals from resampling pieces, and compared between runs.
 
 use crate::cadence::matching::{CadenceCounts, PieceCadences};
-use crate::cadence::offered::OfferedClosure;
 use crate::phrase::matching::{PHRASE_ROWS, PhraseCounts, PiecePhrases};
 use harmo::readers::cadence::CadenceKind;
 use serde::{Deserialize, Serialize};
@@ -79,10 +78,6 @@ pub struct PieceClosure {
     pub phrases_now: Option<ReadingPhrases>,
     pub phrases_top: Option<ReadingPhrases>,
     pub second: Option<SecondAnalyst>,
-    /// The cadences and phrase endings that the readings offered at each moment hear, two bars on.
-    /// Runs saved before they were measured lack them.
-    #[serde(default)]
-    pub offered: Option<OfferedClosure>,
 }
 
 impl PieceClosure {
@@ -101,7 +96,6 @@ impl PieceClosure {
             phrases_now: phrases.map(|p| reading(&p.now)),
             phrases_top: phrases.map(|p| reading(&p.top)),
             second,
-            offered: Some(cadences.offered),
         }
     }
 }

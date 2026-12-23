@@ -3,6 +3,7 @@
 use crate::args::Args;
 use crate::overrides::load_files;
 use harmo_bench::equivalence::{Credit, Equivalences};
+use harmo_bench::judging_point::JudgingPoint;
 use harmo_bench::runner::EvalConfig;
 use harmo_bench::settings::{is_setting, set_setting, setting_names};
 
@@ -18,6 +19,7 @@ pub fn eval_config(args: &Args) -> Result<EvalConfig, String> {
         equivalences: equivalences(args)?,
         measure_offer_delays: args.has("offer-delays"),
         measure_cadences: args.has("cadences"),
+        judged_at: judging_point(args),
         ..EvalConfig::default()
     };
     let in_files = load_files(args)?.into_iter().filter(|(name, _)| is_setting(name));
@@ -30,6 +32,12 @@ pub fn eval_config(args: &Args) -> Result<EvalConfig, String> {
         }
     }
     Ok(config)
+}
+
+/// Returns the point at which a command that judges the readings offered at one point judges them: the end of the piece,
+/// or with `--two-bars` two bars after each moment.
+pub fn judging_point(args: &Args) -> JudgingPoint {
+    if args.has("two-bars") { JudgingPoint::TwoBars } else { JudgingPoint::End }
 }
 
 /// Reads an option as a number, a switch given without a value as 1.

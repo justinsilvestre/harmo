@@ -54,7 +54,7 @@ fn bench_and_differences(path: &str) -> (OfferedCounts, PieceDifferences) {
     let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let piece = piece(path, &rules);
     let config = EvalConfig::default();
-    let bench = evaluate_piece(&piece, &rules, &config).offered;
+    let bench = evaluate_piece(&piece, &rules, &config).judged.at_end.counts;
     (bench, find_differences(std::slice::from_ref(&piece), &rules, &config).remove(0))
 }
 
@@ -70,7 +70,7 @@ fn the_moments_misordered_by_kind_add_up_to_the_bench_count() {
 fn the_best_offered_agrees_with_the_bench() {
     for path in FIXTURES {
         let (bench, found) = bench_and_differences(path);
-        assert_eq!(found.best_offered.best, bench.best.whole, "{path}");
+        assert_eq!(found.best_offered.at_end.best, bench.best.whole, "{path}");
     }
 }
 
@@ -78,7 +78,7 @@ fn the_best_offered_agrees_with_the_bench() {
 fn every_frame_with_no_acceptable_reading_has_an_error_kind() {
     for path in FIXTURES {
         let (_, found) = bench_and_differences(path);
-        let classified: u64 = found.best_offered.kinds.values().map(|k| k.frames).sum();
-        assert_eq!(classified, found.best_offered.best[Category::Unexplained as usize], "{path}");
+        let classified: u64 = found.best_offered.at_end.kinds.values().map(|k| k.frames).sum();
+        assert_eq!(classified, found.best_offered.at_end.best[Category::Unexplained as usize], "{path}");
     }
 }

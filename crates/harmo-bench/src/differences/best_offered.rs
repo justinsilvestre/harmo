@@ -2,9 +2,9 @@
 //! where no reading offered is acceptable.
 
 use super::frame_runs::key_run_lengths;
+use super::offers_at::OffersAt;
 use super::piece::context::PieceContext;
 use super::piece::errors::{WrongFrame, add_span, classify_reading};
-use super::settled_offers::SettledOffers;
 use super::spans::group_spans;
 use super::tally::{ErrorTally, KindTally, merge_kinds};
 use crate::practical::Category;
@@ -35,7 +35,7 @@ impl BestOfferedTally {
     }
 }
 
-pub fn tally_best_offered(context: &PieceContext, offers: &SettledOffers) -> BestOfferedTally {
+pub fn tally_best_offered(context: &PieceContext, offers: &OffersAt) -> BestOfferedTally {
     let mut tally = BestOfferedTally::default();
     let mut unacceptable = vec![false; offers.offered.len()];
     for (frame, (_, verdicts)) in offers.labelled_frames() {

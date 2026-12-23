@@ -18,7 +18,7 @@ use harmo_bench::runner::{EvalConfig, load_pieces, top_frames};
 use std::path::Path;
 
 /// Prints, for each label of the chosen analysis, the reading ranked first at the end, marked `≠` where it is not
-/// exactly the label, and after `|` the best verdict among the readings offered two bars on (`config.settled_lag`),
+/// exactly the label, and after `|` the best verdict among the readings offered at `config.judged_at`,
 /// as the checks judge them against any of the piece's experts, followed by the readings offered after the first.
 pub fn run(args: &Args, overrides: &Overrides, config: &EvalConfig) -> Result<(), String> {
     let query = args.positional(0).ok_or("inspect needs a piece id (or part of one)")?;
@@ -34,13 +34,14 @@ pub fn run(args: &Args, overrides: &Overrides, config: &EvalConfig) -> Result<()
     let analysis = analyze(&piece.slices, &rules, &config.offers.engine);
     let ranked_first = settled_segments(&analysis, &piece.slices);
     let frames = top_frames(&analysis, &piece).len();
-    let settled = config.settled();
-    let offers = harmo_bench::slice_offers::offers_by_frame(&analysis, &piece.slices, frames, &settled);
+    let judged = config.judged();
+    let offers = harmo_bench::slice_offers::offers_by_frame(&analysis, &piece.slices, frames, &judged);
     let verdicts = PieceExperts::new(&piece, config).offered_verdicts(&offers);
     let offered: Vec<Vec<_>> = offers.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
     println!(
-        "{} ({analyst} vs the reading ranked first at the end | the readings offered two bars on)",
-        entry.id
+        "{} ({analyst} vs the reading ranked first at the end | the readings offered, judged {})",
+        entry.id,
+        config.judged_at.text(config.offers.settled_lag)
     );
     for (time, label) in &truth {
         let first = ranked_first.iter().rev().find(|s| s.start <= time + 1e-6).map(|s| s.label);

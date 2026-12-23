@@ -8,13 +8,14 @@ use super::key::onset::{OnsetTally, tally_key_onsets};
 use super::key::split::tally::{KeySplitTally, tally_key_split};
 use super::line::tally::{LineTally, tally_lines};
 use super::missed_chord::tally::{MissedTally, tally_missed_chords};
+use super::offers_at::OffersAt;
 use super::piece::context::PieceContext;
 use super::piece::disagreements::tally_disagreements;
 use super::piece::errors::{frame_kinds, tally_errors};
-use super::settled_offers::SettledOffers;
 use super::surface_tally::{SurfaceTally, tally_surface};
 use super::tally::class::ClassTally;
 use super::tally::{ErrorTally, KindTally};
+use crate::judging_point::{ByPoint, JudgingPoint};
 use crate::runner::{BenchPiece, EvalConfig};
 use harmo::engine::ruleset::RuleSet;
 use rayon::prelude::*;
@@ -24,7 +25,9 @@ use std::collections::BTreeMap;
 pub struct PieceDifferences {
     pub id: String,
     pub sets: Vec<String>,
-    pub best_offered: BestOfferedTally,
+    /// The point at which `alternatives` are judged (`EvalConfig::judged_at`).
+    pub judged_at: JudgingPoint,
+    pub best_offered: ByPoint<BestOfferedTally>,
     pub alternatives: AlternativeTally,
     pub errors: ErrorTally,
     pub disagreements: BTreeMap<String, ClassTally>,
@@ -68,10 +71,13 @@ pub struct SetDifferences {
     pub key_split: KeySplitTally,
     /// What later listening corrects and spoils: the reading held at the moment against the reading ranked first at the end.
     pub flows: FlowTally,
-    /// The best of the readings offered once settled, as the bench judges them.
+    /// The point at which `alternatives` are judged, and the details of `best_offered` are given.
     #[serde(skip)]
-    pub best_offered: BestOfferedTally,
-    /// The alternatives offered once settled, by how each differs from the first reading.
+    pub judged_at: JudgingPoint,
+    /// The best of the readings offered, as the bench judges them at each judging point.
+    #[serde(skip)]
+    pub best_offered: ByPoint<BestOfferedTally>,
+    /// The alternatives offered, by how each differs from the first reading.
     #[serde(skip)]
     pub alternatives: AlternativeTally,
 }
@@ -84,13 +90,14 @@ pub fn find_differences(
     let compare = |piece: &BenchPiece| {
         let context = PieceContext::new(piece, rules, config);
         let kinds = frame_kinds(&context);
-        let offers = SettledOffers::new(&context, config);
+        let offers = ByPoint::from_fn(|point| OffersAt::new(&context, config, point));
         let mut alternatives = AlternativeTally::default();
-        offers.labelled_frames().for_each(|(_, frame)| alternatives.add_frame(frame));
+        offers.at(config.judged_at).labelled_frames().for_each(|(_, frame)| alternatives.add_frame(frame));
         PieceDifferences {
             id: piece.id.clone(),
             sets: piece.sets.clone(),
-            best_offered: tally_best_offered(&context, &offers),
+            judged_at: config.judged_at,
+            best_offered: ByPoint::from_fn(|point| tally_best_offered(&context, offers.at(point))),
             alternatives,
             errors: tally_errors(&context),
             disagreements: tally_disagreements(&context, config),
@@ -123,10 +130,12 @@ fn summarize_set(differences: &[PieceDifferences], name: &str) -> SetDifferences
     let mut key_split = KeySplitTally::default();
     let mut lines = LineTally::default();
     let mut flows = FlowTally::default();
-    let mut best_offered = BestOfferedTally::default();
+    let mut best_offered: ByPoint<BestOfferedTally> = ByPoint::default();
     let mut alternatives = AlternativeTally::default();
     for member in &members {
-        best_offered.merge(&member.best_offered);
+        for point in JudgingPoint::ALL {
+            best_offered.at_mut(point).merge(member.best_offered.at(point));
+        }
         alternatives.merge(&member.alternatives);
         surface.merge(&member.surface);
         key_split.merge(&member.key_split);
@@ -165,6 +174,7 @@ fn summarize_set(differences: &[PieceDifferences], name: &str) -> SetDifferences
         surface,
         key_split,
         flows,
+        judged_at: members.first().map_or(JudgingPoint::End, |member| member.judged_at),
         best_offered,
         alternatives,
     }

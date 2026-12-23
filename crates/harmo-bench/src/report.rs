@@ -5,7 +5,9 @@ pub mod committed_key;
 pub mod headline;
 pub mod key_status;
 pub mod offer_delay;
+pub mod one_point;
 pub mod practical;
+pub mod second_check;
 pub mod summary;
 
 use super::bootstrap::delay::PieceDelays;
@@ -13,22 +15,21 @@ use super::bootstrap::practical::share_intervals;
 use super::bootstrap::stability::PieceStability;
 use super::closure::counts::PieceClosure;
 use super::equivalence::EQUIVALENCES;
+use super::judged_offers::{JudgedOffers, SetOffers};
+use super::judging_point::{ByPoint, JudgingPoint};
 use super::key_status::counts::KeyStatusCounts;
-use super::layer::coverage::{LAYERS, LayerCoverage, LayerSummary};
-use super::layer::judged::LayerAlternatives;
+use super::layer::coverage::{LAYERS, LayerSummary};
 use super::metrics::{Agreement, AgreementSummary};
 use super::offer::delay::{DELAY_LAYERS, DelaySummary, OfferDelays};
-use super::offered::counts::OfferedCounts;
-use super::offered::lists::OfferedLists;
 use super::practical::Kind;
 use super::practical::counts::PracticalCounts;
 use super::practice_explained::PracticeSummary;
 use super::quantiles::{Quantiles, quantiles};
 use super::runner::PieceResult;
 use super::search_census::SearchCensus;
-use super::shared_reading::SharedReading;
 use super::stability::Stability;
 use harmo::engine::search::timing::SearchTiming;
+use harmo::offers::config::SETTLED_LAG;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -76,9 +77,10 @@ pub struct SetRecord {
     /// in percent, from resampling the set's pieces. Older runs lack them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub practical_intervals: Option<Vec<(f64, f64)>>,
-    /// The practical verdicts on the readings offered once settled. Older runs lack them.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub offered: Option<OfferedCounts>,
+    /// The verdicts on the readings offered, at each judging point. Runs saved when the bench judged at one point
+    /// hold them for that point only (`one_point`).
+    #[serde(default)]
+    pub judged: ByPoint<Option<SetOffers>>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -86,10 +88,6 @@ pub struct PieceRecord {
     pub id: String,
     pub frames: u64,
     pub seconds: f64,
-    /// Where the piece's experts differ, how often both their readings are offered. Older runs and pieces with one
-    /// analysis lack it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub coverage: Option<PieceCoverage>,
     /// The counts behind the piece's settled key changes per bar and share of open frames.
     /// Older runs lack them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -104,30 +102,13 @@ pub struct PieceRecord {
     /// The piece's practical verdicts. Older runs lack them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub practical: Option<PracticalCounts>,
-    /// The practical verdicts on the readings offered once settled. Older runs lack them.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub offered: Option<OfferedCounts>,
-    /// The readings offered once settled at each labelled frame, with their verdicts. Older runs lack them.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub offered_lists: Option<OfferedLists>,
-    /// The keys and chords offered by layer once settled, after the first of each, by verdict. Older runs lack them.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub layer_alternatives: Option<LayerAlternatives>,
+    /// The verdicts on the readings offered, at each judging point. Runs saved when the bench judged at one point
+    /// hold them for that point only (`one_point`).
+    #[serde(default)]
+    pub judged: ByPoint<Option<JudgedOffers>>,
     /// What the search held after each slice. Older runs lack it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub search_census: Option<SearchCensus>,
-}
-
-/// Counts behind how often both experts' readings are offered where they differ, in one piece.
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct PieceCoverage {
-    /// The counts with each layer offered on its own. Older runs lack them.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub layers: Option<LayerCoverage>,
-    /// Where the experts give the same reading, how often a reading offered once settled keeps it.
-    /// Older runs lack it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub shared: Option<SharedReading>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -163,9 +144,32 @@ impl RunRecord {
         }
     }
 
-    /// Reports whether some piece's lists record no groups of tied readings.
-    pub fn lacks_ties(&self) -> bool {
-        self.pieces.iter().any(|p| p.offered_lists.as_ref().is_some_and(|lists| lists.ties.is_none()))
+    /// Reports whether some piece's lists at `point` record no groups of tied readings.
+    pub fn lacks_ties(&self, point: JudgingPoint) -> bool {
+        self.pieces.iter().any(|p| p.judged.at(point).as_ref().is_some_and(|j| j.lists.ties.is_none()))
+    }
+
+    /// Reports whether the run holds the readings offered of every piece, judged at `point`.
+    pub fn is_judged_at(&self, point: JudgingPoint) -> bool {
+        !self.pieces.is_empty() && self.pieces.iter().all(|piece| piece.judged.at(point).is_some())
+    }
+
+    /// Says why the run cannot be compared at `point`, or returns `None` where it holds the readings offered then.
+    pub fn why_not_judged_at(&self, point: JudgingPoint) -> Option<String> {
+        if self.is_judged_at(point) {
+            return None;
+        }
+        let lag = self.settings.get("settled_lag").copied().unwrap_or(SETTLED_LAG);
+        let held = JudgingPoint::ALL.into_iter().find(|&other| self.is_judged_at(other));
+        Some(match held {
+            Some(held) => format!(
+                "it was saved when the bench judged the readings offered at one point only, {}, so it holds none \
+                 judged {}",
+                held.text(lag),
+                point.name()
+            ),
+            None => "it does not hold the readings offered at each moment of every piece".to_string(),
+        })
     }
 }
 
@@ -202,9 +206,7 @@ fn summarize_set(results: &[PieceResult], name: &str) -> SetRecord {
     let mut stability = Stability::default();
     let mut key_status = KeyStatusCounts::default();
     let mut practical = PracticalCounts::default();
-    let mut offered = OfferedCounts::default();
     for result in &members {
-        offered.merge(&result.offered);
         practical.merge(&result.practical);
         stability.merge(&result.stability);
         key_status.merge(&result.key_status);
@@ -228,7 +230,7 @@ fn summarize_set(results: &[PieceResult], name: &str) -> SetRecord {
         key_status: Some(key_status),
         practical: Some(practical),
         practical_intervals: share_intervals(&members.iter().map(|r| &r.practical).collect::<Vec<_>>()),
-        offered: Some(offered),
+        judged: ByPoint::from_fn(|point| Some(SetOffers::of(members.iter().map(|r| r.judged.at(point))))),
     }
 }
 
@@ -237,17 +239,11 @@ pub fn piece_records(results: &[PieceResult]) -> Vec<PieceRecord> {
         id: r.id.clone(),
         frames: r.practical.frames,
         seconds: r.seconds,
-        coverage: r
-            .agreement
-            .as_ref()
-            .map(|a| PieceCoverage { layers: Some(a.layers.clone()), shared: Some(a.shared.clone()) }),
         stability: Some(PieceStability::of(r)),
         offer_delays: r.offer_delays.as_ref().map(|d| d.iter().map(PieceDelays::of).collect()),
         closure: r.closure,
         practical: Some(r.practical.clone()),
-        offered: Some(r.offered.clone()),
-        offered_lists: Some(r.offered_lists.clone()),
-        layer_alternatives: Some(r.layer_alternatives.clone()),
+        judged: r.judged.clone().map(Some),
         search_census: Some(r.timing.census),
     };
     results.iter().map(record).collect()
@@ -285,7 +281,7 @@ pub fn exact_share(set: &SetRecord) -> f64 {
 
 /// Prints, for each set with two experts, how often both their readings are offered where they differ, and how much
 /// of their difference each of several equivalences accounts for.
-pub fn print_agreement(sets: &[SetRecord]) {
+pub fn print_agreement(sets: &[SetRecord], settled_lag: f64) {
     for set in sets {
         let Some(summary) = &set.agreement else {
             continue;
@@ -295,7 +291,10 @@ pub fn print_agreement(sets: &[SetRecord]) {
 where two experts differ: {}",
             set.name
         );
-        print_layers("two bars on", summary.layers.as_ref());
+        for point in JudgingPoint::ALL {
+            let layers = set.judged.at(point).as_ref().and_then(|judged| judged.layers.as_ref());
+            print_layers(&point.text(settled_lag), layers);
+        }
         print_practice(summary.practice.as_ref());
     }
 }
@@ -329,7 +328,7 @@ fn print_layers(title: &str, summary: Option<&LayerSummary>) {
             format!("{name} {:.1} (n {:.2})", 100.0 * summary.coverage[l], summary.mean_offered[l])
         })
         .collect();
-    println!("{:<40} {}", format!("{title}: both offered"), cells.join("  "));
+    println!("{:<48} {}", format!("{title}: both offered"), cells.join("  "));
 }
 
 /// Prints, for each set, the median and 90th percentile of the revision window
@@ -369,10 +368,10 @@ fn per_bar(stability: &Stability) -> String {
 pub fn print_timing(results: &[PieceResult]) {
     let sum = |part: fn(&PieceResult) -> f64| results.iter().map(part).sum::<f64>();
     println!(
-        "CPU seconds summed over pieces: search {:.2}, offering {:.2}, judging settled {:.2}, whole evaluation {:.2}",
+        "CPU seconds summed over pieces: search {:.2}, offering {:.2}, judging {:.2}, whole evaluation {:.2}",
         sum(|r| r.timing.search),
         sum(|r| r.timing.layers),
-        sum(|r| r.timing.settled),
+        sum(|r| r.timing.judging),
         sum(|r| r.seconds)
     );
     let parts: SearchTiming = results.iter().map(|r| &r.timing.search_parts).sum();
@@ -435,7 +434,7 @@ pub const VERDICT_SCHEME: f64 = 7.0;
 
 pub fn load(path: &Path) -> Result<RunRecord, String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let value: serde_json::Value =
+    let mut value: serde_json::Value =
         serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
     let scheme = value.pointer("/settings/verdict_scheme").and_then(serde_json::Value::as_f64).unwrap_or(1.0);
     if scheme != VERDICT_SCHEME {
@@ -446,6 +445,7 @@ pub fn load(path: &Path) -> Result<RunRecord, String> {
         ));
     }
     let scored = value.get("weights").is_some();
+    one_point::sort_by_point(&mut value);
     let record: RunRecord = serde_json::from_value(value).map_err(|e| format!("{}: {e}", path.display()))?;
     Ok(RunRecord { scored, ..record })
 }

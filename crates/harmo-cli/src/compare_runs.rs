@@ -2,13 +2,16 @@
 //! whether each difference helped or hurt.
 
 use crate::args::Args;
+use crate::config::judging_point;
+use harmo::offers::config::SETTLED_LAG;
 use harmo::score::musicxml::read_score;
 use harmo_bench::compare_runs::experts::{EffectFilter, ExpertLabels};
 use harmo_bench::compare_runs::frame_effect::{GROUPS, Group};
 use harmo_bench::compare_runs::places::Place;
 use harmo_bench::compare_runs::print::{LEGEND, PieceScores, place_json, print_group, print_summary};
 use harmo_bench::compare_runs::summary::{Summary, places_of, summarize};
-use harmo_bench::compare_runs::{Comparison, compare, records_offered_lists};
+use harmo_bench::compare_runs::{Comparison, compare};
+use harmo_bench::judging_point::JudgingPoint;
 use harmo_bench::manifest::Manifest;
 use harmo_bench::report::{self, RunRecord};
 use harmo_bench::run_comparison::differences;
@@ -26,15 +29,13 @@ pub fn run(args: &Args) -> Result<(), String> {
     let before_path = args.positional(0).ok_or(USAGE)?;
     let after_path = args.positional(1).unwrap_or("runs/latest.json");
     let (before, after) = (report::load(Path::new(before_path))?, report::load(Path::new(after_path))?);
+    let point = judging_point(args);
     for (path, run) in [(before_path, &before), (after_path, &after)] {
-        if !records_offered_lists(run) {
-            return Err(format!(
-                "{path} does not record the readings offered at each moment, which runs saved by older versions \
-                 of harmo bench lack: run harmo bench again with the engine it measured to make one that does"
-            ));
+        if let Some(why) = run.why_not_judged_at(point) {
+            return Err(format!("{path} cannot be compared: {why}.{}", other_point(&before, &after, point)));
         }
     }
-    let comparison = compare(&before, &after, args.value("piece"))?;
+    let comparison = compare(&before, &after, args.value("piece"), point)?;
     let manifest = Manifest::load(Path::new(args.value("data").unwrap_or("data")))?;
     let sets_of: HashMap<String, Vec<String>> =
         manifest.pieces.iter().map(|piece| (piece.id.clone(), piece.sets.clone())).collect();
@@ -59,7 +60,7 @@ pub fn run(args: &Args) -> Result<(), String> {
         }
         println!("{}", serde_json::json!({ "summary": summary }));
     } else {
-        print_header((before_path, &before), (after_path, &after), &comparison, &summary);
+        print_header((before_path, &before), (after_path, &after), (&comparison, point), &summary);
         print_summary(&summary);
         if let Some(name) = args.value("effect") {
             println!("\nonly the places with the effect {name}");
@@ -71,17 +72,31 @@ pub fn run(args: &Args) -> Result<(), String> {
     Ok(())
 }
 
+/// Suggests the other judging point where both runs hold the readings offered then, or to bench again.
+fn other_point(before: &RunRecord, after: &RunRecord, point: JudgingPoint) -> &'static str {
+    let is_held = |point: JudgingPoint| before.is_judged_at(point) && after.is_judged_at(point);
+    match point {
+        JudgingPoint::End if is_held(JudgingPoint::TwoBars) => {
+            " Both runs hold the readings offered two bars after each moment: add --two-bars to compare those."
+        }
+        JudgingPoint::TwoBars if is_held(JudgingPoint::End) => {
+            " Both runs hold the readings offered at the end of the piece: leave out --two-bars to compare those."
+        }
+        _ => " Run harmo bench again with the engine it measured to make a run that does.",
+    }
+}
+
 fn print_header(
     before: (&str, &RunRecord),
     after: (&str, &RunRecord),
-    comparison: &Comparison,
+    (comparison, point): (&Comparison, JudgingPoint),
     summary: &Summary,
 ) {
     println!("before: {} ({}), after: {} ({})", before.0, before.1.label, after.0, after.1.label);
-    let lag = after.1.settings.get("settled_lag").map_or("?".to_string(), |lag| lag.to_string());
+    let when = point.text(after.1.settings.get("settled_lag").copied().unwrap_or(SETTLED_LAG));
     let (all, pieces) = (&summary.all, comparison.paired_frames.len());
     println!(
-        "readings offered {lag} quarter notes after each moment, at {} labelled frames of {pieces} pieces",
+        "readings offered at each moment, judged {when}, at {} labelled frames of {pieces} pieces",
         all.labelled
     );
     let differing: usize = all.frames.iter().sum();

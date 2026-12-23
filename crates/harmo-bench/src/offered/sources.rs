@@ -4,6 +4,7 @@
 
 use super::lists::{letter, reading_text};
 use crate::compare_runs::position::place_of;
+use crate::judging_point::JudgingPoint;
 use crate::practical::tally::OfferedVerdict;
 use crate::runner::BenchPiece;
 use harmo::engine::ruleset::RuleSet;
@@ -19,11 +20,24 @@ use harmo::offers::offered::holders::offered_given;
 use harmo::offers::offered::holders::offered_sourced;
 use harmo::score::frames::frame_slices;
 use std::fmt::Write as _;
+use std::path::PathBuf;
 
 /// A reading offered, with the step that added it and whether it passes the evidence tests: support so far, stated
 /// by the slice, and supported at the moment, its chord's kind, and its classes (`classes`, empty unless
 /// `HARMO_OFFER_CLASSES` is set).
 type Traced = (String, &'static str, bool, bool, bool, String, String);
+
+/// Returns the folder that `HARMO_OFFER_SOURCES` names for what is offered at `point`, made where it is missing: the
+/// folder itself at the end of the piece, and its `two-bars` folder two bars after each moment.
+pub fn sources_folder(point: JudgingPoint) -> Option<PathBuf> {
+    let named = PathBuf::from(std::env::var_os("HARMO_OFFER_SOURCES")?);
+    let folder = match point {
+        JudgingPoint::End => named,
+        JudgingPoint::TwoBars => named.join("two-bars"),
+    };
+    std::fs::create_dir_all(&folder).ok()?;
+    Some(folder)
+}
 
 /// Writes one line per reading offered at each labelled frame: the frame, its slice, the reading's place, the
 /// reading, the step that added it, its verdicts on the whole label, the key and the chord, and the three evidence
@@ -31,10 +45,10 @@ type Traced = (String, &'static str, bool, bool, bool, String, String);
 pub fn write_sources(
     analysis: &Analysis,
     piece: &BenchPiece,
-    (config, rules): (&OfferConfig, &RuleSet),
+    (config, rules, point): (&OfferConfig, &RuleSet, JudgingPoint),
     (verdicts, labelled): (&[Vec<OfferedVerdict>], &[bool]),
 ) {
-    let Ok(dir) = std::env::var("HARMO_OFFER_SOURCES") else { return };
+    let Some(folder) = sources_folder(point) else { return };
     let slices = &piece.slices;
     let per_slice: Vec<Vec<Traced>> = (0..slices.len())
         .map(|at| {
@@ -101,5 +115,5 @@ pub fn write_sources(
             );
         }
     }
-    let _ = std::fs::write(format!("{dir}/{}.tsv", piece.id), text);
+    let _ = std::fs::write(folder.join(format!("{}.tsv", piece.id)), text);
 }

@@ -1,5 +1,5 @@
-//! A probe of the keys and chords offered by layer at each moment, as `layer::judged` judges them two bars on: one
-//! record for each slice that covers a labelled frame, with each key and chord offered and the bench's verdict on it
+//! A probe of the keys and chords offered by layer at each moment, as `layer::judged` judges them at
+//! `EvalConfig::judged_at`: one record for each slice that covers a labelled frame, with each key and chord offered and the bench's verdict on it
 //! at the first labelled frame. The names are plain text, so that the records of two builds of the engine can be
 //! matched by piece and time and their offers compared.
 
@@ -58,10 +58,10 @@ type SliceReadings = (Vec<LayerItem>, Vec<LayerItem>, Option<Label>);
 fn piece_offers(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<SliceOffers> {
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
     let count = top_frames(&analysis, piece).len();
-    let settled = config.settled();
+    let judged = config.judged();
     let slices = &piece.slices;
     let per_slice: Vec<SliceReadings> = (0..slices.len())
-        .map(|at| slice_readings(&Heard::at(&analysis, slices, at, settled.offers.offer_lag), &settled))
+        .map(|at| slice_readings(&Heard::at(&analysis, slices, at, judged.offers.offer_lag), &judged))
         .collect();
     let by_frame = slice_values_by_frame(slices, count, &per_slice);
     // Each key and chord is named, and its relation found, by the first reading that stands for it.

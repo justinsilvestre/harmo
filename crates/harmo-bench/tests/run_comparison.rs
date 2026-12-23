@@ -1,3 +1,4 @@
+use harmo_bench::judging_point::JudgingPoint::{End, TwoBars};
 use harmo_bench::report::RunRecord;
 use harmo_bench::run_comparison::*;
 use std::collections::BTreeMap;
@@ -27,45 +28,52 @@ fn compared(before: &RunRecord, settings: &BTreeMap<String, f64>, pieces: &[&'st
 }
 
 #[test]
-fn a_different_settled_lag_makes_runs_not_comparable() {
+fn a_different_settled_lag_makes_the_second_check_not_comparable() {
     let before = run(&[("settled_lag", 2.0)], &["a"]);
     let comparison = compared(&before, &map(&[("settled_lag", 8.0)]), &["a"]);
-    assert_eq!(comparison.reasons_not_comparable(), vec!["settled_lag: 2 before, 8 now"]);
+    assert_eq!(comparison.reasons_not_comparable(TwoBars), vec!["settled_lag: 2 before, 8 now"]);
+}
+
+#[test]
+fn a_different_settled_lag_leaves_the_figures_judged_at_the_end_comparable() {
+    let before = run(&[("settled_lag", 2.0)], &["a"]);
+    let comparison = compared(&before, &map(&[("settled_lag", 8.0)]), &["a"]);
+    assert!(comparison.reasons_not_comparable(End).is_empty());
 }
 
 #[test]
 fn a_different_engine_setting_is_listed_but_leaves_runs_comparable() {
     let before = run(&[("safety_stop", 1000.0)], &["a"]);
     let comparison = compared(&before, &map(&[("safety_stop", 2000.0)]), &["a"]);
-    assert!(comparison.reasons_not_comparable().is_empty() && comparison.settings.len() == 1);
+    assert!(comparison.reasons_not_comparable(End).is_empty() && comparison.settings.len() == 1);
 }
 
 #[test]
 fn an_equivalence_left_out_in_one_run_makes_runs_not_comparable() {
     let before = run(&[], &["a"]);
     let comparison = compared(&before, &map(&[("without_equivalence_bass", 1.0)]), &["a"]);
-    assert_eq!(comparison.reasons_not_comparable().len(), 1);
+    assert_eq!(comparison.reasons_not_comparable(End).len(), 1);
 }
 
 #[test]
 fn a_judging_setting_the_previous_run_did_not_record_is_listed_but_not_judged_a_difference() {
     let before = run(&[], &["a"]);
     let comparison = compared(&before, &map(&[("pivot_limit", 8.0)]), &["a"]);
-    assert!(comparison.reasons_not_comparable().is_empty() && comparison.lines().len() == 1);
+    assert!(comparison.reasons_not_comparable(End).is_empty() && comparison.lines().len() == 1);
 }
 
 #[test]
 fn pieces_the_previous_run_lacks_make_runs_not_comparable() {
     let before = run(&[], &["a"]);
     let comparison = compared(&before, &map(&[]), &["a", "b"]);
-    assert_eq!(comparison.reasons_not_comparable().len(), 1);
+    assert_eq!(comparison.reasons_not_comparable(End).len(), 1);
 }
 
 #[test]
 fn pieces_only_the_previous_run_holds_leave_runs_comparable() {
     let before = run(&[], &["a", "b"]);
     let comparison = compared(&before, &map(&[]), &["a"]);
-    assert!(comparison.reasons_not_comparable().is_empty() && comparison.dropped_pieces == 1);
+    assert!(comparison.reasons_not_comparable(End).is_empty() && comparison.dropped_pieces == 1);
 }
 
 #[test]

@@ -1,10 +1,10 @@
 """Sorts the misses of figure 4 that `HARMO_SHARED_MISSES=1 harmo bench` prints, by kind.
 
-usage: python3 tools/inspection/shared_misses.py RUN.json MISSES.txt [--early MISSES_AT_2.txt] [--examples N]
+usage: python3 tools/inspection/shared_misses.py RUN.json MISSES.txt [--examples N]
 
 RUN.json is the bench run saved with the misses, and MISSES.txt its standard error (lines other than `SHAREDMISS`
-are ignored). Pieces absent from RUN.json are skipped. A miss is a frame where two experts give the same whole
-reading and no reading offered two bars on is right or written differently.
+and `SHAREDMISS_TWO_BARS` are ignored). Pieces absent from RUN.json are skipped. A miss is a frame where two experts give the same whole
+reading and no reading offered at the end of the piece is right or written differently.
 
 It prints, in frames and as a share of the misses, the layer missed: the key alone, the chord alone, both, or
 neither alone (the key and the chord are each offered, but not together). Then, for the misses whose key is offered
@@ -15,8 +15,8 @@ bass is the bass of that reading, of another reading offered, or of none ("other
 list of intervals, as augmented sixths). Each class gives its most common pairs of numerals (shared against
 offered) and up to N example places (3 by default).
 
-With --early, MISSES_AT_2.txt is the standard error of the same run with `--settled-lag 2`. Every count is then
-split into misses lost since the time (offered two quarter notes on, gone two bars on) and misses never offered.
+Every count is split into misses lost by the end (offered two bars after the moment, gone at the end of the piece) and
+misses not offered at either point. `--settled-lag N` in the bench run compares the end with another delay than two bars.
 """
 
 import argparse
@@ -55,12 +55,15 @@ Miss = collections.namedtuple("Miss", "piece frame place shared key_kept chord_k
 def main():
     args = parse_arguments()
     with open(args.run) as file:
-        offered = {p["id"]: frames_offered(p["offered_lists"]) for p in json.load(file)["pieces"]}
-    misses = [m for m in read_misses(args.misses) if m.piece in offered]
-    early = {(m.piece, m.frame) for m in read_misses(args.early)} if args.early else None
-    timing = (
-        (lambda m: "never offered" if (m.piece, m.frame) in early else "lost") if early is not None else None
-    )
+        offered = {
+            p["id"]: frames_offered(p["judged"]["at_end"]["lists"]) for p in json.load(file)["pieces"]
+        }
+    misses = [m for m in read_misses(args.misses, "SHAREDMISS") if m.piece in offered]
+    early = {(m.piece, m.frame) for m in read_misses(args.misses, "SHAREDMISS_TWO_BARS")}
+
+    def timing(miss):
+        return "not offered" if (miss.piece, miss.frame) in early else "lost"
+
     print(f"{len(misses)} frames missed")
     print_counts(
         "layer missed", collections.Counter((LAYERS[m.key_kept, m.chord_kept], m) for m in misses), timing
@@ -73,14 +76,13 @@ def parse_arguments():
     parser = argparse.ArgumentParser(description="Sorts the misses of figure 4 by kind.")
     parser.add_argument("run")
     parser.add_argument("misses")
-    parser.add_argument("--early")
     parser.add_argument("--examples", type=int, default=3)
     return parser.parse_args()
 
 
-def read_misses(path):
+def read_misses(path, mark):
     with open(path) as lines:
-        rows = [line.rstrip("\n").split("\t") for line in lines if line.startswith("SHAREDMISS\t")]
+        rows = [line.rstrip("\n").split("\t") for line in lines if line.startswith(f"{mark}\t")]
     return [Miss(r[1], int(r[2]), r[3], r[4], r[5], r[6]) for r in rows]
 
 
@@ -163,12 +165,11 @@ def print_counts(title, counter, timing):
     totals, splits = collections.Counter(), collections.defaultdict(collections.Counter)
     for (name, miss), count in counter.items():
         totals[name] += count
-        if timing:
-            splits[name][timing(miss)] += count
+        splits[name][timing(miss)] += count
     whole = sum(n for name, n in totals.items() if " / " not in name)
     print(f"\n{title} ({whole} frames)")
     for name in sorted(totals, key=lambda n: class_order(n, totals)):
-        split = "".join(f", {label} {splits[name][label]}" for label in ("lost", "never offered") if timing)
+        split = "".join(f", {label} {splits[name][label]}" for label in ("lost", "not offered"))
         indent = "      " if " / " in name else "  "
         label = name.split(" / ")[-1]
         print(

@@ -8,7 +8,9 @@ use crate::corpus::{expand_sets, load, now};
 use crate::overrides::load_overrides;
 use harmo::engine::ruleset::RuleSet;
 use harmo::rules::default_rules;
+use harmo_bench::judging_point::{ByPoint, JudgingPoint};
 use harmo_bench::report::headline::{DETAIL, Headline, print_headline, print_order_share};
+use harmo_bench::report::second_check::SecondCheck;
 use harmo_bench::report::summary::print_summary;
 use harmo_bench::report::{self, RunRecord};
 use harmo_bench::run_comparison::{RunComparison, ThisRun, print_comparison};
@@ -38,13 +40,18 @@ pub fn run(args: &Args) -> Result<(), String> {
         Some(path) => Some(report::load(path).map_err(|e| format!("cannot read the run beside: {e}"))?),
         None => None,
     };
-    let mut headline = Headline::new(&results, previous.as_ref(), headline_sets(&args.values("set"), &sets));
+    if let Some(why) = beside.as_ref().and_then(|run| run.why_not_judged_at(JudgingPoint::End)) {
+        return Err(format!("the run beside cannot be shown: {why}"));
+    }
+    let mut headlines = ByPoint::from_fn(|point| {
+        Headline::new(&results, previous.as_ref(), headline_sets(&args.values("set"), &sets), point)
+    });
     if let (Some(path), Some(run)) = (&beside_path, &beside) {
         println!("beside: {} ({})", path.display(), run.label);
-        if let Some(note) = harmo_bench::report::headline::untied_note(&run.label, run) {
+        if let Some(note) = harmo_bench::report::headline::untied_note(&run.label, run, JudgingPoint::End) {
             println!("{note}");
         }
-        headline.set_beside(run.label.clone(), run);
+        headlines.at_end.set_beside(run.label.clone(), run);
     }
     if let Some(previous) = &previous {
         let pieces = results.iter().map(|r| r.id.as_str()).collect();
@@ -52,22 +59,30 @@ pub fn run(args: &Args) -> Result<(), String> {
             ThisRun { settings: &settings, switches: &switches, params: &params, sets: &sets, pieces };
         let comparison = RunComparison::new(previous, &this_run);
         print_comparison(&previous_path.display().to_string(), previous, &comparison);
-        if let Some(note) = harmo_bench::report::headline::untied_note(&previous.label, previous) {
+        if let Some(note) =
+            harmo_bench::report::headline::untied_note(&previous.label, previous, JudgingPoint::End)
+        {
             println!("{note}");
         }
-        headline.not_comparable = comparison.reasons_not_comparable();
+        for point in JudgingPoint::ALL {
+            headlines.at_mut(point).not_comparable = why_not_comparable(previous, &comparison, point);
+        }
     }
+    let settled_lag = config.offers.settled_lag;
+    let headline = &headlines.at_end;
     if args.has("detail") {
-        print_headline(&headline);
+        print_headline(headline);
     } else {
-        print_summary(&headline);
+        print_summary(headline);
     }
+    let second_check = SecondCheck { at_end: headline, two_bars: &headlines.two_bars, settled_lag };
+    second_check.print(args.has("detail"));
     if config.measure_cadences {
-        detail::print_cadences(&results, previous.as_ref());
+        detail::print_cadences(&results, previous.as_ref(), settled_lag);
     }
     if args.has("detail") {
-        print_order_share(&headline);
-        detail::print_detail(&sets_summary, &results, previous.as_ref());
+        print_order_share(headline);
+        detail::print_detail(&sets_summary, &results, previous.as_ref(), settled_lag);
         let slices: usize = results.iter().map(|r| r.slices).sum();
         println!("\nanalyzed {} pieces ({slices} slices) in {seconds:.2}s", results.len());
         report::print_timing(&results);
@@ -98,6 +113,14 @@ pub fn run(args: &Args) -> Result<(), String> {
         println!("wrote the labels and readings offered at each labelled frame to {frames}");
     }
     Ok(())
+}
+
+/// Returns why this run cannot be judged against the previous one at `point`, or nothing where it can.
+fn why_not_comparable(previous: &RunRecord, comparison: &RunComparison, point: JudgingPoint) -> Vec<String> {
+    match previous.why_not_judged_at(point) {
+        Some(why) => vec![why],
+        None => comparison.reasons_not_comparable(point),
+    }
 }
 
 /// Returns the sets that `bench` reports on, as named on the command line with `tune` first,

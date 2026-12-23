@@ -5,12 +5,12 @@ pub const USAGE: &str = "usage:
   harmo view <score.mxl|musicxml> --out PAGE.html [--verovio PATH|URL] [--title TEXT] [--expert] [--bars N]
   harmo explain <score.mxl|musicxml> MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--trace [--all]]
   harmo bench [--set NAME]... [--label TEXT] [--compare RUN.json] [--beside RUN.json] [--limit N] [--cadences] [--detail] [--frames FILE.tsv]
-  harmo compare-runs BEFORE.json [AFTER.json] [--piece TEXT] [--effect NAME] [--limit N] [--json]
+  harmo compare-runs BEFORE.json [AFTER.json] [--two-bars] [--piece TEXT] [--effect NAME] [--limit N] [--json]
     (AFTER is runs/latest.json by default)
-  harmo differences [--set NAME]... [--ranked-first] [--compare FILE] [--json] [--places N] [--limit N]
+  harmo differences [--set NAME]... [--two-bars] [--ranked-first] [--compare FILE] [--json] [--places N] [--limit N]
   harmo results [--out FILE] [--limit N]
   harmo sweep <sweep.json> [--limit N]
-  harmo inspect <piece-id> [--analyst NAME]
+  harmo inspect <piece-id> [--analyst NAME] [--two-bars]
   harmo notes <score> <first-measure> [<last-measure>] [--texture [--offer-lag QUARTERS]]
   harmo probe-cadences [--set NAME]... [--lone]
   harmo probe-layer-offers [--set NAME]...
@@ -25,8 +25,10 @@ pub const USAGE: &str = "usage:
   harmo rules
 common options: --data DIR (default: data) --pieces FILE (only the pieces whose ids it lists, one to a line)
   --offer-lag QUARTERS (how long after each moment the readings offered at the time are read, 2 by default)
-  --settled-lag QUARTERS (bench: how long after each moment the readings offered are judged for the
-    figures that decide whether a change is kept, 8 by default)
+  --settled-lag QUARTERS (how long after each moment the readings offered count as settled, 8 by default: analyze
+    and explain show them then, and bench judges them then as its second check)
+  --two-bars (differences, compare-runs, inspect and the probes: judge the readings offered at the settled lag,
+    as bench's second check does, and not at the end of the piece, as its main figures do)
   --offer-delays (measure how soon each expert reading is first offered, which bench always does)
   --timing-tolerance QUARTERS (how far the timing equivalence looks for a shifted label)
   --detail-limit QUARTERS (the longest brief chord that the level-of-detail equivalence credits)

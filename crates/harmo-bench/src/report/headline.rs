@@ -6,6 +6,7 @@ use crate::bootstrap::ratio::{Values, paired_values, values};
 use crate::checks::{CHECKS, Check, ORDER_CHECKS, Role};
 use crate::headline::figures::{FIRST_K_COLUMNS, Figure, Layer, PieceCounts, Ratio};
 use crate::headline::table::{Table, interval_cell, value_cells};
+use crate::judging_point::JudgingPoint;
 use crate::offered::counts::misordered_where_other_acceptable;
 use crate::offered::lists::OfferedLists;
 use crate::offered::order::{OrderCounts, Untied, same_offers};
@@ -21,7 +22,8 @@ pub const NOTE: &str = "Brackets give the 95% interval of a change, from resampl
 if it stays on one side of zero, the change is unlikely to be chance.";
 pub const DETAIL: &str = "Full detail: harmo bench --detail";
 
-const JUDGED: &str = "Each figure below is judged in each set and in each of its collections: better where the interval \
+const JUDGED: &str = "The readings offered at each moment are judged at the end of the piece, once all of it has been \
+heard. Each figure below is judged in each set and in each of its collections: better where the interval \
 of its change lies wholly on the better side of zero, failing where it lies wholly on the worse side.";
 const ACCEPTABLE: &str = "1. Is a good reading offered? The share of the music where at least one reading offered is \
 right, written differently or defensible, judging the whole reading, the key alone and the chord alone. The moments \
@@ -42,7 +44,7 @@ const LAYER_EARNED: &str = "Are the offers by layer earned? Per moment, the keys
 right, written differently or defensible, less those that are not times the weight of a poor one: 0.2 for keys, 0.8 for \
 chords.";
 const BOTH: &str = "3. When experts disagree, are both views offered? Where two experts give different readings, \
-the share of the music where the engine offers both two bars after the moment, each layer offered on its own.";
+the share of the music where the engine offers both, each layer offered on its own.";
 const SHARED: &str = "4. Where experts agree, is their reading offered? Where two experts give the same reading, the \
 share of the music where a reading offered is right or written differently, for the whole reading, the key alone and \
 the chord alone. On tune it includes TAVERN, whose labels carry errors at many cadences; agreement-tune holds the same \
@@ -93,8 +95,10 @@ const AT_TIME: &str =
 /// The columns of `Figure::RankReadings` as the headline shows them.
 const RANK_READINGS_COLUMNS: [&str; 3] = ["readings, k=1", "readings, k=2", "readings, k=3"];
 
-/// The pieces evaluated now, the previous run's pieces by id, and the sets to report.
+/// The pieces evaluated now, the previous run's pieces by id, and the sets to report, with the readings offered judged
+/// at one point.
 pub struct Headline<'a> {
+    pub point: JudgingPoint,
     pub results: &'a [PieceResult],
     pub previous: HashMap<&'a str, PieceCounts<'a>>,
     /// For each piece whose readings offered both runs record at each frame, the frames where this run breaks the
@@ -123,12 +127,12 @@ pub struct Beside<'a> {
 }
 
 /// Says how a saved run's lists are read where they record no groups of tied readings, or `None` where they all do.
-pub fn untied_note(name: &str, run: &RunRecord) -> Option<String> {
+pub fn untied_note(name: &str, run: &RunRecord, point: JudgingPoint) -> Option<String> {
     let why = match run.untied() {
         Untied::Scored => "it records its rules as weights, as the scoring engine's runs do",
         Untied::Unordered => "it records its rules as switches, as runs of an engine with no comparisons do",
     };
-    run.lacks_ties().then(|| {
+    run.lacks_ties(point).then(|| {
         format!(
             "{name} records no groups of tied readings; its order figures take it as {}, since {why}",
             run.untied().text()
@@ -146,16 +150,18 @@ pub struct BesideValues {
 /// Reads the order counts of a saved run's pieces that this run also evaluated, leaving out the frames that this
 /// run's piece of the same id leaves out.
 fn order_of_records<'a>(
-    records: &'a [crate::report::PieceRecord],
+    (run, point): (&'a RunRecord, JudgingPoint),
     results: &[PieceResult],
-    untied: Untied,
 ) -> HashMap<&'a str, OrderCounts> {
     let thin: HashMap<&str, &[bool]> = results.iter().map(|r| (r.id.as_str(), r.thin.as_slice())).collect();
-    records
+    run.pieces
         .par_iter()
         .filter_map(|p| {
             let thin = thin.get(p.id.as_str())?;
-            Some((p.id.as_str(), OrderCounts::of_lists(p.offered_lists.as_ref()?, thin, untied)?))
+            Some((
+                p.id.as_str(),
+                OrderCounts::of_lists(&p.judged.at(point).as_ref()?.lists, thin, run.untied())?,
+            ))
         })
         .collect()
 }
@@ -165,33 +171,38 @@ fn with_order<'s>(counts: PieceCounts<'s>, order: Option<&'s OrderCounts>) -> Pi
 }
 
 impl<'a> Headline<'a> {
+    /// Reads the figures judged at `point`. A previous run that does not hold them is left out.
     pub fn new(
         results: &'a [PieceResult],
         previous: Option<&'a RunRecord>,
         sets: Vec<(String, Vec<String>)>,
+        point: JudgingPoint,
     ) -> Self {
-        let records = previous.map_or(&[][..], |run| run.pieces.as_slice());
-        let untied = previous.map_or(Untied::Unordered, RunRecord::untied);
-        let previous = records.iter().map(|p| (p.id.as_str(), PieceCounts::of_record(p))).collect();
-        let lists: HashMap<&str, &OfferedLists> =
-            records.iter().filter_map(|p| Some((p.id.as_str(), p.offered_lists.as_ref()?))).collect();
+        let run = previous.filter(|run| run.is_judged_at(point));
+        let records = run.map_or(&[][..], |run| run.pieces.as_slice());
+        let previous = records.iter().map(|p| (p.id.as_str(), PieceCounts::of_record(p, point))).collect();
+        let lists: HashMap<&str, &OfferedLists> = records
+            .iter()
+            .filter_map(|p| Some((p.id.as_str(), &p.judged.at(point).as_ref()?.lists)))
+            .collect();
+        let lists_now = |r: &'a PieceResult| &r.judged.at(point).lists;
         let order_broken = results
             .par_iter()
-            .filter_map(|r| Some((r.id.as_str(), order_broken(&r.offered_lists, lists.get(r.id.as_str())?)?)))
+            .filter_map(|r| Some((r.id.as_str(), order_broken(lists_now(r), lists.get(r.id.as_str())?)?)))
             .collect();
         let order_now = results
             .par_iter()
             .filter_map(|r| {
-                Some((r.id.as_str(), OrderCounts::of_lists(&r.offered_lists, &r.thin, Untied::Unordered)?))
+                Some((r.id.as_str(), OrderCounts::of_lists(lists_now(r), &r.thin, Untied::Unordered)?))
             })
             .collect();
-        let order_before = order_of_records(records, results, untied);
+        let order_before = run.map_or_else(HashMap::new, |run| order_of_records((run, point), results));
         let offers_unchanged = !records.is_empty()
             && results.par_iter().all(|r| {
-                lists.get(r.id.as_str()).and_then(|before| same_offers(&r.offered_lists, before))
-                    == Some(true)
+                lists.get(r.id.as_str()).and_then(|before| same_offers(lists_now(r), before)) == Some(true)
             });
         Headline {
+            point,
             results,
             previous,
             order_broken,
@@ -207,15 +218,18 @@ impl<'a> Headline<'a> {
     /// Shows a reference run's order figures beside this run's, named `name`.
     /// Its counts at equal numbers of readings are read against this run's ranks (`OrderCounts::at_equal_numbers`).
     pub fn set_beside(&mut self, name: String, run: &'a RunRecord) {
-        let mut order = order_of_records(&run.pieces, self.results, run.untied());
+        let mut order = order_of_records((run, self.point), self.results);
         let results: HashMap<&str, &PieceResult> = self.results.iter().map(|r| (r.id.as_str(), r)).collect();
         let equal: HashMap<&str, _> = run
             .pieces
             .par_iter()
             .filter_map(|p| {
                 let this = results.get(p.id.as_str())?;
-                let lists = (p.offered_lists.as_ref()?, run.untied());
-                Some((p.id.as_str(), OrderCounts::at_equal_numbers(lists, &this.offered_lists, &this.thin)?))
+                let lists = (&p.judged.at(self.point).as_ref()?.lists, run.untied());
+                Some((
+                    p.id.as_str(),
+                    OrderCounts::at_equal_numbers(lists, &this.judged.at(self.point).lists, &this.thin)?,
+                ))
             })
             .collect();
         for (id, equal) in equal {
@@ -234,9 +248,9 @@ impl<'a> Headline<'a> {
             .members(set)
             .filter_map(|r| {
                 let id = r.id.as_str();
-                let this = figure.ratios(&with_order(PieceCounts::of_result(r), self.order_now.get(id)))?;
-                let other =
-                    other_figure.ratios(&with_order(PieceCounts::of_result(r), beside.order.get(id)))?;
+                let counts = PieceCounts::of_result(r, self.point);
+                let this = figure.ratios(&with_order(counts, self.order_now.get(id)))?;
+                let other = other_figure.ratios(&with_order(counts, beside.order.get(id)))?;
                 Some((this, other))
             })
             .collect();
@@ -256,13 +270,7 @@ impl<'a> Headline<'a> {
         {
             return Some(values);
         }
-        let members = self.members(set);
-        let now: Vec<(&str, Vec<Ratio>)> = members
-            .filter_map(|r| {
-                let counts = with_order(PieceCounts::of_result(r), self.order_now.get(r.id.as_str()));
-                Some((r.id.as_str(), figure.ratios(&counts)?))
-            })
-            .collect();
+        let now = self.ratios_now(set, figure);
         let before =
             |id: &str| figure.ratios(&with_order(*self.previous.get(id)?, self.order_before.get(id)));
         let paired: Vec<(Vec<Ratio>, Vec<Ratio>)> =
@@ -272,6 +280,22 @@ impl<'a> Headline<'a> {
         }
         let after: Vec<Vec<Ratio>> = now.into_iter().map(|(_, ratios)| ratios).collect();
         (!after.is_empty()).then(|| Values { before: None, after: values(&after), changes: None })
+    }
+
+    /// Returns the figure's values in this run over all the set's pieces.
+    pub fn values_now(&self, set: &str, figure: Figure) -> Option<Vec<f64>> {
+        let ratios: Vec<Vec<Ratio>> = self.ratios_now(set, figure).into_iter().map(|(_, r)| r).collect();
+        (!ratios.is_empty()).then(|| values(&ratios))
+    }
+
+    /// Returns the figure's ratios in this run for each of the set's pieces that has it.
+    fn ratios_now(&self, set: &str, figure: Figure) -> Vec<(&'a str, Vec<Ratio>)> {
+        let ratios = |r: &'a PieceResult| {
+            let order = self.order_now.get(r.id.as_str());
+            let counts = with_order(PieceCounts::of_result(r, self.point), order);
+            Some((r.id.as_str(), figure.ratios(&counts)?))
+        };
+        self.members(set).filter_map(ratios).collect()
     }
 
     /// Returns how many pieces of the set this run holds.
@@ -294,11 +318,12 @@ impl<'a> Headline<'a> {
             let Some(before) = before.offered else {
                 return Some(None);
             };
+            let offered = &r.judged.at(self.point).counts;
             let paired = match self.order_broken.get(r.id.as_str()) {
                 Some(&broken) => Some(broken),
-                None => misordered_where_other_acceptable(&r.offered, before),
+                None => misordered_where_other_acceptable(offered, before),
             };
-            let frames = r.offered.frames;
+            let frames = offered.frames;
             Some(paired.map(|(after, before)| {
                 (vec![Ratio::percent(after, frames)], vec![Ratio::percent(before, frames)])
             }))
@@ -348,7 +373,7 @@ pub fn print_headline(headline: &Headline) {
     if headline.is_judged() {
         print_collection_checks(headline);
     }
-    if headline.has_previous() {
+    if headline.has_previous() || !headline.not_comparable.is_empty() {
         print_decision(headline);
     }
     heading("For information only");

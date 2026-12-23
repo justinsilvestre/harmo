@@ -43,14 +43,16 @@ A key that names no rule, parameter or setting is an error.
 | `texture_analysis` | 0 | Finds the voices that a passage implies before the search ([the listener-state design](design/listener-state.md), "Texture"). No condition uses the result; `explain --code` and `notes --texture` list the notes found. |
 | `safety_stop` | 20000 | The most states held after a slice. A guard on running time only: where more remain, the search stops with a report. 0 sets no limit. |
 | `offer_lag` | 2 | Quarter notes after a moment at which the readings offered at the time are taken. `analyze` and `view` show the readings offered at this delay. |
-| `settled_lag` | 8 | Quarter notes after a moment at which the readings offered are scored, once settled, for the figures that decide whether a change is kept. |
+| `settled_lag` | 8 | Quarter notes after a moment at which the readings offered count as settled. `analyze`, `view` and `explain` show them then, and the bench's [second check](measures.md#judging-points) judges them then. The bench's main figures, judged at the end of the piece, don't depend on it. |
 | `timing_tolerance` | 0.5 | How far, in quarter notes, the timing equivalence looks for a shifted label. |
 | `detail_limit` | 1 | The longest brief chord, in quarter notes, that the level-of-detail equivalence credits. |
 | `pivot_limit` | 8 | The farthest apart, in quarter notes, that two readings may write one change of key for the pivot equivalence to credit the chords between them. |
 
 **Equivalences.** `--without-equivalence NAME`, repeatable, leaves one equivalence out of the scoring. A run records it as the setting `without_equivalence_NAME`. The names are `exact`, `seventh`, `inversion`, `applied`, `tonicization`, `pivot`, `rootless`, `pedal`, `pedal-chord`, `held-bass`, `bass`, `arpeggio`, `detail`, `six-four`, `dominant` and `timing`. The equivalences are defined in [measures.md](measures.md#practical-verdicts).
 
-**Other common options.** `--cadences` also scores cadences and phrase endings (`results` always does). `--offer-delays` measures how soon each expert reading is first offered (`bench` always does).
+**When the readings offered are judged.** `differences`, `compare-runs`, `inspect` and the probes judge them at the end of the piece, as the bench's main figures do. `--two-bars` judges them at `settled_lag` instead, as the [second check](measures.md#judging-points) does. `bench` always gives both.
+
+**Other common options.** `--cadences` also scores cadences and phrase endings. `--offer-delays` measures how soon each expert reading is first offered (`bench` always does).
 
 **Which pieces.**
 - `--set NAME`, repeatable, names the sets to load. A set is a corpus or split named in `data/manifest.json`, or one of the aliases `test` (AugmentedNet's test split), `dev` (its validation split) and `tune` (every piece outside the test split), each with its subsets by corpus, or a fixed subset listed in `crates/harmo-bench/src/sets/`, such as `tune-order100` ([measures.md](measures.md#which-pieces-are-measured)). The default is `test` for `bench` and `tune` for `differences`, `practical-sample` and the probes. `labelfit` has no default.
@@ -68,7 +70,7 @@ harmo analyze SCORE [--json]
 
 `SCORE` is a MusicXML or compressed MusicXML file. It takes the options and settings above.
 
-**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the reading ranked first at the end, a `?` where the span is open to interpretation (more than one reading is offered for its first slice), and up to three other readings offered for the span `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `two bars on:` come the readings offered at `settled_lag`, as `bench` scores them, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that the notes support, named otherwise than its holder names it. From Mozart's K. 279/i:
+**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the reading ranked first at the end, a `?` where the span is open to interpretation (more than one reading is offered for its first slice), and up to three other readings offered for the span `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `two bars on:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that the notes support, named otherwise than its holder names it. From Mozart's K. 279/i:
 
 ```
 m1        0.00  C    I         ? C: I7, G: IV, G: IV7; two bars on: C: I7
@@ -78,7 +80,7 @@ m2        4.00  C    V2        ? C: IV, C: ii65, C: viio64; two bars on: C: IV, 
 
 Where the readings offered for a span hold more than one key, an indented line says how the two relate and where they part.
 
-**Events offered.** After the spans come the lists `cadences offered`, `phrase endings offered`, `key changes offered` and `tonicizations offered`, as `bench --cadences` scores them. Each reading offered at a moment is an interpretation of the piece so far and may contain such an event there. There is one line for each event at each moment: measure and time, a `?` where some reading offered there lacks the event, the event, and after `heard by` each reading that contains it, with its place in the offer list, Roman numeral and key. A key change gives the two keys, the pivot chord in each key where there is one (`C: I = F: V`) and where the new key begins. A tonicization gives the key turned toward, its degree in the key around, and where its last chord begins.
+**Events offered.** After the spans come the lists `cadences offered`, `phrase endings offered`, `key changes offered` and `tonicizations offered`, as `bench --cadences` counts them. Each reading offered at a moment is an interpretation of the piece so far and may contain such an event there. There is one line for each event at each moment: measure and time, a `?` where some reading offered there lacks the event, the event, and after `heard by` each reading that contains it, with its place in the offer list, Roman numeral and key. A key change gives the two keys, the pivot chord in each key where there is one (`C: I = F: V`) and where the new key begins. A tonicization gives the key turned toward, its degree in the key around, and where its last chord begins.
 
 ### The `--json` document
 
@@ -153,7 +155,7 @@ With the playhead on a slice, the page shows only what was known then: music aft
 `--expert` adds the expert analyses of a corpus piece. The score must be the file that `data/manifest.json` lists for the piece. Each analysis gets a tinted lane named **Expert** above the Roman numerals (the other lanes are then marked `harmo`), and the page embeds the expert document in the element `harmo-expert`. An expert lane always shows the whole piece. Its rows:
 - **Cadences:** a box on each labeled cadence, marked `≠` where no reading offered within a quarter note contains a cadence of that type.
 - **Key** and **Roman numerals:** the expert's labels, with tonicizations found by the same rules as harmo's.
-- **Differences:** a mark under each stretch where no reading offered two bars after the moment is the expert's label. The mark is the best [verdict](measures.md#practical-verdicts) among them against this expert: `≈` written differently (hover names the [convention](measures.md#written-differently)); `~` defensible (hover names the [open question](measures.md#defensible)); `≁` against a [tendency](measures.md#tendency); `≠` on a solid ground, unexplained. A stretch without a mark has a reading offered that is right.
+- **Differences:** a mark under each stretch where no reading offered two bars after the moment, as the page shows them, is the expert's label. The mark is the best [verdict](measures.md#practical-verdicts) among them against this expert: `≈` written differently (hover names the [convention](measures.md#written-differently)); `~` defensible (hover names the [open question](measures.md#defensible)); `≁` against a [tendency](measures.md#tendency); `≠` on a solid ground, unexplained. A stretch without a mark has a reading offered that is right.
 
 Each lane is compared with its own expert, while the checks and `inspect` use the best verdict against any of the piece's experts, so a mark can be stricter than the checks. Marks are not shown while the lanes show what the listener held at the playhead.
 
@@ -239,7 +241,7 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 | `--all` | With `--trace`, traces every reading offered. |
 | `--offer-lag N` | Takes the states N quarter notes after the slice in place of `settled_lag`. |
 
-The readings compared are those offered at `settled_lag` after the slice that holds the moment, as `bench` scores them. The line under the heading lists them by rank, readings that share a rank together, then those offered at `offer_lag`. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
+The readings compared are those offered at `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered at `offer_lag`. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
 
 A reading that is not offered gets *Why this reading is not offered* first: what left it out of the interpretations held, how an earlier interpretation lost it, or which rule kept it from opening. For a reading left out by its cost, one sentence gives the difference from the cheapest reading and what makes it up.
 
@@ -253,7 +255,7 @@ Prints each label of a piece's main analysis with the reading ranked first at th
 harmo inspect PIECE-ID [--analyst NAME] [--data DIR]
 ```
 
-`PIECE-ID` is an id in `data/manifest.json`, such as `k282-3`. `--analyst NAME` uses another analysis than `main`; `--data DIR` another data directory. A `≠` marks a label that the final reading does not match exactly. After `|` comes the best [verdict](measures.md#practical-verdicts) among the readings offered two bars after the label begins, against any of the piece's experts: nothing for right, `≈` written differently, `~` defensible, `≁` against a tendency, `≠` unexplained. The viewer's expert lanes compare each label with its own expert alone, so they can be stricter. The readings offered after the first follow. It takes the engine and offer options of `bench`.
+`PIECE-ID` is an id in `data/manifest.json`, such as `k282-3`. `--analyst NAME` uses another analysis than `main`; `--data DIR` another data directory. A `≠` marks a label that the final reading does not match exactly. After `|` comes the best [verdict](measures.md#practical-verdicts) among the readings offered where the label begins, judged at the end of the piece or with `--two-bars` two bars on, against any of the piece's experts: nothing for right, `≈` written differently, `~` defensible, `≁` against a tendency, `≠` unexplained. The viewer's expert lanes compare each label with its own expert alone, so they can be stricter. The readings offered after the first follow. It takes the engine and offer options of `bench`.
 
 ## notes
 
@@ -300,7 +302,7 @@ harmo bench [--set NAME]... [--label TEXT] [--compare RUN.json] [--beside RUN.js
             [--frames FILE.tsv]
 ```
 
-It takes the options and settings of [Options and settings](#options-and-settings), including the scoring settings (`settled_lag`, `timing_tolerance`, `detail_limit`, `pivot_limit`) and `--without-equivalence`.
+It takes the options and settings of [Options and settings](#options-and-settings), including the scoring settings (`settled_lag` for the second check, `timing_tolerance`, `detail_limit`, `pivot_limit`) and `--without-equivalence`.
 
 | Option | Meaning |
 | --- | --- |
@@ -317,10 +319,10 @@ The judging settings are in [Options and settings](#options-and-settings).
 
 ### Reading the summary
 
-By default `bench` prints a summary of about 60 lines. Run it with `--compare FILE`, where `FILE` is a run of the engine without the change, made with the same settings. Name `FILE` every time.
+By default `bench` prints a summary: a main table, whose figures judge the readings offered at the end of the piece, and the [second check](measures.md#judging-points), whose figures judge them two bars after each moment. Run it with `--compare FILE`, where `FILE` is a run of the engine without the change, made with the same settings. Name `FILE` every time.
 
-- **The heading** names the run compared with and every setting, rule switch, parameter, set and piece in which the two differ. Where they differ in how readings are scored, or this run has pieces the other lacks, the changes are printed but the verdict is `NO VERDICT`. Where the run compared with records no ranks, a line says how its order figures read it.
-- **The table** has one row per figure and layer (whole, key, chord), numbered as in [the checks](measures.md#keeping-a-change): `1` a good reading is offered; `2` poor readings offered per moment; `2b` the same for the keys and chords offered by layer; `3` both experts' views offered where they differ; `4` the experts' shared reading offered where they agree; `no chord stated`, the figure that must not get worse; `order`, for information only; and the [order figures](measures.md#order-figures): by rank, `R1` acceptable within the first k ranks (k = 1, 2, 3 for each layer) with `readings in first k ranks`, and `R2` poor readings in the ranks before the first acceptable one; then the summary at equal numbers of readings, `E1` expected acceptable among the first k readings and `E2` expected poor readings before the first acceptable one, each the mean over every order of the readings within each rank; and, for information, `first decided by a tie` ([measures.md](measures.md#first-by-chance)): the share of the music where the first rank holds more than one reading (`first rank shared`), and where it holds both an acceptable reading and one that is not, for each layer. `E1` and `E2` get a verdict only where the two runs offer the same readings at every moment; otherwise their verdict column reads `info`. The rank figures get none. Each set has a column with the change and its 95% interval, and one with the verdict:
+- **The heading** names the run compared with and every setting, rule switch, parameter, set and piece in which the two differ. Where they differ in how readings are scored, or this run has pieces the other lacks, the changes are printed but the verdict is `NO VERDICT`. A run saved before both judging points were recorded holds only one of them: figures at that point are compared, and at the other the summary gives this run's figures alone and says why. Where the run compared with records no ranks, a line says how its order figures read it.
+- **The main table** has one row per figure and layer (whole, key, chord), numbered as in [the checks](measures.md#keeping-a-change): `1` a good reading is offered; `2` poor readings offered per moment; `2b` the same for the keys and chords offered by layer; `3` both experts' views offered where they differ; `4` the experts' shared reading offered where they agree; `no chord stated`, the figure that must not get worse; `order`, for information only; and the [order figures](measures.md#order-figures): by rank, `R1` acceptable within the first k ranks (k = 1, 2, 3 for each layer) with `readings in first k ranks`, and `R2` poor readings in the ranks before the first acceptable one; then the summary at equal numbers of readings, `E1` expected acceptable among the first k readings and `E2` expected poor readings before the first acceptable one, each the mean over every order of the readings within each rank; and, for information, `first decided by a tie` ([measures.md](measures.md#first-by-chance)): the share of the music where the first rank holds more than one reading (`first rank shared`), and where it holds both an acceptable reading and one that is not, for each layer. `E1` and `E2` get a verdict only where the two runs offer the same readings at every moment; otherwise their verdict column reads `info`. The rank figures get none. Each set has a column with the change and its 95% interval, and one with the verdict:
   - `better`: the interval lies wholly on the better side of zero;
   - `passes`: it includes zero;
   - `allowed: earned`: a rise in poor readings paid for by the `earned` row above it;
@@ -329,6 +331,7 @@ By default `bench` prints a summary of about 60 lines. Run it with `--compare FI
   Beneath a figure that is better or fails, a row gives its value before and after.
 - **The collections** of ten pieces or more: each set says that all collections pass, or which fail.
 - **The verdict** is `KEPT` when some figure that a change should improve (`1` to `4`, and `4` only on `agreement-tune`) is better in a set named and nothing fails in any set or collection; otherwise `REJECTED`. A line above it says whether the readings offered are the same as a set at every moment. Where they are, the change [only reorders](measures.md#reordering): `E1` for k = 1 or 2 better on `tune` keeps it, and `E1` or `E2` worse in a set or collection fails it.
+- **The second check** gives, for each set named, each figure of the checks at the end of the piece and while listening (two bars after each moment), the gap between them, and the change while listening, marked `better` or `worse`. It never changes the verdict.
 - **Beside a reference run** (`--beside FILE`): a table of the order figures and of how often a tie decides the first place, in this run and in the other, for each set named, and the number of pieces compared. Beside `R1` and its readings, the other run's column counts its first readings at the number this run's first k ranks hold at each moment.
 
 `KEPT` settles only the figures; the cause and explanation checks remain ([measures.md](measures.md#keeping-a-change)). To see why a figure moved, use `bench --detail`, `compare-runs`, `differences --compare FILE`, `explain` and `view --expert`.
@@ -341,13 +344,14 @@ By default `bench` prints a summary of about 60 lines. Run it with `--compare FI
 - the order figures by rank, the summary at equal numbers of readings, how often a tie decides the first place, and the run named by `--beside` where one is given;
 - for information only: the order of the readings, the best group offered at each moment, and every alternative by group;
 - the time taken, and what the search holds after each slice (hypotheses held, distinct keys, hypotheses by how their latest chord is heard), recorded per piece under `search_census`;
+- the second check, with the order figures as well;
 - how often the final reading is exactly the expert's label, beside AugmentedNet's published figure, for the test collections it reports;
 - the listener's figures: `revision window`, changes per bar, `key status at the time`, `committed key at the time`, and `offer delay` (the median delay in quarter notes before the expert's own label is first offered, and the shares offered within a beat, within a bar and not at all);
 - with `--compare`, the change in these and in `stability`, `verdict ranked first at the end`, `offered verdict`, `alternatives per frame` and `by layer`; some need a previous run that saved the matching counts.
 
 `HARMO_EXTRA_DECIMALS=N` prints each change and its interval with N more decimals.
 
-**With `--cadences`** ([measures.md](measures.md#cadences-and-phrase-endings)), for each split and labelled corpus and each cadence type, for cadences of any type and for phrase endings, `bench` prints:
+**With `--cadences`** ([measures.md](measures.md#cadences-and-phrase-endings)), for each split and labelled corpus and each cadence type, for cadences of any type and for phrase endings, `bench` prints, first judged at the end of the piece and then two bars after each moment:
 - **labels offered:** the share of labels that some reading offered within a quarter note contains;
 - **found:** how many are offered;
 - **unexplained:** the share of what is offered that no label within a quarter note accounts for;
@@ -356,9 +360,9 @@ By default `bench` prints a summary of about 60 lines. Run it with `--compare FI
 Each has a 95% interval from resampling the pieces and, with `--compare`, its change. The same figures follow for the reading ranked first at the time and at the end, with precision, recall and F1.
 
 **Saved data and environment.**
-- Each run saves, for each piece, the readings offered at each labelled frame with their verdicts (`offered_lists`), in runs of consecutive frames with the same list. A frame is a thirty-second note, so frame × 0.125 is the time in quarter notes. Where several labels are options of one reading not yet settled, `options` gives, for each run, the reading each label belongs to. This adds about 6 MB to a run of `tune`.
-- `HARMO_SHARED_MISSES=1` prints to standard error, for each frame where two experts give the same whole reading and no reading offered is right or written differently, a tab-separated `SHAREDMISS` line (piece, frame, place, the shared reading, whether a reading offered keeps its key and its chord, whether the notes state no chord). `tools/inspection/shared_misses.py` joins these with `offered_lists`.
-- `HARMO_OFFER_SOURCES=DIR` writes, for each piece, which step of the offering added each reading offered, and whether it passes the tests of the notes. With `HARMO_OFFER_CLASSES` also set, each line gives the reading's classes.
+- Each run saves, for each piece, the readings offered at each labelled frame with their verdicts, at the end of the piece (`judged.at_end.lists`) and two bars after each moment (`judged.two_bars.lists`), in runs of consecutive frames with the same list. A frame is a thirty-second note, so frame × 0.125 is the time in quarter notes. Where several labels are options of one reading not yet settled, `options` gives, for each run, the reading each label belongs to. `--frames` writes those of the end of the piece.
+- `HARMO_SHARED_MISSES=1` prints to standard error, for each frame where two experts give the same whole reading and no reading offered is right or written differently, a tab-separated line, `SHAREDMISS` for the readings offered at the end of the piece and `SHAREDMISS_TWO_BARS` for those two bars after each moment (piece, frame, place, the shared reading, whether a reading offered keeps its key and its chord, whether the notes state no chord). `tools/inspection/shared_misses.py` sorts them by kind, and says which misses were offered two bars on and lost by the end.
+- `HARMO_OFFER_SOURCES=DIR` writes, for each piece, which step of the offering added each reading offered, and whether it passes the tests of the notes, at the end of the piece and, in the folder `DIR/two-bars`, two bars after each moment. With `HARMO_OFFER_CLASSES` also set, each line gives the reading's classes.
 
 ### How the readings offered are chosen
 
@@ -372,7 +376,7 @@ Pairs two bench runs piece by piece and frame by frame and finds where the readi
 harmo compare-runs BEFORE.json [AFTER.json] [--piece TEXT] [--effect NAME] [--limit N] [--json]
 ```
 
-`AFTER` is `runs/latest.json` unless given. Both runs must record `offered_lists`; where one does not, the command says so and stops.
+`AFTER` is `runs/latest.json` unless given. It compares the readings offered at the end of the piece, or with `--two-bars` those offered two bars after each moment. Both runs must hold the readings offered at that point; where one does not, the command says so and stops.
 
 | Option | Meaning |
 | --- | --- |
@@ -397,7 +401,7 @@ harmo sweep SWEEP.json [--limit N]
 
 It prints each point as it is done and the ten best at the end, and saves all to `runs/sweep-TIMESTAMP.json`. The file is a JSON object with:
 - `sets`: the sets to load;
-- `objective_set` and `objective`: the set and the figure by which points are ranked. the one objective is `acceptable offered`, the share of the music where a reading offered two bars on is acceptable;
+- `objective_set` and `objective`: the set and the figure by which points are ranked. the one objective is `acceptable offered`, the share of the music where a reading offered at the end of the piece is acceptable;
 - `base`: the rule switches, parameters and settings shared by every point, keyed as in `--params`;
 - `grid`: the values to try for each key;
 - `one_at_a_time`: varies one key at a time from the base instead of trying every combination.
@@ -406,7 +410,7 @@ A point ranked first still needs `bench --compare` and the checks.
 
 ## results
 
-Runs the bench on `test`, `agreement`, `tune` and `agreement-tune` with the cadences and the offer delays, lists the differences from the experts on `tune` and `agreement-tune` as `differences` does, and writes `RESULTS.md`.
+Runs the bench on `test`, `agreement`, `tune` and `agreement-tune`, and writes `RESULTS.md`.
 
 ```sh
 harmo results [--out FILE] [--limit N]
@@ -430,7 +434,7 @@ By default it draws `--count` frames (default 16) from each verdict group other 
 | `--trials` | Draws, for each refinement of the rules that was tried, from the readings offered whose category it changes, and gives the reading drawn as the label. |
 | `--only RULE` | Draws only from places that the named rule put in their group. |
 | `--at PLACES.json` | Prints the verdict at the moments in the file, a list of `{name, piece, time}`, instead. |
-| `--offer-lag N` | The delay of the readings used by `--alternatives` and `--trials` (default 2; pass 8 for the delay the checks use). |
+| `--offer-lag N` | The delay of the readings used by `--alternatives` and `--trials` (default 2; pass 100000 for the end of the piece, which the checks use). |
 
 The scripts in `tools/practical/` turn the sample into what a judge reads and score the verdicts; `packets.py --no-engine` leaves out the engine's view.
 
@@ -440,10 +444,10 @@ None of the probes is part of the benchmark. Each loads `tune` unless `--set` na
 
 | Probe | Options | Output |
 | --- | --- | --- |
-| `probe-layer-offers` | | For each slice that covers a labelled frame: the place, the experts' labels, the first reading offered, and each key and chord offered by layer two bars on, with its verdict and the relation it rests on. |
-| `probe-added-keys` | | Each key offered two bars on that the readings offered without `offer.common_chord_before_sign` do not hold, over runs of frames with the same key, rule and verdict: how it was added (`pivot_alone`, `pivot_beside`, `parallel`, `tonicized`), its verdict and the experts' readings. |
+| `probe-layer-offers` | | For each slice that covers a labelled frame: the place, the experts' labels, the first reading offered, and each key and chord offered by layer, with its verdict and the relation it rests on. |
+| `probe-added-keys` | | Each key offered that the readings offered without `offer.common_chord_before_sign` do not hold, over runs of frames with the same key, rule and verdict: how it was added (`pivot_alone`, `pivot_beside`, `parallel`, `tonicized`), its verdict and the experts' readings. |
 | `probe-cadences` | `--lone` | Every labeled cadence or phrase ending, and every cadence offered that matches no label, as `bench --cadences` scores them: the cadence detected, the rank of the reading that contains it, every cadence offered within the tolerance, the chords around the label, and where no reading has a cadence of the label's type, what the detector finds on the first reading (`rejected`). `--lone` lists instead the cadences and phrase endings of the final reading and of the reading ranked first at the time, with the texture around each. |
-| `probe-drops` | `--targets FILE` (required) | For each moment in the file, what the search did with the wanted reading from the moment to when the readings are scored, and whether the offering draws on it. Each line of the file is `PIECE<TAB>FRAME<TAB>READING`, the reading written as in `offered_lists` (such as `D: I6\|- D M 1`), with an optional fourth field `key` to match any reading in that key. |
+| `probe-drops` | `--targets FILE` (required) | For each moment in the file, what the search did with the wanted reading from the moment to when the readings are scored, and whether the offering draws on it. Each line of the file is `PIECE<TAB>FRAME<TAB>READING`, the reading written as in a run's `lists` (such as `D: I6\|- D M 1`), with an optional fourth field `key` to match any reading in that key. |
 | `probe-key-play` | `--sample N` | Counts the labelled frames where the main expert's key is out of play in the listener's states, by reason, within 8 quarter notes of the expert's change of key or later in the area. `--sample N` lists N such places. |
 | `probe-key-signs` | `--sample N`, `--seed N` | Counts the main expert's changes of key that no sign of the new key marks where the expert places them, and the frames where the expert's key is out of play, by reason. `--sample N` lists N random places (`--seed`, default 1). |
 | `probe-nonchord-tones` | `--sample N`, `--seed N`, `--test figure\|listener` | Counts the labelled frames where a note outside an expert's chord is not explained as decoration of it (below). |
@@ -459,7 +463,7 @@ Lists where the readings offered differ from the experts' labels, sorted by kind
 harmo differences [--set NAME]... [--ranked-first] [--compare FILE] [--json] [--places N] [--limit N]
 ```
 
-It scores the readings offered as `bench` does, `settled_lag` quarter notes after each moment, so its totals equal the bench's for the same run. The default set is `tune`.
+It judges the readings offered as `bench` does, so its totals equal the bench's for the same run. The first table gives the best reading offered at both [judging points](measures.md#judging-points). The rest is judged at the end of the piece, or with `--two-bars` two bars after each moment. `--compare` needs a run judged at the same point; runs saved before the end was one were judged two bars on. The default set is `tune`.
 
 | Option | Meaning |
 | --- | --- |

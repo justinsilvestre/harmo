@@ -6,6 +6,7 @@ use super::report_text::alternatives::table_rows;
 use super::report_text::is_subset;
 use super::summary::{PieceDifferences, SetDifferences};
 use crate::bootstrap::{Interval, RESAMPLES, SEED, bootstrap_statistic};
+use crate::judging_point::JudgingPoint;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -15,7 +16,14 @@ pub const LATEST: &str = "runs/differences-latest.json";
 
 #[derive(Serialize, Deserialize)]
 pub struct AlternativesRun {
+    /// The point at which the readings offered were judged. Runs saved before the end of the piece was one lack it.
+    #[serde(default = "two_bars")]
+    pub judged_at: JudgingPoint,
     pub pieces: Vec<PieceAlternatives>,
+}
+
+fn two_bars() -> JudgingPoint {
+    JudgingPoint::TwoBars
 }
 
 #[derive(Serialize, Deserialize)]
@@ -28,7 +36,8 @@ pub struct PieceAlternatives {
 pub fn save(differences: &[PieceDifferences], timestamp: u64) -> Result<PathBuf, String> {
     let piece =
         |d: &PieceDifferences| PieceAlternatives { id: d.id.clone(), alternatives: d.alternatives.clone() };
-    let run = AlternativesRun { pieces: differences.iter().map(piece).collect() };
+    let judged_at = differences.first().map_or(JudgingPoint::End, |d| d.judged_at);
+    let run = AlternativesRun { judged_at, pieces: differences.iter().map(piece).collect() };
     let json = serde_json::to_string(&run).map_err(|e| e.to_string())?;
     let path = PathBuf::from(format!("runs/differences-{timestamp}.json"));
     std::fs::create_dir_all("runs").map_err(|e| e.to_string())?;
@@ -45,12 +54,21 @@ pub fn load(path: &Path) -> Result<AlternativesRun, String> {
 
 /// Prints, for each set that is not a subset of another, the change from `previous` by kind, over the pieces in
 /// both runs: in unexplained and acceptable alternatives per moment, in acceptable less twice unexplained (the
-/// two-to-one rule), and in the share of moments misordered, in points, each with its 95% interval.
+/// two-to-one rule), and in the share of moments misordered, in points, each with its 95% interval. Says why not where
+/// the two runs judge the readings offered at different points.
 pub fn print_comparison(
     sets: &[SetDifferences],
     differences: &[PieceDifferences],
     previous: &AlternativesRun,
 ) {
+    if let Some(now) = sets.iter().map(|set| set.judged_at).find(|&point| point != previous.judged_at) {
+        let option = if now == JudgingPoint::End { "add --two-bars" } else { "leave out --two-bars" };
+        println!(
+            "\nno comparison: the previous run judges the readings offered at another point of the piece \
+             (docs/measures.md, \"Two judging points\"). To compare with it, {option}."
+        );
+        return;
+    }
     let old: HashMap<&str, &AlternativeTally> =
         previous.pieces.iter().map(|p| (p.id.as_str(), &p.alternatives)).collect();
     for set in sets.iter().filter(|s| !is_subset(&s.name, sets)) {

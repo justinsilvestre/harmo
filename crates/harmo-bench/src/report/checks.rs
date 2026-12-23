@@ -243,13 +243,14 @@ and no expected figure worse anywhere."
     }
 }
 
-/// Prints that the change gets no verdict, and why: the runs differ in what the checks judge.
+/// Prints that the change gets no verdict, and why: the runs differ in what the checks judge, or the previous one lacks
+/// the figures.
 pub fn print_no_verdict(reasons: &[String]) {
     let heading = "Verdict";
     println!("\n{heading}\n{}", "-".repeat(heading.len()));
     println!(
-        "\nNO VERDICT: the previous run was made with other settings or pieces, so the changes above are not those \
-of the engine alone: {}. Bench the engine without the change as this run was made, and compare with that run.",
+        "\nNO VERDICT: the previous run cannot be judged against this one: {}. Bench the engine without the change \
+as this run was made, and compare with that run.",
         reasons.join("; ")
     );
 }

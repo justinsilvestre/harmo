@@ -1,14 +1,16 @@
 //! What is offered at each slice of a piece, read one moment at a time so that the readers of a moment share the
 //! pools the readings are offered from (`OfferPool::for_offers`), each built once.
 
+use crate::judging_point::{ByPoint, JudgingPoint};
 use crate::layer::judged::{HeldItem, SourcedItem, layer_readings_sourced};
 use crate::offered::contexts::{HeldPaths, Offer, first_frames};
-use crate::runner::EvalConfig;
+use crate::runner::{BenchPiece, EvalConfig};
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
 use harmo::offers::key_status::{KeyStatus, key_status_with};
 use harmo::offers::layer::LayerOffers;
 use harmo::offers::layer::heard::layer_offers_of_whole;
+use harmo::offers::offered::closure::{OfferedHearing, hear_offered};
 use harmo::offers::offered::holders::offered_given_at;
 use harmo::offers::order::tied_groups;
 use harmo::score::slicing::Slice;
@@ -19,33 +21,38 @@ use harmo::theory::label::Label;
 pub struct SliceOffers {
     /// The readings offered at the time, each with the readings held that give it the moment.
     pub offered: Vec<Vec<Offer>>,
-    /// The readings offered once settled, each with the readings held that give it the moment.
-    pub offered_settled: Vec<Vec<Offer>>,
-    /// For each reading offered once settled, the place of the reading it is an option of (`offered_readings_at`).
-    pub offered_settled_places: Vec<Vec<usize>>,
-    /// For each reading offered once settled, its group of consecutive readings that tie on every comparison of the
-    /// order (`harmo::offers::order::tied_groups`).
-    pub offered_settled_ties: Vec<Vec<usize>>,
-    /// The keys, chords and numerals offered one layer at a time once settled.
-    pub layers: Vec<LayerOffers>,
-    /// The readings that stand for each key and each chord offered by layer once settled.
-    pub layer_readings: Vec<(Vec<HeldItem>, Vec<HeldItem>)>,
     /// Whether the key is open or settled at the time.
     pub key_status: Vec<Option<KeyStatus>>,
+    /// What is offered as the readings stand at each judging point.
+    pub judged: ByPoint<PointOffers>,
+}
+
+/// What is offered at each slice as the readings stand at one judging point, one entry for each slice.
+#[derive(Default)]
+pub struct PointOffers {
+    /// The readings offered, each with the readings held that give it the moment.
+    pub offered: Vec<Vec<Offer>>,
+    /// For each reading offered, the place of the reading it is an option of (`offered_readings_at`).
+    pub places: Vec<Vec<usize>>,
+    /// For each reading offered, its group of consecutive readings that tie on every comparison of the order
+    /// (`harmo::offers::order::tied_groups`).
+    pub ties: Vec<Vec<usize>>,
+    /// The keys, chords and numerals offered one layer at a time.
+    pub layers: Vec<LayerOffers>,
+    /// The readings that stand for each key and each chord offered by layer.
+    pub layer_readings: Vec<(Vec<HeldItem>, Vec<HeldItem>)>,
+    /// The cadences and phrase endings that the readings offered hear, or nothing where they are not measured.
+    pub hearings: Vec<Vec<OfferedHearing>>,
 }
 
 impl SliceOffers {
-    /// Reads what is offered at each slice at the time, by `config`, and once settled, by `settled`, for a piece of
-    /// `count` frames.
-    pub fn read(
-        analysis: &Analysis,
-        slices: &[Slice],
-        (config, settled): (&EvalConfig, &EvalConfig),
-        count: usize,
-    ) -> SliceOffers {
+    /// Reads what is offered at each slice of the piece at the time and at each judging point.
+    pub fn read(analysis: &Analysis, piece: &BenchPiece, config: &EvalConfig) -> SliceOffers {
+        let (slices, count) = (&piece.slices, piece.analyses[0].1.len());
         let mut offers = SliceOffers::default();
         let frames = first_frames(slices, count);
         let reach = config.judging().pivot_frames + 1;
+        let configs = ByPoint::from_fn(|point| point.config(config));
         for at in 0..slices.len() {
             let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
             let now = offered_given_at(analysis, slices, at, &config.offers);
@@ -54,53 +61,71 @@ impl SliceOffers {
                 .offered
                 .push(now.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect());
             offers.key_status.push(key_status_with(&heard, &config.offers));
-            let mut readings = offered_given_at(analysis, slices, at, &settled.offers);
-            if let Some(seed) = config.offer_order {
-                permute(&mut readings, seed ^ at as u64);
+            for point in JudgingPoint::ALL {
+                let judged = offers.judged.at_mut(point);
+                judged.read_slice(analysis, slices, at, (configs.at(point), &frames, reach));
+                if config.measure_cadences {
+                    let heard = Heard::at(analysis, slices, at, point.lag(&config.offers));
+                    let heard = heard.with_bars(&piece.measures);
+                    judged.hearings.extend(hear_offered(std::iter::once(heard), &config.offers));
+                }
             }
-            let labels: Vec<Label> = readings.iter().map(|&(_, label, _)| label).collect();
-            let heard_settled = Heard::at(analysis, slices, at, settled.offers.offer_lag);
-            let mut paths = HeldPaths::new(heard_settled, analysis, (&frames, reach));
-            let whole: Vec<Offer> =
-                readings.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect();
-            let layers = layer_offers_of_whole(&labels);
-            let (keys, chords, mut holders) =
-                layer_readings_sourced(&heard_settled, settled, (&labels, &layers));
-            if let Some(seed) = settled.offers.pool_order {
-                permute(&mut holders, seed ^ at as u64);
-            }
-            let mut held_items = |items: Vec<SourcedItem>| -> Vec<HeldItem> {
-                let item = |item: SourcedItem| -> HeldItem {
-                    // The reading a key or chord is drawn from is judged within the paths that the reading it is
-                    // drawn from is judged within where it is offered whole, or else within the path of each
-                    // hypothesis held that gives it the moment.
-                    let held_key = |(label, judged, source): (Label, _, Label)| {
-                        let givers = match readings.iter().find(|(_, l, _)| *l == source) {
-                            Some((given, _, _)) => given.clone(),
-                            None => {
-                                holders.iter().filter(|(_, l)| *l == Some(source)).map(|(h, _)| *h).collect()
-                            }
-                        };
-                        (paths.offer(givers, label), judged)
-                    };
-                    item.into_iter().map(held_key).collect()
-                };
-                items.into_iter().map(item).collect()
-            };
-            let (mut keys, mut chords) = (held_items(keys), held_items(chords));
-            if let Some(seed) = config.offer_order {
-                let seed = seed ^ (at as u64).rotate_left(32);
-                keys.iter_mut().chain(&mut chords).for_each(|item| permute(item, seed));
-                permute(&mut keys, seed.wrapping_add(1));
-                permute(&mut chords, seed.wrapping_add(2));
-            }
-            offers.layer_readings.push((keys, chords));
-            offers.layers.push(layers);
-            offers.offered_settled_places.push(readings.iter().map(|&(_, _, place)| place).collect());
-            offers.offered_settled_ties.push(tied_groups(&heard_settled, &labels));
-            offers.offered_settled.push(whole);
         }
         offers
+    }
+}
+
+impl PointOffers {
+    /// Adds what is offered at the slice `at` by `config`, whose `offer_lag` is the judging point's.
+    fn read_slice(
+        &mut self,
+        analysis: &Analysis,
+        slices: &[Slice],
+        at: usize,
+        (config, frames, reach): (&EvalConfig, &[usize], usize),
+    ) {
+        let mut readings = offered_given_at(analysis, slices, at, &config.offers);
+        if let Some(seed) = config.offer_order {
+            permute(&mut readings, seed ^ at as u64);
+        }
+        let labels: Vec<Label> = readings.iter().map(|&(_, label, _)| label).collect();
+        let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
+        let mut paths = HeldPaths::new(heard, analysis, (frames, reach));
+        let whole: Vec<Offer> =
+            readings.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect();
+        let layers = layer_offers_of_whole(&labels);
+        let (keys, chords, mut holders) = layer_readings_sourced(&heard, config, (&labels, &layers));
+        if let Some(seed) = config.offers.pool_order {
+            permute(&mut holders, seed ^ at as u64);
+        }
+        let mut held_items = |items: Vec<SourcedItem>| -> Vec<HeldItem> {
+            let item = |item: SourcedItem| -> HeldItem {
+                // The reading a key or chord is drawn from is judged within the paths that the reading it is
+                // drawn from is judged within where it is offered whole, or else within the path of each
+                // hypothesis held that gives it the moment.
+                let held_key = |(label, judged, source): (Label, _, Label)| {
+                    let givers = match readings.iter().find(|(_, l, _)| *l == source) {
+                        Some((given, _, _)) => given.clone(),
+                        None => holders.iter().filter(|(_, l)| *l == Some(source)).map(|(h, _)| *h).collect(),
+                    };
+                    (paths.offer(givers, label), judged)
+                };
+                item.into_iter().map(held_key).collect()
+            };
+            items.into_iter().map(item).collect()
+        };
+        let (mut keys, mut chords) = (held_items(keys), held_items(chords));
+        if let Some(seed) = config.offer_order {
+            let seed = seed ^ (at as u64).rotate_left(32);
+            keys.iter_mut().chain(&mut chords).for_each(|item| permute(item, seed));
+            permute(&mut keys, seed.wrapping_add(1));
+            permute(&mut chords, seed.wrapping_add(2));
+        }
+        self.layer_readings.push((keys, chords));
+        self.layers.push(layers);
+        self.places.push(readings.iter().map(|&(_, _, place)| place).collect());
+        self.ties.push(tied_groups(&heard, &labels));
+        self.offered.push(whole);
     }
 }
 

@@ -2,6 +2,8 @@
 //! read alike from a piece evaluated now and from a piece of a saved run.
 
 use crate::checks::poor_weight;
+use crate::judged_offers::JudgedOffers;
+use crate::judging_point::JudgingPoint;
 use crate::layer::coverage::LayerCoverage;
 use crate::layer::judged::LayerAlternatives;
 use crate::offered::counts::{LayerCounts, OfferedCounts};
@@ -27,24 +29,24 @@ pub struct PieceCounts<'a> {
 }
 
 impl<'a> PieceCounts<'a> {
-    pub fn of_result(result: &'a PieceResult) -> PieceCounts<'a> {
-        PieceCounts {
-            practical: Some(&result.practical),
-            offered: Some(&result.offered),
-            layers: result.agreement.as_ref().map(|agreement| &agreement.layers),
-            shared: result.agreement.as_ref().map(|agreement| &agreement.shared),
-            layer_alternatives: Some(&result.layer_alternatives),
-            order: None,
-        }
+    /// Reads the counts of a piece evaluated now, its readings offered judged at `point`.
+    pub fn of_result(result: &'a PieceResult, point: JudgingPoint) -> PieceCounts<'a> {
+        PieceCounts::new(Some(&result.practical), Some(result.judged.at(point)))
     }
 
-    pub fn of_record(record: &'a PieceRecord) -> PieceCounts<'a> {
+    /// Reads the counts of a piece of a saved run, its readings offered judged at `point`.
+    pub fn of_record(record: &'a PieceRecord, point: JudgingPoint) -> PieceCounts<'a> {
+        PieceCounts::new(record.practical.as_ref(), record.judged.at(point).as_ref())
+    }
+
+    fn new(practical: Option<&'a PracticalCounts>, judged: Option<&'a JudgedOffers>) -> PieceCounts<'a> {
+        let experts = judged.and_then(|judged| judged.experts.as_ref());
         PieceCounts {
-            practical: record.practical.as_ref(),
-            offered: record.offered.as_ref(),
-            layers: record.coverage.as_ref().and_then(|coverage| coverage.layers.as_ref()),
-            shared: record.coverage.as_ref().and_then(|coverage| coverage.shared.as_ref()),
-            layer_alternatives: record.layer_alternatives.as_ref(),
+            practical,
+            offered: judged.map(|judged| &judged.counts),
+            layers: experts.map(|experts| &experts.layers),
+            shared: experts.map(|experts| &experts.shared),
+            layer_alternatives: judged.map(|judged| &judged.layers),
             order: None,
         }
     }
@@ -87,8 +89,8 @@ pub enum Figure {
     /// Per moment, the keys and chords offered by layer that are right, written differently or defensible, less
     /// the layer's `poor_weight` times those that are not: key, chord.
     LayerEarned,
-    /// Where two experts differ, how often both their readings are offered two bars on, each layer offered on its
-    /// own: key, chord, key and chord.
+    /// Where two experts differ, how often both their readings are offered, each layer offered on its own: key, chord,
+    /// key and chord.
     BothOffered,
     /// Where two experts give the same reading, how often a reading offered is right or written differently:
     /// whole reading, key alone, chord alone.

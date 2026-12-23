@@ -1,6 +1,7 @@
 //! The readings offered at each labelled frame of a piece, with their verdicts, saved compactly in a run so that
 //! two runs can be compared moment by moment.
 
+use crate::judging_point::JudgingPoint;
 use crate::practical::Category;
 use crate::practical::tally::OfferedVerdict;
 use harmo::pitch::{tpc_from_name, tpc_name};
@@ -321,13 +322,14 @@ fn parse_offer(text: &str, readings: &[Label]) -> Option<Offer> {
     Some(Offer { label, verdicts: [next()?, next()?, next()?] })
 }
 
-/// Probe (round 61): prints, for a frame where two experts agree on the whole reading and no reading offered is
-/// right or written differently, the piece, frame, place and the shared label, with which layers are kept.
+/// Prints, for a frame where two experts agree on the whole reading and no reading offered is
+/// right or written differently, the piece, frame, place and the shared label, with which layers are kept. The line
+/// begins `SHAREDMISS` where the readings are judged at the end of the piece, `SHAREDMISS_TWO_BARS` where two bars on.
 pub fn dump_shared_miss(
     piece: &str,
     measures: &[harmo::score::model::Measure],
     (frame, thin): (usize, bool),
-    verdicts: &[OfferedVerdict],
+    (verdicts, point): (&[OfferedVerdict], JudgingPoint),
     (first, second): (&Label, &Label),
 ) {
     if !harmo::theory::label::matching::is_exact_match(first, second) {
@@ -340,8 +342,12 @@ pub fn dump_shared_miss(
     let key = verdicts.iter().any(|v| kept(v.key));
     let chord = verdicts.iter().any(|v| kept(v.chord));
     let place = crate::compare_runs::position::place_of(measures, frame).unwrap_or_default();
+    let mark = match point {
+        JudgingPoint::End => "SHAREDMISS",
+        JudgingPoint::TwoBars => "SHAREDMISS_TWO_BARS",
+    };
     eprintln!(
-        "SHAREDMISS\t{piece}\t{frame}\t{place}\t{}\t{}\t{}\t{}",
+        "{mark}\t{piece}\t{frame}\t{place}\t{}\t{}\t{}\t{}",
         reading_text(first),
         key as u8,
         chord as u8,

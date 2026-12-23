@@ -34,7 +34,7 @@ fn the_trace_holds_a_reading_at_the_report_point_where_the_watch_counts_it_held(
         let path = format!("../../tests/fixtures/{fixture}");
         let score = read_score(Path::new(&path)).unwrap();
         let mut search = search_score(&listener_args(), &score).unwrap();
-        search.config = search.config.settled();
+        search.config.offers = search.config.offers.settled();
         let (slices, offers) = (&search.slices, &search.config.offers);
         for at in 0..slices.len() {
             let heard = Heard::at(&search.analysis, slices, at, EARLY_LAG);

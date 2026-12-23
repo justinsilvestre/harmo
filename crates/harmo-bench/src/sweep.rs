@@ -38,7 +38,7 @@ pub struct SweepResult {
 }
 
 /// The figures a sweep can rank settings by, each a share of the music on the objective set:
-/// where a reading offered two bars on is acceptable (right, written differently or defensible), the first figure that
+/// where a reading offered at the end of the piece is acceptable (right, written differently or defensible), the first figure that
 /// decides whether a change is kept. The reading ranked first never decides a change, so no sweep ranks settings by it.
 pub const OBJECTIVES: [&str; 1] = ["acceptable offered"];
 
@@ -96,7 +96,7 @@ fn objective(sets: &[SetRecord], spec: &SweepSpec) -> Result<f64, String> {
     let set = sets.iter().find(|s| s.name == spec.objective_set);
     let set = set.ok_or_else(|| format!("objective set {} has no pieces", spec.objective_set))?;
     let categories = match spec.objective.as_str() {
-        "acceptable offered" => set.offered.as_ref().map(|offered| offered.best.whole),
+        "acceptable offered" => set.judged.at_end.as_ref().map(|judged| judged.counts.best.whole),
         other => return Err(format!("unknown objective {other}; use one of {}", OBJECTIVES.join(", "))),
     };
     let categories = categories.ok_or_else(|| format!("{} has no verdicts", set.name))?;

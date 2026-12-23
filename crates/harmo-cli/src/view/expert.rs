@@ -1,4 +1,5 @@
-//! The expert analyses of a corpus piece, compared with the readings the engine offers as the bench compares them.
+//! The expert analyses of a corpus piece, compared with the readings the engine offers, as the bench's
+//! second check compares them.
 
 pub mod cadences;
 pub mod differences;
@@ -10,6 +11,7 @@ use harmo::pitch::tpc_name;
 use harmo::readers::tonicization::{Notation, tonicizations};
 use harmo::score::frames::{FRAME, label_runs_by};
 use harmo::theory::label::Label;
+use harmo_bench::judging_point::JudgingPoint;
 use harmo_bench::manifest::{Manifest, ManifestPiece};
 use harmo_bench::practical::tally::PieceExperts;
 use harmo_bench::runner::{BenchPiece, EvalConfig, load_pieces, offered_frames};
@@ -115,10 +117,10 @@ pub fn load_expert(
     Ok(expert_output(&piece, engine))
 }
 
-/// Compares the readings the engine offers in a piece, two bars after each moment as the checks judge them, with
+/// Compares the readings the engine offers in a piece, two bars after each moment as the second check judges them, with
 /// each of its expert analyses, frame by frame by the bench's practical verdicts.
 pub fn expert_output(piece: &BenchPiece, engine: &EngineReading) -> ExpertOutput {
-    let settled = engine.config.settled();
+    let settled = JudgingPoint::TwoBars.config(engine.config);
     let offered = offered_frames(engine.analysis, piece, piece.analyses[0].1.len(), &settled);
     let experts = PieceExperts::new(piece, engine.config);
     let analyst = |(index, (name, labels)): (usize, &(String, Vec<Option<Label>>))| AnalystOutput {

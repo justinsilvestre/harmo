@@ -1,7 +1,7 @@
-//! The readings offered at each frame as the bench judges them: as the beam stood `EvalConfig::settled_lag`
-//! quarter notes later, each with its practical verdict.
+//! The readings offered at each frame as the bench judges them at one judging point, each with its practical verdict.
 
 use super::piece::context::PieceContext;
+use crate::judging_point::JudgingPoint;
 use crate::offered::contexts::Offer;
 use crate::offered::readings::reading_options;
 use crate::practical::tally::{OfferedVerdict, PieceExperts};
@@ -11,7 +11,7 @@ use harmo::theory::label::Label;
 /// The readings offered at one frame that the main expert labels, best first, each with its verdict.
 pub type OfferedFrame<'a> = (&'a [Label], &'a [OfferedVerdict]);
 
-pub struct SettledOffers {
+pub struct OffersAt {
     /// The readings offered at each frame, best first.
     pub offered: Vec<Vec<Label>>,
     /// The verdict on each reading offered, at each frame that the main expert labels; empty elsewhere.
@@ -23,16 +23,16 @@ pub struct SettledOffers {
     readings: Vec<(Vec<Label>, Vec<OfferedVerdict>)>,
 }
 
-impl SettledOffers {
-    pub fn new(context: &PieceContext, config: &EvalConfig) -> SettledOffers {
-        let settled = config.settled();
-        let offered = offered_frames(&context.analysis, context.piece, context.top.len(), &settled);
+impl OffersAt {
+    pub fn new(context: &PieceContext, config: &EvalConfig, point: JudgingPoint) -> OffersAt {
+        let offering = point.config(config);
+        let offered = offered_frames(&context.analysis, context.piece, context.top.len(), &offering);
         let experts = PieceExperts::new(context.piece, config);
         let (offers, places) = crate::slice_offers::offers_and_places_by_frame(
             &context.analysis,
             &context.piece.slices,
             offered.len(),
-            &settled,
+            &offering,
         );
         let verdicts = experts.offered_verdicts(&offers);
         let labelled = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
@@ -44,7 +44,7 @@ impl SettledOffers {
             )
         };
         let readings = offers.iter().zip(&verdicts).zip(&places).map(reading).collect();
-        SettledOffers { offered, verdicts, labelled, readings }
+        OffersAt { offered, verdicts, labelled, readings }
     }
 
     /// Returns each frame that the main expert labels, with its readings offered and their verdicts, the options of

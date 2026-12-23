@@ -19,6 +19,7 @@ use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo_bench::checks::{CHECKS, ORDER_CHECKS};
 use harmo_bench::headline::figures::{Figure, PieceCounts, Ratio};
+use harmo_bench::judging_point::JudgingPoint;
 use harmo_bench::offered::contexts::Offer;
 use harmo_bench::offered::lists::OfferedLists;
 use harmo_bench::practical::tally::PieceExperts;
@@ -110,9 +111,14 @@ fn assert_order_free(setup: Setup) {
             let reordered = evaluate_piece(piece, &rules, &config(Some(seed)));
             differences
                 .extend(figures_differing(&offered, &reordered).map(|d| format!("{} {seed}: {d}", piece.id)));
-            if let Some(frame) = list_differing(&offered.offered_lists, &reordered.offered_lists) {
-                differences
-                    .push(format!("{} {seed}: the verdicts offered at frame {frame} differ", piece.id));
+            for point in JudgingPoint::ALL {
+                let lists = |result: &PieceResult| result.judged.at(point).lists.clone();
+                if let Some(frame) = list_differing(&lists(&offered), &lists(&reordered)) {
+                    differences.push(format!(
+                        "{} {seed}: the verdicts offered at frame {frame} differ, judged {point:?}",
+                        piece.id
+                    ));
+                }
             }
         }
     }
@@ -139,9 +145,14 @@ fn assert_pool_order_free(setup: Setup) {
             let reordered = evaluate_piece(piece, &rules, &config(Some(seed)));
             differences
                 .extend(figures_differing(&offered, &reordered).map(|d| format!("{} {seed}: {d}", piece.id)));
-            if let Some(frame) = list_differing(&offered.offered_lists, &reordered.offered_lists) {
-                differences
-                    .push(format!("{} {seed}: the verdicts offered at frame {frame} differ", piece.id));
+            for point in JudgingPoint::ALL {
+                let lists = |result: &PieceResult| result.judged.at(point).lists.clone();
+                if let Some(frame) = list_differing(&lists(&offered), &lists(&reordered)) {
+                    differences.push(format!(
+                        "{} {seed}: the verdicts offered at frame {frame} differ, judged {point:?}",
+                        piece.id
+                    ));
+                }
             }
         }
     }
@@ -174,12 +185,13 @@ fn judged_figures() -> Vec<(&'static str, Figure)> {
 
 /// Names the figures whose ratios differ between the two results.
 fn figures_differing<'a>(a: &'a PieceResult, b: &'a PieceResult) -> impl Iterator<Item = String> + 'a {
-    let ratios = |result: &PieceResult, figure: Figure| -> Option<Vec<Ratio>> {
-        figure.ratios(&PieceCounts::of_result(result))
+    let ratios = |result: &PieceResult, figure: Figure, point: JudgingPoint| -> Option<Vec<Ratio>> {
+        figure.ratios(&PieceCounts::of_result(result, point))
     };
-    judged_figures().into_iter().filter_map(move |(name, figure)| {
-        let (before, after) = (ratios(a, figure), ratios(b, figure));
-        (before != after).then(|| format!("{name}: {before:?} against {after:?}"))
+    let judged = |(name, figure)| JudgingPoint::ALL.map(|point| (name, figure, point));
+    judged_figures().into_iter().flat_map(judged).filter_map(move |(name, figure, point)| {
+        let (before, after) = (ratios(a, figure, point), ratios(b, figure, point));
+        (before != after).then(|| format!("{name}, judged {point:?}: {before:?} against {after:?}"))
     })
 }
 

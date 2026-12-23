@@ -1,5 +1,5 @@
 //! The table that `bench --frames FILE` writes: for each stretch of a piece where the experts' labels and the
-//! readings offered stay the same, the experts' labels, the best verdict offered and the readings offered, so
+//! readings offered stay the same, the experts' labels, the best verdict offered and the readings offered as judged at the end of the piece, so
 //! that frames can be tallied by the expert's label without reading the scores again.
 
 use super::offered::lists::{Offer, label_text, letter};
@@ -19,11 +19,11 @@ pub fn table(pieces: &[BenchPiece], record: &RunRecord) -> Result<String, String
     let by_id: HashMap<&str, &BenchPiece> = pieces.iter().map(|piece| (piece.id.as_str(), piece)).collect();
     let mut text = format!("{HEADER}\n");
     for piece_record in &record.pieces {
-        let (Some(piece), Some(lists)) = (by_id.get(piece_record.id.as_str()), &piece_record.offered_lists)
+        let (Some(piece), Some(judged)) = (by_id.get(piece_record.id.as_str()), &piece_record.judged.at_end)
         else {
             continue;
         };
-        for run in lists.decode()? {
+        for run in judged.lists.decode()? {
             piece_rows(&mut text, piece, run.first..run.first + run.length, &run.offers);
         }
     }

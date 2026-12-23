@@ -1,13 +1,17 @@
 //! How two bench runs differ apart from the engine: their settings, rule switches, parameters, sets and pieces, and
 //! which of those differences change what the checks judge, so that the runs cannot be compared.
 
+use super::judging_point::JudgingPoint;
 use super::report::RunRecord;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The settings that change how the readings offered are judged rather than what the engine offers: when they are
 /// judged after each moment, and the equivalences that decide when a label is written differently.
 const JUDGING_SETTINGS: &[&str] =
-    &["settled_lag", "timing_tolerance", "detail_limit", "pivot_limit", "verdict_scheme"];
+    &[SETTLED_LAG, "timing_tolerance", "detail_limit", "pivot_limit", "verdict_scheme"];
+/// The setting that says when the second check judges the readings offered. The figures judged at the end of the piece do
+/// not depend on it.
+const SETTLED_LAG: &str = "settled_lag";
 /// The prefix of the settings that name an equivalence left out. A run that leaves none out records none of them.
 const WITHOUT_EQUIVALENCE: &str = "without_equivalence_";
 /// The most piece ids printed where the pieces of two runs differ.
@@ -23,7 +27,7 @@ pub struct Difference {
 
 impl Difference {
     /// Reports whether the difference changes what the checks judge: a judging setting that both runs record with
-    /// different values, or an equivalence left out in one run only.
+    /// different values, or an equivalence left out in one run only. `settled_lag` changes only the second check.
     pub fn changes_judging(&self) -> bool {
         let is_known = self.before.is_some() && self.after.is_some();
         self.name.starts_with(WITHOUT_EQUIVALENCE)
@@ -97,10 +101,13 @@ impl RunComparison {
         }
     }
 
-    /// Returns why the checks cannot judge this run against the previous one: each judging setting that differs,
+    /// Returns why this run cannot be judged against the previous one at `point`: each judging setting that differs,
     /// and the pieces evaluated now that the previous run lacks, over which no change can be measured.
-    pub fn reasons_not_comparable(&self) -> Vec<String> {
-        let settings = self.settings.iter().filter(|d| d.changes_judging()).map(|d| d.text());
+    pub fn reasons_not_comparable(&self, point: JudgingPoint) -> Vec<String> {
+        let decides = |d: &&Difference| {
+            d.changes_judging() && (point == JudgingPoint::TwoBars || d.name != SETTLED_LAG)
+        };
+        let settings = self.settings.iter().filter(decides).map(|d| d.text());
         let pieces = (!self.new_pieces.is_empty())
             .then(|| format!("{} pieces evaluated now are not in the previous run", self.new_pieces.len()));
         settings.chain(pieces).collect()
@@ -112,7 +119,11 @@ impl RunComparison {
             .settings
             .iter()
             .map(|d| {
-                let mark = if d.changes_judging() { " (changes what is judged)" } else { "" };
+                let mark = match d.changes_judging() {
+                    true if d.name == SETTLED_LAG => " (changes what the second check judges)",
+                    true => " (changes what is judged)",
+                    false => "",
+                };
                 format!("setting {}{mark}", d.text())
             })
             .collect();

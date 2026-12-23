@@ -1,4 +1,5 @@
-//! The cadences and phrase endings that the readings offered at each moment hear, judged two bars on, by split and
+//! The cadences and phrase endings that the readings offered at each moment hear, as they stand at one judging
+//! point, by split and
 //! corpus: how many labels are offered, how much of what is offered matches no label, and how often a cadence that
 //! matches no label is listed ahead of one that does, with 95% intervals from resampling the pieces, and their
 //! change from a previous run.
@@ -8,6 +9,7 @@ use crate::cadence::labels::CadenceSource;
 use crate::cadence::offered::{OfferedClosure, OfferedMatches};
 use crate::cadence::summary::CADENCE_GROUPS;
 use crate::closure::intervals::{SPLITS, format_change, format_rate};
+use crate::judging_point::JudgingPoint;
 use crate::report::RunRecord;
 use crate::runner::PieceResult;
 use harmo::readers::cadence::CadenceKind;
@@ -85,26 +87,26 @@ pub struct OfferedTable {
 }
 
 /// Returns a table for each split and labeled corpus whose pieces among the results have the offered counts.
-pub fn offered_tables(results: &[PieceResult]) -> Vec<OfferedTable> {
+pub fn offered_tables(results: &[PieceResult], point: JudgingPoint) -> Vec<OfferedTable> {
     let mut tables = Vec::new();
     for (split, set) in SPLITS {
         for &(corpus, source, suffix) in CADENCE_GROUPS {
             let Some(source) = source else { continue };
-            let pieces = members(results, set, (source, suffix));
+            let pieces = members((results, point), set, (source, suffix));
             if !pieces.is_empty() {
-                tables.push(table(split, corpus, source, &pieces));
+                tables.push(table((split, corpus, source), &pieces, point));
             }
         }
     }
     tables
 }
 
-fn offered_of(result: &PieceResult) -> Option<&OfferedClosure> {
-    result.closure.as_ref()?.offered.as_ref()
+fn offered_of(result: &PieceResult, point: JudgingPoint) -> Option<&OfferedClosure> {
+    result.judged.at(point).closure.as_ref()
 }
 
 fn members<'a>(
-    results: &'a [PieceResult],
+    (results, point): (&'a [PieceResult], JudgingPoint),
     set: &str,
     (source, suffix): (CadenceSource, &str),
 ) -> Vec<&'a PieceResult> {
@@ -112,32 +114,31 @@ fn members<'a>(
         r.sets.iter().any(|s| s == set)
             && r.sets.iter().any(|s| s.ends_with(suffix))
             && r.cadences.as_ref().is_some_and(|c| c.source == Some(source))
-            && offered_of(r).is_some()
+            && offered_of(r, point).is_some()
     };
     results.iter().filter(is_member).collect()
 }
 
-fn figures(source: CadenceSource, pieces: &[&PieceResult]) -> Vec<OfferedFigure> {
+fn figures(source: CadenceSource, pieces: &[&PieceResult], point: JudgingPoint) -> Vec<OfferedFigure> {
     let mut figures: Vec<OfferedFigure> = match source {
         CadenceSource::Dcml => TYPES.iter().map(|&k| OfferedFigure::Type(k)).collect(),
         CadenceSource::PhraseEnds => vec![],
     };
     figures.push(OfferedFigure::AnyType);
-    if pieces.iter().any(|r| offered_of(r).is_some_and(|o| o.phrases.is_some())) {
+    if pieces.iter().any(|r| offered_of(r, point).is_some_and(|o| o.phrases.is_some())) {
         figures.push(OfferedFigure::Phrases);
     }
     figures
 }
 
 fn table(
-    split: &'static str,
-    corpus: &'static str,
-    source: CadenceSource,
+    (split, corpus, source): (&'static str, &'static str, CadenceSource),
     pieces: &[&PieceResult],
+    point: JudgingPoint,
 ) -> OfferedTable {
-    let figures = figures(source, pieces);
+    let figures = figures(source, pieces, point);
     let counts: Vec<Vec<f64>> =
-        pieces.iter().map(|r| flat_counts(offered_of(r).unwrap(), &figures)).collect();
+        pieces.iter().map(|r| flat_counts(offered_of(r, point).unwrap(), &figures)).collect();
     let rates = bootstrap_statistic(&counts, (RESAMPLES, SEED), rates);
     let mut totals = vec![0.0; counts[0].len()];
     counts.iter().for_each(|c| totals.iter_mut().zip(c).for_each(|(t, v)| *t += v));
@@ -145,11 +146,9 @@ fn table(
 }
 
 /// Prints every table: for each figure the labels, the share offered, what is offered and the share of it
-/// unexplained; then the order.
-pub fn print_offered(tables: &[OfferedTable]) {
-    println!(
-        "\ncadences and phrase endings offered, judged two bars on (decides); 95% intervals from resampling pieces"
-    );
+/// unexplained; then the order. `when` says when the readings offered are judged.
+pub fn print_offered(tables: &[OfferedTable], when: &str) {
+    println!("\ncadences and phrase endings offered, judged {when}; 95% intervals from resampling pieces");
     println!(
         "  labels offered: labels that a reading offered hears within a quarter note; unexplained: what is offered that no label accounts for"
     );
@@ -183,27 +182,33 @@ pub fn print_offered(tables: &[OfferedTable]) {
 
 /// Prints, for each table, the change in each offered rate from the previous run, with 95% intervals from
 /// resampling the pieces present in both, paired by id.
-pub fn print_offered_changes(results: &[PieceResult], previous: &RunRecord) {
+pub fn print_offered_changes(
+    results: &[PieceResult],
+    previous: &RunRecord,
+    (point, when): (JudgingPoint, &str),
+) {
     let old: HashMap<&str, &OfferedClosure> = previous
         .pieces
         .iter()
-        .filter_map(|p| Some((p.id.as_str(), p.closure.as_ref()?.offered.as_ref()?)))
+        .filter_map(|p| Some((p.id.as_str(), p.judged.at(point).as_ref()?.closure.as_ref()?)))
         .collect();
     if old.is_empty() {
-        println!("cadences and phrase endings offered, 95% vs previous: the previous run lacks them");
+        println!("\ncadences and phrase endings offered, judged {when}: the previous run does not hold them");
         return;
     }
-    println!("\ncadences and phrase endings offered, change in points, 95% vs previous");
-    for table in offered_tables(results) {
-        let paired: Vec<&PieceResult> =
-            results.iter().filter(|r| old.contains_key(r.id.as_str()) && in_table(r, &table)).collect();
+    println!("\ncadences and phrase endings offered, judged {when}: change in points, 95% vs previous");
+    for table in offered_tables(results, point) {
+        let paired: Vec<&PieceResult> = results
+            .iter()
+            .filter(|r| old.contains_key(r.id.as_str()) && in_table((r, point), &table))
+            .collect();
         if paired.is_empty() {
             continue;
         }
         let counts: Vec<Vec<f64>> = paired
             .iter()
             .map(|r| {
-                let now = flat_counts(offered_of(r).unwrap(), &table.figures);
+                let now = flat_counts(offered_of(r, point).unwrap(), &table.figures);
                 now.into_iter().chain(flat_counts(old[r.id.as_str()], &table.figures)).collect()
             })
             .collect();
@@ -234,11 +239,11 @@ fn has_types(table: &OfferedTable) -> bool {
     table.figures.iter().any(|figure| matches!(figure, OfferedFigure::Type(_)))
 }
 
-fn in_table(result: &PieceResult, table: &OfferedTable) -> bool {
+fn in_table((result, point): (&PieceResult, JudgingPoint), table: &OfferedTable) -> bool {
     let set = SPLITS.iter().find(|(name, _)| *name == table.split).map_or("", |(_, set)| *set);
     let group = CADENCE_GROUPS.iter().find(|(name, _, _)| *name == table.corpus);
     let Some(&(_, Some(source), suffix)) = group else { return false };
-    !members(std::slice::from_ref(result), set, (source, suffix)).is_empty()
+    !members((std::slice::from_ref(result), point), set, (source, suffix)).is_empty()
 }
 
 /// The change in each rate, from summed counts: the current run's, then the previous run's.

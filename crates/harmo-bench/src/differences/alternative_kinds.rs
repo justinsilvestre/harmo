@@ -1,7 +1,7 @@
 //! The alternatives offered beside the first reading, counted by how each differs from it, and the moments where
 //! an unexplained reading is listed ahead of an acceptable one, by how the two differ.
 
-use super::settled_offers::OfferedFrame;
+use super::offers_at::OfferedFrame;
 use crate::practical::ACCEPTABLE;
 use crate::practical::counts::CategoryCounts;
 use crate::practical::tally::OfferedVerdict;

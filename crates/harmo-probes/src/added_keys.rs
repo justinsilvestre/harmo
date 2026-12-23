@@ -1,6 +1,6 @@
 //! A probe of the keys that the rules offering a key beside the leading one add to the keys offered by layer: at each
-//! labelled frame, each key offered two bars on that neither the keys offered before those rules nor the readings
-//! offered whole without them hold, with the rule that added it and the bench's verdict on it, judged as
+//! labelled frame, each key offered, judged at `EvalConfig::judged_at`, that neither the keys offered before those rules
+//! nor the readings offered whole without them hold, with the rule that added it and the bench's verdict on it, judged as
 //! `layer::judged` judges it. The rules are round 63's parallel key and key an applied chord tonicizes, and the
 //! change of key placed at another chord, which adds the key with a reading offered whole: beside other readings
 //! (`pivot_beside`), or, where the list without it holds the first reading alone (`pivot_alone`), as a reading
@@ -54,15 +54,15 @@ type SliceKeys = Vec<(LayerKey, Option<&'static str>)>;
 fn piece_added(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<AddedKey> {
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
     let count = top_frames(&analysis, piece).len();
-    let settled = config.settled();
+    let judged = config.judged();
     let slices = &piece.slices;
     let per_slice: Vec<SliceKeys> = (0..slices.len())
-        .map(|at| slice_keys(&Heard::at(&analysis, slices, at, settled.offers.offer_lag), &settled))
+        .map(|at| slice_keys(&Heard::at(&analysis, slices, at, judged.offers.offer_lag), &judged))
         .collect();
     let frames = slice_values_by_frame(slices, count, &per_slice);
     let keys: Vec<Vec<LayerKey>> = frames.iter().map(|f| f.iter().map(|(k, _)| *k).collect()).collect();
     let labels: Vec<Vec<Label>> = keys.iter().map(|at| at.iter().map(|(l, _)| *l).collect()).collect();
-    let experts = PieceExperts::new(piece, &settled);
+    let experts = PieceExperts::new(piece, &judged);
     let items: Vec<Vec<LayerItem>> = keys.iter().map(|at| at.iter().map(|k| vec![*k]).collect()).collect();
     let verdicts = layer_verdicts(&experts, &items);
     let ranks = labels.iter().map(Vec::len).max().unwrap_or(0);

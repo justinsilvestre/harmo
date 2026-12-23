@@ -37,6 +37,15 @@ const ROWS: [Row; 15] = [
     Row::Shown("  first decided by a tie", Figure::FirstByChance, &BY_CHANCE_COLUMNS, 2),
 ];
 
+/// Returns the short name that the summary gives a check.
+pub fn short_name(check: &Check) -> &'static str {
+    let named = |row: &Row| match row {
+        Row::Check(name, c) if c.id == check.id => Some(*name),
+        _ => None,
+    };
+    ROWS.iter().find_map(named).unwrap_or(check.id)
+}
+
 /// The columns of `Figure::FirstByChance`.
 pub const BY_CHANCE_COLUMNS: [&str; 4] = ["first rank shared", "whole", "key", "chord"];
 
@@ -57,6 +66,8 @@ const BESIDE_ROWS: [(&str, Figure, Figure, &[&str], usize); 6] = [
 
 /// Prints the summary of the figures, the failing collections and the verdict.
 pub fn print_summary(headline: &Headline) {
+    let shown = if headline.has_previous() { "change from the previous run" } else { "this run's figures" };
+    println!("\nThe readings offered at each moment, judged at the end of the piece: {shown}");
     print_figures(headline);
     let unpaired = unpaired_order(headline);
     if headline.has_previous() && !unpaired.is_empty() {
@@ -299,6 +310,11 @@ mod tests {
         let decision =
             Decision { gains: vec![judged("tune", Verdict::Better)], failures: vec![], allowed: vec![] };
         assert!(verdict_line(&["tune"], &decision).starts_with("KEPT"));
+    }
+
+    #[test]
+    fn every_check_has_a_short_name() {
+        assert!(CHECKS.iter().chain(&ORDER_CHECKS).all(|check| short_name(check) != check.id));
     }
 
     #[test]

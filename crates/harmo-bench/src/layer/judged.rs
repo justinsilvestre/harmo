@@ -1,4 +1,4 @@
-//! Judges the keys and chords offered by layer once settled, as the readings offered whole are judged, so that a
+//! Judges the keys and chords offered by layer at a judging point, as the readings offered whole are judged, so that a
 //! change to what is offered by layer alone can fail the checks. Each key is judged as each reading held or offered
 //! that holds it, or for a key that no reading held or offered holds, as each such reading's chord in that key, by
 //! its key alone, as offered with no reading of the moment's chord in it (`Judged::Bare`); each chord as each reading
@@ -9,7 +9,9 @@
 //! is offered whole from, or else the first held that gives the moment it (`offered::contexts`). The first of each
 //! layer is counted apart from the others, for information.
 
+use crate::judging_point::JudgingPoint;
 use crate::offered::contexts::Offer;
+use crate::offered::sources::sources_folder;
 use crate::practical::counts::CategoryCounts;
 use crate::practical::key::Judged;
 use crate::practical::tally::{OfferedVerdict, PieceExperts, better_verdict};
@@ -76,13 +78,13 @@ pub fn layer_alternatives(
     analysis: &Analysis,
     piece: &BenchPiece,
     readings: Vec<(Vec<HeldItem>, Vec<HeldItem>)>,
-    (config, experts): (&EvalConfig, &PieceExperts),
+    (config, experts, point): (&EvalConfig, &PieceExperts, JudgingPoint),
 ) -> LayerAlternatives {
     let count = readings.len();
     let (keys, chords): (Vec<Vec<HeldItem>>, Vec<Vec<HeldItem>>) = readings.into_iter().unzip();
     let (key_verdicts, chord_verdicts) =
         (layer_verdicts_held(experts, &keys), layer_verdicts_held(experts, &chords));
-    write_layer_sources(analysis, piece, (count, config), &chord_verdicts, experts);
+    write_layer_sources(analysis, piece, (count, config, point), &chord_verdicts, experts);
     let mut counts = LayerAlternatives::default();
     for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {
         counts.frames += 1;
@@ -248,12 +250,12 @@ pub fn layer_readings_sourced(
 fn write_layer_sources(
     analysis: &Analysis,
     piece: &BenchPiece,
-    (count, config): (usize, &EvalConfig),
+    (count, config, point): (usize, &EvalConfig, JudgingPoint),
     verdicts: &[Vec<OfferedVerdict>],
     experts: &PieceExperts,
 ) {
     use std::fmt::Write as _;
-    let Ok(dir) = std::env::var("HARMO_OFFER_SOURCES") else { return };
+    let Some(folder) = sources_folder(point) else { return };
     let slices = &piece.slices;
     let per_slice: Vec<Vec<harmo::offers::layer::heard::LayerChordSource>> = (0..slices.len())
         .map(|at| {
@@ -274,5 +276,5 @@ fn write_layer_sources(
                 writeln!(text, "{frame}\t{place}\t{}\t{source}\t{held}\t{support}\t{letter}", chord.name());
         }
     }
-    let _ = std::fs::write(format!("{dir}/{}.layer.tsv", piece.id), text);
+    let _ = std::fs::write(folder.join(format!("{}.layer.tsv", piece.id)), text);
 }

@@ -60,7 +60,7 @@ A **prefix-invariance test** (`crates/harmo-bench/tests/prefix_invariance.rs`) c
 - the reading held after the moment, and the cadences, phrase endings and key changes of that reading;
 - the cadences and phrase endings heard at the moment, as the bench measures them;
 - the readings offered for each slice, its key status, and the cadence readings that the states held imply for it, two quarter notes later;
-- the readings offered for each slice once settled, as the bench judges them, with the cadence, phrase ending, key changes and tonicizations that each one's hypothesis hears there, two bars later.
+- the readings offered for each slice once settled, as the bench's [second check](measures.md#judging-points) judges them, with the cadence, phrase ending, key changes and tonicizations that each one's hypothesis hears there, two bars later.
 
 The two runs must agree exactly. A difference means that some reader used music that the listener had not yet heard. `cargo test` runs it on the first 40 bars of ten pieces when `data/` is present; `HARMO_PREFIX_SET=tune cargo test --release -p harmo-bench --test tests prefix_invariance` runs it on every piece of a set, and `HARMO_PREFIX_BARS=N` limits each piece to its first N bars.
 

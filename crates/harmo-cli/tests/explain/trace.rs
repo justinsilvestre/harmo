@@ -37,7 +37,7 @@ pub fn searched(fixture: &str) -> (Score, ScoreSearch) {
     let path = format!("../../tests/fixtures/{fixture}");
     let score = read_score(Path::new(&path)).unwrap();
     let mut search = search_score(&listener_args(), &score).unwrap();
-    search.config = search.config.settled();
+    search.config.offers = search.config.offers.settled();
     (score, search)
 }
 

@@ -1,6 +1,7 @@
 //! Bootstrap intervals for the change in how often both experts' readings are offered where they differ.
 
 use crate::bootstrap::{PairedPiece, RESAMPLES, bootstrap};
+use crate::judging_point::JudgingPoint;
 use crate::layer::coverage::{LAYERS, LayerCoverage};
 use crate::report::{RunRecord, SetRecord};
 use crate::runner::PieceResult;
@@ -9,17 +10,21 @@ use std::collections::HashMap;
 const SEED: u64 = 2;
 
 /// Prints, for each set with two experts, the change in how often both experts' readings are offered where they
-/// differ, with each layer offered on its own, with a 95% interval from resampling the set's pieces, paired by id,
+/// differ, judged at `point`, with each layer offered on its own, with a 95% interval from resampling the set's pieces, paired by id,
 /// and the mean number offered in each layer in both runs.
-pub fn print_layer_coverage_intervals(sets: &[SetRecord], results: &[PieceResult], previous: &RunRecord) {
+pub fn print_layer_coverage_intervals(
+    sets: &[SetRecord],
+    results: &[PieceResult],
+    previous: &RunRecord,
+    (point, when): (JudgingPoint, &str),
+) {
     let old: HashMap<&str, &LayerCoverage> = previous
         .pieces
         .iter()
-        .filter_map(|p| Some((p.id.as_str(), p.coverage.as_ref()?.layers.as_ref()?)))
+        .filter_map(|p| Some((p.id.as_str(), &p.judged.at(point).as_ref()?.experts.as_ref()?.layers)))
         .collect();
     let old_sets: HashMap<&str, &SetRecord> = previous.sets.iter().map(|s| (s.name.as_str(), s)).collect();
-    let means =
-        |s: &SetRecord| s.agreement.as_ref().and_then(|a| a.layers.as_ref()).map(|l| l.mean_offered.clone());
+    let means = |s: &SetRecord| Some(s.judged.at(point).as_ref()?.layers.as_ref()?.mean_offered.clone());
     for set in sets.iter().filter(|s| s.agreement.is_some()) {
         let members: Vec<&PieceResult> =
             results.iter().filter(|r| set.name == "all" || r.sets.contains(&set.name)).collect();
@@ -31,7 +36,7 @@ pub fn print_layer_coverage_intervals(sets: &[SetRecord], results: &[PieceResult
             .iter()
             .enumerate()
             .filter_map(|(layer, name)| {
-                let pieces = paired_layer_pieces(&members, &old, layer);
+                let pieces = paired_layer_pieces(&members, &old, (layer, point));
                 if pieces.is_empty() {
                     return None;
                 }
@@ -43,7 +48,7 @@ pub fn print_layer_coverage_intervals(sets: &[SetRecord], results: &[PieceResult
             })
             .collect();
         if !cells.is_empty() {
-            println!("by layer, 95% vs previous: {:<22} {}", set.name, cells.join("  "));
+            println!("by layer, {when}, 95% vs previous: {:<22} {}", set.name, cells.join("  "));
         }
     }
 }
@@ -53,10 +58,10 @@ pub fn print_layer_coverage_intervals(sets: &[SetRecord], results: &[PieceResult
 pub fn paired_layer_pieces(
     members: &[&PieceResult],
     old: &HashMap<&str, &LayerCoverage>,
-    layer: usize,
+    (layer, point): (usize, JudgingPoint),
 ) -> Vec<PairedPiece> {
     let pair = |r: &&PieceResult| {
-        let now = &r.agreement.as_ref()?.layers;
+        let now = &r.judged.at(point).experts.as_ref()?.layers;
         let previous = old.get(r.id.as_str())?;
         let disagreements = now.disagreements[layer];
         (disagreements > 0).then(|| PairedPiece {
@@ -70,7 +75,8 @@ pub fn paired_layer_pieces(
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use crate::metrics::Agreement;
+    use crate::judged_offers::{ExpertsOffered, JudgedOffers};
+    use crate::judging_point::ByPoint;
 
     pub(crate) fn result(id: &str, frames: u64, offered_both: u64) -> PieceResult {
         let layers = LayerCoverage {
@@ -79,13 +85,14 @@ pub(crate) mod tests {
             offered_both: [offered_both; 3],
             ..Default::default()
         };
-        let agreement = Agreement { frames, layers, ..Agreement::default() };
+        let experts = Some(ExpertsOffered { layers, ..Default::default() });
+        let at_end = JudgedOffers { experts, ..Default::default() };
         PieceResult {
             id: id.into(),
             sets: vec![],
             slices: 0,
             seconds: 0.0,
-            agreement: Some(agreement),
+            agreement: None,
             offer_delays: None,
             revision_window: None,
             stability: Default::default(),
@@ -95,10 +102,8 @@ pub(crate) mod tests {
             phrases: None,
             closure: None,
             practical: Default::default(),
-            offered: Default::default(),
-            offered_lists: Default::default(),
+            judged: ByPoint { at_end, two_bars: Default::default() },
             thin: vec![],
-            layer_alternatives: Default::default(),
             timing: Default::default(),
         }
     }
@@ -117,7 +122,7 @@ pub(crate) mod tests {
         let new = result("a", 10, 7);
         let old_coverage = coverage(4);
         let old = HashMap::from([("a", &old_coverage)]);
-        let pieces = paired_layer_pieces(&[&new], &old, 2);
+        let pieces = paired_layer_pieces(&[&new], &old, (2, JudgingPoint::End));
         assert_eq!(pieces, vec![PairedPiece { frames: 10.0, weighted_changes: vec![3.0] }]);
     }
 
@@ -126,12 +131,12 @@ pub(crate) mod tests {
         let new = result("a", 0, 0);
         let old_coverage = coverage(0);
         let old = HashMap::from([("a", &old_coverage)]);
-        assert!(paired_layer_pieces(&[&new], &old, 2).is_empty());
+        assert!(paired_layer_pieces(&[&new], &old, (2, JudgingPoint::End)).is_empty());
     }
 
     #[test]
     fn pieces_missing_from_the_previous_run_are_left_out() {
         let new = result("a", 10, 7);
-        assert!(paired_layer_pieces(&[&new], &HashMap::new(), 2).is_empty());
+        assert!(paired_layer_pieces(&[&new], &HashMap::new(), (2, JudgingPoint::End)).is_empty());
     }
 }

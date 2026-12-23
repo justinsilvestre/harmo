@@ -9,8 +9,7 @@ pub struct OfferConfig {
     /// Readings are offered as the states stood this many quarter notes after the moment in question,
     /// modeling a listener who has heard a little further.
     pub offer_lag: f64,
-    /// The readings offered are judged, for the figures that decide whether a change is kept,
-    /// as the states stood this many quarter notes after the moment: once they have settled.
+    /// The readings offered count as settled as the states stood this many quarter notes after the moment.
     pub settled_lag: f64,
     /// Which readings are left out of those offered (see `offer::filter`).
     pub offer_filter: OfferFilter,
@@ -26,7 +25,7 @@ pub struct OfferConfig {
     pub pool_order: Option<u64>,
 }
 
-/// The default delay, in quarter notes, at which the readings offered are judged once settled: two bars of 4/4.
+/// The default delay, in quarter notes, at which the readings offered count as settled: two bars of 4/4.
 pub const SETTLED_LAG: f64 = 8.0;
 
 impl OfferConfig {

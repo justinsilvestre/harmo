@@ -7,7 +7,7 @@ use crate::results::figures::{Figures, whole};
 /// Renders RESULTS.md from figures that have passed their checks.
 // The comparison with AugmentedNet is left out until readings are ordered again: it rests on the reading ranked first.
 pub fn document(f: &Figures) -> String {
-    let [early, settled, every] = &f.rows;
+    let [end, every, two_bars] = &f.rows;
     let row = |name: &str, r: &[f64; CATEGORIES.len()]| {
         let cells: Vec<String> = r.iter().map(|&share| format!(" {}% |", whole(share))).collect();
         format!("| {name} |{}", cells.concat())
@@ -38,17 +38,17 @@ The first three groups are acceptable.
 {}
 {}
 
-The first two rows take, at each moment, the best of the readings offered for it. The last row counts every reading offered, each on its own, so its shares are of all the readings offered rather than of the music.
+We judge the readings offered for each moment at the end of the piece, once all of it has been heard, since the aim is a complete analysis. The first row takes the best of them. The second counts every one of them on its own, so its shares are of all the readings offered rather than of the music. The third is a second check: it takes the best of the readings offered two bars after each moment, which shows how the engine does while it is still listening.
 
-These are the {} pieces we develop on. On {} pieces held back for testing, the best of the readings still offered two bars later is {}% right and {}% unexplained.
+These are the {} pieces we develop on. On {} pieces held back for testing, the best of the readings offered at the end is {}% right and {}% unexplained.
 
 ## Where it is weak
 
-- **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** Two bars after a moment, none of its readings has an acceptable chord for {}% of the music, and none has an acceptable key for {}%.
-- **Some of the readings it offers are poor.** Of every reading it still offers two bars later, {}% are unexplained, which matters if a student is shown them as plausible.
-- **It drops most of its readings within two bars.** Two quarter notes after a moment, it offers {} readings of it on average; two bars later, {}.
+- **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for {}% of the music, and none has an acceptable key for {}%.
+- **Some of the readings it offers are poor.** Of all the readings it offers at the end, {}% are unexplained, which matters if a student is shown them as plausible.
+- **It loses good readings as the piece goes on.** Two bars after a moment, one of its readings is acceptable for {}% of the music; at the end of the piece, for {}%. The good readings it drops on the way show where its reasoning goes wrong.
 - **Where two experts disagree, it often offers only one of their readings.** On the {} pieces with two analyses, where the experts differ, it offers both their keys for {}% of the music, both their chords for {}%, and both whole labels for {}%.
-- **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it still offers two bars later is right or written differently for {}% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for {}%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
+- **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for {}% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for {}%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For {}% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for {}% of these moments, against {}% elsewhere.
 
 ## How these figures are made
@@ -58,14 +58,14 @@ The expert analyses come from published collections: Bach's chorales, the piano 
 All figures on this page are produced by `harmo results`; the numbers change each time it runs, and the text is not edited by hand.
 ",
         row(
-            &format!("The best of the readings it offers as it hears each moment, {} on average", f.early_offered_text()),
-            early
+            &format!("The best of the readings it offers at the end of the piece, {} on average", one_decimal(f.end_offered)),
+            end
         ),
+        row("Every reading it offers at the end of the piece", every),
         row(
-            &format!("The best of the readings it still offers two bars later, {} on average", f.settled_offered_text()),
-            settled
+            &format!("The best of the readings it offers two bars after each moment, {} on average", one_decimal(f.two_bars_offered)),
+            two_bars
         ),
-        row("Every reading it still offers two bars later", every),
         f.tune_pieces,
         f.test_pieces,
         whole(f.test_right),
@@ -73,8 +73,8 @@ All figures on this page are produced by `harmo results`; the numbers change eac
         f.no_chord_text(),
         f.no_key_text(),
         whole(every[4]),
-        f.early_offered_text(),
-        f.settled_offered_text(),
+        one_decimal(f.two_bars_acceptable),
+        one_decimal(f.end_acceptable),
         f.agreement_pieces,
         whole(both_key),
         whole(both_chord),

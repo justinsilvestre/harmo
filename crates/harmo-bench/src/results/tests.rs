@@ -5,9 +5,11 @@ use super::markdown::text::document;
 
 fn figures() -> Figures {
     Figures {
-        rows: [[75.9, 10.4, 9.7, 0.0, 4.0], [66.5, 12.0, 13.5, 0.0, 8.0], [48.2, 14.0, 18.9, 0.0, 18.9]],
-        early_offered: 3.05,
-        settled_offered: 1.45,
+        rows: [[66.5, 12.0, 13.5, 0.0, 8.0], [48.2, 14.0, 18.9, 0.0, 18.9], [75.9, 10.4, 9.7, 0.0, 4.0]],
+        end_offered: 1.45,
+        two_bars_offered: 3.05,
+        end_acceptable: 92.0,
+        two_bars_acceptable: 96.0,
         tune_pieces: 975,
         test_pieces: 60,
         test_right: 63.9,
@@ -36,18 +38,28 @@ fn fails(change: impl FnOnce(&mut Figures)) -> bool {
 #[test]
 fn fills_the_text_with_whole_percentages() {
     let text = document(&figures());
-    assert!(text.contains("| Every reading it still offers two bars later | 48% | 14% | 19% | 0% | 19% |"));
-    assert!(text.contains("two bars later is 64% right and 9% unexplained"));
+    assert!(
+        text.contains("| Every reading it offers at the end of the piece | 48% | 14% | 19% | 0% | 19% |")
+    );
+    assert!(text.contains("offered at the end is 64% right and 9% unexplained"));
     assert!(text.contains("both their keys for 73% of the music, both their chords for 38%"));
 }
 
 #[test]
 fn names_the_mean_numbers_offered() {
     let text = document(&figures());
-    assert!(text.contains("it offers 3.0 readings of it on average; two bars later, 1.4."));
     assert!(text.contains(
-        "| The best of the readings it still offers two bars later, 1.4 on average | 66% | 12% | 14% | 0% | 8% |"
+        "| The best of the readings it offers at the end of the piece, 1.4 on average | 66% | 12% | 14% | 0% | 8% |"
     ));
+    assert!(text.contains(
+        "| The best of the readings it offers two bars after each moment, 3.0 on average | 76% | 10% | 10% | 0% | 4% |"
+    ));
+}
+
+#[test]
+fn names_how_often_a_good_reading_is_offered_at_both_points() {
+    let text = document(&figures());
+    assert!(text.contains("acceptable for 96.0% of the music; at the end of the piece, for 92.0%"));
 }
 
 #[test]
@@ -80,12 +92,12 @@ fn refuses_to_blame_the_chord_when_the_key_fails_as_often() {
 
 #[test]
 fn refuses_to_call_some_readings_poor_when_few_are_unexplained() {
-    assert!(fails(|f| f.rows[2][4] = 5.0));
+    assert!(fails(|f| f.rows[1][4] = 5.0));
 }
 
 #[test]
-fn refuses_alternatives_kept_as_long_as_offered() {
-    assert!(fails(|f| f.settled_offered = 2.9));
+fn refuses_to_say_it_loses_good_readings_when_it_keeps_them() {
+    assert!(fails(|f| f.end_acceptable = 95.5));
 }
 
 #[test]

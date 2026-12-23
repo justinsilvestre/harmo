@@ -2,24 +2,21 @@
 
 use super::cadence::labels::{CadenceLabels, load_cadence_labels};
 use super::cadence::matching::{PieceCadences, count_cadences};
-use super::cadence::offered::count_offered;
 use super::closure::counts::PieceClosure;
 use super::committed_key_counts::{CommittedKeyCounts, committed_key_counts};
 use super::equivalence::detail::JudgedReading;
 use super::equivalence::{Equivalences, ExpertEquivalents, ExpertView, FrameSounds, Judging};
 use super::groundtruth::load_labels;
+use super::judged_offers::{Judge, JudgedOffers};
+use super::judging_point::{ByPoint, JudgingPoint};
 use super::key_status::counts::{KeyStatusCounts, piece_key_status};
-use super::layer::judged::{LayerAlternatives, layer_alternatives};
 use super::manifest::{Manifest, ManifestPiece};
 use super::metrics::Agreement;
 use super::offer::delay::{OfferDelays, offer_delays};
-use super::offered::counts::{OfferedCounts, offered_counts};
-use super::offered::lists::OfferedLists;
-use super::offered::readings::by_reading;
 use super::phrase::labels::{load_phrase_ends, load_second_phrase_ends};
 use super::phrase::matching::{ENDING_ROWS, HeardCadences, PiecePhrases, piece_phrases, second_analyst};
 use super::practical::counts::PracticalCounts;
-use super::practical::tally::{OfferedVerdict, PieceExperts, practical_counts};
+use super::practical::tally::{PieceExperts, practical_counts};
 use super::revision_window::revision_window;
 use super::search_census::{SearchCensus, take_census};
 use super::slice_offers::SliceOffers;
@@ -34,8 +31,6 @@ use harmo::engine::search::timing::SearchTiming;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
-use harmo::offers::layer::LayerOffers;
-use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
 use harmo::readers::cadence::reader::{CadenceListener, cadences_top};
 use harmo::readers::phrase::conditions;
@@ -81,6 +76,30 @@ impl BenchPiece {
         (&self.analyses[0].1, self.analyses.get(1).map(|(_, labels)| labels.as_slice()))
     }
 
+    /// Returns the places of each pair of the piece's analyses.
+    pub fn pairs_of_analyses(&self) -> impl Iterator<Item = (usize, usize)> + use<> {
+        let count = self.analyses.len();
+        (0..count).flat_map(move |i| (i + 1..count).map(move |j| (i, j)))
+    }
+
+    /// Returns the frames that both analyses of a pair label.
+    fn frames_of_both(&self, (first, second): (usize, usize)) -> impl Iterator<Item = usize> + '_ {
+        let labels = |analysis: usize| &self.analyses[analysis].1;
+        let frames = 0..labels(0).len().min(labels(first).len());
+        frames.filter(move |&frame| {
+            labels(first)[frame].is_some() && labels(second).get(frame).is_some_and(Option::is_some)
+        })
+    }
+
+    /// Returns each frame that two analyses both label with their labels, once for each pair of analyses.
+    pub fn frames_of_two_experts(&self) -> impl Iterator<Item = (usize, (&Label, &Label))> {
+        self.pairs_of_analyses().flat_map(move |(first, second)| {
+            let label = move |analysis: usize, frame: usize| self.analyses[analysis].1[frame].as_ref();
+            self.frames_of_both((first, second))
+                .filter_map(move |frame| Some((frame, (label(first, frame)?, label(second, frame)?))))
+        })
+    }
+
     /// Returns the analysis at `index` with what is needed to judge equivalent labels against it.
     pub fn expert_view(&self, index: usize, judging: Judging) -> ExpertView<'_> {
         ExpertView {
@@ -114,8 +133,11 @@ pub struct EvalConfig {
     pub measure_cadences: bool,
     /// What to do to each piece before it is analyzed, such as giving a probe rule its expert labels.
     pub before_piece: Option<fn(&BenchPiece)>,
-    /// Lists the readings offered once settled, and those that stand for each key and chord offered by layer, in
-    /// another order at each moment, given by this seed, so that a test can show that the checks do not depend on
+    /// The point at which `differences`, `inspect` and the probes judge the readings offered. The bench judges them
+    /// at every point.
+    pub judged_at: JudgingPoint,
+    /// Lists the readings offered at each judging point, and those that stand for each key and chord offered by layer,
+    /// in another order at each moment, given by this seed, so that a test can show that the checks do not depend on
     /// the order (docs/measures.md, "Keeping a change"). `None` keeps the order in which they are offered.
     pub offer_order: Option<u64>,
 }
@@ -137,9 +159,9 @@ pub const DETAIL_LIMIT: f64 = 1.0;
 pub const PIVOT_LIMIT: f64 = 8.0;
 
 impl EvalConfig {
-    /// Returns the configuration that offers readings as they stand once settled (see `OfferConfig::settled`).
-    pub fn settled(&self) -> EvalConfig {
-        EvalConfig { offers: self.offers.settled(), ..self.clone() }
+    /// Returns the configuration that offers the readings of each moment as they stand at `judged_at`.
+    pub fn judged(&self) -> EvalConfig {
+        self.judged_at.config(self)
     }
 
     /// Returns how the equivalents measure judges labels, in frames.
@@ -166,6 +188,7 @@ impl Default for EvalConfig {
             measure_offer_delays: false,
             measure_cadences: false,
             before_piece: None,
+            judged_at: JudgingPoint::End,
             offer_order: None,
         }
     }
@@ -202,17 +225,12 @@ pub struct PieceResult {
     pub closure: Option<PieceClosure>,
     /// The practical verdicts on the reading ranked first at the end and on the reading at the time.
     pub practical: PracticalCounts,
-    /// The practical verdicts on the readings offered once settled (see `EvalConfig::settled_lag`).
-    pub offered: OfferedCounts,
-    /// The readings offered once settled at each labelled frame, with their verdicts.
-    #[serde(skip)]
-    pub offered_lists: OfferedLists,
+    /// The verdicts on the readings offered, at each judging point.
+    pub judged: ByPoint<JudgedOffers>,
     /// Whether the notes around each frame state no chord (`BenchPiece::thin`), so that the order figures of a
     /// saved run of the same piece can leave out the same frames.
     #[serde(skip)]
     pub thin: Vec<bool>,
-    /// The keys and chords offered by layer once settled, after the first of each, by verdict.
-    pub layer_alternatives: LayerAlternatives,
     pub timing: Timing,
 }
 
@@ -222,11 +240,11 @@ pub struct Timing {
     pub search: f64,
     /// The search divided between the chord layer's work, the key layer's and the work shared by both.
     pub search_parts: SearchTiming,
-    /// Reading what is offered at each moment: the readings whole and one layer at a time, at the time and once
-    /// settled, and whether the key is open.
+    /// Reading what is offered at each moment: the readings whole and one layer at a time, at the time and at each
+    /// judging point, and whether the key is open.
     pub layers: f64,
-    /// Judging the readings offered once settled.
-    pub settled: f64,
+    /// Judging the readings offered at each judging point.
+    pub judging: f64,
     /// The number of hypotheses that the search kept, over all slices.
     pub hypotheses: usize,
     /// The number of chord hypotheses that the search kept, over all slices.
@@ -304,38 +322,25 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
     let top = top_frames(&analysis, piece);
     let now = now_frames(&analysis, piece, top.len(), config);
     let offering_started = Instant::now();
-    let settled = config.settled();
-    let slice_offers = SliceOffers::read(&analysis, &piece.slices, (config, &settled), top.len());
+    let slice_offers = SliceOffers::read(&analysis, piece, config);
     let (slices, count) = (&piece.slices, top.len());
     let offered = slice_values_by_frame(slices, count, &slice_offers.offered);
-    let layers = slice_values_by_frame(slices, count, &slice_offers.layers);
     let key_status = slice_values_by_frame(slices, count, &slice_offers.key_status);
     let offering_seconds = offering_started.elapsed().as_secs_f64();
-    let settled_started = Instant::now();
-    let (offered_settled, offered_lists, settled_verdicts) = settled_counts(
-        &analysis,
-        piece,
-        (
-            slice_values_by_frame(slices, count, &slice_offers.offered_settled),
-            slice_values_by_frame(slices, count, &slice_offers.offered_settled_places),
-            slice_values_by_frame(slices, count, &slice_offers.offered_settled_ties),
-        ),
-        (config, rules),
-    );
+    let judging_started = Instant::now();
     let experts = PieceExperts::new(piece, config);
-    let layer_readings = slice_values_by_frame(slices, count, &slice_offers.layer_readings);
-    let layer_alternatives = layer_alternatives(&analysis, piece, layer_readings, (&settled, &experts));
+    let judge = Judge { analysis: &analysis, piece, rules, config, experts: &experts };
+    let judged = ByPoint::from_fn(|point| judge.judge(point, slice_offers.judged.at(point)));
     let timing = Timing {
         search,
         layers: offering_seconds,
-        settled: settled_started.elapsed().as_secs_f64(),
+        judging: judging_started.elapsed().as_secs_f64(),
         search_parts: analysis.timing,
         hypotheses: analysis.layers.key.hypotheses.len(),
         chord_hypotheses: analysis.layers.chord.hypotheses.len(),
         census: take_census(&analysis.layers),
     };
-    let offers = AgreementOffers { layers: &layers, settled: &settled_verdicts };
-    let agreement = (piece.analyses.len() >= 2).then(|| agreement(piece, &offers, config.judging()));
+    let agreement = (piece.analyses.len() >= 2).then(|| agreement(piece, config.judging()));
     let offer_delays = config.measure_offer_delays.then(|| offer_delays(&analysis, piece, config));
     let sources =
         StabilitySources { expert: &piece.analyses[0].1, now: &now, top: &top, key_status: &key_status };
@@ -363,40 +368,14 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         phrases,
         closure,
         practical: practical_counts(&analysis, piece, (&top, &offered), config),
-        offered: offered_settled,
-        offered_lists,
+        judged,
         thin: piece.thin.clone(),
-        layer_alternatives,
         timing,
     }
 }
 
-/// For each frame, a number for each reading offered: the place of the reading it is an option of, or its group of
-/// tied readings.
-type ByFrame = Vec<Vec<usize>>;
-
-/// Judges the readings offered at each frame as the beam stood `EvalConfig::settled_lag` quarter notes later.
-/// Also records the readings offered at each labelled frame, with their verdicts, and returns the verdicts.
-fn settled_counts(
-    analysis: &Analysis,
-    piece: &BenchPiece,
-    (offers, places, ties): (Vec<Vec<crate::offered::contexts::Offer>>, ByFrame, ByFrame),
-    (config, rules): (&EvalConfig, &RuleSet),
-) -> (OfferedCounts, OfferedLists, Vec<Vec<OfferedVerdict>>) {
-    let settled = config.settled();
-    let experts = PieceExperts::new(piece, config);
-    let verdicts = experts.offered_verdicts(&offers);
-    let offered: Vec<Vec<Label>> = offers.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
-    let labelled: Vec<bool> = (0..offered.len()).map(|frame| experts.is_labelled(frame)).collect();
-    let counts = offered_counts(&experts, &by_reading(&verdicts, &places), &piece.thin);
-    let lists = OfferedLists::with_places(&offered, &verdicts, (&places, Some(&ties)), &labelled);
-    super::offered::sources::write_sources(analysis, piece, (&settled.offers, rules), (&verdicts, &labelled));
-    (counts, lists, verdicts)
-}
-
-/// Detects the cadences that the readings offered at each moment hear two bars on, those of the readings held at
-/// each moment and those of the reading ranked first at the end, and places phrase endings from them, comparing
-/// each with the piece's labels and, where a second analyst marks phrase endings, with that analyst's.
+/// Detects the cadences of the readings held at each moment and those of the reading ranked first at the end, and
+/// places phrase endings from them, comparing each with the piece's labels and, where a second analyst marks phrase endings, with that analyst's.
 fn piece_cadences(
     analysis: &Analysis,
     piece: &BenchPiece,
@@ -410,7 +389,7 @@ fn piece_cadences(
     let moments = moments.map(|heard| heard.with_bars(&piece.measures));
     let top = cadences_top(analysis, &piece.slices, lag);
     // The phrase endings come from the conditions, which read no rule and have no kinds of evidence to add:
-    // every row holds them. Those heard at the time are judged once settled, as the readings offered are.
+    // every row holds them. Those heard at the time are judged `settled_lag` quarter notes later.
     let rows = ENDING_ROWS.len();
     let (now, now_endings, top_endings) = {
         let _unscored = harmo::engine::unscored::forbid(true);
@@ -423,11 +402,8 @@ fn piece_cadences(
         (now, vec![now_endings; rows], vec![top_endings; rows])
     };
     let bars = piece.measures.len() as u64;
-    let settled = Heard::moments(analysis, &piece.slices, config.offers.settled_lag);
-    let hearings = hear_offered(settled.map(|heard| heard.with_bars(&piece.measures)), &config.offers);
-    let offered = count_offered(&hearings, &piece.slices, labels, piece.phrase_ends.as_deref());
     let cadences =
-        PieceCadences { bars, source: labels.map(|l| l.source), now: count(&now), top: count(&top), offered };
+        PieceCadences { bars, source: labels.map(|l| l.source), now: count(&now), top: count(&top) };
     let heard = HeardCadences { now_endings: &now_endings, top_endings: &top_endings, now: &now, top: &top };
     let phrases = piece.phrase_ends.as_ref().map(|ends| piece_phrases(&piece.slices, ends, &heard, bars));
     let second = piece
@@ -460,45 +436,19 @@ pub fn hypothesis_frames(
     frames
 }
 
-/// A label, or none, for each frame of a piece.
-/// What is offered at each frame once settled: the readings by layer, and the verdicts on the readings offered.
-struct AgreementOffers<'a> {
-    layers: &'a [LayerOffers],
-    settled: &'a [Vec<OfferedVerdict>],
-}
-
-/// Counts, over the frames that each pair of the piece's experts both label, how often both their readings are offered
-/// where they differ, how much of their difference each of several equivalences accounts for, and, where the main
-/// expert also labels the frame, how often a reading offered once settled keeps what they share.
-fn agreement(piece: &BenchPiece, offers: &AgreementOffers, judging: Judging) -> Agreement {
-    let layers = offers.layers;
-    let is_main_labelled = |frame: usize| piece.analyses[0].1.get(frame).is_some_and(Option::is_some);
+/// Counts, over the frames that each pair of the piece's experts both label, how much of their difference each of
+/// several equivalences accounts for.
+fn agreement(piece: &BenchPiece, judging: Judging) -> Agreement {
     let mut agreement = Agreement::default();
-    let count = piece.analyses.len();
     let readings: Vec<JudgedReading> = piece.analyses.iter().map(|(_, l)| JudgedReading::new(l)).collect();
-    for (i, j) in (0..count).flat_map(|i| (i + 1..count).map(move |j| (i, j))) {
+    for (i, j) in piece.pairs_of_analyses() {
         let (first, second) = (piece.expert_view(i, judging), piece.expert_view(j, judging));
         let analysts = AnalystPair { views: [&first, &second], readings: [&readings[i], &readings[j]] };
-        for frame in 0..layers.len().min(first.labels.len()) {
-            if let (Some(a), Some(b)) = (&first.labels[frame], &second.labels[frame]) {
-                agreement.frames += 1;
-                agreement.layers.add_frame(&layers[frame], (a, b));
-                if let Some(verdicts) = offers.settled.get(frame).filter(|_| is_main_labelled(frame)) {
-                    agreement.shared.add_frame(verdicts, (a, b));
-                    if std::env::var_os("HARMO_SHARED_MISSES").is_some() {
-                        super::offered::lists::dump_shared_miss(
-                            &piece.id,
-                            &piece.measures,
-                            (frame, piece.thin.get(frame).copied().unwrap_or(false)),
-                            verdicts,
-                            (a, b),
-                        );
-                    }
-                }
-                agreement
-                    .practice
-                    .add_frame(|equivalences| analysts.agree(frame, equivalences), judging.equivalences);
-            }
+        for frame in piece.frames_of_both((i, j)) {
+            agreement.frames += 1;
+            agreement
+                .practice
+                .add_frame(|equivalences| analysts.agree(frame, equivalences), judging.equivalences);
         }
     }
     agreement
