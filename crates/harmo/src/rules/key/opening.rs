@@ -4,12 +4,12 @@
 //! reading. This is the elimination model of Longuet-Higgins and Steedman as Temperley describes it, which
 //! "eliminates all keys whose scales do not contain that pitch" and, where a step would eliminate every key,
 //! undoes it (Temperley 2001, p. 169). A minor key's scale has both forms of its sixth and seventh degrees.
-//! Temperley's objection that a chromatic note does not eliminate a key in perception (p. 169) concerns a key
-//! already held, not the opening.
+//! Temperley objects that a chromatic note does not eliminate a key in perception (p. 169). That holds of a key already
+//! held, and at the opening of the key whose tonic the music opens on (`opens_on_tonic`).
 
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
-use crate::theory::key::Key;
+use crate::theory::key::{Key, Mode};
 
 /// Reports whether the key's scale holds every note sounding in the slice.
 pub fn holds_notes(key: Key, slice: &Slice) -> bool {
@@ -26,6 +26,23 @@ pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
 /// sounds there.
 pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
     !holds_notes(key, &slices[index])
+}
+
+/// Reports whether the music opens on the key's tonic: the first notes heard state its tonic triad over its root, with its
+/// third. "With only a few exceptions, a tonal work starts with tonic of the home key" (Caplin 2024, p. 7), and such an
+/// "opening tonic" establishes "the tonality", "serving as a point of departure" (Aldwell, Schachter and Cadwallader 2019,
+/// p. 119). A listener who has heard one holds a key implied by more than its scale, which a chromatic note does "not
+/// prevent" (Temperley 2001, p. 169), so the scale test does not rule it out: it stays an opening reading until a sign
+/// settles the opening.
+pub fn opens_on_tonic(key: Key, slices: &[Slice]) -> bool {
+    let quality = match key.mode {
+        Mode::Major => Quality::Major,
+        Mode::Minor => Quality::Minor,
+    };
+    let tonic = Chord::new(key.tonic, quality);
+    let sounds_third = |slice: &Slice| slice.notes.iter().any(|note| tonic.member_index(note.tpc) == Some(1));
+    let first = slices.iter().find(|slice| !slice.notes.is_empty());
+    first.is_some_and(|slice| states_tonic(tonic, slice, true) && sounds_third(slice))
 }
 
 /// Reports whether the notes sounding in the slice state the tonic triad `chord`, so that a sign heard there is heard
@@ -53,6 +70,33 @@ mod tests {
     use super::*;
     use crate::engine::test_layers::slice_of;
     use crate::pitch::tpc_from_name;
+
+    /// Reports whether the notes named, after a rest, open on the tonic of the key.
+    fn opens_on(tonic: &str, mode: Mode, notes: &[(&str, i32)]) -> bool {
+        let key = Key::new(tpc_from_name(tonic).unwrap(), mode);
+        opens_on_tonic(key, &[slice_of(0.0, &[]), slice_of(1.0, notes), slice_of(2.0, &[("F", 65)])])
+    }
+
+    #[test]
+    fn a_tonic_triad_in_root_position_opens_its_key() {
+        // Bach, chorale 329, pickup.
+        assert!(opens_on("G", Mode::Major, &[("G", 55), ("B", 62), ("D", 67)]));
+    }
+
+    #[test]
+    fn a_first_chord_opens_no_key_of_which_it_is_the_dominant() {
+        assert!(!opens_on("C", Mode::Major, &[("G", 55), ("B", 62), ("D", 67)]));
+    }
+
+    #[test]
+    fn a_first_chord_over_its_third_opens_no_key() {
+        assert!(!opens_on("G", Mode::Major, &[("B", 47), ("D", 62), ("G", 67)]));
+    }
+
+    #[test]
+    fn a_first_chord_without_its_third_opens_no_key() {
+        assert!(!opens_on("G", Mode::Major, &[("G", 55), ("D", 62)]));
+    }
 
     fn triad(root: &str, quality: Quality) -> Chord {
         Chord::new(tpc_from_name(root).unwrap(), quality)

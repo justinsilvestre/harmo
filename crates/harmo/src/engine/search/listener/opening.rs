@@ -1,11 +1,12 @@
 //! The key at the opening (docs/design/listener-state.md, "The key at the opening"): while no sign has settled a
-//! history's key, a note outside the key's scale rules it out (`rules::key::opening`), and a sign of one key
-//! settles the opening reading on it, so that the other opening keys heard over the same chords leave play.
+//! history's key, a note outside the key's scale rules it out (`rules::key::opening`), unless the music opened on the
+//! key's tonic, and a sign of one key settles the opening reading on it, so that the other opening keys heard over the
+//! same chords leave play.
 
 use super::state::ListenerState;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
-use crate::rules::key::opening::rules_out_at;
+use crate::rules::key::opening::{opens_on_tonic, rules_out_at};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
@@ -51,7 +52,7 @@ pub fn rule_out(
     let mut kept = Vec::with_capacity(stated.len());
     for mut s in stated {
         let is_settled = settled.contains(&s.1.0.play.established);
-        if !undone && !fits(&s) {
+        if !undone && !fits(&s) && !opens_on_tonic(s.1.0.play.established, slices) {
             ruled.by_scale += 1;
             super::trace::note(&s.0, super::trace::Fate::OpeningScale);
             super::trace::opening_out(s.1.0.play.established, slice);

@@ -90,6 +90,14 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(31) => {
             "the rule that readings are offered from every interpretation that continues to the point of judgement"
         }
+        Basis::Decision(49) => {
+            "the rule that a chord may lack a member where no other accounts for the notes sounding"
+        }
+        Basis::Decision(50) => "the rule that three or more notes outside a chord are a harmony",
+        Basis::Decision(51) => {
+            "the rule that at the start, the possible keys are those whose scale holds the notes so far, and the key whose \
+             tonic opened the music"
+        }
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -140,9 +148,10 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::chord::enters",
         ),
         Fate::OpeningScale => condition(
-            "while no sign has settled the key, a key is possible only while its scale holds every note so far",
-            Decision(4),
-            Some("Temperley 2001, pp. 169, 181"),
+            "while no sign has settled the key, a key is possible only while its scale holds every note so far, unless the \
+             music opened on its tonic",
+            Decision(51),
+            Some("Temperley 2001, pp. 169, 181; Caplin p. 7"),
             "listener::opening",
         ),
         Fate::OpeningSettled => condition(
@@ -399,9 +408,10 @@ pub fn of_settle(way: Option<Settle>) -> Condition {
 
 /// Before any sign, the key is one of those whose scale holds the notes heard so far.
 pub const OPENING_READING: Condition = condition(
-    "until a sign settles the key, the possible keys are those whose scale holds every note so far",
-    Basis::Decision(4),
-    Some("Temperley 2001, pp. 169, 181"),
+    "until a sign settles the key, the possible keys are those whose scale holds every note so far, or whose tonic opened \
+     the music",
+    Basis::Decision(51),
+    Some("Temperley 2001, pp. 169, 181; Caplin p. 7"),
     "listener::opening",
 );
 
