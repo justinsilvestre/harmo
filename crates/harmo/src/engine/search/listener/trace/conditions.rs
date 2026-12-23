@@ -98,6 +98,8 @@ pub const fn rule_name(basis: Basis) -> &'static str {
             "the rule that at the start, the possible keys are those whose scale holds the notes so far, and the key whose \
              tonic opened the music"
         }
+        Basis::Decision(52) => "the rule that a broken chord keeps the bass that led it",
+        Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -572,6 +574,24 @@ pub const HARMONY_OF_THEIR_OWN: Condition = condition(
     Basis::Decision(50),
     Some("Temperley 2001, p. 161; B&S p. 285"),
     "offer::pool::add_harmonies_outside",
+);
+
+/// A reading is offered over the bass that led its chord, though another member of the chord sounds lowest at the moment.
+pub const LED_BY_BASS: Condition = condition(
+    "while a chord lasts it is heard over its lowest bass, if that was struck on as strong a beat as any of its basses, though \
+     its other notes sound lowest later, unless the notes sounding then state a whole chord",
+    Basis::Decision(52),
+    Some("KPA pp. 115, 134"),
+    "offer::pool::chord_bass",
+);
+
+/// A reading is left out as an inversion that only a note of a broken chord makes.
+pub const FIGURE_NOTE: Condition = condition(
+    "a note of a broken chord struck alone and off the beat is no part of the bass line, so it makes no inversion of a chord \
+     that is offered over its lowest bass",
+    Basis::Decision(53),
+    Some("KPA p. 115"),
+    "offer::pool::over_figure_notes",
 );
 
 /// Where the notes bear out no reading of the moment, every reading whose key is in play is offered.

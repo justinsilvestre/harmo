@@ -1539,6 +1539,14 @@ fn offer_clause(
             ),
             words::stated(c::LEFT_OPEN),
         ),
+        Some(true) if is_led_by_bass(record) => (
+            format!(
+                "its chord still lasts over {}, the lowest bass it has had, struck on as strong a beat as any since, though that \
+                 note no longer sounds lowest at {at}",
+                words::pitch(label.bass())
+            ),
+            words::stated(c::LED_BY_BASS),
+        ),
         Some(false) => (
             format!(
                 "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
@@ -1570,6 +1578,13 @@ fn offer_clause(
             ("it is the other answer to a question the music leaves open".to_string(), c::of_offer_step(step))
         }
     }
+}
+
+/// Whether the reading is offered over the bass that led its chord, which is not the bass heard at the moment.
+fn is_led_by_bass(record: &Record) -> bool {
+    let stands = |spans: &[(usize, usize, bool, bool)]| spans.iter().any(|span| span.2 && span.3);
+    let mut entries = record.offer_entries.iter().filter(|entry| entry.label == record.target.reading);
+    entries.any(|entry| entry.is_led_by_bass && stands(&entry.spans))
 }
 
 /// Where the notes that identify the reading's chord sound, as the offering judged it: at the moment's slice where they
@@ -1857,6 +1872,7 @@ fn offered_reading(
             quiet.push(match record.and_then(|r| r.any_borne_out) {
                 _ if record.is_some_and(is_left_open) => c::LEFT_OPEN,
                 Some(false) => c::NONE_BORNE_OUT,
+                Some(true) if record.is_some_and(is_led_by_bass) => c::LED_BY_BASS,
                 _ => c::BORNE_OUT,
             });
             clauses.push(held.unwrap_or_else(|| format!("still offered{at}")));
@@ -2011,6 +2027,14 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
                      of it, and the notes state another chord"
                 ),
                 c::HARMONY_OF_THEIR_OWN,
+            ),
+            Why::FigureNote => (
+                format!(
+                    "its bass, the {note} struck at {}, is only a note of a broken chord, struck alone and off the beat, and the \
+                     same chord is offered over the lowest bass it has had",
+                    music.place(stray.onset)
+                ),
+                c::FIGURE_NOTE,
             ),
         };
     }

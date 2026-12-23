@@ -3,7 +3,7 @@
 
 use crate::pitch::{Tpc, pitch_class};
 use crate::score::slicing::SliceNote;
-use crate::theory::chord::{Chord, Quality};
+use crate::theory::chord::{Chord, QUALITIES, Quality};
 
 /// How many notes outside a chord, sounding together, are heard as a harmony of their own: "when three or more
 /// ornamental tones are combined, there is a strong tendency to hear them as a harmony" (Temperley 2001, p. 161).
@@ -25,6 +25,12 @@ pub fn state(notes: &[SliceNote], chord: Chord) -> bool {
     let members = members_sounding(notes, chord);
     holds_every_note(notes, chord)
         && (0..chord.members().count()).all(|member| member == FIFTH || members.contains(&member))
+}
+
+/// Reports whether three or more pitches sound that together state a chord, whichever it is.
+pub fn state_a_whole_chord(notes: &[SliceNote]) -> bool {
+    let on = |root: Tpc| QUALITIES.iter().any(|&quality| state(notes, Chord::new(root, quality)));
+    count_pitches(notes) >= 3 && notes.iter().any(|note| on(note.tpc))
 }
 
 /// Reports whether the notes sounding leave a chord over a bass open, though members of it may be silent. Every note is a
@@ -55,10 +61,13 @@ pub fn leave_open(notes: &[SliceNote], chord: Chord, bass: Tpc) -> bool {
 /// Returns one of the notes given, all outside a chord, where they are so many different pitches that they are heard as a
 /// harmony of their own.
 pub fn harmony_of_their_own(outside: &[SliceNote]) -> Option<SliceNote> {
-    let mut pitches: Vec<u8> = outside.iter().map(|note| pitch_class(note.tpc)).collect();
-    pitches.sort_unstable();
-    pitches.dedup();
-    outside.first().filter(|_| pitches.len() >= HARMONY_OF_THEIR_OWN).copied()
+    outside.first().filter(|_| count_pitches(outside) >= HARMONY_OF_THEIR_OWN).copied()
+}
+
+/// How many different pitch classes the notes hold.
+fn count_pitches(notes: &[SliceNote]) -> usize {
+    let classes = notes.iter().fold(0u16, |set, note| set | 1 << pitch_class(note.tpc));
+    classes.count_ones() as usize
 }
 
 /// Returns the members of the chord that sound, by their place from the root, each once.
