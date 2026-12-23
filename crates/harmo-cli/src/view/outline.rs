@@ -2,12 +2,10 @@
 //! and its notes and tempos, which the viewer uses to play it.
 
 use super::tempo::Tempo;
-use harmo::score::meter::beat_length;
+use harmo::score::meter::{beat_length, first_position};
 use harmo::score::model::{Measure, Offset, Score};
 use roxmltree::{Document, ParsingOptions};
 use serde::Serialize;
-
-const EPSILON: f64 = 1e-6;
 
 #[derive(Serialize, Debug, PartialEq)]
 pub struct ScoreOutline {
@@ -45,31 +43,12 @@ fn outline_notes(score: &Score) -> Vec<(Offset, Offset, i32)> {
 
 fn outline_measure(measures: &[Measure], index: usize, measure: &Measure) -> OutlineMeasure {
     let beat_length = beat_length(measure);
-    let first_beat = if is_pickup(measures, index) { 1.0 + shortfall(measure) / beat_length } else { 1.0 };
     OutlineMeasure {
         number: measure.number.clone(),
         start: measure.start,
         duration: measure.duration,
         beat_length,
-        first_beat,
-    }
-}
-
-/// How far a measure falls short of the length its time signature gives.
-fn shortfall(measure: &Measure) -> Offset {
-    (measure.nominal_duration() - measure.duration).max(0.0)
-}
-
-/// Reports whether a short measure lacks its beginning: the first measure of the piece,
-/// or one that completes the short measure before it, as after a repeat sign within a bar.
-fn is_pickup(measures: &[Measure], index: usize) -> bool {
-    let measure = &measures[index];
-    if shortfall(measure) < EPSILON {
-        return false;
-    }
-    match index.checked_sub(1).map(|previous| &measures[previous]) {
-        None => true,
-        Some(previous) => (shortfall(previous) - measure.duration).abs() < EPSILON,
+        first_beat: 1.0 + first_position(measures, index) / beat_length,
     }
 }
 

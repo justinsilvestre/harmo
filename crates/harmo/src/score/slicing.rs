@@ -1,6 +1,6 @@
 //! Cuts a score into "salami slices": maximal spans during which no note starts or stops.
 
-use super::meter::{levels_between, metric_level};
+use super::meter::{first_position, levels_between, metric_level};
 use super::model::{KeySignature, Measure, Note, Offset, Score};
 use crate::pitch::Tpc;
 use serde::Serialize;
@@ -159,13 +159,15 @@ fn mark_later_endings(slices: &mut [Slice], score: &Score) {
 
 /// The metric levels of the beats and parts of beats inside `window`, which no barline crosses.
 fn crossed(measures: &[Measure], window: &[Offset]) -> Vec<u8> {
-    let measure = measures.get(measure_at(measures, window[0]));
-    measure.map_or(vec![], |m| levels_between(m, window[0] - m.start, window[1] - m.start))
+    let index = measure_at(measures, window[0]);
+    let Some(measure) = measures.get(index) else { return vec![] };
+    let begins = measure.start - first_position(measures, index);
+    levels_between(measure, window[0] - begins, window[1] - begins)
 }
 
 fn level_at(measures: &[Measure], time: Offset) -> u8 {
     let index = measure_at(measures, time);
-    measures.get(index).map_or(0, |m| metric_level(m, time - m.start))
+    measures.get(index).map_or(0, |m| metric_level(m, time - m.start + first_position(measures, index)))
 }
 
 /// Returns the index of the measure containing a time.

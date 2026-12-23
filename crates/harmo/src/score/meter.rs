@@ -6,30 +6,8 @@ const EPSILON: f64 = 1e-6;
 
 /// The metric level of a position: 4 = downbeat, 3 = mid-measure beat in duple meters,
 /// 2 = other beats, 1 = beat subdivisions, 0 = anything weaker.
-/// A short measure is measured from its end, as a pickup is.
-pub fn metric_level(measure: &Measure, offset_in_measure: Offset) -> u8 {
-    level_of_position(measure, effective_position(measure, offset_in_measure))
-}
-
-/// The metric levels of the beats and of the parts of beats (level 1 and above) that lie between two positions of a
-/// measure, both left out, in order.
-pub fn levels_between(measure: &Measure, from: Offset, to: Offset) -> Vec<u8> {
-    let (beat, _) = beat_unit(measure);
-    let part = if is_compound(measure) { beat / 3.0 } else { beat / 2.0 };
-    let (from, to) = (effective_position(measure, from), effective_position(measure, to));
-    let first = ((from + EPSILON) / part).floor() as i64 + 1;
-    (first..)
-        .map(|index| index as f64 * part)
-        .take_while(|&position| position < to - EPSILON)
-        .map(|position| level_of_position(measure, position))
-        .collect()
-}
-
-fn is_short(measure: &Measure) -> bool {
-    measure.nominal_duration() - measure.duration > EPSILON
-}
-
-fn level_of_position(measure: &Measure, position: Offset) -> u8 {
+/// The position counts from the start of the full measure (see `first_position`).
+pub fn metric_level(measure: &Measure, position: Offset) -> u8 {
     let (beat, beats) = beat_unit(measure);
     let subdivision = if is_compound(measure) { beat / 3.0 } else { beat / 2.0 };
     if is_multiple(position, measure.nominal_duration()) {
@@ -45,12 +23,43 @@ fn level_of_position(measure: &Measure, position: Offset) -> u8 {
     }
 }
 
-/// Measures positions in a pickup measure from the end, as if the measure were complete.
-fn effective_position(measure: &Measure, offset_in_measure: Offset) -> Offset {
-    match is_short(measure) {
-        true => offset_in_measure + measure.nominal_duration() - measure.duration,
-        false => offset_in_measure,
+/// The metric levels of the beats and of the parts of beats (level 1 and above) that lie between two positions of a
+/// full measure, both left out, in order.
+pub fn levels_between(measure: &Measure, from: Offset, to: Offset) -> Vec<u8> {
+    let (beat, _) = beat_unit(measure);
+    let part = if is_compound(measure) { beat / 3.0 } else { beat / 2.0 };
+    let first = ((from + EPSILON) / part).floor() as i64 + 1;
+    (first..)
+        .map(|index| index as f64 * part)
+        .take_while(|&position| position < to - EPSILON)
+        .map(|position| metric_level(measure, position))
+        .collect()
+}
+
+/// Returns the position in its full measure at which a measure begins: 0, or later for a pickup, which lacks the
+/// beginning of its measure.
+pub fn first_position(measures: &[Measure], index: usize) -> Offset {
+    if is_pickup(measures, index) { shortfall(&measures[index]) } else { 0.0 }
+}
+
+/// Reports whether a short measure lacks its beginning rather than its end: the first measure of the piece, or one that
+/// completes the short measure before it, as after a repeat sign within a measure. A measure cut short to complete a
+/// pickup, as the last one often is, begins on its downbeat: "Taken together, the incomplete first and last measures add
+/// up to one complete measure" (Burstein and Straus 2016, p. 37).
+fn is_pickup(measures: &[Measure], index: usize) -> bool {
+    if shortfall(&measures[index]) < EPSILON {
+        return false;
     }
+    let before = measures[..index].iter().rposition(|measure| measure.duration > EPSILON);
+    before.is_none_or(|before| {
+        let is_completed = (shortfall(&measures[before]) - measures[index].duration).abs() < EPSILON;
+        is_completed && !is_pickup(measures, before)
+    })
+}
+
+/// How far a measure falls short of the length its time signature gives.
+fn shortfall(measure: &Measure) -> Offset {
+    (measure.nominal_duration() - measure.duration).max(0.0)
 }
 
 fn is_compound(measure: &Measure) -> bool {
