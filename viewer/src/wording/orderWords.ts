@@ -187,9 +187,13 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const isPedal = sixFours.map((standing) => !!standing?.is_pedal);
   // A pedal six-four does not come later, so it counts with the chords that are no six-four.
   const isSixFour = sixFours.map((standing) => !!standing?.is_six_four && !standing.is_pedal);
-  const inverted = sixFourSentence(input, count, alikeSoFar, missing, isSixFour, isPedal);
+  const isSixThree = sixFours.map((standing) => !!standing?.is_apparent_six_three);
+  const isUnstable = isSixFour.map((is, offer) => is || isSixThree[offer]!);
+  const decided = decidedByStability(input, count, alikeSoFar, missing, isUnstable);
+  const inverted = sixFourSentence(input, decided, isSixFour, isPedal);
+  const sixThrees = sixThreeSentence(input, decided, isSixThree);
   // Readings that neither these nor the position of their chord tells apart.
-  const alikeInPosition = alikeSoFar.map((alike, offer) => `${alike}|${isSixFour[offer]}`);
+  const alikeInPosition = alikeSoFar.map((alike, offer) => `${alike}|${isUnstable[offer]}`);
   const essential = input.offers.map((offer) =>
     offer.order?.find((s) => s.comparison === ESSENTIAL_NOTES),
   );
@@ -257,6 +261,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     ...(convinced ? [convinced] : []),
     ...(completed ? [completed] : []),
     ...(inverted ? [inverted] : []),
+    ...(sixThrees ? [sixThrees] : []),
     ...(essentials ? [essentials] : []),
     ...(near ? [near] : []),
     ...(bassed ? [bassed] : []),
@@ -651,30 +656,38 @@ function completeSentence(
   };
 }
 
+/** The readings that take in as many notes in the same key as another, with as many of their chord's notes sounding, and
+ * differ from it in whether their chord is one that comes later for its position (`order.six_four`). */
+function decidedByStability(
+  input: ExplanationInput,
+  count: (offer: number) => string,
+  alikeSoFar: string[],
+  missing: string[][],
+  isUnstable: boolean[],
+): number[] {
+  const isDecided = (offer: number) =>
+    input.offers.some(
+      (_, other) =>
+        isUnstable[other] !== isUnstable[offer] &&
+        count(other) === count(offer) &&
+        alikeSoFar[other] === alikeSoFar[offer] &&
+        missing[other]!.length === missing[offer]!.length,
+    );
+  return input.offers.map((_, offer) => offer).filter(isDecided);
+}
+
 /**
- * Where readings that take in as many notes in the same key, with as many of their chord's notes sounding, differ in
- * whether their chord is a six-four, says that those come later: "Among readings that take in as many notes in the
- * same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G."
+ * Where a six-four comes later among `offers` (`decidedByStability`), says so: "Among readings that take in as many notes in
+ * the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G."
  * Of a pedal six-four among them it says why it does not: "IV⁶₄ in G does not, since it is a pedal six-four: its bass
  * stays from a triad in root position on the same note."
  */
 function sixFourSentence(
   input: ExplanationInput,
-  count: (offer: number) => string,
-  alikeSoFar: string[],
-  missing: string[][],
+  offers: number[],
   isSixFour: boolean[],
   isPedal: boolean[],
 ): Sentence | null {
-  const isDecided = (offer: number) =>
-    input.offers.some(
-      (_, other) =>
-        isSixFour[other] !== isSixFour[offer] &&
-        count(other) === count(offer) &&
-        alikeSoFar[other] === alikeSoFar[offer] &&
-        missing[other]!.length === missing[offer]!.length,
-    );
-  const offers = input.offers.map((_, offer) => offer).filter(isDecided);
   const later = offers.filter((offer) => isSixFour[offer]);
   if (later.length === 0) return null;
   const namesOf = (listed: number[]) =>
@@ -689,6 +702,26 @@ function sixFourSentence(
   return {
     text: `Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: ${listWords(names.length > NAMED ? namedAndCounted(names) : names)}.${kept}`,
     sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: SIX_FOUR })),
+    notes: [],
+    why: principle ? { ...principle, rule: SIX_FOUR } : undefined,
+  };
+}
+
+/** Where a six-three over the fifth degree or the tonic comes later among `offers` (`decidedByStability`), says that it comes
+ * as late as a six-four: "Among readings that take in as many notes in the same key, with as
+ * many of their chord's notes sounding, iii⁶ in G comes as late as a six-four." */
+function sixThreeSentence(
+  input: ExplanationInput,
+  offers: number[],
+  isSixThree: boolean[],
+): Sentence | null {
+  const later = offers.filter((offer) => isSixThree[offer]);
+  if (later.length === 0) return null;
+  const names = later.map((offer) => readingName(input.offers[offer]!.reading));
+  const principle = input.principle?.(SIX_FOUR, "apparent_six_three");
+  return {
+    text: `Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, ${listWords(names.length > NAMED ? namedAndCounted(names) : names)} ${later.length === 1 ? "comes" : "come"} as late as a six-four.`,
+    sources: later.map((offer) => ({ kind: "order" as const, offer, comparison: SIX_FOUR })),
     notes: [],
     why: principle ? { ...principle, rule: SIX_FOUR } : undefined,
   };

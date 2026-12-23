@@ -295,6 +295,18 @@ test("says that a pedal six-four does not come later where another six-four does
   expect(alike.some((text) => text.includes("six-four"))).toBe(false);
 });
 
+test("says that a six-three over the fifth degree comes as late as a six-four", () => {
+  const iii6 = positioned("iii6");
+  iii6.order!.at(-1)!.is_apparent_six_three = true;
+  const texts = textsOf([positioned("V"), positioned("I64", true), iii6]);
+  expect(texts.slice(2, 4)).toEqual([
+    "Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G.",
+    "Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, iii⁶ in G comes as late as a six-four.",
+  ]);
+  const alike = textsOf([positioned("I64", true), iii6]);
+  expect(alike.some((text) => text.includes("six-four"))).toBe(false);
+});
+
 /** An offer of `figure` in C alike on all but which of D, F and A, the notes left without the passing C, it leaves outside. */
 function leaving(figure: string, found: Partial<Standing>): JointOffer {
   return offer("C", figure, {

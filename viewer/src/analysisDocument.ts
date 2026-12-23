@@ -304,6 +304,9 @@ export interface Standing {
   is_six_four?: boolean;
   /** `order.six_four`: whether that six-four is a pedal one, over a bass that stays from a triad in root position. */
   is_pedal?: boolean;
+  /** `order.six_four`: whether the reading's chord is a triad in first inversion over the fifth degree or the tonic that the
+   * notes do not set apart from the six-four over the same bass; if so, it comes as late as a six-four. */
+  is_apparent_six_three?: boolean;
   /** `order.key_fit`: how well the reading's key fits the music heard, the likelier the higher. */
   fit?: number;
   /** `order.key_fit`: how many of the 24 keys come before the reading's; this decides. */
