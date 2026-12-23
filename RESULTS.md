@@ -18,7 +18,7 @@ The first three groups are acceptable.
 
 | | Right | Written differently | Defensible | Tendency | Unexplained |
 |---|---:|---:|---:|---:|---:|
-| The best of the readings it offers as it hears each moment, 14.3 on average | 76% | 1% | 14% | 0% | 9% |
+| The best of the readings it offers as it hears each moment, 14.3 on average | 76% | 1% | 14% | 0% | 8% |
 | The best of the readings it still offers two bars later, 11.2 on average | 77% | 1% | 14% | 0% | 8% |
 | Every reading it still offers two bars later | 7% | 0% | 16% | 2% | 75% |
 
@@ -28,11 +28,11 @@ These are the 975 pieces we develop on. On 60 pieces held back for testing, the 
 
 ## Where it is weak
 
-- **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** Two bars after a moment, none of its readings has an acceptable chord for 5.9% of the music, and none has an acceptable key for 2.3%.
+- **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** Two bars after a moment, none of its readings has an acceptable chord for 5.8% of the music, and none has an acceptable key for 2.3%.
 - **Some of the readings it offers are poor.** Of every reading it still offers two bars later, 75% are unexplained, which matters if a student is shown them as plausible.
 - **It drops most of its readings within two bars.** Two quarter notes after a moment, it offers 14.3 readings of it on average; two bars later, 11.2.
 - **Where two experts disagree, it often offers only one of their readings.** On the 150 pieces with two analyses, where the experts differ, it offers both their keys for 83% of the music, both their chords for 38%, and both whole labels for 43%.
-- **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it still offers two bars later is right or written differently for 84.0% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 88.8%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
+- **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it still offers two bars later is right or written differently for 84.1% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 88.8%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 87% of these moments, against 92% elsewhere.
 
 ## How these figures are made
