@@ -196,3 +196,16 @@ fn a_diminished_chord_on_the_tonic_completes_no_cadence() {
     let segments = [segment("C", "G", 0), altered(segment("C", "C", 1), Quality::Diminished, "C")];
     assert_eq!(through(&segments, &slices(&[4; 2])).held.cadence, None);
 }
+
+#[test]
+fn an_arrival_from_the_old_keys_applied_dominant_confirms_the_new_key() {
+    let applied = segment("C", "D", 1);
+    let function = Function { tonicized: Some(key("G")), ..applied.function };
+    let segments = [
+        altered(segment("C", "A", 0), Quality::Minor, "A"),
+        KeySegment { function, ..applied },
+        segment("G", "G", 2),
+    ];
+    let held = through(&segments, &slices(&[4; 4])).held;
+    assert_eq!((held.key, held.cadence.map(|arrival| arrival.at)), (key("G"), Some(2)));
+}

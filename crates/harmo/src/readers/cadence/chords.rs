@@ -11,7 +11,7 @@ use crate::theory::key::{Degree, Key};
 /// A major third above a pitch, on the line of fifths.
 pub(super) const MAJOR_THIRD: Tpc = 4;
 /// A minor seventh above a pitch, on the line of fifths.
-const MINOR_SEVENTH: Tpc = -2;
+pub(super) const MINOR_SEVENTH: Tpc = -2;
 
 /// Returns the key of which the segment is a cadential dominant: a root-position major triad or
 /// dominant seventh chord on the key's fifth degree, not heard as an applied chord. Its position is that of the

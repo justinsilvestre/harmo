@@ -15,7 +15,12 @@ pub const CADENTIAL_DOMINANT: ReaderRule = ReaderRule {
               in the bass, leaving out the notes of the melody alone and a seventh that the bass passes \
               through after the root. Where the dominant, with its third, first sounds in inversion, a later \
               root may only embellish it, and where later bass notes lie only above a root struck before, \
-              they may fill in a broken chord over it; there the bass that the chord is heard over decides.",
+              they may fill in a broken chord over it; there the bass that the chord is heard over decides. \
+              The dominant of the old key's dominant (V/V) also counts, as the dominant of the major key in \
+              which the music arrives, where its arrival could end a phrase as a half cadence of the old \
+              key: a major triad in root position, with no seventh sounding as it arrives, on a strong \
+              enough beat, which within what is heard neither gains a seventh nor goes on to the old tonic. \
+              The one arrival is then heard in both ways.",
     citations: &[
         Citation {
             source: CAPLIN_2024,
@@ -24,6 +29,10 @@ pub const CADENTIAL_DOMINANT: ReaderRule = ReaderRule {
         Citation {
             source: CAPLIN_2024,
             locator: "pp. 179–180 (where the dominant begins inverted, a later root embellishes it and makes no cadence)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "pp. 121–122 (the reinterpreted half cadence: a perfect cadence in the dominant key, whose dominant is in root position, heard afterwards as a kind of half cadence in the old key)",
         },
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -170,7 +179,8 @@ pub const APPROACH_IN_KEY: ReaderRule = ReaderRule {
     summary: "A cadential progression lies in the key it confirms, so the chord heard before its dominant \
               (and before the dominant's cadential six-four) belongs to the dominant's key. A dominant \
               reached straight from a chord of another key is where the reading changes key, not the \
-              penultimate chord of a cadence.",
+              penultimate chord of a cadence. Where the reading changes key only as the dominant's tonic \
+              arrives, the chord before the dominant belongs to the new key if all its notes lie in its scale.",
     citations: &[Citation {
         source: CAPLIN_2024,
         locator: "pp. 22–23 (a cadential progression makes a tonality certain by its harmonic functions in that key; its dominant is often introduced by an initial tonic and a pre-dominant)",

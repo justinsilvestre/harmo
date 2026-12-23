@@ -2,12 +2,12 @@
 
 use super::CadenceKind;
 use super::chords::{
-    begins_alone, cadential_dominant_key, is_cadential_six_four, is_perfect, is_root_triad, settled,
-    submediant,
+    MINOR_SEVENTH, begins_alone, cadential_dominant_key, dominant as dominant_of, is_cadential_six_four,
+    is_perfect, is_root_triad, settled, submediant,
 };
 use super::half::{closing_dominant, half};
 use super::judgment::{Judgment, Role};
-use super::meter::authentic_meter;
+use super::meter::{authentic_meter, is_strong_arrival};
 use super::reader::Arrival;
 use super::restatement::{begins_restatement, ends_under_fermata};
 use super::rules::{
@@ -16,14 +16,15 @@ use super::rules::{
 };
 use super::standing::stands_on_dominant;
 use super::trace::describe;
-use crate::engine::model::KeySegment;
+use crate::engine::model::{Function, KeySegment};
 use crate::readers::Finding;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Quality;
-use crate::theory::key::Key;
+use crate::theory::diatonic::is_diatonic;
+use crate::theory::key::{Key, Mode};
 
-/// How far past an arrival the listener hears a fermata end, in quarter notes.
-const HEARD_AHEAD: f64 = 2.0;
+/// How far past an arrival the listener hears what follows it, such as the end of a fermata, in quarter notes.
+pub(crate) const HEARD_AHEAD: f64 = 2.0;
 
 /// What `cadence.lone_arrival` finds of a chord after a dominant triad that sounds as a single voice.
 pub(super) const LONE_BEGINNING: &str = "a single voice, one note at a time, which begins the next group";
@@ -75,10 +76,12 @@ fn authentic_or_deceptive(
     before: &[KeySegment],
 ) -> Result<Judgment, Option<Finding>> {
     let (dominant, earlier) = before.split_last().ok_or(None)?;
-    let key = cadential_dominant_key(dominant, moment.slices).ok_or(None)?;
+    let own = cadential_dominant_key(dominant, moment.slices);
+    let new = own.is_none().then(|| key_arrived_in(moment, dominant, arrival)).flatten();
+    let key = own.or(new).ok_or(None)?;
     let dominant = &settled(dominant, moment.slices);
     let reject = |rule: &'static str, found: String| Err(Some(Finding::new(rule, found)));
-    let prolongs = |s: &&KeySegment| s.function.key == key && is_root_triad(s, key.tonic);
+    let prolongs = |s: &&KeySegment| (new.is_some() || s.function.key == key) && is_root_triad(s, key.tonic);
     if let Some(tonic) =
         earlier.last().filter(prolongs).filter(|_| !closes_under_fermata(moment, arrival, key))
     {
@@ -109,7 +112,8 @@ fn authentic_or_deceptive(
         [six_four] if is_cadential_six_four(six_four, key) => (None, Some(six_four)),
         _ => (earlier.last(), None),
     };
-    if let Some(approach) = preceding.filter(|s| s.function.key != key) {
+    let belongs = |s: &KeySegment| s.function.key == key || new.is_some() && is_diatonic(s.heard.chord, key);
+    if let Some(approach) = preceding.filter(|s| !belongs(s)) {
         return reject(APPROACH_IN_KEY.id, format!("the dominant approached from {}", describe(approach)));
     }
     let resolution = suspended_resolution(moment, arrival, key);
@@ -140,6 +144,31 @@ fn authentic_or_deceptive(
         key.name()
     );
     reject(AUTHENTIC_ARRIVAL.id, found)
+}
+
+/// Returns the key in which the music arrives where the dominant of the old key's dominant (V/V) moves to a tonic of
+/// its own, if the arrival could end a phrase as a half cadence of the old key: the same arrival is then heard as an
+/// authentic cadence in the new key. It could not where, within what is heard, it gains a seventh or goes on to the
+/// old key's tonic, and so is itself penultimate.
+fn key_arrived_in(moment: &Moment, dominant: &KeySegment, arrival: &KeySegment) -> Option<Key> {
+    let (old, new) = (dominant.function.key, dominant.function.tonicized?);
+    let named_in_new = KeySegment { function: Function::diatonic(arrival.function.key), ..*dominant };
+    let key = cadential_dominant_key(&named_in_new, moment.slices)?;
+    let arrives = &moment.slices[arrival.heard.start as usize];
+    let sounds_seventh =
+        arrives.notes.iter().any(|note| note.tpc == arrival.heard.chord.root + MINOR_SEVENTH);
+    let is_goal = arrival.heard.chord.quality == Quality::Major
+        && !sounds_seventh
+        && is_root_triad(arrival, dominant_of(old))
+        && is_strong_arrival(moment.slices, arrival, dominant);
+    let goes_on = |s: &KeySegment| {
+        let chord = s.heard.chord;
+        chord.root == dominant_of(old) && chord.quality == Quality::DominantSeventh
+            || is_root_triad(s, old.tonic)
+    };
+    let later = &moment.segments[moment.index + 1..];
+    let is_named_after_its_triad = key.tonic == new.tonic && key.mode == Mode::Major;
+    (is_named_after_its_triad && is_goal && !later.iter().any(goes_on)).then_some(key)
 }
 
 /// Returns the root-position tonic triad that follows the arrival within what is heard, when the arrival
