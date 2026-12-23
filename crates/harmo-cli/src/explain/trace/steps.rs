@@ -1526,7 +1526,19 @@ fn offer_clause(
 ) -> (String, Condition) {
     let label = &record.target.reading;
     let notes = identifying_notes(label);
+    let mut entries = record.offer_entries.iter().filter(|entry| entry.label == *label);
+    let is_left_open =
+        entries.any(|entry| entry.is_left_open && !entry.spans.iter().any(|span| span.2 && span.3));
     let (sound, condition) = match record.any_borne_out {
+        _ if is_left_open => (
+            format!(
+                "although its chord's bass and identifying notes, {}, have not all sounded, it holds every note sounding \
+                 at {at}, while every chord that the notes bear out there leaves out one that does not go on by step to a note \
+                 of that chord",
+                listed(&notes)
+            ),
+            words::stated(c::LEFT_OPEN),
+        ),
         Some(false) => (
             format!(
                 "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
@@ -1838,7 +1850,12 @@ fn offered_reading(
 
     match step {
         "held" | "past" => {
+            let is_left_open = |record: &Record| {
+                let mut entries = record.offer_entries.iter().filter(|entry| entry.label == *label);
+                entries.any(|entry| entry.is_left_open && !entry.spans.iter().any(|span| span.2 && span.3))
+            };
             quiet.push(match record.and_then(|r| r.any_borne_out) {
+                _ if record.is_some_and(is_left_open) => c::LEFT_OPEN,
                 Some(false) => c::NONE_BORNE_OUT,
                 _ => c::BORNE_OUT,
             });
@@ -1987,6 +2004,13 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
                      while the {note}, outside the chord, sounds with notes that speak for another chord"
                 ),
                 c::BESIDE_IMPLIED_VOICE,
+            ),
+            Why::HarmonyOfTheirOwn => (
+                format!(
+                    "three or more notes sounding, among them {note}, are outside its chord and do not go on by step to a note \
+                     of it, and the notes state another chord"
+                ),
+                c::HARMONY_OF_THEIR_OWN,
             ),
         };
     }

@@ -38,7 +38,7 @@ const STAYS: f64 = 1.0;
 /// A note that keeps a chord from being offered while it sounds.
 #[derive(Clone, Copy, Debug)]
 pub struct Stray {
-    /// The slice where it was struck, or for `Why::BesideImpliedVoice` the moment's.
+    /// The slice where it was struck, or for `Why::BesideImpliedVoice` and `Why::HarmonyOfTheirOwn` the moment's.
     pub onset: usize,
     pub note: SliceNote,
     pub why: Why,
@@ -53,6 +53,9 @@ pub enum Why {
     ChordNotSuggested,
     /// It sounds under a chord that goes on only through another note, in a voice the line implies.
     BesideImpliedVoice,
+    /// It is one of three or more notes outside the chord that do not resolve within it, where the notes state another
+    /// chord (decision 50).
+    HarmonyOfTheirOwn,
 }
 
 /// Returns the note sounding at slice `now` that keeps `chord`, begun at slice `start` and ending at slice `end`, from
@@ -108,9 +111,7 @@ fn stays_unresolved(slices: &[Slice], chord: Chord, (onset, note): (usize, &Slic
     let line = NoteLine::heard_by_listener(slices, onset, note, heard_until(slices));
     match line.next_at {
         Some((next, at)) => {
-            let resolves = matches!(line.departure(), Motion::Step(_))
-                && next <= end
-                && is_member(chord, &slices[next].notes[at]);
+            let resolves = is_step_to_member(slices, chord, &line, (next, at), end);
             slices[next].start - slice.start >= STAYS - 1e-6 && !resolves
         }
         None => line.departure() == Motion::Silence,
@@ -145,6 +146,32 @@ fn beside_implied_voice(
             outside().find(|other| pitch_class(other.tpc) != pitch_class(implied.tpc)).copied()
         })
     })
+}
+
+/// Returns the notes sounding at slice `now` outside a chord that lasts to slice `end` and that do not resolve within it:
+/// their lines do not go on by step to a member of the chord. A note that does embellishes the chord, whose "complete
+/// harmony might appear only when the embellishment resolves to the chord tone" (Burstein and Straus 2016, p. 285).
+/// `slices` are those heard by the report point.
+pub fn unresolved_notes(slices: &[Slice], chord: Chord, end: usize, now: usize) -> Vec<SliceNote> {
+    let resolves = |note: &SliceNote| {
+        let is_struck = |&at: &usize| holds_on(&slices[at], note, true);
+        let Some(onset) = (0..=now).rev().find(is_struck) else { return false };
+        let line = NoteLine::heard_by_listener(slices, onset, note, heard_until(slices));
+        line.next_at.is_some_and(|at| is_step_to_member(slices, chord, &line, at, end))
+    };
+    let outside = slices[now].notes.iter().filter(|note| !is_member(chord, note));
+    outside.filter(|note| !resolves(note)).copied().collect()
+}
+
+/// Reports whether a line goes by step to its next note, at `(slice, place)`, a member of a chord that lasts to slice `end`.
+fn is_step_to_member(
+    slices: &[Slice],
+    chord: Chord,
+    line: &NoteLine,
+    (next, at): (usize, usize),
+    end: usize,
+) -> bool {
+    matches!(line.departure(), Motion::Step(_)) && next <= end && is_member(chord, &slices[next].notes[at])
 }
 
 fn is_member(chord: Chord, note: &SliceNote) -> bool {
@@ -208,5 +235,10 @@ fn is_own_seventh(chord: Chord, note: &SliceNote) -> bool {
 
 /// Reports whether the slice holds a note on, struck before it.
 fn holds(slice: &Slice, note: &SliceNote) -> bool {
-    slice.notes.iter().any(|n| is_same_line(n, note) && n.midi == note.midi && !n.attacked)
+    holds_on(slice, note, false)
+}
+
+/// Reports whether a note's line sounds its pitch in the slice, struck there or, without `attacked`, held on from before.
+fn holds_on(slice: &Slice, note: &SliceNote, attacked: bool) -> bool {
+    slice.notes.iter().any(|n| is_same_line(n, note) && n.midi == note.midi && n.attacked == attacked)
 }

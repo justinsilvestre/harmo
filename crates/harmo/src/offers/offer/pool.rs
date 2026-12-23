@@ -6,18 +6,21 @@ use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::{MomentNotes, chord_span};
 use crate::offers::offer::common_chord::named_in;
-use crate::rules::chord::condition::stray::{Stray, stray_note};
+use crate::rules::chord::condition::stray::{Stray, Why, stray_note, unresolved_notes};
+use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::label::Label;
 pub use futures::{ChordEnd, Futures};
 pub use shared::SharedPools;
+use std::rc::Rc;
 use std::sync::Arc;
 
 pub mod futures;
 mod key_in_play;
 pub mod member_bass;
 mod shared;
+mod sounding;
 
 /// Whether diagnosis is on: `HARMO_OFFER_CLASSES` is set.
 fn diagnosing() -> bool {
@@ -57,6 +60,14 @@ fn strays(heard: &Heard, entries: &[Reading]) -> Vec<Vec<Option<Stray>>> {
     entries.iter().map(|entry| entry.spans.iter().map(|span| stray(entry.label, span)).collect()).collect()
 }
 
+/// Returns which spans of each reading the notes bear out (`borne`) and no note keeps from the moment (`strays`).
+fn without(borne: &[Vec<bool>], strays: &[Vec<Option<Stray>>]) -> Vec<Vec<bool>> {
+    let spans = |(borne, strays): (&Vec<bool>, &Vec<Option<Stray>>)| {
+        borne.iter().zip(strays).map(|(&borne, stray)| borne && stray.is_none()).collect()
+    };
+    borne.iter().zip(strays).map(spans).collect()
+}
+
 /// Returns the readings in which the histories whose own chord a note keeps from the moment (`stray_note`) hear the chord
 /// that the notes state there, each with its hypothesis. `borne` says which spans of each reading the notes bear out, and
 /// `unstrayed` which of those no such note rules out. The key heard does not rest on that one note, so the history goes on
@@ -75,15 +86,8 @@ fn named_in_keys_held(
         .map(|(entry, _)| entry.label)
         .collect();
     let sounding = &heard.slices()[heard.now()].notes;
-    let is_stated = |label: &Label| {
-        let chord = label.chord();
-        let members: Vec<Option<usize>> =
-            sounding.iter().map(|note| chord.member_index_enharmonic(note.tpc)).collect();
-        let identifying = (0..chord.members().count()).filter(|&member| member != 2);
-        !members.contains(&None) && identifying.into_iter().all(|member| members.contains(&Some(member)))
-    };
     let mut stated: Vec<Label> = Vec::new();
-    for label in standing.iter().filter(|label| is_stated(label)) {
+    for label in standing.iter().filter(|label| sounding::state(sounding, label.chord())) {
         if !stated.contains(label) {
             stated.push(*label);
         }
@@ -102,6 +106,73 @@ fn named_in_keys_held(
         }
     }
     named
+}
+
+/// For each span of a reading, the notes sounding at the moment outside its chord that do not resolve within it
+/// (`unresolved_notes`).
+type Unresolved = Vec<Rc<[SliceNote]>>;
+
+/// Returns the notes that each reading leaves unresolved.
+fn unresolved(heard: &Heard, entries: &[Reading]) -> Vec<Unresolved> {
+    let slices = &heard.slices()[..=heard.last()];
+    let mut found: FastHashMap<(usize, Chord), Rc<[SliceNote]>> = FastHashMap::default();
+    let mut notes = |chord: Chord, end: usize| {
+        let notes = found.entry((end, chord));
+        notes.or_insert_with(|| unresolved_notes(slices, chord, end, heard.now()).into()).clone()
+    };
+    let mut of_entry =
+        |entry: &Reading| entry.spans.iter().map(|span| notes(entry.label.chord(), span.end)).collect();
+    entries.iter().map(&mut of_entry).collect()
+}
+
+/// Adds to `strays` the readings whose chord leaves three or more pitches sounding outside it that do not resolve within it
+/// (`unresolved`), where the notes state the chord of a reading that stands: "when three or more ornamental tones are
+/// combined, there is a strong tendency to hear them as a harmony" (Temperley 2001, p. 161). `standing` says which spans of
+/// each reading stand.
+fn add_harmonies_outside(
+    heard: &Heard,
+    (entries, unresolved): (&[Reading], &[Unresolved]),
+    standing: &[Vec<bool>],
+    strays: &mut [Vec<Option<Stray>>],
+) {
+    let notes = &heard.slices()[heard.now()].notes;
+    let is_stated = |(entry, spans): (&Reading, &Vec<bool>)| {
+        spans.contains(&true) && sounding::state(notes, entry.label.chord())
+    };
+    if !entries.iter().zip(standing).any(is_stated) {
+        return;
+    }
+    for (stray, outside) in strays.iter_mut().flatten().zip(unresolved.iter().flatten()) {
+        let note = sounding::harmony_of_their_own(outside);
+        *stray = stray.or(note.map(|note| Stray { onset: heard.now(), note, why: Why::HarmonyOfTheirOwn }));
+    }
+}
+
+/// Returns, for each span of each reading, whether the chord is one the notes sounding at the moment leave open
+/// (`sounding::leave_open`), where every reading that stands leaves one of those notes outside its chord that does not
+/// resolve within it (`unresolved`). Such readings do not account for the moment, so they do not tell against a chord that
+/// holds all of its notes, though a member that identifies it is silent: there is "always a preference for considering
+/// events as chord-tones rather than ornamental dissonances" (Temperley 2001, p. 153). Its key must be in play, its bass
+/// heard, and no note keep it from the moment.
+fn left_open(
+    (heard, notes): (&Heard, &MomentNotes),
+    (entries, unresolved): (&[Reading], &[Unresolved]),
+    (standing, in_play): (&[Vec<bool>], &[Vec<bool>]),
+    strays: &[Vec<Option<Stray>>],
+) -> Vec<Vec<bool>> {
+    let sounding = &heard.slices()[heard.now()].notes;
+    let mut spans = standing.iter().flatten().zip(unresolved.iter().flatten());
+    let is_accounted_for = spans.any(|(&stands, unresolved)| stands && unresolved.is_empty());
+    let is_open = |entry: &Reading, (span, (&in_play, stray)): (&Span, (&bool, &Option<Stray>))| {
+        in_play && stray.is_none() && notes.is_bass_borne_out(heard, &entry.label, span.start)
+    };
+    let of_entry = |((entry, in_play), strays): ((&Reading, &Vec<bool>), &Vec<Option<Stray>>)| {
+        let label = &entry.label;
+        let is_candidate = !is_accounted_for && sounding::leave_open(sounding, label.chord(), label.bass());
+        let spans = entry.spans.iter().zip(in_play.iter().zip(strays));
+        spans.map(|span| is_candidate && is_open(entry, span)).collect()
+    };
+    entries.iter().zip(in_play).zip(strays).map(of_entry).collect()
 }
 
 /// The hypotheses from which readings are offered for a moment, each with the reading it gives the moment, in the
@@ -238,7 +309,8 @@ impl OfferPool {
     /// Where the notes bear out no reading of the moment, they tell none apart, and none is left out by them.
     /// Nor does a reading stand where a note sounding at the moment, struck under its chord and outside it, speaks for
     /// another chord (`stray_note`), unless that would leave no reading that the notes bear out. Its history goes on, and
-    /// hears in its key the chord that the notes state there (`named_in_keys_held`).
+    /// hears in its key the chord that the notes state there (`named_in_keys_held`). Where none that stands
+    /// accounts for the notes of the moment, the chords that those notes leave open stand beside them (`left_open`).
     /// A reading whose key is not in play by the report point is a common chord named before a sign that has not come
     /// (`key_in_play`; decision 6), and is left out as well; with futures, the key must be in play
     /// on a future along which the chord is borne out, not on another.
@@ -269,11 +341,10 @@ impl OfferPool {
                     .collect()
             })
             .collect();
-        let strays = strays(heard, &entries);
-        let without = |(borne, strays): (&Vec<bool>, &Vec<Option<Stray>>)| -> Vec<bool> {
-            borne.iter().zip(strays).map(|(&borne, stray)| borne && stray.is_none()).collect()
-        };
-        let unstrayed: Vec<Vec<bool>> = borne.iter().zip(&strays).map(without).collect();
+        let mut strays = strays(heard, &entries);
+        let unresolved = unresolved(heard, &entries);
+        add_harmonies_outside(heard, (&entries, &unresolved), &without(&borne, &strays), &mut strays);
+        let unstrayed = without(&borne, &strays);
         let strays_tell = unstrayed.iter().flatten().any(|&stands| stands);
         let named = match strays_tell {
             true => named_in_keys_held(heard, &entries, (&borne, &unstrayed)),
@@ -282,8 +353,9 @@ impl OfferPool {
         let borne = if strays_tell { unstrayed } else { borne };
         let any_borne_out = borne.iter().flatten().any(|&borne| borne);
         self.none_borne_out = !any_borne_out;
+        let open = left_open((heard, &notes), (&entries, &unresolved), (&borne, &in_play), &strays);
         if crate::engine::search::listener::trace::is_on() {
-            for ((entry, in_play), strays) in entries.iter().zip(&in_play).zip(&strays) {
+            for (((entry, in_play), strays), open) in entries.iter().zip(&in_play).zip(&strays).zip(&open) {
                 let span = |(span, &in_play): (&Span, &bool)| {
                     (span.start, span.end, in_play, is_borne_out(entry.label, (span.start, span.end)))
                 };
@@ -294,13 +366,17 @@ impl OfferPool {
                     spans,
                     any_borne_out,
                     if strays_tell { strays.iter().flatten().next().copied() } else { None },
+                    any_borne_out && open.contains(&true),
                 );
             }
         }
         let mut kept: Vec<(KeyHypothesisId, Option<Label>)> = Vec::new();
         let mut members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>> = FastHashMap::default();
-        for ((entry, borne), in_play) in entries.iter().zip(borne).zip(in_play) {
-            let passes = if any_borne_out { borne } else { in_play };
+        for (((entry, borne), open), in_play) in entries.iter().zip(borne).zip(open).zip(in_play) {
+            let passes: Vec<bool> = match any_borne_out {
+                true => borne.iter().zip(open).map(|(&borne, open)| borne || open).collect(),
+                false => in_play,
+            };
             let passes_all = passes.clone();
             let along: Vec<u8> = entry
                 .spans
