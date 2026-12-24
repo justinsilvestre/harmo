@@ -156,6 +156,7 @@ pub(crate) mod tests {
             sounding: vec![0; frames],
             lowest: vec![None; frames],
             lowest_midi: vec![[u8::MAX; 12]; frames],
+            rising: vec![0; frames],
         };
         BenchPiece {
             id: "silence".into(),
@@ -207,9 +208,9 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn a_seventh_beside_the_experts_triad_is_defensible() {
+    fn a_triad_beside_the_experts_seventh_is_defensible() {
         let seventh = chord("C", "G", Quality::DominantSeventh);
-        let found = compare(&[label("G"), seventh], &[&[seventh], &[seventh]]);
+        let found = compare(&[seventh, label("G")], &[&[label("G")], &[label("G")]]);
         assert_eq!((found[0].verdict, found[0].reason), ("defensible", "seventh"));
     }
 
@@ -217,7 +218,8 @@ pub(crate) mod tests {
     fn the_best_reading_offered_after_the_first_gives_its_rank() {
         let seventh = chord("C", "G", Quality::DominantSeventh);
         let remote = chord("F#", "C#", Quality::Major);
-        let found = compare(&[label("G"), seventh], &[&[remote, seventh], &[remote, seventh]]);
+        let triad = label("G");
+        let found = compare(&[seventh, triad], &[&[remote, triad], &[remote, triad]]);
         assert_eq!(found[0].offered.as_ref().map(|offered| offered.rank), Some(1));
     }
 

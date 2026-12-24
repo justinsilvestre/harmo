@@ -249,9 +249,9 @@ fn a_rootless_dominant_needs_the_same_bass() {
 }
 
 #[test]
-fn a_root_position_dominant_with_its_root_silent_matches_any_leading_tone_inversion() {
+fn a_root_position_dominant_with_its_root_silent_does_not_match_the_leading_tone_triad() {
     let sounding = pitch_classes(&["D", "F", "B"]);
-    assert!(is_rootless_dominant(&label("C", None, V7, "G"), &label("C", None, VIIO, "D"), sounding));
+    assert!(!is_rootless_dominant(&label("C", None, V7, "G"), &label("C", None, VIIO, "D"), sounding));
 }
 
 #[test]

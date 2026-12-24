@@ -25,17 +25,13 @@ fn sounds() -> FrameSounds {
         sounding: vec![mask; 4],
         lowest: vec![Some(pitch_class(tpc_from_name("G").unwrap())); 4],
         lowest_midi: vec![[u8::MAX; 12]; 4],
+        rising: vec![0; 4],
     }
 }
 
 /// Returns the category of the reading's chord at the first of four frames, each label held throughout,
 /// where the notes state a chord.
 fn category(expert: Label, reading: Label) -> Option<Category> {
-    category_in(expert, reading, false)
-}
-
-/// Returns the category as `category` does, where the notes state a chord or, if `thin`, none.
-fn category_in(expert: Label, reading: Label, thin: bool) -> Option<Category> {
     let sounds = sounds();
     let labels = vec![Some(expert); 4];
     let equivalents = ExpertEquivalents::new(&labels, &sounds);
@@ -50,7 +46,7 @@ fn category_in(expert: Label, reading: Label, thin: bool) -> Option<Category> {
     let expert_runs = LabelRuns::new(&labels);
     let reading_labels = vec![Some(reading); 4];
     let reading = JudgedReading::new(&reading_labels);
-    let place = ChordPlace { sounds: &sounds, frame: 0, fit_at_frame: true, thin };
+    let place = ChordPlace { sounds: &sounds, frame: 0, fit_at_frame: true, thin: false };
     chord_category(
         &ExpertRuns { view: &view, runs: &expert_runs },
         &ReadingRuns { reading: &reading },
@@ -68,12 +64,6 @@ fn the_experts_chord_in_another_key_is_right() {
 fn another_chord_that_fits_the_notes_as_well_where_they_state_a_chord_is_unexplained() {
     let (expert, reading) = (label("C", "A", Quality::Minor), label("C", "G", Quality::Major));
     assert_eq!(category(expert, reading), Some(Category::Unexplained));
-}
-
-#[test]
-fn another_chord_that_fits_the_notes_as_well_where_they_state_none_is_defensible() {
-    let (expert, reading) = (label("C", "A", Quality::Minor), label("C", "G", Quality::Major));
-    assert_eq!(category_in(expert, reading, true), Some(Category::Defensible));
 }
 
 #[test]

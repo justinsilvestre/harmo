@@ -19,7 +19,7 @@ use crate::differences::key::split::is_identical_chord;
 use crate::equivalence::FrameSounds;
 use crate::equivalence::detail::{is_embellishing, is_supported};
 use crate::equivalence::six_four::is_dominant_of;
-use crate::practical::chord::{fits_as_well, is_dominant_pair, rests_on_fit};
+use crate::practical::chord::{allows_dominant, fits_as_well, is_dominant_pair, rests_on_fit};
 use crate::runner::BenchPiece;
 use crate::surface::fit::PcWeights;
 use harmo::engine::fast_hash::{FastHashMap, FastHashSet};
@@ -100,7 +100,7 @@ pub struct Asked<'a> {
 
 /// What a verdict takes from where a chord begins and ends (`practical::chord::chord_verdict`): two places alike in it
 /// give a label the same verdict.
-type Extent = (Vec<[bool; 2]>, [bool; 2]);
+type Extent = (Vec<[bool; 3]>, [bool; 2]);
 
 impl<'a> Asked<'a> {
     /// Returns what is asked of the readings of the piece at the frames of `moment`.
@@ -160,8 +160,8 @@ impl<'a> Asked<'a> {
     }
 
     /// Returns what a verdict on `label` takes from the frames that its chord lasts, for each expert's chord at the moment:
-    /// whether it fits the notes under both as well, where no other relation joins the two, and whether its seventh sounds
-    /// under both; and whether its bass is the lowest note where it begins, and whether under another. `sounded` counts the
+    /// whether it fits the notes under both as well, where no other relation joins the two, whether its seventh is heard as
+    /// one, and whether they leave the dominant and the leading-tone chord open; and whether its bass is the lowest note where it begins, and whether under another. `sounded` counts the
     /// frames in which each pitch class sounds before each frame.
     fn extent(&self, label: Label, (start, end): (usize, usize), sounded: &[[u32; 12]]) -> Extent {
         // The expert's own chord is right however long it lasts.
@@ -170,12 +170,15 @@ impl<'a> Asked<'a> {
         }
         let bass = self.sounds.lowest[start] == Some(pitch_class(label.bass()));
         let is_under_another = self.sounds.sounding[start].count_ones() >= 2;
-        let seventh = label.chord().members().nth(3).map(pitch_class);
         let taken = |((first, last), expert): &((usize, usize), Label)| {
             let (from, to) = (start.max(*first), end.min(*last));
             let weights: PcWeights = std::array::from_fn(|pc| f64::from(sounded[to][pc] - sounded[from][pc]));
             let fits = rests_on_fit(expert, &label) && fits_as_well(&label, expert, &weights);
-            [fits, seventh.is_some_and(|pc| weights[pc as usize] > 0.0)]
+            [
+                fits,
+                self.sounds.is_seventh_heard(&label, (from, to), *last),
+                is_dominant_pair(expert, &label) && allows_dominant(&label, expert, &weights),
+            ]
         };
         (self.runs.iter().map(taken).collect(), [bass, bass && is_under_another])
     }

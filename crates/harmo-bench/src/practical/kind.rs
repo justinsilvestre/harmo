@@ -33,8 +33,6 @@ pub enum Kind {
     ChordDominant,
     /// The subdominant with its added sixth against the seventh chord on the supertonic, or the reverse.
     ChordAddedSixth,
-    /// Another chord that fits the notes as well as the expert's, where the notes state no chord.
-    ChordImplied,
     /// The key and the chord both differ, each in one of the ways above.
     /// The refinement in use counts such a label as unexplained, so no frame has this kind.
     KeyAndChord,
@@ -46,7 +44,7 @@ pub enum Kind {
     KeyParallel,
     /// A relation on the whole label that no source supports, such as the expert's label a little earlier.
     Unsourced,
-    /// Another chord that fits the notes as well as the expert's, where the notes state one: no source.
+    /// Another chord that fits the notes as well as the expert's: no source.
     ChordFit,
     /// The key and the chord both differ, each in one of the ways above, which takes two answers.
     KeyAndChordApart,
@@ -60,7 +58,7 @@ pub enum Kind {
     Unread,
 }
 
-pub const KINDS: [Kind; 24] = [
+pub const KINDS: [Kind; 23] = [
     Kind::Exact,
     Kind::SecondExpert,
     Kind::Equivalent,
@@ -74,7 +72,6 @@ pub const KINDS: [Kind; 24] = [
     Kind::ChordSeventh,
     Kind::ChordDominant,
     Kind::ChordAddedSixth,
-    Kind::ChordImplied,
     Kind::KeyAndChord,
     Kind::SameChord,
     Kind::KeyParallel,
@@ -118,7 +115,6 @@ impl Kind {
             Kind::ChordSeventh => "chord: with or without the seventh",
             Kind::ChordDominant => "chord: V against vii",
             Kind::ChordAddedSixth => "chord: IV with an added sixth against ii65",
-            Kind::ChordImplied => "chord: another implied harmony where the notes state no chord",
             Kind::KeyAndChord => "key and chord, each defensible",
             Kind::SameChord => "same key and chord, another numeral",
             Kind::KeyParallel => "key: the other mode of the same tonic",
@@ -148,7 +144,6 @@ impl Kind {
             Kind::ChordSeventh => "chord-seventh",
             Kind::ChordDominant => "chord-dominant",
             Kind::ChordAddedSixth => "chord-added-sixth",
-            Kind::ChordImplied => "chord-implied",
             Kind::KeyAndChord => "key-and-chord",
             Kind::SameChord => "same-chord",
             Kind::KeyParallel => "key-parallel",

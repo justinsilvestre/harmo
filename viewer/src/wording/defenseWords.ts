@@ -17,8 +17,6 @@ const DEFENSE_WORDS: Record<string, string> = {
     "one names the dominant chord V and the other the leading-tone chord vii°, which share most of their notes and their job",
   "chord-added-sixth":
     "one names the subdominant with an added sixth and the other the seventh chord on the second degree over the same bass, which have the same notes",
-  "chord-implied":
-    "the notes here state no full chord, and it names another chord that they imply as well as the expert's, over the whole of the expert's chord",
   "key-and-chord": "its key and its chord each differ in a way that the sources leave open",
   "same-chord":
     "it names the expert's chord in the expert's key under another Roman numeral, as V/IV against I, where the textbooks write the plain numeral",

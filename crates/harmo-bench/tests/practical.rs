@@ -55,11 +55,6 @@ fn another_chord_that_fits_as_well_has_no_source() {
 }
 
 #[test]
-fn an_implied_harmony_where_the_notes_state_no_chord_is_defensible() {
-    assert_eq!(combine(KeyVerdict::Same, ChordVerdict::Implied, true).category(), Category::Defensible);
-}
-
-#[test]
 fn a_relation_that_no_source_supports_is_unexplained() {
     assert_eq!(credited_kind(Credit::Timing).category(), Category::Unexplained);
 }
