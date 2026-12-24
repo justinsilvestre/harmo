@@ -1,7 +1,6 @@
 //! The `inspect` command: prints a piece's ground truth beside the readings the engine offers there.
 
 use crate::args::Args;
-use harmo::engine::path::settled_segments;
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::pitch::tpc_name;
@@ -17,9 +16,9 @@ use harmo_bench::practical::tally::{OfferedVerdict, PieceExperts};
 use harmo_bench::runner::{EvalConfig, load_pieces, top_frames};
 use std::path::Path;
 
-/// Prints, for each label of the chosen analysis, the reading ranked first at the end, marked `≠` where it is not
-/// exactly the label, and after `|` the best verdict among the readings offered at `config.judged_at`,
-/// as the checks judge them against any of the piece's experts, followed by the readings offered after the first.
+/// Prints, for each label of the chosen analysis, the first of the readings offered at `config.judged_at`, marked `≠`
+/// where it is not exactly the label, and after `|` the best verdict among all the readings offered, as the checks judge
+/// them against any of the piece's experts, followed by the readings offered after the first.
 pub fn run(args: &Args, overrides: &Overrides, config: &EvalConfig) -> Result<(), String> {
     let query = args.positional(0).ok_or("inspect needs a piece id (or part of one)")?;
     let manifest = Manifest::load(Path::new(args.value("data").unwrap_or("data")))?;
@@ -32,36 +31,34 @@ pub fn run(args: &Args, overrides: &Overrides, config: &EvalConfig) -> Result<()
     let piece = pieces.pop().ok_or_else(|| format!("cannot load {}: {errors:?}", entry.id))?;
     let rules = RuleSet::new(default_rules(), overrides)?;
     let analysis = analyze(&piece.slices, &rules, &config.offers.engine);
-    let ranked_first = settled_segments(&analysis, &piece.slices);
     let frames = top_frames(&analysis, &piece).len();
     let judged = config.judged();
     let offers = harmo_bench::slice_offers::offers_by_frame(&analysis, &piece, frames, &judged);
     let verdicts = PieceExperts::new(&piece, config).offered_verdicts(&offers);
     let offered: Vec<Vec<_>> = offers.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
     println!(
-        "{} ({analyst} vs the reading ranked first at the end | the readings offered, judged {})",
+        "{} ({analyst} vs the reading listed first | the other readings offered, judged {})",
         entry.id,
         config.judged_at.text(config.offers.settled_lag)
     );
     for (time, label) in &truth {
-        let first = ranked_first.iter().rev().find(|s| s.start <= time + 1e-6).map(|s| s.label);
         let measure = &score.measures[measure_at(&score.measures, *time)];
         let frame = ((time / FRAME).round() as usize).min(frames.saturating_sub(1));
-        let differs = match (label, first) {
-            (Some(a), Some(b)) if *a == b => "  ",
+        let offered = offered.get(frame).map_or(&[][..], Vec::as_slice);
+        let (first, others) = written(offered);
+        let differs = match (label, offered.first()) {
+            (Some(a), Some(b)) if a == b => "  ",
             (Some(_), Some(_)) => "≠ ",
             _ => "? ",
         };
-        let others =
-            offered.get(frame).map(|o| o.iter().skip(1).map(|l| describe(Some(l))).collect::<Vec<_>>());
         println!(
             "m{:<5} {:>8.2} {differs}{:<28} {:<28} | {} {}",
             measure.number,
             time,
             describe(label.as_ref()),
-            describe(first.as_ref()),
+            first,
             mark(verdicts.get(frame).map(Vec::as_slice)),
-            others.map(|o| o.join(", ")).unwrap_or_default(),
+            others,
         );
     }
     Ok(())
@@ -81,9 +78,29 @@ fn mark(verdicts: Option<&[OfferedVerdict]>) -> &'static str {
     }
 }
 
+/// Writes the readings offered at a moment: the one listed first, and the others after it.
+fn written(offered: &[Label]) -> (String, String) {
+    let others: Vec<String> = offered.iter().skip(1).map(|label| describe(Some(label))).collect();
+    (describe(offered.first()), others.join(", "))
+}
+
 fn describe(label: Option<&Label>) -> String {
     match label {
         Some(l) => format!("{}: {} [{}{}]", l.key.name(), l.figure(), tpc_name(l.root), l.quality.label()),
         None => "-".into(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use harmo::theory::chord::{Chord, Quality};
+    use harmo::theory::key::{Key, Mode};
+
+    #[test]
+    fn every_reading_offered_is_written_the_one_listed_first_apart() {
+        let triad = |root| Label::new(Key::new(0, Mode::Major), None, Chord::new(root, Quality::Major), root);
+        let (first, others) = written(&[triad(0), triad(1), triad(-1)]);
+        assert_eq!((first.as_str(), others.as_str()), ("C: I [CM]", "C: V [GM], C: IV [FM]"));
     }
 }

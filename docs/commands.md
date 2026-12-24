@@ -249,13 +249,13 @@ A reading that is not offered gets *Why this reading is not offered* first: wher
 
 ## inspect
 
-Prints each label of a piece's main analysis with the reading ranked first at the end beside it.
+Prints each label of a piece's main analysis with the readings offered where the label begins, the one listed first beside it and the others after.
 
 ```sh
 harmo inspect PIECE-ID [--analyst NAME] [--data DIR]
 ```
 
-`PIECE-ID` is an id in `data/manifest.json`, such as `k282-3`. `--analyst NAME` uses another analysis than `main`; `--data DIR` another data directory. A `≠` marks a label that the final reading does not match exactly. After `|` comes the best [verdict](measures.md#practical-verdicts) among the readings offered where the label begins, judged at the end of the piece or with `--two-bars` two bars on, against any of the piece's experts: nothing for right, `≈` written differently, `~` defensible, `≁` against a tendency, `≠` unexplained. The viewer's expert lanes compare each label with its own expert alone, so they can be stricter. The readings offered after the first follow. It takes the engine and offer options of `bench`.
+`PIECE-ID` is an id in `data/manifest.json`, such as `k282-3`. `--analyst NAME` uses another analysis than `main`; `--data DIR` another data directory. A `≠` marks a label that the reading listed first does not match exactly. After `|` comes the best [verdict](measures.md#practical-verdicts) among the readings offered where the label begins, judged at the end of the piece or with `--two-bars` two bars on, against any of the piece's experts: nothing for right, `≈` written differently, `~` defensible, `≁` against a tendency, `≠` unexplained. The viewer's expert lanes compare each label with its own expert alone, so they can be stricter. The readings offered after the first follow. It takes the engine and offer options of `bench`.
 
 ## notes
 
