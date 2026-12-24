@@ -147,10 +147,13 @@ fn authentic_or_deceptive(
                 format!("{}, after a dominant triad, restates music that began a phrase", describe(arrival));
             return reject(RESTATED_BEGINNING.id, found);
         }
-        let closing = resolution.unwrap_or(arrival);
-        let kind = if is_perfect(moment.slices, closing, key) { CadenceKind::Pac } else { CadenceKind::Iac };
         let alternatives = closing_dominant(moment.slices, before, key).into_iter().collect();
-        return Ok(Judgment { alternatives, ..Judgment::new(kind, key, &read) });
+        let judgment = Judgment { alternatives, ..Judgment::new(CadenceKind::Iac, key, &read) };
+        let is_perfect = is_perfect(moment.slices, &judgment.closing(moment.slices), key);
+        return Ok(Judgment {
+            kind: if is_perfect { CadenceKind::Pac } else { CadenceKind::Iac },
+            ..judgment
+        });
     }
     if is_root_triad(arrival, submediant(key)) {
         return Ok(Judgment::new(CadenceKind::Deceptive, key, &read));
@@ -196,7 +199,9 @@ fn key_arrived_in(moment: &Moment, dominant: &KeySegment, arrival: &KeySegment) 
 /// brings the tonic in the bass under other tones that resolve to it there.
 fn suspended_resolution<'a>(moment: &Moment<'a>, arrival: &KeySegment, key: Key) -> Option<&'a KeySegment> {
     let resolution = moment.segments.get(moment.index + 1)?;
-    let is_suspended = arrival.heard.bass_tpc() == key.tonic && !is_root_triad(arrival, key.tonic);
+    // The cadence arrives with the tonic's bass, so a later note over a bass that sounds already brings none.
+    let arrives = Slice::bass(&moment.slices[arrival.heard.start as usize]).is_some_and(|bass| bass.attacked);
+    let is_suspended = arrives && arrival.heard.bass_tpc() == key.tonic && !is_root_triad(arrival, key.tonic);
     (is_suspended && resolution.function.key == key && is_root_triad(resolution, key.tonic))
         .then_some(resolution)
 }

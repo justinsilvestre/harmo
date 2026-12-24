@@ -1,7 +1,8 @@
 //! The detector's judgment that a segment completes a cadence, with the segments it read to decide.
 
 use super::{Cadence, CadenceKind};
-use crate::engine::model::KeySegment;
+use crate::engine::model::{ChordSegment, KeySegment};
+use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 use serde::Serialize;
 
@@ -62,6 +63,17 @@ impl Judgment {
     /// Returns the segment that plays `role`, if the judgment read one.
     pub fn chord(&self, role: Role) -> Option<&KeySegment> {
         self.chords.iter().find(|chord| chord.role == role).map(|chord| &chord.segment)
+    }
+
+    /// Returns the segment over which the melody closes: the arrival, or for a suspended one the tonic triad to which it
+    /// resolves, heard from the arrival on, since the melody may reach a note of the triad before the other voices do.
+    pub fn closing(&self, slices: &[Slice]) -> KeySegment {
+        let arrival = *self.arrival();
+        let Some(resolution) = self.chord(Role::Resolution) else { return arrival };
+        let onset = |segment: &KeySegment| slices[segment.heard.start as usize].start;
+        let duration = onset(resolution) + resolution.heard.duration - onset(&arrival);
+        let heard = ChordSegment { start: arrival.heard.start, duration, ..resolution.heard };
+        KeySegment { heard, ..*resolution }
     }
 
     /// Returns whether the final chord of the cadence is itself a dominant, whose tonic may be yet to come: that of a half

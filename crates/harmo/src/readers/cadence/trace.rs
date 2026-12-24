@@ -151,7 +151,7 @@ fn half(judgment: &Judgment, slices: &[Slice], how: &str) -> Vec<Finding> {
 }
 
 fn melodic_closure(judgment: &Judgment, slices: &[Slice]) -> String {
-    let closing = judgment.chord(Role::Resolution).unwrap_or(judgment.arrival());
+    let closing = &judgment.closing(slices);
     let top = closing_soprano(slices, closing, judgment.key).map_or("none".into(), tpc_name);
     if is_perfect(slices, closing, judgment.key) {
         format!("soprano {top}, the tonic: perfect")

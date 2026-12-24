@@ -113,11 +113,15 @@ pub(super) fn closing_soprano(slices: &[Slice], arrival: &KeySegment, key: Key) 
     let voice: fn(&Slice) -> Option<Tpc> = if enters_late { melody } else { soprano };
     let mut line = window().filter_map(voice);
     let first = line.next()?;
-    let triad = [1, 3, 5].map(|number| key.tpc_of(Degree { number, alteration: 0 }));
-    if triad.contains(&first) {
+    // The tonic triad as it sounds, which in a major key may be minor.
+    let is_member = |tpc: &Tpc| match arrival.heard.chord.root == key.tonic {
+        true => arrival.heard.chord.member_index_enharmonic(*tpc).is_some_and(|member| member < 3),
+        false => [1, 3, 5].iter().any(|&number| *tpc == key.tpc_of(Degree { number, alteration: 0 })),
+    };
+    if is_member(&first) {
         return Some(first);
     }
-    line.find(|tpc| triad.contains(tpc)).or(Some(first))
+    line.find(is_member).or(Some(first))
 }
 
 /// Returns the top note of a chord broken upward from its bass: at least three of the chord's notes, struck one at a
