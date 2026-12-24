@@ -1,2 +1,2 @@
-Rule set before the judging (commit 3f297a0c holds the conditions; the 300 pieces were never judged or used while choosing them).
+Rule set before the judging (commit 77acd6e3 holds the conditions; the 300 pieces were never judged or used while choosing them).
 For each kind (perfect, imperfect, half cadences, phrase endings): the added are judged wrong at most 10 points more often than the kept, and the interval of the difference by piece does not lie wholly above zero. For half cadences and phrase endings, the dropped are judged wrong at least as often as the kept. "Kept" = offered by main and by the trial; a perfect cadence that main places at the melody's resolution counts as the same one placed at the tonic's bass. IAC has only 16 kept, so it is reported but weak.
