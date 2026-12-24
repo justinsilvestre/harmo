@@ -1,0 +1,142 @@
+[
+ {
+  "name": "C001",
+  "verdict": "less usual",
+  "difference": "parallel minor key",
+  "confidence": "medium",
+  "reason": "The Bb major chord over D fits both modes, but C5, G5 and G3 around it are major-mode; the Gb4 that follows is only a borrowed neighbour and G3 returns before the judging point."
+ },
+ {
+  "name": "C002",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "C5 E5 C6 sound over a bass running C-B-A-G; the A and B are passing notes and there is no G7 harmony until the next beat."
+ },
+ {
+  "name": "C003",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "E3 and B3 are held under G5; F#5 is a melodic neighbour and no A or C# sounds until the next half bar."
+ },
+ {
+  "name": "C004",
+  "verdict": "another hearing",
+  "difference": "parallel minor key",
+  "confidence": "medium",
+  "reason": "G7 with Ab4 comes out of a Bb minor chord with Db, and Db4 F4 Ab5 return soon after, so minor is well supported, though the C major arrival with E and A keeps major open."
+ },
+ {
+  "name": "C005",
+  "verdict": "wrong",
+  "difference": "parallel minor key",
+  "confidence": "high",
+  "reason": "Eb3 G5 has the major sixth degree G, with D natural all round it, and the music continues in plain Bb major with D and G."
+ },
+ {
+  "name": "C006",
+  "verdict": "less usual",
+  "difference": "another chord: the D left out",
+  "confidence": "medium",
+  "reason": "F2 in the bass with F and Ab can suggest a tonic, but D4 and D3 are struck as chord notes and no C sounds, so D diminished over F is preferred."
+ },
+ {
+  "name": "C007",
+  "verdict": "wrong",
+  "difference": "another key and chord",
+  "confidence": "high",
+  "reason": "Bb Db Fb lead to G3 and Eb4 with Bb and Db, an Eb7 going to Ab; no Gb sounds and nothing moves to Cb as a goal here."
+ },
+ {
+  "name": "C008",
+  "verdict": "wrong",
+  "difference": "another key and chord",
+  "confidence": "high",
+  "reason": "The bar outlines Bb major over D3 with a scale in thirds ending on Bb4; E natural is a chromatic neighbour, and Ab follows, so an F major seventh chord as tonic does not fit."
+ },
+ {
+  "name": "C009",
+  "verdict": "wrong",
+  "difference": "parallel minor key",
+  "confidence": "medium",
+  "reason": "F major over A comes from Eb minor with Gb5 and is followed by Gb2 and Db6, Db3 over Bb, so the key is plainly minor."
+ },
+ {
+  "name": "C010",
+  "verdict": "wrong",
+  "difference": "parallel minor key",
+  "confidence": "high",
+  "reason": "The F chord lies between Gb major and Eb minor chords and a Bb minor chord with Db4 and Db5; D natural never sounds."
+ },
+ {
+  "name": "C011",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "G5 is a passing note in a run over a D major chord, D3 A3 F#4, struck before and after; no B minor harmony is present."
+ },
+ {
+  "name": "C012",
+  "verdict": "less usual",
+  "difference": "another key, seventh left out",
+  "confidence": "medium",
+  "reason": "C# E A follows an E major chord, so A can briefly sound like a goal, but G5 comes within the same beat and the music goes on to D, making it the dominant seventh of D."
+ },
+ {
+  "name": "C013",
+  "verdict": "same",
+  "difference": "same chord, another numeral",
+  "confidence": "high",
+  "reason": "The G major chord G B D moves to C major, so VII and V/III name the same chord with the same bass in the same key."
+ },
+ {
+  "name": "C014",
+  "verdict": "another hearing",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "Only A3, E4 and C#5 have sounded at the moment; G4 enters an eighth later, so V now and V7 after is defensible beside one V7 for the whole span."
+ },
+ {
+  "name": "C015",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "B#2 D#3 A3 F#5 is a diminished seventh with A held and no G#, a neighbour between A major chords over C#; it is not G#7 in C# minor."
+ },
+ {
+  "name": "C016",
+  "verdict": "wrong",
+  "difference": "parallel minor key",
+  "confidence": "high",
+  "reason": "F4 A4 C5 F5 is a major tonic with A natural, and A and D natural continue throughout."
+ },
+ {
+  "name": "C017",
+  "verdict": "another hearing",
+  "difference": "another key, same function",
+  "confidence": "high",
+  "reason": "The E chord with G#, then D5, goes to A minor, which also came just before; A minor as the key is as reasonable as a tonicised iv in E minor."
+ },
+ {
+  "name": "C018",
+  "verdict": "wrong",
+  "difference": "parallel major key",
+  "confidence": "high",
+  "reason": "F#7 over A# resolves directly to B minor with D5, followed by G and A naturals; D# never sounds."
+ },
+ {
+  "name": "C019",
+  "verdict": "another hearing",
+  "difference": "parallel minor key",
+  "confidence": "medium",
+  "reason": "The A C Eb Gb chord is held for many bars with Gb and reaches a Bb minor chord with Db, so minor is well supported against the Eb major before it."
+ },
+ {
+  "name": "C020",
+  "verdict": "wrong",
+  "difference": "another key and chord",
+  "confidence": "high",
+  "reason": "The bar is an Eb major chord with G4 over Eb3 between Bb7 chords; C4 is a neighbour note, and no Ab major chord in C minor is present."
+ }
+]

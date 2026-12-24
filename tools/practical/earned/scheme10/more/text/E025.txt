@@ -1,0 +1,34 @@
+E025: piano-sonatas-beethoven-ludwig-van-op022-1, measure 72, time 286.125 (quarter notes from the start)
+judging point: time 294.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: i6 in g (G minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op022-1 around 286.125
+--- expert (main)
+m71       281.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m70 278.25: B2
+  m70 278.5: C3
+  m70 278.75: A2
+  m70 279: F3
+  m70 280: C3 C4
+  m70 280.25: B2 B3
+  m70 280.5: C3 C4
+  m70 280.75: A2 A3
+  m71 281: F2 F3 F4
+  m71 282.5: G2 G3 G4
+  m71 283: A2 A3 A4
+  m71 284.5: Bb2 Bb3 Bb4
+  m72 285: C3 C4 C5   <== the moment, at time 286.125, while these notes sound
+  m72 286.5: D3 D4 D5
+  m72 287: Eb3 Eb4 Eb5
+  m72 287.5: D3 D4 D5
+  m72 288: C3 C4 C5
+  m72 288.5: D3 D4 D5
+  m73 289: Eb3 Eb4 Eb5
+  m73 290.5: D3 D4 D5
+  m73 291: C3 C4 C5
+  m73 291.5: Bb2 Bb3 Bb4
+  m73 292: A2 A3 A4
+  m73 292.5: Bb2 Bb3 Bb4
+  m74 293: C3 C4 C5   (last onset heard by the judging point)

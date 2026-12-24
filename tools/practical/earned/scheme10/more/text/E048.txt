@@ -1,0 +1,46 @@
+E048: quartets-haydn-franz-joseph-op20-no5-1, measure 121, time 480.25 (quarter notes from the start)
+judging point: time 488.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: viio7/iv
+chord to judge: viio65/iv in f (F minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no5-1 around 480.25
+--- expert (main)
+m120      476.00   f: V [CM]
+m121      480.00   f: viio7/iv [Add7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m119 472.25: F5 [B3 F4 Ab4]
+  m119 472.5: E5 [B3 F4 Ab4]
+  m119 472.75: F5 [B3 F4 Ab4]
+  m119 473: G5
+  m119 473.25: F5
+  m119 473.5: Ab5
+  m119 473.75: G5
+  m119 474: F5
+  m119 474.5: B3 F4 Ab4
+  m119 475: B3 F4 Ab4
+  m119 475.5: B3 F4 Ab4
+  m120 476: C4 F4 G4
+  m120 476.5: C4 [F4 G4]
+  m120 477: C4 Bb4 [F4 G4]
+  m120 477.5: C4 [F4 G4 Bb4]
+  m120 478: C4 E4 [G4 Bb4]
+  m120 478.5: C4 Db5 [E4 G4]
+  m120 479: C4 C5 [E4 G4]
+  m120 479.5: C4 Bb4 [E4 G4]
+  m121 480: C4 Eb4 Gb4 A4   <== the moment, at time 480.25, while these notes sound
+  m121 480.5: C4 [Eb4 Gb4 A4]
+  m121 481: C4 A4 [Eb4 Gb4]
+  m121 481.5: C4 [Eb4 Gb4 A4]
+  m121 482: C4 [Eb4 Gb4 A4]
+  m121 482.5: C4 [Eb4 Gb4 A4]
+  m121 483: Bb3 Bb4 [Eb4 Gb4]
+  m121 483.5: Bb3 [Eb4 Gb4 Bb4]
+  m122 484: A3 C5 [Eb4 Gb4]
+  m122 484.5: A3 [Eb4 Gb4 C5]
+  m122 485: A3 F4 C5 [Eb4]
+  m122 485.5: A3 [Eb4 F4 C5]
+  m122 486: A3 [Eb4 F4 C5]
+  m122 486.5: A3 [Eb4 F4 C5]
+  m122 487: A3 F4 C5 Eb5
+  m122 487.5: A3 [F4 C5 Eb5]
+  m123 488: Bb3 F4 Bb4 Db5   (last onset heard by the judging point)

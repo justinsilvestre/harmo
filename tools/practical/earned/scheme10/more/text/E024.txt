@@ -1,0 +1,43 @@
+E024: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 41, time 123.75 (quarter notes from the start)
+judging point: time 131.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio/vi | C: viio/vi
+chord to judge: viio in a (A minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 123.75
+--- expert (main)
+m40       118.00   C: V [GM]
+m41       121.00   C: I/V [GM]
+m41       123.00   C: viio/vi [G#d]
+--- expert (B)
+m40       118.00   C: V [GM]
+m41       123.00   C: viio/vi [G#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m39 116: D4 E6 [F3]
+  m39 116.5: D6 [F3 D4]
+  m39 117: F4 F6 [F3]
+  m39 117.5: D6 [F3 F4]
+  m40 118: G3 E4 C6
+  m40 119: D4 B5 [G3]
+  m40 120: D6
+  m41 121: G4 B4 C#6
+  m41 121.5: D6 [G4 B4]
+  m41 122: E6 [G4 B4]
+  m41 122.5: D6 [G4 B4]
+  m41 123: G#4 B4 C6
+  m41 123.5: B5 [G#4 B4]   <== the moment, at time 123.75, while these notes sound
+  m42 124: A4 C5 D6
+  m42 124.5: C6 [A4 C5]
+  m42 125: B5 [A4 C5]
+  m42 125.5: A5 [A4 C5]
+  m42 126: A4 C5 G5
+  m42 126.5: F#5 [A4 C5]
+  m43 127: F#4 A4 E5
+  m43 127.5: D5 [F#4 A4]
+  m43 128: C#5 [F#4 A4]
+  m43 128.5: D5 [F#4 A4]
+  m43 129: E5 [F#4 A4]
+  m43 129.5: C5 [F#4 A4]
+  m44 130: B4
+  m44 130.5: A4
+  m44 131: D4 F#4 G#4
+  m44 131.5: A4 [D4 F#4]   (last onset heard by the judging point)

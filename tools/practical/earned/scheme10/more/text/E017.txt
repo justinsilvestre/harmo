@@ -1,0 +1,29 @@
+E017: quartets-haydn-franz-joseph-op20-no5-4, measure 85, time 338.875 (quarter notes from the start)
+judging point: time 346.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio
+chord to judge: viio/iii in Ab (A-flat major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no5-4 around 338.875
+--- expert (main)
+m84       332.00   c: i [Cm]
+m84       334.00   c: VI [AbM]
+m85       336.00   c: viio [Bd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m83 331: F4 [G3 D4 B4]
+  m84 332: C3 F4 G4 C5
+  m84 333: G4 [C3 G4 C5]
+  m84 333.5: F4 [C3 G4 C5]
+  m84 334: Ab3 Eb4
+  m84 335: C4 [Ab3]
+  m85 336: B2 D4
+  m85 337: F4 [B2 D4]
+  m85 338: F4 [B2 D4]   <== the moment, at time 338.875, while these notes sound
+  m85 339: F4 [B2 D4]
+  m86 340: C3 Eb4 G4
+  m86 341: C5 [C3 Eb4 G4]
+  m86 342: C5 [Eb4 G4]
+  m86 343: D5 [Eb4 G4]
+  m87 344: Ab3 C4 Eb5
+  m87 345: D5 [Ab3 C4]
+  m87 345.5: Eb5 [Ab3 C4]
+  m87 346: F4 Ab4 C5   (last onset heard by the judging point)

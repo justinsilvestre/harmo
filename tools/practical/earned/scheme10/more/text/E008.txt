@@ -1,0 +1,70 @@
+E008: piano-sonatas-mozart-wolfgang-amadeus-k284-3, measure 27, time 107.75 (quarter notes from the start)
+judging point: time 115.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: IV | D: IV
+chord to judge: V in b (B minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k284-3 around 107.75
+--- expert (main)
+mX3       100.00   D: V [AM]
+m26       102.00   D: V65/II [BMm7]
+m26       103.00   D: II [EM]
+m26       104.00   D: V65 [AMm7]
+m26       105.00   D: I [DM]
+m27       106.00   D: IV6 [GM]
+m27       107.00   D: IV [GM]
+--- expert (DT)
+m26       102.00   A: V65/V [BMm7]
+m26       103.00   A: V [EM]
+m26       104.00   D: V65 [AMm7]
+m26       105.00   D: I [DM]
+m27       106.00   D: vi [Bm]
+m27       107.00   D: IV [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  mX3 100: A5
+  mX3 100.333: B5
+  mX3 100.667: G#5
+  mX3 101: A5
+  mX3 101.333: B5
+  mX3 101.667: G#5
+  m26 102: D#4 B4 A5
+  m26 102.333: F#5 [D#4 B4]
+  m26 102.667: B5 [D#4 B4]
+  m26 103: E4 G#5 [B4]
+  m26 103.333: D#5 [E4 B4]
+  m26 103.667: E5 [E4 B4]
+  m26 104: C#4 A4 G5
+  m26 104.333: E5 [C#4 A4]
+  m26 104.667: A5 [C#4 A4]
+  m26 105: D4 F#5 [A4]
+  m26 105.333: C#5 [D4 A4]
+  m26 105.667: D5 [D4 A4]
+  m27 106: B4 D5
+  m27 106.333: D6 [B4]
+  m27 106.5: A4 [D6]
+  m27 106.667: C#6 [A4]
+  m27 107: G4 B4
+  m27 107.333: B5 [G4]
+  m27 107.5: F#4 [B5]
+  m27 107.667: A#5 [F#4]   <== the moment, at time 107.75, while these notes sound
+  m27 108: G4 B4
+  m27 108.333: B5 [G4]
+  m27 108.5: F#4 [B5]
+  m27 108.667: A5 [F#4]
+  m27 109: E4 G4
+  m27 109.333: G5 [E4]
+  m27 109.5: D4 [G5]
+  m27 109.667: F#5 [D4]
+  m28 110: C#4 A4 G5
+  m28 110.333: A5 [C#4 A4]
+  m28 110.667: G5 [C#4 A4]
+  m28 111: D4 F#5 [A4]
+  m28 111.333: G5 [D4 A4]
+  m28 111.667: F#5 [D4 A4]
+  m28 112: C#4 E5 [A4]
+  m28 112.333: F#5 [C#4 A4]
+  m28 112.667: E5 [C#4 A4]
+  m28 113: B3 G#4 D5
+  m28 113.333: E5 [B3 G#4]
+  m28 113.667: D5 [B3 G#4]
+  m29 114: A3 D4 A4 F#5
+  m29 115: A3 C#4 E5 [A3 A4]   (last onset heard by the judging point)

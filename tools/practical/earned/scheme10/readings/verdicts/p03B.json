@@ -1,0 +1,22 @@
+[
+{"name":"C041","verdict":"less usual","difference":"seventh left out","confidence":"medium","reason":"The arpeggio over A is A-C-Eb-Gb throughout, so Gb is a full chord member and most would write the diminished seventh, though root and function agree."},
+{"name":"C042","verdict":"wrong","difference":"another chord","confidence":"high","reason":"A3 and C5 belong to an F major arpeggio begun on F2 and F3 in the same beat group; there is no E and no A-minor harmony."},
+{"name":"C043","verdict":"another hearing","difference":"another key","confidence":"medium","reason":"The chord C-Eb-Ab moves straight to Db-F-Ab and then Gb over Bb, so V6-I in Db is well supported, although the Eb7 before it made Ab the local goal."},
+{"name":"C044","verdict":"wrong","difference":"root left out, another chord","confidence":"high","reason":"E4 is held under G#-B-D and E5 follows, so the chord is a complete V65, not a leading-note triad."},
+{"name":"C045","verdict":"wrong","difference":"major instead of minor key","confidence":"high","reason":"Gb and Cb surround the dominant, and it resolves to Eb with Gb5: the key is E-flat minor."},
+{"name":"C046","verdict":"another hearing","difference":"same chord as one expert, another key","confidence":"medium","reason":"G3 with Bb5 leads through E natural and C4 to F, so ii-V-I in F is a fair hearing, though Eb soon returns the music to B-flat."},
+{"name":"C047","verdict":"less usual","difference":"another key, seventh left out","confidence":"medium","reason":"G#-B-D-F contains a clear F, and the A that follows is a dominant pedal with C# in D minor, not a tonic A minor."},
+{"name":"C048","verdict":"wrong","difference":"minor instead of major key","confidence":"high","reason":"The D minor triad has A natural, and E, A and B natural follow over G; nothing here has the Eb or Ab of C minor."},
+{"name":"C049","verdict":"same","difference":"same chord and tonic, mode of key written differently","confidence":"medium","reason":"Both call A-C#-E a major tonic chord on A; the expert's capital I in a already says the third is raised."},
+{"name":"C050","verdict":"less usual","difference":"another key, same chord","confidence":"medium","reason":"The A with C#6 follows a long D-F and leads to D; D is the local tonic and nothing nearby sounds as F major."},
+{"name":"C051","verdict":"another hearing","difference":"another key, same chord","confidence":"medium","reason":"The Eb and A before it tonicise B-flat, but the E naturals over C that follow lead to F, so IV in F is equally tenable."},
+{"name":"C052","verdict":"another hearing","difference":"another inversion","confidence":"medium","reason":"The last beat of the bar begins with C4 and E5, and B3-D5 are passing notes, so i6 locally and i for the whole bar both fit."},
+{"name":"C053","verdict":"wrong","difference":"another inversion, seventh left out","confidence":"high","reason":"C3 is repeated in the bass under D#-F#-A and falls to B2, so the seventh is present and is the bass."},
+{"name":"C054","verdict":"less usual","difference":"another key, same chord","confidence":"medium","reason":"The Ab7 over C lies between D-flat chords with repeated V-I motion; D-flat is the tonic and B-flat minor is not heard."},
+{"name":"C055","verdict":"wrong","difference":"major instead of minor key","confidence":"high","reason":"The dominant comes from and resolves to B chords with D natural, so the key is B minor."},
+{"name":"C056","verdict":"wrong","difference":"another chord, another key","confidence":"high","reason":"C#3 with A3 is A major in first inversion between A and E7 chords in A; iii6 in D would need F# and a bass A."},
+{"name":"C057","verdict":"wrong","difference":"minor chord instead of major, another key","confidence":"high","reason":"The C is the goal of a cadence from G, and it is filled out with E natural, so it is a major tonic, not a minor v in F."},
+{"name":"C058","verdict":"wrong","difference":"another key, same chord","confidence":"medium","reason":"C-E-G follows a cadential six-four and resolves to F over a repeated F2; it is a plain cadence in F with no sign of D minor."},
+{"name":"C059","verdict":"wrong","difference":"another key, same chord","confidence":"high","reason":"F#-D goes through G-E to A-C#-E and back to D, a cadence in D; C# sounds on both sides, so G is not the key."},
+{"name":"C060","verdict":"wrong","difference":"major instead of minor key","confidence":"high","reason":"Db sounds in the tonic chords before and after the F7, so the key is B-flat minor."}
+]

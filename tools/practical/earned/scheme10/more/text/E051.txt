@@ -1,0 +1,28 @@
+E051: quartets-beethoven-ludwig-van-op018-no4-4, measure 161, time 654.5 (quarter notes from the start)
+judging point: time 662.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio7
+chord to judge: viio2 in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-4 around 654.5
+--- expert (main)
+m160      647.50   c: viio7 [Bdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m159 646.5: D5 [B3]
+  m159 647: F5 [B3]
+  m160 647.5: Ab5 [B3]
+  m160 648: F5 [B3]
+  m160 648.5: D5 [B3]
+  m160 649: F5 [B3]
+  m160 649.5: Ab5 [B3]
+  m160 650: F5 [B3]
+  m160 650.5: D5 [B3]
+  m160 651: F5 [B3]
+  m161 651.5: Ab5   <== the moment, at time 654.5, while these notes sound
+  m162 655.5: F#5
+  m163 659.5: C2 C3 G3 Eb4 G5
+  m163 660: Eb5 [C2 C3 G3 Eb4]
+  m163 660.5: C3 G3 C4 Eb4 F5
+  m163 661: D5 [C3 G3 C4 Eb4]
+  m163 661.5: Eb5 [C3 G3 C4 Eb4]
+  m163 662: C5 [C3 G3 C4 Eb4]
+  m163 662.5: C3 G3 C4 Eb4 D5   (last onset heard by the judging point)

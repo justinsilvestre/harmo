@@ -1,0 +1,76 @@
+E015: quartets-beethoven-ludwig-van-op018-no5-3, measure 65, time 132 (quarter notes from the start)
+judging point: time 140 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: viio7/V
+chord to judge: viio in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no5-3 around 132
+--- expert (main)
+m63       124.50   D: V7 [AMm7]
+m64       127.50   D: I [DM]
+mX7       128.50   D: V7 [AMm7]
+mX7       129.50   D: I [DM]
+m65       131.50   D: ii6 [Em]
+m65       132.00   D: viio7/V [G#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m62 124: C#4 E4 F#5 [A2]
+  m62 124.125: A4 E5 [A2 C#4]
+  m62 124.25: D4 F#4 G5 [A2]
+  m62 124.375: A4 F#5 [A2 D4]
+  m63 124.5: E4 G4 A5 [A2]
+  m63 124.625: A4 G5 [A2 E4]
+  m63 124.75: A3 F#4 B5 [A2]
+  m63 124.875: A4 A5 [A2 F#4]
+  m63 125: A2 A3 G4 C#6
+  m63 125.125: A4 B5 [A2 G4]
+  m63 125.25: A3 D6 [A2 G4]
+  m63 125.375: A4 C#6 [A2 G4]
+  m63 125.5: A3 E6 [G4]
+  m63 125.625: A4 D6 [G4]
+  m63 125.75: A3 F#6 [G4]
+  m63 125.875: A4 E6 [G4]
+  m63 126: A2 A3 G6
+  m63 126.125: G4 E6 [A2 A3]
+  m63 126.25: A3 B5 [A2 A3]
+  m63 126.375: G4 C#6 [A2 A3]
+  m64 126.5: G4 C#6 [A2 A3]
+  m64 126.625: A4 [A2 A3 C#6]
+  m64 126.75: C#5 [A2 A3 C#6]
+  m64 126.875: E5 [A2 A3 C#6]
+  m64 127: G5 [A2 A3 C#6]
+  m64 127.125: E5 [A2 A3 C#6]
+  m64 127.25: C#5 [A2 A3 C#6]
+  m64 127.375: G4 [A2 A3 C#6]
+  m64 127.5: D2 D3 F#4 D6
+  m64 127.625: D5 [D2 D3 D6]
+  m64 127.75: C#5 [D2 D3 D6]
+  m64 127.875: B4 [D2 D3 D6]
+  m64 128: A4
+  m64 128.125: B4
+  m64 128.25: G4
+  m64 128.375: A4
+  mX7 128.5: A2 A3 G4 C#6
+  mX7 128.625: A4 [A2 A3 C#6]
+  mX7 128.75: C#5 [A2 A3 C#6]
+  mX7 128.875: E5 [A2 A3 C#6]
+  mX7 129: G5 [A2 A3 C#6]
+  mX7 129.125: E5 [A2 A3 C#6]
+  mX7 129.25: C#5 [A2 A3 C#6]
+  mX7 129.375: G4 [A2 A3 C#6]
+  mX7 129.5: D2 D3 F#4 D6
+  mX8 130: A4
+  m65 130.5: D4 A4 F#5
+  m65 131.5: G3 G4 B4 E5
+  m65 132: G#3 F4 B4 D5   <== the moment
+  m66 132.5: A3 E4 A4 C#5
+  m66 133: D4 F4 G#4 B4 [A3]
+  m66 133.5: C#4 E4 A4 [A3]
+  m67 134.5: F#3 C#4 A#4
+  m67 135: F#4 [F#3 C#4 A#4]
+  m67 135.5: E#4 G#4 B4 [F#3]
+  m67 136: E4 F#4 A#4 C#5
+  m68 136.5: D4 B4 D5 [F#4]
+  m68 137: C#4 E4 C#5 E5
+  m68 137.5: B3 D4 D5 F#5
+  m69 138.5: B3 D4 F#4 F#5
+  m69 139.5: G#3 B4 E5 [D4]
+  m69 140: E#3 B3 G#4 D5   (last onset heard by the judging point)

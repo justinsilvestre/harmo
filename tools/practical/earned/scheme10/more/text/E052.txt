@@ -1,0 +1,62 @@
+E052: variations-and-grounds-mozart-wolfgang-amadeus-k573, measure 141, time 420.5 (quarter notes from the start)
+judging point: time 428.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V65 | D: V65
+chord to judge: VII65 in b (B minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k573 around 420.5
+--- expert (main)
+m138      412.50   D: V65/vi [F#Mm7]
+m138      413.00   D: vi [Bm]
+m139      414.00   D: I6 [DM]
+m139      415.00   D: ii6 [Em]
+m139      416.00   D: V7 [AMm7]
+m140      417.00   D: I [DM]
+m141      420.50   D: V65 [AMm7]
+--- expert (B)
+m138      412.50   D: V65/vi [F#Mm7]
+m138      413.00   D: vi [Bm]
+m139      414.00   D: I6 [DM]
+m139      415.00   D: ii6 [Em]
+m139      416.00   D: V7 [AMm7]
+m140      417.00   D: I [DM]
+m141      420.00   D: V65 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m138 412.5: A#4 E5 F#5
+  m138 413: B4 D5 F#5
+  m138 413.5: B5
+  m139 414: D5
+  m139 414.5: F#4 A4
+  m139 415: E5
+  m139 415.5: G4 B4
+  m139 416: G5
+  m139 416.5: A4 C#5
+  m140 417: D4 F#5
+  m140 417.5: E5 [D4]
+  m140 418: F#5
+  m140 418.5: G5
+  m140 419: A5
+  m140 419.5: B5
+  m141 420: A5
+  m141 420.5: C#5 G5 A5   <== the moment
+  m141 421: D5 F#5 A5
+  m141 421.5: C#5 G5 A5
+  m141 422: D5 F#5 A5
+  m141 422.25: B5 [D5 F#5]
+  m141 422.5: C#6
+  m141 422.75: D6
+  m142 423: F#5
+  m142 423.5: A#4 E5 F#5
+  m142 424: B4 D5 F#5
+  m142 424.5: A#4 E5 F#5
+  m142 425: B4 D5 F#5
+  m142 425.25: G#5 [B4 D5]
+  m142 425.5: A#5
+  m142 425.75: B5
+  m143 426: D5
+  m143 426.5: F#4 A4 [D5]
+  m143 426.75: F#5 [F#4 A4]
+  m143 427: E5
+  m143 427.5: G4 B4 [E5]
+  m143 427.75: G5 [G4 B4]
+  m143 428: C#5
+  m143 428.5: A3 G4 [C#5]   (last onset heard by the judging point)
