@@ -2,6 +2,7 @@
 
 pub mod added_keys;
 pub mod cadences;
+pub mod differing_chords;
 pub mod drops;
 pub mod key_play;
 pub mod key_signs;

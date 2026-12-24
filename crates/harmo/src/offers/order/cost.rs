@@ -14,7 +14,7 @@ use super::{KEYS, KeyFits, KeyTerms, Moment, Standing, chord_tones, chord_window
 use crate::engine::rule::Citation;
 use crate::heard::Heard;
 use crate::offers::beat::unit;
-use crate::pitch::{pitch_class, tpc_from_name};
+use crate::pitch::{pitch_class, tpc_from_name, tpc_name};
 use crate::rules::sources::{
     ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023,
     KRUMHANSL_1990, TEMPERLEY_2001, TEMPERLEY_2007,
@@ -38,7 +38,7 @@ pub const TOO_COSTLY: Removal = Removal {
               key. The cost adds up three things. Notes: ln 12 for each note of the moment's beat that counts as outside the \
               chord (order.chord_tones), and again for each note struck outside the chord and each member not heard, beyond \
               those of the best chord offered, over whichever of the part of the beat, the beat, the half bar and the bar \
-              suits the chord best. Key: how much less likely the reading's key makes the music than the best key offered, \
+              suits the chord best. In both counts, a bass is one more where only other members of the chord sound lowest. Key: how much less likely the reading's key makes the music than the best key offered, \
               over the passage heard (order.key_fit) or over the moment's segment and its two neighbours, whichever suits \
               the key better; nothing where a reading names the chord of the cheapest reading in another key that stays open: \
               the main key, which best accounts for how the piece opens, the key the music last closed in, or the parallel \
@@ -101,8 +101,11 @@ const SPANS: [u8; 4] = [1, 2, 3, 4];
 /// What a reading costs to believe. Differences are taken from the best of the readings compared.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Cost {
-    /// The notes of the moment's beat that count as outside the chord (`chord_tones`).
+    /// The notes of the moment's beat that count as outside the chord (`chord_tones`), and the bass where another member
+    /// of the chord sounds lowest in its place (`Judged::is_over_another_member`).
     pub on_beat: usize,
+    /// Whether the bass is one of them.
+    pub is_bass_silent: bool,
     /// Those of them that sound outside the chord and stand for no member of it.
     pub outside: Vec<String>,
     /// How many more notes the chord leaves unexplained than the best chord, over the span that suits it best.
@@ -132,20 +135,24 @@ pub fn costs(heard: &Heard, moment: &Moment, labels: &[Label]) -> Vec<Cost> {
     let standings: Vec<Standing> = labels.iter().map(|label| chord_tones(&moment.notes, label)).collect();
     let chords: Vec<Judged> =
         labels.iter().zip(&standings).map(|(label, standing)| Judged::of(label, standing)).collect();
-    let spans = span_costs(heard.slices(), heard.now(), &chords);
+    let (slices, now) = (heard.slices(), heard.now());
+    let spans = span_costs(slices, now, &chords);
+    let beat = chord_window(slices, now).0.window();
     let keys = key_costs(&moment.keys, labels);
-    let cost = |(((label, standing), key), (over_span, span)): (((&Label, &Standing), f64), _)| {
-        let (on_beat, _) = standing.outside_chord();
+    let cost = |at: usize| {
+        let ((outside, _), (over_span, span)) = (standings[at].outside_chord(), spans[at]);
+        let is_bass_silent = chords[at].is_over_another_member(slices, beat);
         Cost {
-            on_beat,
-            outside: left_outside(standing),
+            on_beat: outside + usize::from(is_bass_silent),
+            is_bass_silent,
+            outside: left_outside(&standings[at]),
             over_span,
             span,
-            key,
-            steps: chords::steps_of(label),
+            key: keys[at],
+            steps: chords::steps_of(&labels[at]),
         }
     };
-    let mut costs: Vec<Cost> = labels.iter().zip(&standings).zip(keys).zip(spans).map(cost).collect();
+    let mut costs: Vec<Cost> = (0..labels.len()).map(cost).collect();
     name_in_open_keys(&moment.keys, labels, &mut costs);
     costs
 }
@@ -204,6 +211,8 @@ struct Judged {
     /// The notes of the beat that stand for a member of it (`stand_ins`), and those members.
     stand_ins: u16,
     stood_for: u16,
+    /// The pitch class of the bass it is named over.
+    bass: u8,
 }
 
 impl Judged {
@@ -215,12 +224,14 @@ impl Judged {
             chord: label.chord().members().fold(0, |set, note| set | 1 << pitch_class(note)),
             stand_ins: set(&mut standing.stands_for.iter().map(|stand_in| &stand_in.note)),
             stood_for: set(&mut standing.stands_for.iter().map(|stand_in| &stand_in.member)),
+            bass: pitch_class(label.bass()),
         }
     }
 
     /// How many notes the chord leaves unexplained over the slices of `window`: each pitch class outside it sounding as the
-    /// window begins or struck later, once for each slice where it is struck, and each of its members that never sounds. In
-    /// the slices of `beat`, a note that stands for a member counts as that member.
+    /// window begins or struck later, once for each slice where it is struck, each of its members that never sounds, and its
+    /// bass where another member sounds lowest in its place. In the slices of `beat`, a note that stands for a member counts
+    /// as that member.
     fn unexplained(&self, slices: &[Slice], window: (usize, usize), beat: (usize, usize)) -> usize {
         let mut heard = 0u16;
         let mut outside = 0;
@@ -234,7 +245,16 @@ impl Judged {
             heard |= set(false) | stood_for;
             outside += (set(at > window.0) & !(self.chord | stand_ins)).count_ones();
         }
-        (outside + (self.chord & !heard).count_ones()) as usize
+        let is_bass_silent = self.is_over_another_member(slices, window);
+        (outside + (self.chord & !heard).count_ones()) as usize + usize::from(is_bass_silent)
+    }
+
+    /// Reports whether members of the chord sound lowest in the slices of `window` and its bass is none of them, so that the
+    /// listener has to supply the bass that the reading names.
+    fn is_over_another_member(&self, slices: &[Slice], window: (usize, usize)) -> bool {
+        let lowest = slices.iter().take(window.1).skip(window.0).filter_map(Slice::bass);
+        let members = lowest.fold(0u16, |set, note| set | 1 << pitch_class(note.tpc)) & self.chord;
+        members != 0 && members & 1 << self.bass == 0
     }
 }
 
@@ -301,13 +321,15 @@ fn reason((label, cost): (&Label, &Cost), (best, least): (&Label, &Cost)) -> Str
         n => format!("{n} {which} notes"),
     };
     let amount = |here: usize, there: usize| NOTE.ln() * (here as f64 - there as f64);
-    let names =
-        if cost.outside.is_empty() { String::new() } else { format!(" ({})", cost.outside.join(", ")) };
+    let silent =
+        cost.is_bass_silent.then(|| format!("its bass {}, not heard as the bass", tpc_name(label.bass())));
+    let named: Vec<String> = cost.outside.iter().cloned().chain(silent).collect();
+    let names = if named.is_empty() { String::new() } else { format!(" ({})", named.join(", ")) };
     let on_beat = |which: &str| notes(cost.on_beat, least.on_beat, which);
     part(
         amount(cost.on_beat, least.on_beat),
-        format!("{} outside its chord on the beat{names}", on_beat("more")),
-        format!("{} outside its chord on the beat", on_beat("fewer")),
+        format!("{} left unexplained on the beat{names}", on_beat("more")),
+        format!("{} left unexplained on the beat", on_beat("fewer")),
     );
     let over_span = |which: &str| notes(cost.over_span, least.over_span, which);
     part(
@@ -382,7 +404,7 @@ mod tests {
     const D: (&str, Mode) = ("D", Mode::Major);
 
     fn cost(on_beat: usize, over_span: usize, key: f64, steps: u32) -> Cost {
-        Cost { on_beat, outside: vec![], over_span, span: "beat", key, steps }
+        Cost { on_beat, is_bass_silent: false, outside: vec![], over_span, span: "beat", key, steps }
     }
 
     /// Four unexplained notes cost a little more than a change of key and three less, and the cheapest reading stays however
@@ -486,6 +508,17 @@ mod tests {
         assert_eq!(steps(None, ("G", Quality::Minor)), 5);
     }
 
+    /// C–E–G over C on the first half bar and over E on the second: over C, the bass has to be supplied on beat 3 but not
+    /// over the bar. A note outside the chord in the bass takes no member's place.
+    #[test]
+    fn a_bass_that_another_member_replaces_counts_as_a_note() {
+        let slices = beats(&[&["C", "E", "G"], &["C", "G"], &["E", "G", "C"], &["F", "G"]]);
+        let over_c = Judged::of(&reading(C, None, ("C", Quality::Major)), &Standing::default());
+        assert!(over_c.is_over_another_member(&slices, (2, 3)));
+        assert!(!over_c.is_over_another_member(&slices, (0, 4)));
+        assert!(!over_c.is_over_another_member(&slices, (3, 4)));
+    }
+
     #[test]
     fn the_reason_names_what_makes_a_reading_dearer() {
         let labels = [reading(C, None, ("C", Quality::Major)), reading(G, None, ("A", Quality::Minor))];
@@ -494,8 +527,8 @@ mod tests {
         assert_eq!(left_out.len(), 1);
         assert_eq!(
             left_out[0].1,
-            "ii in G costs 12.5 more to believe than I in C, over the 9.3 of a change of key: 5.0 for 2 more notes outside \
-             its chord on the beat (C, G), 5.0 for 2 more notes left unexplained over the half bar, where its chord does best, \
+            "ii in G costs 12.5 more to believe than I in C, over the 9.3 of a change of key: 5.0 for 2 more notes left \
+             unexplained on the beat (C, G), 5.0 for 2 more notes left unexplained over the half bar, where its chord does best, \
              0.4 for a less likely key, 2.2 for a chord further from the tonic of its key."
         );
     }

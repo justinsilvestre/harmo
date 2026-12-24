@@ -617,10 +617,10 @@ pub const HARMONY_OF_THEIR_OWN: Condition = condition(
 
 /// A reading is offered over the bass that led its chord, though another member of the chord sounds lowest at the moment.
 pub const LED_BY_BASS: Condition = condition(
-    "while a chord lasts it is heard over its lowest bass, if that was struck on as strong a beat as any of its basses, though \
-     its other notes sound lowest later, unless the notes sounding then state a whole chord",
+    "while a chord lasts it is heard over its main bass, the lowest of those struck on its strongest beat, though its other \
+     notes sound lowest later; where the notes sounding then state a whole chord, only if the chord began over that bass",
     Basis::Decision(52),
-    Some("KPA pp. 115, 134"),
+    Some("KPA pp. 98, 115, 134"),
     "offer::pool::chord_bass",
 );
 

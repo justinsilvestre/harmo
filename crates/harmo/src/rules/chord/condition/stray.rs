@@ -165,6 +165,25 @@ pub fn unresolved_notes(slices: &[Slice], chord: Chord, end: usize, now: usize) 
     outside.filter(|note| !resolves(note)).copied().collect()
 }
 
+/// Reports whether a note struck at slice `at` outside a chord leads to no member of it: its line leaps, falls silent or
+/// turns before it reaches one. It need not reach one at once: the tones a passing tone connects "might be NCTs
+/// themselves" (Kostka, Payne and Almén 2023, p. 187), so a run by step in one direction embellishes the chord it leads
+/// to. `slices` are those heard by the report point.
+pub fn leads_to_no_member(slices: &[Slice], chord: Chord, (at, note): (usize, &SliceNote)) -> bool {
+    let (mut onset, mut note, mut direction) = (at, *note, None);
+    loop {
+        let line = NoteLine::heard_by_listener(slices, onset, &note, heard_until(slices));
+        let (Some((next, place)), Motion::Step(step)) = (line.next_at, line.departure()) else { return true };
+        if direction.is_some_and(|direction| direction != step) {
+            return true;
+        }
+        (onset, note, direction) = (next, slices[next].notes[place], Some(step));
+        if is_member(chord, &note) {
+            return false;
+        }
+    }
+}
+
 /// Reports whether a line goes by step to its next note, at `(slice, place)`, a member of a chord that lasts to slice `end`.
 fn is_step_to_member(
     slices: &[Slice],

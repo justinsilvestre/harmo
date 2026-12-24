@@ -553,7 +553,9 @@ fn a_reading_offered_says_its_notes_sound_only_where_the_notes_bear_out_some_rea
                 Some(false),
                 "the fixtures bear out some reading: {line}"
             );
-            assert!(line.contains(" sound ") && !line.contains("bear out no reading"), "{line}");
+            // A chord kept over its main bass is said to last, since that bass no longer sounds lowest (decision 52).
+            let is_borne_out = line.contains(" sound ") || line.contains("its chord still lasts over");
+            assert!(is_borne_out && !line.contains("bear out no reading"), "{line}");
             // Where the notes bear out no reading of the moment, the offering leaves none out by them (decision 24),
             // and the trace says so in place of naming notes that sound.
             traced.record.any_borne_out = Some(false);

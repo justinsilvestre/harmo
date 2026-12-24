@@ -7,7 +7,7 @@
 
 use crate::offers::evidence::notes::{classes_of, identifying_members_sound};
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::condition::stray::unresolved_notes;
+use crate::rules::chord::condition::stray::leads_to_no_member;
 use crate::rules::chord::sounding;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
@@ -31,24 +31,45 @@ pub struct Basses(Vec<Lowest>);
 impl Basses {
     /// Returns the basses of a chord held since slice `start`, up to slice `now`. `slices` are those heard by the report
     /// point. The music leaves the chord at a slice where
-    /// a note outside it is struck that does not go on by step to a member of it (`unresolved_notes`), or that sounds with
-    /// notes that state another chord whole.
+    /// a note outside it is struck that does not go on by step, or by a run of steps, to a member of it
+    /// (`leads_to_no_member`), or that sounds with notes that state another chord whole.
     pub fn of(slices: &[Slice], now: usize, chord: Chord, start: usize) -> Basses {
         let leaves = |&at: &usize| {
             let notes = &slices[at].notes;
-            notes.iter().any(|note| note.attacked && !is_member(chord, note.tpc))
+            let mut outside =
+                notes.iter().filter(|note| note.attacked && !is_member(chord, note.tpc)).peekable();
+            outside.peek().is_some()
                 && (sounding::state_a_whole_chord(notes)
-                    || !unresolved_notes(slices, chord, slices.len() - 1, at).is_empty())
+                    || outside.any(|note| leads_to_no_member(slices, chord, (at, note))))
         };
         let from = (start..=now).rev().find(leaves).map_or(start, |at| at + 1);
         Basses((from..=now).filter_map(|at| lowest(&slices[at], at, chord)).collect())
     }
 
-    /// Reports whether the chord is still heard at the moment over `bass`, a note that need not sound there any more. It is
-    /// the lowest bass the chord has had, struck on as strong a beat as any other. The root, third and any seventh have sounded
-    /// since it last sounded lowest, every note of the moment belongs to the chord, and those notes state no whole chord,
-    /// which would be heard over its own lowest note.
+    /// Reports whether the chord is still heard at the moment over `bass`, a note that need not sound there any more: over
+    /// the bass that led it (`is_led_by`) or the lowest it has had (`is_lowest_still_heard`).
     pub fn is_still_heard(&self, slices: &[Slice], now: usize, chord: Chord, bass: Tpc) -> bool {
+        self.is_led_by(slices, now, chord, bass) || self.is_lowest_still_heard(slices, now, chord, bass)
+    }
+
+    /// Reports whether `bass` led the chord and is still its main bass: the chord began over it, and of the basses struck on
+    /// the strongest beat it is the lowest. The basses that follow then give the one harmony "some variety" (Kostka, Payne
+    /// and Almén 2023, p. 115), also where a whole chord sounds over one of them, since the numeral is not repeated "when
+    /// only the inversion changes" (p. 98). The root, third and any seventh have sounded by the moment.
+    fn is_led_by(&self, slices: &[Slice], now: usize, chord: Chord, bass: Tpc) -> bool {
+        let is_bass = |lowest: &Lowest| pitch_class(lowest.note.tpc) == pitch_class(bass);
+        let struck = self.0.iter().filter(|lowest| lowest.struck_at.is_some());
+        let main = struck.max_by_key(|lowest| (lowest.struck_at, std::cmp::Reverse(lowest.note.midi)));
+        main.is_some_and(is_bass)
+            && self.0.first().is_some_and(|first| {
+                is_bass(first) && identifying_members_sound(chord, classes_of(slices, (first.slice, now)))
+            })
+    }
+
+    /// Reports whether `bass` is the lowest bass the chord has had, struck on as strong a beat as any other. The root, third
+    /// and any seventh have sounded since it last sounded lowest, every note of the moment belongs to the chord, and those
+    /// notes state no whole chord, which would be heard over its own lowest note.
+    fn is_lowest_still_heard(&self, slices: &[Slice], now: usize, chord: Chord, bass: Tpc) -> bool {
         let notes = &slices[now].notes;
         let last = self.over(bass).map(|lowest| lowest.slice).next_back();
         self.is_lowest(bass)
@@ -169,7 +190,16 @@ mod tests {
     fn a_note_under_a_whole_chord_makes_an_inversion_off_the_beat() {
         let chords: [&[(&str, i32)]; 2] = [&[("C", 48), ("G", 67)], &[("E", 52), ("G", 67), ("C", 72)]];
         assert_eq!(in_c_major(&chords, "E"), (false, false));
-        assert!(!in_c_major(&chords, "C").0);
+    }
+
+    #[test]
+    fn a_chord_goes_on_over_the_bass_that_led_it_under_whole_chords() {
+        let over_c: &[(&str, i32)] = &[("C", 48), ("G", 67), ("E", 76)];
+        let over_e: &[(&str, i32)] = &[("E", 40), ("G", 67), ("C", 72)];
+        assert!(in_c_major(&[over_c, over_e], "C").0, "E is struck on a weaker part of the beat");
+        assert!(!in_c_major(&[over_e, over_c, over_c], "C").0, "E led the chord");
+        let next_bar = [over_c, over_c, over_c, over_c, over_c, over_c, over_c, over_c, over_e];
+        assert!(!in_c_major(&next_bar, "C").0, "E, a lower bass, is struck on as strong a beat");
     }
 
     #[test]
@@ -182,6 +212,12 @@ mod tests {
     fn a_passing_note_does_not_end_the_bass() {
         let run: [&[(&str, i32)]; 4] = [&[("C", 48)], &[("E", 64)], &[("F", 65)], &[("E", 64)]];
         assert!(in_c_major(&run, "C").0);
+        let scale: [&[(&str, i32)]; 5] =
+            [&[("C", 48)], &[("G", 67)], &[("A", 69)], &[("B", 71)], &[("E", 52)]];
+        assert!(!in_c_major(&scale, "C").0, "a run that no member ends");
+        let whole: [&[(&str, i32)]; 5] =
+            [&[("C", 48), ("E", 64)], &[("G", 67)], &[("A", 69)], &[("B", 71)], &[("C", 72)]];
+        assert!(in_c_major(&whole, "C").0);
     }
 
     /// Whether C major over E is still heard at the last slice under a line that goes on alone.

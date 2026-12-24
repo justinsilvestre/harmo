@@ -1603,8 +1603,8 @@ fn offer_clause(
         ),
         Some(true) if stands_on(record, BassHeard::LedChord) => (
             format!(
-                "its chord still lasts over {}, the lowest bass it has had, struck on as strong a beat as any since, though that \
-                 note no longer sounds lowest at {at}",
+                "its chord still lasts over {}, the lowest of the basses struck on its strongest beat, though that note no longer \
+                 sounds lowest at {at}",
                 words::pitch(label.bass())
             ),
             words::stated(c::LED_BY_BASS),
