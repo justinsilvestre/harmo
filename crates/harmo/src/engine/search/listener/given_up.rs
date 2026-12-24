@@ -11,7 +11,7 @@
 use super::opening::Stated;
 use super::trace;
 use crate::memory::key::key_set::KeySet;
-use crate::rules::key::given_up::{leaves, stays_in};
+use crate::rules::key::given_up::{KeysLeft, stays_in};
 use crate::rules::key::opening::states_tonic;
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
@@ -36,12 +36,11 @@ impl KeysHeard {
             let others: Vec<Key> = others.collect::<KeySet>().iter().collect();
             let stays = |&key: &Key| stays_in(key, cadence, (slices, index));
             let is_home = |key: Key| self.settled.first().is_some_and(|home| home.tonic == key.tonic);
-            let is_left = |&key: &Key| !is_home(key) && !stays(&key) && leaves(key, cadence, (slices, index));
-            let left: KeySet = others.iter().copied().filter(is_left).collect();
-            if !left.is_empty() {
-                trace::given_up(index, left, cadence);
+            let away: Vec<Key> = others.iter().copied().filter(|&key| !is_home(key)).collect();
+            if let Some(left) = KeysLeft::at(&away, cadence, (slices, index)) {
+                trace::given_up(index, &left);
                 for ((_, (state, _)), _) in stated.iter_mut() {
-                    state.play = state.play.giving_up(left, cadence);
+                    state.play = state.play.giving_up(&left);
                 }
             }
             if others.iter().any(stays) {

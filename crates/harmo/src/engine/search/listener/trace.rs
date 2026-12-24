@@ -27,10 +27,10 @@ use crate::engine::search::evidence::{ByEvidence, Contradicted, Fits, all_contra
 use crate::engine::search::listener::chord::ChordsHeard;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::proposals::{ProposedChord, Readings};
-use crate::memory::key::key_set::KeySet;
 use crate::memory::key::play::{KeyPlay, Tonicized};
 use crate::rules::chord::condition::RuledBy;
 use crate::rules::chord::condition::stray::Stray;
+use crate::rules::key::given_up::KeysLeft;
 use crate::rules::key::in_play::Sign;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
@@ -443,9 +443,10 @@ pub fn confirmed(at: usize, key: Key) {
     });
 }
 
-/// Records the keys that every history gives up at slice `at` for the key `to` of a cadence heard before.
-pub fn given_up(at: usize, keys: KeySet, to: Key) {
-    with_record(|record| record.given_up.extend(keys.iter().map(|key| (at, key, to))));
+/// Records the keys that every history gives up at slice `at` for the key of a cadence heard before.
+pub fn given_up(at: usize, left: &KeysLeft) {
+    let given_up = || left.keys().iter().map(|key| (at, key, left.cadence()));
+    with_record(|record| record.given_up.extend(given_up()));
 }
 
 /// Records what the offering found of a reading of the moment `now` in the reading's key and chord: the spans of its

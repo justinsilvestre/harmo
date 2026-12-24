@@ -17,6 +17,7 @@
 use super::key_set::KeySet;
 use crate::engine::model::KeySegment;
 use crate::engine::search::listener::trace::{self, Settle};
+use crate::rules::key::given_up::KeysLeft;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
     Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
@@ -236,9 +237,10 @@ impl KeyPlay {
         back
     }
 
-    /// Returns the keys in play once every history has given up `keys` for the key `to`: the key `to` is established
-    /// where one of them was.
-    pub fn giving_up(self, keys: KeySet, to: Key) -> KeyPlay {
+    /// Returns the keys in play once every history has given up the keys that the music left: the key it went on in is
+    /// established where one of them was.
+    pub fn giving_up(self, given_up: &KeysLeft) -> KeyPlay {
+        let (keys, to) = (given_up.keys(), given_up.cadence());
         if self.opening || !keys.iter().any(|key| key == self.established) {
             return self;
         }
@@ -428,8 +430,7 @@ impl One {
                 if has_accidental_ahead(local, self.established, slices, at) {
                     One { cadence_open: false, ..self }
                 } else {
-                    trace::confirmed(at, local);
-                    self.confirmed()
+                    self.confirmed(at, local)
                 }
             }
             _ if at == chord_start => One { cadence_open: false, ..self },
@@ -463,18 +464,11 @@ impl One {
         }
     }
 
-    /// Returns the keys in play once a cadence confirms the key in play: the key before is dropped.
-    fn confirmed(self) -> One {
-        match self.in_play {
-            Some(local) => One {
-                established: local,
-                in_play: None,
-                cadence_open: false,
-                tonicized: Tonicized::No,
-                ..self
-            },
-            None => One { cadence_open: false, ..self },
-        }
+    /// Returns the keys in play once a cadence confirms the key in play, `local`, as a new group begins at slice `at`: the
+    /// key before is dropped.
+    fn confirmed(self, at: usize, local: Key) -> One {
+        trace::confirmed(at, local);
+        One { established: local, in_play: None, cadence_open: false, tonicized: Tonicized::No, ..self }
     }
 }
 

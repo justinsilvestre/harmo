@@ -3,6 +3,7 @@
 //! signs of a modulation (Kostka, Payne and Almén 2023, p. 299).
 
 use crate::engine::model::Category;
+use crate::memory::key::key_set::KeySet;
 use crate::rules::chord::sounding::state;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::sign::sounds_foreign_members;
@@ -37,8 +38,34 @@ pub fn stays_in(held: Key, cadence: Key, at: (&[Slice], usize)) -> bool {
 /// Reports whether the music goes on in the key of the cadence at slice `index`: the notes state a chord that it has and
 /// the key held lacks, other than an applied chord of the key held, with which "a change of tonic has not taken place"
 /// (Kostka, Payne and Almén 2023, p. 256).
-pub fn leaves(held: Key, cadence: Key, at: (&[Slice], usize)) -> bool {
+fn leaves(held: Key, cadence: Key, at: (&[Slice], usize)) -> bool {
     chords_of_one_key((cadence, held), at).any(|chord| !is_applied(chord, held))
+}
+
+/// The keys that the music leaves for the key of a cadence before: those from which it goes on (`leaves`) and in which it
+/// does not stay (`stays_in`). Only `KeysLeft::at` makes it, so a key is given up for no other reason.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct KeysLeft {
+    keys: KeySet,
+    cadence: Key,
+}
+
+impl KeysLeft {
+    /// Returns which of the keys held the music leaves at slice `index` for the key of the cadence, if any.
+    pub fn at(held: &[Key], cadence: Key, at: (&[Slice], usize)) -> Option<KeysLeft> {
+        let is_left = |key: &Key| !stays_in(*key, cadence, at) && leaves(*key, cadence, at);
+        let keys: KeySet = held.iter().copied().filter(is_left).collect();
+        (!keys.is_empty()).then_some(KeysLeft { keys, cadence })
+    }
+
+    pub fn keys(&self) -> KeySet {
+        self.keys
+    }
+
+    /// The key of the cadence, in which the music goes on.
+    pub fn cadence(&self) -> Key {
+        self.cadence
+    }
 }
 
 fn is_applied(chord: Chord, key: Key) -> bool {
