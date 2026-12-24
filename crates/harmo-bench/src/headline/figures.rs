@@ -359,10 +359,12 @@ fn of_layer(counts: &LayerCounts, layer: Layer) -> &CategoryCounts {
 
 /// How much the acceptable readings outweigh the poor ones times the layer's `poor_weight`, per moment. The ratio is
 /// linear in the counts, so over the same moments its change is the change in acceptable readings per moment less the
-/// weight times the change in poor ones.
+/// weight times the change in poor ones. Where no number of acceptable readings makes up for a poor one, only the poor
+/// ones count, against the change.
 fn earned(tally: Tally, moments: u64, layer: Layer) -> Ratio {
-    let poor = poor_weight(layer) * tally.poor as f64;
-    Ratio { part: tally.acceptable as f64 - poor, whole: moments as f64, scale: 1.0 }
+    let poor = tally.poor as f64;
+    let part = poor_weight(layer).map_or(-poor, |weight| tally.acceptable as f64 - weight * poor);
+    Ratio { part, whole: moments as f64, scale: 1.0 }
 }
 
 fn shares(counts: &CategoryCounts, whole: u64) -> Vec<Ratio> {

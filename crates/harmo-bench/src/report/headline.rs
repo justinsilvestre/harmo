@@ -39,15 +39,15 @@ const NOTHING: &str = "Where is nothing offered? The share of the music with no 
 either, for information. A good reading lost or gained with all the others at a moment counts in 1.";
 const EARNED: &str = "Are the readings offered earned? Per moment, over the same moments as 2, the readings offered that are right, written \
 differently or defensible, less those that are not times the weight of a poor one, as measured by blind judging: \
-0.9 for whole readings, 0.2 for the key alone, 0.8 for the chord alone. Where the interval of its change is not \
-wholly below zero, a rise in that layer's poor readings does not count against the change, in the set or collection \
+13.8 for whole readings and 1.2 for the key alone. For the chord alone no number of acceptable ones was found to make up \
+for a poor one, so only the poor ones count. Where the interval of its change is not wholly below zero, a rise in that layer's poor readings does not count against the change, in the set or collection \
 concerned.";
 const LAYER_POOR: &str = "2b. Fewer poor keys and chords offered by layer: the keys and chords offered one layer at a \
 time, whatever their rank, judged by the key alone and the chord alone, that are not acceptable, per moment, compared \
 as in 2 only where both versions offer something. A rise is allowed where that layer's offers are earned (below).";
 const LAYER_EARNED: &str = "Are the offers by layer earned? Per moment, over the same moments, the keys and chords offered by layer that are \
-right, written differently or defensible, less those that are not times the weight of a poor one: 0.2 for keys, 0.8 for \
-chords.";
+right, written differently or defensible, less those that are not times the weight of a poor one: 1.2 for keys. For \
+chords only the poor ones count, as above.";
 const BOTH: &str = "3. When experts disagree, are both views offered? Where two experts give different readings, \
 the share of the music where the engine offers both, each layer offered on its own.";
 const SHARED: &str = "4. Where experts agree, is their reading offered? Where two experts give the same reading, the \

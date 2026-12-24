@@ -1,0 +1,142 @@
+[
+ {
+  "name": "E001",
+  "verdict": "plausible",
+  "relation": "root added: rootless dominant seventh made complete",
+  "confidence": "medium",
+  "reason": "B3 D4 F4 with B in the bass between C chords works as a dominant; G is not struck, but the G B D F chord at 407 confirms the function."
+ },
+ {
+  "name": "E002",
+  "verdict": "doubtful",
+  "relation": "root left out",
+  "confidence": "medium",
+  "reason": "B2 F3 D5 are held, but G3 is struck within the same beat and G4 follows at once, so G is heard as the root of a G seventh."
+ },
+ {
+  "name": "E003",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The notes are C3 E4 C5 with G5, a plain C major triad; there is no F or A in it."
+ },
+ {
+  "name": "E004",
+  "verdict": "doubtful",
+  "relation": "root and position differ: E-flat seventh without its root",
+  "confidence": "medium",
+  "reason": "Only Bb4 and Db5 sound at the moment with G just before, but Eb5 enters on the next beat and Eb was the root earlier in the arpeggio, so a triad without Eb strains."
+ },
+ {
+  "name": "E005",
+  "verdict": "plausible",
+  "relation": "root C-sharp in place of the ninth D",
+  "confidence": "high",
+  "reason": "E#3 is held in the bass with G#3, C#5 and B4 struck over it; D has moved to C#, giving a full C-sharp seventh in first inversion."
+ },
+ {
+  "name": "E006",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "The chord is C seventh, but its bass is the C2 struck on the downbeat; G3 is lowest only for a passing sixteenth after the moment."
+ },
+ {
+  "name": "E007",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "Only C# octaves sound at the moment and through the bar; B first comes with the next chord, over E#, so no seventh belongs here."
+ },
+ {
+  "name": "E008",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The line turns around Db5, C5 and Bb4 after a B-flat minor chord; Eb was only a passing note and no Gb sounds in the beat."
+ },
+ {
+  "name": "E009",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The notes are A4 C5 E5, an A minor triad leading to E major; the F of the preceding chord has moved to E."
+ },
+ {
+  "name": "E010",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "C3 and C4 are struck in the bass under G Bb and F resolving to E, a C seventh; G is not the bass and no Db sounds in this beat."
+ },
+ {
+  "name": "E011",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "C5 and Eb5 with F4 after them suggest a neighbouring dominant harmony between B-flat chords; there is no G, and no Bb in the bass."
+ },
+ {
+  "name": "E012",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "Eb3 is struck under Bb3 Eb4 G4, a plain E-flat triad; the D3 just before is a passing note rising to Eb."
+ },
+ {
+  "name": "E013",
+  "verdict": "wrong",
+  "relation": "different chord or bass",
+  "confidence": "medium",
+  "reason": "The bass at the moment is C3, moving on from the D3 of the previous beat; Bb and D over it are suspended and move to A and C, so D is not the bass."
+ },
+ {
+  "name": "E014",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "E3 and E4 are struck in the bass with C5 as the C major chord is arpeggiated, so first inversion is a fair hearing."
+ },
+ {
+  "name": "E015",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Bb3 and G4 are struck, chord notes of G minor; the A3 and F#4 just before are neighbour notes."
+ },
+ {
+  "name": "E016",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "Eb3 G3 Bb3 Eb4 G4 is a complete E-flat triad with Eb in the bass."
+ },
+ {
+  "name": "E017",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "D5 is an unaccompanied passing note off the beat in the descent E D C# B after an E major cadence; no G natural sounds until the next bar."
+ },
+ {
+  "name": "E018",
+  "verdict": "plausible",
+  "relation": "root added: rootless dominant seventh made complete",
+  "confidence": "medium",
+  "reason": "B3 D4 G#4 with B in the bass resolves to A minor as a dominant; E is not sounding, but the missing root is easily understood."
+ },
+ {
+  "name": "E019",
+  "verdict": "plausible",
+  "relation": "seventh of the diminished chord in place of the dominant's root",
+  "confidence": "high",
+  "reason": "G#2 B3 D4 F4 is struck three times and fills the bar, a complete diminished seventh; E replaces F only in the next bar."
+ },
+ {
+  "name": "E020",
+  "verdict": "doubtful",
+  "relation": "different chord: added sixth taken as root",
+  "confidence": "medium",
+  "reason": "F#5 and then E5 over the A bass could suggest it, but they are passing notes in the scale A G# F# E D that prolongs the A major chord."
+ }
+]

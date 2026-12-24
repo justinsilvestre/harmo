@@ -98,7 +98,7 @@ fn the_acceptable_share_leaves_out_the_moments_whose_notes_state_no_chord() {
 
 #[test]
 fn the_earned_figure_takes_the_weighted_poor_readings_from_the_acceptable_ones() {
-    let every = LayerCounts { whole: [1, 1, 1, 0, 1], key: [0, 0, 0, 0, 1], chord: [2, 0, 0, 0, 0] };
+    let every = LayerCounts { whole: [1, 1, 1, 0, 1], key: [0, 0, 0, 0, 1], chord: [2, 0, 0, 0, 1] };
     let offered = OfferedCounts { frames: 4, readings: 4, every, ..OfferedCounts::default() };
     let layers = LayerAlternatives { frames: 5, first_key: [4, 0, 0, 0, 0], ..Default::default() };
     let piece = PieceCounts {
@@ -110,8 +110,9 @@ fn the_earned_figure_takes_the_weighted_poor_readings_from_the_acceptable_ones()
         order: None,
     };
     let parts: Vec<f64> = Figure::Earned.ratios(&piece).unwrap().iter().map(|r| r.part).collect();
-    let [whole, key] = [Layer::Whole, Layer::Key].map(poor_weight);
-    assert_eq!(parts, vec![3.0 - whole, -key, 2.0]);
+    let [whole, key] = [Layer::Whole, Layer::Key].map(|layer| poor_weight(layer).unwrap());
+    // No number of acceptable chords makes up for a poor one, so only the poor one counts.
+    assert_eq!(parts, vec![3.0 - whole, -key, -1.0]);
 }
 
 #[test]
