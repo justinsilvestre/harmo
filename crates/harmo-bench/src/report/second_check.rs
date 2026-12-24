@@ -2,9 +2,10 @@
 //! the end of the piece, with the gap between the two and the change from the previous run. It decides nothing.
 
 use crate::checks::{CHECKS, Check, ORDER_CHECKS, Verdict};
+use crate::headline::figures::Figure;
 use crate::headline::table::{Table, interval_cell};
 use crate::judging_point::JudgingPoint;
-use crate::report::checks::{check_decimals, judge_check};
+use crate::report::checks::{check_decimals, judge_check, unchecked_note};
 use crate::report::headline::Headline;
 use crate::report::summary::short_name;
 
@@ -23,7 +24,9 @@ impl SecondCheck<'_, '_> {
         println!("\n{title}\n{}", "-".repeat(title.len()));
         println!(
             "\nThese show how the engine does while it listens. They decide nothing, but a large gap between them and \
-the figures judged at the end points to a fault. The gap is the figure at the end less the figure while listening."
+the figures judged at the end points to a fault. The gap is the figure at the end less the figure while listening. \
+Poor readings are given here per moment that has a reading at that point; their change counts only the moments where \
+both versions offer something."
         );
         let reasons = &self.two_bars.not_comparable;
         if !reasons.is_empty() {
@@ -31,6 +34,11 @@ the figures judged at the end points to a fault. The gap is the figure at the en
                 "No change is given, since the previous run cannot be judged here: {}.",
                 reasons.join("; ")
             );
+        }
+        if self.two_bars.is_judged()
+            && let Some(note) = unchecked_note(&self.two_bars.unchecked())
+        {
+            println!("{note}");
         }
         let order: &[Check] = if with_order { &ORDER_CHECKS } else { &[] };
         for (set, _) in &self.at_end.sets {
@@ -42,8 +50,22 @@ the figures judged at the end points to a fault. The gap is the figure at the en
             for check in CHECKS.iter().chain(order) {
                 self.add_rows(&mut table, set, check);
             }
+            self.add_nothing_offered(&mut table, set);
             println!("\n{}", table.render().trim_end());
         }
+    }
+
+    /// Adds the share of the music where nothing is offered, for information.
+    fn add_nothing_offered(&self, table: &mut Table, set: &str) {
+        let values = |headline: &Headline| headline.values_now(set, Figure::NothingOffered);
+        let (Some(end), Some(two_bars)) = (values(self.at_end), values(self.two_bars)) else { return };
+        let mut cells = gap_cells(end[0], two_bars[0], 2);
+        let compared =
+            self.two_bars.values(set, Figure::NothingOffered).filter(|_| self.two_bars.is_judged());
+        if let Some(changes) = compared.and_then(|values| values.changes) {
+            cells.extend([interval_cell(&changes[0], 2), String::new()]);
+        }
+        table.row("nothing offered (for information)", cells);
     }
 
     fn add_rows(&self, table: &mut Table, set: &str, check: &'static Check) {
@@ -52,18 +74,22 @@ the figures judged at the end points to a fault. The gap is the figure at the en
         let judged = if self.two_bars.is_judged() { judge_check(self.two_bars, set, check) } else { vec![] };
         let decimals = check_decimals(check);
         for (column, layer) in check.columns.iter().enumerate() {
-            let (end, two_bars) = (end[column], two_bars[column]);
-            let mut cells = vec![
-                format!("{end:.decimals$}"),
-                format!("{two_bars:.decimals$}"),
-                format!("{:+.decimals$}", end - two_bars),
-            ];
+            let mut cells = gap_cells(end[column], two_bars[column], decimals);
             if let Some(judged) = judged.get(column) {
                 cells.extend([interval_cell(&judged.change, decimals), word(judged.verdict).to_string()]);
             }
             table.row(&format!("{}, {layer}", short_name(check)), cells);
         }
     }
+}
+
+/// A figure at the end of the piece, while listening, and the gap between the two.
+fn gap_cells(end: f64, two_bars: f64, decimals: usize) -> Vec<String> {
+    vec![
+        format!("{end:.decimals$}"),
+        format!("{two_bars:.decimals$}"),
+        format!("{:+.decimals$}", end - two_bars),
+    ]
 }
 
 /// The verdict on a change as the second check words it, which fails nothing.

@@ -7,6 +7,7 @@ use crate::headline::figures::{FIRST_K_COLUMNS, Figure, RANK_COLUMNS};
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::report::checks::{
     Decision, Judged, check_decimals, decide, judge_check, judged_collections, order_note, print_no_verdict,
+    unchecked_note,
 };
 use crate::report::headline::{Headline, unpaired_order};
 use crate::results::set_names::row_name;
@@ -19,12 +20,13 @@ enum Row {
 }
 
 /// The figures in the order of docs/measures.md, each with the short name that the summary gives it.
-const ROWS: [Row; 15] = [
+const ROWS: [Row; 16] = [
     Row::Check("1 acceptable offered", &CHECKS[0]),
     Row::Check("2 poor per moment", &CHECKS[1]),
     Row::Shown("  earned", Figure::Earned, &["whole", "key", "chord"], 4),
     Row::Check("2b poor by layer", &CHECKS[4]),
     Row::Shown("  earned by layer", Figure::LayerEarned, &["key", "chord"], 4),
+    Row::Shown("nothing offered (for information)", Figure::NothingOffered, &["share"], 2),
     Row::Check("3 both views offered", &CHECKS[2]),
     Row::Check("4 shared reading offered", &CHECKS[3]),
     Row::Check("no chord stated, acceptable", &CHECKS[5]),
@@ -69,6 +71,11 @@ pub fn print_summary(headline: &Headline) {
     let shown = if headline.has_previous() { "change from the previous run" } else { "this run's figures" };
     println!("\nThe readings offered at each moment, judged at the end of the piece: {shown}");
     print_figures(headline);
+    if headline.has_previous() {
+        println!(
+            "2 and 2b, with their earned figures, count only the moments where both versions offer something"
+        );
+    }
     let unpaired = unpaired_order(headline);
     if headline.has_previous() && !unpaired.is_empty() {
         println!(
@@ -84,6 +91,9 @@ pub fn print_summary(headline: &Headline) {
     } else if let Some(decision) = decide(headline) {
         let named: Vec<&str> = headline.sets.iter().map(|(set, _)| set.as_str()).collect();
         println!("\n{}", order_note(headline));
+        if let Some(note) = unchecked_note(&decision.unchecked) {
+            println!("{note}");
+        }
         println!("{}", verdict_line(&named, &decision));
     }
     print_beside(headline);
@@ -197,7 +207,24 @@ fn add_shown(
             })
             .collect();
         table.row(&format!("{name}, {layer}").replace(", share", ""), cells);
+        if figure == Figure::NothingOffered && headline.has_previous() {
+            table.row("    before → after", shares_before_and_after(headline, figure, column, decimals));
+        }
     }
+}
+
+/// A figure's value in the previous run and in this one for each set named, with an empty cell under each verdict.
+fn shares_before_and_after(
+    headline: &Headline,
+    figure: Figure,
+    column: usize,
+    decimals: usize,
+) -> Vec<String> {
+    let cells = |(set, _): &(String, Vec<String>)| {
+        let values = headline.values(set, figure);
+        [values.map_or(String::new(), |v| before_after(&v, column, decimals)), String::new()]
+    };
+    headline.sets.iter().flat_map(cells).collect()
 }
 
 /// The change in a column with its interval, or its value where there is no previous run.
@@ -271,12 +298,12 @@ fn collection_line(headline: &Headline, collection: &str) -> Option<String> {
 
 /// The verdict with the number of figures better, failing and allowed by the earned rule.
 fn verdict_line(named_sets: &[&str], decision: &Decision) -> String {
-    let word = if decision.is_kept() { "KEPT" } else { "REJECTED" };
     let is_named = |judged: &&Judged| named_sets.contains(&judged.set.as_str());
     let named = decision.failures.iter().filter(is_named).count();
     let in_collections = decision.failures.len() - named;
     let mut line = format!(
-        "{word} by the checks: {} better, {named} failing in the sets named and {in_collections} in collections",
+        "{}: {} better, {named} failing in the sets named and {in_collections} in collections",
+        decision.outcome().text(),
         decision.gains.len()
     );
     if !decision.allowed.is_empty() {
@@ -298,7 +325,7 @@ mod tests {
     #[test]
     fn the_verdict_counts_failures_in_the_sets_named_apart_from_collections() {
         let failures = vec![judged("tune", Verdict::Fails), judged("tune-wir", Verdict::Fails)];
-        let decision = Decision { gains: vec![], failures, allowed: vec![] };
+        let decision = Decision { gains: vec![], failures, allowed: vec![], unchecked: vec![] };
         assert_eq!(
             verdict_line(&["tune"], &decision),
             "REJECTED by the checks: 0 better, 1 failing in the sets named and 1 in collections."
@@ -307,9 +334,23 @@ mod tests {
 
     #[test]
     fn the_verdict_keeps_a_change_better_somewhere_and_failing_nowhere() {
-        let decision =
-            Decision { gains: vec![judged("tune", Verdict::Better)], failures: vec![], allowed: vec![] };
+        let gains = vec![judged("tune", Verdict::Better)];
+        let decision = Decision { gains, failures: vec![], allowed: vec![], unchecked: vec![] };
         assert!(verdict_line(&["tune"], &decision).starts_with("KEPT"));
+    }
+
+    #[test]
+    fn a_change_is_not_kept_while_a_check_could_not_be_made() {
+        let gains = vec![judged("tune", Verdict::Better)];
+        let decision = Decision { gains, failures: vec![], allowed: vec![], unchecked: vec![&CHECKS[4]] };
+        assert!(verdict_line(&["tune"], &decision).starts_with("NO VERDICT"));
+    }
+
+    #[test]
+    fn a_failure_rejects_a_change_though_a_check_could_not_be_made() {
+        let failures = vec![judged("tune", Verdict::Fails)];
+        let decision = Decision { gains: vec![], failures, allowed: vec![], unchecked: vec![&CHECKS[4]] };
+        assert!(verdict_line(&["tune"], &decision).starts_with("REJECTED"));
     }
 
     #[test]

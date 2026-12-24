@@ -9,7 +9,7 @@ fn figures() -> Figures {
         end_offered: 1.45,
         two_bars_offered: 3.05,
         end_acceptable: 92.0,
-        two_bars_acceptable: 96.0,
+        two_bars_acceptable: 91.6,
         tune_pieces: 975,
         test_pieces: 60,
         test_right: 63.9,
@@ -59,7 +59,9 @@ fn names_the_mean_numbers_offered() {
 #[test]
 fn names_how_often_a_good_reading_is_offered_at_both_points() {
     let text = document(&figures());
-    assert!(text.contains("acceptable for 96.0% of the music; at the end of the piece, for 92.0%"));
+    assert!(
+        text.contains("acceptable for 92.0% of the music at the end of the piece, and for 91.6% two bars")
+    );
 }
 
 #[test]
@@ -96,8 +98,8 @@ fn refuses_to_call_some_readings_poor_when_few_are_unexplained() {
 }
 
 #[test]
-fn refuses_to_say_it_loses_good_readings_when_it_keeps_them() {
-    assert!(fails(|f| f.end_acceptable = 95.5));
+fn refuses_to_say_it_does_as_well_at_both_points_when_it_loses_good_readings() {
+    assert!(fails(|f| f.end_acceptable = 86.4));
 }
 
 #[test]

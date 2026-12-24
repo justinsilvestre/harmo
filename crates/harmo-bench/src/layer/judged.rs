@@ -11,7 +11,9 @@
 
 use crate::judging_point::JudgingPoint;
 use crate::offered::contexts::Offer;
+use crate::offered::lists::letter;
 use crate::offered::sources::sources_folder;
+use crate::practical::Category;
 use crate::practical::counts::CategoryCounts;
 use crate::practical::key::Judged;
 use crate::practical::tally::{OfferedVerdict, PieceExperts, better_verdict};
@@ -44,6 +46,12 @@ pub struct LayerAlternatives {
     /// The first chord offered by layer at each frame. Older runs lack it.
     #[serde(default)]
     pub first_chord: CategoryCounts,
+    /// The verdicts at each labelled frame, so that two runs can be compared moment by moment: consecutive frames alike
+    /// written `FIRST+LENGTH KEYS CHORDS`, such as `16+8 ru rdu`, with the letter of the verdict
+    /// (`offered::lists::letter`) on each key and on each chord in the order offered, or `-` where none is offered.
+    /// Kept for a piece only: merged counts leave it empty. Older runs lack it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub moments: Vec<String>,
 }
 
 impl LayerAlternatives {
@@ -58,6 +66,13 @@ impl LayerAlternatives {
         for (mine, theirs) in pairs {
             mine.iter_mut().zip(theirs).for_each(|(count, extra)| *count += extra);
         }
+    }
+
+    /// Returns the frames at which something is offered. The keys and chords offered by layer are those of the readings
+    /// offered whole (`harmo::offers::layer::heard::layer_offers_of_whole`), so these are also the frames at which a
+    /// whole reading is offered. Returns `None` for a run saved before the first of each layer was counted.
+    pub fn frames_with_offers(&self) -> Option<u64> {
+        self.every().map(|_| self.first_key.iter().sum())
     }
 
     /// Returns every key and every chord offered by layer, the first of each included, or `None` for a run saved
@@ -86,14 +101,55 @@ pub fn layer_alternatives(
         (layer_verdicts_held(experts, &keys), layer_verdicts_held(experts, &chords));
     write_layer_sources(analysis, piece, (count, config, point), &chord_verdicts, experts);
     let mut counts = LayerAlternatives::default();
+    let mut moments = MomentWriter::default();
     for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {
         counts.frames += 1;
         key_verdicts[frame].iter().take(1).for_each(|v| counts.first_key[v.key as usize] += 1);
         chord_verdicts[frame].iter().take(1).for_each(|v| counts.first_chord[v.chord as usize] += 1);
         key_verdicts[frame].iter().skip(1).for_each(|v| counts.key[v.key as usize] += 1);
         chord_verdicts[frame].iter().skip(1).for_each(|v| counts.chord[v.chord as usize] += 1);
+        let keys = letters(key_verdicts[frame].iter().map(|v| v.key));
+        let chords = letters(chord_verdicts[frame].iter().map(|v| v.chord));
+        moments.add(frame, format!("{keys} {chords}"));
     }
+    counts.moments = moments.finish();
     counts
+}
+
+/// Writes the letter of each verdict, or `-` where there is none.
+fn letters(categories: impl Iterator<Item = Category>) -> String {
+    let letters: String = categories.map(letter).collect();
+    if letters.is_empty() { "-".to_string() } else { letters }
+}
+
+/// Writes what is recorded at each frame, consecutive frames alike as one entry `FIRST+LENGTH TEXT`.
+#[derive(Default)]
+struct MomentWriter {
+    entries: Vec<String>,
+    last: Option<(usize, usize, String)>,
+}
+
+impl MomentWriter {
+    fn add(&mut self, frame: usize, text: String) {
+        match &mut self.last {
+            Some((first, length, same)) if *first + *length == frame && *same == text => *length += 1,
+            _ => {
+                self.flush();
+                self.last = Some((frame, 1, text));
+            }
+        }
+    }
+
+    fn flush(&mut self) {
+        if let Some((first, length, text)) = self.last.take() {
+            self.entries.push(format!("{first}+{length} {text}"));
+        }
+    }
+
+    fn finish(mut self) -> Vec<String> {
+        self.flush();
+        self.entries
+    }
 }
 
 /// A reading that stands for a key or chord offered by layer, and how its key is judged alone.
@@ -271,7 +327,7 @@ fn write_layer_sources(
         for (place, ((chord, source, held, support), verdict)) in
             by_frame[frame].iter().zip(&verdicts[frame]).enumerate()
         {
-            let letter = crate::offered::lists::letter(verdict.chord);
+            let letter = letter(verdict.chord);
             let _ =
                 writeln!(text, "{frame}\t{place}\t{}\t{source}\t{held}\t{support}\t{letter}", chord.name());
         }

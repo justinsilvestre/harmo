@@ -164,14 +164,55 @@ pub struct Decision {
     pub failures: Vec<Judged>,
     /// The rises allowed by the earned rule, in a set named or a collection.
     pub allowed: Vec<Judged>,
+    /// The checks that could not be made, since the previous run does not record what they need.
+    pub unchecked: Vec<&'static Check>,
+}
+
+/// What the checks say of a change.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Outcome {
+    /// Some figure that can improve is better in a set named, and no check fails in any set or collection.
+    Kept,
+    Rejected,
+    /// No check made fails, but some check could not be made.
+    Undecided,
+}
+
+impl Outcome {
+    /// Says the outcome in capitals, as reports print it.
+    pub fn text(self) -> &'static str {
+        match self {
+            Outcome::Kept => "KEPT by the checks",
+            Outcome::Rejected => "REJECTED by the checks",
+            Outcome::Undecided => "NO VERDICT, since some check could not be made",
+        }
+    }
 }
 
 impl Decision {
-    /// Reports whether the change is kept: some figure that can improve is better in a set named, and no check
-    /// fails in any set or collection.
-    pub fn is_kept(&self) -> bool {
-        !self.gains.is_empty() && self.failures.is_empty()
+    pub fn outcome(&self) -> Outcome {
+        if !self.failures.is_empty() {
+            Outcome::Rejected
+        } else if !self.unchecked.is_empty() {
+            Outcome::Undecided
+        } else if self.gains.is_empty() {
+            Outcome::Rejected
+        } else {
+            Outcome::Kept
+        }
     }
+}
+
+/// Says which checks could not be made against the previous run, and why, or returns `None` where all were made.
+pub fn unchecked_note(unchecked: &[&'static Check]) -> Option<String> {
+    let names: Vec<&str> = unchecked.iter().map(|check| check.id).collect();
+    (!names.is_empty()).then(|| {
+        format!(
+            "Not checked: {}. The previous run does not record what is needed at each moment. To check it, bench the \
+engine without the change again and compare with that run.",
+            names.join("; ")
+        )
+    })
 }
 
 /// Judges every check in each set named and each collection judged on its own, or returns nothing where there is
@@ -199,7 +240,7 @@ pub fn decide(headline: &Headline) -> Option<Decision> {
         .into_iter()
         .filter(|j| named_sets.contains(&&j.set) && j.verdict == Verdict::Better && is_gain(j))
         .collect();
-    Some(Decision { gains, failures, allowed })
+    Some(Decision { gains, failures, allowed, unchecked: headline.unchecked() })
 }
 
 /// Prints whether the change is kept, with every figure better in a set named, failing or allowed by the earned
@@ -214,7 +255,10 @@ pub fn print_decision(headline: &Headline) {
     };
     let heading = "Verdict";
     println!("\n{heading}\n{}", "-".repeat(heading.len()));
-    println!("\n{}", if decision.is_kept() { "KEPT by the checks." } else { "REJECTED by the checks." });
+    println!("\n{}.", decision.outcome().text());
+    if let Some(note) = unchecked_note(&decision.unchecked) {
+        println!("- {note}");
+    }
     println!("- {}", order_note(headline));
     if decision.gains.is_empty() {
         println!("- Nothing that a change should improve is better in any set named.");

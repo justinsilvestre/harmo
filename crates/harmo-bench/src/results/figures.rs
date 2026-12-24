@@ -16,9 +16,9 @@ const WHOLE_LABEL: usize = 5;
 /// The smallest unexplained share of the readings offered that "some are poor" may describe.
 const SOME_POOR: f64 = 10.0;
 
-/// The smallest fall from two bars after each moment to the end of the piece, in points of the music where a reading
-/// offered is acceptable, that "it loses good readings" may describe.
-const LOST_BY_THE_END: f64 = 1.0;
+/// The largest difference between the end of the piece and two bars after each moment, in points of the music where a
+/// reading offered is acceptable, that "about as well at both" may describe.
+const ABOUT_AS_WELL: f64 = 1.0;
 
 const UNEXPLAINED: usize = Category::Unexplained as usize;
 
@@ -174,8 +174,8 @@ impl Figures {
                 "\"Some of the readings it offers are poor\": few of the readings offered are unexplained",
             ),
             (
-                self.end_acceptable < self.two_bars_acceptable - LOST_BY_THE_END,
-                "\"It loses good readings as the piece goes on\": it offers one about as often at the end",
+                (self.end_acceptable - self.two_bars_acceptable).abs() <= ABOUT_AS_WELL,
+                "\"It does about as well at both\": it offers a good reading more often at one of the two points",
             ),
             (
                 self.both_offered[2] < 50.0,

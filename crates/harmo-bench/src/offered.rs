@@ -6,4 +6,5 @@ pub mod counts;
 pub mod lists;
 pub mod order;
 pub mod readings;
+pub mod shared_moments;
 pub mod sources;

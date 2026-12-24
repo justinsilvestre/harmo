@@ -246,7 +246,8 @@ pub fn letter(category: Category) -> char {
     }
 }
 
-fn category_of(letter: char) -> Option<Category> {
+/// The verdict that a letter stands for.
+pub fn category_of(letter: char) -> Option<Category> {
     match letter {
         'r' => Some(Category::Right),
         'w' => Some(Category::Rewritten),

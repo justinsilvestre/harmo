@@ -6,10 +6,12 @@ use crate::bootstrap::ratio::{Values, paired_values, values};
 use crate::checks::{CHECKS, Check, ORDER_CHECKS, Role};
 use crate::headline::figures::{FIRST_K_COLUMNS, Figure, Layer, PieceCounts, Ratio};
 use crate::headline::table::{Table, interval_cell, value_cells};
+use crate::judged_offers::JudgedOffers;
 use crate::judging_point::JudgingPoint;
 use crate::offered::counts::misordered_where_other_acceptable;
 use crate::offered::lists::OfferedLists;
 use crate::offered::order::{OrderCounts, Untied, same_offers};
+use crate::offered::shared_moments::SharedMoments;
 use crate::order_change::order_broken;
 use crate::practical::CATEGORIES;
 use crate::report::RunRecord;
@@ -30,17 +32,20 @@ right, written differently or defensible, judging the whole reading, the key alo
 whose notes state no chord (a single line, bare octaves or two voices that hold no complete triad within a quarter \
 note) are left out and judged apart (below).";
 const POOR: &str = "2. Fewer poor readings offered: the readings offered that are not acceptable (against a tendency \
-or unexplained), whatever their rank, per moment, judging the whole reading, the key alone and the chord alone. A rise \
-is allowed where that layer's readings are earned (below).";
-const EARNED: &str = "Are the readings offered earned? Per moment, the readings offered that are right, written \
+or unexplained), whatever their rank, per moment, judging the whole reading, the key alone and the chord alone. A \
+moment with no reading has no poor one, so two versions are compared only at the moments where both offer something. \
+A rise is allowed where that layer's readings are earned (below).";
+const NOTHING: &str = "Where is nothing offered? The share of the music with no reading at all, so nothing by layer \
+either, for information. A good reading lost or gained with all the others at a moment counts in 1.";
+const EARNED: &str = "Are the readings offered earned? Per moment, over the same moments as 2, the readings offered that are right, written \
 differently or defensible, less those that are not times the weight of a poor one, as measured by blind judging: \
 0.9 for whole readings, 0.2 for the key alone, 0.8 for the chord alone. Where the interval of its change is not \
 wholly below zero, a rise in that layer's poor readings does not count against the change, in the set or collection \
 concerned.";
 const LAYER_POOR: &str = "2b. Fewer poor keys and chords offered by layer: the keys and chords offered one layer at a \
-time, whatever their rank, judged by the key alone and the chord alone, that are not acceptable, per moment. A rise is \
-allowed where that layer's offers are earned (below).";
-const LAYER_EARNED: &str = "Are the offers by layer earned? Per moment, the keys and chords offered by layer that are \
+time, whatever their rank, judged by the key alone and the chord alone, that are not acceptable, per moment, compared \
+as in 2 only where both versions offer something. A rise is allowed where that layer's offers are earned (below).";
+const LAYER_EARNED: &str = "Are the offers by layer earned? Per moment, over the same moments, the keys and chords offered by layer that are \
 right, written differently or defensible, less those that are not times the weight of a poor one: 0.2 for keys, 0.8 for \
 chords.";
 const BOTH: &str = "3. When experts disagree, are both views offered? Where two experts give different readings, \
@@ -104,6 +109,8 @@ pub struct Headline<'a> {
     /// For each piece whose readings offered both runs record at each frame, the frames where this run breaks the
     /// order against the previous one and where the previous one breaks it against this one (see `order_change`).
     pub order_broken: HashMap<&'a str, (u64, u64)>,
+    /// What each run offers of each piece that both hold, over the moments where both offer something.
+    shared: HashMap<&'a str, SharedMoments>,
     /// The sets named on the command line, `tune` first, each with its collections.
     pub sets: Vec<(String, Vec<String>)>,
     /// Why the previous run cannot be judged against this one, such as a judging setting that differs. The changes
@@ -190,6 +197,14 @@ impl<'a> Headline<'a> {
             .par_iter()
             .filter_map(|r| Some((r.id.as_str(), order_broken(lists_now(r), lists.get(r.id.as_str())?)?)))
             .collect();
+        let before: HashMap<&str, &JudgedOffers> =
+            records.iter().filter_map(|p| Some((p.id.as_str(), p.judged.at(point).as_ref()?))).collect();
+        let shared = results
+            .par_iter()
+            .filter_map(|r| {
+                Some((r.id.as_str(), SharedMoments::of(r.judged.at(point), before.get(r.id.as_str())?)))
+            })
+            .collect();
         let order_now = results
             .par_iter()
             .filter_map(|r| {
@@ -206,6 +221,7 @@ impl<'a> Headline<'a> {
             results,
             previous,
             order_broken,
+            shared,
             sets,
             not_comparable: vec![],
             order_now,
@@ -263,12 +279,18 @@ impl<'a> Headline<'a> {
     }
 
     /// Returns the figure's values over the set's pieces: before and after over the pieces of both runs
-    /// where the previous run has the figure, and after alone otherwise.
+    /// where the previous run has the figure, and after alone otherwise. The figures on poor readings are compared
+    /// over the moments where both runs offer something, and given alone where the previous run does not record what
+    /// it offers at each moment.
     pub fn values(&self, set: &str, figure: Figure) -> Option<Values> {
         if figure == Figure::Order
             && let Some(values) = self.order_by_moment(set)
         {
             return Some(values);
+        }
+        if figure.is_over_shared_moments() && self.holds_pieces_of(set) {
+            let alone = || Some(Values { before: None, after: self.values_now(set, figure)?, changes: None });
+            return self.over_shared_moments(set, figure).or_else(alone);
         }
         let now = self.ratios_now(set, figure);
         let before =
@@ -280,6 +302,27 @@ impl<'a> Headline<'a> {
         }
         let after: Vec<Vec<Ratio>> = now.into_iter().map(|(_, ratios)| ratios).collect();
         (!after.is_empty()).then(|| Values { before: None, after: values(&after), changes: None })
+    }
+
+    /// Reports whether the previous run holds a piece of the set.
+    fn holds_pieces_of(&self, set: &str) -> bool {
+        self.members(set).any(|r| self.previous.contains_key(r.id.as_str()))
+    }
+
+    /// Returns the figure's values before and after over the moments where both runs offer something, or `None` where
+    /// the previous run does not record what is offered at each moment of every piece of the set that it holds.
+    fn over_shared_moments(&self, set: &str, figure: Figure) -> Option<Values> {
+        let shared = self.members(set).filter_map(|r| self.shared.get(r.id.as_str()));
+        paired_values(&shared.map(|piece| figure.shared_ratios(piece)).collect::<Option<Vec<_>>>()?)
+    }
+
+    /// Returns the checks that cannot be made, since the previous run does not record what they need: those whose
+    /// figure this run gives for a set named, with no change from the previous run though it holds pieces of the set.
+    pub fn unchecked(&self) -> Vec<&'static Check> {
+        let lacks_change = |set: &str, check: &Check| {
+            self.holds_pieces_of(set) && self.values(set, check.figure).is_some_and(|v| v.changes.is_none())
+        };
+        CHECKS.iter().filter(|check| self.sets.iter().any(|(set, _)| lacks_change(set, check))).collect()
     }
 
     /// Returns the figure's values in this run over all the set's pieces.
@@ -355,6 +398,7 @@ pub fn print_headline(headline: &Headline) {
     section(headline, EARNED, &[(Figure::Earned, &["whole", "key", "chord"])]);
     check_section(headline, LAYER_POOR, &CHECKS[4]);
     section(headline, LAYER_EARNED, &[(Figure::LayerEarned, &["key", "chord"])]);
+    section(headline, NOTHING, &[(Figure::NothingOffered, &["share"])]);
     check_section(headline, BOTH, &CHECKS[2]);
     check_section(headline, SHARED, &CHECKS[3]);
     heading("What it must not harm");
@@ -498,7 +542,7 @@ fn decimals(figure: Figure) -> Vec<usize> {
         | Figure::PoorPerMoment
         | Figure::LayerPoor
         | Figure::LayerEarned => 4,
-        Figure::MeanOffered | Figure::RankReadings | Figure::EqualReadings => 2,
+        Figure::NothingOffered | Figure::MeanOffered | Figure::RankReadings | Figure::EqualReadings => 2,
         Figure::RankPoorBefore => 4,
         _ => 1,
     };

@@ -8,6 +8,7 @@ use crate::layer::coverage::LayerCoverage;
 use crate::layer::judged::LayerAlternatives;
 use crate::offered::counts::{LayerCounts, OfferedCounts};
 use crate::offered::order::{FIRST_K, OrderCounts};
+use crate::offered::shared_moments::{Shared, SharedMoments, Tally};
 use crate::practical::ACCEPTABLE;
 use crate::practical::counts::{CategoryCounts, PracticalCounts, by_category, not_acceptable};
 use crate::report::PieceRecord;
@@ -71,23 +72,28 @@ pub enum Figure {
     /// The same share over the moments whose notes state no chord (`thin_texture`).
     ThinAcceptable,
     /// The readings offered that are not acceptable (against a tendency or unexplained), whatever their rank, per
-    /// moment: whole readings, key alone, chord alone.
+    /// moment at which something is offered: whole readings, key alone, chord alone. Two runs are compared over the
+    /// moments where both offer something (`is_over_shared_moments`).
     PoorPerMoment,
+    /// The share of the music where nothing is offered, whole or by layer, for information.
+    NothingOffered,
     /// Each alternative beside the first reading offered, by group.
     Alternatives(Layer),
     /// The alternatives of each group per moment. Leaving out a whole reading changes the shares of the
     /// other alternatives but not their number per moment.
     AlternativesPerMoment(Layer),
-    /// Per moment, the readings offered that are right, written differently or defensible, whatever their rank,
-    /// less the layer's `poor_weight` times those that are not: whole readings, key alone and chord alone. Its change is what a
-    /// change that offers more poor readings must not lower.
+    /// Per moment at which something is offered, the readings offered that are right, written differently or defensible,
+    /// whatever their rank, less the layer's `poor_weight` times those that are not: whole readings, key alone and chord
+    /// alone. Its change, over the same moments as that of `PoorPerMoment`, is what a change that offers more poor
+    /// readings must not lower.
     Earned,
     /// The mean number of readings offered at each moment.
     MeanOffered,
-    /// The keys and chords offered by layer that are not acceptable, whatever their rank, per moment: key, chord.
+    /// The keys and chords offered by layer that are not acceptable, whatever their rank, per moment at which something
+    /// is offered: key, chord. Two runs are compared as for `PoorPerMoment`.
     LayerPoor,
-    /// Per moment, the keys and chords offered by layer that are right, written differently or defensible, less
-    /// the layer's `poor_weight` times those that are not: key, chord.
+    /// Per moment at which something is offered, the keys and chords offered by layer that are right, written
+    /// differently or defensible, less the layer's `poor_weight` times those that are not: key, chord.
     LayerEarned,
     /// Where two experts differ, how often both their readings are offered, each layer offered on its own: key, chord,
     /// key and chord.
@@ -180,8 +186,13 @@ impl Figure {
             Figure::PoorPerMoment => {
                 let offered = piece.offered?;
                 let every = offered.every_offered()?;
+                let moments = piece.layer_alternatives?.frames_with_offers()?;
                 let poor = |layer| not_acceptable(of_layer(every, layer));
-                LAYERS.map(|layer| Ratio::per(poor(layer), offered.frames)).to_vec()
+                LAYERS.map(|layer| Ratio::per(poor(layer), moments)).to_vec()
+            }
+            Figure::NothingOffered => {
+                let layers = piece.layer_alternatives?;
+                vec![Ratio::percent(layers.frames - layers.frames_with_offers()?, layers.frames)]
             }
             Figure::Alternatives(layer) => {
                 let counts = of_layer(&piece.offered?.alternatives, layer);
@@ -195,20 +206,21 @@ impl Figure {
             Figure::Earned => {
                 let offered = piece.offered?;
                 let every = offered.every_offered()?;
-                LAYERS
-                    .map(|layer| earned(of_layer(every, layer), offered.frames, poor_weight(layer)))
-                    .to_vec()
+                let moments = piece.layer_alternatives?.frames_with_offers()?;
+                LAYERS.map(|layer| earned(Tally::of_counts(of_layer(every, layer)), moments, layer)).to_vec()
             }
             Figure::LayerPoor => {
                 let layers = piece.layer_alternatives?;
                 let (key, chord) = layers.every()?;
-                [key, chord].map(|counts| Ratio::per(not_acceptable(&counts), layers.frames)).to_vec()
+                let moments = layers.frames_with_offers()?;
+                [key, chord].map(|counts| Ratio::per(not_acceptable(&counts), moments)).to_vec()
             }
             Figure::LayerEarned => {
                 let layers = piece.layer_alternatives?;
                 let (key, chord) = layers.every()?;
+                let moments = layers.frames_with_offers()?;
                 [(key, Layer::Key), (chord, Layer::Chord)]
-                    .map(|(counts, layer)| earned(&counts, layers.frames, poor_weight(layer)))
+                    .map(|(counts, layer)| earned(Tally::of_counts(&counts), moments, layer))
                     .to_vec()
             }
             Figure::MeanOffered => {
@@ -281,6 +293,40 @@ impl Figure {
     }
 }
 
+impl Figure {
+    /// Reports whether two runs are compared in this figure only over the moments where both offer something: the poor
+    /// readings, and what excuses a rise in them, whole and by layer.
+    pub fn is_over_shared_moments(self) -> bool {
+        matches!(self, Figure::PoorPerMoment | Figure::Earned | Figure::LayerPoor | Figure::LayerEarned)
+    }
+
+    /// Returns the figure's ratios for a piece in two runs, (after, before), over the moments where both offer
+    /// something, or `None` where a run does not record what is offered at each moment, or the figure is not so
+    /// compared.
+    pub fn shared_ratios(self, shared: &SharedMoments) -> Option<(Vec<Ratio>, Vec<Ratio>)> {
+        let poor = |tally: Tally, moments, _| Ratio::per(tally.poor, moments);
+        match self {
+            Figure::PoorPerMoment => Some(both_runs(shared.whole.as_ref()?, LAYERS, poor)),
+            Figure::Earned => Some(both_runs(shared.whole.as_ref()?, LAYERS, earned)),
+            Figure::LayerPoor => Some(both_runs(shared.layers.as_ref()?, OFFERED_BY_LAYER, poor)),
+            Figure::LayerEarned => Some(both_runs(shared.layers.as_ref()?, OFFERED_BY_LAYER, earned)),
+            _ => None,
+        }
+    }
+}
+
+/// Returns the ratio of each layer in each run, (after, before), over the moments that both runs share.
+fn both_runs<const N: usize>(
+    shared: &Shared<N>,
+    layers: [Layer; N],
+    ratio: impl Fn(Tally, u64, Layer) -> Ratio,
+) -> (Vec<Ratio>, Vec<Ratio>) {
+    let of = |tallies: [Tally; N]| {
+        tallies.into_iter().zip(layers).map(|(tally, layer)| ratio(tally, shared.moments, layer)).collect()
+    };
+    (of(shared.after), of(shared.before))
+}
+
 /// The columns of `Figure::RankReadings`.
 pub const RANK_COLUMNS: [&str; FIRST_K] = ["k=1", "k=2", "k=3"];
 
@@ -300,6 +346,9 @@ pub const FIRST_K_COLUMNS: [&str; 3 * FIRST_K] = [
 /// The layers of the figures given for each: whole reading, key alone, chord alone.
 pub const LAYERS: [Layer; 3] = [Layer::Whole, Layer::Key, Layer::Chord];
 
+/// What is offered one layer at a time.
+const OFFERED_BY_LAYER: [Layer; 2] = [Layer::Key, Layer::Chord];
+
 fn of_layer(counts: &LayerCounts, layer: Layer) -> &CategoryCounts {
     match layer {
         Layer::Whole => &counts.whole,
@@ -308,13 +357,12 @@ fn of_layer(counts: &LayerCounts, layer: Layer) -> &CategoryCounts {
     }
 }
 
-/// How much the acceptable readings outweigh `weight` times the poor ones, per moment. The ratio is linear
-/// in the counts, so its change is the change in acceptable readings per moment less `weight` times the
-/// change in poor ones.
-fn earned(counts: &CategoryCounts, frames: u64, weight: f64) -> Ratio {
-    let acceptable: u64 = counts[..ACCEPTABLE].iter().sum();
-    let poor = weight * not_acceptable(counts) as f64;
-    Ratio { part: acceptable as f64 - poor, whole: frames as f64, scale: 1.0 }
+/// How much the acceptable readings outweigh the poor ones times the layer's `poor_weight`, per moment. The ratio is
+/// linear in the counts, so over the same moments its change is the change in acceptable readings per moment less the
+/// weight times the change in poor ones.
+fn earned(tally: Tally, moments: u64, layer: Layer) -> Ratio {
+    let poor = poor_weight(layer) * tally.poor as f64;
+    Ratio { part: tally.acceptable as f64 - poor, whole: moments as f64, scale: 1.0 }
 }
 
 fn shares(counts: &CategoryCounts, whole: u64) -> Vec<Ratio> {

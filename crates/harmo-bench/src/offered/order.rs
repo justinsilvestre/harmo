@@ -78,10 +78,10 @@ pub struct EqualCounts {
 }
 
 /// The readings of one list, in order, each as its verdicts on the three layers and its group of tied readings.
-type Readings = Vec<([Category; 3], usize)>;
+pub type Readings = Vec<([Category; 3], usize)>;
 
 /// The readings of each run of frames of a piece's lists: its first frame, its length and its readings.
-fn list_readings(lists: &OfferedLists, untied: Untied) -> Option<Vec<(usize, usize, Readings)>> {
+pub fn list_readings(lists: &OfferedLists, untied: Untied) -> Option<Vec<(usize, usize, Readings)>> {
     let runs = lists.decode().ok()?;
     let numbers = lists.reading_numbers().ok()?;
     let ties = lists.tie_groups().ok()?;
