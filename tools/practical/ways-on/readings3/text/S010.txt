@@ -1,0 +1,70 @@
+S010: variations-and-grounds-mozart-wolfgang-amadeus-k353, measure 81, time 243.875 (quarter notes from the start)
+judging point: time 251.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7 | Eb: V7
+chord to judge: V43 in Eb (E-flat major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k353 around 243.875
+--- expert (main)
+m79       237.00   Eb: V7/V [FMm7]
+m80       238.50   Eb: V [BbM]
+m81       241.50   Eb: V7 [BbMm7]
+--- expert (B)
+m79       237.00   Eb: V7/V [FMm7]
+m80       238.50   Eb: V [BbM]
+m81       241.50   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m79 236: G3 G5
+  m79 236.25: Eb3 [G5]
+  m79 236.5: G3 Eb5
+  m79 236.75: Eb3 C5
+  m79 237: Bb2 C6
+  m79 237.25: C3 [C6]
+  m79 237.5: Eb3 C6
+  m79 237.75: C3 [C6]
+  m79 238: Eb3 A5
+  m79 238.25: C3 F5
+  m80 238.5: Bb2 D3 Bb5
+  m80 239: Bb5
+  m80 239.5: Bb5
+  m80 240: Bb4
+  m80 240.5: Bb4
+  m80 241: Bb4
+  m81 241.5: Bb2 Ab4
+  m81 241.75: F3 F4
+  m81 242: Ab3 D4
+  m81 242.25: F3 [D4]
+  m81 242.5: Ab3 [D4]
+  m81 242.75: F3 F4
+  m81 243: Bb2 Ab4
+  m81 243.25: F3 F4
+  m81 243.5: Ab3 D4
+  m81 243.75: F3 F4   <== the moment, at time 243.875, while these notes sound
+  m81 244: Bb2 Ab4
+  m81 244.25: F3 F4
+  m82 244.5: Eb3 Bb4
+  m82 244.75: G3 G4
+  m82 245: Bb3 Eb4
+  m82 245.25: G3 [Eb4]
+  m82 245.5: Bb3 [Eb4]
+  m82 245.75: G3 G4
+  m82 246: Eb3 Bb4
+  m82 246.25: G3 G4
+  m82 246.5: Bb3 Eb4
+  m82 246.75: G3 G4
+  m82 247: Eb3 Bb4
+  m82 247.25: G3 G4
+  m83 247.5: Bb2 Ab4
+  m83 247.75: D3 F4
+  m83 248: F3 D4
+  m83 248.25: D3 [D4]
+  m83 248.5: F3 [D4]
+  m83 248.75: D3 F4
+  m83 249: Bb2 Ab4
+  m83 249.25: D3 F4
+  m83 249.5: F3 D4
+  m83 249.75: D3 F4
+  m83 250: Bb2 Ab4
+  m83 250.25: D3 F4
+  m84 250.5: Eb3 Eb4
+  m84 251: Bb2 [Eb4]
+  m84 251.5: Eb2 [Eb4]   (last onset heard by the judging point)

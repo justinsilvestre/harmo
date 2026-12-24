@@ -1,0 +1,25 @@
+J030: early-choral-monteverdi-claudio-madrigals-book-4-20, measure 18, time 70.5 (quarter notes from the start)
+judging point: time 78.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V
+key to judge: G (G major)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-20 around 70.5
+--- expert (main)
+m17        64.00   g: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m16 63: G4 [E4]
+  m17 64: D4 F#4 A4
+  m17 65: D4 F#4 [D4]
+  m17 66: D4 F#4 [D4]
+  m17 67: E4 G4 [D4]
+  m18 68: D4 F#4 A4
+  m18 69: G4 [D4]
+  m18 70: G4 A4 [D4]   <== the moment, at time 70.5, while these notes sound
+  m18 71: F#4 [D4 A4]
+  m19 72: G3 G4 Bb4
+  m19 73: D4 [G3 G4 Bb4]
+  m19 74: G3 [D4 G4 Bb4]
+  m19 75: G3 D4 [G4 Bb4]
+  m20 76: G3 G4 B4
+  m20 77: E3 G3 [G4 B4]
+  m20 78: E3 G4 [G3 B4]   (last onset heard by the judging point)

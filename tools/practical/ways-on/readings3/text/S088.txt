@@ -1,0 +1,28 @@
+S088: quartets-beethoven-ludwig-van-op131-1, measure 67, time 268.875 (quarter notes from the start)
+judging point: time 276.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V6
+chord to judge: I in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-1 around 268.875
+--- expert (main)
+m66       261.00   A: V6 [EM]
+m66       262.00   A: V65 [EMm7]
+m66       263.00   A: I [AM]
+m67       268.00   A: V6 [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m66 261: G#4 B4 E5 E6
+  m66 262: E5 B5 D6 [G#4]
+  m66 263: A4 A5 C#6 [E5]
+  m66 264: D5 B5 D6 [A4]
+  m67 265: C#5 A5 E6 [A4]
+  m67 266: G#5 [E6]
+  m67 267: F#5 [E6]
+  m67 268: G#5 E6   <== the moment, at time 268.875, while these notes sound
+  m68 269: A5 D6
+  m68 270: C#6 [A5]
+  m68 271: B5 [A5]
+  m68 272: A5 C#6
+  m69 273: G#5 D6
+  m69 274: F#5 [D6]
+  m69 275: E#5 [D6]
+  m69 276: F#5 D6   (last onset heard by the judging point)

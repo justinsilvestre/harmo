@@ -1,0 +1,77 @@
+S023: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 219, time 656.375 (quarter notes from the start)
+judging point: time 664.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+chord to judge: V6 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 656.375
+--- expert (main)
+m217      649.00   F: V7/V [GMm7]
+m218      652.00   F: V [CM]
+--- expert (B)
+m217      649.00   F: V7/V [GMm7]
+m218      652.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m216 648.5: A3 [A5]
+  m216 648.75: C4 [A5]
+  m217 649: G3 B4 B5
+  m217 649.25: F4 [B4 B5]
+  m217 649.5: D4 [B4 B5]
+  m217 649.75: F4 [B4 B5]
+  m217 650: G3 A4 A5
+  m217 650.25: E4 [A4 A5]
+  m217 650.5: C4 [A4 A5]
+  m217 650.75: E4 [A4 A5]
+  m217 651: G3 B4 B5
+  m217 651.25: F4 [B4 B5]
+  m217 651.5: D4 [B4 B5]
+  m217 651.75: F4 [B4 B5]
+  m218 652: C4 C5 C6
+  m218 652.25: G4 [C5 C6]
+  m218 652.5: E4 [C5 C6]
+  m218 652.75: C4 [C5 C6]
+  m218 653: G3 [C5 C6]
+  m218 653.25: E4 [C5 C6]
+  m218 653.5: C4 [C5 C6]
+  m218 653.75: G3 [C5 C6]
+  m218 654: E3 [C5 C6]
+  m218 654.25: C4 [C5 C6]
+  m218 654.5: G3 [C5 C6]
+  m218 654.75: E3 [C5 C6]
+  m219 655: C3
+  m219 655.25: G3
+  m219 655.5: E3
+  m219 655.75: C3
+  m219 656: G2
+  m219 656.25: E3   <== the moment, at time 656.375, while these notes sound
+  m219 656.5: C3
+  m219 656.75: G2
+  m219 657: E2
+  m219 657.25: C3
+  m219 657.5: G2
+  m219 657.75: E2
+  m220 658: C2
+  m220 658.25: E2
+  m220 658.5: G2
+  m220 658.75: C3
+  m220 659: E3
+  m220 659.25: C3
+  m220 659.5: G3
+  m220 659.75: E3
+  m220 660: C4
+  m220 660.25: G3
+  m220 660.5: E4
+  m220 660.75: C4
+  m221 661: G4
+  m221 661.25: E4
+  m221 661.5: Bb4
+  m221 661.75: G4
+  m221 662: E4
+  m221 662.25: C4
+  m221 662.5: Bb3
+  m221 662.75: G3
+  m221 663: E3 C4
+  m221 663.25: C3 [C4]
+  m221 663.5: Bb2 [C4]
+  m221 663.75: G2 [C4]
+  m222 664: A2 F4
+  m222 664.25: F2 [F4]   (last onset heard by the judging point)

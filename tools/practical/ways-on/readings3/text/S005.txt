@@ -1,0 +1,42 @@
+S005: early-choral-monteverdi-claudio-madrigals-book-3-07, measure 79, time 313.5 (quarter notes from the start)
+judging point: time 321.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: v
+chord to judge: ii in g (G minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-07 around 313.5
+--- expert (main)
+m77       306.00   d: i [Dm]
+m78       308.00   d: i6 [Dm]
+m78       310.00   d: v [Am]
+m78       311.00   d: i6 [Dm]
+m79       312.00   d: iv7 [Gmm7]
+m79       313.00   d: v [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m77 305.5: C4 [A3 E4]
+  m77 306: D3 F3 A3 D4 F4
+  m77 306.5: E3 G3 [D3 D4 F4]
+  m77 307: D3 F3 [D3 D4 F4]
+  m77 307.5: E3 G3 E4 [D3 D4]
+  m78 308: F3 A3 D4
+  m78 308.5: G3 Bb3 [D4]
+  m78 309: A3 C4
+  m78 309.5: Bb3 D4
+  m78 310: A3 C4 E4
+  m78 310.5: A3 C4 [A3]
+  m78 311: F3 D4 F4
+  m79 312: G3 [D4 F4]
+  m79 313: A2 A3 C4 E4   <== the moment, at time 313.5, while these notes sound
+  m79 314: Bb2 D3 Bb3 D4
+  m79 314.5: A2 C4 E4 [D3]
+  m79 315: G2 D4 F4 D5 [D3]
+  m79 315.5: A2 C4 E4 [D3 D5]
+  m80 316: Bb2 Bb3 D4 [D5]
+  m80 316.5: C3 [Bb3 D4 D5]
+  m80 317: D3 A3 C4 D5
+  m80 317.5: E3 G3 Bb3 [D5]
+  m80 318: F3 A3 D4 D5
+  m80 318.5: D3 [A3 D4 D5]
+  m80 319: G3 C5 [D4]
+  m80 319.5: Bb4 [G3 D4]
+  m81 320: A3 A4 [G3 D4]
+  m81 321: F#3 D4 D5 [A3]   (last onset heard by the judging point)
