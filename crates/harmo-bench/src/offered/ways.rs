@@ -89,8 +89,9 @@ pub struct Asked<'a> {
     /// What is asked of the ways before the moment and after it: for each of `tonicized`, for each change that the reading may
     /// make on that side, for each that it may make on the other, and where the chord may end (`Question::is_of_end`).
     questions: [Rc<[Question]>; 2],
-    /// The frames beyond which it makes no difference to a verdict where the chord begins or ends, but for the relations that
-    /// `Question::is_of_end` tells of: those of the experts' runs, or as far as a brief chord may last from the moment.
+    /// The frames beyond which it makes no difference to a verdict where the chord begins or ends, but for the bass there and
+    /// the relations that `Question::is_of_end` tells of: those of the experts' runs, or as far as a brief chord may last
+    /// from the moment.
     cuts: [usize; 2],
     /// How far from the moment the verdicts look, and how long a brief chord may last, in frames.
     reach: usize,
@@ -99,7 +100,7 @@ pub struct Asked<'a> {
 
 /// What a verdict takes from where a chord begins and ends (`practical::chord::chord_verdict`): two places alike in it
 /// give a label the same verdict.
-type Extent = Vec<[bool; 4]>;
+type Extent = (Vec<[bool; 2]>, [bool; 2]);
 
 impl<'a> Asked<'a> {
     /// Returns what is asked of the readings of the piece at the frames of `moment`.
@@ -149,7 +150,7 @@ impl<'a> Asked<'a> {
             let keys = asked.tonicized.iter().map(|&key| Question::Applied(key));
             let entered =
                 asked.keys.iter().filter(|_| direction == Before).map(|&key| Question::Entered(key));
-            let ends = [Question::Farthest, Question::SixFour];
+            let ends = [Question::Farthest, Question::OverBass, Question::SixFour];
             keys.chain(changes).chain(stays).chain(ends).chain(entered).collect()
         });
         let (first, last) =
@@ -159,25 +160,24 @@ impl<'a> Asked<'a> {
     }
 
     /// Returns what a verdict on `label` takes from the frames that its chord lasts, for each expert's chord at the moment:
-    /// whether it fits the notes under both as well, where no other relation joins the two; whether it begins within the
-    /// expert's with its bass the lowest note there, and whether under another; and whether its seventh sounds under both.
-    /// `sounded` counts the frames in which each pitch class sounds before each frame.
+    /// whether it fits the notes under both as well, where no other relation joins the two, and whether its seventh sounds
+    /// under both; and whether its bass is the lowest note where it begins, and whether under another. `sounded` counts the
+    /// frames in which each pitch class sounds before each frame.
     fn extent(&self, label: Label, (start, end): (usize, usize), sounded: &[[u32; 12]]) -> Extent {
         // The expert's own chord is right however long it lasts.
         if self.labels.iter().all(|expert| is_identical_chord(expert, &label)) {
             return Extent::default();
         }
-        let has_bass = self.sounds.lowest[start] == Some(pitch_class(label.bass()));
+        let bass = self.sounds.lowest[start] == Some(pitch_class(label.bass()));
         let is_under_another = self.sounds.sounding[start].count_ones() >= 2;
         let seventh = label.chord().members().nth(3).map(pitch_class);
         let taken = |((first, last), expert): &((usize, usize), Label)| {
             let (from, to) = (start.max(*first), end.min(*last));
             let weights: PcWeights = std::array::from_fn(|pc| f64::from(sounded[to][pc] - sounded[from][pc]));
             let fits = rests_on_fit(expert, &label) && fits_as_well(&label, expert, &weights);
-            let bass = has_bass && start >= *first;
-            [fits, bass, bass && is_under_another, seventh.is_some_and(|pc| weights[pc as usize] > 0.0)]
+            [fits, seventh.is_some_and(|pc| weights[pc as usize] > 0.0)]
         };
-        self.runs.iter().map(taken).collect()
+        (self.runs.iter().map(taken).collect(), [bass, bass && is_under_another])
     }
 
     /// Reports whether nothing is asked of the labels that begin on the far side of the frame but what stands next to the
@@ -285,6 +285,8 @@ enum Question {
     Stays(Change),
     /// The farthest place where the chord ends: one place is kept wherever it ends, though no verdict depends on which.
     Farthest,
+    /// The nearest place where the chord ends with the bass that it names the lowest note there.
+    OverBass,
     /// The nearest place where the chord is a cadential six-four on that side: after the moment where it goes on to the
     /// dominant over the same bass, and an expert has the dominant, and before it where it comes from no dominant.
     SixFour,
@@ -357,6 +359,7 @@ impl Side {
         self.improve(asked, |index, question| {
             let at = match question {
                 Question::Farthest => Some(near),
+                Question::OverBass => is_over_bass.then_some(near),
                 Question::SixFour => is_six_four.then_some(near),
                 Question::Entered(key) => {
                     let in_key = || Label::new(label.key, None, chord.chord(), chord.bass());

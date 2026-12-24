@@ -21,7 +21,7 @@ pub enum ChordVerdict {
     /// The expert's chord with its root spelled another way, such as C-sharp major for D-flat major.
     Respelled,
     /// The expert's chord over another bass, which is the lowest note sounding, under another, at the frame
-    /// or where the reading's label begins, within the expert's chord. Which note is a chord's bass depends on "metric placement, duration,
+    /// or where the reading's label begins. Which note is a chord's bass depends on "metric placement, duration,
     /// and register" (Kostka, Payne and Almén 2023, p. 134), so two readers may take different notes.
     Bass,
     /// The expert's triad with a seventh that sounds somewhere while both name the chord,
@@ -102,12 +102,9 @@ pub fn chord_verdict(
     if is_identical_chord(expert, label) {
         return ChordVerdict::Same;
     }
+    let is_bass_heard = place.is_lowest_at(label, place.frame) || place.is_lowest_at(label, reading_run.0);
     let is_same_root = pitch_class(expert.root) == pitch_class(label.root);
     let shared = (reading_run.0.max(expert_run.0), reading_run.1.min(expert_run.1));
-    // Before the expert's chord another sounded, whose bass is not this one's.
-    let begins_within = reading_run.0 >= expert_run.0;
-    let is_bass_heard =
-        place.is_lowest_at(label, place.frame) || begins_within && place.is_lowest_at(label, reading_run.0);
     if is_same_root && expert.quality == label.quality && expert.inversion == label.inversion {
         ChordVerdict::Respelled
     } else if !is_bass_heard && pitch_class(expert.bass()) != pitch_class(label.bass()) {

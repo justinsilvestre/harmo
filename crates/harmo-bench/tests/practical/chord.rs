@@ -76,13 +76,6 @@ fn an_added_seventh_that_sounds_only_after_the_experts_chord_is_unexplained() {
 }
 
 #[test]
-fn a_bass_lowest_only_where_the_reading_begins_before_the_experts_chord_is_unexplained() {
-    let mut heard = sounds("C", [TONIC; 4]);
-    heard.lowest[0] = Some(pitch_class(tpc("E")));
-    assert_eq!(verdict_within(&label(I, "C"), &label(I, "E"), &heard), ChordVerdict::Unexplained);
-}
-
-#[test]
 fn an_added_seventh_is_defensible_when_it_sounds_in_the_readings_run() {
     let heard = sounds("G", [DOMINANT, DOMINANT, DOMINANT_SEVENTH, DOMINANT]);
     assert_eq!(verdict(&label(V, "G"), &label(V7, "G"), &heard), ChordVerdict::Seventh);

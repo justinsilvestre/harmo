@@ -435,7 +435,7 @@ pub fn save(record: &RunRecord, path: &Path) -> Result<(), String> {
 /// tonicization against a modulation only where both hear one passage within one main key, and a brief chord or a cadential
 /// six-four that a reading labels only where its notes sound at the moment, and judges a reading offered with every history
 /// that came to the hypotheses it is offered from, not only the one stored for each. Scheme 10 counts a seventh that a reading
-/// adds, and a bass taken from where its chord begins, only where they sound within the expert's chord.
+/// adds only where it sounds within the expert's chord.
 pub const VERDICT_SCHEME: f64 = 10.0;
 
 pub fn load(path: &Path) -> Result<RunRecord, String> {
