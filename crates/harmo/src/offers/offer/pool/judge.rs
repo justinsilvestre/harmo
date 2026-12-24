@@ -117,6 +117,7 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
         false => (Vec::new(), borne),
     };
     let figure_notes = over_figure_notes(heard, &entries, &outcomes);
+    let before = trace::is_on().then(|| outcomes.clone());
     leave_out_over(&figure_notes, &mut outcomes);
     if outcomes.iter().any(|outcomes| any_stands(outcomes)) {
         offer_left_open((heard, &notes), (&entries, &unresolved), &strays, &mut outcomes);
@@ -125,10 +126,12 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
         outcomes.iter_mut().flatten().filter(in_play).for_each(|out| *out = Ok(Offered::NoneBorneOut));
     }
     let mut failed: Vec<Vec<LeftOut>> = vec![Vec::new(); entries.len()];
-    if trace::is_on() {
-        for (((failed, reading), strays), figure_note) in
-            failed.iter_mut().zip(&entries).zip(&strays).zip(&figure_notes)
-        {
+    if let Some(before) = before {
+        for (index, ((failed, reading), strays)) in failed.iter_mut().zip(&entries).zip(&strays).enumerate() {
+            let figure_note = match any_stands(&before[index]) {
+                true => figure_notes[index],
+                false => figure_note_if_it_stood(heard, &entries, &before, index),
+            };
             let strays = if strays_tell { &strays[..] } else { &[None] };
             *failed = tests_failed([
                 &mut reading.spans.iter().map(|span| key_heard(reading, span).err()),
@@ -292,29 +295,50 @@ fn add_harmonies_outside(
 /// has had. The other notes of a left hand's figure "are not part of the bass line, so we would not consider these notes to be
 /// creating inversions at all" (Kostka, Payne and Almén 2023, p. 115). `standing` says which spans of each reading stand.
 fn over_figure_notes(heard: &Heard, entries: &[Reading], standing: &[Vec<Outcome>]) -> Vec<Option<Stray>> {
-    let mut starts: FastHashMap<Chord, usize> = FastHashMap::default();
-    let mut labels: Vec<Label> = Vec::new();
-    for (entry, spans) in entries.iter().zip(standing) {
-        let began =
-            entry.spans.iter().zip(spans).filter(|(_, stands)| stands.is_ok()).map(|(span, _)| span.start);
-        if let Some(began) = began.min() {
-            let start = starts.entry(entry.label.chord()).or_insert(began);
-            *start = (*start).min(began);
-            labels.push(entry.label);
-        }
-    }
-    let slices = &heard.slices()[..=heard.last()];
-    let basses_of = |(chord, start)| (chord, Basses::of(slices, heard.now(), chord, start));
-    let basses: FastHashMap<Chord, Basses> = starts.into_iter().map(basses_of).collect();
-    let figure_note = |label: Label| {
-        let basses = basses.get(&label.chord())?;
-        let (onset, note) = basses.figure_note(label.bass())?;
-        let is_led = |other: &Label| {
-            other.key == label.key && other.chord() == label.chord() && basses.is_lowest(other.bass())
-        };
-        labels.iter().any(is_led).then_some(Stray { onset, note, why: Why::FigureNote })
+    let began = |(entry, spans): (&Reading, &Vec<Outcome>)| {
+        let spans = entry.spans.iter().zip(spans).filter(|(_, stands)| stands.is_ok());
+        Some((entry.label, spans.map(|(span, _)| span.start).min()?))
     };
-    entries.iter().map(|entry| figure_note(entry.label)).collect()
+    let standing: Vec<(Label, usize)> = entries.iter().zip(standing).filter_map(began).collect();
+    let mut basses: FastHashMap<Chord, Option<Basses>> = FastHashMap::default();
+    let figure_note = |entry: &Reading| {
+        let chord = entry.label.chord();
+        let basses = basses.entry(chord).or_insert_with(|| basses_of(heard, chord, &standing));
+        figure_note(entry.label, basses.as_ref()?, &standing)
+    };
+    entries.iter().map(figure_note).collect()
+}
+
+/// Returns the basses of a chord since the first of the readings that stand began it, or `None` where none of them has it.
+fn basses_of(heard: &Heard, chord: Chord, standing: &[(Label, usize)]) -> Option<Basses> {
+    let began = standing.iter().filter(|(label, _)| label.chord() == chord).map(|(_, start)| *start).min()?;
+    Some(Basses::of(&heard.slices()[..=heard.last()], heard.now(), chord, began))
+}
+
+/// Returns the note that alone makes the inversion of a reading, where its chord stands in its key over the lowest of the
+/// chord's basses.
+fn figure_note(label: Label, basses: &Basses, standing: &[(Label, usize)]) -> Option<Stray> {
+    let (onset, note) = basses.figure_note(label.bass())?;
+    let is_led = |(other, _): &(Label, usize)| {
+        other.key == label.key && other.chord() == label.chord() && basses.is_lowest(other.bass())
+    };
+    standing.iter().any(is_led).then_some(Stray { onset, note, why: Why::FigureNote })
+}
+
+/// Returns, for the trace, the note of a broken chord that would keep a reading out if the tests before it did not: that
+/// which `over_figure_notes` finds where the reading stands beside those that do.
+fn figure_note_if_it_stood(
+    heard: &Heard,
+    entries: &[Reading],
+    outcomes: &[Vec<Outcome>],
+    index: usize,
+) -> Option<Stray> {
+    let as_standing = |(place, outcomes): (usize, &Vec<Outcome>)| match place == index {
+        true => vec![Ok(Offered::NoneBorneOut); outcomes.len()],
+        false => outcomes.clone(),
+    };
+    let standing: Vec<Vec<Outcome>> = outcomes.iter().enumerate().map(as_standing).collect();
+    over_figure_notes(heard, entries, &standing)[index]
 }
 
 /// Leaves out each reading that stands only over a note of a figure (`over_figure_notes`).
@@ -389,6 +413,13 @@ mod tests {
         (slices, analysis)
     }
 
+    /// Reports whether the switch let in another reading, which can keep out one that the reasons given of it alone did not.
+    fn lets_in_another((before, after): (&[Judged], &[Judged]), index: usize) -> bool {
+        let stands = |judged: &Judged| any_stands(&judged.outcomes);
+        let newly_stands = |(before, after): (&Judged, &Judged)| stands(after) && !stands(before);
+        before.iter().zip(after).enumerate().any(|(other, both)| other != index && newly_stands(both))
+    }
+
     /// With the rule named switched off, each reading it left out is offered, or left out by another test it was said to fail.
     #[test]
     fn a_reading_left_out_would_be_offered_but_for_the_rules_named() {
@@ -397,14 +428,16 @@ mod tests {
             let (slices, analysis) = searched(fixture);
             for (at, lag) in (0..slices.len()).flat_map(|at| [(at, 2.0), (at, 8.0)]) {
                 let heard = Heard::at(&analysis, &slices, at, lag);
-                for (index, before) in judged(&heard).iter().enumerate() {
+                let all = judged(&heard);
+                for (index, before) in all.iter().enumerate() {
                     let Some(Err(why)) = telling(&before.outcomes) else { continue };
                     let after = switch::without(why.rule(), || judged(&heard));
                     if !rules_seen.contains(&why.rule()) {
                         rules_seen.push(why.rule());
                     }
                     if let Some(Err(other)) = telling(&after[index].outcomes) {
-                        let is_told = before.failed.iter().any(|failed| failed.rule() == other.rule());
+                        let is_told = before.failed.iter().any(|failed| failed.rule() == other.rule())
+                            || lets_in_another((&all, &after), index);
                         assert!(
                             is_told && other.rule() != why.rule(),
                             "{why:?} then {other:?} in {fixture}, slice {at}"
