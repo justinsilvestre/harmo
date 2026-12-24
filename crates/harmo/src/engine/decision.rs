@@ -28,6 +28,10 @@ impl<T, K> Kept<T, K> {
         self.items.is_empty()
     }
 
+    pub fn as_slice(&self) -> &[(T, K)] {
+        &self.items
+    }
+
     /// The items as a slice, whose order may change but none of which can leave.
     pub fn as_mut_slice(&mut self) -> &mut [(T, K)] {
         &mut self.items
@@ -35,6 +39,16 @@ impl<T, K> Kept<T, K> {
 
     pub fn into_items(self) -> Vec<(T, K)> {
         self.items
+    }
+
+    /// Lets in another item, with the reason.
+    pub fn add(&mut self, item: T, why: K) {
+        self.items.push((item, why));
+    }
+
+    /// Replaces each item with what `f` makes of it, which is kept for the same reason.
+    pub fn map<U>(self, mut f: impl FnMut(T) -> U) -> Kept<U, K> {
+        Kept { items: self.items.into_iter().map(|(item, why)| (f(item), why)).collect() }
     }
 }
 

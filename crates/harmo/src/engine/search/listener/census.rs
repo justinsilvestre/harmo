@@ -16,7 +16,7 @@ use std::collections::HashSet;
 use std::hash::Hash;
 
 /// Prints the count for the slice, given how many hypotheses came to be held and what the opening ruled out.
-pub fn report(pending: &Pending, moment: &Moment, held: &[Held], (proposed, ruled): (usize, RuledOut)) {
+pub fn report(pending: &Pending, moment: &Moment, held: &[&Held], (proposed, ruled): (usize, RuledOut)) {
     if std::env::var_os("HARMO_LISTENER_TRACE").is_none() {
         return;
     }

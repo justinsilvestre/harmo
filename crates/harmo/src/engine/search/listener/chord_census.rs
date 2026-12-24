@@ -54,7 +54,7 @@ pub fn note_ruled(pending: &Pending, ruled: &[Option<RuledBy>]) {
 }
 
 /// Prints the count for the slice.
-pub fn report(pending: &Pending, moment: &Moment, held: &[Held]) {
+pub fn report(pending: &Pending, moment: &Moment, held: &[&Held]) {
     if std::env::var_os("HARMO_LISTENER_CHORDS").is_none() {
         return;
     }

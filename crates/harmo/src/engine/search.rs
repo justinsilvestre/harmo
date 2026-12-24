@@ -115,10 +115,12 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let mut pending = search.step(&moment, (held, carried));
         let heard = listener::chord::hear_all(&mut pending, &moment);
         let mut decided = evidence::hold_by_evidence(&mut pending, &moment, &heard);
-        listener::watch::dropped(&pending, &moment, &decided.left_out, |why| match why {
+        let fate = |why: &Contradicted| match why {
             Contradicted::Ruled(by) => format!("ruled: {}", by.ruled.name()),
             Contradicted::NoEntry(_) => "no chord entry".to_string(),
-        });
+        };
+        let left_out = decided.left_out.iter().map(|(h, why)| (h, fate(why)));
+        listener::watch::dropped(&pending, &moment, left_out);
         listener::trace::contradicted(&pending, &moment, &heard, &decided);
         let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
         config.listener_order.apply(decided.kept.as_mut_slice(), index);

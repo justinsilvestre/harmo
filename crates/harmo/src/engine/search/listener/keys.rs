@@ -20,6 +20,7 @@
 //! key is still out of play leaves play there, its sign not having come.
 
 use super::opening::Stated;
+use crate::engine::decision::{Decided, Kept, LetIn, Reason, fails, found};
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
@@ -40,73 +41,121 @@ use crate::theory::key::Key;
 /// ("the first sign settles the opening reading on its key", docs/design/listener-state.md, "The key at the
 /// opening"), not in the opening readings it leaves behind.
 ///
-/// Drops the hypotheses whose chord is named in a key out of play, and returns how many were dropped, unless that
+/// Drops the hypotheses whose chord is named in a key out of play, unless that
 /// would drop every hypothesis. Where the chord opens on slice `index`, it may be named in a key in play before it
 /// or after it; at a later slice of the chord, only in a key in play now, since a history names its chords in a key
 /// in play, and once that key's span has ended, a history that still names the chord in it leaves play. A history
 /// whose chord before was named in a key out of play, as a common chord before the sign of that key, leaves play
-/// where it begins a chord in another key with that key still out of play (`leaves_pivot_unborne`).
-pub fn rule_out(pending: &Pending, stated: Vec<Stated>, moment: &Moment) -> (Vec<Stated>, usize) {
-    let (slices, index) = (moment.slices, moment.index);
-    let before = stated.len();
-    let in_play: Vec<bool> = stated
-        .iter()
-        .map(|s| is_in_play(pending, s, (slices, index)) && !leaves_pivot_unborne(moment, s))
-        .collect();
-    if !in_play.contains(&true) {
-        return (stated, 0);
-    }
-    if super::trace::is_on() {
-        note_why_out(pending, &stated, &in_play, (slices, index));
-    }
-    let kept: Vec<Stated> =
-        stated.into_iter().zip(in_play).filter_map(|(s, kept)| kept.then_some(s)).collect();
-    let dropped = before - kept.len();
-    (kept, dropped)
+/// where it begins a chord in another key with that key still out of play (`bears_out_pivot`).
+pub fn rule_out<K>(
+    pending: &Pending,
+    stated: Kept<Stated, K>,
+    moment: &Moment,
+) -> Decided<Stated, NamedIn, OutOfPlay> {
+    let stated = stated.into_items().into_iter().map(|(stated, _)| stated);
+    let decided = Decided::each(stated, |stated| {
+        let why = named_in_play(pending, stated, moment)?;
+        bears_out_pivot(moment, stated)?;
+        Ok(why)
+    });
+    decided.or_else_keep(|_, _| Some(NamedIn::NoneInPlay))
 }
 
-/// Notes for the trace why each hypothesis left out names its chord in a key out of play: a key the opening reading's
-/// scale does not hold, a key out of play, or a common chord's key whose sign has not come.
-fn note_why_out(pending: &Pending, stated: &[Stated], in_play: &[bool], at: (&[Slice], usize)) {
-    for (s, _) in stated.iter().zip(in_play).filter(|(_, kept)| !**kept) {
-        let (before, after) = (s.1.1, s.1.0.play);
-        let fate = match is_in_play(pending, s, at) {
-            true => super::trace::Fate::PivotUnborne,
-            false if before.opening && after.opening => super::trace::Fate::OpeningKeyLacks,
-            false => super::trace::Fate::KeyOutOfPlay,
-        };
-        super::trace::note(&s.0, fate);
+/// Returns every reason that drops a hypothesis by the key it names its chord in, in the order in which `rule_out`
+/// tests for them, for the trace.
+pub fn all_dropping(pending: &Pending, moment: &Moment, stated: &Stated) -> Vec<OutOfPlay> {
+    let named = named_in_play(pending, stated, moment).err();
+    named.into_iter().chain(bears_out_pivot(moment, stated).err()).collect()
+}
+
+/// The hypotheses that name their chords in a key they may, each with the reason.
+pub type Named = Kept<Stated, NamedIn>;
+
+/// Why a hypothesis may name its chord in the key it does.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NamedIn {
+    /// No sign has settled the opening reading, and the key's scale holds every note so far.
+    OpeningScale,
+    /// The hypothesis holds an opening reading after the slice though none before it.
+    Opening,
+    /// The chord opens at the slice, and the key was in play before it.
+    InPlayBefore,
+    /// The key is in play after the slice.
+    InPlay,
+    /// The chord is common to the key and the key held, and a note of the key foreign to the key held sounds within
+    /// the look-ahead.
+    SignAhead,
+    /// Every hypothesis names its chord in a key out of play, so the test is set aside.
+    NoneInPlay,
+    /// The key came into play while the chord sounds, and the chord is named anew in it
+    /// (`answers::name_in_keys_brought_in`).
+    BroughtIn,
+    /// A unit test switched off the test that kept the chord from being named so.
+    #[cfg(test)]
+    SwitchedOff,
+}
+
+impl LetIn for NamedIn {
+    #[cfg(test)]
+    const SWITCHED_OFF: NamedIn = NamedIn::SwitchedOff;
+}
+
+/// Why a hypothesis is dropped by the key it names its chord in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OutOfPlay {
+    /// No sign has settled the opening reading, and the key's scale lacks a note heard so far.
+    OpeningKeyLacks,
+    /// The key is not in play.
+    NotInPlay,
+    /// The chord before was named in a key whose sign has not come, and this chord begins in another key.
+    PivotUnborne,
+}
+
+impl Reason for OutOfPlay {
+    fn rule(&self) -> &'static str {
+        match self {
+            OutOfPlay::OpeningKeyLacks => "key.opening_lacks",
+            OutOfPlay::NotInPlay => "key.in_play",
+            OutOfPlay::PivotUnborne => "key.pivot_unborne",
+        }
     }
 }
 
-fn is_in_play(
+/// Tests whether a hypothesis names its chord in a key in play.
+fn named_in_play(
     pending: &Pending,
     (hypothesis, (state, before)): &Stated,
-    (slices, index): (&[Slice], usize),
-) -> bool {
+    moment: &Moment,
+) -> Result<NamedIn, OutOfPlay> {
+    let (slices, index) = (moment.slices, moment.index);
     let (key, after) = (state.function.key, state.play);
     let start = pending.segment(hypothesis).heard.start as usize;
     let opens = start == index;
     let names = |play: &KeyPlay| names_in_mode(play, key, (slices, index));
-    let held_before = opens && names(before) && !ends_span(before, after, key);
     if before.opening && !after.opening {
-        return names(&after);
+        return found(names(&after).then_some(NamedIn::InPlay), || OutOfPlay::NotInPlay);
     }
     if before.opening && after.opening {
-        let held = holds_notes_so_far(key, slices, index);
-        if !held && super::fires::is_on() {
+        let holds = holds_notes_so_far(key, slices, index);
+        if !holds && super::fires::is_on() {
             super::fires::print("opening_out_of_scale", slices[start].start, slices[index].start, Some(key));
         }
-        return held;
+        return found(holds.then_some(NamedIn::OpeningScale), || OutOfPlay::OpeningKeyLacks);
     }
-    if before.opening || after.opening || held_before || names(&after) {
-        return true;
+    if after.opening {
+        return Ok(NamedIn::Opening);
+    }
+    if opens && names(before) && !ends_span(before, after, key) {
+        return Ok(NamedIn::InPlayBefore);
+    }
+    if names(&after) {
+        return Ok(NamedIn::InPlay);
     }
     let held = after.established;
-    let in_play = is_diatonic_chord(state.chord, key)
+    let has_sign_ahead = is_diatonic_chord(state.chord, key)
         && is_diatonic_chord(state.chord, held)
         && has_accidental_ahead(held, key, slices, index);
-    if !in_play && super::fires::is_on() {
+    if !has_sign_ahead && super::fires::is_on() {
         let kind = match opens {
             _ if before.holds(key) && !names(before) || after.holds(key) => Some("mode_not_in_play"),
             true if before.holds(key) => Some("name_in_key_ended"),
@@ -117,7 +166,12 @@ fn is_in_play(
             super::fires::print(kind, slices[start].start, slices[index].start, Some(key));
         }
     }
-    in_play
+    found(has_sign_ahead.then_some(NamedIn::SignAhead), || OutOfPlay::NotInPlay)
+}
+
+/// Tests that a hypothesis does not leave a pivot unborne (`leaves_pivot_unborne`).
+fn bears_out_pivot(moment: &Moment, stated: &Stated) -> Result<(), OutOfPlay> {
+    fails(leaves_pivot_unborne(moment, stated), || OutOfPlay::PivotUnborne)
 }
 
 /// Reports whether a hypothesis begins a chord in another key than the chord before it, where that chord was named

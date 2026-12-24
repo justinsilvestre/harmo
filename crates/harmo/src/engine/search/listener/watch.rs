@@ -144,22 +144,22 @@ impl Watch {
     }
 }
 
-/// Counts the hypotheses that a step left out, under the fate that `fate` names for the reason.
-pub fn dropped<D>(
+/// Counts the hypotheses that a step left out, each given with the name of its fate.
+pub fn dropped<'a>(
     pending: &Pending,
     moment: &Moment,
-    left_out: &[(PendingKeyHypothesis, D)],
-    fate: impl Fn(&D) -> String,
+    left_out: impl Iterator<Item = (&'a PendingKeyHypothesis, String)>,
 ) {
     if !is_on() {
         return;
     }
-    let hypotheses: Vec<PendingKeyHypothesis> = left_out.iter().map(|(h, _)| *h).collect();
+    let (hypotheses, fates): (Vec<PendingKeyHypothesis>, Vec<String>) =
+        left_out.map(|(h, fate)| (*h, fate)).unzip();
     with_watch(|w| {
         for (target, matches) in w.matches(pending, moment, &hypotheses) {
-            for ((_, why), m) in left_out.iter().zip(matches) {
+            for (fate, m) in fates.iter().zip(matches) {
                 if let Some(m) = m {
-                    w.count(target, moment.index, m, &fate(why));
+                    w.count(target, moment.index, m, fate);
                 }
             }
         }

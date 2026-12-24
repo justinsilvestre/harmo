@@ -9,6 +9,7 @@
 //! - `lost`: hypotheses merged into one held from the same hypothesis at the slice before, whose difference (one
 //!   beginning its chord again where the other goes on with it) no past records.
 
+use super::keys::{Named, NamedIn};
 use super::merge::{Held, identity};
 use super::opening::Stated;
 use super::state::ListenerState;
@@ -21,7 +22,7 @@ use std::collections::{HashMap, HashSet};
 
 /// Counts, from the hypotheses stated and those held for their states with every answer, the hypotheses that
 /// begin their chord again and those whose difference no past records: `again`, `again_key` and `lost`.
-pub fn count_again(pending: &Pending, moment: &Moment, stated: &[Stated], held: &[Held]) -> [usize; 3] {
+pub fn count_again(pending: &Pending, moment: &Moment, stated: &Named, held: &[&Held]) -> [usize; 3] {
     if std::env::var_os("HARMO_LISTENER_TRACE").is_none() {
         return [0; 3];
     }
@@ -46,7 +47,7 @@ pub fn count_again(pending: &Pending, moment: &Moment, stated: &[Stated], held: 
 
 /// Prints the count for the slice, from the states held after their answers are carried beside them, and what
 /// `count_again` found.
-pub fn report(pending: &Pending, moment: &Moment, held: &[Held], [again, again_key, lost]: [usize; 3]) {
+pub fn report(pending: &Pending, moment: &Moment, held: &[&Held], [again, again_key, lost]: [usize; 3]) {
     if std::env::var_os("HARMO_LISTENER_TRACE").is_none() {
         return;
     }
@@ -88,10 +89,10 @@ fn begun_elsewhere(layers: &Layers, h: &Held) -> usize {
 }
 
 /// Counts the hypotheses stated and merged into a held one that grew from the same hypothesis.
-fn lost(stated: &[Stated], held: &[Held]) -> usize {
+fn lost(stated: &Named, held: &[&Held]) -> usize {
     let parents: HashMap<ListenerState, (KeyHypothesisId, _)> =
         held.iter().map(|h| (identity(&h.state), (h.hypothesis.parent, h.hypothesis))).collect();
-    let is_lost = |(h, (state, _)): &&Stated| {
+    let is_lost = |((h, (state, _)), _): &&(Stated, NamedIn)| {
         parents.get(&identity(state)).is_some_and(|&(parent, kept)| {
             parent != KeyHypothesisId::NONE && parent == h.parent && !same(&kept, h)
         })

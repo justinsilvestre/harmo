@@ -5,7 +5,9 @@ use crate::engine::parents::opens::{GivesWay, KeptOut, Opens};
 use crate::engine::search::audit::Outcome;
 use crate::engine::search::evidence::Contradicted;
 use crate::engine::search::listener::chord::NoEntry;
-use crate::engine::search::pending::PendingKeyHypothesis;
+use crate::engine::search::listener::keys::{NamedIn, OutOfPlay};
+use crate::engine::search::listener::merge::{MergedInto, Stands};
+use crate::engine::search::listener::opening::OutOfOpening;
 use crate::memory::key::play::KeyPlay;
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::Ruled;
@@ -75,6 +77,40 @@ impl From<Contradicted> for Fate {
             Contradicted::Ruled(by) => Fate::Ruled(by.ruled),
             Contradicted::NoEntry(why) => Fate::NoEntry(why),
         }
+    }
+}
+
+impl From<OutOfOpening> for Fate {
+    fn from(why: OutOfOpening) -> Fate {
+        match why {
+            OutOfOpening::OutsideScale => Fate::OpeningScale,
+            OutOfOpening::SettledElsewhere => Fate::OpeningSettled,
+        }
+    }
+}
+
+impl From<OutOfPlay> for Fate {
+    fn from(why: OutOfPlay) -> Fate {
+        match why {
+            OutOfPlay::OpeningKeyLacks => Fate::OpeningKeyLacks,
+            OutOfPlay::NotInPlay => Fate::KeyOutOfPlay,
+            OutOfPlay::PivotUnborne => Fate::PivotUnborne,
+        }
+    }
+}
+
+impl From<Stands> for Fate {
+    fn from(why: Stands) -> Fate {
+        match why {
+            Stands::ForState => Fate::Held,
+            Stands::AsAnswer(_) => Fate::Answer,
+        }
+    }
+}
+
+impl From<MergedInto> for Fate {
+    fn from(_: MergedInto) -> Fate {
+        Fate::Merged
     }
 }
 
@@ -362,13 +398,12 @@ pub struct Record {
     pub(super) carriers: HashSet<KeyHypothesisId>,
     /// Whether each hypothesis held at the slice being recorded follows the reading on, until it is stored.
     pub(super) pending_carriers: Vec<bool>,
-    /// The fates that the tests of the listener state noted for the hypotheses they drop at the slice.
-    pub(super) noted: Vec<(PendingKeyHypothesis, Fate)>,
+    /// Why each interpretation followed may name the chord it holds in the key it does, by the slice and the reading it
+    /// gives that chord.
+    pub named: Vec<(usize, Label, NamedIn)>,
     /// Each key that left the opening reading because a note sounded outside its scale, with the slice and those
     /// notes, the first time at each slice.
     pub opening_out: Vec<(usize, Key, Vec<Tpc>)>,
-    /// The keys that left the opening reading at the slice being recorded, with the notes outside their scale.
-    pub(super) pending_opening_out: Vec<(Key, Vec<Tpc>)>,
 }
 
 impl Record {
@@ -395,9 +430,8 @@ impl Record {
             any_borne_out: None,
             carriers: HashSet::new(),
             pending_carriers: Vec::new(),
-            noted: Vec::new(),
+            named: Vec::new(),
             opening_out: Vec::new(),
-            pending_opening_out: Vec::new(),
         }
     }
 

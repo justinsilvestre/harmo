@@ -2,9 +2,11 @@
 //! and how the hypotheses held are stored.
 
 use crate::engine::bass::Bass;
+use crate::engine::decision::Kept;
 use crate::engine::hypothesis::{Hypothesis, HypothesisId};
 use crate::engine::layers::{Layers, Store};
 use crate::engine::model::{ChordSegment, Function, KeyHypothesisId, KeySegment};
+use crate::engine::search::listener::merge::Stands;
 use std::marker::PhantomData;
 
 /// The index of a hypothesis of the layer whose unit is `U`
@@ -120,7 +122,7 @@ impl Pending {
 pub fn commit(
     layers: &mut Layers,
     chord: &Proposed<ChordSegment, u32>,
-    kept: Vec<PendingKeyHypothesis>,
+    kept: Kept<PendingKeyHypothesis, Stands>,
 ) -> Vec<KeyHypothesisId> {
     layers.chord.begin_slice();
     layers.key.begin_slice();
@@ -133,10 +135,10 @@ fn store_kept(
     layers: &mut Layers,
     chord: &Proposed<ChordSegment, u32>,
     stored: &mut [HypothesisId<ChordSegment>],
-    kept: Vec<PendingKeyHypothesis>,
+    kept: Kept<PendingKeyHypothesis, Stands>,
 ) -> Vec<KeyHypothesisId> {
     let first = layers.key.len() as u32;
-    for hypothesis in kept {
+    for &(hypothesis, _) in kept.iter() {
         let reads = store_once(&mut layers.chord, chord, stored, hypothesis.reads, |slice| slice);
         layers.key.push(hypothesis.reading(reads));
     }
@@ -164,6 +166,7 @@ fn store_once<U: Copy, R: Copy, S>(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::engine::decision::Decided;
     use crate::engine::model::{ChordHypothesis, Function};
     use crate::engine::test_layers::chord_segment;
     use crate::pitch::tpc_from_name;
@@ -202,7 +205,8 @@ mod tests {
             unit: function,
         };
         let proposed = Proposed { hypotheses: chord_hypotheses() };
-        commit(&mut layers, &proposed, readers.iter().map(pending).collect());
+        let kept: Decided<_, _, ()> = Decided::each(readers.iter().map(pending), |_| Ok(Stands::ForState));
+        commit(&mut layers, &proposed, kept.kept);
         layers
     }
 

@@ -16,8 +16,9 @@
 pub mod conditions;
 pub mod record;
 
-use super::merge::{Held, opening_merged};
-use super::opening::Stated;
+use super::keys::Named;
+use super::merge::{Held, HeldAfter, MergedInto, opening_merged};
+use super::opening::{OutOfOpening, Stated};
 use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
@@ -108,51 +109,43 @@ fn segment_at(moment: &Moment, h: &PendingKeyHypothesis, own: &KeySegment, at: u
 /// fails.
 pub type ProposersOf<'a> = dyn Fn(Chord) -> (Vec<&'static str>, Vec<(&'static str, Vec<Unproposed>)>) + 'a;
 
-/// Names the fate of a hypothesis a test drops.
-pub type FateOf<'a> = dyn Fn(&PendingKeyHypothesis) -> Fate + 'a;
-
-/// Records the fate of each hypothesis of `all` that is not in `kept`, as `fate` names it.
-pub fn dropped(
+/// Records what became of the hypotheses that a test of the listener state dropped at the slice, each with the reason,
+/// and with the other reasons for which the same step would have dropped it, among those that `all` gives.
+pub fn dropped<D: Copy + Into<Fate>>(
     pending: &Pending,
     moment: &Moment,
-    (all, kept): (&[PendingKeyHypothesis], &[PendingKeyHypothesis]),
-    fate: &FateOf<'_>,
+    left_out: &[(Stated, D)],
+    all: impl Fn(&Stated) -> Vec<D>,
 ) {
     with_record(|record| {
-        let id = |h: &PendingKeyHypothesis| (h.parent, h.previous, h.reads, h.unit);
-        let kept: std::collections::HashSet<_> = kept.iter().map(id).collect();
-        for h in all.iter().filter(|h| !kept.contains(&id(h))) {
-            if let Some((reading, now)) = followed(record, pending, moment, h) {
-                let fate = record.noted.iter().find(|(n, _)| id(n) == id(h)).map_or_else(|| fate(h), |n| n.1);
-                record.count(moment.index, (fate, reading, now), None, Vec::new());
-            }
+        for (stated, why) in left_out {
+            let Some((reading, now)) = followed(record, pending, moment, &stated.0) else { continue };
+            let every: Vec<Fate> = all(stated).into_iter().map(D::into).collect();
+            let fate = (*why).into();
+            debug_assert_eq!(every.first(), Some(&fate));
+            record.count(moment.index, (fate, reading, now), None, every[1..].to_vec());
         }
-        record.noted.clear();
-        let out = std::mem::take(&mut record.pending_opening_out);
-        record.opening_out.extend(out.into_iter().map(|(key, notes)| (moment.index, key, notes)));
     });
 }
 
-/// Notes that an opening reading of `key` leaves play because notes of the slice lie outside its scale, for the next
-/// call of `dropped`.
-pub fn opening_out(key: Key, slice: &crate::score::slicing::Slice) {
+/// Records each key that leaves the opening reading because notes of the slice lie outside its scale, with those notes.
+pub fn opening_out(moment: &Moment, left_out: &[(Stated, OutOfOpening)]) {
+    let by_scale = || left_out.iter().filter(|(_, why)| *why == OutOfOpening::OutsideScale);
     with_record(|record| {
-        if record.pending_opening_out.iter().any(|(k, _)| *k == key) {
-            return;
-        }
-        let mut outside: Vec<crate::pitch::Tpc> = Vec::new();
-        for note in slice.notes.iter().filter(|n| !key.is_scale_tone(n.tpc)) {
-            if !outside.contains(&note.tpc) {
-                outside.push(note.tpc);
+        for ((_, (state, _)), _) in by_scale() {
+            let (at, key) = (moment.index, state.play.established);
+            if record.opening_out.iter().any(|(slice, out, _)| (*slice, *out) == (at, key)) {
+                continue;
             }
+            let mut outside: Vec<crate::pitch::Tpc> = Vec::new();
+            for note in moment.slice().notes.iter().filter(|n| !key.is_scale_tone(n.tpc)) {
+                if !outside.contains(&note.tpc) {
+                    outside.push(note.tpc);
+                }
+            }
+            record.opening_out.push((at, key, outside));
         }
-        record.pending_opening_out.push((key, outside));
     });
-}
-
-/// Notes why a test of the listener state drops a hypothesis, for the next call of `dropped`.
-pub fn note(h: &PendingKeyHypothesis, fate: Fate) {
-    with_record(|record| record.noted.push((*h, fate)));
 }
 
 /// Records what was decided of the hypotheses proposed at the slice by their chords: each one left out, and whether the
@@ -183,15 +176,15 @@ pub fn contradicted(pending: &Pending, moment: &Moment, heard: &ChordsHeard, dec
 pub fn held(
     pending: &Pending,
     moment: &Moment,
-    stated: &[Stated],
-    (held, beside): (&[Held], &[(usize, Held)]),
+    stated: &Named,
+    (held, merged): (&HeldAfter, &[(usize, MergedInto)]),
 ) {
     with_record(|record| {
         let index = moment.index;
         if index <= record.target.at {
             let key = record.target.reading.key;
             let mut standing = Standing::default();
-            for h in held.iter().chain(beside.iter().map(|(_, h)| h)) {
+            for (h, _) in held.iter() {
                 let play = h.state.play;
                 standing.opening |= play.opening && play.established == key;
                 standing.established |= !play.opening && play.established == key;
@@ -201,27 +194,24 @@ pub fn held(
                 record.standing.push((index, standing));
             }
         }
-        let fate_of = |i: usize| {
-            if held.iter().any(|h| h.stated == i) {
-                Fate::Held
-            } else if beside.iter().any(|(_, h)| h.stated == i) {
-                Fate::Answer
-            } else {
-                Fate::Merged
-            }
-        };
-        for (i, (h, (state, before))) in stated.iter().enumerate() {
+        let mut fates: Vec<(usize, Fate)> = held.iter().map(|(h, why)| (h.stated, (*why).into())).collect();
+        fates.extend(merged.iter().map(|&(i, why)| (i, why.into())));
+        fates.sort_unstable_by_key(|(i, _)| *i);
+        for (((h, (state, before)), named), (_, fate)) in stated.iter().zip(fates) {
             let Some((reading, now)) = followed(record, pending, moment, h) else { continue };
-            record.count(index, (fate_of(i), reading, now), None, Vec::new());
+            record.count(index, (fate, reading, now), None, Vec::new());
+            if !record.named.contains(&(index, now, *named)) {
+                record.named.push((index, now, *named));
+            }
             let opens = pending.segment(h).heard.start as usize == index;
             if opens && index <= record.target.at {
                 record.keys.push(KeyAtEntry { slice: index, before: *before, after: state.play, reading });
             }
         }
-        let kept = held.iter().chain(beside.iter().map(|(_, h)| h));
-        record.pending_carriers = kept.clone().map(|h| carries(record, pending, moment, h)).collect();
+        let kept = || held.iter().map(|(h, _)| h);
+        record.pending_carriers = kept().map(|h| carries(record, pending, moment, h)).collect();
         record.pending_left = match index <= record.target.at {
-            true => kept.map(|h| left_at(record, pending, (index, stated), h)).collect(),
+            true => kept().map(|h| left_at(record, pending, (index, stated), h)).collect(),
             false => Vec::new(),
         };
     });
@@ -233,11 +223,12 @@ pub fn held(
 fn left_at(
     record: &Record,
     pending: &Pending,
-    (index, stated): (usize, &[Stated]),
+    (index, stated): (usize, &Named),
     held: &Held,
 ) -> Option<LeftAt> {
     let tonic = record.target.reading.key.tonic;
-    let (after, before) = (stated[held.stated].1.0.play, stated[held.stated].1.1);
+    let ((_, (after, before)), _) = &stated.as_slice()[held.stated];
+    let after = after.play;
     let stands = after.locals.has_tonic(tonic) || after.established.tonic == tonic;
     if stands {
         return None;
