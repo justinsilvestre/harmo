@@ -4,6 +4,7 @@
 use crate::engine::bass::Bass;
 use crate::engine::model::{ChordSegment, KeySegment};
 use crate::pitch::Tpc;
+use crate::rules::chord::sounding::holds_every_note;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Degree, Key};
@@ -149,15 +150,17 @@ pub(super) fn is_single_voice(slices: &[Slice], segment: &KeySegment) -> bool {
     slices[onset..].iter().take_while(|s| s.start < end - 1e-6).all(|s| s.notes.len() <= 1)
 }
 
-/// Returns whether the notes state the triad over its root: its root is the lowest note as it opens, and its third
-/// sounds in it by as far as the listener hears ahead, as in a chord broken from its bass.
+/// Returns whether the notes state the triad over its root: its root is the lowest note as it opens, and by as far as the
+/// listener hears ahead its third sounds in it with no note outside it, as where a suspension has resolved or a chord is
+/// broken from its bass.
 pub(super) fn is_stated_over_root(slices: &[Slice], segment: &KeySegment) -> bool {
     let chord = segment.heard.chord;
     let sounding = slices_in(segment, slices);
     let end = sounding[0].start + HEARD_AHEAD;
     let is_third = |note: &SliceNote| chord.member_index_enharmonic(note.tpc) == Some(1);
+    let states = |slice: &Slice| holds_every_note(&slice.notes, chord) && slice.notes.iter().any(is_third);
     Slice::bass(&sounding[0]).is_some_and(|bass| bass.tpc == chord.root)
-        && sounding.iter().take_while(|slice| slice.start < end - 1e-6).any(|s| s.notes.iter().any(is_third))
+        && sounding.iter().take_while(|slice| slice.start < end - 1e-6).any(states)
 }
 
 /// Returns whether a chord that follows a dominant triad sounds only as a single voice, so that it begins
