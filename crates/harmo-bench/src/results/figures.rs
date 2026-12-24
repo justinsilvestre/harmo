@@ -2,16 +2,28 @@
 //! wording depends on them.
 
 use super::record::ResultsRecord;
-use super::set_names::{family, row_name};
+use super::set_names::row_name;
 use crate::judging_point::JudgingPoint;
 use crate::offered::counts::OfferedCounts;
 use crate::practical::counts::{CategoryCounts, not_acceptable};
 use crate::practical::{CATEGORIES, Category};
-use crate::report::{AUGMENTEDNET_REFERENCE, SetRecord, exact_share};
+use crate::report::SetRecord;
+use crate::report::published::Row;
 use harmo::offers::config::SETTLED_LAG;
 
-/// The position, among AugmentedNet's published figures, of exact match with the expert's whole label.
+/// The positions, among AugmentedNet's published figures, of exact match with the expert's key alone and with the
+/// whole label.
+const KEY: usize = 0;
 const WHOLE_LABEL: usize = 5;
+
+/// How often the first reading listed is exactly the whole expert label on the six collections AugmentedNet reports,
+/// counted as it counts them, in percent, on the labels as published rather than as corrected here. It comes from a
+/// separate run made on this date, because the bench no longer holds the published labels.
+pub const PUBLISHED_LABELS_FIGURE: f64 = 45.6;
+/// The same figure on the corrected labels in that run. Its difference from the one above is how far the label
+/// corrections alone move the figure, which "about level" may not be stricter than.
+const CORRECTED_LABELS_FIGURE: f64 = 47.6;
+pub const PUBLISHED_LABELS_DATE: &str = "24 December 2026";
 
 /// The smallest unexplained share of the readings offered that "some are poor" may describe.
 const SOME_POOR: f64 = 10.0;
@@ -55,12 +67,34 @@ pub struct Figures {
     pub thin: f64,
     pub thin_acceptable: f64,
     pub elsewhere_acceptable: f64,
-    /// How often the reading ranked first at the end is exactly the expert's label, as the published systems report
-    /// it, on the test pieces, and on each collection beside AugmentedNet's figure.
+    /// How often the reading listed first at the end is exactly the expert's label, as AugmentedNet reports it, on
+    /// all the test pieces.
     pub test_exact: f64,
-    pub comparison: Vec<(String, f64, Option<f64>)>,
-    pub published: usize,
-    pub higher_than_published: usize,
+    /// For each collection of the test pieces, how often it is exactly the expert's whole label and key alone,
+    /// beside AugmentedNet's figures where it has them.
+    pub collections: Vec<Collection>,
+    /// The same for the six collections AugmentedNet reports, counted as it counts them.
+    pub six: Collection,
+}
+
+/// How often one system gives exactly the expert's whole label, and exactly the expert's key, for a group of pieces.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Collection {
+    pub name: String,
+    pub harmo: [f64; 2],
+    pub augmentednet: Option<[f64; 2]>,
+}
+
+impl Collection {
+    fn of(name: String, row: &Row) -> Result<Collection, String> {
+        let frames = row.counts.frames as f64;
+        if frames == 0.0 {
+            return Err(format!("{} has no labelled moments", row.name));
+        }
+        let harmo = [100.0 * row.counts.first[0] / frames, 100.0 * row.counts.first[1] / frames];
+        let augmentednet = row.published.map(|p| [100.0 * p[WHOLE_LABEL], 100.0 * p[KEY]]);
+        Ok(Collection { name, harmo, augmentednet })
+    }
 }
 
 /// Formats a percentage as a whole number.
@@ -98,23 +132,17 @@ impl Figures {
         let layers = judged(agreement, JudgingPoint::End)?
             .layers
             .ok_or("agreement has no figures for both experts' readings offered")?;
-        let exact = |set: &SetRecord| {
-            Some(exact_share(set))
-                .filter(|share| share.is_finite())
-                .ok_or(format!("{} has no verdicts", set.name))
-        };
-        let mut comparison = Vec::new();
-        for set in
-            family(&record.sets, "anet-test", |s| &s.name).into_iter().filter(|s| s.name != "anet-test")
-        {
-            let published = AUGMENTEDNET_REFERENCE.iter().find(|(name, _)| *name == set.name);
-            comparison.push((
-                row_name(&set.name),
-                exact(set)?,
-                published.map(|(_, r)| 100.0 * r[WHOLE_LABEL]),
-            ));
+        let compared =
+            record.comparison.as_ref().ok_or("RESULTS.md needs the comparison with AugmentedNet")?;
+        let named = |row: &Row| Collection::of(row_name(&row.name), row);
+        let mut collections = Vec::new();
+        for row in &compared.collections {
+            let counted =
+                if row.name == compared.variations_both.name { &compared.variations_both } else { row };
+            collections.push(named(counted)?);
         }
-        let published: Vec<_> = comparison.iter().filter_map(|(_, e, p)| p.map(|p| (*e, p))).collect();
+        collections.push(named(&compared.sonatas)?);
+        let six = Collection::of("The six collections AugmentedNet reports".into(), &compared.six)?;
         let per_frame = |count: u64, frames: u64| 100.0 * count as f64 / frames.max(1) as f64;
         let test_best = category_shares(&on_test.best.whole);
         let thin =
@@ -144,10 +172,9 @@ impl Figures {
             thin: per_frame(thin.frames, on_tune.frames),
             thin_acceptable: per_frame(acceptable(&thin.best.whole), thin.frames),
             elsewhere_acceptable: per_frame(elsewhere, on_tune.frames - thin.frames),
-            test_exact: exact(test)?,
-            published: published.len(),
-            higher_than_published: published.iter().filter(|(e, p)| e > p).count(),
-            comparison,
+            test_exact: Collection::of("all".into(), &compared.all_test)?.harmo[0],
+            collections,
+            six,
         })
     }
 
@@ -192,6 +219,20 @@ impl Figures {
             (
                 self.thin_acceptable < self.elsewhere_acceptable,
                 "\"harder to read\": a good reading is offered as often where the notes state no chord",
+            ),
+            (
+                self.six.augmentednet.is_some_and(|a| a[1] > self.six.harmo[1]),
+                "\"AugmentedNet is ahead on the key alone\": harmo is as good on the key",
+            ),
+            (
+                self.six.harmo[0] > PUBLISHED_LABELS_FIGURE,
+                "\"some of the experts' labels are corrected here\": the corrections no longer raise the figure",
+            ),
+            (
+                self.six.augmentednet.is_some_and(|a| {
+                    (self.six.harmo[0] - a[0]).abs() <= CORRECTED_LABELS_FIGURE - PUBLISHED_LABELS_FIGURE
+                }),
+                "\"the two are about level overall\": they differ by more than the label corrections do",
             ),
         ];
         let failed: Vec<&str> = claims.iter().filter(|(holds, _)| !holds).map(|(_, why)| *why).collect();

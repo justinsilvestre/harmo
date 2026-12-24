@@ -2,10 +2,9 @@
 //! `Figures`; every sentence whose wording depends on the numbers is checked by `Figures::check` first.
 
 use crate::practical::CATEGORIES;
-use crate::results::figures::{Figures, whole};
+use crate::results::figures::{Figures, PUBLISHED_LABELS_DATE, PUBLISHED_LABELS_FIGURE, whole};
 
 /// Renders RESULTS.md from figures that have passed their checks.
-// The comparison with AugmentedNet is left out until readings are ordered again: it rests on the reading ranked first.
 pub fn document(f: &Figures) -> String {
     let [end, every, two_bars] = &f.rows;
     let row = |name: &str, r: &[f64; CATEGORIES.len()]| {
@@ -13,6 +12,24 @@ pub fn document(f: &Figures) -> String {
         format!("| {name} |{}", cells.concat())
     };
     let [both_key, both_chord, both_full] = f.both_offered;
+    let comparison: Vec<String> = f
+        .collections
+        .iter()
+        .map(|c| {
+            let [whole_label, key] = c.harmo;
+            let [anet_whole, anet_key] = c.augmentednet.map_or(["–".to_string(), "–".to_string()], |a| {
+                a.map(|p| format!("{}%", one_decimal(p)))
+            });
+            format!(
+                "| {} | {}% | {anet_whole} | {}% | {anet_key} |",
+                c.name,
+                one_decimal(whole_label),
+                one_decimal(key)
+            )
+        })
+        .collect();
+    let [six_whole, six_key] = f.six.harmo;
+    let [anet_six_whole, anet_six_key] = f.six.augmentednet.unwrap_or([f64::NAN; 2]);
     format!(
         "# Results
 
@@ -50,6 +67,19 @@ These are the {} pieces we develop on. On {} pieces held back for testing, the b
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for {}% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for {}%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For {}% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for {}% of these moments, against {}% elsewhere.
 
+## Compared with other systems
+
+AugmentedNet, a neural network trained for the same task, gives one label for each moment and reports how often it is exactly the expert's. harmo is meant to offer several readings of a moment, so for this comparison alone we take the one it lists first at the end of the piece. We do not claim that reading is the one to prefer.
+
+Counted the way AugmentedNet counts, on the six collections it reports, harmo's first reading is exactly the expert's label for {}% of the music, against AugmentedNet's {}%. On all {} test pieces it is {}%. Some of the experts' labels are corrected here; on the labels as published, harmo's figure is {}% (from a fixed run on {}). On the key alone AugmentedNet is ahead, {}% to {}%. Overall the two are about level.
+
+| Collection | harmo, whole label | AugmentedNet, whole label | harmo, key alone | AugmentedNet, key alone |
+|---|---:|---:|---:|---:|
+{}
+| The six collections AugmentedNet reports | {}% | {}% | {}% | {}% |
+
+A dash means AugmentedNet reports no figure for that collection. For the variations, both analyses of each piece count, as AugmentedNet counts them.
+
 ## How these figures are made
 
 The expert analyses come from published collections: Bach's chorales, the piano sonatas of Mozart and Beethoven, string quartets, songs, and others. We compare each reading with the expert's label at every thirty-second note, so a chord that lasts longer counts for more. Every reading is put in its group by the same rules, whatever its place in the list. [How we measure](docs/measures.md) says what each group means; the rules that decide what counts as written differently or defensible, with the sources behind each, are in [measures.md](docs/measures.md#practical-verdicts).
@@ -83,6 +113,19 @@ All figures on this page are produced by `harmo results`; the numbers change eac
         one_decimal(f.thin),
         whole(f.thin_acceptable),
         whole(f.elsewhere_acceptable),
+        one_decimal(six_whole),
+        one_decimal(anet_six_whole),
+        f.test_pieces,
+        one_decimal(f.test_exact),
+        one_decimal(PUBLISHED_LABELS_FIGURE),
+        PUBLISHED_LABELS_DATE,
+        one_decimal(anet_six_key),
+        one_decimal(six_key),
+        comparison.join("\n"),
+        one_decimal(six_whole),
+        one_decimal(anet_six_whole),
+        one_decimal(six_key),
+        one_decimal(anet_six_key),
     )
 }
 

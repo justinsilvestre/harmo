@@ -6,7 +6,9 @@ use crate::corpus::{expand_sets, load_with_failures};
 use crate::overrides::load_overrides;
 use harmo::engine::ruleset::RuleSet;
 use harmo::rules::default_rules;
+use harmo_bench::judging_point::JudgingPoint;
 use harmo_bench::report;
+use harmo_bench::report::published::Comparison;
 use harmo_bench::results::judged;
 use harmo_bench::results::markdown::render;
 use harmo_bench::results::record::ResultsRecord;
@@ -26,7 +28,8 @@ pub fn run(args: &Args) -> Result<(), String> {
     }
     let results = evaluate(&pieces, &rules, &config);
     let sets = report::summarize(&results, &bench_sets).into_iter().filter(|s| s.name != "all").collect();
-    let record = ResultsRecord { sets, judged: judged::load(Path::new(judged::ESTIMATE_PATH)) };
+    let comparison = Comparison::of(&pieces, &results, JudgingPoint::End)?;
+    let record = ResultsRecord { sets, judged: judged::load(Path::new(judged::ESTIMATE_PATH)), comparison };
     let path = args.value("out").unwrap_or("RESULTS.md");
     std::fs::write(path, render(&record)?).map_err(|e| format!("{path}: {e}"))?;
     println!("wrote {path} in {:.1}s", started.elapsed().as_secs_f64());

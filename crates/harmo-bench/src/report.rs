@@ -22,7 +22,6 @@ use super::key_status::counts::KeyStatusCounts;
 use super::layer::coverage::{LAYERS, LayerSummary};
 use super::metrics::{Agreement, AgreementSummary};
 use super::offer::delay::{DELAY_LAYERS, DelaySummary, OfferDelays};
-use super::practical::Kind;
 use super::practical::counts::PracticalCounts;
 use super::practice_explained::PracticeSummary;
 use super::quantiles::{Quantiles, quantiles};
@@ -252,15 +251,6 @@ pub fn piece_records(results: &[PieceResult]) -> Vec<PieceRecord> {
         search_census: Some(r.timing.census),
     };
     results.iter().map(record).collect()
-}
-
-/// Returns the share of the frames, in percent, where the reading ranked first at the end is exactly the main
-/// expert's label.
-pub fn exact_share(set: &SetRecord) -> f64 {
-    let Some(practical) = &set.practical else {
-        return f64::NAN;
-    };
-    100.0 * practical.main[Kind::Exact.index()] as f64 / practical.frames.max(1) as f64
 }
 
 /// Prints, for each set with two experts, how often both their readings are offered where they differ, and how much

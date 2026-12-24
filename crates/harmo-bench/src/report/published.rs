@@ -63,19 +63,42 @@ impl ExactCounts {
     }
 }
 
-/// Prints, for each collection of the test pieces, how often the reading listed first is exactly the expert's label
-/// beside AugmentedNet's figure, judged at the end of the piece and two bars after each moment.
-/// `results` are those of `pieces`, in the same order.
-pub fn print_published(
-    pieces: &[BenchPiece],
-    results: &[PieceResult],
-    settled_lag: f64,
-) -> Result<(), String> {
-    let in_set = |piece: &BenchPiece, set: &str| piece.sets.iter().any(|s| s == set);
-    if !pieces.iter().any(|piece| in_set(piece, "anet-test")) {
-        return Ok(());
-    }
-    for point in JudgingPoint::ALL {
+/// One row of the comparison: how often the reading listed first is exactly the expert's label for a group of
+/// pieces, and AugmentedNet's published figures for the same group where it has them.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Row {
+    /// The set the row counts, or a description of the group.
+    pub name: String,
+    pub counts: ExactCounts,
+    pub published: Option<[f64; 6]>,
+}
+
+/// The rows of the comparison at one judging point.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Comparison {
+    /// Each collection AugmentedNet reports, counting the first analysis of each piece.
+    pub collections: Vec<Row>,
+    /// Mozart's piano sonatas, for which AugmentedNet reports nothing, and all the test pieces.
+    pub sonatas: Row,
+    pub all_test: Row,
+    /// The variations, counting both their analyses as AugmentedNet does.
+    pub variations_both: Row,
+    /// The six collections AugmentedNet reports, counted as it counts them.
+    pub six: Row,
+}
+
+impl Comparison {
+    /// Counts the comparison at `point` from the test pieces among `pieces`, or gives nothing where there are none.
+    /// `results` are those of `pieces`, in the same order.
+    pub fn of(
+        pieces: &[BenchPiece],
+        results: &[PieceResult],
+        point: JudgingPoint,
+    ) -> Result<Option<Comparison>, String> {
+        let in_set = |piece: &BenchPiece, set: &str| piece.sets.iter().any(|s| s == set);
+        if !pieces.iter().any(|piece| in_set(piece, "anet-test")) {
+            return Ok(None);
+        }
         let count = |is_counted: &dyn Fn(&BenchPiece, usize) -> bool| {
             let mut counts = ExactCounts::default();
             for (piece, result) in pieces.iter().zip(results) {
@@ -86,6 +109,43 @@ pub fn print_published(
                 }
             }
             Ok::<_, String>(counts)
+        };
+        let first_of = |set: &'static str| count(&move |piece, index| index == 0 && in_set(piece, set));
+        let row = |name: &str, counts: ExactCounts, published: Option<[f64; 6]>| Row {
+            name: name.to_string(),
+            counts,
+            published,
+        };
+        let mut collections = Vec::new();
+        for (set, published) in AUGMENTEDNET_REFERENCE {
+            collections.push(row(set, first_of(set)?, Some(*published)));
+        }
+        let both = |piece: &BenchPiece, index: usize| index == 0 || in_set(piece, TWO_ANALYSES);
+        let tavern = AUGMENTEDNET_REFERENCE.iter().find(|(name, _)| *name == TWO_ANALYSES).map(|(_, p)| *p);
+        let variations = count(&|piece, index| both(piece, index) && in_set(piece, TWO_ANALYSES))?;
+        let reported = |piece: &BenchPiece| AUGMENTEDNET_REFERENCE.iter().any(|(set, _)| in_set(piece, set));
+        let six = count(&|piece, index| both(piece, index) && reported(piece))?;
+        Ok(Some(Comparison {
+            collections,
+            sonatas: row("anet-test-mps", first_of("anet-test-mps")?, None),
+            all_test: row("anet-test", first_of("anet-test")?, None),
+            variations_both: row(TWO_ANALYSES, variations, tavern),
+            six: row("its six collections", six, Some(AUGMENTEDNET_ALL)),
+        }))
+    }
+}
+
+/// Prints, for each collection of the test pieces, how often the reading listed first is exactly the expert's label
+/// beside AugmentedNet's figure, judged at the end of the piece and two bars after each moment.
+/// `results` are those of `pieces`, in the same order.
+pub fn print_published(
+    pieces: &[BenchPiece],
+    results: &[PieceResult],
+    settled_lag: f64,
+) -> Result<(), String> {
+    for point in JudgingPoint::ALL {
+        let Some(comparison) = Comparison::of(pieces, results, point)? else {
+            return Ok(());
         };
         println!("\nexactly the expert's label (%), {}", point.text(settled_lag));
         println!(
@@ -107,23 +167,13 @@ pub fn print_published(
             "shared",
             "exact"
         );
-        for (set, published) in AUGMENTEDNET_REFERENCE {
-            print_row(set, &count(&|piece, index| index == 0 && in_set(piece, set))?, Some(published));
+        for row in comparison.collections.iter().chain([&comparison.sonatas, &comparison.all_test]) {
+            print_row(&row.name, &row.counts, row.published.as_ref());
         }
-        print_row(
-            "anet-test-mps",
-            &count(&|piece, index| index == 0 && in_set(piece, "anet-test-mps"))?,
-            None,
-        );
-        print_row("anet-test", &count(&|piece, index| index == 0 && in_set(piece, "anet-test"))?, None);
-        // AugmentedNet's own way of counting: both analyses of the variations, and all its collections together.
-        let both = |piece: &BenchPiece, index: usize| index == 0 || in_set(piece, TWO_ANALYSES);
-        let tavern = AUGMENTEDNET_REFERENCE.iter().find(|(name, _)| *name == TWO_ANALYSES).map(|(_, p)| p);
-        let counts = count(&|piece, index| both(piece, index) && in_set(piece, TWO_ANALYSES))?;
-        print_row("anet-test-tavern, both analyses", &counts, tavern);
-        let reported = |piece: &BenchPiece| AUGMENTEDNET_REFERENCE.iter().any(|(set, _)| in_set(piece, set));
-        let counts = count(&|piece, index| both(piece, index) && reported(piece))?;
-        print_row("its six collections, so counted", &counts, Some(&AUGMENTEDNET_ALL));
+        let both = &comparison.variations_both;
+        print_row(&format!("{}, both analyses", both.name), &both.counts, both.published.as_ref());
+        let six = &comparison.six;
+        print_row(&format!("{}, so counted", six.name), &six.counts, six.published.as_ref());
     }
     Ok(())
 }
