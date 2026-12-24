@@ -53,7 +53,7 @@ pub fn allowances(heard: &Heard, holder: KeyHypothesisId, rules: &RuleSet) -> St
                     each.push(listening);
                     before = listening;
                 }
-                Err(ruled) => return Err((index, ruled)),
+                Err(by) => return Err((index, by.ruled)),
             }
         }
         Ok(each)

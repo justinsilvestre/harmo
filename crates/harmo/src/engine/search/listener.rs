@@ -27,8 +27,10 @@ pub mod state;
 pub mod trace;
 pub mod watch;
 
+use crate::engine::decision::Kept;
 use crate::engine::moment::Moment;
 use crate::engine::search::audit::listener::ListenerRecord;
+use crate::engine::search::evidence::Fits;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use given_up::KeysHeard;
 use holding::Holding;
@@ -45,12 +47,13 @@ pub const HOLD_CODE: &str = concat!(file!(), ":", line!());
 pub fn hold(
     pending: &Pending,
     moment: &Moment,
-    (kept, keys_heard): (Vec<PendingKeyHypothesis>, &mut KeysHeard),
+    (kept, keys_heard): (Kept<PendingKeyHypothesis, Fits>, &mut KeysHeard),
     (record, order): (Option<&mut ListenerRecord>, order::Order),
 ) -> Holding {
     let mut memories = Memories::new(moment.layers, moment.slices);
     let proposed = kept.len();
-    let stated: Vec<_> = kept.into_iter().map(|h| (h, memories.state(pending, &h))).collect();
+    let stated: Vec<_> =
+        kept.into_items().into_iter().map(|(h, _)| (h, memories.state(pending, &h))).collect();
     let watched = watch::is_on() || trace::is_on();
     let ids = |s: &[opening::Stated]| s.iter().map(|s| s.0).collect::<Vec<_>>();
     let before_opening = if watched { ids(&stated) } else { Vec::new() };
@@ -58,13 +61,8 @@ pub fn hold(
     let (mut stated, mut ruled) = opening::rule_out(stated, at, &mut keys_heard.settled);
     keys_heard.give_up(&mut stated, at);
     let after_opening = if watched { ids(&stated) } else { Vec::new() };
-    watch::dropped(pending, moment, &before_opening, &after_opening, &|_| "opening key".into());
-    trace::dropped(
-        pending,
-        moment,
-        (&before_opening, &after_opening),
-        (&|_| trace::Fate::OpeningScale, &|_| None),
-    );
+    watch::dropped(pending, moment, &left_out(&before_opening, &after_opening), |()| "opening key".into());
+    trace::dropped(pending, moment, (&before_opening, &after_opening), &|_| trace::Fate::OpeningScale);
     trace::opening_settled(moment.index, &keys_heard.settled);
     let stated = match stated.is_empty() {
         true => stated,
@@ -75,13 +73,10 @@ pub fn hold(
         }
     };
     if watched {
-        watch::dropped(pending, moment, &after_opening, &ids(&stated), &|_| "key out of play".into());
-        trace::dropped(
-            pending,
-            moment,
-            (&after_opening, &ids(&stated)),
-            (&|_| trace::Fate::KeyOutOfPlay, &|_| None),
-        );
+        watch::dropped(pending, moment, &left_out(&after_opening, &ids(&stated)), |()| {
+            "key out of play".into()
+        });
+        trace::dropped(pending, moment, (&after_opening, &ids(&stated)), &|_| trace::Fate::KeyOutOfPlay);
     }
     let mut stated = stated;
     fires::report_kept(pending, moment, &stated);
@@ -118,6 +113,13 @@ pub fn hold(
         holding.pasts.push(h.pasts);
     }
     holding
+}
+
+/// The hypotheses of `all` that are not in `kept`.
+fn left_out(all: &[PendingKeyHypothesis], kept: &[PendingKeyHypothesis]) -> Vec<(PendingKeyHypothesis, ())> {
+    let id = |h: &PendingKeyHypothesis| (h.parent, h.previous, h.reads, h.unit);
+    let kept: std::collections::HashSet<_> = kept.iter().map(id).collect();
+    all.iter().filter(|h| !kept.contains(&id(h))).map(|h| (*h, ())).collect()
 }
 
 /// Tells the probe's watch what merging by state did with each hypothesis stated.

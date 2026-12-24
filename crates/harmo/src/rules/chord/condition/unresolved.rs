@@ -24,9 +24,10 @@
 //! is judged as any other.
 
 use super::record::{self, Resolved, Why};
-use super::{Ruled, is_ninth};
+use super::{Ruled, RuledBy, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
+use crate::engine::decision::fails;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::search::listener::fires;
 use crate::pitch::pitch_class;
@@ -48,6 +49,18 @@ enum Verdict {
     NoKind(NoKind),
     /// A held bass pedal point, not yet ended in agreement with a chord (`pedal_end`).
     PedalPending,
+}
+
+impl Verdict {
+    /// Returns the note judged, marked with what it is held as, where its kind is not yet shown.
+    fn left_pending(self, note: Unresolved) -> Option<Unresolved> {
+        match self {
+            Verdict::Explained | Verdict::NoKind(_) => None,
+            Verdict::NotYetShown => Some(Unresolved { pedal: false, ..note }),
+            Verdict::PedalPending => Some(Unresolved { pedal: true, ..note }),
+            Verdict::AwaitsNextChord => Some(Unresolved { awaits_next_chord: true, ..note }),
+        }
+    }
 }
 
 /// Why a note outside the chord fits no kind of nonchord tone, as `harmo explain --trace` tells it.
@@ -88,66 +101,40 @@ impl NoteOutside {
     }
 }
 
-/// Tells the trace of the note outside the chord, struck at slice `onset`, that rules the chord out, and why.
-fn ruled_by(context: &ChordSliceContext, (onset, note): (usize, SliceNote), why: NoKind) {
-    if crate::engine::search::listener::trace::is_on() {
-        let line =
-            NoteLine::heard_by_listener(context.slices, onset, &note, context.slice.start + LOOK_AHEAD);
-        let culprit = crate::engine::search::listener::trace::Culprit {
-            onset,
-            note,
-            approach: line.approach(),
-            departure: line.departure(),
-            why,
-        };
-        crate::engine::search::listener::trace::culprit(culprit);
-    }
+/// Rules the chord out by a note outside it.
+fn ruled_by<T>(ruled: Ruled, pending: &Unresolved, why: NoKind) -> Result<Option<T>, RuledBy> {
+    fails(true, || RuledBy { ruled, note: Some(NoteOutside::of(pending, why)) }).map(|()| None)
 }
 
-/// Judges the notes outside the context's chord whose kind was not yet shown before its slice, and returns
-/// those still not shown.
-pub fn carried(context: &ChordSliceContext, before: &ChordListening) -> Result<Vec<Unresolved>, Ruled> {
+/// Judges a note outside the context's chord whose kind was not yet shown before its slice, and returns it where it
+/// is still not shown.
+pub fn carried(context: &ChordSliceContext, unresolved: Unresolved) -> Result<Option<Unresolved>, RuledBy> {
     let until = context.slice.start + LOOK_AHEAD;
-    let mut kept = Vec::new();
-    for unresolved in before.unresolved() {
-        let note = context.slices[unresolved.onset].notes[unresolved.note];
-        let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
-        let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
-        let in_implied_voice = || {
-            resolves_in_implied_voice(context.slices, (context.chord, context.start), unresolved.onset, &line)
-        };
-        let verdict = match unresolved.awaits_next_chord {
-            true if in_implied_voice() => Verdict::Explained,
-            true if moved_on => {
-                if fires::is_on() && line.departure() == Motion::Same {
-                    fires::print_chord("anticipation_unanswered", context.slice.start, context.chord);
-                }
-                Verdict::NoKind(NoKind::AnticipationMovedOn)
+    let note = context.slices[unresolved.onset].notes[unresolved.note];
+    let line = NoteLine::heard_by_listener(context.slices, unresolved.onset, &note, until);
+    let moved_on = line.next_at.is_some_and(|(slice, _)| slice <= context.index);
+    let in_implied_voice =
+        || resolves_in_implied_voice(context.slices, (context.chord, context.start), unresolved.onset, &line);
+    let verdict = match unresolved.awaits_next_chord {
+        true if in_implied_voice() => Verdict::Explained,
+        true if moved_on => {
+            if fires::is_on() && line.departure() == Motion::Same {
+                fires::print_chord("anticipation_unanswered", context.slice.start, context.chord);
             }
-            true => Verdict::AwaitsNextChord,
-            false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
-        };
-        let culprit = (unresolved.onset, note);
-        match verdict {
-            Verdict::NoKind(why) if unresolved.awaits_next_chord => {
-                ruled_by(context, culprit, why);
-                return Err(Ruled::UnansweredAnticipation);
-            }
-            Verdict::NoKind(why) => {
-                ruled_by(context, culprit, why);
-                return Err(Ruled::NoKind);
-            }
-            Verdict::AwaitsNextChord if moved_on => {
-                ruled_by(context, culprit, NoKind::AnticipationMovedOn);
-                return Err(Ruled::UnansweredAnticipation);
-            }
-            Verdict::Explained => {}
-            Verdict::NotYetShown => kept.push(Unresolved { pedal: false, ..unresolved }),
-            Verdict::PedalPending => kept.push(Unresolved { pedal: true, ..unresolved }),
-            Verdict::AwaitsNextChord => kept.push(Unresolved { awaits_next_chord: true, ..unresolved }),
+            Verdict::NoKind(NoKind::AnticipationMovedOn)
         }
+        true => Verdict::AwaitsNextChord,
+        false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
+    };
+    let anticipated = Ruled::UnansweredAnticipation;
+    match verdict {
+        Verdict::NoKind(why) if unresolved.awaits_next_chord => ruled_by(anticipated, &unresolved, why),
+        Verdict::NoKind(why) => ruled_by(Ruled::NoKind, &unresolved, why),
+        Verdict::AwaitsNextChord if moved_on => {
+            ruled_by(anticipated, &unresolved, NoKind::AnticipationMovedOn)
+        }
+        verdict => Ok(verdict.left_pending(unresolved)),
     }
-    Ok(kept)
 }
 
 /// Reports whether a note outside a chord begun at slice `start`, struck at slice `onset` and approached and left by leap,
@@ -350,40 +337,36 @@ fn from_outside(slices: &[Slice], (onset, line): (usize, &NoteLine), (chord, sta
     }
 }
 
-/// Judges the notes outside the context's chord that its slice brings: every note sounding where the segment
-/// opens, and the notes struck later. Returns those whose kind is not yet shown.
-pub fn struck(context: &ChordSliceContext) -> Result<Vec<Unresolved>, Ruled> {
-    let mut kept = Vec::new();
+/// Returns the notes outside the context's chord that its slice brings, by their places among the slice's notes:
+/// every note sounding where the segment opens, and the notes struck later.
+pub fn struck_outside(context: &ChordSliceContext) -> impl Iterator<Item = usize> {
     let notes = context.slice.notes.iter().enumerate();
     let judged = notes.filter(|(_, note)| context.is_opening || note.attacked);
-    let outside = judged.filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none());
-    for (index, note) in outside {
-        if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
-            fired_at_rest(context);
-            ruled_by(context, (context.index, *note), NoKind::EntersFromRest);
-            return Err(Ruled::NoKind);
-        }
-        let line = heard(context, note);
-        let held_into_chord = context.is_opening && line.held;
-        let unresolved = Unresolved {
-            onset: context.index,
-            note: index,
-            held_into_chord,
-            awaits_next_chord: false,
-            pedal: false,
-        };
-        match verdict(context, (context.index, &line), held_into_chord) {
-            Verdict::NoKind(why) => {
-                ruled_by(context, (context.index, *note), why);
-                return Err(Ruled::NoKind);
-            }
-            Verdict::Explained => {}
-            Verdict::NotYetShown => kept.push(unresolved),
-            Verdict::PedalPending => kept.push(Unresolved { pedal: true, ..unresolved }),
-            Verdict::AwaitsNextChord => kept.push(Unresolved { awaits_next_chord: true, ..unresolved }),
-        }
+    judged
+        .filter(|(_, note)| context.chord.member_index_enharmonic(note.tpc).is_none())
+        .map(|(index, _)| index)
+}
+
+/// Judges a note outside the context's chord that its slice brings, and returns it where its kind is not yet shown.
+pub fn struck(context: &ChordSliceContext, index: usize) -> Result<Option<Unresolved>, RuledBy> {
+    let note = &context.slice.notes[index];
+    let mut unresolved = Unresolved {
+        onset: context.index,
+        note: index,
+        held_into_chord: false,
+        awaits_next_chord: false,
+        pedal: false,
+    };
+    if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
+        fired_at_rest(context);
+        return ruled_by(Ruled::NoKind, &unresolved, NoKind::EntersFromRest);
     }
-    Ok(kept)
+    let line = heard(context, note);
+    unresolved.held_into_chord = context.is_opening && line.held;
+    match verdict(context, (context.index, &line), unresolved.held_into_chord) {
+        Verdict::NoKind(why) => ruled_by(Ruled::NoKind, &unresolved, why),
+        verdict => Ok(verdict.left_pending(unresolved)),
+    }
 }
 
 /// Returns the line of a note struck at the context's slice, as far as the look-ahead (`NoteLine::heard_by_listener`).

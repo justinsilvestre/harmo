@@ -52,7 +52,8 @@ impl Hearing {
         let mut context =
             ChordSliceContext::at(&piece.slices, slice, self.chord, is_opening).over(self.held_bass);
         context.members_heard = self.members_heard;
-        self.listening = hear(&context, if is_opening { ChordListening::default() } else { self.listening })?;
+        let before = if is_opening { ChordListening::default() } else { self.listening };
+        self.listening = hear(&context, before).map_err(|by| by.ruled)?;
         Ok(())
     }
 }

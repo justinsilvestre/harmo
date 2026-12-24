@@ -8,6 +8,8 @@ use crate::engine::search::exits::Exits;
 use crate::engine::search::listener::rehear::ruled_out;
 use crate::engine::search::pending::Pending;
 use crate::engine::search::proposals::{Proposals, propose, propose_chords};
+use crate::engine::search::step::Search;
+use crate::engine::search::timing::Stopwatch;
 use crate::engine::search::{Config, analyze};
 use crate::score::musicxml::read_score;
 use crate::score::slicing::slice_score;
@@ -45,4 +47,10 @@ pub fn extended(moment: &Moment, held: &[KeyHypothesisId], rules: &RuleSet) -> P
 /// The new readings proposed at the slice.
 pub fn proposals(moment: &Moment, exits: &Exits, rules: &RuleSet) -> Proposals {
     propose(propose_chords(moment, rules), moment, rules, &exits.held_keys())
+}
+
+/// Every interpretation proposed at the slice, before the tests of evidence.
+pub fn proposed(moment: &Moment, held: &[KeyHypothesisId], rules: &RuleSet) -> Pending {
+    let (config, stopwatch) = (Config::default(), Stopwatch::start());
+    Search { rules, config: &config, stopwatch, audit: None }.step(moment, (held, &[]))
 }

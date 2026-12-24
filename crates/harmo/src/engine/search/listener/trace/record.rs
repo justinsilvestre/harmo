@@ -3,6 +3,8 @@
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::parents::opens::{GivesWay, KeptOut, Opens};
 use crate::engine::search::audit::Outcome;
+use crate::engine::search::evidence::Contradicted;
+use crate::engine::search::listener::chord::NoEntry;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
 use crate::pitch::Tpc;
@@ -53,9 +55,8 @@ pub enum Fate {
     Merged,
     /// A chord condition rules its chord out.
     Ruled(Ruled),
-    /// Its new chord does not enter: the notes do not point away from the chord before; `line` where they state
-    /// no chord.
-    NoEntry { line: bool },
+    /// Its new chord does not enter.
+    NoEntry(NoEntry),
     /// Its opening key leaves play: a note sounds outside the key's scale.
     OpeningScale,
     /// Its opening key leaves play: a sign settled the opening reading on another key.
@@ -68,6 +69,15 @@ pub enum Fate {
     PivotUnborne,
 }
 
+impl From<Contradicted> for Fate {
+    fn from(why: Contradicted) -> Fate {
+        match why {
+            Contradicted::Ruled(by) => Fate::Ruled(by.ruled),
+            Contradicted::NoEntry(why) => Fate::NoEntry(why),
+        }
+    }
+}
+
 /// How many interpretations met a fate at a slice, by the reading they give the moment, the chord they hold now and
 /// the note that ruled that chord out, where one did.
 #[derive(Clone, Debug)]
@@ -78,6 +88,9 @@ pub struct FateCount {
     pub now: Label,
     pub culprit: Option<Culprit>,
     pub count: usize,
+    /// The other fates that the same step would have given them, had it not been this one, each set with how many
+    /// interpretations it goes for.
+    pub also: Vec<(Vec<Fate>, usize)>,
 }
 
 /// A note outside a chord whose line rules the chord out, as the chord conditions judged it.
@@ -393,13 +406,23 @@ impl Record {
         slice: usize,
         (fate, reading, now): (Fate, Label, Label),
         culprit: Option<Culprit>,
+        also: Vec<Fate>,
     ) {
         let same = |f: &&mut FateCount| {
             f.slice == slice && f.fate == fate && f.reading == reading && f.now == now && f.culprit == culprit
         };
         match self.fates.iter_mut().rev().take_while(|f| f.slice == slice).find(same) {
-            Some(found) => found.count += 1,
-            None => self.fates.push(FateCount { slice, fate, reading, now, culprit, count: 1 }),
+            Some(found) => {
+                found.count += 1;
+                match found.also.iter_mut().find(|(fates, _)| *fates == also) {
+                    Some((_, count)) => *count += 1,
+                    None => found.also.push((also, 1)),
+                }
+            }
+            None => {
+                let also = vec![(also, 1)];
+                self.fates.push(FateCount { slice, fate, reading, now, culprit, count: 1, also });
+            }
         }
     }
 

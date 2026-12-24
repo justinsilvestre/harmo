@@ -60,7 +60,7 @@ pub fn hear_through(
         members_heard |= members_sounding(chord, &slices[index]);
         let mut context = ChordSliceContext::at(slices, index, chord, index == first).from(first);
         context.members_heard = members_heard;
-        listening = hear(&context, listening)?;
+        listening = hear(&context, listening).map_err(|by| by.ruled)?;
     }
     Ok(listening)
 }

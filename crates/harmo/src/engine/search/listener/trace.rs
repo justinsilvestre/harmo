@@ -21,10 +21,12 @@ use super::opening::Stated;
 use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
+use crate::engine::search::evidence::{ByEvidence, Contradicted, Fits, all_contradicting};
+use crate::engine::search::listener::chord::ChordsHeard;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::key_set::KeySet;
 use crate::memory::key::play::{KeyPlay, Tonicized};
-use crate::rules::chord::condition::Ruled;
+use crate::rules::chord::condition::RuledBy;
 use crate::rules::chord::condition::stray::Stray;
 use crate::rules::chord::proposal::Unproposed;
 use crate::rules::key::in_play::Sign;
@@ -40,17 +42,6 @@ use std::cell::{Cell, RefCell};
 thread_local! {
     static ON: Cell<bool> = const { Cell::new(false) };
     static RECORDS: RefCell<Vec<Record>> = const { RefCell::new(Vec::new()) };
-    static CULPRIT: Cell<Option<Culprit>> = const { Cell::new(None) };
-}
-
-/// Notes the note that rules out the chord the chord conditions are judging, for `take_culprit`.
-pub fn culprit(culprit: Culprit) {
-    CULPRIT.with(|c| c.set(Some(culprit)));
-}
-
-/// Returns the note that ruled out the chord last judged, where one did, and forgets it.
-pub fn take_culprit() -> Option<Culprit> {
-    CULPRIT.with(Cell::take)
 }
 
 /// Starts a trace of each target in one search, forgetting any trace before, on this thread.
@@ -120,16 +111,12 @@ pub type ProposersOf<'a> = dyn Fn(Chord) -> (Vec<&'static str>, Vec<(&'static st
 /// Names the fate of a hypothesis a test drops.
 pub type FateOf<'a> = dyn Fn(&PendingKeyHypothesis) -> Fate + 'a;
 
-/// Gives the note that ruled out a dropped hypothesis's chord, where one did.
-pub type CulpritOf<'a> = dyn Fn(&PendingKeyHypothesis) -> Option<Culprit> + 'a;
-
-/// Records the fate of each hypothesis of `all` that is not in `kept`, as `fate` names it, with the note that ruled
-/// its chord out where `culprit` gives one.
+/// Records the fate of each hypothesis of `all` that is not in `kept`, as `fate` names it.
 pub fn dropped(
     pending: &Pending,
     moment: &Moment,
     (all, kept): (&[PendingKeyHypothesis], &[PendingKeyHypothesis]),
-    (fate, culprit): (&FateOf<'_>, &CulpritOf<'_>),
+    fate: &FateOf<'_>,
 ) {
     with_record(|record| {
         let id = |h: &PendingKeyHypothesis| (h.parent, h.previous, h.reads, h.unit);
@@ -137,7 +124,7 @@ pub fn dropped(
         for h in all.iter().filter(|h| !kept.contains(&id(h))) {
             if let Some((reading, now)) = followed(record, pending, moment, h) {
                 let fate = record.noted.iter().find(|(n, _)| id(n) == id(h)).map_or_else(|| fate(h), |n| n.1);
-                record.count(moment.index, (fate, reading, now), culprit(h));
+                record.count(moment.index, (fate, reading, now), None, Vec::new());
             }
         }
         record.noted.clear();
@@ -168,16 +155,26 @@ pub fn note(h: &PendingKeyHypothesis, fate: Fate) {
     with_record(|record| record.noted.push((*h, fate)));
 }
 
-/// Records that the notes of slice `at` fit no chord that an interpretation holds or could hear begin there, so that each
-/// goes on with the chord it held.
-pub fn fits_no_chord(at: usize) {
-    with_record(|record| record.unfitted.push(at));
-}
-
-/// Returns the fate of a hypothesis that the chord conditions drop: the condition that rules its chord out, or, where
-/// none does, the test of a new chord's entry.
-pub fn chord_fate(ruled: Option<Ruled>, line: bool) -> Fate {
-    ruled.map_or(Fate::NoEntry { line }, Fate::Ruled)
+/// Records what was decided of the hypotheses proposed at the slice by their chords: each one left out, and whether the
+/// notes fit no chord that any holds or could hear begin there, so that each goes on with the chord it held.
+pub fn contradicted(pending: &Pending, moment: &Moment, heard: &ChordsHeard, decided: &ByEvidence) {
+    with_record(|record| {
+        if decided.kept.iter().any(|(_, why)| *why == Fits::NothingFits) {
+            record.unfitted.push(moment.index);
+        }
+        for (h, why) in &decided.left_out {
+            let Some((reading, now)) = followed(record, pending, moment, h) else { continue };
+            let every = all_contradicting(pending, moment, heard, h);
+            debug_assert_eq!(every.first(), Some(why));
+            let also = every.into_iter().skip(1).map(Fate::from).collect();
+            let culprit = match why {
+                Contradicted::Ruled(RuledBy { note, .. }) => *note,
+                Contradicted::NoEntry(_) => None,
+            };
+            let culprit = culprit.map(|note| Culprit::of(note, (moment.slices, moment.index)));
+            record.count(moment.index, ((*why).into(), reading, now), culprit, also);
+        }
+    });
 }
 
 /// Records what holding by state did with the hypotheses stated at the slice: which were held for their state, which
@@ -215,7 +212,7 @@ pub fn held(
         };
         for (i, (h, (state, before))) in stated.iter().enumerate() {
             let Some((reading, now)) = followed(record, pending, moment, h) else { continue };
-            record.count(index, (fate_of(i), reading, now), None);
+            record.count(index, (fate_of(i), reading, now), None, Vec::new());
             let opens = pending.segment(h).heard.start as usize == index;
             if opens && index <= record.target.at {
                 record.keys.push(KeyAtEntry { slice: index, before: *before, after: state.play, reading });

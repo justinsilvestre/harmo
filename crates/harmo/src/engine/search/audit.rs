@@ -12,9 +12,9 @@ use crate::engine::model::ChordSegment;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::parents::opens::{KeptOut, OpensAfter};
-use crate::engine::search::evidence::RuledOut;
+use crate::engine::search::evidence::Contradicted;
 use crate::engine::search::exits::{Exits, Predecessor};
-use crate::engine::search::pending::Pending;
+use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::proposals::Opening;
 use std::collections::{BTreeMap, HashMap};
 
@@ -203,9 +203,19 @@ impl View<'_> {
 
 /// Records what became of the hypotheses proposed at a slice: those the tests ruled out, and, of the `held` that
 /// came through them, those the listener state merged or ruled out.
-pub fn record_held(audit: &mut SliceAudit, pending: &Pending, ruled: RuledOut, held: usize) {
-    audit.add(Outcome::Contradicted, ruled.contradicted, String::new);
-    audit.add(Outcome::NoChordEntry, ruled.no_chord_entry, String::new);
+pub fn record_held(
+    audit: &mut SliceAudit,
+    pending: &Pending,
+    contradicted: &[(PendingKeyHypothesis, Contradicted)],
+    held: usize,
+) {
+    for (_, why) in contradicted {
+        let outcome = match why {
+            Contradicted::Ruled(_) => Outcome::Contradicted,
+            Contradicted::NoEntry(_) => Outcome::NoChordEntry,
+        };
+        audit.add(outcome, 1, String::new);
+    }
     let listener = audit.listener.as_ref().map(|r| (r.ruled, r.merged(), r.proposed));
     if let Some((opening, merged, _)) = listener {
         audit.add(Outcome::OutsideOpeningScale, opening.by_scale, String::new);
@@ -213,7 +223,7 @@ pub fn record_held(audit: &mut SliceAudit, pending: &Pending, ruled: RuledOut, h
         audit.add(Outcome::MergedState, merged, String::new);
         audit.add(Outcome::KeyOutOfPlay, opening.by_key, String::new);
     }
-    let through = ruled.contradicted + ruled.no_chord_entry + listener.map_or(held, |l| l.2);
+    let through = contradicted.len() + listener.map_or(held, |l| l.2);
     let proposed = pending.key.hypotheses.len();
     audit.add(Outcome::Unaccounted, proposed.abs_diff(through), || {
         format!("{proposed} proposed, {through} accounted for by the tests of evidence")

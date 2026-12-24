@@ -28,6 +28,11 @@ impl<T, K> Kept<T, K> {
         self.items.is_empty()
     }
 
+    /// The items as a slice, whose order may change but none of which can leave.
+    pub fn as_mut_slice(&mut self) -> &mut [(T, K)] {
+        &mut self.items
+    }
+
     pub fn into_items(self) -> Vec<(T, K)> {
         self.items
     }

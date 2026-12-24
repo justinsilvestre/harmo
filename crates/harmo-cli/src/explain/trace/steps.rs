@@ -5,6 +5,7 @@
 use super::Traced;
 use super::words::{self, Music, cited, code, line, listed, reading, reading_over_bass};
 use harmo::engine::search::audit::Outcome;
+use harmo::engine::search::listener::chord::NoEntry;
 use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
 use harmo::engine::search::listener::trace::{
     BassHeard, Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
@@ -2320,7 +2321,10 @@ fn failed(record: &Record, f: &FateCount, slice: usize) -> String {
         Fate::Ruled(Ruled::Unstated(Missing::Altered)) => {
             format!("a member of the chord they heard there, such as {heard}, sounded only altered")
         }
-        Fate::NoEntry { .. } => {
+        Fate::NoEntry(NoEntry::LacksLine) => {
+            "the new chord they heard there does not hold every note of the line".to_string()
+        }
+        Fate::NoEntry(_) => {
             "no note pointed away from the chord before, so the new chord they heard there did not enter"
                 .to_string()
         }

@@ -5,6 +5,7 @@
 
 use super::record::{Fate, Settle};
 use crate::engine::search::audit::Outcome;
+use crate::engine::search::listener::chord::NoEntry;
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::stated::Missing;
 use crate::rules::key::in_play::Sign;
@@ -144,15 +145,20 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::merge",
         ),
         Fate::Ruled(ruled) => of_ruled(ruled),
-        Fate::NoEntry { line: false } => condition(
+        Fate::NoEntry(NoEntry::NothingPointsAway) => condition(
             "no note sounding points away from the chord before, so no new chord enters",
             Decision(20),
             Some("KPA p. 122"),
             "listener::chord::enters",
         ),
-        Fate::NoEntry { line: true } => condition(
-            "where the notes state no chord, a new chord enters only where a note struck lies outside the chord \
-             before, and only as one that holds the whole line",
+        Fate::NoEntry(NoEntry::LineStays) => condition(
+            "where the notes state no chord, a new chord enters only where a note struck lies outside the chord before",
+            Decision(13),
+            Some("KPA p. 213"),
+            "listener::chord::enters",
+        ),
+        Fate::NoEntry(NoEntry::LacksLine) => condition(
+            "where the notes state no chord, a new chord enters only as one that holds the whole line",
             Decision(13),
             Some("KPA p. 213"),
             "listener::chord::enters",

@@ -3,66 +3,95 @@
 //! leave none, each chord held goes on (`go_on`).
 
 use crate::engine::chord::listening::ChordListening;
+use crate::engine::decision::{Decided, Reason};
 use crate::engine::moment::Moment;
-use crate::engine::search::listener::chord::ChordsHeard;
-use crate::engine::search::listener::trace;
+use crate::engine::search::listener::chord::{ChordsHeard, Enters, NoEntry, all_ruling_segment};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::rules::chord::condition::RuledBy;
 
-/// How many pending hypotheses each test ruled out at a slice.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct RuledOut {
-    /// Those whose chord the notes rule out.
-    pub contradicted: usize,
-    /// Those that open a new chord where the notes do not point away from the chord held.
-    pub no_chord_entry: usize,
+/// Why a hypothesis proposed goes on by its chord.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fits {
+    /// It goes on with its chord, which the notes do not rule out.
+    GoesOn,
+    /// Its new chord enters.
+    Enters(Enters),
+    /// The notes fit no chord that any hypothesis holds or could hear begin, so it goes on with the chord it holds.
+    NothingFits,
 }
+
+/// Why a hypothesis proposed is dropped by its chord.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Contradicted {
+    /// The notes rule its chord out.
+    Ruled(RuledBy),
+    /// Its new chord does not enter.
+    NoEntry(NoEntry),
+}
+
+impl Reason for Contradicted {
+    fn rule(&self) -> &'static str {
+        match self {
+            Contradicted::Ruled(by) => by.rule(),
+            Contradicted::NoEntry(why) => why.rule(),
+        }
+    }
+}
+
+/// What was decided of the hypotheses proposed at a slice, by their chords.
+pub type ByEvidence = Decided<PendingKeyHypothesis, Fits, Contradicted>;
 
 /// Keeps every pending hypothesis whose chord the listener state's chord conditions (`heard`) do not rule out
 /// and that opens no new chord where the notes do not point away from the chord held.
-/// Also returns how many each test ruled out.
-pub fn hold_by_evidence(
-    pending: &mut Pending,
-    moment: &Moment,
-    heard: &ChordsHeard,
-) -> (Vec<PendingKeyHypothesis>, RuledOut) {
-    let mut ruled = RuledOut::default();
-    let mut kept: Vec<PendingKeyHypothesis> = Vec::new();
-    let is_ruled = |h: &PendingKeyHypothesis| heard.ruled[h.reads.0 as usize].is_some();
-    let enters = |h: &PendingKeyHypothesis| {
-        let segment = &pending.chord.get(h.reads).unit;
-        segment.start as usize != moment.index || heard.enters(moment, h, segment.chord)
-    };
-    for h in &pending.key.hypotheses {
-        if is_ruled(h) {
-            ruled.contradicted += 1;
-        } else if !enters(h) {
-            ruled.no_chord_entry += 1;
-        } else {
-            kept.push(*h);
+pub fn hold_by_evidence(pending: &mut Pending, moment: &Moment, heard: &ChordsHeard) -> ByEvidence {
+    let decided = Decided::each(pending.key.hypotheses.iter().copied(), |h| {
+        if let Some(by) = heard.ruled[h.reads.0 as usize] {
+            return Err(Contradicted::Ruled(by));
         }
-    }
-    if kept.is_empty() {
-        kept = go_on(pending, moment);
-        ruled.contradicted -= kept.len();
-    }
+        let segment = &pending.chord.get(h.reads).unit;
+        if (segment.start as usize) < moment.index {
+            return Ok(Fits::GoesOn);
+        }
+        heard.enters(moment, h, segment.chord).map(Fits::Enters).map_err(Contradicted::NoEntry)
+    });
+    let decided = match decided.kept.is_empty() {
+        true => go_on(decided, pending, moment),
+        false => decided,
+    };
     if std::env::var_os("HARMO_EVIDENCE_TRACE").is_some() {
-        print_kept(pending, moment, &kept);
+        print_kept(pending, moment, &decided.kept.iter().map(|(h, _)| *h).collect::<Vec<_>>());
     }
-    (kept, ruled)
+    decided
 }
 
-/// Returns every hypothesis held, going on with its chord through the moment's slice, where the notes fit no chord that
+/// Returns every reason that drops a hypothesis by its chord, in the order in which `hold_by_evidence` tests for them,
+/// for the trace.
+pub fn all_contradicting(
+    pending: &Pending,
+    moment: &Moment,
+    heard: &ChordsHeard,
+    hypothesis: &PendingKeyHypothesis,
+) -> Vec<Contradicted> {
+    let segment = &pending.chord.get(hypothesis.reads).unit;
+    let ruled = all_ruling_segment(moment, segment).into_iter().map(Contradicted::Ruled);
+    if (segment.start as usize) < moment.index {
+        return ruled.collect();
+    }
+    let stopping = heard.all_stopping(moment, hypothesis, segment.chord);
+    ruled.chain(stopping.map(Contradicted::NoEntry)).collect()
+}
+
+/// Has every hypothesis held go on with its chord through the moment's slice, where the notes fit no chord that
 /// any of them holds or could hear begin there (docs/design/listener-state.md, decision 58). The notes outside the chord
 /// are taken as ornaments, as "any pitch may be treated as ornamental" (Temperley 2001, p. 153), so none of them is left
 /// waiting to resolve. There is none at the first chord of the piece.
-fn go_on(pending: &mut Pending, moment: &Moment) -> Vec<PendingKeyHypothesis> {
+fn go_on(decided: ByEvidence, pending: &mut Pending, moment: &Moment) -> ByEvidence {
     let goes_on = |start: u32| (start as usize) < moment.index;
     for hypothesis in pending.chord.hypotheses.iter_mut().filter(|h| goes_on(h.unit.start)) {
         hypothesis.unit.listening = ChordListening::default();
     }
-    let held = pending.key.hypotheses.iter().filter(|h| goes_on(pending.chord.get(h.reads).unit.start));
-    trace::fits_no_chord(moment.index);
-    held.copied().collect()
+    let start = |h: &PendingKeyHypothesis| pending.chord.get(h.reads).unit.start;
+    decided.or_else_keep(|h, _| goes_on(start(h)).then_some(Fits::NothingFits))
 }
 
 /// Prints how many hypotheses were proposed and kept at the moment's slice, and how many distinct chords, keys,
@@ -111,5 +140,52 @@ fn print_kept(pending: &Pending, moment: &Moment, kept: &[PendingKeyHypothesis])
             .collect();
         segments.sort();
         eprintln!("  segments held: {}", segments.join(" "));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::decision::switch::without;
+    use crate::engine::search::fixture::{at_each_slice, proposed};
+    use crate::engine::search::listener::chord::hear_all;
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn a_chord_proposed_that_drops_out_gives_the_first_test_that_fails() {
+        at_each_slice(|moment, held, rules| {
+            let mut pending = proposed(moment, held, rules);
+            let heard = hear_all(&mut pending, moment);
+            for (h, why) in hold_by_evidence(&mut pending, moment, &heard).left_out {
+                assert_eq!(all_contradicting(&pending, moment, &heard, &h).first(), Some(&why));
+            }
+        });
+    }
+
+    #[test]
+    fn without_the_rule_named_a_chord_goes_on_or_another_reason_given_drops_it() {
+        let id = |h: &PendingKeyHypothesis| (h.parent, h.previous, h.reads, h.unit);
+        let mut seen = BTreeSet::new();
+        at_each_slice(|moment, held, rules| {
+            let mut first = proposed(moment, held, rules);
+            let heard = hear_all(&mut first, moment);
+            let left_out = hold_by_evidence(&mut first, moment, &heard).left_out;
+            let named: BTreeSet<&str> = left_out.iter().map(|(_, why)| why.rule()).collect();
+            for rule in named {
+                let mut pending = proposed(moment, held, rules);
+                let again = without(rule, || {
+                    let heard = hear_all(&mut pending, moment);
+                    hold_by_evidence(&mut pending, moment, &heard).left_out
+                });
+                for (h, why) in left_out.iter().filter(|(_, why)| why.rule() == rule) {
+                    let every = all_contradicting(&first, moment, &heard, h);
+                    let next = every.into_iter().find(|other| other.rule() != rule);
+                    let found = again.iter().find(|(other, _)| id(other) == id(h)).map(|(_, why)| *why);
+                    assert_eq!(found, next, "without {rule}, dropped by {why:?} before");
+                }
+                seen.insert(rule);
+            }
+        });
+        assert!(seen.len() >= 5, "too few rules met: {seen:?}");
     }
 }
