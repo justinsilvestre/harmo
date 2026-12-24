@@ -1,0 +1,42 @@
+E005: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-04, measure 19, time 112 (quarter notes from the start)
+judging point: time 120 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f#: viio7
+chord to judge: C# Mm7 65 (C-sharp dominant seventh, first inversion)
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-04 around 112
+--- expert (main)
+m19       108.00   f#: viio7 [E#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 104: C#5 [C#3 E5]
+  m18 104.5: G#4 [C#3 C#5 E5]
+  m18 105: E4 [C#3 G#4 C#5 E5]
+  m18 105.5: D#3 [E4 G#4 C#5 E5]
+  m18 106: E3 [E4 G#4 C#5 E5]
+  m18 106.5: F#3 [E4 G#4 C#5 E5]
+  m18 107: G#3 [E4 G#4 C#5 E5]
+  m18 107.5: A3 [E4 G#4 C#5 E5]
+  m19 108: B3 [E5]
+  m19 108.5: D5 [B3]
+  m19 109: E#5 [B3]
+  m19 109.5: C#4 G#5 [B3]
+  m19 110: D4 B5 [B3]
+  m19 110.5: B3 [D4 B5]
+  m19 111: E#3 [D4 B5]
+  m19 111.5: D5 [E#3 D4]
+  m19 112: G#3 C#5 [E#3]   <== the moment
+  m19 112.5: B4 [E#3 G#3]
+  m19 113: C#4 A4 [E#3]
+  m19 113.5: G#4 [E#3 C#4]
+  m20 114: F#3 A4 [C#4]
+  m20 114.5: B3 [F#3 A4]
+  m20 115: A3 [F#3 A4]
+  m20 115.5: G#3 [F#3 A4]
+  m20 116: A3 [F#3 A4]
+  m20 116.5: F#3 [F#3 A4]
+  m20 117: F#4 [F#3 A4]
+  m20 117.5: G#4 [F#3 F#4]
+  m20 118: A4 [F#3 F#4]
+  m20 118.5: E4 C#5 [F#3]
+  m20 119: D#4 F#5 [F#3]
+  m20 119.5: C#4 [F#3 F#5]
+  m21 120: G#3 B3 [F#5]   (last onset heard by the judging point)

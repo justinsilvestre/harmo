@@ -1,0 +1,28 @@
+E007: quartets-beethoven-ludwig-van-op018-no5-1, measure 81, time 245.5 (quarter notes from the start)
+judging point: time 253.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: vi
+chord to judge: C# mm7 7 (C-sharp minor seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op018-no5-1 around 245.5
+--- expert (main)
+m80       240.00   E: vi [C#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  mX1 237.5: G#3 [G#3 E4 E5]
+  mX1 237.75: A3 [G#3 E4 E5]
+  mX1 238: B3
+  mX1 238.25: G#3
+  mX1 238.5: E3
+  mX1 239: D#3
+  mX1 239.5: D3
+  m80 240: C#3
+  m80 241.5: C#3 C#4
+  m80 242.5: C#3 C#4
+  m81 243: C#3 C#4
+  m81 244: C#3 C#4
+  m81 244.5: C#3 C#4
+  m81 245.5: C#3 C#4   <== the moment
+  m82 246: E#3 G#3 B4 D5
+  m82 248: F#3 A3 A4 C#5
+  m82 248.5: G#3 B3 G#4 B4
+  m83 249: A3 C#4 F#4 A4
+  m84 252: B3 D4 G#4 E#5   (last onset heard by the judging point)

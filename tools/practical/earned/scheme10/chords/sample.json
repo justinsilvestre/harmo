@@ -358,5 +358,545 @@
   "judged": "A d 6",
   "group": "unexplained",
   "name": "C040"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-1",
+  "time": 405.50000000000006,
+  "frame": 3244,
+  "layer": "chord",
+  "judged": "G Mm7 65",
+  "group": "defensible",
+  "name": "E001"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-1-schwanenlied",
+  "time": 63.75,
+  "frame": 510,
+  "layer": "chord",
+  "judged": "B d",
+  "group": "defensible",
+  "name": "E002"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-4",
+  "time": 75.5,
+  "frame": 604,
+  "layer": "chord",
+  "judged": "F MM7 43",
+  "group": "unexplained",
+  "name": "E003"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-3",
+  "time": 252.00000000000222,
+  "frame": 2016,
+  "layer": "chord",
+  "judged": "G d 6",
+  "group": "defensible",
+  "name": "E004"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-04",
+  "time": 112.0,
+  "frame": 896,
+  "layer": "chord",
+  "judged": "C# Mm7 65",
+  "group": "defensible",
+  "name": "E005"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+  "time": 655.2250000000042,
+  "frame": 5242,
+  "layer": "chord",
+  "judged": "C Mm7 43",
+  "group": "defensible",
+  "name": "E006"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+  "time": 245.5,
+  "frame": 1964,
+  "layer": "chord",
+  "judged": "C# mm7 7",
+  "group": "unexplained",
+  "name": "E007"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 317.3333333333338,
+  "frame": 2539,
+  "layer": "chord",
+  "judged": "Eb mm7 43",
+  "group": "unexplained",
+  "name": "E008"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-03",
+  "time": 138.0,
+  "frame": 1104,
+  "layer": "chord",
+  "judged": "F M 6",
+  "group": "unexplained",
+  "name": "E009"
+ },
+ {
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-03-durch-die-bunten-rosenhecken",
+  "time": 21.0,
+  "frame": 168,
+  "layer": "chord",
+  "judged": "E dd7 65",
+  "group": "defensible",
+  "name": "E010"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no1-1",
+  "time": 37.0,
+  "frame": 296,
+  "layer": "chord",
+  "judged": "Eb M 64",
+  "group": "unexplained",
+  "name": "E011"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op027-no1-1",
+  "time": 11.0,
+  "frame": 88,
+  "layer": "chord",
+  "judged": "Eb MM7 7",
+  "group": "defensible",
+  "name": "E012"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 111.0,
+  "frame": 888,
+  "layer": "chord",
+  "judged": "Bb M 6",
+  "group": "defensible",
+  "name": "E013"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 778.4999999999986,
+  "frame": 6228,
+  "layer": "chord",
+  "judged": "C M 6",
+  "group": "defensible",
+  "name": "E014"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-02",
+  "time": 27.75,
+  "frame": 222,
+  "layer": "chord",
+  "judged": "D M 64",
+  "group": "unexplained",
+  "name": "E015"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post",
+  "time": 73.0,
+  "frame": 584,
+  "layer": "chord",
+  "judged": "Eb M",
+  "group": "defensible",
+  "name": "E016"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k310-3",
+  "time": 318.5,
+  "frame": 2548,
+  "layer": "chord",
+  "judged": "E mm7 2",
+  "group": "defensible",
+  "name": "E017"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-009",
+  "time": 18.5,
+  "frame": 148,
+  "layer": "chord",
+  "judged": "E Mm7 43",
+  "group": "defensible",
+  "name": "E018"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+  "time": 174.0,
+  "frame": 1392,
+  "layer": "chord",
+  "judged": "G# dd7 7",
+  "group": "defensible",
+  "name": "E019"
+ },
+ {
+  "piece": "orchestral-haydn-franz-joseph-symphony-104-1",
+  "time": 470.0,
+  "frame": 3760,
+  "layer": "chord",
+  "judged": "F# mm7 65",
+  "group": "defensible",
+  "name": "E020"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 915.5000000000007,
+  "frame": 7324,
+  "layer": "chord",
+  "judged": "Bb M 6",
+  "group": "defensible",
+  "name": "E021"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-13",
+  "time": 162.0,
+  "frame": 1296,
+  "layer": "chord",
+  "judged": "D mm7 7",
+  "group": "unexplained",
+  "name": "E022"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-64",
+  "time": 193.66666666666706,
+  "frame": 1550,
+  "layer": "chord",
+  "judged": "F M",
+  "group": "unexplained",
+  "name": "E023"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-3",
+  "time": 42.5,
+  "frame": 340,
+  "layer": "chord",
+  "judged": "A# d 6",
+  "group": "unexplained",
+  "name": "E024"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-1",
+  "time": 812.0,
+  "frame": 6496,
+  "layer": "chord",
+  "judged": "Bb Mm7 43",
+  "group": "defensible",
+  "name": "E025"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no5-1",
+  "time": 245.0,
+  "frame": 1960,
+  "layer": "chord",
+  "judged": "Ab M 6",
+  "group": "defensible",
+  "name": "E026"
+ },
+ {
+  "piece": "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-173b",
+  "time": 2.0,
+  "frame": 16,
+  "layer": "chord",
+  "judged": "A M",
+  "group": "unexplained",
+  "name": "E027"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-4",
+  "time": 179.5,
+  "frame": 1436,
+  "layer": "chord",
+  "judged": "G# d 6",
+  "group": "defensible",
+  "name": "E028"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "time": 662.9999999999999,
+  "frame": 5304,
+  "layer": "chord",
+  "judged": "D M 64",
+  "group": "unexplained",
+  "name": "E029"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "time": 295.0000000000001,
+  "frame": 2360,
+  "layer": "chord",
+  "judged": "G M 6",
+  "group": "defensible",
+  "name": "E030"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-14",
+  "time": 32.0,
+  "frame": 256,
+  "layer": "chord",
+  "judged": "A M",
+  "group": "unexplained",
+  "name": "E031"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-23-die-nebensonnen",
+  "time": 93.50000000000003,
+  "frame": 748,
+  "layer": "chord",
+  "judged": "C# m 6",
+  "group": "unexplained",
+  "name": "E032"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "time": 466.5,
+  "frame": 3732,
+  "layer": "chord",
+  "judged": "Eb MM7 65",
+  "group": "unexplained",
+  "name": "E033"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no2-1",
+  "time": 799.4999999999977,
+  "frame": 6396,
+  "layer": "chord",
+  "judged": "F MM7 65",
+  "group": "unexplained",
+  "name": "E034"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-251",
+  "time": 20.5,
+  "frame": 164,
+  "layer": "chord",
+  "judged": "A Mm7 65",
+  "group": "unexplained",
+  "name": "E035"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 55.00000000000005,
+  "frame": 440,
+  "layer": "chord",
+  "judged": "Bb M 64",
+  "group": "defensible",
+  "name": "E036"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 71.12500000000001,
+  "frame": 569,
+  "layer": "chord",
+  "judged": "A MM7 65",
+  "group": "defensible",
+  "name": "E037"
+ },
+ {
+  "piece": "variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne",
+  "time": 358.9999999999882,
+  "frame": 2872,
+  "layer": "chord",
+  "judged": "Bb MM7 65",
+  "group": "unexplained",
+  "name": "E038"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-4",
+  "time": 139.5,
+  "frame": 1116,
+  "layer": "chord",
+  "judged": "Eb MM7 43",
+  "group": "unexplained",
+  "name": "E039"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-10",
+  "time": 120.0,
+  "frame": 960,
+  "layer": "chord",
+  "judged": "A m 64",
+  "group": "unexplained",
+  "name": "E040"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-1",
+  "time": 211.0,
+  "frame": 1688,
+  "layer": "chord",
+  "judged": "A m 64",
+  "group": "unexplained",
+  "name": "E041"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "time": 1138.5,
+  "frame": 9108,
+  "layer": "chord",
+  "judged": "G# d 64",
+  "group": "defensible",
+  "name": "E042"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 477.0,
+  "frame": 3816,
+  "layer": "chord",
+  "judged": "G# m 6",
+  "group": "defensible",
+  "name": "E043"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 472.49999999999727,
+  "frame": 3780,
+  "layer": "chord",
+  "judged": "Bb MM7 43",
+  "group": "defensible",
+  "name": "E044"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-1",
+  "time": 326.0,
+  "frame": 2608,
+  "layer": "chord",
+  "judged": "C m 64",
+  "group": "defensible",
+  "name": "E045"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-3-abendbild",
+  "time": 85.0,
+  "frame": 680,
+  "layer": "chord",
+  "judged": "Eb M 6",
+  "group": "defensible",
+  "name": "E046"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 357.5,
+  "frame": 2860,
+  "layer": "chord",
+  "judged": "Ab M 64",
+  "group": "defensible",
+  "name": "E047"
+ },
+ {
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied",
+  "time": 220.5,
+  "frame": 1764,
+  "layer": "chord",
+  "judged": "Eb M 6",
+  "group": "defensible",
+  "name": "E048"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 1095.7520833333306,
+  "frame": 8767,
+  "layer": "chord",
+  "judged": "F# d 64",
+  "group": "defensible",
+  "name": "E049"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 80.12500000000004,
+  "frame": 641,
+  "layer": "chord",
+  "judged": "A d 6",
+  "group": "defensible",
+  "name": "E050"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "time": 455.3333333333353,
+  "frame": 3643,
+  "layer": "chord",
+  "judged": "E dd7 65",
+  "group": "defensible",
+  "name": "E051"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-200",
+  "time": 29.0,
+  "frame": 232,
+  "layer": "chord",
+  "judged": "F MM7 7",
+  "group": "defensible",
+  "name": "E052"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-05",
+  "time": 4.0,
+  "frame": 32,
+  "layer": "chord",
+  "judged": "F# d",
+  "group": "defensible",
+  "name": "E053"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k025",
+  "time": 144.5,
+  "frame": 1156,
+  "layer": "chord",
+  "judged": "D M 64",
+  "group": "defensible",
+  "name": "E054"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "time": 938.499999999998,
+  "frame": 7508,
+  "layer": "chord",
+  "judged": "B d 6",
+  "group": "defensible",
+  "name": "E055"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-04",
+  "time": 61.0,
+  "frame": 488,
+  "layer": "chord",
+  "judged": "C# d 64",
+  "group": "defensible",
+  "name": "E056"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no2-1",
+  "time": 592.5000000000013,
+  "frame": 4740,
+  "layer": "chord",
+  "judged": "G# d",
+  "group": "defensible",
+  "name": "E057"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 370.4999999999987,
+  "frame": 2964,
+  "layer": "chord",
+  "judged": "D dm7 7",
+  "group": "defensible",
+  "name": "E058"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 1040.0000000000011,
+  "frame": 8320,
+  "layer": "chord",
+  "judged": "C MM7 7",
+  "group": "defensible",
+  "name": "E059"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no3-3",
+  "time": 182.75000000000017,
+  "frame": 1462,
+  "layer": "chord",
+  "judged": "E M 6",
+  "group": "defensible",
+  "name": "E060"
  }
 ]

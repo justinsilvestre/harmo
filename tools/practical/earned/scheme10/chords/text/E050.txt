@@ -1,0 +1,35 @@
+E050: piano-sonatas-beethoven-ludwig-van-op111-1, measure 21, time 80.125 (quarter notes from the start)
+judging point: time 88.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V6
+chord to judge: A d 6 (A diminished triad, first inversion)
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 80.125
+--- expert (main)
+m19        75.62   c: V [GM]
+m20        76.13   c: i [Cm]
+m20        78.13   c: V6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 75.625: G1 G2
+  m19 75.7917: A1 A2
+  m19 75.9583: B1 B2 [A1 A2]
+  m20 76.125: C2 C3
+  m20 77.125: Eb2 Eb3
+  m20 78.125: B1 B2
+  m20 79.625: G1 G2
+  m20 79.7917: A1 A2
+  m20 79.9583: B1 B2 [A1 A2]
+  m21 80.125: C2 C3   <== the moment
+  m21 81.125: Eb2 Eb3
+  m21 82.125: B1 B2
+  m21 83.625: Ab2 Ab3
+  m22 84.125: G2 G3
+  m22 84.625: F2 F3
+  m22 85.125: Eb2 Eb3
+  m22 85.625: D2 D3
+  m22 86.125: Eb2 Eb3
+  m22 86.375: F2 F3
+  m22 86.625: Eb2 Eb3
+  m22 86.875: D2 D3
+  m22 87.125: C2 C3
+  m22 87.625: Ab2 Ab3
+  m23 88.125: G2 G3   (last onset heard by the judging point)

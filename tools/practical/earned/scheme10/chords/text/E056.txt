@@ -1,0 +1,29 @@
+E056: early-choral-monteverdi-claudio-madrigals-book-5-04, measure 16, time 61 (quarter notes from the start)
+judging point: time 69 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V
+chord to judge: C# d 64 (C-sharp diminished triad, second inversion)
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-04 around 61
+--- expert (main)
+m15        56.00   d: V [AM]
+m15        57.00   d: ii6 [Em]
+m15        58.00   d: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m14 53: E4 A4 C#5 [A3 E5]
+  m14 53.5: C#5 [A3 E4 A4 E5]
+  m14 54: E4 A4 C#5 E5 [A3]
+  m14 55: D5 [A3 E4 A4 E5]
+  m15 56: A3 E4 C#5 E5 [E5]
+  m15 57: G3 G4 B4 [E5]
+  m15 58: A3 C#4 A4 E5
+  m15 59: E5 [A3 C#4 A4 E5]
+  m16 60: A3 C#4 A4 [E5]
+  m16 61: C#4 A4 E5 [A3]   <== the moment
+  m16 61.5: A3 [C#4 A4 E5]
+  m16 62: D3 D4 A4 D5 F5
+  m16 63: D3 D4 A4 F5 [D5]
+  m16 63.5: D5 [D3 D4 A4 F5]
+  m17 64: G3 D4 G4 Bb4 D5
+  m17 65: G3 D4 G4 D5 [Bb4]
+  m17 66: C3 C4 G4 C5 E5
+  m18 68: F3 C4 A4 F5 [C5]   (last onset heard by the judging point)

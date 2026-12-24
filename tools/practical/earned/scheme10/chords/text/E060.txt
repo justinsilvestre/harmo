@@ -1,0 +1,74 @@
+E060: quartets-haydn-franz-joseph-op20-no3-3, measure 61, time 182.75 (quarter notes from the start)
+judging point: time 190.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: viio7
+chord to judge: E M 6 (E major triad, first inversion)
+
+=== quartets-haydn-franz-joseph-op20-no3-3 around 182.75
+--- expert (main)
+m60       177.00   a: v6 [Em]
+m61       180.00   a: viio7 [G#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m59 175: E5 [A3 D#4 F#4]
+  m59 175.25: D#5 [A3 D#4 F#4]
+  m59 175.5: C#5 [A3 D#4 F#4]
+  m59 175.75: B4 [A3 D#4 F#4]
+  m59 176: A#4 [A3 D#4 F#4]
+  m59 176.25: B4 [A3 D#4 F#4]
+  m59 176.5: C#5 [A3 D#4 F#4]
+  m59 176.75: B4 [A3 D#4 F#4]
+  m60 177: G3 B3 E4
+  m60 177.25: A#5 [G3 B3 E4]
+  m60 177.5: B5 [G3 B3 E4]
+  m60 177.75: F#5 [G3 B3 E4]
+  m60 178: G5 [G3 B3 E4]
+  m60 178.25: D#5 [G3 B3 E4]
+  m60 178.5: E5 [G3 B3 E4]
+  m60 178.75: B4 [G3 B3 E4]
+  m60 179: A4 [G3 B3 E4]
+  m60 179.25: G4 [G3 B3 E4]
+  m60 179.5: F#4 [G3 B3 E4]
+  m60 179.75: E4 [G3 B3 E4]
+  m61 180: G#3 D4 F4
+  m61 180.25: B5 [G#3 D4 F4]
+  m61 180.5: D6 [G#3 D4 F4]
+  m61 180.75: B5 [G#3 D4 F4]
+  m61 181: A5 [G#3 D4 F4]
+  m61 181.25: G#5 [G#3 D4 F4]
+  m61 181.5: B5 [G#3 D4 F4]
+  m61 181.75: F5 [G#3 D4 F4]
+  m61 182: E5 [G#3 D4 F4]
+  m61 182.25: D5 [G#3 D4 F4]
+  m61 182.5: C5 [G#3 D4 F4]
+  m61 182.75: B4 [G#3 D4 F4]   <== the moment
+  m62 183: A3 C4 E4
+  m62 183.25: G#5 [A3 C4 E4]
+  m62 183.5: A5 [A3 C4 E4]
+  m62 183.75: E5 [A3 C4 E4]
+  m62 184: D5 [A3 C4 E4]
+  m62 184.25: C5 [A3 C4 E4]
+  m62 184.5: B4 [A3 C4 E4]
+  m62 184.75: A4 [A3 C4 E4]
+  m62 185: G#4 [A3 C4 E4]
+  m62 185.25: A4 [A3 C4 E4]
+  m62 185.5: B4 [A3 C4 E4]
+  m62 185.75: A4 [A3 C4 E4]
+  m63 186: F3 A3 D#4
+  m63 186.25: B5 [F3 A3 D#4]
+  m63 186.5: C6 [F3 A3 D#4]
+  m63 186.75: G#5 [F3 A3 D#4]
+  m63 187: A5 [F3 A3 D#4]
+  m63 187.25: E5 [F3 A3 D#4]
+  m63 187.5: F5 [F3 A3 D#4]
+  m63 187.75: D#5 [F3 A3 D#4]
+  m63 188: E5 [F3 A3 D#4]
+  m63 188.25: C5 [F3 A3 D#4]
+  m63 188.5: B4 [F3 A3 D#4]
+  m63 188.75: A4 [F3 A3 D#4]
+  m64 189: E3 B3 E4 G#4
+  m64 189.25: D#5 [E3 B3 E4]
+  m64 189.5: E5 [E3 B3 E4]
+  m64 189.75: B4 [E3 B3 E4]
+  m64 190: A4
+  m64 190.25: G#4
+  m64 190.5: F#4
+  m64 190.75: E4   (last onset heard by the judging point)

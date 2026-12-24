@@ -1,0 +1,51 @@
+E014: variations-and-grounds-mozart-wolfgang-amadeus-k179, measure 260, time 778.5 (quarter notes from the start)
+judging point: time 786.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I64 | C: I64
+chord to judge: C M 6 (C major triad, first inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k179 around 778.5
+--- expert (main)
+m258      771.00   C: I [CM]
+m259      774.00   C: V [GM]
+m260      777.00   C: I64 [CM]
+--- expert (B)
+m258      771.00   C: I [CM]
+m259      774.00   C: V [GM]
+m260      777.00   C: I64 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m257 770.5: B3 [G3]
+  m257 770.75: B4 [G3]
+  m258 771: C3 C4 C5
+  m258 771.25: C4 [C4 C5]
+  m258 771.5: E4 [C4 C5]
+  m258 771.75: C4 [C4 C5]
+  m258 772: G3
+  m258 772.25: C4
+  m258 772.5: E3
+  m258 772.75: G3
+  m258 773: C3
+  m259 774: D4 G4 B4 D5
+  m259 774.5: G2 G3 [D4 G4 B4 D5]
+  m259 775: B2 B3 [D5]
+  m259 775.5: D3 D4 B4
+  m259 776: B2 B3 G4
+  m259 776.5: G2 G3 [G4]
+  m260 777: E4 G4 C5 E5
+  m260 777.5: G2 G3 [E4 G4 C5 E5]
+  m260 778: C3 C4 [E5]
+  m260 778.5: E3 E4 C5   <== the moment
+  m260 779: C3 C4 G4
+  m260 779.5: G2 G3 [G4]
+  m261 780: G4 B4 D5 F5
+  m261 780.5: G2 G3 [G4 B4 D5 F5]
+  m261 781: D3 D4 [F5]
+  m261 781.5: F3 F4 D5
+  m261 782: D3 D4 G4
+  m261 782.5: G2 G3 [G4]
+  m262 783: C3 C4
+  m262 783.5: G4 G5 [C3 C4]
+  m262 784: C5 C6
+  m262 784.5: E3 G4 G5
+  m262 785: F3 A4 A5
+  m262 785.5: D3 F4 F5
+  m263 786: E3 G4 G5   (last onset heard by the judging point)

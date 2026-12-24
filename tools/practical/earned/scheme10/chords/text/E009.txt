@@ -1,0 +1,26 @@
+E009: early-choral-monteverdi-claudio-madrigals-book-3-03, measure 35, time 138 (quarter notes from the start)
+judging point: time 146 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+chord to judge: F M 6 (F major triad, first inversion)
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-03 around 138
+--- expert (main)
+m33       130.00   C: V [GM]
+m34       132.00   C: I [CM]
+m34       133.00   C: IV [FM]
+m35       138.00   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 130: D5 [G4 C5]
+  m33 131: B4 [G4 D5]
+  m34 132: C4 C5 E5
+  m34 133: F4 A4 C5 F5
+  m34 134: F4 A4 C5 F5
+  m34 135: F4 A4 C5 F5
+  m35 136: F4 A4 C5 F5
+  m35 138: A4 C5 E5   <== the moment
+  m36 140: E4 G#4 B4 E5
+  m36 142: E4 G#4 B4 E5
+  m36 143: E4 [G#4 B4 E5]
+  m37 144: A3
+  m37 145: A3 C#5 E5 [A3]
+  m37 146: D3 D5 F5 [A3]   (last onset heard by the judging point)

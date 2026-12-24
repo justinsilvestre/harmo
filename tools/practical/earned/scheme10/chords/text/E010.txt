@@ -1,0 +1,43 @@
+E010: openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-03-durch-die-bunten-rosenhecken, measure 7, time 21 (quarter notes from the start)
+judging point: time 29 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V7
+chord to judge: E dd7 65 (E diminished seventh, first inversion)
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-03-durch-die-bunten-rosenhecken around 21
+--- expert (main)
+m5         13.00   f: V [CM]
+m6         17.00   f: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m5 13: C4 G4
+  m5 13.5: E4 G4 [C4 G4]
+  m5 14: E4 G4 [G4]
+  m5 14.5: E4 G4 [G4]
+  m5 15: C4
+  m5 15.5: E4 G4 [C4]
+  m5 16: E4 G4
+  m5 16.5: F4 Ab4
+  m6 17: C3 C4 Bb4
+  m6 17.5: E4 G4 Bb4 [C3 C4 Bb4]
+  m6 18: E4 G4 Bb4 [Bb4]
+  m6 18.5: E4 G4 Bb4
+  m6 19: C3 C4 Db5
+  m6 19.5: G4 Bb4 Db5 [C3 C4 Db5]
+  m6 20: G4 Bb4 Db5 [Db5]
+  m6 20.5: G4 Bb4 Db5
+  m7 21: C3 C4 F5   <== the moment
+  m7 21.5: G4 Bb4 E5 [C3 C4 F5]
+  m7 22: G4 Bb4 E5
+  m7 22.5: G4 Bb4 E5 [E5]
+  m7 23: Bb3 G5
+  m7 23.5: G4 Db5 E5 [Bb3 G5]
+  m7 24: G4 Db5 E5 [G5]
+  m7 24.5: G4 Db5 E5
+  m8 25: Ab3 F5
+  m8 25.5: Ab4 C5 F5 [Ab3 F5]
+  m8 26: Bb3 Db5
+  m8 26.5: F4 Bb4 Db5 [Bb3 Db5]
+  m8 27: C4 C5
+  m8 27.5: F4 Ab4 C5 [C4 C5]
+  m8 28: C3 E4
+  m8 28.5: Bb3 C4 E4 [C3 E4]
+  m9 29: F3 F4   (last onset heard by the judging point)
