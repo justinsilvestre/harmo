@@ -1,0 +1,89 @@
+//! What is wrong with a doubtful reading: with its key, with its chord, or with both. Each fault is named by the earliest thing
+//! that would have had to go otherwise, as far as the expert's labels tell. The tests are made in order, and the first that holds
+//! names the fault.
+
+use super::Told;
+use super::key_origin::Role;
+use super::notes::HeardIn;
+use harmo::offers::offer::COMMON_CHORD_BEFORE_SIGN;
+use serde::Serialize;
+
+/// A fault, with what tells its cases apart.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize)]
+pub struct Cause {
+    pub name: &'static str,
+    pub case: &'static str,
+}
+
+const fn cause(name: &'static str, case: &'static str) -> Cause {
+    Cause { name, case }
+}
+
+const KEY_TO_COME: &str = "its chord is named in a key to come";
+const OLD_KEY: &str = "an old key is kept";
+const NEW_KEY: &str = "a new key is let in that no expert hears there";
+const MAIN_KEY: &str = "the key held is one that no expert has heard since it came in";
+const NEVER_WHOLE: &str = "its chord never sounds whole";
+const NOTE_EXCUSED: &str = "a note that another reading holds is taken as a nonchord tone";
+
+/// The metric level of a beat, the weakest at which a struck note is counted as struck on one.
+const BEAT: u8 = 2;
+
+/// Names what is wrong with a reading's key.
+pub fn key_cause(told: &Told) -> Cause {
+    let key = &told.key;
+    match key.role {
+        _ if told.rules.offered == COMMON_CHORD_BEFORE_SIGN && key.offered_soon => {
+            cause(KEY_TO_COME, "that key is offered within two bars")
+        }
+        _ if told.rules.offered == COMMON_CHORD_BEFORE_SIGN => {
+            cause(KEY_TO_COME, "that key is not offered within two bars")
+        }
+        _ if told.rules.offered != "held" => {
+            cause("it is another name for its chord", "another open question")
+        }
+        _ if told.reading.key.tonic == told.expert.key.tonic => {
+            cause("it is in the other mode of the expert's key", "")
+        }
+        _ if key.was_experts() && key.experts_key == Role::OutOfPlay => {
+            cause(OLD_KEY, "the key the expert has gone to is not in play")
+        }
+        _ if key.was_experts() => cause(OLD_KEY, "the key the expert has gone to is in play beside it"),
+        Role::Opening => cause("the opening key is not settled", ""),
+        Role::Held => cause(MAIN_KEY, ""),
+        _ if key.entered_on_acceptable_chord => cause(NEW_KEY, "at an acceptable chord"),
+        _ => cause(NEW_KEY, "at a doubtful chord"),
+    }
+}
+
+/// Names what is wrong with a reading's chord.
+pub fn chord_cause(told: &Told) -> Cause {
+    let chord = &told.chord;
+    match () {
+        _ if chord.heard_in == HeardIn::Span && !chord.sounds_whole && chord.another_holds_more => {
+            cause(NEVER_WHOLE, "another reading holds more of the notes")
+        }
+        _ if chord.heard_in == HeardIn::Span && !chord.sounds_whole => {
+            cause(NEVER_WHOLE, "no other reading holds more of the notes")
+        }
+        _ if chord.acceptable_before => cause("its chord goes on after it has ended", ""),
+        _ if chord.acceptable_after => cause("its chord begins too early", ""),
+        _ if chord.another_stated => cause("the notes state another chord in full", ""),
+        _ if chord.another_holds_more && chord.outside_level >= BEAT => {
+            cause(NOTE_EXCUSED, "struck on a beat")
+        }
+        _ if chord.another_holds_more => cause(NOTE_EXCUSED, "struck off the beat"),
+        _ if is_seventh_apart(told) => cause("a seventh is added or left out", ""),
+        _ if chord.outside_experts > 0 => {
+            cause("it names a brief chord that the expert hears as nonchord tones", "")
+        }
+        _ => cause("its chord fits the notes as well as the expert's", ""),
+    }
+}
+
+fn is_seventh_apart(told: &Told) -> bool {
+    let (own, expert) = (told.reading.chord(), told.expert.chord());
+    let is_triad_of = |a: harmo::theory::chord::Quality, b| a.triad() == Some(b);
+    own.root == expert.root
+        && (is_triad_of(own.quality, expert.quality) || is_triad_of(expert.quality, own.quality))
+}

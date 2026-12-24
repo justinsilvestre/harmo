@@ -15,6 +15,7 @@ cargo build --release
 ./target/release/harmo notes score.mxl 12 14      # the notes of each slice in mm. 12-14, lowest first
 ./target/release/harmo bench --set tune --set agreement-tune --compare runs/before.json --label my-change
 ./target/release/harmo judged runs/after.json      # readings that blind judges found wrong and the run still offers
+./target/release/harmo doubtful runs/after.json    # what let in the doubtful readings a run offers, and what is wrong with them
 ./target/release/harmo compare-runs runs/before.json   # where the readings offered changed, helped or hurt
 ./target/release/harmo differences --set tune --set agreement-tune   # where the readings offered differ from the experts
 ./target/release/harmo rules                      # every rule, kind of memory, reader rule and offer rule
@@ -438,6 +439,50 @@ The list is for finding what the readings of a group share, not for mending them
 | `--json` | One JSON object for each reading judged: its piece, place, name, verdicts with reasons, `found`, `kind` and the reading `offered`, or `null`. |
 
 The verdicts are read from the folders of `tools/practical` by `harmo_bench::judgements`: a file whose entries name a piece describes places, one whose entries give a verdict without a piece holds a judge's, and a verdict belongs to the place of its name in the nearest folder above it. Verdicts on cadences and phrase endings are left out.
+
+## doubtful
+
+Tells how the doubtful readings that a saved run offers came to be offered: how many of them each rule let through each step, and what is wrong with their keys and chords. It changes nothing and judges nothing anew.
+
+```sh
+harmo doubtful [RUN.json] [--set NAME]... [--piece TEXT] [--two-bars] [--limit N] [--json] [--judgements DIR]
+```
+
+`RUN` is `runs/latest.json` unless given. The verdicts are the run's, so the total is the bench's own figure `2`. The reasons are those that the engine's steps give as it searches each piece again, by the names that [`harmo table --json`](#table) gives their rules, so the engine must offer what the run holds, and the command says so where it does not. All of `tune` takes about two minutes on 12 threads and 4 GB of memory.
+
+**By step and rule.** For each rule by which readings passed a step: the doubtful readings a moment and their share of all of them; the acceptable readings a moment that passed by the same rule; `the only`, those of them beside which nothing else acceptable is offered, which a stricter rule would lose; how many of the doubtful ones past judges were asked about, and the share that every judge called wrong. The step Survives is left out, since a reading survives by nothing having stopped it.
+
+**By what is wrong.** A reading's key, its chord or both can be doubtful, so a reading can be counted twice; `alone` counts those with one of the two faults only. Each fault is named by the first of these that holds.
+
+| Fault of the key | What tells it |
+| --- | --- |
+| named in a key to come | it is there by `offer.common_chord_before_sign`, which names a chord again in a key that some interpretation turns to within two bars; the cases tell whether any interpretation's own reading in that key is offered by then |
+| another name for its chord | it answers another open question, such as a tonicized key named as a modulation |
+| the other mode | its key has the expert's tonic |
+| an old key is kept | an expert has heard the key since it came into play in the interpretation that has held it longest, and has left it; the cases tell whether the expert's key is in play beside it |
+| the opening key is not settled | no sign has settled the opening reading |
+| a key that no expert has heard | it is the key held, and none of the experts has heard it since it came into play |
+| a new key is let in | it is a local tonic, or not in play, and no expert has heard it since it came in; the cases tell whether the chord that brought it in was acceptable |
+
+| Fault of the chord | What tells it |
+| --- | --- |
+| never sounds whole | the notes that identify it (its root, third and any seventh) do not all sound in the moment's beat, nor at once anywhere in its span |
+| goes on after it has ended, begins too early | the same chord is acceptable earlier, or only later, in its span |
+| another chord stated in full | the notes sounding hold a whole triad with a note outside it |
+| a note taken as a nonchord tone | another reading offered at the moment leaves fewer of the notes sounding outside its chord |
+| a seventh added or left out | it is the expert's triad with a seventh, or the reverse |
+| a brief chord | it holds the notes that the expert's chord leaves outside |
+| fits as well as the expert's | none of these |
+
+Then come examples of each fault, one from a piece: those that every judge called wrong first, then the longest, each with the `harmo table` command that shows its steps. A fault says what the reading rests on, not that it is wrong. How often judges called its readings wrong tells more, though the places judged were chosen by other rounds for other questions, so they are no random sample.
+
+| Option | Meaning |
+| --- | --- |
+| `--set NAME` | The sets whose pieces are counted (default `tune`). |
+| `--piece TEXT` | Keeps the pieces whose ids contain the text. |
+| `--two-bars` | Takes the readings offered two bars after each moment in place of those at the end of the piece. |
+| `--limit N` | Examples printed of each fault (default 2). |
+| `--json` | One JSON object for each reading offered, acceptable or not, and each stretch of the music within a slice: its verdicts, the rules it passed by, where its key and its chord came from (`key`, `chord`), what judges said, and its faults. |
 
 ## compare-runs
 

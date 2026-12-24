@@ -7,6 +7,7 @@ pub mod compare_runs;
 pub mod config;
 pub mod corpus;
 pub mod differences;
+pub mod doubtful;
 pub mod explain;
 pub mod inspect;
 pub mod invariance;

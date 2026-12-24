@@ -7,6 +7,7 @@ mod closure;
 mod common;
 mod compare_runs;
 mod differences;
+mod doubtful;
 mod equivalence;
 mod headline;
 mod held_resolution;

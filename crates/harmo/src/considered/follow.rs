@@ -117,10 +117,8 @@ fn followed(heard: &Heard, rules: &RuleSet) -> Vec<Path> {
         own[slice - now].iter().filter(|(h, _)| carried.holds(*h, chord)).count()
     };
     let path = |(chord, named): (usize, &Named)| {
-        let at_moment = stored(heard, now).filter(|&h| same_chord(&heard.segment(h).label(), &named.reading));
-        let start = |h: &KeyHypothesisId| heard.segment(*h).heard.start as usize;
-        let first = at_moment.min_by_key(start).unwrap_or(named.first);
-        let since = Some(start(&first)).filter(|&start| start < now);
+        let first = first_with_chord(heard, &named.reading).unwrap_or(named.first);
+        let since = Some(heard.segment(first).heard.start as usize).filter(|&start| start < now);
         let mut passed = vec![suggested(heard, rules, (named.reading, since)), let_in(heard, first)];
         let lost = (now + 1..=last).rev().find(|&s| count(s, chord) == 0 && count(s - 1, chord) > 0);
         let stopped = lost.filter(|_| count(last, chord) == 0).map(|slice| {
@@ -139,8 +137,24 @@ fn followed(heard: &Heard, rules: &RuleSet) -> Vec<Path> {
     named.iter().enumerate().map(path).collect()
 }
 
-/// Why the chord of an interpretation began, in the key it is named in.
-fn let_in(heard: &Heard, hypothesis: KeyHypothesisId) -> Passed {
+/// Of the interpretations held after the moment's slice that give it the chord of a reading in its key, returns the one that
+/// began the chord first: the one whose reasons the table gives. Where none gives it there, returns the first to name the chord
+/// so once a key brought in while it sounds does.
+pub fn first_with_chord(heard: &Heard, reading: &Label) -> Option<KeyHypothesisId> {
+    let start = |hypothesis: KeyHypothesisId| heard.segment(hypothesis).heard.start as usize;
+    let has_chord = |&hypothesis: &KeyHypothesisId| same_chord(&heard.segment(hypothesis).label(), reading);
+    let at_moment = stored(heard, heard.now()).filter(has_chord).min_by_key(|&hypothesis| start(hypothesis));
+    let still_sounding = |slice: usize| stored(heard, slice).filter(|&h| start(h) <= heard.now());
+    let later = || {
+        let slices = (heard.now() + 1..=heard.last()).map(|slice| still_sounding(slice).peekable());
+        let mut slices = slices.map_while(|mut held| held.peek().is_some().then_some(held));
+        slices.find_map(|mut held| held.find(has_chord))
+    };
+    at_moment.or_else(later)
+}
+
+/// Why the chord that an interpretation ends in began, in the key it is named in.
+pub fn let_in(heard: &Heard, hypothesis: KeyHypothesisId) -> Passed {
     let why = heard.let_in(hypothesis);
     Passed::LetIn { why, at: heard.slice_of(why.at) }
 }

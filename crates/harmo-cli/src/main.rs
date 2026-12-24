@@ -1,4 +1,4 @@
-//! Command-line entry point: `harmo analyze | view | explain | table | bench | compare-runs | differences | results | sweep | inspect | judged | labelfit | rules`
+//! Command-line entry point: `harmo analyze | view | explain | table | bench | compare-runs | differences | results | sweep | inspect | judged | doubtful | labelfit | rules`
 //! and the probes.
 
 use harmo_cli::args::Args;
@@ -38,6 +38,7 @@ fn main() {
         }
         Some("table") => harmo_cli::table::run(&args),
         Some("judged") => harmo_cli::judged::run(&args),
+        Some("doubtful") => harmo_cli::doubtful::run(&args),
         Some("notes") => harmo_cli::notes::run(&args),
         Some("labelfit") => harmo_cli::labelfit::run(&args, &expand_sets(&args.values("set"), &[])),
         Some("rules") => {

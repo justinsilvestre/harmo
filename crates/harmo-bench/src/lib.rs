@@ -7,6 +7,7 @@ pub mod closure;
 pub mod committed_key_counts;
 pub mod compare_runs;
 pub mod differences;
+pub mod doubtful;
 pub mod equivalence;
 pub mod frame_table;
 pub mod groundtruth;

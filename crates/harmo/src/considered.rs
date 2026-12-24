@@ -24,6 +24,7 @@ use crate::offers::order::tied_groups;
 use crate::rules::chord::proposal::Unproposed;
 use crate::theory::label::Label;
 use follow::{Path, paths, same_chord};
+pub use follow::{first_with_chord, let_in};
 
 /// The steps that a reading of a moment goes through, in order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

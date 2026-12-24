@@ -2,6 +2,7 @@
 //! reading (`harmo::offers::offered::by_states::unsettled`): such a reading names what is known and its options,
 //! as "a chord on D, third not yet heard", so it counts once, with the verdict of its best option.
 
+use super::lists::Offer;
 use crate::practical::tally::OfferedVerdict;
 
 /// Returns the verdicts at each frame with the options of each reading taken together, given the place of the
@@ -19,10 +20,25 @@ pub fn by_reading(verdicts: &[Vec<OfferedVerdict>], places: &[Vec<usize>]) -> Ve
 /// `by_reading` chooses it.
 pub fn reading_options(verdicts: &[OfferedVerdict], places: &[usize]) -> Vec<usize> {
     let rank = |v: &OfferedVerdict| (v.kind.category(), v.chord, v.key, v.kind.index());
+    best_of_each(places, |option| rank(&verdicts[option]))
+}
+
+/// Returns, for each reading that a saved run offers at a moment, the index of the option it is counted as. `numbers` gives the
+/// reading that each offer belongs to (`OfferedLists::reading_numbers`), or `None` where each is a reading of its own.
+pub fn saved_options(offers: &[Offer], numbers: Option<&[usize]>) -> Vec<usize> {
+    let Some(numbers) = numbers else { return (0..offers.len()).collect() };
+    best_of_each(numbers, |option| {
+        let [whole, key, chord] = offers[option].verdicts;
+        (whole, chord, key)
+    })
+}
+
+/// Returns, for each reading in the order of their first options, the option ranked lowest, given the reading of each option.
+fn best_of_each<R: Ord>(places: &[usize], rank: impl Fn(usize) -> R) -> Vec<usize> {
     let mut readings: Vec<(usize, usize)> = Vec::new();
-    for (option, (verdict, &place)) in verdicts.iter().zip(places).enumerate() {
+    for (option, &place) in places.iter().enumerate() {
         match readings.iter_mut().find(|(seen, _)| *seen == place) {
-            Some((_, best)) if rank(verdict) < rank(&verdicts[*best]) => *best = option,
+            Some((_, best)) if rank(option) < rank(*best) => *best = option,
             Some(_) => {}
             None => readings.push((place, option)),
         }
