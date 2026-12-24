@@ -4,7 +4,7 @@
 use crate::explain::moment::{Moment, UnofferedOutput};
 use harmo::engine::finding::Explainer;
 use harmo::engine::history::segment_at;
-use harmo::engine::key::hooks::{HeldKey, KeyAdmitContext};
+use harmo::engine::key::hooks::KeyAdmitContext;
 use harmo::engine::model::{KeyHypothesisId, Reading};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
@@ -89,40 +89,40 @@ impl Moment<'_> {
     fn ruled_out(&self, named: &dyn Fn(&Label) -> bool) -> Option<RuledOutOutput> {
         let rules = &self.search.rules;
         let held = self.held_before()?;
-        let near = |key: &HeldKey| {
-            let tonics = key.key.tonic - 7..=key.key.tonic + 7;
+        let near = |key: &Key| {
+            let tonics = key.tonic - 7..=key.tonic + 7;
             tonics.flat_map(|tonic| [Mode::Major, Mode::Minor].map(|mode| Key::new(tonic, mode)))
         };
         let keys: Vec<Key> = held.iter().flat_map(near).collect();
         let readings: Vec<Reading> = named_labels(&keys, named).iter().filter_map(reading_of).collect();
-        let admitted_after = |key: HeldKey| move |reading: &Reading| rules.key.admits(Some(key), reading);
+        let admitted_after =
+            |key: Key| move |reading: &Reading| rules.key.admits(Some(key), reading).is_some();
         if readings.is_empty() || readings.iter().any(admitted_after(held[0])) {
             return None;
         }
         let by_all = !held.iter().any(|&key| readings.iter().any(admitted_after(key)));
         let (rule, kind) = self.finding_against(held[0], &readings[0])?;
-        let (key, held) = (readings[0].function.key.name(), held[0].key.name());
+        let (key, held) = (readings[0].function.key.name(), held[0].name());
         Some(RuledOutOutput { rule, kind, key, held, by_all })
     }
 
     /// The keys that the hypotheses held after the slice before the moment's hold, as admission hooks read them,
     /// the beam's first, ranked first, leading.
-    fn held_before(&self) -> Option<Vec<HeldKey>> {
+    fn held_before(&self) -> Option<Vec<Key>> {
         let (analysis, slices) = (&self.search.analysis, &self.search.slices);
         let before = self.at.checked_sub(1)?;
         let heard = Heard::through(analysis, slices, before, before);
         let held = heard.latest_beam()?.iter();
         let key_of = |hypothesis: KeyHypothesisId| {
             let segment = analysis.layers.segment(hypothesis);
-            let held = analysis.layers.key_memory.get(hypothesis).after(&segment, slices).held;
-            HeldKey { key: held.key, diatonic_heard: held.diatonic_heard }
+            analysis.layers.key_memory.get(hypothesis).after(&segment, slices).held.key
         };
         Some(held.map(key_of).collect())
     }
 
     /// The first rule, with the kind of its finding, that records a finding against opening the reading after
     /// an interpretation holding `held`.
-    fn finding_against(&self, held: HeldKey, reading: &Reading) -> Option<(&'static str, &'static str)> {
+    fn finding_against(&self, held: Key, reading: &Reading) -> Option<(&'static str, &'static str)> {
         let rules = &self.search.rules;
         let context = KeyAdmitContext { held: Some(held), next: reading };
         let mut found = Vec::new();

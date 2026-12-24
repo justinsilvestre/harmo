@@ -6,7 +6,7 @@
 //! A condition fires where, at the slice, it admits, rules out or keeps a reading that the engine without it would
 //! treat otherwise. Nothing here changes what the search holds.
 
-use super::opening::Stated;
+use super::keys::{Named, NamedIn};
 use super::state::ListenerState;
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
@@ -51,12 +51,12 @@ pub fn print_entry(kind: &str, at: f64) {
 
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
 /// six-four lapses (decisions 17 and 19).
-pub fn report_kept(pending: &Pending, moment: &Moment, stated: &[Stated]) {
+pub fn report_kept(pending: &Pending, moment: &Moment, stated: &Named) {
     if !is_on() {
         return;
     }
     let at = moment.slice().start;
-    for (hypothesis, (state, before)) in stated {
+    for ((hypothesis, (state, before)), _) in stated.iter() {
         let segment = pending.segment(hypothesis);
         let start = moment.slices[segment.heard.start as usize].start;
         if segment.heard.start as usize == moment.index && !before.cadence_open {
@@ -77,13 +77,12 @@ fn lapsed(before: Locals, after: Locals) -> Vec<Key> {
         .collect()
 }
 
-/// Prints where a chord is named anew in a key that came into play while it sounded (decision 5): the hypotheses
-/// added at the end of `stated`, `added` of them.
-pub fn report_named_anew(pending: &Pending, moment: &Moment, stated: &[Stated], added: usize) {
+/// Prints where a chord is named anew in a key that came into play while it sounded (decision 5).
+pub fn report_named_anew(pending: &Pending, moment: &Moment, stated: &Named) {
     if !is_on() {
         return;
     }
-    for (hypothesis, _) in &stated[stated.len() - added..] {
+    for ((hypothesis, _), _) in stated.iter().filter(|(_, why)| *why == NamedIn::BroughtIn) {
         let start = moment.slices[pending.segment(hypothesis).heard.start as usize].start;
         print("named_anew", start, moment.slice().start, Some(hypothesis.unit.key));
     }
@@ -91,12 +90,12 @@ pub fn report_named_anew(pending: &Pending, moment: &Moment, stated: &[Stated], 
 
 /// Prints where histories whose states differ only in their local tonic are held as one, with the local tonics as one
 /// set (decision 18): each state held for which the hypotheses stated hold more than one set of local tonics.
-pub fn report_key_set(pending: &Pending, moment: &Moment, stated: &[Stated]) {
+pub fn report_key_set(pending: &Pending, moment: &Moment, stated: &Named) {
     if !is_on() {
         return;
     }
     let mut sets: HashMap<ListenerState, (Vec<Locals>, f64)> = HashMap::new();
-    for (hypothesis, (state, _)) in stated {
+    for ((hypothesis, (state, _)), _) in stated.iter() {
         let start = moment.slices[pending.segment(hypothesis).heard.start as usize].start;
         let entry = sets.entry(super::merge::identity(state)).or_insert((Vec::new(), start));
         if !entry.0.contains(&state.play.locals) {

@@ -5,6 +5,7 @@
 use super::Traced;
 use super::words::{self, Music, cited, code, line, listed, reading, reading_over_bass};
 use harmo::engine::search::audit::Outcome;
+use harmo::engine::search::listener::chord::NoEntry;
 use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
 use harmo::engine::search::listener::trace::{
     Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
@@ -15,6 +16,7 @@ use harmo::offers::offered::reasons::{LetIn, NotOffered};
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::chord::condition::stray::{Stray, Why};
+use harmo::rules::chord::proposal::Unproposed;
 use harmo::rules::key::in_play::Sign;
 use harmo::rules::key::sign::{SignTest, is_diatonic_chord};
 use harmo::theory::key::{Key, Mode};
@@ -171,7 +173,11 @@ fn unsuggested(record: &Record, music: Music) -> Option<String> {
     let misses = &proposal.missed;
     let sounding: Vec<i32> = music.slices[target.at].notes.iter().map(|n| n.tpc).collect();
     let says = |&test| unproposed_says(test, (chord, &sounding), music.place(target.at));
-    let reasons: Vec<String> = misses.iter().flat_map(|(_, tests)| tests.iter().map(says)).collect();
+    let reasons: Vec<String> = misses
+        .iter()
+        // That nothing sounds is said already, as none of the chord's notes sounding.
+        .flat_map(|(_, tests)| tests.iter().filter(|test| **test != Unproposed::Silent).map(says))
+        .collect();
     let ids: Vec<&str> = misses.iter().map(|(id, _)| *id).collect();
     let sentence = format!(
         "at {}, the notes do not suggest {}, so no chord begins there as {}: {}",
@@ -185,11 +191,10 @@ fn unsuggested(record: &Record, music: Music) -> Option<String> {
 
 /// Says a test by which the notes of a slice do not suggest a chord.
 fn unproposed_says(
-    test: harmo::rules::chord::proposal::Unproposed,
+    test: Unproposed,
     (chord, sounding): (harmo::theory::chord::Chord, &[i32]),
     place: String,
 ) -> String {
-    use harmo::rules::chord::proposal::Unproposed;
     match test {
         Unproposed::TooFewPitches { needed, .. } => {
             let mut members: Vec<i32> =
@@ -224,6 +229,7 @@ fn unproposed_says(
              next chord rather than resolve into it"
                 .to_string()
         }
+        Unproposed::Silent => "nothing sounds there".to_string(),
         Unproposed::ResolvesElsewhere => {
             "and the notes its voices move into do not make this chord over its bass".to_string()
         }
@@ -318,6 +324,13 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
         }
         Outcome::Unresolved => {
             format!("at {at}, a note outside the chord before it has not yet resolved, so that chord goes on")
+        }
+        Outcome::PedalLeft => format!(
+            "at {at}, a pedal point under the chord before it moves on, and {} does not agree with it",
+            words::chord(opening.reading.chord())
+        ),
+        Outcome::OutsideOpeningScale => {
+            format!("at {at}, where the music begins, a note sounds outside {name}'s scale")
         }
         _ => format!("at {at}, a test kept it out"),
     };
@@ -632,7 +645,7 @@ fn never_entered(record: &Record, music: Music) -> Vec<String> {
         steps.push(line(&sentence, &c::VOCABULARY));
         return steps;
     }
-    if !proposal.admitted {
+    if proposal.admitted.is_none() {
         let sentence = format!(
             "{at}: the notes suggest {}, but the music does not enter its key there from the keys of any interpretation",
             reading(&wanted)
@@ -743,7 +756,7 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         cited(&proposed)
     );
     let mut steps = vec![sentence];
-    if opening.tried.iter().any(|(t, _)| t.outcome.is_none() && t.rehears) {
+    if opening.tried.iter().any(|(t, _)| t.is_reheard()) {
         let sentence = format!(
             "  {}: in some interpretations the notes rule out the chord held before, so they hear it give way here, \
              in the keys they hold",
@@ -804,7 +817,7 @@ fn kept_out(
     let name = words::key(target_key);
     let chord = words::chord(opening.reading.chord());
     let tried: Vec<&(Tried, usize)> =
-        opening.tried.iter().filter(|(t, _)| t.outcome == Some(outcome)).collect();
+        opening.tried.iter().filter(|(t, _)| t.outcome() == Some(outcome)).collect();
     if outcome == Outcome::Restated {
         let previous: Vec<Label> = {
             let mut seen: Vec<Label> = Vec::new();
@@ -845,7 +858,7 @@ fn kept_out(
         let gone = not_offered(record, &items, music).map(|gone| format!("    {gone}"));
         return [sentence].into_iter().chain(gone).collect();
     }
-    if outcome == Outcome::Unresolved {
+    if matches!(outcome, Outcome::Unresolved | Outcome::PedalLeft) {
         let mut owed: Vec<String> = Vec::new();
         for culprit in tried.iter().filter_map(|(t, _)| t.owed.as_ref()) {
             let said = music.culprit(culprit);
@@ -1699,7 +1712,8 @@ fn offered_lines(traced: &Traced, music: Music) -> Vec<String> {
     }
     let at_moment = traced.record.openings.iter().filter(|o| o.slice == target.at);
     // The chord heard at the moment that began earlier, continuing there.
-    for (t, _) in at_moment.flat_map(|o| o.tried.iter()).filter(|(t, _)| t.outcome == Some(Outcome::Restated))
+    for (t, _) in
+        at_moment.flat_map(|o| o.tried.iter()).filter(|(t, _)| t.outcome() == Some(Outcome::Restated))
     {
         if let (Some(label), Some(start)) = (t.previous, t.previous_start) {
             starts.push((start, label));
@@ -2242,7 +2256,10 @@ fn failed(record: &Record, f: &FateCount, slice: usize) -> String {
         Fate::Ruled(Ruled::Unstated(Missing::Altered)) => {
             format!("a member of the chord they heard there, such as {heard}, sounded only altered")
         }
-        Fate::NoEntry { .. } => {
+        Fate::NoEntry(NoEntry::LacksLine) => {
+            "the new chord they heard there does not hold every note of the line".to_string()
+        }
+        Fate::NoEntry(_) => {
             "no note pointed away from the chord before, so the new chord they heard there did not enter"
                 .to_string()
         }

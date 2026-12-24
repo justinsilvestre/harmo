@@ -4,8 +4,9 @@
 //! the design's properties (see `properties`).
 
 use crate::engine::model::KeyHypothesisId;
-use crate::engine::search::listener::merge::opening_merged;
-use crate::engine::search::listener::opening::{RuledOut, Stated};
+use crate::engine::search::listener::keys::Named;
+use crate::engine::search::listener::merge::{HeldAfter, Stands, opening_merged};
+use crate::engine::search::listener::opening::RuledOut;
 use crate::engine::search::listener::state::ListenerState;
 use crate::engine::search::pending::Pending;
 use crate::memory::key::play::KeyPlay;
@@ -44,26 +45,20 @@ pub struct ListenerRecord {
 
 impl ListenerRecord {
     /// Records the hypotheses not ruled out, given how many came from the tests of evidence.
-    pub fn record_stated(
-        &mut self,
-        pending: &Pending,
-        stated: &[Stated],
-        (proposed, ruled): (usize, RuledOut),
-    ) {
+    pub fn record_stated(&mut self, pending: &Pending, stated: &Named, (proposed, ruled): (usize, RuledOut)) {
         self.proposed = proposed;
         self.ruled = ruled;
-        self.stated = stated.iter().map(|(h, states)| stated_record(pending, h, *states)).collect();
+        self.stated = stated.iter().map(|((h, states), _)| stated_record(pending, h, *states)).collect();
     }
 
-    /// Records which of the stated hypotheses are held, in order, by their positions among those stated.
-    pub fn record_held(&mut self, held: &[usize]) {
-        self.held = held.to_vec();
-    }
-
-    /// Records which of the stated hypotheses are carried as answers beside one held, in order, by their positions
-    /// among those stated, each with the position in `held` of the one held for its state.
-    pub fn record_answers(&mut self, answers: &[(usize, usize)]) {
-        self.answers = answers.to_vec();
+    /// Records which of the stated hypotheses are held for their states and which are carried as answers beside one held.
+    pub fn record_held(&mut self, held: &HeldAfter) {
+        for (h, why) in held.iter() {
+            match why {
+                Stands::ForState => self.held.push(h.stated),
+                Stands::AsAnswer(at) => self.answers.push((h.stated, *at)),
+            }
+        }
     }
 
     /// Returns how many stated hypotheses were merged into one held for the same state, not carried as answers.

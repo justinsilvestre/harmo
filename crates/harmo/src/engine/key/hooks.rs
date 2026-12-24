@@ -1,5 +1,6 @@
 //! The hooks of the key layer, and what they receive.
 
+use crate::engine::decision::Passed;
 use crate::engine::model::{Function, Reading};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
@@ -7,22 +8,36 @@ use crate::theory::key::Key;
 
 pub type ProposeKeysFn = fn(&Slice) -> Vec<Key>;
 pub type InterpretFn = fn(Key, Chord) -> Vec<Function>;
-/// Reports whether a reading may open a new segment after an interpretation (a hard constraint).
-pub type AdmitFn = fn(&KeyAdmitContext, &[f64]) -> bool;
+/// Returns why a reading may open a new segment after an interpretation, or `None` where it may not (a hard constraint).
+pub type AdmitFn = fn(&KeyAdmitContext, &[f64]) -> Option<Admitted>;
 
-/// What a rule that admits readings knows of the interpretation before a new segment:
-/// the key it holds once its last segment closes, and whether a chord whose notes all lie in that key's scale
-/// has sounded in the key's area.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct HeldKey {
-    pub key: Key,
-    pub diatonic_heard: bool,
+/// Why a reading may open a new segment after an interpretation, by the key it holds.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Admitted {
+    /// No rule restricts it.
+    Unrestricted,
+    /// No key is held before the first chord.
+    FirstChord,
+    /// It is in the key held.
+    KeyHeld,
+    /// The chord's notes all lie in the scale of its key.
+    InScale,
+    /// The chord is a chord of the key held too, a common chord.
+    CommonChord,
+    /// A unit test switched off the rule that did not admit it.
+    #[cfg(test)]
+    SwitchedOff,
+}
+
+impl Passed for Admitted {
+    #[cfg(test)]
+    const SWITCHED_OFF: Admitted = Admitted::SwitchedOff;
 }
 
 /// What an admission hook receives: the key held before a new segment, `None` at the start of the piece,
 /// and the reading proposed for the segment.
 pub struct KeyAdmitContext<'a> {
-    pub held: Option<HeldKey>,
+    pub held: Option<Key>,
     pub next: &'a Reading,
 }
 

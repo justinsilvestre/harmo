@@ -3,6 +3,7 @@
 
 use harmo::engine::search::analyze;
 use harmo::engine::search::audit::Outcome;
+use harmo::engine::search::listener::chord::NoEntry;
 use harmo::engine::search::listener::trace::conditions::{self, Basis};
 use harmo::engine::search::listener::trace::{self, Fate, LocalLeft, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
@@ -172,8 +173,9 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Fate::Held,
         Fate::Answer,
         Fate::Merged,
-        Fate::NoEntry { line: false },
-        Fate::NoEntry { line: true },
+        Fate::NoEntry(NoEntry::NothingPointsAway),
+        Fate::NoEntry(NoEntry::LineStays),
+        Fate::NoEntry(NoEntry::LacksLine),
         Fate::OpeningScale,
         Fate::OpeningSettled,
         Fate::OpeningKeyLacks,
@@ -268,7 +270,7 @@ fn a_note_named_as_ruling_a_chord_out_lies_outside_that_chord() {
 fn where_no_sign_lets_a_reading_open_every_key_held_was_tried_and_gave_none() {
     for (record, _) in all_traced() {
         let tried = record.openings.iter().flat_map(|o| &o.tried);
-        for (t, _) in tried.filter(|(t, _)| t.outcome == Some(Outcome::NoSign) && t.keys.is_some()) {
+        for (t, _) in tried.filter(|(t, _)| t.outcome() == Some(Outcome::NoSign) && t.keys.is_some()) {
             assert!(!t.signs.is_empty() && t.signs.iter().all(|(_, tests)| tests.iter().any(|(_, p)| !p)));
         }
     }
@@ -377,7 +379,7 @@ fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first
         let shifts = [6, 3, -3, 4, -4, 2, -2];
         let Some(chord) = (shifts.iter())
             .map(|shift| harmo::theory::chord::Chord::new(other.chord().root + shift, other.chord().quality))
-            .find(|chord| !proposed.contains(chord))
+            .find(|chord| !proposed.iter().any(|(offered, _)| offered == chord))
         else {
             continue;
         };
@@ -503,7 +505,7 @@ fn a_chord_told_as_continuing_began_before_the_slice_where_it_would_begin_again(
     let mut checked = 0;
     for (record, _) in all_traced() {
         for opening in &record.openings {
-            for (tried, _) in opening.tried.iter().filter(|(t, _)| t.outcome == Some(Outcome::Restated)) {
+            for (tried, _) in opening.tried.iter().filter(|(t, _)| t.outcome() == Some(Outcome::Restated)) {
                 let start = tried.previous_start.expect("where the chord sounding began");
                 assert!(start < opening.slice, "began at {start}, not before {}", opening.slice);
                 assert_eq!(tried.previous.map(|p| p.chord()), Some(opening.reading.chord()));

@@ -1,4 +1,4 @@
-use harmo::engine::key::hooks::{KeyAdmitContext, KeyHook};
+use harmo::engine::key::hooks::{Admitted, KeyAdmitContext, KeyHook};
 use harmo::engine::model::{Function, Reading};
 use harmo::engine::rule::{Hook, Rule};
 use harmo::engine::rule::{Param, Topic};
@@ -10,8 +10,8 @@ use harmo::theory::key::{Key, Mode};
 const LEVEL: Param = Param { index: 0, name: "level", default: 1.0, unit: "", provenance: "" };
 
 /// Admits a reading where the rule's parameter is above 1.5.
-fn admits_above_level(_: &KeyAdmitContext, params: &[f64]) -> bool {
-    LEVEL.read(params) > 1.5
+fn admits_above_level(_: &KeyAdmitContext, params: &[f64]) -> Option<Admitted> {
+    (LEVEL.read(params) > 1.5).then_some(Admitted::KeyHeld)
 }
 
 fn rule_set_with(overrides: &[(&str, f32)]) -> Result<RuleSet, String> {
@@ -33,7 +33,7 @@ fn admits(rules: &RuleSet) -> bool {
     let tpc = tpc_from_name("C").unwrap();
     let chord = Chord::new(tpc, Quality::Major);
     let reading = Reading { chord, function: Function::diatonic(Key::new(tpc, Mode::Major)) };
-    rules.key.admits(None, &reading)
+    rules.key.admits(None, &reading).is_some()
 }
 
 #[test]

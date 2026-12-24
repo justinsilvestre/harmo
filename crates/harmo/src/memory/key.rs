@@ -107,8 +107,6 @@ pub struct KeyHeld {
     pub six_four: Option<u32>,
     /// Whether a chord that the key before lacks, one with a note outside its scale, sounded in the area.
     pub own_chord_heard: bool,
-    /// Whether a chord whose notes all lie in the key's scale sounded in the area.
-    pub diatonic_heard: bool,
     /// The strongest metric level at which the tonic chord arrived straight after a root-position dominant,
     /// with the tonic lowest on the slice where it arrived, if it ever did.
     pub tonic_arrival: Option<u8>,
@@ -209,7 +207,6 @@ impl KeyMemory {
         held.heard += segment.heard.duration;
         held.tonic_heard |= is_tonic(segment);
         held.own_chord_heard |= held.before.is_some_and(|before| !is_diatonic(segment.heard.chord, before));
-        held.diatonic_heard |= is_diatonic(segment.heard.chord, held.key);
         if let Some(level) =
             slices.get(segment.heard.start as usize).and_then(|s| self.tonic_arrives(&segment.reading(), s))
         {
@@ -289,7 +286,7 @@ impl KeyHeld {
     fn begun(key: Key, start: u32, before: Option<Key>, home: Key) -> KeyHeld {
         let (heard, tonic_heard, cadence, six_four) = (0.0, false, None, None);
         let opens_piece = before.is_none();
-        let (own_chord_heard, diatonic_heard, tonic_arrival) = (false, false, None);
+        let (own_chord_heard, tonic_arrival) = (false, None);
         KeyHeld {
             key,
             start,
@@ -298,7 +295,6 @@ impl KeyHeld {
             cadence,
             six_four,
             own_chord_heard,
-            diatonic_heard,
             tonic_arrival,
             opens_piece,
             before,

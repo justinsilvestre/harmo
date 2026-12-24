@@ -2,6 +2,7 @@
 //! and from the notes its dissonances resolve to.
 
 use crate::engine::chord::hooks::ChordHook;
+use crate::engine::decision::{Reason, fails};
 use crate::engine::rule::{Citation, Hook, Param, Rule, Topic};
 use crate::pitch::Tpc;
 use crate::rules::chord::ornament_figure::resolution;
@@ -84,15 +85,17 @@ fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Vec<Ch
 /// Proposes, on a beat, the chords the beat's moving notes resolve into, with `over_triad` none where the notes on
 /// the beat state a whole triad over its root (`states_root_triad`).
 fn resolutions_over_triad(slices: &[Slice], index: usize, params: &[f64], over_triad: bool) -> Vec<Chord> {
-    let Some(bass) = beat_bass(&slices[index]) else { return vec![] };
-    if over_triad && states_root_triad(&slices[index], bass) {
-        return vec![];
-    }
-    let resolved = upper_resolutions(slices, index, bass);
-    if resolved.iter().all(|(_, to)| to.is_none()) {
-        return vec![];
-    }
-    resolved_into(&resolved, bass.tpc, params)
+    let slice = &slices[index];
+    let resolved = || {
+        is_on_beat(slice)?;
+        has_several_lines(slice)?;
+        let (bass, resolved) = moves(slices, index)?;
+        if over_triad {
+            states_no_triad(slice, bass)?;
+        }
+        Ok::<_, Unproposed>(resolved_into(&resolved, bass.tpc, params))
+    };
+    resolved().unwrap_or_default()
 }
 
 /// The chords the resolution proposer proposes at a slice without the test of a beat that states a triad over its
@@ -116,21 +119,46 @@ fn states_root_triad(slice: &Slice, bass: &SliceNote) -> bool {
     })
 }
 
-/// Returns the bass of a slice on a beat where more than one line sounds.
-fn beat_bass(slice: &Slice) -> Option<&SliceNote> {
-    let is_beat = slice.metric_level >= RESOLUTION_LEVEL && !slice.is_single_line();
-    slice.bass().filter(|_| is_beat)
+/// Tests whether a slice is a beat, where a suspension or appoggiatura resolves into a chord.
+fn is_on_beat(slice: &Slice) -> Result<(), Unproposed> {
+    fails(slice.metric_level < RESOLUTION_LEVEL, || Unproposed::NotOnBeat { level: slice.metric_level })
 }
 
+/// Tests whether more than one line sounds in a slice.
+fn has_several_lines(slice: &Slice) -> Result<(), Unproposed> {
+    fails(slice.is_single_line(), || Unproposed::SingleLine)
+}
+
+/// Tests whether an upper note moves by step within the look-ahead, and returns the bass with what `upper_resolutions`
+/// returns.
+fn moves(slices: &[Slice], index: usize) -> Result<(&SliceNote, Vec<Resolution>), Unproposed> {
+    let slice = &slices[index];
+    let Some(bass) = slice.bass() else { return Err(Unproposed::Silent) };
+    let resolved = upper_resolutions(slices, index, bass);
+    fails(resolved.iter().all(|(_, to)| to.is_none()), || {
+        let mut upper = slice.notes.iter().filter(|n| n.midi != bass.midi);
+        Unproposed::NothingResolves { at_edge: upper.any(|n| resolves_at_edge(slices, index, n)) }
+    })?;
+    Ok((bass, resolved))
+}
+
+/// Tests whether the notes on the beat state no whole triad over its root.
+fn states_no_triad(slice: &Slice, bass: &SliceNote) -> Result<(), Unproposed> {
+    fails(states_root_triad(slice, bass), || Unproposed::StatesTriad)
+}
+
+/// A pitch, with the pitch it moves to by step within the look-ahead, if it does.
+type Resolution = (Tpc, Option<Tpc>);
+
 /// Returns each upper note's pitch with the pitch it moves to by step within the look-ahead, if it does.
-fn upper_resolutions(slices: &[Slice], index: usize, bass: &SliceNote) -> Vec<(Tpc, Option<Tpc>)> {
+fn upper_resolutions(slices: &[Slice], index: usize, bass: &SliceNote) -> Vec<Resolution> {
     let upper = slices[index].notes.iter().filter(|n| n.midi != bass.midi);
     upper.map(|n| (n.tpc, resolution(slices, index, n).map(|(_, to)| to.tpc))).collect()
 }
 
 /// Returns the chords that hold the bass, at least two of the pitches sounding once each note that moves has
 /// moved, and the pitches `HELD_RESOLUTIONS` asks for.
-fn resolved_into(resolved: &[(Tpc, Option<Tpc>)], bass: Tpc, params: &[f64]) -> Vec<Chord> {
+fn resolved_into(resolved: &[Resolution], bass: Tpc, params: &[f64]) -> Vec<Chord> {
     let held: Vec<Tpc> = match HELD_RESOLUTIONS.read(params) as u8 {
         0 => vec![bass],
         1 => resolved.iter().filter_map(|&(_, to)| to).chain([bass]).collect(),
@@ -141,7 +169,7 @@ fn resolved_into(resolved: &[(Tpc, Option<Tpc>)], bass: Tpc, params: &[f64]) -> 
 }
 
 /// Returns the pitches sounding once each note that moves has moved, with the bass.
-fn once_resolved(resolved: &[(Tpc, Option<Tpc>)], bass: Tpc) -> Vec<Tpc> {
+fn once_resolved(resolved: &[Resolution], bass: Tpc) -> Vec<Tpc> {
     resolved.iter().map(|&(tpc, to)| to.unwrap_or(tpc)).chain([bass]).collect()
 }
 
@@ -154,6 +182,8 @@ pub enum Unproposed {
     NotOnBeat { level: u8 },
     /// `chord.propose_resolution`: the slice sounds one pitch alone.
     SingleLine,
+    /// `chord.propose_resolution`: nothing sounds.
+    Silent,
     /// `chord.propose_resolution`: no upper note moves by step within the look-ahead. `at_edge` where one does at a
     /// slice that starts at the look-ahead's end as written but falls just past it as reckoned.
     NothingResolves { at_edge: bool },
@@ -164,7 +194,21 @@ pub enum Unproposed {
     StatesTriad,
 }
 
-/// Returns, for each proposer that does not propose `chord` at slice `index`, its rule's id and the tests it fails,
+impl Reason for Unproposed {
+    fn rule(&self) -> &'static str {
+        match self {
+            Unproposed::TooFewPitches { .. } => "propose.two_pitches",
+            Unproposed::NotOnBeat { .. } => "propose.beat",
+            Unproposed::SingleLine => "propose.several_lines",
+            Unproposed::Silent | Unproposed::NothingResolves { .. } => "propose.resolves",
+            Unproposed::ResolvesElsewhere => "propose.resolves_into",
+            Unproposed::StatesTriad => "propose.states_triad",
+        }
+    }
+}
+
+/// Returns, for the proposer of any two pitches and that of a beat's resolutions, where it does not propose `chord` at
+/// slice `index`, its rule's id and the tests it fails,
 /// in the order it applies them; the resolution proposer's look-ahead is checked as well where the beat test fails.
 /// `params` are the resolution proposer's.
 pub fn unproposed(
@@ -173,39 +217,19 @@ pub fn unproposed(
     chord: Chord,
     params: &[f64],
 ) -> Vec<(&'static str, Vec<Unproposed>)> {
-    let mut misses = Vec::new();
-    if !propose_templates(slices, index, &[]).contains(&chord) {
-        let mut pitches: Vec<Tpc> = slices[index].notes.iter().map(|n| n.tpc).collect();
-        pitches.sort();
-        pitches.dedup();
-        let matched = pitches.iter().filter(|&&p| chord.member_index(p).is_some()).count();
-        let needed = pitches.len().min(2);
-        misses.push(("chord.propose_templates", vec![Unproposed::TooFewPitches { matched, needed }]));
-    }
-    if !propose_resolutions(slices, index, params).contains(&chord) {
-        let slice = &slices[index];
-        let mut tests = Vec::new();
-        if slice.metric_level < RESOLUTION_LEVEL {
-            tests.push(Unproposed::NotOnBeat { level: slice.metric_level });
-        }
-        if slice.is_single_line() {
-            tests.push(Unproposed::SingleLine);
-        }
-        if let Some(bass) = slice.bass() {
-            let resolved = upper_resolutions(slices, index, bass);
-            if resolved.iter().all(|(_, to)| to.is_none()) {
-                let upper = slice.notes.iter().filter(|n| n.midi != bass.midi);
-                let at_edge = upper.into_iter().any(|n| resolves_at_edge(slices, index, n));
-                tests.push(Unproposed::NothingResolves { at_edge });
-            } else if states_root_triad(slice, bass) {
-                tests.push(Unproposed::StatesTriad);
-            } else if !resolved_into(&resolved, bass.tpc, params).contains(&chord) {
-                tests.push(Unproposed::ResolvesElsewhere);
-            }
-        }
-        misses.push(("chord.propose_resolution", tests));
-    }
-    misses
+    let slice = &slices[index];
+    let into_chord = moves(slices, index).and_then(|(bass, resolved)| {
+        states_no_triad(slice, bass)?;
+        let makes = resolved_into(&resolved, bass.tpc, params).contains(&chord);
+        fails(!makes, || Unproposed::ResolvesElsewhere)
+    });
+    let resolution = [is_on_beat(slice), has_several_lines(slice), into_chord];
+    let templates = has_two_pitches(chord, &distinct(slice.notes.iter().map(|n| n.tpc).collect()));
+    let misses = [
+        ("chord.propose_templates", templates.err().into_iter().collect::<Vec<_>>()),
+        ("chord.propose_resolution", resolution.into_iter().filter_map(Result::err).collect()),
+    ];
+    misses.into_iter().filter(|(_, tests)| !tests.is_empty()).collect()
 }
 
 /// Returns whether the note moves by step at a slice that starts at the end of the look-ahead as written, to the
@@ -220,23 +244,34 @@ fn resolves_at_edge(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
 }
 
 /// Returns every chord template that contains at least two of the pitches, or the only pitch when there is one.
-fn templates_of(mut pitches: Vec<Tpc>) -> Vec<Chord> {
-    pitches.sort();
-    pitches.dedup();
-    let required = pitches.len().min(2);
+fn templates_of(pitches: Vec<Tpc>) -> Vec<Chord> {
+    let pitches = distinct(pitches);
     let mut chords: Vec<Chord> = Vec::new();
     for &pitch in &pitches {
         for &quality in &QUALITIES {
             for interval in quality.template() {
                 let chord = Chord::new(pitch - interval, quality);
-                let matched = pitches.iter().filter(|&&p| chord.member_index(p).is_some()).count();
-                if matched >= required && !chords.contains(&chord) {
+                if has_two_pitches(chord, &pitches).is_ok() && !chords.contains(&chord) {
                     chords.push(chord);
                 }
             }
         }
     }
     chords
+}
+
+/// Returns the pitches in order, each once.
+fn distinct(mut pitches: Vec<Tpc>) -> Vec<Tpc> {
+    pitches.sort();
+    pitches.dedup();
+    pitches
+}
+
+/// Tests whether a chord contains at least two of the pitches, each given once, or the only pitch when there is one.
+fn has_two_pitches(chord: Chord, pitches: &[Tpc]) -> Result<(), Unproposed> {
+    let matched = pitches.iter().filter(|&&p| chord.member_index(p).is_some()).count();
+    let needed = pitches.len().min(2);
+    fails(matched < needed.max(1), || Unproposed::TooFewPitches { matched, needed })
 }
 
 #[cfg(test)]

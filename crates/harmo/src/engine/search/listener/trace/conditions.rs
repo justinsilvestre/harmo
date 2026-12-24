@@ -5,6 +5,7 @@
 
 use super::record::{Fate, Settle};
 use crate::engine::search::audit::Outcome;
+use crate::engine::search::listener::chord::NoEntry;
 use crate::offers::evidence::notes::BassHeard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
@@ -148,15 +149,20 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::merge",
         ),
         Fate::Ruled(ruled) => of_ruled(ruled),
-        Fate::NoEntry { line: false } => condition(
+        Fate::NoEntry(NoEntry::NothingPointsAway) => condition(
             "no note sounding points away from the chord before, so no new chord enters",
             Decision(20),
             Some("KPA p. 122"),
             "listener::chord::enters",
         ),
-        Fate::NoEntry { line: true } => condition(
-            "where the notes state no chord, a new chord enters only where a note struck lies outside the chord \
-             before, and only as one that holds the whole line",
+        Fate::NoEntry(NoEntry::LineStays) => condition(
+            "where the notes state no chord, a new chord enters only where a note struck lies outside the chord before",
+            Decision(13),
+            Some("KPA p. 213"),
+            "listener::chord::enters",
+        ),
+        Fate::NoEntry(NoEntry::LacksLine) => condition(
+            "where the notes state no chord, a new chord enters only as one that holds the whole line",
             Decision(13),
             Some("KPA p. 213"),
             "listener::chord::enters",
@@ -261,7 +267,9 @@ fn of_ruled(ruled: Ruled) -> Condition {
 /// The condition behind the test that kept a new reading from opening after a held interpretation.
 pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
     match outcome {
-        None => unnumbered("no test", "no test kept it from opening there", None, "exits::parents_by_state"),
+        None => {
+            unnumbered("no test", "no test kept it from opening there", None, "parents::opens::opens_after")
+        }
         Some(Outcome::NotAdmitted) => unnumbered(
             KEY_ENTRY_NAME,
             "the music does not enter the reading's key at this chord from the current key",
@@ -274,7 +282,7 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
                 "no sign in the notes brings in the reading's key from the current keys",
                 Basis::Principle(1),
                 Some("Temperley 2007, p. 83"),
-                "exits::has_sign",
+                "parents::opens::key_let_in",
             )
         },
         Some(Outcome::Unresolved) => condition(
@@ -282,7 +290,20 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
              suspension, retardation or appoggiatura does, so that chord does not give way before it resolves",
             Basis::Decision(10),
             Some("KPA pp. 195–196; B&S pp. 129, 285"),
-            "unresolved::ends_resolved",
+            "unresolved::owed",
+        ),
+        Some(Outcome::PedalLeft) => unnumbered(
+            "the rule that a pedal point ends in agreement with a chord",
+            "a pedal point under the chord heard before it moves on here, and the reading's chord does not agree with \
+             it, though a pedal point ends as a chord tone",
+            Some("KPA p. 210; ASC p. 407"),
+            "unresolved::pedal_left",
+        ),
+        Some(Outcome::OutsideOpeningScale) => condition(
+            "a first chord is heard only in a key whose scale holds every note sounding with it",
+            Basis::Decision(4),
+            Some("Temperley 2001, p. 169"),
+            "parents::opens::key_let_in",
         ),
         Some(Outcome::Restated) => condition(
             "the chord already heard continues, and the reading would begin it again",

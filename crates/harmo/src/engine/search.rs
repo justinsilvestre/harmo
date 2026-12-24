@@ -14,6 +14,8 @@ pub mod audit;
 pub mod continuations;
 pub mod evidence;
 pub mod exits;
+#[cfg(test)]
+pub mod fixture;
 pub mod listener;
 pub mod pending;
 pub mod proposals;
@@ -25,6 +27,7 @@ use super::layers::Layers;
 use super::model::KeyHypothesisId;
 use super::moment::Moment;
 use super::ruleset::RuleSet;
+use crate::engine::search::evidence::Contradicted;
 use crate::engine::search::pending::commit;
 use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::offers::offer::pool::SharedPools;
@@ -111,29 +114,22 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let moment = Moment { slices, index, layers: &layers };
         let mut pending = search.step(&moment, (held, carried));
         let heard = listener::chord::hear_all(&mut pending, &moment);
-        let (mut kept, ruled) = evidence::hold_by_evidence(&mut pending, &moment, &heard);
-        if listener::watch::is_on() {
-            let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
-                let reason = heard.ruled[h.reads.0 as usize];
-                reason.map_or("no chord entry".to_string(), |r| format!("ruled: {}", r.name()))
-            };
-            listener::watch::dropped(&pending, &moment, &pending.key.hypotheses, &kept, &fate);
-        }
-        if listener::trace::is_on() {
-            let line = heard.line.is_some();
-            let fate = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
-                listener::trace::chord_fate(heard.ruled[h.reads.0 as usize], line)
-            };
-            let culprit = |h: &crate::engine::search::pending::PendingKeyHypothesis| {
-                heard.culprits.get(h.reads.0 as usize).copied().flatten()
-            };
-            let all = (&pending.key.hypotheses[..], &kept[..]);
-            listener::trace::dropped(&pending, &moment, all, (&fate, &culprit));
-        }
+        let mut decided = evidence::hold_by_evidence(&mut pending, &moment, &heard);
+        let fate = |why: &Contradicted| match why {
+            Contradicted::Ruled(by) => format!("ruled: {}", by.ruled.name()),
+            Contradicted::NoEntry(_) => "no chord entry".to_string(),
+        };
+        let left_out = decided.left_out.iter().map(|(h, why)| (h, fate(why)));
+        listener::watch::dropped(&pending, &moment, left_out);
+        listener::trace::contradicted(&pending, &moment, &heard, &decided);
         let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
-        config.listener_order.apply(&mut kept, index);
-        let held =
-            listener::hold(&pending, &moment, (kept, &mut keys_heard), (record, config.listener_order));
+        config.listener_order.apply(decided.kept.as_mut_slice(), index);
+        let held = listener::hold(
+            &pending,
+            &moment,
+            (decided.kept, &mut keys_heard),
+            (record, config.listener_order),
+        );
         assert!(
             config.safety_stop == 0 || held.states <= config.safety_stop,
             "the search aborts: {} states held after slice {index}, above the safety stop of {}",
@@ -142,7 +138,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         );
         states_held = held.states;
         if let Some(mut audit) = search.audit.take() {
-            audit::record_held(&mut audit, &pending, ruled, held.kept.len());
+            audit::record_held(&mut audit, &pending, &decided.left_out, held.kept.len());
             holding.push(audit);
         }
         beam = commit(&mut layers, &pending.chord, held.kept);

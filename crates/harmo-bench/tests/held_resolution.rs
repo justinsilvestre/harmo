@@ -54,7 +54,8 @@ fn a_chord_that_lacks_a_note_the_voices_move_to_is_not_proposed_on_the_beat() {
         let slices = slices_of(place.piece);
         let at = slice_at(&slices, place.beat);
         let chord = Chord::new(tpc_from_name(place.chord.0).unwrap(), place.chord.1);
-        let proposed = |holds: f32| rules(holds).chord.propose(&slices, at).contains(&chord);
+        let proposed =
+            |holds: f32| rules(holds).chord.propose(&slices, at).iter().any(|(offered, _)| *offered == chord);
         assert_eq!((proposed(0.0), proposed(1.0)), (true, false), "{} at {}", place.piece, place.beat);
     }
 }

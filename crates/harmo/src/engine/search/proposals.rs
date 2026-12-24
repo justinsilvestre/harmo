@@ -1,17 +1,24 @@
 //! The new readings that the search proposes for a segment opening on a slice.
 
-use crate::engine::key::hooks::HeldKey;
+use crate::engine::chord::rules::Proposers;
+use crate::engine::decision::{Decided, Reason, found};
+use crate::engine::key::hooks::Admitted;
 use crate::engine::model::{ChordSegment, Reading};
 use crate::engine::moment::Moment;
+use crate::engine::parents::opens::KeptOut;
 use crate::engine::ruleset::RuleSet;
+use crate::engine::search::listener::{fires, trace};
 use crate::engine::search::segment_extension::open_segment;
 use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
+use crate::theory::key::Key;
 
 /// A chord proposed for a segment opening on a slice.
 pub struct ProposedChord {
     pub chord: Chord,
+    /// The proposers that offer it.
+    pub by: Proposers,
     /// The chord segment that the chord opens on the slice.
     pub segment: ChordSegment,
 }
@@ -34,9 +41,26 @@ pub struct Proposals {
 
 /// Proposes chords for a segment opening on the moment's slice, in order and without repeats.
 pub fn propose_chords(moment: &Moment, rules: &RuleSet) -> Vec<ProposedChord> {
-    let propose = |chord| propose_chord(chord, moment, rules);
-    rules.chord.propose(moment.slices, moment.index).into_iter().map(propose).collect()
+    let proposed = rules.chord.propose(moment.slices, moment.index);
+    if fires::is_on() {
+        rules.chord.report_held_resolutions(moment.slices, moment.index, &proposed);
+    }
+    let propose = |(chord, by)| ProposedChord { chord, by, segment: open_segment(chord, moment, rules) };
+    proposed.into_iter().map(propose).collect()
 }
+
+/// Why a reading of a chord proposed is not considered: no interpretation holds a key from which it is admitted.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Unentered;
+
+impl Reason for Unentered {
+    fn rule(&self) -> &'static str {
+        KeptOut::NotAdmitted.rule()
+    }
+}
+
+/// Which readings of the chords proposed are considered.
+pub type Readings = Decided<Reading, Admitted, Unentered>;
 
 /// Proposes new readings of the proposed chords for a segment opening on the moment's slice: those that the
 /// admission hooks let open after some interpretation holding one of `held`.
@@ -44,25 +68,14 @@ pub fn propose(
     chords: Vec<ProposedChord>,
     moment: &Moment,
     rules: &RuleSet,
-    held: &[Option<HeldKey>],
+    held: &[Option<Key>],
 ) -> Proposals {
-    let open = |reading: Reading| opening(reading, &chords);
-    let admitted = |reading: &Reading| held.iter().any(|&key| rules.key.admits(key, reading));
+    let admits = |reading: &Reading| held.iter().find_map(|&key| rules.key.admits(key, reading));
     let all = readings(&chords, moment.slice(), rules);
-    if crate::engine::search::listener::trace::is_on() {
-        let proposed: Vec<Chord> = chords.iter().map(|c| c.chord).collect();
-        let (slices, index) = (moment.slices, moment.index);
-        let by = |chord: Chord| {
-            (rules.chord.proposers_of(slices, index, chord), rules.chord.unproposed(slices, index, chord))
-        };
-        crate::engine::search::listener::trace::proposed(moment, &proposed, &all, (&admitted, &by));
-    }
-    let openings: Vec<Opening> = all.into_iter().filter(admitted).map(open).collect();
+    let decided = Decided::each(all, |reading| found(admits(reading), || Unentered));
+    trace::proposed(moment, &chords, &decided, rules);
+    let openings = decided.kept.iter().map(|(reading, _)| opening(*reading, &chords)).collect();
     Proposals { chords, openings }
-}
-
-fn propose_chord(chord: Chord, moment: &Moment, rules: &RuleSet) -> ProposedChord {
-    ProposedChord { chord, segment: open_segment(chord, moment, rules) }
 }
 
 /// Returns every reading of a proposed chord in a proposed key that the interpreters allow,

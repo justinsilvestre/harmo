@@ -28,13 +28,27 @@ impl<T, K> Kept<T, K> {
         self.items.is_empty()
     }
 
+    pub fn as_slice(&self) -> &[(T, K)] {
+        &self.items
+    }
+
+    /// The items as a slice, whose order may change but none of which can leave.
+    pub fn as_mut_slice(&mut self) -> &mut [(T, K)] {
+        &mut self.items
+    }
+
     pub fn into_items(self) -> Vec<(T, K)> {
         self.items
     }
 
-    /// Changes what stands for each item, keeping its reason.
-    pub fn map<U>(self, mut change: impl FnMut(T) -> U) -> Kept<U, K> {
-        Kept { items: self.items.into_iter().map(|(item, why)| (change(item), why)).collect() }
+    /// Lets in another item, with the reason.
+    pub fn add(&mut self, item: T, why: K) {
+        self.items.push((item, why));
+    }
+
+    /// Replaces each item with what `f` makes of it, which is kept for the same reason.
+    pub fn map<U>(self, mut f: impl FnMut(T) -> U) -> Kept<U, K> {
+        Kept { items: self.items.into_iter().map(|(item, why)| (f(item), why)).collect() }
     }
 }
 
@@ -50,12 +64,18 @@ impl<T, K, D> Decided<T, K, D> {
     /// Decides each item: `Ok` keeps it and `Err` leaves it out.
     pub fn each(items: impl IntoIterator<Item = T>, mut decide: impl FnMut(&T) -> Result<K, D>) -> Self {
         let items = items.into_iter();
-        let mut kept = Vec::with_capacity(items.size_hint().0);
+        let count = items.size_hint().0;
+        let mut kept = Vec::with_capacity(count);
         let mut left_out = Vec::new();
         for item in items {
             match decide(&item) {
                 Ok(why) => kept.push((item, why)),
-                Err(why) => left_out.push((item, why)),
+                Err(why) => {
+                    if left_out.is_empty() {
+                        left_out.reserve_exact(count - kept.len().min(count));
+                    }
+                    left_out.push((item, why));
+                }
             }
         }
         Decided { kept: Kept { items: kept }, left_out }
@@ -87,6 +107,31 @@ pub fn fails<D: Reason>(failed: bool, why: impl FnOnce() -> D) -> Result<(), D> 
     #[cfg(test)]
     if switch::is_off(why.rule()) {
         return Ok(());
+    }
+    Err(why)
+}
+
+/// Gives `why` where a test found one.
+pub fn stops<D: Reason>(why: Option<D>) -> Result<(), D> {
+    why.map_or(Ok(()), |why| fails(true, || why))
+}
+
+/// Why a step lets something in, for a test that must find one.
+pub trait Passed {
+    /// Stands for the reason where a unit test has switched off the test that found none.
+    #[cfg(test)]
+    const SWITCHED_OFF: Self;
+}
+
+/// Gives the reason found for letting something in, or `why` it is kept out where none was found.
+pub fn found<K: Passed, D: Reason>(found: Option<K>, why: impl FnOnce() -> D) -> Result<K, D> {
+    if let Some(let_in) = found {
+        return Ok(let_in);
+    }
+    let why = why();
+    #[cfg(test)]
+    if switch::is_off(why.rule()) {
+        return Ok(K::SWITCHED_OFF);
     }
     Err(why)
 }

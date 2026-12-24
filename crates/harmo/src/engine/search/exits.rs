@@ -1,9 +1,7 @@
 //! What leaving each hypothesis held reads, and which of them a new segment opens after.
 
-use crate::engine::key::hooks::HeldKey;
-use crate::engine::model::{ChordHypothesisId, KeyHypothesisId, KeySegment, Reading};
+use crate::engine::model::{ChordHypothesisId, KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
-use crate::engine::ruleset::RuleSet;
 use crate::engine::search::proposals::Opening;
 use crate::memory::key::KeyMemory;
 use crate::theory::key::Key;
@@ -21,15 +19,15 @@ pub struct KeyExit {
     pub memory: Option<KeyMemory>,
     /// The key the hypothesis holds once its last segment closes, as admission hooks read it,
     /// or `None` at the start of the piece.
-    pub held: Option<HeldKey>,
+    pub held: Option<Key>,
     /// Other keys that admission hooks and the sign of a new key read as held: in the search that holds a
     /// listener state, the keys in play in the history's state (`Exits::read_keys_in_play`).
-    pub also_held: Vec<HeldKey>,
+    pub also_held: Vec<Key>,
 }
 
 impl KeyExit {
     /// The key the hypothesis holds, then each other key read as held.
-    pub fn keys_read(&self) -> impl Iterator<Item = Option<HeldKey>> + '_ {
+    pub fn keys_read(&self) -> impl Iterator<Item = Option<Key>> + '_ {
         std::iter::once(self.held).chain(self.also_held.iter().map(|&key| Some(key)))
     }
 }
@@ -37,14 +35,14 @@ impl KeyExit {
 /// The exits of every hypothesis held.
 pub struct Exits {
     pub keys: Vec<KeyExit>,
-    /// The exits grouped by what tests whether a sign brings a reading's key into play, found once needed.
-    pub sign_classes: std::sync::OnceLock<crate::engine::parents::by_state::SignClasses>,
+    /// The exits grouped by what the tests of a new reading's key read of them, found once needed.
+    pub key_classes: std::sync::OnceLock<crate::engine::parents::opens::KeyClasses>,
     /// For each exit in `keys`, what the test of a new chord's entry reads of its history, found once needed.
     pub entries: std::sync::OnceLock<Vec<crate::engine::search::listener::chord::EntryRead>>,
     /// The exits grouped by what the merge at an opening reads of them, found once needed.
     pub merge_classes: std::sync::OnceLock<crate::engine::parents::by_state::MergeClasses>,
-    /// What tests of a sign that the history alone settles have found, by exit and what they read of the opening.
-    pub settled_signs: crate::engine::parents::by_state::SettledSigns,
+    /// What the tests of a new reading's key that the history alone settles have found, by class and key.
+    pub settled_keys: crate::engine::parents::opens::SettledKeys,
     /// The notes heard from the slice up to the look-ahead, which the searches for a sign read.
     pub notes_ahead: crate::rules::key::sign::NotesAhead,
     /// The lines of the notes pending at the slice, which the tests of whether a chord may give way read.
@@ -72,10 +70,10 @@ impl Exits {
         }
         Exits {
             keys,
-            sign_classes: std::sync::OnceLock::new(),
+            key_classes: std::sync::OnceLock::new(),
             entries: std::sync::OnceLock::new(),
             merge_classes: std::sync::OnceLock::new(),
-            settled_signs: Default::default(),
+            settled_keys: Default::default(),
             notes_ahead: Default::default(),
             pending_lines: Default::default(),
             rehearing: Vec::new(),
@@ -94,8 +92,8 @@ impl Exits {
 
     /// Returns the keys that the exits' hypotheses hold, as admission hooks read them, without repeats:
     /// `None` alone at the start of the piece.
-    pub fn held_keys(&self) -> Vec<Option<HeldKey>> {
-        let mut keys: Vec<Option<HeldKey>> = Vec::new();
+    pub fn held_keys(&self) -> Vec<Option<Key>> {
+        let mut keys: Vec<Option<Key>> = Vec::new();
         for exit in &self.keys {
             for held in exit.keys_read() {
                 if !keys.contains(&held) {
@@ -113,24 +111,9 @@ impl Exits {
     pub fn read_keys_in_play(&mut self) {
         for exit in &mut self.keys {
             let Some(memory) = exit.memory else { continue };
-            let held_in = |key: Key| HeldKey { key, diatonic_heard: memory.held.diatonic_heard };
             let locals = memory.play.locals.keys();
-            exit.also_held = std::iter::once(memory.play.established).chain(locals).map(held_in).collect();
+            exit.also_held = std::iter::once(memory.play.established).chain(locals).collect();
         }
-    }
-
-    /// Reports whether the admission hooks let a reading open after the key, or another key, that an exit holds.
-    pub fn admits(&self, position: usize, reading: &Reading, rules: &RuleSet) -> bool {
-        self.keys[position].keys_read().any(|held| rules.key.admits(held, reading))
-    }
-}
-
-impl Exits {
-    /// Reports whether a new reading may open after the hypothesis of one exit: where it may open after the key
-    /// held and does not restate the last segment.
-    pub fn leads_in(&self, position: usize, opening: &Opening, rules: &RuleSet) -> bool {
-        self.admits(position, &opening.reading, rules)
-            && !restates(self.keys[position].segment.as_ref(), opening)
     }
 }
 
@@ -157,14 +140,9 @@ fn key_exit(moment: &Moment, hypothesis: KeyHypothesisId) -> KeyExit {
         chord_hypothesis: moment.layers.key.get(hypothesis).reads,
         segment: Some(segment),
         memory,
-        held: memory.map(held_key),
+        held: memory.map(|memory| memory.held.key),
         also_held: Vec::new(),
     }
-}
-
-/// Returns the key held in what a hypothesis remembers, as admission hooks read it.
-fn held_key(memory: KeyMemory) -> HeldKey {
-    HeldKey { key: memory.held.key, diatonic_heard: memory.held.diatonic_heard }
 }
 
 fn key_exit_from_start() -> KeyExit {

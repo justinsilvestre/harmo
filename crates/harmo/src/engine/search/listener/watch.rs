@@ -144,24 +144,22 @@ impl Watch {
     }
 }
 
-/// Counts, of the hypotheses `all`, those not in `kept`, under the fate `fate(h)`.
-pub fn dropped(
+/// Counts the hypotheses that a step left out, each given with the name of its fate.
+pub fn dropped<'a>(
     pending: &Pending,
     moment: &Moment,
-    all: &[PendingKeyHypothesis],
-    kept: &[PendingKeyHypothesis],
-    fate: &dyn Fn(&PendingKeyHypothesis) -> String,
+    left_out: impl Iterator<Item = (&'a PendingKeyHypothesis, String)>,
 ) {
     if !is_on() {
         return;
     }
-    let id = |h: &PendingKeyHypothesis| (h.parent, h.previous, h.reads, h.unit);
-    let kept: std::collections::HashSet<_> = kept.iter().map(id).collect();
+    let (hypotheses, fates): (Vec<PendingKeyHypothesis>, Vec<String>) =
+        left_out.map(|(h, fate)| (*h, fate)).unzip();
     with_watch(|w| {
-        for (target, matches) in w.matches(pending, moment, all) {
-            for (h, m) in all.iter().zip(matches) {
-                if let Some(m) = m.filter(|_| !kept.contains(&id(h))) {
-                    w.count(target, moment.index, m, &fate(h));
+        for (target, matches) in w.matches(pending, moment, &hypotheses) {
+            for (fate, m) in fates.iter().zip(matches) {
+                if let Some(m) = m {
+                    w.count(target, moment.index, m, fate);
                 }
             }
         }

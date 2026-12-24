@@ -4,6 +4,7 @@
 //! same chords leave play.
 
 use super::state::ListenerState;
+use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found};
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
 use crate::rules::key::opening::{opens_on_tonic, rules_out_at};
@@ -28,45 +29,129 @@ pub struct RuledOut {
     pub named_anew: usize,
 }
 
-/// Drops the opening readings that the slice's notes or a sign of another key rule out, given the keys that signs
-/// have settled the opening reading on so far, and adds those settled at the slice. Where the notes would rule out
-/// every hypothesis, the scale test is set aside, as the elimination model undoes such a step
-/// (Temperley 2001, p. 169). A sign is heard in the notes, not in one history: once a history's key is settled,
-/// every opening reading of that key is settled with it, and the opening readings of other keys leave play.
-pub fn rule_out(
-    mut stated: Vec<Stated>,
-    (slices, index): (&[Slice], usize),
-    settled: &mut Vec<Key>,
-) -> (Vec<Stated>, RuledOut) {
-    let slice = &slices[index];
-    let is_opening = |s: &Stated| s.1.0.play.opening;
-    let fits = |s: &Stated| !is_opening(s) || !rules_out_at(s.1.0.play.established, slices, index);
-    let undone = !stated.is_empty() && !stated.iter().any(fits);
-    for s in stated.iter_mut().filter(|s| s.1.1.opening && !s.1.0.play.opening) {
-        let key = s.1.0.play.established;
-        if !settled.contains(&key) {
-            settled.push(key);
+impl RuledOut {
+    /// Counts what the opening key ruled out, given whether the scale test was set aside.
+    pub fn by_opening(left_out: &[(Stated, OutOfOpening)], undone: bool) -> RuledOut {
+        let by_scale = left_out.iter().filter(|(_, why)| *why == OutOfOpening::OutsideScale).count();
+        RuledOut { by_scale, by_sign: left_out.len() - by_scale, undone, ..RuledOut::default() }
+    }
+}
+
+/// Why a hypothesis goes on by its opening key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum InOpening {
+    /// A sign has settled the key it holds.
+    Settled,
+    /// The scale of its opening key holds the notes of the slice.
+    ScaleHolds,
+    /// The music opened on the tonic of its opening key, so that a note outside the scale does not rule the key out.
+    OpenedOnTonic,
+    /// The notes would rule out the key of every hypothesis, so the scale test is set aside.
+    NoScaleHolds,
+    /// A unit test switched off the test that ruled the key out.
+    #[cfg(test)]
+    SwitchedOff,
+}
+
+impl Passed for InOpening {
+    #[cfg(test)]
+    const SWITCHED_OFF: InOpening = InOpening::SwitchedOff;
+}
+
+/// Why a hypothesis is dropped by its opening key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OutOfOpening {
+    /// A note of the slice lies outside the key's scale.
+    OutsideScale,
+    /// A sign settled the opening reading on another key.
+    SettledElsewhere,
+}
+
+impl Reason for OutOfOpening {
+    fn rule(&self) -> &'static str {
+        match self {
+            OutOfOpening::OutsideScale => "opening.scale",
+            OutOfOpening::SettledElsewhere => "opening.settled",
         }
     }
-    let mut ruled = RuledOut { undone, ..RuledOut::default() };
-    let mut kept = Vec::with_capacity(stated.len());
-    for mut s in stated {
-        let is_settled = settled.contains(&s.1.0.play.established);
-        if !undone && !fits(&s) && !opens_on_tonic(s.1.0.play.established, slices) {
-            ruled.by_scale += 1;
-            super::trace::note(&s.0, super::trace::Fate::OpeningScale);
-            super::trace::opening_out(s.1.0.play.established, slice);
-        } else if is_opening(&s) && !settled.is_empty() && !is_settled {
-            ruled.by_sign += 1;
-            super::trace::note(&s.0, super::trace::Fate::OpeningSettled);
+}
+
+/// The tests of the opening readings at a slice.
+pub struct OpeningTests<'a> {
+    slices: &'a [Slice],
+    index: usize,
+    /// The keys that signs have settled the opening reading on, up to the slice.
+    settled: &'a [Key],
+    /// Whether the notes would rule out the key of every hypothesis.
+    pub set_aside: bool,
+}
+
+impl<'a> OpeningTests<'a> {
+    /// Returns the tests to make of the hypotheses stated at a slice, given the keys that signs have settled the opening
+    /// reading on so far, to which it adds those settled at the slice. Where the notes would rule out every hypothesis,
+    /// the scale test is set aside, as the elimination model undoes such a step (Temperley 2001, p. 169). A sign is
+    /// heard in the notes, not in one history: once a history's key is settled, every opening reading of that key is
+    /// settled with it, and the opening readings of other keys leave play.
+    pub fn at<K>(
+        stated: &Kept<Stated, K>,
+        (slices, index): (&'a [Slice], usize),
+        settled: &'a mut Vec<Key>,
+    ) -> OpeningTests<'a> {
+        let plays = || stated.iter().map(|((_, (state, before)), _)| (state.play, before));
+        let fits = |play: KeyPlay| !play.opening || !rules_out_at(play.established, slices, index);
+        let set_aside = !stated.is_empty() && !plays().any(|(play, _)| fits(play));
+        for (play, _) in plays().filter(|(play, before)| before.opening && !play.opening) {
+            if !settled.contains(&play.established) {
+                settled.push(play.established);
+            }
+        }
+        OpeningTests { slices, index, settled, set_aside }
+    }
+
+    /// Drops the opening readings that the slice's notes or a sign of another key rule out, and marks those kept whose
+    /// key is settled as opening readings no longer.
+    pub fn rule_out<K>(&self, stated: Kept<Stated, K>) -> Decided<Stated, InOpening, OutOfOpening> {
+        let stated = stated.into_items().into_iter().map(|(stated, _)| stated);
+        let mut decided = Decided::each(stated, |s| self.test(&s.1.0.play));
+        for ((_, (state, before)), _) in decided.kept.as_mut_slice() {
+            state.play.opening &= !self.is_settled(state.play.established);
+            before.opening &= !self.is_settled(before.established);
+        }
+        decided
+    }
+
+    /// Returns every reason that drops a hypothesis by its opening key, in the order in which `rule_out` tests for them,
+    /// for the trace.
+    pub fn all_dropping(&self, (_, (state, _)): &Stated) -> Vec<OutOfOpening> {
+        let play = &state.play;
+        self.scale_holds(play).err().into_iter().chain(self.is_not_settled_elsewhere(play).err()).collect()
+    }
+
+    fn test(&self, play: &KeyPlay) -> Result<InOpening, OutOfOpening> {
+        let why = self.scale_holds(play)?;
+        self.is_not_settled_elsewhere(play)?;
+        Ok(why)
+    }
+
+    fn scale_holds(&self, play: &KeyPlay) -> Result<InOpening, OutOfOpening> {
+        let why = if !play.opening {
+            Some(InOpening::Settled)
+        } else if self.set_aside {
+            Some(InOpening::NoScaleHolds)
+        } else if !rules_out_at(play.established, self.slices, self.index) {
+            Some(InOpening::ScaleHolds)
         } else {
-            s.1.0.play.opening &= !is_settled;
-            s.1.1.opening &= !settled.contains(&s.1.1.established);
-            kept.push(s);
-        }
+            opens_on_tonic(play.established, self.slices).then_some(InOpening::OpenedOnTonic)
+        };
+        found(why, || OutOfOpening::OutsideScale)
     }
-    if kept.is_empty() {
-        return (Vec::new(), ruled);
+
+    fn is_not_settled_elsewhere(&self, play: &KeyPlay) -> Result<(), OutOfOpening> {
+        let elsewhere = play.opening && !self.settled.is_empty() && !self.is_settled(play.established);
+        fails(elsewhere, || OutOfOpening::SettledElsewhere)
     }
-    (kept, ruled)
+
+    fn is_settled(&self, key: Key) -> bool {
+        self.settled.contains(&key)
+    }
 }
