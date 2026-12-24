@@ -1,0 +1,28 @@
+L013: quartets-beethoven-ludwig-van-op018-no5-4, measure 64, time 256.125 (quarter notes from the start)
+judging point: time 264.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V43
+chord to judge: I6 in E (E major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no5-4 around 256.125
+--- expert (main)
+m62       248.50   E: V7 [BMm7]
+m63       249.50   E: I [EM]
+m63       251.50   E: IV6 [AM]
+m63       252.50   E: I64 [EM]
+m64       253.50   E: IV [AM]
+m64       254.50   E: I6 [EM]
+m64       255.50   E: V43 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m62 248.5: B2 A3 F#4
+  m62 249: D#4 [B2 A3]
+  m63 249.5: E4 G#4
+  m63 250.5: D#4 F#4
+  m63 251.5: C#4 E4 A4 A5
+  m63 252.5: B3 E4 G#4 G#5
+  m64 253.5: A3 E4 C#5 C#6
+  m64 254.5: G#3 E4 B4 B5
+  m64 255.5: F#3 B3 A4 D#6   <== the moment, at time 256.125, while these notes sound
+  m64 256.5: E3 B3 G#4 E6
+  m65 257.5: D#3 B#3 A4 F#6
+  m66 262.5: E6
+  m66 263.5: D#6   (last onset heard by the judging point)

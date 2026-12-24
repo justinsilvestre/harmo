@@ -1,0 +1,59 @@
+L035: quartets-beethoven-ludwig-van-op059-no2-2, measure 72, time 287.375 (quarter notes from the start)
+judging point: time 295.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V/ii
+chord to judge: V in F# (F-sharp major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-2 around 287.375
+--- expert (main)
+m71       280.00   E: ii6 [F#m]
+m72       284.00   E: bIII6 [GM]
+m72       286.00   E: V/ii [C#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m70 279.667: C#4 [C#6]
+  m71 280: A2 C#3 A3 F#4 [C#6]
+  m71 280.333: A2 C#3 A3 F#4 [C#6]
+  m71 280.667: A2 C#3 A3 F#4 [C#6]
+  m71 281: A2 C#3 A3 F#4 F#6
+  m71 281.333: A2 C#3 A3 F#4 C#6
+  m71 281.667: A2 C#3 A3 F#4 A5
+  m71 282: A2 C#3 A3 F#4 F#5
+  m71 282.333: A2 C#3 A3 F#4 C#5
+  m71 282.667: A2 C#3 A3 F#4 A4
+  m71 283: A2 C#3 A3 F#4
+  m71 283.333: A2 C#3 A3 C#4 F#4
+  m71 283.667: A2 C#3 A3 F#4
+  m72 284: B2 D3 G3 G4
+  m72 284.333: B2 B3 D4 [G3]
+  m72 284.667: B2 B3 D4 [G3]
+  m72 285: B2 B3 D4 [G3]
+  m72 285.333: B3 [B2 B3 D4]
+  m72 285.667: D4
+  m72 286: C#3 E#3
+  m72 286.333: C#3 [E#3]
+  m72 286.667: C#3 [E#3]
+  m72 287: C#3 E#4 [E#3]
+  m72 287.333: G#3 G#4 [C#3]   <== the moment, at time 287.375, while these notes sound
+  m72 287.667: C#4 C#5
+  m73 288: F#3 F#4
+  m73 288.333: A2 [F#3 F#4]
+  m73 288.667: A2 [F#3 F#4]
+  m73 289: A2 [F#3 F#4]
+  m73 289.333: A3 A4 [A2]
+  m73 289.667: C4 C5
+  m73 290: D#3 D#4
+  m73 290.333: B2 [D#3 D#4]
+  m73 290.667: B2 [D#3 D#4]
+  m73 291: B2 [D#3 D#4]
+  m73 291.333: F#3 F#4 [B2]
+  m73 291.667: B3 B4
+  m74 292: B2 C5
+  m74 292.333: A3 D#4 [B2 C5]
+  m74 292.667: G3 E4 [B2 C5]
+  m74 293: F#3 F#4 [B2 C5]
+  m74 293.333: C5 [B2 F#3 F#4]
+  m74 293.667: B4 [B2 F#3 F#4]
+  m74 294: C5 [B2 F#3 F#4]
+  m74 294.333: F#3 F#4 [B2 C5]
+  m74 294.667: E3 G4 [B2 C5]
+  m74 295: D#3 A4 [B2 C5]
+  m74 295.333: B2 C5 [D#3 A4]   (last onset heard by the judging point)

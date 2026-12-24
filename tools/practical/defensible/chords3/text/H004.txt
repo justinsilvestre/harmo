@@ -1,0 +1,27 @@
+H004: quartets-beethoven-ludwig-van-op018-no3-3, measure 156, time 468.625 (quarter notes from the start)
+judging point: time 476.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: viio/vi
+chord to judge: F# Mm7 65 (F-sharp dominant seventh, first inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no3-3 around 468.625
+--- expert (main)
+m155      463.00   D: I64 [DM]
+m156      466.00   D: V7 [AMm7]
+m156      468.00   D: viio/vi [A#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m154 461: F#2 [B3 D4 E4]
+  m154 462: G#2 [B3 D4 E4]
+  m155 463: A2 A3 F#4 [D4]
+  m155 464: G4 B4 [A2 A3]
+  m155 465: F#4 A4 [A2 A3]
+  m156 466: E4 G4 [A2 A3]
+  m156 467: D4 F#4 [A2 A3]
+  m156 468: A#2 A#3 C#4 E4   <== the moment, at time 468.625, while these notes sound
+  m157 469: B2 B3 D4 D5
+  m157 470: A#2 A#3 [D4 D5]
+  m157 471: B2 B3 [D4 D5]
+  m158 472: G#2 G#3 D4 D5 E5
+  m158 473: F#2 F#3 [D4 D5 E5]
+  m158 474: G#2 G#3 [D4 D5 E5]
+  m159 475: A2 A3 F#5 [D4 D5]
+  m159 476: G5 B5 [A2 A3]   (last onset heard by the judging point)

@@ -1,0 +1,93 @@
+[
+ {
+  "name": "H003",
+  "verdict": "doubtful",
+  "relation": "root G left out (upper part of the same dominant seventh)",
+  "confidence": "medium",
+  "reason": "B2 is the bass and B, D, F sound first, but the same broken chord runs on to G4 within the bar, so looking back the harmony is G7 over B rather than a B diminished triad."
+ },
+ {
+  "name": "H020",
+  "verdict": "wrong",
+  "relation": "different chord (dominant function, other bass)",
+  "confidence": "high",
+  "reason": "The moment has A3 C4 C5 Eb5: no F sounds, the bass is A, and Eb contradicts a plain F triad. The F2 belongs to the six-four of the beat before."
+ },
+ {
+  "name": "H019",
+  "verdict": "wrong",
+  "relation": "different chord (D major with its root left out and a C added)",
+  "confidence": "high",
+  "reason": "F#3 and A3 sound between D3 and D5 of a clear D major chord, and there is no C until the next bar, over G."
+ },
+ {
+  "name": "H014",
+  "verdict": "wrong",
+  "relation": "different chord (A in place of Bb)",
+  "confidence": "medium",
+  "reason": "The chord is G Bb C# E, with Bb struck again three times from 242.5; A5 is only a quick passing note in the run and Bb resolves to A only in the next bar."
+ },
+ {
+  "name": "H016",
+  "verdict": "wrong",
+  "relation": "different chord (A in place of the seventh G)",
+  "confidence": "high",
+  "reason": "The notes are E3 E4 G4 C#5: there is no A, and the sustained G does not belong to an A major triad."
+ },
+ {
+  "name": "H022",
+  "verdict": "wrong",
+  "relation": "root G left out, another bass",
+  "confidence": "medium",
+  "reason": "G3 and G5 open the bar and G3 returns at 35.5; B3 is an inner step of the broken G7 chord, so the root is G and not B."
+ },
+ {
+  "name": "H040",
+  "verdict": "plausible",
+  "relation": "root G added, same function and bass",
+  "confidence": "medium",
+  "reason": "D3 B3 F4 are held under a scale that reaches G5, and the next bar puts G2 under the same B D F, so the bar is readily heard looking back as G7 over D."
+ },
+ {
+  "name": "H005",
+  "verdict": "wrong",
+  "relation": "root D and seventh C added",
+  "confidence": "medium",
+  "reason": "Only A2, A4 and F#4 sound at the moment, after E4; neither D nor C, the root and the seventh of the named chord, is struck in the beat."
+ },
+ {
+  "name": "H007",
+  "verdict": "wrong",
+  "relation": "different chord (A in place of the seventh G)",
+  "confidence": "high",
+  "reason": "E4 G4 C#5 E5 has no A, and its G4 contradicts a plain A major triad."
+ },
+ {
+  "name": "H008",
+  "verdict": "wrong",
+  "relation": "different chord (dominant function, other bass)",
+  "confidence": "high",
+  "reason": "The bass has moved from F3 to Eb3, held for the whole bar with C5 and then A5; no F sounds, and Eb is not in an F major triad."
+ },
+ {
+  "name": "H031",
+  "verdict": "plausible",
+  "relation": "root D added, same function and bass",
+  "confidence": "medium",
+  "reason": "The octaves C F# A C continue the D major bar with D2 and D3 just before, so the two bars are readily heard as one broken D7, with C lowest here."
+ },
+ {
+  "name": "H034",
+  "verdict": "doubtful",
+  "relation": "root D added below the diminished triad",
+  "confidence": "medium",
+  "reason": "A3 C4 A4 C5 F#5 is a complete F# diminished triad over A with no D anywhere in the bar. A dominant seventh of G without its root can be argued from the resolution only."
+ },
+ {
+  "name": "H002",
+  "verdict": "doubtful",
+  "relation": "seventh left out, another inversion",
+  "confidence": "low",
+  "reason": "F4 is the bass from 490.5, and B, before and after, supports a B diminished harmony over F, but Ab4 is struck and held with it, so leaving out the seventh strains."
+ }
+]

@@ -1,0 +1,34 @@
+H008: variations-and-grounds-purcell-henry-sonata-z807, measure 118, time 351.875 (quarter notes from the start)
+judging point: time 359.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: viio64
+chord to judge: F M (F major triad, root position)
+
+=== variations-and-grounds-purcell-henry-sonata-z807 around 351.875
+--- expert (main)
+m115      344.00   F: vi [Dm]
+m116      345.00   F: viio6 [Ed]
+m117      348.00   F: I [FM]
+m117      349.00   F: vi6 [Dm]
+m117      350.00   Bb: V7 [FMm7]
+m118      351.00   Bb: viio64 [Ad]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m115 344: F5 [D3 A5]
+  m115 344.5: A5 [D3 F5]
+  m116 345: G3 F5 A5
+  m116 345.75: G5 Bb5 [G3]
+  m116 346: E5 G5 [G3]
+  m116 347.5: D5 F5 [G3]
+  m116 347.75: E5 G5 [G3]
+  m117 348: F3 F5 A5
+  m117 349: D5 [F3 A5]
+  m117 350: Eb5 [F3 A5]
+  m118 351: Eb3 C5   <== the moment, at time 351.875, while these notes sound
+  m118 352: A5 [Eb3 C5]
+  m118 353: Bb5 [Eb3 C5]
+  m119 354: D3 C5 F#5
+  m119 355: A4 F#5 [D3]
+  m119 355.5: C3 [A4 F#5]
+  m119 356: Bb2 Bb4 G5
+  m120 357: C3 F#4 A4
+  m120 358: D3 F#4 A4
+  m120 359.5: G4 [D3]   (last onset heard by the judging point)

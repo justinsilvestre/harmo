@@ -1,0 +1,42 @@
+J040: piano-sonatas-beethoven-ludwig-van-op010-no1-1, measure 228, time 681.625 (quarter notes from the start)
+judging point: time 689.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V65
+chord to judge: C M 6 (C major triad, first inversion)
+
+=== piano-sonatas-beethoven-ludwig-van-op010-no1-1 around 681.625
+--- expert (main)
+m226      675.00   F: V43 [CMm7]
+m227      678.00   F: V65 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m225 674: G3 [F6]
+  m225 674.5: C4 [F6]
+  m226 675: G3 E6
+  m226 675.5: C4 [E6]
+  m226 676: Bb3
+  m226 676.5: C4
+  m226 677: G3
+  m226 677.5: C4
+  m227 678: E3 C4
+  m227 678.5: C4 D4
+  m227 679: G3 E4
+  m227 679.5: C4 F4
+  m227 680: E3 G4
+  m227 680.5: C4 A4
+  m228 681: E3 Bb4
+  m228 681.5: C4 C5   <== the moment, at time 681.625, while these notes sound
+  m228 682: G3 D5
+  m228 682.5: C4 E5
+  m228 683: E3 F5
+  m228 683.5: C4 G5
+  m229 684: F3 Ab5
+  m229 684.5: C4 [Ab5]
+  m229 685: G3 [Ab5]
+  m229 685.5: C4 [Ab5]
+  m229 686: Ab3 [Ab5]
+  m229 686.5: C4 [Ab5]
+  m230 687: F3 [Ab5]
+  m230 687.5: C4 [Ab5]
+  m230 688: G3 G5
+  m230 688.5: C4 [G5]
+  m230 689: Ab3 F5
+  m230 689.5: C4 [F5]   (last onset heard by the judging point)

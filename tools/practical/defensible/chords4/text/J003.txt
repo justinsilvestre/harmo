@@ -1,0 +1,51 @@
+J003: quartets-beethoven-ludwig-van-op095-2, measure 13, time 25.375 (quarter notes from the start)
+judging point: time 33.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V
+chord to judge: A M 6 (A major triad, first inversion)
+
+=== quartets-beethoven-ludwig-van-op095-2 around 25.375
+--- expert (main)
+m9         17.50   D: I [DM]
+m10        18.00   D: V7 [AMm7]
+m10        19.00   D: #io [D#d]
+m10        19.50   D: V65 [AMm7]
+m11        20.00   D: I [DM]
+m11        21.00   D: viio43/V [G#dd7]
+m12        23.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 17.5: D4 F#4 D5
+  m10 18: A2 C#4 E4 E5
+  m10 18.5: E4 G4 [E5]
+  m10 18.75: C#5 [E4 G4]
+  m10 19: D#4 F#4 A4
+  m10 19.5: C#3 E4 G4 A4
+  m11 20: D3 D4 F#4 A4
+  m11 20.5: F#3 [D4 F#4 A4]
+  m11 21: D3 D4 F4 B4
+  m11 21.5: G#3 [D4 F4 B4]
+  m12 22: A2 [D4 F4 B4]
+  m12 22.5: G#3 [D4 F4 B4]
+  m12 23: A3 C#4 E4 A4
+  m12 23.5: A3
+  m13 24: A2 Bb3 E4 G4
+  m13 24.5: A3 [A2 E4 G4]
+  m13 25: C#4 [E4 G4]   <== the moment, at time 25.375, while these notes sound
+  m13 25.5: A3 [E4 G4]
+  m14 26: A2 Bb3 D4 F#4
+  m14 26.5: A3 [A2 D4 F#4]
+  m14 27: D4 [D4 F#4]
+  m14 27.5: F#3 A3 D4 D5
+  m15 28: E3 G3 C#5
+  m15 28.5: A3 G4 [E3 C#5]
+  m15 29: D3 F#3 D5
+  m15 29.5: A3 F#4 [D3 D5]
+  m16 30: C#3 E3 E4 F#5
+  m16 30.5: A3 E5 [E4]
+  m16 31: A3 [E5]
+  m16 31.25: D5 [A3]
+  m16 31.375: C#5 [A3]
+  m16 31.5: A3 B4
+  m16 31.75: A4 [A3]
+  m17 32: E3 G3 C#4 Bb4
+  m17 32.5: A3 A4 [E3 C#4]
+  m17 33: G3 Bb4 C#5 [E3]   (last onset heard by the judging point)

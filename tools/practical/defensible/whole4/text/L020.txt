@@ -1,0 +1,76 @@
+L020: quartets-beethoven-ludwig-van-op018-no4-2, measure 76, time 112.75 (quarter notes from the start)
+judging point: time 120.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V6
+chord to judge: vi7 in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-2 around 112.75
+--- expert (main)
+m71       105.00   G: I [GM]
+m72       106.50   G: V7 [DMm7]
+m73       108.00   G: I64 [GM]
+m74       109.50   G: V7 [DMm7]
+m75       111.00   G: I [GM]
+m76       112.50   G: V6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m70 104.75: F#4 A4 [D5]
+  m71 105: G4 B4 D5
+  m71 105.25: D6 [G4 B4]
+  m71 105.5: C6 [G4 B4]
+  m71 105.75: B5 [G4 B4]
+  m71 106: A5
+  m71 106.25: G5
+  m72 106.5: D2 D3 C4 F#5
+  m72 106.75: E5 [D2 D3 C4]
+  m72 107: D2 D3 C4 D5
+  m72 107.25: C5 [D2 D3 C4]
+  m72 107.5: D2 D3 C4 B4
+  m72 107.75: A4 [D2 D3 C4]
+  m73 108: D2 D3 B3 G4
+  m73 108.25: A4 [D2 D3 B3]
+  m73 108.5: G3 B4 [D2 D3]
+  m73 108.75: A3 C5 [D2 D3]
+  m73 109: B3 D5 [D2 D3]
+  m73 109.25: C4 E5 [D2 D3]
+  m74 109.5: D3 C4 D4 F#5
+  m74 109.75: E4 G5 [D3 C4]
+  m74 110: D3 C4 F#4 A5
+  m74 110.25: G4 B5 [D3 C4]
+  m74 110.5: D3 C4 A4 C6
+  m74 110.75: F#4 A5 [D3 C4]
+  m75 111: G3 B3 G4 B5
+  m75 111.25: D4 [B3 G4 B5]
+  m75 111.5: C4 [G4 B5]
+  m75 111.75: B3 D5 [G4 B5]
+  m75 112: A3 C5
+  m75 112.25: G3 B4
+  m76 112.5: F#3 A4 D5 D6
+  m76 112.75: E3 G4 [D5 D6]   <== the moment
+  m76 113: D3 F#4 D5 D6
+  m76 113.25: C3 E4 [D5 D6]
+  m76 113.5: B2 D4 D5 D6
+  m76 113.75: A2 C4 [D5 D6]
+  m77 114: G2 B3 D5 D6
+  m77 114.25: D3 [B3 D5 D6]
+  m77 114.5: B2 [D5 D6]
+  m77 114.75: G2 G4 B4 D6
+  m77 115: D3 A4 C5 F#6
+  m77 115.25: D2 A4 C5 D6
+  m78 115.5: G2 G4 B4 G6
+  m78 115.75: D3 [G4 B4 G6]
+  m78 116: B2
+  m78 116.25: G2 G4 B4 D6
+  m78 116.5: D3 A4 C5 F#6
+  m78 116.75: D2 A4 C5 D6
+  m79 117: G2 G4 B4 G6
+  m79 117.25: B2 G4 B4 D6
+  m79 117.5: D3 A4 C5 F#6
+  m79 117.75: D2 A4 C5 D6
+  m79 118: G2 G4 B4 G6
+  m79 118.25: B2 G4 B4 D6
+  m80 118.5: D3 A4 C5 F#6
+  m80 118.75: D2 A4 C5 D6
+  m80 119: G2 G4 B4 G6
+  m80 119.25: B2 G4 B4 D6
+  m80 119.5: D3 A4 C5 F#6
+  m80 119.75: D2 A4 C5 D6
+  m81 120: G2 G4 B4 G6   (last onset heard by the judging point)

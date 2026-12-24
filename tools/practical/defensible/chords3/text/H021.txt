@@ -1,0 +1,43 @@
+H021: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung, measure 107, time 350.5 (quarter notes from the start)
+judging point: time 358.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V65
+chord to judge: B d (B diminished triad, root position)
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-02-kriegers-ahnung around 350.5
+--- expert (main)
+m105      344.00   c: iiø2 [Ddm7]
+m106      347.00   c: V65 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m104 342.5: D2 D3 F5
+  m104 343: D4 F4 [D2 D3 F5]
+  m104 343.5: A3 [F5]
+  m105 344: C2 C3 [F5]
+  m105 344.5: D4 F4 [C2 C3 F5]
+  m105 345: Ab3 [F5]
+  m105 345.5: C2 C3 [F5]
+  m105 346: D4 F4 [C2 C3 F5]
+  m105 346.5: Ab3 E5
+  m106 347: B1 B2 E5
+  m106 347.5: D4 F4 [B1 B2 E5]
+  m106 348: G3 [E5]
+  m106 348.5: B1 B2 D5
+  m106 349: D4 F4 [B1 B2 D5]
+  m106 349.5: G3
+  m107 350: B1 B2
+  m107 350.5: D4 F4 [B1 B2]   <== the moment
+  m107 351: G3
+  m107 351.5: B1 B2 D5
+  m107 352: D4 F4 [B1 B2 D5]
+  m107 352.5: G3 [D5]
+  m108 353: C2 C3 Eb5
+  m108 353.5: C4 Eb4 [C2 C3 Eb5]
+  m108 354: G3 [Eb5]
+  m108 354.5: Ab1 Ab2 C5
+  m108 355: C4 Eb4 [Ab1 Ab2 C5]
+  m108 355.5: Ab3
+  m109 356: Db2 Db3 F5
+  m109 356.5: Ab3 Bb3 F4 [Db2 Db3 F5]
+  m109 357: F3 [F5]
+  m109 357.5: Eb2 [F5]
+  m109 358: G3 Db4 Eb4 [Eb2 F5]
+  m109 358.5: Eb3 Db5   (last onset heard by the judging point)

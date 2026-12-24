@@ -1,0 +1,56 @@
+L027: piano-sonatas-beethoven-ludwig-van-op053-1, measure 204, time 814.875 (quarter notes from the start)
+judging point: time 822.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio7/vi
+chord to judge: viio7 in a (A minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op053-1 around 814.875
+--- expert (main)
+m203      808.00   C: I [CM]
+m204      814.00   C: viio7/vi [G#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m202 807: B4 [G2 D3 F3 D4 F4]
+  m203 808: C3 E3 C4 E4 C5
+  m203 808.333: D5 [C3 E3]
+  m203 808.667: E5 [C3 E3 D5]
+  m203 809: F5
+  m203 809.333: G5
+  m203 809.667: A5 [G5]
+  m203 810: Bb5
+  m203 810.333: B5
+  m203 810.667: C6 [B5]
+  m203 811: C#6
+  m203 811.333: D6
+  m203 811.667: D#6 [D6]
+  m204 812: C5 E5 C6 E6
+  m204 812.333: D#6 [C5 E5 C6]
+  m204 812.667: E6 [C5 E5 C6 D#6]
+  m204 813: F6 [C5 E5 C6]
+  m204 813.333: D#6 [C5 E5 C6]
+  m204 813.667: E6 [C5 E5 C6 D#6]
+  m204 814: G#4 B4 D5 F5 B5
+  m204 814.333: E6 [G#4 B4 D5 F5 B5]
+  m204 814.667: D6 [G#4 B4 D5 F5 B5 E6]   <== the moment, at time 814.875, while these notes sound
+  m204 815: A4 C5 E5 A5
+  m204 815.333: D6 [A4 C5 E5 A5]
+  m204 815.667: C6 [A4 C5 E5 A5 D6]
+  m205 816: E4 G#4 B4 D5 G#5
+  m205 816.333: A#5 [E4 G#4 B4 D5 G#5]
+  m205 816.667: B5 [E4 G#4 B4 D5 G#5 A#5]
+  m205 817: C6 [E4 G#4 B4 D5 G#5]
+  m205 817.333: A#5 [E4 G#4 B4 D5 G#5]
+  m205 817.667: B5 [E4 G#4 B4 D5 G#5 A#5]
+  m205 818: F4 A4 C5 F5
+  m205 818.333: G#5 [F4 A4 C5 F5]
+  m205 818.667: A5 [F4 A4 C5 F5 G#5]
+  m205 819: B5 [F4 A4 C5 F5]
+  m205 819.333: G#5 [F4 A4 C5 F5]
+  m205 819.667: A5 [F4 A4 C5 F5 G#5]
+  m206 820: D4 F4 G4 B4 F5
+  m206 820.333: A#5 [D4 F4 G4 B4 F5]
+  m206 820.667: B5 [D4 F4 G4 B4 F5 A#5]
+  m206 821: C6 [D4 F4 G4 B4 F5]
+  m206 821.333: A#5 [D4 F4 G4 B4 F5]
+  m206 821.667: B5 [D4 F4 G4 B4 F5 A#5]
+  m206 822: E4 G4 C5 G5
+  m206 822.333: D6 [E4 G4 C5 G5]
+  m206 822.667: C6 [E4 G4 C5 G5 D6]   (last onset heard by the judging point)

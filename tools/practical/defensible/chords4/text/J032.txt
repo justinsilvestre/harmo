@@ -1,0 +1,26 @@
+J032: early-choral-bach-johann-sebastian-chorales-257, measure 7, time 21.25 (quarter notes from the start)
+judging point: time 29.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio6
+chord to judge: C Mm7 43 (C dominant seventh, second inversion)
+
+=== early-choral-bach-johann-sebastian-chorales-257 around 21.25
+--- expert (main)
+m5         15.00   F: V6 [CM]
+m6         16.00   F: I [FM]
+m6         18.00   F: I6 [FM]
+m7         19.00   F: ii7 [Gmm7]
+m7         21.00   F: viio6 [Ed]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m5 15: E3 C4 G4 C5
+  m6 16: F3 C4 F4 A4
+  m6 17: G3 G4 [C4 F4]
+  m6 18: A3 C4 F4
+  m7 19: G3 D4 F4 Bb4
+  m7 20: C4 E4 [G3 Bb4]
+  m7 20.5: D4 [G3 C4 Bb4]
+  m7 21: Bb3 E4 [G3 Bb4]   <== the moment, at time 21.25, while these notes sound
+  m8 22: F3 C4 F4 A4
+  m8 24: D3 D4 F#4 A4
+  m9 25: G3 D4 G4 Bb4
+  m9 27: Eb3 Eb4 G4 Bb4
+  m10 28: C3 A3 Eb4 C5   (last onset heard by the judging point)

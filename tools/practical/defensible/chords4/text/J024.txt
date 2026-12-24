@@ -1,0 +1,32 @@
+J024: quartets-beethoven-ludwig-van-op132-4, measure 38, time 151 (quarter notes from the start)
+judging point: time 159 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: viio6
+chord to judge: A Mm7 43 (A dominant seventh, second inversion)
+
+=== quartets-beethoven-ludwig-van-op132-4 around 151
+--- expert (main)
+m37       144.00   d: i [Dm]
+m38       148.00   d: V43 [AMm7]
+m38       150.00   d: viio6 [C#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 143: A4
+  m36 143.5: E4
+  m37 144: G4
+  m37 145: D3 A3 F4
+  m37 146: D3 A3 F4 D5
+  m37 147.5: D5
+  m38 148: D5
+  m38 149: E3 A3 G4 C#5
+  m38 150: E3 C#4 G5   <== the moment, at time 151, while these notes sound
+  m38 151.5: E5
+  m39 152: E5
+  m39 153: F3 A4 D5
+  m39 154: F3 D4 A5
+  m39 155: G#2 B3 D4 D5 D6 F6
+  m40 156: G#3 B3 D4 D5 D6 [F6]
+  m40 156.5: D6
+  m40 157: C6
+  m40 157.5: B5
+  m40 158: A5
+  m40 158.5: G#5
+  m40 159: F5   (last onset heard by the judging point)

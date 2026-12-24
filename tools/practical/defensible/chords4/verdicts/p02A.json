@@ -1,0 +1,100 @@
+[
+ {
+  "name": "J002",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "Root and bass Bb2 are right, but Ab is struck in several voices on the beat at 970, recurs in the arpeggio and is the very note struck at the moment, so the seventh is a full chord member."
+ },
+ {
+  "name": "J020",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "G4 Db5 E5 with Bb form the diminished seventh, but the bass is Bb3 on the beat and again before A3; Db4 is the lowest note for only half a beat off the beat, and C4 is passing at the moment."
+ },
+ {
+  "name": "J016",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "B5 is a very short passing note in the run C6 B5 A5 G5 over a C-E-G arpeggio; the harmony is a plain C major triad."
+ },
+ {
+  "name": "J017",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "Bb1, D4 and F4 sound at the moment itself, but Ab3 is struck on every other beat of the same unchanging arpeggio, so the seventh belongs to the harmony of the bar."
+ },
+ {
+  "name": "J028",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Over the held C#2 the notes are F#3 B#3 D#4 A5, a diminished seventh on B#; neither E# nor G# sounds until 467."
+ },
+ {
+  "name": "J029",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "The left hand breaks B3 F#4 D4 B3, so B3 on the downbeat is heard as the bass; F#4 is an upper note of the figure, off the beat."
+ },
+ {
+  "name": "J001",
+  "verdict": "doubtful",
+  "relation": "dominant root and seventh chord supplied (V43 for viio6)",
+  "confidence": "medium",
+  "reason": "G2 Bb3 G4 E5 contain no C; the tenor C4 has just moved to Bb3 and C does not return before the harmony goes on to Bb, so the root is only implied."
+ },
+ {
+  "name": "J007",
+  "verdict": "plausible",
+  "relation": "seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "B3 E4 G#4 is held through both beats while the bass moves D3 F3 E3 D3 to C3; D3 on the downbeat and again just before C3 frames the span as an E7 in third inversion resolving to A minor over C."
+ },
+ {
+  "name": "J037",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "F3 on the downbeat is the last bass note heard, and the run A4 G4 F4 E4 D4 settles on D before the D7 at 248, so D minor over F is a reasonable hearing."
+ },
+ {
+  "name": "J003",
+  "verdict": "wrong",
+  "relation": "another inversion, seventh left out",
+  "confidence": "medium",
+  "reason": "The cello breaks A2 A3 C#4 A3, so A is the bass and C#4 an upper note of the figure; G4 is also held through the whole bar, against a plain triad."
+ },
+ {
+  "name": "J036",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "Root and bass Ab2 are right, but Gb3 is struck on the downbeat, struck again at 137 and held through the moment, so the seventh is plainly part of the chord."
+ },
+ {
+  "name": "J030",
+  "verdict": "wrong",
+  "relation": "dominant root left out, different chord",
+  "confidence": "medium",
+  "reason": "At the moment Bb2 Bb3 D4 G4 sound with no E, which has moved on to D4; if the beat's E4 is counted, its bass C3 must be too, giving C7 and not E diminished."
+ },
+ {
+  "name": "J033",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "The left hand repeats C3 E3 G3 C4, so C3 on each beat is the bass; G3 is a brief upper note of the arpeggio, off the beat."
+ },
+ {
+  "name": "J005",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "The left hand alternates Db4 on the beat with F4 off it, so Db4 is heard as the bass and F4 as the upper note of the figure."
+ }
+]

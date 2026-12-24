@@ -1,0 +1,100 @@
+[
+ {
+  "name": "J038",
+  "verdict": "doubtful",
+  "relation": "another inversion, seventh left out",
+  "confidence": "medium",
+  "reason": "The harmony is F# major (E arrives only at 838.5), but the left hand rocks F#4-A#4 from an F#4 on the downbeat; A#4 is the lowest note only off the beat, as an upper chord note of the figure."
+ },
+ {
+  "name": "J026",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "G3 is struck on the downbeat as the goal of the bass line Bb3-Ab3-G3 and leads on to F3; no Eb sounds beneath it in the bar."
+ },
+ {
+  "name": "J035",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "C3 is held throughout, with C E G struck at the start of the bar; the inner line C-B-Bb-A-G passes chromatically, so the Bb and the A can both be heard as passing over a C major chord."
+ },
+ {
+  "name": "J014",
+  "verdict": "wrong",
+  "relation": "root of the experts' chord left out",
+  "confidence": "medium",
+  "reason": "The accompaniment strikes E4 with G#3 before and with B3 just after the moment, so E belongs to the harmony; the melody C#5-D5 over it gives E7, not G# diminished."
+ },
+ {
+  "name": "J018",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "Only B and D sound (B3 D4 B4 D5), with no F to make a diminished triad; after the long G major chord and between A minor chords the bare third is heard as G major over B."
+ },
+ {
+  "name": "J032",
+  "verdict": "plausible",
+  "relation": "root added (dominant seventh for the leading-tone triad)",
+  "confidence": "high",
+  "reason": "G3 is held and C4 E4 Bb4 sound over it on the beat before, so the C moving to Bb3 leaves one C7 over G for the span."
+ },
+ {
+  "name": "J010",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the leading-tone triad)",
+  "confidence": "medium",
+  "reason": "The notes are B2 D4 G#4 D5 with no E at the moment or in the B minor chord before it; the dominant function is clear, but the root E must be imagined."
+ },
+ {
+  "name": "J027",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "low",
+  "reason": "D3 is the bass on the downbeat and the notes at the moment are only F3 D4 Bb4 F5, a plain Bb triad; Ab sounds on the beats on either side, so the seventh is easily heard too."
+ },
+ {
+  "name": "J023",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the leading-tone triad)",
+  "confidence": "medium",
+  "reason": "The notes are C#3 E4 A#4 C#5, and F#4 stops just as they sound; an F#7 can be argued from the dominant function and the earlier F#7, but its root is absent."
+ },
+ {
+  "name": "J019",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "C4 is the bass, but Bb4 sounds at the moment and is struck again at 244.25, so the seventh is a regular part of the accompaniment and not a passing note."
+ },
+ {
+  "name": "J012",
+  "verdict": "plausible",
+  "relation": "different chord (relative major of the experts' chord, same bass)",
+  "confidence": "medium",
+  "reason": "Eb2 G3 G4 and Eb5 sound with no C; C6 comes only later in the bar as an offbeat beside D6, so Eb major over its own root is a reasonable hearing even without Bb."
+ },
+ {
+  "name": "J025",
+  "verdict": "plausible",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "C#3 sounds alone and is held while A3, then B3 and G3 enter above it, so by the judging point the span makes an A7 over C#."
+ },
+ {
+  "name": "J009",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "Bb1 and Bb2 on the downbeat are the bass of the bar's broken chord and lead to Eb2; D4 is an inner note, lowest at the moment only because the arpeggio has risen above it."
+ },
+ {
+  "name": "J008",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "G3 with its lower neighbour F#3 is the lowest note at the moment, and the G7 arpeggio runs down to a repeated G2 at 633, so root position is natural."
+ }
+]

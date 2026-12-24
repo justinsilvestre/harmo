@@ -1,0 +1,25 @@
+L006: early-choral-monteverdi-claudio-madrigals-book-3-02, measure 9, time 32.5 (quarter notes from the start)
+judging point: time 40.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+chord to judge: i7 in a (A minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-02 around 32.5
+--- expert (main)
+m8         28.00   a: V [EM]
+m8         31.00   a: V7 [EMm7]
+m9         32.00   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 26: B4 [F4 A4]
+  m7 27: A4 [F4 A4]
+  m8 28: E4 G#4 B4
+  m8 30: G#4 E5 [B4]
+  m8 31: D5 [G#4 B4]
+  m9 32: A4 C5   <== the moment, at time 32.5, while these notes sound
+  m9 33: G4 B4 [C5]
+  m9 34: F4 B4 C5
+  m9 35: A4 [F4 C5]
+  m10 36: D4 B4 D5
+  m10 37: D4 A4 C5
+  m10 38: E4 B4 [A4]
+  m10 39: G#4 [E4 B4]
+  m11 40: A4   (last onset heard by the judging point)

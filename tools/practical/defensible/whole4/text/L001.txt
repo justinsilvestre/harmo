@@ -1,0 +1,64 @@
+L001: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne, measure 104, time 309 (quarter notes from the start)
+judging point: time 317 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g#: V6
+chord to judge: V65 in g# (G-sharp minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne around 309
+--- expert (main)
+m102      303.00   g#: V6 [D#M]
+m102      305.00   g#: V65 [D#Mm7]
+m103      306.00   g#: I? [G#other]
+m103      308.00   g#: i [G#m]
+m104      309.00   g#: V6 [D#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m101 301: F##1 D#4
+  m101 301.333: D#2 A#3
+  m101 301.667: F##2 D#3
+  m101 302: F##1 D#4
+  m101 302.333: D#2 A#3
+  m101 302.667: F##2 D#3
+  m102 303: F##1 E4 C#5
+  m102 303.333: D#2 A#3 [C#5]
+  m102 303.667: F##2 E3 [C#5]
+  m102 304: F##1 D#4 D#5
+  m102 304.333: D#2 A#3 [D#5]
+  m102 304.667: F##2 D#3 [D#5]
+  m102 305: F##1 C#4 E5
+  m102 305.333: D#2 A#3 [E5]
+  m102 305.667: F##2 C#3 [E5]
+  m103 306: G#1 C#4 E5
+  m103 306.333: D#2 A#3 [E5]
+  m103 306.667: G#2 C#3 [E5]
+  m103 307: G#1 C#4 [E5]
+  m103 307.333: D#2 A#3 [E5]
+  m103 307.5: D#5 [D#2 A#3]
+  m103 307.667: G#2 C#3 [D#5]
+  m103 308: G#1 D#4 D#5
+  m103 308.333: D#2 B3 [D#5]
+  m103 308.667: G#2 D#3 [D#5]
+  m104 309: F##1 E4 C#5   <== the moment
+  m104 309.333: D#2 A#3 [C#5]
+  m104 309.667: F##2 E3 [C#5]
+  m104 310: F##1 D#4 D#5
+  m104 310.333: D#2 A#3 [D#5]
+  m104 310.667: F##2 D#3 [D#5]
+  m104 311: F##1 C#4 E5
+  m104 311.333: D#2 A#3 [E5]
+  m104 311.667: F##2 C#3 [E5]
+  m105 312: G#1 C#4 E5
+  m105 312.333: D#2 A#3 [E5]
+  m105 312.667: G#2 C#3 [E5]
+  m105 313: G#1 C#4 [E5]
+  m105 313.333: D#2 A#3 [E5]
+  m105 313.5: D#5 [D#2 A#3]
+  m105 313.667: G#2 C#3 [D#5]
+  m105 314: G#1 D#4 D#5
+  m105 314.333: D#2 B3 [D#5]
+  m105 314.667: G#2 D#3 [D#5]
+  m106 315: G#1 D#4 B#4
+  m106 315.333: D#2 G#3 [B#4]
+  m106 315.667: G#2 F#3 [B#4]
+  m106 316: G#1 C#4 C#5
+  m106 316.333: E2 G#3 [C#5]
+  m106 316.667: G#2 E3 [C#5]
+  m106 317: G#1 B#3 F#5   (last onset heard by the judging point)

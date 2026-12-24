@@ -1,0 +1,86 @@
+[
+ {
+  "name": "J040",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "high",
+  "reason": "The left hand gives only E3, C4 and G3 through mm. 227-228, with E in the bass; Bb4 occurs only once, as a step in the rising scale, so C major over E is a fair hearing."
+ },
+ {
+  "name": "J034",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "The harmony is E7, but the bass line is B3-G#3-B3; E4 is the repeated offbeat inner note of the accompaniment above it, not the bass."
+ },
+ {
+  "name": "J022",
+  "verdict": "doubtful",
+  "relation": "root left out (upper three notes of the same dominant seventh)",
+  "confidence": "medium",
+  "reason": "F3 is the bass and B and F sound first, but G3 is struck half a beat later as part of the broken chord, making the beat G7 over F rather than a bare B diminished triad."
+ },
+ {
+  "name": "J006",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "high",
+  "reason": "At the moment C3, G3, E4 and C5 sound, a complete C major triad in root position; the Bb3 of the first half of the beat has already moved to G3."
+ },
+ {
+  "name": "J024",
+  "verdict": "plausible",
+  "relation": "root added (dominant seventh for leading-tone triad), same bass",
+  "confidence": "high",
+  "reason": "E3, C#4 and G5 continue the chord E3-A3-G4-C#5 struck a beat earlier over the same bass, so the A is easily heard as still belonging to the harmony."
+ },
+ {
+  "name": "J004",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "Eb4 is the lowest note under A4 at the moment, after C4 on the beat, and it leads down to D4; the bass moves between members of A-C-Eb."
+ },
+ {
+  "name": "J021",
+  "verdict": "wrong",
+  "relation": "root added (dominant seventh for leading-tone triad), same bass",
+  "confidence": "medium",
+  "reason": "The chord is D3, F3, D4 and B4, struck twice with no G in it or in the beat before; G arrives only with the C major chord that follows."
+ },
+ {
+  "name": "J031",
+  "verdict": "plausible",
+  "relation": "root added (dominant seventh for leading-tone triad), same bass",
+  "confidence": "high",
+  "reason": "D3 is struck on the downbeat with C4 and F#4, then A3 takes the bass under C4 and F#4; together the bar is D7, with A as the bass of this beat."
+ },
+ {
+  "name": "J015",
+  "verdict": "wrong",
+  "relation": "root added (dominant seventh for leading-tone triad), different chord",
+  "confidence": "medium",
+  "reason": "The bar has A, B, C, D and Eb in octaves but no F, and B and D sound at the moment itself; the F of F7 has no support in the notes of this bar."
+ },
+ {
+  "name": "J039",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "B4 sounds alone, but briefly and off the beat within a descending run after the low G1-G2; most would hear it as a melody note over a G bass."
+ },
+ {
+  "name": "J013",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "G7 is held above, but F2 is one sixteenth in a long descending bass scale that runs on to D2, so it is hard to hear it as the bass of the harmony."
+ },
+ {
+  "name": "J011",
+  "verdict": "doubtful",
+  "relation": "seventh added, another inversion",
+  "confidence": "high",
+  "reason": "G#3 falls off the beat as a passing note between A3 and F#3 under a held A major triad; most would not hear it as a chord seventh in the bass."
+ }
+]

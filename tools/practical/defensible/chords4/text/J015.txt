@@ -1,0 +1,47 @@
+J015: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 181, time 541.5 (quarter notes from the start)
+judging point: time 549.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio/VII | c: viio/VII
+chord to judge: F Mm7 65 (F dominant seventh, first inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 541.5
+--- expert (main)
+m179      533.98   c: vii [Bbm]
+m180      536.98   c: iv [Fm]
+m181      539.98   c: viio/VII [Ad]
+--- expert (B)
+m179      533.98   c: vii [Bbm]
+m180      536.98   c: iv [Fm]
+m181      539.98   c: viio/VII [Ad]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m179 533.975: Db2 Db3 Bb3 Bb4
+  m179 534.475: C4 C5 [Db2 Db3]
+  m179 534.975: Bb1 Bb2 Db4 Db5
+  m179 535.475: C2 C3 Eb4 Eb5
+  m179 535.975: Db2 Db3 F4 F5
+  m179 536.475: Eb2 Eb3 [F4 F5]
+  m180 536.975: F2 F3 F4 F5
+  m180 537.475: G4 G5 [F2 F3]
+  m180 537.975: F2 F3 Ab4 Ab5
+  m180 538.475: G2 G3 Bb4 Bb5
+  m180 538.975: Ab2 Ab3 C5 C6
+  m180 539.475: Bb2 Bb3 [C5 C6]
+  m181 539.975: C3 C4 A4 A5
+  m181 540.475: B4 B5 [C3 C4]
+  m181 540.975: A2 A3 C5 C6
+  m181 541.475: B2 B3 D5 D6   <== the moment, at time 541.5, while these notes sound
+  m181 541.975: C3 C4 Eb5 Eb6
+  m181 542.475: D3 D4 [Eb5 Eb6]
+  m182 542.975: Eb3 Eb4 B4 B5
+  m182 543.475: C5 C6 [Eb3 Eb4]
+  m182 543.975: B2 B3 D5 D6
+  m182 544.475: C3 C4 Eb5 Eb6
+  m182 544.975: D3 D4 F5 F6
+  m182 545.475: Eb3 Eb4 G5 G6
+  m183 545.975: F3 F4 Ab5 Ab6
+  m183 546.475: G3 G4 [Ab5 Ab6]
+  m183 546.975: Ab3 Ab4 [Ab5 Ab6]
+  m183 547.475: G5 G6 [Ab3 Ab4]
+  m183 547.975: F5 F6 [Ab3 Ab4]
+  m183 548.475: G3 G4 Eb5 Eb6
+  m184 548.975: F3 F4 D5 D6
+  m184 549.475: Eb3 Eb4 C5 C6   (last onset heard by the judging point)

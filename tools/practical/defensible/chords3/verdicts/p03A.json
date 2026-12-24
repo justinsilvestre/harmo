@@ -1,0 +1,93 @@
+[
+ {
+  "name": "H015",
+  "verdict": "wrong",
+  "relation": "different chord (shared F# and A, root absent)",
+  "confidence": "medium",
+  "reason": "The notes are A2 C4 F#4 A4: no D sounds, and C4 is held through the beat, so a plain D major triad does not fit what is there."
+ },
+ {
+  "name": "H026",
+  "verdict": "wrong",
+  "relation": "different chord (root of the dominant seventh left out)",
+  "confidence": "medium",
+  "reason": "The accompaniment repeats F3 Ab3 Bb3 in every triplet, so Bb is plainly a chord tone and the root; a D diminished triad leaves it out."
+ },
+ {
+  "name": "H013",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "C3 is a sixteenth in the scale Bb2-C3-D3-Eb3 rising from Bb1 under F4 Ab4 D5; it is a passing note, not the bass of a D half-diminished seventh."
+ },
+ {
+  "name": "H037",
+  "verdict": "wrong",
+  "relation": "different chord (root of the dominant seventh left out)",
+  "confidence": "medium",
+  "reason": "The single line Ab5-F5-D5-Bb4 spells B-flat seventh, and Bb4 is struck on both sides of the neighbour A4 at the moment, so a D diminished triad in root position ignores the root being prolonged."
+ },
+ {
+  "name": "H004",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the diminished triad)",
+  "confidence": "medium",
+  "reason": "A#2 A#3 C#4 E4 resolves to B minor as F# seventh would, and F#4 sounds just before, but no F# sounds in the chord."
+ },
+ {
+  "name": "H027",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The moment has G3 Bb3 G4, a passing step between F3-A3 and A3-C4; A4 was a melodic note resolving to G4, Bb is foreign to the named chord, and C and Eb come only later over A3."
+ },
+ {
+  "name": "H032",
+  "verdict": "wrong",
+  "relation": "different chord (root of the dominant seventh left out)",
+  "confidence": "medium",
+  "reason": "The line Bb5-G5-Eb5-Db5 continues the E-flat seventh chords of the previous bar and strikes Eb5 on the next beat; a G diminished triad leaves out the root."
+ },
+ {
+  "name": "H018",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the diminished triad)",
+  "confidence": "low",
+  "reason": "Only G4 and E5 sound as chord tones, with no C or Bb in the beat; the C seventh of the bars on either side makes it arguable, but both root and seventh must be supplied in a passing sixth."
+ },
+ {
+  "name": "H011",
+  "verdict": "wrong",
+  "relation": "different chord (root added, G left out)",
+  "confidence": "medium",
+  "reason": "The notes are C#4 G4 E5: A is absent and G is struck, so a plain A major triad does not match. A5 enters only at the next bar."
+ },
+ {
+  "name": "H006",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the diminished triad)",
+  "confidence": "medium",
+  "reason": "Only G2 G3 E4 G5 sound, without A or C#; the A major bars on either side make A seventh over G arguable, but the G reads mainly as part of the Bb-G neighbour figure round A."
+ },
+ {
+  "name": "H025",
+  "verdict": "plausible",
+  "relation": "root left out (diminished triad for the dominant seventh)",
+  "confidence": "low",
+  "reason": "F#4 and A5 are held, with D# just before and at 33 and F#2 below, and no B sounds from the moment until 34.5. The B3 of the preceding eighth favours B seventh but does not rule this out."
+ },
+ {
+  "name": "H017",
+  "verdict": "plausible",
+  "relation": "different chord (dominant seventh on the pedal E for the diminished seventh)",
+  "confidence": "medium",
+  "reason": "E2 is struck on every beat under G#4 and D6; F4 falls to E4 and can be heard as an added ninth or nonchord tone, and the plain E seventh with B5 follows at 131.5."
+ },
+ {
+  "name": "H030",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the diminished triad)",
+  "confidence": "medium",
+  "reason": "G3 E4 Bb4 has no C; C5 sounds in the beat before but moves to Bb4, so C seventh over G fits the function but needs its root supplied."
+ }
+]

@@ -1,0 +1,96 @@
+H026: variations-and-grounds-mozart-wolfgang-amadeus-k353, measure 47, time 140 (quarter notes from the start)
+judging point: time 148 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V43 | Eb: V43
+chord to judge: D d 6 (D diminished triad, first inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k353 around 140
+--- expert (main)
+m44       132.00   Eb: I [EbM]
+m45       133.50   Eb: V43 [BbMm7]
+m45       135.00   Eb: V7 [BbMm7]
+m46       136.50   Eb: I [EbM]
+m47       139.50   Eb: V43 [BbMm7]
+--- expert (B)
+m44       132.00   Eb: I [EbM]
+m45       133.50   Eb: V43 [BbMm7]
+m45       135.00   Eb: V7 [BbMm7]
+m46       136.50   Eb: I [EbM]
+m47       139.50   Eb: V43 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 132: Eb3 Bb5
+  m44 132.167: G3 [Bb5]
+  m44 132.333: Bb3 [Bb5]
+  m44 132.5: Eb3 [Bb5]
+  m44 132.667: G3 [Bb5]
+  m44 132.833: Bb3 [Bb5]
+  m44 133: Eb3 G5
+  m44 133.167: G3 [G5]
+  m44 133.333: Bb3 [G5]
+  m45 133.5: F3 Ab5
+  m45 133.667: Ab3 Bb5
+  m45 133.833: Bb3 Ab5
+  m45 134: F3 G5
+  m45 134.167: Ab3 F5
+  m45 134.333: Bb3 Eb5
+  m45 134.5: F3 D5
+  m45 134.667: Ab3 [D5]
+  m45 134.833: Bb3 [D5]
+  m45 135: Bb2 F5
+  m45 135.167: D3 G5
+  m45 135.333: F3 F5
+  m45 135.5: Bb2 Eb5
+  m45 135.667: D3 D5
+  m45 135.833: F3 C5
+  m45 136: Bb2 Bb4
+  m45 136.167: D3 C5
+  m45 136.333: F3 Ab4
+  m46 136.5: Eb3 G4
+  m46 136.667: G3 [G4]
+  m46 136.833: Bb3 [G4]
+  m46 137: Eb3 Bb4
+  m46 137.167: G3 [Bb4]
+  m46 137.333: Bb3 [Bb4]
+  m46 137.5: Eb3 Eb5
+  m46 137.667: G3 [Eb5]
+  m46 137.833: Bb3 [Eb5]
+  m46 138: Eb3 Bb5
+  m46 138.167: G3 [Bb5]
+  m46 138.333: Bb3 [Bb5]
+  m46 138.5: Eb3 [Bb5]
+  m46 138.667: G3 [Bb5]
+  m46 138.833: Bb3 [Bb5]
+  m46 139: Eb3 G5
+  m46 139.167: G3 [G5]
+  m46 139.333: Bb3 [G5]
+  m47 139.5: F3 Ab5
+  m47 139.667: Ab3 Bb5
+  m47 139.833: Bb3 Ab5
+  m47 140: F3 G5   <== the moment
+  m47 140.167: Ab3 F5
+  m47 140.333: Bb3 Eb5
+  m47 140.5: F3 D5
+  m47 140.667: Ab3 [D5]
+  m47 140.833: Bb3 [D5]
+  m47 141: Bb2 F5
+  m47 141.167: D3 G5
+  m47 141.333: Ab3 F5
+  m47 141.5: Bb2 Eb5
+  m47 141.667: D3 D5
+  m47 141.833: Ab3 C5
+  m47 142: Bb2 Bb4
+  m47 142.167: D3 Ab4
+  m47 142.333: Ab3 F4
+  m48 142.5: Eb3 G3 Eb4
+  m48 143: Bb2 Bb3
+  m48 143.5: Eb2 G3 Bb3 Eb4
+  m48 144: Eb5
+  m48 144.5: Eb5
+  m48 145: Eb5
+  m49 145.5: Eb3 Ab3 C4 Eb5
+  m49 146.25: D5 [Eb3 Ab3 C4]
+  m49 146.333: C5 [Eb3 Ab3 C4]
+  m49 146.417: Bb4 [Eb3 Ab3 C4 C5]
+  m49 146.5: Ab4 [Eb3 Ab3 C4]
+  m49 147: Eb3 F3 D4 Ab4
+  m49 147.5: G4 [Eb3 F3 D4]
+  m49 148: Ab4 [Eb3 F3 D4]   (last onset heard by the judging point)

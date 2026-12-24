@@ -1,0 +1,142 @@
+[
+ {
+  "name": "L001",
+  "verdict": "another hearing",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "C#5 sounds for the whole beat over F## D# A# and C#4 returns on beat 3, so the bar can be heard as one V65; the expert hears C#5 and E4 moving to D# as non-chord notes and lets the seventh enter later."
+ },
+ {
+  "name": "L002",
+  "verdict": "less usual",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "The notes Eb Ab C Gb are the dominant of Db, which has already been reached by C-Ab-Gb to Db and is confirmed again at 108; with Db ruling the passage, most would write V43 in Db rather than keep F minor."
+ },
+ {
+  "name": "L003",
+  "verdict": "less usual",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "The E-flat minor chord is briefly prepared by D natural in the Bb chord, but it moves at once through Gb-C-Eb to Db and a cadence there, so it is heard as ii of Db rather than a tonic."
+ },
+ {
+  "name": "L004",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "No C# sounds at the moment (E2 A3 D4, the E passing between D and F#); C#4 comes only as the last sixteenth, passing from D to B, so there is no seventh chord."
+ },
+ {
+  "name": "L005",
+  "verdict": "less usual",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "The held Bb chord ends a full cadence in Bb (Eb-G-Bb-C, F7, Bb); F# and G minor come only with the next phrase, so III in g goes against the cadence just heard."
+ },
+ {
+  "name": "L006",
+  "verdict": "less usual",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "Only A4 and C5 sound at the moment; the G4 follows a beat later in the lowest voice as a passing note in A-G-F, so most would call the chord a plain i."
+ },
+ {
+  "name": "L007",
+  "verdict": "less usual",
+  "difference": "another inversion, seventh left out",
+  "confidence": "medium",
+  "reason": "The C2-C3 bass at the start of the harmony still governs, and Bb3 is struck with G3 and E4 on every offbeat, so this is V7; G3 is the lowest note only literally, and V64 ignores the seventh."
+ },
+ {
+  "name": "L008",
+  "verdict": "less usual",
+  "difference": "seventh left out",
+  "confidence": "high",
+  "reason": "D4 and D5 both sound with E G# B at the moment, and the D is held in the harmony from the start of the bar, so V7 is the normal label."
+ },
+ {
+  "name": "L009",
+  "verdict": "less usual",
+  "difference": "same chord, another numeral",
+  "confidence": "medium",
+  "reason": "A natural turns F minor to F major, then Eb5 joins and it resolves to Bb Db F at 149; after that it is heard as V of iv, not as a major tonic."
+ },
+ {
+  "name": "L010",
+  "verdict": "less usual",
+  "difference": "seventh left out",
+  "confidence": "high",
+  "reason": "D4 is struck on the beat with G#4 over E and B and leads to C#4 in the A chord; plain V covers the whole two beats but leaves out a clear chord seventh."
+ },
+ {
+  "name": "L011",
+  "verdict": "less usual",
+  "difference": "seventh left out",
+  "confidence": "high",
+  "reason": "A4 is struck and held for the whole chord with B F# D# and moves to G4 in the tonic, so the seventh is a real chord note and V7 is preferred."
+ },
+ {
+  "name": "L012",
+  "verdict": "another hearing",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "The D minor chord over F follows a D minor cadence, but it leads directly through B-D-G# to A minor and a cadence on E and A, so it works equally well as iv6 of A minor."
+ },
+ {
+  "name": "L013",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F#3 B3 A4 D#6 is a clear dominant seventh over F#; there is no E or G# until the next chord."
+ },
+ {
+  "name": "L014",
+  "verdict": "less usual",
+  "difference": "another chord (root left out)",
+  "confidence": "medium",
+  "reason": "C#4 E5 G5 could be viio if the repeated A4 is taken as a pedal, but A4 sounds on both sides of the moment and fits the dominant, so V65 is the usual reading."
+ },
+ {
+  "name": "L015",
+  "verdict": "less usual",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "The C naturals and F#-A-C-E to G just before lean toward G, but the E minor chord goes on to A C# G and stays on that dominant, so it is normally heard as ii in D."
+ },
+ {
+  "name": "L016",
+  "verdict": "less usual",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "B D F over Ab is the leading-note chord of C either way, but it follows A-C-Eb-Gb in F minor and no C chord arrives by the judging point, so nothing establishes C, least of all C major."
+ },
+ {
+  "name": "L017",
+  "verdict": "less usual",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "C4 G4 Bb4 E5 resolves to F, but Eb5 enters after two beats and the music moves on to Bb, so F is only a dominant and V7/V in Bb is preferred."
+ },
+ {
+  "name": "L018",
+  "verdict": "less usual",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "Only A3 E4 C5 sound at the moment; G3 follows as an eighth in the bass passing from A to F, so most would write a plain i."
+ },
+ {
+  "name": "L019",
+  "verdict": "wrong",
+  "difference": "another chord (root left out)",
+  "confidence": "medium",
+  "reason": "The Eb4 comes directly from the F A C F chord and F4 is struck again a triplet later, so the root F is plainly present; this is V with a seventh, not a diminished triad."
+ },
+ {
+  "name": "L020",
+  "verdict": "less usual",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "E3 G4 with D matches an incomplete vi7, but it is one sixteenth passing in parallel tenths between F#-A and D-F# under a held D, inside a D major harmony."
+ }
+]

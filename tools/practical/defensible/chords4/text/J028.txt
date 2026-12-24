@@ -1,0 +1,25 @@
+J028: quartets-beethoven-ludwig-van-op131-1, measure 116, time 464.5 (quarter notes from the start)
+judging point: time 472.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c#: viio43
+chord to judge: C# M (C-sharp major triad, root position)
+
+=== quartets-beethoven-ludwig-van-op131-1 around 464.5
+--- expert (main)
+m115      457.00   c#: Ger65 [F##Ger+6]
+m116      461.00   c#: I [C#M]
+m116      464.00   c#: viio43 [B#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m115 458: F#3 A4 [B#1 D6]
+  m115 459: G#3 G#4 [B#1 D6]
+  m115 460: A3 F#4 [B#1 D6]
+  m116 461: C#2 G#3 E#4 C#6
+  m116 462: F#3 F#4 [C#2 C#6]
+  m116 463: E#3 G#4 [C#2 C#6]
+  m116 464: C#2 F#3 B#3 D#4 A5   <== the moment, at time 464.5, while these notes sound
+  m117 466: F#3 B#3 D#4 A5 [C#2]
+  m117 467: G#2 G#3 C#4 E#4 G#5 [C#2]
+  m117 468: A2 A3 B#3 D#4 F#5 [C#2]
+  m118 469: C#2 G#2 G#3 C#4 E#4 E#5
+  m118 470: A2 F#3 B#3 D#4 F#5 [C#2]
+  m118 471: C#2 G#2 E#3 E#4 C#5 G#5
+  m118 472: C#3 G#3 [C#2 G#2 E#4 C#5 G#5]   (last onset heard by the judging point)

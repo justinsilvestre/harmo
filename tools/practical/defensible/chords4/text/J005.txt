@@ -1,0 +1,46 @@
+J005: piano-sonatas-mozart-wolfgang-amadeus-k570-1, measure 183, time 547.625 (quarter notes from the start)
+judging point: time 555.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: i6 | Bb: i6
+chord to judge: Bb m 64 (B-flat minor triad, second inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k570-1 around 547.625
+--- expert (main)
+m181      540.00   Bb: I6 [BbM]
+m182      543.00   Bb: V2 [FMm7]
+m183      546.00   Bb: i6 [Bbm]
+--- expert (DT)
+m181      540.00   Bb: I6 [BbM]
+m182      543.00   Bb: V2 [FMm7]
+m183      546.00   Bb: i6 [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m181 540: D4 Bb4
+  m181 540.5: F4 [Bb4]
+  m181 541: D4
+  m181 541.5: F4 D5
+  m181 542: D4 C5
+  m181 542.5: F4 Bb4
+  m182 543: Eb4 A4
+  m182 543.5: F4 [A4]
+  m182 544: Eb4
+  m182 544.5: F4 Gb5
+  m182 545: Eb4 F5
+  m182 545.5: F4 A4
+  m183 546: Db4 Bb4
+  m183 546.5: F4 [Bb4]
+  m183 547: Db4
+  m183 547.5: F4 F5   <== the moment, at time 547.625, while these notes sound
+  m183 548: Db4 Db5
+  m183 548.5: F4 C5
+  m184 549: G3 D4 B4
+  m184 549.5: F4 [G3 B4]
+  m184 550: D4 [G3]
+  m184 550.5: F4 Ab5 [G3]
+  m184 551: D4 G5 [G3]
+  m184 551.5: F4 B4 [G3]
+  m185 552: C4 Eb4 D5
+  m185 552.5: C5 [C4 Eb4]
+  m185 553: A3 F4 F5
+  m185 553.5: E5 [A3 F4]
+  m185 554: Bb3 Eb5 [F4]
+  m185 554.5: D5 [Bb3 F4]
+  m186 555: Eb3 Eb4 C5   (last onset heard by the judging point)

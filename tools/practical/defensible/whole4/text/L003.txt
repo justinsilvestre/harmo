@@ -1,0 +1,73 @@
+L003: quartets-beethoven-ludwig-van-op135-3, measure 39, time 114.125 (quarter notes from the start)
+judging point: time 122.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: ii6
+chord to judge: i6 in eb (E-flat minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op135-3 around 114.125
+--- expert (main)
+m36       106.50   Db: I6 [DbM]
+m36       107.00   Db: V43 [AbMm7]
+m36       107.50   Db: V6/iii [CM]
+m37       108.00   Db: iii [Fm]
+m37       109.25   Db: V/vi [FM]
+m37       110.00   Db: vi6 [Bbm]
+m37       110.50   Db: vi [Bbm]
+m38       111.50   Db: V/ii [BbM]
+m38       112.50   Db: ii64 [Ebm]
+m38       113.00   Db: ii6 [Ebm]
+m38       113.50   Db: ii [Ebm]
+m39       114.00   Db: ii6 [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 106.5: F3 Ab3 Db4 Ab4
+  m36 107: Eb3 C4 Bb4 [Ab3]
+  m36 107.5: C5 [Eb3 Ab3 C4]
+  m36 107.75: E3 G3 [C4 C5]
+  m37 108: F3 Ab3 C5 [C4]
+  m37 108.5: C4 F4 Ab4 [F3]
+  m37 109: F3 [C4 F4 Ab4]
+  m37 109.25: A3 C4 A4 [F3]
+  m37 109.5: F3 F5 [A3 C4]
+  m37 109.75: Bb3 Db4 [F3 F5]
+  m37 110: Db3 [Bb3 Db4 F5]
+  m37 110.25: C4 Eb4 [Db3 F5]
+  m37 110.5: Bb2 C4 Eb4 F5
+  m37 110.75: Db4 F4 [Bb2 F5]
+  m38 111: Bb3 Db4 F4 F5
+  m38 111.5: D4 Bb4 D5 [Bb3]
+  m38 112: Bb3 Bb4 [D4 Bb4]
+  m38 112.25: F4 [Bb3 D4 Bb4]
+  m38 112.5: Bb3 Bb5 [D4 F4]
+  m38 112.75: Eb4 Gb4 [Bb3 Bb5]
+  m38 113: Gb3 [Eb4 Gb4 Bb5]
+  m38 113.25: F4 Ab4 [Gb3 Bb5]
+  m38 113.5: Eb3 F4 Ab4 Bb5
+  m38 113.75: Gb4 Bb4 [Eb3 Bb5]
+  m39 114: Ab3 Gb4 Bb4 Bb5   <== the moment, at time 114.125, while these notes sound
+  m39 114.25: Gb3 Eb4 [Ab3 Bb5]
+  m39 114.5: Gb5 [Gb3 Ab3 Eb4]
+  m39 115: Ab3 Eb5 [Gb3 Eb4]
+  m39 115.25: Gb3 C4 [Ab3 Eb5]
+  m39 115.5: Ab3 Ab5 [Gb3 C4]
+  m39 115.75: F3 Db4 [Ab3 Ab5]
+  m39 116: F3 [F3 Db4 Ab5]
+  m39 116.25: Gb3 Eb4 [F3 Ab5]
+  m39 116.5: Db3 Gb3 Eb4 Ab5
+  m39 116.75: Ab3 F4 [Db3 Ab5]
+  m40 117: Ab2 Db4 F4 Ab5
+  m40 117.5: F3 Ab3 [F4 Ab5]
+  m40 117.75: Db5 [F3 Ab3 Ab5]
+  m40 118: Eb3 C5 C6 [Ab3]
+  m40 118.25: Gb3 [Eb3 C5 C6]
+  m40 118.5: Db3 F3 Db5 Db6
+  m40 118.75: F4 Ab4 [Db3 Db6]
+  m40 119: F2 [F4 Ab4 Db6]
+  m40 119.25: Ab3 F5 [F2 Db6]
+  m40 119.5: Gb2 Gb3 Eb5 Ab5
+  m41 120: Ab2 F3 Db5 [Ab5]
+  m41 120.25: Db3 F4 [Ab2 Ab5]
+  m41 120.5: F6 [Ab2 Db3 F4]
+  m41 120.75: F3 Db5 [Ab2 F6]
+  m41 121: Gb3 C5 Eb6 [Ab2]
+  m41 121.5: F3 Db5 Db6 [Ab2]
+  m41 121.75: Db4 [Ab2 F3 Db6]
+  m41 122: F2 [F3 Db4 Db6]   (last onset heard by the judging point)

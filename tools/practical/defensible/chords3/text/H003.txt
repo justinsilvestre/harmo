@@ -1,0 +1,69 @@
+H003: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 118, time 352.5 (quarter notes from the start)
+judging point: time 360.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V6 | C: V65
+chord to judge: B d (B diminished triad, root position)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 352.5
+--- expert (main)
+m116      346.00   C: ii [Dm]
+m118      352.00   C: V6 [GM]
+--- expert (B)
+m116      346.00   C: ii [Dm]
+m118      352.00   C: V65 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m115 344.5: A2 [A3 C#4 E4]
+  m115 344.75: G#2 [A3 C#4 E4]
+  m115 345: A2 A3 C#4 E4
+  m115 345.25: G2 [A3 C#4 E4]
+  m115 345.5: F2 [A3 C#4 E4]
+  m115 345.75: E2 [A3 C#4 E4]
+  m116 346: D2 A3 D4 F4
+  m116 346.5: E2 [A3 D4 F4]
+  m116 346.75: F2 [A3 D4 F4]
+  m116 347: G2
+  m116 347.25: A2
+  m116 347.5: B2
+  m116 347.75: C#3
+  m116 348: D3
+  m116 348.25: E3
+  m116 348.5: F3
+  m116 348.75: G3
+  m117 349: A3
+  m117 349.25: F4 [A3]
+  m117 349.5: G4 [A3]
+  m117 349.75: A4 [A3]
+  m117 350: F3 B4
+  m117 350.25: C5 [F3]
+  m117 350.5: D5 [F3]
+  m117 350.75: E5 [F3]
+  m117 351: D3 F5
+  m117 351.5: F5 [D3]
+  m118 352: B2 F5
+  m118 352.5: D5 [B2]   <== the moment
+  m118 353: B4
+  m118 353.5: G4
+  m118 354: F4
+  m118 354.5: D4
+  m119 355: C3 G3 C4 E4
+  m119 355.25: B2 [G3 C4 E4]
+  m119 355.5: C3 [G3 C4 E4]
+  m119 355.75: B2 [G3 C4 E4]
+  m119 356: C3 G3 C4 E4
+  m119 356.25: B2 [G3 C4 E4]
+  m119 356.5: A2 [G3 C4 E4]
+  m119 356.75: G2 [G3 C4 E4]
+  m119 357: F#2 G3 C4 E4
+  m119 357.25: G2 [G3 C4 E4]
+  m119 357.5: A2 [G3 C4 E4]
+  m119 357.75: F#2 [G3 C4 E4]
+  m120 358: G2 G3 B3 D4
+  m120 358.25: F#2 [G3 B3 D4]
+  m120 358.5: G2 [G3 B3 D4]
+  m120 358.75: F#2 [G3 B3 D4]
+  m120 359: G2
+  m120 359.25: F#2
+  m120 359.5: G2
+  m120 359.75: F#2
+  m120 360: G2 E5 G5 E6
+  m120 360.25: F2 [E5 G5 E6]
+  m120 360.5: E2 [E5 G5 E6]   (last onset heard by the judging point)

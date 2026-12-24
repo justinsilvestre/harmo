@@ -1,0 +1,48 @@
+H027: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 473, time 1337 (quarter notes from the start)
+judging point: time 1345 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7/IV | F: I
+chord to judge: A dm7 2 (A half-diminished seventh, 2)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 1337
+--- expert (main)
+m471     1329.50   F: V43 [CMm7]
+m472     1332.50   F: I6 [FM]
+m473     1335.50   F: V7/IV [FMm7]
+--- expert (B)
+m471     1329.50   F: V43 [CMm7]
+m472     1332.50   F: I6 [FM]
+m473     1335.50   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m470 1329: A3 [F5]
+  m471 1329.5: G3 G5
+  m471 1330: F3 [G5]
+  m471 1330.5: E3 C5
+  m471 1331: D3 Bb4 [C5]
+  m471 1331.5: C3 A4 C5 F5
+  m471 1332: Bb2 Bb4 D5 [F5]
+  m472 1332.5: A2 C5 E5
+  m472 1333: F5 [A2 C5]
+  m472 1333.5: G5
+  m472 1334: F5
+  m472 1334.5: Eb5
+  m472 1335: D5
+  m473 1335.5: F3 A3 C5
+  m473 1336: Bb4 [F3 A3]
+  m473 1336.5: G3 Bb3 A4
+  m473 1337: G4 [G3 Bb3]   <== the moment
+  m473 1337.5: A3 C4 F4
+  m473 1338: Eb4 [A3 C4]
+  m474 1338.5: Bb2 D4
+  m474 1339: A3 C#5 [Bb2]
+  m474 1339.5: Bb3 D5 [Bb2]
+  m474 1340: F#3 A4 [Bb2]
+  m474 1340.5: G3 Bb4 [Bb2]
+  m474 1341: Bb3 G4 [Bb2]
+  m475 1341.5: C3 E4
+  m475 1342: B3 D#5 [C3]
+  m475 1342.5: C4 E5 [C3]
+  m475 1343: G#3 B4 [C3]
+  m475 1343.5: A3 C5 [C3]
+  m475 1344: C4 A4 [C3]
+  m476 1344.5: D3 F4
+  m476 1345: C#4 E5 [D3]   (last onset heard by the judging point)

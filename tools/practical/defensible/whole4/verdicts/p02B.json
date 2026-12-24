@@ -1,0 +1,142 @@
+[
+ {
+  "name": "L021",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "D-F#-C is a dominant seventh, prepared by G chords and D7 with C natural and resolving to G at m402 with repeated G cadences. Nothing before or after makes D major a tonic."
+ },
+ {
+  "name": "L022",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "The F3-A3 at the moment is the offbeat of the accompaniment; the real bass is A2, struck on every beat of the bar under D minor and A7. F is not heard as the bass."
+ },
+ {
+  "name": "L023",
+  "verdict": "less usual",
+  "difference": "another chord, passing chord not labelled",
+  "confidence": "medium",
+  "reason": "F4-Ab5-D6 are all notes of viio6 and none belongs to the tonic triad. One can hear them as passing between I6 and I as the bass goes G-F-Eb, but the Eb resolves to D on the beat and most would label viio6."
+ },
+ {
+  "name": "L024",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "A-B-D#-F# is the dominant seventh of E, prolonged through B7 in root position at m102. No F-sharp minor chord or C#7 appears to support that key."
+ },
+ {
+  "name": "L025",
+  "verdict": "less usual",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "Only A# and C# sound at the moment, but G#4 is held over the A# bass at the start of the bar and returns at 61, going to F## as in the earlier links of a chain of seventh chords. The seventh belongs to the chord."
+ },
+ {
+  "name": "L026",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "D-F#-A-C goes to G minor, but only for about a bar, and C7 to F follows at once at 507.5-508. Most would keep F major and call this an applied dominant."
+ },
+ {
+  "name": "L027",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "G#-B-D-F resolves to A minor and E7 follows, so A minor can be held briefly, but the theme starts from C and the sequence runs through F and G7 back to C by 822. The applied chord in C is the usual reading."
+ },
+ {
+  "name": "L028",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "B-D-F-G is held for eight quarters with F natural in the running bass and then resolves to C at m89, which sounds like the dominant of a new key. Keeping G from the preceding bars is possible but less natural."
+ },
+ {
+  "name": "L029",
+  "verdict": "another hearing",
+  "difference": "another inversion, seventh left out",
+  "confidence": "high",
+  "reason": "The notes struck are D4-F4-Bb4, exactly V6; Ab and the Bb bass come only at 408.75. The expert sums up the whole bar as V7, while the reading labels the chord that sounds."
+ },
+ {
+  "name": "L030",
+  "verdict": "less usual",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "F3 is struck with G#2, B3 and D4 on the beat, giving a full diminished seventh. One can treat F as a dissonance falling to E, but most would include it in the chord."
+ },
+ {
+  "name": "L031",
+  "verdict": "wrong",
+  "difference": "root left out, another chord",
+  "confidence": "medium",
+  "reason": "The C3-F#3-A3 is part of an arpeggio that reaches D4 at once at 14.25 and again at 14.5, in a bar that is D major from its start. The chord is D7 with C in the bass, not a diminished triad."
+ },
+ {
+  "name": "L032",
+  "verdict": "less usual",
+  "difference": "root and seventh chord assumed, another chord",
+  "confidence": "medium",
+  "reason": "The notes are F#2-A3-D#4-F#4 with no B, the standard passing viio6 between i6 and i. V43 has the same function, but its root is not there."
+ },
+ {
+  "name": "L033",
+  "verdict": "another hearing",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "D3-F#4-A4 holds while the tenor moves D4-C4-B3 in eighths. The C can be heard as a passing note over V or as the chord's seventh."
+ },
+ {
+  "name": "L034",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "G#-B-D leads to a long A major chord and A pedal, which is the dominant of D. B minor was heard at m183, but V in D is a much more natural goal than VII in B minor."
+ },
+ {
+  "name": "L035",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "C#-E#-G# resolves to F# with A natural at 288.333, and A natural was in the F# minor chord of m71 as well. F-sharp major does not fit, and the music moves on at once to B7."
+ },
+ {
+  "name": "L036",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "Eb-F-A-C is the dominant seventh of B-flat, resolving to Bb with D in the bass at 926.5, after F7 to Bb before it. E-flat is touched only briefly at 931, and A natural prevails."
+ },
+ {
+  "name": "L037",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "E-G#-B over D is naturally a V2 in A, with the bass going to C# as expected, though A# there turns to B minor. The chord sits between E major and B minor, so either key can be held."
+ },
+ {
+  "name": "L038",
+  "verdict": "wrong",
+  "difference": "same chord, another mode of the key",
+  "confidence": "high",
+  "reason": "A-C#-E-G resolves to D with F natural at 77.5 and through m27-28, so the goal is D minor. D major does not fit these notes."
+ },
+ {
+  "name": "L039",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The D chord follows repeated A7 chords with G natural, and G natural returns at 223.5, so it is heard as tonic. The turn to A with G# comes only at 226.5-228."
+ },
+ {
+  "name": "L040",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "low",
+  "reason": "A-C#-E-G goes straight to D7 with F# and C natural and then to G minor, with a cadence there at 132.5. A D minor tonic never sounds, so V7/V in G minor is much preferred."
+ }
+]
