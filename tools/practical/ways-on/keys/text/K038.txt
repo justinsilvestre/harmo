@@ -1,0 +1,71 @@
+K038: quartets-beethoven-ludwig-van-op018-no1-4, measure 270, time 539.25 (quarter notes from the start)
+judging point: time 547.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7/IV
+key to judge: d (D minor)
+
+=== quartets-beethoven-ludwig-van-op018-no1-4 around 539.25
+--- expert (main)
+m267      532.00   F: V7/IV [FMm7]
+m268      534.00   F: IV [BbM]
+m269      536.00   F: I [FM]
+m270      538.00   F: V7/IV [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m266 531.5: F3 F4
+  m267 532: E3 E4
+  m267 532.5: F3 F4
+  m267 533: Eb3 Eb4
+  m267 533.5: C3 C4
+  m268 534: Bb2 Bb3
+  m268 534.25: D4 [Bb2 Bb3]
+  m268 534.5: F4
+  m268 534.75: Eb4
+  m268 535: Bb3 D4
+  m268 535.25: D4 F4
+  m268 535.5: F4 D5
+  m268 535.75: D4 Bb4
+  m269 536: E3 C4 A4
+  m269 536.25: F3 [C4 A4]
+  m269 536.5: E3 [C4 A4]
+  m269 536.75: F3 [C4 A4]
+  m269 537: E3
+  m269 537.25: F3
+  m269 537.5: C3
+  m269 537.75: A2
+  m270 538: F2 F3
+  m270 538.25: A3 [F2]
+  m270 538.5: C4 [F2]
+  m270 538.75: Bb3 [F2]
+  m270 539: A3
+  m270 539.25: A3 C4   <== the moment
+  m270 539.5: D4 F4
+  m270 539.75: C4 Eb4
+  m271 540: A3 Bb3 D4
+  m271 540.25: Bb3 [Bb3 D4]
+  m271 540.5: A3 [Bb3 D4]
+  m271 540.75: Bb3 [Bb3 D4]
+  m271 541: A3
+  m271 541.25: C4
+  m271 541.5: F3
+  m271 541.75: D3
+  m272 542: Bb2 G3
+  m272 542.25: Bb3 [Bb2]
+  m272 542.5: D4 [Bb2]
+  m272 542.75: C4 [Bb2]
+  m272 543: G3 Bb3
+  m272 543.25: Bb3 D4
+  m272 543.5: D4 Bb4
+  m272 543.75: Bb3 G4
+  m273 544: A3 F#4 C#6
+  m273 544.25: D6 [A3 F#4]
+  m273 544.5: C#6 [A3 F#4]
+  m273 544.75: D6 [A3 F#4]
+  m273 545: C#6
+  m273 545.25: D6
+  m273 545.5: A5
+  m273 545.75: F#5
+  m274 546: D4 D5
+  m274 546.25: F#4 [D5]
+  m274 546.5: A4 [D5]
+  m274 546.75: G4 [D5]
+  m274 547: D3 F#4
+  m274 547.25: F#3 A4   (last onset heard by the judging point)

@@ -1,0 +1,60 @@
+W164: quartets-beethoven-ludwig-van-op130-6, measure 432, time 862.875 (quarter notes from the start)
+judging point: time 870.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: viio7/ii
+chord to judge: iio64 in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-6 around 862.875
+--- expert (main)
+m429      856.00   Bb: viio7/V [Edd7]
+m430      858.00   Bb: viio7 [Add7]
+m432      862.00   Bb: viio7/ii [Bdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m428 855: F2 G3 Db4 Bb5
+  m428 855.5: Bb3 Db4 E4 G5
+  m428 855.75: E5 [Bb3 Db4 E4]
+  m429 856: Bb3 Db4 G4 Db5
+  m429 856.5: G3 Bb3 E4 E5
+  m429 856.75: E3 G3 Db4 G5
+  m429 857: F2 G3 Db4 Bb5
+  m429 857.5: Bb3 Db4 E4 G5
+  m429 857.75: E5 [Bb3 Db4 E4]
+  m430 858: C4 Eb4 A4 Eb5
+  m430 858.5: A3 C4 Gb4 Gb5
+  m430 858.75: Gb3 A3 Eb4 A5
+  m430 859: F2 A3 Eb4 C6
+  m430 859.5: C4 Eb4 Gb4 A4 A5
+  m430 859.75: Gb5 [C4 Eb4 Gb4 A4]
+  m431 860: C4 Eb4 A4 Eb5
+  m431 860.5: A3 C4 Gb4 Gb5
+  m431 860.75: Gb3 A3 Eb4 A5
+  m431 861: F2 A3 Eb4 C6
+  m431 861.5: C4 Eb4 Gb4 A4 A5
+  m431 861.75: Gb5 [C4 Eb4 Gb4 A4]
+  m432 862: D4 F4 Cb5 F5
+  m432 862.5: Cb4 D4 Ab4 Ab5
+  m432 862.75: Ab3 B3 F4 Cb6   <== the moment, at time 862.875, while these notes sound
+  m432 863: F2 Ab3 D4 D6
+  m432 863.5: D4 F4 Ab4 Cb5 Cb6
+  m432 863.75: Ab5 [D4 F4 Ab4 Cb5]
+  m433 864: E4 G4 Db5 G5
+  m433 864.5: Db4 E4 Bb4 Bb5
+  m433 864.75: Bb3 Db4 G4 Db6
+  m433 865: F2 Bb3 Db4 G4 E6
+  m433 865.5: E4 G4 Db5 Db6
+  m433 865.75: Bb5 [E4 G4 Db5]
+  m434 866: Gb4 A4 Eb5 A5
+  m434 866.5: Eb4 Gb4 C5 C6
+  m434 866.75: C4 Eb4 A4 Eb6
+  m434 867: F2 C4 A4 Gb6
+  m434 867.5: Gb4 A4 Eb5 Eb6
+  m434 867.75: C6 [Gb4 A4 Eb5]
+  m435 868: F2 Ab4 D5 Ab5
+  m435 868.5: D4 F4 Ab4 D6
+  m435 868.75: Ab3 F4 F6 [F4]
+  m435 869: F2 D4 F4 Ab6
+  m435 869.5: Bb2 Ab3 D4 F6
+  m435 869.75: F3 Ab3 [Bb2 F6]
+  m436 870: F2 G3 Bb3 Ab6
+  m436 870.25: G6 [F2 G3 Bb3]
+  m436 870.5: Bb2 G3 Bb3 F6
+  m436 870.75: Bb3 G4 Eb6 [Bb2]   (last onset heard by the judging point)

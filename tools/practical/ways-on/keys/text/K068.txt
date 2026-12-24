@@ -1,0 +1,132 @@
+K068: quartets-beethoven-ludwig-van-op018-no6-2, measure 43, time 85.125 (quarter notes from the start)
+judging point: time 93.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+key to judge: f (F minor)
+
+=== quartets-beethoven-ludwig-van-op018-no6-2 around 85.125
+--- expert (main)
+m39        77.50   Eb: I6 [EbM]
+m39        77.75   Eb: viio7/V [Add7]
+m40        78.00   Eb: viio6 [Dd]
+m40        78.50   Eb: vii6/ii [Em]
+m40        79.00   Eb: ii6 [Fm]
+m40        79.50   Eb: I6 [EbM]
+m40        79.75   Eb: viio2/V [Add7]
+m41        80.00   Eb: viio6 [Dd]
+m41        81.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m39 77.25: Bb2 [Ab3 C4 F4]
+  m39 77.5: Bb2 G3 Bb3 Eb4
+  m39 77.75: Bb2 Gb3 A3 Eb4
+  m40 78: F3 Ab3 D4
+  m40 78.25: Bb2 [F3 Ab3 D4]
+  m40 78.5: G3 Bb3 E4
+  m40 78.75: Bb2 [G3 Bb3 E4]
+  m40 79: Ab3 C4 F4
+  m40 79.25: Bb2 [Ab3 C4 F4]
+  m40 79.5: Bb2 G3 Bb3 Eb4
+  m40 79.75: Bb2 Gb3 A3 Eb4
+  m41 80: F3 Ab3 D4
+  m41 80.25: Bb2 F3 Ab3 [D4]
+  m41 80.75: E4
+  m41 80.8125: F4
+  m41 80.875: G4
+  m41 80.9375: F4
+  m41 81: D4
+  m41 81.25: Bb3 F4 Ab4 [D4]
+  m41 81.75: G4
+  m41 81.8125: Ab4
+  m41 81.875: Bb4
+  m41 81.9375: Ab4
+  m42 82: D4
+  m42 82.25: Bb3 F4 Ab4 [D4]
+  m42 82.75: B4
+  m42 82.8125: C5
+  m42 82.875: D5
+  m42 82.9375: C5
+  m42 83: Bb3 D4 F4 Ab4
+  m42 83.25: B4
+  m42 83.3125: C5
+  m42 83.375: D5
+  m42 83.4375: C5
+  m42 83.5: Bb3 D4 F4 Ab4
+  m42 83.75: B4
+  m42 83.8125: C5
+  m42 83.875: D5
+  m42 83.9375: C5
+  m43 84: Bb2 F3 Ab3 D4
+  m43 84.0833: Eb4 [Bb2 F3 Ab3]
+  m43 84.1667: E4 [Bb2 F3 Ab3]
+  m43 84.25: F4 [F3]
+  m43 84.3333: F#4 [F3]
+  m43 84.4167: G4 [F3]
+  m43 84.5: Ab4
+  m43 84.5833: A4
+  m43 84.6667: Bb4
+  m43 84.75: B4
+  m43 84.8333: C5
+  m43 84.9167: C#5
+  m43 85: D5
+  m43 85.0833: Eb5   <== the moment, at time 85.125, while these notes sound
+  m43 85.1667: E5
+  m43 85.25: F5
+  m43 85.3333: F#5
+  m43 85.4167: G5
+  m43 85.5: Ab5
+  m43 85.5833: A5
+  m43 85.6667: Bb5
+  m43 85.75: B5
+  m43 85.8333: D6
+  m43 85.9167: C6
+  m44 86: Bb5
+  m44 86.125: Ab5
+  m44 86.25: G5
+  m44 86.375: F5
+  m44 86.5: E5
+  m44 86.625: F5
+  m44 86.75: Ab5
+  m44 86.875: F5
+  m44 87: Eb5
+  m44 87.125: D5
+  m44 87.25: Bb3 F4 Ab4 C5
+  m44 87.375: Bb4 [Bb3 F4 Ab4]
+  m44 87.5: Bb3 F4 Ab4 A4
+  m44 87.625: Bb4 [Bb3 F4 Ab4]
+  m44 87.75: Bb3 F4 Ab4 C5
+  m44 87.875: D5 [Bb3 F4 Ab4]
+  m45 88: Eb3 Bb3 Eb4 G4 Eb5
+  m45 88.25: G5 [Eb3 Bb3 Eb4 G4]
+  m45 88.5: G5
+  m45 88.75: A4 G5
+  m45 88.8125: Bb4 [G5]
+  m45 88.875: C5 [G5]
+  m45 88.9375: Bb4 [G5]
+  m45 89: Eb4 G5
+  m45 89.25: Bb5 [Eb4]
+  m45 89.5: Bb5
+  m45 89.75: D3 Bb5
+  m45 89.8125: Eb3 [Bb5]
+  m45 89.875: F3 [Bb5]
+  m45 89.9375: Eb3 [Bb5]
+  m46 90: D3 Bb5
+  m46 90.25: Ab5 [D3]
+  m46 90.5: Ab5
+  m46 90.75: A3 F5
+  m46 90.8125: Bb3 [F5]
+  m46 90.875: C4 [F5]
+  m46 90.9375: Bb3 [F5]
+  m46 91: A4 F5
+  m46 91.25: D5 [A4]
+  m46 91.5: D5
+  m46 91.75: G3 Bb4
+  m46 91.8125: Ab3 [Bb4]
+  m46 91.875: Bb3 [Bb4]
+  m46 91.9375: Ab3 [Bb4]
+  m47 92: G3 Bb4
+  m47 92.25: Eb5 [G3]
+  m47 92.5: G3 Bb3 Eb4 Eb5
+  m47 92.75: D5 [G3 Bb3 Eb4]
+  m47 92.8125: Eb5 [G3 Bb3 Eb4]
+  m47 92.875: F5 [G3 Bb3 Eb4]
+  m47 92.9375: Eb5 [G3 Bb3 Eb4]
+  m47 93: D3 Bb4   (last onset heard by the judging point)

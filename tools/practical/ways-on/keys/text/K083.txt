@@ -1,0 +1,15 @@
+K083: quartets-beethoven-ludwig-van-op130-2, measure 53, time 281.125 (quarter notes from the start)
+judging point: time 289.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+key to judge: bb (B-flat minor)
+
+=== quartets-beethoven-ludwig-van-op130-2 around 281.125
+--- expert (main)
+m52       274.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m52 274: C3 C4
+  m52 277: D3 D4
+  m53 280: Eb2 Eb3 Eb4   <== the moment, at time 281.125, while these notes sound
+  m53 283: F2 F3 F4
+  m54 286: G2 G3 G4
+  m54 289: A2 A3 A4   (last onset heard by the judging point)

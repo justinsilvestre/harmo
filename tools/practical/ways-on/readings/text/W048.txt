@@ -1,0 +1,24 @@
+W048: early-choral-monteverdi-claudio-madrigals-book-4-15, measure 48, time 188.625 (quarter notes from the start)
+judging point: time 196.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV6
+chord to judge: III6 in g (G minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-15 around 188.625
+--- expert (main)
+m47       184.00   F: V [CM]
+m48       188.00   F: IV6 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m46 181: E4 [C4 C5]
+  m46 182: G4 [C4 E4]
+  m46 183: C4 E4 G4
+  m47 184: C4 E4 G4
+  m47 185: G4 [C4 E4]
+  m47 186: G4 [C4 E4]
+  m48 188: D4 F4 Bb4   <== the moment, at time 188.625, while these notes sound
+  m48 190: D4 F4 A4
+  m48 191: F4 [F4 A4]
+  m49 192: C4 F4 G4
+  m49 193: E4 [C4 G4]
+  m49 193.5: D4 [C4 G4]
+  m49 194: C4 E4 [G4]
+  m50 196: F4 A4   (last onset heard by the judging point)

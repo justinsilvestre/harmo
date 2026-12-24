@@ -1,0 +1,50 @@
+K082: quartets-beethoven-ludwig-van-op059-no3-4, measure 87, time 348 (quarter notes from the start)
+judging point: time 356 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+key to judge: f (F minor)
+
+=== quartets-beethoven-ludwig-van-op059-no3-4 around 348
+--- expert (main)
+m85       340.00   C: V2 [GMm7]
+m85       341.00   C: I6 [CM]
+m85       342.00   C: V65 [GMm7]
+m85       343.00   C: I [CM]
+m86       344.00   C: V2 [GMm7]
+m86       345.00   C: I6 [CM]
+m86       346.00   C: V65 [GMm7]
+m86       347.00   C: I [CM]
+m87       348.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m85 340: F3 D4 B4 [G5]
+  m85 340.5: F3 D4 B4 [G5]
+  m85 341: E3 C4 C5 [G5]
+  m85 341.5: E3 C4 C5 [G5]
+  m85 342: B2 G3 D4 F5 G5
+  m85 342.5: B2 G3 D4 F5 [G5]
+  m85 343: C3 C4 E5 [G5]
+  m85 343.5: C3 C4 E5 [G5]
+  m86 344: F3 D4 B4 G5
+  m86 344.5: F3 D4 B4 [G5]
+  m86 345: E3 C4 C5 [G5]
+  m86 345.5: E3 C4 C5 [G5]
+  m86 346: B2 G3 D4 F5 G5
+  m86 346.5: B2 G3 D4 F5 [G5]
+  m86 347: C3 C4 E5 [G5]
+  m86 347.5: C3 C4 E5 [G5]
+  m87 348: Bb2 D4 F5 [G5]   <== the moment
+  m87 348.5: Bb2 D4 F5 [G5]
+  m87 349: Bb2 D4 F5 Ab5
+  m87 349.5: Bb2 D4 F5 [Ab5]
+  m87 350: Bb2 D4 F5 Ab5
+  m87 350.5: Bb2 D4 F5 [Ab5]
+  m87 351: Bb2 D4 F5 Ab5
+  m87 351.5: Bb2 D4 F5 [Ab5]
+  m88 352: Bb2 D4 F5 Ab5
+  m88 352.5: Bb2 D4 F5 [Ab5]
+  m88 353: Bb2 D4 F5 D6
+  m88 353.5: Bb2 D4 F5 [D6]
+  m88 354: Bb2 D4 F5 F6
+  m88 354.5: Bb2 D4 F5 [F6]
+  m88 355: Bb2 D4 F5 Ab6
+  m88 355.5: Bb2 D4 F5 [Ab6]
+  m89 356: Bb2 Eb4 G5 G6   (last onset heard by the judging point)

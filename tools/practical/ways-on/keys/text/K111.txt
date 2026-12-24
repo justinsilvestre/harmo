@@ -1,0 +1,30 @@
+K111: early-choral-bach-johann-sebastian-chorales-064, measure 1, time 1.75 (quarter notes from the start)
+judging point: time 9.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V | G: V
+key to judge: D (D major)
+
+=== early-choral-bach-johann-sebastian-chorales-064 around 1.75
+--- expert (main)
+m1          0.00   G: I [GM]
+m1          1.00   G: V [DM]
+--- expert (BCMH)
+m1          0.00   G: I [GM]
+m1          1.00   G: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: G3 B3 D4 G4
+  m1 1: D3 F#3 D4 A4   <== the moment, at time 1.75, while these notes sound
+  m1 2: G2 G3 D4 B4
+  m1 2.5: F#3 [G2 D4 B4]
+  m1 3: A2 E3 A4 [D4]
+  m1 3.5: C#4 [A2 E3 A4]
+  m2 4: B2 D3 B3 G4
+  m2 4.5: C#3 E3 [B3 G4]
+  m2 5: D3 F#3 A3 F#4
+  m2 5.5: D4 [D3 F#3 F#4]
+  m2 5.75: G3 [D3 D4 F#4]
+  m2 6: A2 A3 D4 E4
+  m2 6.5: E3 C#4 [A2 E4]
+  m2 7: D2 F#3 D4
+  m3 8: E3 G3 B3 G4
+  m3 9: D3 F#3 D4 A4
+  m3 9.5: C3 [F#3 D4 A4]   (last onset heard by the judging point)

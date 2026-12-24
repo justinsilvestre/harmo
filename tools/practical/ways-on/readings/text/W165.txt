@@ -1,0 +1,80 @@
+W165: quartets-haydn-franz-joseph-op20-no4-2, measure 32, time 64 (quarter notes from the start)
+judging point: time 72 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: viio65/iv
+chord to judge: V65/VI in d (D minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-2 around 64
+--- expert (main)
+m29        56.50   d: VI [BbM]
+m29        57.50   d: Ger65 [G#Ger+6]
+m30        58.50   d: i64 [Dm]
+m30        59.50   d: V [AM]
+m30        60.00   d: V6/iv [DM]
+m31        60.50   d: iv [Gm]
+m31        61.50   d: bII6 [EbM]
+m32        62.50   d: viio65/iv [F#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m28 56: G4 [Bb2 D6]
+  m28 56.125: A4 [Bb2 D6]
+  m28 56.25: Bb4 [Bb2 D6]
+  m28 56.375: C5 [Bb2 D6]
+  m29 56.5: Bb3 F4 D5 [D6]
+  m29 56.625: C#5 [Bb3 F4 D6]
+  m29 56.75: D5 [Bb3 F4 D6]
+  m29 56.875: C#5 [Bb3 F4 D6]
+  m29 57: D5 [Bb3 F4 D6]
+  m29 57.125: C5 [Bb3 F4 D6]
+  m29 57.25: Bb4 [Bb3 F4 D6]
+  m29 57.375: A4 [Bb3 F4 D6]
+  m29 57.5: G#4 [Bb3 F4 D6]
+  m29 57.75: F5 [Bb3 F4 G#4]
+  m29 58: E5 [Bb3 F4 G#4]
+  m29 58.25: D5 [Bb3 F4 G#4]
+  m30 58.5: A3 A4 D5 [F4]
+  m30 59.5: E4 C#5 [A3]
+  m30 60: F#3
+  m30 60.25: A4 [F#3]
+  m31 60.5: G3 C5
+  m31 60.75: Bb4 [G3]
+  m31 61: G2
+  m31 61.25: D4 [G2]
+  m31 61.5: F4
+  m31 61.75: Eb4
+  m31 62: G3
+  m31 62.25: Bb4 [G3]
+  m32 62.5: A3 D5
+  m32 62.75: C5 [A3]
+  m32 63: A2
+  m32 63.25: Eb4 [A2]
+  m32 63.5: G4
+  m32 63.75: F#4
+  m32 64: A3   <== the moment
+  m32 64.25: C5 [A3]
+  m33 64.5: Bb3 Eb5
+  m33 64.75: D5 [Bb3]
+  m33 65: Bb2
+  m33 65.25: F#4 [Bb2]
+  m33 65.5: A4
+  m33 65.75: G4
+  m33 66: Bb3
+  m33 66.25: D5 [Bb3]
+  m34 66.5: Bb2 G5
+  m34 66.75: F5 [Bb2]
+  m34 67: E5
+  m34 67.25: D5
+  m34 67.5: Bb3 G#4
+  m34 67.75: F4 D5 [Bb3 G#4]
+  m34 68: Bb3 G#4
+  m34 68.25: F4 D5 [Bb3 G#4]
+  m35 68.5: A3 A4 D5 F5
+  m35 68.75: D4 F4 [A3 A4]
+  m35 69: D4 F4 [A3 A4]
+  m35 69.25: D4 F4 [A3 A4]
+  m35 69.5: A2 F4 A4
+  m35 69.75: E4 G4 [A2]
+  m35 70: D4 F4 [A2]
+  m35 70.25: C#4 E4 [A2]
+  m36 70.5: D3 C#4 E4
+  m36 71: A2 [C#4 E4]
+  m36 71.5: D2 D4
+  m0 72: A3   (last onset heard by the judging point)

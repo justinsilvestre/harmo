@@ -1,0 +1,61 @@
+K004: piano-sonatas-beethoven-ludwig-van-op002-no2-1, measure 87, time 173.25 (quarter notes from the start)
+judging point: time 181.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V7
+key to judge: B (B major)
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no2-1 around 173.25
+--- expert (main)
+m83       166.00   e: V [BM]
+m84       166.50   E: I6 [EM]
+m86       170.50   E: V65/V [F#Mm7]
+m87       172.50   E: V7 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m83 166: B5
+  m84 166.5: G#3 B3 E4
+  m84 167: E5 [G#3 B3 E4]
+  m84 167.167: E6 [G#3 B3 E4]
+  m84 167.333: E5 [G#3 B3 E4]
+  m84 167.5: B4
+  m84 167.667: B5
+  m84 167.833: B4
+  m84 168: G#4
+  m84 168.167: G#5
+  m84 168.333: G#4
+  m85 168.5: E4
+  m85 168.667: E5
+  m85 168.833: E4
+  m85 169: B3
+  m85 169.167: B4
+  m85 169.333: B3
+  m85 169.5: G#3
+  m85 169.667: G#4
+  m85 169.833: G#3
+  m85 170: E3
+  m85 170.167: E4
+  m85 170.333: E3
+  m86 170.5: A#2 E3 F#3
+  m87 172.5: B1 A2 D#3 B3   <== the moment, at time 173.25, while these notes sound
+  m88 174.5: E2 G#2
+  m88 175: E3 [E2 G#2]
+  m88 175.167: E4 [E2 G#2]
+  m88 175.333: E3 [E2 G#2]
+  m88 175.5: G#3
+  m88 175.667: G#4
+  m88 175.833: G#3
+  m88 176: B3
+  m88 176.167: B4
+  m88 176.333: B3
+  m89 176.5: E4
+  m89 176.667: E5
+  m89 176.833: E4
+  m89 177: G#4
+  m89 177.167: G#5
+  m89 177.333: G#4
+  m89 177.5: B4
+  m89 177.667: B5
+  m89 177.833: B4
+  m89 178: E5
+  m89 178.167: E6
+  m89 178.333: E5
+  m90 178.5: A#4 E5 F#5
+  m91 180.5: B3 A4 D#5 B5   (last onset heard by the judging point)

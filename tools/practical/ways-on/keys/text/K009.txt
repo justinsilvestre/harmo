@@ -1,0 +1,42 @@
+K009: quartets-haydn-franz-joseph-op20-no3-3, measure 49, time 146.25 (quarter notes from the start)
+judging point: time 154.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+key to judge: C (C major)
+
+=== quartets-haydn-franz-joseph-op20-no3-3 around 146.25
+--- expert (main)
+m47       139.00   D: I [DM]
+m48       141.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m47 139: D3 A3 F#4
+  m48 141: F4 A4 D5
+  m48 141.25: C#4 [F4 A4 D5]
+  m48 141.5: D4 [F4 A4 D5]
+  m48 141.75: A3 [F4 A4 D5]
+  m48 142: G3 [F4 A4 D5]
+  m48 142.25: F3 [F4 A4 D5]
+  m48 142.5: E3 [F4 A4 D5]
+  m48 142.75: D3 [F4 A4 D5]
+  m48 143: C#3 [F4 A4 D5]
+  m48 143.25: D3 [F4 A4 D5]
+  m48 143.5: E3 [F4 A4 D5]
+  m48 143.75: D3 [F4 A4 D5]
+  m49 144: D5 F5 [A4]
+  m49 144.25: C#4 [A4 D5 F5]
+  m49 144.5: D4 [A4 D5 F5]
+  m49 144.75: E4 [A4 D5 F5]
+  m49 145: F4 [A4 D5 F5]
+  m49 145.25: G4 [A4 D5 F5]
+  m49 145.5: F4 [A4 D5 F5]
+  m49 145.75: E4 [A4 D5 F5]
+  m49 146: D4 [A4 D5 F5]
+  m49 146.25: C4 [A4 D5 F5]   <== the moment
+  m49 146.5: B3 [A4 D5 F5]
+  m49 146.75: A3 [A4 D5 F5]
+  m50 147: G#3 E4 B4 E5 [D5]
+  m51 150: A3 C4
+  m51 151: C4 [A3 C4]
+  m51 152: A3 C4 E4
+  m52 153: G#3 B3 E4
+  m52 153.5: D4 [G#3 B3]
+  m52 154: B3 [G#3 B3]   (last onset heard by the judging point)

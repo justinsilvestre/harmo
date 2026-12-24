@@ -1,0 +1,55 @@
+W040: piano-sonatas-mozart-wolfgang-amadeus-k457-1, measure 151, time 603.625 (quarter notes from the start)
+judging point: time 611.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: iv | c: iv
+chord to judge: vi in Ab (A-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k457-1 around 603.625
+--- expert (main)
+m150      596.00   c: iv [Fm]
+--- expert (DT)
+m150      596.00   c: iv [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m149 595.667: E2 [F1 F2 C3]
+  m150 596: F2
+  m150 596.333: C2
+  m150 596.667: F2 [C2]
+  m150 597: Ab2
+  m150 597.333: F2
+  m150 597.667: Ab2 [F2]
+  m150 598: C3
+  m150 598.333: Ab2
+  m150 598.667: C3 [Ab2]
+  m150 599: F3
+  m150 599.333: C3
+  m150 599.667: F3 [C3]
+  m151 600: Ab3
+  m151 600.333: F3
+  m151 600.667: Ab3 [F3]
+  m151 601: C4
+  m151 601.333: Ab3
+  m151 601.667: C4 [Ab3]
+  m151 602: F4
+  m151 602.333: C4
+  m151 602.667: F4 [C4]
+  m151 603: Ab4
+  m151 603.333: F4   <== the moment, at time 603.625, while these notes sound
+  m151 603.667: Ab4 [F4]
+  m152 604: C5
+  m152 604.333: Ab4
+  m152 604.667: C5 [Ab4]
+  m152 605: F5
+  m152 605.333: C5
+  m152 605.667: F5 [C5]
+  m152 606: Ab5
+  m152 606.333: F5
+  m152 606.667: Ab5 [F5]
+  m152 607: C6
+  m152 607.5: G5
+  m153 608: Ab5
+  m153 608.5: E5
+  m153 609: F5
+  m153 609.5: C#5
+  m153 610: D5
+  m153 610.5: Ab5
+  m153 611: F5
+  m153 611.5: D5   (last onset heard by the judging point)

@@ -1,0 +1,27 @@
+K098: quartets-beethoven-ludwig-van-op127-3, measure 169, time 505.875 (quarter notes from the start)
+judging point: time 513.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: I
+key to judge: Ab (A-flat major)
+
+=== quartets-beethoven-ludwig-van-op127-3 around 505.875
+--- expert (main)
+mX3       499.00   Db: I [DbM]
+m168      502.00   Db: V [AbM]
+m169      505.00   Db: I [DbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m167 498: Eb4 Gb4 Bb4 Bb5
+  mX3 499: Db3 F4 Ab4 Db6
+  mX3 500: F2 F3 F4
+  mX3 501: Gb2 Gb3 Gb4
+  m168 502: Ab2 Ab3 Ab4
+  m168 503: Bb2 Bb3 Bb4
+  m168 504: C3 C4 C5
+  m169 505: Db3 Db4 Db5   <== the moment, at time 505.875, while these notes sound
+  m169 506: F2 F3 F4
+  m169 507: Gb2 Gb3 Gb4
+  m170 508: Ab2 Ab3 Ab4
+  m170 509: Bb2 Bb3 Bb4
+  m170 510: C3 C4 C5
+  m171 511: Db3 Db4 Db5
+  m171 512: F2 F3 F4
+  m171 513: Gb2 Gb3 Gb4   (last onset heard by the judging point)

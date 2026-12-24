@@ -1,0 +1,72 @@
+W101: piano-sonatas-beethoven-ludwig-van-op054-1, measure 112, time 334.125 (quarter notes from the start)
+judging point: time 342.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I64
+chord to judge: VI64 in a (A minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op054-1 around 334.125
+--- expert (main)
+m109      327.00   F: V [CM]
+m110      328.00   F: I6 [FM]
+m110      329.00   F: IV [BbM]
+m110      330.00   F: V [CM]
+m111      331.00   F: I64 [FM]
+m111      332.00   F: iv6 [Bbm]
+m112      334.00   F: I64 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m109 327: C3
+  m109 327.25: B2
+  m109 327.5: C3
+  m109 327.75: E3
+  m110 328: A1 F2 G3
+  m110 328.25: F3 [A1 F2]
+  m110 328.5: E3 [A1 F2]
+  m110 328.75: F3 [A1 F2]
+  m110 329: Bb1 C#3 [F2 F3]
+  m110 329.25: D3 [Bb1 F2 F3]
+  m110 329.5: C#3 [F3]
+  m110 329.75: D3 [F3]
+  m110 330: C4
+  m110 330.25: B3
+  m110 330.5: C4
+  m110 330.75: E4
+  m111 331: C3 F3 G4
+  m111 331.25: F4 [C3 F3]
+  m111 331.5: E4 [C3 F3]
+  m111 331.75: F4 [C3 F3]
+  m111 332: Db3 A3 [F3 F4]
+  m111 332.25: Bb3 [Db3 F3 F4]
+  m111 332.5: A3 [F4]
+  m111 332.75: Bb3 [F4]
+  m111 333: C5
+  m111 333.25: B4
+  m111 333.5: C5
+  m111 333.75: F5
+  m112 334: C4 F4 A5   <== the moment, at time 334.125, while these notes sound
+  m112 334.25: E4 [C4 A5]
+  m112 334.5: F4 [C4 A5]
+  m112 334.75: A4 [C4 A5]
+  m112 335: C5 [C4 A5]
+  m112 335.25: B4 G#5 [C4]
+  m112 335.5: C5 A5 [C4]
+  m112 335.75: A4 F5 [C4]
+  m112 336: C4 Bb4 G5
+  m112 336.25: A4 F#5 [C4]
+  m112 336.5: Bb4 G5 [C4]
+  m112 336.75: G4 E5 [C4]
+  m113 337: F4 A4 F5
+  m113 337.25: C4 [A4 F5]
+  m113 337.5: A3 [A4 F5]
+  m113 337.75: C4 [A4 F5]
+  m113 338: F3
+  m113 338.25: C3
+  m113 338.5: A2
+  m113 338.75: C3
+  m113 339: F2 F3
+  m113 339.25: G3 [F2 F3]
+  m113 339.375: F3 [F2 F3]
+  m113 339.5: E3 [F3]
+  m113 339.625: F3 [F3]
+  m113 339.75: A3
+  m114 340: F2 C#4
+  m114 341: Bb2 D4 [F2]
+  m114 342: G2 E3 [F2 D4]   (last onset heard by the judging point)

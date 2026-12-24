@@ -1,0 +1,36 @@
+K093: orchestral-haydn-franz-joseph-symphony-104-1, measure 9, time 32.125 (quarter notes from the start)
+judging point: time 40.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: iio
+key to judge: d (D minor)
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 32.125
+--- expert (main)
+m7         26.00   F: V [CM]
+m8         28.00   F: I [FM]
+m8         30.00   F: V [CM]
+m9         32.00   g: iio [Ad]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 25: F3 F4 F5
+  m7 25.875: F3 F4 F5
+  m7 26: C4 C5 C6
+  m8 28: F3 F4 F5
+  m8 29: F3 F4 F5
+  m8 29.875: F3 F4 F5
+  m8 30: C3 C4 C5
+  m9 32: A3 C4 Eb4   <== the moment, at time 32.125, while these notes sound
+  m9 33: A3 C4 Eb4
+  m9 33.875: D4 [A3 C4]
+  m9 34: A3 C4 D4
+  m9 34.5: G5 [A3 C4 D4]
+  m9 34.875: F#5 [A3 C4 D4]
+  m9 35: F#5 [A3 C4 D4]
+  m9 35.5: F#5 [A3 C4 D4]
+  m10 36: B3 D4 F4
+  m10 37: B3 D4 F4
+  m10 37.875: E4 [B3 D4]
+  m10 38: B3 D4 E4
+  m10 38.5: A5 [B3 D4 E4]
+  m10 38.875: G#5 [B3 D4 E4]
+  m10 39: G#5 [B3 D4 E4]
+  m10 39.5: G#5 [B3 D4 E4]
+  m11 40: C#4 E4 G4   (last onset heard by the judging point)

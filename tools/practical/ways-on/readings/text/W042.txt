@@ -1,0 +1,56 @@
+W042: piano-sonatas-beethoven-ludwig-van-op007-1, measure 97, time 289.25 (quarter notes from the start)
+judging point: time 297.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: vi
+chord to judge: v in c (C minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 289.25
+--- expert (main)
+m95       282.00   Bb: I [BbM]
+m97       288.00   Bb: vi [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m94 281.5: D3 D5
+  m95 282: F2 F3 F4 F5
+  m95 282.5: F3 F5
+  m95 283: F3 F5
+  m95 283.5: F3 F5
+  m95 284: E3 E5
+  m95 284.5: F3 F5
+  m96 285: Bb2 Bb3 Bb4 Bb5
+  m96 285.5: Bb3 Bb5
+  m96 286: Bb3 Bb5
+  m96 286.5: Bb3 Bb5
+  m96 287: A3 A5
+  m96 287.5: Bb3 Bb5
+  m97 288: G3 Bb3 Bb4
+  m97 288.25: C5 [G3 Bb3]
+  m97 288.5: Bb4 [G3 Bb3]
+  m97 288.75: A4 [G3 Bb3]
+  m97 289: Bb4 [G3 Bb3]
+  m97 289.25: A4 [G3 Bb3]   <== the moment
+  m97 289.5: Bb4 [G3 Bb3]
+  m97 289.75: B4 [G3 Bb3]
+  m97 290: C5 [G3 Bb3]
+  m97 290.25: C#5 [G3 Bb3]
+  m97 290.5: D5 [G3 Bb3]
+  m97 290.75: Eb5 [G3 Bb3]
+  m98 291: E5
+  m98 291.002: Gb3 Bb3 Db4 E4 [E5]
+  m98 291.215: F5 [Gb3 Bb3 Db4 E4]
+  m98 291.429: F#5 [Gb3 Bb3 Db4 E4]
+  m98 291.644: G5 [Gb3 Bb3 Db4 E4]
+  m98 291.858: Ab5 [Gb3 Bb3 Db4 E4]
+  m98 292.073: A5 [Gb3 Bb3 Db4 E4]
+  m98 292.288: Bb5 [Gb3 Bb3 Db4 E4]
+  m98 292.502: B5 [Gb3 Bb3 Db4 E4]
+  m98 292.752: C6 [Gb3 Bb3 Db4 E4]
+  m98 293.002: C#6 [Gb3 Bb3 Db4 E4]
+  m98 293.252: D6 [Gb3 Bb3 Db4 E4]
+  m98 293.502: Eb6 [Gb3 Bb3 Db4 E4]
+  m98 293.752: E6 [Gb3 Bb3 Db4 E4]
+  m99 294.002: F3 Bb3 D4 F4 F6
+  m99 294.502: F3 [F6]
+  m99 295.002: F3
+  m99 295.502: D5 Bb5 D6
+  m99 296.002: F3 [D5 Bb5 D6]
+  m99 296.502: F3
+  m100 297.002: Eb5 C6 Eb6   (last onset heard by the judging point)

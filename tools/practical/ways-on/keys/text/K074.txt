@@ -1,0 +1,92 @@
+K074: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 228, time 685.375 (quarter notes from the start)
+judging point: time 693.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+key to judge: F (F major)
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 685.375
+--- expert (main)
+m226      678.00   d: iv [Gm]
+m226      679.00   d: iio [Ed]
+m227      680.00   d: viio7 [C#dd7]
+m228      683.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m226 677.375: C6
+  m226 677.5: Bb5
+  m226 677.625: C6
+  m226 677.75: D6
+  m226 678: G5
+  m226 678.25: Bb5
+  m226 678.375: A5
+  m226 678.5: G5
+  m226 678.625: A5
+  m226 678.75: Bb5
+  m226 679: E5
+  m226 679.25: G5
+  m226 679.375: F5
+  m226 679.5: E5
+  m226 679.625: F5
+  m226 679.75: G5
+  m227 680: C#5
+  m227 680.25: E5
+  m227 680.375: D5
+  m227 680.5: C#5
+  m227 680.625: D5
+  m227 680.75: E5
+  m227 680.875: C#5
+  m227 681: G4
+  m227 681.25: Bb4
+  m227 681.375: A4
+  m227 681.5: G4
+  m227 681.625: A4
+  m227 681.75: Bb4
+  m227 681.875: G4
+  m227 682: E4
+  m227 682.125: D4
+  m227 682.25: C#4
+  m227 682.375: D4
+  m227 682.5: E4
+  m227 682.625: F4
+  m227 682.75: G4
+  m227 682.875: E4
+  m228 683: D4 F4
+  m228 683.25: A4
+  m228 683.5: A4
+  m228 683.75: A4
+  m228 684: Bb4
+  m228 684.25: A4
+  m228 684.5: A4
+  m228 684.75: A4
+  m228 685: G4
+  m228 685.25: A4   <== the moment, at time 685.375, while these notes sound
+  m228 685.5: F4
+  m228 685.75: A4
+  m229 686: C4 E4
+  m229 686.25: A4
+  m229 686.5: Bb4
+  m229 686.75: A4
+  m229 687: A4
+  m229 687.25: A4
+  m229 687.5: G4
+  m229 687.75: A4
+  m229 688: F4
+  m229 688.25: A4
+  m229 688.5: E4
+  m229 688.75: A4
+  m230 689: Bb3 D4
+  m230 689.25: A4
+  m230 689.5: A4
+  m230 689.75: A4
+  m230 690: G4
+  m230 690.25: A4
+  m230 690.5: F4
+  m230 690.75: A4
+  m230 691: E4
+  m230 691.25: A4
+  m230 691.5: D4
+  m230 691.75: A4
+  m231 692: A3 E4
+  m231 692.25: A4
+  m231 692.5: F4
+  m231 692.75: A4
+  m231 693: G4
+  m231 693.25: A4   (last onset heard by the judging point)

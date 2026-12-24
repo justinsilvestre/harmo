@@ -1,0 +1,88 @@
+K075: piano-sonatas-mozart-wolfgang-amadeus-k570-2, measure 38, time 154.375 (quarter notes from the start)
+judging point: time 162.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V65 | Ab: V65
+key to judge: Eb (E-flat major)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k570-2 around 154.375
+--- expert (main)
+m36       147.00   Eb: V2/IV [EbMm7]
+m37       148.00   Ab: V65/IV [AbMm7]
+m37       149.00   Ab: IV [DbM]
+m37       149.50   Ab: ii [Bbm]
+m37       150.00   Ab: I64 [AbM]
+m37       151.00   Ab: V [EbM]
+m38       152.00   Ab: vi [Fm]
+m38       153.00   Ab: V2/V [BbMm7]
+m38       154.00   Ab: V65 [EbMm7]
+--- expert (DT)
+m36       147.00   Ab: V2 [EbMm7]
+m37       148.00   Ab: V65/IV [AbMm7]
+m37       149.00   Ab: IV [DbM]
+m37       149.50   Ab: ii [Bbm]
+m37       150.00   Ab: I64 [AbM]
+m37       151.00   Ab: V [EbM]
+m38       152.00   Ab: vi [Fm]
+m38       153.00   Ab: V2/V [BbMm7]
+m38       154.00   Ab: V65 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 146.5: D4 Bb4 [Ab4]
+  m36 146.75: F4 [Ab4 Bb4]
+  m36 147: Db4 G4 A4
+  m36 147.25: Eb4 Bb4 [G4]
+  m36 147.5: Db4 C5 [G4]
+  m36 147.75: Eb4 Bb4 [G4]
+  m37 148: C4 Gb4 Eb5
+  m37 148.25: Eb4 [Gb4 Eb5]
+  m37 148.5: C4 Ab4 [Gb4]
+  m37 148.75: Eb4 [Gb4 Ab4]
+  m37 149: Db4 F4 [Ab4]
+  m37 149.25: G4 Bb4 [Db4]
+  m37 149.5: Bb3 Ab4 C5
+  m37 149.75: Bb4 Db5 [Bb3]
+  m37 150: Eb4 Ab4 C5
+  m37 150.25: D4 [Ab4 C5]
+  m37 150.5: Eb4 [Ab4 C5]
+  m37 150.75: D4 [Ab4 C5]
+  m37 151: Eb4 G4 Bb4
+  m37 151.25: Bb3 [G4 Bb4]
+  m37 151.5: G3
+  m37 151.75: Eb3
+  m38 152: F3 Ab5
+  m38 152.25: C4 [Ab5]
+  m38 152.5: Ab3 [Ab5]
+  m38 152.75: C4 [Ab5]
+  m38 153: Ab3 G5
+  m38 153.25: F4 F5
+  m38 153.5: Bb3 Eb5
+  m38 153.75: F4 D5
+  m38 154: G3 Db6
+  m38 154.25: Eb4 [Db6]   <== the moment, at time 154.375, while these notes sound
+  m38 154.5: Bb3 [Db6]
+  m38 154.75: Eb4 [Db6]
+  m38 155: Db4 C6
+  m38 155.25: Bb4 Bb5
+  m38 155.5: Eb4 Ab5
+  m38 155.75: Bb4 G5
+  m39 156: C4 Ab4 Ab5
+  m39 156.25: C5 [C4 Ab4]
+  m39 156.5: Db4 F4 Bb4
+  m39 156.75: F5 [Db4 F4]
+  m39 157: Eb3 C4 Eb5
+  m39 157.25: Ab4 [Eb3 C4]
+  m39 157.5: Eb3 Bb3 Db5
+  m39 157.75: G4 [Eb3 Bb3]
+  m39 158: Ab3 Db4 Bb4
+  m39 159: C4 Ab4 [Ab3]
+  m39 159.25: Bb4 [Ab3 C4]
+  m39 159.5: B4
+  m39 159.75: C5
+  m40 160: E4 G4
+  m40 160.25: C5 [E4 G4]
+  m40 160.5: Db5
+  m40 160.75: C5
+  m40 161: F4 Ab4
+  m40 161.25: C5 [F4 Ab4]
+  m40 161.5: C6
+  m40 161.75: C5
+  m40 162: D4 F4
+  m40 162.25: Bb4 [D4 F4]   (last onset heard by the judging point)

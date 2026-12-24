@@ -1,0 +1,73 @@
+W011: variations-and-grounds-mozart-wolfgang-amadeus-k455, measure 160, time 636.75 (quarter notes from the start)
+judging point: time 644.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V65 | G: V65
+chord to judge: VII65 in e (E minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k455 around 636.75
+--- expert (main)
+m159      632.00   G: V65 [DMm7]
+--- expert (B)
+m159      632.00   G: V65 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m158 628.75: B4 [C4]
+  m158 629: A4 [C4]
+  m158 629.25: B3 G4
+  m158 629.5: A3 F#4
+  m158 629.75: G3 E4
+  m158 630: A3 F#4
+  m158 630.25: G4 [A3]
+  m158 630.5: A4 [A3]
+  m158 630.75: G4 [A3]
+  m158 631: F#4 [A3]
+  m158 631.25: G3 E4
+  m158 631.5: F#3 D4
+  m158 631.75: E3 C#4
+  m159 632: F#3 D4
+  m159 632.25: D#4 [F#3]
+  m159 632.5: G3 E4
+  m159 632.75: F#3 D4
+  m159 633: E3 C4
+  m159 633.25: D3 B3
+  m159 633.5: C3 A3
+  m159 633.75: B2 G#3
+  m159 634: C3 A3
+  m159 634.25: B3 [C3]
+  m159 634.5: C4 [C3]
+  m159 634.75: B3 [C3]
+  m159 635: A3 [C3]
+  m159 635.25: B2 G3
+  m159 635.5: A2 F#3
+  m159 635.75: G2 E3
+  m160 636: A2 F#3
+  m160 636.25: G3 [A2]
+  m160 636.5: A3 [A2]
+  m160 636.75: G3 [A2]   <== the moment
+  m160 637: F#3 [A2]
+  m160 637.25: G2 E3
+  m160 637.5: F#2 D3
+  m160 637.75: E2 C#3
+  m160 638: F#2 D3
+  m160 638.25: D#3 [F#2]
+  m160 638.5: G2 E3
+  m160 638.75: F#2 D3
+  m160 639: E2 C3
+  m160 639.25: D2 B2
+  m160 639.5: C2 A2
+  m160 639.75: B1 G#2
+  m161 640: C2 A2
+  m161 640.25: B2 [C2]
+  m161 640.5: C3 [C2]
+  m161 640.75: B2 [C2]
+  m161 641: A2 [C2]
+  m161 641.25: B2 [C2]
+  m161 641.5: B1 G2
+  m161 641.75: A2 [B1]
+  m161 642: A1 F#2
+  m161 642.25: G2 [A1]
+  m161 642.5: A2 [A1]
+  m161 642.75: G2 [A1]
+  m161 643: F#2 [A1]
+  m161 643.25: G2 [A1]
+  m161 643.5: G1 E2
+  m161 643.75: F#2 [G1]
+  m162 644: F#1 D2   (last onset heard by the judging point)

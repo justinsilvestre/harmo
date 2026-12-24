@@ -1,0 +1,77 @@
+W076: piano-sonatas-mozart-wolfgang-amadeus-k311-1, measure 25, time 96.625 (quarter notes from the start)
+judging point: time 104.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I | A: I
+chord to judge: V in D (D major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k311-1 around 96.625
+--- expert (main)
+m23        89.00   A: ii6 [Bm]
+m23        90.00   A: I64 [AM]
+m23        91.00   A: V [EM]
+m24        92.00   A: I [AM]
+m24        94.00   A: V7 [EMm7]
+m25        96.00   A: I [AM]
+--- expert (DT)
+m23        89.00   A: ii6 [Bm]
+m23        90.00   A: I64 [AM]
+m23        91.00   A: V [EM]
+m24        92.00   A: I [AM]
+m24        94.00   A: V7 [EMm7]
+m25        96.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m23 88.75: E5 [A3]
+  m23 89: D3 D4 F#4
+  m23 89.75: B4 [D3 D4]
+  m23 90: E3 C#4 A4
+  m23 91: B3 G#4 [E3]
+  m24 92: A3 A4
+  m24 92.25: E5 [A3]
+  m24 92.5: D#5 [A3]
+  m24 92.75: E5 [A3]
+  m24 93: F#5
+  m24 93.25: E5
+  m24 93.5: A4 D#5
+  m24 93.75: E5 [A4]
+  m24 94: B4 D5
+  m24 94.25: E5 [B4]
+  m24 94.5: A4 D5
+  m24 94.75: E5 [A4]
+  m24 95: G#4 D5
+  m24 95.25: E5 [G#4]
+  m24 95.5: E4 D5
+  m24 95.75: E5 [E4]
+  m25 96: A4 C#5
+  m25 96.25: E5 [A4]
+  m25 96.5: D#5 [A4]   <== the moment, at time 96.625, while these notes sound
+  m25 96.75: E5 [A4]
+  m25 97: F#5
+  m25 97.25: E5
+  m25 97.5: A3 D#5
+  m25 97.75: E5 [A3]
+  m25 98: B3 D5
+  m25 98.25: E5 [B3]
+  m25 98.5: A3 D5
+  m25 98.75: E5 [A3]
+  m25 99: G#3 D5
+  m25 99.25: E5 [G#3]
+  m25 99.5: E3 D5
+  m25 99.75: E5 [E3]
+  m26 100: A3 A4
+  m26 100.25: E4 [A4]
+  m26 100.5: D#4 [A4]
+  m26 100.75: E4 [A4]
+  m26 101: F#4
+  m26 101.25: E4
+  m26 101.5: D#4 A5
+  m26 101.75: E4 [A5]
+  m26 102: D4 B5
+  m26 102.25: E4 [B5]
+  m26 102.5: D4 A5
+  m26 102.75: E4 [A5]
+  m26 103: D4 G#5
+  m26 103.25: E4 [G#5]
+  m26 103.5: D4 E5
+  m26 103.75: E4 [E5]
+  m27 104: C#4 A5
+  m27 104.25: E4 [A5]
+  m27 104.5: D#4 [A5]   (last onset heard by the judging point)

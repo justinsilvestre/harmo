@@ -1,0 +1,26 @@
+K006: early-choral-monteverdi-claudio-madrigals-book-5-06, measure 29, time 114.125 (quarter notes from the start)
+judging point: time 122.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: VI6
+key to judge: Bb (B-flat major)
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-06 around 114.125
+--- expert (main)
+m28       108.00   g: I [GM]
+m28       110.00   d: i [Dm]
+m29       112.00   d: v [Am]
+m29       114.00   d: VI6 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 107: D4 [G3 G4 B4 D5]
+  m28 108: G3 D4 G4 B4 D5
+  m28 110: D4 D5 F5
+  m28 111: D5 F5 [D4]
+  m29 112: A3 D5 F5
+  m29 113: C5 E5 [A3]
+  m29 114: D4 [C5 E5]   <== the moment, at time 114.125, while these notes sound
+  m29 115: Bb4 D5 [D4]
+  m30 116: G3 Bb4 D5
+  m30 117: A4 C5 [G3]
+  m30 118: G3 A4 C5
+  m30 119: G3 G4 Bb4
+  m31 120: D4 F#4 A4
+  m31 122: F#4 A4 [D4]   (last onset heard by the judging point)

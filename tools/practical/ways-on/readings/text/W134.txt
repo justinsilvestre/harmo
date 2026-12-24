@@ -1,0 +1,95 @@
+W134: piano-sonatas-mozart-wolfgang-amadeus-k309-3, measure 48, time 95.875 (quarter notes from the start)
+judging point: time 103.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I6 | G: I6
+chord to judge: V2 in e (E minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k309-3 around 95.875
+--- expert (main)
+m45        88.50   G: V65 [DMm7]
+m46        90.50   G: I [GM]
+m48        94.50   G: I6 [GM]
+--- expert (DT)
+m45        88.50   G: V65 [DMm7]
+m46        90.50   G: I [GM]
+m48        94.50   G: I6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 88: G5
+  m44 88.1667: F#5
+  m44 88.3333: F5 [F#5]
+  m45 88.5: F#5
+  m45 88.6667: G5
+  m45 88.8333: F#5 [G5]
+  m45 89: E5
+  m45 89.1667: D5
+  m45 89.3333: C#5 [D5]
+  m45 89.5: D5
+  m45 89.6667: E5
+  m45 89.8333: D5 [E5]
+  m45 90: C5
+  m45 90.1667: B4
+  m45 90.3333: A4 [B4]
+  m46 90.5: B4
+  m46 91: G3 D4 [B4]
+  m46 91.25: D5 [G3 D4]
+  m46 91.375: C5 [G3 D4]
+  m46 91.5: G3 D4 B4
+  m46 92: G3 D4
+  m46 92.25: B4 [G3 D4]
+  m47 92.5: B4
+  m47 93: G3 D4 [B4]
+  m47 93.25: D5 [G3 D4]
+  m47 93.375: C5 [G3 D4]
+  m47 93.5: G3 D4 B4
+  m47 94: G3 D4
+  m47 94.25: D5 [G3 D4]
+  m48 94.5: B2 G3 B5
+  m48 94.6667: D6 [B2 G3]
+  m48 94.8333: C6 [B2 G3 D6]
+  m48 95: B5 [B2 G3]
+  m48 95.1667: A5 [B2 G3]
+  m48 95.3333: G5 [B2 G3 A5]
+  m48 95.5: F#5
+  m48 95.6667: A5
+  m48 95.8333: G5 [A5]   <== the moment, at time 95.875, while these notes sound
+  m48 96: B5
+  m48 96.1667: D#5
+  m48 96.3333: F#5 [D#5]
+  m49 96.5: C3 G3 E5
+  m49 96.6667: G5 [C3 G3]
+  m49 96.8333: F#5 [C3 G3 G5]
+  m49 97: E5 [C3 G3]
+  m49 97.1667: D5 [C3 G3]
+  m49 97.3333: C5 [C3 G3 D5]
+  m49 97.5: B4
+  m49 97.6667: D5
+  m49 97.8333: C5 [D5]
+  m49 98: E5
+  m49 98.1667: G#4
+  m49 98.3333: B4 [G#4]
+  m50 98.5: A3 A4
+  m50 98.6667: C4 C5
+  m50 98.8333: B3 B4 [C4 C5]
+  m50 99: A3 A4
+  m50 99.1667: G3 G4
+  m50 99.3333: F#3 F#4 [G3 G4]
+  m50 99.5: E3 E4
+  m50 99.6667: G3 G4
+  m50 99.8333: F#3 F#4 [G3 G4]
+  m50 100: A3 A4
+  m50 100.167: C#3 C#4
+  m50 100.333: E3 E4 [C#3 C#4]
+  m51 100.5: D3 D4
+  m51 100.667: E3 E4
+  m51 100.833: C#3 C#4 [E3 E4]
+  m51 101: D3 D4
+  m51 101.167: E3 E4
+  m51 101.333: C#3 C#4 [E3 E4]
+  m51 101.5: D3 D4
+  m51 101.667: E3 E4
+  m51 101.833: C#3 C#4 [E3 E4]
+  m51 102: D3 D4
+  m51 102.167: E3 E4
+  m51 102.333: C#3 C#4 [E3 E4]
+  m52 102.5: D3 D4
+  m52 103: C5
+  m52 103.5: C5   (last onset heard by the judging point)

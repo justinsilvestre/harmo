@@ -1,0 +1,96 @@
+W123: quartets-beethoven-ludwig-van-op130-3, measure 66, time 260.875 (quarter notes from the start)
+judging point: time 268.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Gb: V
+chord to judge: viio64 in Gb (G-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-3 around 260.875
+--- expert (main)
+m64       253.00   Gb: IV [CbM]
+m64       254.00   Gb: I6 [GbM]
+m64       255.00   Gb: V43 [DbMm7]
+m65       256.00   Gb: I [GbM]
+m65       257.00   Gb: IV [CbM]
+m65       258.00   Gb: I64 [GbM]
+m65       259.00   Gb: V [DbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m64 253: Cb3 Ab4 Eb6
+  m64 253.25: Gb4 [Cb3 Eb6]
+  m64 253.5: Gb3 Gb5 [Gb4 Eb6]
+  m64 253.75: Eb4 Gb4 [Eb6]
+  m64 254: Bb2 Ab4 Db6
+  m64 254.125: Db5 [Bb2 Ab4]
+  m64 254.25: Gb4 Eb5 [Bb2]
+  m64 254.375: F5 [Bb2 Gb4]
+  m64 254.5: Gb3 Db5 Gb5 [Gb4]
+  m64 254.625: Ab5 [Gb3 Gb4 Db5]
+  m64 254.75: Db4 Gb4 Bb5
+  m64 254.875: Cb6 [Db4 Gb4]
+  m64 255: Ab2 Cb5 Db6
+  m64 255.125: Eb6 [Ab2 Cb5]
+  m64 255.25: F6 [Ab2 Cb5]
+  m64 255.375: Gb6 [Ab2 Cb5]
+  m64 255.5: Db3 Db5 Ab6 [Cb5]
+  m64 255.75: Cb4 Db4 Ab4 Cb6
+  m64 255.875: F4 [Cb4 Db4 Cb6]
+  m65 256: Gb2 Gb4 Db5 Cb6
+  m65 256.25: Bb5 [Gb2 Gb4 Db5]
+  m65 256.5: Db3 Gb4 Cb6 [Db5]
+  m65 256.75: Bb3 Db6 [Db5]
+  m65 257: Cb3 Gb4 Eb6
+  m65 257.25: Eb6 [Cb3 Gb4]
+  m65 257.5: Eb3 Eb4 F6 [Gb4]
+  m65 257.75: Gb3 Cb4 Gb6 [Gb4]
+  m65 258: Db3 Eb6 [Gb4]
+  m65 258.25: Db6 [Db3 Gb4]
+  m65 258.5: Gb3 Db4 Cb6 [Gb4]
+  m65 258.75: Db3 Bb3 Bb5 [Gb4]
+  m65 259: Db3 Db4 F4 Ab5
+  m66 260: G5
+  m66 260.125: Ab5
+  m66 260.25: Ab3
+  m66 260.375: Bb3
+  m66 260.5: Cb4
+  m66 260.625: Db4
+  m66 260.75: Eb4
+  m66 260.875: F4   <== the moment
+  m66 261: Gb4
+  m66 261.125: Ab4
+  m66 261.25: Bb4
+  m66 261.375: Cb5
+  m66 261.5: Db5
+  m66 261.625: Eb5
+  m66 261.75: F5
+  m66 261.875: Gb5
+  m66 262: Ab5
+  m66 262.125: Bb5
+  m66 262.25: Cb6
+  m66 262.375: Db6
+  m67 262.5: Cb4 Eb6
+  m67 262.75: Ab4 [Eb6]
+  m67 263: Gb4 [Eb6]
+  m67 263.25: Cb4 Db6
+  m67 263.375: Cb6 [Cb4]
+  m67 263.5: Bb3 Db6
+  m67 263.75: Gb3 Gb4 [Db6]
+  m67 264: Db3 Db4 Gb5
+  m67 264.25: Bb2 Bb3 [Gb5]
+  m67 264.5: Cb3 Eb3 Eb4 Eb5
+  m67 264.75: Ab3 [Eb3 Eb4 Eb5]
+  m67 265: F3 F4 [Eb5]
+  m67 265.25: Ab2 Db5 [F3 F4]
+  m67 265.375: Cb5 [Ab2 F3 F4]
+  m67 265.5: Bb2 Db5 [F3 F4]
+  m67 265.75: Gb3 [F3 F4 Db5]
+  m67 266: Db3 Gb3 Gb4
+  m67 266.25: Bb2 [Gb3 Gb4]
+  m68 266.5: Ab2 Cb4 Eb4 Eb6
+  m68 266.75: Gb3 [Cb4 Eb4 Eb6]
+  m68 267: F3 F4 [Cb4 Eb6]
+  m68 267.25: Ab2 Db6 [Cb4 F4]
+  m68 267.375: Cb6 [Ab2 Cb4 F4]
+  m68 267.5: Bb2 Bb3 Db6 [F4]
+  m68 267.75: Ab3 [Bb3 F4 Db6]
+  m68 268: Gb3 Bb3 Gb4 Gb6
+  m68 268.25: Bb2 [Bb3 Gb4 Gb6]
+  m68 268.5: Cb3 Ab3 Ab5 [Gb4]
+  m68 268.75: Cb4 [Ab3 Gb4 Ab5]   (last onset heard by the judging point)

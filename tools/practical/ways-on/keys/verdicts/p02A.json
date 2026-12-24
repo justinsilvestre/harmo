@@ -1,0 +1,156 @@
+[
+ {
+  "name": "K023",
+  "verdict": "wrong",
+  "relation": "dominant key (minor)",
+  "confidence": "high",
+  "reason": "The moment is an A major run with C# over A-E-G, going on through A#dim and F#7 to B minor; the D#s before are only neighbours to E in A7 and no E minor chord or cadence appears."
+ },
+ {
+  "name": "K024",
+  "verdict": "doubtful",
+  "relation": "minor subdominant; relative of the C major tonicized by the chord",
+  "confidence": "medium",
+  "reason": "G-B-D-F resolves straight to C-E-G, so C is the tonic heard; A minor can only be argued as VII7-III, with no G# or A minor chord and Ab sounding just before."
+ },
+ {
+  "name": "K025",
+  "verdict": "wrong",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "The run over A-F# falls to D and the theme then returns on G major; the E in the bass is a passing scale step and nothing supports E minor as tonic."
+ },
+ {
+  "name": "K026",
+  "verdict": "doubtful",
+  "relation": "dominant key (major)",
+  "confidence": "medium",
+  "reason": "The D chord with C# neighbours after the augmented sixth is dwelt on, but at the moment the bass takes C natural and falls to Bb with G above, which makes D the dominant of G minor."
+ },
+ {
+  "name": "K027",
+  "verdict": "wrong",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "The melody over the moment moves F-Eb-D and the chords around it are Eb-C-G; the constant Eb makes F a dominant, and the E naturals earlier were only neighbours."
+ },
+ {
+  "name": "K028",
+  "verdict": "plausible",
+  "relation": "relative key; key reached after the moment",
+  "confidence": "high",
+  "reason": "Bb-Db at the moment leads through Db to Eb7 and a clear Ab cadence at time 94, so it is heard as ii opening the move to Ab."
+ },
+ {
+  "name": "K029",
+  "verdict": "doubtful",
+  "relation": "supertonic key, briefly tonicized",
+  "confidence": "medium",
+  "reason": "Bb-G-F#-A-G-Bb outlines G minor with its leading note, but F and E natural follow at once and the run carries on in F major to A and C."
+ },
+ {
+  "name": "K030",
+  "verdict": "wrong",
+  "relation": "key hinted only well after the moment",
+  "confidence": "medium",
+  "reason": "The bare B comes from B minor and goes on with F#-A-B to E minor; only the last onset, D-F-G#-B, points to A minor, and the moment takes no part in that."
+ },
+ {
+  "name": "K031",
+  "verdict": "wrong",
+  "relation": "subdominant key, just tonicized",
+  "confidence": "medium",
+  "reason": "The E chord was only touched a beat before; the moment's E#-G#-B-C# is V7 of F# and leads to B over F#, F#7 and B, so its E# denies E major."
+ },
+ {
+  "name": "K032",
+  "verdict": "plausible",
+  "relation": "relative key; key reached after the moment",
+  "confidence": "high",
+  "reason": "The bass F at the moment goes on to D with B and then C, so the line A-G-E-G-F-D-C is heard turning into a cadence on C, confirmed by the C chords that follow."
+ },
+ {
+  "name": "K033",
+  "verdict": "plausible",
+  "relation": "key just left (minor dominant)",
+  "confidence": "medium",
+  "reason": "The G-B-D chord can close the preceding G minor passage as a major tonic, with Eb-C over held G as iv, though the F and C-Eb-G after it lean to C minor."
+ },
+ {
+  "name": "K034",
+  "verdict": "doubtful",
+  "relation": "submediant key; one chord of the passage",
+  "confidence": "medium",
+  "reason": "The moment is an F-A chord followed by C and D minor, but it is one step in a falling sequence G-Am-Em-F-C-Dm-Am with B natural on both sides and no cadence on F."
+ },
+ {
+  "name": "K035",
+  "verdict": "plausible",
+  "relation": "dominant key; key reached after the moment",
+  "confidence": "high",
+  "reason": "The B minor harmony with A# in the bass goes on to E7 with G# and then A with C#, so it is heard as ii preparing A major."
+ },
+ {
+  "name": "K036",
+  "verdict": "wrong",
+  "relation": "dominant key",
+  "confidence": "high",
+  "reason": "C-E at the moment closes the phrase as tonic, with F natural and a cadence G-C right after and the theme starting again on C; there is no F#."
+ },
+ {
+  "name": "K037",
+  "verdict": "plausible",
+  "relation": "supertonic key; key reached after the moment (relative of F)",
+  "confidence": "high",
+  "reason": "The F chord moves by B and C# in the bass to D minor and its dominant A-C#-E, and D minor was also heard shortly before, so F fits as its III."
+ },
+ {
+  "name": "K038",
+  "verdict": "wrong",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "F-A-C-Eb leads to Bb and G minor and then a D major chord with F# as dominant of G; the Eb and the lack of any D minor harmony rule out D minor."
+ },
+ {
+  "name": "K039",
+  "verdict": "doubtful",
+  "relation": "dominant key (minor)",
+  "confidence": "medium",
+  "reason": "B-D#-F#-A resolves to E minor as its dominant; only the F# major chord at the very end suggests B minor, with the moment as V7 of iv."
+ },
+ {
+  "name": "K040",
+  "verdict": "doubtful",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The E-G and F-A thirds over A would fit F on their own, but the bass A pedal with F# and then C# around D makes D the tonic."
+ },
+ {
+  "name": "K041",
+  "verdict": "doubtful",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "The lone D# prolongs a B chord reached from F# minor, but A natural sounds before it and again in the rising line; only the final A# leans to B major."
+ },
+ {
+  "name": "K042",
+  "verdict": "wrong",
+  "relation": "supertonic key, just left",
+  "confidence": "medium",
+  "reason": "D minor was left at the G7 with B natural; the moment's D-F is passing between E-G and C-E under a held C, inside a clear C major resolution."
+ },
+ {
+  "name": "K043",
+  "verdict": "wrong",
+  "relation": "flattened seventh key",
+  "confidence": "high",
+  "reason": "D-F, F-A, E-G lead to C-E and then G7-C cadences, with B natural and E natural throughout and no Bb anywhere."
+ },
+ {
+  "name": "K044",
+  "verdict": "plausible",
+  "relation": "relative key; key reached after the moment",
+  "confidence": "high",
+  "reason": "The F chord with its 4-3 suspension steps to G minor at time 70 and then D major with F#, so it is heard as VII leading into G minor."
+ }
+]

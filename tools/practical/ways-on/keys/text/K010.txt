@@ -1,0 +1,74 @@
+K010: piano-sonatas-beethoven-ludwig-van-op002-no3-1, measure 63, time 249.375 (quarter notes from the start)
+judging point: time 257.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V2
+key to judge: e (E minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no3-1 around 249.375
+--- expert (main)
+m62       244.00   C: I [CM]
+m63       248.00   G: V2 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m61 241.5: C4 E4 G4
+  m61 241.75: G5 [C4 E4]
+  m61 242: C4 E4 G4
+  m61 242.25: C5 [C4 E4]
+  m61 242.5: E5 [C4 E4]
+  m61 242.75: G5 [C4 E4]
+  m61 243: E4 G4 C5
+  m61 243.25: C6 [E4 G4]
+  m61 243.5: E4 G4 C5
+  m61 243.75: C6 [E4 G4]
+  m62 244: E4 G4 C5
+  m62 244.25: E5 [E4 G4]
+  m62 244.5: G5 [E4 G4]
+  m62 244.75: C6 [E4 G4]
+  m62 245: G4 C5 E5
+  m62 245.25: E6 [G4 C5]
+  m62 245.5: G4 C5 E5
+  m62 245.75: E6 [G4 C5]
+  m62 246: G4 C5 E5
+  m62 246.25: E6 [G4 C5]
+  m62 246.5: C6 [G4 C5]
+  m62 246.75: G5 [G4 C5]
+  m62 247: E5
+  m62 247.25: C5
+  m62 247.5: G4
+  m62 247.75: E4
+  m63 248: C3 F#3 A3 C4 F#4
+  m63 248.25: A4 [C3 F#3 A3 C4]
+  m63 248.5: D5 [C3 F#3 A3 C4]
+  m63 248.75: F#5 [C3 F#3 A3 C4]
+  m63 249: C4 F#4 A4
+  m63 249.25: A5 [C4 F#4]   <== the moment, at time 249.375, while these notes sound
+  m63 249.5: C4 F#4 A4
+  m63 249.75: A5 [C4 F#4]
+  m63 250: C4 F#4 A4
+  m63 250.25: D5 [C4 F#4]
+  m63 250.5: F#5 [C4 F#4]
+  m63 250.75: A5 [C4 F#4]
+  m63 251: F#4 C5 D5
+  m63 251.25: D6 [F#4 C5]
+  m63 251.5: F#4 C5 D5
+  m63 251.75: D6 [F#4 C5]
+  m64 252: F#4 C5 D5
+  m64 252.25: F#5 [F#4 C5]
+  m64 252.5: A5 [F#4 C5]
+  m64 252.75: D6 [F#4 C5]
+  m64 253: C4 F#4 A4
+  m64 253.25: A5 [C4 F#4]
+  m64 253.5: C4 F#4 A4
+  m64 253.75: A5 [C4 F#4]
+  m64 254: C4 F#4 A4
+  m64 254.25: A5 [C4 F#4]
+  m64 254.5: F#5 [C4 F#4]
+  m64 254.75: D5 [C4 F#4]
+  m64 255: A4
+  m64 255.25: F#4
+  m64 255.5: D4
+  m64 255.75: A3
+  m65 256: B2 D3 G3 B3
+  m65 256.25: D4 [B2 D3 G3]
+  m65 256.5: G4 [B2 D3 G3]
+  m65 256.75: B4 [B2 D3 G3]
+  m65 257: G3 B3 D4
+  m65 257.25: D5 [G3 B3]   (last onset heard by the judging point)

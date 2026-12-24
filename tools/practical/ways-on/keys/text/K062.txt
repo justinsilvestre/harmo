@@ -1,0 +1,25 @@
+K062: quartets-beethoven-ludwig-van-op131-7, measure 239, time 957.625 (quarter notes from the start)
+judging point: time 965.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C#: I6
+key to judge: A (A major)
+
+=== quartets-beethoven-ludwig-van-op131-7 around 957.625
+--- expert (main)
+m237      950.00   D: ii [Em]
+m238      952.00   D: V43/ii [BMm7]
+m238      954.00   D: ii [Em]
+m239      956.00   C#: I6 [C#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m237 950: E4 G4 B4 [E4]
+  m238 952: F#4 A4 D#5 [E4]
+  m238 954: G4 B4 E5 [E4]
+  m239 956: E#4 G#4 B4 D5   <== the moment, at time 957.625, while these notes sound
+  m239 958: G#4 C#5 [E#4 G#4]
+  m239 959: C#4 [E#4 G#4 C#5]
+  m240 960: C#4 G#4 [E#4 C#5]
+  m240 961: C#3 [C#4 E#4 G#4 C#5]
+  m240 961.5: E#3 [C#4 E#4 G#4 C#5]
+  m240 962: G#3 [C#4 E#4 G#4 C#5]
+  m240 963: G#3 G#5 [C#4 E#4 G#4]
+  m240 963.5: C#3 [C#4 E#4 G#4 G#5]
+  m241 964: C#2 G#2 F4 G#5 [C#4 G#4]   (last onset heard by the judging point)

@@ -1,0 +1,43 @@
+K016: variations-and-grounds-purcell-henry-chacony-z730, measure 82, time 245.625 (quarter notes from the start)
+judging point: time 253.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V6/iv
+key to judge: c (C minor)
+
+=== variations-and-grounds-purcell-henry-chacony-z730 around 245.625
+--- expert (main)
+m80       238.00   g: iv6 [Cm]
+m81       240.00   g: V [DM]
+m82       243.00   g: V6/iv [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m80 238: Eb3 Bb3 G5 [D5]
+  m80 238.5: F#5 [Eb3 Bb3 D5]
+  m80 239: G3 C5 G5 [Eb3]
+  m80 239.5: E5 [Eb3 G3 C5]
+  m81 240: D3 A3 C5 F#5
+  m81 240.5: E5 [D3 A3 C5]
+  m81 241: D3 D4 Bb4 F#5
+  m81 241.5: G5 [D3 D4 Bb4]
+  m81 242: A4 A5 [D3 D4]
+  m81 242.5: F#5 [D3 D4 A4]
+  m82 243: B2 D4 A4 G5
+  m82 243.5: F5 [B2 D4 A4]
+  m82 244: B2 D4 G4 Eb5
+  m82 244.5: D5 [B2 D4 G4]
+  m82 245: C5 [B2 D4 G4]
+  m82 245.5: D5 [B2 D4 G4]   <== the moment, at time 245.625, while these notes sound
+  m83 246: C3 C4 G4 Eb5
+  m83 246.5: D5 [C3 C4 G4]
+  m83 247: C3 Eb4 G4 C5
+  m83 247.5: Bb4 [C3 Eb4 G4]
+  m83 248: A4 [C3 Eb4 G4]
+  m83 248.5: Bb4 [C3 Eb4 G4]
+  m84 249: D3 A3 G4 C5
+  m84 249.5: A4 [D3 A3 G4]
+  m84 250: D5 [D3 A3 G4]
+  m84 250.5: C5 [D3 A3 G4]
+  m84 251: D4 F#4 Bb4 [D3]
+  m84 251.5: A4 [D3 D4 F#4]
+  m85 252: G2 D4 G4 Bb4
+  m85 252.5: D4 F#4 [G2 D4]
+  m85 253: E4 G4 [G2 D4]
+  m85 253.5: F#4 A4 [G2 D4]   (last onset heard by the judging point)

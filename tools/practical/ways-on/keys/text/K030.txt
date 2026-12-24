@@ -1,0 +1,27 @@
+K030: piano-sonatas-beethoven-ludwig-van-op090-1, measure 84, time 251.375 (quarter notes from the start)
+judging point: time 259.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: b: i
+key to judge: a (A minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op090-1 around 251.375
+--- expert (main)
+m82       244.00   b: i [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m82 244: B4
+  m83 247: B4
+  m84 250: B4   <== the moment, at time 251.375, while these notes sound
+  m84 252: F#4 A4 B4 A5
+  m84 252.5: B4 [F#4 A4 A5]
+  m85 253: F#4 A4 B4 A5
+  m85 253.5: B4 [F#4 A4 A5]
+  m85 254: B4 [A5]
+  m85 254.5: B4 G5
+  m85 255: F#4 A4 B4 F#5
+  m85 255.5: B4
+  m86 256: E4 G4 B4 G5 B5
+  m86 256.5: B4 [E4 G4 G5 B5]
+  m86 257: B4
+  m86 257.5: B4
+  m86 258: E4 G4 B4 G5 B5
+  m86 258.5: B4 [E4 G4 G5 B5]
+  m87 259: D4 F4 B4 G#5 B5   (last onset heard by the judging point)

@@ -1,0 +1,33 @@
+W169: openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post, measure 87, time 260.5 (quarter notes from the start)
+judging point: time 268.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: V in Eb (E-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post around 260.5
+--- expert (main)
+m86       255.00   Eb: I64 [EbM]
+m87       258.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m85 253: Bb2 Ab3 Bb3 F4 Bb4 D5 [F5]
+  m85 253.5: Bb2 Ab3 Bb3 F4 Bb4 D5 [F5]
+  m85 254: Eb5 [Bb2 Ab3 Bb3 F4 Bb4 D5]
+  m85 254.5: Bb2 Ab3 Bb3 F4 Bb4 D5
+  m86 255: Bb2 G3 Bb3 Eb4 Bb4 Eb5
+  m86 256: Bb2 G3 Bb3 Eb4 Bb4 Eb5 [Eb5]
+  m86 256.5: Bb2 G3 Bb3 Eb4 Bb4 Eb5
+  m86 257.5: Bb2 G3 Bb3 Eb4 Bb4 Eb5
+  m87 258: Bb2 Ab3 Bb3 F4 Bb4 D5
+  m87 259: Bb2 Ab3 Bb3 F4 Bb4 C5 D5
+  m87 259.5: Bb2 Ab3 Bb3 F4 Bb4 D5
+  m87 260.5: Bb2 Ab3 Bb3 F4 Bb4 C5 D5   <== the moment
+  m88 261: Bb2 G3 Bb3 Eb4 Bb4 Eb5
+  m88 262: Bb2 G3 Bb3 Eb4 Bb4 Eb5
+  m88 262.5: Bb2 G3 Bb3 Eb4 Bb4 Eb5
+  m88 263.5: Bb2 G3 Bb3 Eb4 Bb4 Eb5
+  m89 264: Bb2 F3 Eb4 F4 A4 C5 F5
+  m89 265: Bb2 F3 Eb4 F4 A4 C5 [F5]
+  m89 265.5: Bb2 F3 Eb4 F4 A4 C5 [F5]
+  m89 266.5: Bb2 F3 Eb4 F4 A4 C5 [F5]
+  m90 267: Bb2 F3 Ab3 Bb3 D4 F4 Ab4 Bb4 Ab5
+  m90 268: Bb2 F3 Ab3 Bb3 D4 F4 Ab4 Bb4 [Ab5]
+  m90 268.5: Bb2 F3 Ab3 Bb3 D4 F4 Ab4 Bb4 [Ab5]   (last onset heard by the judging point)

@@ -90,12 +90,12 @@ def main():
     work, pid, time = args[0], args[1], float(args[2])
     before, after = (float(value) for value in args[3:5]) if len(args) > 4 else (5.0, 8.0)
     pieces = corpus.manifest()
-    document = corpus.analysis(pid, pieces)
     print(f"=== {pid} around {time:g}")
     print_labels(work, pieces, pid, time - before, time + after, engine)
     print_notes(pieces, pid, time - before, time + after)
     if not engine:
         return
+    document = corpus.analysis(pid, pieces)
     print_spans(document, time - before, time + after)
     print_held(document, time)
 

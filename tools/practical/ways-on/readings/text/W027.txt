@@ -1,0 +1,85 @@
+W027: piano-sonatas-mozart-wolfgang-amadeus-k309-2, measure 71, time 210.75 (quarter notes from the start)
+judging point: time 218.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I64 | F: I64
+chord to judge: IV64 in C (C major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k309-2 around 210.75
+--- expert (main)
+m69       204.00   F: I [FM]
+m69       205.00   F: V65 [CMm7]
+m69       206.00   F: V43 [CMm7]
+m69       206.25   F: I [FM]
+m69       206.50   F: V6 [CM]
+m69       206.75   F: vi7 [Dmm7]
+m70       207.00   F: V [CM]
+m70       207.25   F: viio/V [Bd]
+m70       207.50   F: V2 [CMm7]
+m70       208.50   F: V6 [CM]
+m70       209.50   F: viio7/V [Bdd7]
+m71       210.50   F: I64 [FM]
+--- expert (DT)
+m68       203.00   F: I6 [FM]
+m69       204.00   F: I [FM]
+m69       205.00   F: V65 [CMm7]
+m69       206.00   F: V43 [CMm7]
+m69       206.25   F: I [FM]
+m69       206.50   F: V6 [CM]
+m69       206.75   F: vi7 [Dmm7]
+m70       207.00   F: V [CM]
+m70       207.25   F: viio/V [Bd]
+m70       207.50   F: V2 [CMm7]
+m70       208.50   F: I6 [FM]
+m70       209.50   F: viio7/V [Bdd7]
+m71       210.00   F: I64 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m68 203: A2 A3
+  m68 203.25: Bb2 Bb3
+  m68 203.5: B2 B3
+  m68 203.75: C3 C4
+  m69 204: F2 F3 A4 C5
+  m69 204.25: A4 C5 [F2 F3]
+  m69 204.5: A4 C5 [F2 F3]
+  m69 204.75: G3 A4 C5
+  m69 204.875: F3 [A4 C5]
+  m69 205: E2 E3 Bb4 C5
+  m69 205.25: Bb4 C5 [E2 E3]
+  m69 205.5: Bb4 C5
+  m69 205.75: E3 E4 Bb4 C5
+  m69 206: G3 G4 Bb4 C5
+  m69 206.25: F3 F4 A4 C5
+  m69 206.5: E3 E4 G4 C5
+  m69 206.75: D3 D4 F4 C5
+  m70 207: C3 C4 E4 C5
+  m70 207.25: B2 B3 F4 D5
+  m70 207.5: Bb2 Bb3 G4 E5
+  m70 208.5: A2 A3 A4 F5
+  m70 209.5: B2 Ab3 F4 D5
+  m71 210.5: C3 A3 F4 C5   <== the moment, at time 210.75, while these notes sound
+  m71 211.5: C3 A3 C4 F4
+  m71 212: C3 Bb3 E4 G4
+  m71 212.5: C3 Bb3 D4 F4
+  m71 212.75: E4 G4 [C3 Bb3]
+  m72 213: F3 Bb3 E4 G4
+  m72 213.5: G#4 [F3 Bb3 E4]
+  m72 214: F3 A3 F4 A4
+  m72 215: A4
+  m72 215.125: A5
+  m72 215.25: Bb4
+  m72 215.375: Bb5
+  m72 215.5: B4
+  m72 215.625: B5
+  m72 215.75: C5
+  m72 215.875: C6
+  m73 216: C3 A3 F5
+  m73 216.75: Bb3 G5 [C3]
+  m73 216.875: A3 F5 [C3]
+  m73 217: G3 E5 [C3]
+  m73 217.75: E5
+  m73 217.875: E6
+  m73 218: F5
+  m73 218.125: F6
+  m73 218.25: E5
+  m73 218.375: E6
+  m73 218.5: F5
+  m73 218.625: F6
+  m73 218.75: D5   (last onset heard by the judging point)

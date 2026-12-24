@@ -1,0 +1,77 @@
+W147: piano-sonatas-mozart-wolfgang-amadeus-k284-1, measure 20, time 76.625 (quarter notes from the start)
+judging point: time 84.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: vi7 | D: V
+chord to judge: ii in A (A major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k284-1 around 76.625
+--- expert (main)
+m18        69.00   D: V6 [AM]
+m18        69.50   D: I [DM]
+m18        70.00   D: V43 [AMm7]
+m18        70.50   D: V6 [AM]
+m18        71.00   D: I [DM]
+m18        71.50   D: vi7 [Bmm7]
+m19        72.00   D: V [AM]
+m19        73.50   D: I6 [DM]
+m19        74.00   D: V43 [AMm7]
+m19        74.50   D: I [DM]
+m19        75.00   D: V6 [AM]
+m19        75.50   D: vi7 [Bmm7]
+m20        76.00   D: V [AM]
+m20        76.50   D: vi7 [Bmm7]
+--- expert (DT)
+m18        71.00   D: I [DM]
+m19        72.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 68.75: A4 [D5]
+  m18 69: C#4 E5
+  m18 69.25: A4 [E5]
+  m18 69.5: D4 F#5
+  m18 69.75: A4 [F#5]
+  m18 70: E4 G5
+  m18 70.25: A4 [G5]
+  m18 70.5: C#4 F#5
+  m18 70.75: A4 E5
+  m18 71: D4 F#5
+  m18 71.25: A4 [F#5]
+  m18 71.5: B3 E5
+  m18 71.75: A4 D5
+  m19 72: A3 C#5 E5 A5
+  m19 72.25: A4 [C#5 E5 A5]
+  m19 72.5: G#4 [C#5 E5 A5]
+  m19 72.75: A4 [C#5 E5 A5]
+  m19 73: B4
+  m19 73.25: A4
+  m19 73.5: F#4 A5
+  m19 73.75: A4 [A5]
+  m19 74: E4 G5
+  m19 74.25: A4 [G5]
+  m19 74.5: D4 F#5
+  m19 74.75: A4 [F#5]
+  m19 75: C#4 E5
+  m19 75.25: A4 [E5]
+  m19 75.5: B3 D5
+  m19 75.75: A4 [D5]
+  m20 76: A3 C#5
+  m20 76.25: A4 [C#5]
+  m20 76.5: B3 D5   <== the moment, at time 76.625, while these notes sound
+  m20 76.75: A4 [D5]
+  m20 77: C#4 E5
+  m20 77.25: A4 [E5]
+  m20 77.5: D4 F#5
+  m20 77.75: A4 [F#5]
+  m20 78: E4 G5
+  m20 78.25: A4 [G5]
+  m20 78.5: C#4 F#5
+  m20 78.75: A4 E5
+  m20 79: D4 F#5
+  m20 79.25: A4 [F#5]
+  m20 79.5: B3 E5
+  m20 79.75: A4 D5
+  m21 80: A3 C#5 E5 A5
+  m21 81: A3 C#4 E4 E5
+  m21 81.25: C#5 [A3 C#4 E4]
+  m21 81.5: E5 [A3 C#4 E4]
+  m21 81.75: C#5 [A3 C#4 E4]
+  m21 82: A3 C#4 E4 A4
+  m22 84: E5   (last onset heard by the judging point)

@@ -1,0 +1,32 @@
+W013: early-choral-monteverdi-claudio-madrigals-book-4-20, measure 36, time 140.5 (quarter notes from the start)
+judging point: time 148.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V6/ii
+chord to judge: I6 in a (A minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-20 around 140.5
+--- expert (main)
+m35       136.00   C: I [CM]
+m35       138.00   C: vi6 [Am]
+m36       140.00   C: V6/ii [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 133: G3 D4 [B2 B4]
+  m34 133.5: A4 [B2 G3 D4]
+  m34 134: G3 D4 B4 [B2]
+  m34 135: B4 [B2 G3 D4]
+  m35 136: C3 G3 E4 E5
+  m35 136.5: D5 [C3 G3 E4]
+  m35 137: C5 [C3 G3 E4]
+  m35 137.5: B4 [C3 G3 E4]
+  m35 138: A3 C5 [C3 E4]
+  m35 138.5: B4 [C3 A3 E4]
+  m35 139: C5 [C3 A3 E4]
+  m35 139.5: D5 [C3 A3 E4]
+  m36 140: C#3 A3 E5   <== the moment, at time 140.5, while these notes sound
+  m36 142: E4 A4 E5 [C#3]
+  m36 143: D5 [C#3 E4 A4]
+  m37 144: C4 E4 A4 C5
+  m37 145: A4 [C4 E4 A4]
+  m37 146: D4 A4 [A4]
+  m37 147: A4 B4 [D4]
+  m37 147.5: A4 [D4 B4]
+  m38 148: D4 E4 A4 C5   (last onset heard by the judging point)
