@@ -23,9 +23,10 @@
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::Analysis;
 use crate::heard::Heard;
-use crate::readers::cadence::Cadence;
+use crate::readers::cadence::arrival::HeardArrival;
 use crate::readers::cadence::judgment::Judgment;
 use crate::readers::cadence::reader::{judgments_heard, judgments_top};
+use crate::readers::cadence::{Cadence, CadenceKind};
 use crate::rules::key::group_boundary::begins_group;
 use crate::score::slicing::Slice;
 
@@ -105,8 +106,19 @@ pub fn ends_at_cadence(heard: &Heard, heard_cadence: &HeardCadence) -> bool {
     }
 }
 
+/// Reports whether a cadence that a reading offered hears ends a phrase where it arrives. An authentic cadence does, unless
+/// a new group begins on it. A half cadence and a deceptive one do only where a new group is heard to begin next: the
+/// dominant is the end of a group where "the subsequent event is heard to initiate a new group" (Caplin 2024, p. 102), and
+/// a deceptive progression "is often used not to really end a phrase but to extend it" (Kostka, Payne and Almén 2023,
+/// p. 147).
+pub(crate) fn ends_at_arrival(heard: &Heard, cadence: &HeardArrival) -> bool {
+    let Cadence { slice, kind, .. } = cadence.judgment.cadence();
+    let is_final = matches!(kind, CadenceKind::Pac | CadenceKind::Iac) || cadence.group_begins_next;
+    is_final && !group_heard_to_begin(heard, slice)
+}
+
 /// Reports whether `at` is the last onset before a new group is heard to begin, or the last onset of the piece.
-fn ends_group(heard: &Heard, at: usize) -> bool {
+pub(crate) fn ends_group(heard: &Heard, at: usize) -> bool {
     let slices = heard.slices();
     if !has_onset(heard, at) {
         return false;
@@ -118,7 +130,7 @@ fn ends_group(heard: &Heard, at: usize) -> bool {
 }
 
 /// Reports whether a new group begins at `at`, once the music heard reaches as far past it as that is judged.
-fn group_heard_to_begin(heard: &Heard, at: usize) -> bool {
+pub(crate) fn group_heard_to_begin(heard: &Heard, at: usize) -> bool {
     let slices = heard.slices();
     let is_judged =
         heard.is_over() || slices.get(at).is_some_and(|s| s.start + LOOK_AHEAD <= heard.end() + EPSILON);

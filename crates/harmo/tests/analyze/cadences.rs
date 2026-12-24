@@ -23,12 +23,11 @@ fn the_document_lists_the_cadences_the_bench_detects() {
     assert_eq!(slices, detected);
 }
 
+/// The dominant of measure 3 sounds with its seventh and goes on to the tonic, so no half cadence is offered on it.
 #[test]
-fn the_half_cadence_in_measure_three_is_offered() {
+fn only_the_authentic_cadence_in_measure_four_is_offered() {
     let (document, _) = analyze_cadence();
-    let cadence = &document["cadences"]["offered"][0];
-    assert_eq!(
-        (&cadence["kind"], &cadence["key"], &cadence["measure"]),
-        (&"HC".into(), &"C".into(), &"3".into())
-    );
+    let offered = document["cadences"]["offered"].as_array().unwrap();
+    let named: Vec<_> = offered.iter().map(|c| (&c["kind"], &c["key"], &c["measure"])).collect();
+    assert_eq!(named, vec![(&"PAC".into(), &"C".into(), &"4".into())]);
 }
