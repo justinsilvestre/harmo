@@ -1,119 +1,129 @@
 # Design: each offered reading draws on every history that leads to it
 
-A proposal. Nothing here is built. The figures come from small trials on `tune`; [the last section](#what-remains-uncertain) says how far to trust them.
+A proposal. Nothing here is built on main. The trial behind the figures is on the branch `every-history-trial`: the engine as of ff1a03b4 collects what every history hears, and a script applies the conditions below to the result.
 
-**In short:** let any history propose a cadence or a key change, but let the notes, and the other histories, decide whether it holds. Say whether all or only some of the readings hear it, and offer each key change once.
+**In short:** any history may propose a cadence, but the notes decide whether it holds, above all the bass. Tested blind on pieces that played no part in choosing the conditions, perfect cadences pass clearly: 2% of the verdicts on the added ones were "wrong", against 4% on those kept. Phrase endings pass too, on the third attempt. The added half cadences miss the limit by about a point, and the main cause lies in the key readings beneath them.
 
 ## The fault
 
 A **history** is one way of hearing the music from the start up to now. Several histories often lead to the same reading of a chord. The engine keeps them, but it asks only the one stored first which cadences, phrase endings, key changes and tonicizations to offer with the reading. Which one that is has no musical meaning.
 
-**Example.** The theme of Mozart's K. 331 pauses on V in bar 4: A major, I – ii6 – V. This is a half cadence, a pause on the dominant. The engine offers V there, and one of the histories behind it hears I – ii6 – V. But the history stored first hears V as having begun back in bar 3, so for it nothing arrives in bar 4, and no half cadence is offered.
+**Example.** The theme of Mozart's K. 331 pauses on V in bar 4: A major, I – ii6 – V. This is a half cadence, a pause on the dominant. One of the histories behind the V hears I – ii6 – V. But the history stored first hears V as having begun back in bar 3, so for it nothing arrives in bar 4, and no half cadence is offered.
 
-In one check, 110 perfect cadences marked by experts were not offered. (A perfect cadence is V–I, both with the root in the bass, the melody ending on the keynote.) For 81 of them the stored history was at fault: in 40 it began the last chord too early, and in 41 it had no V before it.
-
-## What has been tried
-
-| Trial | What it changed | Experts' perfect cadences offered (Mozart sonatas) | Blind sample: added ones judged wrong, against those kept |
-|---|---|---|---|
-| `offered-cadences-4` | Every history before the chord; what follows is read from the notes | 19% to 80% | 13 of 56, against 0 of 56 |
-| `cadence-after-2` | Still the one stored history before the chord; listens to what follows | 19% to 22% | 19 of 60, against 10 of 60 |
-
-So the 19 wrong of 60 did not come from using every history, since that trial did not use them. But the trial that did use them failed its sample too. Simply using every history would be a third failure.
+Two earlier trials failed their blind samples. `cadence-after-2` kept the one stored history and only listened to what follows. `offered-cadences-4` used every history and offered 80% of the experts' perfect cadences in Mozart's sonatas instead of 19%, but too many of the added ones were wrong.
 
 ## Why "some history hears it" lets in too much
 
-A history stays in play as long as the notes do not contradict it. That is right for a chord, but a cadence claims more: that something *arrives* here. Among the thousands of ways to hear a passage, there is nearly always one in which something arrives. Three causes stand out:
+A history stays in play as long as the notes do not contradict it. That is right for a chord, but a cadence claims more: that something *arrives* here. Among the thousands of ways to hear a passage, there is nearly always one in which something arrives.
 
-1. **The wrong mode.** In the finale of K. 284 (bar 136 by our count), V7–i arrives in D minor, with F natural sounding. Some history calls the key D major, so a cadence in D major was offered as well.
-2. **A dominant begun late.** In the rondo of K. 533, a broken D major chord with A in the bass leads to G minor. A history that begins the chord later, on the note D, hears a V with its root in the bass. Heard whole, the chord has A in the bass. A root that comes last in such a figure only embellishes the real bass (Caplin p. 60).
-3. **What follows is not heard.** The stored history stops at the moment itself, so a V that goes straight on to I can pass for a half cadence.
+An earlier version of this design tried to repair that by comparing the histories with one another. Eight added perfect cadences were still judged wrong. This is what the notes say at each:
 
-Key changes show the problem most clearly. If the music turns from C major to G major over two bars, one history changes key on the first chord the keys share, another on the next, and so on. Counting every history would offer the same change at each of those chords.
+| Place | What a listener hears | Cause |
+|---|---|---|
+| K. 545, slow movement, bar 34 | The left hand plays A–D–C–D, then G. The bass is A–C–G; the D only fills in the chord | Bass |
+| K. 284, finale, bar 130 | V has stopped; A–F♯–D in octaves leads down into the next phrase | Bass |
+| K. 282, second movement, bar 21 | A single line, D–E♭–C–B♭, passes on after V | Bass |
+| K. 283, slow movement, bar 15 | A single line runs down to B, then G; no V with its root in the bass | Bass |
+| K. 310, slow movement, bar 37 | The melody lands on C alone, then the bass enters on E: I6, not I | Bass |
+| Schumann, *Ein Jüngling liebt ein Mädchen*, bar 5 | The low B♭ comes first, alone. The melody then lands on D, not B♭ | Melody |
+| Beethoven, op. 2/2, first movement, bar 283 | One G inside a held C major chord | The chord reading is wrong |
+| K. 331, finale, bar 129 | D major is IV of A major, between two A major chords | The key reading is wrong |
 
-## The design
+So six of the eight have a sound reading beneath them and a cadence that isn't there. Five of those six come from the bass: the engine takes any low note for the bass.
 
-| Question | Who answers |
-|---|---|
-| Which chord and key came before? | Any history, if that chord was itself a reading offered at its own moment |
-| Where did a chord begin? | All histories that hear the same two chords, compared |
-| Major or minor? Does the bass arrive here? What comes next? | The notes, the same for every history |
+## What makes a cadence, from the sources
 
-### Cadences and phrase endings
+**Perfect and imperfect cadences (V–I):**
 
-Start from `offered-cadences-4`, which already takes the chords before from every history and what follows from the notes. Add two conditions:
+- **The bass goes from the fifth note of the key to the first.** V must "occur exclusively in root position prior to the moment of cadential arrival", and one that "first appears inverted" makes no cadence (Caplin p. 23). In a broken chord, the notes above the real bass are "inner voices that are simply filling in the chords" (Kostka, Payne and Almén p. 115). So a note that only returns above lower notes is not the bass, nor is one that a figure reaches by leaping up from a lower note of the chord. The tonic's bass is the first note of the lowest line, not a melody note sounding alone before it.
+- **The cadence arrives with the tonic's bass,** where the last chord "first appears", even if the melody settles "somewhat after" (Caplin p. 31). The melody's resolution then tells whether it is perfect. A bass note that sounds alone first is not the melody.
+- **The mode is the one the notes show.** A minor piece may still end on a major chord.
+- **For imperfect cadences:** the melody ends on the third of the chord. Whether an ending on the fifth counts is open: Caplin (p. 93) calls it perhaps "a highly exceptional situation", the other textbooks allow it. It is left out because the experts almost never mark one. The phrase must have begun (p. 16), and the tonic must not start the next one.
 
-- **The mode the notes show.** No cadence in a major key where the notes state the minor third, or the reverse. A minor piece may still end on a major chord (a Picardy third).
-- **One dominant, heard whole.** Histories that hear the same V–I but begin the V at different notes are hearing one V. It is judged from its earliest beginning.
+**Half cadences (a stop on V):**
 
-I tested these on 168 perfect cadences already judged in five earlier samples, with two verdicts each:
+- **V is the last event of its group,** and the next event starts a new one (Caplin p. 102). The signs used are a gap or rest in the melody or in all the voices, a fermata, V held for four quarter notes or more, or V prepared as a goal and then stood on. If V goes on to a sound V–I cadence with no such break, it was the last chord but one.
+- **The bass moves to the fifth note here,** under a plain triad. If V already sounds, nothing arrives (p. 47).
+- **The home key is in force.** A cadence is "generally prepared by a shift to the key of the cadence ... in the preceding measures" (Temperley 2007, p. 222). So the home key's tonic chord has been heard in the last two bars, and so has its own fourth note, unless the raised one hasn't been heard either. If V is itself the tonic of a V–I cadence at that moment, that cadence is offered instead.
 
-| Conditions | Added, judged wrong | Kept, judged wrong | Experts' perfect cadences found, of 371 in the sonatas among these pieces |
+**Phrase endings:** at a perfect or half cadence, or where all the voices fall silent or a fermata ends. "Harmonies alone do not determine where cadences occur" (Burstein and Straus p. 114). An imperfect cadence therefore no longer ends a phrase by itself: 38% of the verdicts on such endings were "wrong".
+
+These replace the earlier condition "one dominant, heard whole". It asked where V began, but what matters is which note is its bass. It lost 29 of the experts' perfect cadences in the pieces studied, mostly where V is held or its bass leaps about. The bass condition keeps 27 of them.
+
+## The test
+
+The conditions were chosen on places judged in earlier samples. They were then fixed before each new sample was drawn, and two Opus judges judged each place without knowing which side it came from. The rule, also set beforehand, was that added ones may be judged wrong at most 10 points more often than those that main offers too. Each cell gives verdicts of "wrong".
+
+| | Kept | Added | Main offers, the trial drops | Result |
+|---|---|---|---|---|
+| Perfect cadences (three samples, new pieces) | 5 of 136 (4%) | 4 of 192 (2%) | not sampled | passes |
+| Imperfect cadences (the same) | 14 of 68 (21%) | 25 of 140 (18%) | not sampled | passes, but weak on both sides |
+| Phrase endings (third sample, new pieces) | 6 of 64 (9%) | 13 of 88 (15%) | 48 of 72 (67%) | passes |
+| Half cadences (fourth sample, new places) | 9 of 80 (11%) | 20 of 88 (23%) | 53 of 88 (60%) | fails by about a point |
+
+**Attempts.** Phrase endings failed the first two samples, and half cadences passed the first and failed the second and third. Each time I found the cause and changed the conditions before drawing again. The conditions for perfect and imperfect cadences changed once, slightly, after the first sample. The figures for dropped ones come from the first two samples. The fourth sample had to use pieces already sampled, at least 16 quarter notes from any place judged.
+
+**What is found**, in the pieces of `tune` whose experts mark cadences or phrase endings:
+
+| | Experts' labels | Found by main, of how many offered | Found by the trial, of how many offered |
 |---|---|---|---|
-| None added | 31 of 138 (22%) | 15 of 198 (8%) | 278 |
-| Mode | 21 of 126 (17%) | 10 of 188 (5%) | 275 |
-| Mode and one dominant | 13 of 106 (12%) | 10 of 180 (6%) | 246 |
+| Perfect cadences | 572 | 103 of 171 offered | 426 of 636 offered |
+| Imperfect cadences | 127 | 17 of 145 | 57 of 337 |
+| Half cadences | 415 | 214 of 1,390 | 98 of 165 |
+| Phrase endings | 4,294 | 3,412 of 11,203 | 3,128 of 4,897 |
 
-A phrase ending that rests on a cadence follows the cadence. A half cadence ends a phrase only where a new group of notes begins next, as in the trial.
+Half cadences are a real trade. By the rates above, about 56% of the half cadences main offers would be judged wrong, against about 15% in the trial. But the trial finds fewer than half as many of the experts'. In many of the lost places nothing in the notes, as the engine reads them, shows that V ends a group. In 91, no history hears a half cadence at all.
 
-**Say how widely it is heard.** A cadence is marked settled where every reading offered with the same chord root hears it, and open where only some do. With the mode condition, 2 of 52 verdicts on settled ones were "wrong", against 29 of 262 on open ones. (The output's present mark asks for every reading offered at the moment, whatever its chord. Only 4 of these cadences meet that.)
+## What can't be fixed at this step
 
-### Key changes and tonicizations
+- **The key beneath is wrong.** At 7 of the 12 places where an added half cadence was judged wrong in the last sample, V is really the tonic: the music has moved to its key, and the engine still offers the old one. K. 331, bar 129, above, is the same fault. The cadence follows its reading, so the remedy belongs to the rules for when a key stops being in play. I recommend that as the next work.
+- **Grouping without a gap.** A V–I in the middle of a phrase, or one step of a sequence, can have the right bass. Caplin gives no procedure for telling groups apart (p. 102). This is most of what remains wrong among imperfect cadences and phrase endings.
+- **Some inverted dominants still pass** as imperfect cadences, where the bass leaves the root for another note of V on a strong beat. Leaps from root to fifth look the same.
 
-A **tonicization** is a brief visit to another key; a **key change** stays there. Which it is depends on what follows, which the stored history never hears. For 4,192 key changes offered in 60 pieces, I followed every way the music could go on for two bars, through readings offered in turn:
+## Key changes and tonicizations
+
+A **tonicization** is a brief visit to another key; a **key change** stays there. Which it is depends on what follows, which the stored history never hears. For 4,192 key changes offered in 60 pieces, I followed every way the music could go on for two bars, through readings offered in turn. This was measured on an older engine.
 
 | Is the new key left at once for the old one? | Share | An expert is in the new key there | Offer |
 |---|---|---|---|
 | On no way on | 18% | 27% | a key change |
 | On some | 71% | 25% | one open event: a key change, or a tonicization if the old key returns |
 | On every one | 6% | 12% | a tonicization only |
-| Can't be told (no way on through readings offered, or the chord is renamed) | 5% | 19% | as now |
+| Can't be told | 5% | 19% | as now |
 
-The earlier figures, 51% on some and 12% on every, came from 40 random ways for each change, which miss some of the ways back. Textbooks allow both names for a passage of the second kind (Kostka, Payne and Almén, pp. 298–299). But the table also shows that being open does not tell good key changes from bad ones. Only the third row does.
+Textbooks allow both names for a passage of the second kind (Kostka, Payne and Almén, pp. 298–299).
 
-**One change, one event.** Where histories turn from C to G at different chords and then come to the same state in G, they hear one change. It is offered once, with the first and last chord where it may begin. Without this, counting every history would raise the places offered in these pieces from 14,433 to 75,220, where experts mark 432 changes. When places up to four quarter notes apart are joined, the stored history gives 4,602 changes and every history 9,812. The experts' changes met rise about as much, from 203 to 361.
+**One change, one event.** If the music turns from C to G over two bars, each history changes key at a different chord. Where they then come to the same state in G, they hear one change. It is offered once, with the first and last chord where it may begin. Without this, counting every history would raise the places offered in these pieces from 14,433 to 75,220, where experts mark 432 changes.
 
 ## What it touches
 
 - **Affected:** `offers/offered/closure.rs` (cadences, phrase endings), `output/offered/moments.rs` (key changes, tonicizations) and `output/cadences/offers.rs` (other readings of a cadence).
-- **Not affected:** the search, the readings offered and their order. Key decisions while listening use their own small test, `cadence` in `rules/key/in_play.rs`. It reads the notes, the present chord and the dominant before it. Histories that differ in that dominant are never merged, so all histories of one state give the same answer.
-- **Shared code:** what an explanation says about a cadence confirming a key (`memory/key.rs`) uses the same cadence detector as the offers. The new conditions therefore go in a separate step, as in `offered-cadences-4`, not in the detector.
-- **The trace rebuild** has just landed on main. Each reading now comes with every hypothesis it is offered from, and why (`Given`), but `closure.rs` still takes only the first. A hypothesis can stand for several histories, so its merged pasts must be asked as well. The new steps should follow the rebuild's rule: a cadence offered names a history that hears it, and one left out names the condition that stopped it. The trials' code is older and must be moved over by hand.
-
-## Running time
-
-Processor time on 37 pieces, mean of two runs:
-
-| | Search | Settled readings with their cadences |
-|---|---|---|
-| Main, just before the trace rebuild | 15.0 s | 4.1 s |
-| Every history, what follows read from the notes (`offered-cadences-4`) | 14.5 s | 6.5 s |
-| One history, what follows read along the ways on (`cadence-after-2`) | 14.8 s | 8.5 s |
-
-- **Cadences** would add about a tenth to the total. An early version was still working on one piece with long held chords after half an hour. The trial fixed that, and the fix must come along.
-- **Key changes** are the risk. Following only ways through offered readings took over half the time of the search for one moment in six, so several times the search for them all. Following every way the search kept took a tenth of that, but finds fewer changes left at once on every way (3%, not 6%). Start with the cheap form.
+- **Not affected:** the search, the readings offered and their order. Key decisions while listening use their own small test, `cadence` in `rules/key/in_play.rs`. It reads only the notes, the present chord and the dominant before it, which all histories of a state share.
+- **Shared code:** what an explanation says about a cadence confirming a key (`memory/key.rs`) uses the same cadence detector as the offers. The conditions therefore go in a separate step.
+- **Reasons:** each condition returns its reason, as every decision now does. A cadence left out names the condition that stopped it, for example "the bass goes from A to G".
+- **Time:** collecting every history took 93 s of processor time on 120 pieces, against 88 s for main. The conditions read only nearby notes. For key changes, following only readings offered took over half the time of the search for one moment in six, so start with every way the search kept, which took a tenth of that.
 
 ## Building it
 
-Each step on its own branch, with a fresh blind sample whose pass rule is fixed beforehand:
+Each step on its own branch, with a fresh blind sample:
 
-1. Cadences from every history, with the mode condition and a reason for each decision.
-2. "One dominant, heard whole".
-3. Key changes joined into single events, then sorted by what follows. The bench doesn't measure the key changes offered, so that measure comes first: experts' changes met, and events offered.
-
-Tests: storing the histories in another order changes no event, and no event uses music from after the point where it is judged.
+1. The bass line, as a reading of the notes that every rule can use. The trial finds it from the written voices.
+2. Perfect and imperfect cadences from every history, with their conditions.
+3. Half cadences and phrase endings.
+4. Key changes as single events, after adding a measure for them to the bench.
 
 ## Decisions for you
 
-1. **How many histories must hear a cadence?** (a) Any one, with no new conditions: finds the most, but failed its sample. (b) Every one: none of the 168 judged cadences would remain. (c) Any one, under the conditions above, marked settled or open. **I recommend (c).**
-2. **Is "one dominant, heard whole" worth its cost?** It narrows the gap in wrong verdicts from 11 points to 7, but loses about one in ten of the experts' cadences found. **I recommend building it as its own step** and letting a fresh sample decide.
-3. **What must the added cadences pass?** Until now: judged wrong at most 10 points more often than main's own. Main offers mostly the plainest perfect cadences, so anything added is compared with the easiest cases. **I recommend keeping the rule** but reporting settled and open cadences apart. If only the open ones fail, you could accept the settled ones alone.
-4. **One event for each key change, with a range of places?** **I recommend yes.** Without it, I would not use every history for key changes at all.
+1. **Build the perfect and imperfect cadences?** I recommend yes.
+2. **Use the new conditions for half cadences?** I recommend yes. They remove most of the wrong ones main offers now, though they find fewer of the experts' and the added ones just miss the limit. The alternative is to wait until the key fault is fixed.
+3. **Stop letting an imperfect cadence end a phrase by itself?** I recommend yes.
+4. **Offer each key change once, with a range of places?** I recommend yes.
 
 ## What remains uncertain
 
-- **It may still fail its sample.** I chose both conditions by looking at the same judged places I then tested them on. The gap of 7 points has an interval from −3 to 18, so the true gap could be over the limit.
-- **Some wrong cadences have no remedy here.** In the slow movement of K. 545 (bar 34), V with A in the bass goes to G minor, and a perfect cadence is still offered because the accompaniment touches D last. I tried asking that the dominant's root be its lowest note, but that loses 64 of the 278 experts' cadences, so it is not proposed. Elsewhere the chord is I of the wrong key, and the cadence is only as good as its reading.
-- **Half cadences and phrase endings** were not tested with the new conditions.
-- **The trials predate main,** which has since stopped offering some costly readings. That should lower the number of events offered; by how much is not measured.
-- **Two bars** is where the engine judges, not a musical limit. A key left in the third bar still counts as a key change.
+- **Repeated attempts.** Phrase endings passed only on the third sample, so part of that may be luck. Perfect cadences don't have this doubt: they passed every time.
+- **The conditions are a script, not engine code.** Building them may change some cases.
+- **Some limits are mine, not the sources':** the two bars looked back for the home key, the four quarter notes that a phrase or a held V must last, and the two within which the melody settles.
+- **Every piece of `tune` has now been sampled.** The next blind test has to use new places in the same pieces.
+- **Deceptive cadences** (V going to vi) were not tested.
+- **Listening experiments and work on automatic detection** could not be read, because the sandbox blocks those sites. The sources are the textbooks and Caplin.
