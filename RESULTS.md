@@ -10,29 +10,29 @@ We sort each reading into five groups, by what the textbooks say of the way it d
 
 - **Right:** the label an expert wrote.
 - **Same reading, written differently:** the expert's reading in another notation, for example a cadential six-four written as the tonic six-four, I64, where the expert wrote V64.
-- **A defensible alternative:** another answer to a question the textbooks leave open, where the notes allow it, such as placing a key change a chord earlier, or V7 where the expert wrote V for a chord whose seventh sounds only briefly.
+- **A defensible alternative:** another answer to a question the textbooks leave open, where the notes allow it, such as placing a key change a chord earlier, or V7 where the expert wrote V for a chord whose seventh enters partway through.
 - **Against a tendency:** a reading the textbooks call less usual rather than wrong, such as a whole passage in the parallel minor where a single borrowed chord is more usual.
-- **Unexplained:** a difference that no source accounts for, or one against what the sources fix. This is a ceiling on what is wrong, not a count of mistakes. In the latest blind sample (`tools/practical/earned/scheme10/readings`: readings offered after the first, at the end of the piece, on the pieces we develop on, each judged by two AI judges), the judges called 56 of 80 judgements of unexplained whole readings wrong (70%), 19 less usual and 4 plausible; one called the expert's label questionable.
+- **Unexplained:** a difference that no source accounts for, or one against what the sources fix. This is a ceiling on what is wrong, not a count of mistakes. To see how many are wrong, two AI judges each read 40 of them without knowing how we had sorted them (`tools/practical/earned/scheme10/readings`). Both called 26 wrong, and one of the two called 4 more wrong.
 
 The first three groups are acceptable.
 
 | | Right | Written differently | Defensible | Tendency | Unexplained |
 |---|---:|---:|---:|---:|---:|
-| The best of the readings it offers at the end of the piece, 5.8 on average | 77% | 1% | 13% | 1% | 8% |
-| Every reading it offers at the end of the piece | 13% | 0% | 16% | 2% | 68% |
-| The best of the readings it offers two bars after each moment, 5.4 on average | 76% | 1% | 13% | 1% | 8% |
+| The best of the readings it offers at the end of the piece, 5.8 on average | 77% | 1% | 12% | 1% | 9% |
+| Every reading it offers at the end of the piece | 13% | 0% | 13% | 2% | 71% |
+| The best of the readings it offers two bars after each moment, 5.4 on average | 76% | 1% | 12% | 1% | 9% |
 
-We judge the readings offered for each moment at the end of the piece, once all of it has been heard, since the aim is a complete analysis. The first row takes the best of them. The second counts every one of them on its own, so its shares are of all the readings offered rather than of the music. The third is a second check: it takes the best of the readings offered two bars after each moment, which shows how the engine does while it is still listening. It does about as well at both: one of its readings is acceptable for 91.3% of the music at the end of the piece, and for 90.7% two bars after each moment.
+We judge the readings offered for each moment at the end of the piece, once all of it has been heard, since the aim is a complete analysis. The first row takes the best of them. The second counts every one of them on its own, so its shares are of all the readings offered rather than of the music. The third is a second check: it takes the best of the readings offered two bars after each moment, which shows how the engine does while it is still listening. It does about as well at both: one of its readings is acceptable for 90.2% of the music at the end of the piece, and for 89.7% two bars after each moment.
 
-These are the 975 pieces we develop on. On 60 pieces held back for testing, the best of the readings offered at the end is 71% right and 10% unexplained.
+These are the 975 pieces we develop on. On 60 pieces held back for testing, the best of the readings offered at the end is 71% right and 11% unexplained.
 
 ## Where it is weak
 
-- **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for 5.8% of the music, and none has an acceptable key for 2.6%.
-- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, 68% are unexplained, and in the latest blind sample (described above) the judges called 70% of the judgements of unexplained whole readings wrong (56 of 80) and 5% plausible (4 of 80), which matters if a student is shown them as plausible.
+- **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for 7.0% of the music, and none has an acceptable key for 2.6%.
+- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, 71% are unexplained. Of the 40 that two AI judges read (above), both judges found only one as good as the expert's. That matters if a student is shown them as plausible.
 - **Where two experts disagree, it often offers only one of their readings.** On the 150 pieces with two analyses, where the experts differ, it offers both their keys for 83% of the music, both their chords for 37%, and both whole labels for 41%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for 84.7% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 89.6%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
-- **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 87% of these moments, against 92% elsewhere.
+- **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 78% of these moments, against 91% elsewhere.
 
 ## Compared with other systems
 
