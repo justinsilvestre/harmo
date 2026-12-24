@@ -22,14 +22,15 @@ use super::opening::{OutOfOpening, Stated};
 use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
+use crate::engine::ruleset::RuleSet;
 use crate::engine::search::evidence::{ByEvidence, Contradicted, Fits, all_contradicting};
 use crate::engine::search::listener::chord::ChordsHeard;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
+use crate::engine::search::proposals::{ProposedChord, Readings};
 use crate::memory::key::key_set::KeySet;
 use crate::memory::key::play::{KeyPlay, Tonicized};
 use crate::rules::chord::condition::RuledBy;
 use crate::rules::chord::condition::stray::Stray;
-use crate::rules::chord::proposal::Unproposed;
 use crate::rules::key::in_play::Sign;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
@@ -104,10 +105,6 @@ fn segment_at(moment: &Moment, h: &PendingKeyHypothesis, own: &KeySegment, at: u
     let mut path = (h.previous != KeyHypothesisId::NONE).then(|| layers.key.path_back(h.previous));
     path.as_mut()?.map(|last| layers.segment(last)).find(|s| s.heard.start as usize <= at)
 }
-
-/// Gives the ids of the rules that propose a chord at the slice, and for each that does not, its id and the tests it
-/// fails.
-pub type ProposersOf<'a> = dyn Fn(Chord) -> (Vec<&'static str>, Vec<(&'static str, Vec<Unproposed>)>) + 'a;
 
 /// Records what became of the hypotheses that a test of the listener state dropped at the slice, each with the reason,
 /// and with the other reasons for which the same step would have dropped it, among those that `all` gives.
@@ -328,34 +325,28 @@ pub fn committed(moment: &Moment, stored: &[KeyHypothesisId]) {
 
 /// Records, at a slice up to the moment, whether the notes proposed the reading's chord, whether the vocabulary names
 /// it in the reading's key, and whether the key held of some interpretation admits that reading there.
-pub fn proposed(
-    moment: &Moment,
-    chords: &[Chord],
-    readings: &[Reading],
-    (admitted, by): (&dyn Fn(&Reading) -> bool, &ProposersOf<'_>),
-) {
+pub fn proposed(moment: &Moment, chords: &[ProposedChord], readings: &Readings, rules: &RuleSet) {
     with_record(|record| {
         let (index, target) = (moment.index, record.target);
         if index < target.from || index > target.at {
             return;
         }
         let wanted = target.reading;
-        let is_wanted = |r: &&Reading| {
+        let is_wanted = |r: &Reading| {
             r.chord == wanted.chord()
                 && r.function.key == wanted.key
                 && r.function.tonicized == wanted.tonicized
         };
-        let named: Vec<&Reading> = readings.iter().filter(is_wanted).collect();
-        let (by, missed) = by(wanted.chord());
-        let proposal = Proposal {
+        let by = chords.iter().find(|c| c.chord == wanted.chord()).map(|c| c.by);
+        let admitted = readings.kept.iter().find(|(r, _)| is_wanted(r)).map(|(_, why)| *why);
+        record.proposals.push(Proposal {
             slice: index,
-            chord: chords.contains(&wanted.chord()),
-            named: !named.is_empty(),
-            admitted: named.iter().any(|r| admitted(r)),
-            by,
-            missed,
-        };
-        record.proposals.push(proposal);
+            chord: by.is_some(),
+            named: admitted.is_some() || readings.left_out.iter().any(|(r, _)| is_wanted(r)),
+            admitted,
+            by: by.map(|by| rules.chord.ids_of(by)).unwrap_or_default(),
+            missed: rules.chord.unproposed(moment.slices, index, wanted.chord()),
+        });
     });
 }
 

@@ -95,7 +95,8 @@ impl Moment<'_> {
         };
         let keys: Vec<Key> = held.iter().flat_map(near).collect();
         let readings: Vec<Reading> = named_labels(&keys, named).iter().filter_map(reading_of).collect();
-        let admitted_after = |key: Key| move |reading: &Reading| rules.key.admits(Some(key), reading);
+        let admitted_after =
+            |key: Key| move |reading: &Reading| rules.key.admits(Some(key), reading).is_some();
         if readings.is_empty() || readings.iter().any(admitted_after(held[0])) {
             return None;
         }

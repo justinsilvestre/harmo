@@ -5,6 +5,7 @@
 
 use crate::engine::decision::{Decided, Kept, LetIn, Reason, fails, found, stops};
 use crate::engine::fast_hash::FastHashMap;
+use crate::engine::key::hooks::Admitted;
 use crate::engine::model::KeySegment;
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
@@ -23,6 +24,8 @@ use std::sync::Mutex;
 /// Why a new reading opens after a held interpretation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Opens {
+    /// Why the music may enter the reading's key from the keys held.
+    pub admitted: Admitted,
     pub key: KeyLetIn,
     pub before: GivesWay,
 }
@@ -160,10 +163,10 @@ impl Exits {
         let classes = self.key_classes.get_or_init(|| KeyClasses::of(self));
         let keys = self.keys_let_in(&classes.groups, opening, moment, rules);
         Decided::each(0..self.keys.len(), |&position| {
-            let key = keys[classes.of[position] as usize]?;
+            let (admitted, key) = keys[classes.of[position] as usize]?;
             self.begins_anew(position, opening, moment)?;
             let before = self.gives_way(position, opening, moment)?;
-            Ok(Opens { key, before })
+            Ok(Opens { admitted, key, before })
         })
     }
 
@@ -196,21 +199,24 @@ impl Exits {
         opening: &Opening,
         moment: &Moment,
         rules: &RuleSet,
-    ) -> Vec<Result<KeyLetIn, KeptOut>> {
+    ) -> Vec<Result<(Admitted, KeyLetIn), KeptOut>> {
         let mut keys = Vec::with_capacity(groups.iter().map(Vec::len).sum());
         for group in groups {
             let admission = self.admission(group[0], opening, rules);
             let mut sign = None;
-            let let_in = |&exit| admission.and_then(|()| self.key_let_in(exit, opening, moment, &mut sign));
+            let let_in = |&exit: &usize| {
+                let admitted = admission?;
+                Ok((admitted, self.key_let_in(exit, opening, moment, &mut sign)?))
+            };
             keys.extend(group.iter().map(let_in));
         }
         keys
     }
 
     /// Tests whether the admission hooks let the reading open after the key, or another key, that an exit holds.
-    fn admission(&self, position: usize, opening: &Opening, rules: &RuleSet) -> Result<(), KeptOut> {
+    fn admission(&self, position: usize, opening: &Opening, rules: &RuleSet) -> Result<Admitted, KeptOut> {
         let admits = |held| rules.key.admits(held, &opening.reading);
-        fails(!self.keys[position].keys_read().any(admits), || KeptOut::NotAdmitted)
+        found(self.keys[position].keys_read().find_map(admits), || KeptOut::NotAdmitted)
     }
 
     /// Tests whether the opening's key is let in after an exit: at the first chord, by a key whose scale holds the

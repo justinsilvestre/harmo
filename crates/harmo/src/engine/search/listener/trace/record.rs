@@ -1,5 +1,6 @@
 //! What a trace records (`search::listener::trace`).
 
+use crate::engine::key::hooks::Admitted;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::parents::opens::{GivesWay, KeptOut, Opens};
 use crate::engine::search::audit::Outcome;
@@ -169,8 +170,8 @@ pub struct Proposal {
     pub chord: bool,
     /// Whether the vocabulary names that chord so in the reading's key.
     pub named: bool,
-    /// Whether the key held of some interpretation admits that reading there.
-    pub admitted: bool,
+    /// Why the key held of some interpretation admits that reading there, where one does.
+    pub admitted: Option<Admitted>,
     /// The ids of the rules that proposed the reading's chord there.
     pub by: Vec<&'static str>,
     /// Each rule that did not propose the reading's chord there, with the tests it failed.

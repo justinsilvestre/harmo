@@ -397,7 +397,7 @@ fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first
         let shifts = [6, 3, -3, 4, -4, 2, -2];
         let Some(chord) = (shifts.iter())
             .map(|shift| harmo::theory::chord::Chord::new(other.chord().root + shift, other.chord().quality))
-            .find(|chord| !proposed.contains(chord))
+            .find(|chord| !proposed.iter().any(|(offered, _)| offered == chord))
         else {
             continue;
         };

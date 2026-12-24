@@ -13,6 +13,7 @@ use harmo::engine::search::listener::trace::{
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::chord::condition::stray::Why;
+use harmo::rules::chord::proposal::Unproposed;
 use harmo::rules::key::in_play::Sign;
 use harmo::rules::key::sign::{SignTest, is_diatonic_chord};
 use harmo::theory::key::{Key, Mode};
@@ -169,7 +170,11 @@ fn unsuggested(record: &Record, music: Music) -> Option<String> {
     let misses = &proposal.missed;
     let sounding: Vec<i32> = music.slices[target.at].notes.iter().map(|n| n.tpc).collect();
     let says = |&test| unproposed_says(test, (chord, &sounding), music.place(target.at));
-    let reasons: Vec<String> = misses.iter().flat_map(|(_, tests)| tests.iter().map(says)).collect();
+    let reasons: Vec<String> = misses
+        .iter()
+        // That nothing sounds is said already, as none of the chord's notes sounding.
+        .flat_map(|(_, tests)| tests.iter().filter(|test| **test != Unproposed::Silent).map(says))
+        .collect();
     let ids: Vec<&str> = misses.iter().map(|(id, _)| *id).collect();
     let sentence = format!(
         "at {}, the notes do not suggest {}, so no chord begins there as {}: {}",
@@ -183,11 +188,10 @@ fn unsuggested(record: &Record, music: Music) -> Option<String> {
 
 /// Says a test by which the notes of a slice do not suggest a chord.
 fn unproposed_says(
-    test: harmo::rules::chord::proposal::Unproposed,
+    test: Unproposed,
     (chord, sounding): (harmo::theory::chord::Chord, &[i32]),
     place: String,
 ) -> String {
-    use harmo::rules::chord::proposal::Unproposed;
     match test {
         Unproposed::TooFewPitches { needed, .. } => {
             let mut members: Vec<i32> =
@@ -222,6 +226,7 @@ fn unproposed_says(
              next chord rather than resolve into it"
                 .to_string()
         }
+        Unproposed::Silent => "nothing sounds there".to_string(),
         Unproposed::ResolvesElsewhere => {
             "and the notes its voices move into do not make this chord over its bass".to_string()
         }
@@ -637,7 +642,7 @@ fn never_entered(record: &Record, music: Music) -> Vec<String> {
         steps.push(line(&sentence, &c::VOCABULARY));
         return steps;
     }
-    if !proposal.admitted {
+    if proposal.admitted.is_none() {
         let sentence = format!(
             "{at}: the notes suggest {}, but the music does not enter its key there from the keys of any interpretation",
             reading(&wanted)

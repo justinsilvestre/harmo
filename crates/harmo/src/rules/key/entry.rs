@@ -1,7 +1,7 @@
 //! A rule about the keys in which a chord may be heard, given the key the music holds before it.
 
 use crate::engine::finding::{Bears, Explainer, Finding, Recorder, Silent};
-use crate::engine::key::hooks::{KeyAdmitContext, KeyHook};
+use crate::engine::key::hooks::{Admitted, KeyAdmitContext, KeyHook};
 use crate::engine::rule::{Citation, Hook, Principle, Rule, Topic};
 use crate::pitch::{pitch_class, tpc_name};
 use crate::rules::function::vocabulary::interpret;
@@ -57,17 +57,23 @@ pub const RULES: &[Rule] = &[Rule {
     hooks: &[Hook::Key(KeyHook::Admit(admits))],
 }];
 
-fn admits(context: &KeyAdmitContext, params: &[f64]) -> bool {
+fn admits(context: &KeyAdmitContext, params: &[f64]) -> Option<Admitted> {
     assess(context, params, &mut Silent)
 }
 
 /// Admits a reading in the key held, or a reading in another key whose chord lies in that key's scale or is a
 /// chord of the key held. Records a reading it does not admit, with the two keys and the chord.
-pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut R) -> bool {
-    let Some(held) = context.held else { return true };
+pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut R) -> Option<Admitted> {
+    let Some(held) = context.held else { return Some(Admitted::FirstChord) };
     let (chord, key) = (context.next.chord, context.next.function.key);
-    if key == held || is_diatonic(chord, key) || is_chord_of(chord, held) {
-        return true;
+    if key == held {
+        return Some(Admitted::KeyHeld);
+    }
+    if is_diatonic(chord, key) {
+        return Some(Admitted::InScale);
+    }
+    if is_chord_of(chord, held) {
+        return Some(Admitted::CommonChord);
     }
     if R::ON {
         let finding = Finding::new("not_entered")
@@ -79,7 +85,7 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
             .condition("not_a_chord_of_key_held", Bears::Against);
         recorder.record(finding);
     }
-    false
+    None
 }
 
 /// Reports whether the chord's pitch classes are those of a chord that the vocabulary reads in the key,
@@ -142,7 +148,7 @@ mod tests {
     }
 
     fn admitted(held: Key, reading: Reading) -> bool {
-        admits(&KeyAdmitContext { held: Some(held), next: &reading }, &[])
+        admits(&KeyAdmitContext { held: Some(held), next: &reading }, &[]).is_some()
     }
 
     fn applied(chord: Chord, key: Key, tonicized: Key) -> Reading {
@@ -184,7 +190,7 @@ mod tests {
     fn the_first_chord_may_be_heard_in_any_key() {
         let f_sharp7 = chord("F#", Quality::DominantSeventh);
         let reading = applied(f_sharp7, key("E", "major"), key("F#", "minor"));
-        assert!(admits(&KeyAdmitContext { held: None, next: &reading }, &[]));
+        assert_eq!(admits(&KeyAdmitContext { held: None, next: &reading }, &[]), Some(Admitted::FirstChord));
     }
 
     #[test]

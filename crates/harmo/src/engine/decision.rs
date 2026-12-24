@@ -64,12 +64,18 @@ impl<T, K, D> Decided<T, K, D> {
     /// Decides each item: `Ok` keeps it and `Err` leaves it out.
     pub fn each(items: impl IntoIterator<Item = T>, mut decide: impl FnMut(&T) -> Result<K, D>) -> Self {
         let items = items.into_iter();
-        let mut kept = Vec::with_capacity(items.size_hint().0);
+        let count = items.size_hint().0;
+        let mut kept = Vec::with_capacity(count);
         let mut left_out = Vec::new();
         for item in items {
             match decide(&item) {
                 Ok(why) => kept.push((item, why)),
-                Err(why) => left_out.push((item, why)),
+                Err(why) => {
+                    if left_out.is_empty() {
+                        left_out.reserve_exact(count - kept.len().min(count));
+                    }
+                    left_out.push((item, why));
+                }
             }
         }
         Decided { kept: Kept { items: kept }, left_out }
