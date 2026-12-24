@@ -18,4 +18,4 @@ Find faults and tune on `tune`. Use `test` only to report results, by regenerati
 If a change makes something worse, fix the cause first, unless it's a separate fault that we understand and have put on our list to fix.
 
 - **A separate fault** is one in another part of the engine, where the change itself is correct. Report it with examples, and fix it before building anything that depends on it. If that doesn't undo the loss, reconsider the change.
-- **If the cause can't be found or fixed** but the gain is large, ask whoever directs the work.
+- **If the cause can't be found or fixed** but the gain is large, the project's owner decides whether to keep the change.
