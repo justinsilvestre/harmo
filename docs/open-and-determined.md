@@ -141,7 +141,7 @@ Each question below is one the sources leave to the analyst. For each, the page 
 
 - **The question:** where phrases end, and whether a group is a phrase or part of one.
 - **The sources:** "there is a good deal of subjectivity involved in identifying phrases. What sounds like a phrase to one listener might be a subphrase to another" (Kostka, Payne and Almén 2023, p. 151); "you might hear two-measure phrases … instead" (p. 155).
-- **In the engine:** no division into phrases is chosen. Every phrase ending in play that the notes have not contradicted is offered, at a cadence's arrival, at the dominant of an authentic cadence where a new group begins on its tonic, on the last onset before a gap, and at the end of the piece (decision 26; `crates/harmo/src/readers/phrase/conditions.rs`; [design](design/listener-state.md#phrase-endings)). Since a gap ends a phrase with no cadence, the engine takes no side on whether a phrase must end with a cadence (see [below](#where-the-sources-disagree)).
+- **In the engine:** no division into phrases is chosen. A phrase ending is offered at each perfect cadence that the notes bear out, on the last onset before all the voices fall silent or a fermata ends, and at the end of the piece (decision 26; `crates/harmo/src/readers/phrase/conditions.rs`; [design](design/listener-state.md#phrase-endings)). Since a silence ends a phrase with no cadence, the engine takes no side on whether a phrase must end with a cadence (see [below](#where-the-sources-disagree)).
 
 ## Where the sources disagree
 

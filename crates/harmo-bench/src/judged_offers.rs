@@ -3,6 +3,7 @@
 
 use super::cadence::offered::{OfferedClosure, count_offered};
 use super::judging_point::JudgingPoint;
+use super::key_changes::{KeyChangeCounts, count_key_changes};
 use super::layer::coverage::{LayerCoverage, LayerSummary};
 use super::layer::judged::{LayerAlternatives, layer_alternatives};
 use super::offered::counts::{OfferedCounts, offered_counts};
@@ -16,6 +17,7 @@ use super::slice_offers::PointOffers;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::Analysis;
 use harmo::offers::layer::LayerOffers;
+use harmo::theory::label::Label;
 use serde::{Deserialize, Serialize};
 
 /// The verdicts on what a piece's readings offer, judged at one point.
@@ -33,6 +35,9 @@ pub struct JudgedOffers {
     /// The cadences and phrase endings that the readings offered hear, when measured.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub closure: Option<OfferedClosure>,
+    /// The key changes that the readings offered hear, when measured.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub key_changes: Option<KeyChangeCounts>,
 }
 
 /// How often the readings of two experts are offered, over the frames that both label.
@@ -115,6 +120,11 @@ impl Judge<'_> {
             closure: self.config.measure_cadences.then(|| {
                 let (labels, ends) = (piece.cadence_labels.as_ref(), piece.phrase_ends.as_deref());
                 count_offered(&offers.hearings, &piece.slices, labels, ends)
+            }),
+            key_changes: self.config.measure_cadences.then(|| {
+                let analyses: Vec<&[Option<Label>]> =
+                    piece.analyses.iter().map(|(_, labels)| labels.as_slice()).collect();
+                count_key_changes(&offers.key_changes, &piece.slices, &analyses)
             }),
         }
     }

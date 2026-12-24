@@ -6,14 +6,14 @@
 
 use crate::heard::Heard;
 use crate::offers::offered::closure::{OfferedHearing, hear_offered};
+use crate::offers::offered::key_changes::key_changes_now;
 use crate::offers::order::tied_groups;
 use crate::output::cadences::{CadenceContext, CadencePlaceOutput, place};
 use crate::output::key::changes::{KeyChangeReading, key_change_reading};
 use crate::output::offered::events::OfferedHearer;
 use crate::output::phrases::PlaceOutput;
 use crate::output::tonicizations::{TonicizationReading, tonicization_reading};
-use crate::readers::modulation::{KeyChange, key_changes};
-use crate::readers::tonicization::{Notation, Tonicization, tonicizations};
+use crate::readers::tonicization::tonicizations;
 use crate::theory::label::Label;
 
 /// The readings offered at one moment, each with what it hears there.
@@ -80,8 +80,6 @@ fn heard_there(
     let chords: Vec<Label> = segments.iter().map(|segment| segment.label).collect();
     let begins_now = |index: usize| segments[index].slices.0 == heard.now();
     let turns = tonicizations(&chords);
-    let changes = key_changes(&chords);
-    let is_heard = |change: &&KeyChange| begins_now(change.at) && !is_way_through_area(change, &turns);
     HeardThere {
         hearer: OfferedHearer {
             rank,
@@ -91,9 +89,8 @@ fn heard_there(
         },
         cadences: hearing.cadences_now().map(|cadence| place(context, &cadence)).collect(),
         ends_phrase: hearing.ends_phrase,
-        key_changes: changes
+        key_changes: key_changes_now(heard, &segments)
             .iter()
-            .filter(is_heard)
             .map(|change| key_change_reading(heard.bars(), &segments, change))
             .collect(),
         tonicizations: turns
@@ -102,15 +99,4 @@ fn heard_there(
             .map(|turn| tonicization_reading(heard.bars(), &segments, turn))
             .collect(),
     }
-}
-
-/// Reports whether a key change is the way into or out of a brief key area that the same reading hears as a
-/// tonicization, where the key around the area stays.
-fn is_way_through_area(change: &KeyChange, turns: &[Tonicization]) -> bool {
-    turns.iter().any(|turn| {
-        let keys = [turn.home, turn.key];
-        let is_between = keys.contains(&change.from) && keys.contains(&change.to);
-        let is_at_edge = change.at == turn.first || change.at == turn.last + 1;
-        turn.notation == Notation::BriefKeyArea && is_between && is_at_edge
-    })
 }

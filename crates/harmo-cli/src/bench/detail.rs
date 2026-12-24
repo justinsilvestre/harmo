@@ -3,7 +3,7 @@
 use harmo_bench::judging_point::JudgingPoint;
 use harmo_bench::report::{self, RunRecord, committed_key, key_status, offer_delay};
 use harmo_bench::runner::PieceResult;
-use harmo_bench::{bootstrap, cadence, closure, phrase};
+use harmo_bench::{bootstrap, cadence, closure, key_changes, phrase};
 
 /// Prints the cadence and phrase figures: those of the readings offered, at the end of the piece, which decide, and as
 /// the second check, then those of the readings
@@ -15,6 +15,7 @@ pub fn print_cadences(results: &[PieceResult], previous: Option<&RunRecord>, set
         if let Some(previous) = previous {
             closure::offered::print_offered_changes(results, previous, (point, &when));
         }
+        key_changes::report::print_key_changes(results, previous, (point, &when));
     }
     println!(
         "

@@ -54,7 +54,7 @@ A key that names no rule, parameter or setting is an error.
 
 **When the readings offered are judged.** `differences`, `compare-runs`, `inspect` and the probes judge them at the end of the piece, as the bench's main figures do. `--two-bars` judges them at `settled_lag` instead, as the [second check](measures.md#judging-points) does. `bench` always gives both.
 
-**Other common options.** `--cadences` also scores cadences and phrase endings. `--offer-delays` measures how soon each expert reading is first offered (`bench` always does).
+**Other common options.** `--cadences` also scores cadences, phrase endings and key changes. `--offer-delays` measures how soon each expert reading is first offered (`bench` always does).
 
 **Which pieces.**
 - `--set NAME`, repeatable, names the sets to load. A set is a corpus or split named in `data/manifest.json`, or one of the aliases `test` (AugmentedNet's test split), `dev` (its validation split) and `tune` (every piece outside the test split), each with its subsets by corpus, or a fixed subset listed in `crates/harmo-bench/src/sets/`, such as `tune-order100` ([measures.md](measures.md#which-pieces-are-measured)). The default is `test` for `bench` and `tune` for `differences`, `practical-sample` and the probes. `labelfit` has no default.
@@ -353,7 +353,7 @@ It takes the options and settings of [Options and settings](#options-and-setting
 | `--label TEXT` | Names the run. It is saved as `runs/TIMESTAMP-LABEL.json` (label `run` by default) and as `runs/latest.json`. |
 | `--compare FILE` | The run to compare with. Without it, `runs/latest.json`, which every run overwrites. |
 | `--beside FILE` | A reference run, such as one of another engine, whose [order figures](measures.md#order-figures) are printed beside this run's, over the pieces both hold, with no interval or verdict; beside acceptable within the first k ranks, its readings are counted at the numbers of readings that this run's ranks hold ([measures.md](measures.md#beside)). Where it records no ranks, a line says how its lists are read: as ordered by score, each reading in a rank of its own, or as in no order, all the readings of a moment in one rank ([measures.md](measures.md#order-figures)). |
-| `--cadences` | Also scores cadences and phrase endings (below). |
+| `--cadences` | Also scores cadences, phrase endings and key changes (below). |
 | `--detail` | Prints the full report in place of the summary. |
 | `--frames FILE.tsv` | Writes one row for each stretch of labelled frames where the labels and readings stay the same, for tallies by the expert's label. |
 | `--limit N` | Loads the first N pieces. |
@@ -399,6 +399,8 @@ By default `bench` prints a summary: a main table, whose figures judge the readi
 - **found:** how many are offered;
 - **unexplained:** the share of what is offered that no label within a quarter note accounts for;
 - **order** (information only): of the moments at which some reading offered contains a cadence a label accounts for, the share at which an earlier-listed reading contains a cadence none does.
+
+**Key changes, with `--cadences`** ([measures.md](measures.md#key-changes)), for each split and for each collection of ten pieces or more, each figure with its 95% interval and its change from the run compared with: `labels offered`, and how much of it is there `by chance` and `beyond chance`; the share of the changes offered that `no expert` accounts for, and the share that one hears as `tonicized there`; and the mean `range in quarters`.
 
 Each has a 95% interval from resampling the pieces and, with `--compare`, its change. The same figures follow for the reading ranked first at the time and at the end, with precision, recall and F1.
 

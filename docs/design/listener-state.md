@@ -353,13 +353,12 @@ Its function is fixed: "the cadential I64 does not represent a tonic triad" (KPA
 
 ### Phrase endings
 
-A phrase ending is in play at a cadence, a gap or a goal-like chord, and is settled when the next group is heard to begin. Finding cadences is not enough, "because subphrases frequently end with progressions that could be cadences" (KPA p. 151). Temperley places boundaries at large gaps between onsets (2001, p. 68), known only once the next onset is late. Once a phrase is heard as complete, "its completeness cannot be revoked by the addition of new material following the cadence" (Rothstein p. 96).
+A phrase ending is settled when the next group is heard to begin. Finding cadences is not enough, "because subphrases frequently end with progressions that could be cadences" (KPA p. 151). Temperley places boundaries at large gaps between onsets (2001, p. 68), known only once the next onset is late. Once a phrase is heard as complete, "its completeness cannot be revoked by the addition of new material following the cadence" (Rothstein p. 96).
 
-- **Brings into play:** a cadence's arrival, "usually the final event in the group" (Caplin p. 16); the dominant of an authentic cadence, as the half cadence it may make; a gap, on the last onset before the next group (Temperley 2001, p. 68); the last onset of the piece (p. 71).
-- **Settles:** the next group heard to begin, by a gap in the texture or the onset after a fermata.
-- **Contradicts:** a new group beginning on the cadence's arrival (Caplin p. 169); for a half cadence on the dominant of an authentic cadence, the tonic after it heard without a new group beginning (p. 102).
-- **Where it falls:** at a gap, on the last onset before it, unless that onset lies within the final harmony of a cadence, whose arrival is then the phrase's last event (Caplin p. 31).
-- **Offered** (decision 26): every phrase ending in play that the notes have not contradicted, settled or open. Bar position, phrase length and parallel placement (Temperley 2001, pp. 69–70) are tendencies. The gap and the fermata are the only cues to a new group used: the other cues the sources name, such as a change of texture or a return of earlier material, are given as preferences, "to be assessed on a case by case basis" (Caplin p. 103).
+- **At a perfect cadence that the notes bear out,** "usually the final event in the group" (Caplin p. 16), a phrase ends where the cadence arrives. Where the tonic follows a silence or a fermata, it begins the next group instead (p. 169).
+- **Where the music stops,** a phrase ends on the last onset before all the voices fall silent or a fermata ends, when the next onset begins a new group (Temperley 2001, p. 68), and on the last onset of the piece (p. 71).
+- **No other cadence ends a phrase by itself.** "Harmonies alone do not determine where cadences occur" (B&S p. 114), and an imperfect cadence often comes in the middle of a phrase. A dominant ends one as a half cadence only where the next event begins a new group (Caplin p. 102), and the half cadences offered do not yet show that ([above](#which-perfect-and-imperfect-cadences-are-offered)). So the dominant in the middle of a period ends a phrase here only where the music stops after it.
+- **Offered** (decision 26): every phrase ending of these two kinds, with every reading that hears it. Bar position, phrase length and parallel placement (Temperley 2001, pp. 69–70) are tendencies. The other cues to a new group that the sources name, such as a change of texture or a return of earlier material, are given as preferences, "to be assessed on a case by case basis" (Caplin p. 103).
 - **Open:** phrase or subphrase (KPA p. 151); whether a phrase must end with a cadence, where KPA say it is "terminated by a cadence" (p. 150) and Caplin that there is "simply no consensus" (p. 17, note 27).
 
 ## How long a reading stays in play without support
@@ -517,7 +516,7 @@ Explanations of the readings offered are for learners: they start with the music
 23. **The other mode of a key in play** names chords only while it has taken over, from its third heard without the key's own third until the key's own third sounds again. A minor key stays minor at its major tonic triad where the minor third was the last heard and no new group has begun.
 24. **A reading of an earlier moment is borne out** by its bass heard and the members that identify its chord, in the moment's slice, its beat or its chord's span as its history heard it, from every history alike and with no measure of fit. Where the notes bear out none, every reading in play is offered.
 25. **The bass of an accompaniment figure** within a beat is the member of a reading's chord lowest in register among the notes in the beat, at every slice of that beat.
-26. **Every phrase ending in play that the notes have not contradicted is offered.**
+26. **A phrase ending is offered at each perfect cadence that the notes bear out and wherever the music stops.** Endings at every cadence and every gap were offered before.
 27. **A seventh chord's ninth** above the bass, left down by step, by a leap down to a member or struck again, is member or nonchord tone, open: its leaving rules nothing out.
 28. **A member's letter altered** rules the chord out only in the member's place; a note enharmonic with a member is that member.
 29. **An augmented sixth chord**, its augmented sixth sounding, brings in the key whose dominant it leads to, lasting as an applied chord's local tonic does.

@@ -3,8 +3,8 @@
 //!
 //! A reading is offered from every hypothesis that holds it (see `offered::holders`), and each may have been come to by
 //! many histories. Any of them may propose a perfect or imperfect cadence (see `offered::histories`), and the notes decide
-//! whether it holds (`readers::cadence::borne_out`). The half and deceptive cadences, and the phrase endings, are those of
-//! the history stored of the first hypothesis.
+//! whether it holds (`readers::cadence::borne_out`). The half and deceptive cadences are those of the history stored of the
+//! first hypothesis. A phrase ends by the conditions of `readers::phrase::conditions`.
 
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
@@ -19,7 +19,7 @@ use crate::readers::cadence::borne_out::{SETTLES, borne_out, tonic_reached};
 use crate::readers::cadence::judgment::Judgment;
 use crate::readers::cadence::reader::judgments_heard;
 use crate::readers::cadence::{Cadence, CadenceKind};
-use crate::readers::phrase::conditions::{HeardCadence, ends_at_cadence, ends_phrase_now, heard_cadences};
+use crate::readers::phrase::conditions::{ends_phrase, group_heard_to_begin};
 use crate::theory::label::Label;
 
 /// What a reading offered at a moment hears at that moment.
@@ -113,36 +113,37 @@ fn hear_moment(heard: &Heard, histories: &mut Histories, config: &OfferConfig) -
         later.iter().filter(|offered| offered.cadence.key == key).for_each(|offered| hearing.add(offered));
     }
     leave_out_superseded(&mut hearings);
+    for hearing in &mut hearings {
+        let has_perfect_cadence = hearing.cadences_now().any(|cadence| cadence.kind == CadenceKind::Pac);
+        hearing.ends_phrase = ends_phrase(heard, has_perfect_cadence);
+    }
     hearings
 }
 
 /// What the history stored of `hypothesis`, the first that the reading is offered from, hears at the moment: a half or
-/// deceptive cadence, and whether a phrase ends.
+/// deceptive cadence.
 fn hear_stored(
     heard: &Heard,
     (hypothesis, label): (KeyHypothesisId, Label),
     config: &OfferConfig,
 ) -> OfferedHearing {
     let judgments = judgments_heard(heard, hypothesis, config.offer_lag);
-    let judgments: Vec<&Judgment> =
+    let judged: Vec<&Judgment> =
         judgments.iter().filter(|judgment| is_judged(heard, judgment.cadence().slice, config)).collect();
     let _unscored = crate::engine::unscored::forbid(true);
-    let phrases: Vec<HeardCadence> = judgments.iter().flat_map(|judgment| heard_cadences(judgment)).collect();
-    // A half cadence heard in place of an authentic cadence holds only where it ends a phrase.
-    let ends_there = |alternative: &&Judgment| {
-        let is_same = |c: &&HeardCadence| c.tonic.is_some() && c.cadence == alternative.cadence();
-        phrases.iter().filter(is_same).any(|cadence| ends_at_cadence(heard, cadence))
-    };
     let is_open = |judgment: &&Judgment| matches!(judgment.kind, CadenceKind::Half | CadenceKind::Deceptive);
-    let alternatives = judgments.iter().flat_map(|judgment| &judgment.alternatives).filter(ends_there);
-    let open = judgments.iter().copied().filter(is_open).chain(alternatives);
-    let mut hearing = OfferedHearing {
-        hypothesis,
-        label,
-        cadences: vec![],
-        ends_phrase: ends_phrase_now(heard, hypothesis, &phrases),
-    };
-    open.filter(|judgment| judgment.cadence().slice == heard.now())
+    // The dominant of an authentic cadence makes a half cadence in its place only where a new group begins on the tonic
+    // after it (Caplin 2024, p. 102).
+    let begins_next = |judgment: &&Judgment| group_heard_to_begin(heard, judgment.cadence().slice);
+    let in_place =
+        judged.iter().copied().filter(begins_next).flat_map(|judgment| judgment.alternatives.iter());
+    let mut hearing = OfferedHearing { hypothesis, label, cadences: vec![], ends_phrase: false };
+    judged
+        .iter()
+        .copied()
+        .filter(is_open)
+        .chain(in_place)
+        .filter(|judgment| judgment.cadence().slice == heard.now())
         .for_each(|judgment| hearing.add(&OfferedCadence::of(judgment.clone())));
     hearing
 }
