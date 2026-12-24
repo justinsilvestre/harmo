@@ -2,6 +2,7 @@
 
 pub mod history;
 pub mod ranking;
+pub mod reasons;
 
 use super::hypothesis::{Hypothesis, HypothesisId};
 use super::key::memories::KeyMemories;
@@ -18,6 +19,8 @@ use crate::memory::bass::BassMemory;
 pub struct Layers {
     pub chord: Store<ChordSegment, u32>,
     pub key: Store<Function, ChordHypothesisId>,
+    /// For each hypothesis of the key layer, why it is held.
+    pub reasons: Vec<reasons::WhyHeld>,
     pub bass: Vec<BassMemory>,
     pub key_memory: KeyMemories,
     /// The hearings merged at each new segment kept, when the search records them.
@@ -28,6 +31,7 @@ pub struct Layers {
 pub static NO_LAYERS: Layers = Layers {
     chord: Store::new(),
     key: Store::new(),
+    reasons: Vec::new(),
     bass: Vec::new(),
     key_memory: KeyMemories::new(),
     merged: MergedHearings::new(),
@@ -129,6 +133,7 @@ impl Layers {
             bass: self.bass.iter().take(last + 1).cloned().collect(),
             key_memory: self.key_memory.of_first(key.len()),
             merged: self.merged.of_first(key.len()),
+            reasons: self.reasons[..key.len()].to_vec(),
             key,
         }
     }

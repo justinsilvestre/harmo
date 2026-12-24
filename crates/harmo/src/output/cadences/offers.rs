@@ -47,11 +47,11 @@ pub fn readings_in_beam(
     let Some(pool) = OfferPool::heard(&heard) else {
         return vec![];
     };
-    let reading = |&hypothesis: &KeyHypothesisId| match hearing_at(&heard, hypothesis, config.offer_lag) {
+    let reading = |hypothesis: KeyHypothesisId| match hearing_at(&heard, hypothesis, config.offer_lag) {
         Ok(judgment) => {
             Ranked::implied(Some(CadenceReading::of(&judgment.cadence())), trace(&judgment, heard.slices()))
         }
         Err(why) => Ranked::implied(None, vec![why]),
     };
-    pool.hypotheses.iter().map(reading).collect()
+    pool.hypotheses().map(reading).collect()
 }

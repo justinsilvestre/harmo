@@ -1,5 +1,6 @@
 //! The readings offered for a moment: those the search gives it (`by_states`).
 
+use crate::engine::decision::{Decided, Kept};
 use crate::engine::history::segment_at;
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::model::{Function, KeyHypothesisId};
@@ -9,8 +10,8 @@ use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
-use crate::offers::offered::by_states::{Given, given_by_states, offered_by_states};
-use crate::offers::order::cost::{LeftOut, affordable, costs, left_out};
+use crate::offers::offered::by_states::{Given, given_by_states};
+use crate::offers::order::cost::{Affordable, ByCost, TooCostly, by_cost, costs, reasons};
 use crate::offers::order::{Moment, ordered};
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
@@ -29,8 +30,8 @@ pub fn offered_at(analysis: &Analysis, slices: &[Slice], at: usize, config: &Off
 /// the search chose, whatever each reading costs to believe.
 pub fn chosen_at(analysis: &Analysis, slices: &[Slice], at: usize, config: &OfferConfig) -> Vec<Label> {
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
-    let chosen = OfferPool::for_offers(&heard, config).map(|pool| offered_by_states(&heard, &pool, config));
-    chosen.unwrap_or_default().into_iter().map(|(_, label, _)| label).collect()
+    let chosen = OfferPool::for_offers(&heard, config).map(|pool| given_by_states(&heard, &pool, config));
+    chosen.unwrap_or_default().iter().map(Given::label).collect()
 }
 
 /// Returns the readings offered at slice `at`, as `offered_at` does, each with the place of the reading it is an
@@ -58,12 +59,12 @@ pub fn offered_held_at(
     config: &OfferConfig,
 ) -> Vec<OfferedHeld> {
     let given = offered_given_at(analysis, slices, at, config);
-    given.into_iter().map(|(givers, label, place)| (givers[0], label, place)).collect()
+    given.iter().map(|(given, place)| (given.first(), given.label(), *place)).collect()
 }
 
-/// A reading offered with every hypothesis it is offered from (`by_states::Given`) and the place of the reading
+/// A reading offered with every hypothesis it is offered from and why (`by_states::Given`), and the place of the reading
 /// it is an option of.
-pub type OfferedGiven = (Vec<KeyHypothesisId>, Label, usize);
+pub type OfferedGiven = (Given, usize);
 
 /// Returns what `offered_readings_at` returns, each reading with every hypothesis it is offered from: each that holds
 /// it, or for another answer to an open question, each that holds a reading it answers.
@@ -77,50 +78,49 @@ pub fn offered_given_at(
     let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
     let offered = offered_given(&heard, &pool, config);
     let places = unsettled_places(&heard, &offered);
-    offered.into_iter().zip(places).map(|((givers, label, _), place)| (givers, label, place)).collect()
+    offered.into_iter().zip(places).collect()
 }
 
-/// Returns what `offered_sourced` returns, each reading with every hypothesis it is offered from
-/// (`offered_given_at`).
+/// Returns the readings offered of the slice heard now, each with every hypothesis it is offered from and why.
 /// The readings are put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a
 /// part in choosing them.
 pub fn offered_given(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
-    let given = {
-        let _unscored = crate::engine::unscored::forbid(true);
-        given_by_states(heard, pool, config)
-    };
-    listed(heard, given, |(_, label, _)| *label)
+    listed(heard, chosen(heard, pool, config)).into_items().into_iter().map(|(given, _)| given).collect()
+}
+
+fn chosen(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
+    let _unscored = crate::engine::unscored::forbid(true);
+    given_by_states(heard, pool, config)
 }
 
 /// Puts the readings chosen in order (`offers::order`) and leaves out those that cost too much to believe beside the cheapest
 /// (`offers::order::cost`). Both are done once the readings are chosen, so that no score has a part in what is held.
-fn listed<T>(heard: &Heard, chosen: Vec<T>, label: impl Fn(&T) -> Label) -> Vec<T> {
+fn listed(heard: &Heard, chosen: Vec<Given>) -> Kept<Given, Affordable> {
     if chosen.len() < 2 {
-        return chosen;
+        return Decided::each(chosen, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept;
     }
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard);
-    let chosen = ordered(&moment, chosen, &label);
-    let labels: Vec<Label> = chosen.iter().map(label).collect();
-    let costs = costs(heard, &moment, &labels);
+    let decided = decided_by_cost(heard, &moment, ordered(&moment, chosen, Given::label));
     if trace::is_on() {
-        left_out(&labels, &costs)
-            .iter()
-            .for_each(|(label, reason)| trace::offer_too_costly(heard.now(), *label, reason));
+        for (given, reason) in reasons(&decided, Given::label) {
+            trace::offer_too_costly(heard.now(), (given.first(), given.label()), &reason);
+        }
     }
-    let kept = affordable(&costs);
-    chosen.into_iter().zip(kept).filter_map(|(item, is_kept)| is_kept.then_some(item)).collect()
+    decided.kept.map(|(given, _)| given)
+}
+
+fn decided_by_cost(heard: &Heard, moment: &Moment, readings: Vec<Given>) -> ByCost<Given> {
+    let labels: Vec<Label> = readings.iter().map(Given::label).collect();
+    by_cost(readings, costs(heard, moment, &labels))
 }
 
 /// The readings chosen for the moment that cost too much to be offered, each with the reason in one sentence.
-pub fn too_costly(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<LeftOut> {
-    let chosen = {
-        let _unscored = crate::engine::unscored::forbid(true);
-        offered_by_states(heard, pool, config)
-    };
-    let labels: Vec<Label> = chosen.iter().map(|&(_, label, _)| label).collect();
+pub fn too_costly(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<(Label, String)> {
+    let chosen = chosen(heard, pool, config);
     let _ordering = crate::engine::unscored::ordering();
-    left_out(&labels, &costs(heard, &Moment::of(heard), &labels))
+    let decided = decided_by_cost(heard, &Moment::of(heard), chosen);
+    reasons(&decided, Given::label).into_iter().map(|(given, reason)| (given.label(), reason)).collect()
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers.
@@ -136,21 +136,7 @@ pub fn offered_holders(
     pool: &OfferPool,
     config: &OfferConfig,
 ) -> Vec<(KeyHypothesisId, Label)> {
-    offered_sourced(heard, pool, config).into_iter().map(|(h, label, _)| (h, label)).collect()
-}
-
-/// Returns what `offered_holders` returns, with the step of the offering that added each reading, in the order the
-/// comparisons of `offers::order` give them.
-pub fn offered_sourced(
-    heard: &Heard,
-    pool: &OfferPool,
-    config: &OfferConfig,
-) -> Vec<(KeyHypothesisId, Label, &'static str)> {
-    let offered = {
-        let _unscored = crate::engine::unscored::forbid(true);
-        offered_by_states(heard, pool, config)
-    };
-    listed(heard, offered, |(_, label, _)| *label)
+    offered_given(heard, pool, config).iter().map(|given| (given.first(), given.label())).collect()
 }
 
 /// Returns the label that the hypothesis `hypothesis` gives the slice `at`.

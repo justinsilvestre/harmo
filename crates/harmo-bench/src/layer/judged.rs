@@ -251,7 +251,7 @@ pub type SourcedKey = (Label, Judged, Label);
 pub type SourcedItem = Vec<SourcedKey>;
 
 /// The hypotheses held, each with its reading of the moment.
-pub type HeldReadings = Vec<(KeyHypothesisId, Option<Label>)>;
+pub type HeldReadings = Vec<(KeyHypothesisId, Label)>;
 
 /// Returns what `layer_readings_of` returns, each reading with the reading held or offered whole that it is drawn
 /// from, and the hypotheses held that the readings held are read from, each with its reading of the moment.
@@ -263,8 +263,8 @@ pub fn layer_readings_sourced(
     let Some(pool) = OfferPool::for_offers(heard, &config.offers) else {
         return (vec![], vec![], vec![]);
     };
-    let holders: Vec<(KeyHypothesisId, Option<Label>)> = pool.read_hypotheses().collect();
-    let held: Vec<Label> = holders.iter().filter_map(|(_, label)| *label).collect();
+    let holders: HeldReadings = pool.read_hypotheses().collect();
+    let held: Vec<Label> = holders.iter().map(|&(_, label)| label).collect();
     let mut readings: Vec<Label> = Vec::new();
     for &label in held.iter().chain(whole) {
         if !readings.contains(&label) {

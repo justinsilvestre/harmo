@@ -6,7 +6,7 @@ use harmo::engine::search::analyze;
 use harmo::engine::search::listener::watch::{self, Target};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_sourced;
+use harmo::offers::offered::holders::offered_from;
 use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
 use harmo_cli::analyze::search_score;
@@ -39,8 +39,8 @@ fn the_trace_holds_a_reading_at_the_report_point_where_the_watch_counts_it_held(
         for at in 0..slices.len() {
             let heard = Heard::at(&search.analysis, slices, at, EARLY_LAG);
             let pool = OfferPool::for_offers(&heard, offers);
-            let early = pool.map(|pool| offered_sourced(&heard, &pool, offers)).unwrap_or_default();
-            let Some(&(_, reading, _)) = early.first() else { continue };
+            let early = pool.map(|pool| offered_from(&heard, &pool, offers)).unwrap_or_default();
+            let Some(&reading) = early.first() else { continue };
             let until = lagged_slice(slices, at, offers.offer_lag);
             let exact = Box::new(move |label: &Label| *label == reading);
             let loose = Box::new(move |label: &Label| is_same_chord(label, &reading));

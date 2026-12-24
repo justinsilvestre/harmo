@@ -174,7 +174,8 @@ fn compare(
             found: HashMap::new(),
         };
         let (mut few_here, mut every_here) = (Vec::new(), Vec::new());
-        for (givers, label, _) in given {
+        for (given, _) in given {
+            let (givers, label) = (given.givers(), given.label());
             let Some(all) = lister.paths(&givers, label) else {
                 unlisted += 1;
                 continue;

@@ -12,8 +12,8 @@ use super::reading::reading_of;
 use crate::engine::model::ChordSegment;
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
-use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::stated::Missing;
+use crate::rules::chord::condition::{Ruled, RuledBy};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use std::cell::RefCell;
@@ -37,7 +37,7 @@ thread_local! {
 
 /// Notes why the notes ruled out each chord segment that went on to the slice, for the count to name the event
 /// that ended the chords that leave play.
-pub fn note_ruled(pending: &Pending, ruled: &[Option<Ruled>]) {
+pub fn note_ruled(pending: &Pending, ruled: &[Option<RuledBy>]) {
     if std::env::var_os("HARMO_LISTENER_CHORDS").is_none() {
         return;
     }
@@ -47,14 +47,14 @@ pub fn note_ruled(pending: &Pending, ruled: &[Option<Ruled>]) {
         for (hypothesis, ruled) in pending.chord.hypotheses.iter().zip(ruled) {
             if let Some(ruled) = ruled {
                 let lineage = (hypothesis.unit.chord, hypothesis.unit.start);
-                memo.ruled.entry(lineage).or_default().insert(*ruled);
+                memo.ruled.entry(lineage).or_default().insert(ruled.ruled);
             }
         }
     });
 }
 
 /// Prints the count for the slice.
-pub fn report(pending: &Pending, moment: &Moment, held: &[Held]) {
+pub fn report(pending: &Pending, moment: &Moment, held: &[&Held]) {
     if std::env::var_os("HARMO_LISTENER_CHORDS").is_none() {
         return;
     }

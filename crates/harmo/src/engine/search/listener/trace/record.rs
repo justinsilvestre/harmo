@@ -1,17 +1,25 @@
 //! What a trace records (`search::listener::trace`).
 
+use crate::engine::key::hooks::Admitted;
 use crate::engine::model::KeyHypothesisId;
+use crate::engine::parents::opens::{GivesWay, KeptOut, Opens};
 use crate::engine::search::audit::Outcome;
-use crate::engine::search::pending::PendingKeyHypothesis;
+use crate::engine::search::evidence::Contradicted;
+use crate::engine::search::listener::chord::NoEntry;
+use crate::engine::search::listener::keys::{NamedIn, OutOfPlay};
+use crate::engine::search::listener::merge::{MergedInto, Stands};
+use crate::engine::search::listener::opening::OutOfOpening;
 use crate::memory::key::play::KeyPlay;
+use crate::offers::offer::pool::reasons::LeftOut;
+use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::Ruled;
-use crate::rules::chord::condition::stray::Stray;
-use crate::rules::chord::condition::unresolved::NoKind;
-use crate::rules::chord::nonchord_tone::Motion;
+use crate::rules::chord::condition::unresolved::{NoKind, NoteOutside};
+use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
+use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::rules::key::in_play::Sign;
 use crate::rules::key::sign::SignTest;
-use crate::score::slicing::SliceNote;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -51,9 +59,8 @@ pub enum Fate {
     Merged,
     /// A chord condition rules its chord out.
     Ruled(Ruled),
-    /// Its new chord does not enter: the notes do not point away from the chord before; `line` where they state
-    /// no chord.
-    NoEntry { line: bool },
+    /// Its new chord does not enter.
+    NoEntry(NoEntry),
     /// Its opening key leaves play: a note sounds outside the key's scale.
     OpeningScale,
     /// Its opening key leaves play: a sign settled the opening reading on another key.
@@ -66,6 +73,49 @@ pub enum Fate {
     PivotUnborne,
 }
 
+impl From<Contradicted> for Fate {
+    fn from(why: Contradicted) -> Fate {
+        match why {
+            Contradicted::Ruled(by) => Fate::Ruled(by.ruled),
+            Contradicted::NoEntry(why) => Fate::NoEntry(why),
+        }
+    }
+}
+
+impl From<OutOfOpening> for Fate {
+    fn from(why: OutOfOpening) -> Fate {
+        match why {
+            OutOfOpening::OutsideScale => Fate::OpeningScale,
+            OutOfOpening::SettledElsewhere => Fate::OpeningSettled,
+        }
+    }
+}
+
+impl From<OutOfPlay> for Fate {
+    fn from(why: OutOfPlay) -> Fate {
+        match why {
+            OutOfPlay::OpeningKeyLacks => Fate::OpeningKeyLacks,
+            OutOfPlay::NotInPlay => Fate::KeyOutOfPlay,
+            OutOfPlay::PivotUnborne => Fate::PivotUnborne,
+        }
+    }
+}
+
+impl From<Stands> for Fate {
+    fn from(why: Stands) -> Fate {
+        match why {
+            Stands::ForState => Fate::Held,
+            Stands::AsAnswer(_) => Fate::Answer,
+        }
+    }
+}
+
+impl From<MergedInto> for Fate {
+    fn from(_: MergedInto) -> Fate {
+        Fate::Merged
+    }
+}
+
 /// How many interpretations met a fate at a slice, by the reading they give the moment, the chord they hold now and
 /// the note that ruled that chord out, where one did.
 #[derive(Clone, Debug)]
@@ -76,6 +126,9 @@ pub struct FateCount {
     pub now: Label,
     pub culprit: Option<Culprit>,
     pub count: usize,
+    /// The other fates that the same step would have given them, had it not been this one, each set with how many
+    /// interpretations it goes for.
+    pub also: Vec<(Vec<Fate>, usize)>,
 }
 
 /// A note outside a chord whose line rules the chord out, as the chord conditions judged it.
@@ -88,6 +141,17 @@ pub struct Culprit {
     pub approach: Motion,
     pub departure: Motion,
     pub why: NoKind,
+}
+
+impl Culprit {
+    /// Returns a note that keeps a chord from giving way or rules it out at slice `index`, with its line as the
+    /// listener heard it there.
+    pub fn of(outside: NoteOutside, (slices, index): (&[Slice], usize)) -> Culprit {
+        let onset = outside.onset as usize;
+        let note = slices[onset].notes[outside.note as usize];
+        let line = NoteLine::heard_by_listener(slices, onset, &note, slices[index].start + LOOK_AHEAD);
+        Culprit { onset, note, approach: line.approach(), departure: line.departure(), why: outside.why }
+    }
 }
 
 impl PartialEq for Culprit {
@@ -107,8 +171,8 @@ pub struct Proposal {
     pub chord: bool,
     /// Whether the vocabulary names that chord so in the reading's key.
     pub named: bool,
-    /// Whether the key held of some interpretation admits that reading there.
-    pub admitted: bool,
+    /// Why the key held of some interpretation admits that reading there, where one does.
+    pub admitted: Option<Admitted>,
     /// The ids of the rules that proposed the reading's chord there.
     pub by: Vec<&'static str>,
     /// Each rule that did not propose the reading's chord there, with the tests it failed.
@@ -132,9 +196,9 @@ impl Opening {
     pub fn kept_from(&self) -> Vec<(Option<Outcome>, usize)> {
         let mut kept: Vec<(Option<Outcome>, usize)> = Vec::new();
         for (tried, count) in &self.tried {
-            match kept.iter_mut().find(|(o, _)| *o == tried.outcome) {
+            match kept.iter_mut().find(|(o, _)| *o == tried.outcome()) {
                 Some(entry) => entry.1 += count,
-                None => kept.push((tried.outcome, *count)),
+                None => kept.push((tried.outcome(), *count)),
             }
         }
         kept
@@ -144,8 +208,10 @@ impl Opening {
 /// A held interpretation that a new reading was tried after.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Tried {
-    /// The test that kept the reading from opening after it, or `None` where none did.
-    pub outcome: Option<Outcome>,
+    /// Why the reading opens after it, or why it does not.
+    pub decision: Result<Opens, KeptOut>,
+    /// The other reasons that would have kept the reading out, had the one that decided not.
+    pub also: Vec<KeptOut>,
     /// The keys it holds, or `None` at the start of the piece.
     pub keys: Option<KeysHeld>,
     /// The reading of its last segment.
@@ -155,10 +221,21 @@ pub struct Tried {
     /// Where no sign was heard: for each key it holds, the tests of a sign of the reading's key made from it and
     /// whether each passed (`rules::key::sign::sign_found`).
     pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,
-    /// Whether the notes rule out the chord it holds, so that it rehears its chord here (`listener::rehear`).
-    pub rehears: bool,
-    /// Where a note outside its chord owes a resolution within it (`Outcome::Unresolved`): that note.
+    /// Where a note outside its chord keeps that chord from giving way: that note.
     pub owed: Option<Culprit>,
+}
+
+impl Tried {
+    /// The test that kept the reading from opening after it, or `None` where none did.
+    pub fn outcome(&self) -> Option<Outcome> {
+        self.decision.err().map(Outcome::from)
+    }
+
+    /// Whether the notes rule out the chord it holds, so that the reading opens as its chord reheard
+    /// (`listener::rehear`).
+    pub fn is_reheard(&self) -> bool {
+        matches!(self.decision, Ok(Opens { before: GivesWay::Reheard, .. }))
+    }
 }
 
 /// The keys an interpretation holds, and since where, as its own history shows.
@@ -235,37 +312,15 @@ pub enum LocalLeft {
 /// why it left each of them that left it there.
 pub type LeftAt = (usize, Vec<LocalLeft>);
 
-/// What stands for the bass of a chord at a moment.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum BassHeard {
-    /// Its bass is the bass heard, or a member of the chord heard below it since the chord began.
-    AtMoment,
-    /// The note that led the chord, though it no longer sounds (decision 52).
-    LedChord,
-    /// The lowest of the notes that stated the chord before a line went on alone (decision 55).
-    UnderLine,
-    /// None of its notes: a tonic pedal sounds below it (decision 54).
-    TonicPedal,
-}
-
-/// What the offering found of a reading of the moment in the reading's key and chord.
+/// What the offering decided of a reading of the moment in the reading's key and chord, as one hypothesis gives it.
 #[derive(Clone, Debug)]
 pub struct OfferEntry {
+    /// The hypothesis, or for another answer to an open question, the first that holds a reading it answers.
+    pub hypothesis: KeyHypothesisId,
     pub label: Label,
-    /// The spans of its chord, from where it began to where it ended on a way the music went on, each with whether
-    /// its key is in play there and whether the notes bear it out.
-    pub spans: Vec<(usize, usize, bool, bool)>,
-    /// The note sounding at the moment that keeps its chord from being offered there.
-    pub stray: Option<Stray>,
-    /// Whether it is offered as a chord that the notes of the moment leave open, since every reading they bear out leaves
-    /// one of them outside its chord.
-    pub is_left_open: bool,
-    /// What stands for the bass of its chord at the moment.
-    pub bass: BassHeard,
-    /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
-    pub lacks_member: Option<bool>,
-    /// Why it is left out as too costly to believe beside the cheapest reading, where it is (`offers::order::cost`).
-    pub too_costly: Option<String>,
+    pub outcome: Result<LetIn, NotOffered>,
+    /// The other tests of the pool that would have left it out, where the pool did.
+    pub also: Vec<LeftOut>,
 }
 
 /// How the reading's key stands among the interpretations kept after a slice: the opening key of some, their
@@ -317,22 +372,27 @@ pub struct Record {
     pub(super) left_by: std::collections::HashMap<KeyHypothesisId, LeftAt>,
     /// The same for each hypothesis held at the slice being recorded, until it is stored.
     pub(super) pending_left: Vec<Option<LeftAt>>,
-    /// Whether the notes bear out any reading of the moment, as the offering judged.
-    pub any_borne_out: Option<bool>,
     /// The hypotheses stored after the last slice recorded that follow the reading on.
     pub(super) carriers: HashSet<KeyHypothesisId>,
     /// Whether each hypothesis held at the slice being recorded follows the reading on, until it is stored.
     pub(super) pending_carriers: Vec<bool>,
-    /// The fates that the tests of the listener state noted for the hypotheses they drop at the slice.
-    pub(super) noted: Vec<(PendingKeyHypothesis, Fate)>,
+    /// Why each interpretation followed may name the chord it holds in the key it does, by the slice and the reading it
+    /// gives that chord.
+    pub named: Vec<(usize, Label, NamedIn)>,
     /// Each key that left the opening reading because a note sounded outside its scale, with the slice and those
     /// notes, the first time at each slice.
     pub opening_out: Vec<(usize, Key, Vec<Tpc>)>,
-    /// The keys that left the opening reading at the slice being recorded, with the notes outside their scale.
-    pub(super) pending_opening_out: Vec<(Key, Vec<Tpc>)>,
 }
 
 impl Record {
+    /// Why the offering left the reading out: of the hypotheses that give it, the reason of the first of those from which it
+    /// passed the most tests.
+    pub fn not_offered(&self) -> Option<&NotOffered> {
+        let entries = self.offer_entries.iter().filter(|entry| entry.label == self.target.reading);
+        let reasons = entries.filter_map(|entry| entry.outcome.as_ref().err());
+        reasons.min_by_key(|why| std::cmp::Reverse(why.tests_passed()))
+    }
+
     pub(super) fn new(target: Target) -> Record {
         Record {
             target,
@@ -353,12 +413,10 @@ impl Record {
             local_left: None,
             left_by: std::collections::HashMap::new(),
             pending_left: Vec::new(),
-            any_borne_out: None,
             carriers: HashSet::new(),
             pending_carriers: Vec::new(),
-            noted: Vec::new(),
+            named: Vec::new(),
             opening_out: Vec::new(),
-            pending_opening_out: Vec::new(),
         }
     }
 
@@ -367,13 +425,23 @@ impl Record {
         slice: usize,
         (fate, reading, now): (Fate, Label, Label),
         culprit: Option<Culprit>,
+        also: Vec<Fate>,
     ) {
         let same = |f: &&mut FateCount| {
             f.slice == slice && f.fate == fate && f.reading == reading && f.now == now && f.culprit == culprit
         };
         match self.fates.iter_mut().rev().take_while(|f| f.slice == slice).find(same) {
-            Some(found) => found.count += 1,
-            None => self.fates.push(FateCount { slice, fate, reading, now, culprit, count: 1 }),
+            Some(found) => {
+                found.count += 1;
+                match found.also.iter_mut().find(|(fates, _)| *fates == also) {
+                    Some((_, count)) => *count += 1,
+                    None => found.also.push((also, 1)),
+                }
+            }
+            None => {
+                let also = vec![(also, 1)];
+                self.fates.push(FateCount { slice, fate, reading, now, culprit, count: 1, also });
+            }
         }
     }
 

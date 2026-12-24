@@ -53,12 +53,14 @@ pub fn allowances(heard: &Heard, holder: KeyHypothesisId, rules: &RuleSet) -> St
                     each.push(listening);
                     before = listening;
                 }
-                Err(ruled) => return Err((index, ruled)),
+                Err(by) => return Err((index, by.ruled)),
             }
         }
         Ok(each)
     });
-    let proposers = rules.chord.proposers_of(slices, start, chord);
+    let proposed = rules.chord.propose(slices, start);
+    let by = proposed.iter().find(|(offered, _)| *offered == chord).map(|(_, by)| *by);
+    let proposers = by.map(|by| rules.chord.ids_of(by)).unwrap_or_default();
     let proposers = if proposers.is_empty() { "-".to_string() } else { proposers.join("+") };
     let span = format!("{start}:{end}{}", if ended { ":ended" } else { "" });
     let span = format!("{span}\t{}", opening(heard, holder));

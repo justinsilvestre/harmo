@@ -27,7 +27,7 @@ thread_local! {
 }
 
 /// Prints the count for the slice.
-pub fn report(pending: &Pending, moment: &Moment, held: &[Held]) {
+pub fn report(pending: &Pending, moment: &Moment, held: &[&Held]) {
     if std::env::var_os("HARMO_LISTENER_KEYS").is_none() {
         return;
     }
@@ -44,7 +44,7 @@ pub fn report(pending: &Pending, moment: &Moment, held: &[Held]) {
     });
 }
 
-fn print(moment: &Moment, held: &[Held], entries: &[Entry]) {
+fn print(moment: &Moment, held: &[&Held], entries: &[Entry]) {
     let states: Vec<&ListenerState> = held.iter().map(|h| &h.state).collect();
     let distinct = |part: &dyn Fn(usize, &ListenerState) -> u64| {
         states.iter().enumerate().map(|(i, s)| part(i, s)).collect::<HashSet<_>>().len()

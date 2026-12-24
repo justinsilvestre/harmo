@@ -14,7 +14,8 @@ use harmo::engine::test_layers::{i_v_i, slice_of};
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::{offered_at, offered_sourced};
+use harmo::offers::offered::holders::{offered_at, offered_given};
+use harmo::offers::offered::reasons::LetIn;
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
 use std::collections::BTreeSet;
@@ -115,24 +116,26 @@ fn both_answers_to_a_local_tonic_are_carried_by_one_state() {
 
 /// Returns the readings offered by the search for slice `now` of a progression, heard through its end,
 /// each as its key and figure with the step that offered it.
-fn offered_by_states(slices: &[Slice], now: usize) -> Vec<(String, &'static str)> {
+fn offered_by_states(slices: &[Slice], now: usize) -> Vec<(String, LetIn)> {
     let offers = OfferConfig::default();
     let analysis = analyze(slices, &rules(&Overrides::new()), &offers.engine);
 
     let heard = Heard::through(&analysis, slices, now, slices.len() - 1);
     let pool = OfferPool::for_offers(&heard, &offers).expect("a beam is held");
-    let offered = offered_sourced(&heard, &pool, &offers);
+    let offered = offered_given(&heard, &pool, &offers);
     offered
         .into_iter()
-        .map(|(_, label, source)| (format!("{}: {}", label.key.name(), label.figure()), source))
+        .map(|given| {
+            let label = given.label();
+            (format!("{}: {}", label.key.name(), label.figure()), given.why())
+        })
         .collect()
 }
 
 #[test]
 fn both_answers_to_a_local_tonic_are_offered_from_their_own_holders() {
     let offered = offered_by_states(&progression(&[C, F, G, C, D7, G]), 4);
-    let held =
-        |name: &str| offered.iter().any(|(label, source)| label == name && ["held", "past"].contains(source));
+    let held = |name: &str| offered.iter().any(|(label, why)| label == name && matches!(why, LetIn::Held(_)));
     assert!(held("C: V7/V") && held("G: V7"), "offered: {offered:?}");
 }
 

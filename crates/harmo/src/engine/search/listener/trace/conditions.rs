@@ -5,8 +5,13 @@
 
 use super::record::{Fate, Settle};
 use crate::engine::search::audit::Outcome;
+use crate::engine::search::listener::chord::NoEntry;
+use crate::offers::evidence::notes::BassHeard;
+use crate::offers::offer::pool::reasons::{LeftOut, Offered};
+use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::stated::Missing;
+use crate::rules::chord::condition::stray::Why;
 use crate::rules::key::in_play::Sign;
 use crate::rules::key::sign::SignTest;
 
@@ -144,15 +149,20 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::merge",
         ),
         Fate::Ruled(ruled) => of_ruled(ruled),
-        Fate::NoEntry { line: false } => condition(
+        Fate::NoEntry(NoEntry::NothingPointsAway) => condition(
             "no note sounding points away from the chord before, so no new chord enters",
             Decision(20),
             Some("KPA p. 122"),
             "listener::chord::enters",
         ),
-        Fate::NoEntry { line: true } => condition(
-            "where the notes state no chord, a new chord enters only where a note struck lies outside the chord \
-             before, and only as one that holds the whole line",
+        Fate::NoEntry(NoEntry::LineStays) => condition(
+            "where the notes state no chord, a new chord enters only where a note struck lies outside the chord before",
+            Decision(13),
+            Some("KPA p. 213"),
+            "listener::chord::enters",
+        ),
+        Fate::NoEntry(NoEntry::LacksLine) => condition(
+            "where the notes state no chord, a new chord enters only as one that holds the whole line",
             Decision(13),
             Some("KPA p. 213"),
             "listener::chord::enters",
@@ -257,7 +267,9 @@ fn of_ruled(ruled: Ruled) -> Condition {
 /// The condition behind the test that kept a new reading from opening after a held interpretation.
 pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
     match outcome {
-        None => unnumbered("no test", "no test kept it from opening there", None, "exits::parents_by_state"),
+        None => {
+            unnumbered("no test", "no test kept it from opening there", None, "parents::opens::opens_after")
+        }
         Some(Outcome::NotAdmitted) => unnumbered(
             KEY_ENTRY_NAME,
             "the music does not enter the reading's key at this chord from the current key",
@@ -270,7 +282,7 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
                 "no sign in the notes brings in the reading's key from the current keys",
                 Basis::Principle(1),
                 Some("Temperley 2007, p. 83"),
-                "exits::has_sign",
+                "parents::opens::key_let_in",
             )
         },
         Some(Outcome::Unresolved) => condition(
@@ -278,7 +290,20 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
              suspension, retardation or appoggiatura does, so that chord does not give way before it resolves",
             Basis::Decision(10),
             Some("KPA pp. 195–196; B&S pp. 129, 285"),
-            "unresolved::ends_resolved",
+            "unresolved::owed",
+        ),
+        Some(Outcome::PedalLeft) => unnumbered(
+            "the rule that a pedal point ends in agreement with a chord",
+            "a pedal point under the chord heard before it moves on here, and the reading's chord does not agree with \
+             it, though a pedal point ends as a chord tone",
+            Some("KPA p. 210; ASC p. 407"),
+            "unresolved::pedal_left",
+        ),
+        Some(Outcome::OutsideOpeningScale) => condition(
+            "a first chord is heard only in a key whose scale holds every note sounding with it",
+            Basis::Decision(4),
+            Some("Temperley 2001, p. 169"),
+            "parents::opens::key_let_in",
         ),
         Some(Outcome::Restated) => condition(
             "the chord already heard continues, and the reading would begin it again",
@@ -566,7 +591,7 @@ pub const BORNE_OUT: Condition = condition(
      chord have sounded in the slice, its beat or its chord's span",
     Basis::Decision(24),
     Some("B&S p. 125"),
-    "offer::pool::leave_out_pasts_sharpened",
+    "offer::pool::judge",
 );
 
 /// A reading is left out at a moment where a note sounds under its chord that is no kind of nonchord tone.
@@ -603,7 +628,7 @@ pub const LEFT_OPEN: Condition = condition(
      within it, a chord that holds every note sounding is offered too, though its third or fifth is silent",
     Basis::Decision(49),
     Some("KPA p. 224; Condit-Schultz et al. 2018, p. 68; Temperley 2001, p. 153; B&S p. 285"),
-    "offer::pool::left_open",
+    "offer::pool::judge::offer_left_open",
 );
 
 /// A reading is left out at a moment where three or more notes outside its chord make a harmony of their own.
@@ -612,7 +637,16 @@ pub const HARMONY_OF_THEIR_OWN: Condition = condition(
      where the notes state another",
     Basis::Decision(50),
     Some("Temperley 2001, p. 161; B&S p. 285"),
-    "offer::pool::add_harmonies_outside",
+    "offer::pool::judge::add_harmonies_outside",
+);
+
+/// A reading is offered in the key of an interpretation whose own chord a note keeps out.
+pub const NAMED_IN_KEY_HELD: Condition = condition(
+    "where a note keeps an interpretation's chord from being offered, the interpretation goes on in its key, and the chord \
+     that the notes state is offered in that key if it is diatonic there",
+    Basis::Decision(47),
+    None,
+    "offer::pool::judge::named_in_keys_held",
 );
 
 /// A reading is offered over the bass that led its chord, though another member of the chord sounds lowest at the moment.
@@ -639,7 +673,7 @@ pub const FIGURE_NOTE: Condition = condition(
      that is offered over its lowest bass",
     Basis::Decision(53),
     Some("KPA p. 115"),
-    "offer::pool::over_figure_notes",
+    "offer::pool::judge::over_figure_notes",
 );
 
 /// Where the notes bear out no reading of the moment, every reading whose key is in play is offered.
@@ -648,7 +682,7 @@ pub const NONE_BORNE_OUT: Condition = condition(
      interpretation that continues to the point of judgement is offered where its key is in force",
     Basis::Decision(24),
     None,
-    "offer::pool::leave_out_pasts_sharpened",
+    "offer::pool::judge",
 );
 
 /// A reading names its bass: it is held over the bass heard, or the member heard under a nonchord tone in the bass.
@@ -691,34 +725,70 @@ pub const OFFERED_FROM_STATES: Condition = condition(
     "offered::by_states",
 );
 
-/// The condition behind the step of the offering that added a reading, by the step's name.
-pub fn of_offer_step(step: &str) -> Condition {
+/// The condition by which the offering offers a reading.
+pub fn of_let_in(why: &LetIn) -> Condition {
+    match why {
+        LetIn::Held(offered) => of_offered(offered),
+        LetIn::Answer { question, .. } => of_question(*question),
+    }
+}
+
+/// The condition by which the pool of the moment offers a reading.
+fn of_offered(offered: &Offered) -> Condition {
+    match offered {
+        Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => TONIC_PEDAL,
+        Offered::BorneOut { bass: BassHeard::LedChord, .. } => LED_BY_BASS,
+        Offered::BorneOut { .. } => BORNE_OUT,
+        Offered::LeftOpen => LEFT_OPEN,
+        Offered::NoneBorneOut => NONE_BORNE_OUT,
+        Offered::InKeyHeld(_) => NAMED_IN_KEY_HELD,
+    }
+}
+
+/// The condition by which the offering leaves a reading out.
+pub fn of_not_offered(why: &NotOffered) -> Condition {
+    match why {
+        NotOffered::Pool(LeftOut::KeyNotInPlay) => KEY_HEARD,
+        NotOffered::Pool(LeftOut::NotBorneOut { .. }) => BORNE_OUT,
+        NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
+            Why::PedalLeft => STRAY,
+            Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,
+            Why::BesideImpliedVoice => BESIDE_IMPLIED_VOICE,
+            Why::HarmonyOfTheirOwn => HARMONY_OF_THEIR_OWN,
+            Why::FigureNote => FIGURE_NOTE,
+        },
+        NotOffered::LacksMember(_) => IDENTIFYING_MEMBER,
+        NotOffered::TooCostly(_) => TOO_COSTLY,
+    }
+}
+
+/// The condition by which a reading is offered as the other answer to a question left open.
+fn of_question(question: Question) -> Condition {
     let code = "offered::by_states";
-    match step {
-        "open.local_tonic" => condition(
+    match question {
+        Question::LocalTonic => condition(
             "a chord in a span with a local tonic is named both in the current key and in the local key",
             Basis::Decision(5),
             Some("KPA p. 298"),
             code,
         ),
-        "open.dominant" => unnumbered(
+        Question::Dominant => unnumbered(
             "the rule that a dominant with a silent root is both V and vii°",
             "a dominant whose root is silent is named both as V and as vii°",
             Some("Condit-Schultz et al. 2018, p. 67"),
             code,
         ),
-        "open.parallel_mode" => condition(
+        Question::ParallelMode => condition(
             "a chord borrowed from the parallel minor is named in that key where the minor mode has taken over",
             Basis::Decision(23),
             Some("KPA p. 300"),
             code,
         ),
-        "offer.common_chord_before_sign" => condition(
+        Question::CommonChord => condition(
             "a common chord is named in the new key once that key's sign is heard within the look-ahead",
             Basis::Decision(6),
             Some("KPA p. 304"),
             code,
         ),
-        _ => OFFERED_FROM_STATES,
     }
 }

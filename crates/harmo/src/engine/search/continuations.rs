@@ -32,16 +32,12 @@ pub fn extend_chord_hypotheses(
 /// Extends every held hypothesis by the moment's slice, each reading the extensions of its
 /// chord hypothesis that `ChordExtensions` gives.
 pub fn continuations(moment: &Moment, held: &[KeyHypothesisId], chords: ChordExtensions) -> Pending {
-    let mut pending = Pending {
-        chord: chords.pending,
-        key: Proposed::with_capacity(held.len()),
-        merged: Default::default(),
-    };
+    let mut pending = Pending::new(chords.pending, held.len());
     for (&parent, all_reads) in held.iter().zip(chords.reads) {
         let hypothesis = *moment.layers.key.get(parent);
         let (previous, unit) = (hypothesis.previous, hypothesis.unit);
         for reads in pending.chord.ids_of(all_reads) {
-            pending.key.add(Hypothesis { parent, previous, reads, unit });
+            pending.go_on(Hypothesis { parent, previous, reads, unit });
         }
     }
     pending

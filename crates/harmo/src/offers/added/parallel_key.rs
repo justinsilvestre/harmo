@@ -28,7 +28,7 @@ const MIXTURE_WINDOW: f64 = 8.0;
 /// major offered where a minor key's raised third had sounded was wrong at 12 of 16 judgements
 /// (`tools/practical/r64/causal/`).
 pub fn parallel_key(heard: &Heard, pool: &OfferPool) -> Option<Key> {
-    let first = *pool.hypotheses.first()?;
+    let first = pool.hypotheses().next()?;
     let key = heard.reading_at(first, heard.now())?.key;
     if key.mode != Mode::Major {
         return None;

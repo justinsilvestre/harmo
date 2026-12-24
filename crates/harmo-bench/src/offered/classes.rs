@@ -8,7 +8,7 @@ use harmo::heard::Heard;
 use harmo::memory::key::play::Tonicized;
 use harmo::offers::beat::{BEAT_LEVEL, unit};
 use harmo::offers::evidence::notes::MomentNotes;
-use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offer::pool::{Futures, OfferPool};
 use harmo::rules::chord::condition::change::{sounds_another_chord, states_another_chord};
 use harmo::rules::chord::contradiction::states_no_chord;
 use harmo::rules::key::in_play::{self, Sign, sign_of_new_key};
@@ -213,19 +213,16 @@ fn past_test(
     notes: &MomentNotes,
     (holder, label): (KeyHypothesisId, &Label),
 ) -> String {
-    let test = if notes.bear_out_past(heard, (holder, pool.chord_end(heard, holder)), label) {
-        "notes"
-    } else {
-        "none"
-    };
-    format!("{test}:{}", bear_out_parts(heard, pool, holder, label))
+    let end = pool.futures().and_then(|futures| futures.chord_end(heard, holder));
+    let test = if notes.bear_out_past(heard, (holder, end), label).is_ok() { "notes" } else { "none" };
+    format!("{test}:{}", bear_out_parts(heard, pool.futures(), holder, label))
 }
 
 /// Writes which parts of the bear-out test (`MomentNotes::bear_out_past`) a history's reading of the moment meets:
 /// `held` or `past`; the bass heard (`bass`), the member of its chord last heard lowest (`member`) or neither (`-`);
 /// the windows in which the members that identify its chord sound (`slice`, `beat`, `rest`, `own`, or `-`), with the
 /// first and last slice of its own chord span; and whether its history heard its key in play by the report point.
-pub fn bear_out_parts(heard: &Heard, pool: &OfferPool, h: KeyHypothesisId, label: &Label) -> String {
+pub fn bear_out_parts(heard: &Heard, futures: Option<&Futures>, h: KeyHypothesisId, label: &Label) -> String {
     use harmo::offers::offer::pool::member_bass;
     use harmo::pitch::pitch_class;
     let (slices, now) = (heard.slices(), heard.now());
@@ -244,7 +241,11 @@ pub fn bear_out_parts(heard: &Heard, pool: &OfferPool, h: KeyHypothesisId, label
         .then(|| (0..onset).rev().find(|&i| slices[i].bass().is_some()))
         .flatten();
     let own = heard.segment_at(h, now).map(|segment| {
-        harmo::offers::evidence::notes::chord_span(heard, (h, pool.chord_end(heard, h)), &segment)
+        harmo::offers::evidence::notes::chord_span(
+            heard,
+            (h, futures.and_then(|futures| futures.chord_end(heard, h))),
+            &segment,
+        )
     });
     let classes = |(first, last): (usize, usize)| {
         slices[first..=last]

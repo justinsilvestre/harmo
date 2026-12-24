@@ -11,6 +11,7 @@
 
 use super::chords::{self, STEP};
 use super::{KEYS, KeyFits, KeyTerms, Moment, Standing, chord_tones, chord_window, key_index};
+use crate::engine::decision::{Decided, Reason, fails};
 use crate::engine::rule::Citation;
 use crate::heard::Heard;
 use crate::offers::beat::unit;
@@ -265,23 +266,43 @@ fn span_costs(slices: &[Slice], now: usize, chords: &[Judged]) -> Vec<(usize, &'
     least
 }
 
-/// Which readings can compete with the cheapest: those that cost at most a change of key more.
-pub fn affordable(costs: &[Cost]) -> Vec<bool> {
-    let least = costs.iter().map(Cost::total).fold(f64::INFINITY, f64::min);
-    costs.iter().map(|cost| cost.total() - least < margin()).collect()
+/// Why a reading is offered beside the cheapest: it costs this much more, within one change of key.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Affordable {
+    pub more: f64,
 }
 
-/// A reading left out, with the reason in one sentence.
-pub type LeftOut = (Label, String);
+/// Why a reading is not offered beside the cheapest: it costs this much more, a change of key or beyond.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct TooCostly {
+    pub more: f64,
+}
 
-/// The readings that cost too much, each with the reason why it is not offered.
-pub fn left_out(labels: &[Label], costs: &[Cost]) -> Vec<LeftOut> {
-    let cheapest = (0..costs.len()).min_by(|&a, &b| costs[a].total().total_cmp(&costs[b].total()));
-    let Some(cheapest) = cheapest else { return vec![] };
-    let kept = affordable(costs);
-    let gone = (0..labels.len()).filter(|&at| !kept[at]);
-    gone.map(|at| (labels[at], reason((&labels[at], &costs[at]), (&labels[cheapest], &costs[cheapest]))))
-        .collect()
+impl Reason for TooCostly {
+    fn rule(&self) -> &'static str {
+        TOO_COSTLY.id
+    }
+}
+
+/// Readings with what each costs, decided by whether they can compete with the cheapest.
+pub type ByCost<T> = Decided<(T, Cost), Affordable, TooCostly>;
+
+/// Decides which readings can compete with the cheapest: those that cost at most a change of key more.
+pub fn by_cost<T>(readings: Vec<T>, costs: Vec<Cost>) -> ByCost<T> {
+    let least = costs.iter().map(Cost::total).fold(f64::INFINITY, f64::min);
+    Decided::each(readings.into_iter().zip(costs), |(_, cost)| {
+        let more = cost.total() - least;
+        fails(more >= margin(), || TooCostly { more })?;
+        Ok(Affordable { more })
+    })
+}
+
+/// The readings that cost too much, each with the reason in one sentence, against the first of the cheapest.
+pub fn reasons<T>(decided: &ByCost<T>, label: impl Fn(&T) -> Label) -> Vec<(&T, String)> {
+    let kept = decided.kept.iter().map(|((reading, cost), _)| (label(reading), cost));
+    let Some((best, least)) = kept.min_by(|a, b| a.1.total().total_cmp(&b.1.total())) else { return vec![] };
+    let gone = decided.left_out.iter().map(|((reading, cost), _)| (reading, cost));
+    gone.map(|(reading, cost)| (reading, reason((&label(reading), cost), (&best, least)))).collect()
 }
 
 /// Says in one sentence why a reading is not offered: how much more it costs than the cheapest and what makes up the
@@ -335,6 +356,7 @@ fn reason((label, cost): (&Label, &Cost), (best, least): (&Label, &Cost)) -> Str
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::engine::decision::switch;
     use crate::offers::order::StandIn;
     use crate::pitch::Tpc;
     use crate::score::slicing::SliceNote;
@@ -390,11 +412,21 @@ mod tests {
     #[test]
     fn a_reading_may_cost_a_change_of_key_more_than_the_cheapest() {
         assert!((margin() - 9.348).abs() < 0.001);
-        assert_eq!(
-            affordable(&[cost(3, 3, 0.0, 2), cost(5, 4, 0.0, 2), cost(5, 5, 0.0, 2), cost(3, 3, 9.4, 2)]),
-            [true, true, false, false]
-        );
-        assert_eq!(affordable(&[cost(9, 9, 30.0, 5)]), [true]);
+        let kept = |costs: Vec<Cost>| {
+            let places = (0..costs.len()).collect();
+            by_cost(places, costs).kept.into_items().into_iter().map(|((place, _), _)| place).collect()
+        };
+        let readings: Vec<usize> =
+            kept(vec![cost(3, 3, 0.0, 2), cost(5, 4, 0.0, 2), cost(5, 5, 0.0, 2), cost(3, 3, 9.4, 2)]);
+        assert_eq!(readings, [0, 1]);
+        assert_eq!(kept(vec![cost(9, 9, 30.0, 5)]), [0]);
+    }
+
+    #[test]
+    fn a_reading_left_out_for_its_cost_is_kept_with_that_rule_switched_off() {
+        let decide = || by_cost(vec!["cheap", "dear"], vec![cost(0, 0, 0.0, 0), cost(9, 9, 30.0, 5)]);
+        assert_eq!(decide().left_out.len(), 1);
+        assert_eq!(switch::without(TOO_COSTLY.id, decide).kept.len(), 2);
     }
 
     /// A chord that passes within the half bar is explained over its own beat, and the chord around it over the half bar.
@@ -490,7 +522,8 @@ mod tests {
     fn the_reason_names_what_makes_a_reading_dearer() {
         let labels = [reading(C, None, ("C", Quality::Major)), reading(G, None, ("A", Quality::Minor))];
         let dear = Cost { outside: vec!["C".into(), "G".into()], span: "half bar", ..cost(2, 2, 0.4, 2) };
-        let left_out = left_out(&labels, &[cost(0, 0, 0.0, 0), dear]);
+        let decided = by_cost(labels.to_vec(), vec![cost(0, 0, 0.0, 0), dear]);
+        let left_out = reasons(&decided, |label| *label);
         assert_eq!(left_out.len(), 1);
         assert_eq!(
             left_out[0].1,

@@ -2,9 +2,13 @@
 //! and how the hypotheses held are stored.
 
 use crate::engine::bass::Bass;
+use crate::engine::chord::rules::Proposers;
+use crate::engine::decision::Kept;
 use crate::engine::hypothesis::{Hypothesis, HypothesisId};
+use crate::engine::layers::reasons::WhyHeld;
 use crate::engine::layers::{Layers, Store};
 use crate::engine::model::{ChordSegment, Function, KeyHypothesisId, KeySegment};
+use crate::engine::parents::opens::Opens;
 use std::marker::PhantomData;
 
 /// The index of a hypothesis of the layer whose unit is `U`
@@ -93,7 +97,10 @@ impl Proposed<ChordSegment, u32> {
     }
 
     /// Returns the chord hypotheses that `add_with_rivals` added.
-    pub fn ids_of(&self, added: std::ops::Range<u32>) -> impl Iterator<Item = PendingChordHypothesisId> {
+    pub fn ids_of(
+        &self,
+        added: std::ops::Range<u32>,
+    ) -> impl Iterator<Item = PendingChordHypothesisId> + use<> {
         added.map(PendingId::new)
     }
 }
@@ -105,9 +112,37 @@ pub struct Pending {
     pub key: Proposed<Function, PendingChordHypothesisId>,
     /// The hearings merged into each new segment proposed, by its key (see `merged`).
     pub merged: crate::engine::merged::PendingMerged,
+    /// Why each hypothesis that begins a chord opens: those are the last in `key`, in the same order.
+    opened: Vec<Opened>,
 }
 
+/// The rules that proposed the chord of a new reading, and why it opens.
+pub type Opened = (Proposers, Opens);
+
 impl Pending {
+    pub fn new(chord: Proposed<ChordSegment, u32>, capacity: usize) -> Pending {
+        let key = Proposed::with_capacity(capacity);
+        Pending { chord, key, merged: Default::default(), opened: Vec::new() }
+    }
+
+    /// Adds a hypothesis that goes on with its chord. All of those come before the first that begins one.
+    pub fn go_on(&mut self, hypothesis: PendingKeyHypothesis) {
+        debug_assert!(self.opened.is_empty());
+        self.key.add(hypothesis);
+    }
+
+    /// Adds a hypothesis that begins a chord, with why.
+    pub fn open(&mut self, hypothesis: PendingKeyHypothesis, why: Opened) {
+        self.key.add(hypothesis);
+        self.opened.push(why);
+    }
+
+    /// Returns why each hypothesis opens, in their order, or `None` for one that goes on with its chord.
+    pub fn why_opened(&self) -> impl Iterator<Item = Option<Opened>> + '_ {
+        let going_on = self.key.hypotheses.len() - self.opened.len();
+        std::iter::repeat_n(None, going_on).chain(self.opened.iter().copied().map(Some))
+    }
+
     /// Returns the segment that a proposed hypothesis ends in, as the key layer reads it.
     pub fn segment(&self, hypothesis: &PendingKeyHypothesis) -> KeySegment {
         KeySegment { heard: self.chord.get(hypothesis.reads).unit, function: hypothesis.unit }
@@ -120,7 +155,7 @@ impl Pending {
 pub fn commit(
     layers: &mut Layers,
     chord: &Proposed<ChordSegment, u32>,
-    kept: Vec<PendingKeyHypothesis>,
+    kept: Kept<PendingKeyHypothesis, WhyHeld>,
 ) -> Vec<KeyHypothesisId> {
     layers.chord.begin_slice();
     layers.key.begin_slice();
@@ -133,12 +168,13 @@ fn store_kept(
     layers: &mut Layers,
     chord: &Proposed<ChordSegment, u32>,
     stored: &mut [HypothesisId<ChordSegment>],
-    kept: Vec<PendingKeyHypothesis>,
+    kept: Kept<PendingKeyHypothesis, WhyHeld>,
 ) -> Vec<KeyHypothesisId> {
     let first = layers.key.len() as u32;
-    for hypothesis in kept {
+    for &(hypothesis, why) in kept.iter() {
         let reads = store_once(&mut layers.chord, chord, stored, hypothesis.reads, |slice| slice);
         layers.key.push(hypothesis.reading(reads));
+        layers.reasons.push(why);
     }
     (first..layers.key.len() as u32).map(HypothesisId::new).collect()
 }
@@ -164,7 +200,10 @@ fn store_once<U: Copy, R: Copy, S>(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::engine::decision::Decided;
     use crate::engine::model::{ChordHypothesis, Function};
+    use crate::engine::search::evidence::Fits;
+    use crate::engine::search::listener::{keys::NamedIn, merge::Stands, opening::InOpening};
     use crate::engine::test_layers::chord_segment;
     use crate::pitch::tpc_from_name;
     use crate::theory::chord::{Chord, Quality};
@@ -202,7 +241,9 @@ mod tests {
             unit: function,
         };
         let proposed = Proposed { hypotheses: chord_hypotheses() };
-        commit(&mut layers, &proposed, readers.iter().map(pending).collect());
+        let why = (((Fits::GoesOn, InOpening::Settled), NamedIn::InPlay), Stands::ForState);
+        let kept: Decided<_, _, ()> = Decided::each(readers.iter().map(pending), |_| Ok(why));
+        commit(&mut layers, &proposed, kept.kept);
         layers
     }
 

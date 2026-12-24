@@ -37,6 +37,28 @@ const QUALITIES: [Quality; 9] = [
 /// How long each pitch class sounds in a stretch of music, and the spellings sounding there.
 type Window = (PcWeights, Vec<Tpc>);
 
+/// What stands for the bass of a chord at a moment.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BassHeard {
+    /// Its bass is the bass heard, or a member of the chord heard below it since the chord began.
+    AtMoment,
+    /// The note that led the chord, though it no longer sounds (decision 52).
+    LedChord,
+    /// The lowest of the notes that stated the chord before a line went on alone (decision 55).
+    UnderLine,
+    /// None of its notes: a tonic pedal sounds below it (decision 54).
+    TonicPedal,
+}
+
+/// What the notes heard lack to bear out a reading: the first thing asked for that they do not have.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Lacking {
+    /// Its bass is not the bass heard.
+    Bass,
+    /// The members that identify its chord have not all sounded together with that bass.
+    Members,
+}
+
 /// The notes of a moment: those of its slice and of its beat up to the report point, with the lowest notes since
 /// the beat began.
 pub struct MomentNotes {
@@ -108,8 +130,8 @@ impl MomentNotes {
                 || fits_nearly_best(chord, &span_notes(slices, start, end)))
     }
 
-    /// Reports whether the notes heard bear out a history's reading of the moment (`hypothesis`, reading `label`),
-    /// as they bear out a reading the listener holds there (docs/design/listener-state.md, "Which chord sounds"):
+    /// Returns over what bass the notes heard bear out a history's reading of the moment (`hypothesis`, reading `label`),
+    /// or what they lack for it. They bear it out as they bear out a reading the listener holds there (docs/design/listener-state.md, "Which chord sounds"):
     /// its bass is the bass heard at the moment (`is_bass_heard`), or, where the lowest note is no member of its
     /// chord, the member of it last heard lowest since the chord began (`member_bass`; decision 21); and the members
     /// that identify its chord sound in the moment's slice, in its beat up to the report point, or over the span of
@@ -129,17 +151,21 @@ impl MomentNotes {
         heard: &Heard,
         (hypothesis, end): (KeyHypothesisId, Option<usize>),
         label: &Label,
-    ) -> bool {
+    ) -> Result<BassHeard, Lacking> {
         let segment = heard.segment_at(hypothesis, heard.now());
         let own = segment.map(|segment| chord_span(heard, (hypothesis, end), &segment));
         let member = || member_bass::of(heard, hypothesis, *label);
         self.bear_out_within(heard, label, &member, own)
     }
 
-    /// Reports whether the notes heard bear out a history's reading of the moment as `bear_out_past` does, with the
-    /// span of its chord given: where the chord began in that history, to where it ended on one of its futures or
+    /// Returns what `bear_out_past` does for a history's reading of the moment, with the span of its chord given: where the chord began in that history, to where it ended on one of its futures or
     /// the report point (`offer::pool::futures`).
-    pub fn bear_out_over(&self, heard: &Heard, label: &Label, own: (usize, usize)) -> bool {
+    pub fn bear_out_over(
+        &self,
+        heard: &Heard,
+        label: &Label,
+        own: (usize, usize),
+    ) -> Result<BassHeard, Lacking> {
         let member = || member_bass::since(heard, *label, own.0);
         self.bear_out_within(heard, label, &member, Some(own))
     }
@@ -150,18 +176,16 @@ impl MomentNotes {
         label: &Label,
         member: &dyn Fn() -> Option<Tpc>,
         own: Option<(usize, usize)>,
-    ) -> bool {
+    ) -> Result<BassHeard, Lacking> {
         let spans =
             [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
-        let is_led_by_bass = || {
-            let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
-            let basses = own.map(|(start, _)| Basses::of(slices, now, label.chord(), start));
-            basses.is_some_and(|basses| basses.is_still_heard(slices, now, label.chord(), label.bass()))
-                || own.is_some_and(|(start, _)| is_under_a_line(heard, label, start))
-        };
-        self.is_bass_or_member_heard(heard, label, member) && spans.into_iter().flatten().any(is_identified)
-            || is_led_by_bass()
+        let is_bass_heard = self.is_bass_or_member_heard(heard, label, member);
+        if is_bass_heard && spans.into_iter().flatten().any(is_identified) {
+            return Ok(BassHeard::AtMoment);
+        }
+        let still_heard = own.and_then(|(start, _)| bass_still_heard(heard, label, start));
+        still_heard.ok_or(if is_bass_heard { Lacking::Members } else { Lacking::Bass })
     }
 
     /// Reports whether the bass of a reading whose chord began at slice `start` is borne out as `bear_out_past` asks: it is
@@ -236,17 +260,16 @@ pub fn states_no_chord(heard: &Heard) -> bool {
     (0..frames).any(|frame| is_thin_at(start + frame as f64 * 0.125))
 }
 
-/// Reports whether the chord of a reading, begun at slice `start`, is still heard over its bass at the moment under a line that
-/// goes on alone (`Basses::is_heard_under_a_line`).
-pub fn is_under_a_line(heard: &Heard, label: &Label, start: usize) -> bool {
+/// Returns how the chord of a reading, begun at slice `start`, is still heard over its bass though that does not sound lowest
+/// at the moment, if it is: under a line that goes on alone, or as the chord that its bass led (`chord_bass`).
+fn bass_still_heard(heard: &Heard, label: &Label, start: usize) -> Option<BassHeard> {
     let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
-    slices[now].is_single_line()
-        && Basses::of(slices, now, label.chord(), start).is_heard_under_a_line(
-            slices,
-            now,
-            label.chord(),
-            label.bass(),
-        )
+    let (chord, bass) = (label.chord(), label.bass());
+    let basses = Basses::of(slices, now, chord, start);
+    if basses.is_heard_under_a_line(slices, now, chord, bass) {
+        return Some(BassHeard::UnderLine);
+    }
+    basses.is_still_heard(slices, now, chord, bass).then_some(BassHeard::LedChord)
 }
 
 /// Returns the last slice of a segment heard by the report point, at most `LOOK_AHEAD` after the moment.

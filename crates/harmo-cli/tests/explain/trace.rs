@@ -3,12 +3,15 @@
 
 use harmo::engine::search::analyze;
 use harmo::engine::search::audit::Outcome;
+use harmo::engine::search::listener::chord::NoEntry;
 use harmo::engine::search::listener::trace::conditions::{self, Basis};
 use harmo::engine::search::listener::trace::{self, Fate, LocalLeft, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::{chosen_at, offered_sourced};
+use harmo::offers::offer::pool::reasons::Offered;
+use harmo::offers::offered::holders::{chosen_at, offered_from};
+use harmo::offers::offered::reasons::LetIn;
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::key::in_play::Sign;
@@ -46,8 +49,7 @@ pub fn offered(search: &ScoreSearch, at: usize, lag: f64) -> Vec<Label> {
     let heard = Heard::at(&search.analysis, &search.slices, at, lag);
     let offers = &search.config.offers;
     let pool = OfferPool::for_offers(&heard, offers);
-    let offered = pool.map(|pool| offered_sourced(&heard, &pool, offers)).unwrap_or_default();
-    offered.into_iter().map(|(_, label, _)| label).collect()
+    pool.map(|pool| offered_from(&heard, &pool, offers)).unwrap_or_default()
 }
 
 /// Each moment of the fixture with each reading offered for it, as the bench judges them or as first heard.
@@ -171,8 +173,9 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Fate::Held,
         Fate::Answer,
         Fate::Merged,
-        Fate::NoEntry { line: false },
-        Fate::NoEntry { line: true },
+        Fate::NoEntry(NoEntry::NothingPointsAway),
+        Fate::NoEntry(NoEntry::LineStays),
+        Fate::NoEntry(NoEntry::LacksLine),
         Fate::OpeningScale,
         Fate::OpeningSettled,
         Fate::OpeningKeyLacks,
@@ -267,7 +270,7 @@ fn a_note_named_as_ruling_a_chord_out_lies_outside_that_chord() {
 fn where_no_sign_lets_a_reading_open_every_key_held_was_tried_and_gave_none() {
     for (record, _) in all_traced() {
         let tried = record.openings.iter().flat_map(|o| &o.tried);
-        for (t, _) in tried.filter(|(t, _)| t.outcome == Some(Outcome::NoSign) && t.keys.is_some()) {
+        for (t, _) in tried.filter(|(t, _)| t.outcome() == Some(Outcome::NoSign) && t.keys.is_some()) {
             assert!(!t.signs.is_empty() && t.signs.iter().all(|(_, tests)| tests.iter().any(|(_, p)| !p)));
         }
     }
@@ -320,27 +323,8 @@ fn a_reading_followed_but_not_offered_is_left_out_by_what_the_offering_recorded(
             continue;
         };
         checked += 1;
-        let target = record.target;
-        let exact: Vec<_> = record.offer_entries.iter().filter(|e| e.label == target.reading).collect();
         assert!(!record.offer_entries.is_empty(), "the offering recorded nothing: {summary}");
-        let spans: Vec<_> = exact.iter().flat_map(|e| e.spans.iter().copied()).collect();
-        let code = if exact.is_empty() {
-            match record.offer_entries.is_empty() {
-                true => "offered::by_states",
-                false => "listener::bass",
-            }
-        } else if exact.iter().any(|e| e.too_costly.is_some()) {
-            "offers::order::cost"
-        } else if !spans.is_empty() && spans.iter().all(|s| !s.2) {
-            "offer::pool::key_in_play"
-        } else if record.any_borne_out == Some(true) && !spans.is_empty() && !spans.iter().any(|s| s.2 && s.3)
-        {
-            "offer::pool::leave_out_pasts_sharpened"
-        } else if exact.iter().any(|e| e.lacks_member == Some(true)) {
-            "offer::filter::lacks_identifying_member"
-        } else {
-            "offered::by_states"
-        };
+        let code = record.not_offered().map_or("listener::bass", |why| conditions::of_not_offered(why).code);
         assert!(summary.ends_with(code), "{code} expected: {summary}");
     }
     assert!(checked > 0, "some reading traced is followed to the report point and not offered");
@@ -395,7 +379,7 @@ fn a_reading_whose_chord_the_notes_do_not_suggest_at_the_moment_is_told_so_first
         let shifts = [6, 3, -3, 4, -4, 2, -2];
         let Some(chord) = (shifts.iter())
             .map(|shift| harmo::theory::chord::Chord::new(other.chord().root + shift, other.chord().quality))
-            .find(|chord| !proposed.contains(chord))
+            .find(|chord| !proposed.iter().any(|(offered, _)| offered == chord))
         else {
             continue;
         };
@@ -521,7 +505,7 @@ fn a_chord_told_as_continuing_began_before_the_slice_where_it_would_begin_again(
     let mut checked = 0;
     for (record, _) in all_traced() {
         for opening in &record.openings {
-            for (tried, _) in opening.tried.iter().filter(|(t, _)| t.outcome == Some(Outcome::Restated)) {
+            for (tried, _) in opening.tried.iter().filter(|(t, _)| t.outcome() == Some(Outcome::Restated)) {
                 let start = tried.previous_start.expect("where the chord sounding began");
                 assert!(start < opening.slice, "began at {start}, not before {}", opening.slice);
                 assert_eq!(tried.previous.map(|p| p.chord()), Some(opening.reading.chord()));
@@ -548,19 +532,15 @@ fn a_reading_offered_says_its_notes_sound_only_where_the_notes_bear_out_some_rea
         for (at, label) in cases(&search).into_iter().step_by(4) {
             let mut traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
             let Some(line) = offered_because(&traced, music) else { continue };
-            assert_ne!(
-                traced.record.any_borne_out,
-                Some(false),
-                "the fixtures bear out some reading: {line}"
-            );
             assert!(line.contains(" sound ") && !line.contains("bear out no reading"), "{line}");
             // Where the notes bear out no reading of the moment, the offering leaves none out by them (decision 24),
             // and the trace says so in place of naming notes that sound.
-            traced.record.any_borne_out = Some(false);
+            let offered = traced.offered.iter_mut().find(|(offered, _, _)| *offered == label).unwrap();
+            offered.1 = LetIn::Held(Offered::NoneBorneOut);
             let line = offered_because(&traced, music).unwrap();
             assert!(line.contains("the notes bear out no reading of"), "{line}");
             assert!(line.contains("have not all sounded") && !line.contains(" sound "), "{line}");
-            assert!(line.ends_with("· decision 24 · offer::pool::leave_out_pasts_sharpened"), "{line}");
+            assert!(line.ends_with("· decision 24 · offer::pool::judge"), "{line}");
             checked += 1;
         }
     }

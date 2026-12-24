@@ -14,34 +14,14 @@
 //! and where it leads into the same state, it is merged there as any history is. A past is only a history that
 //! left the state (principle 5).
 
-use super::merge::Held;
-use super::opening::Stated;
-use super::state::ListenerState;
-use super::state::Memories;
-use crate::engine::fast_hash::{FastHashMap, FastHashSet};
+use super::keys::{Named, NamedIn};
+use super::state::{ListenerState, Memories};
+use crate::engine::fast_hash::FastHashSet;
 use crate::engine::model::Function;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::rules::function::vocabulary::interpret;
 use crate::theory::key::Key;
-
-/// Splits the hypotheses held, one for each state with its answer, in order, into those held for their states and
-/// the answers carried beside them, both in the same order, each with the position of the one held
-/// for its state.
-pub fn carry(held: Vec<Held>) -> (Vec<Held>, Vec<(usize, Held)>) {
-    let mut states: FastHashMap<ListenerState, usize> = FastHashMap::default();
-    let (mut kept, mut beside) = (Vec::new(), Vec::new());
-    for h in held {
-        match states.get(&h.state.without_answers()) {
-            Some(&at) => beside.push((at, h)),
-            None => {
-                states.insert(h.state.without_answers(), kept.len());
-                kept.push(h);
-            }
-        }
-    }
-    (kept, beside)
-}
 
 /// Adds, for each hypothesis after the first slice that leaves a state with a local tonic not in play at the slice
 /// before, or in play there only in its other mode, each answer that names its segment's chord in that key, as another hypothesis of the same segment: the same
@@ -54,16 +34,12 @@ pub fn carry(held: Vec<Held>) -> (Vec<Held>, Vec<(usize, Held)>) {
 /// before out of play. The
 /// first slice needs none: every key is proposed there. The answer's state is the hypothesis's but for the key it names
 /// the chord in, and what that leaves expected, so that it differs from it only in its answers.
-/// Returns how many answers it added.
-pub fn name_in_keys_brought_in(
-    pending: &Pending,
-    memories: &mut Memories,
-    stated: &mut Vec<Stated>,
-) -> usize {
+pub fn name_in_keys_brought_in(pending: &Pending, memories: &mut Memories, stated: &mut Named) {
     let mut named: FastHashSet<(KeyHypothesisId, u32, Function)> =
-        stated.iter().map(|(h, _)| (h.parent, h.reads.0, h.unit)).collect();
-    let mut added: Vec<Stated> = Vec::new();
-    for (hypothesis, (state, before)) in stated.iter().filter(|(h, _)| h.parent != KeyHypothesisId::NONE) {
+        stated.iter().map(|((h, _), _)| (h.parent, h.reads.0, h.unit)).collect();
+    let mut added = Vec::new();
+    let after_first = stated.iter().filter(|((h, _), _)| h.parent != KeyHypothesisId::NONE);
+    for ((hypothesis, (state, before)), (why, _)) in after_first {
         let held_before =
             |key: Key| before.established == key || before.locals.keys().any(|local| local == key);
         for key in state.play.locals.keys().filter(|&key| !held_before(key) && key != hypothesis.unit.key) {
@@ -75,11 +51,11 @@ pub fn name_in_keys_brought_in(
                 let (named, _) = memories.state(pending, &answer);
                 let state =
                     ListenerState { function: named.function, expectations: named.expectations, ..*state };
-                added.push((answer, (state, *before)));
+                added.push(((answer, (state, *before)), (*why, NamedIn::BroughtIn)));
             }
         }
     }
-    let count = added.len();
-    stated.extend(added);
-    count
+    for (answer, why) in added {
+        stated.add(answer, why);
+    }
 }

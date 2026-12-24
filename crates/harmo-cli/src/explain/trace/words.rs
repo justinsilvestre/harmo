@@ -365,6 +365,7 @@ impl Music<'_> {
         match culprit.why {
             NoKind::Leaving => format!("{note}, {moves}: no kind of nonchord tone moves so"),
             NoKind::Resolution(kind, (slice, index)) => {
+                let (slice, index) = (slice as usize, index as usize);
                 let next = &self.slices[slice].notes[index];
                 let kind = match nonchord_kind(kind) {
                     kind if kind.starts_with(['a', 'e', 'i', 'o', 'u']) => format!("an {kind}"),
@@ -396,6 +397,7 @@ impl Music<'_> {
                  chord agrees with it again, and a pedal point ends as a chord tone (KPA p. 210)"
             ),
             NoKind::Figure(kind, (slice, index)) => {
+                let (slice, index) = (slice as usize, index as usize);
                 let next = &self.slices[slice].notes[index];
                 let kind = match nonchord_kind(kind) {
                     kind if kind.starts_with(['a', 'e', 'i', 'o', 'u']) => format!("an {kind}"),

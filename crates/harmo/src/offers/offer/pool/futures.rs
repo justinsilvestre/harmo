@@ -223,6 +223,12 @@ impl Futures {
         }
     }
 
+    /// Returns the last slice up to which the chord that a hypothesis holds at its own slice goes on, on any of its futures
+    /// (`chord_ends`), to the report point at most.
+    pub fn chord_end(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> Option<usize> {
+        self.chord_ends(heard, hypothesis).iter().map(|end| end.end.max(heard.now())).max()
+    }
+
     /// Returns, for the chord a hypothesis holds at its own slice, where it ends, the members heard in it by then and
     /// how it is named there, along each future of the hypothesis to the report point: the chord goes on while a
     /// hypothesis that follows extends its segment, or, where the history left a state with the same chord, in that

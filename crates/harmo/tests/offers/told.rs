@@ -17,8 +17,8 @@ fn starts_told(slices: &[Slice], now: usize, figures: &[&str]) -> Vec<usize> {
     let heard = Heard::at(&analysis, slices, now, config.offer_lag);
     let pool = OfferPool::for_offers(&heard, &config).expect("readings are offered");
     let given = offered_given(&heard, &pool, &config);
-    let named = given.iter().filter(|(_, label, _)| figures.contains(&label.figure().as_str()));
-    named.map(|(givers, ..)| chord_start(&heard, &alike(&heard, givers))).collect()
+    let named = given.iter().filter(|given| figures.contains(&given.label().figure().as_str()));
+    named.map(|given| chord_start(&heard, &alike(&heard, &given.givers()))).collect()
 }
 
 /// A bar of 4/4 in sixteenths as Bach's Prelude in C (WTC I) breaks a chord, twice: the first two notes are held under the

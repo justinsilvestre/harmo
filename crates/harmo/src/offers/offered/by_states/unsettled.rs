@@ -41,8 +41,10 @@ type Options = (Key, Option<(u16, u8)>);
 /// second, and so on, whatever order the states are held in.
 pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
     let mut by_chord: HashMap<(Options, Chord), Vec<usize>> = HashMap::new();
-    for (index, (givers, label, _)) in offered.iter().enumerate() {
-        let mut each: Vec<Options> = givers.iter().filter_map(|&h| options_of(heard, h, label)).collect();
+    for (index, given) in offered.iter().enumerate() {
+        let label = &given.label;
+        let mut each: Vec<Options> =
+            given.from.iter().filter_map(|&(h, _)| options_of(heard, h, label)).collect();
         each.sort_unstable();
         each.dedup();
         for options in each {
@@ -60,7 +62,7 @@ pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
     }
     let mut first_of: HashMap<Unsettled, usize> = HashMap::new();
     for ((options, _), mut indices) in by_chord {
-        indices.sort_by_cached_key(|&index| format!("{:?}", offered[index].1));
+        indices.sort_by_cached_key(|&index| format!("{:?}", offered[index].label));
         for (count, index) in indices.into_iter().enumerate() {
             let first = *first_of.entry((options, count)).or_insert(index);
             let (a, b) = (root(&mut parent, first), root(&mut parent, index));
