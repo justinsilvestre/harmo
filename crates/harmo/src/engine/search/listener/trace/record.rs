@@ -4,7 +4,8 @@ use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::audit::Outcome;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
-use crate::offers::offer::pool::reasons::{self, LeftOut, telling};
+use crate::offers::offer::pool::reasons::LeftOut;
+use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::unresolved::NoKind;
@@ -235,19 +236,15 @@ pub enum LocalLeft {
 /// why it left each of them that left it there.
 pub type LeftAt = (usize, Vec<LocalLeft>);
 
-/// What the offering decided of a reading of the moment in the reading's key and chord, from one hypothesis.
+/// What the offering decided of a reading of the moment in the reading's key and chord, as one hypothesis gives it.
 #[derive(Clone, Debug)]
 pub struct OfferEntry {
+    /// The hypothesis, or for another answer to an open question, the first that holds a reading it answers.
+    pub hypothesis: KeyHypothesisId,
     pub label: Label,
-    /// Why the pool of the moment holds it, or does not; none for another answer to an open question, which no hypothesis
-    /// gives.
-    pub outcome: Option<reasons::Outcome>,
-    /// The other tests of the pool that would have left it out.
+    pub outcome: Result<LetIn, NotOffered>,
+    /// The other tests of the pool that would have left it out, where the pool did.
     pub also: Vec<LeftOut>,
-    /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
-    pub lacks_member: Option<bool>,
-    /// Why it is left out as too costly to believe beside the cheapest reading, where it is (`offers::order::cost`).
-    pub too_costly: Option<String>,
 }
 
 /// How the reading's key stands among the interpretations kept after a slice: the opening key of some, their
@@ -313,10 +310,12 @@ pub struct Record {
 }
 
 impl Record {
-    /// What the pool of the moment decided of the reading, from the hypothesis that tells it best (`telling`), if any gives it.
-    pub fn pool_outcome(&self) -> Option<reasons::Outcome> {
+    /// Why the offering left the reading out: of the hypotheses that give it, the reason of the first of those from which it
+    /// passed the most tests.
+    pub fn not_offered(&self) -> Option<&NotOffered> {
         let entries = self.offer_entries.iter().filter(|entry| entry.label == self.target.reading);
-        telling(entries.filter_map(|entry| entry.outcome.as_ref()))
+        let reasons = entries.filter_map(|entry| entry.outcome.as_ref().err());
+        reasons.min_by_key(|why| std::cmp::Reverse(why.tests_passed()))
     }
 
     pub(super) fn new(target: Target) -> Record {

@@ -35,18 +35,35 @@ pub enum LeftOut {
 /// What became of a reading of a hypothesis, or of one span of its chord.
 pub type Outcome = Result<Offered, LeftOut>;
 
-/// Returns the one outcome that tells what became of a reading, given that of each of its spans, or of each hypothesis that
-/// gives it. One that offers it is enough: the first that the notes bear out, or else the first of any kind. Where none
-/// does, it is the first of those that passed the most tests.
+/// Returns the one outcome that tells what became of a reading, given that of each of its spans. One that offers it is
+/// enough: the first that the notes bear out, or else the first of any kind. Where none does, it is the first of those that
+/// passed the most tests.
 pub fn telling<'a>(outcomes: impl IntoIterator<Item = &'a Outcome>) -> Option<Outcome> {
     let place = |outcome: &&Outcome| match outcome {
-        Ok(Offered::BorneOut { .. }) => 0,
-        Ok(_) => 1,
-        Err(LeftOut::KeptOut(_)) => 2,
-        Err(LeftOut::NotBorneOut { .. }) => 3,
-        Err(LeftOut::KeyNotInPlay) => 4,
+        Ok(offered) => (false, usize::from(!offered.is_borne_out())),
+        Err(left_out) => (true, LeftOut::TESTS - left_out.tests_passed()),
     };
     outcomes.into_iter().min_by_key(place).copied()
+}
+
+impl Offered {
+    pub fn is_borne_out(&self) -> bool {
+        matches!(self, Offered::BorneOut { .. })
+    }
+}
+
+impl LeftOut {
+    /// How many tests a reading faces.
+    pub const TESTS: usize = 3;
+
+    /// How many of them it had passed when it was left out.
+    pub fn tests_passed(&self) -> usize {
+        match self {
+            LeftOut::KeyNotInPlay => 0,
+            LeftOut::NotBorneOut { .. } => 1,
+            LeftOut::KeptOut(_) => 2,
+        }
+    }
 }
 
 impl Reason for Offered {

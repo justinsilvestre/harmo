@@ -25,7 +25,9 @@ use crate::engine::moment::Moment;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::key_set::KeySet;
 use crate::memory::key::play::{KeyPlay, Tonicized};
+use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Outcome};
+use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::proposal::Unproposed;
 use crate::rules::key::in_play::Sign;
@@ -470,54 +472,53 @@ pub fn given_up(at: usize, keys: KeySet, to: Key) {
     with_record(|record| record.given_up.extend(keys.iter().map(|key| (at, key, to))));
 }
 
-/// Records what the pool of the moment `now` decided of a reading in the reading's key and chord, from one hypothesis, with
-/// every test of the pool that it fails.
-pub fn offer_entry(now: usize, (label, failed): (Label, &[LeftOut]), outcome: Outcome) {
+/// Records what the pool of the moment `now` decided of a reading in the reading's key and chord, as `hypothesis` gives it,
+/// with every test of the pool that it fails.
+pub fn offer_entry(
+    now: usize,
+    (hypothesis, label): (KeyHypothesisId, Label),
+    failed: &[LeftOut],
+    outcome: Outcome,
+) {
     with_record(|record| {
         if now == record.target.at && record.target.holds_chord(&label) {
             let decided = outcome.err().map(|why| why.rule());
             let also = failed.iter().filter(|why| Some(why.rule()) != decided).copied().collect();
-            record.offer_entries.push(OfferEntry {
-                label,
-                outcome: Some(outcome),
-                also,
-                lacks_member: None,
-                too_costly: None,
-            });
+            let outcome = outcome.map(LetIn::Held).map_err(NotOffered::Pool);
+            record.offer_entries.push(OfferEntry { hypothesis, label, outcome, also });
         }
     });
 }
 
-/// Records whether the offering left out a reading of the moment `now` as a seventh chord whose root or seventh has
-/// not sounded.
-pub fn offer_lacks(now: usize, label: Label, lacks: bool) {
+/// Records which readings of the pool of the moment `now` the offering left out for a member of their chord that has not
+/// sounded.
+pub fn offer_lacks<'a>(
+    now: usize,
+    left_out: impl Iterator<Item = ((KeyHypothesisId, Label), Unheard)> + Clone + 'a,
+) {
     with_record(|record| {
-        let mut entries = record.offer_entries.iter_mut();
-        if now == record.target.at
-            && let Some(entry) = entries
-                .find(|e| e.label == label && e.lacks_member.is_none() && matches!(e.outcome, Some(Ok(_))))
-        {
-            entry.lacks_member = Some(lacks);
+        if now != record.target.at {
+            return;
+        }
+        for (reading, member) in left_out.clone() {
+            let is_it =
+                |entry: &&mut OfferEntry| (entry.hypothesis, entry.label) == reading && entry.outcome.is_ok();
+            for entry in record.offer_entries.iter_mut().filter(is_it) {
+                entry.outcome = Err(NotOffered::LacksMember(member));
+            }
         }
     });
 }
 
-/// Records why the offering left out a reading of the moment `now` as too costly to believe beside the cheapest.
-pub fn offer_too_costly(now: usize, label: Label, reason: &str) {
+/// Records why the offering left out a reading of the moment `now`, offered from `hypothesis` first, as too costly to believe
+/// beside the cheapest.
+pub fn offer_too_costly(now: usize, (hypothesis, label): (KeyHypothesisId, Label), reason: &str) {
     with_record(|record| {
         if now != record.target.at || !record.target.holds_chord(&label) {
             return;
         }
-        let too_costly = Some(reason.to_string());
-        match record.offer_entries.iter_mut().find(|e| e.label == label) {
-            Some(entry) => entry.too_costly = too_costly,
-            None => record.offer_entries.push(OfferEntry {
-                label,
-                outcome: None,
-                also: Vec::new(),
-                lacks_member: None,
-                too_costly,
-            }),
-        }
+        let outcome = Err(NotOffered::TooCostly(reason.to_string()));
+        record.offer_entries.retain(|entry| entry.label != label || entry.outcome.is_err());
+        record.offer_entries.push(OfferEntry { hypothesis, label, outcome, also: Vec::new() });
     });
 }

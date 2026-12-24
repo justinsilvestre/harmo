@@ -12,57 +12,91 @@
 pub mod answers;
 pub mod unsettled;
 
+use crate::engine::decision::{Decided, Kept, fails};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
+use crate::engine::search::listener::trace;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::filter::{Candidate, lacks_identifying_member, lacks_identifying_member_heard};
+use crate::offers::offer::filter::{
+    Candidate, Unheard, lacks_identifying_member, lacks_identifying_member_heard,
+};
 use crate::offers::offer::pool::OfferPool;
+use crate::offers::offer::pool::reasons::Offered;
+use crate::offers::offered::reasons::LetIn;
 use crate::theory::label::Label;
 use answers::open_answers;
 
 /// The readings offered of a moment.
 pub const BY_STATES_CODE: &str = concat!(file!(), ":", line!());
 
-/// A reading offered, with its holder and the step of the offering that added it.
-pub type Sourced = (KeyHypothesisId, Label, &'static str);
+/// A reading offered, with every hypothesis it is offered from, in no order that decides anything, each with why it is
+/// offered from it: for a reading held, each hypothesis that holds it; for another answer to an open question, each that holds a
+/// reading it answers.
+#[derive(Clone, Debug)]
+pub struct Given {
+    label: Label,
+    from: Vec<(KeyHypothesisId, LetIn)>,
+}
 
-/// A reading offered, with every hypothesis it is offered from, in no order that decides anything, and the step of
-/// the offering that added it: for a reading held, each hypothesis that holds it; for another answer to an open
-/// question, each that holds a reading it answers.
-pub type Given = (Vec<KeyHypothesisId>, Label, &'static str);
+impl Given {
+    pub fn label(&self) -> Label {
+        self.label
+    }
+
+    /// The hypotheses it is offered from, each with why. There is at least one.
+    pub fn from(&self) -> &[(KeyHypothesisId, LetIn)] {
+        &self.from
+    }
+
+    /// The first hypothesis it is offered from.
+    pub fn first(&self) -> KeyHypothesisId {
+        self.from[0].0
+    }
+
+    pub fn givers(&self) -> Vec<KeyHypothesisId> {
+        self.from.iter().map(|(giver, _)| *giver).collect()
+    }
+
+    /// Why it is offered, from the hypothesis that tells it best: the first from which the notes bear it out, or else the
+    /// first.
+    pub fn why(&self) -> LetIn {
+        let borne_out = |why: &LetIn| matches!(why, LetIn::Held(offered) if offered.is_borne_out());
+        let mut reasons = self.from.iter().map(|(_, why)| *why);
+        reasons.find(borne_out).unwrap_or(self.from[0].1)
+    }
+
+    fn is_given_by(&self, hypothesis: KeyHypothesisId) -> bool {
+        self.from.iter().any(|(giver, _)| *giver == hypothesis)
+    }
+}
 
 /// Returns the readings that the states and pasts of `pool` give the moment heard, in the pool's order, each
 /// followed by the other answers to the open questions it holds, in every history that holds it alike: which of the
 /// histories that leave one state is held for it decides nothing (principle 5). An answer that a state carries or
 /// a past gives is offered there instead, with its own holder (`search::listener::answers`).
-pub fn offered_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
-    let given = given_by_states(heard, pool, config);
-    given.into_iter().map(|(givers, label, source)| (givers[0], label, source)).collect()
-}
-
-/// Returns what `offered_by_states` returns, each reading with every hypothesis it is offered from.
 pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
     let mut offered: Vec<Given> = Vec::new();
     let held = held_readings(heard, pool, config);
-    let mut holders: FastHashMap<Label, Vec<KeyHypothesisId>> = FastHashMap::default();
-    for &(holder, label, _) in &held {
-        holders.entry(label).or_default().push(holder);
+    let mut holders: FastHashMap<Label, Vec<(KeyHypothesisId, LetIn)>> = FastHashMap::default();
+    for (((holder, label), _), why) in held.iter() {
+        holders.entry(*label).or_default().push((*holder, *why));
     }
-    for &(_, label, source) in &held {
-        if !is_new(&offered, &label) {
+    for (((_, label), _), _) in held.iter() {
+        if offered.iter().any(|given| given.label == *label) {
             continue;
         }
-        offered.push((holders[&label].clone(), label, source));
-        for &holder in &holders[&label] {
-            for (answer, source) in open_answers(heard, (config, pool), (holder, label)) {
-                if !is_new(&held, &answer) {
+        offered.push(Given { label: *label, from: holders[label].clone() });
+        for &(holder, why) in &holders[label] {
+            for (answer, question) in open_answers(heard, (config, pool), (holder, *label)) {
+                if holders.contains_key(&answer) {
                     continue;
                 }
-                match offered.iter_mut().find(|(_, seen, _)| *seen == answer) {
-                    Some((givers, _, _)) if !givers.contains(&holder) => givers.push(holder),
+                let why = why.answered(question, *label);
+                match offered.iter_mut().find(|given| given.label == answer) {
+                    Some(given) if !given.is_given_by(holder) => given.from.push((holder, why)),
                     Some(_) => {}
-                    None => offered.push((vec![holder], answer, source)),
+                    None => offered.push(Given { label: answer, from: vec![(holder, why)] }),
                 }
             }
         }
@@ -70,27 +104,39 @@ pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) ->
     offered
 }
 
+/// A reading of the pool with why the pool offers it (`OfferPool::readings`).
+type InPool<'a> = &'a ((KeyHypothesisId, Label), Offered);
+
 /// Returns the readings of the moment that the hypotheses of the pool hold, in the pool's order, once for each
 /// hypothesis that holds it, leaving out a seventh chord not yet in play (`lacks_identifying_member`).
-fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
-    let mut held: Vec<Sourced> = Vec::new();
-    for (hypothesis, label) in pool.read_hypotheses() {
-        let candidate = Candidate { hypothesis, label: &label, at: heard.now() };
-        let lacks = match pool.members_heard(hypothesis, label) {
-            Some(along) => {
-                !along.is_empty()
-                    && along.iter().all(|&m| lacks_identifying_member_heard(config.offer_filter, &label, m))
-            }
-            None => lacks_identifying_member(heard, config.offer_filter, &candidate),
-        };
-        crate::engine::search::listener::trace::offer_lacks(heard.now(), label, lacks);
-        if !lacks {
-            held.push((hypothesis, label, "held"));
-        }
+fn held_readings<'a>(heard: &Heard, pool: &'a OfferPool, config: &OfferConfig) -> Kept<InPool<'a>, LetIn> {
+    let decided = Decided::each(pool.readings(), |((hypothesis, label), why)| {
+        let lacking = lacking(heard, pool, config, (*hypothesis, label));
+        lacking.map_or(Ok(()), |member| fails(true, || member))?;
+        Ok(LetIn::Held(*why))
+    });
+    if trace::is_on() {
+        trace::offer_lacks(
+            heard.now(),
+            decided.left_out.iter().map(|((reading, _), member)| (*reading, *member)),
+        );
     }
-    held
+    decided.kept
 }
 
-fn is_new<T>(offered: &[(T, Label, &'static str)], label: &Label) -> bool {
-    !offered.iter().any(|(_, seen, _)| seen == label)
+/// Returns the member that identifies the chord of a reading of the pool and has not sounded along any future on which the
+/// reading is offered, if there is one (`lacks_identifying_member`).
+fn lacking(
+    heard: &Heard,
+    pool: &OfferPool,
+    config: &OfferConfig,
+    (hypothesis, label): (KeyHypothesisId, &Label),
+) -> Option<Unheard> {
+    let Some(along) = pool.members_heard(hypothesis, *label) else {
+        let candidate = Candidate { hypothesis, label, at: heard.now() };
+        return lacks_identifying_member(heard, config.offer_filter, &candidate);
+    };
+    let mut lacking = along.iter().map(|&m| lacks_identifying_member_heard(config.offer_filter, label, m));
+    let first = lacking.next()??;
+    lacking.all(|lacking| lacking.is_some()).then_some(first)
 }

@@ -186,7 +186,7 @@ impl OfferPool {
         }
         let decided = Decided::each(judged, |Judged { reading, outcomes, failed }| {
             let outcome = telling(outcomes).expect("a reading has a span over which its chord is heard");
-            trace::offer_entry(heard.now(), (reading.label, failed), outcome);
+            trace::offer_entry(heard.now(), (reading.hypothesis, reading.label), failed, outcome);
             outcome
         });
         Some(OfferPool::of(heard, decided.kept, futures))

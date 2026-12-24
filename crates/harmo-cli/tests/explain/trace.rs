@@ -8,11 +8,11 @@ use harmo::engine::search::listener::trace::{self, Fate, LocalLeft, Record, Targ
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
-use harmo::offers::offered::holders::{chosen_at, offered_sourced};
+use harmo::offers::offer::pool::reasons::Offered;
+use harmo::offers::offered::holders::{chosen_at, offered_from};
+use harmo::offers::offered::reasons::LetIn;
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
-use harmo::rules::chord::condition::stray::Why;
 use harmo::rules::key::in_play::Sign;
 use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
@@ -48,8 +48,7 @@ pub fn offered(search: &ScoreSearch, at: usize, lag: f64) -> Vec<Label> {
     let heard = Heard::at(&search.analysis, &search.slices, at, lag);
     let offers = &search.config.offers;
     let pool = OfferPool::for_offers(&heard, offers);
-    let offered = pool.map(|pool| offered_sourced(&heard, &pool, offers)).unwrap_or_default();
-    offered.into_iter().map(|(_, label, _)| label).collect()
+    pool.map(|pool| offered_from(&heard, &pool, offers)).unwrap_or_default()
 }
 
 /// Each moment of the fixture with each reading offered for it, as the bench judges them or as first heard.
@@ -322,30 +321,8 @@ fn a_reading_followed_but_not_offered_is_left_out_by_what_the_offering_recorded(
             continue;
         };
         checked += 1;
-        let target = record.target;
-        let exact: Vec<_> = record.offer_entries.iter().filter(|e| e.label == target.reading).collect();
         assert!(!record.offer_entries.is_empty(), "the offering recorded nothing: {summary}");
-        let code = if exact.is_empty() {
-            "listener::bass"
-        } else if exact.iter().any(|e| e.too_costly.is_some()) {
-            "offers::order::cost"
-        } else if let Some(Err(why)) = record.pool_outcome() {
-            match why {
-                LeftOut::KeyNotInPlay => "offer::pool::key_in_play",
-                LeftOut::NotBorneOut { .. } => "offer::pool::judge",
-                LeftOut::KeptOut(stray) if stray.why == Why::FigureNote => {
-                    "offer::pool::judge::over_figure_notes"
-                }
-                LeftOut::KeptOut(stray) if stray.why == Why::HarmonyOfTheirOwn => {
-                    "offer::pool::judge::add_harmonies_outside"
-                }
-                LeftOut::KeptOut(_) => "condition::stray::stray_note",
-            }
-        } else if exact.iter().any(|e| e.lacks_member == Some(true)) {
-            "offer::filter::lacks_identifying_member"
-        } else {
-            "offered::by_states"
-        };
+        let code = record.not_offered().map_or("listener::bass", |why| conditions::of_not_offered(why).code);
         assert!(summary.ends_with(code), "{code} expected: {summary}");
     }
     assert!(checked > 0, "some reading traced is followed to the report point and not offered");
@@ -556,9 +533,8 @@ fn a_reading_offered_says_its_notes_sound_only_where_the_notes_bear_out_some_rea
             assert!(line.contains(" sound ") && !line.contains("bear out no reading"), "{line}");
             // Where the notes bear out no reading of the moment, the offering leaves none out by them (decision 24),
             // and the trace says so in place of naming notes that sound.
-            for entry in &mut traced.record.offer_entries {
-                entry.outcome = Some(Ok(Offered::NoneBorneOut));
-            }
+            let offered = traced.offered.iter_mut().find(|(offered, _, _)| *offered == label).unwrap();
+            offered.1 = LetIn::Held(Offered::NoneBorneOut);
             let line = offered_because(&traced, music).unwrap();
             assert!(line.contains("the notes bear out no reading of"), "{line}");
             assert!(line.contains("have not all sounded") && !line.contains(" sound "), "{line}");

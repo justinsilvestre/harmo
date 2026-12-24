@@ -7,10 +7,10 @@ use crate::heard::Heard;
 use crate::memory::key::play::KeyPlay;
 use crate::offers::added::rootless::rootless_spelling;
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::COMMON_CHORD_BEFORE_SIGN;
 use crate::offers::offer::common_chord::common_chord_readings;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::tonic_pedal;
+use crate::offers::offered::reasons::Question;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::mode::holds_mode;
@@ -19,23 +19,23 @@ use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 
 /// Returns the other answers to the open questions that `label`, held by `holder`, holds at the moment heard, each
-/// with the step that names it.
+/// with the question.
 pub fn open_answers(
     heard: &Heard,
     (config, pool): (&OfferConfig, &OfferPool),
     (holder, label): (KeyHypothesisId, Label),
-) -> Vec<(Label, &'static str)> {
+) -> Vec<(Label, Question)> {
     let pivots = match config.common_chord_before_sign {
         true => common_chord_readings(heard, pool, &(holder, label)),
         false => Vec::new(),
     };
     let answers = [
-        (local_tonic(heard, holder, &label), "open.local_tonic"),
-        (dominant_spelling(heard, holder, &label), "open.dominant"),
-        (parallel_mode(heard, holder, &label), "open.parallel_mode"),
+        (local_tonic(heard, holder, &label), Question::LocalTonic),
+        (dominant_spelling(heard, holder, &label), Question::Dominant),
+        (parallel_mode(heard, holder, &label), Question::ParallelMode),
     ];
-    let pivots = pivots.into_iter().map(|pivot| (Some(pivot), COMMON_CHORD_BEFORE_SIGN));
-    answers.into_iter().chain(pivots).filter_map(|(answer, source)| Some((answer?, source))).collect()
+    let pivots = pivots.into_iter().map(|pivot| (Some(pivot), Question::CommonChord));
+    answers.into_iter().chain(pivots).filter_map(|(answer, question)| Some((answer?, question))).collect()
 }
 
 /// A local tonic X heard within K, answered both ways (decision 5): an applied chord named in K is named again in

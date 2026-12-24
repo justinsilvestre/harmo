@@ -17,7 +17,6 @@ use harmo::offers::evidence::notes::MomentNotes;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::by_states::unsettled::unsettled_places;
 use harmo::offers::offered::holders::offered_given;
-use harmo::offers::offered::holders::offered_sourced;
 use harmo::score::frames::frame_slices;
 use std::fmt::Write as _;
 use std::path::PathBuf;
@@ -55,21 +54,22 @@ pub fn write_sources(
             let heard = Heard::at(analysis, slices, at, config.offer_lag);
             let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
             let notes = MomentNotes::of(&heard);
-            let offered = offered_sourced(&heard, &pool, config);
             let given = offered_given(&heard, &pool, config);
             let places = unsettled_places(&heard, &given);
             let extended: Vec<(bool, bool)> = given
                 .iter()
-                .map(|(givers, label, _)| {
-                    let flags: Vec<(bool, bool)> = givers.iter().map(|&g| pool.extended(g, *label)).collect();
+                .map(|given| {
+                    let extended = |&(giver, _): &(_, _)| pool.extended(giver, given.label());
+                    let flags: Vec<(bool, bool)> = given.from().iter().map(extended).collect();
                     (flags.iter().any(|f| f.0), !flags.is_empty() && flags.iter().all(|f| f.1))
                 })
                 .collect();
-            offered
-                .into_iter()
+            given
+                .iter()
                 .zip(places)
                 .zip(extended)
-                .map(|(((h, label, source), place), extended)| {
+                .map(|((given, place), extended)| {
+                    let (h, label, source) = (given.first(), given.label(), given.why().step());
                     let support = notes.support_so_far(&heard, h, &label);
                     let states = notes.states(label.chord(), label.bass());
                     let moment = notes.supports_at_moment(&label);

@@ -72,7 +72,8 @@ impl SliceOffers {
             let now = offered_given_at(analysis, slices, at, &config.offers);
             let pool = OfferPool::for_offers(&heard, &config.offers);
             let mut paths = HeldPaths::new(heard, pool.as_deref(), &frames, (piece, config, &mut kept));
-            let now: Vec<Offer> = now.iter().map(|(given, label, _)| paths.offer(given, *label)).collect();
+            let now: Vec<Offer> =
+                now.iter().map(|(given, _)| paths.offer(&given.givers(), given.label())).collect();
             offers.offered.push(now.iter().map(|offer| offer.label).collect());
             let (first, end) = (frames[at], frames[at + 1]);
             offers.kinds.extend(experts.offered_kinds_from(first, &vec![now; end - first]));
@@ -106,11 +107,12 @@ impl PointOffers {
         if let Some(seed) = config.offer_order {
             permute(&mut readings, seed ^ at as u64);
         }
-        let labels: Vec<Label> = readings.iter().map(|&(_, label, _)| label).collect();
+        let labels: Vec<Label> = readings.iter().map(|(given, _)| given.label()).collect();
         let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
         let pool = OfferPool::for_offers(&heard, &config.offers);
         let mut paths = HeldPaths::new(heard, pool.as_deref(), frames, (piece, config, kept));
-        let whole: Vec<Offer> = readings.iter().map(|(given, label, _)| paths.offer(given, *label)).collect();
+        let whole: Vec<Offer> =
+            readings.iter().map(|(given, _)| paths.offer(&given.givers(), given.label())).collect();
         let layers = layer_offers_of_whole(&labels);
         let (keys, chords, mut holders) = layer_readings_sourced(&heard, config, (&labels, &layers));
         if let Some(seed) = config.offers.pool_order {
@@ -122,8 +124,8 @@ impl PointOffers {
                 // drawn from is judged within where it is offered whole, or else within the path of each
                 // hypothesis held that gives it the moment.
                 let held_key = |(label, judged, source): (Label, _, Label)| {
-                    let givers = match readings.iter().find(|(_, l, _)| *l == source) {
-                        Some((given, _, _)) => given.clone(),
+                    let givers = match readings.iter().find(|(given, _)| given.label() == source) {
+                        Some((given, _)) => given.givers(),
                         None => holders.iter().filter(|(_, l)| *l == source).map(|(h, _)| *h).collect(),
                     };
                     (paths.offer(&givers, label), judged)
@@ -149,7 +151,7 @@ impl PointOffers {
         self.chord_verdicts.extend(held(chords));
         self.verdicts.extend(verdicts);
         self.layers.push(layers);
-        self.places.push(readings.iter().map(|&(_, _, place)| place).collect());
+        self.places.push(readings.iter().map(|&(_, place)| place).collect());
         self.ties.push(tied_groups(&heard, &labels));
         self.offered.push(labels);
     }
@@ -183,8 +185,8 @@ pub fn offers_and_places_by_frame(
             let offered = offered_given_at(analysis, slices, at, &config.offers);
             let pool = OfferPool::for_offers(&heard, &config.offers);
             let mut paths = HeldPaths::new(heard, pool.as_deref(), &frames, (piece, config, &mut kept));
-            let places = offered.iter().map(|&(_, _, place)| place).collect();
-            (offered.iter().map(|(given, label, _)| paths.offer(given, *label)).collect(), places)
+            let places = offered.iter().map(|&(_, place)| place).collect();
+            (offered.iter().map(|(given, _)| paths.offer(&given.givers(), given.label())).collect(), places)
         })
         .unzip();
     use crate::runner::slice_values_by_frame;

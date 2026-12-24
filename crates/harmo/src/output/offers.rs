@@ -195,7 +195,7 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
         return vec![];
     };
     let moment = Moment::of(context.heard);
-    let offer = |(givers, label, _): Given| labelled_offer(context, &moment, (&givers, &label));
+    let offer = |given: Given| labelled_offer(context, &moment, (&given.givers(), &given.label()));
     let mut offers: Vec<JointOfferOutput> =
         offered_given(context.heard, &pool, context.config).into_iter().map(offer).collect();
     let standings: Vec<Vec<Standing>> = offers.iter().map(|offer| offer.order.clone()).collect();

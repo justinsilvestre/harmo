@@ -1,0 +1,93 @@
+//! Why the offering offers a reading, or leaves out one that the pool of the moment holds.
+
+use crate::engine::decision::Reason;
+use crate::offers::offer::COMMON_CHORD_BEFORE_SIGN;
+use crate::offers::offer::filter::Unheard;
+use crate::offers::offer::pool::reasons::{LeftOut, Offered};
+use crate::theory::label::Label;
+
+/// Why a reading is offered from a hypothesis.
+#[derive(Clone, Copy, Debug)]
+pub enum LetIn {
+    /// The hypothesis gives it, and the pool offers it for the reason given.
+    Held(Offered),
+    /// It answers the question that `reading` leaves open, which the hypothesis gives.
+    Answer { question: Question, reading: Label, held: Offered },
+}
+
+impl LetIn {
+    /// The step of the offering that added the reading.
+    pub fn step(&self) -> &'static str {
+        match self {
+            LetIn::Held(_) => "held",
+            LetIn::Answer { question, .. } => question.rule(),
+        }
+    }
+
+    /// Why the answer to a question that `reading`, offered for this reason, leaves open is offered.
+    pub fn answered(self, question: Question, reading: Label) -> LetIn {
+        let (LetIn::Held(held) | LetIn::Answer { held, .. }) = self;
+        LetIn::Answer { question, reading, held }
+    }
+}
+
+/// A question that a reading leaves open, answered both ways (`by_states::answers`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Question {
+    /// Whether a local tonic is a key of its own.
+    LocalTonic,
+    /// Whether a dominant whose root is silent is V or vii°.
+    Dominant,
+    /// Whether a chord borrowed from the parallel minor is heard in that key.
+    ParallelMode,
+    /// Whether a common chord belongs to the key that the music turns to next.
+    CommonChord,
+}
+
+/// Why a reading that a hypothesis gives, or an answer to a question it leaves open, is not offered.
+#[derive(Clone, Debug)]
+pub enum NotOffered {
+    /// The pool of the moment leaves it out.
+    Pool(LeftOut),
+    /// A member that identifies its seventh chord has not sounded.
+    LacksMember(Unheard),
+    /// It costs too much to believe beside the cheapest (`offers::order::cost`), as the sentence says.
+    TooCostly(String),
+}
+
+impl NotOffered {
+    /// How many tests of the offering the reading had passed when it was left out.
+    pub fn tests_passed(&self) -> usize {
+        match self {
+            NotOffered::Pool(left_out) => left_out.tests_passed(),
+            NotOffered::LacksMember(_) => LeftOut::TESTS,
+            NotOffered::TooCostly(_) => LeftOut::TESTS + 1,
+        }
+    }
+}
+
+impl Reason for LetIn {
+    fn rule(&self) -> &'static str {
+        match self {
+            LetIn::Held(offered) => offered.rule(),
+            LetIn::Answer { question, .. } => question.rule(),
+        }
+    }
+}
+
+impl Reason for Question {
+    fn rule(&self) -> &'static str {
+        match self {
+            Question::LocalTonic => "open.local_tonic",
+            Question::Dominant => "open.dominant",
+            Question::ParallelMode => "open.parallel_mode",
+            Question::CommonChord => COMMON_CHORD_BEFORE_SIGN,
+        }
+    }
+}
+
+impl Reason for Unheard {
+    fn rule(&self) -> &'static str {
+        "offer.lacks_identifying_member"
+    }
+}

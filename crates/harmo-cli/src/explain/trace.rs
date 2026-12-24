@@ -11,7 +11,8 @@ use crate::args::Args;
 use harmo::engine::search::listener::trace::{self, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::{offered_given, offered_sourced};
+use harmo::offers::offered::holders::offered_given;
+use harmo::offers::offered::reasons::LetIn;
 use harmo::offers::told::{alike, chord_start};
 use harmo::score::model::Score;
 use harmo::theory::chord::QUALITIES;
@@ -19,12 +20,12 @@ use harmo::theory::label::Label;
 use words::Music;
 
 /// What a trace found: the record of the reading asked about first, those of any others asked about, and the readings
-/// offered at the moment in the same search, each with the step of the offering that added it and its own record,
+/// offered at the moment in the same search, each with why it is offered and its own record,
 /// where it has one.
 pub struct Traced {
     pub record: Record,
     pub others: Vec<Record>,
-    pub offered: Vec<(Label, &'static str, Option<Record>)>,
+    pub offered: Vec<(Label, LetIn, Option<Record>)>,
     /// The records of the first reading's chord in each other key that names it, to tell why its readings there are
     /// not offered.
     pub elsewhere: Vec<Record>,
@@ -84,17 +85,20 @@ pub fn traced(
     let until = lagged_slice(slices, at, offers.offer_lag);
     let measure = slices[at].measure;
     let from = slices.iter().position(|s| s.measure + 1 >= measure).unwrap_or(0).min(at);
-    let offered_in = |search: &ScoreSearch| -> Vec<(Label, &'static str)> {
+    let offered_in = |search: &ScoreSearch| -> Vec<(Label, LetIn)> {
         let heard = Heard::at(&search.analysis, &search.slices, at, offers.offer_lag);
         let pool = OfferPool::for_offers(&heard, offers);
-        let offered = pool.map(|pool| offered_sourced(&heard, &pool, offers)).unwrap_or_default();
-        offered.into_iter().map(|(_, label, step)| (label, step)).collect()
+        let offered = pool.map(|pool| offered_given(&heard, &pool, offers)).unwrap_or_default();
+        offered.iter().map(|given| (given.label(), given.why())).collect()
     };
     let starts = || -> Vec<(Label, usize)> {
         let heard = Heard::at(&search.analysis, slices, at, offers.offer_lag);
         let pool = OfferPool::for_offers(&heard, offers);
         let given = pool.map(|pool| offered_given(&heard, &pool, offers)).unwrap_or_default();
-        given.iter().map(|(givers, label, _)| (*label, chord_start(&heard, &alike(&heard, givers)))).collect()
+        given
+            .iter()
+            .map(|given| (given.label(), chord_start(&heard, &alike(&heard, &given.givers()))))
+            .collect()
     };
     let target = |reading: Label| Target { reading, at, from, until };
     // A reading offered is followed from the start of the piece, so that where its chord began and how its key stood
@@ -120,9 +124,9 @@ pub fn traced(
         return Err("the trace recorded nothing".to_string());
     }
     let record = asked.remove(0);
-    let offered = offered_again?.into_iter().map(|(label, step)| {
+    let offered = offered_again?.into_iter().map(|(label, why)| {
         let at = by_reading.iter().position(|(l, _)| *l == label);
-        (label, step, at.map(|at| by_reading.remove(at).1))
+        (label, why, at.map(|at| by_reading.remove(at).1))
     });
     Ok(Traced {
         record,

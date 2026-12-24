@@ -12,7 +12,7 @@ use harmo::engine::search::analyze;
 use harmo::engine::search::listener::watch::{self, SliceSeen, Target};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::{OfferPool, states_at_moment};
-use harmo::offers::offered::holders::offered_sourced;
+use harmo::offers::offered::holders::offered_given;
 use harmo::rules::default_rules;
 use harmo::score::frames::frame_slices;
 use harmo::theory::label::Label;
@@ -102,9 +102,9 @@ pub fn run(args: &Args) -> Result<(), String> {
                 let target = parse_reading(reading).expect("parsed above");
                 let loose = |l: &Label| is_loosely(l, &target, *by_key);
                 let offered = pool.as_ref().map_or_else(Vec::new, |pool| {
-                    offered_sourced(&heard, pool, &judged.offers)
+                    offered_given(&heard, pool, &judged.offers)
                         .into_iter()
-                        .map(|(_, label, source)| (reading_text(&label), source))
+                        .map(|given| (reading_text(&given.label()), given.why().step()))
                         .collect()
                 });
                 let reads = |h| heard.reading_at(h, at);

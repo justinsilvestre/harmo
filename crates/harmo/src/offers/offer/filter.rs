@@ -77,32 +77,43 @@ pub fn left_out_for(
     }
 }
 
-/// Reports whether a reading lacks a member without which its chord is not yet in play, whatever else is offered:
+/// Returns the member that a reading lacks without which its chord is not yet in play, if any, whatever else is offered:
 /// a seventh chord whose segment has not heard its seventh, or one other than the dominant and diminished sevenths
 /// whose segment has not heard its root, since "neither root nor 7th can be omitted" (Kostka, Payne and Almén 2023,
 /// p. 224). The search tests every reading so, the first as well, under either form of
 /// the filter.
-pub fn lacks_identifying_member(heard: &Heard, filter: OfferFilter, candidate: &Candidate) -> bool {
+pub fn lacks_identifying_member(
+    heard: &Heard,
+    filter: OfferFilter,
+    candidate: &Candidate,
+) -> Option<Unheard> {
     if filter == OfferFilter::Off || candidate.label.quality.triad().is_none() {
-        return false;
+        return None;
     }
     let unheard =
         heard.segment_at(candidate.hypothesis, candidate.at).map_or(0, |s| unheard_members(&s.heard));
     lacks(candidate.label, unheard)
 }
 
-/// Reports whether a reading lacks a member without which its chord is not yet in play, as
+/// Returns the member that a reading lacks without which its chord is not yet in play, as
 /// `lacks_identifying_member` does, given the members of its chord heard (one bit each from the root).
-pub fn lacks_identifying_member_heard(filter: OfferFilter, label: &Label, members_heard: u8) -> bool {
+pub fn lacks_identifying_member_heard(
+    filter: OfferFilter,
+    label: &Label,
+    members_heard: u8,
+) -> Option<Unheard> {
     if filter == OfferFilter::Off || label.quality.triad().is_none() {
-        return false;
+        return None;
     }
     let members = label.chord().members().count() as u32;
     lacks(label, !members_heard & ((1u16 << members) - 1) as u8)
 }
 
-fn lacks(label: &Label, unheard: u8) -> bool {
-    unheard & SEVENTH != 0 || (needs_root_and_seventh(label.quality) && unheard & ROOT != 0)
+fn lacks(label: &Label, unheard: u8) -> Option<Unheard> {
+    if unheard & SEVENTH != 0 {
+        return Some(Unheard::Seventh);
+    }
+    (needs_root_and_seventh(label.quality) && unheard & ROOT != 0).then_some(Unheard::Root)
 }
 
 const ROOT: u8 = 0b0001;

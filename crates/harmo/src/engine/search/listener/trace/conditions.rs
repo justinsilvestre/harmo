@@ -5,8 +5,12 @@
 
 use super::record::{Fate, Settle};
 use crate::engine::search::audit::Outcome;
+use crate::offers::evidence::notes::BassHeard;
+use crate::offers::offer::pool::reasons::{LeftOut, Offered};
+use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::stated::Missing;
+use crate::rules::chord::condition::stray::Why;
 use crate::rules::key::in_play::Sign;
 use crate::rules::key::sign::SignTest;
 
@@ -700,34 +704,70 @@ pub const OFFERED_FROM_STATES: Condition = condition(
     "offered::by_states",
 );
 
-/// The condition behind the step of the offering that added a reading, by the step's name.
-pub fn of_offer_step(step: &str) -> Condition {
+/// The condition by which the offering offers a reading.
+pub fn of_let_in(why: &LetIn) -> Condition {
+    match why {
+        LetIn::Held(offered) => of_offered(offered),
+        LetIn::Answer { question, .. } => of_question(*question),
+    }
+}
+
+/// The condition by which the pool of the moment offers a reading.
+fn of_offered(offered: &Offered) -> Condition {
+    match offered {
+        Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => TONIC_PEDAL,
+        Offered::BorneOut { bass: BassHeard::LedChord, .. } => LED_BY_BASS,
+        Offered::BorneOut { .. } => BORNE_OUT,
+        Offered::LeftOpen => LEFT_OPEN,
+        Offered::NoneBorneOut => NONE_BORNE_OUT,
+        Offered::InKeyHeld(_) => NAMED_IN_KEY_HELD,
+    }
+}
+
+/// The condition by which the offering leaves a reading out.
+pub fn of_not_offered(why: &NotOffered) -> Condition {
+    match why {
+        NotOffered::Pool(LeftOut::KeyNotInPlay) => KEY_HEARD,
+        NotOffered::Pool(LeftOut::NotBorneOut { .. }) => BORNE_OUT,
+        NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
+            Why::PedalLeft => STRAY,
+            Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,
+            Why::BesideImpliedVoice => BESIDE_IMPLIED_VOICE,
+            Why::HarmonyOfTheirOwn => HARMONY_OF_THEIR_OWN,
+            Why::FigureNote => FIGURE_NOTE,
+        },
+        NotOffered::LacksMember(_) => IDENTIFYING_MEMBER,
+        NotOffered::TooCostly(_) => TOO_COSTLY,
+    }
+}
+
+/// The condition by which a reading is offered as the other answer to a question left open.
+fn of_question(question: Question) -> Condition {
     let code = "offered::by_states";
-    match step {
-        "open.local_tonic" => condition(
+    match question {
+        Question::LocalTonic => condition(
             "a chord in a span with a local tonic is named both in the current key and in the local key",
             Basis::Decision(5),
             Some("KPA p. 298"),
             code,
         ),
-        "open.dominant" => unnumbered(
+        Question::Dominant => unnumbered(
             "the rule that a dominant with a silent root is both V and vii°",
             "a dominant whose root is silent is named both as V and as vii°",
             Some("Condit-Schultz et al. 2018, p. 67"),
             code,
         ),
-        "open.parallel_mode" => condition(
+        Question::ParallelMode => condition(
             "a chord borrowed from the parallel minor is named in that key where the minor mode has taken over",
             Basis::Decision(23),
             Some("KPA p. 300"),
             code,
         ),
-        "offer.common_chord_before_sign" => condition(
+        Question::CommonChord => condition(
             "a common chord is named in the new key once that key's sign is heard within the look-ahead",
             Basis::Decision(6),
             Some("KPA p. 304"),
             code,
         ),
-        _ => OFFERED_FROM_STATES,
     }
 }
