@@ -28,7 +28,7 @@ the readings ranked first, for information:"
     }
 }
 
-/// Prints every figure of `bench` in full: the comparison with published systems, the equivalences behind the labels
+/// Prints every figure of `bench` in full but the comparison with AugmentedNet: the equivalences behind the labels
 /// written differently, where two experts differ, the listener's figures, and the practical verdicts, with their
 /// changes from the previous run.
 pub fn print_detail(
@@ -37,7 +37,6 @@ pub fn print_detail(
     previous: Option<&RunRecord>,
     settled_lag: f64,
 ) {
-    report::print_published(sets_summary);
     report::print_equivalence_credits(sets_summary);
     report::print_agreement(sets_summary, settled_lag);
     report::print_listener(sets_summary);

@@ -345,7 +345,7 @@ By default `bench` prints a summary: a main table, whose figures judge the readi
 - for information only: the order of the readings, the best group offered at each moment, and every alternative by group;
 - the time taken, and what the search holds after each slice (hypotheses held, distinct keys, hypotheses by how their latest chord is heard), recorded per piece under `search_census`;
 - the second check, with the order figures as well;
-- how often the final reading is exactly the expert's label, beside AugmentedNet's published figure, for the test collections it reports;
+- for the test pieces, how often the reading listed first is exactly the expert's label, beside AugmentedNet's published figure, at the end of the piece and two bars after each moment, with the key alone, the chord alone and any reading offered. Where several readings share the first rank, the share of them that is exact counts, and the last two columns give how often that happens and how often one of them is exact;
 - the listener's figures: `revision window`, changes per bar, `key status at the time`, `committed key at the time`, and `offer delay` (the median delay in quarter notes before the expert's own label is first offered, and the shares offered within a beat, within a bar and not at all);
 - with `--compare`, the change in these and in `stability`, `verdict ranked first at the end`, `offered verdict`, `alternatives per frame` and `by layer`; some need a previous run that saved the matching counts.
 
