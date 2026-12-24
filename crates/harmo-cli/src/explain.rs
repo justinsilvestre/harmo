@@ -11,6 +11,7 @@ use harmo::output::analysis::AnalysisOutput;
 use harmo::output::analysis::{ReadingOutput, segment_document};
 use harmo::output::offers::JointOfferOutput;
 use harmo::score::musicxml::read_score;
+use harmo::theory::label::Label;
 use moment::{Moment, MomentOutput};
 use serde::Serialize;
 use std::io::Write;
@@ -78,7 +79,8 @@ pub fn run(args: &Args) -> Result<(), String> {
     let moment_output = moment.output(&held);
     let first_offered =
         |offer: &JointOfferOutput| format!("{} in {}", offer.reading.figure, offer.reading.key);
-    let mut names: Vec<String> = args.values("reading").iter().map(|name| as_figure_in_key(name)).collect();
+    let written = |name: &String| as_written(&as_figure_in_key(name), held.label, &search);
+    let mut names: Vec<String> = args.values("reading").iter().map(written).collect();
     if names.is_empty() {
         names.extend(moment_output.offered.joint.first().map(first_offered));
     }
@@ -205,6 +207,13 @@ fn as_figure_in_key(name: &str) -> String {
     }
 }
 
+/// Returns a reading named as `explain` writes it, whatever way its key is spelled, "I64 in E-" as "I64 in Eb", or a name
+/// that the vocabulary writes no reading for as it is.
+fn as_written(name: &str, default: Label, search: &ScoreSearch) -> String {
+    let label = trace::label_named(name, default, search);
+    label.map_or(name.to_string(), |label| format!("{} in {}", label.figure(), label.key.name()))
+}
+
 /// Reports whether a reading is the one named by its figure, or as `FIGURE in KEY`.
 fn is_named(reading: &ReadingOutput, name: &str) -> bool {
     reading.figure == name || format!("{} in {}", reading.figure, reading.key) == name
@@ -216,4 +225,17 @@ fn time_of(score: &harmo::score::model::Score, place: &str) -> Result<f64, Strin
     let beat: f64 = beat.parse().map_err(|_| format!("cannot read the beat of {place}"))?;
     let bar = score.measures.iter().find(|m| m.number == measure).ok_or(format!("no measure {measure}"))?;
     Ok(bar.start + beat - 1.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_reading_named_with_its_flat_as_a_minus_sign_is_the_one_offered_with_a_b() {
+        let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
+        let search = search_score(&Args::parse(std::iter::empty()), &score).unwrap();
+        let default = settled_segments(&search.analysis, &search.slices)[0].label;
+        assert_eq!(as_written("I64 in E-", default, &search), "I64 in Eb");
+    }
 }
