@@ -5,9 +5,11 @@ pub const USAGE: &str = "usage:
   harmo view <score.mxl|musicxml> --out PAGE.html [--verovio PATH|URL] [--title TEXT] [--expert] [--bars N]
   harmo explain <score.mxl|musicxml> MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--trace [--all]]
   harmo table <score.mxl|musicxml> [MEASURE.BEAT] [--reading TEXT]... [--all] [--json]
-  harmo bench [--set NAME]... [--label TEXT] [--compare RUN.json] [--beside RUN.json] [--limit N] [--cadences] [--detail] [--frames FILE.tsv]
+  harmo bench [--set NAME]... [--label TEXT] [--compare RUN.json] [--beside RUN.json] [--limit N] [--cadences] [--detail] [--judged] [--frames FILE.tsv]
   harmo compare-runs BEFORE.json [AFTER.json] [--two-bars] [--piece TEXT] [--effect NAME] [--limit N] [--json]
     (AFTER is runs/latest.json by default)
+  harmo judged [RUN.json] [--two-bars] [--piece TEXT] [--kind TEXT] [--limit N] [--json]
+    (the readings that blind judges found wrong and the run, runs/latest.json by default, still offers)
   harmo differences [--set NAME]... [--two-bars] [--ranked-first] [--compare FILE] [--json] [--places N] [--limit N]
   harmo invariance [--set NAME]... [--check transpose|cut|halve]... [--limit N] [--out FILE.json]
   harmo results [--out FILE] [--limit N]
@@ -31,6 +33,8 @@ common options: --data DIR (default: data) --pieces FILE (only the pieces whose 
     and explain show them then, and bench judges them then as its second check)
   --two-bars (differences, compare-runs, inspect and the probes: judge the readings offered at the settled lag,
     as bench's second check does, and not at the end of the piece, as its main figures do)
+  --judgements DIR (table, view, judged and bench --judged: the folder of the rounds whose judges' verdicts they show,
+    tools/practical by default)
   --offer-delays (measure how soon each expert reading is first offered, which bench always does)
   --timing-tolerance QUARTERS (how far the timing equivalence looks for a shifted label)
   --detail-limit QUARTERS (the longest brief chord that the level-of-detail equivalence credits)

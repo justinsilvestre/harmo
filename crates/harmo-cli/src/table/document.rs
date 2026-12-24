@@ -2,6 +2,7 @@
 //! their places in the lists, so that a piece's reasons can be counted, compared with those of another run and laid over its
 //! score.
 
+use super::beside::BesideMoment;
 use super::words::{self, Told};
 use crate::explain::trace::words::{Music, cited_apart};
 use harmo::considered::{Considered, Step};
@@ -9,6 +10,7 @@ use harmo::heard::Heard;
 use harmo::pitch::tpc_name;
 use harmo::score::slicing::SliceNote;
 use harmo::theory::label::Label;
+use harmo_bench::judgements::Judged;
 use serde::Serialize;
 use std::collections::HashMap;
 
@@ -78,6 +80,9 @@ pub struct RowOutput {
     /// The reading that took the earlier steps, where this one is another name for its chord.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub through: Option<usize>,
+    /// The verdicts given on the reading, its chord or its key at this moment, by their places in the list of those judged.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub judged: Vec<usize>,
 }
 
 /// The table of one moment.
@@ -106,6 +111,9 @@ pub struct TableOutput {
     /// The rules that the reasons rest on, each with its source.
     pub sources: Vec<String>,
     pub reasons: Vec<ReasonOutput>,
+    /// The readings, chords and keys that blind judges were asked about in past rounds, each with their verdicts.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub judged: Vec<Judged>,
     pub moments: Vec<MomentOutput>,
 }
 
@@ -157,30 +165,42 @@ impl<'a> Tables<'a> {
             notes: vec![],
             sources: vec![],
             reasons: vec![],
+            judged: vec![],
             moments: vec![],
         };
         let (reading_places, reason_places) = (HashMap::new(), HashMap::new());
         Tables { music, output, reading_places, reason_places, note_places: HashMap::new() }
     }
 
-    /// Adds the table of the moment heard, given the readings considered there. The readings `asked` about and the experts'
-    /// have a row whatever step stopped them, right after the readings offered; the others only where an interpretation held them after the moment's slice, or
-    /// with `all`, wherever some step considered them.
+    /// Adds the table of the moment heard, given the readings considered there and what is known of it. The readings `named`
+    /// have a row whatever step stopped them, right after the readings offered; the others only where an interpretation held
+    /// them after the moment's slice, or with `all`, wherever some step considered them.
     pub fn add(
         &mut self,
         heard: &Heard,
         rows: &[Considered],
-        (asked, experts, all): (&[Label], &[Label], bool),
+        (named, known, all): (&[Label], &BesideMoment, bool),
     ) {
-        let is_named = |row: &Considered| asked.iter().chain(experts).any(|label| *label == row.reading);
+        let is_named = |row: &Considered| named.contains(&row.reading);
         let is_shown = |row: &&Considered| all || is_named(row) || row.was_held(heard.now());
         let mut shown: Vec<&Considered> = rows.iter().filter(is_shown).collect();
         shown.sort_by_key(|row| (!row.is_offered(), !row.is_offered() && !is_named(row)));
-        let shown: Vec<RowOutput> = shown.into_iter().map(|row| self.row(row, heard)).collect();
+        let judged: Vec<(usize, &Judged)> =
+            known.judged.iter().map(|judged| (self.judged(judged), judged)).collect();
+        let row = |row: &Considered| {
+            let its = judged.iter().filter(|(_, judged)| judged.is_about(&row.reading));
+            RowOutput { judged: its.map(|(place, _)| *place).collect(), ..self.row(row, heard) }
+        };
+        let shown: Vec<RowOutput> = shown.into_iter().map(row).collect();
         let others = rows.len() - shown.len() + heard.decisions(heard.now()).unentered.len();
-        let experts = experts.iter().map(|label| self.reading(label)).collect();
+        let experts = known.experts.iter().map(|label| self.reading(label)).collect();
         let (slice, until) = (heard.now(), heard.last());
         self.output.moments.push(MomentOutput { slice, until, rows: shown, experts, others });
+    }
+
+    fn judged(&mut self, judged: &Judged) -> usize {
+        self.output.judged.push(judged.clone());
+        self.output.judged.len() - 1
     }
 
     pub fn finish(self) -> TableOutput {
@@ -203,7 +223,7 @@ impl<'a> Tables<'a> {
             reasons.push(self.reason((stop.step, true, stop.why.rule(), stop.slice), told));
         }
         let through = row.through.map(|reading| self.reading(&reading));
-        RowOutput { reading: self.reading(&row.reading), rank, reasons, through }
+        RowOutput { reading: self.reading(&row.reading), rank, reasons, through, judged: vec![] }
     }
 
     fn reading(&mut self, label: &Label) -> usize {

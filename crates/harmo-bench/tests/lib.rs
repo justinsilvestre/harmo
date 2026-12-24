@@ -11,6 +11,7 @@ mod equivalence;
 mod headline;
 mod held_resolution;
 mod invariance;
+mod judgements;
 mod key_changes;
 mod labelfit;
 mod layer;

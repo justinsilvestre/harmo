@@ -11,6 +11,8 @@ export interface MomentTables {
   /** The rules that the reasons rest on, each with its source and page. */
   sources: string[];
   reasons: TableReason[];
+  /** What blind judges were asked about in past rounds, with their verdicts. */
+  judged?: Judged[];
   moments: TableMoment[];
 }
 
@@ -34,6 +36,15 @@ export interface TableReading {
 export interface TableNote {
   name: string;
   onset: number;
+}
+
+/** A reading, chord or key of one moment with the verdicts that blind judges gave on it. */
+export interface Judged {
+  time: number;
+  subject: "reading" | "chord" | "key";
+  /** The reading, chord or key as the judges were given it, such as "A: ii7". */
+  named: string;
+  judgements: { verdict: string; reason: string; by: string }[];
 }
 
 /** Why a reading passed a step, or why the step stopped it. */
@@ -60,6 +71,8 @@ export interface TableRow {
   reasons: number[];
   /** The reading that took the earlier steps, where this one is another name for its chord. */
   through?: number;
+  /** The verdicts on the reading, its chord or its key at this moment, by their places in the list of those judged. */
+  judged?: number[];
 }
 
 export interface TableMoment {
@@ -91,4 +104,14 @@ export function reasonAt(
 /** Returns the notes that a reason names. */
 export function notesOf(tables: MomentTables, reason: TableReason): TableNote[] {
   return (reason.notes ?? []).map((place) => tables.notes[place]!);
+}
+
+/** Says how many judges found a reading, or its chord or key, wrong: "judged wrong by 2 of 2". */
+export function judgedWords(judged: Judged): string {
+  const count = judged.judgements.length;
+  const wrong = judged.judgements.filter((judgement) => judgement.verdict === "wrong").length;
+  const what = judged.subject === "reading" ? "" : `${judged.subject} `;
+  return wrong === 0
+    ? `${what}judged not wrong by ${count}`
+    : `${what}judged wrong by ${wrong} of ${count}`;
 }

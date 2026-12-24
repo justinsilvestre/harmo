@@ -1,18 +1,17 @@
 //! The `table` command: for one moment of a score, a row for each reading considered and a column for each step it went
 //! through, with what stopped it; or as JSON, the tables of every moment.
 
+pub mod beside;
 pub mod document;
-pub mod experts;
 pub mod print;
 pub mod words;
 
 use crate::analyze::{ScoreSearch, search_score_with};
 use crate::args::Args;
-use crate::explain::trace::label_named;
+use crate::explain::slice_at;
 use crate::explain::trace::words::Music;
-use crate::explain::{as_figure_in_key, slice_at};
+use beside::{Beside, reading_named};
 use document::{TableOutput, Tables};
-use experts::ExpertReadings;
 use harmo::considered::considered;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
@@ -31,10 +30,10 @@ pub fn run(args: &Args) -> Result<(), String> {
         None if args.has("json") => (0..search.slices.len()).collect(),
         None => return Err("table needs a place, as MEASURE.BEAT (such as 15.2), or --json for all".into()),
     };
-    let experts = ExpertReadings::of_score(args, path, &score);
+    let beside = Beside::of_score(args, path, &score);
     let asked = readings_named(args, &search)?;
     let config = offered_by(args, &search);
-    let tables = tables((&search, &config), &score, &moments, (&asked, &experts, args.has("all")));
+    let tables = tables((&search, &config), &score, &moments, (&asked, &beside, args.has("all")));
     if args.has("json") {
         println!("{}", serde_json::to_string(&tables).map_err(|e| e.to_string())?);
         return Ok(());
@@ -57,25 +56,26 @@ pub fn offered_by(args: &Args, search: &ScoreSearch) -> OfferConfig {
     }
 }
 
-/// Returns the tables of some moments, each with a row for every reading `asked` about and every expert's reading there.
+/// Returns the tables of some moments, each with a row for every reading `asked` about, every expert's
+/// reading there and every reading that judges were asked about there.
 pub fn tables(
     (search, config): (&ScoreSearch, &OfferConfig),
     score: &Score,
     moments: &[usize],
-    (asked, experts, all): (&[Label], &ExpertReadings, bool),
+    (asked, beside, all): (&[Label], &Beside, bool),
 ) -> TableOutput {
     let music = Music { score, slices: &search.slices, offered: &[], elsewhere: &[] };
     let lag = config.offer_lag;
     let moment = |&at: &usize| {
         let heard = Heard::at(&search.analysis, &search.slices, at, lag);
-        let experts = experts.at(search.slices[at].start);
-        let named: Vec<Label> = asked.iter().chain(&experts).copied().collect();
-        (heard, considered(&heard, &search.rules, config, &named), experts)
+        let known = beside.at(search, at);
+        let named: Vec<Label> = asked.iter().copied().chain(known.readings(search)).collect();
+        (heard, considered(&heard, &search.rules, config, &named), (named, known))
     };
     let found: Vec<_> = moments.par_iter().map(moment).collect();
     let mut tables = Tables::new(music, lag);
-    for (heard, rows, experts) in &found {
-        tables.add(heard, rows, (asked, experts, all));
+    for (heard, rows, (named, known)) in &found {
+        tables.add(heard, rows, (named, known, all));
     }
     tables.finish()
 }
@@ -83,12 +83,12 @@ pub fn tables(
 /// Returns the readings that `--reading` names, written `FIGURE in KEY` or `KEY: FIGURE`.
 fn readings_named(args: &Args, search: &ScoreSearch) -> Result<Vec<Label>, String> {
     let named = |name: &String| {
-        let name = as_figure_in_key(name);
-        let key = name.rsplit_once(" in ").ok_or(format!("name the key too, as in \"{name} in C\""))?.1;
-        let default = harmo_bench::offered::lists::parse_key(key).ok_or(format!("no key is named {key}"))?;
-        let tonic = harmo::theory::chord::Chord::new(default.tonic, harmo::theory::chord::Quality::Major);
-        let default = Label::new(default, None, tonic, default.tonic);
-        label_named(&name, default, search).ok_or(format!("the vocabulary writes no reading named {name}"))
+        let name = match name.rsplit_once(" in ") {
+            Some((figure, key)) => format!("{key}: {figure}"),
+            None => name.clone(),
+        };
+        reading_named(&name, search)
+            .ok_or(format!("the vocabulary writes no reading named \"{name}\", as KEY: FIGURE"))
     };
     args.values("reading").iter().map(named).collect()
 }

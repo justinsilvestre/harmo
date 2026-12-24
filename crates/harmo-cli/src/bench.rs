@@ -109,6 +109,9 @@ pub fn run(args: &Args) -> Result<(), String> {
     report::save(&record, &path)?;
     report::save(&record, Path::new("runs/latest.json"))?;
     println!("saved {}", path.display());
+    if args.has("judged") {
+        crate::judged::print(args, &pieces, (&path.display().to_string(), &record))?;
+    }
     if let Some(frames) = args.value("frames") {
         let table = harmo_bench::frame_table::table(&pieces, &record)?;
         std::fs::write(frames, table).map_err(|e| format!("cannot write {frames}: {e}"))?;

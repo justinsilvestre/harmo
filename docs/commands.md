@@ -14,6 +14,7 @@ cargo build --release
 ./target/release/harmo labelfit                   # check every analysis's labels against the notes
 ./target/release/harmo notes score.mxl 12 14      # the notes of each slice in mm. 12-14, lowest first
 ./target/release/harmo bench --set tune --set agreement-tune --compare runs/before.json --label my-change
+./target/release/harmo judged runs/after.json      # readings that blind judges found wrong and the run still offers
 ./target/release/harmo compare-runs runs/before.json   # where the readings offered changed, helped or hurt
 ./target/release/harmo differences --set tune --set agreement-tune   # where the readings offered differ from the experts
 ./target/release/harmo rules                      # every rule, kind of memory, reader rule and offer rule
@@ -148,7 +149,7 @@ The page holds everything it needs except the music engraver: the analysis docum
 
   A `?` on a box marks a cadence or phrase ending open to interpretation. Double-outlined boxes show what the readings offered contain that the reading shown does not (`HC in G`, `end`, `G`, `→ V`).
 - **Playhead:** shows what the listener knew as the piece went on, from `slices`, `moments`, `held_starts`, `committed_keys` and the `held` lists. Click or drag on the score to move it, or use the keys below. At the end the lanes show the final reading.
-- **Table** (the button in the top bar, or `r`): the readings considered at the playhead, as [`harmo table`](#table) prints them. Pressing a cell shows its reason in full and marks in the score the notes that it names; where a note that a chord needs is silent, the marked notes are those that sound. The table uses the music up to two bars after the playhead, as its heading says.
+- **Table** (the button in the top bar, or `r`): the readings considered at the playhead, as [`harmo table`](#table) prints them. Pressing a cell shows its reason in full and marks in the score the notes that it names; where a note that a chord needs is silent, the marked notes are those that sound. The table uses the music up to two bars after the playhead, as its heading says. With `--expert`, a tag marks the expert's reading and any that past rounds' judges were asked about; pressing it shows their reasons.
 - **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says whether the span is settled, and gives the readings offered, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event so. Where the readings carry `findings` it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
 
 With the playhead on a slice, the page shows only what was known then: music after the playhead is dimmed, the Key lane shows the committed key, and no label says that it will be revised. The **Whole piece** switch shows the final reading in every lane; a chord that the listener heard otherwise has a folded corner and a dashed underline.
@@ -276,6 +277,8 @@ Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offe
 
 The readings are those offered at `settled_lag`, as `explain` shows them, or `--offer-lag` quarter notes after the moment. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, so the table and `explain --trace` can't differ.
 
+**Past judgements.** Where blind judges of past rounds were asked about a reading at the moment, the table marks it, `(judged wrong by 2 of 2)`, adds a row for it if it has none, and gives each judge's verdict and reason below. They are read from the folders of the rounds, `tools/practical`, or the folder that `--judgements DIR` names, each time the command runs, so a new round's verdicts show as soon as they are saved. A verdict on a chord or a key is given as such.
+
 | Option | Meaning |
 | --- | --- |
 | `--reading TEXT` | Adds a reading, whatever step stopped it, written `FIGURE in KEY` or `KEY: FIGURE`, and tells each of its steps in full with the rule and source. Repeatable. |
@@ -286,6 +289,7 @@ The readings are those offered at `settled_lag`, as `explain` shows them, or `--
 - `steps`: `id`, `name` and `asks` (the question).
 - `readings`: `key`, `figure`, `chord` and `notes`, the notes of the chord.
 - `reasons`: `step`, `stops` (whether it stopped the reading), `rule` (the name of the rule that decided, the same wherever it decides), `short`, `says`, `source`, the `slice` at which it was decided, `notes` (the notes it names) and `silent` (the notes that would have to sound and do not).
+- `judged`: what the judges of past rounds were asked about, with `subject` (`reading`, `chord` or `key`), `named` and `judgements` (`verdict`, `reason` and `by`, the judge's file). A row names those about its reading, chord or key in its own `judged`.
 - `moments`: `slice`, `until` (the slice at which its readings are offered), `rows` (`reading`, `rank` where it is offered, `reasons` in the order of the steps, and `through`, the reading that took the earlier steps), `experts` (their readings) and `others` (how many readings stopped at the moment itself and are left out).
 
 So a count of readings by the step that let them in, a comparison of two runs with different `--params`, or a map of the reasons over a score needs only this file. In code, `harmo::considered::considered` returns the same rows with the reasons as the steps gave them.
@@ -355,6 +359,7 @@ It takes the options and settings of [Options and settings](#options-and-setting
 | `--beside FILE` | A reference run, such as one of another engine, whose [order figures](measures.md#order-figures) are printed beside this run's, over the pieces both hold, with no interval or verdict; beside acceptable within the first k ranks, its readings are counted at the numbers of readings that this run's ranks hold ([measures.md](measures.md#beside)). Where it records no ranks, a line says how its lists are read: as ordered by score, each reading in a rank of its own, or as in no order, all the readings of a moment in one rank ([measures.md](measures.md#order-figures)). |
 | `--cadences` | Also scores cadences, phrase endings and key changes (below). |
 | `--detail` | Prints the full report in place of the summary. |
+| `--judged` | Prints after the report what [`harmo judged`](#judged) prints of the run. |
 | `--frames FILE.tsv` | Writes one row for each stretch of labelled frames where the labels and readings stay the same, for tallies by the expert's label. |
 | `--limit N` | Loads the first N pieces. |
 
@@ -412,6 +417,27 @@ Each has a 95% interval from resampling the pieces and, with `--compare`, its ch
 ### How the readings offered are chosen
 
 The readings offered at a moment are those that the listener's states held at its slice give it, on a way the music went on to a state held at the report point, where the notes heard by then bear them out, each open question answered both ways ([search.md](search.md); decisions 1, 24 and 31 of [the listener-state design](design/listener-state.md)). No count limits them, but those that cost more to believe than the cheapest one by more than a change of key are left out ([design](design/listener-state.md#the-readings-too-costly-to-offer)). One offer rule, `offer.common_chord_before_sign`, adds the new key for a chord named in the key held before the sign of the key its interpretation turns to. The same readings are offered in `bench`, in the documents of `analyze` and `view`, and in `explain`.
+
+## judged
+
+Lists the readings that blind judges of past rounds found wrong and a saved run still offers, by how they differ from the main expert's label.
+
+```sh
+harmo judged [RUN.json] [--two-bars] [--piece TEXT] [--kind TEXT] [--limit N] [--json] [--judgements DIR]
+```
+
+`RUN` is `runs/latest.json` unless given. It first counts the readings, chords and keys judged, by whether every judge, some or none found them wrong, and whether the run offers them at the moment judged. Then come those that every judge found wrong and the run still offers, in groups by kind of difference, the largest first, each with a judge's reason and the `harmo table` command that shows how it came to be offered. A chord or key counts as offered where some reading offered has it.
+
+The list is for finding what the readings of a group share, not for mending them one by one: a verdict is one judge's, on one moment, and a change is kept only by [the checks](measures.md#keeping-a-change).
+
+| Option | Meaning |
+| --- | --- |
+| `--two-bars` | Takes the readings offered two bars after each moment in place of those at the end of the piece. |
+| `--piece TEXT`, `--kind TEXT` | Keeps the pieces whose ids, or the groups whose names, contain the text. |
+| `--limit N` | Readings listed in each group (default 5). |
+| `--json` | One JSON object for each reading judged: its piece, place, name, verdicts with reasons, `found`, `kind` and the reading `offered`, or `null`. |
+
+The verdicts are read from the folders of `tools/practical` by `harmo_bench::judgements`: a file whose entries name a piece describes places, one whose entries give a verdict without a piece holds a judge's, and a verdict belongs to the place of its name in the nearest folder above it. Verdicts on cadences and phrase endings are left out.
 
 ## compare-runs
 

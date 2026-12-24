@@ -6,6 +6,7 @@ import {
   type TableNote,
   type TableReason,
   type TableRow,
+  judgedWords,
   notesOf,
   reasonAt,
 } from "./momentTable";
@@ -78,10 +79,36 @@ function rowView(
   const look = [row.rank ? "offered" : "stopped", isExpert ? "expert" : ""].filter(Boolean);
   return el("tr", look.join(" "), [
     el("td", "rank", row.rank ? String(row.rank) : ""),
-    el("th", "", [name, isExpert ? el("span", "tag", "expert") : null], { scope: "row" }),
+    el(
+      "th",
+      "",
+      [
+        name,
+        isExpert ? el("span", "tag", "expert") : null,
+        ...judgedTags(tables, row, context.said),
+      ],
+      { scope: "row" },
+    ),
     el("td", "table-chord", noteWords(reading.notes).replaceAll(" ", "–")),
     ...cells,
   ]);
+}
+
+/** Tags a reading with what past rounds' judges found, and gives their reasons when a tag is pressed. */
+function judgedTags(tables: MomentTables, row: TableRow, said: HTMLElement): HTMLElement[] {
+  return (row.judged ?? []).map((place) => {
+    const judged = tables.judged![place]!;
+    const words = judgedWords(judged);
+    const isWrong = judged.judgements.every((judgement) => judgement.verdict === "wrong");
+    const tag = el("button", isWrong ? "tag judged-wrong" : "tag", words, { type: "button" });
+    tag.addEventListener("click", () =>
+      said.replaceChildren(
+        el("b", "", `${judged.named}, ${words}: `),
+        judged.judgements.map(({ verdict, reason }) => `${verdict}: ${reason}`).join(" / "),
+      ),
+    );
+    return tag;
+  });
 }
 
 /** Says once in a row that another reading took the steps before. */

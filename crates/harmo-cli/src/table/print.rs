@@ -5,6 +5,7 @@ use crate::explain::trace::words::Music;
 use harmo::score::model::Score;
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
+use harmo_bench::judgements::{Judged, Subject};
 
 /// The mark of a step passed.
 const PASSED: &str = "✓";
@@ -34,6 +35,35 @@ pub fn print(tables: &TableOutput, (score, slices): (&Score, &[Slice]), asked: &
         };
         println!("\n{}:", name(tables, row.reading));
         told.iter().for_each(|&place| println!("- {}", in_full(tables, &tables.reasons[place])));
+    }
+    print_judged(tables);
+}
+
+/// Prints what past rounds' judges said of the readings of the moment.
+fn print_judged(tables: &TableOutput) {
+    if tables.judged.is_empty() {
+        return;
+    }
+    println!("\nJudged blind in past rounds:");
+    for judged in &tables.judged {
+        let what = match judged.subject {
+            Subject::Reading => "",
+            Subject::Chord => "the chord ",
+            Subject::Key => "the key ",
+        };
+        println!("- {what}{}: {}", judged.named, judged_words(judged));
+        for judgement in &judged.judgements {
+            println!("    {}: {} [{}]", judgement.verdict, judgement.reason, judgement.by);
+        }
+    }
+}
+
+/// How many of its judges found a reading wrong: "judged wrong by 2 of 2".
+fn judged_words(judged: &Judged) -> String {
+    let count = judged.judgements.len();
+    match judged.count_wrong() {
+        0 => format!("judged not wrong by {count}"),
+        wrong => format!("judged wrong by {wrong} of {count}"),
     }
 }
 
@@ -66,7 +96,10 @@ fn lines(tables: &TableOutput, moment: &MomentOutput) -> Vec<String> {
 }
 
 fn cells(tables: &TableOutput, row: &RowOutput, is_expert: bool) -> Vec<String> {
-    let mark = if is_expert { " (expert)" } else { "" };
+    let judged = row.judged.iter().map(|&place| &tables.judged[place]);
+    let of_reading = judged.filter(|judged| judged.subject == Subject::Reading).map(judged_words);
+    let marks: Vec<String> = is_expert.then(|| "expert".to_string()).into_iter().chain(of_reading).collect();
+    let mark = if marks.is_empty() { String::new() } else { format!(" ({})", marks.join("; ")) };
     let rank = row.rank.map_or("-".to_string(), |rank| rank.to_string());
     let chord = tables.readings[row.reading].notes.replace(' ', "–");
     let mut cells = vec![rank, format!("{}{mark}", name(tables, row.reading)), chord];

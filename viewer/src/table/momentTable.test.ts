@@ -1,5 +1,12 @@
 import { expect, test } from "vitest";
-import { type MomentTables, notesOf, readMomentTables, reasonAt } from "./momentTable";
+import {
+  type Judged,
+  type MomentTables,
+  judgedWords,
+  notesOf,
+  readMomentTables,
+  reasonAt,
+} from "./momentTable";
 
 const tables: MomentTables = {
   steps: [
@@ -45,4 +52,15 @@ test("a row has no reason at a step that it did not reach", () => {
 
 test("a reason names its notes by their places in the list", () => {
   expect(notesOf(tables, tables.reasons[1]!)).toEqual([{ name: "B2", onset: 13 }]);
+});
+
+test("a reading that one of two judges found wrong says so", () => {
+  const judgement = (verdict: string) => ({ verdict, reason: "", by: "" });
+  const judged: Judged = {
+    time: 13,
+    subject: "reading",
+    named: "A: ii7",
+    judgements: [judgement("wrong"), judgement("plausible")],
+  };
+  expect(judgedWords(judged)).toBe("judged wrong by 1 of 2");
 });

@@ -19,6 +19,7 @@ use crate::offers::offer::pool::reasons::Offered;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::{LetIn, NotOffered};
+use crate::offers::order::cost::Affordable;
 use crate::offers::order::tied_groups;
 use crate::rules::chord::proposal::Unproposed;
 use crate::theory::label::Label;
@@ -194,14 +195,11 @@ fn row_of(path: &Path, reading: Label, after: Vec<Passed>, stopped: Option<Stop>
 /// Returns the readings offered, in their order.
 fn offered(heard: &Heard, offering: &Offering, paths: &[Path]) -> Vec<Considered> {
     let labels: Vec<Label> = offering.offered.iter().map(|(given, _)| given.label()).collect();
-    let ranks = tied_groups(heard, &labels);
-    let each = offering.offered.iter().zip(ranks);
-    let row = |((given, affordable), group): (&(Given, _), usize)| {
-        let affordable: &crate::offers::order::cost::Affordable = affordable;
+    let row = |((given, affordable), group): (&(Given, Affordable), usize)| {
         let offered = Passed::Offered { rank: group + 1, why: given.why(), more: affordable.more };
         given_row(heard, given, paths, (Some(offered), None))
     };
-    each.map(row).collect()
+    offering.offered.iter().zip(tied_groups(heard, &labels)).map(row).collect()
 }
 
 fn too_costly(heard: &Heard, offering: &Offering, paths: &[Path]) -> Vec<Considered> {

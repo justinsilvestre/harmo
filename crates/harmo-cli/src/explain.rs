@@ -195,7 +195,7 @@ fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
 
 /// Returns a reading named as the bench and its samples write it, `KEY: FIGURE`, as `FIGURE in KEY`; any other
 /// name as it is.
-pub fn as_figure_in_key(name: &str) -> String {
+fn as_figure_in_key(name: &str) -> String {
     match name.split_once(": ") {
         Some((key, figure)) => format!("{figure} in {key}"),
         None => name.to_string(),

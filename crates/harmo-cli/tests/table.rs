@@ -7,8 +7,8 @@ use harmo::theory::label::Label;
 use harmo_cli::analyze::ScoreSearch;
 use harmo_cli::args::Args;
 use harmo_cli::explain::trace::{Trace, label_named};
+use harmo_cli::table::beside::Beside;
 use harmo_cli::table::document::{ReasonOutput, RowOutput, TableOutput};
-use harmo_cli::table::experts::ExpertReadings;
 use harmo_cli::table::{offered_by, search_recording, tables};
 use std::path::Path;
 
@@ -22,7 +22,7 @@ fn tabled(fixture: &str, asked: &[Label]) -> (Score, ScoreSearch, TableOutput) {
     let mut search = search_recording(&args(), &score).unwrap();
     search.config.offers = offered_by(&args(), &search);
     let moments: Vec<usize> = (0..search.slices.len()).collect();
-    let named = (asked, &ExpertReadings::default(), false);
+    let named = (asked, &Beside::default(), false);
     let table = tables((&search, &search.config.offers), &score, &moments, named);
     (score, search, table)
 }
