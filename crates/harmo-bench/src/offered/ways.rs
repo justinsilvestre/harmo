@@ -207,19 +207,46 @@ fn applies_to(label: &Label, key: Key) -> bool {
     label.key != key && label.tonicized.is_some_and(|t| t.tonic == key.tonic)
 }
 
-/// Returns the label at an address of its own, the same each time. Runs hold their labels by address, since millions of runs are
-/// held for some pieces; each label is kept for good, and there are only some thousands.
-fn kept_label(label: Label) -> &'static Label {
-    thread_local! {
-        static KEPT: RefCell<FastHashSet<&'static Label>> = RefCell::default();
-    }
-    KEPT.with_borrow_mut(|kept| {
-        kept.get(&label).copied().unwrap_or_else(|| {
-            let label: &'static Label = Box::leak(Box::new(label));
-            kept.insert(label);
-            label
+/// A label kept at an address of its own, the same each time, so that two are told apart by their addresses: labels are compared
+/// and held by the million in some pieces, and there are only some thousands. Each is kept for good.
+#[derive(Clone, Copy, Debug)]
+struct KeptLabel(&'static Label);
+
+impl KeptLabel {
+    fn new(label: Label) -> KeptLabel {
+        thread_local! {
+            static KEPT: RefCell<FastHashSet<&'static Label>> = RefCell::default();
+        }
+        KEPT.with_borrow_mut(|kept| {
+            KeptLabel(kept.get(&label).copied().unwrap_or_else(|| {
+                let label: &'static Label = Box::leak(Box::new(label));
+                kept.insert(label);
+                label
+            }))
         })
-    })
+    }
+}
+
+impl std::ops::Deref for KeptLabel {
+    type Target = Label;
+
+    fn deref(&self) -> &Label {
+        self.0
+    }
+}
+
+impl PartialEq for KeptLabel {
+    fn eq(&self, other: &KeptLabel) -> bool {
+        std::ptr::eq(self.0, other.0)
+    }
+}
+
+impl Eq for KeptLabel {}
+
+impl std::hash::Hash for KeptLabel {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        std::ptr::hash(self.0, state);
+    }
 }
 
 /// Which side of a chord is looked at.
@@ -236,7 +263,7 @@ use Direction::{After, Before};
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 struct Run {
     hypothesis: KeyHypothesisId,
-    label: &'static Label,
+    label: KeptLabel,
     is_empty: bool,
 }
 
@@ -288,7 +315,7 @@ type Answer = Option<(usize, Exit)>;
 /// where it ends, so on the side after it the ways that name it otherwise are told apart.
 #[derive(Clone, PartialEq, Debug)]
 struct Side {
-    label: Label,
+    label: KeptLabel,
     is_empty: bool,
     /// Where the first way leaves the run.
     first: Exit,
@@ -321,24 +348,12 @@ impl Side {
         beyond: Option<&Side>,
         (asked, of): ((&[Question], Direction), &Asked),
     ) {
-        let (label, direction) = (run.label, asked.1);
-        let is_over_bass = of.sounds.lowest.get(near) == Some(&Some(pitch_class(self.label.bass())));
-        // The label offered may name the chord in the key of what follows, though the hypothesis names it in another.
-        let in_key = Label::new(label.key, label.tonicized, self.label.chord(), self.label.bass());
-        let self_label = self.label;
-        let is_dominant = |label: &Label| is_dominant_of(label, &in_key);
-        let has_dominant = |labels: &&[Option<Label>]| {
-            labels.get(near).copied().flatten().is_some_and(|label| is_dominant(&label))
-        };
-        let is_six_four = self.label.inversion == 2
+        let (label, direction, chord) = (run.label, asked.1, self.label);
+        let is_over_bass = of.sounds.lowest.get(near) == Some(&Some(pitch_class(chord.bass())));
+        let is_six_four = chord.inversion == 2
             && match direction {
-                Before => pitch_class(label.root) != pitch_class(self.label.bass()),
-                After => {
-                    is_over_bass
-                        && is_tonic_six_four(&in_key)
-                        && is_dominant(label)
-                        && of.experts.iter().any(has_dominant)
-                }
+                Before => pitch_class(label.root) != pitch_class(chord.bass()),
+                After => is_over_bass && goes_to_dominant(&chord, (&label, near), of),
             };
         let exit = Exit { far: near, next: Some(run) };
         let further = |index: usize| beyond.and_then(|side| side.answers[index]).map(|(at, _)| at);
@@ -348,24 +363,24 @@ impl Side {
                 Question::OverBass => is_over_bass.then_some(near),
                 Question::SixFour => is_six_four.then_some(near),
                 Question::Entered(key) => {
-                    let in_key = Label::new(label.key, None, self_label.chord(), self_label.bass());
-                    is_entered(label, &in_key, *key).then_some(near)
+                    let in_key = || Label::new(label.key, None, chord.chord(), chord.bass());
+                    (label.tonicized == Some(*key) && is_entered(&label, &in_key(), *key)).then_some(near)
                 }
                 _ if run.is_empty => further(index),
-                Question::Applied(key) if applies_to(label, *key) => {
+                Question::Applied(key) if applies_to(&label, *key) => {
                     Some(if direction == After { near } else { near - 1 })
                 }
                 Question::Applied(_) => further(index),
                 Question::Changes(change) => {
                     let (now, goal) = change.keys(direction);
-                    let goes_on = label.key == now && change.is_common(label);
+                    let goes_on = label.key == now && change.is_common(&label);
                     if label.key == goal { Some(near) } else { further(index).filter(|_| goes_on) }
                 }
                 Question::Stays(change) => {
                     let (_, key) = change.keys(direction);
                     let in_key = if direction == After { 2 * near + 1 } else { 2 * near - 1 };
                     Some(match label.key == key {
-                        true if change.is_common(label) => further(index).unwrap_or(in_key),
+                        true if change.is_common(&label) => further(index).unwrap_or(in_key),
                         true => in_key,
                         false => 2 * near,
                     })
@@ -376,12 +391,22 @@ impl Side {
     }
 }
 
+/// Reports whether a six-four goes on at the frame to `next`, the dominant over the same bass, where an expert has the dominant.
+/// The label offered may name the chord in the key of what follows, though the hypothesis names it in another.
+fn goes_to_dominant(chord: &Label, (next, frame): (&Label, usize), asked: &Asked) -> bool {
+    let six_four = Label::new(next.key, next.tonicized, chord.chord(), chord.bass());
+    let has_dominant = |labels: &&[Option<Label>]| {
+        labels.get(frame).copied().flatten().is_some_and(|label| is_dominant_of(&label, &six_four))
+    };
+    is_tonic_six_four(&six_four) && is_dominant_of(next, &six_four) && asked.experts.iter().any(has_dominant)
+}
+
 /// A place where the chord of a hypothesis may end on one side, with the label it has there and the runs that may stand next,
 /// those too short to fill a frame passed over: the first with each label that a verdict may ask for (`Ways::is_asked`).
 #[derive(Clone, PartialEq, Debug)]
 struct End {
     far: usize,
-    label: Label,
+    label: KeptLabel,
     next: Vec<Run>,
 }
 
@@ -438,7 +463,7 @@ pub struct Kept {
     /// Before and after the moment.
     found: [Found; 2],
     /// The chord and the label of the segment that each hypothesis met ends in.
-    segments: FastHashMap<KeyHypothesisId, (Chord, Label)>,
+    segments: FastHashMap<KeyHypothesisId, (Chord, KeptLabel)>,
     /// In how many frames before each frame of the piece each pitch class sounds.
     sounded: Vec<[u32; 12]>,
 }
@@ -513,6 +538,7 @@ impl<'a> Ways<'a> {
     /// names the chord so, or on every way where it names it so on none, as with an answer to an open question.
     /// Neither they nor their order depend on the order of `givers`.
     pub fn paths(&mut self, givers: &[KeyHypothesisId], label: Label) -> Vec<Path> {
+        let kept = KeptLabel::new(label);
         let mut givers = givers.to_vec();
         givers.sort_unstable_by_key(|giver| giver.0);
         givers.dedup();
@@ -523,8 +549,8 @@ impl<'a> Ways<'a> {
         let mut lasting: Vec<(Extent, [Way; 2])> = Vec::new();
         let mut extents: FastHashSet<(usize, usize)> = FastHashSet::default();
         for giver in givers {
-            let ends = [Before, After].map(|direction| self.ends_as(giver, label, direction));
-            self.relations(giver, label, [&ends[0], &ends[1]], &mut |relation, distance, ways| match related
+            let ends = [Before, After].map(|direction| self.ends_as(giver, kept, direction));
+            self.relations(giver, kept, [&ends[0], &ends[1]], &mut |relation, distance, ways| match related
                 .iter_mut()
                 .find(|(other, _, _)| *other == relation)
             {
@@ -533,7 +559,7 @@ impl<'a> Ways<'a> {
                 None => related.push((relation, distance, ways)),
             });
             let [starts, stops] = [Before, After]
-                .map(|direction| self.lasts(giver, label, (&ends[direction as usize], direction)));
+                .map(|direction| self.lasts(giver, kept, (&ends[direction as usize], direction)));
             for &(start, before) in &starts {
                 for &(stop, after) in &stops {
                     if extents.insert((start, stop)) {
@@ -561,7 +587,7 @@ impl<'a> Ways<'a> {
 
     /// Returns the places where the chord that `giver` holds at the moment may end on one side: after the moment only those of
     /// the ways on which it is named as `label`, where it is so named on some.
-    fn ends_as(&mut self, giver: KeyHypothesisId, label: Label, direction: Direction) -> Vec<End> {
+    fn ends_as(&mut self, giver: KeyHypothesisId, label: KeptLabel, direction: Direction) -> Vec<End> {
         let mut ends = self.ends(giver, self.heard.now(), direction).to_vec();
         if direction == After && ends.iter().any(|end| end.label == label) {
             ends.retain(|end| end.label == label);
@@ -573,11 +599,11 @@ impl<'a> Ways<'a> {
         let is_asked = is_dominant_pair(&named, &label) && !is_tonic_six_four(&label) && !is_tonic;
         if chord != label.chord() && !is_asked {
             for end in &mut ends {
-                let mut met: Vec<Label> = Vec::new();
+                let mut met: Vec<KeptLabel> = Vec::new();
                 end.next = self.runs_next((giver, direction), end, &|_| true);
                 end.next.retain(|run| {
-                    !met.contains(run.label) && {
-                        met.push(*run.label);
+                    !met.contains(&run.label) && {
+                        met.push(run.label);
                         true
                     }
                 });
@@ -591,19 +617,19 @@ impl<'a> Ways<'a> {
     fn lasts(
         &mut self,
         giver: KeyHypothesisId,
-        label: Label,
+        label: KeptLabel,
         (ends, direction): (&[End], Direction),
     ) -> Vec<(usize, Way)> {
         let mut lasts: Vec<(usize, Way)> = Vec::new();
         for end in ends {
-            let other = end.next.iter().find(|run| *run.label != label);
+            let other = end.next.iter().find(|run| run.label != label);
             if other.is_some() || end.next.is_empty() {
                 lasts.push((end.far, (Exit { far: end.far, next: other.copied() }, Toward::Any)));
             }
-            if !end.next.iter().any(|run| *run.label == label) || self.asked.is_beyond(end.far, direction) {
+            if !end.next.iter().any(|run| run.label == label) || self.asked.is_beyond(end.far, direction) {
                 continue;
             }
-            for run in self.runs_next((giver, direction), end, &|run| *run.label == label) {
+            for run in self.runs_next((giver, direction), end, &|run| run.label == label) {
                 let at = self.heard.slice_of(run.hypothesis);
                 for further in self.ends(run.hypothesis, at, direction).iter().filter(|e| e.label == label) {
                     let far = further.far;
@@ -622,7 +648,7 @@ impl<'a> Ways<'a> {
     fn relations(
         &mut self,
         giver: KeyHypothesisId,
-        label: Label,
+        label: KeptLabel,
         [before, after]: [&[End]; 2],
         add: &mut dyn FnMut(Relation, usize, [Way; 2]),
     ) {
@@ -637,11 +663,11 @@ impl<'a> Ways<'a> {
         if is_tonic_six_four(&label) {
             let is_on_dominant = |before: &Label| pitch_class(before.root) == pitch_class(label.bass());
             let approach = before.iter().find_map(|end| {
-                let next = end.next.iter().find(|next| !is_on_dominant(next.label));
+                let next = end.next.iter().find(|next| !is_on_dominant(&next.label));
                 (next.is_some() || end.next.is_empty()).then(|| to(end, next))
             });
             for end in after {
-                let resolution = end.next.iter().find(|next| is_dominant_of(next.label, &label));
+                let resolution = end.next.iter().find(|next| is_dominant_of(&next.label, &label));
                 if let Some((approach, resolution)) = approach.zip(resolution) {
                     add(Relation::SixFour(end.far), 0, [approach, to(end, Some(resolution))]);
                 }
@@ -657,9 +683,9 @@ impl<'a> Ways<'a> {
                 let states = |around: &Label| {
                     is_same_but_inversion(around, expert) && is_supported(&label, around, sounding)
                 };
-                let around = b.next.iter().filter(|before| states(before.label));
+                let around = b.next.iter().filter(|before| states(&before.label));
                 let mut around = around.flat_map(|x| a.next.iter().map(move |y| (x, y)));
-                if let Some((x, y)) = around.find(|(x, y)| is_embellishing(&label, x.label, y.label)) {
+                if let Some((x, y)) = around.find(|(x, y)| is_embellishing(&label, &x.label, &y.label)) {
                     add(Relation::Brief(index, (b.far, a.far)), 0, [to(b, Some(x)), to(a, Some(y))]);
                 }
             }
@@ -679,7 +705,7 @@ impl<'a> Ways<'a> {
         for (index, &key) in asked.keys.iter().enumerate().filter(|(_, key)| label.key != **key) {
             // The tonic of the key that the chord before it tonicizes.
             let entered = before.iter().find_map(|end| {
-                let next = end.next.iter().find(|before| is_entered(before.label, &label, key))?;
+                let next = end.next.iter().find(|before| is_entered(&before.label, &label, key))?;
                 Some(to(end, Some(next)))
             });
             if let Some(entered) = entered {
@@ -761,11 +787,11 @@ impl<'a> Ways<'a> {
         let at = self.heard.slice_of(run.hypothesis);
         if let Toward::End(far) = toward {
             let ends = self.ends(run.hypothesis, at, direction);
-            let end = ends.iter().find(|end| (end.far, end.label) == (far, *run.label));
+            let end = ends.iter().find(|end| (end.far, end.label) == (far, run.label));
             return Exit { far, next: end.and_then(|end| end.next.first().copied()) };
         }
         let sides = self.sides(run.hypothesis, at, direction);
-        let side = sides.iter().find(|side| (side.label, side.is_empty) == (*run.label, run.is_empty));
+        let side = sides.iter().find(|side| (side.label, side.is_empty) == (run.label, run.is_empty));
         let side = side.expect("a run found on a way");
         let best = match toward {
             Toward::Answer(index) => side.answers[index].map(|(_, exit)| exit),
@@ -774,10 +800,10 @@ impl<'a> Ways<'a> {
         best.unwrap_or(side.first)
     }
 
-    fn segment(&mut self, hypothesis: KeyHypothesisId) -> (Chord, Label) {
+    fn segment(&mut self, hypothesis: KeyHypothesisId) -> (Chord, KeptLabel) {
         *self.kept.segments.entry(hypothesis).or_insert_with(|| {
             let segment = self.heard.segment(hypothesis);
-            (segment.heard.chord, segment.label())
+            (segment.heard.chord, KeptLabel::new(segment.label()))
         })
     }
 
@@ -872,7 +898,7 @@ impl<'a> Ways<'a> {
         }
         let mut read: Vec<Rc<[End]>> = Vec::new();
         let mut ends: Vec<End> = Vec::new();
-        let mut add = |(far, label): (usize, Label), next: &[Run]| {
+        let mut add = |(far, label): (usize, KeptLabel), next: &[Run]| {
             let index =
                 ends.iter().position(|end| (end.far, end.label) == (far, label)).unwrap_or_else(|| {
                     ends.push(End { far, label, next: Vec::new() });
@@ -880,10 +906,13 @@ impl<'a> Ways<'a> {
                 });
             let all = &mut ends[index].next;
             for run in next {
-                let is_asked = all.len() < 2
-                    || far.abs_diff(inner) <= brief
-                    || is_asked_next((chord, label), all, run, direction);
-                if is_asked && !all.iter().any(|other| other.label == run.label) {
+                let is_new = !all.iter().any(|other| other.label == run.label);
+                let is_asked = || {
+                    all.len() < 2
+                        || far.abs_diff(inner) <= brief
+                        || is_asked_next((chord, label), all, run, direction)
+                };
+                if is_new && is_asked() {
                     all.push(*run);
                 }
             }
@@ -906,7 +935,7 @@ impl<'a> Ways<'a> {
                     continue;
                 }
                 for end in self.ends(other, there, direction).iter() {
-                    if (end.far, end.label) == (near, *run.label) {
+                    if (end.far, end.label) == (near, run.label) {
                         add((near, label), &end.next);
                     }
                 }
@@ -964,7 +993,7 @@ impl<'a> Ways<'a> {
         near: usize,
         direction: Direction,
     ) -> Vec<Run> {
-        let run = |label: Label, is_empty: bool| Run { hypothesis, label: kept_label(label), is_empty };
+        let run = |label: KeptLabel, is_empty: bool| Run { hypothesis, label, is_empty };
         if !self.is_beyond_kept(near, direction) {
             let sides = self.sides(hypothesis, at, direction);
             return sides.iter().map(|side| run(side.label, side.is_empty)).collect();
@@ -974,7 +1003,7 @@ impl<'a> Ways<'a> {
         }
         let mut runs: Vec<Run> = Vec::new();
         for end in self.futures.chord_ends(&self.heard, hypothesis) {
-            add_new(&mut runs, Some(run(end.label, false)));
+            add_new(&mut runs, Some(run(KeptLabel::new(end.label), false)));
         }
         runs
     }
@@ -1040,10 +1069,10 @@ fn is_named_alike(a: &Label, b: &Label) -> bool {
 /// Reports whether a verdict may ask for `run` next to a chord whatever its length, besides that some label stands there:
 /// a run that may be named alike; before the moment one that tonicizes the chord's root; and next to a
 /// six-four a dominant that it may resolve to, or a chord before it that is no dominant, where `next` has none.
-fn is_asked_next((chord, label): (Chord, Label), next: &[Run], run: &Run, direction: Direction) -> bool {
+fn is_asked_next((chord, label): (Chord, KeptLabel), next: &[Run], run: &Run, direction: Direction) -> bool {
     let root = pitch_class(run.label.root);
     let is_off_dominant = |run: &Run| pitch_class(run.label.root) != pitch_class(label.bass());
-    is_named_alike(run.label, &label)
+    is_named_alike(&run.label, &label)
         || match direction {
             Before => {
                 run.label.tonicized.is_some_and(|key| pitch_class(key.tonic) == pitch_class(chord.root))
@@ -1056,7 +1085,7 @@ fn is_asked_next((chord, label): (Chord, Label), next: &[Run], run: &Run, direct
 /// Returns the one of `sides` with the label, empty or not, which is added, with no answers, where there is none.
 fn side_at<'s>(
     sides: &'s mut Vec<Side>,
-    (label, is_empty): (Label, bool),
+    (label, is_empty): (KeptLabel, bool),
     first: Exit,
     questions: &[Question],
 ) -> &'s mut Side {
