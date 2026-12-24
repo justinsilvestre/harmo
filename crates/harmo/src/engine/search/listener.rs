@@ -98,6 +98,7 @@ pub fn hold(
     chord_census::report(pending, moment, &for_states);
     let states = for_states.len();
     let (mut keys, mut pasts) = (Vec::with_capacity(held.len()), Vec::with_capacity(held.len()));
+    let held = held.with_reasons(|h, stands| (stated.as_slice()[h.stated].1, stands));
     let kept = held.map(|h| {
         keys.push(h.state.keys_now());
         pasts.push(h.pasts);

@@ -110,9 +110,8 @@ impl<'a> OpeningTests<'a> {
 
     /// Drops the opening readings that the slice's notes or a sign of another key rule out, and marks those kept whose
     /// key is settled as opening readings no longer.
-    pub fn rule_out<K>(&self, stated: Kept<Stated, K>) -> Decided<Stated, InOpening, OutOfOpening> {
-        let stated = stated.into_items().into_iter().map(|(stated, _)| stated);
-        let mut decided = Decided::each(stated, |s| self.test(&s.1.0.play));
+    pub fn rule_out<K>(&self, stated: Kept<Stated, K>) -> Decided<Stated, (K, InOpening), OutOfOpening> {
+        let mut decided = stated.then(|s| self.test(&s.1.0.play), None);
         for ((_, (state, before)), _) in decided.kept.as_mut_slice() {
             state.play.opening &= !self.is_settled(state.play.established);
             before.opening &= !self.is_settled(before.established);

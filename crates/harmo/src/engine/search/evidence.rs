@@ -4,8 +4,9 @@
 
 use crate::engine::chord::listening::ChordListening;
 use crate::engine::decision::{Decided, Reason};
+use crate::engine::layers::reasons::Began;
 use crate::engine::moment::Moment;
-use crate::engine::search::listener::chord::{ChordsHeard, Enters, NoEntry, all_ruling_segment};
+use crate::engine::search::listener::chord::{ChordsHeard, NoEntry, all_ruling_segment};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::rules::chord::condition::RuledBy;
 
@@ -15,9 +16,19 @@ pub enum Fits {
     /// It goes on with its chord, which the notes do not rule out.
     GoesOn,
     /// Its new chord enters.
-    Enters(Enters),
+    Begins(Began),
     /// The notes fit no chord that any hypothesis holds or could hear begin, so it goes on with the chord it holds.
     NothingFits,
+}
+
+impl Fits {
+    /// Why its chord began, where it began at the slice.
+    pub fn began(self) -> Option<Began> {
+        match self {
+            Fits::Begins(began) => Some(began),
+            Fits::GoesOn | Fits::NothingFits => None,
+        }
+    }
 }
 
 /// Why a hypothesis proposed is dropped by its chord.
@@ -44,16 +55,18 @@ pub type ByEvidence = Decided<PendingKeyHypothesis, Fits, Contradicted>;
 /// Keeps every pending hypothesis whose chord the listener state's chord conditions (`heard`) do not rule out
 /// and that opens no new chord where the notes do not point away from the chord held.
 pub fn hold_by_evidence(pending: &mut Pending, moment: &Moment, heard: &ChordsHeard) -> ByEvidence {
+    let mut why_opened = pending.why_opened();
     let decided = Decided::each(pending.key.hypotheses.iter().copied(), |h| {
+        let opened = why_opened.next().flatten();
         if let Some(by) = heard.ruled[h.reads.0 as usize] {
             return Err(Contradicted::Ruled(by));
         }
-        let segment = &pending.chord.get(h.reads).unit;
-        if (segment.start as usize) < moment.index {
-            return Ok(Fits::GoesOn);
-        }
-        heard.enters(moment, h, segment.chord).map(Fits::Enters).map_err(Contradicted::NoEntry)
+        let Some((by, opens)) = opened else { return Ok(Fits::GoesOn) };
+        let chord = pending.chord.get(h.reads).unit.chord;
+        let enters = heard.enters(moment, h, chord).map_err(Contradicted::NoEntry)?;
+        Ok(Fits::Begins(Began { by, opens, enters }))
     });
+    drop(why_opened);
     let decided = match decided.kept.is_empty() {
         true => go_on(decided, pending, moment),
         false => decided,

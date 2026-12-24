@@ -1,6 +1,7 @@
 use harmo::engine::decision::Reason;
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
+use harmo::engine::search::listener::keys::NamedIn;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offer::pool::OfferPool;
@@ -42,4 +43,27 @@ fn a_reading_offered_gives_why_from_each_hypothesis_it_is_offered_from() {
         }
     }
     assert!(rules_seen.contains("pool.borne_out") && rules_seen.contains("open.dominant"), "{rules_seen:?}");
+}
+
+/// The history that a reading is offered from has why its chord was let in, at the slice where that history begins it or names
+/// it so.
+#[test]
+fn a_reading_offered_gives_why_its_chord_was_let_in() {
+    let score = read_score(Path::new("../../tests/fixtures/modulation.musicxml")).unwrap();
+    let slices = slice_score(&score);
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
+    let config = OfferConfig::default().settled();
+    let analysis = analyze(&slices, &rules, &config.engine);
+    let layers = &analysis.layers;
+    for at in 0..slices.len() {
+        for (given, _) in offered_given_at(&analysis, &slices, at, &config) {
+            for &(giver, _) in given.from() {
+                let let_in = layers.let_in(giver);
+                let start = layers.segment(giver).heard.start as usize;
+                let begins = layers.key.ranking(start).unwrap().iter().any(|h| h == let_in.at);
+                assert_eq!(begins, let_in.named != NamedIn::BroughtIn, "slice {at}: {let_in:?}");
+                assert!(!rules.chord.ids_of(let_in.began.by).is_empty(), "slice {at}: {let_in:?}");
+            }
+        }
+    }
 }

@@ -1,8 +1,8 @@
 //! What the search keeps after a slice: one hypothesis for each state, and the
 //! answers to the states' open questions carried beside them (`answers`).
 
-use super::merge::Stands;
 use crate::engine::decision::Kept;
+use crate::engine::layers::reasons::WhyHeld;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeysNow;
@@ -11,7 +11,7 @@ use crate::memory::key::play::KeysNow;
 /// then the answers carried beside them, in the same order; each with the pasts merged into it and the keys in
 /// play in its state.
 pub struct Holding {
-    pub kept: Kept<PendingKeyHypothesis, Stands>,
+    pub kept: Kept<PendingKeyHypothesis, WhyHeld>,
     /// For each hypothesis kept, the pasts merged into it.
     pub pasts: Vec<Vec<KeyHypothesisId>>,
     /// For each hypothesis kept, the keys in play in its state.

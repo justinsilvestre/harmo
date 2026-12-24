@@ -175,8 +175,9 @@ impl Search<'_> {
         for ((opening, predecessor), all_reads) in leads.into_iter().zip(reads) {
             let parent = exits.keys[predecessor.exit].hypothesis;
             let unit = opening.reading.function;
+            let by = proposals.chords[opening.chord_index].by;
             for reads in pending.chord.ids_of(all_reads) {
-                pending.key.add(Hypothesis { parent, previous: parent, reads, unit });
+                pending.open(Hypothesis { parent, previous: parent, reads, unit }, (by, predecessor.opens));
             }
         }
         self.stopwatch.lap(SearchPart::Key);

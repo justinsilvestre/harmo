@@ -82,7 +82,7 @@ pub fn report_named_anew(pending: &Pending, moment: &Moment, stated: &Named) {
     if !is_on() {
         return;
     }
-    for ((hypothesis, _), _) in stated.iter().filter(|(_, why)| *why == NamedIn::BroughtIn) {
+    for ((hypothesis, _), _) in stated.iter().filter(|(_, (_, why))| *why == NamedIn::BroughtIn) {
         let start = moment.slices[pending.segment(hypothesis).heard.start as usize].start;
         print("named_anew", start, moment.slice().start, Some(hypothesis.unit.key));
     }

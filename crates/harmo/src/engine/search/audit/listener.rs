@@ -56,7 +56,7 @@ impl ListenerRecord {
         for (h, why) in held.iter() {
             match why {
                 Stands::ForState => self.held.push(h.stated),
-                Stands::AsAnswer(at) => self.answers.push((h.stated, *at)),
+                Stands::AsAnswer(at) => self.answers.push((h.stated, *at as usize)),
             }
         }
     }

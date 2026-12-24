@@ -9,7 +9,7 @@
 //! - `lost`: hypotheses merged into one held from the same hypothesis at the slice before, whose difference (one
 //!   beginning its chord again where the other goes on with it) no past records.
 
-use super::keys::{Named, NamedIn};
+use super::keys::{Named, WhyNamed};
 use super::merge::{Held, identity};
 use super::opening::Stated;
 use super::state::ListenerState;
@@ -92,7 +92,7 @@ fn begun_elsewhere(layers: &Layers, h: &Held) -> usize {
 fn lost(stated: &Named, held: &[&Held]) -> usize {
     let parents: HashMap<ListenerState, (KeyHypothesisId, _)> =
         held.iter().map(|h| (identity(&h.state), (h.hypothesis.parent, h.hypothesis))).collect();
-    let is_lost = |((h, (state, _)), _): &&(Stated, NamedIn)| {
+    let is_lost = |((h, (state, _)), _): &&(Stated, WhyNamed)| {
         parents.get(&identity(state)).is_some_and(|&(parent, kept)| {
             parent != KeyHypothesisId::NONE && parent == h.parent && !same(&kept, h)
         })

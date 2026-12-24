@@ -19,11 +19,12 @@
 //! "somewhere among the common chords before the sign": a history that begins a chord in another key while the new
 //! key is still out of play leaves play there, its sign not having come.
 
-use super::opening::Stated;
+use super::opening::{InOpening, Stated};
 use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found};
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
+use crate::engine::search::evidence::Fits;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::KeyPlay;
 use crate::rules::key::mode::holds_mode;
@@ -51,14 +52,13 @@ pub fn rule_out<K>(
     pending: &Pending,
     stated: Kept<Stated, K>,
     moment: &Moment,
-) -> Decided<Stated, NamedIn, OutOfPlay> {
-    let stated = stated.into_items().into_iter().map(|(stated, _)| stated);
-    let decided = Decided::each(stated, |stated| {
+) -> Decided<Stated, (K, NamedIn), OutOfPlay> {
+    let decide = |stated: &Stated| {
         let why = named_in_play(pending, stated, moment)?;
         bears_out_pivot(moment, stated)?;
         Ok(why)
-    });
-    decided.or_else_keep(|_, _| Some(NamedIn::NoneInPlay))
+    };
+    stated.then(decide, Some(NamedIn::NoneInPlay))
 }
 
 /// Returns every reason that drops a hypothesis by the key it names its chord in, in the order in which `rule_out`
@@ -68,8 +68,11 @@ pub fn all_dropping(pending: &Pending, moment: &Moment, stated: &Stated) -> Vec<
     named.into_iter().chain(bears_out_pivot(moment, stated).err()).collect()
 }
 
-/// The hypotheses that name their chords in a key they may, each with the reason.
-pub type Named = Kept<Stated, NamedIn>;
+/// Why a hypothesis goes on after the tests of a slice: by its chord, by its opening key and by the key it names its chord in.
+pub type WhyNamed = ((Fits, InOpening), NamedIn);
+
+/// The hypotheses that name their chords in a key they may, each with the reasons.
+pub type Named = Kept<Stated, WhyNamed>;
 
 /// Why a hypothesis may name its chord in the key it does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

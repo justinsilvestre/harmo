@@ -197,7 +197,7 @@ pub fn held(
         let mut fates: Vec<(usize, Fate)> = held.iter().map(|(h, why)| (h.stated, (*why).into())).collect();
         fates.extend(merged.iter().map(|&(i, why)| (i, why.into())));
         fates.sort_unstable_by_key(|(i, _)| *i);
-        for (((h, (state, before)), named), (_, fate)) in stated.iter().zip(fates) {
+        for (((h, (state, before)), (_, named)), (_, fate)) in stated.iter().zip(fates) {
             let Some((reading, now)) = followed(record, pending, moment, h) else { continue };
             record.count(index, (fate, reading, now), None, Vec::new());
             if !record.named.contains(&(index, now, *named)) {

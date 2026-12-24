@@ -2,6 +2,7 @@
 
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
+use crate::engine::parents::opens::Opens;
 use crate::engine::search::proposals::Opening;
 use crate::memory::key::KeyMemory;
 use crate::theory::key::Key;
@@ -58,6 +59,8 @@ pub struct Exits {
 pub struct Predecessor {
     /// The position of the hypothesis's exit in `Exits::keys`.
     pub exit: usize,
+    /// Why it opens after it.
+    pub opens: Opens,
 }
 
 impl Exits {

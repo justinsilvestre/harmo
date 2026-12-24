@@ -41,9 +41,39 @@ impl<T, K> Kept<T, K> {
         self.items
     }
 
+    /// Decides each item again: one that `decide` keeps is kept for the reason before and the reason it gives. Where it
+    /// would keep nothing, the step is set aside, and keeps every item for the reason `set_aside`, if one is given.
+    pub fn then<L: Clone, D>(
+        self,
+        mut decide: impl FnMut(&T) -> Result<L, D>,
+        set_aside: Option<L>,
+    ) -> Decided<T, (K, L), D> {
+        let decisions: Vec<Result<L, D>> = self.items.iter().map(|(item, _)| decide(item)).collect();
+        let set_aside = set_aside.filter(|_| !decisions.iter().any(Result::is_ok));
+        let mut kept = Vec::with_capacity(decisions.len());
+        let mut left_out = Vec::new();
+        for ((item, before), decision) in self.items.into_iter().zip(decisions) {
+            match (decision, &set_aside) {
+                (Ok(why), _) => kept.push((item, (before, why))),
+                (Err(_), Some(why)) => kept.push((item, (before, why.clone()))),
+                (Err(why), None) => left_out.push((item, why)),
+            }
+        }
+        Decided { kept: Kept { items: kept }, left_out }
+    }
+
     /// Lets in another item, with the reason.
     pub fn add(&mut self, item: T, why: K) {
         self.items.push((item, why));
+    }
+
+    /// Adds to each item's reason the reasons that earlier steps gave for it, as `f` does.
+    pub fn with_reasons<L>(self, f: impl Fn(&T, K) -> L) -> Kept<T, L> {
+        let with = |(item, why)| {
+            let why = f(&item, why);
+            (item, why)
+        };
+        Kept { items: self.items.into_iter().map(with).collect() }
     }
 
     /// Replaces each item with what `f` makes of it, which is kept for the same reason.
@@ -187,6 +217,18 @@ mod tests {
     #[test]
     fn a_step_gives_a_reason_for_each_item_it_leaves_out() {
         assert_eq!(evens(&[1, 2, 3]).left_out, [(1, Odd), (3, Odd)]);
+    }
+
+    #[test]
+    fn a_later_step_adds_its_reason_to_the_one_before() {
+        let above_two = evens(&[2, 4]).kept.then(|&n| fails(n <= 2, || Odd), None);
+        assert_eq!((above_two.kept.into_items(), above_two.left_out), (vec![(4, ((), ()))], vec![(2, Odd)]));
+    }
+
+    #[test]
+    fn a_later_step_that_would_keep_nothing_is_set_aside() {
+        let above_four = evens(&[2, 4]).kept.then(|_| Err::<i32, _>(Odd), Some(7));
+        assert_eq!(above_four.kept.into_items(), [(2, ((), 7)), (4, ((), 7))]);
     }
 
     #[test]

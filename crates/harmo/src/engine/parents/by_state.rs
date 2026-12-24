@@ -138,21 +138,23 @@ impl Exits {
             .into_iter()
             .map(|mut group| {
                 config.listener_order.apply(&mut group, moment.index);
-                self.first_of(group)
+                self.first_of(group, exits)
             })
             .collect()
     }
 
     /// Returns the parent of a new reading among the histories that leave one state, with the others as its pasts in
     /// the order they were proposed: the first proposed. Which one it is decides nothing held or offered (docs/design/listener-state.md, "What the model leaves unranked").
-    fn first_of(&self, group: Vec<usize>) -> (Predecessor, Vec<KeyHypothesisId>) {
+    fn first_of(&self, group: Vec<usize>, exits: &OpenExits) -> (Predecessor, Vec<KeyHypothesisId>) {
         let first = group[0];
         let merged = group
             .into_iter()
             .filter(|&p| p != first && self.keys[p].hypothesis != KeyHypothesisId::NONE)
             .map(|p| self.keys[p].hypothesis)
             .collect();
-        (Predecessor { exit: first }, merged)
+        let exits = exits.as_slice();
+        let place = exits.binary_search_by_key(&first, |(exit, _)| *exit).expect("it opens after the exit");
+        (Predecessor { exit: first, opens: exits[place].1 }, merged)
     }
 
     /// Returns what the tests of a chord named in a key out of play and of the opening reading

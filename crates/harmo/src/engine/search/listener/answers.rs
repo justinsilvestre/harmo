@@ -15,7 +15,6 @@
 //! left the state (principle 5).
 
 use super::keys::{Named, NamedIn};
-use super::opening::Stated;
 use super::state::{ListenerState, Memories};
 use crate::engine::fast_hash::FastHashSet;
 use crate::engine::model::Function;
@@ -38,9 +37,9 @@ use crate::theory::key::Key;
 pub fn name_in_keys_brought_in(pending: &Pending, memories: &mut Memories, stated: &mut Named) {
     let mut named: FastHashSet<(KeyHypothesisId, u32, Function)> =
         stated.iter().map(|((h, _), _)| (h.parent, h.reads.0, h.unit)).collect();
-    let mut added: Vec<Stated> = Vec::new();
+    let mut added = Vec::new();
     let after_first = stated.iter().filter(|((h, _), _)| h.parent != KeyHypothesisId::NONE);
-    for ((hypothesis, (state, before)), _) in after_first {
+    for ((hypothesis, (state, before)), (why, _)) in after_first {
         let held_before =
             |key: Key| before.established == key || before.locals.keys().any(|local| local == key);
         for key in state.play.locals.keys().filter(|&key| !held_before(key) && key != hypothesis.unit.key) {
@@ -52,11 +51,11 @@ pub fn name_in_keys_brought_in(pending: &Pending, memories: &mut Memories, state
                 let (named, _) = memories.state(pending, &answer);
                 let state =
                     ListenerState { function: named.function, expectations: named.expectations, ..*state };
-                added.push((answer, (state, *before)));
+                added.push(((answer, (state, *before)), (*why, NamedIn::BroughtIn)));
             }
         }
     }
-    for answer in added {
-        stated.add(answer, NamedIn::BroughtIn);
+    for (answer, why) in added {
+        stated.add(answer, why);
     }
 }

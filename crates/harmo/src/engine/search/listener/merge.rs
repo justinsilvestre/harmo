@@ -37,7 +37,7 @@ pub enum Stands {
     ForState,
     /// It is the first proposed to give its answer to the open questions of a state, and is carried beside the
     /// hypothesis held for that state (`answers`), at the position given among those held for their states.
-    AsAnswer(usize),
+    AsAnswer(u32),
 }
 
 /// Why a hypothesis stated is not held: another that leaves its state was proposed before it, and it is kept as a past of
@@ -72,7 +72,7 @@ pub fn by_state(
         merged.push((state.play.locals, Vec::new()));
         let (next, state) = (states.len(), state.without_answers());
         match states.get(&state) {
-            Some(&at) => Ok(Stands::AsAnswer(at)),
+            Some(&at) => Ok(Stands::AsAnswer(at as u32)),
             None => {
                 states.insert(state, next);
                 Ok(Stands::ForState)
