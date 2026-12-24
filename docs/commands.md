@@ -16,6 +16,7 @@ cargo build --release
 ./target/release/harmo compare-runs runs/before.json   # where the readings offered changed, helped or hurt
 ./target/release/harmo differences --set tune --set agreement-tune   # where the readings offered differ from the experts
 ./target/release/harmo rules                      # every rule, kind of memory, reader rule and offer rule
+./target/release/harmo invariance                 # how much changes in another key, cut off halfway, or in notes half as long
 ./target/release/harmo results                    # regenerate RESULTS.md
 ```
 
@@ -234,7 +235,7 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 
 | Option | Meaning |
 | --- | --- |
-| `--reading TEXT` | Explains another reading, written `FIGURE in KEY` or `KEY: FIGURE`. Repeatable. |
+| `--reading TEXT` | Explains another reading, written `FIGURE in KEY` or `KEY: FIGURE`. Repeatable: the first is explained, and `--trace` traces each. |
 | `--sources` | Adds under each sentence the rules it comes from, with citation numbers, and lists the citations under *References*. |
 | `--code` | Adds where each rule is registered in the source, and lists the search's decisions with where each is made. With `--texture-analysis 1` it also lists the notes found in implied voices at the moment. |
 | `--trace` | Adds the listener's steps to the reading (below). |
@@ -243,19 +244,19 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 
 The readings compared are those offered at `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered at `offer_lag`. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
 
-A reading that is not offered gets *Why this reading is not offered* first: what left it out of the interpretations held, how an earlier interpretation lost it, or which rule kept it from opening. For a reading left out by its cost, one sentence gives the difference from the cheapest reading and what makes it up.
+A reading that is not offered gets *Why this reading is not offered* first: where its path ended and by which rule, in the words of the summary that begins its `--trace`. For a reading left out by its cost, it gives the difference from the cheapest reading and what makes it up.
 
 `--trace` records the steps in a second search of the piece (`crates/harmo/src/engine/search/listener/trace.rs`). The output lists the readings offered for the moment, then the steps by which the listener came to hold the reading asked for, or the step at which its path ended: how the key came into play, where the notes suggested the chord and by which rule, where interpretations were confirmed or ruled out and by which condition. Each step has its measure and beat, the notes sounding, and the rule with source and page. Each reading's steps begin with `Reading: ...`; steps shared word for word are written once under `Shared by ...:`.
 
 ## inspect
 
-Prints each label of a piece's main analysis with the reading ranked first at the end beside it.
+Prints each label of a piece's main analysis with the readings offered where the label begins, the one listed first beside it and the others after.
 
 ```sh
 harmo inspect PIECE-ID [--analyst NAME] [--data DIR]
 ```
 
-`PIECE-ID` is an id in `data/manifest.json`, such as `k282-3`. `--analyst NAME` uses another analysis than `main`; `--data DIR` another data directory. A `≠` marks a label that the final reading does not match exactly. After `|` comes the best [verdict](measures.md#practical-verdicts) among the readings offered where the label begins, judged at the end of the piece or with `--two-bars` two bars on, against any of the piece's experts: nothing for right, `≈` written differently, `~` defensible, `≁` against a tendency, `≠` unexplained. The viewer's expert lanes compare each label with its own expert alone, so they can be stricter. The readings offered after the first follow. It takes the engine and offer options of `bench`.
+`PIECE-ID` is an id in `data/manifest.json`, such as `k282-3`. `--analyst NAME` uses another analysis than `main`; `--data DIR` another data directory. A `≠` marks a label that the reading listed first does not match exactly. After `|` comes the best [verdict](measures.md#practical-verdicts) among the readings offered where the label begins, judged at the end of the piece or with `--two-bars` two bars on, against any of the piece's experts: nothing for right, `≈` written differently, `~` defensible, `≁` against a tendency, `≠` unexplained. The viewer's expert lanes compare each label with its own expert alone, so they can be stricter. The readings offered after the first follow. It takes the engine and offer options of `bench`.
 
 ## notes
 
@@ -325,7 +326,7 @@ By default `bench` prints a summary: a main table, whose figures judge the readi
 - **The main table** has one row per figure and layer (whole, key, chord), numbered as in [the checks](measures.md#keeping-a-change): `1` a good reading is offered; `2` doubtful readings offered per moment; `2b` the same for the keys and chords offered by layer; `nothing offered`, the share of the music with no reading, for information; `3` both experts' views offered where they differ; `4` the experts' shared reading offered where they agree; `no chord stated`, the figure that should not get worse; `order`, for information only; and the [order figures](measures.md#order-figures): by rank, `R1` acceptable within the first k ranks (k = 1, 2, 3 for each layer) with `readings in first k ranks`, and `R2` doubtful readings in the ranks before the first acceptable one; then the summary at equal numbers of readings, `E1` expected acceptable among the first k readings and `E2` expected doubtful readings before the first acceptable one, each the mean over every order of the readings within each rank; and, for information, `first decided by a tie` ([measures.md](measures.md#first-by-chance)): the share of the music where the first rank holds more than one reading (`first rank shared`), and where it holds both an acceptable reading and one that is not, for each layer. `E1` and `E2` get a verdict only where the two runs offer the same readings at every moment; otherwise their verdict column reads `info`. The rank figures get none. `2` and `2b` count only the [moments where both versions offer something](measures.md#shared-moments). Each set has a column with the change and its 95% interval, and one with the verdict:
   - `better`: the interval lies wholly on the better side of zero;
   - `passes`: it includes zero;
-  - `rose: judge a sample`: doubtful readings rise, so a sample of what was added has to be judged ([workflow](workflow.md), step 4);
+  - `rose: judge a sample`: doubtful readings rise, so a sample of what was added has to be judged ([workflow](workflow.md#when-a-change-makes-something-worse));
   - `FAILS`: the interval lies wholly on the worse side, for any other figure.
 
   Beneath a figure that is better or fails, a row gives its value before and after.
@@ -407,6 +408,20 @@ It prints each point as it is done and the ten best at the end, and saves all to
 - `one_at_a_time`: varies one key at a time from the base instead of trying every combination.
 
 A point ranked first still needs `bench --compare` and the checks.
+
+## invariance
+
+Checks the engine without any expert: it changes a piece in a way that should leave what a listener hears the same, and compares the readings offered at every slice, `offer_lag` after it, with those of the piece as written.
+
+```sh
+harmo invariance [--set NAME]... [--check transpose|cut|halve]... [--pieces FILE] [--limit N] [--out FILE.json]
+```
+
+- **`transpose`** moves the piece a minor third, up or down, whichever brings its notes nearer to C major. A difference means that a rule depends on where the keys lie. Pieces that reach the sharpest or flattest key the engine has can differ, since the keys beyond it are missing: Reger's modulations 76 and 77, which end in A♯ and E♯ major, are two.
+- **`cut`** takes away the second half of the bars. A difference means that a rule used later music. Only the moments whose rules look no further than the cut are compared, as in the [prefix-invariance test](engine.md#keeping-the-readers-after-the-search-causal), which checks every report on fewer pieces.
+- **`halve`** writes the piece in notes half as long, with its metre (4/4 becomes 4/8) and the listener's delays halved too. A difference comes from a duration that a rule gives in quarter notes. The engine has such durations, so this check does not pass.
+
+For each check it prints the share of the music offered other readings, the share offered the same ones in another order, how many readings a moment only one version offers, and the ten pieces that change most, with the first difference in each. `--out` saves the figures of every piece. The set is `tune-order100` unless `--set` names others. `cargo test` runs the first two checks on a fixture, and on ten real pieces with `HARMO_EVIDENCE_TESTS` set.
 
 ## results
 

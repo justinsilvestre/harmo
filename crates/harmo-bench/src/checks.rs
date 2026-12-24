@@ -121,7 +121,7 @@ pub enum Verdict {
     /// The interval does not lie wholly on either side of zero.
     Unchanged,
     /// A rise in doubtful readings wholly above zero: a sample of what was added has to be judged
-    /// (docs/workflow.md, step 4).
+    /// (docs/workflow.md, "When a change makes something worse").
     NeedsJudging,
     /// The interval lies wholly on the worse side.
     Fails,

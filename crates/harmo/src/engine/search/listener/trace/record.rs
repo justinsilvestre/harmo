@@ -365,6 +365,8 @@ pub struct Record {
     /// Each change in how the reading's key stands, from the first slice to the moment, with the slice after which
     /// it holds.
     pub standing: Vec<(usize, Standing)>,
+    /// The keys possible from the start that the interpretations held at the moment's slice hold, each once.
+    pub possible_keys: Vec<Key>,
     /// Where the reading's key last left, as a local key, the interpretations that lead to those held at the moment's
     /// slice, and why; none where it never left them so, or stands in them there.
     pub local_left: Option<LeftAt>,
@@ -410,6 +412,7 @@ impl Record {
             unfitted: Vec::new(),
             offer_entries: Vec::new(),
             standing: Vec::new(),
+            possible_keys: Vec::new(),
             local_left: None,
             left_by: std::collections::HashMap::new(),
             pending_left: Vec::new(),

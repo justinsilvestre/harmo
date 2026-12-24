@@ -2,7 +2,7 @@
 //! narrowed by `--pieces` and `--limit`.
 
 use crate::args::Args;
-use harmo_bench::manifest::Manifest;
+use harmo_bench::manifest::{Manifest, ManifestPiece};
 use harmo_bench::runner::{BenchPiece, load_pieces};
 use std::path::Path;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
@@ -25,15 +25,8 @@ pub fn load_with_failures(
     args: &Args,
     sets: &[String],
 ) -> Result<(Vec<BenchPiece>, Vec<LoadFailure>), String> {
-    let manifest = Manifest::load(Path::new(args.value("data").unwrap_or("data")))?;
-    let mut selected = manifest.select(sets);
-    if let Some(path) = args.value("pieces") {
-        let ids = read_piece_ids(path)?;
-        selected.retain(|p| ids.contains(&p.id));
-    }
-    if let Some(limit) = args.number("limit")? {
-        selected.truncate(limit as usize);
-    }
+    let manifest = manifest(args)?;
+    let selected = select(args, &manifest, sets)?;
     let started = Instant::now();
     let (pieces, errors) = load_pieces(&manifest, &selected);
     for (id, error) in &errors {
@@ -46,6 +39,28 @@ pub fn load_with_failures(
         errors.len()
     );
     Ok((pieces, errors))
+}
+
+/// Reads the manifest of the corpus in `--data`.
+pub fn manifest(args: &Args) -> Result<Manifest, String> {
+    Manifest::load(Path::new(args.value("data").unwrap_or("data")))
+}
+
+/// Returns the pieces of the given sets, narrowed by `--pieces` and `--limit`.
+pub fn select<'a>(
+    args: &Args,
+    manifest: &'a Manifest,
+    sets: &[String],
+) -> Result<Vec<&'a ManifestPiece>, String> {
+    let mut selected = manifest.select(sets);
+    if let Some(path) = args.value("pieces") {
+        let ids = read_piece_ids(path)?;
+        selected.retain(|p| ids.contains(&p.id));
+    }
+    if let Some(limit) = args.number("limit")? {
+        selected.truncate(limit as usize);
+    }
+    Ok(selected)
 }
 
 /// Reads a file of piece ids, one to a line.

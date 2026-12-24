@@ -115,14 +115,6 @@ fn decided_by_cost(heard: &Heard, moment: &Moment, readings: Vec<Given>) -> ByCo
     by_cost(readings, costs(heard, moment, &labels))
 }
 
-/// The readings chosen for the moment that cost too much to be offered, each with the reason in one sentence.
-pub fn too_costly(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<(Label, String)> {
-    let chosen = chosen(heard, pool, config);
-    let _ordering = crate::engine::unscored::ordering();
-    let decided = decided_by_cost(heard, &Moment::of(heard), chosen);
-    reasons(&decided, Given::label).into_iter().map(|(given, reason)| (given.label(), reason)).collect()
-}
-
 /// Returns the distinct readings of the slice heard now that `pool` offers.
 pub fn offered_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Label> {
     offered_holders(heard, pool, config).into_iter().map(|(_, label)| label).collect()

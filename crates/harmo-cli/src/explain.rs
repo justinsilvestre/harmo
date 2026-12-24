@@ -3,21 +3,21 @@
 
 pub mod moment;
 pub mod trace;
-pub mod unheld;
 
 use crate::analyze::{ScoreSearch, search_score};
 use crate::args::Args;
 use harmo::engine::path::{SegmentReading, segment_covering, settled_segments};
 use harmo::output::analysis::AnalysisOutput;
-use harmo::output::analysis::{ReadingOutput, reading_output, segment_document};
+use harmo::output::analysis::{ReadingOutput, segment_document};
 use harmo::output::offers::JointOfferOutput;
 use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
-use moment::{Moment, MomentOutput, UnofferedOutput};
+use moment::{Moment, MomentOutput};
 use serde::Serialize;
 use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
+use trace::Trace;
 
 /// The viewer's explanation, bundled for Node by `viewer/build.mjs`.
 const EXPLAIN_SCRIPT: &str = include_str!("../../../viewer/dist/harmo-explain.cjs");
@@ -30,7 +30,8 @@ struct Request<'a> {
     segment: usize,
     moment: MomentOutput,
     reading: Option<&'a str>,
-    unoffered: Option<UnofferedOutput>,
+    /// Why the reading is not offered, as its trace says, where it is not.
+    unoffered: Option<String>,
     /// How many quarter notes after the moment the readings offered are read, and how many the bench waits.
     lags: Lags,
     /// The readings offered at the listener's own delay, where the readings explained are read later.
@@ -78,26 +79,29 @@ pub fn run(args: &Args) -> Result<(), String> {
     let moment_output = moment.output(&held);
     let first_offered =
         |offer: &JointOfferOutput| format!("{} in {}", offer.reading.figure, offer.reading.key);
-    let named = args
-        .value("reading")
-        .map(as_figure_in_key)
-        .or_else(|| moment_output.offered.joint.first().map(first_offered));
-    let reading = named.as_deref();
-    let wanted = |label: &Label| match reading {
-        Some(name) => is_named(&reading_output(label, harmo::engine::model::Category::Diatonic), name),
-        None => *label == held.label,
-    };
+    let written = |name: &String| as_written(&as_figure_in_key(name), held.label, &search);
+    let mut names: Vec<String> = args.values("reading").iter().map(written).collect();
+    if names.is_empty() {
+        names.extend(moment_output.offered.joint.first().map(first_offered));
+    }
+    let reading = names.first().map(String::as_str);
     let heard_first = &document.segments[segment].reading;
     let is_offered = moment_output.offered.joint.iter().any(|offer| match reading {
         Some(name) => is_named(&offer.reading, name),
         None => offer.reading == *heard_first,
     });
+    // One trace says both why the reading is not offered and the steps to it, so that the two cannot differ.
+    let trace = (args.has("trace") || !is_offered)
+        .then(|| Trace::of(args, (&score, &search), at, (&names, held.label)));
     let request = Request {
         document: &document,
         segment,
         moment: moment_output,
         reading,
-        unoffered: (!is_offered).then(|| moment.unoffered(&wanted)),
+        unoffered: trace
+            .as_ref()
+            .filter(|_| !is_offered)
+            .map(|trace| trace.why_not_offered(args.has("code"))),
         lags: Lags {
             offer: search.config.offers.offer_lag,
             settled: search.config.offers.settled_lag,
@@ -130,13 +134,11 @@ pub fn run(args: &Args) -> Result<(), String> {
             println!("none");
         }
     }
-    if args.has("trace") {
-        let mut names: Vec<String> =
-            args.values("reading").iter().map(|name| as_figure_in_key(name)).collect();
-        if names.is_empty() {
-            names.extend(reading.map(String::from));
+    if let Some(trace) = trace {
+        match args.has("trace") {
+            true => trace.print(args),
+            false => trace.print_sources(),
         }
-        trace::print(args, (&score, &search), at, (&names, held.label));
     }
     Ok(())
 }
@@ -205,6 +207,13 @@ fn as_figure_in_key(name: &str) -> String {
     }
 }
 
+/// Returns a reading named as `explain` writes it, whatever way its key is spelled, "I64 in E-" as "I64 in Eb", or a name
+/// that the vocabulary writes no reading for as it is.
+fn as_written(name: &str, default: Label, search: &ScoreSearch) -> String {
+    let label = trace::label_named(name, default, search);
+    label.map_or(name.to_string(), |label| format!("{} in {}", label.figure(), label.key.name()))
+}
+
 /// Reports whether a reading is the one named by its figure, or as `FIGURE in KEY`.
 fn is_named(reading: &ReadingOutput, name: &str) -> bool {
     reading.figure == name || format!("{} in {}", reading.figure, reading.key) == name
@@ -216,4 +225,17 @@ fn time_of(score: &harmo::score::model::Score, place: &str) -> Result<f64, Strin
     let beat: f64 = beat.parse().map_err(|_| format!("cannot read the beat of {place}"))?;
     let bar = score.measures.iter().find(|m| m.number == measure).ok_or(format!("no measure {measure}"))?;
     Ok(bar.start + beat - 1.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_reading_named_with_its_flat_as_a_minus_sign_is_the_one_offered_with_a_b() {
+        let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
+        let search = search_score(&Args::parse(std::iter::empty()), &score).unwrap();
+        let default = settled_segments(&search.analysis, &search.slices)[0].label;
+        assert_eq!(as_written("I64 in E-", default, &search), "I64 in Eb");
+    }
 }

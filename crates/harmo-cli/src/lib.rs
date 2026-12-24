@@ -9,6 +9,7 @@ pub mod corpus;
 pub mod differences;
 pub mod explain;
 pub mod inspect;
+pub mod invariance;
 pub mod labelfit;
 pub mod notes;
 pub mod overrides;

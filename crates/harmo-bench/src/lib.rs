@@ -11,6 +11,7 @@ pub mod equivalence;
 pub mod frame_table;
 pub mod groundtruth;
 pub mod headline;
+pub mod invariance;
 pub mod judged_offers;
 pub mod judging_point;
 pub mod key_status;

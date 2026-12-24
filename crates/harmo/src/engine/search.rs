@@ -100,6 +100,7 @@ impl Analysis {
 
 pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let _unscored = crate::engine::unscored::forbid(true);
+    crate::rules::key::mode::begin_search();
     let stopwatch = Stopwatch::start();
     let mut search = Search { rules, config, stopwatch, audit: None };
     let mut holding = Vec::new();

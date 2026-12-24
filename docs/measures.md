@@ -136,7 +136,7 @@ The keys and chords offered one layer at a time are judged too, each as each rea
 - **A good reading where the notes state no chord:** figure 1 over the moments it leaves out.
 - Everything in the list above.
 
-Where one of these, or a check below, gets worse, the [workflow](workflow.md) says what to do (step 4): find the cause, and fix it first unless it is a separate fault.
+Where one of these, or a check below, gets worse, follow [the workflow's rule](workflow.md#when-a-change-makes-something-worse).
 
 **How every figure is judged.**
 - **Against chance.** A figure has improved or worsened only when its 95% interval, from resampling the pieces 1000 times paired by piece, lies wholly on one side of zero. Whether a change is right where it acts is judged on a [blind sample of those places](#samples-of-a-change).
