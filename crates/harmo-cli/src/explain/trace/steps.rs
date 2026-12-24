@@ -1911,6 +1911,14 @@ fn offered_reading(
     let at = until.map_or(String::new(), |until| format!(" at {until}"));
 
     match why {
+        LetIn::Held(Offered::InKeyHeld(_)) => {
+            quiet.push(c::of_let_in(why));
+            clauses.push(format!(
+                "offered{at}, where an interpretation still followed hears {}, as the name in that key of the chord that \
+                 the notes state",
+                words::key(label.key)
+            ));
+        }
         LetIn::Held(_) => {
             quiet.push(c::of_let_in(why));
             clauses.push(held.unwrap_or_else(|| format!("still offered{at}")));
