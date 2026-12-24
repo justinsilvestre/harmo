@@ -7,8 +7,10 @@ use super::words::{self, Music, cited, code, line, listed, reading, reading_over
 use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
 use harmo::engine::search::listener::trace::{
-    BassHeard, Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
+    Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
 };
+use harmo::offers::evidence::notes::BassHeard;
+use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::chord::condition::stray::Why;
@@ -1560,7 +1562,8 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
         let at = music.place(target.at);
         let every = record.onward.iter().rfind(|o| o.slice > target.at).is_some_and(|o| o.states == o.held);
         let who = if every { "every interpretation" } else { "an interpretation" };
-        let (clause, condition) = offer_clause(step, record, (&where_borne(record, music), &at, &until), who);
+        let (clause, condition) =
+            offer_clause(step, (record, music), (&where_borne(record, music), &at, &until), who);
         return vec![line(&format!("Offered because {clause}"), &condition)];
     }
     debug_assert!(!is_offered);
@@ -1574,17 +1577,14 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
 /// offering did instead: offered the readings over the bass heard whose root has sounded, or left none out.
 fn offer_clause(
     step: &str,
-    record: &Record,
+    (record, music): (&Record, Music),
     (borne, at, until): (&str, &str, &str),
     who: &str,
 ) -> (String, Condition) {
     let label = &record.target.reading;
     let notes = identifying_notes(label);
-    let mut entries = record.offer_entries.iter().filter(|entry| entry.label == *label);
-    let is_left_open =
-        entries.any(|entry| entry.is_left_open && !entry.spans.iter().any(|span| span.2 && span.3));
-    let (sound, condition) = match record.any_borne_out {
-        _ if is_left_open => (
+    let (sound, condition) = match record.pool_outcome() {
+        Some(Ok(Offered::LeftOpen)) => (
             format!(
                 "although its chord's bass and identifying notes, {}, have not all sounded, it holds every note sounding \
                  at {at}, while every chord that the notes bear out there leaves out one that does not go on by step to a note \
@@ -1593,7 +1593,7 @@ fn offer_clause(
             ),
             words::stated(c::LEFT_OPEN),
         ),
-        Some(true) if stands_on(record, BassHeard::TonicPedal) => (
+        Some(Ok(Offered::BorneOut { bass: BassHeard::TonicPedal, .. })) => (
             format!(
                 "the notes above the bass at {at} state its chord, {}, while the bass stays on the tonic, {}, as a pedal point",
                 listed(&notes),
@@ -1601,7 +1601,7 @@ fn offer_clause(
             ),
             words::stated(c::TONIC_PEDAL),
         ),
-        Some(true) if stands_on(record, BassHeard::LedChord) => (
+        Some(Ok(Offered::BorneOut { bass: BassHeard::LedChord, .. })) => (
             format!(
                 "its chord still lasts over {}, the lowest bass it has had, struck on as strong a beat as any since, though that \
                  note no longer sounds lowest at {at}",
@@ -1609,7 +1609,7 @@ fn offer_clause(
             ),
             words::stated(c::LED_BY_BASS),
         ),
-        Some(false) => (
+        Some(Ok(Offered::NoneBorneOut)) => (
             format!(
                 "although its chord's bass and identifying notes, {}, have not all sounded, the notes bear out no \
                      reading of {at}, so they leave none out, and every reading whose key is in force is offered",
@@ -1617,11 +1617,24 @@ fn offer_clause(
             ),
             words::stated(c::NONE_BORNE_OUT),
         ),
+        Some(Ok(Offered::InKeyHeld(stray))) => (
+            format!(
+                "an interpretation still followed at {until} hears {} at {at}; the {}, struck at {}, keeps that \
+                 interpretation's own chord from being offered, and this names the chord that the notes state there in its key",
+                words::key(label.key),
+                words::pitch(stray.note.tpc),
+                music.place(stray.onset)
+            ),
+            words::stated(c::NAMED_IN_KEY_HELD),
+        ),
         _ => (
             format!("the chord's bass and identifying notes, {}, sound {borne}", listed(&notes)),
             words::stated(c::BORNE_OUT),
         ),
     };
+    if matches!(record.pool_outcome(), Some(Ok(Offered::InKeyHeld(_)))) && step == "held" {
+        return (sound, condition);
+    }
     match step {
         "held" => (
             format!(
@@ -1642,13 +1655,6 @@ fn offer_clause(
     }
 }
 
-/// Whether the reading is offered with `bass` standing for the bass of its chord.
-fn stands_on(record: &Record, bass: BassHeard) -> bool {
-    let stands = |spans: &[(usize, usize, bool, bool)]| spans.iter().any(|span| span.2 && span.3);
-    let mut entries = record.offer_entries.iter().filter(|entry| entry.label == record.target.reading);
-    entries.any(|entry| entry.bass == bass && stands(&entry.spans))
-}
-
 /// Where the notes that identify the reading's chord sound, as the offering judged it: at the moment's slice where they
 /// all sound there, or else over the span of the chord the offering recorded as bearing it out.
 fn where_borne(record: &Record, music: Music) -> String {
@@ -1662,12 +1668,8 @@ fn where_borne(record: &Record, music: Music) -> String {
     if all_here {
         return format!("at {}", music.place(target.at));
     }
-    let span = (record.offer_entries.iter())
-        .filter(|e| e.label == target.reading)
-        .flat_map(|e| e.spans.iter())
-        .find(|s| s.2 && s.3);
-    match span {
-        Some(&(start, end, _, _)) if start < end => {
+    match record.pool_outcome() {
+        Some(Ok(Offered::BorneOut { over: (start, end), .. })) if start < end => {
             format!("while the chord lasts, from {} to {}", music.place(start), music.place(end))
         }
         _ => format!("on the beat of {}", music.place(target.at)),
@@ -1927,15 +1929,12 @@ fn offered_reading(
 
     match step {
         "held" | "past" => {
-            let is_left_open = |record: &Record| {
-                let mut entries = record.offer_entries.iter().filter(|entry| entry.label == *label);
-                entries.any(|entry| entry.is_left_open && !entry.spans.iter().any(|span| span.2 && span.3))
-            };
-            quiet.push(match record.and_then(|r| r.any_borne_out) {
-                _ if record.is_some_and(is_left_open) => c::LEFT_OPEN,
-                Some(false) => c::NONE_BORNE_OUT,
-                Some(true) if record.is_some_and(|r| stands_on(r, BassHeard::TonicPedal)) => c::TONIC_PEDAL,
-                Some(true) if record.is_some_and(|r| stands_on(r, BassHeard::LedChord)) => c::LED_BY_BASS,
+            quiet.push(match record.and_then(Record::pool_outcome) {
+                Some(Ok(Offered::LeftOpen)) => c::LEFT_OPEN,
+                Some(Ok(Offered::NoneBorneOut)) => c::NONE_BORNE_OUT,
+                Some(Ok(Offered::InKeyHeld(_))) => c::NAMED_IN_KEY_HELD,
+                Some(Ok(Offered::BorneOut { bass: BassHeard::TonicPedal, .. })) => c::TONIC_PEDAL,
+                Some(Ok(Offered::BorneOut { bass: BassHeard::LedChord, .. })) => c::LED_BY_BASS,
                 _ => c::BORNE_OUT,
             });
             clauses.push(held.unwrap_or_else(|| format!("still offered{at}")));
@@ -2023,18 +2022,14 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
     if let Some(reason) = exact.iter().find_map(|e| e.too_costly.as_ref()) {
         return (reason.trim_end_matches('.').to_string(), c::TOO_COSTLY);
     }
-    let spans: Vec<_> = exact.iter().flat_map(|e| e.spans.iter().copied()).collect();
-    if !spans.is_empty() && spans.iter().all(|s| !s.2) {
+    if let Some(Err(LeftOut::KeyNotInPlay)) = record.pool_outcome() {
         let sentence = format!(
             "{} is not in force at {until} in any interpretation that continues there",
             words::key(target.reading.key)
         );
         return (sentence, c::KEY_HEARD);
     }
-    // Where the notes bear out no reading of the moment at all, the offering asks only that the key be heard.
-    let borne_asked = record.any_borne_out == Some(true);
-    if borne_asked && !spans.is_empty() && !spans.iter().any(|s| s.2 && s.3) {
-        let span = spans.iter().find(|s| s.2).copied().unwrap_or(spans[0]);
+    if let Some(Err(LeftOut::NotBorneOut { over: span, .. })) = record.pool_outcome() {
         let over = match span.0 == span.1 {
             true => format!("at {}", music.place(span.0)),
             false => format!("from {} to {}", music.place(span.0), music.place(span.1)),
@@ -2059,7 +2054,7 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
         };
         return (sentence, c::BORNE_OUT);
     }
-    if let Some(stray) = exact.iter().find_map(|e| e.stray) {
+    if let Some(Err(LeftOut::KeptOut(stray))) = record.pool_outcome() {
         let note = words::pitch(stray.note.tpc);
         let struck = format!(
             "the {note}, struck at {} and still sounding, is outside its chord",

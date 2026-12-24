@@ -31,6 +31,11 @@ impl<T, K> Kept<T, K> {
     pub fn into_items(self) -> Vec<(T, K)> {
         self.items
     }
+
+    /// Changes what stands for each item, keeping its reason.
+    pub fn map<U>(self, mut change: impl FnMut(T) -> U) -> Kept<U, K> {
+        Kept { items: self.items.into_iter().map(|(item, why)| (change(item), why)).collect() }
+    }
 }
 
 /// What a step decided for each of its items.

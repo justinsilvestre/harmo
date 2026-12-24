@@ -11,7 +11,7 @@ use crate::args::Args;
 use harmo::engine::search::analyze;
 use harmo::engine::search::listener::watch::{self, SliceSeen, Target};
 use harmo::heard::{Heard, lagged_slice};
-use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offer::pool::{OfferPool, states_at_moment};
 use harmo::offers::offered::holders::offered_sourced;
 use harmo::rules::default_rules;
 use harmo::score::frames::frame_slices;
@@ -97,7 +97,7 @@ pub fn run(args: &Args) -> Result<(), String> {
             wanted.iter().zip(places).zip(seen).map(|(((frame, reading, by_key), (at, until)), seen)| {
                 let heard = Heard::at(&analysis, slices, at, judged.offers.offer_lag);
                 let pool = OfferPool::for_offers(&heard, &judged.offers);
-                let every = OfferPool::with_every_past(&heard);
+                let every = states_at_moment(&heard);
                 let exact = |l: &Label| reading_text(l) == *reading;
                 let target = parse_reading(reading).expect("parsed above");
                 let loose = |l: &Label| is_loosely(l, &target, *by_key);
@@ -109,7 +109,7 @@ pub fn run(args: &Args) -> Result<(), String> {
                 });
                 let reads = |h| heard.reading_at(h, at);
                 // The pool records no pasts merged away.
-                let past = |_: Option<&OfferPool>, _: &dyn Fn(&Label) -> bool| None::<String>;
+                let past = |_: &dyn Fn(&Label) -> bool| None::<String>;
                 let place = place_of(piece, slices[at].start);
                 Report {
                     piece: piece.id.clone(),
@@ -120,13 +120,20 @@ pub fn run(args: &Args) -> Result<(), String> {
                     at,
                     until,
                     offered,
-                    past_exact: past(pool.as_deref(), &exact).is_some(),
-                    past_exact_unfiltered: past(every.as_ref(), &exact).is_some(),
-                    past_loose_unfiltered: past(every.as_ref(), &loose),
+                    past_exact: past(&exact).is_some(),
+                    past_exact_unfiltered: past(&exact).is_some(),
+                    past_loose_unfiltered: past(&loose),
                     bear_out: every.as_ref().map_or_else(Vec::new, |every| {
-                        (every.hypotheses.iter().copied())
+                        (every.0.iter().copied())
                             .filter(|&h| reads(h).is_some_and(|l| exact(&l)))
-                            .map(|h| harmo_bench::offered::classes::bear_out_parts(&heard, every, h, &target))
+                            .map(|h| {
+                                harmo_bench::offered::classes::bear_out_parts(
+                                    &heard,
+                                    Some(&every.1),
+                                    h,
+                                    &target,
+                                )
+                            })
                             .collect()
                     }),
                     slices: seen.into_iter().map(|s| seen_of(s, slices)).collect(),

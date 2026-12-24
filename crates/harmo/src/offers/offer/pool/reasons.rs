@@ -1,0 +1,80 @@
+//! Why a hypothesis of the pool offers a reading of the moment, or does not (`OfferPool::for_offers`).
+
+use crate::engine::decision::Reason;
+use crate::offers::evidence::notes::{BassHeard, Lacking};
+use crate::rules::chord::condition::stray::{Stray, Why};
+
+/// The first and last slice of a chord, as one history hears it along one way the music goes on.
+pub type ChordSpan = (usize, usize);
+
+/// Why a reading is offered from a hypothesis.
+#[derive(Clone, Copy, Debug)]
+pub enum Offered {
+    /// The notes bear it out over the span of its chord, over the bass given.
+    BorneOut { bass: BassHeard, over: ChordSpan },
+    /// The notes of the moment leave its chord open, and no reading borne out accounts for all of them.
+    LeftOpen,
+    /// The notes bear out no reading of the moment, so they tell none apart.
+    NoneBorneOut,
+    /// The note given keeps out the hypothesis's own chord. The hypothesis goes on in its key, in which this names the chord
+    /// that the notes state.
+    InKeyHeld(Stray),
+}
+
+/// Why a reading is not offered from a hypothesis.
+#[derive(Clone, Copy, Debug)]
+pub enum LeftOut {
+    /// Its key is not in play by the report point.
+    KeyNotInPlay,
+    /// The notes do not bear it out over the span of its chord.
+    NotBorneOut { lacking: Lacking, over: ChordSpan },
+    /// A note sounding at the moment keeps it out.
+    KeptOut(Stray),
+}
+
+/// What became of a reading of a hypothesis, or of one span of its chord.
+pub type Outcome = Result<Offered, LeftOut>;
+
+/// Returns the one outcome that tells what became of a reading, given that of each of its spans, or of each hypothesis that
+/// gives it. One that offers it is enough: the first that the notes bear out, or else the first of any kind. Where none
+/// does, it is the first of those that passed the most tests.
+pub fn telling<'a>(outcomes: impl IntoIterator<Item = &'a Outcome>) -> Option<Outcome> {
+    let place = |outcome: &&Outcome| match outcome {
+        Ok(Offered::BorneOut { .. }) => 0,
+        Ok(_) => 1,
+        Err(LeftOut::KeptOut(_)) => 2,
+        Err(LeftOut::NotBorneOut { .. }) => 3,
+        Err(LeftOut::KeyNotInPlay) => 4,
+    };
+    outcomes.into_iter().min_by_key(place).copied()
+}
+
+impl Reason for Offered {
+    fn rule(&self) -> &'static str {
+        match self {
+            Offered::BorneOut { bass: BassHeard::AtMoment, .. } => "pool.borne_out",
+            Offered::BorneOut { bass: BassHeard::LedChord, .. } => "pool.borne_out.led_by_bass",
+            Offered::BorneOut { bass: BassHeard::UnderLine, .. } => "pool.borne_out.under_a_line",
+            Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => "pool.borne_out.tonic_pedal",
+            Offered::LeftOpen => "pool.left_open",
+            Offered::NoneBorneOut => "pool.none_borne_out",
+            Offered::InKeyHeld(_) => "pool.in_key_held",
+        }
+    }
+}
+
+impl Reason for LeftOut {
+    fn rule(&self) -> &'static str {
+        match self {
+            LeftOut::KeyNotInPlay => "pool.key_not_in_play",
+            LeftOut::NotBorneOut { .. } => "pool.not_borne_out",
+            LeftOut::KeptOut(stray) => match stray.why {
+                Why::PedalLeft => "pool.kept_out.pedal_left",
+                Why::ChordNotSuggested => "pool.kept_out.chord_not_suggested",
+                Why::BesideImpliedVoice => "pool.kept_out.beside_implied_voice",
+                Why::HarmonyOfTheirOwn => "pool.kept_out.harmony_of_their_own",
+                Why::FigureNote => "pool.kept_out.figure_note",
+            },
+        }
+    }
+}

@@ -133,7 +133,7 @@ impl Moment<'_> {
         let heard = self.heard();
         let pool = OfferPool::heard(&heard)?;
         let holds = |n: KeyHypothesisId| heard.reading_at(n, self.at).is_some_and(|label| wanted(&label));
-        let holder = pool.hypotheses.iter().copied().find(|&n| holds(n))?;
+        let holder = pool.hypotheses().find(|&n| holds(n))?;
         let config = &self.search.config;
         let offered = offered_holders(&heard, &pool, &config.offers);
         let by_evidence = !states_no_chord(&heard);

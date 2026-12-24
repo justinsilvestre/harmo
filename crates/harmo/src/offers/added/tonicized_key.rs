@@ -8,6 +8,6 @@ use crate::theory::key::Key;
 
 /// Returns the key that the first hypothesis's reading of the moment tonicizes, if any.
 pub fn tonicized_key(heard: &Heard, pool: &OfferPool) -> Option<Key> {
-    let first = *pool.hypotheses.first()?;
+    let first = pool.hypotheses().next()?;
     heard.reading_at(first, heard.now())?.tonicized
 }

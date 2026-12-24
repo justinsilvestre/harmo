@@ -141,7 +141,7 @@ impl Moment<'_> {
     fn holders(&self, slice: usize, holds: &dyn Fn(KeyHypothesisId) -> bool) -> Option<Vec<KeyHypothesisId>> {
         let heard = Heard::through(&self.search.analysis, &self.search.slices, self.at, slice);
         let pool = OfferPool::heard(&heard)?;
-        let holders: Vec<KeyHypothesisId> = pool.hypotheses.iter().copied().filter(|&h| holds(h)).collect();
+        let holders: Vec<KeyHypothesisId> = pool.hypotheses().filter(|&h| holds(h)).collect();
         (!holders.is_empty()).then_some(holders)
     }
 
@@ -150,11 +150,7 @@ impl Moment<'_> {
         let analysis = &self.search.analysis;
         let heard = Heard::through(analysis, &self.search.slices, self.at, slice);
         let pool = OfferPool::heard(&heard)?;
-        let child = pool
-            .hypotheses
-            .iter()
-            .copied()
-            .find(|&h| holders.contains(&analysis.layers.key.get(h).parent))?;
+        let child = pool.hypotheses().find(|&h| holders.contains(&analysis.layers.key.get(h).parent))?;
         let segment = segment_at(analysis, child, self.at)?;
         Some(reading_output(&segment.label(), segment.function.category))
     }
@@ -164,8 +160,7 @@ impl Moment<'_> {
     fn chord_keys(&self, slice: usize, named: &dyn Fn(&Label) -> bool) -> Vec<String> {
         let heard = Heard::through(&self.search.analysis, &self.search.slices, self.at, slice);
         let Some(pool) = OfferPool::heard(&heard) else { return vec![] };
-        let readings: Vec<Label> =
-            pool.hypotheses.iter().filter_map(|&h| heard.reading_at(h, self.at)).collect();
+        let readings: Vec<Label> = pool.hypotheses().filter_map(|h| heard.reading_at(h, self.at)).collect();
         let tonics = readings.iter().map(|label| label.key.tonic);
         let (low, high) = (tonics.clone().min().unwrap_or(0) - 7, tonics.max().unwrap_or(0) + 7);
         let keys: Vec<Key> = (low..=high)

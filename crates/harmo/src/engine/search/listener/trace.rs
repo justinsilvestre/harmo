@@ -18,22 +18,23 @@ pub mod record;
 
 use super::merge::{Held, opening_merged};
 use super::opening::Stated;
+use crate::engine::decision::Reason;
 use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::key_set::KeySet;
 use crate::memory::key::play::{KeyPlay, Tonicized};
+use crate::offers::offer::pool::reasons::{LeftOut, Outcome};
 use crate::rules::chord::condition::Ruled;
-use crate::rules::chord::condition::stray::Stray;
 use crate::rules::chord::proposal::Unproposed;
 use crate::rules::key::in_play::Sign;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 pub use record::{
-    BassHeard, Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward,
-    Opening, Proposal, Record, Settle, SignHeard, Standing, Target, Tried,
+    Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward, Opening, Proposal,
+    Record, Settle, SignHeard, Standing, Target, Tried,
 };
 use std::cell::{Cell, RefCell};
 
@@ -469,27 +470,17 @@ pub fn given_up(at: usize, keys: KeySet, to: Key) {
     with_record(|record| record.given_up.extend(keys.iter().map(|key| (at, key, to))));
 }
 
-/// Records what the offering found of a reading of the moment `now` in the reading's key and chord: the spans of its
-/// chord, each with whether its key is in play there and whether the notes bear it out, and whether the notes bear out
-/// any reading of the moment at all, the note that keeps it from the moment, if any, whether the notes of the moment leave
-/// its chord open, and what stands for the bass of its chord.
-pub fn offer_entry(
-    now: usize,
-    label: Label,
-    spans: Vec<(usize, usize, bool, bool)>,
-    any_borne_out: bool,
-    stray: Option<Stray>,
-    (is_left_open, bass): (bool, BassHeard),
-) {
+/// Records what the pool of the moment `now` decided of a reading in the reading's key and chord, from one hypothesis, with
+/// every test of the pool that it fails.
+pub fn offer_entry(now: usize, (label, failed): (Label, &[LeftOut]), outcome: Outcome) {
     with_record(|record| {
         if now == record.target.at && record.target.holds_chord(&label) {
-            record.any_borne_out = Some(any_borne_out);
+            let decided = outcome.err().map(|why| why.rule());
+            let also = failed.iter().filter(|why| Some(why.rule()) != decided).copied().collect();
             record.offer_entries.push(OfferEntry {
                 label,
-                spans: spans.clone(),
-                stray,
-                is_left_open,
-                bass,
+                outcome: Some(outcome),
+                also,
                 lacks_member: None,
                 too_costly: None,
             });
@@ -501,20 +492,12 @@ pub fn offer_entry(
 /// not sounded.
 pub fn offer_lacks(now: usize, label: Label, lacks: bool) {
     with_record(|record| {
-        if now != record.target.at || !record.target.holds_chord(&label) {
-            return;
-        }
-        match record.offer_entries.iter_mut().find(|e| e.label == label && e.lacks_member.is_none()) {
-            Some(entry) => entry.lacks_member = Some(lacks),
-            None => record.offer_entries.push(OfferEntry {
-                label,
-                spans: Vec::new(),
-                stray: None,
-                is_left_open: false,
-                bass: BassHeard::AtMoment,
-                lacks_member: Some(lacks),
-                too_costly: None,
-            }),
+        let mut entries = record.offer_entries.iter_mut();
+        if now == record.target.at
+            && let Some(entry) = entries
+                .find(|e| e.label == label && e.lacks_member.is_none() && matches!(e.outcome, Some(Ok(_))))
+        {
+            entry.lacks_member = Some(lacks);
         }
     });
 }
@@ -525,16 +508,15 @@ pub fn offer_too_costly(now: usize, label: Label, reason: &str) {
         if now != record.target.at || !record.target.holds_chord(&label) {
             return;
         }
+        let too_costly = Some(reason.to_string());
         match record.offer_entries.iter_mut().find(|e| e.label == label) {
-            Some(entry) => entry.too_costly = Some(reason.to_string()),
+            Some(entry) => entry.too_costly = too_costly,
             None => record.offer_entries.push(OfferEntry {
                 label,
-                spans: Vec::new(),
-                stray: None,
-                is_left_open: false,
-                bass: BassHeard::AtMoment,
+                outcome: None,
+                also: Vec::new(),
                 lacks_member: None,
-                too_costly: Some(reason.to_string()),
+                too_costly,
             }),
         }
     });

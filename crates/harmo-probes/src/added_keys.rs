@@ -117,7 +117,7 @@ fn slice_keys(heard: &Heard, config: &EvalConfig) -> SliceKeys {
     let Some(pool) = OfferPool::heard(heard) else {
         return vec![];
     };
-    let held: Vec<Label> = pool.hypotheses.iter().filter_map(|&n| heard.reading_at(n, heard.now())).collect();
+    let held: Vec<Label> = pool.hypotheses().filter_map(|n| heard.reading_at(n, heard.now())).collect();
     let whole = offered_from(heard, &pool, &config.offers);
     let without_pivot = OfferConfig { common_chord_before_sign: false, ..config.offers.clone() };
     let before = offered_from(heard, &pool, &without_pivot);

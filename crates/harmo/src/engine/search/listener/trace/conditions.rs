@@ -566,7 +566,7 @@ pub const BORNE_OUT: Condition = condition(
      chord have sounded in the slice, its beat or its chord's span",
     Basis::Decision(24),
     Some("B&S p. 125"),
-    "offer::pool::leave_out_pasts_sharpened",
+    "offer::pool::judge",
 );
 
 /// A reading is left out at a moment where a note sounds under its chord that is no kind of nonchord tone.
@@ -603,7 +603,7 @@ pub const LEFT_OPEN: Condition = condition(
      within it, a chord that holds every note sounding is offered too, though its third or fifth is silent",
     Basis::Decision(49),
     Some("KPA p. 224; Condit-Schultz et al. 2018, p. 68; Temperley 2001, p. 153; B&S p. 285"),
-    "offer::pool::left_open",
+    "offer::pool::judge::offer_left_open",
 );
 
 /// A reading is left out at a moment where three or more notes outside its chord make a harmony of their own.
@@ -612,7 +612,16 @@ pub const HARMONY_OF_THEIR_OWN: Condition = condition(
      where the notes state another",
     Basis::Decision(50),
     Some("Temperley 2001, p. 161; B&S p. 285"),
-    "offer::pool::add_harmonies_outside",
+    "offer::pool::judge::add_harmonies_outside",
+);
+
+/// A reading is offered in the key of an interpretation whose own chord a note keeps out.
+pub const NAMED_IN_KEY_HELD: Condition = condition(
+    "where a note keeps an interpretation's chord from being offered, the interpretation goes on in its key, and the chord \
+     that the notes state is offered in that key if it is diatonic there",
+    Basis::Decision(47),
+    None,
+    "offer::pool::judge::named_in_keys_held",
 );
 
 /// A reading is offered over the bass that led its chord, though another member of the chord sounds lowest at the moment.
@@ -639,7 +648,7 @@ pub const FIGURE_NOTE: Condition = condition(
      that is offered over its lowest bass",
     Basis::Decision(53),
     Some("KPA p. 115"),
-    "offer::pool::over_figure_notes",
+    "offer::pool::judge::over_figure_notes",
 );
 
 /// Where the notes bear out no reading of the moment, every reading whose key is in play is offered.
@@ -648,7 +657,7 @@ pub const NONE_BORNE_OUT: Condition = condition(
      interpretation that continues to the point of judgement is offered where its key is in force",
     Basis::Decision(24),
     None,
-    "offer::pool::leave_out_pasts_sharpened",
+    "offer::pool::judge",
 );
 
 /// A reading names its bass: it is held over the bass heard, or the member heard under a nonchord tone in the bass.

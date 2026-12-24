@@ -124,7 +124,7 @@ impl PointOffers {
                 let held_key = |(label, judged, source): (Label, _, Label)| {
                     let givers = match readings.iter().find(|(_, l, _)| *l == source) {
                         Some((given, _, _)) => given.clone(),
-                        None => holders.iter().filter(|(_, l)| *l == Some(source)).map(|(h, _)| *h).collect(),
+                        None => holders.iter().filter(|(_, l)| *l == source).map(|(h, _)| *h).collect(),
                     };
                     (paths.offer(&givers, label), judged)
                 };

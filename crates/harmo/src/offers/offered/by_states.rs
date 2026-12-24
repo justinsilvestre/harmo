@@ -75,7 +75,6 @@ pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) ->
 fn held_readings(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Sourced> {
     let mut held: Vec<Sourced> = Vec::new();
     for (hypothesis, label) in pool.read_hypotheses() {
-        let Some(label) = label else { continue };
         let candidate = Candidate { hypothesis, label: &label, at: heard.now() };
         let lacks = match pool.members_heard(hypothesis, label) {
             Some(along) => {

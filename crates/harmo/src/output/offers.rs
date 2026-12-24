@@ -282,7 +282,7 @@ fn key_offers(context: &OfferContext) -> Vec<KeyOfferOutput> {
         let held = best_holder(context, &|label| label.key == key);
         let parallel_mode = held.is_none() && parallel == Some(key);
         let tonicized = held.is_none() && !parallel_mode && applied == Some(key);
-        let first = (parallel_mode || tonicized).then(|| pool.hypotheses[0]);
+        let first = (parallel_mode || tonicized).then(|| pool.hypotheses().next()).flatten();
         let holder = held.or(first).expect("an offered key has a holder");
         let holder = holder_output(context, holder);
         KeyOfferOutput { key: key.name(), parallel_mode, tonicized, holder }
@@ -365,8 +365,8 @@ fn sixth_of(context: &OfferContext, label: &Label) -> Option<ChordName> {
 fn best_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Option<KeyHypothesisId> {
     let heard = context.heard;
     let pool = OfferPool::for_offers(heard, context.config).expect("an offered reading has a pool");
-    let is_holder = |n: &&KeyHypothesisId| heard.reading_at(**n, heard.now()).is_some_and(|l| holds(&l));
-    let first = pool.hypotheses.iter().find(is_holder).copied();
+    let is_holder = |n: &KeyHypothesisId| heard.reading_at(*n, heard.now()).is_some_and(|l| holds(&l));
+    let first = pool.hypotheses().find(is_holder);
     first.or_else(|| whole_holder(context, holds))
 }
 

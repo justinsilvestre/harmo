@@ -59,7 +59,7 @@ pub fn layer_chord_sources(heard: &Heard, config: &OfferConfig) -> Vec<LayerChor
     let offers = layer_offers_of_whole(&offered_from(heard, &pool, config));
     let notes = crate::offers::evidence::notes::MomentNotes::of(heard);
     let holder = |chord: ChordName| {
-        let readings = pool.hypotheses.iter().filter_map(|&h| heard.reading_at(h, heard.now()));
+        let readings = pool.hypotheses().filter_map(|h| heard.reading_at(h, heard.now()));
         readings.into_iter().find(|label| ChordName::of(label) == chord)
     };
     let source = |&chord: &ChordName| {

@@ -4,9 +4,9 @@ use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::audit::Outcome;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
+use crate::offers::offer::pool::reasons::{self, LeftOut, telling};
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::Ruled;
-use crate::rules::chord::condition::stray::Stray;
 use crate::rules::chord::condition::unresolved::NoKind;
 use crate::rules::chord::nonchord_tone::Motion;
 use crate::rules::key::in_play::Sign;
@@ -235,33 +235,15 @@ pub enum LocalLeft {
 /// why it left each of them that left it there.
 pub type LeftAt = (usize, Vec<LocalLeft>);
 
-/// What stands for the bass of a chord at a moment.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum BassHeard {
-    /// Its bass is the bass heard, or a member of the chord heard below it since the chord began.
-    AtMoment,
-    /// The note that led the chord, though it no longer sounds (decision 52).
-    LedChord,
-    /// The lowest of the notes that stated the chord before a line went on alone (decision 55).
-    UnderLine,
-    /// None of its notes: a tonic pedal sounds below it (decision 54).
-    TonicPedal,
-}
-
-/// What the offering found of a reading of the moment in the reading's key and chord.
+/// What the offering decided of a reading of the moment in the reading's key and chord, from one hypothesis.
 #[derive(Clone, Debug)]
 pub struct OfferEntry {
     pub label: Label,
-    /// The spans of its chord, from where it began to where it ended on a way the music went on, each with whether
-    /// its key is in play there and whether the notes bear it out.
-    pub spans: Vec<(usize, usize, bool, bool)>,
-    /// The note sounding at the moment that keeps its chord from being offered there.
-    pub stray: Option<Stray>,
-    /// Whether it is offered as a chord that the notes of the moment leave open, since every reading they bear out leaves
-    /// one of them outside its chord.
-    pub is_left_open: bool,
-    /// What stands for the bass of its chord at the moment.
-    pub bass: BassHeard,
+    /// Why the pool of the moment holds it, or does not; none for another answer to an open question, which no hypothesis
+    /// gives.
+    pub outcome: Option<reasons::Outcome>,
+    /// The other tests of the pool that would have left it out.
+    pub also: Vec<LeftOut>,
     /// Whether it is left out as a seventh chord whose root or seventh has not sounded.
     pub lacks_member: Option<bool>,
     /// Why it is left out as too costly to believe beside the cheapest reading, where it is (`offers::order::cost`).
@@ -317,8 +299,6 @@ pub struct Record {
     pub(super) left_by: std::collections::HashMap<KeyHypothesisId, LeftAt>,
     /// The same for each hypothesis held at the slice being recorded, until it is stored.
     pub(super) pending_left: Vec<Option<LeftAt>>,
-    /// Whether the notes bear out any reading of the moment, as the offering judged.
-    pub any_borne_out: Option<bool>,
     /// The hypotheses stored after the last slice recorded that follow the reading on.
     pub(super) carriers: HashSet<KeyHypothesisId>,
     /// Whether each hypothesis held at the slice being recorded follows the reading on, until it is stored.
@@ -333,6 +313,12 @@ pub struct Record {
 }
 
 impl Record {
+    /// What the pool of the moment decided of the reading, from the hypothesis that tells it best (`telling`), if any gives it.
+    pub fn pool_outcome(&self) -> Option<reasons::Outcome> {
+        let entries = self.offer_entries.iter().filter(|entry| entry.label == self.target.reading);
+        telling(entries.filter_map(|entry| entry.outcome.as_ref()))
+    }
+
     pub(super) fn new(target: Target) -> Record {
         Record {
             target,
@@ -353,7 +339,6 @@ impl Record {
             local_left: None,
             left_by: std::collections::HashMap::new(),
             pending_left: Vec::new(),
-            any_borne_out: None,
             carriers: HashSet::new(),
             pending_carriers: Vec::new(),
             noted: Vec::new(),
