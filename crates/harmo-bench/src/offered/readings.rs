@@ -17,10 +17,10 @@ pub fn by_reading(verdicts: &[Vec<OfferedVerdict>], places: &[Vec<usize>]) -> Ve
 }
 
 /// Returns, for each reading offered at a frame in order, the index of the option whose verdict it takes, as
-/// `by_reading` chooses it.
+/// `by_reading` chooses it. A frame that no expert labels has places but no verdicts, and so no reading to judge.
 pub fn reading_options(verdicts: &[OfferedVerdict], places: &[usize]) -> Vec<usize> {
     let rank = |v: &OfferedVerdict| (v.kind.category(), v.chord, v.key, v.kind.index());
-    best_of_each(places, |option| rank(&verdicts[option]))
+    best_of_each(&places[..places.len().min(verdicts.len())], |option| rank(&verdicts[option]))
 }
 
 /// Returns, for each reading that a saved run offers at a moment, the index of the option it is counted as. `numbers` gives the
@@ -61,5 +61,10 @@ mod tests {
         let verdicts = vec![vec![UNEXPLAINED, DEFENSIBLE, UNEXPLAINED]];
         let places = vec![vec![0, 0, 1]];
         assert_eq!(by_reading(&verdicts, &places), vec![vec![DEFENSIBLE, UNEXPLAINED]]);
+    }
+
+    #[test]
+    fn a_frame_without_verdicts_has_no_reading_to_judge() {
+        assert_eq!(by_reading(&[vec![]], &[vec![0, 0]]), vec![Vec::<OfferedVerdict>::new()]);
     }
 }
