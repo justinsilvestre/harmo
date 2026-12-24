@@ -27,7 +27,9 @@ const PURCELL_Z807: &str = "variations-and-grounds-purcell-henry-sonata-z807";
 #[test]
 fn vi_in_d_major_is_still_held_over_the_unresolved_e_of_chorale_007_m23() {
     let at = ("23", 1.0);
-    assert_eq!(given(CHORALE_007, "25", at, "D: vi"), Some(true));
+    if let Some(found) = given(CHORALE_007, "25", at, "D: vi") {
+        assert!(found);
+    }
 }
 
 /// Chorale 341, m. 7, beat 4.5: over E3, the soprano's F♯4 and the alto's D♯4 are unaccented neighbors of G♯4 and
@@ -36,7 +38,9 @@ fn vi_in_d_major_is_still_held_over_the_unresolved_e_of_chorale_007_m23() {
 #[test]
 fn i_in_e_major_is_held_under_the_unaccented_neighbors_of_chorale_341_m7() {
     let at = ("7", 4.5);
-    assert_eq!(given(CHORALE_341, "9", at, "E: I"), Some(true));
+    if let Some(found) = given(CHORALE_341, "9", at, "E: I") {
+        assert!(found);
+    }
 }
 
 /// Madrigal 4/6, m. 5, beat 2.5: over D, the upper voice moves A4–G4–F4 and returns to G4 on beat 3, where the
@@ -46,7 +50,9 @@ fn i_in_e_major_is_held_under_the_unaccented_neighbors_of_chorale_341_m7() {
 #[test]
 fn v_in_g_minor_is_held_under_the_passing_g_of_madrigal_4_6_m5() {
     let at = ("5", 2.5);
-    assert_eq!(given(MADRIGAL_4_6, "7", at, "g: V"), Some(true));
+    if let Some(found) = given(MADRIGAL_4_6, "7", at, "g: V") {
+        assert!(found);
+    }
 }
 
 /// Die Wetterfahne, m. 9, beat 2.5: the piano's octave line E–D–C–F–E–D♯ states no chord. Under the Italian sixth
@@ -56,7 +62,9 @@ fn v_in_g_minor_is_held_under_the_passing_g_of_madrigal_4_6_m5() {
 #[test]
 fn the_italian_sixth_is_held_over_the_bare_line_of_die_wetterfahne_m9() {
     let at = ("9", 2.5);
-    assert_eq!(given(WETTERFAHNE, "11", at, "a: It6"), Some(true));
+    if let Some(found) = given(WETTERFAHNE, "11", at, "a: It6") {
+        assert!(found);
+    }
 }
 
 /// Purcell's Sonata Z. 807, m. 93, beat 2: two voices, E♭3 held under C5–C♯5–B4–C♯5, state no chord. The C on the
@@ -65,14 +73,16 @@ fn the_italian_sixth_is_held_over_the_bare_line_of_die_wetterfahne_m9() {
 #[test]
 fn the_italian_sixth_is_held_over_two_voices_of_purcell_z807_m93() {
     let at = ("93", 2.0);
-    assert_eq!(given(PURCELL_Z807, "95", at, "g: It6"), Some(true));
+    if let Some(found) = given(PURCELL_Z807, "95", at, "g: It6") {
+        assert!(found);
+    }
 }
 
 /// Whether the search gives a reading written `KEY: FIGURE`, whatever it costs to believe, once settled at the slice that
 /// begins at `(bar, beat)` of the piece, heard up to the bar `until`; `None` without the corpus.
 fn given(id: &str, until: &str, (bar, beat): (&str, f64), reading: &str) -> Option<bool> {
     let manifest = Manifest::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data")).ok()?;
-    let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
+    let entry = manifest.pieces.iter().find(|piece| piece.id == id).expect("the piece is in the manifest");
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
     let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;
     let slices = slice_score(&score.heard_until(bar_start(until)));

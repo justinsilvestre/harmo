@@ -34,7 +34,9 @@ const C_SHARP: i32 = 7;
 #[test]
 fn the_diminished_chord_begun_in_the_rest_is_not_kept_over_the_b_of_k_283_i_m108() {
     let chord = Chord::new(C_SHARP, Quality::Diminished);
-    assert_eq!(held(K_283_1, "110", ("108", 2.75), chord), Some(false));
+    if let Some(found) = held(K_283_1, "110", ("108", 2.75), chord) {
+        assert!(!found);
+    }
 }
 
 /// K. 613, m. 268: m. 267 is a lone scale, and C3–E3–G3–B♭3 is struck again at the bar line. The B♭ major chord
@@ -42,7 +44,9 @@ fn the_diminished_chord_begun_in_the_rest_is_not_kept_over_the_b_of_k_283_i_m108
 #[test]
 fn the_chord_begun_in_the_lone_scale_is_not_kept_over_the_c_of_k_613_m268() {
     let chord = Chord::new(B_FLAT, Quality::Major);
-    assert_eq!(held(K_613, "270", ("268", 2.5), chord), Some(false));
+    if let Some(found) = held(K_613, "270", ("268", 2.5), chord) {
+        assert!(!found);
+    }
 }
 
 /// K. 333/iii, m. 206: the left hand rests through beats 2 and 3 under the melody's B♭5–A5–G5 and strikes D3–B♭3
@@ -50,7 +54,9 @@ fn the_chord_begun_in_the_lone_scale_is_not_kept_over_the_c_of_k_613_m268() {
 #[test]
 fn the_e_flat_chord_begun_in_the_rest_is_not_kept_over_the_d_of_k_333_iii_m206() {
     let chord = Chord::new(E_FLAT, Quality::Major);
-    assert_eq!(held(K_333_3, "208", ("206", 4.0 + 1.0 / 3.0), chord), Some(false));
+    if let Some(found) = held(K_333_3, "208", ("206", 4.0 + 1.0 / 3.0), chord) {
+        assert!(!found);
+    }
 }
 
 /// K. 279/i, m. 19: the dominant seventh on D, over D3 on beat 3, is still kept over D3–F♯3 struck again on the
@@ -59,7 +65,9 @@ fn the_e_flat_chord_begun_in_the_rest_is_not_kept_over_the_d_of_k_333_iii_m206()
 #[test]
 fn the_dominant_the_bass_sounded_under_is_kept_over_it_after_the_rest_of_k_279_i_m19() {
     let chord = Chord::new(D, Quality::DominantSeventh);
-    assert_eq!(held(K_279_1, "21", ("19", 4.5), chord), Some(true));
+    if let Some(found) = held(K_279_1, "21", ("19", 4.5), chord) {
+        assert!(found);
+    }
 }
 
 /// Op. 59 no. 2/iv, m. 9: E minor over E3 on the downbeat, the cello passing down to D3 on beat 3, resting on beat
@@ -68,7 +76,9 @@ fn the_dominant_the_bass_sounded_under_is_kept_over_it_after_the_rest_of_k_279_i
 #[test]
 fn e_minor_is_not_kept_over_the_passing_d_struck_again_of_op_59_no_2_iv_m9() {
     let chord = Chord::new(E, Quality::Minor);
-    assert_eq!(held(OP_59_2_4, "11", ("9", 4.5), chord), Some(false));
+    if let Some(found) = held(OP_59_2_4, "11", ("9", 4.5), chord) {
+        assert!(!found);
+    }
 }
 
 /// Op. 59 no. 2/iv, m. 286: C major over the cello's C3, struck again after a rest on the second half of beat 4
@@ -76,14 +86,16 @@ fn e_minor_is_not_kept_over_the_passing_d_struck_again_of_op_59_no_2_iv_m9() {
 #[test]
 fn c_major_is_kept_over_its_own_pedal_after_the_rest_of_op_59_no_2_iv_m286() {
     let chord = Chord::new(C, Quality::Major);
-    assert_eq!(held(OP_59_2_4, "288", ("286", 4.5), chord), Some(true));
+    if let Some(found) = held(OP_59_2_4, "288", ("286", 4.5), chord) {
+        assert!(found);
+    }
 }
 
 /// Whether a reading of `chord` is offered once settled at the slice that begins at `(bar, beat)` of the piece,
 /// heard up to the bar `until`; `None` without the corpus.
 fn held(id: &str, until: &str, (bar, beat): (&str, f64), chord: Chord) -> Option<bool> {
     let manifest = Manifest::load(Path::new("../../data")).ok()?;
-    let entry = manifest.pieces.iter().find(|piece| piece.id == id)?;
+    let entry = manifest.pieces.iter().find(|piece| piece.id == id).expect("the piece is in the manifest");
     let score = read_score(&manifest.root.join(&entry.score)).expect("the score reads");
     let bar_start = |number: &str| score.measures.iter().find(|m| m.number == number).expect("the bar").start;
     let slices = slice_score(&score.heard_until(bar_start(until)));
