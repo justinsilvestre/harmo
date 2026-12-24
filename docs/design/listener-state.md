@@ -326,6 +326,22 @@ Caplin separates the cadential arrival, "where the final harmony of the cadentia
 - **Open:** deceptive or evaded (Caplin pp. 209, 211); half cadence or evaded cadence, where "listeners may disagree" (p. 103); half cadence or dominant arrival (p. 209); I–V–I as a cadence or a prolonged tonic (p. 24); the readings of two cadences in a row (p. 45); a cadence in the dominant's key followed at once by the home key, heard also as a half cadence (pp. 121–122).
 - **Grouping** (decision 15): the questions that turn on grouping (half cadence or evaded, deceptive or evaded, I–V–I) stay open, both readings held, unless a phrase boundary is heard. Bar position, a fermata and a closing melody order them but do not decide them. A cadence elsewhere than at the opening confirms its key only as a new group begins.
 
+### Which perfect and imperfect cadences are offered
+
+Several histories often lead to the same reading of a chord. One may hear the tonic arrive where another has heard it since the beat before, and which of them the search stored has no musical meaning. So any history that leads to a reading may propose a perfect or imperfect cadence. But a cadence claims that something arrives, and among the many ways to hear a passage there is nearly always one in which something does. The notes therefore decide whether the cadence holds (`crates/harmo/src/readers/cadence/borne_out.rs`):
+
+- **The bass goes from the fifth note of the key to the first.** The dominant must "occur exclusively in root position prior to the moment of cadential arrival" (Caplin p. 23). The bass is read from the written voices (`crates/harmo/src/score/bass_line.rs`), since in a broken chord the notes above the real bass are "inner voices that are simply filling in the chords" (KPA p. 115). A note that only returns above lower ones is not the bass, nor is a root that a figure reaches between beats by leaping up from a lower note of the chord, nor a melody note that sounds alone before the bass.
+- **A perfect cadence arrives with the tonic's bass,** where the last chord "first appears" (Caplin p. 31), even if the rest of the chord comes up to two quarter notes later. It is then offered with the readings in its key at the moment of the bass. An imperfect cadence is offered only where the bass is struck with its chord: where the third came later over an earlier bass, two judges called 9 of 20 verdicts "wrong", mostly because the bass was a note of a figure over a pedal.
+- **The mode is the one the notes show.** A minor piece may still end on a major chord (KPA p. 357).
+- **The melody tells the type.** Within two quarter notes it settles on the first note for a perfect cadence, or on the third for an imperfect one. An ending on the fifth is left out: Caplin calls it perhaps "a highly exceptional situation" (p. 93), though the other textbooks allow it.
+- **An imperfect cadence needs a phrase to close** (Caplin p. 16): four quarter notes or more since the last fermata or silence, and a tonic that does not begin the next group.
+
+A cadence left out names the condition that stopped it, such as "the bass goes C–F–B–C, not from the root of the dominant to the tonic" (`probe-cadences`).
+
+**Half and deceptive cadences** are those that the history stored of the reading hears. The conditions tried for half cadences missed the limit set for a blind sample, mostly where the old key was still offered after the music had moved to the key of V.
+
+**Finding.** On new pieces, two judges called 2% of their verdicts on the perfect cadences this adds "wrong", against 4% on those offered before, and 18% on the imperfect ones, against 21%. The limits of two and four quarter notes, and of eight for the bass and the mode, are the engine's own.
+
 ### The cadential six-four
 
 Its function is fixed: "the cadential I64 does not represent a tonic triad" (KPA p. 135); its sixth and fourth "function as suspensions (or appoggiaturas)" over the dominant (Caplin p. 59). Its label is open, I64–V or V64–53 (KPA p. 135; B&S p. 235): one reading written two ways.

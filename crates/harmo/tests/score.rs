@@ -1,5 +1,6 @@
 //! Tests of `harmo::score`.
 
+mod bass_line;
 mod endings;
 mod lines;
 mod meter;

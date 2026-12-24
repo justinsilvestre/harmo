@@ -7,13 +7,14 @@ use harmo::engine::model::KeySegment;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard;
-use harmo::offers::offered::closure::{OfferedHearing, hear_offered};
+use harmo::offers::offered::closure::{OfferedHearing, hear_offered, left_out};
 use harmo::readers::Finding;
 use harmo::readers::cadence::hearing::hearing_at;
 use harmo::readers::cadence::judgment::Judgment;
 use harmo::readers::cadence::trace::describe;
 use harmo::readers::cadence::{Cadence, CadenceKind};
 use harmo::score::frames::FRAME;
+use harmo_bench::cadence::labels::CadenceLabel;
 use harmo_bench::cadence::matching::CADENCE_TOLERANCE;
 use harmo_bench::cadence::offered::distinct_cadences;
 use harmo_bench::runner::{BenchPiece, EvalConfig};
@@ -49,8 +50,8 @@ pub struct CadenceSite {
     pub chords: Vec<String>,
     /// The analyst's labels at the site and the two distinct labels before it.
     pub expert: Vec<String>,
-    /// For a label for which no reading offered hears a cadence of its type, what the detector finds on the reading
-    /// offered first at the slice nearest the label: the rule that rejected a cadence and what it found, or
+    /// For a label for which no reading offered hears a cadence of its type, the condition that left out one that some
+    /// history hears near it, or else what the detector finds on the reading offered first at the slice nearest the label: the rule that rejected a cadence and what it found, or
     /// `heard` and the cadence it hears there.
     pub rejected: Option<(String, String)>,
     /// For a site with a detection, the melody at its arrival: the time from the melody note sounding there
@@ -67,12 +68,13 @@ pub fn probe(pieces: &[BenchPiece], rules: &RuleSet, config: &EvalConfig) -> Vec
         .collect()
 }
 
-/// A cadence offered at a moment, with the place of the best-placed reading offered that hears it.
+/// A cadence offered at a moment, with the place of the best-placed reading offered that hears it and how it hears it.
 #[derive(Clone, Copy)]
-struct Offer {
+struct Offer<'a> {
     at: usize,
     cadence: Cadence,
     rank: usize,
+    judgment: &'a Judgment,
 }
 
 /// What the probe of one piece reads.
@@ -92,15 +94,17 @@ impl Probed<'_> {
         Heard::at(self.analysis, &self.piece.slices, at, self.config.judged().offers.offer_lag)
     }
 
-    /// What the reading offered at `rank` at the moment `at` hears there: the cadence's judgment, or what rejected one.
-    fn hearing(&self, at: usize, rank: usize) -> Option<Result<Judgment, Finding>> {
-        let hypothesis = self.hearings[at].get(rank)?.hypothesis;
+    /// What the first hypothesis of the reading offered first at the moment `at` hears there in the history stored of it:
+    /// the cadence's judgment, or what rejected one.
+    fn hearing(&self, at: usize) -> Option<Result<Judgment, Finding>> {
+        let hypothesis = self.hearings[at].first()?.hypothesis;
         Some(hearing_at(&self.heard(at), hypothesis, self.config.offers.offer_lag))
     }
 
-    /// The segment that the reading offered at `rank` at the moment `at` reads there, and the two before it.
-    fn segments_before(&self, at: usize, rank: usize) -> Vec<KeySegment> {
-        let Some(hearing) = self.hearings[at].get(rank) else { return vec![] };
+    /// The segment that the reading offered first at the moment `at` reads there, and the two before it, in the history
+    /// stored of it.
+    fn segments_before(&self, at: usize) -> Vec<KeySegment> {
+        let Some(hearing) = self.hearings[at].first() else { return vec![] };
         let heard = self.heard(at);
         let segments: Vec<KeySegment> = heard
             .segments_of(hearing.hypothesis)
@@ -126,7 +130,6 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
         let matched = around.iter().filter(has_type).min_by_key(|o| o.rank).copied();
         let detected = matched.or_else(|| around.iter().min_by_key(|o| o.rank).copied());
         let at = slice_nearest(piece, label.time);
-        let (reader_at, reader_rank) = detected.map_or((at, 0), |o| (o.at, o.rank));
         sites.push(CadenceSite {
             site: "label",
             label: Some(label.kind.map_or("phrase end", |k| k.abbreviation()).into()),
@@ -137,8 +140,14 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
             offered: around.iter().map(|o| described(&probed, o, label.time)).collect(),
             nearest: nearest(&probed, &offers, label.time)
                 .map(|o| (probed.time(o) - label.time, o.cadence.kind.abbreviation().into())),
-            chords: probed.segments_before(reader_at, reader_rank).iter().map(describe).collect(),
-            rejected: matched.is_none().then(|| rejection(&probed, at)).flatten(),
+            chords: detected.map_or_else(
+                || probed.segments_before(at).iter().map(describe).collect(),
+                |o| read_chords(o.judgment),
+            ),
+            rejected: matched
+                .is_none()
+                .then(|| not_borne_out(&probed, label).or_else(|| rejection(&probed, at)))
+                .flatten(),
             ..site_at(piece, label.time)
         });
     }
@@ -147,7 +156,6 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
         let time = probed.time(offer);
         let nearest_label =
             labels.iter().min_by(|a, b| (a.time - time).abs().total_cmp(&(b.time - time).abs()));
-        let judgment = probed.hearing(offer.at, offer.rank).and_then(Result::ok);
         sites.push(CadenceSite {
             site: "false",
             detected: Some(offer.cadence.kind.abbreviation().into()),
@@ -159,7 +167,7 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
             phrase_end_distance: piece.phrase_ends.as_ref().and_then(|ends| {
                 ends.iter().map(|end| end - time).min_by(|a, b| a.abs().total_cmp(&b.abs()))
             }),
-            chords: judgment.as_ref().map_or(vec![], read_chords),
+            chords: read_chords(offer.judgment),
             ..site_at(piece, time)
         });
     }
@@ -171,15 +179,14 @@ fn is_near(a: f64, b: f64) -> bool {
 }
 
 /// Every distinct cadence offered at each moment, with the place of the best-placed reading that hears it.
-fn offers_of(hearings: &[Vec<OfferedHearing>]) -> Vec<Offer> {
+fn offers_of<'a>(hearings: &'a [Vec<OfferedHearing>]) -> Vec<Offer<'a>> {
     let mut offers = Vec::new();
     for (at, heard) in hearings.iter().enumerate() {
         for cadence in distinct_cadences(heard) {
-            let rank = heard
-                .iter()
-                .position(|h| h.cadences_now().any(|c| c == cadence))
-                .expect("heard by some reading");
-            offers.push(Offer { at, cadence, rank });
+            let heard_by = |h: &'a OfferedHearing| h.cadences.iter().find(|c| c.cadence == cadence);
+            let first = heard.iter().enumerate().find_map(|(rank, h)| Some((rank, heard_by(h)?)));
+            let (rank, judgment) = first.expect("heard by some reading");
+            offers.push(Offer { at, cadence, rank, judgment: &judgment.judgment });
         }
     }
     offers
@@ -191,7 +198,7 @@ fn described(probed: &Probed, offer: &Offer, from: f64) -> (f64, String, String,
 }
 
 /// The cadence offered nearest `time`, the best-placed first among those equally near.
-fn nearest<'a>(probed: &Probed, offers: &'a [Offer], time: f64) -> Option<&'a Offer> {
+fn nearest<'a>(probed: &Probed, offers: &'a [Offer<'a>], time: f64) -> Option<&'a Offer<'a>> {
     let distance = |o: &Offer| (probed.time(o) - time).abs();
     offers.iter().min_by(|a, b| distance(a).total_cmp(&distance(b)).then(a.rank.cmp(&b.rank)))
 }
@@ -202,10 +209,20 @@ fn slice_nearest(piece: &BenchPiece, time: f64) -> usize {
     (0..piece.slices.len()).min_by(|&a, &b| distance(a).total_cmp(&distance(b))).unwrap_or(0)
 }
 
+/// For an authentic cadence labeled, the condition that left out a cadence of its type that some history of a reading
+/// offered hears near it, and what it found.
+fn not_borne_out(probed: &Probed, label: &CadenceLabel) -> Option<(String, String)> {
+    let slices = &probed.piece.slices;
+    let near = (0..slices.len()).filter(|&at| is_near(slices[at].start, label.time));
+    let mut left = near.flat_map(|at| left_out(&probed.heard(at), &probed.config.offers));
+    let (_, why) = left.find(|(cadence, _)| label.kind == Some(cadence.kind))?;
+    Some((why.rule.into(), why.found))
+}
+
 /// What the detector finds on the reading offered first at the moment `at`: the rule that rejected a cadence and
 /// what it found, or the cadence it hears.
 fn rejection(probed: &Probed, at: usize) -> Option<(String, String)> {
-    match probed.hearing(at, 0)? {
+    match probed.hearing(at)? {
         Ok(judgment) => {
             Some(("heard".into(), format!("a {} in {}", judgment.kind.abbreviation(), judgment.key.name())))
         }

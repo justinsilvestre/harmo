@@ -26,7 +26,7 @@ pub fn replaced_by(first_endings: &[Range<usize>], at: usize) -> &[Range<usize>]
 }
 
 /// Returns whether slice `at` lies in one of the replaced first endings.
-pub(super) fn is_replaced(replaced: &[Range<usize>], at: usize) -> bool {
+pub(crate) fn is_replaced(replaced: &[Range<usize>], at: usize) -> bool {
     replaced.iter().any(|ending| ending.contains(&at))
 }
 

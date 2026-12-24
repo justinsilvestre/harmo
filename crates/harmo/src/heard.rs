@@ -70,6 +70,13 @@ impl<'a> Heard<'a> {
         Heard { bars: &[], ..Heard::through(self.analysis, self.searched, self.now, last) }
     }
 
+    /// Returns what had been heard at slice `now`, which has been heard, once `lag` quarter notes more had begun, or all
+    /// that has been heard now where that is less.
+    pub fn when(&self, now: usize, lag: f64) -> Heard<'a> {
+        let last = lagged_slice(self.slices, now, lag);
+        Heard::through(self.analysis, self.searched, now, last).with_bars(self.bars)
+    }
+
     /// Returns what has been heard once the piece is over, for what each hypothesis settles for good when it is stored.
     pub fn to_the_end(&self) -> Heard<'a> {
         let last = self.searched.len() - 1;
