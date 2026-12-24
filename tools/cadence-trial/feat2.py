@@ -75,9 +75,12 @@ def rootholds(S,b,root,ton):
     for i in range(len(b)-1,-1,-1):
         x=b[i]
         if x[2]==root:
+            # a broken chord that rises by leap from another of its notes within the beat has that note as its bass
+            k=i-1
+            if x[3]<=1 and k>=0 and b[k][2] in V7(root) and b[k][2]!=root and x[1]-b[k][1]>=3 and b[k][3]>=x[3]: return False
             for y in b[i+1:]:
                 if y[2]==root or (y[2]==ton-1 and abs(y[1]-x[1])<=3): continue
-                if y[1]>x[1] and (y[2] in V7(root) or y[3]<=1 and y[3]<=x[3]) : continue
+                if y[1]>x[1] and y[3]<=max(1,x[3]) and (y[2] in V7(root) or y[3]<=x[3]) : continue
                 return False
             return True
         if x[2] not in V7(root) and x[3]>=1 and not (i>0 and any(z[2]==root and z[1]<x[1] and z[3]>x[3] for z in b[max(0,i-4):i])): return False
@@ -286,6 +289,11 @@ def other_key(S,at,ton,pacs):
     c=[a for a,y in pacs if a<at]
     if not c: return False
     a=max(c); return any(x==a and nk(y)==ton+1 for x,y in pacs) and not any(x[1]==ton-1 for s in S[a+1:at] for x in s[6])
+def hc_more(S,a,ky,f):
+    """the bass moves to the fifth degree here, under a plain triad, in the mode heard, and not from its own root-position dominant"""
+    ton=nk(ky); b,_=bass_before(S,a,ton); n=S[a][6]
+    moves=(not b or b[-1][2]!=ton+1) and bool(n) and n[0][1]==ton+1 and bool(n[0][2])
+    return moves and hmode(S,a,ky) and not (f['fifthbass'] and f['raised4']) and not (f['seventh'] is not None and f['seventh']<1)
 def final(r):
     """the cadences offered under the conditions: {(slice, kind, key)}"""
     S=r['slices']; out=set()
@@ -299,11 +307,11 @@ def final(r):
         a,k,ky=o['at'],o['kind'],o['key']
         if k=='HC':
             f=hcf(S,a,ky); f['mb']=mbreak(S,a,f['len']); after(r,o,f)
-            if hc_ok(f) and (stated(S,a,nk(ky)+1,f['len']) or NOSTATE) and not sounded(S,a,nk(ky)+1) and not other_key(S,a,nk(ky),p): out.add((a,k,ky))
+            if hc_ok(f) and hc_more(S,a,ky,f) and (stated(S,a,nk(ky)+1,f['len']) or NOSTATE) and not sounded(S,a,nk(ky)+1) and not other_key(S,a,nk(ky),p): out.add((a,k,ky))
     return out
 def ends(r):
     """the phrase endings: at a cadence, and where the whole texture falls silent or a fermata ends"""
-    S=r['slices']; e={a for a,k,y in r['final']}
+    S=r['slices']; e={a for a,k,y in r['final'] if k!='IAC'}
     for i in range(len(S)):
         if not any(x[2] for x in S[i][6]) : continue
         n=next((j for j in range(i+1,len(S)) if any(x[2] for x in S[j][6])),None)
