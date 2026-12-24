@@ -1,0 +1,31 @@
+T028: quartets-haydn-franz-joseph-op20-no5-4, measure 56, time 221.75 (quarter notes from the start)
+judging point: time 229.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: iv6
+chord to judge: iv in f (F minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no5-4 around 221.75
+--- expert (main)
+m55       216.00   f: iv [Bbm]
+m56       220.00   f: iv6 [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m54 214: Eb5 [A3]
+  m54 215: Eb5 [A3]
+  m55 216: Bb3 Eb5 F5
+  m55 217: Bb2 Db5 [Bb3 F5]
+  m55 217.5: C5 [Bb2 Bb3 F5]
+  m55 218: Bb2 Db5 [F5]
+  m55 219: C3 [F5]
+  m56 220: Db3 Bb4
+  m56 221: C3 [Bb4]
+  m56 221.5: Db3 [Bb4]   <== the moment, at time 221.75, while these notes sound
+  m56 222: Eb3 Gb5
+  m56 223: Db3 [Gb5]
+  m56 223.5: Eb3 [Gb5]
+  m57 224: F3 A4
+  m57 225: Eb4 [F3 A4]
+  m57 226: Eb4 C6 [F3 A4]
+  m57 227: G3 Eb4 C5 [C6]
+  m57 227.5: A3 [Eb4 C5 C6]
+  m58 228: Bb3 Eb4 C5 F5
+  m58 229: Db4 Bb4 [Bb3 F5]
+  m58 229.5: C4 A4 [Bb3 F5]   (last onset heard by the judging point)
