@@ -34,7 +34,8 @@ pub fn hearing_at(heard: &Heard, hypothesis: KeyHypothesisId, lag: f64) -> Resul
         .map(|s| heard.segment(s.hypothesis))
         .take_while(|s| s.heard.start as usize <= horizon)
         .collect();
-    let endings = arrivals_in(&path, slices, lag);
+    let mut endings = arrivals_in(&path, slices, lag);
+    endings.retain(|ending| ending.slice <= at);
     let judgment = judge(&Moment {
         segments: &recent[..count],
         index,

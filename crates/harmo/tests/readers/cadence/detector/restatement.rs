@@ -7,6 +7,7 @@ use harmo::engine::model::{ChordSegment, Function};
 use harmo::pitch::{Tpc, tpc_from_name};
 use harmo::readers::cadence::CadenceKind;
 use harmo::readers::cadence::detector::*;
+use harmo::readers::cadence::reader::arrivals_in;
 use harmo::score::slicing::Slice;
 use harmo::score::slicing::SliceNote;
 use harmo::theory::chord::{Chord, Quality};
@@ -37,10 +38,13 @@ fn segment(start: u32, root: &str, quality: Quality, bass: &str) -> KeySegment {
     KeySegment { heard, function: Function::diatonic(Key::new(tpc("C"), Mode::Major)) }
 }
 
-/// Five bars of 4/4, a slice a beat, each sounding the bar's melody note over a lower voice: a phrase's
-/// beginning, two bars of other music, the approach to the dominant, and then `last`.
+/// Five bars: a phrase's beginning, two bars of other music, the approach to the dominant, and then `last`.
 fn slices(last: [i32; 4]) -> Vec<Slice> {
-    let bars = [OPENING, OTHER, OTHER, APPROACH, last];
+    slices_of(&[OPENING, OTHER, OTHER, APPROACH, last])
+}
+
+/// Bars of 4/4, a slice a beat, each sounding the bar's melody note over a lower voice.
+fn slices_of(bars: &[[i32; 4]]) -> Vec<Slice> {
     let level = |beat: usize| match beat {
         0 => 4,
         2 => 3,
@@ -71,7 +75,7 @@ fn slices(last: [i32; 4]) -> Vec<Slice> {
             crossed: vec![],
         }
     };
-    (0..20).map(slice).collect()
+    (0..4 * bars.len()).map(slice).collect()
 }
 
 /// ii6 on the second beat of the fourth bar, the dominant on its third beat, and the tonic on the next
@@ -138,4 +142,23 @@ fn the_half_cadence_is_traced_to_the_restated_beginning() {
         .map(|f| f.rule)
         .collect();
     assert_eq!(rules, vec!["cadence.half_arrival", "cadence.restated_beginning", "cadence.arrival_meter"]);
+}
+
+#[test]
+fn a_beginning_that_returned_once_is_known_when_it_returns_again() {
+    let approach = [81, 81, 71, 71];
+    let phrases = [
+        OPENING, OTHER, OTHER, APPROACH, OPENING, OTHER, OTHER, OTHER, OTHER, OTHER, OTHER, approach, OPENING,
+    ];
+    let after = |bars: u32| {
+        segments(Quality::Major)
+            .map(|s| KeySegment { heard: ChordSegment { start: s.heard.start + 4 * bars, ..s.heard }, ..s })
+    };
+    let segments = [after(0), after(8)].concat();
+    let halves: Vec<usize> = arrivals_in(&segments, &slices_of(&phrases), 2.0)
+        .iter()
+        .filter(|arrival| arrival.kind == CadenceKind::Half)
+        .map(|arrival| arrival.slice)
+        .collect();
+    assert_eq!(halves, vec![14, 46]);
 }

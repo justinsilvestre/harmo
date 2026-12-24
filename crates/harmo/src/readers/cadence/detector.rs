@@ -39,8 +39,8 @@ pub struct Moment<'a> {
     /// The time up to which the listener has heard the music when the moment is judged. The segments end
     /// with what is heard ahead of the moment; a reading that later music may revise hears further.
     pub heard_until: f64,
-    /// The reading's cadences as first heard, before `cadence.restated_beginning` applies, in order.
-    /// Music that returns from one of them restates an ending, not a beginning.
+    /// The reading's cadences that count as endings, in order (`reader::arrivals_in`). Music that
+    /// returns from one of them restates an ending, not a beginning.
     pub endings: &'a [Arrival],
 }
 

@@ -31,7 +31,7 @@ pub fn cadences_now(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<Cade
 /// carries forward the cadences first heard so far and those it has kept as goals of passages.
 #[derive(Default)]
 pub struct CadenceListener {
-    /// The cadences as first heard, before `cadence.restated_beginning` and `cadence.goal_of_passage` apply.
+    /// The cadences that count as endings for the moments after them (`InTurn`).
     arrivals: Vec<Arrival>,
     goals: Goals<Judgment>,
     /// The first endings whose later endings have been heard.
@@ -49,13 +49,14 @@ impl CadenceListener {
         self.first_endings.extend(new.filter_map(|(later, slice)| Some(slice.replaces_ending?..later)));
         self.slices_heard = slices.len();
         let first_endings = &self.first_endings;
-        if let Some(first) = judged_now(heard, first_endings, (NOTHING_HEARD, &[])) {
-            let slice = first.cadence().slice;
-            self.arrivals.push(Arrival { slice, kind: first.kind, heard_at: slices[slice].start + lag });
-        }
+        let first = judged_now(heard, first_endings, (NOTHING_HEARD, &[]));
+        self.arrivals.extend(first.iter().map(|judgment| arrival(judgment, slices, lag)));
         let judgment = judged_now(heard, first_endings, (slices[at].start + lag, &self.arrivals))?;
-        let arrival = |judgment: &Judgment| (judgment.cadence().slice, judgment.kind);
-        self.goals.hear(judgment, arrival, (slices, first_endings)).map(|judgment| judgment.cadence())
+        if first.is_none() {
+            self.arrivals.push(arrival(&judgment, slices, lag));
+        }
+        let place = |judgment: &Judgment| (judgment.cadence().slice, judgment.kind);
+        self.goals.hear(judgment, place, (slices, first_endings)).map(|judgment| judgment.cadence())
     }
 }
 
@@ -107,16 +108,11 @@ pub fn judgments_along(
     // A chord that opened more than the lag before the moment was judged before the ways part.
     let parted = slices[first[0].heard.start as usize].start - lag - 1e-6;
     let bound = slices.partition_point(|slice| slice.start < parted);
-    let early = |hearing| judged_within(before, 0..bound, (slices, lag), hearing);
-    let early_first = early((NOTHING_HEARD, &[]));
-    let early_arrivals = arrivals(&early_first, slices, lag);
-    let early = early((f64::INFINITY, &early_arrivals));
+    let early = heard_in_turn(before, 0..bound, (slices, lag), InTurn::default());
     let along = |way: &Vec<KeySegment>| {
         let segments: Vec<KeySegment> = before.iter().chain(way).copied().collect();
-        let late = |hearing| judged_within(&segments, bound..usize::MAX, (slices, lag), hearing);
-        let first = early_first.iter().cloned().chain(late((NOTHING_HEARD, &[])));
-        let endings = arrivals(&first.collect::<Vec<_>>(), slices, lag);
-        goals_of_passages(early.iter().cloned().chain(late((f64::INFINITY, &endings))), slices)
+        let heard = heard_in_turn(&segments, bound..usize::MAX, (slices, lag), early.clone());
+        goals_of_passages(heard.judgments.into_iter(), slices)
     };
     ways.iter().map(along).collect()
 }
@@ -129,36 +125,42 @@ pub fn judgments_top(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<Jud
 }
 
 pub(super) fn judgments_in(segments: &[KeySegment], slices: &[Slice], lag: f64) -> Vec<Judgment> {
-    let endings = arrivals_in(segments, slices, lag);
-    let judged = judged_as_heard(segments, slices, lag, (f64::INFINITY, &endings));
-    goals_of_passages(judged.into_iter(), slices)
+    let heard = heard_in_turn(segments, 0..usize::MAX, (slices, lag), InTurn::default());
+    goals_of_passages(heard.judgments.into_iter(), slices)
 }
 
-/// Judges each moment at which a segment opens as the listener hears the segments then (see `repeats`),
-/// on the segments heard `lag` quarter notes later, with the music heard until `heard_until` and the
-/// cadences heard before.
-fn judged_as_heard(
-    segments: &[KeySegment],
-    slices: &[Slice],
-    lag: f64,
-    hearing: (f64, &[Arrival]),
-) -> Vec<Judgment> {
-    judged_within(segments, 0..usize::MAX, (slices, lag), hearing)
+/// What the listener has heard of a reading's cadences up to a moment.
+#[derive(Clone, Default)]
+struct InTurn {
+    /// The judgments, before `cadence.goal_of_passage` applies.
+    judgments: Vec<Judgment>,
+    /// The cadences that the judgments after them count as endings: each as first heard, or where only a return of
+    /// earlier music makes one, as judged with it.
+    arrivals: Vec<Arrival>,
 }
 
-/// Judges, as `judged_as_heard` does, the segments that open at the slices `within`.
-fn judged_within(
+/// Judges in turn, after what was `heard` before, each moment at which a segment opens at one of the slices `within`, as the
+/// listener hears the segments then (see `repeats`), on the segments heard `lag` quarter notes later. Each is judged with
+/// the cadences before it, so that a phrase whose beginning returned is known as one when it returns again.
+fn heard_in_turn(
     segments: &[KeySegment],
     within: Range<usize>,
     (slices, lag): (&[Slice], f64),
-    hearing: (f64, &[Arrival]),
-) -> Vec<Judgment> {
-    let mut judged = Vec::new();
-    for (heard, opening) in stretches(segments, slices) {
-        let opening = opening.filter(|&index| within.contains(&(heard[index].heard.start as usize)));
-        judged.extend(opening.filter_map(|index| judged_at(&heard, (index, lag), slices, hearing)));
+    mut heard: InTurn,
+) -> InTurn {
+    for (segments, opening) in stretches(segments, slices) {
+        for index in opening.filter(|&index| within.contains(&(segments[index].heard.start as usize))) {
+            let judged = |hearing| judged_at(&segments, (index, lag), slices, hearing);
+            let first = judged((NOTHING_HEARD, &[]));
+            heard.arrivals.extend(first.iter().map(|judgment| arrival(judgment, slices, lag)));
+            let judgment = judged((f64::INFINITY, &heard.arrivals));
+            if first.is_none() {
+                heard.arrivals.extend(judgment.iter().map(|judgment| arrival(judgment, slices, lag)));
+            }
+            heard.judgments.extend(judgment);
+        }
     }
-    judged
+    heard
 }
 
 /// Splits the piece at the start of each later ending, and returns for each stretch the segments as the
@@ -180,11 +182,10 @@ fn stretches<'a>(segments: &'a [KeySegment], slices: &[Slice]) -> Vec<(Cow<'a, [
     starts.iter().enumerate().map(stretch).collect()
 }
 
-/// Returns the cadences of a reading as each is first heard, before `cadence.restated_beginning` and
-/// `cadence.goal_of_passage` apply, judged on the segments that begin by `lag` quarter notes after each.
+/// Returns the cadences that count as endings for the judgments on a reading (`InTurn`), judged on the segments that begin
+/// by `lag` quarter notes after each.
 pub fn arrivals_in(segments: &[KeySegment], slices: &[Slice], lag: f64) -> Vec<Arrival> {
-    let first = judged_as_heard(segments, slices, lag, (NOTHING_HEARD, &[]));
-    arrivals(&first, slices, lag)
+    heard_in_turn(segments, 0..usize::MAX, (slices, lag), InTurn::default()).arrivals
 }
 
 /// Judges the moment at which segment `index` opens, on the segments heard `lag` quarter notes later,
@@ -204,7 +205,7 @@ fn judged_at(
 /// heard before `cadence.restated_beginning` is applied.
 pub(crate) const NOTHING_HEARD: f64 = f64::NEG_INFINITY;
 
-/// A cadence as first heard, before `cadence.restated_beginning` and `cadence.goal_of_passage` apply:
+/// A cadence that counts as an ending for the moments after it, before `cadence.goal_of_passage` applies:
 /// the slice on which it arrives, its type, and the time by which the listener has heard it.
 #[derive(Clone, Copy, Debug)]
 pub struct Arrival {
@@ -213,13 +214,10 @@ pub struct Arrival {
     pub heard_at: f64,
 }
 
-/// Returns the cadences of the judgments as first heard, each heard `lag` quarter notes after it arrives.
-fn arrivals(judgments: &[Judgment], slices: &[Slice], lag: f64) -> Vec<Arrival> {
-    let arrival = |judgment: &Judgment| {
-        let slice = judgment.cadence().slice;
-        Arrival { slice, kind: judgment.kind, heard_at: slices[slice].start + lag }
-    };
-    judgments.iter().map(arrival).collect()
+/// Returns the cadence of a judgment, heard `lag` quarter notes after it arrives.
+fn arrival(judgment: &Judgment, slices: &[Slice], lag: f64) -> Arrival {
+    let slice = judgment.cadence().slice;
+    Arrival { slice, kind: judgment.kind, heard_at: slices[slice].start + lag }
 }
 
 /// Returns the times at which the cadences heard by `time` arrive, among those `cadence.goal_of_passage`
