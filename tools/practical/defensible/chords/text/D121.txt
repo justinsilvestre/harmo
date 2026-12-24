@@ -1,0 +1,29 @@
+D121: quartets-beethoven-ludwig-van-op018-no3-3, measure 52, time 154.875 (quarter notes from the start)
+judging point: time 162.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V65/V
+chord to judge: G# dm7 7 (G-sharp half-diminished seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op018-no3-3 around 154.875
+--- expert (main)
+m50       148.00   D: V7 [AMm7]
+m50       149.00   D: I64 [DM]
+m50       150.00   D: viio/vi [A#d]
+m51       151.00   D: vi [Bm]
+m52       154.00   D: V65/V [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m49 147: F#4 A4 [A2 A3]
+  m50 148: E4 G4 [A2 A3]
+  m50 149: D4 F#4 [A2 A3]
+  m50 150: A#2 A#3 C#4 E4
+  m51 151: B2 B3 D4 D5
+  m51 152: A#2 A#3 [D4 D5]
+  m51 153: B2 B3 [D4 D5]
+  m52 154: G#2 G#3 D4 D5 E5   <== the moment, at time 154.875, while these notes sound
+  m52 155: F#2 F#3 [D4 D5 E5]
+  m52 156: G#2 G#3 [D4 D5 E5]
+  m53 157: A2 A3 F#5 [D4 D5]
+  m53 158: G5 B5 [A2 A3]
+  m53 159: F#5 A5 [A2 A3]
+  m54 160: E5 G5 [A2 A3]
+  m54 161: D5 F#5 [A2 A3]
+  m54 162: G4 C#5 E5 [A2]   (last onset heard by the judging point)

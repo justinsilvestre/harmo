@@ -1,0 +1,63 @@
+D027: variations-and-grounds-beethoven-ludwig-van-woo-63, measure 46, time 181.25 (quarter notes from the start)
+judging point: time 189.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: C mM7 7 (C minor-major seventh, root position)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-63 around 181.25
+--- expert (main)
+m45       176.00   c: i [Cm]
+m45       178.00   c: V43 [GMm7]
+m46       180.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 173.5: D4 [D5]
+  m44 173.75: D5 [D4]
+  m44 174: G3 B3 D5
+  m44 174.5: D4 [D5]
+  m44 175: G3 B3 [D5]
+  m44 175.5: D4 [D5]
+  m45 176: C4 Eb4 G5
+  m45 176.25: Eb5 [C4 Eb4]
+  m45 176.5: G4 D5
+  m45 176.75: C5 [G4]
+  m45 177: C4 Eb4 B4
+  m45 177.25: C5 [C4 Eb4]
+  m45 177.5: G4 B4
+  m45 177.75: C5 [G4]
+  m45 178: D4 F4 B4
+  m45 178.25: D5 [D4 F4]
+  m45 178.5: G4 G5
+  m45 178.75: F#5 [G4]
+  m45 179: D4 F4 G5
+  m45 179.25: F5 [D4 F4]
+  m45 179.5: G4 Eb5
+  m45 179.75: D5 [G4]
+  m46 180: C4 Eb4 G5
+  m46 180.25: Eb5 [C4 Eb4]
+  m46 180.5: G4 D5
+  m46 180.75: C5 [G4]
+  m46 181: C4 Eb4 B4
+  m46 181.25: C5 [C4 Eb4]   <== the moment
+  m46 181.5: G4 B4
+  m46 181.75: C5 [G4]
+  m46 182: B3 D4 D5
+  m46 182.25: F#5 [B3 D4]
+  m46 182.5: G4 G5
+  m46 182.75: F#5 [G4]
+  m46 183: B3 D4 G5
+  m46 183.25: F5 [B3 D4]
+  m46 183.5: G4 Eb5
+  m46 183.75: D5 [G4]
+  m47 184: Eb3 G3 C6
+  m47 184.25: B5 [Eb3 G3]
+  m47 184.5: C4 C6
+  m47 184.75: G5 [C4]
+  m47 185: F3 Ab3 Ab5
+  m47 185.25: G5 [F3 Ab3]
+  m47 185.5: D4 Ab5
+  m47 185.75: F5 [D4]
+  m47 186: G3 C4 Eb5
+  m47 186.5: Eb4 [Eb5]
+  m47 187: G3 B3 D5
+  m47 187.5: F4 [D5]
+  m48 188: C4 Eb4 C5
+  m48 189: C3 C4 C5   (last onset heard by the judging point)

@@ -1,0 +1,45 @@
+D037: variations-and-grounds-mozart-wolfgang-amadeus-k455, measure 91, time 361.125 (quarter notes from the start)
+judging point: time 369.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V7 | G: V7
+chord to judge: F# dm7 2 (F-sharp half-diminished seventh, 2)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k455 around 361.125
+--- expert (main)
+m89       354.00   G: V [DM]
+m90       356.00   G: IV64 [CM]
+m90       358.00   G: I [GM]
+m90       359.00   G: viio/ii [G#d]
+m91       360.00   G: ii [Am]
+m91       361.00   G: V7 [DMm7]
+--- expert (B)
+m89       354.00   G: V [DM]
+m90       356.00   G: IV64 [CM]
+m90       358.00   G: I [GM]
+m90       359.00   G: viio/ii [G#d]
+m91       360.00   G: ii [Am]
+m91       361.00   G: V7 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m89 354: D5 F#5 [G4]
+  m89 355: D5 F#5 [G4]
+  m89 355.5: G5 [G4 D5]
+  m90 356: C5 E5 [G4]
+  m90 357: C5 E5 [G4]
+  m90 357.5: G5 [G4 C5]
+  m90 358: B4 D5 [G4]
+  m90 359: G#4 [B4 D5]
+  m90 359.75: F#4 [B4 D5]
+  m90 359.875: G#4 [B4 D5]
+  m91 360: A4 C5
+  m91 360.5: E4 [C5]
+  m91 361: F#4 C6   <== the moment, at time 361.125, while these notes sound
+  m91 361.5: D4 [C6]
+  m91 362: G4 [C6]
+  m91 362.5: B5 [G4]
+  m91 363: A5
+  m91 363.5: C#4 Bb4 G5
+  m92 364: D4 B4 G5
+  m92 365: C5 F#5 A5 [D4]
+  m92 366: G4 B4 G5
+  m92 367: G3
+  m93 368: G#3 D4 E5
+  m93 369: G#3 D4 [E5]   (last onset heard by the judging point)

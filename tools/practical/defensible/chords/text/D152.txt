@@ -1,0 +1,42 @@
+D152: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 160, time 637.375 (quarter notes from the start)
+judging point: time 645.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V7/V
+chord to judge: B dd7 7 (B diminished seventh, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 637.375
+--- expert (main)
+m159      632.00   f: viio7/V [Bdd7]
+m160      636.00   f: V7/V [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m158 629.498: Ab5 [C4]
+  m158 629.998: B3 Ab4
+  m158 630.498: Ab5 [B3]
+  m158 630.998: D4 Ab4
+  m158 631.498: Ab5 [D4]
+  m159 631.998: F4 Ab4
+  m159 632.498: Ab5 [F4]
+  m159 632.998: Ab4
+  m159 633.498: Ab5
+  m159 633.998: D4 Ab4
+  m159 634.498: Ab5 [D4]
+  m159 634.998: Ab4
+  m159 635.498: Ab5
+  m160 635.998: B3 Ab4
+  m160 636.498: Ab5 [B3]
+  m160 636.998: G4   <== the moment, at time 637.375, while these notes sound
+  m160 637.498: G5
+  m160 637.998: G3 G4
+  m160 638.498: G5 [G3]
+  m160 638.998: F4
+  m160 639.498: F5
+  m161 639.998: Db3 Db4 F4
+  m161 640.498: F5 [Db3 Db4]
+  m161 640.998: E4
+  m161 641.498: E5
+  m161 641.998: Bb2 Bb3 E4
+  m161 642.498: E5 [Bb2 Bb3]
+  m161 642.998: Db4
+  m161 643.498: Db5
+  m162 643.998: G2 G3 Db4
+  m162 644.498: Db5 [G2 G3]
+  m162 644.998: C4   (last onset heard by the judging point)

@@ -1,0 +1,68 @@
+E051: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 479, time 1106.75 (quarter notes from the start)
+judging point: time 1114.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V2/V | A: V2/V
+chord to judge: viio64/V in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 1106.75
+--- expert (main)
+m477     1099.50   A: V6 [EM]
+m478     1101.50   A: I [AM]
+m479     1105.50   A: V2/V [BMm7]
+--- expert (B)
+m477     1099.50   A: V65 [EMm7]
+m478     1101.50   A: I [AM]
+m479     1105.50   A: V2/V [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m477 1099: A3 B3 [E5]
+  m477 1099.5: G#3 E4 [E5]
+  m477 1100: G#3 E4 E#5
+  m477 1100.5: G#3 E4 F#5
+  m477 1101: G#3 E4 D5
+  m478 1101.5: A3 E4 C#5
+  m478 1102: A3 E4 [C#5]
+  m478 1102.5: A3 E4 C#5
+  m478 1102.75: B4 [A3 E4]
+  m478 1103: A3 E4 A4
+  m478 1103.25: G#4 [A3 E4]
+  m478 1103.5: A3 C#4 A4
+  m478 1104: A3 C#4 [A4]
+  m478 1104.5: A3 C#4 A4
+  m478 1104.75: B4 [A3 C#4]
+  m478 1105: A3 C#4 C#5
+  m478 1105.25: D5 [A3 C#4]
+  m479 1105.5: A3 B3 E5
+  m479 1106: A3 B3 [E5]
+  m479 1106.5: A3 B3 E5
+  m479 1106.75: F#5 [A3 B3]   <== the moment
+  m479 1107: A3 B3 E5
+  m479 1107.25: D#5 [A3 B3]
+  m479 1107.5: A3 E4 E5
+  m479 1107.75: E#5 [A3 E4]
+  m479 1108: A3 E4 F#5
+  m479 1108.25: E5 [A3 E4]
+  m479 1108.5: A3 E4 G#5
+  m479 1108.75: F#5 [A3 E4]
+  m479 1109: A3 E4 E5
+  m479 1109.25: D5 [A3 E4]
+  m480 1109.5: A3 E4 C#5
+  m480 1109.75: D5 [A3 E4]
+  m480 1110: A3 C#5
+  m480 1110.25: B4 [A3]
+  m480 1110.5: A3 C#5
+  m480 1110.75: D5 [A3]
+  m480 1111: A3 E5
+  m480 1111.25: C#5 [A3]
+  m480 1111.5: E3 D4 B4
+  m480 1111.75: C#5 [E3 D4]
+  m480 1112: E3 D5
+  m480 1112.25: B4 [E3]
+  m480 1112.5: E3 G#4
+  m480 1112.75: A4 [E3]
+  m480 1113: E3 B4
+  m480 1113.25: G#4 [E3]
+  m481 1113.5: A2 A4
+  m481 1113.75: A3 [A4]
+  m481 1114: G#3 [A4]
+  m481 1114.25: A3 [A4]
+  m481 1114.5: D3 A5
+  m481 1114.75: A3 F#5   (last onset heard by the judging point)

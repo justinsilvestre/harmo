@@ -1,0 +1,23 @@
+D038: quartets-beethoven-ludwig-van-op131-7, measure 74, time 299.125 (quarter notes from the start)
+judging point: time 307.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: I
+chord to judge: E Mm7 7 (E dominant seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op131-7 around 299.125
+--- expert (main)
+m73       292.00   E: V7/IV [EMm7]
+m73       294.00   E: IV [AM]
+m74       296.00   E: V43 [BMm7]
+m74       298.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m73 292: E4 G#4 B4 D5
+  m73 294: E4 A4 C#5 [E4]
+  m74 296: F#4 A4 D#5 [E4]
+  m74 298: G#4 B4 E5 [E4]   <== the moment, at time 299.125, while these notes sound
+  m75 300: B4 D5 [E4 G#4]
+  m75 302: E#4 C#5 [G#4 B4]
+  m76 304: E#4 G#4 B4 [B4 C#5]
+  m76 305: C#4 [E#4 G#4 B4 C#5]
+  m76 305.5: E#4 [E#4 G#4 B4 C#5]
+  m76 306: G#4 [E#4 G#4 B4 C#5]
+  m76 307: C#3 E#4 [G#4 B4 C#5]   (last onset heard by the judging point)

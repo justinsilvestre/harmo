@@ -1,0 +1,74 @@
+D055: variations-and-grounds-mozart-wolfgang-amadeus-k398, measure 36, time 106.5 (quarter notes from the start)
+judging point: time 114.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I | F: I
+chord to judge: F MM7 2 (F major seventh, 2)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k398 around 106.5
+--- expert (main)
+m34        99.00   F: I [FM]
+m34       101.00   F: V2/IV [FMm7]
+m35       102.00   F: IV64 [BbM]
+m35       104.00   F: V65 [CMm7]
+m36       105.00   F: I [FM]
+--- expert (B)
+m34        99.00   F: I [FM]
+m34       101.00   F: V2/IV [FMm7]
+m35       102.00   F: IV64 [BbM]
+m35       104.00   F: V65 [CMm7]
+m36       105.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 98.5: G4 [C3 Bb3]
+  m33 98.75: E4 [C3 Bb3]
+  m34 99: F3 A3 F4
+  m34 100: F2
+  m34 100.25: F4 [F2]
+  m34 100.5: E4 [F2]
+  m34 100.75: F4 [F2]
+  m34 101: F3 Eb4 F#4
+  m34 101.25: G4 [F3 Eb4]
+  m34 101.5: G#4 [F3 Eb4]
+  m34 101.75: A4 [F3 Eb4]
+  m35 102: F3 D4 Bb4
+  m35 102.25: C5 [F3 D4]
+  m35 102.5: Bb4 [F3 D4]
+  m35 102.75: A4 [F3 D4]
+  m35 103: Bb4 [F3 D4]
+  m35 103.25: C5 [F3 D4]
+  m35 103.5: D5 [F3 D4]
+  m35 103.75: C5 [F3 D4]
+  m35 104: E4 E5 [F3]
+  m35 104.25: D5 [F3 E4]
+  m35 104.5: C5 [F3 E4]
+  m35 104.75: Bb4 [F3 E4]
+  m36 105: F4 C5
+  m36 105.25: Bb4 [F4]
+  m36 105.5: A4 [F4]
+  m36 105.75: Bb4 [F4]
+  m36 106: A4
+  m36 106.25: F3 A4
+  m36 106.5: E3 G#4   <== the moment
+  m36 106.75: F3 A4
+  m36 107: Gb3 Bb4
+  m36 107.25: G3 B4
+  m36 107.5: Ab3 C5
+  m36 107.75: A3 C#5
+  m37 108: Bb3 D5
+  m37 108.25: C4 E5
+  m37 108.5: Bb3 D5
+  m37 108.75: A3 C#5
+  m37 109: Bb3 D5
+  m37 109.25: C4 E5
+  m37 109.5: D4 F5
+  m37 109.75: C4 E5
+  m37 110: E4 G5
+  m37 110.25: D4 F5
+  m37 110.5: C4 E5
+  m37 110.75: Bb3 D5
+  m38 111: F3 D4 F5
+  m38 111.25: Bb3 D5 [F3]
+  m38 111.5: D4 F5 [F3]
+  m38 111.75: Bb3 D5 [F3]
+  m38 112: A3 C5 [F3]
+  m39 114: C2 E4 G4 C5
+  m39 114.25: C3 [E4 G4 C5]
+  m39 114.5: B2 [E4 G4 C5]   (last onset heard by the judging point)

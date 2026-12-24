@@ -1,0 +1,61 @@
+E017: piano-sonatas-beethoven-ludwig-van-op078-1, measure 77, time 297.625 (quarter notes from the start)
+judging point: time 305.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g#: V2
+chord to judge: viio64 in g# (G-sharp minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op078-1 around 297.625
+--- expert (main)
+m76       292.00   B: viio6 [A#d]
+m77       296.00   g#: V2 [D#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m75 289.75: D#5
+  m75 290: B5
+  m75 291: B4 D#5 [B5]
+  m76 292: C#5 E5 [B5]
+  m76 293: A#5 [C#5 E5]
+  m76 293.25: B5 [C#5 E5 A#5]
+  m76 293.375: A#5 [C#5 E5 A#5]
+  m76 293.5: G#5 [C#5 E5 A#5]
+  m76 293.625: A#5 [C#5 E5 A#5]
+  m76 293.75: B5 [C#5 E5]
+  m76 294: C#6 [C#5 E5]
+  m76 295: C#5 E5 A#5
+  m77 296: C#5 D#5 F##5
+  m77 296.25: E6 [C#5 D#5]
+  m77 296.5: D#6 [C#5 D#5]
+  m77 296.75: F##5 [C#5 D#5]
+  m77 297: F##5 [C#5 D#5]
+  m77 297.25: E6 [C#5 D#5]
+  m77 297.5: D#6 [C#5 D#5]   <== the moment, at time 297.625, while these notes sound
+  m77 297.75: F##5 [C#5 D#5]
+  m77 298: A#4 F##5 [C#5]
+  m77 298.25: E6 [A#4 C#5]
+  m77 298.5: D#6 [A#4 C#5]
+  m77 298.75: F##5 [A#4 C#5]
+  m77 299: D#4 A#4 C#5 F##5
+  m77 299.25: E6 [D#4 A#4 C#5]
+  m77 299.5: D#6 [D#4 A#4 C#5]
+  m77 299.75: F##5 [D#4 A#4 C#5]
+  m78 300: D#4 G#4 B4 G#5
+  m78 300.25: E6 [D#4 G#4 B4]
+  m78 300.5: D#6 [D#4 G#4 B4]
+  m78 300.75: G#5 [D#4 G#4 B4]
+  m78 301: C#4 F##4 A#4 A#5
+  m78 301.25: E6 [C#4 F##4 A#4]
+  m78 301.5: D#6 [C#4 F##4 A#4]
+  m78 301.75: A#5 [C#4 F##4 A#4]
+  m78 302: B3 D#4 G#4 B5
+  m78 302.25: E6 [B3 D#4 G#4]
+  m78 302.5: D#6 [B3 D#4 G#4]
+  m78 302.75: B5 [B3 D#4 G#4]
+  m78 303: B3 D#4 G#4 G#6
+  m78 303.25: D#6 [B3 D#4 G#4]
+  m78 303.5: B5 [B3 D#4 G#4]
+  m78 303.75: G#5 [B3 D#4 G#4]
+  m79 304: B3 D4 G#4 E#6
+  m79 304.25: B5 [B3 D4 G#4]
+  m79 304.5: G#5 [B3 D4 G#4]
+  m79 304.75: E#6 [B3 D4 G#4]
+  m79 305: B3 C#4 G#4 G#6
+  m79 305.25: B5 [B3 C#4 G#4]
+  m79 305.5: G#5 [B3 C#4 G#4]   (last onset heard by the judging point)

@@ -1,0 +1,74 @@
+E025: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 483, time 1123.62 (quarter notes from the start)
+judging point: time 1131.62 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I6 | A: I6
+chord to judge: I65 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 1123.62
+--- expert (main)
+m481     1116.50   A: IV6 [DM]
+m482     1117.50   A: V [EM]
+m483     1121.50   A: I [AM]
+m483     1122.50   A: V2 [EMm7]
+m483     1123.50   A: I6 [AM]
+--- expert (B)
+m481     1116.50   A: IV6 [DM]
+m482     1117.50   A: V7 [EMm7]
+m483     1121.50   A: I [AM]
+m483     1122.50   A: IV [DM]
+m483     1123.50   A: I6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m481 1115.75: A3 [E5]
+  m481 1116: G#3 [E5]
+  m481 1116.25: A3 [E5]
+  m481 1116.5: F#3 E5
+  m481 1116.75: A3 D5
+  m481 1117: G#3 E5
+  m481 1117.25: A3 D5
+  m482 1117.5: E3 C#5
+  m482 1117.75: A3 D5
+  m482 1118: C#4 C#5
+  m482 1118.25: A3 B4
+  m482 1118.5: E3 C#5
+  m482 1118.75: A3 D5
+  m482 1119: C#4 E5
+  m482 1119.25: A3 C#5
+  m482 1119.5: E3 B4
+  m482 1119.75: G#3 C#5
+  m482 1120: B3 B4
+  m482 1120.25: G#3 A4
+  m482 1120.5: E3 B4
+  m482 1120.75: G#3 C#5
+  m482 1121: B3 D5
+  m482 1121.25: G#3 B4
+  m483 1121.5: A2 A4
+  m483 1121.75: A3 [A4]
+  m483 1122: G#3 [A4]
+  m483 1122.25: A3 [A4]
+  m483 1122.5: D3 A5
+  m483 1122.75: A3 F#5
+  m483 1123: G#3 A5
+  m483 1123.25: A3 F#5
+  m483 1123.5: C#3 E5   <== the moment, at time 1123.62, while these notes sound
+  m483 1123.75: A3 [E5]
+  m483 1124: G#3 [E5]
+  m483 1124.25: A3 [E5]
+  m483 1124.5: F#3 E5
+  m483 1124.75: A3 D5
+  m483 1125: G#3 E5
+  m483 1125.25: A3 D5
+  m484 1125.5: E3 C#5
+  m484 1125.75: A3 D5
+  m484 1126: C#4 C#5
+  m484 1126.25: E4 B4
+  m484 1126.5: E3 C#5
+  m484 1126.75: A3 D5
+  m484 1127: C#4 E5
+  m484 1127.25: E4 C#5
+  m484 1127.5: E3 B4
+  m484 1127.75: G#3 C#5
+  m484 1128: B3 B4
+  m484 1128.25: D4 A4
+  m484 1128.5: E3 B4
+  m484 1128.75: G#3 C#5
+  m484 1129: B3 D5
+  m484 1129.25: D4 B4   (last onset heard by the judging point)

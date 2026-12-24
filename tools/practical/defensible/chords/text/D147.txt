@@ -1,0 +1,32 @@
+D147: early-choral-bach-johann-sebastian-chorales-108, measure 7, time 24.875 (quarter notes from the start)
+judging point: time 32.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V2/IV
+chord to judge: D d 64 (D diminished triad, second inversion)
+
+=== early-choral-bach-johann-sebastian-chorales-108 around 24.875
+--- expert (main)
+m6         17.00   Eb: I [EbM]
+m6         18.00   Eb: vi [Cm]
+m6         19.00   Bb: V6 [FM]
+m6         20.00   Bb: V7 [FMm7]
+m7         21.00   Bb: I [BbM]
+m7         24.00   Bb: V2/IV [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m6 17: Eb4 Bb4 G5
+  m6 17.5: D4 [Eb4 Bb4 G5]
+  m6 18: C4 Eb4 C5 G5
+  m6 18.5: Bb3 [Eb4 C5 G5]
+  m6 19: A3 F4 C5 F5
+  m6 20: F3 F4 A4 Eb5
+  m7 21: Bb3 F4 Bb4 D5
+  m7 21.5: Eb4 A4 C5 [Bb3]
+  m7 22: F4 Bb4 D5 [Bb3]
+  m7 23: Bb2 D4 F4 Bb4
+  m7 24: Ab3 F4 Bb4 D5   <== the moment, at time 24.875, while these notes sound
+  m8 25: G3 Eb4 Bb4 Eb5
+  m8 26: F3 F4 Bb4 D5
+  m8 27: Eb3 G4 Bb4 C5
+  m8 28: F3 F4 A4 C5
+  m8 28.5: Eb4 [F3 A4 C5]
+  m9 29: Bb2 D4 F4 Bb4
+  m9 32: D3 Bb3 F4 Bb4   (last onset heard by the judging point)

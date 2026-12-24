@@ -1,0 +1,44 @@
+D069: quartets-beethoven-ludwig-van-op059-no3-4, measure 266, time 1065.38 (quarter notes from the start)
+judging point: time 1073.38 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V65
+chord to judge: B d 6 (B diminished triad, first inversion)
+
+=== quartets-beethoven-ludwig-van-op059-no3-4 around 1065.38
+--- expert (main)
+m264     1058.00   C: I [CM]
+m265     1060.00   C: V65/ii [AMm7]
+m265     1062.00   C: ii [Dm]
+m266     1064.00   C: V65 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m264 1057.5: G5
+  m264 1058: C3 C4 E4
+  m264 1058.5: G3 C4 [C3]
+  m264 1059: C4 E4
+  m264 1059.5: C4 E4
+  m265 1060: C#3 E4 G4 A5
+  m265 1060.5: E4 G4 E5 [C#3]
+  m265 1061: E4 G4 A5
+  m265 1061.5: E4 G4 A5
+  m265 1062: D3 D4 F4
+  m265 1062.5: A3 D4 [D3]
+  m265 1063: D4 F4
+  m265 1063.5: D4 F4
+  m266 1064: B2 D4 F4 G5
+  m266 1064.5: D4 F4 D5 [B2]
+  m266 1065: D4 F4 G5   <== the moment, at time 1065.38, while these notes sound
+  m266 1065.5: D4 F4 G5
+  m266 1066: C3 C4 E4
+  m266 1066.5: G3 C4 [C3]
+  m266 1067: C4 E4
+  m266 1067.5: C4 E4
+  m267 1068: C3 A5
+  m267 1068.5: E5 [C3]
+  m267 1069: C4 E4 A5
+  m267 1069.5: A5 [C4 E4]
+  m267 1070: C3 Bb5
+  m267 1070.5: E5 [C3]
+  m267 1071: E4 G4 Bb5
+  m267 1071.5: Bb5 [E4 G4]
+  m268 1072: B2 B5
+  m268 1072.5: E5 [B2]
+  m268 1073: E4 G4 B5   (last onset heard by the judging point)

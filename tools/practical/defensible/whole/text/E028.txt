@@ -1,0 +1,59 @@
+E028: quartets-beethoven-ludwig-van-op059-no1-4, measure 180, time 359.375 (quarter notes from the start)
+judging point: time 367.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V2
+chord to judge: viio64 in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no1-4 around 359.375
+--- expert (main)
+m176      351.50   Bb: V+ [Fa]
+m177      352.00   Bb: I [BbM]
+m177      353.00   Bb: V6 [FM]
+m178      354.00   Bb: I6 [BbM]
+m178      355.00   Bb: viio43 [Add7]
+m179      356.00   Bb: I [BbM]
+m179      357.00   Bb: viio43 [Add7]
+m179      357.50   Bb: I6 [BbM]
+m180      358.00   Bb: I [BbM]
+m180      359.00   F: V2 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m176 351.5: F4 [Bb2 Bb3 D4]
+  m176 351.75: F2 A3 C#4 [F4]
+  m177 352: Bb2 Bb3 D4 F4
+  m177 353: A3 C4 [Bb2 F4]
+  m177 353.5: Bb3 D4 [Bb2 F4]
+  m177 353.75: C4 Eb4 [Bb2 F4]
+  m178 354: D4 F4 [Bb2 F4]
+  m178 355: Eb4 Gb4 A4 [Bb2]
+  m178 355.5: D4 F4 Bb4 [Bb2]
+  m178 355.75: C4 Eb4 C5 [Bb2]
+  m179 356: Bb3 D4 Bb4 D5 [Bb2]
+  m179 357: Eb3 Gb3 A4 C5
+  m179 357.5: D3 F3 Bb4 D5
+  m179 357.75: C3 Eb3 C5 Eb5
+  m180 358: Bb2 D3 D5 F5
+  m180 358.5: D4 D5 F5 [Bb2]
+  m180 359: C4 E5 G5 [Bb2]   <== the moment, at time 359.375, while these notes sound
+  m180 359.5: A2 C4 E5 G5
+  m180 359.75: G2 [C4 E5 G5]
+  m181 360: F2 C4 F5 A5
+  m181 360.5: E2 C4 F5 [A5]
+  m181 360.75: D2 [C4 F5 A5]
+  m181 361: C2 C4 G5 C6
+  m181 361.5: D2 C4 G5 C6
+  m181 361.75: E2 Bb5 [C4 G5]
+  m182 362: F2 C4 F5 A5
+  m182 362.5: E2 C4 F5 [A5]
+  m182 362.75: F2 [C4 F5 A5]
+  m182 363: G2 C4 E5 C6
+  m182 363.5: F2 C4 E5 [C6]
+  m182 363.75: G2 Bb5 [C4 E5]
+  m183 364: A2 C4 F5 A5
+  m183 364.5: G2 A4 F5 [A5]
+  m183 364.75: A2 [A4 F5 A5]
+  m183 365: B2 A4 E5 G5
+  m183 365.5: C#3 A4 E5 A5
+  m183 365.75: A2 E5 [A4 E5]
+  m184 366: D3 A4 D5 F5
+  m184 366.5: E3 F4 A4 D5
+  m184 366.75: F3 [F4 A4 D5]
+  m184 367: G3 E4 A4 C#5   (last onset heard by the judging point)

@@ -1,0 +1,93 @@
+E034: piano-sonatas-mozart-wolfgang-amadeus-k311-1, measure 67, time 267.875 (quarter notes from the start)
+judging point: time 275.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: viio6 | G: viio6/V
+chord to judge: V43 in D (D major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k311-1 around 267.875
+--- expert (main)
+m66       260.00   G: I [GM]
+m66       261.50   G: V65 [DMm7]
+m66       262.00   G: I [GM]
+m66       263.50   G: V65 [DMm7]
+m67       264.00   G: I [GM]
+m67       265.50   G: V65 [DMm7]
+m67       266.00   G: I [GM]
+m67       266.50   G: V65 [DMm7]
+m67       267.00   G: I [GM]
+m67       267.50   D: viio6 [C#d]
+--- expert (DT)
+m66       260.00   G: I [GM]
+m66       261.50   G: V65 [DMm7]
+m66       262.00   G: I [GM]
+m66       263.50   G: V65 [DMm7]
+m67       264.00   G: I [GM]
+m67       265.50   G: V65 [DMm7]
+m67       266.00   G: I [GM]
+m67       266.50   G: V65 [DMm7]
+m67       267.00   G: I [GM]
+m67       267.50   G: viio6/V [C#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m66 260: G3 B3 G4
+  m66 260.25: A4 [G3 B3]
+  m66 260.5: G4 [G3 B3]
+  m66 260.75: F#4 [G3 B3]
+  m66 261: G4
+  m66 261.25: B4
+  m66 261.5: F#3 D4 A4
+  m66 261.75: C5 [F#3 D4]
+  m66 262: G3 D4 B4
+  m66 262.25: A4 [G3 D4]
+  m66 262.5: G4 [G3 D4]
+  m66 262.75: F#4 [G3 D4]
+  m66 263: G4
+  m66 263.25: B4
+  m66 263.5: F#3 D4 A4
+  m66 263.75: C5 [F#3 D4]
+  m67 264: G3 D4 B4
+  m67 264.25: A4 [G3 D4]
+  m67 264.5: G4 [G3 D4]
+  m67 264.75: F#4 [G3 D4]
+  m67 265: G4
+  m67 265.25: B4
+  m67 265.5: F#3 D4 A4
+  m67 265.75: C5 [F#3 D4]
+  m67 266: G3 D4 B4
+  m67 266.25: D5 [G3 D4]
+  m67 266.5: F#3 D4 C5
+  m67 266.75: A4 [F#3 D4]
+  m67 267: G3 D4 B4
+  m67 267.25: D5 [G3 D4]
+  m67 267.5: E3 G3 C#5
+  m67 267.75: E5 [E3 G3]   <== the moment, at time 267.875, while these notes sound
+  m68 268: F#3 A3 D5
+  m68 268.25: E5 [F#3 A3]
+  m68 268.5: D5 [F#3 A3]
+  m68 268.75: C#5 [F#3 A3]
+  m68 269: D5
+  m68 269.25: F#5
+  m68 269.5: C#3 A3 E5
+  m68 269.75: G5 [C#3 A3]
+  m68 270: D3 A3 F#5
+  m68 270.25: E5 [D3 A3]
+  m68 270.5: D5 [D3 A3]
+  m68 270.75: C#5 [D3 A3]
+  m68 271: D5
+  m68 271.25: F#5
+  m68 271.5: C#3 A3 E5
+  m68 271.75: G5 [C#3 A3]
+  m69 272: D3 A3 F#5
+  m69 272.25: E5 [D3 A3]
+  m69 272.5: D5 [D3 A3]
+  m69 272.75: C#5 [D3 A3]
+  m69 273: D5
+  m69 273.25: E5
+  m69 273.5: D#3 B3 F#5
+  m69 273.75: A5 [D#3 B3]
+  m69 274: E3 B3 G5
+  m69 274.25: F#5 [E3 B3]
+  m69 274.5: E5 [E3 B3]
+  m69 274.75: D#5 [E3 B3]
+  m69 275: E5
+  m69 275.25: F#5
+  m69 275.5: D#3 B3 G5
+  m69 275.75: A5 [D#3 B3]   (last onset heard by the judging point)

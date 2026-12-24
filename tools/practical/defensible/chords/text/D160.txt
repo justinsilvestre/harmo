@@ -1,0 +1,37 @@
+D160: quartets-beethoven-ludwig-van-op135-4, measure 3, time 16.125 (quarter notes from the start)
+judging point: time 24.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: iv6
+chord to judge: Db a 6 (D-flat augmented triad, first inversion)
+
+=== quartets-beethoven-ludwig-van-op135-4 around 16.125
+--- expert (main)
+m2          9.00   f: i6 [Fm]
+m2          9.50   f: viio6 [Ed]
+m2         10.00   f: i [Fm]
+m3         12.00   f: i64 [Fm]
+m3         14.00   f: iv6 [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m2 8.5: Bb3 Ab4 [C5]
+  m2 9: Ab3 C5 [C5]
+  m2 9.5: G3 E5 [C5]
+  m2 10: F3 F5 [C5]
+  m2 10.5: Ab3 Bb4 [F5]
+  m2 11: C4 Ab4
+  m2 11.5: F4 G4
+  m3 12: C3 C4 F4
+  m3 13.5: A2 A3
+  m3 14: Db3 Db4
+  m3 16: F5   <== the moment, at time 16.125, while these notes sound
+  m4 18: F4 [F5]
+  m4 18.5: Eb5 [F4]
+  m4 19: Db5 [F4]
+  m4 19.5: C5 [F4]
+  m4 20: F4 Bb4 [F4]
+  m4 20.5: Eb4 Db5 [F4]
+  m4 21: Db4 F5 [F4]
+  m4 21.5: C4 A5 [F4]
+  m4 22: Ab3 Bb3 Bb5 [F4]
+  m4 22.5: D4 F4 [Ab3 Bb5]
+  m4 23: D4 F4 [Ab3]
+  m4 23.5: Bb3 Bb4 [Ab3]
+  m5 24: Ab3 Bb3 D4 F4 D5 Bb5   (last onset heard by the judging point)

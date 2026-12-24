@@ -1,0 +1,49 @@
+D094: piano-sonatas-beethoven-ludwig-van-op111-1, measure 93, time 369.5 (quarter notes from the start)
+judging point: time 377.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V
+chord to judge: Eb MM7 7 (E-flat major seventh, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 369.5
+--- expert (main)
+m91       362.13   c: V [GM]
+m92       364.13   c: i [Cm]
+m92       366.13   c: V6 [GM]
+m93       368.13   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m91 361.625: Eb3 Eb6
+  m91 361.875: D3 D6
+  m91 362.125: Eb3 Eb6
+  m91 362.375: F3 F6
+  m91 362.625: Eb3 Eb6
+  m91 362.875: D3 D6
+  m91 363.125: C3 C6
+  m91 363.375: G2 G5
+  m91 363.625: A2 A5
+  m91 363.875: B2 B5
+  m92 364.125: C2 C3 C5 C6
+  m92 365.125: Eb2 Eb3 Eb5 Eb6
+  m92 366.125: B1 B2 B4 B5
+  m92 367.625: Ab2 Ab3 Ab5 Ab6
+  m93 368.125: G2 G3 G5 G6
+  m93 368.625: F2 F3 F5 F6
+  m93 369.125: Eb2 Eb3 Eb5 Eb6   <== the moment, at time 369.5, while these notes sound
+  m93 369.625: D2 D3 D5 D6
+  m93 370.125: Eb2 Eb5 Eb6
+  m93 370.375: F2 F6
+  m93 370.625: Eb2 Eb6
+  m93 370.875: D2 D6
+  m93 371.125: C2 C3 C5 C6
+  m93 371.625: F5 G5 Ab6
+  m94 372.125: G3 B3 F5 G5 G6
+  m94 372.625: G3 B3 F5 G5 F6
+  m94 373.125: G3 C4 F5 G5 Eb6
+  m94 373.625: G3 B3 F5 G5 D6
+  m94 374.125: Eb6
+  m94 374.375: F6
+  m94 374.625: C3 C4 Eb5 G5 Eb6
+  m94 374.875: D6 [C3 C4 Eb5 G5]
+  m94 375.125: C6 [C3 C4 Eb5 G5]
+  m94 375.625: F4 G4 Ab5
+  m95 376.125: G1 G2 F4 G4 G5
+  m95 376.625: G1 G2 F4 G4 F5
+  m95 377.125: G1 A2 F4 G4 Eb5   (last onset heard by the judging point)

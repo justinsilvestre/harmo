@@ -1,0 +1,42 @@
+D149: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 142, time 425.875 (quarter notes from the start)
+judging point: time 433.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: IV/III | c: IV/III
+chord to judge: Ab MM7 7 (A-flat major seventh, root position)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 425.875
+--- expert (main)
+m140      418.00   c: V65/III [BbMm7]
+m141      421.00   c: I6/III [EbM]
+m142      424.00   c: IV/III [AbM]
+--- expert (B)
+m140      418.00   c: V65/III [BbMm7]
+m141      421.00   c: I6/III [EbM]
+m142      424.00   c: IV/III [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m140 418: F4 [D3 F3 Ab3 Bb3]
+  m140 418.5: D4 [D3 F3 Ab3 Bb3]
+  m140 419: Bb3
+  m140 419.5: A3
+  m140 420: Ab3
+  m140 420.5: Bb3
+  m141 421: G2 G3
+  m141 421.5: Eb4 [G2]
+  m141 422: Bb3 [G2]
+  m141 422.5: Eb4 [G2]
+  m141 423: B3 [G2]
+  m141 423.5: Eb4 [G2]
+  m142 424: Ab2 C4
+  m142 424.5: C5 [Ab2]
+  m142 425: E4 [Ab2]
+  m142 425.5: G4 [Ab2]   <== the moment, at time 425.875, while these notes sound
+  m142 426: F4 [Ab2]
+  m142 426.5: Ab4 [Ab2]
+  m143 427: Bb2 D4
+  m143 427.5: F4 [Bb2]
+  m143 428: Ab3 [Bb2]
+  m143 428.5: D4 [Bb2]
+  m143 429: Ab3 [Bb2]
+  m143 429.5: Bb3 [Bb2]
+  m144 430: Eb2 G3 Eb4
+  m144 432: Bb3
+  m145 433: Bb3   (last onset heard by the judging point)

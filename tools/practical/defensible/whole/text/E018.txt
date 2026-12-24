@@ -1,0 +1,15 @@
+E018: piano-sonatas-beethoven-ludwig-van-op031-no2-1, measure 136, time 540 (quarter notes from the start)
+judging point: time 548 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: VI6
+chord to judge: VI2 in d (D minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no2-1 around 540
+--- expert (main)
+m134      532.00   d: i64 [Dm]
+m135      536.00   d: V [AM]
+m136      540.00   d: VI6 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m134 532: A1 A2 F3 A3 D4
+  m135 536: A1 A2 E3 A3 C#4
+  m136 540: A1 A2 D3 F3 Bb3   <== the moment
+  m137 544: A1 A2 A3   (last onset heard by the judging point)

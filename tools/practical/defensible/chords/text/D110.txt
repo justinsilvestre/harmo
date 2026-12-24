@@ -1,0 +1,59 @@
+D110: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 169, time 507.5 (quarter notes from the start)
+judging point: time 515.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: iii | F: iii
+chord to judge: D# It+6 6 (D-sharp Italian sixth, first inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 507.5
+--- expert (main)
+m168      502.00   F: viio [Ed]
+m169      505.00   F: iii [Am]
+--- expert (B)
+m168      502.00   F: viio [Ed]
+m169      505.00   F: iii [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m167 499.667: G5 [G2 G3]
+  m167 500: F#2 F#3
+  m167 500.333: F#4 [F#2 F#3]
+  m167 500.667: F#5 [F#2 F#3]
+  m167 501: G2 G3
+  m167 501.333: G4 [G2 G3]
+  m167 501.667: G5 [G2 G3]
+  m168 502: E2 E3
+  m168 502.333: E4 [E2 E3]
+  m168 502.667: E5 [E2 E3]
+  m168 503: F2 F3
+  m168 503.333: F4 [F2 F3]
+  m168 503.667: F5 [F2 F3]
+  m168 504: G2 G3
+  m168 504.333: G4 [G2 G3]
+  m168 504.667: G5 [G2 G3]
+  m169 505: A2 A3
+  m169 505.333: A4 [A2 A3]
+  m169 505.667: A5 [A2 A3]
+  m169 506: G#2 G#3
+  m169 506.333: G#4 [G#2 G#3]
+  m169 506.667: G#5 [G#2 G#3]
+  m169 507: A2 A3
+  m169 507.333: A4 [A2 A3]   <== the moment, at time 507.5, while these notes sound
+  m169 507.667: A5 [A2 A3]
+  m170 508: B2 B3
+  m170 508.333: B4 [B2 B3]
+  m170 508.667: B5 [B2 B3]
+  m170 509: A2 A3
+  m170 509.333: A4 [A2 A3]
+  m170 509.667: A5 [A2 A3]
+  m170 510: B2 B3
+  m170 510.333: B4 [B2 B3]
+  m170 510.667: B5 [B2 B3]
+  m171 511: C3 C4 C5 C6
+  m171 512: C6
+  m171 512.333: E6
+  m171 512.667: G5 [E6]
+  m171 513: C6
+  m171 513.333: C5
+  m171 513.667: G4 G5 [C5]
+  m172 514: C4 C5
+  m172 514.333: E4 E5
+  m172 514.667: G3 G4 [E4 E5]
+  m172 515: C4 C5
+  m172 515.333: E3 E4   (last onset heard by the judging point)

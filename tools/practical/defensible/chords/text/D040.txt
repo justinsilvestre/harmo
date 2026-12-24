@@ -1,0 +1,37 @@
+D040: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-4-der-jager, measure 24, time 96.75 (quarter notes from the start)
+judging point: time 104.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7
+chord to judge: B d 64 (B diminished triad, second inversion)
+
+=== openscore-liedercorpus-brahms-johannes-marienlieder-op-22-4-der-jager around 96.75
+--- expert (main)
+m23        89.00   F: I [FM]
+m23        90.00   F: I6 [FM]
+m23        91.00   F: IV [BbM]
+m23        92.00   F: I6 [FM]
+m24        93.00   C: I64 [CM]
+m24        94.00   C: V2 [GMm7]
+m24        94.50   C: I6 [CM]
+m24        95.00   C: V2 [GMm7]
+m24        96.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m23 89: F3 A3 C5
+  m23 90: G3 Bb3 F4 [C5]
+  m23 90.5: A3 C4 [F4 C5]
+  m23 91: Bb3 D4 F4
+  m23 92: A3 C4 C5 [F4]
+  m24 93: G3 E4 G4 C5
+  m24 94: F3 D4 B4 [G4]
+  m24 94.5: E3 C4 C5 [G4]
+  m24 95: F3 D4 G4
+  m24 96: G3 B3 F4 G4   <== the moment, at time 96.75, while these notes sound
+  m25 97: F3 C4 F4 A4
+  m25 98: E4 G4 [F3 C4]
+  m25 98.5: D4 F4 [F3 C4]
+  m25 99: C3 E4 G4 [C4]
+  m25 100: G3 G4
+  m26 101: C4 E4 C5
+  m26 102: G3 D4 G4 D5
+  m26 103: E3 C4 C5 E5
+  m26 104: G3 D4 G4 D5
+  m26 104.5: G3 D4 G4 D5   (last onset heard by the judging point)

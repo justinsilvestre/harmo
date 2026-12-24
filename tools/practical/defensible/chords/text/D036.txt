@@ -1,0 +1,44 @@
+D036: quartets-beethoven-ludwig-van-op132-4, measure 9, time 32.5 (quarter notes from the start)
+judging point: time 40.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: I6
+chord to judge: G# m (G-sharp minor triad, root position)
+
+=== quartets-beethoven-ludwig-van-op132-4 around 32.5
+--- expert (main)
+m7         25.50   E: V7 [BMm7]
+m7         26.00   E: I64 [EM]
+m7         26.50   E: V7 [BMm7]
+m7         27.00   E: vi7 [C#mm7]
+m7         27.75   E: viio64 [D#d]
+m8         28.00   E: I [EM]
+m8         29.00   E: V7 [BMm7]
+m8         30.00   E: I [EM]
+m9         32.00   E: I6 [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 24.5: F#3 A4 [B2 E5]
+  m7 24.75: E#3 G#4 [B2 E5]
+  m7 25: F#3 B3 A4 [E5]
+  m7 25.25: E#3 G#4 [B3 E5]
+  m7 25.5: F#3 A4 D#5 [B3]
+  m7 25.75: E#3 G#4 [B3 D#5]
+  m7 26: G#3 B4 E5 [B3]
+  m7 26.5: F#3 B3 A4 D#5
+  m7 27: F#3 C#4 A4 E5
+  m7 27.75: F#3 D#4 A4 F#5
+  m8 28: E3 E4 G#4 B4
+  m8 29: B2 B3 F#4 A4 B4 D#5
+  m8 30: E2 B3 E4 G#4 B4 E5
+  m9 32: G#3 B3 B4   <== the moment, at time 32.5, while these notes sound
+  m9 33.5: F#3 A3 A4
+  m9 34: E3 G#3 G#4
+  m9 34.5: C#4 E4 E5
+  m9 35: B3 D#4 D#5
+  m9 35.75: A3 C#4 C#5
+  m10 36: G#3 B3 B4
+  m10 37: D#4 D#5 [G#3 B3]
+  m10 37.5: F#3 A3
+  m10 38: E3 G#3 E4 E5
+  m10 38.5: C#4 E4
+  m10 39: B3 D4
+  m10 39.75: G#3 B3
+  m11 40: A3 E4 C#5 E5   (last onset heard by the judging point)

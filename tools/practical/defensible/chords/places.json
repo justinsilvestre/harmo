@@ -1,0 +1,1834 @@
+[
+ {
+  "name": "D001",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 5.25,
+  "measure": "2",
+  "judging_point": 13.25,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "Eb MM7 7 (E-flat major seventh, root position)"
+ },
+ {
+  "name": "D002",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-2",
+  "time": 132.125,
+  "measure": "44",
+  "judging_point": 140.125,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "Bb MM7 7 (B-flat major seventh, root position)"
+ },
+ {
+  "name": "D003",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+  "time": 656.5,
+  "measure": "221",
+  "judging_point": 664.5,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "D M 6 (D major triad, first inversion)"
+ },
+ {
+  "name": "D004",
+  "piece": "variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne",
+  "time": 422.25,
+  "measure": "141",
+  "judging_point": 430.25,
+  "experts": [
+   "D: V"
+  ],
+  "chord": "A M 6 (A major triad, first inversion)"
+ },
+ {
+  "name": "D005",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 415.0,
+  "measure": "139",
+  "judging_point": 423.0,
+  "experts": [
+   "e: V"
+  ],
+  "chord": "E# d 64 (E-sharp diminished triad, second inversion)"
+ },
+ {
+  "name": "D006",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k310-3",
+  "time": 17.5,
+  "measure": "9",
+  "judging_point": 25.5,
+  "experts": [
+   "a: viio64",
+   "a: viio"
+  ],
+  "chord": "E Mm7 7 (E dominant seventh, root position)"
+ },
+ {
+  "name": "D007",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "time": 408.75,
+  "measure": "254",
+  "judging_point": 416.75,
+  "experts": [
+   "F: V/#IV",
+   "F: V/#IV"
+  ],
+  "chord": "D# d 6 (D-sharp diminished triad, first inversion)"
+ },
+ {
+  "name": "D008",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-2",
+  "time": 146.625,
+  "measure": "49",
+  "judging_point": 154.625,
+  "experts": [
+   "Bb: ii6",
+   "Bb: viio"
+  ],
+  "chord": "C mm7 2 (C minor seventh, 2)"
+ },
+ {
+  "name": "D009",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-3",
+  "time": 299.875,
+  "measure": "100",
+  "judging_point": 307.875,
+  "experts": [
+   "G: I"
+  ],
+  "chord": "G MM7 2 (G major seventh, 2)"
+ },
+ {
+  "name": "D010",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 463.875,
+  "measure": "116",
+  "judging_point": 471.875,
+  "experts": [
+   "Bb: V6",
+   "Bb: V6"
+  ],
+  "chord": "F MM7 65 (F major seventh, first inversion)"
+ },
+ {
+  "name": "D011",
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "time": 854.5,
+  "measure": "213",
+  "judging_point": 862.5,
+  "experts": [
+   "C: V2/IV"
+  ],
+  "chord": "E dm7 43 (E half-diminished seventh, second inversion)"
+ },
+ {
+  "name": "D012",
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "time": 832.0,
+  "measure": "417",
+  "judging_point": 840.0,
+  "experts": [
+   "Bb: viio43"
+  ],
+  "chord": "A dd7 7 (A diminished seventh, root position)"
+ },
+ {
+  "name": "D013",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 205.375,
+  "measure": "69",
+  "judging_point": 213.375,
+  "experts": [
+   "C: viio",
+   "C: viio"
+  ],
+  "chord": "G Mm7 2 (G dominant seventh, 2)"
+ },
+ {
+  "name": "D014",
+  "piece": "early-choral-bach-johann-sebastian-chorales-214",
+  "time": 38.625,
+  "measure": "10",
+  "judging_point": 46.625,
+  "experts": [
+   "a: V"
+  ],
+  "chord": "E Mm7 7 (E dominant seventh, root position)"
+ },
+ {
+  "name": "D015",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 270.25,
+  "measure": "68",
+  "judging_point": 278.25,
+  "experts": [
+   "C: vi"
+  ],
+  "chord": "F M 64 (F major triad, second inversion)"
+ },
+ {
+  "name": "D016",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-5h",
+  "time": 3.875,
+  "measure": "1",
+  "judging_point": 11.875,
+  "experts": [
+   "a: V43/VI"
+  ],
+  "chord": "E d 6 (E diminished triad, first inversion)"
+ },
+ {
+  "name": "D017",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 333.125,
+  "measure": "111",
+  "judging_point": 341.125,
+  "experts": [
+   "F: V",
+   "F: V"
+  ],
+  "chord": "C M 64 (C major triad, second inversion)"
+ },
+ {
+  "name": "D018",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k310-2",
+  "time": 83.0,
+  "measure": "28",
+  "judging_point": 91.0,
+  "experts": [
+   "C: V",
+   "C: V"
+  ],
+  "chord": "B d 6 (B diminished triad, first inversion)"
+ },
+ {
+  "name": "D019",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 875.125,
+  "measure": "310",
+  "judging_point": 883.125,
+  "experts": [
+   "C: V6",
+   "C: V65"
+  ],
+  "chord": "B dm7 7 (B half-diminished seventh, root position)"
+ },
+ {
+  "name": "D020",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-3",
+  "time": 607.625,
+  "measure": "152",
+  "judging_point": 615.625,
+  "experts": [
+   "Bb: V2",
+   "Bb: V2"
+  ],
+  "chord": "F Mm7 7 (F dominant seventh, root position)"
+ },
+ {
+  "name": "D021",
+  "piece": "orchestral-haydn-franz-joseph-symphony-104-1",
+  "time": 1139.125,
+  "measure": "285",
+  "judging_point": 1147.125,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "B m (B minor triad, root position)"
+ },
+ {
+  "name": "D022",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "time": 979.0,
+  "measure": "263",
+  "judging_point": 987.0,
+  "experts": [
+   "C: viio7/vi",
+   "C: viio7/vi"
+  ],
+  "chord": "E M 6 (E major triad, first inversion)"
+ },
+ {
+  "name": "D023",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-25-4-lied-immer-sich-rein-kindlich-erfreun",
+  "time": 134.5,
+  "measure": "34",
+  "judging_point": 142.5,
+  "experts": [
+   "B: V43"
+  ],
+  "chord": "F# M 64 (F-sharp major triad, second inversion)"
+ },
+ {
+  "name": "D024",
+  "piece": "quartets-haydn-franz-joseph-op20-no2-3",
+  "time": 108.5,
+  "measure": "37",
+  "judging_point": 116.5,
+  "experts": [
+   "C: IV"
+  ],
+  "chord": "G Mm7 7 (G dominant seventh, root position)"
+ },
+ {
+  "name": "D025",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op010-no2-1",
+  "time": 10.125,
+  "measure": "5",
+  "judging_point": 18.125,
+  "experts": [
+   "F: V43"
+  ],
+  "chord": "E d 6 (E diminished triad, first inversion)"
+ },
+ {
+  "name": "D026",
+  "piece": "variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne",
+  "time": 723.875,
+  "measure": "241",
+  "judging_point": 731.875,
+  "experts": [
+   "d: V7/III"
+  ],
+  "chord": "C M (C major triad, root position)"
+ },
+ {
+  "name": "D027",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-63",
+  "time": 181.25,
+  "measure": "46",
+  "judging_point": 189.25,
+  "experts": [
+   "c: i"
+  ],
+  "chord": "C mM7 7 (C minor-major seventh, root position)"
+ },
+ {
+  "name": "D028",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 978.25,
+  "measure": "446",
+  "judging_point": 986.25,
+  "experts": [
+   "A: V",
+   "A: V7"
+  ],
+  "chord": "G# d 6 (G-sharp diminished triad, first inversion)"
+ },
+ {
+  "name": "D029",
+  "piece": "quartets-haydn-franz-joseph-op20-no4-1",
+  "time": 688.625,
+  "measure": "230",
+  "judging_point": 696.625,
+  "experts": [
+   "D: V65/IV"
+  ],
+  "chord": "F# d (F-sharp diminished triad, root position)"
+ },
+ {
+  "name": "D030",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+  "time": 624.5,
+  "measure": "202",
+  "judging_point": 632.5,
+  "experts": [
+   "D: V65",
+   "D: V65"
+  ],
+  "chord": "A M 6 (A major triad, first inversion)"
+ },
+ {
+  "name": "D031",
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+  "time": 620.625,
+  "measure": "206",
+  "judging_point": 628.625,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "F# m 6 (F-sharp minor triad, first inversion)"
+ },
+ {
+  "name": "D032",
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es",
+  "time": 280.0,
+  "measure": "94",
+  "judging_point": 288.0,
+  "experts": [
+   "E: viio7/IV"
+  ],
+  "chord": "E Mm7 43 (E dominant seventh, second inversion)"
+ },
+ {
+  "name": "D033",
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "time": 736.25,
+  "measure": "184",
+  "judging_point": 744.25,
+  "experts": [
+   "f#: V2"
+  ],
+  "chord": "E# d 64 (E-sharp diminished triad, second inversion)"
+ },
+ {
+  "name": "D034",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-1",
+  "time": 231.125,
+  "measure": "77",
+  "judging_point": 239.125,
+  "experts": [
+   "G: V43/ii",
+   "a: V43"
+  ],
+  "chord": "G# d 64 (G-sharp diminished triad, second inversion)"
+ },
+ {
+  "name": "D035",
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "time": 0.375,
+  "measure": "1",
+  "judging_point": 8.375,
+  "experts": [
+   "f: viio6"
+  ],
+  "chord": "C M 64 (C major triad, second inversion)"
+ },
+ {
+  "name": "D036",
+  "piece": "quartets-beethoven-ludwig-van-op132-4",
+  "time": 32.5,
+  "measure": "9",
+  "judging_point": 40.5,
+  "experts": [
+   "E: I6"
+  ],
+  "chord": "G# m (G-sharp minor triad, root position)"
+ },
+ {
+  "name": "D037",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 361.125,
+  "measure": "91",
+  "judging_point": 369.125,
+  "experts": [
+   "G: V7",
+   "G: V7"
+  ],
+  "chord": "F# dm7 2 (F-sharp half-diminished seventh, 2)"
+ },
+ {
+  "name": "D038",
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "time": 299.125,
+  "measure": "74",
+  "judging_point": 307.125,
+  "experts": [
+   "E: I"
+  ],
+  "chord": "E Mm7 7 (E dominant seventh, root position)"
+ },
+ {
+  "name": "D039",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 466.375,
+  "measure": "117",
+  "judging_point": 474.375,
+  "experts": [
+   "Bb: V65",
+   "Bb: V65"
+  ],
+  "chord": "A d (A diminished triad, root position)"
+ },
+ {
+  "name": "D040",
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-4-der-jager",
+  "time": 96.75,
+  "measure": "24",
+  "judging_point": 104.75,
+  "experts": [
+   "C: V7"
+  ],
+  "chord": "B d 64 (B diminished triad, second inversion)"
+ },
+ {
+  "name": "D041",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-4",
+  "time": 198.75,
+  "measure": "99",
+  "judging_point": 206.75,
+  "experts": [
+   "c: viio65/VII"
+  ],
+  "chord": "F Mm7 43 (F dominant seventh, second inversion)"
+ },
+ {
+  "name": "D042",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-2",
+  "time": 7.25,
+  "measure": "3",
+  "judging_point": 15.25,
+  "experts": [
+   "F: I",
+   "F: I6"
+  ],
+  "chord": "F MM7 65 (F major seventh, first inversion)"
+ },
+ {
+  "name": "D043",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-4",
+  "time": 657.625,
+  "measure": "329",
+  "judging_point": 665.625,
+  "experts": [
+   "G: viio43"
+  ],
+  "chord": "D Mm7 2 (D dominant seventh, 2)"
+ },
+ {
+  "name": "D044",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-1",
+  "time": 475.125,
+  "measure": "119",
+  "judging_point": 483.125,
+  "experts": [
+   "D: V7",
+   "D: V7"
+  ],
+  "chord": "C# d (C-sharp diminished triad, root position)"
+ },
+ {
+  "name": "D045",
+  "piece": "quartets-beethoven-ludwig-van-op131-5",
+  "time": 544.875,
+  "measure": "136",
+  "judging_point": 552.875,
+  "experts": [
+   "A: V65"
+  ],
+  "chord": "G# d (G-sharp diminished triad, root position)"
+ },
+ {
+  "name": "D046",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-3",
+  "time": 875.75,
+  "measure": "212",
+  "judging_point": 883.75,
+  "experts": [
+   "Bb: V7",
+   "Bb: V7"
+  ],
+  "chord": "A d 64 (A diminished triad, second inversion)"
+ },
+ {
+  "name": "D047",
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "time": 219.375,
+  "measure": "110",
+  "judging_point": 227.375,
+  "experts": [
+   "F: V7/V"
+  ],
+  "chord": "B d 64 (B diminished triad, second inversion)"
+ },
+ {
+  "name": "D048",
+  "piece": "early-choral-bach-johann-sebastian-chorales-110",
+  "time": 20.5,
+  "measure": "5",
+  "judging_point": 28.5,
+  "experts": [
+   "c: V7"
+  ],
+  "chord": "G Mm7 2 (G dominant seventh, 2)"
+ },
+ {
+  "name": "D049",
+  "piece": "variations-and-grounds-purcell-henry-sonata-z807",
+  "time": 492.875,
+  "measure": "165",
+  "judging_point": 500.875,
+  "experts": [
+   "g: iv"
+  ],
+  "chord": "C mm7 7 (C minor seventh, root position)"
+ },
+ {
+  "name": "D050",
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-4",
+  "time": 867.0,
+  "measure": "217",
+  "judging_point": 875.0,
+  "experts": [
+   "A: vi"
+  ],
+  "chord": "A M 64 (A major triad, second inversion)"
+ },
+ {
+  "name": "D051",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "time": 139.75,
+  "measure": "35",
+  "judging_point": 147.75,
+  "experts": [
+   "F: V65"
+  ],
+  "chord": "E dm7 7 (E half-diminished seventh, root position)"
+ },
+ {
+  "name": "D052",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-2",
+  "time": 34.25,
+  "measure": "12",
+  "judging_point": 42.25,
+  "experts": [
+   "E: V7",
+   "E: V65"
+  ],
+  "chord": "B M (B major triad, root position)"
+ },
+ {
+  "name": "D053",
+  "piece": "quartets-beethoven-ludwig-van-op131-4",
+  "time": 274.875,
+  "measure": "100",
+  "judging_point": 282.875,
+  "experts": [
+   "A: IV43/IV"
+  ],
+  "chord": "G# dm7 2 (G-sharp half-diminished seventh, 2)"
+ },
+ {
+  "name": "D054",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-3",
+  "time": 347.25,
+  "measure": "87",
+  "judging_point": 355.25,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "chord": "Bb MM7 7 (B-flat major seventh, root position)"
+ },
+ {
+  "name": "D055",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k398",
+  "time": 106.5,
+  "measure": "36",
+  "judging_point": 114.5,
+  "experts": [
+   "F: I",
+   "F: I"
+  ],
+  "chord": "F MM7 2 (F major seventh, 2)"
+ },
+ {
+  "name": "D056",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 339.125,
+  "measure": "85",
+  "judging_point": 347.125,
+  "experts": [
+   "A: viio65/ii"
+  ],
+  "chord": "F# Mm7 43 (F-sharp dominant seventh, second inversion)"
+ },
+ {
+  "name": "D057",
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "time": 131.125,
+  "measure": "32",
+  "judging_point": 139.125,
+  "experts": [
+   "c#: V43"
+  ],
+  "chord": "D# Fr+6 7 (D-sharp French sixth, root position)"
+ },
+ {
+  "name": "D058",
+  "piece": "quartets-haydn-franz-joseph-op20-no2-1",
+  "time": 366.75,
+  "measure": "92",
+  "judging_point": 374.75,
+  "experts": [
+   "C: V"
+  ],
+  "chord": "E m (E minor triad, root position)"
+ },
+ {
+  "name": "D059",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-21-das-wirthshaus",
+  "time": 15.0,
+  "measure": "4",
+  "judging_point": 23.0,
+  "experts": [
+   "F: viio7/vi"
+  ],
+  "chord": "A Mm7 65 (A dominant seventh, first inversion)"
+ },
+ {
+  "name": "D060",
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-2",
+  "time": 12.0,
+  "measure": "4",
+  "judging_point": 20.0,
+  "experts": [
+   "A: V"
+  ],
+  "chord": "C# m (C-sharp minor triad, root position)"
+ },
+ {
+  "name": "D061",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-1",
+  "time": 335.375,
+  "measure": "112",
+  "judging_point": 343.375,
+  "experts": [
+   "F: V",
+   "F: V"
+  ],
+  "chord": "E d (E diminished triad, root position)"
+ },
+ {
+  "name": "D062",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k354",
+  "time": 326.625,
+  "measure": "164",
+  "judging_point": 334.625,
+  "experts": [
+   "Eb: I",
+   "Eb: I"
+  ],
+  "chord": "Eb MM7 7 (E-flat major seventh, root position)"
+ },
+ {
+  "name": "D063",
+  "piece": "early-choral-bach-johann-sebastian-chorales-250",
+  "time": 4.875,
+  "measure": "1",
+  "judging_point": 12.875,
+  "experts": [
+   "D: viio6"
+  ],
+  "chord": "A Mm7 43 (A dominant seventh, second inversion)"
+ },
+ {
+  "name": "D064",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-03",
+  "time": 311.375,
+  "measure": "78",
+  "judging_point": 319.375,
+  "experts": [
+   "a: V"
+  ],
+  "chord": "E Mm7 7 (E dominant seventh, root position)"
+ },
+ {
+  "name": "D065",
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "time": 981.5,
+  "measure": "233",
+  "judging_point": 989.5,
+  "experts": [
+   "F: vi2"
+  ],
+  "chord": "D m 6 (D minor triad, first inversion)"
+ },
+ {
+  "name": "D066",
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es",
+  "time": 140.875,
+  "measure": "47",
+  "judging_point": 148.875,
+  "experts": [
+   "B: V64"
+  ],
+  "chord": "F# M 6 (F-sharp major triad, first inversion)"
+ },
+ {
+  "name": "D067",
+  "piece": "early-choral-bach-johann-sebastian-chorales-249",
+  "time": 12.875,
+  "measure": "3",
+  "judging_point": 20.875,
+  "experts": [
+   "G: viiø65"
+  ],
+  "chord": "D Mm7 43 (D dominant seventh, second inversion)"
+ },
+ {
+  "name": "D068",
+  "piece": "early-choral-bach-johann-sebastian-chorales-153",
+  "time": 3.125,
+  "measure": "1",
+  "judging_point": 11.125,
+  "experts": [
+   "D: IV"
+  ],
+  "chord": "G MM7 7 (G major seventh, root position)"
+ },
+ {
+  "name": "D069",
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "time": 1065.375,
+  "measure": "266",
+  "judging_point": 1073.375,
+  "experts": [
+   "C: V65"
+  ],
+  "chord": "B d 6 (B diminished triad, first inversion)"
+ },
+ {
+  "name": "D070",
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 201.625,
+  "measure": "51",
+  "judging_point": 209.625,
+  "experts": [
+   "Bb: V2"
+  ],
+  "chord": "A dm7 43 (A half-diminished seventh, second inversion)"
+ },
+ {
+  "name": "D071",
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "time": 993.5,
+  "measure": "497",
+  "judging_point": 1001.5,
+  "experts": [
+   "Bb: V"
+  ],
+  "chord": "F Mm7 7 (F dominant seventh, root position)"
+ },
+ {
+  "name": "D072",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-4-she-sat-and-sang-alway",
+  "time": 62.125,
+  "measure": "42",
+  "judging_point": 70.125,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "A mM7 7 (A minor-major seventh, root position)"
+ },
+ {
+  "name": "D073",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-1",
+  "time": 170.125,
+  "measure": "86",
+  "judging_point": 178.125,
+  "experts": [
+   "Bb: V",
+   "Bb: V"
+  ],
+  "chord": "F MM7 7 (F major seventh, root position)"
+ },
+ {
+  "name": "D074",
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-2",
+  "time": 321.875,
+  "measure": "72",
+  "judging_point": 329.875,
+  "experts": [
+   "d: V"
+  ],
+  "chord": "A Mm7 7 (A dominant seventh, root position)"
+ },
+ {
+  "name": "D075",
+  "piece": "quartets-haydn-franz-joseph-op20-no5-4",
+  "time": 3.5,
+  "measure": "1",
+  "judging_point": 11.5,
+  "experts": [
+   "f: V"
+  ],
+  "chord": "F m 64 (F minor triad, second inversion)"
+ },
+ {
+  "name": "D076",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 87.5,
+  "measure": "22",
+  "judging_point": 95.5,
+  "experts": [
+   "G: V",
+   "G: V"
+  ],
+  "chord": "D MM7 7 (D major seventh, root position)"
+ },
+ {
+  "name": "D077",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-11",
+  "time": 1.625,
+  "measure": "1",
+  "judging_point": 9.625,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "Bb M 64 (B-flat major triad, second inversion)"
+ },
+ {
+  "name": "D078",
+  "piece": "quartets-beethoven-ludwig-van-op127-1",
+  "time": 630.5,
+  "measure": "216",
+  "judging_point": 638.5,
+  "experts": [
+   "Eb: viio43"
+  ],
+  "chord": "Bb Mm7 65 (B-flat dominant seventh, first inversion)"
+ },
+ {
+  "name": "D079",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 344.625,
+  "measure": "115",
+  "judging_point": 352.625,
+  "experts": [
+   "Bb: bVII"
+  ],
+  "chord": "Eb m 64 (E-flat minor triad, second inversion)"
+ },
+ {
+  "name": "D080",
+  "piece": "openscore-liedercorpus-schubert-franz-4-lieder-op-96-1-die-sterne-d-939",
+  "time": 54.5,
+  "measure": "28",
+  "judging_point": 62.5,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "Eb MM7 7 (E-flat major seventh, root position)"
+ },
+ {
+  "name": "D081",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no3-1",
+  "time": 475.25,
+  "measure": "119",
+  "judging_point": 483.25,
+  "experts": [
+   "c: iv"
+  ],
+  "chord": "D d 6 (D diminished triad, first inversion)"
+ },
+ {
+  "name": "D082",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 272.0,
+  "measure": "69",
+  "judging_point": 280.0,
+  "experts": [
+   "C: V2"
+  ],
+  "chord": "B d 64 (B diminished triad, second inversion)"
+ },
+ {
+  "name": "D083",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-3",
+  "time": 852.5,
+  "measure": "206",
+  "judging_point": 860.5,
+  "experts": [
+   "Bb: I6",
+   "Bb: I6"
+  ],
+  "chord": "Bb MM7 65 (B-flat major seventh, first inversion)"
+ },
+ {
+  "name": "D084",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "time": 214.25,
+  "measure": "54",
+  "judging_point": 222.25,
+  "experts": [
+   "E: V65"
+  ],
+  "chord": "D# d (D-sharp diminished triad, root position)"
+ },
+ {
+  "name": "D085",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-1",
+  "time": 104.625,
+  "measure": "35",
+  "judging_point": 112.625,
+  "experts": [
+   "D: V7/V"
+  ],
+  "chord": "E Mm7 43 (E dominant seventh, second inversion)"
+ },
+ {
+  "name": "D086",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 937.125,
+  "measure": "433",
+  "judging_point": 945.125,
+  "experts": [
+   "A: V",
+   "A: I/V"
+  ],
+  "chord": "A# d 64 (A-sharp diminished triad, second inversion)"
+ },
+ {
+  "name": "D087",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+  "time": 617.875,
+  "measure": "206",
+  "judging_point": 625.875,
+  "experts": [
+   "D: V2/bIII"
+  ],
+  "chord": "E d 64 (E diminished triad, second inversion)"
+ },
+ {
+  "name": "D088",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-1",
+  "time": 249.5,
+  "measure": "63",
+  "judging_point": 257.5,
+  "experts": [
+   "D: viio43/ii",
+   "e: viio43"
+  ],
+  "chord": "D# d 64 (D-sharp diminished triad, second inversion)"
+ },
+ {
+  "name": "D089",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-1",
+  "time": 392.5,
+  "measure": "131",
+  "judging_point": 400.5,
+  "experts": [
+   "F: I",
+   "F: I"
+  ],
+  "chord": "F M 6 (F major triad, first inversion)"
+ },
+ {
+  "name": "D090",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-3",
+  "time": 74.5,
+  "measure": "25",
+  "judging_point": 82.5,
+  "experts": [
+   "G: V7/V"
+  ],
+  "chord": "A M (A major triad, root position)"
+ },
+ {
+  "name": "D091",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 887.75,
+  "measure": "316",
+  "judging_point": 895.75,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "C MM7 7 (C major seventh, root position)"
+ },
+ {
+  "name": "D092",
+  "piece": "quartets-haydn-franz-joseph-op20-no2-4",
+  "time": 420.25,
+  "measure": "141",
+  "judging_point": 428.25,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "C MM7 2 (C major seventh, 2)"
+ },
+ {
+  "name": "D093",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+  "time": 144.5,
+  "measure": "49",
+  "judging_point": 152.5,
+  "experts": [
+   "f#: viio43/iv",
+   "f#: viio43/IV"
+  ],
+  "chord": "F# Mm7 2 (F-sharp dominant seventh, 2)"
+ },
+ {
+  "name": "D094",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 369.5,
+  "measure": "93",
+  "judging_point": 377.5,
+  "experts": [
+   "c: V"
+  ],
+  "chord": "Eb MM7 7 (E-flat major seventh, root position)"
+ },
+ {
+  "name": "D095",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-63",
+  "time": 289.75,
+  "measure": "73",
+  "judging_point": 297.75,
+  "experts": [
+   "c: III"
+  ],
+  "chord": "Eb MM7 43 (E-flat major seventh, second inversion)"
+ },
+ {
+  "name": "D096",
+  "piece": "openscore-liedercorpus-kralik-mathilde-blumenlieder-1-maiglockchen",
+  "time": 76.625,
+  "measure": "20",
+  "judging_point": 84.625,
+  "experts": [
+   "Db: viio7/III"
+  ],
+  "chord": "C Mm7 43 (C dominant seventh, second inversion)"
+ },
+ {
+  "name": "D097",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k398",
+  "time": 434.625,
+  "measure": "140",
+  "judging_point": 442.625,
+  "experts": [
+   "F: V7",
+   "F: V7"
+  ],
+  "chord": "E d 6 (E diminished triad, first inversion)"
+ },
+ {
+  "name": "D098",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 638.75,
+  "measure": "213",
+  "judging_point": 646.75,
+  "experts": [
+   "F: V43",
+   "F: V43"
+  ],
+  "chord": "C M 64 (C major triad, second inversion)"
+ },
+ {
+  "name": "D099",
+  "piece": "quartets-beethoven-ludwig-van-op095-4",
+  "time": 535.375,
+  "measure": "169",
+  "judging_point": 543.375,
+  "experts": [
+   "F: I6"
+  ],
+  "chord": "Bb M 6 (B-flat major triad, first inversion)"
+ },
+ {
+  "name": "D100",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-09-ihr-bild",
+  "time": 102.375,
+  "measure": "26",
+  "judging_point": 110.375,
+  "experts": [
+   "bb: i"
+  ],
+  "chord": "Gb M 6 (G-flat major triad, first inversion)"
+ },
+ {
+  "name": "D101",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-2",
+  "time": 186.5,
+  "measure": "63",
+  "judging_point": 194.5,
+  "experts": [
+   "F: viiø7/V",
+   "F: viiø7/V"
+  ],
+  "chord": "G Mm7 65 (G dominant seventh, first inversion)"
+ },
+ {
+  "name": "D102",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-1",
+  "time": 168.5,
+  "measure": "85",
+  "judging_point": 176.5,
+  "experts": [
+   "Bb: V",
+   "Bb: V"
+  ],
+  "chord": "F MM7 7 (F major seventh, root position)"
+ },
+ {
+  "name": "D103",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k353",
+  "time": 368.0,
+  "measure": "123",
+  "judging_point": 376.0,
+  "experts": [
+   "Eb: V43",
+   "Eb: V43"
+  ],
+  "chord": "D d 64 (D diminished triad, second inversion)"
+ },
+ {
+  "name": "D104",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "time": 128.625,
+  "measure": "86",
+  "judging_point": 136.625,
+  "experts": [
+   "F: V7",
+   "F: V2"
+  ],
+  "chord": "E d 64 (E diminished triad, second inversion)"
+ },
+ {
+  "name": "D105",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost",
+  "time": 219.625,
+  "measure": "55",
+  "judging_point": 227.625,
+  "experts": [
+   "G: I"
+  ],
+  "chord": "G MM7 43 (G major seventh, second inversion)"
+ },
+ {
+  "name": "D106",
+  "piece": "quartets-beethoven-ludwig-van-op127-1",
+  "time": 673.75,
+  "measure": "230",
+  "judging_point": 681.75,
+  "experts": [
+   "Eb: V43"
+  ],
+  "chord": "D d 6 (D diminished triad, first inversion)"
+ },
+ {
+  "name": "D107",
+  "piece": "early-choral-bach-johann-sebastian-chorales-175",
+  "time": 22.875,
+  "measure": "6",
+  "judging_point": 30.875,
+  "experts": [
+   "a: viio65"
+  ],
+  "chord": "E Mm7 43 (E dominant seventh, second inversion)"
+ },
+ {
+  "name": "D108",
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "time": 854.875,
+  "measure": "213",
+  "judging_point": 862.875,
+  "experts": [
+   "D: V65"
+  ],
+  "chord": "A M 6 (A major triad, first inversion)"
+ },
+ {
+  "name": "D109",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op34",
+  "time": 320.375,
+  "measure": "117",
+  "judging_point": 328.375,
+  "experts": [
+   "c: viio7/V",
+   "c: viio7/V"
+  ],
+  "chord": "D Mm7 65 (D dominant seventh, first inversion)"
+ },
+ {
+  "name": "D110",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 507.5,
+  "measure": "169",
+  "judging_point": 515.5,
+  "experts": [
+   "F: iii",
+   "F: iii"
+  ],
+  "chord": "D# It+6 6 (D-sharp Italian sixth, first inversion)"
+ },
+ {
+  "name": "D111",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 919.875,
+  "measure": "230",
+  "judging_point": 927.875,
+  "experts": [
+   "D: V7"
+  ],
+  "chord": "C# d 6 (C-sharp diminished triad, first inversion)"
+ },
+ {
+  "name": "D112",
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "time": 891.0,
+  "measure": "211",
+  "judging_point": 899.0,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "G M 64 (G major triad, second inversion)"
+ },
+ {
+  "name": "D113",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k025",
+  "time": 34.75,
+  "measure": "9",
+  "judging_point": 42.75,
+  "experts": [
+   "D: I",
+   "D: I"
+  ],
+  "chord": "G MM7 43 (G major seventh, second inversion)"
+ },
+ {
+  "name": "D114",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-21-das-wirthshaus",
+  "time": 36.25,
+  "measure": "10",
+  "judging_point": 44.25,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "F Mm7 7 (F dominant seventh, root position)"
+ },
+ {
+  "name": "D115",
+  "piece": "early-choral-bach-johann-sebastian-chorales-077",
+  "time": 23.625,
+  "measure": "6",
+  "judging_point": 31.625,
+  "experts": [
+   "A: ii",
+   "A: ii"
+  ],
+  "chord": "B mm7 7 (B minor seventh, root position)"
+ },
+ {
+  "name": "D116",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+  "time": 125.125,
+  "measure": "42",
+  "judging_point": 133.125,
+  "experts": [
+   "A: V7",
+   "A: V7"
+  ],
+  "chord": "G# d 64 (G-sharp diminished triad, second inversion)"
+ },
+ {
+  "name": "D117",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-01-fruhlingslied",
+  "time": 28.375,
+  "measure": "9",
+  "judging_point": 36.375,
+  "experts": [
+   "F: V65/ii"
+  ],
+  "chord": "F# dd7 7 (F-sharp diminished seventh, root position)"
+ },
+ {
+  "name": "D118",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-09-irrlicht",
+  "time": 1.75,
+  "measure": "2",
+  "judging_point": 9.75,
+  "experts": [
+   "b: iv"
+  ],
+  "chord": "A M 64 (A major triad, second inversion)"
+ },
+ {
+  "name": "D119",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 46.875,
+  "measure": "24",
+  "judging_point": 54.875,
+  "experts": [
+   "F: V65"
+  ],
+  "chord": "E d (E diminished triad, root position)"
+ },
+ {
+  "name": "D120",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-1",
+  "time": 115.375,
+  "measure": "29",
+  "judging_point": 123.375,
+  "experts": [
+   "Eb: IV"
+  ],
+  "chord": "Ab MM7 2 (A-flat major seventh, 2)"
+ },
+ {
+  "name": "D121",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-3",
+  "time": 154.875,
+  "measure": "52",
+  "judging_point": 162.875,
+  "experts": [
+   "D: V65/V"
+  ],
+  "chord": "G# dm7 7 (G-sharp half-diminished seventh, root position)"
+ },
+ {
+  "name": "D122",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-04",
+  "time": 200.375,
+  "measure": "51",
+  "judging_point": 208.375,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "C MM7 7 (C major seventh, root position)"
+ },
+ {
+  "name": "D123",
+  "piece": "quartets-beethoven-ludwig-van-op130-3",
+  "time": 339.25,
+  "measure": "86",
+  "judging_point": 347.25,
+  "experts": [
+   "Db: I"
+  ],
+  "chord": "Db M 6 (D-flat major triad, first inversion)"
+ },
+ {
+  "name": "D124",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-2",
+  "time": 3.25,
+  "measure": "3",
+  "judging_point": 11.25,
+  "experts": [
+   "Eb: I",
+   "Eb: I"
+  ],
+  "chord": "Eb MM7 43 (E-flat major seventh, second inversion)"
+ },
+ {
+  "name": "D125",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "time": 889.375,
+  "measure": "233",
+  "judging_point": 897.375,
+  "experts": [
+   "C: V7/II",
+   "C: V7/II"
+  ],
+  "chord": "C# dm7 43 (C-sharp half-diminished seventh, second inversion)"
+ },
+ {
+  "name": "D126",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "time": 133.375,
+  "measure": "89",
+  "judging_point": 141.375,
+  "experts": [
+   "F: V7",
+   "F: V7"
+  ],
+  "chord": "C M (C major triad, root position)"
+ },
+ {
+  "name": "D127",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-07",
+  "time": 182.25,
+  "measure": "46",
+  "judging_point": 190.25,
+  "experts": [
+   "Eb: V7"
+  ],
+  "chord": "D dm7 65 (D half-diminished seventh, first inversion)"
+ },
+ {
+  "name": "D128",
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 687.0,
+  "measure": "172",
+  "judging_point": 695.0,
+  "experts": [
+   "Eb: viio43"
+  ],
+  "chord": "Bb Mm7 2 (B-flat dominant seventh, 2)"
+ },
+ {
+  "name": "D129",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 634.625,
+  "measure": "158",
+  "judging_point": 642.625,
+  "experts": [
+   "Bb: viiø7"
+  ],
+  "chord": "Eb MM7 7 (E-flat major seventh, root position)"
+ },
+ {
+  "name": "D130",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 421.0,
+  "measure": "141",
+  "judging_point": 429.0,
+  "experts": [
+   "e: i"
+  ],
+  "chord": "E mM7 7 (E minor-major seventh, root position)"
+ },
+ {
+  "name": "D131",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-4",
+  "time": 86.75,
+  "measure": "22",
+  "judging_point": 94.75,
+  "experts": [
+   "Ab: viio43"
+  ],
+  "chord": "Eb Mm7 2 (E-flat dominant seventh, 2)"
+ },
+ {
+  "name": "D132",
+  "piece": "quartets-beethoven-ludwig-van-op135-1",
+  "time": 266.5,
+  "measure": "134",
+  "judging_point": 274.5,
+  "experts": [
+   "F: viio43/ii"
+  ],
+  "chord": "D Mm7 2 (D dominant seventh, 2)"
+ },
+ {
+  "name": "D133",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 558.0,
+  "measure": "140",
+  "judging_point": 566.0,
+  "experts": [
+   "c: IV"
+  ],
+  "chord": "F MM7 7 (F major seventh, root position)"
+ },
+ {
+  "name": "D134",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-1-schwanenlied",
+  "time": 144.75,
+  "measure": "49",
+  "judging_point": 152.75,
+  "experts": [
+   "g: V65/IV"
+  ],
+  "chord": "B d (B diminished triad, root position)"
+ },
+ {
+  "name": "D135",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "time": 304.0,
+  "measure": "145",
+  "judging_point": 312.0,
+  "experts": [
+   "Bb: V65/IV"
+  ],
+  "chord": "Bb M 6 (B-flat major triad, first inversion)"
+ },
+ {
+  "name": "D136",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no2-1",
+  "time": 101.0,
+  "measure": "51",
+  "judging_point": 109.0,
+  "experts": [
+   "e: V2"
+  ],
+  "chord": "B Mm7 7 (B dominant seventh, root position)"
+ },
+ {
+  "name": "D137",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 60.0,
+  "measure": "21",
+  "judging_point": 68.0,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "Eb MM7 7 (E-flat major seventh, root position)"
+ },
+ {
+  "name": "D138",
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 573.625,
+  "measure": "287",
+  "judging_point": 581.625,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "F MM7 2 (F major seventh, 2)"
+ },
+ {
+  "name": "D139",
+  "piece": "quartets-beethoven-ludwig-van-op135-1",
+  "time": 286.5,
+  "measure": "144",
+  "judging_point": 294.5,
+  "experts": [
+   "F: V7"
+  ],
+  "chord": "E d (E diminished triad, root position)"
+ },
+ {
+  "name": "D140",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-10",
+  "time": 31.625,
+  "measure": "8",
+  "judging_point": 39.625,
+  "experts": [
+   "G: viio6"
+  ],
+  "chord": "D Mm7 65 (D dominant seventh, first inversion)"
+ },
+ {
+  "name": "D141",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 800.75,
+  "measure": "345",
+  "judging_point": 808.75,
+  "experts": [
+   "a: V7",
+   "a: V7"
+  ],
+  "chord": "E mm7 2 (E minor seventh, 2)"
+ },
+ {
+  "name": "D142",
+  "piece": "quartets-beethoven-ludwig-van-op127-4",
+  "time": 740.875,
+  "measure": "186",
+  "judging_point": 748.875,
+  "experts": [
+   "Eb: V2"
+  ],
+  "chord": "D d 64 (D diminished triad, second inversion)"
+ },
+ {
+  "name": "D143",
+  "piece": "quartets-beethoven-ludwig-van-op095-2",
+  "time": 2.625,
+  "measure": "2",
+  "judging_point": 10.625,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "G# d 6 (G-sharp diminished triad, first inversion)"
+ },
+ {
+  "name": "D144",
+  "piece": "openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur",
+  "time": 150.0,
+  "measure": "51",
+  "judging_point": 158.0,
+  "experts": [
+   "B: V7"
+  ],
+  "chord": "A# d 6 (A-sharp diminished triad, first inversion)"
+ },
+ {
+  "name": "D145",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+  "time": 272.0,
+  "measure": "91",
+  "judging_point": 280.0,
+  "experts": [
+   "A: V2/bII"
+  ],
+  "chord": "Eb M (E-flat major triad, root position)"
+ },
+ {
+  "name": "D146",
+  "piece": "early-choral-bach-johann-sebastian-chorales-162",
+  "time": 17.0,
+  "measure": "5",
+  "judging_point": 25.0,
+  "experts": [
+   "a: viio7"
+  ],
+  "chord": "E Mm7 65 (E dominant seventh, first inversion)"
+ },
+ {
+  "name": "D147",
+  "piece": "early-choral-bach-johann-sebastian-chorales-108",
+  "time": 24.875,
+  "measure": "7",
+  "judging_point": 32.875,
+  "experts": [
+   "Bb: V2/IV"
+  ],
+  "chord": "D d 64 (D diminished triad, second inversion)"
+ },
+ {
+  "name": "D148",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-4-im-herbste",
+  "time": 102.375,
+  "measure": "26",
+  "judging_point": 110.375,
+  "experts": [
+   "g: viio43/iv"
+  ],
+  "chord": "G Mm7 2 (G dominant seventh, 2)"
+ },
+ {
+  "name": "D149",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 425.875,
+  "measure": "142",
+  "judging_point": 433.875,
+  "experts": [
+   "c: IV/III",
+   "c: IV/III"
+  ],
+  "chord": "Ab MM7 7 (A-flat major seventh, root position)"
+ },
+ {
+  "name": "D150",
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "time": 955.75,
+  "measure": "478",
+  "judging_point": 963.75,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "Eb m 64 (E-flat minor triad, second inversion)"
+ },
+ {
+  "name": "D151",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-2-vorwurf",
+  "time": 146.375,
+  "measure": "37",
+  "judging_point": 154.375,
+  "experts": [
+   "g#: i"
+  ],
+  "chord": "E M 64 (E major triad, second inversion)"
+ },
+ {
+  "name": "D152",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 637.375,
+  "measure": "160",
+  "judging_point": 645.375,
+  "experts": [
+   "f: V7/V"
+  ],
+  "chord": "B dd7 7 (B diminished seventh, root position)"
+ },
+ {
+  "name": "D153",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "time": 511.875,
+  "measure": "171",
+  "judging_point": 519.875,
+  "experts": [
+   "Eb: I6"
+  ],
+  "chord": "Eb MM7 7 (E-flat major seventh, root position)"
+ },
+ {
+  "name": "D154",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 585.25,
+  "measure": "147",
+  "judging_point": 593.25,
+  "experts": [
+   "Bb: V65/V",
+   "Bb: V65/V"
+  ],
+  "chord": "E d (E diminished triad, root position)"
+ },
+ {
+  "name": "D155",
+  "piece": "quartets-haydn-franz-joseph-op20-no5-4",
+  "time": 47.0,
+  "measure": "12",
+  "judging_point": 55.0,
+  "experts": [
+   "f: V65/V"
+  ],
+  "chord": "G M 6 (G major triad, first inversion)"
+ },
+ {
+  "name": "D156",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "time": 319.375,
+  "measure": "213",
+  "judging_point": 327.375,
+  "experts": [
+   "a: iv"
+  ],
+  "chord": "D m 64 (D minor triad, second inversion)"
+ },
+ {
+  "name": "D157",
+  "piece": "orchestral-haydn-franz-joseph-symphony-104-1",
+  "time": 717.875,
+  "measure": "180",
+  "judging_point": 725.875,
+  "experts": [
+   "b: V2"
+  ],
+  "chord": "A# d 64 (A-sharp diminished triad, second inversion)"
+ },
+ {
+  "name": "D158",
+  "piece": "quartets-beethoven-ludwig-van-op130-1",
+  "time": 783.75,
+  "measure": "203",
+  "judging_point": 791.75,
+  "experts": [
+   "Bb: V6/vi"
+  ],
+  "chord": "F# d (F-sharp diminished triad, root position)"
+ },
+ {
+  "name": "D159",
+  "piece": "early-choral-bach-johann-sebastian-chorales-339",
+  "time": 7.75,
+  "measure": "2",
+  "judging_point": 15.75,
+  "experts": [
+   "a: V"
+  ],
+  "chord": "E Mm7 7 (E dominant seventh, root position)"
+ },
+ {
+  "name": "D160",
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "time": 16.125,
+  "measure": "3",
+  "judging_point": 24.125,
+  "experts": [
+   "f: iv6"
+  ],
+  "chord": "Db a 6 (D-flat augmented triad, first inversion)"
+ },
+ {
+  "name": "D161",
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "time": 1194.125,
+  "measure": "399",
+  "judging_point": 1202.125,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "A m (A minor triad, root position)"
+ },
+ {
+  "name": "D162",
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "time": 426.0,
+  "measure": "143",
+  "judging_point": 434.0,
+  "experts": [
+   "C: I6"
+  ],
+  "chord": "C MM7 65 (C major seventh, first inversion)"
+ }
+]

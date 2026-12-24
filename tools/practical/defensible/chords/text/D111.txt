@@ -1,0 +1,39 @@
+D111: quartets-beethoven-ludwig-van-op018-no3-1, measure 230, time 919.875 (quarter notes from the start)
+judging point: time 927.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+chord to judge: C# d 6 (C-sharp diminished triad, first inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no3-1 around 919.875
+--- expert (main)
+m229      912.00   D: viio6 [C#d]
+m230      916.00   D: V [AM]
+m230      918.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m229 912: E2 G4 G5 [D6]
+  m229 913: C#6 [E2 G5]
+  m229 914: C#3 G6 [E2 G5]
+  m229 915: E6 [E2 C#3 G5]
+  m230 916: A2 E3 D6 [G5]
+  m230 917: C#6 [A2 E3 G5]
+  m230 918: G3 C#5 B5 [A2]
+  m230 919: A5 [A2 G3 C#5]   <== the moment, at time 919.875, while these notes sound
+  m231 920: D2 F#3 D5 D6
+  m231 921: A4
+  m231 921.333: B4
+  m231 921.667: C#5 [B4]
+  m231 922: D5
+  m231 922.333: E5
+  m231 922.667: F#5 [E5]
+  m231 923: A3 E4 A4 G5
+  m231 923.333: F#5 [A3 E4 A4]
+  m231 923.667: E5 [A3 E4 A4 F#5]
+  m232 924: D4 F#4 A4 D5
+  m232 925: G6
+  m232 925.333: F#6
+  m232 925.667: E6 [F#6]
+  m232 926: D6
+  m232 926.333: C#6
+  m232 926.667: B5 [C#6]
+  m232 927: A3 G4 A4 A5
+  m232 927.333: B5 [A3 G4 A4]
+  m232 927.667: C#6 [A3 G4 A4 B5]   (last onset heard by the judging point)

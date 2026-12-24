@@ -1,0 +1,107 @@
+D126: variations-and-grounds-beethoven-ludwig-van-woo-76, measure 89, time 133.375 (quarter notes from the start)
+judging point: time 141.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7 | F: V7
+chord to judge: C M (C major triad, root position)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-76 around 133.375
+--- expert (main)
+m85       126.00   F: V7 [CMm7]
+m87       129.00   F: I6 [FM]
+m88       130.50   F: ii65 [Gmm7]
+m88       131.25   F: V65/V [GMm7]
+m89       132.00   F: V7 [CMm7]
+--- expert (B)
+m85       126.00   F: V7 [CMm7]
+m86       127.50   F: V43 [CMm7]
+m86       128.00   F: V2 [CMm7]
+m87       129.00   F: I6 [FM]
+m88       130.50   F: ii65 [Gmm7]
+m88       131.25   F: V65/V [GMm7]
+m89       132.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m84 125.375: F2 [F4 C5 F5]
+  m84 125.5: A2
+  m84 125.75: F4 C5 F5
+  m84 125.875: F2 [F4 C5 F5]
+  m85 126: C3
+  m85 126.25: Bb4 C5 G5
+  m85 126.375: C2 [Bb4 C5 G5]
+  m85 126.5: E2
+  m85 126.75: G4 C5 E5
+  m85 126.875: G2 [G4 C5 E5]
+  m85 127: C3
+  m85 127.25: E4 G4 C5
+  m85 127.375: E3 [E4 G4 C5]
+  m86 127.5: G3
+  m86 127.75: C4 E4 Bb4
+  m86 127.875: G3 [C4 E4 Bb4]
+  m86 128: Bb3
+  m86 128.25: C4 E4 G4 [Bb3]
+  m87 129: A2
+  m87 129.25: F4 F5
+  m87 129.375: C3 [F4 F5]
+  m87 129.5: F3
+  m87 129.75: F4
+  m87 129.875: A2 [F4]
+  m87 130: C3
+  m87 130.25: F4
+  m87 130.375: F3 [F4]
+  m88 130.5: Bb2
+  m88 130.75: F4 G4
+  m88 130.875: D3 [F4 G4]
+  m88 131: G3
+  m88 131.25: F4 G4
+  m88 131.375: B2 [F4 G4]
+  m88 131.5: D3
+  m88 131.75: F4 G4
+  m88 131.875: G3 [F4 G4]
+  m89 132: C3
+  m89 132.25: F4 A4
+  m89 132.375: C4 [F4 A4]
+  m89 132.5: C3
+  m89 132.75: E4 Bb4
+  m89 132.875: C4 [E4 Bb4]
+  m89 133: C3
+  m89 133.25: E4 G4
+  m89 133.375: C4 [E4 G4]   <== the moment
+  m90 133.5: F3 F4
+  m90 133.75: C5 [F3]
+  m90 134: B4
+  m90 134.25: C5
+  m90 134.5: D5
+  m90 134.75: C5
+  m91 135: C3 Bb4
+  m91 135.25: Bb4 C5 G5
+  m91 135.375: C2 [Bb4 C5 G5]
+  m91 135.5: E2
+  m91 135.75: G4 C5 E5
+  m91 135.875: G2 [G4 C5 E5]
+  m91 136: C3
+  m91 136.25: E4 G4 C5
+  m91 136.375: E3 [E4 G4 C5]
+  m92 136.5: G3
+  m92 136.75: C4 E4 Bb4
+  m92 136.875: G3 [C4 E4 Bb4]
+  m92 137: Bb3
+  m92 137.25: C4 E4 G4 [Bb3]
+  m93 138: A2
+  m93 138.25: F4 F5
+  m93 138.375: C3 [F4 F5]
+  m93 138.5: F3
+  m93 138.75: F4 F5
+  m93 138.875: A2 [F4 F5]
+  m93 139: C3
+  m93 139.25: F4 F5
+  m93 139.375: F3 [F4 F5]
+  m94 139.5: Bb2
+  m94 139.75: G4 F5 G5
+  m94 139.875: D3 [G4 F5 G5]
+  m94 140: G3
+  m94 140.25: G4 F5 G5
+  m94 140.375: B2 [G4 F5 G5]
+  m94 140.5: D3
+  m94 140.75: G4 F5 G5
+  m94 140.875: G3 [G4 F5 G5]
+  m95 141: C3
+  m95 141.25: A4 F5 A5
+  m95 141.375: C4 [A4 F5 A5]   (last onset heard by the judging point)

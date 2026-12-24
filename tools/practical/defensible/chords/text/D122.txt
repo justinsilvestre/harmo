@@ -1,0 +1,27 @@
+D122: early-choral-monteverdi-claudio-madrigals-book-3-04, measure 51, time 200.375 (quarter notes from the start)
+judging point: time 208.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: C MM7 7 (C major seventh, root position)
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-04 around 200.375
+--- expert (main)
+m50       196.00   C: ii6 [Dm]
+m50       197.00   C: I6 [CM]
+m50       198.00   C: viio6 [Bd]
+m51       200.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m49 193: D4 [A3 C4]
+  m49 194: A3 C4 [A3]
+  m50 196: F3 A3 D4
+  m50 197: E3 C4 E4
+  m50 198: D3 F4 [C4]
+  m50 199: B3 [D3 F4]
+  m51 200: C3 C4 E4   <== the moment, at time 200.375, while these notes sound
+  m51 201: C4 [C4 E4]
+  m51 202: C4 [C4 E4]
+  m51 203: B3 [C4 E4]
+  m52 204: A3 C4 E4
+  m52 205: G3 [C4 E4]
+  m52 206: F3
+  m52 207: F4 A4 [F3]
+  m53 208: F3 F4 A4   (last onset heard by the judging point)

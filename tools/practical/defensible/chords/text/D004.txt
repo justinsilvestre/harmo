@@ -1,0 +1,45 @@
+D004: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 141, time 422.25 (quarter notes from the start)
+judging point: time 430.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V
+chord to judge: A M 6 (A major triad, first inversion)
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 422.25
+--- expert (main)
+m139      416.00   D: V7 [AMm7]
+m139      416.50   D: I64 [DM]
+m139      417.00   D: V [AM]
+m140      419.00   D: I [DM]
+m140      421.50   D: viio64/V [G#d]
+m141      422.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m138 414.5: G4 [G3]
+  m138 414.75: F#4 [G3]
+  m138 415: E4 [G3]
+  m138 415.5: G3 D4
+  m139 416: A3 G4 C#5
+  m139 416.5: F#4 D5 [A3]
+  m139 417: A3 E4
+  m139 418.5: A4 [A3]
+  m140 419: D4 F#4
+  m140 419.5: E4 [D4]
+  m140 420: D4
+  m140 420.5: E4 [D4]
+  m140 421: F#4 [D4]
+  m140 421.5: D4 G#4
+  m141 422: C#4 E4 A4   <== the moment, at time 422.25, while these notes sound
+  m141 422.5: B4 [C#4 E4]
+  m141 423: A3 E4 C#5
+  m141 423.5: D5 [A3 E4]
+  m141 424: B4 [A3 E4]
+  m141 424.5: A3 C#5
+  m142 425: B3 F#4 D5
+  m142 425.5: F#5 [B3 F#4]
+  m142 426: G3 G4 B4 E5
+  m142 426.5: D5 [G3 G4 B4]
+  m142 427: C#5 [G3 G4 B4]
+  m142 427.5: G3 G4 B4
+  m143 428: A3 F#4 A4
+  m143 428.5: D4 B4 [A3]
+  m143 429: A3 E4 C#5
+  m143 429.5: F#4 D5 [A3]
+  m143 430: G4 E5 [A3]   (last onset heard by the judging point)

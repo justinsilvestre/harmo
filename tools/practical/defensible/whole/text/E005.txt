@@ -1,0 +1,70 @@
+E005: quartets-haydn-franz-joseph-op20-no4-4, measure 38, time 149.125 (quarter notes from the start)
+judging point: time 157.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: ii6
+chord to judge: ii43 in A (A major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-4 around 149.125
+--- expert (main)
+m36       142.50   A: viio [G#d]
+m36       143.50   A: vii [G#m]
+m37       144.50   A: V6 [EM]
+m37       146.50   A: I [AM]
+m38       148.50   A: ii6 [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 141.25: F#5 [F#3 D4]
+  m36 141.5: F#3 D5 [D4]
+  m36 141.75: E5 [F#3 D4]
+  m36 142: F#5 [F#3 D4]
+  m36 142.25: D5 [F#3 D4]
+  m36 142.5: G#3 B4 [D4]
+  m36 142.75: C#5 [G#3 D4 B4]
+  m36 143: D5 [G#3 D4 B4]
+  m36 143.25: B4 [G#3 D4 B4]
+  m36 143.5: D#4 G#4 [G#3]
+  m36 143.75: A4 [G#3 D#4]
+  m36 144: B4 [G#3 D#4]
+  m36 144.25: G#4 [G#3 D#4]
+  m37 144.5: E4 G#5 [G#3]
+  m37 144.75: A5 [G#3 E4]
+  m37 145: B5 [G#3 E4]
+  m37 145.25: G#5 [G#3 E4]
+  m37 145.5: G#3 E5 [E4]
+  m37 145.75: F#5 [G#3 E4]
+  m37 146: G#5 [G#3 E4]
+  m37 146.25: E5 [G#3 E4]
+  m37 146.5: A3 C#5
+  m37 146.75: B3 D5 [C#5]
+  m37 147: C#4 E5 [C#5]
+  m37 147.25: A3 C#5 [C#5]
+  m37 147.5: F#3 A4 C#5 A5
+  m37 147.75: G#3 B4 [C#5 A5]
+  m37 148: A3 C#5 [C#5 A5]
+  m37 148.25: F#3 A4 [C#5 A5]
+  m38 148.5: D3 F#4 F#5 D6
+  m38 148.75: E3 G#4 [F#5 D6]
+  m38 149: F#3 A4 [F#5 D6]   <== the moment, at time 149.125, while these notes sound
+  m38 149.25: D3 F#4 [F#5 D6]
+  m38 149.5: B2 D4 [F#5 D6]
+  m38 149.75: C#3 E4 [F#5 D6]
+  m38 150: D3 F#4 [F#5 D6]
+  m38 150.25: B2 D4 [F#5 D6]
+  m38 150.5: G#2 B3 E5 [D6]
+  m38 150.75: A2 C#4 [E5 D6]
+  m38 151: B2 D4 [E5 D6]
+  m38 151.25: G#2 B3 [E5 D6]
+  m38 151.5: A2 C#4 C#6 [E5]
+  m38 151.75: B2 D4 [E5 C#6]
+  m38 152: C#3 E4 [E5 C#6]
+  m38 152.25: A2 C#4 [E5 C#6]
+  m39 152.5: G#2 B3 D6 [E5]
+  m39 153: G#3 B4 [E5 D6]
+  m39 153.5: A3 C#5 C#6 [E5]
+  m39 154: A2 E4 [E5 C#6]
+  m39 154.5: D3 F#4 D5 B5
+  m39 154.75: C#6 [D3 F#4 D5]
+  m39 155: D6 [D3 F#4 D5]
+  m39 155.25: B5 [D3 F#4 D5]
+  m39 155.5: E5
+  m39 156: E3 B3 G#5
+  m40 156.5: A2 C#4 A4 A5
+  m40 157: A3 A4 [C#4 A4]   (last onset heard by the judging point)

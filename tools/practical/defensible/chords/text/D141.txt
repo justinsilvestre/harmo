@@ -1,0 +1,48 @@
+D141: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 345, time 800.75 (quarter notes from the start)
+judging point: time 808.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V7 | a: V7
+chord to judge: E mm7 2 (E minor seventh, 2)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 800.75
+--- expert (main)
+m344      794.99   a: V [EM]
+m345      797.99   a: V7 [EMm7]
+--- expert (B)
+m344      794.99   a: V [EM]
+m345      797.99   a: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m343 792.987: E6
+  m343 793.237: D#6
+  m343 793.487: E6
+  m343 793.737: D#6
+  m343 793.987: E6
+  m343 794.237: D#6
+  m343 794.487: E6
+  m343 794.737: D#6
+  m344 794.987: E6
+  m344 795.237: D#6
+  m344 795.487: E6
+  m344 795.737: D#6
+  m344 795.987: E6
+  m344 796.237: D#6
+  m344 796.487: E6
+  m344 796.737: D#6
+  m344 796.987: E6
+  m344 797.237: D#6
+  m344 797.487: E6
+  m344 797.737: D#6
+  m345 797.987: D6   <== the moment, at time 800.75, while these notes sound
+  m346 800.987: D6
+  m346 802.487: C#6
+  m346 802.987: A5 [C#6]
+  m346 803.487: G5 E6
+  m347 803.987: F#5 D6
+  m347 804.487: B5 [D6]
+  m347 804.987: G#5 E6
+  m347 805.487: A5 C#6
+  m347 805.987: E5 [C#6]
+  m347 806.487: C#5 E6
+  m348 806.987: D5 B5
+  m348 807.487: E5 [B5]
+  m348 807.987: C#5 E6
+  m348 808.487: D5 B5   (last onset heard by the judging point)

@@ -1,0 +1,46 @@
+D105: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost, measure 55, time 219.625 (quarter notes from the start)
+judging point: time 227.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I
+chord to judge: G MM7 43 (G major seventh, second inversion)
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-14-die-taubenpost around 219.625
+--- expert (main)
+m54       212.00   G: ii65 [Amm7]
+m54       214.00   G: V [DM]
+m55       216.00   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m54 212: C3 A4
+  m54 212.5: E4 G4 A4 E5 [A4]
+  m54 213: G3 A3 A4 [G4 A4 E5]
+  m54 213.5: E4 G4 A4 E5
+  m54 214: D3 F#4 A4 C5 D5
+  m54 214.5: D4 [F#4 A4 C5 D5]
+  m54 214.75: E5 [D4 F#4 A4 C5]
+  m54 215: F#3 A3 C5 D5 [F#4 A4]
+  m54 215.5: D4 [C5]
+  m55 216: G2 B4
+  m55 216.5: D4 G4 B4 D5 [B4]
+  m55 217: G3 B3 [G4 B4 D5]
+  m55 217.5: D4 G4 B4 D5 [B4]
+  m55 218: B3 D5
+  m55 218.5: D4 [D5]
+  m55 218.75: E5 [D4 D5]
+  m55 219: A3 C5 D5
+  m55 219.5: D4 F#5 [C5]   <== the moment, at time 219.625, while these notes sound
+  m56 220: G2 B4 D5 G5
+  m56 220.5: B3 G4 B4 D5 [B4]
+  m56 221: D3 G3 B4 [G4 B4 D5]
+  m56 221.5: B3 G4 B4 D5
+  m56 222: B2 G4 B4 D5
+  m56 222.5: B3 [G4 B4 D5]
+  m56 222.75: E5 [B3 G4 B4 D5]
+  m56 223: D3 G3 D5 [G4 B4 D5]
+  m56 223.5: B3 D5
+  m57 224: F#3 A4 C5 D5
+  m57 224.5: D4 [C5]
+  m57 225: G3 G4 B4 D5
+  m57 225.5: D4 [B4]
+  m57 226: D3 F#4 A4 D5
+  m57 226.5: D4 [F#4 A4 D5]
+  m57 227: F#3 A3 [F#4 A4 D5]
+  m57 227.5: D4 [F#4 A4 D5]   (last onset heard by the judging point)

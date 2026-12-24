@@ -1,0 +1,39 @@
+E044: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 117, time 465.125 (quarter notes from the start)
+judging point: time 473.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I
+chord to judge: I7 in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 465.125
+--- expert (main)
+m116      460.00   Eb: V7 [BbMm7]
+m117      464.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m115 457.498: F5 [Ab3 Eb4 F4]
+  m115 457.998: Eb4 F4 E5 [Ab3]
+  m115 458.498: F5 [Ab3 Eb4 F4]
+  m115 458.998: Eb4 F4 G5 [Ab3]
+  m115 459.498: F5 [Ab3 Eb4 F4]
+  m116 459.998: Bb3 Eb5
+  m116 460.498: D5 [Bb3]
+  m116 460.998: D4 F4 C5 [Bb3]
+  m116 461.498: Bb4 [Bb3 D4 F4]
+  m116 461.998: D4 F4 A4 [Bb3]
+  m116 462.498: Bb4 [Bb3 D4 F4]
+  m116 462.998: D4 F4 C5 [Bb3]
+  m116 463.498: Ab4 [Bb3 D4 F4]
+  m117 463.998: Eb3 G4
+  m117 464.998: G3 Eb4 Eb5 Eb6 [Eb3]   <== the moment, at time 465.125, while these notes sound
+  m117 465.998: G3 Eb4 [Eb3 Eb5 Eb6]
+  m117 466.998: G3 Eb4 D6 [Eb3]
+  m117 467.498: Eb6 [Eb3 G3 Eb4]
+  m118 467.998: C3 F6
+  m118 468.498: Eb6 [C3]
+  m118 468.998: Eb3 G3 C4 D6 [C3]
+  m118 469.498: C6 [C3 Eb3 G3 C4]
+  m118 469.998: Eb3 G3 C4 B5 [C3]
+  m118 470.498: C6 [C3 Eb3 G3 C4]
+  m118 470.998: Eb3 G3 C4 D6 [C3]
+  m118 471.498: C6 [C3 Eb3 G3 C4]
+  m119 471.998: Ab2 Bb5
+  m119 472.498: Ab5 [Ab2]
+  m119 472.998: Eb3 F3 Ab3 G5 [Ab2]   (last onset heard by the judging point)

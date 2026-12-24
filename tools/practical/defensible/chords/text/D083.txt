@@ -1,0 +1,67 @@
+D083: piano-sonatas-mozart-wolfgang-amadeus-k333-3, measure 206, time 852.5 (quarter notes from the start)
+judging point: time 860.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I6 | Bb: I6
+chord to judge: Bb MM7 65 (B-flat major seventh, first inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k333-3 around 852.5
+--- expert (main)
+m205      845.00   Bb: I [BbM]
+m205      846.00   Bb: ii6 [Cm]
+m205      847.00   Bb: I64 [BbM]
+m205      848.00   Bb: V7 [FMm7]
+m206      849.00   Bb: I6 [BbM]
+--- expert (DT)
+m204      844.50   Bb: V7 [FMm7]
+m205      845.00   Bb: I [BbM]
+m205      846.00   Bb: ii6 [Cm]
+m205      847.00   Bb: I64 [BbM]
+m205      848.00   Bb: V7 [FMm7]
+m206      849.00   Bb: I6 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m204 844.5: F3 F5
+  m205 845: Bb3 D5
+  m205 845.333: F5 [Bb3]
+  m205 845.667: Bb5 [Bb3 F5]
+  m205 846: Eb3 G5
+  m205 846.333: Eb5 [Eb3]
+  m205 846.667: C5 [Eb3 Eb5]
+  m205 847: F3 F5
+  m205 847.333: D5 [F3]
+  m205 847.667: Bb4 [F3 D5]
+  m205 848: F2 Eb5
+  m205 848.333: C5 [F2]
+  m205 848.667: A4 [F2 C5]
+  m206 849: D3 Bb3 Bb4
+  m206 849.333: Bb5 [D3 Bb3]
+  m206 849.667: Bb5 [D3 Bb3 Bb5]
+  m206 850: Bb5
+  m206 850.333: Bb5
+  m206 850.667: Bb5 [Bb5]
+  m206 851: Bb5
+  m206 851.333: A5
+  m206 851.667: G5 [A5]
+  m206 852: D3 Bb3 F5
+  m206 852.333: Eb5 [D3 Bb3]   <== the moment, at time 852.5, while these notes sound
+  m206 852.667: D5 [D3 Bb3 Eb5]
+  m207 853: Eb3 Bb3 C5
+  m207 853.333: G5 [Eb3 Bb3]
+  m207 853.667: G5 [Eb3 Bb3 G5]
+  m207 854: G5
+  m207 854.333: G5
+  m207 854.667: G5 [G5]
+  m207 855: G5
+  m207 855.333: F5
+  m207 855.667: Eb5 [F5]
+  m207 856: Eb3 A3 D5
+  m207 856.333: Eb5 [Eb3 A3]
+  m207 856.667: C5 [Eb3 A3 Eb5]
+  m208 857: D3 Bb3 E5
+  m208 857.25: F5 [D3 Bb3]
+  m208 857.5: G5 [D3 Bb3]
+  m208 857.75: F5 [D3 Bb3]
+  m208 858: G3 Eb5 [Bb3]
+  m208 858.25: D5 [G3 Bb3]
+  m208 858.5: C5 [G3 Bb3]
+  m208 858.75: Bb4 [G3 Bb3]
+  m208 859: Eb3 C5 [Bb3]
+  m208 860: F3 A3 [C5]   (last onset heard by the judging point)

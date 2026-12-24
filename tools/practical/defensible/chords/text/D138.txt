@@ -1,0 +1,62 @@
+D138: quartets-beethoven-ludwig-van-op018-no1-4, measure 287, time 573.625 (quarter notes from the start)
+judging point: time 581.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: F MM7 2 (F major seventh, 2)
+
+=== quartets-beethoven-ludwig-van-op018-no1-4 around 573.625
+--- expert (main)
+m284      566.00   C: V43 [GMm7]
+m284      567.00   C: I [CM]
+m284      567.50   C: V43 [GMm7]
+m285      568.00   C: I6 [CM]
+m285      569.00   C: V65/IV [CMm7]
+m286      570.00   C: V7/IV [CMm7]
+m286      571.50   C: V65/IV [CMm7]
+m287      572.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m283 565.75: A5 [C3 E4]
+  m284 566: D3 F4 G5
+  m284 566.5: G2 G3 G4 G5
+  m284 567: C3 E4 G4 G5
+  m284 567.5: D3 F4 G4 G5
+  m285 568: E3 G4 D5 G5
+  m285 568.25: C5 [E3 G4 G5]
+  m285 568.5: C3 E4 B4 [G5]
+  m285 568.75: C5 [C3 E4 G5]
+  m285 569: E3 D5 [E4]
+  m285 569.25: C5 [E3 E4]
+  m285 569.5: G3 E4 Bb4
+  m285 569.75: A4 [G3 E4]
+  m286 570: C4 Bb4 [E4]
+  m286 570.5: C2 E3 Bb3 C5
+  m286 571: D2 F3 Bb3 C5
+  m286 571.5: E2 G3 Bb3 C5
+  m287 572: F2 C3 A3 F5
+  m287 572.5: C2 [C3 A3 F5]
+  m287 573: E2 [C3 A3 F5]
+  m287 573.5: F2 G5 [C3 A3]
+  m287 573.625: F5 [F2 C3 A3]   <== the moment
+  m287 573.75: E5 [F2 C3 A3]
+  m287 573.875: D5 [F2 C3 A3]
+  m288 574: G2 Bb3 C5 [C3]
+  m288 574.5: C2 C4 C5 [C3 Bb3]
+  m288 575: F#2 C4 C5 [C3 Bb3]
+  m288 575.5: G2 C4 C5 [C3 Bb3]
+  m289 576: A2 C4 F4 C5 [C3]
+  m289 576.5: C2 C3 [F4 C5]
+  m289 577: G2 E3 [F4]
+  m289 577.5: A2 F3 G4
+  m289 577.625: F4 [A2 F3]
+  m289 577.75: E4 [A2 F3]
+  m289 577.875: D4 [A2 F3]
+  m290 578: Bb2 G3 C4
+  m290 578.5: C2 C3 C4 C5
+  m290 579: D2 F3 C4 C5
+  m290 579.5: E2 G3 C4 C5
+  m291 580: F2 A3 C4 G5
+  m291 580.25: F5 [F2 A3 C4]
+  m291 580.5: C2 C3 E5 [C4]
+  m291 580.75: F5 [C2 C3 C4]
+  m291 581: E2 G3 G5
+  m291 581.25: F5 [E2 G3]
+  m291 581.5: F2 A3 E5   (last onset heard by the judging point)

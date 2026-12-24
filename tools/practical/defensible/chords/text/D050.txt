@@ -1,0 +1,29 @@
+D050: quartets-beethoven-ludwig-van-op018-no5-4, measure 217, time 867 (quarter notes from the start)
+judging point: time 875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: vi
+chord to judge: A M 64 (A major triad, second inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no5-4 around 867
+--- expert (main)
+m215      859.00   A: V65/V [BMm7]
+m216      860.00   A: V [EM]
+m217      864.00   A: I [AM]
+m217      866.00   A: vi [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m215 859: A3 [D#3 F#3]
+  m216 860: E3 B3 [A3]
+  m216 861: G#3
+  m216 862: B3
+  m216 863: E4
+  m217 864: A4 C#5
+  m217 865: G#4 [C#5]
+  m217 866: F#4 [C#5]
+  m217 867: E4 [C#5]   <== the moment
+  m218 868: D4 F#5
+  m218 869: C#4 [F#5]
+  m218 870: B3 [F#5]
+  m218 871: A3 [F#5]
+  m219 872: G#3 B4 B5
+  m219 873: F#3 A5 [G#3 B5]
+  m219 874: E3 G#5 [G#3 B5]
+  m219 875: D3 F#5 [G#3 B5]   (last onset heard by the judging point)

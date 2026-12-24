@@ -1,0 +1,57 @@
+D003: variations-and-grounds-mozart-wolfgang-amadeus-k573, measure 221, time 656.5 (quarter notes from the start)
+judging point: time 664.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: D M 6 (D major triad, first inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k573 around 656.5
+--- expert (main)
+m218      650.00   D: I [DM]
+m219      653.00   D: V [AM]
+m220      654.00   D: I [DM]
+--- expert (B)
+m218      650.00   D: I [DM]
+m219      653.00   D: V [AM]
+m220      654.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m217 648.996: G4 B5
+  m217 649.496: E4 G5
+  m218 649.996: D4 A4 F#5
+  m218 650.496: A4 F#5
+  m218 650.996: B4 G5
+  m218 651.496: G4 E5
+  m219 651.996: D4 F#4 D5
+  m219 652.496: D4 F#4 D5
+  m219 652.996: A3 C#4 E5
+  m219 653.496: A3 C#4 E5
+  m220 653.996: D4 E#5
+  m220 654.496: F#5 [D4]
+  m220 654.996: D5
+  m220 655.496: A4
+  m221 655.996: D3 A5
+  m221 656.246: D4 [A5]
+  m221 656.496: F#3 D6   <== the moment, at time 656.5, while these notes sound
+  m221 656.746: D4 [D6]
+  m221 656.996: A3 [D6]
+  m221 657.246: D4 [D6]
+  m221 657.496: C#4 F#5
+  m221 657.746: D4 [F#5]
+  m222 657.996: D3 F#5
+  m222 658.246: D4 [F#5]
+  m222 658.496: F#3 A5
+  m222 658.746: D4 [A5]
+  m222 658.996: A3 [A5]
+  m222 659.246: D4 [A5]
+  m222 659.496: C#4 D5
+  m222 659.746: D4 [D5]
+  m223 659.996: B3 F#5
+  m223 660.246: F#4 [F#5]
+  m223 660.496: D4 F#5
+  m223 660.746: F#4 [F#5]
+  m223 660.996: A3 E5
+  m223 661.246: G4 D5
+  m223 661.496: C#4 E5
+  m223 661.746: G4 F#5
+  m224 661.996: D4 F#4 D5
+  m224 662.496: A3 [D5]
+  m224 662.996: D3
+  m225 663.996: G2 G3 A4 C#5 E5   (last onset heard by the judging point)

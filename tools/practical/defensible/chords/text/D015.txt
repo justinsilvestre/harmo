@@ -1,0 +1,33 @@
+D015: piano-sonatas-mozart-wolfgang-amadeus-k533-1, measure 68, time 270.25 (quarter notes from the start)
+judging point: time 278.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: vi
+chord to judge: F M 64 (F major triad, second inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-1 around 270.25
+--- expert (main)
+m67       265.00   C: I [CM]
+m67       267.00   C: IV [FM]
+m68       269.00   C: vi [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m66 263: A2
+  m66 264: B2
+  m67 265: C3
+  m67 266: E3
+  m67 267: F3
+  m67 268: G#3
+  m68 269: A3
+  m68 269.5: C4
+  m68 270: B3   <== the moment, at time 270.25, while these notes sound
+  m68 270.5: A3
+  m68 271: B3
+  m68 271.5: C4
+  m68 272: A3
+  m68 272.5: B3
+  m69 273: C4
+  m69 274: A3
+  m69 275: E3
+  m69 276: F#3
+  m69 276.5: E3
+  m69 276.75: F#3
+  m70 277: G3
+  m70 278: E4 G4 [G3]   (last onset heard by the judging point)

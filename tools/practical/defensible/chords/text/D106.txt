@@ -1,0 +1,35 @@
+D106: quartets-beethoven-ludwig-van-op127-1, measure 230, time 673.75 (quarter notes from the start)
+judging point: time 681.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V43
+chord to judge: D d 6 (D diminished triad, first inversion)
+
+=== quartets-beethoven-ludwig-van-op127-1 around 673.75
+--- expert (main)
+m228      666.00   Eb: V [BbM]
+m228      667.00   Eb: I64 [EbM]
+m229      668.00   Eb: I6 [EbM]
+m230      671.00   Eb: V43 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m228 666: D4 D5 Bb5
+  m228 667: C3 Eb4 Eb5 G5
+  m228 667.5: Bb2 [Eb4 Eb5 G5]
+  m229 668: G2 Bb3 Eb4 Eb5
+  m229 668.5: G2 Bb3 Bb4 [Eb5]
+  m229 669: C3 Eb4 Ab4 Eb6
+  m229 669.5: Bb2 D4 G4 [Eb6]
+  m229 670: Ab2 C4 F4 [Eb6]
+  m229 670.5: G2 Bb3 Eb4 [Eb6]
+  m230 671: F2 Ab3 Ab4 [Eb6]
+  m230 671.5: F2 Ab3 Ab4 [Eb6]
+  m230 672: Bb2 F3 Ab3 G4 D6
+  m230 672.5: Ab2 F4 D5 [D6]
+  m230 673: G2 G4 Eb5 [D6]
+  m230 673.5: F2 Ab4 F5 [D6]   <== the moment, at time 673.75, while these notes sound
+  m231 674: Eb2 Bb3 G4 G5 Eb6
+  m231 675: Eb2 Eb3 G3 Eb4
+  m231 676: Eb2 Eb3 G3 Eb4
+  m232 677: Eb2 Eb3 G3 Eb4
+  m232 678: Bb3
+  m232 679: Bb3
+  m233 680: Bb3
+  m233 681: G4 Eb5 [Bb3]   (last onset heard by the judging point)

@@ -1,0 +1,48 @@
+D144: openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur, measure 51, time 150 (quarter notes from the start)
+judging point: time 158 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: V7
+chord to judge: A# d 6 (A-sharp diminished triad, first inversion)
+
+=== openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur around 150
+--- expert (main)
+m49       142.00   B: V7 [F#Mm7]
+m50       145.00   B: I [BM]
+m50       146.00   B: vi65 [G#mm7]
+m50       147.50   B: I6 [BM]
+m51       148.00   B: V43 [F#Mm7]
+m51       149.00   B: V7 [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m49 142: E4 A#4 C#5 A#5 [F#3]
+  m49 143: F#3 [E4 A#4 C#5 A#5]
+  m49 144.5: D#4 [F#3 A#4 C#5 A#5]
+  m49 144.75: D#4 [F#3 A#4 C#5 A#5]
+  m50 145: B1 D#4 B4 D#5 B5
+  m50 145.5: D#4 [B1 B4 D#5 B5]
+  m50 145.75: D#4 [B1 B4 D#5 B5]
+  m50 146: D#4 F#4 B4 D#5 G#5 [B1]
+  m50 146.5: D#4 [D#4 F#4 B4 D#5 G#5]
+  m50 146.75: D#4 [D#4 F#4 B4 D#5 G#5]
+  m50 147: D#4 [D#4 F#4 B4 D#5 G#5]
+  m50 147.5: D#4 F#4 B4 D#5 F#5
+  m50 147.75: D#4 [D#4 F#4 B4 D#5 F#5]
+  m51 148: C#4 E4 F#4 A#4 E5 A#5
+  m51 149: F#4 A#4 E5 G#5 [C#4]   <== the moment, at time 150, while these notes sound
+  m51 150.5: D#4 [C#4 F#4 A#4 E5 G#5]
+  m51 150.75: D#4 [C#4 F#4 A#4 E5 G#5]
+  m52 151: B1 D#4 B4 D#5 B5
+  m52 151.5: D#4 [B1 B4 D#5 B5]
+  m52 151.75: D#4 [B1 B4 D#5 B5]
+  m52 152: D#4 F#4 B4 D#5 G#5 [B1]
+  m52 152.75: D#4 [D#4 F#4 B4 D#5 G#5]
+  m52 153: D#4 [D#4 F#4 B4 D#5 G#5]
+  m52 153.25: D#4 [D#4 F#4 B4 D#5 G#5]
+  m52 153.5: D#4 F#4 B4 D#5 F#5
+  m52 153.75: D#4 [D#4 F#4 B4 D#5 F#5]
+  m53 154: C#4 E4 F#4 A#4 E5 A#5
+  m53 155: F#4 A#4 E5 G#5 [C#4 F#4]
+  m53 156.5: D#4 [C#4 F#4 A#4 E5 G#5]
+  m53 156.75: D#4 [C#4 F#4 A#4 E5 G#5]
+  m54 157: B2 D#4 A4 D#5 A5
+  m54 157.5: D#4 [B2 A4 D#5 A5]
+  m54 157.75: D#4 [B2 A4 D#5 A5]
+  m54 158: B3 D#4 A4 B4 D#5 G#5 [B2]   (last onset heard by the judging point)

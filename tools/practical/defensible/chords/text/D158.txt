@@ -1,0 +1,81 @@
+D158: quartets-beethoven-ludwig-van-op130-1, measure 203, time 783.75 (quarter notes from the start)
+judging point: time 791.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V6/vi
+chord to judge: F# d (F-sharp diminished triad, root position)
+
+=== quartets-beethoven-ludwig-van-op130-1 around 783.75
+--- expert (main)
+m201      776.00   Bb: V2 [FMm7]
+m201      777.00   Bb: I6 [BbM]
+m202      778.00   Bb: V2 [FMm7]
+m202      779.00   Bb: iii6 [Dm]
+m202      780.00   Bb: vi [Gm]
+m202      781.00   Bb: ii [Cm]
+m203      782.00   Bb: viio7 [Add7]
+m203      783.00   Bb: V6/vi [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m201 775.75: Eb3 [Eb4 C5 F6]
+  m201 776: Eb3 F4 [F6]
+  m201 776.25: D3 [F4 F6]
+  m201 776.5: C3 [F4 F6]
+  m201 776.75: Bb2 [F4 F6]
+  m201 777: D2 D4 Bb5 [F6]
+  m201 777.25: C6 [D2 D4 F6]
+  m201 777.5: Bb5 [D2 D4 F6]
+  m201 777.75: A5 [D2 D4 F6]
+  m202 778: Eb2 C4 A5 [F6]
+  m202 778.25: Bb5 [Eb2 C4 F6]
+  m202 778.5: A5 [Eb2 C4 F6]
+  m202 778.75: G5 [Eb2 C4 F6]
+  m202 779: F2 D4 G5 [F6]
+  m202 779.25: A5 [F2 D4 F6]
+  m202 779.5: G5 [F2 D4 F6]
+  m202 779.75: F5 [F2 D4 F6]
+  m202 780: G2 F3 Eb5 [F6]
+  m202 780.25: Bb2 D5 [F3 F6]
+  m202 780.5: A2 C5 [F3 F6]
+  m202 780.75: G2 Bb4 [F3 F6]
+  m202 781: C3 Eb5 Eb6
+  m202 781.25: D3 F6 [Eb5]
+  m202 781.5: C3 Eb6 [Eb5]
+  m202 781.75: Bb2 D6 [Eb5]
+  m203 782: A2 C4 C6 [Eb5]
+  m203 782.25: Bb2 D4 D5 [C6]
+  m203 782.5: A2 C4 C5 [C6]
+  m203 782.75: G2 Bb3 Eb5 [C6]
+  m203 783: F#2 A4 D6
+  m203 783.25: Eb6 [F#2 A4]
+  m203 783.5: A3 D5 D6 [F#2]
+  m203 783.75: C6 [F#2 A3 D5]   <== the moment
+  m203 784: G2 Bb3 Bb5 [D5]
+  m203 784.25: A2 C4 C5 [Bb5]
+  m203 784.5: G2 Bb3 Bb4 [Bb5]
+  m203 784.75: F2 A3 D5 [Bb5]
+  m203 785: E2 G3 C5 C6
+  m203 785.25: D5 Bb5 [E2 G3]
+  m203 785.5: C3 C5 A5 [E2]
+  m203 785.75: Bb4 G5 [E2 C3]
+  m204 786: F2 C4 A4 F5
+  m204 786.25: Bb4 G5 [F2 C4]
+  m204 786.5: D4 A4 F5 [F2]
+  m204 786.75: G4 Eb5 [F2 D4]
+  m204 787: Bb2 F4 Bb4 D5
+  m204 787.25: C5 [Bb2 F4 D5]
+  m204 787.5: Bb4 Bb5 [Bb2 F4]
+  m204 787.75: A4 [Bb2 F4 Bb5]
+  m204 788: G2 G4 Bb4 Eb5
+  m204 788.25: A4 F5 [G2 Bb4]
+  m204 788.5: G3 G4 Eb5 [Bb4]
+  m204 788.75: F4 D5 [G3 Bb4]
+  m204 789: A3 Eb4 A4 C5
+  m204 789.25: Bb3 [Eb4 A4 C5]
+  m204 789.5: A3 E4 C5 A5
+  m204 789.75: G3 [E4 C5 A5]
+  m205 790: F#3 A4 D5
+  m205 790.25: Eb5 [F#3 A4 D5]
+  m205 790.5: F#4 D5 A5 [A4]
+  m205 790.75: C5 [F#4 A4 A5]
+  m205 791: G4 Bb4 Bb5
+  m205 791.25: C5 [G4 Bb5]
+  m205 791.5: F4 Bb4 [G4 Bb5]
+  m205 791.75: A4 [F4 G4 Bb5]   (last onset heard by the judging point)

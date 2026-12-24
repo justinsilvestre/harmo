@@ -1,0 +1,33 @@
+D112: quartets-beethoven-ludwig-van-op135-4, measure 211, time 891 (quarter notes from the start)
+judging point: time 899 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+chord to judge: G M 64 (G major triad, second inversion)
+
+=== quartets-beethoven-ludwig-van-op135-4 around 891
+--- expert (main)
+m209      883.00   D: V [AM]
+m209      884.00   D: IV6 [GM]
+m209      885.00   D: V6 [AM]
+m210      886.00   D: IV6 [GM]
+m210      887.00   D: V [AM]
+m210      888.00   D: IV6 [GM]
+m210      889.00   D: V6 [AM]
+m211      890.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m209 883: A3 C#4 A4 [D3]
+  m209 884: B3 D4 B4 [D3]
+  m209 885: C#4 E4 C#5 [D3]
+  m210 886: B3 D4 D5 [D3]
+  m210 887: A3 C#4 C#5 [D3]
+  m210 888: B3 D4 D5 [D3]
+  m210 889: C#4 E4 E5 [D3]
+  m211 890: D4 D5 [D3]
+  m211 891: C#3 C#4   <== the moment
+  m211 892: D3 D4
+  m211 893: E3 E4
+  m212 894: F3 A3 F4
+  m212 895: A4 F5 [F3 F4]
+  m212 896: C5 Eb5 [F3 F4]
+  m212 897: F4 Bb4 D5 [F3]
+  m213 898: Eb4 A4 C5 [F3]
+  m213 899: D4 Bb4 D5 [F3]   (last onset heard by the judging point)

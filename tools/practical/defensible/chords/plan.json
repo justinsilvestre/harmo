@@ -1,0 +1,12 @@
+{"seed": 8101, "prefix": "D", "layer": "C", "after_first": false, "groups": [
+ {"name": "dominant, kept", "count": 20, "old": "d", "new": "d", "rel": "toLT|toV", "kind": "-"},
+ {"name": "dominant, dropped: its root sounds", "count": 20, "old": "d", "new": "u", "rel": "toLT", "rootrun": "[1-9]\\d*", "bass": "same|lowest"},
+ {"name": "dominant, dropped: only the ninth chord fits", "count": 14, "old": "d", "new": "u", "rel": "toV", "bass": "same|lowest"},
+ {"name": "dominant, dropped: other", "count": 12, "old": "d", "new": "u", "rel": "toLT|toV"},
+ {"name": "seventh added, kept", "count": 20, "old": "d", "new": "d", "rel": "adds7"},
+ {"name": "seventh added, dropped", "count": 20, "old": "d", "new": "u", "rel": "adds7"},
+ {"name": "implied, kept", "count": 16, "old": "d", "new": "d", "rel": "other", "thin": "1"},
+ {"name": "implied, dropped", "count": 16, "old": "d", "new": "u", "rel": "other", "thin": "1"},
+ {"name": "another bass", "count": 12, "old": "d", "new": "d", "rel": "inversion"},
+ {"name": "seventh left out", "count": 12, "old": "d", "new": "d", "rel": "drops7"}
+]}

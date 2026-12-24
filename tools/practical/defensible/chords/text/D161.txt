@@ -1,0 +1,24 @@
+D161: quartets-beethoven-ludwig-van-op132-5, measure 399, time 1194.12 (quarter notes from the start)
+judging point: time 1202.12 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I
+chord to judge: A m (A minor triad, root position)
+
+=== quartets-beethoven-ludwig-van-op132-5 around 1194.12
+--- expert (main)
+m396     1187.00   A: vi64 [F#m]
+m397     1188.00   A: IV [DM]
+m397     1189.00   A: #iv [D#m]
+m398     1191.00   A: V [EM]
+m399     1194.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m396 1187: C#2 C#3 F#4
+  m397 1188: D2 D3 D4
+  m397 1189: D#2 D#3 D#4
+  m398 1191: E2 E3 E4
+  m398 1192: E3 E4 E5
+  m399 1194: A2 A3 A4   <== the moment, at time 1194.12, while these notes sound
+  m399 1195: A3 A4 A5
+  m400 1197: E3 E4 E5
+  m400 1198: E4 E5 E6
+  m401 1201: E3 E4 E5
+  m401 1202: B3 E4 G#4 E5 E6   (last onset heard by the judging point)

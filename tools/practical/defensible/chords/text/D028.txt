@@ -1,0 +1,62 @@
+D028: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 446, time 978.25 (quarter notes from the start)
+judging point: time 986.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V | A: V7
+chord to judge: G# d 6 (G-sharp diminished triad, first inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 978.25
+--- expert (main)
+m444      971.00   A: V [EM]
+m445      972.50   A: I [AM]
+m445      974.00   A: I64 [AM]
+m445      974.50   A: IV [DM]
+m446      975.50   A: I [AM]
+m446      977.00   A: V [EM]
+--- expert (B)
+m444      971.00   A: V7 [EMm7]
+m445      972.50   A: I [AM]
+m445      974.50   A: IV [DM]
+m446      975.50   A: I [AM]
+m446      977.00   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m444 970.25: E4 [A2]
+  m444 970.5: C#3 A3
+  m444 970.75: E4 [C#3]
+  m444 971: B2 D4 G#4
+  m444 971.25: E4 [B2]
+  m444 971.5: E2 D4 G#4
+  m444 971.75: E4 [E2]
+  m444 972: B2 D4 G#4
+  m444 972.25: E4 [B2]
+  m445 972.5: A2 C#4 A4
+  m445 973: A3 [C#4 A4]
+  m445 973.5: F#3
+  m445 974: E3
+  m445 974.5: F#3 A4
+  m445 975: D3 F#4
+  m446 975.5: C#3 A3
+  m446 975.75: E4 [C#3]
+  m446 976: A2 A3
+  m446 976.25: E4 [A2]
+  m446 976.5: C#3 A3
+  m446 976.75: E4 [C#3]
+  m446 977: B2 D4 G#4
+  m446 977.25: E4 [B2]
+  m446 977.5: E2 D4 G#4
+  m446 977.75: E4 [E2]
+  m446 978: B2 D4 G#4
+  m446 978.25: E4 [B2]   <== the moment
+  m447 978.5: A2 C#4 A4
+  m447 979: E2 [C#4 A4]
+  m447 979.5: C#2
+  m447 980: A1
+  m447 980.5: E4 [A1]
+  m448 981.5: A3 C#4 A4
+  m448 982: A3 C#4 [A4]
+  m448 982.5: A3 C#4 [A4]
+  m448 983: A3 C#4 B4
+  m448 983.5: A3 E4 C#5
+  m448 984: A3 E4 [C#5]
+  m448 984.5: A3 E4 [C#5]
+  m448 985: A3 E4 D5
+  m449 985.5: A3 B3 D#5
+  m449 986: A3 B3 [D#5]   (last onset heard by the judging point)

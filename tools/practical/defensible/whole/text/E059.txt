@@ -1,0 +1,48 @@
+E059: openscore-liedercorpus-wolf-hugo-eichendorff-lieder-13-der-scholar, measure 35, time 139.375 (quarter notes from the start)
+judging point: time 147.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+chord to judge: i7 in a (A minor), as a Roman numeral
+
+=== openscore-liedercorpus-wolf-hugo-eichendorff-lieder-13-der-scholar around 139.375
+--- expert (main)
+m34       132.00   a: viio43 [G#dd7]
+m34       134.00   a: i [Am]
+m34       135.00   a: VI64 [FM]
+m35       136.00   a: viio43 [G#dd7]
+m35       138.00   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 131.5: C4 [F4 A4]
+  m34 132: D4 F5 G#5 B5
+  m34 132.5: E4 [F5 G#5 B5]
+  m34 133: F4 F5 G#5 B5
+  m34 133.5: G#4 [F5 G#5 B5]
+  m34 133.75: F5 G#5 B5 [G#4]
+  m34 134: A4 C5 E5
+  m34 134.5: A3 [C5 E5]
+  m34 135: B3 F4 A4
+  m34 135.5: C4 [F4 A4]
+  m35 136: D4 F5 G#5 B5
+  m35 136.5: E4 [F5 G#5 B5]
+  m35 137: F4 F5 G#5 B5
+  m35 137.5: G#4 [F5 G#5 B5]
+  m35 137.75: F5 G#5 B5 [G#4]
+  m35 138: A4 C5 E5
+  m35 138.5: G#4 [C5 E5]
+  m35 138.75: D5 F5 [G#4]
+  m35 139: A4 C5 E5   <== the moment, at time 139.375, while these notes sound
+  m35 139.5: G#4 [C5 E5]
+  m35 139.75: D5 F5 [G#4]
+  m36 140: A4 C5 E5
+  m36 140.5: G#4 [C5 E5]
+  m36 140.75: D5 F5 [G#4]
+  m36 141: A4 C5 E5
+  m36 141.5: F4 [C5 E5]
+  m36 141.75: A4 D5 [F4]
+  m36 142: E4 G#4 B4 E5
+  m37 144: C#4 E5 G5 A5
+  m37 144.5: D4 [E5 G5 A5]
+  m37 145: D#4 E5 G5 A5
+  m37 145.5: E4 [E5 G5 A5]
+  m37 146: F4 Eb5 A5 C6
+  m37 146.5: F#4 [Eb5 A5 C6]
+  m37 147: G4 Eb5 A5 C6 [Eb5]   (last onset heard by the judging point)

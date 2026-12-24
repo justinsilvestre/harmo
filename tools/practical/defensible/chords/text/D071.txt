@@ -1,0 +1,44 @@
+D071: quartets-beethoven-ludwig-van-op130-6, measure 497, time 993.5 (quarter notes from the start)
+judging point: time 1001.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V
+chord to judge: F Mm7 7 (F dominant seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op130-6 around 993.5
+--- expert (main)
+m494      986.00   Bb: I [BbM]
+m494      987.00   Bb: V7 [FMm7]
+m495      988.00   Bb: I [BbM]
+m495      989.00   Bb: V7 [FMm7]
+m496      990.00   Bb: I [BbM]
+m496      991.00   Bb: V7 [FMm7]
+m497      993.00   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m493 985.5: F2 Eb4 G4 [C6]
+  m493 985.75: Eb4 F4 [F2 C6]
+  m494 986: Bb2 D4 F4 Bb4
+  m494 986.25: Bb3 Bb5 [Bb2 Bb4]
+  m494 986.5: Bb2 Bb3 A5 D6
+  m494 986.75: Bb3 G5 [Bb2 D6]
+  m494 987: F2 A3 F5 F6
+  m494 987.25: A3 Eb5 [F2 F6]
+  m494 987.5: F2 A3 D5 [F6]
+  m494 987.75: A3 C5 [F2 F6]
+  m495 988: Bb2 Bb3 Bb4
+  m495 988.25: D4 F4 Bb5 [Bb2]
+  m495 988.5: Bb2 C4 Eb4 A5
+  m495 988.75: Bb3 D4 Bb5 [Bb2]
+  m495 989: F2 Bb3 Eb4 A4
+  m495 989.25: A3 Eb5 C6 [F2]
+  m495 989.5: F2 A3 Eb5 B5
+  m495 989.75: A3 Eb5 C6 [F2]
+  m496 990: Bb2 Bb3 Bb4 D5
+  m496 990.25: Bb4 D5 D6 [Bb2]
+  m496 990.5: Bb2 Bb4 D5 C#6
+  m496 990.75: Bb4 D5 D6 [Bb2]
+  m496 991: F2 A4 C5 Eb5
+  m496 991.25: A4 C5 F6 [F2]
+  m496 991.5: F2 Bb4 Db5 E6
+  m496 991.75: A4 C5 F6 [F2]
+  m497 992: F2 F3 C4 Eb4 A4 F6
+  m497 993: F3 C4 F4 A4 C5 A5   <== the moment, at time 993.5, while these notes sound
+  m498 994: Bb2 Bb3 F4 Bb4 D5 Bb5   (last onset heard by the judging point)

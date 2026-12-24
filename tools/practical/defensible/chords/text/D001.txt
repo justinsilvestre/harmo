@@ -1,0 +1,36 @@
+D001: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied, measure 2, time 5.25 (quarter notes from the start)
+judging point: time 13.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I
+chord to judge: Eb MM7 7 (E-flat major seventh, root position)
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied around 5.25
+--- expert (main)
+m1          0.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Eb2 Eb4
+  m1 0.5: G3 Bb3
+  m1 1: Eb3 G4
+  m1 1.5: G3 Bb3
+  m1 2: Eb2 Eb4
+  m1 2.5: G3 Bb3
+  m1 3: Eb3 G4
+  m1 3.5: G3 Bb3
+  m2 4: Eb2 Eb4
+  m2 4.5: G3 Bb3
+  m2 5: Eb3 G4   <== the moment, at time 5.25, while these notes sound
+  m2 5.5: G3 Bb3
+  m2 6: G3 Bb3 F4
+  m2 6.5: G3 Bb3 Eb4
+  m2 7: Eb2 G3 Bb3 D4
+  m2 7.5: Eb2 G3 Bb3 Eb4
+  m3 8: Ab1 F4
+  m3 8.5: Ab3 C4
+  m3 9: Ab2 Ab4
+  m3 9.5: Ab3 C4
+  m3 10: Ab1 F4
+  m3 10.5: Ab3 C4
+  m3 11: Ab1 Ab2 F4 C5 F5
+  m3 11.5: A1 A2 F4 C5 Eb5
+  m4 12: Bb1 D5
+  m4 12.5: F4 Bb4
+  m4 13: Bb2 C5   (last onset heard by the judging point)

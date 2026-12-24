@@ -1,0 +1,79 @@
+E047: openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-12-heymdal-aus-ariels-offenbarungen, measure 6, time 16.5 (quarter notes from the start)
+judging point: time 24.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+chord to judge: viio in D (D major), as a Roman numeral
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-12-heymdal-aus-ariels-offenbarungen around 16.5
+--- expert (main)
+m4          9.50   D: I [DM]
+m4         11.00   D: V [AM]
+m5         12.50   D: V7 [AMm7]
+m5         14.00   D: I [DM]
+m6         15.50   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m3 8.5: G4 [G3 D5]
+  m3 8.75: B4 C#5 [G3]
+  m3 9: D4 B4
+  m3 9.25: B4 [B4]
+  m4 9.5: D3 D4 A4
+  m4 9.75: A4 [D3 A4]
+  m4 10: F#4 [D3]
+  m4 10.25: A4 [D3 F#4]
+  m4 10.5: D4 A4
+  m4 10.75: A4 [A4]
+  m4 11: A2 C#4 A4
+  m4 11.25: A4 [A2 A4]
+  m4 11.5: E4 [A2 A4]
+  m4 11.75: A4 B4 [A2]
+  m4 12: C#4 A4
+  m4 12.25: A4 [A4]
+  m5 12.5: A2 C#4 A4
+  m5 12.75: G4 [A2 A4]
+  m5 13: E4 G4 [A2]
+  m5 13.25: G4 [A2 G4]
+  m5 13.5: C#4 E4
+  m5 13.75: G4 [E4]
+  m5 14: D2 A3 F#4
+  m5 14.25: F#4 [D2 F#4]
+  m5 14.5: D4 [D2]
+  m5 14.75: F#4 [D2 D4]
+  m5 15: A3 A4
+  m5 15.25: F#4 [A4]
+  m6 15.5: A2 C#4 A4
+  m6 15.75: G4 [A2 A4]
+  m6 16: E4 B4 [A2]
+  m6 16.25: G4 [A2 B4]
+  m6 16.5: C#4 C#5   <== the moment
+  m6 16.75: G4 [C#5]
+  m6 17: D3 A3 D5
+  m6 17.25: F#4 [D3 D5]
+  m6 17.5: D4 [D3 D5]
+  m6 17.75: F#4 A4 [D3]
+  m6 18: A3 B4
+  m6 18.25: F#4 C#5
+  m7 18.5: D3 A3 D5
+  m7 18.75: F#4 E5 [D3]
+  m7 19: D4 G5 [D3]
+  m7 19.25: F#4 F#5 [D3]
+  m7 19.5: A3 E5
+  m7 19.75: F#4 D5
+  m7 20: A2 E3 A3 D5
+  m7 20.25: G4 C#5 [A2 E3]
+  m7 20.5: C#4 B4 [A2 E3]
+  m7 20.75: G4 A4 [A2 E3]
+  m7 21: A3 B4
+  m7 21.25: G4 C#5
+  m8 21.5: D3 F#3 A3 D5
+  m8 21.75: F#4 E5 [D3 F#3]
+  m8 22: D4 F#5 [D3 F#3]
+  m8 22.25: F#4 G5 [D3 F#3]
+  m8 22.5: A3 A5
+  m8 22.75: F#4 G5
+  m8 22.875: F#5 [F#4]
+  m8 23: A2 E3 A3 E5
+  m8 23.25: G4 D5 [A2 E3]
+  m8 23.5: C#4 C#5 [A2 E3]
+  m8 23.75: G4 A4 [A2 E3]
+  m8 24: A3 B4
+  m8 24.25: G4 C#5
+  m9 24.5: D2 D3 A3 D4 F#4 D5   (last onset heard by the judging point)

@@ -1,0 +1,42 @@
+D025: piano-sonatas-beethoven-ludwig-van-op010-no2-1, measure 5, time 10.125 (quarter notes from the start)
+judging point: time 18.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V43
+chord to judge: E d 6 (E diminished triad, first inversion)
+
+=== piano-sonatas-beethoven-ludwig-van-op010-no2-1 around 10.125
+--- expert (main)
+m2          2.50   F: I [FM]
+m3          4.50   F: V65 [CMm7]
+m5          8.50   F: I [FM]
+m5          9.50   F: V43 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 2.16667: B4
+  m1 2.33333: D5
+  m2 2.5: C5
+  m2 4: F2 C3 F3 C4 F4 A4
+  m3 4.5: E2 C3 E3 C4 G4 Bb4
+  m3 6: Bb4
+  m3 6.16667: A4
+  m3 6.33333: C5
+  m4 6.5: Bb4 [C5]
+  m4 8: Bb4
+  m5 8.5: F3 A3 C4 A4
+  m5 8.875: C5 [F3 A3 C4]
+  m5 9: F5 [F3 A3 C4]
+  m5 9.5: G3 Bb3 C4 [F5]
+  m5 10: E5 [G3 Bb3 C4]   <== the moment, at time 10.125, while these notes sound
+  m6 10.5: A3 C4 F4 F5
+  m6 11: A5 [A3 C4 F4]
+  m6 11.5: Bb3 D4 F4 G4 [A5]
+  m6 12: G5 [Bb3 D4 F4 G4]
+  m7 12.5: C4 F4 A4 [G5]
+  m7 13: A5 [C4 F4 A4]
+  m7 13.5: Eb4 F4 A4 C5 [A5]
+  m7 14: Bb5 [Eb4 F4 A4 C5]
+  m7 14.25: C6 [Eb4 F4 A4 C5]
+  m8 14.5: D4 F4 Bb4 C6
+  m8 15: Bb5 [D4 F4 Bb4]
+  m9 16.5: D4 F4 Bb4 Bb5
+  m9 17: D6 [D4 F4 Bb4]
+  m9 17.5: E4 G4 C5 [D6]
+  m9 18: C6 [E4 G4 C5]   (last onset heard by the judging point)

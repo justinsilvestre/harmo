@@ -1,0 +1,29 @@
+E022: quartets-beethoven-ludwig-van-op131-5, measure 478, time 1913.5 (quarter notes from the start)
+judging point: time 1921.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V65/V
+chord to judge: viio/V in E (E major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-5 around 1913.5
+--- expert (main)
+m477     1908.00   E: V [BM]
+m477     1910.00   E: I6 [EM]
+m477     1911.00   E: V43 [BMm7]
+m478     1912.00   E: V64 [BM]
+m478     1913.00   E: V65/V [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m476 1906: A4 F#5 B5 E6
+  m476 1907: B4 G#5 B5 D#6
+  m477 1908: B4 G#5 B5 C#6
+  m477 1909: A4 F#5 B5 D#6
+  m477 1910: G#4 E5 B5 E6
+  m477 1911: F#4 D#5 B5 F#6
+  m478 1912: F#4 D#5 B5 D#6
+  m478 1913: A#4 C#5 B5 E6   <== the moment, at time 1913.5, while these notes sound
+  m478 1914: A4 C#5 B5 C#6
+  m478 1915: A4 F#5 B5 D#6
+  m479 1916: G#4 F#5 B5
+  m479 1917: G#4 E5 B5 C#6
+  m479 1918: G#4 F#5 B5 D#6
+  m479 1919: G#4 G#5 B5 E6
+  m480 1920: G#4 E5 B5 E6
+  m480 1921: A4 F#5 B5 D#6   (last onset heard by the judging point)

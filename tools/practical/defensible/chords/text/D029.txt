@@ -1,0 +1,24 @@
+D029: quartets-haydn-franz-joseph-op20-no4-1, measure 230, time 688.625 (quarter notes from the start)
+judging point: time 696.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V65/IV
+chord to judge: F# d (F-sharp diminished triad, root position)
+
+=== quartets-haydn-franz-joseph-op20-no4-1 around 688.625
+--- expert (main)
+m228      681.00   D: vi [Bm]
+m229      684.00   D: IV/IV [CM]
+m230      687.00   D: V65/IV [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m228 681: B2 F#3 D4
+  m229 684: C2 C3 C4
+  m229 685: C2 C3 C4
+  m229 686: C2 C3 C4
+  m230 687: F#2 D3 A3 C4   <== the moment, at time 688.625, while these notes sound
+  m230 689: G2 G3 B3 [D3]
+  m231 690: E2 E3 B3 G4
+  m231 691: E2 E3 B3 G4
+  m231 692: E2 E3 B3 G4
+  m232 693: D#2 D#3 B3 F#4
+  m232 694: E2 E3 G4 [B3]
+  m232 695: C#2 C#3 G4 B4
+  m233 696: D2 D3 F#4 A4   (last onset heard by the judging point)
