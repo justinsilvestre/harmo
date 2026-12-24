@@ -1,0 +1,118 @@
+K007: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-08-und-wusstens-die-blumen, measure 30, time 58.5 (quarter notes from the start)
+judging point: time 66.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: viio2
+key to judge: d (D minor)
+
+=== openscore-liedercorpus-schumann-robert-dichterliebe-op-48-08-und-wusstens-die-blumen around 58.5
+--- expert (main)
+m26        50.50   d: V2 [AMm7]
+m26        51.00   d: V65 [AMm7]
+m26        51.50   d: i [Dm]
+m26        52.00   d: i6 [Dm]
+m27        52.50   F: ii7 [Gmm7]
+m28        55.00   F: V7 [CMm7]
+m28        55.50   F: V65 [CMm7]
+m28        56.00   F: I7 [FMM7]
+m29        57.50   a: iio [Bd]
+m29        58.00   a: iiø65 [Bdm7]
+m30        58.50   a: viio2 [G#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m26 50.5: G3 E4 A4 [A2 A4]
+  m26 50.625: A3 C#4 [A2 A4]
+  m26 50.75: G3 E4 [A2 A4]
+  m26 50.875: A3 C#4 [A2 A4]
+  m26 51: C#3 A5 [A4]
+  m26 51.125: E4 G4 [C#3 A4 A5]
+  m26 51.25: A3 A4 [C#3 A4 A5]
+  m26 51.375: E4 G4 [C#3 A4 A5]
+  m26 51.5: D3 A4 F5
+  m26 51.625: D4 F4 [D3 A4 F5]
+  m26 51.75: A3 A4 [D3 A4 F5]
+  m26 51.875: D4 F4 [D3 A4 F5]
+  m26 52: F3 D5
+  m26 52.125: D4 F4 [F3 D5]
+  m26 52.25: A3 A4 [F3 D5]
+  m26 52.375: D4 F4 [F3 D5]
+  m27 52.5: G3 D5
+  m27 52.625: D4 F4 [G3 D5]
+  m27 52.75: Bb3 Bb4 [G3 D5]
+  m27 52.875: D4 F4 [G3 D5]
+  m27 53: Bb3 Bb4 C5 [G3 D5]
+  m27 53.125: D4 F4 [G3 C5 D5]
+  m27 53.25: Bb3 Bb4 C5 [G3 D5]
+  m27 53.375: D4 F4 [G3 C5 D5]
+  m27 53.5: Bb3 Bb4 [G3 D5]
+  m27 53.625: D4 F4 [G3 Bb4 D5]
+  m27 53.75: Bb3 Bb4 [G3 Bb4 D5]
+  m27 53.875: D4 F4 [G3 Bb4 D5]
+  m27 54: Bb3 A4 Bb4 [G3 D5]
+  m27 54.125: D4 F4 [G3 A4 D5]
+  m27 54.25: Bb3 Bb4 [G3 A4 D5]
+  m27 54.375: D4 F4 [G3 A4 D5]
+  m28 54.5: Bb3 G4 Bb4 [G3 D5]
+  m28 54.625: D4 F4 [G3 G4 D5]
+  m28 54.75: Bb3 Bb4 [G3 G4 D5]
+  m28 54.875: D4 F4 [G3 G4 D5]
+  m28 55: C3 G5 [G4]
+  m28 55.125: C4 E4 [G4 G5]
+  m28 55.25: Bb3 Bb4 [G4 G5]
+  m28 55.375: C4 E4 [G4 G5]
+  m28 55.5: E3 E5
+  m28 55.625: C4 E4 [E3 E5]
+  m28 55.75: Bb3 Bb4 [E3 E5]
+  m28 55.875: C4 E4 [E3 E5]
+  m28 56: F3 C5
+  m28 56.125: C4 E4 [F3 C5]
+  m28 56.25: A3 A4 C5 [F3 C5]
+  m28 56.375: C4 E4 [F3 C5]
+  m29 56.5: F3 C5
+  m29 56.625: C4 E4 [F3 C5]
+  m29 56.75: A3 A4 [F3 C5]
+  m29 56.875: C4 E4 [F3 C5]
+  m29 57: A3 A4 [F3 C5]
+  m29 57.125: C4 E4 [F3 C5]
+  m29 57.25: A3 A4 C5 [F3 C5]
+  m29 57.375: C4 E4 [F3 C5]
+  m29 57.5: B2 B4
+  m29 57.625: B3 D4 [B2 B4]
+  m29 57.75: F3 F4 [B2 B4]
+  m29 57.875: B3 D4 [B2 B4]
+  m29 58: D3 A4 [B4]
+  m29 58.125: B3 D4 [D3 A4 B4]
+  m29 58.25: F3 F4 A4 [D3 A4]
+  m29 58.375: B3 D4 [D3 A4]
+  m30 58.5: F3 G#3 B3 D4 F4 G#4   <== the moment
+  m30 59: F3 A3 C4 F4 A4
+  m30 60: E3 F3 C4 E4 F4 C5
+  m30 60.25: C5 [E3 F3 C4 E4 F4 C5]
+  m31 60.5: D3 F3 C4 D4 F4 C5
+  m31 61.25: Bb3 Bb4 [D3 F3 D4 F4]
+  m31 61.5: E3 A3 C4 E4 A4
+  m31 62: E3 G#3 D4 E4 G#4
+  m32 62.5: A1 A2 A4
+  m32 62.6667: G3 [A1 A2 A4]
+  m32 62.8333: A3 [A1 A2 A4]
+  m32 63: Bb3 [A1 A2 A4]
+  m32 63.1667: E3 [A1 A2 A4]
+  m32 63.25: G2 [A1 E3 A4]
+  m32 63.3333: C#4 [A1 G2 A4]
+  m32 63.5: F2 D4 [A1]
+  m32 63.6667: D3 [A1 F2]
+  m32 63.8333: F4 [A1 F2]
+  m32 64: E2 G#4 [A1]
+  m32 64.1667: B3 [A1 E2]
+  m32 64.3333: D5 [A1 E2 B3]
+  m33 64.5: A1 A2 C5
+  m33 64.6667: C4 [A1 A2]
+  m33 64.8333: A4 [A1 A2 C4]
+  m33 65: F4 [A1 A2]
+  m33 65.1667: A3 [A1 A2]
+  m33 65.25: D2 D3 [A3]
+  m33 65.3333: D4 [D2 D3 A3]
+  m33 65.5: E2 E3 C4
+  m33 65.6667: A3 [E2 E3]
+  m33 65.8333: E4 [E2 E3 A3]
+  m33 66: E1 E2 B3
+  m33 66.1667: G#3 [E1 E2]
+  m33 66.3333: E4 [E1 E2 G#3]
+  m34 66.5: A1 A2   (last onset heard by the judging point)

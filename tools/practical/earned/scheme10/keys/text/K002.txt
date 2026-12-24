@@ -1,0 +1,49 @@
+K002: variations-and-grounds-beethoven-ludwig-van-woo-76, measure 278, time 457 (quarter notes from the start)
+judging point: time 465 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV/V | F: IV/V
+key to judge: C (C major)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-76 around 457
+--- expert (main)
+m275      450.00   F: V43 [CMm7]
+m276      452.00   F: I [FM]
+m277      454.00   F: V65 [CMm7]
+m278      456.00   F: IV/V [FM]
+--- expert (B)
+m275      450.00   F: V43 [CMm7]
+m276      452.00   F: I [FM]
+m277      454.00   F: V65 [CMm7]
+m278      456.00   F: IV/V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m274 449.5: F3 A3 C4
+  m275 450: G3 Bb3 C4 E5
+  m275 450.5: G3 Bb3 C4 C5
+  m275 451: G3 Bb3 C4
+  m275 451.5: G3 Bb3 C4
+  m276 452: F2 F3 A3 C4
+  m276 452.5: C2 F3 A3 C4
+  m276 453: F3 A3 C4
+  m276 453.5: F3 A3 C4
+  m277 454: E3 G3 C4 G5
+  m277 454.5: E3 G3 C4 C5
+  m277 455: E3 G3 C4
+  m277 455.5: E3 G3 C4
+  m278 456: A2 F3 A3 C4
+  m278 456.5: C2 F3 A3 C4
+  m278 457: F3 A3 C4   <== the moment
+  m278 457.5: F3 A3 C4
+  m279 458: F3 G3 D4 B5
+  m279 458.5: F3 G3 D4 C5
+  m279 459: F3 G3 D4
+  m279 459.5: F3 G3 D4
+  m280 460: C3 E3 G3 C4
+  m280 460.5: C2 E3 G3 C4
+  m280 461: E3 G3 C4
+  m280 461.5: E3 G3 C4
+  m281 462: F3 G3 D4 B5
+  m281 462.5: F3 G3 D4 C5
+  m281 463: F3 G3 D4
+  m281 463.5: F3 G3 D4
+  m282 464: C3 E3 G3 C4
+  m282 464.5: C2 E3 G3 C4
+  m282 465: E3 G3 C4   (last onset heard by the judging point)

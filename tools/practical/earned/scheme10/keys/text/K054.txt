@@ -1,0 +1,83 @@
+K054: variations-and-grounds-mozart-wolfgang-amadeus-k354, measure 188, time 375.5 (quarter notes from the start)
+judging point: time 383.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: i6 | Eb: i6
+key to judge: eb (E-flat minor)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k354 around 375.5
+--- expert (main)
+m185      368.00   Eb: V7 [BbMm7]
+m185      369.50   Eb: V2 [BbMm7]
+m186      370.00   Eb: i6 [Ebm]
+m187      372.00   Eb: V7 [BbMm7]
+m187      373.50   Eb: V2 [BbMm7]
+m188      374.00   Eb: i6 [Ebm]
+--- expert (B)
+m184      367.50   Eb: V [BbM]
+m184      367.88   Eb: V7 [BbMm7]
+m185      369.50   Eb: V2 [BbMm7]
+m186      370.00   Eb: i6 [Ebm]
+m187      372.00   Eb: V7 [BbMm7]
+m187      373.50   Eb: V2 [BbMm7]
+m188      374.00   Eb: i6 [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m184 367.875: Bb4
+  m185 368: Bb2 F3 Ab3 Ab5
+  m185 368.375: F5 [Bb2 F3 Ab3]
+  m185 368.5: Cb3 F3 Ab3 D5
+  m185 368.875: D5 [Cb3 F3 Ab3]
+  m185 369: Bb2 Ab5 [F3 Ab3]
+  m185 369.375: F5 [Bb2 F3 Ab3]
+  m185 369.5: Ab2 Bb2 F3 D5
+  m185 369.875: D5 [Ab2 Bb2 F3]
+  m186 370: Gb2 Bb2 Eb3 Eb5
+  m186 370.375: F5 [Gb2 Bb2 Eb3]
+  m186 370.5: Gb5
+  m186 370.875: Ab5
+  m186 371: Bb5
+  m186 371.875: Bb3
+  m187 372: Bb2 F3 Ab3 Ab4
+  m187 372.375: F4 [Bb2 F3 Ab3]
+  m187 372.5: Cb3 F3 Ab3 D4
+  m187 372.875: D4 [Cb3 F3 Ab3]
+  m187 373: Bb2 Ab4 [F3 Ab3]
+  m187 373.375: F4 [Bb2 F3 Ab3]
+  m187 373.5: Ab2 Bb2 F3 D4
+  m187 373.875: D4 [Ab2 Bb2 F3]
+  m188 374: Gb2 Bb2 Eb3 Eb4
+  m188 374.375: F4 [Gb2 Bb2 Eb3]
+  m188 374.5: Gb4
+  m188 374.875: Ab4
+  m188 375: Bb4
+  m188 375.5: Bb5   <== the moment
+  m189 376: Cb4 Eb4 [Bb5]
+  m189 376.25: Ab5 [Cb4 Eb4]
+  m189 376.5: Bb5 [Cb4 Eb4]
+  m189 376.75: Bb3 Db4 Cb6
+  m189 377: Ab3 Cb4 Cb6
+  m189 377.167: Bb5 [Ab3 Cb4]
+  m189 377.333: Ab5 [Ab3 Cb4 Bb5]
+  m189 377.5: F4 Gb5 [Ab3]
+  m189 377.667: F5 [Ab3 F4]
+  m189 377.833: Eb5 [Ab3 F4 F5]
+  m190 378: Bb3 Eb5 [F4]
+  m190 378.25: Ab4 [Bb3 F4 Eb5]
+  m190 378.5: Bb4 [Bb3 F4 Eb5]
+  m190 378.75: Cb5 [Bb3 F4 Eb5]
+  m190 379: Bb4 D5 [Bb3 F4]
+  m190 379.25: Ab4 [Bb3 F4 D5]
+  m190 379.5: G4 [Bb3 F4 D5]
+  m190 379.75: Ab4 [Bb3 F4 D5]
+  m191 380: Cb4 Eb4
+  m191 380.25: Gb4 Eb5 [Cb4 Eb4]
+  m191 380.5: F4 D5
+  m191 380.75: Gb4 Eb5
+  m191 381: Ab3 Eb4
+  m191 381.25: Ab4 Cb5 [Ab3 Eb4]
+  m191 381.5: G4 Bb4
+  m191 381.75: Ab4 Cb5
+  m192 382: Bb3 Eb4
+  m192 382.25: Gb4 Bb4 [Bb3 Eb4]
+  m192 382.5: F4 A4
+  m192 382.75: Gb4 Bb4
+  m192 383: Bb2 Bb3
+  m192 383.25: D4 F4 [Bb2 Bb3]   (last onset heard by the judging point)

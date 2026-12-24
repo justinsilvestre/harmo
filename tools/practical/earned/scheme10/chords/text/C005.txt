@@ -1,0 +1,21 @@
+C005: quartets-beethoven-ludwig-van-op131-5, measure 117, time 468 (quarter notes from the start)
+judging point: time 476 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V
+chord to judge: G# dm7 43 (G-sharp half-diminished seventh, second inversion)
+
+=== quartets-beethoven-ludwig-van-op131-5 around 468
+--- expert (main)
+m115      460.00   A: I [AM]
+m116      464.00   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m115 460: C#3 C#4 C#5 C#6
+  m115 462: A2 A3 A4 A5
+  m116 464: B2 B3 B4 B5
+  m116 466: E3 E4 E5 E6
+  m117 468: D3 D4 D5 D6   <== the moment
+  m117 470: C#3 C#4 C#5 C#6
+  m118 472: F#2 F#3 F#4 F#5
+  m118 473: G#2 G#3 G#4 G#5
+  m118 474: A2 A3 A4 A5
+  m118 475: F#2 F#3 F#4 F#5
+  m119 476: E2 E3 E4 E5   (last onset heard by the judging point)

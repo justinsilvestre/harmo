@@ -1,0 +1,62 @@
+C003: openscore-liedercorpus-viardot-pauline-6-melodies-vwv-1133-11371176-4-serenade-a-rosine-vwv-1137, measure 23, time 44.75 (quarter notes from the start)
+judging point: time 52.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7/V
+chord to judge: G Mm7 43 (G dominant seventh, second inversion)
+
+=== openscore-liedercorpus-viardot-pauline-6-melodies-vwv-1133-11371176-4-serenade-a-rosine-vwv-1137 around 44.75
+--- expert (main)
+m20        38.00   F: viio43/ii [F#dd7]
+m21        40.00   F: V7 [CMm7]
+m22        42.00   F: iii6 [Am]
+m23        44.00   F: V [CM]
+m23        44.25   F: V7/V [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 36.75: G4 [G4]
+  m19 37: A4 Bb4 D5
+  m19 37.5: Bb4
+  m20 38: C3 F#3 C5
+  m20 38.25: C4 [C5]
+  m20 38.5: Eb4 [C5]
+  m20 38.75: A4 [C5]
+  m20 39: C5 Eb5 [C5]
+  m20 39.5: A4
+  m21 40: C3 G3 Bb4
+  m21 40.25: C4 [Bb4]
+  m21 40.5: E4 [Bb4]
+  m21 40.75: A4 Bb4
+  m21 41: Bb4 C5 E5
+  m21 41.5: G4
+  m22 42: C3 A3 A4
+  m22 42.25: C4 [A4]
+  m22 42.5: E4 [A4]
+  m22 42.75: A4 [A4]
+  m22 43: C5 E5
+  m22 43.5: A4
+  m23 44: C3 G3 A4
+  m23 44.25: D4 [A4]
+  m23 44.5: D4 F4
+  m23 44.75: B4 [D4]   <== the moment
+  m23 45: E4 D5 G5
+  m23 45.75: F4
+  m24 46: C3 G3 G4
+  m24 46.25: Db4 [G4]
+  m24 46.5: E4 [G4]
+  m24 46.75: Bb4 [G4]
+  m24 47: Db5 G5
+  m24 47.5: E4
+  m25 48: C3 Ab3 F4
+  m25 48.25: Db4 [F4]
+  m25 48.5: F4 [F4]
+  m25 48.75: Ab4 [F4]
+  m25 49: Db5 F5
+  m25 49.5: Ab4
+  m26 50: C2 C3 C5
+  m26 50.25: G3 [C2 C3 C5]
+  m26 50.5: C4 [C5]
+  m26 50.75: E4 [C5]
+  m26 51: Ab3 [C5]
+  m26 51.5: Db4 F4 [C5]
+  m27 52: C2 C3 [C5]
+  m27 52.25: A3 [C2 C3 C5]
+  m27 52.5: D4 [C5]
+  m27 52.75: F#4 [C5]   (last onset heard by the judging point)

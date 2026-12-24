@@ -1,0 +1,32 @@
+C006: quartets-beethoven-ludwig-van-op059-no2-4, measure 183, time 730 (quarter notes from the start)
+judging point: time 738 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V
+chord to judge: D m (D minor triad, root position)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 730
+--- expert (main)
+m181      722.00   d: V2 [AMm7]
+m182      724.00   d: i [Dm]
+m183      728.00   g: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m181 722: G2 C#4 A4 E5
+  m181 723: A2 A3 B3 D5
+  m181 723.5: G2 C#4 E5 [A3]
+  m182 724: F2 D4 F5
+  m182 725: E5 [D4]
+  m182 726: D5 [D4]
+  m182 727: D3 C#5
+  m182 727.5: D5 [D3]
+  m183 728: D4 Eb5
+  m183 729: D5 [D4]
+  m183 730: C5 [D4]   <== the moment
+  m183 731: D3 A3 B4 F#5
+  m183 731.5: C5 [D3 A3 F#5]
+  m184 732: Bb3 D4 D5 G5
+  m184 733: A3 C5 A5 [D4]
+  m184 734: G3 Bb4 Bb5 [D4]
+  m184 735: D3 F#3 A4 C6
+  m184 735.5: G3 Bb4 Bb5 [D3]
+  m185 736: A3 D4 C5 A5
+  m185 737: D3 G3 Bb4 Bb5
+  m185 738: F#3 D4 A4 C6   (last onset heard by the judging point)

@@ -1,0 +1,49 @@
+K023: quartets-beethoven-ludwig-van-op018-no1-4, measure 334, time 666 (quarter notes from the start)
+judging point: time 674 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio7/vi
+key to judge: d (D minor)
+
+=== quartets-beethoven-ludwig-van-op018-no1-4 around 666
+--- expert (main)
+m330      659.00   F: viio7/V [Bdd7]
+m332      662.00   F: viio7/vi [C#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m330 658.5: D4 F4 Ab4 B4
+  m330 659: B3 F4 Ab4 D5
+  m331 660: D4
+  m331 660.167: C#4
+  m331 660.333: D4
+  m331 660.5: E4
+  m331 660.667: D4
+  m331 660.833: C4
+  m331 661: Bb3
+  m331 661.167: A3
+  m331 661.333: G3
+  m331 661.5: F3
+  m331 661.667: E3
+  m331 661.833: D3
+  m332 662: C#3
+  m332 662.5: C#3
+  m332 663: E3 G4
+  m332 663.5: G4
+  m333 664: Bb4 C#5
+  m333 664.5: C#5
+  m333 665: E5 G5
+  m333 665.5: G5
+  m334 666: C#3 G4 Bb4 Bb5   <== the moment
+  m334 666.5: C#3 G4 Bb4 Bb5
+  m334 667: E3 G4 Bb4 G5
+  m334 667.5: G4 Bb4
+  m335 668: G3 G4 Bb4 E5
+  m335 668.5: G3 G4 Bb4 E5
+  m335 669: Bb3 G4 Bb4 C#5
+  m335 669.5: G4 Bb4
+  m336 670: C3 F#4 A4 A5
+  m336 670.5: C3 F#4 A4 A5
+  m336 671: Eb3 F#4 A4 F#5
+  m336 671.5: F#4 A4
+  m337 672: F#3 F#4 A4 Eb5
+  m337 672.5: F#3 F#4 A4 Eb5
+  m337 673: A3 F#4 A4 C5
+  m337 673.5: F#4 A4
+  m338 674: B2 F4 Ab4 Ab5   (last onset heard by the judging point)

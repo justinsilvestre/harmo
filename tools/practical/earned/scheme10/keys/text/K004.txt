@@ -1,0 +1,59 @@
+K004: variations-and-grounds-beethoven-ludwig-van-woo-68, measure 246, time 926.5 (quarter notes from the start)
+judging point: time 934.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: iv | C: iv
+key to judge: c (C minor)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-68 around 926.5
+--- expert (main)
+m244      919.50   C: V43/bIII [BbMm7]
+m245      922.50   C: bIII [EbM]
+m246      925.50   C: iv [Fm]
+--- expert (B)
+m244      919.50   C: V43/bIII [BbMm7]
+m245      922.50   C: bIII6 [EbM]
+m246      925.50   C: iv [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m243 918.5: F4 Ab4
+  m243 918.75: C5 [F4]
+  m243 919: Eb4 Ab4
+  m243 919.25: G4 [Eb4]
+  m244 919.5: D4 F4
+  m244 919.75: Ab4 [D4]
+  m244 920: C4 F4
+  m244 920.25: Eb4 [C4]
+  m244 920.5: Bb3 D4
+  m244 920.75: F4 [Bb3]
+  m244 921: Ab3 D4
+  m244 921.25: C4 [Ab3]
+  m244 921.5: G3 Bb3
+  m244 921.75: D4 [G3]
+  m244 922: F3 Bb3
+  m244 922.25: Ab3 [F3]
+  m245 922.5: Eb3 G3
+  m245 922.75: Bb3 [Eb3]
+  m245 923: D3 G3
+  m245 923.25: F3 [D3]
+  m245 923.5: C3 Eb3
+  m245 923.75: G3 [C3]
+  m245 924: Bb2 Eb3
+  m245 924.25: D3 [Bb2]
+  m245 924.5: Ab2 C3
+  m245 924.75: Eb3 [Ab2]
+  m245 925: G2 C3
+  m245 925.25: Bb2 [G2]
+  m246 925.5: F2 Ab2
+  m246 926.5: B2 D3 Ab3 B3   <== the moment
+  m247 928.5: F#1 F#2
+  m247 929.5: C3 Eb3 A3 C4
+  m248 931.5: G1 G3
+  m248 931.75: A3 [G1]
+  m248 932: G3 [G1]
+  m248 932.25: F#3 [G1]
+  m248 932.5: G2 G3
+  m248 932.75: B3 [G2]
+  m248 933: A3 [G2]
+  m248 933.25: C4 [G2]
+  m248 933.5: B3 [G2]
+  m248 933.75: D4 [G2]
+  m248 934: B2 B3
+  m248 934.25: G3 [B2]   (last onset heard by the judging point)

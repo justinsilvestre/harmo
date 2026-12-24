@@ -1,0 +1,29 @@
+K024: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne, measure 24, time 70.5 (quarter notes from the start)
+judging point: time 78.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: I6
+key to judge: b (B minor)
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne around 70.5
+--- expert (main)
+m22        63.00   d: viio43 [C#dd7]
+m23        66.00   d: V2 [AMm7]
+m24        69.00   d: I6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m22 63: G1 G2 E3 Bb3 C#4 E4 D5
+  m22 64.5: C#5 [G1 G2 E3 Bb3 C#4 E4]
+  m22 65: C#5 [G1 G2 E3 Bb3 C#4 E4]
+  m23 66: G1 G2 E3 A3 C#4 E4 C#5
+  m23 67: G1 G2 E3 A3 C#4 E4 D5
+  m23 67.5: C#5 [G1 G2 E3 A3 C#4 E4]
+  m23 68: G1 G2 E3 A3 C#4 E4 B4
+  m23 68.5: A4 [G1 G2 E3 A3 C#4 E4]
+  m24 69: F#1 F#2 D3 A3 D4 A4
+  m24 70.5: D5 [F#1 F#2 D3 A3 D4]   <== the moment
+  m24 71: D5 [F#1 F#2 D3 A3 D4]
+  m25 72: E2 B2 E3 G3 C#4 E4
+  m25 73: F#4 [E2 B2 E3 G3 C#4]
+  m25 73.5: B3 [E2 B2 E3 G3 F#4]
+  m25 74: A3 G4 [E2 B2 E3 G3]
+  m25 74.5: G3 [E2 B2 E3 G3 G4]
+  m26 75: F#2 B2 D3 F#3 F#4
+  m27 78: F#2 C#3 E3 F#3 A#3 [F#4]   (last onset heard by the judging point)

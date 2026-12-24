@@ -1,0 +1,28 @@
+C018: piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1, measure 325, time 1300 (quarter notes from the start)
+judging point: time 1308 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: D d (D diminished triad, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1 around 1300
+--- expert (main)
+m324     1292.50   Eb: V7 [BbMm7]
+m324     1293.50   Eb: I [EbM]
+m324     1294.50   Eb: V7 [BbMm7]
+m325     1296.50   Eb: I [EbM]
+m325     1297.50   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m324 1292.5: G6 Bb6
+  m324 1293.5: Eb4 G4 Eb6 G6
+  m324 1294.5: D4 F4
+  m324 1295.5: Eb4 G4
+  m324 1296: F4 Ab4
+  m325 1296.5: G4 Bb4
+  m325 1297.5: Eb2 Eb3 G5 Bb5 Eb6 G6
+  m325 1298.5: D6 F6
+  m325 1299.5: Eb6 G6
+  m325 1300: F6 Ab6   <== the moment
+  m326 1300.5: G6 Bb6
+  m326 1301.5: E2 E3 Bb4 C5 G5 Bb5
+  m326 1303.5: C2 C3 Bb4 E5 G5 Bb5
+  m327 1305.5: F2 F3 Bb4 D5 F5 Bb5
+  m327 1307.5: G2 G3 Bb4 C5 E5 Bb5   (last onset heard by the judging point)

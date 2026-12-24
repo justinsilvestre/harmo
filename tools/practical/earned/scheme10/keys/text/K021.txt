@@ -1,0 +1,47 @@
+K021: piano-sonatas-beethoven-ludwig-van-op054-1, measure 149, time 446.5 (quarter notes from the start)
+judging point: time 454.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio65
+key to judge: f (F minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op054-1 around 446.5
+--- expert (main)
+m147      439.00   F: I [FM]
+m148      442.00   F: viio65 [Edd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m146 438.667: F2 [C2 C4 F4 A4]
+  m146 438.75: F4 A4 C5 [C2 F2]
+  m147 439: F2 A4 C5 F5
+  m147 439.333: C4 [A4 C5 F5]
+  m147 439.667: A3 [A4 C5 F5]
+  m147 440: F3 [A4 C5 F5]
+  m147 440.333: C3 [A4 C5 F5]
+  m147 440.5: C5 F5 A5 [C3]
+  m147 440.667: A2 [C5 F5 A5]
+  m147 441: F2 F5 A5 C6
+  m147 441.333: F3 [F5 A5 C6]
+  m147 441.5: A5 C6 F6 [F3]
+  m147 441.667: F3 [A5 C6 F6]
+  m148 442: F2 G5 Bb5 Db6 E6
+  m148 442.333: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m148 442.667: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m148 443: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m148 443.333: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m148 443.667: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m148 444: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m148 444.333: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m148 444.667: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m149 445: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m149 445.5: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m149 446: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m149 446.5: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6   <== the moment
+  m149 447: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m149 447.5: F3 G3 Bb3 Db4 E4 G5 Bb5 Db6 E6
+  m150 448: F3 G3 Bb3 C4 E4 G5 Bb5 C6 E6
+  m150 448.5: F3 G3 Bb3 C4 E4 G5 Bb5 C6 E6
+  m150 449: F3 G3 Bb3 C4 E4 G5 Bb5 C6 E6
+  m150 449.5: F3 G3 Bb3 C4 E4 G5 Bb5 C6 E6
+  m150 450: F3 G3 Bb3 C4 E4 G5 Bb5 C6 E6
+  m150 450.5: F3 G3 Bb3 C4 E4 G5 Bb5 C6 E6
+  m151 451: F3 A3 C4 F4 F5 A5 C6 F6
+  m151 453: C3 G3 C4 E4 G4 C5
+  m152 454: F3 A3 F4 A4 [C4]   (last onset heard by the judging point)

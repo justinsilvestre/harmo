@@ -1,0 +1,72 @@
+K014: quartets-beethoven-ludwig-van-op130-4, measure 80, time 118.5 (quarter notes from the start)
+judging point: time 126.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V43
+key to judge: G (G major)
+
+=== quartets-beethoven-ludwig-van-op130-4 around 118.5
+--- expert (main)
+m74       110.50   e: i6 [Em]
+m75       111.00   e: V [BM]
+m75       111.50   e: i64 [Em]
+m75       112.00   e: V7 [BMm7]
+m76       113.00   e: i [Em]
+m77       114.00   e: V65 [BMm7]
+m77       114.50   e: i [Em]
+m77       115.00   e: V43 [BMm7]
+m78       115.50   e: V7 [BMm7]
+m78       116.00   e: i64 [Em]
+m79       117.00   e: V [BM]
+m79       117.50   e: i6 [Em]
+m79       118.00   e: V43 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m74 110.5: G3 E4 [E6]
+  m75 111: B2 D#4 F#4 B5
+  m75 111.25: A5 [B2 D#4 F#4]
+  m75 111.5: B2 E4 G4 G5
+  m75 111.75: F#5 [B2 E4 G4]
+  m75 112: B2 F#4 A4 E5
+  m75 112.25: F#5 [B2 F#4 A4]
+  m76 112.5: B2 D#4 A4 F#5
+  m76 113: E3 E4 G4 G5
+  m76 113.5: G3 B3 E5 [E3]
+  m77 114: D#3 F#3 B4 B5
+  m77 114.25: A4 [D#3 F#3 B5]
+  m77 114.5: E3 G3 G4 B5
+  m77 114.75: F#4 [E3 G3 B5]
+  m77 115: F#3 A3 E4 B5
+  m77 115.25: F#4 [F#3 A3 B5]
+  m78 115.5: B2 A3 F#4 B5
+  m78 116: B2 G3 G4 E6
+  m78 116.5: B2 E4 [G3 E6]
+  m79 117: B2 D#4 F#4 B5
+  m79 117.25: A2 [D#4 F#4 B5]
+  m79 117.5: G2 E4 G4 B5
+  m79 117.75: F#2 [E4 G4 B5]
+  m79 118: E2 F#4 A4 B5
+  m79 118.25: F#2 [F#4 A4 B5]
+  m80 118.5: F#2 A3 A4 B5   <== the moment
+  m80 119: G2 G3 B4 E6
+  m80 119.5: E2 B3 G4 [E6]
+  m81 120: G2 B3 G4 D6
+  m81 120.5: B2 G3 G5 B5
+  m81 120.75: F#5 [B2 G3 B5]
+  m81 121: G2 B3 G5 D6
+  m81 121.25: B4 [G2 B3]
+  m82 121.5: B2 G4 B4 G5
+  m82 122: E2 B3 G4 [G5]
+  m82 122.25: F#4 [E2 B3 G5]
+  m82 122.5: B2 E4 G4 [G5]
+  m82 122.75: B3 [B2 E4 G5]
+  m83 123: C2 E3 E4 A5
+  m83 123.25: B5 [C2 E3 E4]
+  m83 123.5: A2 C3 E5 C6
+  m83 123.75: D5 [A2 C3 C6]
+  m83 124: C2 C4 C5 E6
+  m83 124.25: A4 [C2 C4]
+  m84 124.5: C3 A3 A4 G5
+  m84 125: D2 A4 C5 F#5
+  m84 125.25: A4 [D2 A4 F#5]
+  m84 125.5: C3 D4 G4 [F#5]
+  m84 125.75: F#4 [C3 D4 F#5]
+  m85 126: G2 D4 B4 D6
+  m85 126.5: B2 G3 G5 B5   (last onset heard by the judging point)

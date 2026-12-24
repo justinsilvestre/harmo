@@ -1,0 +1,28 @@
+K029: openscore-liedercorpus-mahler-gustav-kindertotenlieder-4-oft-denk-ich-sie-sind-nur-ausgegangen, measure 26, time 105 (quarter notes from the start)
+judging point: time 113 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: eb: V7
+key to judge: Eb (E-flat major)
+
+=== openscore-liedercorpus-mahler-gustav-kindertotenlieder-4-oft-denk-ich-sie-sind-nur-ausgegangen around 105
+--- expert (main)
+m24        97.00   eb: i [Ebm]
+m25       103.00   eb: iio6 [Fd]
+m25       104.00   eb: i [Ebm]
+m26       105.00   eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 97: Eb2 Gb4
+  m24 98: Bb2 Bb4 Gb5 [Gb4]
+  m24 99: A4 F5 [Bb2 Gb4]
+  m24 100: Bb2 Bb4 Gb5 [Gb4]
+  m25 101: Eb3 A4 F5
+  m25 102: Bb2 Gb4 Bb4 Gb5
+  m25 103: Ab2 F4 Cb5 Ab5
+  m25 104: Eb4 Bb4 Gb5 [Ab2]
+  m26 105: Bb2 D4 Ab4 F5   <== the moment
+  m26 106: Eb4 Gb4 Eb5 [Bb2]
+  m26 107: F4 D5 [Bb2]
+  m26 109: Bb3 [Bb2 F4 D5]
+  m26 110: Eb5 Cb6 [Bb2]
+  m27 111: Bb2 D5 Bb5 [Bb2]
+  m27 112: Cb5 Ab5 [Bb2]
+  m27 113: C3 Bb4 Gb5 [Bb2]   (last onset heard by the judging point)

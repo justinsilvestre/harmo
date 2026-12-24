@@ -1,0 +1,76 @@
+K057: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-02, measure 27, time 104 (quarter notes from the start)
+judging point: time 112 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio65/v
+key to judge: bb (B-flat minor)
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-02 around 104
+--- expert (main)
+m25        96.00   c: V7 [GMm7]
+m26       100.00   c: VI2 [AbMM7]
+m27       104.00   c: viio65/v [F#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m25 96: G2
+  m25 96.25: B2
+  m25 96.5: D3
+  m25 96.75: F3
+  m25 97: Ab3
+  m25 97.25: F3
+  m25 97.5: E3
+  m25 97.75: F3
+  m25 98: B3
+  m25 98.25: F3
+  m25 98.5: D4
+  m25 98.75: B3
+  m25 99: Ab3
+  m25 99.25: F3
+  m25 99.5: E3
+  m25 99.75: F3
+  m26 100: G2
+  m26 100.25: C3
+  m26 100.5: Eb3
+  m26 100.75: G3
+  m26 101: C4
+  m26 101.25: G3
+  m26 101.5: F#3
+  m26 101.75: G3
+  m26 102: Eb4
+  m26 102.25: C4
+  m26 102.5: G4
+  m26 102.75: Eb4
+  m26 103: C4
+  m26 103.25: Ab3
+  m26 103.5: G3
+  m26 103.75: Ab3
+  m27 104: G2   <== the moment
+  m27 104.25: A2
+  m27 104.5: F#3
+  m27 104.75: C4
+  m27 105: Eb4
+  m27 105.25: C4
+  m27 105.5: B3
+  m27 105.75: C4
+  m27 106: F#4
+  m27 106.25: C4
+  m27 106.5: A4
+  m27 106.75: F#4
+  m27 107: Eb4
+  m27 107.25: C4
+  m27 107.5: B3
+  m27 107.75: C4
+  m28 108: G2
+  m28 108.25: D5 [G2]
+  m28 108.5: C5 [G2]
+  m28 108.75: D5 [G2]
+  m28 109: Eb5 [G2]
+  m28 109.25: C5 [G2]
+  m28 109.5: B4 [G2]
+  m28 109.75: C5 [G2]
+  m28 110: A4 [G2]
+  m28 110.25: C5 [G2]
+  m28 110.5: B4 [G2]
+  m28 110.75: C5 [G2]
+  m28 111: D5 [G2]
+  m28 111.25: B4 [G2]
+  m28 111.5: A4 [G2]
+  m28 111.75: B4 [G2]
+  m29 112: G4 [G2]   (last onset heard by the judging point)

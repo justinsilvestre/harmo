@@ -1,0 +1,55 @@
+K042: piano-sonatas-mozart-wolfgang-amadeus-k332-3, measure 113, time 338.5 (quarter notes from the start)
+judging point: time 346.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: III6 | Bb: V6/vi
+key to judge: g (G minor)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k332-3 around 338.5
+--- expert (main)
+m112      333.00   Bb: I [BbM]
+m112      334.50   Bb: V6 [FM]
+m113      336.00   Bb: IV6 [EbM]
+m113      337.50   Bb: III6 [DM]
+--- expert (DT)
+m112      333.00   Bb: I [BbM]
+m112      334.50   Bb: V6 [FM]
+m113      336.00   Bb: IV6 [EbM]
+m113      337.50   Bb: V6/vi [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m111 330.5: C6
+  m111 330.75: Bb5
+  m111 331: A5
+  m111 331.25: G5
+  m111 331.5: F5
+  m111 331.75: G5
+  m111 332: F5
+  m111 332.25: Eb5
+  m111 332.5: D5
+  m111 332.75: C5
+  m112 333: Bb3 D5
+  m112 333.5: D4
+  m112 334: F4 D5
+  m112 334.5: A3 C5
+  m112 335: C4
+  m112 335.5: F4 C5
+  m113 336: G3 Eb5
+  m113 336.5: Bb3 [Eb5]
+  m113 337: Eb4 [Eb5]
+  m113 337.5: F#3 [Eb5]
+  m113 338: A3 [Eb5]
+  m113 338.5: D4 D5   <== the moment
+  m114 339: G3 Eb5
+  m114 339.5: Bb3
+  m114 340: Eb4 Eb5
+  m114 340.5: F3 D5
+  m114 341: A3
+  m114 341.5: D4 D5
+  m115 342: Eb3 G5
+  m115 342.5: G3 [G5]
+  m115 343: C4 [G5]
+  m115 343.5: D3 [G5]
+  m115 344: F3 [G5]
+  m115 344.5: Bb3 F5
+  m116 345: C3 F5
+  m116 345.5: G3 E5
+  m116 346: Bb3 C5
+  m116 346.5: F3 [C5]   (last onset heard by the judging point)

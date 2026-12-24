@@ -1,0 +1,542 @@
+[
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "time": 286.5,
+  "frame": 2292,
+  "layer": "key",
+  "judged": "bb",
+  "group": "tendency",
+  "name": "K001"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "time": 457.00000000000307,
+  "frame": 3656,
+  "layer": "key",
+  "judged": "C",
+  "group": "defensible",
+  "name": "K002"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 613.5000000000023,
+  "frame": 4908,
+  "layer": "key",
+  "judged": "f",
+  "group": "tendency",
+  "name": "K003"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "time": 926.499999999998,
+  "frame": 7412,
+  "layer": "key",
+  "judged": "c",
+  "group": "tendency",
+  "name": "K004"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-115",
+  "time": 31.0,
+  "frame": 248,
+  "layer": "key",
+  "judged": "f#",
+  "group": "defensible",
+  "name": "K005"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-12-am-meer",
+  "time": 4.0,
+  "frame": 32,
+  "layer": "key",
+  "judged": "c",
+  "group": "tendency",
+  "name": "K006"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-08-und-wusstens-die-blumen",
+  "time": 58.5,
+  "frame": 468,
+  "layer": "key",
+  "judged": "d",
+  "group": "unexplained",
+  "name": "K007"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 119.0,
+  "frame": 952,
+  "layer": "key",
+  "judged": "Db",
+  "group": "unexplained",
+  "name": "K008"
+ },
+ {
+  "piece": "openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-2-the-jungle-flower",
+  "time": 116.0,
+  "frame": 928,
+  "layer": "key",
+  "judged": "Ab",
+  "group": "unexplained",
+  "name": "K009"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k457-1",
+  "time": 144.4999999999999,
+  "frame": 1156,
+  "layer": "key",
+  "judged": "f",
+  "group": "defensible",
+  "name": "K010"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no4-1",
+  "time": 646.0000000000044,
+  "frame": 5168,
+  "layer": "key",
+  "judged": "D",
+  "group": "defensible",
+  "name": "K011"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no3-1",
+  "time": 114.0,
+  "frame": 912,
+  "layer": "key",
+  "judged": "c",
+  "group": "unexplained",
+  "name": "K012"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+  "time": 250.50000000000128,
+  "frame": 2004,
+  "layer": "key",
+  "judged": "F",
+  "group": "defensible",
+  "name": "K013"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-4",
+  "time": 118.5,
+  "frame": 948,
+  "layer": "key",
+  "judged": "G",
+  "group": "defensible",
+  "name": "K014"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op074-2",
+  "time": 240.5000000000007,
+  "frame": 1924,
+  "layer": "key",
+  "judged": "ab",
+  "group": "tendency",
+  "name": "K015"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-061",
+  "time": 54.0,
+  "frame": 432,
+  "layer": "key",
+  "judged": "Bb",
+  "group": "unexplained",
+  "name": "K016"
+ },
+ {
+  "piece": "keyboard-other-chopin-frederic-etudes-op-10-12",
+  "time": 158.0,
+  "frame": 1264,
+  "layer": "key",
+  "judged": "f",
+  "group": "defensible",
+  "name": "K017"
+ },
+ {
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied",
+  "time": 137.0,
+  "frame": 1096,
+  "layer": "key",
+  "judged": "bb",
+  "group": "tendency",
+  "name": "K018"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 475.0,
+  "frame": 3800,
+  "layer": "key",
+  "judged": "F",
+  "group": "unexplained",
+  "name": "K019"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "time": 442.5000000000024,
+  "frame": 3540,
+  "layer": "key",
+  "judged": "c",
+  "group": "unexplained",
+  "name": "K020"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op054-1",
+  "time": 446.5000000000035,
+  "frame": 3572,
+  "layer": "key",
+  "judged": "f",
+  "group": "tendency",
+  "name": "K021"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-3",
+  "time": 0.0,
+  "frame": 0,
+  "layer": "key",
+  "judged": "eb",
+  "group": "unexplained",
+  "name": "K022"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 666.000000000006,
+  "frame": 5328,
+  "layer": "key",
+  "judged": "d",
+  "group": "defensible",
+  "name": "K023"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne",
+  "time": 70.5,
+  "frame": 564,
+  "layer": "key",
+  "judged": "b",
+  "group": "defensible",
+  "name": "K024"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op34",
+  "time": 433.0000000000008,
+  "frame": 3464,
+  "layer": "key",
+  "judged": "Bb",
+  "group": "unexplained",
+  "name": "K025"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-clara-6-lieder-op-13-6-die-stille-lotosblume",
+  "time": 87.00000000000011,
+  "frame": 696,
+  "layer": "key",
+  "judged": "Fb",
+  "group": "defensible",
+  "name": "K026"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-1",
+  "time": 403.5,
+  "frame": 3228,
+  "layer": "key",
+  "judged": "G",
+  "group": "defensible",
+  "name": "K027"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-079",
+  "time": 41.0,
+  "frame": 328,
+  "layer": "key",
+  "judged": "C",
+  "group": "defensible",
+  "name": "K028"
+ },
+ {
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-4-oft-denk-ich-sie-sind-nur-ausgegangen",
+  "time": 105.0,
+  "frame": 840,
+  "layer": "key",
+  "judged": "Eb",
+  "group": "unexplained",
+  "name": "K029"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no2-1",
+  "time": 456.50000000000097,
+  "frame": 3652,
+  "layer": "key",
+  "judged": "a",
+  "group": "unexplained",
+  "name": "K030"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-216",
+  "time": 72.0,
+  "frame": 576,
+  "layer": "key",
+  "judged": "A",
+  "group": "defensible",
+  "name": "K031"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-2",
+  "time": 181.5,
+  "frame": 1452,
+  "layer": "key",
+  "judged": "F",
+  "group": "unexplained",
+  "name": "K032"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-4",
+  "time": 254.50000000000034,
+  "frame": 2036,
+  "layer": "key",
+  "judged": "D",
+  "group": "defensible",
+  "name": "K033"
+ },
+ {
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-2-nun-seh-ich-wohl-warum-so-dunkle-flammen",
+  "time": 287.0,
+  "frame": 2296,
+  "layer": "key",
+  "judged": "c",
+  "group": "tendency",
+  "name": "K034"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "time": 154.0,
+  "frame": 1232,
+  "layer": "key",
+  "judged": "C",
+  "group": "defensible",
+  "name": "K035"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+  "time": 474.5,
+  "frame": 3796,
+  "layer": "key",
+  "judged": "f",
+  "group": "tendency",
+  "name": "K036"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-17",
+  "time": 146.0,
+  "frame": 1168,
+  "layer": "key",
+  "judged": "g",
+  "group": "unexplained",
+  "name": "K037"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 354.5,
+  "frame": 2836,
+  "layer": "key",
+  "judged": "c",
+  "group": "tendency",
+  "name": "K038"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum",
+  "time": 143.0,
+  "frame": 1144,
+  "layer": "key",
+  "judged": "E",
+  "group": "unexplained",
+  "name": "K039"
+ },
+ {
+  "piece": "openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake",
+  "time": 70.0,
+  "frame": 560,
+  "layer": "key",
+  "judged": "c",
+  "group": "tendency",
+  "name": "K040"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-3",
+  "time": 29.5,
+  "frame": 236,
+  "layer": "key",
+  "judged": "B",
+  "group": "unexplained",
+  "name": "K041"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+  "time": 338.5,
+  "frame": 2708,
+  "layer": "key",
+  "judged": "g",
+  "group": "defensible",
+  "name": "K042"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-1",
+  "time": 81.0,
+  "frame": 648,
+  "layer": "key",
+  "judged": "c",
+  "group": "tendency",
+  "name": "K043"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 660.5000000000007,
+  "frame": 5284,
+  "layer": "key",
+  "judged": "F",
+  "group": "unexplained",
+  "name": "K044"
+ },
+ {
+  "piece": "openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-1-sehnsucht-nach-dem-vaterlande",
+  "time": 45.5,
+  "frame": 364,
+  "layer": "key",
+  "judged": "eb",
+  "group": "tendency",
+  "name": "K045"
+ },
+ {
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-6-too-late-for-love",
+  "time": 111.5,
+  "frame": 892,
+  "layer": "key",
+  "judged": "g",
+  "group": "defensible",
+  "name": "K046"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k545-3",
+  "time": 71.25,
+  "frame": 570,
+  "layer": "key",
+  "judged": "C",
+  "group": "defensible",
+  "name": "K047"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+  "time": 805.0,
+  "frame": 6440,
+  "layer": "key",
+  "judged": "d",
+  "group": "tendency",
+  "name": "K048"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 276.0,
+  "frame": 2208,
+  "layer": "key",
+  "judged": "f",
+  "group": "tendency",
+  "name": "K049"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-116",
+  "time": 41.0,
+  "frame": 328,
+  "layer": "key",
+  "judged": "D",
+  "group": "unexplained",
+  "name": "K050"
+ },
+ {
+  "piece": "openscore-liedercorpus-brahms-johannes-7-lieder-op-48-3-liebesklage-des-madchens",
+  "time": 129.5,
+  "frame": 1036,
+  "layer": "key",
+  "judged": "b",
+  "group": "tendency",
+  "name": "K051"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-5",
+  "time": 793.0,
+  "frame": 6344,
+  "layer": "key",
+  "judged": "e",
+  "group": "tendency",
+  "name": "K052"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-05-ich-will-meine-seele-tauchen",
+  "time": 24.75,
+  "frame": 198,
+  "layer": "key",
+  "judged": "D",
+  "group": "defensible",
+  "name": "K053"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k354",
+  "time": 375.4999999999976,
+  "frame": 3004,
+  "layer": "key",
+  "judged": "eb",
+  "group": "tendency",
+  "name": "K054"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 547.9875000000102,
+  "frame": 4384,
+  "layer": "key",
+  "judged": "c#",
+  "group": "defensible",
+  "name": "K055"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op090-1",
+  "time": 726.0000000000002,
+  "frame": 5808,
+  "layer": "key",
+  "judged": "G",
+  "group": "unexplained",
+  "name": "K056"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-02",
+  "time": 104.0,
+  "frame": 832,
+  "layer": "key",
+  "judged": "bb",
+  "group": "unexplained",
+  "name": "K057"
+ },
+ {
+  "piece": "textbooks-reger-max-modulation-90",
+  "time": 3.0,
+  "frame": 24,
+  "layer": "key",
+  "judged": "D",
+  "group": "unexplained",
+  "name": "K058"
+ },
+ {
+  "piece": "openscore-liedercorpus-chaminade-cecile-berceuse",
+  "time": 65.0,
+  "frame": 520,
+  "layer": "key",
+  "judged": "g",
+  "group": "tendency",
+  "name": "K059"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op078-1",
+  "time": 324.7500000000001,
+  "frame": 2598,
+  "layer": "key",
+  "judged": "f#",
+  "group": "tendency",
+  "name": "K060"
+ }
+]

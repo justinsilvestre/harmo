@@ -1,0 +1,62 @@
+C021: piano-sonatas-mozart-wolfgang-amadeus-k533-3, measure 128, time 508.25 (quarter notes from the start)
+judging point: time 516.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V2
+chord to judge: C M (C major triad, root position)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-3 around 508.25
+--- expert (main)
+m126      501.00   F: V [CM]
+m127      504.00   F: I6 [FM]
+m127      506.00   F: I [FM]
+m128      508.00   F: V2 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m126 501: E4 C5 [C4]
+  m126 501.75: D4 [C4 C5]
+  m126 502: E4 [C4 C5]
+  m126 502.25: C#5 [C4 E4]
+  m126 502.5: D5 [C4 E4]
+  m126 502.75: C5 [C4 E4]
+  m126 503: Bb4
+  m126 503.5: A4
+  m126 503.75: G4
+  m127 504: A3 F4
+  m127 504.5: G4 [A3]
+  m127 504.75: A4 [A3]
+  m127 505: C4 Bb4
+  m127 505.25: C5 [C4]
+  m127 505.5: D5 [C4]
+  m127 505.75: E5 [C4]
+  m127 506: F3 F5
+  m127 506.25: G5 [F3]
+  m127 506.5: A5 [F3]
+  m127 506.75: Bb5 [F3]
+  m127 507: C4 C6
+  m127 507.5: A5 [C4]
+  m128 508: Bb3 G5
+  m128 508.25: A5 [Bb3]   <== the moment
+  m128 508.5: Bb5 [Bb3]
+  m128 508.75: G5 [Bb3]
+  m128 509: C4 E5
+  m128 509.25: F5 [C4]
+  m128 509.5: G5 [C4]
+  m128 509.75: E5 [C4]
+  m128 510: A3 F5
+  m128 510.25: C6 [A3]
+  m128 510.5: B5 [A3]
+  m128 510.75: C6 [A3]
+  m128 511: C4 C6
+  m128 511.5: Bb5 [C4]
+  m128 511.75: A5 [C4]
+  m129 512: Bb3 G5
+  m129 512.25: A5 [Bb3]
+  m129 512.5: Bb5 [Bb3]
+  m129 512.75: G5 [Bb3]
+  m129 513: C4 E5
+  m129 513.25: F5 [C4]
+  m129 513.5: G5 [C4]
+  m129 513.75: E5 [C4]
+  m129 514: A3 F5
+  m129 514.5: A4 A5 [A3]
+  m129 515: F3 C4 [A4 A5]
+  m129 515.5: C5 C6 [F3 C4]
+  m130 516: G3 C4 [C5 C6]   (last onset heard by the judging point)

@@ -1,0 +1,51 @@
+K026: openscore-liedercorpus-schumann-clara-6-lieder-op-13-6-die-stille-lotosblume, measure 30, time 87 (quarter notes from the start)
+judging point: time 95 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Cb: I
+key to judge: Fb (F-flat major)
+
+=== openscore-liedercorpus-schumann-clara-6-lieder-op-13-6-die-stille-lotosblume around 87
+--- expert (main)
+m27        80.00   Gb: V [DbM]
+m28        81.00   Fb: vi [Dbm]
+m28        83.00   Fb: I [FbM]
+m29        84.00   Fb: V? [Cbother]
+m29        86.00   Fb: V [CbM]
+m30        87.00   Cb: I [CbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 79.5: Db3 Ab3 Gb4 Ab4 Db5 [Db5]
+  m27 80: Db3 Ab3 F4 Ab4 Db5
+  m27 80.5: Db3 Ab3 F4 Ab4 Db5
+  m28 81: Db2 Ab4
+  m28 81.3333: Db3 Ab3 Db4 Fb4 Ab4 [Ab4]
+  m28 81.6667: Db3 Ab3 Db4 Fb4 Ab4 [Ab4]
+  m28 82: Db3 Ab3 Db4 Fb4 Ab4 [Ab4]
+  m28 82.5: Db3 Ab3 Db4 Fb4 Ab4
+  m28 83: Fb2 Ab4
+  m28 83.5: Cb3 Ab3 Cb4 Fb4 Ab4
+  m29 84: Cb2 Cb5
+  m29 84.3333: Cb3 Gb3 Fb4 Gb4 Cb5 [Cb5]
+  m29 84.6667: Cb3 Gb3 Fb4 Gb4 Cb5 [Cb5]
+  m29 85: Cb3 Gb3 Fb4 Gb4 Cb5 [Cb5]
+  m29 85.5: Cb3 Gb3 Fb4 Gb4 Cb5 [Cb5]
+  m29 86: Cb3 Gb3 Eb4 Gb4 Cb5
+  m29 86.5: Cb3 Gb3 Eb4 Gb4 Cb5
+  m30 87: Cb3 Gb4   <== the moment
+  m30 87.3333: Cb4 Eb4 Gb4 Cb5 Eb5 [Gb4]
+  m30 87.6667: Cb4 Eb4 Gb4 Cb5 Eb5 [Gb4]
+  m30 88: Cb4 Eb4 Gb4 Cb5 Eb5 [Gb4]
+  m30 88.5: Cb4 Eb4 Gb4 Cb5 Eb5
+  m30 89: Bb3 Db4 Gb4 Bb4 Db5
+  m30 89.5: Db4 Fb4 Gb4 Db5 Fb5
+  m31 90: Cb3 Gb4
+  m31 90.3333: Cb4 Eb4 Gb4 Cb5 Eb5 [Gb4]
+  m31 90.6667: Cb4 Eb4 Gb4 Cb5 Eb5 [Gb4]
+  m31 91: Cb4 Eb4 Gb4 Cb5 Eb5
+  m31 91.5: Eb4 Gb4 Eb5 Gb5 [Gb4]
+  m31 92: Db4 Fb4 Gb4 Db5 Fb5
+  m31 92.5: Fb4 Gb4 Ab4 Fb5 Ab5
+  m32 93: Cb3 Gb4
+  m32 93.3333: Eb4 Gb4 Eb5 Gb5 [Gb4]
+  m32 93.6667: Eb4 Gb4 Eb5 Gb5 [Gb4]
+  m32 94: Eb4 Gb4 Eb5 Gb5 [Gb4]
+  m32 94.5: Eb4 Gb4 Eb5 Gb5
+  m32 95: Db4 Fb4 Gb4 Db5 Fb5   (last onset heard by the judging point)

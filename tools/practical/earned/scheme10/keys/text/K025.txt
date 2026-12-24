@@ -1,0 +1,81 @@
+K025: variations-and-grounds-beethoven-ludwig-van-op34, measure 162, time 433 (quarter notes from the start)
+judging point: time 441 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7 | F: V7
+key to judge: Bb (B-flat major)
+
+=== variations-and-grounds-beethoven-ludwig-van-op34 around 433
+--- expert (main)
+m161      427.50   F: I [FM]
+m161      429.00   F: IV [BbM]
+m162      430.50   F: I6 [FM]
+m162      432.00   F: V7 [CMm7]
+--- expert (B)
+m161      427.50   F: I [FM]
+m161      429.00   F: IV [BbM]
+m162      430.50   F: I6 [FM]
+m162      432.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m160 425.25: C4 C5 C6
+  m160 425.5: C3 Bb4 Bb5
+  m160 425.75: C4 A4 A5
+  m160 426: G3 Bb3 C5 C6
+  m160 426.25: C4 Bb4 Bb5
+  m160 426.5: C3 A4 A5
+  m160 426.75: C4 G4 G5
+  m160 427: G3 Bb3 F4 F5
+  m160 427.25: C4 E4 E5
+  m161 427.5: F3 F4 F5
+  m161 427.75: C4 [F4 F5]
+  m161 428: A3
+  m161 428.25: C4
+  m161 428.5: F3 F4 F5
+  m161 428.75: C4 [F4 F5]
+  m161 429: Bb2 F5 F6
+  m161 429.25: D4 [F5 F6]
+  m161 429.5: Bb3 [F5 F6]
+  m161 429.75: D4 [F5 F6]
+  m161 430: F3 D5 D6
+  m161 430.25: D4 [D5 D6]
+  m162 430.5: A2 C5 C6
+  m162 430.75: C4 [C5 C6]
+  m162 431: A3 [C5 C6]
+  m162 431.25: C4 [C5 C6]
+  m162 431.5: F3 A4 A5
+  m162 431.75: C4 [A4 A5]
+  m162 432: C3 G4 G5
+  m162 432.25: C4 [G4 G5]
+  m162 432.5: E3 [G4 G5]
+  m162 432.75: C4 A4 A5
+  m162 433: G3 Bb4 Bb5   <== the moment
+  m162 433.25: C4 [Bb4 Bb5]
+  m163 433.5: F2 A4 A5
+  m163 433.75: C4 [A4 A5]
+  m163 434: F3 F4 F5
+  m163 434.25: C4 [F4 F5]
+  m163 434.5: A3 F5 F6
+  m163 434.75: C4 [F5 F6]
+  m163 435: Bb2 F5 F6
+  m163 435.25: D4 [F5 F6]
+  m163 435.5: Bb3 [F5 F6]
+  m163 435.75: D4 [F5 F6]
+  m163 436: F3 D5 D6
+  m163 436.25: D4 [D5 D6]
+  m164 436.5: A2 C5 C6
+  m164 436.75: C4 [C5 C6]
+  m164 437: A3 [C5 C6]
+  m164 437.25: C4 [C5 C6]
+  m164 437.5: F3 A4 A5
+  m164 437.75: C4 [A4 A5]
+  m164 438: C3 G4 G5
+  m164 438.25: C4 [G4 G5]
+  m164 438.5: G3 C5 C6
+  m164 438.75: C4 [C5 C6]
+  m164 439: Bb3 E4 E5
+  m164 439.25: C4 [E4 E5]
+  m165 439.5: F2 F4 F5
+  m165 439.75: C4 [F4 F5]
+  m165 440: A3 [F4 F5]
+  m165 440.25: C4 [F4 F5]
+  m165 440.5: F3 F4 F5
+  m165 440.75: C4 [F4 F5]
+  m165 441: Bb2 F5 F6   (last onset heard by the judging point)

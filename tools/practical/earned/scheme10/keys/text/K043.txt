@@ -1,0 +1,13 @@
+K043: quartets-beethoven-ludwig-van-op059-no3-1, measure 26, time 81 (quarter notes from the start)
+judging point: time 89 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio7
+key to judge: c (C minor)
+
+=== quartets-beethoven-ludwig-van-op059-no3-1 around 81
+--- expert (main)
+m26        75.00   C: viio7 [Bdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m26 75: B2 Ab3 D4 F4   <== the moment, at time 81, while these notes sound
+  m29 84: G3 [B2 D4 F4]
+  mX1 86: C3 G3 C4 E4
+  m30 87: G2 G3 B3 D4 F4   (last onset heard by the judging point)

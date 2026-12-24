@@ -1,0 +1,147 @@
+K053: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-05-ich-will-meine-seele-tauchen, measure 13, time 24.75 (quarter notes from the start)
+judging point: time 32.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: b: iiø7/III
+key to judge: D (D major)
+
+=== openscore-liedercorpus-schumann-robert-dichterliebe-op-48-05-ich-will-meine-seele-tauchen around 24.75
+--- expert (main)
+m9         17.25   b: V7 [F#Mm7]
+m10        18.25   b: i [Bm]
+m10        19.25   b: i6 [Bm]
+m11        20.25   b: iiø7 [C#dm7]
+m11        21.25   b: V7 [F#Mm7]
+m12        22.25   b: i [Bm]
+m12        23.25   b: i6 [Bm]
+m13        24.25   b: iiø7/III [Edm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 16.75: C#3 B4 E5
+  m9 16.875: B3 [C#3 B4 E5]
+  m9 17: E4 [C#3 B4 E5]
+  m9 17.125: G4 [C#3 B4 E5]
+  m9 17.25: F#3 A#4 C#5
+  m9 17.375: A#3 [F#3 A#4 C#5]
+  m9 17.5: E4 [F#3 A#4 C#5]
+  m9 17.625: F#4 [F#3 A#4 C#5]
+  m9 17.75: F#3 B4 C#5
+  m9 17.875: A#3 [F#3 B4 C#5]
+  m9 18: E4 C#5 [F#3 C#5]
+  m9 18.125: F#4 [F#3 C#5]
+  m10 18.25: B2 D5
+  m10 18.375: B3 [B2 D5]
+  m10 18.5: D4 [B2 D5]
+  m10 18.625: F#4 [B2 D5]
+  m10 18.75: B2 D5 [D5]
+  m10 18.875: B3 [B2 D5]
+  m10 19: D4 [B2 D5]
+  m10 19.125: F#4 [B2 D5]
+  m10 19.25: D3 B4
+  m10 19.375: B3 [D3 B4]
+  m10 19.5: D4 [D3 B4]
+  m10 19.625: F#4 [D3 B4]
+  m10 19.75: D3 B4
+  m10 19.875: B3 [D3 B4]
+  m10 20: D4 B4 [D3 B4]
+  m10 20.125: F#4 [D3 B4]
+  m11 20.25: C#3 B4 E5
+  m11 20.375: B3 [C#3 B4 E5]
+  m11 20.5: E4 [C#3 B4 E5]
+  m11 20.625: G4 [C#3 B4 E5]
+  m11 20.75: C#3 E5 [B4]
+  m11 20.875: B3 [C#3 B4 E5]
+  m11 21: E4 B4 [C#3 E5]
+  m11 21.125: G4 [C#3 B4 E5]
+  m11 21.25: F#3 A#4 C#5
+  m11 21.375: A#3 [F#3 A#4 C#5]
+  m11 21.5: E4 [F#3 A#4 C#5]
+  m11 21.625: F#4 [F#3 A#4 C#5]
+  m11 21.75: F#3 B4 C#5
+  m11 21.875: A#3 [F#3 B4 C#5]
+  m11 22: E4 C#5 [F#3 C#5]
+  m11 22.125: F#4 [F#3 C#5]
+  m12 22.25: B2 D5
+  m12 22.375: B3 [B2 D5]
+  m12 22.5: D4 [B2 D5]
+  m12 22.625: F#4 [B2 D5]
+  m12 22.75: B2 D5 [D5]
+  m12 22.875: B3 [B2 D5]
+  m12 23: D4 [B2 D5]
+  m12 23.125: F#4 [B2 D5]
+  m12 23.25: D3 B4
+  m12 23.375: B3 [D3 B4]
+  m12 23.5: D4 [D3 B4]
+  m12 23.625: F#4 [D3 B4]
+  m12 23.75: D3 B4 D5
+  m12 23.875: B3 [D3 B4 D5]
+  m12 24: D4 [D3 B4 D5]
+  m12 24.125: F#4 [D3 B4 D5]
+  m13 24.25: E3 D5 G5
+  m13 24.375: D4 [E3 D5 G5]
+  m13 24.5: G4 [E3 D5 G5]
+  m13 24.625: Bb4 [E3 D5 G5]
+  m13 24.75: E3 G5 [D5]   <== the moment
+  m13 24.875: D4 [E3 D5 G5]
+  m13 25: G4 D5 [E3 G5]
+  m13 25.125: Bb4 [E3 D5 G5]
+  m13 25.25: A3 C#5 E5
+  m13 25.375: C#4 [A3 C#5 E5]
+  m13 25.5: G4 [A3 C#5 E5]
+  m13 25.625: A4 [A3 C#5 E5]
+  m13 25.75: A3 D5 E5
+  m13 25.875: C#4 [A3 D5 E5]
+  m13 26: G4 E5 [A3 E5]
+  m13 26.125: A4 [A3 E5]
+  m14 26.25: D3 F#5
+  m14 26.375: C#4 [D3 F#5]
+  m14 26.5: F#4 [D3 F#5]
+  m14 26.625: A4 [D3 F#5]
+  m14 26.75: D3 F#5 [F#5]
+  m14 26.875: C#4 [D3 F#5]
+  m14 27: F#4 [D3 F#5]
+  m14 27.125: A4 [D3 F#5]
+  m14 27.25: G3 D5
+  m14 27.375: B3 [G3 D5]
+  m14 27.5: D4 [G3 D5]
+  m14 27.625: F#4 [G3 D5]
+  m14 27.75: G3 D5
+  m14 27.875: B3 [G3 D5]
+  m14 28: D4 [G3 D5]
+  m14 28.125: F#4 [G3 D5]
+  m15 28.25: C#3 E5
+  m15 28.375: B3 [C#3 E5]
+  m15 28.5: E4 [C#3 E5]
+  m15 28.5833: E5 [C#3 E4 E5]
+  m15 28.625: A#3 G4 [C#3 E5]
+  m15 28.75: D3 D5 [G4 E5]
+  m15 28.875: B3 [D3 G4 D5 E5]
+  m15 28.9167: D5 [D3 B3 G4 D5]
+  m15 29: D4 [D3 D5]
+  m15 29.125: F#4 [D3 D5]
+  m15 29.25: E3 C#5
+  m15 29.375: G3 [E3 C#5]
+  m15 29.5: C#4 [E3 C#5]
+  m15 29.625: E4 [E3 C#5]
+  m15 29.75: F#3 A#4 [C#5]
+  m15 29.875: A#3 [F#3 A#4 C#5]
+  m15 30: C#4 A#4 [F#3 A#4]
+  m15 30.125: E4 [F#3 A#4]
+  m16 30.25: B2 B4
+  m16 30.375: F#3 [B2 B4]
+  m16 30.5: B3 [B2 B4]
+  m16 30.625: D4 [B2 B4]
+  m16 30.75: D3 [B4]
+  m16 30.875: F#3 [D3 B4]
+  m16 31: B3 [D3 B4]
+  m16 31.125: D4 [D3 B4]
+  m16 31.25: C#3 [B4]
+  m16 31.375: F#3 [C#3 B4]
+  m16 31.5: B3 [C#3 B4]
+  m16 31.625: D4 [C#3 B4]
+  m16 31.75: B2 F#4
+  m16 31.875: F#3 [B2 F#4]
+  m16 32: B3 [B2 F#4]
+  m16 32.125: D4 [B2 F#4]
+  m17 32.25: A#2 [F#4]
+  m17 32.375: F#3 [A#2 F#4]
+  m17 32.5: C#4 [A#2 F#4]
+  m17 32.625: E4 [A#2 F#4]
+  m17 32.75: A2 C5   (last onset heard by the judging point)
