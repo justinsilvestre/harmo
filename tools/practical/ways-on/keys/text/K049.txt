@@ -1,0 +1,35 @@
+K049: early-choral-monteverdi-claudio-madrigals-book-4-13, measure 80, time 319 (quarter notes from the start)
+judging point: time 327 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: iv
+key to judge: Bb (B-flat major)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-13 around 319
+--- expert (main)
+m78       311.00   g: iv6 [Cm]
+m79       312.00   g: v [Dm]
+m79       314.00   g: III6 [BbM]
+m80       316.00   g: iv [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m78 311: C4 Eb4 [Eb3]
+  m79 312: D3 D4 F4
+  m79 313.5: C4 Eb4 [D3]
+  m79 314: Bb3 D4 [D3]
+  m79 314.5: C4 Eb4 [D3]
+  m79 315: D4 F4 [D3]
+  m79 315.5: Bb3 D4 [D3]
+  m80 316: C3 C4 Eb4 C5
+  m80 316.5: C5 D5 [C3 C4 Eb4]
+  m80 317: C5 Eb5 [C3 C4 Eb4]
+  m80 318: C5 Eb5 [C3 Eb4]
+  m80 319: A4 C5 [C3 Eb4]   <== the moment
+  m81 320: Bb2 D4 F4 Bb4 D5
+  m81 321.5: A4 C5 [Bb2 D4 F4]
+  m81 322: Bb3 G4 Bb4 [Bb2 D4]
+  m81 322.5: A4 C5 [Bb2 Bb3 D4]
+  m81 323: Bb4 D5 [Bb2 Bb3 D4]
+  m81 323.5: G4 Bb4 [Bb2 Bb3 D4]
+  m82 324: F3 A3 C4 A4 C5
+  m82 325.5: Bb3 G4 Bb4 [F3 C4]
+  m82 326: C4 F4 A4 [F3 C4]
+  m82 326.5: G4 Bb4 [F3 C4]
+  m82 327: A4 C5 [F3 C4]   (last onset heard by the judging point)

@@ -1,0 +1,80 @@
+U057: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 183, time 365.375 (quarter notes from the start)
+judging point: time 373.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I6 | A: I6
+chord to judge: V65/IV in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 365.375
+--- expert (main)
+m179      357.99   A: IV [DM]
+m180      358.99   A: V7 [EMm7]
+m180      359.49   A: I [AM]
+mX18      359.99   A: I64 [AM]
+m181      360.99   A: V7 [EMm7]
+m181      361.99   A: I64 [AM]
+m182      362.99   A: V [EM]
+m182      363.99   A: V2 [EMm7]
+m183      364.99   A: I6 [AM]
+--- expert (B)
+m179      357.99   A: IV [DM]
+m180      358.99   A: V7 [EMm7]
+m180      359.49   A: I [AM]
+mX18      359.99   A: V [EM]
+m181      360.99   A: V7 [EMm7]
+m181      361.99   A: I64 [AM]
+m182      362.99   A: V [EM]
+m182      363.99   A: V2 [EMm7]
+m183      364.99   A: I6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m179 357.488: F#2 [A3 C#4]
+  m179 357.988: A3 F#4
+  m179 358.488: D2 [A3 F#4]
+  m180 358.988: E2 D3 G#3
+  m180 359.488: A1 C#3 A3
+  mX18 359.988: C#5 E5
+  mX18 360.488: E2 E4
+  mX18 360.613: D#2 [E4]
+  mX18 360.738: E2 [E4]
+  mX18 360.863: D#2 [E4]
+  m181 360.988: E2 B4 D5
+  m181 361.488: E3 E4
+  m181 361.613: D#3 [E4]
+  m181 361.738: E3 [E4]
+  m181 361.863: D#3 [E4]
+  m181 361.988: E3 A4 C#5
+  m181 362.488: E4 E5
+  m181 362.613: D#5 [E4]
+  m181 362.738: E5 [E4]
+  m181 362.863: D#5 [E4]
+  m182 362.988: G#4 B4 E5
+  m182 363.488: E4 E6
+  m182 363.613: D#6 [E4]
+  m182 363.738: E6 [E4]
+  m182 363.863: D#6 [E4]
+  m182 363.988: D4 G#4 E6
+  m182 364.488: E4
+  m183 364.988: C#4 A4   <== the moment, at time 365.375, while these notes sound
+  m183 365.488: A3 [C#4 A4]
+  m183 365.988: G#3 [A3 C#4 A4]
+  m183 366.488: G3 D4 [A3 A4]
+  m184 366.988: F#3 [A3 D4 A4]
+  m184 367.488: G#4 [F#3 A3 D4]
+  m184 367.988: F3 A3 D#4 A4
+  m184 368.488: B4 [F3 A3 D#4]
+  m185 368.988: E3 B3 G#4
+  m185 369.488: E4 [E3 B3]
+  m185 369.988: C#5 E5
+  m185 370.488: E2 E4
+  m185 370.613: D#2 [E4]
+  m185 370.738: E2 [E4]
+  m185 370.863: D#2 [E4]
+  m186 370.988: E2 B4 D5
+  m186 371.488: E3 E4
+  m186 371.613: D#3 [E4]
+  m186 371.738: E3 [E4]
+  m186 371.863: D#3 [E4]
+  m186 371.988: E3 A4 C#5
+  m186 372.488: E4 E5
+  m186 372.613: D#5 [E4]
+  m186 372.738: E5 [E4]
+  m186 372.863: D#5 [E4]
+  m187 372.988: G#4 B4 E5   (last onset heard by the judging point)

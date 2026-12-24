@@ -1,0 +1,163 @@
+[
+ {
+  "name": "W070",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "F minor notes over the held C are heard after a full bar of C minor, and go on to B-D-F-Ab over C and back to C minor; E natural is only a neighbour of F, so F minor is never a key."
+ },
+ {
+  "name": "W071",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The G chord is the goal of Am-D-G and starts the theme in octaves, so it is I in G; the F#-A#-C# and B minor that follow allow a VI in B minor pivot only in retrospect."
+ },
+ {
+  "name": "W072",
+  "verdict": "same",
+  "difference": "same chord and tonic, key called major instead of minor",
+  "confidence": "medium",
+  "reason": "G-B-D on the tonic G after D major and G minor: both labels name the major tonic chord on G, one as a raised third in minor and one as major, and C major follows."
+ },
+ {
+  "name": "W073",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "The bar is E-G#-B with D6 before and D5 after, a plain E7 going to A; C# appears only as an ornamental neighbour of D, so there is no C# minor seventh chord."
+ },
+ {
+  "name": "W074",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "A major arrives through F#m-Bm-E7 and continues with G#, F#, C# and B; nothing suggests D minor."
+ },
+ {
+  "name": "W075",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "G-B-D stands between D major chords with F# and C# and moves to D and A7; F major is nowhere in the passage."
+ },
+ {
+  "name": "W076",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "A follows E7 and alternates with E7 (G#, D) throughout, so it is the tonic of A; there is no G natural or move to D."
+ },
+ {
+  "name": "W077",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G3 is a passing note in a rising scale from F2, over a held F after an F major arpeggio; Eb and Bb follow, so it is still V in Bb and not a G minor seventh."
+ },
+ {
+  "name": "W078",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "Bb-D-F-Ab is held for many bars and leads to Eb over G at the end, a dominant seventh in Eb; no C, E natural or F minor chord supports F minor."
+ },
+ {
+  "name": "W079",
+  "verdict": "less usual",
+  "difference": "same chord and tonic, key called major instead of minor",
+  "confidence": "medium",
+  "reason": "G-Bb-D follows a cadence in a passage full of Bb and Eb, and Eb major comes next; the tonic and chord are right but calling the key G major with a borrowed tonic goes against the setting."
+ },
+ {
+  "name": "W080",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "C major comes after C/E and B diminished over D, and leads to G, A minor and a C cadence with B naturals; D minor has no C# or tonic here."
+ },
+ {
+  "name": "W081",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "B minor comes just before, and E#-G#-B-D to F#-A#-C# makes a standard half cadence in B minor; the F# minor with E# that follows equally supports the expert's major tonic of F#."
+ },
+ {
+  "name": "W082",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The octave line A-B-C-C# leads up to D as it did in the bar before, with F and G naturals around it; A works as the dominant of D minor and is never a major key of its own."
+ },
+ {
+  "name": "W083",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "The notes struck are E3, E4 and G4; the D minor chord over F has ended at this onset, so iv6 does not fit."
+ },
+ {
+  "name": "W084",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "The bar is F#, A, C and D in broken figures, a D7 going to G; the B is a passing note in the moving bass line, so there is no B minor chord."
+ },
+ {
+  "name": "W085",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "low",
+  "reason": "The opening Bb chord is naturally taken as a tonic, but the phrase soon brings E naturals and C chords and cadences on F, so hearing the whole phrase in F from IV is also tenable."
+ },
+ {
+  "name": "W086",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A-C#-E follows D major and G minor and resolves to D major with F#, a dominant in D; the F major chords come only afterwards as a new start."
+ },
+ {
+  "name": "W087",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "F major is confirmed by the cadences with C-E-G on both sides (Bb, B diminished colour, F64, C, F); there is no C# or D minor chord."
+ },
+ {
+  "name": "W088",
+  "verdict": "less usual",
+  "difference": "same chord and tonic, key called minor instead of major",
+  "confidence": "medium",
+  "reason": "F-A-C is the goal of a cadence in F major with A natural; Ab arrives only two bars later, so F minor with a raised third is a hearing back from what follows."
+ },
+ {
+  "name": "W089",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "Bb-D-F-Ab with Eb and Cb struck against it leads to Eb-Gb over Bb, so it is the dominant of Eb minor; the Cb and Gb rule out F minor."
+ },
+ {
+  "name": "W090",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "Eb is held in the bass throughout, with Ab and D-F-Ab chords returning to Eb-G-Bb; there is no B natural or C minor chord."
+ },
+ {
+  "name": "W091",
+  "verdict": "less usual",
+  "difference": "same chord, seventh left out and another inversion",
+  "confidence": "medium",
+  "reason": "G# and E are held while the bass starts on D and sounds D again at the moment before going down to C; the root is right, but the D is the seventh in the bass and leads to A minor over C."
+ },
+ {
+  "name": "W092",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "B-D-F# is approached by A# and followed by A# and E# to an F# major cadence, so B minor is the clear key; vi in D is possible only because D major came just before."
+ }
+]

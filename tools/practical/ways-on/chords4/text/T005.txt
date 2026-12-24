@@ -1,0 +1,35 @@
+T005: piano-sonatas-beethoven-ludwig-van-op101-1, measure 100, time 297.875 (quarter notes from the start)
+judging point: time 305.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I6
+chord to judge: I65 in A (A major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op101-1 around 297.875
+--- expert (main)
+m97       290.50   A: V [EM]
+m99       294.00   A: viiø7/V [D#dm7]
+m99       295.50   A: V2 [EMm7]
+m100      297.00   A: I6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m97 290.5: E2 E3 G#3 B3 E4
+  m98 291.5: A3
+  m98 292: G#3
+  m98 292.5: A3
+  m98 293: B3
+  m98 293.5: C#4
+  m99 294: D#3
+  m99 295.5: D3 E3 B3
+  m99 296: A3 [D3 E3]
+  m99 296.5: G#3 [D3 E3]
+  m100 297: C#3 E3 E4   <== the moment, at time 297.875, while these notes sound
+  m100 298.5: B2 E3 B4 D5 E5
+  m100 299: A4 C#5 E5 [B2 E3]
+  m100 299.5: G#4 B4 E5 [B2 E3]
+  m101 300: A2 E3 C#5 E5 A5
+  m101 300.5: B5 [A2 E3 C#5 E5]
+  m101 301: A5 C#6 E6 [A2 E3]
+  m101 301.5: E2 E3 B5 D6 E6
+  m101 302: F#6 [E2 E3 B5 D6]
+  m101 302.5: E2 B5 D6 G#6
+  m102 303: A1 B5 D6 G#6 [E2]
+  m102 304: E2 [A1 B5 D6 G#6]
+  m102 304.5: A1 E2 A2 A5 C#6 A6   (last onset heard by the judging point)

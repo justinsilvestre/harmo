@@ -1,0 +1,70 @@
+W065: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 337, time 1010.88 (quarter notes from the start)
+judging point: time 1018.88 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+chord to judge: I in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 1010.88
+--- expert (main)
+m335     1003.00   F: I [FM]
+m335     1005.00   F: V [CM]
+m336     1006.00   F: I [FM]
+m337     1009.00   F: V [CM]
+--- expert (B)
+m335     1003.00   F: I [FM]
+m335     1005.00   F: V [CM]
+m336     1006.00   F: I [FM]
+m337     1009.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m335 1003: F2 A3 F4
+  m335 1004: F3
+  m335 1005: C4
+  m335 1005.75: B3
+  m335 1005.88: C4
+  m336 1006: F4
+  m336 1007: F2
+  m336 1007.75: A2
+  m336 1007.88: C3
+  m336 1008: F3
+  m336 1008.25: A3 [F3]
+  m336 1008.38: C4 [F3]
+  m336 1008.5: F4
+  m336 1008.62: C4
+  m336 1008.75: A4
+  m336 1008.88: F4
+  m337 1009: G4
+  m337 1010: C2
+  m337 1010.75: E2   <== the moment, at time 1010.88, while these notes sound
+  m337 1010.88: G2
+  m337 1011: C3
+  m337 1011.25: C4 [C3]
+  m337 1011.38: E4 [C3]
+  m337 1011.5: G4
+  m337 1011.62: E4
+  m337 1011.75: Bb4
+  m337 1011.88: G4
+  m338 1012: F3 Bb4
+  m338 1012.25: A4 [F3]
+  m338 1012.5: G#4 [F3]
+  m338 1012.75: A4 [F3]
+  m338 1013: D3 G4
+  m338 1013.25: F4 [D3]
+  m338 1013.5: E4 [D3]
+  m338 1013.75: F4 [D3]
+  m338 1014: Bb2 G3 E4
+  m338 1014.12: D4 [Bb2 G3]
+  m338 1014.25: E4 [Bb2 G3]
+  m338 1014.38: F#4 [Bb2 G3]
+  m338 1014.5: G4 [Bb2 G3]
+  m338 1014.62: A4 [Bb2 G3]
+  m338 1014.75: C5 [Bb2 G3]
+  m338 1014.88: Bb4 [Bb2 G3]
+  m339 1015: C3 F3 A4
+  m339 1015.75: Bb4 [C3 F3]
+  m339 1015.88: A4 [C3 F3]
+  m339 1016: E3 G4 [C3]
+  m339 1017: C5
+  m339 1017.75: C5
+  m340 1018: C5
+  m340 1018.25: A3 [C5]
+  m340 1018.5: C4
+  m340 1018.75: F4 C5   (last onset heard by the judging point)

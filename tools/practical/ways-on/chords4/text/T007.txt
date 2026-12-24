@@ -1,0 +1,139 @@
+T007: variations-and-grounds-mozart-wolfgang-amadeus-k501, measure 116, time 231.375 (quarter notes from the start)
+judging point: time 239.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I | G: I
+chord to judge: I6 in G (G major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k501 around 231.375
+--- expert (main)
+m113      224.50   G: I [GM]
+m113      225.50   G: V43 [DMm7]
+m114      226.50   G: I6 [GM]
+m114      227.50   G: IV [CM]
+m115      228.50   G: V7 [DMm7]
+m115      229.00   G: vi [Em]
+m115      229.50   G: ii6 [Am]
+m115      230.00   G: V7 [DMm7]
+m116      230.50   G: I [GM]
+--- expert (B)
+m113      224.50   G: I [GM]
+m113      225.50   G: V43 [DMm7]
+m114      226.50   G: I6 [GM]
+m114      227.50   G: IV [CM]
+m115      228.50   G: V7 [DMm7]
+m115      229.00   G: vi [Em]
+m115      229.50   G: ii6 [Am]
+m115      230.00   G: V7 [DMm7]
+m116      230.50   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m112 223.5: F#2
+  m112 223.667: E2
+  m112 223.833: D2
+  m112 224: C2 F#3 A3 C4 F#4 A4 C5 D5 F#5 A5
+  m112 224.167: B1 [F#3 A3 C4 F#4 A4 C5 D5 F#5 A5]
+  m112 224.333: A1 [F#3 A3 C4 F#4 A4 C5 D5 F#5 A5]
+  m113 224.5: G1 D3 G3 B3 G4 B4 D5 G5 B5 D6
+  m113 224.667: B1 [D3 G3 B3 G4 B4 D5 G5 B5 D6]
+  m113 224.833: A1 [D3 G3 B3 G4 B4 D5 G5 B5 D6]
+  m113 225: B1
+  m113 225.167: A1
+  m113 225.333: G1
+  m113 225.5: A1 D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5
+  m113 225.667: C2 [D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5]
+  m113 225.833: B1 [D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5]
+  m113 226: C2
+  m113 226.167: B1
+  m113 226.333: A1
+  m114 226.5: B1 D3 G3 B3 D4 G4 B4 D5 G5
+  m114 226.667: D2 [D3 G3 B3 D4 G4 B4 D5 G5]
+  m114 226.833: C2 [D3 G3 B3 D4 G4 B4 D5 G5]
+  m114 227: D2
+  m114 227.167: C2
+  m114 227.333: B1
+  m114 227.5: C2 E3 G3 C4 E4 G4 C5 E5 G5 C6 E6
+  m114 227.667: E2 [E3 G3 C4 E4 G4 C5 E5 G5 C6 E6]
+  m114 227.833: D2 [E3 G3 C4 E4 G4 C5 E5 G5 C6 E6]
+  m114 228: E2
+  m114 228.167: D2
+  m114 228.333: C2
+  m115 228.5: D2 D3 F#3 A3 C4 F#4 A4 C5 F#5
+  m115 228.667: C2 [D3 F#3 A3 C4 F#4 A4 C5 F#5]
+  m115 228.833: D2 [D3 F#3 A3 C4 F#4 A4 C5 F#5]
+  m115 229: E2 E3 G3 B3 G4 B4 G5
+  m115 229.167: D2 [E3 G3 B3 G4 B4 G5]
+  m115 229.333: E2 [E3 G3 B3 G4 B4 G5]
+  m115 229.5: C2 E3 A3 C4 E4 A4 C5 E5 A5 C6
+  m115 229.667: B1 [E3 A3 C4 E4 A4 C5 E5 A5 C6]
+  m115 229.833: C2 [E3 A3 C4 E4 A4 C5 E5 A5 C6]
+  m115 230: D2 C3 D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5 A5
+  m115 230.167: C2 [C3 D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5 A5]
+  m115 230.333: D2 [C3 D3 F#3 A3 C4 D4 F#4 A4 C5 D5 F#5 A5]
+  m116 230.5: G1 B2 D3 G3 B3 D4 G4 B4 D5 G5
+  m116 230.667: B1 [B2 D3 G3 B3 D4 G4 B4 D5 G5]
+  m116 230.833: D2 [B2 D3 G3 B3 D4 G4 B4 D5 G5]
+  m116 231: G2
+  m116 231.167: D2
+  m116 231.333: B1   <== the moment, at time 231.375, while these notes sound
+  m116 231.5: G1
+  m116 231.625: B4 [G1]
+  m116 231.75: C#5 [G1]
+  m116 231.875: D#5 [G1]
+  m116 232: E5
+  m116 232.125: F#5
+  m116 232.25: G5
+  m116 232.375: A5
+  m117 232.5: E3 E4 G4 B4 A#5
+  m117 232.625: B5 [E3 E4 G4 B4]
+  m117 232.75: C6 [E3 E4 G4 B4]
+  m117 232.875: B5 [E3 E4 G4 B4]
+  m117 233: A5 [E3 E4 G4 B4]
+  m117 233.125: G5 [E3 E4 G4 B4]
+  m117 233.25: F#5 [E3 E4 G4 B4]
+  m117 233.375: E5 [E3 E4 G4 B4]
+  m117 233.5: B2 D#4 F#4 B5 [B4]
+  m117 233.625: A5 [B2 D#4 F#4 B4]
+  m117 233.75: G#5 [B2 D#4 F#4 B4]
+  m117 233.875: A5 [B2 D#4 F#4 B4]
+  m117 234: F#4 A4 G5 [B2 B4]
+  m117 234.125: F#5 [B2 F#4 A4 B4]
+  m117 234.25: E5 [B2 F#4 A4 B4]
+  m117 234.375: D#5 [B2 F#4 A4 B4]
+  m118 234.5: C3 E4 G4 F#5
+  m118 234.625: G5 [C3 E4 G4]
+  m118 234.75: A5 [C3 E4 G4]
+  m118 234.875: G5 [C3 E4 G4]
+  m118 235: C4 E4 F5 [C3 G4]
+  m118 235.125: E5 [C3 C4 E4 G4]
+  m118 235.25: D5 [C3 C4 E4 G4]
+  m118 235.375: C5 [C3 C4 E4 G4]
+  m118 235.5: G2 B3 D4 G5 [G4]
+  m118 235.625: F5 [G2 B3 D4 G4]
+  m118 235.75: E5 [G2 B3 D4 G4]
+  m118 235.875: F5 [G2 B3 D4 G4]
+  m118 236: D4 F4 E5 [G2 G4]
+  m118 236.125: D5 [G2 D4 F4 G4]
+  m118 236.25: C5 [G2 D4 F4 G4]
+  m118 236.375: B4 [G2 D4 F4 G4]
+  m119 236.5: C3 C4 E4 G4 D#5
+  m119 236.625: E5 [C3 C4 E4 G4]
+  m119 236.75: D5 [C3 C4 E4 G4]
+  m119 236.875: C5 [C3 C4 E4 G4]
+  m119 237: B4 [C3 C4 E4 G4]
+  m119 237.125: A4 [C3 C4 E4 G4]
+  m119 237.25: B4 [C3 C4 E4 G4]
+  m119 237.375: C5 [C3 C4 E4 G4]
+  m119 237.5: D5
+  m119 237.625: E5
+  m119 237.75: F#5
+  m119 237.875: G#5
+  m119 238: C3 E4 A4 C5 A5
+  m119 238.125: B5 [C3 E4 A4 C5]
+  m119 238.25: C6 [C3 E4 A4 C5]
+  m119 238.375: A5 [C3 E4 A4 C5]
+  m120 238.5: D3 D4 G4 B4 G5
+  m120 238.625: A#5 [D3 D4 G4 B4]
+  m120 238.75: B5 [D3 D4 G4 B4]
+  m120 238.875: A#5 [D3 D4 G4 B4]
+  m120 239: B5 [D3 D4 G4 B4]
+  m120 239.125: A#5 [D3 D4 G4 B4]
+  m120 239.25: B5 [D3 D4 G4 B4]
+  m120 239.375: G5 [D3 D4 G4 B4]   (last onset heard by the judging point)

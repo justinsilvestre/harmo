@@ -1,0 +1,23 @@
+Q004: early-choral-monteverdi-claudio-madrigals-book-5-03, measure 72, time 286.375 (quarter notes from the start)
+judging point: time 294.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: iv
+key to judge: F (F major)
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-03 around 286.375
+--- expert (main)
+m70       279.00   d: V6/iv [DM]
+m71       280.00   d: iv [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m70 279: F#3 A3 [D4 Bb4 D5]
+  m71 280: G3 Bb3 D4
+  m71 281: F4 A4 [G3 Bb3 D4]
+  m71 282: G4 Bb4 [G3 Bb3 D4]
+  m71 283: A4 C5 [G3 Bb3 D4]
+  m72 284: G2 Bb4 D5
+  m72 285: D3 F#3 [G2 Bb4 D5]
+  m72 286: E3 G3 [G2 Bb4 D5]   <== the moment, at time 286.375, while these notes sound
+  m72 287: F3 A3 [G2 Bb4 D5]
+  m73 288: G2 G3 Bb3
+  m73 289: D3 A3 D4 F#4 [G2]
+  m73 290: G3 Bb3 E4 G4 [G2]
+  m74 292: C4 A4   (last onset heard by the judging point)

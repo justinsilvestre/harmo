@@ -1,0 +1,67 @@
+S004: piano-sonatas-beethoven-ludwig-van-op078-1, measure 42, time 159.375 (quarter notes from the start)
+judging point: time 167.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g#: iv64
+chord to judge: iii64 in A (A major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op078-1 around 159.375
+--- expert (main)
+m41       152.00   A: V65 [EMm7]
+m41       154.00   A: V [EM]
+m42       156.00   A: I [AM]
+m42       158.00   g#: iv64 [C#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m40 151.5: F#3 [A2 D4 F#4 D5]
+  m41 152: G#2 G#3 B4 D5
+  m41 152.5: E3 [G#2 B4 D5]
+  m41 153: F#2 F#3 [B4 D5]
+  m41 153.5: E3 [F#2 B4 D5]
+  m41 154: E2 G#4 E5
+  m41 154.5: E3 [G#4 E5]
+  m41 155: G#2 E#4 [E5]
+  m41 155.5: G#3 B4 [E#4]
+  m42 156: A2 A3 C#5
+  m42 156.25: E5 [A2 A3]
+  m42 156.5: C#5 [A2 A3]
+  m42 156.75: E5 [A2 A3]
+  m42 157: C#5
+  m42 157.25: E5
+  m42 157.5: C#5
+  m42 157.75: E5
+  m42 158: G#4 C#5
+  m42 158.25: E5 [G#4]
+  m42 158.5: C#5 [G#4]
+  m42 158.75: E5 [G#4]
+  m42 159: C#5
+  m42 159.25: E5   <== the moment, at time 159.375, while these notes sound
+  m42 159.5: C#5
+  m42 159.75: E5
+  m43 160: F##4 C#5
+  m43 160.25: D#5 [F##4]
+  m43 160.5: C#5 [F##4]
+  m43 160.75: D#5 [F##4]
+  m43 161: B2 B4
+  m43 161.25: D#5 [B2]
+  m43 161.5: B4 [B2]
+  m43 161.75: C#3 D#5
+  m43 162: D#3 B4
+  m43 162.25: D#5 [D#3]
+  m43 162.5: B4 [D#3]
+  m43 162.75: D#5 [D#3]
+  m43 163: G#2 B4 B5
+  m43 163.25: D#5 [G#2 B5]
+  m43 163.5: B4 [G#2 B5]
+  m43 163.75: C#6 [G#2]
+  m44 164: G#3 B3 D#5 D#6
+  m44 164.25: D#4 [D#5 D#6]
+  m44 164.5: G#3 B3 [D#5 D#6]
+  m44 164.75: D#4 [D#5 D#6]
+  m44 165: G#3 B3 G#4 G#5
+  m44 165.25: D#4 [G#4 G#5]
+  m44 165.5: G#3 B3 [G#4 G#5]
+  m44 165.75: D#4 [G#4 G#5]
+  m44 166: G#3 B3 F##4 F##5
+  m44 166.25: D#4 [F##4 F##5]
+  m44 166.5: G#3 B3 [F##4 F##5]
+  m44 166.75: D#4 [F##4 F##5]
+  m44 167: G#3 B3 G#4 G#5
+  m44 167.25: D#4 [G#4 G#5]   (last onset heard by the judging point)

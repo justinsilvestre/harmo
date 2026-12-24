@@ -1,0 +1,92 @@
+W166: piano-sonatas-mozart-wolfgang-amadeus-k576-3, measure 100, time 199.375 (quarter notes from the start)
+judging point: time 207.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio/IV | g: iio
+chord to judge: viiø7 in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k576-3 around 199.375
+--- expert (main)
+m97       192.00   F: viio [Ed]
+m98       194.00   F: iii64 [Am]
+m98       195.00   F: viio/ii [F#d]
+m99       196.00   F: ii [Gm]
+m100      198.00   F: viio/IV [Ad]
+--- expert (DT)
+m97       192.00   g: i [Gm]
+m98       194.00   g: ii64 [Am]
+m98       195.00   g: viio [F#d]
+m99       196.00   g: i [Gm]
+m100      198.00   g: iio [Ad]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m96 191.5: E4
+  m97 192: G5
+  m97 192.75: A5
+  m97 192.875: G5
+  m97 193: F#5
+  m97 193.5: G5
+  m98 194: G#5
+  m98 194.5: C5 A5
+  m98 194.75: E4 [A5]
+  m98 195: G4 A5
+  m98 195.5: F#4
+  m99 196: G3 Bb5
+  m99 196.167: C6 [G3]
+  m99 196.333: D6 [G3]
+  m99 196.5: C6 [G3]
+  m99 196.667: Bb5 [G3]
+  m99 196.75: A3 [Bb5]
+  m99 196.833: A5 [A3]
+  m99 196.875: G3 [A5]
+  m99 197: F#3 G5
+  m99 197.167: A5 [F#3]
+  m99 197.333: G5 [F#3]
+  m99 197.5: G3 F5
+  m99 197.667: Eb5 [G3]
+  m99 197.833: D5 [G3]
+  m100 198: G#3 C5
+  m100 198.167: D5 [G#3]
+  m100 198.333: Eb5 [G#3]
+  m100 198.5: A3 D5
+  m100 198.667: C5 [A3]
+  m100 198.833: Bb4 [A3]
+  m100 199: A3 A4
+  m100 199.167: Bb4 [A3]
+  m100 199.333: C5 [A3]   <== the moment, at time 199.375, while these notes sound
+  m100 199.5: Bb4
+  m100 199.667: A4
+  m100 199.833: G4
+  m101 200: A3 F#4
+  m101 200.167: C5 [A3]
+  m101 200.333: D5 [A3]
+  m101 200.5: Eb5 [A3]
+  m101 200.667: D5 [A3]
+  m101 200.75: Bb3 [D5]
+  m101 200.833: C5 [Bb3]
+  m101 200.875: A3 [C5]
+  m101 201: G3 A5
+  m101 201.167: G5 [G3]
+  m101 201.333: F#5 [G3]
+  m101 201.5: A3 C6
+  m101 201.667: Bb5 [A3]
+  m101 201.833: A5 [A3]
+  m102 202: A#3 F6
+  m102 202.167: E6 [A#3]
+  m102 202.333: D6 [A#3]
+  m102 202.5: B3 C6
+  m102 202.667: B5 [B3]
+  m102 202.833: A5 [B3]
+  m102 203: B3 G#5
+  m102 203.167: F5 [B3]
+  m102 203.333: E5 [B3]
+  m102 203.5: D5
+  m102 203.667: C5
+  m102 203.833: B4
+  m103 204: A4
+  m103 204.75: B4
+  m103 204.875: A4
+  m103 205: G#4
+  m103 205.5: A4
+  m104 206: D4 A#4
+  m104 206.5: B4 [D4]
+  m104 206.75: E4 [B4]
+  m104 206.875: D4 [B4]
+  m104 207: C#4 A4 B4   (last onset heard by the judging point)

@@ -1,0 +1,39 @@
+W066: quartets-beethoven-ludwig-van-op018-no4-4, measure 139, time 566.375 (quarter notes from the start)
+judging point: time 574.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V64
+chord to judge: vi6 in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-4 around 566.375
+--- expert (main)
+m138      559.50   C: I6 [CM]
+m139      563.50   C: V64 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m137 558.5: G3 D5
+  m137 559: B4 [G3]
+  m138 559.5: E3 G3 G4 C5
+  m138 560: E4 [E3 G3 C5]
+  m138 560.5: F4 [G3]
+  m138 561: D4 [G3]
+  m138 561.5: C4 [G3]
+  m138 562.5: C5 [G3]
+  m139 563.5: D3 G3 B4
+  m139 564: C5 [D3 G3]
+  m139 564.5: G3 B4
+  m139 565: C5 [G3]
+  m139 565.5: G3 D5
+  m139 566: E5 [G3]   <== the moment, at time 566.375, while these notes sound
+  m139 566.5: G3 D5
+  m139 567: E5 [G3]
+  m140 567.5: G2 G3 B3 F5
+  m140 568: C4 [G2 G3 F5]
+  m140 568.5: G2 B3 [G3]
+  m140 569: C4 [G2 G3]
+  m140 569.5: G2 D4 [G3]
+  m140 570.5: G2 Eb5 [G3]
+  m140 571: F5 [G2 G3]
+  m141 571.5: C3 G3 G5
+  m141 572: Eb5 [C3 G3]
+  m141 572.5: G3 F5
+  m141 573: D5 [G3]
+  m141 573.5: G3 Eb5
+  m141 574: C5 [G3]   (last onset heard by the judging point)

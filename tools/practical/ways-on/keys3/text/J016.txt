@@ -1,0 +1,43 @@
+J016: early-choral-bach-johann-sebastian-chorales-201, measure 14, time 50.625 (quarter notes from the start)
+judging point: time 58.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I6
+key to judge: c (C minor)
+
+=== early-choral-bach-johann-sebastian-chorales-201 around 50.625
+--- expert (main)
+m12        43.00   Eb: I [EbM]
+m12        43.50   Eb: V7/IV [EbMm7]
+m12        44.00   c: V6/iv [CM]
+m13        45.00   c: iv [Fm]
+m13        46.00   c: viio7 [Bdd7]
+m13        47.00   c: i [Cm]
+m13        48.00   Ab: IV [DbM]
+m14        49.00   Ab: V2 [EbMm7]
+m14        50.00   Ab: I6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 43: Eb3 Eb4 G4 Bb4
+  m12 43.5: Db4 [Eb3 G4 Bb4]
+  m12 44: E3 Db4 G4
+  m12 44.5: C4 [E3 G4]
+  m13 45: F3 C4 G4 Ab4
+  m13 45.5: F4 [F3 C4 Ab4]
+  m13 45.75: Eb4 [F3 C4 Ab4]
+  m13 46: B2 D4 F4 [Ab4]
+  m13 46.5: D4 F4 [B2 Ab4]
+  m13 47: C3 C4 Eb4 G4
+  m13 48: Db3 Ab3 F4
+  m14 49: Db3 Bb3 Eb4 G4
+  m14 50: C3 C4 Eb4 Ab4   <== the moment, at time 50.625, while these notes sound
+  m14 51: Bb2 D4 F4 Bb4
+  m14 51.5: Ab2 [D4 F4 Bb4]
+  m14 52: G2 D3 G4 Bb4
+  m14 52.5: E3 [G2 G4 Bb4]
+  m15 53: F2 F3 C4 Ab4
+  m15 53.5: D4 [F2 F3 Ab4]
+  m15 54: G2 Bb3 Eb4 G4
+  m15 54.5: Ab2 [Bb3 Eb4 G4]
+  m15 55: Bb2 Bb3 Eb4 F4
+  m15 55.5: D4 [Bb2 Bb3 F4]
+  m15 56: Bb3 D4 F4 Bb4
+  m16 57: A3 C4 F4 C5
+  m16 58: Ab3 Bb3 F4 D5   (last onset heard by the judging point)

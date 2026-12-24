@@ -1,0 +1,45 @@
+R106: orchestral-haydn-franz-joseph-symphony-104-1, measure 13, time 50.125 (quarter notes from the start)
+judging point: time 58.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i64
+chord to judge: V7 in d (D minor), as a Roman numeral
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 50.125
+--- expert (main)
+m12        44.00   d: iiø43 [Edm7]
+m12        45.00   d: V [AM]
+m12        46.00   g: iio2 [Add7]
+m12        47.00   g: V65 [DMm7]
+m13        48.00   d: iv [Gm]
+m13        49.00   d: iio6 [Ed]
+m13        50.00   d: i64 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m11 42.5: Bb5 [D4 F4]
+  m11 42.875: A5 [D4 F4]
+  m11 43: D4 F4 A5
+  m11 43.5: A5 [D4 F4]
+  m12 44: E5 G5 D6
+  m12 44.5: Bb3 [E5 G5 D6]
+  m12 44.875: A3 [E5 G5 D6]
+  m12 45: A3 C#6 [E5 G5]
+  m12 45.5: A3 [E5 G5 C#6]
+  m12 46: Eb5 A5 C6
+  m12 46.5: G4 [Eb5 A5 C6]
+  m12 46.875: F#4 [Eb5 A5 C6]
+  m12 47: F#4 D5 [A5 C6]
+  m12 47.5: F#4 [D5 A5 C6]
+  m13 48: D5 Bb5 [A5]
+  m13 48.5: F#2 F#3 [D5 A5 Bb5]
+  m13 48.875: G2 G3 [D5 A5 Bb5]
+  m13 49: G2 G3 G5 [D5 Bb5]
+  m13 49.5: Bb2 Bb3 G4 E5 G5
+  m13 49.875: A2 A3 A4 D5 F5
+  m13 50: A2 A3 A4 D5 F5   <== the moment, at time 50.125, while these notes sound
+  m13 51: A2 A3 E4 G4 C#5
+  m14 52: D3 D4 D5
+  m14 53: D3 D4 D5
+  m14 53.875: D3 D4 D5
+  m14 54: A3 A4 A5
+  m15 56: D3 D4 D5
+  m15 57: D3 D4 D5
+  m15 57.875: D3 D4 D5
+  m15 58: G2 G3 G4   (last onset heard by the judging point)

@@ -1,0 +1,20 @@
+S052: quartets-beethoven-ludwig-van-op131-5, measure 31, time 129 (quarter notes from the start)
+judging point: time 137 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g#: i
+chord to judge: bIII6 in E (E major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-5 around 129
+--- expert (main)
+m31       124.00   E: i6 [Em]
+m32       128.00   g#: i [G#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m30 121: G3
+  m30 122: B3
+  m31 125: G2
+  m31 126: B2   <== the moment, at time 129, while these notes sound
+  m32 129.5: G#5
+  m32 130: B5
+  m32 131: B5
+  m33 133.5: G#4
+  m33 134: B4
+  m33 135: B4   (last onset heard by the judging point)

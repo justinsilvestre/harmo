@@ -1,0 +1,72 @@
+S043: quartets-beethoven-ludwig-van-op059-no1-4, measure 51, time 101.5 (quarter notes from the start)
+judging point: time 109.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V43
+chord to judge: I6 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no1-4 around 101.5
+--- expert (main)
+m48        94.00   C: V43 [GMm7]
+m49        96.00   C: V65 [GMm7]
+m50        98.00   C: V7 [GMm7]
+m50        99.00   C: V2 [GMm7]
+m51       100.00   C: I6 [CM]
+m51       101.00   C: V43 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m47 93.5: E4 C#5 G5 [E5]
+  m47 93.75: G6 [E4 C#5 E5]
+  m48 94: F5 G6
+  m48 94.25: G5 [F5]
+  m48 94.5: D4 D5 G5 [F5]
+  m48 94.75: G6 [D4 D5 F5]
+  m48 95: G6 [F5]
+  m48 95.25: G5 [F5]
+  m48 95.5: C4 D5 G5 [F5]
+  m48 95.75: G6 [C4 D5 F5]
+  m49 96: F5 G6
+  m49 96.25: G5 [F5]
+  m49 96.5: B3 D5 G5 [F5]
+  m49 96.75: G6 [B3 D5 F5]
+  m49 97: G5 G6
+  m49 97.25: G5 [G5]
+  m49 97.5: A3 E5 G5 [G5]
+  m49 97.75: G6 [A3 E5 G5]
+  m50 98: A5 G6
+  m50 98.25: G5 [A5]
+  m50 98.5: G3 F5 G5 [A5]
+  m50 98.75: G6 [G3 F5 A5]
+  m50 99: B4 G6
+  m50 99.25: G5 [B4]
+  m50 99.5: F3 D4 G5 [B4]
+  m50 99.75: G6 [F3 D4 B4]
+  m51 100: C5 G6
+  m51 100.25: G5 [C5]
+  m51 100.5: E3 E4 G5 [C5]
+  m51 100.75: G6 [E3 E4 C5]
+  m51 101: D5 G6
+  m51 101.25: G5 [D5]
+  m51 101.5: D3 F4 G5 [D5]   <== the moment
+  m51 101.75: G6 [D3 F4 D5]
+  m52 102: E5 G6
+  m52 102.25: G5 [E5]
+  m52 102.5: C3 G4 G5 [E5]
+  m52 102.75: G6 [C3 G4 E5]
+  m52 103: F5 G6
+  m52 103.25: G5 [F5]
+  m52 103.5: G2 B4 G5 [F5]
+  m52 103.75: G6 [G2 B4 F5]
+  m53 104: Eb3 C5 Eb5 G6
+  m53 104.25: G5 [Eb3 C5 Eb5]
+  m53 104.5: G3 G4 G5 [Eb3]
+  m53 104.75: G6 [Eb3 G3 G4]
+  m53 105: B2 F6 [G3 G4]
+  m53 105.25: G5 [B2 G3 G4]
+  m53 105.5: G3 G4 G5 [B2]
+  m53 105.75: F6 [B2 G3 G4]
+  m54 106: C3 Eb6 [G3 G4]
+  m54 106.5: G3 G4 [C3 Eb6]
+  m54 107: D3 B5 [G3 G4]
+  m54 107.5: G3 G4 [D3 B5]
+  m55 108: Eb3 C6 [G3 G4]
+  m55 108.5: G3 G4 [Eb3 C6]
+  m55 109: E3 C#6 [G3 G4]
+  m55 109.5: G3 G4 [E3 C#6]   (last onset heard by the judging point)

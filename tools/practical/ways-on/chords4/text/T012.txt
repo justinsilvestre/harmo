@@ -1,0 +1,41 @@
+T012: piano-sonatas-beethoven-ludwig-van-op081a-les-adieux-1, measure 213, time 819 (quarter notes from the start)
+judging point: time 827 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I
+chord to judge: I7 in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op081a-les-adieux-1 around 819
+--- expert (main)
+m212      812.00   Eb: V7 [BbMm7]
+m213      816.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m211 811: D3 G4 Bb4
+  m211 811.5: Eb3 [G4 Bb4]
+  m212 812: Bb2 F3 G4 Bb4
+  m212 812.5: G3 [Bb2 G4 Bb4]
+  m212 813: Ab3 F4 Ab4 [Bb2]
+  m212 813.5: A3 [Bb2 F4 Ab4]
+  m212 814: Bb3 Eb4 G4 [Bb2]
+  m212 815: Ab3 Bb3 F4 [Bb2]
+  m213 816: Eb3 G3 Eb4
+  m213 816.5: Bb3 [Eb3 G3]
+  m213 817: C4 [Eb3 G3]
+  m213 817.5: Bb3 [Eb3 G3]
+  m213 818: A3 [Eb3 G3]
+  m213 818.5: Bb3 [Eb3 G3]
+  m213 819: G4 [Eb3 G3]   <== the moment
+  m213 819.5: Eb4 [Eb3 G3]
+  m214 820: Bb2 F3 D4
+  m214 820.5: Eb4 [Bb2 F3]
+  m214 821: F4 [Bb2 F3]
+  m214 821.5: G4 [Bb2 F3]
+  m214 822: Ab4 [Bb2 F3]
+  m214 822.5: A4 [Bb2 F3]
+  m214 823: C5 [Bb2 F3]
+  m214 823.5: Bb4 [Bb2 F3]
+  m215 824: Eb4 G4 A4
+  m215 824.5: Bb4 [Eb4 G4]
+  m215 825: C5 [Eb4 G4]
+  m215 825.5: Bb4 [Eb4 G4]
+  m215 826: A4 [Eb4 G4]
+  m215 826.5: Bb4 [Eb4 G4]
+  m215 827: G5 [Eb4 G4]   (last onset heard by the judging point)

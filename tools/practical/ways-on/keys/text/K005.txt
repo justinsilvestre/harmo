@@ -1,0 +1,74 @@
+K005: quartets-beethoven-ludwig-van-op131-3, measure 6, time 25.75 (quarter notes from the start)
+judging point: time 33.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V65/ii
+key to judge: b (B minor)
+
+=== quartets-beethoven-ludwig-van-op131-3 around 25.75
+--- expert (main)
+m4         18.00   b: V [F#M]
+m5         20.00   b: i6 [Bm]
+m5         22.00   b: vio65 [G#dd7]
+m6         24.00   E: V/ii [C#M]
+m6         25.00   E: V65/ii [C#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 18: F#5
+  m4 18.5: F#4
+  m4 18.75: A#4
+  m4 19: B4
+  m4 19.5: F#4
+  m5 20: D4
+  m5 20.5: B3 [D4]
+  m5 20.75: C#4 [D4]
+  m5 21: D4
+  m5 21.5: F#3
+  m5 22: B3 D4
+  m5 22.5: G#3
+  m5 22.75: A3
+  m5 23: B3
+  m5 23.5: D3
+  m6 24: C#3
+  m6 25: E#2 G#4 B4 [C#3]   <== the moment, at time 25.75, while these notes sound
+  m6 26: F#2 C#4 A4 [C#3]
+  m6 27: A2 C#4 F#4 F#5
+  m6 27.75: E5 [A2 C#4 F#4]
+  m7 28: B2 F#3 A3 B3 F#4 E5
+  m7 28.5: D#5 [B2 F#3 A3 B3 F#4]
+  m7 29: B2 F#3 A3 F#4 A4 [D#5]
+  m7 29.125: C#5 [B2 F#3 A3 F#4 A4]
+  m7 29.25: B4 [B2 F#3 A3 F#4 A4]
+  m7 29.375: C#5 [B2 F#3 A3 F#4 A4]
+  m7 29.5: D#5 [F#3 A3]
+  m7 29.625: C#5 [F#3 A3]
+  m7 29.75: D#5 [F#3 A3]
+  m7 29.875: E5 [F#3 A3]
+  m7 30: F#5 [F#3 A3]
+  m7 30.125: E5 [F#3 A3]
+  m7 30.25: F#5 [F#3 A3]
+  m7 30.375: G#5 [F#3 A3]
+  m7 30.5: A5 [F#3 A3]
+  m7 30.625: B5 [F#3 A3]
+  m7 30.75: A5 [F#3 A3]
+  m7 30.875: G#5 [F#3 A3]
+  m7 31: F#5 [F#3 A3]
+  m7 31.125: G#5 [F#3 A3]
+  m7 31.25: F#5 [F#3 A3]
+  m7 31.375: E5 [F#3 A3]
+  m7 31.5: D#5 [F#3 A3]
+  m7 31.625: E5 [F#3 A3]
+  m7 31.75: D#5 [F#3 A3]
+  m7 31.875: C#5 [F#3 A3]
+  m8 32: F#3 A3 B4
+  m8 32.125: C#5 [F#3 A3]
+  m8 32.25: B4 [F#3 A3]
+  m8 32.375: Bb4 [F#3 A3]
+  m8 32.5: A4 [F#3 A3]
+  m8 32.625: G#4 [F#3 A3]
+  m8 32.75: F#4 [F#3 A3]
+  m8 32.875: E4 [F#3 A3]
+  m8 33: D#4 [F#3 A3]
+  m8 33.125: C#4 [F#3 A3]
+  m8 33.25: B3 [F#3 A3]
+  m8 33.375: D#4 [F#3 A3]
+  m8 33.5: F#4 [F#3 A3]
+  m8 33.625: A4 [F#3 A3]
+  m8 33.75: B4 [F#3 A3]   (last onset heard by the judging point)

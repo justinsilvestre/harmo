@@ -1,0 +1,36 @@
+Q020: quartets-beethoven-ludwig-van-op059-no3-4, measure 136, time 544.25 (quarter notes from the start)
+judging point: time 552.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: VI
+key to judge: F (F major)
+
+=== quartets-beethoven-ludwig-van-op059-no3-4 around 544.25
+--- expert (main)
+m135      540.00   d: i [Dm]
+m135      542.00   d: i64 [Dm]
+m136      544.00   d: VI [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m134 536.5: A2 A3 E5 [G6]
+  m134 537: C#2 E4 G5 [G6]
+  m134 537.5: C#2 E4 G5 [G6]
+  m134 538: C#2 E4 G5 [G6]
+  m134 538.5: A2 A3 E5 [G6]
+  m134 539: C#2 E4 G5 [G6]
+  m134 539.5: C#2 E4 G5 [G6]
+  m135 540: D2 D4 F5 F6
+  m135 542: D6
+  m135 542.5: A3 [D6]
+  m135 543: Bb3 [D6]
+  m135 543.5: A3 [D6]
+  m136 544: Bb3 Bb5   <== the moment, at time 544.25, while these notes sound
+  m136 545: Bb3 [Bb5]
+  m136 546: G5
+  m136 546.5: C#4 [G5]
+  m136 547: D4 [G5]
+  m136 547.5: C#4 [G5]
+  m137 548: D4 F5
+  m137 549: D4 [F5]
+  m137 550: F3 A3 D4 [F5]
+  m137 550.5: A5 [F3 A3 D4]
+  m137 551: Bb5 [F3 A3 D4]
+  m137 551.5: A5 [F3 A3 D4]
+  m138 552: E3 Bb3 D4 G5   (last onset heard by the judging point)

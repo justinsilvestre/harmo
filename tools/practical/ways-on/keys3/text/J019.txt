@@ -1,0 +1,78 @@
+J019: piano-sonatas-mozart-wolfgang-amadeus-k576-2, measure 17, time 48.625 (quarter notes from the start)
+judging point: time 56.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f#: i | f#: i
+key to judge: A (A major)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k576-2 around 48.625
+--- expert (main)
+m15        42.00   A: ii6 [Bm]
+m15        43.00   A: I64 [AM]
+m15        44.00   A: V7 [EMm7]
+m16        45.00   A: I [AM]
+m17        48.00   f#: i [F#m]
+--- expert (DT)
+m14        41.00   A: VI6/ii [GM]
+m14        41.50   A: viio43/ii [A#dd7]
+m15        42.00   A: ii6 [Bm]
+m15        43.00   A: I64 [AM]
+m15        44.00   A: V7 [EMm7]
+m16        45.00   A: I [AM]
+m17        48.00   f#: i [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m14 41: D4 B4 [G5]
+  m14 41.5: E4 C#5 [G5]
+  m15 42: D4 D5 E#5
+  m15 42.125: F#5 [D4 D5]
+  m15 42.25: G#5 [D4 D5]
+  m15 42.375: F#5 [D4 D5]
+  m15 42.5: E5
+  m15 42.625: D5
+  m15 42.75: C#5
+  m15 42.875: B4
+  m15 43: E3 C#4 A4
+  m15 43.25: C#5 [E3 C#4]
+  m15 43.5: E5
+  m15 44: E3 D4 [E5]
+  m15 44.25: E4 [E3 D4]
+  m15 44.5: F#4
+  m15 44.75: G#4
+  m16 45: A3 D4 B4
+  m16 46: C#4 A4 [A3]
+  m16 46.5: A#4
+  m16 47: B4
+  m16 47.5: B#4
+  m17 48: F#3 C#5
+  m17 48.25: F#4 A4 [C#5]
+  m17 48.5: F#4 A4 [C#5]   <== the moment, at time 48.625, while these notes sound
+  m17 48.75: F#4 A4 [C#5]
+  m17 49: F#4 A4
+  m17 49.25: F#4 A4 F#5
+  m17 49.5: F#4 A4 A5
+  m17 49.75: F#4 A4 E#5
+  m17 50: F#4 A4 F#5
+  m17 50.25: F#4 A4 B#4
+  m17 50.5: F#4 A4 D5
+  m17 50.75: F#4 A4 C#5
+  m18 51: E#3 C#5
+  m18 51.25: E#4 G#4 [C#5]
+  m18 51.5: E#4 G#4 [C#5]
+  m18 51.75: E#4 G#4 [C#5]
+  m18 52: E#4 G#4
+  m18 52.25: E#4 G#4 G#5
+  m18 52.5: E#4 G#4 B5
+  m18 52.75: E#4 G#4 E#5
+  m18 53: E#4 G#4 G#5
+  m18 53.25: E#4 G#4 B#4
+  m18 53.5: E#4 G#4 D5
+  m18 53.75: E#4 G#4 C#5
+  m19 54: F#4 C#5
+  m19 54.25: A5 [F#4 C#5]
+  m19 54.5: E4 [C#5]
+  m19 54.75: G#5 [E4 C#5]
+  m19 55: D4 [C#5]
+  m19 55.25: E#5 [D4 C#5]
+  m19 55.5: F#5 [D4 C#5]
+  m19 55.75: G#5 [D4 C#5]
+  m19 56: B#4 B5 [D4]
+  m19 56.25: A5 [D4 B#4]
+  m19 56.5: G#5 [D4 B#4]   (last onset heard by the judging point)

@@ -1,0 +1,30 @@
+W086: early-choral-monteverdi-claudio-madrigals-book-5-04, measure 23, time 91.875 (quarter notes from the start)
+judging point: time 99.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V
+chord to judge: V/vi in F (F major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-04 around 91.875
+--- expert (main)
+m22        84.00   D: I [DM]
+m22        87.00   D: iv [Gm]
+m23        90.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m22 84: D4 A4 D5 F#5
+  m22 85.5: D4 A4 D5 F#5
+  m22 86: D4 A4 D5 F#5 [D4]
+  m22 86.5: D4 A4 D5 F#5
+  m22 87: G3 G4 Bb4 D5 G5 [D4]
+  m22 87.5: D4 [G3 G4 Bb4 D5 G5]
+  m23 88: G3 G4 Bb4 [D5 G5]
+  m23 89: D5 G5 [G3 G4 Bb4]
+  m23 90: A3 E4 A4 [D5]
+  m23 90.5: D5 F5 [A3 E4 A4]
+  m23 91: A3 A4 C#5 E5   <== the moment, at time 91.875, while these notes sound
+  m24 92: D3 A3 F#4 D5
+  m24 93: D3 A3 F#4 D5
+  m24 95: F3 A3 F4 A4 C5
+  m25 96: F3 C4 F4 A4 C5
+  m25 97.5: F3 C4 F4 A4 C5
+  m25 98: F3 A3 F4 A4 C5
+  m25 98.5: F3 A3 F4 A4 C5
+  m25 99: Bb2 Bb3 F4 Bb4   (last onset heard by the judging point)

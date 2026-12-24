@@ -1,0 +1,31 @@
+K039: quartets-beethoven-ludwig-van-op059-no2-4, measure 123, time 490 (quarter notes from the start)
+judging point: time 498 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V7
+key to judge: b (B minor)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 490
+--- expert (main)
+m122      484.00   e: iv65 [Amm7]
+m122      486.00   e: i64 [Em]
+m123      488.00   e: V7 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m121 482: C4 E4 G4 C5
+  m121 483.5: C4 E4 G4 B4
+  m122 484: C4 E4 G4 A4
+  m122 485: G4
+  m122 485.5: C4 E4 G4 A4
+  m122 486: B3 E4 G4 B4
+  m122 487.5: B3 E4 G4 [B4]
+  m123 488: B3 F#4 A4 [B4]
+  m123 489: C#5
+  m123 489.5: B3 F#4 A4 D#5
+  m123 490: B3 F#4 A4 E5   <== the moment
+  m123 491: F#5
+  m123 491.5: B3 F#4 A4 D#5
+  m124 492: B3 E4 G4 E5
+  m124 493.5: E3 B3 E4 [E5]
+  m124 494: E3 B3 E4 G5
+  m124 495.5: E3 B3 E4 [G5]
+  m125 496: F#3 A#3 C#4 F#5
+  m125 497.5: F#3 A#3 C#4 [F#5]
+  m125 498: F#3 A#3 C#4 [F#5]   (last onset heard by the judging point)

@@ -1,0 +1,38 @@
+R118: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 86, time 342.375 (quarter notes from the start)
+judging point: time 350.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: ii65
+chord to judge: iv6 in c (C minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 342.375
+--- expert (main)
+m85       336.00   Eb: vi [Cm]
+m86       340.00   Eb: ii65 [Fmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m84 334.998: F4 Ab4 D5 [B3]
+  m85 335.998: C4 F5
+  m85 336.248: G5 [C4 F5]
+  m85 336.498: F5 [C4 F5]
+  m85 336.998: Eb4 G4 Eb5 [C4]
+  m85 337.998: Eb4 G4 Eb5 [C4]
+  m85 338.248: F5 [C4 Eb4 G4 Eb5]
+  m85 338.498: Eb5 [C4 Eb4 G4 Eb5]
+  m85 338.998: Eb4 G4 D5 [C4]
+  m86 339.998: Ab3 D5
+  m86 340.248: Eb5 [Ab3 D5]
+  m86 340.498: D5 [Ab3 D5]
+  m86 340.998: Eb4 F4 C5 [Ab3]
+  m86 341.998: Eb4 F4 C5 [Ab3]
+  m86 342.248: D5 [Ab3 Eb4 F4 C5]   <== the moment, at time 342.375, while these notes sound
+  m86 342.498: C5 [Ab3 Eb4 F4 C5]
+  m86 342.998: Eb4 F4 B4 [Ab3]
+  m87 343.998: Bb3 C5
+  m87 344.248: D5 [Bb3 C5]
+  m87 344.498: C5 [Bb3 C5]
+  m87 344.998: Eb4 G4 Bb4 [Bb3]
+  m87 345.998: Eb4 G4 Bb4 [Bb3]
+  m87 346.998: Eb4 G4 Bb4 [Bb3]
+  m88 347.998: Bb3 C5
+  m88 348.248: D5 [Bb3 C5]
+  m88 348.498: C5 [Bb3 C5]
+  m88 348.998: D4 F4 Bb4 [Bb3]
+  m88 349.998: D4 F4 Bb4 [Bb3]   (last onset heard by the judging point)

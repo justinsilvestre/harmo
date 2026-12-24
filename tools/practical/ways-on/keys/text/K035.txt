@@ -1,0 +1,28 @@
+K035: quartets-beethoven-ludwig-van-op018-no5-2, measure 68, time 203.625 (quarter notes from the start)
+judging point: time 211.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: vi
+key to judge: A (A major)
+
+=== quartets-beethoven-ludwig-van-op018-no5-2 around 203.625
+--- expert (main)
+m66       196.00   D: I6 [DM]
+m66       198.00   D: I [DM]
+m68       202.00   D: vi [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m66 196: F#4 D5 A5
+  m66 197: F#3 D4 [A5]
+  m66 198: D3 A4 [A5]
+  m67 199: A3 F#5 [A4]
+  m67 200: C#3 D4 [A4 F#5]
+  m67 201: D3 F#4 F#5
+  m68 202: B3 D6 [F#4]
+  m68 203: A#2 D4 [F#4 D6]   <== the moment, at time 203.625, while these notes sound
+  m68 204: B2 D5 [D6]
+  m69 205: B3 G#5 [D5]
+  m69 206: E3 E4 G#4 [G#5]
+  m69 207: D3 E5 G#5
+  m70 208: C#4 E6 [E5]
+  m70 209: B#2 A3 [E5 E6]
+  m70 210: C#3 A4 [E6]
+  m71 211: C#4 D6 [A4]
+  m71 211.5: C#6 [C#4 A4]   (last onset heard by the judging point)

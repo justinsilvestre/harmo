@@ -1,0 +1,14 @@
+U013: quartets-beethoven-ludwig-van-op018-no4-1, measure 219, time 879.875 (quarter notes from the start)
+judging point: time 887.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: i7 in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-1 around 879.875
+--- expert (main)
+m218      873.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m217 872: Eb2 Eb3
+  m217 872.5: D2 D3
+  m218 873: C2 C3 G3 C4 Eb4 C5
+  m218 875: C2 C3 G3 C4 Eb4 C5
+  m219 877: C2 C3 G3 C4 Eb4 C5   <== the moment, at time 879.875, while these notes sound

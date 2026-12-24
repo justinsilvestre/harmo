@@ -1,0 +1,54 @@
+Q062: piano-sonatas-mozart-wolfgang-amadeus-k280-1, measure 72, time 215.125 (quarter notes from the start)
+judging point: time 223.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: VII | d: V/III
+key to judge: F (F major)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k280-1 around 215.125
+--- expert (main)
+m71       210.00   d: VII [CM]
+--- expert (DT)
+m71       210.00   d: V/III [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m70 207.25: Eb5
+  m70 207.5: D5
+  m70 207.75: Bb4
+  m70 208: C5
+  m70 208.25: D5
+  m70 208.5: C5
+  m70 208.75: A4
+  m70 209: Bb4
+  m70 209.25: C5
+  m70 209.5: Bb4
+  m70 209.75: G4
+  m71 210: C2 C3 E4 G4 C5 E5
+  m71 211: E2 E3
+  m71 212: G2 G3
+  m72 213: G5
+  m72 213.25: A5
+  m72 213.5: G5
+  m72 213.75: E5
+  m72 214: F5
+  m72 214.25: G5
+  m72 214.5: F5
+  m72 214.75: D5
+  m72 215: E5   <== the moment, at time 215.125, while these notes sound
+  m72 215.25: F5
+  m72 215.5: E5
+  m72 215.75: C5
+  m73 216: F1 F2 A4 C5 F5 A5
+  m73 217: A1 A2
+  m73 218: C2 C3
+  m74 219: C5
+  m74 219.25: D5
+  m74 219.5: C5
+  m74 219.75: A4
+  m74 220: Bb4
+  m74 220.25: C5
+  m74 220.5: Bb4
+  m74 220.75: G4
+  m74 221: A4
+  m74 221.25: Bb4
+  m74 221.5: A4
+  m74 221.75: F4
+  m75 222: Bb2 Bb3 D5 F5 G#5 D6
+  m75 223: C#4 E4   (last onset heard by the judging point)

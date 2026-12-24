@@ -1,0 +1,36 @@
+K053: quartets-beethoven-ludwig-van-op074-1, measure 259, time 1032 (quarter notes from the start)
+judging point: time 1040 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I
+key to judge: Ab (A-flat major)
+
+=== quartets-beethoven-ludwig-van-op074-1 around 1032
+--- expert (main)
+m257     1024.00   Eb: I [EbM]
+m258     1031.00   Eb: V [BbM]
+m259     1032.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m257 1024: Eb3 Eb4 Eb5 [Eb3 G3]
+  m257 1024.5: Eb4 [Eb3 G3 Eb5]
+  m257 1025: Bb2 Bb3 G5 [Eb3 G3]
+  m257 1025.5: Bb3 [Bb2 Eb3 G3 G5]
+  m257 1026: G3 G4 Bb4 [Eb3 G3]
+  m257 1026.5: G4 [Eb3 G3 Bb4]
+  m257 1027: Eb3 Eb4 Eb5 [Eb3 G3]
+  m257 1027.5: Eb4 [Eb3 G3 Eb5]
+  m258 1028: Bb2 Bb3 G5 [Eb3 G3]
+  m258 1028.5: Bb4 [Bb2 Eb3 G3 G5]
+  m258 1029: G2 G4 Bb5 [Eb3 G3]
+  m258 1029.5: G4 [G2 Eb3 G3 Bb5]
+  m258 1030: Eb2 Eb4 Eb6 [Eb3 G3]
+  m258 1030.5: Bb3 Eb5 [Eb2 Eb6]
+  m258 1031: Bb2 Bb3 D5 F6
+  m258 1031.5: Bb3 D5 [Bb2 F6]
+  m259 1032: Eb2 Bb3 Eb5 G6   <== the moment
+  m259 1034: G3 Bb3 Eb4
+  m259 1034.5: G3 [Bb3 Eb4]
+  m259 1035: Bb3 D4 F4
+  m259 1035.5: Bb3 [D4 F4]
+  m260 1036: Eb3 Eb4 G4
+  m260 1038: Eb3 G3 Bb4 Eb5
+  m260 1039: Bb2 Bb3 D4 Bb4 F5
+  m261 1040: Eb3 G3 Eb4 Bb4 G5   (last onset heard by the judging point)

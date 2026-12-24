@@ -1,0 +1,44 @@
+R076: quartets-beethoven-ludwig-van-op018-no5-4, measure 20, time 80.5 (quarter notes from the start)
+judging point: time 88.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: IV64
+chord to judge: VI64 in f# (F-sharp minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no5-4 around 80.5
+--- expert (main)
+m19        73.50   A: V43 [EMm7]
+m19        74.50   A: V6/ii [F#M]
+m19        75.50   A: I6 [AM]
+m19        76.50   A: V43 [EMm7]
+m20        77.50   A: I [AM]
+m20        79.50   A: IV64 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 72.5: A3 C#4 [E5]
+  m19 73.5: B3 D4
+  m19 74: E5 [B3 D4]
+  m19 74.5: A#3 C#4 F#5
+  m19 75: E5 [A#3 C#4]
+  m19 75.5: C#4 E4 E6
+  m19 76.5: B3 D4 [E6]
+  m20 77.5: A3 C#4
+  m20 78: C#5 [A3 C#4]
+  m20 78.5: D5
+  m20 79: C#5
+  m20 79.5: F#5
+  m20 80: A4 C#6 [F#5]
+  m20 80.5: B4 D6 [F#5]   <== the moment
+  m20 81: A4 C#6 [F#5]
+  m21 81.5: G#4 B5 [F#5]
+  m21 82: B5 [G#4 F#5]
+  m21 82.5: C#6 [F#5]
+  m21 83: D#6 [F#5]
+  m21 83.5: E5 E6
+  m21 84: G#3 D#6 [E5]
+  m21 84.5: A3 C#6 [E5]
+  m21 85: G#3 B5 [E5]
+  m22 85.5: F#3 A5 [E5]
+  m22 86: E5 [F#3 A5]
+  m22 86.5: F#5 [A5]
+  m22 87: E5 [A5]
+  m22 87.5: D#5 [A5]
+  m22 88: F#4 A5 [D#5]
+  m22 88.5: G#4 B5 [D#5]   (last onset heard by the judging point)

@@ -1,0 +1,33 @@
+W115: quartets-beethoven-ludwig-van-op018-no6-1, measure 199, time 798.125 (quarter notes from the start)
+judging point: time 806.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V
+chord to judge: IV in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-1 around 798.125
+--- expert (main)
+m197      791.00   Eb: viio6 [Dd]
+m198      792.00   Eb: I [EbM]
+m199      796.00   Eb: V [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m197 790.5: Eb4 [Eb3 Eb5]
+  m197 791: Eb3 Ab4 D5 Bb5
+  m197 791.5: F4 A5 [Eb3 D5]
+  m197 791.75: Bb5 [Eb3 F4 D5]
+  m198 792: Eb3 G4 Eb5
+  m198 793: G4 Bb4 [Eb5]
+  m198 794: Eb4 [Eb5]
+  m198 795: G4 Bb4 D5
+  m198 795.5: Eb5 [G4 Bb4]
+  m199 796: Bb3 F5
+  m199 797: D4 Bb4 [F5]
+  m199 798: Bb3 [F5]   <== the moment, at time 798.125, while these notes sound
+  m199 799: D4 Bb4 Eb5
+  m199 799.5: F5 [D4 Bb4]
+  m200 800: Eb4 G5
+  m200 801: Eb4 Bb4 [G5]
+  m200 802: Eb4 [G5]
+  m200 803: G4 Bb4 F5
+  m200 803.5: G5 [G4 Bb4]
+  m201 804: Ab3 Ab5
+  m201 805: F4 C5 Ab5
+  m201 806: Bb3 Ab5   (last onset heard by the judging point)

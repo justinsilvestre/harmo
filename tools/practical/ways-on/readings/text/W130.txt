@@ -1,0 +1,77 @@
+W130: openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii, measure 6, time 20.375 (quarter notes from the start)
+judging point: time 28.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: V
+chord to judge: IV in c# (C-sharp minor), as a Roman numeral
+
+=== openscore-liedercorpus-brahms-johannes-6-songs-op-3-3-liebe-und-fruhling-ii around 20.375
+--- expert (main)
+m5         12.50   B: I6 [BM]
+m5         14.50   B: V7/IV [BMm7]
+m6         16.50   B: ii [C#m]
+m6         18.50   B: I64 [BM]
+m6         19.50   B: V [F#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m5 12.5: D#4 C#5
+  m5 12.75: F#4 [C#5]
+  m5 13: D#4 [C#5]
+  m5 13.25: F#4 [C#5]
+  m5 13.5: D#4 B4
+  m5 13.75: F#4 [B4]
+  m5 14: D#4 D#5
+  m5 14.25: F#4 [D#5]
+  m5 14.5: B2 A3 D#4 C#5
+  m5 14.75: F#4 [B2 A3 C#5]
+  m5 15: D#4 [B2 A3 C#5]
+  m5 15.25: F#4 [B2 A3 C#5]
+  m5 15.5: D#4 B4 [B2 A3]
+  m5 15.75: F#4 [B2 A3 B4]
+  m5 16: D#4 A4 [B2 A3]
+  m5 16.25: F#4 [B2 A3 A4]
+  m6 16.5: C#3 G#3 D#4 G#4
+  m6 16.75: E4 [C#3 G#3 G#4]
+  m6 17: D#4 [C#3 G#3 G#4]
+  m6 17.25: E4 [C#3 G#3 G#4]
+  m6 17.5: C#4 C#5 [C#3 G#3]
+  m6 17.75: E4 [C#3 G#3 C#5]
+  m6 18: C#4 [C#3 G#3 C#5]
+  m6 18.25: E4 [C#3 G#3 C#5]
+  m6 18.5: F#2 F#3 B3 B4
+  m6 18.75: D#4 [F#2 F#3 B4]
+  m6 19: B3 [F#2 F#3 B4]
+  m6 19.25: D#4 [F#2 F#3 B4]
+  m6 19.5: A#3 A#4 [F#2 F#3]
+  m6 19.75: C#4 [F#2 F#3 A#4]
+  m6 20: A#3 [F#2 F#3]
+  m6 20.25: C#4 [F#2 F#3]   <== the moment, at time 20.375, while these notes sound
+  m7 20.5: B1 B2 A3 D#4 F#4
+  m7 20.75: B3 [B1 B2 D#4 F#4]
+  m7 21: A3 [B1 B2 D#4 F#4]
+  m7 21.25: B3 [B1 B2 D#4 F#4]
+  m7 21.5: A3 F#4 [B1 B2 D#4 F#4]
+  m7 21.75: B3 [B1 B2 D#4 F#4]
+  m7 22: A3 G#4 [B1 B2 D#4 F#4]
+  m7 22.25: B3 [B1 B2 D#4 F#4 G#4]
+  m7 22.5: A3 A4 [B1 B2 D#4 F#4]
+  m7 22.75: B3 [B1 B2 D#4 F#4 A4]
+  m7 23: A3 [B1 B2 D#4 F#4 A4]
+  m7 23.25: B3 [B1 B2 D#4 F#4 A4]
+  m7 23.5: A3 [B1 B2 D#4 F#4 A4]
+  m7 23.75: B3 [B1 B2 D#4 F#4 A4]
+  m7 24: A3 B4 [B1 B2 D#4 F#4]
+  m7 24.25: B3 [B1 B2 D#4 F#4 B4]
+  m8 24.5: B1 B2 A3 D#4 F#4 C#5
+  m8 24.75: B3 [B1 B2 D#4 F#4 C#5]
+  m8 25: A3 D#5 [B1 B2 D#4 F#4]
+  m8 25.25: B3 [B1 B2 D#4 F#4 D#5]
+  m8 25.5: A3 E5 [B1 B2 D#4 F#4]
+  m8 25.75: B3 [B1 B2 D#4 F#4 E5]
+  m8 26: A3 [B1 B2 D#4 F#4]
+  m8 26.25: B3 E#5 [B1 B2 D#4 F#4]
+  m8 26.5: E2 B2 D3 E3 G#3 D4 G#4 E#5
+  m8 26.75: B3 [E2 B2 D3 E3 D4 G#4 E#5]
+  m8 27: G#3 [E2 B2 D3 E3 D4 G#4 E#5]
+  m8 27.25: B3 [E2 B2 D3 E3 D4 G#4 E#5]
+  m8 27.5: G#3 F#5 [E2 B2 D3 E3 D4 G#4]
+  m8 27.75: B3 [E2 B2 D3 E3 D4 G#4 F#5]
+  m8 28: G#3 D5 [D4 G#4]
+  m8 28.25: B3 [D4 G#4 D5]   (last onset heard by the judging point)

@@ -1,0 +1,107 @@
+W022: variations-and-grounds-mozart-wolfgang-amadeus-k573, measure 208, time 621.125 (quarter notes from the start)
+judging point: time 629.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V | D: V
+chord to judge: I64 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k573 around 621.125
+--- expert (main)
+m205      614.00   D: IV64 [GM]
+m206      615.00   D: I [DM]
+m206      617.00   D: IV64 [GM]
+m207      618.00   D: I [DM]
+m207      619.00   D: V65 [AMm7]
+m207      620.00   D: I [DM]
+m208      621.00   D: V [AM]
+--- expert (B)
+m205      614.00   D: IV64 [GM]
+m206      615.00   D: I [DM]
+m206      617.00   D: IV64 [GM]
+m207      618.00   D: I [DM]
+m207      619.00   D: V65 [AMm7]
+m207      620.00   D: I [DM]
+m208      621.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m205 613.246: D5 [D4 F#4 A4]
+  m205 613.496: F#4 A4 F#5 [D4]
+  m205 613.746: A5 [D4 F#4 A4]
+  m205 613.996: G4 B4 B5 [D4]
+  m205 614.246: G5 [D4 G4 B4]
+  m205 614.496: G4 B4 D6 [D4]
+  m205 614.746: B5 [D4 G4 B4]
+  m206 614.996: D4 G#5
+  m206 615.496: F#4 A4 A5 [D4]
+  m206 615.996: F#4 A4 [D4 A5]
+  m206 616.079: D5 [D4 F#4 A4]
+  m206 616.162: D#5 [D4 F#4 A4 D5]
+  m206 616.246: E5 [D4 F#4 A4]
+  m206 616.329: F5 [D4 F#4 A4]
+  m206 616.412: F#5 [D4 F#4 A4 F5]
+  m206 616.496: F#4 A4 G5 [D4]
+  m206 616.621: G#5 [D4 F#4 A4]
+  m206 616.746: A5 [D4 F#4 A4]
+  m206 616.871: Bb5 [D4 F#4 A4]
+  m206 616.996: G4 B4 B5 [D4]
+  m206 617.079: C6 [D4 G4 B4]
+  m206 617.162: C#6 [D4 G4 B4 C6]
+  m206 617.246: D6 [D4 G4 B4]
+  m206 617.371: C#6 [D4 G4 B4]
+  m206 617.496: G4 B4 E6 [D4]
+  m206 617.621: D6 [D4 G4 B4]
+  m206 617.746: C#6 [D4 G4 B4]
+  m206 617.871: B5 [D4 G4 B4]
+  m207 617.996: D4 F#4 A4 B5
+  m207 618.121: A5 [D4 F#4 A4]
+  m207 618.246: D6 [D4 F#4 A4]
+  m207 618.371: C#6 [D4 F#4 A4]
+  m207 618.496: D6
+  m207 618.621: C#6
+  m207 618.746: B5
+  m207 618.871: A5
+  m207 618.996: C#4 A4 A5
+  m207 619.121: G5 [C#4 A4]
+  m207 619.246: E6 [C#4 A4]
+  m207 619.371: D6 [C#4 A4]
+  m207 619.496: C#6
+  m207 619.621: B5
+  m207 619.746: A5
+  m207 619.871: G5
+  m207 619.996: D4 A4 G5
+  m207 620.121: F#5 [D4 A4]
+  m207 620.246: D6 [D4 A4]
+  m207 620.371: C#6 [D4 A4]
+  m207 620.496: B5
+  m207 620.621: A5
+  m207 620.746: G5
+  m207 620.871: F#5
+  m208 620.996: A3 F#4 A5   <== the moment, at time 621.125, while these notes sound
+  m208 622.246: G#5 [A3 F#4]
+  m208 622.371: A5 [A3 F#4]
+  m208 622.496: B5 [A3 F#4]
+  m208 622.621: A5 [A3 F#4]
+  m208 622.746: D4 G5 [A3]
+  m208 622.871: F#5 [A3 D4]
+  m208 622.996: C#4 E5 [A3]
+  m208 623.246: F#5 [A3 C#4]
+  m208 623.496: G5
+  m208 623.746: G#5
+  m209 623.996: A5
+  m209 624.496: D4 F#4 [A5]
+  m209 624.996: D4 F#4 [A5]
+  m209 625.162: Bb5 [D4 F#4]
+  m209 625.329: B5 [D4 F#4]
+  m209 625.496: C6
+  m209 625.662: C#6
+  m209 625.829: D6
+  m209 625.996: E6
+  m209 626.246: D6
+  m209 626.496: C#6
+  m209 626.746: D6
+  m210 626.996: F#5
+  m210 627.496: D4 A4 [F#5]
+  m210 627.996: D4 A4 [F#5]
+  m210 628.162: F#5 [D4 A4]
+  m210 628.329: G5 [D4 A4]
+  m210 628.496: G#5
+  m210 628.662: A5
+  m210 628.829: A#5
+  m210 628.996: B5   (last onset heard by the judging point)

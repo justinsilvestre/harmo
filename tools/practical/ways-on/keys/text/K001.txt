@@ -1,0 +1,32 @@
+K001: quartets-haydn-franz-joseph-op20-no5-4, measure 32, time 127.375 (quarter notes from the start)
+judging point: time 135.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: iio7
+key to judge: Ab (A-flat major)
+
+=== quartets-haydn-franz-joseph-op20-no5-4 around 127.375
+--- expert (main)
+m31       120.00   f: v64 [Cm]
+m32       124.00   f: iio7 [Gdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m31 120: F4 G5 [C5]
+  m31 121: Eb4 C6 [C5]
+  m31 121.5: D4 [C5 C6]
+  m31 122: Eb4 C6 [C5]
+  m31 123: C4 Eb5 C6
+  m32 124: Db5 C6
+  m32 125: G4 Bb5 [Db5]
+  m32 125.5: Ab5 [G4 Db5]
+  m32 126: G4 Bb5 [Db5]
+  m32 127: G4 Eb5 [Bb5]   <== the moment, at time 127.375, while these notes sound
+  m32 127.5: Db5 [G4 Bb5]
+  m33 128: Ab4 C5 [Bb5]
+  m33 129: G4 C6 [C5]
+  m33 129.5: Bb5 [G4 C5]
+  m33 130: F4 Ab5 [C5]
+  m33 131: Eb4 Db5 [Ab5]
+  m33 131.5: F4 C5 [Ab5]
+  m34 132: G4 Bb4 [Ab5]
+  m34 133: F4 Bb5 [Bb4]
+  m34 133.5: Ab5 [F4 Bb4]
+  m34 134: Eb4 G5 [Bb4]
+  m34 135: D4 C5 [G5]   (last onset heard by the judging point)

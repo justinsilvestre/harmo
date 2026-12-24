@@ -1,0 +1,87 @@
+S063: openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum, measure 6, time 15.5 (quarter notes from the start)
+judging point: time 23.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V64/ii
+chord to judge: ii6 in E (E major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum around 15.5
+--- expert (main)
+m3          8.00   E: V7 [BMm7]
+m3          8.50   E: I [EM]
+m4          9.00   E: V [BM]
+m4          9.50   E: vi [C#m]
+m4         10.00   E: V [BM]
+m4         11.50   E: viio7/vi [B#dd7]
+m5         12.00   E: vi [C#m]
+m5         12.50   E: viio7/vi [B#dd7]
+m5         13.00   E: vi [C#m]
+m5         13.50   E: viio7/vi [B#dd7]
+m5         14.00   E: vi [C#m]
+m5         14.50   E: viio43/ii [E#dd7]
+m6         15.00   E: ii6 [F#m]
+m6         15.50   E: V64/ii [C#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m3 7.5: B4 [E3 B3]
+  m3 7.66667: G#5 [E3 B3]
+  m3 7.83333: B4 [E3 B3]
+  m3 8: A4 [E3 B3]
+  m3 8.16667: F#5 [E3 B3]
+  m3 8.33333: A4 [E3 B3]
+  m3 8.5: G#4 [E3 B3]
+  m3 8.66667: E5 [E3 B3]
+  m3 8.83333: G#4 [E3 B3]
+  m4 9: B2 F#4 [B3]
+  m4 9.16667: D#5 [B2 B3]
+  m4 9.33333: F#4 [B2 B3]
+  m4 9.5: E4
+  m4 9.66667: C#5
+  m4 9.75: C#3 [C#5]
+  m4 9.83333: E4 [C#3]
+  m4 10: B2 D#4
+  m4 10.1667: B4 [B2]
+  m4 10.3333: D#4 [B2]
+  m4 10.5: C#4 [B2]
+  m4 10.6667: A4 [B2]
+  m4 10.8333: C#4 [B2]
+  m4 11: B3 [B2]
+  m4 11.1667: G#4 [B2]
+  m4 11.3333: B3 [B2]
+  m4 11.5: B#2 A3
+  m4 11.6667: F#4 [B#2]
+  m4 11.8333: A3 [B#2]
+  m5 12: C#3 G#3
+  m5 12.1667: E4 [C#3]
+  m5 12.3333: G#3 [C#3]
+  m5 12.5: B#2 A3
+  m5 12.6667: F#4 [B#2]
+  m5 12.8333: A3 [B#2]
+  m5 13: C#3 G#3
+  m5 13.1667: E4 [C#3]
+  m5 13.3333: G#3 [C#3]
+  m5 13.5: B#2 A3
+  m5 13.6667: F#4 [B#2]
+  m5 13.8333: A3 [B#2]
+  m5 14: C#3 G#3
+  m5 14.1667: E4 [C#3]
+  m5 14.3333: G#3 [C#3]
+  m5 14.5: B2 D4
+  m5 14.6667: E#4 [B2]
+  m5 14.8333: D4 [B2]
+  m6 15: A2 C#4
+  m6 15.1667: F#4 [A2]
+  m6 15.3333: C#4 [A2]
+  m6 15.5: G#2 E#4 G#4   <== the moment
+  m6 15.6667: C#4 [G#2]
+  m6 15.8333: E#4 G#4 [G#2]
+  m6 16: F#2 F#4 A4
+  m6 16.5: E2 C#4 F#4 A4
+  m6 17: D#2 D#4 F#4 A4
+  m6 17.5: C#2 E4 F#4 A4
+  m7 18: B1 F#4 A4
+  m7 18.75: E4 G#4 [B1]
+  m7 18.875: B3 F#4 [B1]
+  m7 19: B3 F#4 [B1]
+  m8 21: B1 F#4 A4
+  m8 21.75: E4 G#4 [B1]
+  m8 21.875: B3 F#4 [B1]
+  m8 22: B3 F#4 [B1]
+  m8 23.5: E2 E3 B3 G#4 B4   (last onset heard by the judging point)

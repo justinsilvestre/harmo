@@ -1,0 +1,49 @@
+S021: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 22, time 86.25 (quarter notes from the start)
+judging point: time 94.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V65 | Bb: V65
+chord to judge: I in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 86.25
+--- expert (main)
+m21        80.00   Bb: I [BbM]
+m22        84.00   Bb: V65 [FMm7]
+m22        85.00   Bb: I [BbM]
+m22        86.00   Bb: V65 [FMm7]
+--- expert (B)
+m21        80.00   Bb: I [BbM]
+m22        84.00   Bb: V65 [FMm7]
+m22        85.00   Bb: I [BbM]
+m22        86.00   Bb: V65 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m20 78.5: G5
+  m20 79: Bb3 Eb4 G4 Bb5
+  m20 79.5: G5 [Bb3 Eb4 G4]
+  m21 80: Bb3 D4 F4 E5
+  m21 80.5: F5 [Bb3 D4 F4]
+  m21 81: G5
+  m21 81.5: F5
+  m21 82: Eb5
+  m21 82.5: D5
+  m21 83: Bb3 D4 F4 C5
+  m21 83.5: Bb4 [Bb3 D4 F4]
+  m22 84: A3 F4 Eb5
+  m22 84.5: C5 [A3 F4]
+  m22 85: Bb3 F4 D5
+  m22 85.5: Bb4 [Bb3 F4]
+  m22 86: A3 F4 Eb5   <== the moment, at time 86.25, while these notes sound
+  m22 86.5: C5 [A3 F4]
+  m22 87: Bb3 F4 D5
+  m22 87.5: Bb4 [Bb3 F4]
+  m23 88: F3 F4 C5
+  m23 88.5: Bb4 [F3 F4]
+  m23 89: A4
+  m23 89.5: G4
+  m23 90: F4
+  m23 90.5: Eb4
+  m23 91: D4
+  m23 91.5: C4
+  m24 92: Bb2 Bb3
+  m24 92.5: B2 [Bb3]
+  m24 93: C3
+  m24 93.5: C#3
+  m24 94: D3   (last onset heard by the judging point)

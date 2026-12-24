@@ -1,0 +1,67 @@
+Q057: openscore-liedercorpus-wolf-hugo-eichendorff-lieder-08-nachtzauber, measure 63, time 188.875 (quarter notes from the start)
+judging point: time 196.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F#: I
+key to judge: B (B major)
+
+=== openscore-liedercorpus-wolf-hugo-eichendorff-lieder-08-nachtzauber around 188.875
+--- expert (main)
+m62       183.00   F#: iio64 [G#d]
+m63       186.00   F#: I [F#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m61 181: C#4 [F#2 C#3 F#3 C#5]
+  m61 181.25: E#4 [F#2 C#3 F#3 C#5]
+  m61 181.5: F#4 [F#2 C#3 F#3]
+  m61 181.75: B#4 [F#2 C#3 F#3]
+  m61 182: C#5 [F#2 C#3 F#3]
+  m61 182.25: G##4 [F#2 C#3 F#3]
+  m61 182.5: A#4 [F#2 C#3 F#3]
+  m61 182.75: F#5 [F#2 C#3 F#3]
+  m62 183: D4
+  m62 183.25: F##5 [D4]
+  m62 183.5: G#5 [D4]
+  m62 183.75: B4 [D4]
+  m62 184: B4 F##5 [D4]
+  m62 184.25: G#5 [D4 B4]
+  m62 184.5: B4 [D4 B4]
+  m62 184.75: E4 F##5 [B4]
+  m62 185: D4 G#5 [B4]
+  m62 185.25: B4 [D4 B4]
+  m62 185.5: F##5 [D4 B4]
+  m62 185.75: G#5 [D4 B4]
+  m63 186: F#2 C#4 F#4 A#4 C#5
+  m63 186.25: C#3 [C#4 F#4 A#4 C#5]
+  m63 186.5: F#3 [C#4 F#4 A#4 C#5]
+  m63 186.75: A#3 F#4 F#5 [A#4]
+  m63 187: A#2 F#4 A#4 C#5 F#5 [A#4]
+  m63 187.25: C#3 [F#4 A#4 C#5 F#5]
+  m63 187.5: F#3 F#4 F#5 [A#4]
+  m63 187.75: A#3 [F#4 A#4 F#5]
+  m63 188: C#3 A#4 C#5 F#5 A#5 [A#4]
+  m63 188.25: F#3 [A#4 C#5 F#5 A#5]
+  m63 188.5: A#3 A#4 A#5 [A#4]
+  m63 188.75: C#4 [A#4 A#5]   <== the moment, at time 188.875, while these notes sound
+  m64 189: D#3 B#4 F#5 B#5 [A#4]
+  m64 189.25: A#3 [A#4 B#4 F#5 B#5]
+  m64 189.5: B#3 [A#4 B#4 F#5 B#5]
+  m64 189.75: F#4 D#5 D#6 [A#4]
+  m64 190: F#3 D#5 A#5 D#6 [A#4]
+  m64 190.25: B#3 [A#4 D#5 A#5 D#6]
+  m64 190.5: D#4 D#5 D#6 [A#4]
+  m64 190.75: A#4 [A#4 D#5 D#6]
+  m64 191: B#3 F#5 A#5 F#6 [A#4]
+  m64 191.25: F#4 [A#4 F#5 A#5 F#6]
+  m64 191.5: A#4 F#5 F#6 [A#4]
+  m64 191.75: D#5 [A#4 F#5 F#6]
+  m65 192: F#4 F#5 A#5 C#6 A#6 [A#4]
+  m65 192.25: A#4 [F#4 A#4 A#5 C#6 A#6]
+  m65 192.5: C#5 [F#4 A#5 C#6 A#6]
+  m65 192.75: D#5 B#5 F#6 [F#4]
+  m65 193: F#5 A#5 C#6 A#6 [F#4]
+  m65 193.25: A#4 [F#4 A#5 C#6 A#6]
+  m65 193.5: C#5 [F#4 A#5 C#6 A#6]
+  m65 193.75: D#5 B#5 F#6 [F#4]
+  m65 194: F#5 A#5 C#6 A#6 [F#4]
+  m65 194.25: A#4 [F#4 A#5 C#6 A#6]
+  m65 194.5: C#5 [F#4 A#5 C#6 A#6]
+  m65 194.75: D#5 B#5 F#6 [F#4]
+  m66 195: F#4 C#5 F#5 A#5 C#6 A#6   (last onset heard by the judging point)

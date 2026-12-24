@@ -1,0 +1,48 @@
+R063: quartets-beethoven-ludwig-van-op018-no2-4, measure 190, time 379.75 (quarter notes from the start)
+judging point: time 387.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V2
+chord to judge: vi6 in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-4 around 379.75
+--- expert (main)
+m187      372.00   C: V [GM]
+m188      374.00   C: I6 [CM]
+m189      376.00   C: V6 [GM]
+m190      378.00   C: V2 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m187 372: G2 E3 G3 C5
+  m187 372.5: G3 G4 [G2 C5]
+  m187 373: C3 G3 G4
+  m187 373.5: G3 G4 [C3 G4]
+  m188 374: E3 G3 G4 C5
+  m188 374.5: G3 G4 [E3 C5]
+  m188 375: G3 G4 E5 [E3]
+  m188 375.5: D3 G3 G4 [E5]
+  m188 375.75: C3 [G3 G4 E5]
+  m189 376: B2 G3 G4 [E5]
+  m189 376.5: C3 G3 G4 D5
+  m189 376.75: C5 [C3 G3 G4]
+  m189 377: D3 G3 G4 B4
+  m189 377.5: E3 G3 G4 C5
+  m190 378: F3 G3 G4 D5 B5
+  m190 378.5: G3 G4 E5 C6
+  m190 379: G3 G4 F5 D6
+  m190 379.5: G3 G4 E6   <== the moment, at time 379.75, while these notes sound
+  m191 380: G2 G3 G4 F6
+  m191 380.5: G3 G4 [G2]
+  m191 381: D3 G3 G4
+  m191 381.5: G3 G4 [D3 G4]
+  m192 382: F3 G3 G4 D5
+  m192 382.5: G3 G4 [F3 D5]
+  m192 383: G3 G4 F5 [F3]
+  m192 383.5: E3 G3 G4 [F5]
+  m192 383.75: D3 [G3 G4 F5]
+  m193 384: C3 G3 G4 [F5]
+  m193 384.5: D3 G3 G4 E5
+  m193 384.75: D5 [D3 G3 G4]
+  m193 385: E3 G3 G4 C5
+  m193 385.5: F3 G3 G4 D5
+  m194 386: G3 G4 E5 C6
+  m194 386.5: G3 G4 F5 D6 [G3]
+  m194 387: C4 G5 E6 [G3]
+  m194 387.5: D4 F6 [G3 G5]   (last onset heard by the judging point)

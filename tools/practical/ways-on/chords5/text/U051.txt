@@ -1,0 +1,20 @@
+U051: quartets-haydn-franz-joseph-op20-no4-1, measure 14, time 39.375 (quarter notes from the start)
+judging point: time 47.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+chord to judge: I7 in D (D major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-1 around 39.375
+--- expert (main)
+m11        32.00   D: V65 [AMm7]
+m12        33.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m11 32: C#3 E4 G4 [A3]
+  m12 33: D3 D4 F#4 [A3]
+  m13 36: D2 D3 D4
+  m13 37: D2 D3 D4
+  m13 38: D2 D3 D4
+  m14 39: D2 D3 D4   <== the moment, at time 39.375, while these notes sound
+  m15 42: A3 C#4 G4 [D2]
+  m16 45: D4 F#4 [D2 A3]
+  m16 46: C#3 G4 B4 [D2]
+  m16 47: D3 F#4 A4 [D2]   (last onset heard by the judging point)

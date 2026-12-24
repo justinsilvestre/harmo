@@ -1,0 +1,31 @@
+T009: early-choral-bach-johann-sebastian-chorales-362, measure 1, time 2.625 (quarter notes from the start)
+judging point: time 10.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: vi
+chord to judge: vi2 in G (G major), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-362 around 2.625
+--- expert (main)
+m0          0.00   G: I [GM]
+m1          1.00   G: vi [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: G3 B3 D4 G4
+  m0 0.5: F#3 [B3 D4 G4]
+  m1 1: E3 B3 E4 G4
+  m1 1.5: F#4 A4 [E3 B3]
+  m1 2: E4 G4 B4 [E3]
+  m1 2.5: D3 [E4 G4 B4]   <== the moment, at time 2.625, while these notes sound
+  m1 3: C3 E4 G4 A4
+  m1 3.5: D4 F#4 [C3 A4]
+  m1 4: D4 G4 [C3]
+  m1 4.5: B2 [D4 G4]
+  m2 5: C3 E4 G4 A4
+  m2 5.5: A2 C4 [G4 A4]
+  m2 6: D3 A3 F#4 A4
+  m2 6.5: D4 [D3 F#4 A4]
+  m2 7: G2 D4 G4 B4
+  m2 8: C3 E4 G4
+  m2 8.5: F#4 A4 [C3 E4]
+  m3 9: G3 D4 G4 B4
+  m3 9.5: F#3 B4 [D4 B4]
+  m3 10: E3 G3 C5 [B4]
+  m3 10.5: A3 A4 [E3 C5]   (last onset heard by the judging point)

@@ -1,0 +1,25 @@
+R092: early-choral-monteverdi-claudio-madrigals-book-4-06, measure 61, time 243 (quarter notes from the start)
+judging point: time 251 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: viiø7/V
+chord to judge: viø7 in g (G minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-06 around 243
+--- expert (main)
+m60       236.00   Bb: I [BbM]
+m61       242.00   Bb: I6 [BbM]
+m61       243.00   Bb: viiø7/V [Edm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m59 235: Bb2 D4 F4 Bb4
+  m60 236: Bb3 D4 F4 Bb4 D5
+  m60 237.5: C5 E5 [Bb3 D4 F4]
+  m60 238: D5 F5 [Bb3 D4 F4]
+  m61 240: Bb2 D4 F4 D5 F5
+  m61 241: C3 D4 F4 C5 E5
+  m61 242: D3 D4 F4 Bb4 D5
+  m61 243: E3 G3 G4 [Bb4 D5]   <== the moment
+  m61 243.5: G4 C5 [E3 G3 G4]
+  m62 244: F3 C4 F4 A4 C5
+  m62 245: F3 A3 F4 A4 D5
+  m62 247: F3 C4 F4 A4
+  m62 247.5: F3 C4 F4 A4
+  m63 248: G3 Bb3 D4 G4 Bb4   (last onset heard by the judging point)

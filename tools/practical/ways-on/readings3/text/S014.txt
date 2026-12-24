@@ -1,0 +1,19 @@
+S014: early-choral-monteverdi-claudio-madrigals-book-4-06, measure 54, time 213.125 (quarter notes from the start)
+judging point: time 221.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7/V
+chord to judge: IV7 in d (D minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-06 around 213.125
+--- expert (main)
+m53       208.00   F: vi [Dm]
+m54       212.00   F: V7/V [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m52 206: D4 [D4 F4]
+  m53 208: D4 F4
+  m53 210: D4 F4
+  m53 211: D4 F4
+  m54 212: G3 D4 F4   <== the moment, at time 213.125, while these notes sound
+  m54 214: B3 E4 [G3]
+  m55 216: F#3 C#4 E4
+  m55 218: F#3 D4
+  m56 220: A3 D4 E4   (last onset heard by the judging point)

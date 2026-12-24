@@ -1,0 +1,32 @@
+U034: early-choral-monteverdi-claudio-madrigals-book-5-08, measure 91, time 363.25 (quarter notes from the start)
+judging point: time 371.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: v
+chord to judge: ii in c (C minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-08 around 363.25
+--- expert (main)
+m90       356.00   g: i [Gm]
+m90       358.00   g: V65/VII [CMm7]
+m90       359.00   g: VII [FM]
+m91       360.00   g: III65 [BbMM7]
+m91       361.00   g: VI [EbM]
+m91       362.00   g: ii65 [Amm7]
+m91       363.00   g: v [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m90 356: Bb4 D5
+  m90 357: G3 [Bb4 D5]
+  m90 358: E3 C5 [Bb4]
+  m90 359: F3 C4 A4 [C5]
+  m91 360: D3 D4 A4 Bb4
+  m91 361: Eb3 Bb3 G4 G5 [Bb4]
+  m91 362: C3 C4 A4 E5 [G4]
+  m91 363: D3 A3 F4 F5 [A4]   <== the moment, at time 363.25, while these notes sound
+  m92 364: Bb2 Bb3 F4 G4 D5
+  m92 365: C3 G3 Eb4 Eb5 [G4]
+  m92 366: A2 A3 F4 C5 [Eb4]
+  m92 367: Bb2 F3 D4 F4 D5
+  m93 368: G2 Bb3 D4 G4 Bb4
+  m93 369: D4 [G2 Bb3 G4 Bb4]
+  m93 369.5: Bb3 [G2 D4 G4 Bb4]
+  m93 370: G3 Bb3 D4 G4 Bb4
+  m93 371: G3 D4 G4 [G3 Bb4]   (last onset heard by the judging point)

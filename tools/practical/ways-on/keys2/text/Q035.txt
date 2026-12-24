@@ -1,0 +1,23 @@
+Q035: piano-sonatas-beethoven-ludwig-van-op090-1, measure 237, time 710.75 (quarter notes from the start)
+judging point: time 718.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: viio7
+key to judge: G (G major)
+
+=== piano-sonatas-beethoven-ludwig-van-op090-1 around 710.75
+--- expert (main)
+m235      703.00   G: I [GM]
+m237      709.00   e: viio7 [D#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m235 703: G4 B4 G5 B5
+  m235 705: G5 B5
+  m236 706: G5 B5
+  m236 707.5: F#5 A5
+  m236 708: E5 G5 B5
+  m237 709: D#5 A5 C6   <== the moment, at time 710.75, while these notes sound
+  m237 711: E5 E6
+  m238 712: G2 E3 B3 [E5 E6]
+  m238 713.5: D#5 D#6 [G2 E3 B3]
+  m238 714: E5 E6 [G2 E3 B3]
+  m239 715: A2 C4 E4 F#4
+  m239 717: A#2 C#4 E4 F#4
+  m240 718: B2 A3 D#4 F#4   (last onset heard by the judging point)

@@ -1,0 +1,57 @@
+W122: quartets-haydn-franz-joseph-op20-no5-1, measure 41, time 163 (quarter notes from the start)
+judging point: time 171 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: ii
+chord to judge: V6 in Db (D-flat major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no5-1 around 163
+--- expert (main)
+m39       155.00   Ab: V7 [EbMm7]
+m40       156.00   Ab: I [AbM]
+m41       160.00   Ab: IV [DbM]
+m41       162.00   Ab: ii [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m39 155: G3 Bb3 Eb5 Db6
+  m39 155.25: Eb5 [G3 Bb3 Eb5]
+  m39 155.5: Eb5
+  m40 156: Ab3 C4 Eb4 C6
+  m40 156.25: Ab5 [Ab3 C4 Eb4]
+  m40 156.5: Eb6 [Ab3 C4 Eb4]
+  m40 156.75: C6 [Ab3 C4 Eb4]
+  m40 157: Eb6
+  m40 157.25: C6
+  m40 157.5: Eb6
+  m40 157.75: C6
+  m40 158: C3 Ab4 Ab5
+  m40 158.5: Eb4 Gb5 Ab5 [C3 Ab4]
+  m40 159: F4 F5 [C3 Ab4]
+  m40 159.5: Gb4 E5 Ab5 [C3 Ab4]
+  m41 160: Db3 Gb4 E5 Ab5 [Ab4]
+  m41 160.5: Db3 F4 F5 [Ab4]
+  m41 161: Db3 F4 F5 [Ab4]
+  m41 161.5: Db3 A3 C5 [F5]
+  m41 162: Db3 Bb3 Db5 [F5]
+  m41 162.25: Db5 [Db3 Bb3 Db5]
+  m41 162.5: Db6 [Db3 Bb3 Db5]
+  m41 163: C6   <== the moment
+  m41 163.5: Bb5
+  m42 164: Eb3 C4 Ab4 Eb6
+  m42 164.5: Eb3 C4 Ab4 [Eb6]
+  m42 165: Eb3 C4 Ab4 [Eb6]
+  m42 165.5: Eb3 C4 Ab4 [Eb6]
+  m42 166: Eb3 Db4 G4 Bb5
+  m42 166.5: Eb3 Db4 G4 [Bb5]
+  m42 167: Eb3 Db4 G4 [Bb5]
+  m42 167.5: Eb3 Db4 G4 [Bb5]
+  m43 168: F3 C4 Ab4 Ab5
+  m43 168.25: Db5 [F3 C4 Ab5]
+  m43 168.5: F2 C5 [C4 Ab5]
+  m43 168.75: Db5 [F2 C4 Ab5]
+  m43 169: Eb5 [Ab5]
+  m43 169.25: Db5 [Ab5]
+  m43 169.5: F3 Ab3 C5 [Ab5]
+  m43 169.75: Db5 [F3 Ab3 Ab5]
+  m43 170: Eb3 Bb3 G5
+  m43 170.25: Db5 [Eb3 Bb3 G5]
+  m43 170.5: Eb2 C4 Eb5 [G5]
+  m43 170.75: Bb4 [Eb2 C4 G5]
+  m43 171: Db5 [G5]   (last onset heard by the judging point)

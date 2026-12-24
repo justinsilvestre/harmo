@@ -1,0 +1,25 @@
+R034: early-choral-monteverdi-claudio-madrigals-book-4-01, measure 36, time 143.625 (quarter notes from the start)
+judging point: time 151.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+chord to judge: I6 in F (F major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-01 around 143.625
+--- expert (main)
+m35       136.00   a: i [Am]
+m36       140.00   a: VI6 [FM]
+m36       142.00   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m35 136: A3 D4 E4 A4 E5
+  m35 138: C4 E4 A4 [A3 E5]
+  m36 140: A3 C4 F4 A4
+  m36 141: A4 [A3 C4 F4 A4]
+  m36 142: E4 [A3 C4 A4]
+  m36 143: A4 [A3 C4 E4 A4]   <== the moment, at time 143.625, while these notes sound
+  m37 144: Bb3 E4 A4
+  m37 145: D4 G4 [Bb3]
+  m37 146: Bb3 D4 F4
+  m37 147: D4 [Bb3 D4]
+  m38 148: A3 D4 F4
+  m38 149: A5 [A3 D4 F4]
+  m38 150: A3 C#4 E4 A5
+  m38 151: A5 [A3 C#4 E4]   (last onset heard by the judging point)

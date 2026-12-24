@@ -1,0 +1,40 @@
+R121: variations-and-grounds-mozart-wolfgang-amadeus-k501, measure 155, time 310.375 (quarter notes from the start)
+judging point: time 318.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I | G: I
+chord to judge: IV in D (D major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k501 around 310.375
+--- expert (main)
+m152      302.50   G: I [GM]
+m152      303.50   G: V7 [DMm7]
+m153      304.50   G: I [GM]
+m153      305.50   G: V7 [DMm7]
+m154      306.50   G: I [GM]
+--- expert (B)
+m152      302.50   G: I [GM]
+m152      303.50   G: V7 [DMm7]
+m153      304.50   G: I [GM]
+m153      305.50   G: V7 [DMm7]
+m154      306.50   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m151 302.375: B4 [G1 G2 D3 C4 D4]
+  m152 302.5: G1 G2 G3 B3 D4 G4
+  m152 303.5: D3 F#3 C4 D4 A4
+  m152 304: D3 F#3 C4 D4 A4
+  m152 304.375: B4 [D3 F#3 C4 D4]
+  m153 304.5: G2 G3 B3 D4 G4
+  m153 304.625: A4 [G2 G3 B3 D4]
+  m153 304.75: B4 [G2 G3 B3 D4]
+  m153 304.875: C5 [G2 G3 B3 D4]
+  m153 305: D5
+  m153 305.125: E5
+  m153 305.25: F#5
+  m153 305.375: G5
+  m153 305.5: D4 F#4 C5 D5 A5
+  m153 306: D4 F#4 C5 D5 A5
+  m153 306.375: B5 [D4 F#4 C5 D5]
+  m154 306.5: G3 G4 B4 D5 G5
+  m154 307: B5
+  m154 307.5: G3 G4 B4 D5 D6
+  m154 308: B5
+  m155 308.5: G3 G4 B4 D5 G5   <== the moment, at time 310.375, while these notes sound

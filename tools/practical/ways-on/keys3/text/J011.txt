@@ -1,0 +1,70 @@
+J011: variations-and-grounds-beethoven-ludwig-van-woo-64, measure 21, time 78.375 (quarter notes from the start)
+judging point: time 86.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V6 | F: V6
+key to judge: C (C major)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-64 around 78.375
+--- expert (main)
+m19        71.00   F: IV [BbM]
+m19        72.00   F: I6 [FM]
+m20        73.00   F: I [FM]
+m20        74.00   F: V [CM]
+m20        75.00   F: IV [BbM]
+m20        76.00   F: V2 [CMm7]
+m21        77.00   F: I6 [FM]
+m21        78.00   F: V6 [CM]
+--- expert (B)
+m20        73.00   F: I6 [FM]
+m20        75.00   F: IV [BbM]
+m20        76.00   F: V [CM]
+m21        77.00   F: I6 [FM]
+m21        78.00   F: V6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 70.6667: F4 [C4]
+  m19 71: Bb3 E5
+  m19 71.3333: D5 [Bb3]
+  m19 71.6667: F4 [Bb3]
+  m19 72: A3 D5
+  m19 72.3333: C5 [A3]
+  m19 72.6667: F4 [A3]
+  m20 73: F5
+  m20 73.3333: F4
+  m20 73.6667: F5
+  m20 74: C4 D#5
+  m20 74.3333: E5 [C4]
+  m20 74.6667: F4 [C4]
+  m20 75: Bb3 E5
+  m20 75.3333: D5 [Bb3]
+  m20 75.6667: F4 [Bb3]
+  m20 76: D5 [Bb3]
+  m20 76.3333: C4 C5
+  m20 76.6667: Bb3 E4
+  m21 77: A3 F4
+  m21 77.3333: C4 [A3]
+  m21 77.6667: F4 [A3]
+  m21 78: E3 G4
+  m21 78.3333: B3 [E3]   <== the moment, at time 78.375, while these notes sound
+  m21 78.6667: C4 [E3]
+  m21 79: F3 A4
+  m21 79.3333: E4 [F3]
+  m21 79.6667: F4 [F3]
+  m21 80: D3 Bb4
+  m21 80.3333: E4 [D3]
+  m21 80.6667: F4 [D3]
+  m22 81: C3 C5
+  m22 81.3333: F3 [C5]
+  m22 81.6667: A3 [C5]
+  m22 82: C4 [C5]
+  m22 82.3333: D4 [C5]
+  m22 82.6667: B3 [C5]
+  m22 83: C4 [C5]
+  m22 83.3333: D5 [C4]
+  m22 83.6667: C5 [C4]
+  m22 84: Bb4
+  m22 84.3333: A4
+  m22 84.6667: G4
+  m23 85: F4
+  m23 85.3333: D4 [F4]
+  m23 85.6667: C4 [F4]
+  m23 86: Bb3
+  m23 86.3333: A3   (last onset heard by the judging point)

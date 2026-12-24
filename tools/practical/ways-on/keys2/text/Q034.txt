@@ -1,0 +1,35 @@
+Q034: openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur, measure 60, time 174.125 (quarter notes from the start)
+judging point: time 182.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: V43/iv
+key to judge: g# (G-sharp minor)
+
+=== openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur around 174.125
+--- expert (main)
+m57       167.00   B: V7 [F#Mm7]
+m58       168.00   B: I [BM]
+m60       173.00   B: V43/iv [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m57 167: F#4 A#4 E5 F#5 [F#3 A#3 E4 C#5]
+  m58 168: B1 B2 F#3 B3 D#4 F#4 D#5
+  m58 169: C#5 [B1 B2 F#3 B3 D#4 F#4 D#5]
+  m58 169.5: B4 [B1 B2 F#3 B3 D#4 F#4 D#5]
+  m58 170: F#4 [B1 B2 F#3 B3 D#4 F#4 D#5]
+  m58 170.5: G#4 [B1 B2 F#3 B3 D#4 F#4 D#5]
+  m59 171: D#4 [B1 B2 F#3 B3 D#4 F#4 D#5]
+  m59 171.333: C#4 [B1 B2 F#3 B3 D#4 F#4 D#5]
+  m59 171.667: D#4 [C#4]
+  m59 172: B3
+  m59 172.333: C#4
+  m59 172.667: D#4 [C#4]
+  m60 173: F#4 A4 B4 D#5 B5   <== the moment, at time 174.125, while these notes sound
+  m61 176: B3 G4 B4 E5 B5
+  m61 178: D#3 A#3 C#4 D#4 F##4
+  m61 178.333: C#4 [D#3 A#3 C#4 D#4 F##4]
+  m61 178.667: D#4 [D#3 A#3 C#4 D#4 F##4]
+  m62 179: G#3 B3 D#4 G#4
+  m62 179.667: D#4 [G#3 B3 D#4 G#4]
+  m62 180: F#3 B3 D#4 F#4 B4
+  m62 181: B3 [F#3 B3 D#4 B4]
+  m62 181.333: C#4 [F#3 B3 D#4 B4]
+  m62 181.667: D#4 [C#4]
+  m63 182: F#1 C#4 B4 E5 B5   (last onset heard by the judging point)

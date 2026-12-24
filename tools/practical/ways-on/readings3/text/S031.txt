@@ -1,0 +1,74 @@
+S031: piano-sonatas-beethoven-ludwig-van-op111-1, measure 127, time 505 (quarter notes from the start)
+judging point: time 513 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V7
+chord to judge: VI2 in f (F minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 505
+--- expert (main)
+m126      500.12   f: i6 [Fm]
+m127      504.12   f: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m125 497.119: E2 E3 C6
+  m125 497.869: Db2 Db3 [C6]
+  m125 498.119: Db2 Db3
+  m125 498.369: C5 [Db2 Db3]
+  m125 498.619: E5 [Db2 Db3]
+  m125 498.869: G5 [Db2 Db3]
+  m125 499.119: C2 C3 C6
+  m125 499.869: Bb2 Bb3 [C6]
+  m126 500.119: Bb2 Bb3
+  m126 500.369: C5 [Bb2 Bb3]
+  m126 500.619: F5 [Bb2 Bb3]
+  m126 500.869: Ab5 [Bb2 Bb3]
+  m126 501.119: Ab2 Ab3 C6
+  m126 501.369: E6 [Ab2 Ab3]
+  m126 501.619: F6 [Ab2 Ab3]
+  m126 501.869: C6 [Ab2 Ab3]
+  m126 502.119: Eb6
+  m126 502.285: Db6
+  m126 502.452: Bb5 [Db6]
+  m126 502.619: Db6
+  m126 502.785: C6
+  m126 502.952: Ab5 [C6]
+  m126 503.119: C6
+  m126 503.285: Bb5
+  m126 503.452: G5 [Bb5]
+  m126 503.619: Bb5
+  m126 503.785: Ab5
+  m126 503.952: F5 [Ab5]
+  m127 504.119: C3 G3 C4 F5
+  m127 504.319: E5 [C3 G3 C4]
+  m127 504.519: F5 [C3 G3 C4]
+  m127 504.719: G5 [C3 G3 C4]
+  m127 504.919: F5 [C3 G3 C4]   <== the moment, at time 505, while these notes sound
+  m127 505.119: E5 [C3 G3 C4]
+  m127 505.869: C3 F3 C4 Ab4 Db5
+  m127 506.119: C3 E3 C4 G4 Db5
+  m127 506.319: C5 [C3 E3 C4 G4]
+  m127 506.519: Db5 [C3 E3 C4 G4]
+  m127 506.719: Eb5 [C3 E3 C4 G4]
+  m127 506.919: Db5 [C3 E3 C4 G4]
+  m127 507.119: C5 [C3 E3 C4 G4]
+  m127 507.869: E3 G3 C4 Bb5
+  m128 508.119: F3 Ab3 C4 Bb5
+  m128 508.319: Ab5 [F3 Ab3 C4]
+  m128 508.519: Bb5 [F3 Ab3 C4]
+  m128 508.619: F3 Ab3 C4 [Bb5]
+  m128 508.719: C6 [F3 Ab3 C4]
+  m128 508.919: Bb5 [F3 Ab3 C4]
+  m128 509.119: Ab5
+  m128 509.619: F#3 A3 Eb4 C6
+  m128 510.119: G3 B3 D4 C6
+  m128 510.319: B5 [G3 B3 D4]
+  m128 510.519: C6 [G3 B3 D4]
+  m128 510.619: G3 B3 D4 [C6]
+  m128 510.719: D6 [G3 B3 D4]
+  m128 510.919: C6 [G3 B3 D4]
+  m128 511.119: B5
+  m128 511.619: G3 B3 F4 D6
+  m129 512.119: Ab3 C4 Eb4 D6
+  m129 512.319: C6 [Ab3 C4 Eb4]
+  m129 512.519: D6 [Ab3 C4 Eb4 C6]
+  m129 512.619: Ab3 C4 Eb4 [D6]
+  m129 512.719: Eb6 [Ab3 C4 Eb4]
+  m129 512.919: D6 [Ab3 C4 Eb4 Eb6]   (last onset heard by the judging point)

@@ -1,0 +1,107 @@
+W172: variations-and-grounds-mozart-wolfgang-amadeus-k398, measure 144, time 451.875 (quarter notes from the start)
+judging point: time 459.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I | F: I
+chord to judge: viio6 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k398 around 451.875
+--- expert (main)
+m142      444.00   F: I [FM]
+--- expert (B)
+m142      444.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m142 444: F3 C6
+  m142 444.167: A3 A5
+  m142 444.333: C4 F5 [A3 A5]
+  m142 444.5: F4 C5
+  m142 444.667: C4 F5
+  m142 444.833: A3 A5 [C4 F5]
+  m142 445: F3 C6
+  m142 445.167: A3 A5
+  m142 445.333: C4 F5 [A3 A5]
+  m142 445.5: F3 Bb5
+  m142 445.667: G3 G5
+  m142 445.833: Bb3 E5 [G3 G5]
+  m142 446: F3 A5
+  m142 446.167: A3 F5
+  m142 446.333: C4 C5 [A3 F5]
+  m142 446.5: F3 A5
+  m142 446.667: A3 F5
+  m142 446.833: C4 C5 [A3 F5]
+  m143 447: F3 A5
+  m143 447.167: A3 F5
+  m143 447.333: C4 C5 [A3 F5]
+  m143 447.5: F4 A4
+  m143 447.667: C4 C5
+  m143 447.833: A3 F5 [C4 C5]
+  m143 448: F3 A5
+  m143 448.167: A3 F5
+  m143 448.333: C4 C5 [A3 F5]
+  m143 448.5: F4 A4
+  m143 448.667: C4 C5
+  m143 448.833: A3 F5 [C4 C5]
+  m143 449: F3 A5
+  m143 449.167: A3 F5
+  m143 449.333: C4 C5 [A3 F5]
+  m143 449.5: F3 Bb5
+  m143 449.667: Bb3 F5
+  m143 449.833: D4 D5 [Bb3 F5]
+  m144 450: F3 A5
+  m144 450.167: A3 F5
+  m144 450.333: C4 C5 [A3 F5]
+  m144 450.5: F4 A4
+  m144 450.667: C4 C5
+  m144 450.833: A3 F5 [C4 C5]
+  m144 451: F3 A5
+  m144 451.167: A3 F5
+  m144 451.333: C4 C5 [A3 F5]
+  m144 451.5: F3 G5
+  m144 451.667: G3 E5
+  m144 451.833: Bb3 Bb4 [G3 E5]   <== the moment, at time 451.875, while these notes sound
+  m144 452: F3 F5
+  m144 452.167: A3 C5
+  m144 452.333: C4 A4 [A3 C5]
+  m144 452.5: F3 F5
+  m144 452.667: A3 C5
+  m144 452.833: C4 A4 [A3 C5]
+  m145 453: C3 G5
+  m145 453.167: E3 E5
+  m145 453.333: G3 C5 [E3 E5]
+  m145 453.5: C4 G4
+  m145 453.667: G3 C5
+  m145 453.833: E3 E5 [G3 C5]
+  m145 454: C3 G5
+  m145 454.167: E3 E5
+  m145 454.333: G3 C5 [E3 E5]
+  m145 454.5: C4 G4
+  m145 454.667: G3 C5
+  m145 454.833: E3 E5 [G3 C5]
+  m145 455: C3 G5
+  m145 455.167: E3 E5
+  m145 455.333: G3 C5 [E3 E5]
+  m145 455.5: C3 G#5
+  m145 455.667: E3 E5
+  m145 455.833: G#3 C5 [E3 E5]
+  m146 456: C3 A5
+  m146 456.167: F3 F5
+  m146 456.333: A3 C5 [F3 F5]
+  m146 456.5: C4 A4
+  m146 456.667: A3 C5
+  m146 456.833: F3 F5 [A3 C5]
+  m146 457: C3 A5
+  m146 457.167: F3 F5
+  m146 457.333: A3 C5 [F3 F5]
+  m146 457.5: C3 G#5
+  m146 457.667: E3 E5
+  m146 457.833: G#3 C5 [E3 E5]
+  m146 458: C3 A5
+  m146 458.167: F3 F5
+  m146 458.333: A3 C5 [F3 F5]
+  m146 458.5: C3 G#5
+  m146 458.667: E3 E5
+  m146 458.833: G#3 C5 [E3 E5]
+  m147 459: C3 A5
+  m147 459.167: F3 F5
+  m147 459.333: A3 C5 [F3 F5]
+  m147 459.5: C4 A4
+  m147 459.667: A3 C5
+  m147 459.833: F3 F5 [A3 C5]   (last onset heard by the judging point)

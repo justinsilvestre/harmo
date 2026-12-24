@@ -1,0 +1,35 @@
+K095: openscore-liedercorpus-chaminade-cecile-sur-la-plage, measure 24, time 70.625 (quarter notes from the start)
+judging point: time 78.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: It6
+key to judge: Bb (B-flat major)
+
+=== openscore-liedercorpus-chaminade-cecile-sur-la-plage around 70.625
+--- expert (main)
+m22        63.00   d: bII7 [EbMM7]
+m22        65.00   d: viio6 [C#d]
+m23        66.00   d: i6 [Dm]
+m24        69.00   d: It6 [G#It+6]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m22 63: Eb1 Eb2 D3 G3 D4 D5
+  m22 64: Eb3 D4 Eb4 G4 D5 [D5]
+  m22 65: E2 E3 C#4 G4 C#5
+  m22 65.5: C#5 [E2 E3 C#4 G4 C#5]
+  m23 66: F1 F2 A3 D4 A4
+  m23 67: F3 D4 F4 A4 D5 A5 [F1 F2 A4]
+  m23 68: A4 [F1 F2 F3 D4 F4 A4 D5 A5]
+  m24 69: Bb1 Bb2 G#3 D4 G#4
+  m24 69.5: A4 [Bb1 Bb2 G#3 D4 G#4]
+  m24 70: G#4 [Bb1 Bb2 G#3 D4 G#4]
+  m24 70.5: D4 [Bb1 Bb2 G#3 D4 G#4]   <== the moment, at time 70.625, while these notes sound
+  m24 71: F1 F2 A3 D4 A4
+  m25 72: Bb1 Bb2 G#3 D4 G#4
+  m25 72.5: D4 [Bb1 Bb2 G#3 D4 G#4]
+  m25 73: G3 D4 G4 [Bb1 Bb2]
+  m25 74: Bb1 Bb2 [G3 D4 G4]
+  m25 74.5: D4 [Bb1 Bb2 G3 D4 G4]
+  m26 75: A1 A2 F3 D4 F4
+  m26 76: A3 D4 F4 D5 F5 [A1 A2 F4]
+  m26 77: F4 [A1 A2 A3 D4 F4 D5 F5]
+  m26 77.3333: A4 [A1 A2 A3 D4 F4 D5 F5]
+  m26 77.6667: D5 [A1 A2 A3 D4 F4 D5 F5]
+  m27 78: Ab1 Ab2 F3 Ab3 Db4 F4 F5   (last onset heard by the judging point)

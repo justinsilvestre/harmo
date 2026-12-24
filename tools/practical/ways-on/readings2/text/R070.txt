@@ -1,0 +1,35 @@
+R070: orchestral-haydn-franz-joseph-symphony-104-1, measure 79, time 314.375 (quarter notes from the start)
+judging point: time 322.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V
+chord to judge: I64 in A (A major), as a Roman numeral
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 314.375
+--- expert (main)
+m78       308.00   A: V7 [EMm7]
+m78       310.00   A: vi [F#m]
+m78       311.00   A: ii6 [Bm]
+m79       312.00   A: I64 [AM]
+m79       314.00   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m77 307: A3 [F#4 A4 D#5]
+  m78 308: E3 G#4 B4 D5
+  m78 310: F#3 A4 C#5
+  m78 311: D3 F#4 B4
+  m78 311.5: D4 [D3 B4]
+  m79 312: E3 C#4 A4
+  m79 313: E3 [C#4 A4]
+  m79 314: E3 E4 G#4 C#5   <== the moment, at time 314.375, while these notes sound
+  m79 315: E3 B4 [E4 G#4]
+  m80 316: F#2 F#3 A4
+  m80 316.5: A5 [F#2 F#3]
+  m80 317: F#3 F#4 A5
+  m80 317.5: A5 [F#3 F#4]
+  m80 318: A5 [F#3 F#4]
+  m80 318.5: G#5 [F#3 F#4]
+  m80 319: E3 E4 C#5 C#6
+  m80 319.5: C#5 C#6 [E3 E4]
+  m81 320: D3 D4 C#5 C#6
+  m81 320.5: F#5 [D3 D4]
+  m81 321: F#5 [D3 D4]
+  m81 321.5: F#5 [D3 D4]
+  m81 322: F#5 [D3 D4]   (last onset heard by the judging point)

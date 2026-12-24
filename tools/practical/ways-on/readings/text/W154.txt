@@ -1,0 +1,35 @@
+W154: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 188, time 565.625 (quarter notes from the start)
+judging point: time 573.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V/IV
+chord to judge: V/iv in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 565.625
+--- expert (main)
+m186      558.00   D: ii [Em]
+m187      560.00   D: V64/IV [DM]
+m187      561.00   D: i [Dm]
+m187      562.00   D: viio6 [C#d]
+m188      563.00   D: i [Dm]
+m188      564.00   D: V/IV [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m186 558: E4 G4 B4
+  m186 559.5: G4 B4 [E4]
+  m187 560: A3 G4 C#5
+  m187 560.5: F#4 D5 [A3]
+  m187 561: E4 D5
+  m187 561.5: D4 [D5]
+  m187 562: E4 [D5]
+  m187 562.5: C#5 [E4]
+  m188 563: D4 D5
+  m188 564: D4 A4 D5 F#5
+  m188 565.5: D4 A4 D5 F#5   <== the moment, at time 565.625, while these notes sound
+  m189 566: C4 D4 A4 F#5
+  m189 567: C4 D4 A4 F#5
+  m189 568.5: C4 D4 A4 F#5
+  m190 569: B3 G4 D5 F#5
+  m190 570: C#4 G4 A4 E5
+  m190 571.5: C#4 G4 A4 E5
+  m191 572: D4 F#4 A4 E5
+  m191 572.5: D5 [D4 F#4 A4]
+  m191 573: A3 E4 D5
+  m191 573.5: F#4 [A3 D5]   (last onset heard by the judging point)

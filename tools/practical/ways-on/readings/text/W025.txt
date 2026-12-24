@@ -1,0 +1,79 @@
+W025: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 347, time 1040.38 (quarter notes from the start)
+judging point: time 1048.38 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+chord to judge: VII in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 1040.38
+--- expert (main)
+m345     1033.00   F: V [CM]
+m346     1036.00   F: I64/V [CM]
+m346     1038.00   F: V7/V [GMm7]
+m347     1039.00   F: V [CM]
+--- expert (B)
+m345     1033.00   F: V [CM]
+m346     1036.00   F: I64/V [CM]
+m346     1038.00   F: V7/V [GMm7]
+m347     1039.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m344 1032.5: F3 A4
+  m344 1032.75: D3 [A4]
+  m344 1032.88: G4 [D3]
+  m345 1033: C3 G4
+  m345 1033.25: E3 [G4]
+  m345 1033.5: G3 [G4]
+  m345 1033.75: E3 [G4]
+  m345 1034: C3
+  m345 1034.12: C4 [C3]
+  m345 1034.25: E3 D4
+  m345 1034.38: E4 [E3]
+  m345 1034.5: G3 F4
+  m345 1034.62: G4 [G3]
+  m345 1034.75: E3 A4
+  m345 1034.88: B4 [E3]
+  m345 1035: C3 C5
+  m345 1035.12: D5 [C3]
+  m345 1035.25: E3 E5
+  m345 1035.38: B4 [E3]
+  m345 1035.5: G3 C5
+  m345 1035.62: G4 [G3]
+  m345 1035.75: E3 A4
+  m345 1035.88: E4 [E3]
+  m346 1036: G2 G4
+  m346 1036.25: C3 [G4]
+  m346 1036.5: E3 [G4]
+  m346 1036.75: C3 [G4]
+  m346 1037: G2 [G4]
+  m346 1037.25: C3 G4
+  m346 1037.5: E3 A4
+  m346 1037.75: C3 G4
+  m346 1038: G2 G4
+  m346 1038.25: B2 F4
+  m346 1038.5: D3 E4
+  m346 1038.75: B2 F4
+  m347 1039: C3 F3 B3 D4
+  m347 1039.5: D#4 [C3 F3 B3]
+  m347 1040: E3 C4 E4 [C3]   <== the moment, at time 1040.38, while these notes sound
+  m347 1041: C4
+  m347 1041.75: C4
+  m348 1042: C3 Bb3 C4
+  m348 1042.25: C#4 [C3 Bb3]
+  m348 1042.5: D4 [C3 Bb3]
+  m348 1042.67: Eb4 [C3 Bb3]
+  m348 1042.83: E4 [C3 Bb3 Eb4]
+  m348 1043: A3 F4 [C3]
+  m348 1044: C4
+  m348 1044.75: C4
+  m349 1045: C3 A3 C4
+  m349 1045.17: C#4 [C3 A3]
+  m349 1045.33: D4 [C3 A3 C#4]
+  m349 1045.5: Eb4 [C3 A3]
+  m349 1045.62: E4 [C3 A3]
+  m349 1045.75: F4 [C3 A3]
+  m349 1045.88: F#4 [C3 A3]
+  m349 1046: E3 G4 [C3]
+  m349 1047: C4
+  m349 1047.75: C4
+  m350 1048: C3 E3 C4
+  m350 1048.12: C#4 [C3 E3]
+  m350 1048.25: D4 [C3 E3]
+  m350 1048.38: Eb4 [C3 E3]   (last onset heard by the judging point)

@@ -1,0 +1,52 @@
+R096: variations-and-grounds-beethoven-ludwig-van-woo-76, measure 266, time 432 (quarter notes from the start)
+judging point: time 440 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV | F: IV
+chord to judge: I in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-76 around 432
+--- expert (main)
+m262      424.00   F: I/VI [DM]
+m263      426.00   F: V6/VI [AM]
+m264      428.00   F: vi [Dm]
+m265      430.00   F: I6 [FM]
+m266      432.00   F: IV [BbM]
+--- expert (B)
+m262      424.00   F: I/VI [DM]
+m263      426.00   F: V6/VI [AM]
+m264      428.00   F: vi [Dm]
+m265      430.00   F: I6 [FM]
+m266      432.00   F: IV [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m262 424: F#3 D4 F#4 A4
+  m262 424.5: D3 D4 F#4 A4
+  m262 425: D4 F#4 A4
+  m262 425.5: D4 F#4 A4
+  m263 426: C#4 E4 A4 G5
+  m263 426.5: C#4 E4 A4 E5
+  m263 427: C#4 E4 A4
+  m263 427.5: C#4 E4 A4
+  m264 428: F3 D4 F4 A4
+  m264 428.5: D3 D4 F4 A4
+  m264 429: D4 F4 A4
+  m264 429.5: D4 F4 A4
+  m265 430: A3 C4 F4 Eb5
+  m265 430.5: A3 C4 F4 C5
+  m265 431: A3 C4 F4
+  m265 431.5: A3 C4 F4
+  m266 432: D3 Bb3 D4 F4   <== the moment
+  m266 432.5: Bb2 Bb3 D4 F4
+  m266 433: Bb3 D4 F4
+  m266 433.5: Bb3 D4 F4
+  m267 434: F#3 A3 D4 C5
+  m267 434.5: F#3 A3 D4 A4
+  m267 435: F#3 A3 D4
+  m267 435.5: F#3 A3 D4
+  m268 436: Bb2 G3 Bb3 D4
+  m268 436.5: G2 G3 Bb3 D4
+  m268 437: G3 Bb3 D4
+  m268 437.5: G3 Bb3 D4
+  m269 438: E3 G3 C4 Bb4
+  m269 438.5: E3 G3 C4 G4
+  m269 439: E3 G3 C4
+  m269 439.5: E3 G3 C4
+  m270 440: A2 F3 A3 C4   (last onset heard by the judging point)

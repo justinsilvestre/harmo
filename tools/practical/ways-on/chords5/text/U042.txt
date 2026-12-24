@@ -1,0 +1,70 @@
+U042: variations-and-grounds-mozart-wolfgang-amadeus-k455, measure 230, time 869.375 (quarter notes from the start)
+judging point: time 877.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V | G: V
+chord to judge: V6 in G (G major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k455 around 869.375
+--- expert (main)
+m226      862.50   G: I [GM]
+m228      865.50   G: V6 [DM]
+m229      867.00   G: vi [Em]
+m230      868.50   G: V [DM]
+--- expert (B)
+m226      862.50   G: I [GM]
+m228      865.50   G: V6 [DM]
+m229      867.00   G: vi [Em]
+m230      868.50   G: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m225 861.502: F#4 A4 C5 D5 D6
+  m225 862.002: F#4 A4 C5 D5 D6
+  m226 862.502: G4 B4 D6
+  m226 862.752: C6 [G4 B4]
+  m226 863.002: B5
+  m226 863.252: A5
+  m226 863.502: G5
+  m227 864.002: G3 B4 D5 G5
+  m227 864.252: G4 [B4 D5 G5]
+  m227 864.502: F#4 G5
+  m227 864.752: G4 [G5]
+  m227 865.002: G3 B5
+  m227 865.252: G4 G5
+  m228 865.502: F#3 F#5
+  m228 865.752: F#4 [F#5]
+  m228 866.002: E4 F#5
+  m228 866.252: F#4 [F#5]
+  m228 866.502: F#3 A5
+  m228 866.752: F#4 F#5
+  m229 867.002: E3 E5
+  m229 867.252: E4 [E5]
+  m229 867.502: D#4 E5
+  m229 867.752: E4 [E5]
+  m229 868.002: E3 G5
+  m229 868.252: E4 E5
+  m230 868.502: D3 D5
+  m230 868.752: D4 [D5]
+  m230 869.002: F#3 [D5]
+  m230 869.252: F#4 [D5]   <== the moment, at time 869.375, while these notes sound
+  m230 869.502: G#3 D6
+  m230 869.752: G#4 [D6]
+  m231 870.002: A3 [D6]
+  m231 870.252: A4 [D6]
+  m231 870.502: E3 C#6
+  m231 870.752: E4 [C#6]
+  m231 871.002: F#3 C6
+  m231 871.252: F#4 [C6]
+  m232 871.502: G3 [C6]
+  m232 871.752: G4 [C6]
+  m232 872.002: B2 B5
+  m232 872.252: B3 [B5]
+  m232 872.502: C#3 A5
+  m232 872.752: C#4 G5
+  m233 873.002: D3 D4 B4 G5
+  m233 873.502: D3 D4 [B4 G5]
+  m233 874.002: D3 D4 C5 B5
+  m233 874.252: A5 [D3 D4 C5]
+  m234 874.502: G3 B4 G5
+  m234 875.002: D3
+  m234 875.502: G2
+  m235 876.002: G#3 B3 D4 E4
+  m235 876.502: G#3 B3 D4 E4
+  m235 877.002: G#3 B3 D4 E4   (last onset heard by the judging point)

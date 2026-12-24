@@ -1,0 +1,144 @@
+W180: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 91, time 271.125 (quarter notes from the start)
+judging point: time 279.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V/IV | c: V/IV
+chord to judge: V7 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 271.125
+--- expert (main)
+m89       264.00   c: i [Cm]
+m90       267.00   c: V6 [GM]
+m91       270.00   c: V/IV [CM]
+--- expert (B)
+m89       264.00   c: i [Cm]
+m90       267.00   c: V6 [GM]
+m91       270.00   c: V/IV [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m88 263.125: G2
+  m88 263.25: F2
+  m88 263.375: Eb2
+  m88 263.5: D2
+  m88 263.625: Eb2
+  m88 263.75: F2
+  m88 263.875: G2
+  m89 264: C2 C4
+  m89 264.125: G3 [C2]
+  m89 264.25: A3 [C2]
+  m89 264.375: B3 [C2]
+  m89 264.5: G2 C4
+  m89 264.625: G3 [G2]
+  m89 264.75: A3 [G2]
+  m89 264.875: B3 [G2]
+  m89 265: C4 [G2]
+  m89 265.125: G3 [G2]
+  m89 265.25: A3 [G2]
+  m89 265.375: B3 [G2]
+  m89 265.5: F2 C4
+  m89 265.625: G3 [F2]
+  m89 265.75: A3
+  m89 265.875: B3
+  m89 266: Eb2 C4
+  m89 266.125: G3 [Eb2]
+  m89 266.25: A3
+  m89 266.375: B3
+  m89 266.5: C2 C4
+  m89 266.625: D4 [C2]
+  m89 266.75: Eb4
+  m89 266.875: F#4
+  m90 267: B1 G4
+  m90 267.125: D4 [B1]
+  m90 267.25: E4 [B1]
+  m90 267.375: F#4 [B1]
+  m90 267.5: D2 D3 G4
+  m90 267.625: D4 [D2 D3]
+  m90 267.75: E4 [D2 D3]
+  m90 267.875: F#4 [D2 D3]
+  m90 268: G4 [D2 D3]
+  m90 268.125: D4 [D2 D3]
+  m90 268.25: E4 [D2 D3]
+  m90 268.375: F#4 [D2 D3]
+  m90 268.5: C2 C3 G4
+  m90 268.625: D4 [C2 C3]
+  m90 268.75: E4
+  m90 268.875: F#4
+  m90 269: B1 B2 G4
+  m90 269.125: D4 [B1 B2]
+  m90 269.25: E4
+  m90 269.375: F#4
+  m90 269.5: G1 G2 G4
+  m90 269.625: A4 [G1 G2]
+  m90 269.75: B4
+  m90 269.875: G4
+  m91 270: C5
+  m91 270.125: G4
+  m91 270.25: A4
+  m91 270.375: B4
+  m91 270.5: G2 G3 C5
+  m91 270.625: G4 [G2 G3]
+  m91 270.75: A4 [G2 G3]
+  m91 270.875: B4 [G2 G3]
+  m91 271: C5 [G2 G3]
+  m91 271.125: G4 [G2 G3]   <== the moment
+  m91 271.25: A4 [G2 G3]
+  m91 271.375: B4 [G2 G3]
+  m91 271.5: F2 F3 C5
+  m91 271.625: G4 [F2 F3]
+  m91 271.75: A4
+  m91 271.875: B4
+  m91 272: E2 E3 C5
+  m91 272.125: G4 [E2 E3]
+  m91 272.25: A4
+  m91 272.375: B4
+  m91 272.5: C2 C3 C5
+  m91 272.625: D5 [C2 C3]
+  m91 272.75: E5
+  m91 272.875: C5
+  m92 273: F5
+  m92 273.125: C5
+  m92 273.25: D5
+  m92 273.375: E5
+  m92 273.5: C3 C4 F5
+  m92 273.625: C5 [C3 C4]
+  m92 273.75: D5 [C3 C4]
+  m92 273.875: E5 [C3 C4]
+  m92 274: F5 [C3 C4]
+  m92 274.125: C5 [C3 C4]
+  m92 274.25: D5 [C3 C4]
+  m92 274.375: E5 [C3 C4]
+  m92 274.5: Bb2 Bb3 F5
+  m92 274.625: C5 [Bb2 Bb3]
+  m92 274.75: D5
+  m92 274.875: E5
+  m92 275: A2 A3 F5
+  m92 275.125: C5 [A2 A3]
+  m92 275.25: D5
+  m92 275.375: E5
+  m92 275.5: F2 F3 F5
+  m92 275.625: G5 [F2 F3]
+  m92 275.75: A5
+  m92 275.875: F5
+  m93 276: F#5
+  m93 276.125: G5
+  m93 276.25: A5
+  m93 276.375: B5
+  m93 276.5: Eb3 Eb4 C6
+  m93 276.625: F#5 [Eb3 Eb4]
+  m93 276.75: A5 [Eb3 Eb4]
+  m93 276.875: B5 [Eb3 Eb4]
+  m93 277: C6 [Eb3 Eb4]
+  m93 277.125: F#5 [Eb3 Eb4]
+  m93 277.25: A5 [Eb3 Eb4]
+  m93 277.375: B5 [Eb3 Eb4]
+  m93 277.5: D3 D4 C6
+  m93 277.625: F#5 [D3 D4]
+  m93 277.75: A5
+  m93 277.875: B5
+  m93 278: C3 C4 C6
+  m93 278.125: F#5 [C3 C4]
+  m93 278.25: A5
+  m93 278.375: B5
+  m93 278.5: A2 A3 C6
+  m93 278.625: F#5 [A2 A3]
+  m93 278.75: A5
+  m93 278.875: C6
+  m94 279: B5
+  m94 279.125: C6   (last onset heard by the judging point)

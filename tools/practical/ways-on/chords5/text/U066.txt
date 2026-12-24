@@ -1,0 +1,57 @@
+U066: openscore-liedercorpus-mayer-emilie-3-lieder-op-7-3-wenn-der-abendstern-die-rosen, measure 14, time 54.75 (quarter notes from the start)
+judging point: time 62.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V
+chord to judge: V64 in Ab (A-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-mayer-emilie-3-lieder-op-7-3-wenn-der-abendstern-die-rosen around 54.75
+--- expert (main)
+m13        49.00   Ab: V7/V [BbMm7]
+m14        53.00   Ab: V [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 47: Ab1
+  m12 47.3333: Ab3 [Ab1]
+  m12 47.6667: C4 [Ab1 Ab3]
+  m12 48: Eb4
+  m12 48.3333: Ab4
+  m12 48.6667: A4 [Ab4]
+  m13 49: Bb1 Bb2 Bb4
+  m13 49.3333: F3 Ab3 Bb3 D4 [Bb4]
+  m13 49.6667: F3 Ab3 Bb3 D4 [F3 Ab3 Bb3 D4 Bb4]
+  m13 50: F3 Ab3 Bb3 D4 Bb4 [Bb4]
+  m13 50.5: Bb4 [F3 Ab3 Bb3 D4 Bb4]
+  m13 51: Bb1 Bb2 Eb5
+  m13 51.3333: Bb3 F4 Ab4 [Eb5]
+  m13 51.6667: Bb3 F4 Ab4 [Bb3 F4 Ab4 Eb5]
+  m13 51.75: D5 [Bb3 F4 Ab4]
+  m13 52: Bb3 D4 Ab4 G5
+  m13 52.75: F5 [Bb3 D4 Ab4]
+  m14 53: Eb2 Eb3 Eb5
+  m14 53.3333: Bb3 Eb4 G4 [Eb5]
+  m14 53.6667: Bb3 Eb4 G4 [Bb3 Eb4 G4 Eb5]
+  m14 54: Bb3 Eb4 G4 Bb4 Bb5
+  m14 54.3333: C5 C6 [Bb3 Eb4 G4 Bb4]
+  m14 54.6667: D5 D6 [Bb3 Eb4 G4 Bb4 C5 C6]   <== the moment, at time 54.75, while these notes sound
+  m14 55: Eb2 Eb3 Eb5 Eb6
+  m14 55.3333: Bb3 Eb4 G4 G5 G6
+  m14 55.6667: Bb3 Eb4 G4 D5 D6 [Bb3 Eb4 G4 G5 G6]
+  m14 56: Bb3 Eb4 G4 Bb4 Eb5 Eb6
+  m14 56.3333: G4 G5 [Bb3 Eb4 G4 Bb4]
+  m14 56.6667: C5 C6 [Bb3 Eb4 G4 Bb4 G5]
+  m14 56.75: C5 [Bb3 Eb4 G4 C5 C6]
+  m15 57: Bb1 Bb2 Bb4 Bb5
+  m15 57.3333: F3 Ab3 Bb3 D4 [Bb4 Bb5]
+  m15 57.6667: F3 Ab3 Bb3 D4 [F3 Ab3 Bb3 D4 Bb4 Bb5]
+  m15 58: F3 Ab3 Bb3 D4 Bb4 [Bb4]
+  m15 58.5: Bb4 [F3 Ab3 Bb3 D4 Bb4]
+  m15 59: Bb1 Db3 Eb5
+  m15 59.3333: Bb3 F4 Ab4 [Eb5]
+  m15 59.6667: Bb3 F4 Ab4 [Bb3 F4 Ab4 Eb5]
+  m15 59.75: D5 [Bb3 F4 Ab4]
+  m15 60: Bb3 D4 Ab4 G5
+  m15 60.75: F5 [Bb3 D4 Ab4]
+  m16 61: Eb2 Eb3 Eb5
+  m16 61.3333: Bb3 Eb4 G4 [Eb5]
+  m16 61.6667: Bb3 Eb4 G4 [Bb3 Eb4 G4 Eb5]
+  m16 62: Bb3 Eb4 G4 Bb4 Bb5
+  m16 62.3333: C5 C6 [Bb3 Eb4 G4]
+  m16 62.6667: D5 D6 [Bb3 Eb4 G4 C5 C6]   (last onset heard by the judging point)

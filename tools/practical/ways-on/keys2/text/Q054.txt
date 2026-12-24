@@ -1,0 +1,61 @@
+Q054: early-choral-bach-johann-sebastian-chorales-052, measure 10, time 40.5 (quarter notes from the start)
+judging point: time 48.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: I | E: I
+key to judge: f# (F-sharp minor)
+
+=== early-choral-bach-johann-sebastian-chorales-052 around 40.5
+--- expert (main)
+m8         32.50   f#: V65 [C#Mm7]
+m9         33.00   f#: VI6 [DM]
+m9         33.50   A: viiø7 [G#dm7]
+m9         34.00   A: I [AM]
+m9         35.00   A: ii6 [Bm]
+m9         35.50   A: V7 [EMm7]
+m9         36.00   A: vi [F#m]
+m10        37.00   f#: V6 [C#M]
+m10        38.50   f#: V [C#M]
+m10        39.00   f#: i [F#m]
+m10        40.00   E: I [EM]
+--- expert (BCMH)
+m9         33.00   f#: VI6 [DM]
+m9         33.50   A: viiø7 [G#dm7]
+m9         34.00   A: I [AM]
+m9         35.00   A: ii6 [Bm]
+m9         35.50   A: V7 [EMm7]
+m9         36.00   A: vi [F#m]
+m10        37.00   f#: V6 [C#M]
+m10        39.00   f#: i [F#m]
+m10        40.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m8 32.5: B3 [E#3 G#4 C#5]
+  m9 33: F#3 A3 F#4 D5
+  m9 33.5: G#3 B3 [F#4 D5]
+  m9 34: A3 C#4 C#5 [F#4]
+  m9 34.5: E4 [A3 C#4 C#5]
+  m9 35: D3 F#3 D4 B4
+  m9 35.5: E3 G#3 [D4 B4]
+  m9 36: F#3 A3 C#4 A4
+  m9 36.5: B4 [F#3 A3 C#4]
+  m10 37: F#3 G#3 C#4 C#5
+  m10 37.5: E#3 [G#3 C#4 C#5]
+  m10 37.75: D#3 [G#3 C#4 C#5]
+  m10 38: E#3 G#3 C#4 C#5
+  m10 38.5: C#3 [G#3 C#4 C#5]
+  m10 39: F#3 C#4 A4
+  m10 40: E3 G#3 E4 B4   <== the moment, at time 40.5, while these notes sound
+  m11 41: A3 E4 C#5
+  m11 41.5: G#3 [A3 E4 C#5]
+  m11 42: F#3 A3 F#4 C#5
+  m11 42.5: E3 [A3 F#4 C#5]
+  m11 43: D#3 B3 F#4
+  m11 43.5: B2 D#4 [B3 F#4]
+  m11 44: E3 E4 G#4 [B3]
+  m11 44.5: D#3 B3 [E4 G#4]
+  m12 45: C#3 A3 E4 A4
+  m12 45.25: B3 [C#3 E4 A4]
+  m12 45.5: A2 C#4 G#4 [E4]
+  m12 46: B2 D#4 F#4 [C#4]
+  m12 46.5: B3 [B2 D#4 F#4]
+  m12 46.75: A3 [B2 D#4 F#4]
+  m12 47: E3 G#3 B3 E4
+  m12 48: C#3 G#3 C#4 E4   (last onset heard by the judging point)

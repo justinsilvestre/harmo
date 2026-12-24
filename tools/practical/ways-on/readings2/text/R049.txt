@@ -1,0 +1,45 @@
+R049: quartets-beethoven-ludwig-van-op131-7, measure 156, time 625.875 (quarter notes from the start)
+judging point: time 633.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c#: V2
+chord to judge: iv7 in c# (C-sharp minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-7 around 625.875
+--- expert (main)
+m154      618.00   c#: V2 [G#Mm7]
+m155      620.00   c#: V7 [G#Mm7]
+m155      622.00   c#: V2 [G#Mm7]
+m156      624.00   c#: V7 [G#Mm7]
+m156      625.00   c#: V2 [G#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m154 618: F#2 D#3 B#3 G#5
+  m154 618.5: C#3 C#4 A5 [F#2]
+  m154 619: D#3 B#3 G#5 [F#2]
+  m154 619.5: E3 C#4 A5 [F#2]
+  m155 620: G#2 D#3 B#3 G#5
+  m155 620.5: C#3 C#4 A5 [G#2]
+  m155 621: D#3 B#3 G#5 [G#2]
+  m155 621.5: C#3 C#4 A5 [G#2]
+  m155 622: F#2 D#3 B#3 G#5
+  m155 622.5: C#3 C#4 A5 [F#2]
+  m155 623: D#3 B#3 G#5 [F#2]
+  m155 623.5: E3 C#4 A5 [F#2]
+  m156 624: G#2 D#3 B#3 G#5
+  m156 624.5: C#3 C#4 A5 [G#2]
+  m156 625: F#2 D#3 B#3 G#5
+  m156 625.5: E3 C#4 A5 [F#2]   <== the moment, at time 625.875, while these notes sound
+  m156 626: G#2 D#3 B#3 G#5
+  m156 626.5: C#3 C#4 A5 [G#2]
+  m156 627: F#2 D#3 B#3 G#5
+  m156 627.5: E3 C#4 A5 [F#2]
+  m157 628: G#2 D#3 B#3 G#5
+  m157 628.5: C#3 C#4 A5 [G#2]
+  m157 629: F#2 D#3 B#3 G#5
+  m157 629.5: E3 C#4 A5 [F#2]
+  m157 630: G#2 D#3 B#3 G#5
+  m157 630.5: C#3 C#4 A5 [G#2]
+  m157 631: F#2 D#3 B#3 G#5
+  m157 631.5: E3 C#4 A5 [F#2]
+  m158 632: G#2 D#3 B#3 G#5
+  m158 632.5: C#3 C#4 A5 [G#2]
+  m158 633: F#2 D#3 B#3 G#5
+  m158 633.5: E3 C#4 A5 [F#2]   (last onset heard by the judging point)

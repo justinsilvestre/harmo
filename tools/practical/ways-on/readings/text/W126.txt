@@ -1,0 +1,60 @@
+W126: quartets-beethoven-ludwig-van-op130-1, measure 90, time 338.75 (quarter notes from the start)
+judging point: time 346.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Gb: I
+chord to judge: III in eb (E-flat minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-1 around 338.75
+--- expert (main)
+m88       332.00   Gb: viio6 [Fd]
+m89       334.00   Gb: I [GbM]
+m89       336.00   Gb: V43 [DbMm7]
+m89       337.00   Gb: V7 [DbMm7]
+m90       338.00   Gb: I [GbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m88 330.75: F3 [Bb2 Gb4 Db6]
+  m88 331: F3 [Bb2 Gb4 Db6]
+  m88 331.25: Gb3 [Bb2 Gb4 Db6]
+  m88 331.5: F3 [Bb2 Gb4 Db6]
+  m88 331.75: Eb3 [Bb2 Gb4 Db6]
+  m88 332: Ab2 Eb3 Cb5 F6
+  m88 332.25: F3 [Ab2 Cb5 F6]
+  m88 332.5: Eb3 [Ab2 Cb5 F6]
+  m88 332.75: Db3 [Ab2 Cb5 F6]
+  m88 333: Eb3 [Ab2 Cb5 F6]
+  m88 333.25: F3 [Ab2 Cb5 F6]
+  m88 333.5: Eb3 [Ab2 Cb5 F6]
+  m88 333.75: Db3 [Ab2 Cb5 F6]
+  m89 334: Ab2 Db3 Bb4 Gb6
+  m89 334.25: Bb2 [Db3 Bb4 Gb6]
+  m89 334.5: Ab2 [Db3 Bb4 Gb6]
+  m89 334.75: Gb2 [Db3 Bb4 Gb6]
+  m89 335: Ab2 [Db3 Bb4 Gb6]
+  m89 335.25: Bb2 [Db3 Bb4 Gb6]
+  m89 335.5: Ab2 [Db3 Bb4 Gb6]
+  m89 335.75: Gb2 [Db3 Bb4 Gb6]
+  m89 336: Gb2 Db3 Cb5 Ab6
+  m89 336.25: Ab2 [Db3 Cb5 Ab6]
+  m89 336.5: Gb2 [Db3 Cb5 Ab6]
+  m89 336.75: F2 [Db3 Cb5 Ab6]
+  m89 337: Eb2 Eb3 [Cb5 Ab6]
+  m89 337.25: F2 Db3 [Cb5 Ab6]
+  m89 337.5: Eb2 Eb3 [Cb5 Ab6]
+  m89 337.75: Db2 F3 [Cb5 Ab6]
+  m90 338: Gb2 Gb3 Bb4 Gb6
+  m90 338.5: Gb3 Gb4   <== the moment, at time 338.75, while these notes sound
+  m90 339: Gb3 Gb4
+  m90 339.5: Fb3 Fb4
+  m90 340: Fb3 Fb4
+  m90 340.5: Eb3 Eb4
+  m90 341: Gb3 Gb4
+  m90 341.5: Eb3 Eb4
+  m91 342: Eb3 Eb4
+  m91 342.5: Db3 Db4
+  m91 343: Gb3 Gb4
+  m91 343.5: Fb3 Fb4
+  m91 344: Fb3 Fb4
+  m91 344.5: Eb3 Eb4
+  m91 345: Gb3 Gb4
+  m91 345.5: Eb3 Eb4
+  m92 346: Eb3 Eb4
+  m92 346.5: Db3 Db4   (last onset heard by the judging point)

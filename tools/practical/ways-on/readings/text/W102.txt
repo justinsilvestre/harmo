@@ -1,0 +1,35 @@
+W102: quartets-haydn-franz-joseph-op20-no3-1, measure 134, time 267 (quarter notes from the start)
+judging point: time 275 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: I64 in Eb (E-flat major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no3-1 around 267
+--- expert (main)
+m131      260.50   Eb: viio/ii [Ed]
+m132      262.50   Eb: ii6 [Fm]
+m133      264.50   Eb: I64 [EbM]
+m134      266.50   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m130 259: C5 C6 [Ab3 Eb4]
+  m130 259.5: G4 G5
+  m130 260: Ab4 Ab5
+  m131 260.5: E4 E5
+  m132 262.5: Ab3 C4 [E4 E5]
+  m132 263: F4 F5 [Ab3 C4]
+  m132 263.5: G4 G5 [Ab3 C4]
+  m132 264: Ab4 Ab5 [Ab3 C4]
+  m133 264.5: Bb3 G4 Eb5
+  m134 266.5: F4 Ab4 [Bb3 Eb5]   <== the moment, at time 267, while these notes sound
+  m134 267.5: D4 F5 [Bb3 Ab4]
+  m134 268.25: Eb5 [Bb3 D4 Ab4]
+  m135 268.5: C4 Eb4 G4 Eb5
+  m135 269: Eb5 Eb6 [C4 Eb4]
+  m135 269.5: G3 Eb4
+  m135 270: Db5 Db6 [G3 Eb4]
+  m136 270.5: Ab3 Eb4 B4 B5
+  m136 271: C5 C6 [Ab3 Eb4]
+  m136 271.5: G4 G5
+  m136 272: Ab4 Ab5
+  m137 272.5: E4 E5
+  m138 274.5: Ab3 C4 [E4 E5]
+  m138 275: F4 F5 [Ab3 C4]   (last onset heard by the judging point)

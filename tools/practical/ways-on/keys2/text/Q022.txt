@@ -1,0 +1,20 @@
+Q022: early-choral-monteverdi-claudio-madrigals-book-3-06, measure 47, time 185.75 (quarter notes from the start)
+judging point: time 193.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: ii65
+key to judge: g (G minor)
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-06 around 185.75
+--- expert (main)
+m45       178.00   Bb: vi6 [Gm]
+m46       180.00   Bb: viio6 [Ad]
+m46       182.00   Bb: I6 [BbM]
+m47       184.00   Bb: ii65 [Cmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m45 178: G4 D5 [Bb3]
+  m46 180: A4 C5
+  m46 182: D3 F3 Bb4
+  m47 184: E3 G3 Bb4 C5   <== the moment, at time 185.75, while these notes sound
+  m47 186: F3 A3 A4 [C5]
+  m48 188: D3 F3 A4 Bb4
+  m48 190: E3 G3 G4 [Bb4]
+  m49 192: F#3 A3 D4 A4 D5   (last onset heard by the judging point)

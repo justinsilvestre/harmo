@@ -1,0 +1,63 @@
+Q012: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 124, time 369.875 (quarter notes from the start)
+judging point: time 377.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: ii | C: ii
+key to judge: F (F major)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 369.875
+--- expert (main)
+m122      363.01   C: V6 [GM]
+m123      366.01   C: V65/ii [AMm7]
+m124      369.01   C: ii [Dm]
+--- expert (B)
+m122      363.01   C: V6 [GM]
+m123      366.01   C: V65/ii [AMm7]
+m124      369.01   C: ii [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m121 362.012: C2 [C4 C5]
+  m121 362.346: G2 D4 D5
+  m121 362.679: E3 E4 E5
+  m122 363.012: B1 [E4 E5]
+  m122 363.346: G2 D4 D5
+  m122 363.679: D3 C4 C5
+  m122 364.012: B1 [C4 C5]
+  m122 364.346: G2 B3 B4
+  m122 364.679: D3 A3 A4
+  m122 365.012: B1 [A3 A4]
+  m122 365.346: G2 F#3 F#4
+  m122 365.679: D3 G3 G4
+  m123 366.012: C#2 [G3 G4]
+  m123 366.346: G2 Bb3 Bb4
+  m123 366.679: E3 A3 A4
+  m123 367.012: C#2 [A3 A4]
+  m123 367.346: A2 D#4 D#5
+  m123 367.679: E3 E4 E5
+  m123 368.012: C#2 [E4 E5]
+  m123 368.346: A2 F4 F5
+  m123 368.679: E3 G4 G5
+  m124 369.012: D2 [G4 G5]
+  m124 369.346: A2 E4 E5
+  m124 369.679: F3 F4 F5   <== the moment, at time 369.875, while these notes sound
+  m124 370.012: D2 [F4 F5]
+  m124 370.346: A2 E4 E5
+  m124 370.679: F3 D4 D5
+  m124 371.012: D2 [D4 D5]
+  m124 371.346: A2 E4 E5
+  m124 371.679: F3 C4 C5
+  m125 372.012: D#2 [C4 C5]
+  m125 372.346: B2 A#3 A#4
+  m125 372.679: F#3 B3 B4
+  m125 373.012: D#2 [B3 B4]
+  m125 373.346: B2 E#4 E#5
+  m125 373.679: F#3 F#4 F#5
+  m125 374.012: D#2 [F#4 F#5]
+  m125 374.346: C3 G4 G5
+  m125 374.679: F#3 A4 A5
+  m126 375.012: E2 [A4 A5]
+  m126 375.346: C3 G4 G5
+  m126 375.679: G3 Bb4 Bb5
+  m126 376.012: F2 [Bb4 Bb5]
+  m126 376.346: C3 A4 A5
+  m126 376.679: A3 A4 A5
+  m126 377.012: F2 [A4 A5]
+  m126 377.346: C#3 A5 A6
+  m126 377.679: A3 A5 A6   (last onset heard by the judging point)

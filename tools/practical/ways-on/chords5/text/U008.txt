@@ -1,0 +1,68 @@
+U008: variations-and-grounds-beethoven-ludwig-van-op76, measure 18, time 34.375 (quarter notes from the start)
+judging point: time 42.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: I43 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-op76 around 34.375
+--- expert (main)
+m15        28.00   D: V [AM]
+m15        29.00   D: I [DM]
+m15        29.50   D: V7 [AMm7]
+m16        30.00   D: I [DM]
+--- expert (B)
+m15        28.00   D: V [AM]
+m15        29.50   D: V7 [AMm7]
+m16        30.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m14 26.5: D3 D4 F#4
+  m14 27: D3 D4 F#4
+  m14 27.5: D3 D5 F#5
+  m15 28: D2 D3 C#5 E5
+  m15 28.25: B4 D5 [D2 D3]
+  m15 28.5: D3 A4 C#5
+  m15 28.75: G4 B4 [D3]
+  m15 29: D3 F#4 A4
+  m15 29.5: A1 A2 E4 G4 C#5
+  m16 30: D2 D3 D4 F#4 D5
+  m17 32: F#4 A5
+  m17 32.25: A4 B5
+  m17 32.5: D4 A5
+  m17 32.75: A4 G5
+  m17 33: D4 F#5
+  m17 33.25: A4 G5
+  m17 33.5: F#4 A5
+  m17 33.75: A4 G#5
+  m18 34: F#4 A5
+  m18 34.25: A4 B5   <== the moment, at time 34.375, while these notes sound
+  m18 34.5: D4 A5
+  m18 34.75: A4 G5
+  m18 35: D4 F#5
+  m18 35.25: D5 F#6
+  m18 35.5: C#5 E6
+  m18 35.75: B4 D6
+  m19 36: A4 C#6
+  m19 36.25: D5 C6
+  m19 36.5: G4 B5
+  m19 36.75: D5 D6
+  m19 37: F#4 A5
+  m19 37.25: A4 G#5
+  m19 37.5: E4 G5
+  m19 37.75: A4 A5
+  m20 38: D4 G5
+  m20 38.25: A4 F#5
+  m20 38.5: E4 A5
+  m20 38.75: A4 G5
+  m20 39: E4 A5
+  m20 39.25: A4 G5
+  m20 39.5: E#4 A5
+  m20 39.75: A4 G#5
+  m21 40: F#4 A5
+  m21 40.25: A4 B5
+  m21 40.5: D4 A5
+  m21 40.75: A4 G5
+  m21 41: D4 F#5
+  m21 41.25: A4 G5
+  m21 41.5: F#4 A5
+  m21 41.75: A4 G#5
+  m22 42: F#4 A5
+  m22 42.25: A4 B5   (last onset heard by the judging point)

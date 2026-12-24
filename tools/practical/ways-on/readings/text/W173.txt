@@ -1,0 +1,27 @@
+W173: piano-sonatas-beethoven-ludwig-van-op090-1, measure 165, time 495.5 (quarter notes from the start)
+judging point: time 503.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V65/V
+chord to judge: V6/V in E (E major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op090-1 around 495.5
+--- expert (main)
+m164      490.00   e: i6 [Em]
+m164      492.00   e: V6/iv [EM]
+m165      493.00   e: iiø65 [F#dm7]
+m165      495.00   e: V65/V [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m163 488: E4 [C3 G3]
+  m163 489: B2 E5 E6
+  m163 489.5: A2 [E5 E6]
+  m164 490: G2 E3 B3 [E5 E6]
+  m164 491.5: D#5 D#6 [G2 E3 B3]
+  m164 492: G#2 E5 E6 [E3 B3]
+  m165 493: A2 C4 E4 F#4
+  m165 495: A#2 C#4 E4 F#4   <== the moment, at time 495.5, while these notes sound
+  m166 496: B1 B2 A3 D#4 F#4
+  m166 497.5: A4 [B1 B2 A3 D#4]
+  m166 498: G4 [B1 B2 A3 D#4]
+  m166 498.5: F#4 [B1 B2 A3 D#4]
+  m167 499: E2 E3 G3 E4
+  m167 501: G1 G2 G3 G4
+  m168 502: G1 G2 G3 G4   (last onset heard by the judging point)

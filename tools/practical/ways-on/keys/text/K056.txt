@@ -1,0 +1,44 @@
+K056: quartets-beethoven-ludwig-van-op018-no3-4, measure 353, time 1058.5 (quarter notes from the start)
+judging point: time 1066.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+key to judge: b (B minor)
+
+=== quartets-beethoven-ludwig-van-op018-no3-4 around 1058.5
+--- expert (main)
+m351     1051.00   D: I [DM]
+m351     1052.50   D: ii2 [Emm7]
+m352     1055.50   D: V6 [AM]
+m353     1057.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m350 1050.5: A#4 [D2]
+  m351 1051: D3 D4 B4
+  m351 1051.5: G4 [D3 D4]
+  m351 1052: F#4 [D3 D4]
+  m351 1052.5: E4 G4 [D3 D4]
+  m351 1053: E4 [D3 D4 E4]
+  m351 1053.5: D#4 [D3 D4]
+  m352 1054: E4 E5 [D3 D4]
+  m352 1054.5: F#4 [D3 D4 E5]
+  m352 1055: G4 [D3 D4 E5]
+  m352 1055.5: C#3 C#4 A4 [E5]
+  m352 1056: B4 [C#3 C#4 E5]
+  m352 1056.5: B2 B3 C#5 D5
+  m353 1057: A2 A3 C#5 D5
+  m353 1057.5: E5 [A2 A3 C#5]
+  m353 1058: G2 G3 B4 F#5
+  m353 1058.5: F#2 F#3 A4 G5   <== the moment
+  m353 1059.5: E2 E3 G4
+  m354 1060: D2 D3 F#4
+  m354 1060.5: D5 F#5 [D2 D3]
+  m354 1061: C#5 E#5
+  m354 1061.5: D3 F#3 D5 F#5
+  m354 1062: B4 D5 [D3 F#3]
+  m354 1062.5: A#4 C#5
+  m355 1063: D4 F#4 B4 D5
+  m355 1063.5: G4 B4 [D4 F#4]
+  m355 1064: F#4 A#4 [D4 F#4]
+  m355 1064.5: G4 B4 [D4 F#4]
+  m355 1065: E4 G4 [D4 F#4]
+  m355 1065.5: D#4 F#4 [D4 F#4]
+  m356 1066: E4 G4 [D4 F#4]
+  m356 1066.5: F#4 A4 [D4 F#4]   (last onset heard by the judging point)

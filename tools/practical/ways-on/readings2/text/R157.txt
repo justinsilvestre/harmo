@@ -1,0 +1,55 @@
+R157: piano-sonatas-mozart-wolfgang-amadeus-k570-3, measure 58, time 231 (quarter notes from the start)
+judging point: time 239 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I | Bb: I
+chord to judge: V in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k570-3 around 231
+--- expert (main)
+m57       224.50   Bb: V/ii [GM]
+m57       226.50   Bb: ii6 [Cm]
+m57       227.50   Bb: ii [Cm]
+m57       228.00   Bb: viio64/V [Ed]
+m58       228.50   Bb: V65 [FMm7]
+m58       230.50   Bb: I [BbM]
+--- expert (DT)
+m57       224.50   Eb: I [EbM]
+m57       226.00   Eb: viio64/vi [Bd]
+m57       226.50   Eb: vi6 [Cm]
+m57       227.50   Eb: vi [Cm]
+m57       228.00   Bb: viio64/V [Ed]
+m58       228.50   Bb: V6 [FM]
+m58       230.50   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m56 223: Bb3 [Eb5]
+  m56 223.5: G3
+  m56 224: Eb3
+  m57 224.5: G3
+  m57 225: G4
+  m57 225.5: F#4
+  m57 226: F4 B4
+  m57 226.5: Eb4 C5
+  m57 227: D4 D5
+  m57 227.5: C4 Eb5
+  m57 228: Bb3 E5
+  m58 228.5: A3 F5
+  m58 229: F6 [A3]
+  m58 229.5: E6
+  m58 230: A4 Eb6
+  m58 230.5: Bb4 D6
+  m58 231: C5 C6   <== the moment
+  m58 231.5: D5 Bb5
+  m58 232: C5 Ab5
+  m59 232.5: B4 G5
+  m59 233: C5 Eb6
+  m59 233.5: A4 F5
+  m59 234: Bb4 D6
+  m59 234.5: G4 Eb5
+  m59 235: A4 C6
+  m59 235.5: F#4 D5
+  m59 236: G4 Bb5
+  m60 236.5: G4 Bb4
+  m60 237: Bb5 [G4 Bb4]
+  m60 237.5: G5 [G4 Bb4]
+  m60 238: E5 [G4 Bb4]
+  m60 238.5: F4 A4 F5
+  m60 239: A5 [F4 A4]   (last onset heard by the judging point)

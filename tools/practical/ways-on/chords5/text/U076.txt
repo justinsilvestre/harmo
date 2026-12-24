@@ -1,0 +1,65 @@
+U076: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 194, time 580.125 (quarter notes from the start)
+judging point: time 588.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I | F: I
+chord to judge: I7 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 580.125
+--- expert (main)
+m192      574.00   F: V [CM]
+m192      576.00   F: V2 [CMm7]
+m193      577.00   F: I6 [FM]
+m193      578.00   F: V7 [CMm7]
+m194      580.00   F: I [FM]
+--- expert (B)
+m192      574.00   F: V [CM]
+m192      576.00   F: V2 [CMm7]
+m193      577.00   F: I6 [FM]
+m193      578.00   F: V7 [CMm7]
+m194      580.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m191 572.25: E6 [D5]
+  m191 572.5: C5 C6
+  m191 572.75: D6 [C5]
+  m191 573: Bb4 Bb5
+  m191 573.25: C6 [Bb4]
+  m191 573.5: A4 A5
+  m191 573.75: Bb5 [A4]
+  m192 574: G4 G5
+  m192 574.25: A5 [G4]
+  m192 574.5: F4 F5
+  m192 574.75: G5 [F4]
+  m192 575: E4 E5
+  m192 575.25: F5 [E4]
+  m192 575.5: D4 D5
+  m192 575.75: E5 [D4]
+  m192 576: C4 C5
+  m192 576.5: Bb3 E5
+  m193 577: A3 F5
+  m193 578: C4 F5
+  m193 578.5: A5 [C4]
+  m193 579: C3 Bb4 G5
+  m193 579.5: E5 [C3 Bb4]
+  m194 580: F3 A4 F5   <== the moment, at time 580.125, while these notes sound
+  m194 581: F2
+  m194 582: C4
+  m195 583: F4
+  m195 583.25: F2 [F4]
+  m195 583.5: A2 [F4]
+  m195 583.75: C3 [F4]
+  m195 584: F3 C4
+  m195 584.25: A3 [C4]
+  m195 584.5: C4 [C4]
+  m195 584.75: A3 [C4]
+  m195 585: F3 F4
+  m195 585.25: C3 [F4]
+  m195 585.5: A2 [F4]
+  m195 585.75: F2 [F4]
+  m196 586: G4
+  m196 586.25: C2 [G4]
+  m196 586.5: E2 [G4]
+  m196 586.75: G2 [G4]
+  m196 587: C3 C4
+  m196 587.25: E3 [C4]
+  m196 587.5: G3 [C4]
+  m196 587.75: E3 [C4]
+  m196 588: C3 G4   (last onset heard by the judging point)

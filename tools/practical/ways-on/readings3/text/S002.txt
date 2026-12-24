@@ -1,0 +1,99 @@
+S002: quartets-beethoven-ludwig-van-op018-no2-1, measure 222, time 443.125 (quarter notes from the start)
+judging point: time 451.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: vi7
+chord to judge: V7 in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-1 around 443.125
+--- expert (main)
+m219      436.00   G: I [GM]
+m219      437.00   G: V2 [DMm7]
+m220      438.00   G: I6 [GM]
+m220      438.50   G: III [BM]
+m220      439.00   G: IV [CM]
+m220      439.50   G: V6/ii [EM]
+m221      440.00   G: ii [Am]
+m221      441.00   G: V6 [DM]
+m222      442.00   G: V [DM]
+m222      442.50   G: V7 [DMm7]
+m222      443.00   G: vi7 [Emm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m218 435.25: D4 D5 A5 [F#3]
+  m218 435.5: A4 C5 D5
+  m218 435.75: D4 D5 C6
+  m219 436: G3 G4 B4 B5
+  m219 436.25: D4 D5 B5 [G3]
+  m219 436.5: G4 B4 D5
+  m219 436.75: D4 E5 D6
+  m219 437: C4 F#4 A4 A5
+  m219 437.167: B5 [C4 F#4 A4]
+  m219 437.25: D4 E5 [C4 B5]
+  m219 437.333: C6 [C4 D4 E5 B5]
+  m219 437.5: F#4 A4 D6
+  m219 437.667: E6 [F#4 A4]
+  m219 437.75: D4 D5 [E6]
+  m219 437.833: F#6 [D4 D5 E6]
+  m220 438: B3 G4 B4 G6
+  m220 438.167: F#6 [B3 G4 B4]
+  m220 438.333: G6 [B3 G4 B4 F#6]
+  m220 438.5: B4 D#6
+  m220 438.667: E6 [B4]
+  m220 438.833: D#6 [B4 E6]
+  m220 439: C5 E6
+  m220 439.167: F#6 [C5]
+  m220 439.333: E6 [C5 F#6]
+  m220 439.5: G#4 B5
+  m220 439.667: C6 [G#4]
+  m220 439.833: B5 [G#4 C6]
+  m221 440: A4 C6
+  m221 440.167: D6 [A4]
+  m221 440.333: C6 [A4 D6]
+  m221 440.5: E#4 G#5
+  m221 440.667: A5 [E#4]
+  m221 440.833: G#5 [E#4 A5]
+  m221 441: F#4 A5
+  m221 441.167: B5 [F#4]
+  m221 441.333: A5 [F#4 B5]
+  m221 441.5: E4 G5
+  m221 441.667: A5 [E4]
+  m221 441.833: G5 [E4 A5]
+  m222 442: D4 F#5
+  m222 442.167: G5 [D4]
+  m222 442.333: F#5 [D4 G5]
+  m222 442.5: D3 F#3 C4 E5
+  m222 442.667: F#5 [D3 F#3 C4]
+  m222 442.833: E5 [D3 F#3 C4 F#5]
+  m222 443: E3 G3 B3 D5   <== the moment, at time 443.125, while these notes sound
+  m222 443.167: E5 [E3 G3 B3]
+  m222 443.333: D5 [E3 G3 B3 E5]
+  m222 443.5: F#3 A3 C5
+  m222 443.667: D5 [F#3 A3]
+  m222 443.833: C5 [F#3 A3 D5]
+  m223 444: G3 B3 B4
+  m223 444.25: B5 [G3 B3]
+  m223 444.5: F3 G3 G4 B4
+  m223 444.75: B5 [F3 G3 G4]
+  m223 445: E3 C5 [G3 G4]
+  m223 445.25: C6 [E3 G3 G4]
+  m223 445.5: B2 F4 G4 D5
+  m223 445.75: D6 [B2 F4 G4]
+  m224 446: C3 E4 E5 [G4]
+  m224 446.25: E6 [C3 E4 G4]
+  m224 446.5: A2 C4 D5 F#5
+  m224 446.75: F#6 [A2 C4 D5]
+  m224 447: B2 D4 G5 [D5]
+  m224 447.25: G6 [B2 D4 D5]
+  m224 447.5: F#2 D4 D5 A5
+  m224 447.75: A6 [F#2 D4 D5]
+  m225 448: G2 B5 [D4 D5]
+  m225 448.25: B6 [G2 D4 D5]
+  m225 448.5: D#2 G3 B4 [B6]
+  m225 448.75: B6 [D#2 G3 B4]
+  m225 449: E2 [G3 B4 B6]
+  m225 449.25: B6 [E2 G3 B4]
+  m225 449.5: C#2 G3 B4 [B6]
+  m225 449.75: B6 [C#2 G3 B4]
+  m226 450: D2 [G3 B4 B6]
+  m226 450.25: B6 [D2 G3 B4]
+  m226 450.5: D#2 G3 B4 [B6]
+  m226 450.75: B6 [D#2 G3 B4]
+  m226 451: E2 [G3 B4 B6]   (last onset heard by the judging point)

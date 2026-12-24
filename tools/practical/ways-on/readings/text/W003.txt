@@ -1,0 +1,43 @@
+W003: quartets-beethoven-ludwig-van-op018-no6-1, measure 185, time 741.75 (quarter notes from the start)
+judging point: time 749.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: IV in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-1 around 741.75
+--- expert (main)
+m184      736.00   Bb: V7 [FMm7]
+m185      740.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m183 734: Bb3 D4 Bb5
+  m183 734.5: F4 [Bb3 Bb5]
+  m183 735: Bb2 Bb3 D4
+  m183 735.5: A2 F4 [Bb3]
+  m183 735.75: Bb2 [Bb3 F4]
+  m184 736: C3 A3 Eb4
+  m184 736.5: F4 [C3 A3]
+  m184 737: F2 A3 Eb4
+  m184 737.5: F4 [F2 A3]
+  m184 738: C3 A3 Eb4
+  m184 738.5: F4 [C3 A3]
+  m184 739: F2 A3 Eb4
+  m184 739.5: F4 [F2 A3]
+  m185 740: Bb2 Bb3 D4
+  m185 740.5: F4 [Bb2 Bb3]
+  m185 741: Bb3 D4 [Bb2]
+  m185 741.5: F4 [Bb2 Bb3]   <== the moment, at time 741.75, while these notes sound
+  m185 742: G2 D4 F4
+  m185 742.5: Bb4 [G2 F4]
+  m185 743: D4 F4 [G2]
+  m185 743.5: Bb4 [G2 F4]
+  m186 744: G2 D4 G4
+  m186 744.5: Bb4 [G2 G4]
+  m186 745: D4 G4 [G2]
+  m186 745.5: Bb4 [G2 G4]
+  m186 746: C3 G3 E4
+  m186 746.5: Bb4 [C3 G3]
+  m186 747: G3 E4 [C3]
+  m186 747.5: Bb4 [C3 G3]
+  m187 748: F2 F3 A4
+  m187 748.5: C5 [F2 F3]
+  m187 749: F4 A4
+  m187 749.5: C5 [F4]   (last onset heard by the judging point)

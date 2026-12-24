@@ -1,0 +1,31 @@
+W016: early-choral-monteverdi-claudio-madrigals-book-3-15, measure 7, time 24.25 (quarter notes from the start)
+judging point: time 32.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV
+chord to judge: VI in d (D minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-15 around 24.25
+--- expert (main)
+m6         20.00   F: I [FM]
+m7         24.00   F: IV [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m5 18: F3 C4 F4 A4 C5
+  m5 19: C4 [F3 F4 A4 C5]
+  m6 20: C4
+  m6 21: F3 C4 F4 A4 C5
+  m6 22: F3 F4 A4 C5
+  m6 23: F3 F4 A4 C5 [F4]
+  m6 23.5: F4 [F3 F4 A4 C5]
+  m7 24: Bb3 D4 F4 Bb4 D5   <== the moment, at time 24.25, while these notes sound
+  m7 24.5: F4 [Bb3 D4 Bb4 D5]
+  m7 25: F4 [Bb3 D4 Bb4 D5]
+  m7 25.5: Bb3 D4 Bb4 D5 [F4]
+  m7 26: Bb3 D4 Bb4 D5 [F4]
+  m7 26.5: Bb3 D4 C5 E5 [F4]
+  m7 27: Bb3 F4 Bb4 D5 F5
+  m8 28: D4 [Bb3 Bb4 D5 F5]
+  m8 29: D4 A4 F5 [D4]
+  m8 30: C4 G4 C5 E5 G5
+  m8 30.5: C4 [C4 C5 E5 G5]
+  m8 31: C4 [C4 C5 E5 G5]
+  m8 31.5: C4 [C4 C5 E5 G5]
+  m9 32: F3 C4 C5 F5   (last onset heard by the judging point)

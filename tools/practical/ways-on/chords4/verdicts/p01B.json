@@ -1,0 +1,226 @@
+[
+ {
+  "name": "T001",
+  "verdict": "wrong",
+  "difference": "seventh added and another inversion",
+  "confidence": "high",
+  "reason": "Only A4 sounds in a single line, passing between Bb4 and G4; the E of a tonic seventh is not part of any F chord here."
+ },
+ {
+  "name": "T002",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The bare octave line C#-D-F# reaches F# within the D harmony, so one may label the F# as a new bass or keep one IV for the arpeggiated bar."
+ },
+ {
+  "name": "T003",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "F#3 A3 C#4 A4 is a plain triad; the only E comes at 100.5, in the next harmony."
+ },
+ {
+  "name": "T004",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Over C#2 E3 E4 the B5 is a passing ninth from C#6 to A5; no G# sounds in this chord."
+ },
+ {
+  "name": "T005",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Only C#3 E3 E4 sound, with no G#; the G#3 before belongs to the dominant and has resolved."
+ },
+ {
+  "name": "T006",
+  "verdict": "less usual",
+  "difference": "another inversion, seventh left out",
+  "confidence": "medium",
+  "reason": "C#5 is the lowest note struck and leads to D5, but A3 was the bass a beat earlier and G5 follows at once, so root-position V7 is the usual hearing."
+ },
+ {
+  "name": "T007",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "B1 is only a note of the tonic arpeggio G1-B1-D2-G2-D2-B1-G1, whose bass is the G1 at both ends."
+ },
+ {
+  "name": "T008",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "B3 is a middle note of the left-hand figure E3-E4-B3-E4-E3, with D5 around it; the bass is normally taken as the recurring E3."
+ },
+ {
+  "name": "T009",
+  "verdict": "another hearing",
+  "difference": "passing bass labelled as a seventh in the bass",
+  "confidence": "high",
+  "reason": "D3 sounds under a held E4 G4 B4, exactly vi2, but it is also a passing note between E3 and C3."
+ },
+ {
+  "name": "T010",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "In the bare octaves D-E-F the F can be heard as a move to the third in the bass, or as part of one D minor bar."
+ },
+ {
+  "name": "T011",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "The bass is B2 with B3 A4 D#6 above; the F#2 before it belongs to the previous chord."
+ },
+ {
+  "name": "T012",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Only Eb3 G3 G4 sound; there is no D in the bar, and the A3 is a neighbour to Bb3."
+ },
+ {
+  "name": "T013",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Over D2 the notes are Bb, D and G only; there is no F in this chord."
+ },
+ {
+  "name": "T014",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "D4 is lowest in the afterbeat chord, but G3 on the downbeat is the bass of this accompaniment figure."
+ },
+ {
+  "name": "T015",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Only C4 sounds between Eb2 and E2 in the chromatic lines; D2 has already passed, so no second-degree bass supports V43."
+ },
+ {
+  "name": "T016",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "D3 A3 D4 G4 is a dominant with a suspended fourth resolving to F#4; no C sounds in it."
+ },
+ {
+  "name": "T017",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Eb2 G3 Eb4 Bb5 is a plain tonic triad with no D."
+ },
+ {
+  "name": "T018",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "C3 followed by G3 E4 gives a plain C triad; the last Bb belongs to the chord before, and none sounds before the resolution to F."
+ },
+ {
+  "name": "T019",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Eb4 is the top of the left-hand arpeggio Ab3-C4-Eb4, so the bass is normally taken as Ab3."
+ },
+ {
+  "name": "T020",
+  "verdict": "wrong",
+  "difference": "seventh added and another inversion",
+  "confidence": "high",
+  "reason": "E is the lowest note, not C#, and the G#4 before it was a neighbour that has returned to A4."
+ },
+ {
+  "name": "T021",
+  "verdict": "expert questionable",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "F2 is the bass on the downbeat where the expert's V6 begins, and the A3 at the moment is only part of the F2-F3-A3-F3 figure, so root-position V is the better label."
+ },
+ {
+  "name": "T022",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "D3 F#3 carry an Eb appoggiatura resolving to D; no C sounds in this chord."
+ },
+ {
+  "name": "T023",
+  "verdict": "wrong",
+  "difference": "seventh added and another inversion",
+  "confidence": "high",
+  "reason": "G#3 B3 after E3 make a plain E triad; D4 arrives only at 176, over A2 as a suspension in the next harmony."
+ },
+ {
+  "name": "T024",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Ab5 sounds alone, but it is the top of the violin's arpeggio over B3, not a bass, so the leading-note seventh keeps its root position."
+ },
+ {
+  "name": "T025",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "The bass at the moment is F2, passing down from G2 to E2, and the bar's main bass is C2, so a G bass does not fit."
+ },
+ {
+  "name": "T026",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "C3 enters under C major at 618.75 as B4 resolves to C5, supporting root position; the G2 on the strong beats can also be heard as the lasting bass."
+ },
+ {
+  "name": "T027",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Ab3 is lowest, but it is the last quick note of the run E3-F3-G3-Ab3 to D3; F3 is the bass of the bar."
+ },
+ {
+  "name": "T028",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "The bass is Db3, on the downbeat and again after its neighbour C3; Bb is only in the upper part."
+ },
+ {
+  "name": "T029",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "G3 D4 G4 B4 is a plain triad; F3 comes only at 16.5, after the chord is restruck, as a passing note."
+ },
+ {
+  "name": "T030",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "G3 Bb3 are repeated afterbeats above the bass Eb3 struck on the beat, so the harmony is ordinarily root position."
+ },
+ {
+  "name": "T031",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "G#3 B3 B4 E5 has no D; D4 arrives at 16, in a later dominant over B3."
+ },
+ {
+  "name": "T032",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "A2 is under the D chord on the downbeat, but the bass at the moment is G2 and the octaves simply run down the scale through a lasting tonic."
+ }
+]

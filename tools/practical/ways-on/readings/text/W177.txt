@@ -1,0 +1,88 @@
+W177: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 145, time 434.25 (quarter notes from the start)
+judging point: time 442.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i | c: i
+chord to judge: viø65 in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 434.25
+--- expert (main)
+m144      429.01   c: i [Cm]
+--- expert (B)
+m144      429.01   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m143 426.262: D5 [Ab3]
+  m143 426.512: G3 B4
+  m143 426.762: D5 [G3]
+  m143 427.012: F2 F3 G4 B4 D5
+  m143 427.262: G5 [F2 F3]
+  m143 427.512: Eb3 G4 B4 D5 [F2]
+  m143 427.762: G5 [F2 Eb3]
+  m143 428.012: F3 G4 B4 D5 [F2]
+  m143 428.262: G5 [F2 F3]
+  m143 428.512: G2 D3 G4 B4 D5
+  m143 428.762: G5 [G2 D3]
+  m144 429.012: G2 C3 G4 C5 Eb5
+  m144 429.262: G5 [G2 C3]
+  m144 429.512: F2 G4 C5 Eb5 [C3]
+  m144 429.762: G5 [F2 C3]
+  m144 430.012: Eb2 G4 C5 Eb5 [C3]
+  m144 430.262: G5 [Eb2 C3]
+  m144 430.512: D2 G4 C5 Eb5 [C3]
+  m144 430.762: G5 [D2 C3]
+  m144 431.012: Eb2 G4 C5 Eb5 [C3]
+  m144 431.262: G5 [Eb2 C3]
+  m144 431.512: C2 G4 C5 Eb5 [C3]
+  m144 431.762: G5 [C2 C3]
+  m145 432.012: C2 Eb2 G2 C3 C4 Eb4 G4 C5
+  m145 432.512: C4 [C2 Eb2 G2 C3]
+  m145 432.762: D4 [C2 Eb2 G2 C3]
+  m145 433.012: Eb4 [C2 Eb2 G2 C3]
+  m145 433.096: F4 [C2 Eb2 G2 C3]
+  m145 433.179: G4 [C2 Eb2 G2 C3]
+  m145 433.262: A4 [C2 Eb2 G2 C3]
+  m145 433.346: B4 [C2 Eb2 G2 C3]
+  m145 433.429: C5 [C2 Eb2 G2 C3]
+  m145 433.512: D5 [C2 Eb2 G2 C3]
+  m145 433.596: Eb5 [C2 Eb2 G2 C3]
+  m145 433.679: F5 [C2 Eb2 G2 C3]
+  m145 433.762: G5 [C2 Eb2 G2 C3]
+  m145 433.846: A5 [C2 Eb2 G2 C3]
+  m145 433.929: B5 [C2 Eb2 G2 C3]
+  m145 434.012: C6 [C2 Eb2 G2 C3]   <== the moment, at time 434.25, while these notes sound
+  m146 435.012: G1 B1 D2 G2
+  m146 435.512: D4 [G1 B1 D2 G2]
+  m146 435.762: Eb4 [G1 B1 D2 G2]
+  m146 436.012: F4 [G1 B1 D2 G2]
+  m146 436.096: G4 [G1 B1 D2 G2]
+  m146 436.179: A4 [G1 B1 D2 G2]
+  m146 436.262: B4 [G1 B1 D2 G2]
+  m146 436.346: C5 [G1 B1 D2 G2]
+  m146 436.429: D5 [G1 B1 D2 G2]
+  m146 436.512: Eb5 [G1 B1 D2 G2]
+  m146 436.596: F5 [G1 B1 D2 G2]
+  m146 436.679: G5 [G1 B1 D2 G2]
+  m146 436.762: A5 [G1 B1 D2 G2]
+  m146 436.846: B5 [G1 B1 D2 G2]
+  m146 436.929: C6 [G1 B1 D2 G2]
+  m146 437.012: D6 [G1 B1 D2 G2]
+  m147 438.012: C2 E2 G2 Bb2 C3
+  m147 438.512: E4 [C2 E2 G2 Bb2 C3]
+  m147 438.762: F4 [C2 E2 G2 Bb2 C3]
+  m147 439.012: G4 [C2 E2 G2 Bb2 C3]
+  m147 439.096: A4 [C2 E2 G2 Bb2 C3]
+  m147 439.179: Bb4 [C2 E2 G2 Bb2 C3]
+  m147 439.262: C5 [C2 E2 G2 Bb2 C3]
+  m147 439.346: D5 [C2 E2 G2 Bb2 C3]
+  m147 439.429: Eb5 [C2 E2 G2 Bb2 C3]
+  m147 439.512: F5 [C2 E2 G2 Bb2 C3]
+  m147 439.596: G5 [C2 E2 G2 Bb2 C3]
+  m147 439.679: A5 [C2 E2 G2 Bb2 C3]
+  m147 439.762: Bb5 [C2 E2 G2 Bb2 C3]
+  m147 439.846: C6 [C2 E2 G2 Bb2 C3]
+  m147 439.929: D6 [C2 E2 G2 Bb2 C3]
+  m147 440.012: E6 [C2 E2 G2 Bb2 C3]
+  m148 441.012: F1 A1 C2 F2
+  m148 441.512: F4 [F1 A1 C2 F2]
+  m148 441.762: G4 [F1 A1 C2 F2]
+  m148 442.012: A4 [F1 A1 C2 F2]
+  m148 442.096: Bb4 [F1 A1 C2 F2]
+  m148 442.179: C5 [F1 A1 C2 F2]   (last onset heard by the judging point)

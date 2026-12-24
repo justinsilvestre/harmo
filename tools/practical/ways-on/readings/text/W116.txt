@@ -1,0 +1,23 @@
+W116: early-choral-bach-johann-sebastian-chorales-150, measure 15, time 57 (quarter notes from the start)
+judging point: time 65 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: IV
+chord to judge: VI in g (G minor), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-150 around 57
+--- expert (main)
+m13        50.00   F: V [CM]
+m13        51.00   F: vi [Dm]
+m14        52.00   d: V [AM]
+m14        54.00   d: I [DM]
+m15        56.00   Bb: IV [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m13 49: F2 C4 F4 A4 F5
+  m13 50: C3 C4 G4 E5
+  m13 51: D3 A3 F4 D5
+  m14 52: A2 A3 E4 D5 E5
+  m14 53: C#5 [A2 A3 E4 E5]
+  m14 53.5: A2 A3 E4 E5 [C#5]
+  m14 54: D3 A3 F#4 D5
+  m15 56: Eb3 G3 G4 Bb4   <== the moment, at time 57, while these notes sound
+  m15 60: C3 C4 Eb4 A4 C5
+  m16 62: Bb2 F3 F4 Bb4 D5   (last onset heard by the judging point)

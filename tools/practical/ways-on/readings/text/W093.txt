@@ -1,0 +1,49 @@
+W093: quartets-beethoven-ludwig-van-op095-2, measure 38, time 75.125 (quarter notes from the start)
+judging point: time 83.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V6
+chord to judge: V64 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op095-2 around 75.125
+--- expert (main)
+m35        68.00   D: I [DM]
+m38        75.00   D: V6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 67.5: A4
+  m35 68: D5
+  m35 69.5: C#5
+  m36 70: C5
+  m36 70.5: A4
+  m36 70.75: Bb4
+  m36 71: C5
+  m36 71.5: A4
+  m37 72: Bb4
+  m37 72.5: G4
+  m37 72.75: A4
+  m37 73: Bb4
+  m37 73.25: A4
+  m37 73.5: Bb4
+  m37 73.75: G4
+  m38 74: Eb4
+  m38 74.5: D4
+  m38 75: C#4   <== the moment, at time 75.125, while these notes sound
+  m38 75.5: C4 D4
+  m39 76: A4 [C4]
+  m39 76.5: A3 [A4]
+  m39 77: B3 [A4]
+  m39 77.5: B3 G#4
+  m40 78: G4
+  m40 78.5: C4 E4
+  m40 78.75: F#4 [C4]
+  m40 79: C#4 G4
+  m40 79.5: C#4 E4
+  m41 80: F#4
+  m41 80.5: D4
+  m41 80.75: E4 [D4]
+  m41 81: F4 [D4]
+  m41 81.25: E4 [D4]
+  m41 81.5: D3 F4
+  m41 81.75: D4 [D3]
+  m42 82: Bb3 [D3]
+  m42 82.5: D3 A3
+  m42 82.75: E3 [A3]
+  m42 83: F3 G#3   (last onset heard by the judging point)

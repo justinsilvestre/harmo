@@ -1,0 +1,31 @@
+S066: early-choral-bach-johann-sebastian-chorales-117, measure 1, time 3.625 (quarter notes from the start)
+judging point: time 11.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I
+chord to judge: ii2 in Ab (A-flat major), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-117 around 3.625
+--- expert (main)
+m0          0.00   Ab: I [AbM]
+m1          1.00   Ab: IV [DbM]
+m1          2.00   Ab: viio6 [Gd]
+m1          3.00   Ab: I [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Ab3 Eb4 Ab4 C5
+  m1 1: Db4 F4 Ab4
+  m1 1.5: C4 [Db4 F4 Ab4]
+  m1 2: Bb3 Db4 G4 Bb4
+  m1 3: Ab3 Eb4 Ab4 C5
+  m1 3.5: Db4 Bb4 Db5 [Ab3]   <== the moment, at time 3.625, while these notes sound
+  m1 4: C4 C5 Eb5 [Ab3]
+  m1 4.5: G3 Bb3 [C5 Eb5]
+  m2 5: F3 Ab3 C5 Db5
+  m2 6: G3 Eb4 Bb4 [Db5]
+  m2 7: Ab3 Eb4 Ab4 C5
+  m2 8: F3 F4 Ab4 C5
+  m2 8.5: Db5 [F3 F4 Ab4]
+  m3 9: C3 Eb4 Ab4 Eb5
+  m3 9.5: Bb2 G4 [Eb4 Eb5]
+  m3 10: C3 Eb4 Ab4 Eb5
+  m3 10.5: Db3 F4 [Eb4 Eb5]
+  m3 11: Eb3 Eb4 G4 Bb4
+  m3 11.5: Db3 F4 [Eb4 Bb4]   (last onset heard by the judging point)

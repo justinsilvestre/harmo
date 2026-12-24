@@ -1,0 +1,46 @@
+W082: quartets-beethoven-ludwig-van-op018-no1-4, measure 29, time 56.75 (quarter notes from the start)
+judging point: time 64.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V/vi
+chord to judge: I in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no1-4 around 56.75
+--- expert (main)
+m26        50.00   F: I [FM]
+m27        52.00   F: V/vi [AM]
+m28        54.00   F: vi [Dm]
+m29        56.00   F: V/vi [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m25 48.75: D5 [C3 C4 E4]
+  m25 49: E3 C4 G4 C5
+  m25 49.25: C#5 [E3 C4 G4]
+  m25 49.5: C3 C4 E4 D5
+  m25 49.75: G4 [C3 C4 E4]
+  m26 50: F3 C4 G4 Bb4
+  m26 50.5: F2 [C4 G4 Bb4]
+  m26 51: F3 F4 A4 [C4]
+  m26 51.5: A3 A4
+  m27 52: A2 A3
+  m27 53.5: A2 A3
+  m27 53.6667: B2 Bb3
+  m27 53.8333: C#3 C#4
+  m28 54: D3 D4
+  m28 54.5: E3 E4
+  m28 55: F3 F4
+  m28 55.5: G3 G4
+  m29 56: A3 A4
+  m29 56.5: B3 B4   <== the moment, at time 56.75, while these notes sound
+  m29 57: C4 C5
+  m29 57.5: C#4 C#5
+  m30 58: D3 D4 D5
+  m30 58.5: E3 E4 E5
+  m30 59: F3 F4 F5
+  m31 60: F4 [F4 F5]
+  m31 60.5: E4 E5
+  m31 61: D4 D5
+  m31 61.5: C4 C5
+  m32 62: Bb3 Bb4
+  m32 62.5: A3 A4
+  m32 63: G3 G4
+  m32 63.5: F3 F4
+  m33 64: E3 E4
+  m33 64.5: D3 D4   (last onset heard by the judging point)

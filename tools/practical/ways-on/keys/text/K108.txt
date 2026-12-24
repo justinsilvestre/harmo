@@ -1,0 +1,31 @@
+K108: piano-sonatas-beethoven-ludwig-van-op090-1, measure 139, time 416.625 (quarter notes from the start)
+judging point: time 424.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i64
+key to judge: G (G major)
+
+=== piano-sonatas-beethoven-ludwig-van-op090-1 around 416.625
+--- expert (main)
+m137      409.00   e: i64 [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m137 409: G5 [F#6]
+  m137 410: E6 [G5]
+  m137 411: F#5
+  m138 412: G4 [F#5]
+  m138 413: E5 [G4]
+  m138 414: F#4
+  m138 414.5: E4
+  m139 415: E4 G4   <== the moment, at time 416.625, while these notes sound
+  m139 417: F#4
+  m139 417.5: E4
+  m140 418: E4
+  m140 419: G4
+  m140 420: F#4 G4
+  m140 420.5: E4 [G4]
+  m141 421: E4 F#4
+  m141 421.5: E4
+  m141 422: E4
+  m141 422.5: G4
+  m141 423: F#4
+  m141 423.5: E4 G5
+  m142 424: F#5
+  m142 424.5: E5 G6   (last onset heard by the judging point)

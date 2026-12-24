@@ -1,0 +1,72 @@
+R022: piano-sonatas-mozart-wolfgang-amadeus-k283-1, measure 101, time 302.625 (quarter notes from the start)
+judging point: time 310.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V6 | G: V6
+chord to judge: I6 in D (D major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k283-1 around 302.625
+--- expert (main)
+m99       295.00   G: I [GM]
+m99       297.00   G: viiø7 [F#dm7]
+m99       297.50   G: I [GM]
+m100      300.00   G: viio/V [C#d]
+m100      300.50   G: V [DM]
+m101      301.00   G: viio/IV [Bd]
+m101      301.50   G: IV [CM]
+m101      302.00   G: viio43/V [C#dd7]
+m101      302.50   G: V6 [DM]
+--- expert (DT)
+m99       295.00   G: I [GM]
+m99       297.00   G: viiø7 [F#dm7]
+m99       297.50   G: I [GM]
+m100      300.00   G: viio/V [C#d]
+m100      300.50   G: V [DM]
+m101      301.00   G: viio/IV [Bd]
+m101      301.50   G: IV [CM]
+m101      302.00   G: viio43/V [C#dd7]
+m101      302.50   G: V6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m99 295: G2
+  m99 295.5: G4 [G2]
+  m99 296: F#4
+  m99 296.5: G4
+  m99 297: F#3 C5 E5
+  m99 297.5: G3 B4 D5
+  m100 298: G2
+  m100 298.5: G4 [G2]
+  m100 299: F#4
+  m100 299.5: G4
+  m100 300: C#4 E5 G5
+  m100 300.5: D4 D5 F#5
+  m101 301: B3 D5 F5
+  m101 301.5: C4 C5 E5
+  m101 302: G3 Bb4 C#5
+  m101 302.5: F#3 A4 D5   <== the moment, at time 302.625, while these notes sound
+  m101 303: F3 Ab4 B4
+  m101 303.5: E3 G4 C5
+  m102 304: D3 C5
+  m102 304.25: A4 [D3]
+  m102 304.5: F#4 [D3]
+  m102 304.75: D4 [D3]
+  m102 305: C#4
+  m102 305.25: D4
+  m102 305.5: E4
+  m102 305.75: D4
+  m102 306: C3 D3 A3 C5
+  m102 306.25: A4 [C3 D3 A3]
+  m102 306.5: F#4 [C3 D3 A3]
+  m102 306.75: D4 [C3 D3 A3]
+  m103 307: B2 D3 G3 D5
+  m103 307.25: B4 [B2 D3 G3]
+  m103 307.5: G4 [B2 D3 G3]
+  m103 307.75: D4 [B2 D3 G3]
+  m103 308: C#4
+  m103 308.25: D4
+  m103 308.5: E4
+  m103 308.75: D4
+  m103 309: B2 D3 G3 D5
+  m103 309.25: B4 [B2 D3 G3]
+  m103 309.5: G4 [B2 D3 G3]
+  m103 309.75: D4 [B2 D3 G3]
+  m104 310: C3 E3 A3 E4
+  m104 310.25: A4 [C3 E3 A3]
+  m104 310.5: C5 [C3 E3 A3]   (last onset heard by the judging point)

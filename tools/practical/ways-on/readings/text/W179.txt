@@ -1,0 +1,27 @@
+W179: early-choral-monteverdi-claudio-madrigals-book-3-10, measure 49, time 192.75 (quarter notes from the start)
+judging point: time 200.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i6
+chord to judge: III in a (A minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-10 around 192.75
+--- expert (main)
+m47       186.00   F: I [FM]
+m48       188.00   a: VI [FM]
+m48       191.00   a: VII64 [GM]
+m49       192.00   a: i6 [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m47 186: F3 F4
+  m47 187: F4 A4 [F3 F4]
+  m48 188: F4 A4 C5
+  m48 189: A4 C5 [F4]
+  m48 190: A4 C5
+  m48 191: D4 B4 D5
+  m49 192: C4 C5 E5   <== the moment, at time 192.75, while these notes sound
+  m49 193: C4 [C5 E5]
+  m49 194: C4 A4 E5
+  m49 195: B3 G4 B4 [E5]
+  m50 196: A3 A4 C5
+  m50 197: A4 C5 [A3]
+  m50 198: A3 A4 C5
+  m50 199: B4 D5 [A3]
+  m51 200: C5 E5   (last onset heard by the judging point)

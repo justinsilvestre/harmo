@@ -1,0 +1,156 @@
+[
+ {
+  "name": "S023",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The E3 is a passing member of an unaccompanied C major arpeggio running over C3, G2 and C2; the bass is C from m218 to m220, so no first inversion is heard."
+ },
+ {
+  "name": "S024",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "C3 C4 F4 A4 sound with no D; the D4 at 34.75 is only a passing note before E and G over C, a cadential 6/4 in F."
+ },
+ {
+  "name": "S025",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "B3 D#4 is an off-beat chromatic neighbour to the C4 E4 on either side, under E5 and A; there is no F# and no move to E minor."
+ },
+ {
+  "name": "S026",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The A major chord follows A-major music with D naturals and goes straight to G# B D E and back to A; the D# chords that lead to E only begin at m7."
+ },
+ {
+  "name": "S027",
+  "verdict": "another hearing",
+  "difference": "another chord, fewer chord changes",
+  "confidence": "medium",
+  "reason": "Ab3 C5 recurs on every off-beat of the bar while Db3 F4 belongs to a descending scale in tenths from Ab to Bb, so the whole bar can be heard as I as well as a change of chord on each beat."
+ },
+ {
+  "name": "S028",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "D, A and then F make a D minor chord; the music rests on D to the judging point and reaches E natural, so D can be heard as the centre, though Eb and Bb just before support G minor."
+ },
+ {
+  "name": "S029",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "After A3 C#4 A5 the octaves G F# E run down the scale to D; the E at the moment is not in B D F# A and the harmony is still the dominant."
+ },
+ {
+  "name": "S030",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "There is no Bb; the D4 over Eb3 G3 resolves each time to C4 as an accented dissonance, so the chord is C minor."
+ },
+ {
+  "name": "S031",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "C3 G3 C4 are held while F5 turns around E5; there is no Db or Ab in the chord, and G does not fit Db F Ab C."
+ },
+ {
+  "name": "S032",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "G2 on the downbeat and G3 struck at the moment are the bass; D3 comes only afterwards in the running left hand."
+ },
+ {
+  "name": "S033",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Bb2 C E G is a dominant seventh in third inversion that moves directly to A C# E G, which stays as the dominant of D minor, so it can be heard in D minor as well as looking back to C minor."
+ },
+ {
+  "name": "S034",
+  "verdict": "another hearing",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "C2 Eb3 A4 are exactly A C Eb over C, straight after a Bb minor chord; the A then falls to Ab, so it can also be heard as chromatic passing within the leading-tone or dominant harmony of Db."
+ },
+ {
+  "name": "S035",
+  "verdict": "another hearing",
+  "difference": "another chord, passing motion not labelled",
+  "confidence": "medium",
+  "reason": "F3 A3 under a held D6 make a full D minor chord, but they are also neighbours to the E3 G#3 on both sides, so one dominant seventh can be heard throughout."
+ },
+ {
+  "name": "S036",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "G3 D4 with F5 and B4 is the dominant seventh; the E5 is a neighbour between two F5s and not a root."
+ },
+ {
+  "name": "S037",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "A3 with C5 sounds at the moment, a step in tenths running down over the dominant; the bass is not Bb and A does not belong to E G Bb D."
+ },
+ {
+  "name": "S038",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G F D B sound, a dominant seventh that resolves to C; the reading's C E G does not fit the B, D and F."
+ },
+ {
+  "name": "S039",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "B2 is held in the bass throughout the bar, so the chord is in first inversion."
+ },
+ {
+  "name": "S040",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The Eb harmony has been the tonic since the previous bars and Ab3 follows at 17.75; A natural and the turn to Bb come only in m6, so Bb is better heard as arriving later."
+ },
+ {
+  "name": "S041",
+  "verdict": "another hearing",
+  "difference": "another chord, more chords labelled",
+  "confidence": "medium",
+  "reason": "Ab C and F Ab on beats two and three make a full ii between the Eb chords, though they can equally be heard as neighbour motion within the tonic."
+ },
+ {
+  "name": "S042",
+  "verdict": "less usual",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "F4 A4 are held while C#5 resolves to D5 in each group, making D the chord note; C appears only at 138, so ii6 is preferred to IV."
+ },
+ {
+  "name": "S043",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D3 F4 G5 D5 sound at the moment, a dominant seventh over D passing between E3 and C3; neither C nor E is present."
+ },
+ {
+  "name": "S044",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Ab2 on the downbeat is the bass of the broken chord and falls to G2; the C3 is only an inner note of the figure, and Eb3 rather than C3 sounds at the moment."
+ }
+]

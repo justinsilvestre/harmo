@@ -1,0 +1,81 @@
+W037: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 355, time 965.375 (quarter notes from the start)
+judging point: time 973.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7 | C: V7
+chord to judge: ii2 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 965.375
+--- expert (main)
+m352      959.00   C: I [CM]
+m353      961.00   C: V7 [GMm7]
+m354      963.00   C: I [CM]
+m355      965.00   C: V7 [GMm7]
+--- expert (B)
+m352      959.00   C: I [CM]
+m353      961.00   C: V7 [GMm7]
+m354      963.00   C: I [CM]
+m355      965.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m351 957.5: F2 B4
+  m351 957.75: B2 D5
+  m351 958: C2 F5
+  m351 958.25: D2 A5
+  m351 958.5: F2 G5
+  m351 958.75: B2 F5
+  m352 959: C2
+  m352 959.25: E2
+  m352 959.5: G2 E5
+  m352 959.75: C3 G5
+  m352 960: C2 C6
+  m352 960.25: E2 E6
+  m352 960.5: G2 D6
+  m352 960.75: C3 C6
+  m353 961: C2 B5
+  m353 961.25: F2 A5
+  m353 961.5: G2 G5
+  m353 961.75: D3 F5
+  m353 962: C2 E5
+  m353 962.25: F2 D5
+  m353 962.5: G2 C5
+  m353 962.75: D3 B4
+  m354 963: C2 C5
+  m354 963.25: E2 [C5]
+  m354 963.5: G2 E4
+  m354 963.75: C3 G4
+  m354 964: C2 C5
+  m354 964.25: E2 E5
+  m354 964.5: G2 D5
+  m354 964.75: C3 C5
+  m355 965: C2
+  m355 965.25: D2   <== the moment, at time 965.375, while these notes sound
+  m355 965.5: F2 B4
+  m355 965.75: B2 D5
+  m355 966: C2 F5
+  m355 966.25: D2 A5
+  m355 966.5: F2 G5
+  m355 966.75: B2 F5
+  m356 967: C2
+  m356 967.25: E2
+  m356 967.5: G2 E5
+  m356 967.75: C3 G5
+  m356 968: C2 C6
+  m356 968.25: E2 E6
+  m356 968.5: G2 D6
+  m356 968.75: C3 C6
+  m357 969: C2 B5
+  m357 969.25: F2 A5
+  m357 969.5: G2 G5
+  m357 969.75: D3 F5
+  m357 970: C2 E5
+  m357 970.25: F2 D5
+  m357 970.5: G2 C5
+  m357 970.75: D3 B4
+  m358 971: C2 C5
+  m358 971.25: E2 [C5]
+  m358 971.5: G2 E4
+  m358 971.75: C3 G4
+  m358 972: C2 C5
+  m358 972.25: E2 E5
+  m358 972.5: G2 D5
+  m358 972.75: C3 C5
+  m359 973: C2 B4
+  m359 973.25: F2 A4   (last onset heard by the judging point)
