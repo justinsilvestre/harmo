@@ -8,6 +8,7 @@ pub const USAGE: &str = "usage:
   harmo compare-runs BEFORE.json [AFTER.json] [--two-bars] [--piece TEXT] [--effect NAME] [--limit N] [--json]
     (AFTER is runs/latest.json by default)
   harmo differences [--set NAME]... [--two-bars] [--ranked-first] [--compare FILE] [--json] [--places N] [--limit N]
+  harmo invariance [--set NAME]... [--check transpose|cut|halve]... [--limit N] [--out FILE.json]
   harmo results [--out FILE] [--limit N]
   harmo sweep <sweep.json> [--limit N]
   harmo inspect <piece-id> [--analyst NAME] [--two-bars]

@@ -10,6 +10,7 @@ mod differences;
 mod equivalence;
 mod headline;
 mod held_resolution;
+mod invariance;
 mod labelfit;
 mod layer;
 mod listener_properties;

@@ -16,6 +16,7 @@ cargo build --release
 ./target/release/harmo compare-runs runs/before.json   # where the readings offered changed, helped or hurt
 ./target/release/harmo differences --set tune --set agreement-tune   # where the readings offered differ from the experts
 ./target/release/harmo rules                      # every rule, kind of memory, reader rule and offer rule
+./target/release/harmo invariance                 # how much changes in another key, cut off halfway, or in notes half as long
 ./target/release/harmo results                    # regenerate RESULTS.md
 ```
 
@@ -407,6 +408,20 @@ It prints each point as it is done and the ten best at the end, and saves all to
 - `one_at_a_time`: varies one key at a time from the base instead of trying every combination.
 
 A point ranked first still needs `bench --compare` and the checks.
+
+## invariance
+
+Checks the engine without any expert: it changes a piece in a way that should leave what a listener hears the same, and compares the readings offered at every slice, `offer_lag` after it, with those of the piece as written.
+
+```sh
+harmo invariance [--set NAME]... [--check transpose|cut|halve]... [--pieces FILE] [--limit N] [--out FILE.json]
+```
+
+- **`transpose`** moves the piece a minor third, up or down, whichever brings its notes nearer to C major. A difference means that a rule depends on where the keys lie. Pieces that reach the sharpest or flattest key the engine has can differ, since the keys beyond it are missing: Reger's modulations 76 and 77, which end in A♯ and E♯ major, are two.
+- **`cut`** takes away the second half of the bars. A difference means that a rule used later music. Only the moments whose rules look no further than the cut are compared, as in the [prefix-invariance test](engine.md#keeping-the-readers-after-the-search-causal), which checks every report on fewer pieces.
+- **`halve`** writes the piece in notes half as long, with its metre (4/4 becomes 4/8) and the listener's delays halved too. A difference comes from a duration that a rule gives in quarter notes. The engine has such durations, so this check does not pass.
+
+For each check it prints the share of the music offered other readings, the share offered the same ones in another order, how many readings a moment only one version offers, and the ten pieces that change most, with the first difference in each. `--out` saves the figures of every piece. The set is `tune-order100` unless `--set` names others. `cargo test` runs the first two checks on a fixture, and on ten real pieces with `HARMO_EVIDENCE_TESTS` set.
 
 ## results
 

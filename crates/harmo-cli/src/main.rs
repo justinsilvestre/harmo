@@ -31,6 +31,7 @@ fn main() {
         Some("probe-key-signs") => probe::key_signs::run(&args),
         Some("probe-nonchord-tones") => probe::nonchord_tones::run(&args),
         Some("results") => harmo_cli::results::run(&args),
+        Some("invariance") => harmo_cli::invariance::run(&args),
         Some("sweep") => harmo_cli::sweep::run(&args),
         Some("inspect") => {
             load_overrides(&args).and_then(|w| harmo_cli::inspect::run(&args, &w, &eval_config(&args)?))
