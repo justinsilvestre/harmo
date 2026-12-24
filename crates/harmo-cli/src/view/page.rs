@@ -4,6 +4,9 @@
 use super::base64;
 use super::expert::ExpertOutput;
 use super::outline::ScoreOutline;
+use crate::table::document::TableOutput;
+use flate2::Compression;
+use flate2::write::GzEncoder;
 use harmo::output::analysis::AnalysisOutput;
 use serde::Serialize;
 
@@ -25,6 +28,8 @@ pub struct PageAnalyses<'a> {
     pub engine: &'a AnalysisOutput,
     /// The piece's expert analyses compared with the engine's, when the page shows them.
     pub expert: Option<&'a ExpertOutput>,
+    /// What became of every reading considered at each moment.
+    pub table: &'a TableOutput,
 }
 
 #[derive(Serialize)]
@@ -55,6 +60,9 @@ pub fn render_page(
         &script_json(analyses.engine)?,
         "</script>\n",
         &expert_script(analyses.expert)?,
+        "<script type=\"text/plain\" id=\"harmo-table\">",
+        &compressed_json(analyses.table)?,
+        "</script>\n",
         "<script type=\"application/json\" id=\"harmo-outline\">",
         &script_json(outline)?,
         "</script>\n<script type=\"application/json\" id=\"harmo-settings\">",
@@ -75,6 +83,13 @@ fn expert_script(expert: Option<&ExpertOutput>) -> Result<String, String> {
     let Some(expert) = expert else { return Ok(String::new()) };
     let json = script_json(expert)?;
     Ok(format!("<script type=\"application/json\" id=\"harmo-expert\">{json}</script>\n"))
+}
+
+/// Serializes a value as JSON, compressed with gzip and written in base64, for a document that repeats itself much.
+fn compressed_json<T: Serialize>(value: &T) -> Result<String, String> {
+    let mut encoder = GzEncoder::new(Vec::new(), Compression::default());
+    serde_json::to_writer(&mut encoder, value).map_err(|e| e.to_string())?;
+    encoder.finish().map(|bytes| base64::encode(&bytes)).map_err(|e| e.to_string())
 }
 
 /// Serializes a value as compact JSON that is safe inside a script element.

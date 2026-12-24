@@ -61,18 +61,13 @@ pub fn run(args: &Args) -> Result<(), String> {
     let path = args.positional(0).ok_or(usage)?;
     let place = args.positional(1).ok_or(usage)?;
     let score = read_score(Path::new(path))?;
-    let time = time_of(&score, place)?;
     let mut search = search_score(args, &score)?;
     let early_lag = search.config.offers.offer_lag;
     if args.value("offer-lag").is_none() {
         search.config.offers = search.config.offers.settled();
     }
     let mut document = search.output(&score);
-    let at = search
-        .slices
-        .iter()
-        .rposition(|s| s.start <= time + 1e-6)
-        .ok_or_else(|| format!("no music begins by {place}"))?;
+    let at = slice_at(&score, &search, place)?;
     let (segment, held) = covering_segment(&search, (&score, &mut document), at)
         .ok_or_else(|| format!("no reading covers {place}: the score sounds no notes there"))?;
     let moment = Moment { search: &search, score: &score, at };
@@ -200,7 +195,7 @@ fn listener_decisions(search: &ScoreSearch, at: usize) -> Vec<Decision> {
 
 /// Returns a reading named as the bench and its samples write it, `KEY: FIGURE`, as `FIGURE in KEY`; any other
 /// name as it is.
-fn as_figure_in_key(name: &str) -> String {
+pub fn as_figure_in_key(name: &str) -> String {
     match name.split_once(": ") {
         Some((key, figure)) => format!("{figure} in {key}"),
         None => name.to_string(),
@@ -217,6 +212,17 @@ fn as_written(name: &str, default: Label, search: &ScoreSearch) -> String {
 /// Reports whether a reading is the one named by its figure, or as `FIGURE in KEY`.
 fn is_named(reading: &ReadingOutput, name: &str) -> bool {
     reading.figure == name || format!("{} in {}", reading.figure, reading.key) == name
+}
+
+/// Returns the slice that holds a place written as MEASURE.BEAT.
+pub fn slice_at(
+    score: &harmo::score::model::Score,
+    search: &ScoreSearch,
+    place: &str,
+) -> Result<usize, String> {
+    let time = time_of(score, place)?;
+    let at = search.slices.iter().rposition(|s| s.start <= time + 1e-6);
+    at.ok_or_else(|| format!("no music begins by {place}"))
 }
 
 /// Reads a place written as MEASURE.BEAT, beats counted in quarter notes from 1, as the start time it names.

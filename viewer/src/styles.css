@@ -112,11 +112,111 @@ body:has(> #harmo-viewer) {
   flex: 1 1 auto;
   min-height: 0;
 }
-.harmo-viewer .strip-column {
+.harmo-viewer .main-column {
   flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
+}
+.harmo-viewer .strip-column {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The table of the readings considered at the playhead. */
+.harmo-viewer .table-drawer {
+  flex: 0 0 45%;
+  min-height: 0;
+  padding: 8px 16px 0;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+}
+/* The lanes need the room that the legend takes. */
+.harmo-viewer.with-table .legend {
+  display: none;
+}
+.harmo-viewer .moment-table {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.harmo-viewer .moment-table h2 {
+  margin: 0 0 2px;
+  font-size: 14px;
+}
+.harmo-viewer .table-said {
+  min-height: 2.6em;
+  max-height: 5.2em;
+  margin: 0 0 6px;
+  overflow-y: auto;
+}
+.harmo-viewer .table-scroller {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+.harmo-viewer .moment-table table {
+  border-collapse: collapse;
+}
+.harmo-viewer .moment-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: var(--mut);
+}
+.harmo-viewer .moment-table th,
+.harmo-viewer .moment-table td {
+  padding: 1px 10px 1px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: normal;
+  white-space: nowrap;
+}
+.harmo-viewer .moment-table tbody th {
+  font-weight: 600;
+}
+.harmo-viewer .moment-table .stopped th,
+.harmo-viewer .moment-table .table-chord,
+.harmo-viewer .moment-table .table-through {
+  color: var(--mut);
+}
+.harmo-viewer .moment-table .expert th,
+.harmo-viewer .moment-table .expert td {
+  background: var(--expert-bg);
+}
+.harmo-viewer .moment-table button {
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.harmo-viewer .moment-table .table-stop {
+  color: var(--differs);
+}
+.harmo-viewer .moment-table button:hover {
+  background: var(--box);
+}
+.harmo-viewer .moment-table button.pressed {
+  background: var(--sel-bg);
+}
+.harmo-viewer .table-toggle {
+  padding: 3px 10px;
+  border: 1px solid var(--faint);
+  border-radius: 4px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.harmo-viewer .table-toggle[aria-pressed="true"] {
+  background: var(--sel-bg);
 }
 
 /* The map of the whole piece. */

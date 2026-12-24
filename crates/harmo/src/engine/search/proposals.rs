@@ -37,6 +37,8 @@ pub struct Proposals {
     pub chords: Vec<ProposedChord>,
     /// The new readings considered, in the order proposed.
     pub openings: Vec<Opening>,
+    /// The readings that no interpretation held lets the music enter (`Unentered`).
+    pub unentered: Vec<Reading>,
 }
 
 /// Proposes chords for a segment opening on the moment's slice, in order and without repeats.
@@ -75,7 +77,8 @@ pub fn propose(
     let decided = Decided::each(all, |reading| found(admits(reading), || Unentered));
     trace::proposed(moment, &chords, &decided, rules);
     let openings = decided.kept.iter().map(|(reading, _)| opening(*reading, &chords)).collect();
-    Proposals { chords, openings }
+    let unentered = decided.left_out.into_iter().map(|(reading, _)| reading).collect();
+    Proposals { chords, openings, unentered }
 }
 
 /// Returns every reading of a proposed chord in a proposed key that the interpreters allow,

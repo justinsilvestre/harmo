@@ -130,7 +130,7 @@ pub fn dropped<D: Copy + Into<Fate>>(
 
 /// Records each key that leaves the opening reading because notes of the slice lie outside its scale, with those notes.
 pub fn opening_out(moment: &Moment, left_out: &[(Stated, OutOfOpening)]) {
-    let by_scale = || left_out.iter().filter(|(_, why)| *why == OutOfOpening::OutsideScale);
+    let by_scale = || left_out.iter().filter(|(_, why)| matches!(why, OutOfOpening::OutsideScale(_)));
     with_record(|record| {
         for ((_, (state, _)), _) in by_scale() {
             let (at, key) = (moment.index, state.play.established);

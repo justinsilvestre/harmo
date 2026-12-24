@@ -7,7 +7,7 @@ use super::state::ListenerState;
 use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found};
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
-use crate::rules::key::opening::{opens_on_tonic, rules_out_at};
+use crate::rules::key::opening::{note_outside, opens_on_tonic, rules_out_at};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
@@ -32,7 +32,8 @@ pub struct RuledOut {
 impl RuledOut {
     /// Counts what the opening key ruled out, given whether the scale test was set aside.
     pub fn by_opening(left_out: &[(Stated, OutOfOpening)], undone: bool) -> RuledOut {
-        let by_scale = left_out.iter().filter(|(_, why)| *why == OutOfOpening::OutsideScale).count();
+        let by_scale =
+            left_out.iter().filter(|(_, why)| matches!(why, OutOfOpening::OutsideScale(_))).count();
         RuledOut { by_scale, by_sign: left_out.len() - by_scale, undone, ..RuledOut::default() }
     }
 }
@@ -61,8 +62,8 @@ impl Passed for InOpening {
 /// Why a hypothesis is dropped by its opening key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OutOfOpening {
-    /// A note of the slice lies outside the key's scale.
-    OutsideScale,
+    /// A note of the slice, at the place given among its notes, lies outside the key's scale.
+    OutsideScale(u32),
     /// A sign settled the opening reading on another key.
     SettledElsewhere,
 }
@@ -70,7 +71,7 @@ pub enum OutOfOpening {
 impl Reason for OutOfOpening {
     fn rule(&self) -> &'static str {
         match self {
-            OutOfOpening::OutsideScale => "opening.scale",
+            OutOfOpening::OutsideScale(_) => "opening.scale",
             OutOfOpening::SettledElsewhere => "opening.settled",
         }
     }
@@ -133,16 +134,17 @@ impl<'a> OpeningTests<'a> {
     }
 
     fn scale_holds(&self, play: &KeyPlay) -> Result<InOpening, OutOfOpening> {
-        let why = if !play.opening {
-            Some(InOpening::Settled)
-        } else if self.set_aside {
-            Some(InOpening::NoScaleHolds)
-        } else if !rules_out_at(play.established, self.slices, self.index) {
-            Some(InOpening::ScaleHolds)
-        } else {
-            opens_on_tonic(play.established, self.slices).then_some(InOpening::OpenedOnTonic)
+        if !play.opening {
+            return Ok(InOpening::Settled);
+        }
+        if self.set_aside {
+            return Ok(InOpening::NoScaleHolds);
+        }
+        let Some(outside) = note_outside(play.established, self.slices, self.index) else {
+            return Ok(InOpening::ScaleHolds);
         };
-        found(why, || OutOfOpening::OutsideScale)
+        let opened = opens_on_tonic(play.established, self.slices).then_some(InOpening::OpenedOnTonic);
+        found(opened, || OutOfOpening::OutsideScale(outside))
     }
 
     fn is_not_settled_elsewhere(&self, play: &KeyPlay) -> Result<(), OutOfOpening> {

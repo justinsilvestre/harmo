@@ -17,5 +17,6 @@ pub mod practical_sample;
 pub mod probe;
 pub mod results;
 pub mod sweep;
+pub mod table;
 pub mod usage;
 pub mod view;

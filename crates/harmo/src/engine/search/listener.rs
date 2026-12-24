@@ -104,7 +104,7 @@ pub fn hold(
         pasts.push(h.pasts);
         h.hypothesis
     });
-    Holding { kept, pasts, keys, states }
+    Holding { kept, pasts, keys, states, by_opening: opening.left_out, by_key: by_key.left_out }
 }
 
 /// Tells the probe's watch what merging by state did with each hypothesis stated.

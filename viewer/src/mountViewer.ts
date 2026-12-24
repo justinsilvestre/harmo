@@ -6,6 +6,7 @@ import { onKey, onScorePointer } from "./mount/controls";
 import { type Piece, beatIn, lanesAt, pieceOf, placeIn } from "./mount/piece";
 import { showScore } from "./mount/scoreLoading";
 import { select } from "./mount/selecting";
+import { toggleTable } from "./mount/tableDrawer";
 import { type Viewer, type ViewerState, heardOf, positionAt } from "./mount/viewer";
 import { viewerParts } from "./mount/viewerParts";
 import { plainPixelsPerQuarter } from "./score/scoreAnchors";
@@ -28,6 +29,7 @@ export function mount(container: HTMLElement, input: ViewerInput): ViewerHandle 
       onFinal: (final) => showFinalReading(viewer, final),
       onSound: (on) => setSound(viewer, on),
       onSpeed: (speed) => viewer.player.setSpeed(speed),
+      onTable: () => toggleTable(viewer),
     }),
     context: {
       document: piece.analysis,

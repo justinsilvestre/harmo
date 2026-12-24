@@ -32,6 +32,10 @@ const PLAYHEAD: KeyHelpGroup = {
       keys: ["f"],
       does: "Show the readings once the whole piece is heard, or as heard up to the playhead",
     },
+    {
+      keys: ["r"],
+      does: "Show or hide the table of the readings considered at the playhead, with the step that stopped each",
+    },
   ],
 };
 

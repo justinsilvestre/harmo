@@ -6,6 +6,7 @@ import type { Lane } from "../lanes/lane";
 import { laneContentsAt } from "../lanes/laneContentsAt";
 import { type Listening, listeningOf } from "../listening/listening";
 import { type ScoreOutline, beatAt, measureAt, outlineEnd } from "../scoreOutline";
+import type { MomentTables } from "../table/momentTable";
 import type { ViewerInput } from "../viewerInput";
 import { placeWords } from "../wording/placeWords";
 
@@ -26,9 +27,11 @@ export interface Piece {
   spanDurations: number[];
   /** The tempos at which the score is played. */
   tempo: TempoMap;
+  /** What became of the readings considered at each moment, compressed as the page carries it or read, if it is given. */
+  tables?: MomentTables | string;
 }
 
-export function pieceOf({ analysis, expert, outline }: ViewerInput): Piece {
+export function pieceOf({ analysis, expert, outline, tables }: ViewerInput): Piece {
   const beside = expert ? expertLanes(expert) : [];
   const finalLanes = besideExpert(laneContentsAt(analysis, undefined), beside);
   return {
@@ -41,6 +44,7 @@ export function pieceOf({ analysis, expert, outline }: ViewerInput): Piece {
     finalLanes,
     spanDurations: analysis.segments.map((segment) => segment.end - segment.start),
     tempo: tempoMapOf(outline?.tempos ?? []),
+    tables,
   };
 }
 

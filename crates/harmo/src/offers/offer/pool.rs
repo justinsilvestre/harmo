@@ -14,7 +14,7 @@ use chord_bass::Basses;
 use futures::Turns;
 pub use futures::{ChordEnd, Futures};
 use judge::{Judged, Reading, Span, judge};
-use reasons::{Offered, telling};
+use reasons::{LeftOut, Offered, telling};
 pub use shared::SharedPools;
 use std::sync::Arc;
 
@@ -116,10 +116,14 @@ fn readings_along(heard: &Heard, states: &[KeyHypothesisId], futures: &Futures) 
     readings
 }
 
+/// A reading that a hypothesis gives the moment and the pool does not offer from it, with why.
+pub type PoolLeftOut = ((KeyHypothesisId, Label), LeftOut);
+
 /// The hypotheses from which readings are offered for a moment, each with the reading it gives the moment and why it is
 /// offered, in the order they were stored: no score orders them.
 pub struct OfferPool {
     readings: Kept<(KeyHypothesisId, Label), Offered>,
+    left_out: Vec<PoolLeftOut>,
     /// The futures of every history of the pool (`futures`), for the pool of the states at the moment.
     futures: Option<Arc<Futures>>,
     /// The keys that the futures turn to soon after the moment (`turns`), as found so far.
@@ -134,8 +138,12 @@ pub struct OfferPool {
 }
 
 impl OfferPool {
-    /// Returns the pool of the readings that a decision kept.
-    fn of(heard: &Heard, kept: Kept<Judged, Offered>, futures: Option<Arc<Futures>>) -> OfferPool {
+    /// Returns the pool of the readings that a decision kept, with those it left out.
+    fn of(
+        heard: &Heard,
+        Decided { kept, left_out }: Decided<Judged, Offered, LeftOut>,
+        futures: Option<Arc<Futures>>,
+    ) -> OfferPool {
         let mut members = FastHashMap::default();
         let mut extended = FastHashMap::default();
         for (judged, _) in kept.iter() {
@@ -147,8 +155,9 @@ impl OfferPool {
                 members.insert(id, judged.spans_offered().map(|span| span.members).collect());
             }
         }
-        let readings = kept.map(|judged| (judged.reading.hypothesis, judged.reading.label));
-        OfferPool { readings, futures, turns: Turns::default(), members, extended }
+        let named = |judged: Judged| (judged.reading.hypothesis, judged.reading.label);
+        let left_out = left_out.into_iter().map(|(judged, why)| (named(judged), why)).collect();
+        OfferPool { readings: kept.map(named), left_out, futures, turns: Turns::default(), members, extended }
     }
 
     /// Returns the pool of the states held after the last slice heard, each with its own reading of the moment, less
@@ -189,7 +198,7 @@ impl OfferPool {
             trace::offer_entry(heard.now(), (reading.hypothesis, reading.label), failed, outcome);
             outcome
         });
-        Some(OfferPool::of(heard, decided.kept, futures))
+        Some(OfferPool::of(heard, decided, futures))
     }
 
     /// Returns the hypotheses of the pool, in its order.
@@ -200,6 +209,11 @@ impl OfferPool {
     /// Returns each reading of the pool, in its order, with its hypothesis and why it is offered from it.
     pub fn readings(&self) -> impl Iterator<Item = &((KeyHypothesisId, Label), Offered)> + '_ {
         self.readings.iter()
+    }
+
+    /// The readings that the pool does not offer, each with its hypothesis and why.
+    pub fn left_out(&self) -> &[PoolLeftOut] {
+        &self.left_out
     }
 
     /// Returns each hypothesis of the pool, in its order, with the reading it gives the moment.

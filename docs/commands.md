@@ -9,6 +9,7 @@ cargo build --release
 ./target/release/harmo view score.mxl --out page.html   # a page that shows the score with its analysis
 ./target/release/harmo view data/sources/.../score.mxl --out page.html --expert   # the same, with the piece's expert analyses and where harmo differs
 ./target/release/harmo explain score.mxl 15.2     # explanation of the first reading offered at m. 15, beat 2
+./target/release/harmo table score.mxl 15.2       # every reading considered at m. 15, beat 2, and the step that stopped each
 ./target/release/harmo inspect k282-3             # a piece's labels beside the readings offered
 ./target/release/harmo labelfit                   # check every analysis's labels against the notes
 ./target/release/harmo notes score.mxl 12 14      # the notes of each slice in mm. 12-14, lowest first
@@ -147,6 +148,7 @@ The page holds everything it needs except the music engraver: the analysis docum
 
   A `?` on a box marks a cadence or phrase ending open to interpretation. Double-outlined boxes show what the readings offered contain that the reading shown does not (`HC in G`, `end`, `G`, `→ V`).
 - **Playhead:** shows what the listener knew as the piece went on, from `slices`, `moments`, `held_starts`, `committed_keys` and the `held` lists. Click or drag on the score to move it, or use the keys below. At the end the lanes show the final reading.
+- **Table** (the button in the top bar, or `r`): the readings considered at the playhead, as [`harmo table`](#table) prints them. Pressing a cell shows its reason in full and marks in the score the notes that it names; where a note that a chord needs is silent, the marked notes are those that sound. The table uses the music up to two bars after the playhead, as its heading says.
 - **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says whether the span is settled, and gives the readings offered, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event so. Where the readings carry `findings` it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
 
 With the playhead on a slice, the page shows only what was known then: music after the playhead is dimmed, the Key lane shows the committed key, and no label says that it will be revised. The **Whole piece** switch shows the final reading in every lane; a chord that the listener heard otherwise has a folded corner and a dashed underline.
@@ -178,6 +180,7 @@ Each lane is compared with its own expert, while the checks and `inspect` use th
 - `m`: Sound on or off
 - `l`: Bring the playhead to the middle of the view
 - `f`: Whole piece on or off
+- `r`: The table of the readings considered at the playhead
 - `Enter`: Inspect the Roman numeral at the playhead
 - `↑` `↓`: With the inspector open, move to other readings at the same place
 - `Esc`: Close the inspector
@@ -198,7 +201,7 @@ npm run check    # lint, type check, unit tests, and the bundle
 - `npm run e2e -- page.html...` opens pages in the browser named by `HARMO_BROWSER` (a Chrome or Chromium executable) and checks keys, lane alignment, play speed and, on `--expert` pages, the expert lanes. Write the pages with `--verovio viewer/node_modules/verovio/dist/verovio-toolkit-wasm.js`.
 - `npm run e2e:listening -- HARMO_BINARY score.mxl...` checks that the page shows only what was known at the playhead: it compares the page of the whole piece with pages of the piece cut after a quarter, a half and four fifths of its bars at the same slices.
 
-Other tools can embed the viewer: the bundle defines `HarmoViewer.mount(container, { analysis, expert, outline, score, verovioUrl })`, where `analysis` is the `analyze --json` document and the rest is optional. `outline.notes` and `outline.tempos` are what Play sounds.
+Other tools can embed the viewer: the bundle defines `HarmoViewer.mount(container, { analysis, expert, outline, score, tables, verovioUrl })`, where `analysis` is the `analyze --json` document, `tables` the `table --json` document of the whole piece, and all but the first are optional. `outline.notes` and `outline.tempos` are what Play sounds.
 
 `uv run tools/view_gallery.py HARMO_BINARY DATA_DIR OUT_DIR` writes `--expert` pages for sixteen corpus pieces and an index into `OUT_DIR`, which needs a copy of `verovio-toolkit-wasm.js`.
 
@@ -247,6 +250,45 @@ The readings compared are those offered at `settled_lag` after the slice that ho
 A reading that is not offered gets *Why this reading is not offered* first: where its path ended and by which rule, in the words of the summary that begins its `--trace`. For a reading left out by its cost, it gives the difference from the cheapest reading and what makes it up.
 
 `--trace` records the steps in a second search of the piece (`crates/harmo/src/engine/search/listener/trace.rs`). The output lists the readings offered for the moment, then the steps by which the listener came to hold the reading asked for, or the step at which its path ended: how the key came into play, where the notes suggested the chord and by which rule, where interpretations were confirmed or ruled out and by which condition. Each step has its measure and beat, the notes sounding, and the rule with source and page. Each reading's steps begin with `Reading: ...`; steps shared word for word are written once under `Shared by ...:`.
+
+## table
+
+Prints what became of every reading considered at a moment: a row for each reading and a column for each step it goes through, with the reason in the cell where it stops.
+
+```sh
+harmo table SCORE [MEASURE.BEAT] [--reading TEXT]... [--all] [--json]
+```
+
+```
+Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offered
+1     V7/V in A          B–D#–F#–A  ✓          ✓       ✓         ✓          ✓
+-     ii7 in A (expert)  B–D–F#–A   ✓          ✓       ✓         ✗ D does not sound
+-     iv6 in c#          F#–A–C#    ✓          ✓       ✓         ✓          ✗ much less likely than another
+```
+
+| Step | Question | What decides |
+| --- | --- | --- |
+| Suggested | Do the notes suggest its chord? | the rules that propose chords; a chord held from before goes on |
+| Let in | Can the music enter its key, and can its chord begin after the one before? | `parents/opens.rs`, and the entry of a new chord (`listener/chord.rs`) |
+| Survives | Do the notes that follow leave its chord and key standing? | the chord conditions, the opening key and the keys in play, up to the slice at which the readings are offered |
+| Borne out | Have the notes that identify its chord sounded? | the pool of the moment (`offers/offer/pool/judge.rs`) and the seventh-chord filter |
+| Offered | Is it likely enough beside the likeliest reading? | the cost of each reading (`offers/order/cost.rs`) |
+
+The readings are those offered at `settled_lag`, as `explain` shows them, or `--offer-lag` quarter notes after the moment. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, so the table and `explain --trace` can't differ.
+
+| Option | Meaning |
+| --- | --- |
+| `--reading TEXT` | Adds a reading, whatever step stopped it, written `FIGURE in KEY` or `KEY: FIGURE`, and tells each of its steps in full with the rule and source. Repeatable. |
+| `--all` | Adds the readings that stopped at the moment itself, before any interpretation held them. |
+| `--json` | Writes the table as JSON, of every moment of the piece where no place is given. |
+
+**The JSON** lists each reading, note, source and reason once, and names them by their places in those lists:
+- `steps`: `id`, `name` and `asks` (the question).
+- `readings`: `key`, `figure`, `chord` and `notes`, the notes of the chord.
+- `reasons`: `step`, `stops` (whether it stopped the reading), `rule` (the name of the rule that decided, the same wherever it decides), `short`, `says`, `source`, the `slice` at which it was decided, `notes` (the notes it names) and `silent` (the notes that would have to sound and do not).
+- `moments`: `slice`, `until` (the slice at which its readings are offered), `rows` (`reading`, `rank` where it is offered, `reasons` in the order of the steps, and `through`, the reading that took the earlier steps), `experts` (their readings) and `others` (how many readings stopped at the moment itself and are left out).
+
+So a count of readings by the step that let them in, a comparison of two runs with different `--params`, or a map of the reasons over a score needs only this file. In code, `harmo::considered::considered` returns the same rows with the reasons as the steps gave them.
 
 ## inspect
 

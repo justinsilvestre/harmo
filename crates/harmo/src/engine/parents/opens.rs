@@ -13,7 +13,7 @@ use crate::engine::search::listener::fires;
 use crate::engine::search::proposals::Opening;
 use crate::memory::key::play::KeyPlay;
 use crate::rules::chord::condition::unresolved::{NoteOutside, owed, pedal_left};
-use crate::rules::key::opening::rules_out_at;
+use crate::rules::key::opening::note_outside;
 use crate::rules::key::sign::{Sign, SignTest, sign_found, sign_of_heard};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
@@ -66,8 +66,8 @@ pub enum GivesWay {
 pub enum KeptOut {
     /// No admission hook lets the reading's key be entered from the keys held.
     NotAdmitted,
-    /// It would be the first chord, and one of its notes lies outside the key's scale.
-    OutsideFirstScale,
+    /// It would be the first chord, and the note at the place given among those sounding lies outside the key's scale.
+    OutsideFirstScale(u32),
     /// No sign in the notes brings the key into play.
     NoSign,
     /// It would begin again the chord that goes on.
@@ -82,7 +82,7 @@ impl Reason for KeptOut {
     fn rule(&self) -> &'static str {
         match self {
             KeptOut::NotAdmitted => "key.admits",
-            KeptOut::OutsideFirstScale => "key.opening_scale",
+            KeptOut::OutsideFirstScale(_) => "key.opening_scale",
             KeptOut::NoSign => "key.sign",
             KeptOut::BeginsAgain => "chord.begins_again",
             KeptOut::PedalLeft(_) => "chord.ends_pedals",
@@ -267,8 +267,8 @@ impl Exits {
     /// searched for a sign.
     fn settled_key(&self, position: usize, key: Key, moment: &Moment) -> Settled {
         let Some(memory) = &self.keys[position].memory else {
-            let is_out = rules_out_at(key, moment.slices, moment.index);
-            return Some(fails(is_out, || KeptOut::OutsideFirstScale).map(|()| KeyLetIn::FirstChord));
+            let outside = note_outside(key, moment.slices, moment.index).map(KeptOut::OutsideFirstScale);
+            return Some(stops(outside).map(|()| KeyLetIn::FirstChord));
         };
         let KeyPlay { established, .. } = memory.play;
         memory.play.holds(key).then_some(Ok(match established.tonic == key.tonic {

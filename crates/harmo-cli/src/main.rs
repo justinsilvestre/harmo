@@ -1,4 +1,4 @@
-//! Command-line entry point: `harmo analyze | view | explain | bench | compare-runs | differences | results | sweep | inspect | labelfit | rules`
+//! Command-line entry point: `harmo analyze | view | explain | table | bench | compare-runs | differences | results | sweep | inspect | labelfit | rules`
 //! and the probes.
 
 use harmo_cli::args::Args;
@@ -36,6 +36,7 @@ fn main() {
         Some("inspect") => {
             load_overrides(&args).and_then(|w| harmo_cli::inspect::run(&args, &w, &eval_config(&args)?))
         }
+        Some("table") => harmo_cli::table::run(&args),
         Some("notes") => harmo_cli::notes::run(&args),
         Some("labelfit") => harmo_cli::labelfit::run(&args, &expand_sets(&args.values("set"), &[])),
         Some("rules") => {

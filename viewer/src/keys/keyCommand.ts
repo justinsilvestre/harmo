@@ -18,7 +18,15 @@ export type Command =
   | { kind: "edge"; edge: "start" | "end" }
   | { kind: "neighbour"; direction: Direction }
   | {
-      kind: "inspect" | "letGo" | "playPause" | "toggleFinal" | "toggleSound" | "locate" | "help";
+      kind:
+        | "inspect"
+        | "letGo"
+        | "playPause"
+        | "toggleFinal"
+        | "toggleSound"
+        | "toggleTable"
+        | "locate"
+        | "help";
     };
 
 export type KeyPress = Pick<KeyboardEvent, "key" | "shiftKey" | "ctrlKey" | "metaKey" | "altKey">;
@@ -58,6 +66,7 @@ const SIMPLE_KEYS: Record<string, Command> = {
   f: { kind: "toggleFinal" },
   l: { kind: "locate" },
   m: { kind: "toggleSound" },
+  r: { kind: "toggleTable" },
 };
 
 /**

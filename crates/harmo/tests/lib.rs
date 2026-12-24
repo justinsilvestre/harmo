@@ -2,6 +2,7 @@
 
 mod analyze;
 mod common;
+mod considered;
 mod engine;
 mod memory;
 mod offers;

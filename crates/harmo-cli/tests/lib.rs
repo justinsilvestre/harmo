@@ -2,4 +2,5 @@
 
 mod analyze;
 mod explain;
+mod table;
 mod view;

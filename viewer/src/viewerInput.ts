@@ -4,6 +4,7 @@ import type { DrawnScore } from "./score/drawScore";
 import type { ScoreFile } from "./score/engraveScore";
 import type { ScoreOutline } from "./scoreOutline";
 import type { Selection } from "./selection";
+import type { MomentTables } from "./table/momentTable";
 
 /** What the viewer shows: an analysis document and, optionally, the score it analyses. */
 export interface ViewerInput {
@@ -16,6 +17,8 @@ export interface ViewerInput {
    */
   outline?: ScoreOutline;
   score?: ScoreFile;
+  /** What became of the readings considered at each moment, as `harmo table --json` writes it, or that in gzip and base64. */
+  tables?: MomentTables | string;
   /** The address of Verovio's script (verovio-toolkit-wasm.js). Without it the score is not drawn. */
   verovioUrl?: string;
 }

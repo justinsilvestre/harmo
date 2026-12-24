@@ -6,6 +6,7 @@ import { timeAtX } from "../timeAxis";
 import { locatePlayhead, movePlayhead, setSound, showFinalReading, togglePlaying } from "./actions";
 import { stopAfterStep } from "./playheadStops";
 import { selectionFor } from "./selectionAcrossViews";
+import { toggleTable } from "./tableDrawer";
 import { type Viewer, boxOf, heardOf, positionAt, selectionAtPlayhead } from "./viewer";
 
 /** Does what a key asks for, unless the key belongs to the control that has the focus. */
@@ -53,6 +54,7 @@ function run(viewer: Viewer, command: Command): void {
   else if (command.kind === "playPause") togglePlaying(viewer);
   else if (command.kind === "toggleFinal") showFinalReading(viewer, !showsFinal);
   else if (command.kind === "toggleSound") setSound(viewer, !viewer.state.hasSound);
+  else if (command.kind === "toggleTable") toggleTable(viewer);
   else if (command.kind === "locate") locatePlayhead(viewer);
   else viewer.parts.keysHelp.toggle();
 }

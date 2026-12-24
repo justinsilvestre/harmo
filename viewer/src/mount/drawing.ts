@@ -11,6 +11,7 @@ import {
   revealRange,
 } from "../view/stripView";
 import { lanesAt, placeIn } from "./piece";
+import { showTable } from "./tableDrawer";
 import { type Viewer, boxOf, heardOf, isAtEnd, playheadTime, selectionAtPlayhead } from "./viewer";
 
 /** Redraws everything that depends on the axis. */
@@ -56,6 +57,7 @@ export function showPlayhead(viewer: Viewer, reveal: boolean): void {
   parts.transport.setReadout(readout);
   parts.transport.setTempo(tempoAt(piece.tempo, time), (piece.outline?.tempos ?? []).length > 0);
   if (reveal) revealRange(parts.strip, { left: line, right: unheardFrom ?? line });
+  showTable(viewer);
 }
 
 /**

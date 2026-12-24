@@ -26,6 +26,7 @@ function mountFromPage(): void {
     expert: readJson<ExpertDocument>("harmo-expert"),
     outline: readJson<ScoreOutline>("harmo-outline"),
     score: base64 ? { base64, compressed: score?.dataset.compressed === "true" } : undefined,
+    tables: document.getElementById("harmo-table")?.textContent || undefined,
     verovioUrl: readJson<{ verovio?: string }>("harmo-settings")?.verovio,
   });
   window.harmoViewer = viewer;

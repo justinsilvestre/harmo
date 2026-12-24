@@ -85,7 +85,7 @@ impl From<Contradicted> for Fate {
 impl From<OutOfOpening> for Fate {
     fn from(why: OutOfOpening) -> Fate {
         match why {
-            OutOfOpening::OutsideScale => Fate::OpeningScale,
+            OutOfOpening::OutsideScale(_) => Fate::OpeningScale,
             OutOfOpening::SettledElsewhere => Fate::OpeningSettled,
         }
     }

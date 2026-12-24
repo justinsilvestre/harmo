@@ -13,6 +13,7 @@ use harmo::engine::search::listener::trace::{
 use harmo::offers::evidence::notes::{BassHeard, Lacking};
 use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::offers::offered::reasons::{LetIn, NotOffered};
+use harmo::pitch::Tpc;
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::chord::condition::stray::{Stray, Why};
@@ -196,7 +197,7 @@ fn unsuggested(record: &Record, music: Music) -> Option<String> {
 }
 
 /// Says a test by which the notes of a slice do not suggest a chord.
-fn unproposed_says(
+pub fn unproposed_says(
     test: Unproposed,
     (chord, sounding): (harmo::theory::chord::Chord, &[i32]),
     place: String,
@@ -1671,7 +1672,7 @@ fn held_clause(
 
 /// Where the notes that identify a reading's chord sound: at slice `now` where they all sound there, or else over the span of
 /// the chord over which the offering judged that they bear it out.
-fn where_borne((label, now): (&Label, usize), (start, end): (usize, usize), music: Music) -> String {
+pub fn where_borne((label, now): (&Label, usize), (start, end): (usize, usize), music: Music) -> String {
     let chord = label.chord();
     let sounding: Vec<i32> = music.slices[now].notes.iter().map(|n| n.tpc).collect();
     let bass = music.slices[now].notes.iter().min_by_key(|n| n.midi).map(|n| n.tpc);
@@ -1689,7 +1690,7 @@ fn where_borne((label, now): (&Label, usize), (start, end): (usize, usize), musi
 
 /// The notes the offering needs to have sounded for a reading: its bass, then the members that identify its chord,
 /// its root, third and any seventh, and its fifth unless that is a perfect fifth (as `offers::evidence::notes` tests).
-fn identifying_notes(label: &Label) -> Vec<String> {
+pub fn identifying_notes(label: &Label) -> Vec<String> {
     let chord = label.chord();
     let mut notes = vec![words::pitch(label.bass())];
     let root = chord.root;
@@ -2041,16 +2042,12 @@ fn not_given(record: &Record, until: &str) -> (String, Condition) {
 }
 
 /// Says which notes a reading would need that do not sound over the span of its chord.
-fn not_borne_out(label: &Label, lacking: Lacking, (start, end): (usize, usize), music: Music) -> String {
+pub fn not_borne_out(label: &Label, lacking: Lacking, (start, end): (usize, usize), music: Music) -> String {
     let over = match start == end {
         true => format!("at {}", music.place(start)),
         false => format!("from {} to {}", music.place(start), music.place(end)),
     };
-    let sounding: Vec<String> =
-        (start..=end).flat_map(|i| music.slices[i].notes.iter().map(|n| n.tpc)).map(words::pitch).collect();
-    let missing: Vec<String> =
-        identifying_notes(label).into_iter().filter(|note| !sounding.contains(note)).collect();
-    match missing.as_slice() {
+    match words_of_missing(label, (start, end), music).1.as_slice() {
         [] if lacking == Lacking::Bass => format!(
             "{}, the bass it names, is not heard as the bass at the moment",
             words::pitch(label.bass())
@@ -2069,8 +2066,24 @@ fn not_borne_out(label: &Label, lacking: Lacking, (start, end): (usize, usize), 
     }
 }
 
+/// The notes that a reading needs and that do not sound over the slices of its chord, and their names.
+pub fn words_of_missing(
+    label: &Label,
+    (start, end): (usize, usize),
+    music: Music,
+) -> (Vec<Tpc>, Vec<String>) {
+    let sounding: Vec<String> =
+        (start..=end).flat_map(|i| music.slices[i].notes.iter().map(|n| n.tpc)).map(words::pitch).collect();
+    let missing: Vec<String> =
+        identifying_notes(label).into_iter().filter(|note| !sounding.contains(note)).collect();
+    let needed = std::iter::once(label.bass()).chain(label.chord().members());
+    let mut silent: Vec<Tpc> = needed.filter(|&tpc| missing.contains(&words::pitch(tpc))).collect();
+    silent.dedup();
+    (silent, missing)
+}
+
 /// Says how a note sounding at the moment keeps a chord from being offered there.
-fn kept_from_moment(stray: &Stray, music: Music) -> String {
+pub fn kept_from_moment(stray: &Stray, music: Music) -> String {
     let note = words::pitch(stray.note.tpc);
     let struck = format!(
         "the {note}, struck at {} and still sounding, is outside its chord",
