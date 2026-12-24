@@ -5,11 +5,13 @@ The rules differ in the ways on that count, or in what a verdict asks of them; t
 same readings. Each place is one reading at one frame. A group is named by a pattern over the runs in the order given: `Y`
 where the run makes the reading acceptable, `-` where it doesn't, `?` where either will do; and by the kind of verdict it has
 in one of the tables of kinds, the first unless the group names another (a regular expression, matched whole). Within a group every frame has the same chance, and
-each piece is drawn at most once. The groups are then shuffled together and named.
+each piece is drawn at most once. Places near one judged in an earlier sample are left out, so that a sample that tests a rule
+holds none of the places that suggested it. The groups are then shuffled together and named.
 
 usage: python3 tools/practical/ways-on/draw.py PLAN.json OUT.json
 
 PLAN.json: {"seed": N, "prefix": "W", "layer": "whole" | "key", "runs": [RUN.json, ...], "kinds": [DIR, ...],
+            "judged": [SAMPLE.json, ...],
             "groups": [{"name": ..., "pattern": "Y-?", "kind": "key-tonicization", "table": 0, "count": 16}, ...]}
 """
 
@@ -22,6 +24,9 @@ import sys
 
 FRAME = 0.125
 ACCEPTABLE = "rwd"
+# How near a place judged before is left out, in frames: the bars before the moment and up to the judging point that a judge
+# reads, 8 quarter notes each.
+NEAR = int(16 / FRAME)
 RELATIONS = ["same", "respelled", "placement", "tonicization", "relative", "parallel", "unexplained"]
 CREDITS = ["exact", "seventh", "inversion", "applied", "tonicization", "pivot", "rootless", "pedal", "pedal-chord",
            "held-bass", "bass", "arpeggio", "detail", "six-four", "dominant", "timing"]
@@ -65,10 +70,20 @@ def matches(pattern, found):
     return all(p in ("?", f) for p, f in zip(pattern, found, strict=True))
 
 
+def judged_before(samples):
+    """Returns the frames of the places judged in earlier samples, by piece."""
+    frames = collections.defaultdict(list)
+    for sample in samples:
+        for place in json.loads(pathlib.Path(sample).read_text()):
+            frames[place["piece"]].append(place["frame"])
+    return frames
+
+
 def main():
     plan = json.loads(pathlib.Path(sys.argv[1]).read_text())
     layer = ("whole", "key").index(plan["layer"])
     runs = [{p["id"]: p for p in json.loads(pathlib.Path(run).read_text())["pieces"]} for run in plan["runs"]]
+    before = judged_before(plan.get("judged", []))
     found = collections.defaultdict(lambda: collections.defaultdict(list))
     shares, total = collections.Counter(), 0
     for piece in sorted(set.intersection(*(set(run) for run in runs))):
@@ -84,6 +99,8 @@ def main():
                     kind = kinds[group.get("table", 0)][frame][index]
                     if matches(group["pattern"], pattern) and re.fullmatch(group.get("kind", ".*"), kind):
                         shares[group["name"]] += 1
+                        if any(abs(frame - other) < NEAR for other in before[piece]):
+                            break
                         found[group["name"]][piece].append((frame, index, labels[label].split("|")[0]))
                         break
     rng, places = random.Random(plan["seed"]), []
