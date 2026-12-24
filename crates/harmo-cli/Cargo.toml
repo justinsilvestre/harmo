@@ -13,6 +13,7 @@ name = "harmo"
 path = "src/main.rs"
 
 [dependencies]
+flate2.workspace = true
 harmo.workspace = true
 harmo-bench.workspace = true
 harmo-probes.workspace = true

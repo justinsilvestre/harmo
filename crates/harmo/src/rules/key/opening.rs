@@ -25,7 +25,12 @@ pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
 /// Reports whether the notes heard at slice `index` rule the key out at the opening: a note outside its scale
 /// sounds there.
 pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
-    !holds_notes(key, &slices[index])
+    note_outside(key, slices, index).is_some()
+}
+
+/// Returns the place among the notes of slice `index` of the first that lies outside the key's scale, if one does.
+pub fn note_outside(key: Key, slices: &[Slice], index: usize) -> Option<u32> {
+    slices[index].notes.iter().position(|note| !key.is_scale_tone(note.tpc)).map(|place| place as u32)
 }
 
 /// Reports whether the music opens on the key's tonic: the first notes heard state its tonic triad over its root, with its

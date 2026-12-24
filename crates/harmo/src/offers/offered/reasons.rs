@@ -4,6 +4,7 @@ use crate::engine::decision::Reason;
 use crate::offers::offer::COMMON_CHORD_BEFORE_SIGN;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
+use crate::offers::order::cost::TOO_COSTLY;
 use crate::theory::label::Label;
 
 /// Why a reading is offered from a hypothesis.
@@ -62,6 +63,16 @@ impl NotOffered {
             NotOffered::Pool(left_out) => left_out.tests_passed(),
             NotOffered::LacksMember(_) => LeftOut::TESTS,
             NotOffered::TooCostly(_) => LeftOut::TESTS + 1,
+        }
+    }
+}
+
+impl Reason for NotOffered {
+    fn rule(&self) -> &'static str {
+        match self {
+            NotOffered::Pool(left_out) => left_out.rule(),
+            NotOffered::LacksMember(member) => member.rule(),
+            NotOffered::TooCostly(_) => TOO_COSTLY.id,
         }
     }
 }

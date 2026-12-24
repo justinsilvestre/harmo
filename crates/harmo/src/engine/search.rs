@@ -12,6 +12,7 @@
 
 pub mod audit;
 pub mod continuations;
+pub mod decisions;
 pub mod evidence;
 pub mod exits;
 #[cfg(test)]
@@ -44,6 +45,8 @@ pub struct Config {
     pub safety_stop: usize,
     /// Records what became of everything proposed at each slice (see `audit`), for tests.
     pub record_holding: bool,
+    /// Records what each step decided of everything proposed at each slice (see `decisions`), for `considered`.
+    pub record_decisions: bool,
     /// The order in which the search takes the histories proposed at a slice, merges them and stores their pasts,
     /// for the tests that show it decides nothing (`listener::order`).
     pub listener_order: listener::order::Order,
@@ -57,6 +60,7 @@ impl Default for Config {
         Config {
             safety_stop: 20000,
             record_holding: false,
+            record_decisions: false,
             listener_order: listener::order::Order::Proposed,
             texture_analysis: false,
         }
@@ -74,6 +78,8 @@ pub struct Analysis {
     pub timing: SearchTiming,
     /// What became of everything proposed at each slice. Empty unless `Config::record_holding` is set.
     pub holding: Vec<audit::SliceAudit>,
+    /// What each step decided at each slice. Empty unless `Config::record_decisions` is set.
+    pub decisions: Vec<decisions::SliceDecisions>,
     /// The pools from which readings were offered last, shared by the readers of a moment (`OfferPool::for_offers`).
     pub offer_pools: SharedPools,
     /// The texture of the whole piece, where `Config::texture_analysis` is set. What it finds at a slice reads no
@@ -92,6 +98,7 @@ impl Analysis {
             settled: if is_end { self.settled.clone() } else { Vec::new() },
             timing: self.timing,
             holding: self.holding.iter().take(last + 1).cloned().collect(),
+            decisions: self.decisions.iter().take(last + 1).cloned().collect(),
             offer_pools: SharedPools::default(),
             texture: self.texture.clone(),
         }
@@ -102,8 +109,9 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let _unscored = crate::engine::unscored::forbid(true);
     crate::rules::key::mode::begin_search();
     let stopwatch = Stopwatch::start();
-    let mut search = Search { rules, config, stopwatch, audit: None };
+    let mut search = Search { rules, config, stopwatch, audit: None, decisions: None };
     let mut holding = Vec::new();
+    let mut decisions = Vec::new();
     let mut layers = Layers::default();
     let mut beam: Vec<KeyHypothesisId> = Vec::new();
     let mut keys_heard = listener::given_up::KeysHeard::default();
@@ -142,6 +150,12 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             audit::record_held(&mut audit, &pending, &decided.left_out, held.kept.len());
             holding.push(audit);
         }
+        if let Some(mut record) = search.decisions.take() {
+            record.record_dropped(&pending, decided.left_out.iter().map(|(h, why)| (h, *why)));
+            record.record_dropped(&pending, held.by_opening.iter().map(|((h, _), why)| (h, *why)));
+            record.record_dropped(&pending, held.by_key.iter().map(|((h, _), why)| (h, *why)));
+            decisions.push(record);
+        }
         beam = commit(&mut layers, &pending.chord, held.kept);
         if listener::trace::is_on() {
             listener::trace::committed(&Moment { slices, index, layers: &layers }, &beam);
@@ -175,5 +189,5 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let timing = search.stopwatch.timing();
     let offer_pools = SharedPools::default();
     let texture = config.texture_analysis.then(|| Arc::new(TextureAnalysis::new(slices)));
-    Analysis { layers, settled, timing, holding, offer_pools, texture }
+    Analysis { layers, settled, timing, holding, decisions, offer_pools, texture }
 }

@@ -5,6 +5,7 @@ import { sliceAt } from "../listening/listening";
 import { endPosition, timeOfPosition } from "../listening/playheadSteps";
 import type { DrawnScore } from "../score/drawScore";
 import { type Selection, selectionKey } from "../selection";
+import type { MomentTables } from "../table/momentTable";
 import type { TimeAxis } from "../timeAxis";
 import type { Playback } from "../audio/playback";
 import type { Piece } from "./piece";
@@ -23,6 +24,8 @@ export interface ViewerState {
   showsFinal: boolean;
   /** True while playing sounds the notes. */
   hasSound: boolean;
+  /** The tables of the moments, once the reader has first asked for one. */
+  tables?: MomentTables;
 }
 
 /** A mounted viewer: the piece, the elements that show it, and its present state. */

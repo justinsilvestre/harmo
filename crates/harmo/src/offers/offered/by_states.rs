@@ -12,7 +12,7 @@
 pub mod answers;
 pub mod unsettled;
 
-use crate::engine::decision::{Decided, Kept, fails};
+use crate::engine::decision::{Decided, fails};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::listener::trace;
@@ -75,9 +75,10 @@ impl Given {
 /// followed by the other answers to the open questions it holds, in every history that holds it alike: which of the
 /// histories that leave one state is held for it decides nothing (principle 5). An answer that a state carries or
 /// a past gives is offered there instead, with its own holder (`search::listener::answers`).
-pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
+pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> ByStates {
     let mut offered: Vec<Given> = Vec::new();
-    let held = held_readings(heard, pool, config);
+    let Decided { kept: held, left_out } = held_readings(heard, pool, config);
+    let lacking = left_out.into_iter().map(|((reading, _), member)| (*reading, member)).collect();
     let mut holders: FastHashMap<Label, Vec<(KeyHypothesisId, LetIn)>> = FastHashMap::default();
     for (((holder, label), _), why) in held.iter() {
         holders.entry(*label).or_default().push((*holder, *why));
@@ -101,7 +102,14 @@ pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) ->
             }
         }
     }
-    offered
+    ByStates { given: offered, lacking }
+}
+
+/// What the states and pasts of a pool give a moment.
+pub struct ByStates {
+    pub given: Vec<Given>,
+    /// The readings of the pool left out for a member of their chord that has not sounded, each with its hypothesis.
+    pub lacking: Vec<((KeyHypothesisId, Label), Unheard)>,
 }
 
 /// A reading of the pool with why the pool offers it (`OfferPool::readings`).
@@ -109,7 +117,11 @@ type InPool<'a> = &'a ((KeyHypothesisId, Label), Offered);
 
 /// Returns the readings of the moment that the hypotheses of the pool hold, in the pool's order, once for each
 /// hypothesis that holds it, leaving out a seventh chord not yet in play (`lacks_identifying_member`).
-fn held_readings<'a>(heard: &Heard, pool: &'a OfferPool, config: &OfferConfig) -> Kept<InPool<'a>, LetIn> {
+fn held_readings<'a>(
+    heard: &Heard,
+    pool: &'a OfferPool,
+    config: &OfferConfig,
+) -> Decided<InPool<'a>, LetIn, Unheard> {
     let decided = Decided::each(pool.readings(), |((hypothesis, label), why)| {
         let lacking = lacking(heard, pool, config, (*hypothesis, label));
         lacking.map_or(Ok(()), |member| fails(true, || member))?;
@@ -121,7 +133,7 @@ fn held_readings<'a>(heard: &Heard, pool: &'a OfferPool, config: &OfferConfig) -
             decided.left_out.iter().map(|((reading, _), member)| (*reading, *member)),
         );
     }
-    decided.kept
+    decided
 }
 
 /// Returns the member that identifies the chord of a reading of the pool and has not sounded along any future on which the

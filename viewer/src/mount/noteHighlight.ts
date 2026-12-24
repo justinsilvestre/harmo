@@ -13,7 +13,7 @@ export function listenForNoteHighlights(viewer: Viewer): void {
       marked.classList.remove("note-found");
     const drawn = viewer.state.drawn;
     if (!drawn) return;
-    for (const note of (event as CustomEvent<FoundNote[]>).detail) {
+    for (const note of (event as CustomEvent<Pick<FoundNote, "name" | "onset">[]>).detail) {
       const parts = /^([A-G])[#bx-]*(-?\d+)$/.exec(note.name);
       if (!parts) continue;
       const ids = drawn.engraved.noteIds.get(noteKey(note.onset, parts[1]!, parts[2]!)) ?? [];

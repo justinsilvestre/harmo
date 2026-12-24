@@ -147,6 +147,23 @@ async function checkPlaying(page, failures) {
   return `played ${played.milliseconds} ms at ${played.tempo} quarter notes a minute: playhead at ${played.time}, ${played.sounded} notes sounded`;
 }
 
+/** Checks that the table of the playhead's moment ranks the readings offered there, and that a reason marks its notes in the score. */
+async function checkTable(page, failures) {
+  if ((await page.locator(".table-toggle").count()) === 0) return "no table";
+  await page.evaluate(() => window.harmoViewer.setPlayhead(0));
+  await page.click(".table-toggle");
+  await page.waitForSelector(".moment-table table");
+  const passed = page.locator(".moment-table .offered .table-pass");
+  if ((await passed.count()) === 0) failures.push("the table ranks no reading");
+  else await passed.first().click();
+  const marked = await page.locator(".note-found").count();
+  const hasScore = await page.evaluate(() => window.harmoViewer.drawnScore() !== undefined);
+  if (hasScore && marked === 0) failures.push("a reason in the table marks no note in the score");
+  const rows = await page.locator(".moment-table tbody tr").count();
+  await page.click(".table-toggle");
+  return `table: ${rows} readings at the start, ${marked} notes marked by a reason`;
+}
+
 async function checkPage(browser, file) {
   const { page, problems, milliseconds } = await openPage(browser, file);
   const failures = [];
@@ -167,6 +184,7 @@ async function checkPage(browser, file) {
   const nested = await checkNested(page, failures);
   const flash = await checkFlash(page, failures);
   const playing = await checkPlaying(page, failures);
+  const table = await checkTable(page, failures);
   const ours = problems.filter((problem) => !isEngraverRemark(problem));
   const unexpected = hasScore ? ours : ours.filter((problem) => !isAboutMissingScore(problem));
   failures.push(...unexpected.map((problem) => `console ${problem}`));
@@ -180,6 +198,7 @@ async function checkPage(browser, file) {
   console.log(`  ${flash}`);
   console.log(`  ${expert}`);
   console.log(`  ${nested}`);
+  console.log(`  ${table}`);
   for (const failure of failures) console.log(`  FAILED: ${failure}`);
   return failures.length === 0;
 }

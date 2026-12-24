@@ -17,12 +17,16 @@ export interface ViewerParts {
   notice: HTMLElement;
   transport: Transport;
   keysHelp: KeysHelp;
+  /** The table of the moment at the playhead, under the strip. */
+  drawer: HTMLElement;
+  tableButton: HTMLElement;
 }
 
 /** What the parts ask of the viewer when the reader uses them. */
 export interface PartActions extends TransportActions {
   /** Brings a place in the piece, as a share of its length, to the middle of the strip. */
   onCentre(share: number): void;
+  onTable(): void;
 }
 
 /** Builds the viewer's elements: the top bar, the map, the strip with its legend, the inspector, and the list of keys. */
@@ -39,9 +43,23 @@ export function viewerParts(piece: Piece, actions: PartActions): ViewerParts {
     strip.scroller,
     legendView(hasPlayhead, piece.expertLanes.length > 0),
   ]);
+  const drawer = el("div", "table-drawer", [], { hidden: "" });
+  const tableButton = el("button", "table-toggle", "Table", {
+    type: "button",
+    "aria-pressed": "false",
+    title: "Show what became of each reading considered at the playhead, step by step (r)",
+  });
+  tableButton.addEventListener("click", actions.onTable);
   const keysHelp = keysHelpView(hasPlayhead);
-  const controls = [title, hasPlayhead ? transport.element : null, notice, keysHelp.button];
-  const main = el("div", "main", [column, panel]);
+  const hasTable = hasPlayhead && piece.tables !== undefined;
+  const controls = [
+    title,
+    hasPlayhead ? transport.element : null,
+    hasTable ? tableButton : null,
+    notice,
+    keysHelp.button,
+  ];
+  const main = el("div", "main", [el("div", "main-column", [column, drawer]), panel]);
   // The root takes the focus when the reader clicks a part that cannot, so that the keys go on working.
   const root = el(
     "div",
@@ -51,5 +69,5 @@ export function viewerParts(piece: Piece, actions: PartActions): ViewerParts {
       tabindex: "-1",
     },
   );
-  return { root, strip, map, panel, notice, transport, keysHelp };
+  return { root, strip, map, panel, notice, transport, keysHelp, drawer, tableButton };
 }

@@ -7,8 +7,9 @@ pub mod outline;
 pub mod page;
 pub mod tempo;
 
-use crate::analyze::search_score;
 use crate::args::Args;
+use crate::table::experts::ExpertReadings;
+use crate::table::{search_recording, tables};
 use corpus_title::corpus_title;
 use expert::{EngineReading, ExpertOutput, load_expert, piece_of_score};
 use harmo::score::model::Score;
@@ -24,7 +25,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     let out = args.value("out").ok_or("view needs --out PAGE.html")?;
     let text = read_musicxml_text(path)?;
     let score = first_bars(args, parse_musicxml(&text)?)?;
-    let search = search_score(args, &score)?;
+    let search = search_recording(args, &score)?;
     let analysis = search.output(&score);
     let engine = EngineReading { analysis: &search.analysis, config: &search.config };
     let manifest = Manifest::load(Path::new(args.value("data").unwrap_or("data")));
@@ -37,7 +38,14 @@ pub fn run(args: &Args) -> Result<(), String> {
     let bytes = if compressed { read_bytes(path)? } else { text.into_bytes() };
     let embedded = EmbeddedScore { bytes: &bytes, is_compressed: compressed };
     let verovio = args.value("verovio").map(String::from).unwrap_or_else(default_verovio_url);
-    let analyses = PageAnalyses { engine: &analysis, expert: expert.as_ref() };
+    let named = match args.has("expert") {
+        true => ExpertReadings::of_score(args, path, &score),
+        false => ExpertReadings::default(),
+    };
+    let every_moment: Vec<usize> = (0..search.slices.len()).collect();
+    let table =
+        tables((&search, &search.config.offers.settled()), &score, &every_moment, (&[], &named, false));
+    let analyses = PageAnalyses { engine: &analysis, expert: expert.as_ref(), table: &table };
     let page = render_page(&analyses, &outline, &embedded, &verovio)?;
     std::fs::write(out, page).map_err(|e| format!("{out}: {e}"))
 }

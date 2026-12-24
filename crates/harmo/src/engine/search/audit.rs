@@ -72,7 +72,7 @@ impl From<KeptOut> for Outcome {
     fn from(why: KeptOut) -> Outcome {
         match why {
             KeptOut::NotAdmitted => Outcome::NotAdmitted,
-            KeptOut::OutsideFirstScale => Outcome::OutsideOpeningScale,
+            KeptOut::OutsideFirstScale(_) => Outcome::OutsideOpeningScale,
             KeptOut::NoSign => Outcome::NoSign,
             KeptOut::BeginsAgain => Outcome::Restated,
             KeptOut::PedalLeft(_) => Outcome::PedalLeft,

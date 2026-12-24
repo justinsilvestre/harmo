@@ -12,11 +12,13 @@ use crate::engine::finding::Finding;
 use crate::engine::history::segment_at;
 use crate::engine::key::history::KeyHistory;
 use crate::engine::layers::ranking::Ranking;
+use crate::engine::layers::reasons::LetIn;
 use crate::engine::merged::MergedHearings;
 use crate::engine::model::{Function, KeyHypothesisId, KeySegment};
 use crate::engine::path::{SegmentReading, parted_at, segment_covering, segments_ending_after, segments_of};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Analysis;
+use crate::engine::search::decisions::SliceDecisions;
 use crate::engine::trace::trace_findings;
 use crate::memory::bass::BassMemory;
 use crate::memory::key::KeyMemory;
@@ -188,6 +190,16 @@ impl<'a> Heard<'a> {
     /// The keys in play at a hypothesis heard's slice, where the search worked them out.
     pub fn keys_in_play(&self, hypothesis: KeyHypothesisId) -> Option<KeysNow> {
         self.analysis.layers.key_memory.keys_now(self.stored(hypothesis))
+    }
+
+    /// Why the reading that a hypothesis heard gives its last chord was let in.
+    pub fn let_in(&self, hypothesis: KeyHypothesisId) -> LetIn {
+        self.analysis.layers.let_in(self.stored(hypothesis))
+    }
+
+    /// What each step of the search decided at a slice heard, where the search recorded it (`Config::record_decisions`).
+    pub fn decisions(&self, at: usize) -> &'a SliceDecisions {
+        self.analysis.decisions.get(self.checked(at)).expect("the search recorded its decisions")
     }
 
     /// The first key hypothesis stored after slice `at`.

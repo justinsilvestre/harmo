@@ -1,5 +1,6 @@
 //! Rules-based, multi-interpretation harmonic analysis of MusicXML scores.
 
+pub mod considered;
 pub mod engine;
 pub mod heard;
 pub mod memory;

@@ -260,6 +260,13 @@ pub fn cited(condition: &Condition) -> String {
     }
 }
 
+/// Writes a condition's rule and source to stand by themselves: "a cadence confirms a new key (Caplin p. 62)".
+pub fn cited_apart(condition: &Condition) -> String {
+    let rule = condition.name.strip_prefix("the rule that ").unwrap_or(condition.name);
+    let source = condition.source.map_or(String::new(), |source| format!(" ({source})"));
+    format!("{rule}{source}")
+}
+
 /// The condition cited by its source alone, for a sentence that already says what its rule requires.
 pub fn stated(condition: Condition) -> Condition {
     Condition { name: "", ..condition }

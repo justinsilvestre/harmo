@@ -10,6 +10,7 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::audit::{Outcome, SliceAudit, View};
 use crate::engine::search::continuations::{continuations, extend_chord_hypotheses};
+use crate::engine::search::decisions::SliceDecisions;
 use crate::engine::search::exits::{Exits, Predecessor};
 use crate::engine::search::listener::{trace, watch};
 use crate::engine::search::pending::Pending;
@@ -28,6 +29,8 @@ pub struct Search<'a> {
     /// What became of everything proposed at the slice being searched, when it is recorded
     /// (`Config::record_holding`).
     pub audit: Option<SliceAudit>,
+    /// What each step decided at the slice being searched, when it is recorded (`Config::record_decisions`).
+    pub decisions: Option<SliceDecisions>,
 }
 
 impl Search<'_> {
@@ -49,6 +52,7 @@ impl Search<'_> {
         if self.config.record_holding {
             self.audit = Some(SliceAudit::new(moment.index));
         }
+        self.decisions = self.config.record_decisions.then(|| SliceDecisions::of(&proposals));
         let mut pending = self.extend(moment, &held);
         exits.set_rehearing(&crate::engine::search::listener::rehear::ruled_out(&pending, moment));
         self.open(&mut pending, moment, &proposals, &exits);
@@ -150,6 +154,9 @@ impl Search<'_> {
                     .map(|(p, merged)| (exits.keys[p.exit].hypothesis, merged.clone()))
                     .collect();
                 watch::opening_merges(moment, &merges);
+            }
+            if let Some(decisions) = self.decisions.as_mut() {
+                decisions.record_opening(opening, &decided);
             }
             if let Some(audit) = audit.as_mut() {
                 View { exits, moment }.record_opening(audit, read, (&decided, &parents));
