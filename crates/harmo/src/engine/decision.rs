@@ -1,0 +1,152 @@
+//! Decisions that carry their reasons. A step that lets readings go on or leaves them out gives, for each, a reason
+//! either way (`Decided::each`), and hands on what it kept as a `Kept`, which nothing else can make. So a step that
+//! takes a `Kept` can't be given a list from which something was left out without a reason, and the trace
+//! (`search::listener::trace`) can only repeat the reasons the decisions gave.
+
+/// Why a step kept a reading or left it out.
+pub trait Reason {
+    /// The name of the rule that decided, the same wherever it decides.
+    fn rule(&self) -> &'static str;
+}
+
+/// The items a step kept, in the order it was given them, each with the reason.
+#[derive(Clone, Debug)]
+pub struct Kept<T, K> {
+    items: Vec<(T, K)>,
+}
+
+impl<T, K> Kept<T, K> {
+    pub fn iter(&self) -> impl ExactSizeIterator<Item = &(T, K)> {
+        self.items.iter()
+    }
+
+    pub fn len(&self) -> usize {
+        self.items.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+
+    pub fn into_items(self) -> Vec<(T, K)> {
+        self.items
+    }
+}
+
+/// What a step decided for each of its items.
+#[derive(Clone, Debug)]
+pub struct Decided<T, K, D> {
+    pub kept: Kept<T, K>,
+    /// The items left out, in the order given, each with the reason.
+    pub left_out: Vec<(T, D)>,
+}
+
+impl<T, K, D> Decided<T, K, D> {
+    /// Decides each item: `Ok` keeps it and `Err` leaves it out.
+    pub fn each(items: impl IntoIterator<Item = T>, mut decide: impl FnMut(&T) -> Result<K, D>) -> Self {
+        let items = items.into_iter();
+        let mut kept = Vec::with_capacity(items.size_hint().0);
+        let mut left_out = Vec::new();
+        for item in items {
+            match decide(&item) {
+                Ok(why) => kept.push((item, why)),
+                Err(why) => left_out.push((item, why)),
+            }
+        }
+        Decided { kept: Kept { items: kept }, left_out }
+    }
+
+    /// Where the step would keep nothing, keeps those of the items left out for which `keep` gives a reason.
+    pub fn or_else_keep(self, mut keep: impl FnMut(&T, &D) -> Option<K>) -> Self {
+        if !self.kept.is_empty() {
+            return self;
+        }
+        let (mut kept, mut left_out) = (Vec::new(), Vec::new());
+        for (item, why) in self.left_out {
+            match keep(&item, &why) {
+                Some(instead) => kept.push((item, instead)),
+                None => left_out.push((item, why)),
+            }
+        }
+        Decided { kept: Kept { items: kept }, left_out }
+    }
+}
+
+/// Gives `why` where a test fails. Each test of a step reports through this, so that the tests can switch off the one
+/// rule that a trace names and see whether the reading then goes on.
+pub fn fails<D: Reason>(failed: bool, why: impl FnOnce() -> D) -> Result<(), D> {
+    if !failed {
+        return Ok(());
+    }
+    let why = why();
+    #[cfg(test)]
+    if switch::is_off(why.rule()) {
+        return Ok(());
+    }
+    Err(why)
+}
+
+/// Switches one rule off, for the unit tests of this crate only.
+#[cfg(test)]
+pub mod switch {
+    use std::cell::Cell;
+
+    thread_local! {
+        static OFF: Cell<Option<&'static str>> = const { Cell::new(None) };
+    }
+
+    pub fn is_off(rule: &'static str) -> bool {
+        OFF.get() == Some(rule)
+    }
+
+    /// Runs `f` on this thread with the rule named switched off.
+    pub fn without<T>(rule: &'static str, f: impl FnOnce() -> T) -> T {
+        struct Restore(Option<&'static str>);
+        impl Drop for Restore {
+            fn drop(&mut self) {
+                OFF.set(self.0);
+            }
+        }
+        let _restore = Restore(OFF.replace(Some(rule)));
+        f()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    struct Odd;
+
+    impl Reason for Odd {
+        fn rule(&self) -> &'static str {
+            "odd"
+        }
+    }
+
+    fn evens(items: &[i32]) -> Decided<i32, (), Odd> {
+        Decided::each(items.iter().copied(), |n| fails(n % 2 == 1, || Odd))
+    }
+
+    #[test]
+    fn a_step_keeps_the_items_that_pass() {
+        assert_eq!(evens(&[1, 2, 3, 4]).kept.into_items(), [(2, ()), (4, ())]);
+    }
+
+    #[test]
+    fn a_step_gives_a_reason_for_each_item_it_leaves_out() {
+        assert_eq!(evens(&[1, 2, 3]).left_out, [(1, Odd), (3, Odd)]);
+    }
+
+    #[test]
+    fn a_step_that_would_keep_nothing_may_keep_some() {
+        let decided = evens(&[1, 3, 5]).or_else_keep(|&n, _| (n > 1).then_some(()));
+        assert_eq!(decided.kept.into_items(), [(3, ()), (5, ())]);
+    }
+
+    #[test]
+    fn a_rule_switched_off_leaves_nothing_out() {
+        assert!(switch::without("odd", || evens(&[1, 3])).left_out.is_empty());
+    }
+}
