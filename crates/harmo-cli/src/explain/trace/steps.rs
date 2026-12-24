@@ -10,7 +10,7 @@ use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
 use harmo::engine::search::listener::trace::{
     Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
 };
-use harmo::offers::evidence::notes::BassHeard;
+use harmo::offers::evidence::notes::{BassHeard, Lacking};
 use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::offers::offered::reasons::{LetIn, NotOffered};
 use harmo::rules::chord::condition::Ruled;
@@ -116,11 +116,7 @@ pub fn chain(traced: &Traced, record: &Record, music: Music) -> Vec<String> {
     )];
     let unsuggested = unsuggested(record, music);
     if !is_offered {
-        let summary = match &unsuggested {
-            Some(clause) => format!("Summary: {clause}"),
-            None => ending(record, music),
-        };
-        lines.push(format!("- {summary}"));
+        lines.push(format!("- Summary: {}", summary(record, music)));
     }
     let first_held = record.onward.iter().find(|o| o.states > 0).map(|o| o.slice);
     let steps = match first_held {
@@ -146,6 +142,16 @@ pub fn chain(traced: &Traced, record: &Record, music: Music) -> Vec<String> {
         false => format!("- {step}"),
     }));
     lines
+}
+
+/// Why a reading is not offered, as a sentence with its citation: the summary of its trace.
+pub fn why_not_offered(record: &Record, music: Music) -> String {
+    capitalized(&summary(record, music))
+}
+
+/// The summary of the trace of a reading not offered: that the notes do not suggest its chord, or where its path ended.
+fn summary(record: &Record, music: Music) -> String {
+    unsuggested(record, music).unwrap_or_else(|| ending(record, music))
 }
 
 /// Where the explanation tells the reading's chord to begin at another place than the first interpretation traced begins
@@ -236,36 +242,32 @@ fn unproposed_says(
     }
 }
 
-/// The summary of the trace of a reading not offered: where its path ended, and by which condition.
+/// Where the path of a reading not offered ended, and by which condition.
 fn ending(record: &Record, music: Music) -> String {
     let target = record.target;
     let after = record.onward.iter().filter(|o| o.slice >= target.at);
     let held = after.clone().position(|o| o.states > 0);
     let lost = held.and_then(|first| after.clone().skip(first).find(|o| o.states == 0));
     if let Some(lost) = lost {
-        return format!(
-            "Summary: ruled out at {}, {}",
-            music.place(lost.slice),
-            first_drop(record, lost.slice)
-        );
+        return format!("ruled out at {}, {}", music.place(lost.slice), first_drop(record, lost.slice));
     }
     if held.is_some() {
         let (sentence, condition) = left_out(record, music);
         let until = music.place(target.until);
         return format!(
-            "Summary: heard so until {until}, but not offered there, because {}",
+            "heard so until {until}, but not offered there, because {}",
             with_cite(&sentence, &condition)
         );
     }
     let last = record.fates.iter().filter(|f| f.slice <= target.at && is_drop(f.fate)).map(|f| f.slice).max();
     if let Some(last) = last {
         return format!(
-            "Summary: ruled out at {}, before the moment, {}",
+            "ruled out at {}, before the moment, {}",
             music.place(last),
             first_drop(record, last)
         );
     }
-    format!("Summary: {}", never_entered_reason(record, music))
+    never_entered_reason(record, music)
 }
 
 /// The first condition that dropped interpretations at a slice, as a clause with its citation.
@@ -1467,9 +1469,14 @@ fn key_clause(record: &Record, music: Music, start: usize) -> Option<(String, Co
     let is_key = |other: Key| other.tonic == key.tonic;
     let holds = |k: &&KeyAtEntry| is_key(k.after.established) || k.after.locals.has_tonic(key.tonic);
     let at_start = || record.keys.iter().filter(|k| k.slice == start);
-    let entry = at_start().find(holds).or_else(|| at_start().next())?;
+    let holds_exactly = |k: &&KeyAtEntry| k.after.opening && k.after.established == key;
+    let entry =
+        at_start().find(holds_exactly).or_else(|| at_start().find(holds)).or_else(|| at_start().next())?;
     let (before, after) = (entry.before, entry.after);
     let name = words::key(key);
+    if after.opening && is_key(after.established) && after.established != key {
+        return Some(other_mode_clause(key, after.established));
+    }
     if after.opening && is_key(after.established) {
         let clause = format!(
             "{name} is one of the possible keys from the start, those whose scale holds every note so far, or whose tonic opened the music"
@@ -1501,6 +1508,28 @@ fn key_clause(record: &Record, music: Music, start: usize) -> Option<(String, Co
                 format!("{name} has not been brought in, and the chord is named in it before a sign of it");
             Some((clause, c::of_fate(Fate::PivotUnborne)))
         }
+    }
+}
+
+/// That the reading's key is the other mode of a key possible from the start, as a clause with its condition.
+fn other_mode_clause(key: Key, possible: Key) -> (String, Condition) {
+    let clause = format!(
+        "{} is the other mode of {}, one of the possible keys from the start",
+        words::key(key),
+        words::key(possible)
+    );
+    (clause, c::PARALLEL_MODE)
+}
+
+/// How the reading's key stands at the moment, as a clause with its condition: as it stood where its chord began, at slice
+/// `start`, or, where it was only possible then and is so no longer, as the key it has since been confirmed as.
+fn key_clause_at_moment(record: &Record, music: Music, start: usize) -> Option<(String, Condition)> {
+    let key = record.target.reading.key;
+    let at_start = key_clause(record, music, start)?;
+    let was_possible = at_start.1.says == c::OPENING_READING.says;
+    match was_possible && !record.possible_keys.contains(&key) {
+        true => Some(held_key_clause(record, music, record.target.at)),
+        false => Some(at_start),
     }
 }
 
@@ -1721,7 +1750,7 @@ fn offered_lines(traced: &Traced, music: Music) -> Vec<String> {
     }
     for (label, why, record) in &traced.offered {
         let start = record.as_ref().and_then(|r| r.entry_starts.first().copied().map(|start| (r, start)));
-        let key = start.and_then(|(record, start)| key_clause(record, music, start)).map(
+        let key = start.and_then(|(record, start)| key_clause_at_moment(record, music, start)).map(
             |(clause, condition)| match clause
                 .ends_with("from the start, those whose scale holds every note so far, or whose tonic opened the music")
             {
@@ -1875,7 +1904,10 @@ fn offered_reading(
             ));
             bass_heard = (music.slices[start..=target.at.max(start)].iter())
                 .any(|slice| slice.notes.iter().any(|n| n.tpc == label.bass()));
-            if let Some((clause, condition)) = sharpened_clause(record, music, start) {
+            // Where the key was confirmed by the moment, the heading it is listed under says so.
+            let confirmed = sharpened_clause(record, music, start)
+                .filter(|_| record.possible_keys.contains(&target.reading.key));
+            if let Some((clause, condition)) = confirmed {
                 clauses.push(cite(clause, condition, &mut codes));
             }
         }
@@ -1988,7 +2020,9 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
             "{} is not in force at {until} in any interpretation that continues there",
             words::key(target.reading.key)
         ),
-        NotOffered::Pool(LeftOut::NotBorneOut { over, .. }) => not_borne_out(&target.reading, *over, music),
+        NotOffered::Pool(LeftOut::NotBorneOut { lacking, over }) => {
+            not_borne_out(&target.reading, *lacking, *over, music)
+        }
         NotOffered::Pool(LeftOut::KeptOut(stray)) => kept_from_moment(stray, music),
     };
     (sentence, c::of_not_offered(why))
@@ -2007,7 +2041,7 @@ fn not_given(record: &Record, until: &str) -> (String, Condition) {
 }
 
 /// Says which notes a reading would need that do not sound over the span of its chord.
-fn not_borne_out(label: &Label, (start, end): (usize, usize), music: Music) -> String {
+fn not_borne_out(label: &Label, lacking: Lacking, (start, end): (usize, usize), music: Music) -> String {
     let over = match start == end {
         true => format!("at {}", music.place(start)),
         false => format!("from {} to {}", music.place(start), music.place(end)),
@@ -2017,9 +2051,14 @@ fn not_borne_out(label: &Label, (start, end): (usize, usize), music: Music) -> S
     let missing: Vec<String> =
         identifying_notes(label).into_iter().filter(|note| !sounding.contains(note)).collect();
     match missing.as_slice() {
+        [] if lacking == Lacking::Bass => format!(
+            "{}, the bass it names, is not heard as the bass at the moment",
+            words::pitch(label.bass())
+        ),
         [] => format!(
-            "the notes of its slice, its beat and its chord, {over}, do not give its bass as the bass heard \
-             with its identifying notes"
+            "the notes that identify its chord, {}, do not all sound together with its bass, neither in its beat nor over \
+             the chord, {over}",
+            listed(&identifying_notes(label))
         ),
         notes => format!(
             "{} of its chord {} not sound over the chord, {over}, and its beat does not hold its bass and \
@@ -2142,28 +2181,20 @@ fn not_offered(record: &Record, items: &[(Label, usize)], music: Music) -> Optio
     Some(format!("{}.{codes}", capitalized(&told.join("; "))))
 }
 
-/// The keys possible from the start at the moment, as the records of the reading's chord in each key hold them, and a
-/// line for each key with no reading offered, saying why: "D minor: no reading offered; …".
+/// The keys possible from the start at the moment, and a line for each that gives no reading offered, saying why, where
+/// the trace followed a reading in it: "D minor: no reading offered; …".
 fn possible_keys(traced: &Traced, music: Music) -> (String, Vec<String>) {
-    let at = traced.record.target.at;
-    let records = std::iter::once(&traced.record)
+    let records: Vec<&Record> = std::iter::once(&traced.record)
         .chain(traced.offered.iter().filter_map(|(_, _, record)| record.as_ref()))
-        .chain(&traced.elsewhere);
-    let mut keys: Vec<(Key, Option<String>)> = Vec::new();
-    for record in records {
-        let key = record.target.reading.key;
-        let standing = record.standing.iter().rfind(|(slice, _)| *slice <= at).map(|(_, s)| *s);
-        if !standing.is_some_and(|s| s.opening) || keys.iter().any(|(k, _)| *k == key) {
-            continue;
-        }
-        let offered = traced.offered.iter().any(|(label, _, _)| label.key == key);
-        keys.push((key, if offered { None } else { unkept(record, music) }));
-    }
-    let order: Vec<Key> = (traced.record.openings.iter())
-        .filter(|o| o.slice == at)
-        .flat_map(|o| o.tried.iter().filter_map(|(t, _)| t.keys.as_ref().map(|k| k.established)))
+        .chain(&traced.elsewhere)
         .collect();
-    keys.sort_by_key(|(key, _)| order.iter().position(|k| k == key).unwrap_or(usize::MAX));
+    let why_none = |key: Key| {
+        let is_offered = traced.offered.iter().any(|(label, _, _)| label.key == key);
+        let record = records.iter().find(|record| record.target.reading.key == key);
+        record.filter(|_| !is_offered).and_then(|record| unkept(record, music))
+    };
+    let keys: Vec<(Key, Option<String>)> =
+        traced.record.possible_keys.iter().map(|&key| (key, why_none(key))).collect();
     let named: Vec<String> = keys.iter().map(|(key, _)| words::key(*key)).collect();
     let none =
         keys.iter().filter_map(|(key, why)| why.as_ref().map(|why| format!("{}: {why}.", words::key(*key))));

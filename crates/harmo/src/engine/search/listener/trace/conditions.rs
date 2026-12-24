@@ -762,6 +762,13 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
     }
 }
 
+pub const PARALLEL_MODE: Condition = condition(
+    "a chord borrowed from the parallel minor is named in that key where the minor mode has taken over",
+    Basis::Decision(23),
+    Some("KPA p. 300"),
+    "offered::by_states",
+);
+
 /// The condition by which a reading is offered as the other answer to a question left open.
 fn of_question(question: Question) -> Condition {
     let code = "offered::by_states";
@@ -778,12 +785,7 @@ fn of_question(question: Question) -> Condition {
             Some("Condit-Schultz et al. 2018, p. 67"),
             code,
         ),
-        Question::ParallelMode => condition(
-            "a chord borrowed from the parallel minor is named in that key where the minor mode has taken over",
-            Basis::Decision(23),
-            Some("KPA p. 300"),
-            code,
-        ),
+        Question::ParallelMode => PARALLEL_MODE,
         Question::CommonChord => condition(
             "a common chord is named in the new key once that key's sign is heard within the look-ahead",
             Basis::Decision(6),

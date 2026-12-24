@@ -234,7 +234,7 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 
 | Option | Meaning |
 | --- | --- |
-| `--reading TEXT` | Explains another reading, written `FIGURE in KEY` or `KEY: FIGURE`. Repeatable. |
+| `--reading TEXT` | Explains another reading, written `FIGURE in KEY` or `KEY: FIGURE`. Repeatable: the first is explained, and `--trace` traces each. |
 | `--sources` | Adds under each sentence the rules it comes from, with citation numbers, and lists the citations under *References*. |
 | `--code` | Adds where each rule is registered in the source, and lists the search's decisions with where each is made. With `--texture-analysis 1` it also lists the notes found in implied voices at the moment. |
 | `--trace` | Adds the listener's steps to the reading (below). |
@@ -243,7 +243,7 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 
 The readings compared are those offered at `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered at `offer_lag`. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
 
-A reading that is not offered gets *Why this reading is not offered* first: what left it out of the interpretations held, how an earlier interpretation lost it, or which rule kept it from opening. For a reading left out by its cost, one sentence gives the difference from the cheapest reading and what makes it up.
+A reading that is not offered gets *Why this reading is not offered* first: where its path ended and by which rule, in the words of the summary that begins its `--trace`. For a reading left out by its cost, it gives the difference from the cheapest reading and what makes it up.
 
 `--trace` records the steps in a second search of the piece (`crates/harmo/src/engine/search/listener/trace.rs`). The output lists the readings offered for the moment, then the steps by which the listener came to hold the reading asked for, or the step at which its path ended: how the key came into play, where the notes suggested the chord and by which rule, where interpretations were confirmed or ruled out and by which condition. Each step has its measure and beat, the notes sounding, and the rule with source and page. Each reading's steps begin with `Reading: ...`; steps shared word for word are written once under `Shared by ...:`.
 

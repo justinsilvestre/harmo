@@ -193,6 +193,13 @@ pub fn held(
             if record.standing.last().map(|s| s.1) != Some(standing) {
                 record.standing.push((index, standing));
             }
+            if index == record.target.at {
+                let opening = held.iter().map(|(h, _)| h.state.play).filter(|play| play.opening);
+                opening.for_each(|play| match record.possible_keys.contains(&play.established) {
+                    true => {}
+                    false => record.possible_keys.push(play.established),
+                });
+            }
         }
         let mut fates: Vec<(usize, Fate)> = held.iter().map(|(h, why)| (h.stated, (*why).into())).collect();
         fates.extend(merged.iter().map(|&(i, why)| (i, why.into())));

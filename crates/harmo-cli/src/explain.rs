@@ -3,21 +3,20 @@
 
 pub mod moment;
 pub mod trace;
-pub mod unheld;
 
 use crate::analyze::{ScoreSearch, search_score};
 use crate::args::Args;
 use harmo::engine::path::{SegmentReading, segment_covering, settled_segments};
 use harmo::output::analysis::AnalysisOutput;
-use harmo::output::analysis::{ReadingOutput, reading_output, segment_document};
+use harmo::output::analysis::{ReadingOutput, segment_document};
 use harmo::output::offers::JointOfferOutput;
 use harmo::score::musicxml::read_score;
-use harmo::theory::label::Label;
-use moment::{Moment, MomentOutput, UnofferedOutput};
+use moment::{Moment, MomentOutput};
 use serde::Serialize;
 use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
+use trace::Trace;
 
 /// The viewer's explanation, bundled for Node by `viewer/build.mjs`.
 const EXPLAIN_SCRIPT: &str = include_str!("../../../viewer/dist/harmo-explain.cjs");
@@ -30,7 +29,8 @@ struct Request<'a> {
     segment: usize,
     moment: MomentOutput,
     reading: Option<&'a str>,
-    unoffered: Option<UnofferedOutput>,
+    /// Why the reading is not offered, as its trace says, where it is not.
+    unoffered: Option<String>,
     /// How many quarter notes after the moment the readings offered are read, and how many the bench waits.
     lags: Lags,
     /// The readings offered at the listener's own delay, where the readings explained are read later.
@@ -78,26 +78,28 @@ pub fn run(args: &Args) -> Result<(), String> {
     let moment_output = moment.output(&held);
     let first_offered =
         |offer: &JointOfferOutput| format!("{} in {}", offer.reading.figure, offer.reading.key);
-    let named = args
-        .value("reading")
-        .map(as_figure_in_key)
-        .or_else(|| moment_output.offered.joint.first().map(first_offered));
-    let reading = named.as_deref();
-    let wanted = |label: &Label| match reading {
-        Some(name) => is_named(&reading_output(label, harmo::engine::model::Category::Diatonic), name),
-        None => *label == held.label,
-    };
+    let mut names: Vec<String> = args.values("reading").iter().map(|name| as_figure_in_key(name)).collect();
+    if names.is_empty() {
+        names.extend(moment_output.offered.joint.first().map(first_offered));
+    }
+    let reading = names.first().map(String::as_str);
     let heard_first = &document.segments[segment].reading;
     let is_offered = moment_output.offered.joint.iter().any(|offer| match reading {
         Some(name) => is_named(&offer.reading, name),
         None => offer.reading == *heard_first,
     });
+    // One trace says both why the reading is not offered and the steps to it, so that the two cannot differ.
+    let trace = (args.has("trace") || !is_offered)
+        .then(|| Trace::of(args, (&score, &search), at, (&names, held.label)));
     let request = Request {
         document: &document,
         segment,
         moment: moment_output,
         reading,
-        unoffered: (!is_offered).then(|| moment.unoffered(&wanted)),
+        unoffered: trace
+            .as_ref()
+            .filter(|_| !is_offered)
+            .map(|trace| trace.why_not_offered(args.has("code"))),
         lags: Lags {
             offer: search.config.offers.offer_lag,
             settled: search.config.offers.settled_lag,
@@ -130,13 +132,11 @@ pub fn run(args: &Args) -> Result<(), String> {
             println!("none");
         }
     }
-    if args.has("trace") {
-        let mut names: Vec<String> =
-            args.values("reading").iter().map(|name| as_figure_in_key(name)).collect();
-        if names.is_empty() {
-            names.extend(reading.map(String::from));
+    if let Some(trace) = trace {
+        match args.has("trace") {
+            true => trace.print(args),
+            false => trace.print_sources(),
         }
-        trace::print(args, (&score, &search), at, (&names, held.label));
     }
     Ok(())
 }

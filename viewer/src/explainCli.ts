@@ -15,7 +15,6 @@ import { explanation } from "./wording/explanation";
 import { capitalized } from "./wording/grammar";
 import { isSameReading } from "./wording/readingWords";
 import type { ExplanationSection, Sentence, Source } from "./wording/explanationTypes";
-import { type Unoffered, unofferedSection } from "./wording/explanationUnoffered";
 
 interface Decision {
   name: string;
@@ -37,8 +36,8 @@ interface Request {
   segment: number;
   moment: Moment;
   reading: string | null;
-  /** Why the reading asked about is not offered at the moment, when it is not. */
-  unoffered: Unoffered | null;
+  /** Why the reading asked about is not offered at the moment, as its trace says, when it is not. */
+  unoffered: string | null;
   sources: boolean;
   code: boolean;
   decisions: Decision[];
@@ -92,13 +91,7 @@ function main(request: Request): string[] {
     principle: (rule: string, about: string) => catalog.principle(rule, about),
   };
   const name = request.reading ?? `${segment.reading.figure} in ${segment.reading.key}`;
-  const context = {
-    name,
-    count: document.offer_settings.count,
-    place: (time: number) => place(time),
-    summary: (rule: string) => catalog.rule(rule)?.summary,
-  };
-  const why = unoffered ? unofferedSection(input, unoffered, context) : null;
+  const why = unoffered ? unofferedSection(unoffered) : null;
   const explained = offers[inspected]
     ? explanation(input, { document, segment, place: (time) => place(time) })
     : [offeredSection(offered)];
@@ -253,6 +246,14 @@ function rankedNames(offered: RankedReading[]): string {
 
 function quarters(count: number): string {
   return count === 1 ? "one quarter note" : `${count} quarter notes`;
+}
+
+/** Says why a reading is not offered, in the words of its trace. */
+function unofferedSection(reason: string): ExplanationSection {
+  return {
+    title: "Why this reading is not offered",
+    sentences: [{ text: reason, sources: [], notes: [] }],
+  };
 }
 
 /** Lists the readings offered by rank, for a moment whose asked-for reading the search never held. */

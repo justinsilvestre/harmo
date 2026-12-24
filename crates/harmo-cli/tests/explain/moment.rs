@@ -1,9 +1,8 @@
-//! End-to-end tests of what `explain` reads at a moment: the readings offered there and why a reading is not.
+//! End-to-end tests of what `explain` reads at a moment: the readings offered there.
 
 use harmo::engine::path::settled_segments;
 use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
-use harmo::theory::label::Label;
 use harmo_cli::analyze::{ScoreSearch, search_score};
 use harmo_cli::args::Args;
 use harmo_cli::explain::moment::Moment;
@@ -31,12 +30,4 @@ fn the_readings_offered_at_a_moment_are_those_of_its_own_slice() {
         output.offered.beam_slice,
         harmo::heard::lagged_slice(&search.slices, at, search.config.offers.offer_lag)
     );
-}
-
-#[test]
-fn a_reading_no_hypothesis_holds_is_reported_as_never_held() {
-    let (score, search) = searched();
-    let at = inside_a_span(&search);
-    let moment = Moment { search: &search, score: &score, at };
-    assert_eq!(moment.unoffered(&|_: &Label| false).status, "never_held");
 }

@@ -20,9 +20,9 @@ use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
 use harmo_cli::analyze::{ScoreSearch, search_score};
 use harmo_cli::args::Args;
-use harmo_cli::explain::trace::steps::chain;
-use harmo_cli::explain::trace::traced;
+use harmo_cli::explain::trace::steps::{chain, lines};
 use harmo_cli::explain::trace::words::Music;
+use harmo_cli::explain::trace::{Trace, Traced, traced};
 use std::path::Path;
 
 const FIXTURES: [&str; 2] = ["cadence.musicxml", "modulation.musicxml"];
@@ -604,4 +604,54 @@ fn a_reading_the_vocabulary_cannot_name_is_left_out_and_the_others_traced() {
     let (labels, unnamed) = harmo_cli::explain::trace::labels_named(&names, sounding, &search);
     assert_eq!(labels, vec![sounding], "{named}");
     assert_eq!(unnamed, vec![names[0].clone(), names[2].clone()]);
+}
+
+/// Asserts of each reading of the fixtures' moments, offered at once or later, that `holds` accepts its trace and its lines.
+fn assert_of_every_trace(holds: impl Fn(&Traced, &[String]) -> bool) {
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        for (at, label) in cases(&search) {
+            let traced = traced(&listener_args(), (&score, &search), at, &[label]).unwrap();
+            let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
+            let lines = lines(&traced, music, true);
+            assert!(holds(&traced, &lines), "{fixture} at slice {at}, {}: {lines:#?}", label.figure());
+        }
+    }
+}
+
+#[test]
+fn the_keys_possible_from_the_start_are_named_where_the_trace_speaks_of_them() {
+    assert_of_every_trace(|_, lines| !lines.iter().any(|line| line.contains("): .")));
+}
+
+#[test]
+fn no_reading_offered_is_listed_under_the_keys_possible_from_the_start_once_its_key_is_confirmed() {
+    assert_of_every_trace(|traced, lines| {
+        let possible = lines.iter().position(|line| line.starts_with("- Keys possible from the start"));
+        let under = possible.map_or(&[][..], |at| &lines[at + 1..]);
+        let readings = under.iter().take_while(|line| line.starts_with("  "));
+        let keys = &traced.record.possible_keys;
+        readings.filter(|line| line.contains(" over ")).all(|line| {
+            keys.iter()
+                .any(|&key| line.contains(&format!(" in {} (", harmo_cli::explain::trace::words::key(key))))
+        })
+    });
+}
+
+#[test]
+fn why_a_reading_is_not_offered_is_the_summary_of_its_trace() {
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        for (at, label) in cases(&search) {
+            let name = format!("{} in {}", label.figure(), label.key.name());
+            let trace = Trace::of(&listener_args(), (&score, &search), at, (&[name], label));
+            let Some(Ok(traced)) = &trace.traced else { panic!("{fixture} at slice {at} has a trace") };
+            let music = Music { score: &score, slices: &search.slices, offered: &[], elsewhere: &[] };
+            let summary = chain(traced, &traced.record, music)
+                .into_iter()
+                .find_map(|line| line.strip_prefix("- Summary: ").map(str::to_lowercase));
+            let why = summary.as_ref().map(|_| trace.why_not_offered(true).to_lowercase());
+            assert_eq!(why, summary, "{fixture} at slice {at}");
+        }
+    }
 }

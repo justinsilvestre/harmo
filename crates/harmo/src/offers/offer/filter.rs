@@ -1,13 +1,9 @@
-//! The rule that leaves out of the readings offered an alternative that does not fit the music heard by the time
-//! it is offered: from round 33, an alternative whose chord is the first reading's triad with a seventh added, while
-//! its segment has not heard that seventh; from round 40, also a seventh chord other than the dominant and diminished
-//! sevenths whose segment has not heard its root or its seventh. Other forms were tried in rounds 31 to 33 and 40
-//! and rejected. Only what is offered changes: the search, the reading ranked first at the end and the reading at
-//! the time stay the same.
+//! The rule that leaves out of the readings offered a seventh chord not yet in play: one whose segment has not heard
+//! its seventh, or, for one other than the dominant and diminished sevenths, its root. Only what is offered changes: the
+//! search and the reading ranked first at the end stay the same.
 
 use crate::engine::model::{ChordSegment, KeyHypothesisId};
 use crate::heard::Heard;
-use crate::pitch::pitch_class;
 use crate::theory::chord::Quality;
 use crate::theory::label::Label;
 
@@ -45,36 +41,6 @@ pub struct Candidate<'a> {
     pub hypothesis: KeyHypothesisId,
     pub label: &'a Label,
     pub at: usize,
-}
-
-/// Returns the unheard member for which the filter leaves the candidate out, if it does.
-pub fn left_out_for(
-    heard: &Heard,
-    filter: OfferFilter,
-    candidate: &Candidate,
-    offered: &[(KeyHypothesisId, Label)],
-) -> Option<Unheard> {
-    let (_, first_label) = offered.first()?;
-    if filter == OfferFilter::Off {
-        return None;
-    }
-    let unheard =
-        heard.segment_at(candidate.hypothesis, candidate.at).map_or(0, |s| unheard_members(&s.heard));
-    let lacks = |member: u8| unheard & member != 0;
-    if lacks(SEVENTH) && adds_seventh_to_chord(first_label, candidate.label) {
-        return Some(Unheard::Seventh);
-    }
-    if filter != OfferFilter::UnheardRootOrSeventhInPlace || !needs_root_and_seventh(candidate.label.quality)
-    {
-        return None;
-    }
-    if lacks(ROOT) {
-        Some(Unheard::Root)
-    } else if lacks(SEVENTH) {
-        Some(Unheard::Seventh)
-    } else {
-        None
-    }
 }
 
 /// Returns the member that a reading lacks without which its chord is not yet in play, if any, whatever else is offered:
@@ -137,27 +103,10 @@ fn unheard_members(segment: &ChordSegment) -> u8 {
     !segment.members_heard & ((1u16 << members) - 1) as u8
 }
 
-/// Reports whether `alternative`'s chord is `first`'s triad, on the same root, with a seventh added,
-/// in whatever key and tonicization.
-fn adds_seventh_to_chord(first: &Label, alternative: &Label) -> bool {
-    let pitch_classes =
-        |label: &Label| label.chord().members().fold(0u16, |set, tpc| set | 1 << pitch_class(tpc));
-    let (triad, seventh) = (pitch_classes(first), pitch_classes(alternative));
-    pitch_class(first.root) == pitch_class(alternative.root)
-        && !first.quality.is_seventh()
-        && alternative.quality.is_seventh()
-        && triad & seventh == triad
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::theory::chord::{Chord, Quality};
-    use crate::theory::key::{Key, Mode};
-
-    fn label(tonic: i32, root: i32, quality: Quality) -> Label {
-        Label::new(Key::new(tonic, Mode::Major), None, Chord::new(root, quality), root)
-    }
 
     #[test]
     fn a_seventh_chord_that_has_heard_only_its_triad_lacks_its_seventh() {
@@ -169,14 +118,6 @@ mod tests {
     }
 
     #[test]
-    fn a_dominant_seventh_in_another_key_adds_a_seventh_to_the_first_readings_triad() {
-        // V7/IV in E-flat (or V7 in A-flat) beside I in E-flat: the same triad with a seventh added.
-        let applied =
-            Label::new(Key::new(-4, Mode::Major), None, Chord::new(-3, Quality::DominantSeventh), -3);
-        assert!(adds_seventh_to_chord(&label(-3, -3, Quality::Major), &applied));
-    }
-
-    #[test]
     fn a_dominant_seventh_need_not_have_heard_its_root_to_be_offered() {
         assert!(!needs_root_and_seventh(Quality::DominantSeventh));
     }
@@ -184,10 +125,5 @@ mod tests {
     #[test]
     fn a_supertonic_seventh_is_offered_only_once_its_root_and_seventh_sound() {
         assert!(needs_root_and_seventh(Quality::MinorSeventh));
-    }
-
-    #[test]
-    fn a_seventh_chord_on_another_triad_adds_nothing_to_the_first_readings_chord() {
-        assert!(!adds_seventh_to_chord(&label(0, 1, Quality::Minor), &label(1, 1, Quality::DominantSeventh)));
     }
 }

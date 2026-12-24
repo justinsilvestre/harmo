@@ -8,7 +8,6 @@ use crate::offers::offer::pool::chord_bass::Basses;
 use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
 use crate::score::slicing::Slice;
-use crate::score::thin_texture::{MOST_SOUNDING_TOGETHER, states_chord};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
 use crate::theory::pitch_class_fit::{PcSet, PcWeights, fit};
@@ -228,36 +227,6 @@ impl MomentNotes {
     fn is_bass_lowest(&self, label: &Label) -> bool {
         self.lowest.contains(&pitch_class(label.bass()))
     }
-}
-
-/// Reports whether the notes heard support the chord of a reading held at the moment, from its segment so far
-/// (`support_so_far`).
-pub fn chord_has_evidence(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
-    MomentNotes::of(heard).support_so_far(heard, hypothesis, label)
-}
-
-/// Reports whether, at some point of the moment's slice, the notes within a quarter note on either side, up to the
-/// report point, state no chord: at most two pitch classes sound together, and no three pitch classes of a triad,
-/// nor the root, third and seventh of a dominant seventh, sound among them. This is the test by which the bench
-/// sets such moments apart (`thin_texture`), applied to the notes heard by the report point.
-pub fn states_no_chord(heard: &Heard) -> bool {
-    let (slices, now) = (heard.slices(), heard.now());
-    let (start, end) = (slices[now].start, slices[now].start + slices[now].duration);
-    let near: Vec<(f64, f64, u16)> = slices[..=heard.last()]
-        .iter()
-        .filter(|s| s.start < end + 1.0 && s.start + s.duration > start - 1.0)
-        .map(|s| {
-            (s.start, s.start + s.duration, s.notes.iter().fold(0, |set, n| set | 1 << pitch_class(n.tpc)))
-        })
-        .collect();
-    let is_thin_at = |at: f64| {
-        let around = near.iter().filter(|(from, to, _)| *from < at + 1.0 && *to > at - 1.0);
-        let (all, together) =
-            around.fold((0u16, 0), |(all, most), (_, _, m)| (all | m, most.max(m.count_ones())));
-        all != 0 && together <= MOST_SOUNDING_TOGETHER && !states_chord(all)
-    };
-    let frames = ((end - start) / 0.125).ceil().max(1.0) as usize;
-    (0..frames).any(|frame| is_thin_at(start + frame as f64 * 0.125))
 }
 
 /// Returns how the chord of a reading, begun at slice `start`, is still heard over its bass though that does not sound lowest

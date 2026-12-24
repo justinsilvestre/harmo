@@ -35,40 +35,88 @@ pub struct Traced {
     pub lag: f64,
 }
 
-/// Prints the trace of the moment held by slice `at`: the readings offered there, each with why, then the steps to
-/// each reading named (or else to `default`), and under `--all` to each reading offered as well.
-pub fn print(
-    args: &Args,
-    (score, search): (&Score, &ScoreSearch),
-    at: usize,
-    (names, default): (&[String], Label),
-) {
-    println!("TRACE");
-    // A reading the vocabulary cannot name is reported and left out; the others are traced.
-    let (mut readings, unnamed) = labels_named(names, default, search);
-    for name in &unnamed {
-        println!("No reading the vocabulary writes is named {name:?}, so it is not traced.");
-    }
-    if readings.is_empty() && !names.is_empty() {
-        return;
-    }
-    if readings.is_empty() {
-        readings.push(default);
-    }
-    match traced(args, (score, search), at, &readings) {
-        Ok(traced) => {
-            let music = Music { score, slices: &search.slices, offered: &[], elsewhere: &traced.elsewhere };
-            let code = args.has("code");
-            let lines = steps::lines(&traced, music, args.has("all"));
-            let shown: Vec<String> = (lines.iter().map(|line| words::show_code(line, code).to_string()))
-                .filter(|line| !line.trim().is_empty())
-                .collect();
-            shown.iter().for_each(|line| println!("{line}"));
-            if let Some(sources) = words::sources_line(&shown) {
-                println!("{sources}");
-            }
+/// The trace of the readings asked about at one moment, or why there is none.
+pub struct Trace<'a> {
+    music: (&'a Score, &'a ScoreSearch),
+    /// The names of readings asked about that the vocabulary writes no reading for.
+    unnamed: Vec<String>,
+    /// Whether the first reading asked about is one of them.
+    is_first_unnamed: bool,
+    /// What the search with the trace on found, where the vocabulary names a reading asked about.
+    pub traced: Option<Result<Traced, String>>,
+}
+
+impl<'a> Trace<'a> {
+    /// Traces each reading named, or `default` where none is, at the moment held by slice `at`.
+    pub fn of(
+        args: &Args,
+        music: (&'a Score, &'a ScoreSearch),
+        at: usize,
+        (names, default): (&[String], Label),
+    ) -> Trace<'a> {
+        let (mut readings, unnamed) = labels_named(names, default, music.1);
+        if names.is_empty() {
+            readings.push(default);
         }
-        Err(error) => println!("The search for the trace failed: {error}"),
+        let traced = (!readings.is_empty()).then(|| traced(args, music, at, &readings));
+        let is_first_unnamed = names.first().is_some_and(|name| unnamed.contains(name));
+        Trace { music, unnamed, is_first_unnamed, traced }
+    }
+
+    /// Why the first reading asked about is not offered: the summary its trace begins with.
+    pub fn why_not_offered(&self, code: bool) -> String {
+        let summary = match &self.traced {
+            _ if self.is_first_unnamed => unnamed(&self.unnamed[0]),
+            Some(Ok(traced)) => steps::why_not_offered(&traced.record, self.words(traced)),
+            Some(Err(error)) => failed(error),
+            None => String::new(),
+        };
+        words::show_code(&summary, code).to_string()
+    }
+
+    /// Prints the readings offered at the moment, each with why, then the steps to each reading asked about, and with
+    /// `--all` to each reading offered as well.
+    pub fn print(&self, args: &Args) {
+        println!("TRACE");
+        // A reading the vocabulary cannot name is reported and left out; the others are traced.
+        self.unnamed.iter().for_each(|name| println!("{}", unnamed(name)));
+        match &self.traced {
+            Some(Ok(traced)) => {
+                let lines = steps::lines(traced, self.words(traced), args.has("all"));
+                let shown: Vec<String> =
+                    (lines.iter().map(|line| words::show_code(line, args.has("code")).to_string()))
+                        .filter(|line| !line.trim().is_empty())
+                        .collect();
+                shown.iter().for_each(|line| println!("{line}"));
+                print_sources_of(&shown);
+            }
+            Some(Err(error)) => println!("{}", failed(error)),
+            None => {}
+        }
+    }
+
+    /// Prints the sources that the reason a reading is not offered cites.
+    pub fn print_sources(&self) {
+        print_sources_of(&[self.why_not_offered(false)]);
+    }
+
+    fn words<'b>(&'b self, traced: &'b Traced) -> Music<'b> {
+        let (score, search) = self.music;
+        Music { score, slices: &search.slices, offered: &[], elsewhere: &traced.elsewhere }
+    }
+}
+
+fn unnamed(name: &str) -> String {
+    format!("No reading the vocabulary writes is named {name:?}, so it is not traced.")
+}
+
+fn failed(error: &str) -> String {
+    format!("The search for the trace failed: {error}")
+}
+
+fn print_sources_of(lines: &[String]) {
+    if let Some(sources) = words::sources_line(lines) {
+        println!("{sources}");
     }
 }
 
