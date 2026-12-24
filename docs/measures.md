@@ -155,4 +155,8 @@ The keys and chords offered one layer at a time are judged too, each as each rea
 
 These checks judge every reading offered, not only the one ranked first, and the order in which they are listed decides nothing. The precision, recall and F1 of the readings ranked first are printed after these figures, for information.
 
+<a id="key-changes"></a>**Key changes.** `bench --cadences` also compares the key changes offered with the experts' (`crates/harmo-bench/src/key_changes.rs`). An expert's change of key counts as offered when a reading offered changes between the same two keys, and the new key begins where the expert's does, a quarter note either way. A change may be offered with a range of places where the new key may begin, and is then met anywhere in the range.
+- **Labels offered beyond chance.** Many changes offered, or long ranges, meet a label by luck. So the figure is given beside the share that would be met if each label fell anywhere in its piece, and what counts is the difference.
+- **No expert:** the share of the changes offered that no expert makes there or hears as a tonicization of the new key. A listener may hear a key change where the experts mark none, so this is an upper limit on what is wrong, and a change is also judged on a [sample](#samples-of-a-change).
+
 A change that also touches the harmonic search must pass the checks above as well.
