@@ -23,6 +23,7 @@ pub(crate) mod six_four;
 
 use crate::differences::key::split::is_identical_chord;
 use crate::practical::Nature;
+use crate::practical::chord::{allows_dominant, is_over_dominants_bass};
 use bass::{SILENT, TwoBasses};
 use detail::{Embellishment, JudgedReading, embellishments, is_supported};
 use harmo::pitch::pitch_class;
@@ -30,7 +31,10 @@ use harmo::readers::tonicization::tonicized_keys::{
     brief_area_homes, entered_areas, goes_on_in_tonicized_keys, is_same_chord_in, tonicized_keys,
 };
 use harmo::score::frames::LabelRuns;
-use harmo::score::slicing::Slice;
+use harmo::score::lines::{Adjacent, next_in_line};
+use harmo::score::model::Offset;
+use harmo::score::slicing::{Slice, SliceNote};
+use harmo::theory::chord::Quality;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 use harmo::theory::label::equivalence::{
@@ -125,9 +129,8 @@ pub enum Credit {
     SixFour,
     /// Open: the expert labels the dominant (V or V7) and then a leading-tone chord (viio, viio7 or viiø7)
     /// of the same key and tonicization, or the reverse,
-    /// and the engine gives either label anywhere over the pair, over the expert's bass or the lowest note
-    /// sounding. Analysts differ on whether V, V7 and vii° are told apart (Condit-Schultz et al. 2018, p. 67),
-    /// which share the dominant function (Kostka, Payne and Almén 2023, p. 102).
+    /// and the engine gives either label anywhere over the pair, where the notes of the moment leave the two open
+    /// (`practical::chord::ChordVerdict::Dominant`).
     Dominant,
     /// No source: the expert's label, or a relation to it, a little earlier or later,
     /// up to `--timing-tolerance` quarter notes (an eighth note by default, measured on `tune`).
@@ -248,6 +251,8 @@ pub struct FrameSounds {
     pub lowest: Vec<Option<u8>>,
     /// For each pitch class, the lowest MIDI pitch sounding in it, or `SILENT`.
     pub lowest_midi: Vec<[u8; 12]>,
+    /// The pitch classes sounding whose every note next moves up by step in its line, one bit each.
+    pub rising: Vec<u16>,
 }
 
 impl FrameSounds {
@@ -263,6 +268,10 @@ impl FrameSounds {
                 .map(|s| at(s).and_then(Slice::bass).map(|n| pitch_class(n.tpc)))
                 .collect(),
             lowest_midi: frame_slices.iter().map(|s| at(s).map_or([SILENT; 12], lowest_midi)).collect(),
+            rising: {
+                let rising: Vec<u16> = (0..slices.len()).map(|slice| rising(slices, slice)).collect();
+                frame_slices.iter().map(|&s| rising.get(s).copied().unwrap_or(0)).collect()
+            },
         }
     }
 
@@ -277,11 +286,53 @@ impl FrameSounds {
         sounding & !all == 0 && sounding & needed == needed
     }
 
+    /// Reports whether the seventh of the label's chord, which another reader leaves out, is heard as a member of the chord
+    /// in the span: it sounds there without moving up by step, and for at least half of the span or still as the chord ends
+    /// (`end`, one past its last frame).
+    /// "The 7th of the chord almost always resolves down by step" (Kostka, Payne and Almén 2023, p. 219): one that moves up
+    /// is a neighbour, a passing note or the leading tone, but in V43, whose seventh "may move up by step" (p. 235). And
+    /// "the decision to analyze a tone as a 7th will be influenced by such factors as its relative duration or its
+    /// suspension into the next chord" (p. 247): one that is brief and gone before the chord is a nonchord tone by both.
+    pub fn is_seventh_heard(&self, label: &Label, (first, last): (usize, usize), end: usize) -> bool {
+        let Some(seventh) = label.chord().members().nth(3) else {
+            return false;
+        };
+        let may_rise = label.quality == Quality::DominantSeventh && label.inversion == 2;
+        let is_heard = |frame: &usize| {
+            let kept =
+                if may_rise { self.sounding[*frame] } else { self.sounding[*frame] & !self.rising[*frame] };
+            kept & 1 << pitch_class(seventh) != 0
+        };
+        let count = (first..last).filter(is_heard).count();
+        count > 0 && (2 * count >= last - first || is_heard(&(end - 1)))
+    }
+
     /// Reports whether the root and the third of the label's chord both sound at the frame.
     pub fn have_root_and_third(&self, label: &Label, frame: usize) -> bool {
         let sounds = |member| self.sounding[frame] & (1 << pitch_class(member)) != 0;
         label.chord().members().take(2).all(sounds)
     }
+}
+
+/// Returns the pitch classes sounding in the slice whose every note goes on up by step to the next other pitch of its line.
+fn rising(slices: &[Slice], slice: usize) -> u16 {
+    let goes_up = |note: &SliceNote| {
+        let mut at = slice;
+        loop {
+            match next_in_line(slices, at, note, Offset::INFINITY) {
+                Adjacent::Note { slice: next, index } => match slices[next].notes[index].midi - note.midi {
+                    0 => at = next,
+                    step => return matches!(step, 1 | 2),
+                },
+                _ => return false,
+            }
+        }
+    };
+    let mask = |up: bool| {
+        let notes = slices[slice].notes.iter().filter(move |note| goes_up(note) == up);
+        notes.fold(0u16, |mask, note| mask | 1 << pitch_class(note.tpc))
+    };
+    mask(true) & !mask(false)
 }
 
 /// Returns, for each pitch class, the lowest MIDI pitch of the slice sounding in it.
@@ -536,6 +587,27 @@ impl ExpertView<'_> {
         near.any(|at| lowest[at] == Some(pitch_class) && is_under_another(self.sounds, at))
     }
 
+    /// Reports whether the seventh of the label, a seventh chord on the triad the expert names over the run, is heard as a
+    /// member of the expert's chord: the run, with the run next to it that the expert labels so where `is_partner`.
+    fn is_added_seventh_heard(&self, label: &Label, run: usize, is_partner: bool) -> bool {
+        let spans = &self.equivalents.runs.spans;
+        let names = |index: usize| {
+            spans
+                .get(index)
+                .and_then(|&(start, _)| self.labels[start])
+                .is_some_and(|l| is_exact_match(label, &l))
+        };
+        let (mut start, mut end) = spans[run];
+        if is_partner && run > 0 && names(run - 1) {
+            start = spans[run - 1].0;
+        }
+        if is_partner && names(run + 1) {
+            end = spans[run + 1].1;
+        }
+        let seventh = label.chord().members().nth(3).map(pitch_class);
+        seventh.is_some() && self.sounds.is_seventh_heard(label, (start, end), end)
+    }
+
     fn applies(&self, credit: Credit) -> bool {
         self.judging.equivalences.contains(credit)
     }
@@ -593,9 +665,13 @@ impl ExpertView<'_> {
             let holds = match credit {
                 Credit::Seventh => {
                     let sounds = &equivalents.run_sounds[run];
-                    is_partner(&equivalents.partners[run])
+                    let is_partner = is_partner(&equivalents.partners[run]);
+                    let is_open = is_partner
                         || is_triad_and_its_seventh(label, &truth)
-                            && seventh_of(label, &truth).is_some_and(|pc| sounds.is_partial(pc))
+                            && seventh_of(label, &truth).is_some_and(|pc| sounds.is_partial(pc));
+                    is_open
+                        && (label.quality.triad().is_none()
+                            || self.is_added_seventh_heard(label, run, is_partner))
                 }
                 Credit::Inversion => {
                     is_partner(&equivalents.inversions[run])
@@ -631,8 +707,10 @@ impl ExpertView<'_> {
                     is_dominant_of(label, &truth) && is_over_dominant(&truth, &self.sounds.lowest, heard, r)
                 }),
                 Credit::Dominant => {
-                    let same_bass = pitch_class(label.bass()) == pitch_class(truth.bass());
-                    is_partner(&equivalents.dominants[run]) && (same_bass || lowest_is_bass())
+                    let weights = std::array::from_fn(|pc| f64::from(self.sounds.sounding[heard] >> pc & 1));
+                    is_partner(&equivalents.dominants[run])
+                        && is_over_dominants_bass(label, &truth, lowest_is_bass())
+                        && allows_dominant(label, &truth, &weights)
                 }
                 _ => false,
             };

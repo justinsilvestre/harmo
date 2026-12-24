@@ -1,0 +1,37 @@
+D041: quartets-haydn-franz-joseph-op20-no1-4, measure 99, time 198.75 (quarter notes from the start)
+judging point: time 206.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio65/VII
+chord to judge: F Mm7 43 (F dominant seventh, second inversion)
+
+=== quartets-haydn-franz-joseph-op20-no1-4 around 198.75
+--- expert (main)
+m97       192.50   c: viio65/VII [Add7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m96 191: Bb4
+  m96 191.5: Eb3 Eb4 G4 Bb4 [Bb4]
+  m96 192: Gb5 [Eb3 Eb4 G4 Bb4]
+  m97 193: A4
+  m97 193.5: C3 A3 Eb4 Gb4 [A4]
+  m97 194: Eb5 [C3 A3 Eb4 Gb4]
+  m98 195: A4
+  m98 195.5: C3 A3 Eb4 Gb4 [A4]
+  m98 196: Gb5 [C3 A3 Eb4 Gb4]
+  m99 197: A4
+  m99 197.5: C3 A3 Eb4 Gb4 [A4]
+  m99 198: Eb5 [C3 A3 Eb4 Gb4]   <== the moment, at time 198.75, while these notes sound
+  m100 199: A4
+  m100 199.5: C3 A3 Eb4 Gb4 [A4]
+  m100 200: A4 [C3 A3 Eb4 Gb4]
+  m101 200.5: Bb2 D4 Bb4
+  m101 201: Bb2 Bb3 [D4 Bb4]
+  m101 201.5: Bb2 Bb3 D4 [Bb4]
+  m101 202: Bb2 F4 D5 [Bb3]
+  m102 202.5: Bb2 Bb3 G4 Eb5
+  m102 203: Bb2 Eb4 C5 [Bb3]
+  m102 203.5: Bb2 D4 Bb4 [Bb3]
+  m102 204: Bb2 C4 A4 [Bb3]
+  m103 204.5: Bb2 D4 Bb4 [Bb3]
+  m103 205: Bb2 [Bb3 D4 Bb4]
+  m103 205.5: Bb2 [Bb3 D4 Bb4]
+  m103 206: Bb2 F4 D5 [Bb3]
+  m104 206.5: Bb2 G4 Eb5 [Bb3]   (last onset heard by the judging point)

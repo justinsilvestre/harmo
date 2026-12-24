@@ -1,0 +1,40 @@
+D031: quartets-beethoven-ludwig-van-op018-no5-1, measure 206, time 620.625 (quarter notes from the start)
+judging point: time 628.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I
+chord to judge: F# m 6 (F-sharp minor triad, first inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no5-1 around 620.625
+--- expert (main)
+m205      615.00   A: I64 [AM]
+m205      617.00   A: V7 [EMm7]
+m206      618.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m204 612.75: C#6 [A2 A3 C#4]
+  m204 613: A5
+  m204 613.25: C#6
+  m204 613.5: E5
+  m204 613.75: A5
+  m204 614: C#5
+  m204 614.25: E5
+  m204 614.5: A4
+  m204 614.75: C#5
+  m205 615: E3 A3 C#4 E4
+  m205 615.5: C#3 [A3 C#4 E4]
+  m205 616: A2 [A3 C#4 E4]
+  m205 616.5: E2 [A3 C#4 E4]
+  m205 617: E2 B3 D4 D6
+  m205 617.5: E2 B3 D4 G#5
+  m206 618: A2 A3 C#4 A5
+  m206 619.5: A3
+  m206 620.5: A3   <== the moment, at time 620.625, while these notes sound
+  m207 621: A3
+  m207 622: A3
+  m207 622.5: A3
+  m207 623.5: A3
+  m208 624: A3 G4 C#5 B5
+  m208 626: B3 F#4 D5 A5
+  m208 626.5: C#4 E4 E5 G5
+  m209 627: D4 A4 F#5
+  m209 627.5: C#4 E4 A#4 E5
+  m209 628: B3 F#4 B4 D5
+  m209 628.5: E4 A4 C#5   (last onset heard by the judging point)

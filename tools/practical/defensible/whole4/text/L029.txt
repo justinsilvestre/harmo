@@ -1,0 +1,36 @@
+L029: quartets-beethoven-ludwig-van-op127-3, measure 137, time 408.25 (quarter notes from the start)
+judging point: time 416.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: V6 in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op127-3 around 408.25
+--- expert (main)
+m135      402.00   Eb: viio2 [Ddd7]
+m136      403.00   Eb: I64 [EbM]
+m136      403.75   Eb: V64 [BbM]
+m136      405.00   Eb: viio7 [Ddd7]
+m137      406.00   Eb: I [EbM]
+m137      408.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m135 400.75: D4 F4 [Eb2 Bb4]
+  m135 401: Eb4 G4 [Eb2 Bb4]
+  m135 401.75: Eb4 G4 [Eb2 Bb4]
+  m135 402: Cb4 D4 Ab4 [Eb2]
+  m135 402.75: D4 Ab4 [Eb2 Cb4]
+  m136 403: Bb3 Eb4 G4 [Eb2]
+  m136 403.75: F3 D4 [Eb2 Bb3]
+  m136 404: G3 Eb4 [Eb2 Bb3]
+  m136 404.75: Eb3 G3 [Eb2 Bb3]
+  m136 405: D3 Ab3 Cb4 [Eb2]
+  m136 405.75: D3 Ab3 [Eb2 Cb4]
+  m137 406: Eb3 G3 Bb3 [Eb2]
+  m137 407.75: Eb4 G4 Bb4
+  m137 408: D4 F4 Bb4   <== the moment, at time 408.25, while these notes sound
+  m137 408.75: Bb3 F4 Ab4 Bb4
+  m138 409: Eb4 G4 Bb4
+  m138 410: Eb4 G4 Bb4
+  m139 413.75: Eb4 G4 Bb4
+  m139 414: D4 F4 Bb4
+  m139 414.75: Bb3 F4 Ab4 Bb4
+  m140 415: Eb4 G4 Bb4
+  m140 416: Eb4 G4 Bb4   (last onset heard by the judging point)

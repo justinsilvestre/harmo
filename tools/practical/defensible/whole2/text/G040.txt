@@ -1,0 +1,49 @@
+G040: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 299, time 1195.5 (quarter notes from the start)
+judging point: time 1203.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio64/iv
+chord to judge: V7/iv in c (C minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 1195.5
+--- expert (main)
+m297     1187.50   c: V43/iv [CMm7]
+m298     1188.00   c: iv [Fm]
+m298     1188.50   c: i6 [Cm]
+m298     1189.00   c: V43 [GMm7]
+m298     1189.50   c: i [Cm]
+m298     1190.00   c: iio6 [Dd]
+m298     1191.00   c: V7 [GMm7]
+m299     1192.00   c: i [Cm]
+m299     1195.00   c: viio64/iv [Ed]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m298 1188: F3 C4 F4 Ab4 Ab5
+  m298 1188.5: Eb3 G3 C4 G4 G5
+  m298 1189: D3 G3 B3 F4 F5
+  m298 1189.5: C3 G3 C4 Eb4 Eb5
+  m298 1190: F3
+  m298 1190.5: F4 Ab4 D5
+  m298 1191: G1 G2
+  m298 1191.5: D3 F3 B3
+  m299 1192: C2 C4
+  m299 1192.5: C3 [C4]
+  m299 1193: C2 [C4]
+  m299 1193.5: C3 [C4]
+  m299 1194: C2 [C4]
+  m299 1194.5: C3 [C4]
+  m299 1195: C2 Bb3 E4
+  m299 1195.5: C3 [Bb3 E4]   <== the moment
+  m300 1196: C2 Ab3 F4
+  m300 1196.5: C3 [Ab3 F4]
+  m300 1197: C2 E4 G4
+  m300 1197.5: C3 [E4 G4]
+  m300 1198: C2 F4 Ab4
+  m300 1198.5: C3 [F4 Ab4]
+  m300 1199: C2 D4 B4
+  m300 1199.5: C3 [D4 B4]
+  m301 1200: C2 Eb4 C5
+  m301 1200.5: C3 [Eb4 C5]
+  m301 1201: C2 E4 C5
+  m301 1201.5: C3 [E4 C5]
+  m301 1202: C2 [E4 C5]
+  m301 1202.5: C3 [E4 C5]
+  m301 1203: C2 Bb4 E5
+  m301 1203.5: C3 [Bb4 E5]   (last onset heard by the judging point)

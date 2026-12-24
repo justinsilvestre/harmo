@@ -1,0 +1,83 @@
+E004: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 110, time 329.75 (quarter notes from the start)
+judging point: time 337.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V/ii | C: V/ii
+chord to judge: V7/ii in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 329.75
+--- expert (main)
+m108      322.01   C: ii6 [Dm]
+m109      324.01   C: viio65/iii [D#dd7]
+m109      325.01   C: V43/iii [BMm7]
+m110      327.01   C: iii6 [Em]
+m110      328.01   C: V/ii [AM]
+--- expert (B)
+m108      322.01   C: ii6 [Dm]
+m109      324.01   C: viio65/iii [D#dd7]
+m109      325.01   C: V43/iii [BMm7]
+m110      327.01   C: iii6 [Em]
+m110      328.01   C: V/ii [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m108 321.762: C#5 [E4]
+  m108 322.012: F4 A5
+  m108 322.262: F5 [F4]
+  m108 322.512: D5 [F4]
+  m108 322.762: A4 [F4]
+  m108 323.012: A5 [F4]
+  m108 323.262: D5 [F4]
+  m108 323.512: B5 [F4]
+  m108 323.762: F4 D5
+  m109 324.012: F#4 C6
+  m109 324.262: A5 [F#4]
+  m109 324.512: F#5 [F#4]
+  m109 324.762: D#5 [F#4]
+  m109 325.012: F#4 B5
+  m109 325.262: A5 [F#4]
+  m109 325.512: F#5 [F#4]
+  m109 325.762: D#5 [F#4]
+  m109 326.012: B5 [F#4]
+  m109 326.262: A5 [F#4]
+  m109 326.512: F#5 [F#4]
+  m109 326.762: F#4 D#5
+  m110 327.012: G4 B5
+  m110 327.262: E5 [G4]
+  m110 327.512: Bb5 [G4]
+  m110 327.762: D5 [G4]
+  m110 328.012: A4 C#5
+  m110 328.262: E5 [A4]
+  m110 328.512: F5 [A4]
+  m110 328.762: G5 [A4]
+  m110 329.012: A5 [A4]
+  m110 329.262: C#5 [A4]
+  m110 329.512: D5 [A4]   <== the moment, at time 329.75, while these notes sound
+  m110 329.762: E5 [A4]
+  m111 330.012: F5 [A4]
+  m111 330.262: G5 [A4]
+  m111 330.512: A5 [A4]
+  m111 330.762: A4 F5
+  m111 331.012: F4 E5
+  m111 331.262: D5 [F4]
+  m111 331.512: F5 [F4]
+  m111 331.762: A4 [F4]
+  m111 332.012: G4 C5
+  m111 332.262: B4 [G4]
+  m111 332.512: D5 [G4]
+  m111 332.762: B4 [G4]
+  m112 333.012: C4 C5
+  m112 333.262: G4 [C4]
+  m112 333.512: A4 [C4]
+  m112 333.762: G4 [C4]
+  m112 334.012: A4
+  m112 334.262: G4
+  m112 334.512: A4
+  m112 334.762: B4
+  m112 335.012: C5
+  m112 335.262: G4 B4
+  m112 335.512: A4 C5
+  m112 335.762: B4 D5
+  m113 336.012: C5 E5
+  m113 336.262: B4 D5
+  m113 336.512: C5 E5
+  m113 336.762: D5 F5
+  m113 337.012: C3 E3 E5 G5
+  m113 337.262: D5 F5 [C3 E3]
+  m113 337.512: C5 E5 [C3 E3]   (last onset heard by the judging point)

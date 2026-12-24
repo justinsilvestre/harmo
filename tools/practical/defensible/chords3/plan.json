@@ -1,0 +1,22 @@
+{
+ "seed": 8301,
+ "prefix": "H",
+ "layer": "C",
+ "after_first": false,
+ "groups": [
+  {
+   "name": "dominant, kept",
+   "count": 20,
+   "old": "d",
+   "new": "d",
+   "rel": "toLT|toV"
+  },
+  {
+   "name": "dominant, dropped",
+   "count": 20,
+   "old": "d",
+   "new": "u",
+   "rel": "toLT|toV"
+  }
+ ]
+}

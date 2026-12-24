@@ -1,0 +1,18 @@
+D128: quartets-beethoven-ludwig-van-op074-1, measure 172, time 687 (quarter notes from the start)
+judging point: time 695 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio43
+chord to judge: Bb Mm7 2 (B-flat dominant seventh, 2)
+
+=== quartets-beethoven-ludwig-van-op074-1 around 687
+--- expert (main)
+m171      680.00   Eb: V [BbM]
+m171      682.00   Eb: viio43 [Ddd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m171 680: Bb2 D4 Bb4 D5 F5 Bb5
+  m171 681: Bb3 D4 Bb4 Bb5
+  m171 682: Cb4
+  m172 684: Ab3 D4 F4 [Cb4]   <== the moment, at time 687, while these notes sound
+  m173 688: A3 C4 Eb4 Gb4
+  m174 692: Ab3 Bb3 D4 F4 C5
+  m174 694.5: Ab3 D4 F4 Bb4
+  m174 695: Ab3 Bb3 D4 F4   (last onset heard by the judging point)

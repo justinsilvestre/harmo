@@ -1,0 +1,74 @@
+J008: piano-sonatas-beethoven-ludwig-van-op022-1, measure 158, time 629.375 (quarter notes from the start)
+judging point: time 637.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V43/ii
+chord to judge: G Mm7 7 (G dominant seventh, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op022-1 around 629.375
+--- expert (main)
+m156      624.00   Bb: V2/IV [BbMm7]
+m157      625.00   Bb: V43/ii [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m156 621.5: Bb4 [D5 F5]
+  m156 621.75: A4 [D5 F5]
+  m156 622: Bb4 Bb5 D6
+  m156 622.25: A4 [Bb5 D6]
+  m156 622.5: Bb4 [Bb5 D6]
+  m156 622.75: A4 [Bb5 D6]
+  m156 623: Bb4 D5 F5
+  m156 623.25: A4 [D5 F5]
+  m156 623.5: Bb4 [D5 F5]
+  m156 623.75: A4 [D5 F5]
+  m156 624: Bb4 D6 F6
+  m156 624.25: A4 [D6 F6]
+  m156 624.5: Bb4 [D6 F6]
+  m156 624.75: A4 [D6 F6]
+  m157 625: F#4 D5 F5 G5 B5
+  m157 625.25: G4 [D5 F5 G5 B5]
+  m157 625.5: F#4 [D5 F5 G5 B5]
+  m157 625.75: G4 [D5 F5 G5 B5]
+  m157 626: E4 [D5 F5 G5 B5]
+  m157 626.25: F4 [D5 F5 G5 B5]
+  m157 626.5: E4 [D5 F5 G5 B5]
+  m157 626.75: F4 [D5 F5 G5 B5]
+  m157 627: C#4
+  m157 627.25: D4
+  m157 627.5: C#4
+  m157 627.75: D4
+  m157 628: A#3
+  m157 628.25: B3
+  m157 628.5: A#3
+  m157 628.75: B3
+  m158 629: F#3
+  m158 629.25: G3   <== the moment, at time 629.375, while these notes sound
+  m158 629.5: F#3
+  m158 629.75: G3
+  m158 630: E3 B5
+  m158 630.25: F3 [B5]
+  m158 630.5: E3 [B5]
+  m158 630.75: F3 [B5]
+  m158 631: C#3 D6
+  m158 631.25: D3 [D6]
+  m158 631.5: C#3 [D6]
+  m158 631.75: D3 [D6]
+  m158 632: A#2 F6
+  m158 632.25: B2 [F6]
+  m158 632.5: A#2 [F6]
+  m158 632.75: B2 [F6]
+  m159 633: F#2 B5 [F6]
+  m159 633.25: G2 [B5 F6]
+  m159 633.5: F#2 [B5 F6]
+  m159 633.75: G2 [B5 F6]
+  m159 634: F#2 Eb6 [B5]
+  m159 634.25: G2 [B5 Eb6]
+  m159 634.5: F#2 [B5 Eb6]
+  m159 634.75: G2 [B5 Eb6]
+  m159 635: G2 C6 [Eb6]
+  m159 635.25: Ab2 [C6 Eb6]
+  m159 635.5: G2 [C6 Eb6]
+  m159 635.75: Ab2 [C6 Eb6]
+  m159 636: G#2 Gb5 [C6 Eb6]
+  m159 636.25: A2 [Gb5 C6 Eb6]
+  m159 636.5: G#2 [Gb5 C6 Eb6]
+  m159 636.75: A2 [Gb5 C6 Eb6]
+  m160 637: A2 F5 [C6 Eb6]
+  m160 637.25: Bb2 [F5 C6 Eb6]   (last onset heard by the judging point)

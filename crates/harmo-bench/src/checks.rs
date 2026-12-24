@@ -2,7 +2,7 @@
 //! which way each is better, and the verdict on a change in one of them.
 
 use super::bootstrap::Interval;
-use super::headline::figures::{FIRST_K_COLUMNS, Figure, Layer};
+use super::headline::figures::{FIRST_K_COLUMNS, Figure};
 
 /// Which way a figure gets better.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -11,7 +11,7 @@ pub enum Better {
     Lower,
 }
 
-/// Whether a figure can show what a change improves, or only what it must not harm.
+/// Whether a figure can show what a change improves, or only what it should not make worse.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Role {
     Improves,
@@ -29,35 +29,11 @@ pub struct Check {
     pub columns: &'static [&'static str],
     pub better: Better,
     pub role: Role,
-    /// Whether a rise is excused where the readings of the column's layer are earned (`doubtful_weight`).
-    pub is_earnable: bool,
+    /// Whether a rise is judged from a sample of what was added, and neither passes nor fails by the figure alone.
+    pub rise_needs_judging: bool,
 }
 
 const LAYERS: &[&str] = &["whole", "key", "chord"];
-
-/// What a doubtful reading, key or chord offered (against a tendency or unexplained) costs, in acceptable ones offered
-/// (right, written differently or defensible), for each way of judging them: a change may raise the doubtful ones per
-/// moment where it adds at least this many acceptable ones for each. Each is measured from a blind sample of what is
-/// offered after the first on `tune` under verdict scheme 10 (`tools/practical/earned/scheme10/`), counting one
-/// judged plausible as +1, wrong as -1 and less usual or doubtful as 0, as the number of acceptable ones whose worth
-/// makes up for one doubtful one, and is the upper end of its 95% interval rounded up to a tenth, and no less than zero
-/// (docs/measures.md, "Keeping a change"). Nothing is returned where the interval has no upper end, since the
-/// acceptable ones aren't shown to be worth more than nothing: then no number of them makes up for a doubtful one. Keys and
-/// chords judged alone, in figures 2 and 2b, take the weight of the keys and chords offered by layer. The wording of
-/// `EARNED` and `LAYER_EARNED` in `report/headline.rs` gives them.
-pub fn doubtful_weight(layer: Layer) -> Option<f64> {
-    match layer {
-        Layer::Whole => Some(WHOLE_WEIGHT),
-        Layer::Key => Some(KEY_WEIGHT),
-        // Chords: 6.83 (95% interval 2.96 to infinity).
-        Layer::Chord => None,
-    }
-}
-
-/// Whole readings: 3.17 (95% interval 1.63 to 13.76).
-const WHOLE_WEIGHT: f64 = 13.8;
-/// Keys: 0.61 (0.14 to 1.20).
-const KEY_WEIGHT: f64 = 1.2;
 
 pub const CHECKS: [Check; 6] = [
     Check {
@@ -66,7 +42,7 @@ pub const CHECKS: [Check; 6] = [
         columns: LAYERS,
         better: Better::Higher,
         role: Role::Improves,
-        is_earnable: false,
+        rise_needs_judging: false,
     },
     Check {
         id: "doubtful readings offered per moment",
@@ -74,7 +50,7 @@ pub const CHECKS: [Check; 6] = [
         columns: LAYERS,
         better: Better::Lower,
         role: Role::Improves,
-        is_earnable: true,
+        rise_needs_judging: true,
     },
     Check {
         id: "both views offered",
@@ -82,7 +58,7 @@ pub const CHECKS: [Check; 6] = [
         columns: &["key", "chord", "key and chord"],
         better: Better::Higher,
         role: Role::Improves,
-        is_earnable: false,
+        rise_needs_judging: false,
     },
     Check {
         id: "experts' shared reading",
@@ -90,7 +66,7 @@ pub const CHECKS: [Check; 6] = [
         columns: LAYERS,
         better: Better::Higher,
         role: Role::Improves,
-        is_earnable: false,
+        rise_needs_judging: false,
     },
     Check {
         id: "doubtful layer offers per moment",
@@ -98,7 +74,7 @@ pub const CHECKS: [Check; 6] = [
         columns: &["key", "chord"],
         better: Better::Lower,
         role: Role::Improves,
-        is_earnable: true,
+        rise_needs_judging: true,
     },
     Check {
         id: "acceptable offered where the notes state no chord",
@@ -106,7 +82,7 @@ pub const CHECKS: [Check; 6] = [
         columns: LAYERS,
         better: Better::Higher,
         role: Role::MustNotHarm,
-        is_earnable: false,
+        rise_needs_judging: false,
     },
 ];
 
@@ -122,7 +98,7 @@ pub const ORDER_CHECKS: [Check; 2] = [
         columns: &FIRST_K_COLUMNS,
         better: Better::Higher,
         role: Role::Order,
-        is_earnable: false,
+        rise_needs_judging: false,
     },
     Check {
         id: "expected doubtful before the first acceptable",
@@ -130,7 +106,7 @@ pub const ORDER_CHECKS: [Check; 2] = [
         columns: LAYERS,
         better: Better::Lower,
         role: Role::Order,
-        is_earnable: false,
+        rise_needs_judging: false,
     },
 ];
 
@@ -144,14 +120,15 @@ pub enum Verdict {
     Better,
     /// The interval does not lie wholly on either side of zero.
     Unchanged,
-    /// A rise in doubtful readings wholly above zero, excused because the layer's readings are earned.
-    Earned,
-    /// The interval lies wholly on the worse side, and the change is not excused.
+    /// A rise in doubtful readings wholly above zero: a sample of what was added has to be judged
+    /// (docs/workflow.md, "When a change makes something worse").
+    NeedsJudging,
+    /// The interval lies wholly on the worse side.
     Fails,
 }
 
 impl Verdict {
-    /// Reports whether the verdict lets the change be kept.
+    /// Reports whether the check doesn't fail the change.
     pub fn passes(self) -> bool {
         self != Verdict::Fails
     }
@@ -161,16 +138,15 @@ impl Verdict {
         match self {
             Verdict::Better => "better",
             Verdict::Unchanged => "passes",
-            Verdict::Earned => "allowed: earned",
+            Verdict::NeedsJudging => "rose: judge a sample",
             Verdict::Fails => "FAILS",
         }
     }
 }
 
-/// Judges a change by its interval. `earned` is the change in the earned figure of the column's layer,
-/// where the check is earnable.
-pub fn judge(change: &Interval, better: Better, earned: Option<&Interval>) -> Verdict {
-    let (is_worse, is_better) = match better {
+/// Judges a change in a check's figure by its interval.
+pub fn judge(change: &Interval, check: &Check) -> Verdict {
+    let (is_worse, is_better) = match check.better {
         Better::Higher => (change.high < 0.0, change.low > 0.0),
         Better::Lower => (change.low > 0.0, change.high < 0.0),
     };
@@ -178,8 +154,8 @@ pub fn judge(change: &Interval, better: Better, earned: Option<&Interval>) -> Ve
         Verdict::Better
     } else if !is_worse {
         Verdict::Unchanged
-    } else if earned.is_some_and(|earned| earned.high >= 0.0) {
-        Verdict::Earned
+    } else if check.rise_needs_judging {
+        Verdict::NeedsJudging
     } else {
         Verdict::Fails
     }
@@ -195,28 +171,27 @@ mod tests {
 
     #[test]
     fn a_fall_wholly_below_zero_fails() {
-        assert_eq!(judge(&interval(-0.4, -0.7, -0.1), Better::Higher, None), Verdict::Fails);
+        assert_eq!(judge(&interval(-0.4, -0.7, -0.1), &CHECKS[0]), Verdict::Fails);
     }
 
     #[test]
     fn a_change_whose_interval_spans_zero_is_unchanged() {
-        assert_eq!(judge(&interval(2.0, -0.1, 4.0), Better::Lower, None), Verdict::Unchanged);
+        assert_eq!(judge(&interval(2.0, -0.1, 4.0), &CHECKS[1]), Verdict::Unchanged);
     }
 
     #[test]
     fn a_fall_in_what_should_fall_is_better() {
-        assert_eq!(judge(&interval(-0.2, -0.3, -0.1), Better::Lower, None), Verdict::Better);
+        assert_eq!(judge(&interval(-0.2, -0.3, -0.1), &CHECKS[1]), Verdict::Better);
     }
 
     #[test]
-    fn an_earned_rise_is_allowed() {
-        let earned = interval(-0.01, -0.03, 0.01);
-        assert_eq!(judge(&interval(0.03, 0.02, 0.04), Better::Lower, Some(&earned)), Verdict::Earned);
+    fn a_rise_in_doubtful_readings_needs_judging() {
+        assert_eq!(judge(&interval(0.03, 0.02, 0.04), &CHECKS[1]), Verdict::NeedsJudging);
+        assert!(Verdict::NeedsJudging.passes());
     }
 
     #[test]
-    fn an_unearned_rise_fails() {
-        let earned = interval(-0.02, -0.03, -0.01);
-        assert_eq!(judge(&interval(0.03, 0.02, 0.04), Better::Lower, Some(&earned)), Verdict::Fails);
+    fn a_rise_in_the_doubtful_readings_listed_before_a_good_one_fails() {
+        assert_eq!(judge(&interval(0.03, 0.02, 0.04), &ORDER_CHECKS[1]), Verdict::Fails);
     }
 }

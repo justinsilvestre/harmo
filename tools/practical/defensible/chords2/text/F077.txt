@@ -1,0 +1,57 @@
+F077: quartets-haydn-franz-joseph-op20-no2-1, measure 19, time 74.125 (quarter notes from the start)
+judging point: time 82.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: C MM7 2 (C major seventh, 2)
+
+=== quartets-haydn-franz-joseph-op20-no2-1 around 74.125
+--- expert (main)
+m17        66.50   C: IV64 [FM]
+m17        67.50   C: ii2 [Dmm7]
+m18        68.50   C: I [CM]
+m19        72.50   C: V7 [GMm7]
+m19        73.50   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m17 66.25: C4 [G3 E4 Bb5]
+  m17 66.5: F3 F4 A5
+  m17 66.75: C2 [F3 F4 A5]
+  m17 67: F2 F4 [F4 A5]
+  m17 67.25: A2 [F4 A5]
+  m17 67.5: C3 A4 F5 [F4]
+  m17 67.75: F3 [F4 A4 F5]
+  m17 68: A3 D4 [A4 F5]
+  m17 68.25: B3 E5 [D4 A4]
+  m17 68.375: F5 [B3 D4 A4]
+  m18 68.5: C4 E4 G4 E5
+  m18 68.75: C5 [C4 E4 G4]
+  m18 69: E5 [C4 E4 G4]
+  m18 69.25: G5 [C4 E4 G4]
+  m18 69.5: C6
+  m18 69.75: G5
+  m18 70: E6
+  m18 70.25: C6
+  m18 70.5: G6
+  m18 70.75: E6
+  m18 71: C6
+  m18 71.25: G5
+  m18 71.5: C6
+  m18 71.75: G5
+  m18 72: E5
+  m18 72.25: C5
+  m19 72.5: G3
+  m19 73: D5 F5
+  m19 73.5: B3 G4 [D5 F5]
+  m19 74: C4 C5 E5 [G4]   <== the moment, at time 74.125, while these notes sound
+  m19 74.5: F3 F4 A4 A5
+  m19 76: G5
+  m19 76.125: F5
+  m19 76.25: E5
+  m19 76.375: D5
+  m20 76.5: G4 Bb4 C#5
+  m20 77: F4 A4 D5
+  m20 77.5: E4 G4 E5
+  m20 78: D4 F4 F5
+  m20 78.5: G3 E4 G4 C5
+  m20 80.25: D5 [G3 E4 G4]
+  m20 80.375: C5 [G3 E4 G4]
+  m21 80.5: G2 G3 D4 B4
+  m21 82: B4 D5   (last onset heard by the judging point)

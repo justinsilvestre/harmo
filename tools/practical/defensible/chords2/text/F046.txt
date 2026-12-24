@@ -1,0 +1,67 @@
+F046: variations-and-grounds-beethoven-ludwig-van-woo-63, measure 77, time 307.75 (quarter notes from the start)
+judging point: time 315.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V6
+chord to judge: G Mm7 65 (G dominant seventh, first inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-63 around 307.75
+--- expert (main)
+m76       300.00   c: V [GM]
+m77       304.00   c: i [Cm]
+m77       306.00   c: V6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m76 300: G3 B3 D5
+  m76 300.5: D4 [D5]
+  m76 301: G3 B3 D5
+  m76 301.5: D4 [D5]
+  m76 301.75: D5 [D4]
+  m76 302: G3 B3 D5
+  m76 302.5: D4 [D5]
+  m76 303: G3 B3 [D5]
+  m76 303.5: D4 [D5]
+  m77 304: C4 Eb4 C5
+  m77 304.25: G4 [C4 Eb4]
+  m77 304.5: G4 A4
+  m77 304.75: B4 [G4]
+  m77 305: C4 Eb4 C5
+  m77 305.25: D5 [C4 Eb4]
+  m77 305.5: G4 Eb5
+  m77 305.75: F5 [G4]
+  m77 306: B3 D4 G5
+  m77 306.25: D5 [B3 D4]
+  m77 306.5: G4 B5
+  m77 306.75: G5 [G4]
+  m77 307: B3 D4 D6
+  m77 307.25: B5 [B3 D4]
+  m77 307.5: G4 G5
+  m77 307.75: F5 [G4]   <== the moment
+  m78 308: C4 Eb4 Eb5
+  m78 308.25: G4 [C4 Eb4]
+  m78 308.5: G4 A4
+  m78 308.75: B4 [G4]
+  m78 309: C4 Eb4 C5
+  m78 309.25: D5 [C4 Eb4]
+  m78 309.5: G4 Eb5
+  m78 309.75: F5 [G4]
+  m78 310: B3 D4 G5
+  m78 310.25: A5 [B3 D4]
+  m78 310.5: G4 B5
+  m78 310.75: C6 [G4]
+  m78 311: B3 D4 D6
+  m78 311.25: B5 [B3 D4]
+  m78 311.5: G4 G5
+  m78 311.75: F5 [G4]
+  m79 312: Eb3 G3 C6
+  m79 312.5: C4 G5
+  m79 313: F3 Ab3 C6
+  m79 313.5: D4 Ab5
+  m79 314: G3 C4 C6
+  m79 314.167: B5 [G3 C4]
+  m79 314.333: Bb5 [G3 C4 B5]
+  m79 314.5: Eb4 A5
+  m79 314.667: Ab5 [Eb4]
+  m79 314.833: G5 [Eb4 Ab5]
+  m79 315: G3 B3 F#5
+  m79 315.167: F5 [G3 B3]
+  m79 315.333: E5 [G3 B3 F5]
+  m79 315.5: F4 Eb5
+  m79 315.667: D5 [F4]   (last onset heard by the judging point)

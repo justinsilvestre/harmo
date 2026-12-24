@@ -1,0 +1,100 @@
+[
+ {
+  "name": "H001",
+  "verdict": "wrong",
+  "relation": "different chord (root D absent, C ignored)",
+  "confidence": "medium",
+  "reason": "The notes are A2, C4, F#4 and A4, with no D anywhere in the beat; the struck C4 is an essential member, which a plain D major triad cannot hold."
+ },
+ {
+  "name": "H021",
+  "verdict": "doubtful",
+  "relation": "root left out (upper three notes of the same dominant seventh)",
+  "confidence": "medium",
+  "reason": "B, D4 and F4 sound exactly at the moment over bass B, but G3 follows at once and recurs in every beat of the figure, so most would hear G7 over B."
+ },
+ {
+  "name": "H024",
+  "verdict": "wrong",
+  "relation": "root left out",
+  "confidence": "high",
+  "reason": "Bb4 is struck and held in the chord Ab2-F4-Bb4-D5, so the harmony is plainly Bb7 over Ab and not a D diminished triad."
+ },
+ {
+  "name": "H009",
+  "verdict": "wrong",
+  "relation": "different chord (root added), different bass",
+  "confidence": "high",
+  "reason": "The notes are G#3, D4 and B4 over a held A2; no E sounds with them and E is not the bass, so E7 in root position is not supported."
+ },
+ {
+  "name": "H039",
+  "verdict": "plausible",
+  "relation": "root added (dominant seventh for leading-tone triad)",
+  "confidence": "high",
+  "reason": "F4 is held beneath A4, C5 and Eb6, and was struck with them just before, giving a complete F7 with F in the bass."
+ },
+ {
+  "name": "H036",
+  "verdict": "wrong",
+  "relation": "root left out, different bass",
+  "confidence": "high",
+  "reason": "G3 on the beat is the bass of the broken chord G3-F4-D4-F4; F4 is an upper note of the figure, so F is not the bass and G is the root."
+ },
+ {
+  "name": "H033",
+  "verdict": "wrong",
+  "relation": "different chord (root D absent, C ignored)",
+  "confidence": "high",
+  "reason": "The notes are A2, C4, F#4 and C5; D is absent and C is doubled, so this is not a D major triad."
+ },
+ {
+  "name": "H012",
+  "verdict": "wrong",
+  "relation": "root left out, different bass",
+  "confidence": "high",
+  "reason": "C#4, E4 and G#5 sound at the moment, passing between D#4-F#4 and B3-D#4 in a bar founded on B3; D# is neither sounding nor the bass."
+ },
+ {
+  "name": "H010",
+  "verdict": "wrong",
+  "relation": "different chord (root added, G ignored)",
+  "confidence": "medium",
+  "reason": "C#3, E5 and G5 sound at the moment and are held on; A5 sounded only at the start of the bar and moved to G5, so a chord with A but without G contradicts the notes."
+ },
+ {
+  "name": "H028",
+  "verdict": "wrong",
+  "relation": "root left out",
+  "confidence": "medium",
+  "reason": "A runs all through the bar, as A3 in the left hand just before the moment and A5 just after it, so the harmony is A7 over C# and not a C# diminished triad."
+ },
+ {
+  "name": "H029",
+  "verdict": "doubtful",
+  "relation": "root added, different bass, seventh left out",
+  "confidence": "low",
+  "reason": "Only C5 sounds at the moment, as a repeated upper note after G3-Bb3-E4; with those notes in mind the harmony is C7 over G, so a plain C triad with C as bass strains."
+ },
+ {
+  "name": "H038",
+  "verdict": "plausible",
+  "relation": "root added (major triad for leading-tone triad), same bass",
+  "confidence": "medium",
+  "reason": "B#4 and D#5 sound at the moment, with G#4 heard just before and G#3 just after, and B# the bass of the bar so far; F# is silent here, so the triad without its seventh is reasonable."
+ },
+ {
+  "name": "H023",
+  "verdict": "wrong",
+  "relation": "different chord (root G left out, A added)",
+  "confidence": "medium",
+  "reason": "A5 is only a passing sixteenth in the rising scale, while G is struck on the downbeat, on the beat before the moment and again in the bass at the end of the bar; the harmony is G7 over B."
+ },
+ {
+  "name": "H035",
+  "verdict": "doubtful",
+  "relation": "different chord (upper notes of the dominant seventh), different bass",
+  "confidence": "medium",
+  "reason": "Bb4 and G5 are the only notes sounding and E5 follows with G4 and Bb4, but Bb is the lowest note only for a passing triplet in a run over the C2 of the downbeat."
+ }
+]

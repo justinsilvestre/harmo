@@ -1,0 +1,6 @@
+{"seed": 8102, "prefix": "E", "layer": "W", "after_first": false, "groups": [
+ {"name": "dominant, kept", "count": 16, "old": "d", "new": "d", "rel": "toLT|toV", "samekey": "1"},
+ {"name": "dominant, dropped", "count": 16, "old": "d", "new": "u", "rel": "toLT|toV", "samekey": "1"},
+ {"name": "seventh added, kept", "count": 16, "old": "d", "new": "d", "rel": "adds7", "samekey": "1"},
+ {"name": "seventh added, dropped", "count": 16, "old": "d", "new": "u", "rel": "adds7", "samekey": "1"}
+]}

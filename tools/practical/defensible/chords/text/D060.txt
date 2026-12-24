@@ -1,0 +1,31 @@
+D060: quartets-beethoven-ludwig-van-op018-no5-2, measure 4, time 12 (quarter notes from the start)
+judging point: time 20 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V
+chord to judge: C# m (C-sharp minor triad, root position)
+
+=== quartets-beethoven-ludwig-van-op018-no5-2 around 12
+--- expert (main)
+m2          4.00   A: V [EM]
+m3          7.00   A: I [AM]
+m4         10.00   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m2 4: B4
+  m2 5: G#4 [B4]
+  m2 6: E4 [B4]
+  m3 7: D5
+  m3 7.5: C#5
+  m3 8: C#4 B4
+  m3 8.5: A4 [C#4]
+  m3 9: A3 G#4
+  m3 9.5: A4 [A3]
+  m4 10: E4 C#5
+  m4 11: B4
+  m4 12: C#5   <== the moment
+  m5 13: E5
+  m5 14: C#5 [E5]
+  m5 15: A4 [E5]
+  m6 16: C#5
+  m6 17: A4 [C#5]
+  m6 18: F#4 C#5
+  m7 19: A5
+  m7 20: F#5 [A5]   (last onset heard by the judging point)

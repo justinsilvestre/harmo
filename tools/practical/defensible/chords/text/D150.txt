@@ -1,0 +1,52 @@
+D150: quartets-beethoven-ludwig-van-op130-6, measure 478, time 955.75 (quarter notes from the start)
+judging point: time 963.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I
+chord to judge: Eb m 64 (E-flat minor triad, second inversion)
+
+=== quartets-beethoven-ludwig-van-op130-6 around 955.75
+--- expert (main)
+m475      948.00   Eb: I [EbM]
+m475      949.00   Eb: IV [AbM]
+m476      950.00   Eb: ii [Fm]
+m476      951.00   Eb: I [EbM]
+m477      953.00   Eb: ii [Fm]
+m478      954.00   Eb: V [BbM]
+m478      955.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m475 948: G2 G3 G4 G5
+  m475 948.5: Ab2 Ab3 Ab4 Ab5
+  m475 948.75: Bb2 Bb3 Bb4 Bb5
+  m475 949: C3 C4 C5 C6
+  m475 949.5: Ab2 Ab3 Ab4 Ab5
+  m476 950: F2 F3 F4 F5
+  m476 950.5: G2 G3 G4 G5
+  m476 950.75: Ab2 Ab3 Ab4 Ab5
+  m476 951: Bb2 Bb3 Bb4 Bb5
+  m476 951.5: G2 G3 G4 G5
+  m477 952: Eb2 Eb3 Eb4 Eb5
+  m477 952.5: F2 F3 F4 F5
+  m477 952.75: G2 G3 G4 G5
+  m477 953: Ab2 Ab3 Ab4 Ab5
+  m477 953.5: F2 F3 F4 F5
+  m478 954: D2 D3 D4 D5
+  m478 954.5: Bb2 Bb3 Bb4 Bb5
+  m478 955: Eb2 Eb3 Eb4 Eb5
+  m478 955.5: Bb2 Bb3 Bb4 Bb5   <== the moment, at time 955.75, while these notes sound
+  m479 956: Eb2 Eb3 Eb4 Eb5
+  m479 956.5: Bb2 Bb3 Bb4 Bb5
+  m479 957: E2 E3 E4 E5
+  m479 957.5: Bb2 Bb3 Bb4 Bb5
+  m480 958: E2 E3 E4 E5
+  m480 958.5: Bb2 Bb3 Bb4 Bb5
+  m480 959: F2 F3 F4 F5
+  m480 959.5: Bb2 Bb3 Bb4 Bb5
+  m481 960: F2 F3 F4 F5
+  m481 960.5: D3 D4 D5 D6
+  m481 961: F2 F3 F4 F5
+  m481 961.5: F3 F4 F5 F6
+  m482 962: Bb2 Bb3
+  m482 962.5: C3 C4 Bb4 Bb5
+  m482 962.75: D3 D4 A4 A5
+  m482 963: Eb3 Eb4 G4 G5
+  m482 963.5: C3 C4 A4 A5
+  m482 963.75: Bb4 Bb5 [C3 C4]   (last onset heard by the judging point)

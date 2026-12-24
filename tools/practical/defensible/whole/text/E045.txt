@@ -1,0 +1,36 @@
+E045: quartets-beethoven-ludwig-van-op127-4, measure 93, time 369.375 (quarter notes from the start)
+judging point: time 377.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I
+chord to judge: I7 in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op127-4 around 369.375
+--- expert (main)
+m92       364.00   Eb: viio [Dd]
+m92       364.50   Eb: I [EbM]
+m93       368.00   Eb: viio7/vi [Bdd7]
+m93       368.50   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m91 361.5: F5 Ab5
+  m91 362: F5 Ab5
+  m91 363: F5 Ab5
+  m92 364: D4 F4 F5 Ab5
+  m92 364.5: Eb4 G4 Eb5 G5
+  m92 365: D5 F#5
+  m92 365.5: Eb5 G5
+  m92 366: Eb5 G5
+  m92 367: Eb5 G5
+  m93 368: B3 Eb4 F5 Ab5
+  m93 368.5: Eb4 G4 Eb5 G5
+  m93 369: D5 F#5   <== the moment, at time 369.375, while these notes sound
+  m93 369.5: Eb5 G5
+  m93 370: Eb5 G5
+  m93 371: Eb5 G5
+  m94 372: G3 B3 F5 Ab5
+  m94 372.5: B3 Eb4 Eb5 G5
+  m94 373: D5 F#5
+  m94 373.5: Eb5 G5
+  m94 374: Eb5 G5
+  m94 375: Eb5 G5
+  m95 376: Eb3 G3 F5 Ab5
+  m95 376.5: G3 B3 Eb5 G5
+  m95 377: D5 F#5   (last onset heard by the judging point)

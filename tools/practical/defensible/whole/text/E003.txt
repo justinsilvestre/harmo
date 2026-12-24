@@ -1,0 +1,52 @@
+E003: openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur, measure 23, time 67.625 (quarter notes from the start)
+judging point: time 75.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: vi6
+chord to judge: vi43 in B (B major), as a Roman numeral
+
+=== openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur around 67.625
+--- expert (main)
+m21        60.00   B: I [BM]
+m21        61.00   B: vi65 [G#mm7]
+m21        62.50   B: I6 [BM]
+m22        63.00   B: V43 [F#Mm7]
+m22        64.00   B: V7 [F#Mm7]
+m23        66.00   B: I [BM]
+m23        67.00   B: vi6 [G#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m20 59.75: D#4 [F#3 F#5 A#5 E6 F#6]
+  m21 60: B1 D#4 B4 D#5 B5
+  m21 60.5: D#4 [B1 B4 D#5 B5]
+  m21 60.75: D#4 [B1 B4 D#5 B5]
+  m21 61: D#4 F#4 B4 D#5 G#5 [B1]
+  m21 61.75: D#4 [D#4 F#4 B4 D#5 G#5]
+  m21 62: D#4 [D#4 F#4 B4 D#5 G#5]
+  m21 62.25: D#4 [D#4 F#4 B4 D#5 G#5]
+  m21 62.5: D#4 F#4 B4 D#5 F#5
+  m21 62.75: D#4 [D#4 F#4 B4 D#5 F#5]
+  m22 63: C#4 E4 F#4 A#4 E5 A#5
+  m22 64: F#4 A#4 E5 G#5 [C#4]
+  m22 65.5: D#4 [C#4 F#4 A#4 E5 G#5]
+  m22 65.75: D#4 [C#4 F#4 A#4 E5 G#5]
+  m23 66: B1 D#4 B4 D#5 B5
+  m23 66.5: D#4 [B1 B4 D#5 B5]
+  m23 66.75: D#4 [B1 B4 D#5 B5]
+  m23 67: D#4 F#4 B4 D#5 G#5 [B1]   <== the moment, at time 67.625, while these notes sound
+  m23 67.75: D#4 [D#4 F#4 B4 D#5 G#5]
+  m23 68: D#4 [D#4 F#4 B4 D#5 G#5]
+  m23 68.25: D#4 [D#4 F#4 B4 D#5 G#5]
+  m23 68.5: D#4 F#4 B4 D#5 F#5
+  m23 68.75: D#4 [D#4 F#4 B4 D#5 F#5]
+  m24 69: C#4 E4 F#4 A#4 E5 A#5
+  m24 70: F#4 A#4 E5 G#5 [C#4 F#4]
+  m24 71.5: D#4 [C#4 F#4 A#4 E5 G#5]
+  m24 71.75: D#4 [C#4 F#4 A#4 E5 G#5]
+  m25 72: B2 D#4 A4 D#5 A5
+  m25 72.5: D#4 [B2 A4 D#5 A5]
+  m25 72.75: D#4 [B2 A4 D#5 A5]
+  m25 73: B3 D#4 A4 B4 D#5 G#5 [B2]
+  m25 73.75: D#4 [B3 D#4 A4 B4 D#5 G#5]
+  m25 74: D#4 [B3 D#4 A4 B4 D#5 G#5]
+  m25 74.25: D#4 [B3 D#4 A4 B4 D#5 G#5]
+  m25 74.5: B3 D#4 A4 B4 D#5 F#5
+  m25 74.75: D#4 [B3 D#4 A4 B4 D#5 F#5]
+  m26 75: F#3 B3 D#4 F#4 D#5 A5 C#6   (last onset heard by the judging point)

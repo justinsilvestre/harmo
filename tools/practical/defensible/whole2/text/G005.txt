@@ -1,0 +1,80 @@
+G005: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 220, time 661.875 (quarter notes from the start)
+judging point: time 669.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V65/VII
+chord to judge: viio/VII in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 661.875
+--- expert (main)
+m218      654.00   d: i6 [Dm]
+m219      656.00   d: iv [Gm]
+m219      657.00   d: viio [C#d]
+m219      658.00   d: V? [Aother]
+m219      658.50   d: V [AM]
+m220      659.00   d: i64 [Dm]
+m220      660.00   d: i2 [Dmm7]
+m220      661.00   d: V65/VII [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m218 654: A5
+  m218 654.25: D5
+  m218 654.5: C#5
+  m218 654.75: D5
+  m218 655: F4
+  m218 655.25: D5
+  m218 655.5: C#5
+  m218 655.75: D5
+  m219 656: G4
+  m219 656.25: Bb4
+  m219 656.5: D5
+  m219 656.75: Bb5
+  m219 657: E5
+  m219 657.25: D5
+  m219 657.5: C#5
+  m219 657.75: D5
+  m219 658: A4
+  m219 658.25: D5
+  m219 658.5: C#5
+  m219 658.75: E5
+  m220 659: F5
+  m220 659.25: D5
+  m220 659.5: A4
+  m220 659.75: G4
+  m220 660: F4
+  m220 660.25: A4
+  m220 660.5: D4
+  m220 660.75: C4
+  m220 661: B3
+  m220 661.25: G4
+  m220 661.5: D5
+  m220 661.75: F5   <== the moment, at time 661.875, while these notes sound
+  m221 662: E5
+  m221 662.25: C5
+  m221 662.5: G4
+  m221 662.75: F4
+  m221 663: E4
+  m221 663.25: G4
+  m221 663.5: C4
+  m221 663.75: Bb3
+  m221 664: A3
+  m221 664.25: F4
+  m221 664.5: C5
+  m221 664.75: Eb5
+  m222 665: D5
+  m222 665.25: Bb4
+  m222 665.5: F4
+  m222 665.75: Eb4
+  m222 666: D4
+  m222 666.25: F4
+  m222 666.5: Bb3
+  m222 666.75: A3
+  m222 667: G3
+  m222 667.25: C#4
+  m222 667.5: E4
+  m222 667.75: Bb4
+  m223 668: A4
+  m223 668.25: F4
+  m223 668.5: D4
+  m223 668.75: Bb4
+  m223 669: G4
+  m223 669.25: E4
+  m223 669.5: C#4
+  m223 669.75: E4   (last onset heard by the judging point)

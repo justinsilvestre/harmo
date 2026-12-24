@@ -1,0 +1,41 @@
+D005: quartets-beethoven-ludwig-van-op059-no2-1, measure 139, time 415 (quarter notes from the start)
+judging point: time 423 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V
+chord to judge: E# d 64 (E-sharp diminished triad, second inversion)
+
+=== quartets-beethoven-ludwig-van-op059-no2-1 around 415
+--- expert (main)
+m137      408.00   e: ii [F#m]
+m138      411.00   e: viio [D#d]
+m138      412.50   e: i [Em]
+m138      413.50   e: viio/V [A#d]
+m139      414.00   e: V [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m136 407.5: G2 G3 G4 G5
+  m137 408: F#2 F#3 F#4 F#5
+  m137 410.5: E2 E3 E4 E5
+  m138 411: D#2 D#3 D#4 D#5
+  m138 412: D#2 D#3 D#4 D#5
+  m138 412.5: E2 E3 E4 E5
+  m138 413.5: A#2 A#3 A#4
+  m139 414: B2 B3 B4
+  m139 415: B2 B3 B4   <== the moment
+  m139 415.5: C3 C4 C5
+  m139 416.5: F#2 F#3 F#4
+  m140 417: G2 G3 G4
+  m140 418: G2 G3 G4
+  m140 418.5: A2 A3 A4
+  m140 419.5: D#2 D#3 D#4
+  m141 420: E2 E3 E4
+  m141 420.25: G4 [E2 E3 E4]
+  m141 420.5: F#4 [E2 E3]
+  m141 420.75: E4 [E2 E3]
+  m141 421: D#4
+  m141 421.25: E4
+  m141 421.5: B2 A3 D#4
+  m141 421.75: C4 [B2 D#4]
+  m141 422: B3 [B2 D#4]
+  m141 422.25: A3 [B2 D#4]
+  m141 422.5: G#3
+  m141 422.75: A3
+  m142 423: F#4 D#5   (last onset heard by the judging point)

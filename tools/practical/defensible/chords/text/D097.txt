@@ -1,0 +1,68 @@
+D097: variations-and-grounds-mozart-wolfgang-amadeus-k398, measure 140, time 434.625 (quarter notes from the start)
+judging point: time 442.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7 | F: V7
+chord to judge: E d 6 (E diminished triad, first inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k398 around 434.625
+--- expert (main)
+m140      429.00   F: V7 [CMm7]
+--- expert (B)
+m140      429.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m139 426.75: B4
+  m139 427: Ab4
+  m139 427.25: F4
+  m139 427.5: D4
+  m139 427.75: B3
+  m139 428: Ab3
+  m139 428.25: F3
+  m139 428.5: D3
+  m139 428.75: B2
+  m140 429: C2 C3
+  m140 431.25: E3
+  m140 431.5: D3
+  m140 431.75: C3
+  m140 432: D3
+  m140 432.25: E3
+  m140 432.5: F3
+  m140 432.75: G3
+  m140 433: A3
+  m140 433.1: Bb3
+  m140 433.2: C4 [Bb3]
+  m140 433.3: D4
+  m140 433.4: E4 [D4]
+  m140 433.5: F4
+  m140 433.562: G4
+  m140 433.625: A4
+  m140 433.688: Bb4
+  m140 433.75: C5
+  m140 433.812: D5
+  m140 433.875: E5
+  m140 433.938: F5
+  m140 434: G5
+  m140 434.062: A5
+  m140 434.125: Bb5
+  m140 434.188: C6
+  m140 434.25: D6
+  m140 434.312: E6
+  m140 434.375: F6   <== the moment, at time 434.625, while these notes sound
+  m140 434.875: F5
+  m140 435: Bb5
+  m140 435.75: A5
+  m140 435.833: G5
+  m140 435.917: F5
+  m140 436: G5
+  m140 437: C4 E4 Bb4 [G5]
+  m140 438: A5 [C4 E4 Bb4]
+  m140 439: Bb5 [C4 E4 Bb4]
+  m140 440: B5 [C4 E4 Bb4]
+  m141 441: F3 C6
+  m141 441.167: A3 A5
+  m141 441.333: C4 F5 [A3 A5]
+  m141 441.5: F4 C5
+  m141 441.667: C4 F5
+  m141 441.833: A3 A5 [C4 F5]
+  m141 442: F3 C6
+  m141 442.167: A3 A5
+  m141 442.333: C4 F5 [A3 A5]
+  m141 442.5: F4 C5   (last onset heard by the judging point)

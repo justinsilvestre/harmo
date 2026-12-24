@@ -66,11 +66,9 @@ impl Stratum {
             Kind::Equivalent | Kind::EquivalentSecond | Kind::KeyRespelled => Stratum::Rewritten,
             Kind::Open => Stratum::DefensibleWhole,
             Kind::KeyPlacement | Kind::KeyTonicization | Kind::KeyRelative => Stratum::DefensibleKey,
-            Kind::ChordBass
-            | Kind::ChordSeventh
-            | Kind::ChordDominant
-            | Kind::ChordAddedSixth
-            | Kind::ChordImplied => Stratum::DefensibleChord,
+            Kind::ChordBass | Kind::ChordSeventh | Kind::ChordDominant | Kind::ChordAddedSixth => {
+                Stratum::DefensibleChord
+            }
             Kind::KeyAndChord => Stratum::DefensibleKeyAndChord,
             Kind::SameChord | Kind::KeyParallel => Stratum::Tendency,
             Kind::Unsourced | Kind::ChordFit => Stratum::Unsourced,

@@ -1,0 +1,73 @@
+D089: piano-sonatas-mozart-wolfgang-amadeus-k280-1, measure 131, time 392.5 (quarter notes from the start)
+judging point: time 400.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I | F: I
+chord to judge: F M 6 (F major triad, first inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k280-1 around 392.5
+--- expert (main)
+m129      386.00   F: I6 [FM]
+m130      387.00   F: ii6 [Gm]
+m130      388.00   F: I64 [FM]
+m130      389.00   F: V7 [CMm7]
+m131      390.00   F: I [FM]
+--- expert (DT)
+m129      386.00   F: I6 [FM]
+m130      387.00   F: ii6 [Gm]
+m130      388.00   F: I64 [FM]
+m130      389.00   F: V7 [CMm7]
+m131      390.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m129 384.667: G4 [Bb3]
+  m129 385: D5
+  m129 385.333: A3 [D5]
+  m129 385.667: Bb3 [D5]
+  m129 386: C5
+  m129 386.333: G#3 [C5]
+  m129 386.667: A3 [C5]
+  m130 387: Bb2 G3 Bb4
+  m130 387.5: A4 [Bb2 G3]
+  m130 387.75: G4 [Bb2 G3]
+  m130 388: C3 A3 F4
+  m130 389: Bb3 E4 [C3]
+  m130 389.75: D4 [C3 Bb3]
+  m130 389.875: E4 [C3 Bb3]
+  m131 390: F3 F4
+  m131 390.25: A3 [F4]
+  m131 390.5: C4 [F4]
+  m131 390.75: F4 [F4]
+  m131 391: A4
+  m131 391.25: E5 [A4]
+  m131 391.5: F5
+  m131 391.75: G5
+  m131 392: A5
+  m131 392.5: G5   <== the moment
+  m131 392.75: F5
+  m132 393: G3 E5
+  m132 393.25: Bb3 [E5]
+  m132 393.5: E4 [E5]
+  m132 393.75: G4 [E5]
+  m132 394: Bb4
+  m132 394.25: F#5 [Bb4]
+  m132 394.5: G5
+  m132 394.75: A5
+  m132 395: Bb5
+  m132 395.5: A5
+  m132 395.75: G5
+  m133 396: A3 F5
+  m133 396.25: C4 [F5]
+  m133 396.5: F4 [F5]
+  m133 396.75: A4 [F5]
+  m133 397: C5
+  m133 397.25: G#5 [C5]
+  m133 397.5: A5
+  m133 397.75: Bb5
+  m133 398: C6
+  m133 398.5: Bb5
+  m133 398.75: A5
+  m134 399: Bb4 D5 F#5
+  m134 399.25: G5 [Bb4 D5]
+  m134 399.5: Bb5 [Bb4 D5]
+  m134 399.75: A5 [Bb4 D5]
+  m134 400: Bb4 D5 F#5
+  m134 400.25: G5 [Bb4 D5]
+  m134 400.5: Bb5 [Bb4 D5]   (last onset heard by the judging point)

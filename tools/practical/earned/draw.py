@@ -1,5 +1,5 @@
 """Draws a blind sample of the readings offered after the first, by their verdict on the whole label, to measure how
-often a reading of each verdict is judged plausible or wrong (docs/measures.md, "Keeping a change": extra readings).
+often a reading of each verdict is judged plausible or wrong (for the earned rule, since dropped).
 
 The input is the table that `harmo bench --set tune --frames FRAMES.tsv` writes: one row per stretch of labelled
 frames where the labels and the readings offered stay the same, the readings offered with their verdict letters on

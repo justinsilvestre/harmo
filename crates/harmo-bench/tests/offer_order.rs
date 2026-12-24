@@ -2,7 +2,7 @@
 //! (docs/measures.md, "Keeping a change"). The order figures (`ORDER_CHECKS`), which judge the order itself, are
 //! left out (`ORDER_FIGURES`). Each piece below is benched with the readings offered at each moment, and
 //! the readings that stand for each key and chord offered by layer, listed in other orders
-//! (`EvalConfig::offer_order`); every figure of the checks, the earned figures, and the verdicts on each reading in
+//! (`EvalConfig::offer_order`); every figure of the checks, and the verdicts on each reading in
 //! the offered lists must stay the same. So must they where the pool that the readings are offered from holds its
 //! hypotheses in another order (`OfferConfig::pool_order`): its states
 //! and pasts in any order, since that order carries no preference.
@@ -169,16 +169,12 @@ fn the_order_figures_left_out_are_those_of_the_order_checks() {
     assert!(CHECKS.iter().all(|check| !ORDER_FIGURES.contains(&check.figure)));
 }
 
-/// The figures that the checks judge, with the earned figures and the readings offered per moment, leaving out the
+/// The figures that the checks judge, with the readings offered per moment, leaving out the
 /// order figures.
 fn judged_figures() -> Vec<(&'static str, Figure)> {
     let checks = CHECKS.iter().map(|check| (check.id, check.figure));
     checks
-        .chain([
-            ("earned", Figure::Earned),
-            ("earned by layer", Figure::LayerEarned),
-            ("readings offered per moment", Figure::MeanOffered),
-        ])
+        .chain([("readings offered per moment", Figure::MeanOffered)])
         .filter(|(_, figure)| !ORDER_FIGURES.contains(figure))
         .collect()
 }

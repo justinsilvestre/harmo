@@ -1,0 +1,34 @@
+F036: variations-and-grounds-purcell-henry-chacony-z730, measure 102, time 305.5 (quarter notes from the start)
+judging point: time 313.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: i
+chord to judge: G mM7 7 (G minor-major seventh, root position)
+
+=== variations-and-grounds-purcell-henry-chacony-z730 around 305.5
+--- expert (main)
+m101      300.00   g: i [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m100 297.5: Bb4 D5 [D3 G4]
+  m100 298: F#4 A4 C5 [D3]
+  m100 298.5: D4 G4 Bb4 [D3]
+  m100 299: C4 F#4 A4 [D3]
+  m100 299.5: A3 G4 [D3 F#4]
+  m101 300: G2 Bb3 G4
+  m101 301: D4 [G2 Bb3 G4]
+  m101 301.5: A3 F#4 [G2 D4]
+  m101 302: Bb3 G4 [G2 D4]
+  m101 302.75: C4 A4 [G2 D4]
+  m102 303: G3 D4 G4 Bb4
+  m102 304: D4 F#4 Bb4 [G3]
+  m102 305: G3 [D4 F#4 Bb4]
+  m102 305.5: E4 [G3 D4 Bb4]   <== the moment
+  m103 306: F#3 D4 Bb4
+  m103 307: F#3 C4 D4 A4
+  m103 308: A3 C5 [F#3 D4]
+  m104 309: G3 A3 D4 C5
+  m104 309.5: G3 B4 [G3 D4]
+  m104 310: Eb3 A3 C5 [D4]
+  m104 310.5: Bb3 Eb4 [Eb3 C5]
+  m104 311: A3 C4 [Eb3 C5]
+  m104 311.5: G3 D5 [Eb3 C4]
+  m105 312: D3 A3 D4 F#4
+  m105 313: D3 F4 A4 D5   (last onset heard by the judging point)

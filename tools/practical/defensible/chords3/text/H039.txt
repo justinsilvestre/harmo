@@ -1,0 +1,39 @@
+H039: quartets-beethoven-ludwig-van-op130-1, measure 227, time 874.25 (quarter notes from the start)
+judging point: time 882.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: viio
+chord to judge: F Mm7 7 (F dominant seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op130-1 around 874.25
+--- expert (main)
+m225      867.00   Bb: V6 [FM]
+m225      867.50   Bb: viio6/vi [F#d]
+m226      869.00   Bb: V7/ii [GMm7]
+m226      871.00   Bb: ii [Cm]
+m226      871.50   Bb: viio43/V [Edd7]
+m227      873.00   Bb: viio [Ad]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m225 867: A4 C5 F6 [F4]
+  m225 867.5: A4 C5 F#6 [F4]
+  m226 868: A4 C5 F#6 [F4]
+  m226 869: B4 D5 G6 [F4]
+  m226 869.5: B4 D5 F6 [F4]
+  m226 870: B4 D5 F6 [F4]
+  m226 871: F4 C5 Eb5 Eb6
+  m226 871.5: F4 Bb4 Db5 E6
+  m227 872: Bb4 Db5 E6 [F4]
+  m227 873: F4 A4 C5 F6
+  m227 873.5: F4 A4 C5 Eb6
+  m227 874: A4 C5 Eb6 [F4]   <== the moment, at time 874.25, while these notes sound
+  m227 875: F4 Ab4 Bb4 D6
+  m227 875.5: F4 Ab4 Bb4 D6
+  m228 876: Ab4 Bb4 D6 [F4]
+  m228 877: Eb4 G4 Eb6 [Bb4]
+  m228 877.5: Eb4 G4 Bb4 G5
+  m228 878: Eb4 G4 Bb4 G5
+  m228 879: Gb4 Bb5 [Eb4 Bb4]
+  m228 879.5: Eb4 Gb4 Bb4 Bb5
+  m229 880: D4 F4 Bb4 Bb5
+  m229 880.5: D6 [D4 F4 Bb4]
+  m229 881: C4 Eb4 C5 C6
+  m229 881.5: A5 [C4 Eb4 C5]
+  m229 882: Bb3 D4 D5 D6   (last onset heard by the judging point)

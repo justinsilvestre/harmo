@@ -1,4 +1,4 @@
-//! Prints `bench`'s default output: the figures that a change should improve, those it must not harm, the
+//! Prints `bench`'s default output: the figures that a change should improve, those it should not make worse, the
 //! verdict of the checks on them, and the figures given for information, each set's before and after with the
 //! change between them.
 
@@ -34,20 +34,12 @@ note) are left out and judged apart (below).";
 const DOUBTFUL: &str = "2. Fewer doubtful readings offered: the readings offered that are not acceptable (against a tendency \
 or unexplained), whatever their rank, per moment, judging the whole reading, the key alone and the chord alone. A \
 moment with no reading has no doubtful one, so two versions are compared only at the moments where both offer something. \
-A rise is allowed where that layer's readings are earned (below).";
+A rise neither passes nor fails: a sample of what was added has to be judged.";
 const NOTHING: &str = "Where is nothing offered? The share of the music with no reading at all, so nothing by layer \
 either, for information. A good reading lost or gained with all the others at a moment counts in 1.";
-const EARNED: &str = "Are the readings offered earned? Per moment, over the same moments as 2, the readings offered that are right, written \
-differently or defensible, less those that are not times the weight of a doubtful one, as measured by blind judging: \
-13.8 for whole readings and 1.2 for the key alone. For the chord alone no number of acceptable ones was found to make up \
-for a doubtful one, so only the doubtful ones count. Where the interval of its change is not wholly below zero, a rise in that layer's doubtful readings does not count against the change, in the set or collection \
-concerned.";
 const LAYER_DOUBTFUL: &str = "2b. Fewer doubtful keys and chords offered by layer: the keys and chords offered one layer at a \
 time, whatever their rank, judged by the key alone and the chord alone, that are not acceptable, per moment, compared \
-as in 2 only where both versions offer something. A rise is allowed where that layer's offers are earned (below).";
-const LAYER_EARNED: &str = "Are the offers by layer earned? Per moment, over the same moments, the keys and chords offered by layer that are \
-right, written differently or defensible, less those that are not times the weight of a doubtful one: 1.2 for keys. For \
-chords only the doubtful ones count, as above.";
+as in 2 only where both versions offer something. A rise needs judging, as in 2.";
 const BOTH: &str = "3. When experts disagree, are both views offered? Where two experts give different readings, \
 the share of the music where the engine offers both, each layer offered on its own.";
 const SHARED: &str = "4. Where experts agree, is their reading offered? Where two experts give the same reading, the \
@@ -395,13 +387,11 @@ pub fn print_headline(headline: &Headline) {
     heading("What a change should improve");
     check_section(headline, ACCEPTABLE, &CHECKS[0]);
     check_section(headline, DOUBTFUL, &CHECKS[1]);
-    section(headline, EARNED, &[(Figure::Earned, &["whole", "key", "chord"])]);
     check_section(headline, LAYER_DOUBTFUL, &CHECKS[4]);
-    section(headline, LAYER_EARNED, &[(Figure::LayerEarned, &["key", "chord"])]);
     section(headline, NOTHING, &[(Figure::NothingOffered, &["share"])]);
     check_section(headline, BOTH, &CHECKS[2]);
     check_section(headline, SHARED, &CHECKS[3]);
-    heading("What it must not harm");
+    heading("What it should not make worse");
     check_section(headline, THIN, &CHECKS[5]);
     heading("The order of the readings offered");
     println!("\n{ORDER_DECIDES}");
@@ -537,11 +527,7 @@ fn joined(figures: &[(Figure, &[&str])], parts: &[Values]) -> (Values, Vec<usize
 /// Returns the number of decimals of each column of a figure.
 fn decimals(figure: Figure) -> Vec<usize> {
     let decimals = match figure {
-        Figure::AlternativesPerMoment(_)
-        | Figure::Earned
-        | Figure::DoubtfulPerMoment
-        | Figure::LayerDoubtful
-        | Figure::LayerEarned => 4,
+        Figure::AlternativesPerMoment(_) | Figure::DoubtfulPerMoment | Figure::LayerDoubtful => 4,
         Figure::NothingOffered | Figure::MeanOffered | Figure::RankReadings | Figure::EqualReadings => 2,
         Figure::RankDoubtfulBefore => 4,
         _ => 1,

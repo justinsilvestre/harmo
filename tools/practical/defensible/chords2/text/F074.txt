@@ -1,0 +1,78 @@
+F074: variations-and-grounds-beethoven-ludwig-van-woo-68, measure 170, time 675.25 (quarter notes from the start)
+judging point: time 683.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V | C: V
+chord to judge: G MM7 65 (G major seventh, first inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-68 around 675.25
+--- expert (main)
+m169      669.50   C: I [CM]
+m170      673.50   C: V [GM]
+--- expert (B)
+m169      669.50   C: I [CM]
+m170      673.50   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m168 667.25: C4 E6
+  m168 667.5: G3 F6
+  m168 667.75: D4 E6
+  m168 668: F4 D6
+  m168 668.25: D4 C6
+  m168 668.5: F4 B5
+  m168 668.75: D4 C6
+  m168 669: F4 D6
+  m168 669.25: D4 B5
+  m169 669.5: C4 C6
+  m169 669.75: C3 E4
+  m169 670: B2 G4
+  m169 670.25: A2 E4
+  m169 670.5: G2 G4
+  m169 670.75: F2 E4
+  m169 671: E2 G4
+  m169 671.25: D2 E4
+  m169 671.5: C2 G4
+  m169 671.75: E4 [C2]
+  m169 672: G4 [C2]
+  m169 672.25: E4 [C2]
+  m169 672.5: G4
+  m169 672.75: E4
+  m169 673: G4
+  m169 673.25: E4
+  m170 673.5: G3
+  m170 673.75: B3 G4
+  m170 674: D4 A4
+  m170 674.25: B3 B4
+  m170 674.5: D4 C5
+  m170 674.75: B3 D5
+  m170 675: D4 E5
+  m170 675.25: B3 F#5   <== the moment
+  m170 675.5: G3 G5
+  m170 675.75: G2 B3
+  m170 676: A2 D4
+  m170 676.25: B2 B3
+  m170 676.5: C3 G3
+  m170 676.75: D3 B3
+  m170 677: E3 D#4
+  m170 677.25: F#3 B3
+  m171 677.5: G3
+  m171 677.75: C4 G4
+  m171 678: E4 A4
+  m171 678.25: C4 B4
+  m171 678.5: E4 C5
+  m171 678.75: C4 D5
+  m171 679: E4 E5
+  m171 679.25: C4 F#5
+  m171 679.5: G3 G5
+  m171 679.75: G2 C4
+  m171 680: A2 E4
+  m171 680.25: B2 C4
+  m171 680.5: C3 G3
+  m171 680.75: D3 C#4
+  m171 681: E3 E4
+  m171 681.25: F3 C#4
+  m172 681.5: G3
+  m172 681.75: D4 G4
+  m172 682: F4 A4
+  m172 682.25: D4 B4
+  m172 682.5: F4 C5
+  m172 682.75: D4 D5
+  m172 683: F4 E5
+  m172 683.25: D4 F5   (last onset heard by the judging point)

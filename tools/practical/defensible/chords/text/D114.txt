@@ -1,0 +1,44 @@
+D114: openscore-liedercorpus-schubert-franz-winterreise-d-911-21-das-wirthshaus, measure 10, time 36.25 (quarter notes from the start)
+judging point: time 44.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: F Mm7 7 (F dominant seventh, root position)
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-21-das-wirthshaus around 36.25
+--- expert (main)
+m8         29.00   F: iv [Bbm]
+m8         29.50   F: iio6 [Gd]
+m8         30.00   F: I64 [FM]
+m8         31.00   F: V [CM]
+m9         32.00   F: V2/IV [FMm7]
+m9         32.50   F: IV6 [BbM]
+m9         33.00   F: I64 [FM]
+m9         33.75   F: V7 [CMm7]
+m9         34.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m8 28.75: F4 [Bb2 Bb3 D4 F4]
+  m8 29: Bb2 Bb3 Db4 F4
+  m8 29.5: Bb2 Bb3 Db4 G4
+  m8 30: C3 A3 C4 F4
+  m8 31: G3 C4 E4 [C3]
+  m8 31.5: C3 C4 E4 G4
+  m9 32: Eb3 C4 F4 A4
+  m9 32.5: D3 Bb3 F4 Bb4
+  m9 33: C3 C4 F4 A4 C5
+  m9 33.75: C3 Bb3 E4 G4
+  m9 34: F3 A3 F4
+  m9 35: C4
+  m9 35.5: F4
+  m10 36: F2 C3 A3 C4 A4   <== the moment, at time 36.25, while these notes sound
+  m10 37: F2 Bb2 C3 G3 C4 G4
+  m10 37.5: F2 A2 C3 F3 C4 F4
+  m10 38: F2 C3 Eb3 F3 C4 Eb4 A4
+  m10 39: F2 C3 Eb3 F3 Bb3 Eb4 G4
+  m10 39.5: F2 C3 Eb3 F3 A3 Eb4 F4
+  m11 40: Bb2 Eb3 F3 Bb3 Eb4 F4
+  m11 40.5: D3 D4 F4 Bb4 [Bb2 F3]
+  m11 41: Eb3 F#3 C4 Eb4 F#4 A4 [Bb2]
+  m11 41.5: D3 G3 Bb3 D4 G4 [Bb2]
+  m11 42: C3 A3 C4 F4
+  m11 43: C3 G3 C4 E4
+  m11 43.5: G4
+  m12 44: F3 C4 F4 A4   (last onset heard by the judging point)

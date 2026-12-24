@@ -1,0 +1,41 @@
+F002: quartets-beethoven-ludwig-van-op018-no5-4, measure 153, time 611.25 (quarter notes from the start)
+judging point: time 619.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: viio7/V
+chord to judge: B Mm7 65 (B dominant seventh, first inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no5-4 around 611.25
+--- expert (main)
+m152      604.00   A: bVI [FM]
+m152      606.00   A: V [EM]
+m153      608.00   A: ii6 [Bm]
+m153      610.00   A: iio6 [Bd]
+m153      611.00   A: viio7/V [D#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m151 603.5: Bb4 [C3 E4 G5]
+  m152 604: F2 F4 A4 [G5]
+  m152 604.5: C5 [F2 F4 A4]
+  m152 605: F3 D5 [A4]
+  m152 605.5: C5 [F3 A4]
+  m152 606: E2 E4 F5 [A4]
+  m152 606.5: A4 [E2 E4 F5]
+  m152 607: E3 G#4 [F5]
+  m152 607.5: A4 [E3 F5]
+  m153 608: D2 D4 B4 F5
+  m153 608.5: E5 [D2 D4 B4]
+  m153 609: D3 F4 D5
+  m153 609.5: C5 [D3 F4]
+  m153 610: D3 D4 B4 [F4]
+  m153 610.5: C5 [D3 D4 F4]
+  m153 611: D#3 C4 F#4 A4   <== the moment, at time 611.25, while these notes sound
+  m153 611.5: B4 [D#3 C4 F#4]
+  m154 612: E3 B3 E4 G#4
+  m154 613: E3
+  m154 614: E3
+  m154 614.5: E5 [E3]
+  m154 615: E3 D#5
+  m154 615.5: E5 [E3]
+  m155 616: E3 D4 G#4 F5
+  m155 617: E3 [D4 G#4 F5]
+  m155 618: E3 [D4 G#4 F5]
+  m155 618.5: F5 [E3 D4 G#4]
+  m155 619: E3 G5 [D4 G#4]   (last onset heard by the judging point)

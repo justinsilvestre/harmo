@@ -1,6 +1,6 @@
 """Draws a blind sample of the keys and the chords offered by layer, whatever their rank, by their verdict on the key
-alone or the chord alone, to measure the weight of a poor key or chord offered by layer (docs/measures.md, "Keeping a
-change": the earned rule), as draw.py does for whole readings.
+alone or the chord alone, to measure the weight of a poor key or chord offered by layer (for the earned
+rule, since dropped), as draw.py does for whole readings.
 
 The input is `harmo probe-layer-offers --set tune`: one line per slice covering labelled frames, with each key and
 chord offered by layer and its verdict. Each offer is a candidate in its layer, put in a group by its verdict

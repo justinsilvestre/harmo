@@ -1,0 +1,33 @@
+G029: piano-sonatas-mozart-wolfgang-amadeus-k332-1, measure 130, time 388 (quarter notes from the start)
+judging point: time 396 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V43 | F: V43
+chord to judge: viio6 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k332-1 around 388
+--- expert (main)
+m128      381.00   F: iii [Am]
+m129      384.00   F: V43 [CMm7]
+--- expert (DT)
+m127      380.00   d: v [Am]
+m127      380.50   d: viio7/v [G#dd7]
+m128      381.00   d: v [Am]
+m129      384.00   F: V43 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m127 380: A3 C4 E4
+  m127 380.5: G#3 D4 F4
+  m128 381: A3 C4 E4
+  m129 384: G3 Bb3 C4 E4
+  m129 384.5: A3 F4 [Bb3 C4]
+  m129 385: G3 E4 [Bb3 C4]
+  m129 385.5: A3 F4 [Bb3 C4]
+  m129 386: G3 E4 [Bb3 C4]
+  m129 386.5: A3 F4 [Bb3 C4]
+  m130 387: G3 E4 [Bb3 C4]   <== the moment, at time 388, while these notes sound
+  m131 390: C4 G4 E5 Bb5
+  m131 390.5: F#4 A5 [C4 E5]
+  m131 391: G4 Bb5 [C4 E5]
+  m131 391.5: F#4 A5 [C4 E5]
+  m131 392: G4 Bb5 [C4 E5]
+  m131 392.5: F#4 A5 [C4 E5]
+  m132 393: G4 Bb5 [C4 E5]
+  m133 396: F3 F4   (last onset heard by the judging point)

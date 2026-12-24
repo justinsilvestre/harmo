@@ -1,0 +1,55 @@
+J004: variations-and-grounds-beethoven-ludwig-van-woo-76, measure 203, time 307.875 (quarter notes from the start)
+judging point: time 315.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio6/IV | F: viio6/IV
+chord to judge: A d 64 (A diminished triad, second inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-76 around 307.875
+--- expert (main)
+m200      300.00   F: I [FM]
+m201      302.00   F: V [CM]
+m202      304.00   F: V2/V [GMm7]
+m203      306.00   F: V7 [CMm7]
+m203      307.00   F: viio6/IV [Ad]
+--- expert (B)
+m200      300.00   F: I [FM]
+m201      302.00   F: V [CM]
+m202      304.00   F: V2/V [GMm7]
+m203      306.00   F: V7 [CMm7]
+m203      307.00   F: viio6/IV [Ad]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m200 300: A4
+  m200 300.5: C5
+  m200 301: F4
+  m200 301.5: A4
+  m201 302: C4 E4
+  m201 302.5: E4 G4
+  m201 303: C5 [E4]
+  m201 303.5: C4 C5
+  m202 304: F4 C5
+  m202 304.5: B4 [F4]
+  m202 305: E4
+  m202 305.25: F4
+  m202 305.5: G4 B4
+  m202 305.75: F4 [B4]
+  m203 306: E4 G5
+  m203 306.5: E4 Bb4
+  m203 307: C4
+  m203 307.5: Eb4 A4   <== the moment, at time 307.875, while these notes sound
+  m204 308: D4 Bb4
+  m204 308.5: Bb3 F5
+  m204 309: E4 Bb4
+  m204 309.5: C4 G5
+  m205 310: F3 F4 A4
+  m205 310.5: A3 C4 [A4]
+  m205 311: F4 [A3]
+  m205 311.5: F3 F4 A4
+  m206 312: C4 F4 G4
+  m206 312.5: E4 [C4 G4]
+  m206 313: B3
+  m206 313.25: C4
+  m206 313.5: D4 E4
+  m206 313.75: C4 [E4]
+  m207 314: Bb3 C5
+  m207 314.5: Bb3 E4 C5
+  m207 315: G3 F4 D5
+  m207 315.5: C4 G4 E5   (last onset heard by the judging point)

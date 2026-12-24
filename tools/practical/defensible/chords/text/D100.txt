@@ -1,0 +1,27 @@
+D100: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-09-ihr-bild, measure 26, time 102.375 (quarter notes from the start)
+judging point: time 110.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: i
+chord to judge: Gb M 6 (G-flat major triad, first inversion)
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-09-ihr-bild around 102.375
+--- expert (main)
+m25        96.00   bb: i [Bbm]
+m25        98.00   bb: viio6 [Ad]
+m25        99.00   bb: i [Bbm]
+m26       100.00   bb: viio [Ad]
+m26       102.00   bb: i [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 95: Bb4
+  m25 96: Bb2 Bb3 Bb4
+  m25 97.5: Db3 Db4 Db5
+  m25 98: C3 C4 C5
+  m25 99: Bb2 Bb3 Bb4
+  m26 100: A2 A3 A4
+  m26 102: Bb2 Bb3 Bb4   <== the moment, at time 102.375, while these notes sound
+  m26 103: C3 C4 C5
+  m27 104: Gb2 Gb3 Gb4
+  m27 105.75: F2 F3 F4
+  m27 106: Gb2 Gb3 Gb4
+  m27 107: Gb4 [Gb2 Gb3]
+  m27 107.75: Ab2 Ab3 Ab4
+  m28 108: F2 F3 F4   (last onset heard by the judging point)

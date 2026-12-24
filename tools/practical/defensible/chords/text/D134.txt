@@ -1,0 +1,79 @@
+D134: openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-1-schwanenlied, measure 49, time 144.75 (quarter notes from the start)
+judging point: time 152.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V65/IV
+chord to judge: B d (B diminished triad, root position)
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-1-schwanenlied around 144.75
+--- expert (main)
+m46       137.50   g: iv6 [Cm]
+m47       138.00   g: i64 [Gm]
+m47       139.50   g: V7 [DMm7]
+m48       141.00   g: i [Gm]
+m48       142.50   g: V2 [DMm7]
+m49       144.00   g: V65/IV [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m46 136.75: G3 [D5]
+  m46 137: Bb3 [G3 D5]
+  m46 137.25: D4 [G3 D5]
+  m46 137.5: Eb2 Bb4 C#5
+  m46 137.75: G4 [Eb2 C#5]
+  m47 138: D2 D5
+  m47 138.25: G3 [D5]
+  m47 138.5: Bb3 Bb4 [G3]
+  m47 138.75: D4 [G3 Bb4]
+  m47 139: Bb4 C5 [G3]
+  m47 139.25: G4 [G3 C5]
+  m47 139.5: D3 D5
+  m47 139.75: A3 [D5]
+  m47 140: D3 C4 [A3 D5]
+  m47 140.25: D4 [D3 A3 D5]
+  m47 140.5: C5 [D3 A3 D5]
+  m47 140.75: F#4 [D3 A3 D5]
+  m48 141: D2 [D5]
+  m48 141.25: G3 [D5]
+  m48 141.5: Bb3 Bb4 [G3]
+  m48 141.75: D4 [G3 Bb4]
+  m48 142: Bb4 C5 [G3]
+  m48 142.25: G4 [G3 C5]
+  m48 142.5: C3 D5
+  m48 142.75: F#3 [D5]
+  m48 143: C3 A3 [F#3 D5]
+  m48 143.25: D4 [C3 F#3 D5]
+  m48 143.5: A4 [C3 F#3 D5]
+  m48 143.75: F#4 [C3 F#3 D5]
+  m49 144: B2 [D5]
+  m49 144.25: F3 [D5]
+  m49 144.5: B2 G3 [F3 D5]
+  m49 144.75: D4 [B2 F3 D5]   <== the moment
+  m49 145: G4 [B2 F3 D5]
+  m49 145.25: F4 [B2 F3 D5]
+  m49 145.5: C3 [D5]
+  m49 145.75: E3 [D5]
+  m49 146: G3 G4 [E3]
+  m49 146.25: C4 [E3 G4]
+  m49 146.5: Eb3 G4 A4
+  m49 146.75: C#4 [Eb3 A4]
+  m50 147: D3 Bb4
+  m50 147.25: G3 [Bb4]
+  m50 147.5: D3 Bb3 [G3 Bb4]
+  m50 147.75: D4 [D3 G3 Bb4]
+  m50 148: Bb4 [D3 G3 Bb4]
+  m50 148.25: G4 [D3 G3 Bb4]
+  m50 148.5: D2 [Bb4]
+  m50 148.75: A3 [Bb4]
+  m50 149: A3 C4 C5
+  m50 149.25: D4 [A3 C5]
+  m50 149.5: F#4 C5 [A3]
+  m50 149.75: A4 [A3 F#4]
+  m51 150: G2 G4
+  m51 150.25: D3 [G4]
+  m51 150.5: G2 B3 [D3 G4]
+  m51 150.75: D4 [G2 D3 G4]
+  m51 151: B4 [G2 D3 G4]
+  m51 151.25: G4 [G2 D3 G4]
+  m51 151.5: G2 [G4]
+  m51 151.75: Eb3 [G4]
+  m51 152: G2 A3 [Eb3 G4]
+  m51 152.25: C4 [G2 Eb3 G4]
+  m51 152.5: A4 [G2 Eb3 G4]
+  m51 152.75: G4 [G2 Eb3 G4]   (last onset heard by the judging point)

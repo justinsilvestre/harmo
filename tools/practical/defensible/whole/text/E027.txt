@@ -1,0 +1,47 @@
+E027: openscore-liedercorpus-reichardt-louise-zwolf-gesange-10-die-veilchen, measure 7, time 13.125 (quarter notes from the start)
+judging point: time 21.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V65/V
+chord to judge: viiø7/V in G (G major), as a Roman numeral
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-gesange-10-die-veilchen around 13.125
+--- expert (main)
+m4          6.00   G: I [GM]
+m5          8.00   G: V2 [DMm7]
+m5          9.00   G: I6 [GM]
+m6         10.00   G: V43 [DMm7]
+m6         11.00   G: I [GM]
+m7         12.00   G: ii65 [Amm7]
+m7         13.00   G: V65/V [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m3 5.5: D4 B4 [D3 C4]
+  m4 6: G3 B3 G4
+  m4 6.5: D4 [G3 B3 G4]
+  m4 7: G4 [G3 B3]
+  m4 7.5: D4 [G3 B3]
+  m5 8: C4 F#4 A4
+  m5 8.5: D4 [C4 A4]
+  m5 9: B3 G4
+  m5 9.5: D4 [B3 G4]
+  m6 10: A3 F#4 C5
+  m6 10.5: D4 [A3 C5]
+  m6 11: G3 G4 B4
+  m6 11.5: D4 [G3 B4]
+  m7 12: C3 G4 A4
+  m7 12.5: E4 [C3 A4]
+  m7 13: C#3 G4 A4 B4   <== the moment, at time 13.125, while these notes sound
+  m7 13.5: E4 A4 [C#3]
+  m8 14: D3 F#4 A4
+  m8 14.5: D4 A4 [D3]
+  m8 15: E4 G4 A4 B4 [D3]
+  m8 15.5: C#4 C#5 [D3]
+  m9 16: D3 F#4 A4 D5
+  m9 16.5: D4 [D3 D5]
+  m9 17: A2 E4 G4 A4 E5
+  m9 17.5: C#4 [A2 E5]
+  m10 18: D3 F#4 A4 D5
+  m10 18.5: D4 [D3 D5]
+  m10 19: F#4 A4 [D3 D5]
+  m10 19.5: D4 [D3]
+  m11 20: F#3 A4 C5
+  m11 20.5: D4 [F#3 C5]
+  m11 21: F#3 A4 C5   (last onset heard by the judging point)

@@ -1,0 +1,77 @@
+L025: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-18, measure 21, time 60.625 (quarter notes from the start)
+judging point: time 68.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: viiø7
+chord to judge: viio in B (B major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-18 around 60.625
+--- expert (main)
+m19        54.00   B: ii7 [C#mm7]
+m19        55.50   B: V7 [F#Mm7]
+m20        57.00   B: I7 [BMM7]
+m20        58.50   B: IV7 [EMM7]
+m21        60.00   B: viiø7 [A#dm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 52.75: E2 [B#4 A5]
+  m18 53: F#2 C#5 G#5
+  m18 53.25: G#2 [C#5 G#5]
+  m18 53.5: A#2 D#5 F#5
+  m18 53.75: B#2 [D#5 F#5]
+  m19 54: C#3 E5 [D#5]
+  m19 54.25: D#3 [D#5 E5]
+  m19 54.5: E3 C#5 [E5]
+  m19 54.75: C#3 [C#5 E5]
+  m19 55: E3 B4 [E5]
+  m19 55.25: G#3 [B4 E5]
+  m19 55.5: F#3 A#4 [E5]
+  m19 55.75: G#3 [A#4 E5]
+  m19 56: A#3 F#5 [A#4]
+  m19 56.25: F#3 [A#4 F#5]
+  m19 56.5: A#3 E5 [A#4]
+  m19 56.75: C#4 [A#4 E5]
+  m20 57: B2 D#5 [A#4]
+  m20 57.25: D#3 [A#4 D#5]
+  m20 57.5: C#3 B4 [D#5]
+  m20 57.75: B2 [B4 D#5]
+  m20 58: D#3 A#4 [D#5]
+  m20 58.25: F#3 [A#4 D#5]
+  m20 58.5: E3 G#4 [D#5]
+  m20 58.75: F#3 [G#4 D#5]
+  m20 59: G#3 E5 [G#4]
+  m20 59.25: E3 [G#4 E5]
+  m20 59.5: G#3 D#5 [G#4]
+  m20 59.75: B3 [G#4 D#5]
+  m21 60: A#2 C#5 [G#4]
+  m21 60.25: B2 [G#4 C#5]
+  m21 60.5: C#3 A#4 [C#5]   <== the moment, at time 60.625, while these notes sound
+  m21 60.75: A#2 [A#4 C#5]
+  m21 61: C#3 G#4 [C#5]
+  m21 61.25: E3 [G#4 C#5]
+  m21 61.5: D#3 F##4 [C#5]
+  m21 61.75: E#3 [F##4 C#5]
+  m21 62: F##3 D#5 [F##4]
+  m21 62.25: D#3 [F##4 D#5]
+  m21 62.5: F##3 C#5 [F##4]
+  m21 62.75: A#3 [F##4 C#5]
+  m22 63: G#3 G#4 B4
+  m22 63.25: A#3 A#4 [G#4]
+  m22 63.5: B3 G#4
+  m22 63.75: D#3 B4
+  m22 64: E3 C#5
+  m22 64.25: G#3 E5
+  m22 64.5: F#3 A#4
+  m22 64.75: G#3 G#4
+  m22 65: A#3 F#4
+  m22 65.25: C#3 A#4
+  m22 65.5: D#3 B4
+  m22 65.75: F#3 D#5
+  m23 66: E3 G#4
+  m23 66.25: F#3 D#5
+  m23 66.5: G#3 C#5
+  m23 66.75: B2 B4
+  m23 67: C#3 A#4
+  m23 67.25: E3 G#4
+  m23 67.5: D#3 F##4
+  m23 67.75: E#3 G#4
+  m23 68: F##3 A#4
+  m23 68.25: A#2 F##4
+  m23 68.5: B2 G#4   (last onset heard by the judging point)

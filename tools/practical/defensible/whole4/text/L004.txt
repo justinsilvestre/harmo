@@ -1,0 +1,56 @@
+L004: variations-and-grounds-beethoven-ludwig-van-woo-65, measure 242, time 483.125 (quarter notes from the start)
+judging point: time 491.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: I7 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-65 around 483.125
+--- expert (main)
+m239      476.00   d: V [AM]
+m240      478.00   d: i [Dm]
+m241      480.00   D: I [DM]
+m241      481.00   D: viio [C#d]
+m242      482.00   D: I [DM]
+--- expert (B)
+m239      476.00   d: V [AM]
+m240      478.00   d: i [Dm]
+m241      480.00   D: I [DM]
+m241      481.00   D: viio [C#d]
+m242      482.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m238 475.25: A4 [A1 A2]
+  m238 475.5: F4 [A1 A2]
+  m238 475.75: D4 [A1 A2]
+  m239 476: C#4 [A1 A2]
+  m239 476.25: A3 A4 A5
+  m239 476.5: B3 B4 B5
+  m239 476.75: C4 C5 C6
+  m239 477: A3 C#4 C#5 C#6
+  m239 477.25: D4 D5 D6 [A3]
+  m239 477.5: E4 E5 E6
+  m239 477.75: C#4 C#5 C#6
+  m240 478: D3 D4 D5 D6
+  m240 478.25: D5 [D3 D4]
+  m240 478.5: A4
+  m240 478.75: D3 F4
+  m240 479: A2 D4
+  m240 479.25: F2 [D4]
+  m240 479.5: D2
+  m241 480: D2 A3 F#4
+  m241 480.5: A2
+  m241 481: B2 G3 E4
+  m241 481.5: C#3
+  m242 482: D3 F#3 D4
+  m242 482.5: D2 [F#3 D4]
+  m242 483: E2 A3 [D4]   <== the moment, at time 483.125, while these notes sound
+  m242 483.5: F#2 [A3 D4]
+  m242 483.75: C#4 [F#2]
+  m243 484: G2 G3 B3
+  m243 484.5: G1
+  m243 485: B1 D3 G3 B3
+  m243 485.5: C#2
+  m244 486: D2 D3 F#3 A3
+  m245 488: D4 A4 F#5
+  m245 489: A#3 C#4 G4 E5
+  m246 489.5: B3 D4 F#4 D5
+  m246 490.5: F#3 A3 D#4 C5 C6
+  m247 491: G3 B3 E4 B4 B5   (last onset heard by the judging point)

@@ -1,0 +1,94 @@
+F005: variations-and-grounds-mozart-wolfgang-amadeus-k354, measure 239, time 477.375 (quarter notes from the start)
+judging point: time 485.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V2 | Eb: V2
+chord to judge: D d 64 (D diminished triad, second inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k354 around 477.375
+--- expert (main)
+m236      470.00   Eb: V [BbM]
+m237      472.00   Eb: I [EbM]
+m238      474.00   Eb: V7 [BbMm7]
+m238      475.00   Eb: V2 [BbMm7]
+m239      476.00   Eb: V7 [BbMm7]
+m239      477.00   Eb: V2 [BbMm7]
+--- expert (B)
+m236      470.00   Eb: V [BbM]
+m237      472.00   Eb: I [EbM]
+m238      474.00   Eb: V7 [BbMm7]
+m238      475.00   Eb: viio2 [Ddd7]
+m239      476.00   Eb: V7 [BbMm7]
+m239      477.00   Eb: V2 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m235 469.5: F2 F4 Bb4
+  m235 469.75: Ab2 Ab4 [F4]
+  m236 470: Bb1 Eb4 G4
+  m236 470.25: Eb2 [Eb4 G4]
+  m236 470.5: G2 [Eb4 G4]
+  m236 470.75: Bb2 [Eb4 G4]
+  m236 471: Bb1 D4 F4
+  m236 471.25: D2 [D4 F4]
+  m236 471.5: F2 Bb4
+  m236 471.75: Bb2 [Bb4]
+  m237 472: Eb3 D4 F4 Ab4
+  m237 472.25: D3 [D4 F4 Ab4]
+  m237 472.5: Eb3 [D4 F4 Ab4]
+  m237 472.75: D3 [D4 F4 Ab4]
+  m237 473: Eb3 Eb4 G4
+  m237 473.25: Bb2 [Eb4 G4]
+  m237 473.5: G2 Bb4
+  m237 473.75: Eb2 [Bb4]
+  m238 474: Bb1 F4 Ab4 Eb5
+  m238 474.125: Bb2 [F4 Ab4 Eb5]
+  m238 474.25: Bb1 [F4 Ab4 Eb5]
+  m238 474.375: Bb2 [F4 Ab4 Eb5]
+  m238 474.5: Bb1 D5 [F4 Ab4]
+  m238 474.625: Bb2 [F4 Ab4 D5]
+  m238 474.75: Bb1 [F4 Ab4 D5]
+  m238 474.875: Bb2 [F4 Ab4 D5]
+  m238 475: Cb2 [F4 Ab4 D5]
+  m238 475.125: Cb3 [F4 Ab4 D5]
+  m238 475.25: Cb2 [F4 Ab4 D5]
+  m238 475.375: Cb3 [F4 Ab4 D5]
+  m238 475.5: Cb2 F5 [F4 Ab4]
+  m238 475.625: Cb3 [F4 Ab4 F5]
+  m238 475.75: Cb2 [F4 Ab4 F5]
+  m238 475.875: Cb3 [F4 Ab4 F5]
+  m239 476: Bb1 F4 Ab4 Eb5
+  m239 476.125: Bb2 [F4 Ab4 Eb5]
+  m239 476.25: Bb1 [F4 Ab4 Eb5]
+  m239 476.375: Bb2 [F4 Ab4 Eb5]
+  m239 476.5: Bb1 D5 [F4 Ab4]
+  m239 476.625: Bb2 [F4 Ab4 D5]
+  m239 476.75: Bb1 [F4 Ab4 D5]
+  m239 476.875: Bb2 [F4 Ab4 D5]
+  m239 477: Ab1 [F4 Ab4 D5]
+  m239 477.125: Ab2 [F4 Ab4 D5]
+  m239 477.25: Ab1 [F4 Ab4 D5]
+  m239 477.375: Ab2 [F4 Ab4 D5]   <== the moment
+  m239 477.5: Ab1 Ab5 [F4 Ab4]
+  m239 477.625: Ab2 [F4 Ab4 Ab5]
+  m239 477.75: Ab1 D5 [F4 Ab4]
+  m239 477.875: Ab2 [F4 Ab4 D5]
+  m240 478: G1 Eb4 Eb5
+  m240 478.25: Bb1 [Eb4 Eb5]
+  m240 478.5: Eb2 Bb4 [Eb4]
+  m240 478.75: G2 [Eb4 Bb4]
+  m240 479: Ab1 D5 [Eb4]
+  m240 479.25: C2 C5 [Eb4]
+  m240 479.5: F2 F4 Bb4
+  m240 479.75: Ab2 Ab4 [F4]
+  m241 480: Bb1 Eb4 G4
+  m241 480.25: Eb2 [Eb4 G4]
+  m241 480.5: G2 [Eb4 G4]
+  m241 480.75: Bb2 [Eb4 G4]
+  m241 481: Bb1 D4 F4
+  m241 481.25: D2 [D4 F4]
+  m241 481.5: F2 Bb4
+  m241 481.75: Bb2 [Bb4]
+  m242 482: Eb2 G3 Bb3 Eb4
+  m242 482.25: G2 [G3 Bb3 Eb4]
+  m242 482.5: Bb2 [G3 Bb3 Eb4]
+  m242 482.75: Eb3 [G3 Bb3 Eb4]
+  m242 483: Eb2
+  m242 483.5: Bb4
+  m243 484: Eb3 G3 Bb4   (last onset heard by the judging point)

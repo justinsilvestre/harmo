@@ -1,0 +1,75 @@
+D156: quartets-beethoven-ludwig-van-op059-no1-2, measure 213, time 319.375 (quarter notes from the start)
+judging point: time 327.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: iv
+chord to judge: D m 64 (D minor triad, second inversion)
+
+=== quartets-beethoven-ludwig-van-op059-no1-2 around 319.375
+--- expert (main)
+m209      312.00   d: viio2/iv [F#dd7]
+m210      313.50   a: viio7/V [D#dd7]
+m211      315.00   a: i64 [Am]
+m213      318.00   a: i6 [Am]
+m213      319.00   a: iv [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m208 311.5: D#2 C4 F#4 A4 A5 C6
+  m208 311.75: D#2 C4 F#4 A4 A5 C6
+  m209 312: D#2 C4 F#4 A4 A5 C6
+  m209 312.25: D#2 C4 F#4 A4 A5 C6
+  m209 312.5: D#2 C4 F#4 A4 A5 C6
+  m209 312.75: D#2 C4 F#4 A4 A5 C6
+  m209 313: D#2 C4 F#4 A4 A5 C6
+  m209 313.25: D#2 C4 F#4 A4 A5 C6
+  m210 313.5: D#2 C4 F#4 A4 A5 C6
+  m210 313.75: D#2 C4 F#4 A4 A5 C6
+  m210 314: D#2 C4 F#4 A4 A5 C6
+  m210 314.25: D#2 C4 F#4 A4 A5 C6
+  m210 314.5: D#2 C4 F#4 A4 A5 C6
+  m210 314.75: D#2 C4 F#4 A4 A5 C6
+  m211 315: E2 C4 E4 A4 A5 C6
+  m211 315.25: A5 C6 [E2 C4 E4]
+  m211 315.5: A5 C6
+  m211 315.75: A5 C6
+  m211 316: A5 C6
+  m211 316.25: A5 C6
+  m212 316.5: E5 A5 C6
+  m212 316.75: E5 A5 C6
+  m212 317: E5 A5 C6
+  m212 317.25: E5 A5 C6
+  m212 317.5: E5 A5 C6
+  m212 317.75: E5 A5 C6
+  m213 318: A4 C5 E5 C6
+  m213 318.25: A4 C5 E5 E6
+  m213 318.5: A4 C5 E5 A6
+  m213 318.75: E6 [A4 C5 E5]
+  m213 319: A4 D5 F5 F6
+  m213 319.25: D6 [A4 D5 F5]   <== the moment, at time 319.375, while these notes sound
+  m214 319.5: A4 C5 E5 E6
+  m214 319.75: A4 C5 E5 [E6]
+  m214 320: A4 C5 E5 C6
+  m214 320.5: A4 C5 E5 [C6]
+  m215 321: A4 D5 F5 F6
+  m215 321.25: A4 D5 F5 E6
+  m215 321.5: A4 D5 F5 D6
+  m215 321.75: C6 [A4 D5 F5]
+  m215 322: A4 D5 E5 B5
+  m215 322.25: E6 [A4 D5 E5]
+  m216 322.5: A4 C5 E5 C6
+  m216 322.75: A4 C5 E5 [C6]
+  m216 323: A4 C5 E5 A5
+  m216 323.25: A4 C5 [A4 A5]
+  m216 323.5: B4 D5 [A5]
+  m216 323.75: C5 E5 [A5]
+  m217 324: D5 F5
+  m217 324.25: C5 E5
+  m217 324.5: B4 D5
+  m217 324.75: A4 C5
+  m217 325: G#4 B4
+  m217 325.25: E4 E5
+  m218 325.5: G4 Bb4
+  m218 325.75: F4 A4
+  m218 326: E4 G4
+  m218 326.25: D4 F4
+  m218 326.5: C#4 E4
+  m218 326.75: E4 G4
+  m219 327: Bb3
+  m219 327.25: A3   (last onset heard by the judging point)

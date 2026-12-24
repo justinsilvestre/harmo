@@ -1,0 +1,45 @@
+F018: piano-sonatas-mozart-wolfgang-amadeus-k333-3, measure 85, time 339.875 (quarter notes from the start)
+judging point: time 347.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio6 | Eb: viio6
+chord to judge: Bb M 64 (B-flat major triad, second inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k333-3 around 339.875
+--- expert (main)
+m84       332.00   Eb: I64 [EbM]
+m84       334.00   Eb: viio6/V [Ad]
+m85       337.00   Eb: V+6/IV [Eba]
+m85       338.00   Eb: IV [AbM]
+m85       339.00   Eb: viio6 [Dd]
+--- expert (DT)
+m84       332.00   Eb: I64 [EbM]
+m84       334.00   Eb: viio6/V [Ad]
+m85       336.00   Eb: I6 [EbM]
+m85       338.00   Eb: IV [AbM]
+m85       339.00   Eb: viio6 [Dd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m84 332: Bb3 Eb4 G4
+  m84 333: Bb2
+  m84 333.5: G4 [Bb2]
+  m84 334: Bb4
+  m84 334.5: A4
+  m84 335: C4 Eb4
+  m84 335.5: A4 [C4 Eb4]
+  m85 336: C5
+  m85 336.5: Bb4
+  m85 337: G3 Eb4
+  m85 337.5: B4 [G3 Eb4]
+  m85 338: Ab3 Eb4 D5
+  m85 338.5: C5 [Ab3 Eb4]
+  m85 339: F3 Ab3 Eb5
+  m85 339.5: D5 [F3 Ab3]   <== the moment, at time 339.875, while these notes sound
+  m86 340: G3 Bb3 F5
+  m86 340.5: Eb5 [G3 Bb3]
+  m86 341: G3 Bb3 F5
+  m86 341.5: E5 [G3 Bb3]
+  m86 342: F3 Ab3 Bb3 G5
+  m86 342.5: F5 [F3 Ab3 Bb3]
+  m86 343: Eb3 G3 Bb3 Ab5
+  m86 343.5: G5 [Eb3 G3 Bb3]
+  m87 344: D3 F3 Bb3 Bb5
+  m87 344.5: Ab5 [D3 F3 Bb3]
+  m87 347.5: F5   (last onset heard by the judging point)

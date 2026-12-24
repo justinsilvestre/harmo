@@ -1,0 +1,100 @@
+[
+ {
+  "name": "H001",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The notes are A2 C4 F#4 A4: no D sounds at the moment, and the C4 struck there does not belong to a D major triad."
+ },
+ {
+  "name": "H021",
+  "verdict": "doubtful",
+  "relation": "root left out",
+  "confidence": "medium",
+  "reason": "B, D and F sound at the moment over the bass B, but G3 completes the same accompaniment figure on every beat, so most would hear G7 over B."
+ },
+ {
+  "name": "H024",
+  "verdict": "wrong",
+  "relation": "root left out",
+  "confidence": "high",
+  "reason": "Bb4 is struck in the chord Ab2 F4 Bb4 D5 at the moment itself and throughout the bar, so the harmony is Bb7 over Ab, not a D diminished triad."
+ },
+ {
+  "name": "H009",
+  "verdict": "wrong",
+  "relation": "root added, different bass",
+  "confidence": "high",
+  "reason": "Only G#3 D4 B4 sound over the held A2; E belongs to the surrounding A minor chords, not to this one, and is never its bass."
+ },
+ {
+  "name": "H039",
+  "verdict": "plausible",
+  "relation": "root added, seventh chord",
+  "confidence": "high",
+  "reason": "F4 is held in the lowest part under A4 C5 Eb6 and was struck with them on the preceding beats, so all four notes of F7 in root position sound."
+ },
+ {
+  "name": "H036",
+  "verdict": "wrong",
+  "relation": "root left out, different bass",
+  "confidence": "medium",
+  "reason": "G3 begins the broken figure G3 F4 D4 F4 and is its bass; F4 is an inner note of the figure, and A5 rather than B sounds above it at the moment."
+ },
+ {
+  "name": "H033",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The notes are A2 C4 F#4 C5: there is no D, and the doubled C does not belong to a D major triad."
+ },
+ {
+  "name": "H012",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "C#4 E4 G#5 sound at the moment, none of them in D# F# A; they pass between chords of B7, whose root B3 frames the bar."
+ },
+ {
+  "name": "H010",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "C#3 E5 G5 sound at the moment; A5 sounded only on the downbeat, while G5 is struck twice and stays over the held C#3, so a plain A major triad does not fit."
+ },
+ {
+  "name": "H028",
+  "verdict": "wrong",
+  "relation": "root left out",
+  "confidence": "high",
+  "reason": "A3 and A5 recur through the whole bar over C#3 and E3, so the root A is plainly in the harmony, which is A7 over C#."
+ },
+ {
+  "name": "H029",
+  "verdict": "doubtful",
+  "relation": "another inversion, seventh left out",
+  "confidence": "medium",
+  "reason": "Only C5 sounds at the moment, but it is an upper note over the bar's chord G3 Bb3 E4, whose bass is G and which includes the seventh Bb."
+ },
+ {
+  "name": "H038",
+  "verdict": "plausible",
+  "relation": "root added",
+  "confidence": "medium",
+  "reason": "B#4 and D#5 sound at the moment over a bar begun on B#3, with G#4 just before and G#3 just after; F# is absent through the middle of the bar."
+ },
+ {
+  "name": "H023",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "A5 is only a passing sixteenth between G5 and B5 in the scale, while G sounds as G3, G4 and G5 in the bar; the harmony is G7, not B half-diminished."
+ },
+ {
+  "name": "H035",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "Only Bb4 and G5 sound, an upper pair above the C2 that opened the bar; there is no E at the moment and Bb4 is not the bass of the harmony."
+ }
+]

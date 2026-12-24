@@ -1,0 +1,101 @@
+D026: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 241, time 723.875 (quarter notes from the start)
+judging point: time 731.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V7/III
+chord to judge: C M (C major triad, root position)
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 723.875
+--- expert (main)
+m239      716.00   d: V7 [AMm7]
+m240      719.00   d: i [Dm]
+m240      721.00   d: iv [Gm]
+m241      722.00   d: V7/III [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m239 716: C#4 G4
+  m239 716.25: A4
+  m239 716.5: C#4 E4
+  m239 716.75: A4
+  m239 717: C#4 A4
+  m239 717.25: A4
+  m239 717.5: A3 G4
+  m239 717.75: A4
+  m239 718: B3 F4
+  m239 718.25: A4
+  m239 718.5: C#4 E4
+  m239 718.75: A4
+  m240 719: D4 F4
+  m240 719.25: A4
+  m240 719.5: D4
+  m240 719.667: F4
+  m240 719.833: A4
+  m240 720: F4
+  m240 720.167: A4
+  m240 720.333: D5
+  m240 720.5: A4
+  m240 720.667: D5
+  m240 720.833: F5
+  m240 721: Bb4
+  m240 721.167: D5
+  m240 721.333: G5
+  m240 721.5: G4
+  m240 721.667: D5
+  m240 721.833: Bb5
+  m241 722: E4
+  m241 722.167: C5
+  m241 722.333: Bb5
+  m241 722.5: C4
+  m241 722.667: E4
+  m241 722.833: G4
+  m241 723: E4
+  m241 723.167: G4
+  m241 723.333: C5
+  m241 723.5: G4
+  m241 723.667: C5
+  m241 723.833: E5   <== the moment, at time 723.875, while these notes sound
+  m241 724: A4
+  m241 724.167: C5
+  m241 724.333: F5
+  m241 724.5: F4
+  m241 724.667: C5
+  m241 724.833: A5
+  m242 725: D4
+  m242 725.167: Bb4
+  m242 725.333: A5
+  m242 725.5: Bb3
+  m242 725.667: D4
+  m242 725.833: F4
+  m242 726: D4
+  m242 726.167: F4
+  m242 726.333: Bb4
+  m242 726.5: F4
+  m242 726.667: Bb4
+  m242 726.833: D5
+  m242 727: G4
+  m242 727.167: Bb4
+  m242 727.333: Eb5
+  m242 727.5: Eb4
+  m242 727.667: Bb4
+  m242 727.833: G5
+  m243 728: E4
+  m243 728.167: C#5
+  m243 728.333: Bb5
+  m243 728.5: F4
+  m243 728.667: D5
+  m243 728.833: A5
+  m243 729: G4
+  m243 729.167: E5
+  m243 729.333: G5
+  m243 729.5: G#4
+  m243 729.667: D5
+  m243 729.833: F5
+  m243 730: A4
+  m243 730.167: D5
+  m243 730.333: E5
+  m243 730.5: A4
+  m243 730.667: C#5
+  m243 730.833: E5
+  m244 731: D4
+  m244 731.167: A5
+  m244 731.333: G5
+  m244 731.5: F5
+  m244 731.667: F5
+  m244 731.833: E5   (last onset heard by the judging point)

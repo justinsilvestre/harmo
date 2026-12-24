@@ -44,6 +44,7 @@ fn judge(
         sounding: vec![0; labels.len()],
         lowest: vec![None; labels.len()],
         lowest_midi: vec![[u8::MAX; 12]; labels.len()],
+        rising: vec![0; labels.len()],
     };
     let equivalents = ExpertEquivalents::new(&labels, &sounds);
     let judging = Judging {

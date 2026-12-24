@@ -1,0 +1,84 @@
+F032: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-03-die-rose-die-lilie, measure 16, time 31.25 (quarter notes from the start)
+judging point: time 39.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V
+chord to judge: A Mm7 7 (A dominant seventh, root position)
+
+=== openscore-liedercorpus-schumann-robert-dichterliebe-op-48-03-die-rose-die-lilie around 31.25
+--- expert (main)
+m12        23.25   G: I [GM]
+m12        23.75   D: IV2 [GMM7]
+m13        24.25   D: viiø65 [C#dm7]
+m13        24.75   D: IV64 [GM]
+m13        25.25   D: viiø7 [C#dm7]
+m13        25.75   D: viiø65 [C#dm7]
+m14        26.25   D: ii [Em]
+m14        27.25   D: vi7 [Bmm7]
+m14        27.75   D: I [DM]
+m15        28.25   D: ii7 [Emm7]
+m15        28.75   D: ii2 [Emm7]
+m15        29.25   D: V65 [AMm7]
+m15        29.75   D: I [DM]
+m16        30.25   D: IV [GM]
+m16        31.25   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 23.25: G3 C5
+  m12 23.5: D4 G4 B4 [G3]
+  m12 23.75: F#3 B4
+  m12 24: D4 G4 B4 [F#3]
+  m13 24.25: E3 B4
+  m13 24.5: C#4 G4 B4 [E3 B4]
+  m13 24.75: D3 B4
+  m13 25: D4 G4 B4 [D3]
+  m13 25.25: C#3 B4
+  m13 25.5: E4 G4 B4 E5 [C#3]
+  m13 25.75: E3 E5
+  m13 26: C#4 G4 B4 E5 [E3]
+  m14 26.25: F#3 E5
+  m14 26.5: C#4 F#4 A4 [F#3]
+  m14 26.75: F#2 A4
+  m14 27: C#4 E4 A4 [F#2]
+  m14 27.25: B2 A4
+  m14 27.5: D4 F#4 A4 [B2 A4]
+  m14 27.75: D3 D5
+  m14 28: D4 F#4 A4 D5 [D3]
+  m15 28.25: E3 G4
+  m15 28.5: D4 E4 G4 [E3 G4]
+  m15 28.75: D3 B4
+  m15 29: B3 E4 G4 B4 [D3]
+  m15 29.25: C#3 A4
+  m15 29.5: A3 E4 G4 [C#3]
+  m15 29.75: D3 F#4
+  m15 30: A3 D4 F#4 [D3]
+  m16 30.25: G2 B4
+  m16 30.5: B3 D4 E4 [G2 B4]
+  m16 31.25: A2 G3 C#4 [E4 B4]   <== the moment
+  m16 32: A4 [A2 G3 C#4 E4]
+  m17 32.25: D2 D4
+  m17 32.5: F#3 D4 [D2 D4]
+  m17 32.75: F#2 [D2]
+  m17 33: A3 C#4 [D2 F#2]
+  m17 33.25: G2 [D2]
+  m17 33.5: G3 B3 [D2 G2]
+  m17 33.75: A2 [D2]
+  m17 34: G3 C#4 [D2 A2]
+  m18 34.25: D2
+  m18 34.5: F#3 D4 [D2]
+  m18 34.75: F#2 [D2]
+  m18 35: A3 C#4 [D2 F#2]
+  m18 35.25: G2 [D2]
+  m18 35.5: G3 B3 [D2 G2]
+  m18 35.75: A2 [D2]
+  m18 36: G3 C#4 [D2 A2]
+  m19 36.25: D2
+  m19 36.5: F#3 D4 [D2]
+  m19 36.75: A2 [D2]
+  m19 37: G3 B3 [D2 A2]
+  m19 37.25: D2 [A2]
+  m19 37.5: F#3 D4 [D2 A2]
+  m19 37.75: A2 [D2]
+  m19 38: G3 B3 [D2 A2]
+  m20 38.25: D2 [A2]
+  m20 38.5: F#3 D4 [D2 A2]
+  m20 38.75: A2 [D2]
+  m20 39: G3 B3 [D2 A2]
+  m20 39.25: D2 [A2]   (last onset heard by the judging point)

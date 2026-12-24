@@ -1,5 +1,6 @@
 """Counts the judges' verdicts on the readings offered after the first, by their verdict group, and derives the weight
-of a poor reading against an acceptable one for the earned rule (docs/measures.md, "Keeping a change").
+of a poor reading against an acceptable one for the earned rule, by which the
+bench excused a rise in doubtful readings until that rule was dropped. The samples stand as evidence.
 
 A reading's worth to a listener is taken as +1 where judged plausible ("same" or "another hearing"), -1 where judged
 wrong, and 0 where judged "less usual" or, for keys and chords offered by layer, "doubtful"; places whose expert label was judged questionable are left out. The worth of

@@ -1,0 +1,78 @@
+D093: piano-sonatas-mozart-wolfgang-amadeus-k284-2, measure 49, time 144.5 (quarter notes from the start)
+judging point: time 152.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f#: viio43/iv | f#: viio43/IV
+chord to judge: F# Mm7 2 (F-sharp dominant seventh, 2)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k284-2 around 144.5
+--- expert (main)
+m46       137.00   A: I [AM]
+m47       138.00   f#: i [F#m]
+m48       141.00   f#: V65 [C#Mm7]
+m49       144.00   f#: viio43/iv [A#dd7]
+--- expert (DT)
+m47       138.00   f#: i [F#m]
+m48       141.00   f#: V65 [C#Mm7]
+m49       144.00   f#: viio43/IV [A#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m46 136.5: E3 [D4 G#4]
+  m46 137: A2 C#4 A4
+  m46 137.5: E#4 [A2]
+  m47 138: F#3 F#4
+  m47 138.25: C#4 [F#4]
+  m47 138.5: A3 [F#4]
+  m47 138.75: C#4 [F#4]
+  m47 139: F#3
+  m47 139.25: C#4 C#5
+  m47 139.5: A3 C#5
+  m47 139.75: C#4 C#5
+  m47 140: F#3 C#5
+  m47 140.25: C#4 C#5
+  m47 140.5: A3 C#5
+  m47 140.75: C#4 C#5
+  m48 141: E#3 C#5
+  m48 141.25: B3 [C#5]
+  m48 141.5: G#3 [C#5]
+  m48 141.75: B3 [C#5]
+  m48 142: E#3
+  m48 142.25: B3 C#5
+  m48 142.5: G#3 C#5
+  m48 142.75: B3 C#5
+  m48 143: E#3 C#5
+  m48 143.25: B3 C#5
+  m48 143.5: G#3 C#5
+  m48 143.75: B3 C#5
+  m49 144: E3 C#5
+  m49 144.25: A#3 [C#5]
+  m49 144.5: G3 [C#5]   <== the moment
+  m49 144.75: A#3 [C#5]
+  m49 145: E3
+  m49 145.25: A#3 C#5
+  m49 145.5: G3 C#5
+  m49 145.75: A#3 C#5
+  m49 146: E3 C#5
+  m49 146.25: A#3 C#5
+  m49 146.5: G3 C#5
+  m49 146.75: A#3 C#5
+  m50 147: D#3 F#5
+  m50 147.25: B3 [F#5]
+  m50 147.5: F#3 [F#5]
+  m50 147.75: B3 D#5
+  m50 148: D#3 B4
+  m50 148.25: B3 [B4]
+  m50 148.5: F#3 [B4]
+  m50 148.75: B3 [B4]
+  m50 149: D#3
+  m50 149.25: B3
+  m50 149.5: F#3
+  m50 149.75: B3
+  m51 150: D3 A5
+  m51 150.25: B#3 [A5]
+  m51 150.5: F#3 [A5]
+  m51 150.75: B#3 F#5
+  m51 151: D3 B#4
+  m51 151.25: B#3 [B#4]
+  m51 151.5: F#3 [B#4]
+  m51 151.75: B#3 [B#4]
+  m51 152: D3
+  m51 152.25: A3
+  m51 152.5: F#3 B#4   (last onset heard by the judging point)

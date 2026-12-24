@@ -1,0 +1,51 @@
+G024: variations-and-grounds-beethoven-ludwig-van-woo-63, measure 117, time 465.875 (quarter notes from the start)
+judging point: time 473.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: I6/III
+chord to judge: III65 in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-63 around 465.875
+--- expert (main)
+m116      460.00   c: i [Cm]
+m117      464.00   c: I6/III [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m115 458: B3 D4 G5
+  m115 458.333: Ab5 [B3 D4]
+  m115 458.667: F5 [B3 D4]
+  m115 459: G4 Eb5
+  m115 459.333: F5 [G4]
+  m115 459.667: D5 [G4]
+  m116 460: C4 Eb4 C5
+  m116 461: G4 C5
+  m116 461.75: C5 [G4]
+  m116 462: C4 Eb4 C5
+  m116 463: G4 [C5]
+  m117 464: G3 Bb3 Bb4
+  m117 464.333: Eb5 [G3 Bb3]
+  m117 464.667: D5 [G3 Bb3]
+  m117 465: Eb4 Eb5
+  m117 465.333: D5 [Eb4]
+  m117 465.667: Eb5 [Eb4]   <== the moment, at time 465.875, while these notes sound
+  m117 466: Ab3 Bb3 D5
+  m117 466.333: Bb5 [Ab3 Bb3]
+  m117 466.667: A5 [Ab3 Bb3]
+  m117 467: D4 Bb5
+  m117 467.333: A5 [D4]
+  m117 467.667: Bb5 [D4]
+  m118 468: G3 Bb3 Bb4
+  m118 468.333: Eb5 [G3 Bb3]
+  m118 468.667: D5 [G3 Bb3]
+  m118 469: Eb4 Eb5
+  m118 469.333: D5 [Eb4]
+  m118 469.667: Eb5 [Eb4]
+  m118 470: Ab3 Bb3 D5
+  m118 470.333: Bb5 [Ab3 Bb3]
+  m118 470.667: A5 [Ab3 Bb3]
+  m118 471: D4 Bb5
+  m118 471.333: A5 [D4]
+  m118 471.667: Bb5 [D4]
+  m119 472: G3 Bb3 Eb4 Bb5
+  m119 472.333: Bb5 [G3 Bb3 Eb4]
+  m119 472.667: B5 [G3 Bb3 Eb4]
+  m119 473: Ab3 C4 F4 C6
+  m119 473.333: Ab5 [Ab3 C4 F4]
+  m119 473.667: F5 [Ab3 C4 F4]   (last onset heard by the judging point)

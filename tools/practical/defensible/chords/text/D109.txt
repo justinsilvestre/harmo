@@ -1,0 +1,117 @@
+D109: variations-and-grounds-beethoven-ludwig-van-op34, measure 117, time 320.375 (quarter notes from the start)
+judging point: time 328.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio7/V | c: viio7/V
+chord to judge: D Mm7 65 (D dominant seventh, first inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-op34 around 320.375
+--- expert (main)
+m114      312.50   c: i [Cm]
+m114      313.50   c: iv [Fm]
+m114      314.25   c: i [Cm]
+m115      314.50   c: V [GM]
+m115      315.00   c: i [Cm]
+m117      318.50   c: viio7 [Bdd7]
+m117      319.50   c: i [Cm]
+m117      320.00   c: viio7/V [F#dd7]
+--- expert (B)
+m114      312.50   c: i [Cm]
+m114      313.50   c: iv [Fm]
+m114      314.25   c: i [Cm]
+m115      314.50   c: V [GM]
+m115      315.00   c: i [Cm]
+m116      318.00   c: viio7 [Bdd7]
+m116      318.38   c: i [Cm]
+m117      318.50   c: viio7 [Bdd7]
+m117      319.50   c: i [Cm]
+m117      320.00   c: viio7/V [F#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m113 312.375: C4 C5
+  m114 312.5: Eb4 Eb5
+  m114 312.625: C4 C5
+  m114 312.75: G4 G5
+  m114 312.875: Eb4 Eb5
+  m114 313: C4 C5
+  m114 313.125: Eb4 Eb5
+  m114 313.25: G3 G4
+  m114 313.375: C4 C5
+  m114 313.5: F3 Ab4
+  m114 313.625: Ab3 F4
+  m114 313.75: Eb3 G4
+  m114 313.875: G3 Eb4
+  m114 314: D3 F4
+  m114 314.125: F3 D4
+  m114 314.25: C3 Eb4
+  m114 314.375: Eb3 C4
+  m115 314.5: G2 A3 C4 Eb4
+  m115 314.625: F#3 [G2 A3 C4 Eb4]
+  m115 314.75: G3 [G2 A3 C4 Eb4]
+  m115 314.875: F#3 [G2 A3 C4 Eb4]
+  m115 315: G3 [G2 A3 C4 Eb4]
+  m115 315.125: F#3 [G2 A3 C4 Eb4]
+  m115 315.25: G3 [G2 A3 C4 Eb4]
+  m115 315.375: F#3 [G2 A3 C4 Eb4]
+  m115 315.5: G3 B3 D4 [G2]
+  m115 315.75: G1 G2 G4 G5
+  m115 316: C3 Eb3 G3
+  m115 316.375: C3 Eb3 G3
+  m116 316.5: C3 Eb3 G3
+  m116 317: C2 [C3 Eb3 G3]
+  m116 317.375: C2 [C3 Eb3 G3]
+  m116 317.5: C2 [C3 Eb3 G3]
+  m116 318: B2 D3 F3 Ab3
+  m116 318.375: C3 Eb3 G3
+  m117 318.5: D3 F3 Ab3 B3
+  m117 319: C2 [D3 F3 Ab3 B3]
+  m117 319.375: C2 [D3 F3 Ab3 B3]
+  m117 319.5: C2 Eb3 G3 C4
+  m117 320: F#1 F#2 Eb3 A3 C4   <== the moment, at time 320.375, while these notes sound
+  m118 320.5: G1 G2 Eb3 G3 C4
+  m118 320.75: G4 G5
+  m118 320.875: Eb4 Eb5
+  m118 321: C4 C5
+  m118 321.125: Eb4 Eb5
+  m118 321.25: G3 G4
+  m118 321.375: C4 C5
+  m118 321.5: Eb3 Eb4
+  m118 321.625: G3 G4
+  m118 321.75: C3 C4
+  m118 321.875: Eb3 Eb4
+  m118 322: G2 G3
+  m118 322.25: G2 B2 D3 G3 B4 D5 F5 G5 B5
+  m119 322.5: C3 Eb3 G3 C4 C5 Eb5 G5 C6
+  m119 323: C2 Eb2 G2 C3 C4 Eb4 G4 C5
+  m119 323.5: C2 C3
+  m119 324: G4
+  m119 324.375: G4
+  m120 324.5: F1 C4 F4 Ab4
+  m120 324.625: F2 [C4 F4 Ab4]
+  m120 324.75: Ab1 [C4 F4 Ab4]
+  m120 324.875: Ab2 [C4 F4 Ab4]
+  m120 325: C2 [C4 F4 Ab4]
+  m120 325.125: C3 [C4 F4 Ab4]
+  m120 325.25: F2 C4 Ab4 B4
+  m120 325.375: F3 [C4 Ab4 B4]
+  m120 325.5: Ab2 F4 [C4 B4]
+  m120 325.625: Ab3 [C4 F4 B4]
+  m120 325.75: F2 C4 Ab4 C5
+  m120 325.875: F3 [C4 Ab4 C5]
+  m120 326: Ab2 F4 [C4 C5]
+  m120 326.125: Ab3 [C4 F4 C5]
+  m120 326.25: F2 C4 F4 Ab4
+  m120 326.375: F3 [C4 F4 Ab4]
+  m121 326.5: C2 C4 Eb4 G4
+  m121 326.625: C3 [C4 Eb4 G4]
+  m121 326.75: D2 B3 F4 G4 B4
+  m121 326.875: D3 [B3 F4 G4 B4]
+  m121 327: Eb2 C4 G4 C5
+  m121 327.125: Eb3 [C4 G4 C5]
+  m121 327.25: B1 D4 G4 D5
+  m121 327.375: B2 [D4 G4 D5]
+  m121 327.5: C2 Eb4 G4 Eb5
+  m121 327.625: C3 [Eb4 G4 Eb5]
+  m121 327.75: A1 F#4 C5 D5 F#5
+  m121 327.875: A2 [F#4 C5 D5 F#5]
+  m121 328: Bb1 G4 D5 G5
+  m121 328.125: Bb2 [G4 D5 G5]
+  m121 328.25: A1 G4 C#5 G5
+  m121 328.375: A2 [G4 C#5 G5]   (last onset heard by the judging point)

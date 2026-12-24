@@ -1,0 +1,28 @@
+J018: early-choral-monteverdi-claudio-madrigals-book-5-02, measure 38, time 149.625 (quarter notes from the start)
+judging point: time 157.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V6
+chord to judge: B d (B diminished triad, root position)
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-02 around 149.625
+--- expert (main)
+m36       143.00   C: ii6 [Dm]
+m37       144.00   C: V [GM]
+m38       148.00   C: vi [Am]
+m38       149.00   C: V6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 142: D5 [D3 D4 F#4]
+  m36 143: E3 G4 [D4 D5]
+  m36 143.5: F3 A4 [D4 D5]
+  m37 144: G3 D4 B4 D5
+  m37 145: E5 [G3 D4 B4]
+  m37 145.5: F5 [G3 D4 B4]
+  m37 146: G5 [G3 D4 B4]
+  m38 148: A3 C4 C5 E5
+  m38 149: B3 D4 B4 D5   <== the moment, at time 149.625, while these notes sound
+  m38 150: C4 E4 A4 C5
+  m38 151: A3 E4 A4 C5
+  m39 152: G3 G4 B4 D5
+  m39 153: G3 D4 G4 B4
+  m39 154.5: G3 D4 G4 B4
+  m39 155: F3 D4 A4
+  m40 156: E3 G3 G4 B4   (last onset heard by the judging point)

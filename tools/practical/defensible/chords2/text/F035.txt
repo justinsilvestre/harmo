@@ -1,0 +1,65 @@
+F035: variations-and-grounds-mozart-wolfgang-amadeus-k179, measure 94, time 279.25 (quarter notes from the start)
+judging point: time 287.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio6 | C: viio6
+chord to judge: G Mm7 43 (G dominant seventh, second inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k179 around 279.25
+--- expert (main)
+m92       273.00   C: V [GM]
+m93       276.00   C: I [CM]
+m93       278.00   C: I6 [CM]
+m94       279.00   C: viio6 [Bd]
+--- expert (B)
+m92       273.00   C: V [GM]
+m93       276.00   C: I [CM]
+m93       278.00   C: I6 [CM]
+m94       279.00   C: viio6 [Bd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m91 271.333: C#4 [G3 G4 F5]
+  m91 271.667: D4 [G3 G4 F5]
+  m91 272: C4 E5 [G3 G4]
+  m91 272.333: B3 [G3 G4 E5]
+  m91 272.667: C4 [G3 G4 E5]
+  m92 273: G3 B3 G4 E5
+  m92 273.333: C#5 [G3 B3 G4]
+  m92 273.667: D5 [G3 B3 G4]
+  m92 274: C5
+  m92 274.333: A#4
+  m92 274.667: B4
+  m92 275: A4
+  m92 275.333: F#4
+  m92 275.667: G4
+  m93 276: C3 G5
+  m93 276.333: E5 [C3]
+  m93 276.667: F5 [C3]
+  m93 277: G5
+  m93 277.333: A5
+  m93 277.667: B5
+  m93 278: E3 C4 C6
+  m93 278.333: G5 [E3 C4]
+  m93 278.667: E5 [E3 C4]
+  m94 279: D3 F5 [C4]   <== the moment, at time 279.25, while these notes sound
+  m94 279.333: D5 [D3 C4]
+  m94 279.667: E5 [D3 C4]
+  m94 280: B3 F5 [D3]
+  m94 280.333: D5 [D3 B3]
+  m94 280.667: C5 [D3 B3]
+  m94 281: G3 F4 B4
+  m94 281.333: A4 [G3 F4]
+  m94 281.667: G4 [G3 F4]
+  m95 282: E4 C5
+  m95 282.333: G4 [E4]
+  m95 282.667: E5 [E4]
+  m95 283: B3 D5
+  m95 283.333: G4 [B3]
+  m95 283.667: F5 [B3]
+  m95 284: C4 E5
+  m95 284.333: G4 [C4]
+  m95 284.667: G5 [C4]
+  m96 285: G5
+  m96 285.333: F5
+  m96 285.667: E5
+  m96 286: G2 G3 F5
+  m96 286.333: D5 [G2 G3]
+  m96 286.667: C5 [G2 G3]
+  m96 287: F2 F3 B4   (last onset heard by the judging point)

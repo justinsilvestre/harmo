@@ -1,0 +1,723 @@
+[
+ {
+  "name": "E001",
+  "piece": "early-choral-bach-johann-sebastian-chorales-072",
+  "time": 17.75,
+  "measure": "5",
+  "judging_point": 25.75,
+  "experts": [
+   "Bb: viio6",
+   "Bb: viio6"
+  ],
+  "chord": "V43 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E002",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 840.75,
+  "measure": "281",
+  "judging_point": 848.75,
+  "experts": [
+   "C: V65",
+   "C: V43"
+  ],
+  "chord": "viiø65 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "E003",
+  "piece": "openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur",
+  "time": 67.625,
+  "measure": "23",
+  "judging_point": 75.625,
+  "experts": [
+   "B: vi6"
+  ],
+  "chord": "vi43 in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "E004",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+  "time": 329.75,
+  "measure": "110",
+  "judging_point": 337.75,
+  "experts": [
+   "C: V/ii",
+   "C: V/ii"
+  ],
+  "chord": "V7/ii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "E005",
+  "piece": "quartets-haydn-franz-joseph-op20-no4-4",
+  "time": 149.125,
+  "measure": "38",
+  "judging_point": 157.125,
+  "experts": [
+   "A: ii6"
+  ],
+  "chord": "ii43 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "E006",
+  "piece": "variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne",
+  "time": 445.0,
+  "measure": "148",
+  "judging_point": 453.0,
+  "experts": [
+   "D: V2/V"
+  ],
+  "chord": "viiø43/V in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E007",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "time": 919.375,
+  "measure": "233",
+  "judging_point": 927.375,
+  "experts": [
+   "D: V",
+   "D: V"
+  ],
+  "chord": "V7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E008",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+  "time": 512.625,
+  "measure": "171",
+  "judging_point": 520.625,
+  "experts": [
+   "c: V2/IV",
+   "c: V2/IV"
+  ],
+  "chord": "viio64/iv in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "E009",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-1",
+  "time": 75.0,
+  "measure": "38",
+  "judging_point": 83.0,
+  "experts": [
+   "F: viio",
+   "F: viio"
+  ],
+  "chord": "V65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "E010",
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume",
+  "time": 58.75,
+  "measure": "15",
+  "judging_point": 66.75,
+  "experts": [
+   "Ab: V7"
+  ],
+  "chord": "viio in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E011",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-5-bergeslust",
+  "time": 215.125,
+  "measure": "73",
+  "judging_point": 223.125,
+  "experts": [],
+  "chord": "I7 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "E012",
+  "piece": "quartets-beethoven-ludwig-van-op132-1",
+  "time": 637.875,
+  "measure": "160",
+  "judging_point": 645.875,
+  "experts": [
+   "C: V7"
+  ],
+  "chord": "viiø7 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "E013",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 626.5,
+  "measure": "157",
+  "judging_point": 634.5,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "I65 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E014",
+  "piece": "openscore-liedercorpus-schumann-clara-die-gute-nacht",
+  "time": 69.0,
+  "measure": "23",
+  "judging_point": 77.0,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "I7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E015",
+  "piece": "early-choral-bach-johann-sebastian-chorales-258",
+  "time": 12.125,
+  "measure": "3",
+  "judging_point": 20.125,
+  "experts": [
+   "G: V7"
+  ],
+  "chord": "viio6 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "E016",
+  "piece": "early-choral-bach-johann-sebastian-chorales-343",
+  "time": 58.125,
+  "measure": "20",
+  "judging_point": 66.125,
+  "experts": [
+   "D: IV"
+  ],
+  "chord": "IV7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E017",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op078-1",
+  "time": 297.625,
+  "measure": "77",
+  "judging_point": 305.625,
+  "experts": [
+   "g#: V2"
+  ],
+  "chord": "viio64 in g# (G-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "E018",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no2-1",
+  "time": 540.0,
+  "measure": "136",
+  "judging_point": 548.0,
+  "experts": [
+   "d: VI6"
+  ],
+  "chord": "VI2 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "E019",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-6-too-late-for-love",
+  "time": 191.5,
+  "measure": "56",
+  "judging_point": 199.5,
+  "experts": [
+   "g: iio"
+  ],
+  "chord": "iiø2 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "E020",
+  "piece": "quartets-beethoven-ludwig-van-op131-4",
+  "time": 397.75,
+  "measure": "132",
+  "judging_point": 405.75,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "I7 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "E021",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-1-nach-suden",
+  "time": 101.625,
+  "measure": "17",
+  "judging_point": 109.625,
+  "experts": [
+   "E: V43"
+  ],
+  "chord": "viio6 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "E022",
+  "piece": "quartets-beethoven-ludwig-van-op131-5",
+  "time": 1913.5,
+  "measure": "478",
+  "judging_point": 1921.5,
+  "experts": [
+   "E: V65/V"
+  ],
+  "chord": "viio/V in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "E023",
+  "piece": "quartets-beethoven-ludwig-van-op130-1",
+  "time": 800.875,
+  "measure": "207",
+  "judging_point": 808.875,
+  "experts": [
+   "Bb: V64"
+  ],
+  "chord": "viio6 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E024",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-09",
+  "time": 102.0,
+  "measure": "18",
+  "judging_point": 110.0,
+  "experts": [
+   "E: I"
+  ],
+  "chord": "I7 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "E025",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 1123.625,
+  "measure": "483",
+  "judging_point": 1131.625,
+  "experts": [
+   "A: I6",
+   "A: I6"
+  ],
+  "chord": "I65 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "E026",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-2",
+  "time": 129.375,
+  "measure": "32",
+  "judging_point": 137.375,
+  "experts": [
+   "Ab: V43",
+   "Ab: V43"
+  ],
+  "chord": "viio6 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E027",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-10-die-veilchen",
+  "time": 13.125,
+  "measure": "7",
+  "judging_point": 21.125,
+  "experts": [
+   "G: V65/V"
+  ],
+  "chord": "viiø7/V in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "E028",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-4",
+  "time": 359.375,
+  "measure": "180",
+  "judging_point": 367.375,
+  "experts": [
+   "F: V2"
+  ],
+  "chord": "viio64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "E029",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 147.75,
+  "measure": "50",
+  "judging_point": 155.75,
+  "experts": [
+   "Bb: V65"
+  ],
+  "chord": "viio in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E030",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-2",
+  "time": 152.875,
+  "measure": "39",
+  "judging_point": 160.875,
+  "experts": [
+   "B: IV"
+  ],
+  "chord": "IV7 in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "E031",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 142.875,
+  "measure": "36",
+  "judging_point": 150.875,
+  "experts": [
+   "F: ii6",
+   "F: ii6"
+  ],
+  "chord": "ii65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "E032",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+  "time": 190.0,
+  "measure": "63",
+  "judging_point": 198.0,
+  "experts": [
+   "A: V7",
+   "A: V7"
+  ],
+  "chord": "viio6 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "E033",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-19",
+  "time": 30.125,
+  "measure": "8",
+  "judging_point": 38.125,
+  "experts": [
+   "G: V6"
+  ],
+  "chord": "V65 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "E034",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-1",
+  "time": 267.875,
+  "measure": "67",
+  "judging_point": 275.875,
+  "experts": [
+   "D: viio6",
+   "G: viio6/V"
+  ],
+  "chord": "V43 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E035",
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume",
+  "time": 83.0,
+  "measure": "21",
+  "judging_point": 91.0,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "I65 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "E036",
+  "piece": "quartets-beethoven-ludwig-van-op074-2",
+  "time": 76.0,
+  "measure": "51",
+  "judging_point": 84.0,
+  "experts": [
+   "ab: V2"
+  ],
+  "chord": "viiø2 in ab (A-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "E037",
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "time": 560.875,
+  "measure": "135",
+  "judging_point": 568.875,
+  "experts": [
+   "g: V65"
+  ],
+  "chord": "viio in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "E038",
+  "piece": "early-choral-bach-johann-sebastian-chorales-058",
+  "time": 45.625,
+  "measure": "13",
+  "judging_point": 53.625,
+  "experts": [
+   "D: V65/V",
+   "D: V65/V"
+  ],
+  "chord": "viio/V in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E039",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 1060.625,
+  "measure": "266",
+  "judging_point": 1068.625,
+  "experts": [
+   "D: I64"
+  ],
+  "chord": "I43 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E040",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-2",
+  "time": 88.25,
+  "measure": "23",
+  "judging_point": 96.25,
+  "experts": [
+   "c: i",
+   "c: i"
+  ],
+  "chord": "i7 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "E041",
+  "piece": "openscore-liedercorpus-schumann-robert-frauenliebe-und-leben-op-42-1-seit-ich-ihn-gesehen",
+  "time": 83.25,
+  "measure": "28",
+  "judging_point": 91.25,
+  "experts": [
+   "Bb: V6"
+  ],
+  "chord": "viiø7 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E042",
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "time": 597.875,
+  "measure": "149",
+  "judging_point": 605.875,
+  "experts": [
+   "Bb: V43"
+  ],
+  "chord": "viio64 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E043",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+  "time": 221.125,
+  "measure": "74",
+  "judging_point": 229.125,
+  "experts": [
+   "C: V7",
+   "C: V7"
+  ],
+  "chord": "viio in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "E044",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 465.125,
+  "measure": "117",
+  "judging_point": 473.125,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "I7 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E045",
+  "piece": "quartets-beethoven-ludwig-van-op127-4",
+  "time": 369.375,
+  "measure": "93",
+  "judging_point": 377.375,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "I7 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E046",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "time": 238.75,
+  "measure": "80",
+  "judging_point": 246.75,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "viio in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E047",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-12-heymdal-aus-ariels-offenbarungen",
+  "time": 16.5,
+  "measure": "6",
+  "judging_point": 24.5,
+  "experts": [
+   "D: V7"
+  ],
+  "chord": "viio in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E048",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k354",
+  "time": 126.375,
+  "measure": "64",
+  "judging_point": 134.375,
+  "experts": [
+   "Eb: I6",
+   "Eb: I6"
+  ],
+  "chord": "I65 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "E049",
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "time": 873.5,
+  "measure": "218",
+  "judging_point": 881.5,
+  "experts": [
+   "C: V43/V"
+  ],
+  "chord": "viio6/V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "E050",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "time": 273.5,
+  "measure": "183",
+  "judging_point": 281.5,
+  "experts": [
+   "F: I6",
+   "F: I6"
+  ],
+  "chord": "I65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "E051",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 1106.75,
+  "measure": "479",
+  "judging_point": 1114.75,
+  "experts": [
+   "A: V2/V",
+   "A: V2/V"
+  ],
+  "chord": "viio64/V in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "E052",
+  "piece": "early-choral-bach-johann-sebastian-chorales-122",
+  "time": 37.25,
+  "measure": "10",
+  "judging_point": 45.25,
+  "experts": [
+   "c: viio6"
+  ],
+  "chord": "V64 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "E053",
+  "piece": "early-choral-bach-johann-sebastian-chorales-075",
+  "time": 15.625,
+  "measure": "4",
+  "judging_point": 23.625,
+  "experts": [
+   "F: V",
+   "F: V"
+  ],
+  "chord": "V7 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "E054",
+  "piece": "quartets-haydn-franz-joseph-op20-no5-1",
+  "time": 501.625,
+  "measure": "126",
+  "judging_point": 509.625,
+  "experts": [
+   "f: V"
+  ],
+  "chord": "V7 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "E055",
+  "piece": "openscore-liedercorpus-schumann-clara-die-gute-nacht",
+  "time": 168.0,
+  "measure": "55",
+  "judging_point": 176.0,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "I7 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "E056",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 727.5,
+  "measure": "243",
+  "judging_point": 735.5,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "I65 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "E057",
+  "piece": "quartets-beethoven-ludwig-van-op130-4",
+  "time": 19.625,
+  "measure": "14",
+  "judging_point": 27.625,
+  "experts": [
+   "G: V6"
+  ],
+  "chord": "viio in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "E058",
+  "piece": "quartets-beethoven-ludwig-van-op132-2",
+  "time": 204.25,
+  "measure": "68",
+  "judging_point": 212.25,
+  "experts": [
+   "A: viio"
+  ],
+  "chord": "V65 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "E059",
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-13-der-scholar",
+  "time": 139.375,
+  "measure": "35",
+  "judging_point": 147.375,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "i7 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "E060",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op049-no2-1",
+  "time": 8.375,
+  "measure": "3",
+  "judging_point": 16.375,
+  "experts": [
+   "G: V6"
+  ],
+  "chord": "viio in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "E061",
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "time": 104.375,
+  "measure": "26",
+  "judging_point": 112.375,
+  "experts": [
+   "c#: i6"
+  ],
+  "chord": "i65 in c# (C-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "E062",
+  "piece": "early-choral-bach-johann-sebastian-chorales-167",
+  "time": 29.875,
+  "measure": "8",
+  "judging_point": 37.875,
+  "experts": [
+   "e: V"
+  ],
+  "chord": "V7 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "E063",
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "time": 1128.125,
+  "measure": "270",
+  "judging_point": 1136.125,
+  "experts": [
+   "F: I64"
+  ],
+  "chord": "I43 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "E064",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-1",
+  "time": 285.25,
+  "measure": "143",
+  "judging_point": 293.25,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "I7 in Eb (E-flat major), as a Roman numeral"
+ }
+]

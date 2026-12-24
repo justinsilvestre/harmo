@@ -1,0 +1,61 @@
+D101: piano-sonatas-mozart-wolfgang-amadeus-k330-2, measure 63, time 186.5 (quarter notes from the start)
+judging point: time 194.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viiø7/V | F: viiø7/V
+chord to judge: G Mm7 65 (G dominant seventh, first inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k330-2 around 186.5
+--- expert (main)
+m61       178.50   F: I [FM]
+m62       183.50   F: viio [Ed]
+m63       184.50   F: I [FM]
+m63       185.50   F: vi [Dm]
+m63       186.50   F: viiø7/V [Bdm7]
+--- expert (DT)
+m61       178.50   F: I [FM]
+m62       183.50   F: viio [Ed]
+m63       184.50   F: I [FM]
+m63       185.50   F: vi [Dm]
+m63       186.50   F: viiø7/V [Bdm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m61 178.5: F3 A3 F4
+  m61 179.5: F2
+  m61 180: C4 A4
+  m61 180.5: C4 A4
+  m61 181: C4 A4
+  m62 181.5: F2 C4 A4
+  m62 181.75: F3 [C4 A4]
+  m62 182: F3 [C4 A4]
+  m62 182.25: F3 [C4 A4]
+  m62 182.5: F3 [C4 A4]
+  m62 182.75: F3 [C4 A4]
+  m62 183: F3 A3 F4
+  m62 183.25: F3 [A3 F4]
+  m62 183.5: F3 G4 Bb4
+  m62 183.75: F3 [G4 Bb4]
+  m62 184: F3 E4 G4
+  m62 184.25: F3 [E4 G4]
+  m63 184.5: F2 A4 C5
+  m63 184.75: F3 [A4 C5]
+  m63 185: F3 [A4 C5]
+  m63 185.25: F3 [A4 C5]
+  m63 185.5: D2 [A4 C5]
+  m63 185.75: D3 [A4 C5]
+  m63 186: D3 A4 F5
+  m63 186.25: D3 [A4 F5]
+  m63 186.5: B1 A4 F5   <== the moment
+  m63 186.75: B2 [A4 F5]
+  m63 187: B2 A4 F5
+  m63 187.25: B2 [A4 F5]
+  m64 187.5: C2 F4 A4
+  m64 187.75: C3 [F4 A4]
+  m64 188: C3 [F4 A4]
+  m64 188.25: C3 [F4 A4]
+  m64 188.5: C3 [F4 A4]
+  m64 188.75: C3 [F4 A4]
+  m64 189: C3 A4 C5
+  m64 189.25: C3 [A4 C5]
+  m64 189.5: C3 G4 Bb4
+  m64 189.75: C3 [G4 Bb4]
+  m64 190: C3 Bb3 E4 G4
+  m64 190.25: C3 [Bb3 E4 G4]
+  m65 190.5: F2 A3 F4   (last onset heard by the judging point)

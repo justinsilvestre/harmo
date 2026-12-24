@@ -1,0 +1,28 @@
+H029: quartets-haydn-franz-joseph-op20-no5-2, measure 29, time 86.375 (quarter notes from the start)
+judging point: time 94.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: viio6
+chord to judge: C M (C major triad, root position)
+
+=== quartets-haydn-franz-joseph-op20-no5-2 around 86.375
+--- expert (main)
+m27        79.00   f: i [Fm]
+m27        80.00   f: It6 [BIt+6]
+m28        81.00   f: V [CM]
+m29        84.00   f: viio6 [Ed]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 79: F2 F3 F4 [C5]
+  m27 80: Db2 Db3 B3 F5
+  m28 81: C2 C3 C4 E5
+  m28 82: C5
+  m28 83: C5
+  m29 84: G3 Bb3 E4
+  m29 85: C5
+  m29 86: C5   <== the moment, at time 86.375, while these notes sound
+  m30 87: F3 Ab3 F4 C5
+  m30 88: F3 Ab3 C4 [C5]
+  m30 89: F3 Ab3 C4 [C5]
+  m31 90: G3 Bb3 E4 [C5]
+  m31 91: Bb4 [G3 Bb3 E4]
+  m31 92: G4 [G3 Bb3 E4]
+  m32 93: Ab3 C4 F4
+  m32 94: F3 Ab4 F5   (last onset heard by the judging point)

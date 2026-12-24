@@ -1,0 +1,89 @@
+E008: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 171, time 512.625 (quarter notes from the start)
+judging point: time 520.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V2/IV | c: V2/IV
+chord to judge: viio64/iv in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 512.625
+--- expert (main)
+m170      506.98   c: V [GM]
+m171      509.98   c: V2/IV [CMm7]
+--- expert (B)
+m170      506.98   c: V [GM]
+m171      509.98   c: V2/IV [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m169 504.642: C4 [C2 Eb2 G2 C3]
+  m169 504.808: D4 [C2 Eb2 G2 C3 C4]
+  m169 504.975: Eb4 [C2 Eb2 G2 C3]
+  m169 505.142: D4 [C2 Eb2 G2 C3]
+  m169 505.308: Eb4 [C2 Eb2 G2 C3 D4]
+  m169 505.475: C2 Eb2 G2 C3 F4
+  m169 505.642: Eb4 [C2 Eb2 G2 C3]
+  m169 505.808: F4 [C2 Eb2 G2 C3 Eb4]
+  m169 505.975: G4 [C2 Eb2 G2 C3]
+  m169 506.475: C2 Eb2 G2 C3 C4
+  m170 506.975: G4
+  m170 507.142: F#4
+  m170 507.308: G4 [F#4]
+  m170 507.475: G1 B1 D2 G2 A4
+  m170 507.642: G4 [G1 B1 D2 G2]
+  m170 507.808: A4 [G1 B1 D2 G2 G4]
+  m170 507.975: B4 [G1 B1 D2 G2]
+  m170 508.142: A4 [G1 B1 D2 G2]
+  m170 508.308: B4 [G1 B1 D2 G2 A4]
+  m170 508.475: G1 B1 D2 G2 C5
+  m170 508.642: B4 [G1 B1 D2 G2]
+  m170 508.808: C5 [G1 B1 D2 G2 B4]
+  m170 508.975: D5 [G1 B1 D2 G2]
+  m170 509.475: G1 B1 D2 G2 G4
+  m171 509.975: C5
+  m171 510.142: B4
+  m171 510.308: C5 [B4]
+  m171 510.475: Bb2 C3 E3 G3 D5
+  m171 510.642: C5 [Bb2 C3 E3 G3]
+  m171 510.808: D5 [Bb2 C3 E3 G3 C5]
+  m171 510.975: E5 [Bb2 C3 E3 G3]
+  m171 511.142: D5 [Bb2 C3 E3 G3]
+  m171 511.308: E5 [Bb2 C3 E3 G3 D5]
+  m171 511.475: Bb2 C3 E3 G3 F5
+  m171 511.642: E5 [Bb2 C3 E3 G3]
+  m171 511.808: F5 [Bb2 C3 E3 G3 E5]
+  m171 511.975: G5 [Bb2 C3 E3 G3]
+  m171 512.475: Bb2 C3 E3 G3 C5   <== the moment, at time 512.625, while these notes sound
+  m172 512.975: F5
+  m172 513.142: E5
+  m172 513.308: F5
+  m172 513.475: A2 C3 F3 A3 G5
+  m172 513.642: F5 [A2 C3 F3 A3]
+  m172 513.808: G5 [A2 C3 F3 A3]
+  m172 513.975: A5 [A2 C3 F3 A3]
+  m172 514.142: G5 [A2 C3 F3 A3]
+  m172 514.308: A5 [A2 C3 F3 A3]
+  m172 514.475: A2 C3 F3 A3 Bb5
+  m172 514.642: A5 [A2 C3 F3 A3]
+  m172 514.808: Bb5 [A2 C3 F3 A3]
+  m172 514.975: C6 [A2 C3 F3 A3]
+  m172 515.475: A2 C3 F3 A3 F5
+  m173 515.975: F#5
+  m173 516.142: E#5
+  m173 516.308: F#5
+  m173 516.475: D3 F#3 A3 C4 G5
+  m173 516.642: F#5 [D3 F#3 A3 C4]
+  m173 516.808: G5 [D3 F#3 A3 C4]
+  m173 516.975: A5 [D3 F#3 A3 C4]
+  m173 517.142: G#5 [D3 F#3 A3 C4]
+  m173 517.308: A5 [D3 F#3 A3 C4]
+  m173 517.475: D3 F#3 A3 C4 B5
+  m173 517.642: A5 [D3 F#3 A3 C4]
+  m173 517.808: B5 [D3 F#3 A3 C4]
+  m173 517.975: C6 [D3 F#3 A3 C4]
+  m173 518.475: D3 F#3 A3 C4 F#5
+  m174 518.975: G5
+  m174 519.142: A5
+  m174 519.308: G5
+  m174 519.475: G3 B3 D4 F4 F5
+  m174 519.642: G5 [G3 B3 D4 F4]
+  m174 519.808: F5 [G3 B3 D4 F4]
+  m174 519.975: Ab5 [G3 B3 D4 F4]
+  m174 520.142: Bb5 [G3 B3 D4 F4]
+  m174 520.308: Ab5 [G3 B3 D4 F4]
+  m174 520.475: G3 B3 D4 F4 G5   (last onset heard by the judging point)

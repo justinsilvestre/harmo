@@ -1,0 +1,48 @@
+L040: openscore-liedercorpus-schubert-franz-winterreise-d-911-20-der-wegweiser, measure 64, time 127.125 (quarter notes from the start)
+judging point: time 135.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V7/V
+chord to judge: V7 in d (D minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-20-der-wegweiser around 127.125
+--- expert (main)
+m61       120.50   f: iv64 [Bbm]
+m62       122.50   f: viio65 [Edd7]
+m63       124.50   g: vii64/v [Cm]
+m64       126.50   g: V7/V [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 119.5: E3 [Bb3 Db4 G4]
+  m60 120: E3 G4 [Bb3 Db4 G4]
+  m60 120.25: G4 [E3 Bb3 Db4 G4]
+  m61 120.5: F3 Bb3 Db4 F4 Bb4
+  m61 121: Bb3 Db4 F4 Bb4 [F3]
+  m61 121.5: Bb3 Db4 F4 Bb4 [F3]
+  m61 122: Bb3 Db4 F4 Bb4 [F3]
+  m62 122.5: G2 Bb3 Db4 E4 Bb4
+  m62 123: G2 [Bb3 Db4 E4 Bb4]
+  m62 123.5: G2 Bb4 [Bb3 Db4 E4]
+  m62 124: G2 Bb4 [Bb3 Db4 E4]
+  m62 124.25: Bb4 [G2 Bb3 Db4 E4]
+  m63 124.5: G#2 G#3 C#4 E4 Db5
+  m63 125: G#3 C#4 E4 Db5 [G#2]
+  m63 125.5: G#3 C#4 E4 Db5 [G#2]
+  m63 126: G#3 C#4 E4 Db5 [G#2]
+  m64 126.5: A2 G3 C#4 E4 Db5
+  m64 127: A2 [G3 C#4 E4 Db5]   <== the moment, at time 127.125, while these notes sound
+  m64 127.5: A2 Db5 [G3 C#4 E4]
+  m64 128: A2 Db5 [G3 C#4 E4]
+  m64 128.25: Db5 [A2 G3 C#4 E4]
+  m65 128.5: F#2 D3 A3 C4 D4 D5
+  m65 129: F#2 D3 A3 C4 D4 [D5]
+  m65 129.5: G2 D3 G3 Bb3 D4 [D5]
+  m65 130: A2 D3 F#3 C4 D4 [D5]
+  m66 130.5: G2 D3 G3 Bb3 D4 [D5]
+  m66 131: C3 Eb3 Ab3 C4 C5
+  m66 131.25: Ab4 [C3 Eb3 Ab3 C4]
+  m66 131.5: D3 G3 Bb3 G4
+  m66 132: D2 D3 F#3 A3 F#4
+  m67 132.5: G2 G3 G4
+  m67 133: G3 [G2 G4]
+  m67 133.5: G3
+  m67 134: G3
+  m68 134.5: G3
+  m68 135: G3   (last onset heard by the judging point)

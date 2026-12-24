@@ -1,0 +1,36 @@
+H005: early-choral-monteverdi-claudio-madrigals-book-3-05, measure 91, time 362.625 (quarter notes from the start)
+judging point: time 370.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: viio6
+chord to judge: D Mm7 43 (D dominant seventh, second inversion)
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-05 around 362.625
+--- expert (main)
+m89       355.00   G: I64 [GM]
+m90       356.00   G: V [DM]
+m90       358.00   G: I6 [GM]
+m90       359.00   G: IV [CM]
+m91       360.00   G: V [DM]
+m91       361.00   G: I6 [GM]
+m91       362.00   G: viio6 [F#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m89 355: G4 [D4]
+  m90 356: A4 [D4 G4]
+  m90 357: D3 D4 F#4 [D4 A4]
+  m90 358: B2 G3 D4 G4 [F#4]
+  m90 359: C3 E4 [G3 G4]
+  m91 360: D3 F#4 [E4]
+  m91 361: C3 D4 G4
+  m91 361.5: B2 [D4 G4]
+  m91 362: A2 E4 A4
+  m91 362.5: F#4 [A2 A4]   <== the moment, at time 362.625, while these notes sound
+  m91 363: G2 G4 B4
+  m92 364: A2 C5 [G4]
+  m92 365: F#4 A4 [A2]
+  m92 366: G2 D4 G4 B4
+  m92 366.5: C4 [G2 G4 B4]
+  m92 367: G3 B3 B4 [G4]
+  m92 367.5: F3 [B3 G4 B4]
+  m93 368: E3 C4
+  m93 369: F#3 D4 D5
+  m93 370: G3 E4 G4 D5
+  m93 370.5: F4 [G3 E4 D5]   (last onset heard by the judging point)

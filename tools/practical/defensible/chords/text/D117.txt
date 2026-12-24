@@ -1,0 +1,77 @@
+D117: openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-01-fruhlingslied, measure 9, time 28.375 (quarter notes from the start)
+judging point: time 36.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V65/ii
+chord to judge: F# dd7 7 (F-sharp diminished seventh, root position)
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-01-fruhlingslied around 28.375
+--- expert (main)
+m7         21.00   F: V2 [CMm7]
+m8         22.50   F: I6 [FM]
+mX1        24.00   F: viiø2/IV [Adm7]
+m9         25.50   F: viio7/ii [F#dd7]
+m9         27.00   F: V65/ii [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 20.5: C4 E5
+  m7 20.75: F4 D5
+  m7 21: Bb3 C4 C5
+  m7 21.25: E4 [Bb3 C5]
+  m7 21.5: G4 [Bb3 C5]
+  m7 21.75: E4 [Bb3 C5]
+  m7 22: C4 C5 [Bb3]
+  m7 22.25: E4 [Bb3 C5]
+  m8 22.5: A3 C4 D5
+  m8 22.75: F4 [A3 D5]
+  m8 23: A4 C5 [A3]
+  m8 23.25: F4 [A3 C5]
+  m8 23.5: C4
+  m8 23.75: F4
+  mX1 24: G3 C4 C5
+  mX1 24.25: Eb4 [G3 C5]
+  mX1 24.5: A4 C5 [G3]
+  mX1 24.75: Eb4 [G3 C5]
+  mX1 25: C4 C5 [G3]
+  mX1 25.25: Eb4 [G3 C5]
+  m9 25.5: F#3 C4 Eb5
+  m9 25.75: Eb4 [F#3 Eb5]
+  m9 26: A4 [F#3 Eb5]
+  m9 26.25: Eb4 [F#3 Eb5]
+  m9 26.5: C4 [F#3 Eb5]
+  m9 26.75: Eb4 [F#3 Eb5]
+  m9 27: F#3 C4 Eb5
+  m9 27.25: D4 [F#3 Eb5]
+  m9 27.5: A4 D5 [F#3]
+  m9 27.75: D4 [F#3 D5]
+  m9 28: C4 A4 [F#3]
+  m9 28.25: D4 [F#3 A4]   <== the moment, at time 28.375, while these notes sound
+  m10 28.5: G3 Bb3 Bb4
+  m10 28.75: D4 [G3 Bb4]
+  m10 29: G4 [G3 Bb4]
+  m10 29.25: D4 [G3 Bb4]
+  m10 29.5: Bb3
+  m10 29.75: D4
+  m10 30: E3 Bb3 G4
+  m10 30.25: C4 [E3 G4]
+  m10 30.5: G4 D5 [E3]
+  m10 30.75: C4 [E3 D5]
+  m10 31: Bb3 C5 [E3]
+  m10 31.25: C4 [E3 C5]
+  m11 31.5: F3 A3 C5
+  m11 31.75: C4 [F3 C5]
+  m11 32: F4 [F3 C5]
+  m11 32.25: C4 [F3 C5]
+  m11 32.5: A3 F4
+  m11 32.75: C4 [F4]
+  m11 33: C3 Bb3 A4
+  m11 33.25: C4 [C3 A4]
+  m11 33.5: E4 [C3 A4]
+  m11 33.75: C4 [C3 A4]
+  m11 34: Bb3 G4
+  m11 34.25: C4 [G4]
+  m12 34.5: F2 A3 F4
+  m12 34.75: C4 [F2 F4]
+  m12 35: F4 [F2 F4]
+  m12 35.25: C4 [F2 F4]
+  m12 35.5: A3
+  m12 35.75: C4
+  m12 36: F3 A3 F4
+  m12 36.25: C4 [F3 F4]   (last onset heard by the judging point)

@@ -1,0 +1,42 @@
+D108: quartets-beethoven-ludwig-van-op131-7, measure 213, time 854.875 (quarter notes from the start)
+judging point: time 862.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V65
+chord to judge: A M 6 (A major triad, first inversion)
+
+=== quartets-beethoven-ludwig-van-op131-7 around 854.875
+--- expert (main)
+m212      848.00   D: ii6 [Em]
+m212      849.50   D: V43/ii [BMm7]
+m212      850.00   D: ii6 [Em]
+m212      851.50   D: V65/V [EMm7]
+m213      852.00   D: V [AM]
+m213      854.00   D: V65 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m211 847: D4
+  m211 847.5: A2 C#4 D5 F#5
+  m212 848: G2 B3 E5 B5
+  m212 848.5: C4 [G2 E5 B5]
+  m212 849: B3
+  m212 849.5: F#2 A3 D#5 C6
+  m212 850: G2 B3 E5 B5
+  m212 850.5: E3 [G2 E5 B5]
+  m212 851: B3
+  m212 851.5: G#2 E3 D5 B5
+  m213 852: A2 E3 C#5 A5
+  m213 852.5: F#3 [A2 C#5 A5]
+  m213 853: E3
+  m213 853.5: B2 D3 B4 E5 G#5
+  m213 854: C#3 E3 A4 E5 G5
+  m213 854.5: F#3 [C#3 A4 E5 G5]   <== the moment, at time 854.875, while these notes sound
+  m213 855: E3
+  m213 855.5: D3 B3 G#4 D5 F5
+  m214 856: E3 C#4 G4 C#5
+  m214 856.5: D4 [E3 G4 C#5]
+  m214 857: C#4
+  m214 857.5: G2 E4 A4 E5
+  m214 858: F#2 A3 D4 A5
+  m214 858.5: B3 [F#2 D4 A5]
+  m214 859: A3
+  m214 859.5: E2 G3 A3 A4 C#5
+  m215 860: D2 A2 F#3 A3 A4 F#5
+  m215 862.5: E5 [D2 A2 F#3 A3 A4]   (last onset heard by the judging point)

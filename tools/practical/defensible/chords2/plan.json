@@ -1,0 +1,36 @@
+{
+ "seed": 8201,
+ "prefix": "F",
+ "layer": "C",
+ "after_first": false,
+ "groups": [
+  {
+   "name": "dominant, kept",
+   "count": 20,
+   "old": "d",
+   "new": "d",
+   "rel": "toLT|toV"
+  },
+  {
+   "name": "dominant, dropped by the second version",
+   "count": 20,
+   "old": "d",
+   "new": "u",
+   "rel": "toLT|toV"
+  },
+  {
+   "name": "seventh added, kept",
+   "count": 20,
+   "old": "d",
+   "new": "d",
+   "rel": "adds7"
+  },
+  {
+   "name": "seventh added, dropped by the second version",
+   "count": 20,
+   "old": "d",
+   "new": "u",
+   "rel": "adds7"
+  }
+ ]
+}

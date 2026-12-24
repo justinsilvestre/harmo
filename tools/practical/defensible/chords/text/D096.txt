@@ -1,0 +1,42 @@
+D096: openscore-liedercorpus-kralik-mathilde-blumenlieder-1-maiglockchen, measure 20, time 76.625 (quarter notes from the start)
+judging point: time 84.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: viio7/III
+chord to judge: C Mm7 43 (C dominant seventh, second inversion)
+
+=== openscore-liedercorpus-kralik-mathilde-blumenlieder-1-maiglockchen around 76.625
+--- expert (main)
+m18        69.00   Db: V [AbM]
+m18        70.00   Db: vi2 [Bbmm7]
+m19        72.00   Db: V? [Abother]
+m20        76.00   Db: viio7/III [Edd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 69: Ab3
+  m18 69.5: Eb5 Eb6 [Ab3]
+  m18 70: F4
+  m18 70.5: Db5 Db6 [F4]
+  m18 71: Ab3 Ab4
+  m18 71.5: Ab4 F5 F6 [Ab3]
+  m19 72: Gb4 E5 Ab5
+  m19 72.5: C5 E5 [Gb4 E5 Ab5]
+  m19 73: Ab3 [E5 Ab5]
+  m19 73.5: C6 E6 [Ab3 E5 Ab5]
+  m19 74: Gb4 Ab4
+  m19 74.5: C5 E5 [Gb4 Ab4]
+  m19 75: Ab3 [Ab4]
+  m19 75.5: C6 E6 [Ab3 Ab4]
+  m20 76: G4
+  m20 76.5: Db5 E5 [G4]   <== the moment, at time 76.625, while these notes sound
+  m20 77: Ab3 Bb4
+  m20 77.5: Db6 E6 [Ab3 Bb4]
+  m20 78: G4 Bb4
+  m20 78.5: Db5 E5 [G4 Bb4]
+  m20 79: Ab3 C5
+  m20 79.5: Db5 Db6 E6 [Ab3]
+  m21 80: G4 C5
+  m21 80.5: Db5 E5 [G4 C5]
+  m21 81: Ab3 [C5]
+  m21 81.5: Db6 E6 [Ab3 C5]
+  m21 82: G4 Bb4
+  m21 82.5: Db5 E5 [G4 Bb4]
+  m21 83: Ab3 [Bb4]
+  m21 83.5: Db6 E6 [Ab3 Bb4]   (last onset heard by the judging point)

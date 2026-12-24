@@ -47,8 +47,12 @@ impl Expert {
     fn new(spans: &[(Label, usize)]) -> Expert {
         let labels = frames_of(spans);
         let lowest: Vec<Option<u8>> = labels.iter().map(|l| l.map(|l| pitch_class(l.bass()))).collect();
-        let sounds =
-            FrameSounds { sounding: vec![0; labels.len()], lowest_midi: vec![[0; 12]; labels.len()], lowest };
+        let sounds = FrameSounds {
+            sounding: vec![0; labels.len()],
+            lowest_midi: vec![[0; 12]; labels.len()],
+            lowest,
+            rising: vec![0; labels.len()],
+        };
         Expert { labels, sounds }
     }
 

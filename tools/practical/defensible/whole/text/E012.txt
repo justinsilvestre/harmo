@@ -1,0 +1,66 @@
+E012: quartets-beethoven-ludwig-van-op132-1, measure 160, time 637.875 (quarter notes from the start)
+judging point: time 645.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7
+chord to judge: viiø7 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-1 around 637.875
+--- expert (main)
+m158      630.75   C: I64 [CM]
+m158      631.75   C: V7 [GMm7]
+m159      632.00   C: I [CM]
+m160      636.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m158 630: F#2 A3 Eb4 C6
+  m158 630.75: G2 G3 E4 C5
+  m158 631: G2 G3 E4 E5
+  m158 631.75: G3 B3 F4 D5
+  m159 632: C3
+  m159 632.333: A4 [C3]
+  m159 632.667: G4 [C3 A4]
+  m159 633: C4
+  m159 633.333: A3 [C4]
+  m159 633.667: G3 [A3 C4]
+  m159 634: C3
+  m159 634.333: A4 [C3]
+  m159 634.5: C4 [C3 A4]
+  m159 634.667: G4 [C3 C4 A4]
+  m159 635: C4 D4
+  m159 635.333: A4 [C4 D4]
+  m159 635.5: E4 [C4 A4]
+  m159 635.667: G4 [C4 E4 A4]
+  m160 636: G3 D4 F4
+  m160 636.333: A4 [G3 D4 F4]
+  m160 636.667: G4 [G3 D4 F4 A4]
+  m160 637: B3 [F4]
+  m160 637.333: C4 [B3 F4]
+  m160 637.667: B3 [B3 C4 F4]
+  m160 637.75: E4 [B3]   <== the moment, at time 637.875, while these notes sound
+  m160 638: G3 D4
+  m160 638.333: A4 [G3 D4]
+  m160 638.5: D5 [G3 D4 A4]
+  m160 638.667: G4 [G3 D4 A4 D5]
+  m160 639: B3 D4 E5
+  m160 639.333: C4 [B3 D4 E5]
+  m160 639.5: F5 [B3 C4 D4]
+  m160 639.667: B3 [B3 C4 D4 F5]
+  m161 640: G3 F4 F5
+  m161 640.333: A4 [G3 F4 F5]
+  m161 640.667: G4 [G3 F4 A4 F5]
+  m161 641: C4 E4 E5
+  m161 641.333: G3 [C4 E4 E5]
+  m161 641.5: D4 D5 [G3 C4]
+  m161 641.667: F3 [G3 C4 D4 D5]
+  m161 642: E3 C4 C5
+  m161 642.333: A4 [E3 C4 C5]
+  m161 642.667: G4 [E3 C4 A4 C5]
+  m161 643: C4 D4 D5
+  m161 643.333: D3 [C4 D4 D5]
+  m161 643.5: E4 E5 [D3 C4]
+  m161 643.667: C3 [D3 C4 E4 E5]
+  m162 644: D3 B3 D4 D5
+  m162 644.333: A4 [D3 B3 D4 D5]
+  m162 644.667: G4 [D3 B3 D4 A4 D5]
+  m162 645: B3 [D4 D5]
+  m162 645.333: C4 [B3 D4 D5]
+  m162 645.5: G4 B4 [B3 C4]
+  m162 645.667: B3 [B3 C4 G4 B4]   (last onset heard by the judging point)

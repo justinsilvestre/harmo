@@ -1,0 +1,78 @@
+D091: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 316, time 887.75 (quarter notes from the start)
+judging point: time 895.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: C MM7 7 (C major seventh, root position)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 887.75
+--- expert (main)
+m313      881.00   C: I [CM]
+m314      883.00   C: IV64 [FM]
+m314      884.00   C: I [CM]
+m315      886.00   C: ii2 [Dmm7]
+m316      887.00   C: I [CM]
+--- expert (B)
+m313      881.00   C: I [CM]
+m314      883.00   C: IV64 [FM]
+m314      884.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m312 879.75: G4 [G3 B3]
+  m312 880: A4
+  m312 880.25: B4
+  m312 880.5: C5
+  m312 880.75: D5
+  m313 881: C3 E5
+  m313 881.25: C5 [C3]
+  m313 881.5: C4 B4 [C3]
+  m313 881.75: C5 [C3 C4]
+  m313 882: E3 D5 [C3]
+  m313 882.25: C5 [C3 E3]
+  m313 882.5: C4 B4 [C3]
+  m313 882.75: C5 [C3 C4]
+  m314 883: C3 A3 F5
+  m314 883.25: C5 [C3 A3]
+  m314 883.5: C4 B4 [C3]
+  m314 883.75: C5 [C3 C4]
+  m314 884: G3 E5 [C3]
+  m314 884.25: C5 [C3 G3]
+  m314 884.5: C4 B4 [C3]
+  m314 884.75: C5 [C3 C4]
+  m315 885: C3 G3 E5
+  m315 885.25: C5 [C3 G3]
+  m315 885.5: C4 B4 [C3]
+  m315 885.75: C5 [C3 C4]
+  m315 886: F3 D5 [C3]
+  m315 886.25: B4 [C3 F3]
+  m315 886.5: C4 A4 [C3]
+  m315 886.75: B4 [C3 C4]
+  m316 887: C3 E3 C5
+  m316 887.25: G4 [C3 E3]
+  m316 887.5: C4 F#4 [C3]
+  m316 887.75: G4 [C3 C4]   <== the moment
+  m316 888: G3 A4 [C3]
+  m316 888.25: G4 [C3 G3]
+  m316 888.5: C4 F#4 [C3]
+  m316 888.75: G4 [C3 C4]
+  m317 889: B2 D4
+  m317 889.25: G4 [B2]
+  m317 889.5: B3 D5
+  m317 889.75: G4 [B3]
+  m317 890: C3 E4
+  m317 890.25: G4 [C3]
+  m317 890.5: C4 E5
+  m317 890.75: G4 [C4]
+  m318 891: A2 F4
+  m318 891.25: C5 [A2]
+  m318 891.5: A3 F5
+  m318 891.75: C5 [A3]
+  m318 892: F2 G4
+  m318 892.25: D5 [F2]
+  m318 892.5: F3 F5
+  m318 892.75: D5 [F3]
+  m319 893: G2 F4
+  m319 893.25: C5 [G2]
+  m319 893.5: G3 D5
+  m319 893.75: C5 [G3]
+  m319 894: G1 F4
+  m319 894.25: B4 [G1]
+  m319 894.5: G2 D5
+  m319 894.75: B4 [G2]   (last onset heard by the judging point)

@@ -1,0 +1,41 @@
+E058: quartets-beethoven-ludwig-van-op132-2, measure 68, time 204.25 (quarter notes from the start)
+judging point: time 212.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: viio
+chord to judge: V65 in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-2 around 204.25
+--- expert (main)
+m66       198.00   a: viio [G#d]
+m66       199.00   a: i [Am]
+m67       201.00   a: viio [G#d]
+m67       202.00   a: i [Am]
+m67       203.00   A: I6 [AM]
+m68       204.00   A: viio [G#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m65 197: C3 C4
+  m65 197.5: B2 B3
+  m66 198: B2 B3
+  m66 198.5: G#2 G#3
+  m66 199: A2 A3
+  m66 200: C5 C6
+  m66 200.5: B4 B5
+  m67 201: B4 B5
+  m67 201.5: G#4 G#5
+  m67 202: A4 A5
+  m67 203: C#3 C#4
+  m67 203.5: B2 B3
+  m68 204: B2 B3   <== the moment, at time 204.25, while these notes sound
+  m68 204.5: G#2 G#3
+  m68 205: A2 A3
+  m68 206: C#3 C#4 C#5 C#6
+  m68 206.5: B2 B3 B4 B5
+  m69 207: A3 D4 B4 B5
+  m69 207.5: B3 G#4 G#5 [A3]
+  m69 208: C#4 A4 A5 [A3]
+  m69 209: D#4 F#4 F#5 [A3]
+  m69 209.5: F#4 B4 D#5 [A3]
+  m70 210: G#3 C#4 E4 E5
+  m70 210.5: A#3 [G#3 E4 E5]
+  m70 211: B3 D5 [G#3 E4]
+  m70 211.5: D4 B4 [G#3 B3]
+  m70 212: A3 C#4 C#5   (last onset heard by the judging point)

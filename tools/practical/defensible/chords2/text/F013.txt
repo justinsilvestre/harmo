@@ -1,0 +1,44 @@
+F013: quartets-beethoven-ludwig-van-op059-no3-4, measure 39, time 159.5 (quarter notes from the start)
+judging point: time 167.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio6
+chord to judge: G M 64 (G major triad, second inversion)
+
+=== quartets-beethoven-ludwig-van-op059-no3-4 around 159.5
+--- expert (main)
+m38       152.00   C: vi [Am]
+m39       156.00   C: I [CM]
+m39       158.00   C: viio6 [Bd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m37 151.5: B4 B5 [G2 G3]
+  m38 152: A2 A3 C5 C6
+  m38 152.5: C5 C6 [A2 A3]
+  m38 153: B4 B5 [A2 A3]
+  m38 153.5: C5 C6 [A2 A3]
+  m38 154: B2 B3 D5 D6
+  m38 154.5: D5 D6 [B2 B3]
+  m38 155: C5 C6 [B2 B3]
+  m38 155.5: D5 D6 [B2 B3]
+  m39 156: C3 C4 E5 E6
+  m39 156.5: E5 E6 [C3 C4]
+  m39 157: D5 D6 [C3 C4]
+  m39 157.5: E5 E6 [C3 C4]
+  m39 158: D3 D4 F5 F6
+  m39 158.5: F5 F6 [D3 D4]
+  m39 159: E5 E6 [D3 D4]
+  m39 159.5: F5 F6 [D3 D4]   <== the moment
+  m40 160: E3 E4 G5 G6
+  m40 160.5: G5 G6 [E3 E4]
+  m40 161: A5 A6 [E3 E4]
+  m40 161.5: G5 G6 [E3 E4]
+  m40 162: F3 F4 F5 F6
+  m40 162.5: F5 F6 [F3 F4]
+  m40 163: G5 G6 [F3 F4]
+  m40 163.5: F5 F6 [F3 F4]
+  m41 164: G3 G4 E5 E6
+  m41 164.5: E5 E6 [G3 G4]
+  m41 165: F5 F6 [G3 G4]
+  m41 165.5: E5 E6 [G3 G4]
+  m41 166: G#3 G#4 D5 D6
+  m41 166.5: D5 D6 [G#3 G#4]
+  m41 167: E5 E6 [G#3 G#4]
+  m41 167.5: D5 D6 [G#3 G#4]   (last onset heard by the judging point)

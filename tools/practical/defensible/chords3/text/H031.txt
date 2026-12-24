@@ -1,0 +1,53 @@
+H031: quartets-beethoven-ludwig-van-op018-no2-3, measure 21, time 62.625 (quarter notes from the start)
+judging point: time 70.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: viio64
+chord to judge: D Mm7 2 (D dominant seventh, 2)
+
+=== quartets-beethoven-ludwig-van-op018-no2-3 around 62.625
+--- expert (main)
+m19        55.00   G: V43 [DMm7]
+m19        57.00   G: I [GM]
+m20        58.00   G: V6 [DM]
+m20        59.00   G: V [DM]
+m21        61.00   G: viio64 [F#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 54.75: G5
+  m19 55: F#5
+  m19 55.5: C#6
+  m19 55.75: D6
+  m19 56: A2 D3 C5 F#5
+  m19 56.5: C#6 [A2 D3 C5]
+  m19 56.75: D6 [A2 D3 C5]
+  m19 57: G2 D3 B4 G5
+  m19 57.5: C#6 [G2 D3 B4]
+  m19 57.75: D6 [G2 D3 B4]
+  m20 58: F#2 D3 A4 A5
+  m20 59: D2 D3 F#4
+  m20 60: A3 A4
+  m20 60.5: A3 A4
+  m20 60.75: F#3 F#4
+  m21 61: C4 C5
+  m21 61.5: F#4 F#5 [C4 C5]
+  m21 61.75: A4 A5 [C4 C5]
+  m21 62: C5 C6   <== the moment, at time 62.625, while these notes sound
+  m21 63: A3 A4
+  m21 63.5: A3 A4
+  m21 63.75: F#3 F#4
+  m22 64: D#3 D#4
+  m22 64.5: A4 A5 [D#3 D#4]
+  m22 64.75: F#4 F#5 [D#3 D#4]
+  m22 65: D#4 D#5
+  m22 66: F#3 F#4
+  m22 66.5: F#3 F#4
+  m22 66.75: D#3 D#4
+  m23 67: B2 B3
+  m23 67.5: F#3 F#4 F#5
+  m23 67.75: D#3 D#4 D#5
+  m23 68: B2 B3 B4
+  m23 68.5: F#3 F#4
+  m23 68.75: D#3 D#4
+  m23 69: B2 B3
+  m23 69.5: F#3 F#4
+  m23 69.75: D#3 D#4
+  m24 70: B2 B3
+  m24 70.5: G3 G4   (last onset heard by the judging point)

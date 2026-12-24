@@ -1,0 +1,21 @@
+E011: openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-5-bergeslust, measure 73, time 215.125 (quarter notes from the start)
+judging point: time 223.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: 
+chord to judge: I7 in A (A major), as a Roman numeral
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-5-bergeslust around 215.125
+--- expert (main)
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m71 207.5: A2 C#4
+  m71 208: E4 [A2 C#4]
+  m71 208.5: A3 C#4 A4
+  m71 209: G#3 E4 C#5
+  m71 209.5: C#4 A4 [G#3]
+  m71 210: A3 C#4 E4
+  m72 210.5: A2 E4
+  m72 211: A4 C#5 [A2 E4]
+  m72 211.5: C#4 A4 E5
+  m72 212: A4 C#5 A5
+  m72 212.5: E5 C#6 [A4]
+  m72 213: E4 C#5 A5 E6
+  m73 213.5: A3 E4 C#5 A5 E6 A6   <== the moment, at time 215.125, while these notes sound

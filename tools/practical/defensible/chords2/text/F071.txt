@@ -1,0 +1,38 @@
+F071: early-choral-monteverdi-claudio-madrigals-book-4-15, measure 22, time 86.625 (quarter notes from the start)
+judging point: time 94.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: F MM7 7 (F major seventh, root position)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-15 around 86.625
+--- expert (main)
+m21        80.00   F: I [FM]
+m21        82.00   F: vi6 [Dm]
+m22        84.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m20 79: A3 C4 F4 C5 [F2]
+  m20 79.5: G4 [F2 A3 C4 C5]
+  m21 80: F2 A3 C4 A4 C5
+  m21 81: C4 A4 [F2 A3 C5]
+  m21 81.5: G3 C4 Bb4 [F2 A4]
+  m21 82: F3 D4 A4 [F2]
+  m21 82.5: F3 [F2 D4 A4]
+  m21 83: D3 A4 [F2 D4]
+  m21 83.5: E3 G4 [F2 D4]
+  m22 84: F3 C4 F4 C5
+  m22 84.5: A3 [F3 F4 C5]
+  m22 85: F3 F4 [C5]
+  m22 85.5: G3 Bb4 [F3 F4]
+  m22 86: A3 F4 A4 [F3]   <== the moment, at time 86.625, while these notes sound
+  m22 87: F3 A3 A4 [F4]
+  m22 87.5: E4 G4 [F3 A3]
+  m23 88: F3 D4 F4 F5
+  m23 89: F3 D4 F4 [F5]
+  m23 89.5: F3 C4 E5 [F4]
+  m23 90: Bb2 Bb3 D5 F5
+  m23 91: D5 [Bb2 Bb3 F5]
+  m23 91.5: C5 E5 [Bb2 Bb3]
+  m24 92: Bb2 Bb3 Bb4 D5
+  m24 92.5: F4 [Bb2 Bb3 Bb4 D5]
+  m24 93: D4 D5 [Bb2 Bb4]
+  m24 93.5: E4 C5 [Bb2 D4 Bb4]
+  m24 94: F4 Bb4 [Bb2 D4 Bb4]   (last onset heard by the judging point)

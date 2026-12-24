@@ -1,0 +1,65 @@
+L019: piano-sonatas-mozart-wolfgang-amadeus-k281-3, measure 123, time 491.25 (quarter notes from the start)
+judging point: time 499.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V | Bb: V2
+chord to judge: viio64 in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k281-3 around 491.25
+--- expert (main)
+m121      484.00   Bb: I6 [BbM]
+m121      485.00   Bb: I [BbM]
+m122      486.00   Bb: V [FM]
+m122      487.00   Bb: vi6 [Gm]
+m122      488.00   Bb: V [FM]
+m122      489.00   Bb: viio6/V [Ed]
+m123      490.00   Bb: V [FM]
+--- expert (DT)
+m121      484.00   Bb: I6 [BbM]
+m121      485.00   Bb: I [BbM]
+m122      486.00   Bb: viio6 [Ad]
+m122      487.00   Bb: vi6 [Gm]
+m122      488.00   Bb: V6 [FM]
+m122      489.00   Bb: viio6/V [Ed]
+m123      490.00   Bb: V [FM]
+m123      491.00   Bb: V2 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m121 483.5: Bb4 [F4]
+  m121 484: D5 F5 [F4]
+  m121 485: Bb4 Bb5 [F4]
+  m122 486: C5 [F4]
+  m122 486.5: A5 [F4]
+  m122 487: Bb4 [F4]
+  m122 487.5: G5 [F4]
+  m122 488: A4 [F4]
+  m122 488.5: F5 [F4]
+  m122 489: G4 [F4]
+  m122 489.5: E5 [F4]
+  m123 490: F4 A4 C5 F5
+  m123 490.333: G4 [A4 C5 F5]
+  m123 490.667: F4 [A4 C5 F5]
+  m123 491: Eb4   <== the moment, at time 491.25, while these notes sound
+  m123 491.333: F4
+  m123 491.667: Eb4
+  m123 492: D4
+  m123 492.333: Eb4
+  m123 492.667: D4
+  m123 493: C4
+  m123 493.333: D4
+  m123 493.667: C4
+  m124 494: Bb3 F5
+  m124 494.333: D4 [F5]
+  m124 494.667: F4 [F5]
+  m124 495: Bb3 Bb5
+  m124 495.333: D4 [Bb5]
+  m124 495.667: F4 [Bb5]
+  m124 495.75: D5 [F4]
+  m124 496: A3 Eb5
+  m124 496.333: C4 [Eb5]
+  m124 496.667: F4 [Eb5]
+  m124 497: A3 C5
+  m124 497.333: C4 [C5]
+  m124 497.667: F4 [C5]
+  m125 498: C4 Eb6
+  m125 498.333: Eb4 [Eb6]
+  m125 498.667: F4 [Eb6]
+  m125 499: C4 D6
+  m125 499.25: C6 [C4]   (last onset heard by the judging point)

@@ -1,0 +1,27 @@
+E037: quartets-beethoven-ludwig-van-op135-4, measure 135, time 560.875 (quarter notes from the start)
+judging point: time 568.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V65
+chord to judge: viio in g (G minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op135-4 around 560.875
+--- expert (main)
+m133      554.00   g: V65 [DMm7]
+m134      556.00   g: V43 [DMm7]
+m134      558.00   g: V65 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m133 553: E3 G4 D5 [D4]
+  m133 554: F#3 A4 C5 [D4]
+  m133 555: G3 E4 Bb4 [D4]
+  m134 556: A3 F#4 A4 [D4]
+  m134 557: G3 G4 Bb4 [D4]
+  m134 558: F#3 A4 C5 [D4]
+  m134 559: Eb4 [F#3 D4 C5]
+  m135 560: D4 [F#3 D4 C5]   <== the moment, at time 560.875, while these notes sound
+  m135 561: F#3 A4 C5 [D4]
+  m135 562: G3 D4 Bb4 [D4]
+  m135 563: A3 C4 A4 [D4]
+  m136 564: Bb3 G4 [D4]
+  m136 565: C3 A3 C4 A4
+  m136 566: Bb2 G3 D4 Bb4
+  m136 567: A2 A3 C5 [Bb4]
+  m137 568: G2 Bb3 D5 [Bb4]   (last onset heard by the judging point)

@@ -1,0 +1,61 @@
+D130: quartets-beethoven-ludwig-van-op059-no2-1, measure 141, time 421 (quarter notes from the start)
+judging point: time 429 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: E mM7 7 (E minor-major seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op059-no2-1 around 421
+--- expert (main)
+m138      413.50   e: viio/V [A#d]
+m139      414.00   e: V [BM]
+m139      415.50   e: vi [C#m]
+m139      416.50   e: ii [F#m]
+m140      417.00   e: III [GM]
+m140      418.50   e: viio [D#d]
+m141      420.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m138 413.5: A#2 A#3 A#4
+  m139 414: B2 B3 B4
+  m139 415: B2 B3 B4
+  m139 415.5: C3 C4 C5
+  m139 416.5: F#2 F#3 F#4
+  m140 417: G2 G3 G4
+  m140 418: G2 G3 G4
+  m140 418.5: A2 A3 A4
+  m140 419.5: D#2 D#3 D#4
+  m141 420: E2 E3 E4
+  m141 420.25: G4 [E2 E3 E4]
+  m141 420.5: F#4 [E2 E3]
+  m141 420.75: E4 [E2 E3]
+  m141 421: D#4   <== the moment
+  m141 421.25: E4
+  m141 421.5: B2 A3 D#4
+  m141 421.75: C4 [B2 D#4]
+  m141 422: B3 [B2 D#4]
+  m141 422.25: A3 [B2 D#4]
+  m141 422.5: G#3
+  m141 422.75: A3
+  m142 423: F#4 D#5
+  m142 423.25: A4 F#5
+  m142 423.5: G4 E5
+  m142 423.75: F#4 D#5
+  m142 424: E4 C#5
+  m142 424.25: F#4 D#5
+  m142 424.5: F#5 A5
+  m142 424.75: B3 A5 C6
+  m142 425: C#4 G5 B5
+  m142 425.25: D#4 F#5 A5
+  m142 425.5: E4 E5 G5
+  m142 425.75: F#4 D#5 F#5
+  m143 426: E3 E4 G4 B4 E5
+  m143 426.25: G3 [E4 G4 B4 E5]
+  m143 426.5: F#3 [E4 G4 B4 E5]
+  m143 426.75: E3 [E4 G4 B4 E5]
+  m143 427: D#3
+  m143 427.25: E3
+  m143 427.5: D#3 A3 F#4 B4 B5
+  m143 427.75: C4 [D#3 F#4 B4 B5]
+  m143 428: B3 [D#3 F#4 B4 B5]
+  m143 428.25: A3 [D#3 F#4 B4 B5]
+  m143 428.5: G#3
+  m143 428.75: A3
+  m144 429: D#4   (last onset heard by the judging point)

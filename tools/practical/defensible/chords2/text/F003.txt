@@ -1,0 +1,71 @@
+F003: piano-sonatas-beethoven-ludwig-van-op053-1, measure 233, time 929 (quarter notes from the start)
+judging point: time 937 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viiø7
+chord to judge: G Mm7 65 (G dominant seventh, first inversion)
+
+=== piano-sonatas-beethoven-ludwig-van-op053-1 around 929
+--- expert (main)
+m232      924.00   C: viio7 [Bdd7]
+m233      928.00   C: viiø7 [Bdm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m231 921: B5 Ab6
+  m231 921.25: F6 [B5]
+  m231 921.5: G5 G6
+  m231 921.75: F6 [G5]
+  m231 922: B5 Ab6
+  m231 922.25: F6 [B5]
+  m231 922.5: G5 G6
+  m231 922.75: F6 [G5]
+  m231 923: B5 Ab6
+  m231 923.25: F6 [B5]
+  m231 923.5: G5 G6
+  m231 923.75: F6 [G5]
+  m232 924: B5 Ab6
+  m232 924.25: F6 [B5]
+  m232 924.5: G5 G6
+  m232 924.75: F6 [G5]
+  m232 925: B5 Ab6
+  m232 925.25: F6 [B5]
+  m232 925.5: G5 G6
+  m232 925.75: F6 [G5]
+  m232 926: B5 Ab6
+  m232 926.25: F6 [B5]
+  m232 926.5: G5 G6
+  m232 926.75: F6 [G5]
+  m232 927: B5 Ab6
+  m232 927.25: F6 [B5]
+  m232 927.5: G5 G6
+  m232 927.75: F6 [G5]
+  m233 928: B5 A6
+  m233 928.25: C6 F6 [B5]
+  m233 928.5: B5 G6 [B5]
+  m233 928.75: C6 F6 [B5]
+  m233 929: B5 A6 [B5]   <== the moment
+  m233 929.25: C6 F6 [B5]
+  m233 929.5: B5 G6 [B5]
+  m233 929.75: C6 F6 [B5]
+  m233 930: B5 A6 [B5]
+  m233 930.25: C6 F6 [B5]
+  m233 930.5: B5 G6 [B5]
+  m233 930.75: C6 F6 [B5]
+  m233 931: B5 A6 [B5]
+  m233 931.25: C6 F6 [B5]
+  m233 931.5: B5 G6 [B5]
+  m233 931.75: C6 F6 [B5]
+  m234 932: B5 A6 [B5]
+  m234 932.25: C6 [B5 A6]
+  m234 932.5: B5 F6 G6 [B5]
+  m234 932.75: C6 [B5 F6 G6]
+  m234 933: B5 F6 G6 [B5]
+  m234 933.25: C6 [B5 F6 G6]
+  m234 933.5: B5 F6 G6 [B5]
+  m234 933.75: C6 [B5 F6 G6]
+  m234 934: B5 F6 G6 [B5]
+  m234 934.25: C6 [B5 F6 G6]
+  m234 934.5: B5 F6 G6 [B5]
+  m234 934.75: C6 [B5 F6 G6]
+  m234 935: B5 F6 G6 [B5]
+  m234 935.25: C6 [B5 F6 G6]
+  m234 935.5: A5 F6 G6 [B5]
+  m234 935.75: B5 [B5 F6 G6]
+  m235 936: C4 C5 C6   (last onset heard by the judging point)

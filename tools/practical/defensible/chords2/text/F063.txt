@@ -1,0 +1,44 @@
+F063: variations-and-grounds-beethoven-ludwig-van-woo-76, measure 236, time 373 (quarter notes from the start)
+judging point: time 381 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I/V | F: I/V
+chord to judge: C MM7 7 (C major seventh, root position)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-76 around 373
+--- expert (main)
+m233      366.00   F: I/V [CM]
+--- expert (B)
+m233      366.00   F: I/V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m232 365: E4 C5
+  m232 365.5: G4 D5
+  m233 366: E4 C5
+  m233 366.5: B4
+  m233 367: C5
+  m233 367.5: B4
+  m234 368: C5
+  m234 368.5: B4
+  m234 369: C5
+  m234 369.5: B4
+  m235 370: C5
+  m235 370.5: B4
+  m235 371: C5
+  m235 371.5: B4
+  m236 372: C5
+  m236 372.5: B4
+  m236 373: C5   <== the moment
+  m236 373.5: B4
+  m237 374: C5
+  m237 374.5: F3 C5
+  m237 375: A3 F5
+  m237 375.5: F3 F5
+  m238 376: Bb3 E5
+  m238 376.5: F3 D5
+  m238 377: A3 C5
+  m238 377.5: B4
+  m239 378: C5
+  m239 378.5: F4 C5
+  m239 379: A4 F5
+  m239 379.5: F4 F5
+  m240 380: Bb4 E5
+  m240 380.5: F4 D5
+  m240 381: A4 C5   (last onset heard by the judging point)

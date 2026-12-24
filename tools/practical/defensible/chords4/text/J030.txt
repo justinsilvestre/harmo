@@ -1,0 +1,54 @@
+J030: early-choral-bach-johann-sebastian-chorales-027, measure 6, time 20.875 (quarter notes from the start)
+judging point: time 28.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V2 | F: V2
+chord to judge: E d 64 (E diminished triad, second inversion)
+
+=== early-choral-bach-johann-sebastian-chorales-027 around 20.875
+--- expert (main)
+m4         13.00   Bb: V [FM]
+m4         15.00   Bb: I [BbM]
+m6         17.00   F: V2 [CMm7]
+m6         18.00   F: I6 [FM]
+m6         19.00   F: ii7 [Gmm7]
+m6         20.00   F: V [CM]
+m6         20.50   F: V2 [CMm7]
+--- expert (BCMH)
+m4         13.00   Bb: I64 [BbM]
+m4         14.00   Bb: V [FM]
+m4         15.00   Bb: I [BbM]
+m6         17.00   F: V2 [CMm7]
+m6         18.00   F: I6 [FM]
+m6         19.00   F: ii7 [Gmm7]
+m6         20.00   F: V [CM]
+m6         20.50   F: V2 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 13: F3 Bb3 F4 C5
+  m4 13.5: A3 Bb4 [F3 F4]
+  m4 13.75: G3 [F3 F4 Bb4]
+  m4 14: A3 C5 [F3 F4]
+  m4 15: Bb2 D4 F4 Bb4
+  m5 16: Bb2 D4 F4 Bb4
+  m6 17: Bb2 C4 E4 G4
+  m6 18: A2 C4 F4 A4
+  m6 19: G2 D4 F4 Bb4
+  m6 19.5: A4 [G2 D4 F4]
+  m6 20: C3 G3 E4 G4
+  m6 20.5: Bb2 A3 D4 [G4]
+  m6 20.75: Bb3 [Bb2 D4 G4]   <== the moment, at time 20.875, while these notes sound
+  m7 21: A2 C4 F4
+  m7 21.5: Bb2 Bb3 [C4 F4]
+  m7 21.75: A3 [Bb2 C4 F4]
+  m7 22: C3 G3 C4 E4
+  m7 22.5: A3 [C3 C4 E4]
+  m7 22.75: Bb3 [C3 C4 E4]
+  m7 23: F2 A3 C4 F4
+  m7 24: F3 A3 C4 F4
+  m7 24.5: Eb3 [A3 C4 F4]
+  m8 25: D3 Bb3 F4 Bb4
+  m8 25.5: Eb3 G4 [Bb3 Bb4]
+  m8 26: D3 Eb4 A4 C5
+  m8 26.5: C3 [Eb4 A4 C5]
+  m8 27: Bb2 F4 Bb4 D5
+  m8 27.5: Bb3 [F4 Bb4 D5]
+  m8 28: G4 C5 Eb5 [Bb3]
+  m8 28.5: A3 F4 [C5 Eb5]   (last onset heard by the judging point)

@@ -97,7 +97,6 @@ fn word(verdict: Verdict) -> &'static str {
     match verdict {
         Verdict::Better => "better",
         Verdict::Unchanged => "",
-        Verdict::Earned => "worse, but earned",
-        Verdict::Fails => "worse",
+        Verdict::NeedsJudging | Verdict::Fails => "worse",
     }
 }

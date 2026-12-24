@@ -1,0 +1,27 @@
+H010: early-choral-monteverdi-claudio-madrigals-book-5-06, measure 7, time 26.125 (quarter notes from the start)
+judging point: time 34.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: viio
+chord to judge: A M 6 (A major triad, first inversion)
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-06 around 26.125
+--- expert (main)
+m6         20.00   d: III [FM]
+m6         22.00   d: i [Dm]
+m7         24.00   d: viio [C#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m6 20: F3 C5 F5
+  m6 20.75: G5 [F3 C5 F5]
+  m6 21: A5 [F3 C5 F5]
+  m6 21.5: E3 [C5 F5 A5]
+  m6 22: D3 D5 [F5 A5]
+  m6 23: D3 [D5 F5 A5]
+  m7 24: C#3 E5 F5 A5
+  m7 25: E5 G5 [C#3 E5]
+  m7 26: E5 G5 [C#3]   <== the moment, at time 26.125, while these notes sound
+  m8 28: D3 A4 D5 F5
+  m8 29: E5 G5 [D3 A4]
+  m8 30: F5 A5 [D3 A4]
+  m8 31: E3 [A4 F5 A5]
+  m9 32: F3 A4 F5 A5
+  m9 33: G3 B4 [F5 A5]
+  m9 34: A3 C#5 E5 [A5]   (last onset heard by the judging point)

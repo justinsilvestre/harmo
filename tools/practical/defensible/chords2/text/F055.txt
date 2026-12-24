@@ -1,0 +1,101 @@
+F055: variations-and-grounds-mozart-wolfgang-amadeus-k455, measure 265, time 930.125 (quarter notes from the start)
+judging point: time 938.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V7 | G: V7
+chord to judge: F# d (F-sharp diminished triad, root position)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k455 around 930.125
+--- expert (main)
+m264      924.50   G: I64 [GM]
+m265      928.50   G: V7 [DMm7]
+--- expert (B)
+m264      924.50   G: I64 [GM]
+m265      928.50   G: V7 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m263 922.252: E4
+  m263 922.502: D4
+  m263 922.752: G4
+  m263 923.002: A#3
+  m263 923.252: C4
+  m263 923.502: B3
+  m263 923.752: D4
+  m263 924.002: F#3
+  m263 924.252: A3
+  m264 924.502: G3
+  m264 924.669: B3
+  m264 924.835: A3
+  m264 925.002: G3
+  m264 925.169: F#3
+  m264 925.335: E3
+  m264 925.502: D3
+  m264 925.669: G3
+  m264 925.835: F#3
+  m264 926.002: E3
+  m264 926.169: D3
+  m264 926.335: C3
+  m264 926.502: B2
+  m264 926.669: E3
+  m264 926.835: D3
+  m264 927.002: C3
+  m264 927.169: B2
+  m264 927.335: A2
+  m264 927.502: G2
+  m264 927.669: B2
+  m264 927.835: A2
+  m264 928.002: G2
+  m264 928.169: F#2
+  m264 928.335: E2
+  m265 928.502: D2
+  m265 929.252: F#2
+  m265 929.502: E2
+  m265 929.752: G2
+  m265 930.002: F#2   <== the moment, at time 930.125, while these notes sound
+  m265 930.252: A2
+  m265 930.502: G2
+  m265 930.752: B2
+  m265 931.002: A2
+  m265 931.252: C3
+  m265 931.502: B2
+  m265 931.752: D3
+  m265 932.002: C3
+  m265 932.252: E3
+  m266 932.502: D3
+  m266 932.627: F#3
+  m266 932.752: E3
+  m266 932.877: G3
+  m266 933.002: F#3
+  m266 933.127: A3
+  m266 933.252: G3
+  m266 933.377: B3
+  m266 933.502: A3
+  m266 933.627: C4
+  m266 933.752: B3
+  m266 933.877: D4
+  m266 934.002: C4
+  m266 934.127: E4
+  m266 934.252: D4
+  m266 934.377: F#4
+  m266 934.502: E4
+  m266 934.627: G4
+  m266 934.752: F#4
+  m266 934.877: A4
+  m266 935.002: G4
+  m266 935.127: B4
+  m266 935.252: A4
+  m266 935.377: C5
+  m266 935.502: B4
+  m266 935.627: D5
+  m266 935.752: C5
+  m266 935.877: E5
+  m266 936.002: D5
+  m266 936.127: F#5
+  m266 936.252: E5
+  m266 936.377: G5
+  m267 936.502: F#5
+  m267 936.627: A5
+  m267 936.752: G5
+  m267 936.877: B5
+  m267 937.002: A5
+  m267 937.127: C6
+  m267 937.252: B5
+  m267 937.377: D6
+  m267 937.502: C6   (last onset heard by the judging point)

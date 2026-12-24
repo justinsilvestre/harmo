@@ -1,0 +1,86 @@
+[
+ {
+  "name": "J040",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "high",
+  "reason": "E3, G3 and repeated C4 in the left hand give C major over E; the only Bb is Bb4, one passing step in the rising scale from C4 to Ab5."
+ },
+ {
+  "name": "J034",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "The harmony is E7, but the bass line is G#3 B3 B3 going to A3; E4 is only the repeated off-beat note above it, not a convincing bass."
+ },
+ {
+  "name": "J022",
+  "verdict": "doubtful",
+  "relation": "root left out",
+  "confidence": "medium",
+  "reason": "F3 with B, F and D fits B diminished over F, but G3 sounds on the second half of the beat within the same broken figure, making it G7 over F."
+ },
+ {
+  "name": "J006",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "high",
+  "reason": "At the moment C3 G3 E4 C5 sound, a complete C major triad in root position; Bb3 has already moved on to G3."
+ },
+ {
+  "name": "J024",
+  "verdict": "plausible",
+  "relation": "root added, seventh chord",
+  "confidence": "high",
+  "reason": "E3 C#4 G5 sound here, and A3 was struck over the same E3 with G4 and C#5 one beat earlier, so A7 over E spans the bar."
+ },
+ {
+  "name": "J004",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "C4 then Eb4 with A4 spell A diminished across the beat; Eb4 is the lowest note at the moment, lasts as long as C4 and steps down to D4 as a bass would."
+ },
+ {
+  "name": "J021",
+  "verdict": "doubtful",
+  "relation": "root added",
+  "confidence": "low",
+  "reason": "The notes are D3 F3 D4 B4 with no G anywhere in the chord; it acts like a dominant of C, but G7 over D has to supply its root in the mind."
+ },
+ {
+  "name": "J031",
+  "verdict": "plausible",
+  "relation": "root added, seventh chord",
+  "confidence": "high",
+  "reason": "D3 on the downbeat, then A3 with C4 and F#4, spell D7 across the bar, and A3 is the bass at the moment."
+ },
+ {
+  "name": "J015",
+  "verdict": "doubtful",
+  "relation": "root added, seventh chord",
+  "confidence": "medium",
+  "reason": "The octaves give A, C and Eb with B and D passing, and no F sounds in the bar; F is only remembered from the F minor bar before."
+ },
+ {
+  "name": "J039",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "The harmony is G major set by the low G1 G2; B4 is one short note in an unaccompanied descending run to G4, and hardly a bass."
+ },
+ {
+  "name": "J013",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "F belongs to the G7 held above, but F2 is one off-beat sixteenth in a bass scale running from B3 down to D2, so it is heard as passing."
+ },
+ {
+  "name": "J011",
+  "verdict": "doubtful",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "G#3 is an off-beat eighth passing between A3 and F#3 in a descending bass under the held A major chord, heard as a passing note and not a chordal seventh."
+ }
+]

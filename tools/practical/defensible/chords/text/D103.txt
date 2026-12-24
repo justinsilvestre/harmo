@@ -1,0 +1,139 @@
+D103: variations-and-grounds-mozart-wolfgang-amadeus-k353, measure 123, time 368 (quarter notes from the start)
+judging point: time 376 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V43 | Eb: V43
+chord to judge: D d 64 (D diminished triad, second inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k353 around 368
+--- expert (main)
+m120      360.00   Eb: I [EbM]
+m121      361.50   Eb: V43 [BbMm7]
+m121      363.00   Eb: V7 [BbMm7]
+m122      364.50   Eb: I [EbM]
+m123      367.50   Eb: V43 [BbMm7]
+--- expert (B)
+m120      360.00   Eb: I [EbM]
+m121      361.50   Eb: V43 [BbMm7]
+m121      363.00   Eb: V7 [BbMm7]
+m122      364.50   Eb: I [EbM]
+m123      367.50   Eb: V43 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m120 360: Eb4 Bb5
+  m120 360.125: Bb4 [Bb5]
+  m120 360.25: G4 [Bb5]
+  m120 360.375: Bb4 [Bb5]
+  m120 360.5: G4 [Bb5]
+  m120 360.625: Bb4 [Bb5]
+  m120 360.75: G4 [Bb5]
+  m120 360.875: Bb4 [Bb5]
+  m120 361: G4 Ab5
+  m120 361.125: Bb4 G5
+  m120 361.25: G4 F5
+  m120 361.375: Bb4 Eb5
+  m121 361.5: F4 D5
+  m121 361.625: Bb4 [D5]
+  m121 361.75: Ab4 F5
+  m121 361.875: Bb4 [F5]
+  m121 362: Ab4 Ab5
+  m121 362.125: Bb4 [Ab5]
+  m121 362.25: Ab4 [Ab5]
+  m121 362.375: Bb4 [Ab5]
+  m121 362.5: Ab4
+  m121 362.625: Bb4
+  m121 362.75: Ab4
+  m121 362.875: Bb4
+  m121 363: Bb3 G5
+  m121 363.125: Bb4 [G5]
+  m121 363.25: D4 F5
+  m121 363.375: Bb4 [F5]
+  m121 363.5: Bb3 Ab5
+  m121 363.625: Bb4 [Ab5]
+  m121 363.75: Eb4 G5
+  m121 363.875: Bb4 [G5]
+  m121 364: Bb3 Bb5
+  m121 364.125: Bb4 [Bb5]
+  m121 364.25: F4 Ab5
+  m121 364.375: Bb4 [Ab5]
+  m122 364.5: Eb4 F#5
+  m122 364.625: Bb4 [F#5]
+  m122 364.75: G4 [F#5]
+  m122 364.875: Bb4 [F#5]
+  m122 365: G4 G5
+  m122 365.125: Bb4 [G5]
+  m122 365.25: G4 [G5]
+  m122 365.375: Bb4 [G5]
+  m122 365.5: G4
+  m122 365.625: Bb4
+  m122 365.75: G4
+  m122 365.875: Bb4
+  m122 366: Eb3 Bb5
+  m122 366.125: Bb3 [Bb5]
+  m122 366.25: G3 [Bb5]
+  m122 366.375: Bb3 [Bb5]
+  m122 366.5: G3 [Bb5]
+  m122 366.625: Bb3 [Bb5]
+  m122 366.75: G3 C6
+  m122 366.875: Bb3 Bb5
+  m122 367: G3 Ab5
+  m122 367.125: Bb3 G5
+  m122 367.25: G3 F5
+  m122 367.375: Bb3 Eb5
+  m123 367.5: F3 D5
+  m123 367.625: Bb3 [D5]
+  m123 367.75: Ab3 F5
+  m123 367.875: Bb3 [F5]
+  m123 368: Ab3 Ab5   <== the moment
+  m123 368.125: Bb3 [Ab5]
+  m123 368.25: Ab3 [Ab5]
+  m123 368.375: Bb3 [Ab5]
+  m123 368.5: Ab3
+  m123 368.625: Bb3
+  m123 368.75: Ab3 F5
+  m123 368.875: Bb3 G5
+  m123 369: Bb2 Ab5
+  m123 369.125: Bb5 [Bb2]
+  m123 369.25: Ab5 [Bb2]
+  m123 369.375: G5 [Bb2]
+  m123 369.5: F5
+  m123 369.625: Eb5
+  m123 369.75: D5
+  m123 369.875: C5
+  m123 370: Bb2 D3 Ab3 Bb4
+  m123 370.125: Ab4 [Bb2 D3 Ab3]
+  m123 370.25: G4 [Bb2 D3 Ab3]
+  m123 370.375: F4 [Bb2 D3 Ab3]
+  m124 370.5: Eb3 G3 Eb4
+  m124 371: Bb2
+  m124 371.5: Eb3
+  m124 372: Bb2 D3
+  m124 372.125: F4 [Bb2 D3]
+  m124 372.25: Eb4 [Bb2 D3]
+  m124 372.375: F4 [Bb2 D3]
+  m124 372.5: D4 [Bb2 D3]
+  m124 372.625: Eb4 [Bb2 D3]
+  m124 372.75: C4 [Bb2 D3]
+  m124 372.875: D4 [Bb2 D3]
+  m124 373: Bb3 [Bb2 D3]
+  m124 373.125: C4 [Bb2 D3]
+  m124 373.25: Ab3 [Bb2 D3]
+  m124 373.375: Bb3 [Bb2 D3]
+  m125 373.5: Bb2 Eb3 G3
+  m125 373.625: G4 [Bb2 Eb3]
+  m125 373.75: F4 [Bb2 Eb3]
+  m125 373.875: G4 [Bb2 Eb3]
+  m125 374: Eb4 [Bb2 Eb3]
+  m125 374.125: F4 [Bb2 Eb3]
+  m125 374.25: D4 [Bb2 Eb3]
+  m125 374.375: Eb4 [Bb2 Eb3]
+  m125 374.5: C4 [Bb2 Eb3]
+  m125 374.625: D4 [Bb2 Eb3]
+  m125 374.75: Bb3 [Bb2 Eb3]
+  m125 374.875: C4 [Bb2 Eb3]
+  m125 375: Bb2 C3 A3
+  m125 375.125: C5 [Bb2 C3]
+  m125 375.25: Bb4 [Bb2 C3]
+  m125 375.375: C5 [Bb2 C3]
+  m125 375.5: A4 [Bb2 C3]
+  m125 375.625: Bb4 [Bb2 C3]
+  m125 375.75: G4 [Bb2 C3]
+  m125 375.875: A4 [Bb2 C3]
+  m125 376: F4 [Bb2 C3]   (last onset heard by the judging point)

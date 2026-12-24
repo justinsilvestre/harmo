@@ -49,6 +49,7 @@ impl Fixture {
             sounding: vec![mask; labels.len()],
             lowest: vec![Some(lowest); labels.len()],
             lowest_midi: vec![octaves(mask, lowest); labels.len()],
+            rising: vec![0; labels.len()],
         };
         Fixture { labels, sounds, inversion_heard: false }
     }
@@ -340,9 +341,11 @@ fn the_triad_does_not_count_over_a_seventh_that_sounds_throughout() {
 
 #[test]
 fn the_seventh_chord_counts_over_a_triad_whose_seventh_sounds_in_part() {
-    let fixture =
-        Fixture::new(&[(label(V, "G"), 8)], "G", &["G", "B", "D"]).sounding_at(4..6, &["G", "B", "D", "F"]);
-    assert_eq!(fixture.credit(label(V7, "G"), 1, 0), Some(Credit::Seventh));
+    let dominant = || Fixture::new(&[(label(V, "G"), 8)], "G", &["G", "B", "D"]);
+    let into_the_next = dominant().sounding_at(6..8, &["G", "B", "D", "F"]);
+    assert_eq!(into_the_next.credit(label(V7, "G"), 1, 0), Some(Credit::Seventh));
+    let brief = dominant().sounding_at(4..6, &["G", "B", "D", "F"]);
+    assert_eq!(brief.credit(label(V7, "G"), 1, 0), None);
 }
 
 #[test]
@@ -639,9 +642,12 @@ fn the_dominant_over_a_bass_that_is_not_lowest_does_not_count_over_the_leading_t
 }
 
 #[test]
-fn the_leading_tone_chord_counts_over_the_dominant_before_it_where_its_bass_is_lowest() {
-    let fixture = dominant_then_leading_tone_seventh().lowest_at(0..4, "B");
-    assert_eq!(fixture.credit(label(VIIO7, "B"), 1, 0), Some(Credit::Dominant));
+fn the_leading_tone_chord_counts_over_the_dominant_before_it_where_the_dominants_root_is_silent() {
+    let labels = [(label(V7, "B"), 4), (label(VIIO7, "B"), 4), (label(I, "C"), 4)];
+    let with_root = || Fixture::new(&labels, "B", &["G", "B", "D", "F"]);
+    let without_root = with_root().sounding_at(1..2, &["B", "D", "F", "Ab"]);
+    assert_eq!(without_root.credit(label(VIIO7, "B"), 1, 0), Some(Credit::Dominant));
+    assert_eq!(with_root().credit(label(VIIO7, "B"), 1, 0), None);
 }
 
 #[test]

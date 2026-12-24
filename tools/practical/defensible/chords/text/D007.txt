@@ -1,0 +1,51 @@
+D007: variations-and-grounds-beethoven-ludwig-van-woo-76, measure 254, time 408.75 (quarter notes from the start)
+judging point: time 416.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V/#IV | F: V/#IV
+chord to judge: D# d 6 (D-sharp diminished triad, first inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-76 around 408.75
+--- expert (main)
+m250      401.00   F: I6/#IV [BM]
+m251      402.00   F: I/#IV [BM]
+m252      404.00   F: IV/#IV [EM]
+m252      405.00   F: I6/#IV [BM]
+m253      406.00   F: V/#IV [F#M]
+--- expert (B)
+m250      401.00   F: I6/#IV [BM]
+m251      402.00   F: I/#IV [BM]
+m252      404.00   F: IV/#IV [EM]
+m252      405.00   F: I6/#IV [BM]
+m253      406.00   F: V/#IV [F#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m250 401: D#4 F#5
+  m250 401.5: E#5
+  m251 402: F#5
+  m251 402.5: B4 F#5
+  m251 403: D#5 B5
+  m251 403.5: B4 B5
+  m252 404: E5 A#5
+  m252 404.5: B4 G#5
+  m252 405: D#5 F#5
+  m252 405.5: E#5
+  m253 406: F#5
+  m253 406.5: E#5
+  m253 407: F#5
+  m253 407.5: E#5
+  m254 408: F#5
+  m254 408.5: E#5   <== the moment, at time 408.75, while these notes sound
+  m254 409: F#5
+  m254 409.5: E#5
+  m255 410: F#5 A5
+  m255 410.5: E#5 G#5
+  m255 411: F#5 A5
+  m255 411.5: E#5 G#5
+  m256 412: F#5 A5
+  m256 412.5: E#5 G#5
+  m256 413: F#5 A5
+  m256 413.5: E#5 G#5
+  m257 414: D4 D5 F#5 A5
+  m257 414.5: F#4 D5 F#5 A5
+  m257 415: D5 F#5 A5 [F#4]
+  m257 415.5: D4 D5 F#5 A5
+  m258 416: A4 C#5 E5 A5
+  m258 416.5: C#5 E5 A5 [A4]   (last onset heard by the judging point)

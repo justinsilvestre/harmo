@@ -1,0 +1,77 @@
+H035: quartets-beethoven-ludwig-van-op018-no1-4, measure 245, time 488.75 (quarter notes from the start)
+judging point: time 496.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V
+chord to judge: E d 64 (E diminished triad, second inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no1-4 around 488.75
+--- expert (main)
+m241      481.00   C: IV [FM]
+m241      481.50   C: V65/V [DMm7]
+m242      482.00   C: I64 [CM]
+m242      482.50   C: V7 [GMm7]
+m242      483.00   C: I [CM]
+m243      484.00   F: I [FM]
+m244      486.00   F: viio6 [Ed]
+m244      487.00   F: V7 [CMm7]
+m245      488.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m241 480.833: B4 [E3 C4 G4 C5]
+  m241 481: F3 C4 A4 [C4]
+  m241 481.5: F#3 D4 C5 C6
+  m242 482: G3 E4 G4 C5
+  m242 482.5: G2 F4 B4 E5
+  m242 482.75: D5 [G2 F4 B4]
+  m242 483: C3 E4 G4 C5
+  m243 484: A4 F5
+  m243 484.167: G#4 E5
+  m243 484.333: A4 F5 [G#4 E5]
+  m243 484.5: Bb4 G5
+  m243 484.667: A4 F5
+  m243 484.833: G4 E5 [A4 F5]
+  m243 485: F4 A4 D5
+  m243 485.167: E4 G4 C5
+  m243 485.333: D4 F4 Bb4 [E4 G4 C5]
+  m243 485.5: C4 E4 A4
+  m243 485.667: Bb3 D4 G4
+  m243 485.833: A3 C4 F4 [Bb3 D4 G4]
+  m244 486: G3 Bb3 E4
+  m244 486.5: G3 Bb3 E4
+  m244 487: C3 Bb3 E4 G4
+  m244 487.5: C3
+  m245 488: C2 Bb4 G5
+  m245 488.167: A4 F#5 [C2]
+  m245 488.333: Bb4 G5 [C2 A4 F#5]
+  m245 488.5: C5 A5
+  m245 488.667: Bb4 G5   <== the moment, at time 488.75, while these notes sound
+  m245 488.833: A4 F5 [Bb4 G5]
+  m245 489: G4 Bb4 E5
+  m245 489.167: F4 A4 D5
+  m245 489.333: E4 G4 C5 [F4 A4 D5]
+  m245 489.5: D4 F4 Bb4
+  m245 489.667: C4 E4 A4
+  m245 489.833: Bb3 D4 G4 [C4 E4 A4]
+  m246 490: A3 C4 F4
+  m246 490.5: A3 C4 F4
+  m246 491: F3 C4 F4 A4
+  m246 491.5: F3
+  m247 492: F2 C5
+  m247 492.167: B4 [F2]
+  m247 492.333: C5 [F2 B4]
+  m247 492.5: E3 C4 G4 D5
+  m247 492.667: C5 [E3 C4 G4]
+  m247 492.833: B4 [E3 C4 G4 C5]
+  m247 493: F3 C4 A4 [C4]
+  m247 493.5: F2 C4 A4 F5
+  m248 494: C5
+  m248 494.167: B4
+  m248 494.333: C5 [B4]
+  m248 494.5: E3 C4 G4 D5
+  m248 494.667: C5 [E3 C4 G4]
+  m248 494.833: B4 [E3 C4 G4 C5]
+  m248 495: F3 C4 A4 [C4]
+  m248 495.5: F2 C4 A4 A5
+  m249 496: C5
+  m249 496.167: B4
+  m249 496.333: C5 [B4]
+  m249 496.5: E3 C4 G4 D5
+  m249 496.667: C5 [E3 C4 G4]   (last onset heard by the judging point)

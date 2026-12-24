@@ -1,0 +1,82 @@
+L014: piano-sonatas-mozart-wolfgang-amadeus-k283-1, measure 29, time 86.5 (quarter notes from the start)
+judging point: time 94.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V65 | D: V6
+chord to judge: viio in D (D major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k283-1 around 86.5
+--- expert (main)
+m27        79.00   D: I6 [DM]
+m27        80.00   D: V43 [AMm7]
+m27        81.00   D: I [DM]
+m28        82.00   D: V6 [AM]
+m28        83.00   D: vi7 [Bmm7]
+m28        84.00   D: V [AM]
+m29        85.00   D: vi7 [Bmm7]
+m29        86.00   D: V65 [AMm7]
+--- expert (DT)
+m27        79.00   D: I6 [DM]
+m27        80.00   D: V43 [AMm7]
+m27        81.00   D: I [DM]
+m28        82.00   D: V6 [AM]
+m28        83.00   D: vi [Bm]
+m28        84.00   D: V [AM]
+m29        85.00   D: vi [Bm]
+m29        86.00   D: V6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m26 78.5: A4
+  m27 79: F#4
+  m27 79.25: A4
+  m27 79.5: F#4 A5
+  m27 79.75: A4 B5
+  m27 80: E4 G5
+  m27 80.25: A4 [G5]
+  m27 80.5: E4 G5
+  m27 80.75: A4 A5
+  m27 81: D4 F#5
+  m27 81.25: A4 [F#5]
+  m27 81.5: D4 F#5
+  m27 81.75: A4 G5
+  m28 82: C#4 E5
+  m28 82.25: A4 [E5]
+  m28 82.5: C#4 E5
+  m28 82.75: A4 F#5
+  m28 83: B3 D5
+  m28 83.25: A4 [D5]
+  m28 83.5: B3 D5
+  m28 83.75: A4 E5
+  m28 84: A3 C#5
+  m28 84.25: A4 [C#5]
+  m28 84.5: A3 C#5
+  m28 84.75: A4 E5
+  m29 85: B3 D5
+  m29 85.25: A4 E5
+  m29 85.5: B3 F#5
+  m29 85.75: A4 D5
+  m29 86: C#4 E5
+  m29 86.25: A4 F#5
+  m29 86.5: C#4 G5   <== the moment
+  m29 86.75: A4 E5
+  m29 87: D4 F#5
+  m29 87.25: A4 G5
+  m29 87.5: D4 A5
+  m29 87.75: A4 F#5
+  m30 88: E4 A5
+  m30 88.25: A4 G5
+  m30 88.5: E4 A5
+  m30 88.75: A4 G5
+  m30 89: C#4 E5
+  m30 89.25: A4 [E5]
+  m30 89.5: C#4 [E5]
+  m30 89.75: A4 [E5]
+  m30 90: A3
+  m30 90.25: G3
+  m30 90.5: F#3
+  m30 90.75: E3
+  m31 91: D3
+  m31 91.5: D5 [D3]
+  m31 92: C#5
+  m31 92.5: D5
+  m31 93: C#4 E5 G5
+  m31 93.5: D4 D5 F#5
+  m32 94: D3
+  m32 94.5: D5 [D3]   (last onset heard by the judging point)

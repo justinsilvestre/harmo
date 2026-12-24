@@ -97,9 +97,8 @@ pub fn is_leading_tone_chord_of_either_mode(a: &Label, b: &Label) -> bool {
 /// Reports whether one label is a dominant seventh
 /// on the fifth degree and the other the leading-tone triad of the same key and tonicization,
 /// while the dominant's root is not sounding (`sounding` holds one bit per pitch class).
-/// The two must share a bass, unless the dominant seventh is written in root position:
-/// with its root silent, that figure names the implied root rather than a sounding bass.
-/// With the root absent, the two name the same sounding pitches.
+/// With the root absent, the two name the same sounding pitches over the same bass: what is literally a vii° triad
+/// "implies V65 with a missing root" (Burstein and Straus 2016, p. 299).
 /// A leading-tone seventh chord adds the dominant's ninth,
 /// so it names another chord and is not matched.
 pub fn is_rootless_dominant(a: &Label, b: &Label, sounding: u16) -> bool {
@@ -112,7 +111,7 @@ pub fn is_rootless_dominant(a: &Label, b: &Label, sounding: u16) -> bool {
     let root_is_silent = sounding & (1 << pitch_class(dominant.root)) == 0;
     same_place
         && is_leading_tone_chord(leading)
-        && (pitch_class(a.bass()) == pitch_class(b.bass()) || dominant.bass() == dominant.root)
+        && pitch_class(a.bass()) == pitch_class(b.bass())
         && root_is_silent
 }
 

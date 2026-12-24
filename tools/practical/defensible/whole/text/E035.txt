@@ -1,0 +1,61 @@
+E035: openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume, measure 21, time 83 (quarter notes from the start)
+judging point: time 91 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I
+chord to judge: I65 in A (A major), as a Roman numeral
+
+=== openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume around 83
+--- expert (main)
+m20        76.00   Ab: IV [DbM]
+m20        78.00   Ab: iv [Dbm]
+m21        80.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 75: Ab4
+  m19 75.5: C3 Ab3 Eb4 Ab4 [Ab4]
+  m20 76: Db3 Ab3 F4 Ab4
+  m20 76.5: Db3 Ab3 F4 Ab4 [F4]
+  m20 77.5: Db3 Ab3 F4 Ab4
+  m20 78: Db3 Ab3 Fb4 Ab4
+  m20 78.5: Db3 Ab3 Fb4 Ab4
+  m20 79.5: Db3 Ab3 Fb4 Ab4
+  m21 80: A2 C#4 C#5
+  m21 80.3333: C#3 E4 [C#5]
+  m21 80.6667: E3 A4 [C#5]
+  m21 81: A3 C#5
+  m21 81.3333: E3 A4 [C#5]
+  m21 81.5: B4 [E3 A4]
+  m21 81.6667: C#3 E4 [B4]
+  m21 82: A2 C#4 A4
+  m21 82.3333: C#3 E4 [A4]
+  m21 82.5: G#4 [C#3 E4]
+  m21 82.6667: E3 A4 [G#4]
+  m21 82.75: A4 [E3 A4]
+  m21 83: A3 C#5   <== the moment
+  m21 83.3333: E3 A4 [C#5]
+  m21 83.5: B4 [E3 A4]
+  m21 83.6667: C#3 E4 [B4]
+  m22 84: B2 D4 A4
+  m22 84.3333: D3 E4 [A4]
+  m22 84.6667: E3 G#4 [A4]
+  m22 84.75: G#4 [E3 G#4]
+  m22 85: G#3 G#4 B4
+  m22 85.3333: E3 G#4 [G#4]
+  m22 85.6667: D3 E4 [G#4]
+  m22 86: B2 D4
+  m22 86.3333: D3 E4
+  m22 86.6667: E3 G#4
+  m22 87: G#3 B4
+  m22 87.3333: E3 G#4
+  m22 87.6667: D3 E4
+  m23 88: B2 D4 D5
+  m23 88.3333: D3 E4 [D5]
+  m23 88.6667: E3 G#4 [D5]
+  m23 89: G#3 B4 D5
+  m23 89.3333: E3 G#4 [D5]
+  m23 89.5: C#5 [E3 G#4]
+  m23 89.6667: D3 E4 [C#5]
+  m23 90: B2 D4 B4
+  m23 90.3333: D3 E4 [B4]
+  m23 90.5: A#4 [D3 E4]
+  m23 90.6667: E3 G#4 [A#4]
+  m23 90.75: B4 [E3 G#4]
+  m23 91: G#3 B4 D5   (last onset heard by the judging point)

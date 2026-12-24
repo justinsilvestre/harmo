@@ -1,0 +1,50 @@
+D070: quartets-beethoven-ludwig-van-op074-1, measure 51, time 201.625 (quarter notes from the start)
+judging point: time 209.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V2
+chord to judge: A dm7 43 (A half-diminished seventh, second inversion)
+
+=== quartets-beethoven-ludwig-van-op074-1 around 201.625
+--- expert (main)
+m49       194.00   Bb: I [BbM]
+m49       195.00   Bb: V [FM]
+m50       196.00   Bb: I [BbM]
+m50       198.00   Bb: V [FM]
+m50       199.50   Bb: V64/ii [GM]
+m51       200.00   Bb: ii6 [Cm]
+m51       201.00   Bb: V2 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m49 194: Bb2 F3 D4 Bb4
+  m49 194.5: Bb2 F3 D4 F4
+  m49 195: F2 F3 A3 C5
+  m49 195.5: F2 F3 A3 F4
+  m50 196: Bb2 Bb3 F4 D5
+  m50 196.5: F4 [Bb2 F4 D5]
+  m50 197.5: F#4
+  m50 198: G4
+  m50 198.5: F4 A4
+  m50 199: C4 [A4]
+  m50 199.5: D4 B4 G5
+  m51 200: Eb4 C5 [G5]
+  m51 200.5: Eb2 G3 G4 F5
+  m51 201: A3 A4 [Eb2 F5]
+  m51 201.5: Eb2 F3 F4 C6   <== the moment, at time 201.625, while these notes sound
+  m51 202: D2 Bb3 Bb4 F5
+  m51 202.5: D2 F3 F4 D6
+  m51 203: A2 C4 C5 F5
+  m51 203.5: A2 F3 F4 Eb6
+  m52 204: Bb2 Bb3 D5 D6
+  m52 204.5: D5 F5 [Bb2 Bb3]
+  m52 205: D5 F5 [Bb3]
+  m52 205.5: D5 F5 [Bb3]
+  m52 206: D5 F5 [Bb3]
+  m52 206.25: A3 [D5 F5]
+  m52 206.5: G3 [D5 F5]
+  m52 206.75: F3 [D5 F5]
+  m52 207: G3
+  m52 207.25: A3
+  m52 207.5: Bb3
+  m52 207.75: C4
+  m53 208: Bb3 D4
+  m53 208.5: D5 Bb5 [Bb3 D4]
+  m53 209: D5 Bb5 [Bb3 D4]
+  m53 209.5: D5 Bb5 [Bb3 D4]   (last onset heard by the judging point)

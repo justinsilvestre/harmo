@@ -1,0 +1,35 @@
+D113: variations-and-grounds-mozart-wolfgang-amadeus-k025, measure 9, time 34.75 (quarter notes from the start)
+judging point: time 42.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: G MM7 43 (G major seventh, second inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k025 around 34.75
+--- expert (main)
+m8         29.00   D: I6 [DM]
+m8         32.00   D: viio [C#d]
+m9         33.00   D: I [DM]
+--- expert (B)
+m8         29.00   D: I6 [DM]
+m8         32.00   D: viio [C#d]
+m9         33.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 27: D3 F#5
+  m7 28: E3 G5
+  m8 29: F#3 A5
+  m8 30.5: G3 B5
+  m8 31: F#3 A5
+  m8 32: C#3 G5
+  m9 33: D3 G5
+  m9 33.5: E3 [G5]
+  m9 34: F#3 F#5
+  m9 34.5: G3 [F#5]   <== the moment, at time 34.75, while these notes sound
+  m9 35: A3 E5
+  m9 35.5: A2 [E5]
+  m9 36: B2 [E5]
+  m9 36.5: C#3 [E5]
+  m10 37: D3 D5
+  m10 38: C#3 E5
+  m10 39: D3 F#5
+  m10 40: E3 G5
+  m11 41: F#3 A5
+  m11 42: C#3 [A5]   (last onset heard by the judging point)

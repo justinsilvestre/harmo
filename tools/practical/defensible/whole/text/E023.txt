@@ -1,0 +1,88 @@
+E023: quartets-beethoven-ludwig-van-op130-1, measure 207, time 800.875 (quarter notes from the start)
+judging point: time 808.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V64
+chord to judge: viio6 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-1 around 800.875
+--- expert (main)
+m205      793.00   Bb: viio6 [Ad]
+m205      793.50   Bb: I [BbM]
+m206      794.00   Bb: viio [Ad]
+m206      794.50   Bb: V43/V [CMm7]
+m206      795.00   Bb: V [FM]
+m206      795.50   Bb: viio/V [Ed]
+m206      796.00   Bb: V2 [FMm7]
+m206      796.50   Bb: I6 [BbM]
+m206      797.00   Bb: viio6 [Ad]
+m206      797.50   Bb: I [BbM]
+m207      798.00   Bb: V6 [FM]
+m207      798.50   Bb: vi [Gm]
+m207      799.00   Bb: V7 [FMm7]
+m207      799.50   Bb: vii64 [Am]
+m207      800.00   Bb: V2 [FMm7]
+m207      800.50   Bb: V64 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m205 793: C4 Eb4 A4 C6
+  m205 793.25: F4 [C4 A4 C6]
+  m205 793.5: Bb3 Eb4 Bb4 D6
+  m205 793.75: D4 [Bb3 Bb4 D6]
+  m206 794: A3 C4 C5 Eb6
+  m206 794.25: D5 [A3 C4 Eb6]
+  m206 794.5: G3 G4 C5 E6
+  m206 794.75: Bb4 [G3 G4 E6]
+  m206 795: F3 A4 F6
+  m206 795.25: Bb4 [F3 A4 F6]
+  m206 795.5: E3 A4 Bb4 [F6]
+  m206 795.75: G4 [E3 Bb4 F6]
+  m206 796: Eb3 F4 A4 F6
+  m206 796.25: G4 [Eb3 A4 F6]
+  m206 796.5: D3 F4 Bb4 G6
+  m206 796.75: E4 [D3 Bb4 G6]
+  m206 797: C3 Eb4 C5 A6
+  m206 797.25: F4 [C3 C5 A6]
+  m206 797.5: Bb2 Eb4 D5 [A6]
+  m206 797.75: D4 [Bb2 D5 A6]
+  m207 798: A2 C4 C5 A6
+  m207 798.25: D4 [A2 C5 A6]
+  m207 798.5: G2 C4 D5 Bb6
+  m207 798.75: Bb3 [G2 D5 Bb6]
+  m207 799: F2 A3 Eb5 C7
+  m207 799.25: Bb3 [F2 Eb5 C7]
+  m207 799.5: E2 A3 E5 [C7]
+  m207 799.75: G3 [E2 E5 C7]
+  m207 800: Eb2 F3 F5 [C7]
+  m207 800.25: G3 [Eb2 F5 C7]
+  m207 800.5: C3 F3 F4 A5
+  m207 800.75: Eb3 [C3 F4 A5]   <== the moment, at time 800.875, while these notes sound
+  m207 801: Bb2 D3 F5 Bb5
+  m207 801.25: Eb3 [Bb2 F5 Bb5]
+  m207 801.5: A2 D3 F5 C6
+  m207 801.75: C3 [A2 F5 C6]
+  m208 802: Bb2 F3 F5 D6
+  m208 802.25: G5 [Bb2 F3 D6]
+  m208 802.5: F5 [Bb2 F3 D6]
+  m208 802.75: Eb5 [Bb2 F3 D6]
+  m208 803: D5 [Bb2 F3 D6]
+  m208 803.25: Eb5 [Bb2 F3 D6]
+  m208 803.5: D5 [Bb2 F3 D6]
+  m208 803.75: C5 [Bb2 F3 D6]
+  m208 804: Eb2 Bb3 C5 G6
+  m208 804.25: Bb4 [Eb2 Bb3 G6]
+  m208 804.5: A4 [Eb2 Bb3 G6]
+  m208 804.75: Bb4 [Eb2 Bb3 G6]
+  m208 805: C5 [Eb2 Bb3 G6]
+  m208 805.25: Bb4 [Eb2 Bb3 G6]
+  m208 805.5: A4 [Eb2 Bb3 G6]
+  m208 805.75: G4 [Eb2 Bb3 G6]
+  m209 806: D2 F4 Bb4 F6
+  m209 806.25: G4 [D2 Bb4 F6]
+  m209 806.5: F4 [D2 Bb4 F6]
+  m209 806.75: Eb4 [D2 Bb4 F6]
+  m209 807: D4 [D2 Bb4 F6]
+  m209 807.25: Eb4 [D2 Bb4 F6]
+  m209 807.5: D4 C5 [D2 F6]
+  m209 807.75: C4 D5 [D2 F6]
+  m209 808: C2 C4 D5 A6
+  m209 808.25: Bb3 [C2 D5 A6]
+  m209 808.5: A3 Eb5 [C2 A6]
+  m209 808.75: G3 [C2 Eb5 A6]   (last onset heard by the judging point)

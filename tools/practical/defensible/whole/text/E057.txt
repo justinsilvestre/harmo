@@ -1,0 +1,52 @@
+E057: quartets-beethoven-ludwig-van-op130-4, measure 14, time 19.625 (quarter notes from the start)
+judging point: time 27.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V6
+chord to judge: viio in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-4 around 19.625
+--- expert (main)
+m9         12.00   G: I [GM]
+m9         12.50   G: V43 [DMm7]
+m9         13.00   G: I [GM]
+m10        13.50   G: V6 [DM]
+m11        15.00   G: I [GM]
+m12        16.50   G: V [DM]
+m12        17.50   G: V2 [DMm7]
+m13        18.00   G: I6 [GM]
+m13        18.50   G: V43 [DMm7]
+m13        19.00   G: I [GM]
+m14        19.50   G: V6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 12: G3 B3 D6
+  m9 12.5: A3 D4 C6
+  m9 13: G3 B5 [D4]
+  m10 13.5: F#3 D5 A5 [D4]
+  m10 14: E3 C#5 [D4 A5]
+  m10 14.5: F#3 D5 [D4 A5]
+  m11 15: G3 B5 [D4]
+  m11 15.5: F#3 A5 [D4]
+  m11 16: E3 G5 [D4]
+  m12 16.5: D3 D5 F#5 [D4]
+  m12 17: C#3 E5 [D4 F#5]
+  m12 17.5: C3 D5 [D4 F#5]
+  m13 18: B2 D5 D6 [D4]
+  m13 18.5: A2 F#3 C5 C6
+  m13 19: G2 G3 B4 B5
+  m14 19.5: F#2 A3 A4 A5   <== the moment, at time 19.625, while these notes sound
+  m14 20: E2 D3 G4 G5
+  m14 20.5: F#2 A4 A5 [D3]
+  m15 21: G2 B4 B5 [D3]
+  m15 21.5: F#2 A3 A4 A5
+  m15 22: E2 G3 C#5 C#6
+  m16 22.5: D2 F#3 D5 D6
+  m16 23: C#2 G3 E5 E6
+  m16 23.5: C2 A3 F#5 F#6
+  m17 24: B2 D3 G5 G6
+  m17 24.5: B2 G3 B3 B4
+  m17 25: G2 B3 D4 D5
+  m18 25.5: B2 G3 E4 G4
+  m18 26: E2 G3 [G3 G4]
+  m18 26.5: B2 E3 G4 G5
+  m19 27: C2 E4 A4 A5
+  m19 27.25: B4 B5 [C2 E4]
+  m19 27.5: A2 E3 C5 C6   (last onset heard by the judging point)

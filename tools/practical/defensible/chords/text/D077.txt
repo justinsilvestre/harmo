@@ -1,0 +1,23 @@
+D077: early-choral-monteverdi-claudio-madrigals-book-3-11, measure 1, time 1.625 (quarter notes from the start)
+judging point: time 9.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: Bb M 64 (B-flat major triad, second inversion)
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-11 around 1.625
+--- expert (main)
+m1          0.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: F4
+  m1 1: F4
+  m1 1.5: F4   <== the moment, at time 1.625, while these notes sound
+  m1 2: F4
+  m1 3.5: E4
+  m2 4: D4
+  m2 4.5: C4
+  m2 5: Bb3
+  m2 5.5: A3
+  m2 6: G3 D4
+  m2 7: E4 [G3]
+  m3 8: F3 F4 A4 C5
+  m3 9: A4 C5 [F3 F4]
+  m3 9.5: A4 C5 [F3 F4]   (last onset heard by the judging point)

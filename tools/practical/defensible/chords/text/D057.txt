@@ -1,0 +1,22 @@
+D057: quartets-beethoven-ludwig-van-op131-7, measure 32, time 131.125 (quarter notes from the start)
+judging point: time 139.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c#: V43
+chord to judge: D# Fr+6 7 (D-sharp French sixth, root position)
+
+=== quartets-beethoven-ludwig-van-op131-7 around 131.125
+--- expert (main)
+m31       124.00   c#: V65 [G#Mm7]
+m32       128.00   c#: V43 [G#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m31 124: B#1 B#2
+  m31 125: C#2 C#3
+  m31 126: D#2 D#3
+  m31 127: E2 E3
+  m32 128: D#2 D#3
+  m32 131: C#2 C#3 C#4   <== the moment, at time 131.125, while these notes sound
+  m33 132: B#1 B#2 B#3
+  m33 134: A2 A3 [B#1 B#2]
+  m33 135: F#4 F#5 [B#1 A2 B#2 A3]
+  m34 136: B#1 G#2 B#2 G#3 B#4 B#5
+  m34 138: C#5 C#6
+  m34 139: C#2 C#3 [C#5 C#6]   (last onset heard by the judging point)

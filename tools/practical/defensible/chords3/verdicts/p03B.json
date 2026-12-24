@@ -1,0 +1,93 @@
+[
+ {
+  "name": "H015",
+  "verdict": "wrong",
+  "relation": "different chord (added root, no seventh)",
+  "confidence": "medium",
+  "reason": "The notes are A2 C4 F#4 A4 with no D; the C that sounds contradicts a plain D major triad, and D4 enters only as part of the following G minor chord."
+ },
+ {
+  "name": "H026",
+  "verdict": "wrong",
+  "relation": "root of the experts' chord left out",
+  "confidence": "high",
+  "reason": "Bb3 is struck in every triplet group of the F3-Ab3-Bb3 accompaniment and Bb2 follows in the bass, so the harmony is plainly Bb7 over F, not a D diminished triad."
+ },
+ {
+  "name": "H013",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "C3 is a passing sixteenth in the scale Bb1-Bb2-C3-D3-Eb3 under F Ab D; the bass of the harmony is Bb, and C is not a chord note."
+ },
+ {
+  "name": "H037",
+  "verdict": "wrong",
+  "relation": "root of the experts' chord left out",
+  "confidence": "high",
+  "reason": "The unaccompanied line Ab5-F5-D5-Bb4 lands on Bb4, and A4 is its neighbour returning to Bb4; Bb is plainly the root and D is not the bass."
+ },
+ {
+  "name": "H004",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the leading-tone triad)",
+  "confidence": "medium",
+  "reason": "Only A# C# E sound; the last F#4 belonged to the D chord a beat earlier, so F#7 over A# suits the move to B minor but its root is missing."
+ },
+ {
+  "name": "H027",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The notes are G3 Bb3 G4, a passing chord between F3 A3 and A3 C4; Bb is not in the named chord, no C or Eb sounds, and G is a passing bass."
+ },
+ {
+  "name": "H032",
+  "verdict": "wrong",
+  "relation": "root of the experts' chord left out",
+  "confidence": "high",
+  "reason": "The descending arpeggio Bb5-G5-Eb5-Db5 continues the full Eb7 chords just before; Eb is plainly the root, and G is just one note of the line, not a bass."
+ },
+ {
+  "name": "H018",
+  "verdict": "plausible",
+  "relation": "root added (dominant seventh for the leading-tone triad)",
+  "confidence": "low",
+  "reason": "Only G4 and E5 sound as harmony, with A4 and D5 as neighbours; between F over A and F, this implies a C7 over G as readily as E diminished, though neither C nor Bb is struck."
+ },
+ {
+  "name": "H011",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The notes are C#4 G4 E5: G is a struck chord note that an A major triad does not contain, and no A sounds until the next beat."
+ },
+ {
+  "name": "H006",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the leading-tone triad)",
+  "confidence": "medium",
+  "reason": "Only G and E sound; A and C# in the bars on either side make A7 arguable, but the bass Bb-G circles around A, so the G is heard more as a neighbour and the root is absent."
+ },
+ {
+  "name": "H025",
+  "verdict": "plausible",
+  "relation": "root of the experts' chord left out",
+  "confidence": "low",
+  "reason": "F#4 A5 are held over A2 F#2 C3 D#3, and D# F# opened the bar, so D# diminished over F# is supported; B3 just before the moment also allows B7."
+ },
+ {
+  "name": "H017",
+  "verdict": "plausible",
+  "relation": "different chord (dominant seventh for the leading-tone seventh)",
+  "confidence": "medium",
+  "reason": "E2 is repeated in the bass under G#4 and D6, and F4 falls to E4 as a ninth above the root; the figure returns as a plain E7 at 131.5."
+ },
+ {
+  "name": "H030",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the leading-tone triad)",
+  "confidence": "medium",
+  "reason": "The notes are G3 E4 Bb4 with no C; the C5 of the chord before moves to Bb4, so C7 over G is arguable by function but lacks its root."
+ }
+]

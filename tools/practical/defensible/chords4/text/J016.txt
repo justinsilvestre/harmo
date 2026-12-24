@@ -1,0 +1,75 @@
+J016: piano-sonatas-beethoven-ludwig-van-op002-no3-1, measure 156, time 621.625 (quarter notes from the start)
+judging point: time 629.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: C MM7 7 (C major seventh, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no3-1 around 621.625
+--- expert (main)
+m154      614.00   C: V7/V [DMm7]
+m155      616.00   C: V7 [GMm7]
+m156      620.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m154 614: D2 D3 [F4 F5]
+  m154 614.5: E2 E3 E4 E5
+  m154 615: F2 F3 D4 D5
+  m154 615.5: F#2 F#3 C4 C5
+  m155 616: G2 B3 B4
+  m155 616.25: G3 [B3 B4]
+  m155 616.5: F#3 [B3 B4]
+  m155 616.75: G3 [B3 B4]
+  m155 617: A3
+  m155 617.25: G3
+  m155 617.5: F#3
+  m155 617.75: G3
+  m155 618: F3
+  m155 618.25: G3
+  m155 618.5: D3
+  m155 618.75: G3
+  m155 619: F3 B5
+  m155 619.25: G3 [B5]
+  m155 619.5: D3 [B5]
+  m155 619.75: G3 A5
+  m155 619.875: B5 [G3]
+  m156 620: E3 C6
+  m156 620.25: G3 [C6]
+  m156 620.5: C3 [C6]
+  m156 620.75: G3 [C6]
+  m156 621: E3 [C6]
+  m156 621.25: G3 [C6]
+  m156 621.5: C3 C6
+  m156 621.625: B5 [C3]   <== the moment
+  m156 621.75: G3 A5
+  m156 621.875: G5 [G3]
+  m156 622: B2 F5
+  m156 622.25: G3 [F5]
+  m156 622.5: F#3 D5 F5
+  m156 622.75: G3 [D5 F5]
+  m156 623: C3 C5 E5
+  m156 623.25: G3 [C5 E5]
+  m156 623.5: F#3 C5 E5
+  m156 623.75: G3 [C5 E5]
+  m157 624: G2 B4 D5
+  m157 624.25: G3 [B4 D5]
+  m157 624.5: F#3 [B4 D5]
+  m157 624.75: G3 [B4 D5]
+  m157 625: A3
+  m157 625.25: G3
+  m157 625.5: F#3
+  m157 625.75: G3
+  m157 626: F3
+  m157 626.25: G3
+  m157 626.5: D3
+  m157 626.75: G3
+  m157 627: F3 B5 D6
+  m157 627.25: G3 [B5 D6]
+  m157 627.5: D3 [B5 D6]
+  m157 627.75: G3 C6
+  m157 627.875: D6 [G3]
+  m158 628: E3 C6 E6
+  m158 628.25: G3 [C6 E6]
+  m158 628.5: C3 [C6 E6]
+  m158 628.75: G3 [C6 E6]
+  m158 629: E3 [C6 E6]
+  m158 629.25: G3 [C6 E6]
+  m158 629.5: C3 E6
+  m158 629.583: D6 [C3]   (last onset heard by the judging point)

@@ -1,0 +1,41 @@
+H024: variations-and-grounds-mozart-wolfgang-amadeus-k354, measure 278, time 613.75 (quarter notes from the start)
+judging point: time 621.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V2 | Eb: V2
+chord to judge: D d 64 (D diminished triad, second inversion)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k354 around 613.75
+--- expert (main)
+m277      608.00   Eb: V7 [BbMm7]
+m278      611.00   Eb: V2 [BbMm7]
+--- expert (B)
+m277      608.00   Eb: V7 [BbMm7]
+m278      611.00   Eb: V2 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m276 605.996: G2 Bb3 Eb4 G4
+  m276 606.496: Bb2 [Bb3 Eb4 G4]
+  m276 606.996: Eb2
+  m276 607.496: Bb2 Bb4
+  m277 607.996: Bb1 Bb2 F4 Ab4 Eb5
+  m277 608.496: D5 [Bb1 Bb2 F4 Ab4]
+  m277 608.996: Bb2 F4 Ab4 D5
+  m277 609.996: C5
+  m277 610.496: Bb4
+  m278 610.996: Ab1 Ab2 F4 Bb4 Eb5
+  m278 611.496: D5 [Ab1 Ab2 F4 Bb4]
+  m278 611.996: Ab2 F4 Bb4 D5   <== the moment, at time 613.75, while these notes sound
+  m279 613.996: G3 Eb4 Eb5
+  m279 614.496: D5 [G3 Eb4]
+  m279 614.996: Eb5
+  m279 615.496: Bb4
+  m279 615.996: Ab3 Eb4 C5
+  m279 616.496: Ab4 [Ab3 Eb4]
+  m280 616.996: Bb3 Eb4 G4
+  m280 617.496: Bb4 [Bb3 Eb4]
+  m280 617.996: Eb4
+  m280 618.496: G4
+  m280 618.996: Bb2 F3 Ab3 F4
+  m280 619.496: D4 [Bb2 F3 Ab3]
+  m281 619.996: Eb3 G3 Eb4
+  m281 620.496: G4 [Eb3 G3]
+  m281 620.996: Bb4
+  m281 621.496: G4   (last onset heard by the judging point)

@@ -29,6 +29,7 @@ fn sounds(lowest: &str, frames: [&[&str]; 4]) -> FrameSounds {
         sounding: frames.iter().map(|names| mask(names)).collect(),
         lowest: vec![Some(pitch_class(tpc(lowest))); 4],
         lowest_midi: vec![[u8::MAX; 12]; 4],
+        rising: vec![0; 4],
     }
 }
 
@@ -77,7 +78,7 @@ fn an_added_seventh_that_sounds_only_after_the_experts_chord_is_unexplained() {
 
 #[test]
 fn an_added_seventh_is_defensible_when_it_sounds_in_the_readings_run() {
-    let heard = sounds("G", [DOMINANT, DOMINANT, DOMINANT_SEVENTH, DOMINANT]);
+    let heard = sounds("G", [DOMINANT, DOMINANT, DOMINANT_SEVENTH, DOMINANT_SEVENTH]);
     assert_eq!(verdict(&label(V, "G"), &label(V7, "G"), &heard), ChordVerdict::Seventh);
 }
 
@@ -113,21 +114,10 @@ fn another_chord_that_fits_as_well_where_the_notes_state_a_chord_has_no_source()
 }
 
 #[test]
-fn another_chord_that_fits_a_single_line_as_well_is_an_implied_harmony() {
+fn another_chord_that_fits_a_single_line_as_well_has_no_source() {
     let heard = sounds("F", [&["F"], &["A"], &["D"], &["F"]]);
     let place = ChordPlace { sounds: &heard, frame: 0, fit_at_frame: false, thin: true };
     let verdict = chord_verdict(&label(IV, "F"), &label(II, "F"), &place, [(0, 4), (0, 4)]);
-    assert_eq!(verdict, ChordVerdict::Implied);
-}
-
-#[test]
-fn one_note_of_the_experts_arpeggio_taken_as_another_chord_is_unexplained() {
-    let mut heard = sounds("C", [&["C"], &["E"], &["G"], &["C"]]);
-    heard.lowest[2] = Some(pitch_class(tpc("G")));
-    let place = ChordPlace { sounds: &heard, frame: 2, fit_at_frame: true, thin: true };
-    let alone = chord_verdict(&label(I, "C"), &label(V, "G"), &place, [(2, 3), (2, 3)]);
-    assert_eq!(alone, ChordVerdict::Implied);
-    let verdict = chord_verdict(&label(I, "C"), &label(V, "G"), &place, [(2, 3), (0, 4)]);
     assert_eq!(verdict, ChordVerdict::Unexplained);
 }
 
@@ -173,4 +163,78 @@ fn another_chord_is_unexplained_when_the_notes_fit_the_experts_better() {
 fn another_chord_is_unexplained_over_a_bass_that_neither_sounds_nor_is_the_experts() {
     let heard = sounds("F", [&["F", "A"]; 4]);
     assert_eq!(verdict(&label(IV, "F"), &label(II, "D"), &heard), ChordVerdict::Unexplained);
+}
+
+/// The dominant's root sounds under both labels, before the moment: the chord is the dominant.
+#[test]
+fn the_leading_tone_chord_is_unexplained_where_the_dominants_root_sounds() {
+    let heard = sounds("B", [&["B", "D", "F"], &["G", "B", "D", "F"], &["B", "D", "F"], &["B", "D", "F"]]);
+    assert_eq!(verdict(&label(V7, "B"), &label(VIIO, "B"), &heard), ChordVerdict::Unexplained);
+}
+
+const VIIO7: (&str, Quality) = ("B", Quality::DiminishedSeventh);
+
+#[test]
+fn the_leading_tone_seventh_is_defensible_only_where_its_seventh_sounds() {
+    let stated = sounds("B", [&["B", "D", "F", "Ab"]; 4]);
+    assert_eq!(verdict(&label(V7, "B"), &label(VIIO7, "B"), &stated), ChordVerdict::Dominant);
+    let bare = sounds("B", [&["B", "D", "F"]; 4]);
+    assert_eq!(verdict(&label(V7, "B"), &label(VIIO7, "B"), &bare), ChordVerdict::Unexplained);
+}
+
+#[test]
+fn the_dominant_without_its_root_answers_the_leading_tone_triad_but_not_its_seventh_chord() {
+    let heard = sounds("B", [&["B", "D", "F"]; 4]);
+    assert_eq!(verdict(&label(VIIO, "B"), &label(V7, "B"), &heard), ChordVerdict::Dominant);
+    let with_seventh = sounds("B", [&["B", "D", "F", "Ab"]; 4]);
+    assert_eq!(verdict(&label(VIIO7, "B"), &label(V7, "B"), &with_seventh), ChordVerdict::Unexplained);
+    let with_root =
+        sounds("B", [&["B", "D", "F", "Ab"], DOMINANT_SEVENTH, DOMINANT_SEVENTH, DOMINANT_SEVENTH]);
+    assert_eq!(verdict(&label(VIIO7, "B"), &label(V7, "B"), &with_root), ChordVerdict::Dominant);
+}
+
+#[test]
+fn the_leading_tone_chord_over_another_bass_than_the_inverted_dominants_is_unexplained() {
+    let heard = sounds("D", [&["B", "D", "F"]; 4]);
+    assert_eq!(verdict(&label(V7, "B"), &label(VIIO, "D"), &heard), ChordVerdict::Unexplained);
+}
+
+#[test]
+fn an_added_seventh_that_is_brief_and_gone_before_the_chord_ends_is_unexplained() {
+    let brief = sounds("G", [DOMINANT, DOMINANT_SEVENTH, DOMINANT, DOMINANT]);
+    assert_eq!(verdict(&label(V, "G"), &label(V7, "G"), &brief), ChordVerdict::Unexplained);
+    let into_the_next = sounds("G", [DOMINANT, DOMINANT, DOMINANT, DOMINANT_SEVENTH]);
+    assert_eq!(verdict(&label(V, "G"), &label(V7, "G"), &into_the_next), ChordVerdict::Seventh);
+    let long = sounds("G", [DOMINANT, DOMINANT_SEVENTH, DOMINANT_SEVENTH, DOMINANT]);
+    assert_eq!(verdict(&label(V, "G"), &label(V7, "G"), &long), ChordVerdict::Seventh);
+}
+
+#[test]
+fn an_added_seventh_that_moves_up_by_step_is_unexplained_but_in_the_second_inversion() {
+    let rising = || {
+        let mut heard = sounds("G", [DOMINANT_SEVENTH; 4]);
+        heard.rising = vec![1 << pitch_class(tpc("F")); 4];
+        heard
+    };
+    assert_eq!(verdict(&label(V, "G"), &label(V7, "G"), &rising()), ChordVerdict::Unexplained);
+    assert_eq!(verdict(&label(V, "D"), &label(V7, "D"), &rising()), ChordVerdict::Seventh);
+}
+
+#[test]
+fn the_dominant_triad_without_its_root_does_not_answer_a_leading_tone_triad_that_sounds_whole() {
+    let heard = sounds("D", [&["D", "F", "B"]; 4]);
+    assert_eq!(verdict(&label(VIIO, "D"), &label(V, "D"), &heard), ChordVerdict::Unexplained);
+}
+
+#[test]
+fn the_dominant_over_its_own_root_heard_as_the_bass_is_defensible_against_the_leading_tone_chord() {
+    let heard = sounds("G", [DOMINANT_SEVENTH; 4]);
+    assert_eq!(verdict(&label(VIIO, "B"), &label(V7, "G"), &heard), ChordVerdict::Dominant);
+}
+
+#[test]
+fn the_dominant_is_unexplained_where_its_root_is_brief_beside_the_leading_tone_chords_seventh() {
+    let ninth: &[&str] = &["B", "D", "F", "Ab"];
+    let heard = sounds("B", [ninth, ninth, ninth, DOMINANT_SEVENTH]);
+    assert_eq!(verdict(&label(VIIO7, "B"), &label(V7, "B"), &heard), ChordVerdict::Unexplained);
 }

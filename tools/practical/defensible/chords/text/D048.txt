@@ -1,0 +1,41 @@
+D048: early-choral-bach-johann-sebastian-chorales-110, measure 5, time 20.5 (quarter notes from the start)
+judging point: time 28.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7
+chord to judge: G Mm7 2 (G dominant seventh, 2)
+
+=== early-choral-bach-johann-sebastian-chorales-110 around 20.5
+--- expert (main)
+m4         13.00   Eb: IV [AbM]
+m4         14.00   c: iv6 [Fm]
+m4         15.00   c: V [GM]
+m4         16.00   c: i [Cm]
+m5         17.00   c: v [Gm]
+m5         18.00   c: viio6/III [Dd]
+m5         19.00   c: III [EbM]
+m5         20.00   c: ii6 [Dm]
+m5         20.50   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m3 12.5: D4 F4 [Eb3 Bb3]
+  m4 13: Ab3 C4 Eb4
+  m4 13.5: B3 [Ab3 C4 Eb4]
+  m4 14: Ab2 Ab3 C4 F4
+  m4 14.5: D4 [Ab2 Ab3 F4]
+  m4 15: G2 D3 B3 G4
+  m4 16: C3 C4 Eb4 G4
+  m4 16.5: A4 [C3 C4 Eb4]
+  m5 17: G3 Bb3 D4 Bb4
+  m5 18: F3 Ab3 Eb4 C5
+  m5 18.5: F4 D5 [F3 Ab3]
+  m5 19: Eb3 G3 G4 Eb5
+  m5 20: F3 A3 F4 D5
+  m5 20.5: G3 B3 [F4 D5]   <== the moment
+  m6 21: Ab3 C4 Eb4 C5
+  m6 21.5: F4 [Ab3 C4 C5]
+  m6 22: G3 D4 G4 B4
+  m6 23: C3 Eb4 G4 C5
+  m6 24: F3 A3 F4 C5
+  m7 25: Bb3 F4 D5
+  m7 26: A3 C4 F#4 C5
+  m7 27: G3 D4 G4 Bb4
+  m7 28: C3 Eb4 G4 A4
+  m7 28.5: D3 D4 F#4 [A4]   (last onset heard by the judging point)

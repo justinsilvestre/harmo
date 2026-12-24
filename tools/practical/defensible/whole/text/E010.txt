@@ -1,0 +1,51 @@
+E010: openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume, measure 15, time 58.75 (quarter notes from the start)
+judging point: time 66.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V7
+chord to judge: viio in Ab (A-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume around 58.75
+--- expert (main)
+m14        52.00   Ab: ii6 [Bbm]
+m15        56.00   Ab: I64 [AbM]
+m15        58.00   Ab: V7 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m13 51: Ab4 Eb5
+  m13 51.3333: Ab4 [Ab4]
+  m13 51.6667: Eb4 [Ab4]
+  m14 52: Db3 Ab5
+  m14 52.3333: F3 [Ab5]
+  m14 52.6667: Bb3 [F3 Ab5]
+  m14 53: Db5 [Ab5]
+  m14 53.3333: Bb4 [Ab5]
+  m14 53.6667: F4 [Bb4 Ab5]
+  m14 54: Db3 G5
+  m14 54.3333: F3 [G5]
+  m14 54.6667: Bb3 [F3 G5]
+  m14 55: Bb4 F5
+  m14 55.3333: F4 [F5]
+  m14 55.6667: Db4 [F4 F5]
+  m15 56: Eb3 F5
+  m15 56.3333: Ab3 [F5]
+  m15 56.6667: C4 [Ab3 F5]
+  m15 57: C5 [F5]
+  m15 57.3333: Ab4 [F5]
+  m15 57.5: Eb5 [Ab4]
+  m15 57.6667: Eb4 [Ab4 Eb5]
+  m15 58: Eb3 Db5
+  m15 58.3333: G3 [Db5]
+  m15 58.6667: Bb3 [G3 Db5]   <== the moment, at time 58.75, while these notes sound
+  m15 59: Bb4
+  m15 59.3333: Eb4 [Bb4]
+  m15 59.6667: Db4 [Eb4 Bb4]
+  m16 60: Ab2 Ab3 C4 Ab4
+  m16 60.5: Ab2 Ab3 C4 Ab4 [Ab4]
+  m16 61.5: Ab2 Ab3 C4 Ab4
+  m16 62: Ab2 Ab3 C4 Ab4
+  m16 62.5: Ab2 Ab3 C4 Ab4
+  m16 63: Ab4
+  m16 63.5: Ab2 Ab3 C4 Ab4 [Ab4]
+  m17 64: Gb3 Ab3 C4 Ab4
+  m17 64.5: Gb3 Ab3 C4 Ab4 [Ab4]
+  m17 65.5: Gb3 Ab3 C4 Ab4
+  m17 66: F3 Ab3 Db4 Ab4
+  m17 66.5: F3 Ab3 Db4 Ab4 [Ab4]   (last onset heard by the judging point)

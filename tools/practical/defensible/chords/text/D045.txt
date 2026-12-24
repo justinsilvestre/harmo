@@ -1,0 +1,28 @@
+D045: quartets-beethoven-ludwig-van-op131-5, measure 136, time 544.875 (quarter notes from the start)
+judging point: time 552.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V65
+chord to judge: G# d (G-sharp diminished triad, root position)
+
+=== quartets-beethoven-ludwig-van-op131-5 around 544.875
+--- expert (main)
+m134      538.00   A: I [AM]
+m135      540.00   A: viio [G#d]
+m135      542.00   A: I [AM]
+m136      544.00   A: V65 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m134 537: G#3 D4 F4 [A2 B5]
+  m134 538: C#4 E4 C#6 [A2]
+  m134 539: A3 C#5 [A2 C#6]
+  m135 540: G#3 B3 D6 [A2]
+  m135 541: G#4 F5 [A2 D6]
+  m135 542: A2 A4 E5 C#6
+  m135 543: C#5 E5 [A2 C#6]
+  m136 544: G#4 B4 D6 [A2]   <== the moment, at time 544.875, while these notes sound
+  m136 545: B3 [A2 D6]
+  m136 546: C#3 A3 E6 [A2]
+  m136 547: C#4 A4 [A2 E6]
+  m137 548: C4 D#4 F#6 [A2]
+  m137 549: C4 D#5 [A2 F#6]
+  m137 550: C#2 A3 E5 E6
+  m137 551: E4 A4 [C#2 E6]
+  m138 552: D2 F#3 B5   (last onset heard by the judging point)

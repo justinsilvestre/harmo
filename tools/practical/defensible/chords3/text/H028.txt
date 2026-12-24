@@ -1,0 +1,42 @@
+H028: piano-sonatas-beethoven-ludwig-van-op002-no3-1, measure 35, time 138.875 (quarter notes from the start)
+judging point: time 146.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V65
+chord to judge: C# d (C-sharp diminished triad, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no3-1 around 138.875
+--- expert (main)
+m34       132.00   d: V2/V [EMm7]
+m35       136.00   d: V65 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 131: D3 F6
+  m33 131.5: F3 A5
+  m34 132: D3 A5
+  m34 132.5: E3 G#5
+  m34 133: B3 G#5
+  m34 133.5: E3 G#5
+  m34 134: B3 G#5
+  m34 134.5: E3 [G#5]
+  m34 135: D3 [G#5]
+  m34 135.5: E3 [G#5]
+  m35 136: C#3 G5
+  m35 136.5: E3 A5
+  m35 137: A3 C#6
+  m35 137.5: E3 A5
+  m35 138: A3 E6
+  m35 138.5: E3 C#6   <== the moment, at time 138.875, while these notes sound
+  m35 139: C#3 A5
+  m35 139.5: E3 G5
+  m36 140: C3 F#5
+  m36 140.5: D3 Eb6
+  m36 141: A3 D6
+  m36 141.5: D3 C6
+  m36 142: A3 Bb5
+  m36 142.5: D3 A5
+  m36 143: C3 G5
+  m36 143.5: D3 F5
+  m37 144: Bb2 A5
+  m37 144.5: D3 [A5]
+  m37 145: G3 G5
+  m37 145.5: D3 [G5]
+  m37 146: A2 [G5]
+  m37 146.5: D3 [G5]   (last onset heard by the judging point)

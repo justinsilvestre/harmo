@@ -1,0 +1,40 @@
+E046: piano-sonatas-beethoven-ludwig-van-op031-no3-1, measure 80, time 238.75 (quarter notes from the start)
+judging point: time 246.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V7
+chord to judge: viio in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no3-1 around 238.75
+--- expert (main)
+m78       231.00   Bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m78 231: C5
+  m78 231.5: F3 [C5]
+  m78 232: A3 [C5]
+  m78 232.5: C4 [C5]
+  m78 233: Eb4 [C5]
+  m78 233.5: F2 [C5]
+  m79 234: A2 [C5]
+  m79 234.5: C3 [C5]
+  m79 235: Eb3 [C5]
+  m79 235.5: Gb2 [C5]
+  m79 236: A2 [C5]
+  m79 236.5: C3 [C5]
+  m80 237: Eb3 [C5]
+  m80 237.5: F2 [C5]
+  m80 238: A2 [C5]
+  m80 238.5: C3 [C5]   <== the moment, at time 238.75, while these notes sound
+  m80 239: Eb3 [C5]
+  m80 239.5: F3 [C5]
+  m81 240: A3 [C5]
+  m81 240.5: C4 [C5]
+  m81 241: Eb4 [C5]
+  m81 241.5: F3 [C5]
+  m81 242: Eb4 F5
+  m81 242.5: F3 F5
+  m82 243: Bb3 D4 Bb4
+  m82 243.5: Bb4 [Bb3 D4]
+  m82 244: B4
+  m82 244.5: C5
+  m82 245: C#5
+  m82 245.5: D5
+  m83 246: G3 Bb3 Eb5   (last onset heard by the judging point)

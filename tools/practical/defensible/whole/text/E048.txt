@@ -1,0 +1,75 @@
+E048: variations-and-grounds-mozart-wolfgang-amadeus-k354, measure 64, time 126.375 (quarter notes from the start)
+judging point: time 134.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I6 | Eb: I6
+chord to judge: I65 in Eb (E-flat major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k354 around 126.375
+--- expert (main)
+m61       120.00   Eb: I [EbM]
+m62       122.00   Eb: V7 [BbMm7]
+m64       126.00   Eb: I6 [EbM]
+--- expert (B)
+m61       120.00   Eb: I [EbM]
+m62       122.00   Eb: V7 [BbMm7]
+m64       126.00   Eb: I6 [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 118.5: Eb3 [Eb4 G4]
+  m60 118.75: G3 [Eb4 G4]
+  m60 119: Bb3 D4 F4
+  m60 119.25: Bb2 [D4 F4]
+  m60 119.5: C3 Bb4
+  m60 119.75: D3 [Bb4]
+  m61 120: Eb3 F4 Ab4
+  m61 120.25: D3 [F4 Ab4]
+  m61 120.5: Eb3 [F4 Ab4]
+  m61 120.75: D3 [F4 Ab4]
+  m61 121: Eb3 Eb4 G4
+  m61 121.25: Bb2 [Eb4 G4]
+  m61 121.5: G2 Bb4
+  m61 121.75: Eb2 [Bb4]
+  m62 122: Bb1 F4 Ab4 Eb5
+  m62 122.25: C2 [F4 Ab4 Eb5]
+  m62 122.5: D2 D5 [F4 Ab4]
+  m62 122.75: Eb2 [F4 Ab4 D5]
+  m62 123: F2 [F4 Ab4 D5]
+  m62 123.25: G2 [F4 Ab4 D5]
+  m62 123.5: Ab2 Eb4 C5 [Ab4]
+  m62 123.75: D4 Bb4 [Ab2 Ab4]
+  m63 124: Bb1 F4 Ab4 Eb5
+  m63 124.25: C2 [F4 Ab4 Eb5]
+  m63 124.5: D2 D5 [F4 Ab4]
+  m63 124.75: Eb2 [F4 Ab4 D5]
+  m63 125: F2 [F4 Ab4 D5]
+  m63 125.25: G2 [F4 Ab4 D5]
+  m63 125.5: Ab2 Eb4 C5 [Ab4]
+  m63 125.75: Bb2 D4 Bb4 [Ab4]
+  m64 126: G2 Eb4 Eb5
+  m64 126.25: F2 D5 [Eb4]   <== the moment, at time 126.375, while these notes sound
+  m64 126.5: G2 Eb5 [Eb4]
+  m64 126.75: Eb2 Bb4 [Eb4]
+  m64 127: Ab2 C5 [Eb4]
+  m64 127.25: G2 B4 [Eb4]
+  m64 127.5: Ab2 C5 [Eb4]
+  m64 127.75: C3 Ab4 [Eb4]
+  m65 128: Bb2 Eb4 G4
+  m65 128.25: G2 [Eb4 G4]
+  m65 128.5: Eb2 [Eb4 G4]
+  m65 128.75: G2 [Eb4 G4]
+  m65 129: Bb2 D4 F4
+  m65 129.25: A2 [D4 F4]
+  m65 129.5: Bb2 [D4 F4]
+  m65 129.75: Bb1 [D4 F4]
+  m66 130: Eb2 Eb4
+  m66 130.25: G2 [Eb4]
+  m66 130.5: Bb2 [Eb4]
+  m66 130.75: Eb3 [Eb4]
+  m66 131: Eb2
+  m67 132: Eb4 G4
+  m67 132.375: Bb5 [Eb4 G4]
+  m67 132.5: Bb5 [Eb4 G4]
+  m67 132.875: A5 [Eb4 G4]
+  m67 132.938: Bb5 [Eb4 G4]
+  m67 133: Eb6
+  m67 133.5: Eb4 G4 Bb5
+  m68 134: Eb4 Bb4
+  m68 134.375: G5 [Eb4 Bb4]   (last onset heard by the judging point)

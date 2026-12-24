@@ -1,0 +1,57 @@
+F006: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 283, time 589.625 (quarter notes from the start)
+judging point: time 597.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7/V | A: V7/V
+chord to judge: D# dm7 65 (D-sharp half-diminished seventh, first inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 589.625
+--- expert (main)
+m281      583.00   A: V/V [BM]
+m282      584.50   A: viio6 [G#d]
+m282      586.00   A: V/V [BM]
+m283      587.50   A: V64 [EM]
+m283      589.00   A: V7/V [BMm7]
+--- expert (B)
+m281      583.00   A: V7/V [BMm7]
+m282      584.50   A: I64/V [EM]
+m282      586.00   A: V/V [BM]
+m283      587.50   A: I64/V [EM]
+m283      589.00   A: V7/V [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m281 581.75: C#5 [A3]
+  m281 582: E4 B5
+  m281 582.25: C#5 [E4]
+  m281 582.5: F#4 A5
+  m281 582.75: C#5 [F#4]
+  m281 583: B3 E5
+  m281 583.25: D#5 [B3]
+  m281 583.5: F#4 A5
+  m281 583.75: D#5 [F#4]
+  m281 584: A4 A5
+  m281 584.25: D#5 [A4]
+  m282 584.5: B3 F#5
+  m282 584.75: E5 [B3]
+  m282 585: G#4 D#5
+  m282 585.25: E5 [G#4]
+  m282 585.5: B4 B5
+  m282 585.75: E5 [B4]
+  m282 586: B3 G#5
+  m282 586.25: F#5 [B3]
+  m282 586.5: D#4 E#5
+  m282 586.75: F#5 [D#4]
+  m282 587: F#4 B5
+  m282 587.25: F#5 [F#4]
+  m283 587.5: B3 A5
+  m283 587.75: G#5 [B3]
+  m283 588: E4 F#5
+  m283 588.25: G#5 [E4]
+  m283 588.5: G#4 B5
+  m283 588.75: E5 [G#4]
+  m283 589: B3 E5
+  m283 589.25: D#5 [B3]
+  m283 589.5: F#4 C#5   <== the moment, at time 589.625, while these notes sound
+  m283 589.75: D#5 [F#4]
+  m283 590: A4 F#5
+  m283 590.25: B4 [A4]
+  m285 593.5: E3
+  m285 595: E5 [E3]
+  m286 596.5: E3 A#3 F#4 C#5   (last onset heard by the judging point)

@@ -1,0 +1,157 @@
+diff --git a/crates/harmo-bench/src/offered.rs b/crates/harmo-bench/src/offered.rs
+index 8538bb23..65d27f14 100644
+--- a/crates/harmo-bench/src/offered.rs
++++ b/crates/harmo-bench/src/offered.rs
+@@ -3,6 +3,7 @@
+ pub mod classes;
+ pub mod contexts;
+ pub mod counts;
++pub mod dump;
+ pub mod lists;
+ pub mod order;
+ pub mod readings;
+diff --git a/crates/harmo-bench/src/slice_offers.rs b/crates/harmo-bench/src/slice_offers.rs
+index 6ebb0293..f4a1661a 100644
+--- a/crates/harmo-bench/src/slice_offers.rs
++++ b/crates/harmo-bench/src/slice_offers.rs
+@@ -147,8 +147,12 @@ impl PointOffers {
+         let held = |items: Vec<HeldItem>| {
+             layer_verdicts_held(experts, (first, &vec![items; end - first]), (&whole, &verdicts))
+         };
+-        self.key_verdicts.extend(held(keys));
+-        self.chord_verdicts.extend(held(chords));
++        let (key_v, chord_v) = (held(keys), held(chords));
++        if config.offers.offer_lag > 1e6 {
++            crate::offered::dump::dump(piece, (first, end), (&labels, &verdicts), (&layers.chords, &chord_v));
++        }
++        self.key_verdicts.extend(key_v);
++        self.chord_verdicts.extend(chord_v);
+         self.verdicts.extend(verdicts);
+         self.layers.push(layers);
+         self.places.push(readings.iter().map(|&(_, place)| place).collect());
+diff --git a/crates/harmo-bench/src/offered/dump.rs b/crates/harmo-bench/src/offered/dump.rs
+new file mode 100644
+index 00000000..f96787a8
+--- /dev/null
++++ b/crates/harmo-bench/src/offered/dump.rs
+@@ -0,0 +1,120 @@
++//! Trial only: writes each reading and chord offered at the end with its verdict and how it stands to the expert's.
++use super::lists::{letter, reading_text};
++use crate::practical::chord::is_dominant_pair;
++use crate::practical::tally::OfferedVerdict;
++use crate::runner::BenchPiece;
++use harmo::offers::layer::ChordName;
++use harmo::pitch::pitch_class;
++use harmo::theory::label::Label;
++use harmo::theory::label::equivalence::is_leading_tone_family;
++
++fn relation(expert: &Label, label: &Label) -> &'static str {
++    let same_root = pitch_class(expert.root) == pitch_class(label.root);
++    if same_root && expert.quality == label.quality {
++        if expert.inversion == label.inversion { "same" } else { "inversion" }
++    } else if same_root && label.quality.triad() == Some(expert.quality) {
++        "adds7"
++    } else if same_root && expert.quality.triad() == Some(label.quality) {
++        "drops7"
++    } else if is_dominant_pair(expert, label) {
++        if is_leading_tone_family(label) { "toLT" } else { "toV" }
++    } else {
++        "other"
++    }
++}
++
++fn facts(piece: &BenchPiece, frame: usize, label: &Label) -> String {
++    let mut all = vec![];
++    for ((_, labels), equivalents) in piece.analyses.iter().zip(&piece.equivalents) {
++        let Some(expert) = labels[frame] else { continue };
++        // A chord offered by layer has the key of whichever reading holds it: try the expert's too.
++        let in_key = Label::new(expert.key, expert.tonicized, label.chord(), label.bass());
++        let mut rel = relation(&expert, label);
++        if rel == "other" {
++            rel = relation(&expert, &in_key);
++        }
++        let (start, end) = equivalents.runs().span_at(frame);
++        let s = &piece.sounds;
++        let bit = |t| 1u16 << pitch_class(t);
++        let (dom, lt) = if is_leading_tone_family(&expert) { (label, &expert) } else { (&expert, label) };
++        let lt7 = lt.chord().members().nth(3).map_or(0, bit);
++        let seventh = if rel == "adds7" { label } else { &expert }.chord().members().nth(3).map_or(0, bit);
++        let frac = |b: u16| (start..end).filter(|&f| s.sounding[f] & b != 0).count() * 100 / (end - start);
++        let bass = if pitch_class(expert.bass()) == pitch_class(label.bass()) {
++            "same"
++        } else if s.lowest[frame] == Some(pitch_class(label.bass())) {
++            "lowest"
++        } else {
++            "other"
++        };
++        all.push(format!(
++            "{rel},{},{bass},{},{},{},{},{},{},{},{}",
++            (expert.key == label.key) as u8,
++            piece.thin[frame] as u8,
++            (s.sounding[frame] & bit(dom.root) != 0) as u8,
++            frac(bit(dom.root)),
++            (s.sounding[frame] & lt7 != 0) as u8,
++            (s.sounding[frame] & seventh != 0) as u8,
++            frac(seventh),
++            (s.sounding[end - 1] & seventh != 0) as u8,
++            end - start,
++        ));
++    }
++    all.join("/")
++}
++
++pub fn dump(
++    piece: &BenchPiece,
++    (first, end): (usize, usize),
++    (labels, verdicts): (&[Label], &[Vec<OfferedVerdict>]),
++    (chords, chord_verdicts): (&[ChordName], &[Vec<OfferedVerdict>]),
++) {
++    use std::io::Write as _;
++    let Some(dir) = std::env::var_os("HARMO_DUMP") else { return };
++    let mut text = String::new();
++    let line = |frame: usize| {
++        let at = frame - first;
++        let mut out = String::new();
++        for (rank, (label, v)) in labels.iter().zip(&verdicts[at]).enumerate() {
++            let l = [v.kind.category(), v.key, v.chord].map(letter);
++            let l: String = l.iter().collect();
++            out += &format!(
++                "\tW;{rank};{};{l};{};{}",
++                reading_text(label),
++                v.kind.id(),
++                facts(piece, frame, label)
++            );
++        }
++        for (rank, (chord, v)) in chords.iter().zip(&chord_verdicts[at]).enumerate() {
++            let named = harmo::theory::chord::Chord::new(chord.root, chord.quality);
++            let bass = named.members().nth(chord.inversion as usize).unwrap_or(chord.root);
++            let key = labels.iter().find(|l| ChordName::of(l) == *chord).or(labels.first());
++            let Some(key) = key else { continue };
++            let label = Label::new(key.key, key.tonicized, named, bass);
++            out +=
++                &format!("\tC;{rank};{};{};-;{}", chord.name(), letter(v.chord), facts(piece, frame, &label));
++        }
++        out
++    };
++    let mut last: Option<(usize, String)> = None;
++    for frame in first..end {
++        let now = line(frame);
++        if last.as_ref().is_some_and(|(_, l)| *l == now) {
++            continue;
++        }
++        if let Some((from, l)) = last.replace((frame, now)) {
++            text += &format!("{from}+{}{l}\n", frame - from);
++        }
++    }
++    if let Some((from, l)) = last {
++        text += &format!("{from}+{}{l}\n", end - from);
++    }
++    let path = std::path::Path::new(&dir).join(format!("{}.tsv", piece.id));
++    std::fs::OpenOptions::new()
++        .create(true)
++        .append(true)
++        .open(path)
++        .unwrap()
++        .write_all(text.as_bytes())
++        .unwrap();
++}

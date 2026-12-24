@@ -1,0 +1,16 @@
+E055: openscore-liedercorpus-schumann-clara-die-gute-nacht, measure 55, time 168 (quarter notes from the start)
+judging point: time 176 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+chord to judge: I7 in D (D major), as a Roman numeral
+
+=== openscore-liedercorpus-schumann-clara-die-gute-nacht around 168
+--- expert (main)
+m54       160.00   D: V7 [AMm7]
+m55       163.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m54 161: F#4 [D2 A2 G3 A3 C#4]
+  m54 162: C#4 [D2 A2 G3 A3 C#4]
+  m55 163: F#3 A3 [D2 A2 C#4]
+  m55 163.333: D4 [D2 A2 F#3 A3]
+  m55 163.667: E4 [D2 A2 F#3 A3 D4]
+  m55 164: D4 [D2 A2 F#3 A3]   <== the moment, at time 168, while these notes sound

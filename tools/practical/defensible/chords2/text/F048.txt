@@ -1,0 +1,44 @@
+F048: quartets-beethoven-ludwig-van-op132-2, measure 180, time 542.625 (quarter notes from the start)
+judging point: time 550.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V6
+chord to judge: E MM7 65 (E major seventh, first inversion)
+
+=== quartets-beethoven-ludwig-van-op132-2 around 542.625
+--- expert (main)
+m178      535.00   A: V6 [EM]
+m178      536.00   A: V65/ii [F#Mm7]
+m179      539.00   A: ii6 [Bm]
+m180      542.00   A: V6 [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m178 535: G#2 B3 E4 E5
+  m178 535.5: E#4 E#5 [G#2 B3]
+  m178 536: A#2 C#4 F#4 F#5
+  m178 536.5: E#4 E#5 [A#2 C#4]
+  m179 537: A#3 F#4 C#5 F#5
+  m179 537.5: E4 E5 [A#3 C#5]
+  m179 538: A#3 D4 C#5 D5
+  m179 538.5: C#4 C#5 [A#3 C#5]
+  m179 539: D4 F#4 B4
+  m179 539.5: A#4 [D4 F#4]
+  m180 540: D4 F#4 B4
+  m180 540.5: C#5 [D4 F#4]
+  m180 541: D4 F#4 D5
+  m180 541.5: B4 [D4 F#4]
+  m180 542: G#2 B3 E4 E5
+  m180 542.5: D#4 D#5 [G#2 B3]   <== the moment, at time 542.625, while these notes sound
+  m181 543: G#3 E4 B4 E5
+  m181 543.5: D4 D5 [G#3 B4]
+  m181 544: G#3 C#4 B4 C#5
+  m181 544.5: B3 B4 [G#3 B4]
+  m181 545: C#4 E4 A4
+  m181 545.5: G#4 [C#4 E4]
+  m182 546: C#4 E4 A4 E5
+  m182 546.5: B4 [C#4 E4 E5]
+  m182 547: C#4 E4 C#5 E5
+  m182 547.5: B4 [C#4 E4 E5]
+  m182 548: A3 C#4 A4 E5
+  m182 548.5: C#5 [A3 C#4 A4 E5]
+  m183 549: A3 C#4 A4 E5
+  m183 549.5: A5 [A3 C#4 A4 E5]
+  m183 550: A3 C#4 A4 E5 C#6
+  m183 550.5: E6 [A3 C#4 A4 E5]   (last onset heard by the judging point)

@@ -1,0 +1,142 @@
+[
+ {
+  "name": "L021",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "medium",
+  "reason": "D7 (D F# C) comes between G major chords and resolves to G with repeated ii-V-I cadences in G; nothing (no C#, no A dominant) makes D a tonic with G as its IV."
+ },
+ {
+  "name": "L022",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The bass of the beat is the low A2, repeated on every beat of the bar as a dominant pedal; the F3-A3 at the moment is only the off-beat of the accompaniment figure, so F is not the bass."
+ },
+ {
+  "name": "L023",
+  "verdict": "less usual",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "F4 Ab5 D6 sounds on the beat, a clear viio6 with no G, Eb or Bb. One can hear it as passing between G4 and Eb4 inside a tonic bar, but most would label the chord that sounds."
+ },
+ {
+  "name": "L024",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "A B D# F# is the dominant seventh of E, and B7 returns at m. 102 over B2; no C#7 or F# minor tonic appears, so there is nothing to support F# minor as the key."
+ },
+ {
+  "name": "L025",
+  "verdict": "another hearing",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "Only A# and C# sound at the moment, G#4 having moved to A#4; the G# held over from the previous chord can be taken as a suspension or, as in the chain of sevenths before it, as the chord's seventh."
+ },
+ {
+  "name": "L026",
+  "verdict": "less usual",
+  "difference": "same chord, another key (applied chord read as a key change)",
+  "confidence": "medium",
+  "reason": "D C A F# resolves to G Bb, but G minor lasts only about two beats before C7 returns to F, so an applied dominant of ii in F is the usual label."
+ },
+ {
+  "name": "L027",
+  "verdict": "another hearing",
+  "difference": "same chord, another key (applied chord read as a key change)",
+  "confidence": "medium",
+  "reason": "G# B D F goes to A minor, then E7 and F, which is viio7-i-V7-VI in A minor for a bar and a half before G7 leads back to C; a brief A minor or an applied chord in C can both be held."
+ },
+ {
+  "name": "L028",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "G7 over B follows E minor and B7 in a G major passage and resolves to C at m. 89: it can be heard as V7 of IV from G or, given its four beats and more of F natural, as already V7 in C."
+ },
+ {
+  "name": "L029",
+  "verdict": "another hearing",
+  "difference": "another inversion, seventh left out",
+  "confidence": "high",
+  "reason": "D4 F4 Bb4 is what sounds at the moment, exactly V6; Bb3 and Ab4 arrive only on the short last note, so the beat can be labelled in detail as V6 or as a whole as V7."
+ },
+ {
+  "name": "L030",
+  "verdict": "less usual",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "F3 is struck on the beat with G# B D, making a full diminished seventh. If F is treated as a non-chord note going to E, the result is E7 over G#, not a bare diminished triad."
+ },
+ {
+  "name": "L031",
+  "verdict": "wrong",
+  "difference": "root left out (another chord)",
+  "confidence": "medium",
+  "reason": "C3 F#3 A3 is part of a broken chord whose D4 follows at once, after a whole half-bar of D major; the harmony is plainly D7 over C."
+ },
+ {
+  "name": "L032",
+  "verdict": "less usual",
+  "difference": "root added (another chord, same function)",
+  "confidence": "medium",
+  "reason": "The notes struck are F# A D# F# with no B, the tenor having moved from B3 to A3; this is the standard passing viio6 between i6 and i, though B can be imagined from the dominant before."
+ },
+ {
+  "name": "L033",
+  "verdict": "another hearing",
+  "difference": "seventh left out",
+  "confidence": "high",
+  "reason": "C4 enters only on the second half of the beat, as a passing eighth from D4 to B3 over a D major triad, so it can be taken as a passing note or as the seventh."
+ },
+ {
+  "name": "L034",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "G# B D leads to a long A major chord that sounds as the dominant of D. The bars before do fit B minor (i6, iv, i64), but A as VII of B minor is a less natural goal than V of D."
+ },
+ {
+  "name": "L035",
+  "verdict": "wrong",
+  "difference": "another key (wrong mode)",
+  "confidence": "medium",
+  "reason": "C# E# G# resolves to F# with A natural in the bass figure at m. 73, and F# minor was heard at m. 71; F# major, with A#, never appears and the music moves on at once."
+ },
+ {
+  "name": "L036",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "medium",
+  "reason": "Eb A C F is V2 in Bb, resolving to Bb over D after F7-Bb cadential motion; Ab appears only at m. 466 and passes straight back to F, so Eb is not the key here."
+ },
+ {
+  "name": "L037",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "E G# B over D is the ordinary dominant seventh of A, a key heard before and returned to in m. 8; it goes to C# A# E and B minor, which allows IV2 in B minor, but V2 in A is at least as natural."
+ },
+ {
+  "name": "L038",
+  "verdict": "wrong",
+  "difference": "another key (wrong mode)",
+  "confidence": "medium",
+  "reason": "A C# E G resolves one beat later to D with F natural, so the chord is the dominant of D minor, iv of A minor; D major has no F# to support it."
+ },
+ {
+  "name": "L039",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The D chord is the resolution of a long A7 with G natural, so it arrives as tonic, and G4 returns at m. 74; only from G#3 and the E chord at m. 75 does A take over, making IV in A possible looking back."
+ },
+ {
+  "name": "L040",
+  "verdict": "less usual",
+  "difference": "same chord, another key (applied chord read as a key change)",
+  "confidence": "medium",
+  "reason": "A7 goes to D7 over F# (with C natural) and on to G minor and its cadence, so D is a dominant and never a tonic; V7 of V in G minor is the usual label."
+ }
+]

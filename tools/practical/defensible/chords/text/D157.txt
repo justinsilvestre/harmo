@@ -1,0 +1,42 @@
+D157: orchestral-haydn-franz-joseph-symphony-104-1, measure 180, time 717.875 (quarter notes from the start)
+judging point: time 725.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: b: V2
+chord to judge: A# d 64 (A-sharp diminished triad, second inversion)
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 717.875
+--- expert (main)
+m179      712.00   b: i6 [Bm]
+m180      716.00   b: V2 [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m178 710: B3 D5 F#5
+  m178 710.5: F#3 [D5 F#5]
+  m178 711: C#4 C#5 E5
+  m178 711.5: F#3 [C#5 E5]
+  m179 712: B3 B4 D5
+  m179 712.5: C#5 [B3]
+  m179 713: D3 F#3 B3 D5
+  m179 713.5: E5 [D3 F#3 B3]
+  m179 714: D3 F#3 B3 F#5
+  m179 714.5: D5 [D3 F#3 B3]
+  m179 715: D3 F#3 B3 C#5
+  m179 715.5: B4 [D3 F#3 B3]
+  m180 716: E3 F#3 C#4 A#4
+  m180 716.5: B4 [E3 F#3 C#4]
+  m180 717: C#5 [E3 F#3 C#4]
+  m180 717.5: A#4 [E3 F#3 C#4]   <== the moment, at time 717.875, while these notes sound
+  m180 718: D3 B3 B4 [F#3]
+  m180 718.5: C#5 [D3 F#3 B3]
+  m180 719: D5 [D3 F#3 B3]
+  m180 719.5: E5 [D3 F#3 B3]
+  m181 720: D4 F#4 F#5
+  m181 720.5: D5 [D4 F#4]
+  m181 721: D4 F#4 C#5
+  m181 721.5: B4 [D4 F#4]
+  m181 722: D4 F#4 A#4
+  m181 722.5: B4 [D4 F#4]
+  m181 723: D4 F#4 A#4
+  m181 723.5: B4 [D4 F#4]
+  m182 724: E4 G4 A#4
+  m182 724.5: B4 [E4 G4]
+  m182 725: C#5 [E4 G4]
+  m182 725.5: A#4 [E4 G4]   (last onset heard by the judging point)

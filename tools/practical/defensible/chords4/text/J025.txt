@@ -1,0 +1,25 @@
+J025: quartets-beethoven-ludwig-van-op018-no3-3, measure 35, time 104.5 (quarter notes from the start)
+judging point: time 112.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V6
+chord to judge: A Mm7 65 (A dominant seventh, first inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no3-3 around 104.5
+--- expert (main)
+m33        97.00   D: I [DM]
+m35       103.00   D: V6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 97: D2 F#3 D4 D5
+  m33 99: F#3
+  m34 100: F#3
+  m34 101: G3
+  m34 102: E3
+  m35 103: D3
+  m35 104: C#3   <== the moment, at time 104.5, while these notes sound
+  m35 105: A3 [C#3]
+  m36 106: A3 [C#3]
+  m36 107: B3 [C#3]
+  m36 108: G3 [C#3]
+  m37 109: D3 G3
+  m37 110: F#3 [D3]
+  m37 111: D5 [D3 F#3]
+  m38 112: D5 [D3 F#3]   (last onset heard by the judging point)

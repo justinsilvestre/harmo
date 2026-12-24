@@ -1,0 +1,78 @@
+D010: piano-sonatas-mozart-wolfgang-amadeus-k333-1, measure 116, time 463.875 (quarter notes from the start)
+judging point: time 471.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V6 | Bb: V6
+chord to judge: F MM7 65 (F major seventh, first inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k333-1 around 463.875
+--- expert (main)
+m114      456.00   Bb: I [BbM]
+m115      457.00   Bb: V43 [FMm7]
+m115      458.00   Bb: V65 [FMm7]
+m115      459.00   Bb: I [BbM]
+m115      460.00   Bb: vi7 [Gmm7]
+m116      461.00   Bb: V [FM]
+m116      462.00   Bb: vi7 [Gmm7]
+m116      463.00   Bb: V6 [FM]
+--- expert (DT)
+m114      456.00   Bb: I [BbM]
+m115      457.00   Bb: V43 [FMm7]
+m115      458.00   Bb: V65 [FMm7]
+m115      459.00   Bb: I [BbM]
+m115      460.00   Bb: vi7 [Gmm7]
+m116      461.00   Bb: V [FM]
+m116      462.00   Bb: vi7 [Gmm7]
+m116      463.00   Bb: V6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m114 456: Bb3 D5
+  m114 456.25: Eb5 [Bb3]
+  m114 456.5: D5 [Bb3]
+  m114 456.75: F4 [Bb3]
+  m115 457: C4 Eb5
+  m115 457.5: F4 Eb5
+  m115 458: A3
+  m115 458.5: F4 C5
+  m115 459: Bb3 Eb5
+  m115 459.5: F4 D5
+  m115 460: G3 C5
+  m115 460.5: F4 Bb4
+  m116 461: F3 A4
+  m116 461.25: F4 [F3]
+  m116 461.5: E5 [F3]
+  m116 461.75: F5 [F3]
+  m116 462: G3 Bb4
+  m116 462.25: F4 [G3]
+  m116 462.5: E5 [G3]
+  m116 462.75: F5 [G3]
+  m116 463: A3 C5
+  m116 463.25: F4 [A3]
+  m116 463.5: E5 [A3]
+  m116 463.75: F5 [A3]   <== the moment, at time 463.875, while these notes sound
+  m116 464: Bb3 D5
+  m116 464.25: F4 [Bb3]
+  m116 464.5: E5 [Bb3]
+  m116 464.75: F5 [Bb3]
+  m117 465: C4 Eb5
+  m117 465.25: F4 [Eb5]
+  m117 465.5: E4 Eb5
+  m117 465.75: F4 [Eb5]
+  m117 466: A3
+  m117 466.25: F4
+  m117 466.5: E4 C5
+  m117 466.75: F4 [C5]
+  m117 467: Bb3 Eb5
+  m117 467.25: F4 [Eb5]
+  m117 467.5: E4 D5
+  m117 467.75: F4 [D5]
+  m117 468: G3 C5
+  m117 468.25: E4 [C5]
+  m117 468.5: D4 Bb4
+  m117 468.75: E4 [Bb4]
+  m118 469: F3 F4 A4
+  m118 469.25: F5 [F3 F4]
+  m118 469.5: C5 [F3 F4]
+  m118 469.75: A4 [F3 F4]
+  m118 470: F4
+  m118 470.25: C4
+  m118 470.5: A3
+  m118 470.75: F3
+  m118 471: F1 F2   (last onset heard by the judging point)

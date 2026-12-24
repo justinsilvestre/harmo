@@ -1,0 +1,63 @@
+G048: quartets-beethoven-ludwig-van-op130-6, measure 451, time 901.375 (quarter notes from the start)
+judging point: time 909.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: I65 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-6 around 901.375
+--- expert (main)
+m448      894.00   Bb: V/ii [GM]
+m449      896.00   Bb: ii [Cm]
+m450      898.00   Bb: V7 [FMm7]
+m451      900.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m447 893.5: C5 C6
+  m448 894: G4 B5
+  m448 894.5: D4 B5
+  m448 894.75: B3 [B5]
+  m448 895: G3 B5
+  m448 895.5: G4 C6
+  m448 895.75: D6 [G4]
+  m449 896: C4 D6
+  m449 896.5: G3 Eb6
+  m449 896.75: Eb3
+  m449 897: C3 Eb6
+  m449 897.5: C4 [Eb6]
+  m450 898: F2 F3 F4 F5
+  m450 898.5: F3 F4 F5 A5
+  m450 898.75: C6 [F3 F4 F5]
+  m450 899: F2 F3 F4 Eb6
+  m450 899.5: F3 F4 F5 C6
+  m451 900: Bb4 Eb6
+  m451 900.25: D6 [Bb4]
+  m451 900.5: F4 C6
+  m451 900.75: D4 Bb5
+  m451 901: Bb3 D4 A5   <== the moment, at time 901.375, while these notes sound
+  m451 901.5: F3 D4 F4 Bb5
+  m451 901.75: D3 [D4 F4 Bb5]
+  m452 902: Bb2 Eb3 G4 G5
+  m452 902.5: G2 Eb3 Eb4 Eb5
+  m452 902.75: Eb2 [Eb3 Eb4 Eb5]
+  m452 903: F2 F3 F4 F5
+  m452 903.5: F2 F3 F4 F5
+  m453 904: Bb2 Bb3 Bb4
+  m453 904.25: Bb5 [Bb2 Bb3]
+  m453 904.5: C6
+  m453 904.75: D6
+  m453 905: A5 Eb6
+  m453 905.25: D6 [A5]
+  m453 905.5: Bb5 Eb6
+  m453 905.75: D6 [Bb5]
+  m454 906: G5 C6
+  m454 906.25: Bb5 [G5]
+  m454 906.5: Eb5 C6
+  m454 906.75: Bb5 [Eb5]
+  m454 907: F5 Bb5
+  m454 907.25: A5 [F5]
+  m454 907.5: F5 Bb5
+  m454 907.75: A5 [F5]
+  m455 908: D5 A5
+  m455 908.25: Bb5 [D5]
+  m455 908.5: D5 A5
+  m455 908.75: Bb5 [D5]
+  m455 909: D4 F4 Ab5
+  m455 909.25: G5 [D4 F4]   (last onset heard by the judging point)

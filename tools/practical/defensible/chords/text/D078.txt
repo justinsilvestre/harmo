@@ -1,0 +1,43 @@
+D078: quartets-beethoven-ludwig-van-op127-1, measure 216, time 630.5 (quarter notes from the start)
+judging point: time 638.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio43
+chord to judge: Bb Mm7 65 (B-flat dominant seventh, first inversion)
+
+=== quartets-beethoven-ludwig-van-op127-1 around 630.5
+--- expert (main)
+m214      623.00   Eb: viio7/V [Add7]
+m214      623.50   Eb: viio64 [Dd]
+m214      624.50   Eb: I6 [EbM]
+m214      625.50   Eb: viio6 [Dd]
+m215      626.00   Eb: I [EbM]
+m216      629.00   Eb: viio43 [Ddd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m213 622.5: C4 C5 [A2 Gb3]
+  m214 623: Eb5 [A2 Gb3 C4]
+  m214 623.5: Ab2 F3 Cb4 D5
+  m214 624: D6 [Ab2 F3 Cb4]
+  m214 624.5: G2 G3 Bb3 Eb6
+  m214 625.5: F2 Ab3 D4 F6
+  m215 626: Eb2 Eb3 Eb4 G6
+  m215 626.5: Eb3 G4 [Eb3 G6]
+  m215 627: D3 F4 [Eb3 G6]
+  m215 627.5: Eb3 G4 [Eb3 G6]
+  m215 628: F3 Ab4 [Eb3 G6]
+  m215 628.5: G3 Bb4 [Eb3 G6]
+  m216 629: Ab3 Cb5 F6 [Eb3]
+  m216 629.5: Ab3 F4 [Eb3 F6]
+  m216 630: G3 E4 [Eb3 F6]
+  m216 630.5: Ab3 F4 [Eb3 F6]   <== the moment
+  m216 631: Bb3 G4 Eb6 [Eb3]
+  m216 631.5: Cb4 Ab4 D6 [Eb3]
+  m217 632: D3 Ab4 F6 [Eb3]
+  m217 632.5: D4 F4 [Eb3 F6]
+  m217 633: D4 F4 Cb6 [Eb3]
+  m217 633.5: F4 D5 [Eb3 Cb6]
+  m217 634: Eb5 G5 Bb5 [Eb3]
+  m217 634.5: F5 Ab5 [Eb3]
+  m218 635: F5 Ab5 [Eb3]
+  m218 636: Eb3 Eb5 G5
+  m218 637: F3 Ab5 [Eb5]
+  m219 638: G3 A5 Bb5 [Eb5]
+  m219 638.5: Bb5 [G3 Eb5 Bb5]   (last onset heard by the judging point)

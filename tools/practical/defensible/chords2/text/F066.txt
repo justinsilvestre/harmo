@@ -1,0 +1,43 @@
+F066: orchestral-haydn-franz-joseph-symphony-104-1, measure 259, time 1034.88 (quarter notes from the start)
+judging point: time 1042.88 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: viio
+chord to judge: A M 6 (A major triad, first inversion)
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 1034.88
+--- expert (main)
+m258     1028.00   D: ii6 [Em]
+m258     1030.00   D: I6 [DM]
+m259     1032.00   D: viio6 [C#d]
+m259     1034.00   D: viio [C#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m257 1027: A2 F#5
+  m257 1027.5: F#5 [A2]
+  m258 1028: G2 B4 E5
+  m258 1028.5: B5 [G2]
+  m258 1029: G3 B5
+  m258 1029.5: B5 [G3]
+  m258 1030: F#3 D5 B5
+  m258 1030.5: A5 [F#3]
+  m258 1031: F#2 D5
+  m258 1031.5: D5 [F#2]
+  m259 1032: E2 E3 C#5
+  m259 1032.5: D5 [E2 E3]
+  m259 1033: D2 D3 E5
+  m259 1033.5: F#5 [D2 D3]
+  m259 1034: C#2 C#3 G5
+  m259 1034.5: B5 [C#2 C#3]   <== the moment, at time 1034.88, while these notes sound
+  m259 1035: C#3 C#4 A5
+  m259 1035.5: G5 [C#3 C#4]
+  m260 1036: D3 D4 F#5
+  m260 1037: F#3 A4 D5 A5
+  m260 1037.5: D3 [A4 D5 A5]
+  m260 1038: G3 B4 D5 B5
+  m260 1038.5: D3 [B4 D5 B5]
+  m260 1039: B3 D5 D6
+  m260 1039.5: G3 [D5 D6]
+  m261 1040: F#3 A4 A5
+  m261 1040.5: D3 [A4 A5]
+  m261 1041: F#3 A4 D5 A5
+  m261 1041.5: D3 [A4 D5 A5]
+  m261 1042: G3 B4 D5 B5
+  m261 1042.5: D3 [B4 D5 B5]   (last onset heard by the judging point)

@@ -1,0 +1,100 @@
+[
+ {
+  "name": "J038",
+  "verdict": "doubtful",
+  "relation": "another inversion, seventh left out",
+  "confidence": "medium",
+  "reason": "F#4 opens the bar and keeps returning as the lowest note of the broken figure; A#4 is an inner chord tone struck off the beat, so taking it as the bass strains. The triad without E5 (which comes only at 838.5) is fair."
+ },
+ {
+  "name": "J026",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "G3 is the bass on the downbeat, in a line Bb3-Ab3-G3, and the next low note is Bb2; Eb occurs only in upper voices, so there is no Eb bass."
+ },
+ {
+  "name": "J035",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "C3 is held under E5 and G5 at the start of the bar and under the moving line C4-B3-Bb3-A3-G3; the A3 and the earlier Bb3 are heard as passing over a C major harmony."
+ },
+ {
+  "name": "J014",
+  "verdict": "wrong",
+  "relation": "different chord (root of the dominant seventh left out)",
+  "confidence": "medium",
+  "reason": "The half bar has B3 and E4 with D5 in the melody; E is struck as a chord tone and no G# sounds there, so this is E7 over B and not a G# diminished triad."
+ },
+ {
+  "name": "J018",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "Only B and D sound (B3 D4 B4 D5), with no F and no G. A diminished triad on B can be argued from the dyad, but G is the natural missing note between the A minor chords and the G major that surrounds them."
+ },
+ {
+  "name": "J032",
+  "verdict": "plausible",
+  "relation": "root added (dominant seventh for the diminished triad)",
+  "confidence": "high",
+  "reason": "The previous beat has G3 C4 E4 Bb4, a full C seventh over G, with C4 held to the moment; the moment keeps G3, E4 and Bb4, so C7 over G is easily heard through both beats."
+ },
+ {
+  "name": "J010",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the diminished triad)",
+  "confidence": "medium",
+  "reason": "B2 D4 G#4 D5 has no E, and E arrives only with the A major chord that follows; the dominant function fits, but the root has to be supplied."
+ },
+ {
+  "name": "J027",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "low",
+  "reason": "The moment itself has only F3 D4 Bb4 F5, but the D bass comes from the downbeat, where Ab4 sounds with it, and Ab5 follows at once; hearing D as bass while leaving out the seventh strains."
+ },
+ {
+  "name": "J023",
+  "verdict": "doubtful",
+  "relation": "root added (dominant seventh for the diminished triad)",
+  "confidence": "medium",
+  "reason": "C#3 E4 A#4 C#5 has no F#; F#4 sounds just before and returns with the B minor chord, so an F# seventh can be argued only by supplying the root."
+ },
+ {
+  "name": "J019",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "The root C4 and G5 support the chord, but Bb4 is struck at the moment and again at 244.25 as a regular part of the accompaniment, so leaving the seventh out strains."
+ },
+ {
+  "name": "J012",
+  "verdict": "plausible",
+  "relation": "different chord (relative major, same bass)",
+  "confidence": "medium",
+  "reason": "Eb2 G3 G4 with G5-F5-Eb5 in the melody sounds as E-flat major; C6 comes only later and on weak eighths, as it also does over D and F in the next bar."
+ },
+ {
+  "name": "J025",
+  "verdict": "plausible",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "C#3 is held as bass under A3, B3 and then G3, and that G is carried into the next bar and falls to F#3, so in retrospect the span is A seventh over C#."
+ },
+ {
+  "name": "J009",
+  "verdict": "wrong",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "Bb1 and Bb2 on the downbeat are the bass of the whole bar and move to Eb2; D4 is only an inner note of the rising arpeggio."
+ },
+ {
+  "name": "J008",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "G3, with its lower neighbour F#3, opens the bar, and the descending arpeggio G-F-D-B lands on G2 at 633 under B5 and F6, so G is a natural bass for the G seventh."
+ }
+]

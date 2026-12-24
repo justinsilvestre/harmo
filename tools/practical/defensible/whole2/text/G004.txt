@@ -1,0 +1,40 @@
+G004: piano-sonatas-beethoven-ludwig-van-op010-no1-1, measure 54, time 161.5 (quarter notes from the start)
+judging point: time 169.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I64
+chord to judge: I43 in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op010-no1-1 around 161.5
+--- expert (main)
+m53       156.00   Eb: V7 [BbMm7]
+m54       159.00   Eb: I64 [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m52 154: F3 G4 [Bb2]
+  m52 155: G3 [Bb2]
+  m53 156: Ab3 [Bb2]
+  m53 156.5: C5 [Bb2 Ab3]
+  m53 157: E3 B4 [Bb2]
+  m53 157.5: C5 [Bb2 E3]
+  m53 158: F3 D5 [Bb2]
+  m53 158.5: C5 [Bb2 F3]
+  m54 159: Bb2 G3
+  m54 159.5: Bb4 [Bb2 G3]
+  m54 160: D3 A4 [Bb2]
+  m54 160.5: Bb4 [Bb2 D3]
+  m54 161: Eb3 C5 [Bb2]
+  m54 161.5: Bb4 [Bb2 Eb3]   <== the moment
+  m55 162: F3 [Bb2]
+  m55 162.5: Ab4 [Bb2 F3]
+  m55 163: C3 G4 [Bb2]
+  m55 163.5: Ab4 [Bb2 C3]
+  m55 164: D3 Bb4 [Bb2]
+  m55 164.5: Ab4 [Bb2 D3]
+  m56 165: Eb3 G4
+  m56 165.5: Bb3 [G4]
+  m56 166: G3 [G4]
+  m56 166.5: Bb3 [G4]
+  m56 167: F3 [G4]
+  m56 167.5: Bb3 [G4]
+  m57 168: Eb3 [G4]
+  m57 168.5: Bb3 [G4]
+  m57 169: F3 [G4]
+  m57 169.5: Bb3 Bb4   (last onset heard by the judging point)

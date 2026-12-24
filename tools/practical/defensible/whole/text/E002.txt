@@ -1,0 +1,46 @@
+E002: variations-and-grounds-mozart-wolfgang-amadeus-k179, measure 281, time 840.75 (quarter notes from the start)
+judging point: time 848.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V65 | C: V43
+chord to judge: viiø65 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k179 around 840.75
+--- expert (main)
+m278      833.00   C: ii6 [Dm]
+m279      834.00   C: V2 [GMm7]
+m280      837.00   C: I6 [CM]
+m281      840.00   C: V65 [GMm7]
+--- expert (B)
+m279      834.00   C: V2 [GMm7]
+m280      837.00   C: I [CM]
+m281      840.00   C: V43 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m278 833: F2 F3 E5
+  m278 833.5: D5 [F2 F3]
+  m279 834: G2 G3 E4 G4 C5
+  m279 835: G2 G3 [E4 G4 C5]
+  m279 836: F2 F3 D4 B4 [G4]
+  m280 837: E2 E3 G5
+  m280 837.333: A5 [E2 E3]
+  m280 837.667: B5 [E2 E3 A5]
+  m280 838: C3 C6
+  m280 838.333: D6 [C3]
+  m280 838.667: E6 [C3 D6]
+  m280 839: C4 C6
+  m280 839.333: G5 [C4]
+  m280 839.667: E5 [C4 G5]
+  m281 840: D4 G5   <== the moment, at time 840.75, while these notes sound
+  m281 841: A3 [G5]
+  m281 841.25: A5 [A3]
+  m281 841.375: G5 [A3]
+  m281 841.5: F5 [A3]
+  m281 842: B3
+  m281 842.5: D5 [B3]
+  m282 843: C4 E5
+  m282 843.75: F5 [C4]
+  m282 843.833: G5 [C4]
+  m282 843.917: E5 [C4 G5]
+  m282 844: G3 E4 C5
+  m282 845: G3 D4 F4 B4
+  m283 846: C3 C4 D4 F4 B4
+  m283 847: G2 G3 [D4 F4 B4]
+  m283 848: C2 C3 E4 C5   (last onset heard by the judging point)

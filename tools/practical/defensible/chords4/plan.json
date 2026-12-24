@@ -1,0 +1,13 @@
+{
+ "seed": 8401,
+ "prefix": "J",
+ "layer": "C",
+ "after_first": true,
+ "groups": [
+  {
+   "name": "defensible",
+   "count": 40,
+   "new": "d"
+  }
+ ]
+}

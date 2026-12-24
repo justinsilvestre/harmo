@@ -1,0 +1,77 @@
+D125: variations-and-grounds-beethoven-ludwig-van-woo-68, measure 233, time 889.375 (quarter notes from the start)
+judging point: time 897.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7/II | C: V7/II
+chord to judge: C# dm7 43 (C-sharp half-diminished seventh, second inversion)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-68 around 889.375
+--- expert (main)
+m232      883.50   C: I64/II [DM]
+m233      886.50   C: V7/II [AMm7]
+--- expert (B)
+m232      883.50   C: I64/II [DM]
+m233      886.50   C: V7/II [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m231 881.5: A2
+  m231 881.75: E3
+  m231 882: G3 A5
+  m231 882.25: A3 G5
+  m231 882.5: A2 F#5
+  m231 882.75: E3 E5
+  m231 883: G3 D5
+  m231 883.25: A3 C#5
+  m232 883.5: A2 D5
+  m232 883.75: D3 [D5]
+  m232 884: F#3 [D5]
+  m232 884.25: A3 [D5]
+  m232 884.5: A2
+  m232 884.75: D3
+  m232 885: F#3 G#5
+  m232 885.25: A3 A5
+  m232 885.5: A2 G5
+  m232 885.75: D3 F#5
+  m232 886: F#3 E5
+  m232 886.25: A3 D5
+  m233 886.5: A2 C#5
+  m233 886.75: E3 B4
+  m233 887: G3 A4
+  m233 887.25: A3 G4
+  m233 887.5: A2 F#4
+  m233 887.75: E3 E4
+  m233 888: G3 D4
+  m233 888.25: A3 C#4
+  m233 888.5: A2 B3
+  m233 888.75: E3 A3
+  m233 889: G3 B3
+  m233 889.25: A3 C#4   <== the moment, at time 889.375, while these notes sound
+  m234 889.5: D3 F#3 D4
+  m234 889.75: E4 [D3 F#3]
+  m234 890: F#4 [D3 F#3]
+  m234 890.25: G4 [D3 F#3]
+  m234 890.5: A4
+  m234 890.75: B4
+  m234 891: C#5
+  m234 891.25: D5
+  m234 891.5: C#5
+  m234 891.75: D5
+  m234 892: C#5
+  m234 892.25: D5
+  m235 892.5: A4 C5
+  m235 892.75: D5 [A4]
+  m235 893: G4 C5
+  m235 893.25: D5 [G4]
+  m235 893.5: F#4 C5
+  m235 893.75: D5 [F#4]
+  m235 894: G4 C5
+  m235 894.25: D5 [G4]
+  m235 894.5: A4 C5
+  m235 894.75: D5 [A4]
+  m235 895: F#4 C5
+  m235 895.25: D5 [F#4]
+  m236 895.5: G4 Bb4
+  m236 895.75: C5 [G4]
+  m236 896: D5 [G4]
+  m236 896.25: E5 [G4]
+  m236 896.5: F#5
+  m236 896.75: G5
+  m236 897: F#5
+  m236 897.25: G5   (last onset heard by the judging point)
