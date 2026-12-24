@@ -15,7 +15,7 @@ for k in ('PAC','IAC','HC','END'):
         if not ns: continue
         r[s]=ns; t,w,d,p=c(ns); print(f'{k:4}{s:8} places {len(ns):3} wrong {w:3}/{t:3} {100*w/max(t,1):3.0f}%  doubtful {d} plausible {p}')
     for a in ('added','dropped'):
-        if a not in r: continue
+        if a not in r or 'kept' not in r: continue
         ps=sorted({K[n]['piece'] for n in r[a]+r['kept']}); by=collections.defaultdict(lambda:{'x':[],'k':[]})
         for n in r[a]: by[K[n]['piece']]['x'].append(n)
         for n in r['kept']: by[K[n]['piece']]['k'].append(n)

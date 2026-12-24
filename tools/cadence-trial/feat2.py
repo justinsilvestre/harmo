@@ -305,6 +305,12 @@ def not_left(S,a,ton):
         if x[2]==ton+1: return True
         if x[2] not in V: return False
     return False
+def in_place(r,a,ton,minor):
+    """on a beat, a bar or more after the phrase began, with the home tonic chord heard in the two bars before, and the dominant not itself the tonic of an authentic cadence"""
+    S=r['slices']; T=S[a][0]; third=ton-3 if minor else ton+4
+    tonic=any({ton,third}<={x[1] for x in s[6]} for s in S[max(0,a-150):a] if s[0]>=T-8)
+    arrives=any(x['at']==a and x['kind'] in ('PAC','IAC') and nk(x['key'])==ton+1 for x in r['offers'])
+    return S[a][3]>=2 and begun(S,a)>=4 and tonic and not arrives
 def final(r):
     """the cadences offered under the conditions: {(slice, kind, key)}"""
     S=r['slices']; out=set()
@@ -318,7 +324,7 @@ def final(r):
         a,k,ky=o['at'],o['kind'],o['key']
         if k=='HC':
             f=hcf(S,a,ky); f['mb']=mbreak(S,a,f['len']); after(r,o,f)
-            if hc_ok(f) and hc_more(S,a,ky,f) and home_heard(S,a,nk(ky)) and not not_left(S,a,nk(ky)) and (stated(S,a,nk(ky)+1,f['len']) or NOSTATE) and not sounded(S,a,nk(ky)+1) and not other_key(S,a,nk(ky),p): out.add((a,k,ky))
+            if hc_ok(f) and hc_more(S,a,ky,f) and home_heard(S,a,nk(ky)) and not not_left(S,a,nk(ky)) and in_place(r,a,nk(ky),ky[0].islower()) and (stated(S,a,nk(ky)+1,f['len']) or NOSTATE) and not sounded(S,a,nk(ky)+1) and not other_key(S,a,nk(ky),p): out.add((a,k,ky))
     return out
 def ends(r):
     """the phrase endings: at a cadence, and where the whole texture falls silent or a fermata ends"""
