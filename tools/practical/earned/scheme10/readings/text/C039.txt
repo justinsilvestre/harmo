@@ -1,0 +1,28 @@
+C039: quartets-haydn-franz-joseph-op20-no4-1, measure 90, time 268.375 (quarter notes from the start)
+judging point: time 276.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: viio/ii
+chord to judge: viio7 in b (B minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-1 around 268.375
+--- expert (main)
+m88       261.00   A: I [AM]
+m89       264.00   A: IV [DM]
+m90       267.00   A: viio/ii [A#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m88 261: C#5 E5
+  m88 262: F#5 A5
+  m88 263: E5 G5
+  m89 264: D5 F#5
+  m89 265: D3 F#3
+  m89 266: D4 F#4
+  m90 267: A#3 C#4
+  m90 268: G4 E5 [A#3 C#4]   <== the moment, at time 268.375, while these notes sound
+  m90 269: B3 D4 F#4 D5
+  m91 270: G#3 B3
+  m91 271: F4 D5 [G#3 B3]
+  m91 272: A3 C#4 E4 C#5
+  m91 272.5: C#5 [A3 C#4 C#5]
+  m92 273: D3 A#3 C#5 F#5
+  m92 274: B3 B4 [D3 F#5]
+  m92 275: B3 A4 [D3 F#5]
+  m93 276: B3 G#4 [D3 F#5]   (last onset heard by the judging point)

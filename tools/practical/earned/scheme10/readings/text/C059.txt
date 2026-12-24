@@ -1,0 +1,62 @@
+C059: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 175, time 525.75 (quarter notes from the start)
+judging point: time 533.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I6
+chord to judge: V6 in G (G major), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 525.75
+--- expert (main)
+m173      518.00   D: I [DM]
+m173      520.00   D: V65/IV [DMm7]
+m174      521.00   D: IV64 [GM]
+m174      523.00   D: I6 [DM]
+m175      524.00   D: ii [Em]
+m175      525.00   D: I6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m172 517.75: G4 C#5
+  m173 518: F#4 D5
+  m173 518.25: D4
+  m173 518.5: D4
+  m173 518.75: D4
+  m173 519: D4
+  m173 519.25: D5 D6
+  m173 519.5: D5 D6
+  m173 519.75: D5 D6
+  m173 520: E5 D6
+  m173 520.25: E5 C6
+  m173 520.5: F#5 C6
+  m173 520.75: F#5 C6
+  m174 521: G5 B5
+  m174 521.25: D4
+  m174 521.5: D4
+  m174 521.75: D4
+  m174 522: D4
+  m174 522.25: G5 B5
+  m174 522.5: G5 B5
+  m174 522.75: G5 B5
+  m174 523: G5 C#6
+  m174 523.25: F#5 D6
+  m174 523.5: F#5 D6
+  m174 523.75: F#5 D6
+  m175 524: F#5 G5
+  m175 524.25: E5 G5
+  m175 524.5: E5 G5
+  m175 524.75: E5 G5
+  m175 525: E5 F#5
+  m175 525.25: F#4 D5 F#5
+  m175 525.5: F#4 D5 F#5
+  m175 525.75: F#4 D5 F#5   <== the moment
+  m175 526: G4 D5 E5
+  m175 526.25: A4 C#5 E5
+  m175 526.5: A4 C#5 E5
+  m175 526.75: A4 C#5 E5
+  m176 527: D4 D5 F#5
+  m176 528: D5 F#5
+  m176 529.5: D5 F#5
+  m177 530: D5 F#5
+  m177 530.5: E5 [D5]
+  m177 531: D5 E5
+  m177 531.5: C#5 [E5]
+  m177 532: B4 [E5]
+  m177 532.5: A#4 E5
+  m178 533: B4 E5
+  m178 533.5: D5 [B4]   (last onset heard by the judging point)

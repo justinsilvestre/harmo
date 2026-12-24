@@ -1,0 +1,67 @@
+C026: piano-sonatas-mozart-wolfgang-amadeus-k330-2, measure 35, time 106.125 (quarter notes from the start)
+judging point: time 114.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V7 | f: V
+chord to judge: V in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k330-2 around 106.125
+--- expert (main)
+m33        98.50   f: viio/V [Bd]
+m33        99.00   f: V [CM]
+m33        99.50   f: i64 [Fm]
+m34       100.50   f: VI [DbM]
+m34       101.50   f: V7/iv [FMm7]
+m35       103.50   f: iv [Bbm]
+m35       104.00   f: iio6 [Gd]
+m35       104.50   f: i64 [Fm]
+m35       105.50   f: V7 [CMm7]
+--- expert (DT)
+m33        99.00   f: i64 [Fm]
+m34       100.50   f: iv6 [Bbm]
+m34       101.50   f: V7/iv [FMm7]
+m35       103.50   f: iv [Bbm]
+m35       104.00   f: iio6 [Gd]
+m35       104.50   f: i64 [Fm]
+m35       105.50   f: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m33 98.5: B3
+  m33 99: C4 C5
+  m33 99.5: F5
+  m33 100: C3 Ab5
+  m34 100.5: Db3 G5
+  m34 101: Db4 F5
+  m34 101.5: Eb4
+  m34 102: C3 C4 A4 C5 Eb5 F5
+  m34 102.5: A2 A3 A4 C5 Eb5 F5
+  m34 103: F2 F3 A4 C5 Eb5 F5
+  m35 103.5: Bb2 Bb3 Db5 F5
+  m35 103.75: Bb4 Db5 [Bb2 Bb3]
+  m35 104: Bb4 Db5 [Bb2 Bb3]
+  m35 104.25: G4 Bb4 [Bb2 Bb3]
+  m35 104.5: C3 C4 F4 Ab4
+  m35 105.5: C3 Bb3 E4 G4
+  m35 106: F4 [C3 Bb3 E4]   <== the moment, at time 106.125, while these notes sound
+  m35 106.25: G4 [C3 Bb3 E4]
+  m36 106.5: F3 F4
+  m36 107.5: F2
+  m37 108: C4 Ab4
+  m37 108.5: C4 Ab4
+  m37 109: C4 Ab4
+  m38 109.5: F2 C4 Ab4
+  m38 109.75: F3 [C4 Ab4]
+  m38 110: F3 [C4 Ab4]
+  m38 110.25: F3 [C4 Ab4]
+  m38 110.5: F3 [C4 Ab4]
+  m38 110.75: F3 [C4 Ab4]
+  m38 111: F3 Bb3 G4
+  m38 111.25: F3 [Bb3 G4]
+  m38 111.5: F3 Db4 Bb4
+  m38 111.75: F3 [Db4 Bb4]
+  m38 112: F3 G3 E4
+  m38 112.25: F3 [G3 E4]
+  m39 112.5: F2 Ab3 F4
+  m39 112.75: F3 [Ab3 F4]
+  m39 113: F3 [Ab3 F4]
+  m39 113.25: F3 [Ab3 F4]
+  m39 113.5: F3 [Ab3 F4]
+  m39 113.75: F3 [Ab3 F4]
+  m39 114: F3 Ab4 C5   (last onset heard by the judging point)

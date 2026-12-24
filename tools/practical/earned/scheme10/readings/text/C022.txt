@@ -1,0 +1,107 @@
+C022: piano-sonatas-beethoven-ludwig-van-op109-1, measure 10, time 21.75 (quarter notes from the start)
+judging point: time 29.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: viio7
+chord to judge: V65 in B (B major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op109-1 around 21.75
+--- expert (main)
+m7         14.00   B: IV [EM]
+m8         15.00   B: I64 [BM]
+m8         16.00   B: V [F#M]
+m9         17.00   c#: viio2 [B#dd7]
+m9         18.50   c#: viio7 [B#dd7]
+m9         19.00   c#: i [C#m]
+m10        20.00   c#: i6 [C#m]
+m10        21.50   B: viio7 [A#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 13.75: G#3 [B4 E5]
+  m7 14: G#4 B4
+  m7 14.25: G#5 [B4]
+  m7 14.5: E3 [B4 G#5]
+  m7 14.75: E4 [B4 G#5]
+  m8 15: F#5
+  m8 15.25: B4 D#5 [F#5]
+  m8 15.5: F#4 [B4 D#5 F#5]
+  m8 15.75: F#3 [B4 D#5 F#5]
+  m8 16: A#4 C#5
+  m8 16.25: A#5 [A#4 C#5]
+  m8 16.5: F#2 [A#4 C#5 A#5]
+  m8 16.75: F#3 [A#4 C#5 A#5]
+  m9 17: A4 B#4 D#5 F#5 A5
+  m9 17.5: F#3 A#3 B3 D#4 [A4 B#4 D#5 F#5 A5]
+  m9 17.75: E4 [F#3 A#3 B3 A4 B#4 D#5 F#5 A5]
+  m9 18: F#4 [A4 B#4 D#5 F#5 A5]
+  m9 18.25: G#4 [A4 B#4 D#5 F#5 A5]
+  m9 18.5: B#3 D#4 A4 G#5
+  m9 18.75: F#5 [B#3 D#4 A4]
+  m9 19: C#4 E4 G#4 C#5 E5
+  m9 19.25: F#4 A4 B#4 D#5
+  m9 19.5: E4 G#4 C#5 E5
+  m9 19.75: D#4 F#4 G#4 B#4 F#5
+  m10 20: F##5
+  m10 20.25: E3 [F##5]
+  m10 20.5: E3 G#3 C#4 G#4 C#5 E5 G#5
+  m10 20.75: D#4 [E3 G#3 G#4 C#5 E5 G#5]
+  m10 21: E4 [G#4 C#5 E5 G#5]
+  m10 21.25: F#4 [G#4 C#5 E5 G#5]
+  m10 21.5: A#3 G4 C#5 F#5
+  m10 21.75: E5 [A#3 G4 C#5]   <== the moment
+  m10 22: B3 D#4 F#4 D#5
+  m10 22.25: A#3 C#4 E4 F#4 C#5
+  m10 22.5: B3 D#4 F#4 D#5
+  m10 22.75: G#3 B3 E4 B4 E5
+  m11 23: D#3 B3 F#5
+  m11 23.25: B4 [D#3 B3]
+  m11 23.5: G#3 B3 F#5
+  m11 23.75: E5 [G#3 B3]
+  m11 24: F#3 B3 D#5
+  m11 24.5: F#3 B3 D#4 [D#5]
+  m11 25: F#3 A#3 C#4 C#5
+  m11 25.1: D#5 [F#3 A#3 C#4]
+  m11 25.2: C#5 [F#3 A#3 C#4 D#5]
+  m11 25.3: B#4 [F#3 A#3 C#4]
+  m11 25.4: C#5 [F#3 A#3 C#4 B#4]
+  m11 25.5: F#3 A3 B#3 D#4 D#5
+  m11 25.5833: E5 [F#3 A3 B#3 D#4]
+  m11 25.6667: E#5 [F#3 A3 B#3 D#4]
+  m11 25.75: F#5 [F#3 A3 B#3 D#4]
+  m11 25.8333: F##5 [F#3 A3 B#3 D#4]
+  m11 25.9167: G#5 [F#3 A3 B#3 D#4]
+  m12 26: F#1 F#2 A5
+  m12 26.125: A6 [F#1 F#2]
+  m12 26.25: D#6 [F#1 F#2]
+  m12 26.375: B#5 [F#1 F#2]
+  m12 26.5: A5 [F#1 F#2]
+  m12 26.625: D#5 [F#1 F#2]
+  m12 26.75: B#4 [F#1 F#2]
+  m12 26.875: A4 [F#1 F#2]
+  m12 27: D#4 [F#1 F#2]
+  m12 27.125: B#3 [F#1 F#2]
+  m12 27.25: A3 [F#1 F#2]
+  m12 27.375: D#3 [F#1 F#2]
+  m12 27.5: B#2 [F#1 F#2]
+  m12 27.5833: A2 [F#1 F#2]
+  m12 27.6667: B#2 [F#1 F#2]
+  m12 27.75: D#3 [F#1 F#2]
+  m12 27.8333: A3 [F#1 F#2]
+  m12 27.9167: B#3 [F#1 F#2]
+  m12 28: D#4 [F#1 F#2]
+  m12 28.0625: A4 [F#1 F#2]
+  m12 28.125: B#4 [F#1 F#2]
+  m12 28.1875: D#5 [F#1 F#2]
+  m12 28.25: A5 [F#1 F#2]
+  m12 28.3125: B#5 [F#1 F#2]
+  m12 28.375: D#6 [F#1 F#2]
+  m12 28.4375: A6 [F#1 F#2]
+  m12 28.5: E#1 E#2 G#5 G#6
+  m12 28.75: D#1 D#2 F##5 F##6
+  m13 29: D#1 D#2 F##6
+  m13 29.0833: D#6 [D#1 D#2]
+  m13 29.1667: A#5 [D#1 D#2]
+  m13 29.25: F##5 [D#1 D#2]
+  m13 29.3333: D#5 [D#1 D#2]
+  m13 29.4167: A#4 [D#1 D#2]
+  m13 29.5: F##4 [D#1 D#2]
+  m13 29.5833: D#4 [D#1 D#2]
+  m13 29.6667: A#3 [D#1 D#2]
+  m13 29.75: F##3 [D#1 D#2]   (last onset heard by the judging point)

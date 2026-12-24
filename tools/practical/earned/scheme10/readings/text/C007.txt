@@ -1,0 +1,68 @@
+C007: piano-sonatas-beethoven-ludwig-van-op026-1, measure 121, time 180.75 (quarter notes from the start)
+judging point: time 188.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: ab: V7
+chord to judge: V43/VII in db (D-flat minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op026-1 around 180.75
+--- expert (main)
+m116      173.00   ab: iv6 [Dbm]
+m116      174.00   ab: viio65/V [Ddd7]
+m117      174.50   ab: i64 [Abm]
+m117      175.50   ab: V [EbM]
+m118      176.00   ab: i [Abm]
+m118      177.00   ab: viio64/VI [Ebd]
+m119      178.00   ab: V7/iv [AbMm7]
+m120      179.00   ab: iv [Dbm]
+m121      180.50   ab: V7 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m115 172.75: C4 C5 [Eb3 Gb3 Bbb3]
+  m116 173: Fb2 [C4 C5]
+  m116 173.25: Db4 Db5 [Fb2]
+  m116 173.5: Fb3 Ab3 [Db4 Db5]
+  m116 173.75: Db4 Db5 [Fb3 Ab3]
+  m116 174: F3 Ab3 Cb4 [Db4 Db5]
+  m116 174.25: D4 D5 [F3 Ab3 Cb4]
+  m117 174.5: Eb3 Ab3 C4 [D4 D5]
+  m117 174.75: Eb4 Eb5 [Eb3 Ab3 C4]
+  m117 175: Eb2 Ab2 Cb3 Eb3 [Eb4 Eb5]
+  m117 175.25: Eb4 Eb5 [Eb2 Ab2 Cb3 Eb3]
+  m117 175.5: Eb2 G2 Bb2 Eb3 [Eb4 Eb5]
+  m117 175.75: Eb4 Eb5 [Eb2 G2 Bb2 Eb3]
+  m118 176: Ab2 Ab3 Ab4
+  m118 176.5: Ab1
+  m118 177: Bbb4
+  m119 177.5: Eb5 Gb5 [Bbb4]
+  m119 178: C4 Ab4 [Eb5 Gb5]
+  m119 178.5: Ab3 C5 [Ab4 Eb5 Gb5]
+  m120 179: Db4 Db5 [Ab4 Gb5]
+  m120 179.5: Db3 Fb5 [Ab4 Db5]
+  m120 180: Fb4
+  m121 180.5: Bb4 Db5 [Fb4]   <== the moment, at time 180.75, while these notes sound
+  m121 181: G3 Eb4 [Bb4 Db5]
+  m121 181.5: Eb3 G4 [Eb4 Bb4 Db5]
+  m122 182: Ab3 Ab4 [Eb4 Db5]
+  m122 182.5: Ab2 Cb5 [Eb4 Ab4]
+  m122 183: Cb4 Cb5
+  m122 183.25: Cb4 Cb5
+  m123 183.5: D2 [Cb4 Cb5]
+  m123 183.75: Bb3 Bb4 [D2]
+  m123 184: D3 F3 [Bb3 Bb4]
+  m123 184.25: Bb3 Bb4 [D3 F3]
+  m123 184.5: D3 Bb3 Ab4 Ab5
+  m123 184.75: Ab4 Ab5 [D3 Bb3]
+  m124 185: Eb2 [Ab4 Ab5]
+  m124 185.25: Gb4 Gb5 [Eb2]
+  m124 185.5: Eb3 Bb3 [Gb4 Gb5]
+  m124 185.75: Gb4 Gb5 [Eb3 Bb3]
+  m124 186: Ab2 Ab3 F4 F5
+  m124 186.25: F4 F5 [Ab2 Ab3]
+  m125 186.5: Bb1 [F4 F5]
+  m125 186.75: Eb4 Eb5 [Bb1]
+  m125 187: Bb2 Gb3 [Eb4 Eb5]
+  m125 187.25: Eb4 Eb5 [Bb2 Gb3]
+  m125 187.5: Bb1 Bb2 D4 D5
+  m125 187.75: D4 D5 [Bb1 Bb2]
+  m126 188: Cb2 Cb3 [D4 D5]
+  m126 188.25: Eb4 Eb5 [Cb2 Cb3]
+  m126 188.5: Cb3 Gb3 [Eb4 Eb5]
+  m126 188.75: Eb4 Eb5 [Cb3 Gb3]   (last onset heard by the judging point)

@@ -1,0 +1,44 @@
+C016: quartets-beethoven-ludwig-van-op095-4, measure 139, time 414.75 (quarter notes from the start)
+judging point: time 422.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: I in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op095-4 around 414.75
+--- expert (main)
+m137      407.50   F: III+ [Aa]
+m138      409.50   F: IV [BbM]
+m138      411.50   F: V7 [CMm7]
+m139      413.50   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m137 407: F4 A4 C5
+  m137 407.5: F4 A4 F5
+  m137 408: F4 A4 C#5
+  m137 408.5: F4 A4 C#5
+  m137 409: F4 A4 C#5
+  m138 409.5: F4 D5 F5
+  m138 410: F4 Bb4 D5
+  m138 410.5: F4 Bb4 D5
+  m138 411: F4 Bb4 D5
+  m138 411.5: F4 G4 E5 Bb5
+  m138 412: F4 Bb4 C5 E5
+  m138 412.5: F4 Bb4 C5 E5
+  m138 413: F4 Bb4 C5 E5
+  m139 413.5: F4 A4 C5 G5
+  m139 414: F4 A4 C5 F5
+  m139 414.5: F4 A4 C5 F5   <== the moment, at time 414.75, while these notes sound
+  m139 415: F4 A4 C5 F5
+  m139 415.5: F4 A4 C5 F5
+  m139 416: F4 A4 C#5 [A4]
+  m139 416.5: F4 A4 C#5
+  m139 417: F4 A4 C#5
+  m140 417.5: F4 D5 F5
+  m140 418: F4 Bb4 D5
+  m140 418.5: F4 Bb4 D5
+  m140 419: F4 Bb4 D5
+  m140 419.5: F4 G4 Bb4 Bb5
+  m140 420: F4 Bb4 C5 E5
+  m140 420.5: F4 Bb4 C5 E5
+  m140 421: F4 Bb4 C5 E5
+  m141 421.5: F4 A4 C5 C6
+  m141 422: F4 A4 F5 [C6]
+  m141 422.5: F4 A4 F5 [C6]   (last onset heard by the judging point)

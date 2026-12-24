@@ -1,0 +1,64 @@
+C027: quartets-beethoven-ludwig-van-op095-1, measure 74, time 295.375 (quarter notes from the start)
+judging point: time 303.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V7
+chord to judge: iv in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op095-1 around 295.375
+--- expert (main)
+m73       288.00   f: V7/V [GMm7]
+m74       292.00   f: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m72 287.5: Ab4
+  m72 287.75: Ab3
+  m73 288: G2 D3 F4 B4 G5
+  m73 288.25: B3 [G2 D3 F4 B4 G5]
+  m73 288.5: B4 [G2 D3 F4 B4 G5]
+  m73 288.75: B3 [G2 D3 F4 B4 G5]
+  m73 289: B4 [G2 D3 F4 B4 G5]
+  m73 289.25: B3 [G2 D3 F4 B4 G5]
+  m73 289.5: B4 [G2 D3 F4 B4 G5]
+  m73 289.75: B3 [G2 D3 F4 B4 G5]
+  m73 290: B4 [G2 D3 F4 B4 G5]
+  m73 290.25: B3 [G2 D3 F4 B4 G5]
+  m73 290.5: B4 [G2 D3 F4 B4 G5]
+  m73 290.75: B3 [G2 D3 F4 B4 G5]
+  m73 291: B4 [G2 D3 F4 B4 G5]
+  m73 291.25: B3 [G2 D3 F4 B4 G5]
+  m73 291.5: B4 [G2 D3 F4 B4 G5]
+  m73 291.75: B3 [G2 D3 F4 B4 G5]
+  m74 292: C2 C3 E4 Bb4 Db5 G5 Bb5
+  m74 292.25: Bb4 [C2 C3 E4 Bb4 Db5 G5]
+  m74 292.5: Bb5 [C2 C3 E4 Bb4 Db5 G5]
+  m74 292.75: Bb4 [C2 C3 E4 Bb4 Db5 G5]
+  m74 293: Bb5 [C2 C3 E4 Bb4 Db5 G5]
+  m74 293.25: Bb4 [C2 C3 E4 Bb4 Db5 G5]
+  m74 293.5: Bb5 [C2 C3 E4 Bb4 Db5 G5]
+  m74 293.75: Bb4 [C2 C3 E4 Bb4 Db5 G5]
+  m74 294: Bb5 [C2 C3 E4 Bb4 Db5 G5]
+  m74 294.25: Bb4 [C2 C3 E4 Bb4 Db5 G5]
+  m74 294.5: Bb5 [C2 C3 E4 Bb4 Db5 G5]
+  m74 294.75: Bb4 [C2 C3 E4 Bb4 Db5 G5]
+  m74 295: Bb5 [C2 C3 E4 Bb4 Db5 G5]
+  m74 295.25: Bb4 [C2 C3 E4 Bb4 Db5 G5]   <== the moment, at time 295.375, while these notes sound
+  m74 295.5: Bb5 [C2 C3 E4 Bb4 Db5 G5]
+  m74 295.75: Bb4 [C2 C3 E4 Bb4 Db5 G5]
+  m75 296: Bb2
+  m75 296.25: C3
+  m75 296.5: Db3
+  m75 296.75: C3 Db6
+  m75 297: Bb2 Db5
+  m75 298: Bb3 E4 G5
+  m75 298.25: C4 Ab5 [E4]
+  m75 298.5: Db4 Bb5 [E4]
+  m75 298.75: C4 Db5 Ab5 [E4]
+  m75 299: Bb3 Db4 G5 [E4]
+  m76 300: Ab2
+  m76 300.25: Bb2
+  m76 300.5: C3
+  m76 300.75: Bb2 C6
+  m76 301: Ab2 C5
+  m76 302: Ab3 F4 F5
+  m76 302.25: Bb3 G5 [F4]
+  m76 302.5: C4 Ab5 [F4]
+  m76 302.75: Bb3 C5 G5 [F4]
+  m76 303: Ab3 C4 F5 [F4]   (last onset heard by the judging point)

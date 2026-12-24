@@ -1,0 +1,64 @@
+C002: variations-and-grounds-beethoven-ludwig-van-woo-68, measure 156, time 619.375 (quarter notes from the start)
+judging point: time 627.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V | C: I
+chord to judge: V65 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-68 around 619.375
+--- expert (main)
+m155      613.50   C: I64 [CM]
+m156      617.50   C: V [GM]
+--- expert (B)
+m155      613.50   C: I [CM]
+m156      617.50   C: V [GM]
+m156      618.50   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m154 611.5: C3 D5 F5
+  m154 611.75: B2 [D5 F5]
+  m154 612: A2 [D5 F5]
+  m154 612.25: G2 [D5 F5]
+  m154 612.5: F#2 B4 D5
+  m154 612.75: G2 [B4 D5]
+  m154 613: A2 [B4 D5]
+  m154 613.25: G2 [B4 D5]
+  m155 613.5: C5 E5
+  m155 614: G3 [C5 E5]
+  m155 614.25: F#3 [C5 E5]
+  m155 614.5: G3 [C5 E5]
+  m155 614.75: F3 [C5 E5]
+  m155 615: E3 [C5 E5]
+  m155 615.25: D3 D5 F5
+  m155 615.5: C3 E5 G5
+  m155 615.75: B2 [E5 G5]
+  m155 616: A2 [E5 G5]
+  m155 616.25: G2 [E5 G5]
+  m155 616.5: F#2 C5 E5
+  m155 616.75: G2 [C5 E5]
+  m155 617: A2 [C5 E5]
+  m155 617.25: G2 [C5 E5]
+  m156 617.5: B4 D5 B5
+  m156 617.75: G3 [B4 D5 B5]
+  m156 618: F3 [B4 D5 B5]
+  m156 618.25: E3 [B4 D5 B5]
+  m156 618.5: D3 C5 E5 C6
+  m156 618.75: C3 [C5 E5 C6]
+  m156 619: B2 [C5 E5 C6]
+  m156 619.25: A2 [C5 E5 C6]   <== the moment, at time 619.375, while these notes sound
+  m156 619.5: G2 D5 F5 D6
+  m156 619.75: G2 [D5 F5 D6]
+  m156 620: F2 [D5 F5 D6]
+  m156 620.25: E2 [D5 F5 D6]
+  m156 620.5: D2 E5 G5 E6
+  m156 620.75: C2 [E5 G5 E6]
+  m156 621: B1 [E5 G5 E6]
+  m156 621.25: A1 [E5 G5 E6]
+  m157 621.5: G1 B1 D2 G2 F6
+  m157 622.5: B5 [G1 B1 D2 G2]
+  m157 624: G5
+  m157 624.5: G5
+  m157 625.25: F#5
+  m157 625.375: G5
+  m158 625.5: C4 E4 C6
+  m158 626: E6 [C4 E4]
+  m158 626.5: E6 [C4 E4]
+  m158 627: E6 [C4 E4]
+  m158 627.25: D4 F4 [E6]   (last onset heard by the judging point)

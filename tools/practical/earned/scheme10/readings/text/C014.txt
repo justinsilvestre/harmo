@@ -1,0 +1,74 @@
+C014: piano-sonatas-mozart-wolfgang-amadeus-k284-3, measure 210, time 840.375 (quarter notes from the start)
+judging point: time 848.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7 | D: V7
+chord to judge: V in D (D major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k284-3 around 840.375
+--- expert (main)
+m209      834.00   D: I [DM]
+m209      836.00   D: vi [Bm]
+m210      838.00   D: ii6 [Em]
+m210      840.00   D: V7 [AMm7]
+--- expert (DT)
+m209      834.00   D: I [DM]
+m209      836.00   D: vi [Bm]
+m210      838.00   D: ii6 [Em]
+m210      840.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m208 832.5: G5
+  m208 833: F#5
+  m208 833.5: E5
+  m209 834: D4 D5
+  m209 834.25: F#4 [D5]
+  m209 834.5: A4 [D5]
+  m209 834.75: F#4 [D5]
+  m209 835: D4 D5
+  m209 835.25: F#4 [D5]
+  m209 835.5: A4 [D5]
+  m209 835.75: F#4 [D5]
+  m209 836: B3 [D5]
+  m209 836.25: D4 [D5]
+  m209 836.5: F#4 D5
+  m209 836.75: D4 [D5]
+  m209 837: B3 E5
+  m209 837.25: D4 [E5]
+  m209 837.5: F#4 F#5
+  m209 837.75: D4 [F#5]
+  m210 838: G3 E5
+  m210 838.25: B3 [E5]
+  m210 838.5: E4 B5
+  m210 838.75: B3 [B5]
+  m210 839: G3 [B5]
+  m210 839.25: B3 [B5]
+  m210 839.5: E4 G5
+  m210 839.75: B3 [G5]
+  m210 839.875: E5 [B3]
+  m210 840: A3 C#5
+  m210 840.25: E4 [C#5]   <== the moment, at time 840.375, while these notes sound
+  m210 840.5: G4 G5
+  m210 840.75: E4 [G5]
+  m210 841: A3 [G5]
+  m210 841.25: E4 [G5]
+  m210 841.5: G4 E5
+  m210 841.75: E4 [E5]
+  m210 841.875: G4 [E4]
+  m211 842: D4 F#4 F#5
+  m211 842.25: G4 G5 [D4]
+  m211 842.5: G#4 G#5 [D4]
+  m211 842.75: A4 A5 [D4]
+  m211 843: G3 A#4 A#5
+  m211 843.25: B4 B5 [G3]
+  m211 843.5: C#5 C#6 [G3]
+  m211 843.75: D5 D6 [G3]
+  m211 844: A3 E5
+  m211 844.25: D4 [E5]
+  m211 844.5: E4 [E5]
+  m211 844.75: D4 [E5]
+  m211 845: A3 [E5]
+  m211 845.25: C#4 [E5]
+  m211 845.5: E4 [E5]
+  m211 845.75: C#4 [E5]
+  m212 846: D3 D4 G4 A4 E5
+  m212 847: F#4 D5 [D3 D4 A4]
+  mX25 848: A5
+  mX25 848.25: G#5   (last onset heard by the judging point)
