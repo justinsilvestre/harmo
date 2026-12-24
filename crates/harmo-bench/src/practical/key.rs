@@ -30,7 +30,8 @@ pub enum KeyVerdict {
     ///   chord to its tonic, with only chords common to both keys up to it (`is_tonicized_around`);
     /// - or the reading tonicizes the expert's key where the expert modulates to it (`is_tonicized_by`): it applies a
     ///   chord to the expert's tonic within the reach and within the expert's own key area, its key is the main key from
-    ///   the expert's view as well, held by the expert within the reach, and no authentic cadence there confirms the
+    ///   the expert's view as well, held by the expert within the reach, since a tonicization is brief (no source says
+    ///   how brief: the reach is `runner::PIVOT_LIMIT`), and no authentic cadence there confirms the
     ///   expert's key, since "a change of key is regarded as a tonicization if it is brief ... and not confirmed with a
     ///   cadence" (Burstein and Straus 2016, p. 374; Caplin 2024, pp. 588, 591);
     /// - or a relation on the whole label counts the two keys as a tonicization and a modulation.

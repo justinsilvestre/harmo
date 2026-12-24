@@ -57,6 +57,31 @@ fn another_inversion_is_unexplained_when_its_bass_is_not_the_lowest_note() {
     assert_eq!(verdict(&label(I, "E"), &label(I, "C"), &sounds("E", [TONIC; 4])), ChordVerdict::Unexplained);
 }
 
+/// Returns the verdict at the second of four frames, where the expert's chord lasts the second and the third.
+fn verdict_within(expert: &Label, reading: &Label, sounds: &FrameSounds) -> ChordVerdict {
+    let place = ChordPlace { sounds, frame: 1, fit_at_frame: true, thin: false };
+    chord_verdict(expert, reading, &place, [(0, 4), (1, 3)])
+}
+
+#[test]
+fn an_added_seventh_is_defensible_when_it_sounds_while_both_name_the_chord() {
+    let heard = sounds("G", [DOMINANT, DOMINANT, DOMINANT_SEVENTH, DOMINANT]);
+    assert_eq!(verdict_within(&label(V, "G"), &label(V7, "G"), &heard), ChordVerdict::Seventh);
+}
+
+#[test]
+fn an_added_seventh_that_sounds_only_after_the_experts_chord_is_unexplained() {
+    let heard = sounds("G", [DOMINANT, DOMINANT, DOMINANT, DOMINANT_SEVENTH]);
+    assert_eq!(verdict_within(&label(V, "G"), &label(V7, "G"), &heard), ChordVerdict::Unexplained);
+}
+
+#[test]
+fn a_bass_lowest_only_where_the_reading_begins_before_the_experts_chord_is_unexplained() {
+    let mut heard = sounds("C", [TONIC; 4]);
+    heard.lowest[0] = Some(pitch_class(tpc("E")));
+    assert_eq!(verdict_within(&label(I, "C"), &label(I, "E"), &heard), ChordVerdict::Unexplained);
+}
+
 #[test]
 fn an_added_seventh_is_defensible_when_it_sounds_in_the_readings_run() {
     let heard = sounds("G", [DOMINANT, DOMINANT, DOMINANT_SEVENTH, DOMINANT]);

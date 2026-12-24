@@ -21,10 +21,10 @@ pub enum ChordVerdict {
     /// The expert's chord with its root spelled another way, such as C-sharp major for D-flat major.
     Respelled,
     /// The expert's chord over another bass, which is the lowest note sounding, under another, at the frame
-    /// or where the reading's label begins. Which note is a chord's bass depends on "metric placement, duration,
+    /// or where the reading's label begins, within the expert's chord. Which note is a chord's bass depends on "metric placement, duration,
     /// and register" (Kostka, Payne and Almén 2023, p. 134), so two readers may take different notes.
     Bass,
-    /// The expert's triad with a seventh that sounds somewhere under the reading's label,
+    /// The expert's triad with a seventh that sounds somewhere while both name the chord,
     /// or the expert's seventh chord as a triad where the seventh is silent at the frame.
     /// Kostka, Payne and Almén (2023, pp. 219, 247) accept either label
     /// when the seventh takes only part of the chord's duration.
@@ -102,9 +102,12 @@ pub fn chord_verdict(
     if is_identical_chord(expert, label) {
         return ChordVerdict::Same;
     }
-    let is_bass_heard = place.is_lowest_at(label, place.frame) || place.is_lowest_at(label, reading_run.0);
     let is_same_root = pitch_class(expert.root) == pitch_class(label.root);
     let shared = (reading_run.0.max(expert_run.0), reading_run.1.min(expert_run.1));
+    // Before the expert's chord another sounded, whose bass is not this one's.
+    let begins_within = reading_run.0 >= expert_run.0;
+    let is_bass_heard =
+        place.is_lowest_at(label, place.frame) || begins_within && place.is_lowest_at(label, reading_run.0);
     if is_same_root && expert.quality == label.quality && expert.inversion == label.inversion {
         ChordVerdict::Respelled
     } else if !is_bass_heard && pitch_class(expert.bass()) != pitch_class(label.bass()) {
@@ -112,7 +115,7 @@ pub fn chord_verdict(
     } else if is_same_root && expert.quality == label.quality {
         ChordVerdict::Bass
     } else if is_same_root && is_triad_and_seventh(expert, label) {
-        verdict_if(place.allows_seventh(label, expert, reading_run), ChordVerdict::Seventh)
+        verdict_if(place.allows_seventh(label, expert, shared), ChordVerdict::Seventh)
     } else if is_dominant_pair(expert, label) {
         ChordVerdict::Dominant
     } else if is_added_sixth_pair(expert, label) {
@@ -189,13 +192,13 @@ impl ChordPlace<'_> {
     }
 
     /// Reports whether the notes allow the reading's choice between a triad and its seventh chord:
-    /// a seventh that the reading adds sounds somewhere in the reading's run,
+    /// a seventh that the reading adds sounds somewhere in the span that both name the chord over,
     /// and one that it leaves out is silent at the frame.
-    fn allows_seventh(&self, label: &Label, expert: &Label, reading_run: Span) -> bool {
+    fn allows_seventh(&self, label: &Label, expert: &Label, shared: Span) -> bool {
         let seventh_of = |l: &Label| l.chord().members().nth(3).map(|tpc| 1u16 << pitch_class(tpc));
         let sounds_at = |frame: usize, bit: u16| self.sounds.sounding[frame] & bit != 0;
         match (seventh_of(label), seventh_of(expert)) {
-            (Some(added), None) => (reading_run.0..reading_run.1).any(|frame| sounds_at(frame, added)),
+            (Some(added), None) => (shared.0..shared.1).any(|frame| sounds_at(frame, added)),
             (None, Some(left_out)) => !sounds_at(self.frame, left_out),
             _ => false,
         }
