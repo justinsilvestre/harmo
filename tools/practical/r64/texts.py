@@ -50,11 +50,23 @@ def main():
     texts.mkdir(parents=True, exist_ok=True)
     places = []
     for place in sample:
-        command = ["python3", "tools/inspection/place.py", "--no-engine", work, place["piece"], str(place["time"]),
-                   str(BEFORE), str(AFTER)]
+        command = [
+            "python3",
+            "tools/inspection/place.py",
+            "--no-engine",
+            work,
+            place["piece"],
+            str(place["time"]),
+            str(BEFORE),
+            str(AFTER),
+        ]
         view = subprocess.run(command, check=True, capture_output=True, text=True).stdout
         # An expert's label that begins after the moment has not been heard yet.
-        kept = [line for line in view.splitlines() if not (ROW.match(line) and float(ROW.match(line).group(1)) > place["time"])]
+        kept = [
+            line
+            for line in view.splitlines()
+            if not (ROW.match(line) and float(ROW.match(line).group(1)) > place["time"])
+        ]
         measure, experts = measure_at(kept, place["time"]), labels_at(kept, place["time"])
         head = (
             f"{place['name']}: {place['piece']}, measure {measure}, time {place['time']} (quarter notes from the start)\n"
@@ -62,8 +74,16 @@ def main():
             f"key to judge: {key_name(place['key'])}\n\n"
         )
         (texts / f"{place['name']}.txt").write_text(head + "\n".join(kept) + "\n")
-        places.append({"name": place["name"], "piece": place["piece"], "time": place["time"], "measure": measure,
-                       "experts": experts, "key": key_name(place["key"])})
+        places.append(
+            {
+                "name": place["name"],
+                "piece": place["piece"],
+                "time": place["time"],
+                "measure": measure,
+                "experts": experts,
+                "key": key_name(place["key"]),
+            }
+        )
     pathlib.Path(sys.argv[4]).write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
     print(len(places), "places")
 

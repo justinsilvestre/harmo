@@ -14,10 +14,10 @@ LETTERS = "abcdefghijklmnopqrstuvwxyz"
 
 
 def main():
-    sample = {s["name"]: s for s in json.load(open(sys.argv[1]))}
+    sample = {s["name"]: s for s in json.loads(pathlib.Path(sys.argv[1]).read_text())}
     answers, readings, question = collections.Counter(), collections.Counter(), collections.Counter()
     for path in sorted(pathlib.Path(sys.argv[2]).glob("*.json")):
-        for verdict in json.load(open(path)):
+        for verdict in json.loads(pathlib.Path(path).read_text()):
             place = sample[verdict["name"]]
             readings[verdict["reading"]] += 1
             question[verdict["one_question"]] += 1

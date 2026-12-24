@@ -69,11 +69,22 @@ def main():
     texts.mkdir(parents=True, exist_ok=True)
     places = []
     for place in sample:
-        command = ["python3", "tools/inspection/place.py", "--no-engine", work, place["piece"], str(place["time"]),
-                   str(BEFORE), str(AFTER)]
+        command = [
+            "python3",
+            "tools/inspection/place.py",
+            "--no-engine",
+            work,
+            place["piece"],
+            str(place["time"]),
+            str(BEFORE),
+            str(AFTER),
+        ]
         view = subprocess.run(command, check=True, capture_output=True, text=True).stdout
-        kept = [line for line in view.splitlines()
-                if not (ROW.match(line) and float(ROW.match(line).group(1)) > place["time"])]
+        kept = [
+            line
+            for line in view.splitlines()
+            if not (ROW.match(line) and float(ROW.match(line).group(1)) > place["time"])
+        ]
         measure, experts = measure_at(kept, place["time"]), labels_at(kept, place["time"])
         time = round(place["time"], 3)
         answers = {letter(i): answer_name(label["label"]) for i, label in enumerate(place["labels"])}
@@ -86,8 +97,17 @@ def main():
             f"{listed}\n\n"
         )
         (texts / f"{place['name']}.txt").write_text(head + "\n".join(marked(kept, place["time"])) + "\n")
-        places.append({"name": place["name"], "piece": place["piece"], "time": time, "measure": measure,
-                       "judging_point": time + AFTER, "experts": experts, "answers": answers})
+        places.append(
+            {
+                "name": place["name"],
+                "piece": place["piece"],
+                "time": time,
+                "measure": measure,
+                "judging_point": time + AFTER,
+                "experts": experts,
+                "answers": answers,
+            }
+        )
     pathlib.Path(sys.argv[4]).write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
     print(len(places), "places")
 

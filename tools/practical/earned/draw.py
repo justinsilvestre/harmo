@@ -51,8 +51,18 @@ def main():
                 continue
             pieces.add(piece)
             frame = rng.randrange(first, first + frames)
-            drawn.append({"piece": piece, "time": frame * FRAME, "frame": frame, "rank": rank, "layer": "chord",
-                          "judged": label, "group": group, "letters": letters})
+            drawn.append(
+                {
+                    "piece": piece,
+                    "time": frame * FRAME,
+                    "frame": frame,
+                    "rank": rank,
+                    "layer": "chord",
+                    "judged": label,
+                    "group": group,
+                    "letters": letters,
+                }
+            )
         places += drawn
     rng.shuffle(places)
     for index, place in enumerate(places):

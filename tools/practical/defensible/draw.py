@@ -26,12 +26,24 @@ import sys
 
 FRAME = 0.125
 NEAR = int(16 / FRAME)
-FACTS = ["rel", "samekey", "bass", "thin", "rootnow", "rootrun", "ninthnow", "sevnow", "sevrun", "sevend", "length"]
+FACTS = [
+    "rel",
+    "samekey",
+    "bass",
+    "thin",
+    "rootnow",
+    "rootrun",
+    "ninthnow",
+    "sevnow",
+    "sevrun",
+    "sevend",
+    "length",
+]
 
 
 def rows(path):
     """Yields (first frame, frames, layer, rank, name, verdict letters, kind, facts) for each thing offered."""
-    for line in open(path):
+    for line in pathlib.Path(path).read_text().splitlines():
         span, *items = line.rstrip("\n").split("\t")
         first, length = map(int, span.split("+"))
         for item in items:
@@ -81,8 +93,14 @@ def main():
             total += length
             for frame in range(first, first + length):
                 place = {**facts, "old": before_letters[frame, layer][rank], "new": letters[0], "kind": kind}
-                fits = lambda g: all(re.fullmatch(v, place[k]) for k, v in g.items() if k not in ("name", "count"))
-                group = next((g["name"] for g in plan["groups"] if fits(g)), None)
+                group = next(
+                    (
+                        g["name"]
+                        for g in plan["groups"]
+                        if all(re.fullmatch(v, place[k]) for k, v in g.items() if k not in ("name", "count"))
+                    ),
+                    None,
+                )
                 if group:
                     shares[group] += 1
                     if not any(abs(frame - other) < NEAR for other in before[piece]):
@@ -97,19 +115,32 @@ def main():
                 continue
             drawn.add(piece)
             frame, rank, name, facts = rng.choice(pieces[piece])
-            places.append({"piece": piece, "time": frame * FRAME, "frame": frame, "rank": rank, "layer": "chord",
-                           "judged": name.split("|")[0], "group": group["name"], "facts": facts})
+            places.append(
+                {
+                    "piece": piece,
+                    "time": frame * FRAME,
+                    "frame": frame,
+                    "rank": rank,
+                    "layer": "chord",
+                    "judged": name.split("|")[0],
+                    "group": group["name"],
+                    "facts": facts,
+                }
+            )
     rng.shuffle(places)
     for number, place in enumerate(places):
         place["name"] = f"{plan['prefix']}{number + 1:03}"
     out = pathlib.Path(sys.argv[4])
     out.write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
     out.with_name(out.stem + "_shares.json").write_text(
-        json.dumps({name: count / total for name, count in shares.items()}, indent=1) + "\n")
+        json.dumps({name: count / total for name, count in shares.items()}, indent=1) + "\n"
+    )
     for group in plan["groups"]:
         name = group["name"]
         drawn = sum(p["group"] == name for p in places)
-        print(f"{name:<52} {100 * shares[name] / total:6.2f}% of what is offered, {len(found[name]):4} pieces, {drawn} drawn")
+        print(
+            f"{name:<52} {100 * shares[name] / total:6.2f}% of what is offered, {len(found[name]):4} pieces, {drawn} drawn"
+        )
 
 
 if __name__ == "__main__":

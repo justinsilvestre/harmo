@@ -29,7 +29,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from draw import VERDICTS, draw_more  # noqa: E402
+from draw import VERDICTS, draw_more
 
 LETTERS = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 SCALES = {"major": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10]}
@@ -40,8 +40,18 @@ SIX_FOUR_SPAN = 12.0
 # The kinds whose effect runs on after the place: clearing the settled keys at a restart changes what the opening
 # reading admits from there on, so every reading added or dropped from the place to the piece's end is drawn.
 ONWARD = {"settled_cleared"}
-KEYLESS = {"line_rest", "unanswered", "ninth", "altered", "pedal_rest", "settled_cleared", "group_after_rest",
-           "resolve_in_chord", "resolve_figure", "resolve_run"}
+KEYLESS = {
+    "line_rest",
+    "unanswered",
+    "ninth",
+    "altered",
+    "pedal_rest",
+    "settled_cleared",
+    "group_after_rest",
+    "resolve_in_chord",
+    "resolve_figure",
+    "resolve_run",
+}
 # The kinds that rule a chord out, whose places name the chord as the pitch classes of its root and third,
 # `ROOT:THIRD`, in place of a key. A reading dropped there is drawn where its root is the chord's root and it is a
 # seventh chord, the chord ruled out, in whatever key it is named; a reading added there, where its root is the
@@ -124,7 +134,9 @@ def places_of(path, kinds):
         if kind in kinds and (key != "-" or kind in KEYLESS or kind.startswith("entry_")):
             first = float(start) if kind == "named_anew" else float(at)
             last = float("inf") if kind in ONWARD else float(at)
-            about = tuple(map(int, key.split(":"))) if kind in CHORDED else None if key == "-" else key_of(key)
+            about = (
+                tuple(map(int, key.split(":"))) if kind in CHORDED else None if key == "-" else key_of(key)
+            )
             places[piece].add((first, last, about, kind))
     return places
 
@@ -145,18 +157,31 @@ def rows_of(compare, places):
                 if label in others:
                     continue
                 side_name = "added" if out is added else "dropped"
-                hits = [p for p in places.get(row["piece"], ())
-                        if p[0] < end and start <= p[1] and ties(p, label, side_name)]
+                hits = [
+                    p
+                    for p in places.get(row["piece"], ())
+                    if p[0] < end and start <= p[1] and ties(p, label, side_name)
+                ]
                 if not hits:
                     continue
                 for place in hits:
                     drawable[place[3]].add((row["piece"], place[1]))
                 moment = max(start, min(p[0] for p in hits))
-                frame = int(round(moment * 8))
-                out.append({"piece": row["piece"], "place": row["place"], "time": frame / 8, "first_frame": frame,
-                            "frames": max(1, row["first_frame"] + row["frames"] - frame), "first": labels[side][0][0],
-                            "judged": label, "verdict": VERDICTS[letters[0]], "layer": "chord",
-                            "kinds": sorted({p[3] for p in hits})})
+                frame = round(moment * 8)
+                out.append(
+                    {
+                        "piece": row["piece"],
+                        "place": row["place"],
+                        "time": frame / 8,
+                        "first_frame": frame,
+                        "frames": max(1, row["first_frame"] + row["frames"] - frame),
+                        "first": labels[side][0][0],
+                        "judged": label,
+                        "verdict": VERDICTS[letters[0]],
+                        "layer": "chord",
+                        "kinds": sorted({p[3] for p in hits}),
+                    }
+                )
     return added, dropped, drawable
 
 
@@ -168,11 +193,15 @@ def main():
     added, dropped, drawable = rows_of(compare, places)
     for kind in kinds:
         fired = {(piece, p[1]) for piece, ps in places.items() for p in ps if p[3] == kind}
-        print(f"{kind}: fires at {len(fired)} places in {len({p for p, _ in fired})} pieces; "
-              f"a reading added or dropped about its key at {len(drawable[kind])}")
+        print(
+            f"{kind}: fires at {len(fired)} places in {len({p for p, _ in fired})} pieces; "
+            f"a reading added or dropped about its key at {len(drawable[kind])}"
+        )
     for name, rows in (("added", added), ("dropped", dropped)):
-        print(f"{name}: {len(rows)} readings in {len({r['piece'] for r in rows})} pieces "
-              f"over {sum(r['frames'] for r in rows)} frames")
+        print(
+            f"{name}: {len(rows)} readings in {len({r['piece'] for r in rows})} pieces "
+            f"over {sum(r['frames'] for r in rows)} frames"
+        )
     manifest = json.loads(pathlib.Path("data/manifest.json").read_text())
     pieces = manifest["pieces"] if isinstance(manifest, dict) else manifest
     collection = {p["id"]: next((s for s in p["sets"] if s.startswith("tune-")), None) for p in pieces}

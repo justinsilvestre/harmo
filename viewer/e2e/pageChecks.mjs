@@ -1,7 +1,10 @@
 // Checks that run inside a page written by `harmo view`. Each returns plain data for the report.
 
-/** The words of the engine's workings that the main view must not show. */
-export const ENGINE_TERMS = /\b(beam|hypothes[ie]s|slices?|shortfall|pruned|offer(s|ed)?)\b/i;
+/**
+ * The words of the engine's search that the main view must not show.
+ * "Offered" is not among them: the readings offered are what the view is about, and its texts say so.
+ */
+export const ENGINE_TERMS = /\b(beam|hypothes[ie]s|slices?|shortfall|pruned)\b/i;
 
 /** Returns the engine terms found in the main view's text and hover texts. */
 export function findEngineTerms(page) {

@@ -17,9 +17,12 @@ export interface Landmark {
  */
 export function landmarksOf(lanes: Lane[], kind: LandmarkKind): Landmark[] {
   if (kind === "chord") return topNumerals(lanes).map((box) => ({ time: box.start }));
-  if (kind === "cadence") return inTimeOrder(keptLabels(lanes, "cadences").map(arrival));
-  if (kind === "phrase") return inTimeOrder(keptLabels(lanes, "phrases").map(arrival));
-  const openEndings = [...keptLabels(lanes, "phrases"), ...keptLabels(lanes, "cadences")]
+  if (kind === "cadence") return inTimeOrder(keptLabels(lanes, "cadences", "cadence").map(arrival));
+  if (kind === "phrase") return inTimeOrder(keptLabels(lanes, "phrases", "phrase").map(arrival));
+  const openEndings = [
+    ...keptLabels(lanes, "phrases", "phrase"),
+    ...keptLabels(lanes, "cadences", "cadence"),
+  ]
     .filter((box) => box.uncertain)
     .map(arrival);
   return inTimeOrder([...openEndings, ...openStretches(topNumerals(lanes))]);
@@ -29,10 +32,13 @@ function topNumerals(lanes: Lane[]): LaneBox[] {
   return lanes.find((lane) => lane.id === "numerals")?.rows[0] ?? [];
 }
 
-/** Returns the cadences or phrase endings that the reading ranked first at the end keeps. */
-function keptLabels(lanes: Lane[], id: LaneId): LaneBox[] {
+/**
+ * Returns the cadences or phrase endings that the reading ranked first at the end keeps.
+ * The lane also draws the ones that only other readings offered hear, which select as offered marks and are not landmarks.
+ */
+function keptLabels(lanes: Lane[], id: LaneId, kind: "cadence" | "phrase"): LaneBox[] {
   const boxes = lanes.find((lane) => lane.id === id)?.rows.flat() ?? [];
-  return boxes.filter((box) => box.selection);
+  return boxes.filter((box) => box.selection?.kind === kind);
 }
 
 /** Places a cadence or phrase ending at the time it arrives. */

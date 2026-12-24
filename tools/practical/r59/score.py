@@ -16,7 +16,7 @@ VERDICTS = ("plausible", "doubtful", "wrong")
 
 
 def main():
-    sample = {p["name"]: p for p in json.load(open(sys.argv[1]))}
+    sample = {p["name"]: p for p in json.loads(pathlib.Path(sys.argv[1]).read_text())}
     judged = collections.defaultdict(list)
     for path in sorted(pathlib.Path(sys.argv[2]).glob("*.json")):
         for v in json.loads(path.read_text()):
@@ -26,16 +26,20 @@ def main():
         votes = [v for n in names for v in judged[n]]
         print(f"== {group}: {len(names)} places, {len(votes)} verdicts")
         count = collections.Counter(v["verdict"] for v in votes)
-        print("  verdicts:", ", ".join(f"{k} {count[k]} ({100 * count[k] / len(votes):.0f}%)" for k in VERDICTS))
+        print(
+            "  verdicts:", ", ".join(f"{k} {count[k]} ({100 * count[k] / len(votes):.0f}%)" for k in VERDICTS)
+        )
         pairs = [tuple(v["verdict"] for v in judged[n]) for n in names if len(judged[n]) == 2]
         agree = sum(a == b for a, b in pairs)
-        print(f"  judges agree on {agree} of {len(pairs)} places ({100 * agree / len(pairs):.0f}%);",
-              "opposite (plausible against wrong):", sum({a, b} == {"plausible", "wrong"} for a, b in pairs))
+        print(
+            f"  judges agree on {agree} of {len(pairs)} places ({100 * agree / len(pairs):.0f}%);",
+            "opposite (plausible against wrong):",
+            sum({a, b} == {"plausible", "wrong"} for a, b in pairs),
+        )
         both = collections.Counter(a for a, b in pairs if a == b)
         print("  both judges:", dict(both), "; either judge wrong:", sum("wrong" in p for p in pairs))
         dist = collections.Counter(v["distinct"] for v in votes)
         print("  distinct:", dict(dist))
-        score = {"plausible": 1, "doubtful": 0.5, "wrong": 0}
         by_kind = collections.defaultdict(list)
         for n in names:
             for v in judged[n]:

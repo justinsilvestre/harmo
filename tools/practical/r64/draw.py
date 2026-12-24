@@ -10,6 +10,7 @@ the bench counts; the moment is a frame drawn within the run. A piece gives at m
 """
 
 import json
+import pathlib
 import random
 import sys
 
@@ -19,9 +20,9 @@ SMALL = {"tune-keyboard_other", "tune-variations_and_grounds"}
 
 
 def main():
-    rows = [json.loads(line) for line in open(sys.argv[1])]
+    rows = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines()]
     seed = int(sys.argv[3]) if len(sys.argv) > 3 else 64
-    manifest = json.load(open("data/manifest.json"))
+    manifest = json.loads(pathlib.Path("data/manifest.json").read_text())
     collection = {p["id"]: next((s for s in p["sets"] if s.startswith("tune-")), None) for p in manifest}
     rng = random.Random(seed)
     used, sample = set(), []
@@ -51,7 +52,7 @@ def main():
     rng.shuffle(sample)
     for index, place in enumerate(sample, 1):
         place["name"] = f"K{index:03d}"
-    json.dump(sample, open(sys.argv[2], "w"), indent=1, ensure_ascii=False)
+    pathlib.Path(sys.argv[2]).write_text(json.dumps(sample, indent=1, ensure_ascii=False))
     print(len(sample), "places")
 
 

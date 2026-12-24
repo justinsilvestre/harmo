@@ -247,66 +247,62 @@ KEY_CORRECTIONS = {
     # The labelfit candidate, mm. 8-17 seven bars earlier, only shadows this. Chord-tone fit 0.53 -> 0.93.
     ("early-choral-bach-johann-sebastian-chorales-179", "main"): [
         (
-            "\n".join(
-                [
-                    "m1 Eb: I ",
-                    "m2 b2 I6 b3 V b4 V2",
-                    "m3 I6 b3 V6 Bb: I6 ",
-                    "m4 ii6/5 b2 ii7 b3 V",
-                    "m5 I || ",
-                    "m6 b3 Eb: V b4 V2",
-                    "m7 I6 ",
-                    "m8 I",
-                    "m9 V6 Bb: I6 b3 V6/5 ",
-                    "m10 I b3 V",
-                    "m11 I ||",
-                    "m12 b3 Eb: I b4 V2/IV",
-                    "m13 IV6 b3 I b4 V7/IV ",
-                    "m14 IV b3 vi",
-                    "m15 ii7 b3 V7 ",
-                    "m16 I :||",
-                    "m17 b3 V6",
-                    "m18 I b3 ii b4 viio6 ",
-                    "m19 I6 b3 V b4 V7",
-                    "m20 vi || ",
-                    "m21 b3 iii",
-                    "m22 V6 b3 V b4 V7 ",
-                    "m23 I b2 vi b3 ii6/5 b4 V",
-                    "m24 I ||",
-                    "m25 b3 V b4 V2",
-                    "m26 I6 b3 ii7 b4 viio6 ",
-                    "m27 I ||",
-                    "m28 b3 I",
-                    "m29 IV6/5/vi b3 viio/vi",
-                    "m30 vi || b3 vi",
-                    "m31 I6 b3 V b4 V7 ",
-                    "m32 vi || b3 I",
-                    "m33 I6 b4 I",
-                    "m34 IV b3 vi",
-                    "m35 ii7 b3 V7 ",
-                    "m36 I ||",
-                ]
+            (
+                "m1 Eb: I \n"
+                "m2 b2 I6 b3 V b4 V2\n"
+                "m3 I6 b3 V6 Bb: I6 \n"
+                "m4 ii6/5 b2 ii7 b3 V\n"
+                "m5 I || \n"
+                "m6 b3 Eb: V b4 V2\n"
+                "m7 I6 \n"
+                "m8 I\n"
+                "m9 V6 Bb: I6 b3 V6/5 \n"
+                "m10 I b3 V\n"
+                "m11 I ||\n"
+                "m12 b3 Eb: I b4 V2/IV\n"
+                "m13 IV6 b3 I b4 V7/IV \n"
+                "m14 IV b3 vi\n"
+                "m15 ii7 b3 V7 \n"
+                "m16 I :||\n"
+                "m17 b3 V6\n"
+                "m18 I b3 ii b4 viio6 \n"
+                "m19 I6 b3 V b4 V7\n"
+                "m20 vi || \n"
+                "m21 b3 iii\n"
+                "m22 V6 b3 V b4 V7 \n"
+                "m23 I b2 vi b3 ii6/5 b4 V\n"
+                "m24 I ||\n"
+                "m25 b3 V b4 V2\n"
+                "m26 I6 b3 ii7 b4 viio6 \n"
+                "m27 I ||\n"
+                "m28 b3 I\n"
+                "m29 IV6/5/vi b3 viio/vi\n"
+                "m30 vi || b3 vi\n"
+                "m31 I6 b3 V b4 V7 \n"
+                "m32 vi || b3 I\n"
+                "m33 I6 b4 I\n"
+                "m34 IV b3 vi\n"
+                "m35 ii7 b3 V7 \n"
+                "m36 I ||"
             ),
-            "\n".join(
-                [
-                    "m1 Eb: I b3.5 I6 b4 V b4.5 V2",
-                    "m2 I6 b2 V6 Bb: I6 b3 ii6/5 b3.5 ii7 b4 V",
-                    "m3 I || b4 Eb: V b4.5 V2",
-                    "m4 I6 b3 I",
-                    "m5 V6 Bb: I6 b2 V6/5 b3 I b4 V",
-                    "m6 I || b4 Eb: I b4.5 V2/IV",
-                    "m7 IV6 b2 I b2.5 V7/IV b3 IV b4 vi",
-                    "m8 ii7 b2 V7 b3 I b4 V6",
-                    "m9 I b2 ii b2.5 viio6 b3 I6 b4 V b4.5 V7",
-                    "m10 vi || b4 iii",
-                    "m11 V6 b2 V b2.5 V7 b3 I b3.5 vi b4 ii6/5 b4.5 V",
-                    "m12 I || b4 V b4.5 V2",
-                    "m13 I6 b2 ii7 b2.5 viio6 b3 I || b4 I",
-                    "m14 IV6/5/vi b2 viio/vi b3 vi || b4 vi",
-                    "m15 I6 b2 V b2.5 V7 b3 vi || b4 I",
-                    "m16 I6 b2.5 I b3 IV b4 vi",
-                    "m17 ii7 b2 V7 b3 I ||",
-                ]
+            (
+                "m1 Eb: I b3.5 I6 b4 V b4.5 V2\n"
+                "m2 I6 b2 V6 Bb: I6 b3 ii6/5 b3.5 ii7 b4 V\n"
+                "m3 I || b4 Eb: V b4.5 V2\n"
+                "m4 I6 b3 I\n"
+                "m5 V6 Bb: I6 b2 V6/5 b3 I b4 V\n"
+                "m6 I || b4 Eb: I b4.5 V2/IV\n"
+                "m7 IV6 b2 I b2.5 V7/IV b3 IV b4 vi\n"
+                "m8 ii7 b2 V7 b3 I b4 V6\n"
+                "m9 I b2 ii b2.5 viio6 b3 I6 b4 V b4.5 V7\n"
+                "m10 vi || b4 iii\n"
+                "m11 V6 b2 V b2.5 V7 b3 I b3.5 vi b4 ii6/5 b4.5 V\n"
+                "m12 I || b4 V b4.5 V2\n"
+                "m13 I6 b2 ii7 b2.5 viio6 b3 I || b4 I\n"
+                "m14 IV6/5/vi b2 viio/vi b3 vi || b4 vi\n"
+                "m15 I6 b2 V b2.5 V7 b3 vi || b4 I\n"
+                "m16 I6 b2.5 I b3 IV b4 vi\n"
+                "m17 ii7 b2 V7 b3 I ||"
             ),
         )
     ],
@@ -489,13 +485,17 @@ KEY_CORRECTIONS = {
     # The cadence of m28 is written out with its key, which a copied bar does not carry.
     ("early-choral-monteverdi-claudio-madrigals-book-4-02", "main"): [
         (
-            "m39 A: IV b2 I6 b3 V\nm40 I ||\nm41 d: V b3 i b4 V b4.5 i\nm42 VII b2.5 i b3 VII b3.5 III b4 ii\n"
-            "m43 b1.5 III b2 ii b2.5 v b3 IV\nm44 VII b3 viio6/IV b4 IV6\nm45 a: i6 b2 ii6 b3 V b4 i64\n"
-            "m46 V b3 i b4 d: III\nm47 I b2 VII6 b3 I6 b4 ii6\nm48 v b3 V\nm49 I",
-            "m39 C: V b3 I ||\nm40-49 = m29-38\nm50 A: IV b2 I6 b3 V\nm51 I ||\n"
-            "m52 d: V b3 i b4 V b4.5 i\nm53 VII b2.5 i b3 VII b3.5 III b4 ii\n"
-            "m54 b1.5 III b2 ii b2.5 v b3 IV\nm55 VII b3 viio6/IV b4 IV6\nm56 a: i6 b2 ii6 b3 V b4 i64\n"
-            "m57 V b3 i b4 d: III\nm58 I b2 VII6 b3 I6 b4 ii6\nm59 v b3 V\nm60 I",
+            (
+                "m39 A: IV b2 I6 b3 V\nm40 I ||\nm41 d: V b3 i b4 V b4.5 i\nm42 VII b2.5 i b3 VII b3.5 III b4 ii\n"
+                "m43 b1.5 III b2 ii b2.5 v b3 IV\nm44 VII b3 viio6/IV b4 IV6\nm45 a: i6 b2 ii6 b3 V b4 i64\n"
+                "m46 V b3 i b4 d: III\nm47 I b2 VII6 b3 I6 b4 ii6\nm48 v b3 V\nm49 I"
+            ),
+            (
+                "m39 C: V b3 I ||\nm40-49 = m29-38\nm50 A: IV b2 I6 b3 V\nm51 I ||\n"
+                "m52 d: V b3 i b4 V b4.5 i\nm53 VII b2.5 i b3 VII b3.5 III b4 ii\n"
+                "m54 b1.5 III b2 ii b2.5 v b3 IV\nm55 VII b3 viio6/IV b4 IV6\nm56 a: i6 b2 ii6 b3 V b4 i64\n"
+                "m57 V b3 i b4 d: III\nm58 I b2 VII6 b3 I6 b4 ii6\nm59 v b3 V\nm60 I"
+            ),
         ),
     ],
     # "m35-59=m6-30" copies m23 onto m52, but the second verse compresses that bar: A#-C#-F# sounds on beat 1,
@@ -551,7 +551,10 @@ KEY_CORRECTIONS = {
     # Op. 59/2/iii, source m76 (five bars later in the score): on beat 3.5 the cello trills C#3-D#3 under D#4, F#5
     # and A5; no C natural sounds, so the chord is viiø2, not viio2.
     ("quartets-beethoven-ludwig-van-op059-no2-3", "main"): [
-        ("m76 IV6[add#7] b2 viio b3 viio[no5][add6] b3.5 viio2", "m76 IV6[add#7] b2 viio b3 viio[no5][add6] b3.5 viiø2")
+        (
+            "m76 IV6[add#7] b2 viio b3 viio[no5][add6] b3.5 viio2",
+            "m76 IV6[add#7] b2 viio b3 viio[no5][add6] b3.5 viiø2",
+        )
     ],
     # Haydn Op. 20, chords read from the score (round 18).
     # m99 sounds B-flat-D-G over the cello's B-flat: ii6 of F before V7, not V6/V (no B natural sounds).
@@ -582,7 +585,9 @@ KEY_CORRECTIONS = {
         ("m107 I64 b2 iv6", "m107 I6 b2 IV b3 I64"),
     ],
     # The left hand plays an Alberti figure on C#3 (C#-G-E) with no C natural: viio/ii, as in the main analysis.
-    ("piano-sonatas-mozart-wolfgang-amadeus-k309-3", "DT"): [("m108 I b2 V6/5/ii", "m108 viio/ii b2 V6/5/ii")],
+    ("piano-sonatas-mozart-wolfgang-amadeus-k309-3", "DT"): [
+        ("m108 I b2 V6/5/ii", "m108 viio/ii b2 V6/5/ii")
+    ],
     # m14 has two endings and DT writes one bar for both: its b4 "d: iio2" (E-G-B-flat over D4, the second
     # ending) lands on the first ending, where B-D-F-A sounds. music21 also reads "iio2" as D-flat-E-G-B-flat.
     ("piano-sonatas-mozart-wolfgang-amadeus-k283-2", "DT"): [
@@ -890,7 +895,10 @@ INVERSION_CORRECTIONS = {
         ("m41 v7 b1.67 ii6 b2 V7/ii b2.67 V7/ii", "m41 v7 b1.67 ii6 b2 V43/ii b2.67 V43/ii"),
         ("m42 d: i b2 V b2.33 viio/V b2.67 V65", "m42 d: i b2 V b2.33 viio6/V b2.67 V65"),
         ("m61 IV6 b1.33 viio b1.67 ii64 b2 V/vi", "m61 IV6 b1.33 viio b1.67 ii64 b2 V65/vi"),
-        ("m64 viio6/vi b1.67 iii64 b2 V/iii b2.33 viio/vii", "m64 viio6/vi b1.67 iii64 b2 V/iii b2.33 viio6/vii"),
+        (
+            "m64 viio6/vi b1.67 iii64 b2 V/iii b2.33 viio/vii",
+            "m64 viio6/vi b1.67 iii64 b2 V/iii b2.33 viio6/vii",
+        ),
         ("m68 i b1.33 viio b1.67 viio64/III b2 iv b2.33", "m68 i b1.33 viio b1.67 viio64/III b2 iv6 b2.33"),
         ("m79 ii b1.67 viio", "m79 ii6 b1.67 viio"),
     ],
@@ -949,7 +957,10 @@ INVERSION_CORRECTIONS = {
         ("m15 V7/vi", "m15 V65/vi"),
         ("m26 I b1.67 V7 b2 I b2.67 V7", "m26 I6 b1.67 V42 b2 I6 b2.67 V42"),
         ("m27 I b1.67 V7 b2 I b2.33 V b2.67 I", "m27 I6 b1.67 V42 b2 I6 b2.33 V42 b2.67 I6"),
-        ("m28 V7 b1.33 I b1.67 V7 b2 I b2.33 V7 b2.67 I", "m28 V42 b1.33 I6 b1.67 V42 b2 I6 b2.33 V42 b2.67 I6"),
+        (
+            "m28 V7 b1.33 I b1.67 V7 b2 I b2.33 V7 b2.67 I",
+            "m28 V42 b1.33 I6 b1.67 V42 b2 I6 b2.33 V42 b2.67 I6",
+        ),
         ("m43 I b1.33 V7 b1.67 I b2 IV", "m43 I b1.33 V43 b1.67 I6 b2 IV"),
         ("m45 i b2 V7", "m45 i6 b2 V7"),
         ("m53 V b2 I b2.33 V7 b2.67 I", "m53 V b2 I b2.33 V43 b2.67 I6"),
@@ -966,7 +977,10 @@ INVERSION_CORRECTIONS = {
         ("m121 V7", "m121 V65"),
         ("m126 I b1.67 V7 b2 I b2.67 V7", "m126 I6 b1.67 V42 b2 I6 b2.67 V42"),
         ("m127 I b1.67 V7 b2 I b2.33 V7 b2.67 I", "m127 I6 b1.67 V43 b2 I b2.33 V43 b2.67 I"),
-        ("m128 V7 b1.33 I b1.67 V7 b2 I b2.33 V7 b2.67 I", "m128 V43 b1.33 I b1.67 V43 b2 I b2.33 V43 b2.67 I"),
+        (
+            "m128 V7 b1.33 I b1.67 V7 b2 I b2.33 V7 b2.67 I",
+            "m128 V43 b1.33 I b1.67 V43 b2 I b2.33 V43 b2.67 I",
+        ),
         ("m145 i b2 V", "m145 i6 b2 V"),
     ],
     # Op. 20/6/ii: mm. 28-29 F# under D#-F#-A; mm. 36-37 F# under B-D#-F#-A.
@@ -1035,7 +1049,9 @@ INVERSION_CORRECTIONS = {
     ],
     # WoO 77: in the main analysis, m35 beat 2 is G4-C5 over the left hand's E3 (IV6, as in analysis B); in
     # analysis B, the last eighth of m49 is F#4-F#5 over the left hand's B3 and A3, and D never sounds (V43).
-    ("variations-and-grounds-beethoven-ludwig-van-woo-77", "main"): [("m35 I b2 IV b2.5", "m35 I b2 IV6 b2.5")],
+    ("variations-and-grounds-beethoven-ludwig-van-woo-77", "main"): [
+        ("m35 I b2 IV b2.5", "m35 I b2 IV6 b2.5")
+    ],
     ("variations-and-grounds-beethoven-ludwig-van-woo-77", "B"): [("m49 ii6 b2.5 V7", "m49 ii6 b2.5 V43")],
     # WoO 78 m93: beat 4 is G4-C5-E5 over the left hand's C3-C4 (I, as in analysis B).
     ("variations-and-grounds-beethoven-ludwig-van-woo-78", "main"): [("m93 V43 b4 I6", "m93 V43 b4 I")],
@@ -1076,7 +1092,9 @@ INVERSION_CORRECTIONS = {
         ("m4 viio7 b2 V7[no5] b3 bb: V7 b4 iv6b5", "m4 viio7 b2 V7[no5] b3 bb: V7 b4 iv65")
     ],
     # Op. 18/1/iii m66: the cello holds C#4 under E-G-A (A4 in the viola): V65/vi, not V43/vi.
-    ("quartets-beethoven-ludwig-van-op018-no1-3", "main"): [("m66 ii b2 ii6 b3 V43/vi", "m66 ii b2 ii6 b3 V65/vi")],
+    ("quartets-beethoven-ludwig-van-op018-no1-3", "main"): [
+        ("m66 ii b2 ii6 b3 V43/vi", "m66 ii b2 ii6 b3 V65/vi")
+    ],
     # Op. 59/1/i: at m115 beat 4 the cello rests and the first violin's A3 lies under C4-E-flat4 and E-flat5
     # (viio65/vi, as at m116); at m147 the first violin's G#3 and the cello's G#2 lie under B-D-F (root position, as
     # at m145); at m247 the cello plays D#4, then F#4, under A4, C5 and D#5 (viio7, then viio65).
@@ -1135,7 +1153,9 @@ INVERSION_CORRECTIONS = {
         ("m47 V65 b1.5 I b2 IVM7 b2.5 viio", "m47 V65 b1.5 I b2 IV65 b2.5 viio")
     ],
     # B-flat4 after D5 and A4 (I6, V65, I); DT has I.
-    ("piano-sonatas-mozart-wolfgang-amadeus-k570-1", "main"): [("m166 I6 b2 V65 b3 I6", "m166 I6 b2 V65 b3 I")],
+    ("piano-sonatas-mozart-wolfgang-amadeus-k570-1", "main"): [
+        ("m166 I6 b2 V65 b3 I6", "m166 I6 b2 V65 b3 I")
+    ],
     # B3 at b2 as at b1, which DT writes I6.
     ("piano-sonatas-mozart-wolfgang-amadeus-k330-1", "DT"): [
         ("m63 I6 b1.5 viio4/3 b2 I b2.5 viio4/3", "m63 I6 b1.5 viio4/3 b2 I6 b2.5 viio4/3")
@@ -1198,9 +1218,13 @@ INVERSION_CORRECTIONS = {
         ),
     ],
     # B2, then B3-D4, as IV over C3 in m261 and ii over A2 in m263.
-    ("piano-sonatas-beethoven-ludwig-van-op031-no1-1", "main"): [("m262 V65/iii b2 iii6", "m262 V65/iii b2 iii")],
+    ("piano-sonatas-beethoven-ludwig-van-op031-no1-1", "main"): [
+        ("m262 V65/iii b2 iii6", "m262 V65/iii b2 iii")
+    ],
     # D4-F4 under F5; the main analysis reads V65/ii from b2.
-    ("piano-sonatas-mozart-wolfgang-amadeus-k281-3", "DT"): [("m114 b2 I b2.5 V6/5/ii", "m114 b2 I6 b2.5 V6/5/ii")],
+    ("piano-sonatas-mozart-wolfgang-amadeus-k281-3", "DT"): [
+        ("m114 b2 I b2.5 V6/5/ii", "m114 b2 I6 b2.5 V6/5/ii")
+    ],
     # m172: B-flat2-B-flat3 under D4-G4-B-flat4. m191: triplets B-flat3-D4-F4-G4 under D5-D6; D is never lowest.
     ("piano-sonatas-beethoven-ludwig-van-op010-no2-1", "main"): [
         ("m172 ii b2 V", "m172 ii6 b2 V"),
@@ -1211,7 +1235,9 @@ INVERSION_CORRECTIONS = {
         ("m196 I b2 Ab: viio6/V b3 V7", "m196 I b2 Ab: viio6/V b3 V65")
     ],
     # Thirds D4-F4, C4-E-flat4, B-flat3-D4 under I, V43, I; DT has I6.
-    ("piano-sonatas-mozart-wolfgang-amadeus-k333-2", "main"): [("m17 I b1.5 V43 b2 I", "m17 I6 b1.5 V43 b2 I")],
+    ("piano-sonatas-mozart-wolfgang-amadeus-k333-2", "main"): [
+        ("m17 I b1.5 V43 b2 I", "m17 I6 b1.5 V43 b2 I")
+    ],
     # The Alberti figure starts on C#4 (F#3 in m54) under A4 (D4); DT has I6.
     ("piano-sonatas-mozart-wolfgang-amadeus-k284-2", "main"): [
         ("m18 I b1.5 V6 b2 I b2.5 V43 b3 I b3.5 V6", "m18 I6 b1.5 V6 b2 I b2.5 V43 b3 I b3.5 V6"),
@@ -1294,7 +1320,9 @@ INVERSION_CORRECTIONS = {
         ("m170 b3 viio65/V", "m170 b3 viio7/V"),
     ],
     # Op. 74/ii m48: cello F2 under D-F-A-flat.
-    ("quartets-beethoven-ludwig-van-op074-2", "main"): [("b1.33 viio/V b1.67 Ger6", "b1.33 viio6/V b1.67 Ger6")],
+    ("quartets-beethoven-ludwig-van-op074-2", "main"): [
+        ("b1.33 viio/V b1.67 Ger6", "b1.33 viio6/V b1.67 Ger6")
+    ],
     # Op. 95/i m73: cello G2 and D3 under G-B-D-F.
     ("quartets-beethoven-ludwig-van-op095-1", "main"): [("m73 V43/V", "m73 V7/V")],
     # Op. 95/ii m101: cello B2 under B-D-F-A-flat; m129: cello D4 under D-F#-A.

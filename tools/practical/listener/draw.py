@@ -81,7 +81,11 @@ def draw_more(rows, collection, rng, count):
     place, weighted by frames."""
     sample = draw(rows, collection, rng, count)
     taken = {(r["piece"], r["first_frame"], r["judged"]) for r in sample}
-    rest = [r for r in rows if (r["piece"], r["first_frame"], r["judged"]) not in taken and collection.get(r["piece"])]
+    rest = [
+        r
+        for r in rows
+        if (r["piece"], r["first_frame"], r["judged"]) not in taken and collection.get(r["piece"])
+    ]
     while len(sample) < count and rest:
         row = rng.choices(rest, weights=[r["frames"] for r in rest])[0]
         rest.remove(row)
@@ -94,8 +98,10 @@ def summary(name, rows):
     for r in rows:
         frames[r["verdict"]] = frames.get(r["verdict"], 0) + r["frames"]
     pieces = len({r["piece"] for r in rows})
-    print(f"{name}: {len(rows)} readings in {pieces} pieces over {sum(r['frames'] for r in rows)} frames, "
-          f"by verdict {frames}")
+    print(
+        f"{name}: {len(rows)} readings in {pieces} pieces over {sum(r['frames'] for r in rows)} frames, "
+        f"by verdict {frames}"
+    )
 
 
 def main():
@@ -104,7 +110,7 @@ def main():
     if "--leave-out" in args:
         at = args.index("--leave-out")
         leave_out = args[at + 1]
-        del args[at:at + 2]
+        del args[at : at + 2]
     seed = int(args[2])
     count = int(args[3]) if len(args) > 3 else 16
     manifest = json.loads(pathlib.Path("data/manifest.json").read_text())

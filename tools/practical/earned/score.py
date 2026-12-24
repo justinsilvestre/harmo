@@ -50,13 +50,18 @@ def main():
         print(f"{group:<14}{cells}{agreed[group]:>8} of {len(places[group])}")
 
     def worth(group_places, less_usual=0):
-        values = [WORTH[v] if v not in HELD else less_usual for verdicts in group_places for v in verdicts
-                  if v in WORTH]
+        values = [
+            WORTH[v] if v not in HELD else less_usual
+            for verdicts in group_places
+            for v in verdicts
+            if v in WORTH
+        ]
         return sum(values) / len(values)
 
     def weight(drawn, less_usual=0):
         worths = {group: worth(drawn[group], less_usual) for group in drawn}
         worths.update(right=1.0, written=1.0)
+
         def mean(groups):
             groups = [g for g in groups if shares.get(g, 0) > 0]
             return sum(shares[g] * worths[g] for g in groups) / sum(shares[g] for g in groups)
@@ -73,7 +78,9 @@ def main():
     resampled = sorted(
         weight({g: [rng.choice(p) for _ in p] for g, p in places.items()})[2] for _ in range(2000)
     )
-    print(f"weight of a poor reading: {point:.2f} (95% interval {resampled[50]:.2f} to {resampled[1949]:.2f})")
+    print(
+        f"weight of a poor reading: {point:.2f} (95% interval {resampled[50]:.2f} to {resampled[1949]:.2f})"
+    )
     for name, value in LESS_USUAL.items():
         print(f"  with less usual counted {name}: {weight(places, value)[2]:.2f}")
 

@@ -22,8 +22,19 @@ def main():
         for answer in json.loads(file.read_text()):
             judged[answer["name"]].append(answer["verdict"])
     names = collections.Counter(verdict for verdicts in judged.values() for verdict in verdicts)
-    order = [v for v in ("same", "another hearing", "less usual", "plausible", "doubtful", "wrong",
-                         "expert questionable") if names[v]]
+    order = [
+        v
+        for v in (
+            "same",
+            "another hearing",
+            "less usual",
+            "plausible",
+            "doubtful",
+            "wrong",
+            "expert questionable",
+        )
+        if names[v]
+    ]
     rng = random.Random(1)
     print(f"{'group':<58}{'share':>7}" + "".join(f"{v.split()[0]:>10}" for v in order) + "  agreed    wrong")
     for group in dict.fromkeys(sorted(sample.values())):
@@ -37,8 +48,11 @@ def main():
             return sum(v.count("wrong") for v in chosen) / sum(len(v) for v in chosen)
 
         draws = sorted(rate(rng.choices(places, k=len(places))) for _ in range(2000))
-        print(f"{group:<58}{100 * shares[group]:6.2f}%" + "".join(f"{counts[v]:>10}" for v in order)
-              + f"  {agreed:>2} of {len(places):<3} {100 * rate(places):3.0f}% [{100 * draws[50]:.0f}, {100 * draws[1949]:.0f}]")
+        print(
+            f"{group:<58}{100 * shares[group]:6.2f}%"
+            + "".join(f"{counts[v]:>10}" for v in order)
+            + f"  {agreed:>2} of {len(places):<3} {100 * rate(places):3.0f}% [{100 * draws[50]:.0f}, {100 * draws[1949]:.0f}]"
+        )
 
 
 main()

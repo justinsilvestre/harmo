@@ -65,7 +65,9 @@ def main():
             places[(place["group"], names[index])][more] += 1
             places[("all", names[index])][more] += 1
     widths = [9] + [10] * (len(names) - 1) + [6]
-    print(f"{'kind of move (scheme 4 to 5)':<32}" + "".join(f"{n:>{w}}" for n, w in zip(names + ["of"], widths)))
+    print(
+        f"{'kind of move (scheme 4 to 5)':<32}" + "".join(f"{n:>{w}}" for n, w in zip(names + ["of"], widths))
+    )
     whole = [0] * (len(names) + 1)
     for group, counts in sorted(totals.items()):
         print(f"{group:<32}" + "".join(f"{c:>{w}}" for c, w in zip(counts, widths)))

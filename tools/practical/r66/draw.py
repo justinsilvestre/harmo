@@ -11,6 +11,7 @@ in the whole sample. The moment is the slice's start.
 """
 
 import json
+import pathlib
 import random
 import sys
 
@@ -28,8 +29,14 @@ def added(base, trial):
         before = {o["name"] for o in base.get(at, {}).get("chords", [])}
         for offer in row["chords"]:
             if offer["name"] not in before:
-                rows.append({**{k: v for k, v in row.items() if k not in ("keys", "chords")},
-                             "judged": offer["name"], "verdict": offer["verdict"], "layer": "chord"})
+                rows.append(
+                    {
+                        **{k: v for k, v in row.items() if k not in ("keys", "chords")},
+                        "judged": offer["name"],
+                        "verdict": offer["verdict"],
+                        "layer": "chord",
+                    }
+                )
     return rows
 
 
@@ -37,12 +44,14 @@ def main():
     seed = int(sys.argv[4]) if len(sys.argv) > 4 else 66
     count = int(sys.argv[5]) if len(sys.argv) > 5 else 20
     rows = added(load(sys.argv[1]), load(sys.argv[2]))
-    manifest = json.load(open("data/manifest.json"))
+    manifest = json.loads(pathlib.Path("data/manifest.json").read_text())
     collection = {p["id"]: next((s for s in p["sets"] if s.startswith("tune-")), None) for p in manifest}
     verdicts = {}
     for r in rows:
         verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + r["frames"]
-    print(f"{len(rows)} additions over {sum(r['frames'] for r in rows)} labelled frames, by verdict {verdicts}")
+    print(
+        f"{len(rows)} additions over {sum(r['frames'] for r in rows)} labelled frames, by verdict {verdicts}"
+    )
     rng = random.Random(seed)
     pools = {}
     for row in rows:
@@ -67,7 +76,7 @@ def main():
     rng.shuffle(sample)
     for index, place in enumerate(sample, 1):
         place["name"] = f"C{index:03d}"
-    json.dump(sample, open(sys.argv[3], "w"), indent=1, ensure_ascii=False)
+    pathlib.Path(sys.argv[3]).write_text(json.dumps(sample, indent=1, ensure_ascii=False))
     print(len(sample), "places")
 
 

@@ -5,8 +5,10 @@ import json
 import pathlib
 
 S = pathlib.Path(__file__).parent
-places = {p["name"]: p for p in json.load(open(f"{S}/places.json"))}
-judges = [{v["name"]: v for v in json.load(open(f"{S}/verdicts-{n}.json"))} for n in (1, 2)]
+places = {p["name"]: p for p in json.loads(pathlib.Path(f"{S}/places.json").read_text())}
+judges = [
+    {v["name"]: v for v in json.loads(pathlib.Path(f"{S}/verdicts-{n}.json").read_text())} for n in (1, 2)
+]
 for group in ("R", "A"):
     counts = collections.Counter()
     agree = 0
@@ -18,5 +20,14 @@ for group in ("R", "A"):
     print(group, len(names), "places", dict(counts), "agree", agree)
     for name in names:
         p = places[name]
-        print(" ", name, p["piece"][-24:], p["measure"], p["expert"], "|", p["judge"], "->",
-              [j[name]["verdict"] for j in judges])
+        print(
+            " ",
+            name,
+            p["piece"][-24:],
+            p["measure"],
+            p["expert"],
+            "|",
+            p["judge"],
+            "->",
+            [j[name]["verdict"] for j in judges],
+        )

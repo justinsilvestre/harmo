@@ -11,13 +11,22 @@ label to judge is the reading offered that became written differently.
 import bisect
 import csv
 import json
+import pathlib
 import random
 import sys
 from collections import defaultdict
 
-places = [p for p in (json.loads(line) for line in open(sys.argv[1]) if line.startswith("{")) if "before" in p]
+places = [
+    p
+    for p in (
+        json.loads(line)
+        for line in pathlib.Path(sys.argv[1]).read_text().splitlines()
+        if line.startswith("{")
+    )
+    if "before" in p
+]
 rows = defaultdict(list)
-for r in csv.DictReader(open(sys.argv[2]), delimiter="\t"):
+for r in csv.DictReader(pathlib.Path(sys.argv[2]).read_text().splitlines(), delimiter="\t"):
     rows[r["piece"]].append(r)
 for piece in rows.values():
     piece.sort(key=lambda r: int(r["first_frame"]))
@@ -59,6 +68,6 @@ while len(out) < int(sys.argv[4]):
     )
 for i, p in enumerate(out):
     p["name"] = f"R{i + 1:03d}"
-json.dump(out, open(sys.argv[3], "w"), indent=1)
+pathlib.Path(sys.argv[3]).write_text(json.dumps(out, indent=1))
 for p in out:
     print(p["name"], p["piece"][-34:], p["time"], p["experts"], "->", p["engine"])

@@ -9,6 +9,7 @@ does. The moment is the run's first frame, an eighth of a quarter note each.
 """
 
 import json
+import pathlib
 import random
 import sys
 
@@ -19,10 +20,10 @@ VERDICTS = {"r": "right", "w": "written differently", "d": "defensible", "u": "u
 def main():
     seed = int(sys.argv[3]) if len(sys.argv) > 3 else 66
     count = int(sys.argv[4]) if len(sys.argv) > 4 else 20
-    manifest = json.load(open("data/manifest.json"))
+    manifest = json.loads(pathlib.Path("data/manifest.json").read_text())
     collection = {p["id"]: next((s for s in p["sets"] if s.startswith("tune-")), None) for p in manifest}
     rows, seen = [], set()
-    for line in open(sys.argv[1]):
+    for line in pathlib.Path(sys.argv[1]).read_text().splitlines():
         row = json.loads(line)
         if "piece" not in row:
             continue
@@ -33,10 +34,19 @@ def main():
         for reading in row["after"]:
             label, letters = reading.rsplit(" ", 1)
             if label not in before:
-                rows.append({"piece": row["piece"], "place": row["place"], "time": row["first_frame"] / 8,
-                             "first_frame": row["first_frame"], "frames": row["frames"],
-                             "first": row["after"][0].rsplit(" ", 1)[0], "judged": label,
-                             "verdict": VERDICTS[letters[0]], "layer": "chord"})
+                rows.append(
+                    {
+                        "piece": row["piece"],
+                        "place": row["place"],
+                        "time": row["first_frame"] / 8,
+                        "first_frame": row["first_frame"],
+                        "frames": row["frames"],
+                        "first": row["after"][0].rsplit(" ", 1)[0],
+                        "judged": label,
+                        "verdict": VERDICTS[letters[0]],
+                        "layer": "chord",
+                    }
+                )
     verdicts = {}
     for r in rows:
         verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + r["frames"]
@@ -65,7 +75,7 @@ def main():
     rng.shuffle(sample)
     for index, place in enumerate(sample, 1):
         place["name"] = f"C{index:03d}"
-    json.dump(sample, open(sys.argv[2], "w"), indent=1, ensure_ascii=False)
+    pathlib.Path(sys.argv[2]).write_text(json.dumps(sample, indent=1, ensure_ascii=False))
     print(len(sample), "places")
 
 

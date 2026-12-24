@@ -8,11 +8,32 @@ the change as p0-SET.jsonl and after it as p3-SET.jsonl. The sample was drawn wi
 """
 
 import json
+import pathlib
 import random
 import sys
 
 S = sys.argv[1]
-FIFTHS = ["Fb", "Cb", "Gb", "Db", "Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "A#"]
+FIFTHS = [
+    "Fb",
+    "Cb",
+    "Gb",
+    "Db",
+    "Ab",
+    "Eb",
+    "Bb",
+    "F",
+    "C",
+    "G",
+    "D",
+    "A",
+    "E",
+    "B",
+    "F#",
+    "C#",
+    "G#",
+    "D#",
+    "A#",
+]
 
 
 def fifth(name):
@@ -31,7 +52,11 @@ def offers(rows):
 
 
 def load(prefix, corpus):
-    return [json.loads(line) for line in open(f"{S}/{prefix}-{corpus}.jsonl") if line.startswith("{")]
+    return [
+        json.loads(line)
+        for line in pathlib.Path(f"{S}/{prefix}-{corpus}.jsonl").read_text().splitlines()
+        if line.startswith("{")
+    ]
 
 
 def reinterpreted(r):
@@ -45,9 +70,14 @@ def reinterpreted(r):
         dominant_of_home = okey == home and kind == "HC" and r["label"] in ("PAC", "IAC")
         if dominant_of_home and fifth(key) == fifth(home) + 1 and key[0].isupper():
             out.append((dist, kind, okey))
-        if r["label"] == "HC" and key == home and kind in ("PAC", "IAC") and okey[0].isupper():
-            if fifth(okey) == fifth(home) + 1:
-                out.append((dist, kind, okey))
+        if (
+            r["label"] == "HC"
+            and key == home
+            and kind in ("PAC", "IAC")
+            and okey[0].isupper()
+            and fifth(okey) == fifth(home) + 1
+        ):
+            out.append((dist, kind, okey))
     return out
 
 
@@ -56,20 +86,37 @@ for corpus in ["tune-mps", "tune-bps"]:
     for r in load("p3", corpus):
         if r["site"] == "label":
             for dist, kind, okey in reinterpreted(r):
-                places.append({"group": "R", "piece": r["piece"], "measure": r["measure"],
-                               "time": round(r["time"] + dist, 3), "label_time": r["time"], "expert": f"{r['label']} in {r['label_key']}",
-                               "judge": f"{kind} in {okey}"})
+                places.append(
+                    {
+                        "group": "R",
+                        "piece": r["piece"],
+                        "measure": r["measure"],
+                        "time": round(r["time"] + dist, 3),
+                        "label_time": r["time"],
+                        "expert": f"{r['label']} in {r['label_key']}",
+                        "judge": f"{kind} in {okey}",
+                    }
+                )
 added = []
 for corpus in ["tune-mps", "tune-bps", "tune-early_choral"]:
     before, after = offers(load("p0", corpus)), offers(load("p3", corpus))
     rows = {(r["piece"], round(r["time"], 3)): r for r in load("p3", corpus)}
     for piece, time, kind, key in sorted(after - before):
         row = rows.get((piece, time))
-        added.append({"group": "A", "piece": piece, "measure": row["measure"] if row else None, "time": time, "label_time": time,
-                      "expert": (row["label"] or "phrase ending") if row and row["site"] == "label" else "none",
-                      "judge": f"{kind} in {key}", "corpus": corpus})
+        added.append(
+            {
+                "group": "A",
+                "piece": piece,
+                "measure": row["measure"] if row else None,
+                "time": time,
+                "label_time": time,
+                "expert": (row["label"] or "phrase ending") if row and row["site"] == "label" else "none",
+                "judge": f"{kind} in {key}",
+                "corpus": corpus,
+            }
+        )
 print(len(places), len(added), file=sys.stderr)
 random.seed(81)
 sample = random.sample(added, min(16, len(added)))
 json.dump(places + sample, sys.stdout, indent=1)
-json.dump(added, open(f"{S}/added.json", "w"), indent=1)
+pathlib.Path(f"{S}/added.json").write_text(json.dumps(added, indent=1))

@@ -1,7 +1,25 @@
 #!/bin/sh
-# Checks formatting, lints and tests before each commit.
+# Checks formatting, lints and tests before each commit, as CI does.
 # Enable with: git config core.hooksPath .githooks
 set -e
 cargo fmt --check
 cargo clippy --workspace --all-targets --quiet -- -D warnings
+# CI runs the latest ruff, so a local one that is older can miss what CI reports: `uvx ruff` fetches the latest.
+if command -v uvx >/dev/null 2>&1; then
+    uvx ruff check tools
+    uvx ruff format --check tools
+elif command -v ruff >/dev/null 2>&1; then
+    ruff check tools
+    ruff format --check tools
+else
+    echo "pre-commit: ruff is not installed, so tools/ is not linted (CI does)" >&2
+fi
+# The viewer's lint, types, unit tests and bundle (CI also compares the committed bundle with a fresh build).
+if git diff --cached --name-only | grep -q '^viewer/'; then
+    (cd viewer && npm run check --silent)
+    git diff --exit-code --quiet -- viewer/dist || {
+        echo "pre-commit: viewer/dist differs from what the sources build; stage it" >&2
+        exit 1
+    }
+fi
 python3 tools/run_tests.py

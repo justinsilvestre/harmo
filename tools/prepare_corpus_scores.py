@@ -47,6 +47,9 @@ def shift_parts(content, shifts):
     for part, octaves in shifts.items():
         start = re.search(rf"<part id=[\"']{part}[\"']", text).start()
         end = text.index("</part>", start)
-        body = OCTAVE.sub(lambda match: f"<octave>{int(match.group(1)) + octaves}</octave>", text[start:end])
+        body = OCTAVE.sub(
+            lambda match, octaves=octaves: f"<octave>{int(match.group(1)) + octaves}</octave>",
+            text[start:end],
+        )
         text = text[:start] + body + text[end:]
     return text.encode(encoding)

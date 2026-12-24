@@ -44,7 +44,9 @@ def expert_only(row):
 
 
 def print_notes(pieces, pid, low, high):
-    print("--- notes at each onset: the notes struck there, then in brackets those still sounding from before")
+    print(
+        "--- notes at each onset: the notes struck there, then in brackets those still sounding from before"
+    )
     for onset, number, struck, held in score_notes.sounding_by_onset(corpus.DATA / pieces[pid]["score"]):
         if low <= onset <= high:
             still = f" [{' '.join(held)}]" if held else ""
@@ -59,11 +61,7 @@ def print_spans(document, low, high):
         status = span["key_status"]
         rival = status.get("rival")
         held = f"held at the moment {corpus.label(status['leading_reading'])}"
-        against = (
-            f", rival {corpus.label(rival['reading'])} ({rival['rivalry']})"
-            if rival
-            else ""
-        )
+        against = f", rival {corpus.label(rival['reading'])} ({rival['rivalry']})" if rival else ""
         print(
             f"  {span['start']:7.2f}-{span['end']:7.2f} m{span['measure']} {corpus.label(span['reading'])}; {held}{against}"
         )

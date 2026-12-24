@@ -38,7 +38,9 @@ def runs_of(path, pieces=None):
         if (pieces is not None and piece not in pieces) or (piece, first, rank) in seen:
             continue
         seen.add((piece, first, rank))
-        runs[(piece, int(rank))].append((int(first), int(first) + int(frames), label, category, kind, relation))
+        runs[(piece, int(rank))].append(
+            (int(first), int(first) + int(frames), label, category, kind, relation)
+        )
     return {key: sorted(value) for key, value in runs.items()}
 
 
@@ -77,8 +79,19 @@ def main():
                 continue
             pieces.add(piece)
             frame = rng.randrange(start, end)
-            drawn.append({"piece": piece, "time": frame * FRAME, "frame": frame, "rank": rank, "layer": "chord",
-                          "judged": old[2], "group": group, "before": list(old[3:]), "after": list(new[3:])})
+            drawn.append(
+                {
+                    "piece": piece,
+                    "time": frame * FRAME,
+                    "frame": frame,
+                    "rank": rank,
+                    "layer": "chord",
+                    "judged": old[2],
+                    "group": group,
+                    "before": list(old[3:]),
+                    "after": list(new[3:]),
+                }
+            )
         places += drawn
     rng.shuffle(places)
     for index, place in enumerate(places):

@@ -6,15 +6,16 @@ place of a single chord. Nothing of the engine's view or the bench's verdicts is
 usage: python3 tools/practical/listener/ch6/texts_unsettled.py SAMPLE.json WORK_DIR TEXT_DIR PLACES.json
 """
 
+import importlib.util
 import json
 import pathlib
 import subprocess
 import sys
 
-source = pathlib.Path("tools/practical/r66/texts.py").read_text().rsplit("\nmain()", 1)[0]
-texts = {}
-exec(compile(source, "texts.py", "exec"), texts)
-BEFORE, AFTER, ROW = texts["BEFORE"], texts["AFTER"], texts["ROW"]
+spec = importlib.util.spec_from_file_location("texts", "tools/practical/r66/texts.py")
+texts = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(texts)
+BEFORE, AFTER, ROW = texts.BEFORE, texts.AFTER, texts.ROW
 
 
 def main():
@@ -23,11 +24,22 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     places = []
     for place in sample:
-        command = ["python3", "tools/inspection/place.py", "--no-engine", work, place["piece"], str(place["time"]),
-                   str(BEFORE), str(AFTER)]
+        command = [
+            "python3",
+            "tools/inspection/place.py",
+            "--no-engine",
+            work,
+            place["piece"],
+            str(place["time"]),
+            str(BEFORE),
+            str(AFTER),
+        ]
         view = subprocess.run(command, check=True, capture_output=True, text=True).stdout
-        kept = [line for line in view.splitlines()
-                if not (ROW.match(line) and float(ROW.match(line).group(1)) > place["time"])]
+        kept = [
+            line
+            for line in view.splitlines()
+            if not (ROW.match(line) and float(ROW.match(line).group(1)) > place["time"])
+        ]
         measure, experts = texts["measure_at"](kept, place["time"]), texts["labels_at"](kept, place["time"])
         time = round(place["time"], 3)
         head = (
@@ -36,9 +48,20 @@ def main():
             f"expert label(s) at this moment: {' | '.join(experts)}\n"
             f"reading to judge:\n{place['judged']}\n\n"
         )
-        (out / f"{place['name']}.txt").write_text(head + "\n".join(texts["marked"](kept, place["time"])) + "\n")
-        places.append({"name": place["name"], "piece": place["piece"], "time": time, "measure": measure,
-                       "judging_point": time + AFTER, "experts": experts, "reading": place["judged"]})
+        (out / f"{place['name']}.txt").write_text(
+            head + "\n".join(texts["marked"](kept, place["time"])) + "\n"
+        )
+        places.append(
+            {
+                "name": place["name"],
+                "piece": place["piece"],
+                "time": time,
+                "measure": measure,
+                "judging_point": time + AFTER,
+                "experts": experts,
+                "reading": place["judged"],
+            }
+        )
     pathlib.Path(sys.argv[4]).write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
     print(len(places), "places")
 

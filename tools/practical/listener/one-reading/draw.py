@@ -15,6 +15,7 @@ usage: python3 tools/practical/listener/one-reading/draw.py CHANGED.json OUT.jso
 """
 
 import json
+import pathlib
 import random
 import sys
 
@@ -33,13 +34,21 @@ def marked(labels):
         if place not in best_of or rank(letters) < rank(best_of[place]):
             best_of[place] = letters
     kept = min(best_of, key=lambda place: (rank(best_of[place]), list(best_of).index(place)))
-    return [{"label": label, "source": source, "verdict": VERDICTS[letters[0]], "letters": letters,
-             "counted_before_at": int(place), "hidden": place != kept}
-            for label, source, letters, place, *_ in labels]
+    return [
+        {
+            "label": label,
+            "source": source,
+            "verdict": VERDICTS[letters[0]],
+            "letters": letters,
+            "counted_before_at": int(place),
+            "hidden": place != kept,
+        }
+        for label, source, letters, place, *_ in labels
+    ]
 
 
 def main():
-    changed = json.load(open(sys.argv[1]))
+    changed = json.loads(pathlib.Path(sys.argv[1]).read_text())
     seed, count = int(sys.argv[3]), int(sys.argv[4])
     most = int(sys.argv[5]) if len(sys.argv) > 5 else 12
     changed = [reading for reading in changed if len(reading["labels"]) <= most]
@@ -51,13 +60,26 @@ def main():
         if place in seen:
             continue
         seen.add(place)
-        sample.append({"name": f"G{len(sample) + 1:03d}", "piece": reading["piece"], "time": reading["frame"] / 8,
-                       "first_frame": reading["frame"], "labels": marked(reading["labels"])})
+        sample.append(
+            {
+                "name": f"G{len(sample) + 1:03d}",
+                "piece": reading["piece"],
+                "time": reading["frame"] / 8,
+                "first_frame": reading["frame"],
+                "labels": marked(reading["labels"]),
+            }
+        )
         if len(sample) == count:
             break
-    json.dump(sample, open(sys.argv[2], "w"), indent=1, ensure_ascii=False)
-    print(len(sample), "readings,", sum(len(s["labels"]) for s in sample), "labels,",
-          sum(l["hidden"] for s in sample for l in s["labels"]), "hidden")
+    pathlib.Path(sys.argv[2]).write_text(json.dumps(sample, indent=1, ensure_ascii=False))
+    print(
+        len(sample),
+        "readings,",
+        sum(len(s["labels"]) for s in sample),
+        "labels,",
+        sum(l["hidden"] for s in sample for l in s["labels"]),
+        "hidden",
+    )
 
 
 main()

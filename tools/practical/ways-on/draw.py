@@ -28,8 +28,24 @@ ACCEPTABLE = "rwd"
 # reads, 8 quarter notes each.
 NEAR = int(16 / FRAME)
 RELATIONS = ["same", "respelled", "placement", "tonicization", "relative", "parallel", "unexplained"]
-CREDITS = ["exact", "seventh", "inversion", "applied", "tonicization", "pivot", "rootless", "pedal", "pedal-chord",
-           "held-bass", "bass", "arpeggio", "detail", "six-four", "dominant", "timing"]
+CREDITS = [
+    "exact",
+    "seventh",
+    "inversion",
+    "applied",
+    "tonicization",
+    "pivot",
+    "rootless",
+    "pedal",
+    "pedal-chord",
+    "held-bass",
+    "bass",
+    "arpeggio",
+    "detail",
+    "six-four",
+    "dominant",
+    "timing",
+]
 
 
 def lists_of(piece):
@@ -114,21 +130,32 @@ def main():
             drawn.add(piece)
             frame, index, reading = rng.choice(pieces[piece])
             is_key = plan["layer"] == "key"
-            places.append({"piece": piece, "time": frame * FRAME, "frame": frame, "rank": index,
-                           "layer": "key" if is_key else "chord",
-                           "judged": reading.split(":")[0] if is_key else reading, "reading": reading,
-                           "group": group["name"]})
+            places.append(
+                {
+                    "piece": piece,
+                    "time": frame * FRAME,
+                    "frame": frame,
+                    "rank": index,
+                    "layer": "key" if is_key else "chord",
+                    "judged": reading.split(":")[0] if is_key else reading,
+                    "reading": reading,
+                    "group": group["name"],
+                }
+            )
     rng.shuffle(places)
     for number, place in enumerate(places):
         place["name"] = f"{plan['prefix']}{number + 1:03}"
     pathlib.Path(sys.argv[2]).write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
     shares = {name: count / total for name, count in shares.items()}
     pathlib.Path(sys.argv[2]).with_name(pathlib.Path(sys.argv[2]).stem + "_shares.json").write_text(
-        json.dumps(shares, indent=1) + "\n")
+        json.dumps(shares, indent=1) + "\n"
+    )
     for group in plan["groups"]:
         name = group["name"]
         drawn = sum(p["group"] == name for p in places)
-        print(f"{name:<44} {100 * shares.get(name, 0):6.2f}% of the readings, {len(found[name]):4} pieces, {drawn} drawn")
+        print(
+            f"{name:<44} {100 * shares.get(name, 0):6.2f}% of the readings, {len(found[name]):4} pieces, {drawn} drawn"
+        )
 
 
 if __name__ == "__main__":

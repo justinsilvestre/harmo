@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { analysis, cadence, phraseEnding, segment } from "../testing/documentBuilders";
+import { analysis, cadence, offeredMark, phraseEnding, segment } from "../testing/documentBuilders";
 import { laneContentsAt } from "./laneContentsAt";
 import { landmarksOf } from "./landmarks";
 
@@ -49,4 +49,29 @@ test("a landmark of an open stretch selects its first chord", () => {
     span: 1,
     offer: null,
   });
+});
+
+test("a cadence or phrase ending that only other readings offered hear is no landmark", () => {
+  const offered = laneContentsAt(
+    analysis([segment(0, 4, "I"), segment(4, 8, "V", open)], {
+      cadences: {
+        top: [],
+        only_held_at_moment: [],
+        only_in_top: [],
+        offered: [offeredMark({ ...cadence(6, 4), kind: "HC" })],
+      },
+      phrases: {
+        top: [],
+        only_held_at_moment: [],
+        only_in_top: [],
+        offered: [offeredMark(phraseEnding(7))],
+      },
+    }),
+    undefined,
+  );
+  for (const kind of ["cadence", "phrase", "open"] as const) {
+    expect(landmarksOf(offered, kind).map((landmark) => landmark.time)).toEqual(
+      kind === "open" ? [4] : [],
+    );
+  }
 });

@@ -14,6 +14,7 @@ usage: python3 tools/practical/earned/draw_layers.py LAYERS.jsonl LAYER OUT.json
 
 import collections
 import json
+import pathlib
 import random
 import sys
 
@@ -25,7 +26,7 @@ def main():
     seed = int(sys.argv[4]) if len(sys.argv) > 4 else 69
     count = int(sys.argv[5]) if len(sys.argv) > 5 else 20
     groups, frames, after = collections.defaultdict(list), collections.Counter(), collections.Counter()
-    for line in open(sys.argv[1]):
+    for line in pathlib.Path(sys.argv[1]).read_text().splitlines():
         row = json.loads(line)
         for rank, offer in enumerate(row[layer]):
             frames[offer["verdict"]] += row["frames"]
@@ -39,13 +40,23 @@ def main():
     for group in GROUPS:
         candidates, drawn, pieces = groups[group], [], set()
         weights = [row["frames"] for row, _ in candidates]
-        while candidates and len(drawn) < count and len(pieces) < len({row["piece"] for row, _ in candidates}):
+        while (
+            candidates and len(drawn) < count and len(pieces) < len({row["piece"] for row, _ in candidates})
+        ):
             row, name = rng.choices(candidates, weights)[0]
             if row["piece"] in pieces:
                 continue
             pieces.add(row["piece"])
-            drawn.append({"piece": row["piece"], "time": row["time"], "frame": row["first_frame"],
-                          "layer": layer[:-1], "judged": name, "group": group})
+            drawn.append(
+                {
+                    "piece": row["piece"],
+                    "time": row["time"],
+                    "frame": row["first_frame"],
+                    "layer": layer[:-1],
+                    "judged": name,
+                    "group": group,
+                }
+            )
         places += drawn
     rng.shuffle(places)
     letter = "K" if layer == "keys" else "C"

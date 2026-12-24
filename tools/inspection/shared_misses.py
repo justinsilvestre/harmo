@@ -55,9 +55,7 @@ Miss = collections.namedtuple("Miss", "piece frame place shared key_kept chord_k
 def main():
     args = parse_arguments()
     with open(args.run) as file:
-        offered = {
-            p["id"]: frames_offered(p["judged"]["at_end"]["lists"]) for p in json.load(file)["pieces"]
-        }
+        offered = {p["id"]: frames_offered(p["judged"]["at_end"]["lists"]) for p in json.load(file)["pieces"]}
     misses = [m for m in read_misses(args.misses, "SHAREDMISS") if m.piece in offered]
     early = {(m.piece, m.frame) for m in read_misses(args.misses, "SHAREDMISS_TWO_BARS")}
 

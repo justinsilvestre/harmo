@@ -10,6 +10,7 @@ piece, the time in quarter notes, and what the probe says about the site.
 """
 
 import json
+import pathlib
 import random
 import sys
 
@@ -123,23 +124,32 @@ def draw(sites):
     """Returns the sample: for each quota, sites drawn at random from distinct pieces."""
     random.seed(SEED)
     chosen = []
-    for corpus, kind, count in QUOTAS:
-        pool = sorted((s for c, k, s in sites if (c, k) == (corpus, kind)), key=lambda s: (s["piece"], s["time"]))
+    for quota_corpus, kind, count in QUOTAS:
+        pool = sorted(
+            (s for c, k, s in sites if (c, k) == (quota_corpus, kind)), key=lambda s: (s["piece"], s["time"])
+        )
         random.shuffle(pool)
         pieces = set()
         for site in pool:
             if len(pieces) < count and site["piece"] not in pieces:
                 pieces.add(site["piece"])
-                chosen.append((corpus, kind, site))
+                chosen.append((quota_corpus, kind, site))
     return chosen
 
 
 def main():
-    probe = [json.loads(line) for line in open(sys.argv[1])]
-    lone = [json.loads(line) for line in open(sys.argv[2])]
+    probe = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines()]
+    lone = [json.loads(line) for line in pathlib.Path(sys.argv[2]).read_text().splitlines()]
     sites = list(cadence_sites(probe)) + list(ending_sites(lone))
     places = [
-        {"name": f"S{index + 1:02d}", "corpus": corpus, "kind": kind, "piece": site["piece"], "time": site["time"], "site": site}
+        {
+            "name": f"S{index + 1:02d}",
+            "corpus": corpus,
+            "kind": kind,
+            "piece": site["piece"],
+            "time": site["time"],
+            "site": site,
+        }
         for index, (corpus, kind, site) in enumerate(draw(sites))
     ]
     json.dump(places, sys.stdout, indent=1)

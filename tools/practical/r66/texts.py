@@ -21,12 +21,30 @@ import sys
 BEFORE, AFTER = 8.0, 8.0
 ROW = re.compile(r"^m\S+\s+([\d.]+)\s+(\S+ \S+)")
 ONSET = re.compile(r"^\s+m(\S+) ([\d.]+):")
-QUALITIES = {"M": "major triad", "m": "minor triad", "d": "diminished triad", "a": "augmented triad",
-             "Mm7": "dominant seventh", "mm7": "minor seventh", "MM7": "major seventh",
-             "dd7": "diminished seventh", "dm7": "half-diminished seventh", "mM7": "minor-major seventh",
-             "It+6": "Italian sixth", "Fr+6": "French sixth", "Ger+6": "German sixth"}
-POSITIONS = {"": "root position", "6": "first inversion", "64": "second inversion", "7": "root position",
-             "65": "first inversion", "43": "second inversion", "42": "third inversion"}
+QUALITIES = {
+    "M": "major triad",
+    "m": "minor triad",
+    "d": "diminished triad",
+    "a": "augmented triad",
+    "Mm7": "dominant seventh",
+    "mm7": "minor seventh",
+    "MM7": "major seventh",
+    "dd7": "diminished seventh",
+    "dm7": "half-diminished seventh",
+    "mM7": "minor-major seventh",
+    "It+6": "Italian sixth",
+    "Fr+6": "French sixth",
+    "Ger+6": "German sixth",
+}
+POSITIONS = {
+    "": "root position",
+    "6": "first inversion",
+    "64": "second inversion",
+    "7": "root position",
+    "65": "first inversion",
+    "43": "second inversion",
+    "42": "third inversion",
+}
 
 
 def key_name(key):
@@ -84,12 +102,23 @@ def main():
     texts.mkdir(parents=True, exist_ok=True)
     places = []
     for place in sample:
-        command = ["python3", "tools/inspection/place.py", "--no-engine", work, place["piece"], str(place["time"]),
-                   str(BEFORE), str(AFTER)]
+        command = [
+            "python3",
+            "tools/inspection/place.py",
+            "--no-engine",
+            work,
+            place["piece"],
+            str(place["time"]),
+            str(BEFORE),
+            str(AFTER),
+        ]
         view = subprocess.run(command, check=True, capture_output=True, text=True).stdout
         # An expert's label that begins after the moment analyses music heard after it, which the notes show.
-        kept = [line for line in view.splitlines()
-                if not (ROW.match(line) and float(ROW.match(line).group(1)) > place["time"])]
+        kept = [
+            line
+            for line in view.splitlines()
+            if not (ROW.match(line) and float(ROW.match(line).group(1)) > place["time"])
+        ]
         measure, experts = measure_at(kept, place["time"]), labels_at(kept, place["time"])
         is_chord = place["layer"] == "chord"
         time = round(place["time"], 3)
@@ -101,11 +130,20 @@ def main():
             f"{'chord' if is_chord else 'key'} to judge: {judged}\n\n"
         )
         (texts / f"{place['name']}.txt").write_text(head + "\n".join(marked(kept, place["time"])) + "\n")
-        places.append({"name": place["name"], "piece": place["piece"], "time": time, "measure": measure,
-                       "judging_point": time + AFTER, "experts": experts,
-                       ("chord" if is_chord else "key"): judged})
+        places.append(
+            {
+                "name": place["name"],
+                "piece": place["piece"],
+                "time": time,
+                "measure": measure,
+                "judging_point": time + AFTER,
+                "experts": experts,
+                ("chord" if is_chord else "key"): judged,
+            }
+        )
     pathlib.Path(sys.argv[4]).write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
     print(len(places), "places")
 
 
-main()
+if __name__ == "__main__":
+    main()

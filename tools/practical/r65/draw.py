@@ -21,8 +21,15 @@ import pathlib
 import random
 import sys
 
-PER_GROUP = {"parallel_minor": 12, "parallel_major": 12, "near_before": 12, "near_since": 14,
-             "pivot_before": 12, "pivot_since": 14, "figure": 20}
+PER_GROUP = {
+    "parallel_minor": 12,
+    "parallel_major": 12,
+    "near_before": 12,
+    "near_since": 14,
+    "pivot_before": 12,
+    "pivot_since": 14,
+    "figure": 20,
+}
 SMALL = {"tune-keyboard_other", "tune-variations_and_grounds"}
 VARIANTS = ("p0", "p1", "p2", "p2b", "p3", "p3b", "p4")
 
@@ -38,8 +45,14 @@ def added(base, variant, layer):
         before = {o["name"] for o in base.get(at, {}).get(layer, [])}
         for offer in row[layer]:
             if offer["name"] not in before:
-                rows.append({**{k: v for k, v in row.items() if k not in ("keys", "chords")},
-                             "judged": offer["name"], "verdict": offer["verdict"], "layer": layer[:-1]})
+                rows.append(
+                    {
+                        **{k: v for k, v in row.items() if k not in ("keys", "chords")},
+                        "judged": offer["name"],
+                        "verdict": offer["verdict"],
+                        "layer": layer[:-1],
+                    }
+                )
     return rows
 
 
@@ -68,7 +81,7 @@ def main():
     folder = pathlib.Path(sys.argv[1])
     seed = int(sys.argv[3]) if len(sys.argv) > 3 else 65
     layers = {v: load(folder / f"layers-{v}.jsonl") for v in VARIANTS}
-    manifest = json.load(open("data/manifest.json"))
+    manifest = json.loads(pathlib.Path("data/manifest.json").read_text())
     collection = {p["id"]: next((s for s in p["sets"] if s.startswith("tune-")), None) for p in manifest}
     rng = random.Random(seed)
     used, sample = set(), []
@@ -108,7 +121,7 @@ def main():
         else:
             keys += 1
             place["name"] = f"K{keys:03d}"
-    json.dump(sample, open(sys.argv[2], "w"), indent=1, ensure_ascii=False)
+    pathlib.Path(sys.argv[2]).write_text(json.dumps(sample, indent=1, ensure_ascii=False))
     print(len(sample), "places")
 
 

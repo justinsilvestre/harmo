@@ -11,7 +11,9 @@ import sys
 
 d = sys.argv[1]
 s = {x["name"]: x for x in json.loads(pathlib.Path(f"{d}/sample.json").read_text())}
-judges = [{x["name"]: x for x in json.loads(pathlib.Path(f"{d}/verdicts/{j}.json").read_text())} for j in "AB"]
+judges = [
+    {x["name"]: x for x in json.loads(pathlib.Path(f"{d}/verdicts/{j}.json").read_text())} for j in "AB"
+]
 by_kind = collections.defaultdict(collections.Counter)
 key, options = collections.Counter(), collections.defaultdict(collections.Counter)
 for n, x in s.items():
@@ -28,5 +30,11 @@ for kind, counts in by_kind.items():
 print("key", dict(key))
 for bench, counts in options.items():
     print("options the bench calls", bench, "judged plausible alone:", dict(counts))
-print("agree", sum(judges[0][n]["verdict"] == judges[1][n]["verdict"] for n in s), "of", len(s),
-      "key", sum(judges[0][n]["key_verdict"] == judges[1][n]["key_verdict"] for n in s))
+print(
+    "agree",
+    sum(judges[0][n]["verdict"] == judges[1][n]["verdict"] for n in s),
+    "of",
+    len(s),
+    "key",
+    sum(judges[0][n]["key_verdict"] == judges[1][n]["key_verdict"] for n in s),
+)

@@ -14,13 +14,14 @@ usage: python3 tools/practical/key_verdicts/draw.py BEFORE.jsonl AFTER.jsonl OUT
 
 import collections
 import json
+import pathlib
 import random
 import sys
 
 
 def load(path):
     rows = {}
-    for line in open(path):
+    for line in pathlib.Path(path).read_text().splitlines():
         row = json.loads(line)
         rows[(row["piece"], round(row["time"], 4))] = row
     return rows
@@ -31,10 +32,10 @@ def main():
     causes = {}
     if "--causes" in args:
         at = args.index("--causes")
-        for line in open(args[at + 1]):
+        for line in pathlib.Path(args[at + 1]).read_text().splitlines():
             piece, time, key, cause = line.rstrip("\n").split("\t")
             causes[(piece, round(float(time), 4), key)] = cause
-        del args[at:at + 2]
+        del args[at : at + 2]
     before, after, out, seed = load(args[0]), load(args[1]), args[2], int(args[3])
     counts = {group: int(n) for group, n in (arg.split("=") for arg in args[4:])}
     groups, frames = collections.defaultdict(list), collections.Counter()
@@ -58,8 +59,16 @@ def main():
             if row["piece"] in pieces:
                 continue
             pieces.add(row["piece"])
-            drawn.append({"piece": row["piece"], "time": row["time"], "frame": row["first_frame"],
-                          "layer": "key", "judged": name, "group": group})
+            drawn.append(
+                {
+                    "piece": row["piece"],
+                    "time": row["time"],
+                    "frame": row["first_frame"],
+                    "layer": "key",
+                    "judged": name,
+                    "group": group,
+                }
+            )
         places += drawn
     rng.shuffle(places)
     for index, place in enumerate(places):

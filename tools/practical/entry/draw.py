@@ -19,7 +19,7 @@ import random
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "r68"))
-from draw import draw, rows_of, summary  # noqa: E402
+from draw import draw, rows_of, summary
 
 ACCEPTABLE = {"right", "written differently", "defensible"}
 

@@ -31,8 +31,11 @@ def frames(run):
         for entry in lists["runs"]:
             span, offers = entry.split(" ", 1)
             first, length = map(int, span.split("+"))
-            offered = [] if offers == "-" else [
-                (lists["readings"][int(o[:-3])].split("|")[0], o[-3]) for o in offers.split(",")]
+            offered = (
+                []
+                if offers == "-"
+                else [(lists["readings"][int(o[:-3])].split("|")[0], o[-3]) for o in offers.split(",")]
+            )
             for frame in range(first, first + length):
                 at[frame] = offered
     return pieces
@@ -69,8 +72,18 @@ def main():
                 continue
             drawn.append(piece)
             frame, rank, reading, verdicts = rng.choice(pieces[piece])
-            places.append({"piece": piece, "time": frame * FRAME, "frame": frame, "rank": rank, "layer": "chord",
-                           "judged": reading, "group": group, "verdicts": verdicts})
+            places.append(
+                {
+                    "piece": piece,
+                    "time": frame * FRAME,
+                    "frame": frame,
+                    "rank": rank,
+                    "layer": "chord",
+                    "judged": reading,
+                    "group": group,
+                    "verdicts": verdicts,
+                }
+            )
     rng.shuffle(places)
     for index, place in enumerate(places):
         place["name"] = f"T{index + 1:02}"

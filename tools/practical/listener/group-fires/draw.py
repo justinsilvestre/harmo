@@ -23,10 +23,10 @@ def main():
     err, work, out, seed = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]), int(sys.argv[4])
     count = int(sys.argv[5]) if len(sys.argv) > 5 else 20
     sides = collections.defaultdict(list)
-    for line in open(err):
+    for line in pathlib.Path(err).read_text().splitlines():
         if not line.startswith("PHRASEDIFF"):
             continue
-        _, piece, slice_, time, _, new, old, near, cadences = line.rstrip("\n").split("\t")
+        _, piece, _slice, time, _, new, _old, near, cadences = line.rstrip("\n").split("\t")
         side = "added" if new == "true" else "dropped"
         sides[side].append({"piece": piece, "time": float(time), "cadences": cadences, "near": near})
     print({side: len(rows) for side, rows in sides.items()}, file=sys.stderr)
@@ -49,11 +49,21 @@ def main():
     places = []
     for index, place in enumerate(drawn, 1):
         name = f"P{index:03d}"
-        command = ["python3", "tools/inspection/place.py", "--no-engine", work, place["piece"], str(place["time"]),
-                   "12", "8"]
+        command = [
+            "python3",
+            "tools/inspection/place.py",
+            "--no-engine",
+            work,
+            place["piece"],
+            str(place["time"]),
+            "12",
+            "8",
+        ]
         view = subprocess.run(command, check=True, capture_output=True, text=True).stdout
-        head = (f"{name}: {place['piece']}, time {place['time']} (quarter notes from the start)\n"
-                f"moment to judge: time {place['time']}; the music is heard to time {place['time'] + 8}\n\n")
+        head = (
+            f"{name}: {place['piece']}, time {place['time']} (quarter notes from the start)\n"
+            f"moment to judge: time {place['time']}; the music is heard to time {place['time'] + 8}\n\n"
+        )
         (out / "text" / f"{name}.txt").write_text(head + view)
         places.append({"name": name, **place})
     (out / "sample.json").write_text(json.dumps(places, indent=1))

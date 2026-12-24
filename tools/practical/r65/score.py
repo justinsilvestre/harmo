@@ -13,7 +13,15 @@ import pathlib
 import sys
 
 VERDICTS = ("plausible", "doubtful", "wrong")
-GROUPS = ("parallel_minor", "parallel_major", "near_before", "near_since", "pivot_before", "pivot_since", "figure")
+GROUPS = (
+    "parallel_minor",
+    "parallel_major",
+    "near_before",
+    "near_since",
+    "pivot_before",
+    "pivot_since",
+    "figure",
+)
 BENCH = ("right", "written differently", "defensible", "unexplained")
 
 
@@ -24,12 +32,15 @@ def tally(title, names, judged):
     count = collections.Counter(votes)
     pairs = [tuple(v["verdict"] for v in judged[n]) for n in names if len(judged[n]) == 2]
     agree = sum(a == b for a, b in pairs)
-    print(f"{title:36} places {len(names):2}  " + "  ".join(f"{k} {count[k]:2}" for k in VERDICTS)
-          + f"  agree {agree}/{len(pairs)}")
+    print(
+        f"{title:36} places {len(names):2}  "
+        + "  ".join(f"{k} {count[k]:2}" for k in VERDICTS)
+        + f"  agree {agree}/{len(pairs)}"
+    )
 
 
 def main():
-    sample = {p["name"]: p for p in json.load(open(sys.argv[1]))}
+    sample = {p["name"]: p for p in json.loads(pathlib.Path(sys.argv[1]).read_text())}
     judged = collections.defaultdict(list)
     for path in sorted(pathlib.Path(sys.argv[2]).glob("*.json")):
         for v in json.loads(path.read_text()):
@@ -46,8 +57,10 @@ def main():
     for n, p in sorted(sample.items()):
         if any(v["verdict"] == "wrong" for v in judged[n]):
             verdicts = "/".join(v["verdict"][0] for v in judged[n])
-            print(f"  {n} {p['group']:14} bench {p['verdict']:12} {verdicts}  {p['piece']} m{p['place'].split('.')[0]}"
-                  f"  {p['judged']} against {' | '.join(p['experts'])}")
+            print(
+                f"  {n} {p['group']:14} bench {p['verdict']:12} {verdicts}  {p['piece']} m{p['place'].split('.')[0]}"
+                f"  {p['judged']} against {' | '.join(p['experts'])}"
+            )
             for v in judged[n]:
                 print(f"      - {v['reason']}")
 

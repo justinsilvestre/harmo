@@ -10,10 +10,11 @@ do state a chord.
 
 import csv
 import json
+import pathlib
 import random
 import sys
 
-rows = list(csv.DictReader(open(sys.argv[1]), delimiter="\t"))
+rows = list(csv.DictReader(pathlib.Path(sys.argv[1]).read_text().splitlines(), delimiter="\t"))
 rng = random.Random(60)
 
 
@@ -54,6 +55,6 @@ places = (
 rng.shuffle(places)
 for i, p in enumerate(places):
     p["name"] = f"T{i + 1:03d}"
-json.dump(places, open(sys.argv[2], "w"), indent=1)
+pathlib.Path(sys.argv[2]).write_text(json.dumps(places, indent=1))
 for p in places:
     print(p["name"], p["stratum"][:14], p["piece"][-34:], p["time"], p["experts"], "|", p["offered"][:60])

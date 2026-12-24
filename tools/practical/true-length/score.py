@@ -25,7 +25,9 @@ def main():
     print(f"{'group':<32}" + "".join(f"{v:>21}" for v in VERDICTS) + f"{'places agreed':>15}")
     for group, found in sorted(counts.items()):
         places = sum(1 for name in judged if sample[name] == group)
-        print(f"{group:<32}" + "".join(f"{found[v]:>21}" for v in VERDICTS) + f"{agreed[group]:>9} of {places}")
+        print(
+            f"{group:<32}" + "".join(f"{found[v]:>21}" for v in VERDICTS) + f"{agreed[group]:>9} of {places}"
+        )
 
 
 main()

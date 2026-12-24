@@ -47,7 +47,9 @@ def main():
         print(f"{group}: {sum(end - start for _, _, start, end, _, _ in stretches)} frames")
     rng = random.Random(seed)
     places = []
-    sizes = {group: sum(end - start for _, _, start, end, _, _ in stretches) for group, stretches in groups.items()}
+    sizes = {
+        group: sum(end - start for _, _, start, end, _, _ in stretches) for group, stretches in groups.items()
+    }
     only = sys.argv[6] if len(sys.argv) > 6 else None
     for group in sorted(group for group, size in sizes.items() if size >= MINIMUM and only in (None, group)):
         stretches, drawn, pieces = groups[group], [], set()
@@ -58,8 +60,19 @@ def main():
                 continue
             pieces.add(piece)
             frame = rng.randrange(start, end)
-            drawn.append({"piece": piece, "time": frame * FRAME, "frame": frame, "rank": rank, "layer": "chord",
-                          "judged": old[2], "group": group, "before": list(old[3:]), "after": list(new[3:])})
+            drawn.append(
+                {
+                    "piece": piece,
+                    "time": frame * FRAME,
+                    "frame": frame,
+                    "rank": rank,
+                    "layer": "chord",
+                    "judged": old[2],
+                    "group": group,
+                    "before": list(old[3:]),
+                    "after": list(new[3:]),
+                }
+            )
         places += drawn
     rng.shuffle(places)
     for index, place in enumerate(places):

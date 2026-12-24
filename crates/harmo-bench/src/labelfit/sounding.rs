@@ -26,7 +26,7 @@ pub struct Fit {
 impl Fit {
     /// Returns the share of the sounding time that belongs to chord tones, or `None` when nothing sounds.
     pub fn share(self) -> Option<f64> {
-        (self.total > 1e-9).then(|| self.chord_tones / self.total)
+        (self.total > 1e-9).then_some(self.chord_tones / self.total)
     }
 }
 
