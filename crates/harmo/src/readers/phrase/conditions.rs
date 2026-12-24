@@ -1,29 +1,27 @@
-//! Whether a reading offered ends a phrase at a moment, by conditions alone, in the search that holds a listener
-//! state (docs/design/listener-state.md, "Phrase endings"). Nothing here weighs or compares.
+//! Whether a phrase ends at a moment, by conditions alone, in the search that holds a listener state
+//! (docs/design/listener-state.md, "Phrase endings"). Nothing here weighs or compares.
 //!
-//! A phrase ending is in play at a cadence or at a gap, and is settled when the next group is heard to begin
-//! (`rules::key::group_boundary::begins_group`). Whether a group so ended is a phrase or a subphrase is open, since
-//! "what sounds like a phrase to one listener might be a subphrase to another listener" (Kostka, Payne and Almén
-//! 2023, p. 151), and so is whether a phrase must end with a cadence (Caplin 2024, p. 17, note 27): every ending in
-//! play that the notes do not contradict is offered.
+//! Whether a group that ends is a phrase or a subphrase is open, since "what sounds like a phrase to one listener might be a
+//! subphrase to another listener" (Kostka, Payne and Almén 2023, p. 151), and so is whether a phrase must end with a cadence
+//! (Caplin 2024, p. 17, note 27). An ending is offered in two places:
 //!
-//! - **At a cadence:** "the cadence would usually be the final event in the group" (Caplin 2024, p. 16), and "a
-//!   significant grouping discontinuity must be manifest for us not to hear a PAC" (p. 211). So a cadence ends a
-//!   phrase where it arrives, unless a new group begins on its arrival, which groups forward instead (p. 169).
-//!   Where no gap follows, whether it ends a phrase or only a subphrase, or extends the phrase (Kostka, Payne and
-//!   Almén 2023, pp. 147, 151), stays open.
-//! - **The half cadence on the dominant of an authentic cadence:** a half cadence "must be experienced as the
-//!   final event of a larger group", and "the subsequent event is heard to initiate a new group" (Caplin 2024,
-//!   p. 102). So the dominant ends a phrase as a half cadence only where a new group begins on the tonic after it.
-//! - **At a gap:** the last onset before a new group begins ends the group (Temperley 2001, p. 68), and the last
-//!   onset of the piece ends a phrase (p. 71). Where that onset falls within the final harmony of a cadence ending
-//!   there, the ending is the cadence's: the arrival is "where the final harmony of the cadential progression first
-//!   appears", and the melody often closes "somewhat after" it (Caplin 2024, p. 31).
+//! - **At a perfect cadence that the notes bear out** (`readers::cadence::borne_out`): "the cadence would usually be the final
+//!   event in the group" (Caplin 2024, p. 16), and "a significant grouping discontinuity must be manifest for us not to hear a
+//!   PAC" (p. 211). So it ends a phrase where it arrives, unless it follows a silence or a fermata: the tonic then groups
+//!   forward (p. 169).
+//! - **Where the music stops:** on the last onset before all the voices fall silent or a fermata ends, when the next onset
+//!   begins a new group (Temperley 2001, p. 68; `rules::key::group_boundary::begins_group`), and on the last onset of the piece
+//!   (p. 71).
+//!
+//! No other cadence ends a phrase by itself, since "harmonies alone do not determine where cadences occur" (Burstein and
+//! Straus 2016, p. 114). An imperfect cadence often comes in the middle of a phrase. A dominant ends one as a half cadence only
+//! where "the subsequent event is heard to initiate a new group" (Caplin 2024, p. 102), and the only sign of that read here is
+//! that the music stops.
 
-use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::Analysis;
 use crate::heard::Heard;
-use crate::readers::cadence::Cadence;
+use crate::readers::cadence::CadenceKind;
+use crate::readers::cadence::borne_out::{borne_out, follows_break};
 use crate::readers::cadence::judgment::Judgment;
 use crate::readers::cadence::reader::{judgments_heard, judgments_top};
 use crate::rules::key::group_boundary::begins_group;
@@ -33,92 +31,70 @@ use crate::score::slicing::Slice;
 const LOOK_AHEAD: f64 = 2.0;
 const EPSILON: f64 = 1e-6;
 
-/// A cadence that a reading hears, as the phrase endings read it.
-#[derive(Clone, Copy, Debug)]
-pub struct HeardCadence {
-    pub cadence: Cadence,
-    /// For a half cadence heard in place of an authentic cadence, the slice of that cadence's tonic, on which a new
-    /// group must begin.
-    pub tonic: Option<usize>,
-}
-
-/// The cadence of a judgment and the half cadence it may be heard to make in its place, each as the phrase endings
-/// read it.
-pub fn heard_cadences(judgment: &Judgment) -> impl Iterator<Item = HeardCadence> + '_ {
-    let cadence = judgment.cadence();
-    let alternatives = judgment
-        .alternatives
-        .iter()
-        .map(move |alternative| HeardCadence { cadence: alternative.cadence(), tonic: Some(cadence.slice) });
-    std::iter::once(HeardCadence { cadence, tonic: None }).chain(alternatives)
-}
-
-/// Returns whether the reading of `hypothesis` ends a phrase at the moment heard, from its cadences judged on
-/// `lag` quarter notes after their arrival.
-pub fn hears_phrase_end(heard: &Heard, hypothesis: KeyHypothesisId, lag: f64) -> bool {
-    let slices = heard.slices();
-    let is_judged = |judgment: &&Judgment| {
-        heard.is_over() || heard.end() > slices[judgment.cadence().slice].start + lag + EPSILON
-    };
-    let judgments = judgments_heard(heard, hypothesis, lag);
-    let cadences: Vec<HeardCadence> = judgments.iter().filter(is_judged).flat_map(heard_cadences).collect();
-    ends_phrase_now(heard, hypothesis, &cadences)
-}
-
 /// Returns the slices at which the reading held after each moment ends a phrase, each moment heard as given:
-/// "the reading held" is the first in the order the states are kept, which names no preference.
+/// "the reading held" is the first in the order the states are kept, which names no preference. Its cadences are judged on
+/// `lag` quarter notes after their arrival.
 pub fn ending_slices_now<'a>(moments: impl Iterator<Item = Heard<'a>>, lag: f64) -> Vec<usize> {
-    let ends = |heard: &Heard| heard.held_after(heard.now()).is_some_and(|h| hears_phrase_end(heard, h, lag));
+    let ends = |heard: &Heard| {
+        let slices = heard.slices();
+        let is_judged = |slice: usize| heard.is_over() || heard.end() > slices[slice].start + lag + EPSILON;
+        let Some(hypothesis) = heard.held_after(heard.now()) else { return false };
+        let judgments = judgments_heard(heard, hypothesis, lag);
+        let judged = judgments.iter().filter(|judgment| is_judged(judgment.cadence().slice));
+        ends_phrase(heard, arrives_perfectly(slices, judged, heard.now()))
+    };
     moments.filter(|heard| ends(heard)).map(|heard| heard.now()).collect()
 }
 
 /// Returns the slices at which the reading ranked first at the end ends a phrase, with the whole piece heard: the
 /// first reading in the order the states are kept, which names no preference.
 pub fn ending_slices_top(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<usize> {
-    let Some(&hypothesis) = analysis.settled.first() else { return vec![] };
+    if analysis.settled.is_empty() {
+        return vec![];
+    }
     let judgments = judgments_top(analysis, slices, lag);
-    let cadences: Vec<HeardCadence> = judgments.iter().flat_map(heard_cadences).collect();
     let last = slices.len().saturating_sub(1);
-    let ends =
-        |&now: &usize| ends_phrase_now(&Heard::through(analysis, slices, now, last), hypothesis, &cadences);
+    let ends = |&now: &usize| {
+        let heard = Heard::through(analysis, slices, now, last);
+        ends_phrase(&heard, arrives_perfectly(slices, judgments.iter(), now))
+    };
     (0..slices.len()).filter(ends).collect()
 }
 
-/// Returns whether the reading of `hypothesis`, whose cadences heard are `cadences`, ends a phrase at the moment.
-pub fn ends_phrase_now(heard: &Heard, hypothesis: KeyHypothesisId, cadences: &[HeardCadence]) -> bool {
-    let now = heard.now();
-    let endings: Vec<usize> =
-        cadences.iter().filter(|c| ends_at_cadence(heard, c)).map(|c| c.cadence.slice).collect();
-    if endings.contains(&now) {
-        return true;
-    }
-    let chord_start = heard.segment_covering(hypothesis, now).map_or(now, |segment| segment.slices.0);
-    let is_cadences = endings.iter().any(|&arrival| chord_start <= arrival && arrival < now);
-    ends_group(heard, now) && !is_cadences
+/// Returns whether one of the cadences judged is perfect and arrives at slice `now` by the notes.
+fn arrives_perfectly<'j>(
+    slices: &[Slice],
+    judgments: impl Iterator<Item = &'j Judgment>,
+    now: usize,
+) -> bool {
+    let near = judgments.map(Judgment::cadence).filter(|c| c.kind == CadenceKind::Pac && c.slice >= now);
+    near.take(1).any(|c| borne_out(slices, c.slice, (c.kind, c.key)).is_ok_and(|slice| slice == now))
 }
 
-/// Reports whether a cadence heard ends a phrase where it arrives.
-pub fn ends_at_cadence(heard: &Heard, heard_cadence: &HeardCadence) -> bool {
-    match heard_cadence.tonic {
-        Some(tonic) => group_heard_to_begin(heard, tonic),
-        None => !group_heard_to_begin(heard, heard_cadence.cadence.slice),
-    }
+/// Returns whether a reading ends a phrase at the moment, given whether a perfect cadence that it hears, and that the notes
+/// bear out, arrives there.
+pub fn ends_phrase(heard: &Heard, has_perfect_cadence: bool) -> bool {
+    has_perfect_cadence && !follows_break(heard.slices(), heard.now()) || stops(heard, heard.now())
 }
 
-/// Reports whether `at` is the last onset before a new group is heard to begin, or the last onset of the piece.
-fn ends_group(heard: &Heard, at: usize) -> bool {
+/// Reports whether `at` is the last onset before all the voices fall silent or a fermata ends and a new group begins, or the
+/// last onset of the piece.
+fn stops(heard: &Heard, at: usize) -> bool {
     let slices = heard.slices();
     if !has_onset(heard, at) {
         return false;
     }
     match (at + 1..slices.len()).find(|&next| has_onset(heard, next)) {
-        Some(next) => group_heard_to_begin(heard, next),
+        Some(next) => {
+            let is_break = |slice: usize| follows_break(slices, slice);
+            group_heard_to_begin(heard, next) && (at + 1..=next).any(is_break)
+        }
         None => heard.is_over(),
     }
 }
 
 /// Reports whether a new group begins at `at`, once the music heard reaches as far past it as that is judged.
-fn group_heard_to_begin(heard: &Heard, at: usize) -> bool {
+pub fn group_heard_to_begin(heard: &Heard, at: usize) -> bool {
     let slices = heard.slices();
     let is_judged =
         heard.is_over() || slices.get(at).is_some_and(|s| s.start + LOOK_AHEAD <= heard.end() + EPSILON);
