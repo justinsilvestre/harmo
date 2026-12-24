@@ -1,7 +1,8 @@
-use harmo::engine::model::KeyHypothesisId;
-use harmo::offers::offered::closure::OfferedHearing;
-use harmo::readers::cadence::Cadence;
-use harmo::readers::cadence::CadenceKind;
+use harmo::engine::bass::Bass;
+use harmo::engine::model::{ChordSegment, Function, KeyHypothesisId, KeySegment};
+use harmo::offers::offered::closure::{OfferedCadence, OfferedHearing};
+use harmo::readers::cadence::judgment::{Judgment, Role};
+use harmo::readers::cadence::{Cadence, CadenceKind};
 use harmo::score::slicing::Slice;
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::{Key, Mode};
@@ -28,15 +29,25 @@ fn slices(count: usize) -> Vec<Slice> {
 fn hearing(cadence: Option<(usize, CadenceKind)>, ends_phrase: bool) -> OfferedHearing {
     let key = Key::new(0, Mode::Major);
     let label = Label::new(key, None, Chord::new(0, Quality::Major), 0);
-    let cadence = cadence.map(|(slice, kind)| Cadence { slice, kind, key });
-    OfferedHearing {
-        hypothesis: KeyHypothesisId::new(0),
-        label,
-        cadence,
-        alternatives: vec![],
-        ends_phrase,
-        cadences: vec![],
-    }
+    let heard = |slice: usize| {
+        let (function, start) = (Function::diatonic(key), slice as u32);
+        let chord = ChordSegment {
+            chord: label.chord(),
+            start,
+            duration: 4.0,
+            members_heard: 0,
+            bass: Bass::default(),
+            held_bass: None,
+            listening: Default::default(),
+        };
+        KeySegment { heard: chord, function }
+    };
+    let judged = |(slice, kind)| OfferedCadence {
+        cadence: Cadence { slice, kind, key },
+        judgment: Judgment::new(kind, key, &[(Role::Arrival, Some(&heard(slice)))]),
+    };
+    let cadences = cadence.map(judged).into_iter().collect();
+    OfferedHearing { hypothesis: KeyHypothesisId::new(0), label, cadences, ends_phrase }
 }
 
 fn labels(cadences: &[(f64, CadenceKind)]) -> CadenceLabels {
@@ -102,18 +113,4 @@ fn a_phrase_ending_that_an_alternative_hears_offers_the_label() {
     let at_label = vec![hearing(None, false), hearing(None, true)];
     let phrases = counted(&[vec![], vec![], at_label, vec![]]).phrases.unwrap();
     assert_eq!((phrases.labels_offered, phrases.offered), (1, 1));
-}
-
-#[test]
-fn a_half_cadence_that_a_reading_may_be_heard_to_make_in_place_of_a_later_one_is_offered() {
-    let key = Key::new(0, Mode::Major);
-    let half = Cadence { slice: 2, kind: CadenceKind::Half, key };
-    let at_label = vec![OfferedHearing { alternatives: vec![half], ..hearing(None, false) }];
-    let closure = count_offered(
-        &[vec![], vec![], at_label, vec![]],
-        &slices(4),
-        Some(&labels(&[(8.0, CadenceKind::Half)])),
-        None,
-    );
-    assert_eq!(closure.by_type[CadenceKind::Half as usize].labels_offered, 1);
 }

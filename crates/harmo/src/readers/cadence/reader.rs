@@ -223,7 +223,7 @@ fn recent_segments(heard: &Heard, last: KeyHypothesisId, replaced: &[Range<usize
 }
 
 /// Returns whether the segment prolongs the dominant of its own key (see `prolongs_dominant`).
-pub(super) fn prolongs_own_dominant(segment: &KeySegment) -> bool {
+pub(crate) fn prolongs_own_dominant(segment: &KeySegment) -> bool {
     prolongs_dominant(segment, segment.function.key)
 }
 
@@ -277,7 +277,7 @@ impl<T: Clone> Goals<T> {
 /// passage then reaches its goal only with the later cadence. A cadence in a later ending follows, as the
 /// listener hears it, the cadences before the first ending, and one that replaces such a cadence leaves it
 /// in place when a cadence of the first ending came after it, since it was heard as a goal before the repeat.
-fn kept_goals<T>(
+pub(super) fn kept_goals<T>(
     cadences: impl Iterator<Item = T>,
     arrival: impl Fn(&T) -> (usize, CadenceKind),
     slices: &[Slice],

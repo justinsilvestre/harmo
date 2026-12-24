@@ -12,7 +12,7 @@ const COMPARED: f64 = 2.0;
 const BARS_BACK: [usize; 4] = [2, 4, 8, 16];
 
 /// The fewest note onsets that can be recognized as a restatement.
-const FEWEST_ONSETS: usize = 3;
+pub(super) const FEWEST_ONSETS: usize = 3;
 
 /// The fewest different pitches that can be recognized as a restatement.
 const FEWEST_PITCHES: usize = 3;
@@ -31,7 +31,7 @@ const AFTER_ENDING: f64 = 4.0;
 const STEPS: f64 = 24.0;
 
 /// A note onset: when it begins after the start of its stretch, in steps, and its pitch.
-type Onset = (i64, i32);
+pub(super) type Onset = (i64, i32);
 
 /// Returns whether a restatement begins at slice `at`: the music from there restates the music that began
 /// a phrase length earlier (2, 4, 8 or 16 bars before, at the same point in the bar) or the opening of the
@@ -95,7 +95,7 @@ fn measure_start(slices: &[Slice], measure: usize) -> Option<f64> {
 }
 
 /// Returns the notes that begin within `length` quarter notes of `start`, in order.
-fn onsets(slices: &[Slice], start: f64, length: f64) -> Vec<Onset> {
+pub(super) fn onsets(slices: &[Slice], start: f64, length: f64) -> Vec<Onset> {
     let first = slices.partition_point(|s| s.start < start - 1e-6);
     let stretch = slices[first..].iter().take_while(|s| s.start < start + length - 1e-6);
     let mut found: Vec<Onset> = stretch

@@ -1,5 +1,6 @@
 //! Score input: MusicXML reading, measures, salami slicing and the lines that notes belong to.
 
+pub mod bass_line;
 pub mod endings;
 pub mod frames;
 pub mod lines;
