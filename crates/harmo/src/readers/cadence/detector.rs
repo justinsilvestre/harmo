@@ -46,13 +46,20 @@ pub struct Moment<'a> {
 
 /// Returns the judgment that the segment opening at the moment completes a cadence, if it does.
 pub fn detect(moment: &Moment) -> Option<Judgment> {
-    judge(moment).ok()
+    judged(moment).ok()
 }
 
 /// Returns the judgment that the segment opening at the moment completes a cadence, or else what the rule
 /// that rejected it found: for an arrival after a cadential dominant, why it is no authentic or deceptive
 /// cadence; for a dominant, why it is no half cadence; for any other chord, that neither applies.
 pub fn judge(moment: &Moment) -> Result<Judgment, Finding> {
+    let (before, arrival) = (&moment.segments[..moment.index], &moment.segments[moment.index]);
+    judged(moment).map_err(|why| why.unwrap_or_else(|| no_candidate(before.last(), arrival)))
+}
+
+/// Judges the moment as `judge` does. Fails with `None` when the chords are no candidate for any cadence, as most are not,
+/// so that what is found of them is put in words only where it is asked for.
+fn judged(moment: &Moment) -> Result<Judgment, Option<Finding>> {
     let arrival = &moment.segments[moment.index];
     let before = &moment.segments[..moment.index];
     let authentic = authentic_or_deceptive(moment, arrival, before);
@@ -61,8 +68,8 @@ pub fn judge(moment: &Moment) -> Result<Judgment, Finding> {
     }
     match (authentic, half(moment, arrival, before)) {
         (_, Ok(judgment)) => Ok(judgment),
-        (Err(Some(why)), _) | (Err(None), Err(Some(why))) => Err(why),
-        _ => Err(no_candidate(before.last(), arrival)),
+        (Err(Some(why)), _) => Err(Some(why)),
+        (_, Err(why)) => Err(why),
     }
 }
 

@@ -6,14 +6,16 @@ use crate::engine::search::listener::trace::BassHeard;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::{MomentNotes, chord_span, is_under_a_line};
-use crate::offers::offer::common_chord::named_in;
+use crate::offers::offer::common_chord::{PIVOT_WINDOW, named_in};
 use crate::rules::chord::condition::stray::{Stray, Why, stray_note, unresolved_notes};
 use crate::rules::chord::sounding;
 use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
 use crate::theory::diatonic::is_diatonic;
+use crate::theory::key::Key;
 use crate::theory::label::Label;
 use chord_bass::Basses;
+use futures::Turns;
 pub use futures::{ChordEnd, Futures};
 pub use shared::SharedPools;
 use std::rc::Rc;
@@ -244,7 +246,9 @@ pub struct OfferPool {
     /// The reading that each of `hypotheses`, in the same order, gives the moment.
     pub readings: Vec<Option<Label>>,
     /// The futures of every history of the pool (`futures`), for the pool of the states at the moment.
-    futures: Option<Futures>,
+    futures: Option<Arc<Futures>>,
+    /// The keys that the futures turn to soon after the moment (`turns`), as found so far.
+    turns: Turns,
     /// With futures: for each history of the pool, the members of its chord at the moment heard
     /// along each future that the notes bear out (`leave_out_pasts_sharpened`).
     members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>>,
@@ -258,11 +262,12 @@ pub struct OfferPool {
 }
 
 impl OfferPool {
-    fn of(hypotheses: Vec<KeyHypothesisId>, futures: Option<Futures>) -> OfferPool {
+    fn of(hypotheses: Vec<KeyHypothesisId>, futures: Option<Arc<Futures>>) -> OfferPool {
         OfferPool {
             hypotheses,
             readings: Vec::new(),
             futures,
+            turns: Turns::default(),
             members: FastHashMap::default(),
             none_borne_out: false,
             extended: FastHashMap::default(),
@@ -322,8 +327,10 @@ impl OfferPool {
     fn states_at_moment(heard: &Heard) -> Option<OfferPool> {
         let held: Vec<KeyHypothesisId> = heard.latest_beam()?.iter().collect();
         held.first()?;
-        let (hypotheses, futures) = Futures::of(heard, &held);
-        let mut pool = OfferPool::of(hypotheses, Some(futures));
+        // At the end of the piece one of the whole piece serves every moment.
+        let from = if heard.is_over() { 0 } else { heard.now() };
+        let futures = heard.shared_pools().futures.get_or_build(heard, || Futures::of(heard, from, &held));
+        let mut pool = OfferPool::of(futures.states_at(heard), Some(futures));
         pool.read(heard);
         Some(pool)
     }
@@ -513,7 +520,7 @@ impl OfferPool {
                 false => {
                     let end = chord_span(heard, (hypothesis, None), &segment).1;
                     let members = segment.heard.members_heard;
-                    let key_in_play = futures.tonics_through(heard, hypothesis).holds(own.key.tonic);
+                    let key_in_play = futures.tonics_through(hypothesis).holds(own.key.tonic);
                     vec![ChordEnd { end, members, label: own, key_in_play }]
                 }
             };
@@ -559,8 +566,16 @@ impl OfferPool {
         self.none_borne_out
     }
 
-    /// The futures of the histories of the pool, if it has them.
-    pub fn futures(&self) -> Option<&Futures> {
-        self.futures.as_ref()
+    /// Whether the pool has futures.
+    pub fn has_futures(&self) -> bool {
+        self.futures.is_some()
+    }
+
+    /// With futures, the keys other than `key` that those of a history of the pool turn to within
+    /// `PIVOT_WINDOW` of the moment (`Futures::turns`).
+    pub fn turns(&self, heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> Vec<Key> {
+        let until = heard.slices()[heard.now()].start + PIVOT_WINDOW;
+        let futures = self.futures.as_ref();
+        futures.map_or(vec![], |futures| futures.turns(heard, (hypothesis, key), until, &self.turns))
     }
 }

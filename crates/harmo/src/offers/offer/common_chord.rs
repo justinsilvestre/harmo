@@ -10,7 +10,7 @@
 
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::offers::offer::pool::Futures;
+use crate::offers::offer::pool::OfferPool;
 use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, QUALITIES};
@@ -61,12 +61,12 @@ pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, L
 /// over every future, nearly every moment has one on which some later chord is applied to a chord of another key.
 pub fn common_chord_readings(
     heard: &Heard,
-    futures: Option<&Futures>,
+    pool: &OfferPool,
     (holder, first): &(KeyHypothesisId, Label),
 ) -> Vec<Label> {
-    let Some(futures) = futures else {
+    if !pool.has_futures() {
         return common_chord_reading(heard, &(*holder, *first)).into_iter().collect();
-    };
+    }
     if first.tonicized.is_some() {
         return Vec::new();
     }
@@ -88,7 +88,7 @@ pub fn common_chord_readings(
         between.push(segment.reading.chord);
     }
     let mut found: Vec<Label> = Vec::new();
-    for key in futures.turns(heard, *holder, first.key, until) {
+    for key in pool.turns(heard, *holder, first.key) {
         let common = is_common(&chord, key) && between.iter().all(|c| is_common(c, key));
         let reading = named_in(first, key);
         if common && !found.contains(&reading) {

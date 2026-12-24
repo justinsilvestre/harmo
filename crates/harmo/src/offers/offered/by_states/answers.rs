@@ -26,7 +26,7 @@ pub fn open_answers(
     (holder, label): (KeyHypothesisId, Label),
 ) -> Vec<(Label, &'static str)> {
     let pivots = match config.common_chord_before_sign {
-        true => common_chord_readings(heard, pool.futures(), &(holder, label)),
+        true => common_chord_readings(heard, pool, &(holder, label)),
         false => Vec::new(),
     };
     let answers = [

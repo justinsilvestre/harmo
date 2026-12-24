@@ -5,10 +5,11 @@
 //! of them be built once for a moment whose readers run together. Keeping every pool of a piece would hold
 //! thousands of hypotheses for every slice and every lag at once.
 
-use super::OfferPool;
+use super::{Futures, OfferPool};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
+use crate::offers::order::SegmentsHeard;
 use crate::offers::told::LikeliestHistories;
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -20,10 +21,46 @@ type PoolKey = (usize, usize, usize, bool, Option<u64>);
 /// How many of the pools built last are kept.
 const KEPT: usize = 8;
 
+/// What decides the music heard: the slices read (by address) and the last slice heard.
+type Music = (usize, usize);
+
+/// What the moments read at the end of the piece all need and none changes, found once and kept with the music it is of.
+pub struct AtTheEnd<T>(Mutex<Option<(Music, Arc<T>)>>);
+
+impl<T> Default for AtTheEnd<T> {
+    fn default() -> AtTheEnd<T> {
+        AtTheEnd(Mutex::new(None))
+    }
+}
+
+impl<T> AtTheEnd<T> {
+    /// Returns what is kept for the music heard, where that is the whole piece, or builds it with `build` and keeps it.
+    /// Before the end it is built for the moment alone.
+    pub fn get_or_build(&self, heard: &Heard, build: impl FnOnce() -> T) -> Arc<T> {
+        if !heard.is_over() {
+            return Arc::new(build());
+        }
+        let (slices, _, last) = heard.identity();
+        let mut kept = self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        match kept.as_ref().filter(|(music, _)| *music == (slices, last)) {
+            Some((_, found)) => Arc::clone(found),
+            None => {
+                let found = Arc::new(build());
+                *kept = Some(((slices, last), Arc::clone(&found)));
+                found
+            }
+        }
+    }
+}
+
 /// The pools built last for an analysis, latest last.
 #[derive(Default)]
 pub struct SharedPools {
     pools: Mutex<VecDeque<(PoolKey, Option<Arc<OfferPool>>)>>,
+    /// The futures of the hypotheses (`Futures::of`).
+    pub(super) futures: AtTheEnd<Futures>,
+    /// The segments of the music, with how likely each key is there (`offers::order::KeyFits`).
+    pub segments: AtTheEnd<SegmentsHeard>,
     /// The earliest slice at which the chord each hypothesis holds began in any history that came to it
     /// (`Futures::earliest_start`), found once for the analysis: it depends on nothing heard after the hypothesis,
     /// so not on the moment or the report point of the pool that asks.

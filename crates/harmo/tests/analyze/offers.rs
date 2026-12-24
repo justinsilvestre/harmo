@@ -5,7 +5,7 @@ use harmo::engine::path::settled_segments;
 use harmo::heard::Heard;
 use harmo::offers::layer::ChordName;
 use harmo::offers::layer::heard::layer_offers_at;
-use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offer::pool::{Futures, OfferPool};
 use harmo::offers::offered::holders::offered_from;
 use harmo::output::analysis::{SegmentOutput, Status};
 use harmo::output::offers::JointOfferOutput;
@@ -95,4 +95,23 @@ fn each_span_offers_once_settled_the_joint_readings_the_bench_judges_for_its_fir
     };
     let actual: Vec<_> = analyzed.output.segments.iter().map(shown).collect();
     assert_eq!(actual, expected);
+}
+
+#[test]
+fn the_futures_of_the_whole_piece_are_those_of_each_moment_read_at_its_end() {
+    let analyzed = analyze_fixture("cadence");
+    let last = analyzed.slices.len() - 1;
+    let at = |now: usize| Heard::through(&analyzed.analysis, &analyzed.slices, now, last);
+    let held: Vec<_> = at(0).latest_beam().expect("a beam at the end").iter().collect();
+    let whole = Futures::of(&at(0), 0, &held);
+    for heard in (0..=last).map(at) {
+        let own = Futures::of(&heard, heard.now(), &held);
+        let states = own.states_at(&heard);
+        assert!(!states.is_empty());
+        assert_eq!(whole.states_at(&heard), states);
+        for state in states {
+            assert_eq!(whole.chord_ends(&heard, state), own.chord_ends(&heard, state));
+            assert_eq!(whole.tonics_through(state), own.tonics_through(state));
+        }
+    }
 }

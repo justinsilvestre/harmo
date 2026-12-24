@@ -1505,16 +1505,21 @@ pub struct KeyFits {
 impl KeyFits {
     pub fn of(heard: &Heard) -> KeyFits {
         crate::engine::unscored::touched("key fit");
-        KeyFits::of_slices(heard.slices(), heard.now(), phrase_end(heard))
+        let slices = heard.slices();
+        let segments = heard.shared_pools().segments.get_or_build(heard, || SegmentsHeard::of(slices));
+        KeyFits::at(slices, &segments, (heard.now(), phrase_end(heard)))
     }
 
-    /// The fits given the slices heard, the moment's slice being `now` and the last of its phrase `end`.
+    #[cfg(test)]
     fn of_slices(slices: &[Slice], now: usize, end: usize) -> KeyFits {
-        let chords = chords::heard(slices);
-        let segments = segments_of(slices, &chords);
-        let at = segments.partition_point(|(first, _)| *first <= now) - 1;
-        let segments: Vec<Segment> = segments.into_iter().map(|(_, segment)| segment).collect();
-        let mut keys = KeyFits::of_segments(&segments, at);
+        KeyFits::at(slices, &SegmentsHeard::of(slices), (now, end))
+    }
+
+    /// The fits given the slices heard and their segments, the moment's slice being `now` and the last of its phrase `end`.
+    fn at(slices: &[Slice], heard: &SegmentsHeard, (now, end): (usize, usize)) -> KeyFits {
+        let SegmentsHeard { chords, firsts, segments, likelihoods } = heard;
+        let at = firsts.partition_point(|first| *first <= now) - 1;
+        let mut keys = KeyFits::at_segment(segments, likelihoods, at);
         if keys.chords.is_empty() {
             let last = segments[..at].iter().rev().find_map(|s| s.chords.last()).copied();
             keys.chords = last.filter(|&chord| segments[at].is_within(chord)).into_iter().collect();
@@ -1523,32 +1528,17 @@ impl KeyFits {
         keys.closed_in = closes.last();
         keys.closed = closes::displaced(&closes, &keys.fits);
         let is_before = |a: usize, b: usize| keys.compare(a, b).is_lt();
-        keys.resolving = resolution::resolving(slices, (now, end), &chords, is_before);
+        keys.resolving = resolution::resolving(slices, (now, end), chords, is_before);
         keys
     }
 
-    /// The fits given what is heard in each segment, the moment's segment being `at`.
-    fn of_segments(segments: &[Segment], at: usize) -> KeyFits {
-        let (stay, change) = moves();
-        let step = |before: &[f64; KEYS], here: &[f64; KEYS]| -> [f64; KEYS] {
-            let best = before.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-            std::array::from_fn(|key| here[key] + (before[key] + stay).max(best + change))
-        };
-        let heard: Vec<[f64; KEYS]> = segments.iter().map(generated).collect();
-        let mut forward = heard[0];
-        for here in &heard[1..=at] {
-            forward = step(&forward, here);
-        }
-        // By segment, how likely each key there makes what follows.
-        let mut ahead = vec![[0.0; KEYS]; segments.len()];
-        for index in (1..segments.len()).rev() {
-            let through: [f64; KEYS] = std::array::from_fn(|key| heard[index][key] + ahead[index][key]);
-            ahead[index - 1] = step(&through, &[0.0; KEYS]);
-        }
+    /// The fits given what is heard in each segment and how likely each key makes it, the moment's segment being `at`.
+    fn at_segment(segments: &[Segment], likelihoods: &Likelihoods, at: usize) -> KeyFits {
+        let Likelihoods { heard, forward, ahead } = likelihoods;
         let around = &heard[at.saturating_sub(1)..segments.len().min(at + 2)];
         let opening = |key: usize| heard[0][key] + ahead[0][key];
         KeyFits {
-            fits: std::array::from_fn(|key| forward[key] + ahead[at][key]),
+            fits: std::array::from_fn(|key| forward[at][key] + ahead[at][key]),
             around: std::array::from_fn(|key| around.iter().map(|fits| fits[key]).sum()),
             main: (0..KEYS).max_by(|&a, &b| opening(a).total_cmp(&opening(b))).expect("some keys"),
             closed_in: None,
@@ -1575,6 +1565,57 @@ impl KeyFits {
     /// The place of a key in the order (`compare`): the number of keys that come before it.
     fn rank(&self, key: usize) -> usize {
         (0..KEYS).filter(|&other| self.compare(other, key).is_lt()).count()
+    }
+}
+
+/// The segments of the music heard, with what `KeyFits` reads of them whichever the moment. The moments read at the end of
+/// the piece share one.
+pub struct SegmentsHeard {
+    chords: Vec<HeardChord>,
+    /// The first slice of each segment.
+    firsts: Vec<usize>,
+    segments: Vec<Segment>,
+    likelihoods: Likelihoods,
+}
+
+impl SegmentsHeard {
+    fn of(slices: &[Slice]) -> SegmentsHeard {
+        let chords = chords::heard(slices);
+        let (firsts, segments): (Vec<usize>, Vec<Segment>) = segments_of(slices, &chords).into_iter().unzip();
+        let likelihoods = Likelihoods::of(&segments);
+        SegmentsHeard { chords, firsts, segments, likelihoods }
+    }
+}
+
+/// By segment, how likely each key is, as log probabilities.
+struct Likelihoods {
+    /// How likely the key makes what is heard in the segment.
+    heard: Vec<[f64; KEYS]>,
+    /// How likely the likeliest analysis up to the segment is that puts the key there.
+    forward: Vec<[f64; KEYS]>,
+    /// How likely the key there makes what follows.
+    ahead: Vec<[f64; KEYS]>,
+}
+
+impl Likelihoods {
+    fn of(segments: &[Segment]) -> Likelihoods {
+        let (stay, change) = moves();
+        let step = |before: &[f64; KEYS], here: &[f64; KEYS]| -> [f64; KEYS] {
+            let best = before.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            std::array::from_fn(|key| here[key] + (before[key] + stay).max(best + change))
+        };
+        let heard: Vec<[f64; KEYS]> = segments.iter().map(generated).collect();
+        let mut forward = Vec::with_capacity(heard.len());
+        forward.extend(heard.first());
+        for (before, here) in heard.iter().skip(1).enumerate() {
+            forward.push(step(&forward[before], here));
+        }
+        let mut ahead = vec![[0.0; KEYS]; segments.len()];
+        for index in (1..segments.len()).rev() {
+            let through: [f64; KEYS] = std::array::from_fn(|key| heard[index][key] + ahead[index][key]);
+            ahead[index - 1] = step(&through, &[0.0; KEYS]);
+        }
+        Likelihoods { heard, forward, ahead }
     }
 }
 
@@ -1979,7 +2020,8 @@ mod tests {
     /// The fits where no chord sounds complete, given the pitch classes present in each segment as bit sets.
     fn fits_of_notes(segments: &[u16], at: usize) -> KeyFits {
         let segment = |&present| Segment { present, chords: vec![] };
-        KeyFits::of_segments(&segments.iter().map(segment).collect::<Vec<_>>(), at)
+        let segments: Vec<Segment> = segments.iter().map(segment).collect();
+        KeyFits::at_segment(&segments, &Likelihoods::of(&segments), at)
     }
 
     fn label(root: &str, quality: Quality, bass: &str) -> Label {
