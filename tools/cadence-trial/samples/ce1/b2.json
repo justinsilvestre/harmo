@@ -1,0 +1,377 @@
+[
+ {
+  "name": "Q076",
+  "verdict": "plausible",
+  "reason": "V7-I root position, tonic on top, end of piece"
+ },
+ {
+  "name": "Q077",
+  "verdict": "wrong",
+  "reason": "no root-position dominant; bass moves A-G (leading-tone chord in first inversion)"
+ },
+ {
+  "name": "Q078",
+  "verdict": "plausible",
+  "reason": "A7 to D, leading tone to tonic on top, group closes"
+ },
+ {
+  "name": "Q079",
+  "verdict": "plausible",
+  "reason": "D to G in the bass, A-G on top, closes the group"
+ },
+ {
+  "name": "Q080",
+  "verdict": "wrong",
+  "reason": "C chord is one step of a descending sequence, not a goal"
+ },
+ {
+  "name": "Q081",
+  "verdict": "plausible",
+  "reason": "cadential six-four over A, dominant, then D minor with third on top"
+ },
+ {
+  "name": "Q082",
+  "verdict": "plausible",
+  "reason": "G triad reached after I and then dwelt on as goal"
+ },
+ {
+  "name": "Q083",
+  "verdict": "wrong",
+  "reason": "V7 over a held G pedal inside a cadenza, no arrival"
+ },
+ {
+  "name": "Q084",
+  "verdict": "plausible",
+  "reason": "cadential six-four, V7, I with tonic on top"
+ },
+ {
+  "name": "Q085",
+  "verdict": "plausible",
+  "reason": "iv6 to V with fermata"
+ },
+ {
+  "name": "Q086",
+  "verdict": "wrong",
+  "reason": "V7 over a continuing A pedal, on the way to the tonic"
+ },
+ {
+  "name": "Q087",
+  "verdict": "plausible",
+  "reason": "fermata and silence after the falling leap"
+ },
+ {
+  "name": "Q088",
+  "verdict": "doubtful",
+  "reason": "bass Bb-A onto the dominant, but with seventh and moving straight on to D"
+ },
+ {
+  "name": "Q089",
+  "verdict": "plausible",
+  "reason": "ii-V7-I with G-Ab on top"
+ },
+ {
+  "name": "Q090",
+  "verdict": "doubtful",
+  "reason": "brief Bb7 to Eb, but Eb opens the IV-iv-V7-I progression in Bb"
+ },
+ {
+  "name": "Q091",
+  "verdict": "doubtful",
+  "reason": "F triad reached, but the line and sequence run on, tonicised as F"
+ },
+ {
+  "name": "Q092",
+  "verdict": "plausible",
+  "reason": "tonic to root-position V, closing the group before the opening returns"
+ },
+ {
+  "name": "Q093",
+  "verdict": "plausible",
+  "reason": "V/V to G triad, then silence"
+ },
+ {
+  "name": "Q094",
+  "verdict": "doubtful",
+  "reason": "D major triad reached, but over a held D and running on as V7 of G"
+ },
+ {
+  "name": "Q095",
+  "verdict": "plausible",
+  "reason": "tonicised C arrives strongly and is dwelt on"
+ },
+ {
+  "name": "Q096",
+  "verdict": "plausible",
+  "reason": "long V7 to I with D-Eb on top"
+ },
+ {
+  "name": "Q097",
+  "verdict": "plausible",
+  "reason": "V-I with third on top and fermata"
+ },
+ {
+  "name": "Q098",
+  "verdict": "plausible",
+  "reason": "V7-I arrival in F after a sustained dominant"
+ },
+ {
+  "name": "Q099",
+  "verdict": "plausible",
+  "reason": "repeated V7-I in Bb with tonic on top, closes the section"
+ },
+ {
+  "name": "Q100",
+  "verdict": "wrong",
+  "reason": "Eb harmony over an Ab pedal, not an Ab dominant triad"
+ },
+ {
+  "name": "Q101",
+  "verdict": "doubtful",
+  "reason": "V-I is there, but the phrase closed on V and this starts the next"
+ },
+ {
+  "name": "Q102",
+  "verdict": "wrong",
+  "reason": "passing tonic on the way to the cadence on G"
+ },
+ {
+  "name": "Q103",
+  "verdict": "plausible",
+  "reason": "cadential six-four, V7, I with tonic on top"
+ },
+ {
+  "name": "Q104",
+  "verdict": "wrong",
+  "reason": "A minor throughout, and the E chord arrived earlier"
+ },
+ {
+  "name": "Q105",
+  "verdict": "plausible",
+  "reason": "sustained 4-3 over D, then G with tonic on top"
+ },
+ {
+  "name": "Q106",
+  "verdict": "doubtful",
+  "reason": "D major chord reached by its own V-I, in a D minor setting"
+ },
+ {
+  "name": "Q107",
+  "verdict": "wrong",
+  "reason": "dominant inside the final V-I, running straight into the tonic"
+ },
+ {
+  "name": "Q108",
+  "verdict": "doubtful",
+  "reason": "short motive and rest, but the theme is just starting"
+ },
+ {
+  "name": "Q109",
+  "verdict": "plausible",
+  "reason": "cadential six-four, V7, I with tonic on top"
+ },
+ {
+  "name": "Q110",
+  "verdict": "wrong",
+  "reason": "middle of a rising scale on an offbeat"
+ },
+ {
+  "name": "Q111",
+  "verdict": "doubtful",
+  "reason": "V-i with third on top, but the line keeps climbing in sequence"
+ },
+ {
+  "name": "Q112",
+  "verdict": "plausible",
+  "reason": "ii-V7-i with fermata"
+ },
+ {
+  "name": "Q113",
+  "verdict": "wrong",
+  "reason": "inner-voice note under a held melody note, mid-sequence"
+ },
+ {
+  "name": "Q114",
+  "verdict": "wrong",
+  "reason": "unison run, tonic is a neighbour turn in the figure"
+ },
+ {
+  "name": "Q115",
+  "verdict": "plausible",
+  "reason": "i to long A major triad, group pauses on it"
+ },
+ {
+  "name": "Q116",
+  "verdict": "plausible",
+  "reason": "V7-I in F with tonic on top, followed by rest"
+ },
+ {
+  "name": "Q117",
+  "verdict": "plausible",
+  "reason": "dominant with resolved suspension, under a fermata"
+ },
+ {
+  "name": "Q118",
+  "verdict": "plausible",
+  "reason": "cadential six-four, V7, I in F"
+ },
+ {
+  "name": "Q119",
+  "verdict": "plausible",
+  "reason": "cadential six-four, V7, I with G-F on top"
+ },
+ {
+  "name": "Q120",
+  "verdict": "plausible",
+  "reason": "V with resolved suspension, under a fermata"
+ },
+ {
+  "name": "Q121",
+  "verdict": "plausible",
+  "reason": "long dominant to D with C#-D on top"
+ },
+ {
+  "name": "Q122",
+  "verdict": "plausible",
+  "reason": "dominant to D minor with D on top, elided with the theme's return"
+ },
+ {
+  "name": "Q123",
+  "verdict": "plausible",
+  "reason": "i6 to V with fermata"
+ },
+ {
+  "name": "Q124",
+  "verdict": "doubtful",
+  "reason": "D7 to G in the bass, but with E and moving on through suspensions"
+ },
+ {
+  "name": "Q125",
+  "verdict": "plausible",
+  "reason": "short group G to C, then silence"
+ },
+ {
+  "name": "Q126",
+  "verdict": "wrong",
+  "reason": "passing F in a progression that cadences in F, bass E-F"
+ },
+ {
+  "name": "Q127",
+  "verdict": "plausible",
+  "reason": "final cadential six-four, V, I"
+ },
+ {
+  "name": "Q128",
+  "verdict": "plausible",
+  "reason": "D7 to G with F#-G on top, followed by rest"
+ },
+ {
+  "name": "Q129",
+  "verdict": "doubtful",
+  "reason": "V7-I with third on top, but part of a circle of fifths running on"
+ },
+ {
+  "name": "Q130",
+  "verdict": "doubtful",
+  "reason": "dominant triad reached again over a pedal already begun"
+ },
+ {
+  "name": "Q131",
+  "verdict": "doubtful",
+  "reason": "E major to A minor, but passes on at once to C"
+ },
+ {
+  "name": "Q132",
+  "verdict": "doubtful",
+  "reason": "clear iv6-V on A, but the setting is D minor"
+ },
+ {
+  "name": "Q133",
+  "verdict": "wrong",
+  "reason": "middle of a descending line in broken pairs"
+ },
+ {
+  "name": "Q134",
+  "verdict": "wrong",
+  "reason": "mid-bar six-four over a running bass, melody continues"
+ },
+ {
+  "name": "Q135",
+  "verdict": "plausible",
+  "reason": "ii-V7-I at the end of the piece"
+ },
+ {
+  "name": "Q136",
+  "verdict": "wrong",
+  "reason": "suspended dominant just before the final cadence"
+ },
+ {
+  "name": "Q137",
+  "verdict": "doubtful",
+  "reason": "dominant to Bb with held notes resolving to D, but figure runs on"
+ },
+ {
+  "name": "Q138",
+  "verdict": "plausible",
+  "reason": "G chord with resolved suspension ends the piece"
+ },
+ {
+  "name": "Q139",
+  "verdict": "plausible",
+  "reason": "melody settles on E and is followed by silence"
+ },
+ {
+  "name": "Q140",
+  "verdict": "wrong",
+  "reason": "V7 over a tonic pedal in the closing bars"
+ },
+ {
+  "name": "Q141",
+  "verdict": "wrong",
+  "reason": "B is the penultimate dominant of a cadence on E"
+ },
+ {
+  "name": "Q142",
+  "verdict": "doubtful",
+  "reason": "clear half cadence on Eb, but in A flat minor"
+ },
+ {
+  "name": "Q143",
+  "verdict": "wrong",
+  "reason": "ornamental note within a continuing arpeggio texture"
+ },
+ {
+  "name": "Q144",
+  "verdict": "plausible",
+  "reason": "V7 to D major chord, tonic on top, end of piece"
+ },
+ {
+  "name": "Q145",
+  "verdict": "plausible",
+  "reason": "cadential V7-I with long final chord"
+ },
+ {
+  "name": "Q146",
+  "verdict": "plausible",
+  "reason": "V7-i with tonic on top, end of piece"
+ },
+ {
+  "name": "Q147",
+  "verdict": "wrong",
+  "reason": "F chord passing mid-bar in a flowing texture, going to Bb minor"
+ },
+ {
+  "name": "Q148",
+  "verdict": "plausible",
+  "reason": "D to G in the bass, tonic on top, closes the group"
+ },
+ {
+  "name": "Q149",
+  "verdict": "plausible",
+  "reason": "C to G closes the group before the next starts on A minor"
+ },
+ {
+  "name": "Q150",
+  "verdict": "doubtful",
+  "reason": "repeated closing figure over the tonic, little break before the last chord"
+ }
+]

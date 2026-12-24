@@ -1,0 +1,377 @@
+[
+ {
+  "name": "Q076",
+  "verdict": "plausible",
+  "reason": "V7 to I in root position, tonic on top, end of piece"
+ },
+ {
+  "name": "Q077",
+  "verdict": "wrong",
+  "reason": "bass moves A to G; no dominant in root position"
+ },
+ {
+  "name": "Q078",
+  "verdict": "plausible",
+  "reason": "root-position V to I with D on top closes the two-bar idea"
+ },
+ {
+  "name": "Q079",
+  "verdict": "plausible",
+  "reason": "V to i in root position, tonic on top, melody closes"
+ },
+ {
+  "name": "Q080",
+  "verdict": "wrong",
+  "reason": "C chord is a step in a descending sequence, no close"
+ },
+ {
+  "name": "Q081",
+  "verdict": "doubtful",
+  "reason": "arrival on D minor after the six-four, but the dominant has E in the bass"
+ },
+ {
+  "name": "Q082",
+  "verdict": "plausible",
+  "reason": "phrase reaches V and stands on it"
+ },
+ {
+  "name": "Q083",
+  "verdict": "wrong",
+  "reason": "V7 over a G pedal already sounding, passage work runs on"
+ },
+ {
+  "name": "Q084",
+  "verdict": "plausible",
+  "reason": "ii6 I64 V7 I with tonic on top"
+ },
+ {
+  "name": "Q085",
+  "verdict": "plausible",
+  "reason": "iv6 to V under a fermata"
+ },
+ {
+  "name": "Q086",
+  "verdict": "doubtful",
+  "reason": "V7 alternating with I64 over the same A bass, heads on to the tonic"
+ },
+ {
+  "name": "Q087",
+  "verdict": "plausible",
+  "reason": "long V7 with a fermata, then rest"
+ },
+ {
+  "name": "Q088",
+  "verdict": "wrong",
+  "reason": "V7 on the way to the D cadence two bars later, not a goal"
+ },
+ {
+  "name": "Q089",
+  "verdict": "plausible",
+  "reason": "V7 to I in root position, tonic on top, long notes close"
+ },
+ {
+  "name": "Q090",
+  "verdict": "doubtful",
+  "reason": "V7 to I on Eb is present but brief, bass presses on towards Bb"
+ },
+ {
+  "name": "Q091",
+  "verdict": "doubtful",
+  "reason": "F arrives through its own viio6, as tonic of F or in passing"
+ },
+ {
+  "name": "Q092",
+  "verdict": "wrong",
+  "reason": "passing V in the middle of a running phrase"
+ },
+ {
+  "name": "Q093",
+  "verdict": "plausible",
+  "reason": "V/V to V, then a rest"
+ },
+ {
+  "name": "Q094",
+  "verdict": "doubtful",
+  "reason": "D major after viio7/V in G minor, but a new pattern starts there"
+ },
+ {
+  "name": "Q095",
+  "verdict": "plausible",
+  "reason": "V/V to V, arrival on C repeated and stood on"
+ },
+ {
+  "name": "Q096",
+  "verdict": "plausible",
+  "reason": "long V7 to I with leading tone to tonic on top"
+ },
+ {
+  "name": "Q097",
+  "verdict": "plausible",
+  "reason": "V to I under a fermata, third on top"
+ },
+ {
+  "name": "Q098",
+  "verdict": "plausible",
+  "reason": "long dominant resolves to I, melody comes to rest"
+ },
+ {
+  "name": "Q099",
+  "verdict": "plausible",
+  "reason": "repeated V7 to I in Bb, last tonic closes the passage"
+ },
+ {
+  "name": "Q100",
+  "verdict": "wrong",
+  "reason": "G chord over Ab pedal, dominant of Ab; Db contradicted"
+ },
+ {
+  "name": "Q101",
+  "verdict": "wrong",
+  "reason": "the pause is on V before; the tonic starts the next phrase"
+ },
+ {
+  "name": "Q102",
+  "verdict": "doubtful",
+  "reason": "V to I with descent to C, but the phrase runs on to G"
+ },
+ {
+  "name": "Q103",
+  "verdict": "plausible",
+  "reason": "I64 V7 I in Eb, tonic on top"
+ },
+ {
+  "name": "Q104",
+  "verdict": "wrong",
+  "reason": "A minor throughout, and the dominant arrived earlier in the bar"
+ },
+ {
+  "name": "Q105",
+  "verdict": "plausible",
+  "reason": "V with suspension resolved, to I with tonic on top"
+ },
+ {
+  "name": "Q106",
+  "verdict": "doubtful",
+  "reason": "D chord is the goal of A to D; G only faintly suggested"
+ },
+ {
+  "name": "Q107",
+  "verdict": "wrong",
+  "reason": "C bass carries a six-four; the cadence goes on to the final tonic"
+ },
+ {
+  "name": "Q108",
+  "verdict": "wrong",
+  "reason": "first note of the new theme after the fermata"
+ },
+ {
+  "name": "Q109",
+  "verdict": "plausible",
+  "reason": "I64 V7 I, tonic on top"
+ },
+ {
+  "name": "Q110",
+  "verdict": "wrong",
+  "reason": "middle of a rising line"
+ },
+ {
+  "name": "Q111",
+  "verdict": "wrong",
+  "reason": "tonic begins the next step of a rising sequence"
+ },
+ {
+  "name": "Q112",
+  "verdict": "plausible",
+  "reason": "iio65 V7 i under a fermata, tonic on top"
+ },
+ {
+  "name": "Q113",
+  "verdict": "doubtful",
+  "reason": "suspensions resolve to C, but the sequence goes on"
+ },
+ {
+  "name": "Q114",
+  "verdict": "wrong",
+  "reason": "middle of a unison run"
+ },
+ {
+  "name": "Q115",
+  "verdict": "wrong",
+  "reason": "V is the penultimate chord, resolving to a long D"
+ },
+ {
+  "name": "Q116",
+  "verdict": "plausible",
+  "reason": "ii6 V7 I, tonic on top, then rest"
+ },
+ {
+  "name": "Q117",
+  "verdict": "plausible",
+  "reason": "V with suspension resolved under a fermata"
+ },
+ {
+  "name": "Q118",
+  "verdict": "plausible",
+  "reason": "I64 V7 I closes the phrase"
+ },
+ {
+  "name": "Q119",
+  "verdict": "plausible",
+  "reason": "I64 V7 I, tonic on top"
+ },
+ {
+  "name": "Q120",
+  "verdict": "plausible",
+  "reason": "V with suspension resolved under a fermata"
+ },
+ {
+  "name": "Q121",
+  "verdict": "plausible",
+  "reason": "V7 to I, tonic on top"
+ },
+ {
+  "name": "Q122",
+  "verdict": "plausible",
+  "reason": "dominant prolonged, then root-position tonic with D on top"
+ },
+ {
+  "name": "Q123",
+  "verdict": "plausible",
+  "reason": "V under a fermata after the phrase"
+ },
+ {
+  "name": "Q124",
+  "verdict": "doubtful",
+  "reason": "bass goes V to I, but suspensions blur the arrival and the line moves on"
+ },
+ {
+  "name": "Q125",
+  "verdict": "plausible",
+  "reason": "short chordal group closed by a rest"
+ },
+ {
+  "name": "Q126",
+  "verdict": "wrong",
+  "reason": "F chord is tonic of F and opens the phrase; no Bb dominant sense"
+ },
+ {
+  "name": "Q127",
+  "verdict": "plausible",
+  "reason": "V to I, tonic on top, end of piece"
+ },
+ {
+  "name": "Q128",
+  "verdict": "plausible",
+  "reason": "ii V7 I, tonic on top, then rest"
+ },
+ {
+  "name": "Q129",
+  "verdict": "doubtful",
+  "reason": "V7 to I ends a chain of fifths, but the pattern runs on"
+ },
+ {
+  "name": "Q130",
+  "verdict": "doubtful",
+  "reason": "V over a Bb pedal already sounding, music builds further"
+ },
+ {
+  "name": "Q131",
+  "verdict": "wrong",
+  "reason": "passing chord on the way to C"
+ },
+ {
+  "name": "Q132",
+  "verdict": "doubtful",
+  "reason": "iv6 to V is a half cadence, but Bb and F natural make it D minor"
+ },
+ {
+  "name": "Q133",
+  "verdict": "wrong",
+  "reason": "middle of a descending line"
+ },
+ {
+  "name": "Q134",
+  "verdict": "wrong",
+  "reason": "F over C pedal in the middle of the bar's pattern"
+ },
+ {
+  "name": "Q135",
+  "verdict": "plausible",
+  "reason": "ii V7 I, tonic on top, end of piece"
+ },
+ {
+  "name": "Q136",
+  "verdict": "wrong",
+  "reason": "suspended dominant before the final cadence"
+ },
+ {
+  "name": "Q137",
+  "verdict": "doubtful",
+  "reason": "dominant pedal resolves to Bb, but the tonic launches a repeated figure"
+ },
+ {
+  "name": "Q138",
+  "verdict": "plausible",
+  "reason": "piece ends on V with the suspension resolved"
+ },
+ {
+  "name": "Q139",
+  "verdict": "plausible",
+  "reason": "V7 resolves to E, held, then silence"
+ },
+ {
+  "name": "Q140",
+  "verdict": "wrong",
+  "reason": "dominant notes over a tonic pedal in the closing bar"
+ },
+ {
+  "name": "Q141",
+  "verdict": "wrong",
+  "reason": "B chord goes straight on to E; it is the penultimate dominant"
+ },
+ {
+  "name": "Q142",
+  "verdict": "doubtful",
+  "reason": "augmented sixth to V is a half cadence, but in Ab minor"
+ },
+ {
+  "name": "Q143",
+  "verdict": "wrong",
+  "reason": "middle of an arpeggio over a pedal"
+ },
+ {
+  "name": "Q144",
+  "verdict": "plausible",
+  "reason": "iio65 V7 I with raised third, tonic on top, end of piece"
+ },
+ {
+  "name": "Q145",
+  "verdict": "plausible",
+  "reason": "V7 to I, long chord with fermata"
+ },
+ {
+  "name": "Q146",
+  "verdict": "plausible",
+  "reason": "V7 to i, tonic on top, end of piece"
+ },
+ {
+  "name": "Q147",
+  "verdict": "wrong",
+  "reason": "Db major passage, F bass in passing, no close"
+ },
+ {
+  "name": "Q148",
+  "verdict": "plausible",
+  "reason": "V to i, tonic on top"
+ },
+ {
+  "name": "Q149",
+  "verdict": "doubtful",
+  "reason": "group ends on G after C, but G sounds as the local tonic"
+ },
+ {
+  "name": "Q150",
+  "verdict": "wrong",
+  "reason": "repeat of the closing figure over a tonic already reached"
+ }
+]

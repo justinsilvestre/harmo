@@ -1,0 +1,377 @@
+[
+ {
+  "name": "Q001",
+  "verdict": "wrong",
+  "reason": "middle of a running sixteenth-note line"
+ },
+ {
+  "name": "Q002",
+  "verdict": "plausible",
+  "reason": "cadential 6/4 over E resolves to E major, then rest"
+ },
+ {
+  "name": "Q003",
+  "verdict": "wrong",
+  "reason": "F#7 to B closes in B minor; D and G naturals contradict E major"
+ },
+ {
+  "name": "Q004",
+  "verdict": "doubtful",
+  "reason": "root V7-I but in mid-phrase, melody flows on"
+ },
+ {
+  "name": "Q005",
+  "verdict": "wrong",
+  "reason": "penultimate dominant; group closes on the following G chord"
+ },
+ {
+  "name": "Q006",
+  "verdict": "plausible",
+  "reason": "root V7-i at fermata, tonic on top"
+ },
+ {
+  "name": "Q007",
+  "verdict": "plausible",
+  "reason": "augmented sixth to E, suspension resolves, held"
+ },
+ {
+  "name": "Q008",
+  "verdict": "wrong",
+  "reason": "tense augmented sixth chord pressing on to C"
+ },
+ {
+  "name": "Q009",
+  "verdict": "wrong",
+  "reason": "dominant is in first inversion, arpeggio runs on"
+ },
+ {
+  "name": "Q010",
+  "verdict": "wrong",
+  "reason": "passing over a continuous C pedal in a sequence"
+ },
+ {
+  "name": "Q011",
+  "verdict": "doubtful",
+  "reason": "dominant seventh on E prolonged and moving on, not a clear goal"
+ },
+ {
+  "name": "Q012",
+  "verdict": "doubtful",
+  "reason": "only the 6/4 sounds here; dominant triad comes a beat later"
+ },
+ {
+  "name": "Q013",
+  "verdict": "plausible",
+  "reason": "root V7-I at fermata, tonic on top"
+ },
+ {
+  "name": "Q014",
+  "verdict": "plausible",
+  "reason": "6/4, V7, i with tonic on top, then rest"
+ },
+ {
+  "name": "Q015",
+  "verdict": "doubtful",
+  "reason": "Ab7-Db at a pause, but heard within Ab major"
+ },
+ {
+  "name": "Q016",
+  "verdict": "plausible",
+  "reason": "E7 to A at fermata, D major before and after"
+ },
+ {
+  "name": "Q017",
+  "verdict": "plausible",
+  "reason": "short echo figure ends before a rest"
+ },
+ {
+  "name": "Q018",
+  "verdict": "wrong",
+  "reason": "quick eighth-note V-I in mid-phrase"
+ },
+ {
+  "name": "Q019",
+  "verdict": "doubtful",
+  "reason": "bare 6/4 over C begins a dominant stretch; no triad yet"
+ },
+ {
+  "name": "Q020",
+  "verdict": "plausible",
+  "reason": "6/4-V-I in root position, long tonic"
+ },
+ {
+  "name": "Q021",
+  "verdict": "plausible",
+  "reason": "root V-I at fermata, third on top"
+ },
+ {
+  "name": "Q022",
+  "verdict": "plausible",
+  "reason": "V7-I on downbeat, figure stops, new material follows"
+ },
+ {
+  "name": "Q023",
+  "verdict": "plausible",
+  "reason": "chromatic line reaches its goal F, new idea follows"
+ },
+ {
+  "name": "Q024",
+  "verdict": "doubtful",
+  "reason": "V7-I inside a quickly alternating pattern, melody runs on"
+ },
+ {
+  "name": "Q025",
+  "verdict": "plausible",
+  "reason": "V7-I with tonic on top, melody rests"
+ },
+ {
+  "name": "Q026",
+  "verdict": "plausible",
+  "reason": "F to Bb closes a short group before a descending sequence"
+ },
+ {
+  "name": "Q027",
+  "verdict": "doubtful",
+  "reason": "chord arrives, but melody closes only on the next note"
+ },
+ {
+  "name": "Q028",
+  "verdict": "plausible",
+  "reason": "V7-I ends an eight-bar phrase"
+ },
+ {
+  "name": "Q029",
+  "verdict": "plausible",
+  "reason": "V7-I repeated as closing idea"
+ },
+ {
+  "name": "Q030",
+  "verdict": "plausible",
+  "reason": "6/4-V-i at fermata, tonic on top"
+ },
+ {
+  "name": "Q031",
+  "verdict": "doubtful",
+  "reason": "weak-beat G in V-I alternation leading to a stop on D"
+ },
+ {
+  "name": "Q032",
+  "verdict": "plausible",
+  "reason": "long V7 resolves to F# major, third on top"
+ },
+ {
+  "name": "Q033",
+  "verdict": "wrong",
+  "reason": "F chord starts a descending pattern in G minor"
+ },
+ {
+  "name": "Q034",
+  "verdict": "plausible",
+  "reason": "V7-I at fermata, tonic on top"
+ },
+ {
+  "name": "Q035",
+  "verdict": "plausible",
+  "reason": "I-I6-V then rest, two-bar idea ends on V"
+ },
+ {
+  "name": "Q036",
+  "verdict": "plausible",
+  "reason": "V7-i at fermata, third on top"
+ },
+ {
+  "name": "Q037",
+  "verdict": "wrong",
+  "reason": "authentic cadence in G; nothing establishes C"
+ },
+ {
+  "name": "Q038",
+  "verdict": "plausible",
+  "reason": "6/4-V7-I, tonic in melody and bass"
+ },
+ {
+  "name": "Q039",
+  "verdict": "wrong",
+  "reason": "F#7-B is an authentic close in B, not a goal in E minor"
+ },
+ {
+  "name": "Q040",
+  "verdict": "plausible",
+  "reason": "V7-I ends the passage, third on top"
+ },
+ {
+  "name": "Q041",
+  "verdict": "wrong",
+  "reason": "dominant in first inversion within a sequence"
+ },
+ {
+  "name": "Q042",
+  "verdict": "doubtful",
+  "reason": "phrase pauses on V; the tonic starts new theme"
+ },
+ {
+  "name": "Q043",
+  "verdict": "plausible",
+  "reason": "applied diminished seventh to F# triad, held"
+ },
+ {
+  "name": "Q044",
+  "verdict": "plausible",
+  "reason": "V7-I at fermata"
+ },
+ {
+  "name": "Q045",
+  "verdict": "plausible",
+  "reason": "root V-I at fermata, tonic on top"
+ },
+ {
+  "name": "Q046",
+  "verdict": "doubtful",
+  "reason": "root V7-I but phrase runs on to the pause on Db"
+ },
+ {
+  "name": "Q047",
+  "verdict": "plausible",
+  "reason": "iio65-V7-i, tonic on top, closing repetition"
+ },
+ {
+  "name": "Q048",
+  "verdict": "plausible",
+  "reason": "strong V7-I after a long dominant"
+ },
+ {
+  "name": "Q049",
+  "verdict": "plausible",
+  "reason": "augmented sixth to A chord, phrase halts on V"
+ },
+ {
+  "name": "Q050",
+  "verdict": "plausible",
+  "reason": "V7-I ends the piece"
+ },
+ {
+  "name": "Q051",
+  "verdict": "wrong",
+  "reason": "tonic 6/4 over pedal in a descending line; V comes later"
+ },
+ {
+  "name": "Q052",
+  "verdict": "plausible",
+  "reason": "E major chord as goal, followed by rests"
+ },
+ {
+  "name": "Q053",
+  "verdict": "wrong",
+  "reason": "half cadence is in A minor; C and F naturals contradict major"
+ },
+ {
+  "name": "Q054",
+  "verdict": "doubtful",
+  "reason": "melody reaches Db on inverted V-I but flows on"
+ },
+ {
+  "name": "Q055",
+  "verdict": "doubtful",
+  "reason": "resolution of 6/4 over held D, repeated at once and led on"
+ },
+ {
+  "name": "Q056",
+  "verdict": "doubtful",
+  "reason": "root V-i but in the middle of the chorale phrase"
+ },
+ {
+  "name": "Q057",
+  "verdict": "doubtful",
+  "reason": "F replaces the fifth over A and bass moves on"
+ },
+ {
+  "name": "Q058",
+  "verdict": "plausible",
+  "reason": "V triad at fermata in B minor"
+ },
+ {
+  "name": "Q059",
+  "verdict": "wrong",
+  "reason": "tonic 6/4 over F#, continues to V7-I"
+ },
+ {
+  "name": "Q060",
+  "verdict": "wrong",
+  "reason": "V7 with suspensions in a sequence, leads on to C"
+ },
+ {
+  "name": "Q061",
+  "verdict": "plausible",
+  "reason": "dominant to root tonic, third on top, phrase overlaps"
+ },
+ {
+  "name": "Q062",
+  "verdict": "wrong",
+  "reason": "D minor dominant seventh running on; F and Bb contradict major"
+ },
+ {
+  "name": "Q063",
+  "verdict": "wrong",
+  "reason": "second chord of a new phrase just after the fermata"
+ },
+ {
+  "name": "Q064",
+  "verdict": "plausible",
+  "reason": "descending scale lands on held chord, new pickup follows"
+ },
+ {
+  "name": "Q065",
+  "verdict": "plausible",
+  "reason": "6/4-V-I in C with B natural, third on top"
+ },
+ {
+  "name": "Q066",
+  "verdict": "doubtful",
+  "reason": "root V7-I but scale runs through; real close later"
+ },
+ {
+  "name": "Q067",
+  "verdict": "wrong",
+  "reason": "mid-phrase peak after inverted dominant"
+ },
+ {
+  "name": "Q068",
+  "verdict": "doubtful",
+  "reason": "dominant seventh inside an opening gesture; triad comes later"
+ },
+ {
+  "name": "Q069",
+  "verdict": "doubtful",
+  "reason": "dominant goes on through 6/4 to the tonic"
+ },
+ {
+  "name": "Q070",
+  "verdict": "wrong",
+  "reason": "passing start of a new phrase just after cadence in A minor"
+ },
+ {
+  "name": "Q071",
+  "verdict": "plausible",
+  "reason": "diminished seventh to tonic, melody stops before a rest"
+ },
+ {
+  "name": "Q072",
+  "verdict": "plausible",
+  "reason": "idea ends on V before a rest"
+ },
+ {
+  "name": "Q073",
+  "verdict": "wrong",
+  "reason": "middle of a continuous sixteenth-note sequence"
+ },
+ {
+  "name": "Q074",
+  "verdict": "wrong",
+  "reason": "seventh chord over pedal passing to I"
+ },
+ {
+  "name": "Q075",
+  "verdict": "plausible",
+  "reason": "6/4-V-I with tonic on top closes the phrase"
+ }
+]

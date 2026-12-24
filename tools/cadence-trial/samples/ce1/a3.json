@@ -1,0 +1,377 @@
+[
+ {
+  "name": "Q151",
+  "verdict": "plausible",
+  "reason": "dominant prolonged at the fermata, C chord with resolving suspension"
+ },
+ {
+  "name": "Q152",
+  "verdict": "wrong",
+  "reason": "middle of a running melodic idea over a tonic pedal"
+ },
+ {
+  "name": "Q153",
+  "verdict": "doubtful",
+  "reason": "B major close, but strongly tonicised as tonic of B minor"
+ },
+ {
+  "name": "Q154",
+  "verdict": "plausible",
+  "reason": "cadential 6/4, V7, i with G on top"
+ },
+ {
+  "name": "Q155",
+  "verdict": "doubtful",
+  "reason": "dominant is passed through, bass moves straight on, phrase continues"
+ },
+ {
+  "name": "Q156",
+  "verdict": "plausible",
+  "reason": "V7 to I in root position, C on top, end of phrase"
+ },
+ {
+  "name": "Q157",
+  "verdict": "wrong",
+  "reason": "weak offbeat inside a diminished chord over an Eb pedal"
+ },
+ {
+  "name": "Q158",
+  "verdict": "doubtful",
+  "reason": "local arrival on iv but line keeps rising to the rest"
+ },
+ {
+  "name": "Q159",
+  "verdict": "plausible",
+  "reason": "ii6, 6/4, V, I with F on top"
+ },
+ {
+  "name": "Q160",
+  "verdict": "plausible",
+  "reason": "V7 to i, G on top, pause follows"
+ },
+ {
+  "name": "Q161",
+  "verdict": "plausible",
+  "reason": "cadence closing the piece"
+ },
+ {
+  "name": "Q162",
+  "verdict": "plausible",
+  "reason": "final tonic after repeated V7, then rest"
+ },
+ {
+  "name": "Q163",
+  "verdict": "plausible",
+  "reason": "B major dominant reached by suspension, end of piece"
+ },
+ {
+  "name": "Q164",
+  "verdict": "plausible",
+  "reason": "D major pause chord, G minor before and after"
+ },
+ {
+  "name": "Q165",
+  "verdict": "plausible",
+  "reason": "V to I in root position, A# on top, rest follows"
+ },
+ {
+  "name": "Q166",
+  "verdict": "plausible",
+  "reason": "V/V to V on C, triplet group ends, new idea follows"
+ },
+ {
+  "name": "Q167",
+  "verdict": "plausible",
+  "reason": "F major chord held as goal of phrase"
+ },
+ {
+  "name": "Q168",
+  "verdict": "plausible",
+  "reason": "ii, V, I in root position with Eb on top"
+ },
+ {
+  "name": "Q169",
+  "verdict": "wrong",
+  "reason": "opening upbeat reaching first downbeat, phrase only starting"
+ },
+ {
+  "name": "Q170",
+  "verdict": "plausible",
+  "reason": "V7 to I with C# on top, end of four-bar phrase"
+ },
+ {
+  "name": "Q171",
+  "verdict": "doubtful",
+  "reason": "G minor chord starts a new idea after long D chord"
+ },
+ {
+  "name": "Q172",
+  "verdict": "plausible",
+  "reason": "cadential 6/4, V7, i at the end"
+ },
+ {
+  "name": "Q173",
+  "verdict": "doubtful",
+  "reason": "G to C with E on top, but inside a continuing phrase"
+ },
+ {
+  "name": "Q174",
+  "verdict": "plausible",
+  "reason": "iv, D, G in the bass with suspensions resolving to Bb"
+ },
+ {
+  "name": "Q175",
+  "verdict": "plausible",
+  "reason": "augmented sixth, V7, i with Bb on top"
+ },
+ {
+  "name": "Q176",
+  "verdict": "wrong",
+  "reason": "leading note in the bass, not a root-position dominant"
+ },
+ {
+  "name": "Q177",
+  "verdict": "plausible",
+  "reason": "tonic reached and followed by a rest"
+ },
+ {
+  "name": "Q178",
+  "verdict": "plausible",
+  "reason": "cadential 6/4, V7, i with C on top"
+ },
+ {
+  "name": "Q179",
+  "verdict": "plausible",
+  "reason": "ii, V7, I with G on top, end of piece"
+ },
+ {
+  "name": "Q180",
+  "verdict": "wrong",
+  "reason": "offbeat upbeat figure over a dominant bass"
+ },
+ {
+  "name": "Q181",
+  "verdict": "doubtful",
+  "reason": "longer chord ends a sequence, but line moves on"
+ },
+ {
+  "name": "Q182",
+  "verdict": "wrong",
+  "reason": "dominant already sounding for two bars, goes on to i"
+ },
+ {
+  "name": "Q183",
+  "verdict": "wrong",
+  "reason": "suspended dominant in mid-cadence before resolution to i"
+ },
+ {
+  "name": "Q184",
+  "verdict": "wrong",
+  "reason": "ornamental turn note just before the closing chord"
+ },
+ {
+  "name": "Q185",
+  "verdict": "plausible",
+  "reason": "V7 to I with B on top, pause"
+ },
+ {
+  "name": "Q186",
+  "verdict": "plausible",
+  "reason": "6/4, V7, I with C on top"
+ },
+ {
+  "name": "Q187",
+  "verdict": "wrong",
+  "reason": "passing V7 of Eb with seventh, moves straight to Eb"
+ },
+ {
+  "name": "Q188",
+  "verdict": "plausible",
+  "reason": "IV, V, I closes the piece"
+ },
+ {
+  "name": "Q189",
+  "verdict": "plausible",
+  "reason": "V7 to I closes the phrase as accompaniment restarts"
+ },
+ {
+  "name": "Q190",
+  "verdict": "plausible",
+  "reason": "A major pause chord, D major before and after"
+ },
+ {
+  "name": "Q191",
+  "verdict": "plausible",
+  "reason": "I6, V, I with D on top, unit then repeated"
+ },
+ {
+  "name": "Q192",
+  "verdict": "plausible",
+  "reason": "V7 to I at the pause"
+ },
+ {
+  "name": "Q193",
+  "verdict": "wrong",
+  "reason": "C chord passing in A minor/C major motion, no goal"
+ },
+ {
+  "name": "Q194",
+  "verdict": "wrong",
+  "reason": "middle of a rising line on the way to the cadence"
+ },
+ {
+  "name": "Q195",
+  "verdict": "doubtful",
+  "reason": "augmented sixth to D, but D then acts as tonic"
+ },
+ {
+  "name": "Q196",
+  "verdict": "plausible",
+  "reason": "iio6 to V, held at the pause"
+ },
+ {
+  "name": "Q197",
+  "verdict": "plausible",
+  "reason": "ii, V, I in A closes the sequence before moving to E minor"
+ },
+ {
+  "name": "Q198",
+  "verdict": "wrong",
+  "reason": "first-inversion chord inside a continuing stepwise line"
+ },
+ {
+  "name": "Q199",
+  "verdict": "plausible",
+  "reason": "D to G in root position with G on top after 6/4"
+ },
+ {
+  "name": "Q200",
+  "verdict": "doubtful",
+  "reason": "tonic arrival, but fanfare runs on to the real close"
+ },
+ {
+  "name": "Q201",
+  "verdict": "wrong",
+  "reason": "first chord of a new phrase after the close on G"
+ },
+ {
+  "name": "Q202",
+  "verdict": "plausible",
+  "reason": "ii, V7, I with Ab on top"
+ },
+ {
+  "name": "Q203",
+  "verdict": "wrong",
+  "reason": "passing D minor chord in mid-phrase"
+ },
+ {
+  "name": "Q204",
+  "verdict": "plausible",
+  "reason": "D major pause chord, G major before and after"
+ },
+ {
+  "name": "Q205",
+  "verdict": "wrong",
+  "reason": "dominant just before the final tonic"
+ },
+ {
+  "name": "Q206",
+  "verdict": "plausible",
+  "reason": "6/4, V, I with E on top"
+ },
+ {
+  "name": "Q207",
+  "verdict": "plausible",
+  "reason": "V7 to I in E with E on top, pause"
+ },
+ {
+  "name": "Q208",
+  "verdict": "plausible",
+  "reason": "ii, V7, I with C on top, pause"
+ },
+ {
+  "name": "Q209",
+  "verdict": "doubtful",
+  "reason": "long dominant resolves, but tonic starts the next idea"
+ },
+ {
+  "name": "Q210",
+  "verdict": "plausible",
+  "reason": "ii7, V7, I with F# in the upper part, phrase then restarts"
+ },
+ {
+  "name": "Q211",
+  "verdict": "plausible",
+  "reason": "IV to V on the downbeat, dominant then dwelt upon"
+ },
+ {
+  "name": "Q212",
+  "verdict": "plausible",
+  "reason": "V to i with G on top, new idea follows"
+ },
+ {
+  "name": "Q213",
+  "verdict": "plausible",
+  "reason": "V7 to I with G on top, end of piece"
+ },
+ {
+  "name": "Q214",
+  "verdict": "plausible",
+  "reason": "6/4, V7, I with Ab on top"
+ },
+ {
+  "name": "Q215",
+  "verdict": "plausible",
+  "reason": "6/4, V7, I with C on top, rest"
+ },
+ {
+  "name": "Q216",
+  "verdict": "plausible",
+  "reason": "G7 to C in root position with C on top"
+ },
+ {
+  "name": "Q217",
+  "verdict": "plausible",
+  "reason": "V7 to I with Db on top, closing the piece"
+ },
+ {
+  "name": "Q218",
+  "verdict": "wrong",
+  "reason": "weak offbeat inside a rising run"
+ },
+ {
+  "name": "Q219",
+  "verdict": "plausible",
+  "reason": "bass run comes to rest on D before new variation"
+ },
+ {
+  "name": "Q220",
+  "verdict": "wrong",
+  "reason": "dominant already prolonged for bars, 6/4 pattern restarts"
+ },
+ {
+  "name": "Q221",
+  "verdict": "plausible",
+  "reason": "V7 to I with G on top"
+ },
+ {
+  "name": "Q222",
+  "verdict": "wrong",
+  "reason": "passing notes in a scale over a held dominant"
+ },
+ {
+  "name": "Q223",
+  "verdict": "plausible",
+  "reason": "V to i on the downbeat, unit then repeated"
+ },
+ {
+  "name": "Q224",
+  "verdict": "doubtful",
+  "reason": "dominant arrives but resolves at once to I"
+ },
+ {
+  "name": "Q225",
+  "verdict": "plausible",
+  "reason": "V7 to I with D on top as the theme begins"
+ }
+]

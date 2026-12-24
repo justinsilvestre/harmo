@@ -1,0 +1,452 @@
+[
+ {
+  "name": "Q001",
+  "verdict": "plausible",
+  "reason": "V7-I in B, tonic on top, downbeat arrival"
+ },
+ {
+  "name": "Q002",
+  "verdict": "plausible",
+  "reason": "long held G triad ends the descent; new entry follows"
+ },
+ {
+  "name": "Q003",
+  "verdict": "plausible",
+  "reason": "V7-I in root position, Bb on top, end of four bars"
+ },
+ {
+  "name": "Q004",
+  "verdict": "plausible",
+  "reason": "sigh C-B over tonic, then silence"
+ },
+ {
+  "name": "Q005",
+  "verdict": "plausible",
+  "reason": "i to root V, held at fermata"
+ },
+ {
+  "name": "Q006",
+  "verdict": "wrong",
+  "reason": "middle of a rising scale"
+ },
+ {
+  "name": "Q007",
+  "verdict": "wrong",
+  "reason": "D is a passing tonic in D major, line runs on"
+ },
+ {
+  "name": "Q008",
+  "verdict": "plausible",
+  "reason": "diminished seventh resolves to long-held G"
+ },
+ {
+  "name": "Q009",
+  "verdict": "plausible",
+  "reason": "i to V, dominant then prolonged alone"
+ },
+ {
+  "name": "Q010",
+  "verdict": "plausible",
+  "reason": "V-I in F, long chord at fermata"
+ },
+ {
+  "name": "Q011",
+  "verdict": "plausible",
+  "reason": "suspended V resolves to G with raised third"
+ },
+ {
+  "name": "Q012",
+  "verdict": "plausible",
+  "reason": "chord sequence breaks off into silence, new texture"
+ },
+ {
+  "name": "Q013",
+  "verdict": "doubtful",
+  "reason": "C chord lies inside the phrase, moves on to A"
+ },
+ {
+  "name": "Q014",
+  "verdict": "plausible",
+  "reason": "V7-I, end of piece"
+ },
+ {
+  "name": "Q015",
+  "verdict": "plausible",
+  "reason": "root V held, then silence"
+ },
+ {
+  "name": "Q016",
+  "verdict": "doubtful",
+  "reason": "tonic arrival begins the new melody rather than closing"
+ },
+ {
+  "name": "Q017",
+  "verdict": "plausible",
+  "reason": "cadential V7-i in E minor"
+ },
+ {
+  "name": "Q018",
+  "verdict": "plausible",
+  "reason": "clear V7-i in A minor"
+ },
+ {
+  "name": "Q019",
+  "verdict": "plausible",
+  "reason": "V-i, tonic on top, end of piece"
+ },
+ {
+  "name": "Q020",
+  "verdict": "plausible",
+  "reason": "root V at fermata"
+ },
+ {
+  "name": "Q021",
+  "verdict": "wrong",
+  "reason": "A is tonicised, passing, in mid phrase"
+ },
+ {
+  "name": "Q022",
+  "verdict": "wrong",
+  "reason": "weak upbeat chord moving straight on"
+ },
+ {
+  "name": "Q023",
+  "verdict": "doubtful",
+  "reason": "one step of a sequence, no real close"
+ },
+ {
+  "name": "Q024",
+  "verdict": "plausible",
+  "reason": "iv6-V onto long-held A triad"
+ },
+ {
+  "name": "Q025",
+  "verdict": "plausible",
+  "reason": "V7 to major tonic, C on top, final chord"
+ },
+ {
+  "name": "Q026",
+  "verdict": "plausible",
+  "reason": "final tonic chord of the piece"
+ },
+ {
+  "name": "Q027",
+  "verdict": "doubtful",
+  "reason": "tonic within I-V oscillation, little sense of end"
+ },
+ {
+  "name": "Q028",
+  "verdict": "plausible",
+  "reason": "iv6-V, held for the bar"
+ },
+ {
+  "name": "Q029",
+  "verdict": "plausible",
+  "reason": "V7-I, tonic on top"
+ },
+ {
+  "name": "Q030",
+  "verdict": "wrong",
+  "reason": "V65 arpeggio off the beat, seventh present"
+ },
+ {
+  "name": "Q031",
+  "verdict": "doubtful",
+  "reason": "root progression to C but within a chain of fifths"
+ },
+ {
+  "name": "Q032",
+  "verdict": "doubtful",
+  "reason": "V with suspension, melody presses on to Db"
+ },
+ {
+  "name": "Q033",
+  "verdict": "plausible",
+  "reason": "tonicised root V at fermata"
+ },
+ {
+  "name": "Q034",
+  "verdict": "plausible",
+  "reason": "V triad held as goal of the bass ascent"
+ },
+ {
+  "name": "Q035",
+  "verdict": "doubtful",
+  "reason": "V-I in Db but melody is in mid flight, C held over"
+ },
+ {
+  "name": "Q036",
+  "verdict": "plausible",
+  "reason": "suspended V resolves to i, tonic on top"
+ },
+ {
+  "name": "Q037",
+  "verdict": "plausible",
+  "reason": "VI to V, D on top, held"
+ },
+ {
+  "name": "Q038",
+  "verdict": "doubtful",
+  "reason": "the dominant arrived a beat earlier"
+ },
+ {
+  "name": "Q039",
+  "verdict": "plausible",
+  "reason": "i to long-held root G triad"
+ },
+ {
+  "name": "Q040",
+  "verdict": "plausible",
+  "reason": "4-3 suspension V to I in F"
+ },
+ {
+  "name": "Q041",
+  "verdict": "plausible",
+  "reason": "V7-i, tonic on top at downbeat"
+ },
+ {
+  "name": "Q042",
+  "verdict": "plausible",
+  "reason": "phrase ends on held root V at fermata, tonicised"
+ },
+ {
+  "name": "Q043",
+  "verdict": "wrong",
+  "reason": "passing tonic on a weak quaver, dissonances continue"
+ },
+ {
+  "name": "Q044",
+  "verdict": "doubtful",
+  "reason": "V within a I-V oscillation, weak pause"
+ },
+ {
+  "name": "Q045",
+  "verdict": "plausible",
+  "reason": "root V at fermata"
+ },
+ {
+  "name": "Q046",
+  "verdict": "plausible",
+  "reason": "German sixth to V with 6-4 resolving"
+ },
+ {
+  "name": "Q047",
+  "verdict": "plausible",
+  "reason": "V7-i, final chord"
+ },
+ {
+  "name": "Q048",
+  "verdict": "wrong",
+  "reason": "repeated off-beat chord in mid motion"
+ },
+ {
+  "name": "Q049",
+  "verdict": "plausible",
+  "reason": "V-I in B at fermata"
+ },
+ {
+  "name": "Q050",
+  "verdict": "doubtful",
+  "reason": "V-i in roots but tonic starts the next group"
+ },
+ {
+  "name": "Q051",
+  "verdict": "plausible",
+  "reason": "IV to root V at fermata"
+ },
+ {
+  "name": "Q052",
+  "verdict": "doubtful",
+  "reason": "V within a I-V oscillation, not clearly a goal"
+ },
+ {
+  "name": "Q053",
+  "verdict": "plausible",
+  "reason": "repeated closing unit reaches I"
+ },
+ {
+  "name": "Q054",
+  "verdict": "plausible",
+  "reason": "V7-I, tonic on top, final chord"
+ },
+ {
+  "name": "Q055",
+  "verdict": "doubtful",
+  "reason": "V is reached, but context is Bb major"
+ },
+ {
+  "name": "Q056",
+  "verdict": "plausible",
+  "reason": "scale run lands on Bb, then silence"
+ },
+ {
+  "name": "Q057",
+  "verdict": "plausible",
+  "reason": "V 4-3 to major tonic, final chord"
+ },
+ {
+  "name": "Q058",
+  "verdict": "plausible",
+  "reason": "V-I in B, tonic on top, long"
+ },
+ {
+  "name": "Q059",
+  "verdict": "doubtful",
+  "reason": "V is the penultimate chord leading to i"
+ },
+ {
+  "name": "Q060",
+  "verdict": "plausible",
+  "reason": "applied diminished chord to V, melody pauses"
+ },
+ {
+  "name": "Q061",
+  "verdict": "doubtful",
+  "reason": "A-D in roots but D opens the onward line"
+ },
+ {
+  "name": "Q062",
+  "verdict": "plausible",
+  "reason": "iv to root V, held and repeated"
+ },
+ {
+  "name": "Q063",
+  "verdict": "plausible",
+  "reason": "V/V to root V at fermata"
+ },
+ {
+  "name": "Q064",
+  "verdict": "wrong",
+  "reason": "full cadence in F, music stays in F"
+ },
+ {
+  "name": "Q065",
+  "verdict": "wrong",
+  "reason": "accompaniment note in mid figure"
+ },
+ {
+  "name": "Q066",
+  "verdict": "plausible",
+  "reason": "iv6 to root V, held to fermata"
+ },
+ {
+  "name": "Q067",
+  "verdict": "plausible",
+  "reason": "V7-I arrival, then silence"
+ },
+ {
+  "name": "Q068",
+  "verdict": "plausible",
+  "reason": "held root V after IV"
+ },
+ {
+  "name": "Q069",
+  "verdict": "plausible",
+  "reason": "V7-I, tonic on top"
+ },
+ {
+  "name": "Q070",
+  "verdict": "plausible",
+  "reason": "V7-I followed by silence"
+ },
+ {
+  "name": "Q071",
+  "verdict": "plausible",
+  "reason": "V7-I ends the four-bar group, third on top"
+ },
+ {
+  "name": "Q072",
+  "verdict": "doubtful",
+  "reason": "V arrives but the phrase runs on to the fermata chord"
+ },
+ {
+  "name": "Q073",
+  "verdict": "doubtful",
+  "reason": "C chord is a step in a sequence toward F"
+ },
+ {
+  "name": "Q074",
+  "verdict": "doubtful",
+  "reason": "V passes directly to F as cadence goal"
+ },
+ {
+  "name": "Q075",
+  "verdict": "wrong",
+  "reason": "suspended V in mid cadence, closes on A after"
+ },
+ {
+  "name": "Q076",
+  "verdict": "plausible",
+  "reason": "I64-V7-I, tonic on top"
+ },
+ {
+  "name": "Q077",
+  "verdict": "plausible",
+  "reason": "arrival on V, melody pauses"
+ },
+ {
+  "name": "Q078",
+  "verdict": "plausible",
+  "reason": "V7-I, tonic on top"
+ },
+ {
+  "name": "Q079",
+  "verdict": "plausible",
+  "reason": "I64-V-i, tonic on top"
+ },
+ {
+  "name": "Q080",
+  "verdict": "plausible",
+  "reason": "V ends the unit, lead-in restarts the theme"
+ },
+ {
+  "name": "Q081",
+  "verdict": "plausible",
+  "reason": "root V at fermata"
+ },
+ {
+  "name": "Q082",
+  "verdict": "plausible",
+  "reason": "V7-I, tonic on top"
+ },
+ {
+  "name": "Q083",
+  "verdict": "wrong",
+  "reason": "middle of a rising scale over 6-4"
+ },
+ {
+  "name": "Q084",
+  "verdict": "plausible",
+  "reason": "run ends on struck root V triad"
+ },
+ {
+  "name": "Q085",
+  "verdict": "plausible",
+  "reason": "V7-I in roots, sigh resolves to third"
+ },
+ {
+  "name": "Q086",
+  "verdict": "plausible",
+  "reason": "V7-I in Eb, tonic on top"
+ },
+ {
+  "name": "Q087",
+  "verdict": "doubtful",
+  "reason": "V arrives but is simply prolonged as opening unfolds"
+ },
+ {
+  "name": "Q088",
+  "verdict": "plausible",
+  "reason": "V7-I, tonic on top, closing pattern follows"
+ },
+ {
+  "name": "Q089",
+  "verdict": "plausible",
+  "reason": "V-i, tonic on top, texture thins"
+ },
+ {
+  "name": "Q090",
+  "verdict": "plausible",
+  "reason": "V7-i at fermata"
+ }
+]

@@ -1,0 +1,452 @@
+[
+ {
+  "name": "Q001",
+  "verdict": "plausible",
+  "reason": "V7-I in B, tonic in bass and on top"
+ },
+ {
+  "name": "Q002",
+  "verdict": "plausible",
+  "reason": "long G triad on a strong beat after C, before a new key"
+ },
+ {
+  "name": "Q003",
+  "verdict": "plausible",
+  "reason": "ii/V-V7-I in Bb, tonic on top, suspension resolves"
+ },
+ {
+  "name": "Q004",
+  "verdict": "plausible",
+  "reason": "sigh resolves over the tonic, then silence"
+ },
+ {
+  "name": "Q005",
+  "verdict": "plausible",
+  "reason": "i-V in E minor, held chord"
+ },
+ {
+  "name": "Q006",
+  "verdict": "wrong",
+  "reason": "middle of a cadential six-four, run continues"
+ },
+ {
+  "name": "Q007",
+  "verdict": "wrong",
+  "reason": "D is the resolved tonic of A7, no goal on a dominant of G"
+ },
+ {
+  "name": "Q008",
+  "verdict": "plausible",
+  "reason": "diminished seventh of V to a long prolonged G"
+ },
+ {
+  "name": "Q009",
+  "verdict": "plausible",
+  "reason": "root-position V reached and prolonged under a trill"
+ },
+ {
+  "name": "Q010",
+  "verdict": "plausible",
+  "reason": "F triad in root position, held"
+ },
+ {
+  "name": "Q011",
+  "verdict": "plausible",
+  "reason": "4-3 over D, then G in bass and on top (major third)"
+ },
+ {
+  "name": "Q012",
+  "verdict": "doubtful",
+  "reason": "broken off on an inverted seventh, though a rest follows"
+ },
+ {
+  "name": "Q013",
+  "verdict": "doubtful",
+  "reason": "C triad passes in mid-phrase towards A"
+ },
+ {
+  "name": "Q014",
+  "verdict": "plausible",
+  "reason": "V7-I, end of the piece"
+ },
+ {
+  "name": "Q015",
+  "verdict": "plausible",
+  "reason": "V in root position held, then silence"
+ },
+ {
+  "name": "Q016",
+  "verdict": "doubtful",
+  "reason": "V7-I arrival, but it opens the new idea after a run-up"
+ },
+ {
+  "name": "Q017",
+  "verdict": "plausible",
+  "reason": "six-four, V7, i in E minor, tonic on top"
+ },
+ {
+  "name": "Q018",
+  "verdict": "plausible",
+  "reason": "V7-i in A minor, new idea follows"
+ },
+ {
+  "name": "Q019",
+  "verdict": "plausible",
+  "reason": "dominant octave to tonic at the end, tonic on top"
+ },
+ {
+  "name": "Q020",
+  "verdict": "plausible",
+  "reason": "iv6-V in A minor, held chord"
+ },
+ {
+  "name": "Q021",
+  "verdict": "wrong",
+  "reason": "A chord passed through in a rising line, no goal"
+ },
+ {
+  "name": "Q022",
+  "verdict": "doubtful",
+  "reason": "V triad on a weak beat between six-fours over a pedal"
+ },
+ {
+  "name": "Q023",
+  "verdict": "wrong",
+  "reason": "C chord is a link in a falling sequence, motion continues"
+ },
+ {
+  "name": "Q024",
+  "verdict": "plausible",
+  "reason": "iv6-V in D, long held A triad"
+ },
+ {
+  "name": "Q025",
+  "verdict": "plausible",
+  "reason": "V7-I at the end, 4-3 resolves, tonic on top"
+ },
+ {
+  "name": "Q026",
+  "verdict": "plausible",
+  "reason": "final tonic, tonic on top"
+ },
+ {
+  "name": "Q027",
+  "verdict": "doubtful",
+  "reason": "one of many alternations of V and I, close only faint"
+ },
+ {
+  "name": "Q028",
+  "verdict": "plausible",
+  "reason": "iv6-V in D minor, held A triad"
+ },
+ {
+  "name": "Q029",
+  "verdict": "plausible",
+  "reason": "six-four, V7, I in B, tonic on top"
+ },
+ {
+  "name": "Q030",
+  "verdict": "wrong",
+  "reason": "V7 in inversion, off the beat, in mid-figure"
+ },
+ {
+  "name": "Q031",
+  "verdict": "plausible",
+  "reason": "G to C with rising leading-note close, parallel to the G close before"
+ },
+ {
+  "name": "Q032",
+  "verdict": "doubtful",
+  "reason": "V under a suspension, bass moves straight on to I6"
+ },
+ {
+  "name": "Q033",
+  "verdict": "plausible",
+  "reason": "E triad approached by its own V, held chord"
+ },
+ {
+  "name": "Q034",
+  "verdict": "plausible",
+  "reason": "arrival on V, held for the bar"
+ },
+ {
+  "name": "Q035",
+  "verdict": "doubtful",
+  "reason": "V-I in root position, but inside a chain of suspensions"
+ },
+ {
+  "name": "Q036",
+  "verdict": "plausible",
+  "reason": "4-3 over V, then tonic in bass and on top"
+ },
+ {
+  "name": "Q037",
+  "verdict": "plausible",
+  "reason": "VI-V in G minor, melody rests on V"
+ },
+ {
+  "name": "Q038",
+  "verdict": "doubtful",
+  "reason": "V already arrived a beat earlier, this restates it"
+ },
+ {
+  "name": "Q039",
+  "verdict": "plausible",
+  "reason": "iv-V, G triad held and repeated"
+ },
+ {
+  "name": "Q040",
+  "verdict": "plausible",
+  "reason": "six-four, V, I in F, tonic on top"
+ },
+ {
+  "name": "Q041",
+  "verdict": "plausible",
+  "reason": "six-four, V7, i in G minor, new idea follows"
+ },
+ {
+  "name": "Q042",
+  "verdict": "plausible",
+  "reason": "B triad with a hold, V of E made strong by its own dominant"
+ },
+ {
+  "name": "Q043",
+  "verdict": "wrong",
+  "reason": "passing tonic before the cadential six-four"
+ },
+ {
+  "name": "Q044",
+  "verdict": "doubtful",
+  "reason": "one of many alternations of V and I"
+ },
+ {
+  "name": "Q045",
+  "verdict": "plausible",
+  "reason": "i-V in B minor, held chord"
+ },
+ {
+  "name": "Q046",
+  "verdict": "plausible",
+  "reason": "augmented sixth to V with six-four resolving"
+ },
+ {
+  "name": "Q047",
+  "verdict": "plausible",
+  "reason": "V7-i, end of the piece"
+ },
+ {
+  "name": "Q048",
+  "verdict": "wrong",
+  "reason": "repeated accompaniment chord before the change"
+ },
+ {
+  "name": "Q049",
+  "verdict": "plausible",
+  "reason": "six-four, V, I in B, held"
+ },
+ {
+  "name": "Q050",
+  "verdict": "doubtful",
+  "reason": "V-i with the third on top, but it opens the next phrase after a close on V"
+ },
+ {
+  "name": "Q051",
+  "verdict": "plausible",
+  "reason": "IV-V in Bb, held chord and rest"
+ },
+ {
+  "name": "Q052",
+  "verdict": "doubtful",
+  "reason": "G triad is one of many alternations, not clearly a goal"
+ },
+ {
+  "name": "Q053",
+  "verdict": "plausible",
+  "reason": "V-I closes a two-bar unit that is then repeated"
+ },
+ {
+  "name": "Q054",
+  "verdict": "plausible",
+  "reason": "V7-I at the end, tonic on top"
+ },
+ {
+  "name": "Q055",
+  "verdict": "doubtful",
+  "reason": "half cadence is clear, but D and G natural make it Bb major"
+ },
+ {
+  "name": "Q056",
+  "verdict": "plausible",
+  "reason": "run over V7 lands on the tonic, then a rest"
+ },
+ {
+  "name": "Q057",
+  "verdict": "plausible",
+  "reason": "V-I with 4-3 before it, end of the piece"
+ },
+ {
+  "name": "Q058",
+  "verdict": "plausible",
+  "reason": "V-I in B with 4-3, tonic on top, held"
+ },
+ {
+  "name": "Q059",
+  "verdict": "doubtful",
+  "reason": "iv-V, but the 4-3 over V drives on to the tonic"
+ },
+ {
+  "name": "Q060",
+  "verdict": "plausible",
+  "reason": "diminished seventh of V to a held A triad"
+ },
+ {
+  "name": "Q061",
+  "verdict": "doubtful",
+  "reason": "A-D in root position, but the bass moves on round the fifths"
+ },
+ {
+  "name": "Q062",
+  "verdict": "plausible",
+  "reason": "V in root position held for the bar after i6-iv"
+ },
+ {
+  "name": "Q063",
+  "verdict": "plausible",
+  "reason": "held A triad after its own diminished chord"
+ },
+ {
+  "name": "Q064",
+  "verdict": "wrong",
+  "reason": "clear full cadence in F, nothing makes F a dominant"
+ },
+ {
+  "name": "Q065",
+  "verdict": "wrong",
+  "reason": "accompaniment note after the close two beats earlier"
+ },
+ {
+  "name": "Q066",
+  "verdict": "plausible",
+  "reason": "iv6-V in C minor, held chord"
+ },
+ {
+  "name": "Q067",
+  "verdict": "plausible",
+  "reason": "long V7 run lands on Eb, then silence"
+ },
+ {
+  "name": "Q068",
+  "verdict": "plausible",
+  "reason": "stepwise bass to V, melody holds"
+ },
+ {
+  "name": "Q069",
+  "verdict": "plausible",
+  "reason": "V7-I with tonic on top closes a repeated unit"
+ },
+ {
+  "name": "Q070",
+  "verdict": "plausible",
+  "reason": "V7-I in closing chords, then silence"
+ },
+ {
+  "name": "Q071",
+  "verdict": "plausible",
+  "reason": "V-I with third on top closes the group before a new figure"
+ },
+ {
+  "name": "Q072",
+  "verdict": "plausible",
+  "reason": "iio6-V, held"
+ },
+ {
+  "name": "Q073",
+  "verdict": "doubtful",
+  "reason": "C triad reached from its leading-note chord, but bass runs on to i6"
+ },
+ {
+  "name": "Q074",
+  "verdict": "doubtful",
+  "reason": "C triad after its own V6, but leads straight on to F"
+ },
+ {
+  "name": "Q075",
+  "verdict": "wrong",
+  "reason": "suspension over V, the close comes two beats later"
+ },
+ {
+  "name": "Q076",
+  "verdict": "plausible",
+  "reason": "six-four, V7, I in D, tonic on top"
+ },
+ {
+  "name": "Q077",
+  "verdict": "plausible",
+  "reason": "arrival on V, held with rest in the melody"
+ },
+ {
+  "name": "Q078",
+  "verdict": "plausible",
+  "reason": "six-four, V7, tonic in bass and on top"
+ },
+ {
+  "name": "Q079",
+  "verdict": "plausible",
+  "reason": "six-four, V, i in G minor, tonic on top"
+ },
+ {
+  "name": "Q080",
+  "verdict": "plausible",
+  "reason": "arrival on V before a solo flourish"
+ },
+ {
+  "name": "Q081",
+  "verdict": "plausible",
+  "reason": "V with 4-3, then a held rest"
+ },
+ {
+  "name": "Q082",
+  "verdict": "plausible",
+  "reason": "six-four, V7, I in A, tonic on top"
+ },
+ {
+  "name": "Q083",
+  "verdict": "wrong",
+  "reason": "middle of a cadential six-four, run continues"
+ },
+ {
+  "name": "Q084",
+  "verdict": "plausible",
+  "reason": "run ends on a full F triad, new idea follows"
+ },
+ {
+  "name": "Q085",
+  "verdict": "doubtful",
+  "reason": "V-I under an appoggiatura, inside a continuing pattern"
+ },
+ {
+  "name": "Q086",
+  "verdict": "plausible",
+  "reason": "V7-I in Eb, tonic on top, closing bars over a pedal"
+ },
+ {
+  "name": "Q087",
+  "verdict": "doubtful",
+  "reason": "move to V so early in the opening, chord simply goes on"
+ },
+ {
+  "name": "Q088",
+  "verdict": "plausible",
+  "reason": "V7-I in D, tonic on top, closing bars follow"
+ },
+ {
+  "name": "Q089",
+  "verdict": "plausible",
+  "reason": "V-i in G minor, tonic on top, then bare repeated notes"
+ },
+ {
+  "name": "Q090",
+  "verdict": "plausible",
+  "reason": "V7-i in A minor, tonic on top, held"
+ }
+]

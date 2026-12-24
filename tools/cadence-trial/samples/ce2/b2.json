@@ -1,0 +1,387 @@
+[
+ {
+  "name": "Q078",
+  "verdict": "doubtful",
+  "reason": "D is the fermata goal but arrived a beat earlier, after its own C# leading note"
+ },
+ {
+  "name": "Q079",
+  "verdict": "plausible",
+  "reason": "V7-I with 4-3 resolution closes the phrase"
+ },
+ {
+  "name": "Q080",
+  "verdict": "wrong",
+  "reason": "C7 passes on to F, which is the goal"
+ },
+ {
+  "name": "Q081",
+  "verdict": "doubtful",
+  "reason": "It6-V-i in passing, phrase runs on at once to the Bb cadence"
+ },
+ {
+  "name": "Q082",
+  "verdict": "plausible",
+  "reason": "root-position V with fermata"
+ },
+ {
+  "name": "Q083",
+  "verdict": "plausible",
+  "reason": "V of E minor held under a fermata"
+ },
+ {
+  "name": "Q084",
+  "verdict": "doubtful",
+  "reason": "arrival on C, but it seems to open a sequence"
+ },
+ {
+  "name": "Q085",
+  "verdict": "plausible",
+  "reason": "Ger65-V then silence, F# follows"
+ },
+ {
+  "name": "Q086",
+  "verdict": "wrong",
+  "reason": "upbeat 6/4 chord, not a dominant"
+ },
+ {
+  "name": "Q087",
+  "verdict": "doubtful",
+  "reason": "V7-I inside a running sequence, no close"
+ },
+ {
+  "name": "Q088",
+  "verdict": "plausible",
+  "reason": "held chord then silence"
+ },
+ {
+  "name": "Q089",
+  "verdict": "plausible",
+  "reason": "PAC in Bb"
+ },
+ {
+  "name": "Q090",
+  "verdict": "plausible",
+  "reason": "ii-V-i-i6-V, fermata on V"
+ },
+ {
+  "name": "Q091",
+  "verdict": "doubtful",
+  "reason": "V7-I but the phrase runs on to the real cadence two bars later"
+ },
+ {
+  "name": "Q092",
+  "verdict": "doubtful",
+  "reason": "F already sounds as tonic after E natural and dim. chord over F"
+ },
+ {
+  "name": "Q093",
+  "verdict": "plausible",
+  "reason": "i64-V7-i with tonic on top"
+ },
+ {
+  "name": "Q094",
+  "verdict": "plausible",
+  "reason": "V7-I at the end, major third"
+ },
+ {
+  "name": "Q095",
+  "verdict": "plausible",
+  "reason": "four-bar group ends on root-position V"
+ },
+ {
+  "name": "Q096",
+  "verdict": "doubtful",
+  "reason": "arrival on vi in mid-phrase, melody moves on"
+ },
+ {
+  "name": "Q097",
+  "verdict": "wrong",
+  "reason": "cadential 6/4 opening the next move, not an end"
+ },
+ {
+  "name": "Q098",
+  "verdict": "plausible",
+  "reason": "E-D-C-B over vi to V with fermata"
+ },
+ {
+  "name": "Q099",
+  "verdict": "wrong",
+  "reason": "middle of a rising sequence"
+ },
+ {
+  "name": "Q100",
+  "verdict": "plausible",
+  "reason": "V7-I, tonic on top, fermata"
+ },
+ {
+  "name": "Q101",
+  "verdict": "wrong",
+  "reason": "neighbour chord over a dominant pedal"
+ },
+ {
+  "name": "Q102",
+  "verdict": "plausible",
+  "reason": "V7-i with third on top, fermata"
+ },
+ {
+  "name": "Q103",
+  "verdict": "wrong",
+  "reason": "deceptive move, C enters in the bass at once"
+ },
+ {
+  "name": "Q104",
+  "verdict": "wrong",
+  "reason": "only an accompaniment note under a held melody note"
+ },
+ {
+  "name": "Q105",
+  "verdict": "doubtful",
+  "reason": "V already reached two bars earlier, restated here"
+ },
+ {
+  "name": "Q106",
+  "verdict": "doubtful",
+  "reason": "opening one-bar idea I-V, V comes early and is answered at once"
+ },
+ {
+  "name": "Q107",
+  "verdict": "plausible",
+  "reason": "iv6-V/V-V, rest on E major"
+ },
+ {
+  "name": "Q108",
+  "verdict": "plausible",
+  "reason": "V7-I at the end, tonic on top"
+ },
+ {
+  "name": "Q109",
+  "verdict": "doubtful",
+  "reason": "Eb is heard as tonic, only Db hints at Ab"
+ },
+ {
+  "name": "Q110",
+  "verdict": "plausible",
+  "reason": "PAC in A"
+ },
+ {
+  "name": "Q111",
+  "verdict": "plausible",
+  "reason": "short gesture ends on the downbeat before a rest"
+ },
+ {
+  "name": "Q112",
+  "verdict": "plausible",
+  "reason": "end of the repeated closing idea on tonic"
+ },
+ {
+  "name": "Q113",
+  "verdict": "plausible",
+  "reason": "V7-I with tonic on top, new idea follows"
+ },
+ {
+  "name": "Q114",
+  "verdict": "doubtful",
+  "reason": "V of G is reached, but Eb and Bb say minor"
+ },
+ {
+  "name": "Q115",
+  "verdict": "plausible",
+  "reason": "two-bar idea closes on tonic with held note"
+ },
+ {
+  "name": "Q116",
+  "verdict": "plausible",
+  "reason": "repeated i64-V-i closing cadence"
+ },
+ {
+  "name": "Q117",
+  "verdict": "doubtful",
+  "reason": "V7-i, but it launches the next passage"
+ },
+ {
+  "name": "Q118",
+  "verdict": "plausible",
+  "reason": "V7-I closing cadence, tonic on top"
+ },
+ {
+  "name": "Q119",
+  "verdict": "plausible",
+  "reason": "I to root-position V ends a four-bar group"
+ },
+ {
+  "name": "Q120",
+  "verdict": "plausible",
+  "reason": "ii6-I64-V-I closes"
+ },
+ {
+  "name": "Q121",
+  "verdict": "plausible",
+  "reason": "Ger65-V then silence"
+ },
+ {
+  "name": "Q122",
+  "verdict": "wrong",
+  "reason": "middle of a dominant arpeggio"
+ },
+ {
+  "name": "Q123",
+  "verdict": "plausible",
+  "reason": "V7-I at the end"
+ },
+ {
+  "name": "Q124",
+  "verdict": "plausible",
+  "reason": "It6-V, dominant prolonged"
+ },
+ {
+  "name": "Q125",
+  "verdict": "plausible",
+  "reason": "V-I in Bb with fermata"
+ },
+ {
+  "name": "Q126",
+  "verdict": "plausible",
+  "reason": "root-position V as goal, prolonged"
+ },
+ {
+  "name": "Q127",
+  "verdict": "doubtful",
+  "reason": "V7-I in A, but the chord opens the final approach to E"
+ },
+ {
+  "name": "Q128",
+  "verdict": "plausible",
+  "reason": "V7-i with tonic on top"
+ },
+ {
+  "name": "Q129",
+  "verdict": "doubtful",
+  "reason": "small motive before a rest, line goes on to the V"
+ },
+ {
+  "name": "Q130",
+  "verdict": "plausible",
+  "reason": "ii65-V ends the four-bar group"
+ },
+ {
+  "name": "Q131",
+  "verdict": "doubtful",
+  "reason": "C sounds as tonic after G, F minor only faintly suggested"
+ },
+ {
+  "name": "Q132",
+  "verdict": "plausible",
+  "reason": "IV-V7-I with third on top"
+ },
+ {
+  "name": "Q133",
+  "verdict": "wrong",
+  "reason": "augmented chord before i64-V-i, goal is C"
+ },
+ {
+  "name": "Q134",
+  "verdict": "wrong",
+  "reason": "F is V of Bb minor, only a brief neighbour chord before it"
+ },
+ {
+  "name": "Q135",
+  "verdict": "plausible",
+  "reason": "long V7-I, tonic on top"
+ },
+ {
+  "name": "Q136",
+  "verdict": "doubtful",
+  "reason": "V-chord in a moving sequence, not a clear goal"
+ },
+ {
+  "name": "Q137",
+  "verdict": "plausible",
+  "reason": "V7-i, tonic on top, over new pedal"
+ },
+ {
+  "name": "Q138",
+  "verdict": "plausible",
+  "reason": "iv-V7-i, tonic on top"
+ },
+ {
+  "name": "Q139",
+  "verdict": "wrong",
+  "reason": "V arrived earlier in the bar, and the mode is minor"
+ },
+ {
+  "name": "Q140",
+  "verdict": "doubtful",
+  "reason": "V-I near the start, phrase runs on to its fermata"
+ },
+ {
+  "name": "Q141",
+  "verdict": "plausible",
+  "reason": "ii65-V-I with third on top, fermata"
+ },
+ {
+  "name": "Q142",
+  "verdict": "plausible",
+  "reason": "ii65-V7-I, tonic on top, fermata"
+ },
+ {
+  "name": "Q143",
+  "verdict": "plausible",
+  "reason": "root-position V with fermata"
+ },
+ {
+  "name": "Q144",
+  "verdict": "plausible",
+  "reason": "V7-i with third on top, idea closes then is moved"
+ },
+ {
+  "name": "Q145",
+  "verdict": "wrong",
+  "reason": "neighbour chord over a dominant pedal"
+ },
+ {
+  "name": "Q146",
+  "verdict": "wrong",
+  "reason": "C in mid-motion, cadence comes later"
+ },
+ {
+  "name": "Q147",
+  "verdict": "plausible",
+  "reason": "V7-I, tonic on top"
+ },
+ {
+  "name": "Q148",
+  "verdict": "plausible",
+  "reason": "ii6-I64-V7-I"
+ },
+ {
+  "name": "Q149",
+  "verdict": "plausible",
+  "reason": "V7-I with fermata, tonic on top"
+ },
+ {
+  "name": "Q150",
+  "verdict": "plausible",
+  "reason": "V-I at the end"
+ },
+ {
+  "name": "Q151",
+  "verdict": "doubtful",
+  "reason": "G is itself made tonic by F#, music runs on"
+ },
+ {
+  "name": "Q152",
+  "verdict": "wrong",
+  "reason": "passing note B within F#7"
+ },
+ {
+  "name": "Q153",
+  "verdict": "doubtful",
+  "reason": "V-I arrival, but it begins the next group"
+ },
+ {
+  "name": "Q154",
+  "verdict": "doubtful",
+  "reason": "G reached by a repeated pattern that runs on"
+ }
+]

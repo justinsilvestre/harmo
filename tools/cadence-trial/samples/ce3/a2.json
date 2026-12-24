@@ -1,0 +1,452 @@
+[
+ {
+  "name": "Q091",
+  "verdict": "plausible",
+  "reason": "V7-i in Bb minor, fermata follows"
+ },
+ {
+  "name": "Q092",
+  "verdict": "wrong",
+  "reason": "the chord here is still the I64; the dominant triad comes a beat later"
+ },
+ {
+  "name": "Q093",
+  "verdict": "plausible",
+  "reason": "V7-I in C, C on top, rest follows"
+ },
+ {
+  "name": "Q094",
+  "verdict": "plausible",
+  "reason": "V-I in A, A on top, fermata"
+ },
+ {
+  "name": "Q095",
+  "verdict": "plausible",
+  "reason": "E major with G# resolves to a held A major chord"
+ },
+ {
+  "name": "Q096",
+  "verdict": "plausible",
+  "reason": "V65-I in F, long chord at a fermata"
+ },
+ {
+  "name": "Q097",
+  "verdict": "plausible",
+  "reason": "arrival on a held B major triad, fermata follows"
+ },
+ {
+  "name": "Q098",
+  "verdict": "plausible",
+  "reason": "viio/V to V, repeated goal on A major"
+ },
+ {
+  "name": "Q099",
+  "verdict": "plausible",
+  "reason": "long D major triad reached from G minor"
+ },
+ {
+  "name": "Q100",
+  "verdict": "plausible",
+  "reason": "I64-V7-I close in Bb"
+ },
+ {
+  "name": "Q101",
+  "verdict": "plausible",
+  "reason": "V7-I closes the short idea, G on top, rest follows"
+ },
+ {
+  "name": "Q102",
+  "verdict": "plausible",
+  "reason": "I64-V-i in C minor, C on top"
+ },
+ {
+  "name": "Q103",
+  "verdict": "plausible",
+  "reason": "V triad held at a fermata"
+ },
+ {
+  "name": "Q104",
+  "verdict": "doubtful",
+  "reason": "V-I in Bb but early in the phrase, which runs on"
+ },
+ {
+  "name": "Q105",
+  "verdict": "plausible",
+  "reason": "final cadence of the piece"
+ },
+ {
+  "name": "Q106",
+  "verdict": "plausible",
+  "reason": "arrival on a held B major triad, fermata follows"
+ },
+ {
+  "name": "Q107",
+  "verdict": "plausible",
+  "reason": "short opening idea cut off by a rest"
+ },
+ {
+  "name": "Q108",
+  "verdict": "plausible",
+  "reason": "i-V in A minor at a fermata"
+ },
+ {
+  "name": "Q109",
+  "verdict": "plausible",
+  "reason": "unison C on the dominant followed by long silence"
+ },
+ {
+  "name": "Q110",
+  "verdict": "plausible",
+  "reason": "I64-V7-i in A minor, A on top"
+ },
+ {
+  "name": "Q111",
+  "verdict": "plausible",
+  "reason": "I64-V7-I in D, D on top"
+ },
+ {
+  "name": "Q112",
+  "verdict": "plausible",
+  "reason": "I64-V7-I on F closes the group"
+ },
+ {
+  "name": "Q113",
+  "verdict": "doubtful",
+  "reason": "V in alternation with i; the group goes on to the next bar's V"
+ },
+ {
+  "name": "Q114",
+  "verdict": "wrong",
+  "reason": "two-part A major, bass moves on, V-I in A and mid-phrase"
+ },
+ {
+  "name": "Q115",
+  "verdict": "plausible",
+  "reason": "viio6/V to V at a fermata"
+ },
+ {
+  "name": "Q116",
+  "verdict": "plausible",
+  "reason": "ii6-I64-V7-I in Ab"
+ },
+ {
+  "name": "Q117",
+  "verdict": "plausible",
+  "reason": "viio6/V to V at a fermata"
+ },
+ {
+  "name": "Q118",
+  "verdict": "plausible",
+  "reason": "V-I in A major at the end, C# on top"
+ },
+ {
+  "name": "Q119",
+  "verdict": "plausible",
+  "reason": "V7-i in G minor near the end"
+ },
+ {
+  "name": "Q120",
+  "verdict": "wrong",
+  "reason": "E7-A is an authentic cadence in A; nothing suggests D minor"
+ },
+ {
+  "name": "Q121",
+  "verdict": "plausible",
+  "reason": "final V7-I with suspension resolving"
+ },
+ {
+  "name": "Q122",
+  "verdict": "plausible",
+  "reason": "i-iv-i group ends with a rest"
+ },
+ {
+  "name": "Q123",
+  "verdict": "plausible",
+  "reason": "VI-ii6-V on a held D major triad"
+ },
+ {
+  "name": "Q124",
+  "verdict": "plausible",
+  "reason": "viio6/V to V, strong arrival on B"
+ },
+ {
+  "name": "Q125",
+  "verdict": "plausible",
+  "reason": "I64-V7-I in F with F on top"
+ },
+ {
+  "name": "Q126",
+  "verdict": "plausible",
+  "reason": "I64-V7-I in G, G on top"
+ },
+ {
+  "name": "Q127",
+  "verdict": "plausible",
+  "reason": "G minor to a repeated D major triad, group ends"
+ },
+ {
+  "name": "Q128",
+  "verdict": "doubtful",
+  "reason": "long halt, but on an unresolved V43/V"
+ },
+ {
+  "name": "Q129",
+  "verdict": "plausible",
+  "reason": "augmented sixth to V, repeated chords"
+ },
+ {
+  "name": "Q130",
+  "verdict": "plausible",
+  "reason": "viio6/V to V, group arrives on B"
+ },
+ {
+  "name": "Q131",
+  "verdict": "wrong",
+  "reason": "mid-run, V already sounding, music drives on to Bb"
+ },
+ {
+  "name": "Q132",
+  "verdict": "plausible",
+  "reason": "viio7/V to V, final chord"
+ },
+ {
+  "name": "Q133",
+  "verdict": "doubtful",
+  "reason": "V7-i motion, but melody runs on and the group closes later"
+ },
+ {
+  "name": "Q134",
+  "verdict": "doubtful",
+  "reason": "V on a weak beat, passing in the middle of the phrase"
+ },
+ {
+  "name": "Q135",
+  "verdict": "wrong",
+  "reason": "V with suspension resolves to A, where the phrase closes"
+ },
+ {
+  "name": "Q136",
+  "verdict": "plausible",
+  "reason": "V-i in D minor, D on top"
+ },
+ {
+  "name": "Q137",
+  "verdict": "wrong",
+  "reason": "chord on D has C, Eb and F#: cadence evaded"
+ },
+ {
+  "name": "Q138",
+  "verdict": "doubtful",
+  "reason": "V7-I arrival, but inside a repeating vamp and melody goes on"
+ },
+ {
+  "name": "Q139",
+  "verdict": "plausible",
+  "reason": "i6-iv area to a held D major triad"
+ },
+ {
+  "name": "Q140",
+  "verdict": "plausible",
+  "reason": "viio7/V to V, then silence"
+ },
+ {
+  "name": "Q141",
+  "verdict": "plausible",
+  "reason": "tonicized B major triad at a fermata, E minor before and after"
+ },
+ {
+  "name": "Q142",
+  "verdict": "plausible",
+  "reason": "long A major chord after D minor and E, D minor follows"
+ },
+ {
+  "name": "Q143",
+  "verdict": "plausible",
+  "reason": "iv6-V, long held chord"
+ },
+ {
+  "name": "Q144",
+  "verdict": "wrong",
+  "reason": "F is tonic here and has long been sounding"
+ },
+ {
+  "name": "Q145",
+  "verdict": "plausible",
+  "reason": "long V7 to i, G on top"
+ },
+ {
+  "name": "Q146",
+  "verdict": "doubtful",
+  "reason": "V-I, but the phrase closed on V and a new one starts here"
+ },
+ {
+  "name": "Q147",
+  "verdict": "doubtful",
+  "reason": "V arrives but starts a new pedal passage rather than ending a group"
+ },
+ {
+  "name": "Q148",
+  "verdict": "plausible",
+  "reason": "V7-I in D followed by silence"
+ },
+ {
+  "name": "Q149",
+  "verdict": "wrong",
+  "reason": "middle of a running scale"
+ },
+ {
+  "name": "Q150",
+  "verdict": "doubtful",
+  "reason": "dominant approach to C, but C behaves as a new tonic"
+ },
+ {
+  "name": "Q151",
+  "verdict": "wrong",
+  "reason": "passing step in a sequence of fifths"
+ },
+ {
+  "name": "Q152",
+  "verdict": "wrong",
+  "reason": "brief weak-beat chord, phrase runs on to the E cadence"
+ },
+ {
+  "name": "Q153",
+  "verdict": "plausible",
+  "reason": "V-i in G minor, G on top"
+ },
+ {
+  "name": "Q154",
+  "verdict": "plausible",
+  "reason": "V in F at a fermata"
+ },
+ {
+  "name": "Q155",
+  "verdict": "wrong",
+  "reason": "V with suspension leads to i, where the phrase closes"
+ },
+ {
+  "name": "Q156",
+  "verdict": "plausible",
+  "reason": "i-V followed by a rest, then echoed"
+ },
+ {
+  "name": "Q157",
+  "verdict": "wrong",
+  "reason": "E is tonic over its own pedal"
+ },
+ {
+  "name": "Q158",
+  "verdict": "plausible",
+  "reason": "ii6-V7-I in G, G on top"
+ },
+ {
+  "name": "Q159",
+  "verdict": "plausible",
+  "reason": "final V7-I in G"
+ },
+ {
+  "name": "Q160",
+  "verdict": "plausible",
+  "reason": "V in Bb minor held at a fermata"
+ },
+ {
+  "name": "Q161",
+  "verdict": "wrong",
+  "reason": "middle of a running scale"
+ },
+ {
+  "name": "Q162",
+  "verdict": "doubtful",
+  "reason": "the close is V7-I in D with C#; G only by context"
+ },
+ {
+  "name": "Q163",
+  "verdict": "wrong",
+  "reason": "passing point in a continuous rise"
+ },
+ {
+  "name": "Q164",
+  "verdict": "plausible",
+  "reason": "V7-I in F at a fermata"
+ },
+ {
+  "name": "Q165",
+  "verdict": "wrong",
+  "reason": "offbeat note within a V-I prolongation"
+ },
+ {
+  "name": "Q166",
+  "verdict": "wrong",
+  "reason": "F is tonic here, mid-figure"
+ },
+ {
+  "name": "Q167",
+  "verdict": "plausible",
+  "reason": "big arrival on F triad, texture breaks off"
+ },
+ {
+  "name": "Q168",
+  "verdict": "plausible",
+  "reason": "viio7/V to V, dominant pedal follows"
+ },
+ {
+  "name": "Q169",
+  "verdict": "plausible",
+  "reason": "It6-I64-V-i in C minor, C on top"
+ },
+ {
+  "name": "Q170",
+  "verdict": "plausible",
+  "reason": "V7-I in A, A on top"
+ },
+ {
+  "name": "Q171",
+  "verdict": "doubtful",
+  "reason": "sequence step; tonicized iv begins the next unit"
+ },
+ {
+  "name": "Q172",
+  "verdict": "wrong",
+  "reason": "V right at the start of the phrase, which runs on"
+ },
+ {
+  "name": "Q173",
+  "verdict": "wrong",
+  "reason": "no dominant triad here; mid-figure over a C pedal"
+ },
+ {
+  "name": "Q174",
+  "verdict": "wrong",
+  "reason": "B minor context, V7 long sounding and moves on to B"
+ },
+ {
+  "name": "Q175",
+  "verdict": "plausible",
+  "reason": "iv6-V in E minor at a fermata"
+ },
+ {
+  "name": "Q176",
+  "verdict": "wrong",
+  "reason": "I64-V7-I in A; nothing suggests D minor"
+ },
+ {
+  "name": "Q177",
+  "verdict": "plausible",
+  "reason": "I64-V7-I in G, G on top"
+ },
+ {
+  "name": "Q178",
+  "verdict": "doubtful",
+  "reason": "viio7 to a held C major, but a step in a modulating sequence"
+ },
+ {
+  "name": "Q179",
+  "verdict": "doubtful",
+  "reason": "V7-I arrival, but melody runs straight on to bar 4"
+ },
+ {
+  "name": "Q180",
+  "verdict": "plausible",
+  "reason": "V-i in G minor, G on top"
+ }
+]

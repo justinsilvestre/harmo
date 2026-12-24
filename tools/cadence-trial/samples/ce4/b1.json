@@ -1,0 +1,422 @@
+[
+ {
+  "name": "Q001",
+  "verdict": "wrong",
+  "reason": "E is the tonic after V7-I in E, closing section"
+ },
+ {
+  "name": "Q002",
+  "verdict": "plausible",
+  "reason": "B reached by strong E-major progression, then silence"
+ },
+ {
+  "name": "Q003",
+  "verdict": "plausible",
+  "reason": "i to V, long chord then silence"
+ },
+ {
+  "name": "Q004",
+  "verdict": "plausible",
+  "reason": "vii/V to V, then dominant prolonged to a rest"
+ },
+ {
+  "name": "Q005",
+  "verdict": "wrong",
+  "reason": "applied chord to G inside a running phrase; no close"
+ },
+ {
+  "name": "Q006",
+  "verdict": "wrong",
+  "reason": "B begins the next descending phrase after I"
+ },
+ {
+  "name": "Q007",
+  "verdict": "plausible",
+  "reason": "repeated G triad, held as end of a short group"
+ },
+ {
+  "name": "Q008",
+  "verdict": "plausible",
+  "reason": "clear V triad ending four-bar phrase before restart"
+ },
+ {
+  "name": "Q009",
+  "verdict": "wrong",
+  "reason": "A is tonic after V65 in A, no goal here"
+ },
+ {
+  "name": "Q010",
+  "verdict": "wrong",
+  "reason": "D is the local tonic, mid-run"
+ },
+ {
+  "name": "Q011",
+  "verdict": "plausible",
+  "reason": "iv6 to V, held for a bar"
+ },
+ {
+  "name": "Q012",
+  "verdict": "plausible",
+  "reason": "applied dominant to V, then dominant pedal"
+ },
+ {
+  "name": "Q013",
+  "verdict": "plausible",
+  "reason": "i to V triad held through the bar"
+ },
+ {
+  "name": "Q014",
+  "verdict": "doubtful",
+  "reason": "iv6-V is mid-phrase, bass moves straight on"
+ },
+ {
+  "name": "Q015",
+  "verdict": "plausible",
+  "reason": "F to C held, group closes, new start on d"
+ },
+ {
+  "name": "Q016",
+  "verdict": "plausible",
+  "reason": "V triad under fermata"
+ },
+ {
+  "name": "Q017",
+  "verdict": "doubtful",
+  "reason": "ii-V ends only a short idea, V42 leads straight on"
+ },
+ {
+  "name": "Q018",
+  "verdict": "plausible",
+  "reason": "V with 4-3 under fermata"
+ },
+ {
+  "name": "Q019",
+  "verdict": "wrong",
+  "reason": "cadential 64 to C as tonic of C"
+ },
+ {
+  "name": "Q020",
+  "verdict": "plausible",
+  "reason": "V under fermata"
+ },
+ {
+  "name": "Q021",
+  "verdict": "plausible",
+  "reason": "IV-V then rest"
+ },
+ {
+  "name": "Q022",
+  "verdict": "doubtful",
+  "reason": "dominant seventh already reached a bar earlier"
+ },
+ {
+  "name": "Q023",
+  "verdict": "plausible",
+  "reason": "scale down to hammered V, then rest"
+ },
+ {
+  "name": "Q024",
+  "verdict": "plausible",
+  "reason": "cadential 64 to V, then rest"
+ },
+ {
+  "name": "Q025",
+  "verdict": "plausible",
+  "reason": "ii6-IV-V long chord; next rhythmic unit starts on I"
+ },
+ {
+  "name": "Q026",
+  "verdict": "plausible",
+  "reason": "V held for two bars, fermata"
+ },
+ {
+  "name": "Q027",
+  "verdict": "plausible",
+  "reason": "ii6-V at end of four-bar phrase"
+ },
+ {
+  "name": "Q028",
+  "verdict": "plausible",
+  "reason": "V under fermata after leading-note chord"
+ },
+ {
+  "name": "Q029",
+  "verdict": "plausible",
+  "reason": "augmented sixth to V"
+ },
+ {
+  "name": "Q030",
+  "verdict": "plausible",
+  "reason": "French sixth to V, dominant pedal follows"
+ },
+ {
+  "name": "Q031",
+  "verdict": "doubtful",
+  "reason": "melody closes but V already arrived two beats earlier"
+ },
+ {
+  "name": "Q032",
+  "verdict": "doubtful",
+  "reason": "V gains its seventh and drives on to I"
+ },
+ {
+  "name": "Q033",
+  "verdict": "plausible",
+  "reason": "V under fermata"
+ },
+ {
+  "name": "Q034",
+  "verdict": "plausible",
+  "reason": "V bar ending in fermata"
+ },
+ {
+  "name": "Q035",
+  "verdict": "plausible",
+  "reason": "V65/V to V, dominant pedal"
+ },
+ {
+  "name": "Q036",
+  "verdict": "plausible",
+  "reason": "ii6 to cadential 64 and V, running motion stops"
+ },
+ {
+  "name": "Q037",
+  "verdict": "wrong",
+  "reason": "A chord is a link in a sequence, no close"
+ },
+ {
+  "name": "Q038",
+  "verdict": "plausible",
+  "reason": "four-bar antecedent ends on V, theme restarts"
+ },
+ {
+  "name": "Q039",
+  "verdict": "doubtful",
+  "reason": "applied dominant to V but continuous motion on to I"
+ },
+ {
+  "name": "Q040",
+  "verdict": "wrong",
+  "reason": "B is tonic just after cadence in B"
+ },
+ {
+  "name": "Q041",
+  "verdict": "plausible",
+  "reason": "V65/V to V under fermata"
+ },
+ {
+  "name": "Q042",
+  "verdict": "plausible",
+  "reason": "descent to F, prolonged over two bars"
+ },
+ {
+  "name": "Q043",
+  "verdict": "doubtful",
+  "reason": "V triad reached but the line continues without close"
+ },
+ {
+  "name": "Q044",
+  "verdict": "plausible",
+  "reason": "I6 to V, texture stops and new idea begins"
+ },
+ {
+  "name": "Q045",
+  "verdict": "doubtful",
+  "reason": "C is tonicised before, but final G sounds as tonic"
+ },
+ {
+  "name": "Q046",
+  "verdict": "doubtful",
+  "reason": "V reached but builds V7 leading back to I"
+ },
+ {
+  "name": "Q047",
+  "verdict": "doubtful",
+  "reason": "V already arrived earlier; moment is inside prolongation"
+ },
+ {
+  "name": "Q048",
+  "verdict": "plausible",
+  "reason": "i to V at end of idea, V prolonged"
+ },
+ {
+  "name": "Q049",
+  "verdict": "wrong",
+  "reason": "F is tonic over an F pedal"
+ },
+ {
+  "name": "Q050",
+  "verdict": "plausible",
+  "reason": "e to F sharp major, held several bars as goal"
+ },
+ {
+  "name": "Q051",
+  "verdict": "doubtful",
+  "reason": "V after 64 is held but passes on to E7"
+ },
+ {
+  "name": "Q052",
+  "verdict": "plausible",
+  "reason": "vii/V to V, idea ends and bass answers"
+ },
+ {
+  "name": "Q053",
+  "verdict": "plausible",
+  "reason": "augmented sixth to V, dominant prolongation"
+ },
+ {
+  "name": "Q054",
+  "verdict": "plausible",
+  "reason": "German sixth to cadential 64 and V, new idea follows"
+ },
+ {
+  "name": "Q055",
+  "verdict": "plausible",
+  "reason": "V under fermata"
+ },
+ {
+  "name": "Q056",
+  "verdict": "plausible",
+  "reason": "V under fermata"
+ },
+ {
+  "name": "Q057",
+  "verdict": "plausible",
+  "reason": "arrival on long prolonged V"
+ },
+ {
+  "name": "Q058",
+  "verdict": "plausible",
+  "reason": "V triad, then rest and new idea"
+ },
+ {
+  "name": "Q059",
+  "verdict": "plausible",
+  "reason": "V65/V to V, arpeggiated dominant"
+ },
+ {
+  "name": "Q060",
+  "verdict": "plausible",
+  "reason": "augmented sixth to V, dominant prolonged then rest"
+ },
+ {
+  "name": "Q061",
+  "verdict": "plausible",
+  "reason": "V under fermata"
+ },
+ {
+  "name": "Q062",
+  "verdict": "plausible",
+  "reason": "V43/V-type chord to long V"
+ },
+ {
+  "name": "Q063",
+  "verdict": "plausible",
+  "reason": "i to V, held on"
+ },
+ {
+  "name": "Q064",
+  "verdict": "plausible",
+  "reason": "raised fourth leads to long V"
+ },
+ {
+  "name": "Q065",
+  "verdict": "wrong",
+  "reason": "A is tonic in A, mid-phrase"
+ },
+ {
+  "name": "Q066",
+  "verdict": "plausible",
+  "reason": "V under fermata"
+ },
+ {
+  "name": "Q067",
+  "verdict": "plausible",
+  "reason": "German sixth to V, pedal follows"
+ },
+ {
+  "name": "Q068",
+  "verdict": "doubtful",
+  "reason": "ii-V ends only a short idea, V42 leads straight on"
+ },
+ {
+  "name": "Q069",
+  "verdict": "plausible",
+  "reason": "V43/V to V with suspension, end of idea"
+ },
+ {
+  "name": "Q070",
+  "verdict": "wrong",
+  "reason": "G is tonic in G, idea under way"
+ },
+ {
+  "name": "Q071",
+  "verdict": "plausible",
+  "reason": "iv6 to V, long chord"
+ },
+ {
+  "name": "Q072",
+  "verdict": "doubtful",
+  "reason": "64 on passing bass; V then moves on to VI"
+ },
+ {
+  "name": "Q073",
+  "verdict": "plausible",
+  "reason": "V under fermata"
+ },
+ {
+  "name": "Q074",
+  "verdict": "plausible",
+  "reason": "V as goal, then rest"
+ },
+ {
+  "name": "Q075",
+  "verdict": "wrong",
+  "reason": "C is tonic in C, idea under way"
+ },
+ {
+  "name": "Q076",
+  "verdict": "plausible",
+  "reason": "I to V, then silence"
+ },
+ {
+  "name": "Q077",
+  "verdict": "wrong",
+  "reason": "B begins the next descending phrase after I"
+ },
+ {
+  "name": "Q078",
+  "verdict": "plausible",
+  "reason": "iv7 to V, held as goal"
+ },
+ {
+  "name": "Q079",
+  "verdict": "doubtful",
+  "reason": "V passes back to i; real goal is next bar"
+ },
+ {
+  "name": "Q080",
+  "verdict": "wrong",
+  "reason": "applied chord to C inside a running phrase; no close"
+ },
+ {
+  "name": "Q081",
+  "verdict": "plausible",
+  "reason": "V under fermata"
+ },
+ {
+  "name": "Q082",
+  "verdict": "plausible",
+  "reason": "i to V, then silence"
+ },
+ {
+  "name": "Q083",
+  "verdict": "doubtful",
+  "reason": "C sounds more like tonic after IV than a dominant"
+ },
+ {
+  "name": "Q084",
+  "verdict": "plausible",
+  "reason": "i to V long chord, new figure starts after"
+ }
+]

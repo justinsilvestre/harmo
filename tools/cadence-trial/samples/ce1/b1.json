@@ -1,0 +1,377 @@
+[
+ {
+  "name": "Q001",
+  "verdict": "wrong",
+  "reason": "middle of a continuous run in thirds over V7"
+ },
+ {
+  "name": "Q002",
+  "verdict": "plausible",
+  "reason": "augmented-sixth/applied chords lead to E major, suspension resolves here, then a rest"
+ },
+ {
+  "name": "Q003",
+  "verdict": "wrong",
+  "reason": "F#7 to B with fermata closes in B; nothing suggests E major"
+ },
+ {
+  "name": "Q004",
+  "verdict": "doubtful",
+  "reason": "V7-I with E on top, but on a weak beat within a line that moves straight on"
+ },
+ {
+  "name": "Q005",
+  "verdict": "wrong",
+  "reason": "D chord is the penultimate dominant; the group closes on the next G chord"
+ },
+ {
+  "name": "Q006",
+  "verdict": "plausible",
+  "reason": "64-V7-i in root position, E on top, fermata"
+ },
+ {
+  "name": "Q007",
+  "verdict": "plausible",
+  "reason": "Augmented sixth to E, suspension resolves to G#; clear dominant goal"
+ },
+ {
+  "name": "Q008",
+  "verdict": "wrong",
+  "reason": "augmented-sixth chord pressing on to the next downbeat"
+ },
+ {
+  "name": "Q009",
+  "verdict": "wrong",
+  "reason": "dominant is in first inversion and the figuration runs on"
+ },
+ {
+  "name": "Q010",
+  "verdict": "wrong",
+  "reason": "passing stage in a sequence over a dominant pedal already sounding"
+ },
+ {
+  "name": "Q011",
+  "verdict": "wrong",
+  "reason": "V7 with seventh leading on through 64-V to A; not a goal"
+ },
+ {
+  "name": "Q012",
+  "verdict": "plausible",
+  "reason": "augmented sixth resolves to the E bass; 64 resolves to V, which is the goal"
+ },
+ {
+  "name": "Q013",
+  "verdict": "plausible",
+  "reason": "ii-V7-I in root position, F on top, fermata"
+ },
+ {
+  "name": "Q014",
+  "verdict": "plausible",
+  "reason": "64-V7-i in root position, D on top, then a rest"
+ },
+ {
+  "name": "Q015",
+  "verdict": "plausible",
+  "reason": "Ab7 to Db in root position, Db on top, fermata"
+ },
+ {
+  "name": "Q016",
+  "verdict": "plausible",
+  "reason": "A major chord with fermata after its own dominant, D major on both sides"
+ },
+ {
+  "name": "Q017",
+  "verdict": "doubtful",
+  "reason": "short motif ends, but it is echoed at once over an unresolved V7"
+ },
+ {
+  "name": "Q018",
+  "verdict": "wrong",
+  "reason": "passing V-I in the middle of a moving phrase that closes later"
+ },
+ {
+  "name": "Q019",
+  "verdict": "doubtful",
+  "reason": "dominant bass arrives, but with a 64 that opens an oscillating passage"
+ },
+ {
+  "name": "Q020",
+  "verdict": "plausible",
+  "reason": "long V to I in root position, C on top, held"
+ },
+ {
+  "name": "Q021",
+  "verdict": "plausible",
+  "reason": "V-I in root position, D on top, fermata"
+ },
+ {
+  "name": "Q022",
+  "verdict": "plausible",
+  "reason": "ii6-V7-I with F on top closes the group"
+ },
+ {
+  "name": "Q023",
+  "verdict": "plausible",
+  "reason": "chromatic rise reaches F, then a new idea starts"
+ },
+ {
+  "name": "Q024",
+  "verdict": "doubtful",
+  "reason": "quick V7-I inside a running tonic-dominant pattern"
+ },
+ {
+  "name": "Q025",
+  "verdict": "plausible",
+  "reason": "V7-I, melody arrives on held F while the bass takes over"
+ },
+ {
+  "name": "Q026",
+  "verdict": "plausible",
+  "reason": "long-held chord closes the group; a new descending pattern follows"
+ },
+ {
+  "name": "Q027",
+  "verdict": "doubtful",
+  "reason": "chord is the goal, but the struck note is an appoggiatura resolving later"
+ },
+ {
+  "name": "Q028",
+  "verdict": "plausible",
+  "reason": "G7 to C closes the phrase; new material follows"
+ },
+ {
+  "name": "Q029",
+  "verdict": "plausible",
+  "reason": "V7-I with A on top, codetta confirming the preceding cadence"
+ },
+ {
+  "name": "Q030",
+  "verdict": "plausible",
+  "reason": "64-V-i in root position, G on top, fermata"
+ },
+ {
+  "name": "Q031",
+  "verdict": "wrong",
+  "reason": "dominant bass has moved to F#; weak-beat G inside a repeated pattern heading to D"
+ },
+ {
+  "name": "Q032",
+  "verdict": "plausible",
+  "reason": "long dominant resolves to F# in root position with A# on top"
+ },
+ {
+  "name": "Q033",
+  "verdict": "wrong",
+  "reason": "F chord begins a stage of a descending bass in G minor; no goal"
+ },
+ {
+  "name": "Q034",
+  "verdict": "plausible",
+  "reason": "64-V7-I in root position, F on top, fermata"
+ },
+ {
+  "name": "Q035",
+  "verdict": "plausible",
+  "reason": "I-I6-V then a rest and a fresh start"
+ },
+ {
+  "name": "Q036",
+  "verdict": "plausible",
+  "reason": "V7-i in root position, G on top, fermata"
+ },
+ {
+  "name": "Q037",
+  "verdict": "wrong",
+  "reason": "64-V7-I in G major; G is the tonic here"
+ },
+ {
+  "name": "Q038",
+  "verdict": "plausible",
+  "reason": "64-V7-I in root position, Ab on top"
+ },
+ {
+  "name": "Q039",
+  "verdict": "wrong",
+  "reason": "F#-B is an authentic close in B; no E minor"
+ },
+ {
+  "name": "Q040",
+  "verdict": "plausible",
+  "reason": "V7-I in root position, E on top, followed by rests"
+ },
+ {
+  "name": "Q041",
+  "verdict": "wrong",
+  "reason": "dominant is in first inversion within a running sequence"
+ },
+ {
+  "name": "Q042",
+  "verdict": "doubtful",
+  "reason": "held dominant then tonic, but the tonic starts the new section after a pause"
+ },
+ {
+  "name": "Q043",
+  "verdict": "plausible",
+  "reason": "applied diminished seventh resolves to F#, which is held as goal"
+ },
+ {
+  "name": "Q044",
+  "verdict": "plausible",
+  "reason": "V7-I with fermata"
+ },
+ {
+  "name": "Q045",
+  "verdict": "plausible",
+  "reason": "I-V-I in root position, E on top, fermata"
+ },
+ {
+  "name": "Q046",
+  "verdict": "doubtful",
+  "reason": "V7-I with C on top, but the phrase runs on to the fermata on Db"
+ },
+ {
+  "name": "Q047",
+  "verdict": "plausible",
+  "reason": "ii65-V7-i with F on top, repeated and confirmed"
+ },
+ {
+  "name": "Q048",
+  "verdict": "plausible",
+  "reason": "64-V7-I, melody arrives on a long E"
+ },
+ {
+  "name": "Q049",
+  "verdict": "plausible",
+  "reason": "suspended chord resolves to the dominant; bass link leads to a new theme"
+ },
+ {
+  "name": "Q050",
+  "verdict": "plausible",
+  "reason": "64-V7-I, G on top, end of piece"
+ },
+ {
+  "name": "Q051",
+  "verdict": "wrong",
+  "reason": "tonic 64 passing over a dominant pedal; the goal comes a bar later"
+ },
+ {
+  "name": "Q052",
+  "verdict": "plausible",
+  "reason": "dominant reached and then repeated with rests"
+ },
+ {
+  "name": "Q053",
+  "verdict": "wrong",
+  "reason": "A minor on both sides; A major is contradicted"
+ },
+ {
+  "name": "Q054",
+  "verdict": "doubtful",
+  "reason": "melody touches the tonic after V65 but runs straight on down"
+ },
+ {
+  "name": "Q055",
+  "verdict": "doubtful",
+  "reason": "dominant already present and alternating with 64; weak-beat return"
+ },
+ {
+  "name": "Q056",
+  "verdict": "doubtful",
+  "reason": "V-i mid-phrase; the phrase goes on to the fermata on D"
+ },
+ {
+  "name": "Q057",
+  "verdict": "doubtful",
+  "reason": "strong V7 to A bass, but F replaces the fifth and the line runs on"
+ },
+ {
+  "name": "Q058",
+  "verdict": "plausible",
+  "reason": "i6-iv-V in root position, fermata"
+ },
+ {
+  "name": "Q059",
+  "verdict": "wrong",
+  "reason": "64 over dominant pedal on the way to V7-I"
+ },
+ {
+  "name": "Q060",
+  "verdict": "wrong",
+  "reason": "V7 with moving lines leading on to I; no pause or goal"
+ },
+ {
+  "name": "Q061",
+  "verdict": "plausible",
+  "reason": "V7-I with A on top; bass starts a link"
+ },
+ {
+  "name": "Q062",
+  "verdict": "wrong",
+  "reason": "D minor context, and the dominant passes within a repeated pattern"
+ },
+ {
+  "name": "Q063",
+  "verdict": "wrong",
+  "reason": "first chord after the fermata, so a beginning"
+ },
+ {
+  "name": "Q064",
+  "verdict": "plausible",
+  "reason": "rising passage settles on a held A; new idea follows"
+ },
+ {
+  "name": "Q065",
+  "verdict": "plausible",
+  "reason": "64-V7-I in C, E on top, then a new idea"
+ },
+ {
+  "name": "Q066",
+  "verdict": "doubtful",
+  "reason": "V7-I with D on top, but the scale runs straight through"
+ },
+ {
+  "name": "Q067",
+  "verdict": "wrong",
+  "reason": "passing high point; the phrase ends at the later fermata"
+ },
+ {
+  "name": "Q068",
+  "verdict": "doubtful",
+  "reason": "dominant seventh arrives at the end of the opening motif, but the bar moves on"
+ },
+ {
+  "name": "Q069",
+  "verdict": "doubtful",
+  "reason": "iv6-V arrival, but it continues by 64-V to the tonic"
+ },
+ {
+  "name": "Q070",
+  "verdict": "wrong",
+  "reason": "new entry after a close in A minor; the line runs on"
+ },
+ {
+  "name": "Q071",
+  "verdict": "plausible",
+  "reason": "tonic reached with high G, then a break before the next statement"
+ },
+ {
+  "name": "Q072",
+  "verdict": "plausible",
+  "reason": "I6-V then a rest and a fresh start"
+ },
+ {
+  "name": "Q073",
+  "verdict": "wrong",
+  "reason": "middle of a running sequence"
+ },
+ {
+  "name": "Q074",
+  "verdict": "wrong",
+  "reason": "dominant seventh in passing, second half of the bar, mid-phrase"
+ },
+ {
+  "name": "Q075",
+  "verdict": "plausible",
+  "reason": "64-V-I in root position, melody closes on E"
+ }
+]

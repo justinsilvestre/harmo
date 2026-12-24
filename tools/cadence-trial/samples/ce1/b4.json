@@ -1,0 +1,367 @@
+[
+ {
+  "name": "Q226",
+  "verdict": "plausible",
+  "reason": "ii65-V7-I in root position with C on top, then tonic prolonged"
+ },
+ {
+  "name": "Q227",
+  "verdict": "wrong",
+  "reason": "first notes of a running arpeggio over the pedal; nothing closes"
+ },
+ {
+  "name": "Q228",
+  "verdict": "plausible",
+  "reason": "iv-64-V-i in root position, A on top, held at a fermata"
+ },
+ {
+  "name": "Q229",
+  "verdict": "plausible",
+  "reason": "ii6-64-V7-I with D-C on top, new idea follows"
+ },
+ {
+  "name": "Q230",
+  "verdict": "plausible",
+  "reason": "ii6-64-V7-I with tonic on top"
+ },
+ {
+  "name": "Q231",
+  "verdict": "plausible",
+  "reason": "ii65-V-i, tonic on top, held at a fermata"
+ },
+ {
+  "name": "Q232",
+  "verdict": "wrong",
+  "reason": "passing D7 inside a sequence, runs on through G7 to C"
+ },
+ {
+  "name": "Q233",
+  "verdict": "doubtful",
+  "reason": "ii65-V7-I with 4-3-2-1 closes in D itself; G is only heard afterwards"
+ },
+ {
+  "name": "Q234",
+  "verdict": "plausible",
+  "reason": "ii7-V7-I in root position, then tonic pedal, though A natural comes at once"
+ },
+ {
+  "name": "Q235",
+  "verdict": "plausible",
+  "reason": "64-V7-I in root position, tonic on top, texture stops"
+ },
+ {
+  "name": "Q236",
+  "verdict": "wrong",
+  "reason": "G chord opens a new group after the close on A; not a goal"
+ },
+ {
+  "name": "Q237",
+  "verdict": "plausible",
+  "reason": "V65-i, held at a fermata"
+ },
+ {
+  "name": "Q238",
+  "verdict": "doubtful",
+  "reason": "G-C in root position, but C seems to begin a new parallel unit"
+ },
+ {
+  "name": "Q239",
+  "verdict": "plausible",
+  "reason": "64-V7-I in E with G# on top"
+ },
+ {
+  "name": "Q240",
+  "verdict": "plausible",
+  "reason": "iv-V with 4-3 suspension as the final goal, after a C7 flat-9 passage in F minor"
+ },
+ {
+  "name": "Q241",
+  "verdict": "wrong",
+  "reason": "weak passing V-I in mid-phrase, line runs on to G"
+ },
+ {
+  "name": "Q242",
+  "verdict": "plausible",
+  "reason": "cadential A-G# over the held E, melody pauses there"
+ },
+ {
+  "name": "Q243",
+  "verdict": "plausible",
+  "reason": "iv6-V in root position, held at a fermata"
+ },
+ {
+  "name": "Q244",
+  "verdict": "plausible",
+  "reason": "64-V7-I in root position, tonic on top"
+ },
+ {
+  "name": "Q245",
+  "verdict": "wrong",
+  "reason": "V7 with suspension passes straight on to I in mid-phrase"
+ },
+ {
+  "name": "Q246",
+  "verdict": "plausible",
+  "reason": "64-V-I with tonic on top, bare octave taken up as A flat major"
+ },
+ {
+  "name": "Q247",
+  "verdict": "plausible",
+  "reason": "viio7-i-V, held at a fermata"
+ },
+ {
+  "name": "Q248",
+  "verdict": "plausible",
+  "reason": "short motive ends on the held B, silence and echoes follow"
+ },
+ {
+  "name": "Q249",
+  "verdict": "plausible",
+  "reason": "I6-IV-V in root position, held at a fermata"
+ },
+ {
+  "name": "Q250",
+  "verdict": "plausible",
+  "reason": "64-V-I in root position, tonic on top, end of eight-bar unit"
+ },
+ {
+  "name": "Q251",
+  "verdict": "doubtful",
+  "reason": "the V arrived a bar earlier; this is the end of its prolongation"
+ },
+ {
+  "name": "Q252",
+  "verdict": "wrong",
+  "reason": "dominant goes straight to the final tonic; authentic close"
+ },
+ {
+  "name": "Q253",
+  "verdict": "doubtful",
+  "reason": "V7-i with tonic on top, but one step of a falling sequence"
+ },
+ {
+  "name": "Q254",
+  "verdict": "plausible",
+  "reason": "iv-ii-V7-I with tonic on top, final chord with raised third"
+ },
+ {
+  "name": "Q255",
+  "verdict": "doubtful",
+  "reason": "V reached through its leading-note chord and held, but resolves to the stronger close on C"
+ },
+ {
+  "name": "Q256",
+  "verdict": "wrong",
+  "reason": "G7-C authentic cadence in C; nothing points to F"
+ },
+ {
+  "name": "Q257",
+  "verdict": "plausible",
+  "reason": "falling line over the pedal settles on F, new idea enters"
+ },
+ {
+  "name": "Q258",
+  "verdict": "plausible",
+  "reason": "V7-I in root position, tonic on top, fermata"
+ },
+ {
+  "name": "Q259",
+  "verdict": "plausible",
+  "reason": "augmented sixth-V7-I with tonic on top"
+ },
+ {
+  "name": "Q260",
+  "verdict": "wrong",
+  "reason": "dominant seventh in mid-run, prolonged and driving on"
+ },
+ {
+  "name": "Q261",
+  "verdict": "wrong",
+  "reason": "authentic final cadence in E; nothing points to A"
+ },
+ {
+  "name": "Q262",
+  "verdict": "plausible",
+  "reason": "64-V7-I in root position, tonic on top"
+ },
+ {
+  "name": "Q263",
+  "verdict": "plausible",
+  "reason": "V-I, final chord of the piece"
+ },
+ {
+  "name": "Q264",
+  "verdict": "plausible",
+  "reason": "ii6-V7-I with E on top, followed by a rest"
+ },
+ {
+  "name": "Q265",
+  "verdict": "plausible",
+  "reason": "ii65-V7-I in root position with D on top"
+ },
+ {
+  "name": "Q266",
+  "verdict": "plausible",
+  "reason": "ii65-V7-i with tonic on top, held at a fermata"
+ },
+ {
+  "name": "Q267",
+  "verdict": "wrong",
+  "reason": "middle of a continuing chord after an evaded close"
+ },
+ {
+  "name": "Q268",
+  "verdict": "plausible",
+  "reason": "64-V-i in root position with tonic on top, though the music moves on at once"
+ },
+ {
+  "name": "Q269",
+  "verdict": "doubtful",
+  "reason": "repeated chord in mid-declamation; only the longer value suggests a close"
+ },
+ {
+  "name": "Q270",
+  "verdict": "plausible",
+  "reason": "V7-I in root position on the downbeat, unit then repeated"
+ },
+ {
+  "name": "Q271",
+  "verdict": "doubtful",
+  "reason": "V-I bass and tonic on top, but tonic clouded by A and the line continues"
+ },
+ {
+  "name": "Q272",
+  "verdict": "doubtful",
+  "reason": "V7-I in the bass outline, but in continuous motion at mid-bar"
+ },
+ {
+  "name": "Q273",
+  "verdict": "wrong",
+  "reason": "tonic is a passing offbeat note in a unison scale"
+ },
+ {
+  "name": "Q274",
+  "verdict": "plausible",
+  "reason": "IV6-V in root position, held as end of phrase"
+ },
+ {
+  "name": "Q275",
+  "verdict": "plausible",
+  "reason": "ii6-V7-I with tonic on top, end of piece"
+ },
+ {
+  "name": "Q276",
+  "verdict": "doubtful",
+  "reason": "V-I in root position, but the phrase goes on two beats to its real end on F"
+ },
+ {
+  "name": "Q277",
+  "verdict": "plausible",
+  "reason": "V7-i ends the phrase as a new idea begins"
+ },
+ {
+  "name": "Q278",
+  "verdict": "plausible",
+  "reason": "V-I in root position, tonic on top, then new group"
+ },
+ {
+  "name": "Q279",
+  "verdict": "doubtful",
+  "reason": "IV-V in root position, but the phrase runs on to the close in F"
+ },
+ {
+  "name": "Q280",
+  "verdict": "plausible",
+  "reason": "64-V-i in root position, tonic on top"
+ },
+ {
+  "name": "Q281",
+  "verdict": "doubtful",
+  "reason": "dominant arrived two bars earlier; at most a rise closing on D"
+ },
+ {
+  "name": "Q282",
+  "verdict": "plausible",
+  "reason": "V in root position held for a bar at end of four-bar unit"
+ },
+ {
+  "name": "Q283",
+  "verdict": "plausible",
+  "reason": "V in root position, decorated and held, new group follows"
+ },
+ {
+  "name": "Q284",
+  "verdict": "doubtful",
+  "reason": "ii6-V ends a short idea but moves straight on to I6"
+ },
+ {
+  "name": "Q285",
+  "verdict": "plausible",
+  "reason": "V7-I with tonic on top, final chord"
+ },
+ {
+  "name": "Q286",
+  "verdict": "plausible",
+  "reason": "IV-V, held at a fermata"
+ },
+ {
+  "name": "Q287",
+  "verdict": "wrong",
+  "reason": "repeated F# starts the next unit; the close was a bar earlier"
+ },
+ {
+  "name": "Q288",
+  "verdict": "doubtful",
+  "reason": "F# over D after applied chord, but D pedal and motion were already running"
+ },
+ {
+  "name": "Q289",
+  "verdict": "wrong",
+  "reason": "step inside a sequence over a pedal"
+ },
+ {
+  "name": "Q290",
+  "verdict": "plausible",
+  "reason": "iv-V7-i in root position with B flat on top"
+ },
+ {
+  "name": "Q291",
+  "verdict": "plausible",
+  "reason": "64-V7-I with tonic on top, followed by a rest"
+ },
+ {
+  "name": "Q292",
+  "verdict": "wrong",
+  "reason": "passing V in mid-phrase, moves on by step"
+ },
+ {
+  "name": "Q293",
+  "verdict": "wrong",
+  "reason": "authentic final cadence in D from D minor; no G major"
+ },
+ {
+  "name": "Q294",
+  "verdict": "plausible",
+  "reason": "I-V, chordal declamation ends on the held F chord"
+ },
+ {
+  "name": "Q295",
+  "verdict": "wrong",
+  "reason": "C chord closes G7 in C; nothing points to F"
+ },
+ {
+  "name": "Q296",
+  "verdict": "plausible",
+  "reason": "V-i in G minor, held at a fermata"
+ },
+ {
+  "name": "Q297",
+  "verdict": "plausible",
+  "reason": "V7-I with G-F-E flat on top, closing material follows"
+ },
+ {
+  "name": "Q298",
+  "verdict": "wrong",
+  "reason": "suspended dissonant chord, resolves only afterwards"
+ }
+]

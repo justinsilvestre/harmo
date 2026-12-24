@@ -1,0 +1,377 @@
+[
+ {
+  "name": "Q151",
+  "verdict": "plausible",
+  "reason": "V of F, briefly tonicised, held at the fermata"
+ },
+ {
+  "name": "Q152",
+  "verdict": "wrong",
+  "reason": "C6 starts the new imitative statement, line runs on"
+ },
+ {
+  "name": "Q153",
+  "verdict": "wrong",
+  "reason": "F#7 to B closes in B minor, nothing sets up E minor"
+ },
+ {
+  "name": "Q154",
+  "verdict": "plausible",
+  "reason": "cadential 6/4, V7, i with G on top"
+ },
+ {
+  "name": "Q155",
+  "verdict": "wrong",
+  "reason": "passing V, bass moves straight on within the phrase"
+ },
+ {
+  "name": "Q156",
+  "verdict": "plausible",
+  "reason": "V7 to I in root position, B to C on top"
+ },
+ {
+  "name": "Q157",
+  "verdict": "wrong",
+  "reason": "ornamental note over a tonic pedal just before the final chord"
+ },
+ {
+  "name": "Q158",
+  "verdict": "doubtful",
+  "reason": "arrival on iv, but the gesture runs on to the F5 before the rest"
+ },
+ {
+  "name": "Q159",
+  "verdict": "plausible",
+  "reason": "ii6, 6/4, V, I with F on top"
+ },
+ {
+  "name": "Q160",
+  "verdict": "plausible",
+  "reason": "V7 to i at the fermata, G on top"
+ },
+ {
+  "name": "Q161",
+  "verdict": "plausible",
+  "reason": "final cadence, V7 to i"
+ },
+ {
+  "name": "Q162",
+  "verdict": "plausible",
+  "reason": "arrival on the final tonic after repeated V7"
+ },
+ {
+  "name": "Q163",
+  "verdict": "plausible",
+  "reason": "suspension resolves to the B major triad at the close"
+ },
+ {
+  "name": "Q164",
+  "verdict": "doubtful",
+  "reason": "full cadence in D minor with major third; V of G only in retrospect"
+ },
+ {
+  "name": "Q165",
+  "verdict": "plausible",
+  "reason": "V to I with A# on top, followed by a rest"
+ },
+ {
+  "name": "Q166",
+  "verdict": "plausible",
+  "reason": "V7/V to V closes the group before a new texture"
+ },
+ {
+  "name": "Q167",
+  "verdict": "plausible",
+  "reason": "i to V at the fermata"
+ },
+ {
+  "name": "Q168",
+  "verdict": "plausible",
+  "reason": "V to I at the fermata, Eb on top"
+ },
+ {
+  "name": "Q169",
+  "verdict": "wrong",
+  "reason": "downbeat of the opening chords, phrase only starting"
+ },
+ {
+  "name": "Q170",
+  "verdict": "plausible",
+  "reason": "V7 to I ends the four-bar phrase, C# on top"
+ },
+ {
+  "name": "Q171",
+  "verdict": "wrong",
+  "reason": "G minor starts a new group after the D major close"
+ },
+ {
+  "name": "Q172",
+  "verdict": "plausible",
+  "reason": "closing cadence, V7 to i"
+ },
+ {
+  "name": "Q173",
+  "verdict": "doubtful",
+  "reason": "G to C in root position, but C sounds like a new start in A minor"
+ },
+ {
+  "name": "Q174",
+  "verdict": "plausible",
+  "reason": "iv, v, i in the bass on a downbeat, suspension resolves to Bb"
+ },
+ {
+  "name": "Q175",
+  "verdict": "plausible",
+  "reason": "augmented sixth, V, V7, i with Bb on top"
+ },
+ {
+  "name": "Q176",
+  "verdict": "wrong",
+  "reason": "dominant is in first inversion and the line runs on"
+ },
+ {
+  "name": "Q177",
+  "verdict": "plausible",
+  "reason": "tonic group rounded off, then silence and a fresh start"
+ },
+ {
+  "name": "Q178",
+  "verdict": "plausible",
+  "reason": "cadential 6/4, V7, i with C on top"
+ },
+ {
+  "name": "Q179",
+  "verdict": "plausible",
+  "reason": "final V7 to I with G on top"
+ },
+ {
+  "name": "Q180",
+  "verdict": "wrong",
+  "reason": "upbeat figure over a dominant bass, no tonic arrival"
+ },
+ {
+  "name": "Q181",
+  "verdict": "wrong",
+  "reason": "new idea starts here with E5"
+ },
+ {
+  "name": "Q182",
+  "verdict": "wrong",
+  "reason": "middle of a dominant already held, which goes on to i"
+ },
+ {
+  "name": "Q183",
+  "verdict": "wrong",
+  "reason": "suspended E before the leading tone, cadence still to resolve"
+ },
+ {
+  "name": "Q184",
+  "verdict": "wrong",
+  "reason": "ornamental note within the 6/4 before the closing V"
+ },
+ {
+  "name": "Q185",
+  "verdict": "plausible",
+  "reason": "V7 to major tonic at the fermata, B on top"
+ },
+ {
+  "name": "Q186",
+  "verdict": "plausible",
+  "reason": "V7 to I with B to C on top, new passage follows"
+ },
+ {
+  "name": "Q187",
+  "verdict": "wrong",
+  "reason": "Bb7 passes on to Eb7 and Ab within the phrase"
+ },
+ {
+  "name": "Q188",
+  "verdict": "plausible",
+  "reason": "final cadence in G"
+ },
+ {
+  "name": "Q189",
+  "verdict": "plausible",
+  "reason": "V7 to I with A on top"
+ },
+ {
+  "name": "Q190",
+  "verdict": "doubtful",
+  "reason": "full cadence in A after two bars in A; V of D only with strain"
+ },
+ {
+  "name": "Q191",
+  "verdict": "plausible",
+  "reason": "I6, V, I ends the short idea with D on top"
+ },
+ {
+  "name": "Q192",
+  "verdict": "plausible",
+  "reason": "V7 to I at the fermata"
+ },
+ {
+  "name": "Q193",
+  "verdict": "wrong",
+  "reason": "passing C chord, no F major context or stop"
+ },
+ {
+  "name": "Q194",
+  "verdict": "doubtful",
+  "reason": "brief G arrival, but the line runs on to the real cadence"
+ },
+ {
+  "name": "Q195",
+  "verdict": "doubtful",
+  "reason": "clear arrival on D, but no G minor context and D stays tonic"
+ },
+ {
+  "name": "Q196",
+  "verdict": "plausible",
+  "reason": "iio6 to V held at the fermata"
+ },
+ {
+  "name": "Q197",
+  "verdict": "plausible",
+  "reason": "V7 to I in A closes the subphrase in running notes"
+ },
+ {
+  "name": "Q198",
+  "verdict": "wrong",
+  "reason": "I6 in the middle of a continuing pattern"
+ },
+ {
+  "name": "Q199",
+  "verdict": "plausible",
+  "reason": "D to G in root position with F# to G on top"
+ },
+ {
+  "name": "Q200",
+  "verdict": "plausible",
+  "reason": "V to I arrival on a downbeat, then only tonic flourish"
+ },
+ {
+  "name": "Q201",
+  "verdict": "wrong",
+  "reason": "new full-textured idea starts on IV"
+ },
+ {
+  "name": "Q202",
+  "verdict": "plausible",
+  "reason": "ii, V7, I with G to Ab on top"
+ },
+ {
+  "name": "Q203",
+  "verdict": "wrong",
+  "reason": "passing D minor chord in quick motion"
+ },
+ {
+  "name": "Q204",
+  "verdict": "plausible",
+  "reason": "tonicised D at the fermata, G major before and after"
+ },
+ {
+  "name": "Q205",
+  "verdict": "wrong",
+  "reason": "dominant just before the final tonic"
+ },
+ {
+  "name": "Q206",
+  "verdict": "plausible",
+  "reason": "6/4, V, I with E on top"
+ },
+ {
+  "name": "Q207",
+  "verdict": "plausible",
+  "reason": "V7 to I at the fermata, E on top"
+ },
+ {
+  "name": "Q208",
+  "verdict": "plausible",
+  "reason": "ii, V7, I at the fermata, C on top"
+ },
+ {
+  "name": "Q209",
+  "verdict": "doubtful",
+  "reason": "long V7 resolves, but the tonic launches the real cadence"
+ },
+ {
+  "name": "Q210",
+  "verdict": "plausible",
+  "reason": "ii7, V7, I with F# on top, new run overlaps"
+ },
+ {
+  "name": "Q211",
+  "verdict": "plausible",
+  "reason": "arrival on V, then prolonged by neighbour 6/4s"
+ },
+ {
+  "name": "Q212",
+  "verdict": "plausible",
+  "reason": "V to i with F# to G on a downbeat"
+ },
+ {
+  "name": "Q213",
+  "verdict": "plausible",
+  "reason": "final V7 to I with G on top"
+ },
+ {
+  "name": "Q214",
+  "verdict": "plausible",
+  "reason": "6/4, V7, I with Ab on top"
+ },
+ {
+  "name": "Q215",
+  "verdict": "plausible",
+  "reason": "augmented sixth, 6/4, V7, I with C on top"
+ },
+ {
+  "name": "Q216",
+  "verdict": "doubtful",
+  "reason": "G7 to C, but inside a chord chain with F and Bb around it"
+ },
+ {
+  "name": "Q217",
+  "verdict": "plausible",
+  "reason": "ii7, V7, I with Db on top"
+ },
+ {
+  "name": "Q218",
+  "verdict": "wrong",
+  "reason": "middle of a rising run in thirds"
+ },
+ {
+  "name": "Q219",
+  "verdict": "plausible",
+  "reason": "bass reaches low D after the cadence, new variation follows"
+ },
+ {
+  "name": "Q220",
+  "verdict": "wrong",
+  "reason": "V7 starts a new group over an A pedal"
+ },
+ {
+  "name": "Q221",
+  "verdict": "plausible",
+  "reason": "V7 to I with G on top, new texture overlaps"
+ },
+ {
+  "name": "Q222",
+  "verdict": "wrong",
+  "reason": "passing semiquaver within the dominant"
+ },
+ {
+  "name": "Q223",
+  "verdict": "plausible",
+  "reason": "V to i on a downbeat, then the phrase is repeated"
+ },
+ {
+  "name": "Q224",
+  "verdict": "wrong",
+  "reason": "cadential V goes straight on to I"
+ },
+ {
+  "name": "Q225",
+  "verdict": "plausible",
+  "reason": "V7 to I with D on top, new texture follows"
+ }
+]

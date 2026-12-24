@@ -1,0 +1,387 @@
+[
+ {
+  "name": "Q155",
+  "verdict": "wrong",
+  "reason": "minor throughout; suspended dominant passes on, goal comes at the next downbeat"
+ },
+ {
+  "name": "Q156",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q157",
+  "verdict": "plausible",
+  "reason": "V7-i with F# on top at the fermata"
+ },
+ {
+  "name": "Q158",
+  "verdict": "plausible",
+  "reason": "melody rests on a long G over V"
+ },
+ {
+  "name": "Q159",
+  "verdict": "plausible",
+  "reason": "V7-I with C on top"
+ },
+ {
+  "name": "Q160",
+  "verdict": "plausible",
+  "reason": "Bb7 to Eb in root position, third on top, group closes"
+ },
+ {
+  "name": "Q161",
+  "verdict": "doubtful",
+  "reason": "V7-i in root position but the line runs straight on to the half cadence"
+ },
+ {
+  "name": "Q162",
+  "verdict": "plausible",
+  "reason": "IV-I6-V-I with third on top closes the idea"
+ },
+ {
+  "name": "Q163",
+  "verdict": "plausible",
+  "reason": "final cadence"
+ },
+ {
+  "name": "Q164",
+  "verdict": "plausible",
+  "reason": "augmented sixth to B major, repeated and then prolonged as goal"
+ },
+ {
+  "name": "Q165",
+  "verdict": "wrong",
+  "reason": "dominant only on the way to the D chord with the fermata"
+ },
+ {
+  "name": "Q166",
+  "verdict": "doubtful",
+  "reason": "V-I, but the theme starts afresh here; previous group closes on the dominant"
+ },
+ {
+  "name": "Q167",
+  "verdict": "plausible",
+  "reason": "V7-I with Eb on top"
+ },
+ {
+  "name": "Q168",
+  "verdict": "plausible",
+  "reason": "leading-note chord to G major triad closes a repeated unit; C minor pitches"
+ },
+ {
+  "name": "Q169",
+  "verdict": "plausible",
+  "reason": "V-I with B on top at the fermata"
+ },
+ {
+  "name": "Q170",
+  "verdict": "plausible",
+  "reason": "final V7-I with G on top"
+ },
+ {
+  "name": "Q171",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q172",
+  "verdict": "plausible",
+  "reason": "V-i at the fermata"
+ },
+ {
+  "name": "Q173",
+  "verdict": "plausible",
+  "reason": "V7-i with F on top at the fermata"
+ },
+ {
+  "name": "Q174",
+  "verdict": "plausible",
+  "reason": "root-position V held at the fermata"
+ },
+ {
+  "name": "Q175",
+  "verdict": "plausible",
+  "reason": "V returns as goal after i, melody rests on C"
+ },
+ {
+  "name": "Q176",
+  "verdict": "plausible",
+  "reason": "V7-I with G on top"
+ },
+ {
+  "name": "Q177",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q178",
+  "verdict": "plausible",
+  "reason": "augmented sixth to V, heard as goal"
+ },
+ {
+  "name": "Q179",
+  "verdict": "plausible",
+  "reason": "V7-i with A on top at the fermata"
+ },
+ {
+  "name": "Q180",
+  "verdict": "plausible",
+  "reason": "melody falls to A after the cadence, then a rest and new upbeat"
+ },
+ {
+  "name": "Q181",
+  "verdict": "plausible",
+  "reason": "V7-I with E on top, then a break"
+ },
+ {
+  "name": "Q182",
+  "verdict": "plausible",
+  "reason": "augmented sixth to V closes the repeated unit"
+ },
+ {
+  "name": "Q183",
+  "verdict": "wrong",
+  "reason": "final V7-I close in Ab, nothing makes it a dominant of Db"
+ },
+ {
+  "name": "Q184",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q185",
+  "verdict": "plausible",
+  "reason": "final cadence"
+ },
+ {
+  "name": "Q186",
+  "verdict": "plausible",
+  "reason": "V7-i in root position closes the four-bar group"
+ },
+ {
+  "name": "Q187",
+  "verdict": "plausible",
+  "reason": "V to final tonic, raised third at the end of a minor piece"
+ },
+ {
+  "name": "Q188",
+  "verdict": "plausible",
+  "reason": "D7 to G, G on top, followed by a rest"
+ },
+ {
+  "name": "Q189",
+  "verdict": "doubtful",
+  "reason": "tonic arrival, but the dominant before it is in first inversion"
+ },
+ {
+  "name": "Q190",
+  "verdict": "plausible",
+  "reason": "V7-I with D on top closes the group"
+ },
+ {
+  "name": "Q191",
+  "verdict": "plausible",
+  "reason": "C minor to G major triad, held at a fermata"
+ },
+ {
+  "name": "Q192",
+  "verdict": "wrong",
+  "reason": "A7 to D is a tonic arrival in D; no G major, and the line goes on"
+ },
+ {
+  "name": "Q193",
+  "verdict": "doubtful",
+  "reason": "augmented sixth to V is real but points to E minor"
+ },
+ {
+  "name": "Q194",
+  "verdict": "plausible",
+  "reason": "V7-I with Eb on top"
+ },
+ {
+  "name": "Q195",
+  "verdict": "plausible",
+  "reason": "V-I with G on top"
+ },
+ {
+  "name": "Q196",
+  "verdict": "doubtful",
+  "reason": "bass reaches the tonic but from a six-four, and a new melody starts here"
+ },
+ {
+  "name": "Q197",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q198",
+  "verdict": "doubtful",
+  "reason": "dominant arrives by step in inversion, F suspended, motion continues"
+ },
+ {
+  "name": "Q199",
+  "verdict": "plausible",
+  "reason": "V-I followed by a rest"
+ },
+ {
+  "name": "Q200",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q201",
+  "verdict": "plausible",
+  "reason": "V7-i in root position, third on top, closes a two-bar unit"
+ },
+ {
+  "name": "Q202",
+  "verdict": "doubtful",
+  "reason": "rest follows, but the chord is an unstable six-four"
+ },
+ {
+  "name": "Q203",
+  "verdict": "plausible",
+  "reason": "final cadence"
+ },
+ {
+  "name": "Q204",
+  "verdict": "wrong",
+  "reason": "passing chord before the F7-Bb cadence at the fermata"
+ },
+ {
+  "name": "Q205",
+  "verdict": "plausible",
+  "reason": "melody settles on G over V, closing a repeated unit"
+ },
+ {
+  "name": "Q206",
+  "verdict": "wrong",
+  "reason": "dominant is mid-phrase and runs on through V7 to I"
+ },
+ {
+  "name": "Q207",
+  "verdict": "plausible",
+  "reason": "unison descent to F followed by a rest"
+ },
+ {
+  "name": "Q208",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q209",
+  "verdict": "plausible",
+  "reason": "Bb to a held A major triad, heard as goal"
+ },
+ {
+  "name": "Q210",
+  "verdict": "plausible",
+  "reason": "V with 4-3 suspension held at the fermata"
+ },
+ {
+  "name": "Q211",
+  "verdict": "plausible",
+  "reason": "V7-I with Eb on top, then a rest"
+ },
+ {
+  "name": "Q212",
+  "verdict": "wrong",
+  "reason": "middle of an arpeggio over a held D"
+ },
+ {
+  "name": "Q213",
+  "verdict": "doubtful",
+  "reason": "V triad ends a sequence link, but the sequence runs on to the real V"
+ },
+ {
+  "name": "Q214",
+  "verdict": "doubtful",
+  "reason": "V7/vi-vi gives slight closure, phrase carries on to the cadence"
+ },
+ {
+  "name": "Q215",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q216",
+  "verdict": "wrong",
+  "reason": "middle of an arpeggio on a V7 that arrived long before"
+ },
+ {
+  "name": "Q217",
+  "verdict": "doubtful",
+  "reason": "dominant arrives, but the melodic pattern starts again here"
+ },
+ {
+  "name": "Q218",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q219",
+  "verdict": "plausible",
+  "reason": "G chord with E to a sustained D major triad"
+ },
+ {
+  "name": "Q220",
+  "verdict": "wrong",
+  "reason": "tonic chord inside a passage settled in C"
+ },
+ {
+  "name": "Q221",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q222",
+  "verdict": "plausible",
+  "reason": "V-i with C on top at the fermata"
+ },
+ {
+  "name": "Q223",
+  "verdict": "doubtful",
+  "reason": "E7 to A sounds like a tonic close in A; D minor only from earlier bars"
+ },
+ {
+  "name": "Q224",
+  "verdict": "plausible",
+  "reason": "V7-i in root position, F# on top, subject statement closes"
+ },
+ {
+  "name": "Q225",
+  "verdict": "plausible",
+  "reason": "final V7-I with F on top"
+ },
+ {
+  "name": "Q226",
+  "verdict": "wrong",
+  "reason": "passing tonic before the V7-I close that follows"
+ },
+ {
+  "name": "Q227",
+  "verdict": "plausible",
+  "reason": "root-position V at the fermata"
+ },
+ {
+  "name": "Q228",
+  "verdict": "plausible",
+  "reason": "root-position V7-I with the tonic on top"
+ },
+ {
+  "name": "Q229",
+  "verdict": "plausible",
+  "reason": "final V7-I with G on top, raised third"
+ },
+ {
+  "name": "Q230",
+  "verdict": "plausible",
+  "reason": "ii-V7-I with B on top closes the phrase"
+ },
+ {
+  "name": "Q231",
+  "verdict": "wrong",
+  "reason": "passing C tonic after an inverted dominant, no F major"
+ }
+]

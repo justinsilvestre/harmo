@@ -1,0 +1,367 @@
+[
+ {
+  "name": "Q226",
+  "verdict": "plausible",
+  "reason": "Eb7 to Ab in root position, C on top, held after"
+ },
+ {
+  "name": "Q227",
+  "verdict": "wrong",
+  "reason": "in the middle of a running arpeggio"
+ },
+ {
+  "name": "Q228",
+  "verdict": "plausible",
+  "reason": "C#7-type dominant to F# minor, A on top, held"
+ },
+ {
+  "name": "Q229",
+  "verdict": "plausible",
+  "reason": "clear G7 to C with C on top, run follows"
+ },
+ {
+  "name": "Q230",
+  "verdict": "plausible",
+  "reason": "cadential 6-4, A7, D with D on top"
+ },
+ {
+  "name": "Q231",
+  "verdict": "plausible",
+  "reason": "C# to F# minor in root position, F# on top"
+ },
+ {
+  "name": "Q232",
+  "verdict": "wrong",
+  "reason": "passing D7 with its seventh in a sequence, goes straight on"
+ },
+ {
+  "name": "Q233",
+  "verdict": "doubtful",
+  "reason": "D is the goal of a full A7-D cadence; heard as V of G only by what follows"
+ },
+ {
+  "name": "Q234",
+  "verdict": "plausible",
+  "reason": "F#7 to B at a downbeat with D# on top, thinner texture after"
+ },
+ {
+  "name": "Q235",
+  "verdict": "plausible",
+  "reason": "cadential 6-4, Eb7, Ab with Ab on top"
+ },
+ {
+  "name": "Q236",
+  "verdict": "wrong",
+  "reason": "G chord opens a new group, no approach as dominant"
+ },
+ {
+  "name": "Q237",
+  "verdict": "plausible",
+  "reason": "dominant to E minor, held"
+ },
+ {
+  "name": "Q238",
+  "verdict": "doubtful",
+  "reason": "G to C is brief and the same rhythm runs on"
+ },
+ {
+  "name": "Q239",
+  "verdict": "plausible",
+  "reason": "B7 to E with G# on top closes the idea"
+ },
+ {
+  "name": "Q240",
+  "verdict": "plausible",
+  "reason": "F minor to a final C chord after much C7; ending heard as dominant of F minor"
+ },
+ {
+  "name": "Q241",
+  "verdict": "doubtful",
+  "reason": "quick V-I just after the real close, line runs on upward"
+ },
+ {
+  "name": "Q242",
+  "verdict": "plausible",
+  "reason": "melody settles on G# over E, held"
+ },
+ {
+  "name": "Q243",
+  "verdict": "plausible",
+  "reason": "iv6 to B major, held"
+ },
+ {
+  "name": "Q244",
+  "verdict": "plausible",
+  "reason": "cadential 6-4, A7, D with D on top"
+ },
+ {
+  "name": "Q245",
+  "verdict": "wrong",
+  "reason": "D still suspended over A, line in mid-course"
+ },
+ {
+  "name": "Q246",
+  "verdict": "plausible",
+  "reason": "cadential 6-4, Eb, Ab in octaves"
+ },
+ {
+  "name": "Q247",
+  "verdict": "plausible",
+  "reason": "C# major chord held as goal"
+ },
+ {
+  "name": "Q248",
+  "verdict": "plausible",
+  "reason": "three-note motive ends on held note, then rest"
+ },
+ {
+  "name": "Q249",
+  "verdict": "plausible",
+  "reason": "I6-IV-V, F chord held"
+ },
+ {
+  "name": "Q250",
+  "verdict": "plausible",
+  "reason": "melody falls 3-2-1 over B to E"
+ },
+ {
+  "name": "Q251",
+  "verdict": "doubtful",
+  "reason": "dominant arrived a bar earlier; this is the end of its prolongation"
+ },
+ {
+  "name": "Q252",
+  "verdict": "wrong",
+  "reason": "dominant resolves at once in the final cadence"
+ },
+ {
+  "name": "Q253",
+  "verdict": "plausible",
+  "reason": "C#7 to F# minor, F# on top, though in a sequence"
+ },
+ {
+  "name": "Q254",
+  "verdict": "plausible",
+  "reason": "F#7 to B final chord, B on top, major third at the end"
+ },
+ {
+  "name": "Q255",
+  "verdict": "doubtful",
+  "reason": "dominant held a bar but resolves into the closing C"
+ },
+ {
+  "name": "Q256",
+  "verdict": "wrong",
+  "reason": "full cadence in C after G7, C remains tonic"
+ },
+ {
+  "name": "Q257",
+  "verdict": "plausible",
+  "reason": "falling line over the pedal settles on F with V7-I, new voice overlaps"
+ },
+ {
+  "name": "Q258",
+  "verdict": "plausible",
+  "reason": "D7 to G with G on top, held"
+ },
+ {
+  "name": "Q259",
+  "verdict": "plausible",
+  "reason": "G#7 to C# with C# on top, then rest"
+ },
+ {
+  "name": "Q260",
+  "verdict": "wrong",
+  "reason": "G chord with F on top in a rising line, no close"
+ },
+ {
+  "name": "Q261",
+  "verdict": "wrong",
+  "reason": "final full cadence in E, nothing in A"
+ },
+ {
+  "name": "Q262",
+  "verdict": "plausible",
+  "reason": "cadential 6-4, B7, E with E on top"
+ },
+ {
+  "name": "Q263",
+  "verdict": "plausible",
+  "reason": "final cadence in G"
+ },
+ {
+  "name": "Q264",
+  "verdict": "plausible",
+  "reason": "G7 to C with E on top, then rest"
+ },
+ {
+  "name": "Q265",
+  "verdict": "plausible",
+  "reason": "F7 to Bb with D on top"
+ },
+ {
+  "name": "Q266",
+  "verdict": "plausible",
+  "reason": "F#7 to B minor with B on top, held"
+ },
+ {
+  "name": "Q267",
+  "verdict": "wrong",
+  "reason": "inner chord change under a held C, phrase in progress"
+ },
+ {
+  "name": "Q268",
+  "verdict": "plausible",
+  "reason": "long A7 to D minor with D on top"
+ },
+ {
+  "name": "Q269",
+  "verdict": "doubtful",
+  "reason": "repeated chord in a running series, slight pause only"
+ },
+ {
+  "name": "Q270",
+  "verdict": "plausible",
+  "reason": "V7-I closes a two-bar unit that is then repeated"
+ },
+ {
+  "name": "Q271",
+  "verdict": "plausible",
+  "reason": "melody 3-2-1 over G to C, despite the added A"
+ },
+ {
+  "name": "Q272",
+  "verdict": "doubtful",
+  "reason": "running figure, leading note in the bass just before the tonic"
+ },
+ {
+  "name": "Q273",
+  "verdict": "wrong",
+  "reason": "bare offbeat C within a run, no dominant under it"
+ },
+ {
+  "name": "Q274",
+  "verdict": "plausible",
+  "reason": "IV6 to F chord, held as a goal"
+ },
+ {
+  "name": "Q275",
+  "verdict": "plausible",
+  "reason": "C7 to F, final chord"
+ },
+ {
+  "name": "Q276",
+  "verdict": "plausible",
+  "reason": "F with 4-3 suspension to Bb on a downbeat, D on top"
+ },
+ {
+  "name": "Q277",
+  "verdict": "plausible",
+  "reason": "strong G7 to C minor, closing figure follows"
+ },
+ {
+  "name": "Q278",
+  "verdict": "plausible",
+  "reason": "cadential suspension, F to Bb with Bb on top"
+ },
+ {
+  "name": "Q279",
+  "verdict": "doubtful",
+  "reason": "F chord reached in mid-phrase, goes on without a stop"
+ },
+ {
+  "name": "Q280",
+  "verdict": "plausible",
+  "reason": "cadential 6-4, G, C minor with C on top"
+ },
+ {
+  "name": "Q281",
+  "verdict": "doubtful",
+  "reason": "dominant already held two bars, bass soon moves on"
+ },
+ {
+  "name": "Q282",
+  "verdict": "plausible",
+  "reason": "tonic phrase turns to Gb at the downbeat and stays a bar"
+ },
+ {
+  "name": "Q283",
+  "verdict": "plausible",
+  "reason": "Bb dominant held two beats with a suspension, new start after"
+ },
+ {
+  "name": "Q284",
+  "verdict": "doubtful",
+  "reason": "V at the midpoint moves on at once to I6"
+ },
+ {
+  "name": "Q285",
+  "verdict": "plausible",
+  "reason": "G7 to C, final chord"
+ },
+ {
+  "name": "Q286",
+  "verdict": "plausible",
+  "reason": "D major chord held as goal"
+ },
+ {
+  "name": "Q287",
+  "verdict": "wrong",
+  "reason": "repeated pattern starts again here"
+ },
+ {
+  "name": "Q288",
+  "verdict": "doubtful",
+  "reason": "V after 6-4 over a D pedal, but figures run on with a seventh"
+ },
+ {
+  "name": "Q289",
+  "verdict": "wrong",
+  "reason": "steady two-beat pattern over a pedal, no close"
+ },
+ {
+  "name": "Q290",
+  "verdict": "plausible",
+  "reason": "D7 to G minor in root position with Bb on top"
+ },
+ {
+  "name": "Q291",
+  "verdict": "plausible",
+  "reason": "cadential 6-4, D7, G, then rest"
+ },
+ {
+  "name": "Q292",
+  "verdict": "wrong",
+  "reason": "passing V in mid-phrase, bass moves on by step"
+ },
+ {
+  "name": "Q293",
+  "verdict": "wrong",
+  "reason": "final A7 to D is a full cadence in D, G not in play"
+ },
+ {
+  "name": "Q294",
+  "verdict": "plausible",
+  "reason": "repeated tonic turns to F at the downbeat, held a bar"
+ },
+ {
+  "name": "Q295",
+  "verdict": "wrong",
+  "reason": "C is tonic after G7, no F major"
+ },
+ {
+  "name": "Q296",
+  "verdict": "plausible",
+  "reason": "D to G minor, held"
+ },
+ {
+  "name": "Q297",
+  "verdict": "plausible",
+  "reason": "V7 to Eb in root position, Eb on top"
+ },
+ {
+  "name": "Q298",
+  "verdict": "doubtful",
+  "reason": "unresolved D over the dominant, only the repeated-note motive pauses"
+ }
+]

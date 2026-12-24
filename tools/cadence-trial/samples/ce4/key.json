@@ -1,0 +1,890 @@
+[
+{
+"side": "added",
+"piece": "piano-sonatas-beethoven-ludwig-van-op002-no2-1",
+"at": 611,
+"kind": "HC",
+"key": "A",
+"name": "Q001",
+"time": 226.4999999999996,
+"label": [
+"PAC"
+]
+},
+{
+"side": "added",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+"at": 2934,
+"kind": "HC",
+"key": "E",
+"name": "Q002",
+"time": 932.0000000000064,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-06",
+"at": 80,
+"kind": "HC",
+"key": "g",
+"name": "Q003",
+"time": 78.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-haydn-franz-joseph-op20-no6-3",
+"at": 97,
+"kind": "HC",
+"key": "A",
+"name": "Q004",
+"time": 78.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-223",
+"at": 18,
+"kind": "HC",
+"key": "C",
+"name": "Q005",
+"time": 12.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+"at": 283,
+"kind": "HC",
+"key": "E",
+"name": "Q006",
+"time": 153.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-3-12",
+"at": 155,
+"kind": "HC",
+"key": "C",
+"name": "Q007",
+"time": 130.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-05-der-lindenbaum",
+"at": 147,
+"kind": "HC",
+"key": "E",
+"name": "Q008",
+"time": 57.000000000000014,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+"at": 332,
+"kind": "HC",
+"key": "D",
+"name": "Q009",
+"time": 184.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+"at": 2048,
+"kind": "HC",
+"key": "G",
+"name": "Q010",
+"time": 619.9958333333308,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "variations-and-grounds-purcell-henry-chacony-z730",
+"at": 91,
+"kind": "HC",
+"key": "g",
+"name": "Q011",
+"time": 57.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op131-4",
+"at": 256,
+"kind": "HC",
+"key": "A",
+"name": "Q012",
+"time": 94.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-04",
+"at": 27,
+"kind": "HC",
+"key": "c#",
+"name": "Q013",
+"time": 18.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-bach-johann-sebastian-chorales-194",
+"at": 46,
+"kind": "HC",
+"key": "b",
+"name": "Q014",
+"time": 78.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-3-14",
+"at": 113,
+"kind": "HC",
+"key": "F",
+"name": "Q015",
+"time": 144.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-bach-johann-sebastian-chorales-141",
+"at": 31,
+"kind": "HC",
+"key": "A",
+"name": "Q016",
+"time": 20.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-3",
+"at": 369,
+"kind": "HC",
+"key": "Bb",
+"name": "Q017",
+"time": 165.99999999999994,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-141",
+"at": 48,
+"kind": "HC",
+"key": "f#",
+"name": "Q018",
+"time": 30.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op132-1",
+"at": 806,
+"kind": "HC",
+"key": "F",
+"name": "Q019",
+"time": 393.0000000000006,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-bach-johann-sebastian-chorales-102",
+"at": 41,
+"kind": "HC",
+"key": "G",
+"name": "Q020",
+"time": 54.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op130-1",
+"at": 2105,
+"kind": "HC",
+"key": "Bb",
+"name": "Q021",
+"time": 838.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-04-standchen",
+"at": 261,
+"kind": "HC",
+"key": "D",
+"name": "Q022",
+"time": 114.00000000000003,
+"label": []
+},
+{
+"side": "added",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+"at": 1554,
+"kind": "HC",
+"key": "D",
+"name": "Q023",
+"time": 632.7499999999991,
+"label": [
+"HC"
+]
+},
+{
+"side": "added",
+"piece": "openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-6-er-besucht-den-klostergarten-und-den-kirchoff-uber-den-letztern-findet-sich-folgendes-gedicht",
+"at": 6,
+"kind": "HC",
+"key": "c",
+"name": "Q024",
+"time": 5.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-3-14",
+"at": 171,
+"kind": "HC",
+"key": "Bb",
+"name": "Q025",
+"time": 202.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne",
+"at": 30,
+"kind": "HC",
+"key": "b",
+"name": "Q026",
+"time": 30.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-9-3-der-rosenkranz",
+"at": 19,
+"kind": "HC",
+"key": "E",
+"name": "Q027",
+"time": 10.5,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-205",
+"at": 270,
+"kind": "HC",
+"key": "d",
+"name": "Q028",
+"time": 131.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op059-no3-2",
+"at": 610,
+"kind": "HC",
+"key": "a",
+"name": "Q029",
+"time": 300.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-beethoven-ludwig-van-op049-no1-1",
+"at": 377,
+"kind": "HC",
+"key": "g",
+"name": "Q030",
+"time": 106.5,
+"label": [
+"HC"
+]
+},
+{
+"side": "added",
+"piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-25-4-lied-immer-sich-rein-kindlich-erfreun",
+"at": 335,
+"kind": "HC",
+"key": "E",
+"name": "Q031",
+"time": 102.00000000000017,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op130-1",
+"at": 602,
+"kind": "HC",
+"key": "Gb",
+"name": "Q032",
+"time": 230.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-253",
+"at": 13,
+"kind": "HC",
+"key": "g",
+"name": "Q033",
+"time": 7.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-194",
+"at": 41,
+"kind": "HC",
+"key": "b",
+"name": "Q034",
+"time": 66.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "quartets-haydn-franz-joseph-op20-no5-1",
+"at": 1077,
+"kind": "HC",
+"key": "f",
+"name": "Q035",
+"time": 412.00000000000017,
+"label": []
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+"at": 121,
+"kind": "HC",
+"key": "C",
+"name": "Q036",
+"time": 118.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+"at": 1048,
+"kind": "HC",
+"key": "d",
+"name": "Q037",
+"time": 656.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+"at": 3185,
+"kind": "HC",
+"key": "C",
+"name": "Q038",
+"time": 983.9999999999984,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+"at": 770,
+"kind": "HC",
+"key": "C",
+"name": "Q039",
+"time": 243.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op059-no2-2",
+"at": 240,
+"kind": "HC",
+"key": "E",
+"name": "Q040",
+"time": 120.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-231",
+"at": 57,
+"kind": "HC",
+"key": "G",
+"name": "Q041",
+"time": 45.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-13",
+"at": 20,
+"kind": "HC",
+"key": "Bb",
+"name": "Q042",
+"time": 12.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+"at": 2394,
+"kind": "HC",
+"key": "c",
+"name": "Q043",
+"time": 1256.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "openscore-liedercorpus-jaell-marie-4-melodies-2-eternel-amour",
+"at": 143,
+"kind": "HC",
+"key": "B",
+"name": "Q044",
+"time": 55.00000000000008,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-bach-johann-sebastian-chorales-051",
+"at": 67,
+"kind": "HC",
+"key": "C",
+"name": "Q045",
+"time": 39.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-3-wenn-der-abendstern-die-rosen",
+"at": 64,
+"kind": "HC",
+"key": "Ab",
+"name": "Q046",
+"time": 24.999999999999986,
+"label": []
+},
+{
+"side": "added",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+"at": 1438,
+"kind": "HC",
+"key": "C",
+"name": "Q047",
+"time": 692.000000000003,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op127-4",
+"at": 630,
+"kind": "HC",
+"key": "c",
+"name": "Q048",
+"time": 488.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-15",
+"at": 100,
+"kind": "HC",
+"key": "Bb",
+"name": "Q049",
+"time": 76.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+"at": 187,
+"kind": "HC",
+"key": "B",
+"name": "Q050",
+"time": 124.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op132-1",
+"at": 1000,
+"kind": "HC",
+"key": "e",
+"name": "Q051",
+"time": 524.0000000000007,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+"at": 468,
+"kind": "HC",
+"key": "Bb",
+"name": "Q052",
+"time": 118.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+"at": 419,
+"kind": "HC",
+"key": "a",
+"name": "Q053",
+"time": 142.5,
+"label": [
+"HC"
+]
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-schumann-robert-frauenliebe-und-leben-op-42-3-ich-kanns-nicht-fassen",
+"at": 114,
+"kind": "HC",
+"key": "c",
+"name": "Q054",
+"time": 75.5,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-370",
+"at": 23,
+"kind": "HC",
+"key": "a",
+"name": "Q055",
+"time": 15.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-370",
+"at": 12,
+"kind": "HC",
+"key": "a",
+"name": "Q056",
+"time": 7.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+"at": 1264,
+"kind": "HC",
+"key": "Eb",
+"name": "Q057",
+"time": 736.5000000000007,
+"label": []
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+"at": 1089,
+"kind": "HC",
+"key": "d",
+"name": "Q058",
+"time": 414.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+"at": 1613,
+"kind": "HC",
+"key": "C",
+"name": "Q059",
+"time": 368.5000000000053,
+"label": [
+"HC"
+]
+},
+{
+"side": "kept",
+"piece": "quartets-haydn-franz-joseph-op20-no3-1",
+"at": 889,
+"kind": "HC",
+"key": "g",
+"name": "Q060",
+"time": 414.5,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-244",
+"at": 90,
+"kind": "HC",
+"key": "c",
+"name": "Q061",
+"time": 54.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+"at": 1847,
+"kind": "HC",
+"key": "D",
+"name": "Q062",
+"time": 630.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-06",
+"at": 89,
+"kind": "HC",
+"key": "g",
+"name": "Q063",
+"time": 86.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+"at": 1284,
+"kind": "HC",
+"key": "eb",
+"name": "Q064",
+"time": 654.0020833333335,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+"at": 383,
+"kind": "HC",
+"key": "D",
+"name": "Q065",
+"time": 209.5,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-122",
+"at": 66,
+"kind": "HC",
+"key": "c",
+"name": "Q066",
+"time": 39.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+"at": 795,
+"kind": "HC",
+"key": "d",
+"name": "Q067",
+"time": 216.00000000000006,
+"label": []
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-3",
+"at": 1788,
+"kind": "HC",
+"key": "Bb",
+"name": "Q068",
+"time": 827.0000000000026,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-schumann-clara-6-lieder-op-13-1-ich-stand-in-dunklen-traumen",
+"at": 103,
+"kind": "HC",
+"key": "Eb",
+"name": "Q069",
+"time": 48.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-3",
+"at": 359,
+"kind": "HC",
+"key": "C",
+"name": "Q070",
+"time": 85.99999999999986,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-3-06",
+"at": 424,
+"kind": "HC",
+"key": "d",
+"name": "Q071",
+"time": 428.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op131-1",
+"at": 132,
+"kind": "HC",
+"key": "g#",
+"name": "Q072",
+"time": 135.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-129",
+"at": 23,
+"kind": "HC",
+"key": "e",
+"name": "Q073",
+"time": 13.0,
+"label": [
+null
+]
+},
+{
+"side": "added",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-1",
+"at": 1155,
+"kind": "HC",
+"key": "D",
+"name": "Q074",
+"time": 364.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-3",
+"at": 1160,
+"kind": "HC",
+"key": "F",
+"name": "Q075",
+"time": 283.9999999999999,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-haydn-franz-joseph-op20-no6-1",
+"at": 822,
+"kind": "HC",
+"key": "A",
+"name": "Q076",
+"time": 319.5,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+"at": 239,
+"kind": "HC",
+"key": "E",
+"name": "Q077",
+"time": 129.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-haydn-franz-joseph-op20-no5-1",
+"at": 1498,
+"kind": "HC",
+"key": "gb",
+"name": "Q078",
+"time": 588.0000000000002,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-01",
+"at": 350,
+"kind": "HC",
+"key": "a",
+"name": "Q079",
+"time": 364.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-284",
+"at": 47,
+"kind": "HC",
+"key": "F",
+"name": "Q080",
+"time": 28.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-bach-johann-sebastian-chorales-001",
+"at": 36,
+"kind": "HC",
+"key": "G",
+"name": "Q081",
+"time": 28.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-14",
+"at": 24,
+"kind": "HC",
+"key": "g",
+"name": "Q082",
+"time": 18.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "quartets-beethoven-ludwig-van-op132-3",
+"at": 1229,
+"kind": "HC",
+"key": "F",
+"name": "Q083",
+"time": 419.0,
+"label": []
+},
+{
+"side": "added",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-02",
+"at": 43,
+"kind": "HC",
+"key": "d",
+"name": "Q084",
+"time": 48.0,
+"label": []
+}
+]
