@@ -294,6 +294,17 @@ def hc_more(S,a,ky,f):
     ton=nk(ky); b,_=bass_before(S,a,ton); n=S[a][6]
     moves=(not b or b[-1][2]!=ton+1) and bool(n) and n[0][1]==ton+1 and bool(n[0][2])
     return moves and hmode(S,a,ky) and not (f['fifthbass'] and f['raised4']) and not (f['seventh'] is not None and f['seventh']<1)
+def home_heard(S,a,ton,back=8.0):
+    """the key claimed is in force: over the two bars before, its own fourth degree sounds, or the raised one doesn't"""
+    T=S[a][0]; n={x[1] for s in S[max(0,a-150):a] if s[0]>=T-back for x in s[6]}
+    return ton-1 in n or ton+6 not in n
+def not_left(S,a,ton):
+    """the bass has not left the dominant's chord since its root last sounded"""
+    b,_=bass_before(S,a,ton); V=V7(ton+1)
+    for x in reversed(b):
+        if x[2]==ton+1: return True
+        if x[2] not in V: return False
+    return False
 def final(r):
     """the cadences offered under the conditions: {(slice, kind, key)}"""
     S=r['slices']; out=set()
@@ -307,11 +318,11 @@ def final(r):
         a,k,ky=o['at'],o['kind'],o['key']
         if k=='HC':
             f=hcf(S,a,ky); f['mb']=mbreak(S,a,f['len']); after(r,o,f)
-            if hc_ok(f) and hc_more(S,a,ky,f) and (stated(S,a,nk(ky)+1,f['len']) or NOSTATE) and not sounded(S,a,nk(ky)+1) and not other_key(S,a,nk(ky),p): out.add((a,k,ky))
+            if hc_ok(f) and hc_more(S,a,ky,f) and home_heard(S,a,nk(ky)) and not not_left(S,a,nk(ky)) and (stated(S,a,nk(ky)+1,f['len']) or NOSTATE) and not sounded(S,a,nk(ky)+1) and not other_key(S,a,nk(ky),p): out.add((a,k,ky))
     return out
 def ends(r):
     """the phrase endings: at a cadence, and where the whole texture falls silent or a fermata ends"""
-    S=r['slices']; e={a for a,k,y in r['final'] if k!='IAC'}
+    S=r['slices']; e={a for a,k,y in r['final'] if k!='IAC' and not (k=='PAC' and fermata_or_rest(S,a))}
     for i in range(len(S)):
         if not any(x[2] for x in S[i][6]) : continue
         n=next((j for j in range(i+1,len(S)) if any(x[2] for x in S[j][6])),None)

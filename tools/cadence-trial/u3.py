@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0,'runs')
-import importlib; mod=sys.argv[1]; m=importlib.import_module(mod); sys.modules['feat2']=m; exec(open('runs/u2.py').read().split("if __name__")[0])
+import importlib; mod=sys.argv[1]; m=importlib.import_module(mod); sys.modules['feat2']=m; exec(open('runs/pool.py').read())
 for r in A.values(): r['final']=m.final(r); r['fe']=m.ends(r)
 for k in ('PAC','IAC','HC'):
     X=[j for j in J if j['kind']==k and (j['at'],k,j['key']) in A[j['p']]['final']]; stat(k,X)
