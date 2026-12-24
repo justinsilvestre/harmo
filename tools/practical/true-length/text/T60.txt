@@ -1,0 +1,50 @@
+T60: openscore-liedercorpus-franz-robert-6-gesange-op-14-5-liebesfruhling, measure 19, time 37.875 (quarter notes from the start)
+judging point: time 45.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f#: i64
+chord to judge: V/V in b (B minor), as a Roman numeral
+
+=== openscore-liedercorpus-franz-robert-6-gesange-op-14-5-liebesfruhling around 37.875
+--- expert (main)
+m16        30.50   D: I [DM]
+m16        32.00   b: i6 [Bm]
+m16        32.25   b: V [F#M]
+m17        32.50   b: i [Bm]
+m18        34.50   D: I [DM]
+m18        36.00   b: III+6 [Da]
+m19        36.50   b: i [Bm]
+m19        37.25   b: VI6 [GM]
+m19        37.50   f#: i64 [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m15 30: A1 B3 D4 E4 [A2]
+  m15 30.25: C#4 E4 [A1 A2 E4]
+  m16 30.5: D2 A3 D4 F#4 [A2]
+  m16 31.25: E4 G4 [D2 A2 A3 F#4]
+  m16 31.5: F#4 A4
+  m16 32: D4 B4
+  m16 32.25: F#4 C#5
+  m17 32.5: B1 F#2 B4 D5
+  m17 33.25: B4 [B1 F#2 B4 D5]
+  m17 33.5: B3 D4 F#4 [B1 F#2]
+  m17 34: G4 B4 [B3 D4]
+  m18 34.5: F#1 F#2 A3 D4 A4
+  m18 35: D1 D2 F#4 [A3 D4]
+  m18 36: F#3 A#3 D4
+  m18 36.25: E4 [F#3 A#3]
+  m19 36.5: B2 F#3 D4 F#4
+  m19 37.25: B3 D4 G4 [B2]
+  m19 37.5: C#3 A3 C#4 F#4   <== the moment, at time 37.875, while these notes sound
+  m19 38: C#2 G#3 E#4 [C#4]
+  m20 38.5: F#2 A3 C#4 F#4
+  m20 40: D2 F#4 B4
+  m20 40.25: F#2 A#4 C#5 [F#4]
+  m21 40.5: B2 F#4 B4 D5
+  m21 41.25: B4 [B2 F#4 B4 D5]
+  m21 41.5: B3 D4 F#4 [B2]
+  m21 42: G4 B4 [B3 D4]
+  m22 42.5: F#1 F#2 A3 D4 A4
+  m22 43: D1 D2 F#4 [A3 D4]
+  m22 44: F#3 D4
+  m22 44.25: A3 E4
+  m23 44.5: D4 F#4
+  m23 45: C#4 A4 [F#4]
+  m23 45.5: B3 D4 F#4 D5   (last onset heard by the judging point)

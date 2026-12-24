@@ -1,0 +1,80 @@
+T51: variations-and-grounds-mozart-wolfgang-amadeus-k179, measure 42, time 123.625 (quarter notes from the start)
+judging point: time 131.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V | C: V
+chord to judge: V2 in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k179 around 123.625
+--- expert (main)
+m39       116.00   C: I [CM]
+m40       117.00   C: V2 [GMm7]
+m41       120.00   C: I6 [CM]
+m41       121.00   C: viio6 [Bd]
+m41       122.00   C: I [CM]
+m42       123.00   C: V [GM]
+--- expert (B)
+m39       116.00   C: I [CM]
+m40       117.00   C: I64 [CM]
+m40       119.00   C: IV [FM]
+m41       120.00   C: I6 [CM]
+m41       121.00   C: viio6 [Bd]
+m41       122.00   C: I [CM]
+m42       123.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m39 115.75: F5
+  m39 116: C3 E5
+  m39 116.25: G4 [C3]
+  m39 116.5: C5
+  m39 116.75: E5
+  m40 117: G2 G3 D5
+  m40 117.25: C5 [G2 G3]
+  m40 117.5: B4 [G2 G3]
+  m40 117.75: C5 [G2 G3]
+  m40 118: D5 [G2 G3]
+  m40 118.25: E5 [G2 G3]
+  m40 118.5: F5 [G2 G3]
+  m40 118.75: G5 [G2 G3]
+  m40 119: F3 A5
+  m40 119.25: B5 [F3]
+  m40 119.5: C6 [F3]
+  m40 119.75: A5 [F3]
+  m41 120: E3 G5
+  m41 120.25: C5 [E3]
+  m41 120.5: E5
+  m41 120.75: G5
+  m41 121: D3 F5
+  m41 121.25: B4 [D3]
+  m41 121.5: D5
+  m41 121.75: F5
+  m41 122: C3 E5
+  m41 122.25: G4 [C3]
+  m41 122.5: C5
+  m41 122.75: E5
+  m42 123: G2 G3 E5
+  m42 123.25: D5 [G2 G3]
+  m42 123.5: C#5 [G2 G3]   <== the moment, at time 123.625, while these notes sound
+  m42 123.75: D5 [G2 G3]
+  m42 124: C5
+  m42 124.25: B4
+  m42 124.5: A#4
+  m42 124.75: B4
+  m42 125: A4
+  m42 125.25: G4
+  m42 125.5: F#4
+  m42 125.75: G4
+  m43 126: C3 G5
+  m43 127: E3 [G5]
+  m43 128: C3 F5
+  m43 128.25: E5 [C3]
+  m43 128.5: D5 [C3]
+  m43 128.75: C5 [C3]
+  m44 129: F3 B4
+  m44 129.25: D5 [F3]
+  m44 129.5: E3 C5
+  m44 129.75: E5 [E3]
+  m44 130: D3 D5
+  m44 130.25: F5 [D3]
+  m44 130.5: C3 E5
+  m44 130.75: G5 [C3]
+  m44 131: B2 F5
+  m44 131.25: A2 [F5]
+  m44 131.5: B2 [F5]   (last onset heard by the judging point)

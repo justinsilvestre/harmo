@@ -1,0 +1,74 @@
+T07: quartets-beethoven-ludwig-van-op074-1, measure 112, time 446.375 (quarter notes from the start)
+judging point: time 454.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7/IV
+chord to judge: V7/vi in Ab (A-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op074-1 around 446.375
+--- expert (main)
+m111      440.00   C: I64 [CM]
+m112      444.00   C: V7/IV [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m110 438.5: C4 [E3]
+  m110 438.75: C4 [E3]
+  m110 439: E4 [E3]
+  m110 439.25: E4 [E3]
+  m110 439.5: E2 C4
+  m110 439.75: C4 [E2]
+  m111 440: G3 G5
+  m111 440.25: G3 [G5]
+  m111 440.5: E3 [G5]
+  m111 440.75: E3 [G5]
+  m111 441: G3 [G5]
+  m111 441.25: G3 [G5]
+  m111 441.5: E3 G4
+  m111 441.75: E3 [G4]
+  m111 442: G3 G4
+  m111 442.25: G4 [G3]
+  m111 442.5: E4 [G3]
+  m111 442.75: E4 [G3]
+  m111 443: G4 [G3]
+  m111 443.25: G4 [G3]
+  m111 443.5: G2 E4
+  m111 443.75: E4 [G2]
+  m112 444: Bb3 C6
+  m112 444.25: Bb3 [C6]
+  m112 444.5: G3 [C6]
+  m112 444.75: G3 [C6]
+  m112 445: Bb3 [C6]
+  m112 445.25: Bb3 [C6]
+  m112 445.5: G3 C5
+  m112 445.75: G3 [C5]
+  m112 446: C4 Bb4
+  m112 446.25: Bb4 [C4]   <== the moment, at time 446.375, while these notes sound
+  m112 446.5: G4 [C4]
+  m112 446.75: G4 [C4]
+  m112 447: Bb4 [C4]
+  m112 447.25: Bb4 [C4]
+  m112 447.5: C3 G4
+  m112 447.75: G4 [C3]
+  m113 448: Ab3 C5
+  m113 448.25: Ab3 [C5]
+  m113 448.5: F3 [C5]
+  m113 448.75: F3 [C5]
+  m113 449: Ab3 [C5]
+  m113 449.25: Ab3 [C5]
+  m113 449.5: F3 C4
+  m113 449.75: F3 [C4]
+  m113 450: C3 Ab4
+  m113 450.25: Ab4 [C3]
+  m113 450.5: F4 [C3]
+  m113 450.75: F4 [C3]
+  m113 451: Ab4 [C3]
+  m113 451.25: Ab4 [C3]
+  m113 451.5: C2 F4
+  m113 451.75: F4 [C2]
+  m114 452: Ab3 Cb5
+  m114 452.25: Ab3 [Cb5]
+  m114 452.5: F3 [Cb5]
+  m114 452.75: F3 [Cb5]
+  m114 453: Ab3 [Cb5]
+  m114 453.25: Ab3 [Cb5]
+  m114 453.5: F3 Cb4
+  m114 453.75: F3 [Cb4]
+  m114 454: D3 Ab4
+  m114 454.25: Ab4 [D3]   (last onset heard by the judging point)

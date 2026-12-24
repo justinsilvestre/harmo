@@ -16,7 +16,6 @@ use super::slice_offers::PointOffers;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::Analysis;
 use harmo::offers::layer::LayerOffers;
-use harmo::theory::label::Label;
 use serde::{Deserialize, Serialize};
 
 /// The verdicts on what a piece's readings offer, judged at one point.
@@ -94,21 +93,24 @@ impl Judge<'_> {
         let (piece, experts) = (self.piece, self.experts);
         let config = point.config(self.config);
         let count = piece.analyses[0].1.len();
-        let offered = slice_values_by_frame(&piece.slices, count, &offers.offered);
+        let labels = slice_values_by_frame(&piece.slices, count, &offers.offered);
         let places = slice_values_by_frame(&piece.slices, count, &offers.places);
         let ties = slice_values_by_frame(&piece.slices, count, &offers.ties);
-        let verdicts = experts.offered_verdicts(&offered);
-        let labels: Vec<Vec<Label>> = offered.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
+        let verdicts = &offers.verdicts;
         let labelled: Vec<bool> = (0..count).map(|frame| experts.is_labelled(frame)).collect();
-        write_sources(self.analysis, piece, (&config.offers, self.rules, point), (&verdicts, &labelled));
-        let layer_readings = slice_values_by_frame(&piece.slices, count, &offers.layer_readings);
+        write_sources(self.analysis, piece, (&config.offers, self.rules, point), (verdicts, &labelled));
         JudgedOffers {
-            counts: offered_counts(experts, &by_reading(&verdicts, &places), &piece.thin),
-            lists: OfferedLists::with_places(&labels, &verdicts, (&places, Some(&ties)), &labelled),
-            layers: layer_alternatives(self.analysis, piece, layer_readings, (&config, experts, point)),
+            counts: offered_counts(experts, &by_reading(verdicts, &places), &piece.thin),
+            lists: OfferedLists::with_places(&labels, verdicts, (&places, Some(&ties)), &labelled),
+            layers: layer_alternatives(
+                self.analysis,
+                piece,
+                (&offers.key_verdicts, &offers.chord_verdicts),
+                (&config, experts, point),
+            ),
             experts: (piece.analyses.len() >= 2).then(|| {
                 let layers = slice_values_by_frame(&piece.slices, count, &offers.layers);
-                experts_offered(piece, &layers, &verdicts, point)
+                experts_offered(piece, &layers, verdicts, point)
             }),
             closure: self.config.measure_cadences.then(|| {
                 let (labels, ends) = (piece.cadence_labels.as_ref(), piece.phrase_ends.as_deref());

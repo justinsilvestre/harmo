@@ -35,7 +35,7 @@ pub fn run(args: &Args, overrides: &Overrides, config: &EvalConfig) -> Result<()
     let ranked_first = settled_segments(&analysis, &piece.slices);
     let frames = top_frames(&analysis, &piece).len();
     let judged = config.judged();
-    let offers = harmo_bench::slice_offers::offers_by_frame(&analysis, &piece.slices, frames, &judged);
+    let offers = harmo_bench::slice_offers::offers_by_frame(&analysis, &piece, frames, &judged);
     let verdicts = PieceExperts::new(&piece, config).offered_verdicts(&offers);
     let offered: Vec<Vec<_>> = offers.iter().map(|at| at.iter().map(|o| o.label).collect()).collect();
     println!(

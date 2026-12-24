@@ -1,0 +1,125 @@
+T13: variations-and-grounds-beethoven-ludwig-van-woo-71, measure X21, time 418.875 (quarter notes from the start)
+judging point: time 426.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I6 | A: I6
+chord to judge: IV6 in E (E major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 418.875
+--- expert (main)
+m206      410.99   A: ii2 [Bmm7]
+m206      412.49   A: V6 [EM]
+m207      412.99   A: I [AM]
+m207      413.49   A: V [EM]
+m207      413.99   A: I [AM]
+m207      414.49   A: V6 [EM]
+m208      414.99   A: I [AM]
+m208      415.49   A: ii6 [Bm]
+m208      415.99   A: V [EM]
+m209      416.99   A: I [AM]
+mX21      417.99   A: I6 [AM]
+--- expert (B)
+m206      410.99   A: IV7 [DMM7]
+m206      411.49   A: I [AM]
+m206      411.99   A: ii2 [Bmm7]
+m206      412.49   A: V6 [EM]
+m207      412.99   A: I [AM]
+m207      413.49   A: V [EM]
+m207      413.99   A: I [AM]
+m207      414.49   A: V6 [EM]
+m208      414.99   A: I [AM]
+m208      415.49   A: ii6 [Bm]
+m208      415.99   A: V [EM]
+m209      416.99   A: I [AM]
+mX21      417.99   A: I6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m206 410.988: D4 [A2 A3]
+  m206 411.154: C#5 [A2 A3]
+  m206 411.321: D4 [A2 A3 C#5]
+  m206 411.488: A4 [A2 A3]
+  m206 411.654: B4 [A2 A3]
+  m206 411.821: A4 [A2 A3 B4]
+  m206 411.988: D4 [A2 A3]
+  m206 412.154: B4 [A2 A3]
+  m206 412.321: D4 [A2 A3 B4]
+  m206 412.488: G4 [A2 A3]
+  m206 412.654: E5 [A2 A3]
+  m206 412.821: G4 [A2 A3 E5]
+  m207 412.988: C#4 [A2 A3]
+  m207 413.154: A4 [A2 A3]
+  m207 413.321: C#4 [A2 A3 A4]
+  m207 413.488: E4 [A2 A3]
+  m207 413.654: B4 [A2 A3]
+  m207 413.821: E4 [A2 A3 B4]
+  m207 413.988: A4 [A2 A3]
+  m207 414.154: C#5 [A2 A3]
+  m207 414.321: A4 [A2 A3 C#5]
+  m207 414.488: G#3 B4
+  m207 414.654: E5 [G#3]
+  m207 414.821: B4 [G#3 E5]
+  m208 414.988: A3 C#5
+  m208 415.154: A5 [A3]
+  m208 415.321: C#5 [A3 A5]
+  m208 415.488: D3 D5
+  m208 415.654: B5 [D3]
+  m208 415.821: D5 [D3 B5]
+  m208 415.988: E3 C#5
+  m208 416.154: A5 [E3]
+  m208 416.321: C#5 [E3 A5]
+  m208 416.488: E2 B4
+  m208 416.654: G#5 [E2]
+  m208 416.821: B4 [E2 G#5]
+  m209 416.988: A2 C#5 A5
+  m209 417.488: A3
+  mX21 417.988: E5
+  mX21 418.154: D#5
+  mX21 418.321: E5 [D#5]
+  mX21 418.488: C#4 E4 A4 E6
+  mX21 418.654: D#6 [C#4 E4 A4]
+  mX21 418.821: E6 [C#4 E4 A4 D#6]   <== the moment, at time 418.875, while these notes sound
+  m210 418.988: E5
+  m210 419.154: D#5
+  m210 419.321: E5 [D#5]
+  m210 419.488: B3 D4 G#4 E6
+  m210 419.654: D#6 [B3 D4 G#4]
+  m210 419.821: E6 [B3 D4 G#4 D#6]
+  m210 419.988: E5
+  m210 420.154: D#5
+  m210 420.321: E5 [D#5]
+  m210 420.488: A3 C#4 A4 E6
+  m210 420.654: D#6 [A3 C#4 A4]
+  m210 420.821: E6 [A3 C#4 A4 D#6]
+  m211 420.988: E5
+  m211 421.154: D#5
+  m211 421.321: E5 [D#5]
+  m211 421.488: E3 G#3 B3 E4 E6
+  m211 421.654: D#6 [E3 G#3 B3 E4]
+  m211 421.821: E6 [E3 G#3 B3 E4 D#6]
+  m211 421.988: E5
+  m211 422.154: D#5
+  m211 422.321: E5 [D#5]
+  m211 422.488: C#3 E3 A3 E6
+  m211 422.654: D#6 [C#3 E3 A3]
+  m211 422.821: E6 [C#3 E3 A3 D#6]
+  m212 422.988: E5
+  m212 423.154: D#5
+  m212 423.321: E5 [D#5]
+  m212 423.488: B2 D3 G#3 E6
+  m212 423.654: D#6 [B2 D3 G#3]
+  m212 423.821: E6 [B2 D3 G#3 D#6]
+  m212 423.988: E5
+  m212 424.154: D#5
+  m212 424.321: E5 [D#5]
+  m212 424.488: A2 C#3 A3 E6
+  m212 424.654: D#6 [A2 C#3 A3]
+  m212 424.821: E6 [A2 C#3 A3 D#6]
+  m213 424.988: E5
+  m213 425.154: D#5
+  m213 425.321: E5 [D#5]
+  m213 425.488: E2 G#2 B2 E3 E6
+  m213 425.654: D#6 [E2 G#2 B2 E3]
+  m213 425.821: E6 [E2 G#2 B2 E3 D#6]
+  m213 425.988: A5
+  m213 426.154: C#6
+  m213 426.321: A5 [C#6]
+  m213 426.488: A1 G5
+  m213 426.654: E6 [A1]
+  m213 426.821: G5 [A1 E6]   (last onset heard by the judging point)

@@ -16,7 +16,7 @@ pub(crate) fn trials(
     (analysis, frames): (&Analysis, usize),
     (config, seed): (&EvalConfig, u64),
 ) -> PieceCandidates {
-    let offered = crate::slice_offers::offers_by_frame(analysis, &piece.slices, frames, config);
+    let offered = crate::slice_offers::offers_by_frame(analysis, piece, frames, config);
     let kinds_by = |refinements| PieceExperts::new(piece, config).with(refinements).offered_kinds(&offered);
     let before = kinds_by(Refinements::NONE);
     let experts = PieceExperts::new(piece, config);

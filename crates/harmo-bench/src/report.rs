@@ -368,7 +368,7 @@ fn per_bar(stability: &Stability) -> String {
 pub fn print_timing(results: &[PieceResult]) {
     let sum = |part: fn(&PieceResult) -> f64| results.iter().map(part).sum::<f64>();
     println!(
-        "CPU seconds summed over pieces: search {:.2}, offering {:.2}, judging {:.2}, whole evaluation {:.2}",
+        "CPU seconds summed over pieces: search {:.2}, offering and judging {:.2}, counting {:.2}, whole evaluation {:.2}",
         sum(|r| r.timing.search),
         sum(|r| r.timing.layers),
         sum(|r| r.timing.judging),
@@ -429,8 +429,10 @@ pub fn save(record: &RunRecord, path: &Path) -> Result<(), String> {
 /// their order (the whole-reading and layer checks; docs/measures.md). Scheme 6 judges each reading offered within
 /// the reading of the piece of the hypothesis it is offered from, not beside readings offered around it. Scheme 7
 /// judges it within the reading of every hypothesis it is offered from, the best verdict counting, so that no order
-/// of the hypotheses held decides which reading it is judged in.
-pub const VERDICT_SCHEME: f64 = 7.0;
+/// of the hypotheses held decides which reading it is judged in. Scheme 8 judges it with every way in
+/// which those hypotheses went on to the judging point: once readings were offered from the states held at the moment
+/// itself, scheme 7 drew the chord of the moment out to the judging point, with no labels after it.
+pub const VERDICT_SCHEME: f64 = 8.0;
 
 pub fn load(path: &Path) -> Result<RunRecord, String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;

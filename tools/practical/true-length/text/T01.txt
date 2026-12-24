@@ -1,0 +1,43 @@
+T01: quartets-beethoven-ludwig-van-op018-no3-1, measure 178, time 711 (quarter notes from the start)
+judging point: time 719 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: vi6
+chord to judge: i6 in b (B minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no3-1 around 711
+--- expert (main)
+m177      704.00   D: V65 [AMm7]
+m178      708.00   D: vi6 [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m176 703: F#5 [C3 E3 A4]
+  m176 703.5: E5 [C3 E3 A4]
+  m177 704: C#3 E4 G5 [A4]
+  m177 704.5: A#4 [C#3 E4 G5]
+  m177 705: B4 [C#3 E4 G5]
+  m177 705.5: A#4 [C#3 E4 G5]
+  m177 706: B4 [C#3 E4 G5]
+  m177 706.5: A#4 [C#3 E4 G5]
+  m177 707: B4 [C#3 E4 G5]
+  m177 707.5: A#4 [C#3 E4 G5]
+  m178 708: D3 F#3 B4 G5
+  m178 708.5: F#5 [D3 F#3 B4]
+  m178 709: E#5 [D3 F#3 B4]
+  m178 709.5: F#5 [D3 F#3 B4]
+  m178 710: E#5 [D3 F#3 B4]
+  m178 710.5: F#5 [D3 F#3 B4]
+  m178 711: G5 [D3 F#3 B4]   <== the moment
+  m178 711.5: F#5 [D3 F#3 B4]
+  m179 712: D#3 F#4 A5 [B4]
+  m179 712.5: C5 [D#3 F#4 A5]
+  m179 713: B4 [D#3 F#4 A5]
+  m179 713.5: C5 [D#3 F#4 A5]
+  m179 714: B4 [D#3 F#4 A5]
+  m179 714.5: C5 [D#3 F#4 A5]
+  m179 715: D5 [D#3 F#4 A5]
+  m179 715.5: C5 [D#3 F#4 A5]
+  m180 716: E3 C#4 Bb4 A5
+  m180 716.5: G5 [E3 C#4 Bb4]
+  m180 717: F#5 [E3 C#4 Bb4]
+  m180 717.5: G5 [E3 C#4 Bb4]
+  m180 718: G3 E5 F#5 [E3]
+  m180 718.5: G5 [E3 G3 E5]
+  m180 719: A5 [E3 G3 E5]   (last onset heard by the judging point)

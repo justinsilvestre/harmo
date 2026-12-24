@@ -1,0 +1,51 @@
+T33: piano-sonatas-mozart-wolfgang-amadeus-k281-3, measure 75, time 301.875 (quarter notes from the start)
+judging point: time 309.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V65/ii | Bb: V65/ii
+chord to judge: V65 in C (C major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k281-3 around 301.875
+--- expert (main)
+m74       294.00   Bb: IV [EbM]
+m74       295.00   Bb: I6 [BbM]
+m74       296.00   Bb: viio6 [Ad]
+m74       297.00   Bb: I [BbM]
+m75       298.00   Bb: I64 [BbM]
+m75       299.00   Bb: V [FM]
+m75       300.00   Bb: V65/ii [GMm7]
+--- expert (DT)
+m74       294.00   Bb: IV [EbM]
+m74       295.00   Bb: I6 [BbM]
+m74       296.00   Bb: V43 [FMm7]
+m74       297.00   Bb: I [BbM]
+m75       298.00   Bb: I64 [BbM]
+m75       299.00   Bb: V [FM]
+m75       301.00   Bb: V65/ii [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m74 294: Eb4 Bb4 A5
+  m74 294.5: G5 [Eb4 Bb4]
+  m74 295: D4 G5 [Bb4]
+  m74 295.5: F5 [D4 Bb4]
+  m74 296: C4 A4 F5
+  m74 296.5: Eb5 [C4 A4]
+  m74 297: Bb3 Bb4 Eb5
+  m74 297.5: D5 [Bb3 Bb4]
+  m75 298: F4 Bb4 D5
+  m75 299: A4 C5 [F4]
+  m75 300: F5
+  m75 300.5: E5
+  m75 301: B2 B3 F5
+  m75 301.5: G5 [B2 B3]   <== the moment, at time 301.875, while these notes sound
+  m76 302: C3 C4 Eb5
+  m76 303: Eb3 Eb4 D5
+  m76 303.5: C5 [Eb3 Eb4]
+  m76 304: Eb5
+  m76 304.5: D5
+  m76 305: A2 A3 Eb5
+  m76 305.5: F5 [A2 A3]
+  m77 306: Bb2 Bb3 D5
+  m77 307: D3 D4 C5
+  m77 307.5: Bb4 [D3 D4]
+  m77 308: Bb4
+  m77 308.5: D5
+  m77 309: D3 Bb3 F5
+  m77 309.5: Bb5 [D3 Bb3]   (last onset heard by the judging point)

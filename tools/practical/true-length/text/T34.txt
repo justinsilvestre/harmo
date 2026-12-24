@@ -1,0 +1,50 @@
+T34: quartets-haydn-franz-joseph-op20-no4-4, measure 91, time 364.125 (quarter notes from the start)
+judging point: time 372.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V43
+chord to judge: V in A (A major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-4 around 364.125
+--- expert (main)
+m90       356.50   D: i [Dm]
+m90       360.00   D: V7/V [EMm7]
+m91       360.50   D: V [AM]
+m91       361.50   D: V6 [AM]
+m91       362.50   D: i [Dm]
+m91       363.50   D: V43 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m89 356.25: C#5 [C#4 C#5]
+  m90 356.5: D4 D5
+  m90 357.5: A3 A4
+  m90 358.5: F3 F4
+  m90 360: E3 E4
+  m90 360.25: D3 D4
+  m91 360.5: A2 C#4 A4
+  m91 361: A3 [C#4]
+  m91 361.5: C#3 E4
+  m91 362: A3 E4 [C#3]
+  m91 362.5: D3 F4
+  m91 363: A3 F4 [D3]
+  m91 363.5: E3 G#4
+  m91 364: A3 G#4 [E3]   <== the moment, at time 364.125, while these notes sound
+  m92 364.5: E#3 F3 A4
+  m92 365: A3 [E#3 A4]
+  m92 365.5: C#3 E4
+  m92 365.75: F4 [C#3]
+  m92 366: A3 G4 [C#3]
+  m92 366.25: E4 [C#3 A3]
+  m92 366.5: D3 F4
+  m92 366.75: G4 [D3]
+  m92 367: A3 A4 [D3]
+  m92 367.25: F4 [D3 A3]
+  m92 367.5: F3 D4
+  m92 367.75: E4 [F3 D4]
+  m92 368: A3 F4 [D4]
+  m92 368.25: D4 [A3 D4]
+  m93 368.5: A2 C#4 E4 A4
+  m93 369: A3 [C#4 E4]
+  m93 369.5: C#3 E4
+  m93 370: A3 E4 [C#3]
+  m93 370.5: D3 F4
+  m93 371: A3 F4 [D3]
+  m93 371.5: E3 G#4
+  m93 372: A3 G#4 [E3]   (last onset heard by the judging point)

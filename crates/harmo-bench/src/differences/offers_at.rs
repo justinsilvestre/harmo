@@ -30,7 +30,7 @@ impl OffersAt {
         let experts = PieceExperts::new(context.piece, config);
         let (offers, places) = crate::slice_offers::offers_and_places_by_frame(
             &context.analysis,
-            &context.piece.slices,
+            context.piece,
             offered.len(),
             &offering,
         );

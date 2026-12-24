@@ -143,18 +143,28 @@ impl<'a> JudgedReading<'a> {
         *self.answers.borrow_mut() = Some(Vec::new());
     }
 
-    /// Returns the answers recorded since `record`, and records no more.
+    /// Returns the answers recorded since `record`, each once, and records no more: in the order in which they are best
+    /// compared with another reading's (`answers_alike`). The run that the frame lies in comes first, since it tells most
+    /// readings apart, and the answers that read a stretch of labels last, as they take longest.
     pub fn recorded(&self) -> Vec<Answer> {
-        self.answers.borrow_mut().take().unwrap_or_default()
+        let mut answers: Vec<Answer> = Vec::new();
+        for answer in self.answers.borrow_mut().take().unwrap_or_default() {
+            if !answers.contains(&answer) {
+                answers.push(answer);
+            }
+        }
+        answers.sort_by_key(|answer| match answer {
+            Answer::Span(..) => 0,
+            Answer::TonicizedNear(..) | Answer::CommonRun(..) => 2,
+            _ => 1,
+        });
+        answers
     }
 
     /// Reports whether the reading gives each of `answers` as it was given: then whatever read them, and nothing else
     /// of a reading, reads the same from this one.
     pub fn answers_alike(&self, answers: &[Answer]) -> bool {
-        // The answers that read a stretch of labels are checked last, as they take longest.
-        let is_long = |answer: &&Answer| matches!(answer, Answer::TonicizedNear(..) | Answer::CommonRun(..));
-        let (long, short): (Vec<&Answer>, Vec<&Answer>) = answers.iter().partition(is_long);
-        short.into_iter().chain(long).all(|answer| {
+        answers.iter().all(|answer| {
             *answer
                 == match *answer {
                     Answer::Label(frame, _) => {

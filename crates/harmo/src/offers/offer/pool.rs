@@ -566,6 +566,11 @@ impl OfferPool {
         self.none_borne_out
     }
 
+    /// The futures of the histories of the pool, if it has them.
+    pub fn futures(&self) -> Option<&Futures> {
+        self.futures.as_deref()
+    }
+
     /// Whether the pool has futures.
     pub fn has_futures(&self) -> bool {
         self.futures.is_some()

@@ -1,0 +1,726 @@
+[
+ {
+  "name": "T01",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 711.0,
+  "measure": "178",
+  "judging_point": 719.0,
+  "experts": [
+   "D: vi6"
+  ],
+  "chord": "i6 in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "T02",
+  "piece": "early-choral-bach-johann-sebastian-chorales-324",
+  "time": 31.5,
+  "measure": "8",
+  "judging_point": 39.5,
+  "experts": [
+   "G: I"
+  ],
+  "chord": "III in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "T03",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 80.0,
+  "measure": "41",
+  "judging_point": 88.0,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "V in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T04",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 522.5,
+  "measure": "131",
+  "judging_point": 530.5,
+  "experts": [
+   "eb: i"
+  ],
+  "chord": "i6 in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "T05",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 349.125,
+  "measure": "117",
+  "judging_point": 357.125,
+  "experts": [
+   "Bb: vi"
+  ],
+  "chord": "vi43 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T06",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-04-standchen",
+  "time": 165.375,
+  "measure": "56",
+  "judging_point": 173.375,
+  "experts": [
+   "D: V7"
+  ],
+  "chord": "V7 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "T07",
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 446.375,
+  "measure": "112",
+  "judging_point": 454.375,
+  "experts": [
+   "C: V7/IV"
+  ],
+  "chord": "V7/vi in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T08",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 95.625,
+  "measure": "24",
+  "judging_point": 103.625,
+  "experts": [
+   "F: viio",
+   "F: V65"
+  ],
+  "chord": "I2 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T09",
+  "piece": "openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake",
+  "time": 214.5,
+  "measure": "73",
+  "judging_point": 222.5,
+  "experts": [
+   "F: I64"
+  ],
+  "chord": "I43 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T10",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 500.25,
+  "measure": "167",
+  "judging_point": 508.25,
+  "experts": [
+   "C: V",
+   "C: V"
+  ],
+  "chord": "viio/V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T11",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 411.375,
+  "measure": "103",
+  "judging_point": 419.375,
+  "experts": [
+   "c: viio"
+  ],
+  "chord": "V43 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "T12",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 917.5,
+  "measure": "306",
+  "judging_point": 925.5,
+  "experts": [
+   "f: V",
+   "f: V"
+  ],
+  "chord": "viio6/V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T13",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 418.875,
+  "measure": "X21",
+  "judging_point": 426.875,
+  "experts": [
+   "A: I6",
+   "A: I6"
+  ],
+  "chord": "IV6 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "T14",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 168.625,
+  "measure": "57",
+  "judging_point": 176.625,
+  "experts": [
+   "Bb: iii6"
+  ],
+  "chord": "vi65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T15",
+  "piece": "early-choral-bach-johann-sebastian-chorales-076",
+  "time": 34.25,
+  "measure": "9",
+  "judging_point": 42.25,
+  "experts": [
+   "G: V",
+   "G: V"
+  ],
+  "chord": "I in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "T16",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+  "time": 288.75,
+  "measure": "145",
+  "judging_point": 296.75,
+  "experts": [
+   "C: ii2",
+   "C: ii2"
+  ],
+  "chord": "iv in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T17",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 908.0,
+  "measure": "303",
+  "judging_point": 916.0,
+  "experts": [
+   "C: ii6",
+   "C: IV6"
+  ],
+  "chord": "V2 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T18",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 72.5,
+  "measure": "25",
+  "judging_point": 80.5,
+  "experts": [
+   "F: viio6"
+  ],
+  "chord": "ii2 in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "T19",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 58.0,
+  "measure": "X3",
+  "judging_point": 66.0,
+  "experts": [
+   "A: vi6",
+   "A: vi6"
+  ],
+  "chord": "I+6 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "T20",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-09",
+  "time": 135.125,
+  "measure": "34",
+  "judging_point": 143.125,
+  "experts": [
+   "a: VI"
+  ],
+  "chord": "V in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T21",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 267.625,
+  "measure": "134",
+  "judging_point": 275.625,
+  "experts": [
+   "Bb: V"
+  ],
+  "chord": "V in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "T22",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-2",
+  "time": 253.25,
+  "measure": "85",
+  "judging_point": 261.25,
+  "experts": [
+   "f: V/v"
+  ],
+  "chord": "I in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "T23",
+  "piece": "early-choral-bach-johann-sebastian-chorales-242",
+  "time": 37.5,
+  "measure": "10",
+  "judging_point": 45.5,
+  "experts": [
+   "e: III"
+  ],
+  "chord": "V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T24",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 476.5,
+  "measure": "119",
+  "judging_point": 484.5,
+  "experts": [
+   "g: i6"
+  ],
+  "chord": "ii6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T25",
+  "piece": "early-choral-bach-johann-sebastian-chorales-324",
+  "time": 4.625,
+  "measure": "2",
+  "judging_point": 12.625,
+  "experts": [
+   "e: iiø65"
+  ],
+  "chord": "iv in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "T26",
+  "piece": "early-choral-bach-johann-sebastian-chorales-307",
+  "time": 16.375,
+  "measure": "5",
+  "judging_point": 24.375,
+  "experts": [
+   "C: IV"
+  ],
+  "chord": "I in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T27",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op054-1",
+  "time": 101.5,
+  "measure": "34",
+  "judging_point": 109.5,
+  "experts": [
+   "C: I6"
+  ],
+  "chord": "V64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T28",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-1",
+  "time": 94.625,
+  "measure": "48",
+  "judging_point": 102.625,
+  "experts": [
+   "G: I",
+   "G: I"
+  ],
+  "chord": "V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T29",
+  "piece": "early-choral-bach-johann-sebastian-chorales-040",
+  "time": 28.375,
+  "measure": "7",
+  "judging_point": 36.375,
+  "experts": [
+   "C: I64",
+   "C: I64"
+  ],
+  "chord": "ii43 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T30",
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 951.875,
+  "measure": "238",
+  "judging_point": 959.875,
+  "experts": [
+   "Eb: V65"
+  ],
+  "chord": "I6 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T31",
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-3",
+  "time": 265.5,
+  "measure": "130",
+  "judging_point": 273.5,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "V/V in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "T32",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 149.0,
+  "measure": "50",
+  "judging_point": 157.0,
+  "experts": [
+   "F: V",
+   "F: V"
+  ],
+  "chord": "IV6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T33",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 301.875,
+  "measure": "75",
+  "judging_point": 309.875,
+  "experts": [
+   "Bb: V65/ii",
+   "Bb: V65/ii"
+  ],
+  "chord": "V65 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T34",
+  "piece": "quartets-haydn-franz-joseph-op20-no4-4",
+  "time": 364.125,
+  "measure": "91",
+  "judging_point": 372.125,
+  "experts": [
+   "D: V43"
+  ],
+  "chord": "V in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "T35",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 537.375,
+  "measure": "134",
+  "judging_point": 545.375,
+  "experts": [
+   "Bb: vi",
+   "Bb: vi"
+  ],
+  "chord": "I in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T36",
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es",
+  "time": 235.25,
+  "measure": "79",
+  "judging_point": 243.25,
+  "experts": [
+   "E: IV"
+  ],
+  "chord": "I64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "T37",
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es",
+  "time": 109.5,
+  "measure": "37",
+  "judging_point": 117.5,
+  "experts": [
+   "E: V65/V"
+  ],
+  "chord": "viio/V in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "T38",
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-1",
+  "time": 657.5,
+  "measure": "172",
+  "judging_point": 665.5,
+  "experts": [
+   "c: V"
+  ],
+  "chord": "V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T39",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 1011.625,
+  "measure": "252",
+  "judging_point": 1019.625,
+  "experts": [
+   "Bb: V7"
+  ],
+  "chord": "V6 in bb (B-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "T40",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 646.0,
+  "measure": "162",
+  "judging_point": 654.0,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "iii7 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T41",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-16-letzte-hoffnung",
+  "time": 28.875,
+  "measure": "10",
+  "judging_point": 36.875,
+  "experts": [
+   "eb: V7"
+  ],
+  "chord": "V in eb (E-flat minor), as a Roman numeral"
+ },
+ {
+  "name": "T42",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05",
+  "time": 7.625,
+  "measure": "2",
+  "judging_point": 15.625,
+  "experts": [
+   "D: V7"
+  ],
+  "chord": "V6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "T43",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-2",
+  "time": 156.25,
+  "measure": "53",
+  "judging_point": 164.25,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "IV64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T44",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05",
+  "time": 102.625,
+  "measure": "26",
+  "judging_point": 110.625,
+  "experts": [
+   "D: IV"
+  ],
+  "chord": "V in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "T45",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 715.0,
+  "measure": "179",
+  "judging_point": 723.0,
+  "experts": [
+   "F: ii6"
+  ],
+  "chord": "IV in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T46",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op054-1",
+  "time": 424.625,
+  "measure": "142",
+  "judging_point": 432.625,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "vi6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T47",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-2",
+  "time": 192.75,
+  "measure": "64",
+  "judging_point": 200.75,
+  "experts": [
+   "Eb: V7/V"
+  ],
+  "chord": "VII in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "T48",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 188.0,
+  "measure": "48",
+  "judging_point": 196.0,
+  "experts": [
+   "a: Ger65"
+  ],
+  "chord": "bIII64 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "T49",
+  "piece": "quartets-haydn-franz-joseph-op20-no4-4",
+  "time": 455.375,
+  "measure": "114",
+  "judging_point": 463.375,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "vi6 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "T50",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+  "time": 426.25,
+  "measure": "213",
+  "judging_point": 434.25,
+  "experts": [
+   "C: I",
+   "C: V7"
+  ],
+  "chord": "IV in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T51",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 123.625,
+  "measure": "42",
+  "judging_point": 131.625,
+  "experts": [
+   "C: V",
+   "C: V"
+  ],
+  "chord": "V2 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "T52",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 27.625,
+  "measure": "7",
+  "judging_point": 35.625,
+  "experts": [
+   "Eb: ii"
+  ],
+  "chord": "vi in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T53",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op054-1",
+  "time": 261.25,
+  "measure": "87",
+  "judging_point": 269.25,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "i6 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "T54",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-2",
+  "time": 115.5,
+  "measure": "39",
+  "judging_point": 123.5,
+  "experts": [
+   "A: IV",
+   "A: IV"
+  ],
+  "chord": "IV64 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "T55",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-20",
+  "time": 26.0,
+  "measure": "6",
+  "judging_point": 34.0,
+  "experts": [
+   "e: iiø7"
+  ],
+  "chord": "viø7 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "T56",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-2",
+  "time": 169.0,
+  "measure": "57",
+  "judging_point": 177.0,
+  "experts": [
+   "C: ii65",
+   "C: ii65"
+  ],
+  "chord": "vi65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T57",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+  "time": 201.25,
+  "measure": "101",
+  "judging_point": 209.25,
+  "experts": [
+   "C: I",
+   "C: I"
+  ],
+  "chord": "IV in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "T58",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-15",
+  "time": 67.25,
+  "measure": "17",
+  "judging_point": 75.25,
+  "experts": [
+   "F: vi6"
+  ],
+  "chord": "vi65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T59",
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 709.25,
+  "measure": "178",
+  "judging_point": 717.25,
+  "experts": [
+   "D: vi6"
+  ],
+  "chord": "IV43 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "T60",
+  "piece": "openscore-liedercorpus-franz-robert-6-gesange-op-14-5-liebesfruhling",
+  "time": 37.875,
+  "measure": "19",
+  "judging_point": 45.875,
+  "experts": [
+   "f#: i64"
+  ],
+  "chord": "V/V in b (B minor), as a Roman numeral"
+ },
+ {
+  "name": "T61",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 971.125,
+  "measure": "324",
+  "judging_point": 979.125,
+  "experts": [
+   "C: V7",
+   "C: V7"
+  ],
+  "chord": "V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "T62",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 886.0,
+  "measure": "221",
+  "judging_point": 894.0,
+  "experts": [
+   "Bb: V"
+  ],
+  "chord": "I in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "T63",
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 920.625,
+  "measure": "231",
+  "judging_point": 928.625,
+  "experts": [
+   "Eb: viio65/ii"
+  ],
+  "chord": "viio2/ii in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "T64",
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es",
+  "time": 81.75,
+  "measure": "27",
+  "judging_point": 89.75,
+  "experts": [
+   "G: V"
+  ],
+  "chord": "bVII in E (E major), as a Roman numeral"
+ }
+]

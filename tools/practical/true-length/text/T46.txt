@@ -1,0 +1,89 @@
+T46: piano-sonatas-beethoven-ludwig-van-op054-1, measure 142, time 424.625 (quarter notes from the start)
+judging point: time 432.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: vi6 in F (F major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op054-1 around 424.625
+--- expert (main)
+m139      417.00   F: V7 [CMm7]
+m140      418.00   F: I [FM]
+m141      423.00   F: V2 [CMm7]
+m142      424.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m139 416.667: F2 [F1 F4 A4 C5]
+  m139 416.75: D4 F4 D5 [F1 F2]
+  m139 417: F2 E4 G4 Bb4 [F1]
+  m139 417.333: F2 [F1 E4 G4 Bb4]
+  m139 417.667: F2 [F1 E4 G4 Bb4]
+  m139 417.75: C4 E4 C5 [F1 F2]
+  m140 418: F1 C4 F4 A4
+  m140 418.333: F2 [F1 C4 F4 A4]
+  m140 418.667: F2 [F1 C4 F4 A4]
+  m140 419: F2 [F1]
+  m140 419.333: F2 [F1]
+  m140 419.667: F2 [F1]
+  m140 420: F2 C4 [F1]
+  m140 420.25: B3 [F1 F2]
+  m140 420.333: F2 [F1 B3]
+  m140 420.5: C4 [F1 F2]
+  m140 420.667: F2 [F1 C4]
+  m140 420.75: F4 [F1 F2]
+  m141 421: F1 C4 A4
+  m141 421.25: G#4 [F1 C4]
+  m141 421.333: F2 [F1 C4 G#4]
+  m141 421.5: A4 [F1 F2 C4]
+  m141 421.667: F2 [F1 C4 A4]
+  m141 421.75: G#4 [F1 F2 C4]
+  m141 422: F2 A4 [F1 C4]
+  m141 422.25: G#4 [F1 F2 C4]
+  m141 422.333: F2 [F1 C4 G#4]
+  m141 422.5: A4 [F1 F2 C4]
+  m141 422.667: F2 [F1 C4 A4]
+  m141 422.75: F4 [F1 F2 C4]
+  m141 423: F2 Bb3 G4 [F1]
+  m141 423.25: F#4 [F1 F2 Bb3]
+  m141 423.333: F2 [F1 Bb3 F#4]
+  m141 423.5: G4 [F1 F2 Bb3]
+  m141 423.667: F2 [F1 Bb3 G4]
+  m141 423.75: E4 [F1 F2 Bb3]
+  m142 424: F1 A3 F4
+  m142 424.25: E4 [F1 A3]
+  m142 424.333: F2 [F1 A3 E4]
+  m142 424.5: F4 [F1 F2 A3]   <== the moment, at time 424.625, while these notes sound
+  m142 424.667: F2 [F1 A3 F4]
+  m142 424.75: A4 [F1 F2 A3]
+  m142 425: F2 C4 [F1 A3]
+  m142 425.333: F2 [F1 A3 C4]
+  m142 425.667: F2 [F1]
+  m142 426: F2 F4 [F1]
+  m142 426.25: E4 [F1 F2]
+  m142 426.333: F2 [F1 E4]
+  m142 426.5: F4 [F1 F2]
+  m142 426.667: F2 [F1 F4]
+  m142 426.75: A4 [F1 F2]
+  m143 427: F1 F4 A4 C5
+  m143 427.25: D5 [F1 F4 A4]
+  m143 427.333: F2 [F1 F4 A4 D5]
+  m143 427.5: E4 G#4 C5 [F1 F2]
+  m143 427.667: F2 [F1 E4 G#4 C5]
+  m143 427.75: D5 [F1 F2 E4 G#4]
+  m143 428: F2 F4 A4 C5 [F1]
+  m143 428.25: D5 [F1 F2 F4 A4]
+  m143 428.333: F2 [F1 F4 A4 D5]
+  m143 428.5: D4 F4 C5 [F1 F2]
+  m143 428.667: F2 [F1 D4 F4 C5]
+  m143 428.75: D5 [F1 F2 D4 F4]
+  m143 429: F2 E4 G4 Bb4 [F1]
+  m143 429.25: C5 [F1 F2 E4 G4]
+  m143 429.333: F2 [F1 E4 G4 C5]
+  m143 429.5: C4 E4 Bb4 [F1 F2]
+  m143 429.667: F2 [F1 C4 E4 Bb4]
+  m143 429.75: C5 [F1 F2 C4 E4]
+  m144 430: F1 C4 F4 A4
+  m144 430.333: F2 [F1 C4 F4 A4]
+  m144 430.667: F2 [F1 C4 F4 A4]
+  m144 431: A1
+  m144 431.333: F2 [A1]
+  m144 431.667: F2 [A1]
+  m144 432: C2 C4
+  m144 432.333: F2 [C2 C4]   (last onset heard by the judging point)

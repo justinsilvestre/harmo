@@ -26,7 +26,7 @@ const FEW_ENDS: usize = 16;
 
 /// How a stored hypothesis follows one at the slice before.
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Link {
+pub enum Link {
     /// It extends the segment of the hypothesis before.
     Extends,
     /// It opens a new segment after it.
@@ -204,7 +204,7 @@ impl Futures {
     }
 
     /// The hypotheses that follow a hypothesis, each with how it follows.
-    fn next_of(&self, hypothesis: KeyHypothesisId) -> impl Iterator<Item = (KeyHypothesisId, Link)> + '_ {
+    pub fn next_of(&self, hypothesis: KeyHypothesisId) -> impl Iterator<Item = (KeyHypothesisId, Link)> + '_ {
         let each = match self.index(hypothesis) {
             Some(at) => &self.next[self.offsets[at] as usize..self.offsets[at + 1] as usize],
             None => &[],

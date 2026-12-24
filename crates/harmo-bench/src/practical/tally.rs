@@ -85,11 +85,21 @@ impl<'a> PieceExperts<'a> {
     /// the readings are listed. A label also counts as right or written
     /// differently wherever it is credited on its own.
     pub fn offered_kinds(&self, offered: &[Vec<Offer>]) -> Vec<Vec<Kind>> {
+        self.offered_kinds_from(0, offered)
+    }
+
+    /// As `offered_kinds`, for the readings offered at each frame from `first` on.
+    pub fn offered_kinds_from(&self, first: usize, offered: &[Vec<Offer>]) -> Vec<Vec<Kind>> {
         let judge = |reading: &JudgedReading, frame: usize, index: usize| {
             let kinds = self.kinds_at(&ReadingRuns { reading }, frame)?;
-            Some(self.better(kinds.any, &offered[frame][index].label, frame))
+            Some(self.better(kinds.any, &offered[frame - first][index].label, frame))
         };
-        let verdicts = judge_in_contexts(offered, &judge, &better_kind);
+        let verdicts = judge_in_contexts(
+            offered,
+            (first, self.frames()),
+            &judge,
+            (&better_kind, &|kind| *kind == Kind::Exact),
+        );
         verdicts.into_iter().map(|at| at.into_iter().flatten().collect()).collect()
     }
 
@@ -115,7 +125,7 @@ impl<'a> PieceExperts<'a> {
             (Some(a), Some(b)) => Some(if (b.nature(), b as u8) < (a.nature(), a as u8) { b } else { a }),
             (a, b) => a.or(b),
         };
-        let credits = judge_in_contexts(offered, &judge, &best);
+        let credits = judge_in_contexts(offered, (0, self.frames()), &judge, (&best, &|_| false));
         credits.into_iter().map(|at| at.into_iter().map(Option::flatten).collect()).collect()
     }
 
@@ -172,6 +182,11 @@ impl<'a> PieceExperts<'a> {
         (0..labels.len()).map(at).collect()
     }
 
+    /// The number of frames in the piece.
+    fn frames(&self) -> usize {
+        self.views[0].labels.len()
+    }
+
     /// Reports whether the main expert gives a label at the frame.
     pub fn is_labelled(&self, frame: usize) -> bool {
         self.views[0].labels.get(frame).is_some_and(Option::is_some)
@@ -195,13 +210,17 @@ fn practical_judging(config: &EvalConfig) -> Judging {
     Judging { inversion_heard: true, ..config.judging() }
 }
 
-/// Counts the practical verdicts on the reading ranked first at the end and on the reading ranked first at the
+/// The readings offered at each frame, with the verdict on each.
+pub type JudgedOffers<'a> = (&'a [Vec<Label>], &'a [Vec<Kind>]);
+
+/// Counts the practical verdicts on the reading ranked first at the end, on the readings offered at each frame, given with
+/// their verdicts, and on the reading ranked first at the
 /// time at each of `DELAYS`,
 /// and on the second expert's labels where the piece has them.
 pub fn practical_counts(
     analysis: &Analysis,
     piece: &BenchPiece,
-    (top, offered): (&[Option<Label>], &[Vec<Offer>]),
+    (top, (offered, kinds_offered)): (&[Option<Label>], JudgedOffers),
     config: &EvalConfig,
 ) -> PracticalCounts {
     let experts = PieceExperts::new(piece, config);
@@ -209,10 +228,7 @@ pub fn practical_counts(
     let credits = experts.credits_of(top);
     for (frame, kinds) in experts.kinds_of(top).into_iter().enumerate() {
         if let Some(kinds) = kinds {
-            counts.add_final(
-                kinds,
-                experts.is_offered(&offered[frame].iter().map(|o| o.label).collect::<Vec<_>>(), frame),
-            );
+            counts.add_final(kinds, experts.is_offered(&offered[frame], frame));
             if let Some(credit) = credits[frame].filter(|_| kinds.any.is_credited()) {
                 counts.add_credited(credit.name());
             }
@@ -223,7 +239,7 @@ pub fn practical_counts(
         .into_iter()
         .flatten()
         .for_each(|category| counts.add_key(category));
-    for (frame, kinds) in experts.offered_kinds(offered).iter().enumerate() {
+    for (frame, kinds) in kinds_offered.iter().enumerate() {
         if experts.is_labelled(frame) {
             counts.add_offered(kinds);
         }

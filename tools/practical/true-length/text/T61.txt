@@ -1,0 +1,94 @@
+T61: variations-and-grounds-mozart-wolfgang-amadeus-k179, measure 324, time 971.125 (quarter notes from the start)
+judging point: time 979.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7 | C: V7
+chord to judge: V in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k179 around 971.125
+--- expert (main)
+m323      966.00   C: ii7 [Dmm7]
+m323      967.00   C: V7 [GMm7]
+m323      968.00   C: I [CM]
+m324      969.00   C: ii6 [Dm]
+m324      970.00   C: V7 [GMm7]
+--- expert (B)
+m323      966.00   C: ii7 [Dmm7]
+m323      967.00   C: V [GM]
+m323      968.00   C: I [CM]
+m324      969.00   C: ii6 [Dm]
+m324      970.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m322 963.125: B4 [E3 G3 C4]
+  m322 963.25: C5 [E3 G3 C4]
+  m322 963.375: C#5 [E3 G3 C4]
+  m322 963.5: D5 [E3 G3 C4]
+  m322 963.625: D#5 [E3 G3 C4]
+  m322 963.75: E5 [E3 G3 C4]
+  m322 963.875: F5 [E3 G3 C4]
+  m322 964: F#5 [E3 G3 C4]
+  m322 964.125: G5 [E3 G3 C4]
+  m322 964.25: G#5 [E3 G3 C4]
+  m322 964.375: A5 [E3 G3 C4]
+  m322 964.5: Bb5 [E3 G3 C4]
+  m322 964.625: B5 [E3 G3 C4]
+  m322 964.75: C6 [E3 G3 C4]
+  m322 964.875: C#6 [E3 G3 C4]
+  m322 965: D6 [E3 G3 C4]
+  m322 965.125: D#6 [E3 G3 C4]
+  m322 965.25: E6 [E3 G3 C4]
+  m322 965.375: B5 [E3 G3 C4]
+  m322 965.5: C6 [E3 G3 C4]
+  m322 965.625: G5 [E3 G3 C4]
+  m322 965.75: A5 [E3 G3 C4]
+  m322 965.875: E5 [E3 G3 C4]
+  m323 966: D3 A3 C4 G5
+  m323 966.25: F#5 [D3 A3 C4]
+  m323 966.5: F6 [D3 A3 C4]
+  m323 967: G3 B3 [F6]
+  m323 967.125: E6 [G3 B3]
+  m323 967.25: D6 [G3 B3]
+  m323 967.375: C6 [G3 B3]
+  m323 967.5: B5 [G3 B3]
+  m323 967.625: A5 [G3 B3]
+  m323 967.75: G5 [G3 B3]
+  m323 967.875: F5 [G3 B3]
+  m323 968: C3 G3 C4 E5
+  m323 968.125: D5 [C3 G3 C4]
+  m323 968.25: C5 [C3 G3 C4]
+  m323 968.375: B4 [C3 G3 C4]
+  m323 968.5: A4 [C3 G3 C4]
+  m323 968.625: G4 [C3 G3 C4]
+  m323 968.75: F4 [C3 G3 C4]
+  m323 968.875: E4 [C3 G3 C4]
+  m324 969: F2 A2 D4
+  m324 969.375: G#4 [F2 A2]
+  m324 969.5: A4 [F2 A2]
+  m324 969.667: F4 [F2 A2]
+  m324 969.833: D4 [F2 A2]
+  m324 970: G2 E3 G#4
+  m324 970.375: E4 [G2 E3]
+  m324 970.5: C4 [G2 E3]
+  m324 970.75: C4 [G2 E3]
+  m324 971: G2 F3 E4   <== the moment, at time 971.125, while these notes sound
+  m324 971.25: D4 [G2 F3]
+  m324 971.5: C4 [G2 F3]
+  m324 971.75: B3 [G2 F3]
+  m325 972: C3 D3 F3 G3 B3
+  m325 973: G2 [D3 F3 G3 B3]
+  m325 974: C2 C3 E3 G3 C4
+  m326 975: C3 G5
+  m326 975.25: C4 [G5]
+  m326 975.5: E4 [G5]
+  m326 975.75: C4 [G5]
+  m326 976: G3 [G5]
+  m326 976.25: C4 [G5]
+  m326 976.5: E3 [G5]
+  m326 976.75: G3 [G5]
+  m326 977: C3 F5
+  m326 977.25: E3 E5
+  m326 977.5: G3 D5
+  m326 977.75: C4 C5
+  m327 978: G2 G5
+  m327 978.25: G3 [G5]
+  m327 978.5: B3 F5
+  m327 978.75: G3 [F5]
+  m327 979: D3 D5   (last onset heard by the judging point)

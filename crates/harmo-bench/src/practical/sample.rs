@@ -292,7 +292,7 @@ fn alternatives(
     only: Option<&str>,
 ) -> PieceCandidates {
     let experts = PieceExperts::new(piece, config);
-    let offered = crate::slice_offers::offers_by_frame(analysis, &piece.slices, frames, config);
+    let offered = crate::slice_offers::offers_by_frame(analysis, piece, frames, config);
     let credits = experts.offered_credits(&offered);
     let groups = ALTERNATIVES.len();
     let mut found = PieceCandidates { frames: 0, in_group: vec![0; groups], best: vec![None; groups] };

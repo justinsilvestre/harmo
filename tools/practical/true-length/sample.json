@@ -1,0 +1,962 @@
+[
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 711.0,
+  "frame": 5688,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "b: i6",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T01"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-324",
+  "time": 31.5,
+  "frame": 252,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "e: III",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T02"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 80.0,
+  "frame": 640,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "Bb: V",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T03"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 522.5,
+  "frame": 4180,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "eb: i6",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T04"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 349.125,
+  "frame": 2793,
+  "rank": 22,
+  "layer": "chord",
+  "judged": "Bb: vi43",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T05"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-04-standchen",
+  "time": 165.375,
+  "frame": 1323,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "d: V7",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "t",
+   "d",
+   "d"
+  ],
+  "name": "T06"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 446.375,
+  "frame": 3571,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "Ab: V7/vi",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T07"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 95.625,
+  "frame": 765,
+  "rank": 6,
+  "layer": "chord",
+  "judged": "F: I2",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T08"
+ },
+ {
+  "piece": "openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake",
+  "time": 214.5,
+  "frame": 1716,
+  "rank": 17,
+  "layer": "chord",
+  "judged": "F: I43",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T09"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 500.25,
+  "frame": 4002,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "C: viio/V",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T10"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 411.375,
+  "frame": 3291,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "c: V43",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T11"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 917.5,
+  "frame": 7340,
+  "rank": 9,
+  "layer": "chord",
+  "judged": "F: viio6/V",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T12"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 418.875,
+  "frame": 3351,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "E: IV6",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T13"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 168.625,
+  "frame": 1349,
+  "rank": 14,
+  "layer": "chord",
+  "judged": "F: vi65",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T14"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-076",
+  "time": 34.25,
+  "frame": 274,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "D: I",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T15"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+  "time": 288.75,
+  "frame": 2310,
+  "rank": 10,
+  "layer": "chord",
+  "judged": "C: iv",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T16"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 908.0,
+  "frame": 7264,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "C: V2",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T17"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 72.5,
+  "frame": 580,
+  "rank": 5,
+  "layer": "chord",
+  "judged": "G: ii2",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T18"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+  "time": 58.0,
+  "frame": 464,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "A: I+6",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T19"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-09",
+  "time": 135.125,
+  "frame": 1081,
+  "rank": 6,
+  "layer": "chord",
+  "judged": "Bb: V",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T20"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 267.625,
+  "frame": 2141,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "bb: V",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "t",
+   "d",
+   "d"
+  ],
+  "name": "T21"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no3-2",
+  "time": 253.25,
+  "frame": 2026,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "G: I",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T22"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-242",
+  "time": 37.5,
+  "frame": 300,
+  "rank": 7,
+  "layer": "chord",
+  "judged": "C: V",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T23"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 476.5,
+  "frame": 3812,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "F: ii6",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T24"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-324",
+  "time": 4.625,
+  "frame": 37,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "e: iv",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T25"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-307",
+  "time": 16.375,
+  "frame": 131,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "F: I",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T26"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op054-1",
+  "time": 101.5,
+  "frame": 812,
+  "rank": 9,
+  "layer": "chord",
+  "judged": "C: V64",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T27"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-1",
+  "time": 94.625,
+  "frame": 757,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "C: V",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T28"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-040",
+  "time": 28.375,
+  "frame": 227,
+  "rank": 6,
+  "layer": "chord",
+  "judged": "C: ii43",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T29"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 951.875,
+  "frame": 7615,
+  "rank": 5,
+  "layer": "chord",
+  "judged": "Bb: I6",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T30"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-3",
+  "time": 265.5,
+  "frame": 2124,
+  "rank": 6,
+  "layer": "chord",
+  "judged": "D: V/V",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T31"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 149.0,
+  "frame": 1192,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "F: IV6",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T32"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 301.875,
+  "frame": 2415,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "C: V65",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T33"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no4-4",
+  "time": 364.125,
+  "frame": 2913,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "A: V",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T34"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 537.375,
+  "frame": 4299,
+  "rank": 0,
+  "layer": "chord",
+  "judged": "Bb: I",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T35"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es",
+  "time": 235.25,
+  "frame": 1882,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "A: I64",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T36"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es",
+  "time": 109.5,
+  "frame": 876,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "E: viio/V",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T37"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-1",
+  "time": 657.5,
+  "frame": 5260,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "C: V",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "t",
+   "d",
+   "d"
+  ],
+  "name": "T38"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 1011.625,
+  "frame": 8093,
+  "rank": 5,
+  "layer": "chord",
+  "judged": "bb: V6",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T39"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 646.0,
+  "frame": 5168,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "Eb: iii7",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T40"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-16-letzte-hoffnung",
+  "time": 28.875,
+  "frame": 231,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "eb: V",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T41"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05",
+  "time": 7.625,
+  "frame": 61,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "D: V6",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T42"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-2",
+  "time": 156.25,
+  "frame": 1250,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "C: IV64",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T43"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-05",
+  "time": 102.625,
+  "frame": 821,
+  "rank": 23,
+  "layer": "chord",
+  "judged": "f#: V",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T44"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 715.0,
+  "frame": 5720,
+  "rank": 5,
+  "layer": "chord",
+  "judged": "F: IV",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T45"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op054-1",
+  "time": 424.625,
+  "frame": 3397,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "F: vi6",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T46"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no3-2",
+  "time": 192.75,
+  "frame": 1542,
+  "rank": 4,
+  "layer": "chord",
+  "judged": "g: VII",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T47"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 188.0,
+  "frame": 1504,
+  "rank": 9,
+  "layer": "chord",
+  "judged": "D: bIII64",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T48"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no4-4",
+  "time": 455.375,
+  "frame": 3643,
+  "rank": 4,
+  "layer": "chord",
+  "judged": "D: vi6",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T49"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+  "time": 426.25,
+  "frame": 3410,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "C: IV",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T50"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 123.625,
+  "frame": 989,
+  "rank": 4,
+  "layer": "chord",
+  "judged": "d: V2",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T51"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 27.625,
+  "frame": 221,
+  "rank": 5,
+  "layer": "chord",
+  "judged": "Ab: vi",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T52"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op054-1",
+  "time": 261.25,
+  "frame": 2090,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "d: i6",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T53"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-2",
+  "time": 115.5,
+  "frame": 924,
+  "rank": 9,
+  "layer": "chord",
+  "judged": "D: IV64",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T54"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-20",
+  "time": 26.0,
+  "frame": 208,
+  "rank": 15,
+  "layer": "chord",
+  "judged": "a: viø7",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T55"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-2",
+  "time": 169.0,
+  "frame": 1352,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "F: vi65",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T56"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+  "time": 201.25,
+  "frame": 1610,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "G: IV",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T57"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-15",
+  "time": 67.25,
+  "frame": 538,
+  "rank": 2,
+  "layer": "chord",
+  "judged": "F: vi65",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T58"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+  "time": 709.25,
+  "frame": 5674,
+  "rank": 3,
+  "layer": "chord",
+  "judged": "D: IV43",
+  "group": "acceptable by another history",
+  "verdicts": [
+   "u",
+   "u",
+   "d"
+  ],
+  "name": "T59"
+ },
+ {
+  "piece": "openscore-liedercorpus-franz-robert-6-gesange-op-14-5-liebesfruhling",
+  "time": 37.875,
+  "frame": 303,
+  "rank": 5,
+  "layer": "chord",
+  "judged": "b: V/V",
+  "group": "unexplained by both",
+  "verdicts": [
+   "u",
+   "u",
+   "u"
+  ],
+  "name": "T60"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 971.125,
+  "frame": 7769,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "C: V",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T61"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 886.0,
+  "frame": 7088,
+  "rank": 5,
+  "layer": "chord",
+  "judged": "F: I",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T62"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 920.625,
+  "frame": 7365,
+  "rank": 9,
+  "layer": "chord",
+  "judged": "Eb: viio2/ii",
+  "group": "defensible by both",
+  "verdicts": [
+   "d",
+   "d",
+   "d"
+  ],
+  "name": "T63"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es",
+  "time": 81.75,
+  "frame": 654,
+  "rank": 1,
+  "layer": "chord",
+  "judged": "E: bVII",
+  "group": "acceptable by what follows",
+  "verdicts": [
+   "u",
+   "d",
+   "d"
+  ],
+  "name": "T64"
+ }
+]

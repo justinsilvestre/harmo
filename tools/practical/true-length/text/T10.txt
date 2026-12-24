@@ -1,0 +1,84 @@
+T10: variations-and-grounds-mozart-wolfgang-amadeus-k179, measure 167, time 500.25 (quarter notes from the start)
+judging point: time 508.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V | C: V
+chord to judge: viio/V in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k179 around 500.25
+--- expert (main)
+m165      494.00   C: V2 [GMm7]
+m166      495.00   C: I6 [CM]
+m166      496.00   C: V43 [GMm7]
+m166      497.00   C: I [CM]
+m167      498.00   C: V [GM]
+--- expert (B)
+m165      494.00   C: V2 [GMm7]
+m166      495.00   C: I6 [CM]
+m166      496.00   C: V43 [GMm7]
+m166      497.00   C: I [CM]
+m167      498.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m165 492.25: D4 D5
+  m165 492.5: B3 G4
+  m165 492.75: D4 A4
+  m165 493: G3 B4
+  m165 493.25: D4 C5
+  m165 493.5: B3 D5
+  m165 493.75: D4 E5
+  m165 494: F3 F5
+  m165 494.25: D4 G5
+  m165 494.5: G3 A5
+  m165 494.75: D4 B5
+  m166 495: E3 C6
+  m166 495.25: C4 E6
+  m166 495.5: G3 E5
+  m166 495.75: C4 G5
+  m166 496: D3 F5
+  m166 496.25: B3 D6
+  m166 496.5: G3 D5
+  m166 496.75: B3 F5
+  m166 497: C3 E5
+  m166 497.25: C4 C6
+  m166 497.5: G3 C5
+  m166 497.75: C4 E5
+  m167 498: G3 B3 C#5
+  m167 498.25: D5 [G3 B3]
+  m167 498.5: E5 [G3 B3]
+  m167 498.75: D5 [G3 B3]
+  m167 499: A#4
+  m167 499.25: B4
+  m167 499.5: C5
+  m167 499.75: B4
+  m167 500: F#4
+  m167 500.25: G4   <== the moment
+  m167 500.5: A4
+  m167 500.75: G4
+  m168 501: C4 G5
+  m168 501.25: G4 [G5]
+  m168 501.5: E4 [G5]
+  m168 501.75: G4 [G5]
+  m168 502: C4 [G5]
+  m168 502.25: G4 [G5]
+  m168 502.5: E4 A5
+  m168 502.75: G4 G5
+  m168 503: C4 F5
+  m168 503.25: G4 E5
+  m168 503.5: E4 D5
+  m168 503.75: G4 C5
+  m169 504: B3 G5
+  m169 504.25: G4 [G5]
+  m169 504.5: D4 G5
+  m169 504.75: G4 F5
+  m169 505: B3 D5
+  m169 505.25: G4 [D5]
+  m169 505.5: D4 [D5]
+  m169 505.75: G4 [D5]
+  m169 506: B3 [D5]
+  m169 506.25: G4 [D5]
+  m169 506.5: D4 F5
+  m169 506.75: G4 [F5]
+  m170 507: C4 E5
+  m170 507.25: G4 [E5]
+  m170 507.5: E4 G5
+  m170 507.75: G4 [G5]
+  m170 508: C4 [G5]
+  m170 508.25: G4 [G5]   (last onset heard by the judging point)

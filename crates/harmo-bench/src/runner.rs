@@ -240,10 +240,10 @@ pub struct Timing {
     pub search: f64,
     /// The search divided between the chord layer's work, the key layer's and the work shared by both.
     pub search_parts: SearchTiming,
-    /// Reading what is offered at each moment: the readings whole and one layer at a time, at the time and at each
-    /// judging point, and whether the key is open.
+    /// Reading what is offered at each moment and judging it: the readings whole and one layer at a time, at the time and
+    /// at each judging point, and whether the key is open.
     pub layers: f64,
-    /// Judging the readings offered at each judging point.
+    /// Counting the verdicts on the readings offered at each judging point.
     pub judging: f64,
     /// The number of hypotheses that the search kept, over all slices.
     pub hypotheses: usize,
@@ -322,13 +322,13 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
     let top = top_frames(&analysis, piece);
     let now = now_frames(&analysis, piece, top.len(), config);
     let offering_started = Instant::now();
-    let slice_offers = SliceOffers::read(&analysis, piece, config);
+    let experts = PieceExperts::new(piece, config);
+    let slice_offers = SliceOffers::read(&analysis, piece, (config, &experts));
     let (slices, count) = (&piece.slices, top.len());
     let offered = slice_values_by_frame(slices, count, &slice_offers.offered);
     let key_status = slice_values_by_frame(slices, count, &slice_offers.key_status);
     let offering_seconds = offering_started.elapsed().as_secs_f64();
     let judging_started = Instant::now();
-    let experts = PieceExperts::new(piece, config);
     let judge = Judge { analysis: &analysis, piece, rules, config, experts: &experts };
     let judged = ByPoint::from_fn(|point| judge.judge(point, slice_offers.judged.at(point)));
     let timing = Timing {
@@ -367,7 +367,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         cadences,
         phrases,
         closure,
-        practical: practical_counts(&analysis, piece, (&top, &offered), config),
+        practical: practical_counts(&analysis, piece, (&top, (&offered, &slice_offers.kinds)), config),
         judged,
         thin: piece.thin.clone(),
         timing,

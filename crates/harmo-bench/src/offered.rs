@@ -8,3 +8,4 @@ pub mod order;
 pub mod readings;
 pub mod shared_moments;
 pub mod sources;
+pub mod ways;

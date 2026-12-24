@@ -1,0 +1,42 @@
+T04: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied, measure 131, time 522.5 (quarter notes from the start)
+judging point: time 530.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: eb: i
+chord to judge: i6 in eb (E-flat minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied around 522.5
+--- expert (main)
+m130      516.00   eb: i [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m129 514.5: G3 Bb3 Eb4
+  m129 515: Eb2 G3 Bb3 D4
+  m129 515.5: Eb2 G3 Bb3 Eb4
+  m130 516: Eb2 Eb4
+  m130 516.5: Gb3 Bb3
+  m130 517: Eb3 Gb4
+  m130 517.5: Gb3 Bb3
+  m130 518: Eb2 Eb4
+  m130 518.5: Gb3 Bb3
+  m130 519: Eb3 Gb4
+  m130 519.5: Gb3 Bb3
+  m131 520: Eb2 Eb4
+  m131 520.5: Gb3 Bb3
+  m131 521: Eb3 Gb4
+  m131 521.5: Gb3 Bb3
+  m131 522: Gb3 Bb3 F4
+  m131 522.5: Gb3 Bb3 Eb4   <== the moment
+  m131 523: Eb2 Gb3 Bb3 D4
+  m131 523.5: Eb2 Gb3 Bb3 Eb4
+  m132 524: Cb2 Eb4
+  m132 524.5: Gb3 Cb4
+  m132 525: Cb3 Gb4
+  m132 525.5: Gb3 Cb4
+  m132 526: Cb2 Eb4
+  m132 526.5: Gb3 Cb4
+  m132 527: Cb3 Gb4
+  m132 527.5: Gb3 Cb4
+  m133 528: Cb2 Eb4
+  m133 528.5: Gb3 Cb4
+  m133 529: Cb3 Gb4
+  m133 529.5: Gb3 Cb4
+  m133 530: Gb3 Cb4 F4
+  m133 530.5: Gb3 Cb4 Eb4   (last onset heard by the judging point)

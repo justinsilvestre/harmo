@@ -1,0 +1,67 @@
+T05: piano-sonatas-mozart-wolfgang-amadeus-k533-2, measure 117, time 349.125 (quarter notes from the start)
+judging point: time 357.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: vi
+chord to judge: vi43 in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-2 around 349.125
+--- expert (main)
+m115      342.00   Bb: viiø7 [Adm7]
+m115      343.00   Bb: V65 [FMm7]
+m116      345.00   Bb: I [BbM]
+m116      345.50   Bb: ii6 [Cm]
+m116      346.00   Bb: I64 [BbM]
+m116      347.00   Bb: viio7/vi [F#dd7]
+m117      348.00   Bb: vi [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m114 341.167: B3
+  m114 341.333: D4 [B3]
+  m114 341.5: C4
+  m114 341.667: Bb3
+  m114 341.833: A3 [Bb3]
+  m115 342: A2 Eb3 G3
+  m115 343: F3 [A2 Eb3]
+  m115 343.5: F5 [A2 Eb3]
+  m115 344: A3 Eb4 F5
+  m115 344.5: F5 [A3 Eb4]
+  m116 345: Bb3 D4 F5
+  m116 345.375: Bb5 [Bb3 D4]
+  m116 345.5: Eb3 Eb4 C5
+  m116 345.875: G5 [Eb3 Eb4]
+  m116 346: F3 D4 Bb4
+  m116 347: F#3 Eb4 A4 D5
+  m116 347.5: C5 [F#3 Eb4 A4]
+  m117 348: G3 D4 Bb4
+  m117 348.167: F#3 [D4 Bb4]
+  m117 348.333: A3 [F#3 D4 Bb4]
+  m117 348.5: G3 [D4 Bb4]
+  m117 348.667: F3 [D4 Bb4]
+  m117 348.833: Eb3 [F3 D4 Bb4]
+  m117 349: D3   <== the moment, at time 349.125, while these notes sound
+  m117 349.167: C3
+  m117 349.333: Eb3 [C3]
+  m117 349.5: D3
+  m117 349.667: C3
+  m117 349.833: Bb2 [C3]
+  m117 350: Ab2
+  m117 350.167: G2
+  m117 350.333: Bb2 [G2]
+  m117 350.5: Ab2
+  m117 350.667: G2
+  m117 350.833: F2 [G2]
+  m118 351: Eb2 Bb4 G5
+  m118 352: D2 B4 Ab5
+  m118 352.5: D2 B4 Ab5
+  m118 353: D2 B4 Ab5
+  m118 353.5: D2 B4 Ab5
+  m119 354: Eb2 C5 F#5
+  m119 354.125: G5 [Eb2 C5]
+  m119 354.25: A5 [Eb2 C5]
+  m119 354.375: G5 [Eb2 C5]
+  m119 354.5: F5
+  m119 354.625: Eb5
+  m119 354.75: D5
+  m119 354.875: C5
+  m119 355: F3 D4 F4 Bb4
+  m119 356: Eb4 A4 D5 [F3]
+  m119 356.5: C5 [F3 Eb4 A4]
+  m120 357: Bb3 D4 Bb4   (last onset heard by the judging point)

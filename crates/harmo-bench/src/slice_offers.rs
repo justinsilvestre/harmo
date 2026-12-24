@@ -2,25 +2,32 @@
 //! pools the readings are offered from (`OfferPool::for_offers`), each built once.
 
 use crate::judging_point::{ByPoint, JudgingPoint};
-use crate::layer::judged::{HeldItem, SourcedItem, layer_readings_sourced};
+use crate::layer::judged::{HeldItem, SourcedItem, layer_readings_sourced, layer_verdicts_held};
 use crate::offered::contexts::{HeldPaths, Offer, first_frames};
+use crate::offered::ways::Kept;
+use crate::practical::Kind;
+use crate::practical::key::Judged;
+use crate::practical::tally::{OfferedVerdict, PieceExperts};
 use crate::runner::{BenchPiece, EvalConfig};
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
 use harmo::offers::key_status::{KeyStatus, key_status_with};
 use harmo::offers::layer::LayerOffers;
 use harmo::offers::layer::heard::layer_offers_of_whole;
+use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::closure::{OfferedHearing, hear_offered};
 use harmo::offers::offered::holders::offered_given_at;
 use harmo::offers::order::tied_groups;
-use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
 
-/// What is offered at each slice, one entry for each slice.
+/// What is offered at each slice, one entry for each slice, with the verdicts on it at each frame. A moment is judged as
+/// soon as it is read, since thousands of readings of the piece may stand behind what it offers.
 #[derive(Default)]
 pub struct SliceOffers {
-    /// The readings offered at the time, each with the readings held that give it the moment.
-    pub offered: Vec<Vec<Offer>>,
+    /// The readings offered at the time.
+    pub offered: Vec<Vec<Label>>,
+    /// The verdict on each at each frame.
+    pub kinds: Vec<Vec<Kind>>,
     /// Whether the key is open or settled at the time.
     pub key_status: Vec<Option<KeyStatus>>,
     /// What is offered as the readings stand at each judging point.
@@ -30,8 +37,10 @@ pub struct SliceOffers {
 /// What is offered at each slice as the readings stand at one judging point, one entry for each slice.
 #[derive(Default)]
 pub struct PointOffers {
-    /// The readings offered, each with the readings held that give it the moment.
-    pub offered: Vec<Vec<Offer>>,
+    /// The readings offered.
+    pub offered: Vec<Vec<Label>>,
+    /// The verdicts on each at each frame.
+    pub verdicts: Vec<Vec<OfferedVerdict>>,
     /// For each reading offered, the place of the reading it is an option of (`offered_readings_at`).
     pub places: Vec<Vec<usize>>,
     /// For each reading offered, its group of consecutive readings that tie on every comparison of the order
@@ -39,31 +48,39 @@ pub struct PointOffers {
     pub ties: Vec<Vec<usize>>,
     /// The keys, chords and numerals offered one layer at a time.
     pub layers: Vec<LayerOffers>,
-    /// The readings that stand for each key and each chord offered by layer.
-    pub layer_readings: Vec<(Vec<HeldItem>, Vec<HeldItem>)>,
+    /// The verdicts on each key and on each chord offered by layer at each frame.
+    pub key_verdicts: Vec<Vec<OfferedVerdict>>,
+    pub chord_verdicts: Vec<Vec<OfferedVerdict>>,
     /// The cadences and phrase endings that the readings offered hear, or nothing where they are not measured.
     pub hearings: Vec<Vec<OfferedHearing>>,
 }
 
 impl SliceOffers {
     /// Reads what is offered at each slice of the piece at the time and at each judging point.
-    pub fn read(analysis: &Analysis, piece: &BenchPiece, config: &EvalConfig) -> SliceOffers {
+    pub fn read(
+        analysis: &Analysis,
+        piece: &BenchPiece,
+        (config, experts): (&EvalConfig, &PieceExperts),
+    ) -> SliceOffers {
         let (slices, count) = (&piece.slices, piece.analyses[0].1.len());
         let mut offers = SliceOffers::default();
         let frames = first_frames(slices, count);
-        let reach = config.judging().pivot_frames + 1;
+        let (mut kept, mut kept_at) = (Kept::default(), ByPoint::<Kept>::default());
         let configs = ByPoint::from_fn(|point| point.config(config));
         for at in 0..slices.len() {
             let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
             let now = offered_given_at(analysis, slices, at, &config.offers);
-            let mut paths = HeldPaths::new(heard, analysis, (&frames, reach));
-            offers
-                .offered
-                .push(now.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect());
+            let pool = OfferPool::for_offers(&heard, &config.offers);
+            let mut paths = HeldPaths::new(heard, pool.as_deref(), &frames, (piece, config, &mut kept));
+            let now: Vec<Offer> = now.iter().map(|(given, label, _)| paths.offer(given, *label)).collect();
+            offers.offered.push(now.iter().map(|offer| offer.label).collect());
+            let (first, end) = (frames[at], frames[at + 1]);
+            offers.kinds.extend(experts.offered_kinds_from(first, &vec![now; end - first]));
             offers.key_status.push(key_status_with(&heard, &config.offers));
             for point in JudgingPoint::ALL {
                 let judged = offers.judged.at_mut(point);
-                judged.read_slice(analysis, slices, at, (configs.at(point), &frames, reach));
+                let judging = (configs.at(point), experts, kept_at.at_mut(point));
+                judged.read_slice(analysis, (piece, &frames), at, judging);
                 if config.measure_cadences {
                     let heard = Heard::at(analysis, slices, at, point.lag(&config.offers));
                     let heard = heard.with_bars(&piece.measures);
@@ -80,19 +97,20 @@ impl PointOffers {
     fn read_slice(
         &mut self,
         analysis: &Analysis,
-        slices: &[Slice],
+        (piece, frames): (&BenchPiece, &[usize]),
         at: usize,
-        (config, frames, reach): (&EvalConfig, &[usize], usize),
+        (config, experts, kept): (&EvalConfig, &PieceExperts, &mut Kept),
     ) {
+        let slices = &piece.slices;
         let mut readings = offered_given_at(analysis, slices, at, &config.offers);
         if let Some(seed) = config.offer_order {
             permute(&mut readings, seed ^ at as u64);
         }
         let labels: Vec<Label> = readings.iter().map(|&(_, label, _)| label).collect();
         let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
-        let mut paths = HeldPaths::new(heard, analysis, (frames, reach));
-        let whole: Vec<Offer> =
-            readings.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect();
+        let pool = OfferPool::for_offers(&heard, &config.offers);
+        let mut paths = HeldPaths::new(heard, pool.as_deref(), frames, (piece, config, kept));
+        let whole: Vec<Offer> = readings.iter().map(|(given, label, _)| paths.offer(given, *label)).collect();
         let layers = layer_offers_of_whole(&labels);
         let (keys, chords, mut holders) = layer_readings_sourced(&heard, config, (&labels, &layers));
         if let Some(seed) = config.offers.pool_order {
@@ -108,7 +126,7 @@ impl PointOffers {
                         Some((given, _, _)) => given.clone(),
                         None => holders.iter().filter(|(_, l)| *l == Some(source)).map(|(h, _)| *h).collect(),
                     };
-                    (paths.offer(givers, label), judged)
+                    (paths.offer(&givers, label), judged)
                 };
                 item.into_iter().map(held_key).collect()
             };
@@ -121,11 +139,19 @@ impl PointOffers {
             permute(&mut keys, seed.wrapping_add(1));
             permute(&mut chords, seed.wrapping_add(2));
         }
-        self.layer_readings.push((keys, chords));
+        let (first, end) = (frames[at], frames[at + 1]);
+        let whole = vec![whole; end - first];
+        let verdicts = experts.offered_verdicts_as((first, &whole), &|_, _| Judged::Alone);
+        let held = |items: Vec<HeldItem>| {
+            layer_verdicts_held(experts, (first, &vec![items; end - first]), (&whole, &verdicts))
+        };
+        self.key_verdicts.extend(held(keys));
+        self.chord_verdicts.extend(held(chords));
+        self.verdicts.extend(verdicts);
         self.layers.push(layers);
         self.places.push(readings.iter().map(|&(_, _, place)| place).collect());
         self.ties.push(tied_groups(&heard, &labels));
-        self.offered.push(whole);
+        self.offered.push(labels);
     }
 }
 
@@ -133,30 +159,32 @@ impl PointOffers {
 /// held that give it the moment.
 pub fn offers_by_frame(
     analysis: &Analysis,
-    slices: &[Slice],
+    piece: &BenchPiece,
     count: usize,
     config: &EvalConfig,
 ) -> Vec<Vec<Offer>> {
-    offers_and_places_by_frame(analysis, slices, count, config).0
+    offers_and_places_by_frame(analysis, piece, count, config).0
 }
 
 /// Returns what `offers_by_frame` returns, and for each reading offered the place of the reading it is an option of
 /// (`offered_readings_at`).
 pub fn offers_and_places_by_frame(
     analysis: &Analysis,
-    slices: &[Slice],
+    piece: &BenchPiece,
     count: usize,
     config: &EvalConfig,
 ) -> (Vec<Vec<Offer>>, Vec<Vec<usize>>) {
+    let slices = &piece.slices;
     let frames = first_frames(slices, count);
-    let reach = config.judging().pivot_frames + 1;
+    let mut kept = Kept::default();
     let (offers, places): (Vec<Vec<Offer>>, Vec<Vec<usize>>) = (0..slices.len())
         .map(|at| {
             let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
             let offered = offered_given_at(analysis, slices, at, &config.offers);
-            let mut paths = HeldPaths::new(heard, analysis, (&frames, reach));
+            let pool = OfferPool::for_offers(&heard, &config.offers);
+            let mut paths = HeldPaths::new(heard, pool.as_deref(), &frames, (piece, config, &mut kept));
             let places = offered.iter().map(|&(_, _, place)| place).collect();
-            (offered.iter().map(|(given, label, _)| paths.offer(given.clone(), *label)).collect(), places)
+            (offered.iter().map(|(given, label, _)| paths.offer(given, *label)).collect(), places)
         })
         .unzip();
     use crate::runner::slice_values_by_frame;

@@ -27,20 +27,21 @@ impl PieceExperts<'_> {
     /// credited on its own. The key and the chord of a label that is right or written differently count as written
     /// differently at least.
     pub fn offered_verdicts(&self, offered: &[Vec<Offer>]) -> Vec<Vec<OfferedVerdict>> {
-        self.offered_verdicts_as(offered, &|_, _| Judged::Alone)
+        self.offered_verdicts_as((0, offered), &|_, _| Judged::Alone)
     }
 
-    /// As `offered_verdicts`, with the key alone of each reading offered judged as `judged` says, given the frame and
-    /// the reading's place in the list offered there.
+    /// As `offered_verdicts`, for the readings offered at each frame from `first` on, with the key alone of each judged as
+    /// `judged` says, given the frame's place in `offered` and the reading's in the list offered there.
     pub fn offered_verdicts_as(
         &self,
-        offered: &[Vec<Offer>],
+        (first, offered): (usize, &[Vec<Offer>]),
         judged: &dyn Fn(usize, usize) -> Judged,
     ) -> Vec<Vec<OfferedVerdict>> {
         let judge = |reading: &JudgedReading, frame: usize, index: usize| {
-            self.verdict_in(reading, frame, judged(frame, index))
+            self.verdict_in(reading, frame, judged(frame - first, index))
         };
-        let verdicts = judge_in_contexts(offered, &judge, &better_verdict);
+        let verdicts =
+            judge_in_contexts(offered, (first, self.frames()), &judge, (&better_verdict, &is_best));
         verdicts.into_iter().map(|at| at.into_iter().flatten().collect()).collect()
     }
 
@@ -91,6 +92,11 @@ impl PieceExperts<'_> {
 /// Returns the better of two verdicts on a reading, on the whole label and on each layer.
 pub fn better_verdict(a: OfferedVerdict, b: OfferedVerdict) -> OfferedVerdict {
     OfferedVerdict { kind: better_kind(a.kind, b.kind), key: a.key.min(b.key), chord: a.chord.min(b.chord) }
+}
+
+/// Reports whether no other verdict betters this one.
+fn is_best(verdict: &OfferedVerdict) -> bool {
+    *verdict == OfferedVerdict { kind: Kind::Exact, key: Category::Right, chord: Category::Right }
 }
 
 /// Returns the best category that a layer of a label of the given kind can fall below:

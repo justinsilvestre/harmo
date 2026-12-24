@@ -88,18 +88,15 @@ impl LayerAlternatives {
 }
 
 /// Counts the keys and chords offered by layer at each labelled frame, `config.offer_lag` after it, by verdict,
-/// from the readings that stand for each of them at each frame (`layer_readings`).
+/// from the verdicts on the keys and on the chords at each frame (`layer_verdicts_held`).
 pub fn layer_alternatives(
     analysis: &Analysis,
     piece: &BenchPiece,
-    readings: Vec<(Vec<HeldItem>, Vec<HeldItem>)>,
+    (key_verdicts, chord_verdicts): (&[Vec<OfferedVerdict>], &[Vec<OfferedVerdict>]),
     (config, experts, point): (&EvalConfig, &PieceExperts, JudgingPoint),
 ) -> LayerAlternatives {
-    let count = readings.len();
-    let (keys, chords): (Vec<Vec<HeldItem>>, Vec<Vec<HeldItem>>) = readings.into_iter().unzip();
-    let (key_verdicts, chord_verdicts) =
-        (layer_verdicts_held(experts, &keys), layer_verdicts_held(experts, &chords));
-    write_layer_sources(analysis, piece, (count, config, point), &chord_verdicts, experts);
+    let count = key_verdicts.len();
+    write_layer_sources(analysis, piece, (count, config, point), chord_verdicts, experts);
     let mut counts = LayerAlternatives::default();
     let mut moments = MomentWriter::default();
     for frame in (0..count).filter(|&frame| experts.is_labelled(frame)) {
@@ -180,28 +177,44 @@ pub fn layer_verdicts(experts: &PieceExperts, items: &[Vec<LayerItem>]) -> Vec<V
             at.iter().map(item).collect()
         })
         .collect();
-    layer_verdicts_held(experts, &held)
+    layer_verdicts_held(experts, (0, &held), (&[], &[]))
 }
 
-/// Returns the verdicts on the keys or chords offered by layer at each frame, one for each: each reading that stands
-/// for it judged as offered, its key judged alone as it was offered, and the best verdict on each layer counting.
-pub fn layer_verdicts_held(experts: &PieceExperts, items: &[Vec<HeldItem>]) -> Vec<Vec<OfferedVerdict>> {
+/// The readings offered whole at each frame, with their verdicts as `PieceExperts::offered_verdicts` gives them.
+pub type JudgedWhole<'a> = (&'a [Vec<Offer>], &'a [Vec<OfferedVerdict>]);
+
+/// Returns the verdicts on the keys or chords offered by layer at each frame from `first` on, one for each: each reading that
+/// stands for it judged as offered, its key judged alone as it was offered, and the best verdict on each layer counting. The
+/// verdict of a reading also offered whole, judged alike, is taken from `whole`.
+pub fn layer_verdicts_held(
+    experts: &PieceExperts,
+    (first, items): (usize, &[Vec<HeldItem>]),
+    (whole, whole_verdicts): JudgedWhole,
+) -> Vec<Vec<OfferedVerdict>> {
+    let known = |frame: usize, (offer, judged): &HeldKey| {
+        let index = whole.get(frame)?.iter().position(|other| *judged == Judged::Alone && offer.is(other))?;
+        whole_verdicts[frame].get(index).copied()
+    };
     let mut offers: Vec<Vec<Offer>> = Vec::with_capacity(items.len());
     let mut judged: Vec<Vec<Judged>> = Vec::with_capacity(items.len());
-    for at in items {
-        let readings = at.iter().flatten();
+    for (frame, at) in items.iter().enumerate() {
+        let readings = at.iter().flatten().filter(|reading| known(frame, reading).is_none());
         offers.push(readings.clone().map(|(offer, _)| offer.clone()).collect());
         judged.push(readings.map(|(_, judged)| *judged).collect());
     }
-    let verdicts = experts.offered_verdicts_as(&offers, &|frame, index| judged[frame][index]);
-    // Where the main expert gives no label, nothing is judged at the frame.
-    let frame_verdicts = |(at, verdicts): (&Vec<HeldItem>, Vec<OfferedVerdict>)| {
+    let verdicts = experts.offered_verdicts_as((first, &offers), &|frame, index| judged[frame][index]);
+    let frame_verdicts = |(frame, (at, verdicts)): (usize, (&Vec<HeldItem>, Vec<OfferedVerdict>))| {
+        // Where the main expert gives no label, nothing is judged at the frame.
+        if !experts.is_labelled(first + frame) {
+            return Vec::new();
+        }
         let mut verdicts = verdicts.into_iter();
+        let mut verdict = |reading: &HeldKey| known(frame, reading).or_else(|| verdicts.next());
         at.iter()
-            .filter_map(|item| verdicts.by_ref().take(item.len()).reduce(better_verdict))
+            .filter_map(|item| item.iter().filter_map(&mut verdict).reduce(better_verdict))
             .collect::<Vec<_>>()
     };
-    items.iter().zip(verdicts).map(frame_verdicts).collect()
+    items.iter().zip(verdicts).enumerate().map(frame_verdicts).collect()
 }
 
 /// Returns the readings that stand for each key and each chord offered by layer for the slice heard now.

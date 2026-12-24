@@ -1,0 +1,42 @@
+T38: quartets-beethoven-ludwig-van-op059-no3-1, measure 172, time 657.5 (quarter notes from the start)
+judging point: time 665.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V
+chord to judge: V in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no3-1 around 657.5
+--- expert (main)
+m171      651.00   c: V [GM]
+m171      653.00   c: Fr43 [DFr+6]
+m172      655.00   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m170 650: F#4 D5 [Ab2 C3]
+  m171 651: G4 D5 [Ab2 C3]
+  m171 651.5: G2 D3 [G4 D5]
+  m171 652: G3 B3 [G4 D5]
+  m171 652.5: D4 G4 [G3 B3]
+  m171 653: D4 F#4 [G3 B3]
+  m171 653.5: Ab3 C4 [D4 F#4]
+  m171 654: Ab2 C3 [D4 F#4]
+  m171 654.5: F#4 D5 [Ab2 C3]
+  m172 655: G4 D5 [Ab2 C3]
+  m172 655.5: G2 D3 [G4 D5]
+  m172 656: G3 B3 [G4 D5]
+  m172 656.5: G3 G4 [G3 B3]
+  m172 657: G3 G4 [G3 B3]
+  m172 657.5: A3 C4 [G3 G4]   <== the moment
+  m172 658: A2 C3 [G3 G4]
+  m172 658.5: G4 G5 [A2 C3]
+  m173 659: G4 G5 [A2 C3]
+  m173 659.5: A#2 C#3 [G4 G5]
+  m173 660: A#3 C#4 [G4 G5]
+  m173 660.5: G3 G4 [A#3 C#4]
+  m173 661: G3 G4 [A#3 C#4]
+  m173 661.5: B3 D4 [G3 G4]
+  m173 662: B2 D3 [G3 G4]
+  m173 662.5: G4 G5 [B2 D3]
+  m174 663: G4 G5 [B2 D3]
+  m174 663.5: C3 Eb3 [G4 G5]
+  m174 664: C4 Eb4 [G4 G5]
+  m174 664.5: G3 G4 [C4 Eb4]
+  m174 665: G3 G4 [C4 Eb4]
+  m174 665.5: C#4 E4 [G3 G4]   (last onset heard by the judging point)

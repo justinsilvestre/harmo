@@ -129,6 +129,17 @@ pub fn chord_verdict(
     }
 }
 
+/// Reports whether the verdict on the label's chord may rest on how well it fits the notes sounding under both labels: where no
+/// other relation joins the two chords.
+pub fn rests_on_fit(expert: &Label, label: &Label) -> bool {
+    let is_same_root = pitch_class(expert.root) == pitch_class(label.root);
+    let is_one_chord = expert.quality == label.quality || is_triad_and_seventh(expert, label);
+    !is_identical_chord(expert, label)
+        && !(is_same_root && is_one_chord)
+        && !is_dominant_pair(expert, label)
+        && !is_added_sixth_pair(expert, label)
+}
+
 fn verdict_if(holds: bool, verdict: ChordVerdict) -> ChordVerdict {
     if holds { verdict } else { ChordVerdict::Unexplained }
 }
@@ -139,7 +150,7 @@ fn is_triad_and_seventh(a: &Label, b: &Label) -> bool {
 
 /// Reports whether one label is V or V7 and the other viio, viio7 or viiø7 of the same tonic,
 /// whichever key each is written in.
-fn is_dominant_pair(a: &Label, b: &Label) -> bool {
+pub fn is_dominant_pair(a: &Label, b: &Label) -> bool {
     let is_pair =
         |dominant: &Label, leading: &Label| is_dominant(dominant) && is_leading_tone_family(leading);
     a.reference_key().tonic == b.reference_key().tonic && (is_pair(a, b) || is_pair(b, a))
@@ -201,10 +212,14 @@ impl ChordPlace<'_> {
     /// Reports whether the reading's chord fits the notes sounding in the span
     /// at least as well as the expert's.
     fn fits_as_well(&self, label: &Label, expert: &Label, (start, end): Span) -> bool {
-        let weights = frame_weights(&self.sounds.sounding[start..end]);
-        let fit_of = |l: &Label| fit(chord_set(l), &weights);
-        weights.iter().sum::<f64>() > 0.0 && fit_of(label) >= fit_of(expert) - 1e-9
+        fits_as_well(label, expert, &frame_weights(&self.sounds.sounding[start..end]))
     }
+}
+
+/// Reports whether one label's chord fits the notes at least as well as another's, given for how long each pitch class sounds.
+pub fn fits_as_well(label: &Label, other: &Label, weights: &PcWeights) -> bool {
+    let fit_of = |l: &Label| fit(chord_set(l), weights);
+    weights.iter().sum::<f64>() > 0.0 && fit_of(label) >= fit_of(other) - 1e-9
 }
 
 /// Returns how many frames each pitch class sounds in.

@@ -310,6 +310,16 @@ pub struct ExpertEquivalents {
 }
 
 impl ExpertEquivalents {
+    /// The runs of the expert's equal labels.
+    pub fn runs(&self) -> &LabelRuns {
+        &self.runs
+    }
+
+    /// The expert's key areas.
+    pub fn key_changes(&self) -> &KeyChanges {
+        &self.key_changes
+    }
+
     pub fn new(labels: &[Option<Label>], sounds: &FrameSounds) -> ExpertEquivalents {
         let runs = LabelRuns::new(labels);
         let (pedal_of, pedals) = find_pedals(labels, &sounds.lowest);
