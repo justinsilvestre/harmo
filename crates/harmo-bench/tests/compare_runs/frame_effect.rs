@@ -20,7 +20,7 @@ fn a_better_best_verdict_is_a_gain() {
 }
 
 #[test]
-fn a_poor_alternative_added_is_a_loss() {
+fn a_doubtful_alternative_added_is_a_loss() {
     assert_eq!(effects(&[offer(0, R)], &[offer(0, R), offer(1, U)]), [Effect::UnexplainedAlternativeAdded]);
 }
 
@@ -30,19 +30,19 @@ fn an_acceptable_alternative_gained_is_a_gain() {
 }
 
 #[test]
-fn an_acceptable_reading_pushed_behind_a_poor_one_breaks_the_order() {
+fn an_acceptable_reading_pushed_behind_a_doubtful_one_breaks_the_order() {
     let effects = effects(&[offer(0, D), offer(1, U)], &[offer(1, U), offer(0, D)]);
     assert!(effects.contains(&Effect::OrderBroken));
 }
 
 #[test]
-fn an_acceptable_reading_gained_behind_a_poor_one_does_not_break_the_order() {
+fn an_acceptable_reading_gained_behind_a_doubtful_one_does_not_break_the_order() {
     let effects = effects(&[offer(1, U)], &[offer(1, U), offer(0, D)]);
     assert!(!effects.contains(&Effect::OrderBroken));
 }
 
 #[test]
-fn a_poor_reading_moved_behind_an_acceptable_one_fixes_the_order() {
+fn a_doubtful_reading_moved_behind_an_acceptable_one_fixes_the_order() {
     let effects = effects(&[offer(1, U), offer(0, D)], &[offer(0, D), offer(1, U)]);
     assert!(effects.contains(&Effect::OrderFixed));
 }

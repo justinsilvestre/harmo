@@ -160,7 +160,7 @@ fn assert_pool_order_free(setup: Setup) {
 }
 
 /// The figures that depend on the order of the readings offered by design, and so are not checked here.
-const ORDER_FIGURES: [Figure; 2] = [Figure::FirstAcceptable, Figure::PoorBeforeAcceptable];
+const ORDER_FIGURES: [Figure; 2] = [Figure::FirstAcceptable, Figure::DoubtfulBeforeAcceptable];
 
 #[test]
 fn the_order_figures_left_out_are_those_of_the_order_checks() {

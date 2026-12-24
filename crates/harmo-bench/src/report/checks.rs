@@ -71,7 +71,7 @@ fn small_collections<'h>(headline: &'h Headline, collections: &'h [String]) -> V
 /// Returns the number of decimals of a check's figure: points for shares, more for counts per moment.
 pub fn check_decimals(check: &Check) -> usize {
     match check.figure {
-        Figure::PoorPerMoment | Figure::LayerPoor | Figure::PoorBeforeAcceptable => 4,
+        Figure::DoubtfulPerMoment | Figure::LayerDoubtful | Figure::DoubtfulBeforeAcceptable => 4,
         _ => 2,
     }
 }
@@ -333,7 +333,7 @@ fn listed(judged: &[&Judged]) -> String {
 /// chords offered by layer, that of the readings offered whole otherwise.
 fn earned_figure(check: &Check) -> Figure {
     match check.figure {
-        Figure::LayerPoor => Figure::LayerEarned,
+        Figure::LayerDoubtful => Figure::LayerEarned,
         _ => Figure::Earned,
     }
 }

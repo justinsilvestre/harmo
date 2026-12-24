@@ -30,8 +30,8 @@ fn by_layer(moments: &[&str]) -> JudgedOffers {
     }
 }
 
-fn tally(acceptable: u64, poor: u64) -> Tally {
-    Tally { acceptable, poor }
+fn tally(acceptable: u64, doubtful: u64) -> Tally {
+    Tally { acceptable, doubtful }
 }
 
 #[test]
@@ -43,11 +43,11 @@ fn a_moment_where_one_run_offers_nothing_is_left_out() {
 }
 
 #[test]
-fn readings_lost_at_a_moment_do_not_lower_the_poor_ones_compared() {
+fn readings_lost_at_a_moment_do_not_lower_the_doubtful_ones_compared() {
     let before = whole(&["0+4 0uuu"], [0, 0, 0, 0, 4]);
     let after = whole(&["0+1 0uuu", "1+3 -"], [0, 0, 0, 0, 1]);
     let shared = SharedMoments::of(&after, &before).whole.unwrap();
-    assert_eq!((shared.after[0].poor, shared.before[0].poor), (1, 1));
+    assert_eq!((shared.after[0].doubtful, shared.before[0].doubtful), (1, 1));
 }
 
 #[test]

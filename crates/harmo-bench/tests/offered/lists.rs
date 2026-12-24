@@ -23,13 +23,14 @@ fn minor() -> Label {
 
 const RIGHT: OfferedVerdict =
     OfferedVerdict { kind: Kind::Exact, key: Category::Right, chord: Category::Right };
-const POOR: OfferedVerdict =
+const DOUBTFUL: OfferedVerdict =
     OfferedVerdict { kind: Kind::UnexplainedChord, key: Category::Right, chord: Category::Unexplained };
 
 fn lists() -> OfferedLists {
     let offered =
         vec![vec![applied(), minor()]; 3].into_iter().chain([vec![], vec![minor()]]).collect::<Vec<_>>();
-    let verdicts = [vec![RIGHT, POOR], vec![RIGHT, POOR], vec![RIGHT, POOR], vec![], vec![POOR]];
+    let verdicts =
+        [vec![RIGHT, DOUBTFUL], vec![RIGHT, DOUBTFUL], vec![RIGHT, DOUBTFUL], vec![], vec![DOUBTFUL]];
     OfferedLists::new(&offered, &verdicts, &[true, true, false, true, true])
 }
 
@@ -84,7 +85,8 @@ fn lists_with_no_options_record_none() {
 fn options_of_one_reading_are_recorded_with_their_run() {
     let offered =
         vec![vec![applied(), minor(), applied()], vec![applied(), minor(), applied()], vec![minor()]];
-    let verdicts = vec![vec![RIGHT, POOR, POOR]; 2].into_iter().chain([vec![POOR]]).collect::<Vec<_>>();
+    let verdicts =
+        vec![vec![RIGHT, DOUBTFUL, DOUBTFUL]; 2].into_iter().chain([vec![DOUBTFUL]]).collect::<Vec<_>>();
     let places = [vec![4, 7, 4], vec![4, 7, 4], vec![0]];
     let lists = OfferedLists::with_places(&offered, &verdicts, (&places, None), &[true, true, true]);
     assert_eq!(lists.options, ["0,1,0", ""]);

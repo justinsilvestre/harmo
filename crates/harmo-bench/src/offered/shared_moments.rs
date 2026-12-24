@@ -1,5 +1,5 @@
-//! Compares what two runs offer only at the moments where both offer something (docs/measures.md, "Poor readings are
-//! compared where both versions offer something"). A moment with no reading holds no poor one, so counting it would
+//! Compares what two runs offer only at the moments where both offer something (docs/measures.md, "Doubtful readings are
+//! compared where both versions offer something"). A moment with no reading holds no doubtful one, so counting it would
 //! reward an engine for offering nothing.
 
 use crate::judged_offers::JudgedOffers;
@@ -9,11 +9,11 @@ use crate::offered::order::{Readings, Untied, list_readings};
 use crate::practical::counts::{CategoryCounts, not_acceptable};
 use crate::practical::{ACCEPTABLE, Category};
 
-/// How many of the readings, keys or chords offered are acceptable and how many are poor.
+/// How many of the readings, keys or chords offered are acceptable and how many are doubtful.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Tally {
     pub acceptable: u64,
-    pub poor: u64,
+    pub doubtful: u64,
 }
 
 impl Tally {
@@ -22,19 +22,19 @@ impl Tally {
         for category in categories {
             match category.is_acceptable() {
                 true => tally.acceptable += 1,
-                false => tally.poor += 1,
+                false => tally.doubtful += 1,
             }
         }
         tally
     }
 
     pub fn of_counts(counts: &CategoryCounts) -> Tally {
-        Tally { acceptable: counts[..ACCEPTABLE].iter().sum(), poor: not_acceptable(counts) }
+        Tally { acceptable: counts[..ACCEPTABLE].iter().sum(), doubtful: not_acceptable(counts) }
     }
 
     fn add(&mut self, other: Tally, times: u64) {
         self.acceptable += times * other.acceptable;
-        self.poor += times * other.poor;
+        self.doubtful += times * other.doubtful;
     }
 }
 

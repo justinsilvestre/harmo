@@ -1,7 +1,7 @@
 //! The figures of `bench`'s default output, each a list of ratios of counts summed over a set's pieces,
 //! read alike from a piece evaluated now and from a piece of a saved run.
 
-use crate::checks::poor_weight;
+use crate::checks::doubtful_weight;
 use crate::judged_offers::JudgedOffers;
 use crate::judging_point::JudgingPoint;
 use crate::layer::coverage::LayerCoverage;
@@ -74,7 +74,7 @@ pub enum Figure {
     /// The readings offered that are not acceptable (against a tendency or unexplained), whatever their rank, per
     /// moment at which something is offered: whole readings, key alone, chord alone. Two runs are compared over the
     /// moments where both offer something (`is_over_shared_moments`).
-    PoorPerMoment,
+    DoubtfulPerMoment,
     /// The share of the music where nothing is offered, whole or by layer, for information.
     NothingOffered,
     /// Each alternative beside the first reading offered, by group.
@@ -83,17 +83,17 @@ pub enum Figure {
     /// other alternatives but not their number per moment.
     AlternativesPerMoment(Layer),
     /// Per moment at which something is offered, the readings offered that are right, written differently or defensible,
-    /// whatever their rank, less the layer's `poor_weight` times those that are not: whole readings, key alone and chord
-    /// alone. Its change, over the same moments as that of `PoorPerMoment`, is what a change that offers more poor
+    /// whatever their rank, less the layer's `doubtful_weight` times those that are not: whole readings, key alone and chord
+    /// alone. Its change, over the same moments as that of `DoubtfulPerMoment`, is what a change that offers more doubtful
     /// readings must not lower.
     Earned,
     /// The mean number of readings offered at each moment.
     MeanOffered,
     /// The keys and chords offered by layer that are not acceptable, whatever their rank, per moment at which something
-    /// is offered: key, chord. Two runs are compared as for `PoorPerMoment`.
-    LayerPoor,
+    /// is offered: key, chord. Two runs are compared as for `DoubtfulPerMoment`.
+    LayerDoubtful,
     /// Per moment at which something is offered, the keys and chords offered by layer that are right, written
-    /// differently or defensible, less the layer's `poor_weight` times those that are not: key, chord.
+    /// differently or defensible, less the layer's `doubtful_weight` times those that are not: key, chord.
     LayerEarned,
     /// Where two experts differ, how often both their readings are offered, each layer offered on its own: key, chord,
     /// key and chord.
@@ -115,8 +115,8 @@ pub enum Figure {
     /// The mean number of readings within the first k ranks, for k = 1, 2, 3, over the same moments.
     RankReadings,
     /// Per moment at which an acceptable reading is offered, the readings in the ranks before the first rank that
-    /// holds an acceptable one, all poor: whole reading, key alone, chord alone.
-    RankPoorBefore,
+    /// holds an acceptable one, all doubtful: whole reading, key alone, chord alone.
+    RankDoubtfulBefore,
     /// A run shown beside another, at equal numbers of readings: the share of the music where a reading among its
     /// first n offered is acceptable, n being the number of readings within the other run's first k ranks at each
     /// moment, in expectation over the orders within this run's ranks (`EqualCounts`).
@@ -127,9 +127,9 @@ pub enum Figure {
     /// the readings within each rank, all equally likely: whole reading, key alone, chord alone, each for
     /// k = 1, 2, 3. Moments whose notes state no chord are left out, as in `Acceptable`.
     FirstAcceptable,
-    /// Per moment at which an acceptable reading is offered, the expected number of poor readings listed before the
+    /// Per moment at which an acceptable reading is offered, the expected number of doubtful readings listed before the
     /// first acceptable one, over every order within each rank: whole reading, key alone, chord alone.
-    PoorBeforeAcceptable,
+    DoubtfulBeforeAcceptable,
     /// How often a tie decides the first place, for information: the share of the music where the first group of
     /// readings that the order does not tell apart holds more than one reading, then, for the whole reading, the key
     /// alone and the chord alone, where it holds both an acceptable reading and one that is not. Moments whose notes
@@ -183,12 +183,12 @@ impl Figure {
                 let acceptable = |layer| of_layer(&thin.best, layer)[..ACCEPTABLE].iter().sum();
                 LAYERS.map(|layer| Ratio::percent(acceptable(layer), thin.frames)).to_vec()
             }
-            Figure::PoorPerMoment => {
+            Figure::DoubtfulPerMoment => {
                 let offered = piece.offered?;
                 let every = offered.every_offered()?;
                 let moments = piece.layer_alternatives?.frames_with_offers()?;
-                let poor = |layer| not_acceptable(of_layer(every, layer));
-                LAYERS.map(|layer| Ratio::per(poor(layer), moments)).to_vec()
+                let doubtful = |layer| not_acceptable(of_layer(every, layer));
+                LAYERS.map(|layer| Ratio::per(doubtful(layer), moments)).to_vec()
             }
             Figure::NothingOffered => {
                 let layers = piece.layer_alternatives?;
@@ -209,7 +209,7 @@ impl Figure {
                 let moments = piece.layer_alternatives?.frames_with_offers()?;
                 LAYERS.map(|layer| earned(Tally::of_counts(of_layer(every, layer)), moments, layer)).to_vec()
             }
-            Figure::LayerPoor => {
+            Figure::LayerDoubtful => {
                 let layers = piece.layer_alternatives?;
                 let (key, chord) = layers.every()?;
                 let moments = layers.frames_with_offers()?;
@@ -250,10 +250,10 @@ impl Figure {
                 let order = piece.order?;
                 order.rank_readings.iter().map(|&part| Ratio::per(part, order.frames)).collect()
             }
-            Figure::RankPoorBefore => {
+            Figure::RankDoubtfulBefore => {
                 let order = piece.order?;
                 (0..3)
-                    .map(|layer| Ratio::per(order.rank_poor_before[layer], order.acceptable[layer]))
+                    .map(|layer| Ratio::per(order.rank_doubtful_before[layer], order.acceptable[layer]))
                     .collect()
             }
             Figure::EqualAcceptable => {
@@ -274,10 +274,11 @@ impl Figure {
                     .flat_map(|layer| layer.iter().map(|&part| Ratio::expected(part, order.frames, 100.0)))
                     .collect()
             }
-            Figure::PoorBeforeAcceptable => {
+            Figure::DoubtfulBeforeAcceptable => {
                 let order = piece.order?;
-                let per =
-                    |layer: usize| Ratio::expected(order.poor_before[layer], order.acceptable[layer], 1.0);
+                let per = |layer: usize| {
+                    Ratio::expected(order.doubtful_before[layer], order.acceptable[layer], 1.0)
+                };
                 (0..3).map(per).collect()
             }
             Figure::FirstByChance => {
@@ -294,21 +295,24 @@ impl Figure {
 }
 
 impl Figure {
-    /// Reports whether two runs are compared in this figure only over the moments where both offer something: the poor
+    /// Reports whether two runs are compared in this figure only over the moments where both offer something: the doubtful
     /// readings, and what excuses a rise in them, whole and by layer.
     pub fn is_over_shared_moments(self) -> bool {
-        matches!(self, Figure::PoorPerMoment | Figure::Earned | Figure::LayerPoor | Figure::LayerEarned)
+        matches!(
+            self,
+            Figure::DoubtfulPerMoment | Figure::Earned | Figure::LayerDoubtful | Figure::LayerEarned
+        )
     }
 
     /// Returns the figure's ratios for a piece in two runs, (after, before), over the moments where both offer
     /// something, or `None` where a run does not record what is offered at each moment, or the figure is not so
     /// compared.
     pub fn shared_ratios(self, shared: &SharedMoments) -> Option<(Vec<Ratio>, Vec<Ratio>)> {
-        let poor = |tally: Tally, moments, _| Ratio::per(tally.poor, moments);
+        let doubtful = |tally: Tally, moments, _| Ratio::per(tally.doubtful, moments);
         match self {
-            Figure::PoorPerMoment => Some(both_runs(shared.whole.as_ref()?, LAYERS, poor)),
+            Figure::DoubtfulPerMoment => Some(both_runs(shared.whole.as_ref()?, LAYERS, doubtful)),
             Figure::Earned => Some(both_runs(shared.whole.as_ref()?, LAYERS, earned)),
-            Figure::LayerPoor => Some(both_runs(shared.layers.as_ref()?, OFFERED_BY_LAYER, poor)),
+            Figure::LayerDoubtful => Some(both_runs(shared.layers.as_ref()?, OFFERED_BY_LAYER, doubtful)),
             Figure::LayerEarned => Some(both_runs(shared.layers.as_ref()?, OFFERED_BY_LAYER, earned)),
             _ => None,
         }
@@ -357,13 +361,13 @@ fn of_layer(counts: &LayerCounts, layer: Layer) -> &CategoryCounts {
     }
 }
 
-/// How much the acceptable readings outweigh the poor ones times the layer's `poor_weight`, per moment. The ratio is
+/// How much the acceptable readings outweigh the doubtful ones times the layer's `doubtful_weight`, per moment. The ratio is
 /// linear in the counts, so over the same moments its change is the change in acceptable readings per moment less the
-/// weight times the change in poor ones. Where no number of acceptable readings makes up for a poor one, only the poor
+/// weight times the change in doubtful ones. Where no number of acceptable readings makes up for a doubtful one, only the doubtful
 /// ones count, against the change.
 fn earned(tally: Tally, moments: u64, layer: Layer) -> Ratio {
-    let poor = tally.poor as f64;
-    let part = poor_weight(layer).map_or(-poor, |weight| tally.acceptable as f64 - weight * poor);
+    let doubtful = tally.doubtful as f64;
+    let part = doubtful_weight(layer).map_or(-doubtful, |weight| tally.acceptable as f64 - weight * doubtful);
     Ratio { part, whole: moments as f64, scale: 1.0 }
 }
 

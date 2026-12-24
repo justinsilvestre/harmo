@@ -12,7 +12,7 @@ We sort each reading into five groups, by what the textbooks say of the way it d
 - **Same reading, written differently:** the expert's reading in another notation, for example a cadential six-four written as the tonic six-four, I64, where the expert wrote V64.
 - **A defensible alternative:** another answer to a question the textbooks leave open, where the notes allow it, such as placing a key change a chord earlier, or V7 where the expert wrote V for a chord whose seventh sounds only briefly.
 - **Against a tendency:** a reading the textbooks call less usual rather than wrong, such as a whole passage in the parallel minor where a single borrowed chord is more usual.
-- **Unexplained:** a difference that no source accounts for, or one against what the sources fix. Not all of these are mistakes; many are readings a musician would also accept.
+- **Unexplained:** a difference that no source accounts for, or one against what the sources fix. This is a ceiling on what is wrong, not a count of mistakes. In the latest blind sample (`tools/practical/earned/scheme10/readings`: readings offered after the first, at the end of the piece, on the pieces we develop on, each judged by two AI judges), the judges called 56 of 80 judgements of unexplained whole readings wrong (70%), 19 less usual and 4 plausible; one called the expert's label questionable.
 
 The first three groups are acceptable.
 
@@ -29,7 +29,7 @@ These are the 975 pieces we develop on. On 60 pieces held back for testing, the 
 ## Where it is weak
 
 - **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for 5.8% of the music, and none has an acceptable key for 2.6%.
-- **Some of the readings it offers are poor.** Of all the readings it offers at the end, 68% are unexplained, which matters if a student is shown them as plausible.
+- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, 68% are unexplained, and in the latest blind sample (described above) the judges called 70% of the judgements of unexplained whole readings wrong (56 of 80) and 5% plausible (4 of 80), which matters if a student is shown them as plausible.
 - **Where two experts disagree, it often offers only one of their readings.** On the 150 pieces with two analyses, where the experts differ, it offers both their keys for 83% of the music, both their chords for 37%, and both whole labels for 41%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for 84.7% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 89.6%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 87% of these moments, against 92% elsewhere.

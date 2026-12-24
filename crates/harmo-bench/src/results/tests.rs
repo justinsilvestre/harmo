@@ -118,7 +118,7 @@ fn refuses_to_blame_the_chord_when_the_key_fails_as_often() {
 }
 
 #[test]
-fn refuses_to_call_some_readings_poor_when_few_are_unexplained() {
+fn refuses_to_call_some_readings_doubtful_when_few_are_unexplained() {
     assert!(fails(|f| f.rows[1][4] = 5.0));
 }
 
