@@ -1,0 +1,40 @@
+U044: openscore-liedercorpus-schubert-franz-winterreise-d-911-19-tauschung, measure 36, time 104.875 (quarter notes from the start)
+judging point: time 112.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: vi
+chord to judge: vi65 in A (A major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-19-tauschung around 104.875
+--- expert (main)
+m35        99.50   A: V65 [EMm7]
+m35       102.00   A: V7/vi [C#Mm7]
+m36       102.50   A: vi [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 97: D3 E3 [E4 F#4 E5]
+  m34 97.5: E3 B3 E4 E5 [F#4]
+  m34 98: B3 D4 E4 E5
+  m34 99: E4 E5
+  m35 99.5: G#2 F#4 F#5
+  m35 100: D3 E3 [F#4 F#5]
+  m35 100.5: E3 B3 E4 E5
+  m35 101: B3 D4 E4 E5
+  m35 102: C#3 G#3 B3 E#4 E#5
+  m36 102.5: F#2 F#4 F#5
+  m36 103: C#3 F#3 [F#4 F#5]
+  m36 103.5: F#3 A3 F#4 F#5 [F#4]
+  m36 104: A3 C#4 F#4 F#5 [F#4]   <== the moment, at time 104.875, while these notes sound
+  m36 105: G#4 G#5
+  m37 105.5: E2 A4 A5
+  m37 106: C#3 E3 G#4 [A4 A5]
+  m37 106.5: E3 A3 E4 A4 E5
+  m37 107: E2 E4 C#5 E5
+  m37 107.5: D3 E3 [E4 C#5 E5]
+  m37 108: E3 G#3 E4 B4 E5
+  m38 108.5: A2 E4 A4 E5
+  m38 109: C#3 E3 G#4 G#5 [A4]
+  m38 109.5: E3 A3 A4 A5
+  m38 110: G#2 C#5 C#6
+  m38 110.5: C#3 E#3 [C#5 C#6]
+  m38 111: E#3 B3 B4 C#5 B5
+  m39 111.5: F#2 A4 C#5 A5
+  m39 112: C#3 F#3 [A4 C#5 A5]
+  m39 112.5: F#3 A3 F#4 F#5 [C#5]   (last onset heard by the judging point)

@@ -1,0 +1,100 @@
+U015: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 273, time 818.5 (quarter notes from the start)
+judging point: time 826.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V | c: V
+chord to judge: V7 in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 818.5
+--- expert (main)
+m272      813.07   c: viio7 [Bdd7]
+m273      816.07   c: V [GM]
+--- expert (B)
+m272      813.07   c: viio7 [Bdd7]
+m273      816.07   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m271 810.575: Ab5
+  m271 810.742: F5
+  m271 810.908: D5
+  m271 811.075: B5
+  m271 811.242: Ab5
+  m271 811.408: F5
+  m271 811.575: D6
+  m271 811.742: B5
+  m271 811.908: Ab5
+  m271 812.075: F6
+  m271 812.242: D6
+  m271 812.408: B5
+  m271 812.575: Ab6
+  m271 812.742: F6
+  m271 812.908: D6
+  m272 813.075: B5
+  m272 813.242: D6
+  m272 813.408: F6
+  m272 813.575: Ab5
+  m272 813.742: B5
+  m272 813.908: D6
+  m272 814.075: F5
+  m272 814.242: Ab5
+  m272 814.408: B5
+  m272 814.575: D5
+  m272 814.742: F5
+  m272 814.908: Ab5
+  m272 815.075: B4
+  m272 815.242: D5
+  m272 815.408: F5
+  m272 815.575: Ab4
+  m272 815.742: B4
+  m272 815.908: D5
+  m273 816.075: G4
+  m273 816.242: Ab4
+  m273 816.408: G4
+  m273 816.575: Ab4
+  m273 816.742: Bb4
+  m273 816.908: Ab4
+  m273 817.075: G4
+  m273 817.242: Ab4
+  m273 817.408: G4
+  m273 817.575: Ab4
+  m273 817.742: Bb4
+  m273 817.908: Ab4
+  m273 818.075: G4
+  m273 818.242: Ab4
+  m273 818.408: G4   <== the moment, at time 818.5, while these notes sound
+  m273 818.575: Ab4
+  m273 818.742: Bb4
+  m273 818.908: Ab4
+  m274 819.075: G4
+  m274 819.242: Ab4
+  m274 819.408: G4
+  m274 819.575: Ab4
+  m274 819.742: Bb4
+  m274 819.908: Ab4
+  m274 820.075: A4
+  m274 820.242: Bb4
+  m274 820.408: A4
+  m274 820.575: Bb4
+  m274 820.742: C5
+  m274 820.908: Bb4
+  m274 821.075: B4
+  m274 821.242: C5
+  m274 821.408: B4
+  m274 821.575: G4
+  m274 821.742: Ab4
+  m274 821.908: G4
+  m275 822.075: C4 Eb4 G4 C5
+  m275 822.325: B4 [C4 Eb4 G4]
+  m275 822.575: C5
+  m275 822.825: D5
+  m275 823.075: C4 Eb4 G4 Eb5
+  m275 823.325: F#5 [C4 Eb4 G4]
+  m275 823.575: G5
+  m275 823.825: B5
+  m275 824.075: C6
+  m275 824.325: D6
+  m275 824.575: Eb6
+  m275 824.825: C4 Eb4 G4 C5
+  m276 825.075: B3 D4 G4 D5
+  m276 825.325: C#5 [B3 D4 G4]
+  m276 825.575: D5
+  m276 825.825: E5
+  m276 826.075: B3 D4 G4 F5
+  m276 826.325: A#5 [B3 D4 G4]   (last onset heard by the judging point)

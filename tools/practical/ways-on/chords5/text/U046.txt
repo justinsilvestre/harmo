@@ -1,0 +1,69 @@
+U046: quartets-beethoven-ludwig-van-op018-no3-2, measure 48, time 95.625 (quarter notes from the start)
+judging point: time 103.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V7
+chord to judge: V43 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no3-2 around 95.625
+--- expert (main)
+m44        87.75   F: I [FM]
+m45        88.00   Bb: V7 [FMm7]
+m47        92.00   Bb: I [BbM]
+m47        93.00   Bb: V65 [FMm7]
+m47        93.50   Bb: I [BbM]
+m48        94.00   Bb: V [FM]
+m48        94.50   Bb: V7 [FMm7]
+m48        95.00   Bb: #vio65 [G#dd7]
+m48        95.50   Bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 87.75: F3 D6 [C4 A4]
+  m44 87.875: C6 [F3 C4 A4]
+  m45 88: Bb5
+  m45 88.125: A5
+  m45 88.25: G5
+  m45 88.375: F5
+  m45 88.5: Eb5
+  m45 88.625: D5
+  m45 88.75: C5
+  m45 88.875: Bb4
+  m45 89: A4
+  m45 89.25: G4
+  m45 89.5: F4
+  m45 89.75: E4
+  m46 90: Eb4
+  m46 90.5: D4
+  m46 91: C#4
+  m46 91.5: C4
+  m47 92: Bb2 F3 Bb3
+  m47 92.5: D4 [Bb2 F3 Bb3]
+  m47 93: A2 F3 C4 Eb4
+  m47 93.5: Bb2 F3 Bb3 D4
+  m48 94: F2 F3 A3 C4
+  m48 94.5: Eb4 [F2 F3 A3]
+  m48 94.75: C3 [F3 A3 Eb4]
+  m48 95: B2 F3 G#3 F4
+  m48 95.5: C3 F3 A3 Eb4   <== the moment, at time 95.625, while these notes sound
+  m49 96: F2 F3 Bb3 D4
+  m49 96.5: F4 [F2 F3 Bb3]
+  m49 96.75: D3 [F3 Bb3 F4]
+  m49 97: C#3 E3 Bb3 G4
+  m49 97.5: D3 F3 Bb3 F4
+  m50 98: C3 G3 Bb3 F4
+  m50 98.25: E4 [C3 G3 Bb3]
+  m50 98.5: Bb3 D4 [C3]
+  m50 98.75: C4 [C3 Bb3]
+  m50 99: F2 F4 [Bb3]
+  m50 99.25: A3 [F2 F4]
+  m50 99.5: G3 [F2 F4]
+  m50 99.75: F3 Eb4 [F2]
+  m51 100: Bb2 F3 Eb4 Bb4
+  m51 100.25: D4 [Bb2 F3 Bb4]
+  m51 100.5: Bb2 C4 F4 D5
+  m51 100.75: Bb3 [Bb2 F4 D5]
+  m51 101: C3 A3 Eb5 [F4]
+  m51 101.5: Bb2 Bb3 F4 D5
+  m52 102: F2 F4 A4 C5
+  m52 102.25: Eb4 [F2 A4 C5]
+  m52 102.5: F3 D4 Eb5 [A4]
+  m52 102.75: C4 [F3 A4 Eb5]
+  m52 103: F3 B3 G#4 F5
+  m52 103.5: F3 C4 A4 Eb5   (last onset heard by the judging point)

@@ -1,0 +1,83 @@
+U019: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 38, time 75.375 (quarter notes from the start)
+judging point: time 83.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I | A: I
+chord to judge: III7 in f# (F-sharp minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 75.375
+--- expert (main)
+m34        68.00   A: I [AM]
+m35        69.00   A: V2 [EMm7]
+m36        71.00   A: I6 [AM]
+m36        72.50   A: IV [DM]
+m37        73.00   A: V7 [EMm7]
+m38        75.00   A: I [AM]
+--- expert (B)
+m34        68.00   A: I [AM]
+m35        69.00   A: V2 [EMm7]
+m36        71.00   A: I6 [AM]
+m36        72.50   A: IV [DM]
+m37        73.00   A: V7 [EMm7]
+m38        75.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 67.5: E6 [G#2 E3]
+  m34 68: A2 E3 [E6]
+  m34 68.25: C#5 [A2 E3]
+  m34 68.5: E6 [A2 E3]
+  m35 69: D3 E3 G#3 [E6]
+  m35 69.25: B4 [D3 E3 G#3]
+  m35 69.5: E6 [D3 E3 G#3]
+  m35 70: D3 E3 G#3 B3 [E6]
+  m35 70.25: B4 [D3 E3 G#3 B3]
+  m35 70.5: C#5 [D3 E3 G#3 B3]
+  m36 71: C#3 E3 A3 C#4 A4
+  m36 71.125: B4 [C#3 E3 A3 C#4]
+  m36 71.25: A4 [C#3 E3 A3 C#4]
+  m36 71.375: G#4 [C#3 E3 A3 C#4]
+  m36 71.5: A4 [C#3 E3 A3 C#4]
+  m36 71.625: B4 [C#3 E3 A3 C#4]
+  m36 71.75: C#5 [C#3 E3 A3 C#4]
+  m36 71.875: D5 [C#3 E3 A3 C#4]
+  m36 72: E5
+  m36 72.125: F#5
+  m36 72.25: G#5
+  m36 72.375: A5
+  m36 72.5: D3 A5
+  m36 72.75: F#5 [D3]
+  m37 73: E3 F#5
+  m37 73.25: E5 [E3]
+  m37 73.5: A3 C#4 E5
+  m37 73.75: C#5 [A3 C#4]
+  m37 74: E3 E5
+  m37 74.25: D5 [E3]
+  m37 74.5: G#3 D4 D5
+  m37 74.75: B4 [G#3 D4]
+  m38 75: A3 C#4 A4   <== the moment, at time 75.375, while these notes sound
+  m38 75.5: A2 [A4]
+  mX4 76.5: A3 E4 E5
+  mX4 76.75: G3 [E4 E5]
+  m39 77: F#3 [E4 E5]
+  m39 77.25: E3 [E4 E5]
+  m39 77.5: F#3 D4 D5
+  m39 77.75: G#3 [D4 D5]
+  m39 78: A3 [D4 D5]
+  m39 78.25: A2 [D4 D5]
+  m39 78.5: B2 C#4 C#5
+  m39 78.75: C#3 [C#4 C#5]
+  m40 79: D3 [C#4 C#5]
+  m40 79.25: C#3 [C#4 C#5]
+  m40 79.5: D3 B3 B4
+  m40 79.75: E3 [B3 B4]
+  m40 80: D3 [B3 B4]
+  m40 80.25: C#3 [B3 B4]
+  m40 80.5: D3 E4
+  m40 80.75: E3 [E4]
+  m41 81: D3 [E4]
+  m41 81.25: C#3 [E4]
+  m41 81.5: D3 A3 A4
+  m41 81.75: E3 [A3 A4]
+  m41 82: D3 [A3 A4]
+  m41 82.25: C#3 [A3 A4]
+  m41 82.5: B2 B3 B4
+  m41 82.75: A2 C#4 C#5
+  m42 83: G#2 D4 D5
+  m42 83.25: F#2 [D4 D5]   (last onset heard by the judging point)

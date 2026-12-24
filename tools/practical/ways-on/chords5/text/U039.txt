@@ -1,0 +1,44 @@
+U039: variations-and-grounds-mozart-wolfgang-amadeus-k025, measure 74, time 296.25 (quarter notes from the start)
+judging point: time 304.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V | D: V
+chord to judge: V43 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k025 around 296.25
+--- expert (main)
+m73       289.00   D: I [DM]
+m74       293.00   D: V [AM]
+--- expert (B)
+m73       289.00   D: I [DM]
+m74       293.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m73 289: D3 F#4 D5
+  m73 289.75: E4 C#5 [D3]
+  m73 290: F#4 D5
+  m73 290.75: G4 E5
+  m73 291: D4 F#4 D5
+  m73 291.75: C#5 E5 [D4]
+  m73 292: D5 F#5
+  m73 292.75: F#4 D5
+  m74 293: A3 C#5 E5
+  m74 293.75: B4 D5 [A3]
+  m74 294: C#5 E5
+  m74 294.75: D5 F#5
+  m74 295: A3 C#5 E5
+  m74 295.75: D5 F#5 [A3]
+  m74 296: E5 G5   <== the moment, at time 296.25, while these notes sound
+  m74 296.75: C#5 E5
+  m75 297: D3 D5 F#5
+  m75 297.75: E5 G5 [D3]
+  m75 298: F#5 A5
+  m75 298.75: D5 F#5
+  m75 299: A3 C#5 E5
+  m75 299.75: A4 C#5 [A3]
+  m75 300: C#5 A5
+  m75 300.75: E5 G5
+  m76 301: E5 G5
+  m76 301.75: A2 [E5 G5]
+  m76 302: B2 [E5 G5]
+  m76 302.75: C#3 [E5 G5]
+  m76 303: D5 F#5
+  m76 303.75: D3 [D5 F#5]
+  m76 304: E3 [D5 F#5]   (last onset heard by the judging point)

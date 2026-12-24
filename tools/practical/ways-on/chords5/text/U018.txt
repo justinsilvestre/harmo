@@ -1,0 +1,77 @@
+U018: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 276, time 568.75 (quarter notes from the start)
+judging point: time 576.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V | A: I/V
+chord to judge: V6 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 568.75
+--- expert (main)
+m274      562.50   A: V [EM]
+m274      563.00   A: V6 [EM]
+m275      563.50   A: I [AM]
+m275      565.00   A: V/V [BM]
+m276      566.50   A: V [EM]
+--- expert (B)
+m274      562.00   A: V [EM]
+m274      563.00   A: V6 [EM]
+m275      563.50   A: ii65/V [F#mm7]
+m275      565.00   A: V7/V [BMm7]
+m276      566.50   A: I/V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m274 560.75: E4 [E2]
+  m274 561: G#2 B3
+  m274 561.25: E4 [G#2]
+  m274 561.5: B2 F#4
+  m274 561.75: B3 [B2]
+  m274 562: E3 G#4
+  m274 562.25: E4 [E3]
+  m274 562.5: B3 [E3]
+  m274 562.75: E4 [E3]
+  m274 563: G#2 B4
+  m275 563.5: A2 B#3
+  m275 563.75: C#4 [A2]
+  m275 564: E3 B4
+  m275 564.25: C#4 [E3]
+  m275 564.5: F#3 A4
+  m275 564.75: C#4 [F#3]
+  m275 565: B2 E4
+  m275 565.25: D#4 [B2]
+  m275 565.5: F#3 A4
+  m275 565.75: D#4 [F#3]
+  m275 566: A3 A4
+  m275 566.25: D#4 [A3]
+  m276 566.5: E3 F#4
+  m276 566.75: E4 [E3]
+  m276 567: G#3 D#4
+  m276 567.25: E4 [G#3]
+  m276 567.5: B3 G#4
+  m276 567.75: B4 [B3]
+  m276 568: E4 E5
+  m276 568.5: G#5   <== the moment, at time 568.75, while these notes sound
+  m276 569: G#3 B4
+  m277 569.5: A3 B#4
+  m277 569.75: C#5 [A3]
+  m277 570: E4 B5
+  m277 570.25: C#5 [E4]
+  m277 570.5: F#4 A5
+  m277 570.75: C#5 [F#4]
+  m277 571: B3 E5
+  m277 571.25: D#5 [B3]
+  m277 571.5: F#4 A5
+  m277 571.75: D#5 [F#4]
+  m277 572: A4 A5
+  m277 572.25: D#5 [A4]
+  m278 572.5: E4 F#5
+  m278 572.75: E5 [E4]
+  m278 573: G#4 G#5
+  m278 573.25: E5 [G#4]
+  m278 573.5: B4
+  m278 573.75: G#4
+  m278 574: E4
+  m278 574.5: G#4
+  m278 575: G#2 B4
+  m279 575.5: A2 B#3
+  m279 575.75: C#4 [A2]
+  m279 576: E3 B4
+  m279 576.25: C#4 [E3]
+  m279 576.5: F#3 A4
+  m279 576.75: C#4 [F#3]   (last onset heard by the judging point)

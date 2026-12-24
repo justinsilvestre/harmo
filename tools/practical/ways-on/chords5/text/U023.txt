@@ -1,0 +1,61 @@
+U023: quartets-beethoven-ludwig-van-op018-no4-3, measure 74, time 223.75 (quarter notes from the start)
+judging point: time 231.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I64
+chord to judge: I in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-3 around 223.75
+--- expert (main)
+m72       216.00   Eb: I [EbM]
+m73       220.00   Eb: I64 [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m72 216: G4 Bb4 [Eb2 Bb2 G3]
+  m72 216.333: G4 [Eb2 Bb2 G3 Bb4]
+  m72 216.667: G4 [Eb2 Bb2 G3 G4 Bb4]
+  m72 217: Eb4 [Eb2 Bb2 G3 Bb4]
+  m72 217.333: Eb4 [Eb2 Bb2 G3 Bb4]
+  m72 217.5: G4 [Eb2 Bb2 G3 Eb4]
+  m72 217.667: Eb4 [Eb2 Bb2 G3 Eb4 G4]
+  m72 218: Bb3 Eb4 [Eb2 Bb2 G3]
+  m72 218.333: Bb3 [Eb2 Bb2 G3 Eb4]
+  m72 218.667: Bb3 [Eb2 Bb2 G3 Bb3 Eb4]
+  m73 219: G3 Bb3 [Eb2 Bb2 G3]
+  m73 219.333: G3 [Eb2 Bb2 G3 Bb3]
+  m73 219.667: G3 [Eb2 Bb2 G3 Bb3]
+  m73 220: Bb2 Bb3
+  m73 220.333: Bb3 [Bb2 Bb3]
+  m73 220.667: Bb3 [Bb2 Bb3]
+  m73 221: Bb2 Bb3 Eb4
+  m73 221.333: Eb4 [Bb2 Bb3]
+  m73 221.667: Eb4 [Bb2 Bb3 Eb4]
+  m74 222: Bb2 Bb3 G4
+  m74 222.333: G4 [Bb2 Bb3]
+  m74 222.667: G4 [Bb2 Bb3 G4]
+  m74 223: Eb4 [Bb2 Bb3]
+  m74 223.333: Eb4 [Bb2 Bb3]
+  m74 223.5: G2 Eb4 [Eb4]
+  m74 223.667: Eb4 [G2 Eb4]   <== the moment, at time 223.75, while these notes sound
+  m74 224: Eb2 Bb3 G4
+  m74 224.333: Bb3 [Eb2 G4]
+  m74 224.667: Bb3 [Eb2 Bb3 G4]
+  m75 225: D2 Bb2 Ab3 Ab4
+  m75 225.333: Ab3 [D2 Bb2 Ab4]
+  m75 225.667: Ab3 [D2 Bb2 Ab3 Ab4]
+  m75 226: Bb3 Bb4 [D2 Bb2]
+  m75 226.333: Bb3 [D2 Bb2 Bb4]
+  m75 226.667: Bb3 [D2 Bb2 Bb3 Bb4]
+  m75 227: F4 Bb4 [D2 Bb2]
+  m75 227.333: F4 [D2 Bb2 Bb4]
+  m75 227.667: F4 [D2 Bb2 F4 Bb4]
+  m76 228: F3 Ab4 Bb4 [D2 Bb2]
+  m76 228.333: Ab4 [D2 Bb2 F3 Bb4]
+  m76 228.667: Ab4 [D2 Bb2 F3 Ab4 Bb4]
+  m76 229: F4 [D2 Bb2 F3 Bb4]
+  m76 229.333: F4 [D2 Bb2 F3 Bb4]
+  m76 229.5: Ab4 [D2 Bb2 F3 F4]
+  m76 229.667: F4 [D2 Bb2 F3 F4 Ab4]
+  m76 230: Bb3 F4 [D2 Bb2 F3]
+  m76 230.333: Bb3 [D2 Bb2 F3 F4]
+  m76 230.667: Bb3 [D2 Bb2 F3 Bb3 F4]
+  m77 231: Ab3 Bb3 [D2 Bb2 F3]
+  m77 231.333: Ab3 [D2 Bb2 F3 Bb3]
+  m77 231.667: Ab3 [D2 Bb2 F3 Ab3 Bb3]   (last onset heard by the judging point)

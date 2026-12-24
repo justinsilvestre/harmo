@@ -1,0 +1,27 @@
+U048: quartets-beethoven-ludwig-van-op018-no3-3, measure 18, time 54.5 (quarter notes from the start)
+judging point: time 62.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V65
+chord to judge: V6 in D (D major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no3-3 around 54.5
+--- expert (main)
+m16        47.00   G: V [DM]
+m16        48.00   G: V+6 [Da]
+m17        49.00   G: I [GM]
+m17        51.00   G: V43/V [AMm7]
+m18        52.00   G: V6 [DM]
+m18        54.00   D: V65 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m16 47: F#4 A4
+  m16 48: F#3 D4 A#4
+  m17 49: G3 D4 C5
+  m17 50: B4
+  m17 51: E3 A3 G4 C#5
+  m18 52: F#3 A3 A4 E5
+  m18 53: D5
+  m18 54: C#3 A3 E4 E5   <== the moment, at time 54.5, while these notes sound
+  m19 55: D3 A3 G4 G5
+  m19 56: F#4 F#5
+  m19 57: E3 G4 D5 G5
+  m20 58: E#3 D4 G#4 D5 G#5
+  m21 61: F#3 [D4 G#4 D5 G#5]   (last onset heard by the judging point)

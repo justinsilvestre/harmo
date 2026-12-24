@@ -1,0 +1,42 @@
+U014: piano-sonatas-beethoven-ludwig-van-op010-no1-1, measure 250, time 749.875 (quarter notes from the start)
+judging point: time 757.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio/V
+chord to judge: viio6/V in c (C minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op010-no1-1 around 749.875
+--- expert (main)
+m249      744.00   c: iv [Fm]
+m250      747.00   c: viio/V [F#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m248 742: F2 [C6]
+  m248 742.5: C3 [C6]
+  m248 743: G2 E3
+  m248 743.5: C3 [E3]
+  m249 744: F2 F3
+  m249 744.5: C3 [F3]
+  m249 745: G2 [F3]
+  m249 745.5: C3 [F3]
+  m249 746: Ab2 [F3]
+  m249 746.5: C3 [F3]
+  m250 747: F#2 F#3
+  m250 747.5: C3 [F#3]
+  m250 748: G2 [F#3]
+  m250 748.5: C3 [F#3]
+  m250 749: A2 [F#3]
+  m250 749.5: C3 [F#3]   <== the moment, at time 749.875, while these notes sound
+  m251 750: G2 G3
+  m251 750.5: Eb3 [G3]
+  m251 751: C3 [G3]
+  m251 751.5: Eb3 [G3]
+  m251 752: G2 [G3]
+  m251 752.5: Eb3 [G3]
+  m252 753: G2 F3
+  m252 753.5: D3 [F3]
+  m252 754: B2 [F3]
+  m252 754.5: D3 [F3]
+  m252 755: G2 [F3]
+  m252 755.5: D3 [F3]
+  m253 756: C2 C3 Eb3
+  m253 756.5: G3 [C2 C3]
+  m253 757: C4
+  m253 757.5: G3   (last onset heard by the judging point)
