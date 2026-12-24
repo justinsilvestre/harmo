@@ -1,4 +1,5 @@
-use harmo::offers::offered::key_changes::OfferedKeyChange;
+use harmo::engine::model::KeyHypothesisId;
+use harmo::offers::offered::key_changes::{OfferedKeyChange, Turn};
 use harmo::score::slicing::Slice;
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::{Key, Mode};
@@ -31,7 +32,9 @@ fn to_g_in_bar_five() -> Vec<Option<Label>> {
 }
 
 fn counted(from: Key, to: Key, (first, last): (usize, usize)) -> KeyChangeCounts {
-    count_key_changes(&[OfferedKeyChange { from, to, first, last }], &slices(), &[&to_g_in_bar_five()])
+    let none = KeyHypothesisId::NONE;
+    let turn = Turn { from, to, at: first, together: vec![], hearers: vec![], through: (none, none) };
+    count_key_changes(&[OfferedKeyChange { first, last, turn }], &slices(), &[&to_g_in_bar_five()])
 }
 
 #[test]

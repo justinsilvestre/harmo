@@ -17,6 +17,7 @@ use super::slice_offers::PointOffers;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::Analysis;
 use harmo::offers::layer::LayerOffers;
+use harmo::offers::offered::key_changes::joined;
 use harmo::theory::label::Label;
 use serde::{Deserialize, Serialize};
 
@@ -124,7 +125,7 @@ impl Judge<'_> {
             key_changes: self.config.measure_cadences.then(|| {
                 let analyses: Vec<&[Option<Label>]> =
                     piece.analyses.iter().map(|(_, labels)| labels.as_slice()).collect();
-                count_key_changes(&offers.key_changes, &piece.slices, &analyses)
+                count_key_changes(&joined(offers.turns.clone()), &piece.slices, &analyses)
             }),
         }
     }

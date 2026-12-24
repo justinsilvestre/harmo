@@ -29,7 +29,16 @@ test("a reading that shares its rank is one of those ranked so", () => {
 });
 
 test("a key change through a pivot chord names the chord", () => {
-  expect(offeredKeyChangeWords(keyChange(["C", "G"], 8, [6, "IV", "I"]))).toBe(
+  const change = keyChange(["C", "G"], 8, [6, "IV", "I"]);
+  const until = { slice: 8, time: 8, measure: change.measure };
+  expect(offeredKeyChangeWords({ ...change, until })).toBe(
     "a change of key from C major to G major through the pivot chord C: IV = G: I",
+  );
+});
+
+test("a key change that may begin in a later bar says by when", () => {
+  const until = { slice: 16, time: 16, measure: "5" };
+  expect(offeredKeyChangeWords({ ...keyChange(["C", "G"], 8), until })).toBe(
+    "a change of key from C major to G major, beginning by m. 5",
   );
 });

@@ -21,11 +21,10 @@ fn moment(at: usize, endings: &[bool]) -> OfferedMoment {
             hearer: hearer(index + 1),
             cadences: vec![],
             ends_phrase,
-            key_changes: vec![],
             tonicizations: vec![],
         })
         .collect();
-    OfferedMoment { at: place(at), heard: place(at + 3), readings }
+    OfferedMoment { at: place(at), heard: place(at + 3), readings, turns: vec![] }
 }
 
 fn endings(moments: &[OfferedMoment], top: &[usize]) -> Vec<OfferedEvent<usize>> {

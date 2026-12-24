@@ -1,0 +1,1 @@
+Set before judging: the added endings (offered by the engine's step 2 and not by main) are judged wrong at most 10 points more often than the kept (offered by both). Places at least 16 quarter notes from any judged before, one a piece on each side.

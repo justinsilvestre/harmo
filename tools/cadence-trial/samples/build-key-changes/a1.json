@@ -1,0 +1,302 @@
+[
+ {
+  "name": "Q001",
+  "verdict": "doubtful",
+  "reason": "E is only a passing goal of one beat, then F and Ab"
+ },
+ {
+  "name": "Q002",
+  "verdict": "wrong",
+  "reason": "goes from E to B minor and A, not to E"
+ },
+ {
+  "name": "Q003",
+  "verdict": "wrong",
+  "reason": "Eb minor before; cadence follows in Gb"
+ },
+ {
+  "name": "Q004",
+  "verdict": "doubtful",
+  "reason": "C cadence just before; A minor only touched, then C again"
+ },
+ {
+  "name": "Q005",
+  "verdict": "wrong",
+  "reason": "D minor with F natural and Bb, before and after"
+ },
+ {
+  "name": "Q006",
+  "verdict": "wrong",
+  "reason": "B major continues, then E7; no D# dominant of G#"
+ },
+ {
+  "name": "Q007",
+  "verdict": "wrong",
+  "reason": "D minor follows, not D major"
+ },
+ {
+  "name": "Q008",
+  "verdict": "doubtful",
+  "reason": "A minor arrives there, but the music before is D minor, not major"
+ },
+ {
+  "name": "Q009",
+  "verdict": "wrong",
+  "reason": "C major throughout, no F major before"
+ },
+ {
+  "name": "Q010",
+  "verdict": "wrong",
+  "reason": "A7 goes to F#7 and B minor"
+ },
+ {
+  "name": "Q011",
+  "verdict": "wrong",
+  "reason": "final G chord; no C minor"
+ },
+ {
+  "name": "Q012",
+  "verdict": "wrong",
+  "reason": "D minor throughout"
+ },
+ {
+  "name": "Q013",
+  "verdict": "doubtful",
+  "reason": "turn to Bb is right, but the music before is in Eb"
+ },
+ {
+  "name": "Q014",
+  "verdict": "doubtful",
+  "reason": "Bb only touched; Ab returns within a bar"
+ },
+ {
+  "name": "Q015",
+  "verdict": "doubtful",
+  "reason": "D is confirmed, but A major before it is only a tonicized dominant"
+ },
+ {
+  "name": "Q016",
+  "verdict": "plausible",
+  "reason": "E7 and A minor alternate for five bars from bar 77"
+ },
+ {
+  "name": "Q017",
+  "verdict": "wrong",
+  "reason": "borrowed Gb only; resolves to Eb major"
+ },
+ {
+  "name": "Q018",
+  "verdict": "wrong",
+  "reason": "heads to Bb and G minor"
+ },
+ {
+  "name": "Q019",
+  "verdict": "wrong",
+  "reason": "goes to Eb minor"
+ },
+ {
+  "name": "Q020",
+  "verdict": "wrong",
+  "reason": "in F# major there"
+ },
+ {
+  "name": "Q021",
+  "verdict": "wrong",
+  "reason": "stays in Bb, then F"
+ },
+ {
+  "name": "Q022",
+  "verdict": "plausible",
+  "reason": "iv, D7 and G minor cadence over two bars"
+ },
+ {
+  "name": "Q023",
+  "verdict": "wrong",
+  "reason": "Eb major already before"
+ },
+ {
+  "name": "Q024",
+  "verdict": "wrong",
+  "reason": "F# minor, then D and A"
+ },
+ {
+  "name": "Q025",
+  "verdict": "doubtful",
+  "reason": "B minor arrives, but before it is D major, not E minor"
+ },
+ {
+  "name": "Q026",
+  "verdict": "wrong",
+  "reason": "B7 is applied to E minor"
+ },
+ {
+  "name": "Q027",
+  "verdict": "wrong",
+  "reason": "Eb major with a passing diminished chord"
+ },
+ {
+  "name": "Q028",
+  "verdict": "wrong",
+  "reason": "stays in Ab with Db"
+ },
+ {
+  "name": "Q029",
+  "verdict": "wrong",
+  "reason": "B major before and after"
+ },
+ {
+  "name": "Q030",
+  "verdict": "wrong",
+  "reason": "G minor then F major cadence"
+ },
+ {
+  "name": "Q031",
+  "verdict": "wrong",
+  "reason": "goes to A major; no B major before"
+ },
+ {
+  "name": "Q032",
+  "verdict": "doubtful",
+  "reason": "D minor arrives, but the music before is in G minor"
+ },
+ {
+  "name": "Q033",
+  "verdict": "wrong",
+  "reason": "Bb minor, augmented sixth and cadence in Bb"
+ },
+ {
+  "name": "Q034",
+  "verdict": "wrong",
+  "reason": "goes to F minor"
+ },
+ {
+  "name": "Q035",
+  "verdict": "wrong",
+  "reason": "D major before and after"
+ },
+ {
+  "name": "Q036",
+  "verdict": "wrong",
+  "reason": "A minor before and after"
+ },
+ {
+  "name": "Q037",
+  "verdict": "wrong",
+  "reason": "Eb minor to Gb major"
+ },
+ {
+  "name": "Q038",
+  "verdict": "wrong",
+  "reason": "A major there; no F# minor cadence until later"
+ },
+ {
+  "name": "Q039",
+  "verdict": "wrong",
+  "reason": "C major; E7 is passing"
+ },
+ {
+  "name": "Q040",
+  "verdict": "wrong",
+  "reason": "Bb major throughout"
+ },
+ {
+  "name": "Q041",
+  "verdict": "doubtful",
+  "reason": "A minor cadence, but the music before is in A minor and E minor"
+ },
+ {
+  "name": "Q042",
+  "verdict": "wrong",
+  "reason": "D minor there"
+ },
+ {
+  "name": "Q043",
+  "verdict": "wrong",
+  "reason": "D minor, then F"
+ },
+ {
+  "name": "Q044",
+  "verdict": "wrong",
+  "reason": "C major chord with a D# appoggiatura"
+ },
+ {
+  "name": "Q045",
+  "verdict": "doubtful",
+  "reason": "D# brings B major, but B minor before is barely suggested"
+ },
+ {
+  "name": "Q046",
+  "verdict": "wrong",
+  "reason": "E minor chord on the way to D"
+ },
+ {
+  "name": "Q047",
+  "verdict": "wrong",
+  "reason": "D major continues"
+ },
+ {
+  "name": "Q048",
+  "verdict": "plausible",
+  "reason": "D7 to G cadence in bars 4-5"
+ },
+ {
+  "name": "Q049",
+  "verdict": "plausible",
+  "reason": "V and I in C repeated after the A minor cadence"
+ },
+ {
+  "name": "Q050",
+  "verdict": "wrong",
+  "reason": "Bb minor follows; Eb was before, not after"
+ },
+ {
+  "name": "Q051",
+  "verdict": "wrong",
+  "reason": "C minor before and after"
+ },
+ {
+  "name": "Q052",
+  "verdict": "wrong",
+  "reason": "Eb major; F minor only tonicized"
+ },
+ {
+  "name": "Q053",
+  "verdict": "wrong",
+  "reason": "D minor to G minor"
+ },
+ {
+  "name": "Q054",
+  "verdict": "wrong",
+  "reason": "A minor to B minor"
+ },
+ {
+  "name": "Q055",
+  "verdict": "wrong",
+  "reason": "Bb is the dominant of Eb minor"
+ },
+ {
+  "name": "Q056",
+  "verdict": "wrong",
+  "reason": "G already before; C follows"
+ },
+ {
+  "name": "Q057",
+  "verdict": "wrong",
+  "reason": "D major follows, no F#7"
+ },
+ {
+  "name": "Q058",
+  "verdict": "wrong",
+  "reason": "goes to C# and F# minor"
+ },
+ {
+  "name": "Q059",
+  "verdict": "wrong",
+  "reason": "Eb major to Eb minor"
+ },
+ {
+  "name": "Q060",
+  "verdict": "wrong",
+  "reason": "Eb major before and after, minor colour only"
+ }
+]

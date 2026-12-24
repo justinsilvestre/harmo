@@ -3,6 +3,7 @@
 mod added;
 mod beat_figure;
 mod given;
+mod key_changes;
 mod key_status;
 mod label_relation;
 mod layer;

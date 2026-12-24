@@ -1,0 +1,302 @@
+[
+ {
+  "name": "Q061",
+  "verdict": "doubtful",
+  "reason": "D only an applied chord and its goal, the dominant of g minor"
+ },
+ {
+  "name": "Q062",
+  "verdict": "wrong",
+  "reason": "music is in D major before and after; no G major established"
+ },
+ {
+  "name": "Q063",
+  "verdict": "doubtful",
+  "reason": "D minor arrives and is confirmed, but the music before has C natural and does not sound like A major"
+ },
+ {
+  "name": "Q064",
+  "verdict": "wrong",
+  "reason": "cadences are in F# minor, not A major"
+ },
+ {
+  "name": "Q065",
+  "verdict": "doubtful",
+  "reason": "A minor is clear, but the opening D minor chords hardly establish F major"
+ },
+ {
+  "name": "Q066",
+  "verdict": "plausible",
+  "reason": "F# appears and G major is confirmed by cadential 6/4 and V"
+ },
+ {
+  "name": "Q067",
+  "verdict": "wrong",
+  "reason": "music is in F major moving to Bb; no C minor"
+ },
+ {
+  "name": "Q068",
+  "verdict": "doubtful",
+  "reason": "F# minor arrives with its dominant, but the music before is D major, not G"
+ },
+ {
+  "name": "Q069",
+  "verdict": "doubtful",
+  "reason": "B minor arrives with its dominant, but the music before is B major then D major, not G"
+ },
+ {
+  "name": "Q070",
+  "verdict": "wrong",
+  "reason": "F chord is plain IV of C; G7 and C follow"
+ },
+ {
+  "name": "Q071",
+  "verdict": "plausible",
+  "reason": "D# and clear cadences in E major"
+ },
+ {
+  "name": "Q072",
+  "verdict": "plausible",
+  "reason": "C and F chords with E natural work well in F major"
+ },
+ {
+  "name": "Q073",
+  "verdict": "wrong",
+  "reason": "cadence is in Gb major with Bb natural, not minor"
+ },
+ {
+  "name": "Q074",
+  "verdict": "doubtful",
+  "reason": "Ab only touched; E natural and C7 lead back to F minor"
+ },
+ {
+  "name": "Q075",
+  "verdict": "doubtful",
+  "reason": "F minor only touched as ii of Eb"
+ },
+ {
+  "name": "Q076",
+  "verdict": "wrong",
+  "reason": "cadence on C and C7 to F; F major, not Bb"
+ },
+ {
+  "name": "Q077",
+  "verdict": "wrong",
+  "reason": "B7 then E7; nothing supports F# minor"
+ },
+ {
+  "name": "Q078",
+  "verdict": "wrong",
+  "reason": "music is already in A major well before"
+ },
+ {
+  "name": "Q079",
+  "verdict": "doubtful",
+  "reason": "D7 suggests G but resolves to E minor and moves to A minor"
+ },
+ {
+  "name": "Q080",
+  "verdict": "wrong",
+  "reason": "F chord is passing, leading to Bb and Ab; no F major"
+ },
+ {
+  "name": "Q081",
+  "verdict": "plausible",
+  "reason": "E natural, C7 and F major repeated cadences after D minor"
+ },
+ {
+  "name": "Q082",
+  "verdict": "doubtful",
+  "reason": "Bb with A natural only as neighbour; Ab returns at once, dominant of Eb"
+ },
+ {
+  "name": "Q083",
+  "verdict": "wrong",
+  "reason": "A major to D minor; C# contradicts C major"
+ },
+ {
+  "name": "Q084",
+  "verdict": "wrong",
+  "reason": "C# major chord resolves to F# minor"
+ },
+ {
+  "name": "Q085",
+  "verdict": "doubtful",
+  "reason": "music is already in D minor, with A only touched"
+ },
+ {
+  "name": "Q086",
+  "verdict": "wrong",
+  "reason": "A7 chord leading to D; no A minor"
+ },
+ {
+  "name": "Q087",
+  "verdict": "wrong",
+  "reason": "B7 leads to E7 and A major; E minor not present"
+ },
+ {
+  "name": "Q088",
+  "verdict": "wrong",
+  "reason": "cadence in G major at that chord"
+ },
+ {
+  "name": "Q089",
+  "verdict": "doubtful",
+  "reason": "return to A minor is right, but the music before is A minor and E minor, not C major"
+ },
+ {
+  "name": "Q090",
+  "verdict": "wrong",
+  "reason": "goal is D minor with F natural, not D major"
+ },
+ {
+  "name": "Q091",
+  "verdict": "doubtful",
+  "reason": "F minor only touched through its leading-tone chord within Eb"
+ },
+ {
+  "name": "Q092",
+  "verdict": "wrong",
+  "reason": "opens in G major; no C major before"
+ },
+ {
+  "name": "Q093",
+  "verdict": "doubtful",
+  "reason": "one applied chord and G minor, then Eb major at once"
+ },
+ {
+  "name": "Q094",
+  "verdict": "doubtful",
+  "reason": "Gb hints at Db but no Db chord or cadence; C7 follows"
+ },
+ {
+  "name": "Q095",
+  "verdict": "doubtful",
+  "reason": "F7 to Bb but Bb turns at once to the dominant of Eb; Eb major before"
+ },
+ {
+  "name": "Q096",
+  "verdict": "wrong",
+  "reason": "B7 resolves to E minor as applied dominant"
+ },
+ {
+  "name": "Q097",
+  "verdict": "wrong",
+  "reason": "B7, E7, C#7 lead to F# minor; no A minor"
+ },
+ {
+  "name": "Q098",
+  "verdict": "doubtful",
+  "reason": "Gb is cadenced, but it began earlier and the music before is Eb minor, not Bbb"
+ },
+ {
+  "name": "Q099",
+  "verdict": "wrong",
+  "reason": "C is only IV of G major, and no A major before"
+ },
+ {
+  "name": "Q100",
+  "verdict": "doubtful",
+  "reason": "major 6/4 arrives, but Eb major is already heard before the diminished chord"
+ },
+ {
+  "name": "Q101",
+  "verdict": "wrong",
+  "reason": "B natural leads to C minor, not Bb"
+ },
+ {
+  "name": "Q102",
+  "verdict": "wrong",
+  "reason": "A7 resolves to D major; no G minor"
+ },
+ {
+  "name": "Q103",
+  "verdict": "plausible",
+  "reason": "C major then C# diminished and A7 cadence in D minor"
+ },
+ {
+  "name": "Q104",
+  "verdict": "wrong",
+  "reason": "Ab major arrival after its own dominant"
+ },
+ {
+  "name": "Q105",
+  "verdict": "wrong",
+  "reason": "passage is in G minor; C chords are minor"
+ },
+ {
+  "name": "Q106",
+  "verdict": "doubtful",
+  "reason": "one D major chord applied to V; F natural and C return"
+ },
+ {
+  "name": "Q107",
+  "verdict": "doubtful",
+  "reason": "C# minor cadence is clear, but E major is hardly established before"
+ },
+ {
+  "name": "Q108",
+  "verdict": "wrong",
+  "reason": "D is the dominant and resolves to G"
+ },
+ {
+  "name": "Q109",
+  "verdict": "plausible",
+  "reason": "C major in bars 3-5 turns to A minor with G#"
+ },
+ {
+  "name": "Q110",
+  "verdict": "wrong",
+  "reason": "A natural and D7 keep G minor; C minor is only iv"
+ },
+ {
+  "name": "Q111",
+  "verdict": "wrong",
+  "reason": "D7 to G; F# contradicts C major"
+ },
+ {
+  "name": "Q112",
+  "verdict": "wrong",
+  "reason": "stays in Eb major with repeated Bb7; no C minor cadence"
+ },
+ {
+  "name": "Q113",
+  "verdict": "doubtful",
+  "reason": "cadence on D follows, but it begins earlier, ends major, and G is minor before"
+ },
+ {
+  "name": "Q114",
+  "verdict": "wrong",
+  "reason": "C# major chord is the dominant of F# minor"
+ },
+ {
+  "name": "Q115",
+  "verdict": "doubtful",
+  "reason": "real cadence in D minor, but brief, and mostly G major before"
+ },
+ {
+  "name": "Q116",
+  "verdict": "doubtful",
+  "reason": "A major cadence is real but brief, and D major, not G, comes before"
+ },
+ {
+  "name": "Q117",
+  "verdict": "wrong",
+  "reason": "passage is in C major throughout"
+ },
+ {
+  "name": "Q118",
+  "verdict": "wrong",
+  "reason": "C major then D minor with its dominant; no A minor"
+ },
+ {
+  "name": "Q119",
+  "verdict": "wrong",
+  "reason": "no Eb major before; B natural leads to C"
+ },
+ {
+  "name": "Q120",
+  "verdict": "plausible",
+  "reason": "C minor in bar 14, then Bb7 and Eb major chords"
+ }
+]

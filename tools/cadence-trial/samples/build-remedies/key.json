@@ -1,0 +1,1336 @@
+[
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+"at": 2349,
+"kind": "PAC",
+"key": "E",
+"name": "Q001",
+"time": 756.5000000000039,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-chaminade-cecile-berceuse",
+"at": 41,
+"kind": "IAC",
+"key": "Eb",
+"name": "Q002",
+"time": 18.0,
+"label": []
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+"at": 958,
+"kind": "IAC",
+"key": "Bb",
+"name": "Q003",
+"time": 333.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+"at": 871,
+"kind": "IAC",
+"key": "C",
+"name": "Q004",
+"time": 564.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+"at": 1958,
+"kind": "PAC",
+"key": "D",
+"name": "Q005",
+"time": 605.9875000000102,
+"label": []
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-beethoven-ludwig-van-op022-1",
+"at": 784,
+"kind": "PAC",
+"key": "F",
+"name": "Q006",
+"time": 263.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+"at": 620,
+"kind": "IAC",
+"key": "Bb",
+"name": "Q007",
+"time": 225.9999999999996,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-3-05",
+"at": 27,
+"kind": "IAC",
+"key": "G",
+"name": "Q008",
+"time": 18.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+"at": 1379,
+"kind": "IAC",
+"key": "B",
+"name": "Q009",
+"time": 825.1666666666673,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-06-unruhiger-schlaf",
+"at": 25,
+"kind": "IAC",
+"key": "f",
+"name": "Q010",
+"time": 6.5,
+"label": []
+},
+{
+"side": "trial",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-2",
+"at": 177,
+"kind": "IAC",
+"key": "Eb",
+"name": "Q011",
+"time": 108.99999999999997,
+"label": []
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k354",
+"at": 2902,
+"kind": "IAC",
+"key": "Eb",
+"name": "Q012",
+"time": 646.9958333333337,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+"at": 1312,
+"kind": "PAC",
+"key": "Eb",
+"name": "Q013",
+"time": 656.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+"at": 321,
+"kind": "IAC",
+"key": "c",
+"name": "Q014",
+"time": 93.00000000000001,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-3-07",
+"at": 448,
+"kind": "IAC",
+"key": "Bb",
+"name": "Q015",
+"time": 358.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-13",
+"at": 121,
+"kind": "IAC",
+"key": "d#",
+"name": "Q016",
+"time": 30.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+"at": 1767,
+"kind": "IAC",
+"key": "E",
+"name": "Q017",
+"time": 588.0000000000039,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-3",
+"at": 65,
+"kind": "IAC",
+"key": "C",
+"name": "Q018",
+"time": 20.0,
+"label": [
+"HC"
+]
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+"at": 99,
+"kind": "PAC",
+"key": "Bb",
+"name": "Q019",
+"time": 64.5,
+"label": []
+},
+{
+"side": "trial",
+"piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-11",
+"at": 276,
+"kind": "IAC",
+"key": "g",
+"name": "Q020",
+"time": 69.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op130-1",
+"at": 2278,
+"kind": "PAC",
+"key": "Bb",
+"name": "Q021",
+"time": 906.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-beethoven-ludwig-van-op090-1",
+"at": 600,
+"kind": "IAC",
+"key": "F",
+"name": "Q022",
+"time": 349.00000000000006,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-1",
+"at": 725,
+"kind": "IAC",
+"key": "F",
+"name": "Q023",
+"time": 276.0000000000001,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+"at": 2168,
+"kind": "PAC",
+"key": "C",
+"name": "Q024",
+"time": 955.000000000007,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-haydn-franz-joseph-op20-no6-1",
+"at": 404,
+"kind": "IAC",
+"key": "A",
+"name": "Q025",
+"time": 159.0,
+"label": []
+},
+{
+"side": "trial",
+"piece": "early-choral-bach-johann-sebastian-chorales-271",
+"at": 49,
+"kind": "IAC",
+"key": "a",
+"name": "Q026",
+"time": 27.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+"at": 913,
+"kind": "PAC",
+"key": "A",
+"name": "Q027",
+"time": 286.5000000000007,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-beethoven-ludwig-van-op135-3",
+"at": 405,
+"kind": "PAC",
+"key": "Db",
+"name": "Q028",
+"time": 154.5,
+"label": []
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+"at": 2207,
+"kind": "IAC",
+"key": "D",
+"name": "Q029",
+"time": 653.9958333333302,
+"label": [
+null
+]
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+"at": 1751,
+"kind": "IAC",
+"key": "c",
+"name": "Q030",
+"time": 414.01250000000005,
+"label": []
+},
+{
+"side": "trial",
+"piece": "early-choral-bach-johann-sebastian-chorales-246",
+"at": 79,
+"kind": "IAC",
+"key": "G",
+"name": "Q031",
+"time": 39.0,
+"label": [
+null
+]
+},
+{
+"side": "remedy",
+"piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+"at": 487,
+"kind": "IAC",
+"key": "c",
+"name": "Q032",
+"time": 147.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k354",
+"at": 2309,
+"kind": "PAC",
+"key": "Eb",
+"name": "Q033",
+"time": 481.99999999999795,
+"label": []
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+"at": 299,
+"kind": "PAC",
+"key": "A",
+"name": "Q034",
+"time": 114.0,
+"label": [
+"HC"
+]
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op059-no3-1",
+"at": 2247,
+"kind": "PAC",
+"key": "C",
+"name": "Q035",
+"time": 1007.000000000003,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-5-morgenstandchen",
+"at": 332,
+"kind": "IAC",
+"key": "E",
+"name": "Q036",
+"time": 96.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-06-in-der-ferne",
+"at": 321,
+"kind": "IAC",
+"key": "b",
+"name": "Q037",
+"time": 221.66666666666742,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-bach-johann-sebastian-chorales-086",
+"at": 13,
+"kind": "PAC",
+"key": "A",
+"name": "Q038",
+"time": 7.0,
+"label": [
+null
+]
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+"at": 1927,
+"kind": "IAC",
+"key": "C",
+"name": "Q039",
+"time": 653.499999999998,
+"label": [
+null
+]
+},
+{
+"side": "trial",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+"at": 1001,
+"kind": "IAC",
+"key": "F",
+"name": "Q040",
+"time": 251.00000000000128,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-haydn-franz-joseph-op20-no3-3",
+"at": 1111,
+"kind": "IAC",
+"key": "G",
+"name": "Q041",
+"time": 336.0000000000005,
+"label": []
+},
+{
+"side": "trial",
+"piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+"at": 310,
+"kind": "IAC",
+"key": "e",
+"name": "Q042",
+"time": 99.25,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k353",
+"at": 350,
+"kind": "IAC",
+"key": "Eb",
+"name": "Q043",
+"time": 112.50000000000011,
+"label": []
+},
+{
+"side": "trial",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+"at": 278,
+"kind": "IAC",
+"key": "A",
+"name": "Q044",
+"time": 88.00000000000001,
+"label": []
+},
+{
+"side": "trial",
+"piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+"at": 1060,
+"kind": "IAC",
+"key": "a",
+"name": "Q045",
+"time": 568.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-19",
+"at": 371,
+"kind": "PAC",
+"key": "A",
+"name": "Q046",
+"time": 94.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-5-04",
+"at": 107,
+"kind": "IAC",
+"key": "C",
+"name": "Q047",
+"time": 112.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-1",
+"at": 1097,
+"kind": "IAC",
+"key": "G",
+"name": "Q048",
+"time": 364.00000000000006,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+"at": 268,
+"kind": "IAC",
+"key": "A",
+"name": "Q049",
+"time": 145.5,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-haydn-franz-joseph-op20-no1-1",
+"at": 148,
+"kind": "IAC",
+"key": "Bb",
+"name": "Q050",
+"time": 56.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-07-auf-dem-flusse",
+"at": 26,
+"kind": "PAC",
+"key": "e",
+"name": "Q051",
+"time": 12.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k354",
+"at": 2257,
+"kind": "IAC",
+"key": "Eb",
+"name": "Q052",
+"time": 472.99999999999795,
+"label": [
+null
+]
+},
+{
+"side": "remedy",
+"piece": "quartets-haydn-franz-joseph-op20-no1-1",
+"at": 1123,
+"kind": "PAC",
+"key": "Eb",
+"name": "Q053",
+"time": 408.0000000000001,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-1",
+"at": 304,
+"kind": "IAC",
+"key": "D",
+"name": "Q054",
+"time": 112.0,
+"label": [
+"PAC"
+]
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-2",
+"at": 46,
+"kind": "PAC",
+"key": "A",
+"name": "Q055",
+"time": 24.0,
+"label": [
+"HC"
+]
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-16-letzte-hoffnung",
+"at": 37,
+"kind": "IAC",
+"key": "eb",
+"name": "Q056",
+"time": 18.5,
+"label": []
+},
+{
+"side": "trial",
+"piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-11-ein-jungling-liebt-ein-madchen",
+"at": 74,
+"kind": "IAC",
+"key": "Bb",
+"name": "Q057",
+"time": 34.5,
+"label": []
+},
+{
+"side": "trial",
+"piece": "quartets-beethoven-ludwig-van-op018-no5-3",
+"at": 1128,
+"kind": "IAC",
+"key": "G",
+"name": "Q058",
+"time": 247.50000000000088,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op132-2",
+"at": 202,
+"kind": "PAC",
+"key": "C",
+"name": "Q059",
+"time": 143.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+"at": 224,
+"kind": "PAC",
+"key": "c",
+"name": "Q060",
+"time": 69.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+"at": 1937,
+"kind": "IAC",
+"key": "Eb",
+"name": "Q061",
+"time": 930.0041666666665,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-beethoven-ludwig-van-op018-no4-1",
+"at": 285,
+"kind": "PAC",
+"key": "c",
+"name": "Q062",
+"time": 157.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-bach-johann-sebastian-chorales-132",
+"at": 177,
+"kind": "PAC",
+"key": "d",
+"name": "Q063",
+"time": 84.0,
+"label": [
+null
+]
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+"at": 1998,
+"kind": "PAC",
+"key": "b",
+"name": "Q064",
+"time": 617.9875000000102,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-beethoven-ludwig-van-op132-1",
+"at": 145,
+"kind": "IAC",
+"key": "a",
+"name": "Q065",
+"time": 100.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-haydn-franz-joseph-op20-no3-1",
+"at": 434,
+"kind": "PAC",
+"key": "g",
+"name": "Q066",
+"time": 188.49999999999997,
+"label": []
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k457-1",
+"at": 899,
+"kind": "PAC",
+"key": "c",
+"name": "Q067",
+"time": 467.9999999999983,
+"label": [
+"PAC"
+]
+},
+{
+"side": "remedy",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-3-18",
+"at": 24,
+"kind": "IAC",
+"key": "g",
+"name": "Q068",
+"time": 18.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-09-das-ist-ein-floten-und-geigen",
+"at": 92,
+"kind": "IAC",
+"key": "F",
+"name": "Q069",
+"time": 23.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-07-auf-dem-flusse",
+"at": 12,
+"kind": "PAC",
+"key": "e",
+"name": "Q070",
+"time": 6.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01",
+"at": 320,
+"kind": "IAC",
+"key": "F",
+"name": "Q071",
+"time": 80.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op132-5",
+"at": 1569,
+"kind": "IAC",
+"key": "A",
+"name": "Q072",
+"time": 897.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+"at": 2109,
+"kind": "PAC",
+"key": "C",
+"name": "Q073",
+"time": 701.499999999998,
+"label": [
+null
+]
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+"at": 1337,
+"kind": "PAC",
+"key": "F",
+"name": "Q074",
+"time": 585.0000000000023,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-02",
+"at": 140,
+"kind": "IAC",
+"key": "G",
+"name": "Q075",
+"time": 140.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op132-1",
+"at": 602,
+"kind": "IAC",
+"key": "F",
+"name": "Q076",
+"time": 256.0000000000006,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+"at": 921,
+"kind": "PAC",
+"key": "D",
+"name": "Q077",
+"time": 337.9999999999999,
+"label": [
+"PAC"
+]
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+"at": 277,
+"kind": "IAC",
+"key": "B",
+"name": "Q078",
+"time": 164.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+"at": 2644,
+"kind": "IAC",
+"key": "C",
+"name": "Q079",
+"time": 818.9999999999986,
+"label": []
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+"at": 692,
+"kind": "IAC",
+"key": "G",
+"name": "Q080",
+"time": 396.49999999999994,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+"at": 798,
+"kind": "PAC",
+"key": "A",
+"name": "Q081",
+"time": 301.9999999999999,
+"label": [
+"PAC"
+]
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-white-maude-valerie-3-little-songs-1-when-the-swallows-homeward-fly",
+"at": 6,
+"kind": "IAC",
+"key": "Bb",
+"name": "Q082",
+"time": 4.5,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-2",
+"at": 421,
+"kind": "IAC",
+"key": "e",
+"name": "Q083",
+"time": 197.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "keyboard-other-chopin-frederic-etudes-op-10-1",
+"at": 688,
+"kind": "IAC",
+"key": "C",
+"name": "Q084",
+"time": 172.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-07-auf-dem-flusse",
+"at": 74,
+"kind": "PAC",
+"key": "e",
+"name": "Q085",
+"time": 30.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-kinkel-johanna-6-lieder-op-10-1-nachgefuhl",
+"at": 34,
+"kind": "IAC",
+"key": "E",
+"name": "Q086",
+"time": 16.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+"at": 1740,
+"kind": "PAC",
+"key": "A",
+"name": "Q087",
+"time": 517.4875000000104,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k353",
+"at": 1956,
+"kind": "IAC",
+"key": "Eb",
+"name": "Q088",
+"time": 497.5000000000027,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-bach-johann-sebastian-chorales-013",
+"at": 77,
+"kind": "IAC",
+"key": "d",
+"name": "Q089",
+"time": 45.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+"at": 632,
+"kind": "PAC",
+"key": "Bb",
+"name": "Q090",
+"time": 330.0020833333335,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+"at": 696,
+"kind": "PAC",
+"key": "D",
+"name": "Q091",
+"time": 213.0,
+"label": [
+null
+]
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied",
+"at": 216,
+"kind": "PAC",
+"key": "Eb",
+"name": "Q092",
+"time": 108.0,
+"label": []
+},
+{
+"side": "trial",
+"piece": "quartets-beethoven-ludwig-van-op059-no3-2",
+"at": 416,
+"kind": "IAC",
+"key": "f",
+"name": "Q093",
+"time": 198.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+"at": 397,
+"kind": "IAC",
+"key": "f",
+"name": "Q094",
+"time": 164.5,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+"at": 1834,
+"kind": "PAC",
+"key": "g",
+"name": "Q095",
+"time": 548.000000000006,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-5-bergeslust",
+"at": 114,
+"kind": "IAC",
+"key": "A",
+"name": "Q096",
+"time": 57.5,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-1",
+"at": 77,
+"kind": "IAC",
+"key": "F",
+"name": "Q097",
+"time": 30.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-09-das-ist-ein-floten-und-geigen",
+"at": 296,
+"kind": "IAC",
+"key": "F",
+"name": "Q098",
+"time": 74.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-2-o-lass-mich-dein-gedenken",
+"at": 218,
+"kind": "IAC",
+"key": "A",
+"name": "Q099",
+"time": 72.00000000000014,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-beethoven-ludwig-van-op010-no2-1",
+"at": 1701,
+"kind": "PAC",
+"key": "f",
+"name": "Q100",
+"time": 396.50000000000045,
+"label": [
+"PAC"
+]
+},
+{
+"side": "trial",
+"piece": "quartets-beethoven-ludwig-van-op132-1",
+"at": 2037,
+"kind": "IAC",
+"key": "a",
+"name": "Q101",
+"time": 956.0000000000049,
+"label": []
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op095-4",
+"at": 1174,
+"kind": "PAC",
+"key": "F",
+"name": "Q102",
+"time": 405.5,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-beethoven-ludwig-van-op010-no2-1",
+"at": 1701,
+"kind": "PAC",
+"key": "F",
+"name": "Q103",
+"time": 396.50000000000045,
+"label": [
+"PAC"
+]
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+"at": 1178,
+"kind": "PAC",
+"key": "D",
+"name": "Q104",
+"time": 344.9999999999974,
+"label": [
+null
+]
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-09-das-ist-ein-floten-und-geigen",
+"at": 392,
+"kind": "IAC",
+"key": "Bb",
+"name": "Q105",
+"time": 98.0,
+"label": []
+},
+{
+"side": "trial",
+"piece": "early-choral-bach-johann-sebastian-chorales-128",
+"at": 24,
+"kind": "IAC",
+"key": "D",
+"name": "Q106",
+"time": 14.0,
+"label": [
+null
+]
+},
+{
+"side": "remedy",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-11",
+"at": 46,
+"kind": "IAC",
+"key": "C",
+"name": "Q107",
+"time": 34.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+"at": 1669,
+"kind": "IAC",
+"key": "D",
+"name": "Q108",
+"time": 577.9999999999997,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-2",
+"at": 381,
+"kind": "PAC",
+"key": "A",
+"name": "Q109",
+"time": 177.0,
+"label": [
+"PAC"
+]
+},
+{
+"side": "remedy",
+"piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-5-bergeslust",
+"at": 247,
+"kind": "PAC",
+"key": "A",
+"name": "Q110",
+"time": 123.5,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-beethoven-ludwig-van-op018-no3-1",
+"at": 523,
+"kind": "PAC",
+"key": "D",
+"name": "Q111",
+"time": 330.0000000000006,
+"label": []
+},
+{
+"side": "lone",
+"piece": "quartets-haydn-franz-joseph-op20-no6-3",
+"at": 114,
+"kind": "PAC",
+"key": "A",
+"name": "Q112",
+"time": 96.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+"at": 648,
+"kind": "IAC",
+"key": "D",
+"name": "Q113",
+"time": 201.0,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-4-04",
+"at": 166,
+"kind": "IAC",
+"key": "F",
+"name": "Q114",
+"time": 162.0,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "quartets-haydn-franz-joseph-op20-no2-4",
+"at": 50,
+"kind": "IAC",
+"key": "G",
+"name": "Q115",
+"time": 21.0,
+"label": []
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+"at": 1090,
+"kind": "PAC",
+"key": "Bb",
+"name": "Q116",
+"time": 378.0,
+"label": [
+"PAC"
+]
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+"at": 987,
+"kind": "PAC",
+"key": "d",
+"name": "Q117",
+"time": 205.50000000000284,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-schubert-franz-das-rosenband-d-280",
+"at": 131,
+"kind": "PAC",
+"key": "Db",
+"name": "Q118",
+"time": 97.0,
+"label": []
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+"at": 2509,
+"kind": "PAC",
+"key": "A",
+"name": "Q119",
+"time": 906.0000000000003,
+"label": []
+},
+{
+"side": "kept",
+"piece": "early-choral-monteverdi-claudio-madrigals-book-3-04",
+"at": 238,
+"kind": "IAC",
+"key": "C",
+"name": "Q120",
+"time": 238.0,
+"label": []
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-3",
+"at": 419,
+"kind": "PAC",
+"key": "Eb",
+"name": "Q121",
+"time": 176.5,
+"label": []
+},
+{
+"side": "trial",
+"piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+"at": 787,
+"kind": "IAC",
+"key": "G",
+"name": "Q122",
+"time": 508.0,
+"label": []
+},
+{
+"side": "lone",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-1",
+"at": 745,
+"kind": "PAC",
+"key": "c",
+"name": "Q123",
+"time": 324.0,
+"label": []
+},
+{
+"side": "kept",
+"piece": "variations-and-grounds-beethoven-ludwig-van-woo-71",
+"at": 193,
+"kind": "IAC",
+"key": "A",
+"name": "Q124",
+"time": 66.00000000000001,
+"label": [
+null
+]
+},
+{
+"side": "kept",
+"piece": "quartets-beethoven-ludwig-van-op131-4",
+"at": 815,
+"kind": "IAC",
+"key": "A",
+"name": "Q125",
+"time": 304.00000000000034,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+"at": 2745,
+"kind": "IAC",
+"key": "g",
+"name": "Q126",
+"time": 956.0020833333306,
+"label": []
+},
+{
+"side": "kept",
+"piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-05-ich-will-meine-seele-tauchen",
+"at": 177,
+"kind": "IAC",
+"key": "b",
+"name": "Q127",
+"time": 22.25,
+"label": []
+},
+{
+"side": "remedy",
+"piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+"at": 16,
+"kind": "IAC",
+"key": "Bb",
+"name": "Q128",
+"time": 10.0,
+"label": []
+}
+]

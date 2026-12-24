@@ -17,7 +17,7 @@ use harmo::offers::layer::heard::layer_offers_of_whole;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::closure::{OfferedHearing, hear_offered};
 use harmo::offers::offered::holders::offered_given_at;
-use harmo::offers::offered::key_changes::{OfferedKeyChange, offered_key_changes};
+use harmo::offers::offered::key_changes::{Turn, turns};
 use harmo::offers::order::tied_groups;
 use harmo::theory::label::Label;
 
@@ -54,8 +54,8 @@ pub struct PointOffers {
     pub chord_verdicts: Vec<Vec<OfferedVerdict>>,
     /// The cadences and phrase endings that the readings offered hear, or nothing where they are not measured.
     pub hearings: Vec<Vec<OfferedHearing>>,
-    /// The key changes that they hear, or nothing where they are not measured.
-    pub key_changes: Vec<OfferedKeyChange>,
+    /// The turns to another key that they hear, in order, or nothing where they are not measured.
+    pub turns: Vec<Turn>,
 }
 
 impl SliceOffers {
@@ -88,7 +88,7 @@ impl SliceOffers {
                 if config.measure_cadences {
                     let heard = Heard::at(analysis, slices, at, point.lag(&config.offers));
                     let heard = heard.with_bars(&piece.measures);
-                    judged.key_changes.extend(offered_key_changes(std::iter::once(heard), &config.offers));
+                    judged.turns.extend(turns(&heard, &config.offers));
                     judged.hearings.extend(hear_offered(std::iter::once(heard), &config.offers));
                 }
             }

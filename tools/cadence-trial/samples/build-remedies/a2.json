@@ -1,0 +1,322 @@
+[
+ {
+  "name": "Q065",
+  "verdict": "plausible",
+  "reason": "V7 on E to i, D-C resolves to the third, line closes"
+ },
+ {
+  "name": "Q066",
+  "verdict": "doubtful",
+  "reason": "last dominant has C in the bass and breaks off; G starts a new theme after a silence"
+ },
+ {
+  "name": "Q067",
+  "verdict": "plausible",
+  "reason": "iv, cadential six-four, V7, melody closes on C though the bass drops out"
+ },
+ {
+  "name": "Q068",
+  "verdict": "plausible",
+  "reason": "long D bass to G as the first statement closes and the theme restarts; dominant lacks F#"
+ },
+ {
+  "name": "Q069",
+  "verdict": "plausible",
+  "reason": "V7 in root position to I with A on top, group closes"
+ },
+ {
+  "name": "Q070",
+  "verdict": "doubtful",
+  "reason": "bass V-i closes the introduction, but no melody and the upper voice goes to G"
+ },
+ {
+  "name": "Q071",
+  "verdict": "wrong",
+  "reason": "F arrives as a major seventh chord inside a continuing pattern, no close"
+ },
+ {
+  "name": "Q072",
+  "verdict": "doubtful",
+  "reason": "dominant bar begins on E but the bass walks up through G# into the tonic; music runs on"
+ },
+ {
+  "name": "Q073",
+  "verdict": "plausible",
+  "reason": "clear six-four, V7 trill figure, I with C on top"
+ },
+ {
+  "name": "Q074",
+  "verdict": "doubtful",
+  "reason": "unaccompanied melody E-F closes, but no dominant bass sounds"
+ },
+ {
+  "name": "Q075",
+  "verdict": "plausible",
+  "reason": "IV I6 V I with B on top, unit then sequenced"
+ },
+ {
+  "name": "Q076",
+  "verdict": "wrong",
+  "reason": "dominant is in first inversion, line runs on"
+ },
+ {
+  "name": "Q077",
+  "verdict": "plausible",
+  "reason": "IV V7 I with D on top, clear close"
+ },
+ {
+  "name": "Q078",
+  "verdict": "plausible",
+  "reason": "ii6 V7 I with E-D# resolving to the third"
+ },
+ {
+  "name": "Q079",
+  "verdict": "doubtful",
+  "reason": "bass reaches B before C; the real close is a bar later"
+ },
+ {
+  "name": "Q080",
+  "verdict": "plausible",
+  "reason": "six-four, V7, I with B on top"
+ },
+ {
+  "name": "Q081",
+  "verdict": "plausible",
+  "reason": "IV V7 I with A on top, clear close"
+ },
+ {
+  "name": "Q082",
+  "verdict": "plausible",
+  "reason": "ii65 V7 I with D on top closes the opening idea"
+ },
+ {
+  "name": "Q083",
+  "verdict": "wrong",
+  "reason": "tonic is only a six-four over the B pedal"
+ },
+ {
+  "name": "Q084",
+  "verdict": "doubtful",
+  "reason": "root-position V7-I, but inside a running fifths sequence"
+ },
+ {
+  "name": "Q085",
+  "verdict": "doubtful",
+  "reason": "V-i with E on top, but the E restarts the idea rather than ending it"
+ },
+ {
+  "name": "Q086",
+  "verdict": "plausible",
+  "reason": "long V7 falls to root-position I with G# on top"
+ },
+ {
+  "name": "Q087",
+  "verdict": "doubtful",
+  "reason": "V7-I arrives, but the melody goes on to C#, not A"
+ },
+ {
+  "name": "Q088",
+  "verdict": "plausible",
+  "reason": "V7-I with G on top closes the two-bar idea"
+ },
+ {
+  "name": "Q089",
+  "verdict": "doubtful",
+  "reason": "V-i in passing, the phrase goes on to its fermata"
+ },
+ {
+  "name": "Q090",
+  "verdict": "plausible",
+  "reason": "six-four, V7, I with Bb on top"
+ },
+ {
+  "name": "Q091",
+  "verdict": "plausible",
+  "reason": "IV V7 I with D on top, clear close"
+ },
+ {
+  "name": "Q092",
+  "verdict": "plausible",
+  "reason": "long V7, melody G-F-Eb over the tonic bass"
+ },
+ {
+  "name": "Q093",
+  "verdict": "plausible",
+  "reason": "V7-i with Ab on top ends the passage"
+ },
+ {
+  "name": "Q094",
+  "verdict": "wrong",
+  "reason": "the tonic arrives with A natural: major, not minor"
+ },
+ {
+  "name": "Q095",
+  "verdict": "doubtful",
+  "reason": "V-i arrives, but the upper voice resolves C-Bb, not to G"
+ },
+ {
+  "name": "Q096",
+  "verdict": "doubtful",
+  "reason": "mostly V65 to I early in the phrase, E only on the last beat"
+ },
+ {
+  "name": "Q097",
+  "verdict": "doubtful",
+  "reason": "V turns to first inversion before I; the phrase restarts to cadence later"
+ },
+ {
+  "name": "Q098",
+  "verdict": "plausible",
+  "reason": "V7 in root position to I with A on top, group closes"
+ },
+ {
+  "name": "Q099",
+  "verdict": "plausible",
+  "reason": "six-four, V7, I with C# on top"
+ },
+ {
+  "name": "Q100",
+  "verdict": "wrong",
+  "reason": "the tonic arrives with A natural: major, not minor"
+ },
+ {
+  "name": "Q101",
+  "verdict": "plausible",
+  "reason": "V7-i with D-C resolving over the root, repeated close"
+ },
+ {
+  "name": "Q102",
+  "verdict": "plausible",
+  "reason": "V7-I with E-F in the melody"
+ },
+ {
+  "name": "Q103",
+  "verdict": "plausible",
+  "reason": "six-four, V, I with F on top near the end of the piece"
+ },
+ {
+  "name": "Q104",
+  "verdict": "plausible",
+  "reason": "IV V I with D on top, clear close"
+ },
+ {
+  "name": "Q105",
+  "verdict": "plausible",
+  "reason": "V7 in root position to I with D on top, group closes"
+ },
+ {
+  "name": "Q106",
+  "verdict": "plausible",
+  "reason": "V-I at the end of the chorale phrase with F# on top"
+ },
+ {
+  "name": "Q107",
+  "verdict": "doubtful",
+  "reason": "V-I alternation in a running pattern, C on top with A, no close"
+ },
+ {
+  "name": "Q108",
+  "verdict": "doubtful",
+  "reason": "V7-I with G-F#, but in running alternation; the close comes two bars later"
+ },
+ {
+  "name": "Q109",
+  "verdict": "plausible",
+  "reason": "six-four, V, I with A on top"
+ },
+ {
+  "name": "Q110",
+  "verdict": "plausible",
+  "reason": "ii V7 I on A as the theme returns"
+ },
+ {
+  "name": "Q111",
+  "verdict": "wrong",
+  "reason": "bass C#-D under a B minor seventh type chord, no root-position V-I"
+ },
+ {
+  "name": "Q112",
+  "verdict": "doubtful",
+  "reason": "phrase stops on V7 with a rest; the lone A begins the next phrase"
+ },
+ {
+  "name": "Q113",
+  "verdict": "plausible",
+  "reason": "IV V7 I with G-F# on top"
+ },
+ {
+  "name": "Q114",
+  "verdict": "plausible",
+  "reason": "V-I with A on top closes the phrase"
+ },
+ {
+  "name": "Q115",
+  "verdict": "plausible",
+  "reason": "six-four, V, I with B on top as the bass theme enters"
+ },
+ {
+  "name": "Q116",
+  "verdict": "plausible",
+  "reason": "six-four, V7, I; the upper line breaks off on the leading note"
+ },
+ {
+  "name": "Q117",
+  "verdict": "plausible",
+  "reason": "six-four, V7, i with D following on top"
+ },
+ {
+  "name": "Q118",
+  "verdict": "doubtful",
+  "reason": "V7-I of Db in passing, the line moves straight on"
+ },
+ {
+  "name": "Q119",
+  "verdict": "plausible",
+  "reason": "root-position V7, melody runs down through G# to A, tonic chord follows"
+ },
+ {
+  "name": "Q120",
+  "verdict": "doubtful",
+  "reason": "bass passes G-A-B-C, the melody continues to V"
+ },
+ {
+  "name": "Q121",
+  "verdict": "doubtful",
+  "reason": "unaccompanied V7 line leads into the theme on Eb; no bass"
+ },
+ {
+  "name": "Q122",
+  "verdict": "wrong",
+  "reason": "G arrives as a dominant seventh leading to C"
+ },
+ {
+  "name": "Q123",
+  "verdict": "doubtful",
+  "reason": "melody closes on C, but dominant bass has climbed to D and no tonic bass sounds"
+ },
+ {
+  "name": "Q124",
+  "verdict": "plausible",
+  "reason": "six-four, V, I with C# following on top, end of the sequence"
+ },
+ {
+  "name": "Q125",
+  "verdict": "plausible",
+  "reason": "V7-I with D-C# suspension resolving"
+ },
+ {
+  "name": "Q126",
+  "verdict": "wrong",
+  "reason": "tonic is only a six-four over the D pedal"
+ },
+ {
+  "name": "Q127",
+  "verdict": "plausible",
+  "reason": "iiø V7 i with D on top closes a two-bar unit"
+ },
+ {
+  "name": "Q128",
+  "verdict": "doubtful",
+  "reason": "opening idea closes, but the bass walks up through A to Bb"
+ }
+]

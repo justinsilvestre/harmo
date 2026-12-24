@@ -3,10 +3,12 @@
 
 pub mod held;
 
-use crate::engine::path::{SegmentReading, settled_segments};
+use crate::engine::path::{SegmentReading, segments_of, settled_segments};
+use crate::offers::offered::key_changes::{OfferedKeyChange, Turn, joined};
+use crate::output::analysis::Status;
 use crate::output::cadences::CadenceContext;
-use crate::output::offered::events::{OfferedEvent, offered_events};
-use crate::output::offered::moments::{HeardThere, OfferedMoment};
+use crate::output::offered::events::OfferedEvent;
+use crate::output::offered::moments::OfferedMoment;
 use crate::output::phrases::PlaceOutput;
 use crate::readers::Finding;
 use crate::readers::modulation::trace::{chord_name, figure_in, trace_key_change};
@@ -23,8 +25,8 @@ pub struct KeyChangesOutput {
     pub top: Vec<KeyChangeOutput>,
     /// Every key change that the reading held after some slice has, with the moments at which it is held.
     pub held: Vec<HeldKeyChangeOutput>,
-    /// The key changes that the readings offered where a new key begins hear, judged two bars on.
-    pub offered: Vec<OfferedEvent<KeyChangeReading>>,
+    /// The key changes that the readings offered hear, each once, judged two bars on.
+    pub offered: Vec<OfferedEvent<OfferedKeyChangeOutput>>,
 }
 
 #[derive(Serialize)]
@@ -39,6 +41,15 @@ pub struct KeyChangeOutput {
     /// The first slice after which the reading held has this key change:
     /// for a change with a pivot chord, the moment the listener first hears the chord as that pivot.
     pub heard: Option<PlaceOutput>,
+}
+
+/// A key change offered. `change` is as the history that hears it first has it; others may hear the new key begin later.
+#[derive(Serialize, Clone, PartialEq, Debug)]
+pub struct OfferedKeyChangeOutput {
+    #[serde(flatten)]
+    pub change: KeyChangeReading,
+    /// The last place where the new key may begin.
+    pub until: PlaceOutput,
 }
 
 /// A key change as one reading has it.
@@ -103,10 +114,50 @@ pub fn key_changes_output(context: &CadenceContext, offered: &[OfferedMoment]) -
             }
         })
         .collect();
-    let heard_there = |_: &OfferedMoment, reading: &HeardThere| reading.key_changes.clone();
-    let is_top = |change: &KeyChangeReading| top.iter().any(|other| other.change.is_same_passage(change));
-    let offered = offered_events(offered, heard_there, is_top, |a, b| a == b);
+    let offered = offered_output(context, offered, &top);
     KeyChangesOutput { top, held, offered }
+}
+
+/// Describes the key changes that the turns heard at the moments make (`offered::key_changes`). One is open to interpretation
+/// where it may begin at several places, or where some reading offered at the first does not hear it.
+fn offered_output(
+    context: &CadenceContext,
+    moments: &[OfferedMoment],
+    top: &[KeyChangeOutput],
+) -> Vec<OfferedEvent<OfferedKeyChangeOutput>> {
+    let turns = moments.iter().flat_map(|moment| moment.turns.iter().cloned()).collect();
+    let describe = |offered: OfferedKeyChange| {
+        let (moment, until) = (&moments[offered.first], moments[offered.last].at.clone());
+        let turn = &offered.turn;
+        let is_heard_by_all = turn.hearers.len() == moment.readings.len() && offered.first == offered.last;
+        let change = turn_reading(context, turn);
+        let is_top = |other: &KeyChangeOutput| {
+            (&other.change.from, &other.change.to) == (&change.from, &change.to)
+                && (change.time..=until.time).contains(&other.change.time)
+        };
+        OfferedEvent {
+            in_top: top.iter().any(is_top),
+            heard_by: turn.hearers.iter().map(|&place| moment.readings[place].hearer.clone()).collect(),
+            heard: moment.heard.clone(),
+            status: if is_heard_by_all { Status::Determined } else { Status::Interpretive },
+            event: OfferedKeyChangeOutput { change, until },
+        }
+    };
+    joined(turns).into_iter().map(describe).collect()
+}
+
+/// Describes a turn to another key by the last chord in the old key and the first in the new one.
+fn turn_reading(context: &CadenceContext, turn: &Turn) -> KeyChangeReading {
+    let (before, first) = turn.through;
+    let last_segment = |hypothesis| {
+        let segments = segments_of(context.analysis, context.slices, hypothesis);
+        segments.into_iter().last().expect("a hypothesis has a chord")
+    };
+    let mut segments = [last_segment(before), last_segment(first)];
+    // A chord named anew as the new key comes in goes on from before: the new key begins with the moment.
+    segments[1].start = context.slices[turn.at].start;
+    let chords = segments.each_ref().map(|segment| segment.label);
+    key_change_reading(&context.score.measures, &segments, &key_changes(&chords)[0])
 }
 
 /// Lists the key changes of a reading, given as its segments.

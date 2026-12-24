@@ -1,0 +1,1 @@
+Set before judging: for PAC and for IAC, those added by the remedies (read the melody, the figures, imperfect arrivals under an earlier bass) are judged wrong at most 10 points more often than the kept (offered by main too). The lone ones (a held lone bass) are kept only if no more than 10 points above the kept PACs.

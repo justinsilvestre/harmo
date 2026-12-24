@@ -48,19 +48,19 @@ pub fn count_key_changes(
     };
     let is_match = |change: &OfferedKeyChange, &(time, from, to): &Change| {
         let (first, last) = span(change);
-        (change.from, change.to) == (from, to) && (first..=last).contains(&time)
+        (change.turn.from, change.turn.to) == (from, to) && (first..=last).contains(&time)
     };
     let labels = analyses.first().map_or(vec![], |labels| changes_of(labels));
     let every: Vec<Change> = analyses.iter().flat_map(|labels| changes_of(labels)).collect();
     let covered = |&(_, from, to): &Change| {
-        let alike = offered.iter().filter(|change| (change.from, change.to) == (from, to));
+        let alike = offered.iter().filter(|change| (change.turn.from, change.turn.to) == (from, to));
         covered(alike.map(span).map(|(first, last)| (first.max(0.0), last.min(end))).collect()) / end
     };
     let is_matched = |change: &&OfferedKeyChange| every.iter().any(|label| is_match(change, label));
     let is_tonicized = |change: &&OfferedKeyChange| {
         let (first, last) = span(change);
         let frames = frame(first)..=frame(last);
-        let turns = |label: &Label| label.key == change.from && label.tonicized == Some(change.to);
+        let turns = |label: &Label| label.key == change.turn.from && label.tonicized == Some(change.turn.to);
         analyses.iter().any(|labels| {
             frames.clone().any(|f| labels.get(f).is_some_and(|l| l.as_ref().is_some_and(turns)))
         })

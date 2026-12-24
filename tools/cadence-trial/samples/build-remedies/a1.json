@@ -1,0 +1,322 @@
+[
+ {
+  "name": "Q001",
+  "verdict": "doubtful",
+  "reason": "V arpeggio, then a silent bar; the bare low E sounds like a new start more than a close"
+ },
+ {
+  "name": "Q002",
+  "verdict": "plausible",
+  "reason": "V7 to root tonic at end of eight-bar phrase, G on top"
+ },
+ {
+  "name": "Q003",
+  "verdict": "doubtful",
+  "reason": "tonic after long dominant run, but it opens the theme rather than closing"
+ },
+ {
+  "name": "Q004",
+  "verdict": "plausible",
+  "reason": "strong V7 to I in root position, E on top"
+ },
+ {
+  "name": "Q005",
+  "verdict": "plausible",
+  "reason": "A dominant to D with D on top, closes the group"
+ },
+ {
+  "name": "Q006",
+  "verdict": "plausible",
+  "reason": "V7-I with F on top after the tonic arrival, closing gesture"
+ },
+ {
+  "name": "Q007",
+  "verdict": "doubtful",
+  "reason": "bass walks F-G-A to Bb, so dominant is inverted at the end; weak-beat close"
+ },
+ {
+  "name": "Q008",
+  "verdict": "plausible",
+  "reason": "suspended V resolves, V7 to root G"
+ },
+ {
+  "name": "Q009",
+  "verdict": "wrong",
+  "reason": "tonic stands over F#, no root-position arrival"
+ },
+ {
+  "name": "Q010",
+  "verdict": "doubtful",
+  "reason": "C7 to F minor is a passing tonicisation that starts the next unit"
+ },
+ {
+  "name": "Q011",
+  "verdict": "plausible",
+  "reason": "V7 to Eb with G on top closes the four-bar phrase"
+ },
+ {
+  "name": "Q012",
+  "verdict": "plausible",
+  "reason": "V7 to Eb, suspensions resolve to G, closes two-bar idea"
+ },
+ {
+  "name": "Q013",
+  "verdict": "plausible",
+  "reason": "two bars of V7 to root tonic, Eb on top"
+ },
+ {
+  "name": "Q014",
+  "verdict": "plausible",
+  "reason": "long V arpeggio to C minor, Eb on top, followed by rest"
+ },
+ {
+  "name": "Q015",
+  "verdict": "plausible",
+  "reason": "F to Bb in root position, D on top, line rests there"
+ },
+ {
+  "name": "Q016",
+  "verdict": "doubtful",
+  "reason": "no leading tone in the A# chord, E# hangs over; real close comes a bar later"
+ },
+ {
+  "name": "Q017",
+  "verdict": "wrong",
+  "reason": "bass stays on B; six-four within dominant, not a root tonic"
+ },
+ {
+  "name": "Q018",
+  "verdict": "doubtful",
+  "reason": "V to I, but the tonic restarts the repeated two-bar idea"
+ },
+ {
+  "name": "Q019",
+  "verdict": "plausible",
+  "reason": "cadential six-four, V, I with Bb on top"
+ },
+ {
+  "name": "Q020",
+  "verdict": "doubtful",
+  "reason": "dominant mostly in first inversion; sequence, though texture changes"
+ },
+ {
+  "name": "Q021",
+  "verdict": "plausible",
+  "reason": "closing V-I with Bb on top"
+ },
+ {
+  "name": "Q022",
+  "verdict": "plausible",
+  "reason": "ii-V7-I, suspension resolves to A"
+ },
+ {
+  "name": "Q023",
+  "verdict": "doubtful",
+  "reason": "dominant with E in the bass, leading back into a varied repeat"
+ },
+ {
+  "name": "Q024",
+  "verdict": "plausible",
+  "reason": "ii6-V-I with C on top"
+ },
+ {
+  "name": "Q025",
+  "verdict": "wrong",
+  "reason": "no root-position E dominant; A is IV in E on the way to V-I"
+ },
+ {
+  "name": "Q026",
+  "verdict": "plausible",
+  "reason": "E to A root position at phrase end, C on top before falling to A"
+ },
+ {
+  "name": "Q027",
+  "verdict": "plausible",
+  "reason": "V7 to A with A on top"
+ },
+ {
+  "name": "Q028",
+  "verdict": "plausible",
+  "reason": "cadential six-four, V7 to low Db; melody's Db is supplied late"
+ },
+ {
+  "name": "Q029",
+  "verdict": "plausible",
+  "reason": "V to D, E# leans to F#, ends the phrase"
+ },
+ {
+  "name": "Q030",
+  "verdict": "wrong",
+  "reason": "chord has E natural and becomes C7 to F; not C minor"
+ },
+ {
+  "name": "Q031",
+  "verdict": "wrong",
+  "reason": "preceding chord is ii7 of C without F#; G is V going to C"
+ },
+ {
+  "name": "Q032",
+  "verdict": "doubtful",
+  "reason": "G7 to C minor, but the tonic starts the next sequence unit"
+ },
+ {
+  "name": "Q033",
+  "verdict": "plausible",
+  "reason": "cadential six-four, V, I with Eb on top"
+ },
+ {
+  "name": "Q034",
+  "verdict": "plausible",
+  "reason": "six-four, V, I with A on top"
+ },
+ {
+  "name": "Q035",
+  "verdict": "plausible",
+  "reason": "V-I with C on top, closing repetition"
+ },
+ {
+  "name": "Q036",
+  "verdict": "plausible",
+  "reason": "full bar of V7 to E with G# on top"
+ },
+ {
+  "name": "Q037",
+  "verdict": "wrong",
+  "reason": "C# chord over tonic pedal, neither dominant nor tonic arrival"
+ },
+ {
+  "name": "Q038",
+  "verdict": "plausible",
+  "reason": "E to A with A on top at fermata"
+ },
+ {
+  "name": "Q039",
+  "verdict": "plausible",
+  "reason": "six-four, V7, I with E on top after a big run"
+ },
+ {
+  "name": "Q040",
+  "verdict": "doubtful",
+  "reason": "C7 to F, but one link of a sequence, and the F bass came earlier"
+ },
+ {
+  "name": "Q041",
+  "verdict": "plausible",
+  "reason": "final V7 to G, suspension resolves to B"
+ },
+ {
+  "name": "Q042",
+  "verdict": "wrong",
+  "reason": "six-four figure over dominant pedal B"
+ },
+ {
+  "name": "Q043",
+  "verdict": "plausible",
+  "reason": "V7 to Eb with G on top ends the two-bar phrase"
+ },
+ {
+  "name": "Q044",
+  "verdict": "doubtful",
+  "reason": "dominant bass passes through E-F#-G#; tonic restarts the theme"
+ },
+ {
+  "name": "Q045",
+  "verdict": "doubtful",
+  "reason": "dominant ends with G# in the bass; tune does close down to A"
+ },
+ {
+  "name": "Q046",
+  "verdict": "plausible",
+  "reason": "final PAC, A on top"
+ },
+ {
+  "name": "Q047",
+  "verdict": "doubtful",
+  "reason": "V is only an upbeat; the tonic begins the new phrase"
+ },
+ {
+  "name": "Q048",
+  "verdict": "wrong",
+  "reason": "G is IV in D, C# around it, no cadence"
+ },
+ {
+  "name": "Q049",
+  "verdict": "wrong",
+  "reason": "G# and E basses in E major; A is IV before V-I"
+ },
+ {
+  "name": "Q050",
+  "verdict": "plausible",
+  "reason": "F7 to Bb, suspensions resolve to D, then rest"
+ },
+ {
+  "name": "Q051",
+  "verdict": "doubtful",
+  "reason": "V-i, but the tonic restarts the repeated two-bar idea"
+ },
+ {
+  "name": "Q052",
+  "verdict": "plausible",
+  "reason": "V to Eb with suspensions resolving to G here"
+ },
+ {
+  "name": "Q053",
+  "verdict": "plausible",
+  "reason": "V to Eb with Eb on top"
+ },
+ {
+  "name": "Q054",
+  "verdict": "plausible",
+  "reason": "six-four, V7 to D with F# sounding at arrival"
+ },
+ {
+  "name": "Q055",
+  "verdict": "plausible",
+  "reason": "six-four, V, I with A on top"
+ },
+ {
+  "name": "Q056",
+  "verdict": "doubtful",
+  "reason": "V7 to Eb but with G natural, and it runs on to the real close a bar later"
+ },
+ {
+  "name": "Q057",
+  "verdict": "doubtful",
+  "reason": "dominant mainly over A in the bass; mid-phrase D"
+ },
+ {
+  "name": "Q058",
+  "verdict": "doubtful",
+  "reason": "D7 to G in passing within contrapuntal flow in D"
+ },
+ {
+  "name": "Q059",
+  "verdict": "wrong",
+  "reason": "tonic is an upbeat over continuing G bass, nothing closes"
+ },
+ {
+  "name": "Q060",
+  "verdict": "plausible",
+  "reason": "iv-V-i with C on top"
+ },
+ {
+  "name": "Q061",
+  "verdict": "plausible",
+  "reason": "V7 to Eb with G on top closes the two-bar idea"
+ },
+ {
+  "name": "Q062",
+  "verdict": "doubtful",
+  "reason": "G7 to C minor, but the line climbs on without closing"
+ },
+ {
+  "name": "Q063",
+  "verdict": "plausible",
+  "reason": "V7 to D minor with D on top at phrase end"
+ },
+ {
+  "name": "Q064",
+  "verdict": "plausible",
+  "reason": "F# to B minor with B on top closes the group"
+ }
+]

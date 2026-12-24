@@ -1,0 +1,1 @@
+Set before judging: kept = a change offered now that main also offers at a place within its range; added = offered now and nowhere in its range by main; dropped = offered by main and in no range offered now. The added are judged wrong at most 10 points more often than the kept, and the dropped at least as often as the kept.

@@ -2,6 +2,7 @@ import type {
   AnalysisDocument,
   CadencePlace,
   KeyChangeReading,
+  OfferedKeyChange,
   OfferedMark,
   Place,
   TonicizationReading,
@@ -9,7 +10,7 @@ import type {
 import type { Heard } from "../lanes/heard";
 import type { OfferedSelection } from "../selection";
 import { cadencesHeldAt } from "./heldCadences";
-import { hasSamePivot, keyChangesHeldAt } from "./heldKeyChanges";
+import { keyChangesHeldAt } from "./heldKeyChanges";
 import { endingsHeldAt } from "./heldPhrases";
 import { isSameTurn, tonicizationsHeldAt } from "./heldTonicizations";
 
@@ -23,7 +24,7 @@ export interface IndexedOffered<Mark> {
 export interface OfferedShown {
   cadences: IndexedOffered<CadencePlace>[];
   endings: IndexedOffered<Place>[];
-  keyChanges: IndexedOffered<KeyChangeReading>[];
+  keyChanges: IndexedOffered<OfferedKeyChange>[];
   tonicizations: IndexedOffered<TonicizationReading>[];
 }
 
@@ -51,7 +52,7 @@ export function offeredShownAt(document: AnalysisDocument, heard: Heard): Offere
     ),
     endings: show(document.phrases.offered, (mark) => endings.some((e) => e.slice === mark.slice)),
     keyChanges: show(document.key_changes?.offered, (mark) =>
-      changes.some((change) => isSamePassage(change, mark)),
+      changes.some((change) => isHeardAs(change, mark)),
     ),
     tonicizations: show(document.tonicizations?.offered, (mark) =>
       turns.some(({ tonicization }) => isSameTurn(tonicization, mark)),
@@ -64,10 +65,15 @@ export function isSameCadence(a: CadencePlace, b: CadencePlace): boolean {
   return a.slice === b.slice && a.kind === b.kind && a.key === b.key;
 }
 
-/** Reports whether two key changes pass between the same keys through the same pivot chord, or else at the same place. */
-export function isSamePassage(a: KeyChangeReading, b: KeyChangeReading): boolean {
-  if (a.pivot || b.pivot) return hasSamePivot(a, b);
-  return a.from === b.from && a.to === b.to && a.time === b.time;
+/** Reports whether a key change is one hearing of an offered one: between the same keys, where the new one may begin. */
+export function isHeardAs(change: KeyChangeReading, offered: OfferedKeyChange): boolean {
+  const isBetweenSameKeys = change.from === offered.from && change.to === offered.to;
+  return isBetweenSameKeys && isWithin(offered, change.time, change.time);
+}
+
+/** Reports whether the new key of an offered key change may begin somewhere from one time to another. */
+function isWithin(offered: OfferedKeyChange, from: number, to: number): boolean {
+  return offered.time <= to && from <= offered.until.time;
 }
 
 /** How far apart, in quarter notes, a key change and another hearing of it may lie to count as at the same place. */
@@ -78,13 +84,16 @@ export function offeredNearKeyChange(
   shown: OfferedShown,
   change: KeyChangeReading,
 ): {
-  keyChanges: IndexedOffered<KeyChangeReading>[];
+  keyChanges: IndexedOffered<OfferedKeyChange>[];
   tonicizations: IndexedOffered<TonicizationReading>[];
 } {
   const isNear = (time: number) => Math.abs(time - change.time) <= NEAR;
   return {
     keyChanges: shown.keyChanges.filter(
-      ({ mark }) => mark.from === change.from && mark.to === change.to && isNear(mark.time),
+      ({ mark }) =>
+        mark.from === change.from &&
+        mark.to === change.to &&
+        isWithin(mark, change.time - NEAR, change.time + NEAR),
     ),
     tonicizations: shown.tonicizations.filter(
       ({ mark }) => mark.home === change.from && mark.key === change.to && isNear(mark.start),
@@ -101,7 +110,7 @@ export function offeredNearTurn(
   turn: TonicizationReading,
   end: number,
 ): {
-  keyChanges: IndexedOffered<KeyChangeReading>[];
+  keyChanges: IndexedOffered<OfferedKeyChange>[];
   tonicizations: IndexedOffered<TonicizationReading>[];
 } {
   return {
@@ -122,7 +131,7 @@ export function offeredNearTurn(
 export function shownOfKind(
   shown: OfferedShown,
   kind: OfferedSelection["kind"],
-): IndexedOffered<CadencePlace | Place | KeyChangeReading | TonicizationReading>[] {
+): IndexedOffered<CadencePlace | Place | OfferedKeyChange | TonicizationReading>[] {
   if (kind === "offeredCadence") return shown.cadences;
   if (kind === "offeredPhrase") return shown.endings;
   if (kind === "offeredKeyChange") return shown.keyChanges;

@@ -4,7 +4,7 @@
 
 use harmo::output::analysis::{AnalysisOutput, Status};
 use harmo::output::cadences::CadencePlaceOutput;
-use harmo::output::key::changes::{KeyChangeReading, PassageKind};
+use harmo::output::key::changes::{OfferedKeyChangeOutput, PassageKind};
 use harmo::output::offered::events::{OfferedEvent, OfferedHearer};
 use harmo::output::phrases::PlaceOutput;
 use harmo::output::tonicizations::TonicizationReading;
@@ -58,9 +58,14 @@ fn ending(place: &PlaceOutput) -> Described {
 }
 
 /// Describes a key change at its pivot chord where it has one, with the chord's double label and where the new
-/// key begins, and otherwise where the new key begins.
-fn key_change(change: &KeyChangeReading) -> Described {
+/// key begins, and otherwise where the new key begins. Where it may begin at several places, the last is given too.
+fn key_change(offered: &OfferedKeyChangeOutput) -> Described {
+    let OfferedKeyChangeOutput { change, until } = offered;
     let keys = format!("{} to {}", change.from, change.to);
+    let or_later = match until.time > change.time {
+        true => format!(", or later, up to m{} {:.2}", until.measure, until.time),
+        false => String::new(),
+    };
     let Some(pivot) = &change.pivot else {
         let why = match change.passage {
             PassageKind::ChangeOfMode => "change of mode",
@@ -69,11 +74,11 @@ fn key_change(change: &KeyChangeReading) -> Described {
         return Described {
             measure: change.measure.clone(),
             time: change.time,
-            text: format!("{keys}: {why}"),
+            text: format!("{keys}: {why}{or_later}"),
         };
     };
     let text = format!(
-        "{keys}: pivot chord {}; {} from m{} {:.2}",
+        "{keys}: pivot chord {}; {} from m{} {:.2}{or_later}",
         pivot.label, change.to, change.measure, change.time
     );
     Described { measure: pivot.measure.clone(), time: pivot.time, text }
@@ -89,7 +94,7 @@ fn tonicization(turn: &TonicizationReading) -> Described {
 mod tests {
     use super::*;
     use harmo::output::cadences::alternatives::CadenceReading;
-    use harmo::output::key::changes::PivotOutput;
+    use harmo::output::key::changes::{KeyChangeReading, PivotOutput};
 
     fn hearer_at(rank: usize, figure: &str, key: &str) -> OfferedHearer {
         OfferedHearer { rank, shares_rank: false, key: key.into(), figure: figure.into() }
@@ -133,10 +138,12 @@ mod tests {
             passage: PassageKind::Pivot,
             pivot: Some(pivot),
         };
-        let event = offered(change, Status::Determined, vec![hearer_at(1, "V", "G")]);
+        let until = PlaceOutput { slice: 7, time: 22.0, measure: "6".into() };
+        let change = OfferedKeyChangeOutput { change, until };
+        let event = offered(change, Status::Interpretive, vec![hearer_at(1, "V", "G")]);
         assert_eq!(
             event_line(&event, key_change(&event.event)),
-            "m5       16.00   C to G: pivot chord C: I = G: IV; G from m5 18.00; heard by 1. V in G"
+            "m5       16.00 ? C to G: pivot chord C: I = G: IV; G from m5 18.00, or later, up to m6 22.00; heard by 1. V in G"
         );
     }
 }

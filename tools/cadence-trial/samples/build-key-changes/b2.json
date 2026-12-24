@@ -1,0 +1,302 @@
+[
+ {
+  "name": "Q061",
+  "verdict": "doubtful",
+  "reason": "G minor with a half cadence; A and D major chords only V/V and V"
+ },
+ {
+  "name": "Q062",
+  "verdict": "wrong",
+  "reason": "music stays in D major with C#; F# minor never heard, G never confirmed"
+ },
+ {
+  "name": "Q063",
+  "verdict": "doubtful",
+  "reason": "D minor well confirmed, but the music before is A minor and F, not A major"
+ },
+ {
+  "name": "Q064",
+  "verdict": "wrong",
+  "reason": "C#, E#, F#: cadence in F# minor, not A major"
+ },
+ {
+  "name": "Q065",
+  "verdict": "doubtful",
+  "reason": "A minor clear, but F major barely suggested by one or two chords before it"
+ },
+ {
+  "name": "Q066",
+  "verdict": "plausible",
+  "reason": "F# enters, clear cadences in G"
+ },
+ {
+  "name": "Q067",
+  "verdict": "wrong",
+  "reason": "C7, F7, Bb: F major moving to Bb, no C minor"
+ },
+ {
+  "name": "Q068",
+  "verdict": "doubtful",
+  "reason": "brief cadence in F# minor; music before is D major rather than G"
+ },
+ {
+  "name": "Q069",
+  "verdict": "doubtful",
+  "reason": "B minor confirmed by F#7, but the music before is B and D major, not G"
+ },
+ {
+  "name": "Q070",
+  "verdict": "wrong",
+  "reason": "IV in C, then ii and V7 with B natural back to C"
+ },
+ {
+  "name": "Q071",
+  "verdict": "plausible",
+  "reason": "D# enters, V65-I and further cadences in E"
+ },
+ {
+  "name": "Q072",
+  "verdict": "plausible",
+  "reason": "pivot vi, then C-F-C-F with E natural; Bb major before is weak but defensible"
+ },
+ {
+  "name": "Q073",
+  "verdict": "wrong",
+  "reason": "goes to G flat major, with prominent B flat in the melody"
+ },
+ {
+  "name": "Q074",
+  "verdict": "wrong",
+  "reason": "stays in F minor with E natural and C7-F cadence"
+ },
+ {
+  "name": "Q075",
+  "verdict": "doubtful",
+  "reason": "F minor only a tonicized ii, straight back to V7-I in E flat"
+ },
+ {
+  "name": "Q076",
+  "verdict": "wrong",
+  "reason": "C7 and F: F major in this span, no turn to B flat"
+ },
+ {
+  "name": "Q077",
+  "verdict": "wrong",
+  "reason": "B7 then E7, no dominant or tonic of F# minor"
+ },
+ {
+  "name": "Q078",
+  "verdict": "wrong",
+  "reason": "already in A major before, no D major to leave"
+ },
+ {
+  "name": "Q079",
+  "verdict": "doubtful",
+  "reason": "D7 resolves deceptively to E minor, then A minor; G never a tonic"
+ },
+ {
+  "name": "Q080",
+  "verdict": "wrong",
+  "reason": "a single F chord moving at once to B flat and A flat"
+ },
+ {
+  "name": "Q081",
+  "verdict": "plausible",
+  "reason": "after D minor cadence, repeated C7-F and a cadence in F"
+ },
+ {
+  "name": "Q082",
+  "verdict": "wrong",
+  "reason": "A flat persists, V7-I in E flat; A natural only a neighbour"
+ },
+ {
+  "name": "Q083",
+  "verdict": "wrong",
+  "reason": "A major to D minor, no C major"
+ },
+ {
+  "name": "Q084",
+  "verdict": "wrong",
+  "reason": "C# major to F# minor cadence, no A major"
+ },
+ {
+  "name": "Q085",
+  "verdict": "wrong",
+  "reason": "already in D minor before, no A major key to leave"
+ },
+ {
+  "name": "Q086",
+  "verdict": "wrong",
+  "reason": "A7 to D, no A minor cadence; D minor/major context"
+ },
+ {
+  "name": "Q087",
+  "verdict": "wrong",
+  "reason": "B7-E7-A: applied dominants in A major, G# throughout"
+ },
+ {
+  "name": "Q088",
+  "verdict": "wrong",
+  "reason": "cadential 6/4 and cadence in G major"
+ },
+ {
+  "name": "Q089",
+  "verdict": "doubtful",
+  "reason": "A minor cadence follows, but the music before is E minor, not C"
+ },
+ {
+  "name": "Q090",
+  "verdict": "wrong",
+  "reason": "A resolves to D minor with F natural, then on to G and C minor"
+ },
+ {
+  "name": "Q091",
+  "verdict": "doubtful",
+  "reason": "F minor only touched as a tonicized chord within E flat"
+ },
+ {
+  "name": "Q092",
+  "verdict": "wrong",
+  "reason": "G major from the opening, nothing suggests C"
+ },
+ {
+  "name": "Q093",
+  "verdict": "doubtful",
+  "reason": "D7-G minor only in passing, at once back to E flat"
+ },
+ {
+  "name": "Q094",
+  "verdict": "wrong",
+  "reason": "B flat minor chords then C7; no cadence or dominant in D flat"
+ },
+ {
+  "name": "Q095",
+  "verdict": "wrong",
+  "reason": "music before is E flat major; B flat touched earlier and quickly left"
+ },
+ {
+  "name": "Q096",
+  "verdict": "wrong",
+  "reason": "B7 is V7 of E minor, no B major key"
+ },
+ {
+  "name": "Q097",
+  "verdict": "wrong",
+  "reason": "B7 to E, then C#7 to F# minor; no A minor"
+ },
+ {
+  "name": "Q098",
+  "verdict": "wrong",
+  "reason": "already in G flat before; no B double flat key"
+ },
+ {
+  "name": "Q099",
+  "verdict": "wrong",
+  "reason": "G major throughout; C only an applied goal, no A major"
+ },
+ {
+  "name": "Q100",
+  "verdict": "doubtful",
+  "reason": "music before is mostly E flat major; only a diminished seventh hints at minor"
+ },
+ {
+  "name": "Q101",
+  "verdict": "wrong",
+  "reason": "B natural leads to C minor, not B flat"
+ },
+ {
+  "name": "Q102",
+  "verdict": "wrong",
+  "reason": "A7 leads to a prolonged D major; no D minor before, no G minor tonic"
+ },
+ {
+  "name": "Q103",
+  "verdict": "plausible",
+  "reason": "pivot F or D chord, then C# and A7-D minor cadences"
+ },
+ {
+  "name": "Q104",
+  "verdict": "wrong",
+  "reason": "A flat arrives as tonic after its own V7; no D flat chord"
+ },
+ {
+  "name": "Q105",
+  "verdict": "wrong",
+  "reason": "G minor context, no C major chord at all"
+ },
+ {
+  "name": "Q106",
+  "verdict": "doubtful",
+  "reason": "one V/V with F#, then C major with F natural continues"
+ },
+ {
+  "name": "Q107",
+  "verdict": "doubtful",
+  "reason": "iv-V-i in C# minor is good, but E major is hardly set up before"
+ },
+ {
+  "name": "Q108",
+  "verdict": "wrong",
+  "reason": "D is the dominant of G, resolving to G major"
+ },
+ {
+  "name": "Q109",
+  "verdict": "plausible",
+  "reason": "C major phrase, then G# and a cadence in A minor"
+ },
+ {
+  "name": "Q110",
+  "verdict": "wrong",
+  "reason": "stays in G minor with D7; no B natural or A flat"
+ },
+ {
+  "name": "Q111",
+  "verdict": "wrong",
+  "reason": "D7 to G cadence, no C major"
+ },
+ {
+  "name": "Q112",
+  "verdict": "wrong",
+  "reason": "E flat major throughout; B natural only chromatic"
+ },
+ {
+  "name": "Q113",
+  "verdict": "doubtful",
+  "reason": "D cadence, but begun a bar earlier and resolving to D major; G minor before"
+ },
+ {
+  "name": "Q114",
+  "verdict": "wrong",
+  "reason": "F# minor throughout, cadence with E#"
+ },
+ {
+  "name": "Q115",
+  "verdict": "doubtful",
+  "reason": "cadence on D minor in passing, at once back to G major"
+ },
+ {
+  "name": "Q116",
+  "verdict": "doubtful",
+  "reason": "E7-A cadence is good, but the music before is D major, not G"
+ },
+ {
+  "name": "Q117",
+  "verdict": "wrong",
+  "reason": "plain C major throughout"
+ },
+ {
+  "name": "Q118",
+  "verdict": "wrong",
+  "reason": "C major and D minor chords, A only as V of D"
+ },
+ {
+  "name": "Q119",
+  "verdict": "wrong",
+  "reason": "E and B naturals lead to C and then G minor; no B flat cadence"
+ },
+ {
+  "name": "Q120",
+  "verdict": "plausible",
+  "reason": "after viio7-i in C minor, A flat pivot and then E flat with its dominant"
+ }
+]

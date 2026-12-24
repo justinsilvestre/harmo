@@ -9,6 +9,7 @@ use super::{Futures, OfferPool};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
+use crate::offers::offered::key_changes::heard::TurnsHeard;
 use crate::offers::order::SegmentsHeard;
 use crate::offers::told::LikeliestHistories;
 use std::collections::VecDeque;
@@ -70,6 +71,9 @@ pub struct SharedPools {
     /// The likeliest history of each hypothesis, found once for the analysis: it depends on nothing heard after the
     /// hypothesis.
     histories: OnceLock<LikeliestHistories>,
+    /// The turns to another key heard at each slice, found once for the analysis: they depend on nothing heard later than two
+    /// bars after it.
+    turns: OnceLock<TurnsHeard>,
 }
 
 impl SharedPools {
@@ -97,6 +101,11 @@ impl SharedPools {
     /// The likeliest history of each hypothesis of the analysis that `heard` hears.
     pub fn likeliest_histories(&self, heard: &Heard) -> &LikeliestHistories {
         self.histories.get_or_init(|| LikeliestHistories::of(&heard.to_the_end()))
+    }
+
+    /// The turns to another key heard at each slice of the analysis that `heard` hears.
+    pub fn turns_heard(&self, heard: &Heard) -> &TurnsHeard {
+        self.turns.get_or_init(|| TurnsHeard::of(&heard.to_the_end()))
     }
 
     /// The earliest start found for a hypothesis, if any.

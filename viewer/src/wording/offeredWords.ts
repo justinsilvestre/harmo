@@ -1,6 +1,7 @@
 import type {
   CadencePlace,
   KeyChangeReading,
+  OfferedKeyChange,
   OfferedHearer,
   Status,
   TonicizationReading,
@@ -58,8 +59,16 @@ export function offeredCadenceWords(cadence: CadencePlace): string {
   return cadenceInKeyWords(cadence);
 }
 
-/** Names an offered key change to stand in a sentence: "a change of key from C major to G major". */
-export function offeredKeyChangeWords(change: KeyChangeReading): string {
+/**
+ * Names an offered key change to stand in a sentence: "a change of key from C major to G major", with the last bar
+ * where the new key may begin when that is a later one.
+ */
+export function offeredKeyChangeWords(change: OfferedKeyChange): string {
+  const isOpen = change.until.measure !== change.measure;
+  return keyChangeWords(change) + (isOpen ? `, beginning by m. ${change.until.measure}` : "");
+}
+
+function keyChangeWords(change: KeyChangeReading): string {
   const [from, to] = [keyWords(change.from), keyWords(change.to)];
   if (change.passage === "change_of_mode") return `a change of mode from ${from} to ${to}`;
   const through = change.pivot ? ` through the pivot chord ${change.pivot.label}` : "";

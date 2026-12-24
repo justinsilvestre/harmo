@@ -1,6 +1,7 @@
 import type {
   CadencePlace,
   KeyChangeReading,
+  OfferedKeyChange,
   OfferedHearer,
   OfferedMark,
   Place,
@@ -30,7 +31,7 @@ import { MODULATION_DIFFERENCE } from "../wording/tonicizationWords";
 import type { InspectorContext } from "./inspectorContext";
 import { section } from "./parts";
 
-type AnyMark = CadencePlace | Place | KeyChangeReading | TonicizationReading;
+type AnyMark = CadencePlace | Place | OfferedKeyChange | TonicizationReading;
 
 /** Something that readings offered hear, as the inspector names it. */
 export interface OfferedEntry {
@@ -148,7 +149,7 @@ function entriesOf(
 function markWords({ selection, mark }: OfferedEntry): string {
   if (selection.kind === "offeredCadence") return offeredCadenceWords(mark as CadencePlace);
   if (selection.kind === "offeredPhrase") return "a phrase ending";
-  if (selection.kind === "offeredKeyChange") return offeredKeyChangeWords(mark as KeyChangeReading);
+  if (selection.kind === "offeredKeyChange") return offeredKeyChangeWords(mark as OfferedKeyChange);
   return offeredTurnWords(mark as TonicizationReading);
 }
 

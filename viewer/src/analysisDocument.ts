@@ -11,12 +11,12 @@ export interface AnalysisDocument {
   phrases: Revisable<PhraseEnding, Place> & { held?: HeldPlace[]; offered?: OfferedMark<Place>[] };
   /**
    * Where the reading ranked first at the end changes key, the key changes of the readings held after each slice,
-   * and those that the readings offered where a new key begins hear.
+   * and those that the readings offered hear, each once.
    */
   key_changes?: {
     top: KeyChange[];
     held: HeldKeyChange[];
-    offered?: OfferedMark<KeyChangeReading>[];
+    offered?: OfferedMark<OfferedKeyChange>[];
   };
   /**
    * The stretches that turn toward another key for a moment and are heard within the key around them,
@@ -542,6 +542,12 @@ export interface KeyChangeReading {
   to: string;
   passage: "pivot" | "no_common_chord" | "change_of_mode";
   pivot: Pivot | null;
+}
+
+/** A key change offered, as the reading that hears it first has it. */
+export interface OfferedKeyChange extends KeyChangeReading {
+  /** The last place where the new key may begin. */
+  until: Place;
 }
 
 /** A key change of the reading ranked first at the end. */

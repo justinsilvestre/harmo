@@ -1,0 +1,482 @@
+[
+ {
+  "name": "Q001",
+  "verdict": "plausible",
+  "reason": "arrival and close on D, then rest and new idea"
+ },
+ {
+  "name": "Q002",
+  "verdict": "doubtful",
+  "reason": "local V65-I in Bb, but soprano held and motion runs on"
+ },
+ {
+  "name": "Q003",
+  "verdict": "plausible",
+  "reason": "closes on F tonic, then silence and new pickup"
+ },
+ {
+  "name": "Q004",
+  "verdict": "plausible",
+  "reason": "short gesture set off by a long rest"
+ },
+ {
+  "name": "Q005",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in C after 6/4"
+ },
+ {
+  "name": "Q006",
+  "verdict": "plausible",
+  "reason": "final cadence in c minor"
+ },
+ {
+  "name": "Q007",
+  "verdict": "doubtful",
+  "reason": "only a repeated motive with a brief rest, sequence continues"
+ },
+ {
+  "name": "Q008",
+  "verdict": "plausible",
+  "reason": "V7-I in Ab with tonic on top, accompaniment restarts"
+ },
+ {
+  "name": "Q009",
+  "verdict": "plausible",
+  "reason": "final cadence in G"
+ },
+ {
+  "name": "Q010",
+  "verdict": "plausible",
+  "reason": "6/4-V7-i perfect cadence in a minor"
+ },
+ {
+  "name": "Q011",
+  "verdict": "plausible",
+  "reason": "D-G cadence in g minor, new texture follows"
+ },
+ {
+  "name": "Q012",
+  "verdict": "plausible",
+  "reason": "strong V7-I arrival in C"
+ },
+ {
+  "name": "Q013",
+  "verdict": "plausible",
+  "reason": "half cadence in g minor with fermata"
+ },
+ {
+  "name": "Q014",
+  "verdict": "plausible",
+  "reason": "perfect cadence in d minor, new pattern begins"
+ },
+ {
+  "name": "Q015",
+  "verdict": "plausible",
+  "reason": "scales run into V-I arrival on A"
+ },
+ {
+  "name": "Q016",
+  "verdict": "plausible",
+  "reason": "V7-I in F sharp, then cadential repetition"
+ },
+ {
+  "name": "Q017",
+  "verdict": "doubtful",
+  "reason": "mid-idea; the unit goes on to D5"
+ },
+ {
+  "name": "Q018",
+  "verdict": "plausible",
+  "reason": "V-I in G, rest and new upbeat"
+ },
+ {
+  "name": "Q019",
+  "verdict": "plausible",
+  "reason": "V7-I with melody reaching the tonic, two-bar unit closes"
+ },
+ {
+  "name": "Q020",
+  "verdict": "plausible",
+  "reason": "cadence in C with fermata"
+ },
+ {
+  "name": "Q021",
+  "verdict": "wrong",
+  "reason": "middle of running scales over V7"
+ },
+ {
+  "name": "Q022",
+  "verdict": "plausible",
+  "reason": "perfect cadence in c minor, coda figure follows"
+ },
+ {
+  "name": "Q023",
+  "verdict": "plausible",
+  "reason": "V7-i cadence with fermata"
+ },
+ {
+  "name": "Q024",
+  "verdict": "plausible",
+  "reason": "perfect cadence in C"
+ },
+ {
+  "name": "Q025",
+  "verdict": "plausible",
+  "reason": "V7-I close in C, then rest"
+ },
+ {
+  "name": "Q026",
+  "verdict": "plausible",
+  "reason": "ii-V7-I perfect cadence in D"
+ },
+ {
+  "name": "Q027",
+  "verdict": "plausible",
+  "reason": "ii-V7-I in D followed by silence"
+ },
+ {
+  "name": "Q028",
+  "verdict": "plausible",
+  "reason": "V7 resolves to A, melody holds the tonic"
+ },
+ {
+  "name": "Q029",
+  "verdict": "plausible",
+  "reason": "V7-I in E with fermata"
+ },
+ {
+  "name": "Q030",
+  "verdict": "plausible",
+  "reason": "V-i in a minor, held to the fermata"
+ },
+ {
+  "name": "Q031",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in A"
+ },
+ {
+  "name": "Q032",
+  "verdict": "plausible",
+  "reason": "V-I perfect cadence in D"
+ },
+ {
+  "name": "Q033",
+  "verdict": "doubtful",
+  "reason": "rest follows, but stops on IV after the tonic arrival"
+ },
+ {
+  "name": "Q034",
+  "verdict": "doubtful",
+  "reason": "pause on V7 that resolves straight into the next bar"
+ },
+ {
+  "name": "Q035",
+  "verdict": "plausible",
+  "reason": "V7-I in Bb with fermata"
+ },
+ {
+  "name": "Q036",
+  "verdict": "plausible",
+  "reason": "run settles on a held dominant seventh with fermata"
+ },
+ {
+  "name": "Q037",
+  "verdict": "doubtful",
+  "reason": "link in a rising sequence, though V-i and a rest"
+ },
+ {
+  "name": "Q038",
+  "verdict": "plausible",
+  "reason": "two-bar idea ends on V7 with a rest, then answered"
+ },
+ {
+  "name": "Q039",
+  "verdict": "plausible",
+  "reason": "dominant arrival, rest, then new theme"
+ },
+ {
+  "name": "Q040",
+  "verdict": "plausible",
+  "reason": "final cadence in D"
+ },
+ {
+  "name": "Q041",
+  "verdict": "plausible",
+  "reason": "6/4-V7-I cadence in E"
+ },
+ {
+  "name": "Q042",
+  "verdict": "plausible",
+  "reason": "V7-I arrival in F sharp, new texture"
+ },
+ {
+  "name": "Q043",
+  "verdict": "plausible",
+  "reason": "half cadence on B followed by rest"
+ },
+ {
+  "name": "Q044",
+  "verdict": "plausible",
+  "reason": "6/4-V7-I perfect cadence in G"
+ },
+ {
+  "name": "Q045",
+  "verdict": "plausible",
+  "reason": "V7-I in C, closing chords follow"
+ },
+ {
+  "name": "Q046",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in F"
+ },
+ {
+  "name": "Q047",
+  "verdict": "plausible",
+  "reason": "final tonic chord"
+ },
+ {
+  "name": "Q048",
+  "verdict": "wrong",
+  "reason": "predominant in mid-flight, cadence comes a bar later"
+ },
+ {
+  "name": "Q049",
+  "verdict": "plausible",
+  "reason": "6/4-V7-i perfect cadence in c minor"
+ },
+ {
+  "name": "Q050",
+  "verdict": "plausible",
+  "reason": "V-I in C followed by silence"
+ },
+ {
+  "name": "Q051",
+  "verdict": "plausible",
+  "reason": "dominant resolves to G, then rest"
+ },
+ {
+  "name": "Q052",
+  "verdict": "doubtful",
+  "reason": "rest follows, but the arpeggio is still climbing"
+ },
+ {
+  "name": "Q053",
+  "verdict": "plausible",
+  "reason": "V7-i perfect cadence in c minor"
+ },
+ {
+  "name": "Q054",
+  "verdict": "plausible",
+  "reason": "V-i cadence in c minor"
+ },
+ {
+  "name": "Q055",
+  "verdict": "plausible",
+  "reason": "half cadence in d minor with fermata"
+ },
+ {
+  "name": "Q056",
+  "verdict": "plausible",
+  "reason": "6/4-V7-I perfect cadence in A"
+ },
+ {
+  "name": "Q057",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in Bb, then rest"
+ },
+ {
+  "name": "Q058",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in G"
+ },
+ {
+  "name": "Q059",
+  "verdict": "plausible",
+  "reason": "6/4-V7-I perfect cadence in F"
+ },
+ {
+  "name": "Q060",
+  "verdict": "plausible",
+  "reason": "V-I perfect cadence in Bb"
+ },
+ {
+  "name": "Q061",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in D"
+ },
+ {
+  "name": "Q062",
+  "verdict": "plausible",
+  "reason": "V7-i perfect cadence in b flat minor"
+ },
+ {
+  "name": "Q063",
+  "verdict": "plausible",
+  "reason": "V-i perfect cadence in a minor"
+ },
+ {
+  "name": "Q064",
+  "verdict": "plausible",
+  "reason": "6/4-V-I perfect cadence in A"
+ },
+ {
+  "name": "Q065",
+  "verdict": "wrong",
+  "reason": "middle of a rising unison line"
+ },
+ {
+  "name": "Q066",
+  "verdict": "plausible",
+  "reason": "V2-I6 resolution followed by a long rest"
+ },
+ {
+  "name": "Q067",
+  "verdict": "plausible",
+  "reason": "V-I perfect cadence in G"
+ },
+ {
+  "name": "Q068",
+  "verdict": "plausible",
+  "reason": "long V7 resolves to C, new material"
+ },
+ {
+  "name": "Q069",
+  "verdict": "plausible",
+  "reason": "6/4-V7-i perfect cadence in d minor"
+ },
+ {
+  "name": "Q070",
+  "verdict": "plausible",
+  "reason": "V7-I with melody on F closes the unit"
+ },
+ {
+  "name": "Q071",
+  "verdict": "plausible",
+  "reason": "V-I with tonic on top in closing repetitions"
+ },
+ {
+  "name": "Q072",
+  "verdict": "plausible",
+  "reason": "V7-I in Eb with fermata"
+ },
+ {
+  "name": "Q073",
+  "verdict": "plausible",
+  "reason": "E7-a cadence closes a short unit"
+ },
+ {
+  "name": "Q074",
+  "verdict": "plausible",
+  "reason": "V7-I in Eb with tonic on top"
+ },
+ {
+  "name": "Q075",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in Eb"
+ },
+ {
+  "name": "Q076",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in G"
+ },
+ {
+  "name": "Q077",
+  "verdict": "plausible",
+  "reason": "V7-I arrival in Eb, new material"
+ },
+ {
+  "name": "Q078",
+  "verdict": "wrong",
+  "reason": "passing note in a rising unison line"
+ },
+ {
+  "name": "Q079",
+  "verdict": "plausible",
+  "reason": "half cadence in a minor with fermata"
+ },
+ {
+  "name": "Q080",
+  "verdict": "wrong",
+  "reason": "middle of a continuous unison figure"
+ },
+ {
+  "name": "Q081",
+  "verdict": "plausible",
+  "reason": "V7-I in D with fermata"
+ },
+ {
+  "name": "Q082",
+  "verdict": "plausible",
+  "reason": "V7-I perfect cadence in Eb"
+ },
+ {
+  "name": "Q083",
+  "verdict": "wrong",
+  "reason": "middle of a rising unison sequence, nothing closes"
+ },
+ {
+  "name": "Q084",
+  "verdict": "plausible",
+  "reason": "half cadence in e minor with fermata"
+ },
+ {
+  "name": "Q085",
+  "verdict": "plausible",
+  "reason": "long V7 resolves to Eb"
+ },
+ {
+  "name": "Q086",
+  "verdict": "wrong",
+  "reason": "V7/IV-IV starts a new push, line runs on to bar 56"
+ },
+ {
+  "name": "Q087",
+  "verdict": "plausible",
+  "reason": "V-i perfect cadence in a minor"
+ },
+ {
+  "name": "Q088",
+  "verdict": "plausible",
+  "reason": "V-i cadence in g minor"
+ },
+ {
+  "name": "Q089",
+  "verdict": "doubtful",
+  "reason": "group ends on V in the bar before; this starts the theme"
+ },
+ {
+  "name": "Q090",
+  "verdict": "plausible",
+  "reason": "V7-I in F followed by rest"
+ },
+ {
+  "name": "Q091",
+  "verdict": "plausible",
+  "reason": "tonic arpeggio ends the cadence in C, then rest"
+ },
+ {
+  "name": "Q092",
+  "verdict": "plausible",
+  "reason": "half cadence in b minor with fermata"
+ },
+ {
+  "name": "Q093",
+  "verdict": "plausible",
+  "reason": "6/4-V7-I perfect cadence in D, then rest"
+ },
+ {
+  "name": "Q094",
+  "verdict": "plausible",
+  "reason": "6/4-V7-i perfect cadence in g minor"
+ },
+ {
+  "name": "Q095",
+  "verdict": "plausible",
+  "reason": "V7-I in Db ends the piece"
+ },
+ {
+  "name": "Q096",
+  "verdict": "doubtful",
+  "reason": "V resolves, but the tonic launches the next scale"
+ }
+]

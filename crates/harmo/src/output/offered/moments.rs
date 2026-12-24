@@ -1,15 +1,13 @@
-//! What each reading offered at a moment hears arriving or beginning there: a cadence, a phrase ending,
-//! a key change or a tonicization, judged as the readings stand `OfferConfig::settled_lag` after the moment.
+//! What each reading offered at a moment hears arriving or beginning there: a cadence, a phrase ending or a tonicization, and
+//! the turns to another key heard there, judged as the readings stand `OfferConfig::settled_lag` after the moment.
 //!
-//! Each reading offered at a moment comes from the first hypothesis holding it, and that hypothesis's own
-//! reading, heard from the start, decides what it hears there.
+//! The tonicizations of a reading are those of the first hypothesis holding it, heard from the start.
 
 use crate::heard::Heard;
 use crate::offers::offered::closure::{OfferedHearing, hear_offered};
-use crate::offers::offered::key_changes::key_changes_now;
+use crate::offers::offered::key_changes::{Turn, turns};
 use crate::offers::order::tied_groups;
 use crate::output::cadences::{CadenceContext, CadencePlaceOutput, place};
-use crate::output::key::changes::{KeyChangeReading, key_change_reading};
 use crate::output::offered::events::OfferedHearer;
 use crate::output::phrases::PlaceOutput;
 use crate::output::tonicizations::{TonicizationReading, tonicization_reading};
@@ -25,6 +23,8 @@ pub struct OfferedMoment {
     pub heard: PlaceOutput,
     /// The readings offered, in offer order.
     pub readings: Vec<HeardThere>,
+    /// The turns to another key heard at the moment, from which the key changes offered are made.
+    pub turns: Vec<Turn>,
 }
 
 /// What one reading offered at a moment hears arriving or beginning there.
@@ -35,8 +35,6 @@ pub struct HeardThere {
     /// place.
     pub cadences: Vec<CadencePlaceOutput>,
     pub ends_phrase: bool,
-    /// The key changes whose first chord in the new key begins at the moment.
-    pub key_changes: Vec<KeyChangeReading>,
     /// The tonicizations whose first chord begins at the moment.
     pub tonicizations: Vec<TonicizationReading>,
 }
@@ -60,7 +58,13 @@ pub fn offered_moment(context: &CadenceContext, heard: &Heard) -> OfferedMoment 
         .zip(&ranks)
         .map(|(hearing, &rank)| heard_there(context, heard, hearing, (rank + 1, shared(rank))))
         .collect();
-    OfferedMoment { at: place_of(context, heard.now()), heard: place_of(context, heard.last()), readings }
+    let turns = turns(heard, context.config);
+    OfferedMoment {
+        at: place_of(context, heard.now()),
+        heard: place_of(context, heard.last()),
+        readings,
+        turns,
+    }
 }
 
 fn place_of(context: &CadenceContext, slice: usize) -> PlaceOutput {
@@ -79,7 +83,7 @@ fn heard_there(
     let segments = heard.segments_of(hearing.hypothesis);
     let chords: Vec<Label> = segments.iter().map(|segment| segment.label).collect();
     let begins_now = |index: usize| segments[index].slices.0 == heard.now();
-    let turns = tonicizations(&chords);
+    let tonicized = tonicizations(&chords);
     HeardThere {
         hearer: OfferedHearer {
             rank,
@@ -89,11 +93,7 @@ fn heard_there(
         },
         cadences: hearing.cadences_now().map(|cadence| place(context, &cadence)).collect(),
         ends_phrase: hearing.ends_phrase,
-        key_changes: key_changes_now(heard, &segments)
-            .iter()
-            .map(|change| key_change_reading(heard.bars(), &segments, change))
-            .collect(),
-        tonicizations: turns
+        tonicizations: tonicized
             .iter()
             .filter(|turn| begins_now(turn.first))
             .map(|turn| tonicization_reading(heard.bars(), &segments, turn))
