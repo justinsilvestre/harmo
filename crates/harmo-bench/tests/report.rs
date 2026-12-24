@@ -1,4 +1,5 @@
 mod one_point;
+mod published;
 
 use harmo_bench::report::*;
 

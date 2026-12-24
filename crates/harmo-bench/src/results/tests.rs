@@ -1,6 +1,6 @@
 //! Tests the text of RESULTS.md and the checks on the sentences whose wording depends on the figures.
 
-use super::figures::Figures;
+use super::figures::{Collection, Figures};
 use super::markdown::text::document;
 
 fn figures() -> Figures {
@@ -22,10 +22,12 @@ fn figures() -> Figures {
         thin: 6.6,
         thin_acceptable: 81.6,
         elsewhere_acceptable: 93.7,
-        test_exact: 57.1,
-        comparison: vec![("WiR".into(), 61.2, Some(56.4)), ("MPS".into(), 65.6, None)],
-        published: 1,
-        higher_than_published: 1,
+        test_exact: 48.6,
+        collections: vec![
+            Collection { name: "WiR".into(), harmo: [61.2, 80.0], augmentednet: Some([56.4, 81.8]) },
+            Collection { name: "MPS".into(), harmo: [65.6, 85.0], augmentednet: None },
+        ],
+        six: Collection { name: "Six".into(), harmo: [47.6, 77.3], augmentednet: Some([46.4, 82.9]) },
     }
 }
 
@@ -73,12 +75,35 @@ fn calls_no_reading_the_engine_s_answer() {
 }
 
 #[test]
+fn sets_each_collection_beside_augmentednet() {
+    let text = document(&figures());
+    assert!(text.contains("| WiR | 61.2% | 56.4% | 80.0% | 81.8% |"));
+    assert!(text.contains("| MPS | 65.6% | – | 85.0% | – |"));
+}
+
+#[test]
+fn states_the_six_collections_figures_and_the_published_labels_figure() {
+    let text = document(&figures());
+    assert!(text.contains(
+        "for 47.6% of the music, against AugmentedNet's 46.4%. On all 60 test pieces it is 48.6%."
+    ));
+    assert!(text.contains("harmo's figure is 45.6% (from a fixed run on 24 December 2026)"));
+    assert!(text.contains("AugmentedNet is ahead, 82.9% to 77.3%"));
+}
+
+#[test]
 fn has_only_the_sections_of_the_page() {
     let text = document(&figures());
     let headings: Vec<&str> = text.lines().filter(|l| l.starts_with('#')).collect();
     assert_eq!(
         headings,
-        ["# Results", "## How good the readings are", "## Where it is weak", "## How these figures are made"]
+        [
+            "# Results",
+            "## How good the readings are",
+            "## Where it is weak",
+            "## Compared with other systems",
+            "## How these figures are made"
+        ]
     );
 }
 
@@ -105,4 +130,19 @@ fn refuses_to_say_it_does_as_well_at_both_points_when_it_loses_good_readings() {
 #[test]
 fn refuses_to_say_it_often_offers_one_view_when_it_offers_both() {
     assert!(fails(|f| f.both_offered[2] = 60.0));
+}
+
+#[test]
+fn refuses_to_put_augmentednet_ahead_on_the_key_when_it_is_not() {
+    assert!(fails(|f| f.six.harmo[1] = 83.0));
+}
+
+#[test]
+fn refuses_to_say_labels_are_corrected_when_the_figure_does_not_rise() {
+    assert!(fails(|f| f.six.harmo[0] = 45.0));
+}
+
+#[test]
+fn refuses_to_call_the_systems_level_when_they_differ_by_more_than_the_corrections() {
+    assert!(fails(|f| f.six.harmo[0] = 49.0));
 }

@@ -34,6 +34,25 @@ These are the 975 pieces we develop on. On 60 pieces held back for testing, the 
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for 85.2% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 89.7%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 88% of these moments, against 93% elsewhere.
 
+## Compared with other systems
+
+AugmentedNet, a neural network trained for the same task, gives one label for each moment and reports how often it is exactly the expert's. harmo is meant to offer several readings of a moment, so for this comparison alone we take the one it lists first at the end of the piece. We do not claim that reading is the one to prefer.
+
+Counted the way AugmentedNet counts, on the six collections it reports, harmo's first reading is exactly the expert's label for 47.6% of the music, against AugmentedNet's 46.4%. On all 60 test pieces it is 48.6%. Some of the experts' labels are corrected here; on the labels as published, harmo's figure is 45.6% (from a fixed run on 24 December 2026). On the key alone AugmentedNet is ahead, 82.9% to 77.3%. Overall the two are about level.
+
+| Collection | harmo, whole label | AugmentedNet, whole label | harmo, key alone | AugmentedNet, key alone |
+|---|---:|---:|---:|---:|
+| Songs, chorales and madrigals | 57.5% | 56.4% | 74.0% | 81.8% |
+| Beethoven string quartets | 44.8% | 44.5% | 76.5% | 83.6% |
+| Bach, The Well-Tempered Clavier | 40.0% | 46.2% | 71.3% | 77.2% |
+| Haydn string quartets, Op. 20 | 40.8% | 48.6% | 69.9% | 81.2% |
+| Mozart and Beethoven variations | 49.9% | 42.6% | 82.9% | 88.7% |
+| Beethoven piano sonatas, first movements | 46.6% | 45.4% | 78.0% | 85.0% |
+| Mozart piano sonatas | 56.5% | – | 87.3% | – |
+| The six collections AugmentedNet reports | 47.6% | 46.4% | 77.3% | 82.9% |
+
+A dash means AugmentedNet reports no figure for that collection. For the variations, both analyses of each piece count, as AugmentedNet counts them.
+
 ## How these figures are made
 
 The expert analyses come from published collections: Bach's chorales, the piano sonatas of Mozart and Beethoven, string quartets, songs, and others. We compare each reading with the expert's label at every thirty-second note, so a chord that lasts longer counts for more. Every reading is put in its group by the same rules, whatever its place in the list. [How we measure](docs/measures.md) says what each group means; the rules that decide what counts as written differently or defensible, with the sources behind each, are in [measures.md](docs/measures.md#practical-verdicts).

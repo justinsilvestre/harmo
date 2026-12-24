@@ -7,6 +7,7 @@ pub mod key_status;
 pub mod offer_delay;
 pub mod one_point;
 pub mod practical;
+pub mod published;
 pub mod second_check;
 pub mod summary;
 
@@ -21,7 +22,6 @@ use super::key_status::counts::KeyStatusCounts;
 use super::layer::coverage::{LAYERS, LayerSummary};
 use super::metrics::{Agreement, AgreementSummary};
 use super::offer::delay::{DELAY_LAYERS, DelaySummary, OfferDelays};
-use super::practical::Kind;
 use super::practical::counts::PracticalCounts;
 use super::practice_explained::PracticeSummary;
 use super::quantiles::{Quantiles, quantiles};
@@ -48,6 +48,10 @@ pub const AUGMENTEDNET_REFERENCE: &[(&str, [f64; 6])] = &[
     ("anet-test-tavern", [0.887, 0.600, 0.774, 0.788, 0.815, 0.426]),
     ("anet-test-bps", [0.850, 0.734, 0.790, 0.734, 0.844, 0.454]),
 ];
+
+/// AugmentedNet's figures on its full test set, from the same table. They pool the frames of the collections above, both
+/// analyses of TAVERN included; the table has no row for Mozart's sonatas, which `anet-test` also holds.
+pub const AUGMENTEDNET_ALL: [f64; 6] = [0.829, 0.670, 0.797, 0.788, 0.830, 0.464];
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SetRecord {
@@ -247,36 +251,6 @@ pub fn piece_records(results: &[PieceResult]) -> Vec<PieceRecord> {
         search_census: Some(r.timing.census),
     };
     results.iter().map(record).collect()
-}
-
-/// Prints, for each set whose figures AugmentedNet publishes, how often the reading ranked first at the end is exactly
-/// the main expert's label, beside AugmentedNet's figure. This is the one comparison made by exact match, since that
-/// is how the published systems report their figures.
-pub fn print_published(sets: &[SetRecord]) {
-    let published: Vec<(&SetRecord, f64)> = sets
-        .iter()
-        .filter_map(|set| Some((set, AUGMENTEDNET_REFERENCE.iter().find(|(n, _)| *n == set.name)?.1[5])))
-        .collect();
-    if published.is_empty() {
-        return;
-    }
-    println!(
-        "
-exact match with the expert's label, as the published systems report it (%)"
-    );
-    println!("{:<28} {:>8} {:>13}", "", "harmo", "AugmentedNet");
-    for (set, reference) in published {
-        println!("{:<28} {:>8.1} {:>13.1}", set.name, exact_share(set), 100.0 * reference);
-    }
-}
-
-/// Returns the share of the frames, in percent, where the reading ranked first at the end is exactly the main
-/// expert's label.
-pub fn exact_share(set: &SetRecord) -> f64 {
-    let Some(practical) = &set.practical else {
-        return f64::NAN;
-    };
-    100.0 * practical.main[Kind::Exact.index()] as f64 / practical.frames.max(1) as f64
 }
 
 /// Prints, for each set with two experts, how often both their readings are offered where they differ, and how much

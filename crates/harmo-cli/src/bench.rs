@@ -10,6 +10,7 @@ use harmo::engine::ruleset::RuleSet;
 use harmo::rules::default_rules;
 use harmo_bench::judging_point::{ByPoint, JudgingPoint};
 use harmo_bench::report::headline::{DETAIL, Headline, print_headline, print_order_share};
+use harmo_bench::report::published::print_published;
 use harmo_bench::report::second_check::SecondCheck;
 use harmo_bench::report::summary::print_summary;
 use harmo_bench::report::{self, RunRecord};
@@ -82,6 +83,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     }
     if args.has("detail") {
         print_order_share(headline);
+        print_published(&pieces, &results, settled_lag)?;
         detail::print_detail(&sets_summary, &results, previous.as_ref(), settled_lag);
         let slices: usize = results.iter().map(|r| r.slices).sum();
         println!("\nanalyzed {} pieces ({slices} slices) in {seconds:.2}s", results.len());
