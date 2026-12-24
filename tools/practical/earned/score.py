@@ -7,7 +7,8 @@ an acceptable and of a poor reading offered after the first is the mean of its g
 group's share of those readings on `tune`, given as frames per group (right and written differently are taken as
 plausible, since they are an expert's label or say the same by another convention). The weight is the number of
 acceptable readings whose worth makes up for one poor reading: -worth(poor) / worth(acceptable). Its interval comes
-from resampling the places within each group. For comparison it also prints the weight with "less usual" (or
+from resampling the places within each group. Where the acceptable readings come out worth nothing or less, no number of
+them makes up for a poor one, so the weight is infinite. For comparison it also prints the weight with "less usual" (or
 "doubtful") counted as half wrong and as wrong. A group with no share is left out.
 
 usage: python3 tools/practical/earned/score.py SAMPLE.json VERDICTS_DIR right=N written=N defensible=N tendency=N
@@ -16,6 +17,7 @@ usage: python3 tools/practical/earned/score.py SAMPLE.json VERDICTS_DIR right=N 
 
 import collections
 import json
+import math
 import pathlib
 import random
 import sys
@@ -59,7 +61,7 @@ def main():
             return sum(shares[g] * worths[g] for g in groups) / sum(shares[g] for g in groups)
 
         acceptable, poor = mean(["right", "written", "defensible"]), mean(["tendency", "unexplained"])
-        return acceptable, poor, -poor / acceptable
+        return acceptable, poor, -poor / acceptable if acceptable > 0 else math.inf
 
     acceptable, poor, point = weight(places)
     print()

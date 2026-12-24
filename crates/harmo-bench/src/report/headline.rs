@@ -31,23 +31,23 @@ const ACCEPTABLE: &str = "1. Is a good reading offered? The share of the music w
 right, written differently or defensible, judging the whole reading, the key alone and the chord alone. The moments \
 whose notes state no chord (a single line, bare octaves or two voices that hold no complete triad within a quarter \
 note) are left out and judged apart (below).";
-const POOR: &str = "2. Fewer poor readings offered: the readings offered that are not acceptable (against a tendency \
+const DOUBTFUL: &str = "2. Fewer doubtful readings offered: the readings offered that are not acceptable (against a tendency \
 or unexplained), whatever their rank, per moment, judging the whole reading, the key alone and the chord alone. A \
-moment with no reading has no poor one, so two versions are compared only at the moments where both offer something. \
+moment with no reading has no doubtful one, so two versions are compared only at the moments where both offer something. \
 A rise is allowed where that layer's readings are earned (below).";
 const NOTHING: &str = "Where is nothing offered? The share of the music with no reading at all, so nothing by layer \
 either, for information. A good reading lost or gained with all the others at a moment counts in 1.";
 const EARNED: &str = "Are the readings offered earned? Per moment, over the same moments as 2, the readings offered that are right, written \
-differently or defensible, less those that are not times the weight of a poor one, as measured by blind judging: \
-0.9 for whole readings, 0.2 for the key alone, 0.8 for the chord alone. Where the interval of its change is not \
-wholly below zero, a rise in that layer's poor readings does not count against the change, in the set or collection \
+differently or defensible, less those that are not times the weight of a doubtful one, as measured by blind judging: \
+13.8 for whole readings and 1.2 for the key alone. For the chord alone no number of acceptable ones was found to make up \
+for a doubtful one, so only the doubtful ones count. Where the interval of its change is not wholly below zero, a rise in that layer's doubtful readings does not count against the change, in the set or collection \
 concerned.";
-const LAYER_POOR: &str = "2b. Fewer poor keys and chords offered by layer: the keys and chords offered one layer at a \
+const LAYER_DOUBTFUL: &str = "2b. Fewer doubtful keys and chords offered by layer: the keys and chords offered one layer at a \
 time, whatever their rank, judged by the key alone and the chord alone, that are not acceptable, per moment, compared \
 as in 2 only where both versions offer something. A rise is allowed where that layer's offers are earned (below).";
 const LAYER_EARNED: &str = "Are the offers by layer earned? Per moment, over the same moments, the keys and chords offered by layer that are \
-right, written differently or defensible, less those that are not times the weight of a poor one: 0.2 for keys, 0.8 for \
-chords.";
+right, written differently or defensible, less those that are not times the weight of a doubtful one: 1.2 for keys. For \
+chords only the doubtful ones count, as above.";
 const BOTH: &str = "3. When experts disagree, are both views offered? Where two experts give different readings, \
 the share of the music where the engine offers both, each layer offered on its own.";
 const SHARED: &str = "4. Where experts agree, is their reading offered? Where two experts give the same reading, the \
@@ -73,14 +73,14 @@ share a rank. The share of the music where a reading within the first k ranks, f
 differently or defensible, judging the whole reading, the key alone and the chord alone, with the moments whose notes \
 state no chord left out as in 1; beside it, the mean number of readings within those ranks. The options of one \
 reading not yet settled count as one reading.";
-const RANK_POOR: &str = "R2. Poor readings in the ranks before the first rank that holds an acceptable one, per \
+const RANK_DOUBTFUL: &str = "R2. Doubtful readings in the ranks before the first rank that holds an acceptable one, per \
 moment at which an acceptable reading is offered.";
 const SUMMARY: &str = "Summary at equal numbers of readings. A rank figure can rise just because ranks grow larger, \
 so the change is judged by these: each the mean over every order of the readings within each rank, computed exactly.";
 const FIRST_K: &str = "E1. Expected acceptable among the first k readings: the expected share of the music where a \
 reading among the first k offered, for k = 1, 2 and 3, is acceptable. Where fewer than k readings are offered, the \
 whole list counts.";
-const POOR_BEFORE: &str = "E2. Expected poor readings before the first acceptable one: per moment at which an \
+const DOUBTFUL_BEFORE: &str = "E2. Expected doubtful readings before the first acceptable one: per moment at which an \
 acceptable reading is offered, the readings against a tendency or unexplained expected before the first acceptable \
 one.";
 const BY_CHANCE: &str = "How often a tie decides the first place, for information: the share of the music where the \
@@ -279,7 +279,7 @@ impl<'a> Headline<'a> {
     }
 
     /// Returns the figure's values over the set's pieces: before and after over the pieces of both runs
-    /// where the previous run has the figure, and after alone otherwise. The figures on poor readings are compared
+    /// where the previous run has the figure, and after alone otherwise. The figures on doubtful readings are compared
     /// over the moments where both runs offer something, and given alone where the previous run does not record what
     /// it offers at each moment.
     pub fn values(&self, set: &str, figure: Figure) -> Option<Values> {
@@ -394,9 +394,9 @@ pub fn print_headline(headline: &Headline) {
     println!("\n{JUDGED}");
     heading("What a change should improve");
     check_section(headline, ACCEPTABLE, &CHECKS[0]);
-    check_section(headline, POOR, &CHECKS[1]);
+    check_section(headline, DOUBTFUL, &CHECKS[1]);
     section(headline, EARNED, &[(Figure::Earned, &["whole", "key", "chord"])]);
-    check_section(headline, LAYER_POOR, &CHECKS[4]);
+    check_section(headline, LAYER_DOUBTFUL, &CHECKS[4]);
     section(headline, LAYER_EARNED, &[(Figure::LayerEarned, &["key", "chord"])]);
     section(headline, NOTHING, &[(Figure::NothingOffered, &["share"])]);
     check_section(headline, BOTH, &CHECKS[2]);
@@ -408,10 +408,10 @@ pub fn print_headline(headline: &Headline) {
     let ranks: &[(Figure, &[&str])] =
         &[(Figure::RankAcceptable, &FIRST_K_COLUMNS), (Figure::RankReadings, &RANK_READINGS_COLUMNS)];
     section(headline, RANKS, ranks);
-    section(headline, RANK_POOR, &[(Figure::RankPoorBefore, &["whole", "key", "chord"])]);
+    section(headline, RANK_DOUBTFUL, &[(Figure::RankDoubtfulBefore, &["whole", "key", "chord"])]);
     println!("\n{SUMMARY}");
     check_section(headline, FIRST_K, &ORDER_CHECKS[0]);
-    check_section(headline, POOR_BEFORE, &ORDER_CHECKS[1]);
+    check_section(headline, DOUBTFUL_BEFORE, &ORDER_CHECKS[1]);
     section(headline, BY_CHANCE, &[(Figure::FirstByChance, &["first rank shared", "whole", "key", "chord"])]);
     crate::report::summary::print_beside(headline);
     if headline.is_judged() {
@@ -539,11 +539,11 @@ fn decimals(figure: Figure) -> Vec<usize> {
     let decimals = match figure {
         Figure::AlternativesPerMoment(_)
         | Figure::Earned
-        | Figure::PoorPerMoment
-        | Figure::LayerPoor
+        | Figure::DoubtfulPerMoment
+        | Figure::LayerDoubtful
         | Figure::LayerEarned => 4,
         Figure::NothingOffered | Figure::MeanOffered | Figure::RankReadings | Figure::EqualReadings => 2,
-        Figure::RankPoorBefore => 4,
+        Figure::RankDoubtfulBefore => 4,
         _ => 1,
     };
     vec![decimals; 9]

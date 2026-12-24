@@ -1,0 +1,25 @@
+U024: quartets-beethoven-ludwig-van-op131-7, measure 316, time 1266.5 (quarter notes from the start)
+judging point: time 1274.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c#: III6
+chord to judge: III65 in c# (C-sharp minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-7 around 1266.5
+--- expert (main)
+m315     1260.00   c#: VI [AM]
+m316     1264.00   c#: III6 [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m314 1259.5: D#5 [B2 D#5 D#6]
+  m315 1260: A2 C#5 E5 C#6
+  m315 1261.5: F#5 [A2 C#5 C#6]
+  m315 1262: G#5 [A2 C#5 C#6]
+  m315 1263.5: A5 [A2 C#5 C#6]
+  m316 1264: G#2 B4 B5
+  m316 1266: A3 A4 [G#2 B4 B5]   <== the moment, at time 1266.5, while these notes sound
+  m316 1267.5: B3 B4 [G#2 B4 B5]
+  m317 1268: F#2 C#4 A4 C#5 A5
+  m317 1269.5: D#4 D#5 [F#2 A4 A5]
+  m317 1270: E4 E5 [F#2 A4 A5]
+  m317 1271.5: F#4 F#5 [F#2 A4 A5]
+  m318 1272: E2 G#4 G#5
+  m318 1273.5: C#4 C#5
+  m318 1274: F#2 D#3 D#4 A5   (last onset heard by the judging point)

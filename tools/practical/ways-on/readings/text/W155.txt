@@ -1,0 +1,70 @@
+W155: piano-sonatas-mozart-wolfgang-amadeus-k281-3, measure 24, time 95.875 (quarter notes from the start)
+judging point: time 103.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio | F: V65
+chord to judge: iii43 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k281-3 around 95.875
+--- expert (main)
+m22        88.00   F: I [FM]
+m22        89.00   F: I6 [FM]
+m23        90.00   F: viio64 [Ed]
+m23        91.00   F: viio6 [Ed]
+m23        92.00   F: I6 [FM]
+m23        93.00   F: I [FM]
+m24        94.00   F: viio6 [Ed]
+m24        95.00   F: viio [Ed]
+--- expert (DT)
+m22        88.00   F: I [FM]
+m23        90.00   F: V43 [CMm7]
+m23        92.00   F: I6 [FM]
+m23        93.00   F: I [FM]
+m24        94.00   F: V65 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m22 88: F4
+  m22 88.3333: Bb5 [F4]
+  m22 88.6667: A5 [F4]
+  m22 89: A4
+  m22 89.3333: G5 [A4]
+  m22 89.6667: F5 [A4]
+  m23 90: Bb4
+  m23 90.3333: A5 [Bb4]
+  m23 90.6667: G5 [Bb4]
+  m23 91: G4
+  m23 91.3333: F5 [G4]
+  m23 91.6667: E5 [G4]
+  m23 92: A4
+  m23 92.3333: G5 [A4]
+  m23 92.6667: F5 [A4]
+  m23 93: F3
+  m23 93.3333: A4 [F3]
+  m23 93.6667: C5 [F3]
+  m24 94: G3
+  m24 94.3333: C5 [G3]
+  m24 94.6667: Bb4 [G3]
+  m24 95: E3
+  m24 95.3333: A4 [E3]
+  m24 95.6667: G4 [E3]   <== the moment, at time 95.875, while these notes sound
+  m24 96: F3
+  m24 96.3333: Bb4 [F3]
+  m24 96.6667: A4 [F3]
+  m24 97: A3
+  m24 97.3333: G4 [A3]
+  m24 97.6667: F4 [A3]
+  m25 98: Bb3
+  m25 98.3333: A4 [Bb3]
+  m25 98.6667: G4 [Bb3]
+  m25 99: G3
+  m25 99.3333: F4 [G3]
+  m25 99.6667: E4 [G3]
+  m25 100: A3
+  m25 100.333: F4 [A3]
+  m25 100.667: A4 [A3]
+  m25 101: C5
+  m25 101.333: F5
+  m25 101.667: A5
+  m26 102: Bb2 Bb3 D5
+  m26 102.333: G5 [Bb2 Bb3]
+  m26 102.667: F#5 [Bb2 Bb3]
+  m26 103: G5 [Bb2 Bb3]
+  m26 103.333: Bb5 [Bb2 Bb3]
+  m26 103.667: A5 [Bb2 Bb3]   (last onset heard by the judging point)

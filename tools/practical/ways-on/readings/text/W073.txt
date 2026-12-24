@@ -1,0 +1,97 @@
+W073: piano-sonatas-mozart-wolfgang-amadeus-k284-3, measure 201, time 804.125 (quarter notes from the start)
+judging point: time 812.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V | A: V7
+chord to judge: iii65 in A (A major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k284-3 around 804.125
+--- expert (main)
+m200      798.00   D: I6 [DM]
+m200      800.00   D: i6 [Dm]
+m201      802.00   A: V7 [EMm7]
+m201      803.00   A: V [EM]
+--- expert (DT)
+m200      798.00   D: I6 [DM]
+m200      800.00   D: i6 [Dm]
+m201      802.00   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m199 796.25: E5 [A3]
+  m199 796.5: D#5 [A3]
+  m199 796.75: E5 [A3]
+  m199 797: F5
+  m199 797.25: F#5
+  m199 797.5: G5
+  m199 797.75: G#5
+  m200 798: F#3 A5
+  m200 798.25: A3 [A5]
+  m200 798.5: D4 [A5]
+  m200 798.75: A3 [A5]
+  m200 799: F#3 F#5
+  m200 799.25: A3 [F#5]
+  m200 799.5: D4 E5
+  m200 799.75: A3 D5
+  m200 800: F3 D5
+  m200 800.25: A3 [D5]
+  m200 800.5: D4 [D5]
+  m200 800.75: A3 [D5]
+  m200 801: F3 [D5]
+  m200 801.062: E5 [F3]
+  m200 801.125: D5 [F3]
+  m200 801.188: C#5 [F3]
+  m200 801.25: A3 D5
+  m200 801.312: Eb5 [A3]
+  m200 801.375: E5 [A3]
+  m200 801.438: F5 [A3]
+  m200 801.5: D4 F#5
+  m200 801.562: G5 [D4]
+  m200 801.625: G#5 [D4]
+  m200 801.688: A5 [D4]
+  m200 801.75: A3 Bb5
+  m200 801.812: B5 [A3]
+  m200 801.875: C6 [A3]
+  m200 801.938: C#6 [A3]
+  m201 802: E3 D6
+  m201 802.25: G#3 [D6]
+  m201 802.5: B3 [D6]
+  m201 802.75: G#3 C#6
+  m201 802.875: D6 [G#3]
+  m201 803: E3 B5
+  m201 803.25: G#3 [B5]
+  m201 803.5: B3 [B5]
+  m201 803.75: G#3 A#5
+  m201 803.875: B5 [G#3]
+  m201 804: E3 G#5   <== the moment, at time 804.125, while these notes sound
+  m201 804.25: G#3 [G#5]
+  m201 804.5: B3 [G#5]
+  m201 804.75: G#3 F#5
+  m201 804.875: G#5 [G#3]
+  m201 805: G#3 D5
+  m201 805.25: B3 [D5]
+  m201 805.5: E4 [D5]
+  m201 805.75: B3 C#5
+  m201 805.875: D5 [B3]
+  m202 806: A3 C#5
+  m202 806.125: D5 [A3]
+  m202 806.25: C#5 [A3]
+  m202 806.375: D5 [A3]
+  m202 806.5: D#5 [A3]
+  m202 806.625: E5 [A3]
+  m202 806.75: D#5 [A3]
+  m202 806.875: E5 [A3]
+  m202 807: D3 E#5
+  m202 807.125: F#5 [D3]
+  m202 807.25: E#5 [D3]
+  m202 807.375: F#5 [D3]
+  m202 807.5: G#5 [D3]
+  m202 807.625: A5 [D3]
+  m202 807.75: G#5 [D3]
+  m202 807.875: A5 [D3]
+  m202 808: E3 A3 C#5
+  m202 808.25: D5 [E3 A3]
+  m202 808.5: D#5 [E3 A3]
+  m202 808.75: E5 [E3 A3]
+  m202 809: E3 G#3 D5
+  m202 809.5: C#5 [E3 G#3]
+  m202 809.75: B4 [E3 G#3]
+  m203 810: A2 E3 A3 D4 E4 B4
+  m203 811: C#4 A4 [A2 E3 A3 E4]
+  mX24 812: A5   (last onset heard by the judging point)

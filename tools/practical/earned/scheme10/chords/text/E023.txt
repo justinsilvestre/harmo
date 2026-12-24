@@ -1,0 +1,59 @@
+E023: variations-and-grounds-beethoven-ludwig-van-woo-64, measure 50, time 193.667 (quarter notes from the start)
+judging point: time 201.667 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: ii6/V | F: ii6/V
+chord to judge: F M (F major triad, root position)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-64 around 193.667
+--- expert (main)
+m48       187.00   F: It6/v [F#It+6]
+m49       189.00   F: I64/V [CM]
+m49       191.00   F: vi/V [Am]
+m50       193.00   F: ii6/V [Dm]
+--- expert (B)
+m49       189.00   F: vi/V [Am]
+m50       193.00   F: ii6/V [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m48 186: A2 [F4 F5]
+  m48 186.333: C3 [F4 F5]
+  m48 186.667: F3 [C3 F4 F5]
+  m48 187: Ab2
+  m48 187.333: C3
+  m48 187.667: F#3 [C3]
+  m48 188: Ab2 C5 C6
+  m48 188.333: C3 [C5 C6]
+  m48 188.667: F#3 [C3 C5 C6]
+  m49 189: G2 C5 C6
+  m49 189.333: C3 [C5 C6]
+  m49 189.667: G3 [C3 C5 C6]
+  m49 190: G2 D5 D6
+  m49 190.333: C3 [D5 D6]
+  m49 190.667: G3 [C3 D5 D6]
+  m49 191: A2 E5 E6
+  m49 191.333: C3 [E5 E6]
+  m49 191.667: E3 [C3 E5 E6]
+  m49 192: A2 C5 C6
+  m49 192.333: C3 [C5 C6]
+  m49 192.667: E3 [C3 C5 C6]
+  m50 193: F2 F5 F6
+  m50 193.333: A2 [F5 F6]   <== the moment, at time 193.667, while these notes sound
+  m50 193.667: D3 [A2 F5 F6]
+  m50 194: F2 [F5 F6]
+  m50 194.333: A2 [F5 F6]
+  m50 194.667: D3 [A2 F5 F6]
+  m50 195: G2 D5 D6
+  m50 195.333: B2 [D5 D6]
+  m50 195.667: F3 [B2 D5 D6]
+  m50 196: G2 [D5 D6]
+  m50 196.333: B2 [D5 D6]
+  m50 196.667: F3 [B2 D5 D6]
+  m51 197: C3 C5 C6
+  m51 197.333: E3 [C5 C6]
+  m51 197.667: G3 [E3 C5 C6]
+  m51 198: C4 [C5 C6]
+  m51 198.333: G3 [C5 C6]
+  m51 198.667: E3 [G3 C5 C6]
+  m51 199: C3
+  m51 200: C5 C6
+  m52 201: F5 F6
+  m52 201.333: C3 [F5 F6]
+  m52 201.667: F3 [C3 F5 F6]   (last onset heard by the judging point)

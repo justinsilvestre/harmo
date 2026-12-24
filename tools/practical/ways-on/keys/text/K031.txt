@@ -1,0 +1,43 @@
+K031: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-14-allnachtlich-im-traume, measure 22, time 45.75 (quarter notes from the start)
+judging point: time 53.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: V65/V
+key to judge: E (E major)
+
+=== openscore-liedercorpus-schumann-robert-dichterliebe-op-48-14-allnachtlich-im-traume around 45.75
+--- expert (main)
+m20        39.50   B: ii6 [C#m]
+m20        40.50   B: V6/V [C#M]
+m21        41.50   B: V [F#M]
+m22        43.50   B: V7/IV [BMm7]
+m22        44.50   B: IV [EM]
+m22        45.50   B: V65/V [C#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 38: B3 D#4 F#4 [B1 F#2]
+  m19 39: F#4 B4 D#5 [B1 F#2]
+  m20 39.5: E2 E3 C#4 G#4 C#5
+  m20 40.5: E#2 E#3 [C#4 G#4 C#5]
+  m20 41: G#4 [E#2 E#3 C#4]
+  m21 41.5: F#2 F#3 C#4 F#4 A#4 B4
+  m21 42: A#4 [F#2 F#3 C#4 F#4 A#4]
+  m21 43: F#4
+  m22 43.5: B1 B2 A3 B3 D#4 F#4
+  m22 44.25: F#4 [B1 B2 A3 B3 D#4 F#4]
+  m22 44.5: E2 B2 G#3 E4 G#4
+  m22 44.75: G#4 [E2 B2 G#3 E4 G#4]
+  m22 45: F##4 [E2 B2 G#3 E4 G#4]
+  m22 45.25: G#4 [E2 B2 G#3 E4 G#4]
+  m22 45.5: E#2 C#3 C#4 G#4 B4 C#5   <== the moment, at time 45.75, while these notes sound
+  m22 46.25: G#4 [E#2 C#3 C#4 G#4 B4 C#5]
+  m23 46.5: F#2 F#3 B3 D#4 F#4 B4
+  m23 47.25: D#4 [F#2 F#3 B3 D#4 F#4 B4]
+  m23 47.5: A#3 C#4 E4 F#4 [F#2 F#3]
+  m23 48.25: A#3 [F#2 F#3 A#3 C#4 E4 F#4]
+  m24 48.5: B1 B2 B3 C#4 F#4
+  m24 48.75: B3 [B1 B2 B3 F#4]
+  m24 49: B4
+  m24 49.5: A#4
+  m24 50: A#3 C#4 G4 E5
+  m25 50.5: B3 D#4 F#4 D#5
+  m25 51: E#4 G#4 B4 D5 G#5
+  m25 52: F#3 E4 A#4 C#5 F#5
+  m26 53: B3 D#4 B4   (last onset heard by the judging point)

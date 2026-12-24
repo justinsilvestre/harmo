@@ -1,0 +1,51 @@
+E057: openscore-liedercorpus-schubert-franz-winterreise-d-911-11-fruhlingstraum, measure 11, time 33 (quarter notes from the start)
+judging point: time 41 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7
+chord to judge: V65 in A (A major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-11-fruhlingstraum around 33
+--- expert (main)
+m10        27.50   A: I [AM]
+m11        30.50   A: ii6 [Bm]
+m11        32.00   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 25: F#4 [A4]
+  m9 25.25: G#4 [F#4]
+  m9 25.5: F#4 A4
+  m9 26: A2 F#3 A3 D4 F#4
+  m9 26.5: F#4 A4
+  m9 27: A4 D5
+  m10 27.5: A2 E3 A3 C#4 C#5
+  m10 28: E4 [C#5]
+  m10 28.5: A4 E5
+  m10 29: A2 E3 A3 C#4 A4
+  m10 29.5: E4
+  m10 30: G#4 A4
+  m11 30.5: D3 D4 F#4
+  m11 31: F#4 [F#4]
+  m11 31.25: E#4 [F#4]
+  m11 31.5: F#4 B4
+  m11 32: E3 D4 G#4
+  m11 32.5: E4 [G#4]
+  m11 32.75: F#4 [E4]
+  m11 33: G#4 B4   <== the moment
+  m12 33.5: A3 C#4 A4
+  m12 34: E4 C#5
+  m12 34.5: A4 E5
+  m12 35: C#3 C#4 [E5]
+  m12 35.5: E4 D5
+  m12 35.75: C#5 [E4]
+  m12 36: A4 B4
+  m12 36.25: A4 [A4]
+  m13 36.5: D3 D4 G#4
+  m13 37: F#4 [G#4]
+  m13 37.25: F#4 [F#4]
+  m13 37.5: F#4 B4
+  m13 38: E3 B3 D5
+  m13 38.5: E4 [D5]
+  m13 38.75: G#4 [E4]
+  m13 39: D4 G#4
+  m14 39.5: A2 E3 A3 C#4 A4
+  m14 40: E4 [A2 E3 A3 C#4 A4]
+  m14 40.5: C#5 [A2 E3 A3 C#4]
+  m14 41: C#4 A4 [A2 E3 A3]   (last onset heard by the judging point)

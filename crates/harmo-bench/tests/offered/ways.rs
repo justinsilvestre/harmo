@@ -73,7 +73,10 @@ impl Lister<'_> {
         } else {
             let parent = heard.parent_of(hypothesis);
             let link = if heard.previous_of(hypothesis) == parent { Link::Opens } else { Link::Extends };
-            (parent != KeyHypothesisId::NONE).then_some((parent, link)).into_iter().collect()
+            let own = (parent != KeyHypothesisId::NONE).then_some((parent, link));
+            own.into_iter()
+                .chain(heard.merged().pasts_of(hypothesis).map(|past| (past, Link::Merged)))
+                .collect()
         };
         let mut ways = BTreeSet::new();
         let mut is_listed = true;

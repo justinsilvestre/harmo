@@ -1,0 +1,191 @@
+[
+ {
+  "name": "U054",
+  "verdict": "less usual",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "E3 C#4 G4 A#4 sound together for the whole chord. The root and bass agree, but G is a sustained seventh that the triad label ignores."
+ },
+ {
+  "name": "U055",
+  "verdict": "wrong",
+  "difference": "seventh added, applied chord",
+  "confidence": "high",
+  "reason": "E3 E4 G#4 B4 is a plain tonic triad after a B major cadence; no D sounds until measure 8, over another bass."
+ },
+ {
+  "name": "U056",
+  "verdict": "less usual",
+  "difference": "another inversion, seventh added",
+  "confidence": "low",
+  "reason": "The run F3 Eb3 D3 C3 over F suits a dominant seventh, but A3 was only one note of the falling scale after F3 on the downbeat, and C3 sounds at the moment."
+ },
+ {
+  "name": "U057",
+  "verdict": "wrong",
+  "difference": "seventh added, applied chord",
+  "confidence": "high",
+  "reason": "Only C#4 and A4 sound; the bass then goes A3 G#3 and reaches G3 a beat and more later, already with D4 above it."
+ },
+ {
+  "name": "U058",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "A4 is struck in the bass on the beat and held under F5, moving on to Bb4. Root position only works by carrying F4 over from the beat before."
+ },
+ {
+  "name": "U059",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "C4 E4 G4 G5 is a plain triad; B3 arrives only with the next dominant seventh chord."
+ },
+ {
+  "name": "U060",
+  "verdict": "expert questionable",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "D4 is the lowest note throughout measures 227 and 228 until F3 enters at the end; the Ab bass of the expert's 43 does not sound below it there, so root position fits better."
+ },
+ {
+  "name": "U061",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "high",
+  "reason": "Bb3 and Db4 sound, so a first inversion could be heard, but no F sounds; F3 later is only a neighbour to Gb3."
+ },
+ {
+  "name": "U062",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Bb2 F3 Bb3 opens the bar and the same dominant seventh continues above it, so Bb can be heard as the bass; Ab4 is the lowest new note and falls to G4, which supports the expert."
+ },
+ {
+  "name": "U063",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "C3 G3 E4 C5 is a plain cadential tonic; B3 comes only with the next chord over G3."
+ },
+ {
+  "name": "U064",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "G2 B3 D4 G4 is held as the final tonic of the phrase and no F# sounds."
+ },
+ {
+  "name": "U065",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "D3 is really the lowest note under G3 and D4, as the reading says; the expert treats that repeated D as a tonic pedal under a root-position chord."
+ },
+ {
+  "name": "U066",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Eb2 Eb3 on the downbeat is the bass, returning at the next half bar; Bb3 Eb4 G4 is only the repeated accompaniment chord above it."
+ },
+ {
+  "name": "U067",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "An unaccompanied C major arpeggio follows C2 in the bass; G4 is just a passing low point of the melody and E5 sounds at the moment."
+ },
+ {
+  "name": "U068",
+  "verdict": "less usual",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "Bb3 gives way to A3 for one beat within a C7 chord, but Bb sounds just before and returns at once before the move to F, so the seventh is still in force."
+ },
+ {
+  "name": "U069",
+  "verdict": "another hearing",
+  "difference": "seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "Bb5 is a real seventh falling to Ab5, and E4 is the lowest note on this beat; the expert keeps the C3 bass of the bar in mind and treats Bb as melodic."
+ },
+ {
+  "name": "U070",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "D3 and D5 sound at the moment in a bare tonic arpeggio; A2 was only the short upbeat note before."
+ },
+ {
+  "name": "U071",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "A3 C#4 and C#5 sound, with D5 passing up to E5; there is no G#."
+ },
+ {
+  "name": "U072",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Eb2 has just sounded as the bass under G4 and Bb4, with Db4 following, so root position is natural; the expert takes the bass as Bb, which Bb3 on the next beat supports."
+ },
+ {
+  "name": "U073",
+  "verdict": "less usual",
+  "difference": "same notes without the seventh, another numeral",
+  "confidence": "medium",
+  "reason": "Ab2 F3 D4 F5 fits D diminished, but it moves through C4 and F#5 to G major as a predominant in C minor and does not lead to E flat."
+ },
+ {
+  "name": "U074",
+  "verdict": "wrong",
+  "difference": "another chord, another key",
+  "confidence": "high",
+  "reason": "A#4 is a chromatic passing note in the climb G#4 A4 A#4 B4 B#4 C#5 after the half cadence on E; no F# minor chord sounds."
+ },
+ {
+  "name": "U075",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "Only Eb in octaves sounds. A flat over Eb could be imagined from the notes before, but nothing here makes G a seventh of it."
+ },
+ {
+  "name": "U076",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "F3 A4 F5 is a plain cadential tonic, followed by F2, C4 and F4; no E sounds."
+ },
+ {
+  "name": "U077",
+  "verdict": "expert questionable",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "B3 is the bass on the downbeat under E#5, and D4 G#4 are the chords above it; with root E# that is the fifth in the bass, so 43 fits better than the expert's 2."
+ },
+ {
+  "name": "U078",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "C#4 and G#5 sound after E#5, with no B; B5 comes only later as a melodic note over A3."
+ },
+ {
+  "name": "U079",
+  "verdict": "less usual",
+  "difference": "another inversion, seventh left out",
+  "confidence": "medium",
+  "reason": "B3 D4 G4 sound just now, but F2 and F3 set the bass and seventh in the bar before, F4 returns on the next beat and the bass resolves to E2."
+ },
+ {
+  "name": "U080",
+  "verdict": "another hearing",
+  "difference": "another key, same chord as an applied dominant",
+  "confidence": "medium",
+  "reason": "A2 C#4 A4 follows an E major cadence chord that points to A, and it moves on to D major, so an applied dominant in A minor is sound; the later G and C chords support the expert's C major."
+ }
+]

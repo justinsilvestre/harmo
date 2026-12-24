@@ -1,0 +1,35 @@
+K030: piano-sonatas-beethoven-ludwig-van-op002-no2-1, measure 229, time 456.5 (quarter notes from the start)
+judging point: time 464.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7
+key to judge: a (A minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no2-1 around 456.5
+--- expert (main)
+m226      450.50   A: I [AM]
+m227      452.50   A: ii [Bm]
+m229      456.50   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m225 450: E3 E4
+  m225 450.125: D3 D4
+  m225 450.25: C#3 C#4
+  m225 450.375: B2 B3
+  m226 450.5: A2 A3
+  m226 452: A3 A4 A5
+  m227 452.5: F#3 F#4 F#5
+  m227 454: F#3 F#4
+  m227 454.125: E3 E4
+  m227 454.25: D3 D4
+  m227 454.375: C#3 C#4
+  m228 454.5: B2 B3
+  m228 456: D4 D5 D6
+  m229 456.5: B3 B4 B5   <== the moment
+  m229 457.5: G#3 G#4 G#5
+  m230 458.5: E3 E4 E5
+  m230 459.5: D3 D4 D5
+  m231 460.5: B2 B3 B4
+  m231 461.5: G#2 G#3 G#4
+  m232 462.5: E2 E3 E4
+  m232 464: A3
+  m232 464.167: C#4
+  m232 464.333: E4 [C#4]
+  m233 464.5: A2 C#3 E3 A3 A4   (last onset heard by the judging point)

@@ -1,0 +1,46 @@
+E017: piano-sonatas-mozart-wolfgang-amadeus-k310-3, measure 160, time 318.5 (quarter notes from the start)
+judging point: time 326.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I/V | E: I
+chord to judge: E mm7 2 (E minor seventh, 2)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k310-3 around 318.5
+--- expert (main)
+m156      311.00   A: ii6/V [F#m]
+m157      312.00   A: I64/V [EM]
+m157      313.00   A: V/V [BM]
+m158      314.00   A: I/V [EM]
+--- expert (DT)
+m156      311.00   E: ii6 [F#m]
+m157      312.00   E: I64 [EM]
+m157      313.00   E: V [BM]
+m158      314.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m156 310.5: E5 [E4 G#4]
+  m156 311: A3 A4 C#5
+  m156 311.5: F#5 [A3 A4]
+  m157 312: B3 G#4 B4 E5
+  m157 313: F#4 D#5 [B3 B4]
+  m158 314: E4 E5
+  m158 315: E3
+  m159 316: E5
+  m159 316.5: D#5
+  m159 317: E5
+  m159 317.5: F#5
+  m160 318: E5
+  m160 318.5: D5   <== the moment
+  m160 319: C#5
+  m160 319.5: B4
+  m161 320: E4 G4 A#4
+  m161 320.5: B4 [E4 G4]
+  m161 321: E4 G4 C#5
+  m161 321.5: A#4 [E4 G4]
+  m162 322: D4 F#4 B4
+  m162 322.5: A#4 [D4 F#4]
+  m162 323: B4
+  m162 323.5: C#5
+  m163 324: D5
+  m163 324.5: C#5
+  m163 325: D5
+  m163 325.5: E5
+  m164 326: D5
+  m164 326.5: C5   (last onset heard by the judging point)

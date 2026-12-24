@@ -1,0 +1,142 @@
+[
+ {
+  "name": "E041",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "E4 is a neighbour between two F4s over A3 with C6 held; the harmony stays F major and E is not the bass or a chord fifth."
+ },
+ {
+  "name": "E042",
+  "verdict": "wrong",
+  "relation": "different chord (root of V left out)",
+  "confidence": "medium",
+  "reason": "E6 is held through the moment and E sounds in the bass just before, so the root is E; the D is a passing bass note making at most E7 in third inversion."
+ },
+ {
+  "name": "E043",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only B5 sounds, reached by a chromatic climb, and the next beat gives D#4 F#4 B4: B major. No G# supports a G# minor chord."
+ },
+ {
+  "name": "E044",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "At the moment C4 sounds over held F3 in a falling scale; the D4 before and Bb3 after are passing or appoggiatura notes and A3 with F follows, so no B-flat major seventh is formed."
+ },
+ {
+  "name": "E045",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "low",
+  "reason": "The unaccompanied line C5-G4-Eb4-G4 spells C minor, but G4 is one beat inside the broken chord after a longer C5, so naming it as the bass strains."
+ },
+ {
+  "name": "E046",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "The harmony is E-flat major, but the bar's bass is the low Eb2/Eb3; G3 sounds only briefly off the beat as an inner note of the arpeggio."
+ },
+ {
+  "name": "E047",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "C4 Eb4 with Ab4 around it is A-flat major, and the bass of this beat is Eb3, struck on the beat in an alternating Ab2-Eb3 bass."
+ },
+ {
+  "name": "E048",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "The harmony is E-flat major, but the bass is the downbeat Eb2; G3 is only one passing note of the rising arpeggio Eb2-Bb2-G3-Bb3."
+ },
+ {
+  "name": "E049",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "D2 with D4 and A4 held gives D as root; no F# sounds and the C2 in the bass is a decorative scale note."
+ },
+ {
+  "name": "E050",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The octave C2-C3 follows the leading note B and goes on to Eb, giving C minor; the A belongs only to the quick slide G-A-B before it."
+ },
+ {
+  "name": "E051",
+  "verdict": "doubtful",
+  "relation": "root of V7 left out, ninth added",
+  "confidence": "medium",
+  "reason": "E, G, Bb and Db do sound, but C3 and C4 are held beneath and among them as the root of a C dominant ninth; G3 was the lowest note only earlier in the bar."
+ },
+ {
+  "name": "E052",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "F3 F4 A4 C5 is a plain F major triad; E3 comes only afterwards as a passing bass note between F3 and D3."
+ },
+ {
+  "name": "E053",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F#3 A3 D5 is D major in first inversion with D held long; C5 comes only four beats later as a seventh."
+ },
+ {
+  "name": "E054",
+  "verdict": "doubtful",
+  "relation": "different chord",
+  "confidence": "low",
+  "reason": "Only A sounds (A3, A4) as an upbeat to D3 with F#4 D5; it could continue the D major of the bar before, but a bass A leading to D is more naturally the dominant."
+ },
+ {
+  "name": "E055",
+  "verdict": "wrong",
+  "relation": "root of V7 left out, different bass",
+  "confidence": "medium",
+  "reason": "G2 is struck in the bass at the moment under B3, so G is the root; D3 is not the bass here and F4 only comes later in the running line."
+ },
+ {
+  "name": "E056",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "A3, C#4, A4 and E5 form a plain A major triad; no G sounds in the bass or elsewhere at the moment."
+ },
+ {
+  "name": "E057",
+  "verdict": "plausible",
+  "relation": "seventh left out, another inversion",
+  "confidence": "low",
+  "reason": "G#4-G#5 sound alone on the downbeat as the lowest notes, and the B and D around them fill out the diminished chord; the F, though part of the wider harmony, comes only later in the falling run."
+ },
+ {
+  "name": "E058",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "Bb4 is struck on the downbeat and held with D4, F4 and Ab4, so the chord is B-flat seventh; C5 is a brief offbeat neighbour to Bb4, not a seventh over D."
+ },
+ {
+  "name": "E059",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "The B3 of the preceding suspension resolves to C4 exactly at the moment, leaving C3 E3 C4 E4: a plain C major triad."
+ },
+ {
+  "name": "E060",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "D4 and F4 are held with G#3 throughout the bar and B4 completes G# diminished seventh; E5 was only a passing note in the melody."
+ }
+]

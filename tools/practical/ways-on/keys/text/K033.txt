@@ -1,0 +1,30 @@
+K033: early-choral-monteverdi-claudio-madrigals-book-4-07, measure 50, time 196.25 (quarter notes from the start)
+judging point: time 204.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V
+key to judge: g (G minor)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-07 around 196.25
+--- expert (main)
+m48       190.00   g: I6 [GM]
+m48       191.00   g: I [GM]
+m49       192.00   g: IV6 [CM]
+m49       194.00   g: v6 [Dm]
+m50       196.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m48 189: D5 [F#4 D5]
+  m48 190: G4 B4 D5
+  m48 191: G3 [G4 B4 D5]
+  m49 192: E3 G4 C5
+  m49 194: F3 D5
+  m49 195: D5 [F3 D5]
+  m50 196: G3 G4 B4 D5   <== the moment, at time 196.25, while these notes sound
+  m50 198: Eb4 C5 [G3 G4]
+  m50 199: F4 [G3 Eb4 C5]
+  m50 199.5: Eb4 [G3 Eb4 C5]
+  m51 200: G3 Eb4 F4 C5 D5
+  m51 201: D4 F4 [G3 C5 D5]
+  m51 201.5: C4 [G3 F4 C5 D5]
+  m51 202: D4 G4 B4 [G3 F4]
+  m51 203: D4 Eb4 [G3 G4 B4]
+  m51 203.5: D4 [G3 D4 G4 B4]
+  m52 204: C3 D4 Eb4 G4 C5   (last onset heard by the judging point)

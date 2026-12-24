@@ -1,0 +1,62 @@
+R005: quartets-haydn-franz-joseph-op20-no5-1, measure 134, time 535.125 (quarter notes from the start)
+judging point: time 543.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: i64
+chord to judge: V7 in f (F minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no5-1 around 535.125
+--- expert (main)
+m133      528.00   f: iio [Gd]
+m133      530.00   f: i6 [Fm]
+m134      532.00   f: V43 [CMm7]
+m134      533.00   f: i [Fm]
+m134      534.00   f: iio6 [Gd]
+m134      535.00   f: i64 [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m132 527.25: Ab4 [Eb5]
+  m132 527.5: C4 G4 [Eb5]
+  m132 527.75: Ab4 [C4 Eb5]
+  m133 528: Bb3 Db5
+  m133 528.25: Ab4 [Bb3 Db5]
+  m133 528.5: Bb2 Bb4 [Db5]
+  m133 528.75: F4 [Bb2 Db5]
+  m133 529: Ab4 [Db5]
+  m133 529.25: G4 [Db5]
+  m133 529.5: Bb3 F4 [Db5]
+  m133 529.75: G4 [Bb3 Db5]
+  m133 530: Ab3 E4 C5
+  m133 530.25: G4 [Ab3 E4 C5]
+  m133 530.5: Ab2 F4 Ab4 [C5]
+  m133 530.75: E4 [Ab2 F4 C5]
+  m133 531: G4 [C5]
+  m133 531.25: F4 [C5]
+  m133 531.5: Ab3 C4 E4 [C5]
+  m133 531.75: F4 [Ab3 C4 C5]
+  m134 532: G3 C4 Bb4
+  m134 532.25: F4 [G3 C4 Bb4]
+  m134 532.5: G4 [G3 C4 Bb4]
+  m134 532.75: E4 [G3 C4 Bb4]
+  m134 533: F3 Ab4 [C4]
+  m134 533.25: E4 [F3 C4 Ab4]
+  m134 533.5: C4 F4 [F3 Ab4]
+  m134 533.75: C4 [F3 C4 Ab4]
+  m134 534: Bb2 Bb3 Db4
+  m134 534.25: G4 [Bb2 Bb3 Db4]
+  m134 534.5: Bb4 [Bb2 Bb3 Db4]
+  m134 534.75: G4 [Bb2 Bb3 Db4]
+  m134 535: C3 Ab3 C4 F4   <== the moment, at time 535.125, while these notes sound
+  m134 535.5: C3 G3 Bb3 E4
+  m135 536: F3 Ab3 F4
+  m135 536.5: F3 [F3 Ab3 F4]
+  m135 537: F3 C4 [Ab3]
+  m135 537.5: F3 [Ab3 C4]
+  m135 538: F3 Bb3 Db4
+  m135 538.5: F3 [Bb3 Db4]
+  m135 539: E3 G3 [Bb3 Db4]
+  m135 539.5: E3 [G3 Bb3 Db4]
+  m136 540: F3 Ab3 C4
+  m136 540.5: F3 [Ab3 C4]
+  m136 541: F3 F4 [Ab3]
+  m136 541.5: F3 [Ab3 F4]
+  m136 542: F3 Bb3 Db4
+  m136 542.5: F3 [Bb3 Db4]
+  m136 543: E3 G3 [Bb3 Db4]   (last onset heard by the judging point)

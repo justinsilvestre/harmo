@@ -1,0 +1,55 @@
+S015: openscore-liedercorpus-schubert-franz-winterreise-d-911-02-die-wetterfahne, measure 23, time 65.75 (quarter notes from the start)
+judging point: time 73.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+chord to judge: V7/iv in e (E minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-02-die-wetterfahne around 65.75
+--- expert (main)
+m21        57.75   d: V65/iv [DMm7]
+m21        59.25   d: iv [Gm]
+m22        60.75   d: i6 [Dm]
+m22        62.25   d: iv7 [Gmm7]
+m23        63.75   d: i64 [Dm]
+m23        64.75   d: V7 [AMm7]
+m23        65.25   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 57.75: F#3 C4 D4 C5
+  m21 58.125: Eb5 [F#3 C4 D4 C5]
+  m21 58.25: D5 [F#3 C4 D4]
+  m21 58.5: C5 [F#3 C4 D4 D5]
+  m21 58.75: Bb4 [F#3 C4 D4 D5]
+  m21 59: A4 [F#3 C4 D4 D5]
+  m21 59.25: G3 Bb3 D4 G4
+  m21 59.625: Eb5 [G3 Bb3 D4 G4]
+  m21 59.75: Bb4 D5 [G3 Bb3 D4]
+  m21 60.25: D5 [G3 Bb3 D4 D5]
+  m22 60.75: F3 D4 F4 D5
+  m22 61.25: F5 D6 [F3 D4 F4]
+  m22 61.75: D5
+  m22 62.25: G3 D4 F4 D5
+  m22 62.75: F5 D6 [G3 D4 F4]
+  m22 63.25: D5
+  m23 63.75: A3 D4 F4 D5
+  m23 64.25: A6 [A3 D4 F4 D5]
+  m23 64.5: E5 [A3 D4 F4 A6]
+  m23 64.75: A3 E4 G4 C#5 A6
+  m23 65.25: D4 F4 D5 A6   <== the moment, at time 65.75, while these notes sound
+  m23 66: E3 E4 [D5]
+  m23 66.25: G#3 G#4
+  m23 66.5: B3 B4
+  m24 66.75: D4 D5
+  m24 67.25: B3 B4
+  m24 67.75: G#3 G#4
+  m24 68.25: E3 E4
+  m24 69: F4 F5
+  m24 69.25: E4 E5
+  m24 69.5: F4 F5
+  m25 69.75: E4 E5
+  m25 70.5: D4 D5
+  m25 70.75: B3 B4
+  m25 71: G#3 G#4
+  m25 71.25: E3 E4
+  m25 72.25: E2 E3 E4
+  m26 72.75: C3 C4 C5
+  m26 73.25: B2 B3 B4
+  m26 73.75: A2 A3 A4   (last onset heard by the judging point)

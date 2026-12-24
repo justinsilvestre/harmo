@@ -1,0 +1,73 @@
+U079: piano-sonatas-beethoven-ludwig-van-op002-no3-1, measure 198, time 788.625 (quarter notes from the start)
+judging point: time 796.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V2
+chord to judge: V6 in C (C major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no3-1 around 788.625
+--- expert (main)
+m197      784.00   C: V2 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m196 780.75: F5 [A3 C4]
+  m196 781: C4 F4 A4
+  m196 781.25: A5 [C4 F4]
+  m196 781.5: C4 F4 A4
+  m196 781.75: A5 [C4 F4]
+  m196 782: C4 F4 A4
+  m196 782.25: A5 [C4 F4]
+  m196 782.5: F5 [C4 F4]
+  m196 782.75: C5 [C4 F4]
+  m196 783: A4
+  m196 783.25: F4
+  m196 783.5: C4
+  m196 783.75: A3
+  m197 784: F2 B2 D3 F3 B3
+  m197 784.25: D4 [F2 B2 D3 F3]
+  m197 784.5: G4 [F2 B2 D3 F3]
+  m197 784.75: B4 [F2 B2 D3 F3]
+  m197 785: F3 B3 D4
+  m197 785.25: D5 [F3 B3]
+  m197 785.5: F3 B3 D4
+  m197 785.75: D5 [F3 B3]
+  m197 786: F3 B3 D4
+  m197 786.25: G4 [F3 B3]
+  m197 786.5: B4 [F3 B3]
+  m197 786.75: D5 [F3 B3]
+  m197 787: B3 D4 G4
+  m197 787.25: G5 [B3 D4]
+  m197 787.5: B3 D4 G4
+  m197 787.75: G5 [B3 D4]
+  m198 788: B3 D4 G4
+  m198 788.25: B4 [B3 D4]
+  m198 788.5: D5 [B3 D4]   <== the moment, at time 788.625, while these notes sound
+  m198 788.75: G5 [B3 D4]
+  m198 789: D4 F4 B4
+  m198 789.25: B5 [D4 F4]
+  m198 789.5: D4 F4 B4
+  m198 789.75: B5 [D4 F4]
+  m198 790: D4 F4 B4
+  m198 790.25: B5 [D4 F4]
+  m198 790.5: G5 [D4 F4]
+  m198 790.75: D5 [D4 F4]
+  m198 791: B4
+  m198 791.25: G4
+  m198 791.5: D4
+  m198 791.75: B3
+  m199 792: E2 G2 C3 E3 C4
+  m199 792.25: E4 [E2 G2 C3 E3]
+  m199 792.5: G4 [E2 G2 C3 E3]
+  m199 792.75: C5 [E2 G2 C3 E3]
+  m199 793: G3 C4 E4
+  m199 793.25: E5 [G3 C4]
+  m199 793.5: G3 C4 E4
+  m199 793.75: E5 [G3 C4]
+  m199 794: G3 C4 E4
+  m199 794.25: G4 [G3 C4]
+  m199 794.5: C5 [G3 C4]
+  m199 794.75: E5 [G3 C4]
+  m199 795: C4 E4 G4
+  m199 795.25: G5 [C4 E4]
+  m199 795.5: C4 E4 G4
+  m199 795.75: G5 [C4 E4]
+  m200 796: C4 E4 G4
+  m200 796.25: C5 [C4 E4]
+  m200 796.5: E5 [C4 E4]   (last onset heard by the judging point)

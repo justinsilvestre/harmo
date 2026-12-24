@@ -1,0 +1,29 @@
+E021: early-choral-monteverdi-claudio-madrigals-book-3-03, measure 32, time 124.875 (quarter notes from the start)
+judging point: time 132.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: ii
+chord to judge: viiø65 in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-03 around 124.875
+--- expert (main)
+m30       118.00   C: V [GM]
+m31       120.00   C: I6 [CM]
+m31       121.00   C: IV [FM]
+m31       122.00   C: I6 [CM]
+m32       124.00   C: ii [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m30 117: C5 E5 [C3 C4 G4]
+  m30 118: G3 D4 G4 D5 [C5]
+  m30 119: D4 G4 B4 [G3 D5]
+  m31 120: E4 G4 C5
+  m31 121: F4 [C5]
+  m31 122: G4 [F4 C5]
+  m31 123: E4 G4 G5
+  m32 124: D4 A4 G5   <== the moment, at time 124.875, while these notes sound
+  m32 125: B4 F5 [D4]
+  m32 126: C4 C5 [F5]
+  m32 127: E5 [C4 C5]
+  m33 128: G4 B4 D5
+  m33 129: C5 [G4]
+  m33 130: D5 [G4 C5]
+  m33 131: B4 [G4 D5]
+  m34 132: C4 C5 E5   (last onset heard by the judging point)

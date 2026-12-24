@@ -1,0 +1,78 @@
+Q086: piano-sonatas-beethoven-ludwig-van-op111-1, measure 65, time 257.75 (quarter notes from the start)
+judging point: time 265.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I6
+key to judge: f (F minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 257.75
+--- expert (main)
+m63       250.12   Ab: iv [Dbm]
+m64       252.12   Ab: I64 [AbM]
+m64       254.12   Ab: V65 [EbMm7]
+m65       256.12   Ab: I6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m63 249.875: Db4 [Ab4 Db5 F5]
+  m63 250.125: Ab4 Db5 Fb5
+  m63 250.375: Db2 [Ab4 Db5 Fb5]
+  m63 250.625: Eb2 Ab4 Db5 [Fb5]
+  m63 250.875: Fb2 [Ab4 Db5 Fb5]
+  m63 251.125: Eb2 Ab4 Db5 Ab5
+  m63 251.375: Db2 [Ab4 Db5 Ab5]
+  m63 251.625: C2 Ab4 Db5 [Ab5]
+  m63 251.875: Db2 [Ab4 Db5 Ab5]
+  m64 252.125: D2 Eb5
+  m64 252.375: Eb2 [Eb5]
+  m64 252.625: F2 [Eb5]
+  m64 252.875: Eb2 [Eb5]
+  m64 253.125: Db2 Ab4 Ab5
+  m64 253.375: C2 [Ab4 Ab5]
+  m64 253.625: Bb1 [Ab4 Ab5]
+  m64 253.875: Ab1 C5 C6
+  m64 254.125: G1 Eb5 Eb6
+  m64 254.375: Ab1 [Eb5 Eb6]
+  m64 254.625: Bb1 Eb6
+  m64 254.875: C2 [Eb6]
+  m64 255.125: Db2 Eb6
+  m64 255.375: C2 [Eb6]
+  m64 255.625: Db2 [Eb6]
+  m64 255.875: B1 D6
+  m64 256: Eb6 [B1]
+  m65 256.125: C2 Eb6
+  m65 256.375: Db2 [Eb6]
+  m65 256.625: Eb2 F6
+  m65 256.875: Db2 G6
+  m65 257.125: C2 G6
+  m65 257.375: B1 [G6]
+  m65 257.625: C2 Ab6   <== the moment, at time 257.75, while these notes sound
+  m65 257.875: Ab1 [Ab6]
+  m65 258.125: G1
+  m65 258.375: Ab1
+  m65 258.625: Bb1 Eb5
+  m65 258.875: C2 [Eb5]
+  m65 259.125: Db2 Eb5
+  m65 259.375: C2 [Eb5]
+  m65 259.625: Db2 [Eb5]
+  m65 259.875: B1 D5
+  m65 260: Eb5 [B1]
+  m66 260.125: C2 Eb5
+  m66 260.375: Db2 [Eb5]
+  m66 260.625: Eb2 F5
+  m66 260.875: Db2 G5
+  m66 261.125: C2 G5
+  m66 261.375: B1 [G5]
+  m66 261.625: C2 Ab5
+  m66 261.875: Ab1 [Ab5]
+  m66 262.125: G1
+  m66 262.375: Ab1
+  m66 262.625: Bb1 Eb4
+  m66 262.875: C2 [Eb4]
+  m66 263.125: Db2 Eb4
+  m66 263.375: Eb2 [Eb4]
+  m66 263.625: F2 F4
+  m66 263.875: G2 G4
+  m67 264.125: Ab2 Ab4
+  m67 264.375: Bb2 Bb4
+  m67 264.625: C3 C5
+  m67 264.875: B2 B4
+  m67 265.125: C3 C5
+  m67 265.375: Db3 Db5
+  m67 265.625: Ebb3 Ebb5   (last onset heard by the judging point)

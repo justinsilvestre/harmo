@@ -90,15 +90,38 @@ fn a_key_that_the_expert_takes_beyond_the_reach_is_unexplained() {
 }
 
 #[test]
-fn a_key_that_the_expert_tonicizes_nearby_is_a_tonicization() {
-    let expert = [(chord_in("C", None, "E"), 3), (chord_in("C", Some("G"), "D"), 5)];
-    assert_eq!(verdict(&expert, &[(chord_in("G", None, "E"), 8)]), KeyVerdict::Tonicization);
+fn a_key_that_the_expert_tonicizes_around_the_moment_is_a_tonicization() {
+    let expert = [(chord_in("C", None, "C"), 3), (chord_in("C", Some("G"), "D"), 5)];
+    assert_eq!(verdict(&expert, &[(chord_in("G", None, "C"), 8)]), KeyVerdict::Tonicization);
 }
 
 #[test]
-fn the_experts_key_tonicized_nearby_by_the_reading_is_a_tonicization() {
-    let reading = [(chord_in("C", None, "E"), 3), (chord_in("C", Some("G"), "D"), 5)];
-    assert_eq!(verdict(&[(chord_in("G", None, "E"), 8)], &reading), KeyVerdict::Tonicization);
+fn a_key_that_the_expert_tonicizes_only_past_a_chord_of_one_key_is_unexplained() {
+    let expert = [(chord_in("C", None, "F"), 3), (chord_in("C", Some("G"), "D"), 5)];
+    assert_eq!(verdict(&expert, &[(chord_in("G", None, "F"), 8)]), KeyVerdict::Unexplained);
+}
+
+#[test]
+fn the_experts_key_tonicized_by_the_reading_within_the_experts_key_before_it_is_a_tonicization() {
+    let reading = [(chord_in("C", None, "E"), 6), (chord_in("C", Some("G"), "D"), 4)];
+    let expert = [(chord_in("C", None, "E"), 2), (chord_in("G", None, "E"), 8)];
+    assert_eq!(judge(&expert, &reading, (4, Judged::Whole)), KeyVerdict::Tonicization);
+}
+
+#[test]
+fn the_experts_key_tonicized_by_a_reading_in_a_key_that_the_expert_holds_nowhere_near_is_unexplained() {
+    let reading = [(chord_in("C", None, "E"), 6), (chord_in("C", Some("G"), "D"), 4)];
+    assert_eq!(
+        judge(&[(chord_in("G", None, "E"), 10)], &reading, (4, Judged::Whole)),
+        KeyVerdict::Unexplained
+    );
+}
+
+#[test]
+fn the_experts_key_tonicized_by_the_reading_where_the_expert_has_left_it_is_unexplained() {
+    let reading = [(chord_in("C", None, "E"), 6), (chord_in("C", Some("G"), "D"), 4)];
+    let expert = [(chord_in("G", None, "E"), 5), (chord_in("C", None, "E"), 5)];
+    assert_eq!(judge(&expert, &reading, (4, Judged::Whole)), KeyVerdict::Unexplained);
 }
 
 #[test]
@@ -193,19 +216,20 @@ fn the_parallel_minor_alone_where_the_experts_chord_borrows_nothing_is_unexplain
 }
 
 #[test]
-fn a_key_alone_that_the_reading_tonicizes_is_unexplained_where_a_cadence_confirms_it() {
-    let expert = [(chord_in("G", None, "D"), 2), (chord_in("G", None, "G"), 6)];
-    let reading = [(chord_in("C", Some("G"), "D"), 2), (chord_in("C", None, "G"), 6)];
+fn a_key_that_the_reading_tonicizes_is_unexplained_where_a_cadence_confirms_it() {
+    let expert =
+        [(chord_in("G", None, "D"), 2), (chord_in("G", None, "G"), 5), (chord_in("C", None, "F"), 3)];
+    let reading = [(chord_in("C", Some("G"), "D"), 2), (chord_in("C", None, "E"), 8)];
     assert_eq!(judge(&expert, &reading, (4, Judged::Alone)), KeyVerdict::Unexplained);
-    assert_eq!(judge(&expert, &reading, (4, Judged::Whole)), KeyVerdict::Tonicization);
+    assert_eq!(judge(&expert, &reading, (4, Judged::Whole)), KeyVerdict::Unexplained);
 }
 
 #[test]
 fn a_tonic_reached_from_an_inverted_dominant_confirms_no_key() {
     let d = tpc_from_name("D").unwrap();
     let inverted = Label::new(key("G"), None, Chord::new(d, Quality::Major), tpc_from_name("F#").unwrap());
-    let expert = [(inverted, 2), (chord_in("G", None, "G"), 6)];
-    let reading = [(chord_in("C", Some("G"), "D"), 2), (chord_in("C", None, "G"), 6)];
+    let expert = [(inverted, 2), (chord_in("G", None, "G"), 5), (chord_in("C", None, "F"), 3)];
+    let reading = [(chord_in("C", Some("G"), "D"), 2), (chord_in("C", None, "E"), 8)];
     assert_eq!(judge(&expert, &reading, (4, Judged::Alone)), KeyVerdict::Tonicization);
 }
 

@@ -1,7 +1,7 @@
 //! The order check, judged between two runs moment by moment (docs/measures.md, "Keeping a change"): a run breaks
 //! the order at a moment where it places an unexplained reading ahead of an acceptable one that the other run did
 //! not place behind it, unless the acceptable reading is new and the unexplained one was already offered, since an
-//! acceptable reading added behind a poor one leaves the earlier list as it was, with one good reading more.
+//! acceptable reading added behind a doubtful one leaves the earlier list as it was, with one good reading more.
 
 use super::offered::lists::{ListRun, Offer, OfferedLists};
 use std::collections::HashMap;
@@ -34,10 +34,10 @@ fn breaks_order(list: &[Offer], other: &[Offer]) -> bool {
         return false;
     }
     let place = |offer: &Offer| other.iter().position(|o| o.label == offer.label);
-    list.iter().enumerate().filter(|(_, offer)| !is_acceptable(offer)).any(|(i, poor)| {
+    list.iter().enumerate().filter(|(_, offer)| !is_acceptable(offer)).any(|(i, doubtful)| {
         list[i + 1..].iter().filter(|offer| is_acceptable(offer)).any(|good| {
-            let was_ahead = matches!((place(poor), place(good)), (Some(p), Some(g)) if p < g);
-            let is_added_behind = place(good).is_none() && place(poor).is_some();
+            let was_ahead = matches!((place(doubtful), place(good)), (Some(p), Some(g)) if p < g);
+            let is_added_behind = place(good).is_none() && place(doubtful).is_some();
             !was_ahead && !is_added_behind
         })
     })
@@ -90,7 +90,7 @@ mod tests {
     }
 
     #[test]
-    fn two_readings_added_poor_first_break_it() {
+    fn two_readings_added_doubtful_first_break_it() {
         let before = [offer("C", R)];
         let after = [offer("C", R), offer("D", U), offer("G", R)];
         assert!(breaks_order(&after, &before));

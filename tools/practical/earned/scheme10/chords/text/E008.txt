@@ -1,0 +1,69 @@
+E008: piano-sonatas-mozart-wolfgang-amadeus-k533-2, measure 106, time 317.333 (quarter notes from the start)
+judging point: time 325.333 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: i
+chord to judge: Eb mm7 43 (E-flat minor seventh, second inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-2 around 317.333
+--- expert (main)
+m104      311.00   Bb: V2 [FMm7]
+m105      312.00   Bb: I [BbM]
+m106      315.00   Bb: i [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m104 309.5: F4 [Bb3 F5]
+  m104 310: D4 [Bb3 F5]
+  m104 310.167: E5 [Bb3 D4]
+  m104 310.333: G5 [Bb3 D4 E5]
+  m104 310.5: F4 F5 [Bb3]
+  m104 310.667: Eb5 [Bb3 F4]
+  m104 310.833: D5 [Bb3 F4 Eb5]
+  m104 311: Eb4 C5 [Bb3]
+  m104 311.167: B4 [Bb3 Eb4]
+  m104 311.333: D5 [Bb3 Eb4 B4]
+  m104 311.5: F4 C5 [Bb3]
+  m104 311.667: Bb4 [Bb3 F4]
+  m104 311.833: A4 [Bb3 F4 Bb4]
+  m105 312: Bb3 Eb4 A4 G5
+  m105 313: Bb3 D4 Bb4 F5
+  m105 313.167: E5 [Bb3 D4 Bb4]
+  m105 313.333: G5 [Bb3 D4 Bb4 E5]
+  m105 313.5: F5
+  m105 313.667: Eb5
+  m105 313.833: D5 [Eb5]
+  m105 314: C5
+  m105 314.167: B4
+  m105 314.333: D5 [B4]
+  m105 314.5: C5
+  m105 314.667: Bb4
+  m105 314.833: A4 [Bb4]
+  m106 315: Bb3 Eb4 A4 Gb5
+  m106 316: Bb3 Db4 Bb4 F5
+  m106 316.167: E5 [Bb3 Db4 Bb4]
+  m106 316.333: Gb5 [Bb3 Db4 Bb4 E5]
+  m106 316.5: F5
+  m106 316.667: Eb5
+  m106 316.833: Db5 [Eb5]
+  m106 317: C5
+  m106 317.167: Bb4
+  m106 317.333: Db5 [Bb4]   <== the moment, at time 317.333, while these notes sound
+  m106 317.5: C5
+  m106 317.667: Bb4
+  m106 317.833: Ab4 [Bb4]
+  m107 318: C4 Eb4 Gb4 Bb5
+  m107 319: Ab5 [C4 Eb4 Gb4]
+  m107 319.5: Ab5 [C4 Eb4 Gb4]
+  m107 320: Ab5 [C4 Eb4 Gb4]
+  m107 320.5: Ab5 [C4 Eb4 Gb4]
+  m108 321: Db4 F4 Ab5
+  m108 322.25: Bb5 [Db4 F4]
+  m108 322.375: Ab5 [Db4 F4]
+  m108 322.5: Gb5 [Db4 F4]
+  m108 322.625: F5 [Db4 F4]
+  m108 322.75: Eb5 [Db4 F4]
+  m108 322.875: Db5 [Db4 F4]
+  m108 323: Eb4 Gb4 Cb5
+  m108 323.25: Cb5 [Eb4 Gb4]
+  m108 323.5: Eb5 [Eb4 Gb4]
+  m108 323.75: Gb5 [Eb4 Gb4]
+  m109 324: F3 Db4 Bb4
+  m109 324.5: D4 [F3 Bb4]
+  m109 325: Eb4 [F3 Bb4]   (last onset heard by the judging point)

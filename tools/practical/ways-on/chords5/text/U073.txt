@@ -1,0 +1,33 @@
+U073: quartets-beethoven-ludwig-van-op018-no4-4, measure 97, time 397.625 (quarter notes from the start)
+judging point: time 405.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: iiø43
+chord to judge: viio64/III in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-4 around 397.625
+--- expert (main)
+m96       391.50   c: VII7 [BbMm7]
+m96       393.50   c: III [EbM]
+m97       395.50   c: iv6 [Fm]
+m97       397.50   c: iiø43 [Ddm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m95 390.5: C4 Ab4 F5
+  m96 391.5: Bb2 F3 [Ab4]
+  m96 392.5: F3 D4 Ab5
+  m96 393.5: Eb3 G3 Eb4 G5
+  m96 394.5: Bb3 G4 Eb5
+  m97 395.5: Ab2 C5 [Bb3 G4]
+  m97 396.5: Ab3 F4 D5
+  m97 397: G3 Eb4 Eb5
+  m97 397.5: Ab2 F3 D4 F5   <== the moment, at time 397.625, while these notes sound
+  m97 398: Eb3 [Ab2 D4 F5]
+  m97 398.5: D3 C4 F#5
+  m97 399: C3 [C4 F#5]
+  m98 399.5: G2 D3 B3 G5
+  m98 400.5: B3 D4 [G2 G5]
+  m98 402.5: Eb4
+  m98 403: F4
+  m99 403.5: C3 G4
+  m99 404: Eb4 [C3]
+  m99 404.5: F4
+  m99 405: D4
+  m99 405.5: C3 Eb4 G4 G5   (last onset heard by the judging point)

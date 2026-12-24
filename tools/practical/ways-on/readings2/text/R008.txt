@@ -1,0 +1,23 @@
+R008: textbooks-reger-max-modulation-96b, measure 2, time 5.75 (quarter notes from the start)
+judging point: time 13.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: eb: V
+chord to judge: I in bb (B-flat minor), as a Roman numeral
+
+=== textbooks-reger-max-modulation-96b around 5.75
+--- expert (main)
+m1          0.00   a#: i [A#m]
+m1          1.00   a#: bII6 [BM]
+m1          1.50   e: V6 [BM]
+m1          2.00   e: i [Em]
+m1          3.00   e: bII6 [FM]
+m1          3.50   eb: V6/V [FM]
+m2          4.00   eb: V [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: A#2 E#3 C#4 C#5
+  m1 1: D#3 F#3 D#4 B4
+  m1 1.5: B3 [D#3 F#3 B4]
+  m1 2: E3 G4 [B3]
+  m1 3: A2 C4 F4 A4
+  m1 3.5: C5 [A2 C4 F4]
+  m2 4: Bb2 Bb3 D5 [F4]   <== the moment, at time 5.75, while these notes sound
+  m2 6: Eb3 Gb4 Eb5 [Bb3]   (last onset heard by the judging point)

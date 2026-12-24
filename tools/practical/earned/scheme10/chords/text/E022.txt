@@ -1,0 +1,38 @@
+E022: early-choral-monteverdi-claudio-madrigals-book-4-13, measure 41, time 162 (quarter notes from the start)
+judging point: time 170 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: v
+chord to judge: D mm7 7 (D minor seventh, root position)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-13 around 162
+--- expert (main)
+m39       154.00   F: I [FM]
+m40       156.00   F: IV [BbM]
+m40       157.50   F: I [FM]
+m40       159.00   F: vi6 [Dm]
+m41       161.00   g: i [Gm]
+m41       162.00   g: v [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m39 154: F3 A3 C4
+  m40 156: Bb2 Bb3 D4
+  m40 157.5: F3 A3 C4
+  m40 158: F3 A3 C4
+  m40 158.5: F3 A3 C4
+  m40 159: F3 A3 D4
+  m41 160: F3 A3 D4
+  m41 161: G3 Bb3
+  m41 162: D3 F3 A3   <== the moment
+  m41 162.5: G3 [D3]
+  m41 163: F3 A3 [D3]
+  m41 163.5: G3 [D3]
+  m42 164: D3 F3 A3
+  m42 165: G3 Bb3
+  m42 166: F3 A3 C4
+  m42 166.5: E3 [A3 C4]
+  m42 167: F3 [A3 C4]
+  m42 167.5: G3 B3 [A3]
+  m43 168: A3 C4
+  m43 168.5: Bb3 D4 [A3]
+  m43 169: C4 E4 [A3]
+  m43 169.5: Bb3 C4 [A3]
+  m43 169.75: A3 [A3 C4]
+  m43 170: G3 Bb3 D4   (last onset heard by the judging point)

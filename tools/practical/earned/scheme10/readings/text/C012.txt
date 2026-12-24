@@ -1,0 +1,72 @@
+C012: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 37, time 110 (quarter notes from the start)
+judging point: time 118 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V65
+chord to judge: I6 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 110
+--- expert (main)
+m34       103.00   d: viio64/III [Ed]
+m35       104.00   d: i64 [Dm]
+m35       105.00   d: V2 [AMm7]
+m36       107.00   d: i [Dm]
+m36       108.00   d: VI65 [BbMM7]
+m36       109.00   d: V/V [EM]
+m37       110.00   d: V65 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 102: G5
+  m34 102.5: F5
+  m34 103: E5
+  m34 103.5: Bb3
+  m35 104: A3
+  m35 104.25: F5
+  m35 104.5: E5
+  m35 104.75: D5
+  m35 105: C#5
+  m35 105.5: A4
+  m35 106: E5
+  m35 106.5: G4
+  m36 107: F4
+  m36 107.25: D4
+  m36 107.5: F4
+  m36 107.75: A4
+  m36 108: D5
+  m36 108.25: F5
+  m36 108.5: Bb5
+  m36 108.75: A5
+  m36 109: G#5
+  m36 109.25: B5
+  m36 109.5: G#5
+  m36 109.75: E5
+  m37 110: C#5   <== the moment
+  m37 110.25: E5
+  m37 110.5: A5
+  m37 110.75: G5
+  m37 111: F#5
+  m37 111.25: A5
+  m37 111.5: F#5
+  m37 111.75: C5
+  m37 112: A4
+  m37 112.25: F#4
+  m37 112.5: D4
+  m37 112.75: C4
+  m38 113: B3
+  m38 113.25: D4
+  m38 113.5: G4
+  m38 113.75: F#4
+  m38 114: G4
+  m38 114.25: Eb5
+  m38 114.5: D5
+  m38 114.75: C#5
+  m38 115: Bb5
+  m38 115.25: A5
+  m38 115.5: G#5
+  m38 115.75: A5
+  m39 116: F5
+  m39 116.25: E5
+  m39 116.5: D5
+  m39 116.75: C5
+  m39 117: Bb4
+  m39 117.25: A4
+  m39 117.5: G#4
+  m39 117.75: A4
+  m39 118: C#4   (last onset heard by the judging point)

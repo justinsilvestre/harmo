@@ -1,0 +1,142 @@
+[
+ {
+  "name": "K021",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The long-held E-G-Bb-Db over an F pedal is the leading-tone seventh of F minor, with Db borrowed from it; the resolution to F major with A natural only lightens the colour afterwards."
+ },
+ {
+  "name": "K022",
+  "verdict": "doubtful",
+  "relation": "supertonic minor of the experts' key",
+  "confidence": "low",
+  "reason": "The bare Bb could be a dominant and Eb-Gb follows, but C natural and A/Bbb point to Bb minor, and the line soon settles towards Db; no D natural or cadence supports E-flat minor."
+ },
+ {
+  "name": "K023",
+  "verdict": "plausible",
+  "relation": "relative key, tonicized by the chord",
+  "confidence": "high",
+  "reason": "C#-E-G-Bb is held for two and a half bars after a run down to D and C#, so the passage is heard on the leading-tone seventh of D minor, even though it then slips to F#-A-C-Eb."
+ },
+ {
+  "name": "K024",
+  "verdict": "plausible",
+  "relation": "relative key, reached after the moment",
+  "confidence": "high",
+  "reason": "The D/F# chord leads straight through E-G-C# to B-D-F# and then F#-A#-C#-E, so it is easily reheard as III in B minor."
+ },
+ {
+  "name": "K025",
+  "verdict": "wrong",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "The C7 with E natural lies between F chords and resolves to F; the Bb chords are only passing IV harmony."
+ },
+ {
+  "name": "K026",
+  "verdict": "plausible",
+  "relation": "subdominant key, just left",
+  "confidence": "medium",
+  "reason": "The Cb chord was reached as the dominant of Fb by way of Db minor, Fb and a suspended Fb-Eb, so it can still be heard as V there, although the following Bb naturals favour Cb."
+ },
+ {
+  "name": "K027",
+  "verdict": "doubtful",
+  "relation": "subdominant key, hinted at after the moment",
+  "confidence": "medium",
+  "reason": "The D chord follows repeated C#-G-A to D resolutions and stays a tonic; only the G/B and C-F#-A at the very end of the span begin to suggest G."
+ },
+ {
+  "name": "K028",
+  "verdict": "plausible",
+  "relation": "relative key, just left",
+  "confidence": "medium",
+  "reason": "The D minor chord follows C and G chords directly and fits as ii in C before the G# of the next chord turns to A minor."
+ },
+ {
+  "name": "K029",
+  "verdict": "wrong",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "The Bb7 resolves at once to Eb-Gb, and Gb and Cb surround it on both sides; no G natural supports the major key."
+ },
+ {
+  "name": "K030",
+  "verdict": "wrong",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "The arpeggiated E7 is framed by A major with C# and F# before it and a full A major chord with C# after it; no C natural or F natural appears."
+ },
+ {
+  "name": "K031",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "The F# minor chord stands between A major phrases and moves by E/G# to A, so it is heard readily as vi in A despite the E# before it."
+ },
+ {
+  "name": "K032",
+  "verdict": "wrong",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The C chord is coloured by Ab-B-D-F before it and followed by Db, Bb, Ab and Gb, all on the minor side; no A natural or F major chord occurs."
+ },
+ {
+  "name": "K033",
+  "verdict": "wrong",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "The unison line has G# and moves B-E-E to a clear A major arrival with C#; D is only a passing subdominant."
+ },
+ {
+  "name": "K034",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "Ab-C-Eb-F#(-D) is the augmented sixth native to C minor and it resolves to C-Eb-G with Eb."
+ },
+ {
+  "name": "K035",
+  "verdict": "doubtful",
+  "relation": "dominant key, tonicized by the chord",
+  "confidence": "medium",
+  "reason": "B-D-F-Ab is the leading-tone seventh of C, but it alternates with F-Ab over C and moves to E-G-Bb-Db, so C is never confirmed as a tonic and the claim rests on this one chord."
+ },
+ {
+  "name": "K036",
+  "verdict": "doubtful",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "B-F-Ab and the earlier Db colour the moment with F minor, but A natural sounds just before it and again soon after, leading to a cadence in F major."
+ },
+ {
+  "name": "K037",
+  "verdict": "wrong",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "The A major chord with C# resolves to D minor and then moves to C major; there is no Bb, F# or G minor chord to suggest G minor."
+ },
+ {
+  "name": "K038",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The Db-F-Ab chord is the Neapolitan borrowed from C minor and leads to B-F-Ab, after Eb and Ab in the previous bar, though the resolution is to C major."
+ },
+ {
+  "name": "K039",
+  "verdict": "wrong",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "The B7 is surrounded by C naturals and G naturals and moves to C-E-G as in E minor; no E major chord or structural G# in E appears."
+ },
+ {
+  "name": "K040",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "Ab-C-D-F# with a melodic Eb is an augmented-sixth harmony borrowed from C minor, though it resolves to C major with E natural."
+ }
+]

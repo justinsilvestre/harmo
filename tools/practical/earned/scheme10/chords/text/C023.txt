@@ -1,0 +1,42 @@
+C023: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 193, time 768.998 (quarter notes from the start)
+judging point: time 776.998 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7
+chord to judge: Bb Mm7 2 (B-flat dominant seventh, 2)
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 768.998
+--- expert (main)
+m192      764.00   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m191 760.998: Ab4
+  m191 761.498: G4
+  m191 761.998: F4
+  m191 762.498: Ab4
+  m191 762.998: F4
+  m191 763.498: Eb4
+  m192 763.998: D4
+  m192 764.498: F4
+  m192 764.998: D4
+  m192 765.498: C4
+  m192 765.998: B3
+  m192 766.498: D4
+  m192 766.998: B3
+  m192 767.498: G3
+  m193 767.998: Ab3
+  m193 768.498: Bb3   <== the moment, at time 768.998, while these notes sound
+  m193 768.998: Ab3
+  m193 769.498: G3
+  m193 769.998: F3
+  m193 770.498: Eb3
+  m193 770.998: D3
+  m193 771.498: C3
+  m194 771.998: B2
+  m194 772.498: C3
+  m194 772.998: B2
+  m194 773.498: Ab2
+  m194 773.998: G2
+  m194 774.498: F2
+  m194 774.998: Eb2
+  m194 775.498: D2
+  m195 775.998: C2 C4
+  m195 776.498: C3 [C4]
+  m195 776.998: C2 [C4]   (last onset heard by the judging point)

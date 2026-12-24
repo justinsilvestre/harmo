@@ -1,0 +1,47 @@
+E006: variations-and-grounds-beethoven-ludwig-van-woo-76, measure 303, time 506.5 (quarter notes from the start)
+judging point: time 514.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+chord to judge: iii6 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-76 around 506.5
+--- expert (main)
+m300      500.00   F: V7 [CMm7]
+m301      502.00   F: I [FM]
+m302      504.00   F: V [CM]
+--- expert (B)
+m300      500.00   F: V7 [CMm7]
+m301      502.00   F: I [FM]
+m302      504.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m299 498.5: E2 F5 [F4 A4]
+  m299 498.75: F2 [F4 A4 F5]
+  m299 499: F1 C5
+  m299 499.5: C5
+  m300 500: G2 E4 Bb4 C5
+  m300 500.25: F2 [E4 Bb4 C5]
+  m300 500.5: E2 E4 Bb4 C5
+  m300 500.75: F2 [E4 Bb4 C5]
+  m300 501: F1 [E4 Bb4 C5]
+  m300 501.5: E4 Bb4 C5
+  m301 502: F2 F4 A4 C5
+  m301 503.5: B4
+  m302 504: C5
+  m302 505.5: B4
+  m303 506: C5
+  m303 506.5: B4   <== the moment
+  m303 507: C5
+  m303 507.5: B4
+  m304 508: C5
+  m304 508.5: B4
+  m304 509: C5
+  m304 509.5: B4
+  m305 510: C5
+  m305 510.5: B4
+  m305 511: C5
+  m305 511.5: B4
+  m306 512: C5
+  m306 512.5: C#5
+  m306 513: D5
+  m306 513.5: E5
+  m307 514: A2 F5
+  m307 514.5: C3 F4 [A2]   (last onset heard by the judging point)

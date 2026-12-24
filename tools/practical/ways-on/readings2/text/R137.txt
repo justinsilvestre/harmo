@@ -1,0 +1,76 @@
+R137: piano-sonatas-mozart-wolfgang-amadeus-k310-2, measure 55, time 163.875 (quarter notes from the start)
+judging point: time 171.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: vi | F: vi
+chord to judge: ii64 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k310-2 around 163.875
+--- expert (main)
+m52       156.00   F: It6 [BIt+6]
+m53       157.00   F: V [CM]
+m53       159.00   F: I [FM]
+m54       161.00   F: I6 [FM]
+m54       162.00   F: V7 [CMm7]
+m55       163.00   F: vi [Dm]
+--- expert (DT)
+m52       156.00   F: It6 [BIt+6]
+m53       157.00   F: V [CM]
+m53       159.00   F: I [FM]
+m54       161.00   F: I6 [FM]
+m54       162.00   F: V7 [CMm7]
+m55       163.00   F: vi [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m52 156: Db2 F5 B5
+  m52 156.167: Db3 [F5 B5]
+  m52 156.333: Db3 [F5 B5]
+  m52 156.5: Db3 [F5 B5]
+  m52 156.667: Db3 [F5 B5]
+  m52 156.75: F4 B4 [Db3]
+  m52 156.833: Db3 [F4 B4]
+  m53 157: C2 C3 F4 B4
+  m53 158: E4 C5 [C2 C3]
+  m53 159: F4
+  m53 159.25: A4
+  m53 159.5: C5
+  m53 159.75: F5
+  m54 160: F2 F3 A5
+  m54 160.75: F5 [F2 F3]
+  m54 161: A2 A3 C5
+  m54 161.5: A4 C5 [A2 A3]
+  m54 162: C3 C4 [A4 C5]
+  m54 162.25: G4 Bb4 [C3 C4]
+  m54 162.5: F4 A4 [C3 C4]
+  m54 162.75: G4 Bb4 [C3 C4]
+  m55 163: D3 D4 G4 Bb4
+  m55 163.75: C5 [D3 D4 G4]
+  m55 163.875: Bb4 [D3 D4 G4]   <== the moment
+  m55 164: F4 A4 [D3 D4]
+  m55 164.75: C4
+  m55 164.875: F4
+  m55 165: A2 D5 [F4]
+  m55 165.25: C5 [A2 F4]
+  m55 165.5: Bb4 [A2 F4]
+  m55 165.75: A4 [A2 F4]
+  m56 166: Bb2 D4 F4 A4
+  m56 166.25: G4 [Bb2 D4 F4]
+  m56 166.5: D4 F4 G4 [Bb2]
+  m56 167: G1 G2 [D4 F4 G4]
+  m56 167.5: Bb3 F4 G4 [G1 G2]
+  m56 168: Bb1 Bb2 [G4]
+  m56 168.25: Bb4 [Bb1 Bb2]
+  m56 168.375: A4 [Bb1 Bb2]
+  m56 168.5: C5 [Bb1 Bb2]
+  m56 168.625: Bb4 [Bb1 Bb2]
+  m56 168.75: A4 [Bb1 Bb2]
+  m56 168.875: Bb3 G4
+  m57 169: C3 A3 F4
+  m57 169.75: G4 [C3 A3]
+  m57 169.875: F4 [C3 A3]
+  m57 170: G3 E4 [C3]
+  m57 171: F4
+  m57 171.125: A4
+  m57 171.25: Bb4
+  m57 171.375: C5
+  m57 171.5: D5
+  m57 171.625: E5
+  m57 171.75: F5
+  m57 171.875: G5   (last onset heard by the judging point)

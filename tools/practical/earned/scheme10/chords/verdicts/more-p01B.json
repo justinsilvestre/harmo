@@ -1,0 +1,22 @@
+[
+{"name":"E001","verdict":"doubtful","relation":"root added below the diminished triad","confidence":"low","reason":"Only B3 D4 F4 sound, moving to C major; the dominant function suggests G7 over B, but no G sounds anywhere in the bar before the resolution."},
+{"name":"E002","verdict":"doubtful","relation":"root left out (diminished triad for the dominant seventh)","confidence":"medium","reason":"B2 F3 D5 sound with D4, but G3 is struck just before on the half beat and G4 just after, so the span is clearly G7 over B rather than a bare B diminished triad."},
+{"name":"E003","verdict":"wrong","relation":"different chord","confidence":"high","reason":"The notes are C3 E4 C5 with G5, a plain C major triad; there is no F or A."},
+{"name":"E004","verdict":"doubtful","relation":"root left out, another inversion","confidence":"medium","reason":"Bb4 and Db5 sound with G4 just before, but Eb5 enters in the same bar and Eb sounded through the bar before, so the harmony is a spread Eb7."},
+{"name":"E005","verdict":"plausible","relation":"different chord of the same function","confidence":"high","reason":"E#3 G#3 C#5 then B4 and C#4 spell C#7 over E#, resolving to F# minor; the D has moved to C#."},
+{"name":"E006","verdict":"doubtful","relation":"another inversion","confidence":"medium","reason":"The harmony is C7 with C2 set as the bass on the downbeat; G3 is only a brief low note of the running figure, off the beat, after Bb3 at the moment."},
+{"name":"E007","verdict":"wrong","relation":"seventh added","confidence":"medium","reason":"Only C#3 and C#4 octaves sound; no B belongs to them, and the B4 that follows comes with E# and D in a new chord."},
+{"name":"E008","verdict":"wrong","relation":"different chord","confidence":"high","reason":"Db5 C5 Bb4 decorate the B-flat minor chord Bb3 Db4 Bb4 F5 of the bar; Eb is only a passing note and no Gb belongs here."},
+{"name":"E009","verdict":"wrong","relation":"different chord","confidence":"high","reason":"The notes are A4 C5 E5, a complete A minor triad held for two beats; the F of the previous chord has gone."},
+{"name":"E010","verdict":"wrong","relation":"different chord, root left out","confidence":"high","reason":"C3 and C4 are struck in the bass and held under G4 Bb4 E5, making C7; G is not the bass and no Db sounds in this beat."},
+{"name":"E011","verdict":"wrong","relation":"different chord","confidence":"medium","reason":"C5 and Eb5 then F4 sound with no G or Bb; they are passing between B-flat chord tones or suggest F7, not E-flat major over Bb."},
+{"name":"E012","verdict":"wrong","relation":"seventh added","confidence":"high","reason":"Eb3 sounds under Bb3 Eb4 G4; the D3 before it is a passing sixteenth leading up to Eb, not a chord seventh."},
+{"name":"E013","verdict":"wrong","relation":"different chord","confidence":"medium","reason":"C3 is struck in the bass on the beat under Bb3 F4 D5; B-flat harmony can be argued, but the D3 bass belongs to the previous half beat and does not return."},
+{"name":"E014","verdict":"plausible","relation":"another inversion","confidence":"medium","reason":"E3 E4 with C5 is C major with E in the bass; the bass is an arpeggio G C E C G through the chord members, so first inversion fits the moment."},
+{"name":"E015","verdict":"wrong","relation":"different chord","confidence":"high","reason":"Bb3 and G4 belong to the G minor figure over Bb2; F#4 and A3 are only neighbour notes in it."},
+{"name":"E016","verdict":"plausible","relation":"another inversion (root position)","confidence":"high","reason":"Eb3 G3 Bb3 Eb4 G4 is struck in full with Eb in the bass."},
+{"name":"E017","verdict":"wrong","relation":"different chord","confidence":"high","reason":"D5 alone is a passing eighth in the descent E D C# B after E major; no G natural sounds until the next bar's different chord."},
+{"name":"E018","verdict":"doubtful","relation":"root added below the diminished triad","confidence":"medium","reason":"B3 D4 G#4 B4 form a G-sharp diminished triad over B; it acts as a dominant of A minor, but the E arrives only with the resolution."},
+{"name":"E019","verdict":"plausible","relation":"different chord of the same function (diminished seventh)","confidence":"high","reason":"G#2 B3 D4 F4 is struck three times for a whole bar before F moves to E, so the diminished seventh stands as a chord."},
+{"name":"E020","verdict":"wrong","relation":"different chord","confidence":"medium","reason":"F#5 is a passing eighth in the scale A G# F# E D over the A major bar on A2; nothing else supports an F-sharp minor seventh."}
+]

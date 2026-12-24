@@ -25,8 +25,8 @@ pub const PUBLISHED_LABELS_FIGURE: f64 = 45.6;
 const CORRECTED_LABELS_FIGURE: f64 = 47.6;
 pub const PUBLISHED_LABELS_DATE: &str = "24 December 2026";
 
-/// The smallest unexplained share of the readings offered that "some are poor" may describe.
-const SOME_POOR: f64 = 10.0;
+/// The smallest unexplained share of the readings offered that "some are doubtful" may describe.
+const SOME_DOUBTFUL: f64 = 10.0;
 
 /// The largest difference between the end of the piece and two bars after each moment, in points of the music where a
 /// reading offered is acceptable, that "about as well at both" may describe.
@@ -197,8 +197,8 @@ impl Figures {
                 "\"the chord is usually the problem, not the key\": the key fails as often as the chord",
             ),
             (
-                self.rows[1][UNEXPLAINED] >= SOME_POOR,
-                "\"Some of the readings it offers are poor\": few of the readings offered are unexplained",
+                self.rows[1][UNEXPLAINED] >= SOME_DOUBTFUL,
+                "\"Some of the readings it offers are doubtful\": few of the readings offered are unexplained",
             ),
             (
                 (self.end_acceptable - self.two_bars_acceptable).abs() <= ABOUT_AS_WELL,

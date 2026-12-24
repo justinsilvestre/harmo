@@ -43,17 +43,17 @@ pub struct OrderCounts {
     pub rank_first: [[u64; FIRST_K]; 3],
     /// For each k from 1 to `FIRST_K`, the readings within the first k ranks, summed over the frames.
     pub rank_readings: [u64; FIRST_K],
-    /// For each layer, the readings in the ranks before the first rank that holds an acceptable one, all poor,
+    /// For each layer, the readings in the ranks before the first rank that holds an acceptable one, all doubtful,
     /// summed over the frames at which some reading offered is acceptable.
-    pub rank_poor_before: [u64; 3],
+    pub rank_doubtful_before: [u64; 3],
     /// For each layer and each k from 1 to `FIRST_K`, the frames at which a reading among the first k offered is
     /// acceptable, in expectation over the orders within each rank.
     pub first: [[f64; FIRST_K]; 3],
     /// For each layer, the frames at which some reading offered is acceptable.
     pub acceptable: [u64; 3],
-    /// For each layer, the poor readings listed before the first acceptable one, summed over the frames at which
+    /// For each layer, the doubtful readings listed before the first acceptable one, summed over the frames at which
     /// some reading offered is acceptable, in expectation over the orders within each rank.
-    pub poor_before: [f64; 3],
+    pub doubtful_before: [f64; 3],
     /// The frames at which the first group of tied readings holds more than one reading.
     pub tied_first: u64,
     /// For each layer, the frames at which the first group of tied readings holds both an acceptable reading and one
@@ -176,13 +176,13 @@ impl OrderCounts {
                 continue;
             };
             let frames_f = frames as f64;
-            let before = expected.rank_poor_before;
-            self.rank_poor_before[layer] += before as u64 * frames;
+            let before = expected.rank_doubtful_before;
+            self.rank_doubtful_before[layer] += before as u64 * frames;
             for (count, &n) in self.rank_first[layer].iter_mut().zip(&numbers) {
                 *count += u64::from(before < n) * frames;
             }
             self.acceptable[layer] += frames;
-            self.poor_before[layer] += expected.poor_before * frames_f;
+            self.doubtful_before[layer] += expected.doubtful_before * frames_f;
             for (count, share) in self.first[layer].iter_mut().zip(expected.first) {
                 *count += share * frames_f;
             }
@@ -196,9 +196,9 @@ struct Expected {
     /// For each k from 1 to `FIRST_K`, the probability that a reading among the first k is acceptable.
     first: [f64; FIRST_K],
     /// The expected number of readings that are not acceptable before the first acceptable one.
-    poor_before: f64,
-    /// The readings in the ranks before the first rank that holds an acceptable reading, all poor.
-    rank_poor_before: usize,
+    doubtful_before: f64,
+    /// The readings in the ranks before the first rank that holds an acceptable reading, all doubtful.
+    rank_doubtful_before: usize,
 }
 
 impl EqualCounts {
@@ -220,9 +220,9 @@ impl EqualCounts {
 
 /// Returns the order figures of a list whose readings are acceptable where `acceptable` holds and fall in the groups
 /// of tied readings `groups` (consecutive, numbered in order), or `None` where none is acceptable. Readings of
-/// groups before the first group that holds an acceptable reading are all poor and all come first. In that group,
-/// of n readings, m acceptable and p = n − m poor, with s of its places within the first k, the chance that none of
-/// those s places holds an acceptable reading is C(p, s) / C(n, s); and each poor reading comes before every
+/// groups before the first group that holds an acceptable reading are all doubtful and all come first. In that group,
+/// of n readings, m acceptable and p = n − m doubtful, with s of its places within the first k, the chance that none of
+/// those s places holds an acceptable reading is C(p, s) / C(n, s); and each doubtful reading comes before every
 /// acceptable one with chance 1 / (m + 1), so p / (m + 1) of them are expected before the first acceptable one.
 fn expected_order(acceptable: &[bool], groups: &[usize]) -> Option<Expected> {
     let first = acceptable.iter().position(|&a| a)?;
@@ -231,7 +231,11 @@ fn expected_order(acceptable: &[bool], groups: &[usize]) -> Option<Expected> {
     let m = (start..start + n).filter(|&i| acceptable[i]).count();
     let p = n - m;
     let first = std::array::from_fn(|index| chance_within(acceptable, groups, index + 1));
-    Some(Expected { first, poor_before: start as f64 + p as f64 / (m + 1) as f64, rank_poor_before: start })
+    Some(Expected {
+        first,
+        doubtful_before: start as f64 + p as f64 / (m + 1) as f64,
+        rank_doubtful_before: start,
+    })
 }
 
 /// The chance that a reading among the first `k` is acceptable, over every order within the groups of tied
@@ -315,7 +319,7 @@ mod tests {
         counts.add(&ordered(&[[U, R, U], [R, R, R]]), 2);
         assert_eq!(counts.first[0], [0.0, 2.0, 2.0]);
         assert_eq!(counts.first[1], [2.0, 2.0, 2.0]);
-        assert_eq!(counts.poor_before, [2.0, 0.0, 2.0]);
+        assert_eq!(counts.doubtful_before, [2.0, 0.0, 2.0]);
         assert_eq!((counts.tied_first, counts.chance_first), (0, [0, 0, 0]));
     }
 
@@ -323,7 +327,10 @@ mod tests {
     fn a_moment_with_nothing_acceptable_counts_only_as_a_frame() {
         let mut counts = OrderCounts::default();
         counts.add(&ordered(&[[U, U, T]]), 1);
-        assert_eq!((counts.frames, counts.acceptable, counts.poor_before), (1, [0, 0, 0], [0.0, 0.0, 0.0]));
+        assert_eq!(
+            (counts.frames, counts.acceptable, counts.doubtful_before),
+            (1, [0, 0, 0], [0.0, 0.0, 0.0])
+        );
     }
 
     #[test]
@@ -332,7 +339,7 @@ mod tests {
         counts.add(&[([U, R, U], 0), ([R, R, U], 0), ([U, U, R], 1)], 3);
         assert_eq!((counts.tied_first, counts.chance_first), (3, [3, 0, 0]));
         assert_eq!(counts.first[0], [1.5, 3.0, 3.0]);
-        assert_eq!(counts.poor_before[0], 1.5);
+        assert_eq!(counts.doubtful_before[0], 1.5);
     }
 
     #[test]
@@ -341,7 +348,7 @@ mod tests {
         counts.add(&[([U, R, U], 0), ([U, R, U], 0), ([R, R, R], 1), ([U, U, U], 2), ([R, R, R], 3)], 2);
         assert_eq!(counts.rank_readings, [4, 6, 8]);
         assert_eq!(counts.rank_first, [[0, 2, 2], [2, 2, 2], [0, 2, 2]]);
-        assert_eq!(counts.rank_poor_before, [4, 0, 4]);
+        assert_eq!(counts.rank_doubtful_before, [4, 0, 4]);
     }
 
     #[test]
@@ -414,17 +421,18 @@ mod tests {
                         continue;
                     };
                     let all = orders(&groups);
-                    let mut mean = Expected { first: [0.0; FIRST_K], poor_before: 0.0, rank_poor_before: 0 };
+                    let mut mean =
+                        Expected { first: [0.0; FIRST_K], doubtful_before: 0.0, rank_doubtful_before: 0 };
                     for order in &all {
                         let first = order.iter().position(|&i| acceptable[i]).expect("an acceptable reading");
-                        mean.poor_before += first as f64;
+                        mean.doubtful_before += first as f64;
                         mean.first.iter_mut().skip(first).for_each(|share| *share += 1.0);
                     }
                     let count = all.len() as f64;
                     for (exact, sum) in expected.first.iter().zip(mean.first) {
                         assert!((exact - sum / count).abs() < 1e-12, "{groups:?} {acceptable:?}");
                     }
-                    assert!((expected.poor_before - mean.poor_before / count).abs() < 1e-12);
+                    assert!((expected.doubtful_before - mean.doubtful_before / count).abs() < 1e-12);
                 }
             }
         }
@@ -450,9 +458,12 @@ mod tests {
             ties: None,
         };
         let scored = OrderCounts::of_lists(&lists, &[], Untied::Scored).unwrap();
-        assert_eq!((scored.first[0][0], scored.poor_before[0]), (0.0, 2.0));
+        assert_eq!((scored.first[0][0], scored.doubtful_before[0]), (0.0, 2.0));
         let unordered = OrderCounts::of_lists(&lists, &[], Untied::Unordered).unwrap();
-        assert_eq!((unordered.first[0][0], unordered.poor_before[0], unordered.tied_first), (1.0, 1.0, 2));
+        assert_eq!(
+            (unordered.first[0][0], unordered.doubtful_before[0], unordered.tied_first),
+            (1.0, 1.0, 2)
+        );
         lists.ties = Some(vec![String::new()]);
         assert_eq!(OrderCounts::of_lists(&lists, &[], Untied::Unordered), Some(scored));
     }

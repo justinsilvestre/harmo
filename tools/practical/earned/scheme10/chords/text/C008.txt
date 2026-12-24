@@ -1,0 +1,44 @@
+C008: piano-sonatas-beethoven-ludwig-van-op007-1, measure 203, time 607.502 (quarter notes from the start)
+judging point: time 615.502 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I6
+chord to judge: C mm7 65 (C minor seventh, first inversion)
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 607.502
+--- expert (main)
+m201      600.00   Eb: I [EbM]
+m202      604.50   Ab: I6 [AbM]
+m203      606.00   Ab: V6 [EbM]
+m203      607.50   Ab: I6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m201 600.002: Eb4 Eb5
+  m201 600.502: D4 [Eb5]
+  m201 601.002: F4
+  m201 601.502: Eb4 G4 Eb5 G5
+  m201 602.002: D4 [G4 Eb5 G5]
+  m201 602.502: F4 [G4 Eb5 G5]
+  m202 603.002: Eb4 [G4 Eb5 G5]
+  m202 603.502: D4 [G4 Eb5 G5]
+  m202 604.002: F4 [G4 Eb5 G5]
+  m202 604.502: Eb4 Ab4 Eb5 Ab5
+  m202 605.002: Db4 [Ab4 Eb5 Ab5]
+  m202 605.502: C4 [Ab4 Eb5 Ab5]
+  m203 606.002: Bb3 Bb4 Eb5 Bb5
+  m203 606.502: Ab3 [Bb4 Eb5 Bb5]
+  m203 607.002: G3 [Bb4 Eb5 Bb5]
+  m203 607.502: F3 C5 Eb5 C6   <== the moment, at time 607.502, while these notes sound
+  m203 608.002: Eb3 [C5 Eb5 C6]
+  m203 608.502: Db3 [C5 Eb5 C6]
+  m204 609.002: C3 Db5 Eb5 Db6
+  m204 609.502: Bb2 [Db5 Eb5 Db6]
+  m204 610.002: Ab2 [Db5 Eb5 Db6]
+  m204 610.502: G2 Eb5 Eb6
+  m204 611.002: F2 [Eb5 Eb6]
+  m204 611.502: Eb2 [Eb5 Eb6]
+  m205 612.002: Ab1 Eb2 Ab2 C5 C6
+  m205 612.502: Eb6 [Ab1 Eb2 Ab2]
+  m205 613.002: Db6
+  m205 613.502: Bb1 Eb2 Bb2 C6
+  m205 614.002: Bb5 [Bb1 Eb2 Bb2]
+  m205 614.502: Ab5 [Bb1 Eb2 Bb2]
+  m206 615.002: G5 [Bb1 Eb2 Bb2]
+  m206 615.502: F5 [Bb1 Eb2 Bb2]   (last onset heard by the judging point)

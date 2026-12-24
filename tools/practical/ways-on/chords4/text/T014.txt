@@ -1,0 +1,54 @@
+T014: openscore-liedercorpus-chaminade-cecile-berceuse, measure 26, time 38 (quarter notes from the start)
+judging point: time 46 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: i
+chord to judge: i64 in g (G minor), as a Roman numeral
+
+=== openscore-liedercorpus-chaminade-cecile-berceuse around 38
+--- expert (main)
+m21        30.00   g: i [Gm]
+m23        33.50   g: bII [AbM]
+m25        36.50   g: V7 [DMm7]
+m26        37.50   g: i [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 30: G3 G4
+  m21 30.5: D4 G4 Bb4 D5 [G4]
+  m21 31: D3 D4 [G4 Bb4 D5]
+  m22 31.5: G3 G4 [G4 Bb4 D5]
+  m22 31.75: Eb5 [G3 G4 Bb4 D5]
+  m22 32: D4 G4 Bb4 D5
+  m22 32.5: D3 [G4 Bb4 D5]
+  m22 32.75: D5 [D3 G4 Bb4 D5]
+  m23 33: G3 C5 [G4 Bb4 D5]
+  m23 33.25: Bb4 [G3 G4 Bb4 D5]
+  m23 33.5: D4 Eb4 Ab4 C5 Eb5
+  m23 33.75: Bb4 [D4 Eb4 Ab4 C5 Eb5]
+  m23 34: D3 C5 [Eb4 Ab4 C5 Eb5]
+  m24 34.5: G3 C5 [Eb4 Ab4 C5 Eb5]
+  m24 35: D4 Eb4 Ab4 C5 Eb5 [C5]
+  m24 35.5: D3 [Eb4 Ab4 C5 Eb5]
+  m24 35.75: Ab4 [D3 Eb4 Ab4 C5 Eb5]
+  m25 36: G3 Ab4
+  m25 36.25: Bb4 [G3]
+  m25 36.5: D4 F#4 A4 C5 Eb5
+  m25 36.75: D5 [D4 F#4 A4 C5 Eb5]
+  m25 37: D3 Eb5 [F#4 A4 C5 Eb5]
+  m25 37.25: F5 [D3 F#4 A4 C5 Eb5]
+  m26 37.5: G3 D5
+  m26 38: D4 G4 Bb4 D5 [D5]   <== the moment
+  m26 38.5: Ab3 F#4 C5 [D5]
+  m27 39: G3 D5
+  m27 39.5: D4 G4 Bb4 D5 [D5]
+  m27 40: Ab3 F#4 C5 [D5]
+  m28 40.5: G3 [D5]
+  m28 41: D4 G4 Bb4 D5 [D5]
+  m28 41.5: Ab3 F#4 C5 [D5]
+  m29 42: G3 [D5]
+  m29 42.5: Bb3 G4 Bb4 [D5]
+  m29 43: F3 D4 Ab4 [Bb4 D5]
+  m30 43.5: Eb2 Eb3 C5
+  m30 44: Bb3 Eb4 G4 Bb4 C5 [C5]
+  m30 44.5: Bb2 Bb4 [Eb4 G4 Bb4 C5]
+  m30 44.75: C5 [Bb2 Eb4 G4 Bb4 C5]
+  m31 45: F3 D5
+  m31 45.5: Bb3 D4 Ab4 Bb4 D5 [D5]
+  m31 46: Bb2 [D4 Ab4 Bb4 D5]   (last onset heard by the judging point)

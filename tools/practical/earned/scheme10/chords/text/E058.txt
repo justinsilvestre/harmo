@@ -1,0 +1,45 @@
+E058: piano-sonatas-mozart-wolfgang-amadeus-k281-3, measure 93, time 370.5 (quarter notes from the start)
+judging point: time 378.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V65 | Eb: V65
+chord to judge: D dm7 7 (D half-diminished seventh, root position)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k281-3 around 370.5
+--- expert (main)
+m92       366.00   Eb: I [EbM]
+m93       370.00   Eb: V65 [BbMm7]
+--- expert (DT)
+m92       366.00   Eb: I [EbM]
+m93       370.00   Eb: V65 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m91 362.5: Ab4 [D4 Bb4]
+  m91 363: D4 F4 [Bb4]
+  m91 363.5: Ab4 C5 [D4]
+  m91 364: D4 F4 Bb4
+  m91 364.5: Ab4 [D4 Bb4]
+  m91 365: D4 F4
+  m91 365.5: Ab4 [D4]
+  m92 366: Eb4
+  m92 366.5: G4
+  m92 367: Eb4 Bb4
+  m92 367.5: G4 [Bb4]
+  m92 368: Eb4 Eb5
+  m92 368.5: G4 D5
+  m92 369: Eb4 C5
+  m92 369.5: G4 Bb4
+  m93 370: D4 F4 Bb4
+  m93 370.5: Ab4 [D4 Bb4]   <== the moment
+  m93 371: D4 F4 [Bb4]
+  m93 371.5: Ab4 C5 [D4]
+  m93 372: D4 F4 Bb4
+  m93 372.5: Ab4 [D4 Bb4]
+  m93 373: D4 F4
+  m93 373.5: Ab4 [D4]
+  m94 374: Eb4
+  m94 374.5: F4
+  m94 375: D4 G5
+  m94 375.5: Eb4 [G5]
+  m94 376: C4 Ab5
+  m94 376.5: D4 [Ab5]
+  m94 377: Bb3 Bb5
+  m94 377.5: C4 [Bb5]
+  m95 378: Ab3 C6   (last onset heard by the judging point)

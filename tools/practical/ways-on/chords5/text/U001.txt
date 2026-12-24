@@ -1,0 +1,107 @@
+U001: piano-sonatas-beethoven-ludwig-van-op054-1, measure 130, time 389.875 (quarter notes from the start)
+judging point: time 397.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V65/ii
+chord to judge: V43/ii in F (F major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op054-1 around 389.875
+--- expert (main)
+m128      382.00   F: V6/vi [AM]
+m128      383.00   F: ii6 [Gm]
+m128      384.00   F: V2 [CMm7]
+m129      385.00   F: I6 [FM]
+m129      386.00   F: IV [BbM]
+m129      387.00   F: V2 [CMm7]
+m130      388.00   F: I6 [FM]
+m130      389.00   F: V65/ii [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m128 382: C#4 E4 A4 A5
+  m128 382.167: Bb5 [C#4 E4 A4]
+  m128 382.333: A5 [C#4 E4 A4 Bb5]
+  m128 382.5: G#5 [C#4 E4 A4]
+  m128 382.667: A5 [C#4 E4 A4]
+  m128 382.75: D4 F4 [A4 A5]
+  m128 382.833: F5 [D4 F4 A4 A5]
+  m128 383: Bb3 D4 G4 G5
+  m128 383.167: A5 [Bb3 D4 G4]
+  m128 383.333: G5 [Bb3 D4 G4 A5]
+  m128 383.5: F#5 [Bb3 D4 G4]
+  m128 383.667: G5 [Bb3 D4 G4]
+  m128 383.75: B3 D4 [G5]
+  m128 383.833: D5 [B3 D4 G5]
+  m128 384: C4 E4 E5
+  m128 384.167: F5 [C4 E4]
+  m128 384.333: E5 [C4 E4 F5]
+  m128 384.5: D5 [C4 E4]
+  m128 384.667: E5 [C4 E4]
+  m128 384.75: Bb3 G4 [E5]
+  m128 384.833: G5 [Bb3 G4 E5]
+  m129 385: A3 F4 F5
+  m129 385.167: G5 [A3 F4]
+  m129 385.333: F5 [A3 F4 G5]
+  m129 385.5: E5 [A3 F4]
+  m129 385.667: F5 [A3 F4]
+  m129 385.75: C4 E4 [F5]
+  m129 385.833: E5 [C4 E4 F5]
+  m129 386: Bb3 D4 D5
+  m129 386.167: E5 [Bb3 D4]
+  m129 386.333: D5 [Bb3 D4 E5]
+  m129 386.5: C#5 [Bb3 D4]
+  m129 386.667: D5 [Bb3 D4]
+  m129 386.75: A3 F4 [D5]
+  m129 386.833: F5 [A3 F4 D5]
+  m129 387: G3 E4 E5
+  m129 387.167: F5 [G3 E4]
+  m129 387.333: E5 [G3 E4 F5]
+  m129 387.5: D5 [G3 E4]
+  m129 387.667: E5 [G3 E4]
+  m129 387.75: Bb3 D4 [E5]
+  m129 387.833: D5 [Bb3 D4 E5]
+  m130 388: A3 C4 C5
+  m130 388.167: D5 [A3 C4]
+  m130 388.333: C5 [A3 C4 D5]
+  m130 388.5: B4 [A3 C4]
+  m130 388.667: C5 [A3 C4]
+  m130 388.75: G3 E4 [C5]
+  m130 388.833: E5 [G3 E4 C5]
+  m130 389: F#3 D4 D5
+  m130 389.167: E5 [F#3 D4]
+  m130 389.333: D5 [F#3 D4 E5]
+  m130 389.5: C5 [F#3 D4]
+  m130 389.667: D5 [F#3 D4]
+  m130 389.75: A3 C4 [D5]
+  m130 389.833: C5 [A3 C4 D5]   <== the moment, at time 389.875, while these notes sound
+  m130 390: G3 Bb3 Bb4
+  m130 390.167: C5 [G3 Bb3]
+  m130 390.333: Bb4 [G3 Bb3 C5]
+  m130 390.5: A4 [G3 Bb3]
+  m130 390.667: Bb4 [G3 Bb3]
+  m130 390.75: F3 D4 [Bb4]
+  m130 390.833: D5 [F3 D4 Bb4]
+  m131 391: E3 C4 C5
+  m131 391.167: D5 [E3 C4]
+  m131 391.333: C5 [E3 C4 D5]
+  m131 391.5: Bb4 [E3 C4]
+  m131 391.667: C5 [E3 C4]
+  m131 391.75: G3 Bb3 [C5]
+  m131 391.833: Bb4 [G3 Bb3 C5]
+  m131 392: F3 A3 A4
+  m131 392.167: Bb4 [F3 A3]
+  m131 392.333: C5 [F3 A3 Bb4]
+  m131 392.5: Bb4 [F3 A3]
+  m131 392.667: A4 [F3 A3]
+  m131 392.75: G3 Bb3 [A4]
+  m131 392.833: G4 [G3 Bb3 A4]
+  m131 393: A3 C4 F4
+  m131 393.167: G4 [A3 C4]
+  m131 393.333: A4 [A3 C4 G4]
+  m131 393.5: G4 [A3 C4]
+  m131 393.667: F4 [A3 C4]
+  m131 393.75: A2 C3 [F4]
+  m131 393.833: E4 [A2 C3 F4]
+  m132 394: Bb2 D3 D4
+  m132 394.5: G4 [Bb2 D3]
+  m132 395: Bb4
+  m132 395.5: D5
+  m132 396: G5
+  m132 396.5: Bb5
+  m133 397: D6   (last onset heard by the judging point)

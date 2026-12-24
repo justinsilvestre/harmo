@@ -1,0 +1,29 @@
+T010: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 27, time 81.625 (quarter notes from the start)
+judging point: time 89.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: vi | F: vi
+chord to judge: vi6 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 81.625
+--- expert (main)
+m26        76.00   F: I [FM]
+m27        79.00   F: vi [Dm]
+--- expert (B)
+m26        76.00   F: I [FM]
+m27        79.00   F: vi [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m25 74: D2 D3 D4
+  m25 75: E2 E3 E4
+  m26 76: F2 F3 F4
+  m26 77: E2 E3 E4
+  m26 78: F2 F3 F4
+  m27 79: D2 D3 D4
+  m27 80: E2 E3 E4
+  m27 81: F2 F3 F4   <== the moment, at time 81.625, while these notes sound
+  m28 82: G2 G3 G4
+  m28 83: F#2 F#3 F#4
+  m28 84: G2 G3 G4
+  m29 85: E2 E3 E4
+  m29 86: F2 F3 F4
+  m29 87: G2 G3 G4
+  m30 88: A2 A3 A4
+  m30 89: G#2 G#3 G#4   (last onset heard by the judging point)

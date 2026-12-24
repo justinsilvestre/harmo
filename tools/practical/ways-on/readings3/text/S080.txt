@@ -1,0 +1,57 @@
+S080: quartets-beethoven-ludwig-van-op132-3, measure 187, time 483.375 (quarter notes from the start)
+judging point: time 491.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7
+chord to judge: iii65 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-3 around 483.375
+--- expert (main)
+m186      477.00   C: ii7 [Dmm7]
+m186      479.00   C: I6 [CM]
+m187      481.00   C: IV [FM]
+m187      483.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m185 475.5: C4 C6 [E2 G5]
+  m185 476: G6 [E2 C4 G5]
+  m185 476.25: D4 [E2 G5 G6]
+  m185 476.5: C4 [E2 G5 G6]
+  m186 477: D2 F5 [C4]
+  m186 477.5: F3 G6 [D2 F5]
+  m186 478: G3 F6 [D2 F5]
+  m186 478.5: A3 [D2 F5 F6]
+  m186 479: E2 G5 C6 [A3]
+  m186 479.25: F3 [E2 G5 C6]
+  m186 479.5: G3 C5 [E2 C6]
+  m186 480: G5 [E2 G3 C6]
+  m186 480.25: A3 [E2 G5 C6]
+  m186 480.5: G3 [E2 G5 C6]
+  m187 481: F2 A3 C6 [G5]
+  m187 481.25: E5 [F2 A3 C6]
+  m187 481.5: C3 F5 [F2 C6]
+  m187 482: A4 [F2 F5 C6]
+  m187 482.25: G5 [F2 A4 C6]
+  m187 482.5: F5 [F2 A4 C6]
+  m187 483: G2 D4 B5 [F5]
+  m187 483.25: E5 [G2 D4 B5]   <== the moment, at time 483.375, while these notes sound
+  m187 483.5: B3 F5 [G2 B5]
+  m187 484: D4 B4 F6 [G2 F5]
+  m187 484.25: G5 [G2 D4 B4 F6]
+  m187 484.5: F5 [G2 D4 B4 F6]
+  m188 485: F2 A4 C5 F5 F6
+  m188 485.25: B4 [F2 A4 F5 F6]
+  m188 485.5: C2 C5 [A4 F5 F6]
+  m188 486: A2 F4 [C5 F6]
+  m188 486.25: D5 [A2 F4 F6]
+  m188 486.5: C5 [A2 F4 F6]
+  m188 487: C4 E6 [A2 C5]
+  m188 487.25: G2 D4 B4 [E6]
+  m188 487.5: C3 E4 C5 [E6]
+  m188 488: C2 C3 [E4 C5 E6]
+  m188 488.25: F4 D5 [C2 C3 E6]
+  m188 488.5: E4 C5 [C2 C3 E6]
+  m189 489: C2 C3 D6 [E4 C5]
+  m189 489.25: E4 C5 [C2 C3 D6]
+  m189 489.5: F4 D5 [C2 C3 D6]
+  m189 490.25: G4 E5 [C2 C3 D6]
+  m189 490.5: F4 D5 [C2 C3 D6]
+  m189 491: B2 G4 E6 [D5]
+  m189 491.25: B3 D5 [B2 E6]   (last onset heard by the judging point)

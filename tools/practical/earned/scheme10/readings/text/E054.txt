@@ -1,0 +1,78 @@
+E054: quartets-haydn-franz-joseph-op20-no4-2, measure 20, time 38.75 (quarter notes from the start)
+judging point: time 46.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: viio43
+chord to judge: V2 in d (D minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-2 around 38.75
+--- expert (main)
+m17        32.50   d: i64 [Dm]
+m17        33.50   d: V7 [AMm7]
+m18        34.50   d: i [Dm]
+m19        37.00   d: i6 [Dm]
+m19        37.50   d: viio6 [C#d]
+m19        38.00   d: i [Dm]
+m20        38.50   d: viio43 [C#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m16 31: G#4 D5 [Bb3 D6]
+  m16 31.125: E5 [Bb3 G#4 D6]
+  m16 31.25: D5 [Bb3 G#4 D6]
+  m16 31.375: E5 [Bb3 G#4 D6]
+  m16 31.5: G#4 F5 [Bb3 D6]
+  m16 32: G#4 F5 [Bb3 D6]
+  m17 32.5: A3 A4 [F5 D6]
+  m17 33: D5 F5 [A3 A4]
+  m17 33.5: A2 A3 [D5 F5]
+  m17 34: E5 G5 [A2 A3]
+  m17 34.375: C#5 E5 [A2 A3]
+  m18 34.5: D3 D4 D5
+  m18 35: A2 [D4 D5]
+  m18 35.5: D2
+  m0 36: D3 A4
+  m19 36.5: C#5
+  m19 36.75: D5
+  m19 37: F3
+  m19 37.25: A4 A5 [F3]
+  m19 37.5: E3
+  m19 37.75: C#5 G5 [E3]
+  m19 38: D3
+  m19 38.25: D5 F5 [D3]
+  m20 38.5: G3 Bb4 E5
+  m20 38.75: C#5 [G3 Bb4]   <== the moment
+  m20 39: F3 A4 D5
+  m20 39.25: A4 [F3 A4]
+  m20 39.5: Bb4
+  m20 39.75: A4
+  m20 39.875: G4
+  m20 40: G3 Bb3 E4 F4
+  m20 40.125: E4 [G3 Bb3 E4]
+  m20 40.25: D4 [G3 Bb3 E4]
+  m20 40.375: C#4 [G3 Bb3 E4]
+  m21 40.5: F3 A3 D4 A4
+  m21 40.75: C#5 [F3 A3 A4]
+  m21 41: Bb3 D4 D5
+  m21 41.25: D4 [Bb3 D4]
+  m21 41.5: G3 Bb4
+  m21 41.75: D4 E4 [G3 Bb4]
+  m21 42: A3
+  m21 42.25: C#4 G4 [A3]
+  m22 42.5: D3 D4 G4
+  m22 42.625: F4 [D3 D4]
+  m22 42.75: E3 E4 [D4]
+  m22 42.875: F3 D4 [D4]
+  m22 43: D3 G3 D4 [D4]
+  m22 43.125: A3 [D3 D4]
+  m22 43.25: B3 [D3 D4]
+  m22 43.375: C#4 [D3 D4]
+  m22 43.5: D2 D4
+  m22 44: A4 [D4]
+  m23 44.5: C#5
+  m23 44.75: D5
+  m23 45: F3 D4
+  m23 45.25: A4 A5 [F3 D4]
+  m23 45.5: E3 E4
+  m23 45.75: C#5 G5 [E3 E4]
+  m23 46: D3 F4
+  m23 46.25: D5 F5 [D3 F4]
+  m24 46.5: G3 F4 D5 Bb5
+  m24 46.625: C5 [G3 F4 Bb5]
+  m24 46.75: Bb4 [G3 F4 Bb5]   (last onset heard by the judging point)

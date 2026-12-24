@@ -1,0 +1,42 @@
+E007: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 103, time 411.125 (quarter notes from the start)
+judging point: time 419.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V2/IV
+chord to judge: V2/VI in c (C minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 411.125
+--- expert (main)
+m102      404.00   Eb: I [EbM]
+m103      408.00   Eb: V2/IV [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m101 403.498: Bb3 Eb4 [Eb3 Eb5]
+  m102 403.998: G3 G4 [Eb3 Eb5]
+  m102 404.498: Bb3 Eb4 [Eb3 Eb5]
+  m102 404.998: G3 G4 [Eb3 Eb5]
+  m102 405.498: Bb3 Eb4 [Eb3 Eb5]
+  m102 405.998: Eb3 Eb5
+  m102 406.498: Bb3 Eb4 [Eb3 Eb5]
+  m102 406.998: G3 G4 [Eb3 Eb5]
+  m102 407.498: Bb3 Eb4 [Eb3 Eb5]
+  m103 407.998: Db3
+  m103 408.498: Bb3 Eb4 [Db3]
+  m103 408.998: G3 G4 [Db3]
+  m103 409.498: Bb3 Eb4 [Db3]
+  m103 409.998: G3 Eb5 [Db3]
+  m103 410.498: Bb3 Eb4 [Db3 Eb5]
+  m103 410.998: G3 G4 [Db3 Eb5]   <== the moment, at time 411.125, while these notes sound
+  m103 411.498: Bb3 Eb4 [Db3 Eb5]
+  m104 411.998: G3 G4 [Db3 Eb5]
+  m104 412.498: Bb3 Eb4 [Db3 Eb5]
+  m104 412.998: G3 G4 [Db3 Eb5]
+  m104 413.498: Bb3 Eb4 [Db3 Eb5]
+  m104 413.998: Db3 Eb5
+  m104 414.498: Bb3 Eb4 [Db3 Eb5]
+  m104 414.998: G3 G4 [Db3 Eb5]
+  m104 415.498: Bb3 Eb4 [Db3 Eb5]
+  m105 415.998: C3 Eb5
+  m105 416.498: Ab3 Eb4
+  m105 416.998: Eb3 Ab4
+  m105 417.498: Ab3 Eb4
+  m105 417.998: Bb2 E5
+  m105 418.498: G3 E4
+  m105 418.998: C3 C5   (last onset heard by the judging point)

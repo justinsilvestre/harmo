@@ -1,0 +1,77 @@
+E003: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-11, measure 5, time 29.875 (quarter notes from the start)
+judging point: time 37.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV7
+chord to judge: IV in F (F major), as a Roman numeral
+
+=== keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-11 around 29.875
+--- expert (main)
+m4         22.50   C: v65/v [Dmm7]
+m5         24.00   F: viio6 [Ed]
+m5         25.50   F: V7 [CMm7]
+m5         27.00   F: vi6 [Dm]
+m5         28.50   F: IV7 [BbMM7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 22: F4 [F3]
+  m4 22.25: A4 [F3]
+  m4 22.5: D4 [F3]
+  m4 22.75: F4 [F3]
+  m4 23: A4 [F3]
+  m4 23.25: C5 [F3]
+  m4 23.5: Bb4 [F3]
+  m4 23.75: A4 [F3]
+  m5 24: G3 Bb4
+  m5 24.25: G4 [G3]
+  m5 24.5: Bb3 E4
+  m5 24.75: D4 [Bb3]
+  m5 25: G3 E4
+  m5 25.25: G4 [G3]
+  m5 25.5: E3 C4
+  m5 25.75: E4 [E3]
+  m5 26: C3 G4
+  m5 26.25: Bb4 [C3]
+  m5 26.5: E3 A4
+  m5 26.75: G4 [E3]
+  m5 27: F3 A4
+  m5 27.25: F4 [F3]
+  m5 27.5: A3 D4
+  m5 27.75: C#4 [A3]
+  m5 28: F3 D4
+  m5 28.25: F4 [F3]
+  m5 28.5: D3 Bb3
+  m5 28.75: D4 [D3]
+  m5 29: Bb2 F4
+  m5 29.25: A4 [Bb2]
+  m5 29.5: D3 G4
+  m5 29.75: F4 [D3]   <== the moment, at time 29.875, while these notes sound
+  m6 30: E3 G4
+  m6 30.25: E4 [E3]
+  m6 30.5: G3 C#4
+  m6 30.75: B3 [G3]
+  m6 31: E3 C#4
+  m6 31.25: E4 [E3]
+  m6 31.5: C#3 A3
+  m6 31.75: C#4 [C#3]
+  m6 32: A2 E4
+  m6 32.25: G4 [A2]
+  m6 32.5: C#3 F4
+  m6 32.75: E4 [C#3]
+  m6 33: D3 F4
+  m6 33.25: A2 [F4]
+  m6 33.5: F2 A4
+  m6 33.75: E2 [A4]
+  m6 34: F2 D5
+  m6 34.25: A2 [D5]
+  m6 34.5: D2 A4
+  m6 34.75: F2 [A4]
+  m6 35: A2 F4
+  m6 35.25: C3 [F4]
+  m6 35.5: Bb2 D4
+  m6 35.75: A2 [D4]
+  m7 36: D3 G4
+  m7 36.25: Bb2 [G4]
+  m7 36.5: G2 Bb4
+  m7 36.75: F#2 [Bb4]
+  m7 37: G2 D5
+  m7 37.25: Bb2 [D5]
+  m7 37.5: D2 Bb4
+  m7 37.75: G2 [Bb4]   (last onset heard by the judging point)

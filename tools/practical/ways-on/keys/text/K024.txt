@@ -1,0 +1,35 @@
+K024: quartets-beethoven-ludwig-van-op059-no2-4, measure 325, time 1298.25 (quarter notes from the start)
+judging point: time 1306.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V65/VI
+key to judge: a (A minor)
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 1298.25
+--- expert (main)
+m324     1292.00   e: vii [Dm]
+m324     1294.00   e: vo7 [Bdd7]
+m325     1298.00   e: V65/VI [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m323 1291: E3 C#4 E4 [A4]
+  m323 1291.5: C#3 E4 G4 [A4]
+  m324 1292: D3 D4 F4 [A4]
+  m324 1293: D3 [D4 F4 A4]
+  m324 1293.5: E3 [D4 F4 A4]
+  m324 1294: F3 D4 F4 Ab4
+  m324 1295: D3 [D4 F4 Ab4]
+  m324 1295.5: C3 [D4 F4 Ab4]
+  m325 1296: B2 [D4 F4 Ab4]
+  m325 1297: D3 [D4 F4 Ab4]
+  m325 1297.5: E3 [D4 F4 Ab4]
+  m325 1298: F3 G4 [D4 F4]   <== the moment, at time 1298.25, while these notes sound
+  m325 1299: D3 B3 D4 [G4]
+  m325 1299.5: B2 D4 F4 [G4]
+  m326 1300: C3 C4 E4 [G4]
+  m326 1301: C3 E4 [G4]
+  m326 1301.5: D3 D4 [G4]
+  m326 1302: E3 C4 G4
+  m326 1303: C3 A#3 E4 [G4]
+  m326 1303.5: B2 B3 [E4 G4]
+  m327 1304: A#2 C#4 [E4 G4]
+  m327 1305: A#2 C#4 [E4 G4]
+  m327 1305.5: B2 B3 [E4 G4]
+  m327 1306: C#3 A#3 F#4 [E4]   (last onset heard by the judging point)

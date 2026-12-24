@@ -1,0 +1,47 @@
+R046: quartets-beethoven-ludwig-van-op018-no6-1, measure 254, time 1017.38 (quarter notes from the start)
+judging point: time 1025.38 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V7
+chord to judge: I64 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-1 around 1017.38
+--- expert (main)
+m253     1012.00   Bb: I [BbM]
+m253     1014.00   Bb: I6 [BbM]
+m253     1015.00   Bb: I [BbM]
+m254     1016.00   Bb: V43 [FMm7]
+m254     1017.00   Bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m252 1009.5: F3 [Eb5 A5 C6]
+  m252 1010: A3 [Eb5 A5 C6]
+  m252 1010.5: C4 [Eb5 A5 C6]
+  m252 1011: F4 [Eb5 A5 C6]
+  m252 1011.5: F4 [Eb5 A5 C6]
+  m253 1012: Bb3 D5 Bb5
+  m253 1012.5: F5 [Bb3 D5 Bb5]
+  m253 1013: E5
+  m253 1013.5: F5
+  m253 1014: D5
+  m253 1014.5: F5
+  m253 1015: Bb4 D5
+  m253 1015.5: A4 F5
+  m253 1015.75: Bb4 [F5]
+  m254 1016: C5 Eb5
+  m254 1016.5: F5 [C5]
+  m254 1017: F4 Eb5   <== the moment, at time 1017.38, while these notes sound
+  m254 1017.5: F5 [F4]
+  m254 1018: C5 Eb5
+  m254 1018.5: F5 [C5]
+  m254 1019: F4 Eb5
+  m254 1019.5: F5 [F4]
+  m255 1020: Bb4 D5
+  m255 1020.5: F4 [D5]
+  m255 1021: E4 [D5]
+  m255 1021.5: F4 [D5]
+  m255 1022: D4 Bb4
+  m255 1022.5: F4 [Bb4]
+  m255 1023: D4 Bb5
+  m255 1023.5: F4 A5
+  m255 1023.75: Bb5 [F4]
+  m256 1024: Eb4 C6
+  m256 1024.5: F4 [C6]
+  m256 1025: Eb4 F5   (last onset heard by the judging point)

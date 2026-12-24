@@ -203,7 +203,7 @@ pub const CHORD_TONES: Comparison = Comparison {
     ],
     provenance: "measured by the order figures against main e253fb2d on tune, 975 pieces: an acceptable whole \
                  reading among the first one offered at 58.0% of the music against 38.4%, among the first two at \
-                 71.7% against 53.2%, and 1.21 poor readings before the first acceptable one a moment against 2.38; \
+                 71.7% against 53.2%, and 1.21 doubtful readings before the first acceptable one a moment against 2.38; \
                  every order figure better in every set and collection, and the readings offered the same at every \
                  moment; the seventh that only decorates, measured against main \
                  53c14dd2: an acceptable whole reading first at 72.8% against 72.0%, the key alone 89.1% against \
@@ -342,7 +342,7 @@ pub const KEY_FIT: Comparison = Comparison {
                  whole reading first at 68.5% of the music against 58.0%, the key alone first at 88.7% against \
                  70.5%; the half bar as the segment, by the expected order figures against the bar, main ca876c1d: \
                  an acceptable whole reading first at 73.3% of the music against 72.8%, the key alone first at \
-                 89.9% against 89.1% and among the first three at 95.8% against 95.6%, and 0.168 poor keys before \
+                 89.9% against 89.1% and among the first three at 95.8% against 95.6%, and 0.168 doubtful keys before \
                  the first acceptable one a moment against 0.188; every expected figure better or unchanged in \
                  every set and collection but one, the chord alone first in the Mozart and Beethoven \
                  variations, 0.03 points lower; the key the music last closed in, against main 4892116d: an \
@@ -392,7 +392,7 @@ pub const NONCHORD_TONES: Comparison = Comparison {
     }],
     provenance: "measured by the expected order figures against main 6308db07 on tune, 975 pieces: an acceptable whole \
                  reading first at 72.0% of the music against 71.4%, among the first two at 80.7% against 80.5%, the \
-                 chord alone first at 81.1% against 80.5%, and 0.671 poor readings before the first acceptable one a \
+                 chord alone first at 81.1% against 80.5%, and 0.671 doubtful readings before the first acceptable one a \
                  moment against 0.684; every expected figure better or unchanged in every set and collection, and the \
                  readings offered the same at every moment",
 };
@@ -425,7 +425,7 @@ pub const COMPLETE: Comparison = Comparison {
     }],
     provenance: "measured by the expected order figures against order.chord_tones and order.key_fit on tune, 975 \
                  pieces: an acceptable whole reading first at 69.4% of the music against 66.1%, among the first two \
-                 at 79.5% against 78.4%, the chord alone first at 78.5% against 75.4%, and 0.76 poor readings \
+                 at 79.5% against 78.4%, the chord alone first at 78.5% against 75.4%, and 0.76 doubtful readings \
                  before the first acceptable one a moment against 0.83; every expected figure better or unchanged in \
                  every set and collection, and the readings offered the same at every moment",
 };
@@ -482,7 +482,7 @@ pub const SIX_FOUR: Comparison = Comparison {
     ],
     provenance: "measured by the expected order figures against main fae6bd1e on tune, 975 pieces: an acceptable whole \
                  reading first at 74.7% of the music against 74.1%, among the first two at 82.1% against 81.9%, the \
-                 chord alone first at 82.7% against 82.2%, and 0.602 poor readings before the first acceptable one a \
+                 chord alone first at 82.7% against 82.2%, and 0.602 doubtful readings before the first acceptable one a \
                  moment against 0.613; every expected figure better or unchanged in every set and collection but one, \
                  the key alone first in the first movements of Beethoven's sonatas, 0.03 points lower; the readings \
                  offered the same at every moment. A pedal six-four not listed later: \
@@ -581,7 +581,7 @@ pub const NEAR_TONIC: Comparison = Comparison {
     }],
     provenance: "measured by the expected order figures on tune, 975 pieces, against the preference it replaced, for a root \
                  close to that of the chord before: an acceptable whole reading first at 75.39% of the music against \
-                 74.93%, the chord alone first at 83.40% against 82.96%, and 0.591 poor readings before the first \
+                 74.93%, the chord alone first at 83.40% against 82.96%, and 0.591 doubtful readings before the first \
                  acceptable one a moment against 0.598; every expected figure better or unchanged in every set and \
                  collection but the key alone, first 0.01 points less often on tune, where the key ranked first is \
                  already another than the expert's; the readings offered the same at every moment",
@@ -618,7 +618,7 @@ pub const BASS: Comparison = Comparison {
     provenance: "measured by the expected order figures against order.chord_tones, order.key_fit, order.complete \
                  and the preference then in place of order.near_tonic, for a root close to that of the chord before, on tune, 975 pieces: an acceptable whole reading first at 70.8% of the music \
                  against 70.3%, among the first two at 79.9% against 79.8%, the chord alone first at 79.9% against \
-                 79.5%, and 0.729 poor readings before the first acceptable one a moment against 0.737; every \
+                 79.5%, and 0.729 doubtful readings before the first acceptable one a moment against 0.737; every \
                  expected figure better or unchanged in every set and collection, and the readings offered the same \
                  at every moment",
 };
@@ -645,7 +645,7 @@ pub const POSITION: Comparison = Comparison {
     }],
     provenance: "measured by the expected order figures against the comparisons before it alone on tune, 975 pieces: an \
                  acceptable whole reading first at 74.93% of the music against 74.69%, the chord alone first at 82.96% \
-                 against 82.72%, and 0.598 poor readings before the first acceptable one a moment against 0.602; every \
+                 against 82.72%, and 0.598 doubtful readings before the first acceptable one a moment against 0.602; every \
                  expected figure better or unchanged in every set and collection, and the readings offered the same at \
                  every moment",
 };

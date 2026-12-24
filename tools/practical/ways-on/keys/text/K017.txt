@@ -1,0 +1,83 @@
+K017: piano-sonatas-mozart-wolfgang-amadeus-k332-3, measure 100, time 299.25 (quarter notes from the start)
+judging point: time 307.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: vii | c: iv6
+key to judge: f (F minor)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k332-3 around 299.25
+--- expert (main)
+m99       294.00   c: V65/V [DMm7]
+m100      297.00   c: V7 [GMm7]
+m100      297.50   c: iv6 [Fm]
+m100      298.00   c: V7 [GMm7]
+m100      298.50   c: iv6 [Fm]
+m100      299.00   c: vii [Bbm]
+--- expert (DT)
+m99       294.00   c: V65/V [DMm7]
+m100      297.00   c: V7 [GMm7]
+m100      298.50   c: iv6 [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m98 291.25: F#3 [D4]
+  m98 291.5: A3 [D4]
+  m98 291.75: C4 [D4]
+  m98 292: D4
+  m98 292.25: F#4
+  m98 292.5: C5
+  m98 292.75: D4 [C5]
+  m98 293: F#4
+  m98 293.25: A4
+  m98 293.5: C5
+  m98 293.75: F#5
+  m99 294: C6
+  m99 294.25: Bb5
+  m99 294.5: A5
+  m99 294.75: G5
+  m99 295: F#5
+  m99 295.25: G5
+  m99 295.5: F#5
+  m99 295.75: G5
+  m99 296: F#5
+  m99 296.25: Eb5
+  m99 296.5: D5
+  m99 296.75: C5
+  m100 297: G3 B4
+  m100 297.25: F5 [G3]
+  m100 297.5: Ab3 C5
+  m100 297.75: F5 [Ab3]
+  m100 298: G3 B4
+  m100 298.25: F5 [G3]
+  m100 298.5: Ab3 C5
+  m100 298.75: F5 [Ab3]
+  m100 299: Bb3 Db5
+  m100 299.25: F5 [Bb3]   <== the moment
+  m100 299.5: Ab3 C5
+  m100 299.75: F5 [Ab3]
+  m101 300: G3 B4
+  m101 300.25: F5 [G3]
+  m101 300.5: Ab3 C5
+  m101 300.75: F5 [Ab3]
+  m101 301: G3 B4
+  m101 301.25: F5 [G3]
+  m101 301.5: Ab3 C5
+  m101 301.75: F5 [Ab3]
+  m101 302: Bb3 Db5
+  m101 302.25: F5 [Bb3]
+  m101 302.5: Ab3 C5
+  m101 302.75: F5 [Ab3]
+  m102 303: B4
+  m102 303.25: G3 [B4]
+  m102 303.5: B3
+  m102 303.75: D4
+  m102 304: F4
+  m102 304.25: B4
+  m102 304.5: F5
+  m102 304.75: G4 [F5]
+  m102 305: B4
+  m102 305.25: D5
+  m102 305.5: F5
+  m102 305.75: B5
+  m103 306: F6
+  m103 306.25: Eb6
+  m103 306.5: D6
+  m103 306.75: C6
+  m103 307: B5
+  m103 307.25: Ab5   (last onset heard by the judging point)

@@ -1,0 +1,42 @@
+S068: piano-sonatas-beethoven-ludwig-van-op007-1, measure 144, time 429.625 (quarter notes from the start)
+judging point: time 437.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V2
+chord to judge: iv2 in c (C minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 429.625
+--- expert (main)
+m142      423.00   c: i [Cm]
+m143      426.00   c: V2 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m141 422.002: G3
+  m141 422.502: Ab3
+  m142 423.002: B3
+  m142 423.502: C4
+  m142 424.002: D4
+  m142 424.502: Eb4
+  m142 425.002: F4
+  m142 425.502: G4
+  m143 426.002: F4 B4
+  m143 426.502: Eb4 C5
+  m143 427.002: D4 D5
+  m143 427.502: C4 Eb5
+  m143 428.002: B3 F5
+  m143 428.502: Ab3 G5
+  m144 429.002: G3 Ab5
+  m144 429.502: F3 B5   <== the moment, at time 429.625, while these notes sound
+  m144 430.002: Eb3 C6
+  m144 430.502: D3 D6
+  m144 431.002: C3 Eb6
+  m144 431.502: B2 F6
+  m145 432.002: C3 Eb6
+  m145 432.502: Db6 [C3]
+  m145 433.002: C6
+  m145 433.502: Bb5
+  m145 434.002: Ab5
+  m145 434.502: G5
+  m146 435.002: F5
+  m146 435.502: Eb5
+  m146 436.002: Db5
+  m146 436.502: C5
+  m146 437.002: Bb4
+  m146 437.502: Ab4   (last onset heard by the judging point)

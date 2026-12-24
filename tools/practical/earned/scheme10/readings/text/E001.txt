@@ -1,0 +1,65 @@
+E001: piano-sonatas-mozart-wolfgang-amadeus-k280-1, measure 105, time 313.75 (quarter notes from the start)
+judging point: time 321.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: ii6 | F: ii6
+chord to judge: viio/vi in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k280-1 around 313.75
+--- expert (main)
+m103      306.00   F: viio43/IV [Add7]
+m103      307.00   F: IV6 [BbM]
+m104      309.00   F: viio43 [Edd7]
+m104      310.00   F: I6 [FM]
+m105      312.00   F: ii6 [Gm]
+--- expert (DT)
+m103      306.00   Bb: viio43 [Add7]
+m103      307.00   Bb: I6 [BbM]
+m104      309.00   F: viio43 [Edd7]
+m104      310.00   F: I6 [FM]
+m105      312.00   F: ii6 [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m103 306: Gb4 A5
+  m103 306.333: F4 [A5]
+  m103 306.667: Eb4 [A5]
+  m103 307: D4 Bb5
+  m103 307.333: F4 [Bb5]
+  m103 307.667: Bb4 [Bb5]
+  m103 308: F4
+  m103 308.333: Bb4
+  m103 308.667: D5
+  m104 309: Bb2 Bb3 Db5
+  m104 309.333: G4 [Bb2 Bb3]
+  m104 309.667: E4 [Bb2 Bb3]
+  m104 310: A2 A3 F4
+  m104 310.333: A4 [A2 A3]
+  m104 310.667: C5 [A2 A3]
+  m104 311: F5
+  m104 311.333: C5
+  m104 311.667: A4
+  m105 312: Bb2 Bb3 G4
+  m105 312.333: Bb4 [Bb2 Bb3]
+  m105 312.667: A4 [Bb2 Bb3]
+  m105 313: Bb4
+  m105 313.333: D5
+  m105 313.667: C#5   <== the moment, at time 313.75, while these notes sound
+  m105 314: D5
+  m105 314.333: G5
+  m105 314.667: F#5
+  m106 315: G5
+  m106 315.333: Bb5
+  m106 315.667: A5
+  m106 316: Bb5
+  m106 316.333: D6
+  m106 316.667: C#6
+  m106 317: D6
+  m106 317.333: Bb5
+  m106 317.667: A5
+  m107 318: Bb5
+  m107 318.333: G5
+  m107 318.667: F#5
+  m107 319: G5
+  m107 319.333: D5
+  m107 319.667: C#5
+  m107 320: Bb2 Bb3 D5
+  m107 320.333: Bb4 [Bb2 Bb3]
+  m107 320.667: G4 [Bb2 Bb3]
+  m108 321: C3 A3 F4   (last onset heard by the judging point)

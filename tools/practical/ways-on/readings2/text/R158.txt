@@ -1,0 +1,38 @@
+R158: quartets-beethoven-ludwig-van-op018-no6-1, measure 88, time 351 (quarter notes from the start)
+judging point: time 359 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: iii6 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-1 around 351
+--- expert (main)
+m87       344.00   F: V7 [CMm7]
+m88       348.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m86 343: F2 C4 A4 C6
+  m86 343.5: A3 F4 [F2 C6]
+  m87 344: C2 G3 E4 C6
+  m87 344.5: A3 F4 [C2 C6]
+  m87 345: C3 Bb3 G4 C6
+  m87 345.5: C4 A4 [C3 C6]
+  m87 346: C2 D4 Bb4 C6
+  m87 346.5: E4 C5 [C2 C6]
+  m87 347: C3 F4 D5 C6
+  m87 347.5: G4 E5 [C3 C6]
+  m88 348: F2 A4 F5 C6
+  m88 348.5: F3 C5 A5 C6
+  m88 349: F3 C5 A5 D6
+  m88 349.5: F3 Bb4 G5 E6
+  m88 350: F2 A4 F5 F6
+  m88 350.5: F3 C5 A5 C6
+  m88 351: F3 C5 A5 D6   <== the moment
+  m88 351.5: F3 Bb4 G5 E6
+  m89 352: F2 A4 F5 F6
+  m89 352.5: F3 C5 A5 C6
+  m89 353: F3 C5 A5 D6
+  m89 353.5: F3 Bb4 G5 E6
+  m89 354: F2 A4 F5 F6
+  m89 354.5: F3 C5 A5 C6
+  m89 355: F3 C5 A5 D6
+  m89 355.5: F3 Bb4 G5 E6
+  m90 356: F2 A4 F5 F6
+  m90 358: C2 C3 G3 C4 E4 G4 Bb4 C5 E5   (last onset heard by the judging point)

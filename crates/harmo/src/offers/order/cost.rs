@@ -86,7 +86,7 @@ pub const TOO_COSTLY: Removal = Removal {
                       with those before and after it)",
         },
     ],
-    provenance: "measured by the bench against main dc38b350 on tune, 975 pieces: 3.39 poor readings a moment against 7.65, an \
+    provenance: "measured by the bench against main dc38b350 on tune, 975 pieces: 3.39 doubtful readings a moment against 7.65, an \
                  acceptable whole reading at 91.47% of the music against 92.12%, the reading two experts share at 83.80% \
                  against 84.14%, and both keys where two experts differ at 80.4% against 84.3%; in a blind sample of 20 places, \
                  two judges each, the readings left out were wrong in 34 of 40 verdicts and less usual in 6, and those kept \

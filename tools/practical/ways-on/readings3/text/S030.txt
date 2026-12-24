@@ -1,0 +1,37 @@
+S030: quartets-beethoven-ludwig-van-op130-1, measure 127, time 478.625 (quarter notes from the start)
+judging point: time 486.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i6
+chord to judge: III7 in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-1 around 478.625
+--- expert (main)
+m125      471.00   c: V [GM]
+m126      474.00   c: i [Cm]
+m126      475.00   c: V7 [GMm7]
+m126      476.00   c: V [GM]
+m126      477.00   c: i64 [Cm]
+m127      478.00   c: i6 [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m125 471: G2 G3 C4 [G5]
+  m125 472: G2 Eb3 D4 G6
+  m125 473: G2 G3 C4 [G6]
+  m125 473.5: G2 [G6]
+  m126 474: C3 Eb3 D4 [G6]
+  m126 475: G3 C4 F6
+  m126 475.5: Eb6 [G3]
+  m126 476: Eb3 G3 D4 D6
+  m126 476.5: C6 [Eb3 G3 D4]
+  m126 477: G3 C4 Eb6
+  m126 477.5: G3 C6
+  m127 478: Eb3 G3 D4 G5   <== the moment, at time 478.625, while these notes sound
+  m127 479: G3 C4 [G3]
+  m127 480: Eb3 D4 G4
+  m127 481: G3 C4 [G4]
+  m128 482: Eb3 D4 [G4]
+  m128 483: G3 C4 F4 G5
+  m128 483.5: Eb4 [G5]
+  m128 484: Eb3 D4 G4 G5
+  m128 484.5: C4 [Eb3 G4 G5]
+  m128 485: G3 C4 Eb4 G5
+  m128 485.5: C4 G5
+  m129 486: E3 G3 D4 C6   (last onset heard by the judging point)

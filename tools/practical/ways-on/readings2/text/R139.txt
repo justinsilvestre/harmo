@@ -1,0 +1,31 @@
+R139: quartets-beethoven-ludwig-van-op131-7, measure 56, time 225 (quarter notes from the start)
+judging point: time 233 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: I
+chord to judge: vi6 in E (E major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-7 around 225
+--- expert (main)
+m54       218.00   c#: III6 [EM]
+m54       219.50   c#: V43/III [BMm7]
+m55       220.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m54 217.5: A2 B3 D#4 [F#5]
+  m54 218: G#2 B3 E4 G#5
+  m54 219.5: F#2 B3 F#4 A5
+  m55 220: E2 B2 B3 G#4 G#5
+  m55 222: G#3 [E2 B2 B3 G#5]
+  m55 222.5: F#5 [E2 B2 G#3 B3]
+  m55 223: E5 [E2 B2 G#3 B3]
+  m55 223.5: D#5 [E2 B2 G#3 B3]
+  m56 224: E5 [E2 B2 G#3 B3]
+  m56 224.5: D#5 [E2 B2 G#3 B3]
+  m56 225: C#5 [E2 B2 G#3 B3]   <== the moment
+  m56 225.5: B4 [E2 B2 G#3 B3]
+  m56 226: A4 [E2 B2 G#3 B3]
+  m56 226.5: G#4 [E2 B2 G#3 B3]
+  m56 227: F#4 [E2 B2 G#3 B3]
+  m56 227.5: E4 [E2 B2 G#3 B3]
+  m57 228: F#2 B2 A3 B3 E4
+  m57 229.5: D#4 [F#2 B2 A3 B3]
+  m57 230: B5 [F#2 B2 A3 B3]
+  m58 232: B5 [F#2 B2 A3 B3]   (last onset heard by the judging point)

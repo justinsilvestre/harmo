@@ -15,6 +15,7 @@ use harmo::score::frames::LabelRuns;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 use harmo::theory::label::equivalence::{is_same_but_inversion, is_tonic_six_four};
+use harmo::theory::pivot::can_pivot;
 use std::cell::RefCell;
 
 /// A brief run of labels between two statements of another chord.
@@ -257,13 +258,33 @@ impl<'a> JudgedReading<'a> {
 }
 
 /// Reports whether some label within the span, read in another key, applies its chord to the tonic of `key`.
-pub fn is_tonicized_near(
+fn is_tonicized_near(
     labels: &[Option<Label>],
     key: Key,
     (frame, before, after): (usize, usize, usize),
 ) -> bool {
     let end = (frame + after + 1).min(labels.len());
     labels[frame.saturating_sub(before)..end].iter().flatten().any(|l| applies_to(l, key))
+}
+
+/// Reports whether the labels hear the frame itself within a passage that tonicizes `key`: some label within the span, read
+/// in another key, applies its chord to the tonic of `key`, and every label from the frame up to it stays in the key of the
+/// frame's and names a chord common to that key and to `key`.
+pub fn is_tonicized_around(
+    labels: &[Option<Label>],
+    key: Key,
+    (frame, before, after): (usize, usize, usize),
+) -> bool {
+    let Some(home) = labels.get(frame).copied().flatten().map(|label| label.key) else { return false };
+    // Whether the label at a frame ends the search, and how.
+    let found = |at: usize| match &labels[at] {
+        Some(label) if applies_to(label, key) => Some(true),
+        Some(label) if label.key == home && can_pivot(label.chord(), home, key) => None,
+        _ => Some(false),
+    };
+    let end = (frame + after + 1).min(labels.len());
+    (frame..end).find_map(found) == Some(true)
+        || (frame.saturating_sub(before)..=frame).rev().find_map(found) == Some(true)
 }
 
 /// Reports whether the label, read in another key, applies its chord to the tonic of `key`.

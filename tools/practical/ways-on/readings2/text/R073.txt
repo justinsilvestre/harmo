@@ -1,0 +1,82 @@
+R073: variations-and-grounds-mozart-wolfgang-amadeus-k354, measure 36, time 71.125 (quarter notes from the start)
+judging point: time 79.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V2 | Eb: V2
+chord to judge: iv6 in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k354 around 71.125
+--- expert (main)
+m33        64.00   Eb: V [BbM]
+m33        65.50   Eb: V7 [BbMm7]
+m34        66.00   Eb: I [EbM]
+m35        68.00   Eb: V7 [BbMm7]
+m36        70.00   Eb: V2 [BbMm7]
+--- expert (B)
+m33        64.00   Eb: V [BbM]
+m34        66.00   Eb: I [EbM]
+m35        68.00   Eb: V7 [BbMm7]
+m36        70.00   Eb: V2 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m32 63.25: G4
+  m32 63.5: Eb3 Bb3 Ab4
+  m32 63.75: A4 [Eb3 Bb3]
+  m33 64: D3 Bb3 Bb4
+  m33 64.25: F4 [D3 Bb3]
+  m33 64.5: Bb2 E4 [Bb3]
+  m33 64.75: F4 [Bb2 Bb3]
+  m33 65: E4
+  m33 65.25: F4
+  m33 65.5: D3 Bb3 G4
+  m33 65.75: Ab4 [D3 Bb3]
+  m34 66: Eb3 Bb3 G4
+  m34 66.25: Ab4 [Eb3 Bb3]
+  m34 66.5: A4 [Eb3 Bb3]
+  m34 66.75: Bb4 [Eb3 Bb3]
+  m34 67: B4
+  m34 67.25: C5
+  m34 67.5: C#5
+  m34 67.75: D5
+  m35 68: Bb3 Eb5
+  m35 68.25: D5 [Bb3]
+  m35 68.5: F4 Ab4 C#5 [Bb3]
+  m35 68.75: D5 [Bb3 F4 Ab4]
+  m35 69: C5 [Bb3 F4 Ab4]
+  m35 69.25: Bb4 [Bb3 F4 Ab4]
+  m35 69.5: F4 A4 [Bb3]
+  m35 69.75: Bb4 [Bb3 F4]
+  m36 70: Ab3 Eb5
+  m36 70.25: D5 [Ab3]
+  m36 70.5: Bb3 F4 C#5 [Ab3]
+  m36 70.75: D5 [Ab3 Bb3 F4]
+  m36 71: C5 [Ab3 Bb3 F4]   <== the moment, at time 71.125, while these notes sound
+  m36 71.25: Bb4 [Ab3 Bb3 F4]
+  m36 71.5: Bb3 F4 A4 [Ab3]
+  m36 71.75: Bb4 [Ab3 Bb3 F4]
+  m37 72: Eb5
+  m37 72.25: F5
+  m37 72.5: G3 Eb4 G5
+  m37 72.75: Bb4 [G3 Eb4]
+  m37 73: C5
+  m37 73.25: D5
+  m37 73.5: Ab3 Eb4 Eb5
+  m37 73.75: Ab4 [Ab3 Eb4]
+  m38 74: G4
+  m38 74.25: Ab4
+  m38 74.5: Bb2 Eb3 G3 Bb4
+  m38 74.75: Eb4 [Bb2 Eb3 G3]
+  m38 75: F4
+  m38 75.25: G4
+  m38 75.5: Bb2 F3 Ab3 Ab4
+  m38 75.75: D4 [Bb2 F3 Ab3]
+  m39 76: Eb3 G3 Eb4
+  m39 76.25: G4 [Eb3 G3]
+  m39 76.5: Ab4 [Eb3 G3]
+  m39 76.75: A4 [Eb3 G3]
+  m39 77: Bb4
+  m39 77.25: B4
+  m39 77.5: C5
+  m39 77.75: D5
+  m40 78: Bb3 Eb5
+  m40 78.25: D5 [Bb3]
+  m40 78.5: F4 Ab4 C#5 [Bb3]
+  m40 78.75: D5 [Bb3 F4 Ab4]
+  m40 79: C5 [Bb3 F4 Ab4]   (last onset heard by the judging point)

@@ -1,0 +1,53 @@
+E041: quartets-haydn-franz-joseph-op20-no2-4, measure 153, time 456.625 (quarter notes from the start)
+judging point: time 464.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7
+chord to judge: viio6 in C (C major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no2-4 around 456.625
+--- expert (main)
+m151      450.00   C: V [GM]
+m151      452.50   C: V2 [GMm7]
+m152      453.00   C: I6 [CM]
+m152      454.50   C: IV6 [FM]
+m153      456.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m150 449: A4 C#5 [G2 G3 F#5]
+  m150 449.5: A4 C5 [G2 G3 F#5]
+  m151 450: G3 B4 G5 [G2]
+  m151 450.5: G2 G4 B4 [B4]
+  m151 450.75: C5 [G2 G4 B4]
+  m151 451: G2 G4 B4 [B4]
+  m151 451.25: A4 [G2 G4 B4]
+  m151 451.5: G3 B3 G4
+  m151 451.75: G3 [G3 G4]
+  m151 452: F#3 C4 A4 [G4]
+  m151 452.25: G3 [F#3 G4 A4]
+  m151 452.5: F3 D4 B4
+  m151 452.75: G3 [F3 B4]
+  m152 453: E3 E4 C5
+  m152 453.5: C3 D5 [E4]
+  m152 454: B2 E5
+  m152 454.5: A2 F5
+  m152 455: D5 F5 [A2]
+  m152 455.5: D3 C5 F5
+  m153 456: G2 B4 [F5]
+  m153 456.5: D4 G5 [G2 B4]   <== the moment, at time 456.625, while these notes sound
+  m153 456.75: F5 [G2 D4 B4]
+  m153 457: C3 E4 C5 E5
+  m153 457.5: F2 F4 A4 [E5]
+  m153 458: F3 B3 D5 [A4]
+  m153 458.5: F3 C4 C5 [A4]
+  m154 459: D4 G4 B4 [F3]
+  m154 459.5: G3 [D4 G4 B4]
+  m154 459.75: F3 [D4 G4 B4]
+  m154 460: E3 C4 C5 [G4]
+  m154 460.5: A3 D4 F4 [E3]
+  m154 461: D3 D4 F4 [A3]
+  m154 461.5: C3 D4 F4 [A3]
+  m155 462: B2 G3 D4 [F4]
+  m155 462.5: G4 [B2 G3 D4]
+  m155 462.75: F4 [B2 G3 D4]
+  m155 463: C3 C4 E4 [G3]
+  m155 463.5: F2 F3 A3 D4
+  m155 464: D2 F4 [F3 A3]
+  m155 464.5: G2 D3 B3   (last onset heard by the judging point)

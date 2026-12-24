@@ -1,0 +1,40 @@
+E056: quartets-beethoven-ludwig-van-op131-4, measure 70, time 152.625 (quarter notes from the start)
+judging point: time 160.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: IV
+chord to judge: III in b (B minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-4 around 152.625
+--- expert (main)
+m69       148.00   A: I6 [AM]
+m69       150.00   A: V65/IV [AMm7]
+m70       152.00   A: IV [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m68 145: C#3 A3 E4
+  m68 146: C#3 A3 E4
+  m68 147: C#3 A3 E4
+  m69 148: C#3 A3 E4
+  m69 148.5: A5
+  m69 149: C#3 A3 E4 A4 A6
+  m69 149.5: G#6
+  m69 150: C#3 A3 E4 A4 A6
+  m69 150.5: G6
+  m69 151: C#2 C#3 A3 A4 E6
+  m69 151.5: F6
+  m70 152: D3 D4 F#4 F#6
+  m70 152.5: F#5   <== the moment, at time 152.625, while these notes sound
+  m70 153: A#3 C#4 F#4 F#6
+  m70 153.5: F6
+  m70 154: A#3 C#4 F#4 F#6
+  m70 154.5: E6
+  m70 155: F#2 A#3 C#4 C#6
+  m70 155.5: E6
+  m71 156: F#2 A3 B3 D#6
+  m71 156.5: B5
+  m71 157: E2 G#3 E4 B4 E6
+  m71 157.5: D6
+  m71 158: A2 A3 E4 C#5 C#6
+  m71 158.5: B5
+  m71 159: F#2 F#3 A3 D#5 C#6
+  m71 159.5: A5
+  m72 160: E2 E3 B3 E5 A5
+  m72 160.5: G#5   (last onset heard by the judging point)

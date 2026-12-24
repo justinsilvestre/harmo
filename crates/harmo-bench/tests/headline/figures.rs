@@ -1,4 +1,4 @@
-use harmo_bench::checks::poor_weight;
+use harmo_bench::checks::doubtful_weight;
 use harmo_bench::headline::figures::*;
 use harmo_bench::layer::judged::LayerAlternatives;
 use harmo_bench::offered::counts::ThinCounts;
@@ -97,8 +97,8 @@ fn the_acceptable_share_leaves_out_the_moments_whose_notes_state_no_chord() {
 }
 
 #[test]
-fn the_earned_figure_takes_the_weighted_poor_readings_from_the_acceptable_ones() {
-    let every = LayerCounts { whole: [1, 1, 1, 0, 1], key: [0, 0, 0, 0, 1], chord: [2, 0, 0, 0, 0] };
+fn the_earned_figure_takes_the_weighted_doubtful_readings_from_the_acceptable_ones() {
+    let every = LayerCounts { whole: [1, 1, 1, 0, 1], key: [0, 0, 0, 0, 1], chord: [2, 0, 0, 0, 1] };
     let offered = OfferedCounts { frames: 4, readings: 4, every, ..OfferedCounts::default() };
     let layers = LayerAlternatives { frames: 5, first_key: [4, 0, 0, 0, 0], ..Default::default() };
     let piece = PieceCounts {
@@ -110,12 +110,13 @@ fn the_earned_figure_takes_the_weighted_poor_readings_from_the_acceptable_ones()
         order: None,
     };
     let parts: Vec<f64> = Figure::Earned.ratios(&piece).unwrap().iter().map(|r| r.part).collect();
-    let [whole, key] = [Layer::Whole, Layer::Key].map(poor_weight);
-    assert_eq!(parts, vec![3.0 - whole, -key, 2.0]);
+    let [whole, key] = [Layer::Whole, Layer::Key].map(|layer| doubtful_weight(layer).unwrap());
+    // No number of acceptable chords makes up for a doubtful one, so only the doubtful one counts.
+    assert_eq!(parts, vec![3.0 - whole, -key, -1.0]);
 }
 
 #[test]
-fn a_saved_run_without_every_reading_offered_has_no_poor_figure() {
+fn a_saved_run_without_every_reading_offered_has_no_doubtful_figure() {
     let offered = OfferedCounts { frames: 4, readings: 4, ..OfferedCounts::default() };
     let piece = PieceCounts {
         practical: None,
@@ -125,11 +126,11 @@ fn a_saved_run_without_every_reading_offered_has_no_poor_figure() {
         layer_alternatives: None,
         order: None,
     };
-    assert_eq!(Figure::PoorPerMoment.ratios(&piece), None);
+    assert_eq!(Figure::DoubtfulPerMoment.ratios(&piece), None);
 }
 
 #[test]
-fn a_moment_that_offers_nothing_is_left_out_of_the_poor_readings_per_moment() {
+fn a_moment_that_offers_nothing_is_left_out_of_the_doubtful_readings_per_moment() {
     let every = LayerCounts { whole: [0, 0, 0, 0, 6], ..LayerCounts::default() };
     let offered = OfferedCounts { frames: 5, readings: 6, every, ..OfferedCounts::default() };
     let layers = LayerAlternatives { frames: 5, first_key: [3, 0, 0, 0, 0], ..Default::default() };
@@ -141,6 +142,6 @@ fn a_moment_that_offers_nothing_is_left_out_of_the_poor_readings_per_moment() {
         layer_alternatives: Some(&layers),
         order: None,
     };
-    let ratios = Figure::PoorPerMoment.ratios(&piece).unwrap();
+    let ratios = Figure::DoubtfulPerMoment.ratios(&piece).unwrap();
     assert_eq!((ratios[0].part, ratios[0].whole), (6.0, 3.0));
 }

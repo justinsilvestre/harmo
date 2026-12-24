@@ -1,0 +1,47 @@
+W078: quartets-beethoven-ludwig-van-op018-no4-3, measure 64, time 193.75 (quarter notes from the start)
+judging point: time 201.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V65
+chord to judge: IV65 in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-3 around 193.75
+--- expert (main)
+m62       186.00   Eb: V2 [BbMm7]
+m63       189.00   Eb: V65 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m62 186: Bb4 Ab5
+  m62 186.333: Bb4 [Ab5]
+  m62 186.667: Bb4 [Bb4 Ab5]
+  m62 187: Ab4 D5 [Ab5]
+  m62 187.333: D5 [Ab4 Ab5]
+  m62 187.5: F5 [Ab4 D5]
+  m62 187.667: D5 [Ab4 D5 F5]
+  m62 188: Ab4 D5 F5
+  m62 188.333: F5 [Ab4 D5]
+  m62 188.667: F5 [Ab4 D5 F5]
+  m63 189: D2 Ab4 Bb5
+  m63 189.333: Bb5 [D2 Ab4]
+  m63 189.667: Bb5 [D2 Ab4 Bb5]
+  m63 190: Ab5 D6 [Ab4]
+  m63 190.333: D6 [Ab4 Ab5]
+  m63 190.5: F4 [Ab5 D6]
+  m63 190.667: D6 [F4 Ab5 D6]
+  m63 191: D4 Ab5 F6
+  m63 191.333: F6 [D4 Ab5]
+  m63 191.667: F6 [D4 Ab5 F6]
+  m64 192: D3 F3 Ab5 F6
+  m64 192.333: F6 [D3 F3 Ab5]
+  m64 192.667: F6 [D3 F3 Ab5 F6]
+  m64 193: F6 [D3 F3 Ab5]
+  m64 193.333: F6 [D3 F3 Ab5]
+  m64 193.5: F3 Bb3 F5 [F6]
+  m64 193.667: F6 [F3 Bb3 F5 F6]   <== the moment, at time 193.75, while these notes sound
+  m64 194: Bb3 D4 D5 F6
+  m64 194.333: F6 [Bb3 D4 D5]
+  m64 194.667: F6 [Bb3 D4 D5 F6]
+  m65 195: D4 F4 Bb4 F6
+  m66 198.5: Ab5
+  m66 199: G5
+  m66 199.5: F5
+  m66 200: Ab3 Bb3 F4 Eb5
+  m66 200.5: D5 [Ab3 Bb3 F4]
+  m67 201: G3 Eb4 Eb5 [Bb3]   (last onset heard by the judging point)

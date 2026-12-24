@@ -1,0 +1,68 @@
+R019: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 97, time 291 (quarter notes from the start)
+judging point: time 299 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: I in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 291
+--- expert (main)
+m95       283.50   c: V [GM]
+m96       285.00   c: i [Cm]
+m97       288.01   C: I [CM]
+--- expert (B)
+m95       283.50   c: V [GM]
+m96       285.00   c: i [Cm]
+m97       288.01   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m95 283: F6 [B2 B3]
+  m95 283.125: Eb6 [B2 B3]
+  m95 283.25: D6 [B2 B3]
+  m95 283.375: C6 [B2 B3]
+  m95 283.5: G2 G3 B5
+  m95 283.625: C6 [G2 G3]
+  m95 283.75: D6 [G2 G3]
+  m95 283.875: Eb6 [G2 G3]
+  m95 284: D6 [G2 G3]
+  m95 284.125: C6 [G2 G3]
+  m95 284.25: B5 [G2 G3]
+  m95 284.375: Ab5 [G2 G3]
+  m95 284.5: G1 G2 G5
+  m95 284.625: F5 [G1 G2]
+  m95 284.75: Eb5 [G1 G2]
+  m95 284.875: D5 [G1 G2]
+  m96 285: Eb5
+  m96 285.012: C2 C3 [Eb5]
+  m96 285.125: C5 [C2 C3]
+  m96 285.25: B4 [C2 C3]
+  m96 285.375: Ab4 [C2 C3]
+  m96 285.5: G4 [C2 C3]
+  m96 285.625: F4
+  m96 285.75: Eb4
+  m96 285.875: D4
+  m96 286: C4
+  m96 286.144: B3
+  m96 286.288: Ab3
+  m96 286.431: G3 [Ab3]
+  m96 286.575: F3
+  m96 286.719: Eb3
+  m96 286.863: D3
+  m96 287.006: C3
+  m96 287.15: B2 [C3]
+  m96 287.294: Ab2
+  m96 287.438: G2
+  m96 287.581: F2
+  m96 287.725: Eb2
+  m96 287.869: D2 [Eb2]
+  m97 288.012: C2
+  m97 289.012: G2 E3 G3 C4 [C2]
+  m97 290.012: C3 [C2 E3 G3 C4]
+  m97 290.762: E4 [C2 C3 E3 G3]   <== the moment, at time 291, while these notes sound
+  m98 291.012: B1 D3 G3 D4
+  m98 292.012: G2 G3 [B1 D3 G3]
+  m98 293.012: B2 [B1 D3 G3]
+  m98 293.762: D4 [B1 B2 D3 G3]
+  m99 294.012: C#2 G3 Bb3 E4
+  m99 295.012: A2 G3 A3 E4 [C#2]
+  m99 296.012: C#3 [C#2 G3 A3 E4]
+  m99 296.762: G4 [C#2 C#3 G3 A3]
+  m100 297.012: D2 F3 A3 E4
+  m100 298.012: A2 F4 [D2 F3 A3]   (last onset heard by the judging point)

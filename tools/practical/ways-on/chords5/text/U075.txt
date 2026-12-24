@@ -1,0 +1,67 @@
+U075: piano-sonatas-mozart-wolfgang-amadeus-k457-1, measure 177, time 707.5 (quarter notes from the start)
+judging point: time 715.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: III | c: VI
+chord to judge: VI43 in c (C minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k457-1 around 707.5
+--- expert (main)
+m176      700.00   c: i [Cm]
+m176      701.00   c: V6 [GM]
+m176      702.00   c: i [Cm]
+m176      703.00   c: V [GM]
+m177      704.00   c: VI [AbM]
+m177      705.00   c: III6 [EbM]
+m177      706.00   c: VI [AbM]
+m177      707.00   c: III [EbM]
+--- expert (DT)
+m176      700.00   c: i [Cm]
+m177      704.00   c: VI [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m175 699.667: F4 [B3 D5]
+  m176 700: C4
+  m176 700.333: C5 [C4]
+  m176 700.667: C6 [C4 C5]
+  m176 701: B3
+  m176 701.333: B4 [B3]
+  m176 701.667: B5 [B3 B4]
+  m176 702: C4
+  m176 702.333: C5 [C4]
+  m176 702.667: C6 [C4 C5]
+  m176 703: G3
+  m176 703.333: G4 [G3]
+  m176 703.667: G5 [G3 G4]
+  m177 704: Ab3
+  m177 704.333: Ab4 [Ab3]
+  m177 704.667: Ab5 [Ab3 Ab4]
+  m177 705: G3
+  m177 705.333: G4 [G3]
+  m177 705.667: G5 [G3 G4]
+  m177 706: Ab3
+  m177 706.333: Ab4 [Ab3]
+  m177 706.667: Ab5 [Ab3 Ab4]
+  m177 707: Eb3
+  m177 707.333: Eb4 [Eb3]   <== the moment, at time 707.5, while these notes sound
+  m177 707.667: Eb5 [Eb3 Eb4]
+  m178 708: F3
+  m178 708.333: F4 [F3]
+  m178 708.667: F5 [F3 F4]
+  m178 709: F#3
+  m178 709.333: F#4 [F#3]
+  m178 709.667: F#5 [F#3 F#4]
+  m178 710: G3
+  m178 710.333: G4 [G3]
+  m178 710.667: G5 [G3 G4]
+  m178 711: G2
+  m178 711.333: G2 [G2]
+  m178 711.667: G4 [G2]
+  m179 712: C3
+  m179 712.333: C4 [C3]
+  m179 712.667: C5 [C3 C4]
+  m179 713: B2
+  m179 713.333: B3 [B2]
+  m179 713.667: B4 [B2 B3]
+  m179 714: C3
+  m179 714.333: C4 [C3]
+  m179 714.667: C5 [C3 C4]
+  m179 715: G2
+  m179 715.333: G3 [G2]   (last onset heard by the judging point)

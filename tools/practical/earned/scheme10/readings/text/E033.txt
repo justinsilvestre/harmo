@@ -1,0 +1,33 @@
+E033: quartets-beethoven-ludwig-van-op131-6, measure 13, time 39.25 (quarter notes from the start)
+judging point: time 47.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g#: i
+chord to judge: V65 in g# (G-sharp minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-6 around 39.25
+--- expert (main)
+m10        32.00   g#: III [BM]
+m11        35.00   g#: V6 [D#M]
+m12        36.00   g#: V65 [D#Mm7]
+m12        38.00   g#: i [G#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 32: B3 E5
+  m11 33: D#5 [B3]
+  m11 33.75: C#5 [B3]
+  m11 34: B4 [B3]
+  m11 35: F##3 D#4
+  m12 36: C#4 [F##3]
+  m12 36.75: B3 [F##3]
+  m12 37: A#3 [F##3]
+  m12 38: G#3 D#4 C#5
+  m13 39: B4 [G#3 D#4]   <== the moment, at time 39.25, while these notes sound
+  m13 39.75: C#4 A#4 [G#3]
+  m13 40: B3 G#4 B5 [G#3]
+  m13 40.75: A#5 [G#3 B3 G#4]
+  m13 41: G#3 D#4 B4 G#5
+  m14 42: A#3 D#4 C#5 F##5
+  m14 43: C#4 D#5 [A#3 F##5]
+  m14 43.75: D#5 [A#3 C#4 D#5]
+  m14 44: G#3 D#4 B4 G#5
+  m15 45: F##3 C#5 A#5 [D#4]
+  m15 46: G#3 D#4 B4 B5
+  m15 47: E4 G#4 [B4 B5]   (last onset heard by the judging point)

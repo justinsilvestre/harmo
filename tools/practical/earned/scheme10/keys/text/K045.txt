@@ -1,0 +1,48 @@
+K045: openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-1-sehnsucht-nach-dem-vaterlande, measure 12, time 45.5 (quarter notes from the start)
+judging point: time 53.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: i64
+key to judge: eb (E-flat minor)
+
+=== openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-1-sehnsucht-nach-dem-vaterlande around 45.5
+--- expert (main)
+m10        38.00   Eb: V [BbM]
+m11        40.00   Eb: V7 [BbMm7]
+m11        41.00   Eb: i64 [Ebm]
+m11        42.00   Eb: V7 [BbMm7]
+m11        43.00   Eb: i64 [Ebm]
+m12        44.00   Eb: V7 [BbMm7]
+m12        45.00   Eb: i64 [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 37.5: Bb3 [Bb2 Eb3 G3 Eb4]
+  m10 38: Bb1 Bb2 G4
+  m10 38.5: Bb3 D4 F4 [Bb1 Bb2]
+  m10 39: Bb3 D4 F4 [Bb1 Bb2]
+  m10 39.5: Bb3 D4 F4 [Bb1 Bb2]
+  m11 40: F4 Ab4 [Bb1 Bb2]
+  m11 40.5: Bb3 [Bb1 Bb2 Ab4]
+  m11 41: Eb4 Gb4 [Bb1 Bb2]
+  m11 41.5: Bb3 [Bb1 Bb2 Gb4]
+  m11 42: Bb2 Ab3 D4 F4
+  m11 42.5: Bb3 [Bb2 Ab3 F4]
+  m11 43: Bb2 Gb3 Eb4
+  m11 43.5: Bb3 [Bb2 Gb3 Eb4]
+  m12 44: Bb2 F3 Ab3 D4
+  m12 44.5: Bb3 [Bb2 F3 Ab3 D4]
+  m12 45: Bb2 Eb3 Gb3 Eb4
+  m12 45.5: Bb3 [Bb2 Eb3 Gb3 Eb4]   <== the moment
+  m12 46: Bb2 Gb4
+  m12 46.5: Bb3 D4 F4 [Bb2]
+  m12 47: Ab2 Bb3 D4 F4
+  m12 47.5: Bb3 D4 F4 [Ab2]
+  m13 48: G2 Bb4
+  m13 48.5: Eb4 Bb4 [G2 Bb4]
+  m13 49: Eb4 Bb4 [G2 Bb4]
+  m13 49.5: Eb4 B4 [G2]
+  m13 50: Ab2 C5
+  m13 50.5: Eb4 C5 [Ab2 C5]
+  m13 51: A2 C5
+  m13 51.5: C4 Eb4 Gb4 [A2 C5]
+  m14 52: Bb2 Bb4
+  m14 52.5: Eb4 G4 [Bb2 Bb4]
+  m14 53: Bb1 [Bb4]
+  m14 53.5: Ab3 D4 [Bb1]   (last onset heard by the judging point)

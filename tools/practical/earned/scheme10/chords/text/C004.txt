@@ -1,0 +1,30 @@
+C004: orchestral-haydn-franz-joseph-symphony-104-1, measure 205, time 817 (quarter notes from the start)
+judging point: time 825 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: vi6
+chord to judge: B mm7 65 (B minor seventh, first inversion)
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 817
+--- expert (main)
+m204      812.00   D: viio6/V [G#d]
+m204      814.00   D: V [AM]
+m205      816.00   D: vi6 [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m203 809: A4 [D5 E5]
+  m203 810: A4 C#5 A5
+  m203 811: A4 [C#5 A5]
+  m204 812: B4 D5 [A5]
+  m204 813: G#5 [B4 D5]
+  m204 814: A4 C#5 A5
+  m204 815: B4 D5 [A5]
+  m204 815.5: C#5 E5 [A5]
+  m205 816: D5 F#5 [A5]
+  m205 817: B5 [D5 F#5]   <== the moment
+  m205 818: C#5 E5 [B5]
+  m205 819: A5 [C#5 E5]
+  m206 820: B4 D5 [A5]
+  m206 821: G5 [B4 D5]
+  m206 822: A4 C#5 [G5]
+  m206 823: F#5 [A4 C#5]
+  m207 824: G4 B4 [F#5]
+  m207 824.5: E5 [G4 B4]
+  m207 825: G5 [G4 B4]   (last onset heard by the judging point)

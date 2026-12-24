@@ -1,0 +1,64 @@
+W023: quartets-beethoven-ludwig-van-op018-no4-3, measure 59, time 177.125 (quarter notes from the start)
+judging point: time 185.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I
+chord to judge: IV in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-3 around 177.125
+--- expert (main)
+m57       171.00   Ab: V65 [EbMm7]
+m57       172.00   Ab: V7 [EbMm7]
+m58       176.00   Ab: viio [Gd]
+m59       177.00   Ab: I [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m56 169.333: Bb4 [G2 Eb3 Bb3 Eb5]
+  m56 169.5: Db5 [G2 Eb3 Bb3 Bb4]
+  m56 169.667: Bb4 [G2 Eb3 Bb3 Bb4 Db5]
+  m56 170: Eb4 Bb4 [G2 Eb3 Bb3]
+  m56 170.333: Eb4 [G2 Eb3 Bb3 Bb4]
+  m56 170.667: Eb4 [G2 Eb3 Bb3 Eb4 Bb4]
+  m57 171: Db4 Eb4 [G2 Eb3 Bb3]
+  m57 171.333: Db4 [G2 Eb3 Bb3 Eb4]
+  m57 171.667: Db4 [G2 Eb3 Bb3 Db4 Eb4]
+  m57 172: Eb3 Db5
+  m57 172.333: Db5 [Eb3]
+  m57 172.667: Db5 [Eb3 Db5]
+  m57 173: Eb3 Bb4
+  m57 173.333: Bb4 [Eb3]
+  m57 173.667: Bb4 [Eb3 Bb4]
+  m58 174: Eb3 G4
+  m58 174.333: G4 [Eb3]
+  m58 174.667: G4 [Eb3 G4]
+  m58 175: Eb4 [Eb3]
+  m58 175.333: Eb4 [Eb3]
+  m58 175.5: Bb2 G3 [Eb4]
+  m58 175.667: Eb4 [Bb2 G3 Eb4]
+  m58 176: G2 Bb3 Db4
+  m58 176.333: Db4 [G2 Bb3]
+  m58 176.667: Db4 [G2 Bb3 Db4]
+  m59 177: Ab2 Eb3 C4   <== the moment, at time 177.125, while these notes sound
+  m59 177.333: C4 [Ab2 Eb3]
+  m59 177.667: C4 [Ab2 Eb3 C4]
+  m59 178: Eb4 Eb5
+  m59 178.333: Eb4 [Eb5]
+  m59 178.667: Eb4 [Eb4 Eb5]
+  m59 179: Ab4 Eb5
+  m59 179.333: Ab4 [Eb5]
+  m59 179.667: Ab4 [Ab4 Eb5]
+  m60 180: C5 Eb5
+  m60 180.333: C5 [Eb5]
+  m60 180.667: C5 [C5 Eb5]
+  m60 181: C3 Eb5 [Eb5]
+  m60 181.333: Eb5 [C3 Eb5]
+  m60 181.5: C5 [C3 Eb5]
+  m60 181.667: Eb5 [C3 C5 Eb5]
+  m60 182: C3 Ab4 Ab5
+  m60 182.333: Ab5 [C3 Ab4]
+  m60 182.667: Ab5 [C3 Ab4 Ab5]
+  m61 183: F2 Ab3 D4
+  m61 183.333: D4 [F2 Ab3]
+  m61 183.667: D4 [F2 Ab3 D4]
+  m61 184: F4 Ab5 [Ab3]
+  m61 184.333: F4 [Ab3 Ab5]
+  m61 184.5: F3 [F4 Ab5]
+  m61 184.667: F4 [F3 F4 Ab5]
+  m61 185: D3 Ab4 Ab5   (last onset heard by the judging point)

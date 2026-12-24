@@ -1,0 +1,65 @@
+R071: quartets-beethoven-ludwig-van-op059-no1-2, measure 360, time 539 (quarter notes from the start)
+judging point: time 547 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: V7
+chord to judge: i64 in bb (B-flat minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no1-2 around 539
+--- expert (main)
+m355      531.00   bb: i [Bbm]
+m356      532.50   bb: iv [Ebm]
+m356      533.50   bb: V [FM]
+m357      534.00   bb: i [Bbm]
+m360      538.50   bb: i6 [Bbm]
+m360      539.00   bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m355 531: F5
+  m355 531.5: Bb3 Cb4 F4 [F5]
+  m355 532: Gb5 [Bb3 Cb4 F4]
+  m356 532.5: Bb3 Eb4 Gb4 Ab5
+  m356 532.75: Gb5 [Bb3 Eb4 Gb4]
+  m356 533: F5 [Bb3 Eb4 Gb4]
+  m356 533.25: Eb5 [Bb3 Eb4 Gb4]
+  m356 533.5: Bb3 F4 A4 Db5
+  m356 533.75: C5 [Bb3 F4 A4]
+  m357 534: Bb3 Bb4 Db5 [F4]
+  m357 534.25: C5 [Bb3 F4 Bb4]
+  m357 534.5: Bb4
+  m357 534.75: Gb4
+  m357 535: F4
+  m357 535.25: Eb4
+  m358 535.5: Db4 Bb4 Bb5
+  m358 535.75: C4 [Bb4 Bb5]
+  m358 535.875: C5 [C4 Bb5]
+  m358 536: Bb3 Db5 [Bb5]
+  m358 536.25: Gb3 [Db5 Bb5]
+  m358 536.5: F3 Eb5 [Bb5]
+  m358 536.75: Eb3 [Eb5 Bb5]
+  m359 537: Db3 F5 [Bb5]
+  m359 537.25: C3 [F5 Bb5]
+  m359 537.5: Bb2 [F5 Bb5]
+  m359 537.75: Gb2 [F5 Bb5]
+  m359 538: F2 Gb5 Bb5
+  m359 538.25: Eb2 [Gb5 Bb5]
+  m360 538.5: Db2 Ab5 [Bb5]
+  m360 538.75: Eb2 Gb5 [Bb5]
+  m360 539: F2 F5 Db6   <== the moment
+  m360 539.25: Eb5 C6 [F2]
+  m360 539.5: Db5 Bb5 [F2]
+  m360 539.75: C5 A5 [F2]
+  m361 540: Bb2 Bb4 Bb5
+  m361 540.5: Bb3 Db4 F4
+  m361 541: Bb3 Db4 F4 Db5
+  m362 541.5: F2 A3 Eb4 F4 C5
+  m362 541.875: Bb4 [F2 A3 Eb4 F4]
+  m362 542: F3 C4 Eb4 A4
+  m362 542.5: F3 A3 Eb4 C5
+  m363 543: Bb3 Db4 Bb4
+  m363 543.5: Bb2 Db4 F4 [Bb4]
+  m363 544: G2 Db4 F4 F5
+  m364 544.5: Ab2 C4 Eb4 Eb5
+  m364 544.875: Db5 [Ab2 C4 Eb4]
+  m364 545: Ab3 Eb4 Gb4 C5
+  m364 545.5: Ab3 C4 Gb4 Eb5
+  m365 546: Db4 F4 Db5
+  m365 546.5: Db3 F4 Ab4 [Db5]
+  m365 547: B2 F4 Ab4 Ab5   (last onset heard by the judging point)

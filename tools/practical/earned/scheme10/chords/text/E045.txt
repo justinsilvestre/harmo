@@ -1,0 +1,38 @@
+E045: piano-sonatas-mozart-wolfgang-amadeus-k570-1, measure 109, time 326 (quarter notes from the start)
+judging point: time 334 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i | c: i
+chord to judge: C m 64 (C minor triad, second inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k570-1 around 326
+--- expert (main)
+m107      318.00   c: V7 [GMm7]
+m109      324.00   c: i [Cm]
+--- expert (DT)
+m107      318.00   c: V7 [GMm7]
+m109      324.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m107 318: G3
+  m107 318.5: F5 [G3]
+  m107 319: F5 [G3]
+  m107 319.5: F5 [G3]
+  m107 320: B3 F5
+  m107 320.5: F5 [B3]
+  m108 321: D4 G5
+  m108 321.5: F5 [D4]
+  m108 322: Eb5
+  m108 322.5: D5
+  m108 323: C5
+  m108 323.5: B4
+  m109 324: C5
+  m109 326: G4   <== the moment
+  m110 327: Eb4
+  m110 329: G4
+  m111 330: C5
+  m111 330.5: G3 [C5]
+  m111 331: G3 [C5]
+  m111 331.5: G3 [C5]
+  m111 332: G3 Eb5
+  m111 332.5: G3 [Eb5]
+  m112 333: Ab3 G5
+  m112 333.5: G3 [G5]
+  m112 334: F3   (last onset heard by the judging point)

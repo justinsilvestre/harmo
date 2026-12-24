@@ -1,0 +1,43 @@
+K018: openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied, measure 46, time 137 (quarter notes from the start)
+judging point: time 145 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: i
+key to judge: bb (B-flat minor)
+
+=== openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied around 137
+--- expert (main)
+m44       129.00   Bb: I [BbM]
+m46       135.00   Bb: i [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 129: Bb1 Bb2 Bb3 D5
+  m44 129.5: F3 [Bb3 D5]
+  m44 130: Bb3 [Bb3 D5]
+  m44 130.5: D4 [Bb3]
+  m44 131: F4
+  m44 131.5: F4 Bb4
+  m45 132: Bb1 Bb2 F4 D5
+  m45 132.5: F3 [F4 D5]
+  m45 133: Bb3 [F4 D5]
+  m45 133.5: D4 [F4]
+  m45 134: F4
+  m45 134.5: Bb4 [F4]
+  m46 135: Bb1 Bb2 Bb4 Db5
+  m46 135.5: F3 [Bb4 Db5]
+  m46 136: Bb3 [Bb4 Db5]
+  m46 136.5: Db4 [Bb4]
+  m46 137: F4   <== the moment
+  m46 137.5: Bb4 [F4]
+  m47 138: Db2 Db3 F4 F5
+  m47 138.5: F3 [F4 F5]
+  m47 139: Bb3 [F4 F5]
+  m47 139.5: Db4 [F4]
+  m47 140: F4 [F4]
+  m47 140.5: E4 Bb4
+  m48 141: C2 C3 G4 E5
+  m48 141.5: G3 [G4 E5]
+  m48 142: C4 [G4 E5]
+  m48 142.5: E4 [G4]
+  m48 143: G4
+  m48 143.5: C5 [G4]
+  m49 144: F2 F3 Ab4 F5
+  m49 144.5: Ab3 [Ab4 F5]
+  m49 145: C4 [Ab4 F5]   (last onset heard by the judging point)

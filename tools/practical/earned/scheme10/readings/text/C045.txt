@@ -1,0 +1,25 @@
+C045: quartets-beethoven-ludwig-van-op127-3, measure 222, time 664.5 (quarter notes from the start)
+judging point: time 672.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: eb: V7
+chord to judge: V7 in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op127-3 around 664.5
+--- expert (main)
+m220      658.00   eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m219 657: Eb5 [Eb3 Bb4 Gb5]
+  m220 658: Bb2 D4 Bb4 D5 Ab5
+  m220 659: Eb5 [Bb2 D4 Bb4 Ab5]
+  m220 660: Cb5 [Bb2 D4 Bb4 Ab5]
+  m221 661: Bb2 D4 Bb4 Ab5
+  m221 662: Cb5 [Bb2 D4 Bb4 Ab5]
+  m221 663: Ab4 [Bb2 D4 Bb4 Ab5]
+  m222 664: Bb2 D4 Gb4 Bb4 Ab5   <== the moment, at time 664.5, while these notes sound
+  m222 665: Ab4 [Bb2 D4 Bb4 Ab5]
+  m222 666: F4 [Bb2 D4 Bb4 Ab5]
+  m223 667: Bb2 D4 Eb4 Bb4 Ab5
+  m223 668: F4 [Bb2 D4 Bb4 Ab5]
+  m223 669: D4 [Bb2 D4 Bb4 Ab5]
+  m224 670: Eb3 Eb4 Bb4 Gb5
+  m224 671: D4 Eb4 Gb4 Bb4
+  m224 672: Eb4 Gb4 Bb4   (last onset heard by the judging point)

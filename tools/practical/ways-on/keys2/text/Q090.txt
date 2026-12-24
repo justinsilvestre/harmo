@@ -1,0 +1,83 @@
+Q090: piano-sonatas-mozart-wolfgang-amadeus-k570-1, measure 191, time 572.5 (quarter notes from the start)
+judging point: time 580.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: ii | Bb: iiø2/ii
+key to judge: Eb (E-flat major)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k570-1 around 572.5
+--- expert (main)
+m190      567.00   Bb: V6 [FM]
+m190      569.00   Bb: V65 [FMm7]
+m191      570.00   Bb: I [BbM]
+m191      572.00   Bb: iio/ii [Dd]
+m191      572.50   Bb: ii [Cm]
+--- expert (DT)
+m190      567.00   Bb: V6 [FM]
+m190      569.00   Bb: V65 [FMm7]
+m191      570.00   Bb: I [BbM]
+m191      572.00   Bb: iiø2/ii [Ddm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m189 564.5: E5 [Bb2]
+  m189 564.75: F5 [Bb2]
+  m189 565: G5
+  m189 565.25: F5
+  m189 565.5: D4 E5
+  m189 565.75: F5 [D4]
+  m189 566: C4 Eb5
+  m189 566.25: F5 [C4]
+  m189 566.5: Bb3 D5
+  m189 566.75: F5 [Bb3]
+  m190 567: A3 C5
+  m190 567.25: F5 [A3]
+  m190 567.5: E5 [A3]
+  m190 567.75: F5 [A3]
+  m190 568: G5
+  m190 568.25: F5
+  m190 568.5: G4 E5
+  m190 568.75: F5 [G4]
+  m190 569: F4 Eb6
+  m190 569.25: F5 [F4]
+  m190 569.5: A3 Eb6
+  m190 569.75: F5 [A3]
+  m191 570: Bb3 D6
+  m191 570.25: F5 [Bb3]
+  m191 570.5: E5 [Bb3]
+  m191 570.75: F5 [Bb3]
+  m191 571: G5
+  m191 571.25: F5
+  m191 571.5: F4 E5
+  m191 571.75: F5 [F4]
+  m191 572: D4 Ab5
+  m191 572.25: F5 [D4]
+  m191 572.5: C4 Eb5   <== the moment
+  m191 572.75: F5 [C4]
+  m192 573: B3 D5
+  m192 573.25: G5 [B3]
+  m192 573.5: F#5 [B3]
+  m192 573.75: G5 [B3]
+  m192 574: A5
+  m192 574.25: G5
+  m192 574.5: Ab4 F#5
+  m192 574.75: G5 [Ab4]
+  m192 575: G4 F6
+  m192 575.25: G5 [G4]
+  m192 575.5: B3 F6
+  m192 575.75: G5 [B3]
+  m193 576: C4 E6
+  m193 576.25: G4 [E6]
+  m193 576.5: E4 [E6]
+  m193 576.75: G4 [E6]
+  m193 577: A3 Eb6
+  m193 577.25: Gb4 [Eb6]
+  m193 577.5: C4 [Eb6]
+  m193 577.75: Gb4 [Eb6]
+  m193 578: Bb3 D6
+  m193 578.25: F4 [D6]
+  m193 578.5: D4 [D6]
+  m193 578.75: F4 [D6]
+  m194 579: Eb3 Eb4 D6
+  m194 579.25: C6 [Eb3 Eb4]
+  m194 579.5: Eb6 [Eb3 Eb4]
+  m194 579.75: C6 [Eb3 Eb4]
+  m194 580: F3 D4 C6
+  m194 580.25: Bb5 [F3 D4]
+  m194 580.5: D6 [F3 D4]   (last onset heard by the judging point)

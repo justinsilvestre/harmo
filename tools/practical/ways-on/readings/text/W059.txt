@@ -1,0 +1,68 @@
+W059: quartets-beethoven-ludwig-van-op132-1, measure 52, time 206.375 (quarter notes from the start)
+judging point: time 214.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V
+chord to judge: III in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-1 around 206.375
+--- expert (main)
+m51       200.00   F: V/V [GM]
+m51       202.00   F: V7/V [GMm7]
+m52       204.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m50 198.667: C3 [F2 D3 F4]
+  m50 199: A3 G4 A5
+  m50 199.333: D3 [A3 G4 A5]
+  m50 199.5: A4 [D3 A3 A5]
+  m50 199.667: C3 [D3 A3 A4 A5]
+  m51 200: G2 G4
+  m51 200.333: D3 [G2 G4]
+  m51 200.667: C3 [G2 D3 G4]
+  m51 201: G3 [G4]
+  m51 201.333: D3 [G3 G4]
+  m51 201.5: E4 [D3 G3]
+  m51 201.667: C3 [D3 G3 E4]
+  m51 202: G2 F4
+  m51 202.333: D3 [G2 F4]
+  m51 202.667: C3 [G2 D3 F4]
+  m51 203: G3 [F4]
+  m51 203.333: E3 [G3 F4]
+  m51 203.5: B3 [E3 G3]
+  m51 203.667: D3 [E3 G3 B3]
+  m52 204: C3 C4
+  m52 204.333: F3 [C3 C4]
+  m52 204.5: B4 [C3 F3 C4]
+  m52 204.667: E3 [C3 F3 C4 B4]
+  m52 205: C4 C5
+  m52 205.333: A3 [C4 C5]
+  m52 205.5: E5 [A3 C4]
+  m52 205.667: G3 [A3 C4 E5]
+  m52 206: C3 G5
+  m52 206.333: A3 [C3 G5]   <== the moment, at time 206.375, while these notes sound
+  m52 206.5: B5 [C3 A3]
+  m52 206.667: G3 [C3 A3 B5]
+  m52 207: E4 C6
+  m52 207.333: C3 [E4 C6]
+  m52 207.5: D6 [C3 E4]
+  m52 207.667: Bb2 [C3 E4 D6]
+  m53 208: A2 Eb6
+  m53 208.333: G4 [A2 Eb6]
+  m53 208.667: F4 [A2 G4 Eb6]
+  m53 209: C5 [Eb6]
+  m53 209.333: G3 [C5 Eb6]
+  m53 209.667: F3 [G3 C5 Eb6]
+  m53 209.75: D6 [F3 C5]
+  m53 210: A2 F4 C#6
+  m53 210.333: Bb3 [A2 F4 C#6]
+  m53 210.667: A3 [A2 Bb3 F4 C#6]
+  m53 211: F4 C#6 [F4]
+  m53 211.333: G3 [F4 C#6]
+  m53 211.667: F3 [G3 F4 C#6]
+  m54 212: Bb2 Bb3 Eb6
+  m54 212.333: C4 [Bb2 Bb3 Eb6]
+  m54 212.667: Bb3 [Bb2 Bb3 C4 Eb6]
+  m54 213: F4 D6 [Bb3]
+  m54 213.333: G3 [Bb3 F4 D6]
+  m54 213.5: C6 [G3 Bb3 F4]
+  m54 213.667: F3 [G3 Bb3 F4 C6]
+  m54 214: Bb2 D5 Bb5
+  m54 214.333: C4 [Bb2 D5 Bb5]   (last onset heard by the judging point)

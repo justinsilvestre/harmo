@@ -1,0 +1,10 @@
+W017: early-choral-monteverdi-claudio-madrigals-book-3-16, measure 68, time 275.375 (quarter notes from the start)
+judging point: time 283.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: I
+chord to judge: V in D (D major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-16 around 275.375
+--- expert (main)
+m68       268.00   a: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m68 268: A3 E4 A4 C#5   <== the moment, at time 275.375, while these notes sound

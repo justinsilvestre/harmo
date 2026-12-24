@@ -1,0 +1,26 @@
+E001: quartets-beethoven-ludwig-van-op059-no3-1, measure 109, time 405.5 (quarter notes from the start)
+judging point: time 413.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: viio64
+chord to judge: G Mm7 65 (G dominant seventh, first inversion)
+
+=== quartets-beethoven-ludwig-van-op059-no3-1 around 405.5
+--- expert (main)
+m108      399.00   C: V7 [GMm7]
+m109      403.00   C: viio64 [Bd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m107 398: E4 [Ab3]
+  m108 399: F4 [Ab3]
+  m108 400: Ab3 [F4]
+  m108 401: A3 [F4]
+  m108 402: A#3 C#4 [F4]
+  m109 403: B3 D4 [F4]
+  m109 404: A#3 C#4 [F4]
+  m109 405: B3 D4 [F4]   <== the moment, at time 405.5, while these notes sound
+  m109 406: C3 G3 C4 E4
+  m110 407: G2 D3 B3 F4
+  m110 408: G3
+  m110 409: Ab3
+  m110 410: E4 [Ab3]
+  m111 411: F4 [Ab3]
+  m111 412: G3 [F4]
+  m111 413: Ab3 [F4]   (last onset heard by the judging point)

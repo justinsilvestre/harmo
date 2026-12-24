@@ -1,0 +1,23 @@
+C049: early-choral-monteverdi-claudio-madrigals-book-3-13, measure 15, time 57.5 (quarter notes from the start)
+judging point: time 65.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: I
+chord to judge: I in A (A major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-13 around 57.5
+--- expert (main)
+m13        50.00   a: III [CM]
+m14        53.00   a: III6 [CM]
+m14        55.00   a: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m13 50: C4 E4 G4
+  m14 52: C4 E4 G4
+  m14 53: E3 [C4 E4 G4]
+  m14 55: A2 E3 A3 C#4
+  m15 56: E3 C4 [A2 A3]
+  m15 57: A2 A3 C#4 [E3]   <== the moment, at time 57.5, while these notes sound
+  m15 58: A2 A3 C#4 [E3]
+  m16 60: A2 E3 A3 C#4
+  m16 61: D3 F3 A3 D4
+  m16 62: C3 G3 C4 E4
+  m17 64: C3 G3 C4 E4
+  m17 65: G4 [C3 G3 C4 E4]   (last onset heard by the judging point)

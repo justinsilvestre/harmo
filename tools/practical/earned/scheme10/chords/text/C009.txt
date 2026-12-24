@@ -1,0 +1,34 @@
+C009: early-choral-monteverdi-claudio-madrigals-book-4-05, measure 36, time 142.5 (quarter notes from the start)
+judging point: time 150.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V
+chord to judge: C Mm7 7 (C dominant seventh, root position)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-05 around 142.5
+--- expert (main)
+m35       136.00   F: V [CM]
+m35       138.00   F: I [FM]
+m36       142.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 135: F2 F3 A3
+  m35 136: C3 E3 G3
+  m35 137.5: C3 E3 G3
+  m35 138: F2 F3 A3
+  m35 139: F2 [F3 A3]
+  m36 140: F3 A3
+  m36 140.5: F3 [F3 A3]
+  m36 141: E3 [F3 A3]
+  m36 141.5: D3 [F3 A3]
+  m36 142: C3
+  m36 142.5: A3 C4 [C3]   <== the moment
+  m36 143: G3 Bb3 [C3]
+  m36 143.5: F3 A3 [C3]
+  m37 144: C3 E3 G3
+  m37 146: E3 G3
+  m37 146.5: C3 E3
+  m37 147: D3 F3
+  m37 147.5: E3 G3
+  m38 148: F3 A3
+  m38 148.5: A2 [F3 A3]
+  m38 149: Bb2 [F3 A3]
+  m38 149.5: C3 [F3 A3]
+  m38 150: D3 F3 [A3]   (last onset heard by the judging point)

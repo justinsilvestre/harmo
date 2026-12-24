@@ -1,0 +1,37 @@
+R055: piano-sonatas-beethoven-ludwig-van-op101-1, measure 55, time 162.125 (quarter notes from the start)
+judging point: time 170.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V7
+chord to judge: V7/IV in E (E major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op101-1 around 162.125
+--- expert (main)
+m53       156.00   c#: i [C#m]
+m53       157.50   E: IV6 [AM]
+m54       159.00   E: V/iii [D#M]
+m54       160.50   E: V65 [BMm7]
+m55       162.00   a: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m52 154.5: B#3 F#4 G#4 D#5
+  m52 155.5: C#4 E4 G#4 E5
+  m53 156: C#3 E3 G#3 E4 G#4 E5
+  m53 157: A3 A4 [C#3 E3 E4 E5]
+  m53 157.5: C#4 E4 E5
+  m53 158.5: D#4 F#4 A4 B4 F#5
+  m54 159: D#3 A#3 F#4 A#4 F#5
+  m54 160: B3 B4 [D#3 F#4 F#5]
+  m54 160.5: D#4 F#4 A4 B4 F#5
+  m54 161.5: E4 G#4 B4 G#5
+  m55 162: D5 F5 G#5   <== the moment, at time 162.125, while these notes sound
+  m55 162.5: E4 [D5 F5 G#5]
+  m55 163: C5 E5 A5 [E4]
+  m55 163.5: B4 D5 B5 [E4]
+  m55 164: E4 [B4 D5 B5]
+  m55 164.5: A4 C5 C6 [E4]
+  m56 165: E3 D5 G#5 E6
+  m56 166: F3 D5 A5 D6
+  m56 166.5: G#3 D5 E5 B5
+  m56 167.5: A3 [D5 E5 B5]
+  m57 168: B3 [D5 E5 B5]
+  m57 168.5: G#4 [B3 D5 E5 B5]
+  m57 169: C4 A4 A5
+  m57 169.5: D4 F4 B4 G#5   (last onset heard by the judging point)

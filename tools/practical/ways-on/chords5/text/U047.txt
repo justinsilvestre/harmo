@@ -1,0 +1,75 @@
+U047: piano-sonatas-mozart-wolfgang-amadeus-k280-1, measure 118, time 353.5 (quarter notes from the start)
+judging point: time 361.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV6 | F: ii
+chord to judge: ii2 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k280-1 around 353.5
+--- expert (main)
+m116      347.00   F: I [FM]
+m118      351.00   F: IV6 [BbM]
+--- expert (DT)
+m116      347.00   F: I [FM]
+m118      351.00   F: vi [Dm]
+m118      352.00   F: IV [BbM]
+m118      353.00   F: ii [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m116 345.5: G4 [G5]
+  m116 346: E4 [G5]
+  m116 346.5: C4 A5
+  m116 346.75: Bb5 [C4]
+  m116 347: F4 A5
+  m117 348: F2 F3
+  m117 348.25: C6 [F2 F3]
+  m117 348.5: Bb5 [F2 F3]
+  m117 348.75: C6 [F2 F3]
+  m117 349: A2 A3 A5
+  m117 349.25: Bb5 [A2 A3]
+  m117 349.5: G5 [A2 A3]
+  m117 349.75: A5 [A2 A3]
+  m117 350: C3 C4 F5
+  m117 350.25: G5 [C3 C4]
+  m117 350.5: E5 [C3 C4]
+  m117 350.75: F5 [C3 C4]
+  m118 351: D4 D5
+  m118 351.25: D3 [D4 D5]
+  m118 351.5: C3 [D4 D5]
+  m118 351.75: D3 [D4 D5]
+  m118 352: Bb2 F4 F5
+  m118 352.25: C3 [F4 F5]
+  m118 352.5: A2 [F4 F5]
+  m118 352.75: Bb2 [F4 F5]
+  m118 353: G2 Bb4 Bb5
+  m118 353.25: A2 [Bb4 Bb5]
+  m118 353.5: F2 [Bb4 Bb5]   <== the moment
+  m118 353.75: G2 [Bb4 Bb5]
+  m119 354: E2 E3
+  m119 354.25: Bb5 [E2 E3]
+  m119 354.5: A5 [E2 E3]
+  m119 354.75: Bb5 [E2 E3]
+  m119 355: G2 G3 G5
+  m119 355.25: A5 [G2 G3]
+  m119 355.5: F5 [G2 G3]
+  m119 355.75: G5 [G2 G3]
+  m119 356: Bb2 Bb3 E5
+  m119 356.25: F5 [Bb2 Bb3]
+  m119 356.5: D5 [Bb2 Bb3]
+  m119 356.75: E5 [Bb2 Bb3]
+  m120 357: C4 C5
+  m120 357.25: C3 [C4 C5]
+  m120 357.5: Bb2 [C4 C5]
+  m120 357.75: C3 [C4 C5]
+  m120 358: A2 E4 E5
+  m120 358.25: Bb2 [E4 E5]
+  m120 358.5: G2 [E4 E5]
+  m120 358.75: A2 [E4 E5]
+  m120 359: F2 A4 A5
+  m120 359.25: G2 [A4 A5]
+  m120 359.5: E2 [A4 A5]
+  m120 359.75: F2 [A4 A5]
+  m121 360: D2 D3
+  m121 360.25: A5 [D2 D3]
+  m121 360.5: G5 [D2 D3]
+  m121 360.75: A5 [D2 D3]
+  m121 361: F5
+  m121 361.25: E4 G5
+  m121 361.5: C4 E5   (last onset heard by the judging point)

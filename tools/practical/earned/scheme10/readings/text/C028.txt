@@ -1,0 +1,42 @@
+C028: variations-and-grounds-purcell-henry-chacony-z730, measure 24, time 70.25 (quarter notes from the start)
+judging point: time 78.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: i
+chord to judge: i7 in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-purcell-henry-chacony-z730 around 70.25
+--- expert (main)
+m22        63.00   g: iv [Cm]
+m23        66.00   g: i64 [Gm]
+m23        68.00   g: V7 [DMm7]
+m24        69.00   g: i [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 62.5: D5 [B2 D4 G4]
+  m22 63: C3 Eb4 G4 D5
+  m22 63.5: G4 [C3 Eb4 G4]
+  m22 64: C3 A3 G4 Eb5
+  m23 66: D3 A3 G4 Eb5
+  m23 66.5: Bb3 A4 [D3 G4]
+  m23 66.75: C4 [D3 G4 A4]
+  m23 67: Bb3 D5 [D3 G4]
+  m23 67.75: Eb5 [D3 Bb3 G4]
+  m23 68: F#4 D5 [D3 Bb3]
+  m23 68.5: A3 [D3 F#4 D5]
+  m23 68.75: C5 [D3 A3 F#4]
+  m24 69: G2 G3 G4 Bb4
+  m24 70: Bb3 D4 G4 [G2]   <== the moment, at time 70.25, while these notes sound
+  m24 71.5: C4 E4 A4 [G2]
+  m24 71.75: F#4 [G2 C4 A4]
+  m25 72: G3 D4 G4 Bb4
+  m25 72.75: A4 [G3 D4 G4]
+  m25 73: D4 Bb4 [G3 G4]
+  m25 73.5: A4 [G3 D4 Bb4]
+  m25 73.75: C5 [G3 D4 A4]
+  m25 74: G3 Bb4 D5 [D4]
+  m25 74.75: Eb5 [G3 D4 Bb4]
+  m26 75: F#3 D4 Bb4 D5
+  m26 75.75: Eb5 [F#3 D4 Bb4]
+  m26 76: F#3 D4 A4 D5
+  m26 76.75: C5 [F#3 D4 A4]
+  m26 77: Bb4 [F#3 D4 A4]
+  m26 77.75: A4 [F#3 D4 A4]
+  m27 78: G3 D4 G4 Bb4   (last onset heard by the judging point)

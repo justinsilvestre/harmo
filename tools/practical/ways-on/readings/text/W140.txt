@@ -1,0 +1,89 @@
+W140: variations-and-grounds-mozart-wolfgang-amadeus-k501, measure 25, time 49.875 (quarter notes from the start)
+judging point: time 57.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V7 | G: V7
+chord to judge: V6/V in G (G major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k501 around 49.875
+--- expert (main)
+m22        42.50   G: V [DM]
+m23        44.50   G: V7/IV [GMm7]
+m24        46.50   G: IV64 [CM]
+m24        47.50   G: I [GM]
+m25        48.50   G: ii65 [Amm7]
+m25        49.50   G: V7 [DMm7]
+--- expert (B)
+m22        42.50   G: V [DM]
+m23        44.50   G: V7/IV [GMm7]
+m24        46.50   G: IV64 [CM]
+m24        47.50   G: I [GM]
+m25        48.50   G: ii65 [Amm7]
+m25        49.50   G: V7 [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 42: A2 G5 [C#4 E4 A4]
+  m21 42.25: D#5 [A2 C#4 E4 A4]
+  m22 42.5: D3 C#4 G4 A4 E5
+  m22 42.75: F#5 [D3 C#4 G4 A4]
+  m22 43: A2 G5 [C#4 G4 A4]
+  m22 43.25: E4 C#5 [A2 G4 A4]
+  m22 43.5: D2 D4 F#4 E5 [A4]
+  m22 43.75: D5 [D2 D4 F#4 A4]
+  m22 44: C#6
+  m22 44.25: D6
+  m23 44.5: G2 G3 D4 F4 G4 B4 C6
+  m23 44.75: B5 [G2 G3 D4 F4 G4 B4]
+  m23 45: G2 G3 D4 F4 G4 B4 A5
+  m23 45.25: G5 [G2 G3 D4 F4 G4 B4]
+  m23 45.5: G2 G3 D4 F4 G4 B4 F#5
+  m23 45.75: G5 [G2 G3 D4 F4 G4 B4]
+  m23 46: G2 G3 D4 F4 G4 B4 A5
+  m23 46.25: B5 [G2 G3 D4 F4 G4 B4]
+  m24 46.5: G2 G3 C4 E4 G4 C5 C6
+  m24 46.75: C6 [G2 G3 C4 E4 G4 C5]
+  m24 46.875: B5 [G2 G3 C4 E4 G4 C5]
+  m24 47: C6 [G2 G3 C4 E4 G4 C5]
+  m24 47.25: E6 [G2 G3 C4 E4 G4 C5]
+  m24 47.5: G2 G3 D4 B4 C#6 [G4]
+  m24 47.75: D6 [G2 G3 D4 G4 B4]
+  m24 48: B5
+  m24 48.25: G5
+  m25 48.5: C3 E4 G4 A4 E5
+  m25 48.75: A5 [C3 E4 G4 A4]
+  m25 48.875: G#5 [C3 E4 G4 A4]
+  m25 49: A5 [C3 E4 G4 A4]
+  m25 49.25: B5 [C3 E4 G4 A4]
+  m25 49.5: D6
+  m25 49.75: C#6   <== the moment, at time 49.875, while these notes sound
+  m25 50: D3 D4 F#4 A4 C6
+  m25 50.25: G#5 [D3 D4 F#4 A4]
+  m26 50.5: G3 D4 F#4 C5 A5
+  m26 50.75: B5 [G3 D4 F#4 C5]
+  m26 51: D3 C6 [D4 F#4 C5]
+  m26 51.25: A4 F#5 [D3 D4 C5]
+  m26 51.5: G2 D4 G4 B4 A5
+  m26 51.75: G5 [G2 D4 G4 B4]
+  m26 52: B4
+  m26 52.25: G5
+  m27 52.5: E4 G4 B4 E5
+  m27 52.75: B5 [E4 G4 B4]
+  m27 53: G5 [E4 G4 B4]
+  m27 53.25: E6 [E4 G4 B4]
+  m27 53.5: F#4 A4 D#6 [B4]
+  m27 53.75: B5 [F#4 A4 B4]
+  m27 54: B2 D#4 F#4 A5 [B4]
+  m27 54.25: F#3 F#5 [D#4 F#4 B4]
+  m28 54.5: E2 E3 E4 G4 B4 G5
+  m28 54.75: B3 G5 [E2 E4 G4 B4]
+  m28 54.875: F#5 [E2 B3 E4 G4 B4]
+  m28 55: G3 G5 [E2]
+  m28 55.25: E4 A5 [E2]
+  m28 55.5: G2 D4 G4 F5 B5
+  m28 55.75: B3 C6 [G2 G4 F5]
+  m28 56: G3 B4 D6 [G2 G4]
+  m28 56.25: F3 D#6 [G2 G4 B4]
+  m29 56.5: C2 E3 C5 E6 [G4]
+  m29 56.75: E3 G#5 [C2 G4 C5]
+  m29 56.875: D3 [C2 G4 C5 G#5]
+  m29 57: E3 A5
+  m29 57.25: G#3 B5
+  m29 57.5: A3 C6
+  m29 57.75: E5 [A3]   (last onset heard by the judging point)

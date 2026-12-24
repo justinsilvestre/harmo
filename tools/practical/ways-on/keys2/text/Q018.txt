@@ -1,0 +1,44 @@
+Q018: quartets-beethoven-ludwig-van-op018-no5-4, measure 112, time 445.375 (quarter notes from the start)
+judging point: time 453.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: i
+key to judge: d (D minor)
+
+=== quartets-beethoven-ludwig-van-op018-no5-4 around 445.375
+--- expert (main)
+m110      438.00   D: IV6 [GM]
+m111      440.00   D: I64 [DM]
+m111      442.00   D: viio64 [C#d]
+m112      444.00   D: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m110 437.5: A2 A5 [C#5 E5]
+  m110 438: A3 B4 D5 A5
+  m110 438.5: G5 [A3 B4 D5]
+  m110 439: F#5 [B4 D5]
+  m110 439.5: G5 [B4 D5]
+  m111 440: A4 G5 [D5]
+  m111 440.5: A2 F#5 [A4 D5]
+  m111 441: B2 E5 [A4 D5]
+  m111 441.5: A2 F#5 [A4 D5]
+  m111 442: A3 G4 C#5 F#5
+  m111 442.5: A3 E5 [G4 C#5]
+  m111 443: B3 D#5 [G4 C#5]
+  m111 443.5: A3 E5 [G4 C#5]
+  m112 444: D4 F4 A4 D5
+  m112 444.5: D5 [D4 F4 D5]
+  m112 445: C#5   <== the moment, at time 445.375, while these notes sound
+  m112 445.5: D5
+  m112 446: F4 A4 D5
+  m112 446.5: F5 [F4 A4]
+  m112 447: E5 [F4 A4]
+  m112 447.5: D5 [F4 A4]
+  m113 448: E4 G4 D5
+  m113 448.5: C5 [E4 G4]
+  m113 449: B4 [E4 G4]
+  m113 449.5: C5 [E4 G4]
+  m113 450: D4 F4 C5
+  m113 450.5: Bb4 [D4 F4]
+  m113 451: A4 [D4 F4]
+  m113 451.5: Bb4 [D4 F4]
+  m114 452: C4 E4 Bb4
+  m114 452.5: A4 [C4 E4]
+  m114 453: G#4 Bb4 [C4 E4]   (last onset heard by the judging point)

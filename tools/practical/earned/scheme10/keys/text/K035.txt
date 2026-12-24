@@ -1,0 +1,42 @@
+K035: quartets-beethoven-ludwig-van-op130-6, measure 78, time 154 (quarter notes from the start)
+judging point: time 162 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio7/V
+key to judge: C (C major)
+
+=== quartets-beethoven-ludwig-van-op130-6 around 154
+--- expert (main)
+m74       146.00   F: IV [BbM]
+m74       146.50   F: V65/V [GMm7]
+m74       147.00   F: V [CM]
+m75       148.00   F: viio65/V [Bdd7]
+m75       149.50   F: i64 [Fm]
+m76       150.00   F: viio65/V [Bdd7]
+m77       152.00   F: viio7/V [Bdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m74 146: Bb3 F4 G4
+  m74 146.5: B3 F4 G4 D6
+  m74 147: C4 F4 A4 C6
+  m74 147.5: C4 G4 C5 E5
+  m75 148: D4 Ab4 F5 B5
+  m75 149.5: C4 F4 Ab5 C6
+  m76 150: D4 Ab4 F5 B5
+  m76 150.5: C4 F4 Ab5 C6
+  m76 151: D4 Ab4 F5 B5
+  m76 151.5: C4 F4 Ab5 C6
+  m77 152: B3 Ab4 F5 D6
+  m77 153: B3 Ab4 F5 D6
+  m78 154: B3 Ab4 F5 D6   <== the moment
+  m78 155: Ab4
+  m79 156: Bb4 Db5 E5 G5
+  m79 157: Bb4 Db5 E5 G5
+  m80 158: Bb4 Db5 E5 G5
+  m80 159: Db4
+  m81 160: Db2 A3
+  m81 160.25: C2 C4
+  m81 160.5: Db2 A3
+  m81 160.75: C2 C4
+  m81 161: Db2 A3
+  m81 161.25: C2 C4
+  m81 161.5: Db2 A3
+  m81 161.75: C2 C4
+  m82 162: Db2 F3 A3   (last onset heard by the judging point)

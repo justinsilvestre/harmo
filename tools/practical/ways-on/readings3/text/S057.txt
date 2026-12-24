@@ -1,0 +1,60 @@
+S057: openscore-liedercorpus-schubert-franz-winterreise-d-911-04-erstarrung, measure 60, time 239.125 (quarter notes from the start)
+judging point: time 247.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: iiø2
+chord to judge: iv64 in c (C minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-04-erstarrung around 239.125
+--- expert (main)
+m59       232.00   Ab: I [AbM]
+m59       235.00   Ab: I6 [AbM]
+m60       236.00   c: V65 [GMm7]
+m60       238.00   c: iiø2 [Ddm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m58 231.333: Eb3 G4 [C5]
+  m58 231.667: G3 Db4 [Eb3 G4 C5]
+  m59 232: Ab2 C4 Ab4
+  m59 232.333: Ab4 [Ab2 Ab4]
+  m59 232.667: Ab3 [Ab2 Ab4]
+  m59 233: C4 [Ab4]
+  m59 233.333: Ab4 [Ab4]
+  m59 233.667: Ab3 [Ab4]
+  m59 234: C4
+  m59 234.333: Ab4
+  m59 234.667: Ab3 [Ab4]
+  m59 235: C4 Eb4 Ab4
+  m59 235.333: Ab4 [C4 Ab4]
+  m59 235.667: Ab3 [C4 Ab4]
+  m60 236: B3 F4 G4
+  m60 236.333: G4 [B3 G4]
+  m60 236.667: D4 [B3 G4]
+  m60 237: F4 G4 [B3]
+  m60 237.333: G4 [B3 G4]
+  m60 237.667: D4 [B3 G4]
+  m60 238: C4 F4 Ab4
+  m60 238.333: Ab4 [C4 Ab4]
+  m60 238.667: D4 [C4 Ab4]
+  m60 239: F4 Ab4 [C4]   <== the moment, at time 239.125, while these notes sound
+  m60 239.333: Ab4 [C4 Ab4]
+  m60 239.667: D4 [C4 Ab4]
+  m61 240: Ab3 F4 B4
+  m61 240.333: C5 [Ab3 B4]
+  m61 240.667: D4 [Ab3 B4 C5]
+  m61 241: G3 F4 B4
+  m61 241.333: B4 [G3 B4]
+  m61 241.667: D4 [G3 B4]
+  m61 242: F4 [G3]
+  m61 242.333: B4 [G3]
+  m61 242.667: D4 [G3 B4]
+  m61 243: G2 G3 F4 B4
+  m61 243.333: B4 [G2 G3 B4]
+  m61 243.667: D4 [G2 G3 B4]
+  m62 244: G2 G3 F4 B4
+  m62 244.333: B4 [G2 G3 B4]
+  m62 244.667: D4 [G2 G3 B4]
+  m62 245: F4 B4 [G2 G3]
+  m62 245.333: B4 [G2 G3 B4]
+  m62 245.667: D4 [G2 G3 B4]
+  m62 246: Ab2 Ab3 F4 C5
+  m62 246.333: C5 [Ab2 Ab3 C5]
+  m62 246.667: D4 [Ab2 Ab3 C5]
+  m62 247: F4 C5 [Ab2 Ab3]   (last onset heard by the judging point)

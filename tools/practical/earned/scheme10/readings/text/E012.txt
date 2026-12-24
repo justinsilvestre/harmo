@@ -1,0 +1,16 @@
+E012: early-choral-monteverdi-claudio-madrigals-book-3-06, measure 123, time 488.75 (quarter notes from the start)
+judging point: time 496.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: I
+chord to judge: IV in D (D major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-06 around 488.75
+--- expert (main)
+m121      481.00   g: i64 [Gm]
+m121      482.00   g: V [DM]
+m122      484.00   g: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m121 481: Bb3 G4 [D3 D4]
+  m121 482: A3 A4 [D3 D4 G4]
+  m121 483: F#4 [D3 A3 D4 A4]
+  m122 484: G2 G3 D4 G4 B4
+  m123 488: G2 G3 D4 G4 B4   <== the moment, at time 488.75, while these notes sound

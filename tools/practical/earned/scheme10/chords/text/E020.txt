@@ -1,0 +1,41 @@
+E020: orchestral-haydn-franz-joseph-symphony-104-1, measure 118, time 470 (quarter notes from the start)
+judging point: time 478 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I
+chord to judge: F# mm7 65 (F-sharp minor seventh, first inversion)
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 470
+--- expert (main)
+m116      462.00   A: IV64 [DM]
+m117      464.00   A: I [AM]
+m117      466.00   A: IV64 [DM]
+m118      468.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m116 462: A4 D5 F#5 [A3]
+  m116 463: F#3 D5 F#5 A5
+  m116 463.5: D3 [D5 F#5 A5]
+  m117 464: A2 E5 A5 C#6
+  m117 465: A3 A4 C#5 E5
+  m117 466: A4 D5 F#5 [A3]
+  m117 467: F#3 D5 F#5 A5
+  m117 467.5: D3 [D5 F#5 A5]
+  m118 468: A2 E5 A5 C#6
+  m118 468.5: B5 [A2]
+  m118 469: A5 [A2]
+  m118 469.5: G#5 [A2]
+  m118 470: F#5   <== the moment
+  m118 470.5: E5
+  m118 471: D3 F#4 D5
+  m118 471.5: E4 C#5 [D3]
+  m119 472: E3 D4 B4
+  m119 472.5: C#4 A4 [E3]
+  m119 473: B3 G#4 [E3]
+  m119 473.5: A3 F#4 [E3]
+  m119 474: E3 G#3 E4
+  m119 474.5: D4 [E3 G#3]
+  m119 475: C#4 [E3 G#3]
+  m119 475.5: B3 [E3 G#3]
+  m120 476: A1 A2 A3
+  m120 476.5: C#4 [A1 A2]
+  m120 477: A2 E3 E4
+  m120 477.5: C#4 [A2 E3]
+  m120 478: E4 [A2 E3]   (last onset heard by the judging point)

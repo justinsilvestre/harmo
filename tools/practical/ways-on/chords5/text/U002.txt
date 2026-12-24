@@ -1,0 +1,43 @@
+U002: variations-and-grounds-purcell-henry-sonata-z807, measure 143, time 427.875 (quarter notes from the start)
+judging point: time 435.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: iv6
+chord to judge: iv65 in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-purcell-henry-sonata-z807 around 427.875
+--- expert (main)
+m141      420.00   g: I [GM]
+m141      421.00   d: viio64 [C#d]
+m142      423.00   d: i6 [Dm]
+m143      426.00   g: VI7 [EbMM7]
+m143      427.00   g: iv6 [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m141 420: G3 G4 B4
+  m141 420.5: G4 [G3 B4]
+  m141 420.75: F4 C5 [G3]
+  m141 421: E4 C#5 [G3]
+  m141 422.5: D4 D5 [G3]
+  m142 423: F3 D4 D5
+  m142 423.5: C5 [F3 D4]
+  m142 423.75: Bb4 [F3 D4]
+  m142 424: A4 D5 [F3]
+  m142 425.5: G4 [F3 D5]
+  m143 426: Eb3 G4 D5
+  m143 426.75: Bb4 [Eb3 G4]
+  m143 427: C5 G5 [Eb3]
+  m143 427.75: D5 [Eb3 G5]   <== the moment, at time 427.875, while these notes sound
+  m143 428: Eb5 [Eb3 G5]
+  m144 429: D3 A4 G5
+  m144 429.75: F#5 [D3 A4]
+  m144 430: G5 [D3 A4]
+  m144 430.5: C3 [A4 G5]
+  m144 430.75: A5 [C3 A4]
+  m144 431: Bb2 D5 Bb5
+  m145 432: C3 D5 E5
+  m145 432.5: C5 [C3 E5]
+  m145 432.75: F5 [C3 C5]
+  m145 433: D3 Bb4 F#5
+  m145 434.5: A4 G5 [D3]
+  m146 435: G3 G4 G5
+  m146 435.25: F#4 [G3 G5]
+  m146 435.5: G4 [G3 G5]
+  m146 435.75: A4 [G3 G5]   (last onset heard by the judging point)

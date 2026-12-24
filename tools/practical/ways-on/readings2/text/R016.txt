@@ -1,0 +1,41 @@
+R016: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-2-marias-kirchgang, measure 4, time 14.875 (quarter notes from the start)
+judging point: time 22.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: eb: V
+chord to judge: I in bb (B-flat minor), as a Roman numeral
+
+=== openscore-liedercorpus-brahms-johannes-marienlieder-op-22-2-marias-kirchgang around 14.875
+--- expert (main)
+m2          7.00   Gb: V [DbM]
+m2          8.00   bb: v [Fm]
+m3          9.00   bb: i6 [Bbm]
+m3         10.00   bb: i [Bbm]
+m3         11.00   eb: VI64 [CbM]
+m3         12.00   eb: iv [Abm]
+m4         13.00   eb: i64 [Ebm]
+m4         14.00   eb: V [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m2 7: Db4 Ab4 Db5 F5
+  m2 7.5: E5 [Db4 Ab4 Db5]
+  m2 8: F4 C5 F5
+  m3 9: Db4 Bb4 F5
+  m3 9.5: C4 F4 C5 [F5]
+  m3 10: Bb3 Bb4 Db5 F5
+  m3 11: Gb3 Cb5 Eb5
+  m3 11.5: Cb5 Eb5 [Gb3 Eb5]
+  m3 12: Ab3 Bb4 Db5
+  m3 12.5: Ab4 Cb5 [Ab3]
+  m4 13: Bb3 Gb4 Bb4
+  m4 13.5: Eb4 Gb4 [Bb3 Bb4]
+  m4 14: Bb3 D4 F4 Bb4   <== the moment, at time 14.875, while these notes sound
+  m4 15: Eb3 Eb4 Bb4
+  mX1 16: Bb3
+  m5 17: Gb3 Eb4
+  m5 17.5: Bb3 F4
+  m5 18: Eb4 Gb4 Bb4
+  m5 19: Bb3 F4 Bb4 Db5
+  m5 19.5: C5 [Bb3 F4 Bb4]
+  m5 20: Db4 Ab4 Db5
+  m6 21: Bb3 Gb4 Bb4 Db5
+  m6 21.5: Ab3 Ab4 [Bb4 Db5]
+  m6 22: Gb3 Bb4 Db5
+  m6 22.5: Gb3 Bb4 [Gb3 Bb4 Db5]   (last onset heard by the judging point)

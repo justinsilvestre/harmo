@@ -1,0 +1,43 @@
+C007: quartets-beethoven-ludwig-van-op018-no3-1, measure 29, time 115.5 (quarter notes from the start)
+judging point: time 123.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: IV6
+chord to judge: G MM7 65 (G major seventh, first inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no3-1 around 115.5
+--- expert (main)
+m28       108.00   D: V2/IV [DMm7]
+m29       112.00   D: IV6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 107.5: D4 [D2]
+  m28 108: C3 A3 D5
+  m28 108.5: D4 [C3 D5]
+  m28 109: F#4 [C3 D5]
+  m28 109.5: D4 [C3 D5]
+  m28 110: A3 [C3 D5]
+  m28 110.5: D4 [C3 D5]
+  m28 111: F#4 [C3 D5]
+  m28 111.5: D4 [C3 D5]
+  m29 112: B2 B3 G5
+  m29 112.5: D4 [B2 G5]
+  m29 113: G4 [B2 G5]
+  m29 113.5: D4 [B2 G5]
+  m29 114: B3 [B2 G5]
+  m29 114.5: D4 [B2 G5]
+  m29 115: G4 [B2 G5]
+  m29 115.5: D4 [B2 G5]   <== the moment
+  m30 116: C#3 A3 [G5]
+  m30 116.5: E4 F#5 [C#3]
+  m30 117: G4 E5 [C#3]
+  m30 117.5: E4 D5 [C#3]
+  m30 118: A3 C#5 [C#3]
+  m30 118.5: E4 B4 [C#3]
+  m30 119: G4 A4 [C#3]
+  m30 119.5: E4 G4 [C#3]
+  m31 120: D3 A3 D4 E#4
+  m31 120.5: D4 [D3 D4 E#4]
+  m31 121: F#4 [D3]
+  m31 121.5: D4 [D3 F#4]
+  m31 122: A3 [D3]
+  m31 122.5: D4 A5 [D3]
+  m31 123: F#4 G5 [D3]
+  m31 123.5: D4 F#5 [D3]   (last onset heard by the judging point)

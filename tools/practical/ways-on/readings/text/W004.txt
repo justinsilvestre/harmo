@@ -1,0 +1,52 @@
+W004: piano-sonatas-mozart-wolfgang-amadeus-k533-1, measure 87, time 347.75 (quarter notes from the start)
+judging point: time 355.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I64
+chord to judge: V in C (C major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-1 around 347.75
+--- expert (main)
+m86       341.00   C: Ger65 [F#Ger+6]
+m87       345.00   C: I64 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m85 340: G3 C4 E4 D5
+  m85 340.333: E5 [G3 C4 E4]
+  m85 340.667: C5 [G3 C4 E4]
+  m86 341: Ab3 C4 Eb4 F#4
+  m86 341.333: C5 [Ab3 C4 Eb4 F#4]
+  m86 341.667: D5 [Ab3 C4 Eb4 F#4]
+  m86 342: Eb5 [Ab3 C4 Eb4 F#4]
+  m86 342.333: F#5 [Ab3 C4 Eb4 F#4]
+  m86 342.667: G5 [Ab3 C4 Eb4 F#4]
+  m86 343: Ab5 [Ab3 C4 Eb4 F#4]
+  m86 343.333: B5 [Ab3 C4 Eb4 F#4]
+  m86 343.667: C6 [Ab3 C4 Eb4 F#4]
+  m86 344: Ab3 C4 Eb4 F#4 D6
+  m86 344.333: Eb6 [Ab3 C4 Eb4 F#4]
+  m86 344.667: C6 [Ab3 C4 Eb4 F#4]
+  m87 345: G3 C4 E4 G4 E6
+  m87 345.25: D6 [G3 C4 E4 G4]
+  m87 345.5: C6 [G3 C4 E4 G4]
+  m87 345.75: B5 [G3 C4 E4 G4]
+  m87 346: A5
+  m87 346.25: G5
+  m87 346.5: F5
+  m87 346.75: E5
+  m87 347: C6
+  m87 347.25: B5
+  m87 347.5: A5
+  m87 347.75: G5   <== the moment
+  m87 348: F5
+  m87 348.25: E5
+  m87 348.5: D5
+  m87 348.75: C5
+  m88 349: G3 C4 D5
+  m88 351: B3 [G3 D5]
+  m89 353: C2 C3 C4
+  m89 353.333: E4 [C2 C3]
+  m89 353.667: G4 [C2 C3]
+  m89 354: C5 [C2 C3]
+  m89 354.333: E5 [C2 C3]
+  m89 354.667: G5 [C2 C3]
+  m89 355: C6 [C2 C3]
+  m89 355.333: G5 [C2 C3]
+  m89 355.667: E5 [C2 C3]   (last onset heard by the judging point)

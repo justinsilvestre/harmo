@@ -1,0 +1,25 @@
+W012: early-choral-monteverdi-claudio-madrigals-book-4-05, measure 13, time 48.75 (quarter notes from the start)
+judging point: time 56.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: V/III in g (G minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-05 around 48.75
+--- expert (main)
+m12        44.00   F: vi [Dm]
+m12        46.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 45: D4 F4
+  m12 45.5: E4 G4
+  m12 46: F4 A4
+  m12 47: F4 A4 [A4]
+  m12 47.5: F4 Bb4 [A4]
+  m13 48: F4 A4 C5   <== the moment, at time 48.75, while these notes sound
+  m13 49: A4 C5 [F4]
+  m13 49.5: A4 C5 [F4]
+  m13 50: A4 C5 [F4]
+  m13 51: F4 A4 D5
+  m14 52: G4 Bb4
+  m14 54: D4 F#4 A4
+  m14 55: D3 [D4 F#4 A4]
+  m14 55.5: E3 [D4 F#4 A4]
+  m15 56: F3   (last onset heard by the judging point)

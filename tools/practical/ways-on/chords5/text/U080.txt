@@ -1,0 +1,31 @@
+U080: early-choral-monteverdi-claudio-madrigals-book-3-05, measure 67, time 264.625 (quarter notes from the start)
+judging point: time 272.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: VI
+chord to judge: V/iv in a (A minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-05 around 264.625
+--- expert (main)
+m65       257.00   C: vi [Am]
+m65       258.00   C: I64 [CM]
+m65       259.00   C: V [GM]
+m66       260.00   C: V7/vi [EMm7]
+m66       261.00   C: vi64 [Am]
+m66       262.00   C: V/vi [EM]
+m67       264.00   C: VI [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m65 257: A4 C5 E5
+  m65 258: G4 [C5 E5]
+  m65 259: G4 B4 D5
+  m66 260: E4 G#4 [D5]
+  m66 261: A4 C5 [E4]
+  m66 262: E4 B4 [A4]
+  m66 263: E3 G#4 [E4 B4]
+  m67 264: A2 C#4 A4 [E3]   <== the moment, at time 264.625, while these notes sound
+  m67 265: A3 [A2 C#4 A4]
+  m67 266: D3 D4 F#4 [A3 A4]
+  m67 267: D3 [D3 D4 F#4 A4]
+  m68 268: G2 B3 G4 [D3]
+  m68 269: G3 [G2 B3 G4]
+  m68 270: C3 C4 E4 G4 [G3]
+  m68 271: C3 [C3 C4 E4 G4]
+  m69 272: C4 A4 C5 [C3]   (last onset heard by the judging point)

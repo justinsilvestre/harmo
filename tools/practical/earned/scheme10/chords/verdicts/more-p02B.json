@@ -1,0 +1,142 @@
+[
+ {
+  "name": "E021",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "D4 is struck in the bass on the beat under F, Bb and D, with G6 an appoggiatura to F6; the bass alternates between D and Bb."
+ },
+ {
+  "name": "E022",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "The notes are D3 F3 A3 with only G as a neighbour; no C sounds in this harmony."
+ },
+ {
+  "name": "E023",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "The broken bass is F-A-D throughout the half bar, so D3, struck at the moment, is a chord member and the harmony is D minor over F moving to G7; an F triad leaves it out."
+ },
+ {
+  "name": "E024",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The notes are C# and E, followed by A and C#; no A# sounds anywhere near."
+ },
+ {
+  "name": "E025",
+  "verdict": "plausible",
+  "relation": "seventh added, root supplied",
+  "confidence": "high",
+  "reason": "F4 is in the bass, Bb5 is struck at the moment, Ab5 follows and the suspended Eb5 resolves to D5, giving Bb7 over F."
+ },
+ {
+  "name": "E026",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "The line outlines Ab-C-Eb; C5 is the lowest note of this beat and C4 is the bass of the Ab chord that follows on the next beat."
+ },
+ {
+  "name": "E027",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "Root, third and fifth A C# E are right, but G4 sounds for the whole chord and is a real seventh resolving to F#, so a plain triad leaves out a chord member."
+ },
+ {
+  "name": "E028",
+  "verdict": "doubtful",
+  "relation": "root left out",
+  "confidence": "medium",
+  "reason": "Only B2 and G#3 are struck, with D just before, but E has sounded in every chord of the bar and just before the moment, so the harmony is heard as E7 over B."
+ },
+ {
+  "name": "E029",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The moment has E over A, after C# on the downbeat with D passing between; D is not part of the harmony, which is A major."
+ },
+ {
+  "name": "E030",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "low",
+  "reason": "B1 is the bass and D and G follow to complete G major over B; the F just before and in the following chord makes G7 the fuller name, but only B sounds at the moment."
+ },
+ {
+  "name": "E031",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "D5 sounds alone as the resolution of the preceding A major chord, and D F Bb follow; no A, C# or E sounds."
+ },
+ {
+  "name": "E032",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "D3 sounds with E and G#, and C#4 is an appoggiatura resolving to B3; the harmony is E7, not C# minor."
+ },
+ {
+  "name": "E033",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The moment is F in octaves within a descending scale through the dominant to Bb; G is only a neighbour note and no Eb chord is formed."
+ },
+ {
+  "name": "E034",
+  "verdict": "wrong",
+  "relation": "seventh added, another inversion",
+  "confidence": "high",
+  "reason": "The bass G#2 is a lower neighbour to A2 under F and A; no E sounds with this F chord, the E5 belonging to the next harmony."
+ },
+ {
+  "name": "E035",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "D3 and D4 sound in the bass under a passing E5; C#, the bass the chord names, is absent and arrives only later in an inner voice."
+ },
+ {
+  "name": "E036",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "F in octaves is part of a rising scale from D to A in D minor; no Bb sounds in this passage."
+ },
+ {
+  "name": "E037",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "A C# E is held over C#3 and B4 is a neighbour; G#4 comes only as a brief lower neighbour to A, not as a chord seventh."
+ },
+ {
+  "name": "E038",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "D4 resolves the preceding A major and is followed by F, E and D, heard as D minor; Bb appears only later in the run and A below it is just a neighbour note, not a seventh."
+ },
+ {
+  "name": "E039",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The notes are Ab2 F4 Ab4 Ab5, F minor over Ab; neither Bb nor G nor Eb sounds at the moment."
+ },
+ {
+  "name": "E040",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only E4 and G4 sound, and they are repeated for two bars; neither A nor C is present after the moment."
+ }
+]

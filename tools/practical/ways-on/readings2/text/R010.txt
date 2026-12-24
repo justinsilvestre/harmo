@@ -1,0 +1,41 @@
+R010: openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-1-sehnsucht, measure 15, time 56.875 (quarter notes from the start)
+judging point: time 64.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I64
+chord to judge: V in D (D major), as a Roman numeral
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-3-lieder-1-sehnsucht around 56.875
+--- expert (main)
+m13        50.00   D: V7 [AMm7]
+m14        52.00   D: I64 [DM]
+m14        55.50   D: viio7/v [G#dd7]
+m15        56.00   D: I64 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m13 49: B4 D5 [A3 F#5]
+  m13 49.5: A4 C#5 [A3 F#5]
+  m13 50: G4 B4 E5 [A3]
+  m13 50.5: B4 D5 [A3 E5]
+  m13 51: A4 C#5 [A3 E5]
+  m13 51.5: G4 B4 [A3 E5]
+  m14 52: F#4 A4 D5 [A3]
+  m14 52.5: C#5 [A3 D5]
+  m14 53: B4 [A3 D5]
+  m14 53.5: A4 [A3 D5]
+  m14 54: B3 G4 [D5]
+  m14 54.5: A3 F#4 [D5]
+  m14 55: G3 E4 [D5]
+  m14 55.5: G#3 B3 D4 F4 [D5]
+  m15 56: A3 D4 F#4 [D5]
+  m15 56.5: C#5 [A3 D4 F#4]   <== the moment, at time 56.875, while these notes sound
+  m15 57: B4
+  m15 57.5: A4
+  m15 58: A2 G3 C#4 G4
+  m15 59.5: E4 [A2 G3 C#4]
+  m16 60: D2 F#3 D4
+  m16 60.5: A3 [D2 D4]
+  m16 61: D4
+  m16 61.5: F#4
+  m16 62: D3 F#3 D4 A4
+  m16 62.5: D5 [D3 F#3]
+  m16 63: F#5
+  m16 63.5: A5
+  m17 64: D4 A4 F#5 D6   (last onset heard by the judging point)

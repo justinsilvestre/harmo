@@ -462,6 +462,12 @@ fn a_brief_chord_the_notes_do_not_support_does_not_count() {
 }
 
 #[test]
+fn a_passing_note_inside_the_expert_chord_does_not_count_as_a_brief_chord() {
+    let fixture = tonic_with_passing_notes().sounding_at(8..10, &["D"]);
+    assert_eq!(fixture.credit_in(&finer_reading(), 9), None);
+}
+
+#[test]
 fn a_brief_chord_counts_only_inside_one_expert_chord() {
     let spans = [(label(I, "C"), 9), (label(IV, "F"), 9)];
     let fixture = Fixture::new(&spans, "C", &["C", "E", "G"]).sounding_at(8..10, &["D", "G", "B"]);
@@ -594,6 +600,13 @@ fn a_cadential_six_four_does_not_count_where_the_expert_resolves_elsewhere() {
     let spans = [(label(II, "F"), 4), (label(V, "G"), 4), (label(I, "C"), 8)];
     let fixture = Fixture::new(&spans, "G", &["G", "C", "E"]);
     assert_eq!(fixture.credit_in(&six_four_reading(), 5), None);
+}
+
+#[test]
+fn a_cadential_six_four_does_not_count_where_it_has_resolved() {
+    let fixture = dominant_over_six_four().sounding_at(6..8, &["G", "B", "D"]);
+    assert_eq!(fixture.credit_in(&six_four_reading(), 5), Some(Credit::SixFour));
+    assert_eq!(fixture.credit_in(&six_four_reading(), 7), None);
 }
 
 #[test]

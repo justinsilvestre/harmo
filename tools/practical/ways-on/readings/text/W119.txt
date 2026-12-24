@@ -1,0 +1,26 @@
+W119: early-choral-monteverdi-claudio-madrigals-book-4-18, measure 39, time 155.625 (quarter notes from the start)
+judging point: time 163.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: III
+chord to judge: IV in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-18 around 155.625
+--- expert (main)
+m38       148.00   d: v [Am]
+m38       149.50   d: ii [Em]
+m38       150.00   d: v [Am]
+m38       151.00   d: IV [GM]
+m39       152.00   d: VII [CM]
+m39       155.00   d: III [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m38 148: A3 E4 A4 C5
+  m38 149.5: E3 E4 G4 B4
+  m38 150: A3 E4 A4 C5
+  m38 151: G3 G4 B4 D5
+  m39 152: C4 G4 C5 E5
+  m39 154: C4 G4 C5 E5
+  m39 155: F3 F4 A4 C5   <== the moment, at time 155.625, while these notes sound
+  m40 156: D3 F#4 A4 C5
+  m40 158: D3 G4 Bb4
+  m41 160: D3 G4 Bb4 D5
+  m41 162: G4 A4 [D3 D5]
+  m41 163: G4 [D3 G4 D5]   (last onset heard by the judging point)

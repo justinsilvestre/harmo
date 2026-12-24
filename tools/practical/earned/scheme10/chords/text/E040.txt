@@ -1,0 +1,27 @@
+E040: early-choral-monteverdi-claudio-madrigals-book-4-10, measure 31, time 120 (quarter notes from the start)
+judging point: time 128 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: v
+chord to judge: A m 64 (A minor triad, second inversion)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-10 around 120
+--- expert (main)
+m29       112.00   a: iv6 [Dm]
+m29       113.00   a: iv7 [Dmm7]
+m29       114.00   a: V [EM]
+m30       116.00   a: i [Am]
+m31       120.00   a: v [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m29 112: F3 F4 A4 D5
+  m29 113: D3 A4 C5 [A4]
+  m29 114: E3 E4 B4 [A4]
+  m29 115: G#4 [E3 E4 B4]
+  m30 116: A3 E4 A4
+  m31 120: E4 G4   <== the moment
+  m31 123: E4 G4
+  m31 123.5: E4 G4
+  m32 124: E4 G4
+  m32 125.5: E4 G4
+  m32 126: E4 G4
+  m32 126.5: E4 G4
+  m32 127: D4 E4 G4
+  m33 128: D4 E4 G4   (last onset heard by the judging point)

@@ -1,0 +1,71 @@
+Q066: piano-sonatas-mozart-wolfgang-amadeus-k311-1, measure 48, time 189.875 (quarter notes from the start)
+judging point: time 197.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: vi | D: vi
+key to judge: A (A major)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k311-1 around 189.875
+--- expert (main)
+m46       182.00   D: V65 [AMm7]
+m47       184.00   D: V2 [AMm7]
+m47       186.00   D: I6 [DM]
+m48       188.00   D: I [DM]
+m48       189.00   D: vi [Bm]
+--- expert (DT)
+m46       182.00   D: V65 [AMm7]
+m47       184.00   D: V2 [AMm7]
+m47       186.00   D: I6 [DM]
+m47       187.00   D: I [DM]
+m48       189.00   D: vi [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m46 182: D#5
+  m46 182.5: E5
+  m46 183: C#4 A4
+  m46 183.5: G5 [C#4 A4]
+  m47 184: A2 C#5 E5
+  m47 184.5: G2 [C#5 E5]
+  m47 185: G2 [C#5 E5]
+  m47 185.5: F#2 [C#5 E5]
+  m47 186: F#2 D5 F#5
+  m47 186.5: E2 [D5 F#5]
+  m47 187: E2
+  m47 187.5: D2
+  m48 188: D4 F#5
+  m48 188.25: D6 [D4]
+  m48 188.5: C#4 F#5
+  m48 188.75: D6 [C#4]
+  m48 189: C#4 F#5
+  m48 189.25: D6 [C#4]
+  m48 189.5: B3 F#5
+  m48 189.75: D6 [B3]   <== the moment, at time 189.875, while these notes sound
+  m48 190: B3 F#5
+  m48 190.25: D6 [B3]
+  m48 190.5: A3 F#5
+  m48 190.75: D6 [A3]
+  m48 191: A3 F#5
+  m48 191.25: D6 [A3]
+  m48 191.5: G#3 F#5
+  m48 191.75: D6 [G#3]
+  m49 192: G#2 G#3 E5
+  m49 192.25: D6 [G#2 G#3]
+  m49 192.5: E5 [G#2 G#3]
+  m49 192.75: D6 [G#2 G#3]
+  m49 193: E5 [G#2 G#3]
+  m49 193.25: D6 [G#2 G#3]
+  m49 193.5: E5 [G#2 G#3]
+  m49 193.75: D6 [G#2 G#3]
+  m49 194: A#2 A#3 E5
+  m49 194.25: C#6 [A#2 A#3]
+  m49 194.5: E5 [A#2 A#3]
+  m49 194.75: C#6 [A#2 A#3]
+  m49 195: E5 [A#2 A#3]
+  m49 195.25: C#6 [A#2 A#3]
+  m49 195.5: E5 [A#2 A#3]
+  m49 195.75: C#6 [A#2 A#3]
+  m50 196: B3 D5
+  m50 196.25: C#6 [B3]
+  m50 196.5: A3 D5
+  m50 196.75: C#6 [A3]
+  m50 197: A3 D5
+  m50 197.25: C#6 [A3]
+  m50 197.5: G3 D5
+  m50 197.75: C#6 [G3]   (last onset heard by the judging point)

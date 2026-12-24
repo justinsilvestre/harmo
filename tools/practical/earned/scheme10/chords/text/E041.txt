@@ -1,0 +1,58 @@
+E041: piano-sonatas-mozart-wolfgang-amadeus-k570-1, measure 71, time 211 (quarter notes from the start)
+judging point: time 219 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I6 | F: I6
+chord to judge: A m 64 (A minor triad, second inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k570-1 around 211
+--- expert (main)
+m69       204.00   F: I [FM]
+m70       207.00   F: IV6 [BbM]
+m70       208.00   F: I64 [FM]
+m70       209.00   F: IV [BbM]
+m71       210.00   F: I6 [FM]
+--- expert (DT)
+m69       204.00   F: I [FM]
+m69       206.50   F: V2/IV [FMm7]
+m70       207.00   F: IV6 [BbM]
+m70       208.00   F: I64 [FM]
+m70       209.00   F: IV [BbM]
+m71       210.00   F: I6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m68 203: C3 [G5]
+  m68 203.25: Bb3 [G5]
+  m68 203.5: E3 [G5]
+  m68 203.75: Bb3 [G5]
+  m69 204: F3 F5
+  m69 204.5: A3 [F5]
+  m69 205: C4
+  m69 205.5: F4
+  m69 206: E4
+  m69 206.5: Eb4
+  m70 207: D4 Bb5
+  m70 207.5: F4 [Bb5]
+  m70 208: C4 C6
+  m70 208.5: F4 [C6]
+  m70 209: Bb3 D6
+  m70 209.5: F4 [D6]
+  m71 210: A3 C6
+  m71 210.5: F4 [C6]
+  m71 211: E4 [C6]   <== the moment
+  m71 211.5: F4 D6
+  m71 211.75: C6 [F4]
+  m71 212: Bb3 Bb5
+  m71 212.25: A5 [Bb3]
+  m71 212.5: G4 G5
+  m71 212.75: F5 [G4]
+  m72 213: C4 A5
+  m72 213.5: A4 [A5]
+  m72 214: F4 [A5]
+  m72 214.5: A4 Bb5
+  m72 215: C4 G5
+  m72 215.5: Bb4 [G5]
+  m73 216: A4 F5
+  m73 216.5: F4 [F5]
+  m73 217: E4
+  m73 217.5: Eb4
+  m73 218: D4
+  m73 218.5: C#4
+  m74 219: D4 Bb4   (last onset heard by the judging point)

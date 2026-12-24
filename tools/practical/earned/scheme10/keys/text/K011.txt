@@ -1,0 +1,23 @@
+K011: quartets-haydn-franz-joseph-op20-no4-1, measure 216, time 646 (quarter notes from the start)
+judging point: time 654 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V65/V
+key to judge: D (D major)
+
+=== quartets-haydn-franz-joseph-op20-no4-1 around 646
+--- expert (main)
+m214      639.00   G: V43/vi [BMm7]
+m215      642.00   G: vi [Em]
+m215      643.00   G: V65/V [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m214 639: F#4 B4 D#5 A5
+  m214 641: B5 [F#4 B4 D#5]
+  m214 641.5: F#5 [F#4 B4 D#5]
+  m215 642: E4 E5 G5 [B4]
+  m215 643: C#4 A4 E5 G5
+  m215 644: C#4 A4 E5 G5
+  m216 645: C#4 A4 E5 G5   <== the moment, at time 646, while these notes sound
+  m217 648: D2 D3 D4
+  m217 649: D2 D3 D4
+  m217 650: D2 D3 D4
+  m218 651: D2 D3 D4
+  m219 654: A3 C#4 G4 [D2]   (last onset heard by the judging point)

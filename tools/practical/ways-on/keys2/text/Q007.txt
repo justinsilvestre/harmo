@@ -1,0 +1,44 @@
+Q007: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 260, time 1039.62 (quarter notes from the start)
+judging point: time 1047.62 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V
+key to judge: c (C minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 1039.62
+--- expert (main)
+m259     1032.00   f: i [Fm]
+m259     1034.00   f: viio64/iv [Ad]
+m260     1036.00   f: V43/V [GMm7]
+m260     1038.00   f: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m259 1032: F2 Ab5
+  m259 1032.5: F3 Ab4
+  m259 1033: C3 C5
+  m259 1033.5: F3 Ab4
+  m259 1034: Eb2 A5
+  m259 1034.5: Eb3 A4
+  m259 1035: C3 C5
+  m259 1035.5: Eb3 A4
+  m260 1036: D2 B5
+  m260 1036.5: D3 B4
+  m260 1037: G2 F5
+  m260 1037.5: D3 B4
+  m260 1038: C2 C6
+  m260 1038.5: C3 C5
+  m260 1039: G2 F5
+  m260 1039.5: C3 C5   <== the moment, at time 1039.62, while these notes sound
+  m261 1040: B1 D6
+  m261 1040.5: B2 D5
+  m261 1041: G2 F5
+  m261 1041.5: B2 D5
+  m261 1042: Bb1 E6
+  m261 1042.5: Bb2 E5
+  m261 1043: C2 G5
+  m261 1043.5: Bb2 E5
+  m262 1044: Ab1 F6
+  m262 1044.5: Ab2 F5
+  m262 1045: C2 Ab5
+  m262 1045.5: Ab2 F5
+  m262 1046: F1 D6
+  m262 1046.5: F2 F5
+  m262 1047: C2 Ab5
+  m262 1047.5: F2 F5   (last onset heard by the judging point)

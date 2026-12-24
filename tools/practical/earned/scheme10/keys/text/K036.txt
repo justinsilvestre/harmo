@@ -1,0 +1,76 @@
+K036: piano-sonatas-mozart-wolfgang-amadeus-k332-3, measure 159, time 474.5 (quarter notes from the start)
+judging point: time 482.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio7 | F: viio7/V
+key to judge: f (F minor)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k332-3 around 474.5
+--- expert (main)
+m156      466.50   F: I6 [FM]
+m157      468.00   F: ii65 [Gmm7]
+m157      469.50   F: I64 [FM]
+m158      471.00   F: iv6 [Bbm]
+m158      472.00   F: I64 [FM]
+m158      472.50   F: iv6 [Bbm]
+m158      473.50   F: I64 [FM]
+m159      474.00   F: viio7 [Edd7]
+--- expert (DT)
+m156      466.50   F: I6 [FM]
+m157      468.00   F: ii65 [Gmm7]
+m157      469.50   F: I64 [FM]
+m158      471.00   F: iv6 [Bbm]
+m158      472.00   F: I64 [FM]
+m158      472.50   F: iv6 [Bbm]
+m158      473.50   F: I64 [FM]
+m159      474.00   F: viio7/V [Bdd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m156 466.5: A3 F4
+  m156 466.75: F5 [A3]
+  m156 467: G3 E4
+  m156 467.25: F5 [G3]
+  m156 467.5: A3 F4
+  m156 467.75: F5 [A3]
+  m157 468: Bb3 G4
+  m157 468.25: F5 [Bb3]
+  m157 468.5: A3 F4
+  m157 468.75: F5 [A3]
+  m157 469: Bb3 G4
+  m157 469.25: F5 [Bb3]
+  m157 469.5: C4 A4
+  m157 469.75: F5 [C4]
+  m157 470: Bb3 G4
+  m157 470.25: F5 [Bb3]
+  m157 470.5: C4 A4
+  m157 470.75: F5 [C4]
+  m158 471: Db4 Bb4
+  m158 471.25: F5 [Db4]
+  m158 471.5: Bb4 [Db4]
+  m158 471.75: F5 [Db4]
+  m158 472: C4 A4
+  m158 472.25: F5 [C4]
+  m158 472.5: Db4 Bb4
+  m158 472.75: F5 [Db4]
+  m158 473: Bb4 [Db4]
+  m158 473.25: F5 [Db4]
+  m158 473.5: C4 A4
+  m158 473.75: F5 [C4]
+  m159 474: B3 Ab4
+  m159 474.25: F5 [B3]   <== the moment, at time 474.5, while these notes sound
+  m159 475.5: Bb3 G4
+  m159 475.75: E5 [Bb3]
+  m160 477: A3 F#4
+  m160 477.25: Eb5 [A3]
+  m160 478.5: Bb2
+  m160 478.75: Bb3
+  m160 479: D4
+  m160 479.25: G4
+  m160 479.5: Bb4
+  m160 479.75: D5
+  m161 480: C3 E3 Bb3 C5
+  m161 480.25: Bb4 [C3 E3 Bb3]
+  m161 480.5: A4 [C3 E3 Bb3]
+  m161 480.75: G4 [C3 E3 Bb3]
+  m161 481: F4 [C3 E3 Bb3]
+  m161 481.25: E4 [C3 E3 Bb3]
+  m161 481.5: F3 A3 F4
+  m161 482: C4
+  m161 482.5: C4   (last onset heard by the judging point)

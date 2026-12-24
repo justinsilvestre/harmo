@@ -1,0 +1,42 @@
+C040: openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied, measure 15, time 43.75 (quarter notes from the start)
+judging point: time 51.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: V2 in Eb (E-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied around 43.75
+--- expert (main)
+m13        36.00   Eb: I [EbM]
+m14        39.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m13 36: Eb2 Eb4 Bb5
+  m13 36.5: Bb2 [Eb2 Eb4 Bb5]
+  m13 37: G3
+  m13 37.5: Bb3
+  m13 38: Eb4 Bb4
+  m13 38.5: Bb4 [Bb4]
+  m14 39: Bb1 Bb2 F4 Bb5
+  m14 39.5: D3 [Bb1 F4 Bb5]
+  m14 40: Ab3 D4
+  m14 40.5: Bb3 [D4]
+  m14 41: Eb4 F4
+  m14 41.5: Bb4 [Eb4]
+  m15 42: Bb1 Bb2 F4 Bb5
+  m15 42.5: D3 [Bb1 F4 Bb5]
+  m15 43: Ab3 [F4]
+  m15 43.5: Bb3 [F4]   <== the moment, at time 43.75, while these notes sound
+  m15 44: F4 Bb4
+  m15 44.5: Bb4 [Bb4]
+  m16 45: Bb1 Bb2 F4 Bb5
+  m16 45.5: D3 [Bb1 F4 Bb5]
+  m16 46: Ab3 [F4]
+  m16 46.5: Bb3 G4
+  m16 47: F4
+  m16 47.5: Bb4 [F4]
+  m17 48: Eb2 Eb4 Bb5
+  m17 48.5: Bb2 [Eb2 Eb4 Bb5]
+  m17 49: G3 Eb4
+  m17 49.5: Bb3 [Eb4]
+  m17 50: Eb4 [Eb4]
+  m17 50.5: D4 Bb4
+  m18 51: F2 F3 C4 F5
+  m18 51.5: A3 [F2 C4 F5]   (last onset heard by the judging point)

@@ -1,0 +1,191 @@
+[
+ {
+  "name": "U027",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "D3 is the lowest note sounding, and the measure's bass is an arpeggio rising from D3; the A3 at 305 is only one of its inner steps, not the bass."
+ },
+ {
+  "name": "U028",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The unaccompanied F5-G5-F5-D5 is followed by E5 and C5 over a C major arpeggio, so it outlines G7 in C; nothing suggests a D minor seventh chord with F in the bass."
+ },
+ {
+  "name": "U029",
+  "verdict": "expert questionable",
+  "difference": "no seventh",
+  "confidence": "high",
+  "reason": "Only D#, F# and B (with G# and E# as ornaments) sound throughout the measure; the A arrives only at 1580 over the E bass, so V6 is exact and the expert's seventh is not there."
+ },
+ {
+  "name": "U030",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "The bass of the measure is F3, moving down to D3 and then C3; G is never in the bass, only in the arpeggio and upper voices."
+ },
+ {
+  "name": "U031",
+  "verdict": "another hearing",
+  "difference": "same chord, no inversion change",
+  "confidence": "medium",
+  "reason": "The bass runs up the scale Eb3-F3-G3-Ab3-Bb3 under one tonic chord, so Bb3 can be heard as a point in the run over a root-position I or as a brief 64."
+ },
+ {
+  "name": "U032",
+  "verdict": "wrong",
+  "difference": "another inversion, seventh missing",
+  "confidence": "high",
+  "reason": "The bass is A3, struck on the downbeat and again at 22, moving from G3 to B3, and C5 is plainly part of the chord; the C#4 is only a neighbour to D4."
+ },
+ {
+  "name": "U033",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F#2 with A#3 and E4 is dominant seventh harmony with G#4 held above, leading to B; there is no B, and the G# in the bass is only passing."
+ },
+ {
+  "name": "U034",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "medium",
+  "reason": "The D minor chord comes among G minor and B-flat chords and leads to Bb and later G minor; the C minor chord at 365 is passing, and a D minor ii with A natural does not belong to C minor."
+ },
+ {
+  "name": "U035",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "C4 is the lowest note on the main beats, struck again at 647, and it resolves down to B3; the D4 is an inner note of the broken chord."
+ },
+ {
+  "name": "U036",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "C, Eb and passing D sound over C3, with no Bb until 552.5, where it comes with E natural as C7. The expert's first inversion is also doubtful, as C3 is the bass, but the added seventh has no support."
+ },
+ {
+  "name": "U037",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "F3 is the top of the left hand's broken chord Bb2-D3-F3, whose bass is Bb2 throughout."
+ },
+ {
+  "name": "U038",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "The lone E5 is the melody rising A4-C5-E5 from the bass A2, which returns at 268; E is not a bass note."
+ },
+ {
+  "name": "U039",
+  "verdict": "wrong",
+  "difference": "another inversion, seventh added",
+  "confidence": "high",
+  "reason": "The bass of the measure is A3, struck at 293 and 295, leading to D3; E5 is only the lower of two melody notes in thirds."
+ },
+ {
+  "name": "U040",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "B2, F#4 and D5 sound with C#4, a suspension that resolves to B3; there is no A until 26.5, over another bass."
+ },
+ {
+  "name": "U041",
+  "verdict": "less usual",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "C, E and G make a plain C chord; the F5 at 370 is a passing note in the rising line C-D-E-F-G and moves up, as in the matching measures, though V7 to I would make sense."
+ },
+ {
+  "name": "U042",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The bass moves in octaves from D3 to F#3 and on to G#3 and A3, so F# really is the bass at the moment; it can be labelled V6 or taken as part of the V begun on D3."
+ },
+ {
+  "name": "U043",
+  "verdict": "expert questionable",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The lowest note of the measure is D2, struck at 598 under F#3 and C4, so a root-position dominant fits and the expert's first inversion does not."
+ },
+ {
+  "name": "U044",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "high",
+  "reason": "Only F#, A and C# sound, over the measure's bass F#2; there is no E, and A3 is only a note of the accompaniment figure."
+ },
+ {
+  "name": "U045",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The moment is an E in a scale in bare octaves rising from F; E is not in the tonic chord, and the C two beats earlier is only a step of the scale, not a 64 bass."
+ },
+ {
+  "name": "U046",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "C3 is the actual bass under F3, A3 and Eb4, approached from B2, so V43 is exact; the expert's V7 hears the F2 on either side as the governing bass."
+ },
+ {
+  "name": "U047",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "F2 is a sixteenth-note neighbour in the figure G2-A2-F2-G2, which returns at once to G; it is not a chord seventh in the bass."
+ },
+ {
+  "name": "U048",
+  "verdict": "expert questionable",
+  "difference": "no seventh",
+  "confidence": "medium",
+  "reason": "Only C#3, A3, E4 and E5 sound; the G4 comes only at 55, over D3, so V6 is exact and the expert's seventh is not in the chord."
+ },
+ {
+  "name": "U049",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Only Bb, D and F sound; the A5 comes afterwards over Eb as an ornament to Bb5."
+ },
+ {
+  "name": "U050",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "Ab2, Bb3, D4 and F resolve to an E-flat chord over G2, followed by F7 in B-flat; nothing establishes C minor."
+ },
+ {
+  "name": "U051",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Only D sounds, in octaves after a D major chord; the C# at 42 belongs to the following dominant chord with G and A."
+ },
+ {
+  "name": "U052",
+  "verdict": "wrong",
+  "difference": "another inversion, seventh missing",
+  "confidence": "high",
+  "reason": "F#3 is the bass, struck at 214 and 215 and moving to F3; A3 is the middle of the broken chord F#3-A3-C4, which includes the seventh C."
+ },
+ {
+  "name": "U053",
+  "verdict": "less usual",
+  "difference": "seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "E3 falls on a beat under C4, but it is a passing note in the bass line F3-E3-D3-C3-B2 through the F chord, so most would keep IV."
+ }
+]

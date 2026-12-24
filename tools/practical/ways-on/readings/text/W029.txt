@@ -1,0 +1,51 @@
+W029: openscore-liedercorpus-schumann-clara-6-lieder-op-23-4-auf-einem-grunen-hugel, measure 11, time 21.375 (quarter notes from the start)
+judging point: time 29.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V65
+chord to judge: V65 in A (A major), as a Roman numeral
+
+=== openscore-liedercorpus-schumann-clara-6-lieder-op-23-4-auf-einem-grunen-hugel around 21.375
+--- expert (main)
+m7         13.50   a: iv6 [Dm]
+m7         14.00   a: viio7 [G#dd7]
+m8         14.50   a: VI6 [FM]
+m8         15.00   a: V7 [EMm7]
+m8         15.50   a: iv6 [Dm]
+m8         16.00   a: viio7 [G#dd7]
+m9         16.50   a: VI6 [FM]
+m10        18.50   a: V2/V [BMm7]
+m11        20.50   a: V65 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 13.5: F3 A4 [D4]
+  m7 13.75: A4 [F3 D4 A4]
+  m7 14: G#3 F4 B4
+  m8 14.5: A3 C5 [F4]
+  m8 14.75: C5 [A3 F4 C5]
+  m8 15: E3 D4 G#4
+  m8 15.25: G#4 [E3 D4 G#4]
+  m8 15.5: F3 A4 [D4]
+  m8 16: G#3 D4 F4 B4
+  m9 16.5: A3 C4 C5 [F4]
+  m9 17: E5 [A3 C4 F4 C5]
+  m9 17.5: E4 G5 [A3 C4 C5]
+  m9 18: F4 F5 [A3 C4 C5]
+  m9 18.25: E5 [A3 C4 F4 C5]
+  m10 18.5: A3 B3 F#4 B4 E5
+  m10 19: D#5 [A3 B3 F#4 B4]
+  m10 20: A3 F#4 B4 D#5
+  m11 20.5: G#3 E4 B4 E5
+  m11 21: G#3 D4 E4 B4   <== the moment, at time 21.375, while these notes sound
+  m11 21.5: A3 C4 C5
+  m11 22: E3 Bb3 C4 G#4
+  m12 23: F3 A3 C4 A4
+  m12 24: E3 A3 C4 A4
+  m13 24.5: D3 B3 F4 G#4 F5
+  m13 25: C3 C4 E4 A4 [F5]
+  m13 25.1667: E5 [C3 C4 E4 A4]
+  m13 25.25: D3 F4 A4 B4 [E5]
+  m13 25.3333: D5 [D3 F4 A4 B4 E5]
+  m13 25.5: E3 E4 A4 C5
+  m13 26: E3 D4 E4 G#4
+  m14 26.5: A2 C4 E4 A4
+  m14 28: C5 E5
+  m15 28.5: A4 C5
+  m15 29.25: E4 B4   (last onset heard by the judging point)

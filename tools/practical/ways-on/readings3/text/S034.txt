@@ -1,0 +1,52 @@
+S034: quartets-beethoven-ludwig-van-op130-3, measure 2, time 6.375 (quarter notes from the start)
+judging point: time 14.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: viio6
+chord to judge: viio6/vi in Db (D-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-3 around 6.375
+--- expert (main)
+m1          0.00   Db: viio6 [Cd]
+m2          4.00   Db: vi6 [Bbm]
+m2          5.00   Db: viio6 [Cd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Bb4
+  m1 1: C4 Eb4 [Bb4]
+  m1 2: Bbb4 [C4 Eb4]
+  m1 3: Eb4 Gb4
+  m1 3.75: Db4 F4
+  m1 3.875: C4 Eb4
+  m2 4: Db4 F4 Bb4
+  m2 5: C2 Eb3 Bb4 Bb5
+  m2 6: A4 A5 [C2 Eb3]   <== the moment, at time 6.375, while these notes sound
+  m2 7: Eb2 Gb3
+  m2 7.5: Ab4 Ab5 [Eb2 Gb3]
+  m2 7.75: Db2 F3 [Ab4 Ab5]
+  m2 7.875: C2 Eb3 [Ab4 Ab5]
+  m3 8: Db2 Db3 [Ab4 Ab5]
+  m3 8.25: Bb2 [Db3 Ab4 Ab5]
+  m3 8.5: Ab2 [Db3 Ab4 Ab5]
+  m3 8.75: F2 [Db3 Ab4 Ab5]
+  m3 9: Db2 F3 [Ab4 Ab5]
+  m3 9.25: Bb2 [F3 Ab4 Ab5]
+  m3 9.5: Ab2 [F3 Ab4 Ab5]
+  m3 9.75: F2 Eb3 [Ab4 Ab5]
+  m3 9.875: Db3 [F2 Ab4 Ab5]
+  m3 10: C2 Eb3 [Ab4 Ab5]
+  m3 10.25: Bb2 [Eb3 Ab4 Ab5]
+  m3 10.5: Ab2 F3 Ab5 [Ab4]
+  m3 10.75: Db2 [F3 Ab4 Ab5]
+  m3 11: Eb2 Gb3 [Ab4 Ab5]
+  m3 11.25: Bb2 Gb5 [Gb3 Ab4]
+  m3 11.5: Ab2 [Ab4 Gb5]
+  m3 11.75: Eb2 C5 [Ab4]
+  m4 12: Db2 F3 Db5 [Ab4]
+  m4 12.25: Bb2 [F3 Ab4 Db5]
+  m4 12.5: Ab2 [F3 Ab4 Db5]
+  m4 12.75: F2 [F3 Ab4 Db5]
+  m4 13: F2 Ab3 [Ab4 Db5]
+  m4 13.25: Eb3 [Ab3 Ab4 Db5]
+  m4 13.5: Db3 [Ab3 Ab4 Db5]
+  m4 13.75: Ab2 Gb3 [Ab4 Db5]
+  m4 13.875: F3 [Ab2 Ab4 Db5]
+  m4 14: Gb2 Bb3 Ab4 C5
+  m4 14.25: Gb3 Gb4 Bb4 [Bb3]   (last onset heard by the judging point)

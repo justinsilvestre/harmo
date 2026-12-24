@@ -1,0 +1,74 @@
+E023: quartets-beethoven-ludwig-van-op074-1, measure 227, time 905.75 (quarter notes from the start)
+judging point: time 913.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio43
+chord to judge: viio43/V in ab (A-flat minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op074-1 around 905.75
+--- expert (main)
+m226      900.00   Eb: viio43 [Ddd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m225 897.75: F4
+  m225 898: Ab2 F4
+  m225 898.25: Ab4 [Ab2]
+  m225 898.5: Cb5 [Ab2]
+  m225 898.75: D5 [Ab2]
+  m225 899: D3 F5
+  m225 899.25: D5 [D3]
+  m225 899.5: Cb5 [D3]
+  m225 899.75: Ab4 [D3]
+  m226 900: F3 D4
+  m226 900.25: Ab4 [F3]
+  m226 900.5: Cb5 [F3]
+  m226 900.75: D5 [F3]
+  m226 901: Ab3 F5
+  m226 901.25: D5 [Ab3]
+  m226 901.5: Cb5 [Ab3]
+  m226 901.75: Ab4 [Ab3]
+  m226 902: Cb4 D4
+  m226 902.25: Cb5 [Cb4]
+  m226 902.5: Ab5 [Cb4]
+  m226 902.75: Cb5 [Cb4]
+  m226 903: D4 Ab5
+  m226 903.25: Cb5 [D4]
+  m226 903.5: D4 [D4]
+  m226 903.75: Cb5 [D4]
+  m227 904: D4 F4
+  m227 904.25: Cb5 [F4]
+  m227 904.5: Ab5 [F4]
+  m227 904.75: Cb5 [F4]
+  m227 905: Ab4 Ab5
+  m227 905.25: Cb5 [Ab4]
+  m227 905.5: D4 [Ab4]
+  m227 905.75: Cb5 [Ab4]   <== the moment
+  m227 906: D4 Cb5
+  m227 906.25: Cb5 [Cb5]
+  m227 906.5: Ab5 [Cb5]
+  m227 906.75: Cb5 [Cb5]
+  m227 907: D5 Ab5
+  m227 907.25: Cb5 [D5]
+  m227 907.5: D4 [D5]
+  m227 907.75: Cb5 [D5]
+  m228 908: D4 F5
+  m228 908.25: Cb5 [F5]
+  m228 908.5: Ab5 [F5]
+  m228 908.75: Cb5 [F5]
+  m228 909: Ab5
+  m228 909.25: Cb5 [Ab5]
+  m228 909.5: D4 [Ab5]
+  m228 909.75: Cb5 [Ab5]
+  m228 910: D4 Cb6
+  m228 910.25: Cb5 [Cb6]
+  m228 910.5: Ab5 [Cb6]
+  m228 910.75: Cb5 [Cb6]
+  m228 911: F3 Ab3 Ab5
+  m228 911.25: Cb5 [F3 Ab3]
+  m228 911.5: D4 [F3 Ab3]
+  m228 911.75: Cb5 [F3 Ab3]
+  m229 912: G2 G3 Bb3 E4 Db5
+  m229 912.25: Db5 [G2 G3 Bb3 E4 Db5]
+  m229 912.5: Bb5 [G2 G3 Bb3 E4 Db5]
+  m229 912.75: Db5 [G2 G3 Bb3 E4 Db5]
+  m229 913: Bb5
+  m229 913.25: Db5
+  m229 913.5: E4
+  m229 913.75: Db5   (last onset heard by the judging point)

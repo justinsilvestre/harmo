@@ -1,0 +1,32 @@
+J021: openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-2-the-jungle-flower, measure 51, time 152.875 (quarter notes from the start)
+judging point: time 160.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: vi65
+key to judge: f (F minor)
+
+=== openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-2-the-jungle-flower around 152.875
+--- expert (main)
+m49       146.00   f: viø65 [Ddm7]
+m50       147.00   Ab: V [EbM]
+m50       149.00   Ab: vi65 [Fmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m49 145.5: G2 E3 G3 C4 G4 [C2 E4 G4]
+  m49 146: F2 D4 F4 Ab4
+  m49 146.5: C3 D3 F4 Ab4 [F2 Ab4]
+  m50 147: Eb2 G4 Bb4 Eb5
+  m50 147.5: Bb2 G3 Bb3 Eb4 [Eb2 G4 Bb4 Eb5]
+  m50 148.5: Bb2 G3 Bb3 Eb4 Bb4 [Eb2 G4 Bb4]
+  m50 149: Ab2 F4 Ab4 C5
+  m50 149.5: Eb3 F3 Ab4 C5 [Ab2 C5]
+  m51 150: Eb2 Bb4 Eb5
+  m51 150.5: Bb2 G3 Eb4 G4 [Eb2 Bb4 Eb5]
+  m51 151.5: Bb2 G3 Eb4 G4 [Eb2 Bb4 Eb5]
+  m51 152: Ab2 Ab4 C5 [Eb5]
+  m51 152.5: Eb3 F3 C5 Eb5 [Ab2 Eb5]   <== the moment, at time 152.875, while these notes sound
+  m52 153: Eb2 Bb4 Eb5 [Eb5]
+  m52 153.5: Bb2 G3 Eb4 G4 [Eb2 Bb4 Eb5]
+  m52 154.5: Bb2 G3 Eb4 G4 [Eb2 Bb4 Eb5]
+  m52 155: Ab2 [Bb4 Eb5]
+  m52 155.5: Bb2 G3 Eb4 G4 [Ab2 Bb4 Eb5]
+  m54 159: E2 Bb4 Db5
+  m54 159.5: C3 G3 E4 G4 [E2 Bb4 Db5]
+  m54 160.5: C3 G3 E4 G4 [E2 Bb4 Db5]   (last onset heard by the judging point)

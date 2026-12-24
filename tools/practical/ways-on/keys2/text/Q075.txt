@@ -1,0 +1,78 @@
+Q075: piano-sonatas-beethoven-ludwig-van-op031-no1-1, measure 248, time 496.125 (quarter notes from the start)
+judging point: time 504.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: viio43/V
+key to judge: b (B minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no1-1 around 496.125
+--- expert (main)
+m245      488.25   G: V65 [DMm7]
+m246      490.25   G: I [GM]
+m246      491.25   b: viio43/V [E#dd7]
+m247      492.25   b: V65 [F#Mm7]
+m248      494.25   b: i [Bm]
+m248      495.25   d: viio43/V [G#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m245 488.25: F#3 A3 [D3]
+  m245 488.5: D4 [D3]
+  m245 488.75: E3 F#3 A3
+  m245 489: D3 D4
+  m245 489.25: C3 F#3 A3
+  m245 489.5: B2 D4
+  m245 489.75: C3 F#3 A3
+  m245 490: A2 D4
+  m246 490.25: G2 G3 B3
+  m246 490.5: D4 [G2]
+  m246 490.75: B2 G3 B3
+  m246 491: D4 [B2]
+  m246 491.25: G#3 D4 [B2]
+  m246 491.5: E#4 [B2]
+  m246 491.75: B2 G#3 D4
+  m246 492: E#4 [B2]
+  m247 492.25: A#2 C#4 E4
+  m247 492.5: F#4 [A#2]
+  m247 492.75: C#3 C#4 E4
+  m247 493: B2 F#4
+  m247 493.25: A#2 C#4 E4
+  m247 493.5: B2 F#4
+  m247 493.75: C#3 C#4 E4
+  m247 494: A#2 F#4
+  m248 494.25: B2 B3 D4
+  m248 494.5: F#4 [B2]
+  m248 494.75: D3 B3 D4
+  m248 495: F#4 [D3]
+  m248 495.25: B3 F4 [D3]
+  m248 495.5: G#4 [D3]
+  m248 495.75: D3 B3 F4
+  m248 496: G#4 [D3]   <== the moment, at time 496.125, while these notes sound
+  m249 496.25: C#3 E4 G4
+  m249 496.5: A4 [C#3]
+  m249 496.75: E3 E4 G4
+  m249 497: D3 A4
+  m249 497.25: C#3 E4 G4
+  m249 497.5: D3 A4
+  m249 497.75: E3 E4 G4
+  m249 498: C#3 A4
+  m250 498.25: D3 D4 F4
+  m250 498.5: A4 [D3]
+  m250 498.75: F3 D4 F4
+  m250 499: A4 [F3]
+  m250 499.25: D4 F4 [F3]
+  m250 499.5: A4 [F3]
+  m250 499.75: F3 D4 F4
+  m250 500: A4 [F3]
+  m251 500.25: F3 D4
+  m251 500.5: B4 [F3]
+  m251 500.75: G2 G4
+  m251 501: B4 [G2]
+  m251 501.25: E4 [G2]
+  m251 501.5: C5 [G2]
+  m251 501.75: E3 G4
+  m251 502: C5 [E3]
+  m252 502.25: E3 C#4
+  m252 502.5: A#4 [E3]
+  m252 502.75: F#2 F#4
+  m252 503: A#4 [F#2]
+  m252 503.25: D4 [F#2]
+  m252 503.5: B4 [F#2]
+  m252 503.75: D3 F#4
+  m252 504: B4 [D3]   (last onset heard by the judging point)

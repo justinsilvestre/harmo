@@ -1,0 +1,22 @@
+E032: early-choral-monteverdi-claudio-madrigals-book-4-06, measure 65, time 258 (quarter notes from the start)
+judging point: time 266 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: iv6
+chord to judge: iii6 in F (F major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-06 around 258
+--- expert (main)
+m64       252.00   Bb: vi [Gm]
+m65       256.00   Bb: V7/V [CMm7]
+m65       258.00   e: iv6 [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m64 252: G3 Bb3 D4 G4 Bb4
+  m64 254: G3 Bb3 D4 G4 Bb4
+  m64 255: G3 Bb3 D4 G4 Bb4
+  m65 256: C3 G3 C4 G4 Bb4
+  m65 258: A3 E4 A4 [C3 C4]   <== the moment
+  m66 260: B2 D4 F#4 A4
+  m66 262: B2 B3 D4 G4
+  m66 262.75: C4 [B2 D4 G4]
+  m66 263: D4 A4 [B2 D4 G4]
+  m67 264: D3 A3 D4 G4 A4
+  m67 266: F#4 [D3 A3 D4 A4]   (last onset heard by the judging point)

@@ -1,0 +1,24 @@
+R045: early-choral-bach-johann-sebastian-chorales-253, measure 1a, time 1 (quarter notes from the start)
+judging point: time 9 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: i64
+chord to judge: V in g (G minor), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-253 around 1
+--- expert (main)
+m0          0.00   g: V/V [AM]
+m1a         1.00   g: i64 [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: A3 C#4 E4 A4
+  m1a 1: D3 D4 F#4 Bb4   <== the moment
+  m1a 1.5: G4 [D3 D4 Bb4]
+  m1a 2: D4 A4 [G4]
+  m1a 2.5: C4 F#4 [D4 A4]
+  m2 3: Bb3 D4 G4
+  m2 3.5: A4 [Bb3 D4 G4]
+  m2 4: A3 D4 Bb4 D5
+  m2 4.5: G3 [D4 Bb4 D5]
+  m3 5: F#3 D4 A4 D5
+  m3 5.5: C5 [F#3 D4 A4]
+  m3 6: G3 D4 Bb4 [A4]
+  m3 6.5: G4 [G3 D4 Bb4]
+  m3 7: D3 D4 F#4 A4   (last onset heard by the judging point)

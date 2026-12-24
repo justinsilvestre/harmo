@@ -1,0 +1,26 @@
+C010: quartets-beethoven-ludwig-van-op131-7, measure 51, time 207 (quarter notes from the start)
+judging point: time 215 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c#: i64
+chord to judge: A M (A major triad, root position)
+
+=== quartets-beethoven-ludwig-van-op131-7 around 207
+--- expert (main)
+m50       200.00   c#: V7 [G#Mm7]
+m51       204.00   c#: i64 [C#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m49 199.5: G#3 C#4 E4 E5
+  m50 200: G#3 D#4 F#4 D#5
+  m50 201.5: G#3 D#4 F#4 C#5
+  m50 202: G#3 D#4 F#4 D#5
+  m50 203.5: G#3 D#4 F#4 B#4
+  m51 204: G#3 C#4 E4 C#5
+  m51 206: A3   <== the moment, at time 207, while these notes sound
+  m51 207.5: G#3
+  m52 208: F#3 C#4 G#4
+  m52 209.5: E3 [C#4 G#4]
+  m52 210: F#3 A4 [C#4]
+  m52 211.5: E3 G#4
+  m53 212: D#3 F#4 B4
+  m53 213.5: C#3 E3 [B4]
+  m53 214: B2 D#3 C#5
+  m53 215: B4   (last onset heard by the judging point)

@@ -1,0 +1,67 @@
+Q023: quartets-beethoven-ludwig-van-op018-no2-4, measure 177, time 352.5 (quarter notes from the start)
+judging point: time 360.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7
+key to judge: d (D minor)
+
+=== quartets-beethoven-ludwig-van-op018-no2-4 around 352.5
+--- expert (main)
+m174      346.00   c: V [GM]
+m175      348.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m173 344.5: A#4 [G2]
+  m173 344.75: B4 [G2]
+  m173 345: B3 D4 D5
+  m173 345.25: B4 [B3 D4]
+  m173 345.5: A#4 [B3 D4]
+  m173 345.75: B4 [B3 D4]
+  m174 346: D5
+  m174 346.25: B4
+  m174 346.5: A#4
+  m174 346.75: B4
+  m174 347: D5
+  m174 347.25: B4
+  m174 347.5: A#4
+  m174 347.75: B4
+  m175 348: G2 F5
+  m175 348.25: D5 [G2]
+  m175 348.5: C#5 [G2]
+  m175 348.75: D5 [G2]
+  m175 349: D4 F4 F5
+  m175 349.25: D5 [D4 F4]
+  m175 349.5: C#5 [D4 F4]
+  m175 349.75: D5 [D4 F4]
+  m176 350: F5
+  m176 350.25: D5
+  m176 350.5: C#5
+  m176 350.75: D5
+  m176 351: F5
+  m176 351.25: D5
+  m176 351.5: C#5
+  m176 351.75: D5
+  m177 352: A5
+  m177 352.25: F5
+  m177 352.5: E5   <== the moment
+  m177 352.75: F5
+  m177 353: A5
+  m177 353.25: G5
+  m177 353.5: F5
+  m177 353.75: E5
+  m178 354: D5
+  m178 354.25: C5
+  m178 354.5: B4
+  m178 354.75: A4
+  m178 355: G4
+  m178 355.25: F#4
+  m178 355.5: E4
+  m178 355.75: D4
+  m179 356: C2 E3 G3 C4
+  m179 356.5: C3 E3 G3 [C4]
+  m179 357: C3 E3 G3 C4
+  m179 357.5: C3 E3 G3 [C4]
+  m180 358: C3 E3 G3 E4
+  m180 358.5: C3 E3 G3 [E4]
+  m180 359: C3 E3 G3 [E4]
+  m180 359.5: C3 E3 G3 D4
+  m180 359.75: C4 [C3 E3 G3]
+  m181 360: C3 F3 G3 B3
+  m181 360.5: C3 F3 G3 C4   (last onset heard by the judging point)

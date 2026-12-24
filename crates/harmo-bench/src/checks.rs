@@ -29,35 +29,35 @@ pub struct Check {
     pub columns: &'static [&'static str],
     pub better: Better,
     pub role: Role,
-    /// Whether a rise is excused where the readings of the column's layer are earned (`poor_weight`).
+    /// Whether a rise is excused where the readings of the column's layer are earned (`doubtful_weight`).
     pub is_earnable: bool,
 }
 
 const LAYERS: &[&str] = &["whole", "key", "chord"];
 
-/// What a poor reading, key or chord offered (against a tendency or unexplained) costs, in acceptable ones offered
-/// (right, written differently or defensible), for each way of judging them: a change may raise the poor ones per
+/// What a doubtful reading, key or chord offered (against a tendency or unexplained) costs, in acceptable ones offered
+/// (right, written differently or defensible), for each way of judging them: a change may raise the doubtful ones per
 /// moment where it adds at least this many acceptable ones for each. Each is measured from a blind sample of what is
-/// offered after the first on `tune` (`tools/practical/earned/`: whole readings, `keys2/`, `chords/`), counting one
+/// offered after the first on `tune` under verdict scheme 10 (`tools/practical/earned/scheme10/`), counting one
 /// judged plausible as +1, wrong as -1 and less usual or doubtful as 0, as the number of acceptable ones whose worth
-/// makes up for one poor one, and is the upper end of its 95% interval rounded up to a tenth, and no less than zero
-/// (docs/measures.md, "Keeping a change"). Keys and chords judged alone, in figures 2 and 2b, take the weight of the
-/// keys and chords offered by layer. The wording of `EARNED` and `LAYER_EARNED` in `report_headline.rs` gives them.
-pub fn poor_weight(layer: Layer) -> f64 {
+/// makes up for one doubtful one, and is the upper end of its 95% interval rounded up to a tenth, and no less than zero
+/// (docs/measures.md, "Keeping a change"). Nothing is returned where the interval has no upper end, since the
+/// acceptable ones aren't shown to be worth more than nothing: then no number of them makes up for a doubtful one. Keys and
+/// chords judged alone, in figures 2 and 2b, take the weight of the keys and chords offered by layer. The wording of
+/// `EARNED` and `LAYER_EARNED` in `report/headline.rs` gives them.
+pub fn doubtful_weight(layer: Layer) -> Option<f64> {
     match layer {
-        Layer::Whole => WHOLE_WEIGHT,
-        Layer::Key => KEY_WEIGHT,
-        Layer::Chord => CHORD_WEIGHT,
+        Layer::Whole => Some(WHOLE_WEIGHT),
+        Layer::Key => Some(KEY_WEIGHT),
+        // Chords: 6.83 (95% interval 2.96 to infinity).
+        Layer::Chord => None,
     }
 }
 
-/// Whole readings: 0.22 (95% interval -0.38 to 0.83).
-const WHOLE_WEIGHT: f64 = 0.9;
-/// Keys: -0.38 (-0.99 to 0.11), measured under verdict scheme 4. The poor keys offered are still judged plausible
-/// more often than wrong, but less than half as often as the acceptable ones.
-const KEY_WEIGHT: f64 = 0.2;
-/// Chords: -0.05 (-0.85 to 0.73).
-const CHORD_WEIGHT: f64 = 0.8;
+/// Whole readings: 3.17 (95% interval 1.63 to 13.76).
+const WHOLE_WEIGHT: f64 = 13.8;
+/// Keys: 0.61 (0.14 to 1.20).
+const KEY_WEIGHT: f64 = 1.2;
 
 pub const CHECKS: [Check; 6] = [
     Check {
@@ -69,8 +69,8 @@ pub const CHECKS: [Check; 6] = [
         is_earnable: false,
     },
     Check {
-        id: "poor readings offered per moment",
-        figure: Figure::PoorPerMoment,
+        id: "doubtful readings offered per moment",
+        figure: Figure::DoubtfulPerMoment,
         columns: LAYERS,
         better: Better::Lower,
         role: Role::Improves,
@@ -93,8 +93,8 @@ pub const CHECKS: [Check; 6] = [
         is_earnable: false,
     },
     Check {
-        id: "poor layer offers per moment",
-        figure: Figure::LayerPoor,
+        id: "doubtful layer offers per moment",
+        figure: Figure::LayerDoubtful,
         columns: &["key", "chord"],
         better: Better::Lower,
         role: Role::Improves,
@@ -125,8 +125,8 @@ pub const ORDER_CHECKS: [Check; 2] = [
         is_earnable: false,
     },
     Check {
-        id: "expected poor before the first acceptable",
-        figure: Figure::PoorBeforeAcceptable,
+        id: "expected doubtful before the first acceptable",
+        figure: Figure::DoubtfulBeforeAcceptable,
         columns: LAYERS,
         better: Better::Lower,
         role: Role::Order,
@@ -144,7 +144,7 @@ pub enum Verdict {
     Better,
     /// The interval does not lie wholly on either side of zero.
     Unchanged,
-    /// A rise in poor readings wholly above zero, excused because the layer's readings are earned.
+    /// A rise in doubtful readings wholly above zero, excused because the layer's readings are earned.
     Earned,
     /// The interval lies wholly on the worse side, and the change is not excused.
     Fails,

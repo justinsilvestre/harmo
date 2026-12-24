@@ -1,0 +1,17 @@
+K101: textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23c, measure 4, time 15.75 (quarter notes from the start)
+judging point: time 23.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V/i
+key to judge: c (C minor)
+
+=== textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23c around 15.75
+--- expert (main)
+m3          8.00   C: III/i [EbM]
+m3         10.00   C: VI/i [AbM]
+m4         12.00   C: iiø43/i [Ddm7]
+m4         14.00   C: V/i [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m3 8: Eb4 G4 Bb4
+  m3 10: Ab3 Eb4 Ab4 C5
+  m4 12: Ab3 D4 F4 C5
+  m4 14: G3 D4 G4 B4   <== the moment, at time 15.75, while these notes sound
+  m5 16: C4 Eb4 G4 C5   (last onset heard by the judging point)

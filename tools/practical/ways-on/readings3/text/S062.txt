@@ -1,0 +1,81 @@
+S062: variations-and-grounds-beethoven-ludwig-van-woo-65, measure 305, time 601.5 (quarter notes from the start)
+judging point: time 609.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7 | D: V7
+chord to judge: IV in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-65 around 601.5
+--- expert (main)
+m302      594.00   D: V65 [AMm7]
+m303      596.00   D: I [DM]
+m304      598.00   D: V [AM]
+m305      600.00   D: V7 [AMm7]
+--- expert (B)
+m302      594.00   D: V65 [AMm7]
+m303      596.00   D: I [DM]
+m304      598.00   D: V [AM]
+m305      600.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m301 593.5: D2 D3 A4
+  m302 594: F#4 [D2 D3]
+  m302 594.167: E4 [D2 D3]
+  m302 594.333: G4 [D2 D3]
+  m302 594.5: C#2 C#3 A3
+  m302 595: F#5 [C#2 C#3]
+  m302 595.167: E5 [C#2 C#3]
+  m302 595.333: G5 [C#2 C#3]
+  m302 595.5: A2 A3 A4
+  m303 596: G5 [A2 A3]
+  m303 596.167: F#5 [A2 A3]
+  m303 596.333: A5 [A2 A3]
+  m303 596.5: D2 D3 D5
+  m303 597: G4 [D2 D3]
+  m303 597.167: F#4 [D2 D3]
+  m303 597.333: A4 [D2 D3]
+  m303 597.5: F#2 F#3 D4
+  m304 598: D4 [F#2 F#3]
+  m304 598.167: C#4 [F#2 F#3]
+  m304 598.333: E4 [F#2 F#3]
+  m304 598.5: A2 A3
+  m304 598.667: E3 [A2]
+  m304 598.833: C#3 [A2]
+  m304 599: A1
+  m305 600: C#4
+  m305 600.25: E4
+  m305 600.5: A1 A2 A3
+  m305 600.75: C#4 [A1 A2]
+  m305 601: E4 [A1 A2]
+  m305 601.25: C#4 [A1 A2]
+  m305 601.5: G2 G3 B4   <== the moment
+  m305 601.75: A4 [G2 G3]
+  m306 602: D5 [G2 G3]
+  m306 602.25: F#5 [G2 G3]
+  m306 602.5: F#2 F#3 A4
+  m306 602.75: D5 [F#2 F#3]
+  m306 603: F#5 [F#2 F#3]
+  m306 603.25: D5 [F#2 F#3]
+  m306 603.5: A1 A2 B5
+  m306 603.75: A5 [A1 A2]
+  m307 604: G4 [A1 A2]
+  m307 604.25: E4 [A1 A2]
+  m307 604.5: C#2 C#3 C#4
+  m307 604.75: A3 [C#2 C#3]
+  m307 605: G4 [C#2 C#3]
+  m307 605.25: E4 [C#2 C#3]
+  m307 605.5: A1 A2 B4
+  m307 605.75: A4 [A1 A2]
+  m308 606: D6 [A1 A2]
+  m308 606.25: A5 [A1 A2]
+  m308 606.5: D2 D3 F#5
+  m308 606.75: D5 [D2 D3]
+  m308 607: A5 [D2 D3]
+  m308 607.25: F#5 [D2 D3]
+  m308 607.5: A1 A2 E6
+  m308 607.75: D6 [A1 A2]
+  m309 608: F#5 [A1 A2]
+  m309 608.167: E5 [A1 A2]
+  m309 608.333: G5 [A1 A2]
+  m309 608.5: E2 E3 C#5
+  m309 609: F#4 [E2 E3]
+  m309 609.167: E4 [E2 E3]
+  m309 609.333: G4 [E2 E3]
+  m309 609.5: G2 G3 C#4   (last onset heard by the judging point)

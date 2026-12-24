@@ -1,0 +1,46 @@
+K032: quartets-beethoven-ludwig-van-op059-no3-2, measure 165, time 494.25 (quarter notes from the start)
+judging point: time 502.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+key to judge: C (C major)
+
+=== quartets-beethoven-ludwig-van-op059-no3-2 around 494.25
+--- expert (main)
+m163      487.50   a: viio43 [G#dd7]
+m163      488.50   a: viio65 [G#dd7]
+m164      489.00   a: i6 [Am]
+m164      489.50   a: VI [FM]
+m164      490.50   a: iv7 [Dmm7]
+m164      491.50   a: V7 [EMm7]
+m165      492.00   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m163 486.5: G#3 [F3 B4 G#5]
+  m163 487: E3 A3 C5
+  m163 487.5: D3 B3 D5
+  m163 488: C3 C4 E5
+  m163 488.5: B2 D4 G#4 F5
+  m164 489: C3 C4 A4 E5
+  m164 489.5: A3 C5 A5
+  m164 490: F2 F3 A4 [A5]
+  m164 490.5: D2 C5 [F3 A5]
+  m164 491: F4 A5 [D2 C5]
+  m164 491.5: E2 E3 D4 B4 G#5
+  m165 492: A2 E3 C4 A4 A5
+  m165 492.5: G2 [E3 C4 A4 A5]
+  m165 493: E2
+  m165 493.5: G2
+  m165 494: F2   <== the moment, at time 494.25, while these notes sound
+  m165 494.5: D2 B3
+  m166 495: C2 C4
+  m166 496: C4 E4 C5 [C4]
+  m166 496.5: Bb3 E4 G5 [C4]
+  m166 497: A3 F4 A5 [C4]
+  m166 497.5: E3 G4 Bb5 [C4]
+  m167 498: E3 G4 Bb5 [C4]
+  m167 498.5: F3 F4 A5 [C4]
+  m167 499: F3 C4 F4 A5
+  m167 499.5: G3 C#4 E4 A5
+  m167 500: F3 D4 F4 [A5]
+  m167 500.5: C#3 E4 G4 [A5]
+  m168 501: C#3 E4 G4 A5
+  m168 501.5: D3 D4 F4 [A5]
+  m168 502: D3 D4 F4 A5   (last onset heard by the judging point)

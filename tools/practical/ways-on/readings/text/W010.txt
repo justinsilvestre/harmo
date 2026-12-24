@@ -1,0 +1,32 @@
+W010: early-choral-monteverdi-claudio-madrigals-book-4-03, measure 19, time 72.25 (quarter notes from the start)
+judging point: time 80.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+chord to judge: ii in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-03 around 72.25
+--- expert (main)
+m17        64.50   d: VII6 [CM]
+m17        66.00   d: III6 [FM]
+m17        67.00   d: i6 [Dm]
+m18        68.00   d: viio6 [C#d]
+m18        70.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m17 64.5: E3 G3 C4
+  m17 65: E3 G3 C4
+  m17 65.5: E3 G3 C4
+  m17 66: A3 C4 F4
+  m17 67: F3 A3 D4
+  m18 68: E3 G3 C#4
+  m18 70: D3 A3 D4
+  m18 70.5: D3 A3 F4 A4 [A3]
+  m18 71: D3 A3 D4 F4 [A3]
+  m19 72: D3 A3 D4 F4   <== the moment, at time 72.25, while these notes sound
+  m19 72.5: A2 A3 C4 E4
+  m19 73: C3 G3 C4 E4
+  m19 73.5: C3 G3 C4 E4
+  m19 74: F2 F3 F4 A4
+  m19 75: A3 D4 F4 [F2]
+  m19 75.5: G2 [A3 D4 F4]
+  m20 76: A2 A3 C#4 E4
+  m20 78: D3 A3 D4
+  m21 80: D3 A3 F4 A4   (last onset heard by the judging point)

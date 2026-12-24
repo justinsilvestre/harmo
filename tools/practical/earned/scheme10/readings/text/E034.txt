@@ -1,0 +1,73 @@
+E034: quartets-beethoven-ludwig-van-op018-no2-1, measure 204, time 406 (quarter notes from the start)
+judging point: time 414 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: V6/vi in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-1 around 406
+--- expert (main)
+m200      398.00   e: iv [Am]
+m200      399.00   e: viio64/iv [G#d]
+m201      400.00   e: iv6 [Am]
+m201      401.50   e: V43/iv [EMm7]
+m202      402.00   e: iv [Am]
+m202      402.50   e: i64 [Em]
+m202      403.00   e: iv6 [Am]
+m202      403.50   e: Ger65 [A#Ger+6]
+m203      404.00   e: V [BM]
+m203      405.50   e: V65 [BMm7]
+m204      406.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m200 398: A2 C6
+  m200 398.25: E3 [A2 C6]
+  m200 398.5: F#3 [A2 C6]
+  m200 398.75: G#3 [A2 C6]
+  m200 399: D3 A3 B5
+  m200 399.25: B3 [D3 B5]
+  m200 399.5: C4 [D3 B5]
+  m200 399.75: D4 [D3 B5]
+  m201 400: C3 E4 E6
+  m201 400.25: E4 [C3 E4 E6]
+  m201 400.5: F#4 [C3 E4 E6]
+  m201 400.75: G#4 [C3 E4 E6]
+  m201 401: A4 [C3 E4 E6]
+  m201 401.25: B4 [C3 E4 E6]
+  m201 401.5: B2 E4 C5 D6
+  m201 401.75: D5 [B2 E4 D6]
+  m202 402: A2 E4 E5 C6
+  m202 402.25: E4 E5 [A2 C6]
+  m202 402.5: B2 E4 E5 B5
+  m202 402.75: E4 E5 [B2 B5]
+  m202 403: C3 E4 E5 A5
+  m202 403.25: E4 E5 [C3 A5]
+  m202 403.5: C3 F#4 F#5 A#5
+  m202 403.75: E4 E5 [C3 A#5]
+  m203 404: B2 D#4 D#5 B5
+  m203 404.875: B4
+  m203 405: G5 B5
+  m203 405.25: B2 [G5 B5]
+  m203 405.5: C#3 B3 F#5 A5
+  m203 405.75: D#3 [B3 F#5 A5]
+  m204 406: E3 B4 [F#5 A5]   <== the moment
+  m204 406.5: E3 E5 G5 [B4]
+  m204 406.875: B4 [E3 B4]
+  m204 407: G5 B5 [B4]
+  m204 407.25: B2 [B4 G5 B5]
+  m204 407.5: C#3 B3 F#5 A5
+  m204 407.75: D#3 [B3 F#5 A5]
+  m205 408: E3 B4 [F#5 A5]
+  m205 408.5: E3 E5 G5 [B4]
+  m205 408.875: B4 [E3 B4]
+  m205 409: G5 B5 [B4]
+  m205 409.25: B2 [B4 G5 B5]
+  m205 409.5: C#3 B3 F#5 A5
+  m205 409.75: D#3 [B3 F#5 A5]
+  m206 410: E3 B4 [F#5 A5]
+  m206 410.5: E3 E5 G5 [B4]
+  m206 411: D4 F4 B4 G#5
+  m207 412: C4 E4 C5 A5
+  m207 412.375: E5 [C4 E4 C5]
+  m207 412.5: A3 C4 E5 C6
+  m207 412.875: C4 E4 C5 A5
+  m207 413: D4 B4 G5
+  m207 413.5: D3 D4 C5 F#5
+  m208 414: G3 D4 B4 G5   (last onset heard by the judging point)

@@ -1,0 +1,33 @@
+W137: quartets-beethoven-ludwig-van-op059-no2-4, measure 93, time 369.375 (quarter notes from the start)
+judging point: time 377.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: b: i
+chord to judge: ii in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-4 around 369.375
+--- expert (main)
+m92       364.00   b: i [Bm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m91 361.5: C#4
+  m91 362: D4
+  m91 363: B2
+  m91 363.5: C#3
+  m92 364: D3
+  m92 365: B3
+  m92 365.5: C#4
+  m92 366: D4
+  m92 367: B3
+  m92 367.5: C#4
+  m93 368: D4
+  m93 369: B4   <== the moment, at time 369.375, while these notes sound
+  m93 369.5: C#5
+  m93 370: D5
+  m93 371: B4
+  m93 371.5: C5
+  m94 372: D5
+  m94 373: B3
+  m94 373.5: C4
+  m94 374: D4
+  m94 375: B3
+  m94 375.5: C4
+  m95 376: D4
+  m95 377: B2   (last onset heard by the judging point)

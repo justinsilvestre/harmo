@@ -1,0 +1,41 @@
+J018: openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-2-vorwurf, measure 29, time 112.25 (quarter notes from the start)
+judging point: time 120.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C#: V6/ii
+key to judge: g# (G-sharp minor)
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-2-vorwurf around 112.25
+--- expert (main)
+m27       106.00   C#: V7/ii [A#Mm7]
+m28       108.00   C#: ii [D#m]
+m29       112.00   C#: V6/ii [A#M]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 104.5: G#3 C#4 E#4 [C#3 B#4]
+  m27 105: G#3 C#4 E#4 B4 [C#3]
+  m27 105.5: G#3 C#4 E#4 [C#3 B4]
+  m27 106: C##3 A#3 E#4 A#4 E#5
+  m27 106.5: A#3 E#4 [C##3 A#4 E#5]
+  m27 107: A#2 A#3 C##4 E#4 G#4
+  m27 107.5: A#3 C##4 E#4 [A#2 G#4]
+  m27 107.75: A#4 [A#2 A#3 C##4 E#4 G#4]
+  m28 108: D#2 D#3 G#4
+  m28 108.5: A#3 C##4 [D#2 D#3 G#4]
+  m28 109: A#3 D#4 F#4 [D#2 D#3]
+  m28 109.5: D#4 F#4 [D#2 D#3 F#4]
+  m28 110: F#4 A#4 [D#2 D#3]
+  m28 110.5: D#5 [D#2 D#3]
+  m28 111: D#4 F#4 A#4 F#5
+  m28 111.5: D#5 [D#4 A#4]
+  m29 112: C##4 E#4 A#4   <== the moment, at time 112.25, while these notes sound
+  m29 113: C#4 E4 F##4 A#4 [A#4]
+  m29 113.5: A#4 [C#4 E4 F##4 A#4]
+  m29 114: B3 D#4 F##4 A#4 D#5
+  m29 115: B2 B3 D#4 G#4 B4
+  m29 115.5: B3 G#4 [B2 B3]
+  m30 116: B2 G#3 C#4 F#4
+  m30 116.5: G#3 C#4 [B2 G#3 F#4]
+  m30 117: C#4 E#4 [B2 G#3]
+  m30 117.5: E#4 G#4 [B2 G#3 E#4]
+  m30 118: A#3 C#4 F#4 C#5
+  m30 119: F#4 [A#3 C#4 F#4 C#5]
+  m30 119.5: E4 [A#3 C#4 F#4 C#5]
+  m31 120: F##1 F##2 E4   (last onset heard by the judging point)

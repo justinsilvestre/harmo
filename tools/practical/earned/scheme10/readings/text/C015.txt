@@ -1,0 +1,27 @@
+C015: quartets-beethoven-ludwig-van-op131-4, measure 189, time 570.125 (quarter notes from the start)
+judging point: time 578.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: viio7/iii
+chord to judge: V65 in c# (C-sharp minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-4 around 570.125
+--- expert (main)
+m189      563.00   A: V2 [EMm7]
+m189      564.00   A: I6 [AM]
+m189      567.00   A: vio7/iii [A#dd7]
+m189      568.00   A: I6 [AM]
+m189      570.00   A: viio7/iii [B#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m189 564: C#3 E3 A3 A4 E5
+  m189 565: C#3 E3 A3 A4 E5
+  m189 566: C#3 E3 A3 A4 E5
+  m189 567: B#2 D#3 A3 A4 F#5
+  m189 568: C#3 E3 A3 A4 E5
+  m189 569: C#3 E3 A3 A4 E5
+  m189 570: B#2 D#3 A3 A4 F#5   <== the moment, at time 570.125, while these notes sound
+  m189 571: C#3 E3 A3 A4 E5
+  m190 573: G2 A2 G3 A3 G4 A4 E5
+  m190 574: G2 A2 G3 A3 G4 A4 E5
+  m190 575: G2 A2 G3 A3 G4 A4 E5
+  m190 576: G2 A2 G3 A3 G4 A4 A5
+  m190 577: G2 A2 G3 A3 G4 A4 A5
+  m190 578: G2 A2 G3 A3 G4 A4 A5   (last onset heard by the judging point)

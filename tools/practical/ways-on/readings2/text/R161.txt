@@ -1,0 +1,40 @@
+R161: early-choral-bach-johann-sebastian-chorales-116, measure 3, time 8.375 (quarter notes from the start)
+judging point: time 16.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: ii65
+chord to judge: iv65 in b (B minor), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-116 around 8.375
+--- expert (main)
+m1          1.00   D: vi [Bm]
+m1          2.00   D: I6 [DM]
+m1          3.00   D: iii [F#m]
+m2          4.00   D: IV [GM]
+m2          5.00   D: ii [Em]
+m2          6.00   D: iii [F#m]
+m3          7.00   D: vi [Bm]
+m3          8.00   D: ii65 [Emm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0.5: C#4 [F#4 A4 D5]
+  m1 1: B3 F#4 B4 D5
+  m1 2: F#3 A4 [F#4 D5]
+  m1 3: F#4 A4 C#5 [F#3]
+  m1 3.5: E4 [F#3 A4 C#5]
+  m2 4: G3 D4 A4 B4
+  m2 4.5: F#3 [D4 A4 B4]
+  m2 5: E3 E4 G4 [B4]
+  m2 5.5: D4 [E3 G4 B4]
+  m2 6: F#3 C#4 A4
+  m2 6.5: G4 [F#3 C#4 A4]
+  m3 7: B3 D4 F#4 D5
+  m3 7.5: A3 [D4 F#4 D5]
+  m3 8: G3 B4 E5 [D4]   <== the moment, at time 8.375, while these notes sound
+  m3 9: A3 C#4 A4 [E5]
+  m4 10: D3 D4 A4 F#5
+  m4 12: D3 D4 A4 F#5
+  m5 13: D4 A4 F#5
+  m5 13.5: E5 [D4 A4]
+  m5 14: F#5 [D4 A4]
+  m5 14.5: C#4 [D4 A4 F#5]
+  m5 15: B3 C#4 C#5 [F#5]
+  m5 15.5: A#3 [C#4 C#5 F#5]
+  m6 16: B3 D4 F#4 F#5   (last onset heard by the judging point)

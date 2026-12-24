@@ -1,0 +1,78 @@
+W138: variations-and-grounds-beethoven-ludwig-van-woo-68, measure 41, time 161.375 (quarter notes from the start)
+judging point: time 169.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V | C: V
+chord to judge: IV7 in G (G major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-68 around 161.375
+--- expert (main)
+m40       153.50   C: V [GM]
+m41       157.50   C: I [CM]
+m41       160.00   C: V [GM]
+--- expert (B)
+m40       153.50   C: V [GM]
+m41       157.50   C: I [CM]
+m41       160.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m40 153.5: C5
+  m40 153.75: B4
+  m40 154: A4
+  m40 154.25: G4
+  m40 154.5: G2 C3 E3 F4
+  m40 154.75: E4 [G2 C3 E3]
+  m40 155: D4 [G2 C3 E3]
+  m40 155.25: C4 [G2 C3 E3]
+  m40 155.5: B3
+  m40 155.75: A3
+  m40 156: G3
+  m40 156.25: F3
+  m40 156.5: G2 E3
+  m40 156.75: D3 [G2]
+  m40 157: C3 [G2]
+  m40 157.25: B2 [G2]
+  m41 157.5: C3
+  m41 157.75: C4
+  m41 158: G3
+  m41 158.25: E3
+  m41 158.5: C3
+  m41 158.75: G2 [C3]
+  m41 159: E2 [C3]
+  m41 159.25: G2 [C3]
+  m41 159.5: C2
+  m41 160: G4
+  m41 160.25: A4
+  m41 160.5: B4
+  m41 160.75: C5
+  m41 161: D5
+  m41 161.25: E5   <== the moment, at time 161.375, while these notes sound
+  m42 161.5: F5
+  m42 161.75: E5
+  m42 162: G3 D5
+  m42 162.25: A3 C5
+  m42 162.5: B3 B4
+  m42 162.75: C4 [B4]
+  m42 163: D4 [B4]
+  m42 163.25: E4 [B4]
+  m42 163.5: F4
+  m42 163.75: E4 G4
+  m42 164: D4 A4
+  m42 164.25: C4 B4
+  m42 164.5: B3 C5
+  m42 164.75: D5 [B3]
+  m42 165: E5 [B3]
+  m42 165.25: F5 [B3]
+  m43 165.5: G5
+  m43 165.75: C3 F5
+  m43 166: D3 E5
+  m43 166.25: E3 D5
+  m43 166.5: F3 C5
+  m43 166.75: G3 [C5]
+  m43 167: A3 [C5]
+  m43 167.25: B3 [C5]
+  m43 167.5: C4
+  m43 167.75: G3
+  m43 168: E3 G5
+  m43 168.25: G3 A5
+  m43 168.5: C3 B5
+  m43 168.75: C6 [C3]
+  m43 169: D6 [C3]
+  m43 169.25: E6 [C3]   (last onset heard by the judging point)

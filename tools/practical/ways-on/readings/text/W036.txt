@@ -1,0 +1,30 @@
+W036: quartets-beethoven-ludwig-van-op131-1, measure 24, time 93.125 (quarter notes from the start)
+judging point: time 101.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c#: vo64
+chord to judge: viio64 in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-1 around 93.125
+--- expert (main)
+m22        86.00   c#: iv [F#m]
+m22        88.00   c#: V/vii [F#M]
+m23        89.00   c#: V2/vii [F#Mm7]
+m23        91.00   c#: vii64 [Bm]
+m23        92.00   c#: V/III [BM]
+m24        93.00   c#: vo64 [G#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m22 86: C#4 C#5 A5 [E#2]
+  m22 87: F#2 A3 [C#5]
+  m22 88: A#3 A#4 F#5 [F#2]
+  m23 89: E2 F#4 A#5
+  m23 90: D#2 F#3 F#4 [A#5]
+  m23 91: D4 B5 [F#3]
+  m23 92: B2 D#3 D#4 [B5]
+  m24 93: D3 B3 A5   <== the moment, at time 93.125, while these notes sound
+  m24 94: G#4 B4 G#5 [D3]
+  m24 95: E3 F#4 A4
+  m24 96: B3 E4 G#4
+  m25 97: D#4 F#4
+  m25 98: G#4 B4 [D#4]
+  m25 99: E4 F#4 A4
+  m25 100: E4 G#4 B5 [E4]
+  m26 101: F#4 A4 D#6 [E4]   (last onset heard by the judging point)

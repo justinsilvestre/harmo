@@ -1,0 +1,78 @@
+K109: variations-and-grounds-beethoven-ludwig-van-op34, measure 170, time 456.25 (quarter notes from the start)
+judging point: time 464.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+key to judge: f (F minor)
+
+=== variations-and-grounds-beethoven-ludwig-van-op34 around 456.25
+--- expert (main)
+m168      448.50   F: bVI [DbM]
+m169      451.50   F: V [CM]
+--- expert (B)
+m168      448.50   F: bVI [DbM]
+m169      451.50   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m167 448.25: Ab3 [Db3 Db5 Db6]
+  m168 448.5: Db3 F3 Db5 Db6
+  m168 448.75: Ab3 [Db3 Db5 Db6]
+  m168 449: F3 [Db3 Db5 Db6]
+  m168 449.25: Ab3 [Db3 Db5 Db6]
+  m168 449.5: F3 C5 C6 [Db3]
+  m168 449.75: Ab3 [Db3 C5 C6]
+  m168 450: Db3 F3 C5 C6
+  m168 450.25: Ab3 [Db3 C5 C6]
+  m168 450.5: Db3 F3 [C5 C6]
+  m168 450.75: G3 [Db3 C5 C6]
+  m168 451: Db3 F3 B4 B5
+  m168 451.25: G3 [Db3 B4 B5]
+  m169 451.5: C3 E3 C5 C6
+  m169 451.75: G3 [C3 C5 C6]
+  m169 452: E3
+  m169 452.25: G3
+  m169 452.5: C3 E3 C4 C5
+  m169 452.75: G3 [C3 C4 C5]
+  m169 453: Db3 F3 C4 C5
+  m169 453.25: G3 [Db3 C4 C5]
+  m169 453.5: F3 [C4 C5]
+  m169 453.75: G3 [C4 C5]
+  m169 454: Db3 F3 B3 B4
+  m169 454.25: G3 [Db3 B3 B4]
+  m170 454.5: C3 E3 C4 C5
+  m170 454.75: G3 [C3 C4 C5]
+  m170 455: E3
+  m170 455.25: G3
+  m170 455.5: C3 E3 C4 C5
+  m170 455.75: G3 [C3 C4 C5]
+  m170 456: Db3 F3 C4 C5
+  m170 456.25: G3 [Db3 C4 C5]   <== the moment
+  m170 456.5: F3 [C4 C5]
+  m170 456.75: G3 [C4 C5]
+  m170 457: Db3 F3 B3 B4
+  m170 457.25: G3 [Db3 B3 B4]
+  m171 457.5: C3 E3 C4 C5
+  m171 457.75: G4 [C3 E3]
+  m171 458: E4 [C3 E3]
+  m171 458.25: C5 [C3 E3]
+  m171 458.5: Ab4
+  m171 458.75: F4
+  m171 459: C3 C5
+  m171 459.25: G4 [C3]
+  m171 459.5: E4 [C3]
+  m171 459.75: Ab4 [C3]
+  m171 460: F4
+  m171 460.25: C4
+  m172 460.5: C3 G4
+  m172 460.75: E4 [C3]
+  m172 461: C4 [C3]
+  m172 461.25: F4 [C3]
+  m172 461.5: C4
+  m172 461.75: Ab3
+  m172 462: C2 E4
+  m172 462.25: C4 [C2]
+  m172 462.5: G3 [C2]
+  m172 462.75: C4 [C2]
+  m172 463: Ab3
+  m172 463.25: F3
+  m173 463.5: C2 C4
+  m173 463.75: G3 [C2]
+  m173 464: E3 [C2]
+  m173 464.25: C4 [C2]   (last onset heard by the judging point)

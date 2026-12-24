@@ -1,0 +1,184 @@
+[
+ {
+  "name": "U001",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "F#3 is the bass on the beat and leads to G3; the A3 and C4 at the end of the beat are the second half of a broken left-hand figure, so A is lowest only in passing."
+ },
+ {
+  "name": "U002",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "The seventh would be Bb, which left for C5 at 427; over Eb3 and G5 the new note is D5, a passing note from C5 to Eb5."
+ },
+ {
+  "name": "U003",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Only a bare D5 sounds in a descending line E-D-C-B-A; there is no G in the bass and D is not in the chord, so nothing supports a first inversion."
+ },
+ {
+  "name": "U004",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "G3 is struck in the bass under C4 and Eb5 on a main beat; it can be named as a passing six-four in the rising bass Eb-F-G-A-B, or absorbed into the i6."
+ },
+ {
+  "name": "U005",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D3, D4, F#4 and A5 were just struck as a tonic after V65 of D; B5 is a passing note on the way up to C#6 and D6, and no G sounds."
+ },
+ {
+  "name": "U006",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Only Bb2 and Bb4 sound, as the cadence's arrival; there is no A to make a seventh."
+ },
+ {
+  "name": "U007",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "C3, Eb4, Ab4 and Bb4 sound with no F; C3 and Eb4 are passing between Db3/F4 and Bb2/Db4."
+ },
+ {
+  "name": "U008",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "high",
+  "reason": "A4 and B5 sound; B5 is a neighbour to A5 and there is no C#, the seventh the reading needs."
+ },
+ {
+  "name": "U009",
+  "verdict": "less usual",
+  "difference": "another inversion, seventh left out",
+  "confidence": "medium",
+  "reason": "C2 is struck on the beat and the bass then arpeggiates C-E-E-G with Bb arriving at 381.75; E2 is lowest only as part of the broken chord."
+ },
+ {
+  "name": "U010",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "A2, C#4, A4 and E5 are held as a plain half-cadence triad, with no G sounding."
+ },
+ {
+  "name": "U011",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "A single C#6 sounds within a chromatic run over the F dominant, leading to trills on C over F; C# is not in A-C-Eb and nothing suggests C minor."
+ },
+ {
+  "name": "U012",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Db4 is lowest at the moment, but Bb2 was the bass on this bar's downbeat and before, and Bb3 returns at 599, so root position can be heard through the bar."
+ },
+ {
+  "name": "U013",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "The closing chord is only C, Eb and G; no Bb sounds."
+ },
+ {
+  "name": "U014",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "low",
+  "reason": "The low line moves F#2-G2-A2 on the beats and on to G2, so A2 is truly lowest under F#3 here; the expert keeps the downbeat's F#2 as bass for the bar."
+ },
+ {
+  "name": "U015",
+  "verdict": "less usual",
+  "difference": "seventh added",
+  "confidence": "low",
+  "reason": "The run turns only around G4, Ab4 and Bb4 with no F in these bars; the seventh can only be carried over from the diminished seventh before."
+ },
+ {
+  "name": "U016",
+  "verdict": "less usual",
+  "difference": "another key, seventh left out",
+  "confidence": "medium",
+  "reason": "A3, C#4, E4 and G4 sound as a full dominant seventh and the music moves on to D and F# with no A#; a triad in B minor ignores the sounding G and the turn to D."
+ },
+ {
+  "name": "U017",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "C3 is struck on the downbeat and returns at 199; E3 is lowest only as the left-hand arpeggio C-E-G-C-G-E comes back down."
+ },
+ {
+  "name": "U018",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The bar is an E major arpeggio from E3 on its downbeat, and only G#5 sounds at the moment; G#3 becomes the bass only at 569."
+ },
+ {
+  "name": "U019",
+  "verdict": "wrong",
+  "difference": "seventh added, another key",
+  "confidence": "high",
+  "reason": "A3, C#4 and A4 resolve a dominant seventh of A; no G# sounds and nothing points to F# minor."
+ },
+ {
+  "name": "U020",
+  "verdict": "another hearing",
+  "difference": "seventh added, another inversion",
+  "confidence": "low",
+  "reason": "G4 and Bb4 sound on the beat and lead to Bb major, so a C seventh with G lowest can be heard; the expert treats the rising thirds as passing over the C struck at 615."
+ },
+ {
+  "name": "U021",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "C4, G4 and E5 make a plain C triad with no B for the seventh, though C4 is indeed the lowest note, against the expert's six-four."
+ },
+ {
+  "name": "U022",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "high",
+  "reason": "G3 and B3 are passing thirds in a scale under the held G4; the bass is not E, and B is only a passing note to C."
+ },
+ {
+  "name": "U023",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The bass goes down the tonic chord, Bb2-G2-Eb2, with G2 at the moment; hearing one root-position tonic from 216 to 224 is as fair as naming the six-four."
+ },
+ {
+  "name": "U024",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "G#2 and B4/B5 are held while A3/A4 passes up to B; no D# sounds, so there is no seventh."
+ },
+ {
+  "name": "U025",
+  "verdict": "expert questionable",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Bb2, struck at 401, is still the bass under C4, E4 and Bb4; E2 arrives only at 402.5, so the reading's V2 fits and the expert's V65 comes early."
+ },
+ {
+  "name": "U026",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "C4 and C5 follow F#3, A3 and D as the seventh of D major, falling to Bb over G; there is no G or D in a G minor six-four here, and F# has just sounded."
+ }
+]

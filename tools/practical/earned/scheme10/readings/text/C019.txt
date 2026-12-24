@@ -1,0 +1,41 @@
+C019: quartets-beethoven-ludwig-van-op127-1, measure 122, time 352.625 (quarter notes from the start)
+judging point: time 360.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio65/V
+chord to judge: viio65/V in eb (E-flat minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op127-1 around 352.625
+--- expert (main)
+m120      345.00   Eb: V2/IV [EbMm7]
+m120      346.00   Eb: I6 [EbM]
+m120      347.00   Eb: I [EbM]
+m121      348.00   Eb: viio65/V [Add7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m120 345: Db2 G3 Bb4 [F4]
+  m120 346: G2 Bb3 [G3 Bb4]
+  m120 347: Eb2 Eb4 G4 [Bb4]
+  m121 348: C2 Eb4 Gb4 A4
+  m121 348.5: C3 A3 C4 Eb4 Gb4 [A4]
+  m121 349: Eb3 A3 C4 Eb4 Gb4 Gb5
+  m121 349.5: Gb3 A3 C4 Eb4 Gb4 [Gb5]
+  m121 350: A3 C4 Eb4 Gb4 Gb5
+  m121 350.5: A3 C4 Eb4 Gb4 [Gb5]
+  m122 351: A3 C4 Eb4 Gb4 Gb5
+  m122 351.5: Eb4 [A3 Eb4 Gb4 Gb5]
+  m122 352: Gb2 C4 Gb5 [Gb5]
+  m122 352.5: A3 [Gb2 Gb5]   <== the moment, at time 352.625, while these notes sound
+  m122 353: Eb2 Gb3 C4 Gb5
+  m122 353.5: Eb3 Eb4 [Eb2 Gb5]
+  m123 354: C2 Eb4 Gb4 Gb5
+  m123 354.5: A4 Eb5 [C2 Eb4]
+  m123 355: Gb2 Gb4 C5
+  m123 355.5: A4 Eb5 [Gb2 Gb4]
+  m123 356: Eb2 Gb4 Gb5
+  m123 356.5: Eb4 A5 [Eb2 Gb4]
+  m124 357: C2 Gb4 Eb5 C6
+  m124 357.5: C5 Eb6 [C2 Gb4]
+  m124 358: Gb2 Gb3 A4 Eb6
+  m124 358.5: A4 C5 Gb6 [Gb2 Gb3]
+  m124 359: Eb2 Gb3 A4 C5 Gb6
+  m124 359.5: C4 A4 [Eb2 Gb3]
+  m125 360: Db2 F3 Db4 F4 Bb4
+  m125 360.5: F2 Db3 Bb3 Db4 F4 [Bb4]   (last onset heard by the judging point)

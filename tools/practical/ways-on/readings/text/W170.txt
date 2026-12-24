@@ -1,0 +1,15 @@
+W170: early-choral-monteverdi-claudio-madrigals-book-4-07, measure 62, time 244.875 (quarter notes from the start)
+judging point: time 252.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: I
+chord to judge: I in G (G major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-07 around 244.875
+--- expert (main)
+m60       238.00   g: i64 [Gm]
+m61       240.00   g: V7 [DMm7]
+m62       244.00   g: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 238: Bb3 G4 Bb4 [D3 A3]
+  m61 240: D3 A3 G4 C5
+  m61 242: F#4 [D3 A3 C5]
+  m62 244: G2 G3 D4 G4 B4   <== the moment, at time 244.875, while these notes sound

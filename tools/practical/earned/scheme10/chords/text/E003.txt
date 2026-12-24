@@ -1,0 +1,81 @@
+E003: quartets-beethoven-ludwig-van-op059-no1-4, measure 38, time 75.5 (quarter notes from the start)
+judging point: time 83.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V
+chord to judge: F MM7 43 (F major seventh, second inversion)
+
+=== quartets-beethoven-ludwig-van-op059-no1-4 around 75.5
+--- expert (main)
+m35        68.00   F: I [FM]
+m35        69.00   F: V7 [CMm7]
+m36        70.00   F: I [FM]
+m36        71.00   F: viio6 [Ed]
+m37        72.00   F: I6 [FM]
+m37        73.00   F: viio6 [Ed]
+m38        74.00   F: I [FM]
+m38        75.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 67.5: C3 G3 E4
+  m34 67.75: C5 [C3 G3 E4]
+  m35 68: F2 A3 F4 C5
+  m35 68.25: C4 [F2 A3 F4]
+  m35 68.5: A3 C4 [F2]
+  m35 68.75: F4 [F2 A3 C4]
+  m35 69: C3 Bb3 C4 G4
+  m35 69.25: E4 [C3 Bb3 C4]
+  m35 69.5: D3 Bb3 C4
+  m35 69.75: E3 G4 [Bb3 C4]
+  m36 70: F3 A3 C4 A4
+  m36 70.25: F4 [F3 A3 C4]
+  m36 70.5: F3 A3 C4
+  m36 70.75: A4 [F3 A3 C4]
+  m36 71: G3 Bb3 E4 Bb4
+  m36 71.25: G4 [G3 Bb3 E4]
+  m36 71.5: G3 Bb3 E4
+  m36 71.75: Bb4 [G3 Bb3 E4]
+  m37 72: A3 C4 F4 C5
+  m37 72.25: A4 [A3 C4 F4]
+  m37 72.5: A3 C4 F4
+  m37 72.75: C5 [A3 C4 F4]
+  m37 73: G3 C4 Bb4 E5
+  m37 73.25: Bb4 [G3 C4 Bb4]
+  m37 73.5: G3 C4 G4 Bb4
+  m37 73.75: E5 [G3 C4 Bb4]
+  m38 74: F3 C4 A4 F5
+  m38 74.25: C5 [F3 C4 A4]
+  m38 74.5: F3 C4 A4
+  m38 74.75: F5 [F3 C4 A4]
+  m38 75: C3 E4 C5 G5
+  m38 75.25: E5 [C3 E4 C5]
+  m38 75.5: C3 E4 C5   <== the moment
+  m38 75.75: G5 [C3 E4 C5]
+  m39 76: A2 F4 C5 A5
+  m39 76.25: F5 [A2 F4 C5]
+  m39 76.5: F4 C5 [A2]
+  m39 76.75: A5 [A2 F4 C5]
+  m39 77: C2 G4 Bb4 C6
+  m39 77.25: G5 [C2 G4 Bb4]
+  m39 77.5: D2 G4 Bb4 E5
+  m39 77.75: E2 C6 [G4 Bb4]
+  m40 78: F2 F4 A4 C6
+  m40 78.25: A5 [F2 F4 A4]
+  m40 78.5: F2 F4 A4 F5
+  m40 78.75: C6 [F2 F4 A4]
+  m40 79: E3 G#4 E6
+  m40 79.25: B5 [E3 G#4]
+  m40 79.5: F#3 A4 G#5
+  m40 79.75: G#3 B4 E6
+  m41 80: A3 C5 E6
+  m41 80.25: C6 [A3 C5]
+  m41 80.5: A3 C5 A5
+  m41 80.75: E6 [A3 C5]
+  m41 81: E2 G#4 D5 E5 E6
+  m41 81.25: B5 [E2 G#4 D5 E5]
+  m41 81.5: F#2 A4 D5 E5 G#5
+  m41 81.75: G#2 B4 E6 [D5 E5]
+  m42 82: A2 C5 E5 E6
+  m42 82.25: C6 [A2 C5 E5]
+  m42 82.5: A2 C5 E5 A5
+  m42 82.75: E6 [A2 C5 E5]
+  m42 83: D2 D3 D5 F5 F6
+  m42 83.25: D6 [D2 D3 D5 F5]
+  m42 83.5: E2 E3 D5 F5 A5   (last onset heard by the judging point)

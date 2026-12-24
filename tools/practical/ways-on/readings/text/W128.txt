@@ -1,0 +1,56 @@
+W128: quartets-beethoven-ludwig-van-op132-3, measure 177, time 444 (quarter notes from the start)
+judging point: time 452 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V
+chord to judge: iii in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-3 around 444
+--- expert (main)
+m175      436.00   C: I [CM]
+m176      437.00   C: ii65 [Dmm7]
+m176      439.00   C: I64 [CM]
+m177      441.00   C: I6 [CM]
+m177      443.00   C: V64 [GM]
+m177      443.50   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m175 436: C5 [C4 E4]
+  m175 436.25: D4 [E4 C5]
+  m175 436.5: C4 [E4 C5]
+  m176 437: C4 D4 [C5]
+  m176 437.5: F3 [D4 C5]
+  m176 438: G3 C4 [D4]
+  m176 438.5: A3 [C4 D4]
+  m176 439: E4 C5 [A3 C4]
+  m176 439.25: F3 [C4 E4 C5]
+  m176 439.5: G3 [C4 E4 C5]
+  m176 440: C4 [G3 E4 C5]
+  m176 440.25: A3 [C4 E4 C5]
+  m176 440.5: G3 [C4 E4 C5]
+  m177 441: E3 C5 [C4]
+  m177 441.25: D3 B3 [C5]
+  m177 441.5: G2 E3 C4 [C5]
+  m177 442: E3 [E3 C4 C5]
+  m177 442.25: F3 D4 [E3 C5]
+  m177 442.5: E3 C4 [E3 C5]
+  m177 443: B4 G5 [E3]
+  m177 443.25: D3 [B4 G5]
+  m177 443.5: G3 B3 [B4 G5]   <== the moment, at time 444, while these notes sound
+  m177 444.25: A3 C4 [B4 G5]
+  m177 444.5: G3 B3 [B4 G5]
+  m178 445: A4 G5 [G3]
+  m178 445.5: C3 C4 [A4 G5]
+  m178 446: D3 [C4 A4 G5]
+  m178 446.25: D4 [D3 A4 G5]
+  m178 446.5: E3 C4 [A4 G5]
+  m178 447: G4 B4 F5 [E3]
+  m178 447.25: C3 [G4 B4 F5]
+  m178 447.5: D3 [G4 B4 F5]
+  m178 448.25: E3 [G4 B4 F5]
+  m178 448.5: D3 [G4 B4 F5]
+  m179 449: G4 C5 E5 [D3]
+  m179 449.25: B2 [G4 C5 E5]
+  m179 449.5: C3 [G4 C5 E5]
+  m179 450.25: D3 [G4 C5 E5]
+  m179 450.5: C3 [G4 C5 E5]
+  m179 451: G4 D5 F5 [C3]
+  m179 451.25: A2 [G4 D5 F5]
+  m179 451.5: B2 [G4 D5 F5]   (last onset heard by the judging point)

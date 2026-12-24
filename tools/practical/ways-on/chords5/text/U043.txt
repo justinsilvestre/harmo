@@ -1,0 +1,47 @@
+U043: quartets-beethoven-ludwig-van-op018-no2-4, measure 300, time 599 (quarter notes from the start)
+judging point: time 607 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: V6
+chord to judge: V in G (G major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-4 around 599
+--- expert (main)
+m297      592.00   g: viio/V [C#d]
+m298      594.00   g: V64 [DM]
+m299      596.00   G: I6 [GM]
+m300      598.00   G: V6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m296 591: D5
+  m296 591.5: D3 D4 F#4 [D5]
+  m297 592: D2 G3 C#4 [D5]
+  m297 592.5: E4 [D2 G3 C#4]
+  m297 593: E5
+  m297 593.5: D3 C#4 G4 [E5]
+  m298 594: D2 A3 C4 [E5]
+  m298 594.5: F#4 [D2 A3 C4]
+  m298 595: F#5
+  m298 595.5: D3 C4 A4 [F#5]
+  m299 596: D2 B3 [F#5]
+  m299 596.5: G4 [D2 B3]
+  m299 597: G5
+  m299 597.5: D3 B3 B4 [G5]
+  m300 598: D2 F#3 C4 [G5]
+  m300 598.5: A4
+  m300 599: A5   <== the moment
+  m300 599.5: G5
+  m301 600: F#5
+  m301 600.5: E5
+  m301 601: D5
+  m301 601.5: C5
+  m302 602: G3 B4
+  m302 602.5: B3 B4
+  m302 603: D4 [B4]
+  m302 603.5: F#4 B4
+  m303 604: G4 [B4]
+  m303 604.5: F#4 B4
+  m303 605: G4 C5
+  m303 605.25: B4 [G4]
+  m303 605.5: E4 A4
+  m303 605.75: B4 [E4]
+  m304 606: C4 C5
+  m304 606.5: A4
+  m304 607: C#4 B4   (last onset heard by the judging point)

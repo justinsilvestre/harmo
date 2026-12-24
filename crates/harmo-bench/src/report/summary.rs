@@ -22,9 +22,9 @@ enum Row {
 /// The figures in the order of docs/measures.md, each with the short name that the summary gives it.
 const ROWS: [Row; 16] = [
     Row::Check("1 acceptable offered", &CHECKS[0]),
-    Row::Check("2 poor per moment", &CHECKS[1]),
+    Row::Check("2 doubtful per moment", &CHECKS[1]),
     Row::Shown("  earned", Figure::Earned, &["whole", "key", "chord"], 4),
-    Row::Check("2b poor by layer", &CHECKS[4]),
+    Row::Check("2b doubtful by layer", &CHECKS[4]),
     Row::Shown("  earned by layer", Figure::LayerEarned, &["key", "chord"], 4),
     Row::Shown("nothing offered (for information)", Figure::NothingOffered, &["share"], 2),
     Row::Check("3 both views offered", &CHECKS[2]),
@@ -33,9 +33,9 @@ const ROWS: [Row; 16] = [
     Row::Shown("order (for information)", Figure::Order, &["share"], 2),
     Row::Shown("R1 acceptable within first k ranks", Figure::RankAcceptable, &FIRST_K_COLUMNS, 2),
     Row::Shown("  readings in first k ranks", Figure::RankReadings, &RANK_COLUMNS, 2),
-    Row::Shown("R2 poor in ranks before first acceptable", Figure::RankPoorBefore, &LAYERS, 4),
+    Row::Shown("R2 doubtful in ranks before first acceptable", Figure::RankDoubtfulBefore, &LAYERS, 4),
     Row::Check("E1 expected acceptable among first k", &ORDER_CHECKS[0]),
-    Row::Check("E2 expected poor before first acceptable", &ORDER_CHECKS[1]),
+    Row::Check("E2 expected doubtful before first acceptable", &ORDER_CHECKS[1]),
     Row::Shown("  first decided by a tie", Figure::FirstByChance, &BY_CHANCE_COLUMNS, 2),
 ];
 
@@ -60,9 +60,15 @@ const LAYERS: [&str; 3] = ["whole", "key", "chord"];
 const BESIDE_ROWS: [(&str, Figure, Figure, &[&str], usize); 6] = [
     ("R1 within first k ranks", Figure::RankAcceptable, Figure::EqualAcceptable, &FIRST_K_COLUMNS, 2),
     ("  readings", Figure::RankReadings, Figure::EqualReadings, &RANK_COLUMNS, 2),
-    ("R2 poor in ranks before", Figure::RankPoorBefore, Figure::RankPoorBefore, &LAYERS, 4),
+    ("R2 doubtful in ranks before", Figure::RankDoubtfulBefore, Figure::RankDoubtfulBefore, &LAYERS, 4),
     ("E1 expected among first k", Figure::FirstAcceptable, Figure::FirstAcceptable, &FIRST_K_COLUMNS, 2),
-    ("E2 expected poor before", Figure::PoorBeforeAcceptable, Figure::PoorBeforeAcceptable, &LAYERS, 4),
+    (
+        "E2 expected doubtful before",
+        Figure::DoubtfulBeforeAcceptable,
+        Figure::DoubtfulBeforeAcceptable,
+        &LAYERS,
+        4,
+    ),
     ("first decided by a tie", Figure::FirstByChance, Figure::FirstByChance, &BY_CHANCE_COLUMNS, 1),
 ];
 

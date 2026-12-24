@@ -1,0 +1,59 @@
+W031: piano-sonatas-mozart-wolfgang-amadeus-k533-1, measure 186, time 742.5 (quarter notes from the start)
+judging point: time 750.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: i
+chord to judge: Fr7 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-1 around 742.5
+--- expert (main)
+m184      736.00   F: viio43/V [Bdd7]
+m185      737.00   F: V6 [CM]
+m185      738.00   F: IV6 [BbM]
+m185      739.00   F: iii6 [Am]
+m185      740.00   F: ii6 [Gm]
+m186      741.00   F: I6 [FM]
+m186      742.00   F: i [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m184 734.667: F5 [G5]
+  m184 735: E5
+  m184 735.333: D5
+  m184 735.667: C5 [D5]
+  m184 736: F4 Ab4 B4
+  m184 736.333: D5 [F4 Ab4]
+  m184 736.667: B4 [F4 Ab4 D5]
+  m185 737: E4 G4 D5
+  m185 737.333: C5 [E4 G4]
+  m185 737.667: A4 [E4 G4 C5]
+  m185 738: D4 F4 C5
+  m185 738.333: Bb4 [D4 F4]
+  m185 738.667: G4 [D4 F4 Bb4]
+  m185 739: C4 E4 Bb4
+  m185 739.333: A4 [C4 E4]
+  m185 739.667: F4 [C4 E4 A4]
+  m185 740: Bb3 D4 A4
+  m185 740.333: G4 [Bb3 D4]
+  m185 740.667: E4 [Bb3 D4 G4]
+  m186 741: A3 C4 F4
+  m186 742: Ab4
+  m186 742.333: G4   <== the moment, at time 742.5, while these notes sound
+  m186 742.667: F4 [G4]
+  m186 743: Eb4
+  m186 743.333: Db4
+  m186 743.667: C4 [Db4]
+  m186 744: B3 Ab4 F5
+  m186 744.333: D4 [Ab4 F5]
+  m186 744.667: B3 [D4 Ab4 F5]
+  m187 745: D4 G4 [F5]
+  m187 745.333: C4 [G4 F5]
+  m187 745.667: A3 [C4 G4 F5]
+  m187 746: C4 E5 [G4]
+  m187 746.333: Bb3 [G4 E5]
+  m187 746.667: G3 [Bb3 G4 E5]
+  m187 747: Bb3 C5 F5
+  m187 747.333: A3 [C5 F5]
+  m187 747.667: F3 [A3 C5 F5]
+  m187 748: A3 Bb4 G5 [C5]
+  m187 748.333: G3 [Bb4 C5 G5]
+  m187 748.667: E3 [G3 Bb4 C5 G5]
+  m188 749: F3 A4 C5 A5
+  m188 750: C6
+  m188 750.333: Bb5   (last onset heard by the judging point)

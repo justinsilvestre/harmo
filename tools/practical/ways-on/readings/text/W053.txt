@@ -1,0 +1,111 @@
+W053: piano-sonatas-mozart-wolfgang-amadeus-k330-3, measure 127, time 252.5 (quarter notes from the start)
+judging point: time 260.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V/V | C: V/V
+chord to judge: V in g (G minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k330-3 around 252.5
+--- expert (main)
+m123      245.00   C: I [CM]
+m124      246.00   C: V7/IV [CMm7]
+m125      248.00   C: IV [FM]
+m126      250.00   C: V7/ii [AMm7]
+m127      252.00   C: V/V [DM]
+--- expert (DT)
+m124      246.00   C: V7/IV [CMm7]
+m125      248.00   C: IV [FM]
+m126      250.00   C: V7/II [AMm7]
+m127      252.00   C: V/V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m123 244.5: F4 [D#6]
+  m123 244.75: G4 [D#6]
+  m123 245: C4 E6
+  m123 245.25: G4 [E6]
+  m123 245.5: E4
+  m123 245.75: G4
+  m124 246: C3 Bb4
+  m124 246.167: E3 [Bb4]
+  m124 246.333: G3 [Bb4]
+  m124 246.5: C4 [Bb4]
+  m124 246.667: E5 [C4]
+  m124 246.833: G5 [C4]
+  m124 247: Bb5
+  m124 247.167: G5
+  m124 247.333: E5
+  m124 247.5: G5
+  m124 247.667: E5
+  m124 247.833: Bb4
+  m125 248: F2 A4
+  m125 248.167: A2 [A4]
+  m125 248.333: C3 [A4]
+  m125 248.5: F3 [A4]
+  m125 248.667: C5 [F3]
+  m125 248.833: F5 [F3]
+  m125 249: A5
+  m125 249.167: F5
+  m125 249.333: C5
+  m125 249.5: F5
+  m125 249.667: C5
+  m125 249.833: A4
+  m126 250: A2 G4
+  m126 250.167: C#3 [G4]
+  m126 250.333: E3 [G4]
+  m126 250.5: A3 [G4]
+  m126 250.667: C#5 [A3]
+  m126 250.833: E5 [A3]
+  m126 251: G5
+  m126 251.167: E5
+  m126 251.333: C#5
+  m126 251.5: E5
+  m126 251.667: C#5
+  m126 251.833: G4
+  m127 252: D3 F#4
+  m127 252.167: F#3 [F#4]
+  m127 252.333: A3 [F#4]
+  m127 252.5: D4 [F#4]   <== the moment
+  m127 252.667: A4 [D4]
+  m127 252.833: D5 [D4]
+  m127 253: F#5
+  m127 253.167: D5
+  m127 253.333: A4
+  m127 253.5: D5
+  m127 253.667: A4
+  m127 253.833: F#4
+  m128 254: B2 F4
+  m128 254.167: D3 [F4]
+  m128 254.333: G3 [F4]
+  m128 254.5: B3 [F4]
+  m128 254.667: B4 [B3]
+  m128 254.833: D5 [B3]
+  m128 255: F5
+  m128 255.167: D5
+  m128 255.333: B4
+  m128 255.5: D5
+  m128 255.667: B4
+  m128 255.833: F4
+  m129 256: C3 E4
+  m129 256.167: E3 [E4]
+  m129 256.333: G3 [E3 E4]
+  m129 256.5: C4 [E4]
+  m129 256.667: G4 [C4]
+  m129 256.833: C5 [C4 G4]
+  m129 257: E5
+  m129 257.167: C5
+  m129 257.333: G4 [C5]
+  m129 257.5: C5
+  m129 257.667: G4
+  m129 257.833: E4 [G4]
+  m130 258: F3 A3
+  m130 258.167: D4 [F3 A3]
+  m130 258.333: A4 [F3 A3 D4]
+  m130 258.5: D5
+  m130 258.667: A4
+  m130 258.833: D4 [A4]
+  m130 259: F#3 A3
+  m130 259.167: D4 [F#3 A3]
+  m130 259.333: A4 [F#3 A3 D4]
+  m130 259.5: C5
+  m130 259.667: A4
+  m130 259.833: D4 [A4]
+  m131 260: G3 B4
+  m131 260.25: G4 [B4]
+  m131 260.5: F#4 [B4]   (last onset heard by the judging point)

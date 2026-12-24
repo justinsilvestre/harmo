@@ -1,0 +1,77 @@
+C042: openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-3-warum-sind-denn-die-rosen-so-blass, measure 6, time 17.5 (quarter notes from the start)
+judging point: time 25.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: iii in F (F major), as a Roman numeral
+
+=== openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-3-warum-sind-denn-die-rosen-so-blass around 17.5
+--- expert (main)
+m4          9.50   a: V7 [EMm7]
+m4         11.00   a: i64 [Am]
+m5         12.50   F: V65 [CMm7]
+m6         15.50   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m4 9.5: E2 B4 D5
+  m4 9.75: E3 [B4 D5]
+  m4 10: G#3 [B4 D5]
+  m4 10.25: B3 C5 [B4]
+  m4 10.5: D4 B4
+  m4 10.75: E4 [B4]
+  m4 11: E2 C5
+  m4 11.25: E3 [C5]
+  m4 11.5: A3 [C5]
+  m4 11.75: C4 [C5]
+  m4 12: E4 A4
+  m4 12.25: A4 [A4]
+  m5 12.5: E2 C5
+  m5 12.75: E3 [C5]
+  m5 13: G3 [C5]
+  m5 13.25: Bb3 [C5]
+  m5 13.5: C4 G4
+  m5 13.75: E4 [G4]
+  m5 14: E2 C5
+  m5 14.25: E3 [C5]
+  m5 14.5: G3 [C5]
+  m5 14.75: Bb3 [C5]
+  m5 15: C4 G4
+  m5 15.25: E4 [G4]
+  m6 15.5: F2 A4 C5
+  m6 15.75: F3 [A4 C5]
+  m6 16: A3 [A4 C5]
+  m6 16.25: C4 [A4 C5]
+  m6 16.5: F4 B4
+  m6 16.75: A4
+  m6 17: F2 C5
+  m6 17.25: F3 [C5]
+  m6 17.5: A3 [C5]   <== the moment
+  m6 17.75: C4 [C5]
+  m6 18: F4 A4 C#5
+  m6 18.25: A4 [A4]
+  m7 18.5: F#2 D5
+  m7 18.75: F#3 [D5]
+  m7 19: A3 [D5]
+  m7 19.25: C4 [D5]
+  m7 19.5: D4 Eb5
+  m7 19.75: A4 [Eb5]
+  m7 20: F#2 D5
+  m7 20.25: F#3 [D5]
+  m7 20.5: A3 [D5]
+  m7 20.75: C4 [D5]
+  m7 21: D4 A4
+  m7 21.25: A4 [A4]
+  m8 21.5: D2 C5
+  m8 21.75: D3 [C5]
+  m8 22: F#3 [C5]
+  m8 22.25: A3 Bb4 [C5]
+  m8 22.5: C4 F#4 A4
+  m8 22.75: D4 [A4]
+  m8 23: G2 B3 G4 Bb4
+  m8 23.25: D3 [B3 G4 Bb4]
+  m8 23.5: G3 [B3 G4 Bb4]
+  m8 23.75: D4 [B3 G4 Bb4]
+  m8 24: A2 A3 C#4 A4
+  m8 24.25: E4 [A2 A3 A4]
+  m9 24.5: Bb2 D4 G4
+  m9 24.75: D3 [D4 G4]
+  m9 25: G3 [D4 G4]
+  m9 25.25: Bb3 [D4 G4]
+  m9 25.5: D4 A4   (last onset heard by the judging point)

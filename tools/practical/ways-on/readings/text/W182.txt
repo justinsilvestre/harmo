@@ -1,0 +1,90 @@
+W182: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 46, time 92.5 (quarter notes from the start)
+judging point: time 100.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I6 | A: I
+chord to judge: ii7 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 92.5
+--- expert (main)
+m43        85.00   A: V [EM]
+m43        86.00   A: I [AM]
+m44        87.00   A: V7 [EMm7]
+m44        88.00   A: I [AM]
+m45        89.00   A: V [EM]
+m46        91.00   A: I6 [AM]
+--- expert (B)
+m43        85.00   A: V [EM]
+m43        86.00   A: I [AM]
+m44        87.00   A: V7 [EMm7]
+m44        88.00   A: I [AM]
+m45        89.00   A: V2 [EMm7]
+m46        91.00   A: I6 [AM]
+m46        92.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m42 84.5: C#3 A4 C#5
+  m42 84.75: D3 [A4 C#5]
+  m43 85: E3 G#4 B4
+  m43 85.5: E4 [G#4 B4]
+  m43 85.75: D4 [G#4 B4]
+  m43 86: C#4
+  m43 86.25: B3
+  m43 86.5: A3 E4 E5
+  m43 86.75: G3 [E4 E5]
+  m44 87: F#3 [E4 E5]
+  m44 87.25: E3 [E4 E5]
+  m44 87.5: F#3 D4 D5
+  m44 87.75: G#3 [D4 D5]
+  m44 88: A3 [D4 D5]
+  m44 88.25: A2 [D4 D5]
+  m44 88.5: B2 C#4 C#5
+  m44 88.75: C#3 [C#4 C#5]
+  m45 89: D3 [C#4 C#5]
+  m45 89.25: C#3 [C#4 C#5]
+  m45 89.5: D3 B3 B4
+  m45 89.75: E3 [B3 B4]
+  m45 90: D3 [B3 B4]
+  m45 90.25: C#3 [B3 B4]
+  m45 90.5: D3 E4
+  m45 90.75: E3 [E4]
+  m46 91: D3 [E4]
+  m46 91.25: C#3 [E4]
+  m46 91.5: D3 A3 A4
+  m46 91.75: E3 [A3 A4]
+  m46 92: D3 [A3 A4]
+  m46 92.25: C#3 [A3 A4]
+  m46 92.5: B2 B3 B4   <== the moment
+  m46 92.75: A2 C#4 C#5
+  m47 93: D2 D4 D5
+  m47 93.25: F#2 E4 E5
+  m47 93.5: B2 F#4 F#5
+  m47 93.75: D3 [F#4 F#5]
+  m47 94: E2 [F#4 F#5]
+  m47 94.25: B2 [F#4 F#5]
+  m47 94.5: E3 G#3 G#4
+  m47 94.75: D3 [G#3 G#4]
+  m48 95: C#3 A3 A4
+  m48 95.25: B2 [A3 A4]
+  m48 95.5: A2
+  mX5 96: E4
+  mX5 96.1667: A4
+  mX5 96.3333: C#5 [A4]
+  mX5 96.5: A3 E5
+  mX5 96.6667: D5 [A3]
+  mX5 96.8333: C#5 [A3 D5]
+  m49 97: E3 D4 E4
+  m49 97.1667: G#4 [E3 D4]
+  m49 97.3333: B4 [E3 D4 G#4]
+  m49 97.5: B3 D5 [E3]
+  m49 97.6667: C#5 [E3 B3]
+  m49 97.8333: B4 [E3 B3 C#5]
+  m49 98: E3 C#4 A4
+  m49 98.1667: C#5 [E3 C#4]
+  m49 98.3333: E5 [E3 C#4 C#5]
+  m49 98.5: A3 A5 [E3]
+  m49 98.6667: G#5 [E3 A3]
+  m49 98.8333: A5 [E3 A3 G#5]
+  m50 99: E3 G#3 B5
+  m50 99.5: E4 [E3]
+  m50 100: E4
+  m50 100.167: A4
+  m50 100.333: C#5 [A4]
+  m50 100.5: A3 E5   (last onset heard by the judging point)

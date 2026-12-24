@@ -1,0 +1,70 @@
+E036: variations-and-grounds-beethoven-ludwig-van-op34, measure 53, time 111.625 (quarter notes from the start)
+judging point: time 119.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I | Bb: I
+chord to judge: vi65 in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-op34 around 111.625
+--- expert (main)
+m51       105.00   Bb: vi [Gm]
+m51       106.00   Bb: viio/V [Ed]
+m52       106.50   Bb: V7 [FMm7]
+m53       109.50   Bb: I [BbM]
+--- expert (B)
+m51       105.00   Bb: vi [Gm]
+m51       106.00   Bb: viio/V [Ed]
+m52       106.50   Bb: V7 [FMm7]
+m53       109.50   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m51 105: G1 G2 Bb2 D3 Bb3
+  m51 106: E2 A5
+  m51 106.25: Bb5 [E2]
+  m52 106.5: F2 D6
+  m52 106.75: Bb5 [F2]
+  m52 107: F5
+  m52 107.25: D5
+  m52 107.5: Bb4
+  m52 107.75: F4
+  m52 108: D4
+  m52 108.25: Bb3
+  m52 108.5: F3
+  m52 108.75: Eb4
+  m52 109: F2 C4
+  m52 109.25: A3 [F2]
+  m53 109.5: Bb2 Bb3
+  m53 109.75: D4 [Bb2]
+  m53 110: F2 F3
+  m53 110.25: Bb3 [F2]
+  m53 110.5: D2 D3
+  m53 110.75: F3 [D2]
+  m53 111: Bb1 Bb2   <== the moment, at time 111.625, while these notes sound
+  m53 112: F4
+  m53 112.25: Bb3
+  m54 112.5: G4
+  m54 112.75: Eb3 [G4]
+  m54 113: G3
+  m54 113.25: Bb3 F#4
+  m54 113.5: Eb3 G4
+  m54 113.75: A4 [Eb3]
+  m54 114: Bb4
+  m54 114.25: Eb4 [Bb4]
+  m54 114.5: G4
+  m54 114.75: Bb4 A5
+  m54 115: Eb4 Bb5
+  m54 115.25: G5 [Eb4]
+  m55 115.5: F5
+  m55 115.75: D4
+  m55 116: Bb5
+  m55 116.25: D5
+  m55 116.5: A5
+  m55 116.75: Eb5
+  m55 117: Bb5
+  m55 117.25: D5
+  m55 117.5: C6
+  m55 117.75: A4
+  m55 118: D6
+  m55 118.25: Bb4
+  m56 118.5: C6
+  m56 118.75: A4
+  m56 119: F6
+  m56 119.25: A3
+  m56 119.5: G#4   (last onset heard by the judging point)

@@ -1,0 +1,27 @@
+Q098: early-choral-monteverdi-claudio-madrigals-book-4-01, measure 43, time 171 (quarter notes from the start)
+judging point: time 179 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: III
+key to judge: d (D minor)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-01 around 171
+--- expert (main)
+m42       164.00   a: VI [FM]
+m43       168.00   a: III [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m41 163: G3 B3 E5
+  m42 164: F3 C4 F5
+  m42 165: C5 [F3 C4 F5]
+  m42 166: F3 C4 C5 [F5]
+  m42 167: C5 [F3 C4 F5]
+  m43 168: C3 G4 C5 E5
+  m43 169: F4 E5 [C3 G4 C5]
+  m43 170: C3 E4 G4 C5 E5
+  m43 171: D4 E5 [C3 G4 C5]   <== the moment
+  m44 172: C3 C4 G4 C5 E5
+  m44 173: C5 [C3 C4 G4 E5]
+  m44 174: C4 E5 [C3 G4 C5]
+  m44 175: C5 E5 [C3 C4 G4]
+  m45 176: D3 F4 C5 E5
+  m45 177: B4 E5 [D3 F4]
+  m45 178: D3 F4 A4 [E5]
+  m45 179: B4 D5 [D3 F4]   (last onset heard by the judging point)

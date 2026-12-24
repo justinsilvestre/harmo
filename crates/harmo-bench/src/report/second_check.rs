@@ -25,7 +25,7 @@ impl SecondCheck<'_, '_> {
         println!(
             "\nThese show how the engine does while it listens. They decide nothing, but a large gap between them and \
 the figures judged at the end points to a fault. The gap is the figure at the end less the figure while listening. \
-Poor readings are given here per moment that has a reading at that point; their change counts only the moments where \
+Doubtful readings are given here per moment that has a reading at that point; their change counts only the moments where \
 both versions offer something."
         );
         let reasons = &self.two_bars.not_comparable;

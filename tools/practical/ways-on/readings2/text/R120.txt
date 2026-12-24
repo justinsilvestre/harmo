@@ -1,0 +1,66 @@
+R120: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 200, time 597 (quarter notes from the start)
+judging point: time 605 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i | c: i
+chord to judge: VI6 in c (C minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 597
+--- expert (main)
+m198      590.98   c: viio7 [Bdd7]
+m200      596.98   c: i [Cm]
+--- expert (B)
+m198      590.98   c: viio7 [Bdd7]
+m200      596.98   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m197 589.308: C5 F#5 A5 Eb6
+  m197 589.642: C5 F#5 A5 Eb6 [C5 F#5 A5 Eb6]
+  m197 589.975: C5 F#5 A5 Eb6
+  m197 590.308: D6 [C5 F#5 A5]
+  m197 590.642: Eb6 [D6]
+  m198 590.975: B5
+  m198 591.308: D6
+  m198 591.642: F6 [D6]
+  m198 591.975: B4 D5 F5 Ab5 Ab6
+  m198 592.308: G6 [B4 D5 F5 Ab5]
+  m198 592.642: F6 [G6]
+  m198 592.975: F6
+  m198 593.308: Eb6
+  m198 593.642: D6 [Eb6]
+  m199 593.975: Ab5
+  m199 594.308: G5
+  m199 594.642: F5 [G5]
+  m199 594.975: F5
+  m199 595.308: Eb5
+  m199 595.642: D5 [Eb5]
+  m199 595.975: G4
+  m199 596.308: F4
+  m199 596.642: Eb4 [F4]
+  m200 596.975: Eb4   <== the moment, at time 597, while these notes sound
+  m200 597.308: D4
+  m200 597.642: C4 [D4]
+  m200 597.975: C5
+  m200 598.308: Bb4
+  m200 598.642: Ab4 [Bb4]
+  m200 598.975: C4
+  m200 599.308: Bb3
+  m200 599.642: Ab3 [Bb3]
+  m201 599.975: C2 Eb5
+  m201 600.225: G4 [C2]
+  m201 600.475: Ab4
+  m201 600.725: G4
+  m201 600.975: C2 Eb5
+  m201 601.225: G4 [C2]
+  m201 601.475: Ab4
+  m201 601.725: G4
+  m201 601.975: C2 Eb5
+  m201 602.225: G4 [C2]
+  m201 602.475: Ab4
+  m201 602.725: G4
+  m202 602.975: B1 D5
+  m202 603.225: G4 [B1]
+  m202 603.475: A4
+  m202 603.725: G4
+  m202 603.975: F#4
+  m202 604.225: G4
+  m202 604.475: B4
+  m202 604.725: D5
+  m202 604.975: G5   (last onset heard by the judging point)

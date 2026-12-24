@@ -1,0 +1,60 @@
+U041: piano-sonatas-beethoven-ludwig-van-op002-no2-1, measure 186, time 370.875 (quarter notes from the start)
+judging point: time 378.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V
+chord to judge: V7 in F (F major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no2-1 around 370.875
+--- expert (main)
+m183      364.50   F: ii [Gm]
+m185      368.50   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m182 363: E3 G4 [A5]
+  m182 363.5: F3 A4
+  m182 364: G4
+  m182 364.167: Bb4
+  m182 364.333: D5 [Bb4]
+  m183 364.5: G5
+  m183 365: G3 A5
+  m183 365.167: Bb3 [A5]
+  m183 365.333: D4 [Bb3 A5]
+  m183 365.5: G4 Bb5
+  m183 366: G2 C6
+  m183 366.167: Bb2 [C6]
+  m183 366.333: D3 [Bb2 C6]
+  m184 366.5: G3 D6
+  m184 367: A3 C5 [D6]
+  m184 367.5: Bb3 D5
+  m184 368: C4
+  m184 368.167: E4
+  m184 368.333: G4 [E4]
+  m185 368.5: C5
+  m185 369: C3 D5
+  m185 369.167: E3 [D5]
+  m185 369.333: G3 [E3 D5]
+  m185 369.5: C4 E5
+  m185 370: C2 F5
+  m185 370.167: E2 [F5]
+  m185 370.333: G2 [E2 F5]
+  m186 370.5: C3 G5   <== the moment, at time 370.875, while these notes sound
+  m186 371: D3 F4 [G5]
+  m186 371.5: E3 G4
+  m186 372: F4
+  m186 372.167: A4
+  m186 372.333: C5 [A4]
+  m187 372.5: F5
+  m187 373: F3 G5
+  m187 373.167: A3 [G5]
+  m187 373.333: C4 [A3 G5]
+  m187 373.5: F4 A5
+  m187 374: F2 Bb5
+  m187 374.167: A2 [Bb5]
+  m187 374.333: C3 [A2 Bb5]
+  m188 374.5: F3 C6
+  m188 375: G3 Bb4 [C6]
+  m188 375.5: A3 C5
+  m188 376: C6
+  m189 376.5: G4 Bb4 E5
+  m189 377: A4 C5 [E5]
+  m189 377.5: Bb4 Db5
+  m189 378: E5
+  m190 378.5: A4 C5 F5   (last onset heard by the judging point)

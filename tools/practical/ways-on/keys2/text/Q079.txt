@@ -1,0 +1,29 @@
+Q079: quartets-haydn-franz-joseph-op20-no5-4, measure 75, time 298.625 (quarter notes from the start)
+judging point: time 306.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: eb: i
+key to judge: Ab (A-flat major)
+
+=== quartets-haydn-franz-joseph-op20-no5-4 around 298.625
+--- expert (main)
+m74       292.00   Ab: V2/v [BbMm7]
+m75       296.00   eb: i [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m73 291: Bb3 [Cb5]
+  m74 292: Cb4 D4
+  m74 293: Ab2 [Cb4 D4]
+  m74 294: Ab2 Bb3 [D4]
+  m74 295: Ab2 [Bb3 D4]
+  m75 296: Ab2 Bb3 Eb4 Eb5
+  m75 297: Gb2 Eb4 [Bb3 Eb5]
+  m75 297.5: F2 D4 [Bb3 Eb5]
+  m75 298: Gb2 Eb4 [Bb3 Eb5]   <== the moment, at time 298.625, while these notes sound
+  m75 299: Eb2 F4 [Bb3 Eb5]
+  m76 300: Gb4 Bb4
+  m76 301: Eb4 F4 [Bb4]
+  m76 301.5: Gb4 [Eb4 Bb4]
+  m76 302: Eb4 Gb5
+  m76 303: Db4 F4 [Gb5]
+  m76 303.5: Eb4 [F4 Gb5]
+  m77 304: C4 Gb4 A4
+  m77 305: Eb4 [C4 Gb4 A4]
+  m77 306: C4 Eb4 F4 [A4]   (last onset heard by the judging point)

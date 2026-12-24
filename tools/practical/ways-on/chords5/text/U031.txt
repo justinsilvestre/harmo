@@ -1,0 +1,42 @@
+U031: quartets-beethoven-ludwig-van-op018-no6-1, measure 127, time 510.875 (quarter notes from the start)
+judging point: time 518.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I64
+chord to judge: I in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-1 around 510.875
+--- expert (main)
+m125      503.00   Eb: V43 [BbMm7]
+m126      504.00   Eb: V65 [BbMm7]
+m127      508.00   Eb: I [EbM]
+m127      510.00   Eb: I64 [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m125 503: F2 Bb4 Bb5
+  m125 503.5: Eb2 [Bb4 Bb5]
+  m126 504: D2 Bb4 Bb5
+  m126 504.5: Eb2 [Bb4 Bb5]
+  m126 505: F2 Bb4 Bb5
+  m126 505.5: G2 [Bb4 Bb5]
+  m126 506: Ab2 Bb4 Bb5
+  m126 506.5: Bb2 [Bb4 Bb5]
+  m126 507: C3 Bb4 Bb5
+  m126 507.5: D3 [Bb4 Bb5]
+  m127 508: Eb3 G4 G5
+  m127 508.5: F3 [G4 G5]
+  m127 509: G3 [G4 G5]
+  m127 509.5: Ab3 [G4 G5]
+  m127 510: Bb3 Eb4 Eb5   <== the moment, at time 510.875, while these notes sound
+  m127 511: F3 Bb3
+  m127 511.5: Eb3 [Bb3]
+  m128 512: D3 Bb3
+  m128 512.5: Eb3 [Bb3]
+  m128 513: F3 Bb3
+  m128 513.5: G3 [Bb3]
+  m128 514: Ab3 Bb3
+  m128 514.5: Bb3 [Bb3]
+  m128 515: Bb3 C4
+  m128 515.5: D4 [Bb3]
+  m129 516: G3 Eb4
+  m129 516.5: F4 [G3]
+  m129 517: G4 [G3]
+  m129 517.5: Ab4 [G3]
+  m129 518: Eb3 Bb4   (last onset heard by the judging point)

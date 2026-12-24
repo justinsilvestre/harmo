@@ -1,0 +1,81 @@
+E013: quartets-beethoven-ludwig-van-op018-no3-2, measure 56, time 111 (quarter notes from the start)
+judging point: time 119 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V64
+chord to judge: Bb M 6 (B-flat major triad, first inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no3-2 around 111
+--- expert (main)
+m52       103.00   Bb: #vio2 [G#dd7]
+m52       103.50   Bb: V7 [FMm7]
+m53       104.00   Bb: I64 [BbM]
+m54       106.00   Bb: V7/V [CMm7]
+m54       107.00   Bb: V [FM]
+m54       107.75   Bb: V7 [FMm7]
+m55       108.00   Bb: V7/IV [BbMm7]
+m55       109.00   Bb: IV [EbM]
+m55       109.75   Bb: ii6 [Cm]
+m56       110.00   Bb: V2 [FMm7]
+m56       110.50   Bb: I6 [BbM]
+m56       111.00   Bb: V64 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m52 103: F3 B3 G#4 F5
+  m52 103.5: F3 C4 A4 Eb5
+  m53 104: F2 G4 Bb4 D5
+  m53 104.25: F4 [F2 Bb4 D5]
+  m53 104.5: F3 Eb4 F5 [Bb4]
+  m53 104.75: D4 [F3 Bb4 F5]
+  m53 105: F3 C#4 G5 [Bb4]
+  m53 105.5: F3 D4 Bb4 F5
+  m54 106: C3 G4 Bb4 F5
+  m54 106.25: E5 [C3 G4 Bb4]
+  m54 106.5: E4 D5 [C3 Bb4]
+  m54 106.75: C5 [C3 E4 Bb4]
+  m54 107: F3 C4 F5 [Bb4]
+  m54 107.25: A4 [F3 C4 F5]
+  m54 107.5: A3 G4 [F3 F5]
+  m54 107.75: F4 Eb5 [F3 A3]
+  m55 108: Bb2 F4 Ab4 Eb5
+  m55 108.25: D5 [Bb2 F4 Ab4]
+  m55 108.5: D4 C5 [Bb2 Ab4]
+  m55 108.75: Bb4 [Bb2 D4 Ab4]
+  m55 109: Eb3 Bb3 Eb5 [Ab4]
+  m55 109.25: G4 [Eb3 Bb3 Eb5]
+  m55 109.5: G3 F4 [Eb3 Eb5]
+  m55 109.75: Eb4 C5 [Eb3 G3]
+  m56 110: Eb3 C4 F4 Bb4
+  m56 110.375: A4 [Eb3 C4 F4]
+  m56 110.5: D3 Bb3 F4 C5
+  m56 110.875: Bb4 [D3 Bb3 F4]
+  m56 111: C3 D5 [Bb3 F4]   <== the moment
+  m56 111.375: A3 C5 [C3 F4]
+  m56 111.5: Bb2 C4 F4 Eb5
+  m56 111.875: Bb3 D5 [Bb2 F4]
+  m57 112: Eb3 D4 F4 F5
+  m57 112.375: C4 Eb4 Eb5 [Eb3]
+  m57 112.5: Bb3 D4 D5 [Eb3]
+  m57 112.75: E3 [Bb3 D4 D5]
+  m57 113: F3 [Bb3 D4 D5]
+  m57 113.5: F2 C4 Eb4 Eb5
+  m57 113.875: A3 C4 C5 [F2]
+  m58 114: Bb2 Bb3 Bb4
+  m58 114.5: Bb3
+  m58 115: D5
+  m58 115.125: Eb5
+  m58 115.25: F5
+  m58 115.375: G5
+  m58 115.5: A5
+  m58 115.625: Bb5
+  m58 115.75: C6
+  m58 115.875: D6
+  m59 116: A4 C5 F6
+  m59 116.375: Eb6 [A4 C5]
+  m59 116.5: Bb4 D6
+  m59 117: Eb4 G5 D6
+  m59 117.375: C6 [Eb4 G5]
+  m59 117.5: E4 G5 Bb5
+  m60 118: F4 C5 A5
+  m60 118.125: G5 [F4 C5]
+  m60 118.25: A5 [F4 C5]
+  m60 118.375: Bb5 [F4 C5]
+  m60 118.5: C6
+  m60 119: Bb2 D3   (last onset heard by the judging point)

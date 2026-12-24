@@ -1,0 +1,35 @@
+W060: variations-and-grounds-beethoven-ludwig-van-woo-73, measure 148, time 590.25 (quarter notes from the start)
+judging point: time 598.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V7 | Bb: V
+chord to judge: vi2 in Bb (B-flat major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-73 around 590.25
+--- expert (main)
+m147      584.00   Bb: I6 [BbM]
+m148      588.00   Bb: V7 [FMm7]
+--- expert (B)
+m147      584.00   Bb: I6 [BbM]
+m148      588.00   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m146 582.75: Bb2 Bb3
+  m146 583: Eb3 Eb4
+  m146 583.75: C3 C4
+  m147 584: D3 F3 F4
+  m147 584.75: D4 [D3 F3]
+  m147 585: Bb4
+  m147 585.75: F4
+  m147 586: D5
+  m147 586.75: Bb4
+  m147 587: F5
+  m148 588: F3 D4 Bb4 [F5]
+  m148 590: Eb4 A4 G5 [F3]   <== the moment, at time 590.25, while these notes sound
+  m148 591.5: C4 Eb5 [F3 A4]
+  m149 592: Bb3 D4 D5
+  m149 592.75: F5 [Bb3 D4]
+  m149 593: Bb5
+  m149 593.75: F5
+  m149 594: D6
+  m149 594.75: Bb5
+  m149 595: F6
+  m150 596: F4 D5 Bb5 [F6]
+  m150 598: C5 A5 Eb6 [F4]   (last onset heard by the judging point)

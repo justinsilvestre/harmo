@@ -1,0 +1,60 @@
+R156: openscore-liedercorpus-schubert-franz-winterreise-d-911-01-gute-nacht, measure 50, time 98.25 (quarter notes from the start)
+judging point: time 106.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V64
+chord to judge: I6 in F (F major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-01-gute-nacht around 98.25
+--- expert (main)
+m46        90.50   d: i64 [Dm]
+m46        91.50   d: V43 [AMm7]
+m47        92.00   d: i [Dm]
+m47        93.00   F: V7 [CMm7]
+m48        94.00   F: I [FM]
+m48        95.00   F: vi [Dm]
+m48        95.50   F: V43/V [GMm7]
+m49        96.00   F: V [CM]
+m49        97.50   F: I6 [FM]
+m50        98.00   F: V64 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m46 90.5: A2 A3 F4 A4 F5
+  m46 90.75: G4 [A2 A3 A4 F5]
+  m46 91: A2 A3 F4 A4 D5
+  m46 91.5: E3 A3 G4 A4 B4
+  m46 91.75: C#5 [E3 A3 G4 A4]
+  m47 92: D3 A3 F4 A4 D5
+  m47 92.5: D3 A3 F4 D5 [D5]
+  m47 93: E3 G3 G4 C5
+  m47 93.5: C3 C4 E4 Bb4
+  m48 94: F3 C4 F4 A4
+  m48 94.5: F3 A3 F4
+  m48 94.75: G4 [F3 A3 F4]
+  m48 95: D3 A3 F4 A4
+  m48 95.5: D3 G3 F4 B4
+  m49 96: C3 G3 F4 G4 C5
+  m49 96.5: C3 G3 F4 C5 [G4]
+  m49 96.75: A4 [C3 G3 F4 C5]
+  m49 97: C3 G3 E4 G4 C5
+  m49 97.5: A2 F4 A4 C5
+  m50 98: G2 E4 C5
+  m50 98.25: Bb4 [G2 E4 C5]   <== the moment
+  m50 98.5: A2 F4 A4 C5
+  m50 98.75: Bb2 [F4 A4 C5]
+  m50 99: C3 F4 G4 C5
+  m50 99.5: C3 E4 G4 A4 C5
+  m50 99.75: Bb4 [C3 E4 G4 C5]
+  m51 100: F2 F4 A4 C5
+  m51 100.5: F3 F4 A4 [A4]
+  m51 101: F3 G3 E4 Bb4
+  m51 101.5: F3 A3 Eb4 F4 C5
+  m52 102: Bb2 F3 Bb3 D4 F4 Bb4 D5
+  m52 102.5: Bb3 D4 Bb4
+  m52 102.75: C5 [Bb3 D4 Bb4]
+  m52 103: G3 D4 Bb4 D5
+  m52 103.5: G3 C4 Bb4 E5
+  m53 104: F3 C4 Bb4 C5 F5
+  m53 104.5: F3 C4 Bb4 F5 [C5]
+  m53 104.75: D5 [F3 C4 Bb4 F5]
+  m53 105: F3 C4 A4 C5 F5
+  m53 105.5: D3 Bb4 D5 F5
+  m54 106: C3 A4 F5
+  m54 106.25: Eb5 [C3 A4 F5]   (last onset heard by the judging point)

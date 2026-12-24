@@ -1,0 +1,28 @@
+K056: piano-sonatas-beethoven-ludwig-van-op090-1, measure 242, time 726 (quarter notes from the start)
+judging point: time 734 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: V6/iv
+key to judge: G (G major)
+
+=== piano-sonatas-beethoven-ludwig-van-op090-1 around 726
+--- expert (main)
+m241      721.00   e: VI [CM]
+m242      724.00   e: i6 [Em]
+m242      726.00   e: V6/iv [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m240 719.5: G4 [B2 A3 D#4]
+  m240 720: A4 [B2 A3 D#4]
+  m240 720.5: G4 [B2 A3 D#4]
+  m241 721: C3 G3 F#4
+  m241 722: E4 [C3 G3]
+  m241 723: B1 B2 E5 E6
+  m241 723.5: A1 A2 [E5 E6]
+  m242 724: G1 G2 [E5 E6]
+  m242 725.5: D#5 D#6 [G1 G2]
+  m242 726: G#1 G#2 E5 E6   <== the moment
+  m243 727: A1 A2 C4 E4 F#4
+  m243 729: A#1 A2 C#4 E4 F#4
+  m244 730: B1 B2 A3 D#4 F#4
+  m244 731.5: A4 [B1 B2 A3 D#4]
+  m244 732: G4 [B1 B2 A3 D#4]
+  m244 732.5: F#4 [B1 B2 A3 D#4]
+  m245 733: E2 G3 E4   (last onset heard by the judging point)

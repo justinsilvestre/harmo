@@ -1,0 +1,57 @@
+K055: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 261, time 547.988 (quarter notes from the start)
+judging point: time 555.988 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: i/vi | A: i/vi
+key to judge: c# (C-sharp minor)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 547.988
+--- expert (main)
+m259      539.99   A: ii7/vi [G#mm7]
+m259      541.49   A: V7/vi [C#Mm7]
+m260      542.99   A: i/vi [F#m]
+m261      545.99   A: V65/vi [C#Mm7]
+m261      547.49   A: i/vi [F#m]
+--- expert (B)
+m259      539.99   A: ii7/vi [G#mm7]
+m259      541.49   A: V7/vi [C#Mm7]
+m260      542.99   A: i/vi [F#m]
+m261      545.99   A: V65/vi [C#Mm7]
+m261      547.49   A: i/vi [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m259 540.487: B5 [G#4]
+  m259 540.987: D5 F#5
+  m259 541.487: C#4
+  m259 541.987: B5 [C#4]
+  m259 542.487: C#5 E#5
+  m260 542.987: A4
+  m260 543.237: B4
+  m260 543.487: A4 F#5
+  m260 543.737: G#4 [F#5]
+  m260 543.987: F#4 G#5
+  m260 544.487: A5
+  m260 544.987: F#5 [A5]
+  m260 545.487: F#5 C#6
+  m261 545.987: F#5 B5
+  m261 546.487: E#5 [B5]
+  m261 546.737: D#5 [B5]
+  m261 546.987: E#5 C#6
+  m261 547.487: A5
+  m261 547.987: F#5 [A5]   <== the moment, at time 547.988, while these notes sound
+  m261 548.487: F#5 C#6
+  m262 548.987: F#5 G#5
+  m262 549.487: E5 [G#5]
+  m262 549.737: D#5 [G#5]
+  m262 549.987: E5 C#6
+  m262 550.487: G#5
+  m262 550.987: E5 [G#5]
+  m262 551.487: E5 C#6
+  m263 551.987: F#5
+  m263 552.487: D#5 [F#5]
+  m263 552.987: D#5 C#6
+  m263 553.487: F#5
+  m263 553.987: G#4 [F#5]
+  m263 554.487: G#4 B#5
+  m264 554.987: C#5 E5 C#6
+  m264 555.237: F#5 [C#5 C#6]
+  m264 555.487: E5 [C#5 C#6]
+  m264 555.737: D#5 [C#5 C#6]
+  m264 555.987: C#5   (last onset heard by the judging point)

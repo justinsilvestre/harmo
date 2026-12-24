@@ -1,0 +1,142 @@
+[
+ {
+  "name": "K001",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "Db3-F3-Bb5 opens the bar and Bb holds over a descending bass C-Bb-Ab-G-Gb-F with Db6 above. The preceding Db, Gb and Cb chords also belong to the flat side; Bb major returns only at m135."
+ },
+ {
+  "name": "K002",
+  "verdict": "plausible",
+  "relation": "dominant key",
+  "confidence": "high",
+  "reason": "The F-A-C chord is followed directly by G7 with B natural and C major, twice over, so it is readily reheard as IV of C."
+ },
+ {
+  "name": "K003",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "The line C-Bb-Ab-G-F with E natural outlines F minor, and Ab, Eb, Db and Gb follow, with no A natural after the moment."
+ },
+ {
+  "name": "K004",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "Ab-B-D after F-Ab, then F#-A-C-Eb and an arrival on G, is a C minor approach to the dominant, following Eb major with Bb and Ab."
+ },
+ {
+  "name": "K005",
+  "verdict": "plausible",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "E#-G#-B-D leads into the F# chord, and after a B minor chord the music cadences in F# minor (F#m/A, G# half-diminished, E#, F#m). The A# makes the moment a major tonic or V of iv, but it takes part in the change."
+ },
+ {
+  "name": "K006",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The chord Ab-C-D#(Eb)-F# is the augmented sixth borrowed from C minor over a C bass, though it resolves to C major with E natural."
+ },
+ {
+  "name": "K007",
+  "verdict": "doubtful",
+  "relation": "key just left (subdominant)",
+  "confidence": "medium",
+  "reason": "G#-B-D-F leads to A minor/F harmony and a cadence E7-Am. D minor was left at m27 and the G# chord could only be its viio of V, with just a passing D minor touch over the A pedal later."
+ },
+ {
+  "name": "K008",
+  "verdict": "wrong",
+  "relation": "unrelated (key a whole step below)",
+  "confidence": "high",
+  "reason": "F-Ab-C moves through A natural to Bb7 and Eb with D and G natural. No Db or Gb sounds anywhere near."
+ },
+ {
+  "name": "K009",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The G7 with Ab-G above it moves at once to Ab/C, then Bb-Db-Fb, Eb7 and Ab, so the moment leads straight into Ab, though its B natural is chromatic there."
+ },
+ {
+  "name": "K010",
+  "verdict": "doubtful",
+  "relation": "key tonicized by the chord",
+  "confidence": "medium",
+  "reason": "E-G-Bb resolves to Ab-F, a brief tonicization of F minor, but the Bb accompaniment and the bass run Ab-G-F-Eb keep it inside Eb major."
+ },
+ {
+  "name": "K011",
+  "verdict": "plausible",
+  "relation": "dominant key",
+  "confidence": "high",
+  "reason": "The sustained A7 (C#-E-G-A) resolves to several bars of unison D and is followed by A-C#-G over D, so the moment is V7 of D."
+ },
+ {
+  "name": "K012",
+  "verdict": "doubtful",
+  "relation": "relative key of the subdominant (supertonic)",
+  "confidence": "medium",
+  "reason": "Eb-G-C can be a C minor sixth chord and C minor sounded at m54, but here C is a passing melody note over Eb leading to F and Bb harmony with A natural, without a G major chord."
+ },
+ {
+  "name": "K013",
+  "verdict": "plausible",
+  "relation": "key tonicized by the chord (subdominant)",
+  "confidence": "medium",
+  "reason": "A full bar of C7 with Bb and Db resolves to a full bar of F with E natural in the bass figure and the melody C-Bb-A-F. The music moves on to F#dim and C minor right after."
+ },
+ {
+  "name": "K014",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The F#-A-B chord moves to G in the bass, and G major takes over within two beats, confirmed by C, Am, D7 and G at m84-85. No D# sounds at the moment."
+ },
+ {
+  "name": "K015",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "Ab-Eb-Cb is the A-flat minor tonic, followed by D-F-Ab-Bb and Eb7. The C natural returns only in m164."
+ },
+ {
+  "name": "K016",
+  "verdict": "doubtful",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "The Bb chord is a phrase end recalling the Bb cadence at m12, but Ab sounds before and after it and it goes straight to Eb, so it is heard as a half cadence."
+ },
+ {
+  "name": "K017",
+  "verdict": "plausible",
+  "relation": "key just left",
+  "confidence": "high",
+  "reason": "The F minor harmony of m39 continues with F-Ab-C held over the added D, and all the notes fit F minor before B natural turns to C minor."
+ },
+ {
+  "name": "K018",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "high",
+  "reason": "Bb-Db-F is a B-flat minor tonic sustained for the bar and continued over Db in the next, before E natural and C lead to F minor."
+ },
+ {
+  "name": "K019",
+  "verdict": "wrong",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "The moment is the melodic B natural in a line returning to C, followed by B-F-A over C and a long C major chord. No Bb sounds."
+ },
+ {
+  "name": "K020",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The moment lies in a bass descent E-Eb-D-Db-C after an F minor chord. The Eb with G and C and the Db colour it as C minor, though E natural frames the passage and C major follows."
+ }
+]

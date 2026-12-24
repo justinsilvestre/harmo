@@ -1,0 +1,20 @@
+E053: early-choral-monteverdi-claudio-madrigals-book-4-05, measure 2, time 4 (quarter notes from the start)
+judging point: time 12 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V6
+chord to judge: F# d (F-sharp diminished triad, root position)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-05 around 4
+--- expert (main)
+m1          0.00   ?
+m2          4.00   g: V6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 1: G3 Bb3
+  m1 2: G3 Bb3
+  m1 3: D5 [G3 Bb3]
+  m2 4: F#3 A3 D5   <== the moment
+  m2 7: F#3 A3 D5
+  m3 8: F#3 A3 D5
+  m3 8.5: C5 [F#3 A3]
+  m3 9: C5 [F#3 A3]
+  m3 10: G3 Bb4
+  m4 12: D3 G3 Bb4   (last onset heard by the judging point)
