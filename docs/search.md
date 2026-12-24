@@ -57,7 +57,7 @@ Every setting can be changed on the command line of `bench`, `differences`, `res
 
 | setting | default | what it decides | why this value |
 |---|---|---|---|
-| `offer_lag` | 2 quarter notes | how long after a moment the states are read for the readings offered at the time, and how far ahead any rule or condition may look | a listener makes sense of a note from the notes just after it, as [How the engine works](engine.md) requires |
+| `offer_lag` | 2 quarter notes | how long after a moment the states are read for the readings offered at the time. The rules and conditions look two quarter notes ahead whatever this is set to | a listener makes sense of a note from the notes just after it, as [How the engine works](engine.md) requires |
 | `settled_lag` | 8 quarter notes | how long after a moment the readings offered count as settled: `analyze` and `explain` show them then, and the bench's [second check](measures.md#judging-points) judges them then | two bars of 4/4, by which time later music has told apart most of what was unsettled |
 | `texture_analysis` | off | whether the search first reads the voices that a passage implies ([Texture](design/listener-state.md#texture-the-voices-the-notes-are-heard-in)) | no condition reads the texture yet; `harmo explain` reports it |
 | `safety_stop` | 20000 | the most states held after a slice before the search stops with a report; 0 sets no limit | a guard on running time only |
