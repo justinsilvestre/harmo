@@ -11,9 +11,9 @@ pub mod properties;
 use crate::engine::model::ChordSegment;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
-use crate::engine::ruleset::RuleSet;
+use crate::engine::parents::opens::{KeptOut, OpensAfter};
 use crate::engine::search::evidence::RuledOut;
-use crate::engine::search::exits::{Exits, Predecessor, begins_again};
+use crate::engine::search::exits::{Exits, Predecessor};
 use crate::engine::search::pending::Pending;
 use crate::engine::search::proposals::Opening;
 use std::collections::{BTreeMap, HashMap};
@@ -36,8 +36,11 @@ pub enum Outcome {
     /// No sign in the notes brings the reading's key into play after the hypothesis.
     NoSign,
     /// A note outside the chord of the hypothesis owes a resolution within it, so that chord does not give way
-    /// (`unresolved::ends_resolved`).
+    /// (`unresolved::owed`).
     Unresolved,
+    /// A pedal point under the chord of the hypothesis is left where the reading would open, whose chord does not
+    /// agree with it (`unresolved::pedal_left`).
+    PedalLeft,
     /// The reading opens after another hypothesis whose state differs in what the search's own tests read later:
     /// the keys in play, or what the test of a new chord's entry reads.
     MergedApart,
@@ -48,7 +51,8 @@ pub enum Outcome {
     /// The hypothesis proposed opens a new chord where the notes do not point away from the chord held
     /// (principle 1 of the design).
     NoChordEntry,
-    /// Before any key is settled, a note outside the scale of the hypothesis's opening key rules it out.
+    /// Before any key is settled, a note outside the scale of the hypothesis's opening key rules it out, or keeps a
+    /// first chord from opening in that key.
     OutsideOpeningScale,
     /// A sign settled the opening reading on another key, so the hypothesis's opening key leaves play.
     OpeningSharpened,
@@ -62,6 +66,19 @@ pub enum Outcome {
     Unaccounted,
     /// The record counts the parents of a new reading otherwise than the search chose them: the record is wrong.
     RecordDisagrees,
+}
+
+impl From<KeptOut> for Outcome {
+    fn from(why: KeptOut) -> Outcome {
+        match why {
+            KeptOut::NotAdmitted => Outcome::NotAdmitted,
+            KeptOut::OutsideFirstScale => Outcome::OutsideOpeningScale,
+            KeptOut::NoSign => Outcome::NoSign,
+            KeptOut::BeginsAgain => Outcome::Restated,
+            KeptOut::PedalLeft(_) => Outcome::PedalLeft,
+            KeptOut::Unresolved(_) => Outcome::Unresolved,
+        }
+    }
 }
 
 impl Outcome {
@@ -106,25 +123,21 @@ impl SliceAudit {
 pub struct View<'a> {
     pub exits: &'a Exits,
     pub moment: &'a Moment<'a>,
-    pub rules: &'a RuleSet,
 }
 
 impl View<'_> {
-    /// Records the outcome of the reading `opening` after each exit, given the parents the search chose for it.
+    /// Records the outcome of the reading `opening` after each exit, given what was decided there and the parents the
+    /// search chose for it.
     pub fn record_opening(
         &self,
         audit: &mut SliceAudit,
         (opening, opened): (&Opening, &ChordSegment),
-        parents: &[(Predecessor, Vec<KeyHypothesisId>)],
+        (decided, parents): (&OpensAfter, &[(Predecessor, Vec<KeyHypothesisId>)]),
     ) {
-        let outcomes: Vec<Option<Outcome>> =
-            (0..self.exits.keys.len()).map(|p| self.tested(p, opening)).collect();
-        let open = outcomes.iter().filter(|outcome| outcome.is_none()).count();
-        for (p, outcome) in outcomes.iter().enumerate() {
-            if let Some(outcome) = outcome {
-                audit.add(*outcome, 1, || self.describe(p, opening));
-            }
+        for &(position, why) in &decided.left_out {
+            audit.add(why.into(), 1, || self.describe(position, opening));
         }
+        let open = decided.kept.len();
         let merged: usize = parents.iter().map(|(_, merged)| merged.len()).sum();
         audit.add(Outcome::Opened, parents.len(), String::new);
         audit.add(Outcome::Merged, merged, String::new);
@@ -133,23 +146,6 @@ impl View<'_> {
             format!("{} parents and merged, {} exits open to {}", counted, open, self.reading(opening))
         });
         self.record_merged_apart(audit, (opening, opened), parents);
-    }
-
-    /// Returns the outcome of a named test for the reading after an exit, or `None` where the reading may open
-    /// after it.
-    pub(crate) fn tested(&self, p: usize, opening: &Opening) -> Option<Outcome> {
-        let exit = &self.exits.keys[p];
-        if !self.exits.admits(p, &opening.reading, self.rules) {
-            return Some(Outcome::NotAdmitted);
-        }
-        if !self.exits.has_sign(p, opening, self.moment) {
-            return Some(Outcome::NoSign);
-        }
-        if begins_again(exit.segment.as_ref(), opening) {
-            return Some(Outcome::Restated);
-        }
-        (!self.exits.rehears(p) && !self.exits.ends_resolved(p, self.moment, opening.reading.chord))
-            .then_some(Outcome::Unresolved)
     }
 
     /// Counts each merged history whose state differs from its parent's in what the search's own tests read later.
@@ -178,7 +174,7 @@ impl View<'_> {
     }
 
     /// Returns what the search's own tests read later of the state an exit leaves once the reading opens after it
-    /// and is remembered: the tests of entry read the key held and the keys in play (`Exits::has_sign`,
+    /// and is remembered: the tests of entry read the key held and the keys in play (`Exits::opens_after`,
     /// `search::listener::keys`), and the test of a new chord's entry, made on the history held for a state, reads
     /// the chord before (`search::listener::chord::entry_read`). The admission hooks read only the key held, which
     /// the reading's own key fixes.

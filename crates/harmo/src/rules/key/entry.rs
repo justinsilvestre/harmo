@@ -66,12 +66,12 @@ fn admits(context: &KeyAdmitContext, params: &[f64]) -> bool {
 pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut R) -> bool {
     let Some(held) = context.held else { return true };
     let (chord, key) = (context.next.chord, context.next.function.key);
-    if key == held.key || is_diatonic(chord, key) || is_chord_of(chord, held.key) {
+    if key == held || is_diatonic(chord, key) || is_chord_of(chord, held) {
         return true;
     }
     if R::ON {
         let finding = Finding::new("not_entered")
-            .value("held", held.key.name())
+            .value("held", held.name())
             .value("key", key.name())
             .value("root", tpc_name(chord.root))
             .value("quality", chord.quality.label())
@@ -129,7 +129,6 @@ fn pitch_classes(chord: Chord) -> u16 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::engine::key::hooks::HeldKey;
     use crate::engine::model::{Category, Function, Reading};
     use crate::pitch::tpc_from_name;
     use crate::theory::chord::Quality;
@@ -143,8 +142,7 @@ mod tests {
     }
 
     fn admitted(held: Key, reading: Reading) -> bool {
-        let held = Some(HeldKey { key: held, diatonic_heard: true });
-        admits(&KeyAdmitContext { held, next: &reading }, &[])
+        admits(&KeyAdmitContext { held: Some(held), next: &reading }, &[])
     }
 
     fn applied(chord: Chord, key: Key, tonicized: Key) -> Reading {

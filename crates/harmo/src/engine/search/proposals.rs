@@ -1,6 +1,5 @@
 //! The new readings that the search proposes for a segment opening on a slice.
 
-use crate::engine::key::hooks::HeldKey;
 use crate::engine::model::{ChordSegment, Reading};
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
@@ -8,6 +7,7 @@ use crate::engine::search::segment_extension::open_segment;
 use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
+use crate::theory::key::Key;
 
 /// A chord proposed for a segment opening on a slice.
 pub struct ProposedChord {
@@ -44,7 +44,7 @@ pub fn propose(
     chords: Vec<ProposedChord>,
     moment: &Moment,
     rules: &RuleSet,
-    held: &[Option<HeldKey>],
+    held: &[Option<Key>],
 ) -> Proposals {
     let open = |reading: Reading| opening(reading, &chords);
     let admitted = |reading: &Reading| held.iter().any(|&key| rules.key.admits(key, reading));

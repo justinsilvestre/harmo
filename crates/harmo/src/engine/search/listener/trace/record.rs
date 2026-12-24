@@ -1,17 +1,19 @@
 //! What a trace records (`search::listener::trace`).
 
 use crate::engine::model::KeyHypothesisId;
+use crate::engine::parents::opens::{GivesWay, KeptOut, Opens};
 use crate::engine::search::audit::Outcome;
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::stray::Stray;
-use crate::rules::chord::condition::unresolved::NoKind;
-use crate::rules::chord::nonchord_tone::Motion;
+use crate::rules::chord::condition::unresolved::{NoKind, NoteOutside};
+use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
+use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::rules::key::in_play::Sign;
 use crate::rules::key::sign::SignTest;
-use crate::score::slicing::SliceNote;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -90,6 +92,17 @@ pub struct Culprit {
     pub why: NoKind,
 }
 
+impl Culprit {
+    /// Returns a note that keeps a chord from giving way or rules it out at slice `index`, with its line as the
+    /// listener heard it there.
+    pub fn of(outside: NoteOutside, (slices, index): (&[Slice], usize)) -> Culprit {
+        let onset = outside.onset as usize;
+        let note = slices[onset].notes[outside.note as usize];
+        let line = NoteLine::heard_by_listener(slices, onset, &note, slices[index].start + LOOK_AHEAD);
+        Culprit { onset, note, approach: line.approach(), departure: line.departure(), why: outside.why }
+    }
+}
+
 impl PartialEq for Culprit {
     fn eq(&self, other: &Culprit) -> bool {
         let note = |c: &Culprit| (c.onset, c.note.midi, c.note.tpc, c.note.part, c.note.voice);
@@ -132,9 +145,9 @@ impl Opening {
     pub fn kept_from(&self) -> Vec<(Option<Outcome>, usize)> {
         let mut kept: Vec<(Option<Outcome>, usize)> = Vec::new();
         for (tried, count) in &self.tried {
-            match kept.iter_mut().find(|(o, _)| *o == tried.outcome) {
+            match kept.iter_mut().find(|(o, _)| *o == tried.outcome()) {
                 Some(entry) => entry.1 += count,
-                None => kept.push((tried.outcome, *count)),
+                None => kept.push((tried.outcome(), *count)),
             }
         }
         kept
@@ -144,8 +157,10 @@ impl Opening {
 /// A held interpretation that a new reading was tried after.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Tried {
-    /// The test that kept the reading from opening after it, or `None` where none did.
-    pub outcome: Option<Outcome>,
+    /// Why the reading opens after it, or why it does not.
+    pub decision: Result<Opens, KeptOut>,
+    /// The other reasons that would have kept the reading out, had the one that decided not.
+    pub also: Vec<KeptOut>,
     /// The keys it holds, or `None` at the start of the piece.
     pub keys: Option<KeysHeld>,
     /// The reading of its last segment.
@@ -155,10 +170,21 @@ pub struct Tried {
     /// Where no sign was heard: for each key it holds, the tests of a sign of the reading's key made from it and
     /// whether each passed (`rules::key::sign::sign_found`).
     pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,
-    /// Whether the notes rule out the chord it holds, so that it rehears its chord here (`listener::rehear`).
-    pub rehears: bool,
-    /// Where a note outside its chord owes a resolution within it (`Outcome::Unresolved`): that note.
+    /// Where a note outside its chord keeps that chord from giving way: that note.
     pub owed: Option<Culprit>,
+}
+
+impl Tried {
+    /// The test that kept the reading from opening after it, or `None` where none did.
+    pub fn outcome(&self) -> Option<Outcome> {
+        self.decision.err().map(Outcome::from)
+    }
+
+    /// Whether the notes rule out the chord it holds, so that the reading opens as its chord reheard
+    /// (`listener::rehear`).
+    pub fn is_reheard(&self) -> bool {
+        matches!(self.decision, Ok(Opens { before: GivesWay::Reheard, .. }))
+    }
 }
 
 /// The keys an interpretation holds, and since where, as its own history shows.

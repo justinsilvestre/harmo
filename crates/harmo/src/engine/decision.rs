@@ -86,6 +86,31 @@ pub fn fails<D: Reason>(failed: bool, why: impl FnOnce() -> D) -> Result<(), D> 
     Err(why)
 }
 
+/// Gives `why` where a test found one.
+pub fn stops<D: Reason>(why: Option<D>) -> Result<(), D> {
+    why.map_or(Ok(()), |why| fails(true, || why))
+}
+
+/// Why a step lets something in, for a test that must find one.
+pub trait LetIn {
+    /// Stands for the reason where a unit test has switched off the test that found none.
+    #[cfg(test)]
+    const SWITCHED_OFF: Self;
+}
+
+/// Gives the reason found for letting something in, or `why` it is kept out where none was found.
+pub fn found<K: LetIn, D: Reason>(found: Option<K>, why: impl FnOnce() -> D) -> Result<K, D> {
+    if let Some(let_in) = found {
+        return Ok(let_in);
+    }
+    let why = why();
+    #[cfg(test)]
+    if switch::is_off(why.rule()) {
+        return Ok(K::SWITCHED_OFF);
+    }
+    Err(why)
+}
+
 /// Switches one rule off, for the unit tests of this crate only.
 #[cfg(test)]
 pub mod switch {

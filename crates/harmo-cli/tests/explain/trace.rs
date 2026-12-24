@@ -267,7 +267,7 @@ fn a_note_named_as_ruling_a_chord_out_lies_outside_that_chord() {
 fn where_no_sign_lets_a_reading_open_every_key_held_was_tried_and_gave_none() {
     for (record, _) in all_traced() {
         let tried = record.openings.iter().flat_map(|o| &o.tried);
-        for (t, _) in tried.filter(|(t, _)| t.outcome == Some(Outcome::NoSign) && t.keys.is_some()) {
+        for (t, _) in tried.filter(|(t, _)| t.outcome() == Some(Outcome::NoSign) && t.keys.is_some()) {
             assert!(!t.signs.is_empty() && t.signs.iter().all(|(_, tests)| tests.iter().any(|(_, p)| !p)));
         }
     }
@@ -521,7 +521,7 @@ fn a_chord_told_as_continuing_began_before_the_slice_where_it_would_begin_again(
     let mut checked = 0;
     for (record, _) in all_traced() {
         for opening in &record.openings {
-            for (tried, _) in opening.tried.iter().filter(|(t, _)| t.outcome == Some(Outcome::Restated)) {
+            for (tried, _) in opening.tried.iter().filter(|(t, _)| t.outcome() == Some(Outcome::Restated)) {
                 let start = tried.previous_start.expect("where the chord sounding began");
                 assert!(start < opening.slice, "began at {start}, not before {}", opening.slice);
                 assert_eq!(tried.previous.map(|p| p.chord()), Some(opening.reading.chord()));

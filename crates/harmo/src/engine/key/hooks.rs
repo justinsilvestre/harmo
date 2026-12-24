@@ -10,19 +10,10 @@ pub type InterpretFn = fn(Key, Chord) -> Vec<Function>;
 /// Reports whether a reading may open a new segment after an interpretation (a hard constraint).
 pub type AdmitFn = fn(&KeyAdmitContext, &[f64]) -> bool;
 
-/// What a rule that admits readings knows of the interpretation before a new segment:
-/// the key it holds once its last segment closes, and whether a chord whose notes all lie in that key's scale
-/// has sounded in the key's area.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct HeldKey {
-    pub key: Key,
-    pub diatonic_heard: bool,
-}
-
 /// What an admission hook receives: the key held before a new segment, `None` at the start of the piece,
 /// and the reading proposed for the segment.
 pub struct KeyAdmitContext<'a> {
-    pub held: Option<HeldKey>,
+    pub held: Option<Key>,
     pub next: &'a Reading,
 }
 

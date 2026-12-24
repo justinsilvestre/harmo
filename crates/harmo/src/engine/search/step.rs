@@ -5,15 +5,18 @@ use crate::engine::hypothesis::Hypothesis;
 use crate::engine::merged::merge_key;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
 use crate::engine::moment::Moment;
+use crate::engine::parents::opens::{KeptOut, Opens, OpensAfter};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
-use crate::engine::search::audit::{SliceAudit, View};
+use crate::engine::search::audit::{Outcome, SliceAudit, View};
 use crate::engine::search::continuations::{continuations, extend_chord_hypotheses};
 use crate::engine::search::exits::{Exits, Predecessor};
+use crate::engine::search::listener::{trace, watch};
 use crate::engine::search::pending::Pending;
 use crate::engine::search::proposals::{Opening, Proposals, propose, propose_chords};
 use crate::engine::search::segment_extension::held_bass_after;
 use crate::engine::search::timing::{SearchPart, Stopwatch};
+use crate::theory::label::Label;
 use std::collections::HashMap;
 use std::ops::Range;
 
@@ -68,62 +71,65 @@ impl Search<'_> {
         pending
     }
 
-    fn view<'a>(&'a self, exits: &'a Exits, moment: &'a Moment<'a>) -> View<'a> {
-        View { exits, moment, rules: self.rules }
-    }
-
     /// Tells the probe's watch and the trace of a new reading proposed: after how many held hypotheses it opens,
-    /// and what kept it from opening after the others.
-    fn watch_opening(&self, moment: &Moment, opening: &Opening, exits: &Exits, parents: usize) {
+    /// and what was decided of it after each.
+    fn tell_opening(
+        &self,
+        (moment, exits): (&Moment, &Exits),
+        opening: &Opening,
+        (decided, parents): (&OpensAfter, usize),
+    ) {
         let r = opening.reading;
-        let label =
-            crate::theory::label::Label::new(r.function.key, r.function.tonicized, r.chord, opening.bass);
-        let view = self.view(exits, moment);
-        let outcomes: Vec<_> = (0..exits.keys.len()).map(|p| view.tested(p, opening)).collect();
-        let mut tested = std::collections::BTreeMap::new();
-        for outcome in &outcomes {
-            let name = outcome.map_or("open".to_string(), |o| format!("{o:?}"));
-            *tested.entry(name).or_insert(0) += 1;
+        let label = Label::new(r.function.key, r.function.tonicized, r.chord, opening.bass);
+        if watch::is_on() {
+            let mut tested = std::collections::BTreeMap::new();
+            for (_, why) in &decided.left_out {
+                *tested.entry(format!("{:?}", Outcome::from(*why))).or_insert(0) += 1;
+            }
+            if !decided.kept.is_empty() {
+                tested.insert("open".to_string(), decided.kept.len());
+            }
+            watch::opening(moment, &label, parents, &tested);
         }
-        crate::engine::search::listener::watch::opening(moment, &label, parents, &tested);
-        if crate::engine::search::listener::trace::follows_opening(moment, &label) {
-            let tried = outcomes
-                .iter()
-                .enumerate()
-                .map(|(p, &outcome)| self.tried(moment, exits, (p, opening), outcome));
-            crate::engine::search::listener::trace::opening(moment, label, parents, tried.collect());
+        if trace::follows_opening(moment, &label) {
+            let mut after: Vec<(usize, Result<Opens, KeptOut>)> =
+                decided.kept.iter().map(|&(position, why)| (position, Ok(why))).collect();
+            after.extend(decided.left_out.iter().map(|&(position, why)| (position, Err(why))));
+            after.sort_unstable_by_key(|(position, _)| *position);
+            let tried = after.into_iter().map(|after| self.tried((moment, exits), opening, after));
+            trace::opening(moment, label, parents, tried.collect());
         }
     }
 
-    /// Returns, for the trace, what became of a new reading after the hypothesis of one exit: the test that kept it
-    /// out, the keys the hypothesis holds and since where, and, where no sign was heard, the tests of a sign made.
+    /// Returns, for the trace, what was decided of a new reading after the hypothesis of one exit, with every other
+    /// test that would have kept it out, the keys the hypothesis holds and since where, and, where its key was not let
+    /// in, the tests of a sign made.
     fn tried(
         &self,
-        moment: &Moment,
-        exits: &Exits,
-        (p, opening): (usize, &Opening),
-        outcome: Option<crate::engine::search::audit::Outcome>,
-    ) -> crate::engine::search::listener::trace::Tried {
-        use crate::engine::search::audit::Outcome;
-        use crate::engine::search::listener::trace;
-        let exit = &exits.keys[p];
-        let keys = exit.memory.map(|memory| trace::keys_held(moment, exit.hypothesis, memory.play));
-        let signs = match outcome {
-            Some(Outcome::NoSign | Outcome::NotAdmitted) => exits.sign_tests(p, opening, moment),
+        (moment, exits): (&Moment, &Exits),
+        opening: &Opening,
+        (position, decision): (usize, Result<Opens, KeptOut>),
+    ) -> trace::Tried {
+        let exit = &exits.keys[position];
+        let stops = exits.stops(position, opening, moment, self.rules);
+        debug_assert_eq!(stops.first().copied(), decision.err());
+        let signs = match decision {
+            Err(KeptOut::NoSign | KeptOut::NotAdmitted) => exits.sign_tests(position, opening, moment),
             _ => Vec::new(),
         };
-        let previous_start = exit.segment.map(|s| s.heard.start as usize);
-        let rehears = exits.rehears(p);
-        let owed = (outcome == Some(Outcome::Unresolved))
-            .then(|| exits.owed(p, moment, opening.reading.chord))
-            .flatten();
+        let owed = match decision {
+            Err(KeptOut::PedalLeft(note) | KeptOut::Unresolved(note)) => {
+                Some(trace::Culprit::of(note, (moment.slices, moment.index)))
+            }
+            _ => None,
+        };
         trace::Tried {
-            outcome,
-            keys,
+            decision,
+            also: stops.into_iter().skip(1).collect(),
+            keys: exit.memory.map(|memory| trace::keys_held(moment, exit.hypothesis, memory.play)),
             previous: exit.segment.map(|s| s.label()),
-            previous_start,
+            previous_start: exit.segment.map(|s| s.heard.start as usize),
             signs,
-            rehears,
             owed,
         }
     }
@@ -131,28 +137,22 @@ impl Search<'_> {
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.
     fn open(&mut self, pending: &mut Pending, moment: &Moment, proposals: &Proposals, exits: &Exits) {
         let mut audit = self.audit.take();
-        let predecessors = |opening: &Opening| {
-            let opened = &proposals.chords[opening.chord_index].segment;
-            exits.parents_by_state(opening, opened, moment, (self.rules, self.config))
-        };
         let mut leads: Vec<(&Opening, Predecessor)> = Vec::new();
         for opening in &proposals.openings {
-            let parents = predecessors(opening);
-            if crate::engine::search::listener::trace::is_on()
-                && !crate::engine::search::listener::watch::is_on()
-            {
-                self.watch_opening(moment, opening, exits, parents.len());
+            let read = (opening, &proposals.chords[opening.chord_index].segment);
+            let decided = exits.opens_after(opening, moment, self.rules);
+            let parents = exits.parents_by_state(&decided.kept, read, moment, self.config);
+            if trace::is_on() || watch::is_on() {
+                self.tell_opening((moment, exits), opening, (&decided, parents.len()));
             }
-            if crate::engine::search::listener::watch::is_on() {
-                self.watch_opening(moment, opening, exits, parents.len());
+            if watch::is_on() {
                 let merges: Vec<(KeyHypothesisId, Vec<KeyHypothesisId>)> = (parents.iter())
                     .map(|(p, merged)| (exits.keys[p.exit].hypothesis, merged.clone()))
                     .collect();
-                crate::engine::search::listener::watch::opening_merges(moment, &merges);
+                watch::opening_merges(moment, &merges);
             }
             if let Some(audit) = audit.as_mut() {
-                let opened = &proposals.chords[opening.chord_index].segment;
-                self.view(exits, moment).record_opening(audit, (opening, opened), &parents);
+                View { exits, moment }.record_opening(audit, read, (&decided, &parents));
             }
             for (predecessor, merged) in parents {
                 if !merged.is_empty() {

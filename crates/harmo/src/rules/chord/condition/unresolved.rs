@@ -57,7 +57,7 @@ pub enum NoKind {
     Leaving,
     /// It makes a nonchord tone of a kind, but the note it moves to, at the slice and note given, is neither a
     /// member of the chord nor a nonchord tone of a kind its own line shows.
-    Resolution(NonchordKind, (usize, usize)),
+    Resolution(NonchordKind, (u32, u32)),
     /// It stops where every voice rests, in notes that state no chord.
     StopsAtRest,
     /// It enters after a rest of every voice, in notes that state no chord.
@@ -68,10 +68,24 @@ pub enum NoKind {
     PedalLeft,
     /// It makes a nonchord tone of a kind other than a passing tone, accented, and moves to the note at the slice
     /// and note given, a nonchord tone itself, where it should resolve to a chord tone (`names_figure`).
-    Figure(NonchordKind, (usize, usize)),
+    Figure(NonchordKind, (u32, u32)),
     /// Its chord gave way before its line resolved it, where the sources place the resolution of its kind within
-    /// the chord, or its leaving, heard where the next chord begins, fits no kind (`ends_resolved`).
+    /// the chord, or its leaving, heard where the next chord begins, fits no kind (`owed`).
     Unresolved(Option<NonchordKind>),
+}
+
+/// A note outside a chord, struck at slice `onset` as the note at `note` there, and why it fits no kind of nonchord tone.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NoteOutside {
+    pub onset: u32,
+    pub note: u32,
+    pub why: NoKind,
+}
+
+impl NoteOutside {
+    fn of(pending: &Unresolved, why: NoKind) -> NoteOutside {
+        NoteOutside { onset: pending.onset as u32, note: pending.note as u32, why }
+    }
 }
 
 /// Tells the trace of the note outside the chord, struck at slice `onset`, that rules the chord out, and why.
@@ -194,21 +208,21 @@ impl PendingLines {
     }
 }
 
-/// Reports whether a chord, `chord`, may begin at slice `index` after a history whose chord held `before`, by the
-/// pedal points it held as not yet ended (`pedal_end`): one whose line leaves it at this slice ends without any chord
+/// Returns the pedal point that a history whose chord held `before` held as not yet ended (`pedal_end`), where it
+/// keeps a chord, `chord`, from beginning at slice `index`: one whose line leaves it at this slice ends without any chord
 /// agreeing with it, when a pedal "finally ends up as a chord tone when the harmony is once more in agreement with
 /// it" (Kostka, Payne and Almén 2023, p. 210), so it fits no kind under the chord before, which that history cannot
 /// have held. The chord beginning there agrees with it where it has the pedal's pitch class. A note whose line shows
 /// another kind, by which it would stand under the chord before, is no pedal that must end so: the next chord does
 /// not judge how the kinds of the chord before resolve.
-pub fn ends_pedals(
+pub fn pedal_left(
     (slices, index, lines): (&[Slice], usize, &PendingLines),
     before: &ChordListening,
     chord: Chord,
-) -> bool {
-    let left = before.unresolved().filter(|unresolved| unresolved.pedal).any(|pending| {
+) -> Option<NoteOutside> {
+    let left = before.unresolved().filter(|unresolved| unresolved.pedal).find(|pending| {
         let note = slices[pending.onset].notes[pending.note];
-        let line = lines.line(slices, index, &pending);
+        let line = lines.line(slices, index, pending);
         let Some((slice, next)) = line.next_at else { return false };
         let class = note.midi.rem_euclid(12);
         let agrees = chord.members().any(|tpc| i32::from(pitch_class(tpc)) == class);
@@ -219,15 +233,15 @@ pub fn ends_pedals(
             );
         slice <= index && slices[slice].notes[next].midi.rem_euclid(12) != class && !other_kind && !agrees
     });
-    if left && fires::is_on() {
+    if left.is_some() && fires::is_on() {
         fires::print("upper_pedal_change", slices[index].start, slices[index].start, None);
     }
-    !left
+    left.map(|pending| NoteOutside::of(&pending, NoKind::PedalLeft))
 }
 
-/// Reports whether a chord, `chord` begun at slice `start`, may give way at slice `index` after a history whose
-/// chord held `before`, by the notes outside it whose kind was not yet shown (decision 10), where the chord `next`
-/// would begin. The kinds are defined by the chord tones beside them, and the sources place the
+/// Returns the note outside a chord, `chord` begun at slice `start`, that keeps it from giving way at slice `index`
+/// after a history whose chord held `before`, where the chord `next` would begin: one whose kind was not yet shown
+/// (decision 10) and that owes a resolution within the chord, with its kind, if its line shows one. The kinds are defined by the chord tones beside them, and the sources place the
 /// resolution of four of them inside the chord they embellish: the neighbor tone embellishes "a single tone, which
 /// is heard both before and after the neighbor" (Kostka, Payne and Almén 2023, p. 195), and "departs from a chord
 /// tone by step and returns to the same tone" (Burstein and Straus 2016, p. 129); at a suspension "the bass will
@@ -243,49 +257,31 @@ pub fn ends_pedals(
 /// tone reached from another note outside the chord within it is a run of passing tones, which fills a gap between
 /// two tones (p. 187), and the chord does not give way before it reaches a member, of its own chord or, going on by
 /// step, of the next (`run_reaches`). A note whose leaving lies past the look-ahead still is not judged.
-pub fn ends_resolved(
-    (slices, index, lines): (&[Slice], usize, &PendingLines),
-    before: &ChordListening,
-    (chord, start): (Chord, usize),
-    next: Chord,
-) -> bool {
-    let owed = owed((slices, index, lines), before, (chord, start), next);
-    if owed.is_some() && fires::is_on() {
-        fires::print("resolve_in_chord", slices[index].start, slices[index].start, None);
-    }
-    owed.is_none()
-}
-
-/// Returns the note outside a chord, `chord` begun at slice `start`, that owes a resolution within it where the next
-/// chord would begin at slice `index` (`ends_resolved`), as the trace tells it, with its kind, if its line shows one.
 pub fn owed(
     (slices, index, lines): (&[Slice], usize, &PendingLines),
     before: &ChordListening,
     (chord, start): (Chord, usize),
     next: Chord,
-) -> Option<crate::engine::search::listener::trace::Culprit> {
-    let pending = before.unresolved().filter(|pending| !pending.awaits_next_chord && !pending.pedal);
-    pending.into_iter().find_map(|pending| {
+) -> Option<NoteOutside> {
+    let mut pending = before.unresolved().filter(|pending| !pending.awaits_next_chord && !pending.pedal);
+    let owed = pending.find_map(|pending| {
         let note = slices[pending.onset].notes[pending.note];
         if is_upper_pedal(slices, pending.onset, &note) {
             return None;
         }
         let line = lines.line(slices, index, &pending);
         let kind = line.kind(pending.held_into_chord, false);
-        owes(slices, (pending.onset, &line), kind, (chord, start, index), next).then_some(
-            crate::engine::search::listener::trace::Culprit {
-                onset: pending.onset,
-                note,
-                approach: line.approach(),
-                departure: line.departure(),
-                why: NoKind::Unresolved(kind),
-            },
-        )
-    })
+        let owes = owes(slices, (pending.onset, &line), kind, (chord, start, index), next);
+        owes.then(|| NoteOutside::of(&pending, NoKind::Unresolved(kind)))
+    });
+    if owed.is_some() && fires::is_on() {
+        fires::print("resolve_in_chord", slices[index].start, slices[index].start, None);
+    }
+    owed
 }
 
 /// Reports whether a note outside a chord, struck at slice `onset` and pending where the chord, `chord` begun at
-/// slice `start`, gives way at slice `index`, owes a resolution within it (`ends_resolved`). A suspension or
+/// slice `start`, gives way at slice `index`, owes a resolution within it (`owed`). A suspension or
 /// retardation always does: "the bass will sometimes move on to another chord tone at the same time as the
 /// suspension resolves" (KPA p. 196), the chord going on. So does an accented neighbor tone or appoggiatura, struck
 /// on a stronger beat than the note it moves to, since "the complete harmony might appear only when the embellishment
@@ -561,13 +557,13 @@ fn resolution(
     let is_ninth = is_ninth(context.chord, next.tpc);
     let verdict = match moved_to(context, line, (slice, &next), is_ninth) {
         (Verdict::NoKind(_), _) => {
-            (Verdict::NoKind(NoKind::Resolution(kind, (slice, index))), Resolved::NoKind)
+            (Verdict::NoKind(NoKind::Resolution(kind, (slice as u32, index as u32))), Resolved::NoKind)
         }
         (Verdict::Explained, Resolved::ToNonchord) if !names_figure(context, (onset, line), kind, &next) => {
             if fires::is_on() {
                 fires::print("resolve_figure", context.slice.start, context.slice.start, None);
             }
-            (Verdict::NoKind(NoKind::Figure(kind, (slice, index))), Resolved::NoKind)
+            (Verdict::NoKind(NoKind::Figure(kind, (slice as u32, index as u32))), Resolved::NoKind)
         }
         verdict => verdict,
     };

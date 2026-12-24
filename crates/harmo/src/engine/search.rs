@@ -14,6 +14,8 @@ pub mod audit;
 pub mod continuations;
 pub mod evidence;
 pub mod exits;
+#[cfg(test)]
+pub mod fixture;
 pub mod listener;
 pub mod pending;
 pub mod proposals;

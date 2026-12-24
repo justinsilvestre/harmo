@@ -316,6 +316,13 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
         Outcome::Unresolved => {
             format!("at {at}, a note outside the chord before it has not yet resolved, so that chord goes on")
         }
+        Outcome::PedalLeft => format!(
+            "at {at}, a pedal point under the chord before it moves on, and {} does not agree with it",
+            words::chord(opening.reading.chord())
+        ),
+        Outcome::OutsideOpeningScale => {
+            format!("at {at}, where the music begins, a note sounds outside {name}'s scale")
+        }
         _ => format!("at {at}, a test kept it out"),
     };
     let condition = match outcome {
@@ -740,7 +747,7 @@ fn opening_steps(record: &Record, opening: &Opening, music: Music) -> Vec<String
         cited(&proposed)
     );
     let mut steps = vec![sentence];
-    if opening.tried.iter().any(|(t, _)| t.outcome.is_none() && t.rehears) {
+    if opening.tried.iter().any(|(t, _)| t.is_reheard()) {
         let sentence = format!(
             "  {}: in some interpretations the notes rule out the chord held before, so they hear it give way here, \
              in the keys they hold",
@@ -801,7 +808,7 @@ fn kept_out(
     let name = words::key(target_key);
     let chord = words::chord(opening.reading.chord());
     let tried: Vec<&(Tried, usize)> =
-        opening.tried.iter().filter(|(t, _)| t.outcome == Some(outcome)).collect();
+        opening.tried.iter().filter(|(t, _)| t.outcome() == Some(outcome)).collect();
     if outcome == Outcome::Restated {
         let previous: Vec<Label> = {
             let mut seen: Vec<Label> = Vec::new();
@@ -842,7 +849,7 @@ fn kept_out(
         let gone = not_offered(record, &items, music).map(|gone| format!("    {gone}"));
         return [sentence].into_iter().chain(gone).collect();
     }
-    if outcome == Outcome::Unresolved {
+    if matches!(outcome, Outcome::Unresolved | Outcome::PedalLeft) {
         let mut owed: Vec<String> = Vec::new();
         for culprit in tried.iter().filter_map(|(t, _)| t.owed.as_ref()) {
             let said = music.culprit(culprit);
@@ -1728,7 +1735,8 @@ fn offered_lines(traced: &Traced, music: Music) -> Vec<String> {
     }
     let at_moment = traced.record.openings.iter().filter(|o| o.slice == target.at);
     // The chord heard at the moment that began earlier, continuing there.
-    for (t, _) in at_moment.flat_map(|o| o.tried.iter()).filter(|(t, _)| t.outcome == Some(Outcome::Restated))
+    for (t, _) in
+        at_moment.flat_map(|o| o.tried.iter()).filter(|(t, _)| t.outcome() == Some(Outcome::Restated))
     {
         if let (Some(label), Some(start)) = (t.previous, t.previous_start) {
             starts.push((start, label));
