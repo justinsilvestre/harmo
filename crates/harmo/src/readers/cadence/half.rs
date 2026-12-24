@@ -3,17 +3,18 @@
 use super::CadenceKind;
 use super::chords::{
     begins_alone, cadential_dominant_key, dominant, is_cadential_six_four, is_root_triad, is_single_voice,
-    submediant,
+    is_stated_over_root, submediant,
 };
 use super::detector::Moment;
 use super::judgment::{CadenceChord, Judgment, Role};
 use super::meter::{authentic_meter, is_strong_arrival};
 use super::restatement::begins_restatement;
 use super::rules::{ARRIVAL_METER, HALF_ARRIVAL, STANDING_ON_DOMINANT};
-use super::standing::stands_on_dominant;
+use super::standing::{prolongs_dominant, stands_on_dominant};
 use super::trace::describe;
 use crate::engine::model::KeySegment;
 use crate::readers::Finding;
+use crate::rules::key::group_boundary::begins_group;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Quality;
 use crate::theory::key::Key;
@@ -119,41 +120,48 @@ fn is_dominant_harmony(segment: &KeySegment, key: Key) -> bool {
         && matches!(chord.quality, Quality::Major | Quality::DominantSeventh)
 }
 
-/// Describes how the segments heard after a dominant show it to continue: resolving to the tonic or the
-/// submediant on a beat where an authentic or deceptive cadence could arrive, so that it is penultimate, or
-/// gaining a seventh, a dominant arrival. A tonic on a weaker beat than the dominant, and not on a strong
-/// beat, cannot be a cadential arrival, so it begins the next group rather than closing this one. So does
-/// a tonic on which earlier music returns (`cadence.restated_beginning`), and a tonic or submediant heard
-/// only as a single voice (`cadence.lone_arrival`): when the dominant does not otherwise continue, the
-/// first such chord is returned.
-fn continuation<'a>(
+/// Describes how the chord that ends the harmony of a dominant shows the dominant to be penultimate and not final: the
+/// tonic, or the submediant of the key, in root position and stated by the notes, on a beat where an authentic or deceptive
+/// cadence could arrive. The dominant's own seventh chord, and any other chord that prolongs it, are read past, since "the
+/// dominant triad may acquire a dissonant seventh or become inverted" after its arrival without weakening the cadence
+/// (Caplin 2024, p. 23, n. 70). Any other chord leaves it open whether the dominant ended a group. A tonic on a weaker beat
+/// than the dominant, and not on a strong beat, cannot be a cadential arrival, so it begins the next group rather than
+/// closing this one.
+///
+/// The chord belongs to the next group, and so leaves the half cadence standing, where a fermata ends before it, where a new
+/// group is heard to begin on it (`group_boundary::begins_group`), where earlier music returns on it
+/// (`cadence.restated_beginning`), and where it is heard only as a single voice (`cadence.lone_arrival`). It is then
+/// returned.
+pub(super) fn continuation<'a>(
     moment: &Moment,
     (dominant_segment, is_neighbor): (&KeySegment, bool),
     later: &'a [KeySegment],
 ) -> Result<Option<&'a KeySegment>, String> {
     let slices = moment.slices;
     let key = dominant_segment.function.key;
-    let mut beginning = None;
-    for segment in later.iter().filter(|s| s.function.key == key) {
-        let chord = segment.heard.chord;
-        let is_tonic = is_root_triad(segment, key.tonic);
-        let resolves = is_tonic || is_root_triad(segment, submediant(key));
-        if resolves && (is_neighbor || authentic_meter(slices, segment, dominant_segment).is_some()) {
-            let begins = begins_alone(slices, dominant_segment, segment)
-                || (is_tonic && begins_restatement(moment, segment.heard.start as usize));
-            if !begins {
-                return Err(format!(
-                    "resolves to {} within what is heard, so it is penultimate",
-                    describe(segment)
-                ));
-            }
-            beginning = beginning.or(Some(segment));
-        } else if chord.root == dominant(key) && chord.quality == Quality::DominantSeventh {
-            return Err(format!(
-                "gains a seventh in {} within what is heard, a dominant arrival",
-                describe(segment)
-            ));
-        }
+    let Some(next) = later.iter().find(|segment| !prolongs_dominant(segment, key)) else {
+        return Ok(None);
+    };
+    let is_tonic = is_root_triad(next, key.tonic);
+    let resolves = is_tonic || next.function.key == key && is_root_triad(next, submediant(key));
+    if !resolves || !is_neighbor && authentic_meter(slices, next, dominant_segment).is_none() {
+        return Ok(None);
     }
-    Ok(beginning)
+    let begins = is_in_next_group(slices, dominant_segment, next)
+        || begins_alone(slices, dominant_segment, next)
+        || is_tonic && begins_restatement(moment, next.heard.start as usize);
+    if begins {
+        return Ok(Some(next));
+    }
+    if !is_stated_over_root(slices, next) {
+        return Ok(None);
+    }
+    Err(format!("resolves to {} within what is heard, so it is penultimate", describe(next)))
+}
+
+/// Returns whether a chord after a dominant belongs to the next group: a fermata ends before it, or a new group is heard to
+/// begin on it (`group_boundary::begins_group`).
+pub(super) fn is_in_next_group(slices: &[Slice], dominant: &KeySegment, next: &KeySegment) -> bool {
+    let (from, to) = (dominant.heard.start as usize, next.heard.start as usize);
+    slices[to].phrase > slices[from].phrase || begins_group(slices, to)
 }

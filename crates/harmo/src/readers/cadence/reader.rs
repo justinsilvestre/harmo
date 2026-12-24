@@ -95,6 +95,32 @@ pub fn judgments_heard(heard: &Heard, hypothesis: KeyHypothesisId, lag: f64) -> 
     judgments_in(&segments, heard.slices(), lag)
 }
 
+/// Returns the judgments that `judgments_heard` returns for a reading that goes on along each of `ways`: the segments from
+/// the one that opens at the moment heard, `before` being those before it.
+pub fn judgments_along(
+    before: &[KeySegment],
+    ways: &[Vec<KeySegment>],
+    slices: &[Slice],
+    lag: f64,
+) -> Vec<Vec<Judgment>> {
+    let Some(first) = ways.first() else { return vec![] };
+    // A chord that opened more than the lag before the moment was judged before the ways part.
+    let parted = slices[first[0].heard.start as usize].start - lag - 1e-6;
+    let bound = slices.partition_point(|slice| slice.start < parted);
+    let early = |hearing| judged_within(before, 0..bound, (slices, lag), hearing);
+    let early_first = early((NOTHING_HEARD, &[]));
+    let early_arrivals = arrivals(&early_first, slices, lag);
+    let early = early((f64::INFINITY, &early_arrivals));
+    let along = |way: &Vec<KeySegment>| {
+        let segments: Vec<KeySegment> = before.iter().chain(way).copied().collect();
+        let late = |hearing| judged_within(&segments, bound..usize::MAX, (slices, lag), hearing);
+        let first = early_first.iter().cloned().chain(late((NOTHING_HEARD, &[])));
+        let endings = arrivals(&first.collect::<Vec<_>>(), slices, lag);
+        goals_of_passages(early.iter().cloned().chain(late((f64::INFINITY, &endings))), slices)
+    };
+    ways.iter().map(along).collect()
+}
+
 /// Returns the judgments behind `cadences_top`, in time order.
 pub fn judgments_top(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<Judgment> {
     let segments: Vec<KeySegment> =
@@ -117,8 +143,19 @@ fn judged_as_heard(
     lag: f64,
     hearing: (f64, &[Arrival]),
 ) -> Vec<Judgment> {
+    judged_within(segments, 0..usize::MAX, (slices, lag), hearing)
+}
+
+/// Judges, as `judged_as_heard` does, the segments that open at the slices `within`.
+fn judged_within(
+    segments: &[KeySegment],
+    within: Range<usize>,
+    (slices, lag): (&[Slice], f64),
+    hearing: (f64, &[Arrival]),
+) -> Vec<Judgment> {
     let mut judged = Vec::new();
     for (heard, opening) in stretches(segments, slices) {
+        let opening = opening.filter(|&index| within.contains(&(heard[index].heard.start as usize)));
         judged.extend(opening.filter_map(|index| judged_at(&heard, (index, lag), slices, hearing)));
     }
     judged

@@ -14,7 +14,7 @@ pub mod reader;
 pub mod repeats;
 mod restatement;
 pub mod rules;
-mod standing;
+pub(crate) mod standing;
 pub mod trace;
 
 use crate::theory::key::Key;

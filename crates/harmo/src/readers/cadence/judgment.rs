@@ -40,8 +40,8 @@ pub enum Role {
     Arrival,
     /// The root-position tonic triad to which tones held over the arrival's tonic bass resolve.
     Resolution,
-    /// The chord after a half cadence's dominant that begins the next phrase: a tonic on which earlier music
-    /// returns, or a tonic or submediant heard only as a single voice.
+    /// The chord after a half cadence's dominant that begins the next phrase: a tonic or submediant at which a new
+    /// group is heard to begin or that is heard only as a single voice, or a tonic on which earlier music returns.
     Beginning,
 }
 
@@ -62,6 +62,14 @@ impl Judgment {
     /// Returns the segment that plays `role`, if the judgment read one.
     pub fn chord(&self, role: Role) -> Option<&KeySegment> {
         self.chords.iter().find(|chord| chord.role == role).map(|chord| &chord.segment)
+    }
+
+    /// Returns whether the final chord of the cadence is itself a dominant, whose tonic may be yet to come: that of a half
+    /// cadence, or of the authentic cadence that the same arrival makes in the dominant's own key. What follows may show
+    /// it to be penultimate.
+    pub fn arrives_on_dominant(&self) -> bool {
+        let is_applied = |dominant: &KeySegment| dominant.function.tonicized.is_some();
+        self.kind == CadenceKind::Half || self.chord(Role::Dominant).is_some_and(is_applied)
     }
 
     pub fn cadence(&self) -> Cadence {

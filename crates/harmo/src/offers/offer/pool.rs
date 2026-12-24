@@ -15,8 +15,8 @@ use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 use chord_bass::Basses;
-use futures::Turns;
 pub use futures::{ChordEnd, Futures};
+use futures::{Link, Turns};
 pub use shared::SharedPools;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -359,6 +359,12 @@ impl OfferPool {
     /// Returns each hypothesis of the pool, in its order, with the reading it gives the moment.
     pub fn read_hypotheses(&self) -> impl Iterator<Item = (KeyHypothesisId, Option<Label>)> + '_ {
         self.hypotheses.iter().copied().zip(self.readings.iter().copied())
+    }
+
+    /// With futures, the hypotheses that follow a hypothesis of the pool, or one that follows it in turn, on the way to a
+    /// state held at the report point, each with how it follows.
+    pub fn next_of(&self, hypothesis: KeyHypothesisId) -> impl Iterator<Item = (KeyHypothesisId, Link)> + '_ {
+        self.futures.iter().flat_map(move |futures| futures.next_of(hypothesis))
     }
 
     /// With futures, the last slice up to which the chord a hypothesis of the pool ends in goes

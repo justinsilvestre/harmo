@@ -6,9 +6,11 @@
 //! thousands of hypotheses for every slice and every lag at once.
 
 use super::{Futures, OfferPool};
-use crate::engine::fast_hash::FastHashMap;
+use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
+use crate::offers::config::OfferConfig;
+use crate::offers::offer::filter::OfferFilter;
 use crate::offers::order::SegmentsHeard;
 use crate::offers::told::LikeliestHistories;
 use std::collections::VecDeque;
@@ -20,6 +22,13 @@ type PoolKey = (usize, usize, usize, bool, Option<u64>);
 
 /// How many of the pools built last are kept.
 const KEPT: usize = 8;
+
+/// The hypotheses from which readings are offered at a slice, with what decides them: what decides the pool, and the
+/// settings of the offers that choose among its readings.
+type Givers = ((PoolKey, OfferFilter, bool), Arc<FastHashSet<KeyHypothesisId>>);
+
+/// How many slices' givers are kept. The moments just before a slice ask for them in turn.
+const GIVERS_KEPT: usize = 64;
 
 /// What decides the music heard: the slices read (by address) and the last slice heard.
 type Music = (usize, usize);
@@ -57,6 +66,8 @@ impl<T> AtTheEnd<T> {
 #[derive(Default)]
 pub struct SharedPools {
     pools: Mutex<VecDeque<(PoolKey, Option<Arc<OfferPool>>)>>,
+    /// The hypotheses from which readings were offered at the slices asked for last (`givers_at`), latest last.
+    givers: Mutex<VecDeque<Givers>>,
     /// The futures of the hypotheses (`Futures::of`).
     pub(super) futures: AtTheEnd<Futures>,
     /// The segments of the music, with how likely each key is there (`offers::order::KeyFits`).
@@ -92,6 +103,30 @@ impl SharedPools {
             pools.push_back((key, pool.clone()));
         }
         pool
+    }
+
+    /// Returns the hypotheses from which readings are offered at the moment `heard`, as `find` finds them, kept for the
+    /// readers that ask again.
+    pub fn givers_at(
+        &self,
+        heard: &Heard,
+        config: &OfferConfig,
+        find: impl FnOnce() -> FastHashSet<KeyHypothesisId>,
+    ) -> Arc<FastHashSet<KeyHypothesisId>> {
+        let (slices, now, last) = heard.identity();
+        let pool = (slices, now, last, true, config.pool_order);
+        let key = (pool, config.offer_filter, config.common_chord_before_sign);
+        let lock = || self.givers.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        if let Some((_, found)) = lock().iter().rev().find(|(kept, _)| *kept == key) {
+            return Arc::clone(found);
+        }
+        let found = Arc::new(find());
+        let mut givers = lock();
+        if givers.len() == GIVERS_KEPT {
+            givers.pop_front();
+        }
+        givers.push_back((key, Arc::clone(&found)));
+        found
     }
 
     /// The likeliest history of each hypothesis of the analysis that `heard` hears.

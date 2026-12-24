@@ -68,7 +68,7 @@ pub(super) fn slices_in<'a>(segment: &KeySegment, slices: &'a [Slice]) -> &'a [S
 }
 
 /// Returns whether the segment is a major or minor triad on `root`, in root position.
-pub(super) fn is_root_triad(segment: &KeySegment, root: Tpc) -> bool {
+pub(crate) fn is_root_triad(segment: &KeySegment, root: Tpc) -> bool {
     let chord = segment.heard.chord;
     chord.root == root
         && matches!(chord.quality, Quality::Major | Quality::Minor)
@@ -149,6 +149,17 @@ pub(super) fn is_single_voice(slices: &[Slice], segment: &KeySegment) -> bool {
     slices[onset..].iter().take_while(|s| s.start < end - 1e-6).all(|s| s.notes.len() <= 1)
 }
 
+/// Returns whether the notes state the triad over its root: its root is the lowest note as it opens, and its third
+/// sounds in it by as far as the listener hears ahead, as in a chord broken from its bass.
+pub(super) fn is_stated_over_root(slices: &[Slice], segment: &KeySegment) -> bool {
+    let chord = segment.heard.chord;
+    let sounding = slices_in(segment, slices);
+    let end = sounding[0].start + HEARD_AHEAD;
+    let is_third = |note: &SliceNote| chord.member_index_enharmonic(note.tpc) == Some(1);
+    Slice::bass(&sounding[0]).is_some_and(|bass| bass.tpc == chord.root)
+        && sounding.iter().take_while(|slice| slice.start < end - 1e-6).any(|s| s.notes.iter().any(is_third))
+}
+
 /// Returns whether a chord that follows a dominant triad sounds only as a single voice, so that it begins
 /// the next group rather than completing a cadence (`cadence.lone_arrival`).
 pub(super) fn begins_alone(slices: &[Slice], dominant: &KeySegment, arrival: &KeySegment) -> bool {
@@ -160,10 +171,10 @@ pub(super) fn soprano(slice: &Slice) -> Option<Tpc> {
     slice.notes.iter().max_by_key(|note| note.midi).map(|note| note.tpc)
 }
 
-pub(super) fn dominant(key: Key) -> Tpc {
+pub(crate) fn dominant(key: Key) -> Tpc {
     key.tonic + 1
 }
 
-pub(super) fn submediant(key: Key) -> Tpc {
+pub(crate) fn submediant(key: Key) -> Tpc {
     key.tpc_of(Degree { number: 6, alteration: 0 })
 }

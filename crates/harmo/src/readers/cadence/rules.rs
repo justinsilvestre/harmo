@@ -190,24 +190,24 @@ pub const APPROACH_IN_KEY: ReaderRule = ReaderRule {
 pub const HALF_ARRIVAL: ReaderRule = ReaderRule {
     id: "cadence.half_arrival",
     summary: "A major triad on the fifth degree of the key, in root position and not heard as an applied \
-              chord, makes a half cadence unless, within what the listener has heard ahead, it resolves to \
-              the tonic or the submediant of the key in root position or gains a seventh. A dominant that \
-              resolves is penultimate, not final, and one that gains a seventh is a dominant arrival rather \
-              than a half cadence. Which of these the music makes depends on its grouping, which the \
-              listener cannot yet hear: the dominant may end a phrase, with a new phrase beginning on the \
-              tonic, and a seventh added after the dominant arrives does not undo a half cadence. So when \
-              a root-position dominant triad, arriving as this rule asks, goes on to an authentic \
-              cadence, with or without a seventh added on the way, the half cadence on that triad is held \
-              as an alternative of the same reading, ranked below the authentic cadence. A tonic that \
-              arrives on a weaker beat than the dominant, and not on a strong beat, cannot be the last \
-              chord of a cadence, so it begins the next group and leaves the half cadence standing, unless \
-              the dominant came straight from the root-position tonic, which it then only prolongs as a \
-              neighbor. A half cadence arrives where the dominant first sounds, so a dominant that the \
-              chord before it already sounds, in any position, makes none. A dominant heard only as a \
-              single voice, one note at a time from its arrival for as far as the listener hears ahead, \
-              makes none either: a lone voice states no harmony, and it cannot show itself to be a bass \
-              rather than a melody, so a cadence cannot be told from a prolongation. A half cadence in \
-              unison or octaves, where the voices double one line, remains possible.",
+              chord, makes a half cadence unless, within what the listener has heard ahead, its harmony \
+              goes on to the tonic or the submediant of the key in root position, stated by the notes: a \
+              dominant that resolves is penultimate, not final. The chord after the dominant does not take \
+              the half cadence away where it belongs to the next group: where a fermata ends before it, \
+              where a new group is heard to begin on it, where earlier music returns on it, or where it is \
+              heard only as a single voice. Nor does a tonic that arrives on a weaker beat than the \
+              dominant, and not on a strong beat: it cannot be the last chord of a cadence, so it begins \
+              the next group, unless the dominant came straight from the root-position tonic, which it \
+              then only prolongs as a neighbor. A chord that arrives with its seventh makes no half \
+              cadence, but a seventh added after the dominant arrives takes none away. Where a root- \
+              position dominant triad, arriving as this rule asks, goes on to an authentic cadence, the \
+              half cadence on that triad is held as an alternative of the same reading, since the grouping \
+              may be heard otherwise. A half cadence arrives where the dominant first sounds, so a \
+              dominant that the chord before it already sounds, in any position, makes none. A dominant \
+              heard only as a single voice, one note at a time from its arrival for as far as the listener \
+              hears ahead, makes none either: a lone voice states no harmony, and it cannot show itself to \
+              be a bass rather than a melody, so a cadence cannot be told from a prolongation. A half \
+              cadence in unison or octaves, where the voices double one line, remains possible.",
     citations: &[
         Citation {
             source: CAPLIN_2024,
