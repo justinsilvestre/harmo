@@ -1,7 +1,6 @@
 //! The figures of `bench`'s default output, each a list of ratios of counts summed over a set's pieces,
 //! read alike from a piece evaluated now and from a piece of a saved run.
 
-use crate::checks::doubtful_weight;
 use crate::judged_offers::JudgedOffers;
 use crate::judging_point::JudgingPoint;
 use crate::layer::coverage::LayerCoverage;
@@ -82,19 +81,11 @@ pub enum Figure {
     /// The alternatives of each group per moment. Leaving out a whole reading changes the shares of the
     /// other alternatives but not their number per moment.
     AlternativesPerMoment(Layer),
-    /// Per moment at which something is offered, the readings offered that are right, written differently or defensible,
-    /// whatever their rank, less the layer's `doubtful_weight` times those that are not: whole readings, key alone and chord
-    /// alone. Its change, over the same moments as that of `DoubtfulPerMoment`, is what a change that offers more doubtful
-    /// readings must not lower.
-    Earned,
     /// The mean number of readings offered at each moment.
     MeanOffered,
     /// The keys and chords offered by layer that are not acceptable, whatever their rank, per moment at which something
     /// is offered: key, chord. Two runs are compared as for `DoubtfulPerMoment`.
     LayerDoubtful,
-    /// Per moment at which something is offered, the keys and chords offered by layer that are right, written
-    /// differently or defensible, less the layer's `doubtful_weight` times those that are not: key, chord.
-    LayerEarned,
     /// Where two experts differ, how often both their readings are offered, each layer offered on its own: key, chord,
     /// key and chord.
     BothOffered,
@@ -203,25 +194,11 @@ impl Figure {
                 let counts = of_layer(&offered.alternatives, layer);
                 counts.iter().map(|&part| Ratio::per(part, offered.frames)).collect()
             }
-            Figure::Earned => {
-                let offered = piece.offered?;
-                let every = offered.every_offered()?;
-                let moments = piece.layer_alternatives?.frames_with_offers()?;
-                LAYERS.map(|layer| earned(Tally::of_counts(of_layer(every, layer)), moments, layer)).to_vec()
-            }
             Figure::LayerDoubtful => {
                 let layers = piece.layer_alternatives?;
                 let (key, chord) = layers.every()?;
                 let moments = layers.frames_with_offers()?;
                 [key, chord].map(|counts| Ratio::per(not_acceptable(&counts), moments)).to_vec()
-            }
-            Figure::LayerEarned => {
-                let layers = piece.layer_alternatives?;
-                let (key, chord) = layers.every()?;
-                let moments = layers.frames_with_offers()?;
-                [(key, Layer::Key), (chord, Layer::Chord)]
-                    .map(|(counts, layer)| earned(Tally::of_counts(&counts), moments, layer))
-                    .to_vec()
             }
             Figure::MeanOffered => {
                 let offered = piece.offered?;
@@ -296,37 +273,27 @@ impl Figure {
 
 impl Figure {
     /// Reports whether two runs are compared in this figure only over the moments where both offer something: the doubtful
-    /// readings, and what excuses a rise in them, whole and by layer.
+    /// readings, whole and by layer.
     pub fn is_over_shared_moments(self) -> bool {
-        matches!(
-            self,
-            Figure::DoubtfulPerMoment | Figure::Earned | Figure::LayerDoubtful | Figure::LayerEarned
-        )
+        matches!(self, Figure::DoubtfulPerMoment | Figure::LayerDoubtful)
     }
 
     /// Returns the figure's ratios for a piece in two runs, (after, before), over the moments where both offer
     /// something, or `None` where a run does not record what is offered at each moment, or the figure is not so
     /// compared.
     pub fn shared_ratios(self, shared: &SharedMoments) -> Option<(Vec<Ratio>, Vec<Ratio>)> {
-        let doubtful = |tally: Tally, moments, _| Ratio::per(tally.doubtful, moments);
         match self {
-            Figure::DoubtfulPerMoment => Some(both_runs(shared.whole.as_ref()?, LAYERS, doubtful)),
-            Figure::Earned => Some(both_runs(shared.whole.as_ref()?, LAYERS, earned)),
-            Figure::LayerDoubtful => Some(both_runs(shared.layers.as_ref()?, OFFERED_BY_LAYER, doubtful)),
-            Figure::LayerEarned => Some(both_runs(shared.layers.as_ref()?, OFFERED_BY_LAYER, earned)),
+            Figure::DoubtfulPerMoment => Some(both_runs(shared.whole.as_ref()?)),
+            Figure::LayerDoubtful => Some(both_runs(shared.layers.as_ref()?)),
             _ => None,
         }
     }
 }
 
-/// Returns the ratio of each layer in each run, (after, before), over the moments that both runs share.
-fn both_runs<const N: usize>(
-    shared: &Shared<N>,
-    layers: [Layer; N],
-    ratio: impl Fn(Tally, u64, Layer) -> Ratio,
-) -> (Vec<Ratio>, Vec<Ratio>) {
+/// Returns the doubtful readings per moment on each layer in each run, (after, before), over the moments that both share.
+fn both_runs<const N: usize>(shared: &Shared<N>) -> (Vec<Ratio>, Vec<Ratio>) {
     let of = |tallies: [Tally; N]| {
-        tallies.into_iter().zip(layers).map(|(tally, layer)| ratio(tally, shared.moments, layer)).collect()
+        tallies.into_iter().map(|tally| Ratio::per(tally.doubtful, shared.moments)).collect()
     };
     (of(shared.after), of(shared.before))
 }
@@ -350,25 +317,12 @@ pub const FIRST_K_COLUMNS: [&str; 3 * FIRST_K] = [
 /// The layers of the figures given for each: whole reading, key alone, chord alone.
 pub const LAYERS: [Layer; 3] = [Layer::Whole, Layer::Key, Layer::Chord];
 
-/// What is offered one layer at a time.
-const OFFERED_BY_LAYER: [Layer; 2] = [Layer::Key, Layer::Chord];
-
 fn of_layer(counts: &LayerCounts, layer: Layer) -> &CategoryCounts {
     match layer {
         Layer::Whole => &counts.whole,
         Layer::Key => &counts.key,
         Layer::Chord => &counts.chord,
     }
-}
-
-/// How much the acceptable readings outweigh the doubtful ones times the layer's `doubtful_weight`, per moment. The ratio is
-/// linear in the counts, so over the same moments its change is the change in acceptable readings per moment less the
-/// weight times the change in doubtful ones. Where no number of acceptable readings makes up for a doubtful one, only the doubtful
-/// ones count, against the change.
-fn earned(tally: Tally, moments: u64, layer: Layer) -> Ratio {
-    let doubtful = tally.doubtful as f64;
-    let part = doubtful_weight(layer).map_or(-doubtful, |weight| tally.acceptable as f64 - weight * doubtful);
-    Ratio { part, whole: moments as f64, scale: 1.0 }
 }
 
 fn shares(counts: &CategoryCounts, whole: u64) -> Vec<Ratio> {

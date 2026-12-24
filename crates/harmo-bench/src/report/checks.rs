@@ -16,8 +16,6 @@ pub struct Judged {
     pub column: usize,
     pub change: Interval,
     pub verdict: Verdict,
-    /// The change in the earned figure of the column's layer, where it excuses a rise.
-    pub earned: Option<Interval>,
 }
 
 impl Judged {
@@ -31,14 +29,12 @@ pub fn judge_check(headline: &Headline, set: &str, check: &'static Check) -> Vec
     let Some(changes) = headline.values(set, check.figure).and_then(|values| values.changes) else {
         return vec![];
     };
-    let earned = check
-        .is_earnable
-        .then(|| headline.values(set, earned_figure(check)).and_then(|values| values.changes))
-        .flatten();
-    let judged = |(column, change): (usize, &Interval)| {
-        let earned = earned.as_ref().map(|earned| earned[column]);
-        let verdict = judge(change, check.better, earned.as_ref());
-        Judged { set: set.to_string(), check, column, change: *change, verdict, earned }
+    let judged = |(column, change): (usize, &Interval)| Judged {
+        set: set.to_string(),
+        check,
+        column,
+        change: *change,
+        verdict: judge(change, check),
     };
     changes.iter().enumerate().map(judged).collect()
 }
@@ -77,12 +73,12 @@ pub fn check_decimals(check: &Check) -> usize {
 }
 
 /// Prints, for each set with collections, the checks judged in each collection: those that pass in every
-/// collection on one line, and each collection where a check fails or is allowed by the earned rule.
+/// collection on one line, and each collection where a check fails or doubtful readings rise.
 pub fn print_collection_checks(headline: &Headline) {
     println!(
         "\nCollections: each collection is judged by the same checks, with its own interval. \
-Where every collection passes a check, one line says so; otherwise each collection that fails it, or that it \
-allows only by the earned rule, is listed. A collection of fewer than {MIN_PIECES_JUDGED} pieces is judged only \
+Where every collection passes a check, one line says so; otherwise each collection that fails it, or \
+where doubtful readings rise, is listed. A collection of fewer than {MIN_PIECES_JUDGED} pieces is judged only \
 as part of its set, since resampling so few pieces cannot bound chance; it is listed for information."
     );
     for (set, collections) in headline.sets.iter().filter(|(_, collections)| !collections.is_empty()) {
@@ -128,7 +124,7 @@ fn add_column_rows(table: &mut Table, judged: &[Judged], (check, column): (&Chec
     };
     let name = first.name();
     let notable: Vec<&&Judged> =
-        of_column.iter().filter(|j| matches!(j.verdict, Verdict::Fails | Verdict::Earned)).collect();
+        of_column.iter().filter(|j| matches!(j.verdict, Verdict::Fails | Verdict::NeedsJudging)).collect();
     if notable.is_empty() {
         let cells = vec![format!("all {} pass", of_column.len()), String::new(), String::new()];
         table.row(&name, cells);
@@ -141,19 +137,7 @@ fn add_column_rows(table: &mut Table, judged: &[Judged], (check, column): (&Chec
 }
 
 fn judged_cells(judged: &Judged, decimals: usize) -> Vec<String> {
-    vec![row_name(&judged.set), interval_cell(&judged.change, decimals), verdict_text(judged)]
-}
-
-/// The verdict with its reason: the earned figure that allows a rise, or what makes a change fail.
-fn verdict_text(judged: &Judged) -> String {
-    match (judged.verdict, &judged.earned) {
-        (Verdict::Earned, Some(earned)) => format!("allowed: earned {}", interval_cell(earned, 4)),
-        (Verdict::Fails, Some(earned)) => {
-            format!("FAILS: worse, not earned ({})", interval_cell(earned, 4))
-        }
-        (Verdict::Fails, None) => "FAILS: worse".to_string(),
-        (verdict, _) => verdict.word().to_string(),
-    }
+    vec![row_name(&judged.set), interval_cell(&judged.change, decimals), judged.verdict.word().to_string()]
 }
 
 /// The verdicts that decide whether a change is kept, over the sets named and their collections.
@@ -162,8 +146,8 @@ pub struct Decision {
     pub gains: Vec<Judged>,
     /// The figures that fail, in a set named or a collection.
     pub failures: Vec<Judged>,
-    /// The rises allowed by the earned rule, in a set named or a collection.
-    pub allowed: Vec<Judged>,
+    /// The rises in doubtful readings, in a set named or a collection: a sample of what was added has to be judged.
+    pub to_judge: Vec<Judged>,
     /// The checks that could not be made, since the previous run does not record what they need.
     pub unchecked: Vec<&'static Check>,
 }
@@ -173,6 +157,8 @@ pub struct Decision {
 pub enum Outcome {
     /// Some figure that can improve is better in a set named, and no check fails in any set or collection.
     Kept,
+    /// As `Kept`, but doubtful readings rise: whether the change is kept waits for a judged sample of what it adds.
+    NeedsJudging,
     Rejected,
     /// No check made fails, but some check could not be made.
     Undecided,
@@ -183,6 +169,7 @@ impl Outcome {
     pub fn text(self) -> &'static str {
         match self {
             Outcome::Kept => "KEPT by the checks",
+            Outcome::NeedsJudging => "NEEDS JUDGING: doubtful readings rise, and the other checks pass",
             Outcome::Rejected => "REJECTED by the checks",
             Outcome::Undecided => "NO VERDICT, since some check could not be made",
         }
@@ -197,6 +184,8 @@ impl Decision {
             Outcome::Undecided
         } else if self.gains.is_empty() {
             Outcome::Rejected
+        } else if !self.to_judge.is_empty() {
+            Outcome::NeedsJudging
         } else {
             Outcome::Kept
         }
@@ -233,18 +222,18 @@ pub fn decide(headline: &Headline) -> Option<Decision> {
         .collect();
     let (failures, rest): (Vec<Judged>, Vec<Judged>) =
         named.into_iter().chain(collections).partition(|j| !j.verdict.passes());
-    let (allowed, rest): (Vec<Judged>, Vec<Judged>) =
-        rest.into_iter().partition(|j| j.verdict == Verdict::Earned);
+    let (to_judge, rest): (Vec<Judged>, Vec<Judged>) =
+        rest.into_iter().partition(|j| j.verdict == Verdict::NeedsJudging);
     let named_sets: Vec<&String> = headline.sets.iter().map(|(set, _)| set).collect();
     let gains = rest
         .into_iter()
         .filter(|j| named_sets.contains(&&j.set) && j.verdict == Verdict::Better && is_gain(j))
         .collect();
-    Some(Decision { gains, failures, allowed, unchecked: headline.unchecked() })
+    Some(Decision { gains, failures, to_judge, unchecked: headline.unchecked() })
 }
 
-/// Prints whether the change is kept, with every figure better in a set named, failing or allowed by the earned
-/// rule.
+/// Prints whether the change is kept, with every figure better in a set named, failing, and every rise in
+/// doubtful readings.
 pub fn print_decision(headline: &Headline) {
     if !headline.not_comparable.is_empty() {
         print_no_verdict(&headline.not_comparable);
@@ -270,11 +259,14 @@ pub fn print_decision(headline: &Headline) {
     } else {
         println!("- Fails: {}.", listed(&refs(&decision.failures)));
     }
-    if !decision.allowed.is_empty() {
-        println!("- Allowed by the earned rule: {}.", listed(&refs(&decision.allowed)));
+    if !decision.to_judge.is_empty() {
+        println!("- {JUDGE_ADDED}: {}.", listed(&refs(&decision.to_judge)));
     }
     println!("- Not judged here: the cause of the gain (differences --compare) and the explanations.");
 }
+
+/// What to do where doubtful readings rise.
+pub const JUDGE_ADDED: &str = "Doubtful readings rise, so judge a sample of what was added";
 
 /// Says whether the order figures decide: only where the two runs offer the same readings at every moment.
 pub fn order_note(headline: &Headline) -> &'static str {
@@ -327,13 +319,4 @@ fn listed(judged: &[&Judged]) -> String {
         format!("{} in {} ({})", j.name(), row_name(&j.set), interval_cell(&j.change, decimals))
     };
     judged.iter().map(item).collect::<Vec<_>>().join("; ")
-}
-
-/// The earned figure that excuses a rise in the check's figure: that of the offers by layer for the keys and
-/// chords offered by layer, that of the readings offered whole otherwise.
-fn earned_figure(check: &Check) -> Figure {
-    match check.figure {
-        Figure::LayerDoubtful => Figure::LayerEarned,
-        _ => Figure::Earned,
-    }
 }

@@ -6,26 +6,23 @@ use crate::checks::{CHECKS, Check, ORDER_CHECKS, Role, Verdict};
 use crate::headline::figures::{FIRST_K_COLUMNS, Figure, RANK_COLUMNS};
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::report::checks::{
-    Decision, Judged, check_decimals, decide, judge_check, judged_collections, order_note, print_no_verdict,
-    unchecked_note,
+    Decision, JUDGE_ADDED, Judged, check_decimals, decide, judge_check, judged_collections, order_note,
+    print_no_verdict, unchecked_note,
 };
 use crate::report::headline::{Headline, unpaired_order};
 use crate::results::set_names::row_name;
 
-/// A figure as the summary shows it: a check, or a figure shown without a verdict, such as an earned figure beside
-/// the check it excuses, with its decimals.
+/// A figure as the summary shows it: a check, or a figure shown without a verdict, with its decimals.
 enum Row {
     Check(&'static str, &'static Check),
     Shown(&'static str, Figure, &'static [&'static str], usize),
 }
 
 /// The figures in the order of docs/measures.md, each with the short name that the summary gives it.
-const ROWS: [Row; 16] = [
+const ROWS: [Row; 14] = [
     Row::Check("1 acceptable offered", &CHECKS[0]),
     Row::Check("2 doubtful per moment", &CHECKS[1]),
-    Row::Shown("  earned", Figure::Earned, &["whole", "key", "chord"], 4),
     Row::Check("2b doubtful by layer", &CHECKS[4]),
-    Row::Shown("  earned by layer", Figure::LayerEarned, &["key", "chord"], 4),
     Row::Shown("nothing offered (for information)", Figure::NothingOffered, &["share"], 2),
     Row::Check("3 both views offered", &CHECKS[2]),
     Row::Check("4 shared reading offered", &CHECKS[3]),
@@ -78,9 +75,7 @@ pub fn print_summary(headline: &Headline) {
     println!("\nThe readings offered at each moment, judged at the end of the piece: {shown}");
     print_figures(headline);
     if headline.has_previous() {
-        println!(
-            "2 and 2b, with their earned figures, count only the moments where both versions offer something"
-        );
+        println!("2 and 2b count only the moments where both versions offer something");
     }
     let unpaired = unpaired_order(headline);
     if headline.has_previous() && !unpaired.is_empty() {
@@ -249,8 +244,8 @@ fn before_after(values: &Values, column: usize, decimals: usize) -> String {
     format!("{before} → {after}")
 }
 
-/// Prints, for each set named, the collections judged on their own where some check fails or is allowed only by
-/// the earned rule, each with the figures concerned.
+/// Prints, for each set named, the collections judged on their own where some check fails or doubtful readings
+/// rise, each with the figures concerned.
 fn print_failing_collections(headline: &Headline) {
     for (set, collections) in &headline.sets {
         let judged: Vec<&String> = judged_collections(headline, collections).collect();
@@ -260,7 +255,10 @@ fn print_failing_collections(headline: &Headline) {
         }
         match lines.len() {
             0 => println!("\n{set}: all {} collections judged pass", judged.len()),
-            failing => println!("\n{set}: {failing} of {} collections judged fail a check", judged.len()),
+            listed => println!(
+                "\n{set}: in {listed} of {} collections judged, a check fails or doubtful readings rise",
+                judged.len()
+            ),
         }
         for line in lines {
             println!("  {line}");
@@ -268,7 +266,7 @@ fn print_failing_collections(headline: &Headline) {
     }
 }
 
-/// Names a collection's failing figures and those allowed by the earned rule, grouped by figure, such as
+/// Names a collection's failing figures and its rises in doubtful readings, grouped by figure, such as
 /// `1 acceptable offered (whole, chord)`, or returns nothing where every check passes.
 fn collection_line(headline: &Headline, collection: &str) -> Option<String> {
     let grouped = |verdict: Verdict| -> Vec<String> {
@@ -288,21 +286,21 @@ fn collection_line(headline: &Headline, collection: &str) -> Option<String> {
             })
             .collect()
     };
-    let (failing, allowed) = (grouped(Verdict::Fails), grouped(Verdict::Earned));
-    if failing.is_empty() && allowed.is_empty() {
+    let (failing, rising) = (grouped(Verdict::Fails), grouped(Verdict::NeedsJudging));
+    if failing.is_empty() && rising.is_empty() {
         return None;
     }
     let mut line = format!("{}: fails {}", row_name(collection), failing.join("; "));
     if failing.is_empty() {
-        line = format!("{}: passes", row_name(collection));
+        line = format!("{}: no check fails", row_name(collection));
     }
-    if !allowed.is_empty() {
-        line += &format!(" (allowed by the earned rule: {})", allowed.join("; "));
+    if !rising.is_empty() {
+        line += &format!("; judge a sample of {}", rising.join("; "));
     }
     Some(line)
 }
 
-/// The verdict with the number of figures better, failing and allowed by the earned rule.
+/// The verdict with the number of figures better, failing and rising in doubtful readings.
 fn verdict_line(named_sets: &[&str], decision: &Decision) -> String {
     let is_named = |judged: &&Judged| named_sets.contains(&judged.set.as_str());
     let named = decision.failures.iter().filter(is_named).count();
@@ -312,10 +310,12 @@ fn verdict_line(named_sets: &[&str], decision: &Decision) -> String {
         decision.outcome().text(),
         decision.gains.len()
     );
-    if !decision.allowed.is_empty() {
-        line += &format!(", {} allowed by the earned rule", decision.allowed.len());
+    line += ".";
+    if !decision.to_judge.is_empty() {
+        let count = decision.to_judge.len();
+        line += &format!(" {JUDGE_ADDED} ({count} {}).", if count == 1 { "figure" } else { "figures" });
     }
-    line + "."
+    line
 }
 
 #[cfg(test)]
@@ -325,13 +325,13 @@ mod tests {
 
     fn judged(set: &str, verdict: Verdict) -> Judged {
         let change = Interval { change: -1.0, low: -2.0, high: -0.5 };
-        Judged { set: set.to_string(), check: &CHECKS[0], column: 0, change, verdict, earned: None }
+        Judged { set: set.to_string(), check: &CHECKS[0], column: 0, change, verdict }
     }
 
     #[test]
     fn the_verdict_counts_failures_in_the_sets_named_apart_from_collections() {
         let failures = vec![judged("tune", Verdict::Fails), judged("tune-wir", Verdict::Fails)];
-        let decision = Decision { gains: vec![], failures, allowed: vec![], unchecked: vec![] };
+        let decision = Decision { gains: vec![], failures, to_judge: vec![], unchecked: vec![] };
         assert_eq!(
             verdict_line(&["tune"], &decision),
             "REJECTED by the checks: 0 better, 1 failing in the sets named and 1 in collections."
@@ -341,21 +341,31 @@ mod tests {
     #[test]
     fn the_verdict_keeps_a_change_better_somewhere_and_failing_nowhere() {
         let gains = vec![judged("tune", Verdict::Better)];
-        let decision = Decision { gains, failures: vec![], allowed: vec![], unchecked: vec![] };
+        let decision = Decision { gains, failures: vec![], to_judge: vec![], unchecked: vec![] };
         assert!(verdict_line(&["tune"], &decision).starts_with("KEPT"));
+    }
+
+    #[test]
+    fn a_rise_in_doubtful_readings_leaves_the_verdict_to_a_judged_sample() {
+        let (gains, to_judge) =
+            (vec![judged("tune", Verdict::Better)], vec![judged("tune", Verdict::NeedsJudging)]);
+        let decision = Decision { gains, failures: vec![], to_judge, unchecked: vec![] };
+        let line = verdict_line(&["tune"], &decision);
+        assert!(line.starts_with("NEEDS JUDGING"));
+        assert!(line.ends_with("judge a sample of what was added (1 figure)."));
     }
 
     #[test]
     fn a_change_is_not_kept_while_a_check_could_not_be_made() {
         let gains = vec![judged("tune", Verdict::Better)];
-        let decision = Decision { gains, failures: vec![], allowed: vec![], unchecked: vec![&CHECKS[4]] };
+        let decision = Decision { gains, failures: vec![], to_judge: vec![], unchecked: vec![&CHECKS[4]] };
         assert!(verdict_line(&["tune"], &decision).starts_with("NO VERDICT"));
     }
 
     #[test]
     fn a_failure_rejects_a_change_though_a_check_could_not_be_made() {
         let failures = vec![judged("tune", Verdict::Fails)];
-        let decision = Decision { gains: vec![], failures, allowed: vec![], unchecked: vec![&CHECKS[4]] };
+        let decision = Decision { gains: vec![], failures, to_judge: vec![], unchecked: vec![&CHECKS[4]] };
         assert!(verdict_line(&["tune"], &decision).starts_with("REJECTED"));
     }
 
