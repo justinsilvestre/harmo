@@ -1,0 +1,191 @@
+[
+ {
+  "name": "D136",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "The bar's broken line C4-B3-F#4-D#4 is B major with C as an appoggiatura and B3 as its lowest chord note; the A3 beginning the bars on either side supplies the seventh, so root position is a fair hearing beside V2."
+ },
+ {
+  "name": "D137",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "Bare Eb octaves on the downbeat begin a rising Eb scale; D appears only as a passing scale step (D4 before, D5 three beats later), never as a chord seventh."
+ },
+ {
+  "name": "D138",
+  "verdict": "wrong",
+  "relation": "seventh added, different inversion",
+  "confidence": "high",
+  "reason": "F2, C3 and A3 are held under the quick run F5-E5-D5; E5 is a passing note and the bass is F2, not E."
+ },
+ {
+  "name": "D139",
+  "verdict": "doubtful",
+  "relation": "root left out",
+  "confidence": "medium",
+  "reason": "E2, G3 and Bb4 (then G4, E4) do sound here, but C2 was struck in the bass half a beat earlier and C3 follows, so nearly everyone hears C7 broken through the bar, not an E diminished triad."
+ },
+ {
+  "name": "D140",
+  "verdict": "doubtful",
+  "relation": "root added, another inversion",
+  "confidence": "medium",
+  "reason": "F#, A and C with a brief D5 can suggest D7, but the bass of the harmony is A2 on the third beat; F#3 comes only as short off-beat sixteenths and D is not heard again in this beat."
+ },
+ {
+  "name": "D141",
+  "verdict": "wrong",
+  "relation": "different quality",
+  "confidence": "high",
+  "reason": "A bare D6 after the long E6-D#6 trill moves on to C#6 and A major; no G natural belongs to this dominant, so a minor seventh chord on E is not supported."
+ },
+ {
+  "name": "D142",
+  "verdict": "wrong",
+  "relation": "root left out",
+  "confidence": "high",
+  "reason": "Bb4 is held in the chord Ab4-Bb4-D5-F5 and Bb5 returns on top throughout, so the root cannot be left out; this is Bb7 over Ab."
+ },
+ {
+  "name": "D143",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "B2 is a step in the unison descent D-C#-B-A-G-F#; G natural follows and G#2 comes only later as a rising approach to A, so no G# diminished triad is formed."
+ },
+ {
+  "name": "D144",
+  "verdict": "wrong",
+  "relation": "root left out",
+  "confidence": "high",
+  "reason": "F#4 is struck and held with C#4, A#4 and E5, so the chord is F#7 over C#; an A# diminished triad ignores its sounding root."
+ },
+ {
+  "name": "D145",
+  "verdict": "plausible",
+  "relation": "different chord",
+  "confidence": "low",
+  "reason": "Only Eb sounds, in long bare octaves, moving to D with Bb and F; it can be heard as its own root (IV to I6 in Bb), though the F just before also suggests F7 over Eb."
+ },
+ {
+  "name": "D146",
+  "verdict": "plausible",
+  "relation": "same function, F heard as resolving to E",
+  "confidence": "high",
+  "reason": "G#3, D4 and B4 hold while F4 moves to E4 within the beat, so the beat settles as G#-B-D-E, E7 in first inversion, with F as an appoggiatura."
+ },
+ {
+  "name": "D147",
+  "verdict": "wrong",
+  "relation": "root left out",
+  "confidence": "high",
+  "reason": "Bb4 is held in the chord Ab3-F4-Bb4-D5 for the whole beat, so it is Bb7 over Ab and not a D diminished triad."
+ },
+ {
+  "name": "D148",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The held chord is F-B-D-Ab, with Ab4 sustained through the whole half bar and no G anywhere in it; G arrives only with the next harmony."
+ },
+ {
+  "name": "D149",
+  "verdict": "doubtful",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "G4 sounds over Ab2 and C, but only as an off-beat eighth moving to F4 and Ab4, and it follows E natural, not Eb; most would hear it as a nonchord tone."
+ },
+ {
+  "name": "D150",
+  "verdict": "wrong",
+  "relation": "different quality",
+  "confidence": "high",
+  "reason": "The octaves Eb-Bb come in a clear Eb major passage with G natural two bars before and no Gb anywhere, so a minor triad has no support."
+ },
+ {
+  "name": "D151",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The unison line D#-A#-B-G#-F##-D# outlines G# minor and its dominant; B goes to G# and no E sounds in the bar."
+ },
+ {
+  "name": "D152",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "By the moment Ab has moved to G, struck as G4 and G5 and then in the bass as G3; G is not in B-D-F-Ab, and the harmony is now G7."
+ },
+ {
+  "name": "D153",
+  "verdict": "wrong",
+  "relation": "seventh added, different inversion",
+  "confidence": "high",
+  "reason": "The accompaniment G3-Eb4-Bb3-Eb4 under Bb5-C6-Bb5-Ab5-G5 is a plain Eb triad over G; no D sounds in the bar."
+ },
+ {
+  "name": "D154",
+  "verdict": "doubtful",
+  "relation": "root left out",
+  "confidence": "medium",
+  "reason": "E4 and Bb4 are repeated through the bar, but C5 is struck with them at their first entry and no G sounds, so C7 over E is much the stronger hearing."
+ },
+ {
+  "name": "D155",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "high",
+  "reason": "B3 is held in the bass with G5 on the second beat and D5 at the moment; F5 is a short passing note in the descent, so G major in first inversion fits well."
+ },
+ {
+  "name": "D156",
+  "verdict": "plausible",
+  "relation": "another inversion",
+  "confidence": "high",
+  "reason": "A4 is the lowest note under D5, F5 and the D6 at the moment, held over from the A minor chords on either side, so D minor over A is what sounds."
+ },
+ {
+  "name": "D157",
+  "verdict": "wrong",
+  "relation": "root left out",
+  "confidence": "high",
+  "reason": "F#3 is held with E3, C#4 and A#4 through the bar, so the chord is F#7 over E and its root cannot be left out."
+ },
+ {
+  "name": "D158",
+  "verdict": "wrong",
+  "relation": "root left out, seventh added",
+  "confidence": "high",
+  "reason": "D5 is held at the moment with F#2, A3 and C6, and D6 was struck just before, so this is D or D7 over F#, not an F# diminished triad."
+ },
+ {
+  "name": "D159",
+  "verdict": "plausible",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "E3, G#3 and B3 hold while the moving voice goes F#4-E4-D4; D4 falls on the next beat over the same held chord and resolves to C4, so the span can be heard as E7."
+ },
+ {
+  "name": "D160",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "medium",
+  "reason": "Only F5 sounds, after a long Db3-Db4; the A came as a short note before the Db and has gone, and the heard bass is Db, so an augmented triad over F is not formed."
+ },
+ {
+  "name": "D161",
+  "verdict": "wrong",
+  "relation": "different quality",
+  "confidence": "medium",
+  "reason": "Only A sounds, in octaves; no C natural occurs, and the C# and F# just before with E major after make it A major."
+ },
+ {
+  "name": "D162",
+  "verdict": "doubtful",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "B3 and B4 do sound over E2 with G6 on the beat, but they rise at once to C4 and C5 like the other on-beat lower neighbours in the passage, so B is heard as an appoggiatura."
+ }
+]

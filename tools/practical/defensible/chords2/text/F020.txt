@@ -1,0 +1,33 @@
+F020: early-choral-bach-johann-sebastian-chorales-110, measure 12, time 46.25 (quarter notes from the start)
+judging point: time 54.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V
+chord to judge: G Mm7 7 (G dominant seventh, root position)
+
+=== early-choral-bach-johann-sebastian-chorales-110 around 46.25
+--- expert (main)
+m10        38.50   Eb: V7 [BbMm7]
+m10        39.00   Eb: I [EbM]
+m10        40.00   c: V6/IV [CM]
+m11        41.00   c: iv [Fm]
+m11        42.00   c: V [GM]
+m11        42.50   c: V7 [GMm7]
+m11        43.00   c: VI [AbM]
+m11        44.00   c: iio6 [Dd]
+m12        45.00   c: i64 [Cm]
+m12        46.00   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 38.5: Ab3 [Bb2 D4 F4]
+  m10 39: Eb3 G3 Bb3 Eb4
+  m10 40: E3 C4 G4
+  m11 41: F3 C4 F4 Ab4
+  m11 42: G3 B3 Eb4 G4
+  m11 42.5: D4 F4 [G3 B3]
+  m11 43: Ab3 C4 Eb4
+  m11 43.5: G3 Bb3 [C4 Eb4]
+  m11 44: F3 Ab3 D4 F4
+  m11 44.5: C4 [F3 Ab3 F4]
+  m12 45: G3 B3 Eb4
+  m12 45.5: C4 [G3 Eb4]
+  m12 46: G2 G3 C4 D4   <== the moment, at time 46.25, while these notes sound
+  m12 46.5: F3 B3 [G2 D4]
+  m12 47: C3 E3 G3 C4   (last onset heard by the judging point)

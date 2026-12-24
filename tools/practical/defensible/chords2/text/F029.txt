@@ -1,0 +1,43 @@
+F029: quartets-beethoven-ludwig-van-op018-no4-4, measure 107, time 437 (quarter notes from the start)
+judging point: time 445 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: C mM7 7 (C minor-major seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op018-no4-4 around 437
+--- expert (main)
+m105      429.50   c: iiø43 [Ddm7]
+m105      430.50   c: Fr43 [DFr+6]
+m106      431.50   c: V [GM]
+m107      435.50   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m105 429: Eb3 Eb5 [C4]
+  m105 429.5: Ab2 F3 D5 [C4]
+  m105 430.5: F#3 D4 C5
+  m106 431.5: G2 G3 D4 B4
+  m106 432: B3 [G2 G3 B4]
+  m106 432.5: G2 A3 C4 D5
+  m106 433: B3 D4 [G2 D5]
+  m106 433.5: G2 C4 Eb4 [D5]
+  m106 434: B3 D4 [G2 D5]
+  m106 434.5: G2 C4 Eb4 Eb5
+  m106 435: D4 F4 F5 [G2]
+  m107 435.5: C2 Eb4 G4 G5
+  m107 436: C4 Eb4 Eb5 [C2]
+  m107 436.5: D4 F4 F5
+  m107 437: B3 D4 D5   <== the moment
+  m107 437.5: C3 G3 Eb4 Eb5
+  m107 438: Eb3 C4 C5 [C3]
+  m107 438.5: F3 D4 D5
+  m107 439: D3 B3 B4
+  m108 439.5: C3 C4 C5
+  m108 440: C4 B4 C5 [C3]
+  m108 440.5: Bb2 C4 C5
+  m108 441: C4 C5 D5 [Bb2]
+  m108 441.5: Ab2 C4 C5 Eb5
+  m108 442: C4 C5 E5 [Ab2]
+  m108 442.5: G2 C4 C5 F5
+  m108 443: C4 C5 G5 [G2]
+  m109 443.5: F2 C4 C5 Ab5
+  m109 444: C4 C5 [F2 Ab5]
+  m109 444.5: Ab2 C4 F#4 C5
+  m109 445: C4 D5 [Ab2 F#4]   (last onset heard by the judging point)

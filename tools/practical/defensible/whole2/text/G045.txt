@@ -1,0 +1,43 @@
+G045: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 532, time 1304.88 (quarter notes from the start)
+judging point: time 1312.88 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V6 | A: V
+chord to judge: V7 in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 1304.88
+--- expert (main)
+m531     1297.50   A: I [AM]
+m532     1301.50   A: V6 [EM]
+--- expert (B)
+m531     1297.50   A: I [AM]
+m532     1301.50   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m530 1297.25: D5
+  m531 1297.5: A2 E4 A4 C#5
+  m531 1298.25: C#3 [E4 A4 C#5]
+  m531 1298.5: E3 [E4 A4 C#5]
+  m531 1299.25: A3 [E4 A4 C#5]
+  m531 1299.5: A2 A4
+  m531 1300.25: B4 [A2]
+  m531 1300.5: C#5
+  m531 1301.25: D5
+  m532 1301.5: G#2 E4 B4 E5
+  m532 1302.25: A2 [E4 B4 E5]
+  m532 1302.5: B2 [E4 B4 E5]
+  m532 1303.25: G#2 [E4 B4 E5]
+  m532 1303.5: E2 E5
+  m532 1304.25: F#5 [E2]
+  m532 1304.5: E5   <== the moment, at time 1304.88, while these notes sound
+  m532 1305.25: D5
+  m533 1305.5: A2 E4 C#5
+  m533 1306.5: A3 E4 C#5
+  m533 1307.25: A3 E4 C#5
+  m533 1307.5: E3 D4 B4
+  m533 1308.5: E3 D4 G#4 B4
+  m533 1309.25: E3 D4 G#4 B4
+  m534 1309.5: A2 C#4 A4
+  m534 1310.25: A5 [A2]
+  m534 1310.5: G#5
+  m534 1311.25: F#5
+  m534 1311.5: E5
+  m534 1312.25: D4 A4 F#5
+  m534 1312.5: C#4 A4 E5   (last onset heard by the judging point)

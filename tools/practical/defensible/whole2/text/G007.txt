@@ -1,0 +1,70 @@
+G007: piano-sonatas-beethoven-ludwig-van-op022-1, measure 76, time 302.375 (quarter notes from the start)
+judging point: time 310.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: i64
+chord to judge: i43 in g (G minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op022-1 around 302.375
+--- expert (main)
+m74       295.00   g: V [DM]
+m75       299.00   g: V7 [DMm7]
+m76       301.00   g: i64 [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m74 294.5: Bb2 Bb3 Bb4
+  m74 295: A2 A3 A4
+  m74 295.5: G2 G3 G4
+  m74 296: F#2 F#3 F#4
+  m74 296.5: E2 E3 E4
+  m75 297: D2 D4
+  m75 297.25: D3 [D4]
+  m75 297.5: D2 [D4]
+  m75 297.75: D3 [D4]
+  m75 298: D2 [D4]
+  m75 298.25: D3 [D4]
+  m75 298.5: D2 [D4]
+  m75 298.75: D3 [D4]
+  m75 299: D2 A3 C4 F#4
+  m75 299.25: D3 [A3 C4 F#4]
+  m75 299.5: D2 [A3 C4 F#4]
+  m75 299.75: D3 [A3 C4 F#4]
+  m75 300: D2 [A3 C4 F#4]
+  m75 300.25: D3 [A3 C4 F#4]
+  m75 300.5: D2 D4 [A3 C4]
+  m75 300.75: D3 [A3 C4 D4]
+  m76 301: D2 G3 Bb3 G4
+  m76 301.25: D3 [G3 Bb3 G4]
+  m76 301.5: D2 [G3 Bb3 G4]
+  m76 301.75: D3 [G3 Bb3 G4]
+  m76 302: D2 [G3 Bb3 G4]
+  m76 302.25: D3 [G3 Bb3 G4]   <== the moment, at time 302.375, while these notes sound
+  m76 302.5: D2 F4 [G3 Bb3]
+  m76 302.75: D3 [G3 Bb3 F4]
+  m76 303: D2 G3 Bb3 Eb4
+  m76 303.25: D3 [G3 Bb3 Eb4]
+  m76 303.5: D2 D4 [G3 Bb3]
+  m76 303.75: D3 [G3 Bb3 D4]
+  m76 304: D2 G3 Bb3 Eb4
+  m76 304.25: D3 [G3 Bb3 Eb4]
+  m76 304.5: D2 C#4 [G3 Bb3]
+  m76 304.75: D3 [G3 Bb3 C#4]
+  m77 305: D2 F#3 A3 D4
+  m77 305.25: D3 [F#3 A3 D4]
+  m77 305.5: D2 [F#3 A3 D4]
+  m77 305.75: D3 [F#3 A3 D4]
+  m77 306: D2 [F#3 A3 D4]
+  m77 306.25: D3 [F#3 A3 D4]
+  m77 306.5: D2
+  m77 306.75: D3
+  m77 307: D2 A4 C5 F#5
+  m77 307.25: D3 [A4 C5 F#5]
+  m77 307.5: D2 [A4 C5 F#5]
+  m77 307.75: D3 [A4 C5 F#5]
+  m77 308: D2 [A4 C5 F#5]
+  m77 308.25: D3 [A4 C5 F#5]
+  m77 308.5: D2 D5 [A4 C5]
+  m77 308.75: D3 [A4 C5 D5]
+  m78 309: D2 G4 Bb4 G5
+  m78 309.25: D3 [G4 Bb4 G5]
+  m78 309.5: D2 [G4 Bb4 G5]
+  m78 309.75: D3 [G4 Bb4 G5]
+  m78 310: D2 [G4 Bb4 G5]
+  m78 310.25: D3 [G4 Bb4 G5]   (last onset heard by the judging point)

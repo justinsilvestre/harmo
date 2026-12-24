@@ -1,0 +1,45 @@
+F073: quartets-haydn-franz-joseph-op20-no2-4, measure 120, time 358.5 (quarter notes from the start)
+judging point: time 366.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V6
+chord to judge: G MM7 65 (G major seventh, first inversion)
+
+=== quartets-haydn-franz-joseph-op20-no2-4 around 358.5
+--- expert (main)
+m118      351.00   C: viio2/V [F#dd7]
+m119      354.00   C: V [GM]
+m120      357.00   C: v6 [Gm]
+m120      358.50   C: V6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m117 350.5: C5 [G2 C4 E4]
+  m118 351: C4 Eb4 F#4 [G2]
+  m118 351.5: B3 D4 [G2 F#4]
+  m118 352: C4 Eb4 [G2 F#4]
+  m118 352.5: C4 Eb4 [G2 F#4]
+  m118 353: B3 D4 [G2 F#4]
+  m118 353.5: A3 C4 [G2 F#4]
+  m119 354: B3 D4 G4 [G2]
+  m119 354.5: G3 [B3 D4 G4]
+  m119 355: G3
+  m119 355.5: G2
+  m119 356: Ab2
+  m119 356.5: A2
+  m120 357: Bb2
+  m120 357.5: G3 [Bb2]
+  m120 358: G3 [Bb2]
+  m120 358.5: B2 G4   <== the moment
+  m120 359: F#4 [B2]
+  m120 359.5: F4 [B2]
+  m121 360: C3 E4
+  m121 360.5: A3 [E4]
+  m121 361: A3
+  m121 361.5: A2
+  m121 362: Bb2
+  m121 362.5: B2
+  m122 363: C3
+  m122 363.5: A3 [C3]
+  m122 364: A3 [C3]
+  m122 364.5: C#3 A4
+  m122 365: G#4 [C#3]
+  m122 365.5: G4 [C#3]
+  m123 366: D3 F4
+  m123 366.5: C#3 [F4]   (last onset heard by the judging point)

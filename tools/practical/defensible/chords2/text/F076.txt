@@ -1,0 +1,54 @@
+F076: piano-sonatas-beethoven-ludwig-van-op031-no3-1, measure 115, time 344.625 (quarter notes from the start)
+judging point: time 352.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7
+chord to judge: E d (E diminished triad, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no3-1 around 344.625
+--- expert (main)
+m114      339.00   F: V [CM]
+m115      342.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m113 337: B2 F3 G3
+  m113 337.25: Db2 [F3 G3]
+  m113 337.5: F3 G3
+  m113 338: B2 F3 G3
+  m113 338.25: Db2 [F3 G3]
+  m113 338.5: F3 G3
+  m114 339: C2 C3
+  m114 339.25: E3 [C2 C3]
+  m114 339.5: C4 [C2 C3]
+  m114 339.75: G3 [C2 C3]
+  m114 340: E4
+  m114 340.25: C4
+  m114 340.5: G4
+  m114 340.75: E4
+  m114 341: C5
+  m114 341.25: G4
+  m114 341.5: E5
+  m114 341.75: C5
+  m115 342: G5
+  m115 342.5: C2 [G5]
+  m115 343: E2 [G5]
+  m115 343.5: G2 [G5]
+  m115 344: C3 Bb4
+  m115 344.5: E3 [Bb4]   <== the moment, at time 344.625, while these notes sound
+  m116 345: F3 A4
+  m116 345.5: A3 C4 [F3]
+  m116 346: A3 C4
+  m116 346.5: A3 C4
+  m116 347: A3 C4
+  m116 347.5: A3 C4
+  m117 348: E2 Bb3 C4
+  m117 348.25: Gb1 [Bb3 C4]
+  m117 348.5: Bb3 C4
+  m117 349: E2 Bb3 C4
+  m117 349.25: Gb1 [Bb3 C4]
+  m117 349.5: Bb3 C4
+  m117 350: E2 Bb3 C4
+  m117 350.25: Gb1 [Bb3 C4]
+  m117 350.5: Bb3 C4
+  m118 351: F2 A3 C4
+  m118 351.25: F1 [A3 C4]
+  m118 351.5: A3 C4
+  m118 352: A3 C4 C5
+  m118 352.5: A3 C4 [C5]   (last onset heard by the judging point)

@@ -1,0 +1,23 @@
+G033: early-choral-monteverdi-claudio-madrigals-book-5-02, measure 20, time 78.25 (quarter notes from the start)
+judging point: time 86.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: viio6
+chord to judge: V64 in G (G major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-5-02 around 78.25
+--- expert (main)
+m19        72.00   G: V43 [DMm7]
+m19        74.00   G: I [GM]
+m20        76.00   G: viio6 [F#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 71: A4 [A3 C4 F#4]
+  m19 72: A3 C4 F#4 D5
+  m19 73: F#4 [A3 C4 D5]
+  m19 74: G3 B3 G4 [D5]
+  m20 76: A3 C4 G4 D5
+  m20 78: C4 F#4 C5 [A3]   <== the moment, at time 78.25, while these notes sound
+  m20 79: A3 [A3 C4 F#4 C5]
+  m21 80: G3 D4 G4 C5
+  m21 81: D4 [G3 D4 G4 C5]
+  m21 82: G4 B4 [G3 D4 G4]
+  m22 84: G3 D4 G4 B4
+  m22 86: A3 C4 F4 A4   (last onset heard by the judging point)

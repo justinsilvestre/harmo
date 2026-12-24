@@ -1,0 +1,37 @@
+G032: openscore-liedercorpus-schumann-robert-myrthen-op-25-16-ratsel, measure 11, time 41.25 (quarter notes from the start)
+judging point: time 49.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V7
+chord to judge: viio6 in E (E major), as a Roman numeral
+
+=== openscore-liedercorpus-schumann-robert-myrthen-op-25-16-ratsel around 41.25
+--- expert (main)
+m9         34.00   B: I [BM]
+m10        36.00   E: I [EM]
+m11        40.00   E: V7 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m9 33.5: A#3 C#4 F#4 [F#2]
+  m9 34: B2 B3
+  m9 34.5: B3 [B2 B3]
+  m9 35.5: B3 B4
+  m10 36: E4 E5
+  m10 37: B3 B4
+  m10 37.75: B3 B4
+  m10 38: G#3 G#4
+  m10 39: E3 E4
+  m11 40: A3 A4
+  m11 41: F#3 F#4   <== the moment, at time 41.25, while these notes sound
+  m11 41.75: F#3 F#4
+  m11 42: D#3 D#4
+  m11 43: B2 B3
+  m11 43.5: B2 B3
+  m12 44: E3 E4
+  m12 44.5: E4 [E3 E4]
+  m12 45: D#3 F#4
+  m12 45.5: B3 F#4 [D#3 F#4]
+  m12 46: E3 G#4
+  m12 46.5: B3 G#4 [E3]
+  m12 47: F#3
+  m12 47.5: B3 A4 [F#3]
+  m13 48: G#3 B4
+  m13 48.5: B3 B4 [G#3 B4]
+  m13 49: E3 G#4   (last onset heard by the judging point)

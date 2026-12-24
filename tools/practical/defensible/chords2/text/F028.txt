@@ -1,0 +1,39 @@
+F028: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 145, time 576.75 (quarter notes from the start)
+judging point: time 584.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V
+chord to judge: D Mm7 7 (D dominant seventh, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 576.75
+--- expert (main)
+m143      569.00   g: viio64/V [C#d]
+m143      570.00   g: V6 [DM]
+m143      571.00   g: viio64/V [C#d]
+m144      572.00   g: V6 [DM]
+m144      573.00   g: viio/V [C#d]
+m144      574.00   g: V [DM]
+m144      575.00   g: viio64/V [C#d]
+m145      576.00   g: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m143 568.998: D2 G4
+  m143 569.498: D3 [G4]
+  m143 569.998: D2 F#4
+  m143 570.498: D3 [F#4]
+  m143 570.998: D2 G4 C#5
+  m143 571.498: D3 [G4 C#5]
+  m144 571.998: D2 F#4 D5
+  m144 572.498: D3 [F#4 D5]
+  m144 572.998: D2 C#5 G5
+  m144 573.498: D3 [C#5 G5]
+  m144 573.998: D2 D5 F#5
+  m144 574.498: D3 [D5 F#5]
+  m144 574.998: D2 G5 C#6
+  m144 575.498: D3 [G5 C#6]
+  m145 575.998: D2 D3 F#5 D6   <== the moment, at time 576.75, while these notes sound
+  m145 576.998: A3 C4
+  m145 577.998: A3 C4 F#4 F#5
+  m145 578.998: A3 C4
+  m146 579.998: D3
+  m146 580.998: A3 C4 F#4 F#5
+  m146 581.998: A3 C4 G4 G5
+  m146 582.998: A3 C4 A4 A5
+  m147 583.998: D3 A4 A5   (last onset heard by the judging point)

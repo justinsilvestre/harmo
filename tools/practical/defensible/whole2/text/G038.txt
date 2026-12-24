@@ -1,0 +1,56 @@
+G038: variations-and-grounds-beethoven-ludwig-van-woo-65, measure 204, time 406 (quarter notes from the start)
+judging point: time 414 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i | d: i
+chord to judge: i7 in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-65 around 406
+--- expert (main)
+m200      398.00   D: I [DM]
+m201      400.00   d: i [Dm]
+m201      401.00   d: viio43 [C#dd7]
+m202      402.00   d: i6 [Dm]
+m202      403.00   d: viio7/iv [F#dd7]
+m203      404.00   d: IV [GM]
+m203      405.00   d: viio65 [C#dd7]
+m204      406.00   d: i [Dm]
+--- expert (B)
+m200      398.00   D: I [DM]
+m201      400.00   d: i [Dm]
+m201      401.00   d: viio43 [C#dd7]
+m202      402.00   d: i6 [Dm]
+m202      403.00   d: viio7/iv [F#dd7]
+m203      404.00   d: IV [GM]
+m203      405.00   d: viio65 [C#dd7]
+m204      406.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m200 398: D3 D4 F#5 A5
+  m200 399: D5 [D3 D4 A5]
+  m201 400: D3 F3 A3 A5
+  m201 400.5: D4 [D3 A5]
+  m201 401: G3 Bb3 C#5 [D3]
+  m201 401.5: D4 [D3 C#5]
+  m202 402: F3 A3 D5 [D3]
+  m202 402.5: D4 [D3 D5]
+  m202 403: F#3 A3 [D3 D5]
+  m202 403.5: C4 Eb5 [D3]
+  m203 404: G3 Eb5 [D3]
+  m203 404.5: B3 D5 [D3]
+  m203 405: E3 D5 [D3]
+  m203 405.5: Bb3 C#5 [D3]
+  m204 406: F3 C#5 [D3]   <== the moment
+  m204 406.5: Bb3 [D3 C#5]
+  m204 407: A3 D5 [D3]
+  m204 407.5: F3 [D3]
+  m205 408: D3 F5
+  m205 408.5: A3 [D3 F5]
+  m205 409: B2 D3 F5
+  m205 409.5: G#3 [B2 F5]
+  m206 410: Bb2 C#3 E5
+  m206 410.5: G3 [Bb2 E5]
+  m206 411: A2 C#3 [E5]
+  m206 411.5: G3 E5 [A2]
+  m207 412: A2 D3 D5
+  m207 412.5: F3 C#5 [A2]
+  m207 413: Bb2 D3 D5
+  m207 413.5: G3 E5 [Bb2]
+  m208 414: A2 C#3 A4   (last onset heard by the judging point)

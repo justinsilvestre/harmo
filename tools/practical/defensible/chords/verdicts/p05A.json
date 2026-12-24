@@ -1,0 +1,191 @@
+[
+ {
+  "name": "D109",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The chord is F# A C Eb over F#; Eb is held for the whole beat and goes straight into the Eb of the next chord, and no D sounds."
+ },
+ {
+  "name": "D110",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only A in octaves sounds, circled by G# and B; there is no D# or F to suggest an augmented sixth."
+ },
+ {
+  "name": "D111",
+  "verdict": "wrong",
+  "relation": "root of the seventh chord left out, wrong bass",
+  "confidence": "high",
+  "reason": "A2 is held in the bass with G3, C#5 and A5, a clear A7. A is the root and E is not in the bass."
+ },
+ {
+  "name": "D112",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The moment is a bare C# in octaves, a lower neighbour between two Ds in a unison line; neither G nor B sounds."
+ },
+ {
+  "name": "D113",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The G3 is a passing eighth in the bass scale D E F# G A under a held F#5, which belongs to D major. No B sounds and D is not the bass at the moment."
+ },
+ {
+  "name": "D114",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "The chord struck is F C A C A with no Eb. Eb enters only at 38, after the G-C chord over the F pedal at 37, so it belongs to a later chord."
+ },
+ {
+  "name": "D115",
+  "verdict": "plausible",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "B2, F#4 and D5 are held while the alto moves B4 to A4 for the second half of the beat, then to G#4 over E. The A is passing but makes a full B minor seventh."
+ },
+ {
+  "name": "D116",
+  "verdict": "doubtful",
+  "relation": "root left out, another bass",
+  "confidence": "medium",
+  "reason": "D, B and the coming G# all belong to the harmony and D4 is the lowest note on nearby off-beats. But the bar is founded on E3 G#3 B4, and at the moment C#4 and A5 are passing notes."
+ },
+ {
+  "name": "D117",
+  "verdict": "wrong",
+  "relation": "seventh changed, different root",
+  "confidence": "medium",
+  "reason": "The melody's Eb has already resolved to D5 at 27.5, and D4 sounds at the moment with F#3 and A4. The harmony is now D7 over F#, not F# diminished seventh."
+ },
+ {
+  "name": "D118",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only E in octaves sounds, in the line B F# E B in B minor. No A or C# is heard near it to make an A major chord."
+ },
+ {
+  "name": "D119",
+  "verdict": "doubtful",
+  "relation": "root left out",
+  "confidence": "low",
+  "reason": "The falling Bb G E of the bar before outlines E diminished, ending on E4 at 46. But C6 sounds over that E, making C7, and at the moment only A5 sounds, which is foreign to the chord."
+ },
+ {
+  "name": "D120",
+  "verdict": "plausible",
+  "relation": "seventh added, another bass",
+  "confidence": "medium",
+  "reason": "Ab and C are struck over a G2 that stays in the bass for the whole chord, giving A-flat major seventh over G. The G can also be heard as left over from the chord before, but no Ab lies below it."
+ },
+ {
+  "name": "D121",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "E5 is held throughout over G# and D, so the chord is E7 over G#. No B sounds, and F# is only a neighbour in the bass."
+ },
+ {
+  "name": "D122",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "The moment is a plain C E triad. B3 comes only three beats later, as a passing note in the descending line C B A G F."
+ },
+ {
+  "name": "D123",
+  "verdict": "doubtful",
+  "relation": "another inversion",
+  "confidence": "medium",
+  "reason": "F3 is the lowest note sounding, but only for a sixteenth off the beat, at the top of the broken bass Db2 Db3 F3. The low Db2 on the beat is heard as the bass."
+ },
+ {
+  "name": "D124",
+  "verdict": "wrong",
+  "relation": "seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "Bb4 and D5 are one step in a chain of falling thirds from the opening Eb. D is a passing note, and Bb is the lower voice of the melody rather than a chord bass."
+ },
+ {
+  "name": "D125",
+  "verdict": "wrong",
+  "relation": "root left out, wrong bass",
+  "confidence": "high",
+  "reason": "The broken bass A2 E3 G3 A3 repeats all bar, so the root and bass are A. The C#4 and the passing B3 of the scale do not make a chord over G."
+ },
+ {
+  "name": "D126",
+  "verdict": "plausible",
+  "relation": "seventh left out",
+  "confidence": "high",
+  "reason": "On this beat only C3, C4, E4 and G4 sound; the Bb4 of the beat before has moved down to G4. It is a complete C major triad in root position."
+ },
+ {
+  "name": "D127",
+  "verdict": "wrong",
+  "relation": "root left out, wrong bass",
+  "confidence": "high",
+  "reason": "Bb2 is held in the bass under D5, F5 and Ab5, so the chord is Bb7 in root position. F is not in the bass, and C is only a passing note."
+ },
+ {
+  "name": "D128",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The chord is Ab D F Cb, with Cb held for the whole chord and moving on to C. No Bb sounds during it."
+ },
+ {
+  "name": "D129",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "Only Eb4 and G4 sound, repeated after the rising thirds over A. No Bb sounds with them, and D is only a passing or neighbour note, so there is no major seventh."
+ },
+ {
+  "name": "D130",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "medium",
+  "reason": "The D#4 is a sixteenth-note lower neighbour between two Es in a melodic turn over E minor. It is not a chord seventh."
+ },
+ {
+  "name": "D131",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The chord is Db G Bb Fb. The Fb is held to the end of the chord and reaches Eb only when the harmony changes to Ab over C, so no Eb sounds in it."
+ },
+ {
+  "name": "D132",
+  "verdict": "wrong",
+  "relation": "different chord",
+  "confidence": "high",
+  "reason": "The chord is C Eb F# A. Eb3 is held until the harmony moves to G over B, and no D sounds before then."
+ },
+ {
+  "name": "D133",
+  "verdict": "wrong",
+  "relation": "seventh added",
+  "confidence": "high",
+  "reason": "F2, C5, F5 and A5 sound at the moment. The only E is E2, a sixteenth-note lower neighbour to F a beat earlier."
+ },
+ {
+  "name": "D134",
+  "verdict": "doubtful",
+  "relation": "root left out",
+  "confidence": "medium",
+  "reason": "B2, F3, D4 and D5 are the only notes sounding at this instant. But G3 is struck just before and G4 just after within the same broken chord, so it is heard as G7 over B."
+ },
+ {
+  "name": "D135",
+  "verdict": "doubtful",
+  "relation": "seventh left out",
+  "confidence": "medium",
+  "reason": "Only D2 and F5 sound on the downbeat, and Bb is in the chord that follows. But that chord, half a beat later, holds Ab4, and Ab5 follows, so the seventh is a real part of the harmony."
+ }
+]

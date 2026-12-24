@@ -1,0 +1,67 @@
+F067: quartets-beethoven-ludwig-van-op135-1, measure 124, time 247.625 (quarter notes from the start)
+judging point: time 255.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio
+chord to judge: C Mm7 7 (C dominant seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op135-1 around 247.625
+--- expert (main)
+m121      240.00   F: viio6 [Ed]
+m121      241.00   F: viio [Ed]
+m123      245.00   F: I [FM]
+m123      245.50   F: i [Fm]
+m124      246.00   F: V2/V [GMm7]
+m124      247.00   F: viio [Ed]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m120 239.667: G5 [F2 C4 Eb4]
+  m120 239.833: A5 [F2 C4 Eb4]
+  m121 240: G2 G3 Bb3 E4 Bb5
+  m121 240.5: A5
+  m121 240.875: C6
+  m121 241: C2 E3 Bb5
+  m121 241.5: G3 Bb5 [C2 E3]
+  m122 242: Bb5 [C2 E3 G3]
+  m122 242.5: D#3 F#4 [C2 Bb5]
+  m122 242.875: F3 A4 [C2 Bb5]
+  m122 243: E3 G4 [C2 Bb5]
+  m122 243.5: E3 G4 [C2 Bb5]
+  m123 244: E3 G4 [C2 Bb5]
+  m123 244.5: G3 E4 G5 [C2]
+  m123 244.875: E3 G4 Bb5 [C2]
+  m123 245: F3 F4 A5 [C2]
+  m123 245.5: F3 C4 Ab5 [C2]
+  m124 246: F3 G3 B3 D5 [C2]
+  m124 246.5: B2 [F3 G3 B3 D5]
+  m124 246.875: D3 [F3 G3 B3 D5]
+  m124 247: C3 E3 Bb3 G5 [G3]
+  m124 247.5: C3 [E3 G3 Bb3 G5]   <== the moment, at time 247.625, while these notes sound
+  m125 248: F3 A3 C5
+  m125 248.25: F3 C4 A4 [C5]
+  m125 248.5: F3 C4 A4 [C5]
+  m125 248.75: F3 C4 A4 [C5]
+  m125 249: F3 F4 A4 [C5]
+  m125 249.25: F5 [F3 F4 A4]
+  m125 249.5: E5
+  m125 249.75: F5
+  m126 250: C5
+  m126 250.25: D5
+  m126 250.5: A4
+  m126 250.75: Bb4
+  m126 251: A4
+  m126 251.25: Bb4 Bb5
+  m126 251.5: F4 F5
+  m126 251.75: G4 G5
+  m127 252: D3 F3 A4 A5
+  m127 252.25: D4 F4 A4 [A5]
+  m127 252.5: D4 F4 A4 [A5]
+  m127 252.75: D4 F4 A4 [A5]
+  m127 253: D4 F4 A4 [A5]
+  m127 253.25: D6 [D4 F4 A4]
+  m127 253.5: C#6
+  m127 253.75: D6
+  m128 254: A5
+  m128 254.25: Bb5
+  m128 254.5: F5
+  m128 254.75: G5
+  m128 255: A5
+  m128 255.25: D3 A3 A4 F5
+  m128 255.5: D3 B3 F4 G5   (last onset heard by the judging point)

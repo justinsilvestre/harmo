@@ -1,0 +1,73 @@
+F078: piano-sonatas-mozart-wolfgang-amadeus-k284-3, measure 62, time 249.5 (quarter notes from the start)
+judging point: time 257.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: IV6 | D: IV6
+chord to judge: G MM7 65 (G major seventh, first inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k284-3 around 249.5
+--- expert (main)
+m61       242.00   D: vi [Bm]
+m61       242.50   D: V [AM]
+m61       243.00   D: IV [GM]
+m61       244.50   D: I6 [DM]
+m61       245.00   D: V43 [AMm7]
+m61       245.50   D: I [DM]
+m62       246.00   D: ii [Em]
+m62       247.00   D: V65 [AMm7]
+m62       248.00   D: I [DM]
+m62       249.00   D: IV6 [GM]
+--- expert (DT)
+m61       242.00   D: vi [Bm]
+m61       243.00   D: IV [GM]
+m61       245.00   D: ii [Em]
+m62       247.00   D: V6 [AM]
+m62       248.00   D: I [DM]
+m62       249.00   D: IV6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 241.5: A5 [F#4 A4]
+  m60 241.75: D5 [F#4 A4]
+  m61 242: B3 B4 D6
+  m61 242.25: E6 [B3 B4]
+  m61 242.5: A3 A4 C#6
+  m61 242.75: D6 [A3 A4]
+  m61 243: G3 G4 B5
+  m61 243.25: C#6 [G3 G4]
+  m61 243.5: F#3 F#4 A#5
+  m61 243.75: C#6 [F#3 F#4]
+  m61 244: G3 G4 B5
+  m61 244.25: C#6 [G3 G4]
+  m61 244.5: F#3 F#4 A5
+  m61 244.75: B5 [F#3 F#4]
+  m61 245: E3 E4 G5
+  m61 245.25: A5 [E3 E4]
+  m61 245.5: D3 D4 F#5
+  m61 245.75: A5 [D3 D4]
+  m62 246: E4 B4 G5
+  m62 246.5: F#5 [E4 B4]
+  m62 246.75: G5 [E4 B4]
+  m62 247: C#4 A4 E5
+  m62 247.25: F#5 [C#4 A4]
+  m62 247.5: G5 [C#4 A4]
+  m62 247.75: A5 [C#4 A4]
+  m62 248: D4 F#5 [A4]
+  m62 248.5: E5 [D4 A4]
+  m62 248.75: F#5 [D4 A4]
+  m62 249: B3 G4 D5
+  m62 249.25: E5 [B3 G4]
+  m62 249.5: F#5 [B3 G4]   <== the moment
+  m62 249.75: G5 [B3 G4]
+  m63 250: A3 D4 F#5
+  m63 251.75: A5 [A3 D4]
+  m63 252: C#4 E5 [A3]
+  m64 254.5: A4
+  m64 254.75: G#4
+  m64 255: B4
+  m64 255.25: A4
+  m64 255.5: C#5
+  m64 255.75: B4
+  m64 256: D5
+  m64 256.25: C#5
+  m64 256.5: E5
+  m64 256.75: D5
+  m64 257: F#5
+  m64 257.25: E5
+  m64 257.5: G5   (last onset heard by the judging point)

@@ -1,0 +1,41 @@
+F079: quartets-beethoven-ludwig-van-op018-no3-4, measure 118, time 353 (quarter notes from the start)
+judging point: time 361 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I6
+chord to judge: D MM7 65 (D major seventh, first inversion)
+
+=== quartets-beethoven-ludwig-van-op018-no3-4 around 353
+--- expert (main)
+m116      346.00   D: V65 [AMm7]
+m116      348.00   D: ii6 [Em]
+m117      351.00   D: I6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m115 345: G4
+  m115 345.5: F#4
+  m116 346: G4
+  m116 348: G3 B3
+  m116 348.5: A3 C4
+  m117 349: G3 B3
+  m117 349.5: E4 [G3 B3]
+  m117 350: D#4
+  m117 350.5: E4
+  m117 351: F#3 A3 [E4]
+  m117 351.5: G3 B3
+  m118 352: F#3 A3
+  m118 352.5: D4 [F#3 A3]
+  m118 353: C#4   <== the moment
+  m118 353.5: D4
+  m118 354: E3 G3 [D4]
+  m118 354.5: F#3 A3
+  m119 355: E3 G3
+  m119 355.5: C#4 [E3 G3]
+  m119 356: B#3
+  m119 356.5: C#4
+  m119 357: D5 [C#4]
+  m119 357.5: C#5
+  m120 358: D3 F#3 D5
+  m120 358.5: B4 [D3 F#3]
+  m120 359: A#4
+  m120 359.5: B4
+  m120 360: G4
+  m120 360.5: F#4
+  m121 361: C#3 E3 A3 G4 G6   (last onset heard by the judging point)

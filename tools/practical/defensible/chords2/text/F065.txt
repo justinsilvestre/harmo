@@ -1,0 +1,30 @@
+F065: early-choral-monteverdi-claudio-madrigals-book-4-01, measure 84, time 333.75 (quarter notes from the start)
+judging point: time 341.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V6
+chord to judge: A Mm7 65 (A dominant seventh, first inversion)
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-01 around 333.75
+--- expert (main)
+m82       326.00   a: i [Am]
+m83       330.00   d: i6 [Dm]
+m84       332.00   d: V6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m82 326: A3 A4
+  m83 328: A3 E4 A4
+  m83 330: F4 A4
+  m83 331: A4 [F4 A4]
+  m83 331.5: A4 [F4 A4]
+  m84 332: C#4 E4 A4
+  m84 333: A4 [C#4 E4]
+  m84 333.5: G4 [C#4 E4]   <== the moment, at time 333.75, while these notes sound
+  m84 334: D4 F4
+  m84 334.5: F4 [D4 F4]
+  m84 335: F4 [D4 F4]
+  m84 335.5: G4 [D4 F4]
+  m85 336: C#4 E4 A4
+  m85 338: D4 F4 [A4]
+  m85 339: G4 A5 [D4 F4]
+  m85 339.5: F4 A5 [D4 F4]
+  m86 340: C#4 E4 A5
+  m86 341: A5 [C#4 E4]
+  m86 341.5: G5 [C#4 E4]   (last onset heard by the judging point)

@@ -1,0 +1,54 @@
+G028: quartets-haydn-franz-joseph-op20-no6-2, measure 29, time 114.625 (quarter notes from the start)
+judging point: time 122.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: viio6
+chord to judge: V64 in E (E major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no6-2 around 114.625
+--- expert (main)
+m28       108.00   E: I [EM]
+m28       110.00   E: viio6 [D#d]
+m28       111.00   E: V7 [BMm7]
+m29       112.00   E: I [EM]
+m29       114.00   E: viio6 [D#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m28 108: E3 B4
+  m28 108.5: B3 G#4 [E3 B4]
+  m28 109: G#3 [B4]
+  m28 109.5: B3 B4 [G#3 B4]
+  m28 110: F#3 [B4]
+  m28 110.5: D#4 A4 [F#3 B4]
+  m28 111: B2 D#5
+  m28 111.5: F#4 A4 [B2 D#5]
+  m29 112: E3 E5
+  m29 112.5: G#4 B4 [E3]
+  m29 113: G#3 B4
+  m29 113.5: B3 B4 [G#3 B4]
+  m29 114: F#3 [B4]
+  m29 114.5: D#4 A4 A5 [F#3]   <== the moment, at time 114.625, while these notes sound
+  m29 114.75: G#5 [F#3 D#4 A4]
+  m29 115: B2 A5
+  m29 115.25: F#5 [B2]
+  m29 115.5: F#4 A4 E5 [B2]
+  m29 115.75: D#5 [B2 F#4 A4]
+  m30 116: E3 B3 G#4 E5
+  m30 116.25: G#3 [E3 B3 G#4]
+  m30 116.5: B3 [E3 B3 G#4]
+  m30 116.75: E4 [E3 B3 G#4]
+  m30 117: G#4
+  m30 117.25: B4
+  m30 117.5: E5
+  m30 117.75: G#5
+  m30 118: B5
+  m30 118.25: G#5
+  m30 118.5: F#5
+  m30 118.75: E5
+  m30 119: D#5
+  m30 119.125: E5
+  m30 119.25: D#5
+  m30 119.375: E5
+  m30 119.5: D#5
+  m30 119.625: E5
+  m30 119.75: D#5
+  m30 119.875: E5
+  m31 120: A2 E4 A4 C#5
+  m31 121: E3 E4 G#4 B4   (last onset heard by the judging point)

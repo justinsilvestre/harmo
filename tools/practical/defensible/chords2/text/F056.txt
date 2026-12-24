@@ -1,0 +1,35 @@
+F056: piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1, measure 159, time 634.75 (quarter notes from the start)
+judging point: time 642.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio
+chord to judge: D dm7 7 (D half-diminished seventh, root position)
+
+=== piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1 around 634.75
+--- expert (main)
+m158      628.50   Eb: IV [AbM]
+m159      632.50   Eb: ii [Fm]
+m159      634.50   Eb: viio [Dd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m157 627.5: D3 F5 [C2 Eb4]
+  m157 628: C3 Eb5 [C2 Eb4]
+  m158 628.5: Ab2 C3 Eb5 [Eb4]
+  m158 629.5: Ab2 C5
+  m158 630: G2 Bb4 [Ab2 C5]
+  m158 630.5: F2 Ab2 Ab4 C5
+  m158 631.5: F2 Ab4 [Ab2 C5]
+  m158 632: Eb2 G4 [Ab2 C5]
+  m159 632.5: D2 F3 F4 Ab5
+  m159 633.5: F3 Ab5
+  m159 634: Eb3 G5
+  m159 634.5: D2 D3 F4 F5   <== the moment, at time 634.75, while these notes sound
+  m159 635.5: D3 F5 [D2 F4]
+  m159 636: C3 Eb5 [D2 F4]
+  m160 636.5: Bb2 D5
+  m160 637.5: Bb2 D5
+  m160 638: Ab2 C5
+  m160 638.5: G2 Bb2 Bb4 D5
+  m160 639.5: G2 Bb4 [Bb2 D5]
+  m160 640: F2 Ab4 [Bb2 D5]
+  m161 640.5: E2 G3 G4 Bb5
+  m161 641.5: G3 Bb5
+  m161 642: F3 Ab5
+  m161 642.5: E2 E3 G4 G5   (last onset heard by the judging point)

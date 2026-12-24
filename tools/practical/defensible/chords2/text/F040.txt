@@ -1,0 +1,55 @@
+F040: piano-sonatas-mozart-wolfgang-amadeus-k311-1, measure 81, time 320.875 (quarter notes from the start)
+judging point: time 328.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I6 | D: I6
+chord to judge: D MM7 43 (D major seventh, second inversion)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k311-1 around 320.875
+--- expert (main)
+m79       313.00   D: V43 [AMm7]
+m79       314.00   D: I6 [DM]
+m79       315.00   D: I [DM]
+m80       316.00   D: ii [Em]
+m80       318.00   D: V65 [AMm7]
+m80       319.00   D: V7 [AMm7]
+m81       320.00   D: I6 [DM]
+--- expert (DT)
+m79       313.00   D: V43 [AMm7]
+m79       314.00   D: I6 [DM]
+m79       315.00   D: I [DM]
+m80       316.00   D: ii [Em]
+m80       318.00   D: V7 [AMm7]
+m81       320.00   D: I6 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m79 313: E4
+  m79 313.5: G4 A5
+  m79 314: F#4 D6
+  m79 314.5: A4 C#6
+  m79 315: D4 B5
+  m79 315.5: F#4 A5
+  m80 316: E4 F#5
+  m80 316.5: B4 G5
+  m80 317: G4
+  m80 317.5: E4 G5
+  m80 318: C#4 A5
+  m80 318.5: E4 G5
+  m80 319: A3 F#5
+  m80 319.5: G4 E5
+  m81 320: F#4 C#5
+  m81 320.5: A4 D5   <== the moment, at time 320.875, while these notes sound
+  m81 321: C#4
+  m81 321.5: A4 E5
+  m81 322: D4 E#5
+  m81 322.5: A4 F#5
+  m81 323: B3
+  m81 323.5: D4 G5
+  m82 324: A3 F#5
+  m82 324.5: D4 [F#5]
+  m82 325: F#4 [F#5]
+  m82 325.5: D4 G5
+  m82 325.75: F#5 [D4]
+  m82 326: A3 C#4 E5
+  m82 326.5: F#5 [A3 C#4]
+  m82 327: G5
+  m82 327.5: G#5
+  m83 328: D4 G#5
+  m83 328.5: F4 A5   (last onset heard by the judging point)

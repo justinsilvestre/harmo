@@ -1,0 +1,60 @@
+F042: quartets-beethoven-ludwig-van-op059-no2-2, measure 150, time 597.625 (quarter notes from the start)
+judging point: time 605.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: I
+chord to judge: E MM7 7 (E major seventh, root position)
+
+=== quartets-beethoven-ludwig-van-op059-no2-2 around 597.625
+--- expert (main)
+m148      590.00   E: V65 [BMm7]
+m149      592.00   E: I [EM]
+m149      594.00   E: V65 [BMm7]
+m150      596.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m148 589.667: A3 A5 [E3 E5 A5]
+  m148 590: E2 D#3 F#5
+  m148 590.333: E2 A4 [D#3]
+  m148 590.667: E2 B4 [E2 D#3 A4]
+  m148 591: E2 F#5 B5 [D#3]
+  m148 591.333: F#3 B4 B5 [E2]
+  m148 591.667: B3 A4 B5 [F#3 B4 B5]
+  m149 592: E2 E3 G#4 [B5]
+  m149 592.333: E2 E5 [E3 G#4]
+  m149 592.667: E2 G#5 [E2 E3 G#4 E5]
+  m149 593: E2 B5 [E3]
+  m149 593.333: D#3 G#4 [E2 B5]
+  m149 593.667: E3 B4 [D#3 G#4 B5]
+  m149 594: E2 D#3 A4 [B5]
+  m149 594.333: E2 F#5 [D#3 A4]
+  m149 594.667: E2 A5 [E2 D#3 A4 F#5]
+  m149 595: E2 B5 [D#3]
+  m149 595.333: C#3 A4 [E2 B5]
+  m149 595.667: D#3 B4 [C#3 A4 B5]
+  m150 596: E2 E3 G#4 [B5]
+  m150 596.333: E2 E5 [E3 G#4]
+  m150 596.667: E2 G#5 [E2 E3 G#4 E5]
+  m150 597: E2 B5 [E3]
+  m150 597.333: D#3 G#4 [E2 B5]   <== the moment, at time 597.625, while these notes sound
+  m150 597.667: E3 B4 [D#3 G#4 B5]
+  m150 598: E2 D#3 A4 [B5]
+  m150 598.333: E2 F#5 [D#3 A4]
+  m150 598.667: E2 A5 [E2 D#3 A4 F#5]
+  m150 599: E2 B5 [D#3]
+  m150 599.333: C#3 A4 [E2 B5]
+  m150 599.667: D#3 B4 [C#3 A4 B5]
+  m151 600: E2 E3 G#4 [B5]
+  m151 600.333: A5 [E2 E3 G#4]
+  m151 600.667: G#5 [E2 E3 G#4 A5]
+  m151 601: F#5 [E2 E3 G#4]
+  m151 601.333: E5 [E2 E3 G#4]
+  m151 601.667: D#5 [E2 E3 G#4 E5]
+  m151 602: G#3 E5 [E2 G#4]
+  m151 602.333: D#5 [E2 G#3 G#4]
+  m151 602.667: C#5 [E2 G#3 G#4 D#5]
+  m151 603: B4 [E2 G#3 G#4]
+  m151 603.333: A#4 [E2 G#3 G#4]
+  m151 603.667: C#5 [E2 G#3 G#4 A#4]
+  m152 604: E3 B4 [G#3]
+  m152 604.333: A4 [E3 G#3 B4]
+  m152 604.667: G#4 [E3 G#3 A4 B4]
+  m152 605: F#4 [E3 G#3 B4]
+  m152 605.333: E4 [E3 G#3 B4]   (last onset heard by the judging point)

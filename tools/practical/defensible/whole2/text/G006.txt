@@ -1,0 +1,47 @@
+G006: quartets-beethoven-ludwig-van-op127-3, measure 128, time 381.125 (quarter notes from the start)
+judging point: time 389.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V65
+chord to judge: viio in Eb (E-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op127-3 around 381.125
+--- expert (main)
+m126      375.00   Eb: I [EbM]
+m126      375.75   Eb: #vio7 [C#dd7]
+m127      376.00   Eb: V65 [BbMm7]
+m127      378.00   Eb: ii43 [Fmm7]
+m128      379.00   Eb: V7 [BbMm7]
+m128      380.00   Eb: IV6 [AbM]
+m128      381.00   Eb: V65 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m126 373.75: Bb3 [Bb2 F3 D5]
+  m126 374: Bb3
+  m126 374.75: F3 Bb3 D4 Ab5
+  m126 375: Eb3 Bb3 Eb4 G5
+  m126 375.75: C#3 Bb3 G4 E5
+  m127 376: D3 Bb3 F4 F5
+  m127 376.75: Bb4 [D3 F4 F5]
+  m127 377: F3 Bb4 [D3 F5]
+  m127 377.75: Bb4 [D3 F3 F5]
+  m127 378: C3 Bb4 Eb5 [F3]
+  m127 378.75: Ab4 [C3 F3 Eb5]
+  m128 379: Bb2 F3 Ab4 D5
+  m128 379.75: Ab4 [Bb2 F3 D5]
+  m128 380: C2 Eb3 Ab4
+  m128 380.75: Eb3 Ab4 Bb5 [C2]
+  m128 381: D2 F3 Ab4 Ab5   <== the moment, at time 381.125, while these notes sound
+  m128 381.75: Bb3 Ab4 F#5 [D2]
+  m129 382: Eb2 Bb3 G4 G5
+  m129 382.75: D4 [Eb2 Bb3 G5]
+  m129 383: Eb4 [Eb2 Bb3 G5]
+  m129 383.75: G4 [Eb2 Bb3 G5]
+  m129 384: Ab3 Bb4 F5 [Eb2]
+  m129 384.75: D5 [Eb2 Ab3 F5]
+  m130 385: G3 Eb5 [Eb2]
+  m130 385.75: D3 F4 [Eb2 Eb5]
+  m130 386: Eb3 G4 [Eb2]
+  m130 386.75: G3 Bb4 Bb5 [Eb2]
+  m130 387: C3 Eb4 Ab5 [Eb2]
+  m130 387.75: D3 Bb3 F#5 [Eb2]
+  m131 388: Eb3 Bb3 G5 [Eb2]
+  m131 388.75: D3 [Eb2 Bb3 G5]
+  m131 389: Eb3 [Eb2 Bb3 G5]   (last onset heard by the judging point)

@@ -1,0 +1,43 @@
+G039: piano-sonatas-beethoven-ludwig-van-op053-1, measure 300, time 1196.12 (quarter notes from the start)
+judging point: time 1204.12 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7
+chord to judge: viio64 in C (C major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op053-1 around 1196.12
+--- expert (main)
+m298     1190.00   F: i6 [Fm]
+m299     1192.00   C: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m298 1188.5: A2 C3 F3 A5
+  m298 1188.75: G5 [A2 C3 F3]
+  m298 1189: A2 C3 F3 F5
+  m298 1189.5: A2 C3 F3
+  m298 1190: Ab2 C3 F3 F6
+  m298 1190.25: E6 [Ab2 C3 F3]
+  m298 1190.5: Ab1 Ab2 F6
+  m298 1190.75: E6 [Ab1 Ab2]
+  m298 1191: Ab1 Ab2 F6
+  m298 1191.25: E6 [Ab1 Ab2]
+  m298 1191.5: Ab1 Ab2 F6
+  m298 1191.75: E6 [Ab1 Ab2]
+  m299 1192: G1 G2 F6
+  m299 1192.25: A1 E6
+  m299 1192.5: B1 D6
+  m299 1192.75: C2 C6
+  m299 1193: D2 B5
+  m299 1193.25: E2 A5
+  m299 1193.5: F2 G5
+  m299 1193.75: G2 F5
+  m299 1194: A2 E5
+  m299 1194.25: B2 D5
+  m299 1194.5: C3 C5
+  m299 1194.75: D3 B4
+  m299 1195: E3 A4
+  m299 1195.25: F3 G4
+  m299 1195.5: G3 F4
+  m299 1195.75: A3 E4
+  m300 1196: F2 F3 D4   <== the moment, at time 1196.12, while these notes sound
+  m300 1197: G2 B2 D3 G3 G4 B4 D5 G5
+  m301 1200: C3 E3 G3 C4 E4 G4 C5 E5
+  m301 1202: G2 B2 D3 G3 G4 B4 D5 G5
+  m302 1204: C2 E2 G2 C3 C5 E5 G5 C6   (last onset heard by the judging point)
