@@ -29,6 +29,8 @@ pub struct OfferedHearing {
     pub cadences: Vec<Judgment>,
     /// Whether some history of the reading ends a phrase at the moment.
     pub ends_phrase: bool,
+    /// PROBE
+    pub tally: Vec<(KeyHypothesisId, usize, Label, Option<Judgment>)>,
 }
 
 impl OfferedHearing {
@@ -74,9 +76,14 @@ fn hear_moment(heard: &Heard, histories: &mut Histories, config: &OfferConfig) -
         .into_iter()
         .map(|given| {
             let (givers, label, hypothesis) = (given.givers(), given.label(), given.first());
-            let mut hearing = OfferedHearing { hypothesis, label, cadences: vec![], ends_phrase: false };
-            for giver in givers {
+            let mut hearing = OfferedHearing { hypothesis, label, cadences: vec![], ends_phrase: false, tally: vec![] };
+            for &giver in &givers {
                 hearing.add(found.entry(giver).or_insert_with(|| hear(heard, histories, giver, config)));
+            }
+            if !hearing.cadences.is_empty() && std::env::var_os("HARMO_TALLY").is_some() {
+                for giver in givers {
+                    hearing.tally.extend(histories.tally(heard, giver).into_iter().map(|(_, d, l, j)| (giver, d, l, j)));
+                }
             }
             hearing
         })

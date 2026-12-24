@@ -77,6 +77,24 @@ impl<'a> Histories<'a> {
         found
     }
 
+    /// PROBE: each way a history came to the chord of the moment: where it began it, the chord before it, where that began, and
+    /// the cadence it hears.
+    pub fn tally(&mut self, heard: &Heard, hypothesis: KeyHypothesisId) -> Vec<(usize, usize, Label, Option<Judgment>)> {
+        let endings = first_endings(heard.slices());
+        let mut found = Vec::new();
+        for before in chords_before(heard, hypothesis) {
+            if before == KeyHypothesisId::NONE { continue; }
+            let opening = Opening { start: heard.now(), before };
+            let label = heard.segment(before).label();
+            let starts: Vec<usize> = self.openings(heard, before).iter().map(|o| o.start).collect();
+            let here: Vec<_> = self.arrivals(heard, &endings, hypothesis, opening).collect();
+            for (i, start) in starts.iter().enumerate() {
+                found.push((opening.start, *start, label, here.get(i).cloned().flatten().map(|c| c.judgment)));
+            }
+        }
+        found
+    }
+
     /// Whether some history of `hypothesis` began the chord of the moment with no cadence for which `ends` holds.
     pub fn begins_without(
         &mut self,
