@@ -4,7 +4,6 @@
 //! are made once for each class of exits (`KeyClasses`).
 
 use crate::engine::decision::{Decided, Kept, LetIn, Reason, fails, found, stops};
-use crate::engine::fast_hash::FastHashMap;
 use crate::engine::key::hooks::Admitted;
 use crate::engine::model::KeySegment;
 use crate::engine::moment::Moment;
@@ -19,7 +18,7 @@ use crate::rules::key::sign::{Sign, SignTest, sign_found, sign_of_heard};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 /// Why a new reading opens after a held interpretation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -98,38 +97,55 @@ pub type OpensAfter = Decided<usize, Opens, KeptOut>;
 pub type OpenExits = Kept<usize, Opens>;
 
 /// The exits grouped by all that the tests of a new reading's key read of them, so that each test is made once for a
-/// class rather than once for each exit: first by every key read as held and the last reading, all that admission and
-/// `sign_of` read, then within those by the keys in play.
+/// class rather than once for each exit: by every key read as held, all that admission reads, then by the last reading,
+/// which `sign_of` reads too, then by the keys in play.
 pub struct KeyClasses {
     /// For each exit, its class. The classes are numbered in the order of `groups`.
     of: Vec<u32>,
-    /// For each set of keys read as held and last reading, the first exit of each class.
-    groups: Vec<Vec<usize>>,
+    groups: Vec<KeyGroup>,
+    /// For each set of keys read as held, the first exit that reads it.
+    key_sets: Vec<usize>,
+}
+
+/// The exits that share the keys read as held and the last reading.
+struct KeyGroup {
+    /// The place of the keys read as held in `KeyClasses::key_sets`.
+    key_set: usize,
+    /// The first exit of each class.
+    exits: Vec<usize>,
 }
 
 impl KeyClasses {
     fn of(exits: &Exits) -> KeyClasses {
-        let mut groups: Vec<Vec<usize>> = Vec::new();
-        let mut outer: HashMap<_, usize> = HashMap::new();
-        let mut inner: HashMap<_, (usize, usize)> = HashMap::new();
-        let mut class_of = |(position, exit): (usize, &crate::engine::search::exits::KeyExit)| {
-            let held: Vec<Option<Key>> = exit.keys_read().collect();
-            let read_by_sign = (held, exit.segment.map(|s| s.reading()));
-            let read_before = exit.memory.map(|memory| memory.play);
-            *inner.entry((read_by_sign.clone(), read_before)).or_insert_with(|| {
-                let group = *outer.entry(read_by_sign).or_insert_with(|| {
-                    groups.push(Vec::new());
-                    groups.len() - 1
-                });
-                groups[group].push(position);
-                (group, groups[group].len() - 1)
-            })
-        };
-        let places: Vec<(usize, usize)> = exits.keys.iter().enumerate().map(&mut class_of).collect();
-        let before = |group: usize| groups[..group].iter().map(Vec::len).sum::<usize>();
-        let first_class: Vec<usize> = (0..groups.len()).map(before).collect();
+        let (mut groups, mut key_sets): (Vec<KeyGroup>, Vec<usize>) = (Vec::new(), Vec::new());
+        let mut set_of: HashMap<Vec<Option<Key>>, usize> = HashMap::new();
+        let mut group_of: HashMap<_, usize> = HashMap::new();
+        let mut place_of: HashMap<_, (usize, usize)> = HashMap::new();
+        let mut places: Vec<(usize, usize)> = Vec::with_capacity(exits.keys.len());
+        for (position, exit) in exits.keys.iter().enumerate() {
+            let key_set = *set_of.entry(exit.keys_read().collect()).or_insert_with(|| {
+                key_sets.push(position);
+                key_sets.len() - 1
+            });
+            let group = *group_of.entry((key_set, exit.segment.map(|s| s.reading()))).or_insert_with(|| {
+                groups.push(KeyGroup { key_set, exits: Vec::new() });
+                groups.len() - 1
+            });
+            places.push(*place_of.entry((group, exit.memory.map(|memory| memory.play))).or_insert_with(
+                || {
+                    groups[group].exits.push(position);
+                    (group, groups[group].exits.len() - 1)
+                },
+            ));
+        }
+        let mut before = 0;
+        let mut first_class = Vec::with_capacity(groups.len());
+        for group in &groups {
+            first_class.push(before);
+            before += group.exits.len();
+        }
         let of = places.into_iter().map(|(group, member)| (first_class[group] + member) as u32).collect();
-        KeyClasses { of, groups }
+        KeyClasses { of, groups, key_sets }
     }
 }
 
@@ -137,23 +153,25 @@ impl KeyClasses {
 /// sign.
 type Settled = Option<Result<KeyLetIn, KeptOut>>;
 
-/// What `Exits::settled_key` has found at this slice, for each exit asked about and the key it was asked about.
-/// The openings of a slice share keys far more often than readings, so most are answered here.
+/// What `Exits::settled_key` found at this slice for each class of exits, for the key last asked about. The openings of a
+/// slice come in the order of their keys, so most are answered here.
 #[derive(Default)]
 pub struct SettledKeys {
-    found: Mutex<FastHashMap<(usize, Key), Settled>>,
+    last: Mutex<Option<(Key, Arc<[Settled]>)>>,
 }
 
 impl SettledKeys {
-    /// Returns what was found for an exit and a key, found by `find` the first time.
-    fn get(&self, read: (usize, Key), find: impl FnOnce() -> Settled) -> Settled {
-        let lock = || self.found.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-        if let Some(&settled) = lock().get(&read) {
-            return settled;
+    /// Returns what was found for a key, found by `find` where another key was asked about last.
+    fn get(&self, key: Key, find: impl FnOnce() -> Arc<[Settled]>) -> Arc<[Settled]> {
+        let mut last = self.last.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        match last.as_ref() {
+            Some((found_for, settled)) if *found_for == key => Arc::clone(settled),
+            _ => {
+                let settled = find();
+                *last = Some((key, Arc::clone(&settled)));
+                settled
+            }
         }
-        let settled = find();
-        lock().insert(read, settled);
-        settled
     }
 }
 
@@ -161,7 +179,7 @@ impl Exits {
     /// Decides after which exits a new reading opens. This assumes that one `Exits` is read at one moment only.
     pub fn opens_after(&self, opening: &Opening, moment: &Moment, rules: &RuleSet) -> OpensAfter {
         let classes = self.key_classes.get_or_init(|| KeyClasses::of(self));
-        let keys = self.keys_let_in(&classes.groups, opening, moment, rules);
+        let keys = self.keys_let_in(classes, opening, moment, rules);
         Decided::each(0..self.keys.len(), |&position| {
             let (admitted, key) = keys[classes.of[position] as usize]?;
             self.begins_anew(position, opening, moment)?;
@@ -179,9 +197,10 @@ impl Exits {
         moment: &Moment,
         rules: &RuleSet,
     ) -> Vec<KeptOut> {
+        let settled = self.settled_key(position, opening.reading.function.key, moment);
         let key = [
             self.admission(position, opening, rules).err(),
-            self.key_let_in(position, opening, moment, &mut None).err(),
+            self.key_let_in(position, opening, moment, (settled, &mut None)).err(),
             self.begins_anew(position, opening, moment).err(),
         ];
         let next = opening.reading.chord;
@@ -195,20 +214,26 @@ impl Exits {
     /// Returns what the tests of the opening's key find for each class of exits.
     fn keys_let_in(
         &self,
-        groups: &[Vec<usize>],
+        classes: &KeyClasses,
         opening: &Opening,
         moment: &Moment,
         rules: &RuleSet,
     ) -> Vec<Result<(Admitted, KeyLetIn), KeptOut>> {
-        let mut keys = Vec::with_capacity(groups.iter().map(Vec::len).sum());
-        for group in groups {
-            let admission = self.admission(group[0], opening, rules);
+        let admission: Vec<Result<Admitted, KeptOut>> =
+            classes.key_sets.iter().map(|&exit| self.admission(exit, opening, rules)).collect();
+        let key = opening.reading.function.key;
+        let exits = || classes.groups.iter().flat_map(|group| &group.exits);
+        let settle = || exits().map(|&exit| self.settled_key(exit, key, moment)).collect();
+        let settled = self.settled_keys.get(key, settle);
+        let mut keys = Vec::with_capacity(settled.len());
+        for group in &classes.groups {
             let mut sign = None;
-            let let_in = |&exit: &usize| {
-                let admitted = admission?;
-                Ok((admitted, self.key_let_in(exit, opening, moment, &mut sign)?))
+            let settled = &settled[keys.len()..];
+            let let_in = |(&exit, &settled): (&usize, &Settled)| {
+                let admitted = admission[group.key_set]?;
+                Ok((admitted, self.key_let_in(exit, opening, moment, (settled, &mut sign))?))
             };
-            keys.extend(group.iter().map(let_in));
+            keys.extend(group.exits.iter().zip(settled).map(let_in));
         }
         keys
     }
@@ -221,16 +246,15 @@ impl Exits {
 
     /// Tests whether the opening's key is let in after an exit: at the first chord, by a key whose scale holds the
     /// notes (`rules::key::opening`); after it, by a key in play, which needs no sign (`memory::key::play`), or by a
-    /// sign in the notes. `sign` holds what the search for a sign found for the exit's group, once it was made.
+    /// sign in the notes. `settled` is what the history alone settles (`settled_key`), and `sign` holds what the search for
+    /// a sign found for the exit's group, once it was made.
     fn key_let_in(
         &self,
         position: usize,
         opening: &Opening,
         moment: &Moment,
-        sign: &mut Option<Result<KeyLetIn, KeptOut>>,
+        (settled, sign): (Settled, &mut Settled),
     ) -> Result<KeyLetIn, KeptOut> {
-        let key = opening.reading.function.key;
-        let settled = self.settled_keys.get((position, key), || self.settled_key(position, key, moment));
         settled.unwrap_or_else(|| {
             *sign.get_or_insert_with(|| {
                 let sign = self.sign_in_notes(position, opening, moment);
