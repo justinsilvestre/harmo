@@ -13,12 +13,17 @@ use crate::score::slicing::Slice;
 use crate::theory::key::{Key, Mode};
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+/// Which slices a memo is of: their address and number, and how many searches had begun when it was made. The address
+/// alone does not tell, since the slices of another score may later lie where these did.
+type Identity = (usize, usize, u64);
 
 /// The mode whose third was heard last, by the tonic and the slice, for the slices of one identity.
-type Memo = ((usize, usize), HashMap<(Tpc, usize), Option<Mode>>);
+type Memo = (Identity, HashMap<(Tpc, usize), Option<Mode>>);
 
 /// What the notes have marked of a minor key's mode, by the tonic and the slice, for the slices of one identity.
-type PendingMemo = ((usize, usize), HashMap<(Tpc, usize), Marked>);
+type PendingMemo = (Identity, HashMap<(Tpc, usize), Marked>);
 
 /// What the notes up to a slice have marked of a minor key's mode (`major_third_pending`, `third_raised`).
 #[derive(Clone, Copy, Default)]
@@ -32,8 +37,20 @@ struct Marked {
 }
 
 thread_local! {
-    static HEARD: RefCell<Memo> = RefCell::new(((0, 0), HashMap::new()));
-    static PENDING: RefCell<PendingMemo> = RefCell::new(((0, 0), HashMap::new()));
+    static HEARD: RefCell<Memo> = RefCell::new(((0, 0, 0), HashMap::new()));
+    static PENDING: RefCell<PendingMemo> = RefCell::new(((0, 0, 0), HashMap::new()));
+}
+
+/// How many searches have begun, on any thread.
+static SEARCHES: AtomicU64 = AtomicU64::new(0);
+
+/// Marks the beginning of a search, from which what was remembered of the slices of earlier searches is formed again.
+pub fn begin_search() {
+    SEARCHES.fetch_add(1, Ordering::Relaxed);
+}
+
+fn identity(slices: &[Slice]) -> Identity {
+    (slices.as_ptr() as usize, slices.len(), SEARCHES.load(Ordering::Relaxed))
 }
 
 /// Reports whether the notes up to slice `index` hold `key`'s mode in play beside `in_play`, the key in play on the
@@ -45,7 +62,7 @@ pub fn holds_mode(key: Key, in_play: Key, slices: &[Slice], index: usize) -> boo
 /// Returns the mode of the key on `tonic` whose third sounded last up to slice `index`, alone, without the other
 /// mode's third beside it; none where neither has.
 pub fn mode_heard_last(tonic: Tpc, slices: &[Slice], index: usize) -> Option<Mode> {
-    let identity = (slices.as_ptr() as usize, slices.len());
+    let identity = identity(slices);
     HEARD.with(|heard| {
         let mut heard = heard.borrow_mut();
         if heard.0 != identity {
@@ -100,7 +117,7 @@ pub fn third_raised(tonic: Tpc, slices: &[Slice], index: usize) -> bool {
 
 /// Returns what the notes up to slice `index` have marked of the minor key on `tonic`'s mode.
 fn marked(tonic: Tpc, slices: &[Slice], index: usize) -> Marked {
-    let identity = (slices.as_ptr() as usize, slices.len());
+    let identity = identity(slices);
     PENDING.with(|pending| {
         let mut pending = pending.borrow_mut();
         if pending.0 != identity {
@@ -136,5 +153,20 @@ fn marks(tonic: Tpc, slice: &Slice) -> Option<Mode> {
         (true, false) => Some(Mode::Major),
         (false, true) => Some(Mode::Minor),
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::test_layers::slice_of;
+
+    #[test]
+    fn a_new_search_reads_its_slices_anew_where_those_of_an_earlier_one_lay() {
+        let mut slices = vec![slice_of(0.0, &[("C", 48), ("E", 64), ("G", 67)])];
+        assert_eq!(mode_heard_last(0, &slices, 0), Some(Mode::Major));
+        slices[0] = slice_of(0.0, &[("C", 48), ("Eb", 63), ("G", 67)]);
+        begin_search();
+        assert_eq!(mode_heard_last(0, &slices, 0), Some(Mode::Minor));
     }
 }
