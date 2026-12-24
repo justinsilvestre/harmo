@@ -1,0 +1,41 @@
+Q059: quartets-beethoven-ludwig-van-op018-no4-1, measure 62, time 245.5 (quarter notes from the start)
+judging point: time 253.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio43/ii
+key to judge: f (F minor)
+
+=== quartets-beethoven-ludwig-van-op018-no4-1 around 245.5
+--- expert (main)
+m60       240.00   Eb: V43 [BbMm7]
+m60       240.50   Eb: I [EbM]
+m61       241.00   Eb: ii65 [Fmm7]
+m61       241.50   Eb: ii6 [Fm]
+m61       244.00   Eb: V43/ii [CMm7]
+m61       244.50   Eb: ii [Fm]
+m62       245.00   Eb: viio43/ii [Edd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 237.5: G3 Bb3 Eb4 Bb5
+  m60 238.5: G3 Bb3 Eb4 Bb5
+  m60 239.5: G3 Bb3 Eb4 Bb5
+  m60 240: F3 Bb3 D4 Ab5
+  m60 240.5: Eb3 Bb3 Eb4 G5
+  m61 241: Ab2 C4 Eb4 F5
+  m61 241.5: Ab3 C4 F4 C6
+  m61 242.5: Ab3 C4 F4 C6
+  m61 243.5: Ab3 C4 F4 C6
+  m61 244: G3 C4 E4 Bb5
+  m61 244.5: F3 C4 F4 Ab5
+  m62 245: Bb2 Db4 E4 G5
+  m62 245.5: Bb3 E4 Db5 Db6   <== the moment
+  m62 246.5: Bb3 E4 Db5 Db6
+  m62 247.5: Bb3 E4 Db5 Db6
+  m62 248: Ab3 F4 C5 C6
+  m62 248.5: G3 F4 B4 B5
+  m63 249: Ab3 F4 C5 C6
+  m63 249.5: Ab3 F4 C5 C6
+  m63 250: Ab3 F4 C5 C6
+  m63 250.5: G3 F4 B4 B5
+  m63 251: Ab3 F4 C5 C6
+  m63 251.5: Ab3 F4 C5 C6
+  m63 252: Ab3 F4 C5 C6
+  m63 252.5: G3 F4 B4 B5
+  m64 253: Ab3 F4 C5 C6   (last onset heard by the judging point)

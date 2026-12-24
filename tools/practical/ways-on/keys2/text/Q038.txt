@@ -1,0 +1,30 @@
+Q038: quartets-haydn-franz-joseph-op20-no5-4, measure 103, time 408.5 (quarter notes from the start)
+judging point: time 416.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V7
+key to judge: Bb (B-flat major)
+
+=== quartets-haydn-franz-joseph-op20-no5-4 around 408.5
+--- expert (main)
+m102      404.00   f: i [Fm]
+m103      408.00   f: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m101 401: C3 [E4 G4 Bb4]
+  m101 401.5: D3 [E4 G4 Bb4]
+  m101 402: E3 G4 [G4 Bb4]
+  m101 403: D3 [G4 Bb4]
+  m101 403.5: E3 [G4 Bb4]
+  m102 404: F3 C4 Ab4 [G4]
+  m102 405: F2 [C4 G4 Ab4]
+  m102 405.5: G2 [C4 G4 Ab4]
+  m102 406: Ab2 F4 [Ab4]
+  m102 407: Bb2 [F4 Ab4]
+  m103 408: C3 C4 E4 G4   <== the moment, at time 408.5, while these notes sound
+  m103 409: Bb4 [C3 C4 E4]
+  m103 410: Bb4 [C3 C4 E4]
+  m103 411: Bb4 [C3 C4 E4]
+  m104 412: F3 Bb4 [C3]
+  m104 413: Ab4 [C3 F3]
+  m104 413.5: G4 [C3 F3]
+  m104 414: Db4 Ab4 [C3]
+  m104 415: F5 [C3 Db4]
+  m105 416: E3 G5 [C3]   (last onset heard by the judging point)

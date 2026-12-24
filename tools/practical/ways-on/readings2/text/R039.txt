@@ -1,0 +1,58 @@
+R039: quartets-beethoven-ludwig-van-op059-no1-2, measure 308, time 461.25 (quarter notes from the start)
+judging point: time 469.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: V/III in g (G minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no1-2 around 461.25
+--- expert (main)
+m303      454.00   F: I [FM]
+m305      456.00   F: IV [BbM]
+m306      457.50   F: V [CM]
+m307      459.00   F: I [FM]
+m307      460.00   F: V7 [CMm7]
+m308      460.50   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m303 454: C2 C3 C4
+  m304 454.5: F2 F3 F4
+  m304 454.75: F2 [F3 F4]
+  m304 455: F2 [F3 F4]
+  m304 455.5: F2 [F3 F4]
+  m305 456: F2 D3 D4
+  m305 456.25: F2 [D3 D4]
+  m305 456.5: F2 [D3 D4]
+  m305 457: F2 [D3 D4]
+  m306 457.5: F2 C3 C4 C5
+  m306 457.75: F2 [C3 C4 C5]
+  m306 458: F2 D4 [C3 C5]
+  m306 458.25: F2 [C3 D4 C5]
+  m306 458.5: F2 E4 [C3 C5]
+  m306 458.75: F2 [C3 E4 C5]
+  m307 459: F2 C4 F4 A4 [C3]
+  m307 459.5: D3 [F2 C4 F4 A4]
+  m307 460: E3 Bb3 G4 [F2 F4]
+  m308 460.5: F3 A3 F4 C5
+  m308 460.75: F5 [F3 A3 F4]
+  m308 461: A5 [F3 A3 F4]
+  m308 461.25: F5 [F3 A3 F4]   <== the moment
+  m308 461.5: G5
+  m308 461.75: E5
+  m309 462: F5
+  m309 462.5: C5
+  m310 463.5: D5
+  m310 463.75: C5
+  m310 464: Bb4
+  m310 464.25: A4
+  m310 464.5: G4
+  m310 464.75: C5
+  m311 465: A4
+  m311 465.5: F4
+  m312 466.5: A4
+  m312 466.75: C5
+  m312 467: F5
+  m312 467.25: A5
+  m312 467.5: G5
+  m312 467.75: E5
+  m313 468: F5
+  m313 468.25: A5
+  m313 468.5: C6
+  m313 469.25: D6   (last onset heard by the judging point)

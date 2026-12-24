@@ -1,0 +1,100 @@
+R061: quartets-beethoven-ludwig-van-op135-1, measure 101, time 200.75 (quarter notes from the start)
+judging point: time 208.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: iv6
+chord to judge: iv6 in F (F major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op135-1 around 200.75
+--- expert (main)
+m97       193.00   C: I [CM]
+m98       194.50   C: V7 [GMm7]
+m98       195.00   C: I [CM]
+m98       195.50   C: I6 [CM]
+m99       196.00   C: I [CM]
+m99       196.50   C: V7 [GMm7]
+m99       197.00   C: I [CM]
+m100      198.50   C: V7 [GMm7]
+m100      199.00   C: I [CM]
+m100      199.50   f: iv6 [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m97 192.833: F3 D4 D5 [G2]
+  m97 193: C3 G3 E4 C5
+  m97 193.167: F3 D4 D5 [C3]
+  m97 193.333: E3 C4 E5 [C3]
+  m97 193.5: E3 C4 E5
+  m97 193.667: F3 D4 D5 [C4]
+  m97 193.833: G3 E4 C5 [C4]
+  m98 194: C4 E4 C5 G5
+  m98 194.167: C4 D4 F5 [C5]
+  m98 194.333: C4 E5 [C5]
+  m98 194.5: B3 C4 G4 D5
+  m98 194.667: C4 E5 [G4]
+  m98 194.833: C4 D4 F5 [G4]
+  m98 195: C4 C5 E5
+  m98 195.167: C4 D4 F5 [C5]
+  m98 195.333: C4 E4 G5 [C5]
+  m98 195.5: C4 E4 E5 G5
+  m98 195.667: C4 D4 F5 [E5]
+  m98 195.833: C4 E5 [E5]
+  m99 196: C4 E4 C5 E6
+  m99 196.167: F4 D5 D6 [C4]
+  m99 196.333: G4 E5 C6 [C4]
+  m99 196.5: G3 Ab4 F5 B5
+  m99 196.667: G4 E5 C6 [G3]
+  m99 196.833: F4 D5 D6 [G3]
+  m99 197: C4 G4 E5 C6
+  m99 197.167: F4 D5 D6 [C4]
+  m99 197.333: E4 C5 E6 [C4]
+  m99 197.5: C3 E4 C5 E6
+  m99 197.667: F4 D5 D6 [C3]
+  m99 197.833: G4 E5 C6 [C3]
+  m100 198: C3 G3 E4 G6
+  m100 198.167: C3 G3 D4 F6
+  m100 198.333: C3 G3 C4 E6
+  m100 198.5: G2 F3 Ab4 D6
+  m100 198.667: G2 E3 G4 E6
+  m100 198.833: G2 D3 F4 F6
+  m100 199: C3 E3 G4 E6
+  m100 199.167: C2 D3 F4 F6
+  m100 199.333: C2 C3 E4 G6
+  m100 199.5: Db2 Bb3 E5 G6
+  m100 199.667: Db2 Bb3 F5 A6
+  m100 199.833: Db2 Bb3 G5 Bb6
+  m101 200: Db2 Bb3 G5 Bb6
+  m101 200.167: Db2 A5 [Bb3 Bb6]
+  m101 200.333: Db2 Bb5 [Bb3 Bb6]
+  m101 200.5: Db2 Bb5 [Bb3]
+  m101 200.667: Db2 Bb5 [Bb3]   <== the moment, at time 200.75, while these notes sound
+  m101 200.833: Db2 Bb5 [Bb3]
+  m101 201: Db2 F3 Bb4 Bb5
+  m101 201.167: Db2 [F3 Bb4 Bb5]
+  m101 201.333: Db2 [F3 Bb4 Bb5]
+  m101 201.5: Db2 [F3 Bb4 Bb5]
+  m101 201.667: Db2 [F3 Bb4 Bb5]
+  m101 201.833: Db2 [F3 Bb4 Bb5]
+  m101 201.875: G3 [Db2 Bb4 Bb5]
+  m102 202: Db2 E3 [Bb4 Bb5]
+  m102 202.167: Db2 [E3 Bb4 Bb5]
+  m102 202.333: Db2 [E3 Bb4 Bb5]
+  m102 202.5: Db2 F4 F5
+  m102 202.667: Db2 [F4 F5]
+  m102 202.833: Db2 [F4 F5]
+  m102 202.875: G4 G5 [Db2]
+  m102 203: C2 E4 E5
+  m102 203.375: Bb2 Bb3 Bb4 [E5]
+  m102 203.5: F2 F3 F4
+  m102 203.75: G2 G3 G4
+  m103 204: E2 E3 E4
+  m103 205.375: G3 G4
+  m103 205.5: Bb2 C3 C4
+  m103 205.75: E3 E4 [Bb2]
+  m104 206: A2 F3 F4
+  m104 206.375: A3 A4 A5 [A2]
+  m104 206.5: F2 C3 C4 C5
+  m104 206.75: F3 F4 F5 [F2]
+  m104 207: E2 G3 G4 G5
+  m104 207.375: Bb3 Bb4 [E2 G5]
+  m104 207.5: C2 C3 C4
+  m104 207.75: G3 G4 [C2]
+  m105 208: A3 A4
+  m105 208.375: Bb3 Bb4
+  m105 208.5: F3 C4 C5 A5   (last onset heard by the judging point)

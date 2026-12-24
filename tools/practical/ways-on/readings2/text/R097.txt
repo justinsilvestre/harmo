@@ -1,0 +1,77 @@
+R097: variations-and-grounds-beethoven-ludwig-van-woo-80, measure 204, time 611.625 (quarter notes from the start)
+judging point: time 619.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: IV6 | c: IV6
+chord to judge: I6 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-80 around 611.625
+--- expert (main)
+m203      605.98   c: viio43/IV [Edd7]
+m204      608.98   c: IV6 [FM]
+--- expert (B)
+m203      605.98   c: viio43/IV [Edd7]
+m204      608.98   c: IV6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m202 603.725: G4
+  m202 603.975: F#4
+  m202 604.225: G4
+  m202 604.475: B4
+  m202 604.725: D5
+  m202 604.975: G5
+  m202 605.225: B5
+  m202 605.475: D6
+  m202 605.725: G5
+  m203 605.975: Bb1 Db5
+  m203 606.225: E4 [Bb1]
+  m203 606.475: F4
+  m203 606.725: E4
+  m203 606.975: Bb1 Db5
+  m203 607.225: E4 [Bb1]
+  m203 607.475: F4
+  m203 607.725: E4
+  m203 607.975: Bb1 Db5
+  m203 608.225: E4 [Bb1]
+  m203 608.475: F4
+  m203 608.725: E4
+  m204 608.975: A1 C5
+  m204 609.225: F4 [A1]
+  m204 609.475: G4
+  m204 609.725: F4
+  m204 609.975: E4
+  m204 610.225: F4
+  m204 610.475: A4
+  m204 610.725: C5
+  m204 610.975: F5
+  m204 611.225: A5
+  m204 611.475: C6   <== the moment, at time 611.625, while these notes sound
+  m204 611.725: F5
+  m205 611.975: Ab1 F#5
+  m205 612.225: C5 [Ab1]
+  m205 612.475: D5
+  m205 612.725: C5
+  m205 612.975: Ab1 F#5
+  m205 613.225: C5 [Ab1]
+  m205 613.475: D5
+  m205 613.725: C5
+  m205 613.975: Ab1 F#5
+  m205 614.225: C5 [Ab1]
+  m205 614.475: D5
+  m205 614.725: C5
+  m206 614.975: G1 G5
+  m206 615.225: C5 [G1]
+  m206 615.475: D5
+  m206 615.725: C5
+  m206 615.975: F1 Ab5
+  m206 616.225: C5 [F1]
+  m206 616.475: D5
+  m206 616.725: F5
+  m206 616.975: Ab5
+  m206 617.225: C6
+  m206 617.475: D6
+  m206 617.725: F6
+  m207 617.975: Ab6
+  m207 618.225: G6
+  m207 618.475: F6
+  m207 618.725: Eb6
+  m207 618.975: F4 Ab4 D5 D6
+  m207 619.225: Eb6 [F4 Ab4 D5]
+  m207 619.475: F6   (last onset heard by the judging point)

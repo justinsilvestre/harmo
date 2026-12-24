@@ -1,0 +1,61 @@
+Q088: piano-sonatas-mozart-wolfgang-amadeus-k533-2, measure 94, time 280 (quarter notes from the start)
+judging point: time 288 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V2
+key to judge: c (C minor)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-2 around 280
+--- expert (main)
+m92       273.00   Bb: I [BbM]
+m93       276.00   Bb: viio [Ad]
+m94       279.00   Bb: V2 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m91 272: Bb5
+  m92 273: F5
+  m92 273.25: E4 [F5]
+  m92 273.5: F4 [F5]
+  m92 273.75: C#4 [F5]
+  m92 274: D4 [F5]
+  m92 274.25: A3 [F5]
+  m92 274.5: Bb3 [F5]
+  m92 274.75: E3 [F5]
+  m92 275: F3 [F5]
+  m92 275.25: C#3 [F5]
+  m92 275.5: D3 [F5]
+  m92 275.75: Bb2 [F5]
+  m93 276: C6 [Bb2]
+  m93 276.5: A2 [C6]
+  m93 277: B5 [A2]
+  m93 277.5: G#2 [B5]
+  m93 278: C6 [G#2]
+  m93 278.5: A2 [C6]
+  m94 279: F5
+  m94 279.25: B4 [F5]
+  m94 279.5: C5 [F5]
+  m94 279.75: G#4 [F5]
+  m94 280: A4 [F5]   <== the moment
+  m94 280.25: D4 [F5]
+  m94 280.5: Eb4 [F5]
+  m94 280.75: B3 [F5]
+  m94 281: C4 [F5]
+  m94 281.25: G#3 [F5]
+  m94 281.5: A3 C6
+  m94 281.75: Eb3 [C6]
+  m95 282: D3 [C6]
+  m95 282.5: B5 [D3]
+  m95 283: C#3 [B5]
+  m95 283.5: A#5 [C#3]
+  m95 284: D3 [A#5]
+  m95 284.5: B5 [D3]
+  m96 285: F2 Ab2 B2 D3
+  m96 285.25: F5 [F2 Ab2 B2 D3]
+  m96 285.5: Ab5 [F2 Ab2 B2 D3]
+  m96 285.75: D5 [F2 Ab2 B2 D3]
+  m96 286: F5 [F2 Ab2 B2 D3]
+  m96 286.25: B4 [F2 Ab2 B2 D3]
+  m96 286.5: D5 [F2 Ab2 B2 D3]
+  m96 286.75: Ab4 [F2 Ab2 B2 D3]
+  m96 287: B4 [F2 Ab2 B2 D3]
+  m96 287.25: F4 [F2 Ab2 B2 D3]
+  m96 287.5: Ab4 [F2 Ab2 B2 D3]
+  m96 287.75: D4 [F2 Ab2 B2 D3]
+  m97 288: Eb2 Ab2 Cb3   (last onset heard by the judging point)

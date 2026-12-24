@@ -1,0 +1,77 @@
+Q014: piano-sonatas-beethoven-ludwig-van-op111-1, measure 40, time 159.125 (quarter notes from the start)
+judging point: time 167.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: iio
+key to judge: Ab (A-flat major)
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 159.125
+--- expert (main)
+m39       152.13   Eb: I [EbM]
+m39       154.13   Eb: V65 [BbMm7]
+m40       156.13   f: i [Fm]
+m40       158.13   f: iio [Gd]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m38 151.125: C2 C3 G4
+  m38 151.375: Ab4 [C2 C3]
+  m38 151.625: D2 D3 G4
+  m38 151.875: F4 [D2 D3]
+  m39 152.125: Eb2 Eb3 G4
+  m39 152.375: Bb4 [Eb2 Eb3]
+  m39 152.625: Ab4 [Eb2 Eb3]
+  m39 152.875: G4 [Eb2 Eb3]
+  m39 153.125: G2 G3 F4
+  m39 153.375: Eb4 [G2 G3]
+  m39 153.625: D4 [G2 G3]
+  m39 153.875: Eb4 [G2 G3]
+  m39 154.125: D2 D3 F4
+  m39 154.375: Cb4 [D2 D3]
+  m39 154.625: D2 Bb3
+  m39 154.875: Cb4 [D2]
+  m39 155.125: Bb3 [D2]
+  m39 155.375: F2 D4
+  m39 155.625: Ab2 F4
+  m39 155.875: C3 Ab4
+  m40 156.125: Bb2 G4
+  m40 156.375: C3 [G4]
+  m40 156.625: Bb2 F3 F4
+  m40 156.875: Ab2 [F3 F4]
+  m40 157.125: G2 Bb3 Bb4
+  m40 157.375: Ab2 [Bb3 Bb4]
+  m40 157.625: G2 Ab3 Ab4
+  m40 157.875: F2 [Ab3 Ab4]
+  m40 158.125: G2 Bb3 Bb4
+  m40 158.375: Ab2 [Bb3 Bb4]
+  m40 158.625: G2 Db4 Db5
+  m40 158.875: F2 [Db4 Db5]
+  m40 159.125: E2 C4 C5   <== the moment
+  m40 159.375: G2 [C4 C5]
+  m40 159.625: Bb2 G3 G4
+  m40 159.875: Db3 [G3 G4]
+  m41 160.125: C3
+  m41 160.375: Db3
+  m41 160.625: C3 G3 G4
+  m41 160.875: Bb2 [G3 G4]
+  m41 161.125: Ab2 C4 C5
+  m41 161.375: Bb2 [C4 C5]
+  m41 161.625: Ab2 Bb3 Bb4
+  m41 161.875: G2 [Bb3 Bb4]
+  m41 162.125: Ab2 C4 C5
+  m41 162.375: Bb2 [C4 C5]
+  m41 162.625: Ab2 Eb4 Eb5
+  m41 162.875: Gb2 [Eb4 Eb5]
+  m41 163.125: F2 Eb4 Eb5
+  m41 163.375: A2 [Eb4 Eb5]
+  m41 163.625: C3 A3 A4
+  m41 163.875: Eb3 [A3 A4]
+  m42 164.125: Db3
+  m42 164.375: Eb3
+  m42 164.625: Db3 Bb3 Bb4
+  m42 164.875: C3 [Bb3 Bb4]
+  m42 165.125: Bb2 Db4 Db5
+  m42 165.375: C3 [Db4 Db5]
+  m42 165.625: Bb2 C4 C5
+  m42 165.875: A2 [C4 C5]
+  m42 166.125: Bb2 Db4 Db5
+  m42 166.375: C3 [Db4 Db5]
+  m42 166.625: Bb2 F4 F5
+  m42 166.875: Ab2 [F4 F5]
+  m42 167.125: G2 Eb4 Eb5   (last onset heard by the judging point)

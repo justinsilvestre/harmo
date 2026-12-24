@@ -1,0 +1,42 @@
+Q048: early-choral-bach-johann-sebastian-chorales-214, measure 23, time 90.375 (quarter notes from the start)
+judging point: time 98.375 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I6
+key to judge: a (A minor)
+
+=== early-choral-bach-johann-sebastian-chorales-214 around 90.375
+--- expert (main)
+m21        83.00   C: I6 [CM]
+m21        83.50   C: V65/IV [CMm7]
+m22        84.00   C: IV [FM]
+m22        85.00   C: viio6 [Bd]
+m22        86.00   C: I [CM]
+m22        87.00   C: V/V [DM]
+m22        87.75   C: V7/V [DMm7]
+m23        88.00   C: vi/V [Em]
+m23        90.00   C: I6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 82.5: D3 [C4 E4 A4]
+  m21 83: E3 C4 E4 G4
+  m21 83.5: Bb3 D4 [E3 G4]
+  m22 84: F3 A3 C4 A4
+  m22 84.5: E3 G3 [C4 A4]
+  m22 85: D3 F3 D4 B4
+  m22 86: C3 G3 E4 C5
+  m22 86.5: E4 G4 B4 [C3]
+  m22 87: D3 A3 A4 [G4]
+  m22 87.5: D4 F#4 [D3 A4]
+  m22 87.75: C4 [D3 F#4 A4]
+  m23 88: E3 B3 G4
+  m23 90: E3 E4 G4 C5   <== the moment, at time 90.375, while these notes sound
+  m23 90.5: F3 [E4 G4 C5]
+  m23 91: G3 D4 G4 B4
+  m23 91.5: E4 [G3 G4 B4]
+  m24 92: D3 F4 A4 D5
+  m24 92.5: E3 E4 G4 [D5]
+  m24 93: F3 D4 F4 A4
+  m24 93.5: C4 E4 [F3 A4]
+  m24 94: F3 B3 D4 G4
+  m24 94.5: E3 C#4 E4 [G4]
+  m24 95: D3 A3 D4 F4
+  m24 95.5: F3 A3 D4 [F4]
+  m25 96: A3 C#4 E4   (last onset heard by the judging point)

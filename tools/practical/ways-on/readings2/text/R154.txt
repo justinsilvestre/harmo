@@ -1,0 +1,21 @@
+R154: early-choral-monteverdi-claudio-madrigals-book-3-04, measure 40, time 156.875 (quarter notes from the start)
+judging point: time 164.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I64
+chord to judge: V in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-04 around 156.875
+--- expert (main)
+m38       150.00   C: iii [Em]
+m39       152.00   C: IV [FM]
+m39       154.00   C: ii6 [Dm]
+m40       156.00   C: I64 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m38 150: B4 E5 G5 [E3 G4]
+  m39 152: F3 C4 A4 E5 G5
+  m39 154: D5 F5 [F3 A4]
+  m40 156: G3 G4 D5 E5   <== the moment, at time 156.875, while these notes sound
+  m40 157: C5 [G3 G4 E5]
+  m40 158: C5 E5 [G3 G4]
+  m41 160: G3 G4 C5 D5
+  m41 162: B4 [G3 G4 D5]
+  m42 164: C3 C5   (last onset heard by the judging point)

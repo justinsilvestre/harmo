@@ -1,0 +1,28 @@
+Q011: openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post, measure 28, time 82.625 (quarter notes from the start)
+judging point: time 90.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: i
+key to judge: Db (D-flat major)
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post around 82.625
+--- expert (main)
+m26        75.00   Eb: I64 [EbM]
+m27        78.00   Eb: i [Ebm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 78: Eb3 Bb3 Eb4 Gb4
+  m27 79: Eb3 Bb3 Eb4 Gb4
+  m27 79.5: Eb3 Bb3 Eb4 Gb4
+  m27 80.5: Eb3 Bb3 Eb4 Gb4
+  m28 81: Eb3 Bb3 Eb4 Gb4
+  m28 82: Eb3 Bb3 Eb4 Gb4 [Gb4]
+  m28 82.5: Eb3 Bb3 Eb4 Gb4   <== the moment, at time 82.625, while these notes sound
+  m28 83.5: Eb3 Bb3 Eb4 Gb4
+  m29 84: Eb3 Bb3 Eb4 F#4 Gb4
+  m29 85: Eb3 Bb3 Eb4 F#4 Gb4
+  m29 85.5: Eb3 Bb3 Eb4 F#4 Gb4
+  m29 86: Ab4 [Eb3 Bb3 Eb4 Gb4]
+  m29 86.5: C3 Eb4 Gb4 Bb4
+  m30 87: Db3 Ab3 F4 Ab4
+  m30 88: Db3 Ab3 Db4 F4 [Ab4]
+  m30 88.5: Db3 Ab3 Db4 F4
+  m30 89.5: Db3 Ab3 Db4 F4 Ab4
+  m31 90: Db3 Ab3 Db4 F4 Ab4   (last onset heard by the judging point)

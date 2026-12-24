@@ -1,0 +1,135 @@
+Q078: piano-sonatas-mozart-wolfgang-amadeus-k576-3, measure 90, time 179 (quarter notes from the start)
+judging point: time 187 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: vi | d: i
+key to judge: g (G minor)
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k576-3 around 179
+--- expert (main)
+m86       171.00   F: I [FM]
+m86       171.50   F: V7 [CMm7]
+m87       172.00   F: I [FM]
+m87       172.50   F: viio [Ed]
+m87       173.00   F: I [FM]
+m87       173.50   F: V7/iii [EMm7]
+m88       174.00   F: iii [Am]
+m88       174.50   F: viio/iii [G#d]
+m88       175.00   F: iii [Am]
+m88       175.50   F: viio7/iii [G#dd7]
+m89       176.00   F: III [AM]
+m89       176.50   F: viio7/ii [F#dd7]
+m89       177.00   F: II [GM]
+m89       177.50   F: viio7 [Edd7]
+m90       178.00   F: I [FM]
+m90       178.50   F: viio7/vi [C#dd7]
+m90       179.00   F: vi [Dm]
+--- expert (DT)
+m86       171.00   F: I [FM]
+m86       171.50   F: V7 [CMm7]
+m87       172.00   F: I [FM]
+m87       172.50   F: viio [Ed]
+m87       173.00   F: I [FM]
+m87       173.50   a: V7 [EMm7]
+m88       174.00   a: i [Am]
+m88       174.50   a: viio [G#d]
+m88       175.00   a: i [Am]
+m88       175.50   a: viio7 [G#dd7]
+m89       176.00   a: I [AM]
+m89       176.50   G: viio7 [F#dd7]
+m89       177.00   G: I [GM]
+m89       177.50   F: viio7 [Edd7]
+m90       178.00   F: I [FM]
+m90       178.50   d: viio7 [C#dd7]
+m90       179.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m86 171: A5
+  m86 171.167: F5
+  m86 171.333: C6
+  m86 171.5: C4 G4 Bb4 Bb5
+  m86 171.667: G5 [C4 G4 Bb4]
+  m86 171.833: E5 [C4 G4 Bb4]
+  m87 172: F4 A4 F5
+  m87 172.167: C5 [F4 A4]
+  m87 172.333: A5 [F4 A4]
+  m87 172.5: G5 [F4 A4]
+  m87 172.667: E5 [F4 A4]
+  m87 172.833: Bb5 [F4 A4]
+  m87 173: A5
+  m87 173.167: F5
+  m87 173.333: C6
+  m87 173.5: E4 B4 D5 D6
+  m87 173.667: B5 [E4 B4 D5]
+  m87 173.833: G#5 [E4 B4 D5]
+  m88 174: A4 A5
+  m88 174.167: E4 [A5]
+  m88 174.333: C5 [A5]
+  m88 174.5: B4 [A5]
+  m88 174.667: G#4 [A5]
+  m88 174.833: D5 [A5]
+  m88 175: C5
+  m88 175.167: A4
+  m88 175.333: E5
+  m88 175.5: D5 F5 D6
+  m88 175.667: B4 [F5 D6]
+  m88 175.833: G#4 [F5 D6]
+  m89 176: A4 E5 C#6
+  m89 176.167: C#5 [E5 C#6]
+  m89 176.333: A4 [E5 C#6]
+  m89 176.5: F#4 Eb5 C6
+  m89 176.667: A4 [Eb5 C6]
+  m89 176.833: F#4 [Eb5 C6]
+  m89 177: G4 D5 B5
+  m89 177.167: B4 [D5 B5]
+  m89 177.333: G4 [D5 B5]
+  m89 177.5: E4 Db5 Bb5
+  m89 177.667: G4 [Db5 Bb5]
+  m89 177.833: E4 [Db5 Bb5]
+  m90 178: F4 C5 A5
+  m90 178.167: A4 [C5 A5]
+  m90 178.333: F4 [C5 A5]
+  m90 178.5: C#4 Bb4 G5
+  m90 178.667: E4 [Bb4 G5]
+  m90 178.833: C#4 [Bb4 G5]
+  m90 179: D4 A4 F5   <== the moment
+  m90 179.167: F4 [A4 F5]
+  m90 179.333: D4 [A4 F5]
+  m90 179.5: A3 F#4 Eb5
+  m90 179.667: C4 [F#4 Eb5]
+  m90 179.833: A3 [F#4 Eb5]
+  m91 180: Bb3 D5
+  m91 180.167: G4 [Bb3]
+  m91 180.333: Bb4 [Bb3]
+  m91 180.5: D5 [Bb3]
+  m91 180.667: G5 [Bb3]
+  m91 180.833: Bb5 [Bb3]
+  m91 181: D6 [Bb3]
+  m91 181.167: C6 [Bb3]
+  m91 181.333: Bb5 [Bb3]
+  m91 181.5: B3 A5
+  m91 181.667: G5 [B3]
+  m91 181.833: F5 [B3]
+  m92 182: C2 E5
+  m92 182.167: E2 [E5]
+  m92 182.333: G2 [E5]
+  m92 182.5: C3
+  m92 182.667: E3
+  m92 182.833: G3
+  m92 183: F2 C5 F5 A5
+  m92 183.167: A2 [C5 F5 A5]
+  m92 183.333: C3 [C5 F5 A5]
+  m92 183.5: F3
+  m92 183.667: A3
+  m92 183.833: C4
+  m93 184: C3 E3 C4
+  m93 184.167: E4 [C3 E3]
+  m93 184.333: G4 [C3 E3]
+  m93 184.5: C5
+  m93 184.667: E5
+  m93 184.833: G5
+  m93 185: C3 F3 A5
+  m93 185.167: C6 [C3 F3]
+  m93 185.333: F6 [C3 F3]
+  m93 185.5: C6
+  m93 185.667: A5
+  m93 185.833: F5
+  m94 186: C3 E3 C6
+  m94 186.5: C5   (last onset heard by the judging point)

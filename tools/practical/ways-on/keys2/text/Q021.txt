@@ -1,0 +1,30 @@
+Q021: variations-and-grounds-beethoven-ludwig-van-woo-64, measure 8, time 27.125 (quarter notes from the start)
+judging point: time 35.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV | F: I6
+key to judge: Bb (B-flat major)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-64 around 27.125
+--- expert (main)
+m7         21.00   F: I/V [CM]
+m7         24.00   F: V [CM]
+m8         25.00   F: I [FM]
+m8         26.00   F: V [CM]
+m8         27.00   F: IV [BbM]
+--- expert (B)
+m7         21.00   F: V [CM]
+m8         25.00   F: I6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m7 21: C3 C5
+  m7 24: C5
+  m8 25: F5
+  m8 26: C4 E5
+  m8 27: Bb3 D5   <== the moment, at time 27.125, while these notes sound
+  m8 28: A3 C5
+  m9 29: F5
+  m9 30: C4 E5
+  m9 31: Bb3 D5
+  m9 32: A3 C4
+  m9 32.5: G3 [C4]
+  m10 33: F3 F4
+  m10 34: E3 G4
+  m10 35: F3 A4   (last onset heard by the judging point)

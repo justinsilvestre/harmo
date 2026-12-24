@@ -1,0 +1,27 @@
+R099: orchestral-haydn-franz-joseph-symphony-104-1, measure 41, time 163.875 (quarter notes from the start)
+judging point: time 171.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: IV6
+chord to judge: I+6 in D (D major), as a Roman numeral
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 163.875
+--- expert (main)
+m40       156.00   D: IV6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m40 156: B3 D4 D5 D6
+  m40 157: D4 D5 [B3 D6]
+  m40 157.5: D5 [B3 D4 D6]
+  m40 158: D4 D5 [B3 D6]
+  m40 159: A#3 D4 D5 C#6
+  m41 160: B3 D4 D5 D6
+  m41 161: A3 D4 D5 C#6
+  m41 162: G3 D4 D5 B5
+  m41 163: F#3 D4 D5 A#5   <== the moment, at time 163.875, while these notes sound
+  m42 164: G3 D4 D5 B5
+  m42 165: D4 D5 [G3 B5]
+  m42 165.5: D5 [G3 D4 B5]
+  m42 166: D4 D5 [G3 B5]
+  m42 167: F#3 D4 D5 A#5
+  m43 168: G3 D4 D5 B5
+  m43 169: F#3 D4 D5 A5
+  m43 170: E3 D4 D5 G5
+  m43 171: D3 D4 D5 F#5   (last onset heard by the judging point)

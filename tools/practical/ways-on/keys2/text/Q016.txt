@@ -1,0 +1,52 @@
+Q016: openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-12-duettino, measure 23, time 69.875 (quarter notes from the start)
+judging point: time 77.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V2
+key to judge: A (A major)
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-12-duettino around 69.875
+--- expert (main)
+m21        62.50   E: ii6 [F#m]
+m21        63.00   E: I64 [EM]
+m21        64.00   E: V7 [BMm7]
+m22        64.50   E: I [EM]
+m22        66.00   E: V7 [BMm7]
+m23        67.50   E: I [EM]
+m23        69.00   E: V2 [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m21 62.25: E5 [E2 E3 E4 G#4 B4]
+  m21 62.5: A1 A2 C#4 F#4 A4
+  m21 62.75: C#5 [A1 A2 C#4 F#4 A4]
+  m21 63: B1 B2 B3 E4 G#4 B4
+  m21 63.75: G#4 [B1 B2 B3 E4 G#4]
+  m21 64: B1 B2 A3 D#4 F#4 A4
+  m21 64.25: F#4 [B1 B2 A3 D#4 F#4]
+  m22 64.5: E2 E3 G#3 B3 E4
+  m22 66: E3 B3 A4 D#5 F#5
+  m22 66.5: E5 [E3 B3]
+  m22 66.75: D#5 [E3 B3]
+  m22 67: C#5 [E3 B3]
+  m22 67.25: B4 [E3 B3]
+  m23 67.5: E3 B3 G#4 B4
+  m23 68.5: E5 [E3 B3 G#4]
+  m23 69: F#4 A5
+  m23 69.25: E4 G#5
+  m23 69.5: D#4 F#5
+  m23 69.75: C#4 E5   <== the moment, at time 69.875, while these notes sound
+  m23 70: B3 D#5
+  m23 70.25: A3 C#5
+  m24 70.5: G#3 B4
+  m24 71.25: E5 [G#3]
+  m24 71.5: A3 F#4
+  m24 71.75: C#5 [A3]
+  m24 72: B1 B2 G#3 B3 E4
+  m24 73: B1 B2 A3 D#4 F#4
+  m25 73.5: E2 E3 G#3 E4
+  m25 73.75: E5 [E2 E3]
+  m25 74: D#5 [E2 E3]
+  m25 74.25: E5 [E2 E3]
+  m25 74.5: D5 [E2 E3]
+  m25 74.75: B4 [E2 E3]
+  m25 75: A3 C#4 A4
+  m25 76: D4 B4 [A3]
+  m26 76.5: A2 A3 E4 C#5
+  m26 77.5: F#4 D5 [A2 A3]   (last onset heard by the judging point)

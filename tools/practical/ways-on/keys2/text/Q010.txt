@@ -1,0 +1,43 @@
+Q010: openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post, measure 66, time 197.125 (quarter notes from the start)
+judging point: time 205.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio43/ii
+key to judge: Ab (A-flat major)
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post around 197.125
+--- expert (main)
+m65       192.00   Eb: I64 [EbM]
+m66       196.50   Eb: viio43/ii [Edd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m64 189.75: Bb2 Bb3 Eb4 G4 [Eb5]
+  m64 190: Bb2 Bb3 Eb4 G4 Bb4
+  m64 190.5: Bb2 Bb3 Eb4 G4
+  m64 191: Eb4 [Bb2 Bb3 Eb4 G4]
+  m64 191.25: Bb2 Bb3 Eb4 G4 [Eb4]
+  m64 191.5: Bb2 Bb3 Eb4 G4
+  m65 192: Bb2 Bb3 Eb4 G4 C5
+  m65 192.75: Bb2 Bb3 Eb4 G4 [C5]
+  m65 193: Bb2 Bb3 Eb4 G4 Bb4
+  m65 193.5: Bb2 Bb3 Eb4 G4 Bb4
+  m65 194.25: Bb2 Bb3 Eb4 G4 [Bb4]
+  m65 194.5: Bb2 Bb3 Eb4 G4 [Bb4]
+  m66 195: Bb2 Bb3 Eb4 G4
+  m66 195.75: Bb2 Bb3 Eb4 G4
+  m66 196: Bb2 Bb3 Eb4 G4
+  m66 196.5: Bb2 Bb3 E4 G4 Db5   <== the moment, at time 197.125, while these notes sound
+  m66 197.25: Bb2 Bb3 E4 G4 [Db5]
+  m66 197.5: Bb2 Bb3 E4 G4 C5
+  m67 198: Bb2 Ab3 F4 Ab4 C5
+  m67 198.75: Bb2 Ab3 F4 Ab4 [C5]
+  m67 199: Bb2 Ab3 F4 Ab4 [C5]
+  m67 199.5: Bb2 Ab3 Eb4 G4 [C5]
+  m67 200.25: Bb2 Ab3 Eb4 G4 [C5]
+  m67 200.5: Bb2 Ab3 Eb4 G4 [C5]
+  m68 201: Bb2 Ab3 D4 F4 [C5]
+  m68 201.75: Bb2 Ab3 D4 F4 [C5]
+  m68 202: Bb2 Ab3 D4 F4 Bb4
+  m68 202.5: Bb2 Ab3 D4 F4 Bb4 C5
+  m68 203.25: Bb2 Ab3 D4 F4 Bb4 [C5]
+  m68 203.5: Bb2 Ab3 D4 F4 Bb4 D5
+  m69 204: Eb3 G3 Bb3 Eb4 G4 Eb5
+  m69 204.75: Eb3 G3 Bb3 Eb4 G4 [Eb5]
+  m69 205: Eb3 G3 Bb3 Eb4 G4 [Eb5]   (last onset heard by the judging point)

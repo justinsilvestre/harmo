@@ -1,0 +1,49 @@
+R080: openscore-liedercorpus-kralik-mathilde-blumenlieder-1-maiglockchen, measure 15, time 58.5 (quarter notes from the start)
+judging point: time 66.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: vi7
+chord to judge: ii7 in Eb (E-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-kralik-mathilde-blumenlieder-1-maiglockchen around 58.5
+--- expert (main)
+m13        51.00   Ab: I [AbM]
+m14        52.00   Ab: ii7 [Bbmm7]
+m14        53.00   Ab: V7 [EbMm7]
+m14        54.00   Ab: I7 [AbMM7]
+m14        55.00   Ab: IV7 [DbMM7]
+m15        56.00   Ab: viiø7 [Gdm7]
+m15        57.00   Ab: iii7 [Cmm7]
+m15        58.00   Ab: vi7 [Fmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m13 50.5: Db5 F5 Bb5 [Eb4 G4]
+  m13 51: Ab4
+  m13 51.5: Ab4 C5 Eb5 Ab5 [Ab4]
+  m14 52: Bb4 Db5
+  m14 52.5: F5 Ab5 Db6 [Bb4 Db5]
+  m14 53: Eb5 [Db5]
+  m14 53.5: G4 G5 Db6 [Eb5]
+  m14 54: Ab4 C5
+  m14 54.5: Eb5 G5 C6 [Ab4 C5]
+  m14 55: Db5 [C5]
+  m14 55.5: F4 F5 C6 [Db5]
+  m15 56: G4 Bb4
+  m15 56.5: Db5 F5 Bb5 [G4 Bb4]
+  m15 57: Eb4 C5
+  m15 57.5: Eb5 Bb5 [Eb4 C5]
+  m15 58: F4
+  m15 58.5: C5 Eb5 Ab5 [F4]   <== the moment
+  m15 59: Bb4
+  m15 59.5: D5 Ab5 [Bb4]
+  m16 60: Eb4
+  m16 60.5: Db5 Eb5 G5 [Eb4]
+  m16 61: Eb4
+  m16 61.5: Db5 Eb5 Ab5 [Eb4]
+  m16 62: Eb4
+  m16 62.5: Db5 Eb5 Bb5 [Eb4]
+  m16 63: Eb4
+  m16 63.5: Db5 Eb5 C6 [Eb4]
+  m17 64: F4
+  m17 64.5: Db5 Db6 [F4]
+  m17 65: Ab3
+  m17 65.5: Eb5 Eb6 [Ab3]
+  m17 66: F4
+  m17 66.5: Db5 Db6 [F4]   (last onset heard by the judging point)

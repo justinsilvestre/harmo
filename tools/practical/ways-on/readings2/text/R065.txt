@@ -1,0 +1,65 @@
+R065: variations-and-grounds-mozart-wolfgang-amadeus-k573, measure 112, time 335.25 (quarter notes from the start)
+judging point: time 343.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V | D: V
+chord to judge: I in A (A major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k573 around 335.25
+--- expert (main)
+m110      329.00   D: V65 [AMm7]
+m111      330.00   D: I [DM]
+m111      331.00   D: ii6 [Em]
+m111      332.00   D: viiø7/V [G#dm7]
+m112      333.00   D: V [AM]
+--- expert (B)
+m110      329.00   D: V65 [AMm7]
+m111      330.00   D: I [DM]
+m111      331.00   D: ii6 [Em]
+m111      332.00   D: viiø7/V [G#dm7]
+m112      333.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m110 327.333: D6 [D4 F#4]
+  m110 327.667: C#6 [D4 F#4]
+  m110 328: C6
+  m110 328.333: B5
+  m110 328.667: Bb5
+  m110 329: C#4 G4 A5
+  m111 330: D4 F#4
+  m111 330.333: E5 G#5 [D4 F#4]
+  m111 330.667: F#5 A5
+  m111 331: G3
+  m111 331.333: D#5 F#5 [G3]
+  m111 331.667: E5 G5
+  m111 332: G#3
+  m111 332.333: C#5 E#5 [G#3]
+  m111 332.667: D5 F#5
+  m112 333: C#5 E5
+  m112 333.333: A2 [C#5 E5]
+  m112 333.667: C#3 [C#5 E5]
+  m112 334: E3
+  m112 334.333: A3
+  m112 334.667: Bb3
+  m112 335: B3   <== the moment, at time 335.25, while these notes sound
+  m112 335.333: C4
+  m112 335.667: C#4
+  m113 336: D4 F#5 A5
+  m113 336.333: E5 G5 [D4]
+  m113 336.667: D5 F#5 [D4]
+  m113 337: D5 F#5
+  m113 337.333: D5 F#5
+  m113 337.667: D5 F#5
+  m113 338: D5 F#5
+  m113 338.333: D5 F#5
+  m113 338.667: D5 F#5
+  m114 339: D3 A4 F#5
+  m114 339.333: G4 E5 [D3]
+  m114 339.667: F#4 D5 [D3]
+  m114 340: F#4 D5
+  m114 340.333: F#4 D5
+  m114 340.667: F#4 D5
+  m114 341: F#4 D5
+  m114 341.333: F#4 D5
+  m114 341.667: F#4 D5
+  m115 342: D4
+  m115 342.333: F#4 D5 [D4]
+  m115 342.667: A4 F#5
+  m115 343: G3   (last onset heard by the judging point)

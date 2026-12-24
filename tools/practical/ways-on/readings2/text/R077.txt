@@ -1,0 +1,75 @@
+R077: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 280, time 840 (quarter notes from the start)
+judging point: time 848 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7 | F: V7
+chord to judge: I64 in F (F major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 840
+--- expert (main)
+m278      832.00   F: I6 [FM]
+m278      833.00   F: V43 [CMm7]
+m278      834.00   F: I [FM]
+m279      835.00   F: IV [BbM]
+m279      836.00   F: viio43 [Edd7]
+m279      837.00   F: viio7/V [Bdd7]
+m280      838.00   F: V7 [CMm7]
+--- expert (B)
+m278      832.00   F: I6 [FM]
+m278      833.00   F: V43 [CMm7]
+m278      834.00   F: I [FM]
+m279      835.00   F: IV [BbM]
+m279      836.00   F: viio43 [Edd7]
+m279      837.00   F: viio7/V [Bdd7]
+m280      838.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m278 832: A3 F4 C5
+  m278 832.25: F5 [A3 F4]
+  m278 832.5: D6 [A3 F4]
+  m278 832.75: C6 [A3 F4]
+  m278 833: G3 E4 C5
+  m278 833.25: E5 [G3 E4]
+  m278 833.5: C6 [G3 E4]
+  m278 833.75: Bb5 [G3 E4]
+  m278 834: F3 F4 C5
+  m278 834.25: F5 [F3 F4]
+  m278 834.5: Bb5 [F3 F4]
+  m278 834.75: A5 [F3 F4]
+  m279 835: Bb3 D4 F4 D5
+  m279 835.25: F5 [Bb3 D4 F4]
+  m279 835.5: Bb5 [Bb3 D4 F4]
+  m279 835.75: D6 [Bb3 D4 F4]
+  m279 836: Db4 E4 G4 E5 [Bb3]
+  m279 836.25: G5 [Bb3 Db4 E4 G4]
+  m279 836.5: Db6 [Bb3 Db4 E4 G4]
+  m279 836.75: E6 [Bb3 Db4 E4 G4]
+  m279 837: B3 D4 F4 Ab4 F5
+  m279 837.25: Ab5 [B3 D4 F4 Ab4]
+  m279 837.5: D6 [B3 D4 F4 Ab4]
+  m279 837.75: F6 [B3 D4 F4 Ab4]
+  m280 838: C4 F4 A4 A5
+  m280 838.25: F6 [C4 F4 A4]
+  m280 838.5: C6 [C4 F4 A4]
+  m280 838.75: A5 [C4 F4 A4]
+  m280 839: F5
+  m280 839.25: A5
+  m280 839.5: C5
+  m280 839.75: F5
+  m280 840: C3 F3 A4   <== the moment
+  m280 840.25: C5 [C3 F3]
+  m280 840.5: E3 Bb4 [C3]
+  m280 840.75: G4 [C3 E3]
+  m281 841: F3 F4
+  m281 842: F2
+  m281 843: C5
+  m282 844: C3 A3 B4
+  m282 844.25: C5 [C3 A3]
+  m282 844.5: C4 [C3]
+  m282 845: A3 D5 [C3]
+  m282 845.25: C5 [C3 A3]
+  m282 845.5: C4 [C3]
+  m282 846: A3 Bb4 [C3]
+  m282 846.25: A4 [C3 A3]
+  m282 846.5: C4 [C3]
+  m283 847: C3 Bb3 G4
+  m283 847.25: F4 [C3 Bb3]
+  m283 847.5: C4 [C3]
+  m283 848: Bb3 E4 [C3]   (last onset heard by the judging point)

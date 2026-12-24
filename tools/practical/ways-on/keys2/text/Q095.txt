@@ -1,0 +1,88 @@
+Q095: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 308, time 654.5 (quarter notes from the start)
+judging point: time 662.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V6/V | A: V6/V
+key to judge: E (E major)
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 654.5
+--- expert (main)
+m304      646.50   A: I64 [AM]
+m305      648.50   A: V [EM]
+m306      650.50   A: I64 [AM]
+m306      651.50   A: I [AM]
+m307      652.50   A: V [EM]
+m307      654.00   A: V/V [BM]
+m308      654.50   A: V6/V [BM]
+--- expert (B)
+m304      646.50   A: I [AM]
+m305      648.50   A: V7 [EMm7]
+m306      650.50   A: I [AM]
+m306      651.50   A: V43 [EMm7]
+m306      652.00   A: I [AM]
+m307      652.50   A: V [EM]
+m308      654.50   A: V6/V [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m304 646.5: C#4 A4
+  m304 646.75: E4 [A4]
+  m304 647: E3 [A4]
+  m304 647.25: B4 [E3]
+  m304 647.5: A3 C#5
+  m304 647.75: C#4 [C#5]
+  m304 648: E3 [C#5]
+  m304 648.25: D5 [E3]
+  m305 648.5: B3 E5
+  m305 648.75: D4 [E5]
+  m305 649: E3 [E5]
+  m305 649.25: F#5 [E3]
+  m305 649.5: G#3 E5
+  m305 649.75: B3 [E5]
+  m305 650: E3 [E5]
+  m305 650.25: D5 [E3]
+  m306 650.5: A3 C#5
+  m306 650.75: C#4 [C#5]
+  m306 651: E3 [C#5]
+  m306 651.25: A4 [E3]
+  m306 651.5: B3 D5
+  m306 651.75: E4 [D5]
+  m306 652: A3 [D5]
+  m306 652.25: C#5 [A3]
+  m307 652.5: B4
+  m307 652.75: G#3 [B4]
+  m307 653: E4 [B4]
+  m307 653.25: D#5 [E4]
+  m307 653.5: E5
+  m307 653.75: B3 [E5]
+  m307 654: E3
+  m307 654.25: A#4 [E3]
+  m308 654.5: B4   <== the moment
+  m308 654.75: D#3 [B4]
+  m308 655: B3 [B4]
+  m308 655.25: C#5 [B3]
+  m308 655.5: B4
+  m308 655.75: D#3 [B4]
+  m308 656: B3 [B4]
+  m308 656.25: A4 [B3]
+  m309 656.5: G#4
+  m309 656.75: E3 [G#4]
+  m309 657: B3 [G#4]
+  m309 657.25: A4 [B3]
+  m309 657.5: B4
+  m309 657.75: E3 [B4]
+  m309 658: B3
+  m309 658.25: A#4 [B3]
+  m310 658.5: B4
+  m310 658.75: D#3 [B4]
+  m310 659: B3 [B4]
+  m310 659.25: E#5 [B3]
+  m310 659.5: F#5
+  m310 659.75: D#3 [F#5]
+  m310 660: B3 [F#5]
+  m310 660.25: A4 [B3]
+  m311 660.5: G#4
+  m311 660.75: E3 [G#4]
+  m311 661: B3 [G#4]
+  m311 661.25: C#5 [B3]
+  m311 661.5: B4
+  m311 661.75: G#3
+  m311 662: E4
+  m311 662.25: B4 [E4]
+  m312 662.5: B#4   (last onset heard by the judging point)

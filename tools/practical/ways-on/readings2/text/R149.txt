@@ -1,0 +1,59 @@
+R149: openscore-liedercorpus-schubert-franz-winterreise-d-911-01-gute-nacht, measure 54, time 107.875 (quarter notes from the start)
+judging point: time 115.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V
+chord to judge: III in d (D minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-01-gute-nacht around 107.875
+--- expert (main)
+m51       100.00   F: I [FM]
+m51       101.00   F: viio6 [Ed]
+m51       101.50   Bb: V7 [FMm7]
+m52       102.00   Bb: I [BbM]
+m52       103.00   Bb: vi [Gm]
+m52       103.50   Bb: V43/V [CMm7]
+m53       104.00   Bb: V [FM]
+m53       105.50   Bb: I6 [BbM]
+m54       106.00   Bb: V64 [FM]
+m54       106.50   Bb: I6 [BbM]
+m54       107.00   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m51 100: F2 F4 A4 C5
+  m51 100.5: F3 F4 A4 [A4]
+  m51 101: F3 G3 E4 Bb4
+  m51 101.5: F3 A3 Eb4 F4 C5
+  m52 102: Bb2 F3 Bb3 D4 F4 Bb4 D5
+  m52 102.5: Bb3 D4 Bb4
+  m52 102.75: C5 [Bb3 D4 Bb4]
+  m52 103: G3 D4 Bb4 D5
+  m52 103.5: G3 C4 Bb4 E5
+  m53 104: F3 C4 Bb4 C5 F5
+  m53 104.5: F3 C4 Bb4 F5 [C5]
+  m53 104.75: D5 [F3 C4 Bb4 F5]
+  m53 105: F3 C4 A4 C5 F5
+  m53 105.5: D3 Bb4 D5 F5
+  m54 106: C3 A4 F5
+  m54 106.25: Eb5 [C3 A4 F5]
+  m54 106.5: D3 Bb4 D5 F5
+  m54 106.75: Eb3 [Bb4 D5 F5]
+  m54 107: F3 Bb4 C5 F5
+  m54 107.5: F2 F3 A4 C5 F5 [C5]
+  m54 107.75: D5 [F2 F3 A4 C5 F5]   <== the moment, at time 107.875, while these notes sound
+  m55 108: Bb2 F3 Bb4 D5 F5
+  m55 108.5: D3 Bb3 D4 Bb4 D5 [Bb4]
+  m55 109: F3 Bb3 D4 Bb4 D5
+  m55 109.5: Bb3 D4 Bb4 D5
+  m56 110: G3 Bb3 D4 E4 E5
+  m56 110.5: G3 Bb3 D4 [E4 E5]
+  m56 110.75: F4 F5 [G3 Bb3 D4]
+  m56 111: G3 Bb3 D4 E4 E5
+  m56 111.5: G3 Bb3 D4
+  m57 112: F3 A3 D4 A4 A5
+  m57 112.5: F3 A3 D4 [A4 A5]
+  m57 112.75: Bb4 Bb5 [F3 A3 D4]
+  m57 113: F3 A3 D4 A4 A5
+  m57 113.5: F3 A3 D4 D5
+  m58 114: G3 Bb3 D4 E4 Bb4 E5
+  m58 114.5: G3 Bb3 D4 [E4 Bb4 E5]
+  m58 114.75: F4 G4 F5 [G3 Bb3 D4]
+  m58 115: G3 Bb3 D4 E4 E5
+  m58 115.5: G3 Bb3 D4 D5   (last onset heard by the judging point)

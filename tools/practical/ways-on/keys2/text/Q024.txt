@@ -1,0 +1,52 @@
+Q024: quartets-beethoven-ludwig-van-op059-no1-2, measure 257, time 384.875 (quarter notes from the start)
+judging point: time 392.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V65/ii
+key to judge: bb (B-flat minor)
+
+=== quartets-beethoven-ludwig-van-op059-no1-2 around 384.875
+--- expert (main)
+m252      377.00   Ab: ii [Bbm]
+m252      377.50   Ab: V7 [EbMm7]
+m253      378.00   Ab: I [AbM]
+m255      381.00   Ab: ii [Bbm]
+m255      382.00   Ab: V [EbM]
+m256      382.50   Ab: I [AbM]
+m256      383.50   Ab: V7/IV [AbMm7]
+m257      384.00   Ab: V65/ii [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m252 377: Bb2 F5 Db6
+  m252 377.25: Db3 F4 Db5 Bb5
+  m252 377.5: Eb3 G4 Bb4 Eb6
+  m252 377.75: Eb3 Db4 G4 G5
+  m253 378: Ab3 C4 Ab4 Ab5
+  m253 378.25: Ab3 [C4 Ab4 Ab5]
+  m253 378.5: Ab3 [C4 Ab4 Ab5]
+  m253 379: Ab3 [C4 Ab4 Ab5]
+  m254 379.5: Ab3 Eb4 C5 C6
+  m254 379.75: Ab3 [Eb4 C5 C6]
+  m254 380: Ab3 [Eb4 C5 C6]
+  m254 380.5: Ab3 [Eb4 C5 C6]
+  m255 381: Ab3 Db4 Bb4 Bb5
+  m255 381.25: Ab3 [Db4 Bb4 Bb5]
+  m255 381.5: Ab3 F4 Db5 Db6
+  m255 381.75: Ab3 [F4 Db5 Db6]
+  m255 382: Ab3 Bb3 G4 G5
+  m255 382.25: Ab3 [Bb3 G4 G5]
+  m256 382.5: Ab3 C4 Ab4 Ab5
+  m256 383: Ab3 C4 Eb4 [Ab4 Ab5]
+  m256 383.5: Ab3 C4 Eb4 Gb4 Gb5
+  m257 384: A3 C4 Eb4 F4 F5   <== the moment, at time 384.875, while these notes sound
+  m259 387: Bb3 F4 D5 F5
+  m259 387.5: F3 Eb4 C5 [F5]
+  m259 388: G3 D4 Bb4 [F5]
+  m260 388.5: Eb3 G4 Eb5 [F5]
+  m260 388.875: Eb4 C5 [Eb3 F5]
+  m260 389: F3 D4 Bb4 [F5]
+  m260 389.5: Eb3 C4 A4 [F5]
+  m261 390: D3 Bb3 F5 [F5]
+  m261 390.5: C3 A3 Eb5 [F5]
+  m261 391: Bb2 Bb3 D5 [F5]
+  m262 391.5: Eb2 Eb4 G5 [F5]
+  m262 391.875: C4 Eb5 [Eb2 F5]
+  m262 392: F2 Bb3 D5 [F5]
+  m262 392.5: Eb2 A3 C5 [F5]   (last onset heard by the judging point)

@@ -1,0 +1,30 @@
+Q027: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1, measure 55, time 219.125 (quarter notes from the start)
+judging point: time 227.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: eb: V7
+key to judge: c (C minor)
+
+=== piano-sonatas-beethoven-ludwig-van-op013-pathetique-1 around 219.125
+--- expert (main)
+m54       212.00   eb: i [Ebm]
+m55       216.00   eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m54 211.998: Bb3 Gb5
+  m54 212.998: Eb4 Gb4 [Bb3 Gb5]
+  m54 213.998: Eb4 Gb4 [Bb3 Gb5]
+  m54 214.998: Eb4 Gb4 Eb5 [Bb3]
+  m55 215.998: Bb3 D5
+  m55 216.998: Bb2 F4 Ab4 [Bb3]
+  m55 217.998: F3 F4 Ab4 [Bb3]
+  m55 218.998: Gb3 F4 Ab4 [Bb3]   <== the moment, at time 219.125, while these notes sound
+  m56 219.998: Ab3 Bb3
+  m56 220.998: F4 Ab4 Bb4 [Bb3]
+  m56 221.998: F4 Ab4 Ab5 [Bb3]
+  m56 222.998: F4 Ab4 Gb5 [Bb3]
+  m57 223.998: Bb3 Gb5
+  m57 224.248: Ab5 [Bb3 Gb5]
+  m57 224.498: Gb5 [Bb3 Gb5]
+  m57 224.998: F4 Ab4 F5 [Bb3]
+  m57 225.998: F4 Ab4 F5 [Bb3]
+  m57 226.248: Gb5 [Bb3 F4 Ab4 F5]
+  m57 226.498: F5 [Bb3 F4 Ab4 F5]
+  m57 226.998: F4 Ab4 Eb5 [Bb3]   (last onset heard by the judging point)

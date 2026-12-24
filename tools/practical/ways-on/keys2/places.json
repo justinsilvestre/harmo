@@ -1,0 +1,1123 @@
+[
+ {
+  "name": "Q001",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+  "time": 527.0,
+  "measure": "173",
+  "judging_point": 535.0,
+  "experts": [],
+  "key": "f# (F-sharp minor)"
+ },
+ {
+  "name": "Q002",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 244.375,
+  "measure": "61",
+  "judging_point": 252.375,
+  "experts": [
+   "F: V6",
+   "F: I"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "Q003",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-19",
+  "time": 227.125,
+  "measure": "57",
+  "judging_point": 235.125,
+  "experts": [
+   "G: I6"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q004",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-03",
+  "time": 286.375,
+  "measure": "72",
+  "judging_point": 294.375,
+  "experts": [
+   "d: iv"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q005",
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-4-oft-denk-ich-sie-sind-nur-ausgegangen",
+  "time": 266.75,
+  "measure": "64",
+  "judging_point": 274.75,
+  "experts": [
+   "Eb: I64"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "Q006",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "time": 189.5,
+  "measure": "47",
+  "judging_point": 197.5,
+  "experts": [
+   "D: V43",
+   "D: V"
+  ],
+  "key": "e (E minor)"
+ },
+ {
+  "name": "Q007",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 1039.625,
+  "measure": "260",
+  "judging_point": 1047.625,
+  "experts": [
+   "f: V"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "Q008",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 184.875,
+  "measure": "46",
+  "judging_point": 192.875,
+  "experts": [
+   "C: viio6/ii"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q009",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 78.25,
+  "measure": "20",
+  "judging_point": 86.25,
+  "experts": [
+   "Bb: V6",
+   "Bb: V6"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q010",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post",
+  "time": 197.125,
+  "measure": "66",
+  "judging_point": 205.125,
+  "experts": [
+   "Eb: viio43/ii"
+  ],
+  "key": "Ab (A-flat major)"
+ },
+ {
+  "name": "Q011",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-13-die-post",
+  "time": 82.625,
+  "measure": "28",
+  "judging_point": 90.625,
+  "experts": [
+   "Eb: i"
+  ],
+  "key": "Db (D-flat major)"
+ },
+ {
+  "name": "Q012",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-80",
+  "time": 369.875,
+  "measure": "124",
+  "judging_point": 377.875,
+  "experts": [
+   "C: ii",
+   "C: ii"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q013",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-20",
+  "time": 89.0,
+  "measure": "20",
+  "judging_point": 97.0,
+  "experts": [
+   "d: i"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "Q014",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 159.125,
+  "measure": "40",
+  "judging_point": 167.125,
+  "experts": [
+   "f: iio"
+  ],
+  "key": "Ab (A-flat major)"
+ },
+ {
+  "name": "Q015",
+  "piece": "early-choral-bach-johann-sebastian-chorales-268",
+  "time": 46.625,
+  "measure": "13",
+  "judging_point": 54.625,
+  "experts": [
+   "C: vi"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q016",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-12-duettino",
+  "time": 69.875,
+  "measure": "23",
+  "judging_point": 77.875,
+  "experts": [
+   "E: V2"
+  ],
+  "key": "A (A major)"
+ },
+ {
+  "name": "Q017",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 140.875,
+  "measure": "35",
+  "judging_point": 148.875,
+  "experts": [
+   "C: V7"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q018",
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-4",
+  "time": 445.375,
+  "measure": "112",
+  "judging_point": 453.375,
+  "experts": [
+   "D: i"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q019",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 886.0,
+  "measure": "222",
+  "judging_point": 894.0,
+  "experts": [
+   "Bb: viio7/iii"
+  ],
+  "key": "D (D major)"
+ },
+ {
+  "name": "Q020",
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "time": 544.25,
+  "measure": "136",
+  "judging_point": 552.25,
+  "experts": [
+   "d: VI"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q021",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-64",
+  "time": 27.125,
+  "measure": "8",
+  "judging_point": 35.125,
+  "experts": [
+   "F: IV",
+   "F: I6"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "Q022",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-06",
+  "time": 185.75,
+  "measure": "47",
+  "judging_point": 193.75,
+  "experts": [
+   "Bb: ii65"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "Q023",
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-4",
+  "time": 352.5,
+  "measure": "177",
+  "judging_point": 360.5,
+  "experts": [
+   "C: V7"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q024",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "time": 384.875,
+  "measure": "257",
+  "judging_point": 392.875,
+  "experts": [
+   "Ab: V65/ii"
+  ],
+  "key": "bb (B-flat minor)"
+ },
+ {
+  "name": "Q025",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+  "time": 23.625,
+  "measure": "8",
+  "judging_point": 31.625,
+  "experts": [
+   "F: I",
+   "F: I"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "Q026",
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+  "time": 96.375,
+  "measure": "33",
+  "judging_point": 104.375,
+  "experts": [
+   "e: i6"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "Q027",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 219.125,
+  "measure": "55",
+  "judging_point": 227.125,
+  "experts": [
+   "eb: V7"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "Q028",
+  "piece": "early-choral-bach-johann-sebastian-chorales-255",
+  "time": 43.5,
+  "measure": "11",
+  "judging_point": 51.5,
+  "experts": [
+   "E: I6"
+  ],
+  "key": "D (D major)"
+ },
+ {
+  "name": "Q029",
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-2",
+  "time": 570.75,
+  "measure": "191",
+  "judging_point": 578.75,
+  "experts": [
+   "f: V7"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "Q030",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op027-no1-1",
+  "time": 286.25,
+  "measure": "79",
+  "judging_point": 294.25,
+  "experts": [
+   "Eb: viio/IV"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "Q031",
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-2-nun-seh-ich-wohl-warum-so-dunkle-flammen",
+  "time": 21.375,
+  "measure": "6",
+  "judging_point": 29.375,
+  "experts": [
+   "c: VI2"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "Q032",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-3",
+  "time": 137.875,
+  "measure": "35",
+  "judging_point": 145.875,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "Q033",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op101-1",
+  "time": 16.375,
+  "measure": "6",
+  "judging_point": 24.375,
+  "experts": [
+   "A: viio7/vi"
+  ],
+  "key": "E (E major)"
+ },
+ {
+  "name": "Q034",
+  "piece": "openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur",
+  "time": 174.125,
+  "measure": "60",
+  "judging_point": 182.125,
+  "experts": [
+   "B: V43/iv"
+  ],
+  "key": "g# (G-sharp minor)"
+ },
+ {
+  "name": "Q035",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op090-1",
+  "time": 710.75,
+  "measure": "237",
+  "judging_point": 718.75,
+  "experts": [
+   "e: viio7"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "Q036",
+  "piece": "early-choral-bach-johann-sebastian-chorales-332",
+  "time": 55.25,
+  "measure": "14",
+  "judging_point": 63.25,
+  "experts": [
+   "e: i"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "Q037",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-16",
+  "time": 51.25,
+  "measure": "13",
+  "judging_point": 59.25,
+  "experts": [
+   "g: bII6"
+  ],
+  "key": "Eb (E-flat major)"
+ },
+ {
+  "name": "Q038",
+  "piece": "quartets-haydn-franz-joseph-op20-no5-4",
+  "time": 408.5,
+  "measure": "103",
+  "judging_point": 416.5,
+  "experts": [
+   "f: V7"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "Q039",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01",
+  "time": 46.0,
+  "measure": "12",
+  "judging_point": 54.0,
+  "experts": [
+   "d: viio43"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "Q040",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-1",
+  "time": 415.75,
+  "measure": "139",
+  "judging_point": 423.75,
+  "experts": [
+   "F: I6",
+   "F: I6"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "Q041",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-3",
+  "time": 57.75,
+  "measure": "19",
+  "judging_point": 65.75,
+  "experts": [
+   "Db: I"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "Q042",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-01",
+  "time": 349.75,
+  "measure": "88",
+  "judging_point": 357.75,
+  "experts": [
+   "Bb: viio6"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q043",
+  "piece": "quartets-haydn-franz-joseph-op20-no3-3",
+  "time": 95.75,
+  "measure": "32",
+  "judging_point": 103.75,
+  "experts": [
+   "D: ii6"
+  ],
+  "key": "b (B minor)"
+ },
+ {
+  "name": "Q044",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-18",
+  "time": 124.5,
+  "measure": "32",
+  "judging_point": 132.5,
+  "experts": [
+   "d: V/VII"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "Q045",
+  "piece": "early-choral-bach-johann-sebastian-chorales-162",
+  "time": 34.0,
+  "measure": "9",
+  "judging_point": 42.0,
+  "experts": [
+   "G: V2"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q046",
+  "piece": "early-choral-bach-johann-sebastian-chorales-067",
+  "time": 37.25,
+  "measure": "10",
+  "judging_point": 45.25,
+  "experts": [
+   "G: viio6",
+   "G: viio6"
+  ],
+  "key": "e (E minor)"
+ },
+ {
+  "name": "Q047",
+  "piece": "openscore-liedercorpus-bonis-mel-allons-prier",
+  "time": 137.875,
+  "measure": "35",
+  "judging_point": 145.875,
+  "experts": [
+   "D: V43"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "Q048",
+  "piece": "early-choral-bach-johann-sebastian-chorales-214",
+  "time": 90.375,
+  "measure": "23",
+  "judging_point": 98.375,
+  "experts": [
+   "C: I6"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "Q049",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-01",
+  "time": 25.75,
+  "measure": "7",
+  "judging_point": 33.75,
+  "experts": [
+   "a: VI7"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q050",
+  "piece": "early-choral-bach-johann-sebastian-chorales-182",
+  "time": 20.375,
+  "measure": "6",
+  "judging_point": 28.375,
+  "experts": [
+   "Bb: I6"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "Q051",
+  "piece": "early-choral-bach-johann-sebastian-chorales-181",
+  "time": 8.25,
+  "measure": "2",
+  "judging_point": 16.25,
+  "experts": [
+   "G: I"
+  ],
+  "key": "e (E minor)"
+ },
+ {
+  "name": "Q052",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 130.625,
+  "measure": "33",
+  "judging_point": 138.625,
+  "experts": [
+   "Bb: V",
+   "Bb: V7"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "Q053",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k457-1",
+  "time": 306.5,
+  "measure": "77",
+  "judging_point": 314.5,
+  "experts": [
+   "f: viio43",
+   "f: viio43"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "Q054",
+  "piece": "early-choral-bach-johann-sebastian-chorales-052",
+  "time": 40.5,
+  "measure": "10",
+  "judging_point": 48.5,
+  "experts": [
+   "E: I",
+   "E: I"
+  ],
+  "key": "f# (F-sharp minor)"
+ },
+ {
+  "name": "Q055",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 323.5,
+  "measure": "60",
+  "judging_point": 331.5,
+  "experts": [
+   "Bb: bVI"
+  ],
+  "key": "eb (E-flat minor)"
+ },
+ {
+  "name": "Q056",
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "time": 796.0,
+  "measure": "199",
+  "judging_point": 804.0,
+  "experts": [
+   "c: iv6"
+  ],
+  "key": "Eb (E-flat major)"
+ },
+ {
+  "name": "Q057",
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-08-nachtzauber",
+  "time": 188.875,
+  "measure": "63",
+  "judging_point": 196.875,
+  "experts": [
+   "F#: I"
+  ],
+  "key": "B (B major)"
+ },
+ {
+  "name": "Q058",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-18-der-stuermische-morgen",
+  "time": 56.5,
+  "measure": "15",
+  "judging_point": 64.5,
+  "experts": [
+   "d: i"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "Q059",
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-1",
+  "time": 245.5,
+  "measure": "62",
+  "judging_point": 253.5,
+  "experts": [
+   "Eb: viio43/ii"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "Q060",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-07",
+  "time": 18.25,
+  "measure": "5",
+  "judging_point": 26.25,
+  "experts": [
+   "g: i64"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "Q061",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-16",
+  "time": 290.625,
+  "measure": "73",
+  "judging_point": 298.625,
+  "experts": [
+   "a: i"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q062",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-1",
+  "time": 215.125,
+  "measure": "72",
+  "judging_point": 223.125,
+  "experts": [
+   "d: VII",
+   "d: V/III"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q063",
+  "piece": "early-choral-bach-johann-sebastian-chorales-037",
+  "time": 36.25,
+  "measure": "10",
+  "judging_point": 44.25,
+  "experts": [
+   "C: viio7/vi",
+   "C: viio7/vi"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "Q064",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 1159.5,
+  "measure": "290",
+  "judging_point": 1167.5,
+  "experts": [
+   "Bb: V7"
+  ],
+  "key": "Gb (G-flat major)"
+ },
+ {
+  "name": "Q065",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 470.25,
+  "measure": "157",
+  "judging_point": 478.25,
+  "experts": [
+   "e: V6/iv"
+  ],
+  "key": "G (G major)"
+ },
+ {
+  "name": "Q066",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-1",
+  "time": 189.875,
+  "measure": "48",
+  "judging_point": 197.875,
+  "experts": [
+   "D: vi",
+   "D: vi"
+  ],
+  "key": "A (A major)"
+ },
+ {
+  "name": "Q067",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-1",
+  "time": 279.75,
+  "measure": "94",
+  "judging_point": 287.75,
+  "experts": [
+   "A: vi",
+   "A: IV6"
+  ],
+  "key": "D (D major)"
+ },
+ {
+  "name": "Q068",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 1034.875,
+  "measure": "345",
+  "judging_point": 1042.875,
+  "experts": [
+   "F: V",
+   "F: V"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "Q069",
+  "piece": "early-choral-bach-johann-sebastian-chorales-081",
+  "time": 42.75,
+  "measure": "11",
+  "judging_point": 50.75,
+  "experts": [
+   "g: V65/V",
+   "g: V65/V"
+  ],
+  "key": "a (A minor)"
+ },
+ {
+  "name": "Q070",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op049-no1-1",
+  "time": 89.5,
+  "measure": "45",
+  "judging_point": 97.5,
+  "experts": [
+   "Eb: V"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "Q071",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-12-einsamkeit-urspruengliche-fassung",
+  "time": 49.0,
+  "measure": "25",
+  "judging_point": 57.0,
+  "experts": [
+   "a: I"
+  ],
+  "key": "b (B minor)"
+ },
+ {
+  "name": "Q072",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-3",
+  "time": 146.625,
+  "measure": "49",
+  "judging_point": 154.625,
+  "experts": [
+   "C: V",
+   "C: V"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "Q073",
+  "piece": "early-choral-bach-johann-sebastian-chorales-152",
+  "time": 38.0,
+  "measure": "10",
+  "judging_point": 46.0,
+  "experts": [
+   "b: v"
+  ],
+  "key": "A (A major)"
+ },
+ {
+  "name": "Q074",
+  "piece": "early-choral-bach-johann-sebastian-chorales-203",
+  "time": 42.625,
+  "measure": "15",
+  "judging_point": 50.625,
+  "experts": [
+   "g: V"
+  ],
+  "key": "D (D major)"
+ },
+ {
+  "name": "Q075",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no1-1",
+  "time": 496.125,
+  "measure": "248",
+  "judging_point": 504.125,
+  "experts": [
+   "d: viio43/V"
+  ],
+  "key": "b (B minor)"
+ },
+ {
+  "name": "Q076",
+  "piece": "variations-and-grounds-purcell-henry-sonata-z807",
+  "time": 228.125,
+  "measure": "77",
+  "judging_point": 236.125,
+  "experts": [
+   "Eb: ii7"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "Q077",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-05",
+  "time": 191.875,
+  "measure": "48",
+  "judging_point": 199.875,
+  "experts": [
+   "G: I"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q078",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k576-3",
+  "time": 179.0,
+  "measure": "90",
+  "judging_point": 187.0,
+  "experts": [
+   "F: vi",
+   "d: i"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "Q079",
+  "piece": "quartets-haydn-franz-joseph-op20-no5-4",
+  "time": 298.625,
+  "measure": "75",
+  "judging_point": 306.625,
+  "experts": [
+   "eb: i"
+  ],
+  "key": "Ab (A-flat major)"
+ },
+ {
+  "name": "Q080",
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "time": 708.625,
+  "measure": "355",
+  "judging_point": 716.625,
+  "experts": [
+   "Bb: IV"
+  ],
+  "key": "Eb (E-flat major)"
+ },
+ {
+  "name": "Q081",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-63",
+  "time": 651.625,
+  "measure": "163",
+  "judging_point": 659.625,
+  "experts": [
+   "C: ii"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q082",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-2",
+  "time": 86.0,
+  "measure": "29",
+  "judging_point": 94.0,
+  "experts": [
+   "Eb: I"
+  ],
+  "key": "Ab (A-flat major)"
+ },
+ {
+  "name": "Q083",
+  "piece": "quartets-beethoven-ludwig-van-op130-1",
+  "time": 155.75,
+  "measure": "44",
+  "judging_point": 163.75,
+  "experts": [
+   "Bb: viio6/V"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q084",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op022-1",
+  "time": 284.25,
+  "measure": "71",
+  "judging_point": 292.25,
+  "experts": [
+   "F: I"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "Q085",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-19",
+  "time": 229.75,
+  "measure": "58",
+  "judging_point": 237.75,
+  "experts": [
+   "G: iii6"
+  ],
+  "key": "g (G minor)"
+ },
+ {
+  "name": "Q086",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 257.75,
+  "measure": "65",
+  "judging_point": 265.75,
+  "experts": [
+   "Ab: I6"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "Q087",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-3",
+  "time": 193.875,
+  "measure": "49",
+  "judging_point": 201.875,
+  "experts": [
+   "Bb: I",
+   "Bb: I"
+  ],
+  "key": "F (F major)"
+ },
+ {
+  "name": "Q088",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-2",
+  "time": 280.0,
+  "measure": "94",
+  "judging_point": 288.0,
+  "experts": [
+   "Bb: V2"
+  ],
+  "key": "c (C minor)"
+ },
+ {
+  "name": "Q089",
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 631.875,
+  "measure": "158",
+  "judging_point": 639.875,
+  "experts": [
+   "C: vi"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q090",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-1",
+  "time": 572.5,
+  "measure": "191",
+  "judging_point": 580.5,
+  "experts": [
+   "Bb: ii",
+   "Bb: iiø2/ii"
+  ],
+  "key": "Eb (E-flat major)"
+ },
+ {
+  "name": "Q091",
+  "piece": "early-choral-bach-johann-sebastian-chorales-132",
+  "time": 156.0,
+  "measure": "40",
+  "judging_point": 164.0,
+  "experts": [
+   "a: I"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q092",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op090-1",
+  "time": 87.375,
+  "measure": "29",
+  "judging_point": 95.375,
+  "experts": [
+   "C: V7"
+  ],
+  "key": "e (E minor)"
+ },
+ {
+  "name": "Q093",
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-4",
+  "time": 200.0,
+  "measure": "101",
+  "judging_point": 208.0,
+  "experts": [
+   "g: V43"
+  ],
+  "key": "C (C major)"
+ },
+ {
+  "name": "Q094",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-06",
+  "time": 202.875,
+  "measure": "51",
+  "judging_point": 210.875,
+  "experts": [
+   "g: VI7"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "Q095",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 654.5,
+  "measure": "308",
+  "judging_point": 662.5,
+  "experts": [
+   "A: V6/V",
+   "A: V6/V"
+  ],
+  "key": "E (E major)"
+ },
+ {
+  "name": "Q096",
+  "piece": "quartets-beethoven-ludwig-van-op132-2",
+  "time": 380.75,
+  "measure": "126",
+  "judging_point": 388.75,
+  "experts": [
+   "A: I"
+  ],
+  "key": "f# (F-sharp minor)"
+ },
+ {
+  "name": "Q097",
+  "piece": "early-choral-bach-johann-sebastian-chorales-226",
+  "time": 9.375,
+  "measure": "3",
+  "judging_point": 17.375,
+  "experts": [
+   "g: iiø65"
+  ],
+  "key": "Bb (B-flat major)"
+ },
+ {
+  "name": "Q098",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-01",
+  "time": 171.0,
+  "measure": "43",
+  "judging_point": 179.0,
+  "experts": [
+   "a: III"
+  ],
+  "key": "d (D minor)"
+ },
+ {
+  "name": "Q099",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op027-no1-1",
+  "time": 252.0,
+  "measure": "70",
+  "judging_point": 260.0,
+  "experts": [
+   "Eb: I6"
+  ],
+  "key": "f (F minor)"
+ },
+ {
+  "name": "Q100",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 130.625,
+  "measure": "33",
+  "judging_point": 138.625,
+  "experts": [
+   "C: ii"
+  ],
+  "key": "F (F major)"
+ }
+]

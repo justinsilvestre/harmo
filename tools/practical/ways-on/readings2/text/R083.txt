@@ -1,0 +1,77 @@
+R083: piano-sonatas-mozart-wolfgang-amadeus-k279-1, measure 3, time 8.5 (quarter notes from the start)
+judging point: time 16.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: iii64 in C (C major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k279-1 around 8.5
+--- expert (main)
+m2          4.00   C: ii6 [Dm]
+m2          6.00   C: V2 [GMm7]
+m2          6.50   C: I6 [CM]
+m2          7.00   C: ii6 [Dm]
+m2          7.50   C: V [GM]
+m3          8.00   C: I [CM]
+--- expert (DT)
+m2          4.00   C: ii6 [Dm]
+m2          6.00   C: I6 [CM]
+m2          7.00   C: ii6 [Dm]
+m2          7.50   C: V [GM]
+m3          8.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0.5: B3 [E4 G4 C5]
+  m1 0.75: C4 [E4 G4 C5]
+  m1 1: C3
+  m1 1.5: C5
+  m1 1.75: B4
+  m1 2: D5
+  m1 2.25: C5
+  m1 2.5: E5
+  m1 2.75: D5
+  m1 3: F5
+  m1 3.25: E5
+  m1 3.5: G5
+  m1 3.75: F5
+  m2 4: F2 F3 A4 D5 F5 A5
+  m2 5: G5
+  m2 5.25: F5
+  m2 5.5: E5
+  m2 5.75: D5
+  m2 6: C5
+  m2 6.25: B4
+  m2 6.5: E3 C5
+  m2 6.75: E5 [E3]
+  m2 7: F3 D5
+  m2 7.25: F5 [F3]
+  m2 7.5: G3 B4
+  m2 7.75: D5 [G3]
+  m3 8: C3 E4 G4 C5
+  m3 8.25: C4 [E4 G4 C5]
+  m3 8.5: B3 [E4 G4 C5]   <== the moment
+  m3 8.75: C4 [E4 G4 C5]
+  m3 9: C3
+  m3 9.5: C5
+  m3 9.75: B4
+  m3 10: D5
+  m3 10.25: C5
+  m3 10.5: E5
+  m3 10.75: D5
+  m3 11: F5
+  m3 11.25: E5
+  m3 11.5: G5
+  m3 11.75: F5
+  m4 12: F2 F3 A4 D5 F5 A5
+  m4 13: G5
+  m4 13.25: F5
+  m4 13.5: E5
+  m4 13.75: D5
+  m4 14: C5
+  m4 14.25: B4
+  m4 14.5: E3 C5
+  m4 14.75: E5 [E3]
+  m4 15: F3 D5
+  m4 15.25: F5 [F3]
+  m4 15.5: G3 B4
+  m4 15.75: D5 [G3]
+  m5 16: C4 C5
+  m5 16.25: G4 [C5]
+  m5 16.5: E4 C5   (last onset heard by the judging point)

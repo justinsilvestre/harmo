@@ -1,0 +1,62 @@
+Q083: quartets-beethoven-ludwig-van-op130-1, measure 44, time 155.75 (quarter notes from the start)
+judging point: time 163.75 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: viio6/V
+key to judge: F (F major)
+
+=== quartets-beethoven-ludwig-van-op130-1 around 155.75
+--- expert (main)
+m42       148.00   Bb: V6 [FM]
+m43       150.00   Bb: I [BbM]
+m43       152.50   Bb: vi6 [Gm]
+m44       154.00   Bb: vi [Gm]
+m44       154.50   Bb: viio6/V [Ed]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m42 147.75: Eb4
+  m42 148: A2 F4 F5 C6
+  m42 148.25: G2 Bb5 [F4 F5]
+  m42 148.5: F2 F4 A5 [F5]
+  m42 148.75: E2 G4 G5 [F5]
+  m42 149: F2 F4 A5
+  m42 149.25: G2 Eb4 Bb5
+  m42 149.5: A2 D4 C6
+  m42 149.75: Bb2 C4 D6
+  m43 150: Bb2 D4 D5 D6
+  m43 150.5: D3 D4 D5 Bb5
+  m43 150.75: Eb3 Eb4 Eb5 A5
+  m43 151: D3 D4 D5 Bb5
+  m43 151.25: C3 C4 C5 C6
+  m43 151.5: Bb2 Bb3 Bb4 D6
+  m43 151.75: A2 A3 A4 Eb6
+  m43 152: Bb2 Bb3 Bb4 D6
+  m43 152.5: Bb2 Bb3 Bb4 G5
+  m43 152.75: C3 C4 C5 F#5
+  m43 153: Bb2 Bb3 Bb4 G5
+  m43 153.25: A2 A3 A4 A5
+  m43 153.5: G2 G3 G4 Bb5
+  m43 153.75: F#2 F#3 F#4 C6
+  m44 154: G2 G3 G4 Bb5
+  m44 154.5: G2 G3 G4 E5
+  m44 154.75: A2 A3 A4 D5
+  m44 155: G2 G3 G4 E5
+  m44 155.25: F2 F3 F4 F5
+  m44 155.5: E2 E3 E4 G5
+  m44 155.75: D2 D3 D4 A5   <== the moment
+  m44 156: C2 C3 C4 Bb5
+  m44 156.5: C3 C4 C5 Bb5
+  m44 156.75: D3 D4 D5 A5
+  m44 157: C3 C4 C5 Bb5
+  m44 157.25: Bb2 Bb3 Bb4 C6
+  m44 157.5: A2 A3 A4 D6
+  m44 157.75: G2 G3 G4 E6
+  m45 158: F2 F3 F4 F6
+  m45 158.5: C4 C5 C6
+  m45 159: A3 A4 A5
+  m45 159.5: F3 F4 F5
+  m45 160: Eb3 Eb4 Eb5
+  m45 160.5: C3 C4 C5
+  m45 161: A2 A3 A4
+  m45 161.5: F2 F3 F4
+  m46 162: Eb2 Eb3 Eb4
+  m46 162.5: D2 D3 D4
+  m46 163: F2 F3 F4
+  m46 163.5: Bb2 Bb3 Bb4   (last onset heard by the judging point)

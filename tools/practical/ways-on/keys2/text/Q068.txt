@@ -1,0 +1,78 @@
+Q068: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 345, time 1034.88 (quarter notes from the start)
+judging point: time 1042.88 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+key to judge: C (C major)
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 1034.88
+--- expert (main)
+m343     1027.00   F: I [FM]
+m343     1029.00   F: V [CM]
+m344     1032.00   F: viiø7/V [Bdm7]
+m345     1033.00   F: V [CM]
+--- expert (B)
+m343     1027.00   F: I [FM]
+m343     1029.00   F: V [CM]
+m344     1032.00   F: viiø7/V [Bdm7]
+m345     1033.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m343 1027: F3 Bb3 G4
+  m343 1028: A3 F4 [F3]
+  m343 1029: G4
+  m343 1029.75: G4
+  m344 1030: C3 G4
+  m344 1030.25: E3 [G4]
+  m344 1030.5: G3 [G4]
+  m344 1030.75: E3 [G4]
+  m344 1031: C3 [G4]
+  m344 1031.25: E3 [G4]
+  m344 1031.5: G3 A4
+  m344 1031.62: G4 [G3]
+  m344 1031.75: E3 F#4
+  m344 1031.88: G4 [E3]
+  m344 1032: B2 B4
+  m344 1032.25: D3 [B4]
+  m344 1032.5: F3 A4
+  m344 1032.75: D3 [A4]
+  m344 1032.88: G4 [D3]
+  m345 1033: C3 G4
+  m345 1033.25: E3 [G4]
+  m345 1033.5: G3 [G4]
+  m345 1033.75: E3 [G4]
+  m345 1034: C3
+  m345 1034.12: C4 [C3]
+  m345 1034.25: E3 D4
+  m345 1034.38: E4 [E3]
+  m345 1034.5: G3 F4
+  m345 1034.62: G4 [G3]
+  m345 1034.75: E3 A4   <== the moment, at time 1034.88, while these notes sound
+  m345 1034.88: B4 [E3]
+  m345 1035: C3 C5
+  m345 1035.12: D5 [C3]
+  m345 1035.25: E3 E5
+  m345 1035.38: B4 [E3]
+  m345 1035.5: G3 C5
+  m345 1035.62: G4 [G3]
+  m345 1035.75: E3 A4
+  m345 1035.88: E4 [E3]
+  m346 1036: G2 G4
+  m346 1036.25: C3 [G4]
+  m346 1036.5: E3 [G4]
+  m346 1036.75: C3 [G4]
+  m346 1037: G2 [G4]
+  m346 1037.25: C3 G4
+  m346 1037.5: E3 A4
+  m346 1037.75: C3 G4
+  m346 1038: G2 G4
+  m346 1038.25: B2 F4
+  m346 1038.5: D3 E4
+  m346 1038.75: B2 F4
+  m347 1039: C3 F3 B3 D4
+  m347 1039.5: D#4 [C3 F3 B3]
+  m347 1040: E3 C4 E4 [C3]
+  m347 1041: C4
+  m347 1041.75: C4
+  m348 1042: C3 Bb3 C4
+  m348 1042.25: C#4 [C3 Bb3]
+  m348 1042.5: D4 [C3 Bb3]
+  m348 1042.67: Eb4 [C3 Bb3]
+  m348 1042.83: E4 [C3 Bb3 Eb4]   (last onset heard by the judging point)

@@ -1,0 +1,65 @@
+R072: piano-sonatas-mozart-wolfgang-amadeus-k311-3, measure 146, time 437.25 (quarter notes from the start)
+judging point: time 445.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I64 | G: I64
+chord to judge: V in G (G major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k311-3 around 437.25
+--- expert (main)
+m144      430.50   G: IV [CM]
+m144      432.00   G: viio6/V [C#d]
+m145      433.50   G: V [DM]
+m145      434.00   G: V6/V [AM]
+m145      434.50   G: V2 [DMm7]
+m145      435.00   G: I6 [GM]
+m145      435.50   G: IV [CM]
+m146      436.50   G: I64 [GM]
+--- expert (DT)
+m144      430.50   G: IV [CM]
+m144      432.00   G: viio6/V [C#d]
+m145      433.50   G: V [DM]
+m145      434.50   G: V2 [DMm7]
+m145      435.00   G: I6 [GM]
+m145      435.50   G: IV [CM]
+m146      436.50   G: I64 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m143 429.5: G5
+  m143 429.75: A5
+  m143 430: B5
+  m143 430.25: G5
+  m144 430.5: C4 G4 E5
+  m144 431: E5
+  m144 431.25: F#5
+  m144 431.5: G5
+  m144 431.75: E5
+  m144 432: E4 G4 C#5
+  m144 432.5: C#5
+  m144 432.75: D5
+  m144 433: E5
+  m144 433.25: C#5
+  m145 433.5: D4 D5
+  m145 434: C#4 E5
+  m145 434.5: C4 F#5
+  m145 435: B3 G5
+  m145 435.5: C4 E5
+  m145 436: E4 C5
+  m146 436.5: G4 B4
+  m146 437: D4 [G4 B4]   <== the moment, at time 437.25, while these notes sound
+  m146 437.5: D4 [G4 B4]
+  m146 438: D4 F#4 A4
+  m146 438.25: E4 [F#4 A4]
+  m146 438.5: D4
+  m146 438.75: C4
+  m146 439: B3
+  m146 439.25: A3
+  m147 439.5: G3
+  m147 440: D5 [G3]
+  m147 440.5: D5
+  m147 441: E5
+  m147 441.5: D5
+  m147 442: D5
+  m148 442.5: D5
+  m148 443: A3 C4 D4 [D5]
+  m148 443.5: A3 C4 D4 [D5]
+  m148 444: A3 C4 D4 F#4
+  m148 444.5: A3 C4 D4
+  m148 445: A3 C4 D4   (last onset heard by the judging point)

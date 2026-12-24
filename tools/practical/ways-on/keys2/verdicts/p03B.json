@@ -1,0 +1,177 @@
+[
+ {
+  "name": "Q051",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "The G chord is a pickup straight into D#3-F#-A-B and E minor, and the next phrase stays in E minor (D# again at 14, E minor at 15-16), so G is heard as III."
+ },
+ {
+  "name": "Q052",
+  "verdict": "wrong",
+  "relation": "unrelated (leading-tone minor)",
+  "confidence": "high",
+  "reason": "The B natural is a chromatic passing note over a held F2, in a rise from F to Bb; Eb, Bb and the Bb arrival at 132 leave nothing for A minor."
+ },
+ {
+  "name": "Q053",
+  "verdict": "doubtful",
+  "relation": "dominant minor of the experts' key (key just left)",
+  "confidence": "medium",
+  "reason": "E natural, Db and Bb form a diminished seventh leading to Ab-F-C at 312, so F minor is what is heard; C minor survives only as a wider frame with this as a chord on its fourth degree."
+ },
+ {
+  "name": "Q054",
+  "verdict": "doubtful",
+  "relation": "key just left",
+  "confidence": "medium",
+  "reason": "The phrase before closes on C# major to F# minor, but the E major chord opens a new phrase with E natural that moves through A, F#m and B to an E major cadence at 47; F# minor lingers only as the key just left."
+ },
+ {
+  "name": "Q055",
+  "verdict": "doubtful",
+  "relation": "subdominant minor; relative minor of the prolonged Gb chord",
+  "confidence": "low",
+  "reason": "Only the held Eb5 (with the Gb harmony) suggests E-flat minor; the chromatic slide down from it lands on repeated F octaves, the dominant of Bb."
+ },
+ {
+  "name": "Q056",
+  "verdict": "wrong",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The Ab-G-F run comes straight out of G7 to C minor and winds down through Eb-D-C to B natural at 804, so it stays in C minor with no Bb-to-Eb motion to support Eb."
+ },
+ {
+  "name": "Q057",
+  "verdict": "wrong",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "F# major is held as tonic over F#-C#, and what follows adds B# and D#, then returns to F#-A#-C#; the B# contradicts B major and no B chord arrives."
+ },
+ {
+  "name": "Q058",
+  "verdict": "doubtful",
+  "relation": "key just left (submediant)",
+  "confidence": "medium",
+  "reason": "Bb major cadenced at 50, but the C#-E-G-Bb arpeggio leads to D-A here, and F#, then C#-E-G-A follow; Bb can only be kept by hearing this as a tonicized iii."
+ },
+ {
+  "name": "Q059",
+  "verdict": "plausible",
+  "relation": "key tonicized by the chord",
+  "confidence": "high",
+  "reason": "The chord E-Bb-Db resolves to F-Ab-C at 248 and F minor is held with B natural neighbours to the judging point, prepared by C7 to F minor at 244."
+ },
+ {
+  "name": "Q060",
+  "verdict": "wrong",
+  "relation": "subdominant key",
+  "confidence": "medium",
+  "reason": "The bass Bb-C-D with G-Bb over D then D-A is a G minor cadence pattern; the C minor chord at 17 is a passing iv, and A naturals and D-F-Bb harmony follow without any B natural."
+ },
+ {
+  "name": "Q061",
+  "verdict": "doubtful",
+  "relation": "subdominant key, reached just after the moment",
+  "confidence": "medium",
+  "reason": "The A closes a cadence with G# and B in A minor; it turns into A-C#-E and D minor at 291-292, but D minor lasts one chord before the music moves on through G, C and F."
+ },
+ {
+  "name": "Q062",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "The C major harmony with E, G and Bb around it resolves directly to F major at 216, with an F major descent after it; the turn to D minor comes only at 222-223."
+ },
+ {
+  "name": "Q063",
+  "verdict": "plausible",
+  "relation": "relative key; key tonicized by the chord",
+  "confidence": "high",
+  "reason": "G#-B-D-F resolves to A minor at 37, a half cadence on E follows at 38, and the next phrase stays in A minor with G#."
+ },
+ {
+  "name": "Q064",
+  "verdict": "wrong",
+  "relation": "flat submediant key",
+  "confidence": "high",
+  "reason": "A natural, C and Eb are the dominant of Bb and resolve to Bb with D natural at 1160.5; the Gb earlier is only a minor-mode colouring."
+ },
+ {
+  "name": "Q065",
+  "verdict": "wrong",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "The G# is a leading note to A within an A minor harmony, and the following run keeps G#-A; nothing points to G major."
+ },
+ {
+  "name": "Q066",
+  "verdict": "doubtful",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "D and B minor followed by G#-D-E could be IV-ii-V7 in A, but the E7 moves to A#-C#-E and B minor with G natural in the bass at 197.5, so A never arrives."
+ },
+ {
+  "name": "Q067",
+  "verdict": "wrong",
+  "relation": "subdominant key",
+  "confidence": "high",
+  "reason": "The D-F#-A sound is a brief step in an A major progression going on through B minor and E with G# to A at 282; there is no G natural or cadence in D."
+ },
+ {
+  "name": "Q068",
+  "verdict": "plausible",
+  "relation": "dominant key",
+  "confidence": "high",
+  "reason": "C major is held from 1030 with B naturals in chord and scale, and a C six-four, G7 and C cadence follows at 1036-1040; the Bb returning to F comes only at 1042."
+ },
+ {
+  "name": "Q069",
+  "verdict": "plausible",
+  "relation": "supertonic key; key of the neighbouring phrases",
+  "confidence": "medium",
+  "reason": "C#-A-G-E moves to D minor, then B-D-F and A minor at 45, and E major to A minor at 49-50, so it can be heard as V7 of iv in A minor, the key left a phrase before."
+ },
+ {
+  "name": "Q070",
+  "verdict": "wrong",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "Bb-F-Ab is the dominant seventh of Eb and resolves to Eb at 90.5, with another V-I in Eb at 94.5; the first B natural of C minor comes only at 97."
+ },
+ {
+  "name": "Q071",
+  "verdict": "wrong",
+  "relation": "supertonic minor; home key left before and reached later",
+  "confidence": "medium",
+  "reason": "The F natural falls over an A major tonic between two G#-B-D-F chords resolving to A; B minor was left before 46 and its A# returns only at 55.5."
+ },
+ {
+  "name": "Q072",
+  "verdict": "plausible",
+  "relation": "parallel key",
+  "confidence": "medium",
+  "reason": "The passing E sits in a G dominant bar that resolves at 147 directly to C-Eb-G, and C minor holds with B-D-F-Ab to the judging point; only the E and A naturals of the run speak against it."
+ },
+ {
+  "name": "Q073",
+  "verdict": "plausible",
+  "relation": "relative major of the chord; key reached after the moment",
+  "confidence": "high",
+  "reason": "F#m moves straight to A, B7 with D#, E and a cadence on A at 42, so the chord is heard as vi in A major."
+ },
+ {
+  "name": "Q074",
+  "verdict": "doubtful",
+  "relation": "dominant key",
+  "confidence": "medium",
+  "reason": "D major is held from 39 to 44 with E naturals and F#, but no C# appears, and C natural at 44 with the move to G minor at 45 makes it a dominant."
+ },
+ {
+  "name": "Q075",
+  "verdict": "doubtful",
+  "relation": "key just left",
+  "confidence": "medium",
+  "reason": "B minor sounded at 494-495 and returns at 503, but here F natural and G# over B-D turn the harmony toward A7 and D minor at 496-498."
+ }
+]

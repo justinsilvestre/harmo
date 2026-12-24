@@ -1,0 +1,76 @@
+R048: quartets-beethoven-ludwig-van-op059-no1-4, measure 222, time 443.125 (quarter notes from the start)
+judging point: time 451.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V65
+chord to judge: V/III in d (D minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no1-4 around 443.125
+--- expert (main)
+m219      436.00   F: I6 [FM]
+m219      437.00   F: viio65/ii [F#dd7]
+m220      438.00   F: V2 [CMm7]
+m220      439.00   F: viio6/ii [F#d]
+m221      440.00   F: V43 [CMm7]
+m221      441.50   F: V65 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m218 435.25: C5 [E4]
+  m218 435.5: G3 Bb3 C5 [E4]
+  m218 435.75: C6 [G3 Bb3 E4]
+  m219 436: F4 C6
+  m219 436.25: C5 [F4]
+  m219 436.5: A3 C4 C5 [F4]
+  m219 436.75: C6 [A3 C4 F4]
+  m219 437: F#4 C6
+  m219 437.25: C5 [F#4]
+  m219 437.5: A3 Eb4 C5 [F#4]
+  m219 437.75: C6 [A3 Eb4 F#4]
+  m220 438: G4 C6
+  m220 438.25: C5 [G4]
+  m220 438.5: Bb3 E4 C5 [G4]
+  m220 438.75: C6 [Bb3 E4 G4]
+  m220 439: A4 C6
+  m220 439.25: C5 [A4]
+  m220 439.5: A3 F#4 C5 [A4]
+  m220 439.75: C6 [A3 F#4 A4]
+  m221 440: Bb4 C6
+  m221 440.25: C5 [Bb4]
+  m221 440.5: G3 G4 C5 [Bb4]
+  m221 440.75: C6 [G3 G4 Bb4]
+  m221 441: C6 [Bb4]
+  m221 441.25: C5 [Bb4]
+  m221 441.5: F3 G4 C5 [Bb4]
+  m221 441.75: C6 [F3 G4 Bb4]
+  m222 442: Bb4 C6
+  m222 442.25: C5 [Bb4]
+  m222 442.5: E3 G4 C5 [Bb4]
+  m222 442.75: C6 [E3 G4 Bb4]
+  m222 443: C5 C6   <== the moment, at time 443.125, while these notes sound
+  m222 443.25: C5 [C5]
+  m222 443.5: D3 A4 C5 [C5]
+  m222 443.75: C6 [D3 A4 C5]
+  m223 444: D5 C6
+  m223 444.25: C5 [D5]
+  m223 444.5: C3 Bb4 C5 [D5]
+  m223 444.75: C6 [C3 Bb4 D5]
+  m223 445: E4 C6
+  m223 445.25: C5 [E4]
+  m223 445.5: G3 Bb3 C5 [E4]
+  m223 445.75: C6 [G3 Bb3 E4]
+  m224 446: F4 C6
+  m224 446.25: C5 [F4]
+  m224 446.5: A3 C4 C5 [F4]
+  m224 446.75: C6 [A3 C4 F4]
+  m224 447: G4 C6
+  m224 447.25: C5 [G4]
+  m224 447.5: G3 E4 C5 [G4]
+  m224 447.75: C6 [G3 E4 G4]
+  m225 448: Ab4 C6
+  m225 448.25: C5 [Ab4]
+  m225 448.5: F3 F4 C5 [Ab4]
+  m225 448.75: C6 [F3 F4 Ab4]
+  m225 449: G4 Bb5
+  m225 449.25: C5 [G4]
+  m225 449.5: C3 E4 C5 [G4]
+  m225 449.75: Bb5 [C3 E4 G4]
+  m226 450: C3 C4 Ab4 Ab5
+  m226 450.5: C3 C4 [Ab4 Ab5]
+  m226 451: E4 E5 [C3 C4]   (last onset heard by the judging point)

@@ -1,0 +1,49 @@
+R017: piano-sonatas-beethoven-ludwig-van-op002-no3-1, measure 173, time 689.125 (quarter notes from the start)
+judging point: time 697.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+chord to judge: I7 in F (F major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no3-1 around 689.125
+--- expert (main)
+m171      682.00   g: i64 [Gm]
+m172      684.00   d: V65 [AMm7]
+m173      688.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m171 681.5: G3 [C5]
+  m171 682: D3 [C5]
+  m171 682.5: G3 [C5]
+  m171 683: Bb3 Bb4
+  m171 683.5: G3 [Bb4]
+  m172 684: C#3 [Bb4]
+  m172 684.5: E3 [Bb4]
+  m172 685: A3 A4
+  m172 685.5: E3 [A4]
+  m172 686: C#3 [A4]
+  m172 686.5: E3 [A4]
+  m172 687: A3 G5
+  m172 687.5: C#4 [G5]
+  m173 688: D4 F5
+  m173 688.5: F4 A4 [F5]
+  m173 689: F4 A4 D6   <== the moment, at time 689.125, while these notes sound
+  m173 689.25: C6 [F4 A4]
+  m173 689.5: F4 A4 Bb5
+  m173 689.75: A5 [F4 A4]
+  m173 690: F4 A4 G5
+  m173 690.25: F5 [F4 A4]
+  m173 690.5: F4 A4 E5
+  m173 690.75: D5 [F4 A4]
+  m173 691: G4 A4 C#5
+  m173 691.25: D5 [G4 A4]
+  m173 691.5: G4 A4 E5
+  m173 691.75: C#5 [G4 A4]
+  m174 692: D4 D5
+  m174 692.5: F4 A4 [D5]
+  m174 693: F4 A4
+  m174 693.5: F4 A4
+  m174 694: G3 B4 D5 F5 G5 B5
+  m174 694.5: F4 G4 [B4 D5 F5 G5 B5]
+  m174 695: F4 G4
+  m174 695.5: F4 G4
+  m175 696: C4 C5 Eb5 G5 C6
+  m175 696.5: Eb4 G4 [C5 Eb5 G5 C6]
+  m175 697: Eb4 G4 C6   (last onset heard by the judging point)

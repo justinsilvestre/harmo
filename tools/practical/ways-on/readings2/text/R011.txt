@@ -1,0 +1,86 @@
+R011: quartets-beethoven-ludwig-van-op018-no6-4, measure 183, time 367.625 (quarter notes from the start)
+judging point: time 375.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: ii
+chord to judge: ii7 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-4 around 367.625
+--- expert (main)
+m178      360.00   Bb: V7 [FMm7]
+m179      361.00   Bb: V6 [FM]
+m179      361.50   Bb: V43 [FMm7]
+m179      362.00   Bb: V7 [FMm7]
+m180      362.50   Bb: I [BbM]
+m180      363.50   Bb: V65/IV [BbMm7]
+m181      364.00   Bb: IV [EbM]
+m181      364.50   Bb: viio6/vi [F#d]
+m181      365.00   Bb: viio/ii [Bd]
+m182      365.50   Bb: ii [Cm]
+m182      366.00   Bb: V6/vi [DM]
+m182      366.50   Bb: vi [Gm]
+m183      367.00   Bb: ii6 [Cm]
+m183      367.50   Bb: ii [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m178 359.75: B4 [A2 F3 C4 Eb4]
+  m178 360: F2 F3 C4 Eb4 C5
+  m178 360.25: F4 [F2 F3 C4 Eb4]
+  m178 360.5: Eb5 [F2 F3 C4 Eb4]
+  m178 360.75: D5 [F2 F3 C4 Eb4]
+  m179 361: A3 C4 C5
+  m179 361.25: B4 [A3 C4]
+  m179 361.5: G3 Bb3 C5
+  m179 361.75: D5 [G3 Bb3]
+  m179 362: F3 A3 Eb5
+  m179 362.25: F5 [F3 A3]
+  m180 362.5: Bb3 D4 D5
+  m180 362.75: Bb4 [Bb3 D4]
+  m180 363: C4 Eb4 Bb5
+  m180 363.25: Bb4 [C4 Eb4]
+  m180 363.5: D4 F4 Bb5
+  m180 363.75: Ab5 [D4 F4]
+  m181 364: Eb4 G4 Ab5
+  m181 364.25: G5 [Eb4 G4]
+  m181 364.5: A3 C4 G5
+  m181 364.75: F#5 [A3 C4]
+  m181 365: B3 D4 G5
+  m181 365.25: F5 [B3 D4]
+  m182 365.5: C4 Eb4 F5
+  m182 365.75: Eb5 [C4 Eb4]
+  m182 366: F#3 A3 Eb5
+  m182 366.25: D5 [F#3 A3]
+  m182 366.5: G3 Bb3 Eb5
+  m182 366.75: D5 [G3 Bb3]
+  m183 367: Eb3 G3 C5
+  m183 367.25: G5 [Eb3 G3]
+  m183 367.5: C3 Eb4 F5   <== the moment, at time 367.625, while these notes sound
+  m183 367.75: Eb5 [C3 Eb4]
+  m183 368: Eb3 G4 D5
+  m183 368.25: C5 [Eb3 G4]
+  m184 368.5: F3 C4 Bb4
+  m184 368.75: A4 [F3 C4]
+  m184 369: G4 [F3 C4]
+  m184 369.25: F4 [F3 C4]
+  m184 369.5: D5
+  m184 369.75: C5
+  m185 370: F3 Bb4
+  m185 370.25: A4 [F3]
+  m185 370.5: Eb3 Bb4
+  m185 370.75: D3 C5
+  m185 371: C3 D5
+  m185 371.25: Bb2 Eb5
+  m186 371.5: F2 C4 C5
+  m186 371.75: B4 [F2 C4]
+  m186 372: Bb3 C5 [F2]
+  m186 372.25: A3 F4 [F2]
+  m186 372.5: G3 Eb5 [F2]
+  m186 372.75: F3 D5 [F2]
+  m187 373: Eb4 C5 [F2]
+  m187 373.25: B4 [F2 Eb4 C5]
+  m187 373.5: D4 Bb4 C5 [F2]
+  m187 373.75: C4 A4 D5 [F2]
+  m187 374: Bb3 G4 Eb5 [F2]
+  m187 374.25: A3 F4 F5 [F2]
+  m188 374.5: F3 Bb3 Ab4 D5
+  m188 374.75: Bb3 D4 Bb4 [F3]
+  m188 375: Eb3 C4 Eb4 Bb5
+  m188 375.25: D3 D4 F4 Bb4
+  m188 375.5: C3 Eb4 G4 Bb5   (last onset heard by the judging point)
