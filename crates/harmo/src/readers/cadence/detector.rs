@@ -5,7 +5,7 @@ use super::chords::{
     MINOR_SEVENTH, begins_alone, cadential_dominant_key, dominant as dominant_of, is_cadential_six_four,
     is_perfect, is_root_triad, settled, submediant,
 };
-use super::half::{closing_dominant, half};
+use super::half::{closing_dominant, continuation, half, is_in_next_group};
 use super::judgment::{Judgment, Role};
 use super::meter::{authentic_meter, is_strong_arrival};
 use super::reader::Arrival;
@@ -42,6 +42,16 @@ pub struct Moment<'a> {
     /// The reading's cadences as first heard, before `cadence.restated_beginning` applies, in order.
     /// Music that returns from one of them restates an ending, not a beginning.
     pub endings: &'a [Arrival],
+}
+
+/// Reports whether a segment may complete a cadence, given the one before it: it is the dominant of its key, or a chord on
+/// a dominant's root stands before it. Most chords can't, whatever follows them.
+pub(crate) fn may_complete(before: Option<&KeySegment>, arrival: &KeySegment) -> bool {
+    let is_dominant = |segment: &KeySegment| {
+        let function = segment.function;
+        segment.heard.chord.root == dominant_of(function.tonicized.unwrap_or(function.key))
+    };
+    is_dominant(arrival) || before.is_some_and(is_dominant)
 }
 
 /// Returns the judgment that the segment opening at the moment completes a cadence, if it does.
@@ -137,10 +147,13 @@ fn authentic_or_deceptive(
                 format!("{}, after a dominant triad, restates music that began a phrase", describe(arrival));
             return reject(RESTATED_BEGINNING.id, found);
         }
-        let closing = resolution.unwrap_or(arrival);
-        let kind = if is_perfect(moment.slices, closing, key) { CadenceKind::Pac } else { CadenceKind::Iac };
         let alternatives = closing_dominant(moment.slices, before, key).into_iter().collect();
-        return Ok(Judgment { alternatives, ..Judgment::new(kind, key, &read) });
+        let judgment = Judgment { alternatives, ..Judgment::new(CadenceKind::Iac, key, &read) };
+        let is_perfect = is_perfect(moment.slices, &judgment.closing(moment.slices), key);
+        return Ok(Judgment {
+            kind: if is_perfect { CadenceKind::Pac } else { CadenceKind::Iac },
+            ..judgment
+        });
     }
     if is_root_triad(arrival, submediant(key)) {
         return Ok(Judgment::new(CadenceKind::Deceptive, key, &read));
@@ -168,21 +181,27 @@ fn key_arrived_in(moment: &Moment, dominant: &KeySegment, arrival: &KeySegment) 
         && !sounds_seventh
         && is_root_triad(arrival, dominant_of(old))
         && is_strong_arrival(moment.slices, arrival, dominant);
-    let goes_on = |s: &KeySegment| {
-        let chord = s.heard.chord;
-        chord.root == dominant_of(old) && chord.quality == Quality::DominantSeventh
-            || is_root_triad(s, old.tonic)
-    };
     let later = &moment.segments[moment.index + 1..];
+    let gains_seventh = |s: &KeySegment| {
+        let chord = s.heard.chord;
+        chord.root == dominant_of(old)
+            && chord.quality == Quality::DominantSeventh
+            && !is_in_next_group(moment.slices, arrival, s)
+    };
+    let named_in_old = KeySegment { function: Function::diatonic(old), ..*arrival };
+    let goes_on =
+        || later.iter().any(gains_seventh) || continuation(moment, (&named_in_old, false), later).is_err();
     let is_named_after_its_triad = key.tonic == new.tonic && key.mode == Mode::Major;
-    (is_named_after_its_triad && is_goal && !later.iter().any(goes_on)).then_some(key)
+    (is_named_after_its_triad && is_goal && !goes_on()).then_some(key)
 }
 
 /// Returns the root-position tonic triad that follows the arrival within what is heard, when the arrival
 /// brings the tonic in the bass under other tones that resolve to it there.
 fn suspended_resolution<'a>(moment: &Moment<'a>, arrival: &KeySegment, key: Key) -> Option<&'a KeySegment> {
     let resolution = moment.segments.get(moment.index + 1)?;
-    let is_suspended = arrival.heard.bass_tpc() == key.tonic && !is_root_triad(arrival, key.tonic);
+    // The cadence arrives with the tonic's bass, so a later note over a bass that sounds already brings none.
+    let arrives = Slice::bass(&moment.slices[arrival.heard.start as usize]).is_some_and(|bass| bass.attacked);
+    let is_suspended = arrives && arrival.heard.bass_tpc() == key.tonic && !is_root_triad(arrival, key.tonic);
     (is_suspended && resolution.function.key == key && is_root_triad(resolution, key.tonic))
         .then_some(resolution)
 }

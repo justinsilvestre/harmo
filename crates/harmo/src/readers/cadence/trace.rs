@@ -3,6 +3,7 @@
 use super::CadenceKind;
 use super::chords::{begins_alone, closing_soprano, is_perfect};
 use super::detector::LONE_BEGINNING;
+use super::half::is_in_next_group;
 use super::judgment::{Judgment, Role};
 use super::meter::{ArrivalMeter, STRONG_BEAT, authentic_meter, dominant_level, level};
 use super::repeats::{bars_between, first_endings, is_replaced, replaced_by};
@@ -130,6 +131,10 @@ fn half(judgment: &Judgment, slices: &[Slice], how: &str) -> Vec<Finding> {
     };
     let begun = if begins_alone(slices, arrival, beginning) {
         finding(LONE_ARRIVAL.id, format!("{}, after the dominant: {LONE_BEGINNING}", describe(beginning)))
+    } else if is_in_next_group(slices, arrival, beginning) {
+        let begun =
+            format!("{}, after the dominant, belongs to a new group heard to begin", describe(beginning));
+        finding(HALF_ARRIVAL.id, begun)
     } else {
         let restated =
             format!("{}, after the dominant, restates music that began a phrase", describe(beginning));
@@ -146,7 +151,7 @@ fn half(judgment: &Judgment, slices: &[Slice], how: &str) -> Vec<Finding> {
 }
 
 fn melodic_closure(judgment: &Judgment, slices: &[Slice]) -> String {
-    let closing = judgment.chord(Role::Resolution).unwrap_or(judgment.arrival());
+    let closing = &judgment.closing(slices);
     let top = closing_soprano(slices, closing, judgment.key).map_or("none".into(), tpc_name);
     if is_perfect(slices, closing, judgment.key) {
         format!("soprano {top}, the tonic: perfect")

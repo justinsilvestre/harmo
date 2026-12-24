@@ -1,18 +1,20 @@
-//! What the hypotheses whose readings are offered at each moment hear there: the cadence that arrives at the
-//! moment in each one's reading, and whether its division into phrases ends a phrase there.
+//! What the readings offered at each moment hear there: the cadence that arrives at the moment in each, and whether its
+//! division into phrases ends a phrase there.
 //!
-//! Each reading offered at a moment comes from the first hypothesis holding it (see `offered::holders`). That
-//! hypothesis's reading has its own cadences, found by the cadence detector on its segments as heard by then,
-//! and its own phrase endings, found by the conditions of `readers::phrase::conditions`.
+//! Each reading offered at a moment comes from the first hypothesis holding it (see `offered::holders`), which stores the
+//! music up to the moment. The cadence detector reads its segments, and after them how the music goes on by the report
+//! point (`ways_on`). Its phrase endings are found by the conditions of `readers::phrase::conditions`.
 
-use crate::engine::model::KeyHypothesisId;
+use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::offered_holders;
+use crate::offers::offered::ways_on::ways_on;
 use crate::readers::cadence::Cadence;
+use crate::readers::cadence::detector::may_complete;
 use crate::readers::cadence::judgment::Judgment;
-use crate::readers::cadence::reader::judgments_heard;
+use crate::readers::cadence::reader::judgments_along;
 use crate::readers::phrase::conditions::{HeardCadence, ends_at_cadence, ends_phrase_now, heard_cadences};
 use crate::theory::label::Label;
 
@@ -58,39 +60,68 @@ fn hear_moment(heard: &Heard, config: &OfferConfig) -> Vec<OfferedHearing> {
         return vec![];
     };
     let holders = offered_holders(heard, &pool, config);
-    let lag = config.offer_lag;
-    let judged = |judgment: &&Judgment| {
-        heard.is_over() || heard.end() > heard.slices()[judgment.cadence().slice].start + lag + 1e-6
-    };
-    let hearings: Vec<(OfferedHearing, Vec<HeardCadence>)> = holders
-        .into_iter()
-        .map(|(hypothesis, label)| {
-            let judgments = judgments_heard(heard, hypothesis, lag);
-            let judgments: Vec<&Judgment> = judgments.iter().filter(judged).collect();
-            let cadences: Vec<Cadence> = judgments.iter().map(|j| j.cadence()).collect();
-            let cadence = cadences.iter().find(|c| c.slice == heard.now()).copied();
-            let alternatives = judgments
-                .iter()
-                .flat_map(|j| j.alternatives.iter().map(Judgment::cadence))
-                .filter(|c| c.slice == heard.now())
-                .collect();
-            let hearing =
-                OfferedHearing { hypothesis, label, cadence, alternatives, ends_phrase: false, cadences };
-            (hearing, judgments.iter().flat_map(|j| heard_cadences(j)).collect::<Vec<_>>())
-        })
-        .collect();
     let _unscored = crate::engine::unscored::forbid(true);
-    hearings.into_iter().map(|(hearing, cadences)| by_conditions(heard, hearing, &cadences)).collect()
+    holders.into_iter().map(|holder| hear_reading(heard, &pool, holder, config)).collect()
 }
 
-/// Marks whether the reading of a hearing ends a phrase at the moment, by the conditions alone, and keeps each half
-/// cadence heard in place of an authentic cadence only where it ends a phrase.
-fn by_conditions(heard: &Heard, hearing: OfferedHearing, cadences: &[HeardCadence]) -> OfferedHearing {
-    let ends_phrase = ends_phrase_now(heard, hearing.hypothesis, cadences);
-    let is_heard = |alternative: &Cadence| {
-        let mut heard_as = cadences.iter().filter(|c| c.tonic.is_some() && c.cadence == *alternative);
-        heard_as.any(|c| ends_at_cadence(heard, c))
+/// Returns what the reading `label`, offered from `hypothesis`, hears at the moment.
+fn hear_reading(
+    heard: &Heard,
+    pool: &OfferPool,
+    (hypothesis, label): (KeyHypothesisId, Label),
+    config: &OfferConfig,
+) -> OfferedHearing {
+    let (slices, now, lag) = (heard.slices(), heard.now(), config.offer_lag);
+    let is_judged = |slice: usize| heard.is_over() || heard.end() > slices[slice].start + lag + 1e-6;
+    let segments: Vec<KeySegment> =
+        heard.segments_of(hypothesis).iter().map(|s| heard.segment(s.hypothesis)).collect();
+    let (last, before) = segments.split_last().expect("a hypothesis covers the moment");
+    let opens = last.heard.start as usize == now;
+    let ways = match opens && is_judged(now) && may_complete(before.last(), last) {
+        true => ways_on((heard, pool, config), (hypothesis, before.last()), lag),
+        false => vec![vec![*last]],
     };
-    let alternatives = hearing.alternatives.iter().filter(|a| is_heard(a)).copied().collect();
-    OfferedHearing { ends_phrase, alternatives, ..hearing }
+    let along = judgments_along(before, &ways, slices, lag);
+    let arriving = arriving_now(heard, &along);
+    let earlier = along[0].iter().flat_map(heard_cadences).filter(|c| c.cadence.slice < now);
+    let heard_so_far: Vec<HeardCadence> =
+        earlier.filter(|c| is_judged(c.cadence.slice)).chain(arriving.iter().copied()).collect();
+    let mut arriving = arriving.iter().map(|c| c.cadence);
+    OfferedHearing {
+        hypothesis,
+        label,
+        cadence: arriving.next(),
+        alternatives: arriving.collect(),
+        ends_phrase: ends_phrase_now(heard, hypothesis, &heard_so_far),
+        cadences: heard_so_far.iter().filter(|c| c.tonic.is_none()).map(|c| c.cadence).collect(),
+    }
+}
+
+/// Returns the cadences that a reading hears arriving at the moment, given its judgments along each of its ways on. A
+/// half cadence heard in place of an authentic one counts only where it ends a phrase.
+///
+/// A cadence stands where one way on lets it be heard, since each goes through readings that the notes bear out, but a
+/// cadence on a dominant only where every one does: one that goes on to the tonic, with the notes stating it, shows every
+/// listener that the dominant was penultimate.
+fn arriving_now(heard: &Heard, along: &[Vec<Judgment>]) -> Vec<HeardCadence> {
+    let arriving = |judgments: &Vec<Judgment>| -> Vec<(HeardCadence, bool)> {
+        let of_judgment = |judgment: &Judgment| {
+            let is_on_dominant = judgment.arrives_on_dominant();
+            let each = heard_cadences(judgment).map(move |c| (c, is_on_dominant || c.tonic.is_some()));
+            each.collect::<Vec<_>>()
+        };
+        let each = judgments.iter().flat_map(of_judgment).filter(|(c, _)| c.cadence.slice == heard.now());
+        each.filter(|(c, _)| c.tonic.is_none() || ends_at_cadence(heard, c)).collect()
+    };
+    let along: Vec<Vec<(HeardCadence, bool)>> = along.iter().map(arriving).collect();
+    let is_in_every =
+        |cadence: Cadence| along.iter().all(|way| way.iter().any(|(c, _)| c.cadence == cadence));
+    let mut found: Vec<HeardCadence> = Vec::new();
+    for &(cadence, is_on_dominant) in along.iter().flatten() {
+        let is_new = !found.iter().any(|c| c.cadence == cadence.cadence);
+        if is_new && (!is_on_dominant || is_in_every(cadence.cadence)) {
+            found.push(cadence);
+        }
+    }
+    found
 }

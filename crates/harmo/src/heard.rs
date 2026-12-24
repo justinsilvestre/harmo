@@ -70,6 +70,11 @@ impl<'a> Heard<'a> {
         Heard { bars: &[], ..Heard::through(self.analysis, self.searched, self.now, last) }
     }
 
+    /// Returns what has been heard by the same time, at the moment of slice `at`, which must have been heard.
+    pub fn moved_to(&self, at: usize) -> Heard<'a> {
+        Heard { now: self.checked(at), ..*self }
+    }
+
     /// Returns what has been heard once the piece is over, for what each hypothesis settles for good when it is stored.
     pub fn to_the_end(&self) -> Heard<'a> {
         let last = self.searched.len() - 1;

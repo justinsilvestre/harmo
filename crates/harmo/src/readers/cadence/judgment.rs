@@ -1,7 +1,8 @@
 //! The detector's judgment that a segment completes a cadence, with the segments it read to decide.
 
 use super::{Cadence, CadenceKind};
-use crate::engine::model::KeySegment;
+use crate::engine::model::{ChordSegment, KeySegment};
+use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 use serde::Serialize;
 
@@ -40,8 +41,8 @@ pub enum Role {
     Arrival,
     /// The root-position tonic triad to which tones held over the arrival's tonic bass resolve.
     Resolution,
-    /// The chord after a half cadence's dominant that begins the next phrase: a tonic on which earlier music
-    /// returns, or a tonic or submediant heard only as a single voice.
+    /// The chord after a half cadence's dominant that begins the next phrase: a tonic or submediant at which a new
+    /// group is heard to begin or that is heard only as a single voice, or a tonic on which earlier music returns.
     Beginning,
 }
 
@@ -62,6 +63,25 @@ impl Judgment {
     /// Returns the segment that plays `role`, if the judgment read one.
     pub fn chord(&self, role: Role) -> Option<&KeySegment> {
         self.chords.iter().find(|chord| chord.role == role).map(|chord| &chord.segment)
+    }
+
+    /// Returns the segment over which the melody closes: the arrival, or for a suspended one the tonic triad to which it
+    /// resolves, heard from the arrival on, since the melody may reach a note of the triad before the other voices do.
+    pub fn closing(&self, slices: &[Slice]) -> KeySegment {
+        let arrival = *self.arrival();
+        let Some(resolution) = self.chord(Role::Resolution) else { return arrival };
+        let onset = |segment: &KeySegment| slices[segment.heard.start as usize].start;
+        let duration = onset(resolution) + resolution.heard.duration - onset(&arrival);
+        let heard = ChordSegment { start: arrival.heard.start, duration, ..resolution.heard };
+        KeySegment { heard, ..*resolution }
+    }
+
+    /// Returns whether the final chord of the cadence is itself a dominant, whose tonic may be yet to come: that of a half
+    /// cadence, or of the authentic cadence that the same arrival makes in the dominant's own key. What follows may show
+    /// it to be penultimate.
+    pub fn arrives_on_dominant(&self) -> bool {
+        let is_applied = |dominant: &KeySegment| dominant.function.tonicized.is_some();
+        self.kind == CadenceKind::Half || self.chord(Role::Dominant).is_some_and(is_applied)
     }
 
     pub fn cadence(&self) -> Cadence {

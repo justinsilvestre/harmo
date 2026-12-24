@@ -177,7 +177,57 @@ fn a_dominant_doubled_in_octaves_may_be_a_half_cadence() {
 #[test]
 fn a_dominant_that_resolves_within_the_lag_is_no_half_cadence() {
     let segments = [ii6(), segment(1, "G", Quality::Major, "G"), segment(2, "C", Quality::Major, "C")];
-    assert_eq!(detect_at(&segments, 1, &[2, 4, 4], "D"), None);
+    assert_eq!(detect_at(&segments, 1, &[2, 4, 4], "E"), None);
+}
+
+#[test]
+fn a_dominant_stands_where_the_notes_do_not_state_the_tonic_after_it() {
+    let segments = [ii6(), segment(1, "G", Quality::Major, "G"), segment(2, "C", Quality::Major, "C")];
+    assert_eq!(detect_at(&segments, 1, &[2, 4, 4], "D"), Some(CadenceKind::Half));
+}
+
+#[test]
+fn a_seventh_added_after_the_dominant_arrives_leaves_the_half_cadence() {
+    let segments =
+        [ii6(), segment(1, "G", Quality::Major, "G"), segment(2, "G", Quality::DominantSeventh, "G")];
+    assert_eq!(detect_at(&segments, 1, &[2, 4, 2], "D"), Some(CadenceKind::Half));
+}
+
+#[test]
+fn a_seventh_added_before_the_tonic_does_not_keep_the_half_cadence() {
+    let segments = [
+        ii6(),
+        segment(1, "G", Quality::Major, "G"),
+        segment(2, "G", Quality::DominantSeventh, "G"),
+        segment(3, "C", Quality::Major, "C"),
+    ];
+    assert_eq!(detect_at(&segments, 1, &[2, 4, 2, 4], "E"), None);
+}
+
+#[test]
+fn a_dominant_that_goes_elsewhere_before_the_tonic_is_a_half_cadence() {
+    let segments = [
+        ii6(),
+        segment(1, "G", Quality::Major, "G"),
+        segment(2, "F", Quality::Major, "A"),
+        segment(3, "C", Quality::Major, "C"),
+    ];
+    assert_eq!(detect_at(&segments, 1, &[2, 4, 2, 4], "E"), Some(CadenceKind::Half));
+}
+
+#[test]
+fn a_dominant_under_a_fermata_before_its_tonic_is_a_half_cadence() {
+    let segments = [ii6(), segment(1, "G", Quality::Major, "G"), segment(2, "C", Quality::Major, "C")];
+    let mut slices = slices(&[2, 4, 4], "E");
+    slices[2].phrase = 1;
+    let judgment = detect(&Moment {
+        segments: &segments,
+        index: 1,
+        slices: &slices,
+        heard_until: f64::INFINITY,
+        endings: &[],
+    });
+    assert_eq!(judgment.map(|judgment| judgment.kind), Some(CadenceKind::Half));
 }
 
 #[test]
@@ -190,7 +240,7 @@ fn a_dominant_whose_tonic_arrives_on_a_weaker_beat_is_a_half_cadence() {
 fn a_neighboring_dominant_between_tonics_is_no_half_cadence() {
     let tonic = |start| segment(start, "C", Quality::Major, "C");
     let segments = [tonic(0), segment(1, "G", Quality::Major, "G"), tonic(2)];
-    assert_eq!(detect_at(&segments, 1, &[2, 4, 2], "D"), None);
+    assert_eq!(detect_at(&segments, 1, &[2, 4, 2], "E"), None);
 }
 
 #[test]
@@ -334,6 +384,7 @@ fn arrival_in_g(next: &[KeySegment], quality: Quality) -> Option<Judgment> {
         [&[segment(0, "A", Quality::Minor, "A"), KeySegment { function, ..applied }, arrival], next].concat();
     let mut slices = slices(&[4; 4], "B");
     slices[1].notes = with_dominant_sounding(&[1, 4], &[("D", 38), ("F#", 66)])[1].notes.clone();
+    slices[3].notes = with_dominant_sounding(&[1, 4], &[("C", 48), ("E", 76)])[1].notes.clone();
     detect(&Moment { segments: &segments, index: 2, slices: &slices, heard_until: 4.0, endings: &[] })
 }
 
@@ -451,7 +502,10 @@ fn a_rejected_arrival_names_the_rule_that_rejected_it() {
 #[test]
 fn a_dominant_that_resolves_is_rejected_by_the_half_arrival() {
     let segments = [ii6(), segment(1, "G", Quality::Major, "G"), segment(2, "C", Quality::Major, "C")];
-    assert_eq!(judge_at(&segments, 1, &[2, 4, 4]).unwrap_err().rule, "cadence.half_arrival");
+    let slices = slices(&[2, 4, 4], "E");
+    let moment =
+        Moment { segments: &segments, index: 1, slices: &slices, heard_until: f64::INFINITY, endings: &[] };
+    assert_eq!(judge(&moment).unwrap_err().rule, "cadence.half_arrival");
 }
 
 #[test]

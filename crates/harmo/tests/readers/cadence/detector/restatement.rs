@@ -55,12 +55,14 @@ fn slices(last: [i32; 4]) -> Vec<Slice> {
         melody: false,
         onset_level: 2,
     };
+    // The tonic's third, held under the melody, so that the notes state the tonic wherever it is heard.
+    let third = |midi: i32| SliceNote { tpc: tpc("E"), attacked: false, ..note(midi) };
     let slice = |index: usize| {
         let melody = bars[index / 4][index % 4];
         Slice {
             start: index as f64,
             duration: 1.0,
-            notes: vec![note(melody - 19), note(melody)],
+            notes: vec![note(melody - 19), third(melody - 5), note(melody)],
             measure: index / 4,
             metric_level: level(index % 4),
             phrase: 0,

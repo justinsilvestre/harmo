@@ -31,7 +31,7 @@ pub(super) fn stands_on_dominant(moment: &Moment, last: usize, key: Key) -> bool
 /// Returns whether the segment prolongs the dominant of `key`: the dominant triad or seventh chord in any
 /// position, or any chord of the key over the dominant in the bass, such as its six-four or a neighbor
 /// above a dominant pedal.
-pub(super) fn prolongs_dominant(segment: &KeySegment, key: Key) -> bool {
+pub(crate) fn prolongs_dominant(segment: &KeySegment, key: Key) -> bool {
     let chord = segment.heard.chord;
     let is_dominant_harmony = segment.function.tonicized.is_none()
         && chord.root == dominant(key)

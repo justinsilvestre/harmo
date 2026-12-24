@@ -4,6 +4,7 @@
 use crate::engine::bass::Bass;
 use crate::engine::model::{ChordSegment, KeySegment};
 use crate::pitch::Tpc;
+use crate::rules::chord::sounding::holds_every_note;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Degree, Key};
@@ -68,7 +69,7 @@ pub(super) fn slices_in<'a>(segment: &KeySegment, slices: &'a [Slice]) -> &'a [S
 }
 
 /// Returns whether the segment is a major or minor triad on `root`, in root position.
-pub(super) fn is_root_triad(segment: &KeySegment, root: Tpc) -> bool {
+pub(crate) fn is_root_triad(segment: &KeySegment, root: Tpc) -> bool {
     let chord = segment.heard.chord;
     chord.root == root
         && matches!(chord.quality, Quality::Major | Quality::Minor)
@@ -112,11 +113,15 @@ pub(super) fn closing_soprano(slices: &[Slice], arrival: &KeySegment, key: Key) 
     let voice: fn(&Slice) -> Option<Tpc> = if enters_late { melody } else { soprano };
     let mut line = window().filter_map(voice);
     let first = line.next()?;
-    let triad = [1, 3, 5].map(|number| key.tpc_of(Degree { number, alteration: 0 }));
-    if triad.contains(&first) {
+    // The tonic triad as it sounds, which in a major key may be minor.
+    let is_member = |tpc: &Tpc| match arrival.heard.chord.root == key.tonic {
+        true => arrival.heard.chord.member_index_enharmonic(*tpc).is_some_and(|member| member < 3),
+        false => [1, 3, 5].iter().any(|&number| *tpc == key.tpc_of(Degree { number, alteration: 0 })),
+    };
+    if is_member(&first) {
         return Some(first);
     }
-    line.find(|tpc| triad.contains(tpc)).or(Some(first))
+    line.find(is_member).or(Some(first))
 }
 
 /// Returns the top note of a chord broken upward from its bass: at least three of the chord's notes, struck one at a
@@ -149,6 +154,19 @@ pub(super) fn is_single_voice(slices: &[Slice], segment: &KeySegment) -> bool {
     slices[onset..].iter().take_while(|s| s.start < end - 1e-6).all(|s| s.notes.len() <= 1)
 }
 
+/// Returns whether the notes state the triad over its root: its root is the lowest note as it opens, and by as far as the
+/// listener hears ahead its third sounds in it with no note outside it, as where a suspension has resolved or a chord is
+/// broken from its bass.
+pub(super) fn is_stated_over_root(slices: &[Slice], segment: &KeySegment) -> bool {
+    let chord = segment.heard.chord;
+    let sounding = slices_in(segment, slices);
+    let end = sounding[0].start + HEARD_AHEAD;
+    let is_third = |note: &SliceNote| chord.member_index_enharmonic(note.tpc) == Some(1);
+    let states = |slice: &Slice| holds_every_note(&slice.notes, chord) && slice.notes.iter().any(is_third);
+    Slice::bass(&sounding[0]).is_some_and(|bass| bass.tpc == chord.root)
+        && sounding.iter().take_while(|slice| slice.start < end - 1e-6).any(states)
+}
+
 /// Returns whether a chord that follows a dominant triad sounds only as a single voice, so that it begins
 /// the next group rather than completing a cadence (`cadence.lone_arrival`).
 pub(super) fn begins_alone(slices: &[Slice], dominant: &KeySegment, arrival: &KeySegment) -> bool {
@@ -160,10 +178,10 @@ pub(super) fn soprano(slice: &Slice) -> Option<Tpc> {
     slice.notes.iter().max_by_key(|note| note.midi).map(|note| note.tpc)
 }
 
-pub(super) fn dominant(key: Key) -> Tpc {
+pub(crate) fn dominant(key: Key) -> Tpc {
     key.tonic + 1
 }
 
-pub(super) fn submediant(key: Key) -> Tpc {
+pub(crate) fn submediant(key: Key) -> Tpc {
     key.tpc_of(Degree { number: 6, alteration: 0 })
 }
