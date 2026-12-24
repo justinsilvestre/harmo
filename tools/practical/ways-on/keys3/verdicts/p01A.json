@@ -1,0 +1,128 @@
+[
+ {
+  "name": "J001",
+  "verdict": "doubtful",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The F# major chord with A#3 closes a phrase after F#7-Bm, clashing with A; A major chords at 27 and 32 frame it, but the A#s and the turn to E major afterwards make V/ii in A a strain."
+ },
+ {
+  "name": "J002",
+  "verdict": "doubtful",
+  "relation": "relative key; key reached after the moment",
+  "confidence": "medium",
+  "reason": "The D minor chord is the goal of a full cadence with C#4 and G4 over A and is held as a phrase ending; F major emerges only in the next phrase, towards C4-F4-A4 at 27 and the C7 at 29."
+ },
+ {
+  "name": "J003",
+  "verdict": "wrong",
+  "relation": "mediant key reached after the moment",
+  "confidence": "medium",
+  "reason": "Bb over F follows F7 with Eb and is followed by D7 to Eb, all within Bb; the A7 to D minor arrives only at 118-119, and the moment takes no part in it."
+ },
+ {
+  "name": "J004",
+  "verdict": "wrong",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "The G4 belongs to a C7 with E3 and E5 that resolves to F minor and returns with E natural; there is no Eb, Eb7 or Ab arrival."
+ },
+ {
+  "name": "J005",
+  "verdict": "plausible",
+  "relation": "dominant key; key reached after the moment",
+  "confidence": "high",
+  "reason": "The D chord has C#3 passing in the bass, and the music moves through B minor to A and D at 17-18 with C# throughout, so the moment fits D as tonic."
+ },
+ {
+  "name": "J006",
+  "verdict": "wrong",
+  "relation": "subdominant key; home key of which the experts' key is the dominant",
+  "confidence": "medium",
+  "reason": "C#3 is the tonic of repeated G#7-C# cadences with B# on both sides of the moment; B natural enters only at 141 and leads to F# minor with A natural, not F# major."
+ },
+ {
+  "name": "J007",
+  "verdict": "plausible",
+  "relation": "key a whole step below, reached after the moment",
+  "confidence": "high",
+  "reason": "The repeated Eb minor chord turns through C-Eb-Gb-Bb at 221.5 into a sustained Db major at 222, so in retrospect it is heard as ii of Db."
+ },
+ {
+  "name": "J008",
+  "verdict": "wrong",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "C#-E-B-A-G over A is a dominant seventh resolving to D at 733; the B minor chord at 734.5 is a passing vi without any A#, and the phrase cadences in D."
+ },
+ {
+  "name": "J009",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "high",
+  "reason": "The D chord with B4 and C#3 in the bass passes straight down to B2 and A#2, with a B minor chord at 16 and an F# cadence after it; B minor also preceded it."
+ },
+ {
+  "name": "J010",
+  "verdict": "plausible",
+  "relation": "key tonicized by the chord",
+  "confidence": "high",
+  "reason": "E7 with D5 and G#5 resolves to A at 235-236, and the music goes on with D and G naturals and E7 to A at 243.5, so A is a tonic here."
+ },
+ {
+  "name": "J011",
+  "verdict": "wrong",
+  "relation": "dominant key",
+  "confidence": "high",
+  "reason": "B3 is only a chromatic lower neighbour to C4 within a C chord moving to F; Bb surrounds it at 76.67 and 80, and the line settles in F."
+ },
+ {
+  "name": "J012",
+  "verdict": "doubtful",
+  "relation": "dominant key; key reached after the moment",
+  "confidence": "medium",
+  "reason": "The A major chord with C#3 leads to D minor as a dominant, clashing with A minor's C; A minor appears only from 35, after a C major cadence, so V/iv in A minor is a strain."
+ },
+ {
+  "name": "J013",
+  "verdict": "plausible",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "The Eb chord can be heard as III of C minor: the bass Eb moves through F7 over Eb to D with B natural, Ab and F at 60-63, the dominant harmony of C minor, though Bb7-Eb makes Eb the nearer key."
+ },
+ {
+  "name": "J014",
+  "verdict": "doubtful",
+  "relation": "dominant key; key just left",
+  "confidence": "medium",
+  "reason": "E minor could be ii of D just after the D cadence at 23, but the G chord precedes it and C naturals follow at once from 25.5 on, placing it in G."
+ },
+ {
+  "name": "J015",
+  "verdict": "plausible",
+  "relation": "submediant major key reached directly from the moment",
+  "confidence": "high",
+  "reason": "The A minor chord over C3 steps directly to B7 with D#4 and then a cadence on E major at 56, so it is heard as a borrowed iv6 in E."
+ },
+ {
+  "name": "J016",
+  "verdict": "doubtful",
+  "relation": "mediant minor key; key just left",
+  "confidence": "medium",
+  "reason": "Ab over C could be VI6 after the C minor cadence at 46-47, but Db and Eb7 have just made Ab a local tonic and the music goes on to Bb and Eb without a return to C minor."
+ },
+ {
+  "name": "J017",
+  "verdict": "doubtful",
+  "relation": "relative key",
+  "confidence": "medium",
+  "reason": "A2 with E and G suggests A minor's tonic, but it follows two bars of C major and moves by B2 and B7 to E minor, with G naturals and no G# dominant to support A minor."
+ },
+ {
+  "name": "J018",
+  "verdict": "plausible",
+  "relation": "dominant minor key; key reached after the moment",
+  "confidence": "high",
+  "reason": "The A# major chord over C## acts as V/V, moving through the F## chord and D# at 114 to G# minor at 115, so it takes part in the turn to G# minor."
+ }
+]

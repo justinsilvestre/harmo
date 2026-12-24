@@ -1,0 +1,156 @@
+[
+ {
+  "name": "S001",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F#2 F#3 D4 with E5 passing between D5 and F#5; there is no A or C# for a iii7, and the held D4 makes it tonic in first inversion."
+ },
+ {
+  "name": "S002",
+  "verdict": "another hearing",
+  "difference": "passing chord not labelled, dominant prolonged",
+  "confidence": "medium",
+  "reason": "E-G-B-D lasts one eighth on the way D-E-F# in the bass, between D-F#-C and F#-A-C before G, so it can be heard as passing within V7 or as its own vi7."
+ },
+ {
+  "name": "S003",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "Only G and Bb sound, just after a B-flat minor chord with Db; G is a passing bass note in Bb-Ab-G-F-Eb heading to E-flat, and nothing supports a G minor supertonic in F minor."
+ },
+ {
+  "name": "S004",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "G#-C#-E follows a long A major tonic, so it is heard first as iii in A; the F## and D# that follow turn it into iv of G# minor. It is a pivot that either key can claim."
+ },
+ {
+  "name": "S005",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A-C-E sits among D minor and G minor chords centred on D and moves to Bb like v-VI in D; the F# that might point to G comes only at the very end."
+ },
+ {
+  "name": "S006",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Db-F-Ab comes after a passage in C with only one F minor chord, reached by its own dominant, and leads on to Gb; it is VI of F minor or the flat second degree of C equally well."
+ },
+ {
+  "name": "S007",
+  "verdict": "wrong",
+  "difference": "neighbour note taken as chord root",
+  "confidence": "high",
+  "reason": "Bb4/Bb5 is a sixteenth-note neighbour between A and A over a repeated F-A-D; the harmony stays D minor in first inversion."
+ },
+ {
+  "name": "S008",
+  "verdict": "wrong",
+  "difference": "non-chord note taken as chord root",
+  "confidence": "high",
+  "reason": "C#4 is a brief accented neighbour resolving to D4 over G#-E-B, inside a bar of E7; there is no iii7."
+ },
+ {
+  "name": "S009",
+  "verdict": "less usual",
+  "difference": "passing dominant not labelled, tonic prolonged",
+  "confidence": "medium",
+  "reason": "D-G-F-B is a complete V43 struck in all voices between I6 and I; it can be subsumed in a prolonged tonic, but the usual practice is to label it."
+ },
+ {
+  "name": "S010",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "The broken-chord left hand has Bb2 as its lowest note on the beats throughout the bar; F3 is just an inner note of the figure."
+ },
+ {
+  "name": "S011",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "The bar's bass is F#3 on the downbeat, with A3 and D4 as accompaniment figures above it, so the chord is in first inversion."
+ },
+ {
+  "name": "S012",
+  "verdict": "less usual",
+  "difference": "another chord, suspension and neighbour taken as chord notes",
+  "confidence": "medium",
+  "reason": "D-F-C with Ab3 matches the notes for an instant, but the bass starts on G3, Ab is a running ornament, and C5 is a suspension resolving to B4 over V7."
+ },
+ {
+  "name": "S013",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A-D-F follows G minor, but it acts as a cadential six-four resolving through A-E-C# to D, which makes D the key."
+ },
+ {
+  "name": "S014",
+  "verdict": "another hearing",
+  "difference": "same chord, another key and function",
+  "confidence": "medium",
+  "reason": "G-D-F with B natural following comes out of D minor and goes to F#, C# and D, never to C, so IV7 in D fits at least as well as V7/V in F."
+ },
+ {
+  "name": "S015",
+  "verdict": "wrong",
+  "difference": "another chord, another key",
+  "confidence": "high",
+  "reason": "D-F-A sounds as the resolution of A7 in D minor; the E and G# of an E chord arrive only afterwards."
+ },
+ {
+  "name": "S016",
+  "verdict": "wrong",
+  "difference": "passing note taken as chord root",
+  "confidence": "high",
+  "reason": "C6 is a chromatic passing note in Bb-C-C#-D over held Eb3-G3; the harmony is E-flat major."
+ },
+ {
+  "name": "S017",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "C-Eb-G directly follows a cadence on G minor, so iv in G is natural; the F major chord after it equally supports ii in B-flat."
+ },
+ {
+  "name": "S018",
+  "verdict": "another hearing",
+  "difference": "another chord, change of harmony labelled",
+  "confidence": "medium",
+  "reason": "At the moment only Bb and D sound, and F joins at 34 with no more G, leading to F major; it can be B-flat major already, or still the G minor of the preceding beat."
+ },
+ {
+  "name": "S019",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "F-A-D belongs to a chain of descending sixth chords that starts from A minor and ends with D minor harmony, E major and A minor, so iv6 in A is as good as ii6 in C."
+ },
+ {
+  "name": "S020",
+  "verdict": "less usual",
+  "difference": "passing chord not labelled, tonic prolonged",
+  "confidence": "medium",
+  "reason": "A-C-F#-A is a complete viio6 passing between i6 and i; no G or Bb sounds, so the usual label is the leading-note chord rather than a prolonged i6."
+ },
+ {
+  "name": "S021",
+  "verdict": "less usual",
+  "difference": "neighbouring dominant not labelled, tonic prolonged",
+  "confidence": "medium",
+  "reason": "A-F-Eb-C fills a whole beat as V65 and resolves to Bb; hearing just a prolonged tonic is possible, but usual practice labels the dominant."
+ },
+ {
+  "name": "S022",
+  "verdict": "another hearing",
+  "difference": "neighbour chord not labelled, tonic prolonged",
+  "confidence": "medium",
+  "reason": "C and Eb are neighbours to Bb and D above a held G3 between two i6 chords, lasting half a beat; the added F# also permits viio43, so both levels of labelling are fair."
+ }
+]
