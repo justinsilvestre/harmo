@@ -1,7 +1,7 @@
 //! The practical verdict on a label's key where no relation on the whole label makes it right or written
 //! differently.
 
-use crate::equivalence::detail::{JudgedReading, is_tonicized_near};
+use crate::equivalence::detail::{JudgedReading, is_tonicized_around};
 use crate::equivalence::{Credit, ExpertView};
 use crate::practical::{Category, Kind, Nature};
 use harmo::pitch::pitch_class;
@@ -23,10 +23,17 @@ pub enum KeyVerdict {
     /// "open to differing interpretations" (Kostka, Payne and Almén 2023, p. 304), among the chords diatonic in
     /// both keys (Burstein and Straus 2016, p. 371).
     Placement,
-    /// Within the reach, the expert applies a chord to the tonic of the label's key,
-    /// or the reading applies one to the tonic of the expert's key, or a relation on the whole label counts the
-    /// two keys as a tonicization and a modulation: one tonicizes where the other modulates, which is not clearly
-    /// defined (Kostka, Payne and Almén 2023, pp. 298, 312).
+    /// One tonicizes where the other modulates, which is not clearly defined: "You could analyze this passage as
+    /// tonicizing C or as modulating to C major" (Kostka, Payne and Almén 2023, pp. 298–299, 312). Both hear one passage,
+    /// which the moment lies in, and one main key around it. So either:
+    /// - the expert tonicizes the label's key in a passage that the moment lies in: within the reach the expert applies a
+    ///   chord to its tonic, with only chords common to both keys up to it (`is_tonicized_around`);
+    /// - or the reading tonicizes the expert's key where the expert modulates to it (`is_tonicized_by`): it applies a
+    ///   chord to the expert's tonic within the reach and within the expert's own key area, its key is the main key from
+    ///   the expert's view as well, held by the expert within the reach, and no authentic cadence there confirms the
+    ///   expert's key, since "a change of key is regarded as a tonicization if it is brief ... and not confirmed with a
+    ///   cadence" (Burstein and Straus 2016, p. 374; Caplin 2024, pp. 588, 591);
+    /// - or a relation on the whole label counts the two keys as a tonicization and a modulation.
     Tonicization,
     /// The relative key of the expert's, where the expert's labels within the reach hold an authentic cadence in
     /// it, the dominant followed by the tonic, and none in the expert's key. Relative keys share their signature (Kostka, Payne and Almén 2023,
@@ -94,10 +101,6 @@ pub fn key_verdict(view: &ExpertView, reading: &JudgedReading, frame: usize, rel
 ///   from it, since mixture borrows chords from the parallel minor into a major key (Kostka, Payne and Almén 2023,
 ///   p. 357), the tendency of p. 362 concerns such borrowed chords, and a passage stays mainly in its own mode
 ///   (p. 381).
-/// - A key whose reading only tonicizes the expert's key counts as a tonicization only where the expert's labels
-///   within the reach hold no authentic cadence in the expert's key: a modulation's new tonic is "confirmed as such
-///   by cadential function", and a tonicized region "does not receive cadential confirmation" (Caplin 2024, pp. 588,
-///   591); Burstein and Straus agree that a modulation is "most importantly" confirmed with a cadence (2016, p. 374).
 /// - A key offered with no reading of the moment's chord in it counts as a change of key placed at another chord, or
 ///   as a tonicization, only from the labels up to the moment.
 pub fn key_relation(
@@ -120,9 +123,8 @@ pub fn key_relation(
         credited(credit)
     } else if is_placed_elsewhere(view.labels, &label, truth.key, span) {
         KeyVerdict::Placement
-    } else if is_tonicized_near(view.labels, label.key, span)
-        || reading.tonicizes_near(truth.key, span)
-            && (judged == Judged::Whole || !has_cadence_near(view.labels, truth.key, span, true))
+    } else if is_tonicized_around(view.labels, label.key, span)
+        || is_tonicized_by(view, reading, (label.key, truth.key), span)
     {
         KeyVerdict::Tonicization
     } else if related
@@ -135,6 +137,24 @@ pub fn key_relation(
     } else {
         KeyVerdict::Unexplained
     }
+}
+
+/// Reports whether the reading tonicizes the expert's key where the expert modulates to it, given the reading's key and the
+/// expert's (`KeyVerdict::Tonicization`).
+fn is_tonicized_by(
+    view: &ExpertView,
+    reading: &JudgedReading,
+    (home, key): (Key, Key),
+    span: (usize, usize, usize),
+) -> bool {
+    let (frame, before, after) = span;
+    let near = frame.saturating_sub(before)..(frame + after + 1).min(view.labels.len());
+    let is_held = view.labels[near].iter().flatten().any(|label| label.key == home);
+    let Some((area, _, _)) = view.equivalents.key_changes().around(frame).filter(|_| is_held) else {
+        return false;
+    };
+    let in_area = (frame, before.min(frame - area.start), after.min(area.end - 1 - frame));
+    !has_cadence_near(view.labels, key, span, true) && reading.tonicizes_near(key, in_area)
 }
 
 /// Returns the verdict on a key that a relation on the whole label counts as the expert's or as an answer to an

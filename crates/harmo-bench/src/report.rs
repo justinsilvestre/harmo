@@ -431,8 +431,10 @@ pub fn save(record: &RunRecord, path: &Path) -> Result<(), String> {
 /// judges it within the reading of every hypothesis it is offered from, the best verdict counting, so that no order
 /// of the hypotheses held decides which reading it is judged in. Scheme 8 judges it with every way in
 /// which those hypotheses went on to the judging point: once readings were offered from the states held at the moment
-/// itself, scheme 7 drew the chord of the moment out to the judging point, with no labels after it.
-pub const VERDICT_SCHEME: f64 = 8.0;
+/// itself, scheme 7 drew the chord of the moment out to the judging point, with no labels after it. Scheme 9 counts a
+/// tonicization against a modulation only where both hear one passage within one main key, and a brief chord or a cadential
+/// six-four that a reading labels only where its root and third sound at the moment.
+pub const VERDICT_SCHEME: f64 = 9.0;
 
 pub fn load(path: &Path) -> Result<RunRecord, String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;

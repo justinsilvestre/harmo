@@ -124,7 +124,7 @@ pub fn chord_verdict(
         if place.thin {
             verdict_if(fits && place.fits_as_well(label, expert, expert_run), ChordVerdict::Implied)
         } else {
-            verdict_if(fits && place.sounds_root_and_third(label), ChordVerdict::Fit)
+            verdict_if(fits && place.sounds.have_root_and_third(label, place.frame), ChordVerdict::Fit)
         }
     }
 }
@@ -186,14 +186,6 @@ impl ChordPlace<'_> {
     fn sounds_added_sixth(&self, a: &Label, b: &Label) -> bool {
         let supertonic = if a.inversion == 1 { a } else { b };
         self.sounds.sounding[self.frame] & (1 << pitch_class(supertonic.root)) != 0
-    }
-
-    /// Reports whether the label's root and third both sound at the frame.
-    fn sounds_root_and_third(&self, label: &Label) -> bool {
-        let mut members = label.chord().members().take(2).map(pitch_class);
-        let sounding = self.sounds.sounding[self.frame];
-        let sounds = |pc: Option<u8>| pc.is_some_and(|pc| sounding & (1 << pc) != 0);
-        sounds(members.next()) && sounds(members.next())
     }
 
     /// Reports whether the notes allow the reading's choice between a triad and its seventh chord:

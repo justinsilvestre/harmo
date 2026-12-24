@@ -113,11 +113,13 @@ pub enum Credit {
     Arpeggio,
     /// Open: a brief passing or neighbour chord between two statements of another, its bass held or moving by
     /// step on either side, labelled by one reading and left inside the chord it embellishes by the other
-    /// (Burstein and Straus 2016, pp. 330–331; Temperley 2001, pp. 221–222). A brief chord lasts at most `--detail-limit` quarter notes (one by default,
+    /// (Burstein and Straus 2016, pp. 330–331; Temperley 2001, pp. 221–222). Where the reading labels it, its root and
+    /// third sound at the moment. A brief chord lasts at most `--detail-limit` quarter notes (one by default,
     /// measured on `tune`: beyond it the brief chords credited begin to fill whole bars).
     Detail,
     /// Notation: a cadential six-four, over the dominant in the bass and resolving to the dominant over the same
-    /// bass, labelled as the tonic six-four by one reading and as the dominant by the other. It "does not
+    /// bass, labelled as the tonic six-four by one reading and as the dominant by the other. Where the reading labels the
+    /// six-four, its sixth and fourth sound at the moment. It "does not
     /// represent a tonic triad", and the two labels are two symbols for it
     /// (Kostka, Payne and Almén 2023, p. 135; Caplin, Cadence, pp. 23, 59; Temperley 2001, pp. 220–221).
     SixFour,
@@ -262,6 +264,12 @@ impl FrameSounds {
                 .collect(),
             lowest_midi: frame_slices.iter().map(|s| at(s).map_or([SILENT; 12], lowest_midi)).collect(),
         }
+    }
+
+    /// Reports whether the root and the third of the label's chord both sound at the frame.
+    pub fn have_root_and_third(&self, label: &Label, frame: usize) -> bool {
+        let sounds = |member| self.sounding[frame] & (1 << pitch_class(member)) != 0;
+        label.chord().members().take(2).all(sounds)
     }
 }
 
@@ -466,7 +474,8 @@ impl ExpertView<'_> {
     }
 
     /// Reports whether the reading labels a cadential six-four at the frame
-    /// where the expert labels the dominant it resolves to, both at the frame and at the resolution.
+    /// where the expert labels the dominant it resolves to, both at the frame and at the resolution, and its sixth and
+    /// fourth sound at the frame: once they have resolved, the chord is the dominant.
     fn is_cadential_six_four(&self, reading: &JudgedReading, frame: usize) -> bool {
         let (Some(six_four), Some(resolution)) =
             (reading.label_at(frame), reading.cadential_resolution_at(frame))
@@ -476,6 +485,7 @@ impl ExpertView<'_> {
         let is_dominant =
             |at: usize| self.labels.get(at).copied().flatten().is_some_and(|l| is_dominant_of(&l, &six_four));
         self.applies(Credit::SixFour)
+            && self.sounds.have_root_and_third(&six_four, frame)
             && is_dominant(frame)
             && is_dominant(resolution)
             && is_over_dominant(&six_four, &self.sounds.lowest, frame, resolution)
@@ -483,7 +493,9 @@ impl ExpertView<'_> {
 
     /// Reports whether the reading labels a brief chord at the frame
     /// that lies inside the expert's label of the chord it embellishes,
-    /// where the notes belong to the brief chord at least as much as to the expert's.
+    /// where the notes belong to the brief chord at least as much as to the expert's, and state it at the frame: what an
+    /// analyst may label or leave out is a passing or neighbour chord (Burstein and Straus 2016, pp. 330–331), and a
+    /// passing note within the expert's chord is none.
     fn is_finer_detail(&self, reading: &JudgedReading, frame: usize) -> bool {
         let is_detail = |Embellishment { start, end, inner, around: [before, _] }: Embellishment| {
             let states = |at: usize| {
@@ -493,6 +505,7 @@ impl ExpertView<'_> {
                 && is_supported(&inner, &before, &self.sounds.sounding[start..end])
         };
         self.applies(Credit::Detail)
+            && reading.label_at(frame).is_some_and(|label| self.sounds.have_root_and_third(&label, frame))
             && reading.embellishments_at(frame, self.judging.detail_frames).into_iter().any(is_detail)
     }
 
