@@ -434,7 +434,76 @@ pub const LATER_ENDING: ReaderRule = ReaderRule {
     ],
 };
 
-/// The detector's rules, in the order it applies them.
+/// The conditions under which the notes bear out an authentic cadence that a history hears (`borne_out`).
+pub const BASS_FIFTH_TO_FIRST: ReaderRule = ReaderRule {
+    id: "cadence.bass_fifth_to_first",
+    summary: "The notes bear out an authentic cadence only where the bass goes from the root of the dominant to the \
+              tonic. The bass is the voice that sounds lowest under others. A note that only returns above lower notes \
+              is no bass note, and neither is a root that a figure reaches between beats by leaping up from another note \
+              of the dominant, whose bass is then the note on which the figure began. After its root the bass may touch the seventh beside it, or higher notes that fill in the \
+              chord, but no other note. The cadence arrives with the tonic's bass, even where the rest of the chord \
+              comes up to two quarter notes later. A note of the melody that sounds alone before the bass is not the bass.",
+    citations: &[
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 23 (the dominant must \"occur exclusively in root position prior to the moment of cadential arrival\"; one that \"first appears inverted\" makes no cadence)",
+        },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 115 (in a broken chord, the notes above the real bass are \"inner voices that are simply filling in the chords\")",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 31 (the arrival is where the final harmony \"first appears\")",
+        },
+    ],
+};
+
+pub const MODE_HEARD: ReaderRule = ReaderRule {
+    id: "cadence.mode_heard",
+    summary: "The notes bear out an authentic cadence only in the mode they show: the last third of the key heard within \
+              eight quarter notes before the arrival is its own, or its own is the first heard after it, and in major the \
+              first heard after it is not the minor third. A minor piece may still end on a major chord.",
+    citations: &[Citation {
+        source: KOSTKA_PAYNE_ALMEN_2023,
+        locator: "p. 357 (the Picardy third: \"a major tonic triad\" ends compositions in minor)",
+    }],
+};
+
+pub const MELODY_SETTLES: ReaderRule = ReaderRule {
+    id: "cadence.melody_settles",
+    summary: "The first note of the tonic triad that the melody reaches within two quarter notes of the arrival tells \
+              whether the cadence is perfect, on the tonic, or imperfect, on the third. A bass note that sounds alone first \
+              is not the melody. An ending on the fifth is not offered as a cadence.",
+    citations: &[
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 31 (melodic closure often comes \"somewhat after\" the final harmony, as suspensions resolve)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 93 (an imperfect cadence ends on the third; an ending on the fifth is \"a highly exceptional situation\")",
+        },
+    ],
+};
+
+pub const PHRASE_BEGUN: ReaderRule = ReaderRule {
+    id: "cadence.phrase_begun",
+    summary: "An imperfect cadence needs a phrase to close: at least four quarter notes have passed since the last fermata \
+              or silence, and the tonic does not itself begin a group, after a gap or as earlier music returns.",
+    citations: &[
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 16 (without \"an initiating formal unit that precedes a potential cadence\" there is no true cadence)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 103 (where the tonic begins the next group, the dominant ended the one before)",
+        },
+    ],
+};
+
+/// The detector's rules, in the order it applies them, then the conditions on the cadences offered.
 pub const CADENCE_RULES: &[ReaderRule] = &[
     LATER_ENDING,
     CADENTIAL_DOMINANT,
@@ -450,4 +519,8 @@ pub const CADENCE_RULES: &[ReaderRule] = &[
     LONE_ARRIVAL,
     STANDING_ON_DOMINANT,
     GOAL_OF_PASSAGE,
+    BASS_FIFTH_TO_FIRST,
+    MODE_HEARD,
+    MELODY_SETTLES,
+    PHRASE_BEGUN,
 ];

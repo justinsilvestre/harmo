@@ -46,6 +46,15 @@ pub(super) fn authentic_meter(
     }
 }
 
+/// Returns whether the meter allows an authentic cadence to arrive at slice `at` after a dominant that begins at slice
+/// `dominant`, as `authentic_meter` does.
+pub(super) fn authentic_level(slices: &[Slice], dominant: usize, at: usize) -> bool {
+    let level = slices[at].metric_level;
+    level >= STRONG_BEAT
+        || level >= slices[dominant].metric_level
+        || ends_under_fermata(slices, at, HEARD_AHEAD)
+}
+
 /// Returns whether `last` begins on a strong beat, or on a stronger beat than `before`.
 pub(super) fn is_strong_arrival(slices: &[Slice], last: &KeySegment, before: &KeySegment) -> bool {
     level(slices, last) >= STRONG_BEAT || level(slices, last) > level(slices, before)

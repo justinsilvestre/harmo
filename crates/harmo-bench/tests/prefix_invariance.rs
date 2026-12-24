@@ -221,7 +221,7 @@ fn settled_offers(run: &Context, heard: &mut Heard) {
         let moment = moment.with_bars(&run.score.measures);
         let closure: Vec<_> = hear_offered(std::iter::once(moment), run.config)[0]
             .iter()
-            .map(|hearing| (hearing.cadence, hearing.ends_phrase))
+            .map(|hearing| (hearing.cadences_now().collect::<Vec<_>>(), hearing.ends_phrase))
             .collect();
         heard.insert((beam, slice_kind("settled cadences and phrase endings", at)), format!("{closure:?}"));
         let context = CadenceContext {
