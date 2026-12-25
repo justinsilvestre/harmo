@@ -23,6 +23,9 @@ pub struct KeysBehind {
     cadenced_outside: KeySet,
     /// The keys that the last chord stated led to, while no other chord has followed but their tonic.
     led_to: KeySet,
+    /// The keys that the last chord stated tells from the key of the cadence, whose dominant it is, while no other chord has
+    /// followed but that key's tonic.
+    told_apart: KeySet,
 }
 
 /// What a slice adds: the keys that histories hold established, and the key of a cadence that arrives.
@@ -40,7 +43,7 @@ impl KeysBehind {
         let before = KeysBehind { held, back: KeySet::default(), ..self };
         let now = match (established.cadence, self.cadence) {
             (Some(arriving), _) => before.after_cadence(arriving),
-            (None, Some(cadence)) if !chords.is_none() => before.after_chords(&chords, cadence),
+            (None, Some(cadence)) => before.after_chords(&chords, cadence),
             _ => before,
         };
         if chords.is_none() {
@@ -52,49 +55,54 @@ impl KeysBehind {
         KeysBehind { led_to: held.iter().filter(leads).collect(), ..now }
     }
 
-    /// A cadence arrives in `arriving`.
+    /// A cadence arrives in `arriving`. Where the cadence before was in the same key, its dominant has led to its tonic again,
+    /// and the keys that this dominant told apart are left behind.
     fn after_cadence(self, arriving: Key) -> KeysBehind {
         let it = KeySet::one(tonic_of(arriving));
+        let is_again = self.cadence.is_some_and(|cadence| cadence.tonic == arriving.tonic);
+        let told_apart = if is_again { self.told_apart } else { KeySet::default() };
+        let left = self.left.union(told_apart.intersection(self.cadenced_outside));
         KeysBehind {
             cadence: Some(arriving),
-            left: self.left.without(it),
-            back: self.left.intersection(it),
+            left: left.without(it),
+            back: left.intersection(it),
             cadenced_outside: self.held.without(it),
+            told_apart: KeySet::default(),
             ..self
         }
     }
 
-    /// The notes state chords after a cadence in `cadence`: a key held before it shows itself again, or is left behind where
-    /// the music goes on in the key of the cadence.
+    /// The notes go on after a cadence in `cadence`: a key held before it shows itself again, or is left behind where the
+    /// key's own dominant and tonic follow again.
     fn after_chords(self, chords: &ChordsStated, cadence: Key) -> KeysBehind {
         let others = self.held.without(KeySet::one(tonic_of(cadence)));
         let shows = |key: &Key| chords.show_again(key.tonic, cadence, self.led_to.contains(*key));
         let shown: KeySet = others.iter().filter(shows).collect();
         let cadenced_outside = self.cadenced_outside.without(shown);
-        let goes_on = cadenced_outside.iter().filter(|key| chords.go_on_from(key.tonic, cadence));
+        let is_tonic = chords.have_tonic(cadence.tonic);
+        let told_apart = match chords.is_none() || is_tonic {
+            true => self.told_apart.without(shown),
+            false => others.without(shown).iter().filter(|key| chords.approach(cadence, key.tonic)).collect(),
+        };
+        let gone = if is_tonic { told_apart.intersection(cadenced_outside) } else { KeySet::default() };
         KeysBehind {
-            left: self.left.without(shown).union(goes_on.collect()),
+            left: self.left.without(shown).union(gone),
             back: self.left.intersection(shown),
             cadenced_outside,
+            told_apart,
             ..self
         }
     }
 
     /// Whether the key is left behind, so that a chord named in it is withheld beside the key of the cadence.
     ///
-    /// Only a minor key is. The raised seventh "is so important in establishing a minor key" that a strongly emphasized
-    /// subtonic "can undermine a minor key tonality" (Burstein and Straus 2016, p. 300), so a minor key fades where the music
-    /// goes on without its own leading tone. A major key keeps its leading tone in its own scale:
-    /// its tritone "occurs in only one major key" (Aldwell, Schachter and Cadwallader 2019, p. 31).
-    ///
-    /// A key a fifth from that of the cadence is not left behind either: the tonic of one is the dominant of the other, so that
-    /// a chord has "a double meaning: I of V and V of I" (Aldwell, Schachter and Cadwallader 2019, p. 252). That the same
-    /// holds of the subdominant is our inference.
+    /// A key a fifth from that of the cadence is not: the tonic of one is the dominant of the other, so that a chord has "a
+    /// double meaning: I of V and V of I", and an authentic cadence in the dominant's key is "still heard in relation to the
+    /// home tonic" (Aldwell, Schachter and Cadwallader 2019, pp. 252–253). That the same holds of the subdominant is our
+    /// inference.
     pub fn has_left(&self, key: Key) -> bool {
         let is_fifth_away = |cadence: Key| (cadence.tonic - key.tonic).abs() == 1;
-        key.mode == Mode::Minor
-            && self.left.contains(tonic_of(key))
-            && !self.cadence.is_some_and(is_fifth_away)
+        self.left.contains(tonic_of(key)) && !self.cadence.is_some_and(is_fifth_away)
     }
 
     /// Whether the key shows itself again at the slice.

@@ -1,5 +1,5 @@
 //! What the notes show of a key that the music has left behind after a cadence in another (docs/design/listener-state.md,
-//! "A key left behind"). All of it is read from the chords that the notes state, a tonic standing for both its modes.
+//! "A key left behind"). All of it is read from the notes, and a tonic stands for both its modes.
 
 use crate::engine::model::Category;
 use crate::pitch::Tpc;
@@ -10,8 +10,8 @@ use crate::theory::chord::{Chord, QUALITIES, Quality};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
 
-/// The triads and seventh chords that the notes sounding at a moment state, over their lowest note. Notes that leave a chord
-/// open, such as a third alone, state each chord they may be.
+/// The notes sounding at a moment, with the triads and seventh chords that they state. Notes that leave a chord open, such as
+/// a third alone, state each chord they may be.
 #[derive(Clone, Debug)]
 pub struct ChordsStated<'a> {
     notes: &'a [SliceNote],
@@ -55,9 +55,9 @@ impl ChordsStated<'_> {
         self.have_dominant_seventh(tonic) || self.chords.contains(&dominant_triad(tonic))
     }
 
-    /// Whether one of them is the dominant seventh or a leading-tone chord of the tonic. V7 "has so strong a drive toward I that the
-    /// listener is prepared for the return of the tonic" (Aldwell, Schachter and Cadwallader 2019, p. 252).
-    pub fn have_dominant_seventh(&self, tonic: Tpc) -> bool {
+    /// Whether one of them is the dominant seventh or a leading-tone chord of the tonic. V7 "has so strong a drive toward I
+    /// that the listener is prepared for the return of the tonic" (Aldwell, Schachter and Cadwallader 2019, p. 252).
+    fn have_dominant_seventh(&self, tonic: Tpc) -> bool {
         self.chords.iter().any(|chord| match chord.quality {
             Quality::DominantSeventh => chord.root == tonic + 1,
             Quality::Diminished | Quality::DiminishedSeventh | Quality::HalfDiminishedSeventh => {
@@ -67,10 +67,12 @@ impl ChordsStated<'_> {
         })
     }
 
-    /// Whether they show the minor key on `tonic` again after the music has gone on in `other`, as the chords just before, which
+    /// Whether they show the key on `tonic` again after the music has gone on in `other`, as the chords just before, which
     /// led to the tonic where `was_led_to` is set, let them:
-    /// - its dominant seventh or a leading-tone chord, or its dominant triad with a leading tone that `other` lacks, since the
-    ///   raised seventh "is so important in establishing a minor key" (Burstein and Straus 2016, p. 300);
+    /// - its dominant seventh or a leading-tone chord, or its dominant triad with a leading tone that `other` lacks. The
+    ///   dominant seventh is the best way to make the return clear (Aldwell, Schachter and Cadwallader 2019, p. 252);
+    /// - its augmented sixth, which "is frequently used just after a modulation to make it clear to the listener that a
+    ///   modulation has, in fact, occurred" (Kostka, Payne and Almén 2023, p. 383);
     /// - its tonic after its dominant, or in root position where `other` lacks that chord, since the composer "can simply
     ///   introduce the I chord in a place of some prominence" (Aldwell, Schachter and Cadwallader 2019, p. 252).
     pub fn show_again(&self, tonic: Tpc, other: Key, was_led_to: bool) -> bool {
@@ -85,47 +87,30 @@ impl ChordsStated<'_> {
         };
         self.have_dominant_seventh(tonic)
             || has_own_dominant()
+            || self.are_augmented_sixth(tonic)
             || self.have_tonic(tonic) && (was_led_to || stands_alone())
     }
 
-    /// Whether the music goes on in `other`, and no longer in the key on `tonic`: with the dominant of `other`, or another chord
-    /// that the key on `tonic` lacks in either mode.
-    pub fn go_on_from(&self, tonic: Tpc, other: Key) -> bool {
-        self.approach(other, tonic) || self.leave(tonic, other)
-    }
-
-    /// Whether one of them is a chord of `other` that the key on `tonic` lacks in either mode and that is neither an applied
-    /// chord of it, with which "a change of tonic has not taken place" (Kostka, Payne and Almén 2023, p. 256), nor its
-    /// Neapolitan. A major seventh or an augmented fifth over a triad is often a passing note or a suspension, so a chord that
-    /// has one tells nothing: that is our inference.
-    fn leave(&self, tonic: Tpc, other: Key) -> bool {
-        let is_telling = |chord: &Chord| {
-            !matches!(chord.quality, Quality::MajorSeventh | Quality::MinorMajorSeventh | Quality::Augmented)
-        };
-        let neapolitan = Chord::new(tonic - 5, Quality::Major);
-        self.lacking(tonic, other)
-            .filter(is_telling)
-            .any(|chord| chord != neapolitan && !is_applied(chord, tonic))
+    /// Whether the notes are an augmented sixth chord of the key on `tonic`: the lowered sixth and raised fourth degrees with
+    /// the tonic, and the third or the second degree or neither.
+    fn are_augmented_sixth(&self, tonic: Tpc) -> bool {
+        let (sixth, fourth, third, second) = (tonic - 4, tonic + 6, tonic - 3, tonic + 2);
+        let members = [sixth, tonic, fourth, third, second];
+        [sixth, tonic, fourth].into_iter().all(|member| self.sounds(member))
+            && self.notes.iter().all(|note| members.contains(&note.tpc))
     }
 
     /// Whether one of them is the dominant of `other` and tells it from the key on `tonic`: its dominant seventh or
-    /// leading-tone chord, or its dominant triad where the key on `tonic` lacks it. "No temporary tonic can long function as
-    /// such without the participation of its own dominant" (Aldwell, Schachter and Cadwallader 2019, p. 248).
-    fn approach(&self, other: Key, tonic: Tpc) -> bool {
+    /// leading-tone chord, or its dominant triad where the key on `tonic` lacks it.
+    pub fn approach(&self, other: Key, tonic: Tpc) -> bool {
         let triad = dominant_triad(other.tonic);
-        self.have_dominant_seventh(other.tonic) || self.lacking(tonic, other).any(|chord| chord == triad)
+        self.have_dominant_seventh(other.tonic) || self.chords.contains(&triad) && !is_in_key_on(triad, tonic)
     }
 
     /// Whether no key on `tonic` has any of them, even as an applied chord.
     pub fn contradict(&self, tonic: Tpc) -> bool {
         let has = |&chord: &Chord| is_in_key_on(chord, tonic) || is_applied(chord, tonic);
         !self.is_none() && !self.chords.iter().any(has)
-    }
-
-    /// Those that `other` has and the key on `tonic` lacks in either mode.
-    fn lacking(&self, tonic: Tpc, other: Key) -> impl Iterator<Item = Chord> + '_ {
-        let chords = self.chords.iter().copied();
-        chords.filter(move |&chord| is_diatonic(chord, other) && !is_in_key_on(chord, tonic))
     }
 
     /// Whether a member of the chord outside the key's scale sounds.

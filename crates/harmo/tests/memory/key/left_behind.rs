@@ -28,13 +28,28 @@ fn a_cadence_alone_leaves_no_key_behind() {
 }
 
 #[test]
-fn a_key_is_left_behind_once_the_new_dominant_follows_the_cadence() {
-    assert!(after(D_MINOR, F, &[C7]).has_left(D_MINOR));
+fn the_new_dominant_without_its_tonic_leaves_no_key_behind() {
+    assert!(!after(D_MINOR, F, &[C7]).has_left(D_MINOR));
+}
+
+#[test]
+fn a_key_is_left_behind_once_the_new_dominant_leads_to_its_tonic_again() {
+    assert!(after(D_MINOR, F, &[C7, F_MAJOR]).has_left(D_MINOR));
+}
+
+#[test]
+fn another_chord_between_the_new_dominant_and_its_tonic_leaves_no_key_behind() {
+    assert!(!after(D_MINOR, F, &[C7, &["D", "F", "A"], F_MAJOR]).has_left(D_MINOR));
+}
+
+#[test]
+fn its_augmented_sixth_shows_a_key_again() {
+    assert!(!after(D_MINOR, F, &[C7, F_MAJOR, &["Bb", "D", "G#"]]).has_left(D_MINOR));
 }
 
 #[test]
 fn its_dominant_triad_shows_a_minor_key_again_by_its_leading_tone() {
-    assert!(!after(D_MINOR, F, &[C7, &["A", "C#", "E"]]).has_left(D_MINOR));
+    assert!(!after(D_MINOR, F, &[C7, F_MAJOR, &["A", "C#", "E"]]).has_left(D_MINOR));
 }
 
 #[test]
@@ -48,21 +63,14 @@ fn a_common_chord_does_not_show_a_key_again() {
 }
 
 #[test]
-fn a_chord_that_the_key_lacks_leaves_it_behind() {
-    let e_minor = Key::new(4, Mode::Minor);
-    let f_minor = Key::new(-1, Mode::Minor);
-    assert!(after(f_minor, e_minor, &[&["E", "G", "B"]]).has_left(f_minor));
-}
-
-#[test]
 fn a_key_stays_beside_the_key_of_its_dominant() {
     let b_flat_minor = Key::new(-2, Mode::Minor);
     assert!(!after(b_flat_minor, F, &[C7, F_MAJOR]).has_left(b_flat_minor));
 }
 
 #[test]
-fn a_major_key_is_not_left_behind() {
+fn a_major_key_is_left_behind_too() {
     let b_minor = Key::new(5, Mode::Minor);
     let chords: &[&[&str]] = &[&["F#", "A#", "C#", "E"], &["B", "D", "F#"]];
-    assert!(!after(D_MAJOR, b_minor, chords).has_left(D_MAJOR));
+    assert!(after(D_MAJOR, b_minor, chords).has_left(D_MAJOR));
 }
